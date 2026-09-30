@@ -53225,3 +53225,342 @@ RULINGS: none resolved and none raised. Row proposed in the session, not filed.
 
 FILES. `scripts/mc_position_sync.py` (new); `artifacts/mc_position_sync.json` (new);
 `MILESTONE_LEDGER.md` (this addendum).
+
+
+## Addendum 452 — `G17 CP-FX-CHFZAR` BUILT: CHFZAR registered at a MEASURED 1.309 bps against v1's 20.37, and v1 was never a spread at all — it sat inside its own estimator's noise floor. The band is BETWEEN-window because that variation measured 3.5x the within-window error, and addendum 445's own effective-sample claim is refuted by measuring it (2026-09-30)
+
+Continues the session of addendum 446. The concurrent charter session landed addenda 447-451 while this row was being built, which is why the number jumps.
+
+### THE GAP, NAMED BEFORE BUILDING (R3)
+
+CHFZAR.FOREX was registered at **20.37 bps/side**, from Corwin-Schultz on daily
+OHLC (addendum 266). Addendum 326 measured that estimator family's noise floor at
+**around 20 bps on volatile names**. So 20.37 is not a spread that was measured
+badly — **it is indistinguishable from the estimator's own noise.** What the system
+did in its absence: over-charged four live fx paper strategies by roughly 19 bps a
+side, which is the false-negative shape addendum 362 counted 32 of.
+
+**This is the distinction that matters for the OTHER bar-based figures**, and it is
+why the correction is 15.6x rather than a refinement: MXNZAR's `G16` was a better
+estimator beating a worse one at the same task. This is an artefact being replaced
+by a measurement. A reader who takes the wrong lesson will expect every bar-based
+figure to be 15x wrong, and that is not what was found — see ISUS below.
+
+### THE MEASUREMENT
+
+Three windows on IBKR IDEALPRO, conid 208558349, **every counted sample graded
+REALTIME by the venue's own field 6509**, computed by the new
+`adaptive_apex/execution/quote_windows.py`:
+
+      2026-09-29 11:36-11:51 UTC   n=60   median 1.152   ESS 39.9   SE 0.031
+      2026-09-30 13:16-13:31 UTC   n=59   median 1.453   ESS  9.1   SE 0.052
+      2026-09-30 14:42-14:50 UTC   n=33   median 1.383   ESS 31.3   SE 0.020
+
+      pooled mean 1.309 bps   between-window sd 0.181   band 0.947 to 1.671
+      registered 20.37 is 15.6x the pooled figure; Roll-15m's 3.58 is 2.7x
+
+Registered as **CHFZAR.FOREX / ibkr version 2**, effective 2026-09-29, recorded
+2026-09-30, on `G16`'s footing exactly: v1 CLOSES where v2 opens and is RETAINED,
+so a September 11th lookup still resolves to 20.37 and the record of what past
+decisions were actually charged survives. `FX_CROSS_SPREADS` is deliberately NOT
+edited — `SIDE_COST_BY_CLASS["fx"]` keys on it and moving the class-wide figure is
+`G19`.
+
+### THE BAND IS BETWEEN-WINDOW, AND THAT IS A MEASURED CHOICE
+
+**Between-window sd 0.181 bps against a largest within-window SE of 0.052 — about
+3.5x.** The uncertainty that matters is which session you are in, not how many
+samples were taken inside one. So a band built from sampling error would have been
+roughly a third of the honest width and would have read as precision the
+measurement does not have. Same principle as `G16`'s choice of the wider of two
+dispersion tests, reached from the opposite direction.
+
+**The practical consequence is that more samples buy almost nothing and more
+WINDOWS buy the band.** That is what makes the remaining gap small and specific
+rather than open-ended.
+
+### ADDENDUM 445's EFFECTIVE-SAMPLE CLAIM IS REFUTED BY MEASURING IT
+
+The dated note under 445 states of the first window: *"60 samples are not 60
+independent observations... the effective sample size is a small multiple of one."*
+
+**Measured: 39.9 of 60** — two thirds of nominal, with a lag-1 autocorrelation of
+0.220 decorrelating by lag 3. Mild, not strong. Its own limit is stated in the
+module: at n=60 each autocorrelation estimate carries SE about 0.13, so a rho of
+0.220 is only ~1.7 SE from zero and the ESS figure is itself imprecise. The
+defensible claim is "roughly 40, and certainly not 1 to 3."
+
+**Why it mattered rather than being a debating point:** 445's caveats 2
+(liquid-hours lower bound) and 3 (top-of-book depth) SURVIVE, and both are
+between-window or depth facts. Had the within-window claim stood, the remedy would
+have been more samples. Because it fell, the remedy is more SESSIONS, which is a
+different and much cheaper measurement.
+
+**AND MY OWN FIRST ESS FIGURE WAS WRONG TOO, in the same family of error.** An
+ad-hoc pass summing the autocorrelation function over fifteen lags with no
+truncation rule read the middle window's ESS as **10.8**; the declared truncation
+that ships (a quarter of the series) reads **9.1**. I had already reported 10.8.
+The difference is noise in a tail nobody should be summing at n=59, the declared
+rule is the one that ships, and both figures are recorded in the module so a reader
+comparing them finds the reason rather than a discrepancy.
+
+### WHAT THE MECHANISM DOES THAT THE ROW DID NOT ASK FOR (R3)
+
+`quote_windows.py` makes **the single-window refusal a property of the code.**
+Addendum 445 had one 60-sample window reading 1.152 and DECLINED to register it,
+because the honest provenance was "one liquid-hours window on one day". That was a
+judgement a person made on the day. `band_for` now RAISES below two windows, and
+raises again on a window whose mid never moved, so the next session cannot register
+a one-window figure by simply not thinking about it. Pinned by
+`test_a_single_window_registration_is_REFUSED`.
+
+It also distinguishes a **PROBE from a WINDOW**. The sampler's store legitimately
+holds 4-, 5- and 6-sample diagnostic runs taken today to check whether a
+market-data grade had changed; `window_of` returns None below 30 samples, which is
+the sampler's own default. A median over four samples is a number, not a
+measurement, and nothing downstream should have to know the difference.
+
+**IT IS NOT A FOURTH `effective_n`, and that was checked rather than assumed.**
+Three already exist — `alpha/breadth_thrust_sizing`, `scenarios/gate_scorer`,
+`scenarios/gate_review` — and `research/trial_clustering` names two of them as a
+known duplicate. All three are ICC design-effects over CLUSTERED TRIALS.
+`effective_samples` is time-series variance inflation over an autocorrelated
+series, takes only a series where every `effective_n` takes a cluster count and an
+ICC, and is named differently on purpose.
+
+### STATED GAPS, CARRIED ON THE SCHEDULE ITSELF
+
+  * **NO ASIAN-HOURS WINDOW EXISTS.** All three fall between 11:36 and 15:00 UTC,
+    and a CHF cross is tightest in European hours, so 1.309 is nearer a LOWER
+    BOUND on the day than its average. Closing it needs one Asian window.
+  * **ONE WINDOW IS TRUNCATED** at 33 of 60 — the gateway session dropped. Its 33
+    samples are every one realtime and two-sided, so it is a short window and not
+    a broken one, and it is carried because the sampler's partial-run write exists
+    for exactly this.
+  * **TOP OF BOOK ONLY**, at sizes of 500K to 2M. Not a claim about depth; depth
+    is `Y05`.
+
+### ONE EXISTING CHECK ASSERTED THE STATE THIS ROW EXISTS TO CHANGE
+
+`test_the_other_two_crosses_are_deliberately_untouched` asserted CHFZAR had exactly
+one version at 20.37 with an open end. It was **narrowed to CHFSGD alone and
+renamed by function identity** — not deleted, not weakened: CHFSGD is still one
+version at 11.51 with an open end and that is still worth pinning. The rename is
+what makes the change visible rather than hidden inside a still-passing test.
+
+Guard counts moved with their reasons appended in the running-ledger style each
+site already uses: **thirteen to fourteen** in
+`tests/test_cost_registry_conformance.py`, `tests/test_cost_surface.py` and
+`tests/test_cost_band_registration.py`; **unresolved eleven to twelve** in the
+latter two; `test_eleven_of_thirteen_...` renamed to `test_twelve_of_fourteen_...`
+by function identity. **CHFZAR v2 is still UNRESOLVED** for MXNZAR v2's reason: a
+measured COMPONENT is not a measured BAND, and there is no fx depth feed.
+
+### TWO MISTAKES OF MINE IN THE TESTS, BOTH THE SAME MISTAKE
+
+`test_effective_samples_is_NOT_the_estates_effective_n` grepped the module source
+for "icc" to prove no ICC was involved. It failed — on the module's own docstring
+explaining that it is not that quantity. I fixed it by grepping the code below the
+module docstring instead, and it failed again, on a FUNCTION docstring making the
+same explanation. **Testing prose is not testing behaviour.** It now asserts
+signatures: `effective_samples` takes only a series, every `effective_n` takes
+three or more arguments, and the name is not re-exported — which is how a fourth
+copy would actually arrive. Recorded because the second attempt was the same error
+as the first, one layer down.
+
+### NO RE-SCORING IN THIS ACT, DELIBERATELY
+
+CHFZAR's cost falls 15.6x and four fx paper strategies price against it. Per R3,
+re-scoring gates the STAGE and not the build. `X21`'s own row states the
+requirement: *"this is the SECOND cost move of the session on the same four fx
+paper strategies — G13 raised them 5.34x, this lowers them ~4.6x — and the
+re-scoring stage should see ONE combined delta."* CHFZAR is now a THIRD move on
+that same set, which strengthens the case for one combined re-scoring rather than
+three, and it is recorded here rather than acted on.
+
+### MEASUREMENTS AND FINDINGS BEYOND THE ROW, RECORDED BECAUSE THEY BEAR ON LATER ONES
+
+**The free IBKR US equity entitlement does not reach the API.** The account holds
+*"US Real-Time Non Consolidated Streaming Quotes"* (fee waived) and *"IDEALPRO FX"*
+(fee waived), confirmed from the subscriptions page. fx returns `RB` — realtime.
+**AMD.US returns `DPB` — delayed — on the snapshot endpoint AND on the websocket**,
+across a fresh login and an explicit `/iserver/reauthenticate`. I hypothesised that
+the free entitlement is a STREAMING product while `/marketdata/snapshot` is a
+separately-priced SNAPSHOT request, built a websocket probe to test it, and **the
+hypothesis is REFUTED**: streaming grades it delayed too. The cause is not
+established and no subscription should be bought on the strength of a refuted
+guess.
+
+**ISUS is `LSEETF`, and it is the estate's only Sharia-screened equity vehicle** —
+conid 59731455, *"ISHARES MSCI USA ISLAMIC"*, resolved live. No LSE subscription is
+held, so it reads `DPB` too.
+
+**EODHD's websocket quote feeds are AUTHORIZED and carry true bid/ask**, which is a
+second, independent spread source the estate did not have this morning:
+`/ws/us-quote` gives `bp`/`ap`/`bs`/`as`, `/ws/forex` and `/ws/eu-quote` give
+`b`/`a`. One-quote readings, NOT measurements: AMD 8.938 bps, CHFZAR 3.122 bps,
+**ISUS.LSE 14.690 bps**.
+
+**That last figure is the one worth carrying, and it cuts against my own
+prediction.** I said ISUS was *"the registered instrument most likely to be badly
+mispriced"* by analogy with CHFZAR, since its `spread_bps = 20.0` is described in
+its own comment as *"UNVERIFIED, a conservative PLACEHOLDER"*. **14.7 against 20.0
+is 1.36x, where CHFZAR was 15.6x.** The placeholder looks conservative but broadly
+right. The analogy was wrong, and the general lesson is the one stated at the top of
+this addendum: 20.37 was an artefact of an estimator, not a class-wide bias, so
+each figure has to be measured rather than inferred from its neighbour.
+
+**A limit of the EODHD route, stated before anyone leans on it:** its quote feeds
+carry **no liveness grade** — there is no equivalent of IBKR's 6509, which is the
+field that caught the 2026-09-27 frozen read. On EODHD liveness must be
+behavioural: mids and sizes moving across a window. A probe honouring that is in
+the session scratchpad and deliberately NOT in `data/health/`, because a probe that
+lands beside the graded store becomes indistinguishable from a measurement.
+
+**The gateway session dropped four times in about ninety minutes**, once four
+minutes into a run despite the keepalive, having twice survived fifteen minutes
+earlier the same day. Every drop followed browser use of Client Portal, which is
+the competing-session shape. Not diagnosed; recorded because a 15-minute sampling
+run is currently a coin toss.
+
+**The store now holds three short diagnostic rows** for CHFZAR (4 samples), AMD
+(6 and 5 and 4) and ISUS (4). They are NOT windows and `quote_windows.MIN_SAMPLES`
+is what keeps them from being read as such.
+
+RULINGS: none resolved. **One raised:** CHFZAR v2's 1.309 bps is registered
+PROVISIONAL and wants a dated grade confirm on the footing addenda 267 and 324 were
+registered on, filed as register row `X22 CP-FX-CHFZAR-GRADE` — the fourth in the
+`X19`/`X20`/`X21` family, and like them not a cost act, because the confirm does not
+move the figure. Nothing in this addendum waits on it. `G17` is BUILT and closed.
+
+FILES. `adaptive_apex/execution/quote_windows.py` (new — `Window`, `Band`,
+`autocorrelation`, `effective_samples`, `window_of`, `windows_for`, `band_for`,
+`band_line`); `adaptive_apex/execution/cost_registry.py` (the CHFZAR v2 constants
+and the registration branch; `FX_CROSS_SPREADS` untouched);
+`tests/test_quote_windows.py` (new, 22 tests);
+`tests/test_cost_registry_fx_conformance.py` (the v2 family, the narrowed and
+renamed CHFSGD pin, the single-window refusal);
+`tests/test_cost_registry_conformance.py`, `tests/test_cost_surface.py`,
+`tests/test_cost_band_registration.py` (guard counts and their reasons); vault
+`05-build/open-items.md` (`G17` BUILT, `X22` filed); `MILESTONE_LEDGER.md` (this
+addendum).
+
+
+*Dated note on this addendum, 2026-09-30, same day (append, not an edit to the
+text above): **TWO MORE GUARD SITES, AND A DECLINE RE-READ THE FILES LIST DID NOT
+NAME.*** The full suite found two failures the addendum above does not account
+for, both mine, both caused by the schedule count moving 13 to 14.
+
+**The guard-site census I worked from was incomplete.** Exploration named three
+files carrying the count — `test_cost_registry_conformance.py`,
+`test_cost_surface.py`, `test_cost_band_registration.py` — and the suite found two
+more:
+
+  * `tests/test_venue_fee_adapters.py::test_the_counts_per_form_are_measured_not_assumed`
+    — the NOTIONAL_FORM count, nine to TEN. **The form split is unchanged for the
+    second time**, and by a bigger change of basis than `G16`'s: quotes rather
+    than a different bar estimator. That is the fee-form factoring of `G05`
+    holding up, and the count is the thing that would show it if it ever stopped.
+  * `tests/test_decline_staleness.py::test_the_declines_have_been_verified_against_the_current_surface`
+    — not a count at all, and the more interesting of the two.
+
+**The second is a check I did not know existed and it is a good one.** A new module
+arriving in `execution/` makes every scenario decline of the form *"Apex lacks X"*
+potentially stale, and the check refuses to pass until the declines are re-read
+against it. Its own failure text warns that updating the surface **without**
+re-reading them makes it a rubber stamp.
+
+**The re-read was done and the harvest is NIL.** The decline set is bounded — nine
+classifications carry an "Apex lacks X" reason (`_NOT_REGISTRABLE`'s C1, C3, C4 and
+`_DEMOTED`'s A1-2, A1-3, A5-3, B3-1, G2-4, J1-1) — and one hits: **C3**, *"No
+liquidity-state concept. Apex reads `spread_bps` off a market event but declares no
+liquidity regime and specifies no response to one."* **It stays declined, and the
+reason is a category one:** `quote_windows` computes what a spread WAS over a past
+window in order to price a registered schedule. It declares no regime, defines no
+states, and specifies no response. **A module that measures a quantity more
+honestly does not create a REGIME over that quantity**, and C3's decline is about
+the regime rather than the number. That is the same category error the charter
+session's own re-read named earlier today, reached independently.
+
+Recorded in `adaptive_apex/scenarios/decline_staleness.py` as a dated re-read
+block beside the others, with `execution/quote_windows.py` added to
+`VERIFIED_SURFACE` in sorted position. What DID change is noted there too, so the
+entry cannot be read as "nothing moved": every scored scenario pricing CHFZAR now
+prices it 15.6x cheaper, which is a REPRICING of already-scored scenarios and not a
+harvest of declined ones.
+
+**The lesson, and it is the same one 446 recorded one layer down.** There I
+verified a fix against the two files the failure pointed at rather than the file
+owning the mechanism. Here I verified a registration against the guard sites an
+exploration listed rather than against the suite. **A census of the checks that
+touch a number is a claim about the codebase and needs the same evidence as any
+other claim** — the full suite is the census, and running it is cheaper than
+believing a list.
+
+FILES, additional to those above: `tests/test_venue_fee_adapters.py` (the form
+count and its reason); `adaptive_apex/scenarios/decline_staleness.py` (the dated
+re-read block and the surface entry).
+
+## Addendum 452 — connectivity MEASURED: the live bot's staleness gate stamps events with OUR clock so a frozen feed reads fresh, no probe tells our link from their outage, nothing at the venue protects a position or a resting order while we are dark, and a quote-state / probe / venue-held-protection policy takes unprotected exposure from 16.3% of held ticks to zero (2026-09-30)
+
+**SUITE: unchanged from 447 — no test file touched; one script and one artifact added.**
+
+Hussain: "research on Data feed/broker, internet connectivity issues and resolutions.
+break test your proposed components and compare it with the estate via monte carlo."
+
+**Inventory, measured.** REST polling every 5 s, no WebSocket anywhere, adapter timeout
+10 s. `SourceHealth` (B3-2) IS fed by `LiveBot.process_symbol` — a failed fetch marks
+the source DOWN, a success UP, five clean observations before trading — the one
+connectivity mechanism that works and is kept in both arms. `data_integrity` refuses
+STALENESS_DETECTED when event timestamps gap beyond 2× the median spacing —
+**but `live_kraken_adapter.get_latest_market_event` stamps the event `ts` with
+`time.time()`, our clock at fetch, so a frozen feed (the venue returning the same
+ticker) reads perfectly fresh; the gate sees a missed poll and cannot see a frozen
+price.** No read of Kraken's `SystemStatus` (online / maintenance / cancel_only /
+post_only); no two-endpoint probe to tell OUR link from THEIR outage; no dead-man's
+switch; no venue-held stop (447); no NTP check; `execution_probe.is_session_live` is
+used only on the IBKR probe path. The bot builds no exit (447), so the estate arm was
+given its DESIGN — a client-side stop on each fresh price — as the charitable reading.
+
+`scripts/mc_connectivity.py`, seed 20260930, 300 worlds × 3,000 five-second ticks.
+Hidden states with a priori rates: OUR_LINK_DOWN, VENUE_DOWN (status maintenance),
+FEED_FROZEN (venue up, ticker unchanged), ORDERS_FAIL (data fine, AddOrder raises).
+PROPOSED: quote-state on the price's OWN age (LIVE ≤ 2 polls, DEGRADED ≤ 6, STALE,
+DEAD); two-endpoint probe on failure; venue status read each cycle; dead-man's switch
+(venue cancels resting orders 60 s after our last heartbeat); venue-held stop on every
+position; degraded ladder; recovery through the stability hold.
+
+      policy     unprotected (share of held ticks)  stale acts/world  unattended fills/world  wasted sends/world  resume (ticks)
+      estate                 16.3%                       0.39                 0.10                 0.33               40
+      proposed                0.0%                       0.00                 0.04                 0.33               40
+
+**Reading.** Unprotected exposure goes to zero because the stop lives at the venue and
+needs neither our link nor our feed. Stale acts go to zero because age is the price's,
+not the poll's. Unattended fills fall to the dead-man's window (a resting order can
+still fill inside the first 60 s of a link drop — the switch's own latency, stated).
+Wasted sends do not move: an ORDERS_FAIL venue reports `online`, so a status read
+cannot see it — that class is 449's breaker, not this build. Resume does not move: the
+SourceHealth stability hold dominates both arms, deliberately. The probe is modelled as
+exact (misclassified 0.00) — an idealisation, stated; a real neutral endpoint can be
+down too.
+
+**Plants, both RED:** the proposed arm without the dead-man's switch fills 0.13 orders
+a world unattended; the proposed arm judging staleness on our fetch clock takes 0.46
+stale entries a world.
+
+**Research, graded:** FIX session layer (A — heartbeat, TestRequest with matching id,
+resend on reconnect, SendingTime clock-tolerance as a separate alarm; OnixS's forced-
+failure acceptance sequence); Kraken `SystemStatus`/`status` (A — four modes and the
+client action per mode); Kraken `cancel_all_orders_after` (A — 15–30 s heartbeat, 60 s
+timeout); Coinbase/Deribit cancel-on-disconnect and IBKR's contrary behaviour (A —
+IBKR orders persist and must be re-associated with `reqOpenOrders`); MiFID II RTS 6
+Art. 14 (A — business continuity: management of outstanding orders and positions in a
+disruptive incident) and Art. 16 (real-time monitoring); the quote-state model (B —
+LIVE/DEGRADED/STALE/FALLBACK/RECOVERING/DEAD); SRE shared-failure-domain monitoring (B);
+the October 2025 exchange-outage record (B — positions liquidated with orders failing
+at the venue: the case a venue-held stop does not cover, stated).
+
+RULINGS: none resolved and none raised. Row proposed in the session, not filed.
+
+FILES. `scripts/mc_connectivity.py` (new); `artifacts/mc_connectivity.json` (new);
+`MILESTONE_LEDGER.md` (this addendum).
