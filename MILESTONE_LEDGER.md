@@ -52465,3 +52465,287 @@ carried a fifteen-minute run that had previously died partway; the 6509 grade tu
 "is this quote live" from a human noticing repetition into a recorded field on every
 sample; and `complete: true` with an empty `stop_reason` is what makes this row
 readable as a whole window rather than a fragment.
+
+
+## Addendum 446 — `D06 HC-DQ-6` BUILT: the estate can say for the first time whether a series is long enough, and it is short on 49 rows and cannot even name the interval on 134. Two claims of the handover's own were refuted by measuring them, and my build regressed a check that was right (2026-09-30)
+
+**SUITE: 5,567 collected / 5,556 passed / 1 pre-existing failure / 1 estate-drift
+failure / 7 skipped**, against a session baseline of **5,543 / 5,535 / 1 / 0 / 7**.
+The collected delta is the twenty-four tests added here. Appended BEFORE the final
+run, per 432's ordering fix.
+
+Both non-mine failures are named in full below, because "expect one failure" in a
+handover is how a second one gets waved through.
+
+### THE GAP, NAMED BEFORE BUILDING (R3)
+
+Addendum 428 raised the row and wrote no code. Its pin, verbatim: *"One table, one
+row per (instrument, interval): HAVE from the profile, NEED from a declared
+requirement, and SHORTFALL derived — never a reading with no requirement beside it,
+and a requirement nobody declared is NAMED, never defaulted to zero."*
+
+**What the system did in its absence:** four independent readings of the HAVE side
+(`prospecting/data_profile.py`, `data_vendors/freshness.py`,
+`data_vendors/listing_reconciliation.py`, `execution/quote_coverage.py`) and nothing
+at all on the NEED side, so the estate could say how many bars it held and not
+whether that was enough. `tools/capability_inventory.py --check` on four synonyms
+returns no module.
+
+### WHAT IT MEASURED ON THE FIRST RUN, AND THE ROW EARNED ITSELF
+
+3,087 sidecars under `data/cache/`:
+
+      2,904   SATISFIED
+         49   SHORT — worst CAD.US@daily, **3 bars against 504 required**
+        134   INTERVAL_UNREADABLE — filename token `ohlcv`, a content type
+      1,894   measured against an INTERVAL-BLIND requirement
+
+Every one of those 183 non-satisfied rows previously read as a complete series.
+
+### THE HAVE SIDE IS NOT `data_profile`, AND ADDENDUM 428 WAS WRONG ABOUT THAT
+
+428 names `prospecting/data_profile.py` as the HAVE side. It is right about the
+readings and **wrong about the key**: `load_sidecars` is keyed on symbol alone and
+deliberately collapses intervals — its own docstring says *"the question here is
+what the estate holds, not what one interval holds"*. It cannot produce the row the
+pin asks for. It is left alone rather than widened, and the sidecars are read at
+`(symbol, interval)` directly, which is `data_vendors/freshness.py`'s granularity.
+
+### THE INTERVAL IS NOT ALWAYS READABLE, AND DEFAULTING IT IS THE SILENT PASS
+
+1,193 of the 3,087 sidecars carry no `interval` field. 1,059 are recoverable from a
+filename suffix of `daily`. **134 carry `ohlcv`, which is a content type and not an
+interval at all**, and those are NAMED.
+
+`freshness.assess` does `str(sidecar.get("interval") or "1d")` and so reads all
+1,193 as daily. That is defensible there — a wrong interval makes a span wrong but
+still computes something. It is **not** defensible here, because the interval is
+what SELECTS the requirement. `freshness` is not changed; that is a different row's
+business, and the divergence is stated in the new module's own docstring rather
+than left for a reader to trip over.
+
+### THE LITERALS ARE REFERENCED, NEVER COPIED
+
+`DECLARED_NEEDS` imports every figure from the module that owns it. A second copy of
+504 would be R-002's shape. **There are exactly three declared history-depth floors
+in a repo carrying dozens of minimum-observation literals**, and one of the three is
+a BARE INLINE `< 504` at `scripts/loop_background.py`'s per-interval series check,
+with no constant behind it.
+`test_the_bare_504_in_loop_background_still_equals_the_data_gate_constant` is the
+only thing keeping those two copies together, and its docstring says to retire it
+deliberately if the gate is ever changed to import the constant.
+
+### WHAT THE MECHANISM DOES THAT THE PIN DOES NOT ASK FOR (R3)
+
+The pin asks for HAVE, NEED, SHORTFALL and a NAMED undeclared requirement. The
+module also reports **whether a declared requirement's basis belongs to the interval
+it is applied at**, which is the defect the census actually exposed:
+`research/data_gate.py`'s `MIN_HISTORY_BARS` is derived as *"252 + 252"*, a DAILY
+derivation, and `scripts/loop_background.py` applies the same literal at every
+interval it hunts. **504 daily bars is two years; 504 fifteen-minute bars is about
+five trading days.** 1,894 live rows are measured that way.
+
+### THE MC GATE FOUND A HOLE IN ITSELF, AND THAT IS THE MOST USEFUL THING HERE
+
+`scripts/mc_data_need.py`, seed 20260930, 300 paths x 120 rows. It measures the
+failure mode 428 asserted: **the naive zero-default rule silently passes 25.00% of
+truly-short rows; the shipped rule passes 0.00%.** False-shortfall rate 0.00%, so
+the table does not refuse everything.
+
+Then the two plants were run against it. The interval-blind plant went RED as
+designed. **The DEFAULTING plant — read an unreadable interval as daily, which is
+exactly what `freshness.assess` does — went GREEN, and it should not have.**
+
+The reason is not arithmetic. **Every declared floor currently resolves to the same
+number at every interval it governs**, so `governing()` returns 504 everywhere and
+defaulting an unreadable interval to daily changes no shortfall. Criterion (a) had
+nothing to detect.
+
+**So `INTERVAL_UNREADABLE` costs nothing numerically today**, exactly as `G25`'s
+ladder repriced nothing on the day it shipped, and it starts costing the moment one
+interval's floor differs from another's — which is the interval-blind finding's own
+remedy, so the two are one issue seen from both ends. Recorded rather than enjoyed
+as a green.
+
+**Criterion (e) was added after the first run and dated in the gate's docstring**,
+with the four original criteria unchanged: the same rules under a synthetic need
+table whose floors differ. The defaulting rule silently passes 17.02% there; the
+shipped rule still passes 0.00%. Both plants now go RED.
+`test_every_declared_floor_currently_coincides_so_the_interval_costs_nothing` pins
+the coincidence so it cannot end silently, and says in its docstring to retire it
+when a per-interval floor is declared.
+
+### THE REGRESSION MY BUILD CAUSED, AND WHY THE CHECK WAS RIGHT
+
+`tests/test_health_full_assurance.py::test_same_day_rerun_appends_no_duplicate_findings`
+broke. **Attributed by reverting only my tracked change and re-running**, rather
+than reasoned about: it passed without the wiring.
+
+**The cause is a one-run lag that was always there.** `run_full_assurance` reads
+`night` back from the harness ledger BEFORE the guarded sections run, and
+`mechanical_findings` consumes `night`. So a guarded section's receipts reached the
+findings inlet only on the FOLLOWING run. Every pre-existing guarded section
+tolerated that because none of them files at once. `HC-DQ-6.shortfall` is RED on the
+live cache and is **the first guarded-section receipt that files at once**, so it
+appeared as a new finding on a same-day re-run.
+
+**Nothing about the check was changed.** The wiring hands the receipts to the inlet
+directly — `graded_this_run` — which is what makes `_data_need`'s own *"runs BEFORE
+the work-order machine"* comment true. They are deliberately NOT added to `night`,
+because `night` also feeds the words-and-percentages body and the graded count,
+where a second copy would double-count. Verified: run 1 files 40 findings including
+`F-MECH-GROUNDED-HC-DQ-6.shortfall`, run 2 files 0.
+
+### THE SECOND FAILURE IS THE ESTATE MOVING, NOT ME — AND IT IS DECISION-RELEVANT
+
+`tests/test_opportunity_disposition.py::test_the_live_replay_shows_fifteen_at_detection_not_twenty_two`
+fails, and **it fails with my change reverted**, so it is not mine.
+`data/health/opportunity_traces.jsonl` was appended by a daemon during this session
+and the newest replay now reads **detection 16, regime 5** where the row recorded
+15 and 6. The total is unchanged at 22, so one opportunity moved one stage EARLIER.
+
+That test's own docstring says *"If this changes, the row's conclusion about the
+bottleneck should be re-read."* **It is not edited here.** The figure traces to
+`data/health/opportunity_list.json`, which is fix class I — Hussain's list, never
+self-scraped — and the shift makes detection MORE of the bottleneck, not less.
+Filed as a register row rather than silently re-baselined.
+
+### TWO CLAIMS OF THE HANDOVER'S OWN, REFUTED BY MEASURING THEM
+
+**1. The CHF/ZAR within-window caveat is wrong.** The dated note under addendum 445
+states *"60 samples are not 60 independent observations... the effective sample size
+is a small multiple of one."* Measured against the 60 counted samples already in
+`data/health/ibkr_quote_spreads.jsonl`, Geyer initial-positive-sequence estimator:
+
+      rho lag1..lag5   0.220  0.032  -0.200  0.117  0.121
+      first non-positive rho at lag 3 (~45 seconds)
+      sum of positive rho 0.2525  ->  **ESS = 39.9 of 60**
+      naive SE(mean) 0.0251 bps   ESS-corrected SE(mean) 0.0309 bps
+
+**Two-thirds of nominal, not a small multiple of one**, and lag-1 autocorrelation of
+0.220 is mild rather than strong. The within-window mean is pinned to about +/- 0.06
+bps at 2 SE. **Its own limit, stated:** at n=60 each autocorrelation estimate
+carries SE about 0.13, so rho-1 is only ~1.7 SE from zero and the ESS figure is
+itself imprecise; the defensible claim is "roughly 40, and certainly not 1 to 3."
+
+**Why this matters and is not a debating point.** 445's caveats 2 (liquid-hours
+lower bound) and 3 (top-of-book depth) **survive untouched** — they concern
+BETWEEN-window and depth variation, which this run cannot speak to. So the further
+windows `G17` waits on are needed for **session coverage, not precision on the
+median**, which makes the remaining measurement small and well-defined instead of
+open-ended.
+
+**2. The gateway is not wedged and is not authenticated either.** 445 records it
+wedged with empty bodies. At 13:57 UTC on 2026-09-29 it read
+`authenticated: true, established: true, connected: true, competing: false`, Build
+10.49.1b. At 12:13 UTC on 2026-09-30 it reads `authenticated: false`. So the
+handover's diagnosis was already stale when written, and the current state is an
+ordinary expired session. `X03 CP-LOGIN` is what it waits on.
+
+### GRADED RESEARCH, AND WHAT COULD NOT BE OBTAINED
+
+Stated per R1 rather than dressed up. **This session's WebSearch budget was
+exhausted (400/400) before any search ran**, and SSRN, JSTOR and ams.org all
+returned 403 to direct fetch, so **no grade-A primary source was obtainable.** One
+citation was confirmed from the authors' own software repository: the EDGE estimator
+is Ardia, Guidotti and Kroencke, *Journal of Financial Economics* 161: 103916
+(2024), estimating the root-mean-square effective spread and requiring a minimum of
+three observations. That page makes **no** accuracy comparison against Roll,
+Corwin-Schultz or Abdi-Ranaldo, so no fetched source supports a ranking — and none
+is needed, because addendum 326's ~20 bps measured noise floor is this estate's own
+grade-D evidence and is what condemns the registered 20.37.
+
+**So `D06` deliberately does NOT derive its floors from a formula.** Deriving
+required history from a detectable-Sharpe argument (Lo's standard error, MinBTL, the
+deflated Sharpe) is the obvious next step and none of those primaries could be
+reached, so the row does what it actually asks: it COLLECTS the floors, attributes
+each to the consumer that imposes it, and NAMES what nobody declared. Deriving them
+is a separate row with its own research, and conflating the two would be building
+past the evidence.
+
+### ONE FINDING CARRIED FORWARD FOR `G23`, NOT BUILT
+
+`G23 CP-RELOOK` reads startable and is not. Its `Blocked on` says *"nothing — but
+SEQUENCED AFTER the cost reductions"*; the real obstruction is structural and
+undeclared: **no park state exists for a creation cell at all.** The creation loop
+never calls the cost registry (a flat per-class constant at
+`scripts/loop_background.py`), `adaptive_apex/research/judge.py`'s state vocabulary
+has no NOT-SURE member, `adaptive_apex/research/trial_registry.py`'s `TrialType` is
+a closed enum whose widening is declared a governance act, and
+`adaptive_apex/prospecting/cost_coverage.py` records that `G09 CP-FABRIC-COST` was
+not built because the fabric's 120 targeted instruments and the registry's 10 priced
+ones are DISJOINT. Addendum 380 arm 1 measured that zero historical cells clear even
+the optimistic end of their own band. **So the rescue set is empty and there is no
+band to read.** Recorded in the row per the register's own re-ordering rule rather
+than built against nothing.
+
+**Also carried, on R-2's reconciliation:** `G23`'s pin 2, *"an inconclusive look
+leaves the cell parked and the budget intact"*, and the sequential-testing
+literature's rule that every look spends type-I error budget, are not in conflict —
+they count different things. There must be **two counters**: an ALLOWANCE (how many
+times a cell may be re-looked, which pin 2 rightly protects) and a TRIALS COUNT
+(what the inference must deflate for, which every look increments). Today there is
+one, and `effective_trials` is derived purely from the grid sweep, so a naive relook
+gets its second look free — which is arm 3's measured 1.44x inflation. Graded B: the
+attribution to Pocock, O'Brien-Fleming and Lan-DeMets is textbook-standard but was
+read from a tertiary page, not the papers. It is pre-registered for `G23`'s MC gate,
+not leaned on.
+
+RULINGS: none resolved and none raised. Two register rows filed —
+`D07 HC-OPP-DRIFT` for the detection-stage shift, engineering-owned once the figure
+is re-ruled, and the undeclared `G09` dependency recorded on `G23`. Six decisions
+remain open on Hussain's track exactly as addendum 445 left them (`G26`, `X18`,
+`X19`, `X20`, `X21`, `X02`), and **none was taken here**: `X19`/`X20`/`X21` are
+registration acts on the footing 267 and 324 were registered on, `G26` and `X02` are
+governance, and no engineering work in this addendum waits on any of them.
+
+FILES. `adaptive_apex/health/data_need.py` (new — `Need`, `Row`, `DECLARED_NEEDS`,
+`interval_of`, `needs_for`, `governing`, `assess`, `scan`, `tally`,
+`undeclared_names`, `need_line`, `grade`); `adaptive_apex/health/full_assurance.py`
+(`_data_need` registered before `_mechanical_findings`, the `graded_this_run` inlet
+fix, the report line); `tests/test_data_need.py` (new, 24 tests);
+`scripts/mc_data_need.py` (new, five pre-registered criteria, two plants proven
+RED); vault `05-build/open-items.md` (`D06` BUILT, `D07` filed, `G23`'s blocker
+recorded); `MILESTONE_LEDGER.md` (this addendum).
+
+
+*Dated note on this addendum, 2026-09-30, the same day, on the findings inlet
+(append, not an edit to the text above):* **the fix described above was too wide, it
+broke two further checks, and the correction is the boundary rather than the
+mechanism.**
+
+The section above says the data-need receipts are handed to the findings inlet so the
+RED files in the run that produced it. Done unconditionally, that broke
+`tests/test_health_receipt_findings.py::test_words_grade_the_nights_receipts_and_the_page_says_so`
+and `::test_a_standing_red_cuts_one_order_and_a_rerun_adds_nothing`. **Both were
+right to break.** Each plants a controlled three-receipt world and asserts the
+conditions arising from it; injecting a live finding made an isolated check depend on
+undeclared `data/cache/` state — a check whose result would change when the 49 short
+rows were filled. That is the flake class this estate keeps paying for, and it is
+worse than the lag it was fixing.
+
+**Neither check was edited.** The boundary now drawn: **a caller that SUPPLIES
+`night_receipts` owns the night's grading, and the section does not gate-crash it.**
+The injection happens only on the read-back path — the only path where the lag
+actually causes the duplicate-findings defect, because that is the path where run
+two's `night` is a superset of run one's.
+
+**THE LIMITATION THIS LEAVES, STATED RATHER THAN CLOSED.** The nightly
+(`scripts/run_health_checker.py`) passes `night_receipts=receipts`, so **on the
+production path `HC-DQ-6.shortfall` files on the next run that reads it back, one day
+late.** Closing it means producing these receipts in the runner's own list; doing it
+in both places would append them to the ledger twice. That is a follow-on row and
+not a silent gap — it is carried in the code comment, in
+`test_the_shortfall_RED_is_graded_in_the_SAME_run_ON_THE_READ_BACK_PATH`'s docstring,
+and here.
+
+**What this cost and what it is worth recording for:** the first fix was verified
+against `tests/test_data_need.py` and `tests/test_health_full_assurance.py` only —
+the two files the failure pointed at — and not against the file that owns the
+mechanism it changed. **A fix to a shared inlet is verified against the inlet's own
+tests, not against the tests that reported the symptom.** The full suite is what
+caught it, which is the ordering rule working as intended rather than a near miss.
+
+**SUITE after the correction: `tests/test_data_need.py` 24 passed;
+`tests/test_health_receipt_findings.py` and `tests/test_health_full_assurance.py`
+green; full-suite figures in the commit.**

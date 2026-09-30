@@ -745,6 +745,58 @@ def run_full_assurance(run_on: str, root: str = ".",
         return rs
     guarded("loop learning stages 3-5, filling / self / cross (item 14)",
             _loop_stages)
+
+    def _data_need():
+        # HC-DQ-6 (register D06, addendum 428): data HELD against data
+        # REQUIRED, one row per (instrument, interval). The estate had four
+        # readings of the HAVE side and no declaration of the NEED side, so
+        # nothing could be diffed. GROUNDED rather than CAPABILITY because
+        # a series short of the floor its own consumer enforces is a RED
+        # condition and the H34 cap refuses RED under CAPABILITY.
+        # Runs BEFORE the work-order machine so a persistent shortfall
+        # files through the mechanical inlet (part 1b).
+        from .data_need import (REPORT_BASENAME as _DN_REPORT,
+                                grade as grade_need)
+        rs, meta = grade_need(
+            root, run_on,
+            report_path=os.path.join(health_root, _DN_REPORT))
+        v9_lines["data_need"] = meta["line"]
+        # ON THE READ-BACK PATH ONLY, and the boundary is the whole point.
+        #
+        # `night` is read back from the ledger BEFORE the guarded sections
+        # run (line ~208), so a guarded section's receipts reach
+        # `mechanical_findings` only on the FOLLOWING run. Every other
+        # guarded section tolerates that because none of them files at once.
+        # HC-DQ-6's shortfall is RED on the live cache and is the first that
+        # does, which is how the lag became visible: it surfaced as a NEW
+        # finding on a same-day re-run and correctly broke
+        # `test_same_day_rerun_appends_no_duplicate_findings`.
+        #
+        # So on the read-back path the receipts are handed to the inlet
+        # directly. **When a caller SUPPLIES `night_receipts` they own the
+        # night's grading and this section must not gate-crash it** — two
+        # tests in `tests/test_health_receipt_findings.py` plant a controlled
+        # three-receipt world and assert the conditions arising from it, and
+        # injecting a live finding there made an isolated check depend on
+        # undeclared cache state. That is the flake class this estate keeps
+        # paying for, so the boundary is drawn rather than the checks edited.
+        #
+        # STATED LIMITATION, not hidden: the nightly
+        # (`scripts/run_health_checker.py`) DOES pass `night_receipts`, so on
+        # that path this RED files on the next run that reads it back, one
+        # day late. Closing that means producing these receipts in the
+        # runner's own list, which is a follow-on row — doing it here as well
+        # would append them to the ledger twice.
+        #
+        # They are never added to `night` itself: `night` also feeds the
+        # words-and-percentages body and the graded count, where a second
+        # copy would double-count.
+        if night_receipts is None:
+            graded_this_run.extend(rs)
+        return rs
+    graded_this_run: List[CheckReceipt] = []
+    guarded("data HAVE vs NEED, per (instrument, interval) (HC-DQ-6)",
+            _data_need)
     guarded("layer map (provisional, H65)", _layer_map)
     def _mechanical_findings():
         # R-HC-VIS fix 2 (2026-09-17) — THE GAP, NAMED: receipts from the
@@ -759,7 +811,8 @@ def run_full_assurance(run_on: str, root: str = ".",
         history = (_ledger_rows if _ledger_rows is not None
                    else HarnessLedger(root=health_root).receipts())
         history = [r for r in history if r.run_on != run_on]
-        found, tally = mechanical_findings(night, history)
+        found, tally = mechanical_findings(
+            list(night) + graded_this_run, history)
         section_state.setdefault("findings", []).extend(found)
         v9_lines["mechanical_findings"] = tally
         return []
@@ -869,6 +922,8 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(f"COST DRIFT (measured vs registry): {v9_lines['cost_drift']}")
     if "loop_stages" in v9_lines:
         lines.append(f"LOOP LEARNING STAGES (item 14 S3-S5): {v9_lines['loop_stages']}")
+    if "data_need" in v9_lines:
+        lines.append(v9_lines["data_need"])
     if "layer_map_status" in v9_lines:
         lines.append(f"LAYER MAP: {v9_lines['layer_map_status']}")
     # HC-CAP: ONCE per run, measured or explicitly unmeasured — never the

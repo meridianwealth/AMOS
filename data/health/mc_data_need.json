@@ -1,0 +1,22 @@
+{
+ "p_hidden": 0.25,
+ "paths": 300,
+ "red": [],
+ "results": {
+  "divergent_floor_arm": {
+   "default_to_daily_silent_pass_rate": 0.17023394723743157,
+   "note": "criterion (e), added 2026-09-30: the real table's floors all coincide at 504, so the interval-default hazard is invisible against it",
+   "shipped_silent_pass_rate": 0.0,
+   "truly_short": 28126
+  },
+  "interval_blind_rows": 18050,
+  "naive_silent_pass_rate": 0.24997875053123672,
+  "not_short": 12470,
+  "shipped_false_shortfall_rate": 0.0,
+  "shipped_flag_rate": 1.0,
+  "shipped_silent_pass_rate": 0.0,
+  "truly_short": 23530
+ },
+ "rows_per_path": 120,
+ "seed": 20260930
+}
