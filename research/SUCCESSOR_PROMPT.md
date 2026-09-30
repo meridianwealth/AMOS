@@ -692,3 +692,61 @@ beside them.
 Baseline: sweep **427/0**, audit GREEN, dead_code GREEN, check_contract GREEN at
 1.12.0, mc_render **GREEN PR1–PR25**, walk **GREEN at 1600 and 390**. Next: F15,
 F17, F26/F27, F55.
+
+*Dated update, 2026-09-30, eighth session (OneClick addenda 456, 457; build order
+addenda 43, 44):* **the walk went RED on an unchanged HEAD, and the gate was
+wrong — in a way that was HIDING defects, not inventing them.**
+
+`tokens.js` cut a token's context as 28 **characters** either side and stripped
+the digits only afterwards, so a neighbouring number's digit width displaced
+letters and moved the skeleton of the token beside it. Since `mc_walk` matches a
+base token to the perturbed renders **by that key**, a token whose key moved read
+as *"bound"* and was never listed. `staticNums` **1120 → 1283** on the same
+unchanged page: **one static figure in eight was being excused because a number
+near it changed width.** Both baselines re-recorded, all eight plants RED,
+`--mc` GREEN, and `--selftest` now pins five invariants through the real
+`findingsFor` path — two of which are RED on the old code.
+
+**The lesson worth carrying forward, and it is the one the last handover tried to
+give me:** *first ask whether the gate is right.* It is not enough to reproduce
+on HEAD. Read what the check CLAIMS about itself and test that claim directly —
+the false invariant was written in a comment and in `R-F40-walker.md` §11, in
+plain words, and had been wrong since the day it was written.
+
+**F17 is REFUTED, not done, and the next session should not re-scope it.** The row
+asked for a module ↔ spec-component map. Measured before building: the two
+derivable channels reach 32 of 50 components between them, and of the **6 that
+both reach, only 2 share a single module** — well below the ≈0.73 precision the
+traceability literature already calls insufficient for automation. The reason is
+architectural: **a component is graded from its RECORD.** `monitors.WIRINGS` maps
+each of the fifty to the store its receipt is judged against, and a store is
+written by a handful of modules, so the other ~400 parts are invisible to
+component grading **by construction, not by omission.** The fifty component
+receipts can never be a PART-coverage ladder however the map is built.
+
+Built instead: `health/component_implementation.py` — candidate links carrying
+their own disagreement rate, and the two omissions NAMED (18 of 50 components no
+module can be joined to; 421 of 496 parts no component names). Nothing emitted:
+a fourth ladder on `L.partCoverage` needs CR-044, which is **itself unsigned**,
+and stacking an unsigned change on an unsigned change is how a contract stops
+meaning anything. **One ruling waits on Hussain** — close F17 as refuted and
+re-label the receipts as *record* coverage (the default, implemented, re-opens
+nothing), or commission a hand-vetted declaration, which re-opens H35a's
+*"derive-never-hand-maintain, H35a's rule"*.
+
+**Two traps that cost me time, both cheap to avoid.** A `RULINGS:` / `FILES.`
+line must be **line-initial and unbolded** — `**RULINGS:**` matches nothing, and
+addendum 456 went in red because of it before `test_done_index.py` caught it on
+457. And a non-ASCII character in an addendum TITLE crashes
+`tools/verify_citations.py` on its own console echo *after* verifying, which
+reads like a failure and is not.
+
+**The OneClick suite is not a fixed baseline while the other session is working.**
+Measured three times this session with no OneClick change from me: 2 failing at
+19:38, **3 at 19:55** — the third being a duplicate addendum number `{454}` that
+appeared between two runs. Subtract theirs before attributing anything.
+
+Baseline: sweep GREEN, audit GREEN, dead_code GREEN, check_contract GREEN at
+1.12.0, mc_render GREEN PR1–PR25, walk **GREEN at 1600 (1,281 sites) and 390
+(1,107 sites)** — re-baselined deliberately for the key-format change, each
+followed by an immediate re-run at zero drift. Next: **F14, F18**, then F26/F27.
