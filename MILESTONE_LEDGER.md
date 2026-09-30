@@ -52998,3 +52998,33 @@ re-recorded. Re-read done and recorded in `adaptive_apex/scenarios/decline_stale
 capabilities; the four findings are "present and wrong", not "absent", and go to the
 register, not the surface). `VERIFIED_ON` moved to 2026-09-30. That file is added to
 the FILES line above by this note.
+
+## Addendum 448 — discrimination MEASURED on one population: today's judge refuses four of five true Sharpe-0.5 edges, no single-holdout hurdle can hold FDR at 5% on 1,100 bars, and the proposed build (pooling, pool-wide deflation, anytime-valid forward evidence) reaches zero false pass at the price of a three-year admission lag (2026-09-30)
+
+**SUITE: unchanged from 447 — no test file touched; one script and one artifact added.**
+
+Hussain: "run a monte carlo first to understand how well our system will handle
+discretion after folding the build in." `scripts/mc_discrimination.py`, seed 20260930:
+400 worlds per edge level (60 for the SPA arm), block bootstraps of six real cached
+series, edge planted at annualised Sharpe 0 / 0.25 / 0.5 / 0.75 / 1.0, dev/holdout
+3,300/1,100 — the loop's own split. Arms: the judge's two statistical doors as today,
+PSR baseline, DSR at N_eff 2/20/200, Ledoit–Wolf, pooling across K=8 instruments,
+anytime-valid forward vs the tester's peeked fixed-n habit, Harvey–Liu FDR hurdle, and
+the build JOINTLY. Calibration: baseline null pass 6.2%. Snooping plant (best of
+eight variants chosen on the scored window): 11.2% null pass, RED. The first plant
+(append the dev window to the scored series) came back GREEN because it leaks nothing;
+replaced and the replacement recorded in the docstring.
+
+Headline figures are on the fault-log row `CL-65`, which this addendum points to
+rather than restates; `artifacts/mc_discrimination.json` is the record. Two things
+worth the ledger's own words: **the tester's practice of re-evaluating a fixed-n
+interval every cycle passes 22.8% of edge-free worlds over six years** — the
+anytime-valid boundary holds 2.8% on the same worlds; and **no PSR hurdle exists on
+this n that holds FDR at 5% at a 10% prior**, so the pass list's honesty cannot come
+from a threshold.
+
+RULINGS: none resolved; three raised on `CL-65` — the miss-to-false-pass cost ratio,
+the smallest effect of interest, and whether a three-year admission lag is acceptable.
+
+FILES. `scripts/mc_discrimination.py` (new); `artifacts/mc_discrimination.json` (new);
+vault `05-build/open-items.md` (`CL-65`); `MILESTONE_LEDGER.md` (this addendum).
