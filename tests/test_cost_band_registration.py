@@ -150,11 +150,14 @@ def test_every_other_schedule_is_still_unresolved():
     for s in reg.schedules:
         (resolved if not s.unmeasured_uncertainty else unresolved).append(
             f"{s.instrument_id}@{s.version}")
-    assert len(reg.schedules) == 13
+    assert len(reg.schedules) == 14
     assert sorted(resolved) == ["BTC-USD@2", "XRP-USD@1"], resolved
-    assert len(unresolved) == 11
+    assert len(unresolved) == 12
     assert "MXNZAR.FOREX@2" in unresolved, (
         "G16 measured its spread, not its band")
+    assert "CHFZAR.FOREX@2" in unresolved, (
+        "G17 measured its spread FROM QUOTES, which is a better basis than "
+        "G16's bars and still not a measured band — no fx depth feed exists")
 
 
 def test_slippage_is_not_unmeasured_it_is_correctly_zero():

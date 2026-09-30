@@ -93,7 +93,15 @@ def test_the_counts_per_form_are_measured_not_assumed(registered):
     # NINE as of 2026-09-26: MXNZAR gained a dated v2 (addendum 441, `G16`).
     # A re-registration does not change the FORM — a percentage of notional is
     # still a percentage of notional — which is the factoring holding up.
-    assert len(by[base.NOTIONAL_FORM]) == 9, sorted(
+    # TEN as of 2026-09-30: CHFZAR gained a dated v2 (addendum 452, `G17`),
+    # its spread MEASURED from the venue's own realtime quotes rather than
+    # estimated from bars. **The form is unchanged for the second time, and by
+    # a bigger change of basis than G16's** — quotes rather than a different
+    # bar estimator — which is the factoring holding up again. A count that
+    # tracks registrations rather than forms is what this test exists to be:
+    # if a future registration ever DID change the form split, this is where
+    # it would show.
+    assert len(by[base.NOTIONAL_FORM]) == 10, sorted(
         s.schedule_id for s in by[base.NOTIONAL_FORM])
     assert len(by[base.PER_SHARE_FORM]) == 4, sorted(
         s.schedule_id for s in by[base.PER_SHARE_FORM])

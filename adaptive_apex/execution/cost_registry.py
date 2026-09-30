@@ -1210,6 +1210,49 @@ FX_ROLL15M_RECORDED = date(2026, 9, 26)      # the registry carried it
 FX_MXNZAR_ROLL15M_BPS = 6.00
 FX_MXNZAR_ROLL15M_BAND_BPS = 0.5662
 
+#: `G17 CP-FX-CHFZAR` (2026-09-30, ledger addendum 452). The date CHFZAR's
+#: Corwin-Schultz v1 stops applying and the MEASURED figure begins.
+#:
+#: **THE SAME KNOWLEDGE-BOUNDARY CAVEAT AS G16's ABOVE APPLIES**, and here it
+#: is sharper: CHFZAR's spread did not change on 2026-09-29, it was measured
+#: for the first time. v1's 20.37 was never a spread — addendum 326 measured
+#: the Corwin-Schultz family's noise floor at around 20 bps on volatile names,
+#: so **20.37 is indistinguishable from the estimator's own noise.** It is an
+#: artefact, not a badly-measured figure, which is why the correction is 15.6x
+#: and not a refinement.
+FX_CHFZAR_QUOTE_EFFECTIVE = date(2026, 9, 29)   # the first realtime window
+FX_CHFZAR_QUOTE_RECORDED = date(2026, 9, 30)    # the registry carried it
+
+#: PROVENANCE: **measured**, from the venue's own realtime quotes — IBKR
+#: IDEALPRO, conid 208558349, field 6509 grading every counted sample
+#: REALTIME. Three windows, 152 samples, computed by
+#: `execution/quote_windows.band_for`:
+#:
+#:     2026-09-29 11:36-11:51 UTC   n=60   median 1.152   ESS 39.9
+#:     2026-09-30 13:16-13:31 UTC   n=59   median 1.453   ESS  9.1
+#:     2026-09-30 14:42-14:50 UTC   n=33   median 1.383   ESS 31.3   truncated
+#:
+#:   point 1.309 bps — the pooled mean of the three window means, each
+#:   weighted equally because the thing averaged over is SESSIONS.
+#:
+#:   band 0.181 bps — the BETWEEN-WINDOW sd, not the within-window sampling
+#:   error. Measured, between-window variation is about 3.5x the largest
+#:   within-window SE (0.052), so a band from sampling error would read as
+#:   precision the measurement does not have. Same principle as G16's choice
+#:   of the wider dispersion test, reached from the other direction.
+#:
+#: **STATED GAPS, and they are why this stays interim by evidence grade.**
+#: All three windows fall between 11:36 and 15:00 UTC — the European and US
+#: sessions. **No Asian-hours window exists**, and a CHF cross is at its
+#: tightest in European hours, so 1.309 is closer to a lower bound on the day
+#: than to its average. The third window is TRUNCATED at 33 of 60 samples (the
+#: gateway session dropped); its 33 samples are every one realtime and
+#: two-sided, so it is a short window rather than a broken one, and the
+#: truncation is carried rather than hidden. Top-of-book only, at sizes of
+#: 500K to 2M, which suits this estate's notional and says nothing about depth.
+FX_CHFZAR_QUOTE_BPS = 1.309
+FX_CHFZAR_QUOTE_BAND_BPS = 0.181
+
 #: (instrument_id, cs_spread_bps) — the CS figures above, pinned by
 #: tests/test_cost_registry_fx_conformance.py.
 FX_CROSS_SPREADS = (
@@ -1473,6 +1516,52 @@ def build_default_registry() -> CostRegistry:
                     "measured spread on an instrument the estate may not be "
                     "able to trade is still a measured spread, and the routing "
                     "gap is CP-FX-IDENTITY (Y06), behind the login.")))
+        elif inst == "CHFZAR.FOREX":
+            # `G17 CP-FX-CHFZAR` (addendum 452): v1 CLOSES where the MEASURED
+            # v2 opens. CHFSGD stays untouched and is `G18`'s -- and is now
+            # also `G26`'s, since positive enumeration on the authenticated
+            # gateway found CHF.SGD does not exist at this venue at all.
+            reg.register(fx_cross_ibkr_interim(
+                inst, spread, effective_to=FX_CHFZAR_QUOTE_EFFECTIVE))
+            reg.register(fx_cross_ibkr_interim(
+                inst, FX_CHFZAR_QUOTE_BPS, version="2",
+                effective_from=FX_CHFZAR_QUOTE_EFFECTIVE,
+                recorded_at=FX_CHFZAR_QUOTE_RECORDED,
+                spread_band_bps=FX_CHFZAR_QUOTE_BAND_BPS,
+                # the spread is MEASURED from the venue's own realtime quotes,
+                # so it leaves the unmeasured set; slippage and impact stay,
+                # there being no fx depth feed
+                unmeasured=("slippage", "market_impact"),
+                extra_gaps=(
+                    "SPREAD MEASURED 2026-09-29/30 (G17, addendum 452): "
+                    "IBKR IDEALPRO realtime quotes, conid 208558349, three "
+                    "windows and 152 samples, every counted sample graded "
+                    "REALTIME by the venue's own field 6509. Pooled 1.309 bps "
+                    "against v1's Corwin-Schultz 20.37 -- 15.6x too wide. "
+                    "**v1 WAS NEVER A SPREAD**: addendum 326 measured that "
+                    "estimator family's noise floor at around 20 bps on "
+                    "volatile names, so 20.37 is indistinguishable from the "
+                    "estimator's own noise. Roll-15m's 3.58 is 2.7x too wide "
+                    "and far closer. PROVISIONAL pending confirmation, on the "
+                    "footing addendum 267 and 324 were registered on.",
+                    "NO ASIAN-HOURS WINDOW EXISTS. All three windows fall "
+                    "between 11:36 and 15:00 UTC, the European and US "
+                    "sessions, and a CHF cross is tightest in European hours. "
+                    "So 1.309 is nearer a LOWER BOUND on the day than its "
+                    "average, and the band's 0.181 bps is the spread across "
+                    "three sessions that exclude the thinnest ones. Closing "
+                    "this needs one Asian-hours window, not more samples: "
+                    "between-window variation measured 3.5x the largest "
+                    "within-window SE, so precision is not the binding limit.",
+                    "ONE WINDOW IS TRUNCATED at 33 of 60 samples -- the "
+                    "gateway session dropped mid-run, which it did four times "
+                    "on 2026-09-30. Its 33 samples are every one realtime and "
+                    "two-sided, so it is a short window and not a broken one, "
+                    "and it is carried rather than dropped because the "
+                    "sampler's partial-run write exists for exactly this.",
+                    "TOP OF BOOK ONLY, at bid and ask sizes of 500K to 2M. "
+                    "That suits this estate's notional and is not a claim "
+                    "about depth; depth is CP-IMPACT-MEASURED (Y05).")))
         else:
             reg.register(fx_cross_ibkr_interim(inst, spread))
     for inst, spread, band, _basis in US_EQUITY_TIERED_SPREADS:   # 2026-09-22

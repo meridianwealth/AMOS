@@ -495,7 +495,17 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
     # one: the spread did not change that day, the estate's measurement did,
     # and the registry cannot express a retroactive correction (G06's recorded
     # limitation, addendum 432).
-    assert len(schedules) == 13
+    # FOURTEEN as of 2026-09-30 (G17 CP-FX-CHFZAR, ledger addendum 452):
+    # CHFZAR.FOREX v2, its spread MEASURED at 1.309 bps from the venue's own
+    # realtime quotes — IBKR IDEALPRO, three windows, 152 samples, every
+    # counted sample graded REALTIME by field 6509 — against v1's
+    # Corwin-Schultz 20.37, which is 15.6x too wide. Unlike MXNZAR's v2 this
+    # is not a better estimator beating a worse one: addendum 326 measured the
+    # Corwin-Schultz family's noise floor at around 20 bps on volatile names,
+    # so v1's 20.37 was never a spread at all, it was the estimator's own
+    # noise. v1 CLOSES 2026-09-29 where v2 opens, so a September 11th lookup
+    # still resolves to 20.37. Same knowledge-boundary caveat as MXNZAR's.
+    assert len(schedules) == 14
     versioned = {(s.schedule_id, s.version) for s in schedules}
     assert versioned == {
         ("FX_MXNZAR_IBKR_INTERIM_UNMEASURED", "2"),
@@ -510,6 +520,7 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
         ("USEQ_ATEYY_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
         ("FX_CHFSGD_IBKR_INTERIM_UNMEASURED", "1"),
         ("FX_CHFZAR_IBKR_INTERIM_UNMEASURED", "1"),
+        ("FX_CHFZAR_IBKR_INTERIM_UNMEASURED", "2"),
         ("FX_MXNZAR_IBKR_INTERIM_UNMEASURED", "1"),
     }
 

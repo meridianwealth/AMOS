@@ -929,6 +929,42 @@ def surface() -> tuple:
 #: DOUBLE_SEND, DIVERGED — addendum 447 F1–F4, pinned as `test_FINDING_*`). A
 #: decline says "absent"; these say "present and wrong". They go to the register
 #: as rows, on Hussain's say-so, not into this surface.
+#: ═══════ RE-READ 2026-09-30, SECOND TODAY — `execution/quote_windows.py`
+#: ARRIVED (`G17 CP-FX-CHFZAR`, addendum 452) ═══════
+#:
+#: **HARVEST: NIL, and the category is the same one the first re-read of today
+#: names.** The module turns the quote sampler's rows into WINDOWS and windows
+#: into a cost BAND. It is a measurement aggregate consumed by
+#: `execution/cost_registry.py`, and nothing else imports it.
+#:
+#: **What was scanned, and the decline set here is BOUNDED, which makes this
+#: cheap rather than a sampling exercise.** Nine classifications carry a reason
+#: of the "Apex lacks X" form — `_NOT_REGISTRABLE`'s C1, C3, C4 and
+#: `_DEMOTED`'s A1-2, A1-3, A5-3, B3-1, G2-4, J1-1 — and every reason and
+#: evidence note in `apex_harness_m11.py` was scanned for spread, quote,
+#: liquidity, effective sample and autocorrelation language.
+#:
+#: **ONE HIT, and it stays declined: C3.** *"No liquidity-state concept. Apex
+#: reads `spread_bps` off a market event but declares no liquidity regime and
+#: specifies no response to one."* Both limbs survive `quote_windows` intact.
+#: The module computes what a spread WAS over a past window, for pricing a
+#: registered schedule; it declares no liquidity regime, defines no states, and
+#: specifies no response to one. **A module that measures a quantity more
+#: honestly does not create a REGIME over that quantity**, and C3's decline is
+#: about the regime, not the number. This is the same category error the first
+#: re-read of today names: a decline of the form "Apex lacks X" cannot be
+#: discharged by a thing that measures X.
+#:
+#: The other eight are unrelated on their face — C1 and C4 are market-regime
+#: and uncertainty-reason declarations, and the six demoted ones turn on oracle
+#: and injection mechanics rather than on any capability this module supplies.
+#:
+#: **What DID change, stated so nobody reads this as "nothing moved".**
+#: CHFZAR.FOREX now carries a measured v2 at 1.309 bps against v1's 20.37, so
+#: every scored scenario pricing that cross prices it 15.6x cheaper. That is a
+#: REPRICING of scenarios already scored, not a harvest of declined ones, and
+#: the combined re-scoring it belongs to is `X21`'s and `G21`'s. No decline
+#: moves either way on it.
 VERIFIED_ON = "2026-09-30"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -998,6 +1034,7 @@ VERIFIED_SURFACE = (
     "execution/live_kraken_adapter.py",
     "execution/live_order_router.py",
     "execution/quote_coverage.py",   # arrived 2026-09-26, harvest NIL
+    "execution/quote_windows.py",    # arrived 2026-09-30, harvest NIL
     "execution/spread_estimate.py",
     "execution/venue_fee_adapter_base.py",   # arrived 2026-09-26, harvest NIL
     "execution/venue_fee_factory.py",        # arrived 2026-09-26, harvest NIL

@@ -163,16 +163,148 @@ def test_v2_discloses_the_re_measurement_and_the_routing_gap():
     assert "no symbol for MXN.ZAR" in gaps or "trade_via" in gaps
 
 
-def test_the_other_two_crosses_are_deliberately_untouched():
+def test_the_remaining_cross_CHFSGD_is_deliberately_untouched():
     """*"EACH CROSS IS AN INDEPENDENT STEP. Do them one at a time, suite after
-    each"* — because each one's blast radius is measured alone. CHFZAR is `G17`
-    and CHFSGD is `G18`."""
-    for inst, spread in (("CHFZAR.FOREX", 20.37), ("CHFSGD.FOREX", 11.51)):
-        rows = [s for s in build_default_registry().schedules
-                if s.instrument_id == inst]
-        assert len(rows) == 1 and rows[0].version == "1"
-        assert rows[0].spread_bps == spread
-        assert rows[0].effective_to is None
+    each"* — because each one's blast radius is measured alone.
+
+    **NARROWED 2026-09-30 (addendum 452): this read "the other TWO crosses" and
+    covered CHFZAR, which `G17` has now re-registered.** The clause was not
+    deleted and it was not weakened — CHFSGD is still exactly one version at
+    11.51 with an open end, and that is still the thing worth pinning. Renamed
+    by function identity so the change is visible in the name rather than
+    hidden inside a passing test.
+
+    CHFSGD is `G18`'s — and is now also `G26`'s, because positive enumeration
+    on the authenticated gateway found CHF.SGD does not exist at IBKR at all
+    (addendum 445). Measuring a spread for a pair the venue cannot trade is not
+    worth doing, so this row may well be retired by a governance act rather
+    than by a measurement.
+    """
+    rows = [s for s in build_default_registry().schedules
+            if s.instrument_id == "CHFSGD.FOREX"]
+    assert len(rows) == 1 and rows[0].version == "1"
+    assert rows[0].spread_bps == 11.51
+    assert rows[0].effective_to is None
+
+
+# --------------------------------------------------------------------------
+# G17 CP-FX-CHFZAR — the spread MEASURED from the venue's own realtime quotes
+# --------------------------------------------------------------------------
+
+CHFZAR_V2_EFFECTIVE = date(2026, 9, 29)
+CHFZAR_QUOTE = 1.309
+CHFZAR_BAND = 0.181
+
+
+def _chfzar(version):
+    return next(s for s in build_default_registry().schedules
+                if s.instrument_id == "CHFZAR.FOREX" and s.version == version)
+
+
+def test_chfzar_v1_is_CLOSED_where_v2_opens_and_neither_is_overwritten():
+    v1, v2 = _chfzar("1"), _chfzar("2")
+    assert v1.spread_bps == 20.37, "the artefact is RETAINED, not corrected"
+    assert v1.effective_to == CHFZAR_V2_EFFECTIVE
+    assert v2.effective_from == CHFZAR_V2_EFFECTIVE
+    assert v2.effective_to is None
+    assert v2.spread_bps == pytest.approx(CHFZAR_QUOTE)
+
+
+def test_a_september_11th_lookup_still_reads_the_OLD_chfzar_figure():
+    """The record of what past decisions were actually charged survives.
+
+    This is the whole reason a correction is a new dated version rather than an
+    edit: `resolve()` raises on two schedules covering one date, so the registry
+    structurally cannot express a retroactive fix (G06's limitation, addendum
+    432). Rewriting v1 in place would destroy the evidence that cells were
+    refused at 20.37.
+    """
+    s = _chfzar("1")
+    assert s.covers(date(2026, 9, 11), date(2026, 10, 1))
+    assert not _chfzar("2").covers(date(2026, 9, 11), date(2026, 10, 1))
+
+
+def test_the_re_registration_is_a_15x_cost_reduction():
+    assert 20.37 / CHFZAR_QUOTE == pytest.approx(15.6, abs=0.1)
+
+
+def test_v2s_spread_is_MEASURED_so_it_leaves_the_unmeasured_set():
+    assert "spread_cost" in _chfzar("1").unmeasured_uncertainty
+    assert "spread_cost" not in _chfzar("2").unmeasured_uncertainty
+    # and the rest stay: there is no fx depth feed
+    assert set(_chfzar("2").unmeasured_uncertainty) == {
+        "slippage", "market_impact"}
+    assert _chfzar("2").spread_spread_bps == pytest.approx(CHFZAR_BAND)
+
+
+def test_v2_discloses_that_v1_WAS_NEVER_A_SPREAD_and_names_every_gap():
+    """The disclosure that matters is not the size of the correction.
+
+    It is that 20.37 sat inside its own estimator's measured noise floor
+    (~20 bps on volatile names, addendum 326), so v1 was an artefact rather
+    than a badly-measured figure. A reader who thinks a better estimator beat a
+    worse one will draw the wrong lesson about the other bar-based figures.
+    """
+    gaps = " ".join(_chfzar("2").stated_gaps)
+    assert "6509" in gaps and "REALTIME" in gaps
+    assert "NEVER A SPREAD" in gaps
+    assert "PROVISIONAL" in gaps
+    assert "NO ASIAN-HOURS WINDOW" in gaps, "the session gap is NAMED"
+    assert "TRUNCATED" in gaps, "the short window is disclosed, not hidden"
+    assert "TOP OF BOOK ONLY" in gaps, "not a claim about depth"
+
+
+def test_the_registered_figure_is_what_the_window_module_computes():
+    """The registry's constant is not an independently-typed number.
+
+    It is what `execution/quote_windows.band_for` produces from the sampler's
+    own store. If the two drift — someone edits the constant, or the window
+    rules change — this fails rather than letting a hand-typed figure sit in
+    the registry looking measured.
+    """
+    import json
+    import os
+    from adaptive_apex.execution import quote_windows as qw
+    store = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "data", "health", "ibkr_quote_spreads.jsonl")
+    if not os.path.exists(store):
+        pytest.skip("no quote-spread store in this environment")
+    rows = [json.loads(l) for l in open(store, encoding="utf-8") if l.strip()]
+    windows = qw.windows_for(rows, "CHFZAR.FOREX")
+    if len(windows) < qw.MIN_WINDOWS:
+        pytest.skip("the store no longer holds the registered windows")
+    band = qw.band_for(windows)
+    assert round(band.pooled_mean_bps, 3) == pytest.approx(CHFZAR_QUOTE,
+                                                           abs=5e-4)
+    assert round(band.between_window_sd_bps, 3) == pytest.approx(CHFZAR_BAND,
+                                                                 abs=5e-4)
+
+
+def test_a_single_window_registration_is_REFUSED():
+    """The pin this row adds beyond G16's, and it is the one that was paid for.
+
+    Addendum 445 had one 60-sample window reading 1.152 bps and DECLINED to
+    register it, because the honest provenance was "one liquid-hours window on
+    one day". That refusal was a judgement a person made; this makes it a
+    property of the code, so the next session cannot register a one-window
+    figure by simply not thinking about it.
+    """
+    import json
+    import os
+    from adaptive_apex.execution import quote_windows as qw
+    store = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "data", "health", "ibkr_quote_spreads.jsonl")
+    if not os.path.exists(store):
+        pytest.skip("no quote-spread store in this environment")
+    rows = [json.loads(l) for l in open(store, encoding="utf-8") if l.strip()]
+    windows = qw.windows_for(rows, "CHFZAR.FOREX")
+    if not windows:
+        pytest.skip("the store no longer holds a CHFZAR window")
+    with pytest.raises(qw.QuoteWindowMisuse) as exc:
+        qw.band_for(windows[:1])
+    assert "one liquid-hours window on one day" in str(exc.value)
 
 
 def test_the_class_wide_paper_figure_has_NOT_followed_yet():

@@ -89,7 +89,7 @@ def test_the_point_is_still_available_and_is_exactly_the_registrys_total():
 
 # ───────────────────────────────── the measured finding
 
-def test_eleven_of_thirteen_are_still_unresolved_and_which_two_are_not():
+def test_twelve_of_fourteen_are_still_unresolved_and_which_two_are_not():
     """**UPDATED 2026-09-26 WITH THE REASON, as this test's own instruction
     required** (addendum 440, `G15 CP-BAND`).
 
@@ -106,6 +106,15 @@ def test_eleven_of_thirteen_are_still_unresolved_and_which_two_are_not():
     measured COMPONENT is not a measured BAND, and conflating them is exactly
     the error this module exists to prevent.
 
+    **UPDATED AGAIN 2026-09-30 (addendum 452, `G17 CP-FX-CHFZAR`):** fourteen
+    schedules, twelve unresolved, and still only the same TWO resolve. CHFZAR
+    v2 carries a spread band MEASURED from the venue's own realtime quotes —
+    the first component width in this registry derived from quotes rather than
+    from bars — and it is **still unresolved**, for exactly MXNZAR v2's reason:
+    no fx depth feed exists, so its slippage and impact are unmeasured. That
+    two successive rows both measured a spread and both stayed unresolved is
+    the distinction holding, not a failure to improve.
+
     When the count changes again, update it with the reason in the same way.
     """
     reg = build_default_registry()
@@ -116,10 +125,10 @@ def test_eleven_of_thirteen_are_still_unresolved_and_which_two_are_not():
         key = f"{s.instrument_id}@{s.version}"
         (unresolved if set(s.unmeasured_uncertainty) & set(cs.BANDED_COMPONENTS)
          else resolved).append(key)
-    assert len(reg.schedules) == 13
+    assert len(reg.schedules) == 14
     assert sorted(resolved) == ["BTC-USD@2", "XRP-USD@1"], sorted(resolved)
-    assert len(unresolved) == 11, sorted(unresolved)
-    for closed in ("BTC-USD@1", "MXNZAR.FOREX@1"):
+    assert len(unresolved) == 12, sorted(unresolved)
+    for closed in ("BTC-USD@1", "MXNZAR.FOREX@1", "CHFZAR.FOREX@1"):
         assert closed in unresolved, (
             f"{closed} is a CLOSED period and keeps its unmeasured mark")
     # **AND MXNZAR v2 IS STILL UNRESOLVED, which is the whole distinction.**
