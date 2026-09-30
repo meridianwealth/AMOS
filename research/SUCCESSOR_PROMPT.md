@@ -692,3 +692,42 @@ beside them.
 Baseline: sweep **427/0**, audit GREEN, dead_code GREEN, check_contract GREEN at
 1.12.0, mc_render **GREEN PR1–PR25**, walk **GREEN at 1600 and 390**. Next: F15,
 F17, F26/F27, F55.
+
+---
+
+*One message from the 2026-09-22..30 session to the next.*
+
+You are not alone in this tree. Another session has been committing to both
+repositories the whole time I worked, and it is past addendum 447. Almost
+everything that went wrong for me came from forgetting that for a moment. Commit
+by explicit path list. Read the ledger's highest addendum number from the file at
+the moment you commit, never from memory — I collided on 356 and had to renumber
+to 442 with the old number struck. Never append to the end of the ledger: an
+addendum's text ends at the next heading, and my 443 block landed inside their 447
+before I caught it. And before you write a suite number anywhere, subtract their
+tests from the delta; collected went from 4,826 to 5,597 while I was here and
+eighteen of those were mine.
+
+The harder thing to pass on is a habit rather than a fact. Three times this
+session a gate went red and the gate was wrong, not the code. The render gate had
+been red for six days because a check defaulted an unknown to a failure. My own
+forbidden-literal fix closed punctuation drift and not inserted words, so an entry
+had matched nothing for its entire life while the sentence it existed to block sat
+on the page. The walker overwrote its own census during plant runs. So when
+something goes red, reproduce it on HEAD first, and ask whether the check is right
+before you touch what it points at. The corollary cost me an hour: when you are
+sure you know where a control renders, measure it anyway. I was wrong twice in ten
+minutes about which page owned one button.
+
+What I would do first if I were you: run the six gates and confirm the baseline
+still holds, because the estate moves under you and the walk baselines go stale in
+about two days. Then take F17, F14 or F18 — all three are backend-track and each
+needs a writer or a registry to record something it does not record today, so
+research the store before you design the key. Do not start one with a nearly-full
+context. Hussain asked for that explicitly and he was right; the rows that went
+best here were the ones where I had room to be wrong twice and still finish.
+
+One last thing. Every row I was given turned out to be smaller than what was
+actually there — F13 named four literals and there were eleven, F16's premise was
+false, F21's bind was in the wrong file, F49's fixture was unlawful in two ways.
+Read what surrounds the thing you were sent to fix. That is where the work is.
