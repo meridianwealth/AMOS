@@ -53028,3 +53028,74 @@ the smallest effect of interest, and whether a three-year admission lag is accep
 
 FILES. `scripts/mc_discrimination.py` (new); `artifacts/mc_discrimination.json` (new);
 vault `05-build/open-items.md` (`CL-65`); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 449 — exception handling MEASURED against injected faults: the creation fetch path wastes 17.6% of its requests and is throttled 3,839 times a world re-asking what cannot answer; the live order path spends 58% of its ticks blocked and orphans 1,194 venue orders in 300 worlds because every exception is one exception (2026-09-30)
+
+**SUITE: unchanged from 447 — no test file touched; one script and one artifact added.**
+
+Hussain: "research on robust exception handling methods. break test your proposed
+components and compare it with the estate via monte carlo." Inventory first
+(`grep`, not recollection): **199 broad `except` blocks, 53 of which swallow;
+174 typed exception classes; retry/backoff only under `data_vendors/`**
+(`http_client.py`: 3 attempts, capped backoff, honours Retry-After — used by the
+EODHD daily adapter, NOT by `market_data`'s intraday and Kraken paths, which call
+`urllib` bare); `response_taxonomy.py` (REFUSAL / THROTTLE / QUOTA / FAULT) read only
+by the health SLO; `order_rejection.py` (PERMANENT / TRANSIENT / AMBIGUOUS) called
+only by the scenario harness; `live_kraken_adapter._private_request` raises a bare
+`RuntimeError` for every venue error; the real adapters carry no `is_healthy`, so
+`LiveBot._mark_adapter_unhealthy` sets nothing. In the creation ledger **38,408 of
+163,090 progress rows carry an exception; 1,538 cells hit the same exception ten or
+more times, worst 151** — a permanent failure retried every sweep with no memory.
+
+`scripts/mc_exception_handling.py`, seed 20260930, 300 worlds. Two arenas, the same
+fault streams for both policies. Rates a priori and stated; the MC ranks, it does not
+predict.
+
+**ARENA 1 — creation fetch path** (300 cells x 60 sweeps; 15% permanently absent,
+outages p=0.05 lasting 1–3 sweeps, throttle at 250 requests/sweep). ESTATE as
+measured vs PROPOSED (classify by the estate's own taxonomy; park a 404; honour
+Retry-After under a 10% per-vendor retry budget; capped exponential backoff with full
+jitter across sweeps; per-vendor breaker at 5 consecutive faults, half-open probe):
+
+      policy     requests  useful  waste   throttled  recover(sweeps)  false-permanent
+      estate       18,839  11,660  17.6%      3,839        1.0              0
+      proposed     13,995  12,816   6.1%        349        1.4              0
+
+26% fewer requests, 10% more useful fetches, 91% fewer throttles; the price is 0.4 of
+a sweep in recovery and 1.1 stalled sweeps per world, which is what backoff costs and
+is stated as such.
+
+**ARENA 2 — the order path through the REAL `LiveBot`** (200 ticks a world; faults at
+submit: timeout-after-accept 3%, rate limit 5%, unavailable 3%, unavailable-after-
+accept 2%, insufficient funds 2%, malformed 1%). ESTATE faithful to the wiring (no
+health latch; blocked until the runner's every-twelfth-cycle reconcile clears the gate
+whatever the report says — 447 F3) vs PROPOSED (a harness-level wrapper: classify by
+Kraken's published vocabulary; PERMANENT -> REJECTED and back to FLAT; TRANSIENT ->
+up to 3 retries with the SAME client order id, which the venue dedupes; AMBIGUOUS ->
+query by id and adopt; breaker at 3 consecutive transients; latch cleared by a probe):
+
+      policy     orders  orphaned venue orders  blocked at end  stall
+      estate     21,774        1,194                 235/300     58.2%
+      proposed   55,510            0                   0/300      0.0%   (1,804 adopted by id; 1,270 permanent refusals, no latch)
+
+**Two plants, both RED:** the proposed arm retrying without the client order id
+produces 55 double sends in 20 worlds; the proposed arm parking a throttle as a 404
+parks 41.7 healthy cells a world. The first metric for double sends compared world
+totals and could not see the estate's cross-tick double (a lost order honoured, the
+gate cleared, a fresh order next tick); replaced by the per-decision delta AND the
+orphan count, both recorded in the docstring so neither is reinstated.
+
+**What the research graded A says and the MC confirms on our own paths:** classify
+before you act (Kraken's published error list is the vocabulary; a timeout is
+AMBIGUOUS, never TRANSIENT — `order_rejection.py` already rules this); retry only
+idempotent operations, with a key; capped backoff with jitter and a per-client retry
+budget (Google SRE ch. 22: 10%; layered retries amplify 4^3 = 64x); a breaker that
+fails fast and probes; and crash-only recovery (Candea & Fox: durable state, idempotent
+recovery, no clean-shutdown path) — which the estate's `restart_recovery.py` already
+argues for and its adapters do not yet have.
+
+RULINGS: none resolved and none raised; the rows are proposed in the session, not
+filed.
+
+FILES. `scripts/mc_exception_handling.py` (new); `artifacts/mc_exception_handling.json`
+(new); `MILESTONE_LEDGER.md` (this addendum).
