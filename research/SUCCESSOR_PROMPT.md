@@ -695,6 +695,119 @@ F17, F26/F27, F55.
 
 ---
 
+# SESSION HANDOVER — charter UI track, 2026-09-22 to 2026-09-30
+
+Everything is committed. Both trees are clean apart from a bytecode cache file, live
+daemon state, and the concurrent session's artefacts. Nothing is unpushed.
+
+## Where you are
+
+Seven engineering rows were named. **Four are done: F49, F55, F19, F20.** Three remain,
+all backend-track: **F17** (a module-to-component map), **F14** (sub-day crew activity),
+**F18** (a structured counterfactual allocation table). Each needs a writer or registry to
+record something it does not record today.
+
+Earlier in the same session: F24, F53, F25, F8, F13, F16, F21, F15.
+
+## Your baseline, measured 2026-09-30
+
+| Gate | State |
+|---|---|
+| sweep | GREEN, 430 checks |
+| charter audit | GREEN |
+| dead_code | GREEN, 9 shadowed definitions, none unreachable |
+| check_contract, live and fixture | GREEN at 1.12.0, 71 required keys |
+| mc_render | GREEN PR1-PR25 (last run at the F19 commit; the page has not changed since) |
+| walk, 1600px and 390px | GREEN, re-baselined 2026-09-30 at 1,478 and 1,288 |
+| OneClick suite | 5,590 passed, 7 skipped, **1 failing and it is not ours** |
+
+That one failure is `tests/test_opportunity_disposition.py`, committed by the concurrent
+session on 2026-09-26. It pins a live replay at 15 detections and the estate now shows 16.
+Their test, their live-data pin.
+
+## The five things that will cost you if you do not know them
+
+**You are not alone in this tree.** A concurrent session commits to the same repositories
+continuously and is now past addendum 447. Three consequences, each of which bit me. Commit
+by explicit path list, never `git add -A`. Read the ledger's highest addendum number at
+commit time, never from memory - I collided on 356 and had to renumber to 442 with the old
+number struck. And never append to the end of the ledger: an addendum's text ends at the
+next heading, and my 443 block landed inside their 447 before I moved it.
+
+**A suite delta is not evidence about your change** until you subtract theirs. Collected
+went from 4,826 to 5,597 during this session; eighteen of those are mine.
+
+**Every addendum from 402 onward needs a `RULINGS:` line and a `FILES.` line.** That
+convention postdates this session's start, so mine lacked them until the index test said so.
+
+**Patch scripts go through Write, never a heredoc.** Backslashes and backticks get eaten.
+The sweep's body is a template literal, so a backtick in a comment terminates it and a lone
+regex escape arrives with its backslash stripped.
+
+**Anchors in the page are mixed.** Some spans carry the literal six characters of a unicode
+escape, others the real character. Check each one; assert the count before you replace.
+
+## What the gates taught me about gates
+
+Three separate times, a gate was wrong rather than the code.
+
+The render gate had been red for six days because PR2 defaulted an unknown to a failure when
+the adapter had not yet run. I reproduced it on the committed page first, which is the only
+reason it was never blamed on my work. **Reproduce on HEAD before you attribute.**
+
+My own forbidden-literal fix closed punctuation drift and not inserted words, so one entry
+had matched nothing for its whole life. The sentence it existed to keep out was still on the
+page.
+
+The walker wrote its census during plant runs, so a census committed after the usual plant
+sweep carried the planted finding.
+
+**When a gate goes red, the first question is whether the gate is right.**
+
+## What is waiting on Hussain
+
+Signatures for **CR-046, CR-047, CR-048**. Rulings on **F26** (delete the dossier report card
+or key it to the learner cards), **F51** (the H41 thresholds no longer fit the estate's
+volume), **F52** (five gap classes with no process root). And **F10**, the one elevated
+`Stop-Process` I cannot run.
+
+**F27 is open and is a change request, not a build** - the page's offline fixture still
+carries eight invented learner rows, and a fixture key is a contract key.
+
+## Where the UI track lives
+
+All of this is in the **charter** repository, which is a separate repo from OneClick and is
+not granted by CLAUDE.md. You need both open.
+
+| What | Where |
+|---|---|
+| **The build order - the F-rows, what is open, and the order** | `research/UI_BUILD_ORDER.md` |
+| The defect register - every B-row, with its measurement | `research/UI_BROKEN_LIST.md` |
+| The running successor note - gate commands and per-session baselines | `research/SUCCESSOR_PROMPT.md` |
+| Charter law, the CR list and their signature state | `CHARTER.md` |
+| Change requests, one file each | `contract/changes/` |
+| The contract and its reference ledger | `contract/l.schema.json`, `contract/fixtures/L.golden.json` |
+| The page itself | `ui/apex_v107.html` |
+| Per-row research notes | `research/R-F13-home-literals.md`, `research/R-F16-shadowed-definitions.md`, `research/R-F21-lesson-resolution-join.md`, `research/R-F55-verdicts-and-stamps.md`, `research/R-F40-walker.md` |
+
+**Read the build order bottom-up.** It is append-only and the newest entry wins. The last is
+**addendum 42**, which closes F20 and carries the order from here: F17, F14, F18, then
+Hussain's rows, then the four remaining learners and the ten-page walk.
+
+The gates, all run from the charter root:
+
+    node scripts/sweep.js
+    node scripts/charter_audit.js
+    node verify/dead_code.js
+    python scripts/check_contract.py            # and --fixture
+    node verify/research/mc_render.js           # ~10 min
+    node verify/walk/mc_walk.js                 # and --width 390
+
+The OneClick side of the same work is recorded in `MILESTONE_LEDGER.md`, addenda 351-355 and
+442-443.
+
+---
+
 *One message from the 2026-09-22..30 session to the next.*
 
 You are not alone in this tree. Another session has been committing to both
