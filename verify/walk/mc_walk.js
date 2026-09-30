@@ -47,7 +47,7 @@ const claims = require("./lib/claims");
 const contradictions = require("./lib/contradictions");
 const headings = require("./lib/headings");
 const verdictsLib = require("./lib/verdicts");
-const { tokens, isIdentifier, skeleton } = require("./lib/tokens");
+const { tokens, isIdentifier, skeleton, skelAt } = require("./lib/tokens");
 
 const argv = process.argv.slice(2);
 const has = f => argv.includes(f);
@@ -77,6 +77,9 @@ const PAGES = (val("--pages", "") || "").length ? val("--pages", "").split(",") 
 const LENSES = (val("--lenses", "") || "").length ? val("--lenses", "").split(",")
                                                  : ["owner", "engineer", "scholar", "investor", "family"];
 const SEP = " :: ";
+// The identity a numeric finding CARRIES, appended to its display text. Double-spaced around the marker so
+// it cannot collide with the single-spaced " · " the pages render inside their own copy.
+const SITE = "  ·  #";
 
 // ---------------------------------------------------------------- plants
 let uiBackup = null;
@@ -232,15 +235,18 @@ function findingsFor(base, pertA, pertB, L) {
   const idx = provenance.leafIndex(L);
   const unsourcedSet = new Set();
   for (const u of provenance.unsourced(base.text, L)) {
-    unsourcedSet.add(u.tok + "@" + skeleton(u.ctx));
-    f.unsourced.push(u.tok + "  ·  " + u.ctx);
+    unsourcedSet.add(u.tok + "@" + u.skel);
+    f.unsourced.push(u.tok + "  ·  " + u.ctx + SITE + u.skel);
   }
   if (pertA && pertB) {
     // Anchored on the context SKELETON (the alphabetic characters a perturbation cannot change), never on
     // the bare value: a "0" elsewhere on the page must not make every "0" read static. And required under
     // BOTH perturbations: "clone" catches a literal (no original value survives it), "copy" clears a
     // legitimate count of a sub-category (which moves only when unperturbed members are added).
-    const keyOf = t => t.tok + "@" + skeleton(t.ctx);
+    // `t.skel` and not `skeleton(t.ctx)`: the character window was displaced by a neighbouring number's
+    // digit width, so a literal beside a moving figure matched nothing in the perturbed renders and was
+    // excused as bounded — a false NEGATIVE, measured (tokens.js, R-F17-walker-sitekey.md §2).
+    const keyOf = t => t.tok + "@" + t.skel;
     const afterA = new Set(); for (const t of tokens(pertA.text)) afterA.add(keyOf(t));
     const afterB = new Set(); for (const t of tokens(pertB.text)) afterB.add(keyOf(t));
     for (const t of tokens(base.text)) {
@@ -250,7 +256,7 @@ function findingsFor(base, pertA, pertB, L) {
       if (isIdentifier(t)) continue;            // an id, not a figure
       if (unsourcedSet.has(key)) continue;      // already listed, once is enough
       if (!provenance.isSourced(t, idx)) continue;
-      f.staticNums.push(t.tok + "  ·  " + t.ctx);
+      f.staticNums.push(t.tok + "  ·  " + t.ctx + SITE + t.skel);
     }
   }
   for (const c of base.controls) {
@@ -270,6 +276,10 @@ function findingsFor(base, pertA, pertB, L) {
 // text around it. A re-emit moves values at sites already known; a new site is a new finding.
 function siteKey(kind, item) {
   if (kind === "unsourced" || kind === "staticNums") {
+    // The identity travels ON the item, after SITE: re-deriving it from the display context cannot be
+    // done digit-proof, because the display context is itself a character window (tokens.js).
+    const at = item.lastIndexOf(SITE);
+    if (at >= 0) return item.slice(at + SITE.length);
     const ctx = item.split("  \u00b7  ").slice(1).join("  \u00b7  ");
     return skeleton(ctx) || item.replace(/[0-9]/g, "");
   }
@@ -286,14 +296,84 @@ function siteKey(kind, item) {
   return item.replace(/[0-9]+/g, "#");
 }
 
+// `unsourced` and `staticNums` are ONE site class for identity. Which of the two a site lands in is
+// decided by `provenance.isSourced`, a VALUE-COINCIDENCE test (a literal 2 reads sourced on any night some
+// served leaf happens to equal 2), so the list a site appears in moves with the data while the site does
+// not. Measured 2026-09-30: 15 of 25 "new" findings were an identical page|lens and skeleton already in
+// the baseline under the other kind. The walker LISTS, never grades, so the grading is not the identity;
+// the full text, including which list, stays in the census for reading.
+const NUMSITE = "numsite";
+const foldKind = k => (k === "unsourced" || k === "staticNums") ? NUMSITE : k;
+
 function flatten(census) {
   const out = new Set();
-  for (const key in census) for (const kind in census[key]) for (const item of census[key][kind]) out.add(key + SEP + kind + SEP + siteKey(kind, item));
+  for (const key in census) for (const kind in census[key]) for (const item of census[key][kind]) out.add(key + SEP + foldKind(kind) + SEP + siteKey(kind, item));
   return out;
+}
+
+// -------------------------------------------------------- site-key self-test
+// Five invariants of the numeric site key, asserted through the REAL findingsFor / flatten path rather
+// than against the helper, so a future edit that stops threading `t.skel` fails here. Deterministic,
+// seedless and browserless: it is a property of the key, not of a render. Four of the five FAIL on the
+// code as it stood on 2026-09-30 (research/R-F17-walker-sitekey.md §2-§3); the fifth is the guard against
+// over-repairing, which the fold could have broken.
+//
+// Run:  node verify/walk/mc_walk.js --selftest
+function selfTest() {
+  const R = [];
+  const say = (ok, what) => { R.push([ok, what]); };
+  const render = text => ({ text, controls: [], sections: [], err: null, overflow: 0 });
+  // One served leaf, value 340: the literal 214 beside it is sourced by nothing.
+  const L = { screened: 340 };
+  const f = (b, a, c) => findingsFor(render(b), render(a), render(c), L);
+  const listed = (fin, tok) => [...fin.staticNums, ...fin.unsourced].some(x => x.split("  ·  ")[0] === tok);
+
+  const B  = "the crew screened 214 of 340 instruments today across every venue";
+  const A1 = "the crew screened 214 of 9999 instruments today across every venue";  // width 3 -> 4
+  const C1 = "the crew screened 214 of 8888 instruments today across every venue";
+  const A2 = "the crew screened 214 of 999 instruments today across every venue";   // width unchanged
+  const C2 = "the crew screened 214 of 888 instruments today across every venue";
+
+  // 1. THE FALSE NEGATIVE. A literal no render changed must be listed, even when its NEIGHBOUR's digit
+  //    width moves. This is the one the shipped check missed.
+  say(listed(f(B, A1, C1), "214"),
+      "a literal beside a number whose digit width changes is listed");
+  // 2. CONTROL. The same literal beside a same-width neighbour was already listed; it must stay listed,
+  //    which is what isolates the cause to width rather than to the value.
+  say(listed(f(B, A2, C2), "214"),
+      "the same literal beside a same-width neighbour is still listed");
+  // 3. NO FALSE POSITIVE BOUGHT. The served 340 genuinely moves and must NOT be listed as static.
+  say(!f(B, A1, C1).staticNums.some(x => x.split("  ·  ")[0] === "340"),
+      "a served number that moves is not listed as static");
+  // 4. IDENTITY UNDER A RE-EMIT. Two renders differing ONLY in a served number's digit WIDTH must produce
+  //    the same site set - the invariant R-F40 section 11 claimed and the character window did not hold.
+  //    Sourcedness is held fixed (the leaf follows the value), because a number that stops matching a leaf
+  //    gains a finding OF ITS OWN and that is the check working, not the identity moving. Getting this
+  //    wrong is how a repair reads as broken: the first spelling of this invariant varied the width AND
+  //    the sourcedness together and failed for the second reason (2026-09-30).
+  const one = findingsFor(render(B), render(A1), render(C1), { screened: 340 });
+  const wide = B.replace("340", "77777");
+  const two = findingsFor(render(wide), render(A1), render(C1), { screened: 77777 });
+  const s1 = flatten({ "x|owner": one }), s2 = flatten({ "x|owner": two });
+  say([...s2].every(x => s1.has(x)) && [...s1].every(x => s2.has(x)),
+      "a re-emit that changes only a served digit width adds no site and removes none");
+  // 5. NOT BLINDED. Two different sentences that share a tail must stay two sites - the guard on the
+  //    fold and on the letters window, which both widen what "the same site" means.
+  const P = "loops with fresh progress 3 of the creation loop today";
+  const Q = "venues with fresh progress 3 of the creation loop today";
+  say(skelAt(P, P.indexOf("3"), 1) !== skelAt(Q, Q.indexOf("3"), 1),
+      "two distinct sentences do not collapse to one site");
+
+  for (const [ok, what] of R) console.log((ok ? "PASS  " : "FAIL  ") + what);
+  const bad = R.filter(r => !r[0]).length;
+  if (bad) { console.error("SITE-KEY RED — " + bad + " of " + R.length + " invariant(s) broken"); return 1; }
+  console.log("SITE-KEY GREEN — " + R.length + " invariants hold (digit-proof identity, folded numeric kinds)");
+  return 0;
 }
 
 // ---------------------------------------------------------------- main
 (async () => {
+  if (has("--selftest")) bye(selfTest());
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); bye(1); }
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: WIDTH, height: 1000 } });

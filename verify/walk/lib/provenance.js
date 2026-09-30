@@ -43,7 +43,10 @@ function isSourced(t, idx) {
 // -> [{tok, ctx}] of unsourced tokens in the rendered text
 function unsourced(text, L) {
   const idx = leafIndex(L);
-  return tokens(text).filter(t => !isSourced(t, idx)).map(t => ({ tok: t.tok, ctx: t.ctx }));
+  // `skel` travels with the token: it is the site's identity (tokens.js), and dropping it here is what
+  // forced mc_walk to re-derive an identity from the DISPLAY string, which it cannot do digit-proof.
+  return tokens(text).filter(t => !isSourced(t, idx))
+                     .map(t => ({ tok: t.tok, ctx: t.ctx, skel: t.skel }));
 }
 
 module.exports = { leafIndex, isSourced, unsourced };
