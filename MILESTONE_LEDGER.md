@@ -53955,3 +53955,164 @@ FILES. `scripts/plant_strategies.py` (new); `artifacts/planted_strategies.json` 
 `data/plants/verdicts_20260930.jsonl` (new — the sealed record; the 24 series and the
 two scratch pools are regenerable from the seed and left untracked);
 `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 456 — the WALKER's site key was not digit-proof and the cost was a FALSE NEGATIVE: one static figure in eight was silently excused as "bounded" because a number NEAR it changed width, `staticNums` 1120 → 1283 on the same unchanged page (2026-09-30)
+
+**A CHECK REPAIR, not a build, and committed as its own act** — R3 forbids
+repairing a check in the same act as a build, so nothing was built alongside it.
+Found by running the six charter gates on an **unchanged HEAD** as the first act
+of the session, before starting F17.
+
+**Route taken before the claim was made (R4).** Step 1, our own cached data: the
+census and baseline this repo already carries. Step 2, the failing thing's own
+docstring: `R-F40-walker.md` §11 and `tokens.js`'s comment on `skeleton`, which
+is where the false invariant is written down. Step 4, who CONSUMES the value:
+`mc_walk.js`'s `keyOf`, which is what turned a cosmetic-looking key into a missed
+defect. The claim's file and quote are attached below, per R4's form requirement.
+
+**WHAT WENT RED.** The 2026-09-30 handover records the walk as GREEN at both
+widths, re-baselined that day at 1,478 and 1,288 sites. With no change of any
+kind in either repository the 1600px walk read `WALK RED — 25 NEW finding(s)`.
+The handover's own standing instruction applies: *"When a gate goes red, first
+ask whether the gate is right. Reproduce on HEAD before you attribute."*
+
+**DEFECT 1 — the context window is cut in CHARACTERS, then stripped of digits.**
+`verify/walk/lib/tokens.js:17` cuts `ctx` as **28 characters** either side of the
+token; `skeleton` removes the non-alphabetic characters only *afterwards*. So
+digits inside the window DISPLACE letters. The comment above `skeleton` claimed
+the opposite — *"what the perturbation CANNOT change (it changes digits, appends
+a marker and shifts dates)"* — and `R-F40-walker.md` §11 rests the whole baseline
+on it: *"the alphabetic skeleton of the surrounding text — which neither a
+perturbation nor a re-emit can change"*. Both are false.
+
+Measured, and isolated to WIDTH rather than to value — the third row is the
+control that makes this a measurement:
+
+| render | `skeleton(ctx)` for the token `214` |
+|---|---|
+| `…screened 214 of 340 instruments today…` | `hecrewscreenedofinstrumentstodayac` |
+| `…screened 214 of 9999 instruments today…` (3→4 digits) | `thecrewscreenedofinstrumentstodaya` |
+| `…screened 214 of 999 instruments today…` (width unchanged) | `hecrewscreenedofinstrumentstodayac` |
+
+One extra digit shifted the 34-letter window by exactly one letter.
+
+**WHY IT IS A MISSED DEFECT AND NOT DRIFT.** `mc_walk.js` matches a base token to
+the two perturbed renders by that same key, and a token whose key moved is read
+as *"it moved under one of them: bound"* and is **never listed**. The literal
+`214` — which no render changed and no served key sources — was excused by the
+shipped check. **Measured on the live page set: `staticNums` 1120 → 1283, +163,
+one static figure in every eight**, while `unsourced` stayed at 428 exactly as
+predicted (that check never used the perturbation match). The gate whose whole
+job is *"is any of it invented?"* was missing 12.7% of the answer.
+
+**DEFECT 2 — the KIND was part of the identity, and the kind is data-dependent.**
+15 of the 25 "new" findings had an identical `page|lens` and an identical skeleton
+to a baseline entry under the *other* kind (e.g. `look|owner :: unsourced ::
+teslaviewonlybbgooglequity` became `… :: staticNums :: …`). The two kinds are
+mutually exclusive by construction, so a flip means `provenance.isSourced`
+changed for that token — and `isSourced` is a **value-coincidence** test, so a
+literal `2` reads *sourced* on any night some served leaf happens to equal 2. The
+list a site appears in moves with the data while the site does not, and the
+walker **lists, never grades**, so the grading cannot be the identity.
+
+**THE REPAIR.** `skelAt` removes the non-letters **before** the window is cut, so
+no number's width can displace a letter, with `|` separating the two sides so a
+site cannot borrow its neighbour's tail (`span = 24` letters, **chosen a priori**
+— the character window was 28 and letters are the majority of rendered text; it
+is an identity, not a measurement, and nothing was tuned against the finding
+count). `skel` travels on every token and on the finding itself, so the identity
+is never re-derived from the display string. `flatten` folds `unsourced` and
+`staticNums` into one site class. `skeleton` is retained and struck in place with
+the dated note, because the non-numeric kinds are keyed on their own text.
+
+**THE SELF-TEST, AND WHY NOT A PLANT.** `node verify/walk/mc_walk.js --selftest`
+asserts five invariants through the **real `findingsFor` and `flatten` path**, so
+an edit that stops threading `skel` fails here instead of passing quietly:
+(1) a literal beside a number whose digit width changes is listed — **RED before
+the repair**; (2) the same literal beside a same-width neighbour is still listed
+— the control; (3) a served number that moves is not listed as static — no false
+positive bought; (4) a re-emit that changes only a served digit width adds no
+site and removes none — **RED before the repair**; (5) two distinct sentences do
+not collapse to one site — the guard on over-repairing. A browser plant is the
+wrong shape here and the reason is recorded: a plant proves the pipeline reacts
+to a defect **on the page**, and this defect is in the pipeline's own identity
+function, which no page can exercise deliberately.
+
+**A FINDING ABOUT MY OWN METHOD, KEPT.** Invariant 4's first spelling varied the
+served number's width *and* its sourcedness together and failed — for the second
+reason, not the first, because a number that stops matching a leaf gains a
+finding of its own, which is the check working. Read as "the repair is wrong" it
+would have sent me after a defect that was not there; read as noise it would have
+been deleted. It is written into the test body so the next session does not have
+to rediscover it.
+
+**WHAT THE REPAIR DOES NOT FIX, STATED.** The remaining 10 of the 25 (`strat` and
+`analytics`, five lenses each) are **not** a gate defect: they are numbers
+embedded in a served PROSE string — `2 · looser 2 · tighter 2 · 28 rows pre-date
+value persistence`, where `pre-date` is in no page literal. The site identity for
+such a number *is* the prose, and served prose changes with the estate's
+condition. A deliberate re-baseline is the designed response. **This class was
+not absorbed by this session's re-baseline**: it is recorded here and in
+`research/R-F17-walker-sitekey.md` §6 as a standing class, and it is why the walk
+baselines go stale in about two days — a cost this repair does not change.
+
+**VERIFICATION.** `--selftest` GREEN, 5 invariants. 1600px re-baseline 1,281
+sites, immediate re-run **GREEN, 0 new 0 gone**; 390px re-baseline 1,107 sites
+(`unsourced` 373 · `staticNums` 1074), re-run **GREEN, 0 new 0 gone**. **All
+eight plants RED**, each on its own run (literal-date 2, static-number 2, toast 1,
+claim 2, heading 1, overflow 1, verdict 1, stamp 1). `--mc 3` **GREEN — the
+finding set is identical under every perturbation**. Sweep, charter audit,
+dead_code and check_contract (live and fixture) all still GREEN.
+
+**WHY THE SITE COUNT FELL WHILE THE FINDING COUNT ROSE** — a falling site count
+is the shape of a blinded gate, and here it is not. 1600px: findings 1548 → 1711
+(+163), sites 1478 → 1281 (−197). The fold merges each site that appeared under
+both kinds; the letters window merges the several character-window spellings of
+one site into one. Fewer, more stable identities over more findings. Invariant 5
+is the asserted guard that the merging did not go one step further.
+
+**TWO STATED GAPS.** The 390px `staticNums` count before the repair was never
+measured this session (the handover records only the site count, and site counts
+are not comparable across a key-format change), so **the +163 is 1600px only and
+is not assumed to carry across widths**. And whether any of the 163 newly-listed
+figures is a legitimately derived or zero-valued number rather than a literal is
+**not claimed**: `R-F40-walker.md` §9 limitations 1 and 3 apply to all 163 exactly
+as to the other 1,120. **The claim is that 163 sites were being excused without
+being looked at, not that 163 defects exist.**
+
+**ONECLICK SUITE BASELINE, MEASURED TWICE THIS SESSION, AND NONE OF IT IS MINE**
+(this addendum changes no OneClick code): 5,627 collected. At 19:38 — 5,618
+passed, 7 skipped, **2 failed**; at 19:55, with no change from this session —
+5,617 passed, 7 skipped, **3 failed**. The handover recorded one. The three:
+`test_opportunity_disposition.py::test_the_live_replay_shows_fifteen_at_detection_not_twenty_two`
+(the known one — pins 15, the estate shows 16);
+`test_done_index.py::test_the_structured_seam_rate_is_measured_and_is_not_the_stated_quarter`,
+a deliberate tripwire whose own docstring says *"if this has risen above a fifth,
+the floor has moved and REG-36b's forward-only caveat should be re-measured
+rather than assumed"* — the RULINGS-line convention was always going to trip it,
+and re-measuring REG-36b is the concurrent session's row, not this one's; and
+`test_addendum_citations_are_quote_verified.py::test_the_addendum_number_space_gains_no_new_duplicates`,
+which **appeared between the two runs**: `assert not {454}` — there are now two
+`## Addendum 454` headings, at ledger lines 53230 and 53879. Surfaced for the
+concurrent session; not renumbered here, because renumbering another session's
+addendum inside its own commit window is how the collision happens twice.
+
+**RULINGS:** none raised and none needed. Two candidate repairs were weighed and
+only the evidenced pair taken: the `kind` fold and the letters window are each
+backed by a measured case that fails on the shipped code, while a third and
+blunter change — stripping served WORDS from the skeleton so served-prose drift
+could not move a site either — was **rejected**, because the skeleton is what
+makes a site a site and stripping it would have blinded the gate to a genuinely
+new shelf. That rejection is the reason the 10 prose-drift sites are recorded as
+a standing class rather than engineered away.
+
+**FILES.** `verify/walk/lib/tokens.js` (`skelAt`, `SKEL_SPAN`, `skel` on every
+token, the struck comment), `verify/walk/lib/provenance.js` (`skel` carried
+through `unsourced`), `verify/walk/mc_walk.js` (`SITE`, `keyOf` on `skel`,
+`siteKey` reading the carried identity, `NUMSITE`/`foldKind`, `selfTest`,
+`--selftest`), `verify/walk/baseline.json` and `verify/walk/baseline-390.json`
+(re-recorded deliberately — the key format changed), `verify/walk/census/census.json`
+(the clean full walk), `research/R-F17-walker-sitekey.md` (new),
+`research/UI_BUILD_ORDER.md` (addendum 43), `MILESTONE_LEDGER.md` (this addendum).
+All but the last two are in the CHARTER repo
+(`C:\dev\AdaptiveApex\apex_wiring_charter_v41\charter`), committed separately.
