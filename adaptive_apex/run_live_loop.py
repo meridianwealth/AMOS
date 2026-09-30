@@ -10,7 +10,15 @@ from adaptive_apex.runtime.reconciler import (
 )
 from adaptive_apex.runtime.live_state_store import LiveStateStore
 from adaptive_apex.runtime.kill_switch import KillSwitch
+from adaptive_apex.runtime import reconcile_ledger
 from adaptive_apex.compliance.universe import InstrumentSpec
+
+#: The loop polls every 5 s and Kraken's private counter decays at 0.33/s on
+#: the starter tier, so a reconcile (two private calls) every cycle would
+#: exceed it. Every twelfth cycle is once a minute — counted in cycles, not
+#: read from a clock, so the cadence is a property of the loop and not of
+#: how fast the machine happens to run.
+RECONCILE_EVERY_CYCLES = 12
 
 
 def main():
@@ -69,6 +77,7 @@ def main():
     connect_result = bot.connect()
     print(connect_result)
 
+    cycle = 0
     try:
         while True:
             ks = kill_switch.check()
@@ -83,6 +92,22 @@ def main():
             
             result = bot.process_symbol(instrument)
             print(result)
+
+            # THE LIVE DRIFT METER (2026-09-30). Before this the loop never
+            # reconciled at all — `run_live_bot.py` did, once, and printed
+            # it. Every pass is now a row in `data/live/reconciliation.jsonl`
+            # (`runtime/reconcile_ledger.py`), and a mismatch that persists
+            # is aged from its first row. The ledger records; it repairs
+            # nothing and gates nothing — that stays the operator's.
+            cycle += 1
+            if cycle % RECONCILE_EVERY_CYCLES == 0:
+                recon = bot.reconcile()
+                row = reconcile_ledger.record(
+                    reconcile_ledger.DEFAULT_PATH, recon,
+                    as_of=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                    source="run_live_loop")
+                print({"reconcile": row})
+                print(reconcile_ledger.summary_line())
 
             snapshot = bot.snapshot_state()
             state_store.save(snapshot)

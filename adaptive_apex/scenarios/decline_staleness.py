@@ -895,7 +895,41 @@ def surface() -> tuple:
 #: `LadderMisuse` where a ladder is malformed or a lookup carries no date. Neither
 #: discharges a decline: the registry has raised `CostScheduleAbsent` on the same
 #: footing since M4.
-VERIFIED_ON = "2026-09-28"
+#: ═══════ RE-READ 2026-09-30 — `runtime/order_race_harness.py` and
+#: `runtime/reconcile_ledger.py` ARRIVED (addendum 447) ═══════
+#:
+#: **HARVEST: NIL, and the reason is a category one.** Neither module is a
+#: capability Apex trades with. The harness is a MEASUREMENT of the guards that
+#: already exist — it drives the real `LiveBot` through every ordering of nine
+#: venue events and names the outcome; the ledger is a RECORD of reconciliation
+#: passes the bot already made. A decline of the form "Apex lacks X" cannot be
+#: discharged by a thing that measures or records X's presence.
+#:
+#: **What was scanned.** Every scenario reason and evidence note in
+#: `apex_harness_m11.py` for reconcil, drift, race, interleav, out-of-order,
+#: duplicate, double, ordering, replay, persist. The hits are all REAL, scored
+#: scenarios that already invoke the reconciler — G1-4 (`:1777`), B1-4 (`:2811`,
+#: `bot.reconcile()` called at `:2902` with the count-only `LiveReconciler`),
+#: B3-3 (`:3116`, `may_complete(reconciled=...)`), D3-3 (`:3855`) — and one
+#: demoted SCENARIO_DEFECT about a duplicate record, already read on 2026-08-13.
+#: No decline anywhere claims Apex cannot enumerate event orderings or cannot
+#: persist a reconciliation. `absent_symbol`: C3's alone, still absent.
+#:
+#: **What DID change under those scored scenarios, stated so nobody reads this
+#: as "nothing moved".** `LiveBot.reconcile()` now dispatches on
+#: `resolves_individual_orders` (the per-identity reconciler raised TypeError
+#: before — addendum 447 D1) and derives its local positions from the lifecycle
+#: (D2). The scenarios above pass the count-only reconciler, whose path is
+#: byte-identical, and every apex-harness test was green on the full run
+#: (5,589 passed). A scenario scored against the per-identity reconciler would
+#: be a NEW scoring, not a harvest, and none is claimed here.
+#:
+#: **What the harness found is NOT a harvest either — it is four defects in
+#: mechanisms the scenarios already score as present** (STUCK, REWOUND,
+#: DOUBLE_SEND, DIVERGED — addendum 447 F1–F4, pinned as `test_FINDING_*`). A
+#: decline says "absent"; these say "present and wrong". They go to the register
+#: as rows, on Hussain's say-so, not into this surface.
+VERIFIED_ON = "2026-09-30"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1011,6 +1045,7 @@ VERIFIED_SURFACE = (
     "runtime/live_state_store.py",
     "runtime/numeric_integrity.py",
     "runtime/open_positions.py",
+    "runtime/order_race_harness.py",   # arrived 2026-09-30, harvest NIL (a measurement, not a capability)
     "runtime/order_rejection.py",
     "runtime/paper_bot.py",
     "runtime/paper_live_runner.py",
@@ -1025,6 +1060,7 @@ VERIFIED_SURFACE = (
     "runtime/price_reconciliation.py",
     "runtime/rebalance.py",
     "runtime/reconcile.py",
+    "runtime/reconcile_ledger.py",     # arrived 2026-09-30, harvest NIL (a record, not a capability)
     "runtime/reconciler.py",                 # arrived 2026-09-16, harvest NIL
     "runtime/regime_assess.py",
     "runtime/regime_estimator.py",   # arrived 2026-08-24, harvest NIL

@@ -7,6 +7,7 @@ from adaptive_apex.runtime.reconciler import (
     PerIdentityReconciler,
 )
 from adaptive_apex.runtime.live_risk import LiveRiskManager
+from adaptive_apex.runtime import reconcile_ledger
 from adaptive_apex.compliance.universe import InstrumentSpec
 
 
@@ -86,6 +87,17 @@ def main() -> None:
     print("\nRECONCILIATION")
     recon = bot.reconcile()
     print(recon)
+    # The live drift meter (2026-09-30): every reconciliation is a row, so
+    # local-vs-venue distance and its persistence are MEASURED rather than
+    # printed and lost. `as_of` is this runner's clock — orchestration, on
+    # the same footing as `LiveStateStore.save`'s `saved_ts`; nothing in
+    # the decision path reads it.
+    import time as _time
+    print(reconcile_ledger.record(
+        reconcile_ledger.DEFAULT_PATH, recon,
+        as_of=_time.strftime("%Y-%m-%dT%H:%M:%SZ", _time.gmtime()),
+        source="run_live_bot"))
+    print(reconcile_ledger.summary_line())
 
     print("\n=== LIVE BOT END ===")
 

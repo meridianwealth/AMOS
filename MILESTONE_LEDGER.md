@@ -52749,3 +52749,225 @@ caught it, which is the ordering rule working as intended rather than a near mis
 **SUITE after the correction: `tests/test_data_need.py` 24 passed;
 `tests/test_health_receipt_findings.py` and `tests/test_health_full_assurance.py`
 green; full-suite figures in the commit.**
+
+## Addendum 447 — the order-race harness: every ordering of venue events through the REAL bot, and four wrong-picture classes are reachable on the live code today. Two wiring defects fell out before a single race ran, and the live drift meter now exists (2026-09-30)
+
+**SUITE: see the commit — appended BEFORE the final run, per 432's ordering fix.**
+Session baseline **5,567 collected**. The collected delta is the thirty-two tests
+added here (`tests/test_order_race_harness.py` 21, `tests/test_reconcile_ledger.py`
+11).
+
+### WHERE THIS CAME FROM
+
+Hussain asked for research on race conditions in trading, then a break test of that
+research, then — asked whether the estate "without these mechanisms and with" could
+be put through a Monte Carlo — was told **no** to one whole-estate P&L number and
+**yes** to a per-mechanism measurement of how often the system ends up with a WRONG
+PICTURE of what it owns. "Do it" followed. The research (grades A–C, sources in the
+session) collapsed under its own break test from "22 races" to 13 mechanisms plus
+five it had missed (kill-switch vs in-flight, dead-man's switch, rate-limit lockout
+during exit, session expiry vs in-flight, corporate action price-before-position),
+and the three measurement instruments it named are what was built: **exhaustive
+interleaving through the real state machine, a seeded Monte Carlo for the
+timing-driven part, and a live drift meter.**
+
+### THE GAP, NAMED BEFORE BUILDING (R3)
+
+`tools/capability_inventory.py --check` on "order state", "interleav", "race",
+"dead man", "cancel_all": nothing that runs the order-path guards against the
+orderings they exist for. The guards — `runtime/ambiguity.py`, the execution token,
+`_mark_non_terminal_orders_unknown`, `PerIdentityReconciler`, the lifecycle gate —
+each has a unit test that exercises its own branch on the one ordering its author had
+in mind. **What the estate did in the gap's absence:** trusted those tests as if they
+covered the interleavings. Whether a cancel that crosses a fill, a lagged lookup
+after an applied fill, or a lost submit followed by a fill and a reconcile leaves the
+bot with the right picture had never been executed end to end.
+
+### TWO DEFECTS THAT FELL OUT BEFORE ANY RACE RAN (R4 clause a: two owners contradict)
+
+**D1. The wired reconciler could not run.** `adaptive_apex/runtime/live_bot.py`
+`reconcile()` called `self.reconciler.reconcile(... local_open_positions=...)` — the
+count-only `LiveReconciler`'s keyword — for BOTH reconcilers, and
+`adaptive_apex/runtime/reconciler.py` declares `def reconcile(self, *,
+venue_positions, local_positions, venue_orders, local_orders, ...)`. The harness's
+first `RECONCILE` on the live code raised `TypeError: PerIdentityReconciler.reconcile()
+got an unexpected keyword argument 'local_open_positions'`. Register row `H01 CP-RECON`
+(addendum 427) reads *"Wired at both entry points"* — and `tests/test_reconciler_is_wired.py`
+pins that the reconciler is PASSED, never that `bot.reconcile()` runs with it.
+`run_live_bot.py:87` would have crashed on its one reconcile. **Fixed: dispatch on the
+reconciler's own `resolves_individual_orders` flag, the same flag `__init__` reads.**
+
+**D2. The reconciler's local side was a store nothing writes.** `LiveBot.reconcile`
+fed `self.position_book.all_positions()` as the local positions. `position_book` is
+read at two sites in `live_bot.py` and written at none — `on_entry_filled` records the
+held position on `lifecycle.position`. So every held position read `MISSING_LOCALLY`
+by construction, and `local_orders` passed `all_orders()` against the venue's
+`list_open_orders()`, so every filled order read `MISSING_AT_VENUE` forever after.
+**Fixed: local positions derived from the lifecycle when OPEN (plus the book); local
+orders are `open_orders()`.** Both fixes are the minimum that lets the live path be
+measured at all; they change no verdict on any existing test (46 live-bot/reconciler
+tests green before and after).
+
+### WHAT WAS BUILT
+
+`adaptive_apex/runtime/order_race_harness.py` — a `ScriptedVenue` that is the truth
+(what it accepted, what it filled, in `live_kraken_adapter`'s shapes including the
+documented `PENDING_LOOKUP` eventual-consistency answer); a nine-event alphabet
+(`TICK`, `LOST_SUBMIT`, `FILL`, `VENUE_CANCEL`, `POLL`, `LAG_POLL`, `CANCEL_REQ`,
+`RESTART`, `RECONCILE`); `run_schedule` drives the REAL `LiveBot` (real lifecycle,
+order book, risk manager, ambiguity ledger, token registry, wired reconciler) through
+one ordering, SETTLES it (poll, reconcile, poll), and `_classify` names the outcome
+against venue truth in the research's own classes — `DOUBLE_SEND`, `DIVERGED`,
+`STUCK`, `REWOUND`, `RECONCILER_BLIND`, `BLOCKED_FOREVER`, `REFUSED`, `CRASHED`,
+`CLEAN`. `enumerate_schedules` is exhaustive to a bounded length; `sample_schedules`
+is seeded; `SCENARIOS` is a directed corpus of twelve named race shapes. **It does not
+model exits** (the bot builds none) **and it does not model money.**
+
+`scripts/mc_order_races.py` — the gate: scenarios + exhaustive + sampled, RED on any
+class other than CLEAN/REFUSED, the FIRST schedule per class printed verbatim, artifact
+`artifacts/mc_order_races.json`. Three plants remove a real guard each at the harness
+level: `--plant-forget-ambiguity` → DOUBLE_SEND, `--plant-count-reconciler` →
+RECONCILER_BLIND, `--plant-no-lifecycle-gate` → DOUBLE_SEND. **All three RED.**
+
+`adaptive_apex/runtime/reconcile_ledger.py` — the live drift meter: one row per
+reconciliation at `data/live/reconciliation.jsonl` (`as_of` threaded, never a clock in
+the module), an unobserved leg recorded as UNCHECKED and never as drift or as clean,
+`drift_summary` ages each open mismatch from the first row of its unbroken run, and a
+`LIVE DRIFT (local vs venue):` line. Wired at both runners: `run_live_bot.py` records
+its one pass; `run_live_loop.py` — which **never reconciled at all** before — now
+reconciles every twelfth 5-second cycle (Kraken's private counter, 0.33/s starter
+tier; counted in cycles, not read from a clock) and records every pass.
+
+### THE PLANTS FOUND TWO HOLES IN THE HARNESS BEFORE IT FOUND ANYTHING IN THE CODE
+
+First run: `forget_ambiguity` and `count_reconciler` came back **GREEN — plant not
+seen**. Cause: every generated schedule began with `TICK`, and the bot holds one
+position and never exits, so the only submit a lost response could ever precede was
+the first — which no schedule could reach. `DOUBLE_SEND` was unreachable by
+construction of the generator, not by the code. Fixed by admitting `LOST_SUBMIT` as a
+first event. Second: the count-reconciler plant needs an eight-event ordering with five
+constraints that uniform sampling reaches about never; the directed `SCENARIOS`
+corpus is the answer, run in every mode. A harness that cannot go RED on a removed
+guard cannot be trusted GREEN on a present one; both holes are pinned.
+
+### WHAT IT MEASURED ON THE LIVE CODE — RED, FOUR CLASSES
+
+`python scripts/mc_order_races.py --max-len 6 --worlds 8000 --seed 20260930`:
+
+      SCENARIOS   n=12       CLEAN 6   DOUBLE_SEND 2   DIVERGED 1   STUCK 2   REWOUND 1
+      EXHAUSTIVE  n=132,860  CLEAN 92,955  DOUBLE_SEND 80  DIVERGED 5,562  STUCK 33,626  REWOUND 637
+      SAMPLED     n=8,000    CLEAN 4,414   DOUBLE_SEND 154 DIVERGED 829   STUCK 2,287  REWOUND 316
+
+**The counts rank outcomes by how EASY they are to reach, never by how likely** —
+every event is drawn uniformly, and nobody has measured how often Kraken loses a
+response or lags a lookup on this account. The first schedule per class, each
+reproducible with `run_schedule`:
+
+**F1 STUCK — `TICK VENUE_CANCEL`.** An entry order the venue cancels, rejects or
+expires leaves `lifecycle.position.state == "ENTRY_SUBMITTED"` forever.
+`adaptive_apex/runtime/live_lifecycle.py` has `on_entry_submitted`, `on_entry_filled`,
+`mark_error` and no transition for an entry that ends unfilled;
+`live_bot.sync_order_into_lifecycle` returns `NO_LIFECYCLE_CHANGE` for every status
+but `FILLED`. `is_flat` is False, so `process_symbol` answers `BLOCKED_BY_LIFECYCLE`
+on every later tick. Fail-closed, and dead: the bot never trades again and nothing
+says why. The most reachable class by far (a quarter of all orderings).
+
+**F2 REWOUND — `TICK FILL POLL LAG_POLL`.** `adaptive_apex/runtime/live_order_state.py`
+`apply_order_status` writes `existing.status = status_data.get("status", "UNKNOWN")`
+and `existing.filled_quantity = status_data.get("filled_quantity", 0.0)` unconditionally.
+The Kraken adapter's own documented answer inside the venue's eventual-consistency
+window is `{"status": "PENDING_LOOKUP"}` with no quantity fields
+(`live_kraken_adapter.get_order_status`, the 2026-09-03 probe defect). One lagged poll
+after an applied fill rewinds the book to PENDING_LOOKUP / 0.0 while the lifecycle
+stays OPEN — two owners now disagree about the same order. The research's rule
+"state moves forward only; a terminal state is never rewound by a late message" is
+absent.
+
+**F3 DOUBLE_SEND — `LOST_SUBMIT TICK POLL RECONCILE TICK`.** A submit the venue
+accepted and whose response was lost: the ambiguity latch fires correctly and blocks.
+`RECONCILE` then reports the venue's order/position as `MISSING_LOCALLY` (clean:
+False) and `live_bot.reconcile` sets `reconciliation_required = False` on ANY
+completed pass — *"the venue has now been consulted, so it's no longer a guess"* —
+without reading what it found. The next tick is a new market event, the token is new,
+the lifecycle is FLAT: a second order is sent. Consulted is not agreed. The ambiguous
+action is also never resolved on the ledger, so the next restart re-blocks on it.
+
+**F4 DIVERGED — `LOST_SUBMIT TICK FILL`.** The same lost submit, filled: after
+settling, the venue holds 0.001 and the bot's picture is FLAT. This is F3 one tick
+earlier — the position the bot does not know it holds.
+
+**Held on the live code:** cancel-crosses-fill (`TICK FILL CANCEL_REQ POLL` — the
+venue refuses the late cancel, `cancel_orders_for_suspended` leaves the order live
+locally, the next poll applies the fill: CLEAN); every restart shape (`TICK RESTART
+FILL POLL`, `TICK FILL POLL RESTART POLL`, two restarts with no poll — the UNKNOWN
+gate and `_mark_non_terminal_orders_unknown` do their job); reconcile while in
+flight; `REFUSED` never appeared because the bot holds one order and the
+two-ambiguous-orders refusal cannot arise; `CRASHED` zero after D1; `RECONCILER_BLIND`
+zero — the per-identity reconciler sees every divergence the harness constructs, and
+only the count-only plant is blind to it.
+
+### NONE OF F1–F4 IS FIXED HERE, DELIBERATELY
+
+The ask was to measure. Each fix changes live behaviour on the order path (a lifecycle
+transition for an ended entry; a monotone guard in `apply_order_status`; `reconcile()`
+holding the gate on an unclean report and resolving the ambiguity it answers), and
+each is a row for the register, not an act inside a measurement. The four findings are
+PINNED as `test_FINDING_*` in `tests/test_order_race_harness.py`, each asserting the
+defect IS present and saying in its name that it is meant to fail when the defect is
+fixed and be retired with a dated note. **PROPOSED register rows, NOT filed** (Hussain
+asked to be consulted before rows are appended): `CP-RACE-STUCK` (F1, tier 2,
+live-plumbing), `CP-RACE-REWIND` (F2, tier 2), `CP-RACE-RECONCILE-GATE` (F3/F4, tier 1
+— it is the double-send), and one for the ambiguity-never-resolved half of F3.
+
+### WHAT THE MECHANISM DOES THAT NO CHECK ASKED FOR (R3)
+
+The harness classifies REFUSED apart from CRASHED, so a deliberate refusal is never
+counted as a defect and an exception is never counted as a refusal. It settles every
+schedule before judging, so an in-flight state is never scored as an outcome. It names
+its modelling choices (adapter health recovers on a successful poll; timestamps
+advance per tick; one symbol, BUY only) in the module docstring rather than in a
+comment a reader would have to find. The drift ledger keeps UNCHECKED apart from both
+CLEAN and DRIFT, and a failed pass neither clears nor extends a run.
+
+### LIMITS, STATED
+
+The rates are invented (uniform). Exits are not modelled because none exist on the
+bot. IBKR's adapter is not modelled (its `get_order_status` returns UNKNOWN always —
+register `Y01`). The drift ledger has zero rows until a runner runs; its first real
+row is the first measurement of how often any of this happens. The five races the
+research found on its break test (kill-switch vs in-flight, dead-man's switch,
+rate-limit lockout, session expiry, corporate action) are NOT in the alphabet; each
+needs a venue behaviour the scripted venue does not yet script, and `dead man` /
+`cancel_all` return no module in the inventory — a dead-man's switch is absent from
+the estate, stated here, not built.
+
+RULINGS: none resolved and none raised. Four register rows PROPOSED above and not
+filed, per Hussain's standing instruction to be asked before rows are appended. The
+six decisions on his track are unchanged from addendum 446.
+
+FILES. `adaptive_apex/runtime/order_race_harness.py` (new — `ScriptedVenue`, `EVENTS`,
+`SCENARIOS`, `Plants`, `run_schedule`, `enumerate_schedules`, `sample_schedules`,
+`run_scenarios`, `tally`); `scripts/mc_order_races.py` (new; three plants RED;
+artifact `artifacts/mc_order_races.json`); `adaptive_apex/runtime/reconcile_ledger.py`
+(new — `record`, `make_row`, `read_rows`, `drift_summary`, `summary_line`);
+`adaptive_apex/runtime/live_bot.py` (`reconcile()`: dispatch on
+`resolves_individual_orders`, local positions from the lifecycle, open orders on both
+sides); `adaptive_apex/run_live_bot.py` and `adaptive_apex/run_live_loop.py` (the
+ledger wired; the loop reconciles every twelfth cycle); `tests/test_order_race_harness.py`
+(new, 21 tests, four of them `test_FINDING_*` pins); `tests/test_reconcile_ledger.py`
+(new, 11 tests); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note on addendum 447, 2026-09-30, same day — the SUITE figures the header
+deferred to the commit, and one more file:* **5,599 collected / 5,589 passed / 7
+skipped / 3 failed** against the session baseline of 5,567 collected. The collected
+delta of 32 is exactly the two new test files. The three failures: `test_done_index.py`
+(addenda 442/443 carry no RULINGS/FILES seam — committed 2026-09-28 in `376c922`,
+pre-existing, not touched); `test_opportunity_disposition.py` (16 at detection against
+the pinned 15 — the estate drift addendum 446 already named); and
+`tests/test_decline_staleness.py`, which was MINE: two runtime modules arrived, and the
+guard demands the scenario declines be re-read against them before the surface is
+re-recorded. Re-read done and recorded in `adaptive_apex/scenarios/decline_staleness.py`
+(RE-READ 2026-09-30 block; harvest NIL because a measurement and a record are not
+capabilities; the four findings are "present and wrong", not "absent", and go to the
+register, not the surface). `VERIFIED_ON` moved to 2026-09-30. That file is added to
+the FILES line above by this note.

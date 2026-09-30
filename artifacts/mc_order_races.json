@@ -1,0 +1,243 @@
+{
+  "exhaustive": {
+    "counts": {
+      "BLOCKED_FOREVER": 0,
+      "CLEAN": 92955,
+      "CRASHED": 0,
+      "DIVERGED": 5562,
+      "DOUBLE_SEND": 80,
+      "RECONCILER_BLIND": 0,
+      "REFUSED": 0,
+      "REWOUND": 637,
+      "STUCK": 33626
+    },
+    "n": 132860
+  },
+  "first_schedule": {
+    "DIVERGED": {
+      "detail": "venue 0.001 vs local 0.0 (FLAT)",
+      "schedule": [
+        "LOST_SUBMIT",
+        "CANCEL_REQ",
+        "RESTART",
+        "POLL",
+        "LAG_POLL",
+        "RESTART",
+        "TICK",
+        "RECONCILE",
+        "POLL",
+        "POLL",
+        "LOST_SUBMIT",
+        "TICK",
+        "POLL",
+        "FILL",
+        "POLL"
+      ]
+    },
+    "DOUBLE_SEND": {
+      "detail": "venue accepted 2 orders for one position",
+      "schedule": [
+        "LOST_SUBMIT",
+        "TICK",
+        "TICK",
+        "POLL",
+        "LOST_SUBMIT",
+        "LAG_POLL",
+        "LAG_POLL",
+        "TICK",
+        "TICK",
+        "VENUE_CANCEL",
+        "RECONCILE",
+        "TICK"
+      ]
+    },
+    "REWOUND": {
+      "detail": "book read FILLED and later read a non-terminal status for the same order",
+      "schedule": [
+        "TICK",
+        "RECONCILE",
+        "FILL",
+        "RESTART",
+        "POLL",
+        "POLL",
+        "VENUE_CANCEL",
+        "LAG_POLL",
+        "LOST_SUBMIT",
+        "TICK",
+        "POLL"
+      ]
+    },
+    "STUCK": {
+      "detail": "lifecycle waits on V1, which the venue ended CANCELLED",
+      "schedule": [
+        "TICK",
+        "VENUE_CANCEL",
+        "TICK",
+        "RECONCILE",
+        "POLL",
+        "RESTART",
+        "RECONCILE",
+        "RECONCILE",
+        "LOST_SUBMIT",
+        "VENUE_CANCEL",
+        "RECONCILE",
+        "FILL"
+      ]
+    }
+  },
+  "max_len": 6,
+  "red_classes": [
+    "DIVERGED",
+    "DOUBLE_SEND",
+    "REWOUND",
+    "STUCK"
+  ],
+  "sampled": {
+    "counts": {
+      "BLOCKED_FOREVER": 0,
+      "CLEAN": 4414,
+      "CRASHED": 0,
+      "DIVERGED": 829,
+      "DOUBLE_SEND": 154,
+      "RECONCILER_BLIND": 0,
+      "REFUSED": 0,
+      "REWOUND": 316,
+      "STUCK": 2287
+    },
+    "n": 8000
+  },
+  "scenarios": {
+    "cancel_crosses_fill": {
+      "detail": "",
+      "outcome": "CLEAN",
+      "schedule": [
+        "TICK",
+        "FILL",
+        "CANCEL_REQ",
+        "POLL"
+      ]
+    },
+    "double_fill_after_lost": {
+      "detail": "venue accepted 2 orders for one position",
+      "outcome": "DOUBLE_SEND",
+      "schedule": [
+        "LOST_SUBMIT",
+        "TICK",
+        "FILL",
+        "POLL",
+        "RECONCILE",
+        "TICK",
+        "FILL",
+        "POLL"
+      ]
+    },
+    "fill_then_cancel_request": {
+      "detail": "lifecycle waits on V1, which the venue ended CANCELLED",
+      "outcome": "STUCK",
+      "schedule": [
+        "TICK",
+        "CANCEL_REQ",
+        "FILL",
+        "POLL"
+      ]
+    },
+    "lagged_lookup_after_fill": {
+      "detail": "book read FILLED and later read a non-terminal status for the same order",
+      "outcome": "REWOUND",
+      "schedule": [
+        "TICK",
+        "FILL",
+        "POLL",
+        "LAG_POLL",
+        "POLL"
+      ]
+    },
+    "lost_submit_reconcile_tick": {
+      "detail": "venue accepted 2 orders for one position",
+      "outcome": "DOUBLE_SEND",
+      "schedule": [
+        "LOST_SUBMIT",
+        "TICK",
+        "FILL",
+        "POLL",
+        "RECONCILE",
+        "TICK"
+      ]
+    },
+    "lost_submit_then_fill": {
+      "detail": "venue 0.001 vs local 0.0 (FLAT)",
+      "outcome": "DIVERGED",
+      "schedule": [
+        "LOST_SUBMIT",
+        "TICK",
+        "FILL",
+        "POLL",
+        "RECONCILE"
+      ]
+    },
+    "reconcile_while_in_flight": {
+      "detail": "",
+      "outcome": "CLEAN",
+      "schedule": [
+        "TICK",
+        "RECONCILE",
+        "FILL",
+        "POLL"
+      ]
+    },
+    "restart_after_fill": {
+      "detail": "",
+      "outcome": "CLEAN",
+      "schedule": [
+        "TICK",
+        "FILL",
+        "POLL",
+        "RESTART",
+        "POLL"
+      ]
+    },
+    "restart_before_any_poll": {
+      "detail": "",
+      "outcome": "CLEAN",
+      "schedule": [
+        "TICK",
+        "FILL",
+        "RESTART",
+        "POLL"
+      ]
+    },
+    "restart_with_order_in_flight": {
+      "detail": "",
+      "outcome": "CLEAN",
+      "schedule": [
+        "TICK",
+        "RESTART",
+        "FILL",
+        "POLL"
+      ]
+    },
+    "two_restarts_no_poll": {
+      "detail": "",
+      "outcome": "CLEAN",
+      "schedule": [
+        "TICK",
+        "RESTART",
+        "RESTART",
+        "FILL",
+        "POLL"
+      ]
+    },
+    "unsolicited_cancel": {
+      "detail": "lifecycle waits on V1, which the venue ended CANCELLED",
+      "outcome": "STUCK",
+      "schedule": [
+        "TICK",
+        "VENUE_CANCEL",
+        "POLL"
+      ]
+    }
+  },
+  "seed": 20260930,
+  "verdict": "RED",
+  "worlds": 8000
+}

@@ -618,15 +618,47 @@ class LiveBot:
             self._mark_adapter_unhealthy(str(exc))
             return {"status": "RECONCILE_FAILED", "reason": str(exc)}
 
-        result = self.reconciler.reconcile(
-            venue_positions=venue_positions,
-            venue_orders=venue_orders,
-            local_open_positions=[vars(p) for p in self.position_book.all_positions()],
-            local_orders=[
-                vars(o) if not isinstance(o, dict) else o
-                for o in self.order_book.all_orders()
-            ],
-        )
+        # OPEN orders on both sides (2026-09-30, same harness run): the venue
+        # answers `list_open_orders`, and this passed `all_orders()` — so the
+        # moment any order filled, the reconciler read it MISSING_AT_VENUE
+        # and no reconciliation after a fill could ever report clean.
+        local_orders = [
+            vars(o) if not isinstance(o, dict) else o
+            for o in self.order_book.open_orders()
+        ]
+        # THE LOCAL SIDE IS THE LIFECYCLE, NOT THE POSITION BOOK (2026-09-30,
+        # found by the order-race harness on its first reconcile). Nothing in
+        # this class writes `position_book` — `on_entry_filled` records the
+        # held position on `lifecycle.position` — so a reconciler fed the
+        # book alone compared the venue against a store that is empty by
+        # construction and reported every held position MISSING_LOCALLY.
+        local_positions = [vars(p) for p in self.position_book.all_positions()]
+        pos = self.lifecycle.position
+        if pos.state == "OPEN" and float(pos.quantity or 0.0) != 0.0:
+            local_positions.append({"symbol": pos.symbol,
+                                    "quantity": float(pos.quantity),
+                                    "price": pos.entry_price})
+
+        # Dispatch on the reconciler's DECLARED capability — the same flag
+        # `__init__` already reads — because the two reconcilers take
+        # different keywords. Before 2026-09-30 this call used the count
+        # reconciler's `local_open_positions=` for both, so the per-identity
+        # reconciler wired at every production entry point (H01 CP-RECON)
+        # raised TypeError on the first reconcile it was ever asked for.
+        if getattr(self.reconciler, "resolves_individual_orders", False):
+            result = self.reconciler.reconcile(
+                venue_positions=venue_positions,
+                local_positions=local_positions,
+                venue_orders=venue_orders,
+                local_orders=local_orders,
+            )
+        else:
+            result = self.reconciler.reconcile(
+                venue_positions=venue_positions,
+                venue_orders=venue_orders,
+                local_open_positions=local_positions,
+                local_orders=local_orders,
+            )
 
         # A completed reconciliation pass is what clears the restart-time
         # UNKNOWN gate — the venue has now been consulted, so it's no longer
