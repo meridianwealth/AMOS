@@ -495,7 +495,7 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
     # one: the spread did not change that day, the estate's measurement did,
     # and the registry cannot express a retroactive correction (G06's recorded
     # limitation, addendum 432).
-    # FOURTEEN as of 2026-09-30 (G17 CP-FX-CHFZAR, ledger addendum 452):
+    # FOURTEEN as of 2026-09-30 (G17 CP-FX-CHFZAR, ledger addendum 454):
     # CHFZAR.FOREX v2, its spread MEASURED at 1.309 bps from the venue's own
     # realtime quotes — IBKR IDEALPRO, three windows, 152 samples, every
     # counted sample graded REALTIME by field 6509 — against v1's

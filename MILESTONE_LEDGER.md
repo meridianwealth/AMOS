@@ -53227,7 +53227,7 @@ FILES. `scripts/mc_position_sync.py` (new); `artifacts/mc_position_sync.json` (n
 `MILESTONE_LEDGER.md` (this addendum).
 
 
-## Addendum 452 — `G17 CP-FX-CHFZAR` BUILT: CHFZAR registered at a MEASURED 1.309 bps against v1's 20.37, and v1 was never a spread at all — it sat inside its own estimator's noise floor. The band is BETWEEN-window because that variation measured 3.5x the within-window error, and addendum 445's own effective-sample claim is refuted by measuring it (2026-09-30)
+## Addendum 454 — `G17 CP-FX-CHFZAR` BUILT: CHFZAR registered at a MEASURED 1.309 bps against v1's 20.37, and v1 was never a spread at all — it sat inside its own estimator's noise floor. The band is BETWEEN-window because that variation measured 3.5x the within-window error, and addendum 445's own effective-sample claim is refuted by measuring it (2026-09-30)
 
 Continues the session of addendum 446. The concurrent charter session landed addenda 447-451 while this row was being built, which is why the number jumps.
 
@@ -53446,7 +53446,7 @@ renamed CHFSGD pin, the single-window refusal);
 addendum).
 
 
-*Dated note on this addendum, 2026-09-30, same day (append, not an edit to the
+*Dated note on addendum 454, 2026-09-30, same day (append, not an edit to the
 text above): **TWO MORE GUARD SITES, AND A DECLINE RE-READ THE FILES LIST DID NOT
 NAME.*** The full suite found two failures the addendum above does not account
 for, both mine, both caused by the schedule count moving 13 to 14.
@@ -53649,3 +53649,28 @@ RULINGS: none resolved and none raised. Rows proposed in the session, not filed.
 
 FILES. `scripts/mc_edge_hunting.py` (new); `artifacts/mc_edge_hunting.json` (new);
 `MILESTONE_LEDGER.md` (this addendum).
+
+
+*Dated note on this addendum, 2026-09-30, same day (append):* **this addendum was
+committed as 452 and is renumbered 454 here, because the number collided.** The
+concurrent charter session committed its own addendum 452 — *"connectivity
+measured"*, commit `b9e6319` — between the moment this session checked that 452 was
+free and the moment it committed `f06a11c`. Two entries then claimed 452 and
+`tests/test_addendum_citations_are_quote_verified.py::test_the_addendum_number_space_gains_no_new_duplicates`
+refused, correctly: *"the ledger is append-only, so after the commit the collision
+is permanent."* Theirs was committed first and keeps the number; 453 is theirs too,
+so this is 454.
+
+**The 2026-09-18 precedent's STRIKE form was deliberately not used.** That entry
+reads `## Addendum ~~315~~ 316` and, measured against the parser, it resolves to
+NEITHER 315 nor 316 — the heading drops out of the addendum index altogether, which
+would make this entry invisible to `tools/done_index.py` and to every check that
+walks addenda. It also left an unresolved second 316 behind. A clean renumber with
+this note loses nothing and hides nothing, which is what the append-only rule is
+for.
+
+**The real lesson is a process one and it is not about numbering.** Two sessions
+writing to one append-only ledger cannot both reserve a number by reading the file,
+because the read and the commit are not atomic. Checking at the start of a build is
+worthless; the check has to be immediately before the commit, and even then it
+races. Recorded because this is the SECOND such collision in twelve days.

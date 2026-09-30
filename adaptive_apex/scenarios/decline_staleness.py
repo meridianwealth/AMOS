@@ -930,7 +930,7 @@ def surface() -> tuple:
 #: decline says "absent"; these say "present and wrong". They go to the register
 #: as rows, on Hussain's say-so, not into this surface.
 #: ═══════ RE-READ 2026-09-30, SECOND TODAY — `execution/quote_windows.py`
-#: ARRIVED (`G17 CP-FX-CHFZAR`, addendum 452) ═══════
+#: ARRIVED (`G17 CP-FX-CHFZAR`, addendum 454) ═══════
 #:
 #: **HARVEST: NIL, and the category is the same one the first re-read of today
 #: names.** The module turns the quote sampler's rows into WINDOWS and windows

@@ -106,7 +106,7 @@ def test_twelve_of_fourteen_are_still_unresolved_and_which_two_are_not():
     measured COMPONENT is not a measured BAND, and conflating them is exactly
     the error this module exists to prevent.
 
-    **UPDATED AGAIN 2026-09-30 (addendum 452, `G17 CP-FX-CHFZAR`):** fourteen
+    **UPDATED AGAIN 2026-09-30 (addendum 454, `G17 CP-FX-CHFZAR`):** fourteen
     schedules, twelve unresolved, and still only the same TWO resolve. CHFZAR
     v2 carries a spread band MEASURED from the venue's own realtime quotes —
     the first component width in this registry derived from quotes rather than

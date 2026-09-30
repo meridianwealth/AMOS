@@ -167,7 +167,7 @@ def test_the_remaining_cross_CHFSGD_is_deliberately_untouched():
     """*"EACH CROSS IS AN INDEPENDENT STEP. Do them one at a time, suite after
     each"* — because each one's blast radius is measured alone.
 
-    **NARROWED 2026-09-30 (addendum 452): this read "the other TWO crosses" and
+    **NARROWED 2026-09-30 (addendum 454): this read "the other TWO crosses" and
     covered CHFZAR, which `G17` has now re-registered.** The clause was not
     deleted and it was not weakened — CHFSGD is still exactly one version at
     11.51 with an open end, and that is still the thing worth pinning. Renamed

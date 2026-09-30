@@ -1210,7 +1210,7 @@ FX_ROLL15M_RECORDED = date(2026, 9, 26)      # the registry carried it
 FX_MXNZAR_ROLL15M_BPS = 6.00
 FX_MXNZAR_ROLL15M_BAND_BPS = 0.5662
 
-#: `G17 CP-FX-CHFZAR` (2026-09-30, ledger addendum 452). The date CHFZAR's
+#: `G17 CP-FX-CHFZAR` (2026-09-30, ledger addendum 454). The date CHFZAR's
 #: Corwin-Schultz v1 stops applying and the MEASURED figure begins.
 #:
 #: **THE SAME KNOWLEDGE-BOUNDARY CAVEAT AS G16's ABOVE APPLIES**, and here it
@@ -1517,7 +1517,7 @@ def build_default_registry() -> CostRegistry:
                     "able to trade is still a measured spread, and the routing "
                     "gap is CP-FX-IDENTITY (Y06), behind the login.")))
         elif inst == "CHFZAR.FOREX":
-            # `G17 CP-FX-CHFZAR` (addendum 452): v1 CLOSES where the MEASURED
+            # `G17 CP-FX-CHFZAR` (addendum 454): v1 CLOSES where the MEASURED
             # v2 opens. CHFSGD stays untouched and is `G18`'s -- and is now
             # also `G26`'s, since positive enumeration on the authenticated
             # gateway found CHF.SGD does not exist at this venue at all.
@@ -1533,7 +1533,7 @@ def build_default_registry() -> CostRegistry:
                 # there being no fx depth feed
                 unmeasured=("slippage", "market_impact"),
                 extra_gaps=(
-                    "SPREAD MEASURED 2026-09-29/30 (G17, addendum 452): "
+                    "SPREAD MEASURED 2026-09-29/30 (G17, addendum 454): "
                     "IBKR IDEALPRO realtime quotes, conid 208558349, three "
                     "windows and 152 samples, every counted sample graded "
                     "REALTIME by the venue's own field 6509. Pooled 1.309 bps "
