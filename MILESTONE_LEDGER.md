@@ -53158,3 +53158,70 @@ RULINGS: none resolved and none raised. Rows proposed in the session, not filed.
 
 FILES. `scripts/mc_diagnosability.py` (new); `artifacts/mc_diagnosability.json` (new);
 `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 451 — account and position sync MEASURED: on Kraken the bot has never been able to ask the venue what it holds, on either venue a divergence is permanent because nothing repairs the picture, and a snapshot-plus-delta policy with a dust tolerance and a quarantine holds the wrong-picture share at 1.6% against the estate's 43–45% (2026-09-30)
+
+**SUITE: unchanged from 447 — no test file touched; one script and one artifact added.**
+
+Hussain: "research on accounts and position sync methods. break test your proposed
+components and compare it with the estate via monte carlo."
+
+**Inventory first, measured, and one of these is new:** `LiveKrakenAdapter`
+(`adaptive_apex/execution/live_kraken_adapter.py`) is a plain class — no base — with
+**no `get_open_positions`, no `list_open_orders`, no `cancel_order`**. `LiveBot.reconcile()`
+calls `get_open_positions` inside a `try`, so on Kraken every reconciliation returns
+`RECONCILE_FAILED` and the venue is never consulted; the drift ledger wired in 447 would
+record `asked=False` forever there. `cancel_orders_for_suspended` does `getattr(adapter,
+"cancel_order", None)`, finds nothing on Kraken, and marks the order CANCELLED locally
+while it stays live at the venue — the "recorded-but-not-done shape" its own docstring
+says it exists to prevent. On the live path NO cash is tracked (`venue_cash` is never
+passed; the reconciler's cash leg reads `CASH_UNOBSERVED` by construction);
+`position_book` is written by nothing; `capital_state` is updated by nothing;
+`current_exposure` is a constructor constant. `runtime/reconcile.py` — severities,
+staleness, cancel-unknown remediation — is built and unwired (register #12/#14 lineage).
+
+`scripts/mc_position_sync.py`, seed 20260930, 300 worlds × 300 ticks. Venue truth is a
+base/quote account with a sequenced ledger; fee in quote on buys and in BASE on sells
+(Kraken's `fcib` default — the dust source); stream drops p=0.02, reconnects p=0.01,
+venue-side adjustments p=0.005 (half below the 0.0001 dust floor, half above), and a
+local double-application of a fill p=0.01 (our own bookkeeping bug). All a priori and
+stated; the MC ranks policies.
+
+      policy         wrong-picture  blind decisions  episode(ticks)  unresolved/300  book errors caught  venue asked/world
+      estate_kraken       42.7%          42.8%            61              212               0                 0.0
+      estate_ibkr         44.5%          44.6%            64              220               0                25.0
+      proposed             1.6%           1.9%             3                3             193                28.9
+
+**Reading.** The estate's number is not "how often the venue and we disagree" — it is
+"once we disagree, nobody ever repairs it": the IBKR arm asks the venue 25 times a world
+and changes nothing, because the reconciler reports and the gate clears (447 F3); the
+Kraken arm cannot ask. Every adjustment above dust and every double-applied fill is a
+divergence that lasts until the world ends. The proposed policy — the picture is the
+venue's snapshot plus every sequenced delta, resnapshot on a gap, REST as authority on a
+cadence, tolerance at the venue's dust floor, K=2 consecutive misses then QUARANTINE and
+repair the PICTURE (never an order), a double-entry journal whose invariant catches our
+own double application before any reconcile — holds a divergence for a median of three
+ticks and ends 297 of 300 worlds clean.
+
+**Plants, both RED:** trusting the stream across sequence gaps lifts wrong-picture to
+6.4%; comparing at zero tolerance raises 19.6 false alarms a world on fee-in-base
+residue. Two harness holes found by the plants first: a "dropped" update that was
+merely delayed (the plant read GREEN until drops were made permanent), and a picture
+built from our own fills rather than the stream (the sequence plant could not fire until
+the picture was the stream's).
+
+**Research, graded:** Kraken WS v2 `balances`/`executions` (A — snapshot, sequenced
+ledger deltas with `ledger_id`/`ref_id`, "monitor for sequence gaps"); Kraken `oflags`
+(A — fee in base on sells); IBKR portfolio positions and per-currency ledger (A —
+settled vs unsettled cash); FIX `RequestForPositions`/`PositionReport` (A — the holder
+reports, the owner reconciles, on a standing basis); Nautilus live reconciliation (B —
+startup lookback, external positions, continuous checks, and its own open issues #3176
+duplicate orders on restart and #5060 external fills refused); the position-drift
+practitioner account (B — sequence-gap detection on reconnect, REST as authority, K
+consecutive checks before acting); Square Books / Modern Treasury (B — immutable
+double-entry, correct by a new entry, reconcile by summing).
+
+RULINGS: none resolved and none raised. Row proposed in the session, not filed.
+
+FILES. `scripts/mc_position_sync.py` (new); `artifacts/mc_position_sync.json` (new);
+`MILESTONE_LEDGER.md` (this addendum).
