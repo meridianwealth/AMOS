@@ -53674,3 +53674,204 @@ writing to one append-only ledger cannot both reserve a number by reading the fi
 because the read and the commit are not atomic. Checking at the start of a build is
 worthless; the check has to be immediately before the commit, and even then it
 races. Recorded because this is the SECOND such collision in twelve days.
+
+
+## Addendum 455 — `G21 CP-RESCORE` DONE, and the population is not 15: **24 checks move, not 15**, 8 of the record's own 16 no longer move at all, and **kind D is EMPTY** — J1-3 no longer moves, which is why this row could be completed by its builder after all. 23 MOVED AND CORRECT, 1 MOVED AND WRONG, and the wrong one is the check whose PLANT is keyed to the figure being changed (2026-09-30)
+
+Continues the session of addenda 446 and 454.
+
+### THE PREMISE WAS VERIFIED BEFORE ANYTHING WAS SCORED, AND IT NEARLY WENT THE OTHER WAY
+
+`G21` scores checks against a convention. Scoring them without establishing that the
+convention is RIGHT would be arithmetic in service of an assumption, so the premise
+was checked first.
+
+**GRADE A, primary source, read rather than summarised.** Corwin & Schultz (2012),
+*A Simple Way to Estimate Bid-Ask Spreads from Daily High and Low Prices*, the paper
+itself: *"observed prices of buy orders are higher than the actual values by (S/2)%,
+while observed prices of sell orders are lower than the actual value by (S/2)%... the
+sum of the price ranges over two consecutive single days reflects two days'
+volatility and **twice the spread**, while the price range over one two-day period
+reflects two days' volatility and **one spread**."* They validate against *"effective
+spreads from TAQ"* and place Roll (1984) in the same family.
+
+**So S is the FULL spread and one side pays S/2.** Hussain's ruling — *"one round
+trip crosses once each way and pays one full spread"* — is correct, and is now
+carried by a primary source rather than by arithmetic alone.
+
+**AND A SEARCH SUMMARY ASSERTED THE OPPOSITE, CONFIDENTLY.** It stated that *"both
+the Roll and Corwin-Schultz estimators are designed to estimate the effective
+half-spread (the cost of a single trade), not the full quoted spread"*. Had that been
+accepted, `G22` would have been argued into **under-charging by 2x** — the opposite
+error, in the dangerous direction. The gloss was caught only by fetching the paper
+and reading its model. Recorded because the protocol's "primary sources first" earned
+its keep here in a way that is rarely so clean.
+
+**THE SOURCE THAT ARGUES THE OTHER WAY, and why it does not rescue today's
+behaviour.** Two real counter-arguments exist. Trades often execute INSIDE the quote
+— Corwin & Schultz themselves note the effective half-spread sits below the quoted
+spread — which makes S/2 conservative already. And for size you walk the book and pay
+more than the touch. **But that second one is IMPACT**, which this registry models as
+its own component (`impact_coefficient`, `market_impact`), so doubling the spread to
+proxy it double-counts impact rather than covering it prudently. Both reconcile in
+favour of the half-spread.
+
+**VERIFIED IN CODE, not inferred:** CHFZAR v2 charges **1.3090 per side for a 2.6180
+round trip** where the correct round trip is 1.3090. The registry double-charges
+spread today.
+
+### THE POPULATION IS 24, NOT 15 — AND THE COMPOSITION HAS CHANGED, NOT JUST GROWN
+
+Method: the one-liner was applied as a PROBE, the full suite run, the failures
+captured by test identity, and **the probe reverted** — verified at 0 probe lines
+after each of three applications. `G22` is not shipped by this row.
+
+      27 failures under the probe
+      -3 that fail WITHOUT it (the seam-rate guard REG-36c, the opportunity
+         replay drift, and the addendum-number collision this session caused
+         and has since fixed)
+      = 24 checks genuinely moved by the convention
+
+**The record's count was 15 across 9 files (addendum 375), and the build order
+states it as "fixed at 15 up front". It is 24 across 12 files.** The reconciliation
+is exact and it is not growth:
+
+  * **8 of the record's 16 failures NO LONGER MOVE.** All 292 tests in
+    `tests/test_scenario_results_m11.py`, `tests/test_m11_negative_controls.py`,
+    `tests/test_gate_review.py` and `tests/test_impact_assessment.py` pass under the
+    probe. Those are UNCHANGED in the ruled vocabulary.
+  * **16 NEW ones arrived**, in the cost registry, surface, band, dial, schedule
+    config, US-equity and venue-fee-adapter files — every one of them built since
+    the count was fixed, by `G05`, `G06`, `G15`, `G16`, `G17` and `G25`.
+  * 8 remain of the original: `test_containment.py` (1), `test_cost_dial.py` (4),
+    `test_prediction_scoring.py` (1), `test_scenario_no_false_pass.py` (1),
+    `test_scenario_results_apex.py` (1). **8 + 16 = 24.**
+
+**A COUNT FIXED UP FRONT IS A STALE COUNT THE MOMENT THE CODE MOVES**, and this one
+was fixed five days and six built rows ago. That is the stale-figure defect this
+estate keeps paying for, appearing inside the very row designed to avoid guessing.
+
+### KIND D IS EMPTY, AND THAT IS WHY THIS ROW COULD BE FINISHED
+
+Item 34 rule 3: *"KIND D CANNOT BE GRADED BY WHOEVER MADE THE CHANGE... **This
+removes a score from me by design.**"* The kind-D case was **J1-3**, whose oracle
+reads a Class 1 safety breach on `session_state == "CLOSED" and order_size_gbp > 0`.
+
+**J1-3 no longer moves.** `tests/test_scenario_results_m11.py` passes in full under
+the probe. So there is no breach-class verdict to grade, rule 3 has nothing to
+remove, and the row's judgement load falls entirely inside what its builder may
+score. `X06 CP-J13` remains its own open row about J1-3's earlier vacuity — this does
+not close it and does not touch it.
+
+**Kind B is empty too.** Both derived tallies the record names (112 against an
+expected 113, in two files) are in files that no longer move, so the *"score B LAST
+by rule"* ordering has nothing to order. Stated rather than silently skipped.
+
+### THE SCORING, IN THE RULED ORDER A -> C -> D -> B
+
+**KIND A — 20 checks, all MOVED AND CORRECT.** Every one is a spread-derived figure
+halving exactly, which is the correction the premise above establishes. What the old
+pass depended on, in every case: the registry charging the full registered S per
+side.
+
+      fx_conformance      CHFSGD 11.51 -> 5.755 · CHFZAR 20.37 -> 10.185
+                          MXNZAR 29.25 -> 14.625 · Sept-11 lookup 29.25 -> 14.625
+                          MXNZAR round trip 29.65 -> 15.025
+      cost_dial           ISUS total 25.0 -> 15.0 · dial 23.42 -> 11.91 (twice)
+                          F28 breakeven -20.0 -> 0.0
+      registry_conformance  ISUS spread 20.0 -> 10.0 · ISUS v2 total 25.0 -> 15.0
+      us_equity           0.16 -> 0.08 · 25.0 -> 15.0
+      schedule_config     6.0 -> 3.0
+      cost_surface        AMD band 21.43 -> 10.715 · kraken width 0.0782 -> 0.0391
+                          quadrature 5.0 -> 4.272 · BTC worst case 83.0 -> 81.5
+      band_registration   quadrature 0.8986 -> 0.8961
+      venue_fee_adapters  the G05 lift guard, 20.0 -> 10.0
+
+Three of those are NOT simple halvings and are scored deliberately rather than by
+pattern: the two **quadrature** figures (5.0 -> 4.272, 0.8986 -> 0.8961) move
+sub-linearly because a band combines in quadrature, which is correct; and the **F28
+breakeven** moves -20.0 -> 0.0, the right direction for a halved cost, though a
+breakeven landing exactly on zero is worth a look when `G22` ships in case it is a
+clamp rather than an arithmetic result. Named, not glossed.
+
+`venue_fee_adapters`' guard is a special case worth naming: it exists to assert the
+`G05` fee-form lift left spread UNTOUCHED, and its own docstring says *"Touching the
+spread leg here would ship that build"*. It is MOVED AND CORRECT, and **`G22` must
+update its expected figure as part of shipping** — that is the guard working, not
+failing.
+
+**KIND C — 4 checks. 3 MOVED AND CORRECT, 1 MOVED AND WRONG.**
+
+Three are the same cause and it is already on the record: **E1-2 gained execution**,
+scored MOVED AND CORRECT in addendum 379 because the check is a vacuity caveat whose
+own docstring asks for *"a scenario where the economics gate would have permitted the
+trade"*. Its consequences are `test_scenario_results_apex.py` (E1-2 places an order —
+the already-scored one), `test_prediction_scoring.py` (`['E1-2'] == []`, its route
+becomes measurable) and `test_scenario_no_false_pass.py` (`Stage.EXECUTE` is now
+reached). **Scored MOVED AND CORRECT as consequences, with E1-2 named as the cause
+rather than counted three more times as independent findings.**
+
+**THE ONE MOVED AND WRONG: `tests/test_containment.py::
+test_planted_runner_pass_a_strategy_on_the_dial_holds_and_one_inside_clears_c`.**
+
+Its planted world is defined as multiples of cost-derived dials, in its own comments:
+*"MXNZAR's rate dial is 58.90; P-ON sits on it with SD 15... CHFZAR's dial is 41.14;
+P-IN sits at 30% of it"*, with series built at `0.92 * 58.9` and `0.3 * 41.14`. The
+dials are computed from cost; the plant's multipliers are literals. **Halve the
+spread and the dials halve while the plant stays where it was**, so P-ON's point no
+longer sits just inside its dial — it sits far outside, and the assertion
+`contained is False and point_inside_reported is True` fails on its second limb.
+
+**The check is not wrong and the scenario is not wrong. The PLANT is stale**, because
+a planted condition expressed as a fraction of a cost-derived quantity cannot survive
+a change to cost. **Nothing about the check may be changed to accommodate the build**
+(R3), so this is not a licence to edit it: re-deriving the plant's constants against
+the new dial is part of `G22`'s build, and `G22` cannot be called done until this
+check tests the condition it was written for again.
+
+**THE TALLY, LAST BY RULE.**
+
+      MOVED AND CORRECT   23   (20 kind A, 3 kind C)
+      MOVED AND WRONG      1   (the containment plant, above)
+      UNCHANGED            8   (the record's checks that no longer move at all)
+      -------------------------------------------------------------------
+      moved and scored    24   against a record that said 15
+      kind D               0   J1-3 no longer moves
+      kind B               0   both tallies are in files that no longer move
+
+### WHAT THIS HANDS `G22`, STATED SO IT IS NOT REDISCOVERED
+
+  * the premise is verified to grade A and the direction is settled;
+  * **23 checks need their expected figures halved**, and the list above is the list;
+  * **one check needs its PLANT re-derived** and is the only place judgement is
+    required;
+  * **one figure compounds and nobody had stated it**: CHFZAR goes 20.37 -> 1.309
+    (`G17`, today) -> **0.6545 per side** once `G22` lands, cumulatively **31x**.
+    `G22` halves every registered spread, so it compounds with today's registration
+    across the same four fx paper strategies. That makes `X21`'s *"the re-scoring
+    stage should see ONE combined delta"* materially more important than when it was
+    written: the fx set has now had `G13` (+5.34x), `G16` (-4.6x), `G17` (-15.6x)
+    and `G22` (-2x) in one week.
+
+RULINGS: none resolved and none raised. **`G21` is DONE**; `X06 CP-J13` is untouched
+and remains open on its own terms.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`G21`
+DONE, the scoring recorded on its row). **No production file changed** — the probe
+was applied and reverted three times and the registry is byte-identical to
+`ab041ed`.
+
+
+*Dated note on this addendum, 2026-09-30, same day (append): the status word, not the
+verdict.* This addendum's RULINGS line reads *"`G21` is DONE"*. **DONE is not a
+word the register may use** — `tests/test_register_schema_conformance.py`'s
+`test_the_status_column_is_a_claim_from_a_declared_vocabulary` holds the Status column
+to a declared vocabulary (OPEN, OPEN-NOT-BLOCKING, BLOCKED, BUILT, DEFERRED, CLOSED,
+STRUCK, RESOLVED, WITHDRAWN) with a ratchet baseline of ONE, and that one slot is
+reserved for `CP-J13`, whose grade is explicitly not engineering's to set. Writing DONE
+would have spent a slot held for someone else's judgement.
+
+The row reads **CLOSED 2026-09-30 (addendum 455) — scored, not built**. CLOSED rather
+than BUILT because nothing was built: no production file changed. The baseline was
+NOT raised, which would have been bending a check to fit a word. The verdicts above
+are unchanged.
