@@ -53099,3 +53099,62 @@ filed.
 
 FILES. `scripts/mc_exception_handling.py` (new); `artifacts/mc_exception_handling.json`
 (new); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 450 — diagnosability MEASURED: from the record alone, the estate can answer one in ten of the five troubleshooting questions about an incident; a structured-event shape answers all five, and the plants that remove the trace id and the origin clock both go RED (2026-09-30)
+
+**SUITE: unchanged from 447 — no test file touched; one script and one artifact added.**
+
+Hussain: "research on effective and persistence logging for trouble shooting methods.
+break test your proposed components and compare it with the estate via monte carlo."
+
+**Inventory first, measured:** zero `import logging` in the estate; 1,166 `print(` calls
+in `scripts/`; the loop logs are `print(msg, flush=True)` into a file the daemon opens
+in append mode — no timestamp on the line, no level, no id, never rotated
+(`bg_run.log` 550 KB). 77 jsonl append sites, 8 flush/fsync calls. `bg_progress.jsonl`
+rows are `{cell, outcome, refusal}` with no timestamp; `artifacts/live/decisions.jsonl`
+has no id and no timestamp (open item #30); `restart_recovery.DecisionJournal` is in
+memory and says so in its own `KNOWN_GAPS`; six spellings of the time field across
+stores (ts 143, date 96, as_of 30, recorded_at 14, timestamp 4, stamp 2). The estate's
+own GOOD shape exists — `data/runs/runs.jsonl` and `data/receipts/chain.jsonl` carry
+seq, t, ids and a hash chain — and is used by the executor and the health estate only.
+
+`scripts/mc_diagnosability.py`, seed 20260930, 600 incidents drawn from the six
+classes this session already found (lost submit, venue cancel, cache truncation, 404
+storm, restart mid-decision, judge exception). For each, can a reader answer WHAT /
+WHEN (origin clock) / WHICH (id that joins across stores) / WHY (class + message +
+input) / BEFORE (prior events for the same entity, ordered) from disk alone?
+
+      policy      WHAT  WHEN  WHICH  WHY  BEFORE   mean   crash-loss   scan
+      estate       34%   17%     0%   0%     0%     10%      17.8%     362
+      proposed    100%  100%   100% 100%   100%    100%      12.5%       3
+
+**Said plainly: this is a structured audit expressed as a Monte Carlo.** The field
+tables are measured from the stores, so the five per-question figures are structural;
+the randomness is in which incident and how large the window. Crash-loss is a priori
+on both arms (the estate loses the in-memory journal on one incident class in six; the
+proposed shape with fsync at cycle end loses the last un-synced event of a cycle,
+~1/8 — fsync per event takes that to ~0 at the cost of a millisecond per write, a
+choice not made here). Scan is the records a reader must look at with the best query
+the shape allows (a text grep with an a-priori 0.3 false-match rate vs an id lookup).
+
+**Plants:** `--plant-no-ids` (proposed events without a trace id) drops WHICH and
+BEFORE to 0% — RED; `--plant-observed-only` (collector time, no origin clock) drops
+WHEN to 35% — RED.
+
+**Research, graded, and what each contributed:** OpenTelemetry LogRecord data model
+(A — Timestamp vs ObservedTimestamp, TraceId/SpanId, SeverityText, Body, Attributes);
+W3C Trace Context (A — the id threaded across stores); MiFID II RTS 6 Art. 28 and
+Annex II (A — every order event recorded immediately with identifiers and sequence,
+five-year retention: the regulatory floor for a trading record); Google SRE "Effective
+Troubleshooting" (A — a request identifier across the whole span, verbosity on the fly,
+a selection language: "show me operations that match X"); append-only durability and
+fsync (A — a write() is not durable; a torn last line is the crash signature); Stripe /
+Brandur canonical log lines (B — one dense line per cycle, emitted in `finally`,
+stable field names); structlog and Python practice (B — bind context once, JSON out,
+collapse repeats). Kreps' log-as-source-of-truth (B) is what the receipt chain already
+is, for one crew.
+
+RULINGS: none resolved and none raised. Rows proposed in the session, not filed.
+
+FILES. `scripts/mc_diagnosability.py` (new); `artifacts/mc_diagnosability.json` (new);
+`MILESTONE_LEDGER.md` (this addendum).
