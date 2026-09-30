@@ -51973,6 +51973,23 @@ eight of those are mine.
 
 **Open and not mine, unchanged:** F51, F52, F10, and signatures for CR-046, CR-047, CR-048.
 
+RULINGS: none resolved and none raised. Three register rows filed and closed in the
+same act (B-092 the golden fixture's unlawful rows, B-093 the render gate's own race,
+B-089's sibling on the trade page); F48's earlier decision stands, now for a measured
+reason rather than an assumed one. Open for Hussain, unchanged: CR-046, CR-047,
+CR-048, F51, F52, F10.
+
+FILES. `contract/fixtures/L.golden.json` (changed - ten invented `aligned` drift rows
+replaced by the live chain's six, two positions replaced by one seed keyed to FIX-1,
+`plan` and `inboxState` reduced to stated absences), `verify/walk/lib/verdicts.js`
+(new - `verdicts`, `statusIsGood`, GOOD_CONDITION, BAD_CONDITION, RELATIVE, YEARLESS,
+`servedText`), `verify/walk/mc_walk.js` (changed - the eighth finding kind, two plants
+`--plant-verdict` and `--plant-stamp`, a site key for verdicts, and a plant run no
+longer writes the census), `verify/research/mc_render.js` (changed - `loose` with a
+bounded two-word gap, and PR2 waits for the adapter instead of defaulting an unknown
+to a failure), `ui/apex_v107.html` (changed - seven sites the eighth check found).
+Charter commit 3cff6cf.
+
 ## Addendum 443 — F20: a lesson is filed once, and seen again at most once a day (2026-09-28)
 
 **The defect, measured on the live ledger.** `data/forward/lessons.jsonl` held **1,023 REAL
@@ -52027,6 +52044,16 @@ own addendum, fixed above. The fourth is
 the concurrent session's, expired by its own design — its assertion says to retire it now the
 live ledger spans two measurement dates.
 
+
+RULINGS: none resolved and none raised. No register row filed - the defect this closes
+was already measured under F21. Open for Hussain, unchanged: CR-046, CR-047, CR-048,
+F51, F52, F10.
+
+FILES. `adaptive_apex/testing/lesson_filing.py` (new - `file_lesson`, `last_filed`,
+`_rows`, REAL, SEEN), `adaptive_apex/testing/intake.py` (changed - the halt files
+through the shared rule), `adaptive_apex/testing/t0_parity.py` (changed - the same,
+plus an optional `run_on`), `scripts/t0_parity_run.py` (changed - threads its
+`fetched_on` day), `tests/test_lesson_filing.py` (new - ten pins).
 
 ## Addendum 444 — G25 CP-TIER-LADDER built: the registry now resolves WHICH rung (2026-09-28)
 
