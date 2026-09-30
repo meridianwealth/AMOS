@@ -53875,3 +53875,83 @@ The row reads **CLOSED 2026-09-30 (addendum 455) — scored, not built**. CLOSED
 than BUILT because nothing was built: no production file changed. The baseline was
 NOT raised, which would have been bending a check to fit a word. The verdicts above
 are unchanged.
+
+## Addendum 454 — the REAL judge validated with SEALED planted strategies: on 24 synthetic instruments whose edge was fixed before it looked, it passed 0 of 24 null cells and 0 of 72 cells carrying a known edge — including a Sharpe-1.0 drift and the trend its trend families exist for — and the doors that blinded it are the buy-and-hold comparator, KC3 recorded FAILED when it cannot be evaluated, MinTRL, and a fixed candidate at the wrong speed; a holdout-selected candidate passed where the honest one did not and nothing noticed (2026-09-30)
+
+**SUITE: unchanged from 447 — no test file touched; one script, one artifact, and the
+sealed plant record added.**
+
+Hussain: "what if I didn't trust the test results we had at all. how do we validate
+your proposal with planted strategies?" — "do it then."
+
+**Method (`scripts/plant_strategies.py`).** Three blind phases. `generate` writes 24
+synthetic daily series (4,400 bars, block bootstraps of six real demeaned series) under
+random four-letter codes: NULL ×6; DRIFT ×9 at annualised Sharpe 0.25 / 0.5 / 1.0;
+DECAY ×3 (Sharpe 0.8 halving every 300 bars from the holdout's start); TREND ×6 (a
+sign-persistent drift, ~120 bars, a perfect follower earns ~Sharpe 1.0). The truth is
+written to `data/plants/truth_20260930.json` and its sha256 sealed in a public manifest
+that carries only the symbol list. `judge` drives `scripts/loop_background.judge_survivor`
+— the eight G1 doors, KC4 SPA, g2, the simplicity gate — on every (symbol, family) for
+`ts_momentum`, `breakout`, `stretch_reversion`, `rsi_reversion`, with the loop's own
+inputs (filtered regime labels, trips per bar from the candidate's flips, the loop's
+cost constant, the family's default candidate), the KC4 pool and verdict store REDIRECTED
+to `data/plants/scratch_*` so no planted trial ever touches the estate's registry.
+`--trap-leak` re-judges `ts_momentum` and `breakout` with the candidate CHOSEN ON THE
+FULL SERIES, holdout included — CL-58's leak — against its own scratch pool, because the
+registry's guard correctly refused a second registration of the same sweep-variant ids
+on the same date (addendum 380's rule, seen working). `score` opens the truth, checks
+the hash, joins. 96 honest cells, 48 trap cells, ~14 s a cell.
+
+**Result, honest candidate (final pass / cells):**
+
+      NULL ×24        0 / 24     KC4 8%    no false pass — the null is calibrated
+      DRIFT 0.25 ×12  0 / 12     KC4 25%
+      DRIFT 0.5  ×12  0 / 12     KC4 50%
+      DRIFT 1.0  ×12  0 / 12     KC4 67%   kc1_risk_gate FAILED 12/12, kc3_fragility FAILED 12/12, sample_sufficiency FAILED 8/12
+      DECAY ×12       0 / 12     KC4 75%
+      TREND ×24       0 / 24     KC4 17%   sample_sufficiency FAILED 20/24; only 2 of 6 ts_momentum cells clear KC4
+
+**The judge is not anti-discriminating; it is non-discriminating.** It refuses everything.
+KC4 — the one statistical test — SEES the planted edges in proportion to their size and
+passes 8% of nulls; the rest of the gate then kills every one. Four causes, each a row
+already on the log and now measured against a truth:
+  1. **KC1 / KC2 compare the rule to BUY-AND-HOLD of the same instrument** ("ANY better
+     than buy-and-hold", addendum 130). On a pure premium, holding IS the edge, so no
+     timing rule can beat the comparator — the judge cannot admit a premium through any
+     family, by construction. That is a design property to be ruled on, not a bug.
+  2. **KC3 is recorded FAILED when it cannot be evaluated** (no closed-trade ledger on
+     the judge path) and G1 fails on it: 12/12 on the Sharpe-1.0 drift. CL-36 with its
+     consequence measured.
+  3. **MinTRL binds on known edges too** — 20/24 TREND, 8/12 DRIFT 1.0. CL-15.
+  4. **The fixed candidate is the wrong speed.** The planted trend persists ~120 bars;
+     `ts_momentum` is judged at its default N=252, `breakout` at 20/10. The grid's faster
+     members exist and feed only the deflation, never the verdict. CL-45 measured against
+     a truth.
+
+**The leak trap (CL-58).** Choosing the candidate on the full series changed it in 36 of
+48 cells and produced 2 passes (one DRIFT 1.0, one TREND) where the honest candidate
+produced 0; KC4 read identically in every pair, because the SPA runs on the dev window
+against the same pool. **No door can see that the candidate was chosen on the window it
+is judged on.** The plant that CL-58 prescribes is exactly this one, and the real judge
+does not have it.
+
+**Compared with the model.** `mc_discrimination` (addendum 448) modelled the judge as
+MinTRL ∧ KC4 and predicted 80% power at Sharpe 1.0. The real judge, eight doors, delivered
+0%. The model was wrong about the judge by the whole distance, and the reason is the
+doors it did not model. Every figure on CL-65 that came from that model is therefore an
+upper bound for the statistical doors alone, not a description of the judge.
+
+**Not measured, stated:** the pilot, the screen and the toll gate before the judge; the
+forward phase (paper replay of admitted plants) — nothing was admitted, and CL-57 does
+not exist yet; the window-contamination trap (CL-59). Only four of the sixteen families
+were driven (~14 s a cell); the other twelve are the same judge on the same doors.
+
+RULINGS: none resolved; **one raised** — whether a family may be admitted against a
+comparator other than buy-and-hold of its own instrument (cause 1 above), which is the
+question of whether a PREMIUM can ever be a strategy's edge in this estate.
+
+FILES. `scripts/plant_strategies.py` (new); `artifacts/planted_strategies.json` (new);
+`data/plants/truth_20260930.json`, `data/plants/manifest_20260930.json`,
+`data/plants/verdicts_20260930.jsonl` (new — the sealed record; the 24 series and the
+two scratch pools are regenerable from the seed and left untracked);
+`MILESTONE_LEDGER.md` (this addendum).
