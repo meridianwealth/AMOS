@@ -54097,7 +54097,7 @@ which **appeared between the two runs**: `assert not {454}` — there are now tw
 concurrent session; not renumbered here, because renumbering another session's
 addendum inside its own commit window is how the collision happens twice.
 
-**RULINGS:** none raised and none needed. Two candidate repairs were weighed and
+RULINGS: none raised and none needed. Two candidate repairs were weighed and
 only the evidenced pair taken: the `kind` fold and the letters window are each
 backed by a measured case that fails on the shipped code, while a third and
 blunter change — stripping served WORDS from the skeleton so served-prose drift
@@ -54106,7 +54106,7 @@ makes a site a site and stripping it would have blinded the gate to a genuinely
 new shelf. That rejection is the reason the 10 prose-drift sites are recorded as
 a standing class rather than engineered away.
 
-**FILES.** `verify/walk/lib/tokens.js` (`skelAt`, `SKEL_SPAN`, `skel` on every
+FILES. `verify/walk/lib/tokens.js` (`skelAt`, `SKEL_SPAN`, `skel` on every
 token, the struck comment), `verify/walk/lib/provenance.js` (`skel` carried
 through `unsourced`), `verify/walk/mc_walk.js` (`SITE`, `keyOf` on `skel`,
 `siteKey` reading the carried identity, `NUMSITE`/`foldKind`, `selfTest`,
@@ -54116,3 +54116,143 @@ through `unsourced`), `verify/walk/mc_walk.js` (`SITE`, `keyOf` on `skel`,
 `research/UI_BUILD_ORDER.md` (addendum 43), `MILESTONE_LEDGER.md` (this addendum).
 All but the last two are in the CHARTER repo
 (`C:\dev\AdaptiveApex\apex_wiring_charter_v41\charter`), committed separately.
+
+## Addendum 457 — `F17` module-to-component map: the row's PREMISE IS REFUTED. A component is graded from its RECORD, so the fifty component receipts can never be a PART-coverage ladder however the map is built — and of the 6 components two derivable channels both reach, only 2 share a single module (2026-09-30)
+
+**Research → break-test → MC → build, and the break-test refuted the design
+before it was built — which is the finding, not a failure.** Charter build order
+addendum 44; full record `research/R-F17-component-implementation.md` in the
+charter repo.
+
+**THE ROW.** *"a module ↔ spec-component map (the fifty component receipts cannot
+count as a coverage ladder until `COMPONENTS` names implementation refs)"*. It
+assumed a small declaration job: put implementation refs on
+`adaptive_apex/health/question_bank.py`'s `COMPONENTS` the way
+`data/health/capability_matrix.json` carries them, and the fifty receipts become
+a fourth ladder on `adaptive_apex/reporting/part_coverage.py`.
+
+**WHAT EXISTS, checked before building.** `tools/capability_inventory.py --check`
+on five terms returned nothing, which the tool itself says is not proof, so the
+search continued by reading. `COMPONENTS` carries `component_no → (label, loop)`
+and **no module path anywhere**; `WIRED_AT_BUILD` beside it looks like a map and
+is not — it names the CHECKER for thirteen questions and its own comment says
+*"nothing should read it for coverage claims"*.
+`adaptive_apex/health/monitors.py`'s `WIRINGS` maps each component to the STORE
+its receipt is judged against (42 of 50 carry an `artifact` path), and it is
+load-bearing — exercised nightly by 200 monitors, so unlike a matrix it cannot
+rot in silence. `adaptive_apex/health/spec_requirements.py` is the closest
+existing mechanism and the precedent that decided the build: it derives
+requirements from the three loop specs by ruling id, node and station, does NOT
+cover the fifty health components, and states the governing ruling in its own
+docstring — *"derive-never-hand-maintain, H35a's rule"*.
+
+**THE BREAK-TEST, measured on the live tree before anything was designed.** Two
+derivable channels. STORE (`WIRINGS[no].artifact`, then every module whose path
+literals name it): **13 of 50 components, 15 of 417 non-observer modules**.
+LABEL (the canonical spec label cited in a module's text — the PRESENT grade
+`spec_requirements` itself calls weak): **19 of 50**. Union **32 of 50**, 75 of
+496 modules.
+
+**THE REFUTATION.** Of the **6 components reached by BOTH channels, only 2 share
+a single module.** Component 3 *Background pre-screener*: the label channel names
+`adaptive_apex/prospecting/pre_screener.py`, the store channel names
+`adaptive_apex/prospecting/kraken_listing_feed.py` and
+`adaptive_apex/runtime/command_executor.py` — two modules that merely write the
+screen-buckets store. The label channel is plainly right and the store channel is
+plainly wrong. **2 of 6 is far below the ~0.73 precision the requirements-
+traceability literature already calls insufficient for full automation**, so a
+derived map is not fit to be published as a fact.
+
+**THE NAIVE CHANNEL MAPS THE CHECKER.** Before any exclusion the store channel's
+worst module was `adaptive_apex/health/monitors.py` at **41 of the 50
+components** — because that module IS the checker, so it names every store.
+Naming a store is reading it. `adaptive_apex/health/loop_stages.py` already draws
+this distinction in its own docstring — *"Reads by reporting and health modules
+inside a closure are OBSERVATION, not learning, and are listed apart"* — so the
+convention was reused rather than invented, along with that module's
+`path_literals` walker.
+
+**A DEFECT IN MY OWN FIRST EXCLUSION, found by reading the output rather than by
+reasoning.** Holding health and reporting apart **globally** emptied components
+**48, 49 and 50** — and for a CROSS-CUTTING component the harness IS the
+implementation. The rule is **per component loop, not global**; with it those
+three fill from `adaptive_apex/health/ledger.py`,
+`adaptive_apex/health/graphs.py` and their neighbours. It is now the MC gate's
+`--plant-observer`, and it is the plant that fires first — component 48, world 10.
+
+**WHY THE PREMISE IS WRONG, AND IT IS ARCHITECTURAL RATHER THAN A GAP TO FILL.**
+A component is graded from its **RECORD**. `WIRINGS` maps each of the fifty to
+the store its receipt is judged against, and a store is written by a handful of
+modules. The other ~400 parts are invisible to component grading **by
+construction, not by omission** — so the fifty component receipts can never be a
+PART-coverage ladder however the map is built. Ten stores serve two to four
+components each, so the store channel structurally cannot claim exclusivity
+either, and eight components (22, 24, 25, 28, 29, 36, 43, 45) carry no artifact
+path at all.
+
+**BUILT INSTEAD: `adaptive_apex/health/component_implementation.py`** — not a map
+claiming precision, but a CANDIDATE-link set that carries its own disagreement
+rate, plus the two omissions named in both directions. Per component:
+`by_store`, `by_label`, `observers`, `agreed`, the store and how many components
+share it, and one word — every word begins `CANDIDATE_`, and the measured 2-of-6
+agreement travels beside the links as their own provenance (R1).
+
+**WHAT IT DOES THAT NO CHECK REQUIRES (R3).** `unimplemented` — **18 of 50
+components, BY NAME**. Today all fifty carry a graded receipt every night, so the
+nightly report reads *"fifty components, all graded"* while a component
+implemented by **nothing** would still be graded, SKIPPED or AMBER off an empty
+store, rather than reported as unimplemented. And `unnamed_parts` — **421 of
+496** — the reverse omission the structural-traceability proposals state they
+cannot detect, which this estate CAN because it has a census of its own parts.
+That is the one place this build is better than the research's own best answer,
+and it is better structurally rather than cleverly.
+
+**GUARDS, each earned.** MIRROR — this module names all fifty labels in its
+docstring, so the label channel would name it fifty times; excluded by resolved
+path and the exclusion is COUNTED, because a silent exclusion is how a census
+starts lying. OBSERVER, per loop. **SOURCE NOT DISK** — the store channel keys on
+the path literal in the source and never on the store existing, so a module
+implementing a component whose store has never been written is still found;
+keying on existence would have made the map a function of what happened to have
+run, which is this problem's hindsight-label trap. NO EXCLUSIVITY. SILENT PASS —
+an empty derivation raises. DETERMINISM — no clock, no randomness.
+
+**VERIFICATION.** `tests/test_component_implementation.py` — 16 pins, and
+deliberately **not one of them a figure**: the headline numbers move with the
+tree, and a figure in a test is the stale-count defect this estate keeps being
+bitten by, so the PROPERTIES are asserted instead.
+`scripts/mc_component_implementation.py` — 300 random worlds, six invariants
+(partition · exact reference · source-not-disk · observer-per-loop ·
+no-exclusivity · word honesty), **MC GREEN**, with 50 conflicting components seen
+across the worlds so the conflict path is exercised rather than assumed. **Five
+plants, every one RED**: substring 229/300, disk 295/300, observer 128/300,
+exclusive 252/300, agreed 48/300.
+
+**NOTHING IS EMITTED, DELIBERATELY.** No `L.` key and the charter page is
+untouched. A fourth ladder on `L.partCoverage` changes a closed shape and
+**CR-044 is itself still unsigned** — stacking an unsigned change on an unsigned
+change is how a contract stops meaning anything. `fourth_ladder()` is built and
+pinned so the wiring is one call once CR-044 is signed, and it carries its own
+note that the ladder measures RECORD coverage, so a thin count cannot read as a
+coverage failure when it is the architecture.
+
+RULINGS: one, FOR HUSSAIN, with the stated default implemented and marked
+provisional. F17's remaining question is a governance call with exactly two
+honest answers: **(1) close F17 as REFUTED** and re-label the fifty component
+receipts as *record* coverage in the report's own words — which is what they have
+always measured; or **(2) commission a hand-vetted declaration** of
+`component_no → implementation refs`, accepting the decay cost the literature
+measures, keeping this derivation as the candidate generator and the disagreement
+report as the standing staleness check. **(1) is implemented as the default
+because it re-opens no ruling. (2) re-opens H35a's
+"derive-never-hand-maintain, H35a's rule" and is not engineering's to take.**
+No other ruling was raised, and the register was checked for an existing
+disposition first (R2).
+
+FILES. `adaptive_apex/health/component_implementation.py` (new),
+`tests/test_component_implementation.py` (new, 16 pins),
+`scripts/mc_component_implementation.py` (new, 6 invariants and 5 plants),
+`MILESTONE_LEDGER.md` (this addendum). In the charter repo, committed
+separately: `research/R-F17-component-implementation.md` (new) and
+`research/UI_BUILD_ORDER.md` (addendum 44). Nothing else in this repo is
+touched — no emitter, no contract, no existing module.
