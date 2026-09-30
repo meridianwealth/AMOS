@@ -53564,3 +53564,88 @@ RULINGS: none resolved and none raised. Row proposed in the session, not filed.
 
 FILES. `scripts/mc_connectivity.py` (new); `artifacts/mc_connectivity.json` (new);
 `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 453 — edge hunting as a game against opponents, MEASURED: every hunter's book loses 60–99% of its holdout Sharpe after admission; the estate's fixed sweep beats a theme-first opponent-aware hunt FORWARD because breadth outweighs purity at these edge sizes; the one leak the sweep has is that it holds a decayed edge for ~1,400 bars after it is gone (2026-09-30)
+
+**SUITE: unchanged from 447 — no test file touched; one script and one artifact added.**
+
+Hussain: "research on edge hunting … statistical analysis of edge … how to support your
+edge … the Game Theory of Trading … think outside the box … break test your proposed
+components and compare it with the estate via monte carlo."
+
+**The research, graded A:** Harris (*Trading and Exchanges*) — trading is zero-sum among
+speculators, positive-sum only because utilitarian traders pay for a service; Sharpe
+1991 and Grossman–Stiglitz 1980 — after costs active is negative-sum and an edge is the
+compensation for a cost someone else bears; Kyle 1985 / Glosten–Milgrom 1985 — the
+market maker's spread is the adverse-selection charge on whoever trades against informed
+flow; Easley–López de Prado–O'Hara — VPIN as the observable proxy for that flow; Budish
+et al. — the fast player takes anything visible inside microseconds and taxes the rest
+0.5 bp; McLean–Pontiff 2016 — 26% of an anomaly's return is gone to statistical bias and
+58% post-publication; Lou–Polk — crowded momentum flips from underreaction to
+overreaction; Etula–Rinne–Suominen–Vaittinen RFS 2020 — month-end "dash for cash"
+reversals, stronger where mutual-fund ownership is larger; the leveraged-ETF and
+option-hedging rebalancing literature — flows that recur by mandate. B: Ilmanen and
+Pedersen on the taxonomy of who pays (risk premia, structural flows, behavioural,
+liquidity provision); Barrot et al. on retail being paid for liquidity provision; the
+practitioner case for the small slow trader's structural edges (capacity, horizon, no
+benchmark). **The outside-the-box reading:** do not compete on the opponents' axis;
+choose the games where their advantages do not apply — horizons the fast player cannot
+hold, flows the crowd cannot arbitrage because they recur by mandate, entries timed away
+from informed flow, and retirement before the crowd's decay has eaten the edge.
+
+**The estate's hunt, as wired:** sixteen families on six shapes swept across every
+instrument (CL-31), screened by `m_on > m_off` (CL-22), judged once on the holdout at an
+effective N of 2 (CL-07); `edge_decay.py` measures sub-period decay and one caller reads
+it; `family_fade` records and g5 applies no haircut; no flow conditioning (CL-11), no
+horizon choice, no breadth admission (CL-35); the calendar effect (turn-of-month) is one
+of the eight known-knowns.
+
+`scripts/mc_edge_hunting.py`, seed 20260930, 40 worlds: 40 instruments × 7,500 bars
+(dev 4,500 / holdout 1,500 / FORWARD 1,500 after admission), base noise block-bootstrapped
+from six real series; five edge sources — a slow premium (Sharpe 0.3, no decay), a
+calendar flow window (+0.4% on 5% of bars, crowd-trimmed 30%), a reversal worth +1.5
+when informed flow is low and −1.5 when high (40% of bars, a noisy VPIN-like proxy
+observable), a fast lag-1 edge the fast player takes 90% of, and a crowded anomaly
+decaying with a 300-bar half-life from the holdout on; 8 bps a side, +12 bps on toxic
+bars. Four hunters, the judge held EQUAL (N_eff 2) so the hunt is what is compared:
+
+      hunter               holdout SR  FORWARD SR  found E1/E2/E3   false/w  admitted/w  eff bets  decay lag  adverse bps/w
+      estate (the sweep)      2.03       0.80      82% 55% 60%       2.8       7.7        5.4       1,387       6,334
+      estate + gates          1.92       0.69      80% 65% 30%       2.0       6.2        4.4         701       5,127
+      proposed (theme-first)  1.06       0.01      40% 32% 20%       0.8       1.9        1.9       1,032         602
+      proposed + pool defl.   0.62       0.08      22% 10%  5%       0.3       0.8        0.7         890         216
+
+**Three findings, the second against my own proposal.**
+1. **The forward collapse is universal and large.** Every hunter's book loses most of its
+   holdout Sharpe once admitted — the sweep 60%, the others more — because a decaying
+   edge and a blind reversal still look good on the window that admitted them. A pass
+   should be EXPECTED to retain ~40% of its holdout Sharpe forward; that is a planning
+   number for CL-65's ruling, not a surprise to be explained away later.
+2. **Breadth beats purity forward, at these edge sizes.** The theme-first hunt admitted
+   1.9 strategies a world at eff bets 1.9 and its forward book Sharpe was 0.01; the sweep
+   admitted 7.7 at eff bets 5.4 and kept 0.80. Adding the gates to the sweep cut the
+   adverse cost 19% and the decay lag by half — and still lowered the forward book, because
+   the toxicity gate's noisy proxy also cut E3 capture in half. The opponent-aware
+   components are DEFENSIVE: they reduce what is paid to opponents; in this world that
+   payment was smaller than the diversification they cost. **This is CL-65's conclusion
+   reached from the hunting side: the lever is many small independent bets, with the
+   opponents priced as a cost, not avoided by trading less.** Plants RED on both gates
+   (no toxicity gate: adverse 627 bps a world and E3 found 17%; no decay monitor: lag
+   1,002 bars), so the harness sees them — they work; they do not pay here.
+3. **The one leak in the sweep is retirement, not hunting.** The estate holds a crowded
+   strategy ~1,387 bars after its edge is gone — the whole forward window — because
+   `edge_decay` is measured and never acted on. The synthesis arm's tested-drop
+   retirement halved that lag at the cost of 1.5 admissions a world; the trade is real and
+   its bar (retire at what significance) is a ruling.
+
+**Limits, stated.** One synthetic world with a priori rates; the toxicity proxy's noise
+(sd 0.35) decides the gate's value and is invented; E3's severity (−1.5 on toxic bars) is
+invented; correlated instruments were not modelled (each instrument carries one edge
+class), which flatters the sweep's effective-bets count; 40 worlds. A different world
+with a costlier market maker or a noisier crowd would move finding 2, and the script's
+constants are where that is tested.
+
+RULINGS: none resolved and none raised. Rows proposed in the session, not filed.
+
+FILES. `scripts/mc_edge_hunting.py` (new); `artifacts/mc_edge_hunting.json` (new);
+`MILESTONE_LEDGER.md` (this addendum).
