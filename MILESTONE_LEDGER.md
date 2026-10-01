@@ -58673,3 +58673,26 @@ original 105 rows is BTC-USD's standing, and the all-in figures for any stableco
 pair among them are overstated. **Nothing here is built on those rows' tier
 field**, and the correction is theirs to record. Noted so that a reader of this
 addendum does not take the 105 rows' tier as per-pair.
+
+*Dated precision under addendum 487, 2026-10-01, written after addendum 488
+landed — so that a reader moving back from it does not discount the 38 bands:*
+
+Addendum 488 reports that **44 of the 103 rows carried the WRONG MAKER FEE**
+(38.0 where 40.0 was right), and `Y07` established the same day that maker
+pricing is worth ~40 bps a side, so that defect is load-bearing for anything
+reading the maker rate. **It does not reach either figure addendum 487 rests
+on**, and the reason is structural rather than lucky:
+
+* `all_in_round_trip_bps` is `2 x (taker + spread/2)` — **taker-based**, and
+  488's own table shows the takers were per-pair correct (80.0 for ordinary
+  alts, 20.0 for USDC-USD and DAI-USD). Its re-measured population after the
+  fix reads p10 170.0 / median 194.9 / p90 513.0, which is the same
+  distribution this addendum's break-test was calibrated against.
+* `quoted_spread_width_bps` comes from the SPREAD SAMPLES alone — no fee of
+  either kind enters it.
+
+So **`can_answer_r6: 38` stands**, and so does the FWER measurement, which drew
+costs from the published distribution rather than from the rows' fee fields. The
+one claim of mine that 488 DOES bear on is already recorded above: the original
+105 rows carry BTC-USD's tier, so their all-in is overstated for the two
+stablecoin pairs among them. Nothing here reads those rows' tier field.
