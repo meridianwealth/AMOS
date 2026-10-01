@@ -284,3 +284,29 @@ def test_a_non_negative_margin_carries_no_negative_explanation():
     e = ac.derive(b)["classes"]["c"]["near_misses"][0]
     assert e["margin"] == pytest.approx(0.30)
     assert "NEGATIVE" not in e["why"]
+
+
+# ------------------------- the requirement stated at the seam (F18 follow-on)
+
+def test_the_scheduler_states_the_incumbent_requirement_at_its_own_seam():
+    """F18's follow-on, 2026-10-01. `allocate` has NO production caller — only
+    `tests/test_scheduler.py` — so there is no caller contract to change and
+    changing the signature now would be designing against an imaginary caller.
+    The requirement is recorded where the future caller will meet it instead,
+    and this pin keeps it there."""
+    from adaptive_apex.testing.scheduler import allocate
+    doc = allocate.__doc__ or ""
+    assert "IDs only" in doc, (
+        "the seam must say WHY the incumbent contest is underivable")
+    assert 'outcome="incumbent"' in doc, (
+        "the seam must say what the future caller has to record")
+    assert "no production caller today" in doc, (
+        "a reader must not take the scheduler for a running thing")
+
+
+def test_the_underivable_reason_and_the_seam_agree_on_the_cause():
+    """The reason the derivation prints and the requirement the scheduler
+    states must name the same cause, or one of them has drifted."""
+    from adaptive_apex.testing.scheduler import allocate
+    assert "incumbents as strategy" in ac.NO_INCUMBENT_SCORES
+    assert "no incumbent is ever scored at decision time" in (allocate.__doc__ or "")

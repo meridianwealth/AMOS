@@ -90,6 +90,30 @@ def allocate(telemetry_path, *, trigger: str, decided_on: str,
     """The six-step procedure, measurement-lane. Every run writes the
     full table; `rho_after_fill(candidate, filled_ids)` lets the caller
     recompute D as the book grows (defaults to the candidate's own rho).
+
+    **A REQUIREMENT ON THE FUTURE CALLER, stated here because there is not yet
+    one (F18, 2026-10-01).** `incumbents` arrives as `slot_class ->
+    [strategy_id]` — **IDs only, with no scoreable candidate behind them** — so
+    no incumbent is ever scored at decision time. The consequence is already on
+    the record: `counterfactual_allocation` below is an unconditional literal
+    claiming the top remainders *"would have challenged the incumbents"*, and
+    that contest **cannot be evaluated from the batch row, even in principle**.
+    The author could not compute it, so a sentence was written in its place.
+
+    **Whoever first wires this function should pass incumbents as scoreable
+    `Candidate`s, and record them in the table with `outcome="incumbent"` and
+    their score**, so the incumbent contest becomes derivable on day one rather
+    than discovered missing after the first batch.
+    `testing/allocator_counterfactual.py` derives everything the table DOES
+    support and reports that contest as `UNDERIVABLE` with this reason; it
+    becomes derivable the moment incumbents carry scores.
+
+    This function has **no production caller today** — only `tests/
+    test_scheduler.py` — which is why the deployment scheduler has produced
+    zero `ALLOC-` batches and why `health/allocator_learning.py` grades its
+    questions SKIPPED. The requirement is recorded at the seam because that is
+    where the caller will meet it; changing the signature now would be
+    designing against an imaginary caller.
     """
     if trigger not in MEASUREMENT_TRIGGERS:
         raise SchedulerMisuse(
