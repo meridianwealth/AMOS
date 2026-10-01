@@ -1014,3 +1014,14 @@ remains, measured this date:
 
 **Next build, if nobody redirects: F32**, because F47 waits on it and its defect
 count is growing rather than holding.
+
+*Dated disposition, 2026-10-01 — **F32 is an ACTION, not a build** (OneClick
+addendum 478; read bottom-up, this supersedes the correction above):*
+
+| Item | Now |
+|---|---|
+| **F32 · T0 parity RED** | **NOT A BUILD.** All 15 non-OK rows are ONE strategy carrying the SAME flip on 2026-09-11, re-reported on 15 later run days. `scripts/t0_rebase.py` was built 2026-09-13 for exactly this finding, **has never been run (0 rebased rows)**, and its own docstring says *"the act is Hussain's"* (fix class D). **An ACTION row like F10, waiting eighteen days.** `python scripts/t0_rebase.py --strategy S-BG-7685 --date 2026-09-11 --recomputed 0 --reason "..." --by Hussain --on <date>` |
+| **the §46.3 repair, DONE** | addendum 323 raised it and `t0_rebase`'s KNOWN LIMIT restated it: **c34 graded EVERY row of an append-only ledger, so one revision ever made it RED FOREVER.** Repaired — it grades the latest row per strategy and REPORTS the history. As shipped RED on 15 of 192 rows; repaired **RED on 1 of 15 strategies**, so the defect is still named and only the verdict can now recover. Latest is by `data_date` not ledger order, pinned, so a re-base alone does not turn it green. Five pins |
+| **why "230 lessons, none closable" was true** | `lesson_resolution` closes a data_revision lesson only on a later `PARITY_OK` row, which is unreachable while the flip sits in the 30-bar window. **Not a wrong resolution rule — an unreachable condition.** The re-base makes the next row read OK and all of them close together |
+| **F32b NEW — the lesson id is keyed on the CHECK date** | `t0_parity` files `T0-PARITY-{sid}-{data_date}` where `data_date` is the day the check ran, so **one revision mints a new lesson every day**: 427 `data_revision` rows across only 15 ids, all for one flip. F20's dedupe capped the re-filings (423 REAL, 4 SEEN) but cannot collapse genuinely distinct ids. Keying on the FLIP date makes it one lesson forever. **Its own act** — it moves the lesson id space that F20 and F21 just worked, and should not ride on a monitor repair |
+| Order from here | **F34** (mine, next) · then F26/F27 and F32's re-base (all **Hussain's**) · F47 behind F32/F34 · F32b · F12 if it recurs · then the four learners and the ten-page walk |
