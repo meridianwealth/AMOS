@@ -1,0 +1,108 @@
+{
+  "seed": 20261001,
+  "level_A_symbols": [
+    "PLANT-ERLV.US",
+    "PLANT-KRFH.US",
+    "PLANT-VDEN.US",
+    "PLANT-SHJC.US",
+    "PLANT-KEEZ.US",
+    "PLANT-SUPD.US",
+    "PLANT-EGGS.US",
+    "PLANT-PCHK.US",
+    "PLANT-APHR.US",
+    "PLANT-NGTS.US",
+    "PLANT-YNUX.US",
+    "PLANT-MRWS.US",
+    "PLANT-YRWD.US",
+    "PLANT-JVMG.US",
+    "PLANT-HRNT.US",
+    "PLANT-UQYE.US",
+    "PLANT-GVVZ.US",
+    "PLANT-ZCSW.US",
+    "PLANT-CCAW.US",
+    "PLANT-EPCD.US",
+    "PLANT-MFZJ.US",
+    "PLANT-JMKE.US",
+    "PLANT-MLDE.US",
+    "PLANT-DHKM.US"
+  ],
+  "buckets": {
+    "BKT-01": [
+      "PLANT-HLUE.US",
+      "PLANT-VPFE.US",
+      "PLANT-HDVU.US",
+      "PLANT-BVQN.US",
+      "PLANT-EASP.US",
+      "PLANT-KVCP.US"
+    ],
+    "BKT-02": [
+      "PLANT-MZDR.US",
+      "PLANT-RGXB.US",
+      "PLANT-SDUC.US",
+      "PLANT-SAGD.US",
+      "PLANT-RFBP.US",
+      "PLANT-VLDM.US"
+    ],
+    "BKT-03": [
+      "PLANT-GFKL.US",
+      "PLANT-YDRD.US",
+      "PLANT-RFKM.US",
+      "PLANT-FYCP.US",
+      "PLANT-NEJG.US",
+      "PLANT-SFEX.US"
+    ],
+    "BKT-04": [
+      "PLANT-DNTF.US",
+      "PLANT-UZKZ.US",
+      "PLANT-MCHH.US",
+      "PLANT-ABJQ.US",
+      "PLANT-YNFF.US",
+      "PLANT-QHWV.US"
+    ],
+    "BKT-05": [
+      "PLANT-TSPN.US",
+      "PLANT-AGZW.US",
+      "PLANT-JLMD.US",
+      "PLANT-TPMP.US",
+      "PLANT-VYWW.US",
+      "PLANT-YFGP.US"
+    ],
+    "BKT-06": [
+      "PLANT-MWUK.US",
+      "PLANT-RGNB.US",
+      "PLANT-YSSM.US",
+      "PLANT-NPHC.US",
+      "PLANT-UJAY.US",
+      "PLANT-QKEK.US"
+    ],
+    "BKT-07": [
+      "PLANT-HMWT.US",
+      "PLANT-UALD.US",
+      "PLANT-NHAL.US",
+      "PLANT-ERUQ.US",
+      "PLANT-ZCPV.US",
+      "PLANT-CEBF.US"
+    ],
+    "BKT-08": [
+      "PLANT-GQUZ.US",
+      "PLANT-HGLM.US",
+      "PLANT-YZSP.US",
+      "PLANT-VLJB.US",
+      "PLANT-KVVR.US",
+      "PLANT-GCQF.US"
+    ],
+    "BKT-09": [
+      "PLANT-YPHA.US",
+      "PLANT-MWXG.US",
+      "PLANT-MRXM.US",
+      "PLANT-NUKC.US",
+      "PLANT-HTSH.US",
+      "PLANT-TFQS.US"
+    ]
+  },
+  "n_bars": 4400,
+  "dev_n": 3300,
+  "rho": 0.3,
+  "truth_sha256": "836abd508f3355603627a571dcc07ef65755a91f285bbf5d35edc241bdaea859",
+  "sealed": "judge/evaluate read this manifest only (symbols and membership, never class); the truth is opened by `score` and its hash checked"
+}

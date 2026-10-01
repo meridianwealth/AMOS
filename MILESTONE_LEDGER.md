@@ -54256,3 +54256,146 @@ FILES. `adaptive_apex/health/component_implementation.py` (new),
 separately: `research/R-F17-component-implementation.md` (new) and
 `research/UI_BUILD_ORDER.md` (addendum 44). Nothing else in this repo is
 touched — no emitter, no contract, no existing module.
+
+## Addendum 459 — the REPLANT at BOTH levels the fabric hands creation: on 24 sealed single instruments AND 9 sealed buckets of 6 correlated members, the REAL judge passed 2 of 204 cells (both trend, none null) while the hold route's own doors on the BASKET admitted both premium buckets and one trend bucket that no cell could see, refused both null buckets on every statistic, and flagged the one-instrument bucket by leave-one-out — but the same leave-one-out door also flags nine genuine bucket-wide passes, and a candidate chosen on the holdout alone moved the mean Sharpe by +0.19 and the pass rate by nothing (2026-10-01)
+
+**SUITE: unchanged from 447 — no test file touched; one script, one artifact, and the
+sealed two-level plant record added.**
+
+Hussain: "why are we only looking at single instruments when our fabric also passes
+buckets?" — "creation may forget but what about yourself?" — "it has to be at a bucket
+and single instrument level right?" — "okay replant with a combination and make sure
+you do it really carefully and thoroughly."
+
+**What was wrong with 454 and with my own harnesses.** The fabric hands creation
+BUCKETS (P-R33: instruments with identical decisive presence profiles across families,
+"behave alike for the hunt"); creation forgets the bucket on arrival (CL-45, CL-46,
+CL-35). 454's plants, `mc_discrimination` and `mc_edge_hunting` all drew instruments
+independently — the same omission, which overstates effective bets and hides what pooling
+would find. This replant seals truth at both levels and requires the nulls to agree.
+
+**Method (`scripts/plant_buckets.py`, importing `plant_strategies.py`'s generators and
+constants, never copying them).** `generate` writes level A — 454's 24-instrument plan
+regenerated under seed 20261001 — and level B — buckets of 6 members built as
+`r_m = sigma_m (sqrt(rho) F + sqrt(1-rho) e_m)`, rho = 0.3 a priori (the cross-instrument
+value my two harnesses used; the estate has measured within-family 0.73 and nothing across
+instruments), F and e_m unit-scaled block bootstraps of real demeaned series, never
+re-centred (a re-centred null has a full-series mean of exactly zero — an easier null than
+any real series; caught on the first generation and fixed before judging). Realised
+within-bucket correlation 0.19–0.34. Classes: B-NULL ×2; B-PREMIUM ×2 (every member
+drift Sharpe 0.40 — cell power ~20% at 1,100 bars, basket ~0.62 by the 0.645 basket-vol
+factor); B-TREND ×2 (one SHARED sign-persistent drift, 120 bars, perfect follower Sharpe
+1.0 per member, ~1.55 on the basket); B-MIXED ×1 (3 members at 0.6, 3 null); B-ONE ×1
+(one member at 1.5, five null). **B-ONE-STRONG ×1 (one member at 3.0) was appended AFTER
+the first evaluation**, at the END of the plan so the first 72 series are byte-identical
+(hash of the series directory b2ad3dc49c47ae71 before and after): at 1.5 the basket never
+reached a pass (hold PSR 0.72, a-priori expectation ~0.79), so the mechanism the plant
+exists to catch — one instrument's edge averaged into a bucket-wide pass — was never
+exercised. Truth sealed per instrument AND per bucket, sha256 836abd508f335560 in a
+manifest carrying symbols and membership only.
+
+`judge` drives the REAL `loop_background.judge_survivor` with the loop's own inputs on
+level A × four families (96 cells) and every bucket member × `ts_momentum`, `breakout`
+(108 cells), KC4 pool and verdict store redirected to `data/plants/scratch_20261001_<level>/`
+(the estate's pool: 0 planted rows, checked; its hash moved during the run because the
+creation daemon appended its own sweep variants). `evaluate` — **the estate has no bucket
+judge** — applies the hold route's two statistical doors to the equal-weight BASKET's
+holdout as stated stand-ins (PSR ≥ 0.95 at 0 AND MinTRL ≤ n; drawdown, cost, SPA, g2 not
+applied), to: the basket of members' buy-and-hold (hold); the basket under the family
+default (timing); the basket under the candidate chosen on the POOLED DEV window only
+(pooled — CL-45's experiment, legitimate); plus per-member attribution, a leave-one-out
+(LOO) door — the basket without its largest contributor — and the basket's alpha t-stat on
+the hold basket. Holdout split and label filter are the judge's own (0.75 by count of
+labelled bars; members intersected on date, 1,085 holdout bars).
+
+**Cell level — the REAL judge, both levels (final pass / cells):**
+
+      level A   NULL 0/24   DRIFT 0.25 0/12   0.5 0/12   1.0 0/12   DECAY 0/12   TREND 1/24
+      level B   B-NULL 0/24   B-PREMIUM 0/24   B-TREND 1/24   B-MIXED 0/12   B-ONE 0/12   B-ONE-STRONG 0/12
+
+454 reproduced on a fresh seed: 2 of 204, both trend cells, none null. KC4 sees the
+edges in proportion (DRIFT 1.0 83%, B-MIXED 75%, nulls 4–12%); the other doors kill them.
+A member of the Sharpe-3.0 instrument's bucket is refused 12/12 — kc2_return_floor 0%.
+
+**Bucket level — hold-route doors on the basket, honest (hold SR / PSR / verdict;
+timing default and pooled per family; LOO ratio = Sharpe without top member ÷ full):**
+
+      BKT-01 B-NULL        +0.36  0.76  fail   ts 0.09f/0.28f  bo -0.01f/0.10f
+      BKT-02 B-NULL        +0.67  0.91  fail   ts 0.25f/0.36f  bo  0.57f/0.65f
+      BKT-03 B-PREMIUM     +1.04  0.98  PASS   ts 0.71f/0.90P  bo  1.26P/0.91P   LOO ratio 0.58–1.04
+      BKT-04 B-PREMIUM     +1.15  0.98  PASS   ts 1.04P/1.04P  bo  1.28P/1.78P   LOO ratio 0.80–0.92
+      BKT-05 B-TREND       +0.47  0.84  fail   ts 0.84P/0.77P  bo  0.84P/0.77P   LOO ratio 0.59–0.91
+      BKT-06 B-TREND       +1.81  1.00  PASS   ts 1.61P/1.79P  bo  1.54P/1.55P   LOO ratio 0.83–0.93
+      BKT-07 B-MIXED       -0.05  0.46  fail   ts -0.38f/-0.46f bo 0.36f/-0.17f
+      BKT-08 B-ONE         +0.30  0.72  fail   ts 0.03f/0.03f  bo -0.75f/-0.57f
+      BKT-09 B-ONE-STRONG  +1.74  1.00  PASS   ts 2.16P/2.16P  bo  2.64P/2.63P   LOO ratio -0.45 to -0.03
+
+**Four findings, each against a sealed truth.**
+  1. **Both null buckets fail every bucket statistic (0/2 on all five), and 0/24 of
+     their cells pass — the levels agree on the null.** The bucket statistic is not
+     averaging noise into a pass at this n.
+  2. **The bucket sees what the cells cannot.** Both premium buckets: 0/24 cells, hold
+     PASS at PSR 0.98 — exactly the edge the creation loop cannot admit through any
+     timing family (454 cause 1) and the hold route can, if it were ever handed the
+     bucket. BKT-05: 0/12 cells, hold FAILS, both followers PASS — a shared trend seen
+     by the follower on the basket and not by holding, as planted; its alpha t-stat on
+     the hold basket is +1.5. BKT-06 passes everything. B-MIXED is the honest miss:
+     planted 0.6 on three members, realised holdout Sharpes -0.77 / +0.24 / +0.21 — at
+     1,085 bars the SE of an annualised Sharpe is ~0.48 and one draw landed badly; the
+     bucket did not pass and nothing claims it should have at that n.
+  3. **Leave-one-out catches the one-instrument bucket and is not specific.** BKT-09
+     passes all five statistics and all five are flagged CONCENTRATED (LOO basket PSR
+     0.02–0.43; the planted member's holdout Sharpe 4.17, the five nulls -0.43 to -0.08).
+     But the LOO DOOR also flags nine of the fourteen genuine bucket-wide passes, because
+     removing one of six members removes a sixth of the edge and a basket at PSR 0.98 is
+     at the door's margin. **The a-priori check "no passing premium/trend bucket is
+     flagged" went RED and stays RED.** What DOES separate them is the LOO Sharpe
+     RATIO: 0.58–1.04 on every genuine pass, -0.45 to -0.03 on the plant — a reading
+     recorded here, not a re-defined check (R3: the check is not changed in the act that
+     found it wanting). The share-of-mean readings are noise-dominated at this n (B-ONE
+     0.49, a null 0.58) and kept as readings only.
+  4. **The leak plant at bucket level went RED on level and GREEN on verdict, as
+     written.** A candidate chosen on dev+holdout (CL-58 as first written) moved the
+     mean pooled holdout Sharpe +0.81 → +0.85 and the pass rate 10/18 → 10/18; chosen on
+     the holdout ALONE (the leak at full strength) +0.81 → +1.00 and the pass rate 10/18
+     → 10/18. With grids of 4 and 9 clustered candidates the selection bonus is 0.1–0.4
+     Sharpe, and at PSR 0.95 over 1,085 bars no verdict moves. **This is 454's "a leaked
+     candidate passes unnoticed" from the other side: the leak is invisible to a
+     pass/fail door at this grid size and n, and visible only in the level.** The
+     a-priori criterion was the pass rate; it did not rise; the plant is recorded as not
+     having gone RED on that criterion.
+
+**What this says about the fault log.** CL-45's pooled fit, measured against a truth:
+pooled beat the default on 7 of 18 bucket-family statistics and lost on 3, with the
+dev-only choice legitimate — a direction, same as the 2026-09-29 note, now with a
+sealed null. The missing hold/premium hand-off (the row proposed 2026-10-01, not
+appended): the two premium buckets are the measured case — admitted by holding the
+basket, refused by every cell. The bucket-level verdict needs a concentration
+statistic before it can be trusted, and the LOO ratio is the candidate with evidence.
+
+**Not measured, stated:** the pilot, screen and toll gate; drawdown, cost, SPA and g2
+on the basket (the hold route's remaining doors); the forward phase (CL-57); two buckets
+per null class is the floor the budget allowed, so "0/2" bounds the false-pass rate
+loosely; one seed, one holdout — a direction with a sealed null, not a verdict.
+
+RULINGS: none resolved; none new — the ruling raised in 454 (may a PREMIUM be a
+strategy's edge, i.e. may creation nominate a hold candidate) now has the bucket case as
+its measured evidence.
+
+FILES. `scripts/plant_buckets.py` (new); `artifacts/planted_buckets.json` (new);
+`data/plants/bucket_truth_20261001.json`, `data/plants/bucket_manifest_20261001.json`,
+`data/plants/bucket_verdicts_20261001_A.jsonl`, `data/plants/bucket_verdicts_20261001_B.jsonl`,
+`data/plants/bucket_eval_20261001_honest.json`, `data/plants/bucket_eval_20261001_leak_full.json`,
+`data/plants/bucket_eval_20261001_leak_holdout.json` (new — the sealed record; the 78
+series and the two scratch pools are regenerable from the seed and left untracked);
+`MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-10-01, same session:* every "454" in this addendum means the
+planted-strategies addendum (the REAL judge on 24 sealed instruments), which is the
+SECOND of two headers numbered 454 on this file — the first is the charter session's
+`G17 CP-FX-CHFZAR` BUILT. Both were committed on 2026-09-30, the race was lost after
+the number was checked and before the commit, and the file is append-only, so 454 is
+now ratcheted into `tests/test_addendum_citations_are_quote_verified.py`'s
+`DUPLICATED_ADDENDUM_NUMBERS` rather than renumbered. This addendum itself was
+drafted as 458 and renumbered to 459 BEFORE commit, because the charter session's
+`F14` 458 landed in the working tree first.

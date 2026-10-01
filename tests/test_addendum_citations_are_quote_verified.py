@@ -208,7 +208,12 @@ def test_an_addendum_naming_no_code_is_exempt_by_its_content(ledger):
 #: is already cited elsewhere.
 DUPLICATED_ADDENDUM_NUMBERS = frozenset(
     {82, 83, 84, 317, 318, 323, 324, 325, 326, 327, 328, 329, 330, 331,
-     332, 333})
+     332, 333,
+     # 454 — added 2026-10-01: the charter session's `G17 CP-FX-CHFZAR` and the
+     # diagnosis session's planted-strategies addendum were both committed as 454
+     # on 2026-09-30 (the race this ratchet exists for, lost after the check and
+     # before the commit). Both are cited elsewhere; ratcheted, not renumbered.
+     454})
 
 
 def test_the_addendum_parser_still_parses(ledger):
