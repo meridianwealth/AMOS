@@ -246,3 +246,49 @@ The **stated default implemented here is (1)**, because it re-opens no ruling.
   weak evidence in a way a rarer label is not, and the output does not currently
   distinguish them. It would be a per-label specificity weight, and it needs its
   own measurement before it is worth having.
+
+---
+
+## 11. RULED: closed as refuted, 2026-10-01
+
+§8 put F17 to Hussain as two routes. He signed route (1), **verbatim**:
+
+> "the useful half where the code for a component is missing is good. signing
+>  that"
+
+**What that ratifies, stated so nothing is read into the signature that is not
+in it:**
+
+1. The components-with-no-implementing-module finding is **ratified** and kept
+   as a standing measurement.
+2. **F17 is CLOSED as refuted.** The fifty component receipts are *record*
+   coverage and are not a part-coverage ladder.
+3. **Route (2) is not taken, and this is NOT a ruling against it** — a
+   hand-vetted declaration was not put to him and he did not refuse it. It is
+   simply not commissioned; re-opening it needs its own evidence and ruling, and
+   H35a stays unamended.
+4. **No CANDIDATE link becomes a verified one.** The agreement measured 2 of 6
+   and travels with every count.
+
+**Built on the signature.** The finding was derivable on demand and visible
+nowhere, which for a standing measurement is the same as absent.
+`report_line` now runs nightly inside `full_assurance`'s own guarded section and
+**leads with the absence** — the one thing no other line in that report can say,
+because all fifty components carry a graded receipt every night and a component
+implemented by nothing still reads as graded. It **names** the components rather
+than printing a share, so it is a work list; it carries the agreement so the
+count is never a map; and it **files nothing**, because whether an unimplemented
+component is a work order is the operator's call (the `spec_requirements`
+precedent — eighteen against a WIP cap of eight would bury the ones that
+matter).
+
+**A regression of mine, found and fixed before committing.** The first wiring
+let the derivation's silent-pass guard reach `guarded()`, so a root with no
+`adaptive_apex/` surfaced as a *degraded-mode limitation* in every test that
+runs assurance against a temporary tree — and cost the suite five minutes of AST
+parsing nothing usable. `test_health_full_assurance` caught it, correctly. A
+root with no modules is not a limitation of the run: the guard is right to
+refuse, and the wiring is what must read that refusal as the honest "not
+derived" line. Pins 18 → 20.
+
+OneClick ledger addendum **465**.
