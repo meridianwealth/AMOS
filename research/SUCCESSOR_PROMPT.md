@@ -750,3 +750,60 @@ Baseline: sweep GREEN, audit GREEN, dead_code GREEN, check_contract GREEN at
 1.12.0, mc_render GREEN PR1–PR25, walk **GREEN at 1600 (1,281 sites) and 390
 (1,107 sites)** — re-baselined deliberately for the key-format change, each
 followed by an immediate re-run at zero drift. Next: **F14, F18**, then F26/F27.
+
+*Dated update, 2026-10-01, continued (OneClick addenda 458, 462 and the dated
+correction to 458; build order addenda 45, 46):* **F14 and F18 done. All three
+named rows are closed, and all three turned out to be mis-scoped in the same
+direction — the bind was never where the row put it.**
+
+**F14** asked for sub-day crew activity, saying three crews of four lack an
+hour. Measured: **TWO** stores carry an hour and **both are DATA DATES**.
+`fabric_ledger.occurred_at` sits fourteen months ahead of its own write date on
+some rows; `bg_failures.run_on` carries `2022-10-14 02:00` on a row whose
+`interval` is `1h` — **the hour is the data BAR's**. A series from either would
+plot when the MARKET was, clustered at bar boundaries: plausible and entirely
+wrong. So **zero of four crews stamp their own activity.** Built
+`health/activity_stamps.py`: the decoys are DECLARED by name, a bare date is
+refused, and the gate draws nothing below 95% coverage because **a chart's shape
+is what a reader takes from it**.
+
+**And then I got F14's own wiring wrong, which is the most useful thing in this
+note.** I stamped one row per loop CYCLE while the page's LO day series counts
+FABRIC LEDGER rows — 1,510 against 6, coverage 0.2%, **unable ever to reach the
+threshold**. The gate refused correctly and that refusal HID the defect, because
+its reason read as *wait longer*. **A wired crew that can never draw is worse
+than an unwired one: it looks like progress.** Fixed with a per-store filter and
+a delta stamp on `entry_id`.
+
+**F18** asked for a structured counterfactual table because "the scheduler
+records prose". It records a **CONSTANT** — an unconditional literal, identical
+on every batch, and `write_batch`'s guard checks only that the field is
+non-empty. Meanwhile `candidate_table` already held every scored candidate
+including the losers' scores, so the table was a **derivation, not a
+measurement**. The one real gap explains the constant: `schedule` receives
+incumbents as **strategy IDs only**, so no incumbent is ever scored at decision
+time and the contest the prose describes cannot be evaluated even in principle.
+There are also **zero `ALLOC-` batches** — proved on planted ones.
+
+**The habit to carry, which earned itself three times in one session:**
+F17's bind was architectural, F14's was a decoy field, F18's was unextracted
+data — and my own F14 wiring was a wrong population. **When you are sure you
+know where a figure comes from, measure it anyway.** Twice this session a check
+went red and the CHECK was wrong (the walker's site key; the F18 margin
+invariant); twice a build looked finished and was pointed at the wrong store.
+Run it, don't read it.
+
+**Open follow-ons, each its own act, none blocking:** F14's three unwired crews
+(MA's seam is `scripts/loop_background.py`, PR's the tester progress writer,
+HE's the harness ledger — and **check each one's population against
+`crew_activity` first**); F18's incumbent-score caller contract; F17's one
+ruling. Two ledger traps found the hard way: **read the addendum number in the
+SAME act as the write** (I collided on 459; the concurrent session reached 461
+mid-session), and **a `## Addendum ~~n~~ m` heading is INVISIBLE to the citation
+checker** — put the live number in the heading and the struck one in the body.
+
+Baseline: sweep GREEN, audit GREEN, dead_code GREEN, check_contract GREEN at
+1.12.0, walk GREEN at both widths. OneClick suite **5,694 collected / 5,684
+passed / 7 skipped / 3 failed**, and all three failures are pre-existing and not
+this session's: the REG-36b seam-rate tripwire, the availability TRANSIENT
+tripwire, and the 15-vs-16 replay. Next: F26/F27 (yours), then F47 → F32/F34.
