@@ -60,7 +60,9 @@ def test_the_minimum_dominates_a_fractional_pilot_and_the_rate_rules_at_size():
     big = _amd("BUY", 100_000.0)                     # 162 shares: 0.57 + 0.52 venue
     assert big.commission.bps == pytest.approx((0.0035 + 0.0032) / AMD * 1e4, rel=1e-6)
     assert big.commission.bps < 0.2
-    assert big.spread_cost.bps == 0.16 and big.spread_cost.spread_bps == 21.43
+    # `G22 CP-HALFSPREAD`: both the point and its BAND halve, because the
+    # band is the uncertainty on the same halved quantity.
+    assert big.spread_cost.bps == 0.08 and big.spread_cost.spread_bps == 10.715
     assert any("sample trade" in g for g in big.stated_gaps)
 
 
@@ -97,7 +99,8 @@ def test_existing_schedules_are_unchanged_by_the_new_fields():
     reg = build_default_registry()
     isus = reg.resolve(instrument_id="ISUS", venue_id="ibkr", account_class="retail_spot",
                        side="BUY", size_usd=1000.0, as_of_timestamp=date(2026, 9, 21))
-    assert isus.total_bps == 25.0
+    # `G22`: 5 commission + 10 half-spread (was 5 + 20).
+    assert isus.total_bps == 15.0
     btc = reg.resolve(instrument_id="BTC-USD", venue_id="kraken", account_class="retail_spot",
                       side="BUY", size_usd=1000.0, as_of_timestamp=ON)
     assert btc.commission.bps == 80.0

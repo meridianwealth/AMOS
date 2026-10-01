@@ -366,7 +366,14 @@ def test_their_route_is_unmeasurable_not_merely_unmeasured():
     assert m["recorded_realised_impact_or_spread"] == ["E2-4", "E2-4"], (
         "E2-4's two evaluations carry §32's two real fills — the first "
         "realised execution data the suite has ever recorded")
-    assert m["placed_an_order"] == []
+    # `G22 CP-HALFSPREAD` (2026-10-01): **E1-2 now places an order**, because
+    # halving the spread put ISUS inside the economics gate. Its route is
+    # therefore MEASURABLE rather than unmeasurable — which is exactly what
+    # this check's own caveat asked for. `recorded_a_fill` stays empty: Apex
+    # decided to place, and nothing filled.
+    assert m["placed_an_order"] == ["E1-2"], (
+        "E1-2 is the first scenario whose order Apex itself decided to "
+        "place; if this empties again the economics gate has moved")
 
 
 def test_sixteen_scenarios_have_no_prediction_at_all():

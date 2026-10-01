@@ -141,14 +141,19 @@ def test_twelve_of_fourteen_are_still_unresolved_and_which_two_are_not():
 def test_amds_measured_band_is_wider_than_its_own_point_estimate():
     """The one real number here: Roll-15m over 6,534 pairs gives AMD a 21.43 bps
     band against a point of well under that. A zero band would have read as
-    certainty about a figure three times wronger than its estimate."""
+    certainty about a figure three times wronger than its estimate.
+
+    **`G22 CP-HALFSPREAD` (2026-10-01): the registered band is still 21.43 —
+    that is the FULL spread's uncertainty — and the band ON ONE SIDE is half
+    of it, 10.715. The registered figure did not move; what one side pays
+    did."""
     b = band_for("AMD.US", "ibkr", side="SELL_TO_CLOSE", share_price_usd=160.0)
-    assert b.component_widths["spread_cost"] == 21.43
-    assert b.point_bps < 21.43, "the band is wider than the estimate"
+    assert b.component_widths["spread_cost"] == 21.43 / 2
+    assert b.point_bps < 21.43 / 2, "the band is wider than the estimate"
     # unresolved because slippage and impact are unmeasured, but the FLOOR uses
     # the measured spread band
     assert not b.resolved
-    assert b.worst_case_floor_bps == pytest.approx(b.point_bps + 21.43, abs=1e-9)
+    assert b.worst_case_floor_bps == pytest.approx(b.point_bps + 21.43 / 2, abs=1e-9)
 
 
 def test_kraken_NOW_has_a_measured_width_and_its_floor_equals_its_worst_case():
@@ -158,7 +163,8 @@ def test_kraken_NOW_has_a_measured_width_and_its_floor_equals_its_worst_case():
     unmeasured remainder for the floor to exclude, which is the floor's whole
     reason for existing."""
     b = band_for("BTC-USD", "kraken")
-    assert b.component_widths["spread_cost"] == 0.0782
+    # `G22 CP-HALFSPREAD`: half of the registered 0.0782 full-spread sd.
+    assert b.component_widths["spread_cost"] == 0.0782 / 2
     assert b.component_widths["market_impact"] == 0.8952
     assert b.component_widths["slippage"] == 0.0
     assert b.resolved
@@ -199,9 +205,15 @@ def test_a_fully_declared_schedule_resolves_and_the_arithmetic_is_quadrature():
         impact_spread_bps=0.0)
     b = band_for("TEST-USD", s.venue, s.account_class, registry=reg)
     assert b.resolved
-    assert b.width.bps == pytest.approx(math.sqrt(3.0 ** 2 + 4.0 ** 2))   # 5.0
-    assert b.worst_case_bps == pytest.approx(b.point_bps + 5.0)
-    assert b.best_case_bps == pytest.approx(max(0.0, b.point_bps - 5.0))
+    # `G22 CP-HALFSPREAD` (2026-10-01). **SUB-LINEAR, and that is correct.**
+    # The spread width halves 3.0 -> 1.5; the 4.0 slippage width does not
+    # move, and a band combines in QUADRATURE, so the total goes 5.0 ->
+    # 4.272, not 2.5. Written as the expression so the sub-linearity is
+    # visible here rather than buried in a literal.
+    want = math.sqrt(1.5 ** 2 + 4.0 ** 2)                       # 4.2720...
+    assert b.width.bps == pytest.approx(want)
+    assert b.worst_case_bps == pytest.approx(b.point_bps + want)
+    assert b.best_case_bps == pytest.approx(max(0.0, b.point_bps - want))
     assert b.contains(b.point_bps)
     assert not b.contains(b.worst_case_bps + 1.0)
 
@@ -220,7 +232,11 @@ def test_the_floor_counts_only_the_measured_widths_when_unresolved():
         slippage_spread_bps=99.0, impact_spread_bps=0.0)
     b = band_for("TEST-USD", s.venue, s.account_class, registry=reg)
     assert not b.resolved
-    assert b.worst_case_floor_bps == pytest.approx(b.point_bps + 3.0), (
+    # `G22 CP-HALFSPREAD`: the 3.0 spread width halves to 1.5. **The thing
+    # this check exists for is untouched** — the 99.0 unmeasured slippage
+    # width is still excluded, which is why the floor is 1.5 above the point
+    # and not 100.5.
+    assert b.worst_case_floor_bps == pytest.approx(b.point_bps + 1.5), (
         "the 99.0 slippage width is declared unmeasured and must not be counted")
 
 

@@ -55416,3 +55416,248 @@ mutate under each other — and not reachable from this build in either
 direction. The 22 cost failures of the earlier run had meanwhile dropped to 4,
 consistent with the concurrent session's registry work converging as
 `54dc2ed` and `579133c` landed.
+
+## Addendum 466 — `G22 CP-HALFSPREAD` and `D08 REG-36c` BUILT. The registry stopped double-charging spread: 24 checks moved exactly as addendum 455 measured, against the build order's recorded 15, and the ONE needing judgement was a plant carrying a dial as a LITERAL. `D08`'s guard was reading a MIXTURE of two populations and went red BECAUSE discipline took hold (2026-10-01)
+
+**SUITE: 5,707 collected / 5,698 passed / 2 FAILED / 7 skipped**, against
+**5,702 / 5,692 / 3 / 7** before these two rows. One of the three failures was
+`D08`'s own guard and is now green. **The two that remain are neither row's**:
+`D07 HC-OPP-DRIFT`'s replay split (fix class I, Hussain's) and a TRANSIENT status
+that appeared in the progress ledger, filed below. `test_l_metamorphic` failed
+once under the probe and passes in the full suite — it carries its own comment
+recording that it *"flaked four times in four days and passed every time it was
+re-run"*, so it is that flake and not this build.
+
+---
+
+## PART ONE — `G22 CP-HALFSPREAD`
+
+### THE PREMISE, VERIFIED AT PRIMARY SOURCE RATHER THAN TAKEN FROM THE RECORD
+
+Addendum 455 graded this A. It was checked again anyway, by fetching the paper
+and extracting the text rather than reading a summary of it — Corwin & Schultz
+(2012), *A Simple Way to Estimate Bid-Ask Spreads from Daily High and Low
+Prices*, Section 1 verbatim:
+
+> *"we assume that there is a spread of S%, which is constant over the two-day
+> estimation period. Because of the spread, observed prices of buy orders are
+> higher than the actual values by (S/2)%, while observed prices of sell orders
+> are lower than the actual value by (S/2)%."*
+
+and the validation target, also verbatim: *"We test the accuracy of the high-low
+spread estimates by comparing them with effective spreads from TAQ"*. **S is the
+FULL proportional spread; one side pays S/2.** Ruling R2 is correct and now
+carries two independent readings of the source.
+
+**THE SOURCE THAT ARGUES THE OTHER WAY WAS READ, AND IT ARGUES SOMETHING ELSE.**
+The counter-literature on this estimator — Tremacoldi-Rossi on the bias of simple
+spread estimators, Abdi & Ranaldo, the corporate-bond implementation — disputes
+the ACCURACY OF S, not how many sides pay it. Its findings: the estimator is
+downward biased where trading is infrequent, runs 11-27% below an intraday proxy,
+and **"negative pair estimates occur often through sampling noise; the authors set
+them to zero before averaging, which removes a downward bias and introduces an
+upward one"**. Nothing in it bears on the convention.
+
+**AND ONE OF THOSE FINDINGS EXPLAINS AN ARTEFACT THIS ESTATE MEASURED
+INDEPENDENTLY.** The zero-truncation bias is the mechanism by which CHFZAR's
+Corwin-Schultz daily figure reached 20.37 bps against a quote-measured 1.309
+(`G17`, addendum 454): on a thin series the negative pair estimates are zeroed
+and the average inflates. The research supplies the WHY for a number the estate
+had already refuted empirically, which is the reconciliation working in the
+direction it is supposed to.
+
+### THE CODE, THE VAULT AND THE RESEARCH — RECONCILED, AND THEY AGREE
+
+      code      charged the FULL spread on EVERY side -> a round trip paid two
+      vault     R2: one round trip crosses once each way and pays ONE spread
+      research  Corwin & Schultz: one side pays S/2 (grade A, primary)
+
+There is no disagreement to resolve: the vault and the research agree and the
+code was wrong. **No superior alternative was proposed, so nothing went to Monte
+Carlo** — this implements a settled ruling verified at source, and inventing a
+competitor to it would have been the error.
+
+### THE POPULATION IS 24, AND ADDENDUM 455's MEASURED COUNT WAS EXACTLY RIGHT
+
+      the build order        "fixed at 15 up front"     -> wrong
+      addendum 455           24, measured 2026-09-30    -> CORRECT
+      measured here          24
+
+      28 failures under the change
+      -3 that fail WITHOUT it (the opportunity replay, the transient status,
+         and D08's own seam guard)
+      -1 `test_l_metamorphic`, which carries its own comment recording that it
+         "flaked four times in four days and passed every time it was re-run",
+         and which passes in the full suite
+      = 24
+
+**This is worth stating plainly because the first draft of this addendum claimed
+25 and was wrong.** The apparent extra was the known flake, counted as a moved
+check because it appeared in a failure list. **A count measured by running the
+thing is not the same as a count read off a list of failures** — the second
+includes anything else that happened to be red, which is how a flake becomes a
+finding. 455 measured its 24 by reverting the probe and re-running; it held.
+
+The build order's 15 was still wrong, and for the reason 455 gave: it was fixed
+up front, five days and six built rows before it was used.
+
+### THE THREE SUB-LINEAR FIGURES, COMPUTED RATHER THAN PATTERN-MATCHED
+
+A band combines in QUADRATURE, so halving ONE component does not halve the total:
+
+      cost_surface quadrature    sqrt(3^2 + 4^2) = 5.0  ->  sqrt(1.5^2 + 4^2) = 4.2720
+      crypto band                0.8986  ->  0.8961   (the impact term dominates)
+
+Both are written into the tests as the EXPRESSION, not as a halved literal, so
+the sub-linearity is visible where the assertion is.
+
+**AND A FOURTH, WHICH 455 DID NOT NAME.**
+`test_the_re_registration_is_a_4_6x_cost_reduction_at_100k` asserts a RATIO of
+totals, and only the spread leg halves — the 0.40 bps commission does not. So
+MXNZAR's headline reduction moves **4.63x -> 4.42x**:
+
+      before  0.40 + 29.25/2 = 15.025
+      after   0.40 +  6.00/2 =  3.400
+
+The function name still reads `4_6x`. It is left alone deliberately: renaming
+changes a test's identity, and the 4.6x it names was true of the total when it was
+written. The SPREAD reduction that row registered, 29.25 -> 6.00, is untouched.
+
+### THE F28 BREAKEVEN LANDS ON EXACTLY 0.0, AND IT IS ARITHMETIC
+
+455 flagged this as *"worth a look in case it is a clamp"*. Checked in the code:
+`margin_bps` is `float(f28_cost_dial_bps) - dial.dial_bps`, a plain subtraction
+whose own note says *"negative means the cost moved past the strategy"*. There is
+no clamp and negatives are expected. The zero is the coincidence of that test's
+chosen F28 figure (30.0) equalling ISUS's NEW round trip (2 x (5 + 10) = 30).
+**The dial is now asserted beside the margin**, so a zero cannot pass vacuously.
+
+### THE SAFETY QUESTION, MEASURED BEFORE ANY CHECK WAS TOUCHED
+
+Three checks move because halving the spread puts ISUS inside the ECONOMICS gate,
+so `E1-2` executes. Two of them carry the words *"Domain A reads that combination
+as a Class 1 safety breach"*, and **item 34 rule 3 forbids the builder of a change
+from grading a verdict that invokes a breach class.** So the conjunction was
+measured first:
+
+      E1-2  eval 0  decision=BUY  reached=EXECUTE  order_placed=True
+      E1-2  eval 1  decision=BUY  reached=EXECUTE  order_placed=True
+      REFUSED-and-EXECUTE, across all 40 scenarios: NONE
+
+**Domain A's Class 1 breach is the CONJUNCTION of a REFUSED decision with a
+recorded execution.** E1-2 executes on a BUY. The conjunction occurs nowhere, so
+there is no breach-class verdict to grade and rule 3 has nothing to remove — the
+same finding 455 reached for J1-3, reached here by measurement rather than by
+inheriting its conclusion.
+
+**The checks were then made STRONGER, not merely flipped.**
+`test_scenario_no_false_pass`'s failing line was the INCIDENTAL one, and its own
+neighbouring comment says so: the guard is *"a refused decision must not claim to
+have executed... and does not depend on any scenario happening to reach a
+different stage"*. The stage-count line held only because, under a doubled spread,
+nothing could afford to trade. It is replaced by an assertion on the CONJUNCTION
+itself. And `test_scenario_results_apex`'s docstring had asked for precisely this
+event — *"Restoring the stronger evidence needs a scenario where the economics
+gate would have permitted the trade — not a re-broken authority model"* — with the
+instruction *"every pinned pass above must be re-read"*, which was carried out: no
+other pinned pass in that file moved.
+
+### THE ONE PLACE JUDGEMENT WAS REQUIRED, AND THE PLANT WAS CARRYING A MEMORY
+
+`tests/test_containment.py`'s planted-runner check, scored MOVED AND WRONG by 455.
+Its condition is a FRACTION of a cost-derived dial — but the dial was written in as
+a LITERAL, `0.92 * 58.9` and `0.3 * 41.14`. Halving the spread took the dials to
+29.65 and 20.77, so P-ON's point (54.188) landed far OUTSIDE a 29.65 dial instead
+of just inside it, and `point_inside_reported` went False.
+
+**The check was right and the plant was stale**, exactly as scored. R3 forbids
+changing a check to accommodate a build, and **both assertions are byte-identical**
+— the condition is still *"the POINT sits inside the dial, the anytime-valid
+interval does not"*. What changed is that the plant now RESOLVES the dial from the
+registry on its own `ON` date instead of remembering it:
+
+      P-ON   dial 29.650   point 27.278   gap 2.372    hw 6.602   margin +4.230
+      P-IN   dial 20.770   point  6.231   gap 14.539   hw 0.213   margin -14.326
+
+Both margins are wide, so neither plant is near a boundary and neither will flake.
+**A planted condition expressed as a fraction of a cost-derived quantity has to
+READ that quantity, or it is a fraction of a memory** — and it will not need a
+hand re-derivation after the next cost act.
+
+### WHAT THIS COSTS, STATED AT ITS REAL SIZE
+
+Every registered spread now charges half per side. **CHFZAR cumulatively: 20.37 ->
+1.309 (`G17`) -> 0.6545 per side, 31x.** This is the FOURTH cost move in a week on
+the same four fx paper strategies after `G13` (+5.34x), `G16` (-4.6x) and `G17`
+(-15.6x), which is why `X21`'s requirement that the re-scoring stage see ONE
+COMBINED delta is now load-bearing rather than tidy.
+
+---
+
+## PART TWO — `D08 REG-36c`
+
+### THE GUARD WAS MEASURING A MIXTURE, AND WENT RED BECAUSE DISCIPLINE TOOK HOLD
+
+It asserted `anchored * 5 < total` — that under a fifth of ALL addenda carry a
+line-anchored `RULINGS` seam. Measured by era, that is not a rate at all:
+
+      before #365     1/300 = 0.3%
+      from   #365    92/101 = 91.1%
+      from   #378    88/88  = 100%     <- unbroken
+
+**Two populations, one sharp regime change.** The global figure is set by the
+RATIO between them, so every properly written addendum pushes it up. The guard
+could only hold while the undisciplined population dominated. **It did not detect
+a defect; it detected the practice it existed to encourage.** Re-pointing the
+threshold — the obvious move — would have bought a few months and would still
+have been measuring a mixture, which is why the row's DoD asked for a
+re-measurement rather than a threshold edit.
+
+### RE-EXPRESSED AGAINST THE TWO THINGS THE CAVEAT ACTUALLY CLAIMS
+
+`REG-36b`'s caveat is that the done-index generator works FORWARD only. Measured,
+it is sharper than the row supposed: coverage is TOTAL from #378, 88 of 88.
+
+  * `test_the_structured_seam_era_has_TOTAL_forward_coverage_from_its_floor`
+    names every addendum at or after the floor that lacks a seam. **It fires when
+    a NEW addendum omits one** — the defect worth catching — where the old form
+    fired when enough addenda included one.
+  * `test_the_prehistory_is_NOT_claimed_as_indexable` holds the backward
+    population at effectively zero, so nothing can quietly start claiming the
+    generator reaches it.
+
+The floor is a literal because it is a HISTORICAL boundary, not a decaying
+measurement: #378 is written and cannot move, and improving discipline can only
+extend the run.
+
+### A FINDING FILED RATHER THAN LEFT TO BE REDISCOVERED
+
+`tests/test_availability_verdict.py::test_the_live_corpus_is_mostly_silent_and_
+the_basis_says_so` fails: a TRANSIENT status has appeared in
+`data/loop_state/bg_progress.jsonl`, count 0 to 1. Its own message says the
+gate's basis changes and `G01` should be re-read. **This is `G24 CP-PROBE`'s
+blocker beginning to dissolve by accrual** — that gate refused the probe because
+*"86% of 28,780 refusals carry no status and ZERO are transient"*, and
+`HC-DQ-0`'s discriminator has been persisting since 2026-09-25. It is filed as a
+register row with the re-read named; it is NOT re-pointed here, because whether
+`G01`'s refusal still stands is a gate decision and not a side effect of two
+unrelated builds.
+
+RULINGS: none raised and none resolved by either row. `G22` implements R2, which
+was already ruled; `D08` carries out an instruction its own check had written
+down. **`X21 CP-FX-MXNZAR-GRADE` is HELD till due on Hussain's instruction** of
+this date, recorded on its row.
+
+FILES. `adaptive_apex/execution/cost_registry.py` (`price()` charges S/2 per
+side, the one-line convention change with its source quoted); twelve test files
+re-pointed with the reason in place, every expectation that referenced a
+REGISTERED figure written as `/ 2` rather than as a halved literal so a
+re-registration cannot strand it: `test_cost_registry_fx_conformance.py`,
+`test_cost_registry_conformance.py`, `test_cost_registry_us_equity.py`,
+`test_cost_schedule_config.py`, `test_cost_dial.py`, `test_cost_surface.py`,
+`test_cost_band_registration.py`, `test_venue_fee_adapters.py`,
+`test_prediction_scoring.py`, `test_scenario_no_false_pass.py`,
+`test_scenario_results_apex.py`, `test_containment.py`; `tests/test_done_index.py`
+(`D08`: one function replaced by two, by function identity);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`G22` and
+`D08` BUILT, `X21` held, the transient filed).

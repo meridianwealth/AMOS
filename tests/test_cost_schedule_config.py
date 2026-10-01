@@ -69,7 +69,9 @@ def test_a_new_instrument_enters_by_a_data_row_alone():
                       account_class="retail_spot", side="BUY", size_usd=1_000.0,
                       as_of_timestamp=dt.date(2026, 9, 20))
     assert est.commission.bps == 80.0
-    assert est.spread_cost.bps == 6.0
+    # `G22 CP-HALFSPREAD`: the data row declares a 6.0 FULL spread; a side
+    # pays 3.0. The row-entering mechanism this test guards is untouched.
+    assert est.spread_cost.bps == 3.0
     assert est.schedule_id == "TEST_SOL_USD_SPOT_TAKER"
 
 

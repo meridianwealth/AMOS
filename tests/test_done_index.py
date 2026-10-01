@@ -247,27 +247,72 @@ def test_every_addendum_from_the_baseline_carries_rulings_and_files(ledger):
     assert not missing, "\n".join(missing)
 
 
-def test_the_structured_seam_rate_is_measured_and_is_not_the_stated_quarter(
+#: `D08 REG-36c`, 2026-10-01 — the floor of the structured-seam era. From this
+#: addendum onward EVERY addendum carries a line-anchored `RULINGS` seam: 88 of
+#: 88 when it was measured. It is a HISTORICAL boundary, not a decaying figure —
+#: #378 is already written and cannot move — so it is a literal rather than a
+#: re-measurement, and improving discipline can only extend the run, never
+#: shorten it.
+STRUCTURED_SEAM_FLOOR = 378
+
+#: Below this, the seam is effectively absent: 1 of 300 before #365. The
+#: generator must not claim these are indexable.
+STRUCTURED_SEAM_PREHISTORY_CEILING = 365
+
+
+def test_the_structured_seam_era_has_TOTAL_forward_coverage_from_its_floor(
         ledger):
-    """**A CORRECTION TO `REG-36b`'s OWN FIGURE, and it strengthens the row.**
+    """**`D08 REG-36c`: the re-measurement `REG-36b`'s caveat asked for, and
+    the guard re-expressed against what it found.**
 
-    The build order records *"of 328 addenda, only 84 (25%) carry a `RULINGS`
-    line"*. Measured here with a LINE-ANCHORED match — the only kind a
-    generator can read — it is far lower. The looser count matches the word
-    `RULINGS` anywhere, including ordinary prose, which is not a seam
-    anything can parse.
+    *(Supersedes `test_the_structured_seam_rate_is_measured_and_is_not_the_
+    stated_quarter`, which asserted `anchored * 5 < total` — under a fifth of
+    ALL addenda. It went red on 2026-09-30 at 80/388 and the remedy its own
+    docstring named was this re-measurement, not a threshold edit.)*
 
-    The direction matters: the real structured-seam rate being lower makes
-    36b's conclusion STRONGER, not weaker. It works forward, and further
-    forward than the row supposed.
+    **THE OLD GUARD WAS MEASURING A MIXTURE.** By era the seam rate is not a
+    rate but two populations either side of a sharp change:
 
-    Asserted as a band rather than a figure, because a figure here is the
-    stale-count defect this estate has been bitten by repeatedly.
+          before #365     1/300 = 0.3%
+          from   #365    92/101 = 91.1%
+          from   #378    88/88  = 100%
+
+    The global figure is therefore set by the RATIO of the two populations, and
+    every properly written addendum pushes it up. **The guard could only hold
+    while the undisciplined population dominated — it went red BECAUSE the
+    practice it existed to encourage took hold.** Re-pointing the threshold
+    would have bought a few months and would still have been measuring a
+    mixture.
+
+    What the caveat actually claims is forward coverage, and this asserts it
+    directly: from the floor, coverage is TOTAL. **This is strictly stronger
+    than the old form** — it goes red when a NEW addendum omits its seam, which
+    is the defect worth catching, where the old one went red when enough
+    addenda included it.
     """
-    total = len(split_addenda(ledger))
-    anchored = sum(1 for a in split_addenda(ledger)
-                   if RULINGS_LINE.search(a.text))
-    assert anchored * 5 < total, (
-        f"{anchored} of {total} carry a line-anchored RULINGS seam; if this "
-        "has risen above a fifth, the floor has moved and REG-36b's "
-        "forward-only caveat should be re-measured rather than assumed")
+    missing = sorted(a.number for a in split_addenda(ledger)
+                     if a.number >= STRUCTURED_SEAM_FLOOR
+                     and not RULINGS_LINE.search(a.text))
+    assert not missing, (
+        f"addend{'um' if len(missing) == 1 else 'a'} {missing} sit at or after "
+        f"the structured-seam floor #{STRUCTURED_SEAM_FLOOR} but carry no "
+        "line-anchored RULINGS seam. The seam is what the done-index generator "
+        "reads; an addendum without one is invisible to it. Write `RULINGS:` on "
+        "its own line — `RULINGS: none` where there are none — rather than "
+        "moving this floor, which is a historical fact and not a threshold")
+
+
+def test_the_prehistory_is_NOT_claimed_as_indexable(ledger):
+    """The other half of the caveat, and the half a forward-coverage guard
+    cannot see. `REG-36b` is forward-only; this pins that the backward
+    population really is unparseable, so nothing may quietly start asserting
+    the generator covers it."""
+    old = [a for a in split_addenda(ledger)
+           if a.number < STRUCTURED_SEAM_PREHISTORY_CEILING]
+    seamed = sum(1 for a in old if RULINGS_LINE.search(a.text))
+    assert old, "no pre-floor addenda found — the split is suspect"
+    assert seamed * 20 < len(old), (
+        f"{seamed} of {len(old)} addenda before "
+        f"#{STRUCTURED_SEAM_PREHISTORY_CEILING} now carry a seam. If the "
+        "prehistory is being retrofitted, REG-36b's forward-only caveat is no "
+        "longer the right description and the row should be re-opened")

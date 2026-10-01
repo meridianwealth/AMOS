@@ -25,6 +25,7 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from adaptive_apex.testing import containment as ct                 # noqa: E402
+from adaptive_apex.testing import cost_dial as _cd                  # noqa: E402
 from adaptive_apex.testing.promotion_judge import t2_promotion_gate  # noqa: E402
 
 ON = "2026-09-19"
@@ -130,12 +131,32 @@ def test_planted_runner_pass_a_strategy_on_the_dial_holds_and_one_inside_clears_
         {"strategy_id": "P-IN", "family": "stretch_reversion",
          "instrument": "CHFZAR.FOREX", "interval": "1d"},
     ]) + "\n", encoding="utf-8")
-    # MXNZAR's rate dial is 58.90; P-ON sits on it with SD 15 (the harness's
-    # scarce-fill regime). CHFZAR's dial is 41.14; P-IN sits at 30% of it.
-    # 0.92 x the dial with SD 15 at n = 60: the POINT sits inside the dial,
-    # the anytime-valid interval does not — the leak the harness measured.
-    rows = [_trade("P-ON", x, ON) for x in _series(0.92 * 58.9, 15.0, 60, seed=5)]
-    rows += [_trade("P-IN", x, ON) for x in _series(0.3 * 41.14, 0.5, 60, seed=6)]
+    # P-ON sits at 0.92 x MXNZAR's rate dial with SD 15 (the harness's
+    # scarce-fill regime); P-IN sits at 30% of CHFZAR's. 0.92 x the dial with
+    # SD 15 at n = 60: the POINT sits inside the dial, the anytime-valid
+    # interval does not — the leak the harness measured.
+    #
+    # ~~MXNZAR's rate dial is 58.90... CHFZAR's dial is 41.14~~
+    # **RE-DERIVED 2026-10-01, `G22 CP-HALFSPREAD`.** Those two literals were
+    # the dials under a FULL spread per side. Halving it took them to 29.65 and
+    # 20.77, and because the multipliers were written against the literals,
+    # P-ON's point (0.92 x 58.9 = 54.188) landed far OUTSIDE a 29.65 dial
+    # rather than just inside it — so `point_inside_reported` went False and
+    # this check fired. **The check was right; the plant was stale.** Addendum
+    # 455 scored it MOVED AND WRONG for exactly this reason.
+    #
+    # **Nothing about the condition is changed** — both assertions below are
+    # untouched. What changes is that the dial is no longer CARRIED as a
+    # literal: it is resolved from the registry on this test's own ON date, so
+    # the plant tracks the next cost act instead of needing a hand re-derivation
+    # after it. A planted condition expressed as a fraction of a cost-derived
+    # quantity has to read that quantity, or it is a fraction of a memory.
+    _on_dial = _cd.resolve_cost_dial(instrument="MXNZAR.FOREX", on=ON,
+                                     notional_usd=25.0).dial_bps
+    _in_dial = _cd.resolve_cost_dial(instrument="CHFZAR.FOREX", on=ON,
+                                     notional_usd=25.0).dial_bps
+    rows = [_trade("P-ON", x, ON) for x in _series(0.92 * _on_dial, 15.0, 60, seed=5)]
+    rows += [_trade("P-IN", x, ON) for x in _series(0.3 * _in_dial, 0.5, 60, seed=6)]
     (tmp_path / "telemetry.jsonl").write_text(
         "\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
     (tmp_path / "parity.jsonl").write_text("\n".join(json.dumps(

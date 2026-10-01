@@ -353,7 +353,15 @@ class CostSchedule:
         tax += quote.sell_regulatory_bps
         return {
             "commission": Amount(quote.commission_bps),
-            "spread_cost": Amount(self.spread_bps, self.spread_spread_bps),
+            # `G22 CP-HALFSPREAD` (2026-10-01): HALF the spread per side.
+            # Ruling R2 — one round trip crosses once each way and pays
+            # ONE full spread. Corwin & Schultz (2012) Section 1, read at
+            # source: buys sit above value by (S/2)%, sells below by
+            # (S/2)%, so `spread_bps` is the FULL spread and one side
+            # pays half of it. The band halves with it because it is the
+            # uncertainty ON that same halved quantity.
+            "spread_cost": Amount(self.spread_bps / 2.0,
+                                  self.spread_spread_bps / 2.0),
             "slippage": Amount(self.slippage_bps, self.slippage_spread_bps),
             "market_impact": Amount(
                 impact,

@@ -44,10 +44,12 @@ def test_isus_resolves_from_the_registry_with_its_own_venue_and_schedule():
     assert isinstance(d, cd.CostDial)
     assert d.venue == "ibkr" and d.account_class == "retail_spot"
     assert d.schedule_id == "ISUS_IBKR_INTERIM_UNMEASURED"
-    # 5 commission + 20 spread per side, both legs priced separately.
-    assert d.buy_rate_bps == pytest.approx(25.0)
-    assert d.sell_rate_bps == pytest.approx(25.0)
-    assert d.dial_bps == pytest.approx(50.0)
+    # `G22 CP-HALFSPREAD` (2026-10-01): 5 commission + 10 HALF-spread per
+    # side, both legs priced separately. The round trip pays ONE full 20
+    # bps spread (30 = 2x5 + 20), where it used to pay two.
+    assert d.buy_rate_bps == pytest.approx(15.0)
+    assert d.sell_rate_bps == pytest.approx(15.0)
+    assert d.dial_bps == pytest.approx(30.0)
     assert d.as_of == ON and d.known_by == ON
     assert "cost_registry" in d.basis and "R-B" in d.basis
     assert d.stated_gaps  # the interim's declared gaps ride on the dial
@@ -96,7 +98,9 @@ def test_the_rate_dial_is_exactly_size_invariant_and_the_flat_share_is_not():
     big = cd.resolve_cost_dial(instrument="CHFSGD.FOREX", on=ON,
                                notional_usd=10_000.0)
     assert small.dial_bps == big.dial_bps            # exact, not approx
-    assert small.dial_bps == pytest.approx(2 * (0.20 + 11.51))
+    # `G22`: 11.51 is CHFSGD's FULL registered spread; a side pays half.
+    # Written as the relationship so a re-registration cannot strand it.
+    assert small.dial_bps == pytest.approx(2 * (0.20 + 11.51 / 2))
     # USD 2 minimum per side at USD 25: 800 bps a side, 1,600 round trip.
     assert small.at_notional["flat_round_trip_bps"] == pytest.approx(1600.0)
     assert big.at_notional["flat_round_trip_bps"] == pytest.approx(4.0)
@@ -144,8 +148,16 @@ def test_pool_dial_is_the_tightest_member_and_empty_is_none():
 def test_margin_carries_the_f28_breakeven_beside_the_dial_or_is_none():
     d = cd.resolve_cost_dial(instrument="ISUS", on=ON, notional_usd=25.0)
     assert cd.margin_bps(None, d) is None
+    # `G22 CP-HALFSPREAD`: ISUS's round trip is 30 (2 x (5 + 10)), not 50.
+    # **The margin lands on exactly 0.0, and that is ARITHMETIC, not a
+    # clamp** — `margin_bps` is a plain subtraction whose own note says a
+    # negative means cost moved past the strategy. Zero here is the
+    # coincidence of this test's chosen F28 figure (30.0) equalling the new
+    # round trip, so the dial is asserted too and the zero cannot be
+    # vacuous.
     m = cd.margin_bps(30.0, d)
-    assert m["margin_bps"] == pytest.approx(30.0 - 50.0)
+    assert d.dial_bps == pytest.approx(30.0)
+    assert m["margin_bps"] == pytest.approx(30.0 - 30.0)
     assert m["registry_round_trip_bps"] == d.dial_bps
 
 
@@ -225,18 +237,24 @@ def test_planted_pass_the_runner_resolves_refuses_and_reads_the_rate_dial(
         assert status[sid]["cost"]["dial"]["as_of"] == ON
     assert status["P-ISUS"]["cost"]["dial"]["schedule"].startswith("ISUS_IBKR")
     assert status["P-FX"]["cost"]["dial"]["venue"] == "ibkr"
-    # The gate read the RATE dial: 30 bps mean is outside 23.42.
+    # The gate read the RATE dial: 30 bps mean is outside 11.91.
+    # `G22 CP-HALFSPREAD`: 2 x (0.20 + 11.51/2) = 11.91, was 23.42. The
+    # gate's verdict is UNCHANGED — 30 is outside both — so this moved the
+    # figure and not the finding.
     fx = status["P-FX"]
     assert fx["state"] == "HOLDING_AT_T1"
     assert "c_shortfall_contained_in_dial" in fx["why"]
-    assert fx["cost"]["dial"]["dial_bps"] == pytest.approx(23.42)
+    assert fx["cost"]["dial"]["dial_bps"] == pytest.approx(11.91)
     assert fx["cost"]["dial"]["at_notional"]["flat_round_trip_bps"] == \
         pytest.approx(1600.0)
     # The pool's dial is the tightest member's, members listed beside.
     assert fx["cost"]["pool_dial"]["tightest_member"] == "P-FX"
     assert set(fx["cost"]["pool_dial"]["member_dials_bps"]) == {"P-FX", "P-FX2"}
     # The F28 break-even rides beside the dial as a margin; absent -> None.
-    assert fx["cost"]["margin"]["margin_bps"] == pytest.approx(40.0 - 23.42)
+    # `G22 CP-HALFSPREAD`: the dial is 11.91, so the margin widens to 28.09.
+    # The SIGN is what this asserts and it is unchanged — a positive margin
+    # means the strategy still clears the venue round trip.
+    assert fx["cost"]["margin"]["margin_bps"] == pytest.approx(40.0 - 11.91)
     assert status["P-ISUS"]["cost"]["margin"] is None
     # The exchange-rate measure received the pool dial (no "no cost dial").
     er = st["exchange_rates"]["stretch_reversion|ibkr"]

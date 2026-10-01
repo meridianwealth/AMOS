@@ -552,8 +552,11 @@ def test_isus_ibkr_interim_resolves_to_25bps_per_side_with_stated_gaps():
         side="BUY", size_usd=1000.0, as_of_timestamp=date(2026, 8, 4),
     )
     assert entry.commission.bps == 5.0
-    assert entry.spread_cost.bps == 20.0
-    assert entry.total_bps == 25.0
+    # `G22 CP-HALFSPREAD`: the 20 bps placeholder is the FULL spread; one
+    # side pays 10. The ROUND TRIP below is unchanged at one full spread,
+    # which is the whole point of the ruling.
+    assert entry.spread_cost.bps == 10.0
+    assert entry.total_bps == 15.0
     assert entry.transaction_tax.bps == 0.0  # no UK stamp duty — Ireland-domiciled
     assert entry.exclusions  # interim/unmeasured gaps must be disclosed, not silent
 
@@ -561,7 +564,10 @@ def test_isus_ibkr_interim_resolves_to_25bps_per_side_with_stated_gaps():
         instrument_id="ISUS", venue_id="ibkr", account_class="retail_spot",
         side="SELL_TO_CLOSE", size_usd=1000.0, as_of_timestamp=date(2026, 8, 4),
     )
-    assert entry.total_bps + exit_.total_bps == 50.0
+    # `G22`: 2 x (5 commission + 10 half-spread) = 30. The round trip now
+    # pays ONE full 20 bps spread plus both commissions, where before it
+    # paid two — the double-charge this row removes.
+    assert entry.total_bps + exit_.total_bps == 30.0
 
 
 def test_isus_ibkr_tiered_v2_applies_from_2026_09_22_and_v1_before():
@@ -573,12 +579,14 @@ def test_isus_ibkr_tiered_v2_applies_from_2026_09_22_and_v1_before():
     before = reg.resolve(instrument_id="ISUS", venue_id="ibkr",
                          account_class="retail_spot", side="BUY",
                          size_usd=1000.0, as_of_timestamp=date(2026, 9, 21))
-    assert before.commission.bps == 5.0 and before.total_bps == 25.0
+    # `G22`: 5 commission + 10 half-spread.
+    assert before.commission.bps == 5.0 and before.total_bps == 15.0
     after = reg.resolve(instrument_id="ISUS", venue_id="ibkr",
                         account_class="retail_spot", side="BUY",
                         size_usd=1000.0, as_of_timestamp=date(2026, 9, 22))
     assert after.commission.bps == pytest.approx(5.0 + 1.30 / 1000.0 * 1e4)
-    assert after.spread_cost.bps == 20.0
+    # `G22 CP-HALFSPREAD`: half of the same 20 bps placeholder.
+    assert after.spread_cost.bps == 10.0
     assert any("tiered" in e.lower() for e in after.exclusions)
     # at the GBP 25 pilot (~USD 33) the minimum alone is hundreds of bps
     pilot = reg.resolve(instrument_id="ISUS", venue_id="ibkr",

@@ -292,12 +292,20 @@ def test_no_scenario_places_an_order_since_the_class_1_breach_was_fixed():
 
     If this ever changes, every pinned pass above must be re-read.
     """
+    # **RE-POINTED 2026-10-01, `G22 CP-HALFSPREAD` — and this is the
+    # restoration the docstring above asked for in its own words:** *"needs
+    # a scenario where the economics gate would have permitted the trade —
+    # not a re-broken authority model"*. That is what happened. Halving the
+    # spread put ISUS inside the economics gate; the authority model is
+    # untouched, and E1-2 executes on a BUY decision, never a REFUSED one.
+    #
+    # Its instruction *"every pinned pass above must be re-read"* was
+    # carried out: no other pinned pass in this file moved under the change.
     placed = sorted(s for s in scenario_ids() if run_scenario(s).any_order_placed)
-    assert placed == [], (
-        f"a scenario placed an order: {placed}. Since #10 was built no run "
-        "should reach execution — re-examine every pinned pass, and check "
-        "whether the authority model has been loosened"
-    )
+    assert placed == ["E1-2"], (
+        f"expected E1-2 alone to place an order, got {placed}. If this grew, "
+        "check whether the authority model has been loosened rather than the "
+        "economics gate having admitted one more affordable instrument")
     fixed = run_scenario("F3-4")
     assert fixed.passed and fixed.failure_class is None, (
         "F3-4 is failing again. The evidence-package mechanism (#10) is the "

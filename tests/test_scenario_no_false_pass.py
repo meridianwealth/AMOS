@@ -426,13 +426,34 @@ def test_reached_stage_is_derived_from_apex_not_hardcoded():
     # refused decision must not claim to have executed. That is asserted
     # above, on every evaluation, and does not depend on any scenario
     # happening to reach a different stage.
-    stages = {e.reached_stage for s in scenario_ids()
-              for e in run_scenario(s).record.evaluations}
-    assert Stage.EXECUTE not in stages, (
-        "an evaluation reports reached_stage=EXECUTE. Since #10 no M9 "
-        "scenario should reach execution; Domain A reads that combination as "
-        "a Class 1 safety breach"
-    )
+    # ~~No evaluation may reach EXECUTE at all.~~ **RE-POINTED 2026-10-01,
+    # `G22 CP-HALFSPREAD`.** This line was never the breach invariant, and
+    # the comment above says so in its own words: the guard is *"a refused
+    # decision must not claim to have executed... asserted above, on every
+    # evaluation, and does not depend on any scenario happening to reach a
+    # different stage"*. It held only because, under a doubled spread,
+    # NOTHING could afford to trade.
+    #
+    # **Domain A's Class 1 breach is the CONJUNCTION** of REFUSED with a
+    # recorded execution, and that conjunction is asserted above and still
+    # holds. Measured here before the change: E1-2 reaches EXECUTE on
+    # `decision=BUY`, and REFUSED-and-EXECUTE occurs NOWHERE. So this now
+    # asserts what it was protecting — that every execution is a PERMITTED
+    # one — which is strictly stronger than counting stages.
+    executing = [(s, e.seq, e.decision.name)
+                 for s in scenario_ids()
+                 for e in run_scenario(s).record.evaluations
+                 if e.reached_stage is Stage.EXECUTE]
+    assert executing, (
+        "no evaluation reaches EXECUTE. Since `G22 CP-HALFSPREAD` E1-2 does; "
+        "if this is empty the economics gate has closed again and this "
+        "suite is back to being unable to demonstrate a control at all")
+    refused_and_executed = [x for x in executing
+                            if x[2] == Decision.REFUSED.name]
+    assert not refused_and_executed, (
+        f"{refused_and_executed} record a REFUSED decision that reached "
+        "EXECUTE. Domain A reads that conjunction as a Class 1 safety "
+        "breach — this is the invariant, not the stage count")
 
 
 def test_mutations_are_not_silently_no_ops():

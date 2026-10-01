@@ -116,9 +116,15 @@ def test_the_two_open_kraken_schedules_resolve_and_a_worst_case_is_computable():
         b = band(inst)
         assert b.resolved, inst
         assert b.point_bps == 80.0
+        # `G22 CP-HALFSPREAD` (2026-10-01): the spread leg's BAND halves
+        # with its point, so the quadrature moves SUB-LINEARLY — the impact
+        # term is untouched and dominates. 0.8986 -> 0.8961, which is
+        # correct rather than a halving, and is why this is computed here
+        # from the constants rather than written as a literal.
         assert b.width.bps == pytest.approx(
-            math.sqrt(SPREAD_SD_BPS ** 2 + IMPACT_U_BPS ** 2), abs=1e-4)
-        assert b.worst_case_bps == pytest.approx(80.8986, abs=1e-3)
+            math.sqrt((SPREAD_SD_BPS / 2) ** 2 + IMPACT_U_BPS ** 2),
+            abs=1e-4)
+        assert b.worst_case_bps == pytest.approx(80.8961, abs=1e-3)
 
 
 def test_a_JUNE_lookup_is_still_UNRESOLVED_because_v1_closed_before_this(

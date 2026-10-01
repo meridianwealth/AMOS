@@ -220,13 +220,26 @@ def _legacy_commission(s, size_usd, px):
 
 
 def test_spread_slippage_and_impact_are_untouched_by_the_lift(registered):
-    """R2's build is `G22 CP-HALFSPREAD` behind `CP-RESCORE`. This asserts the
-    lift did not quietly take it: the spread leg is still the schedule's own
-    field, in full, not halved."""
+    """~~R2's build is `G22 CP-HALFSPREAD` behind `CP-RESCORE`. This asserts
+    the lift did not quietly take it: the spread leg is still the schedule's
+    own field, in full, not halved.~~
+
+    **RE-POINTED 2026-10-01: `G22 CP-HALFSPREAD` SHIPPED, and this guard did
+    its job.** It existed so the fee-form lift could not take R2's build by
+    accident; the build has now been taken deliberately, with its own
+    ruling, its own primary-source verification and its own re-scoring
+    stage (addendum 455 scored this check MOVED AND CORRECT and said G22
+    must update it as part of shipping).
+
+    **The invariant is unchanged and is the part that matters: the spread
+    leg still comes from THE SCHEDULE'S OWN FIELD** and not from a caller,
+    a constant or a config scalar. Only the factor moved, from 1 to 1/2, so
+    a lift that started sourcing spread from anywhere else still fails
+    here."""
     for s in registered:
         px = 10.0 if s.needs_share_price else None
         parts = s.price("BUY", 100_000.0, share_price_usd=px)
-        assert parts["spread_cost"].bps == s.spread_bps, s.schedule_id
+        assert parts["spread_cost"].bps == s.spread_bps / 2.0, s.schedule_id
         assert parts["slippage"].bps == s.slippage_bps, s.schedule_id
 
 

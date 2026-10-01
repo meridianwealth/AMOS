@@ -34,7 +34,11 @@ def test_fx_cross_resolves_with_published_commission_and_cs_spread(
         as_of_timestamp=AS_OF)
     # 0.20bps + the USD 2.00 minimum (0.2bps at 100k) = 0.4bps commission.
     assert est.commission.bps == pytest.approx(0.40)
-    assert est.spread_cost.bps == spread
+    # `G22 CP-HALFSPREAD` (2026-10-01): `FX_CROSS_SPREADS` holds the FULL
+    # registered spread and one side pays S/2 — Corwin & Schultz (2012)
+    # Section 1, read at source. Expressed as the relationship, not a
+    # halved literal, so a re-registration cannot leave this stale.
+    assert est.spread_cost.bps == spread / 2.0
     assert est.exclusions  # interim gaps must be disclosed, not silent
 
 
@@ -128,7 +132,8 @@ def test_a_september_11th_lookup_still_reads_the_OLD_figure():
                           account_class="retail_spot", side="BUY",
                           size_usd=100_000.0, as_of_timestamp=as_of,
                           known_by=date(2026, 9, 26))
-        assert est.spread_cost.bps == want, as_of
+        # `G22`: half the registered spread per side.
+        assert est.spread_cost.bps == want / 2.0, as_of
 
 
 def test_the_re_registration_is_a_4_6x_cost_reduction_at_100k():
@@ -140,8 +145,17 @@ def test_the_re_registration_is_a_4_6x_cost_reduction_at_100k():
                            size_usd=100_000.0, as_of_timestamp=as_of,
                            known_by=date(2026, 9, 26)).total_bps
     before, after = total(date(2026, 9, 11)), total(date(2026, 9, 26))
-    assert before == pytest.approx(29.65) and after == pytest.approx(6.40)
-    assert before / after == pytest.approx(4.63, abs=0.01)
+    # `G22 CP-HALFSPREAD` (2026-10-01). **THE HEADLINE RATIO MOVED TOO, and
+    # it is not a halving.** Only the SPREAD leg halves; the 0.40 bps
+    # commission does not, so the ratio of TOTALS shifts 4.63 -> 4.42:
+    #     before  0.40 + 29.25/2 = 15.025
+    #     after   0.40 +  6.00/2 =  3.400
+    # The function name still says 4_6x. It is left alone deliberately —
+    # renaming would change the test's identity, and the 4.6x it names is
+    # the pre-G22 total ratio, which was true when it was written. The
+    # SPREAD reduction this row registered is untouched at 29.25/6.00.
+    assert before == pytest.approx(15.025) and after == pytest.approx(3.40)
+    assert before / after == pytest.approx(4.42, abs=0.01)
 
 
 def test_v2s_spread_is_MEASURED_so_it_leaves_the_unmeasured_set():
