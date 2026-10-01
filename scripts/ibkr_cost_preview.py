@@ -247,6 +247,33 @@ def last_price(session, base: str, conid: str, timeout: int) -> Optional[float]:
     return None
 
 
+
+#: `Y08 CP-PREVIEW-UNITS` (2026-10-01, addendum 473). What the venue says it
+#: actually priced. IBKR returns `amount.amount` as e.g.
+#: "10.03 GBP (0.1222 Shares)" — the notional in the CONTRACT's currency, which
+#: is not necessarily the one the caller asked in.
+_ORDERED_AMOUNT = re.compile(
+    r"^\s*([0-9][0-9,]*\.?[0-9]*)\s+([A-Z]{3})\b")
+
+
+def parse_ordered_amount(response: Dict[str, Any]) -> Tuple[Optional[float],
+                                                            Optional[str]]:
+    """`(amount, currency)` the venue says it priced, or `(None, None)`.
+
+    The request asks for a notional in one currency and the venue sizes in the
+    contract's. Reading it back is the only way to know what was ordered
+    without an FX rate and a minor-unit guess, and the venue states it plainly.
+    """
+    amount = (response or {}).get("amount") or {}
+    text = str(amount.get("amount") or "")
+    m = _ORDERED_AMOUNT.match(text)
+    if not m:
+        return None, None
+    try:
+        return float(m.group(1).replace(",", "")), m.group(2)
+    except ValueError:
+        return None, None
+
 def preview(session, base: str, account: str, conid: str, side: str,
             quantity: float, timeout: int) -> Dict[str, Any]:
     body = {"orders": [{"conid": int(conid), "orderType": "MKT", "side": side,
@@ -281,14 +308,41 @@ def run(*, on: str, specs: List[Tuple[str, float]], session, base: str,
         for side in ("BUY", "SELL"):
             got = preview(session, base, account, conid, side, qty, timeout)
             comm, where = parse_commission(got["response"])
+            # `Y08 CP-PREVIEW-UNITS` (2026-10-01, addendum 473): size is in the
+            # CONTRACT's currency and quote unit, which is not necessarily the
+            # one the caller asked in — a requested USD 1,000 on ISUS (GBP,
+            # quoted in pence) was priced by the venue as "10.03 GBP". So the
+            # bps is computed against what was ORDERED, and is withheld with a
+            # reason when the currencies differ rather than printed wrong.
+            ordered, ordered_ccy = parse_ordered_amount(got["response"])
+            bps, bps_absent = None, None
+            if comm is None:
+                bps_absent = "no commission in the response"
+            elif ordered is None:
+                bps_absent = ("the response did not state the amount it priced, "
+                              "so the true notional is unknown")
+            elif ordered_ccy != "USD":
+                bps_absent = (f"the venue priced {ordered:,.2f} {ordered_ccy} "
+                              f"while the commission is USD; no rate is "
+                              f"applied here, so no bps is claimed")
+            else:
+                bps = comm / ordered * 1e4
             row = {"run_on": on, "symbol": symbol, "conid": conid, "conid_source": how,
                    "side": side, "notional_usd": notional, "last_price": px,
                    "quantity": qty, "commission_usd": comm,
-                   "commission_bps": (comm / notional * 1e4 if comm is not None else None),
+                   "ordered_amount": ordered, "ordered_currency": ordered_ccy,
+                   "commission_bps": bps,
+                   "commission_bps_absent": bps_absent,
                    "commission_found_at": where, "request": got["request"],
                    "raw_response": got["response"],
                    "basis": "IBKR Client Portal API order preview (whatif): the broker's "
-                            "own estimate; no order placed"}
+                            "own estimate; no order placed. **commission_bps is "
+                            "against the amount the VENUE says it priced "
+                            "(`ordered_amount`), never the requested notional** — "
+                            "the two differ whenever the contract's currency or "
+                            "quote unit differs from the request, and the bps is "
+                            "withheld with a stated reason rather than printed "
+                            "wrong (Y08, addendum 473)"}
             rows.append(row)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "a", encoding="utf-8") as fh:
@@ -326,7 +380,14 @@ def main(argv=None) -> int:
         return 1
     for r in rows:
         print(f"{r['symbol']:10s} {r['side']:4s} USD {r['notional_usd']:>9.2f} qty {r['quantity']:>9.4f} "
-              f"commission {r['commission_usd']} USD ({r['commission_bps']} bps) via {r['commission_found_at']}")
+              f"commission {r['commission_usd']} USD "
+              + (f"({r['commission_bps']:.4g} bps) "
+                 if r.get('commission_bps') is not None
+                 else f"[no bps: {r['commission_bps_absent']}] ")
+              + f"via {r['commission_found_at']}"
+              + (f" | venue priced {r['ordered_amount']:,.2f} "
+                 f"{r['ordered_currency']}"
+                 if r.get('ordered_amount') is not None else ""))
     print(f"{len(rows)} preview(s) appended to {OUT}")
     return 0
 

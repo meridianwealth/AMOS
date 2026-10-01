@@ -68,8 +68,19 @@ class _Session:
         if url.endswith("/orders/whatif"):
             qty = json["orders"][0]["quantity"]
             comm = max(0.35, 0.0035 * qty)
-            return _Resp({"amount": {"amount": "USD 33.00", "commission": f"{comm:.2f}",
-                                     "total": "USD 33.35"},
+            # `Y08 CP-PREVIEW-UNITS` (2026-10-01): the shape here was INVENTED
+            # and the venue's is different. Captured live under an
+            # authenticated session, IBKR returns the AMOUNT FIRST, then the
+            # currency, then the share count, and it tracks the quantity:
+            #     "10.03 GBP (0.1222 Shares)"   (ISUS, a GBP contract)
+            #     "999.38 USD (1.625 Shares)"   (AMD,  a USD contract)
+            # The old literal was "USD 33.00" — currency first and fixed — so
+            # this test passed against a fiction, and the defect Y08 fixes was
+            # invisible to it.
+            ordered = qty * 615.0
+            return _Resp({"amount": {"amount": f"{ordered:,.2f} USD ({qty} Shares)",
+                                     "commission": f"{comm:.2f}",
+                                     "total": f"{ordered + comm:,.2f} USD"},
                           "equity": {"current": "1,000"}, "warn": ""})
         if url.endswith("/orders"):
             raise AssertionError("the preview must never hit the live orders endpoint")

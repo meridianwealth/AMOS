@@ -238,6 +238,67 @@ def piecewise_impact_bps(*, notional: float, levels: Sequence[Tuple[float, float
             "basis": "the order exceeds the touch and pays the volume-weighted walk"}
 
 
+
+#: `Y05 CP-IMPACT-MEASURED` (2026-10-01, addendum 474). The measures that may
+#: and may not feed `CostSchedule.impact_coefficient`.
+#:
+#: The registry prices spread SEPARATELY, so the impact slot must carry only
+#: what is paid BEYOND the touch. A vs-mid measure already contains the
+#: half-spread and would have it charged twice.
+IMPACT_MEASURES_FOR_REGISTRY = ("impact_beyond_touch_bps",)
+IMPACT_MEASURES_REFUSED_BY_REGISTRY = {
+    "piecewise_impact_bps": (
+        "returns spread_bps/2.0 inside the touch and impact_vs_mid_bps when "
+        "walking; both contain the spread, which `price()` already charges as "
+        "spread_cost"),
+    "impact_vs_mid_bps": (
+        "measured from the mid, so it contains the half-spread to the touch"),
+    "sqrt_law": (
+        "a power law the estate's own walk-the-book profile refutes at these "
+        "participations; see G28 CP-IMPACT-FORM"),
+}
+
+
+class ImpactMeasureRefused(ValueError):
+    """A measure that would double-charge was offered to the registry."""
+
+
+def registry_impact_bps(*, measure: str, value: float) -> float:
+    """The ONE door into `CostSchedule.impact_coefficient`.
+
+    `Y05 CP-IMPACT-MEASURED` (2026-10-01, addendum 474). **The row's
+    constraint, made mechanical.** It said the slot *"must carry
+    `impact_beyond_touch_bps`, never `piecewise_impact_bps`"*, and nothing
+    enforced it — the two functions sit side by side in this module and return
+    the same TYPE.
+
+    **Since `G22 CP-HALFSPREAD` the overlap is exact.** `price()` charges
+    `spread_bps / 2.0` as `spread_cost`; `piecewise_impact_bps` returns
+    `spread_bps / 2.0` inside the touch. Feeding it here charges one quantity
+    twice.
+
+    A negative value is refused too: impact beyond the touch cannot be
+    price improvement, and a negative would silently subtract from cost.
+    """
+    if measure in IMPACT_MEASURES_REFUSED_BY_REGISTRY:
+        raise ImpactMeasureRefused(
+            f"{measure} may not feed the registry's impact slot: "
+            f"{IMPACT_MEASURES_REFUSED_BY_REGISTRY[measure]}. Use one of "
+            f"{IMPACT_MEASURES_FOR_REGISTRY}.")
+    if measure not in IMPACT_MEASURES_FOR_REGISTRY:
+        raise ImpactMeasureRefused(
+            f"{measure!r} is not a declared impact measure. Declare it in "
+            f"IMPACT_MEASURES_FOR_REGISTRY or "
+            f"IMPACT_MEASURES_REFUSED_BY_REGISTRY with its reason — an "
+            f"undeclared measure is a guess about what it contains.")
+    v = float(value)
+    if v < 0.0:
+        raise ImpactMeasureRefused(
+            f"impact beyond the touch cannot be negative (got {v}): walking "
+            f"further into a book cannot win price improvement, and a negative "
+            f"here would subtract from the resolved cost.")
+    return v
+
 def _canonical_to_levels(snapshot) -> dict:
     """The canonical `OrderBookSnapshot` reshaped for the walk."""
     asks = [(l.price, l.size) for l in snapshot.asks]

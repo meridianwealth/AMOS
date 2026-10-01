@@ -197,22 +197,59 @@ class LiveIBKRAdapter(LiveAdapterBase):
                                       or "UNFILLED_AFTER_WAIT")}
             _time.sleep(1.0)
 
-    def _order_status_row(self, order_id: str) -> dict:
+    def _lookup_order(self, order_id: str) -> tuple:
+        """`(row, outcome)` where outcome is `found`, `absent` or
+        `lookup_failed: <reason>`.
+
+        `Y01 CP-ORDSTATUS` (2026-10-01, addendum 473). **The three states the
+        row names are only distinguishable if the failure is not thrown away**,
+        and `_order_status_row` used to throw it away: a bare
+        `except Exception: pass` made a timed-out request return `{}`, the
+        same value as a successful request that found nothing. Nothing
+        downstream could recover that, which is why `get_order_status` could
+        not tell never-existed from lookup-failed however it was written.
+
+        A 404 is the venue ANSWERING — it is `absent`, not a failure. Any other
+        non-200, and any exception, is `lookup_failed` and carries its reason.
+        """
         sess = self.state.s
         try:
-            r = sess.get(self.state._url(f"/v1/api/iserver/account/order/status/{order_id}"),
-                         timeout=self.state.cfg.timeout_s)
-            if r.status_code == 200:
+            r = sess.get(
+                self.state._url(f"/v1/api/iserver/account/order/status/{order_id}"),
+                timeout=self.state.cfg.timeout_s)
+        except Exception as exc:                  # noqa: BLE001 — reported, not swallowed
+            return {}, f"lookup_failed: {type(exc).__name__}: {str(exc)[:120]}"
+        if r.status_code == 200:
+            try:
                 j = r.json()
-                if isinstance(j, dict) and j:
-                    return j
-        except Exception:
-            pass
-        for o in self.list_open_orders():
+            except Exception as exc:              # noqa: BLE001
+                return {}, f"lookup_failed: unparseable body: {type(exc).__name__}"
+            if isinstance(j, dict) and j:
+                return j, "found"
+        elif r.status_code != 404:
+            return {}, f"lookup_failed: HTTP {r.status_code}"
+
+        try:
+            open_orders = self.list_open_orders()
+        except Exception as exc:                  # noqa: BLE001
+            return {}, (f"lookup_failed: open-order list unavailable: "
+                        f"{type(exc).__name__}")
+        for o in open_orders:
             oid = str(o.get("orderId") or o.get("order_id") or o.get("id") or "")
             if oid == str(order_id):
-                return o
-        return {}
+                return o, "found"
+        return {}, "absent"
+
+    def _order_status_row(self, order_id: str) -> dict:
+        """The row alone, empty when it cannot be had.
+
+        Kept EXACTLY as it behaved before `Y01`: `_await_fill` polls this in a
+        loop and must keep polling through a transient failure, so collapsing
+        `absent` and `lookup_failed` to `{}` is correct HERE and wrong in
+        `get_order_status`. The distinction lives in `_lookup_order`.
+        """
+        row, _outcome = self._lookup_order(order_id)
+        return row
 
     def _resolve_order_confirmations(self, resp, max_replies: int = 5):
         """IBKR's place-order response can come back as one or more
@@ -278,13 +315,50 @@ class LiveIBKRAdapter(LiveAdapterBase):
         if not self.market.is_authenticated():
             raise RuntimeError("IBKR not authenticated")
 
+    #: Statuses after which an IBKR order will never trade again. Lower-cased
+    #: at the comparison because the venue is not consistent about case.
+    TERMINAL_ORDER_STATUSES = frozenset({
+        "filled", "cancelled", "apicancelled", "inactive", "rejected",
+    })
+
     def get_order_status(self, order_id: str) -> dict:
-        orders = self.list_open_orders()
-        for order in orders:
-            oid = str(order.get("order_id") or order.get("id") or "")
-            if oid == str(order_id):
-                return order
-        return {"order_id": str(order_id), "status": "UNKNOWN"}
+        """`Y01 CP-ORDSTATUS` (2026-10-01, addendum 473) — THREE
+        DISTINGUISHABLE STATES, where there was one.
+
+        ~~Searched `list_open_orders()` only, so a FILLED or CANCELLED order
+        could never be found and always returned UNKNOWN.~~
+
+        `lifecycle` is the field to branch on, and it answers the question a
+        caller actually has — should I retry?
+
+              live           the venue holds it and it may still trade
+              terminal       it will never trade again; `status` says which
+              never_existed  the venue ANSWERED and has no such order
+              lookup_failed  the question could not be asked; `reason` says why
+
+        **`never_existed` and `lookup_failed` are the pair that used to be the
+        same value**, and they call for opposite actions: the first means stop
+        and look upstream, the second means ask again. `status` keeps the old
+        string shape for any caller reading it, and is `NOT_FOUND` or
+        `LOOKUP_FAILED` rather than `UNKNOWN` so a stale consumer fails loudly
+        instead of silently treating a terminal order as missing.
+        """
+        row, outcome = self._lookup_order(order_id)
+        if outcome == "found":
+            status = str(row.get("order_status") or row.get("status") or "").strip()
+            out = dict(row)
+            out["order_id"] = str(order_id)
+            out["status"] = status or "UNKNOWN"
+            out["lifecycle"] = (
+                "terminal" if status.lower() in self.TERMINAL_ORDER_STATUSES
+                else "live" if status else "unknown")
+            return out
+        if outcome == "absent":
+            return {"order_id": str(order_id), "status": "NOT_FOUND",
+                    "lifecycle": "never_existed",
+                    "reason": "the venue answered and holds no such order"}
+        return {"order_id": str(order_id), "status": "LOOKUP_FAILED",
+                "lifecycle": "lookup_failed", "reason": outcome}
 
     def cancel_order(self, order_id: str) -> dict:
         return self.state.cancel_order(str(order_id))

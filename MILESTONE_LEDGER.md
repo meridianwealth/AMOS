@@ -56336,6 +56336,215 @@ FILES. `adaptive_apex/testing/scheduler.py` (the stated requirement on
 `allocate`'s docstring — **no signature or behaviour change**),
 `tests/test_allocator_counterfactual.py` (two pins, 20 → 22),
 `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 473 — `Y01 CP-ORDSTATUS` and `Y08 CP-PREVIEW-UNITS` BUILT, and **a defect I filed in addendum 471 is FALSE and is withdrawn here**. Both real defects turned out to be ONE LAYER UP from where the rows put them: a swallowed exception, and a stub whose shape was invented rather than captured (2026-10-01)
+
+Continues the login session of addendum 471.
+
+### FIRST, THE CORRECTION — ADDENDUM 471 CARRIES A FALSE DEFECT CLAIM
+
+471 states, of `scripts/ibkr_cost_preview.py`: *"A failed preview records
+`raw: {}`, so the reason is unrecoverable."* **That is wrong.** The script
+records **`raw_response` IN FULL**. My inspection read the keys `raw` and
+`response`; the schema has neither, and I read the absence of my guessed key as
+the absence of the data.
+
+471 is committed and append-only, so it stands as written and this is the dated
+correction. The surviving half of that row is confirmed and now carries better
+evidence than the arithmetic I filed it on — see `Y08` below.
+
+**What the raw actually contained, and it answers a question 471 declined to
+answer.** The SELL previews read `"action": "order_submit_issue"` with
+`commission: "—"`. 471 said *"no cause is claimed"* under R4 clause (b), and
+declining to guess was right — but the cause was sitting in a field I had not
+read. **R4's routing says to read the store that records what actually happened;
+I read a field that did not exist and stopped.** Checking a key is present
+before concluding from its absence is the cheap half of that step.
+
+### `Y08 CP-PREVIEW-UNITS` — THE REAL DEFECT, IN THE VENUE'S OWN WORDS
+
+`qty = round(notional / px, 4)` sizes in the CONTRACT's currency and quote unit
+while the field is named `notional_usd`. ISUS is `currency: GBP` quoted in pence
+(8201 = GBP 82.01). The venue's own what-if states what that produced:
+
+      requested USD 1,000 on ISUS   ->  "amount": "10.03 GBP (0.1222 Shares)"
+      requested USD 1,000 on AMD    ->  "amount": "999.38 USD (1.625 Shares)"
+
+**A GBP 10 order against a USD 1,000 request**, and AMD unaffected in the same
+field. So every `commission_bps` printed for a non-USD or minor-unit-quoted
+instrument was a real commission divided by a notional that was never ordered.
+
+**THE FIX IS NEITHER A CONVERSION NOR A REFUSAL, and that is the point.**
+Converting needs an FX rate AND a minor-unit judgement — is 8201 pence or
+pounds? — and no API field settles the second, so it would be a guess. Refusing
+outright would drop the estate's only Sharia-screened equity from the one tool
+that prices it. **The venue already did the arithmetic and says so**, so
+`parse_ordered_amount` reads `amount.amount` back and the bps is computed
+against what was ORDERED. Where the ordered currency is not the commission's,
+**no bps is printed and `commission_bps_absent` says why** — no rate is applied
+and none is implied.
+
+Every row is now self-describing: `ordered_amount` and `ordered_currency` sit
+beside the request, so a reader sees the gap instead of needing to know of it.
+
+### THE STUB'S SHAPE WAS INVENTED, AND THAT IS WHY USING THE SCRIPT FOUND WHAT TESTING IT HAD NOT
+
+`tests/test_ibkr_cost_measurement.py`'s what-if stub returned
+`"amount": "USD 33.00"` — **currency first, and fixed regardless of quantity.**
+The venue returns the amount first, then the currency, then the share count, and
+it tracks the quantity. **The test passed against a fiction**, which is exactly
+why a parser written against the real capture failed it and why the defect
+survived being exercised by its own suite.
+
+Corrected to the captured shape. **Both of that test's existing assertions hold
+unchanged** — for a USD contract the ordered amount IS the requested notional —
+so this is the stub becoming faithful, not a check bent to fit a build.
+
+### `Y01 CP-ORDSTATUS` — THREE STATES, AND THE ROOT IS UPSTREAM OF THE ROW
+
+The row: `get_order_status` *"searches `list_open_orders()` only, so a FILLED or
+CANCELLED order can never be found and always returns UNKNOWN — which conflates
+never-existed, already-terminal and lookup-failed"*.
+
+**THE ROOT IS NOT IN THE METHOD THE ROW NAMES.** `_order_status_row` wrapped its
+request in a bare `except Exception: pass`, so a timed-out request returned
+`{}` — the identical value to a successful request that found nothing. **The
+information needed to separate never-existed from lookup-failed was destroyed
+before `get_order_status` ever ran**, and no work inside that method could have
+recovered it. Fixing only the method the row names would have produced two
+states and called it three.
+
+`_lookup_order` now returns `(row, outcome)` with the failure reason carried;
+`get_order_status` maps it to a `lifecycle` a caller can branch on:
+
+      live           the venue holds it and it may still trade
+      terminal       it will never trade again; `status` says which
+      never_existed  the venue ANSWERED and has no such order
+      lookup_failed  the question could not be asked; `reason` says why
+
+A **404 is the venue answering** and reads `never_existed`, not a failure —
+treating it as one would re-create the conflation facing the other way.
+
+**`_order_status_row` keeps its exact signature and its empty-dict-on-failure
+behaviour**, because `_await_fill` polls it in a loop and SHOULD keep polling
+through a transient blip. Collapsing the two is correct there and wrong in
+`get_order_status`; a pin asserts it stays collapsed there.
+
+**PROVEN ON PLANTED RESPONSES, and why that is the honest route rather than a
+shortcut.** Addendum 471 measured that `/iserver/account/orders` and
+`/iserver/account/trades` both return 0 — **there is no terminal order anywhere
+in this account** for a live demonstration. Placing one to manufacture the
+evidence was not done and was not asked for. Under the ruled build method the
+fix is built, wired and proven on a planted pass, and live confirmation is a
+stated gap on the row.
+
+### A TEST OF MINE FAILED ON ITS OWN DOCSTRING, WHICH IS A RECORDED TRAP
+
+The pin for the swallowed exception first grepped the source for
+`except Exception: pass` and **failed on this module's own docstring, which
+quotes the defect while explaining it** — the identical trap the 2026-09-30
+handover recorded as *"testing prose is not testing behaviour"*. It now walks
+the **parse tree**: no handler's body may be only `Pass`, and every handler must
+`return` an outcome. Plant-checked — a re-added swallow is detected. **A string
+search cannot tell a defect from its description; the tree can.**
+
+RULINGS: none raised, none resolved. Neither row needed one.
+
+FILES. `adaptive_apex/execution/live_ibkr_adapter.py` (`_lookup_order` added,
+`_order_status_row` becomes a thin wrapper with its behaviour unchanged,
+`get_order_status` returns a `lifecycle`); `scripts/ibkr_cost_preview.py`
+(`parse_ordered_amount`, the bps against the ordered amount, the console line
+naming an absent bps); `tests/test_ibkr_order_status_states.py` (new, 14 pins);
+`tests/test_ibkr_preview_units.py` (new, 10 pins);
+`tests/test_ibkr_cost_measurement.py` (the stub corrected to the captured venue
+shape, its assertions untouched); `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (`Y01` and `Y08` BUILT, `Y08`'s false second defect
+withdrawn on the row).
+
+## Addendum 474 — `Y05 CP-IMPACT-MEASURED`: the impact slot gets ONE DECLARED DOOR, and `G22` made the double-charge it guards against EXACT — `piecewise_impact_bps` returns `spread_bps/2.0` inside the touch, which is now precisely what `price()` charges as spread (2026-10-01)
+
+Continues the session of addenda 471 and 473. **Taken because Hussain asked why
+six login-blocked rows had not all been done** — `Y05`'s blocker was
+`CP-QUOTE-SIZE`, which `Y04` discharged earlier today, and I did not return to
+the row it unblocked. The miss was mine and the row is built here.
+
+### THE GAP, AND WHAT THE SYSTEM DID IN ITS ABSENCE
+
+The row: the slot *"must carry `impact_beyond_touch_bps`, never
+`piecewise_impact_bps`"*. **Nothing enforced it.** Both functions sit in
+`impact_estimate` and return the same TYPE, so the constraint existed only in a
+register row nobody reads at the moment of registering.
+
+      impact_beyond_touch_bps   sign * (vwap / touch - 1) * 1e4
+                                measured FROM THE TOUCH — excludes the spread
+
+      piecewise_impact_bps      inside the touch:  spread_bps / 2.0
+                                walking:           impact_vs_mid_bps
+                                BOTH contain the spread
+
+### `G22` MADE IT EXACT THIS MORNING, WHICH THE ROW COULD NOT HAVE KNOWN
+
+`CostSchedule.price()` now charges `spread_bps / 2.0` as `spread_cost`.
+`piecewise_impact_bps` returns `spread_bps / 2.0` inside the touch. **The same
+expression.** Measured on a 20 bps schedule, both read **10.0** — one quantity,
+charged twice, had piecewise ever fed the slot. For an order that walks, the
+vs-mid figure contains the half-spread to the touch PLUS the walk, so it
+double-counts there too.
+
+The row called this a "triple-count" warning when the registry charged a full
+spread per side. **Under G22 it is an exact duplication of the half-spread**, and
+that is recorded because a build landing after a row was written can sharpen the
+row's own reason.
+
+### WHAT WAS BUILT, AND WHAT WAS DELIBERATELY NOT
+
+**NOT built: the registration.** Populating the slot today would fit a
+coefficient to a form `G28 CP-IMPACT-FORM` found refuted — `c * sqrt(size/1000)`
+against a measured threshold-then-plateau — on evidence `X20` ruled this morning
+cannot bound the quantity: same-size walk-the-book runs disagree **6.16x within
+one day and 26.87x across three.** Registering a figure whose own band I ruled
+unregisterable six hours earlier would be the contradiction, not the completion.
+
+**Built: the seam that registration must pass through.**
+`registry_impact_bps(measure=..., value=...)` is the one door into
+`CostSchedule.impact_coefficient`. It accepts a beyond-touch figure, refuses
+every spread-containing measure **with its arithmetic reason**, refuses an
+UNDECLARED measure rather than assuming it safe, and refuses a negative — walking
+further into a book cannot win price improvement, and a negative would quietly
+subtract from the resolved cost.
+
+**The default is refusal**, which is the part that matters: a new estimator
+nobody has classified is a guess about what it contains, and the failure mode is
+silent double-charging.
+
+### WHAT STILL CANNOT BE DONE, AND WHY — THE SIX LOGIN-BLOCKED ROWS, ACCOUNTED
+
+      Y06 CP-FX-IDENTITY     RESOLVED (addendum 471)
+      Y04 CP-QUOTE-SIZE      RESOLVED (471)
+      Y01 CP-ORDSTATUS       BUILT    (473)
+      Y08 CP-PREVIEW-UNITS   BUILT    (473, filed from 471)
+      Y05 CP-IMPACT-MEASURED BUILT    (this addendum) — the seam, not the figure
+      Y02 CP-IBKR-QUOTE      fx half MEASURED; equity half blocked, cause NAMED
+      Y07 CP-POSTONLY        NOT ATTEMPTED — it rests a real order
+
+**`Y02`'s equity half is not a scheduling failure.** Every equity grades DELAYED
+on this account and the reads are byte-identical across snapshots — frozen. A
+delayed quote may not enter a cost registry, and CHRW at 872.87 bps is why.
+
+**`Y07` was not attempted because it posts at the touch and logs fills**, which
+places a real order. Every other endpoint used this session was read-only. It
+waits on Hussain's explicit go-ahead, not on the login.
+
+RULINGS: none raised, none resolved.
+
+FILES. `adaptive_apex/execution/impact_estimate.py` (`registry_impact_bps`,
+`ImpactMeasureRefused`, the two declared measure lists);
+`tests/test_impact_slot_measure.py` (new, 10 pins, including the exact-overlap
+measurement and a pin that the slot stays EMPTY until `G27`/`G28` land);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`Y05`
+BUILT).
+
+
 ## Addendum 475 — the five remaining map shapes, each with its OWN research, world, stress and break tests: MA_CROSS is screened by direction on the stated parameter (45% / 8%) and the reality check is the only defence when the grid is searched; the OSCILLATOR's rule finds a multi-day overshoot and not a one-bar reversal, the variance-ratio arms cannot tell reversal from bid-ask bounce (62–65% on bounce) while the rule-based tests can (10–12%); a data-chosen THRESHOLD over-rejects 45% at nominal 5% and only its bootstrap null holds; CROSS_SECTIONAL needs two defences at once, factor-residual ranks against beta (2%) and leave-one-name-out against a single name (2%), and no single statistic has both; INVERSE_VOLATILITY's low-vol premium is screened by the managed-on-unmanaged alpha (73% / 5%) while its vol-timing gain is undetectable at daily n and vanishes under the estate's leverage cap by construction; the estate's mean comparison is a coin on all five; both plants RED after three stated corrections (2026-10-01)
 
 **SUITE: unchanged from 447 — no test file touched; one script and four artifacts added.**
