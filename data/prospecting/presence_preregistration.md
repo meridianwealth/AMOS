@@ -87,3 +87,64 @@ rule for decision, not ratify it). P-R33 remains PENDING; the section is
 retracted before anything used it, and the candidate distance definition
 now lives in the decision material put to Hussain, not in a
 pre-registration. Nothing was cut, folded or spent under it.
+
+
+## Tier-3 fresh-screen statistics — RE-REGISTERED 2026-10-01, THIRD dated section (supersedes the second for every family it names)
+
+Written before any fresh attempt: **none has ever run** (`presence_records.json`
+carries 7,459 recut and 12 documented records and 0 fresh — addendum 464), so
+by this file's own rule — *"changing a value after a fresh attempt exists is a
+phase re-ruling"* — this is a new dated section before the first attempt, not a
+re-ruling. Basis: the second section's two bars were MEASURED against sealed
+planted edges (addenda 464, 469, 475) and found wrong in opposite directions;
+what replaces them was measured in the same harnesses. Grade D (own measurement
+on planted controls) for every bar below; the statistics are grade A as
+literature. Self-resolved under Hussain's delegation of 2026-10-01 ("do thorough
+research and solve this ruling yourself"); ratified on his confirm.
+
+- **Sign predictability at 0.55 is RETIRED.** On daily data the statistic sits
+  at 0.50–0.52 even on a planted 120-bar trend: 0–2% hits on every planted
+  class including the trend it was for (addendum 464). The bar was unreachable,
+  not strict.
+- **VR(5) ≤ 0.95 is RETIRED as a presence screen.** Real daily returns carry
+  that much microstructure reversal on their own: 37–60% of planted NULLS trip
+  it (464, 475), and it reads bid-ask BOUNCE as reversal (62–65%, 475), which
+  does not exist at the mid. The variance ratio remains a valid DESCRIPTIVE
+  statistic of a series; it is not a screen for a rule.
+- **One statistic per SHAPE, keyed off `shape_family_map`, each pre-registered
+  here with its measured bar (false pass on planted nulls / power on the planted
+  edge the shape is for):**
+  - trend, breakout: Pesaran-Timmermann directional accuracy of the rule's
+    position for the next bar's sign, p < 0.05 (464: 2–8% / 22–67% at the
+    default candidate; power is the candidate's, CL-45).
+  - ma_cross and its variants: the same, on the STATED N (475: 8% / 45%); if N
+    is searched, White's reality check over the grid (3% / 22%).
+  - stretch: Lo-MacKinlay VR(5) against a block-bootstrap null AND
+    Pesaran-Timmermann on the rule (464: VR alone is not a screen, above).
+  - oscillator_extreme: Pesaran-Timmermann on the rule, or BLL's rule-on-random-
+    walk NET OF THE SPREAD charged per flip, on the stated (n, lo, hi) (475:
+    3–8% / 45–52% on a multi-day overshoot; 10–12% on bid-ask bounce).
+  - calendar: Pesaran-Timmermann on the STATED calendar (469: 7% / 95%); the
+    reality check over the calendar universe if the calendar is searched (5% /
+    28%).
+  - dated_event: Corrado's rank test (469: 4% / 76%); the shifted-calendar
+    bootstrap when event windows overlap (9% vs 25–31%); events REGISTERED
+    before returns are read.
+  - ratio: OLS t ≥ 2 or the null-imposing residual bootstrap (469: 3–7% / 77–
+    83%); the Campbell-Yogo pretest routes rho > 0.95 with |delta| > 0.5 to the
+    bootstrap.
+  - threshold: a PRE-REGISTERED level c with the null-imposing bootstrap (475:
+    0–7% / 68–72%); a level chosen on the data only with the sup-Wald bootstrap
+    null (3–7% / 62%), never the chi-square (45% false).
+  - cross_sectional: factor-residual rank IC AND the leave-one-name-out spread,
+    both at t ≥ 2 (475: 2–5% / 59%; each alone fails one break).
+  - inverse_volatility: the managed-on-unmanaged alpha, HAC t ≥ 2 (475: 5% /
+    73% on a premium across names).
+  - every shape, every cell: the hold screen, PSR ≥ 0.95 of buy-and-hold on the
+    dev window (464: 6% / 44–87%), nominating the hold route (CL-74).
+- **The false-pass level is 5% per shape**, cited from the estate's existing
+  level (`hansen_spa.KC4_SIGNIFICANCE_LEVEL` = 0.05, R-KILL-4; PSR at 0.95),
+  not chosen.
+- Unchanged from the second section: one KC4 trial per attempt, registered
+  BEFORE the statistic is computed; embargo respected; never a held-out
+  window; presence language only on the record (P-R35).

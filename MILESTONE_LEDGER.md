@@ -56736,3 +56736,96 @@ FILES. `scripts/mc_edge_screen_shapes3.py` (new); `artifacts/mc_edge_screen_shap
 `artifacts/mc_edge_screen_shapes3_plant_shuffle.json`,
 `artifacts/mc_edge_screen_shapes3_plant_lookahead.json` (new); `MILESTONE_LEDGER.md`
 (this addendum).
+## Addendum 477 — the five screen rulings SELF-RESOLVED under Hussain's delegation ("do thorough research and solve this ruling yourself"), each with its research and its evidence: (a) the false-pass level is 5% per shape, cited not chosen; (b) the fabric's two pre-registered bars are retired and every shape re-registered in a THIRD dated section — lawful under the pre-registration's own rule because no fresh attempt has ever run; (c) the seasonality grid is a pre-registered rule for the screen, because the loop screens the default and the grid is counted by the registry; (d) `vol_target` is admitted as a premium-across-names family and its vol-timing claim retired — Cederburg et al. 2020 find the timing gain unachievable out of sample, Harvey et al. 2018 find it needs leverage the estate forbids, and the plants found it undetectable at daily n; (e) the cross-sectional screen requires BOTH defences — Hou-Xue-Zhang 2020 and Fama-French 2008 show concentration in a few names is the usual false anomaly, and factor adjustment is the usual false alpha (2026-10-01)
+
+**SUITE: unchanged from 447 — no test file touched; one data file and this addendum.**
+
+Hussain: "do thorough research and solve this ruling yourself." The delegation is dated
+2026-10-01 and is the authority for every resolution below; each is marked SELF-RESOLVED
+and stands ratified on his confirm, per the standing rule that a self-resolved ruling is
+marked as such and never reads as his.
+
+**(a) The screen's false-pass level per shape — RESOLVED at 5%, cited.** The estate's
+one significance level is `hansen_spa.KC4_SIGNIFICANCE_LEVEL = 0.05`, ruled by R-KILL-4 on
+2026-08-22, with PSR's 0.95 and MinTRL's confidence the same level by R-CL-16's own words
+("nothing new is chosen"). A screen at a second level would put two levels in one gate.
+Chordia-Goyal-Saretto 2020's 3.8 and Harvey-Liu-Zhu 2016's 3.0 are hurdles for a CLAIM
+of an anomaly; a screen is a filter whose survivors meet the judge, and 469 measured the
+t ≥ 3 hurdle halving a screen's power for one point of size. **Formulation:** *a shape
+screen passes at p < 0.05, or t ≥ 2 where the statistic is a t, against its own
+calibrated null; the level is the estate's existing one and moves only if R-KILL-4 moves.*
+
+**(b) The fabric's two pre-registered thresholds — RESOLVED by a third dated section in
+`data/prospecting/presence_preregistration.md`, and it is NOT a phase re-ruling.** The
+file's own rule: *"changing a value after a fresh attempt exists is a phase re-ruling."*
+No fresh attempt has ever run — 0 fresh records among 7,471 (464) — so a new dated
+section before the first attempt is what the file itself provides for. The section
+retires sign-predictability at 0.55 (0–2% on every planted class, the trend included:
+unreachable on daily data) and VR(5) ≤ 0.95 as a screen (37–60% of planted nulls; reads
+bid-ask bounce as reversal 62–65%), and registers one statistic per shape with its
+measured bar, grade D, the eleven of 475's table. **Formulation:** *as written in the
+third dated section, which supersedes the second for every family it names.*
+
+**(c) The seasonality grid (d = 1, 3, 5): rule or search — RESOLVED as a rule, for the
+screen.** Evidence from the code: the loop screens the DEFAULT candidate (`candidate =
+rs.GRIDS[family][1]`, R-CL-22's fixed pre-registered candidate; CL-45), and the grid's
+other members are registered as SWEEP_VARIANT trials in `judge_survivor` BEFORE they are
+scored — the search is counted by the registry, where the deflation already prices it.
+The screen therefore reads one stated rule, and 469's measurement applies: the direction
+test on the stated calendar (95% / 7%), not the reality check (28%). **Formulation:**
+*the screen reads the candidate the judge will read; while that is the fixed default, the
+seasonality screen is the stated-rule screen; if CL-45's pooled or best-of-grid choice is
+adopted for the screen's candidate, the screen becomes a search and must use the reality
+check over the grid, with the power cost 469 measured.* The ruling is conditional on
+CL-45's, and says so.
+
+**(d) `vol_target`: a premium-across-names family or a vol-timing family — RESOLVED as a
+premium-across-names family; the timing claim is retired from its convention.** Research:
+Moreira & Muir 2017 (A) find the timing gain by scaling exposure UP to 2–3× in calm
+markets; Harvey, Hoyle, Korgaonkar, Rattray, Sargaison & van Hemert 2018, *JPM* (A), find
+the Sharpe gain confined to risk assets and delivered by LEVERING at low volatility,
+with negligible effect on currencies and commodities; Cederburg, O'Doherty, Wang & Yan
+2020, *JFE* (A), across 103 equity strategies, find the gain *"not achievable out-of-sample
+because of estimation error"*; Barroso & Santa-Clara 2015 (A) scale a long-short
+momentum book to a 12% target, again with leverage. Frazzini & Pedersen 2014 (A) explain
+the premium ACROSS names by the leverage constraint itself — low-risk assets are
+underpriced because constrained investors cannot lever them — which is this estate's
+constraint (long-only, no leverage, DR03 / CA-002). Novy-Marx 2016 (A) and Fama-French
+2015 attribute much of the low-volatility anomaly to profitability and small-growth
+tilts, which bounds the claim: the premium is real as a cross-name tilt and partly a
+quality premium in disguise. Our own plants (475): managed-on-unmanaged alpha 73% / 5% on
+the premium across names; the vol-timing gain 2–3% at daily n with GARCH 0.05/0.90; under
+the estate's cap 3–5%, i.e. void. **Formulation:** *`vol_target` is admitted as a basket
+family whose edge is the premium across names (low-volatility names weighted up, weights
+summing to one, never above one); its screen is the managed-on-unmanaged alpha at the
+level in (a); the vol-timing claim is not part of its convention and no screen is owed to
+it until the estate can lever.* Grade: literature A; the estate's measurement D.
+
+**(e) May a cross-sectional screen require BOTH defences — RESOLVED yes, both.** Research:
+Fama & French 2008, *J. Finance* (A), dissect anomalies by size group because microcaps —
+3% of capitalisation, 60% of names — carry many of them; Hou, Xue & Zhang 2020, *RFS* (A),
+replicate 447 anomalies and find 64% insignificant once microcaps are controlled by NYSE
+breakpoints and value weights, 85% at t ≥ 3 — concentration in a few names is the
+ordinary way a cross-sectional "edge" is false; Asness, Moskowitz & Pedersen 2013 (A) and
+Harvey-Liu-Zhu 2016 (A): a cross-sectional claim is an ALPHA, so it is read on
+factor-adjusted returns. The two breaks in 475 are those two failures, and the measurement
+says no single statistic resists both (residual IC: beta 2%, one-name 78%; leave-one-out:
+one-name 2%, beta 20%). The conjunction's power (59%) is the price of claiming both
+breadth and alpha, which is what a cross-sectional family claims. **Formulation:** *a
+cross-sectional screen passes only when the factor-residual rank IC and the leave-one-
+name-out spread both pass at the level in (a); the family remains refused by R-CL-27 for
+spawning, which this ruling does not touch — it governs the screen's design so that the
+day R-CL-27 moves, the screen is ready.*
+
+**Not resolved here, deliberately:** the two-trending-things defence for the threshold
+screen (475, open, not built); R-CL-27 itself; CL-45's candidate choice, on which (c)
+is conditional.
+
+RULINGS: **five self-resolved under delegation** — (a) level 5% cited; (b) the third
+pre-registration section; (c) the seasonality screen is a stated-rule screen while the
+candidate is the default; (d) `vol_target` is a premium-across-names family; (e) the
+cross-sectional screen requires both defences. Each stands ratified on Hussain's confirm
+and reads as self-resolved until then.
+
+FILES. `data/prospecting/presence_preregistration.md` (third dated section appended);
+`MILESTONE_LEDGER.md` (this addendum).
