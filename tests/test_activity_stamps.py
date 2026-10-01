@@ -411,3 +411,76 @@ def test_a_healthy_window_names_no_over_stamped_day():
     s = a.subday_series(_stamps(100, "2026-10-01"), "LO",
                         {"2026-10-01": 100}, ["2026-10-01"])
     assert s["over_stamped"] == [] and s["over_stamped_note"] is None
+
+
+# ------------------------------------------- the PR seam (loop_tester)
+
+def test_the_tester_runner_stamps_per_CYCLE_because_that_is_its_population():
+    """**The per-crew check the LO wiring skipped.** `crew_activity` counts
+    PR's day series over `loop_progress.jsonl` — about 25 rows a day, one per
+    cycle — so a per-CYCLE stamp is correct here even though the same shape was
+    wrong for LO, whose series counts the fabric ledger's ~1,500 acts a day.
+    The population must match the store the day series counts."""
+    import scripts.loop_tester as lt
+    assert hasattr(lt, "_stamp_cycle")
+    import inspect
+    src = inspect.getsource(lt._stamp_cycle)
+    assert 'crew="PR"' in src
+    assert '"data/tester/loop_progress.jsonl"' in src
+    # and the reason is recorded where the next reader will meet it
+    assert "population here is CYCLES" in (lt._stamp_cycle.__doc__ or "")
+
+
+def test_the_tester_runner_stamps_one_joinable_row(tmp_path, monkeypatch):
+    import scripts.loop_tester as lt
+    prog = tmp_path / "data" / "tester" / "loop_progress.jsonl"
+    prog.parent.mkdir(parents=True, exist_ok=True)
+    prog.write_text('{"cycle_on": "2026-10-01"}\n', encoding="utf-8")
+    monkeypatch.setattr(lt, "REPO", tmp_path)
+    monkeypatch.setattr(lt, "PROGRESS", prog)
+    assert lt._stamp_cycle("2026-10-01", "2026-10-01T04:30") is None
+    got, skipped = a.StampLedger.read_all(
+        tmp_path / "data" / "health" / a.STAMPS_BASENAME)
+    assert skipped == 0 and len(got) == 1
+    assert got[0].crew == "PR" and got[0].row_key == "2026-10-01#1"
+    assert got[0].store == "data/tester/loop_progress.jsonl"
+
+
+def test_a_tester_stamp_failure_is_loud_but_never_fatal(tmp_path, monkeypatch):
+    import scripts.loop_tester as lt
+    monkeypatch.setattr(lt, "REPO", tmp_path)
+    monkeypatch.setattr(lt, "PROGRESS", tmp_path / "nope.jsonl")
+    err = lt._stamp_cycle("2026-10-01", "2026-10-01")      # a DATE: refused
+    assert err and "ActivityStampMisuse" in err
+
+
+def test_the_tester_main_reads_the_clock_once_and_threads_it(monkeypatch):
+    import scripts.loop_tester as lt
+    seen = {}
+
+    def fake_cycle(on, recorded_at=None):
+        seen["on"] = on
+        seen["recorded_at"] = recorded_at
+        return {"cycle_on": on, "intake": {}, "t0_rc": 0, "t1_rc": 0}
+
+    monkeypatch.setattr(lt, "one_cycle", fake_cycle)
+    monkeypatch.setattr(sys, "argv", ["loop_tester.py", "--run-on", "2026-10-01"])
+    assert lt.main() == 0
+    at = seen["recorded_at"]
+    assert at and not a._DATE.fullmatch(at)
+    assert a._DATETIME.match(at), f"{at!r} is not an ISO datetime to the minute"
+
+
+def test_MA_is_refused_by_the_decoy_declaration_not_merely_unwired():
+    """MA cannot be wired like LO and PR, and the reason is on the record
+    rather than in a note. Its day series buckets
+    `bg_failures + bg_passes` on `run_on`, and that field spans **2022 to
+    2026** — no daemon wrote a row in 2022, so it is a DATA date. Coverage
+    against it would be meaningless however the stamp were written, which is
+    why MA is declared a decoy rather than left as a to-do."""
+    assert not a.is_activity_stamp_field(
+        "data/loop_state/bg_failures.jsonl", "run_on")
+    assert not a.is_activity_stamp_field(
+        "data/loop_state/bg_passes.jsonl", "run_on")
+    why = a.why_not_a_stamp("data/loop_state/bg_failures.jsonl", "run_on")
+    assert "DATA BAR" in why

@@ -45,6 +45,7 @@ import pathlib
 import subprocess
 import sys
 import time
+from typing import Optional
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
@@ -220,7 +221,44 @@ def run_stations(fetched_on: str) -> dict:
     return out
 
 
-def one_cycle(on: str) -> dict:
+def _stamp_cycle(on: str, recorded_at: str):
+    """F14: stamp WHEN this cycle was written, for the PR crew's sub-day series.
+
+    **The population here is CYCLES, and that is why a per-cycle stamp is
+    correct for PR when the same shape was WRONG for LO.** `crew_activity`
+    counts PR's day series over THIS store
+    (`activity(progress, "cycle_on", TESTER_PROGRESS)`) — about 25 rows a day,
+    one per cycle — whereas LO's counts the fabric ledger's ~1,500 acts a day,
+    so LO needed a per-act delta stamp. The check that each crew's stamp
+    population matches the store its day series counts is the one the LO wiring
+    skipped and paid for (ledger: the dated correction to addendum 458).
+
+    `cycle_on` is a WRITE date here, measured: 2026-09-02 to 2026-10-01 across
+    30 days, so coverage against it is meaningful. (MA's only day field spans
+    2022 to 2026 and is a DATA date, which is why MA cannot be wired this way.)
+
+    Returns an error string rather than raising — this file's own convention for
+    a non-essential write, as the lesson-resolution block below shows. The error
+    rides on the cycle's progress row.
+    """
+    try:
+        from adaptive_apex.health.activity_stamps import stamp_act
+        seq = 0
+        if PROGRESS.exists():
+            needle = '"cycle_on": "%s"' % on
+            for line in PROGRESS.read_text(encoding="utf-8",
+                                           errors="replace").splitlines():
+                if needle in line:
+                    seq += 1
+        stamp_act(str(REPO), crew="PR",
+                  store="data/tester/loop_progress.jsonl",
+                  row_key="%s#%d" % (on, seq), recorded_at=recorded_at)
+        return None
+    except Exception as exc:                                   # noqa: BLE001
+        return "%s: %s" % (type(exc).__name__, str(exc)[:160])
+
+
+def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
     sweep = intake_sweep(on)
     # Lineage probe (addendum 210) — guarded, never breaks the cycle.
     try:
@@ -249,6 +287,12 @@ def one_cycle(on: str) -> dict:
         row["lesson_resolution"] = append_resolutions(str(REPO), on)
     except Exception as exc:                                   # noqa: BLE001
         row["lesson_resolution"] = {"error": str(exc)[:200]}
+    # F14: stamped before the row is written, so a stamp failure can be
+    # carried ON the row rather than discovered nowhere.
+    if recorded_at:
+        err = _stamp_cycle(on, recorded_at)
+        if err:
+            row["stamp_error"] = err
     _progress(row)
     # The L emitter (charter D2/D3, ledger addendum 269): one emit per loop
     # pass at the collection point. Guarded — reporting never breaks the
@@ -281,7 +325,12 @@ def main() -> int:
 
     on = args.run_on
     while True:
-        row = one_cycle(on)
+        # ONE clock read per cycle, here and nowhere else (F14). `one_cycle`
+        # and every module it calls stay clock-free, which is why the stamp has
+        # to be supplied rather than filled.
+        recorded_at = _dt.datetime.now().replace(microsecond=0).isoformat(
+            timespec="seconds")
+        row = one_cycle(on, recorded_at=recorded_at)
         print(json.dumps({k: row[k] for k in
                           ("cycle_on", "intake", "t0_rc", "t1_rc")},
                          ensure_ascii=False))
