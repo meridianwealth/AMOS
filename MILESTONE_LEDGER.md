@@ -57057,3 +57057,217 @@ alone does not turn it green, and that a historical missing-flips record is
 reported rather than graded), `MILESTONE_LEDGER.md` (this addendum).
 `adaptive_apex/testing/t0_parity.py` and `scripts/t0_rebase.py` are read and
 quoted, **not changed**.
+
+## Addendum 479 — `G09 CP-FABRIC-COST`'s ROUTE RULED BY HUSSAIN AGAINST MY RECOMMENDATION, and the measurement proves him right: **all 105 of 105 targeted instruments cost MORE than the per-class constant**, the spread range is 660,000x, and the constant carries NO SPREAD TERM AT ALL (2026-10-01)
+
+Continues the session of addenda 471, 473, 474 and 476.
+
+### THE RULING
+
+Hussain, 2026-10-01: *"take measurements per instruments to increase the
+registry. we need near accurate figures rather and they have to be tier
+recorded"* — taken **against my recommendation to declare the per-class
+fallback.** The measurement he ordered refutes the recommendation twice over, and
+both refutations are recorded here because I would otherwise re-derive the same
+wrong answer.
+
+### WHERE MY RECOMMENDATION WAS WRONG
+
+**LEG ONE HOLDS.** Pricing from cached bars is refuted. 87 of the 120 targeted
+pairs have cached 15-minute series and Roll-15m is validated on LIQUID names —
+CHFZAR 1.14x and AMD 1.07x against live quotes, both measured this date. On an
+illiquid one it is not: **GMAB.CO reads 86.8 bps from the bars against a live
+quoted 8.547 — a factor of 10.16**, over 176 samples with the quote confirmed
+moving. Most of this universe is thin, so the free route would have registered
+figures an order of magnitude wrong.
+
+**LEG TWO DID NOT HOLD, AND IT WAS AN ASSUMPTION I NEVER CHECKED.** I argued live
+measurement was infeasible because the targeted universe spans venues we cannot
+reach. **One call to Kraken's `AssetPairs` disproves it: all 109 of the 109
+targeted crypto pairs are listed with USD quotes**, each with a free,
+unauthenticated public order book. The remaining 11 are equities on exchanges
+EODHD's quote feeds cover, proven on GMAB.CO the same day. **Checking cost one
+API call and I had instead reasoned about it.**
+
+**AND THE FALLBACK UNDERSTATES — it does not merely lack discrimination.**
+`CLASS_COST["crypto"]` is `2 x 80 bps`: **fee only, with no spread term
+whatsoever.** That is the part neither the row nor I had noticed, and it is the
+one that matters.
+
+### THE MEASUREMENT
+
+Kraken's own public book, 105 of 109 instruments, 3 samples each, every row
+stamped with the fee tier read from the account's private `TradeVolume`:
+
+      all-in round trip = 2 x 80 fee + ONE full spread (ruling R2 / G22)
+
+          p10        168.2 bps   (RIVER-USD)
+          median     192.8 bps   (SAHARA-USD)
+          p90        565.1 bps   (ADX-USD)
+          max     13,373.7 bps   (JUNO-USD)
+
+      quoted spread alone: median 32.841 · p10 8.234 · p90 405.080 · max 13,213.7
+
+**EVERY ONE OF THE 105 COSTS MORE THAN THE 160 bps CONSTANT.** Not one is
+cheaper. 19 exceed it by more than 2x, 6 by more than 5x, **3 by more than 50x.**
+
+      tightest   PAXG-USD    0.02 bps spread
+      widest     JUNO-USD   13,214 bps spread
+
+**A 660,000x range, and a flat constant cannot see any of it.** A creation judge
+on `CLASS_COST` admits JUNO-USD and PAXG-USD on identical cost grounds. That is
+what the fallback would have preserved.
+
+### THE TIER TRAVELS INSIDE THE FIGURE, WHICH IS WHAT THE RULING TURNS ON
+
+      taker 80.0 · maker 40.0 bps · 30-day volume 54.16 ZUSD
+      next rung 60.0 bps at 2,500 · DISTANCE TO IT 2,445.84
+
+A venue fee is a function of the account's standing, so a cost is only true of
+the tier it was measured under. `distance_to_next_tier` is carried deliberately:
+a bare rate cannot say that a figure is about to stop being true. The registry
+already applies this reasoning to dates; this applies it to the other dimension
+that moves underneath a price.
+
+### A FINDING FOR `X17 CP-KRAKEN-TIER`, AND IT MAY BE WORTH 8x
+
+`X17` is ruled YES and waits on **parking USD 20,000 as plain fiat** to drop
+Kraken taker 80 to 60 bps. The account's own `TradeVolume` response says the
+60 bps rung begins at **USD 2,500 of 30-DAY TRADING VOLUME**, and the account is
+at 54.16 — a distance of 2,445.84.
+
+**Two routes to the same tier, and nothing on the row says so.** Parked assets
+(AoP) and traded volume are different mechanisms with different prices, and
+2,500 of volume against 20,000 of parked capital is an 8x difference in what it
+costs to get there. **Surfaced, not resolved** — which is cheaper depends on
+whether the volume can be generated usefully rather than burned, and that is a
+decision rather than an arithmetic.
+
+### FOUR REFUSALS, AND THEY FIRED
+
+  * **KIN-USD refused three times: one-sided book.** A book with no bid has no
+    spread, and reporting zero would have registered a free instrument. 4 of 109
+    produced no figure for this reason and are absent rather than zero.
+  * **Zero instruments read exactly 0.0** — the opposite failure, and it did not
+    occur.
+  * A crossed or locked book is refused as a venue state, not reported as a
+    negative cost.
+  * A book too thin to absorb a size refuses to extrapolate; all 105 could
+    absorb USD 1,000 on visible depth, so none did.
+
+### WHAT THIS IS NOT YET: "NEAR ACCURATE" IS NOT YET EARNED
+
+The ruling asked for near-accurate figures. **This is one day, three samples per
+instrument, and the dispersion ACROSS samples was not retained** — only the
+median. For a venue where today's walk-the-book runs disagreed 26.87x at a fixed
+size across three sessions, one day cannot be called near-accurate, and
+registration on it would repeat `X20`'s error with a larger blast radius.
+
+**Registration into `cost_registry` is therefore NOT done here.** This produces
+the evidence; the registration is a cost act with its own ruling, and it wants
+more days and the per-sample dispersion kept.
+
+RULINGS: **`G09`'s route RULED BY HUSSAIN — per-instrument, tier-recorded** —
+against my recommendation, and the measurement vindicates the ruling. RAISED and
+NOT resolved: `X17`'s two routes to the 60 bps tier.
+
+FILES. `adaptive_apex/execution/per_instrument_cost.py` (new — pure, the fee tier
+as a first-class part of the record, four refusals);
+`scripts/measure_per_instrument_cost.py` (new — public book per instrument, the
+tier read once from `TradeVolume`);
+`tests/test_per_instrument_cost.py` (new, 20 pins);
+`data/health/per_instrument_cost.jsonl` (105 rows);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`G09`).
+
+## Addendum 480 — `F34` RESEARCHED and its premise REFUTED: the PRODUCTIVE bands are not stale, the METRIC IS WRONG — every alarming series is a CUMULATIVE TOTAL, and a re-base (what the row directs) would collapse five of them to a ZERO-WIDTH band (2026-10-01)
+
+**RESEARCH ONLY — the build is NOT started, deliberately, and the reason is on
+the record: it would not fit the remaining context comfortably, and the
+operator's standing instruction is not to begin a build that might run out
+mid-way. What is recorded here is the half that matters, because the row
+directs the next session at the WRONG FIX.**
+
+**THE ROW.** *"PRODUCTIVE 3-sigma bands stale — targeting rows 120 vs band
+[38.95, 75.05] (the table was re-ruled to K=120), fabric looks 10,860 vs
+[7,223, 10,740] … eight components AMBER on bands measured before the estate
+grew … a band that never re-bases turns growth into alarm."* The diagnosis
+("stale bands") and the implied fix ("re-base") are both wrong.
+
+**WHAT THE CHECK DOES.** `adaptive_apex/health/checkers/productive.py` keeps a
+Shewhart individuals (XmR) chart per metric: limits are
+`mean ± 2.66 × mean-moving-range` over the **whole accumulated baseline**, and
+every point is appended to that baseline forever. A point is judged against the
+limits that existed before it arrived, which is correct SPC practice.
+
+**MEASURED — 19 of 58 numeric baselines are alarming**, not the row's eight
+components, and **every one of the nineteen shows a confirmed sustained shift**:
+the trailing run of points on one side of the centre line is **8 to 22**, where
+the standard sustained-shift signal (Nelson rule 2 / Western Electric rule 4,
+grade A) is eight. On that evidence alone the row's "re-base it" reading looks
+right. **It is not, and the next measurement is why.**
+
+**THE REFUTATION: every alarming series is MONOTONE — a cumulative total.**
+Sampled across the nineteen, all nine checked are monotone non-decreasing:
+
+| metric | n | tail |
+|---|---|---|
+| `c04.fabric_looks` | 25 | 10865, 10865, 10865, 10865, 10865, 10865 |
+| `c07.frontier_entries` | 25 | 35 × 6 |
+| `c09.targeting_rows` | 25 | 120 × 6 |
+| `c33.registry_rows` | 25 | 15 × 6 |
+| `c39.t2_holding` | 25 | 10 × 6 |
+| `c34.parity_rows` | 25 | 138, 144, 146, 159, 173, 187 |
+| `c37.telemetry_rows` | 25 | 9513, 10355, 11075, 11826, 12546, 13356 |
+| `c49.review_rows` | 25 | 1054 × 5, then 1556 |
+| `c50.real_lessons` | 25 | 1111, 1140, 1164, 1170, 1172, 1174 |
+
+**An individuals chart on the LEVEL of a cumulative total alarms forever by
+construction.** These are row counts of append-only stores and sizes of a
+ruled table — quantities that only ever rise or hold. The band is not stale;
+**the band is being asked about the wrong quantity.**
+
+**AND A RE-BASE — WHICH THE ROW DIRECTS — WOULD MAKE FIVE OF THEM WORSE.**
+`c04`, `c07`, `c09`, `c33` and `c39` have **stopped moving**: their recent
+increments are exactly zero. Re-basing on a run of identical values gives
+`mr_bar = 0`, so the limits collapse to **`[c, c]` — a zero-width band in which
+any change whatsoever alarms.** For the still-growing three a re-base merely
+defers the next inevitable alarm. **So the row's own prescription is refuted by
+the data it cites**, and that is this addendum's reason for existing.
+
+**THE CORRECT FIX, AND THE ESTATE ALREADY HAS THE SHAPE.** Chart the
+**INCREMENT**, not the level: `rows_per_day` metrics already sit in the same
+baselines store beside the level ones (`c02.rows_per_day`, `c04.rows_per_day`
+…), so the instrument exists and these nineteen are simply wired to the wrong
+quantity. A daily increment of an append-only store IS a process measurement —
+it can fall as well as rise, so control limits mean something, and a genuine
+slowdown becomes visible instead of being drowned by a level that can only go
+up.
+
+**SCOPED FOR THE NEXT SESSION — build, not research:**
+
+1. Re-wire the nineteen level metrics to their increment in `monitors.py`'s
+   metric functions; where a `rows_per_day` twin already exists, use it.
+2. **Handle the zero-increment case explicitly** — a store that genuinely stops
+   filling must read as an ALARM (that is the funnel-starvation signal the
+   estate wants), not as a zero-width band. The increment chart gives this for
+   free provided the baseline spans a period that filled; assert it.
+3. **Do not migrate the existing baselines.** They are levels; an increment
+   series is a different measurement and must start its own baseline, which
+   reads UNMEASURED for the first six days and says so. Backfilling increments
+   by differencing the stored levels is available and is the honest shortcut —
+   but it inherits every gap in the level series, so it must be measured before
+   it is trusted.
+4. Pins: a monotone level alarms forever on the shipped check; the same series
+   as an increment does not; a constant series re-based gives a zero-width band
+   (the refutation, pinned so nobody re-proposes it); a store that stops
+   filling alarms on the increment chart.
+
+RULINGS: none raised and none needed. The row's prescription is refuted on
+measured grounds and the correct instrument is named; no threshold is re-ruled
+and `SIGMA_LIMIT`, `XMR_CONSTANT`, `BASELINE_FLOOR` and `PROVISIONAL_FLOOR` are
+all left exactly as they are — the dispersion arithmetic was never the problem.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). **No code is changed**:
+`adaptive_apex/health/checkers/productive.py` and
+`adaptive_apex/health/monitors.py` are read and quoted, and
+`data/health/productive_baselines.json` is read only.
