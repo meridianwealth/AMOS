@@ -56958,3 +56958,102 @@ and reads as self-resolved until then.
 
 FILES. `data/prospecting/presence_preregistration.md` (third dated section appended);
 `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 478 — `F32` is NOT a build: it is ONE data revision, an ACTION waiting on Hussain since 2026-09-13, and a §46.3 repair — c34 graded the whole APPEND-ONLY history, so one revision ever made it RED FOREVER (2026-10-01)
+
+**The row reads "T0 parity RED — 8 of 82 parity rows not PARITY_OK … 230
+lessons filed, none closable". Measured today: 15 of 192 rows, and all three
+numbers describe ONE event.**
+
+**(a) IT IS ONE REVISION, RE-REPORTED.** All 15 non-OK rows in
+`data/tester/t0_parity.jsonl` are the same strategy (`S-BG-7685`) carrying the
+**same single flip** — `{"date": "2026-09-11", "recorded": 1, "recomputed": 0}`
+— on each of 15 later run days. The vendor restated the 11th; the recipe never
+moved (unchanged spec hash). That is the F20/F21 shape at a third site: one
+fact, re-filed until it looks like a trend.
+
+**(b) THE FIX MECHANISM ALREADY EXISTS AND HAS NEVER BEEN RUN.**
+`scripts/t0_rebase.py` was built on 2026-09-13 for exactly this finding, and
+its own docstring states whose act it is: *"The decision that a vendor revision
+is ACCEPTED as the new basis is Hussain's (fix class D lands via owner_page_D);
+this script is the mechanism, the act is the run."* A re-base APPENDS a row for
+the revised date carrying the recomputed signal and a `rebased` block naming
+the recorded value, the reason and the decider — nothing is edited or deleted,
+and from the next run the flip is gone. **Measured: 0 rebased rows exist.**
+**So F32 is an ACTION row, like F10, not a build** — and it has been waiting
+eighteen days.
+
+**(c) THE §46.3 REPAIR, RAISED IN ADDENDUM 323 AND NOT TAKEN — TAKEN NOW AS ITS
+OWN ACT.** `t0_rebase.py` states the limit itself: *"the CORRECT monitor c34
+grades every row in the ledger's history, so the six DEFECT rows keep it RED
+after a re-base; whether c34 should grade the latest row per strategy is a
+§46.3 repair question raised in addendum 323, not taken here (R3)."*
+
+Verified in `adaptive_apex/health/monitors.py`: `c34` computed
+`bad = [r for r in rows if r.get("verdict") != "PARITY_OK"]` over **every** row,
+and the parity ledger is **append-only**. **So one data revision, ever, made
+c34 RED FOREVER** — a re-base cannot remove the DEFECT rows, so the verdict
+could never return to GREEN however completely the estate recovered. **A check
+whose verdict cannot move carries no information**, which is the same defect
+class as the walker's site key (addendum 456), arriving from a different
+direction: there the key could not stay still, here the verdict cannot move at
+all.
+
+**THE REPAIR: c34 grades the CURRENT STATE — the latest row per strategy — and
+REPORTS the history instead of grading it.** Measured on the day of the repair:
+as shipped **RED on 15 of 192 historical rows**; repaired, **RED on 1 of 15
+strategies**. **The repair buys recovery and NOT blindness** — `S-BG-7685` is
+genuinely in a revision state today and c34 is still RED for it, by name and by
+date, with the history carried in the detail. What changes is only that the
+verdict can recover once the re-base is run or the revision ages out of the
+30-bar window.
+
+The latest row is taken **by `data_date`, not by ledger order**, and that choice
+is pinned: a re-base appends its corrected row dated to the revision it
+corrects, which is OLDER than today's row. Grading by ledger order would turn
+c34 green the instant a re-base was written, before any run had confirmed the
+flip was gone; grading by `data_date` waits for the next real parity run. The
+same current-state principle is applied to the missing-flips-record clause, for
+the same reason — a legacy row with no `flips` key is a permanent record gap and
+grading it would make c34 unrecoverable again.
+
+**A THIRD FINDING, NAMED AND NOT BUILT — the lesson id is keyed on the wrong
+date.** `t0_parity.run_parity` files its lesson as
+`T0-PARITY-{strategy_id}-{data_date}` where `data_date` is **the day the CHECK
+ran**, not the day the revision happened. So one revision mints **a new lesson
+every day**: `data/forward/lessons.jsonl` carries **427 `data_revision` rows
+across only 15 distinct lesson ids**, and those 15 ids are
+`T0-PARITY-S-BG-7685-<each run day>` for one flip on the 11th. The runner's own
+comment admits the mechanism (*"This id embeds the DATA date, so the same lesson
+is re-derived on every later cycle - one of them reached 88 filings"*), and
+F20's dedupe capped the re-FILINGS (423 REAL, 4 SEEN) but **could not collapse
+the ids, because they are genuinely different ids**. Keying on the FLIP date
+would make it one lesson, forever. Left for its own act: it changes the lesson
+id space, which F20 and F21 have just worked, and it should not ride on a
+monitor repair.
+
+**AND THAT IS WHY "none closable" IS TRUE.**
+`adaptive_apex/testing/lesson_resolution.py` closes a `data_revision` lesson
+only when *"a later T0 parity row for the strategy reads PARITY_OK"* — and no
+row can read PARITY_OK while the flip sits in the window. The 15 lessons are
+not stuck because the resolution rule is wrong; they are stuck because **the
+condition is unreachable without the act in (b)**. Once the re-base runs, the
+next parity row reads OK and all 15 close together.
+
+RULINGS: none raised. The repair in (c) is §46.3's route taken as its own act
+with its own evidence, and no build rides on it (R3). **(b) is an ACTION for
+Hussain and is surfaced, not taken** — accepting a vendor revision as the new
+basis is a fix-class D decision, and the stated default is to leave the record
+as it is until he decides. The command, from the script's own usage line:
+`python scripts/t0_rebase.py --strategy S-BG-7685 --date 2026-09-11
+--recomputed 0 --reason "..." --by Hussain --on <date>`.
+
+FILES. `adaptive_apex/health/monitors.py` (`c34` — grades the latest row per
+strategy, reports the history),
+`tests/test_health_second_sweep.py` (five pins: that c34 RECOVERS once the
+latest row is clean, that it still REDs on a current defect, that strategies are
+graded separately, that the latest row is taken by `data_date` so a re-base
+alone does not turn it green, and that a historical missing-flips record is
+reported rather than graded), `MILESTONE_LEDGER.md` (this addendum).
+`adaptive_apex/testing/t0_parity.py` and `scripts/t0_rebase.py` are read and
+quoted, **not changed**.
