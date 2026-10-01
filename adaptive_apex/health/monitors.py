@@ -1152,18 +1152,50 @@ def c34(ctx):  # t0 parity: the parity ledger itself (second sweep found
                                     tails[-1] else "no PARITY_OK"), "proxy")
     if not rows:
         return _c(SKIPPED, "UNMEASURED — parity ledger empty", "")
-    bad = [r for r in rows if r.get("verdict") != "PARITY_OK"]
-    unflipped = [r for r in rows if "flips" not in r]
+    # §46.3 REPAIR, 2026-10-01 — the question raised in addendum 323 and by
+    # `scripts/t0_rebase.py`'s own KNOWN LIMIT, now taken as its own act.
+    #
+    # This clause used to grade EVERY row in the ledger's history, and the
+    # ledger is append-only. So one data revision, ever, made c34 RED
+    # FOREVER: a re-base appends a corrected row but cannot remove the DEFECT
+    # rows, so the verdict could never return to GREEN however the estate
+    # recovered. A check whose verdict cannot move carries no information —
+    # the same defect class as the walker's site key (ledger addendum 456).
+    #
+    # It now grades the CURRENT STATE — the latest row per strategy — and
+    # REPORTS the history instead of grading it. Measured on the day of the
+    # repair: as shipped, RED on 15 of 192 historical rows; after, RED on 1 of
+    # 15 strategies. **The repair does not hide the defect** — S-BG-7685 is
+    # genuinely in a revision state today and c34 is still RED for it. What
+    # changes is that the verdict can now RECOVER, once the re-base is run
+    # (fix class D, Hussain's act) or the revision ages out of the window.
+    latest: Dict[str, dict] = {}
+    for r in rows:
+        sid = str(r.get("strategy_id") or "")
+        d = str(r.get("data_date") or "")
+        # last wins on a tie, matching `run_parity`'s own `prior` convention
+        if sid not in latest or d >= str(latest[sid].get("data_date") or ""):
+            latest[sid] = r
+    current = list(latest.values())
+    bad = [r for r in current if r.get("verdict") != "PARITY_OK"]
+    unflipped = [r for r in current if "flips" not in r]
+    # history is REPORTED, never graded
+    hist_bad = sum(1 for r in rows if r.get("verdict") != "PARITY_OK")
+    hist_unflipped = sum(1 for r in rows if "flips" not in r)
     problems = []
     if bad:
-        problems.append(f"{len(bad)}/{len(rows)} parity rows not "
-                        f"PARITY_OK (e.g. {bad[0].get('strategy_id')})")
+        problems.append(f"{len(bad)}/{len(current)} strategies' LATEST parity "
+                        f"row not PARITY_OK (e.g. {bad[0].get('strategy_id')} "
+                        f"on {bad[0].get('data_date')})")
     if unflipped:
-        problems.append(f"{len(unflipped)} rows without a flips record")
+        problems.append(f"{len(unflipped)} latest rows without a flips record")
+    note = (f"history (reported, not graded): {hist_bad} of {len(rows)} rows "
+            f"not PARITY_OK, {hist_unflipped} without a flips record")
     return _c(GREEN if not problems else RED,
-              "; ".join(problems) or
-              f"{len(rows)} parity rows all PARITY_OK with flips recorded",
-              f"rows={len(rows)}")
+              ("; ".join(problems) + " — " + note) if problems else
+              (f"every one of {len(current)} strategies' latest parity row is "
+               f"PARITY_OK with flips recorded — " + note),
+              f"rows={len(rows)} strategies={len(current)}")
 
 
 def c35(ctx):  # paper engine: t1 rows sane (equity>0, counts>=0)

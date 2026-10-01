@@ -179,3 +179,90 @@ def test_second_sweep_raises_real_evaluation_count(tmp_path):
     assert cov["evaluated"] >= 65, cov   # measured after the sweep: 67
     # (was >=50 / measured 59 before it) — the floor guards against
     # regression to the first-pass count, not an aspiration.
+
+
+# ---- §46.3 repair, 2026-10-01: c34 graded the whole append-only history ----
+
+def test_c34_RECOVERS_once_the_latest_row_is_clean(tmp_path):
+    """**The repair, and the thing that was impossible before it.** c34 used
+    to grade EVERY row in the parity ledger, and that ledger is append-only —
+    so one data revision, ever, made it RED FOREVER: a re-base appends a
+    corrected row but cannot remove the DEFECT rows. A check whose verdict
+    cannot move carries no information.
+
+    It now grades the CURRENT state — the latest row per strategy — and
+    reports the history instead. The defect is still in the ledger and still
+    reported; what changes is that the estate can recover."""
+    _write_jsonl(tmp_path, "data/tester/t0_parity.jsonl", [
+        {"strategy_id": "S1", "data_date": "2026-09-01", "spec_hash": "aa",
+         "verdict": "DEFECT_DATA_REVISION",
+         "flips": [{"date": "2026-08-31", "recorded": 1, "recomputed": 0}]},
+        {"strategy_id": "S1", "data_date": "2026-09-02", "spec_hash": "aa",
+         "verdict": "PARITY_OK", "flips": []}])
+    res = REG["Q34.C1"](_ctx(tmp_path))
+    assert res.outcome == GREEN, res.detail
+    # the history is REPORTED, never graded away
+    assert "history (reported, not graded)" in res.detail
+    assert "1 of 2 rows not PARITY_OK" in res.detail
+
+
+def test_c34_still_REDS_on_a_current_defect_so_nothing_is_hidden(tmp_path):
+    """The repair must not buy recovery with blindness: a strategy whose
+    LATEST row is a defect is still RED, and named."""
+    _write_jsonl(tmp_path, "data/tester/t0_parity.jsonl", [
+        {"strategy_id": "S1", "data_date": "2026-09-01", "spec_hash": "aa",
+         "verdict": "PARITY_OK", "flips": []},
+        {"strategy_id": "S1", "data_date": "2026-09-02", "spec_hash": "aa",
+         "verdict": "DEFECT_DATA_REVISION",
+         "flips": [{"date": "2026-09-01", "recorded": 1, "recomputed": 0}]}])
+    res = REG["Q34.C1"](_ctx(tmp_path))
+    assert res.outcome == RED
+    assert "S1" in res.detail and "2026-09-02" in res.detail
+    assert "LATEST parity row not PARITY_OK" in res.detail
+
+
+def test_c34_grades_each_strategy_separately(tmp_path):
+    """One strategy's standing revision must not clear another's, and one
+    clean strategy must not mask another's defect."""
+    _write_jsonl(tmp_path, "data/tester/t0_parity.jsonl", [
+        {"strategy_id": "CLEAN", "data_date": "2026-09-02",
+         "spec_hash": "aa", "verdict": "PARITY_OK", "flips": []},
+        {"strategy_id": "DIRTY", "data_date": "2026-09-02",
+         "spec_hash": "bb", "verdict": "DEFECT_DATA_REVISION",
+         "flips": [{"date": "2026-09-01", "recorded": 1, "recomputed": 0}]}])
+    res = REG["Q34.C1"](_ctx(tmp_path))
+    assert res.outcome == RED
+    assert "1/2 strategies" in res.detail and "DIRTY" in res.detail
+
+
+def test_c34_takes_the_latest_row_by_DATA_DATE_not_by_ledger_order(tmp_path):
+    """`t0_rebase` appends a corrected row for the REVISED date, which is
+    OLDER than today's — so the rebase row is written last but is not the
+    latest. Grading by ledger order would turn c34 green before any run has
+    confirmed the fix; grading by data_date waits for the next real run,
+    which is the conservative and honest reading."""
+    _write_jsonl(tmp_path, "data/tester/t0_parity.jsonl", [
+        {"strategy_id": "S1", "data_date": "2026-09-10", "spec_hash": "aa",
+         "verdict": "DEFECT_DATA_REVISION",
+         "flips": [{"date": "2026-09-01", "recorded": 1, "recomputed": 0}]},
+        # the re-base, appended LAST but dated to the revision it corrects
+        {"strategy_id": "S1", "data_date": "2026-09-01", "spec_hash": "aa",
+         "verdict": "PARITY_OK", "flips": [],
+         "rebased": {"recorded": 1, "by": "Hussain", "reason": "vendor"}}])
+    res = REG["Q34.C1"](_ctx(tmp_path))
+    assert res.outcome == RED, (
+        "a re-base alone must not turn the verdict green — the next parity "
+        "run is what confirms the flip is gone")
+
+
+def test_c34_reports_a_historical_missing_flips_record_without_grading_it(tmp_path):
+    """Same principle as the verdict: a legacy row with no flips record is a
+    permanent record gap, so grading it would make c34 unrecoverable again."""
+    _write_jsonl(tmp_path, "data/tester/t0_parity.jsonl", [
+        {"strategy_id": "S1", "data_date": "2026-09-01", "spec_hash": "aa",
+         "verdict": "PARITY_OK"},                      # no flips key
+        {"strategy_id": "S1", "data_date": "2026-09-02", "spec_hash": "aa",
+         "verdict": "PARITY_OK", "flips": []}])
+    res = REG["Q34.C1"](_ctx(tmp_path))
+    assert res.outcome == GREEN, res.detail
+    assert "1 without a flips record" in res.detail
