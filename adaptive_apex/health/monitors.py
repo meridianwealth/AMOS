@@ -29,6 +29,7 @@ baseline floor, like everything else.
 
 from __future__ import annotations
 
+import datetime as _dt
 import json
 import os
 import re
@@ -36,7 +37,9 @@ from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from .checkers.alive import AliveBaselines
-from .checkers.productive import BASELINE_FLOOR, ControlChart
+from .checkers.productive import (
+    CHANGED, HELD, OUTSIDE, PROVISIONAL_FLOOR, STARVATION_RUN,
+    UNMEASURED as P_UNMEASURED, judge, trailing_zero_run)
 from .question_bank import COMPONENTS
 
 GREEN, AMBER, RED, SKIPPED = "GREEN", "AMBER", "RED", "SKIPPED"
@@ -61,6 +64,10 @@ class MonitorContext:
         self.root = root
         self.health_root = health_root
         self._cache: Dict[str, object] = {}
+        #: stores whose `jsonl` read hit its limit this run — see
+        #: `truncated`, and `count_rows` for the counting route that
+        #: cannot truncate.
+        self._truncated: set = set()
         self.alive = AliveBaselines(root=health_root)
         self._chart_path = os.path.join(health_root,
                                         "productive_baselines.json")
@@ -98,8 +105,58 @@ class MonitorContext:
         self._cache[rel] = out
         return out
 
+    def count_rows(self, rel: str,
+                   where: Optional[Callable[[dict], bool]] = None,
+                   where_key: str = "") -> Optional[int]:
+        """How many rows a jsonl store HAS — streamed, with NO read limit.
+
+        A count must not be taken off ``jsonl``, which truncates: measured
+        2026-10-01, that made ``kc4_rows`` report its own 60000-row limit
+        and froze ``fabric_looks`` at the LOOK count of the first 20,000
+        rows of a 49,589-row ledger. Counting needs no rows in memory, so
+        there is no reason for a limit here.
+
+        ``where`` filters; ``where_key`` names the filter for the cache, so
+        two different predicates over one store cannot collide. With no
+        predicate the lines are counted without being parsed.
+        """
+        key = f"N:{rel}:{where_key}"
+        if key in self._cache:
+            return self._cache[key]  # type: ignore[return-value]
+        p = self.path(rel)
+        out: Optional[int] = None
+        if os.path.exists(p):
+            n = 0
+            try:
+                with open(p, encoding="utf-8") as fh:
+                    for line in fh:
+                        if not line.strip():
+                            continue
+                        if where is None:
+                            n += 1
+                            continue
+                        try:
+                            row = json.loads(line)
+                        except json.JSONDecodeError:
+                            continue
+                        if isinstance(row, dict) and where(row):
+                            n += 1
+                out = n
+            except OSError:
+                out = None
+        self._cache[key] = out
+        return out
+
+    def truncated(self, rel: str) -> bool:
+        """Did a ``jsonl`` read of this store stop at its limit? A count
+        taken over a truncated read is the LIMIT, not the store."""
+        return rel in self._truncated
+
     def jsonl(self, rel: str, limit: int = 20000) -> Optional[List[dict]]:
-        key = f"L:{rel}"
+        # The limit is part of the cache key: it was not, so a second
+        # caller asking for more rows silently got the first caller's
+        # truncated list (found 2026-10-01 alongside the saturation).
+        key = f"L:{rel}:{limit}"
         if key in self._cache:
             return self._cache[key]  # type: ignore[return-value]
         p = self.path(rel)
@@ -110,6 +167,7 @@ class MonitorContext:
                 with open(p, encoding="utf-8") as fh:
                     for i, line in enumerate(fh):
                         if i >= limit:
+                            self._truncated.add(rel)
                             break
                         line = line.strip()
                         if line:
@@ -124,37 +182,159 @@ class MonitorContext:
 
     # ---- productive charts -------------------------------------------------
 
-    def chart_point(self, station: str, value: float) -> Tuple[str, str]:
-        from .checkers.productive import PROVISIONAL_FLOOR
-        base = self._charts.setdefault(station, [])
-        # One chart point per station per day: several same-day runs must
-        # judge against the limits, not stack the baseline (same hygiene
-        # rule as the alive baselines, 2026-09-07).
-        seen_key = f"__last_on__{station}"
-        already_today = self._charts.get(seen_key) == [self.run_on] if \
-            isinstance(self._charts.get(seen_key), list) else False
-        ch = ControlChart(station, "m", baseline=list(base))
-        lim = ch.limits()
-        if lim is None:
-            outcome = SKIPPED
-            detail = (f"{station}: recorded {value:.4g}; limits UNMEASURED "
-                      f"({len(base)}/{PROVISIONAL_FLOOR})")
-        else:
-            lo, hi = lim
-            if value < lo or value > hi:
-                outcome, detail = AMBER, (
-                    f"{station}: {value:.4g} outside 3-sigma "
-                    f"[{lo:.4g}, {hi:.4g}]")
-            else:
-                outcome, detail = GREEN, (
-                    f"{station}: {value:.4g} inside [{lo:.4g}, {hi:.4g}]")
-        if not already_today:
-            base.append(value)
-            self._charts[seen_key] = [self.run_on]
+    def _already_today(self, station: str) -> bool:
+        """One chart point per station per day: several same-day runs must
+        judge against the limits, not stack the baseline (same hygiene
+        rule as the alive baselines, 2026-09-07)."""
+        seen = self._charts.get(f"__last_on__{station}")
+        return isinstance(seen, list) and seen == [self.run_on]
+
+    def _flush_charts(self) -> None:
         os.makedirs(self.health_root, exist_ok=True)
         with open(self._chart_path, "w", encoding="utf-8") as fh:
             json.dump(self._charts, fh)
+
+    @staticmethod
+    def _phrase(station: str, v, suffix: str = "") -> Tuple[str, str]:
+        """One verdict -> one (outcome, detail). The INSIDE and OUTSIDE
+        wordings are unchanged from the 2026-09-05 build; HELD and CHANGED
+        are new and exist to stop the degenerate interval ``[c, c]`` being
+        printed as a 3-sigma band (F34, 2026-10-01 — nine stations were
+        reading "inside [133, 133]")."""
+        if v.state == P_UNMEASURED:
+            return SKIPPED, (f"{station}: recorded {v.value:.4g}; limits "
+                             f"UNMEASURED ({v.n}/{PROVISIONAL_FLOOR})"
+                             f"{suffix}")
+        if v.state == HELD:
+            return GREEN, (f"{station}: {v.value:.4g} holds a CONSTANT "
+                           f"{v.centre:.4g} over {v.n} points; mR-bar is 0, "
+                           f"so no dispersion estimate and no 3-sigma band "
+                           f"exists{suffix}")
+        if v.state == CHANGED:
+            return AMBER, (f"{station}: {v.value:.4g} differs from a CONSTANT "
+                           f"{v.centre:.4g} held over {v.n} points — a "
+                           f"constant-series CHANGE, not a 3-sigma excursion "
+                           f"(mR-bar is 0, no band exists){suffix}")
+        if v.state == OUTSIDE:
+            return AMBER, (f"{station}: {v.value:.4g} outside 3-sigma "
+                           f"[{v.lo:.4g}, {v.hi:.4g}]{suffix}")
+        return GREEN, (f"{station}: {v.value:.4g} inside "
+                       f"[{v.lo:.4g}, {v.hi:.4g}]{suffix}")
+
+    def chart_point(self, station: str, value: float) -> Tuple[str, str]:
+        """Chart a LEVEL. Correct for a RATE or a bounded dial; WRONG for a
+        running total — see ``chart_increment`` and ``METRIC_KIND``."""
+        base = self._charts.setdefault(station, [])
+        already_today = self._already_today(station)
+        outcome, detail = self._phrase(station, judge(base, value))
+        if not already_today:
+            base.append(value)
+            self._charts[f"__last_on__{station}"] = [self.run_on]
+        self._flush_charts()
         return outcome, detail
+
+    def chart_increment(self, station: str, level: float, *,
+                        expects_fill: bool) -> Tuple[str, str]:
+        """Chart the DAILY INCREMENT of a running level.
+
+        F34, 2026-10-01. An individuals chart on the LEVEL of a cumulative
+        total alarms forever by construction: the level only rises, so the
+        trailing run on one side of the centre line grows without bound
+        (measured: 19 of 58 stations alarming, runs of 8 to 23, every
+        alarming series monotone). The increment can fall as well as rise,
+        so control limits mean something on it.
+
+        The increment series is its OWN station, ``<station>_per_day``, and
+        the level baseline is left exactly where it is: an increment is a
+        different measurement, so it starts its own baseline and reads
+        UNMEASURED until the floor holds. The level series is NOT
+        differenced to seed it — measured 2026-10-01 and refused: the level
+        baselines carry no dates, and the stations hold 25 points against
+        25-26 distinct run days on the harness ledger with one missing
+        calendar day (2026-09-06), so no point can be aligned to a day and
+        no difference can be honestly normalised.
+
+        ``expects_fill`` says whether a zero increment is a DEFECT. True
+        for the row count of an append-only store (nothing added is
+        starvation); False for the size of a state table or a queue, where
+        a steady size is the normal condition.
+        """
+        incr_station = f"{station}_per_day"
+        level_key = f"__last_level__{incr_station}"
+        prev = self._charts.get(level_key)
+        base = self._charts.setdefault(incr_station, [])
+        if not (isinstance(prev, list) and len(prev) == 2):
+            # One observation is not an increment. Record the level, claim
+            # nothing, and name what is missing.
+            self._charts[level_key] = [level, self.run_on]
+            self._flush_charts()
+            return SKIPPED, (
+                f"{incr_station}: UNMEASURED — waiting on: a second level "
+                f"observation (first is {level:.4g} on {self.run_on}); the "
+                f"level baseline is deliberately not differenced to seed "
+                f"this, it measures a different quantity")
+        prev_level, prev_on = float(prev[0]), str(prev[1])
+        days = _days_between(prev_on, self.run_on)
+        if self._already_today(incr_station) or days <= 0:
+            # Today's increment is already on the baseline. Re-judge it
+            # against the points that predate it; never stack a second.
+            if not base:
+                return SKIPPED, (f"{incr_station}: UNMEASURED — no increment "
+                                 f"recorded for {self.run_on} yet")
+            incr = float(base[-1])
+            return self._increment_verdict(
+                incr_station, base[:-1], incr, level=level, days=0,
+                expects_fill=expects_fill)
+        incr = (level - prev_level) / float(days)
+        out = self._increment_verdict(
+            incr_station, base, incr, level=level, days=days,
+            expects_fill=expects_fill)
+        base.append(incr)
+        self._charts[level_key] = [level, self.run_on]
+        self._charts[f"__last_on__{incr_station}"] = [self.run_on]
+        self._flush_charts()
+        return out
+
+    def _increment_verdict(self, incr_station: str, base: List[float],
+                           incr: float, *, level: float, days: int,
+                           expects_fill: bool) -> Tuple[str, str]:
+        """The increment's verdict, with the ONE rule the chart cannot
+        give: a store that has STOPPED FILLING must alarm.
+
+        Two ways a stop shows, and both are handled absolutely rather than
+        left to the band — which is the whole point of F34's build step 2,
+        because the band in that state is the degenerate ``[0, 0]``:
+          * the baseline still has dispersion, and the trailing run of
+            zero increments has reached STARVATION_RUN (Nelson rule 2, so
+            a confirmed sustained shift and not one quiet night);
+          * the baseline has collapsed to a constant zero, where no
+            dispersion estimate exists at all.
+        """
+        suffix = (f"; level {level:.6g}" if days == 0 else
+                  f"; level {level:.6g}, +{incr * days:.6g} over {days}d")
+        if days == 0:
+            suffix += " (restated — today's increment is already recorded)"
+        if expects_fill:
+            run = trailing_zero_run(list(base) + [incr])
+            if incr == 0.0 and (run >= STARVATION_RUN
+                                or (len(base) >= PROVISIONAL_FLOOR
+                                    and run >= len(base) + 1)):
+                return AMBER, (
+                    f"{incr_station}: STARVING — 0 added per day for {run} "
+                    f"consecutive observations (level steady at {level:.6g}). "
+                    f"A store that stops filling is a FACT, not a zero-width "
+                    f"band: mR-bar is 0 or heading there and no 3-sigma band "
+                    f"is claimed")
+        return self._phrase(incr_station, judge(base, incr), suffix)
+
+
+def _days_between(a: str, b: str) -> int:
+    """Whole days from ISO date ``a`` to ``b``; 0 if either is unreadable,
+    which the caller treats as "same day" and so records nothing."""
+    try:
+        return (_dt.date.fromisoformat(b) - _dt.date.fromisoformat(a)).days
+    except (TypeError, ValueError):
+        return 0
 
 
 Monitor = Callable[[MonitorContext], MonitorResult]
@@ -291,6 +471,55 @@ def grounded_monitor(no: int, rows_fn: Callable[[MonitorContext],
     return m
 
 
+#: WHAT QUANTITY each P-lens metric is, which decides WHICH CHART it goes
+#: on. F34, 2026-10-01: the registry charted every metric as a LEVEL, and
+#: for a running total that alarms forever by construction (19 of 58
+#: stations, every alarming series monotone non-decreasing). The kind is
+#: declared per METRIC NAME, not per component, because one metric
+#: function serves several components (``telemetry_rows`` sits under four)
+#: and the quantity is the metric's property, not the component's.
+#:
+#: RATE        a ratio or a bounded dial — the LEVEL is the measurement.
+#: CUMULATIVE  the row count of an APPEND-ONLY store — chart the daily
+#:             increment, and a sustained zero is STARVATION.
+#: STATE_SIZE  the size of a state table, snapshot or queue, which can
+#:             fall as well as rise — chart the increment, and a steady
+#:             size is the normal condition, never an alarm.
+#:
+#: Each CUMULATIVE entry names the append-only store it counts; the
+#: classification was read off the extractors above, not assumed.
+RATE = "RATE"
+CUMULATIVE = "CUMULATIVE"
+STATE_SIZE = "STATE_SIZE"
+
+METRIC_KIND: Dict[str, str] = {
+    # rates and dials — bounded, a level is the measurement
+    "screen_pass_rate": RATE,
+    "presence_hit_rate": RATE,
+    "t1_held_share": RATE,
+    "regime_lag_bars": RATE,
+    "creation_pass_rate_14d": RATE,
+    # append-only stores — a zero increment is starvation
+    "fabric_looks": CUMULATIVE,      # fabric_ledger.jsonl, LOOK events
+    "kc4_rows": CUMULATIVE,          # data/trials/kc4_pool.jsonl
+    "telemetry_rows": CUMULATIVE,    # data/tester/telemetry.jsonl
+    "review_rows": CUMULATIVE,       # data/compliance/review_queue.jsonl
+    "real_lessons": CUMULATIVE,      # data/forward/lessons.jsonl
+    "registry_rows": CUMULATIVE,     # data/tester/registry.jsonl
+    "parity_rows": CUMULATIVE,       # data/tester/t0_parity.jsonl
+    "judge_rows": CUMULATIVE,        # data/calibration/judge_calibration.jsonl
+    # state sizes — a steady size is the normal condition
+    "node_count": STATE_SIZE,        # universe snapshot
+    "frontier_entries": STATE_SIZE,  # frontier.json entries
+    "targeting_rows": STATE_SIZE,    # targeting_table.json rows, ruled K
+    "crowding_seeds": STATE_SIZE,    # crowding_gate.json n_seeds
+    "blocked_items": STATE_SIZE,     # blocked_snapshot.json blocked list
+    "t2_holding": STATE_SIZE,        # t2_status.json HOLDING_AT_T1 count
+    "kk_effects": STATE_SIZE,        # loop_kk_queue.json, a queue
+    "pilot_cases": STATE_SIZE,       # loop_extended_pilots.json cases
+}
+
+
 def productive_monitor(no: int,
                        metric_fn: Callable[[MonitorContext],
                                            Optional[Tuple[str, float]]],
@@ -301,8 +530,22 @@ def productive_monitor(no: int,
         if got is None:
             return _waiting(qid, waiting_name)
         name, value = got
-        outcome, detail = ctx.chart_point(f"c{no:02d}.{name}", value)
-        return MonitorResult(qid, outcome, detail, f"metric={name}")
+        station = f"c{no:02d}.{name}"
+        kind = METRIC_KIND.get(name)
+        if kind is None:
+            # An undeclared quantity must not silently pick a chart. The
+            # registry's own test asserts totality, so this is reachable
+            # only between adding a metric and declaring it.
+            return _waiting(qid, f"a declared METRIC_KIND for {name!r} "
+                            "(RATE, CUMULATIVE or STATE_SIZE — the chart "
+                            "depends on which)")
+        if kind == RATE:
+            outcome, detail = ctx.chart_point(station, value)
+        else:
+            outcome, detail = ctx.chart_increment(
+                station, value, expects_fill=(kind == CUMULATIVE))
+        return MonitorResult(qid, outcome, detail,
+                             f"metric={name} kind={kind}")
     return m
 
 
@@ -1475,18 +1718,16 @@ def _m_targeting_rows(ctx):
     return None if r is None else ("targeting_rows", float(len(r)))
 
 def _m_kc4_rows(ctx):
-    r = _kc4(ctx)
-    return None if r is None else ("kc4_rows", float(len(r)))
+    n = ctx.count_rows(_KC)
+    return None if n is None else ("kc4_rows", float(n))
 
 def _m_fabric_looks(ctx):
-    r = _fabric(ctx)
-    if r is None:
-        return None
-    return ("fabric_looks", float(sum(1 for x in r if x.get("event") == "LOOK")))
+    n = ctx.count_rows(_FL, lambda r: r.get("event") == "LOOK", "LOOK")
+    return None if n is None else ("fabric_looks", float(n))
 
 def _m_telemetry_rows(ctx):
-    r = _telemetry(ctx)
-    return None if r is None else ("telemetry_rows", float(len(r)))
+    n = ctx.count_rows(_TE)
+    return None if n is None else ("telemetry_rows", float(n))
 
 def _m_t1_holding(ctx):
     r = _t1(ctx)
@@ -1503,8 +1744,8 @@ def _m_t2_holding(ctx):
                                     if x.get("state") == "HOLDING_AT_T1")))
 
 def _m_review_rows(ctx):
-    r = _review_queue(ctx)
-    return None if r is None else ("review_rows", float(len(r)))
+    n = ctx.count_rows(_RQ)
+    return None if n is None else ("review_rows", float(n))
 
 def _m_crowding_seeds(ctx):
     d = ctx.json("data/prospecting/crowding_gate.json")
@@ -1531,23 +1772,21 @@ def _m_pilot_cases(ctx):
     return None if rows is None else ("pilot_cases", float(len(rows)))
 
 def _m_judge_rows(ctx):
-    rows = _judge_calibration(ctx)
-    return None if rows is None else ("judge_rows", float(len(rows)))
+    n = ctx.count_rows("data/calibration/judge_calibration.jsonl")
+    return None if n is None else ("judge_rows", float(n))
 
 def _m_registry_rows(ctx):
-    rows = _tester_registry(ctx)
-    return None if rows is None else ("registry_rows", float(len(rows)))
+    n = ctx.count_rows("data/tester/registry.jsonl")
+    return None if n is None else ("registry_rows", float(n))
 
 def _m_parity_rows(ctx):
-    rows = _t0_parity(ctx)
-    return None if rows is None else ("parity_rows", float(len(rows)))
+    n = ctx.count_rows("data/tester/t0_parity.jsonl")
+    return None if n is None else ("parity_rows", float(n))
 
 def _m_lessons(ctx):
-    r = _lessons(ctx)
-    if r is None:
-        return None
-    return ("real_lessons", float(sum(1 for x in r
-                                      if x.get("kind") != "PLACEHOLDER")))
+    n = ctx.count_rows(_LS, lambda r: r.get("kind") != "PLACEHOLDER",
+                       "not_placeholder")
+    return None if n is None else ("real_lessons", float(n))
 
 
 _UNI = "data/prospecting/universe_u-2026-09-04.json"
