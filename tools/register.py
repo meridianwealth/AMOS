@@ -67,6 +67,31 @@ from adaptive_apex.governance.id_registry import (              # noqa: E402
 NOT_BLOCKED = ("none", "nothing", "-", "—", "")
 
 
+#: Status words that mean the row is NO LONGER OUTSTANDING.
+#:
+#: **Measured 2026-10-01: this filter read `"BUILT" not in Status` and nothing
+#: else, so a row settled by any of the other eight declared words stayed in
+#: the outstanding listing forever.** `G21 CP-RESCORE` is the case that found
+#: it: it was CLOSED 2026-09-30 and kept appearing under `--startable`, which
+#: is the register advertising work that is finished — the exact failure the one
+#: register exists to prevent, inside the tool that answers for it.
+#:
+#: Not every word in the declared vocabulary belongs here. OPEN,
+#: OPEN-NOT-BLOCKING, BLOCKED and DEFERRED are all still outstanding: a
+#: deferred row is waiting, not done. The vocabulary itself is held by
+#: `tests/test_register_schema_conformance.py`, which is a test and cannot be
+#: imported from a tool, so this is the SETTLED SUBSET restated with its reason
+#: and pinned there by `test_the_status_column_is_a_claim_from_a_declared_vocabulary`.
+SETTLED_STATUS = ("BUILT", "CLOSED", "RESOLVED", "STRUCK", "WITHDRAWN",
+                  "RETIRED", "SUPERSEDED")
+
+
+def _is_settled(cell: str) -> bool:
+    """Is this row done? Leading word only, so prose cannot settle a row."""
+    head = cell.strip().lstrip("*~ ").strip().upper()
+    return head.startswith(SETTLED_STATUS)
+
+
 def _is_startable(cell: str) -> bool:
     head = cell.strip().lstrip("*").strip().rstrip(".").lower()
     if head in NOT_BLOCKED:
@@ -103,7 +128,7 @@ def main(argv=None) -> int:
     total = len(rows)
 
     if not args.include_built:
-        rows = [i for i in rows if "BUILT" not in i.cell("Status")]
+        rows = [i for i in rows if not _is_settled(i.cell("Status"))]
     for field, want in (("Owner", args.owner),
                         ("Workstream", args.workstream),
                         ("Milestone", args.milestone),
