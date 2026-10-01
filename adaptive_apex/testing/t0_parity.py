@@ -132,19 +132,40 @@ def run_parity(parity_path, frozen_path, *, strategy_id: str,
                           "recomputed": signals[d]})
     verdict = "PARITY_OK" if not flips else "DEFECT_DATA_REVISION"
     if flips and lessons_path is not None:
-        # F20 (2026-09-28): filed through the shared rule. This id embeds the
-        # DATA date, so the same lesson is re-derived on every later cycle -
-        # one of them reached 88 filings.
+        # F20 (2026-09-28) filed this through the shared dedupe rule, which
+        # works: every id minted since reads REAL once and SEEN after.
+        #
+        # F32b (2026-10-01): the ID IS KEYED ON THE FLIPPED DATE. Keyed on
+        # the run day it minted a NEW id every cycle, and the dedupe could
+        # not collapse ids that are genuinely different - measured, 427
+        # data_revision rows across 15 ids for ONE flip on 2026-09-11, one
+        # of them filed 88 times. One revision event is now ONE lesson
+        # however many cycles run, and a second revision on a different
+        # date gets its own lesson rather than being averaged into a count.
+        #
+        # THE LESSON'S `date` STAYS THE DETECTION DATE and is deliberately
+        # NOT moved back to the flip date. `lesson_resolution` closes a
+        # data_revision lesson on a parity row whose `data_date` is AFTER
+        # the lesson's, and the revision window is REVISION_WINDOW bars, so
+        # a flip discovered late would be closed by PARITY_OK rows written
+        # before anyone noticed it. The id carries the identity; the date
+        # carries when the estate learned.
         from adaptive_apex.testing.lesson_filing import file_lesson
-        file_lesson(str(lessons_path), {
-            "lesson_id": f"T0-PARITY-{strategy_id}-{data_date}",
-            "kind": "REAL", "date": data_date,
-            "source": "t0_parity (filed against the runner and the "
-                      "data, never the recipe)",
-            "strategy_id": strategy_id, "cause": "data_revision",
-            "statement": (f"[REAL] {strategy_id}: {len(flips)} recorded "
-                          f"signal(s) flipped on recomputation, first "
-                          f"{flips[0]}")[:400]}, on=run_on or data_date)
+        for flip in flips:
+            file_lesson(str(lessons_path), {
+                "lesson_id": f"T0-PARITY-{strategy_id}-{flip['date']}",
+                "kind": "REAL", "date": data_date,
+                "flipped_on": flip["date"],
+                "source": "t0_parity (filed against the runner and the "
+                          "data, never the recipe)",
+                "strategy_id": strategy_id, "cause": "data_revision",
+                "statement": (f"[REAL] {strategy_id}: the recorded signal "
+                              f"for {flip['date']} flipped on recomputation "
+                              f"({flip['recorded']} -> {flip['recomputed']}); "
+                              f"{len(flips)} flipped inside the "
+                              f"{REVISION_WINDOW}-bar window as of "
+                              f"{data_date}")[:400]},
+                on=run_on or data_date)
     if data_date not in prior:
         _append(parity_path, {
             "strategy_id": strategy_id, "data_date": data_date,
