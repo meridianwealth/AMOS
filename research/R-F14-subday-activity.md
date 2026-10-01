@@ -268,3 +268,65 @@ are sure you know where a figure comes from, measure it anyway.**
 Pins rise 29 → 33 (the three `_stamp_cycle` tests are replaced by five on the
 delta seam, plus two on the store filter). The MC gate gains **I8 PER STORE** and
 a sixth plant, `--plant-store`: **400 worlds GREEN, all six plants RED.**
+
+---
+
+## 12. The three remaining crews, measured — and only ONE should be wired
+
+*2026-10-01, continued. OneClick ledger addendum 470. §8's limitation 2 said
+"three crews are not wired, two lines each". Measured, that is wrong twice: one
+of them cannot be wired at all, and one should not be.*
+
+**The check that decided it**, run before any wiring — because coverage compares
+stamps (write days) against the crew ledger's own day field, so that field's
+semantics decide whether the comparison means anything:
+
+| crew | day field | span | verdict |
+|---|---|---|---|
+| LO | `recorded_on` | 2026-09-01 → 2026-10-01, 31 days | WRITE — wired (§5, corrected §11) |
+| MA | `run_on` | **2022-01-16 → 2026-10-01, 67 days** | **DATA — refused** |
+| PR | `cycle_on` | 2026-09-02 → 2026-10-01, 30 days | WRITE — **wired** |
+| HE | `run_on` | 2026-09-04 → 2026-10-01, 27 days | WRITE, but **declined** |
+
+### PR wired — and it is the contrast that proves §11's lesson
+
+`scripts/loop_tester.py` stamps **per CYCLE** — the shape that was *wrong* for
+LO — because `crew_activity` counts PR's day series over its progress store at
+~25 rows a day, one per cycle, while LO's counts the fabric ledger's ~1,500 acts
+a day. **Same mechanism, opposite correct answer, decided by the population and
+not by the pattern.** Had I copied LO's corrected delta stamp here it would have
+been wrong in the other direction.
+
+### MA refused, and the refusal is DECLARED
+
+MA's day field spans **2022 to 2026**. No daemon wrote a row in 2022: `run_on`
+there is the data bar's timestamp, already a declared decoy. **Coverage against
+it is meaningless however the stamp is written.** MA needs a write date of its
+own — a change to the creation loop's row shape, not two lines in a runner. A
+pin now holds the refusal so it cannot drift back into a to-do.
+
+**A second finding, about MA's EXISTING day series.** Because it buckets on a
+data date, a row computed today about 2022 falls outside the eight-day window
+entirely — so **MA's activity undercounts the creation crew's work**, attributing
+backtest rows to the data day rather than the day the loop did them. Bounded (the
+window clips rather than mis-draws) and recorded, not fixed: it is C10's series.
+
+### HE declined — measured cost against measured value
+
+All **939** receipts on 2026-10-01 are the nightly checkers and **not one is a
+WATCH row**, so the entire day's HE activity is a single nightly burst. An hourly
+series would be **one bucket at the daemon's scheduled hour** — the schedule, not
+information about the estate — at ~939 stamp rows a night, about 50MB a year.
+The day series already says the estate ran. **R3 says build the gap; here there
+is no gap.** (A `question_id` is also not unique within a day — `Q50.C1` and
+`Q50.G1` each appear twice — so there is no clean join key either.)
+
+### What would reverse either refusal, so this is not re-litigated
+
+MA becomes wireable the day its rows carry a **write date**. HE becomes worth
+wiring the day the harness ledger carries rows written **outside** the nightly
+run — a WATCH receipt or an on-demand check — because then the hour would carry
+information the day does not.
+
+Pins 33 → **38**. The MC gate is unchanged and still GREEN over 400 worlds with
+all six plants RED: the mechanism did not change, only which crews feed it.
