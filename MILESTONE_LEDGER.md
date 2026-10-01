@@ -57789,3 +57789,175 @@ earlier the same day. The delta is **+6 collected and +6 passed, which is
 exactly the 6 tests added**, and the one remaining failure is the same
 `test_opportunity_disposition::test_the_live_replay_shows_fifteen_at_detection_not_twenty_two`
 the first handover named as not ours. **No test regressed.**
+
+## Addendum 484 - `F47` RESEARCHED and BUILT, and its premise is refuted on ALL THREE strategies: ONE of the three series is a data problem, the mark named the wrong cause, and the guard does not do what it says (2026-10-01)
+
+**THE ROW.** *"the three unreliable series are unreliable for a reason (a
+mis-scaled or glitchy vendor series) — the DATA fix belongs to the backend rows
+F32/F34; the gate keeps the estate honest until then."* Measured today: the
+three are unreliable for **three different reasons**, only one of which is about
+the vendor's data, and **the row's premise came from a string in our own code
+that was false.**
+
+### LAYER 1 — the mark named a cause that had not fired
+
+`reliable = drop_rate <= 0.02 and abs(net) <= 100_000.0`, and ONE basis string
+was written for both clauses, naming the bar count whatever actually tripped.
+Separating them:
+
+| strategy | instrument | drops | drop% | net% | CAGR | span | WHICH CLAUSE FIRED |
+|---|---|---|---|---|---|---|---|
+| S-BG-0238 | AMD.US | 54/9234 | **0.58** | 145,132.80 | 22.12 | 36.4y | **NET-CEILING only** |
+| S-BG-0239 | AMD.US | 54/9234 | 0.58 | 48,080.68 | 18.48 | 36.4y | none — **RELIABLE** |
+| S-BG-7900 | MXNZAR.FOREX | 866/9561 | 9.06 | 4,145.90 | 11.48 | 34.5y | DROP-RATE only |
+| S-BG-7903 | MXNZAR.FOREX | 866/9561 | 9.06 | 1,054,917.68 | 30.80 | 34.5y | both |
+
+**S-BG-0238's bars PASSED** — 0.58% against a 2% bar — and its basis read
+*"54 of 9234 bars implausible (0.6%); series likely mis-scaled or glitchy"*.
+**The proof that the series is fine is in the table: S-BG-0239 is the same
+AMD.US series, the same 54 drops, and it is marked RELIABLE.** The difference
+between them is the STRATEGY, not the data.
+
+**And the ceiling is SPAN-DEPENDENT**, which is why it fired at all. 100,000%
+cumulative is 19.9%/yr over 36.4 years, 25.9%/yr over 30, 99.6%/yr over 10 and
+298%/yr over 5. **A bound on cumulative return is not scale-free, so it flags
+LONG HISTORIES rather than implausible ones** — S-BG-0238 trips it at a 22.1%
+CAGR, which nothing would call implausible.
+
+### LAYER 2 — MXNZAR.FOREX is STALE, not glitchy, and the MAD collapsed
+
+| instrument | MAD of log returns | returns exactly 0 | distinct prices | flagged |
+|---|---|---|---|---|
+| **MXNZAR.FOREX** | **0.000e+00** | **90.9%** | **3.0%** (287 of 9,561) | **866** |
+| AMD.US | 1.912e-02 | 4.2% | 46.8% | 54 |
+| CHFZAR.FOREX | 5.056e-03 | 5.0% | 90.5% | 31 |
+| CHFSGD.FOREX | 2.558e-03 | 4.9% | 48.1% | 35 |
+| ABBN.SW | 9.597e-03 | 2.4% | 71.8% | — |
+| ISUS | 5.162e-03 | 0.7% | 94.8% | — |
+
+The vendor repeats the previous price on **90.9%** of days, so **the MAD is
+exactly zero**, `mad = ... or 1e-9` floors it, and the k·MAD band becomes
+**±8e-9** — a zero-width band in which *"implausible"* degenerates into
+*"moved at all"*. **9,560 returns, 8,694 exactly zero, 866 non-zero, 866
+flagged. Exactly the moving bars, all of them, and nothing else.** Their median
+|log return| is **0.947%**: ordinary moves, not glitches.
+
+So the data defect is real but it is **staleness** — a series with 287 price
+levels across 36 years cannot support a daily rule — and the honest signal is
+the distinct-price share, not a bar-drop count.
+
+**THIS IS THE SAME DEFECT CLASS AS F34, EARLIER TODAY, IN A DIFFERENT MODULE.**
+Addendum 482: a zero moving-range makes `mean ± 2.66 × 0` a degenerate
+interval, and nine stations were printing it as a 3-sigma band. Here a zero MAD
+makes `8 × MAD` a degenerate bound, and a `or 1e-9` floor turned it into an
+alarm on every bar that moved. **Two independent robust-dispersion estimators in
+this estate both collapse to zero on a near-constant series, and neither said
+so.** Worth stating as a pattern: wherever a robust scale estimate is used as a
+bound, the zero case is not an edge case, it is a condition that must be
+declared.
+
+### LAYER 3 — the guard does not do what it claims, for ANY series
+
+`_clean_series`'s own comment read *"bar excised: its move is a data error, not
+a return"*, and `measure`'s docstring stated the purpose as *"this removes
+residual data glitches so a single bad bar cannot compound net into millions of
+percent."* **Both are false of the implementation.** It drops the ROW at `i` and
+keeps `series[i-1]` and `series[i+1]`, so the price gap survives and reappears
+as the next kept bar's return:
+
+| instrument | raw total log return | cleaned | rows dropped |
+|---|---|---|---|
+| AMD.US | 4.713600 | **4.713600** | 54 |
+| CHFSGD.FOREX | 0.395100 | **0.395100** | 35 |
+
+**Bit-identical.** Had the 54 flagged AMD.US moves been excised the total would
+have been 6.5759. And the stated purpose is not achieved: **S-BG-7903's net is
+1,054,917% — millions of percent — measured AFTER cleaning.** What excision
+genuinely buys is that a glitch bar is not offered to the rule as a TRADEABLE
+bar, which is a real effect and a much smaller one.
+
+The exact invariant is **no RETAINED price is altered**, so an INTERIOR bar's
+move always survives. Dropping a BOUNDARY bar does move the series' endpoints,
+and that is the only way the total changes — found by the MC gate against the
+first, looser spelling of my own claim, and now carried in both docstrings.
+
+### WHAT WAS BUILT
+
+1. `DROP_RATE_BAR` and `NET_CEILING_PCT` are **named**, with the measured
+   span-dependence recorded beside the ceiling's value. **Both values are
+   unchanged.**
+2. `_dispersion(series)` reports the MAD, the exactly-zero share, the
+   distinct-price share and whether the estimate is DEGENERATE.
+3. `_clean_series` **declines to clean a series with no dispersion estimate**
+   (returning it whole, zero dropped) instead of excising every bar that moved,
+   and its docstring now states what excision does and does not do. Its arity is
+   unchanged, because three other callers unpack a 2-tuple.
+4. `degenerate` is added to the unreliable condition, so a stale series stays
+   marked for the TRUE reason rather than via a drop rate the guard
+   manufactured.
+5. **The basis names every clause that fired and no clause that did not**, and
+   the net-ceiling clause carries the bound's implied per-year rate beside the
+   replay's own CAGR.
+
+### NO PUBLISHED FIGURE MOVES — and three page STRINGS will
+
+Measured across every series in the store: **only MXNZAR.FOREX has a zero MAD**,
+and both of its strategies were already gated, so no reliable row's numbers
+change. `data/tester/strategy_metrics.json` was **not regenerated** — it is a
+measurement file and re-measuring is an operator run.
+
+**CROSS-TREE, AND IT NEEDS SAYING:** `l_emitter` publishes `net_basis`
+**verbatim** as the `net` cell for an unreliable strategy. At the next
+measurement run the three unreliable cells change their WORDS, so the charter
+walker will report findings at three NEW SITES (page, lens, kind and surrounding
+words) and needs a re-baseline with this addendum as the reason. That is a
+legitimate text change, not an absorbed finding.
+
+### SURFACED, NOT TAKEN
+
+* **D1 — should excision remove the MOVE?** Carry-forward, interpolation or
+  splitting the series at the glitch each change every published net. The
+  default stands (drop the row) and the code now states that plainly.
+* **D2 — should the ceiling be re-expressed on CAGR?** It is the scale-free
+  form of the same intent, and it would flip S-BG-0238 to reliable and publish
+  nine currently-gated figures. An operator call on what is published.
+* **ALSO FOUND:** the registry holds 15 strategies while the metrics store holds
+  8, measured 2026-09-16. Seven admitted since have no measurement at all, and
+  on a fresh measure one of them (`S-BG-12567`, DPLM.LSE) trips the drop-rate
+  bar at 2.3%.
+
+### PINS, and TWO MORE PLANTS THAT WERE WRONG FIRST
+
+`tests/test_strategy_metric_reliability_basis.py`, 8 tests: a stale series has
+no dispersion and is not cleaned; the control that a floored bound flags exactly
+the moving bars and nothing else; a clean series over the ceiling is NOT called
+glitchy; the drop-rate clause still names itself; an in-band series stays
+reliable; **dropping a bar preserves the price path**; the 2-tuple arity holds
+for the three other callers; the two bars carry their provenance.
+
+MC gate `scripts/mc_metric_reliability_basis.py` — 300 worlds over stale /
+ordinary / high-drift / glitched series, 5 invariants, 3 plants, GREEN on seeds
+20261001, 7 and 99991; every plant RED on its intended invariant. The shipped
+`scripts/mc_net_metric.py` is re-run GREEN unchanged.
+
+**`--plant-floor-the-mad` went GREEN on its first spelling, and the reason is
+worth more than the plant:** the gate asked `M._dispersion` whether the series
+was stale — **the very function the plant corrupts** — so the plant answered the
+question meant to catch it. The gate now computes its own MAD. **An oracle that
+reads the code under test is not an oracle**, and that is the third no-op plant
+this session (addendum 482 carries the other two).
+
+SUITE: recorded in a dated note below, appended when the full run completes -
+the figure is not written here before it is measured.
+
+RULINGS: none taken. No threshold value was changed; D1 and D2 above are
+operator calls and are surfaced with their measurements rather than resolved.
+
+FILES. `scripts/measure_strategy_metrics.py` (`DROP_RATE_BAR`,
+`NET_CEILING_PCT`, `_dispersion`, `_clean_series`'s degenerate refusal and its
+corrected docstring, and `measure`'s clause-naming basis),
+`tests/test_strategy_metric_reliability_basis.py` (new),
+`scripts/mc_metric_reliability_basis.py` (new), `MILESTONE_LEDGER.md` (this
+addendum). `adaptive_apex/reporting/l_emitter.py`,
+`adaptive_apex/reporting/metric_gate.py` and `scripts/mc_net_metric.py` are read
+and quoted, **not changed**. No data file was written.
