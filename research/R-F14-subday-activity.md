@@ -208,3 +208,63 @@ proves nothing, and a gate that cannot say so is worse.
   only that it is not an activity stamp.
 * A `recorded_at` on the fabric ledger itself would need the closed-field set
   opened, which is a change to that ledger's own guarantee and its own decision.
+
+---
+
+## 11. CORRECTION, same day: the LO wiring stamped the WRONG POPULATION
+
+*Found 2026-10-01, after §5–§10 were written and committed, while measuring
+which store each crew's day series actually counts — the very check §8's
+limitation 2 should have prompted before the wiring, not after.*
+
+`crew_activity` counts each crew's activity series like this:
+
+| crew | day series counts |
+|---|---|
+| LO | `activity(fabric, "recorded_on", FABRIC)` — the **fabric ledger** |
+| MA | `activity(rows, "run_on", BG_FAILURES + " + " + BG_PASSES)` |
+| PR | `activity(progress, "cycle_on", TESTER_PROGRESS)` |
+| HE | `activity(ledger, "run_on", HARNESS_LEDGER)` |
+
+**LO's day series counts the FABRIC LEDGER, and the first wiring stamped
+`loop_progress.jsonl` — one row per loop CYCLE.** Measured on the live store:
+**1,510 fabric rows that day against 6 cycles, so coverage read 0.2%** and could
+never have reached the 95% threshold however long it ran.
+
+**A wired crew that can never draw is worse than an unwired one, because it
+looks like progress.** The gate was not wrong — it correctly refused to draw —
+but it was refusing for a reason that would never have changed, and the refusal
+text said "stamping is forward-only", which would have read as *wait longer*
+rather than *this is the wrong population*.
+
+### The two-part fix
+
+1. **`coverage` and `subday_series` take an optional `store`**, and the bucket
+   loop honours the same filter so the chart cannot draw what the coverage did
+   not count. A crew may legitimately stamp more than one store, and the
+   superseded cycle stamps are **still on the live append-only store** — the
+   filter is what makes them harmless rather than a 3-row inflation of the
+   fabric count. Nothing is deleted; the store is append-only.
+2. **`loop_fabric` stamps the fabric ledger's NEW rows**, each keyed on its own
+   `entry_id`, at the cycle's single clock read. `_fabric_lines()` takes the mark
+   **before** any work and `_stamp_fabric_delta()` stamps only what appeared
+   after it, so an idle cycle stamps nothing and the stamp count cannot drift
+   above the act count.
+
+**Resolution is the RUN, not the individual act** — every row a cycle appended
+carries that cycle's timestamp. At hour buckets that is exact unless a cycle
+straddles an hour boundary; the loop's cadence is five minutes, and the
+limitation is stated rather than hidden.
+
+### What this says about the method
+
+§8's limitation 2 listed the three unwired crews and named their seams. It did
+**not** say "check that each crew's stamp population matches the store its day
+series counts" — because I had not checked that for the crew I did wire. The
+limitation I wrote was about *coverage*; the defect was about *population*, one
+level beneath it. The lesson is the handover's, arriving a third time: **when you
+are sure you know where a figure comes from, measure it anyway.**
+
+Pins rise 29 → 33 (the three `_stamp_cycle` tests are replaced by five on the
+delta seam, plus two on the store filter). The MC gate gains **I8 PER STORE** and
+a sixth plant, `--plant-store`: **400 worlds GREEN, all six plants RED.**
