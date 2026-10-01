@@ -39,6 +39,7 @@ are fetched by the caller and passed in; nothing reads a clock or the network.
 """
 from __future__ import annotations
 
+import statistics
 from dataclasses import dataclass
 from typing import Optional, Sequence, Tuple
 
@@ -176,6 +177,94 @@ def depth_to_fill_bps(*, levels: Sequence[Tuple[float, float]],
             "impact_beyond_touch_bps": beyond,
             "levels_consumed": consumed,
             "fits_at_touch": consumed <= 1}
+
+
+def fold_samples(samples: Sequence[dict], *, interval_s: float) -> dict:
+    """One PUBLISHED row from N sampled books of the same instrument.
+
+    Two things the first spelling of this measurement did not do, both found
+    by measuring its own output on 2026-10-01 (G09, ledger addendum 485):
+
+    **It kept only the median and threw the samples away.** R6's third
+    verdict — *a cell inside its own cost error band returns NOT SURE* —
+    needs a WIDTH, and `execution/cost_surface.py` says so in its own
+    docstring: *"the row that makes the band decide anything is G09
+    CP-FABRIC-COST"*. A median is not a band. The samples are now retained.
+
+    **And the samples carried no dispersion to keep.** The published point
+    spread equalled its own reported median on 105 of 105 rows; three
+    independent samples of a moving touch would agree about a third of the
+    time. They were taken 1.2 s apart — a rate-limit courtesy interval
+    standing in for a sampling interval — so each instrument got ONE
+    observation three times. So:
+
+    **A width is RESOLVED only when at least two sample values DIFFER.**
+    Where they do not, the width is None and the basis says the dispersion
+    was not OBSERVED rather than measured at zero. This needs no threshold:
+    identical samples are an absence, and a width of 0.0 on an absence reads
+    as certainty. It is the third time this estate has met that shape in one
+    day — a zero moving-range printed as a 3-sigma band (addendum 482) and a
+    zero MAD floored into a plausibility bound (addendum 484) — so it is
+    recorded here as a pattern and not as a local fix: **wherever a
+    dispersion estimate can collapse, the collapse is a condition to
+    declare, never a number to publish.**
+
+    The published POINT is the sample CLOSEST to the median, not the middle
+    sample by arrival order, so the profile and the all-in figure belong to
+    the same observation as the headline spread. At an ODD sample count that
+    is exactly the median; at an EVEN one `statistics.median` interpolates
+    between the two middle values and NO observation carries it, so
+    `quoted_spread_bps` (a real observation, and what `all_in_round_trip_bps`
+    is derived from) and `quoted_spread_bps_median` (a summary) legitimately
+    differ. Found by the MC gate against the equality form of this claim. On the shipped
+    105 rows the two coincide (every sample was identical), so no stored
+    figure changes meaning; it stops coinciding the moment the samples
+    genuinely differ, which is the whole point of the change.
+
+    Pure and deterministic: ties on the median break to the earliest
+    sample.
+    """
+    if not samples:
+        raise PerInstrumentMisuse("no samples: a row cannot be folded from "
+                                  "nothing, and an absent instrument is "
+                                  "ABSENT rather than zero")
+    if interval_s is None or float(interval_s) < 0.0:
+        raise PerInstrumentMisuse("interval_s is required and must be >= 0: a "
+                                  "dispersion without its sample spacing "
+                                  "cannot be judged")
+    spreads = [float(s["quoted_spread_bps"]) for s in samples]
+    med = statistics.median(spreads)
+    chosen = min(range(len(samples)),
+                 key=lambda i: (abs(spreads[i] - med), i))
+    row = dict(samples[chosen])
+    distinct = sorted(set(spreads))
+    row["quoted_spread_bps_median"] = med
+    row["samples_taken"] = len(samples)
+    row["sample_interval_s"] = float(interval_s)
+    row["quoted_spread_bps_samples"] = spreads
+    if len(distinct) >= 2:
+        row["quoted_spread_width_bps"] = (max(spreads) - min(spreads)) / 2.0
+        row["spread_dispersion_basis"] = (
+            f"derived from data: HALF THE OBSERVED RANGE over "
+            f"{len(samples)} samples {float(interval_s):g}s apart "
+            f"([{min(spreads):.6g}, {max(spreads):.6g}] bps). A range at "
+            f"this n is a crude scale estimate and is not a sigma claim.")
+    else:
+        row["quoted_spread_width_bps"] = None
+        row["spread_dispersion_basis"] = (
+            f"UNRESOLVED — all {len(samples)} samples, taken "
+            f"{float(interval_s):g}s apart, read the same "
+            f"{distinct[0]:.6g} bps, so NO DISPERSION WAS OBSERVED. That is "
+            f"an ABSENCE, not a measurement of zero: a width of 0 here would "
+            f"read as certainty. G09's NOT SURE verdict needs samples spaced "
+            f"far enough apart for the touch to move — sessions and days, not "
+            f"seconds.")
+    # the all-in figure must be the CHOSEN sample's, and the chosen sample
+    # is now the median one, so the headline and the arithmetic agree
+    row["all_in_round_trip_bps"] = 2.0 * (
+        float(row["fee_tier"]["taker_bps"]) + float(
+            row["quoted_spread_bps"]) / 2.0)
+    return row
 
 
 def measure_instrument(*, instrument: str, venue_pair: str,

@@ -30,7 +30,8 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adaptive_apex import secret_env                              # noqa: E402
-from adaptive_apex.execution.per_instrument_cost import (          # noqa: E402
+from adaptive_apex.execution.per_instrument_cost import (
+    fold_samples,          # noqa: E402
     FeeTier, PerInstrumentMisuse, SIZE_GRID_USD, measure_instrument,
 )
 from adaptive_apex.execution import venue_fee_measure as vfm       # noqa: E402
@@ -119,9 +120,12 @@ def main(argv=None) -> int:
             time.sleep(a.interval_s)
         if not samples:
             continue
-        best = samples[len(samples) // 2]
-        best["quoted_spread_bps_median"] = statistics.median(spreads)
-        best["samples_taken"] = len(samples)
+        # G09 (2026-10-01): fold through the PURE rule, which retains the
+        # samples and refuses a width when they are all identical. The
+        # sample spacing travels with the row, because `--interval-s`
+        # defaults to a RATE-LIMIT courtesy interval and a reader cannot
+        # otherwise tell a measured dispersion from an unmoved book.
+        best = fold_samples(samples, interval_s=a.interval_s)
         rows.append(best)
         if i % 10 == 0 or i == len(crypto):
             print(f"  {i}/{len(crypto)}  last {inst} "
