@@ -54701,6 +54701,8 @@ the live availability corpus, which is that test's deliberate tripwire asking
 for G01 to be re-read. Neither touches `adaptive_apex/health/activity_stamps.py`
 or `scripts/loop_fabric.py`. The other three are the standing pre-existing set
 (the `{454}` duplicate, the REG-36b seam-rate tripwire, the 15-vs-16 replay).
+
+
 ## Addendum 461 — bucket CONCENTRATION, researched and measured: against hundreds of planted buckets whose basket edge is held equal and only its DISTRIBUTION across members differs, the leave-one-out Sharpe RATIO answers "is one member carrying it" (96% caught, 0% false on bucket-wide edges, holding across eight break-test worlds) and Hotelling's equal-means test answers "do the members share it" (85–100% caught, ≤6% false); 459's leave-one-out DOOR false-flags 16–53%, the bootstrap interval on the ratio is underpowered, and the estate's per-cell view cannot tell the classes apart — "any member passes" says yes to every passing bucket including the null ones (2026-10-01)
 
 **SUITE: unchanged from 447 — no test file touched; one script and three artifacts added.**
@@ -54833,3 +54835,153 @@ FILES. `scripts/mc_bucket_concentration.py` (new); `artifacts/mc_bucket_concentr
 `artifacts/mc_bucket_concentration_plant_random_loo.json`,
 `artifacts/mc_bucket_concentration_plant_never_flag.json` (new); `MILESTONE_LEDGER.md`
 (this addendum).
+
+## Addendum 462 — `F18` the allocator's counterfactual BUILT: the scheduler records not prose but a CONSTANT, most of the table was already in `candidate_table`, and the one genuinely missing piece — the incumbents' scores at decision time — is why the constant exists at all (2026-10-01)
+
+**Research → break-test → MC → build.** Charter build order addendum 46; full
+record `research/R-F18-allocator-counterfactual.md` in the charter repo.
+
+*Numbering corrected on append, 2026-10-01 — this entry was first written as ~~459~~:* **459 was already taken by the
+concurrent session** (the replant addendum), which has since reached 461. Struck
+and renumbered **462** before the commit. The number was read from the file at
+append time and the file had moved between my drafting the text and appending it —
+in a shared ledger the number must be read in the SAME act as the write, not
+merely in the same session. `tools/verify_citations.py` warned on the collision
+the moment it existed, which is how it was caught before the commit rather than
+after.
+
+*And a second finding, from fixing the first:* the heading was first spelled
+`## Addendum ~~459~~ 462`, copying the form addendum **316** uses
+(`## Addendum ~~315~~ 316`). **That form is INVISIBLE to the citation checker** —
+`adaptive_apex/governance/citation_check.py`'s `ADDENDUM_HEAD` is
+`^## Addendum (\d+)\b`, which a leading `~` does not match, so a renumbered
+addendum escapes citation verification entirely and the numbers it carries resolve
+to OTHER entries (asked for 316, the tool returns the Tier-B addendum). This entry
+therefore puts the LIVE number in the heading and the struck one in the body, so the
+correction stays readable without the entry going unchecked. The 316 heading is a
+pre-existing instance and is NOT edited here — the ledger is append-only and it is
+not this session's entry — but it is now on the record as a latent gap.
+
+**THE ROW.** *"a structured counterfactual allocation table beside each `ALLOC-`
+batch (the scheduler records prose) — needed before the allocator's `improving`
+can be measured"*. Right about the symptom and wrong about the cause, in three
+separate ways, each measured.
+
+**WHAT EXISTS, CHECKED FIRST.** `tools/capability_inventory.py --check` returned
+14, 16 and 19 modules for `counterfactual`, `allocation` and `allocator`.
+Reading them mattered: `adaptive_apex/research/cost_sensitivity.py` and
+`scripts/counterfactual_cost_rejudge.py` are counterfactuals at a different
+COST, `adaptive_apex/health/remediation_v9.py`'s is for remediation, and
+`adaptive_apex/health/decision_quality.py` (H71) claims in its own docstring
+that its vocabulary wires *"the EXISTING gate ledger and allocator
+counterfactuals"* under a *"no-new-machinery clause"*. **Checking that document
+claim against the code is what found this row's real shape.**
+
+**(a) THERE ARE ZERO `ALLOC-` BATCHES.** `data/tester/telemetry.jsonl` carries
+**13,446 rows and not one batch** — the allocator has never run one, which is
+consistent with `adaptive_apex/health/allocator_learning.py` grading its
+questions SKIPPED until the first batch exists. So this is built against PLANTED
+batches and proved on them, per the standing ruling that a build is never
+blocked on evidence that does not exist yet.
+
+**(b) THE SCHEDULER RECORDS A CONSTANT, NOT PROSE.**
+`adaptive_apex/testing/scheduler.py` holds the ONLY production call to
+`adaptive_apex/testing/telemetry_store.py`'s `write_batch`, and it passes
+`counterfactual_allocation` as an **unconditional string literal** — *"hysteresis
+inactive: with contests enabled the top remainder scores would have challenged
+the incumbents — recorded for the margin's future calibration"* — depending on no
+candidate, no score, no class and no trigger. **Every batch ever written would
+carry the identical sentence.** And `write_batch`'s own `_require` checks only
+that the field is NON-EMPTY, which a literal satisfies: the guard measures
+presence, not content, so nothing in the estate could see this.
+
+**(c) MOST OF THE COUNTERFACTUAL WAS ALREADY IN THE RECORD.** The row reads as
+though the data is missing. `candidate_table` carries every scored candidate,
+winners AND losers — `write_batch` refuses an empty one precisely because *"an
+allocator that records only its picks has hidden its own counterfactual"* — and
+the losers carry their scores: the scheduler appends `remainder_T1` rows with a
+rounded `score` and a `reason`. **The structured table is a DERIVATION, not a new
+measurement.** That is the third row this session whose bind sat somewhere other
+than where the row put it — F17's was architectural, F14's was a decoy field,
+this one is unextracted data.
+
+**(d) THE ONE GENUINELY MISSING PIECE, AND IT EXPLAINS THE CONSTANT.** The prose
+claims the top remainders *"would have challenged the incumbents"*. That contest
+cannot be evaluated from the record even in principle: `schedule` receives
+incumbents as **strategy IDs only**, with no scoreable candidate behind them, and
+scores only its `candidates`, so **no incumbent is ever scored at decision
+time.** The author could not compute the contest, so a sentence was written in
+its place. Closing it is a change to the scheduler's CALLER CONTRACT — incumbents
+would have to arrive as scoreable candidates — not a line in the scheduler, and
+it is recorded rather than taken here.
+
+**THE SPLIT THAT MAKES THE DERIVATION HONEST.** A `remainder_T1` row means one
+of two quite different things, and lumping them would make a structured table as
+useless as the constant. **LOST ON SCORE** — the batch filled at least one slot
+in that class, so the candidate was scored against the winners and its margin
+against the lowest filled score is derivable: who was next, and by how much.
+**NEVER COMPETED** — the class was already full, so no contest happened, and its
+counterfactual needs the incumbents' scores. The second carries `margin: None`
+and the reason, **never a margin of zero** and never silently omitted.
+
+**A PROPERTY OF THE SCHEDULER FOUND BY RUNNING THE GATE, NOT BY READING IT.** The
+MC gate's first margin invariant asserted the margin is never negative. It went
+**RED on the clean run — and the module was right, the invariant was wrong.**
+`schedule` recomputes every score through `rho_after_fill` after each addition,
+so a winner's score is the one it had when it was taken while a remainder's is
+the one it had at the end; a remainder can therefore end ABOVE a candidate
+already given a slot. That is a real statement about the fill ORDER and clamping
+it to zero would have hidden it. The derivation keeps the negative margin and
+makes it EXPLAIN itself on the row, and the invariant is that it does so. Same
+lesson as addendum 456's walker repair arriving from the other direction: there
+the check's claim about itself was false, here my own check's claim about the
+code was false, and in both cases running it rather than reading it settled it.
+
+**BUILT: `adaptive_apex/testing/allocator_counterfactual.py`.** `derive` gives,
+per slot class, the filled candidates with scores, the lowest filled score,
+whether the class was contested, the near misses ordered by score with each
+one's counterfactual / margin / reason, the closest margin, the underivable
+count, and the counts of pinned / parked / ineligible — which did not lose a
+contest and so never appear as near misses. `prose_variation` counts the distinct
+values across batches and calls the field `constant` only with two or more
+batches to compare. `summarise` reads an empty batch set as an explicit absence:
+*an absent batch is not an allocation that went well*. **The derivation never
+reads `counterfactual_allocation`** — deriving from the constant would import the
+defect — and a pin proves the same table with two different prose values derives
+identically.
+
+**VERIFICATION.** `tests/test_allocator_counterfactual.py` — **18 pins**,
+including one asserting the live store STILL carries no batch, so if one ever
+appears this build's planted proof is re-read against the real thing rather than
+trusted, and one running the derivation over a row produced by the REAL
+`write_batch` rather than a shape the test invented.
+`scripts/mc_allocator_counterfactual.py` — 400 random worlds, six invariants
+(partition · the uncontested split · margin within its own class · no score no
+margin · constant prose · blindness to the prose), **MC GREEN** with **1,416
+derivable and 1,476 underivable** near misses across the worlds so both branches
+are heavily exercised. **Five plants, every one RED**: zero-margin 253/400,
+cross-class 248/400, unscored 160/400, prose-blind 1/400, prose-read 400/400.
+
+**STATED LIMITATIONS.** Nothing is proved on a real batch because there is none;
+every figure is from planted worlds, and the live-store pin is what turns that
+from an assumption into a tripwire. The incumbent contest stays UNDERIVABLE and
+is reported as such. **The constant prose is NOT changed** — detecting it and
+replacing it are two acts, and replacing it means deciding what the scheduler
+should write instead, which is the same caller-contract question; the derivation
+stands beside the field rather than overwriting it. Nothing is emitted: the
+allocator has no batch to show, so a key would render an absence.
+
+RULINGS: none raised and none needed. The incumbent-score gap is a caller-contract
+change to `schedule` and is recorded for its own act, not resolved here; no
+threshold or figure in this build is tunable, and the one invariant that proved
+wrong was my own gate's and was corrected against the code rather than the code
+against it.
+
+FILES. `adaptive_apex/testing/allocator_counterfactual.py` (new),
+`tests/test_allocator_counterfactual.py` (new, 18 pins),
+`scripts/mc_allocator_counterfactual.py` (new, 6 invariants and 5 plants),
+`MILESTONE_LEDGER.md` (this addendum). In the charter repo, committed
+separately: `research/R-F18-allocator-counterfactual.md` (new) and
+`research/UI_BUILD_ORDER.md` (addendum 46). No existing module in this repo is
+touched: `adaptive_apex/testing/scheduler.py` and
+`adaptive_apex/testing/telemetry_store.py` are read and quoted, not changed.
