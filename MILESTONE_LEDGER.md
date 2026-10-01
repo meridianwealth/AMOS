@@ -58151,6 +58151,8 @@ estate has ever produced."* **So `G09`'s done-when rests on a GOVERNANCE ACT and
 on calendar time, in that order** — neither of which is engineering's, and
 neither of which appears in the row's own `Blocked on` cell. Recorded here
 rather than acted on.
+
+
 ## Addendum 486 — "ENOUGH EVIDENCE" for a published prior to give way to the estate's own look ledger, researched and measured: enough has two parts and the order matters — first the evidence must be INFORMATIVE (the cells must differ by a homogeneity test, which a coin screen never passes), and only then does it count, as a robust mixture in which the published prior is worth thirty effective looks, so a right prior is held (0.8 premature phases in twenty), a prior wrong by 0.3 is corrected in about ten phases of twenty looks, a decayed cell is re-learned in five, and under the estate's coin screen the prior is kept at full ordering quality (0.99) where every ungated rule throws it away for noise (0.01 to 0.53) (2026-10-01)
 
 **SUITE: unchanged from 447 — no test file touched; one script and two artifacts added.**
@@ -58269,3 +58271,226 @@ confirm. None raised.
 FILES. `scripts/mc_prior_update.py` (new); `artifacts/mc_prior_update.json`,
 `artifacts/mc_prior_update_plant_shuffle.json` (new); `MILESTONE_LEDGER.md` (this
 addendum).
+
+## Addendum 487 - `G09`'s GOVERNANCE BLOCKER SELF-RESOLVED under Hussain's delegation: no act is needed, NOT SURE is an OUTCOME and not a trial KIND - and the cost PRE-SCREEN I was going to build is REFUTED by my own Monte Carlo (2026-10-01)
+
+**Delegated by Hussain in session: *"solve any rulings you may need to solve on
+your own with proper research."* Researched primary-source first with a contrary
+source, reconciled against the code and the vault, break-tested, and one half of
+my own proposal did not survive the break-test and is dropped.**
+
+### THE RULING, AND IT DISSOLVES ON THE CODE
+
+`G23 CP-RELOOK`'s register cell (addendum 446) held that R6's third verdict
+needed a governance act: *"`adaptive_apex/research/judge.py`'s state vocabulary
+has no NOT-SURE member, and `adaptive_apex/research/trial_registry.py`'s
+`TrialType` is a closed enum whose widening is declared a governance act."*
+
+Checked against the code rather than taken from the document, and **it does not
+apply:**
+
+* **`TrialType` enumerates the KIND OF ACT** — episode, sweep variant, pilot
+  adjustment, estimator config, phase re-ruling, held-out batch. A trial's
+  ANSWER is `Trial.result_summary`, which is **free text**, `None` until
+  resolved, with no enumerated vocabulary anywhere. **A cost-abstained cell is
+  still an EPISODE; NOT SURE is an outcome.** Nothing is widened.
+* **The NOT-SURE SHAPE IS ALREADY BUILT AND PINNED**, one module over.
+  `research/robustness_gate.py`'s `DoorState.CANNOT_EVALUATE` is
+  *"Evaluated-and-unknowable, with the reason stated. **Not a pass and not a
+  fail**"*, and `GateVerdict` deliberately omits a `passed` field because *"a
+  caller writing `if gate.passed` would collapse CANNOT_EVALUATE into one of the
+  other two by accident."* The cell was right about `judge.py` and wrong that
+  the concept was absent.
+* **AND THE HURDLE IS NOT COMPUTED FROM THAT ENUM.** `TrialType`'s own docstring
+  claims *"the deflation hurdle is computed from this list, so widening it
+  silently changes every score the estate has ever produced."*
+  `research/deflated_sharpe.py` computes it as
+  `effective_count(len(trial_returns), rho)` — **the correlation-adjusted count
+  of trials that have RETURN SERIES.** Widening the enum would change no score;
+  registering a trial *with a return series* is what changes one. A contradiction
+  between two owners is the finding (R4 clause a), and the docstring is the one
+  that is wrong: it was written to protect the COUNT and over-stated by naming
+  the enum.
+
+**So `G09` needs no governance act.** Recorded as SELF-RESOLVED.
+
+### THE RESEARCH, GRADED, PRIMARY SOURCES FIRST
+
+* **A — Bourgon, Gentleman & Huber (2010), PNAS.** Peer-reviewed, and shipped
+  for fifteen years in Bioconductor's `genefilter`/`DESeq`, so replicated in
+  use. Filter/test pairs *"that are independent under the null hypothesis but
+  correlated under the alternative can substantially increase the efficiency of
+  experiments"*, by *"filtering out tests that have no or little chance of
+  showing significant evidence **without even looking at their test
+  statistic**"*. Variance-filtering before a t-test gave **50% more
+  discoveries**. Their own caveat, which is the load-bearing half: *"some
+  filter/test statistics pairs may lead to loss of type I error control."*
+* **A — Harvey, Liu & Zhu (2016), RFS.** Every tried test counts; because
+  unpublished failures are unobserved the TRUE number of tests exceeds the
+  visible count, so the hurdle is higher still (t > 3.0).
+* **A, and it argues the other way on cost — Patton & Weller (2020), JFE
+  137(2) 515–549.** Extends Fama-MacBeth to compare paper returns against what
+  mutual funds actually achieved: after implementation costs, typical funds earn
+  **low returns to value and no returns to momentum.** Costs bite.
+* **B, the contrary to that, and SAY WHAT THEY ARE SELLING — Frazzini, Israel &
+  Moskowitz, "Trading Costs".** $1.7 trillion of live execution across 21
+  developed equity markets over 19 years: real costs **less than a tenth** of
+  academic estimates, and the anomalies *"robust, implementable, and
+  sizeable"*. **The authors are AQR, who sell value, size and momentum factor
+  funds, and that conclusion is directly favourable to the product.** Graded B
+  and allowed to SHAPE, not decide.
+
+**Reconciled rather than ranked.** Both cost papers are about institutional
+equity factor portfolios traded by a desk with a broker network. The estate's
+case is a retail taker on Kraken's own book, where its own measurement
+(addendum 479, grade D) spans **0.02 to 13,214 bps — a 660,000x range**.
+Neither transfers, so direction comes from the A-grade paper (costs bite) and
+magnitude from our own measurement. Frazzini's one surviving contribution is a
+warning that a quoted-spread model overstates what a *patient* trader pays — and
+the estate has already measured that for itself (addendum 476: a resting order
+fills 85.4% in 60 s, drift-neutral **−0.33 bps against a 40 bps saving**), so
+the B source is already represented by D evidence.
+
+### THE BREAK-TEST: may alpha be divided by the SURVIVORS?
+
+That is the ruling made measurable. `scripts/break_cost_screen_selection.py`,
+on the estate's own cost distribution, under a TRUE null, FWER as the fraction
+of worlds with at least one rejection:
+
+| arm | selection | divisor | FWER | |
+|---|---|---|---|---|
+| A | none | α/200 | **0.0565** | calibrated on α |
+| B | cheapest by VENUE cost | α/50 | **0.0490** | at/under α |
+| C | largest EDGE minus cost | α/50 | **0.1865** | **3.8× α** |
+| D | C's cells | α/200 | **0.0520** | at/under α |
+
+α = 0.05, bar = α + 3 s.e. = 0.0646. **Stable on three seeds** (B 0.047–0.049,
+C 0.172–0.187, D 0.045–0.052) and **C inflated in all six robustness settings** —
+keep 10% (**0.3380, 6.8× α**), keep 50%, candidates 50, bars 250, cost-vol
+rho 0.8, alpha 0.01.
+
+**So the multiplicity question is answered twice.** A filter on cost alone may
+divide by its survivors; a filter that compares the EDGE to the cost may not,
+and **the divisor is the entire defect** — D fixes C exactly, on the same cells.
+Which is Harvey-Liu's requirement reached from the other direction.
+
+### AND MY OWN PROPOSAL IS REFUTED — THE PRE-SCREEN IS DROPPED
+
+I intended a second door: drop a cell before testing when the instrument is too
+dear, and claim the survivor divisor. Arm B licenses the divisor. **The POWER
+half does not transfer.** Measured as TRUE DISCOVERIES per world:
+
+| edge | test | A | B | |
+|---|---|---|---|---|
+| 0.02 | gross | 0.263 | 0.200 | no gain |
+| 0.05 | gross | 1.798 | 1.238 | no gain |
+| **0.05** | **net** | **0.058** | **0.090** | **GAIN 1.55×** |
+| 0.10 | gross | 21.885 | 10.057 | no gain |
+| 0.20 | net | 61.585 | 28.250 | no gain |
+
+Bourgon's gain appears in **one narrow band** and reverses everywhere else.
+The reason is their condition's second half: the filter must be *correlated with
+the statistic under the ALTERNATIVE*. In their setting most hypotheses are null,
+so a filter discards mostly-nothing; in ours every instrument carries a
+comparable edge, so **discarding three quarters of the candidates discards three
+quarters of the chances.** A cost pre-screen here would lose discoveries to buy
+a hurdle reduction the estate does not need.
+
+**Dropped, per the method's own rule — a fix that cannot be made honest is
+dropped.** `tests/test_cost_abstain.py` pins that no pre-screen entry point
+exists, so re-adding one means reading this reason first.
+
+**TWO OF MY OWN DESIGN ERRORS, recorded at the lines they explain:**
+1. The first spelling tested NET returns, where a 160 bps floor at one round
+   trip per 21 bars gives a per-bar drag of 0.0076 against a vol of 0.005–0.030.
+   The null was deeply true everywhere and **every arm came back at FWER ≈ 0**
+   (A 0.0000, B 0.0007, C 0.0020) — the experiment could not see the effect it
+   existed to measure. Visible only in one robustness row at trips/bar 1/60,
+   where C was 5.5× A.
+2. Power measured as "any rejection" made arm A look stronger for a reason that
+   has nothing to do with filtering: **A gets 200 chances to B's 50.** That is
+   sample size, not the filter. Re-measured as true discoveries.
+
+### WHAT WAS BUILT — TWO MODULES, EACH SHIPPABLE ALONE
+
+**Step 1 — `cost_coverage` can SEE the venue-measured store.** Its own docstring
+promised *"`G09` becomes buildable the day coverage is non-zero, and the estate
+can see that day arrive rather than discover it."* **The day arrived on
+2026-10-01 and it could not see it:** coverage reported **0 of 120 priceable
+(0.0%)** and printed *"ZERO … `G09` cannot gate on a cost block that no row
+has"*, while all **105** rows of `data/health/per_instrument_cost.jsonl` were
+targeted instruments. The evidence had landed in a different store.
+
+A fourth status `MEASURED`, **strictly junior to `PRICED` and consulted only
+where the registry refuses** — a ratified bitemporal schedule is not one day's
+observation. `priceable` still means registry-priceable so no caller's gate
+widens by accident; `costed` is the opt-in; `can_answer_r6` is separate again,
+because **a cost is not a BAND.** Measured after: **105 of 120 MEASURED
+(87.5%)**, the gap from 120 to 15 (11 equities, 4 crypto), and **0 of 120 can
+answer R6** — which is the honest successor to the ZERO sentence and names
+exactly what `G09` still waits on.
+
+**Step 2 — `adaptive_apex/research/cost_abstain.py`, R6's third verdict.** Three
+states on `DoorState`, no new vocabulary. Two CANNOT_EVALUATE reasons kept
+structurally apart: `INSIDE_BAND` is about the STRATEGY, `BAND_UNRESOLVED` is
+about the MEASUREMENT, and conflating them would turn "we have not asked" into
+"we asked and could not tell". A bare number is refused as a band; there is no
+`passed` shortcut; and `counts_as_trial` is an unconditional property with the
+FWER measurement in its docstring and a pin that no construction returns False.
+
+### THE SEVEN-ITEM CHECK BEFORE ADOPTING
+
+* **reused holdout** — none involved; the verdict reads a cost band and an edge
+  already estimated.
+* **hindsight labels** — the band must not be fitted to the window the edge was
+  measured on; that is why a bar-derived spread estimator is not a permitted
+  band source and the venue-measured store is.
+* **small N per cell** — the binding case, and it composes: addendum 485's fold
+  refuses a width from samples that never moved, so a thin measurement yields
+  `BAND_UNRESOLVED` rather than a narrow band.
+* **uncounted trials** — the central question, measured above and answered
+  unconditionally in code.
+* **cost differences** — the subject.
+* **a settled ruling it re-opens** — none. Hussain's `G09` route ruling
+  (per-instrument, tier-recorded) is USED; KC4's Hansen SPA is untouched; §18's
+  `effective_count` is untouched; no threshold value moves. It CORRECTS a false
+  claim in a docstring, which is not a ruling.
+* **an existing module it duplicates** — checked and built ON rather than
+  beside: `DoorState` supplies the vocabulary, `cost_surface.CostBand` the band
+  surface (`MeasuredBand` presents the same one so neither `cost_verdict` nor a
+  caller can tell them apart), `cost_coverage` the coverage question, and
+  `G23 CP-RELOOK` keeps the parking and re-look, which this module does not do.
+
+### WHAT `G09` STILL WAITS ON — AND IT IS NOT A RULING
+
+**A resolved cost width per instrument.** The samples must be spaced far enough
+apart for the touch to move, which is sessions and days (addendum 485). The
+public book needs no key; only the fee-tier refresh does, and the tier is on
+record. **The governance act named in `G23`'s cell is resolved here and does not
+block it.**
+
+SUITE: recorded in a dated note below, appended when the full run completes -
+the figure is not written here before it is measured.
+
+RULINGS: **`G09`'s governance blocker is SELF-RESOLVED** under Hussain's
+delegation of 2026-10-01, on the basis above: `TrialType` is not widened by an
+outcome, the hurdle is computed from trials with return series and not from the
+enum, and the three-state vocabulary already exists and is pinned. Nothing is
+reserved to an external authority here. **Raised and NOT taken:** whether the
+105 measured figures should be REGISTERED into `cost_registry` remains addendum
+479's declined act, still wanting more days and the per-sample dispersion that
+addendum 485 built the retention for.
+
+FILES. `adaptive_apex/prospecting/cost_coverage.py` (`MEASURED`,
+`measured_index`, `costed`, `can_answer_r6`, and the report line that stops
+saying ZERO), `adaptive_apex/research/cost_abstain.py` (new),
+`scripts/break_cost_screen_selection.py` (new — the break-test),
+`tests/test_cost_coverage_measured_store.py` (new),
+`tests/test_cost_abstain.py` (new), `MILESTONE_LEDGER.md` (this addendum).
+`adaptive_apex/research/trial_registry.py`,
+`adaptive_apex/research/deflated_sharpe.py`,
+`adaptive_apex/research/robustness_gate.py` and
+`adaptive_apex/execution/cost_surface.py` are read and quoted, **not changed** —
+including `TrialType`'s docstring, whose claim is corrected on this ledger and
+not edited in place, because the enum is governance-adjacent and the correction
+is a statement about the mechanism rather than a change to it.
