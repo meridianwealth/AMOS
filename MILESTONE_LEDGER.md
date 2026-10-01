@@ -56272,3 +56272,67 @@ to shorten the window, not to widen the care: append the addendum, run the
 suite, and commit the ledger FIRST and separately, before the code.** On this
 session's evidence the window was about fifteen minutes wide — the length of a
 suite run — and that was enough.
+
+## Addendum 472 — `F18` follow-on: there is NO CALLER to change — `testing.scheduler.allocate` has never been invoked in production, so the incumbent requirement is STATED AT THE SEAM instead, and "implemented but never invoked" is a state F17's mechanism cannot see (2026-10-01)
+
+**Addendum 462 recorded F18's one real gap as "a change to the scheduler's
+CALLER contract, not a line in the scheduler". Measured before building it:
+there is no caller.**
+
+`grep` across `adaptive_apex/` and `scripts/` finds exactly one importer of
+`adaptive_apex/testing/scheduler.py`'s `allocate` — **`tests/test_scheduler.py`**.
+(`run_prospecting --allocate` is the PROSPECTING focus allocator, a different
+mechanism, and was checked rather than assumed.) **The deployment scheduler is
+built and has never run.** That is consistent with everything already on the
+record: zero `ALLOC-` batches in `data/tester/telemetry.jsonl`,
+`adaptive_apex/health/allocator_learning.py` grading its questions SKIPPED
+*"until the first batch exists"*, and component 43 carrying no artifact path in
+addendum 462's own measurement.
+
+**SO THE BUILD WAS NOT TAKEN, and the reason is not caution.** Changing
+`allocate`'s signature now would be designing against an imaginary caller: the
+shape the incumbents should arrive in depends on what the eventual caller has,
+and nothing has it yet. **The honest act is to put the requirement where the
+future caller will meet it**, which is `allocate`'s own docstring at the seam:
+
+* `incumbents` arrives as `slot_class -> [strategy_id]` — **IDs only, with no
+  scoreable candidate behind them** — so no incumbent is ever scored at decision
+  time;
+* the consequence is already on the record — `counterfactual_allocation` is an
+  unconditional literal claiming the top remainders *"would have challenged the
+  incumbents"*, a contest the batch row **cannot** evaluate even in principle;
+* **whoever first wires this should pass incumbents as scoreable `Candidate`s
+  and record them with `outcome="incumbent"` and their score**, so the contest
+  is derivable on day one rather than discovered missing after the first batch;
+* `adaptive_apex/testing/allocator_counterfactual.py` already derives everything
+  the table DOES support and reports that contest as UNDERIVABLE with this
+  reason — it becomes derivable the moment incumbents carry scores.
+
+**TWO PINS HOLD IT THERE**, because a requirement in a docstring is exactly the
+kind of thing that rots: one asserts the seam states why the contest is
+underivable, what the caller must record, and that the function has no
+production caller today; the other asserts **the derivation's reason and the
+seam's requirement name the SAME cause**, so one cannot drift from the other.
+
+**A FINDING FOR F17, recorded here rather than re-opening it (it is CLOSED,
+addendum 465).** The scheduler is a component that **has code and has never been
+invoked** — and F17's mechanism cannot see that state. It links modules to
+components by store references and label citations, both of which are satisfied
+by code that exists; neither looks at **call sites**. So
+`COMPONENT IMPLEMENTATION (F17)` will never list component 43, and it is right
+not to — the code is there. **"Implemented but never invoked" is a third state,
+beneath both "graded" and "has an implementing module", and nothing in the
+estate measures it.** Stated as a limitation of the F17 line rather than built:
+whether a never-invoked component is a defect or a correct not-yet is the
+operator's call, and the creation and tester loops are full of mechanisms
+deliberately waiting on evidence.
+
+RULINGS: none, and none needed. Not building against an absent caller is an
+engineering judgement with its reversing condition stated: the requirement
+becomes a build the day something wires `allocate`. The F17 limitation is
+recorded, not escalated — F17 is closed and this does not re-open it.
+
+FILES. `adaptive_apex/testing/scheduler.py` (the stated requirement on
+`allocate`'s docstring — **no signature or behaviour change**),
+`tests/test_allocator_counterfactual.py` (two pins, 20 → 22),
+`MILESTONE_LEDGER.md` (this addendum).
