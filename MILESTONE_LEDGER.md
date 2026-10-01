@@ -57666,3 +57666,118 @@ the daemons moved between the two runs. The one remaining failure,
 `test_opportunity_disposition::test_the_live_replay_shows_fifteen_at_detection_not_twenty_two`,
 is the 15-vs-16 replay the first handover named as not ours. **No test
 regressed**, and no suite figure here was written before it was measured.
+
+## Addendum 483 - `F32b` BUILT: one data revision is ONE lesson, forever - and the sharper measurement is that F20's dedupe was never the gap, the ID SPACE was (2026-10-01)
+
+**Addendum 478 named this and left it for its own act, correctly: it changes the
+lesson id space, which F20 and F21 had just worked, and it should not have
+ridden on a monitor repair. Taken here as that act.**
+
+**THE PREMISE HOLDS EXACTLY, which is worth saying after four rows in a row
+whose premise did not.** `data/forward/lessons.jsonl` carries **427
+`data_revision` rows across 15 distinct lesson ids**, every one
+`T0-PARITY-S-BG-7685-<a run day>`, for the **single flip**
+`{"date": "2026-09-11", "recorded": 1, "recomputed": 0}`. Reproduced on HEAD
+before anything was changed.
+
+### THE SHARPER MEASUREMENT: the dedupe WORKS, and that is the point
+
+478 read the split as *"F20's dedupe capped the re-FILINGS (423 REAL, 4 SEEN)
+but could not collapse the ids"*. True in outcome, and the per-id counts say
+something stronger:
+
+| lesson id suffix | REAL | SEEN |
+|---|---|---|
+| 09-12, 09-13, 09-15, 09-16, 09-17 | 34, 36, 20, 27, 31 | 0 |
+| **09-18** | **88** | 0 |
+| 09-20, 09-21, 09-22, 09-23, 09-24 | 17, 30, 15, 24, 23 | 0 |
+| 09-25 | 75 | 1 |
+| **09-28, 09-29, 09-30** | **1, 1, 1** | **1, 1, 1** |
+
+**420 of the 423 REAL rows are LEGACY** — written by the pre-F20 code that
+appended unconditionally. **Every id minted since F20 landed on 2026-09-28
+reads REAL exactly once and SEEN after**, which is the dedupe working perfectly.
+So the dedupe was never the remaining gap: with it in place the estate was
+still minting **one new id, and therefore one new REAL lesson, per day, for
+ever**, because an id keyed on the run day is a genuinely different id every
+run. Three days, three ids, three lessons, one flip.
+
+### WHAT WAS BUILT
+
+`t0_parity.run_parity` now keys the lesson id on the **FLIPPED DATE** —
+`T0-PARITY-{strategy_id}-{flip_date}` — and files **one lesson per flipped
+date** rather than one per run carrying a count. One revision event is one
+lesson however many cycles run; a second revision on a different date gets its
+own lesson, closable on its own evidence, instead of being averaged into
+`len(flips)` inside somebody else's statement. The row also carries
+`flipped_on` explicitly, so the identity is readable and not only inferable
+from the id.
+
+### THE DESIGN DECISION, AND THE HAZARD IT AVOIDS
+
+**The lesson's `date` is deliberately NOT moved back to the flip date.** This
+is the whole of the care in this build and it is pinned in both directions.
+
+`adaptive_apex/testing/lesson_resolution.py`'s rule, verbatim from its own
+table: *"a later T0 parity row for the strategy reads PARITY_OK (t0_parity
+data_date after the lesson)"*. The comparison is against the lesson's `date`,
+and `t0_parity.REVISION_WINDOW` is **30 bars** — so a flip can be discovered up
+to thirty bars after it happened, by which time PARITY_OK rows dated after the
+flip already sit in the ledger. **A lesson dated at the flip would be closed
+immediately by rows written before anyone noticed the revision**, and the
+estate would record a lesson learned on evidence that predates learning it.
+
+So: **the id carries the identity, the date carries when the estate learned.**
+The pin
+`test_the_lesson_date_is_the_detection_date_not_the_flip` asserts the shipped
+lesson does NOT resolve on that stale evidence, and then writes the
+counterfactual — the same lesson dated at the flip — and asserts it DOES. The
+second half is what makes the first a measurement rather than a hope.
+
+### WHAT THIS DOES AND DOES NOT CHANGE IN THE RECORD
+
+Nothing is edited or deleted: the ledger is append-only and the 15 legacy ids
+stay exactly where they are. They remain closable by the unchanged rule, so
+when the re-base runs they close together with the new one. From the next cycle
+the id space **stops growing**: one id, `T0-PARITY-S-BG-7685-2026-09-11`, REAL
+once and SEEN thereafter.
+
+**F32b DOES NOT CLOSE F32.** The re-base is still Hussain's act and still
+waiting since 2026-09-13 — fix class D, addendum 478 (b), and the command is on
+the record there. F32b only stops one unreachable condition from minting a
+fresh lesson every night while it waits.
+
+### PINS, and the world the gate found wrong in ITSELF
+
+`tests/test_t0_parity_lesson_identity.py`, 6 tests: one revision is one lesson
+across many cycles and the id carries none of the run days; the id names the
+flip and the row records it; two revisions on different dates are two lessons;
+**the detection-date pin above, in both directions**; a clean run files nothing;
+a second cycle on the same day files nothing new.
+
+MC gate `scripts/mc_t0_parity_lesson_identity.py` — 300 worlds, 5 invariants, 2
+plants, GREEN on seeds 20261001, 7 and 31337; `--plant-rundate-key` RED on I1
+and I3, `--plant-flipdate-lesson-date` RED on I4.
+
+**The clean gate first went RED on I4 in 52 of 80 worlds, and the world was
+wrong rather than the code:** it seeded the recorded parity history across the
+WHOLE span, which put PARITY_OK rows in the future of every later cycle — rows
+are appended as days pass, so that state cannot exist. The history now runs to
+the first cycle's data date and no further. Recorded at the line it explains,
+because a fixture that cannot happen makes a gate's RED meaningless in exactly
+the direction that looks like diligence.
+
+SUITE: recorded in a dated note below, appended when the full run completes -
+the figure is not written here before it is measured.
+
+RULINGS: none raised and none needed. No threshold, scenario or resolution rule
+was changed - `lesson_resolution` is read and quoted, not touched, and the
+decision it depends on is the one already with Hussain.
+
+FILES. `adaptive_apex/testing/t0_parity.py` (`run_parity` - the flip-keyed id,
+one lesson per flip, `flipped_on`, and the comment recording why the lesson's
+`date` stays at detection), `tests/test_t0_parity_lesson_identity.py` (new),
+`scripts/mc_t0_parity_lesson_identity.py` (new), `MILESTONE_LEDGER.md` (this
+addendum). `adaptive_apex/testing/lesson_resolution.py`,
+`adaptive_apex/testing/lesson_filing.py` and `scripts/t0_rebase.py` are read
+and quoted, **not changed**. No data file was written by hand.
