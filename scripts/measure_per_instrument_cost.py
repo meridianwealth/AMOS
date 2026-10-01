@@ -67,15 +67,32 @@ def kraken_usd_pairs() -> dict:
     return out
 
 
-def read_tier(run_on: str) -> FeeTier:
-    """The account's Kraken standing, once per run. Refuses if unmeasured."""
+def read_tiers(instruments, run_on: str) -> dict:
+    """`{instrument: FeeTier}` — the account's standing PER PAIR.
+
+    **Was `read_tier`, which read BTC-USD once and stamped every instrument.**
+    Measured 2026-10-01: Kraken prices stablecoin pairs at taker 20.0 / maker
+    20.0 against 80.0 / 40.0 for the rest, so one pair's rate is not the
+    account's rate. The earlier claim that the fee has no instrument variation
+    was an artefact of that stamp.
+
+    A pair the venue returns no fee for is ABSENT from the result and is skipped
+    by the caller. **It is never given another pair's rate**, which is the defect
+    this replaced.
+    """
     env = secret_env.from_env_file()
     rows = vfm.kraken_trade_volume(
         api_key=env["KRAKEN_API_KEY"], api_secret=env["KRAKEN_API_SECRET"],
-        instruments=["BTC-USD"], run_on=run_on)
+        instruments=list(instruments), run_on=run_on)
     if not rows:
         raise PerInstrumentMisuse("TradeVolume returned no rows")
-    return FeeTier.from_trade_volume_row(rows[0])
+    out = {}
+    for row in rows:
+        try:
+            out[str(row.get("instrument"))] = FeeTier.from_trade_volume_row(row)
+        except PerInstrumentMisuse:
+            continue                      # unmeasured: absent, never borrowed
+    return out
 
 
 def main(argv=None) -> int:
@@ -87,16 +104,24 @@ def main(argv=None) -> int:
     p.add_argument("--out", default=OUT)
     a = p.parse_args(argv)
 
-    tier = read_tier(a.on)
-    print(f"fee tier read: taker {tier.taker_bps} maker {tier.maker_bps} bps · "
-          f"30d volume {tier.volume_30d:,.2f} {tier.volume_currency} · "
-          f"next {tier.next_fee_bps} bps at {tier.next_volume:,.0f} "
-          f"(distance {tier.as_record()['distance_to_next_tier']:,.2f})")
-
     targets = json.load(open(TARGETS, encoding="utf-8"))["rows"]
     crypto = [r["instrument"] for r in targets if r["asset_class"] == "crypto"]
     if a.limit:
         crypto = crypto[:a.limit]
+
+    tiers = read_tiers(crypto, a.on)
+    by_rate = {}
+    for inst, t in tiers.items():
+        by_rate.setdefault((t.taker_bps, t.maker_bps), []).append(inst)
+    print(f"fee tiers read PER PAIR: {len(tiers)} of {len(crypto)} priced by the "
+          f"venue")
+    for (tk, mk), insts in sorted(by_rate.items()):
+        print(f"  taker {tk} / maker {mk} bps: {len(insts)} pair(s)"
+              + (f"  e.g. {insts[:3]}" if len(insts) < len(tiers) else ""))
+    unpriced = [i for i in crypto if i not in tiers]
+    if unpriced:
+        print(f"  NO FEE RETURNED for {len(unpriced)}: {unpriced[:6]} — these are "
+              f"SKIPPED, never given another pair's rate")
     pairs = kraken_usd_pairs()
 
     rows, absent, failed = [], [], []
@@ -104,6 +129,10 @@ def main(argv=None) -> int:
         base = inst.replace("-USD", "").upper()
         pair = pairs.get(base)
         if not pair:
+            absent.append(inst)
+            continue
+        tier = tiers.get(inst)
+        if tier is None:
             absent.append(inst)
             continue
         spreads, samples = [], []

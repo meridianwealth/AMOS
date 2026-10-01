@@ -243,7 +243,9 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                       paper_shortfall_mean_bps: Optional[float],
                       cost_dial_bps: float,
                       pooled_shortfalls_bps: Sequence,
-                      own_shortfalls_bps: Optional[Sequence] = None) -> T2GateResult:
+                      own_shortfalls_bps: Optional[Sequence] = None,
+                      live_route_absent_reason: Optional[str] = None
+                      ) -> T2GateResult:
     """(a) T0 parity streak unbroken through T1; (b) paper trade count
     within the spec's expected range; (c) the strategy's paper shortfall
     is CONTAINED in the F28 cost dial — `abs(mean) + hw <= dial` with an
@@ -253,7 +255,21 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
     the former point test `abs(mean) <= dial` where it does not, named
     as such on the result; (d) T-R3/T-R12 CI gate on the pooled family x
     venue shortfalls. Pool BEFORE calling, per shortfall_ci_gate's own
-    contract. No returns anywhere (T-R11)."""
+    contract. No returns anywhere (T-R11).
+
+    **(e) A LIVE EXECUTION ROUTE MUST EXIST.** `G26 CP-FX-VENUE`, Hussain's
+    disposition of 2026-10-01: CHFSGD.FOREX and MXNZAR.FOREX are RESEARCH-ONLY —
+    they have no IBKR contract in any ordering and a synthetic would cost about
+    USD 16,000 a trade against a GBP 1,000 pilot ceiling. Before this, the four
+    criteria asked about parity, counts, containment and precision and **none
+    asked whether the instrument could be traded at all**, so such a strategy
+    could clear every one and promote to live money.
+
+    `live_route_absent_reason` is the caller's lookup
+    (`execution.live_route.live_route_absent_reason`) and it REFUSES the gate when
+    set, carrying the reason onto the result. It defaults to `None` so existing
+    callers are unchanged — and `None` means no RECORDED absence, never a verified
+    presence."""
     lo, hi = expected_trade_range
     ci = shortfall_ci_gate(list(pooled_shortfalls_bps),
                            cost_dial_bps=cost_dial_bps)
@@ -275,6 +291,8 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
         c_note = ("(c) is the legacy point test: the caller supplied no own "
                   "fills, so containment could not be asked")
     conditions["d_ci_gate"] = ci.met
+    # (e) `G26`: research-only instruments may never be promoted to live.
+    conditions["e_live_route_exists"] = live_route_absent_reason is None
     passed = all(conditions.values())
     failing = [k for k, v in conditions.items() if not v]
     return T2GateResult(
@@ -282,7 +300,9 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
         reason=(("T2 gate met on measured costs and parity alone (T-R3, "
                  "T-R11, T-R12)" if passed else
                  f"holding at T1: {', '.join(failing)}; {ci.reason}")
-                + f"; {c_note}"),
+                + f"; {c_note}"
+                + (f"; NO LIVE ROUTE: {live_route_absent_reason}"
+                   if live_route_absent_reason else "")),
         containment=containment)
 
 

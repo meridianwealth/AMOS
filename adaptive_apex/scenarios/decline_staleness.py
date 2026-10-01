@@ -1048,6 +1048,19 @@ VERIFIED_SURFACE = (
     #: counterfactual over a PUBLIC TAPE. It adds no input channel, no order
     #: type and no execution path, and every decline here is a claim about what
     #: Apex EXPOSES. Nothing it exposes changed.
+    #: ═══════ `execution/live_route.py` ARRIVES, 2026-10-01 ═══════
+    #: One module, from `G26 CP-FX-VENUE` on Hussain's signed research-only
+    #: disposition. Declines re-read by enumerating absent symbols (one:
+    #: `liquidity_regime:LiquidityRegime`, built and ratified scored) AND by
+    #: scanning tradeability vocabulary, because this module is about whether an
+    #: instrument can be traded and that is the one shape that could plausibly
+    #: have become scoreable. **17 hits, HARVEST NIL** - every one refers to
+    #: `runtime/tradeability.py`'s TradeabilityRegister, which already exists and
+    #: is scored on REAL instances (B1-3). That is tradeability as RUNTIME
+    #: SUSPENSION - a source going dark. This module is tradeability as VENUE
+    #: LISTING - whether a contract exists at all. Different facts, and no decline
+    #: names the second.
+    "execution/live_route.py",
     "execution/maker_fill_replay.py",
     #: ═══════ `execution/per_instrument_cost.py` ARRIVES, 2026-10-01 ═══════
     #: One module, from `G09 CP-FABRIC-COST` on Hussain's ruling. Declines

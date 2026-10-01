@@ -58494,3 +58494,135 @@ saying ZERO), `adaptive_apex/research/cost_abstain.py` (new),
 including `TrialType`'s docstring, whose claim is corrected on this ledger and
 not edited in place, because the enum is governance-adjacent and the correction
 is a statement about the mechanism rather than a change to it.
+
+## Addendum 488 — VENUE-SPECIFIC OR INSTRUMENT-SPECIFIC? **NEITHER — cost is COMPONENT-WISE**, and the break-test refuted my own answer AND found **44 of 103 rows I committed an hour earlier carry the WRONG MAKER FEE**. Plus `G26 CP-FX-VENUE` implemented on Hussain's signed research-only disposition (2026-10-01)
+
+Hussain, 2026-10-01: *"before the next one first do a proper research on if costs
+are more venue specific or instrument specific and which one is the most ideal. do
+a thorough research and break test"*.
+
+### THE ANSWER: EACH COMPONENT VARIES ALONG A DIFFERENT DIMENSION
+
+      component   dominant dimension            measured
+      FEE         venue x PAIR x account tier   400x across venues; 4x across
+                                                pair classes within Kraken;
+                                                38 vs 40 maker among ordinary alts
+      SPREAD      INSTRUMENT                    551,077x by instrument against
+                                                <=2.39x by venue
+      IMPACT      TIME                          26.87x day to day, one instrument
+                                                at one venue
+
+**Spread is instrument-dominant by FIVE ORDERS OF MAGNITUDE.** Within one venue,
+one tier, one day, the 103 Kraken instruments run 0.0240 to 13,213.7 bps. The only
+clean cross-venue point — CHFZAR, realtime on both sides — is 2.39x. AMD's 1.82x is
+DISCOUNTED because IBKR's side was DELAYED, so it measures staleness rather than
+venue.
+
+### THE BREAK-TEST REFUTED MY OWN FIRST ANSWER, AND THEN FOUND LIVE BAD DATA
+
+I reported *"the fee has zero instrument variation — all 105 read 80.0"*. **That
+was an artefact of my own method**: `measure_per_instrument_cost.py` read
+`TradeVolume` ONCE for BTC-USD and stamped that tier on every instrument, so the
+uniformity I observed was the stamp, not the venue.
+
+Queried PER PAIR, Kraken prices by pair:
+
+      BTC-USD / XRP-USD / PAXG-USD / JUNO-USD   taker 80.0  maker 40.0
+      USDC-USD / DAI-USD                        taker 20.0  maker 20.0
+      MLN-USD / LTC-USD / USDT-USD              NO FEE RETURNED
+
+And the part I did not expect, found only by running the fix: **the MAKER fee
+splits 38.0 against 40.0 among ordinary alts** — not an exotic stablecoin edge.
+
+**THE DAMAGE, in data I committed an hour earlier: 44 of 103 rows carried maker
+40.0 where the venue says 38.0**, and 2 more (MLN-USD, LTC-USD) carried a fee
+BORROWED from another pair because the venue returned none for them. **46 of 105
+rows wrong.** It was not harmless: `Y07` established the same day that maker
+pricing is worth ~40 bps a side, so the maker rate is load-bearing and a wrong one
+corrupts that saving directly.
+
+Re-measured after the fix: **103 rows, 59 at maker 40.0 and 44 at maker 38.0**,
+MLN-USD and LTC-USD now ABSENT rather than borrowing a rate, KIN-USD still refused
+for its one-sided book. All-in round trip p10 170.0 / median 194.9 / p90 513.0 /
+max 13,373.7 bps.
+
+**The fix refuses rather than substitutes.** A pair the venue will not price is
+skipped and named; it is never given another pair's rate, which is the defect
+itself and not a mitigation of it.
+
+### THE IDEAL MODEL: THE KEY IS RIGHT, THE NORMALISATION IS NOT
+
+`CostRegistry.resolve` keys on `(instrument_id, venue_id, account_class, side,
+size_usd, as_of_timestamp)` — the full cross product, which can express all three
+dimensions. **The key is correct and should not change.**
+
+What is wrong is that the FEE is COPIED rather than referenced. `commission_bps`
+is hardcoded in **nine** places, while `execution/account_fee_state.py` — whose own
+docstring calls it *"The only source of a rung"* — is referenced **once** in the
+whole registry.
+
+      with 2 kraken schedules   a tier move is a 2-place edit
+      with 105 (G09's route)    a tier move is 105 coordinated edits
+
+and the tier is **2,445.84 of 30-day volume** from moving. Nothing enforces that
+those edits happen together, which is R-002's shape — two sources of one truth —
+reappearing in the component the registry was built to centralise.
+
+**RECOMMENDED, surfaced not taken:** keep the key; make the fee a RESOLVED
+reference per `(venue, pair, tier)` rather than a literal per schedule. Spread and
+depth stay per instrument, where the 551,077x lives. Impact needs a TIME dimension
+that one effective-date range cannot hold — that is `G27`/`G28`'s territory and
+their evidence.
+
+### `G26 CP-FX-VENUE` — RESEARCH-ONLY, SIGNED, AND IT EXPOSED A GAP IN THE GATE
+
+Hussain signed **research-only** for CHFSGD.FOREX and MXNZAR.FOREX: strategies keep
+running and keep producing paper evidence, nothing may be promoted to live.
+
+**`t2_promotion_gate` had no mechanism for that.** Its criteria were (a) parity
+streak, (b) trade count, (c) containment, (d) the CI gate — **not one asked whether
+the instrument could be traded at all**, so a strategy on an instrument with no
+contract could satisfy every criterion and promote to live money. It now carries
+**(e) a live execution route must exist**.
+
+**A SEPARATE DECLARATION FROM `GROUP_B_RESEARCH_ONLY`, deliberately.** That tuple
+holds ICP/SUI/RENDER/DOGE on the same shape, but its ground is ARCH-06 §8's Sharia
+determination and it is keyed on crypto assets. These are fx pairs held back by a
+VENUE fact. One tuple answering both questions would leave a reader unable to tell
+which reason applied to which row.
+
+Two things guarded explicitly: **CHF.ZAR is NOT barred** — it exists, quotes
+realtime and measured 1.3082 bps the same day, so a blanket fx marking would have
+killed a tradeable instrument; and **paper is unaffected** — a barred strategy has
+every other criterion still evaluated and still met, so the 8 of 15 strategies on
+these crosses keep producing evidence where striking would have ended them.
+
+The gate parameter defaults to `None`, which is what allowed a criterion to be
+added to a live gate without moving any passing test. That creates a silent-pass
+risk if a runner omits it, so a pin asserts the RUNNER wires it — which a
+behavioural test on the gate cannot see.
+
+### THE DECLINE GUARD FIRED A THIRD TIME, AND THE THIRD CHECK WAS THE HARDEST
+
+`live_route.py` is about whether an instrument can be TRADED, which is the one
+shape that could plausibly have made a decline scoreable. Checked two ways:
+absent-symbol enumeration (one hit, `liquidity_regime:LiquidityRegime`, built and
+ratified scored) and tradeability vocabulary (**17 hits, harvest NIL**). Every one
+refers to `runtime/tradeability.py`'s `TradeabilityRegister`, which exists and is
+scored on REAL instances. **That is tradeability as RUNTIME SUSPENSION — a source
+going dark. This is tradeability as VENUE LISTING — whether a contract exists.**
+Different facts, and no decline names the second.
+
+RULINGS: **`G26` disposition RESEARCH-ONLY, signed by Hussain 2026-10-01.** RAISED
+and NOT taken: the fee's normalisation.
+
+FILES. `adaptive_apex/execution/live_route.py` (new — the declaration, each reason
+self-contained with its measurement and its arithmetic);
+`adaptive_apex/testing/promotion_judge.py` (criterion (e), additive);
+`scripts/t2_live_run.py` (the lookup wired);
+`scripts/measure_per_instrument_cost.py` (**the fee read PER PAIR; an unpriced pair
+is skipped, never lent another's rate**);
+`tests/test_live_route_research_only.py` (new, 15 pins);
+`adaptive_apex/scenarios/decline_staleness.py` (the third re-read);
+`data/health/per_instrument_cost.jsonl` (103 corrected rows);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`G26`).

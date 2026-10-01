@@ -58,6 +58,7 @@ from adaptive_apex.testing.shortfall_pool import (      # noqa: E402
     pool_shortfalls)
 from adaptive_apex.testing.promotion_judge import (     # noqa: E402
     t2_promotion_gate)
+from adaptive_apex.execution.live_route import live_route_absent_reason
 from adaptive_apex.testing.t2_live_gate import (        # noqa: E402
     LiveGateClosed, LiveGateMisuse, require_authority)
 
@@ -348,7 +349,14 @@ def main() -> int:
             # Item 12 (line 14): the strategy's OWN fills, so condition
             # (c) is containment with the anytime-valid width; the record
             # (both widths, the point test beside) lands on `pool.own`.
-            own_shortfalls_bps=fills)
+            own_shortfalls_bps=fills,
+            # (e) `G26 CP-FX-VENUE`, Hussain 2026-10-01: a RESEARCH-ONLY
+            # instrument may never be promoted to live. CHFSGD and MXNZAR have
+            # no IBKR contract in any ordering and a synthetic would cost ~USD
+            # 16,000 a trade against a GBP 1,000 ceiling. Paper is unaffected -
+            # the strategies keep running and keep producing evidence.
+            live_route_absent_reason=live_route_absent_reason(
+                str(s.get("instrument") or "")))
         pool_report = {
             "pool_key": list(key_of[sid]) if sid in key_of else None,
             "pooled_n": len(pooled),
