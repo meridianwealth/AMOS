@@ -807,3 +807,58 @@ Baseline: sweep GREEN, audit GREEN, dead_code GREEN, check_contract GREEN at
 passed / 7 skipped / 3 failed**, and all three failures are pre-existing and not
 this session's: the REG-36b seam-rate tripwire, the availability TRANSIENT
 tripwire, and the 15-vs-16 replay. Next: F26/F27 (yours), then F47 → F32/F34.
+
+*Dated close, 2026-10-01 (OneClick addenda 465, 470, 472 and the dated
+correction to 458):* **everything this session opened is now closed. Nothing is
+handed over half-built.**
+
+**F17 is RULED and CLOSED as refuted** (Hussain, verbatim: *"the useful half
+where the code for a component is missing is good. signing that"*). The fifty
+component receipts are **record** coverage, H35a stays unamended, and the signed
+half now prints nightly — `COMPONENT IMPLEMENTATION (F17): 18 of 50 spec
+components have NO implementing module…`. It **leads with the absence**, because
+all fifty carry a graded receipt every night and a component implemented by
+nothing still reads as graded; it **names** them so it is a work list, and it
+**files nothing** because that is the operator's call.
+
+**F14's three remaining crews: only ONE should have been wired.** §8 said "three
+crews, two lines each" and that was wrong twice. **PR wired** — and it stamps
+per CYCLE, the shape that was *wrong* for LO, because its day series counts ~25
+progress rows a day while LO's counts ~1,500 fabric acts. **Same mechanism,
+opposite correct answer, decided by the population and not by the pattern.**
+**MA refused**: its only day field spans 2022–2026, so it is a DATA date and
+coverage against it is meaningless however the stamp is written. **HE declined**:
+all 939 receipts a day are the nightly checkers and not one is a WATCH row, so an
+hourly series is one bucket at the daemon's scheduled hour — the schedule, not
+information — at ~50MB a year. **What would reverse each refusal is written
+down**, so neither gets re-litigated.
+
+**F18's follow-on: there was no caller to change.** `testing.scheduler.allocate`
+has exactly one importer and it is its own test — **the deployment scheduler is
+built and has never run**, which is why there are zero `ALLOC-` batches.
+Changing the signature would have been designing against an imaginary caller, so
+the requirement is **stated at the seam** with two pins, one of which asserts the
+derivation's reason and the seam's requirement name the same cause.
+
+**A third state nothing in the estate measures, found on the way:
+implemented-but-never-invoked.** F17's line links modules to components by store
+references and label citations — both satisfied by code that merely exists.
+Neither looks at **call sites**, so component 43 will never appear in the
+unimplemented list and is right not to. Recorded as a limitation, not escalated.
+
+**A new shared-tree trap, and the handover only warned about one direction.**
+*"Commit by explicit path list, never `git add -A`"* stops you sweeping up their
+files. It does **not** stop them sweeping up yours: the concurrent session's
+`44c9395` carried my addendum 470's text, because the ledger sat uncommitted in
+the shared tree for the fifteen minutes a suite run takes. **No care on your
+side can close that window — so shorten it: append the addendum, run the fast
+ledger tests, and commit the ledger FIRST and separately, before the code.**
+That is what 472 did.
+
+Final baseline: sweep GREEN, audit GREEN, dead_code GREEN, check_contract GREEN,
+walk GREEN both widths. OneClick suite **5,745 collected / 5,735 passed / 7
+skipped / 3 failed**, and **none of the three is this session's** — the ibkr
+what-if preview is the concurrent session's gateway-login work, the metamorphic
+seq failure is the known flake, and both PASS in isolation; the third is the
+15-vs-16 replay the first handover already named. Next: F26/F27 (yours), then
+F47 → F32/F34.
