@@ -993,3 +993,24 @@ OneClick ledger addendum **457**.*
 | **two numbering findings, both mine and both recorded** | **459 was already taken** — the number must be read in the SAME act as the write, not merely the same session. And the renumbered heading was first spelled `## Addendum ~~459~~ 462`, copying addendum **316**'s form — **which is invisible to the citation checker** (`citation_check.ADDENDUM_HEAD` is `^## Addendum (\d+)\b`, and a leading `~` does not match), so a renumbered addendum escapes verification and its number resolves to another entry. This entry puts the LIVE number in the heading and the struck one in the body. 316's heading is a pre-existing instance, not edited, now on the record |
 | **nothing emitted, nothing changed** | no `L.` key and no page change — the allocator has no batch to show, so a key would render an absence. `scheduler.py` and `telemetry_store.py` are read and quoted, **not changed**: detecting the constant and replacing it are two acts, and replacing it means deciding what the scheduler should write, which is the same caller-contract question |
 | Order from here | **the three named rows F17, F14, F18 are done.** Next: F26/F27 (yours) · F47 → F32/F34 · F12 · then the four learners and the ten-page walk. Open follow-ons from this session, each its own act: F14's three unwired crews (MA, PR, HE), F18's incumbent-score caller contract, and F17's one ruling |
+
+*Dated correction to addendum 46's order line, 2026-10-01 (read bottom-up —
+this supersedes it):* that line listed three follow-ons as open. **All three are
+now closed** — F17's ruling (OneClick addendum 465, ratified and the signed half
+printing nightly), F14's crews (470: PR wired, MA and HE refused with their
+measurements), F18's caller contract (472: there is no caller, so the
+requirement is stated at the seam). **The build order is NOT finished.** What
+remains, measured this date:
+
+| What | Whose | State |
+|---|---|---|
+| **F26** the dossier's report card never opens live | **Hussain** | DECISION — delete the section, or key it to something that exists |
+| **F27** the fixture's nine invented learner rows | **Hussain** | CR, folds into F22 — a fixture key is a contract key |
+| **F32** T0 parity RED | backend (mine) | **STILL OPEN AND WORSE in absolute terms: 15 of 192 rows `DEFECT_DATA_REVISION` today, against the row's 8 of 82** — the share improved (9.8% → 7.8%) while the count nearly doubled. The 230 filed lessons stay uncloseable until a day reads OK |
+| **F34** PRODUCTIVE 3-sigma bands stale | backend (mine) | measured values sit OUTSIDE their own bands (targeting 120 vs [38.95, 75.05]; fabric looks 10,860 vs [7,223, 10,740]; frontier 35 vs [26.5, 34.5]) |
+| **F47** the three unreliable series | waits on F32/F34 | the metric gate keeps the estate honest until the DATA fix lands |
+| **F12** the emitter's paused writer | conditional | DIAGNOSIS, not a defect — only if it recurs |
+| the four learners · the ten-page walk | later | after the above |
+
+**Next build, if nobody redirects: F32**, because F47 waits on it and its defect
+count is growing rather than holding.
