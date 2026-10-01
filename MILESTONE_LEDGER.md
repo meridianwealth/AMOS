@@ -57652,3 +57652,17 @@ and the eight row-count metric functions),
 `MILESTONE_LEDGER.md` (this addendum). No production health state was written
 by hand: `data/health/productive_baselines.json` is read only, and the
 increment series will be created by the nightly run.
+
+*Dated note under addendum 482, 2026-10-01, same day - the suite figure the
+entry above promised, now measured:* **5,815 collected / 5,807 passed / 7
+skipped / 1 failed**, against **5,801 / 5,791 / 7 / 3** before. The delta is
+**+14 collected, which is exactly the 14 tests added**, and +16 passed because
+TWO of the three prior failures now pass. Neither is mine and neither is a fix:
+`test_l_metamorphic::test_same_inputs_build_byte_identical_l_except_seq` is the
+documented flake - its own comment reads *"the pair flaked four times in four
+days and passed every time it was re-run"*, because the three loops write
+between the two builds - and `test_decline_staleness` reads live surface state
+the daemons moved between the two runs. The one remaining failure,
+`test_opportunity_disposition::test_the_live_replay_shows_fifteen_at_detection_not_twenty_two`,
+is the 15-vs-16 replay the first handover named as not ours. **No test
+regressed**, and no suite figure here was written before it was measured.
