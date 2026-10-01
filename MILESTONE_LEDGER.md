@@ -56253,3 +56253,22 @@ estate's own sampler); `data/health/ibkr_cost_previews.jsonl` (16 preview rows);
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`. **No
 production code changed here** — this is a measurement act, and the builds it
 enables are their own rows.
+
+*Dated provenance note on addendum 470, 2026-10-01:* its **text** was committed
+by the concurrent session's `44c9395` ("Gateway login: Y06 and Y04 answered…"),
+which swept `MILESTONE_LEDGER.md` out of the shared working tree while 470 sat
+in it uncommitted; its **code** is in `d1aa561` ("Addendum 470: F14 follow-on —
+PR wired, MA and HE REFUSED…"), whose own stat shows only two files because the
+ledger had already gone. Nothing is lost and nothing is wrong in the content —
+recorded only so `git log -- MILESTONE_LEDGER.md` cannot attribute 470 to a
+gateway-login session that had nothing to do with it.
+
+**The shared-tree hazard runs BOTH ways, and the handover only warned about one
+of them.** Its rule — *"commit by explicit path list, never git add -A"* —
+stops me sweeping up their files. It does not stop them sweeping up mine, and
+no care on my side can: between my append and my commit there is a window in
+which any concurrent `git add` of that path takes my text. **The mitigation is
+to shorten the window, not to widen the care: append the addendum, run the
+suite, and commit the ledger FIRST and separately, before the code.** On this
+session's evidence the window was about fifteen minutes wide — the length of a
+suite run — and that was enough.
