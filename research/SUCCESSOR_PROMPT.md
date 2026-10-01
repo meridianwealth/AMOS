@@ -862,3 +862,169 @@ what-if preview is the concurrent session's gateway-login work, the metamorphic
 seq failure is the known flake, and both PASS in isolation; the third is the
 15-vs-16 replay the first handover already named. Next: F26/F27 (yours), then
 F47 → F32/F34.
+
+---
+
+# SESSION HANDOVER — 2026-10-01, eighth session
+
+Everything is committed. The charter tree is clean; the OneClick tree carries
+only live daemon state, the concurrent session's files, and
+`Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx`, **which was already dirty when
+this session started** — it is not mine, leave it. Nothing is unpushed.
+
+## Start here, in this order
+
+1. **Run the six gates.** The walk baselines were re-recorded on 2026-09-30 and
+   again carry only ~2 days of tolerance. If the walk goes red, **read §2 of
+   this handover before attributing anything**.
+2. **Read `MILESTONE_LEDGER.md` bottom-up** for the newest `READY FOR NEXT
+   MILESTONE` / addendum. **The concurrent session reached 480 while I worked
+   and moved roughly 15 addenda in one session** — it is fast, and it is in both
+   repos.
+3. **Then take F34's build.** It is fully scoped below and in build order
+   addendum / OneClick addendum 480. It is the only thing queued for you.
+
+## 1. What is waiting on HUSSAIN — surface it, do not take it
+
+| | |
+|---|---|
+| **F32's re-base** | `python scripts/t0_rebase.py --strategy S-BG-7685 --date 2026-09-11 --recomputed 0 --reason "..." --by Hussain --on <date>` — fix class D. The mechanism was built 2026-09-13 and **has never been run**. Until it runs, c34 stays RED and 15 data-revision lessons cannot close |
+| **F26** | DECISION — the dossier's report card never opens live; delete the section or key it to something that exists |
+| **F27** | CR — the fixture's nine invented learner rows (a fixture key is a contract key) |
+| **CR-043/044/046/047/048** | signatures. **Nothing may reach the page until these are signed**, which is why this session emitted no `L.` key at all |
+
+## 2. THE HABIT THAT EARNED ITSELF FOUR TIMES — read this before anything
+
+**Four rows this session had a wrong premise, and in every case the bind was
+somewhere other than where the row put it.** This is not bad luck; it is how
+these rows are written.
+
+* **F17** — asked for a module↔component map. The receipts measure **records**,
+  not code, so the ladder it wanted cannot exist. Closed as refuted, ratified.
+* **F14** — said three crews of four lack an hour. **Two fields carry an hour
+  and both are DATA DATES**: `occurred_at` sits fourteen months ahead of its own
+  write date, `bg_failures.run_on` carries the data BAR's hour. A chart from
+  either would have plotted when the market was.
+* **F18** — said "the scheduler records prose". It records a **CONSTANT**, and
+  `candidate_table` already held the losers' scores, so the table was a
+  derivation. And there is **no caller** to change.
+* **F34** — said the bands are stale and should be re-based. **Every alarming
+  series is a cumulative total**, so the level alarms forever by construction,
+  and a re-base would collapse five of them to a **zero-width band**. The row's
+  own prescription is refuted by the data it cites.
+
+**And twice a CHECK went red and the CHECK was wrong:**
+
+* the **walker's site key** was not digit-proof, and the cost was a FALSE
+  NEGATIVE — `staticNums` 1120 → 1283, one static figure in eight silently
+  excused. Its own docstring and `R-F40-walker.md` §11 both asserted the
+  invariant that was false.
+* **c34** graded every row of an **append-only** ledger, so one data revision
+  ever made it RED forever. A check whose verdict cannot move carries no
+  information.
+
+**So: when you are sure you know where a figure comes from, measure it anyway.
+And when a gate goes red, reproduce on HEAD and then test what the check CLAIMS
+ABOUT ITSELF — the false invariant will be written down in plain words.**
+
+I also got one of my own builds wrong in exactly this way: the F14 LO wiring
+stamped **one row per loop cycle** against a day series counting **~1,500 fabric
+acts** — coverage 0.2%, unable ever to reach its threshold. **The gate refused
+correctly and that refusal HID the defect**, because its reason read as *wait
+longer*. A wired crew that can never draw is worse than an unwired one.
+
+## 3. F34 — your build, fully scoped
+
+**Do not re-base.** See §2. The correct instrument is the **increment**, and the
+estate already has it: `rows_per_day` metrics sit in
+`data/health/productive_baselines.json` beside the level ones.
+
+1. Re-wire the **19 alarming level metrics** to their increment in
+   `adaptive_apex/health/monitors.py`'s metric functions; reuse the
+   `rows_per_day` twin where one exists.
+2. **Handle zero increment explicitly** — a store that stops filling must
+   **ALARM** (that is the funnel-starvation signal the estate wants), not
+   collapse to a zero-width band.
+3. **Do not migrate the existing baselines.** An increment is a different
+   measurement and must start its own, reading UNMEASURED for six days and
+   saying so. Differencing the stored levels is the honest shortcut but it
+   inherits every gap in the level series — measure before trusting it.
+4. Four pins, including **the zero-width-band refutation**, so nobody
+   re-proposes the re-base.
+
+Leave `SIGMA_LIMIT`, `XMR_CONSTANT`, `BASELINE_FLOOR` and `PROVISIONAL_FLOOR`
+alone. The dispersion arithmetic was never the problem.
+
+## 4. After F34
+
+**F32b** — `t0_parity` files its lesson as `T0-PARITY-{sid}-{data_date}` where
+`data_date` is **the day the CHECK ran**, not the day the revision happened. One
+revision mints a new lesson every day: **427 `data_revision` rows across 15
+distinct ids, all for one flip.** F20's dedupe capped the re-filings but cannot
+collapse genuinely distinct ids. Keying on the FLIP date makes it one lesson
+forever. Its own act — it moves the id space F20 and F21 just worked.
+
+Then **F47** (behind F32/F34), **F12** only if it recurs, then the four learners
+and the ten-page walk.
+
+**F14's MA and HE are REFUSED, not unbuilt** — do not re-litigate them. MA
+becomes wireable the day its rows carry a **write date**; HE becomes worth wiring
+the day the harness ledger carries rows written **outside** the nightly run.
+Both conditions are recorded in `R-F14-subday-activity.md` §12.
+
+## 5. Shared-tree traps — one of them is new
+
+* **`git add` by explicit path, never `-A`.** Standing rule, and it stops you
+  sweeping up their files.
+* **IT DOES NOT STOP THEM SWEEPING UP YOURS, and that is new.** Their commit
+  `44c9395` carried my addendum **470**'s text, because the ledger sat
+  uncommitted for the fifteen minutes a suite run takes. No care on your side
+  closes that window. **Shorten it: append the addendum, run the two fast ledger
+  tests, and commit the LEDGER FIRST AND SEPARATELY, before the code.** That is
+  what 472, 478 and 480 did.
+* **Read the addendum number in the SAME ACT as the write.** I collided on 459
+  having read it minutes earlier; they had moved to 461.
+* **`## Addendum ~~n~~ m` is INVISIBLE to the citation checker**
+  (`citation_check.ADDENDUM_HEAD` is `^## Addendum (\d+)\b`, and a leading `~`
+  does not match), so a renumbered addendum escapes verification and its number
+  resolves to another entry. **Live number in the heading, struck one in the
+  body.** Addendum 316 is a pre-existing instance.
+* **`RULINGS:` and `FILES.` must be line-initial and UNBOLDED.** `**RULINGS:**`
+  matches nothing — addendum 456 went in red on exactly that.
+* **A non-ASCII character in an addendum TITLE** crashes
+  `tools/verify_citations.py` on its own console echo *after* verifying. Keep
+  titles ASCII; a traceback there is not a verification failure.
+* **Write patch scripts with Write, never a heredoc.** A heredoc ate a backslash
+  level and left an invisible backspace character in the ledger, which I had to
+  hunt down and strip.
+
+## 6. Baseline as I leave it
+
+Six gates: sweep GREEN · charter audit GREEN · dead_code GREEN ·
+check_contract GREEN at 1.12.0 · mc_render GREEN PR1–PR25 · walk GREEN at 1600
+(1,281 sites) and 390 (1,107 sites), **both re-baselined 2026-09-30 for the
+key-format change**, each followed by an immediate re-run at zero drift.
+
+OneClick suite: **5,781 collected / 5,773 passed / 7 skipped / 1 failed.** The
+one failure is
+`tests/test_opportunity_disposition.py::test_the_live_replay_shows_fifteen_at_detection_not_twenty_two`
+— the 15-vs-16 replay the first handover already named as not ours.
+
+**A suite delta is not evidence about your change until you subtract theirs.**
+During this session the failure count went 2 → 3 → 28 → 12 → 1 with almost none
+of it mine. When in doubt, **stash your changes and run the suspects as a
+focused subset, then restore and run them again** — twice this session that
+turned an argument into a measurement.
+
+New MC gates this session, all GREEN with every plant RED:
+`scripts/mc_component_implementation.py` (300 worlds, 5 plants),
+`scripts/mc_activity_stamps.py` (400 worlds, 8 invariants, 6 plants),
+`scripts/mc_allocator_counterfactual.py` (400 worlds, 6 invariants, 5 plants),
+and `node verify/walk/mc_walk.js --selftest` (5 site-key invariants).
+
+**One last thing, about plants.** Two of mine were no-ops on their first
+spelling — one because the module had defence in depth, one because my own
+invariant was wrong rather than the code. **Both times the gate said so instead
+of passing.** A plant that does not create the hole proves nothing, and a gate
+that cannot tell you that is worse than no gate. Check that each plant actually
+goes RED for the reason you intended.
