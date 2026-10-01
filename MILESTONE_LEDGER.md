@@ -57428,3 +57428,227 @@ FILES. `scripts/mc_edge_hunt.py` (new); `artifacts/mc_edge_hunt_b240.json`,
 `artifacts/mc_edge_hunt_store_b640.jsonl`, `artifacts/mc_edge_hunt_plant_coin_bandit.json`,
 `artifacts/mc_edge_hunt_plant_shuffle_truth.json` (new); `MILESTONE_LEDGER.md` (this
 addendum).
+
+## Addendum 482 - `F34` BUILT: the PRODUCTIVE chart now measures the INCREMENT, and the row's premise was wrong twice more - `fabric_looks` and `kc4_rows` were measuring the LOADER'S READ LIMIT, not their stores (2026-10-01)
+
+**Addendum 480 researched F34 and refuted the row's prescription (re-base the
+bands) on measured grounds: every alarming series is a cumulative total, and an
+individuals chart on the LEVEL of a cumulative total alarms forever by
+construction. That refutation stands and is pinned here. Two of the three
+things 480 then SCOPED for this session were themselves wrong, and both were
+found by measuring instead of trusting.**
+
+**REPRODUCED FIRST, on HEAD.** 19 of 58 numeric stations alarming, every one
+monotone non-decreasing, trailing runs on one side of the centre line of 9 to
+23 by this session's count. The COUNT is identical to 480's, so the diagnosis
+is the same object; 480 reported the run range as 8 to 22, and the difference
+is only whether a point sitting exactly on the centre line breaks the run. It
+does not bear on the finding either way — both are past the sustained-shift
+length of 8.
+
+### WHAT 480 GOT WRONG, measured
+
+**(a) "the `rows_per_day` twin already exists — reuse it" is REFUSED.** 22
+twins sit in `data/health/productive_baselines.json`, and not one is usable:
+
+* they are **historical only**. `adaptive_apex/health/backfill.py` wrote them
+  ONCE from each store's own dated rows and nothing appends to them — no
+  monitor calls `chart_point` on a `rows_per_day` station, so `n` is 1 to 17
+  against the level series' 25 and the newest point is weeks old;
+* they are a **different quantity**. `c04.rows_per_day` counts ALL
+  fabric_ledger rows; `c04.fabric_looks` counts LOOK events only. `c34` reads
+  3 rows per day where the level series' own increments are 13 to 15;
+* they are keyed on the **wrong day**. `backfill.DATE_FIELDS` tries
+  `occurred_at` before `recorded_on`, and the fabric ledger's `occurred_at` is
+  a DATA date sitting fourteen months ahead of its write date (addendum 476's
+  finding, F14).
+
+So the instrument did NOT exist; it had to be built.
+
+**(b) "difference the stored levels as the honest shortcut" is REFUSED, and the
+measurement is the reason.** The level baselines carry no dates. The harness
+ledger has 27 distinct PRODUCTIVE run days (2026-09-04 to 2026-10-01, one
+missing calendar day: 2026-09-06), and the per-station receipt counts are 25
+and 26 against baselines that hold 25 points. **No stored level point can be
+aligned to a day**, so no difference can be honestly normalised per day. The
+increment series therefore starts its own baseline and reads UNMEASURED until
+the floor holds, which is what 480's item 3 directed anyway — now for a
+measured reason rather than a cautious one.
+
+### THE DEFECT NEITHER THE ROW NOR 480 FOUND: the count was the READ LIMIT
+
+`MonitorContext.jsonl` stops at `limit` rows — default 20,000, and kc4 passes
+60,000. **Two stores are past it:**
+
+| store | rows | read limit | the metric read | the TRUE value |
+|---|---|---|---|---|
+| `data/prospecting/fabric_ledger.jsonl` | 49,589 | 20,000 | `fabric_looks` 10,865 | **30,028** |
+| `data/trials/kc4_pool.jsonl` | 153,485 | 60,000 | `kc4_rows` 60,000 | **153,485** |
+
+`kc4_rows` was reporting its own read limit to four decimal places of
+confidence, and had done for 25 days — GREEN every night against a degenerate
+band, because a constant is always inside `[c, c]`. `fabric_looks` was frozen
+at the LOOK count of the first 20,000 rows of a growing ledger: **19,163 LOOKs
+were invisible to the health estate**, and its "stale band" alarm — the one the
+row quotes as `10,860 vs [7,223, 10,740]` — was an artifact of the count
+freezing while the band's own history was still rising.
+
+**This is why the build is not just a re-wiring.** Had the increment chart been
+wired over the truncated count, `fabric_looks` would have filed STARVING on
+four components — *the fabric loop has stopped looking* — and it would have
+been **false**. The row's premise was wrong a third time (the twin), a fourth
+time (the shortcut), and the thing it was pointing at was wrong a fifth (the
+count). That is five, on one row, and every one was found by measuring a figure
+whose source looked obvious.
+
+### AND NINE STATIONS WERE ALREADY GREEN ON A BAND THAT DID NOT EXIST
+
+`mean ± XMR_CONSTANT × 0` is the degenerate interval `[c, c]`, not a control
+limit. Nine level stations were printing `"133 inside [133, 133]"` as though a
+3-sigma band had been applied — `c01`/`c06`/`c12.node_count`,
+`c10.crowding_seeds`, `c18.blocked_items`, `c19.regime_lag_bars`,
+`c21.kk_effects`, `c27.pilot_cases`, `c30.judge_rows`. 480 predicted a re-base
+would CREATE such bands; it did not know nine were already there.
+
+### WHAT WAS BUILT
+
+1. **One chart verdict for the whole estate.** `productive.judge()` returns a
+   `ChartVerdict` carrying its own basis, and `lo`/`hi` are None exactly when no
+   band exists, so a caller cannot print an excursion nothing supports. Both
+   surfaces now judge through it — `ControlChart.point` and
+   `MonitorContext.chart_point`, which had re-implemented the comparison and so
+   could be (and was) honest in one place and vacuous in the other.
+   States: UNMEASURED, HELD and CHANGED (mR-bar exactly 0), INSIDE, OUTSIDE.
+   The ARITHMETIC verdict is unchanged — a point off a 25-point constant is
+   still AMBER — what changed is that the detail no longer claims a band.
+2. **`chart_increment`.** The increment is its own station `<station>_per_day`,
+   normalised by the days it spans, with the same one-point-per-day hygiene; a
+   same-day re-run restates and never stacks. The level baseline is neither
+   read nor written.
+3. **`METRIC_KIND`**, declared per metric NAME because one metric function
+   serves several components: RATE (5 metrics — a level IS the measurement),
+   CUMULATIVE (8 — an append-only store's row count), STATE_SIZE (8 — a table,
+   snapshot or queue that can fall as well as rise). An undeclared metric is
+   NAMED as the gap and charted on nothing.
+4. **The STARVATION rule**, absolute, ahead of the band — 480's item 2. A
+   CUMULATIVE store whose increments have been exactly zero for
+   `STARVATION_RUN` consecutive observations alarms, and so does one whose
+   whole baseline has collapsed to zero. **`STARVATION_RUN = 8` is Nelson rule
+   2 / Western Electric rule 4, the standard sustained-shift run length (grade
+   A) — cited, not chosen**, so no threshold is re-ruled. A STATE_SIZE holding
+   steady is the normal condition and never starves.
+5. **`count_rows`** — a streamed count with no limit, used by all eight
+   row-count metrics. `jsonl` now records that it truncated (`ctx.truncated`),
+   and its cache key carries the limit: it did not, so a second caller asking
+   for more rows silently got the first caller's truncated list.
+
+`SIGMA_LIMIT`, `XMR_CONSTANT`, `BASELINE_FLOOR` and `PROVISIONAL_FLOOR` are
+untouched — the dispersion arithmetic was never the problem.
+
+### MEASURED AFTER: 13 of 36 stations change verdict
+
+Replaying every station's real level history (the honest limit is stated in the
+script: the replay assumes consecutive days, which is exactly the assumption
+production refuses):
+
+* **AMBER to GREEN, 7 stations** — `c07`/`c08.frontier_entries`,
+  `c09`/`c14`/`c17.targeting_rows`, `c39`/`c41.t2_holding`. All STATE_SIZE at a
+  steady size, `c09` sitting at the ruled K=120. They were never defects.
+* **AMBER to GREEN, 3 more** — `c33.registry_rows`, `c34.parity_rows`,
+  `c50.real_lessons`: their increments are in control, so the alarm was the
+  level's shape, not their behaviour.
+* **GREEN to AMBER, 3 stations** — `c20`/`c23.kc4_rows` and `c30.judge_rows`,
+  the vacuous greens becoming honest. kc4's is the saturation above and is
+  fixed by the count; **`c30.judge_rows` is a REAL finding surfaced here and
+  not acted on: `data/calibration/judge_calibration.jsonl` has held 83 rows for
+  25 straight days.**
+* **Still AMBER, 5 stations, now for a reason** —
+  `c37`/`c38`/`c40`/`c42.telemetry_rows` (810/day against `[277, 764]`: a
+  genuine sustained rise in fill rate, and unlike a level this one CAN return
+  to control as the centre line catches up) and `c49.review_rows` (a one-day
+  jump of 502 rows into the compliance review queue).
+
+Tonight every cumulative and state-size station reads SKIPPED, naming the
+second level observation it waits on. First verdict on night 8; first possible
+starvation alarm on night 8 for a store dead from the start, night 9 otherwise.
+
+### A DEFECT FOUND AND DELIBERATELY NOT FIXED
+
+The G lens makes a **whole-population claim over a truncated read**: `Q4.G1`
+reports `"all 20000 rows carry ['entry_id', 'occurred_at', 'recorded_on']"`
+about a 49,589-row ledger. Same root cause as the count defect, different lens,
+and fixing it changes what every A/G question on those two stores sees — wider
+than F34 and owed its own row. Recorded, not touched. (It is also precisely the
+charter walker's check 4, one tree over.)
+
+### THE CHECK EDIT, DECLARED
+
+`tests/test_health_third_sweep.py::test_all_200_evaluate_on_the_real_repo`
+enumerates the skip wordings that are legitimate in a fresh health root. An
+increment needs two level observations, so a third legitimate baseline wording
+exists. The criterion — no unnamed and no illegitimate skips — is unchanged;
+only the enumeration grew, and the comment names this addendum. No threshold,
+scenario or criterion was altered.
+
+### PINS, and the two plants that were WRONG FIRST
+
+`tests/test_productive_increment_charts.py`, 14 tests, including 480's four:
+a monotone level alarms forever and its increment does not; a constant series
+re-based gives a zero-width band and the chart refuses to call it 3-sigma (the
+refutation, pinned so nobody re-proposes the re-base); a store that stops
+filling alarms, both ways, with the one-quiet-night control; a steady state
+size is green and says no band is claimed. Plus: the count is not capped by the
+read limit, the kind declaration is total, an undeclared metric is named,
+per-day across a missed night, the level baseline unmigrated, judged by points
+that predate it, a same-day re-run restates, and `judge` takes a constant
+exactly rather than through `fmean` (`fmean([0.1] * 25) != 0.1`, which would
+report a CHANGE on a series that never changed).
+
+MC gate `scripts/mc_productive_increment.py` — 400 worlds, 6 invariants, 6
+plants, GREEN on seeds 20261001, 7, 20260930 and 424242; every plant RED on its
+intended invariant. **Two plants were no-ops on their first spelling and the
+gate said so rather than passing:**
+
+* `--plant-claim-band` went **GREEN** because the world generator never
+  produced a CONSTANT increment series — noise was floored at 1 and a stopped
+  store always carried pre-stop fill in its baseline, so mR-bar was never 0 and
+  the degenerate path was never reached. The generator now deliberately makes
+  zero-noise and dead-from-day-one worlds. **A plant that creates no hole
+  proves nothing**;
+* `--plant-level` went RED on I5 and not I1, because I1 and I5 shared a
+  pre-seeded level baseline that already contained every point, so a level
+  chart judged against it read in-control and MASKED the defect I1 exists to
+  pin. The two checks now have separate stores.
+
+And one of my own invariants was wrong rather than the code: I4 first compared
+a gapped replay against a daily replay of the SAME levels, which genuinely
+halves the per-day rate because the same rises are spread over more days. The
+world now generates steps per calendar day. Both are recorded in the script's
+own comments, at the lines that would otherwise look arbitrary.
+
+SUITE: 5,801 collected / 5,791 passed / 7 skipped / 3 failed BEFORE
+(`test_decline_staleness`, `test_l_metamorphic`, `test_opportunity_disposition`
+— none mine, all pre-existing on HEAD and two of them the concurrent session's
+tree). After: recorded in a dated note below, appended when the full run completes - the figure is not written here before it is measured.
+
+RULINGS: none raised and none needed. `STARVATION_RUN` is cited rather than
+chosen, the dispersion constants are untouched, and the `METRIC_KIND`
+classification is an engineering reading of each store's own extractor, listed
+in the code beside the store it names. TWO FINDINGS ARE SURFACED FOR HUSSAIN
+rather than acted on: the judge-calibration ledger has not grown in 25 days,
+and the G lens's whole-population claim over a truncated read needs its own
+register row.
+
+FILES. `adaptive_apex/health/checkers/productive.py` (the one verdict,
+`judge`/`ChartVerdict`/`moving_range_bar`/`tier_of`/`trailing_zero_run`,
+`STARVATION_RUN`, and `ControlChart.point` re-routed through it),
+`adaptive_apex/health/monitors.py` (`chart_increment`, `_increment_verdict`,
+`_phrase`, `_already_today`, `_flush_charts`, `_days_between`, `count_rows`,
+`truncated`, the `jsonl` cache key, `METRIC_KIND` and `productive_monitor`,
+and the eight row-count metric functions),
+`tests/test_productive_increment_charts.py` (new),
+`scripts/mc_productive_increment.py` (new),
+`tests/test_health_third_sweep.py` (the declared skip-class enumeration),
+`MILESTONE_LEDGER.md` (this addendum). No production health state was written
+by hand: `data/health/productive_baselines.json` is read only, and the
+increment series will be created by the nightly run.
