@@ -58626,3 +58626,50 @@ is skipped, never lent another's rate**);
 `adaptive_apex/scenarios/decline_staleness.py` (the third re-read);
 `data/health/per_instrument_cost.jsonl` (103 corrected rows);
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`G26`).
+
+*Dated note under addendum 487, 2026-10-01, same day. The suite figure the entry
+above promised, AND A STATE CHANGE THAT LANDED WHILE IT WAS BEING WRITTEN:*
+
+**SUITE: 5,886 collected / 5,878 passed / 7 skipped / 1 failed**, against
+**5,839 / 5,831 / 7 / 1** after addendum 485. The delta is **+47 collected, and
+it is NOT all mine**: 30 are the tests added here (12 coverage, 18 cost-abstain)
+and **17 belong to a concurrent session's uncommitted
+`tests/test_live_route_research_only.py`**, which pytest collects because the
+file is present in this shared tree. The remainder are that session's additions
+to files it has open. The one failure is the standing
+`test_opportunity_disposition::test_the_live_replay_shows_fifteen_at_detection_not_twenty_two`.
+**No test regressed.** Attribution stated rather than claimed, because a
+collected-count delta in a shared tree is not evidence about one session's
+change.
+
+**`can_answer_r6` WENT FROM 0 TO 38 WHILE THIS ADDENDUM WAS BEING WRITTEN, and
+addendum 485's build is why.** A live measurement run appended **103 rows** to
+`data/health/per_instrument_cost.jsonl` at a **1.0 s** sample spacing, and
+**38 of them carry an OBSERVED width**. One row's retained samples read
+`[0.5516864214370074, 0.5516864214370074, 0.40777115882584153]` — two reads of
+an unmoved book and one where the touch moved, which is exactly the mechanism
+`fold_samples` was built for. So R6's third verdict now has real input for 38
+instruments, and coverage reads **105 venue-MEASURED (87.5%), 38 of those with a
+resolved width**. The claim in the entry above that *"0 of 120 can answer R6"*
+was true when measured and is superseded by this note rather than struck,
+because it was a measurement and not an error.
+
+**ONE OF MY OWN PINS WAS WRONG IN THE WAY THAT MATTERS.**
+`test_the_shipped_store_cannot_answer_r6_today` asserted *"not one row can answer
+R6"* — true of the 105 rows on record when it was written and **false fifteen
+minutes later**. It passed in isolation and failed in the full suite, which is
+what pinning a SNAPSHOT of growing production data earns. Replaced by the
+INVARIANT: a row answers R6 exactly when it has a width, no row ever reaches NOT
+SURE without one, and every verdict counts — stable under appends. Recorded
+because the failure mode is general: a test over a live store must assert a rule,
+never a census.
+
+**AND A BEARING ON THE 105 ORIGINAL ROWS, which is the concurrent session's
+finding and not mine to claim.** That session has an uncommitted change
+replacing `read_tier` with `read_tiers`, on the measured ground that the old one
+*"read BTC-USD once and stamped every instrument"* while Kraken prices stablecoin
+pairs at taker 20.0 / maker 20.0 against 80.0 / 40.0. So the `fee_tier` on the
+original 105 rows is BTC-USD's standing, and the all-in figures for any stablecoin
+pair among them are overstated. **Nothing here is built on those rows' tier
+field**, and the correction is theirs to record. Noted so that a reader of this
+addendum does not take the 105 rows' tier as per-pair.
