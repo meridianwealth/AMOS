@@ -907,11 +907,21 @@ def kraken_btc_usd_spot_taker_v2() -> CostSchedule:
 #: matters because the two schedules will look identical and only one of
 #: them has been seen to be true in practice.
 #:
-#: **PROVISIONAL pending Hussain's confirm**, on the same footing the fx
+#: ~~**PROVISIONAL pending Hussain's confirm**~~, on the same footing the fx
 #: crosses were registered on (addendum 266, ratified 267): implement the
 #: stated default, mark it provisional, surface it. The alternative to
 #: registering is REMOVING a ratified member from the traded universe,
 #: which is a governance act and not engineering's.
+#:
+#: **RATIFIED 2026-10-01 (Hussain's confirm, ledger addendum 460) — the
+#: PROVISIONAL marking above is DISCHARGED.** The discharging evidence is
+#: the account's own Kraken fee response for this pair, measured EQUAL at
+#: 80.0000 bps on 2026-09-26 (addendum 433) once the symbol map carried
+#: XRP's real key `XXRPZUSD` — the venue's own statement of the rate for
+#: THIS account and THIS pair, not merely the published tier.
+#: **The figure did not move and no cost act was needed: 80 = 80.** What
+#: moved is the evidence grade. It stays INTERIM because a fee response
+#: is not a fill, and the no-fill gap below is unchanged and still stated.
 XRP_USD_REGISTERED_2026_09_26 = date(2026, 9, 26)
 
 _KRAKEN_XRP_STATED_GAPS = (
@@ -924,8 +934,13 @@ _KRAKEN_XRP_STATED_GAPS = (
     "has NOT been verified against a fill on THIS pair, because there are "
     "none. Registered so a ratified traded-universe member can produce a "
     "net-of-cost number at all (CP-XRP, ledger addendum 425).",
-    "PROVISIONAL pending confirmation, on the footing the fx crosses were "
-    "registered on (addendum 266).",
+    "RATIFIED 2026-10-01: the PROVISIONAL marking is DISCHARGED "
+    "(Hussain's confirm, ledger addendum 460), on the footing the fx "
+    "crosses were registered on (addendum 266). The discharging evidence "
+    "is the account's own Kraken fee response for this pair, measured "
+    "EQUAL at 80.0000 bps on 2026-09-26 (addendum 433). The figure did "
+    "not move; the evidence grade did. STILL INTERIM by evidence grade: "
+    "a fee response is the venue stating the rate, not a fill paying it.",
 )
 
 

@@ -98,9 +98,26 @@ def test_the_rate_is_the_published_tier_not_a_reuse_of_btcs_measurement():
 
 
 def test_it_declares_itself_interim_and_unmeasured():
+    """Re-pointed 2026-10-01 for `X19 CP-XRP-GRADE` (addendum 458).
+
+    It asserted the PROVISIONAL marking. Hussain discharged that marking,
+    so asserting it would now pin a state the record has ruled out of
+    existence. The ratification is the reason the expectation moved, and
+    it is NOT a check bent to fit a build: no production behaviour
+    changed and no figure moved (80 = 80).
+
+    **INTERIM is asserted unchanged on purpose.** Discharging PROVISIONAL
+    is a statement about AUTHORITY, not about evidence: a fee response is
+    the venue stating the rate, never a fill paying it. A ratification
+    that silently upgraded the evidence grade too is the error this
+    assertion exists to catch.
+    """
     gaps = " ".join(kraken_xrp_usd_spot_taker().stated_gaps)
     assert "INTERIM and UNMEASURED" in gaps
-    assert "PROVISIONAL pending confirmation" in gaps
+    assert "PROVISIONAL pending confirmation" not in gaps
+    assert "RATIFIED 2026-10-01" in gaps
+    assert "DISCHARGED" in gaps
+    assert "a fee response is the venue stating the rate" in gaps
 
 
 def test_the_unmeasured_components_are_zero_and_say_why():
