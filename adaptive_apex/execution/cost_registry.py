@@ -775,6 +775,33 @@ _KRAKEN_STATED_GAPS_V2 = (
     "own published rate for this account (TradeVolume: taker 0.8000 at the "
     "bottom tier), so it is not a small-size artifact — but a larger "
     "measurement has still never been taken.",
+    "COST BAND GRADED 2026-10-01 (`X20 CP-BAND-GRADE`, ledger addendum "
+    "463), and its two halves are graded SEPARATELY because the evidence "
+    "differs in kind. SPREAD HALF RATIFIED: spread_spread_bps 0.0782 is "
+    "the sample standard deviation of 51,044 two-sided BTC-USD quotes "
+    "(GUM Type A), and it moves an 80 bps schedule by under 0.1 bps. "
+    "IMPACT HALF KEPT PROVISIONAL, DELIBERATELY: impact_spread_bps 0.8952 "
+    "rests on 12 walk-the-book observations from just 2 runs, both on "
+    "2026-09-22, which at the SAME order size disagree by 1.59x to 6.16x "
+    "-- two reads cannot bound a quantity that moves that much in a day. "
+    "market_impact is therefore MEASURED but not MODELLED, which the "
+    "first gap above predates and should be read with. Two further "
+    "defects are RECORDED AND NOT REPAIRED HERE: (a) GUM JCGM 100:2008 "
+    "4.3.7 is applied with a = 1.5505, the FULL range of a NON-NEGATIVE "
+    "quantity, where its half-width is 0.7752 giving u = 0.4476 with the "
+    "estimate at the midpoint -- the registered pair (point 0.0, u "
+    "0.8952) is neither GUM's nor a worst case, and because the point "
+    "sits at the floor rather than the midpoint the pair UNDERSTATES "
+    "expected impact at every size above the touch; (b) price() models "
+    "impact as impact_coefficient * sqrt(size_usd/1000), a power law this "
+    "estate's own profile refutes in this regime -- measured impact is a "
+    "THRESHOLD then a PLATEAU, 0.0 while the order fits at the touch "
+    "(top-of-book notional ~171 USD), 0.18-0.89 bps at USD 1,000 and flat "
+    "near 1.4 by USD 25,000, and the record's own sqrt_law rows carry "
+    "within_validated_domain false at participation ~1e-13. DISCHARGES "
+    "ON: walk-the-book runs on at least two further SEPARATE days, and "
+    "the threshold structure recorded against top_of_book_notional rather "
+    "than fitted to a power law the data refutes.",
 )
 
 
@@ -880,8 +907,12 @@ def kraken_btc_usd_spot_taker_v2() -> CostSchedule:
         #: separate slippage term to measure and its zero is CORRECT. Banding it
         #: would be the third count addendum 370 warns against.
         #:
-        #: PROVISIONAL pending Hussain's confirm, on the footing the fx crosses
-        #: and ISUS v2 were registered on.
+        #: ~~PROVISIONAL pending Hussain's confirm, on the footing the fx crosses
+        #: and ISUS v2 were registered on.~~ GRADED 2026-10-01 (addendum 463):
+        #: the SPREAD half is RATIFIED and the IMPACT half is KEPT
+        #: PROVISIONAL on measured grounds. **The grading now lives in
+        #: stated_gaps, not here** — a marking in a comment reaches no
+        #: consumer, and this one never did.
         unmeasured_uncertainty=(),
         asset_class="crypto",
     )
@@ -941,6 +972,33 @@ _KRAKEN_XRP_STATED_GAPS = (
     "EQUAL at 80.0000 bps on 2026-09-26 (addendum 433). The figure did "
     "not move; the evidence grade did. STILL INTERIM by evidence grade: "
     "a fee response is the venue stating the rate, not a fill paying it.",
+    "COST BAND GRADED 2026-10-01 (`X20 CP-BAND-GRADE`, ledger addendum "
+    "463), and its two halves are graded SEPARATELY because the evidence "
+    "differs in kind. SPREAD HALF RATIFIED: spread_spread_bps 0.0782 is "
+    "the sample standard deviation of 51,044 two-sided BTC-USD quotes "
+    "(GUM Type A), and it moves an 80 bps schedule by under 0.1 bps. "
+    "IMPACT HALF KEPT PROVISIONAL, DELIBERATELY: impact_spread_bps 0.8952 "
+    "rests on 12 walk-the-book observations from just 2 runs, both on "
+    "2026-09-22, which at the SAME order size disagree by 1.59x to 6.16x "
+    "-- two reads cannot bound a quantity that moves that much in a day. "
+    "market_impact is therefore MEASURED but not MODELLED, which the "
+    "first gap above predates and should be read with. Two further "
+    "defects are RECORDED AND NOT REPAIRED HERE: (a) GUM JCGM 100:2008 "
+    "4.3.7 is applied with a = 1.5505, the FULL range of a NON-NEGATIVE "
+    "quantity, where its half-width is 0.7752 giving u = 0.4476 with the "
+    "estimate at the midpoint -- the registered pair (point 0.0, u "
+    "0.8952) is neither GUM's nor a worst case, and because the point "
+    "sits at the floor rather than the midpoint the pair UNDERSTATES "
+    "expected impact at every size above the touch; (b) price() models "
+    "impact as impact_coefficient * sqrt(size_usd/1000), a power law this "
+    "estate's own profile refutes in this regime -- measured impact is a "
+    "THRESHOLD then a PLATEAU, 0.0 while the order fits at the touch "
+    "(top-of-book notional ~171 USD), 0.18-0.89 bps at USD 1,000 and flat "
+    "near 1.4 by USD 25,000, and the record's own sqrt_law rows carry "
+    "within_validated_domain false at participation ~1e-13. DISCHARGES "
+    "ON: walk-the-book runs on at least two further SEPARATE days, and "
+    "the threshold structure recorded against top_of_book_notional rather "
+    "than fitted to a power law the data refutes.",
 )
 
 
@@ -1006,8 +1064,12 @@ def kraken_xrp_usd_spot_taker():
         #: separate slippage term to measure and its zero is CORRECT. Banding it
         #: would be the third count addendum 370 warns against.
         #:
-        #: PROVISIONAL pending Hussain's confirm, on the footing the fx crosses
-        #: and ISUS v2 were registered on.
+        #: ~~PROVISIONAL pending Hussain's confirm, on the footing the fx crosses
+        #: and ISUS v2 were registered on.~~ GRADED 2026-10-01 (addendum 463):
+        #: the SPREAD half is RATIFIED and the IMPACT half is KEPT
+        #: PROVISIONAL on measured grounds. **The grading now lives in
+        #: stated_gaps, not here** — a marking in a comment reaches no
+        #: consumer, and this one never did.
         unmeasured_uncertainty=(),
         asset_class="crypto",
     )

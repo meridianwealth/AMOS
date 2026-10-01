@@ -55032,3 +55032,136 @@ FILES. `adaptive_apex/health/activity_stamps.py` (the `store` filter on
 `tests/test_activity_stamps.py` (33 pins), `scripts/mc_activity_stamps.py` (I8
 and `--plant-store`), `MILESTONE_LEDGER.md` (this note). In the charter repo:
 `research/R-F14-subday-activity.md` §11.
+
+## Addendum 463 — `X20 CP-BAND-GRADE` RESOLVED, and the two halves get DIFFERENT grades: the spread half RATIFIED on 51,044 quotes, the impact half KEPT PROVISIONAL because the 12 observations are 6 SIZES x 2 RUNS and the two runs disagree 1.59x-6.16x AT THE SAME SIZE on the same day. GUM SS4.3.7's half-width is misapplied by 2x, and the point sitting at the floor makes the pair UNDERSTATE (2026-10-01)
+
+**A SELF-RESOLVED RULING, and marked as one.** Hussain delegated it explicitly —
+*"research and break test your research and solve this ruling yourself"* — after
+being shown the row and a recommendation. It is recorded as Claude's resolution,
+not his confirm, so the record never reads as a signature he did not give.
+
+**NOT A COST ACT. Neither 0.0782 nor 0.8952 moves**, and no resolved figure
+anywhere changes. What changes is the DISCLOSURE and the grade.
+
+### THE RESEARCH CHANGED THE QUESTION: THE 12 OBSERVATIONS ARE NOT 12 DRAWS
+
+`data/health/impact_measurements.jsonl`, read as the primary source rather than
+through addendum 440's summary of it. The twelve are **six order sizes by two
+runs**, and `impact_beyond_touch_bps` is a FUNCTION of size, not a scalar
+sampled twice:
+
+      notional USD        run 1      run 2     same-size ratio
+                33       0.0000     0.0000     --  (fits at the touch)
+             1,000       0.8946     0.1834     4.88x
+             5,000       1.3178     0.2138     6.16x
+            25,000       1.4025     0.3200     4.38x
+           100,000       1.4183     0.4383     3.24x
+           500,000       1.5505     0.9776     1.59x
+
+**THE SHAPE IS A THRESHOLD AND A PLATEAU, NOT A POWER LAW.** Impact is exactly
+0.0 while the order fits at the touch — top-of-book notional is ~171 USD — then
+jumps, then flattens: run 1 is already within 10% of its maximum by USD 5,000.
+`price()` nevertheless models impact as `impact_coefficient * sqrt(size/1000)`,
+and the record's OWN rows mark that form `within_validated_domain: false` at
+participation ~1e-13, with their basis note reading *"established for Q/V >=
+1e-3, an EXTRAPOLATION and an upper bound below that"*. **Fitting the
+coefficient to this data would propagate a form the data refutes**, which is why
+the point is left at 0.0 rather than fitted, and why that is now stated rather
+than left looking like an oversight.
+
+### THE ARITHMETIC FINDING: GUM'S HALF-WIDTH IS APPLIED AS A FULL RANGE
+
+Addendum 440 cites GUM JCGM 100:2008 SS4.3.7 and computes u = a/sqrt(3) with
+**a = 1.5505, the maximum observed**. SS4.3.7's `a` is the HALF-WIDTH,
+`(a+ - a-)/2`. Impact beyond the touch is **non-negative by construction** —
+walking further into a book cannot win price improvement — so the interval is
+[0, 1.5505], its half-width is **0.7752**, and GUM reads **u = 0.4476 with the
+estimate at the MIDPOINT**.
+
+      registered    point 0.0000   u 0.8952   (= max / sqrt(3))
+      GUM SS4.3.7   point 0.7752   u 0.4476   (= half-width / sqrt(3))
+
+**The registered pair is neither GUM's nor a worst case, and the error is NOT in
+the safe direction.** Because the point sits at the floor rather than the
+midpoint, `point + u` reads 0.8952 where the measured value at USD 500,000 is
+1.5505 — the pair UNDERSTATES expected impact at every size above the touch.
+**The repair is recorded and deliberately NOT taken**: narrowing 0.8952 to
+0.4476 while the point stays at 0.0 would understate further, and moving the
+point is a cost act this row does not carry.
+
+### WHAT WAS BREAK-TESTED, INCLUDING THE PART THAT WENT AGAINST ME
+
+Four counter-readings were run at the conclusion rather than at the premise:
+
+  * *"a = max is deliberate because the band is a worst-case allowance."*
+    **Refuted by its own use:** the band is combined in QUADRATURE with the
+    spread's sample standard deviation to produce 0.8986, and quadrature is
+    defined for standard uncertainties. Worst-case allowance and GUM standard
+    uncertainty are mutually exclusive readings and the addendum chose GUM.
+  * *"the interval is symmetric, so 1.5505 IS the half-width."* Refuted
+    physically: impact beyond the touch has a hard floor at zero, and the
+    record shows it reached exactly 0.0 twice.
+  * *"small sizes are what the estate trades, so the 500k end is irrelevant."*
+    **This strengthens the finding rather than weakening it** — at USD 1,000,
+    the realistic size, the two runs disagree 4.88x, the worst agreement in the
+    table.
+  * *"a scalar cannot represent this, so the band is the wrong SHAPE."*
+    **PARTLY REFUTED, AND THIS IS THE CORRECTION TO MY OWN FIRST READING.**
+    Measured: the best single scalar carries a worst-case absolute error of
+    0.7755 bps; a per-size model carries 0.5520. Size-awareness buys only 29%.
+    **The dominant term is not the missing size structure, it is the
+    between-run variance**, and that is what the ruling now rests on.
+
+### THE RULING
+
+  * **SPREAD HALF — RATIFIED.** `spread_spread_bps` 0.0782 is the sample
+    standard deviation of 51,044 two-sided quotes, GUM Type A applied to a
+    distribution that is actually in hand, and it moves an 80 bps schedule by
+    under 0.1 bps.
+  * **IMPACT HALF — KEPT PROVISIONAL, deliberately, dated 2026-10-01.** Not for
+    the thinness of twelve, but because **two reads of the same book on the same
+    day disagree by up to 6.16x at a fixed size.** A quantity moving that much
+    between two observations is not bounded by those two observations, however
+    the bound is computed.
+  * **DISCHARGES ON:** walk-the-book runs on at least two further SEPARATE days,
+    and the threshold structure recorded against `top_of_book_notional` instead
+    of fitted to the refuted power law. Stated so the next session does not
+    re-derive it, and so a kept marking is not a stall.
+
+### THE DISCLOSURE DEFECT, REPAIRED
+
+**The band's PROVISIONAL marking was a `#:` comment and reached no consumer.**
+`stated_gaps` carried nothing about it, so every downstream reader of the two
+open kraken schedules saw a band with no grade at all — while `X19`'s marking,
+one function away, was in `stated_gaps` and did reach the resolved estimate.
+By this estate's own rule, quoted in `test_cost_registry_xrp.py`, *a gap
+declared on a schedule nobody reads is not a disclosure*. The grading is now a
+stated gap on both schedules; the comments are struck in place and point at it.
+
+It also resolves a contradiction R4 clause (a) names: gap [0] on both schedules
+reads *"market_impact [is] not separately measured"* while twelve measurements
+exist and were used to derive the band. The new gap states that impact is
+**MEASURED but not MODELLED**, and says to read the older gap with it.
+
+### THE HONEST LIMIT OF THIS FINDING
+
+On the two schedules that carry the band, commission is 80 bps and the whole
+impact band is 0.9 — this changes no decision on BTC-USD or XRP-USD today. **It
+matters where cost is small**: the fx crosses sit at 1.309-6.00 bps, where a
+0.9 bps uncertainty would dominate, and `G22 CP-HALFSPREAD` is about to halve
+every registered spread. Recorded at its real size rather than at the size the
+length of this entry might suggest.
+
+RULINGS: **`X20` SELF-RESOLVED by Claude on Hussain's delegation, 2026-10-01** —
+spread half ratified, impact half kept provisional with a stated discharge
+condition. RAISED and NOT resolved: the GUM half-width repair and the refuted
+sqrt-law form for impact's POINT, both of which are cost acts and neither of
+which this row carries.
+
+FILES. `adaptive_apex/execution/cost_registry.py` (the band grading added to
+`stated_gaps` on both open kraken schedules; the two `#:` markings struck in
+place and re-pointed); `tests/test_cost_band_registration.py` (8 pins appended
+by function identity, 14 collected to 22, nothing modified — including the two
+break-tests, each plant-checked to confirm it rejects a flat profile and
+agreeing runs); `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (`X20` settled). No registered figure moved.

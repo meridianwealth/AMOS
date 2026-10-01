@@ -15,6 +15,7 @@ from __future__ import annotations
 import datetime as dt
 import glob
 import json
+import os
 import math
 import statistics
 
@@ -230,3 +231,145 @@ def test_the_mc_gate_plants_fire(flags, expect_red):
          "--worlds", "400", "--seed", "20260926", *flags],
         capture_output=True, text=True)
     assert (out.returncode != 0) is expect_red, out.stdout[-900:]
+
+# ---------------------------------------------------------------------------
+# `X20 CP-BAND-GRADE`, 2026-10-01 — the two halves graded SEPARATELY.
+#
+# Resolved by Claude on Hussain's explicit delegation, and marked a
+# SELF-RESOLVED ruling rather than his. The grading is a DISCLOSURE act: no
+# registered figure moves, and these pins exist so neither half can change
+# grade silently and so the impact half's discharge condition stays stated.
+# ---------------------------------------------------------------------------
+
+IMPACT_MEASUREMENTS = "data/health/impact_measurements.jsonl"
+
+
+def _open_kraken_schedules():
+    return [s for s in build_default_registry().schedules
+            if s.venue == "kraken" and s.effective_to is None]
+
+
+def _walk_runs():
+    """The walk-the-book runs behind the impact band, as (size -> bps) dicts."""
+    rows = []
+    with open(IMPACT_MEASUREMENTS, encoding="utf-8") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if "walk-the-book" in row.get("basis", ""):
+                rows.append({p["notional_usd"]:
+                             p["walk_the_book"]["impact_beyond_touch_bps"]
+                             for p in row["profile"]})
+    return rows
+
+
+def test_the_band_grading_reaches_stated_gaps_and_not_only_a_comment():
+    """**The defect this act repairs.** The band's PROVISIONAL marking lived
+    in a `#:` comment, which no consumer reads — and this file's own sibling
+    pin in `test_cost_registry_xrp.py` states the principle: a gap declared on
+    a schedule nobody reads is not a disclosure. It is now a stated gap."""
+    for s in _open_kraken_schedules():
+        gaps = " ".join(s.stated_gaps)
+        assert "COST BAND GRADED 2026-10-01" in gaps, s.schedule_id
+
+
+def test_the_two_halves_carry_DIFFERENT_grades_and_the_spread_half_is_ratified():
+    """Grading them as one would have ratified 12 observations on the strength
+    of 51,044 unrelated ones."""
+    for s in _open_kraken_schedules():
+        gaps = " ".join(s.stated_gaps)
+        assert "SPREAD HALF RATIFIED" in gaps, s.schedule_id
+        assert "IMPACT HALF KEPT PROVISIONAL" in gaps, s.schedule_id
+
+
+def test_the_impact_half_is_not_discharged_and_names_what_would_discharge_it():
+    """A kept marking without a discharge condition is a stall, not a ruling."""
+    for s in _open_kraken_schedules():
+        gaps = " ".join(s.stated_gaps)
+        assert "DISCHARGES ON" in gaps, s.schedule_id
+        assert "two further SEPARATE days" in gaps, s.schedule_id
+
+
+def test_NEITHER_registered_figure_moved_because_this_was_not_a_cost_act():
+    """The whole grading changes disclosure and nothing else."""
+    for s in _open_kraken_schedules():
+        assert s.spread_spread_bps == 0.0782, s.schedule_id
+        assert s.impact_spread_bps == 0.8952, s.schedule_id
+
+
+# --- the break-test: the measured facts that REFUTE a scalar impact band ----
+
+def test_the_registered_u_is_max_over_root_three_not_GUMs_half_width():
+    """**The arithmetic finding, pinned in BOTH directions so neither number
+    can drift in silence.**
+
+    Addendum 440 cites GUM JCGM 100:2008 SS4.3.7 and sets `a` to 1.5505, the
+    maximum observed. SS4.3.7's `a` is the HALF-WIDTH, `(a+ - a-)/2`. Impact
+    beyond the touch is non-negative by construction — walking further into a
+    book cannot win price improvement — so the interval is [0, 1.5505], its
+    half-width is 0.7752, and GUM reads u = 0.4476 with the estimate at the
+    MIDPOINT rather than at the floor.
+
+    This test asserts the discrepancy EXISTS; it does not assert either value
+    is the one to ship. Narrowing 0.8952 to 0.4476 while the point stays at
+    0.0 would make the pair understate further, which is why the repair is
+    recorded and deliberately not taken here."""
+    observed_max = 1.5505
+    registered = 0.8952
+    assert round(observed_max / math.sqrt(3), 4) == registered
+    gum_half_width = observed_max / 2.0
+    assert round(gum_half_width / math.sqrt(3), 4) == 0.4476
+    assert registered > gum_half_width / math.sqrt(3)
+
+
+def test_impact_is_SIZE_STRUCTURED_in_the_record_so_a_scalar_cannot_carry_it():
+    """Impact rises monotonically with order size in BOTH runs, from exactly
+    0.0 while the order fits at the touch. A scalar band is charged equally to
+    a USD 33 order that provably pays nothing and a USD 500,000 order that
+    pays up to 1.55 bps."""
+    if not os.path.exists(IMPACT_MEASUREMENTS):
+        pytest.skip("no impact measurements in this environment")
+    runs = _walk_runs()
+    assert len(runs) == 2, len(runs)
+    for run in runs:
+        sizes = sorted(run)
+        vals = [run[s] for s in sizes]
+        assert vals == sorted(vals), vals          # monotone non-decreasing
+        assert vals[0] == 0.0, vals                # fits at the touch, pays 0
+        assert vals[-1] > 0.9, vals
+
+
+def test_the_two_runs_disagree_at_the_SAME_size_which_is_why_it_stays_provisional():
+    """**The load-bearing measurement of this grading.** Both runs are from
+    2026-09-22. At a fixed order size they disagree by 1.59x to 6.16x, so the
+    spread between them is not sampling noise around a stable quantity — the
+    book moved materially between two reads on one day. Two reads cannot bound
+    that, however the bound is computed, and THAT is the reason the impact half
+    is kept rather than the thinness of twelve."""
+    if not os.path.exists(IMPACT_MEASUREMENTS):
+        pytest.skip("no impact measurements in this environment")
+    a, b = _walk_runs()
+    ratios = [max(a[s], b[s]) / min(a[s], b[s])
+              for s in sorted(a) if min(a[s], b[s]) > 0]
+    assert ratios, "no comparable non-zero sizes"
+    assert round(min(ratios), 2) >= 1.59, ratios
+    assert round(max(ratios), 2) >= 4.0, ratios
+
+
+def test_the_sqrt_law_the_point_uses_is_outside_its_validated_domain_here():
+    """`price()` computes impact as `impact_coefficient * sqrt(size/1000)`.
+    The record's own rows mark that form unvalidated at this participation, so
+    fitting the coefficient to this data would propagate a refuted form — the
+    reason the point is left at 0.0 rather than fitted."""
+    if not os.path.exists(IMPACT_MEASUREMENTS):
+        pytest.skip("no impact measurements in this environment")
+    with open(IMPACT_MEASUREMENTS, encoding="utf-8") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if "walk-the-book" not in row.get("basis", ""):
+                continue
+            for p in row["profile"]:
+                assert p["sqrt_law"]["within_validated_domain"] is False
