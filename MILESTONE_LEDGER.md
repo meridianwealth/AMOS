@@ -56336,3 +56336,194 @@ FILES. `adaptive_apex/testing/scheduler.py` (the stated requirement on
 `allocate`'s docstring — **no signature or behaviour change**),
 `tests/test_allocator_counterfactual.py` (two pins, 20 → 22),
 `MILESTONE_LEDGER.md` (this addendum).
+## Addendum 475 — the five remaining map shapes, each with its OWN research, world, stress and break tests: MA_CROSS is screened by direction on the stated parameter (45% / 8%) and the reality check is the only defence when the grid is searched; the OSCILLATOR's rule finds a multi-day overshoot and not a one-bar reversal, the variance-ratio arms cannot tell reversal from bid-ask bounce (62–65% on bounce) while the rule-based tests can (10–12%); a data-chosen THRESHOLD over-rejects 45% at nominal 5% and only its bootstrap null holds; CROSS_SECTIONAL needs two defences at once, factor-residual ranks against beta (2%) and leave-one-name-out against a single name (2%), and no single statistic has both; INVERSE_VOLATILITY's low-vol premium is screened by the managed-on-unmanaged alpha (73% / 5%) while its vol-timing gain is undetectable at daily n and vanishes under the estate's leverage cap by construction; the estate's mean comparison is a coin on all five; both plants RED after three stated corrections (2026-10-01)
+
+**SUITE: unchanged from 447 — no test file touched; one script and four artifacts added.**
+
+Hussain: "need to do separate research per shape. this is not the way. proper graded
+research with break and stress testing." — on my table that had covered three shapes by a
+neighbour's statistic and left two uncovered. Covering a shape by a neighbour is the
+wedging the shape map forbids, applied to screens; this addendum does each shape on its
+own. One aside found on the way, R4 clause (a): `run_specifications.r_rsi`'s docstring
+says Wilder's smoothing "is the point"; its code averages the last n gains and losses
+SIMPLY. The harness replicates the code. Recorded, not fixed.
+
+**Research, graded, per shape.** MA_CROSS: Brock-Lakonishok-LeBaron 1992 (A) tested these
+rules; Sullivan-Timmermann-White 1999, *J. Finance* (A) — across 7,846 rules the best MA
+rule is a snooping artefact; Zhu & Zhou 2009, *JFE* (A) — the MA rule is an allocation rule
+that earns by cutting risk, not by beating holding; Han-Yang-Zhou 2013, *JFQA* (A); Neely-
+Rapach-Tu-Zhou 2014, *Mgmt Sci* (A). OSCILLATOR: Jegadeesh 1990, Lehmann 1990 (A) for the
+reversal it is for; Kaul-Nimalendran 1990, Conrad-Gultekin-Kaul 1997 (A) — short-horizon
+reversal in closes is dominated by bid-ask BOUNCE; Nagel 2012 (A) — reversal is paid
+liquidity provision, net of the spread; de Groot-Huij-Zhou 2012, *JBF* (A) — costs decide
+it; Wilder 1978, Chande-Kroll 1994 (B). THRESHOLD: Bollerslev-Tauchen-Zhou 2009, *RFS* (A)
+— the variance risk premium; Hansen 2000, *Econometrica* (A) — a threshold chosen on the
+data has a non-standard distribution; Croushore-Stark 2001/2003 (A) — macro series are
+revised. CROSS_SECTIONAL: Jegadeesh-Titman 1993 (A); Fama-MacBeth 1973 (A); Daniel-
+Moskowitz 2016, *JFE* (A) crashes; Novy-Marx 2012 (A); Asness-Moskowitz-Pedersen 2013 (A)
+— the common factor a rank removes and a beta sort puts back; Harvey-Liu-Zhu 2016 (A).
+INVERSE_VOLATILITY: Ang-Hodrick-Xing-Zhang 2006 (A), Blitz-van Vliet 2007 (A), Frazzini-
+Pedersen 2014, *JFE* (A) — a premium across names, explained by the leverage constraint;
+Moreira-Muir 2017, *J. Finance* (A) — a timing gain from scaling by inverse variance that
+needs leverage.
+
+**Method (`scripts/mc_edge_screen_shapes3.py`), 60 reps per class, 1,740 cells, resumable;
+the estate's own rules vectorised and proven bit-identical to the loops.** Worlds and
+arms as the docstring states them; three per-shape break tests the literature names and
+the estate's mean comparison as the first arm everywhere.
+
+**MA_CROSS (the estate's rule at N=200; false pass NULL / GARCH-NULL / SNOOP-N; power mean
+of TREND-120, TREND-250; the DRIFT break):**
+
+      estate_mean   35 / 48 / 70     75%    DRIFT 40%    ← a coin, and snooping takes it to 70
+      pt_dir         8 / 10 / 12     45%    DRIFT  7%    ← the stated-parameter screen
+      bll_rw         8 /  0 / 20     27%    DRIFT  8%
+      nw_t2          5 /  0 / 15     15%    DRIFT  3%
+      rc_grid        3 /  0 /  2     22%    DRIFT 13%    ← the only snooping defence
+      hold_psr      10 /  7 /  7     15%    DRIFT 82%    ← reads the premium, as Zhu-Zhou say it should
+
+  1. Direction on the STATED N screens the trend at 45% and 8%, and reads a pure premium as
+     nothing (7%) while the hold screen reads it as everything (82%) — the two routes
+     separate, as 464 found for ts_momentum. Searching the five-N grid inflates every
+     single-rule test (SNOOP-N 12–20%) and only the reality check holds (2%), at half the
+     power — STW 1999 on a truth, again.
+
+**OSCILLATOR (the estate's RSI at 14/30/70; false pass NULL / GARCH / SNOOP-GRID; power on
+REVERT (one-bar) and REVERT-OU (multi-day overshoot); the BOUNCE break):**
+
+      estate_mean   55 / 50 / 92    65% / 97%   BOUNCE 62%
+      pt_dir         8 /  7 / 27    12% / 45%   BOUNCE 12%   ← the rule's screen
+      vr5_bar       60 / 15 / 62   100% / 70%   BOUNCE 65%   ← the fabric's bar: reads bounce as reversal
+      vr_boot       53 /  5 / 52   100% / 60%   BOUNCE 62%
+      bll_rw         8 /  3 / 33    10% / 48%   BOUNCE 10%
+      bll_net        3 /  5 / 33     8% / 52%   BOUNCE 10%   ← BLL with the spread charged per flip
+      rc_grid        0 /  3 /  2     3% / 10%   BOUNCE  2%
+
+  2. **The RSI rule cannot capture a one-bar reversal (10–12% on REVERT) and does capture a
+     multi-day overshoot (45–52% on REVERT-OU)** — the shape's edge is the stretch, not the
+     bounce. The variance-ratio arms read the one-bar reversal at 100% and cannot tell it
+     from BID-ASK BOUNCE (62–65%), which does not exist at the mid; the rule-based tests
+     resist bounce (10–12%) because a multi-day holding does not harvest it, and `bll_net`
+     charges the spread besides. **The fabric's VR(5) screen is therefore the wrong screen
+     for this shape twice over: 53–60% false on real nulls, and it passes bounce.** Searching
+     the nine-cell grid inflates pt and BLL to 27–33%; the reality check holds (2%) and has
+     no power left (7–10%).
+
+**THRESHOLD (a persistent macro-like x; false pass NULL / SNOOP-C; power mean of EDGE-STEP,
+EDGE-LINEAR; the DRIFT-SHIFT and REVISED breaks):**
+
+      estate_mean    38 / 58    98%    DRIFT-SHIFT 87%   REVISED 88%
+      fixed_c_t       0 /  3    68%    DRIFT-SHIFT 22%   REVISED 27%   ← pre-registered c
+      sup_wald       45 / 30    90%    DRIFT-SHIFT 53%   REVISED 65%   ← Hansen's problem, measured
+      sup_wald_boot   3 /  7    62%    DRIFT-SHIFT 15%   REVISED 15%
+      boot_null       0 /  7    72%    DRIFT-SHIFT 27%   REVISED 33%
+      lagged_x        3 /  0    25%    DRIFT-SHIFT 23%   REVISED 68%
+
+  3. A threshold CHOSEN on the data and read against the chi-square passes 45% of nulls at a
+     nominal 5% — Hansen 2000 on a truth; its bootstrap null restores 3–7% at 62% power. A
+     pre-registered threshold at 68% / 0–3% is the stated-rule screen, the null-imposing
+     bootstrap its equal at 72%. **Two trending things fool every arm** (DRIFT-SHIFT 15–27%
+     for the calibrated ones): a 20-bar block null does not preserve a mid-sample mean
+     shift. Open, stated: the defence is a null that keeps each series' low-frequency
+     structure (a circular time shift of x against r), not built here. **The REVISED world
+     as built did not produce the vintage LEAK it was meant to** — reading the series 20
+     bars ahead diluted a real step edge (27% vs 73%) rather than inflating a null; a
+     vintage break needs a news-innovation model, not measured. The plant does the leak's
+     job instead (below).
+
+**CROSS_SECTIONAL (20 names, common factor 0.3; false pass NULL; power mean of XSMOM, CRASH,
+SMALL-N; the BETA-ONLY and ONE-NAME breaks):**
+
+      estate_mean    53%    97%    BETA 85%   ONE-NAME 90%
+      fm_t            0%    86%    BETA 22%   ONE-NAME 47%
+      fm_t3           0%    72%    BETA  8%   ONE-NAME 27%   ← the HLZ hurdle
+      ic_t            7%    96%    BETA 35%   ONE-NAME 77%
+      spread_t        2%    74%    BETA 25%   ONE-NAME 58%
+      perm_xs         8%    97%    BETA 48%   ONE-NAME 83%
+      resid_ic_t      5%    98%    BETA  2%   ONE-NAME 78%   ← the beta defence
+      loo_spread      2%    59%    BETA 20%   ONE-NAME  2%   ← the concentration defence
+
+  4. **No single cross-sectional statistic survives both breaks.** Ranks driven by factor
+     loading pass the raw IC at 35–48% and the factor-RESIDUAL IC at 2%; a universe carried
+     by one name passes the residual IC at 78% and the leave-one-name-out spread at 2%. The
+     screen is the conjunction — residual IC AND leave-one-out spread — and its power is
+     the weaker member's (59%). The cross-sectional permutation null (perm_xs) is sized
+     (8%) and defends against neither break, because both breaks are real cross-sectional
+     return differences; it is a test of the rank, not of what the rank is made of. The
+     crash world (last 300 bars reversed) is passed by every arm at 97–100%: a screen on
+     dev cannot see a crash that is in the dev window's tail, which is the judge's and the
+     forward phase's job.
+
+**INVERSE_VOLATILITY (false pass NULL; power on LOWVOL-PREMIUM and VOL-TIMING; the
+CONSTANT-VOL and LEVERAGE-CAP breaks):**
+
+      estate_mean    45%    7% / 65%    CONSTANT 68%   CAP 65%
+      hold_psr_iv     5%   83% / 53%    CONSTANT 53%   CAP 47%   ← reads the premium in every world that has one
+      lowhigh_t       5%   58% /  0%    CONSTANT  0%   CAP  0%
+      mm_alpha_t      5%   73% /  2%    CONSTANT  3%   CAP  5%   ← the screen
+      mm_alpha_capped 5%   73% /  3%    CONSTANT  2%   CAP  3%
+      sr_diff_boot    7%   72% /  2%    CONSTANT  2%   CAP  2%
+
+  5. **The low-volatility premium across names is screened by the managed-on-unmanaged
+     alpha (73% / 5%)**, with the Sharpe-difference bootstrap its equal; the low-vol
+     tercile's alpha is weaker (58%). **The Moreira-Muir vol-timing gain is undetectable at
+     daily n with GARCH 0.05/0.90 (2–3%)**, and under the estate's leverage cap it vanishes
+     by construction (3–5%) — Frazzini-Pedersen's own explanation of why the premium
+     exists is this estate's binding constraint, so `vol_target`'s claim is the premium
+     across names, not the timing. The hold screen reads 53% on CONSTANT-VOL because that
+     world carries a Sharpe-0.5 premium: it is reading the premium, not a vol effect — a
+     mislabel in my break table, stated.
+
+**Plants, both RED after three corrections, each kept in the docstring.** Lookahead
+(THRESHOLD and CROSS_SECTIONAL, the signal carrying the next bar): every arm that reads
+the signal passes the null at 100%; the publication-lagged arm never sees the injected
+bar and read 10%, excluded as the one arm the leak cannot reach. Shuffle: (i) the hold
+screen read +0.53 on a premium world because a basket of drifting names passes PSR under
+any weights — hold screens have no alignment to break and are excluded; (ii) a TIME
+shuffle of the cross-sectional signal kept +0.47 because persistent per-name means make
+each name's sample-average rank the edge — the plant now shuffles ACROSS NAMES within
+each bar, after which the largest excess is +0.05; (iii) the variance-ratio arms read the
+series, not positions, and are excluded likewise. Final: largest excess +0.28
+(INVERSE_VOL lowhigh_t, a names-selection screen) against 0.47 at 20 reps — RED, with
+the bar at 20 reps stated as wide.
+
+**Not measured, stated.** 60 reps (±6 points at 50%); the vintage break not achieved; the
+two-trending-things defence not built; one event-free world per shape; `vol_target`'s
+own N grid not searched; the cross-sectional universe is 20 synthetic names and R-CL-27
+refuses every multi today, so this screen has nothing to screen until that ruling moves.
+
+**The per-shape table, now ELEVEN of eleven, each measured on its own:**
+
+      breakout, trend         PT direction + BLL rule-on-random-walk                 (464)
+      ma_cross (+3 variants)  PT direction on the STATED N; the reality check over
+                              the grid when N is searched                          (470)
+      stretch                 Lo-MacKinlay VR with a bootstrap null + PT             (464)
+      oscillator_extreme      PT direction / BLL NET OF SPREAD on the stated cell;
+                              never the variance ratio (reads bounce); the reality
+                              check when the grid is searched                      (470)
+      inverse_volatility      managed-on-unmanaged alpha for the premium across
+                              names; the timing gain is unscreenable at daily n
+                              and void under the leverage cap                      (470)
+      calendar                PT direction on the stated calendar; reality check
+                              when searched                                        (469)
+      ratio                   OLS t ≥ 2 or the null-imposing bootstrap; CY pretest  (469)
+      threshold               pre-registered c with the null-imposing bootstrap;
+                              sup-Wald ONLY with its bootstrap null; a vintage-
+                              lagged series                                        (470)
+      dated_event             Corrado rank; shifted-calendar bootstrap; events
+                              registered before the look                           (469)
+      cross_sectional         factor-residual IC AND leave-one-name-out spread,
+                              both required                                        (470)
+      premium (hold route)    PSR of buy-and-hold — on every cell, every shape      (464)
+
+RULINGS: none resolved; **two raised** — (a) whether `vol_target` is admitted as a
+premium-across-names family (screenable) or a vol-timing family (not screenable at this
+horizon and void under the cap); (b) whether a cross-sectional screen may require BOTH
+defences, since each halves the other's reach and the family cannot spawn under R-CL-27
+in any case.
+
+FILES. `scripts/mc_edge_screen_shapes3.py` (new); `artifacts/mc_edge_screen_shapes3.json`,
+`artifacts/mc_edge_screen_shapes3_store_all.jsonl` (the 1,740 per-cell flags),
+`artifacts/mc_edge_screen_shapes3_plant_shuffle.json`,
+`artifacts/mc_edge_screen_shapes3_plant_lookahead.json` (new); `MILESTONE_LEDGER.md`
+(this addendum).
