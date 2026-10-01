@@ -56736,6 +56736,135 @@ FILES. `scripts/mc_edge_screen_shapes3.py` (new); `artifacts/mc_edge_screen_shap
 `artifacts/mc_edge_screen_shapes3_plant_shuffle.json`,
 `artifacts/mc_edge_screen_shapes3_plant_lookahead.json` (new); `MILESTONE_LEDGER.md`
 (this addendum).
+
+## Addendum 476 — MAKER PRICING IS REACHABLE AND WORTH IT, measured WITHOUT PLACING AN ORDER: a resting order at the touch fills **85.4% in 60s and 100% in 300s** as a LOWER bound, and the markout that looked like adverse selection is **mostly DRIFT** — drift-neutral **−0.33 bps against a 40 bps saving** (2026-10-01)
+
+Continues the session of addenda 471, 473 and 474.
+
+### HUSSAIN'S OBJECTION IS WHAT REDIRECTED THIS, AND IT WAS RIGHT
+
+I had proposed placing real £7 post-only orders and he asked: *"the costs are
+tiered anyway so whats the point of placing 7£ orders"*. **Correct, and it
+exposed a conflation of mine.** Tiering sets the maker RATE (40 vs 80 bps);
+`Y07` asks whether a resting order FILLS AT ALL. A £7 order moves no tier — I
+chose it to minimise risk and never explained that the test is about ACCESS,
+not volume. He then asked whether there was another way. There was, it is free,
+and **the £7 he ratified is unspent.**
+
+### THE RESULT: A LOWER BOUND, AND IT IS DECISIVE
+
+12 minutes of BTC-USD, 231 book snapshots and 1,447 trades, Kraken PUBLIC
+endpoints only — no key, no authentication, no order:
+
+      horizon    attempts   fills    rate    median time-to-fill
+          30s         222     175   78.8%                   5.4s
+          60s         212     181   85.4%                   6.2s
+         120s         193     181   93.8%                   6.5s
+         300s         136     136  100.0%                   8.1s
+
+**This is a LOWER bound by construction**: the replay joins the BACK of the
+queue at its own price, so everything already resting there must be consumed
+first. A real order can only do better. Against `Y07`'s 4-hour bar, a rate that
+is already 100% at five minutes is effectively certain.
+
+### THE ALARM THAT TURNED OUT TO BE NOTHING, AND THE ONE THAT TURNED OUT TO BE DRIFT
+
+**First alarm, and it was misplaced.** 164 of 175 fills at 30s are
+`traded_through` — the price moved THROUGH our bid rather than our queue being
+consumed at it. I read that as textbook adverse selection: filling exactly when
+wrong. **It is not. Being traded through is simply how a book moves**, and it
+says nothing on its own about whether the fill was good.
+
+**Second alarm, and the break-test corrected it.** Markout on filled resting
+BUYs is NEGATIVE at every horizon — −1.773 at +30s, −1.905 at +60s, −2.718 at
++120s. Reported alone that reads as a 2-3 bps cost of filling.
+
+**It is mostly the market's direction, not ours.** The window drifted
+**−16.919 bps**, and a falling market makes every resting BUY look adversely
+selected whether or not it was. The discriminating test is the OTHER SIDE:
+genuine adverse selection moves BOTH sides down, because you fill when you are
+wrong whichever way you lean, while drift moves them OPPOSITELY.
+
+      window drift                      -16.919 bps over 12 min
+      BUY  resting markout +60s          -1.905 bps
+      SELL resting markout +60s          +1.236 bps
+      drift-neutral (the average)        -0.335 bps
+
+**Near mirror images. The drift-neutral adverse selection is about a third of a
+basis point.**
+
+### THE ARITHMETIC THAT DECIDES IT
+
+      saving from maker instead of taker at Kraken      40.0 bps per side
+      drift-neutral adverse selection, measured          0.3 bps
+      fill probability at the touch, LOWER bound        85% at 60s, 100% at 300s
+
+**Maker pricing is worth roughly 40 bps a side and costs about 0.3.** That is
+not a close call, and it is the second-largest cost lever on the board after
+`X17`'s tier transfer — which it compounds with rather than competes against.
+
+### THE ONE MECHANICAL FACT, AND THE THREE ATTEMPTS THAT COULD NOT SETTLE IT
+
+Whether the tape's side flag is the TAKER's or the resting MAKER's inverts the
+entire replay, and **Kraken's REST documentation for Recent Trades does not
+say.** So it was measured — three times, and it cannot be measured on BTC:
+
+  * take 1 compared each trade against a book read AFTER it; in a rising market
+    that put 72 of 89 `b` trades "at or below the bid", impossible for a taker
+    buy. NOT DECIDED.
+  * take 2 fixed the ordering, then initialised its cursor with `since=0` —
+    which starts ~9 minutes in the PAST and walks forward 1000 trades a call, so
+    20,000 rows were compared against a live book and nothing classified. With
+    the cursor fixed, `s` came out 90.4% clean and `b` only 57.1%. NOT DECIDED.
+  * take 3 removed drift entirely by classifying only windows where the touch
+    did not move — and **the clean arm FLIPPED**, `b` to 84.1% and `s` to 57.1%.
+    NOT DECIDED.
+
+**The reason is a figure I had already measured myself: BTC's spread is ONE
+TICK**, 0.0119 bps, about one cent on 83,871. "At the ask" versus "at the bid"
+is therefore a one-tick distinction against many ticks of observation error. No
+amount of sampling fixes a discriminator finer than the noise, and I should have
+seen that from my own spread measurement before the third attempt.
+
+**Settled from the primary source instead.** Kraken's WebSocket v2 trade channel
+documents the field verbatim: `side` is *"The side of the taker order."*, and
+`ord_type` *"The order type of the taker order."* **So a resting BUY is filled
+by `s` trades.** *Stated limit:* that is the WebSocket v2 wording and this reads
+the REST tape, whose docs are silent — parity is assumed, and corroborated by
+take 2's one clean arm.
+
+**Every failure printed NOT DECIDED rather than concluding**, which is the only
+reason a wrong premise did not get built in. A guard that refuses is worth more
+than three guards that agree.
+
+### THE HONEST LIMITS, STATED AT THEIR REAL SIZE
+
+  * **ONE 12-minute window on ONE day in ONE drift direction.** Grade D — our own
+    simulation, not a measured fill. A second window in a RISING market would
+    test the drift correction properly, and it costs nothing but wall time.
+  * **The drift correction is an inference from symmetry**, not a measurement of
+    adverse selection directly. It assumes the two sides' adverse selection is
+    roughly symmetric, which it should be and is not proven here.
+  * **The 4-hour horizon was not directly tested** — 300s is the longest the
+    window supports. The rate is already 100% there and a longer horizon can
+    only raise it, so the direction is safe.
+  * **`cancel` and `timeout` behaviour cannot be replayed at all.** They are
+    properties of a live order, and `Y07`'s DoD names them. The row's QUESTION is
+    answered; its METHOD is not performed.
+
+RULINGS: none raised. **Hussain's £7-per-order ratification stands and is
+UNSPENT** — the free lower bound answered the cost question, so no order was
+needed. It remains available if the live `cancel`/`timeout` half is wanted.
+
+FILES. `adaptive_apex/execution/maker_fill_replay.py` (new — the pure
+counterfactual, markout, and the drift-versus-adverse-selection test; no clock,
+no network); `scripts/maker_fill_measure.py` (new — `--collect` and `--replay`
+kept separate so the horizon is chosen after the data exists);
+`tests/test_maker_fill_replay.py` (new, 22 pins);
+`data/health/maker_fill_windows.jsonl` (the recorded window);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`Y07`).
+
+
 ## Addendum 477 — the five screen rulings SELF-RESOLVED under Hussain's delegation ("do thorough research and solve this ruling yourself"), each with its research and its evidence: (a) the false-pass level is 5% per shape, cited not chosen; (b) the fabric's two pre-registered bars are retired and every shape re-registered in a THIRD dated section — lawful under the pre-registration's own rule because no fresh attempt has ever run; (c) the seasonality grid is a pre-registered rule for the screen, because the loop screens the default and the grid is counted by the registry; (d) `vol_target` is admitted as a premium-across-names family and its vol-timing claim retired — Cederburg et al. 2020 find the timing gain unachievable out of sample, Harvey et al. 2018 find it needs leverage the estate forbids, and the plants found it undetectable at daily n; (e) the cross-sectional screen requires BOTH defences — Hou-Xue-Zhang 2020 and Fama-French 2008 show concentration in a few names is the usual false anomaly, and factor adjustment is the usual false alpha (2026-10-01)
 
 **SUITE: unchanged from 447 — no test file touched; one data file and this addendum.**

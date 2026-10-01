@@ -965,7 +965,7 @@ def surface() -> tuple:
 #: REPRICING of scenarios already scored, not a harvest of declined ones, and
 #: the combined re-scoring it belongs to is `X21`'s and `G21`'s. No decline
 #: moves either way on it.
-VERIFIED_ON = "2026-09-30"
+VERIFIED_ON = "2026-10-01"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1033,6 +1033,22 @@ VERIFIED_SURFACE = (
     "execution/live_ibkr_adapter.py",
     "execution/live_kraken_adapter.py",
     "execution/live_order_router.py",
+    #: ═══════ `execution/maker_fill_replay.py` ARRIVES, 2026-10-01 ═══════
+    #: One module, from `Y07 CP-POSTONLY`. Declines re-read against it
+    #: mechanically, scanning every classification's reason and unblocker for
+    #: vocabulary it could satisfy — maker, taker, limit order, resting,
+    #: post-only, queue, fill rate, fill probability, markout, passive.
+    #: **ELEVEN HITS, AND THE HARVEST IS NIL.** Four `resting`: a venue with
+    #: nothing open at restart, the prose "a pass resting on", B1-3's working
+    #: order at a dark source, and `liquidity_regime` tier thresholds. Seven
+    #: `queue`: all REPAIR queues ("upstream repair queued", "queued for
+    #: SS46.3 repair") or K3-2's EXPIRY queue. No order queue appears in any
+    #: decline.
+    #: **Structurally it could not have been otherwise**: the module is a
+    #: counterfactual over a PUBLIC TAPE. It adds no input channel, no order
+    #: type and no execution path, and every decline here is a claim about what
+    #: Apex EXPOSES. Nothing it exposes changed.
+    "execution/maker_fill_replay.py",
     "execution/quote_coverage.py",   # arrived 2026-09-26, harvest NIL
     "execution/quote_windows.py",    # arrived 2026-09-30, harvest NIL
     "execution/spread_estimate.py",
