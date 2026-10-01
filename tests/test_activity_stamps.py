@@ -262,36 +262,84 @@ def test_stamp_act_refuses_a_date_rather_than_writing_a_midnight_row(tmp_path):
 
 # ------------------------------------------- the runner wiring (loop_fabric)
 
-def test_the_fabric_runner_stamps_the_cycle_it_writes(tmp_path, monkeypatch):
-    """The LO crew's seam, proved end to end: `_stamp_cycle` lands one
-    joinable row in the stamp store under the runner's own repo root."""
+def test_the_fabric_runner_stamps_EVERY_NEW_FABRIC_ROW_not_the_cycle(tmp_path,
+                                                                    monkeypatch):
+    """**The correction.** The first wiring stamped one row per loop CYCLE
+    against `loop_progress.jsonl`, but the crew page's LO day series counts
+    FABRIC LEDGER rows — 1,510 that day against 6 cycles, so coverage read 0.2%
+    and could never have reached the threshold however long it ran. A wired
+    crew that can never draw is worse than an unwired one, because it looks like
+    progress. The stamp must cover the population the day series counts."""
     import scripts.loop_fabric as lf
-    prog = tmp_path / "data" / "prospecting" / "loop_progress.jsonl"
-    prog.parent.mkdir(parents=True, exist_ok=True)
-    prog.write_text('{"cycle_on": "2026-10-01"}\n', encoding="utf-8")
+    fab = tmp_path / "data" / "prospecting" / "fabric_ledger.jsonl"
+    fab.parent.mkdir(parents=True, exist_ok=True)
+    fab.write_text(json.dumps({"entry_id": "old-1"}) + "\n", encoding="utf-8")
     monkeypatch.setattr(lf, "REPO", tmp_path)
-    monkeypatch.setattr(lf, "PROGRESS", prog)
-    assert lf._stamp_cycle("2026-10-01", "2026-10-01T04:30") is None
+    monkeypatch.setattr(lf, "FABRIC", fab)
+
+    before = lf._fabric_lines()
+    assert before == 1
+    with fab.open("a", encoding="utf-8") as fh:
+        for i in range(3):
+            fh.write(json.dumps({"entry_id": f"new-{i}"}) + "\n")
+
+    assert lf._stamp_fabric_delta(before, "2026-10-01T04:30") is None
     got, skipped = a.StampLedger.read_all(
         tmp_path / "data" / "health" / a.STAMPS_BASENAME)
-    assert skipped == 0 and len(got) == 1
-    # keyed on the cycle's own day and its position within that day, so the
-    # stamp joins back to the progress row rather than duplicating it
-    assert got[0].row_key == "2026-10-01#1"
-    assert got[0].crew == "LO"
-    assert got[0].store == "data/prospecting/loop_progress.jsonl"
+    assert skipped == 0
+    # the three NEW rows, keyed on their own entry_id — and not the pre-existing
+    # one, which this cycle did not write
+    assert sorted(s.row_key for s in got) == ["new-0", "new-1", "new-2"]
+    assert {s.store for s in got} == {"data/prospecting/fabric_ledger.jsonl"}
+    assert {s.crew for s in got} == {"LO"}
+
+
+def test_the_delta_mark_means_an_IDLE_cycle_stamps_nothing(tmp_path, monkeypatch):
+    """A cycle that appended no fabric row must stamp nothing — otherwise the
+    stamp count would drift above the act count and read as double-stamping."""
+    import scripts.loop_fabric as lf
+    fab = tmp_path / "data" / "prospecting" / "fabric_ledger.jsonl"
+    fab.parent.mkdir(parents=True, exist_ok=True)
+    fab.write_text(json.dumps({"entry_id": "e1"}) + "\n", encoding="utf-8")
+    monkeypatch.setattr(lf, "REPO", tmp_path)
+    monkeypatch.setattr(lf, "FABRIC", fab)
+    assert lf._stamp_fabric_delta(lf._fabric_lines(), "2026-10-01T04:30") is None
+    assert not (tmp_path / "data" / "health" / a.STAMPS_BASENAME).exists()
+
+
+def test_a_fabric_row_with_no_entry_id_is_skipped_rather_than_stamped(tmp_path,
+                                                                     monkeypatch):
+    """`row_key` is supplied, never generated. A row this cannot name is not
+    stamped, because a stamp that counts an act it cannot name could never be
+    checked against the ledger."""
+    import scripts.loop_fabric as lf
+    fab = tmp_path / "data" / "prospecting" / "fabric_ledger.jsonl"
+    fab.parent.mkdir(parents=True, exist_ok=True)
+    fab.write_text("", encoding="utf-8")
+    monkeypatch.setattr(lf, "REPO", tmp_path)
+    monkeypatch.setattr(lf, "FABRIC", fab)
+    with fab.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"no_id": 1}) + "\n")
+        fh.write("not json\n")
+        fh.write(json.dumps({"entry_id": "good"}) + "\n")
+    assert lf._stamp_fabric_delta(0, "2026-10-01T04:30") is None
+    got, _ = a.StampLedger.read_all(
+        tmp_path / "data" / "health" / a.STAMPS_BASENAME)
+    assert [s.row_key for s in got] == ["good"]
 
 
 def test_a_stamp_failure_is_LOUD_but_never_fatal_to_the_cycle(tmp_path,
                                                              monkeypatch):
     """This file's own convention for a non-essential write. The cycle's work
     must not be lost to a stamp, and the failure must not vanish: it is
-    returned, and `one_cycle` puts it on the progress row where every reader
-    of that row can see it."""
+    returned, and `one_cycle` puts it on the progress row."""
     import scripts.loop_fabric as lf
+    fab = tmp_path / "data" / "prospecting" / "fabric_ledger.jsonl"
+    fab.parent.mkdir(parents=True, exist_ok=True)
+    fab.write_text(json.dumps({"entry_id": "e1"}) + "\n", encoding="utf-8")
     monkeypatch.setattr(lf, "REPO", tmp_path)
-    monkeypatch.setattr(lf, "PROGRESS", tmp_path / "nope.jsonl")
-    err = lf._stamp_cycle("2026-10-01", "2026-10-01")       # a DATE: refused
+    monkeypatch.setattr(lf, "FABRIC", fab)
+    err = lf._stamp_fabric_delta(0, "2026-10-01")      # a DATE: refused
     assert err and "ActivityStampMisuse" in err
 
 
@@ -314,6 +362,36 @@ def test_main_reads_the_clock_ONCE_and_threads_it_into_the_cycle(monkeypatch):
     at = seen["recorded_at"]
     assert at and not a._DATE.fullmatch(at), "a date would stamp every act at midnight"
     assert a._DATETIME.match(at), f"{at!r} is not an ISO datetime to the minute"
+
+
+# ------------------------------------------------- coverage is PER STORE
+
+def test_coverage_is_per_STORE_so_two_populations_are_never_compared():
+    """The correction's other half. A crew may stamp more than one store, and
+    the superseded cycle stamps are still on the live store — filtering by
+    store is what keeps 6 cycle stamps from reading as 6 of 1,510 fabric
+    acts."""
+    cycles = [a.ActivityStamp("LO", "data/prospecting/loop_progress.jsonl",
+                              f"c{i}", f"2026-10-01T0{i}:00") for i in range(3)]
+    acts = [a.ActivityStamp("LO", "data/prospecting/fabric_ledger.jsonl",
+                            f"e{i}", f"2026-10-01T04:{i:02d}") for i in range(100)]
+    counts = {"2026-10-01": 100}
+    s = a.subday_series(cycles + acts, "LO", counts, ["2026-10-01"],
+                        store="data/prospecting/fabric_ledger.jsonl")
+    assert s["placed"] == 100 and s["share"] == 1.0
+    assert s["over_stamped"] == [], "the cycle stamps must not inflate the count"
+    assert sum(s["series"].values()) == 100, (
+        "the chart must not draw stamps the coverage did not count")
+    assert s["store"] == "data/prospecting/fabric_ledger.jsonl"
+
+
+def test_without_a_store_filter_every_stamp_of_the_crew_counts():
+    """The filter is optional, and omitting it is the old behaviour — kept so a
+    crew that stamps exactly one store need not name it."""
+    acts = [a.ActivityStamp("LO", "s1", f"e{i}", f"2026-10-01T04:{i:02d}")
+            for i in range(2)]
+    s = a.subday_series(acts, "LO", {"2026-10-01": 2}, ["2026-10-01"])
+    assert s["placed"] == 2 and s["store"] is None
 
 
 def test_a_double_stamped_day_is_NAMED_rather_than_hidden_by_the_cap():

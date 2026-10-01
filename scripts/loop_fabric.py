@@ -45,6 +45,9 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 PROGRESS = REPO / "data" / "prospecting" / "loop_progress.jsonl"
+#: F14: the LO crew's day series counts THIS store, so the sub-day stamp
+#: must cover it and not the cycle ledger.
+FABRIC = REPO / "data" / "prospecting" / "fabric_ledger.jsonl"
 
 
 def _ticked(on: str) -> bool:
@@ -66,36 +69,66 @@ def _ticked(on: str) -> bool:
     return False
 
 
-def _stamp_cycle(on: str, recorded_at: str) -> Optional[str]:
-    """F14: record WHEN this cycle was written, in the stamp store.
+def _fabric_lines() -> int:
+    """How many rows the fabric ledger holds right now — the mark the delta is
+    taken from. Counting lines rather than parsing them: 49,589 rows twice a
+    cycle is a cost the stamp does not need to pay."""
+    if not FABRIC.exists():
+        return 0
+    n = 0
+    with FABRIC.open(encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            if line.strip():
+                n += 1
+    return n
 
-    The LO crew's progress ledger carries ``cycle_on``, a DATE, so no sub-day
-    series can be drawn from it; and the fabric ledger's ``occurred_at`` is
-    the date of the act's SUBJECT, not of the write (measured 2026-10-01:
-    2,810 rows carry an occurred_at before their own recorded_on, one by
-    fourteen months), so it is a declared decoy. The stamp is its own row in
-    its own store — the fabric ledger's fields are a CLOSED set whose reader
-    refuses the whole file on a missing key, so a field could not be added
-    without making all 49,589 existing rows unparseable.
 
-    Returns an error string rather than raising: this file's own convention
-    for a non-essential write is *"loud, never fatal"* (see the presence
-    refresh below), and the cycle's work must not be lost to a stamp. The
-    error lands ON the progress row, so it is visible to every reader of it
-    and is never silent.
+def _stamp_fabric_delta(before: int, recorded_at: str) -> Optional[str]:
+    """F14: stamp WHEN each fabric act this cycle produced was written.
+
+    **CORRECTED 2026-10-01, the same day it was first wired.** The first
+    version stamped one row per loop CYCLE against
+    ``loop_progress.jsonl`` — but the crew page's LO day series counts FABRIC
+    LEDGER rows (`crew_activity.activity(fabric, "recorded_on", FABRIC)`):
+    1,510 of them that day against 6 cycles, so coverage read **0.2% and could
+    never have reached the threshold however long it ran**. A wired crew that
+    can never draw is worse than an unwired one, because it looks like
+    progress. The stamp must cover the SAME population the day series counts.
+
+    Resolution is the RUN, not the individual act: every row a cycle appended
+    is stamped with that cycle's single clock read. At hour buckets that is
+    exact unless a cycle straddles an hour boundary, which is stated rather
+    than hidden — the loop's cadence is five minutes.
+
+    The join is the fabric row's own ``entry_id``, so nothing is duplicated
+    here. ``recorded_on`` is NOT read from the row and ``occurred_at`` is never
+    touched: it is a declared decoy, the date of the act's SUBJECT (2,810 rows
+    carry one before their own recorded_on, one by fourteen months).
+
+    Returns an error string rather than raising: this file's own convention for
+    a non-essential write is *"loud, never fatal"*, and the cycle's work must
+    not be lost to a stamp. The error lands ON the progress row.
     """
     try:
         from adaptive_apex.health.activity_stamps import stamp_act
-        seq = 0
-        if PROGRESS.exists():
-            needle = f'"cycle_on": "{on}"'
-            for line in PROGRESS.read_text(encoding="utf-8",
-                                           errors="replace").splitlines():
-                if needle in line:
-                    seq += 1
-        stamp_act(str(REPO), crew="LO",
-                  store="data/prospecting/loop_progress.jsonl",
-                  row_key=f"{on}#{seq}", recorded_at=recorded_at)
+        if not FABRIC.exists():
+            return None
+        new_keys = []
+        with FABRIC.open(encoding="utf-8", errors="replace") as fh:
+            for i, line in enumerate(fh):
+                line = line.strip()
+                if not line or i < before:
+                    continue
+                try:
+                    eid = json.loads(line).get("entry_id")
+                except ValueError:
+                    continue
+                if eid:
+                    new_keys.append(str(eid))
+        for eid in new_keys:
+            stamp_act(str(REPO), crew="LO",
+                      store="data/prospecting/fabric_ledger.jsonl",
+                      row_key=eid, recorded_at=recorded_at)
         return None
     except Exception as exc:
         return f"{type(exc).__name__}: {exc}"[:200]
@@ -109,6 +142,8 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
     to its own file deterministically."""
     from concurrent.futures import ThreadPoolExecutor
     row = {"cycle_on": on, "full_tick": False}
+    # F14: the mark the fabric delta is measured from, taken BEFORE any work.
+    fabric_before = _fabric_lines() if recorded_at else 0
 
     def _tick():
         if _ticked(on):
@@ -146,7 +181,7 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
     # ON the row rather than discovered nowhere. Unstamped when the caller
     # supplies no time — this file reads the clock in main() and nowhere else.
     if recorded_at:
-        err = _stamp_cycle(on, recorded_at)
+        err = _stamp_fabric_delta(fabric_before, recorded_at)
         if err:
             row["stamp_error"] = err
     PROGRESS.parent.mkdir(parents=True, exist_ok=True)

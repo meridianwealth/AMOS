@@ -54985,3 +54985,50 @@ separately: `research/R-F18-allocator-counterfactual.md` (new) and
 `research/UI_BUILD_ORDER.md` (addendum 46). No existing module in this repo is
 touched: `adaptive_apex/testing/scheduler.py` and
 `adaptive_apex/testing/telemetry_store.py` are read and quoted, not changed.
+
+*Dated CORRECTION to addendum 458, 2026-10-01, same session and same day:* **the
+LO wiring stamped the WRONG POPULATION, and the gate's refusal was hiding it.**
+Found while measuring which store each crew's day series actually counts —
+the check addendum 458's own limitation should have prompted BEFORE the wiring.
+
+`adaptive_apex/reporting/crew_activity.py` counts LO's activity series over the
+**fabric ledger** (`activity(fabric, "recorded_on", FABRIC)`), and the wiring
+stamped `data/prospecting/loop_progress.jsonl` — one row per loop CYCLE.
+Measured live: **1,510 fabric rows that day against 6 cycles, coverage 0.2%**,
+which could never have reached the 95% threshold however long it ran. **A wired
+crew that can never draw is worse than an unwired one, because it looks like
+progress.** The gate was not wrong — it refused correctly — but it refused for a
+reason that would never change, and its text said *stamping is forward-only*,
+which reads as *wait longer* rather than *this is the wrong population*.
+
+FIXED in two parts. (1) `coverage` and `subday_series` take an optional
+**`store`**, and the bucket loop honours the same filter so the chart cannot draw
+what the coverage did not count; a crew may legitimately stamp more than one
+store, and the superseded cycle stamps are **still on the live append-only
+store**, so the filter is what makes them harmless rather than a 3-row inflation
+of the fabric count — nothing is deleted. (2) `scripts/loop_fabric.py` now stamps
+the fabric ledger's NEW rows, each keyed on its own `entry_id`, at the cycle's
+single clock read: `_fabric_lines()` takes the mark BEFORE any work and
+`_stamp_fabric_delta()` stamps only what appeared after it, so an idle cycle
+stamps nothing and the stamp count cannot drift above the act count. Resolution
+is the RUN, not the individual act — exact at hour buckets unless a cycle
+straddles an hour boundary, and the loop's cadence is five minutes.
+
+Pins 29 → 33 (the three cycle-seam tests replaced by five on the delta seam plus
+two on the store filter). The MC gate gains **I8 PER STORE** and a sixth plant:
+**400 worlds GREEN, all six plants RED.**
+
+WHAT THIS SAYS ABOUT THE METHOD: 458's stated limitation was about *coverage*
+and named the three unwired crews; the defect was about *population*, one level
+beneath it, in the crew I had wired. **The handover's lesson, arriving a third
+time this session: when you are sure you know where a figure comes from, measure
+it anyway.**
+
+RULINGS: none. The correction re-opens nothing and changes no threshold.
+
+FILES. `adaptive_apex/health/activity_stamps.py` (the `store` filter on
+`coverage` and `subday_series`), `scripts/loop_fabric.py` (`_fabric_lines`,
+`_stamp_fabric_delta` replacing the cycle stamp, the mark taken before the work),
+`tests/test_activity_stamps.py` (33 pins), `scripts/mc_activity_stamps.py` (I8
+and `--plant-store`), `MILESTONE_LEDGER.md` (this note). In the charter repo:
+`research/R-F14-subday-activity.md` §11.

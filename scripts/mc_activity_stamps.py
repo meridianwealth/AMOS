@@ -16,7 +16,13 @@ at any sub-day share — against seven invariants:
   I6  BUCKETING: a space and a T separator land in the same hour, and every
       drawn bucket lies inside the window;
   I7  NO BARE DATE: a date is never accepted as a stamp, so no act is ever
-      drawn at midnight by default.
+      drawn at midnight by default;
+  I8  PER STORE: when a store is named, only that store's stamps count and only
+      they are drawn. A crew may stamp more than one store, and the first LO
+      wiring stamped the WRONG one (one row per loop cycle against a day series
+      that counts fabric-ledger rows: 0.2% coverage, unable to reach the
+      threshold however long it ran), so the superseded stamps are still on the
+      live store and must not inflate the population they do not belong to.
 
 Plants, each of which must make the gate go RED:
   --plant-decoy       every field reads as an activity stamp         (I5)
@@ -24,6 +30,7 @@ Plants, each of which must make the gate go RED:
   --plant-crew        coverage ignores which crew stamped            (I3)
   --plant-overcount   coverage does not cap at the population        (I4)
   --plant-date        a bare date is accepted and bucketed           (I7)
+  --plant-store       the store filter is ignored                      (I8)
 
 Usage:
   python scripts/mc_activity_stamps.py [--worlds 400] [--seed 20261001]
@@ -74,8 +81,18 @@ def world(rng: random.Random):
     outside = (start - _dt.timedelta(days=5)).isoformat()
     for i in range(rng.randint(0, 10)):
         stamps.append(a.ActivityStamp(crew, "s", f"out-{i}", f"{outside}T06:00"))
+    # the same crew stamping a DIFFERENT store — these must never count
+    other_store = "data/other/elsewhere.jsonl"
+    for d in days:
+        for i in range(rng.randint(0, 25)):
+            stamps.append(a.ActivityStamp(
+                crew, other_store, f"{crew}-other-{d}-{i}",
+                f"{d}T1{rng.randint(0, 9)}:00"))
     rng.shuffle(stamps)
     return crew, counts, days, stamps, other
+
+
+STORE = "s"          # the crew's own store in these worlds
 
 
 def check(res, crew, counts, days, stamps, other):
@@ -89,7 +106,8 @@ def check(res, crew, counts, days, stamps, other):
     if res["placed"] > res["rows"]:
         bad.append("I1 placed exceeds rows")
     # the truth, recomputed here
-    mine = [s for s in stamps if s.crew == crew and s.recorded_on in set(days)]
+    mine = [s for s in stamps if s.crew == crew and s.store == STORE
+            and s.recorded_on in set(days)]
     per = {d: 0 for d in days}
     for s in mine:
         per[s.recorded_on] += 1
@@ -119,7 +137,8 @@ def check(res, crew, counts, days, stamps, other):
             if len(k) != 13 or k[10] != "T":
                 bad.append(f"I6 bucket {k} is not YYYY-MM-DDTHH")
         if sum(res["series"].values()) != len(mine):
-            bad.append("I6 the drawn series does not total this crew's stamps")
+            bad.append("I8 the drawn series does not total this crew's "
+                       "stamps FOR THE NAMED STORE")
     return bad
 
 
@@ -152,10 +171,11 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--worlds", type=int, default=400)
     p.add_argument("--seed", type=int, default=20261001)
-    for f in ("decoy", "threshold", "crew", "overcount", "date"):
+    for f in ("decoy", "threshold", "crew", "overcount", "date", "store"):
         p.add_argument("--plant-" + f, action="store_true")
     args = p.parse_args()
-    planted = [f for f in ("decoy", "threshold", "crew", "overcount", "date")
+    planted = [f for f in ("decoy", "threshold", "crew", "overcount", "date",
+                           "store")
                if getattr(args, "plant_" + f)]
 
     orig_cov, orig_field, orig_series = a.coverage, a.is_activity_stamp_field, a.subday_series
@@ -164,8 +184,8 @@ def main() -> int:
         a.is_activity_stamp_field = lambda store, field: True
         a.why_not_a_stamp = lambda store, field: None
     if args.plant_threshold:
-        def always(stamps, crew, day_counts, days):
-            out = orig_series(stamps, crew, day_counts, days)
+        def always(stamps, crew, day_counts, days, store=None):
+            out = orig_series(stamps, crew, day_counts, days, store=store)
             if out["series"] is None:
                 b = {}
                 for s in stamps:
@@ -175,14 +195,14 @@ def main() -> int:
             return out
         a.subday_series = always
     if args.plant_crew:
-        def blind(stamps, crew, day_counts, days):
+        def blind(stamps, crew, day_counts, days, store=None):
             return orig_cov([a.ActivityStamp(crew, s.store, s.row_key,
                                              s.recorded_at) for s in stamps],
-                            crew, day_counts, days)
+                            crew, day_counts, days, store=store)
         a.coverage = blind
     if args.plant_overcount:
-        def uncapped(stamps, crew, day_counts, days):
-            out = orig_cov(stamps, crew, day_counts, days)
+        def uncapped(stamps, crew, day_counts, days, store=None):
+            out = orig_cov(stamps, crew, day_counts, days, store=store)
             have = {d: 0 for d in days}
             for s in stamps:
                 if s.crew == crew and s.recorded_on in have:
@@ -192,6 +212,12 @@ def main() -> int:
             out["share"] = (out["placed"] / out["rows"]) if out["rows"] else None
             return out
         a.coverage = uncapped
+    if args.plant_store:
+        # the store filter dropped: every store of the crew counts, so the
+        # second store's stamps inflate a population they do not belong to
+        def blind_store(stamps, crew, day_counts, days, store=None):
+            return orig_cov(stamps, crew, day_counts, days, store=None)
+        a.coverage = blind_store
     if args.plant_date:
         # BOTH guards, because the module has defence in depth and disabling
         # one is a NO-OP: with `_DATE` blinded, `_DATETIME` still rejects a
@@ -204,22 +230,24 @@ def main() -> int:
         a._DATETIME = _re.compile(r"^\d{4}-\d{2}-\d{2}")    # accepts a date
 
     # the plants that change `coverage` must be visible THROUGH subday_series
-    if args.plant_crew or args.plant_overcount:
+    if args.plant_crew or args.plant_overcount or args.plant_store:
         _cov = a.coverage
 
-        def via(stamps, crew, day_counts, days):
-            cov = _cov(stamps, crew, day_counts, days)
+        def via(stamps, crew, day_counts, days, store=None):
+            cov = _cov(stamps, crew, day_counts, days, store=store)
             out = dict(cov)
             out["unit"] = "hour"
             out["min_coverage"] = a.MIN_COVERAGE
+            out["store"] = store
             if cov["rows"] == 0 or cov["share"] is None or cov["share"] < a.MIN_COVERAGE:
                 out["series"] = None
                 out["note"] = "NOT DRAWN (planted path)"
                 return out
             b = {}
-            for s in stamps:
-                if s.crew == crew and s.recorded_on in set(days):
-                    b[s.hour] = b.get(s.hour, 0) + 1
+            for st in stamps:
+                if st.crew == crew and st.recorded_on in set(days) and (
+                        store is None or st.store == store):
+                    b[st.hour] = b.get(st.hour, 0) + 1
             out["series"] = {k: b[k] for k in sorted(b)}
             out["note"] = "planted path"
             return out
@@ -234,7 +262,7 @@ def main() -> int:
     for i in range(args.worlds):
         crew, counts, days, stamps, other = world(rng)
         try:
-            res = a.subday_series(stamps, crew, counts, days)
+            res = a.subday_series(stamps, crew, counts, days, store=STORE)
         except a.ActivityStampMisuse:
             continue
         if res["series"] is not None:
@@ -257,7 +285,7 @@ def main() -> int:
     print("MC GREEN — seed %d, %d worlds (%d drew a series): I1 partition, "
           "I2 threshold, I3 crew isolation, I4 no over-count with the day "
           "named, I5 decoy refusal at every share, I6 bucketing, I7 no bare "
-          "date" % (args.seed, args.worlds, drawn_n))
+          "date, I8 per store" % (args.seed, args.worlds, drawn_n))
     return 0
 
 

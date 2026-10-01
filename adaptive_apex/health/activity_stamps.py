@@ -252,19 +252,33 @@ def stamp_act(root: str, crew: str, store: str, row_key: str,
 # ------------------------------------------------------------------ reading
 
 def coverage(stamps: Iterable[ActivityStamp], crew: str, day_counts:
-             Dict[str, int], days: Iterable[str]) -> dict:
+             Dict[str, int], days: Iterable[str],
+             store: Optional[str] = None) -> dict:
     """How much of ``days`` this crew can place sub-day.
 
     ``day_counts`` is the crew's own ledger rows per day — the POPULATION, read
     from the crew's ledger and not from here, so coverage is measured against
     the acts that happened rather than against the stamps that exist. A stamp
     store counting itself would always read 100%.
+
+    ``store`` MUST be given whenever the crew stamps more than one store, and
+    the population must be that same store's rows per day. **Corrected
+    2026-10-01, the same day this was built**: the first LO wiring stamped one
+    row per loop CYCLE (6 a day) while the crew page's LO day series counts
+    FABRIC LEDGER rows (1,510 that day), so coverage read 0.2% and could never
+    have reached the threshold however long it ran. A wired crew that can never
+    draw is worse than an unwired one, because it looks like progress. Filtering
+    by store is what keeps two populations from being compared, and it also
+    makes the superseded cycle stamps already on the live store harmless rather
+    than a 3-row inflation of the fabric count.
     """
     days = list(days)
     want = {d: int(day_counts.get(d, 0)) for d in days}
     have: Dict[str, int] = {d: 0 for d in days}
     for s in stamps:
         if s.crew != crew:
+            continue
+        if store is not None and s.store != store:
             continue
         if s.recorded_on in have:
             have[s.recorded_on] += 1
@@ -292,7 +306,8 @@ def coverage(stamps: Iterable[ActivityStamp], crew: str, day_counts:
 
 
 def subday_series(stamps: Iterable[ActivityStamp], crew: str,
-                  day_counts: Dict[str, int], days: Iterable[str]) -> dict:
+                  day_counts: Dict[str, int], days: Iterable[str],
+                  store: Optional[str] = None) -> dict:
     """Acts per HOUR over ``days``, or a stated refusal.
 
     Draws nothing below ``MIN_COVERAGE``: a chart's shape is what a reader
@@ -301,9 +316,10 @@ def subday_series(stamps: Iterable[ActivityStamp], crew: str,
     ``unplaceable``, drawn or not.
     """
     days = list(days)
-    cov = coverage(stamps, crew, day_counts, days)
+    cov = coverage(stamps, crew, day_counts, days, store=store)
     out = dict(cov)
     out["unit"] = "hour"
+    out["store"] = store
     out["min_coverage"] = MIN_COVERAGE
     if cov["rows"] == 0:
         out["series"] = None
@@ -321,9 +337,12 @@ def subday_series(stamps: Iterable[ActivityStamp], crew: str,
         return out
     buckets: Dict[str, int] = {}
     day_set = set(days)
-    for s in stamps:
-        if s.crew == crew and s.recorded_on in day_set:
-            buckets[s.hour] = buckets.get(s.hour, 0) + 1
+    for st in stamps:
+        if st.crew != crew or st.recorded_on not in day_set:
+            continue
+        if store is not None and st.store != store:
+            continue        # the chart must not draw what coverage did not count
+        buckets[st.hour] = buckets.get(st.hour, 0) + 1
     out["series"] = {k: buckets[k] for k in sorted(buckets)}
     out["note"] = ("acts per hour from each row's OWN write stamp; no data "
                    "date is read, and the window ends at the store's newest "
