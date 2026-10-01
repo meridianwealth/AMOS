@@ -73,6 +73,23 @@ PRICED = "PRICED"
 ABSENT = "ABSENT"
 NEEDS_SHARE_PRICE = "NEEDS_SHARE_PRICE"
 
+#: A fourth status, added 2026-10-01 (`G09`, ledger addendum 487). The row has
+#: no registry schedule, but the estate has MEASURED its cost at the venue —
+#: `data/health/per_instrument_cost.jsonl`, 105 rows from Kraken's own public
+#: book under Hussain's ruling (addendum 479).
+#:
+#: **IT IS STRICTLY JUNIOR TO `PRICED` AND IS CHECKED ONLY AFTER THE REGISTRY
+#: REFUSES.** A registry schedule is a dated, ratified governance act resolved
+#: bitemporally; a measured row is one day's observation of a public book. They
+#: are not the same evidence and the report must not add them together.
+#:
+#: **AND IT IS NOT A BAND.** Addendum 485 measured that every one of those 105
+#: rows carries NO resolved width — the three samples were taken 1.2 s apart and
+#: read the same book, so no dispersion was observed. A row can therefore be
+#: MEASURED and still be unable to answer R6's *is this inside its own cost
+#: band*, which is why `tally` counts the two separately and the report says so.
+MEASURED = "MEASURED"
+
 #: The notionals a cost block is reported at. **R1 — chosen a priori, and the
 #: reasoning is that each decade is one the estate's own evidence sits in:**
 #:
@@ -105,22 +122,79 @@ class RowCoverage:
     schedule: str = ""
     reason: str = ""
 
+    #: Present only when MEASURED: the measured round-trip and the measured
+    #: spread width, which is None where no dispersion was observed (485).
+    measured_round_trip_bps: Optional[float] = None
+    measured_width_bps: Optional[float] = None
+    measured_on: str = ""
+    measured_tier: str = ""
+
     @property
     def priceable(self) -> bool:
+        """REGISTRY-priceable. Deliberately unchanged: a caller that gates on
+        this keeps gating on a ratified schedule, and `MEASURED` cannot widen
+        it by accident."""
         return self.status == PRICED
+
+    @property
+    def costed(self) -> bool:
+        """Does a cost figure of ANY grade exist for this row? Opt-in, and a
+        caller choosing it is choosing to act on one day's observation."""
+        return self.status in (PRICED, MEASURED)
+
+    @property
+    def can_answer_r6(self) -> bool:
+        """Can this row answer *is the edge inside its own cost band*? Only
+        with a RESOLVED width — a point is not a band (`G08`)."""
+        if self.status == PRICED:
+            return bool(self.band_resolved)
+        if self.status == MEASURED:
+            return self.measured_width_bps is not None
+        return False
+
+
+def measured_index(measured_rows: Sequence[dict], *, as_of: date
+                   ) -> Dict[Tuple[str, str], dict]:
+    """(instrument, venue) -> the NEWEST measured row dated on or before
+    `as_of`. Bitemporal like the registry: a measurement taken after the
+    date being asked about cannot inform it.
+
+    Pure. A row without a readable `run_on` is skipped rather than assumed
+    current — an undated cost is the defect this programme exists to close.
+    """
+    out: Dict[Tuple[str, str], dict] = {}
+    cutoff = as_of.isoformat()
+    for r in measured_rows or ():
+        inst, venue = str(r.get("instrument", "")), str(r.get("venue", ""))
+        on = str(r.get("run_on") or "")
+        if not inst or not venue or not on or on > cutoff:
+            continue
+        key = (inst, venue)
+        prev = out.get(key)
+        if prev is None or on >= str(prev.get("run_on") or ""):
+            out[key] = r
+    return out
 
 
 def coverage_for(rows: Sequence[dict], *, as_of: date,
                  account_class: str = "retail_spot",
                  known_by: Optional[date] = None,
                  share_prices: Optional[Dict[str, float]] = None,
-                 registry=None) -> List[RowCoverage]:
+                 registry=None,
+                 measured_rows: Optional[Sequence[dict]] = None
+                 ) -> List[RowCoverage]:
     """One verdict per targeted row, in order. **Never drops a row.**
 
     `rows` are the targeting table's own dicts — `instrument`, `venue`,
     `asset_class`. A row the registry cannot price returns ABSENT carrying the
     registry's own message, which names the identity it looked for.
+
+    `measured_rows` are the venue-measured store's rows
+    (`data/health/per_instrument_cost.jsonl`). **They are consulted ONLY where
+    the registry refuses**, so a ratified schedule always wins, and supplying
+    none reproduces the pre-2026-10-01 behaviour exactly.
     """
+    measured = measured_index(measured_rows or (), as_of=as_of)
     from adaptive_apex.execution.cost_registry import (
         CostRegistryMisuse, CostScheduleAbsent,
     )
@@ -145,6 +219,27 @@ def coverage_for(rows: Sequence[dict], *, as_of: date,
                 points[size] = band.point_bps
                 floors[size] = band.worst_case_floor_bps
         except CostScheduleAbsent as exc:
+            m = measured.get((inst, venue))
+            if m is not None:
+                tier = m.get("fee_tier") or {}
+                out.append(RowCoverage(
+                    inst, venue, cls, MEASURED,
+                    measured_round_trip_bps=(
+                        float(m["all_in_round_trip_bps"])
+                        if m.get("all_in_round_trip_bps") is not None
+                        else None),
+                    measured_width_bps=(
+                        float(m["quoted_spread_width_bps"])
+                        if m.get("quoted_spread_width_bps") is not None
+                        else None),
+                    measured_on=str(m.get("run_on") or ""),
+                    measured_tier=(
+                        f"taker {tier.get('taker_bps')} bps"
+                        if tier.get("taker_bps") is not None else ""),
+                    reason=(
+                        "no registry schedule; venue-MEASURED cost on record "
+                        f"({m.get('run_on')}). Registry said: {exc}")))
+                continue
             out.append(RowCoverage(inst, venue, cls, ABSENT, reason=str(exc)))
             continue
         except CostRegistryMisuse as exc:
@@ -170,11 +265,18 @@ def tally(coverages: Sequence[RowCoverage]) -> Dict[str, int]:
     R6's *is this inside its own cost band* either.
     """
     out = {"targeted": len(coverages), PRICED: 0, ABSENT: 0,
-           NEEDS_SHARE_PRICE: 0, "priced_with_resolved_band": 0}
+           NEEDS_SHARE_PRICE: 0, MEASURED: 0,
+           "priced_with_resolved_band": 0,
+           "measured_with_resolved_width": 0,
+           "can_answer_r6": 0}
     for c in coverages:
         out[c.status] = out.get(c.status, 0) + 1
         if c.priceable and c.band_resolved:
             out["priced_with_resolved_band"] += 1
+        if c.status == MEASURED and c.measured_width_bps is not None:
+            out["measured_with_resolved_width"] += 1
+        if c.can_answer_r6:
+            out["can_answer_r6"] += 1
     return out
 
 
@@ -188,10 +290,22 @@ def report_line(coverages: Sequence[RowCoverage]) -> str:
     head = (f"COST COVERAGE (targeted vs registered): {t[PRICED]} of "
             f"{t['targeted']} priceable ({pct:.1f}%), "
             f"{t['priced_with_resolved_band']} with a RESOLVED band")
-    if t[PRICED] == 0:
+    if t[MEASURED]:
+        mpct = 100.0 * t[MEASURED] / t["targeted"]
+        head += (f"; plus {t[MEASURED]} venue-MEASURED ({mpct:.1f}%), "
+                 f"{t['measured_with_resolved_width']} of those with a "
+                 f"resolved width")
+    if t[PRICED] == 0 and not t[MEASURED]:
         head += ("  — ZERO. `G09 CP-FABRIC-COST` cannot gate on a cost block "
                  "that no row has; the per-class flat constant is what stands "
                  "in its place")
+    elif t["can_answer_r6"] == 0:
+        # The honest successor to the ZERO sentence: a cost exists, a BAND
+        # does not, and R6's third verdict needs the band and not the point.
+        head += (f"  — but {t['can_answer_r6']} of {t['targeted']} can answer "
+                 f"R6's *is the edge inside its own cost band*: a cost figure "
+                 f"is not a band, and no measured row has a resolved width "
+                 f"(addendum 485 — the samples never moved)")
     if t[NEEDS_SHARE_PRICE]:
         head += (f"; {t[NEEDS_SHARE_PRICE]} registered but awaiting a share "
                  "price (schedule exists, input missing)")
@@ -203,6 +317,6 @@ def unpriceable_by_class(coverages: Sequence[RowCoverage]) -> Dict[str, int]:
     ordered rather than guessed at."""
     out: Dict[str, int] = {}
     for c in coverages:
-        if not c.priceable:
+        if not c.costed:          # MEASURED rows are no longer a gap to fill
             out[c.asset_class or "?"] = out.get(c.asset_class or "?", 0) + 1
     return out
