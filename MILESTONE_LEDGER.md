@@ -57961,3 +57961,15 @@ corrected docstring, and `measure`'s clause-naming basis),
 addendum). `adaptive_apex/reporting/l_emitter.py`,
 `adaptive_apex/reporting/metric_gate.py` and `scripts/mc_net_metric.py` are read
 and quoted, **not changed**. No data file was written.
+
+*Dated note under addendum 484, 2026-10-01, same day - the suite figure the
+entry above promised, now measured:* **5,829 collected / 5,821 passed / 7
+skipped / 1 failed**, against **5,821 / 5,813 / 7 / 1** after addendum 483
+earlier the same day. The delta is **+8 collected and +8 passed, which is
+exactly the 8 tests added**, and the one remaining failure is the same
+`test_opportunity_disposition::test_the_live_replay_shows_fifteen_at_detection_not_twenty_two`
+the first handover named as not ours. **No test regressed.** Across the three
+builds of this session the suite went 5,801 to 5,829 collected, +28, which is
+exactly the 14 + 6 + 8 tests added, and the failure count went 3 to 1 - the two
+that cleared are the documented `test_l_metamorphic` flake and live-surface
+drift in `test_decline_staleness`, neither of them touched.
