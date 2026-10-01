@@ -57781,3 +57781,11 @@ one lesson per flip, `flipped_on`, and the comment recording why the lesson's
 addendum). `adaptive_apex/testing/lesson_resolution.py`,
 `adaptive_apex/testing/lesson_filing.py` and `scripts/t0_rebase.py` are read
 and quoted, **not changed**. No data file was written by hand.
+
+*Dated note under addendum 483, 2026-10-01, same day - the suite figure the
+entry above promised, now measured:* **5,821 collected / 5,813 passed / 7
+skipped / 1 failed**, against **5,815 / 5,807 / 7 / 1** after addendum 482
+earlier the same day. The delta is **+6 collected and +6 passed, which is
+exactly the 6 tests added**, and the one remaining failure is the same
+`test_opportunity_disposition::test_the_live_replay_shows_fifteen_at_detection_not_twenty_two`
+the first handover named as not ours. **No test regressed.**
