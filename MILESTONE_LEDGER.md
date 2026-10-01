@@ -55848,6 +55848,8 @@ guard and the unanticipated-shape branch; `main` counts profiles);
 `tests/test_impact_measure_reporting.py` (new, 6 pins);
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`G30`
 BUILT).
+
+
 ## Addendum 469 — the three unmeasured screen shapes, researched, stress-tested and break-tested on planted edges: SEASONALITY is screened by a direction test on the STATED calendar (95% power, 7% false) and defended against calendar snooping only by the reality check over the universe (5% vs 29–47% for every single-rule test, at a cost of power 95→28%); EVENT is screened by the rank test (76% power, 4% false, 10% on the one-giant-event break) and survives clustered event dates only with a shifted-calendar bootstrap (9% vs 25–31%); RATIO is screened by the null-imposing bootstrap or plain OLS at t≥2 — at 3,300 daily bars the Stambaugh bias is immaterial (4% false at rho 0.99, delta −0.9), the t≥3 hurdle halves power, the Campbell-Yogo pretest flags the dangerous regime 100% of the time, and the estate's mean comparison is a coin on all three (45–60% false) (2026-10-01)
 
 **SUITE: unchanged from 447 — no test file touched; one script and four artifacts added.**
@@ -56000,3 +56002,254 @@ FILES. `scripts/mc_edge_screen_shapes.py` (new); `artifacts/mc_edge_screen_shape
 `artifacts/mc_edge_screen_shapes_plant_shuffle.json`,
 `artifacts/mc_edge_screen_shapes_plant_posthoc.json` (new); `MILESTONE_LEDGER.md`
 (this addendum).
+
+## Addendum 470 — `F14` follow-on: PR WIRED, and **MA and HE are REFUSED with their measurements** — MA's only day field is a DATA date spanning 2022–2026, and HE's whole day is one nightly burst, so an hourly series would cost ~50MB a year to say "03:00" (2026-10-01)
+
+**The follow-on addendum 458 left open was "three unwired crews, two lines
+each". Measured first, per the lesson of 458's own correction — and only ONE of
+the three should be wired.**
+
+**THE CHECK THAT DECIDED IT, run before any wiring.** Coverage compares stamps
+(write days) against the crew ledger's own day field, so that field's semantics
+decide whether the comparison means anything at all. A write date cannot precede
+the daemons' own lifetime; a data date can be anything the market supplied:
+
+| crew | `crew_activity` counts | day field | span | verdict |
+|---|---|---|---|---|
+| LO | `fabric_ledger.jsonl` | `recorded_on` | 2026-09-01 → 2026-10-01, 31 days | WRITE date — wired (458, corrected) |
+| MA | `bg_failures` + `bg_passes` | `run_on` | **2022-01-16 → 2026-10-01, 67 days** | **DATA date — REFUSED** |
+| PR | `tester/loop_progress.jsonl` | `cycle_on` | 2026-09-02 → 2026-10-01, 30 days | WRITE date — **WIRED** |
+| HE | `health/harness_ledger.jsonl` | `run_on` | 2026-09-04 → 2026-10-01, 27 days | WRITE date, but see below — **DECLINED** |
+
+**PR WIRED, and it is the contrast that proves the per-crew check matters.**
+`scripts/loop_tester.py` gains `_stamp_cycle` and `main()` reads the clock once
+per cycle and threads it. **The stamp is PER CYCLE — the shape that was WRONG
+for LO** — because `crew_activity` counts PR's day series over its progress
+store at about 25 rows a day, one per cycle, whereas LO's counts the fabric
+ledger's ~1,500 acts a day. Same mechanism, opposite correct answer, decided by
+the population and not by the pattern.
+
+**MA REFUSED, and the refusal is DECLARED rather than left as a to-do.** MA's
+day field spans **2022 to 2026 across 67 days**. No daemon wrote a row in 2022:
+`run_on` there is the DATA BAR's timestamp, already declared a decoy in
+`adaptive_apex/health/activity_stamps.py`. **Coverage against it would be
+meaningless however the stamp were written.** MA needs a write-date field of its
+own, or its own population record, before a sub-day series is possible — and
+that is a change to the creation loop's row shape, not two lines in a runner.
+
+**A SECOND FINDING, about MA's EXISTING day series and not its sub-day one:**
+because the series buckets on a DATA date, a row computed today about 2022 falls
+outside the eight-day window entirely, so **MA's activity undercounts the
+crew's work** — the creation loop's backtest rows are attributed to the data
+day they are about, not the day the loop did them. Bounded (the window clips the
+old rows rather than mis-drawing them) and recorded, not fixed: it is C10's
+series and its own decision.
+
+**HE DECLINED on measured cost against measured value — there is no gap here.**
+All **939** receipts on 2026-10-01 are the nightly checkers (CAPABILITY 711,
+GROUNDED / CORRECT / ALIVE 54 each, PRODUCTIVE 51, DOUBLE_LOOP 9, ARCHITECTURE
+6) and **not one is a WATCH row**, so the entire day's HE activity is a single
+nightly burst. An hourly series would therefore be **one bucket at the daemon's
+scheduled hour** — which is the schedule, not information about the estate —
+and it would cost ~939 stamp rows a night, about 50MB a year. The day series
+already says the estate ran. **R3: build the gap, not the check — and here
+there is no gap.** (A second obstacle, had it been worth building: a
+`question_id` is **not** unique within a day — `Q50.C1` and `Q50.G1` each appear
+twice — so there is no clean join key either.)
+
+**WHAT WOULD CHANGE EITHER REFUSAL, stated so the next session does not
+re-litigate it:** MA becomes wireable the day its rows carry a write date. HE
+becomes worth wiring the day the harness ledger carries rows written OUTSIDE the
+nightly run — a WATCH receipt, or an on-demand check — because then the hour
+would carry information the day does not.
+
+**VERIFICATION.** `tests/test_activity_stamps.py` 33 → **38 pins**: four on the
+PR seam (that it stamps per cycle and says why, that it lands one joinable row,
+that a failure is loud but not fatal, and that `main` threads a single clock
+read), and one pinning **MA's refusal by the decoy declaration** so it cannot
+quietly become a to-do again. `scripts/mc_activity_stamps.py` is unchanged and
+still GREEN over 400 worlds with all six plants RED — the mechanism did not
+change, only which crews feed it.
+
+RULINGS: none. Both refusals are engineering judgements on measured evidence,
+each with the condition that would reverse it stated above; neither re-opens a
+ruling nor needs one.
+
+FILES. `scripts/loop_tester.py` (the PR seam: `_stamp_cycle`, the threaded clock
+read in `main`, the stamp before the progress row),
+`tests/test_activity_stamps.py` (38 pins), `MILESTONE_LEDGER.md` (this
+addendum). In the charter repo, committed separately:
+`research/R-F14-subday-activity.md` §12. No module's schema changes, and
+`adaptive_apex/health/activity_stamps.py` is untouched — MA's refusal was
+already declared in it.
+
+## Addendum 471 — THE GATEWAY LOGIN settled four questions and refuted one purchase: `Y06` ANSWERED (CHF.ZAR is OBSERVED — the direct quote is TIGHTER than its own legs, which a derived quote cannot be), `Y04` ANSWERED, G17's registered 1.309 bps independently re-measured at **1.3082**, and the equity entitlement gap is ASSET-CLASS shaped rather than streaming-vs-snapshot (2026-10-01)
+
+Hussain logged the Client Portal gateway in on request. The session graded
+`authenticated: true, connected: true, competing: false` throughout and did NOT
+drop — the handover's four-drops-in-ninety-minutes did not recur, and Client
+Portal was left closed, which is the one variable that differed.
+
+**Every endpoint used was READ-ONLY** — `/iserver/secdef/search`,
+`/iserver/marketdata/snapshot`, the contract info endpoint,
+`/iserver/account/orders`, `/iserver/account/trades` — plus the estate's own
+sanctioned what-if preview. **No order was placed and none was rested.**
+
+### `Y06 CP-FX-IDENTITY` — ANSWERED, BOTH HALVES
+
+**POSITIVE ENUMERATION, every ordering, under the login:**
+
+      CHF.ZAR / CHFZAR              conid 208558349, secType CASH
+      ZAR.CHF                       No contracts found
+      MXN.ZAR / MXNZAR / ZAR.MXN    No contracts found  (all three)
+      CHF.SGD / CHFSGD / SGD.CHF    No contracts found  (all three)
+      USD.CHF 12087820 · USD.ZAR 44984973 · USD.MXN 35045199 · USD.SGD 37928772
+
+This **confirms addenda 441 and 445 under the authenticated session**, where
+before they rested on an unauthenticated search. MXN.ZAR and CHF.SGD do not
+exist at IBKR in any spelling or ordering.
+
+**THE OBSERVED-VERSUS-DERIVED HALF IS SETTLED BY A MEASUREMENT, not an
+argument.** Ten realtime-graded samples each, field 6509 starting `R`:
+
+      USD.CHF   median 0.2396 bps   (min 0.1198  max 0.4791)   n=10
+      USD.ZAR   median 1.4766 bps   (min 1.1197  max 2.0456)   n=10
+      USD.MXN   median 0.9590 bps   (min 0.8045  max 1.0968)   n=9
+      USD.SGD   median 0.3126 bps   (min 0.1563  max 0.3907)   n=9
+      CHF.ZAR   median 1.3082 bps   (min 0.8690  max 1.6260)   n=10
+
+      CHF.ZAR via its legs:  0.2396 + 1.4766 = 1.7162 bps
+      CHF.ZAR measured DIRECT:                 1.3082 bps
+
+**The direct quote is TIGHTER than the sum of its own legs, by 24%. A derived
+quote cannot be** — legging it is the fallback, and a synthetic can only cost at
+least what its parts cost. So **CHF.ZAR is OBSERVED: IBKR quotes the cross
+itself.** That is the discriminating test and it did not need the series at all.
+
+### G17's REGISTERED FIGURE, RE-MEASURED INDEPENDENTLY: 1.309 against 1.3082
+
+`G17 CP-FX-CHFZAR` registered CHFZAR v2 at **1.309 bps** from 152 samples across
+three windows (addendum 454). Today — a different day, a different script path,
+ten samples — **1.3082 bps.** Agreement to **0.06%**.
+
+The estate's own sampler run alongside it reads **median 1.226, p90 1.425,
+two-sided 12/12**, a FOURTH window appended to
+`data/health/ibkr_quote_spreads.jsonl`.
+
+**The Asian-hours gap is NOT closed and was not closeable today.** G17's three
+windows fell 11:36–15:00 UTC; today's two are ~10:45 and ~10:52 UTC — earlier,
+still European. `X22`'s grade still wants a session the clock did not offer.
+
+### THE TWO CROSSES THAT DO NOT EXIST ARE REGISTERED FAR ABOVE THEIR ONLY REAL COST
+
+If a cross has no contract, the only way to hold it is both legs. Measured:
+
+      MXN.ZAR   registered 6.00 bps    legs 0.959 + 1.477 = 2.436 bps
+      CHF.SGD   registered 11.51 bps   legs 0.240 + 0.313 = 0.552 bps
+
+**2.46x and 20.9x above the measured leg SPREAD. Stated with its caveat rather
+than as a headline:** a synthetic round trip crosses FOUR legs, not two, so
+commission roughly doubles and IBKR's USD 2.00 per-order minimum bites twice as
+often — at pilot size the minimum dominates either way. **The spread comparison
+is sound; an all-in comparison needs the doubled commission counted, and this
+addendum does not claim one.**
+
+**This is why `X21 CP-FX-MXNZAR-GRADE` was right to be HELD this morning.** The
+hold rested on the registered figure being an EODHD-derived number for a venue
+where the instrument does not exist. It is now measured that the only
+IBKR-reachable cost of MXN.ZAR is a two-leg synthetic at 2.436 bps of spread
+against a registered 6.00. The row's two routes — re-register with the feed and
+the leg structure stated, or strike it under `G26` — are unchanged, and `G26`
+is Hussain's.
+
+### `Y04 CP-QUOTE-SIZE` — ANSWERED. The sizes arrive.
+
+Fields 85 and 88 return on the call that already works:
+
+      CHF.ZAR   bidSz 1M   askSz 1M / 2M        (fx, millions of base)
+      USD.CHF   bidSz 1M   askSz 3M
+      ISUS      bidSz 348  askSz 873            (shares)
+      AMD       bidSz 500  askSz 500
+
+That is the one input the piecewise impact rule needed, present for both asset
+classes.
+
+### THE EQUITY ENTITLEMENT GAP: ASSET-CLASS SHAPED, AND THE PURCHASE IS STILL NOT JUSTIFIED
+
+The handover recorded a REFUTED hypothesis (streaming-versus-snapshot) and
+*"cause unknown"*, with an instruction not to buy the Snapshot bundle on a
+refuted guess. Measured per instrument, field 6509:
+
+      CHF.ZAR (IDEALPRO)   RB  = REALTIME
+      ISUS.LSE             DPB = DELAYED    14.6217 bps
+      AMD.US               DPB = DELAYED    16.2470 bps
+      CHRW.US              DPB = DELAYED   872.8653 bps
+
+**The split is by ASSET CLASS: fx on IDEALPRO is realtime, every equity is
+delayed.** The equity reads were byte-identical across repeated snapshots —
+frozen, not merely late.
+
+**CHRW at 872.87 bps is why a delayed quote must never reach a cost registry.**
+It is not a wide market; it is a stale crossed pair, and nothing in the delayed
+feed distinguishes it from a real one.
+
+**ISUS delayed reads 14.6217 against EODHD's realtime 14.690 — 0.5% apart.** So
+**EODHD covers the estate's only Sharia-screened equity for free, and nothing
+measured justifies the IBKR market-data purchase.** Do not generalise it: AMD
+reads 16.247 delayed against EODHD's 8.938, **1.8x apart**. One agreement is not
+a rule.
+
+### `Y01 CP-ORDSTATUS` CANNOT BE PROVEN AGAINST LIVE DATA, AND THE REASON IS ON THE RECORD
+
+      /iserver/account/orders   ->  0 orders
+      /iserver/account/trades   ->  0 trades
+
+There is **no terminal order anywhere in this account via the API**, so the
+defect — `get_order_status` searching `list_open_orders()` only, and therefore
+returning UNKNOWN for anything FILLED or CANCELLED — has nothing live to be
+demonstrated against. Placing one to manufacture the evidence was not done and
+was not asked for. The fix is buildable and provable on planted responses under
+the ruled build method, and that is where it goes.
+
+### TWO DEFECTS IN `scripts/ibkr_cost_preview.py`, FOUND BY USING IT
+
+**(1) It sizes orders without converting currency or minor units.** Quantity is
+the requested notional divided by the raw quote. ISUS's contract reads
+`currency: GBP` and its quote reads `8201` — pence, since GBP 82.01 is the
+realistic price. So a requested **USD 1,000 became roughly a USD 13 order**
+(0.1222 "shares"), and every bps figure it printed for ISUS is a real commission
+divided by a notional that was never ordered. **AMD is unaffected** — contract
+`currency: USD`, quote in dollars, qty 1.6250 for USD 1,000 — which is why its
+figure below is trustworthy and ISUS's is not.
+
+**(2) A failed preview records `raw: {}`**, so the reason is unrecoverable.
+Four previews returned no commission and **it cannot be attributed**: buying
+power, entitlement and a malformed request are indistinguishable in the record.
+R4 clause (b) — silence is not an explanation — so **no cause is claimed here.**
+
+### WHAT THE PREVIEW DID MEASURE, AND IT CONFIRMS A REGISTERED SCHEDULE
+
+      AMD.US  BUY  USD 1,000  qty 1.6250  commission 0.36 USD = 3.60 bps
+
+The registered US-equity schedule is per-share: USD 0.0035/share, minimum 0.35,
+venue USD 0.0032/share. At 1.625 shares the rate is 0.0057 — below the minimum —
+so 0.35 + 0.0052 = **0.355 against 0.36 measured. The registered per-share
+schedule with its minimum is CONFIRMED by the venue's own what-if**, which moves
+its commission component from interim to measured.
+
+ISUS returned a flat **1.06 USD** at every notional the preview accepted: a
+measured MINIMUM, not a rate, and its bps cannot be read per defect (1). Every
+order large enough to reveal either instrument's RATE returned nothing, so **the
+rate remains unmeasured for both.** Stated rather than estimated.
+
+RULINGS: none raised and none resolved; `G26` stays Hussain's and `X21` stays
+held. **`Y06` and `Y04` are ANSWERED**, `Y02`'s fx half is measured and its
+equity half is blocked by an entitlement gap now named, `Y01` is blocked on a
+terminal order that does not exist, and `Y07` was deliberately not attempted
+because it rests a real order.
+
+FILES. `data/health/ibkr_quote_spreads.jsonl` (CHFZAR's fourth window, via the
+estate's own sampler); `data/health/ibkr_cost_previews.jsonl` (16 preview rows);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`. **No
+production code changed here** — this is a measurement act, and the builds it
+enables are their own rows.
