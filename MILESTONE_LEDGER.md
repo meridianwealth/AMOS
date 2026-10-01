@@ -55848,3 +55848,155 @@ guard and the unanticipated-shape branch; `main` counts profiles);
 `tests/test_impact_measure_reporting.py` (new, 6 pins);
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`G30`
 BUILT).
+## Addendum 469 — the three unmeasured screen shapes, researched, stress-tested and break-tested on planted edges: SEASONALITY is screened by a direction test on the STATED calendar (95% power, 7% false) and defended against calendar snooping only by the reality check over the universe (5% vs 29–47% for every single-rule test, at a cost of power 95→28%); EVENT is screened by the rank test (76% power, 4% false, 10% on the one-giant-event break) and survives clustered event dates only with a shifted-calendar bootstrap (9% vs 25–31%); RATIO is screened by the null-imposing bootstrap or plain OLS at t≥2 — at 3,300 daily bars the Stambaugh bias is immaterial (4% false at rho 0.99, delta −0.9), the t≥3 hurdle halves power, the Campbell-Yogo pretest flags the dangerous regime 100% of the time, and the estate's mean comparison is a coin on all three (45–60% false) (2026-10-01)
+
+**SUITE: unchanged from 447 — no test file touched; one script and four artifacts added.**
+
+Hussain: "is it well researched?" — half; the seasonality, event and ratio rows of the
+per-shape screen table were proposals. "run it. make sure you stress test and break
+test your research."
+
+**Research, graded.** SEASONALITY: Heston & Sadka 2008 and Keloharju, Linnainmaa & Nyberg
+2016, *J. Finance* (A) — seasonalities are real and tested by regression on same-period
+lagged returns; Sullivan, Timmermann & White 2001, *J. Econometrics* (A) — against the
+universe of calendar rules that could have been tried, "the significance of calendar
+trading rules is much weaker"; Pesaran & Timmermann 1992 (A). EVENT: MacKinlay 1997,
+*JEL* (A); Brown & Warner 1985 (A), whose method — insert a KNOWN abnormal return into real
+data and ask which test finds it — is this harness's method; Boehmer, Musumeci & Poulsen
+1991 (A) on event-induced variance; Corrado 1989 (A) rank test; Kolari & Pynnönen 2010,
+*RFS* (A) on clustered event dates; Greenwood & Sammon 2022 (B) on the index effect's
+decay. RATIO: Stambaugh 1999 (A); Campbell & Yogo 2006, *JFE* (A); Amihud & Hurvich 2004,
+*JFQA* (A); Kostakis, Magdalinos & Stamatogiannis 2015, *RFS* (A) IVX; Welch & Goyal 2008 (A).
+
+**Method (`scripts/mc_edge_screen_shapes.py`), 150 reps per class, 4,200 cells, resumable
+per cell.** Worlds on block-bootstrapped real demeaned daily returns (3,300 dev bars).
+SEASONALITY: NULL; TOM (the estate's own first-3-days rule carries an uplift sized so the
+rule earns ~Sharpe 0.7); DOW (the same edge on a weekday — a calendar the family does NOT
+state); OUTLIER-TOM (the same total uplift delivered by one day a year — the break test);
+SNOOP (a null series on which the screen is handed the best of 22 calendar rules: five
+weekdays, twelve months, four weeks-of-month, turn-of-month). EVENT: NULL; CAR (40
+events, +2% over bars 0..5); CAR+VAR (window variance ×3); CLUSTERED-NULL and
+CLUSTERED-CAR (eight clusters of five events within four bars — overlapping windows);
+FEW (ten events); ONE-BIG (39 null events and one at +30% — the break test). RATIO: a
+predictor AR(1) at rho 0.5 / 0.9 / 0.99 with innovation correlation delta 0 / −0.9
+(Stambaugh's dividend-yield case), daily R² 0.2% under the edge, innovations an iid
+resample of a real series so the null IS a null; DEP-NULL / DEP-EDGE keep the block
+bootstrap's own lag-1 dependence, under which a predictor built from past returns is
+predictive by construction. Arms per shape as the docstring lists them, the estate's
+mean comparison on every shape, and two plants.
+
+**SEASONALITY (false pass on NULL / on SNOOP; power on the stated TOM; on the unstated DOW;
+passes on OUTLIER-TOM):**
+
+      estate_mean    58% / 100%   97%   54%   99%    ← a coin, and fooled by everything
+      hac_t ≥ 2       2% /  35%   70%    2%   66%
+      pt_dir          7% /  29%   95%    6%   15%    ← the stated-calendar screen
+      rank            5% /  47%   92%    3%   31%
+      perm_year       5% /  46%   78%    2%   81%
+      rc_universe     1% /   5%   28%   21%   31%    ← the only snooping defence
+
+  1. **On a calendar the family STATES before looking, the direction test screens it:** 95%
+     power, 7% false, and it resists the outlier break (15%) where every mean-based test
+     passes it (66–81%) — three outliers a year are not a seasonal to a sign test.
+  2. **Snooping over the calendar universe inflates every single-rule test to 29–47% false
+     pass**, and the within-year permutation does not defend (46%) because it permutes
+     labels for the rule it was handed, not the search that chose it. **Only the reality
+     check over the universe holds 5%**, and its price is power 95 → 28%: STW 2001 measured
+     on a truth. It is also the only arm that sees an edge on a calendar the family did not
+     state (21%). The rule for the estate: a calendar screen is either pre-registered
+     (one rule, the direction test) or searched (the universe, the reality check) — never a
+     search scored as if it were one rule, which is what the estate's seasonality family
+     grid (d = 1, 3, 5) silently is.
+
+**EVENT (false pass NULL / CLUSTERED-NULL; power mean of CAR, CAR+VAR, CLUSTERED-CAR, FEW;
+passes on ONE-BIG):**
+
+      estate_mean     52% / 52%   90%   81%    ← a coin
+      classic_t        5% / 25%   72%   42%
+      bmp_t            5% / 31%   71%   13%
+      corrado_rank     4% / 31%   76%   10%    ← the verdict statistic
+      boot_dates       3% /  9%   68%   32%    ← the clustering defence (shifted calendar)
+      boot_iid_dates   3% / 25%   69%   32%
+
+  3. **The rank test is the event screen:** most powerful (76%), calibrated (4%), and the
+     one-giant-event break passes it 10% — one +30% day is not an edge to a rank. The
+     classic test passes that break 42%; the naive bootstraps 32%.
+  4. **Clustered event dates break every standard test** — 25–31% false pass at a nominal
+     5%, Kolari-Pynnönen measured on a truth — and **only the shifted-calendar bootstrap
+     holds (9%)**: pseudo-event SETS drawn by circularly shifting the real event calendar,
+     so the overlap structure is preserved under the null. The iid-dates bootstrap does
+     not (25%). Event-induced variance costs every arm ~15 points of power (CAR 73–86% →
+     CAR+VAR 59–65%); ten events instead of forty, 43–59%.
+
+**RATIO (false pass mean over six nulls / worst null; power mean over six edges; DEP-NULL /
+DEP-EDGE):**
+
+      estate_mean      50% / 59%   98%   60% / 98%   ← a coin
+      ols_t2            3% /  4%   77%   15% / 88%
+      ols_t3            0% /  1%   36%    3% / 62%   ← the HLZ hurdle halves power
+      nw_t2             3% /  6%   80%   13% / 88%
+      ah_aug           10% / 18%   84%   31% / 96%   ← over-rejects AS IMPLEMENTED
+      ivx               5% /  9%   77%   17% / 87%
+      stambaugh_boot    5% /  7%   83%   17% / 89%   ← the verdict statistic
+      cy_pretest       refuses 100% at rho 0.99 / delta −0.9, 0% elsewhere
+
+  5. **At 3,300 daily bars the Stambaugh bias is immaterial** — bias over standard error
+     is delta(1+3rho)/√n ≈ 0.06 — and plain OLS at t ≥ 2 is correctly sized even at rho
+     0.99, delta −0.9 (4%). The literature's alarm is a monthly-data, 60-year alarm; on
+     daily dev windows it does not bind. The null-imposing bootstrap (fit the AR(1), set
+     beta = 0, resample the joint residual pairs) is the safest at the same power (83%,
+     5–7%); IVX matches it; t ≥ 3 halves power for one point of size. **The Amihud-Hurvich
+     arm over-rejects (16–18%) because my implementation uses the augmented regression's
+     plain OLS standard error, not their heuristic one — a defect of this harness's
+     implementation, stated, not of the method.** The Campbell-Yogo pretest shape flags
+     exactly the dangerous regime (100% at rho 0.99 / delta −0.9, 0% elsewhere) — the
+     right use is as a refusal that routes to the bootstrap, not as a screen.
+  6. **The DEP worlds are the finding that matters for real data:** with the real series'
+     own lag-1 dependence kept, a predictor built from past returns (delta −0.9) passes
+     13–17% of "nulls" — because it IS predictive, by construction, at the one-bar horizon.
+     That is not a size failure; it is microstructure predictability the screen correctly
+     reads and the judge's cost model must then kill (CL-22's job is the screen; the toll
+     gate's is the cost).
+
+**Plants.** `--plant posthoc` — the forty "events" are the forty largest-return days of a
+NULL series: every event test passes them at ≥ 90%. RED, meaning the harness sees the
+leak; the statistic cannot defend against an event list chosen after the returns, and
+only `edge_screen.open_screen`'s registration-before-look can. `--plant shuffle` — labels,
+dates and predictors shuffled: the first criterion ("every arm's power < 15%") read GREEN
+because the three estate mean-comparison arms keep 43–46% on shuffled edges AND 53–70% on
+nulls — a coin, not a leak; corrected the same day to "no arm reads more on shuffled
+edges than on its own nulls, within 3 SE", under which the largest excess is +0.09
+(EVENT bmp_t) against 0.39 at 30 reps: RED. Both criteria are in the docstring.
+
+**Not measured, stated.** One event-window shape (0..+5) and one CAR size; one reversion
+calendar; the ratio predictor is synthetic (the estate has no ratio series on the hunt
+path — CL-23); 150 reps carry ±4 points at a 50% rate; the Amihud-Hurvich arm is the
+simple variant and its over-rejection is mine, not theirs; `cy_pretest` is the pretest's
+SHAPE (|delta| > 0.5 and rho > 0.95), not their Bonferroni Q test.
+
+**The per-shape table, now measured end to end (the proposal, modular — shared core
+imported by every shape screen; the shape owns only its statistic and its bar):**
+
+      trend / breakout       Pesaran-Timmermann direction + BLL rule-on-random-walk     (464)
+      reversion / oscillator Lo-MacKinlay VR with a bootstrap null + PT on the rule     (464)
+      premium (hold)         PSR of buy-and-hold, nominating the hold route            (464)
+      seasonality            PT direction on the STATED calendar; the reality check over
+                             the universe when the calendar is searched                (465)
+      event                  Corrado rank for the verdict; the shifted-calendar
+                             bootstrap when windows overlap; events REGISTERED before
+                             the returns are read                                      (465)
+      ratio / threshold      OLS t ≥ 2 or the null-imposing bootstrap; the CY pretest
+                             routes the persistent-correlated case to the bootstrap   (465)
+      common core            dev frame, the judge's candidate, trial registration, one
+                             calibrated null, the hold screen on every cell, the basket
+                             for buckets, presence-only records                        (464)
+
+RULINGS: none resolved; **one raised** — whether the estate's seasonality family grid
+(d = 1, 3, 5) is a pre-registered rule or a search: if a search, its screen is the
+reality check and its power is a third of what one stated rule would carry.
+
+FILES. `scripts/mc_edge_screen_shapes.py` (new); `artifacts/mc_edge_screen_shapes.json`,
+`artifacts/mc_edge_screen_shapes_store_all.jsonl` (the 4,200 per-cell flags),
+`artifacts/mc_edge_screen_shapes_plant_shuffle.json`,
+`artifacts/mc_edge_screen_shapes_plant_posthoc.json` (new); `MILESTONE_LEDGER.md`
+(this addendum).
