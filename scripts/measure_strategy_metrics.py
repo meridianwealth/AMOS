@@ -84,13 +84,83 @@ def _series(instrument: str):
 #: to the historical replay series the live metric could not see.
 _MAD_K = 8.0
 
+#: R-A1 fallback D's two bars, named rather than inline (F47, 2026-10-01)
+#: so the basis string can say WHICH of them fired. Values unchanged, both
+#: chosen a priori.
+DROP_RATE_BAR = 0.02
+
+#: CHOSEN A PRIORI and MEASURED TO BE SPAN-DEPENDENT (F47, 2026-10-01): a
+#: bound on CUMULATIVE net is not scale-free. 100,000% over 36.4 years is
+#: only 19.9%/yr, over 10 years it is 99.6%/yr and over 5 years 298%/yr —
+#: so this ceiling flags LONG HISTORIES, not implausible ones. S-BG-0238
+#: trips it at a 22.1% CAGR. Whether it should be re-expressed on CAGR is
+#: an operator decision (it would publish nine currently-gated figures)
+#: and is SURFACED, not taken: the value stands and the basis string now
+#: states the span-dependence wherever this clause fires.
+NET_CEILING_PCT = 100_000.0
+
+
+def _dispersion(series) -> dict:
+    """The series' own robust dispersion, and whether it has ANY.
+
+    DEGENERATE means the MAD of the log returns is exactly zero, which
+    happens when most bars repeat the previous price. The k·MAD band is
+    then zero-width and "implausible" degenerates into "moved at all" —
+    measured on MXNZAR.FOREX: 90.9% of returns exactly zero, 287 distinct
+    prices in 9,561 bars, MAD exactly 0, and the guard flagged 866 bars
+    against 866 non-zero returns. Exactly the moving ones, all of them.
+    Such a series is STALE, and staleness is not glitchiness.
+    """
+    out = {"n": len(series), "mad": None, "zero_share": None,
+           "distinct_share": None, "degenerate": False}
+    if len(series) < 5:
+        return out
+    lrs = []
+    for i in range(1, len(series)):
+        p0, p1 = series[i - 1][1], series[i][1]
+        lrs.append(math.log(p1 / p0) if p0 > 0 and p1 > 0 else 0.0)
+    s = sorted(lrs)
+    med = s[len(s) // 2]
+    mad = sorted(abs(x - med) for x in lrs)[len(lrs) // 2]
+    out["mad"] = mad
+    out["zero_share"] = sum(1 for x in lrs if x == 0.0) / len(lrs)
+    out["distinct_share"] = len({v for _, v in series}) / len(series)
+    out["degenerate"] = (mad == 0.0)
+    return out
+
 
 def _clean_series(series):
-    """Return (clean_series, dropped_count). A bar whose log return is
-    beyond k·MAD of the median is a data error (split residue, vendor
-    glitch); it is dropped and counted, never compounded silently. Fully
-    deterministic."""
+    """Return (clean_series, dropped_count): drop the ROW at every bar whose
+    log return is beyond k·MAD of the median.
+
+    WHAT THIS DOES NOT DO, measured 2026-10-01 (F47) because the comment
+    here used to claim it did: **it does not remove the MOVE.** The row at
+    i goes, but series[i-1] and series[i+1] both stay, so the price gap
+    survives and reappears as the next kept bar's return. AMD.US's total
+    log return is 4.713600 raw and 4.713600 cleaned — bit-identical, 54
+    rows fewer. The exact invariant is **no RETAINED price is altered**, so
+    an INTERIOR bar's move always survives; dropping a BOUNDARY bar does
+    move the series' endpoints, and that one case is the only way the total
+    changes (found by the MC gate against the first, looser spelling of
+    this claim — `scripts/mc_metric_reliability_basis.py` I4). The old claim ("bar excised: its move is a data error, not
+    a return") and `measure`'s stated purpose ("so a single bad bar cannot
+    compound net into millions of percent") are therefore both false of
+    this implementation: S-BG-7903's measured net is 1,054,917% AFTER
+    cleaning. What excision genuinely buys is that a glitch bar is not
+    counted as a TRADEABLE bar by the rule, which is a real effect and a
+    smaller one. Whether the move should be removed — carry-forward,
+    interpolation, or splitting the series — changes every published net
+    and is an operator decision, SURFACED and not taken.
+
+    A series with no dispersion at all is NOT cleaned: see `_dispersion`.
+    Fully deterministic."""
     if len(series) < 5:
+        return series, 0
+    if _dispersion(series)["degenerate"]:
+        # No band exists, so no bar can be judged against one. Dropping
+        # here would excise every bar that moved and report it as a
+        # plausibility finding; the finding is the staleness, and
+        # `measure` states it.
         return series, 0
     lrs = []
     for i in range(1, len(series)):
@@ -129,6 +199,7 @@ def measure(family: str, params: dict, series, cost_side: float,
     # adjusted at read time (_series), this removes residual data glitches
     # so a single bad bar cannot compound net into millions of percent.
     raw_n = len(series)
+    disp = _dispersion(series)
     series, dropped = _clean_series(series)
     signals = _rule_signals(family, params, series)
     equity, peak, maxdd = 1.0, 1.0, 0.0
@@ -171,25 +242,55 @@ def measure(family: str, params: dict, series, cost_side: float,
         maxdd = max(maxdd, (peak - equity) / peak)
         prev_px = px
     net = (equity - 1) * 100
-    # R-A1 fallback D (proven necessary by the MC): a series still
-    # implausible after cleaning (too many bars flagged, or a net beyond
-    # any sane bound) is NOT trustworthy — say so rather than show a
-    # cleaned-but-still-fake number. drop_rate > 2% or |net| > 100,000%
-    # (both a priori) marks the measurement unreliable; the number is
-    # kept for the record but the UI must render the gate, not the digits.
-    drop_rate = dropped / raw_n if raw_n else 0.0
-    reliable = drop_rate <= 0.02 and abs(net) <= 100_000.0
-    if not reliable:
-        basis = (f"UNRELIABLE — {dropped} of {raw_n} bars implausible "
-                 f"({drop_rate*100:.1f}%); series likely mis-scaled or "
-                 "glitchy (R-A1). Net not trustworthy.")
-    elif dropped:
-        basis = (f"adjusted-close replay, {dropped} implausible bar(s) "
-                 f"dropped of {raw_n} (R-A1 MAD guard)")
-    else:
-        basis = f"adjusted-close replay, {raw_n} bars, clean"
     years = max(len(series) / bars_per_year, 1e-9)
     cagr = ((equity ** (1 / years)) - 1) * 100 if equity > 0 else -100.0
+    # R-A1 fallback D (proven necessary by the MC): a series the estate
+    # cannot trust is marked, and the number is kept for the record while
+    # the UI renders the gate rather than the digits.
+    #
+    # F47 (2026-10-01): THE BASIS NOW NAMES THE CLAUSE THAT ACTUALLY FIRED.
+    # It did not: one string blamed the bar count whatever tripped, and for
+    # S-BG-0238 that was FALSE — 0.58% of bars dropped, well inside the 2%
+    # bar, with the NET CEILING the only clause that fired, on the same
+    # AMD.US series that carries S-BG-0239 as RELIABLE. The row that sent
+    # this work ("unreliable for a reason — a mis-scaled or glitchy vendor
+    # series") took its premise from that string.
+    drop_rate = dropped / raw_n if raw_n else 0.0
+    bad_drop = drop_rate > DROP_RATE_BAR
+    bad_net = abs(net) > NET_CEILING_PCT
+    degenerate = bool(disp["degenerate"])
+    reliable = not (bad_drop or bad_net or degenerate)
+    causes = []
+    if degenerate:
+        causes.append(
+            f"NO PLAUSIBILITY JUDGEMENT IS POSSIBLE — the MAD of the log "
+            f"returns is exactly 0 ({disp['zero_share']*100:.1f}% of "
+            f"returns are exactly zero and only "
+            f"{disp['distinct_share']*100:.1f}% of {raw_n} bars carry a "
+            f"distinct price), so the {_MAD_K:g}·MAD band is zero-width "
+            f"and 'implausible' would mean 'moved at all'. This series is "
+            f"STALE, not mis-scaled and not glitchy")
+    if bad_drop:
+        causes.append(
+            f"{dropped} of {raw_n} bars beyond {_MAD_K:g}·MAD "
+            f"({drop_rate*100:.1f}%, bar {DROP_RATE_BAR*100:g}%)")
+    if bad_net:
+        ceiling_cagr = (((1.0 + NET_CEILING_PCT / 100.0) ** (1 / years))
+                        - 1) * 100
+        causes.append(
+            f"cumulative net {net:,.0f}% is over the "
+            f"{NET_CEILING_PCT:,.0f}% ceiling — but that bound is "
+            f"SPAN-DEPENDENT: over {years:.1f} years it implies only "
+            f"{ceiling_cagr:.1f}%/yr, and this replay's CAGR is "
+            f"{cagr:.1f}%/yr")
+    if not reliable:
+        basis = "UNRELIABLE — " + "; ".join(causes) + ". Net not trustworthy."
+    elif dropped:
+        basis = (f"adjusted-close replay, {raw_n} bars, {dropped} row(s) "
+                 f"dropped beyond {_MAD_K:g}·MAD (the ROW is dropped; the "
+                 f"price path is preserved — R-A1 MAD guard)")
+    else:
+        basis = f"adjusted-close replay, {raw_n} bars, clean"
     pf = (gross_w / gross_l) if gross_l > 0 else (99.0 if gross_w else 0.0)
     win = (wins / len(closed) * 100) if closed else 0.0
     stab = _corr(list(range(len(curve))), curve)
