@@ -58151,3 +58151,121 @@ estate has ever produced."* **So `G09`'s done-when rests on a GOVERNANCE ACT and
 on calendar time, in that order** — neither of which is engineering's, and
 neither of which appears in the row's own `Blocked on` cell. Recorded here
 rather than acted on.
+## Addendum 486 — "ENOUGH EVIDENCE" for a published prior to give way to the estate's own look ledger, researched and measured: enough has two parts and the order matters — first the evidence must be INFORMATIVE (the cells must differ by a homogeneity test, which a coin screen never passes), and only then does it count, as a robust mixture in which the published prior is worth thirty effective looks, so a right prior is held (0.8 premature phases in twenty), a prior wrong by 0.3 is corrected in about ten phases of twenty looks, a decayed cell is re-learned in five, and under the estate's coin screen the prior is kept at full ordering quality (0.99) where every ungated rule throws it away for noise (0.01 to 0.53) (2026-10-01)
+
+**SUITE: unchanged from 447 — no test file touched; one script and two artifacts added.**
+
+Hussain: "published weight should only shrink once we have enough evidence to
+accumulate. you have to research now on what is enough evidence."
+
+**Research, graded.** Shrinkage: Efron & Morris 1975, *JASA* (A) — James-Stein, pool
+toward the group in proportion to each cell's sample size; Morris 1983, *JASA* (A) —
+parametric empirical Bayes, the prior's strength as a pseudo-count of observations. The
+fund-skill literature settled this exact question: Baks, Metrick & Wachter 2001,
+*J. Finance* (A) — even an extremely sceptical prior is moved by a modest record; Pastor &
+Stambaugh 2002, *JFE* (A) — the prior's tightness is a stated quantity and the posterior
+is the precision-weighted average; Jones & Shanken 2005, *JFE* (A) — learn the prior
+across cells; Harvey & Liu 2018, *RFS* (A) — random effects over the cross-section dominate
+per-cell estimates. Borrowing from old evidence, where a regulator asks how much the old
+study may count: Ibrahim & Chen 2000 (A) — the power prior; Hobbs et al. 2012 (A) — the
+commensurate prior; Schmidli et al. 2014, *Biometrics* (A) — the ROBUST mixture prior,
+whose posterior weight moves to a vague component when the new data conflict, so the
+published weight shrinks faster the more the evidence disagrees; the prior effective
+sample size is the unit in which borrowing is stated. When enough is enough, formally:
+the proportion power calculation (A); Howard & Ramdas 2021, *Ann. Stat.* and Ramdas et
+al. 2023 (A) — anytime-valid confidence sequences and e-processes that may be checked
+after every look. Evidence that is not independent: Kish 1965 (A) — effective sample size
+n / (1 + (m−1)ρ). Evidence that goes stale: Garivier & Moulines 2011 (A) — discounted and
+sliding-window estimators for non-stationary arms.
+
+**Method (`scripts/mc_prior_update.py`, 200 reps).** Twelve cells, three asset classes
+by four shapes, each with a true pass rate under the measured screens (0.45 for a cell
+rich in its edge down to 0.05 for a null cell, from 464–475); a published prior per cell;
+evidence in twenty phases of twenty looks. Six worlds: the prior RIGHT; WRONG by ±0.3 on
+half the cells; COIN (the estate's screen — every cell passes 0.5, the evidence carries
+nothing); STREAK (a null cell's lucky first ten looks); CLUSTERED (looks in clusters of
+six with outcome correlation 0.3 — a bucket); DRIFT (the richest cell's edge dies at
+phase ten). Eleven rules from never-update to update-immediately, pseudo-counts of 10 /
+30 / 100, a 30-look floor, Schmidli's robust mixture, an e-process trigger, and three of
+mine: the robust mixture GUARDED by a homogeneity test across cells (update only while
+the cells differ), the same on Kish-effective looks, and the same with own-data counts
+discounted 0.9 per phase. Scored on ORDERING quality — the Spearman correlation between
+the rule's estimates and the true pass rates, because the prior exists to order looks —
+plus premature moves from a right prior, phases to truth from a wrong one, and recovery
+after drift.
+
+**Result (ordering quality, mean over twenty phases, by world; premature phases in
+RIGHT; phases to truth in WRONG with the share that got there):**
+
+                       RIGHT  WRONG   COIN  STREAK  CLUST  DRIFT   prem   →truth
+      static            1.00   0.57   1.00   1.00   1.00   0.81    0.0    never
+      immediate         0.97   0.97   0.01   0.94   0.95   0.85    2.8    10.0 (95%)
+      pseudo_10         0.98   0.97   0.22   0.96   0.96   0.85    1.8    10.8 (92%)
+      pseudo_30         0.98   0.95   0.53   0.97   0.97   0.85    0.5    13.6 (72%)
+      pseudo_100        0.99   0.90   0.88   0.99   0.99   0.85    0.0    never
+      floor30_pseudo30  0.99   0.94   0.54   0.98   0.97   0.86    0.3    13.6 (72%)
+      robust_mix        0.98   0.97  −0.13   0.96   0.97   0.85    0.8     9.8 (92%)
+      eprocess          1.00   0.95   0.24   0.99   1.00   0.86    0.1    12.9 (74%)
+      guarded_robust    0.98   0.97   0.97   0.96   0.97   0.85    0.8     9.8 (92%)
+      effn_robust       0.98   0.97   0.97   0.96   0.98   0.85    0.8     9.8 (92%)
+      discounted        0.98   0.97   0.99   0.97   0.98   0.89    0.8     9.8 (95%)
+
+**Four findings.**
+  1. **Under the estate's coin screen every ungated rule throws the published prior away
+     for noise** — immediate 0.01, pseudo-count 30: 0.53, and Schmidli's robust mixture
+     −0.13, WORSE than random, because a coin's 0.5 everywhere reads to a mixture prior as
+     strong CONFLICT with every published value and the mixture obediently switches to
+     the vague component. "Enough evidence" is therefore not a count. **It is first a
+     test that the evidence carries information: the cells must differ.** A chi-square
+     homogeneity test across the twelve cells at 5% is that test; under a coin it never
+     rejects and the prior stands at 0.97–0.99; under the measured screens it rejects
+     within the first phase.
+  2. **Once informative, the robust mixture with the published prior worth thirty
+     effective looks is the rule:** a right prior is held (0.8 premature phases in
+     twenty, against 2.8 for immediate updating and the streak at 0.96–0.97); a prior
+     wrong by 0.3 is corrected in ten phases of twenty looks, i.e. about two hundred
+     looks per cell, with 92% of runs reaching truth; the pseudo-count of 100 never gets
+     there (0%) and the 30-look floor alone only 72% — a hard floor delays without
+     deciding, a mixture decides by conflict. Thirty is R-CL-14's own floor, cited.
+  3. **Count effective looks and discount stale ones.** Kish-effective counting changes
+     little at ρ 0.3 with clusters of six (0.98 vs 0.97) — a reading, kept because a
+     bucket's six members are one look's worth of independence, not six. Discounting
+     own-data counts by 0.9 per phase is the only rule that re-learns a decayed cell
+     (0.89–0.90 under DRIFT against 0.85 for every undiscounted rule, 95% reaching
+     truth) at no cost elsewhere (0.98 / 0.97 / 0.99 / 0.97 / 0.98).
+  4. **The e-process trigger is the most conservative honest rule and pays for it:** 0.1
+     premature phases, 1.00 under clustering, but 74% reaching truth in 12.9 phases and
+     0.24 under the coin — it tests conflict per cell and cannot see that the whole
+     evidence is uninformative. Reported, not adopted; its anytime validity is the right
+     property for a standing hunt and belongs under the guard, not instead of it.
+
+**Plant, RED.** With the true pass rates shuffled across cells at scoring, the largest
+ordering quality any rule reaches is 0.04 — the harness measures the truth, not a rule's
+confidence.
+
+**Not measured, stated.** Twelve cells, one true-rate profile, twenty looks a phase; the
+guard's 5% is the estate's level, cited; the published prior's effective sample size is
+set at thirty for every cell — the fund-skill literature would set it per source from the
+study's own standard error (Pastor-Stambaugh), which the known-knowns inventory does not
+carry today; the discount 0.9 is a priori and the drift world has one decayed cell.
+
+**THE RULE, as a ruling to be ratified (self-resolved under the delegation of
+2026-10-01):** *A published asset-class prior on where to look is held at full weight
+until two conditions hold, in order: (1) the estate's own look ledger is INFORMATIVE —
+a homogeneity test across the (asset class × shape) cells rejects at the estate's 5%,
+counting Kish-effective looks so a bucket's members count as one cluster; and (2) for
+the cell in question, the robust mixture posterior (Schmidli et al.), with the published
+prior worth thirty effective looks and a 0.2 vague component, assigns the published
+component less weight than the data — after which the cell's prior is the mixture
+posterior, with own-data counts discounted by 0.9 per phase so a decayed edge is
+re-learned. The prior is re-read at phase boundaries only (P-R39's anti-chasing cadence),
+never within a phase, and never from the verdicts of a screen that has not been
+measured against planted nulls.* Enough evidence, in looks: about two hundred per cell to
+overturn a prior wrong by 0.3; a right prior is never overturned by a lucky streak.
+
+RULINGS: **one self-resolved under delegation** — the rule above; ratified on Hussain's
+confirm. None raised.
+
+FILES. `scripts/mc_prior_update.py` (new); `artifacts/mc_prior_update.json`,
+`artifacts/mc_prior_update_plant_shuffle.json` (new); `MILESTONE_LEDGER.md` (this
+addendum).
