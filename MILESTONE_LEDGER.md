@@ -55165,3 +55165,138 @@ by function identity, 14 collected to 22, nothing modified — including the two
 break-tests, each plant-checked to confirm it rejects a flat profile and
 agreeing runs); `MILESTONE_LEDGER.md` (this addendum); vault
 `05-build/open-items.md` (`X20` settled). No registered figure moved.
+## Addendum 464 — the EDGE SCREEN, researched and measured against planted edges: every screen the estate owns passes planted nulls like a coin — creation's mean comparison 52%, the fabric's variance-ratio screen 46%, the L1 light scan 52%, and the fabric's sign screen passes nothing at all — while the calibrated timing tests hold false passes at 1–8% and find little at the default candidate's speed, and the one screen nobody built, holding the instrument, admits 63–87% of planted premia at 6% false pass and cuts judge calls per true edge from 10.4 to 2.3 (2026-10-01)
+
+**SUITE: unchanged from 447 — no test file touched; one script and four artifacts added.**
+
+Hussain: "let's screen first. also can you check if we do the initial screening in fabric
+already as I remember building it."
+
+**What exists, checked before building (`tools/capability_inventory.py --check screen /
+presence / edge_screen`, then the modules and the records).** The fabric has three
+screens built and pre-registered and none runs: `prospecting/light_scan.py` (L1:
+Spearman of three pre-registered features with the next bar's return, seeded
+permutation null, zero KC4) has **no caller** anywhere under `adaptive_apex/` or
+`scripts/`; `prospecting/fresh_screen.py` (tier 3: sign-predictability ≥ 0.55 for trend
+shapes, VR(5) ≤ 0.95 for reversion shapes, 200-bar minimum, trial registered before the
+statistic — pre-registered 2026-09-02) has **no caller** and refuses without a P-R33
+ruling reference; and of the **7,471** presence records in
+`data/prospecting/presence_records.json`, **7,459 are tier-1 RECUTS of creation's own
+`bg_progress` cells**, 12 are documented effects, **0 are fresh screens** — so the
+"presence" the fabric folds into bucket odds is creation's own pass/fail relabelled. The
+screen-on-touch gate and pre-screener run, and are the Sharia screen. What runs as an
+edge screen is creation's own, CL-22: `present = m_on > m_off`.
+
+**Research, graded.** Brock, Lakonishok & LeBaron 1992, *J. Finance* (A): a rule's
+buy-minus-sell return against the same rule re-run on series drawn from a null (random
+walk with drift first; AR(1), GARCH-M, EGARCH after). Lo & MacKinlay 1988 (A): the
+variance ratio, with Kim 2006's wild bootstrap for its finite-sample distribution.
+Pesaran & Timmermann 1992, *JBES* (A): directional accuracy against independence.
+Newey & West 1987 (A) HAC t-statistics, with the long-horizon caveats (Stambaugh
+1999; Müller) stated — this screen is one-bar-ahead, so they do not bind. Harvey, Liu &
+Zhu 2016 (A) t ≥ 3; Chordia, Goyal & Saretto 2020, *RFS* (A): 3.8 for time-series tests
+from 2 million random strategies, 45% false rejections without it. White 2000 and Hansen
+2005 (A) — the judge's layer, not the screen's. Wiecki, Campbell, Lent & Stauth 2016 (A,
+888 Quantopian strategies): in-sample performance metrics predict out-of-sample at
+R² < 0.025 — a screen must test PREDICTABILITY, never rank by performance, which is also
+P-R35's rule. Lan & DeMets 1983 (A) alpha spending for a two-stage design — recorded as
+the frame for how a screen's look and the judge's look share one error budget, not built.
+Bailey & López de Prado 2012 (A) PSR for the hold screen.
+
+**Method (`scripts/mc_edge_screen.py`).** 454/459's generators in memory: NULL; DRIFT
+0.5 / 1.0; DECAY (edge in dev, halving from the holdout — a screen on dev SHOULD pass it);
+TREND (120-bar persistence, perfect follower 1.0); REVERT (an MA(1), theta −0.15, added
+so the reversion screens have something to find, VR(5) ≈ 0.76 a priori); and three
+bucket classes screened on the equal-weight basket (B-NULL, B-PREMIUM 0.4, B-TREND). Dev
+window = the first 75% after warm-up, under the family DEFAULT candidate — the loop's own
+inputs. Ten arms: the estate's mean comparison; the fabric's two statistics IMPORTED from
+`fresh_screen`; the L1 scan IMPORTED from `light_scan` (pass = any feature p < 0.05,
+stated); Newey-West t ≥ 2 and ≥ 3; BLL's random-walk null (199 draws, rule re-run each
+draw); Pesaran-Timmermann p < 0.05; the hold screen (PSR ≥ 0.95 of buy-and-hold over dev);
+and a two-route screen (BLL OR hold, each sending to its own route). Three families
+(`ts_momentum` 252, `breakout` 20/10, `stretch_reversion` 20/2.0), 60 reps per class,
+1,620 cells, resumable per cell. Cost: judge calls per true edge at a stated prior of 10%
+edge cells (CL-22's record says the real prior is lower, which makes false-pass control
+matter more).
+
+**Result — pooled over the three families (false pass = mean over NULL and B-NULL;
+power = mean over the seven edge classes; judge calls per true edge at the 10% prior):**
+
+      estate_mean (CL-22)     FP 52%   power 50%   calls/edge 10.4   value −0.02   ← a coin
+      fabric_sign ≥ 0.55      FP  0%   power  0%   —                 value  0.00   ← passes nothing
+      fabric_vr5 ≤ 0.95       FP 46%   power 54%   calls/edge  8.6   value +0.08
+      light_scan (any p<.05)  FP 52%   power 42%   calls/edge 12.1   value −0.10
+      nw_t2                   FP  7%   power  9%   calls/edge  8.1   value +0.02
+      nw_t3                   FP  1%   power  2%   calls/edge  4.6   value +0.01
+      bll_rw                  FP  8%   power 10%   calls/edge  8.2   value +0.02
+      pt_dir                  FP  8%   power 13%   calls/edge  6.3   value +0.05
+      hold_psr                FP  6%   power 44%   calls/edge  2.3   value +0.38
+      two_route               FP 13%   power 51%   calls/edge  3.4   value +0.38
+
+Per family the pattern holds and the detail is the point: the timing tests DO find the
+planted edge their family is for — `pt_dir` 43% on TREND under `breakout`, 67% on B-TREND;
+52% on REVERT under `stretch_reversion`, where `bll_rw` reads 37% — and find nothing on
+premia, correctly; the hold screen reads 52–87% on the premia and 2–8% on trend, as
+planted; the fabric's VR(5) reads 100% on REVERT and 37–52% on the nulls.
+
+**Six findings.**
+  1. **Creation's screen is a coin.** 40–62% of nulls pass, 33–63% of edges pass, value
+     −0.02. It spends a counted trial per cell to filter nothing — CL-22 measured against
+     a truth. Judge calls per true edge: 10.4.
+  2. **The fabric's three screens are not better, and two are broken by their bars.** The
+     sign screen's 0.55 is unreachable on daily data: 0–2% on every class including the
+     planted trend (a 12-bar sign carries ~0.50–0.52 even with a 120-bar persistence).
+     The variance-ratio bar at 0.95 sits inside normal market noise — real daily returns
+     carry that much microstructure reversion, so 37–52% of bootstrapped nulls trip it
+     (it reads the planted reversion perfectly, 100%). The light scan's permutation null
+     shuffles the target while `log_price` stays a persistent regressor — the spurious-
+     regression setup (Stambaugh 1999's family) — and it passes 52% of nulls. None of the
+     three has ever run, so none of this had been seen.
+  3. **The calibrated timing tests are honest and starved.** Newey-West, BLL and
+     Pesaran-Timmermann hold false passes at 1–8% (the 10–15% under `breakout` is the
+     fast rule reading the block bootstrap's own 20-bar dependence — a limit of the null,
+     stated) and find 2–13% of edges pooled — because they read the DEFAULT candidate,
+     which is the wrong speed on the planted trend (CL-45, 454 cause 4) and has nothing to
+     read on a premium. A screen at the default candidate inherits the default's blindness.
+  4. **The hold screen is the only arm with value, and it is the route the estate does not
+     have.** 63–87% of planted premia at 3–10% false pass, 2.3 judge calls per true edge —
+     because the dominant planted edges, and three of eight known-knowns, are premia
+     (CL-74). It is not a timing screen and reads 2–8% on trend, correctly.
+  5. **Two routes beat one.** BLL-or-hold reaches 51% power at 13% false pass, 3.4 calls
+     per edge — the premium route and the timing route each screening for its own edge.
+  6. **Plants, both RED.** Shifting the rule's positions by a random offset collapses every
+     timing arm's value to 0.00 (the screens read the alignment, not the series). The coin
+     plant first read GREEN at 20 reps under an absolute bar of 0.15 — a coin's value has
+     SE ~0.09 there, and the max over ten arms sat at 0.18 — so the bar was corrected to 3
+     binomial SE at the reps run and the plant re-run at 500 reps: 0.045 against 0.054, RED.
+     The first criterion and its correction are both in the script's docstring.
+
+**Not measured, stated.** One candidate per family (the default), so the timing tests'
+power is a floor — a screen that reads the pooled or faster candidate (CL-45) would read
+more, and that is the next measurement, not this one. Labels not applied to the dev split
+(by count). 60 reps per class: a 5-point rate carries ±3 points. The two-route screen's
+13% false pass is the union of two 5–8% screens, as arithmetic says; a shared error budget
+across the two looks (Lan-DeMets) is the design question that follows. The REVERT class is
+an MA(1) on bootstrapped innovations — one reversion shape of many.
+
+**The proposal, as components, modular (each a pure function of a series, a position
+vector and a window — callable by the creation screen, the fabric's fresh screen and a
+bucket judge alike):** (i) the hold screen, PSR ≥ 0.95 of buy-and-hold on dev, nominating
+the hold route (CL-74); (ii) a timing screen with a calibrated null — BLL's random walk
+with the rule re-run, or Pesaran-Timmermann on direction, at the estate's 5% — replacing
+the mean comparison; (iii) the screen reads the candidate the judge will read, so CL-45's
+choice decides the screen's power too; (iv) the fabric's sign and VR bars re-registered
+from this measurement (0.55 unreachable; 0.95 inside noise), or retired; (v) the light
+scan's null made block-wise and its persistent feature de-trended, or the feature
+retired; (vi) every screen remains a counted trial — a screen at 50% false pass is not
+free, it is the deflation spent on the survivors.
+
+RULINGS: none resolved; **two raised** — the screen's false-pass level (5%, the estate's
+existing level, cited not chosen) as a bar on a counted trial, and the re-registration
+of the fabric's two pre-registered thresholds (a dated section in
+`presence_preregistration.md`, never an edit to `fresh_screen.py`).
+
+FILES. `scripts/mc_edge_screen.py` (new); `artifacts/mc_edge_screen.json`,
+`artifacts/mc_edge_screen_store.jsonl` (the 1,620 per-cell flags),
+`artifacts/mc_edge_screen_plant_misaligned.json`, `artifacts/mc_edge_screen_plant_coin.json`
+(new); `MILESTONE_LEDGER.md` (this addendum).
