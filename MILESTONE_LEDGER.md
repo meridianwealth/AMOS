@@ -58116,3 +58116,38 @@ pure rule and passes its own `--interval-s`),
 `scripts/mc_per_instrument_dispersion.py` (new), `MILESTONE_LEDGER.md` (this
 addendum). `adaptive_apex/execution/cost_surface.py` is read and quoted, **not
 changed**. No data file was written.
+
+*Dated note under addendum 485, 2026-10-01, same day - the suite figure the
+entry above promised, and ONE READ-ONLY FINDING that re-poses `G09`'s other
+blocker:*
+
+**SUITE: 5,839 collected / 5,831 passed / 7 skipped / 1 failed**, against
+**5,829 / 5,821 / 7 / 1** after addendum 484. The delta is **+10 collected and
++10 passed, exactly the 10 tests added**, and the remaining failure is the same
+`test_opportunity_disposition::test_the_live_replay_shows_fifteen_at_detection_not_twenty_two`
+the first handover named as not ours. **No test regressed.** Across this
+session's four builds: 5,801 to 5,839 collected, **+38, exactly the 14 + 6 + 8 +
+10 tests added**, and the failure count 3 to 1.
+
+**`G09`'s SECOND BLOCKER IS BETTER-POSED THAN THE REGISTER SAYS, and it is a
+RULING rather than an absence.** `G23 CP-RELOOK`'s cell (addendum 446) reads
+*"No park state exists for a creation cell at all ... `adaptive_apex/research/
+judge.py`'s state vocabulary has no NOT-SURE member"*. Checked against the code
+rather than taken from the document (CLAUDE.md's standing rule), and the
+concept DOES exist: `adaptive_apex/research/robustness_gate.py`'s `GateVerdict`
+is *"Gate 1's answer: one of three states, never a bare boolean"*, carrying
+`DoorState.CANNOT_EVALUATE` and deliberately exposing no `passed` field because
+*"a caller writing `if gate.passed` would collapse CANNOT_EVALUATE into one of
+the other two by accident"*. **That is structurally R6's third verdict, already
+built and already pinned — for gate 1 rather than for cost.** So `G09`'s park
+does not need a new concept invented; it needs that one extended to the cost
+dimension.
+
+What genuinely blocks it is the enum, and the code says so itself:
+`adaptive_apex/research/trial_registry.py`'s `TrialType` docstring reads *"A
+seventh would be a governance act, not a new member here: the deflation hurdle
+is computed from this list, so widening it silently changes every score the
+estate has ever produced."* **So `G09`'s done-when rests on a GOVERNANCE ACT and
+on calendar time, in that order** — neither of which is engineering's, and
+neither of which appears in the row's own `Blocked on` cell. Recorded here
+rather than acted on.
