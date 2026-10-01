@@ -77,8 +77,13 @@ def test_the_impact_band_is_GUM_rectangular_on_the_measured_maximum():
     rows = [json.loads(l) for l
             in open("data/health/impact_measurements.jsonl",
                     encoding="utf-8").read().splitlines() if l.strip()]
+    # Scoped to BAND_EVIDENCE_RUN_ON 2026-10-01 (addendum 467): a third
+    # walk-the-book day was added, and this pin is about the 12 observations the
+    # REGISTERED u was derived from, not about every run that will ever exist.
+    # Unscoped it read 18 and would break on every new day of evidence.
     vals = [p["walk_the_book"]["impact_beyond_touch_bps"]
             for r in rows if r.get("instrument", "").startswith("BTC")
+            and str(r.get("run_on", ""))[:10] == BAND_EVIDENCE_RUN_ON
             for p in r.get("profile", [])
             if "impact_beyond_touch_bps" in p.get("walk_the_book", {})]
     assert len(vals) == 12, len(vals)
@@ -95,9 +100,14 @@ def test_addendum_370s_bound_is_refuted_on_its_own_figures_and_across_runs():
     rows = [json.loads(l) for l
             in open("data/health/impact_measurements.jsonl",
                     encoding="utf-8").read().splitlines() if l.strip()]
+    # Scoped to the band's own date for the same reason as above, and because
+    # this check's own message says "the two SAME-DAY runs". Today's run pays
+    # 0.0 at USD 1,000 -- the order fits at the touch -- which divided by zero.
     by_size = {}
     for r in rows:
         if not r.get("instrument", "").startswith("BTC"):
+            continue
+        if str(r.get("run_on", ""))[:10] != BAND_EVIDENCE_RUN_ON:
             continue
         for p in r.get("profile", []):
             w = p.get("walk_the_book", {})
@@ -255,18 +265,33 @@ def _open_kraken_schedules():
             if s.venue == "kraken" and s.effective_to is None]
 
 
-def _walk_runs():
-    """The walk-the-book runs behind the impact band, as (size -> bps) dicts."""
+#: The band registered by `G15` was derived from the runs of THIS date, and
+#: these pins are about that evidence. Filtering on it deliberately: `G28
+#: CP-IMPACT-FORM` discharges by ADDING runs on later days, and a pin that
+#: counted every run in the file would break on the first one added — a check
+#: that punishes the evidence it is waiting for.
+BAND_EVIDENCE_RUN_ON = "2026-09-22"
+
+
+def _walk_runs(run_on=BAND_EVIDENCE_RUN_ON):
+    """The walk-the-book runs behind the impact band, as (size -> bps) dicts.
+
+    `run_on=None` returns every run in the file, which is how a later row can
+    ask what evidence now exists rather than what the band was built on.
+    """
     rows = []
     with open(IMPACT_MEASUREMENTS, encoding="utf-8") as fh:
         for line in fh:
             if not line.strip():
                 continue
             row = json.loads(line)
-            if "walk-the-book" in row.get("basis", ""):
-                rows.append({p["notional_usd"]:
-                             p["walk_the_book"]["impact_beyond_touch_bps"]
-                             for p in row["profile"]})
+            if "walk-the-book" not in row.get("basis", ""):
+                continue
+            if run_on is not None and str(row.get("run_on", ""))[:10] != run_on:
+                continue
+            rows.append({p["notional_usd"]:
+                         p["walk_the_book"]["impact_beyond_touch_bps"]
+                         for p in row["profile"]})
     return rows
 
 
@@ -337,7 +362,9 @@ def test_impact_is_SIZE_STRUCTURED_in_the_record_so_a_scalar_cannot_carry_it():
     if not os.path.exists(IMPACT_MEASUREMENTS):
         pytest.skip("no impact measurements in this environment")
     runs = _walk_runs()
-    assert len(runs) == 2, len(runs)
+    assert len(runs) == 2, (
+        f"expected the 2 runs of {BAND_EVIDENCE_RUN_ON} that the band was "
+        f"derived from, got {len(runs)}")
     for run in runs:
         sizes = sorted(run)
         vals = [run[s] for s in sizes]
@@ -376,6 +403,8 @@ def test_the_sqrt_law_the_point_uses_is_outside_its_validated_domain_here():
                 continue
             row = json.loads(line)
             if "walk-the-book" not in row.get("basis", ""):
+                continue
+            if str(row.get("run_on", ""))[:10] != BAND_EVIDENCE_RUN_ON:
                 continue
             for p in row["profile"]:
                 assert p["sqrt_law"]["within_validated_domain"] is False

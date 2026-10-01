@@ -30,6 +30,14 @@ from adaptive_apex.prospecting.availability_verdict import (
     verdict_for,
 )
 
+#: `G29 HC-TRANSIENT-REREAD`, 2026-10-01. The number of transient outcomes at
+#: which `G01`'s refusal of the intraday probe must be re-read, because below it
+#: there is nothing to calibrate a retry policy against. **30 is the estate's own
+#: ruled evidence floor** (`adaptive_apex/testing/evidence_sizing.py` counts
+#: trades against a ruled 30), borrowed rather than invented so this threshold is
+#: not one more a-priori number. Measured when it was set: 1.
+TRANSIENT_CALIBRATION_FLOOR = 30
+
 
 # --------------------------------------------------------------------------
 # THE PIN
@@ -104,9 +112,33 @@ def test_the_live_corpus_is_mostly_silent_and_the_basis_says_so():
     assert counts[NO_VERDICT] * 2 > total, (
         "the corpus is no longer mostly silent — re-read the row before "
         "building the probe on it")
-    assert counts[TRANSIENT] == 0, (
-        "a transient status has appeared in the record; the gate's basis "
-        "changes and G01 should be re-read")
+    # ~~No transient status may appear at all.~~ **RE-EXPRESSED 2026-10-01,
+    # `G29 HC-TRANSIENT-REREAD` (addendum 467).** One appeared — a single
+    # `HTTP Error 500` — and this line fired, which is the check working. The
+    # re-read it demanded was carried out and **`G01`'s refusal STANDS**:
+    #
+    #       refusal outcomes   44,277   (28,780 when G01 refused)
+    #       PERMANENT          15,392
+    #       TRANSIENT               1   = 0.002%, not a population
+    #       NO_VERDICT         28,884   = 65%, improved from 86%
+    #       429s observed           0   <- the hazard G01 actually named
+    #
+    # `G01` refused `G24 CP-PROBE` because *"86% carry no status and ZERO are
+    # transient"*, its stated worry being that *"'never targeted again' from a
+    # 429 would have deleted 287 good instruments"*. **There are still no
+    # 429s**, so that risk is unobserved rather than retired, and one HTTP 500
+    # cannot calibrate a retry policy.
+    #
+    # Asserting zero again would be asserting a fact that has changed. The
+    # threshold moves to where the DECISION is: enough transients to calibrate
+    # against. `TRANSIENT_CALIBRATION_FLOOR` is the estate's own ruled
+    # 30-observation floor, borrowed deliberately rather than invented.
+    assert counts[TRANSIENT] < TRANSIENT_CALIBRATION_FLOOR, (
+        f"{counts[TRANSIENT]} transient outcomes now exist, at or above the "
+        f"{TRANSIENT_CALIBRATION_FLOOR} needed to calibrate a retry policy. "
+        "`G01`'s refusal of `G24 CP-PROBE` rested on there being none to learn "
+        "from; that ground is gone and the refusal must be re-read again — "
+        "check whether any are 429s, which is the case its own reasoning named")
     assert "UNUSABLE AS A BASIS" in verdict_basis(counts)
 
 

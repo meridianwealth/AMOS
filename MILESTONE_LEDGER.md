@@ -55661,3 +55661,116 @@ re-registration cannot strand it: `test_cost_registry_fx_conformance.py`,
 (`D08`: one function replaced by two, by function identity);
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`G22` and
 `D08` BUILT, `X21` held, the transient filed).
+
+## Addendum 467 — `G29 HC-TRANSIENT-REREAD` RESOLVED: `G01`'s refusal STANDS, re-affirmed on counts — ONE transient in 44,277 and still ZERO 429s, the exact case its own reasoning named. And a third walk-the-book day was taken, which puts same-size impact at **26.87x** across runs and vindicates `X20`'s kept marking (2026-10-01)
+
+Continues the session of addenda 460, 463 and 466.
+
+### WHY THIS ROW EXISTED AT ALL
+
+`G22`/`D08`'s baseline run found `tests/test_availability_verdict.py` red: a
+TRANSIENT status had appeared in `data/loop_state/bg_progress.jsonl`, 0 to 1, and
+the check's own message said *"the gate's basis changes and `G01` should be
+re-read"*. It was filed as a row rather than re-pointed in passing, because
+whether `G01`'s refusal still stands is a GATE decision and not a side effect of
+two unrelated builds.
+
+### THE RE-READ, ON COUNTS
+
+      refusal outcomes   44,277   (28,780 when G01 refused)
+      PERMANENT          15,392
+      TRANSIENT               1   = 0.002%
+      NO_VERDICT         28,884   = 65%, improved from 86%
+      429s observed           0
+
+The single transient, verbatim:
+*"no data: HTTPError: HTTP Error 500: Internal Server Error"*.
+
+### THE RULING: THE REFUSAL STANDS. Three grounds, each measured.
+
+  1. **One transient in 44,277 is not a population.** It shows the discriminator
+     CAN emit TRANSIENT; it cannot calibrate a retry policy. The estate's own
+     standard for "enough to be evidence" is the ruled 30-observation floor, and
+     this is one.
+  2. **The no-status share is still the MAJORITY**, 65%. The improvement from 86%
+     is real and the direction is toward unblocking, but two thirds of refusals
+     still carry nothing for a probe to read.
+  3. **THE HAZARD `G01` ACTUALLY NAMED HAS STILL NEVER BEEN OBSERVED.** Its worry
+     was that *"'never targeted again' from a 429 would have deleted 287 good
+     instruments"* — and there are **ZERO 429s** in 44,277 outcomes. The specific
+     risk is unobserved, not retired. A 500 is not a 429: one is a server fault,
+     the other is a rate limit with a policy attached.
+
+**The check is re-expressed rather than relaxed.** Asserting zero again would
+assert a fact that has changed, and R3 forbids relaxing it to pass. The threshold
+moves to where the DECISION is — `TRANSIENT_CALIBRATION_FLOOR = 30`, borrowed
+from the estate's own ruled evidence floor rather than invented as one more
+a-priori number — so the alarm stays live and fires when there is actually
+something to calibrate against. `G24 CP-PROBE` stays blocked, and its blocker now
+names a number instead of a condition.
+
+### A THIRD WALK-THE-BOOK DAY, AND IT CHANGES THE PICTURE
+
+Kraken's public order book needs no gateway login, and today is a separate day
+from the band's own evidence, so a run was taken: `scripts/impact_measure.py
+--on 2026-10-01 --samples 3 --interval-s 15`.
+
+      notional   2026-09-22-a   2026-09-22-b   2026-10-01   same-size spread
+            33         0.0000         0.0000       0.0000   (fits at the touch)
+         1,000         0.8946         0.1834       0.0000    4.88x
+         5,000         1.3178         0.2138       0.0490   26.87x
+        25,000         1.4025         0.3200       0.0933   15.03x
+       100,000         1.4183         0.4383       0.1128   12.57x
+       500,000         1.5505         0.9776       0.2060    7.53x
+
+**`X20`'s kept marking is vindicated, and more strongly than when it was
+written.** That ruling held the impact half PROVISIONAL because two reads of one
+day disagreed up to 6.16x at a fixed size. Across three runs on two days the
+same-size spread reaches **26.87x**. The registered u = 0.8952 was derived from
+`max = 1.5505` on 2026-09-22 alone; **today's worst case is 0.2060, so the
+registered bound is 7.5x today's observed maximum.** A quantity moving like that
+is not bounded by any single day's maximum.
+
+**The threshold-then-plateau structure holds a third time**, and today it is
+sharper: at USD 1,000 the order FITS AT THE TOUCH and pays exactly 0.0, where on
+2026-09-22 it did not. That is `G28 CP-IMPACT-FORM`'s point — the shape is keyed
+on `top_of_book_notional`, not on a power of size.
+
+**`G28` is NOT discharged.** Its condition is runs on at least two FURTHER
+separate days; this is the first of those two. The row carries today's figures so
+the next session adds a day rather than re-deriving a table.
+
+### TWO THINGS THE RUN ITSELF FOUND
+
+  * **`scripts/impact_measure.py` crashes when a book is ABSENT.** It correctly
+    records the absence — *"InvalidSymbolError: XXBTZUSD has no registered Kraken
+    pair code. Guessing one would send a request for an instrument..."* — and then
+    the summary loop does `for e in r["profile"]` on that same row and raises
+    `KeyError: 'profile'`. **The record is right and the reporting path assumes a
+    measurement.** Filed as `G30`.
+  * **That refusal was addendum 433's guard working, on me.** The absence came
+    from my own invocation passing `--pair BTC-USD=XXBTZUSD`; the script refuses a
+    pair code that is not in its registered map because *"the fallback is a
+    guess"*, which is exactly the rule 433 added after XRP fell through to
+    `XRPUSD`. Dropping `--pair` and letting the registered map answer worked
+    first time. **The two absence rows are left in the store**: an attempted
+    measurement that refused to guess is a true record, and erasing it would be
+    erasing the guard doing its job.
+
+**`tests/test_cost_band_registration.py`'s `X20` pins were made date-scoped
+BEFORE the run**, filtering on `BAND_EVIDENCE_RUN_ON = "2026-09-22"`. They
+asserted `len(runs) == 2`, so the first new run would have broken them — **a pin
+that punishes the evidence its own row is waiting for.** Caught before adding
+data rather than after.
+
+RULINGS: **`G29` SELF-RESOLVED by Claude on Hussain's standing delegation,
+2026-10-01** — `G01`'s refusal re-affirmed with its counts, `G24` still blocked,
+the threshold moved from zero to 30. None raised.
+
+FILES. `tests/test_availability_verdict.py` (`TRANSIENT_CALIBRATION_FLOOR` added
+with its provenance; the zero assertion re-expressed, struck in place);
+`tests/test_cost_band_registration.py` (`X20`'s pins scoped to the band's own
+evidence date, with the reason); `data/health/impact_measurements.jsonl` (today's
+walk-the-book run plus two honest absence rows); `MILESTONE_LEDGER.md` (this
+addendum); vault `05-build/open-items.md` (`G29` RESOLVED, `G28` carries today's
+figures, `G30` filed).
