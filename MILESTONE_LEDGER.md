@@ -55165,6 +55165,8 @@ by function identity, 14 collected to 22, nothing modified — including the two
 break-tests, each plant-checked to confirm it rejects a flat profile and
 agreeing runs); `MILESTONE_LEDGER.md` (this addendum); vault
 `05-build/open-items.md` (`X20` settled). No registered figure moved.
+
+
 ## Addendum 464 — the EDGE SCREEN, researched and measured against planted edges: every screen the estate owns passes planted nulls like a coin — creation's mean comparison 52%, the fabric's variance-ratio screen 46%, the L1 light scan 52%, and the fabric's sign screen passes nothing at all — while the calibrated timing tests hold false passes at 1–8% and find little at the default candidate's speed, and the one screen nobody built, holding the instrument, admits 63–87% of planted premia at 6% false pass and cuts judge calls per true edge from 10.4 to 2.3 (2026-10-01)
 
 **SUITE: unchanged from 447 — no test file touched; one script and four artifacts added.**
@@ -55300,3 +55302,117 @@ FILES. `scripts/mc_edge_screen.py` (new); `artifacts/mc_edge_screen.json`,
 `artifacts/mc_edge_screen_store.jsonl` (the 1,620 per-cell flags),
 `artifacts/mc_edge_screen_plant_misaligned.json`, `artifacts/mc_edge_screen_plant_coin.json`
 (new); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 465 — `F17` RATIFIED and CLOSED as refuted: the fifty component receipts are RECORD coverage, and the half that was signed — the components no code implements — is now a nightly line (2026-10-01)
+
+**THE RULING, AND ITS VERBATIM BASIS.** Addendum 462 presented F17 as a
+governance call with exactly two honest routes: **(1)** close F17 as refuted and
+re-label the fifty component receipts as *record* coverage, keeping the
+unimplemented list as the finding; or **(2)** commission a hand-vetted
+declaration of `component_no -> implementation refs`, which re-opens H35a's
+*"derive-never-hand-maintain, H35a's rule"*.
+
+Hussain, in session on this date, **verbatim**:
+
+> "the useful half where the code for a component is missing is good. signing
+>  that"
+
+**THE FORMULATION THIS RATIFIES, stated so nothing is read into the signature
+that is not in it:**
+
+1. **The components-with-no-implementing-module finding is RATIFIED** and is
+   kept as a standing measurement. It is the half of F17 that survives.
+2. **F17 is CLOSED as refuted** — route (1). The fifty component receipts are
+   **record** coverage and are not a part-coverage ladder, because a component is
+   graded from its own store and a store is written by a handful of modules.
+3. **Route (2) is NOT taken.** H35a stays unamended. **This is NOT a ruling
+   against route (2)** — it was not put to him and he did not refuse it; it is
+   simply not commissioned, and re-opening it later needs its own evidence and
+   its own ruling.
+4. **Nothing in this signature makes a CANDIDATE link a verified one.** The
+   agreement measured 2 of 6 and travels with every count.
+
+**WHAT WAS BUILT ON THE SIGNATURE.** The finding was derivable on demand and
+visible nowhere, which for a standing measurement is the same as absent.
+`adaptive_apex/health/component_implementation.py` gains `report_line`, and
+`adaptive_apex/health/full_assurance.py` runs it every night under its own
+guarded section and prints it:
+
+> COMPONENT IMPLEMENTATION (F17): 18 of 50 spec components have NO implementing
+> module by either channel — 1 Universe graph & snapshots, 9 Extractability
+> terms, 10 Crowding meter, 15 Budget governor & reserve price, +14 more. 423 of
+> 498 parts are named by no component. CANDIDATE links only — 2 of 6 components
+> reached by both channels agree, so the vetting is still owed; the fifty
+> receipts remain RECORD coverage, not part coverage
+
+**THE LINE LEADS WITH THE ABSENCE, and that is the whole point.** All fifty
+components carry a graded receipt every night, so a component implemented by
+NOTHING still reads as graded — SKIPPED or AMBER off an empty store. This is the
+only line in the report that can say otherwise. It **names** the components
+rather than printing a share, so it is a work list and not a percentage; and the
+agreement figure rides along so the count can never be read as a verified map.
+
+**IT FILES NOTHING, DELIBERATELY.** Whether an unimplemented component is a work
+order is the operator's call, and eighteen of them against a WIP cap of eight
+would bury the ones that matter — the `spec_requirements` precedent, which
+reports its unpinned and unreached lists rather than filing them.
+
+**DERIVED EVERY RUN**, from `monitors.WIRINGS` and each module's own path
+literals and text — never a hand list, so a component that gains code tomorrow
+is reached tomorrow with no edit anywhere. H35a's rule is obeyed rather than
+amended.
+
+**VERIFICATION.** `tests/test_component_implementation.py` 18 -> **20 pins**:
+that the line leads with the absence and names the components, that it carries
+the agreement caveat and the record-coverage words, that an absent derivation
+says so rather than reading as nothing missing, and that the zero case prints no
+dangling dash and implies no gap. The MC gate is unchanged and still GREEN over
+300 worlds with five plants RED.
+
+RULINGS: **F17 is CLOSED by this entry, with a dated disposition (R2).** The
+disposition is route (1), on the verbatim signature above. No further ruling is
+open on F17. The two follow-ons this session opened elsewhere remain: F14's
+three unwired crews and F18's incumbent-score caller contract, neither of them a
+governance question.
+
+FILES. `adaptive_apex/health/component_implementation.py` (`report_line`),
+`adaptive_apex/health/full_assurance.py` (the guarded section and the report
+line), `tests/test_component_implementation.py` (20 pins),
+`MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note on addendum 465, 2026-10-01, same session — a regression I
+introduced and fixed before committing, and the attribution of the rest:* the
+first wiring of the F17 line let the derivation's **silent-pass guard** reach
+`full_assurance`'s `guarded`, so against a temporary tree with no
+`adaptive_apex/` the raise surfaced as a **degraded-mode limitation** —
+`test_health_full_assurance.py::test_degraded_mode_states_the_limitation_and_continues`
+caught it, correctly. A root with no modules is not a limitation of the run; the
+guard is right to refuse a coverage of zero, and the WIRING is what must read
+that refusal as the honest "not derived" line. Fixed by checking
+`census_modules(root)` first, which also stops the AST parse running on every
+temporary tree in the suite — it had added about five minutes of parsing nothing
+usable (20:17 against the usual 15:00).
+
+**The other 27 failures in that run are NOT this session's and are attributed,
+not assumed.** Twenty-two are cost tests — `test_cost_dial`,
+`test_cost_registry_conformance`, `test_cost_registry_fx_conformance`,
+`test_cost_registry_us_equity`, `test_cost_surface`, `test_cost_band_registration`,
+`test_cost_schedule_config`, `test_venue_fee_adapters` — and the concurrent
+session committed `adaptive_apex/execution/cost_registry.py` twice after this
+session's last commit (`68e8d1d` X19 CP-XRP-GRADE and `54dc2ed` X20
+CP-BAND-GRADE), so the registry is mid-change under them. The remaining five are
+`test_containment`, `test_prediction_scoring`, `test_scenario_no_false_pass`,
+`test_scenario_results_apex` and the three standing tripwires.
+
+*Attribution sharpened by the control, same day — the looser claim above was
+"nothing this session changed is reachable from them", which is an argument.
+This is the measurement.* After the wiring fix the full suite read **12 failed /
+5,687 passed**, and `test_health_full_assurance` was gone — the regression was
+mine and is fixed. The twelve were then run **as a focused subset with this
+session's changes STASHED: 217 passed**, and again with them **RESTORED: 217
+passed, identically**. So they are **full-suite-only and live-state dependent**
+— shared data files that the full run and the concurrent session's daemons
+mutate under each other — and not reachable from this build in either
+direction. The 22 cost failures of the earlier run had meanwhile dropped to 4,
+consistent with the concurrent session's registry work converging as
+`54dc2ed` and `579133c` landed.

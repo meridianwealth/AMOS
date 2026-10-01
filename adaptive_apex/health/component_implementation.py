@@ -286,6 +286,40 @@ def project(root: str) -> dict:
     return derive(root, WIRINGS, literals_of, text_of)
 
 
+def report_line(derived: Optional[dict], names: int = 4) -> str:
+    """One line for the nightly report — the half of F17 that is useful and
+    was RATIFIED on 2026-10-01 (Hussain, in session: *"the useful half where
+    the code for a component is missing is good. signing that"*).
+
+    It leads with the ABSENCE, because that is the thing no other line in the
+    report can say: every one of the fifty components carries a graded receipt
+    every night, so a component implemented by nothing still reads as graded.
+    The agreement figure rides along so the count is never read as a verified
+    map — of the components both channels reach, only a minority share a
+    module, and that is stated rather than buried.
+    """
+    if derived is None:
+        return ("COMPONENT IMPLEMENTATION (F17): not derived — no reading, "
+                "which is not the same as nothing missing")
+    n = len(derived["unimplemented"])
+    total = derived["components"]
+    agr = derived["agreement"]
+    head = (f"{n} of {total} spec components have NO implementing module by "
+            f"either channel")
+    if n:
+        shown = ", ".join(f"{no} {label}" for no, label, _loop
+                          in derived["unimplemented_named"][:names])
+        head += f" — {shown}" + (f", +{n - names} more" if n > names else "")
+    else:
+        head += " (every component is reached)"
+    return (f"COMPONENT IMPLEMENTATION (F17): {head}. "
+            f"{derived['unnamed_parts']} of {derived['modules']} parts are "
+            f"named by no component. CANDIDATE links only — "
+            f"{agr['sharing_a_module']} of {agr['reached_by_both']} components "
+            f"reached by both channels agree, so the vetting is still owed; "
+            f"the fifty receipts remain RECORD coverage, not part coverage")
+
+
 def fourth_ladder(derived: Optional[dict], registry: Optional[list]) -> dict:
     """``part_coverage``'s fourth ladder, and the reason it is nearly empty.
 

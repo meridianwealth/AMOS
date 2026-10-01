@@ -262,3 +262,49 @@ def test_the_fourth_ladder_counts_the_census_population_and_says_why_it_is_thin(
     assert "record coverage" in lad["note"], (
         "the ladder must say what it measures, or a thin count reads as a "
         "coverage failure rather than as the architecture")
+
+
+# ------------------------------- the ratified half, on the nightly report
+
+def test_the_report_line_LEADS_with_the_absence():
+    """RATIFIED 2026-10-01 (Hussain, in session: "the useful half where the
+    code for a component is missing is good. signing that").
+
+    The absence leads because it is the only thing this line can say that no
+    other line in the report can: all fifty components carry a graded receipt
+    every night, so a component implemented by NOTHING still reads as graded.
+    """
+    d = ci.project(".")
+    line = ci.report_line(d)
+    assert line.startswith("COMPONENT IMPLEMENTATION (F17):")
+    assert "NO implementing module" in line
+    assert str(len(d["unimplemented"])) in line
+    # and it names them, so it is a work list rather than a percentage
+    for no, label, _loop in d["unimplemented_named"][:4]:
+        assert label in line
+
+
+def test_the_report_line_carries_the_AGREEMENT_so_it_is_never_read_as_a_map():
+    """The count must not travel without the caveat that the links are
+    candidates: of the components both channels reach, only a minority share
+    a module."""
+    line = ci.report_line(ci.project("."))
+    assert "CANDIDATE links only" in line
+    assert "vetting is still owed" in line
+    assert "RECORD coverage, not part coverage" in line
+
+
+def test_an_absent_derivation_says_so_rather_than_reading_as_nothing_missing():
+    line = ci.report_line(None)
+    assert "not derived" in line
+    assert "not the same as nothing missing" in line
+
+
+def test_the_report_line_says_every_component_is_reached_when_none_is_missing():
+    """The zero case must not print a dangling dash and must not imply a gap."""
+    d = dict(ci.project("."))
+    d["unimplemented"], d["unimplemented_named"] = [], []
+    line = ci.report_line(d)
+    assert "0 of 50 spec components have NO implementing module" in line
+    assert "every component is reached" in line
+    assert "—" not in line.split(". ")[0], "no dangling dash on the zero case"

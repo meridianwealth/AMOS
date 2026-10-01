@@ -746,6 +746,35 @@ def run_full_assurance(run_on: str, root: str = ".",
     guarded("loop learning stages 3-5, filling / self / cross (item 14)",
             _loop_stages)
 
+    def _component_implementation():
+        # F17, RATIFIED 2026-10-01 (Hussain, in session: "the useful half
+        # where the code for a component is missing is good. signing that").
+        # The ABSENCE is the point: all fifty components carry a graded
+        # receipt every night, so a component implemented by NOTHING still
+        # reads as graded. This is the only line that can say otherwise.
+        # Derived every run from monitors.WIRINGS and each module's own path
+        # literals and text — never a hand list (H35a's rule). It FILES
+        # NOTHING: whether an unimplemented component is a work order is the
+        # operator's call, and eighteen of them against a WIP cap of eight
+        # would bury the ones that matter (the spec_requirements precedent).
+        # A root with no `adaptive_apex/` is NOT a limitation of the run: the
+        # derivation's own silent-pass guard raises there, correctly, because a
+        # coverage of zero must never be reported as a measurement. Caught
+        # here and turned into the honest "not derived" line instead — found
+        # 2026-10-01 when the first wiring let that raise reach `guarded` and
+        # it surfaced as a degraded-mode limitation in every test that runs
+        # assurance against a temporary tree (and cost the suite five minutes
+        # of AST parsing it could not use).
+        from .component_implementation import (census_modules, report_line,
+                                               project as ci_project)
+        if not census_modules(root):
+            v9_lines["component_implementation"] = report_line(None)
+            return []
+        v9_lines["component_implementation"] = report_line(ci_project(root))
+        return []
+    guarded("component implementation, the components no module implements (F17)",
+            _component_implementation)
+
     def _data_need():
         # HC-DQ-6 (register D06, addendum 428): data HELD against data
         # REQUIRED, one row per (instrument, interval). The estate had four
@@ -922,6 +951,8 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(f"COST DRIFT (measured vs registry): {v9_lines['cost_drift']}")
     if "loop_stages" in v9_lines:
         lines.append(f"LOOP LEARNING STAGES (item 14 S3-S5): {v9_lines['loop_stages']}")
+    if "component_implementation" in v9_lines:
+        lines.append(v9_lines["component_implementation"])
     if "data_need" in v9_lines:
         lines.append(v9_lines["data_need"])
     if "layer_map_status" in v9_lines:
