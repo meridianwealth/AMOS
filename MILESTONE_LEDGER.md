@@ -57973,3 +57973,146 @@ builds of this session the suite went 5,801 to 5,829 collected, +28, which is
 exactly the 14 + 6 + 8 tests added, and the failure count went 3 to 1 - the two
 that cleared are the documented `test_l_metamorphic` flake and live-surface
 drift in `test_decline_staleness`, neither of them touched.
+
+## Addendum 485 - `G09`'s EVIDENCE HALF BUILT, and `G09` IS NOT CLOSED: the measurement's three samples were ONE OBSERVATION taken three times, 1.2 s apart (2026-10-01)
+
+**Addendum 479 built the per-instrument measurement under Hussain's ruling and
+recorded its own honest limit: *"this is one day, three samples per instrument,
+and the dispersion ACROSS samples was not retained — only the median."* Measured
+today, it is sharper than that and it matters more: there was no dispersion to
+retain.**
+
+### THE MEASUREMENT THAT FOUND IT
+
+`data/health/per_instrument_cost.jsonl`, the 105 rows 479 produced:
+
+      rows where the published point spread differs from its own
+      reported median:            0 of 105
+      all_in_round_trip_bps derived from the point:   105 of 105
+      ...and from the median:                        105 of 105
+
+**Three independent samples of a moving touch would put the arrival-middle
+sample on the median value about a third of the time, not always.** Getting it on
+105 of 105 means every sample read the same book. The sampling loop says why:
+
+      p.add_argument("--interval-s", type=float, default=1.2)
+      ...
+      time.sleep(a.interval_s)
+
+**1.2 s is a RATE-LIMIT courtesy interval doing duty as a SAMPLING interval**,
+and for these books the touch does not move in 1.2 s. So each instrument got one
+observation three times, and the row said nothing about it: `samples_taken: 3`
+reads as three measurements.
+
+### WHY THIS BLOCKS `G09` AND NOT SOMETHING ELSE
+
+Routed to the consumer rather than assumed (R4 step 4).
+`adaptive_apex/execution/cost_surface.py` names it in its own docstring: *"the
+row that makes the band decide anything is `G09 CP-FABRIC-COST`, where R6's NOT
+SURE verdict parks a cell inside its own cost band."* And `G09`'s done-when is
+*"a cell inside its own cost band returns NOT SURE and PARKS (R6)"*.
+
+**A median is not a band.** The stored rows carry `quoted_spread_bps`,
+`quoted_spread_bps_median` and `samples_taken` and **no width of any kind**, so
+R6's third verdict has no input. That is the gap, named before building (R3).
+
+### THE SAME SHAPE, A THIRD TIME IN ONE DAY
+
+* **Addendum 482 (F34):** a zero moving-range makes `mean ± 2.66 × 0` a
+  degenerate interval, and nine stations printed it as a 3-sigma band.
+* **Addendum 484 (F47):** a zero MAD was floored to `1e-9`, manufacturing a
+  ±8e-9 plausibility bound that flagged every bar that moved.
+* **Here:** a zero observed dispersion was about to become a width of 0.0 — and
+  a width of zero is exactly what R6 reads as *certain*.
+
+Three independent mechanisms, three different modules, one shape. Recorded as a
+pattern rather than a third local fix: **wherever a dispersion estimate can
+collapse, the collapse is a CONDITION TO DECLARE, never a number to publish.**
+In each case the collapse carried real information — a store that stopped
+filling, a series that stopped moving, a book that was not sampled — and in each
+case publishing a zero would have reported the opposite.
+
+### WHAT WAS BUILT
+
+`per_instrument_cost.fold_samples(samples, *, interval_s)` — pure, deterministic,
+and the script now folds through it:
+
+1. **The samples and their spacing are retained** (`quoted_spread_bps_samples`,
+   `sample_interval_s`). Without the spacing a reader cannot tell a measured
+   dispersion from an unmoved book, which is the whole of today's finding.
+2. **A width is RESOLVED only when at least two sample values DIFFER.** No
+   threshold is invented: identical samples are an absence. Where they are
+   identical the width is `None` and the basis says *"NO DISPERSION WAS OBSERVED
+   … an ABSENCE, not a measurement of zero: a width of 0 here would read as
+   certainty"*, naming the spacing.
+3. Where a dispersion WAS observed the width is **half the observed range**,
+   with its basis stated and a sigma explicitly disclaimed (R1: derived from
+   data, and a range at n = 3 is a crude scale estimate).
+4. **The published point is the sample closest to the median** — the whole row,
+   so the profile and the all-in figure belong to the same observation as the
+   headline spread. The shipped fold took `samples[len // 2]`, the middle by
+   ARRIVAL, which agreed only because every sample was identical.
+5. `all_in_round_trip_bps` is re-derived from the published point, so the
+   headline and the arithmetic cannot disagree.
+
+### `G09` REMAINS OPEN, ON AN UNDECLARED DEPENDENCY
+
+Its done-when needs a width per instrument, and a width needs samples spaced far
+enough apart for the touch to move — **sessions and days, which is calendar time
+and not a session's work.** The row's `Blocked on` cell says nothing, so the
+dependency is recorded now rather than discovered again: per CLAUDE.md, *"a row
+that cannot start is a re-ordering — record the undeclared dependency in the
+row"*.
+
+**No key is needed for the part that matters.** 479 established Kraken's public
+order book is unauthenticated; only the fee-tier refresh reads the private
+`TradeVolume`, and the tier is already on record (taker 80 / maker 40, 30-day
+volume 54.16, next rung 60 bps at 2,500).
+
+**Nothing reads the store today** — routed, not assumed: the only references are
+the module's own tests and a `decline_staleness` arrival note — so the new keys
+break no consumer, and **no stored figure changes meaning**, because every
+shipped row's samples were identical and its point already equalled its median.
+`data/health/per_instrument_cost.jsonl` was **not rewritten**.
+
+### PINS, and a FOURTH invariant of mine that was wrong
+
+`tests/test_per_instrument_sample_dispersion.py`, 10 tests: identical samples
+give no width and say why; the samples and spacing are retained; differing
+samples give half the observed range with its basis; two distinct values suffice;
+the point is the median sample and not the arrival middle; the fold is
+deterministic on a tie; no samples and a missing or negative spacing are refused;
+a single sample resolves no width; and **the finding itself, pinned against the
+shipped store — all 105 pre-fold rows have a point equal to their own median and
+not one carries a width.**
+
+MC gate `scripts/mc_per_instrument_dispersion.py` — 400 worlds across identical
+and varying samples at spread scales from 0.02 to 13,213.7 bps, 5 invariants, 3
+plants, GREEN on seeds 20261001, 7 and 5150; every plant RED on its intended
+invariant. Its oracle computes the median itself rather than asking the module,
+because addendum 484's `--plant-floor-the-mad` passed by answering the question
+meant to catch it.
+
+**I3 first asserted the published point EQUALS the median and went RED on 52 of
+200 clean worlds.** At an EVEN sample count `statistics.median` interpolates
+between the two middle values and no observation carries it — so the point is the
+closest real observation, and `quoted_spread_bps` and `quoted_spread_bps_median`
+legitimately differ there. That was my invariant being wrong rather than the
+code, for the fourth time this session, and the behaviour is now stated in the
+function's own docstring where a reader would otherwise expect equality.
+
+SUITE: recorded in a dated note below, appended when the full run completes -
+the figure is not written here before it is measured.
+
+RULINGS: none raised and none needed. No threshold was invented — the resolved/
+unresolved test is "do two samples differ", which is a property of the data. The
+registration into `cost_registry` that 479 declined is still declined and still
+wants more days.
+
+FILES. `adaptive_apex/execution/per_instrument_cost.py` (`fold_samples`, and the
+`statistics` import), `scripts/measure_per_instrument_cost.py` (folds through the
+pure rule and passes its own `--interval-s`),
+`tests/test_per_instrument_sample_dispersion.py` (new),
+`scripts/mc_per_instrument_dispersion.py` (new), `MILESTONE_LEDGER.md` (this
+addendum). `adaptive_apex/execution/cost_surface.py` is read and quoted, **not
+changed**. No data file was written.
