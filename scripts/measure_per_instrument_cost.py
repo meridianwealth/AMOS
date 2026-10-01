@@ -1,0 +1,157 @@
+r"""Measure every targeted instrument's cost from the venue's own book.
+
+`G09 CP-FABRIC-COST`, on Hussain's decision of 2026-10-01: per-instrument
+figures, near-accurate, tier-recorded.
+
+ROUTE, and why this one. All 109 targeted crypto pairs are listed on Kraken with
+USD quotes — checked against `AssetPairs`, 109 of 109 — so each has a public
+order book, free and unauthenticated. Pricing them from cached bars was refuted
+the same day: Roll-15m reads 86.8 bps on GMAB.CO against a live quoted 8.547, a
+factor of 10.16 on an illiquid name.
+
+The FEE TIER is read once per run from Kraken's private `TradeVolume` (read-only
+key) and stamped on every row, because a venue fee is a function of the
+account's standing and a figure is only true of the tier it was measured under.
+
+Writes one row per instrument per sample to its own ledger. **Registration into
+`cost_registry` is NOT done here** — that is a cost act with its own evidence and
+ruling, and this produces the evidence for it.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import statistics
+import sys
+import time
+import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from adaptive_apex import secret_env                              # noqa: E402
+from adaptive_apex.execution.per_instrument_cost import (          # noqa: E402
+    FeeTier, PerInstrumentMisuse, SIZE_GRID_USD, measure_instrument,
+)
+from adaptive_apex.execution import venue_fee_measure as vfm       # noqa: E402
+
+OUT = os.path.join("data", "health", "per_instrument_cost.jsonl")
+TARGETS = os.path.join("data", "prospecting", "targeting_table.json")
+
+
+def kraken_depth(pair: str, count: int = 100) -> dict:
+    url = (f"https://api.kraken.com/0/public/Depth?pair={pair}&count={count}")
+    with urllib.request.urlopen(url, timeout=15) as r:
+        d = json.loads(r.read().decode())
+    if d.get("error"):
+        raise RuntimeError(f"{pair}: {d['error']}")
+    k = next(iter(d["result"]))
+    return {"bids": [(float(p), float(v)) for p, v, *_ in d["result"][k]["bids"]],
+            "asks": [(float(p), float(v)) for p, v, *_ in d["result"][k]["asks"]]}
+
+
+def kraken_usd_pairs() -> dict:
+    """base asset -> Kraken pair name, for every USD-quoted pair."""
+    with urllib.request.urlopen(
+            "https://api.kraken.com/0/public/AssetPairs", timeout=25) as r:
+        d = json.loads(r.read().decode())
+    out = {}
+    for name, v in d["result"].items():
+        if v.get("quote") not in ("ZUSD", "USD"):
+            continue
+        out[str(v.get("base", "")).lstrip("X").upper()] = name
+        alt = str(v.get("altname", ""))
+        if alt.endswith("USD"):
+            out[alt[:-3].upper()] = name
+    return out
+
+
+def read_tier(run_on: str) -> FeeTier:
+    """The account's Kraken standing, once per run. Refuses if unmeasured."""
+    env = secret_env.from_env_file()
+    rows = vfm.kraken_trade_volume(
+        api_key=env["KRAKEN_API_KEY"], api_secret=env["KRAKEN_API_SECRET"],
+        instruments=["BTC-USD"], run_on=run_on)
+    if not rows:
+        raise PerInstrumentMisuse("TradeVolume returned no rows")
+    return FeeTier.from_trade_volume_row(rows[0])
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser()
+    p.add_argument("--on", required=True)
+    p.add_argument("--samples", type=int, default=3)
+    p.add_argument("--interval-s", type=float, default=1.2)
+    p.add_argument("--limit", type=int, default=0, help="0 = all targeted")
+    p.add_argument("--out", default=OUT)
+    a = p.parse_args(argv)
+
+    tier = read_tier(a.on)
+    print(f"fee tier read: taker {tier.taker_bps} maker {tier.maker_bps} bps · "
+          f"30d volume {tier.volume_30d:,.2f} {tier.volume_currency} · "
+          f"next {tier.next_fee_bps} bps at {tier.next_volume:,.0f} "
+          f"(distance {tier.as_record()['distance_to_next_tier']:,.2f})")
+
+    targets = json.load(open(TARGETS, encoding="utf-8"))["rows"]
+    crypto = [r["instrument"] for r in targets if r["asset_class"] == "crypto"]
+    if a.limit:
+        crypto = crypto[:a.limit]
+    pairs = kraken_usd_pairs()
+
+    rows, absent, failed = [], [], []
+    for i, inst in enumerate(crypto, 1):
+        base = inst.replace("-USD", "").upper()
+        pair = pairs.get(base)
+        if not pair:
+            absent.append(inst)
+            continue
+        spreads, samples = [], []
+        for _ in range(a.samples):
+            try:
+                b = kraken_depth(pair)
+                rec = measure_instrument(
+                    instrument=inst, venue_pair=pair, bids=b["bids"],
+                    asks=b["asks"], tier=tier, run_on=a.on)
+                samples.append(rec)
+                spreads.append(rec["quoted_spread_bps"])
+            except Exception as e:                   # noqa: BLE001
+                failed.append((inst, f"{type(e).__name__}: {str(e)[:70]}"))
+            time.sleep(a.interval_s)
+        if not samples:
+            continue
+        best = samples[len(samples) // 2]
+        best["quoted_spread_bps_median"] = statistics.median(spreads)
+        best["samples_taken"] = len(samples)
+        rows.append(best)
+        if i % 10 == 0 or i == len(crypto):
+            print(f"  {i}/{len(crypto)}  last {inst} "
+                  f"spread {best['quoted_spread_bps_median']:.2f} bps")
+
+    os.makedirs(os.path.dirname(a.out), exist_ok=True)
+    with open(a.out, "a", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps(r) + "\n")
+
+    print()
+    print(f"measured {len(rows)} instruments · not listed {len(absent)} · "
+          f"sample failures {len(failed)}")
+    if rows:
+        sp = sorted(r["quoted_spread_bps_median"] for r in rows)
+        print(f"quoted spread bps: median {statistics.median(sp):.3f}  "
+              f"p10 {sp[len(sp)//10]:.3f}  p90 {sp[9*len(sp)//10]:.3f}  "
+              f"max {sp[-1]:.3f}")
+        zero = [r["instrument"] for r in rows if r["quoted_spread_bps_median"] == 0]
+        print(f"exactly zero (would be refused): {len(zero)}")
+        thin = sum(1 for r in rows
+                   if not r["profile"][1]["filled"])      # USD 1,000 unfillable
+        print(f"cannot absorb USD 1,000 on the visible book: {thin}")
+    if absent:
+        print(f"not listed on Kraken: {absent[:6]}")
+    if failed:
+        print(f"first failures: {failed[:3]}")
+    print(f"-> {a.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

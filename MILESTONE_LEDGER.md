@@ -57271,6 +57271,8 @@ FILES. `MILESTONE_LEDGER.md` (this addendum). **No code is changed**:
 `adaptive_apex/health/checkers/productive.py` and
 `adaptive_apex/health/monitors.py` are read and quoted, and
 `data/health/productive_baselines.json` is read only.
+
+
 ## Addendum 481 — EDGE HUNTING, researched across where edge comes from, how it is searched for, how a search is kept honest and how a found edge decays, then measured on sealed universes of eighty planted instruments with decaying edges and crowding on re-looks: at a budget that covers every shape, the fixed sweep under the measured screens finds 62% of live edges against the oracle's 66% — the screen, not the search, is the binding part — and every honest hunter lands within a few points of it; the estate's coin sweep reaches 74% by passing everything (78 false instruments, 126 judge calls per find); uncontrolled data mining is a false-discovery machine (9% recall, 23 false instruments) and controlled data mining finds nothing (1%); a hunter that re-looks at what it found pays the crowding tax in full (380 re-looks, 487 judge calls per find); and no hunter finds the unknown-unknown except by chance (2026-10-01)
 
 **SUITE: unchanged from 447 — no test file touched; one script and six artifacts added.**

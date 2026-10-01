@@ -1,0 +1,214 @@
+r"""Measure cost PER INSTRUMENT, and stamp the fee tier it was measured under.
+
+`G09 CP-FABRIC-COST`. Hussain, 2026-10-01: *"take measurements per instruments to
+increase the registry. we need near accurate figures rather and they have to be
+tier recorded"* — a decision taken against a recommendation to declare the
+per-class fallback, and the recommendation was wrong on its feasibility premise.
+
+WHAT WAS WRONG WITH THE RECOMMENDATION, recorded because it matters
+-------------------------------------------------------------------
+Declaring the fallback rested on two legs. One holds and one did not.
+
+**HOLDS — the free route from cached bars is refuted.** 87 of the 120 targeted
+pairs have cached 15-minute series, and Roll-15m is validated on LIQUID names
+(CHFZAR 1.14x, AMD 1.07x against real quotes, 2026-10-01). On an ILLIQUID name it
+is not: GMAB.CO reads **86.8 bps from the bars against a live quoted 8.547 — a
+factor of 10.16**, over 176 samples with the quote confirmed moving. Most of this
+universe is thin, so pricing it from the cache would have registered figures an
+order of magnitude wrong.
+
+**DID NOT HOLD — "live measurement is infeasible" was an ASSUMPTION.** One call
+to Kraken's `AssetPairs` disproves it: **all 109 of the 109 targeted crypto pairs
+are listed on Kraken with USD quotes**, so each has a public order book, free and
+unauthenticated. The remaining 11 are equities on exchanges EODHD's quote feeds
+cover — proven on GMAB.CO the same day. The infeasibility was never checked.
+
+WHY THE TIER IS PART OF THE MEASUREMENT AND NOT METADATA
+--------------------------------------------------------
+A venue fee is a function of the account's standing, so a cost measured today is
+only true of the tier it was measured under. Kraken's own `TradeVolume` reports,
+for this account on 2026-10-01: taker 80 bps, maker 40, 30-day volume 54.16 USD,
+**next rung 60 bps at 2,500 USD of volume.** When that rung is crossed every
+figure taken under the old one becomes a statement about a tier the account has
+left — and nothing would say so unless the tier travels WITH the figure. That is
+the same reasoning the registry already applies to dates, applied to the other
+dimension that moves underneath a price.
+
+DETERMINISM: every function here is pure given its inputs. The book and the tier
+are fetched by the caller and passed in; nothing reads a clock or the network.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Optional, Sequence, Tuple
+
+#: The sizes a cost is quoted at. Matches `prospecting/cost_coverage.SIZE_GRID_USD`
+#: so a measurement can be read against the coverage report that demanded it.
+SIZE_GRID_USD = (33.0, 1_000.0, 5_000.0, 25_000.0, 100_000.0)
+
+
+class PerInstrumentMisuse(ValueError):
+    """The measurement was asked for something its inputs cannot support."""
+
+
+@dataclass(frozen=True)
+class FeeTier:
+    """The account's standing at the moment of measurement.
+
+    `next_fee_bps` and `next_volume` are carried deliberately: they say how far
+    the account is from the figure ceasing to apply, which a bare rate cannot.
+    """
+    venue: str
+    taker_bps: float
+    maker_bps: float
+    volume_30d: float
+    volume_currency: str
+    tier_floor_volume: float
+    next_fee_bps: Optional[float]
+    next_volume: Optional[float]
+    source: str
+
+    def as_record(self) -> dict:
+        d = {"venue": self.venue, "taker_bps": self.taker_bps,
+             "maker_bps": self.maker_bps, "volume_30d": self.volume_30d,
+             "volume_currency": self.volume_currency,
+             "tier_floor_volume": self.tier_floor_volume,
+             "next_fee_bps": self.next_fee_bps,
+             "next_volume": self.next_volume, "source": self.source}
+        d["distance_to_next_tier"] = (
+            None if self.next_volume is None
+            else max(0.0, self.next_volume - self.volume_30d))
+        return d
+
+    @classmethod
+    def from_trade_volume_row(cls, row: dict) -> "FeeTier":
+        """Build from `venue_fee_measure.kraken_trade_volume`'s own output.
+
+        Refuses a row that is not `measured`: an unmeasured tier would make
+        every figure stamped with it a guess about the account's standing.
+        """
+        if not row.get("measured"):
+            raise PerInstrumentMisuse(
+                f"the tier row is not measured ({row.get('basis', '')[:80]}); a "
+                "figure cannot be stamped with a tier nobody read")
+        for field in ("fee_bps", "maker_fee_bps", "volume_30d"):
+            if row.get(field) is None:
+                raise PerInstrumentMisuse(f"the tier row lacks {field}")
+        return cls(venue=str(row.get("venue", "")),
+                   taker_bps=float(row["fee_bps"]),
+                   maker_bps=float(row["maker_fee_bps"]),
+                   volume_30d=float(row["volume_30d"]),
+                   volume_currency=str(row.get("volume_currency", "")),
+                   tier_floor_volume=float(row.get("tier_volume") or 0.0),
+                   next_fee_bps=(None if row.get("next_fee_bps") is None
+                                 else float(row["next_fee_bps"])),
+                   next_volume=(None if row.get("next_volume") is None
+                                else float(row["next_volume"])),
+                   source=str(row.get("source", "")))
+
+
+def quoted_spread_bps(*, bids: Sequence[Tuple[float, float]],
+                      asks: Sequence[Tuple[float, float]]) -> float:
+    """The touch spread in bps. Refuses a one-sided or crossed book.
+
+    A one-sided book is not a zero spread, and a crossed one is not a negative
+    cost — both are states to refuse rather than numbers to report.
+    """
+    if not bids or not asks:
+        raise PerInstrumentMisuse(
+            "a one-sided book has no spread; it is not a zero")
+    bid, ask = float(bids[0][0]), float(asks[0][0])
+    if bid <= 0 or ask <= 0:
+        raise PerInstrumentMisuse(f"non-positive touch: bid {bid} ask {ask}")
+    if ask <= bid:
+        raise PerInstrumentMisuse(
+            f"crossed or locked book (bid {bid} >= ask {ask}); that is a venue "
+            "state, not a negative cost")
+    return (ask - bid) / ((ask + bid) / 2.0) * 1e4
+
+
+def depth_to_fill_bps(*, levels: Sequence[Tuple[float, float]],
+                      notional_usd: float, side: str = "BUY") -> dict:
+    """Cost of consuming `notional_usd` against `levels`, BEYOND the touch.
+
+    Beyond the touch, never versus the mid: the registry prices spread as its
+    own component, so a vs-mid figure would have the half-spread charged twice
+    (`Y05 CP-IMPACT-MEASURED`). Reports `filled: False` with what the book could
+    absorb rather than extrapolating past the visible depth.
+    """
+    if notional_usd <= 0:
+        raise PerInstrumentMisuse(f"notional must be positive, got {notional_usd}")
+    if not levels:
+        raise PerInstrumentMisuse(
+            "no depth supplied; an empty book is not a zero cost")
+    touch = float(levels[0][0])
+    if touch <= 0:
+        raise PerInstrumentMisuse(f"non-positive touch price {touch}")
+    remaining, spend, filled_qty = notional_usd, 0.0, 0.0
+    consumed = 0
+    for price, size in levels:
+        price, size = float(price), float(size)
+        if price <= 0 or size <= 0:
+            continue
+        level_notional = price * size
+        consumed += 1
+        if level_notional >= remaining:
+            q = remaining / price
+            spend += q * price
+            filled_qty += q
+            remaining = 0.0
+            break
+        spend += level_notional
+        filled_qty += size
+        remaining -= level_notional
+    if remaining > 0 or filled_qty <= 0:
+        return {"filled": False, "notional_usd": notional_usd,
+                "absorbed_usd": round(spend, 2),
+                "levels_consumed": consumed,
+                "reason": ("the visible book could not absorb this size; no "
+                           "figure is extrapolated past the depth that exists")}
+    vwap = spend / filled_qty
+    beyond = (vwap / touch - 1.0) * 1e4
+    if side.upper() == "SELL":
+        beyond = -beyond
+    return {"filled": True, "notional_usd": notional_usd,
+            "vwap": vwap, "touch": touch,
+            "impact_beyond_touch_bps": beyond,
+            "levels_consumed": consumed,
+            "fits_at_touch": consumed <= 1}
+
+
+def measure_instrument(*, instrument: str, venue_pair: str,
+                       bids: Sequence[Tuple[float, float]],
+                       asks: Sequence[Tuple[float, float]],
+                       tier: FeeTier, run_on: str,
+                       sizes: Sequence[float] = SIZE_GRID_USD) -> dict:
+    """One instrument's cost, at every size, stamped with the tier.
+
+    Pure: the book and the tier come from the caller. The record carries the
+    tier INSIDE it, so a figure can never be read without the account standing
+    it was true of.
+    """
+    if not run_on:
+        raise PerInstrumentMisuse("run_on is required: a cost without a date "
+                                  "cannot be resolved bitemporally")
+    spread = quoted_spread_bps(bids=bids, asks=asks)
+    profile = [depth_to_fill_bps(levels=asks, notional_usd=n, side="BUY")
+               for n in sizes]
+    return {
+        "run_on": run_on, "instrument": instrument, "venue": tier.venue,
+        "venue_pair": venue_pair,
+        "quoted_spread_bps": spread,
+        "half_spread_bps": spread / 2.0,
+        "profile": profile,
+        "fee_tier": tier.as_record(),
+        "all_in_round_trip_bps": 2.0 * (tier.taker_bps + spread / 2.0),
+        "basis": (
+            "quoted spread from the venue's own public order book at the touch, "
+            "plus walk-the-book BEYOND THE TOUCH at each size — never versus the "
+            "mid, because the registry prices spread separately and a vs-mid "
+            "figure double-charges the half-spread (Y05). The fee tier is "
+            "recorded INSIDE this row: the figure is true of that tier only, and "
+            "`distance_to_next_tier` says how far the account is from it "
+            "ceasing to apply."),
+    }

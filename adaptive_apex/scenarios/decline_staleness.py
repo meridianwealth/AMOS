@@ -1049,6 +1049,22 @@ VERIFIED_SURFACE = (
     #: type and no execution path, and every decline here is a claim about what
     #: Apex EXPOSES. Nothing it exposes changed.
     "execution/maker_fill_replay.py",
+    #: ═══════ `execution/per_instrument_cost.py` ARRIVES, 2026-10-01 ═══════
+    #: One module, from `G09 CP-FABRIC-COST` on Hussain's ruling. Declines
+    #: re-read against it by ENUMERATING every absent symbol they name, which is
+    #: the precise route rather than scanning for cost vocabulary (67 keyword
+    #: hits, almost all prose). **EXACTLY ONE decline names an absent symbol —
+    #: `runtime.liquidity_regime:LiquidityRegime` — and that module EXISTS and
+    #: was RATIFIED SCORED by Hussain. HARVEST NIL.**
+    #: Structurally as with `maker_fill_replay`: this computes a spread and a
+    #: depth walk from a book the CALLER supplies. It adds no runtime channel and
+    #: no order path, and every decline is a claim about what Apex exposes at
+    #: decision time.
+    #: **It does bear on `Y03 M14-E23`, which is a REGISTER row and not a
+    #: decline**: that row waits on "a venue where spread is a MATERIAL cost
+    #: component", and the 105 measured instruments reach a p90 spread of 405 bps
+    #: against an 80 bps fee. Recorded on that row, not here.
+    "execution/per_instrument_cost.py",
     "execution/quote_coverage.py",   # arrived 2026-09-26, harvest NIL
     "execution/quote_windows.py",    # arrived 2026-09-30, harvest NIL
     "execution/spread_estimate.py",
