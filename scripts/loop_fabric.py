@@ -39,6 +39,7 @@ import pathlib
 import subprocess
 import sys
 import time
+from typing import Optional
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
@@ -65,7 +66,42 @@ def _ticked(on: str) -> bool:
     return False
 
 
-def one_cycle(on: str) -> dict:
+def _stamp_cycle(on: str, recorded_at: str) -> Optional[str]:
+    """F14: record WHEN this cycle was written, in the stamp store.
+
+    The LO crew's progress ledger carries ``cycle_on``, a DATE, so no sub-day
+    series can be drawn from it; and the fabric ledger's ``occurred_at`` is
+    the date of the act's SUBJECT, not of the write (measured 2026-10-01:
+    2,810 rows carry an occurred_at before their own recorded_on, one by
+    fourteen months), so it is a declared decoy. The stamp is its own row in
+    its own store — the fabric ledger's fields are a CLOSED set whose reader
+    refuses the whole file on a missing key, so a field could not be added
+    without making all 49,589 existing rows unparseable.
+
+    Returns an error string rather than raising: this file's own convention
+    for a non-essential write is *"loud, never fatal"* (see the presence
+    refresh below), and the cycle's work must not be lost to a stamp. The
+    error lands ON the progress row, so it is visible to every reader of it
+    and is never silent.
+    """
+    try:
+        from adaptive_apex.health.activity_stamps import stamp_act
+        seq = 0
+        if PROGRESS.exists():
+            needle = f'"cycle_on": "{on}"'
+            for line in PROGRESS.read_text(encoding="utf-8",
+                                           errors="replace").splitlines():
+                if needle in line:
+                    seq += 1
+        stamp_act(str(REPO), crew="LO",
+                  store="data/prospecting/loop_progress.jsonl",
+                  row_key=f"{on}#{seq}", recorded_at=recorded_at)
+        return None
+    except Exception as exc:
+        return f"{type(exc).__name__}: {exc}"[:200]
+
+
+def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
     """The cycle's independent tasks run in PARALLEL (operator directive
     2026-09-04): the daily tick (its own subprocess, its own files) and
     the presence refresh (reads the daemon's ledger, writes its own
@@ -106,6 +142,13 @@ def one_cycle(on: str) -> dict:
         except Exception as exc:  # refresh failure is loud, never fatal
             row["presence_refresh_error"] = \
                 f"{type(exc).__name__}: {exc}"[:200]
+    # F14: stamp BEFORE the row is written, so a stamp failure can be carried
+    # ON the row rather than discovered nowhere. Unstamped when the caller
+    # supplies no time — this file reads the clock in main() and nowhere else.
+    if recorded_at:
+        err = _stamp_cycle(on, recorded_at)
+        if err:
+            row["stamp_error"] = err
     PROGRESS.parent.mkdir(parents=True, exist_ok=True)
     with PROGRESS.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -120,7 +163,12 @@ def main() -> int:
     args = ap.parse_args()
     on = args.run_on
     while True:
-        row = one_cycle(on)
+        # ONE clock read per cycle, here and nowhere else, threaded into the
+        # cycle (F14). `one_cycle` and every module it calls stay clock-free,
+        # which is why the stamp has to be supplied rather than filled.
+        recorded_at = _dt.datetime.now().replace(microsecond=0).isoformat(
+            timespec="seconds")
+        row = one_cycle(on, recorded_at=recorded_at)
         print(json.dumps({k: row[k] for k in row if k != "tick_tail"},
                          ensure_ascii=False))
         if not args.continuous:

@@ -54257,6 +54257,157 @@ separately: `research/R-F17-component-implementation.md` (new) and
 `research/UI_BUILD_ORDER.md` (addendum 44). Nothing else in this repo is
 touched — no emitter, no contract, no existing module.
 
+## Addendum 458 — `F14` sub-day crew activity BUILT, and the two fields that carry an hour are DATA DATES: `occurred_at` runs fourteen months ahead of its own write date and `bg_failures.run_on` carries the data BAR's hour, so a series from either would plot when the MARKET was, not when the crew worked (2026-10-01)
+
+**Research → break-test → MC → build.** Charter build order addendum 45; full
+record `research/R-F14-subday-activity.md` in the charter repo.
+
+**THE ROW.** *"sub-day activity per crew: the fabric ledger, the tester's
+progress ledger and the harness ledger stamp a DAY; a finer series needs the
+loops to stamp their rows (backend track)"*. C10 put the same thing in
+`adaptive_apex/reporting/crew_activity.py`'s own docstring — *"only the creation
+ledger carries an hour, so a sub-day series would be invented for three crews
+of four"*.
+
+**THE MEASUREMENT, 2026-10-01: TWO stores carry an hour, not one.**
+`data/prospecting/fabric_ledger.jsonl`'s `occurred_at` on 875 of 49,589 rows,
+and `data/loop_state/bg_failures.jsonl`'s `run_on` on 2,490 of 4,931. That
+looked like good news — F14 would be easier than the row said. It is the
+opposite.
+
+**THE DECOY, and it is the load-bearing finding.** Both sub-day fields were
+checked for RECENCY, on the theory that a writer which gained a stamp on some
+date would give an honest series over a recent window. The theory was refuted
+and the field was exposed instead:
+
+* `occurred_at` — the fully-stamped days run **2022-02-16 to 2026-05-27** and
+  the recent share is **0 to 1.2%**. Rows carry `occurred_at = 2025-07-04
+  00:00` against `recorded_on = 2026-09-18`: the act occurred **fourteen months
+  before it was recorded**, and **2,810 rows** carry an `occurred_at` strictly
+  before their own `recorded_on`. The field is the date of the act's SUBJECT,
+  and `adaptive_apex/prospecting/fabric_ledger.py` says so itself — *"ISO
+  timestamp of the act itself"* beside `recorded_on`, *"ISO date the row was
+  written"*.
+* `bg_failures.run_on` — 22 rows carry a 2022 or 2023 date, one of them
+  `{'strategy_id': 'S-BG-3239', 'instrument': 'HNT-USD.CC', 'interval': '1h',
+  'run_on': '2022-10-14 02:00'}`. **The hour is the data BAR's.**
+
+**A sub-day activity series built from either would plot when the market data
+was, clustered at bar boundaries like 02:00 and 04:00 — plausible-looking and
+entirely wrong.** That is the F21 shape (the field that looks right is about
+something else), and `run_on` is the name
+`data/health/harness_ledger.jsonl` uses for a genuine write date, which is what
+makes it dangerous rather than merely wrong. **The honest statement neither the
+row nor C10 reaches: ZERO of the four crews carry a sub-day stamp of their own
+ACTIVITY.**
+
+**WHY A SEPARATE STORE AND NOT A FIELD — a hard constraint, not a preference.**
+`adaptive_apex/prospecting/fabric_ledger.py`'s `MEASURED_FIELDS` is a closed set
+(*"every row carries every field"*) and `_from_json` reads `d[f]` over it,
+refusing **the whole file** on a missing key by design (*"a ledger that drops
+what it cannot parse reports fewer acts than were taken"*). A new field would
+make **all 49,589 existing rows unparseable** and break every reader at once,
+and no migration exists because the store is append-only. The estate has
+answered this shape twice already: F5 put lesson resolutions in their own store,
+and F20 filed a SEEN row rather than a field *"because the ledger is append-only
+and no writer rewrites a row already on it"*. One stamp store also covers all
+four crews with one writer instead of four schema changes to four
+differently-designed ledgers.
+
+**ONE DELIBERATE DEPARTURE, REASONED.** The stamp store reads its own rows with
+`.get()` and SKIPS a bad row rather than refusing the file — the opposite of the
+fabric ledger. The refusal that protects a ledger of ACTS is the wrong trade for
+a ledger of stamps: losing the file loses every other crew's. The skip is
+**counted and returned**, never silent.
+
+**WHERE THE WRITER HAD TO LIVE.** Not inside a loop's library module:
+`adaptive_apex/health/loop_stages.py` derives every store a loop touches from
+its import closure's path literals, so importing the stamp module into
+`adaptive_apex/prospecting/fabric_ledger.py` would add a health store to the
+prospecting loop's closure and change what the loop-learning checker sees as
+that loop's own stores. The stamp is written by the RUNNER, and the store sits
+under `data/health/`, which no loop owns.
+
+**BUILT: `adaptive_apex/health/activity_stamps.py`.** A bare date is REFUSED —
+the point of the store is the time of day, and a date would draw every act at
+midnight. `recorded_on` and the hour bucket are DERIVED from `recorded_at`, so
+the date and the time can never disagree, which is the very divergence that
+makes `occurred_at` a decoy; the separator is normalised so two writers
+spelling `T` and a space differently cannot split one hour in two.
+`DATA_DATE_FIELDS` declares the decoys with what each field is actually about,
+and **a high sub-day share is not a licence** — a decoy is refused at 99% as
+firmly as at 1%.
+
+**THE GATE (R3 — what no check requires).** `subday_series` draws nothing below
+`MIN_COVERAGE = 0.95` (**a priori, UNRULED**, gating a chart and never a
+decision), because a chart's SHAPE is what a reader takes from it and a series
+over 1.8% of the rows is a lie that a count beside it does not repair. Every
+answer carries `placed` and `unplaceable` whether drawn or not, and the refusal
+says WHY coverage is short — stamping is forward-only — so it does not read as a
+defect. Coverage is measured against the **crew's own ledger** rows per day and
+never against the stamp store, which counting itself would always read 100%.
+`over_stamped` names a day whose stamps outnumber its acts: `placed` is capped
+so coverage cannot read over 100% and unlock a series the ledger does not
+support, but the cap would then hide a double-stamping writer while the series
+is still drawn from the stamps.
+
+**WIRED: the LO crew, through `scripts/loop_fabric.py`.** `main()` reads the
+clock ONCE per cycle, there and nowhere else, and threads it; `one_cycle` and
+every module it calls stay clock-free, which is why the stamp must be supplied
+rather than filled. The stamp is written BEFORE the progress row so a failure
+can be carried ON that row rather than discovered nowhere — that file's own
+convention for a non-essential write is *"loud, never fatal"*, and the cycle's
+work must not be lost to a stamp.
+
+**VERIFICATION.** `tests/test_activity_stamps.py` — **29 pins**. The
+load-bearing ones are the decoy tests, one of them run against the LIVE fabric
+ledger rather than a fixture, plus three on the runner wiring: that the stamp
+lands one joinable row, that a stamp failure is loud but not fatal, and that
+`main` actually THREADS the clock read — so the wiring cannot rot into an
+unstamped loop while the store still exists.
+`scripts/mc_activity_stamps.py` — 400 random worlds, seven invariants
+(partition · threshold · crew isolation · no over-count with the day named ·
+decoy refusal at every share · bucketing · no bare date), **MC GREEN** with 100
+of the 400 worlds drawing a series so both branches are exercised. **Five
+plants, every one RED.**
+
+**A FINDING ABOUT MY OWN GATE, KEPT.** The `--plant-date` plant was at first a
+NO-OP: with the date check blinded, the datetime check still rejected a bare
+date on the next line, because the module has defence in depth. The gate
+reported *"the plant was NOT caught … the gate is not proving what it claims"*
+rather than passing, which is how the no-op was found. The plant now models the
+guard being REMOVED rather than merely weakened. A plant that does not create
+the hole proves nothing, and a gate that cannot say so is worse.
+
+**STATED LIMITATIONS.** Coverage compares a stamp's write day against the crew
+ledger's own day field; for the standing daemon these coincide, but a BACKDATED
+manual run writes today about an earlier day, so that day reads as low coverage
+rather than as backdating — true, and it will look like a gap. **Three crews are
+not wired**: MA's seam is `scripts/loop_background.py`, PR's the tester loop's
+progress writer, HE's the harness ledger's — two lines each, each a live daemon,
+so each is its own observable act; until then those crews read 0% AND SAY SO
+rather than drawing a day. **Stamping is forward-only**: the series begins the
+day the daemon restarts onto this code, and nothing is ever backfilled from a
+data date. No `L.` key is emitted and no page changes — `L.crewActivity` is
+CR-043 and still unsigned.
+
+RULINGS: none raised and none needed. `MIN_COVERAGE = 0.95` is declared a priori
+and unruled and gates only whether a chart is drawn; nothing was tuned against
+the live coverage, which is 0% for every crew today and so could not have
+informed it. The three unwired crews are a follow-on act under this same row,
+not a new row and not a governance question.
+
+FILES. `adaptive_apex/health/activity_stamps.py` (new),
+`tests/test_activity_stamps.py` (new, 29 pins),
+`scripts/mc_activity_stamps.py` (new, 7 invariants and 5 plants),
+`scripts/loop_fabric.py` (the LO seam: one clock read in `main`, threaded;
+`_stamp_cycle`; the error carried on the progress row),
+`MILESTONE_LEDGER.md` (this addendum). In the charter repo, committed
+separately: `research/R-F14-subday-activity.md` (new) and
+`research/UI_BUILD_ORDER.md` (addendum 45). No other module in this repo is
+touched, and no existing store's schema changes.
+
+
 ## Addendum 459 — the REPLANT at BOTH levels the fabric hands creation: on 24 sealed single instruments AND 9 sealed buckets of 6 correlated members, the REAL judge passed 2 of 204 cells (both trend, none null) while the hold route's own doors on the BASKET admitted both premium buckets and one trend bucket that no cell could see, refused both null buckets on every statistic, and flagged the one-instrument bucket by leave-one-out — but the same leave-one-out door also flags nine genuine bucket-wide passes, and a candidate chosen on the holdout alone moved the mean Sharpe by +0.19 and the pass rate by nothing (2026-10-01)
 
 **SUITE: unchanged from 447 — no test file touched; one script, one artifact, and the
@@ -54399,3 +54550,154 @@ now ratcheted into `tests/test_addendum_citations_are_quote_verified.py`'s
 `DUPLICATED_ADDENDUM_NUMBERS` rather than renumbered. This addendum itself was
 drafted as 458 and renumbered to 459 BEFORE commit, because the charter session's
 `F14` 458 landed in the working tree first.
+
+## Addendum 460 — `X19 CP-XRP-GRADE` RATIFIED: the PROVISIONAL marking on XRP-USD's 80 bps is DISCHARGED on Hussain's confirm, the figure did not move, and the INTERIM grade is deliberately KEPT — a fee response is the venue stating the rate, never a fill paying it (2026-10-01)
+
+**SUITE AT BASELINE, before anything was touched: 5,643 collected / 5,632
+passed / 4 FAILED / 7 skipped.** The handover of 2026-09-30 predicted exactly
+two failures. There are four, and the two extra are attributed below — neither
+is this act's.
+
+Hussain, presented one row at a time on his instruction: *"yes"* to `X19`.
+
+### WHAT WAS SIGNED, AND WHAT WAS DELIBERATELY NOT
+
+The row's Definition of Done is *"the PROVISIONAL marking on
+KRAKEN_XRP_USD_SPOT_TAKER@1 is discharged or deliberately kept, dated either
+way"*. It is **DISCHARGED**, dated 2026-10-01.
+
+**THE FIGURE DID NOT MOVE AND NO COST ACT WAS NEEDED: 80 = 80.** What moved is
+the EVIDENCE GRADE, from the venue's published tier for this account class to
+**the account's own Kraken fee response for this pair, measured EQUAL at
+80.0000 bps on 2026-09-26** (addendum 433). That measurement existed only
+because the same addendum found XRP falling through a symbol-map fallback to
+`XRPUSD`, which Kraken does not key — the pair is `XXRPZUSD` and `XRPUSD` is
+merely its altname.
+
+**INTERIM IS KEPT, AND KEPT ON PURPOSE.** Discharging PROVISIONAL is a
+statement about AUTHORITY, not about evidence. A fee response is the venue
+stating the rate; a fill is the venue charging it, and XRP-USD still has no
+fills. The no-fill gap is unchanged and still stated on the schedule. **A
+ratification that silently upgraded the evidence grade alongside the authority
+would be the error here**, and `tests/test_cost_registry_xrp.py`'s re-pointed
+pin now asserts INTERIM survives the discharge rather than merely leaving it
+unmentioned.
+
+**THE BAND'S OWN PROVISIONAL MARKING IS UNTOUCHED.** The crypto cost band
+(spread sd 0.0782 bps, impact 0.8952 bps) carries a separate PROVISIONAL
+marking on BOTH open kraken schedules, and it is `X20 CP-BAND-GRADE`'s
+subject with its own signature outstanding. The patch that applied this row
+carried a guard asserting both band markings still read PROVISIONAL after it
+ran, because discharging two gradings on one signature is the shape of error
+this estate is built to refuse.
+
+### A DISCREPANCY THE SIGNATURE SURFACED: THE REGISTER AND THE CODE DESCRIBED THE PROVENANCE DIFFERENTLY
+
+The register row read *"XRP-USD's 80bps is now confirmed against the ACCOUNT's
+own per-pair fee response, not just the published tier"*. The schedule's own
+`stated_gaps` read *"the 80 bps taker rate is Kraken's published tier"* and
+said nothing about any fee response. **Neither was wrong** — addendum 433
+deliberately did NOT re-grade the schedule, recording the re-grade as
+*"NOT TAKEN"* and surfacing it for Hussain — but for five days the code and the
+register answered the same question differently, and only the register carried
+the newer evidence. The stated gap now records the fee-response measurement, so
+the two agree. **Checked before presenting rather than after signing**, on this
+file's own rule that a document claim is not a fact about the code.
+
+### THE MARKING IS INERT, WHICH IS WHY THIS COSTS NOTHING MECHANICAL
+
+Checked rather than assumed: nothing branches on PROVISIONAL. `cost_dial.py`'s
+*"no interim is accepted at the T2 dial"* is prose inside the `CostDialAbsent`
+unblock hint, not a predicate, and no consumer reads the marking. So the
+discharge changes the RECORD and no resolved figure anywhere. 96 tests across
+the six files that touch this schedule pass unchanged.
+
+### THE TWO EXTRA BASELINE FAILURES, ATTRIBUTED AND NEITHER THIS ACT'S
+
+  * **`test_the_addendum_number_space_gains_no_new_duplicates` — addendum 454
+    is issued TWICE, and it is already in HEAD.** `1342c01` (the charter
+    session's sealed-plant judge validation) and `ab041ed` (G17 CP-FX-CHFZAR,
+    renumbered from 452 expressly to dodge a collision) both carry 454. **The
+    renumber landed on the collision it was performed to avoid.** The handover
+    recorded the renumber as the fix; it was the defect. Committed, so
+    append-only makes it permanent and renumbering is no longer available —
+    the 2026-09-18 strike form resolves to NEITHER number and drops the
+    heading from the index. The remaining route was recording it as a knowing
+    collision in that test's own baseline, which is a ledger-id-space act —
+    **and the charter session TOOK that route while this addendum was being
+    written**, ratcheting 454 into `DUPLICATED_ADDENDUM_NUMBERS` with a dated
+    comment reading *"both are cited elsewhere; ratcheted, not renumbered"*.
+    Staged, not yet committed, so it is not this act's to commit and is left
+    in that session's index. **The baseline figure above is unchanged and
+    stays as measured** — the check DID fail at 03:01, and a later fix by
+    another session does not make an earlier measurement wrong. The surviving
+    finding is not the duplicate but the ratchet's own limit: it turns red on
+    the commit that writes a collision, and both 454s were already committed
+    when it was read, so it recorded history rather than preventing it.
+  * **`test_the_live_corpus_is_mostly_silent_and_the_basis_says_so` — a
+    TRANSIENT status has appeared** in `data/loop_state/bg_progress.jsonl`,
+    count 0 to 1. The test's own message says the gate's basis changes and
+    `G01` should be re-read. This is `G24 CP-PROBE`'s blocker beginning to
+    dissolve by accrual — its refusal rests on *"ZERO are transient"* across
+    28,780 refusals — and it is the first evidence that `HC-DQ-0`'s
+    discriminator, persisting since 2026-09-25, is now producing the
+    distinction the probe needs. Surfaced, not acted on.
+
+The other two are the handover's predicted pair: `D08 REG-36c`'s seam-rate
+guard and `D07 HC-OPP-DRIFT`'s replay split, which now reads detection 16 /
+regime 5.
+
+### THE NUMBER RACE WAS LOST TWICE DURING THIS ONE ROW, AND IT COST NOTHING
+
+This addendum was drafted as 458, re-pointed to 459, and is 460: the charter
+session wrote its own 458 and then 459 into the shared tree while this single
+row was being prepared. **Nothing was mis-cited, because the append refuses
+rather than overwrites when its number is taken, and because the number is now
+chosen and consumed in ONE pass that re-points the in-code citations in the
+same run.** The handover's lesson was *"checking a number at the start of a
+build is worthless — the read and the commit are not atomic"*; the mechanical
+form of that lesson is to stop carrying a number across moments at all.
+Recorded because the previous two collisions were each found AFTER the commit,
+and this is what catching one earlier looks like.
+
+RULINGS: **`X19` RESOLVED by Hussain's confirm, 2026-10-01** — the only ruling
+this addendum carries, and it was his. RAISED and NOT resolved: the duplicate
+454's disposition in the id-space baseline. `X20`, `X21` and `X22` remain
+outstanding and were deliberately not presented in the same breath as this one.
+
+FILES. `adaptive_apex/execution/cost_registry.py` (the registration comment
+marked ratified with the original reason struck rather than deleted; the third
+stated gap re-written to record the discharge and the fee-response evidence);
+`tests/test_cost_registry_xrp.py` (`test_it_declares_itself_interim_and_
+unmeasured` re-pointed by function identity, now asserting the discharge AND
+that INTERIM survived it); `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (`X19` settled). No other production file changed and
+no resolved cost figure moved anywhere.
+
+*Dated live proof, 2026-10-01, same session (addendum 458):* the fabric daemon
+restarted onto this code and the LO seam is **working in production**. Three
+stamps on the real store at `03:15:10`, `03:20:17`, `03:25:18` — the loop's
+five-minute cadence — with `row_key` `2026-10-01#3`, `#4`, `#5` incrementing
+against the progress rows they join to, `recorded_on` derived, and no
+`stamp_error` on any progress row. **The gate then did exactly what it was
+built to do:** 3 of the day's 6 acts carry a stamp, so coverage reads 50% and
+the series is **NOT DRAWN**, with the reason — the first three cycles of the day
+predate stamping, and stamping is forward-only. A half-covered day refusing to
+draw itself is the whole point; this is that refusal observed on live data
+rather than in a fixture.
+
+*Dated note on the suite, same session:* the authorising run read **5,672
+collected / 5,660 passed / 7 skipped / 5 failed**, a delta of **+29** on
+addendum 457's 5,643 — exactly this build's tests. **Two of the five failures
+are new since 457 and neither is this build's**, both reproduced and
+attributed: `test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq`
+failed `assert 16466 == (16464 + 1)` because the LIVE emitter minted a seq
+between the test's two builds — the known flake its own docstring records
+("flaked four times in four days and passed every time it was re-run"), and it
+passed on re-run here; and
+`test_availability_verdict.py::test_the_live_corpus_is_mostly_silent_and_the_basis_says_so`
+failed on `counts[TRANSIENT] == 0` with 1 — a TRANSIENT status has appeared in
+the live availability corpus, which is that test's deliberate tripwire asking
+for G01 to be re-read. Neither touches `adaptive_apex/health/activity_stamps.py`
+or `scripts/loop_fabric.py`. The other three are the standing pre-existing set
+(the `{454}` duplicate, the REG-36b seam-rate tripwire, the 15-vs-16 replay).
