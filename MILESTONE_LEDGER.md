@@ -54701,3 +54701,135 @@ the live availability corpus, which is that test's deliberate tripwire asking
 for G01 to be re-read. Neither touches `adaptive_apex/health/activity_stamps.py`
 or `scripts/loop_fabric.py`. The other three are the standing pre-existing set
 (the `{454}` duplicate, the REG-36b seam-rate tripwire, the 15-vs-16 replay).
+## Addendum 461 — bucket CONCENTRATION, researched and measured: against hundreds of planted buckets whose basket edge is held equal and only its DISTRIBUTION across members differs, the leave-one-out Sharpe RATIO answers "is one member carrying it" (96% caught, 0% false on bucket-wide edges, holding across eight break-test worlds) and Hotelling's equal-means test answers "do the members share it" (85–100% caught, ≤6% false); 459's leave-one-out DOOR false-flags 16–53%, the bootstrap interval on the ratio is underpowered, and the estate's per-cell view cannot tell the classes apart — "any member passes" says yes to every passing bucket including the null ones (2026-10-01)
+
+**SUITE: unchanged from 447 — no test file touched; one script and three artifacts added.**
+
+Hussain: "so then do we have a research backed solution for it?" — "do it".
+
+**The question, stated.** A bucket passes as an equal-weight basket (the hold route's two
+statistical doors on the holdout, 459's stand-ins). Two questions follow and they are
+different: **Q1 single-name** — does the pass survive without its largest contributor?
+**Q2 homogeneity** — do the members share the edge? 459 had one measured reading (the LOO
+Sharpe ratio on nine buckets) and a shortlist; this is the graded research, the break test
+and the planted comparison on it.
+
+**Research, graded.** Jackknife / leave-one-out influence — Tukey 1958, Efron 1982 (A); the
+leave-a-window-out caveat (arXiv 2605.30292, B) is about leaving out TIME points in a
+dependent series, and here a MEMBER is left out with time intact, stated. Ledoit & Wolf 2008,
+*J. Empirical Finance* (A): a studentized circular-block bootstrap for the difference of two
+DEPENDENT performance measures, resampled jointly; the 2011 Wilmott companion (fetched,
+A) gives the delta-method standard error and the data-dependent block choice (their
+Algorithm 3.1 over b ∈ {1,2,4,6,8,10}). Hotelling 1931 T² for equal means across correlated
+series (A) — the same form as the Gibbons-Ross-Shanken 1989 joint-intercept F test, whose
+correct multi-portfolio statistic and exact F_{N,T−N−L} distribution Kamstra & Shi 2021
+restate (fetched, A; their eq. 5). Meucci 2009 *Managing Diversification* (A) and Deguest,
+Martellini & Meucci 2013: effective number as exp(entropy), bounded 1..N (quoted via the
+Actuarial Society of South Africa review, fetched, B). Grinold 1989 breadth (A), with Ding
+2010 (B, working paper) on how counting independent bets is the law's own open problem.
+Harvey & Liu 2021 *Lucky Factors*, *J. Financial Economics* (fetched, A): a bootstrap that
+imposes the null by demeaning the candidate — the right machinery for factor selection,
+not for concentration; recorded as considered and not adopted. Brinson attribution (B,
+CFA Institute literature review) is the practitioner frame for "which member carried it"
+and has no test.
+
+**Method (`scripts/mc_bucket_concentration.py`).** Members `r_m = sigma(√rho F + √(1−rho) e_m)`,
+F and e_m unit-scale circular block bootstraps of real demeaned daily series (fat tails),
+rho 0.3, N 6, n 1,085 — 459's bucket construction and holdout. **The basket's planted
+Sharpe is held at 0.9 in every edge class** so the basket passes at a comparable rate and
+only the distribution across members differs: NULL; WIDE (every member equal); UNEQUAL
+(members at 0.5×…1.5× — wide but not equal, the honest grey case); HALF (three members,
+three null); ONE (one member at 3.5, five null). Flag rates are computed ONLY on baskets
+that pass the basket doors — that is when a concentration statistic is read. Thirteen
+statistics: the LOO ratio (flag < 0.5); the same ratio with a 199-draw joint circular-block
+bootstrap, top member re-chosen inside each draw, flag if the 95% UPPER bound < 0.5
+(conservative; the liberal lower-bound version also reported); 459's LOO DOOR; Hotelling
+equal-means (flag p < 0.05); the GRS form on the member means themselves ("any alpha");
+Meucci-style effective number of positive contributions (flag < N/2); Grinold breadth
+count (flag ≤ N/2); median member Sharpe (flag ≤ 0); 459's share-of-mean and bounded
+share (flag > 0.5); and the ESTATE's nearest existing behaviour — members judged as cells,
+"edge somewhere" if any member passes its own doors, "bucket-wide" if more than half do.
+Eight break-test worlds: rho 0 / 0.6, N 3 / 12, n 500, Gaussian noise, and the basket
+planted at 0.7 and 0.6 (the MARGINAL pass, where the single member is 2.7 / 2.3).
+
+**Result — base world, flag rate among passing baskets (200 reps; passes: NULL 14, WIDE
+132, UNEQUAL 123, HALF 118, ONE 135):**
+
+                              NULL    WIDE  UNEQUAL   HALF    ONE
+      loo_ratio (<0.5)          0%      0%      0%      2%    96%   ← Q1
+      loo_ratio_ci (upper<0.5)  0%      0%      0%      0%    19%
+      loo_door (459)           64%     16%     20%     43%    89%
+      hotelling (p<0.05)        7%      6%      9%     85%   100%   ← Q2
+      grs_any (p<0.05)          7%     52%     63%     95%   100%
+      enc_contrib (<N/2)        0%      0%      0%      3%    79%
+      breadth_count (≤N/2)      0%      0%      0%      3%    16%
+      median_member (≤0)        0%      0%      0%      0%     5%
+      share_top (>0.5)          0%      0%      1%      8%    99%
+      abs_share (>0.5)          0%      0%      0%      0%    99%
+      estate: any cell passes 100%     98%     99%    100%    99%
+      estate: majority of cells 7%     48%     47%     20%     2%
+
+**Q1 score (ONE caught minus the worst false flag on WIDE/UNEQUAL) across the nine worlds:**
+loo_ratio +0.96 / +0.85 / +0.98 / +0.94 / +0.96 / +0.80 / +0.95 / +0.89 / +0.70 (base, rho 0,
+rho 0.6, N 3, N 12, n 500, Gaussian, basket 0.7, basket 0.6); abs_share +0.99 but **+0.66 at
+N 3** (20–40% false flags on three-member buckets) and +0.83 at rho 0; loo_door +0.38 to
++0.80; loo_ratio_ci +0.00 to +0.45. **Q2 score (mean of HALF and ONE caught minus WIDE
+flagged):** hotelling +0.86 base, +0.63 to +0.98 across worlds — it loses POWER at rho 0
+(HALF 38%) and n 500 (HALF 52%), never specificity (WIDE ≤ 6% everywhere); every other
+statistic ≤ +0.50 on Q2 because none of them is a homogeneity test.
+
+**Five findings.**
+  1. **Q1 has an answer with a bound: the LOO Sharpe ratio at 0.5.** 96% of single-member
+     buckets caught, 0% of bucket-wide ones flagged, and the weakest world (a marginal
+     basket at 0.6, single member 2.3) still +0.70. 459's nine-bucket reading is confirmed
+     at scale.
+  2. **Q2 has a different answer: Hotelling's equal-means T².** Catches HALF and ONE, spares
+     WIDE, and is the only candidate that separates "shared" from "half of them". It is the
+     GRS form applied to member differences instead of member levels — the same test the
+     factor literature uses, pointed at the right null.
+  3. **The GRS form on the member LEVELS ("any alpha") is the cell question in disguise:**
+     it rejects on 52% of WIDE and 100% of ONE because one alpha is enough. The estate's
+     per-cell view is the same thing with worse power — "any member passes" says yes to
+     every passing bucket, including 100% of the null baskets that passed by chance, and
+     "majority of members pass" catches 2% of ONE while flagging 48% of WIDE. **The estate
+     cannot tell a bucket-wide edge from a single instrument from a lucky null today.**
+  4. **459's LOO DOOR is retired as a statistic:** 16–53% false flags on genuine bucket-wide
+     passes across worlds, for the reason 459 gave — removing a sixth of the edge at the
+     door's margin. The bootstrap interval on the ratio is correct in construction and
+     underpowered at this n (19% on ONE, 0% at a 0.6 basket); report it, do not gate on it.
+  5. **The share readings work on strong single members and break on small buckets:**
+     abs_share false-flags 20–40% at N 3 and 2–9% at rho 0; loo_ratio does not. Where 459
+     saw abs_share at 0.49 on B-ONE, that basket had not passed — the regime this harness
+     excludes by construction.
+
+**Plants, both RED.** `--plant random-loo` (drop a random member instead of the top one):
+ONE caught 23% — the selection step IS the statistic. `--plant never-flag`: 0%, read as RED,
+not as specificity.
+
+**Not measured, stated.** Hotelling is run under its iid-normal assumption with no HAC
+or block-bootstrap correction — its 6–9% WIDE flag rate against a nominal 5% is the cost,
+and a block-bootstrap null is the fix if it is adopted. The single member in ONE is strong
+(2.3–3.5) because a basket carried by one weaker member does not pass the basket doors —
+the statistic is never read on it. UNEQUAL is reported, not scored on Q2. One seed. The
+basket doors themselves are 459's stand-ins, not an estate bucket judge, which still does
+not exist.
+
+**The proposal, as components (modular — each a function of the member return matrix and
+nothing else, so a bucket judge, the fabric's presence recut and the health estate can
+each call them):** (i) the basket doors (existing: PSR, MinTRL) on the equal-weight
+holdout; (ii) Q1 `loo_ratio` with the 0.5 bar — a ruling, stated a priori here as "the rest
+carry at least half"; (iii) Q2 Hotelling equal-means at 5% — the estate's existing level,
+cited not chosen; (iv) the bootstrap interval on the ratio and the bounded share as
+READINGS beside the verdict; (v) a bucket verdict that reads bucket-wide only when (i)
+passes and neither (ii) nor (iii) flags, single-name when (ii) flags, mixed when only (iii)
+flags — with the member attribution printed either way; (vi) never the LOO door, never
+"any member passes".
+
+RULINGS: none resolved; **one raised** — the Q1 bar (0.5) and whether a bucket verdict
+may NOMINATE (the hold route for a bucket-wide premium; the single instrument for a
+single-name one), which is 454's ruling extended from instruments to buckets.
+
+FILES. `scripts/mc_bucket_concentration.py` (new); `artifacts/mc_bucket_concentration.json`,
+`artifacts/mc_bucket_concentration_plant_random_loo.json`,
+`artifacts/mc_bucket_concentration_plant_never_flag.json` (new); `MILESTONE_LEDGER.md`
+(this addendum).
