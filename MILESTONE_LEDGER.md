@@ -57271,3 +57271,158 @@ FILES. `MILESTONE_LEDGER.md` (this addendum). **No code is changed**:
 `adaptive_apex/health/checkers/productive.py` and
 `adaptive_apex/health/monitors.py` are read and quoted, and
 `data/health/productive_baselines.json` is read only.
+## Addendum 481 — EDGE HUNTING, researched across where edge comes from, how it is searched for, how a search is kept honest and how a found edge decays, then measured on sealed universes of eighty planted instruments with decaying edges and crowding on re-looks: at a budget that covers every shape, the fixed sweep under the measured screens finds 62% of live edges against the oracle's 66% — the screen, not the search, is the binding part — and every honest hunter lands within a few points of it; the estate's coin sweep reaches 74% by passing everything (78 false instruments, 126 judge calls per find); uncontrolled data mining is a false-discovery machine (9% recall, 23 false instruments) and controlled data mining finds nothing (1%); a hunter that re-looks at what it found pays the crowding tax in full (380 re-looks, 487 judge calls per find); and no hunter finds the unknown-unknown except by chance (2026-10-01)
+
+**SUITE: unchanged from 447 — no test file touched; one script and six artifacts added.**
+
+Hussain: "do a thorough research on how edges are built, hunted, computed. we are in
+enemy territory and we have to make sure we are really careful with our research. make
+sure it is graded. stress test and break test the research and then list down
+components per shape you we need for our edge hunt."
+
+**Research, graded (the script's docstring carries the full list).** WHERE EDGE COMES
+FROM: Cochrane 2011 (A) — expected returns are discount-rate variation, premia; Ilmanen
+2011 (B) — the practitioner taxonomy of asset, style and structural premia; Grossman-
+Stiglitz 1980 (A) — an edge is the return to costly information, paid by someone — Harris
+2003 (B) names the utilitarian traders who pay; Shleifer-Vishny 1997, Pontiff 2006 (A) —
+edges persist where arbitrage is costly; Nagel 2012 (A) — reversal is paid liquidity
+provision; Lo 2004 (A) — edges are ecological, so a hunter is a standing process. HOW
+EDGE DECAYS: McLean-Pontiff 2016 (A) — 26% lower out of sample, 58% post-publication;
+Falck-Rej-Thesmar 2022 (A) — publication year alone explains 30% of decay; Hanson-
+Sunderam 2014 (A) — crowding lowers returns; Lou-Polk 2022 (A); Chen-Velikov 2023 (A) —
+net of costs and decay, ~10 bps. HOW EDGE IS HUNTED AND HOW EACH FAILS: hypothesis-first
+(Harvey 2017, A) fails outside its list; data mining is legitimate only under the
+universe's own null (White 2000, Hansen 2005, Romano-Wolf 2005, STW 1999, Harvey-Liu-Zhu
+2016, Chordia-Goyal-Saretto 2020, Yan-Zheng 2017, Novy-Marx 2014, Bailey-Borwein-LdP-Zhu
+2014, all A); machine learning finds structure that dies under costs and outside
+microcaps (Gu-Kelly-Xiu 2020, Kelly-Malamud-Zhou 2024, Avramov-Cheng-Metzker 2023,
+Allen-Karjalainen 1999, Neely-Weller-Dittmar 1997, A; López de Prado's clustered feature
+importance, B); adaptive allocation is sound only when the reward is informative; online
+error control (Foster-Stine 2008, Wang-Ramdas 2022, A) is the formal version of "every
+screen is a counted trial"; the protocol is Arnott-Harvey-Markowitz 2019 (B). FOR THIS
+UNIVERSE: Liu-Tsyvinski-Wu 2022 (A) — crypto's priced factors are market, size,
+momentum; Menkhoff et al. 2012 (A) — currency momentum; Lustig-Roussanov-Verdelhan 2011
+(A) — carry and dollar.
+
+**Method (`scripts/mc_edge_hunt.py`).** A universe of 80 instruments on block-bootstrapped
+real returns: NULL 60%; PREMIUM 10%; TREND 10%; multi-day REVERSION 7.5%; turn-of-month
+5%; EVENT 5%; UNKNOWN 2.5% (a day-of-week seasonal no stated calendar covers). Every edge
+instrument decays with probability 0.3 at a bar drawn over the dev window; once found,
+every later look sees the edge halved (crowding). A LOOK is one per-shape screen on one
+(instrument, shape) at the stated candidate — the screens of 464/469/475 — and one counted
+trial; the estate's mean comparison is the look for the estate arm. Nine hunters: the
+estate's fixed sweep; the same sweep with the measured screens; hypothesis-first (hold
+screen first, then the known-knowns' shapes); a Thompson bandit over shapes that never
+re-looks; the same bandit allowed to re-look; data mining over 24 rule variants, naive and
+under White's reality check (24 trials per instrument, counted); a cheap-score
+prioritised sweep (the L1 idea); the oracle. Scored on DISTINCT live-edge instruments
+found and recall, false instruments, stale finds, re-looks, unknown passes, and judge
+calls per true find at ten per send. Budgets 240 (three looks per instrument, 20 reps)
+and 640 (every shape on every instrument, 12 reps).
+
+**Result at 640 looks (23.5 live edges on average; edges found / recall / false
+instruments / re-looks / unknown passes / judge calls per find):**
+
+      estate (coin)      17.4   74%   78.2     0    7.2   126
+      estate_screens     14.7   62%   27.6     0    1.7    35
+      hypothesis         13.1   55%   25.7     0    1.1    32
+      bandit             13.5   57%   25.0     0    1.1    31
+      bandit_relook       7.0   30%   14.2   380    0.9   487
+      datamine_naive      2.2    9%   22.8     0    0.7   154
+      datamine_rc         0.2    1%    0.7     0    0.1    15
+      prioritised        14.7   62%   27.6     0    1.7    35
+      oracle             15.4   66%    0.0     0    0.0    12
+
+**Result at 240 looks (22.9 live edges; 20 reps):** estate 10.2 / 44% / 60.5 false / 99
+judge calls per find; every measured hunter 7.2–7.8 found / 31–34% / 13–15 false / 33–38
+calls; data mining 0.7 and 0.1; oracle 15.2 / 66%.
+
+**Six findings.**
+  1. **The screen is the binding part of the hunt, not the search.** With every shape
+     looked at on every instrument, the fixed sweep under the measured screens finds 62%
+     of live edges and the oracle, which knows where to look, 66%: the four-point gap is
+     all the search can add at that budget. Hypothesis-first and the bandit land at
+     55–57% because they stop at one shape per instrument (a design choice, not a loss of
+     power) and spend their saved looks on nothing better. The cheap-score prioritisation
+     adds exactly nothing (62%, the same set).
+  2. **The estate's coin sweep "finds" the most and is the worst hunter in the table.** 74%
+     recall by passing half of everything: 78 false instruments among 56 nulls — more
+     false instruments than there are nulls, because it also passes edges on the wrong
+     shape — and 126 judge calls per true find. CL-22 and CL-76 seen from the hunt's side:
+     the estate hunts by sending nearly everything to a judge that then refuses nearly
+     everything.
+  3. **Data mining measured on a truth.** Searching 24 rule variants per instrument and
+     keeping the best, uncontrolled, finds 9% of edges at 23 false instruments (154 judge
+     calls per find); under the reality check it finds 1%. The literature's two warnings
+     in one row: without control the search manufactures discoveries (Chordia-Goyal-
+     Saretto, Bailey et al.), with control the search over a small rule space on 3,300
+     bars has no power left (STW's cost). Neither is a hunter for this estate at daily n.
+  4. **Crowding is paid in full by a hunter that re-looks.** The bandit allowed to re-look
+     records 22.5 "true finds" and only 7.0 distinct edges, 380 re-looks, 370 false sends
+     and 487 judge calls per find — every re-look at a halved edge is a counted trial
+     spent on a shrinking thing. Addendum 380's rule (a second look is a counted trial)
+     and the McLean-Pontiff decay, measured together.
+  5. **Nobody finds the unknown-unknown.** Unknown passes are 0.9–1.7 across measured
+     hunters on 2 unknown instruments × 8 shapes at a 5% false-pass rate — chance. Only a
+     universe search with its own null can see an edge no stated shape covers (469's
+     reality check at 21%), and the only hunter that searches (data mining) has no power.
+     The UU tier (CL-21) is a real gap and this is its measured size: 2.5% of the planted
+     universe is invisible to every hunter the estate could build from stated shapes.
+  6. **Budget dominates method.** At 240 looks every honest hunter finds a third of the
+     edges; at 640, 55–62%. The difference between hunters at a fixed budget is within a
+     few points; the difference between budgets is thirty. A hunt is an allocation of
+     counted trials, and the first question is how many there are.
+
+**Plants, both RED.** Coin-bandit: a bandit fed the estate's screen finds 14 fewer edges
+than the uniform sweep (37% vs 74% recall) against a 3.9 bar — a bandit fed a coin learns
+nothing, which is CL-48's bandit measured. Shuffle-truth: with the truth labels shuffled
+at scoring, the largest share of any hunter's passes that score as true finds is 15% —
+finds collapse to the pass rate.
+
+**Corrections on the way, kept.** The first scoring counted a trend instrument passed by
+three trend-shaped screens as three finds, which flattered the full sweep over hunters
+that look once per instrument; replaced by distinct-instrument counting and recall, and
+every run repeated. The first store format could not survive the ten-minute chunk at the
+larger budget; replaced by a per-hunter store.
+
+**Not measured, stated.** 12 and 20 reps (±5 points on a recall); one universe mix; the
+screens are the stated-candidate screens so the hunt inherits CL-45's candidate blindness;
+no cost model on the looks beyond the trial count; no asset-class priors (the crypto, fx
+and equity known-knowns above are the research, not the harness); the online FDR wrapper
+(alpha-investing) is cited, not built — at a fixed budget it would change WHICH sends
+are made, not how many edges exist to find.
+
+**COMPONENTS PER SHAPE FOR THE HUNT — the deliverable asked for.** The hunt is one
+allocator over looks and one ledger of what was looked at; the shape owns only its
+candidate list, its screen (already per shape, CL-76) and its prior. Shared core: (i) the
+trial budget per phase as the first-class quantity; (ii) a look ledger — (instrument,
+shape, candidate, date, screen verdict) — read before every look so nothing is looked at
+twice (finding 4); (iii) the hold screen on every instrument first, because the premium
+is the cheapest look and the largest planted class; (iv) a stated-shape sweep under the
+per-shape screens as the default allocator, since no adaptive method beat it at either
+budget; (v) a universe search with its own null, budgeted separately as the UU tier, as
+the only route to what no shape states (finding 5); (vi) decay as a first-class record —
+a found edge's screen is re-read on a schedule and the find retired when it fails, never
+re-hunted; (vii) asset-class priors from the literature for the ORDER of looks only
+(crypto: market, size, momentum; fx: momentum, carry, dollar; equity: the known-knowns);
+(viii) every look registered before it reads, resolved after. Per shape: trend/breakout/
+ma_cross — the candidate the judge reads (CL-45), the direction screen, prior high on
+crypto and fx; stretch/oscillator — the stated cell, the spread-charged screen, prior on
+liquid equities and crypto majors where the overshoot is real and the bounce is not;
+premium — the hold screen, prior from the known-knowns (carry, low-vol, value) and the
+BH list; calendar — the stated calendar, never a search unless under the reality check;
+event — an event list REGISTERED before the look, the rank screen, prior where the list
+exists; ratio/threshold — a pre-registered level and the lagged series, prior only where
+a macro series is on the hunt path (none today, CL-23); cross-sectional — both defences,
+and nothing until R-CL-27 moves; inverse-vol — the premium-across-names screen on a
+basket, prior from Blitz-van Vliet's universes.
+
+RULINGS: none resolved; **one raised** — the trial budget per phase for the hunt, which
+finding 6 says decides more than any method; today it is R-CL-14's 50/35/15 split of an
+unstated total.
+
+FILES. `scripts/mc_edge_hunt.py` (new); `artifacts/mc_edge_hunt_b240.json`,
+`artifacts/mc_edge_hunt_b640.json`, `artifacts/mc_edge_hunt_store_b240.jsonl`,
+`artifacts/mc_edge_hunt_store_b640.jsonl`, `artifacts/mc_edge_hunt_plant_coin_bandit.json`,
+`artifacts/mc_edge_hunt_plant_shuffle_truth.json` (new); `MILESTONE_LEDGER.md` (this
+addendum).
