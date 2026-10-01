@@ -55774,3 +55774,77 @@ evidence date, with the reason); `data/health/impact_measurements.jsonl` (today'
 walk-the-book run plus two honest absence rows); `MILESTONE_LEDGER.md` (this
 addendum); vault `05-build/open-items.md` (`G29` RESOLVED, `G28` carries today's
 figures, `G30` filed).
+
+## Addendum 468 — `G30 HC-IMPACT-ABSENT-CRASH` BUILT: `impact_measure.py` recorded a venue outage correctly and then CRASHED REPORTING IT, after the rows were already on disk — so a run that measured four instruments read as a run that measured nothing (2026-10-01)
+
+Continues the session of addenda 460, 463, 466 and 467.
+
+**SUITE: 5,713 collected / 5,705 passed / 1 FAILED / 7 skipped.** The delta on
+5,707 / 5,699 / 1 / 7 is the six pins added here. The single failure is `D07`'s
+replay split — fix class I, Hussain's, unchanged all session.
+
+### THE GAP, NAMED BEFORE BUILDING, AND WHAT THE SYSTEM DID IN ITS ABSENCE
+
+`measure()` records a venue outage as a row ON PURPOSE. Its own comment reads
+*"a venue outage is a row"*, and such a row carries `book.absent` with the
+reason and **no `profile`**. `main()`'s reporting loop then did
+`for e in r["profile"]` on that row and raised `KeyError: 'profile'`.
+
+**The ordering is what made it bad.** The crash happens AFTER the rows are
+written, so the data lands on disk and the operator sees a traceback — a run
+that successfully measured four instruments reads as a run that measured
+nothing. The RECORD was right the whole time; the reporting path assumed a
+measurement.
+
+### WHAT WAS BUILT THAT A NARROWER FIX WOULD NOT HAVE
+
+A `try` around the loop, or `r.get("profile", [])`, stops the crash and says
+nothing. Three things were done instead, and the first is the one that matters:
+
+  * **`report_row` is EXTRACTED from `main()`.** The reporting path was inline
+    and therefore reachable only by a live run against Kraken's order book —
+    which is why nothing tested it and why the defect survived. It is now a
+    function with six pins in `tests/test_impact_measure_reporting.py`, one of
+    which asserts the extraction itself so folding it back inline cannot
+    silently kill the others.
+  * **The DECLARED REASON is printed, not a generic "no data".** The two
+    absences a reader has to tell apart are a venue outage and a MAPPING
+    DEFECT, and they are indistinguishable without it. Addendum 433 is the
+    precedent: XRP fell through to an unregistered `XRPUSD` and the refusal
+    read as a fact about the account for five days.
+  * **A row with NEITHER a profile NOR a declared absence says so** — "a SHAPE
+    nobody anticipated, not a measurement". That is the no-silent-zero rule
+    applied to the reporting path rather than to a figure, and it is the case
+    neither the old code nor the obvious fix would have surfaced.
+
+`main` now counts what carried a profile and prints the shortfall, so the
+summary cannot imply a measurement that did not happen.
+
+### VERIFIED END TO END, NOT ONLY IN THE PINS
+
+      impact_measure.py --pair "NOPE-USD=NOTAPAIR" --samples 1
+      exit code 0, tracebacks 0
+      "NOPE-USD kraken NO BOOK, nothing measured: ImpactMisuse: NOTAPAIR:
+       InvalidSymbolError: NOTAPAIR has no registered Kraken pair code"
+      "1 of 5 row(s) carry no profile"
+      the other four instruments measured and printed normally
+
+Written to a scratch `--out` so the estate's own measurement store took none of
+this verification traffic.
+
+**AND A FALSE ALARM IN MY OWN VERIFICATION, recorded because it nearly stuck.**
+The first end-to-end run appeared to still traceback. It did — on an unset
+`$TMPDIR` in Git Bash making `--out` an invalid path, which is a defect in the
+command I typed and not in the script. Re-run with an absolute path it is clean.
+**A traceback in the output of a fix is not evidence the fix failed**, and
+grepping for the word rather than reading the trace is how that conclusion gets
+reached.
+
+RULINGS: none raised, none resolved. This row needed no ruling: the record was
+already right and only the reporting path moved.
+
+FILES. `scripts/impact_measure.py` (`report_row` extracted with the absence
+guard and the unanticipated-shape branch; `main` counts profiles);
+`tests/test_impact_measure_reporting.py` (new, 6 pins);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`G30`
+BUILT).

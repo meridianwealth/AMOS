@@ -176,6 +176,54 @@ def measure(*, on: str, pairs: dict, equities: list, sizes=SIZES) -> list:
     return rows
 
 
+
+def report_row(r: dict) -> bool:
+    """Print one measured row. Returns whether it carried a profile.
+
+    `G30 HC-IMPACT-ABSENT-CRASH` (2026-10-01, addendum 468). **An absence is
+    REPORTED, never raised.** `measure()` records a venue outage as a row by
+    design — *"a venue outage is a row"* — and such a row has a `book.absent`
+    reason and no `profile`. This used to be inline in `main()`, which did
+    `for e in r["profile"]` unconditionally and raised `KeyError: 'profile'`
+    AFTER the rows had already been written: the data landed and the operator
+    saw a traceback.
+
+    **The declared reason is printed rather than a generic "no data"**, because
+    the two absences a reader must tell apart look identical otherwise — a
+    venue outage, and a mapping defect of the kind addendum 433 found when XRP
+    fell through to an unregistered `XRPUSD`. The reason names which.
+
+    Extracted so the reporting path is testable without a live book; it was
+    previously reachable only by running against Kraken.
+    """
+    head = f"{r['instrument']:12s} {r['venue']:7s}"
+    absent = r.get("book", {}).get("absent") if isinstance(
+        r.get("book"), dict) else None
+    if absent:
+        print(f"{head} NO BOOK, nothing measured: {absent}")
+        return False
+    if "mid" in r:
+        print(f"{head} mid {r['mid']:,.2f} spread {r['spread_bps']:.4f} bps, "
+              f"top of book USD {r['top_of_book_usd']:,.0f}, visible depth USD "
+              f"{r['visible_depth_usd']:,.0f}, capacity at {CAPACITY_BUDGET_BPS} bps "
+              f"USD {r['capacity'].get('usd', float('nan')):,.0f}")
+    else:
+        print(f"{head} estimates only (no depth feed)")
+    profile = r.get("profile")
+    if not profile:
+        print(f"    no profile on this row and no declared absence — the row is "
+              f"on disk and this is a SHAPE nobody anticipated, not a measurement")
+        return False
+    for e in profile:
+        w = e["walk_the_book"]
+        book = (f"{w['impact_vs_mid_bps']:7.3f}" if "impact_vs_mid_bps" in w else "  absent")
+        law = e.get("sqrt_law", {})
+        flag = "" if law.get("within_validated_domain") else "*"
+        print(f"    USD {e['notional_usd']:>9,.0f}  book {book} bps   "
+              f"law {law.get('impact_bps', float('nan')):7.2f}{flag} bps   "
+              f"amihud {e.get('amihud_bps', float('nan')):6.2f} bps")
+    return True
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--on", required=True)
@@ -213,23 +261,10 @@ def main(argv=None) -> int:
     with open(args.out, "a", encoding="utf-8") as fh:
         for r in rows:
             fh.write(json.dumps(r, sort_keys=True, default=str) + "\n")
-    for r in rows:
-        head = f"{r['instrument']:12s} {r['venue']:7s}"
-        if "mid" in r:
-            print(f"{head} mid {r['mid']:,.2f} spread {r['spread_bps']:.4f} bps, "
-                  f"top of book USD {r['top_of_book_usd']:,.0f}, visible depth USD "
-                  f"{r['visible_depth_usd']:,.0f}, capacity at {CAPACITY_BUDGET_BPS} bps "
-                  f"USD {r['capacity'].get('usd', float('nan')):,.0f}")
-        else:
-            print(f"{head} estimates only (no depth feed)")
-        for e in r["profile"]:
-            w = e["walk_the_book"]
-            book = (f"{w['impact_vs_mid_bps']:7.3f}" if "impact_vs_mid_bps" in w else "  absent")
-            law = e.get("sqrt_law", {})
-            flag = "" if law.get("within_validated_domain") else "*"
-            print(f"    USD {e['notional_usd']:>9,.0f}  book {book} bps   "
-                  f"law {law.get('impact_bps', float('nan')):7.2f}{flag} bps   "
-                  f"amihud {e.get('amihud_bps', float('nan')):6.2f} bps")
+    measured = sum(report_row(r) for r in rows)
+    if measured != len(rows):
+        print(f"{len(rows) - measured} of {len(rows)} row(s) carry no profile — "
+              "the reason is printed against each, and the row is on disk")
     print("* participation below the square-root law's validated domain: an upper bound")
     print(f"{len(rows)} row(s) appended to {args.out}")
     return 0
