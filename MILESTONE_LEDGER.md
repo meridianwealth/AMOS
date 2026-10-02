@@ -60753,3 +60753,14 @@ which appended addenda 481, 486, 488 and 492-499 in the same tree over the same
 hours. **Attribution stated rather than claimed:** a collected-count delta in a
 shared tree is not evidence about one session's work, and this note exists so
 that nobody later reads 280 as mine.
+
+
+*Dated note, 2026-10-02, same day — the suite, run AFTER this addendum was
+appended.* **6,081 collected — 6,074 passed, 7 skipped, 0 failed.** One
+citation in this addendum was re-spelled before the run: a simulation script
+under the artifacts folder was cited as a backticked code path, which the
+resolver does not cover; the claim is unchanged. And one row was opened after
+section 8 was written: `I34 HC-ROW-INTEGRITY`. The benchmark missed a torn
+row, a repeated row and a future-dated row on every seed, and the build order
+had no step for any of the three — a gap in the order that the benchmark
+found and the audit had not.

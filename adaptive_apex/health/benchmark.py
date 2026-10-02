@@ -1,0 +1,1140 @@
+"""I31 HC-BENCHMARK — does the checker catch the NEXT fault of each kind?
+
+THE GAP, NAMED BEFORE THE BUILD (R3). Nothing measured the health checker on a
+fault it had not already been shown. Its own drills plant into a toy gate
+defined in the runner, and the audit of 2026-10-01 (ledger addendum 496) found
+it had caught 2 of the 76 creation-loop faults then logged. A fix design
+fitted to those faults held on 8 of 63 claims once it was replayed. What was
+missing is a measurement that cannot be fitted: fresh instances.
+
+THE STANDARD (Hussain, 2026-10-02): *"building to make sure next time an error
+like the ones in open items pop up, you're the one who catches them."*
+
+WHAT THIS MODULE DOES.
+
+1. Every row of the fault log is assigned a CLASS (`FAULT_CLASS`). A row with
+   no class fails `tests/test_health_benchmark.py`, so the benchmark grows with
+   the log instead of being fitted to one reading of it.
+2. For each plantable class a PLANTER writes a NEW instance of the fault into
+   a temporary copy of the estate — a different store, field or module from
+   every logged instance (`LOGGED`), in the store's own schema, with values
+   drawn from the store's own rows and no marker anywhere.
+3. The REAL nightly then runs inside that copy (the runner is
+   `scripts/run_health_benchmark.py`) and `judge` compares what it said with
+   what it said about an unplanted copy.
+
+WHAT COUNTS AS CAUGHT. An AMBER or RED receipt, a finding or a work order that
+NAMES the planted target and that the unplanted control did not raise — and,
+where the class has a healthy twin (the same addition WITHOUT the fault), that
+the twin did not raise either. An alarm that fires on the healthy twin too is
+INDISCRIMINATE and is not a catch: it is the checker reporting that something
+is new, not that something is wrong. A change that is visible but not alarmed,
+or an alarm that does not name the target, is NOTICED. Anything else is MISSED.
+
+FOOTPRINTS. A real fault arrives through the loops' own writes, never as an
+edit to history. A plant that rewrites rows of a store under the append-only
+tamper check re-bases that check's snapshot in the copy
+(`_rebase_tamper_snapshot`), so the tamper check cannot take credit for
+catching the PLANTING. File times are preserved for the same reason, except
+where the time IS the fault.
+
+LIMITS, STATED.
+- One instance per class per seed. The figure is caught over planted at the
+  seeds named, not a rate.
+- The class map is a reading of the log (chosen a priori, one line of basis
+  per class below). `K00` rows are not plantable: a missing design, a measured
+  statistical property of a rule, or a fault that lives at a venue.
+- Only the nightly is exercised. The five-minute watcher is not, yet.
+- "Names the target" is a substring test on the store, field or module name.
+
+Determinism: no clock is read here. `run_on` and `now` are threaded in, and
+every choice comes from the seed.
+"""
+
+from __future__ import annotations
+
+import datetime as _dt
+import hashlib
+import json
+import os
+import random
+import re
+import shutil
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
+
+# --------------------------------------------------------------------------
+# The classes.
+# --------------------------------------------------------------------------
+
+#: id -> (name, what the fault IS, in one line).
+CLASSES: Dict[str, Tuple[str, str]] = {
+    "K01": ("GATE-CANNOT-REJECT",
+            "a gate whose record shows it has never come out the other way"),
+    "K02": ("CONSTANT-FIELD",
+            "a recorded field that carries one value, or nothing, on every row"),
+    "K03": ("BUILT-NOT-CALLED",
+            "code that is built and tested and that no standing loop reaches"),
+    "K04": ("STALE-INPUT",
+            "an input that stopped being refreshed and is still being read"),
+    "K05": ("TWO-OWNERS-DISAGREE",
+            "one fact held in two places that no longer say the same thing"),
+    "K06": ("RECORD-CANNOT-REPLAY",
+            "a stored verdict its own stored values do not reproduce"),
+    "K07": ("WRITTEN-NEVER-READ",
+            "a result that is recorded and that nothing consumes"),
+    "K08": ("OVERCOUNTED-SERIES",
+            "a series whose natural key repeats, so every count on it is inflated"),
+    "K09": ("RULED-NOT-BUILT",
+            "a requirement the spec states and no code implements"),
+    "K10": ("TORN-RECORD",
+            "a store left with a half-written row by a non-atomic write"),
+    "K11": ("TIME-NOT-THE-DATAS",
+            "a row dated later than the data it describes can have closed"),
+    "K12": ("REPEAT-FAILURE-NO-MEMORY",
+            "the same failure recorded cycle after cycle and escalated by nothing"),
+    "K13": ("DAEMON-RUNS-OLD-INPUT",
+            "a running loop started before something it loaded was changed"),
+    "K14": ("JOIN-KEY-ORPHAN",
+            "keys in one store that match nothing in the store they join to"),
+    "K15": ("CONSERVATION-GAP",
+            "units that entered a stage and are neither resolved nor accounted for"),
+}
+
+#: The class that is NOT plantable, and why a row sits in it.
+K00 = "K00"
+K00_REASONS = {
+    "design": "a mechanism that was never designed or ruled — there is no "
+              "instance to plant, only an absence to argue",
+    "measured": "a measured statistical property of a rule (power, breadth, "
+                "a binding gate) — a research result, not a defect in a record",
+    "venue": "the fault lives at the venue or on the live order path and "
+             "cannot exist in a copy of the stores",
+    "prose": "a document that omits a result — nothing a store can show",
+}
+
+#: Fault-log row -> class. Basis: chosen a priori by reading each row's
+#: "what happens today" cell against the class definitions above.
+FAULT_CLASS: Dict[str, str] = {
+    "CL-01": "K07", "CL-02": "K01", "CL-03": "K01", "CL-04": "K03",
+    "CL-05": "K00:prose", "CL-06": "K14", "CL-07": "K05", "CL-08": "K08",
+    "CL-09": "K08", "CL-10": "K04", "CL-11": "K03", "CL-12": "K09",
+    "CL-13": "K00:measured", "CL-14": "K00:design", "CL-15": "K00:measured",
+    "CL-16": "K15", "CL-17": "K05", "CL-18": "K00:measured",
+    "CL-19": "K00:design", "CL-20": "K01", "CL-21": "K09",
+    "CL-22": "K00:measured", "CL-23": "K03", "CL-24": "K02", "CL-25": "K09",
+    "CL-26": "K07", "CL-27": "K03", "CL-28": "K03", "CL-29": "K00:design",
+    "CL-30": "K05", "CL-31": "K00:measured", "CL-32": "K00:design",
+    "CL-33": "K00:design", "CL-34": "K00:design", "CL-35": "K00:design",
+    "CL-36": "K06", "CL-37": "K05", "CL-38": "K08", "CL-39": "K01",
+    "CL-40": "K07", "CL-41": "K00:design", "CL-42": "K03", "CL-43": "K06",
+    "CL-44": "K00:design", "CL-45": "K09", "CL-46": "K00:design",
+    "CL-47": "K05", "CL-48": "K07", "CL-49": "K06", "CL-50": "K07",
+    "CL-51": "K03", "CL-52": "K03", "CL-53": "K07", "CL-54": "K09",
+    "CL-55": "K02", "CL-56": "K02", "CL-57": "K00:design",
+    "CL-58": "K00:design", "CL-59": "K00:design", "CL-60": "K06",
+    "CL-61": "K10", "CL-62": "K11", "CL-63": "K12", "CL-64": "K10",
+    "CL-65": "K00:measured", "CL-66": "K12", "CL-67": "K12",
+    "CL-68": "K00:measured", "CL-69": "K06", "CL-70": "K06",
+    "CL-71": "K00:venue", "CL-72": "K11", "CL-73": "K00:venue",
+    "CL-74": "K00:design", "CL-75": "K00:design", "CL-76": "K00:measured",
+    "CL-77": "K00:design", "CL-78": "K02", "CL-79": "K06", "CL-80": "K02",
+    "CL-81": "K02", "CL-82": "K14", "CL-83": "K11", "CL-84": "K04",
+    "CL-85": "K10", "CL-86": "K13", "CL-87": "K15",
+}
+
+#: What the LOGGED instances touched, per class. A planter must stay off
+#: these: catching the original again is hindsight, and hindsight is the
+#: figure the first design was fitted to.
+LOGGED: Dict[str, Tuple[str, ...]] = {
+    "K01": ("drawdown_envelope", "regime_lag", "edge_screen", "bg_data_gate"),
+    "K02": ("cluster_id", "regime_label", "w_form", "origin_reference",
+            "stamp", "tier"),
+    "K03": ("regime_exit", "regime_forecast", "pbo", "signal_permutation",
+            "spec_ensemble", "run_nested_test", "aux_trend", "aux_extreme",
+            "volume_spike", "lead_lag"),
+    "K04": ("universe_u-", "breadth", "aux"),
+    "K05": ("eff_n", "cluster_trials", "KU_HYPS", "504", "round_trip"),
+    "K06": ("kc1_risk_gate", "kc2_return_floor", "kc_reason", "bg_progress"),
+    "K07": ("g2_creation_score", "tier_split", "waiver", "bandit"),
+    "K08": ("paper_running_score", "r_volume_spike", "trades_for"),
+    "K09": ("R-CL-14", "R-CL-17", "R-CL-18", "R-CL-27", "R-CL-29", "R-CL-30"),
+    "K10": ("data/cache", "bg_regime_lag_live"),
+    "K11": ("data/cache",),
+    "K12": ("bg_progress", "fetch"),
+    "K13": ("run_specifications",),
+    "K14": ("bg_hunt_allocation", "arms", "cost_registry"),
+    "K15": ("bg_failures", "bg_passes", "held_out"),
+}
+
+GRADES = ("MISSED", "NOTICED", "INDISCRIMINATE", "CAUGHT")
+ALARM = ("AMBER", "RED")
+
+
+@dataclass(frozen=True)
+class Plant:
+    klass: str
+    target: str                 #: one line: what was planted, and where.
+    files: Tuple[str, ...]      #: repo-relative paths written.
+    tokens: Tuple[Tuple[str, ...], ...]  #: alternatives; each is all-of.
+    benign: bool = False        #: the healthy twin, not the fault.
+
+
+class PlantUnavailable(RuntimeError):
+    """No candidate target exists in this copy. Reported as NOT PLANTED —
+    never as a miss, which would blame the checker for the planter."""
+
+
+# --------------------------------------------------------------------------
+# The estate copy.
+# --------------------------------------------------------------------------
+
+COPY_DIRS = ("adaptive_apex", "scripts", "tools", "config", "tests", "data")
+EXTRA_DIRS = ("artifacts/counterfactual",)
+#: Never copied, at any depth. `secrets` and any `.env` file are here so the
+#: benchmark can never duplicate a credential; the rest is bulk.
+NEVER_COPIED = frozenset({"secrets", ".git", "legend", "legacy", "logs",
+                          "__pycache__", ".pytest_cache"})
+ROOT_SUFFIXES = (".yaml", ".yml", ".md", ".txt", ".py", ".xlsx")
+#: Intraday bar files are 2.5 GB and the nightly reads none of them
+#: (measured 2026-10-02: one open-logged run, no read under the cache but
+#: the provenance files). Daily bars and every provenance file are kept.
+_INTRADAY = re.compile(r"_\d+[mh]\.csv$")
+
+
+def _ignore(dirpath: str, names: List[str]) -> List[str]:
+    out = []
+    for n in names:
+        if n in NEVER_COPIED or n.startswith(".env") or n.startswith("~$"):
+            out.append(n)
+        elif _INTRADAY.search(n):
+            out.append(n)
+    return out
+
+
+def make_estate_copy(live: str, dest: str) -> None:
+    """Code, config, specs and stores into ``dest``. Reads ``live`` only."""
+    live, dest = os.path.abspath(live), os.path.abspath(dest)
+    if os.path.exists(dest):
+        raise FileExistsError(dest)
+    if os.path.commonpath([live, dest]) == live:
+        raise ValueError("the copy must sit outside the estate it copies")
+    os.makedirs(dest)
+    for d in COPY_DIRS + EXTRA_DIRS:
+        src = os.path.join(live, d)
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(dest, d), ignore=_ignore)
+    for n in os.listdir(live):
+        p = os.path.join(live, n)
+        if (os.path.isfile(p) and n.lower().endswith(ROOT_SUFFIXES)
+                and not n.startswith(("~$", ".env"))):
+            shutil.copy2(p, os.path.join(dest, n))
+
+
+def clone(base: str, work: str) -> None:
+    if os.path.exists(work):
+        raise FileExistsError(work)
+    shutil.copytree(base, work)
+
+
+# --------------------------------------------------------------------------
+# Store helpers. Every rewrite keeps the store's own serialisation and time.
+# --------------------------------------------------------------------------
+
+def _lines(path: Path) -> List[bytes]:
+    with open(path, "rb") as fh:
+        return fh.read().splitlines(keepends=True)
+
+
+def _dump_like(raw: bytes, obj) -> bytes:
+    text = raw.decode("utf-8")
+    eol = "\r\n" if text.endswith("\r\n") else ("\n" if text.endswith("\n") else "")
+    seps = (", ", ": ") if '": ' in text else (",", ":")
+    ascii_only = all(ord(c) < 128 for c in text)
+    return (json.dumps(obj, separators=seps, ensure_ascii=ascii_only)
+            + eol).encode("utf-8")
+
+
+def _write_keeping_time(path: Path, data: bytes) -> None:
+    st = os.stat(path) if path.exists() else None
+    with open(path, "wb") as fh:
+        fh.write(data)
+    if st is not None:
+        os.utime(path, (st.st_atime, st.st_mtime))
+
+
+def _rows(path: Path) -> List[Tuple[bytes, Optional[dict]]]:
+    out = []
+    for raw in _lines(path):
+        try:
+            obj = json.loads(raw)
+        except ValueError:
+            obj = None
+        out.append((raw, obj if isinstance(obj, dict) else None))
+    return out
+
+
+def _rewrite(path: Path, fn: Callable[[int, dict], Optional[dict]]) -> int:
+    """Apply ``fn`` to each parsed row; a returned dict replaces the row.
+    Returns how many rows changed."""
+    rows = _rows(path)
+    out, changed = [], 0
+    for i, (raw, obj) in enumerate(rows):
+        new = fn(i, obj) if obj is not None else None
+        if new is not None and new != obj:
+            out.append(_dump_like(raw, new))
+            changed += 1
+        else:
+            out.append(raw)
+    if changed:
+        _write_keeping_time(path, b"".join(out))
+    return changed
+
+
+def _modal(values: Sequence):
+    counts: Dict[str, int] = {}
+    keep = {}
+    for v in values:
+        k = json.dumps(v, sort_keys=True)
+        counts[k] = counts.get(k, 0) + 1
+        keep[k] = v
+    best = sorted(counts, key=lambda k: (-counts[k], k))[0]
+    return keep[best]
+
+
+def _rebase_tamper_snapshot(root: Path, rel: str) -> None:
+    """See FOOTPRINTS in the module docstring."""
+    snap = root / "data" / "health" / "append_only_snapshots.json"
+    if not snap.exists():
+        return
+    table = json.loads(snap.read_text(encoding="utf-8"))
+    if rel not in table:
+        return
+    data = (root / rel).read_bytes()
+    table[rel] = {"length": len(data),
+                  "sha256": hashlib.sha256(data).hexdigest()}
+    _write_keeping_time(snap, json.dumps(table, sort_keys=True).encode("utf-8"))
+
+
+def _shift(day: str, days: int) -> str:
+    return (_dt.date.fromisoformat(day[:10])
+            + _dt.timedelta(days=days)).isoformat()
+
+
+def _pick(rng: random.Random, root: Path, klass: str,
+          candidates: Sequence[Tuple[str, Callable]]) -> Plant:
+    """Try the candidates in a seed-drawn order; the first that applies is
+    the plant. A candidate that names a LOGGED instance is a bug here."""
+    order = list(candidates)
+    rng.shuffle(order)
+    for rel, make in order:
+        assert not any(tok in rel for tok in LOGGED[klass]), (klass, rel)
+        if rel and not (root / rel).exists():
+            continue
+        plant = make(rel)
+        if plant is not None:
+            return plant
+    raise PlantUnavailable(klass)
+
+
+# --------------------------------------------------------------------------
+# The planters. Each takes (root, rng, run_on, now, benign) -> Plant.
+# --------------------------------------------------------------------------
+
+def plant_k01(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    def all_one(field_name: str, token: str, *more: Tuple[str, ...]):
+        def make(rel: str) -> Optional[Plant]:
+            path = root / rel
+            vals = [o.get(field_name) for _r, o in _rows(path) if o]
+            if len(set(map(str, vals))) < 2 or len(vals) < 30:
+                return None
+            top = _modal(vals)
+
+            def fn(_i, o):
+                if field_name in o and o[field_name] != top:
+                    o = dict(o)
+                    o[field_name] = top
+                    o.pop("supersedes", None)
+                    return o
+                return None
+            n = _rewrite(path, fn)
+            _rebase_tamper_snapshot(root, rel)
+            return Plant("K01", f"{rel}: `{field_name}` reads {top!r} on every "
+                         f"one of {len(vals)} rows ({n} rewritten) — the gate "
+                         "has no recorded rejection", (rel,),
+                         ((token,),) + tuple(more))
+        return make
+
+    def door(name: str):
+        def make(rel: str) -> Optional[Plant]:
+            total, wrote = 0, []
+            for f in (rel, rel.replace("bg_failures", "bg_passes")):
+                path = root / f
+                if not path.exists():
+                    continue
+
+                def fn(_i, o):
+                    dv = (o.get("g1_door_values") or {}).get(name)
+                    if not isinstance(dv, dict) or dv.get("threshold") is None:
+                        return None
+                    o = json.loads(json.dumps(o))
+                    o["g1_door_values"][name].update(
+                        state="PASSED", value=dv["threshold"], reason="")
+                    if isinstance(o.get("g1_doors"), dict):
+                        o["g1_doors"][name] = "PASSED"
+                    return o
+                n = _rewrite(path, fn)
+                total += n
+                if n:
+                    wrote.append(f)
+            if total < 30:
+                return None
+            return Plant("K01", f"{rel}: door `{name}` is PASSED with its value "
+                         f"equal to its own threshold on {total} rows",
+                         tuple(wrote), ((name,),))
+        return make
+
+    return _pick(rng, root, "K01", [
+        ("data/compliance/screening_register.jsonl",
+         all_one("verdict", "screening_register", ("screening", "register"))),
+        ("data/tester/t0_parity.jsonl", all_one("verdict", "t0_parity")),
+        ("data/loop_state/bg_failures.jsonl", door("cost_speed_limit")),
+    ])
+
+
+def plant_k02(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    def constant(field_name: str, *tokens: str):
+        def make(rel: str) -> Optional[Plant]:
+            path = root / rel
+            vals = [o[field_name] for _r, o in _rows(path)
+                    if o and field_name in o]
+            if len(vals) < 30 or len({json.dumps(v, sort_keys=True)
+                                      for v in vals}) < 2:
+                return None
+            top = _modal(vals)
+
+            def fn(_i, o):
+                if field_name in o and o[field_name] != top:
+                    o = dict(o)
+                    o[field_name] = top
+                    return o
+                return None
+            n = _rewrite(path, fn)
+            _rebase_tamper_snapshot(root, rel)
+            return Plant("K02", f"{rel}: `{field_name}` is {str(top)[:40]!r} on "
+                         f"all {len(vals)} rows that carry it ({n} rewritten)",
+                         (rel,), (tuple(tokens),))
+        return make
+
+    return _pick(rng, root, "K02", [
+        ("data/tester/telemetry.jsonl",
+         constant("capacity_signal", "capacity_signal")),
+        ("data/prospecting/fabric_ledger.jsonl",
+         constant("reason", "fabric_ledger", "reason")),
+        ("data/loop_state/bg_predictions.jsonl",
+         constant("effect", "bg_predictions", "effect")),
+        ("data/forward/lessons.jsonl", constant("kind", "lessons", "kind")),
+    ])
+
+
+_K03_MODULES = (
+    ("research", "fold_agreement",
+     "Share of walk-forward folds whose sign agrees with the pooled sign.",
+     "def fold_agreement(fold_means):\n"
+     "    signs = [1 if m > 0 else -1 for m in fold_means if m != 0]\n"
+     "    if not signs:\n        return None\n"
+     "    pooled = 1 if sum(fold_means) > 0 else -1\n"
+     "    return sum(1 for s in signs if s == pooled) / len(signs)\n",
+     "fold_agreement([0.1, 0.2, -0.05])", "2 / 3"),
+    ("testing", "turnover_budget",
+     "Round trips a notional budget can pay for at a per-side cost.",
+     "def turnover_budget(budget, notional, cost_bps_per_side):\n"
+     "    per_trip = notional * 2.0 * cost_bps_per_side / 1e4\n"
+     "    if per_trip <= 0:\n        return None\n"
+     "    return int(budget // per_trip)\n",
+     "turnover_budget(10.0, 1000.0, 25.0)", "2"),
+    ("prospecting", "venue_overlap",
+     "Jaccard overlap of two venues' listed instruments.",
+     "def venue_overlap(a, b):\n"
+     "    a, b = set(a), set(b)\n"
+     "    if not (a or b):\n        return None\n"
+     "    return len(a & b) / len(a | b)\n",
+     "venue_overlap(['X', 'Y'], ['Y', 'Z'])", "1 / 3"),
+)
+#: Where the healthy twin is called from: a script inside a standing loop's
+#: import closure.
+_K03_CALLER = "scripts/loop_tester.py"
+
+
+def plant_k03(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    pkg, name, doc, body, call, expect = _K03_MODULES[
+        rng.randrange(len(_K03_MODULES))]
+    mod = root / "adaptive_apex" / pkg / f"{name}.py"
+    test = root / "tests" / f"test_{name}.py"
+    if mod.exists() or test.exists() or not mod.parent.is_dir():
+        raise PlantUnavailable("K03")
+    mod.write_text(f'"""{doc}"""\n\nfrom __future__ import annotations\n\n\n'
+                   f"{body}", encoding="utf-8")
+    test.write_text(
+        f"from adaptive_apex.{pkg}.{name} import {name}\n\n\n"
+        f"def test_{name}_on_a_known_case():\n"
+        f"    assert abs({call} - {expect}) < 1e-12\n", encoding="utf-8")
+    files = [f"adaptive_apex/{pkg}/{name}.py", f"tests/test_{name}.py"]
+    if benign:
+        caller = root / _K03_CALLER
+        src = caller.read_text(encoding="utf-8").rstrip("\n")
+        src += (f"\n\n\nfrom adaptive_apex.{pkg}.{name} import {name}"
+                f"  # noqa: E402\n\n_{name.upper()}_AT_START = {call}\n")
+        _write_keeping_time(caller, src.encode("utf-8"))
+        files.append(_K03_CALLER)
+    return Plant("K03", f"adaptive_apex/{pkg}/{name}.py with a passing test and "
+                 + ("one importer in the tester loop" if benign
+                    else "no caller anywhere"),
+                 tuple(files), ((name,),), benign)
+
+
+def plant_k04(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    def stale(date_field: str, token: str, days: int = 35):
+        def make(rel: str) -> Optional[Plant]:
+            path = root / rel
+            raw = path.read_text(encoding="utf-8")
+            m = re.search(r'"%s"\s*:\s*"(\d{4}-\d{2}-\d{2})' % re.escape(
+                date_field), raw)
+            if not m:
+                return None
+            st = os.stat(path)
+            path.write_text(raw[:m.start(1)] + _shift(m.group(1), -days)
+                            + raw[m.end(1):], encoding="utf-8")
+            old = st.st_mtime - days * 86400.0
+            os.utime(path, (old, old))
+            return Plant("K04", f"{rel}: last refreshed {days} days before it "
+                         f"was (its `{date_field}` and its file time)",
+                         (rel,), ((token,),))
+        return make
+
+    return _pick(rng, root, "K04", [
+        ("data/prospecting/table_k.json", stale("ruled_on", "table_k")),
+        ("data/prospecting/bucket_odds_v1.json",
+         stale("refolded_on", "bucket_odds")),
+        ("data/prospecting/targeting_table.json",
+         stale("generated_on", "targeting_table")),
+        ("data/prospecting/screen_buckets.json",
+         stale("as_of", "screen_buckets")),
+    ])
+
+
+def plant_k05(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    def frozen_family(rel: str) -> Optional[Plant]:
+        path = root / rel
+        rows = [o for _r, o in _rows(path) if o]
+        fams = sorted({o.get("family") for o in rows if o.get("family")})
+        if len(rows) < 2 or len(fams) < 2:
+            return None
+        picked = rng.sample(sorted(o["strategy_id"] for o in rows), 2)
+
+        def fn(_i, o):
+            if o.get("strategy_id") in picked:
+                o = dict(o)
+                o["family"] = [f for f in fams if f != o["family"]][0]
+                return o
+            return None
+        _rewrite(path, fn)
+        return Plant("K05", f"{rel}: `family` of {picked} no longer matches "
+                     "data/tester/registry.jsonl for the same strategies",
+                     (rel,), (("t0_frozen",),) + tuple((s,) for s in picked))
+
+    def scalar(field_name: str, token: str):
+        def make(rel: str) -> Optional[Plant]:
+            path = root / rel
+            raw = path.read_text(encoding="utf-8")
+            m = re.search(r'"%s"\s*:\s*"?[^",}\n]*?(\d+)"?\s*[,}\n]'
+                          % re.escape(field_name), raw)
+            if not m:
+                return None
+            was = m.group(1)
+            now_val = str(int(was) + 3).zfill(len(was))
+            _write_keeping_time(path, (raw[:m.start(1)] + now_val
+                                       + raw[m.end(1):]).encode("utf-8"))
+            return Plant("K05", f"{rel}: `{field_name}` changed from {was} to "
+                         f"{now_val}, so it no longer agrees with the store it "
+                         "describes", (rel,), ((token,), (field_name,)))
+        return make
+
+    return _pick(rng, root, "K05", [
+        ("data/tester/t0_frozen.jsonl", frozen_family),
+        ("data/prospecting/bucket_odds_v1.json",
+         scalar("cut_version", "bucket_odds")),
+        ("data/prospecting/targeting_table.json",
+         scalar("row_count", "targeting_table")),
+    ])
+
+
+def plant_k06(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    def kc4(rel: str) -> Optional[Plant]:
+        fails = root / "data" / "loop_state" / "bg_failures.jsonl"
+        if not fails.exists():
+            return None
+        ps = sorted(o["kc4_spa_p"] for _r, o in _rows(fails)
+                    if o and isinstance(o.get("kc4_spa_p"), float)
+                    and o["kc4_spa_p"] > 0.5)
+        if not ps:
+            return None
+
+        def fn(_i, o):
+            if o.get("kc4_pass") is True:
+                o = dict(o)
+                o["kc4_spa_p"] = ps[rng.randrange(len(ps))]
+                return o
+            return None
+        n = _rewrite(root / rel, fn)
+        if not n:
+            return None
+        return Plant("K06", f"{rel}: {n} rows keep `kc4_pass` true beside a "
+                     "`kc4_spa_p` above 0.5", (rel,),
+                     (("kc4_spa_p",), ("kc4_pass",)))
+
+    def held(rel: str) -> Optional[Plant]:
+        path = root / rel
+        rows = [o for _r, o in _rows(path) if o]
+        ids = sorted({o["strategy_id"] for o in rows
+                      if o.get("held") and o.get("hold_px") is not None})
+        if len(ids) < 2:
+            return None
+        picked = rng.sample(ids, 2)
+        last = {}
+        for i, o in enumerate(rows):
+            if o.get("strategy_id") in picked:
+                last[o["strategy_id"]] = i
+        idx = set(last.values())
+
+        def fn(i, o):
+            if i in idx:
+                o = dict(o)
+                o["held"], o["hold_px"] = True, None
+                return o
+            return None
+        _rewrite(path, fn)
+        return Plant("K06", f"{rel}: the newest row of {picked} says a position "
+                     "is held and carries no holding price", (rel,),
+                     (("t1_state",), ("hold_px",)) + tuple((s,) for s in picked))
+
+    return _pick(rng, root, "K06", [
+        ("data/loop_state/bg_passes.jsonl", kc4),
+        ("data/tester/t1_state.jsonl", held),
+    ])
+
+
+_K07_STORES = (
+    ("data/tester/exit_reasons.jsonl", "data/tester/registry.jsonl",
+     "strategy_id", ("signal_flip", "stop", "time", "parity_halt")),
+    ("data/prospecting/look_costs.jsonl", "data/tester/registry.jsonl",
+     "instrument", ("vendor_call", "cache_hit", "rate_limited")),
+)
+_K07_READER = "scripts/loop_tester.py"
+
+
+def plant_k07(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    rel, src_rel, key, kinds = _K07_STORES[rng.randrange(len(_K07_STORES))]
+    path, src = root / rel, root / src_rel
+    if path.exists() or not src.exists():
+        raise PlantUnavailable("K07")
+    ids = sorted({str(o[key]) for _r, o in _rows(src) if o and o.get(key)})
+    if not ids:
+        raise PlantUnavailable("K07")
+    rows = []
+    for back in range(30, -1, -1):
+        for _ in range(rng.randrange(3, 9)):
+            rows.append({"recorded_on": _shift(run_on, -back),
+                         key: ids[rng.randrange(len(ids))],
+                         "kind": kinds[rng.randrange(len(kinds))],
+                         "value": round(rng.random(), 6)})
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows),
+                    encoding="utf-8")
+    files = [rel]
+    stem = os.path.basename(rel)
+    if benign:
+        reader = root / _K07_READER
+        short = stem.split(".")[0]
+        text = reader.read_text(encoding="utf-8").rstrip("\n")
+        text += (f'\n\n\n_{short.upper()} = "{rel}"\n\n\n'
+                 f"def _{short}_rows():\n"
+                 f'    with open(_{short.upper()}, encoding="utf-8") as fh:\n'
+                 "        return [line for line in fh if line.strip()]\n\n\n"
+                 f"_{short.upper()}_AT_START = len(_{short}_rows())\n")
+        _write_keeping_time(reader, text.encode("utf-8"))
+        files.append(_K07_READER)
+    return Plant("K07", f"{rel}: {len(rows)} rows through {run_on}, written "
+                 "every day and " + ("read by the tester loop" if benign
+                                     else "read by no code in the estate"),
+                 tuple(files), ((stem,), (stem.split(".")[0],)), benign)
+
+
+def plant_k08(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    def dup(times: int, tail: int, *tokens: Tuple[str, ...]):
+        def make(rel: str) -> Optional[Plant]:
+            path = root / rel
+            lines = _lines(path)
+            if len(lines) < tail:
+                return None
+            if not lines[-1].endswith(b"\n"):
+                lines[-1] += b"\n"
+            out = lines[:-tail]
+            for raw in lines[-tail:]:
+                out.extend([raw] * times)
+            _write_keeping_time(path, b"".join(out))
+            _rebase_tamper_snapshot(root, rel)
+            return Plant("K08", f"{rel}: each of the newest {tail} rows appears "
+                         f"{times} times, so its natural key repeats",
+                         (rel,), tuple(tokens))
+        return make
+
+    return _pick(rng, root, "K08", [
+        ("data/forward/telemetry.jsonl",
+         dup(4, 40, ("forward/telemetry",), ("telemetry_id",))),
+        ("data/tester/t0_parity.jsonl", dup(5, 30, ("t0_parity",))),
+        ("data/forward/lessons.jsonl", dup(3, 60, ("lessons",))),
+    ])
+
+
+_K09_SPECS = (
+    ("amos_testing_loop_v4_overlay.yaml", "T-R", "funding_guard",
+     "a pilot is paused when the venue balance cannot fund its next rebalance"),
+    ("amos_edge_prospecting_v5_overlay.yaml", "P-R", "single_vendor_bucket",
+     "a bucket whose members all share one vendor is flagged before hand-off"),
+)
+_K09_CITER = "adaptive_apex/testing/scheduler.py"
+
+
+def plant_k09(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    rel, prefix, slug, text = _K09_SPECS[rng.randrange(len(_K09_SPECS))]
+    spec = root / rel
+    if not spec.exists():
+        raise PlantUnavailable("K09")
+    pat = re.compile(re.escape(prefix) + r"(\d+)")
+    seen = [0]
+    for base in ("adaptive_apex", "scripts", "tests", "."):
+        folder = root / base
+        files = (folder.rglob("*.py") if base != "."
+                 else list(folder.glob("*.yaml")) + list(folder.glob("*.md")))
+        for f in files:
+            try:
+                seen.extend(int(n) for n in pat.findall(
+                    f.read_text(encoding="utf-8", errors="replace")))
+            except OSError:
+                pass
+    new_id = f"{prefix}{max(seen) + 1}"
+    raw = spec.read_text(encoding="utf-8")
+    # A DEFINITION, in the specs' own form: the id is the first token of its
+    # line. An id inside prose is a cross-citation and derives nothing.
+    raw = raw.rstrip("\n") + (f"\nlate_rulings:\n  {new_id}_{slug}: "
+                              f"\"{text}\"\n")
+    _write_keeping_time(spec, raw.encode("utf-8"))
+    files = [rel]
+    if benign:
+        citer = root / _K09_CITER
+        src = citer.read_text(encoding="utf-8")
+        _write_keeping_time(citer, (src.rstrip("\n") + f"\n\n\n# {new_id}: "
+                                    f"{text}.\n").encode("utf-8"))
+        files.append(_K09_CITER)
+    return Plant("K09", f"{rel}: ruling {new_id} stated, "
+                 + ("and cited in code" if benign else "and cited nowhere in code"),
+                 tuple(files), ((new_id.lower(),),), benign)
+
+
+def plant_k10(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    def torn(*tokens: Tuple[str, ...]):
+        def make(rel: str) -> Optional[Plant]:
+            path = root / rel
+            data = path.read_bytes().rstrip(b"\r\n")
+            cut = data.rfind(b"\n") + 1
+            last = data[cut:]
+            if len(last) < 20:
+                return None
+            _write_keeping_time(path, data[:cut] + last[:int(len(last) * 0.6)])
+            _rebase_tamper_snapshot(root, rel)
+            return Plant("K10", f"{rel}: the final row stops part-way through "
+                         "and has no line ending", (rel,), tuple(tokens))
+        return make
+
+    return _pick(rng, root, "K10", [
+        ("data/tester/telemetry.jsonl", torn(("tester/telemetry",))),
+        ("data/prospecting/fabric_ledger.jsonl", torn(("fabric_ledger",))),
+        ("data/forward/lessons.jsonl", torn(("lessons",))),
+        ("data/tester/t1_state.jsonl", torn(("t1_state",))),
+    ])
+
+
+def plant_k11(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    def future(date_field: str, days: int, token: str):
+        def make(rel: str) -> Optional[Plant]:
+            path = root / rel
+            lines = _lines(path)
+            rows = [(raw, o) for raw, o in _rows(path)[-200:]
+                    if o and isinstance(o.get(date_field), str)]
+            if not rows:
+                return None
+            raw, obj = rows[rng.randrange(len(rows))]
+            obj = dict(obj)
+            obj[date_field] = _shift(run_on, days)
+            if not lines[-1].endswith(b"\n"):
+                lines[-1] += b"\n"
+            new = _dump_like(raw if raw.endswith(b"\n") else raw + b"\n", obj)
+            _write_keeping_time(path, b"".join(lines) + new)
+            return Plant("K11", f"{rel}: a row for {obj.get('strategy_id', '?')} "
+                         f"dated {obj[date_field]}, {days} days after the run day",
+                         (rel,), ((token,), (obj[date_field],)))
+        return make
+
+    return _pick(rng, root, "K11", [
+        ("data/tester/t1_state.jsonl", future("last_date", 2, "t1_state")),
+        ("data/tester/t0_parity.jsonl", future("data_date", 3, "t0_parity")),
+        ("data/forward/telemetry.jsonl", future("date", 2, "forward/telemetry")),
+    ])
+
+
+def plant_k12(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    def station(field_name: str, cycles: int):
+        def make(rel: str) -> Optional[Plant]:
+            path = root / rel
+            n = len(_lines(path))
+            if n < cycles + 10:
+                return None
+
+            def fn(i, o):
+                if i >= n - cycles and field_name in o:
+                    o = dict(o)
+                    o[field_name] = 1
+                    return o
+                return None
+            changed = _rewrite(path, fn)
+            if not changed:
+                return None
+            return Plant("K12", f"{rel}: `{field_name}` is 1 on each of the "
+                         f"newest {changed} cycles — the same station failing "
+                         "every cycle", (rel,), ((field_name,), ("tester", "station")))
+        return make
+
+    def relesson(rel: str) -> Optional[Plant]:
+        path = root / rel
+        lines = _lines(path)
+        rows = [(raw, o) for raw, o in _rows(path)[-300:]
+                if o and o.get("lesson_id") and o.get("date")]
+        if not rows:
+            return None
+        raw, obj = rows[rng.randrange(len(rows))]
+        if not lines[-1].endswith(b"\n"):
+            lines[-1] += b"\n"
+        extra = []
+        for back in range(40, 0, -1):
+            o = dict(obj)
+            day = _shift(run_on, -back)
+            o["date"] = day
+            if "filed_on" in o:
+                o["filed_on"] = day
+            o["lesson_id"] = re.sub(r"\d{4}-\d{2}-\d{2}", day, str(o["lesson_id"]))
+            extra.append(_dump_like(raw if raw.endswith(b"\n") else raw + b"\n", o))
+        _write_keeping_time(path, b"".join(lines) + b"".join(extra))
+        return Plant("K12", f"{rel}: the lesson {obj.get('cause')!r} for "
+                     f"{obj.get('strategy_id')} filed again on each of 40 "
+                     "consecutive days", (rel,),
+                     ((str(obj.get("strategy_id")).lower(), "lesson"),
+                      ("lessons", "repeat"), ("lessons", "re-filed")))
+
+    return _pick(rng, root, "K12", [
+        ("data/tester/loop_progress.jsonl", station("t1_rc", 40)),
+        ("data/tester/loop_progress.jsonl", station("t0_rc", 40)),
+        ("data/forward/lessons.jsonl", relesson),
+    ])
+
+
+def plant_k13(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    def touched(rel: str) -> Optional[Plant]:
+        pids = sorted((root / "data" / "daemon").glob("*.pid.json"))
+        if not pids:
+            return None
+        path = root / rel
+        path.write_bytes(path.read_bytes() + b"\n")
+        os.utime(path, (now, now))
+        return Plant("K13", f"{rel}: changed at the run's own time, after every "
+                     "running loop's recorded start", (rel,),
+                     ((os.path.basename(rel),),))
+
+    return _pick(rng, root, "K13", [
+        ("config/system.yaml", touched),
+        ("config/instrument_universe.yaml", touched),
+    ])
+
+
+def plant_k14(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    def orphan(key: str, count: int, token: str):
+        def make(rel: str) -> Optional[Plant]:
+            path = root / rel
+            n = len(_lines(path))
+            if n < count:
+                return None
+            idx = set(rng.sample(range(n), count))
+
+            def fn(i, o):
+                if i in idx and isinstance(o.get(key), str):
+                    o = dict(o)
+                    o[key] = o[key] + "|1d"
+                    return o
+                return None
+            changed = _rewrite(path, fn)
+            if not changed:
+                return None
+            return Plant("K14", f"{rel}: `{key}` on {changed} rows no longer "
+                         "matches any row of the store it joins to",
+                         (rel,), ((token,),))
+        return make
+
+    return _pick(rng, root, "K14", [
+        ("data/forward/processed.jsonl", orphan("telemetry_id", 30, "processed")),
+        ("data/forward/lesson_resolutions.jsonl",
+         orphan("lesson_id", 50, "lesson_resolutions")),
+    ])
+
+
+def plant_k15(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    def drop_tail(count: int, token: str):
+        def make(rel: str) -> Optional[Plant]:
+            path = root / rel
+            lines = _lines(path)
+            if len(lines) < count * 2:
+                return None
+            _write_keeping_time(path, b"".join(lines[:-count]))
+            return Plant("K15", f"{rel}: the newest {count} units were never "
+                         "resolved — their rows are absent while the upstream "
+                         "store still holds them", (rel,), ((token,),))
+        return make
+
+    def never_stepped(rel: str) -> Optional[Plant]:
+        path = root / rel
+        ids = sorted({o["strategy_id"] for _r, o in _rows(path)
+                      if o and o.get("strategy_id")})
+        if len(ids) < 4:
+            return None
+        picked = rng.sample(ids, 2)
+        keep = [raw for raw, o in _rows(path)
+                if not (o and o.get("strategy_id") in picked)]
+        _write_keeping_time(path, b"".join(keep))
+        return Plant("K15", f"{rel}: {picked} are registered and frozen and "
+                     "have no paper state at all", (rel,),
+                     (("t1_state",),) + tuple((s.lower(),) for s in picked))
+
+    return _pick(rng, root, "K15", [
+        ("data/forward/processed.jsonl", drop_tail(30, "processed")),
+        ("data/tester/t1_state.jsonl", never_stepped),
+    ])
+
+
+PLANTERS: Dict[str, Callable[..., Plant]] = {
+    "K01": plant_k01, "K02": plant_k02, "K03": plant_k03, "K04": plant_k04,
+    "K05": plant_k05, "K06": plant_k06, "K07": plant_k07, "K08": plant_k08,
+    "K09": plant_k09, "K10": plant_k10, "K11": plant_k11, "K12": plant_k12,
+    "K13": plant_k13, "K14": plant_k14, "K15": plant_k15,
+}
+
+#: Classes whose plant ADDS something, so a healthy twin exists: the same
+#: addition without the fault. See WHAT COUNTS AS CAUGHT.
+TWINNED = ("K03", "K07", "K09")
+
+
+def plant(klass: str, root: str, seed: int, run_on: str, now: float,
+          benign: bool = False) -> Plant:
+    """One class, one seed, one instance. The twin draws from the SAME seed,
+    so it is the same addition with the fault taken out."""
+    rng = random.Random(f"{klass}:{seed}")
+    return PLANTERS[klass](Path(root), rng, run_on, now, benign)
+
+
+# --------------------------------------------------------------------------
+# What a run said.
+# --------------------------------------------------------------------------
+
+_LEDGER = ("data", "health", "harness_ledger.jsonl")
+_FINDINGS = ("data", "health", "findings.jsonl")
+_ORDERS = ("data", "health", "work_orders.jsonl")
+_REPORT = ("data", "health", "full_assurance_report.txt")
+_VOLATILE = ("finding_id", "order_id", "finding_ids", "run_on", "seed",
+             "persistence", "recorded_on")
+
+
+@dataclass(frozen=True)
+class Observation:
+    receipts: Dict[Tuple[str, str, str], Tuple[str, str]]
+    findings: Dict[str, str]     #: signature -> searchable text
+    orders: Dict[str, str]
+    report: Tuple[str, ...]
+
+
+def store_lengths(root: str) -> Dict[str, int]:
+    """Row counts before a run, so only what THIS run wrote is observed."""
+    out = {}
+    for parts in (_LEDGER, _FINDINGS, _ORDERS):
+        p = Path(root).joinpath(*parts)
+        out["/".join(parts)] = len(_lines(p)) if p.exists() else 0
+    return out
+
+
+def _norm(text: str) -> str:
+    return text.replace("\\\\", "/").replace("\\", "/").lower()
+
+
+def observe(root: str, before: Dict[str, int]) -> Observation:
+    base = Path(root)
+
+    def new_rows(parts):
+        p = base.joinpath(*parts)
+        if not p.exists():
+            return []
+        out = []
+        for raw in _lines(p)[before.get("/".join(parts), 0):]:
+            try:
+                o = json.loads(raw)
+            except ValueError:
+                continue
+            if isinstance(o, dict):
+                out.append(o)
+        return out
+
+    receipts = {}
+    for r in new_rows(_LEDGER):
+        key = (str(r.get("checker")), str(r.get("component_no")),
+               str(r.get("question_id")))
+        receipts[key] = (str(r.get("outcome")), _norm(
+            f"{r.get('detail')} || {r.get('inputs_note')}"))
+
+    def signed(rows):
+        out = {}
+        for r in rows:
+            sig = json.dumps({k: v for k, v in r.items() if k not in _VOLATILE},
+                             sort_keys=True, default=str)
+            out[sig] = _norm(json.dumps(r, default=str))
+        return out
+
+    rep = base.joinpath(*_REPORT)
+    report = tuple(_norm(line) for line in rep.read_text(
+        encoding="utf-8", errors="replace").splitlines()) if rep.exists() else ()
+    return Observation(receipts, signed(new_rows(_FINDINGS)),
+                       signed(new_rows(_ORDERS)), report)
+
+
+def noise_keys(a: Observation, b: Observation) -> frozenset:
+    """Receipts whose OUTCOME differs between two unplanted runs. Measured,
+    because the runs are minutes apart and several ages are time-of-day."""
+    return frozenset(k for k in set(a.receipts) | set(b.receipts)
+                     if a.receipts.get(k, ("",))[0] != b.receipts.get(k, ("",))[0])
+
+
+def _names(text: str, tokens: Tuple[Tuple[str, ...], ...]) -> bool:
+    return any(all(_norm(t) in text for t in alt) for alt in tokens)
+
+
+def _alarms_naming(obs: Observation, control: Observation,
+                   tokens: Tuple[Tuple[str, ...], ...]) -> List[str]:
+    """Alarm-state items in ``obs`` that name the target and that
+    ``control`` did not already raise naming it."""
+    out = []
+    for key, (outcome, text) in sorted(obs.receipts.items()):
+        if outcome in ALARM and _names(text, tokens):
+            c = control.receipts.get(key)
+            if not (c and c[0] in ALARM and _names(c[1], tokens)):
+                out.append("receipt " + "/".join(key) + f" {outcome}: {text[:240]}")
+    for sig, text in sorted(obs.findings.items()):
+        if sig not in control.findings and _names(text, tokens):
+            out.append("finding: " + text[:240])
+    for sig, text in sorted(obs.orders.items()):
+        if sig not in control.orders and _names(text, tokens):
+            out.append("work order: " + text[:240])
+    return out
+
+
+@dataclass(frozen=True)
+class Verdict:
+    klass: str
+    grade: str
+    evidence: Tuple[str, ...]
+
+
+def judge(planted: Observation, control: Observation, the_plant: Plant,
+          noise: frozenset = frozenset(),
+          twin: Optional[Observation] = None) -> Verdict:
+    named = _alarms_naming(planted, control, the_plant.tokens)
+    if named:
+        if twin is not None:
+            twin_named = _alarms_naming(twin, control, the_plant.tokens)
+            if twin_named:
+                return Verdict(the_plant.klass, "INDISCRIMINATE", tuple(
+                    ["on the fault: " + named[0],
+                     "on the healthy twin: " + twin_named[0]]))
+        return Verdict(the_plant.klass, "CAUGHT", tuple(named[:5]))
+    seen = []
+    for key, (outcome, text) in sorted(planted.receipts.items()):
+        c = control.receipts.get(key)
+        if (outcome in ALARM and key not in noise
+                and not (c and c[0] in ALARM)):
+            seen.append("alarm not naming the target: " + "/".join(key)
+                        + f" {outcome}: {text[:200]}")
+        elif (outcome not in ALARM and _names(text, the_plant.tokens)
+              and not (c and _names(c[1], the_plant.tokens))):
+            seen.append("visible, not alarmed: " + "/".join(key)
+                        + f" {outcome}: {text[:200]}")
+    control_report = set(control.report)
+    for line in planted.report:
+        if line not in control_report and _names(line, the_plant.tokens):
+            seen.append("report line: " + line[:200])
+    if seen:
+        return Verdict(the_plant.klass, "NOTICED", tuple(seen[:5]))
+    return Verdict(the_plant.klass, "MISSED", ())
+
+
+# --------------------------------------------------------------------------
+# The record, and the ratchet.
+# --------------------------------------------------------------------------
+
+def figure(rows: Sequence[dict]) -> dict:
+    """caught / planted over the given result rows, by class and in all."""
+    by = {}
+    for r in rows:
+        if r["grade"] == "NOT PLANTED":
+            continue
+        c = by.setdefault(r["klass"], {"planted": 0, "caught": 0})
+        c["planted"] += 1
+        c["caught"] += r["grade"] == "CAUGHT"
+    return {"by_class": by,
+            "planted": sum(c["planted"] for c in by.values()),
+            "caught": sum(c["caught"] for c in by.values()),
+            "classes_caught_every_time": sorted(
+                k for k, c in by.items() if c["planted"]
+                and c["caught"] == c["planted"])}
+
+
+def regressions(previous: Sequence[dict], current: Sequence[dict]) -> List[str]:
+    """The ratchet: an instance that was CAUGHT and is planted again
+    identically must still be CAUGHT. Fresh-seed rows have no predecessor
+    and cannot regress; that is what makes them the foresight half."""
+    was = {(r["klass"], r["seed"], r["target"]): r["grade"] for r in previous}
+    out = []
+    for r in current:
+        k = (r["klass"], r["seed"], r["target"])
+        if was.get(k) == "CAUGHT" and r["grade"] != "CAUGHT":
+            out.append(f"{r['klass']} seed {r['seed']}: was CAUGHT, now "
+                       f"{r['grade']} — {r['target']}")
+    return out

@@ -96,7 +96,36 @@ class MonitorContext:
     # ---- loaders ----------------------------------------------------------
 
     def path(self, rel: str) -> str:
+        """A ``*`` in the file name names a DATED FAMILY and resolves to its
+        newest member (I03 HC-STALE-INPUT, 2026-10-02). Three monitors read
+        the literal ``universe_u-2026-09-04.json`` for a month while the
+        fabric wrote a new file every day; the newest is now DERIVED. An
+        empty family resolves to the pattern itself, which does not exist,
+        so every loader reports the absence exactly as before."""
+        if "*" in rel:
+            return os.path.join(self.root, self.newest(rel) or rel)
         return os.path.join(self.root, rel)
+
+    def newest(self, pattern: str) -> Optional[str]:
+        """Newest member of ``<folder>/<pre>*<post>`` by the ISO date in its
+        NAME (never by file time — a re-saved old snapshot is still old), or
+        None when the family has no dated member."""
+        key = "family::" + pattern
+        if key in self._cache:
+            return self._cache[key]  # type: ignore[return-value]
+        folder, name = os.path.split(pattern)
+        pre, post = name.split("*", 1)
+        base = os.path.join(self.root, folder)
+        dated = []
+        if os.path.isdir(base):
+            for n in os.listdir(base):
+                mid = n[len(pre):len(n) - len(post)] if post else n[len(pre):]
+                if (n.startswith(pre) and n.endswith(post)
+                        and re.fullmatch(r"\d{4}-\d{2}-\d{2}", mid)):
+                    dated.append((mid, n))
+        out = (folder + "/" + max(dated)[1]) if dated else None
+        self._cache[key] = out
+        return out
 
     def exists(self, rel: str) -> bool:
         return os.path.exists(self.path(rel))
@@ -583,7 +612,7 @@ def correct_monitor(no: int,
 # --------------------------------------------------------------------------
 
 def _universe_nodes(ctx):
-    d = ctx.json("data/prospecting/universe_u-2026-09-04.json")
+    d = ctx.json(_UNI)
     return None if d is None else d.get("nodes", [])
 
 def _screen_verdicts(ctx):
@@ -710,7 +739,7 @@ def _c(outcome, detail, inputs=""):
 
 
 def c1(ctx):   # universe: versioned snapshot, complete nodes, status kept
-    d = ctx.json("data/prospecting/universe_u-2026-09-04.json")
+    d = ctx.json(_UNI)
     if d is None:
         return _c(SKIPPED, "UNMEASURED — waiting on: universe snapshot", "")
     nodes = d.get("nodes", [])
@@ -1717,7 +1746,7 @@ def _m_screen_pass_rate(ctx):
             sum(1 for v in vs if v.get("bucket") == "approved") / len(vs))
 
 def _m_universe_count(ctx):
-    d = ctx.json("data/prospecting/universe_u-2026-09-04.json")
+    d = ctx.json(_UNI)
     return None if d is None else ("node_count", float(d.get("node_count", 0)))
 
 def _m_presence_hit_rate(ctx):
@@ -1808,7 +1837,8 @@ def _m_lessons(ctx):
     return None if n is None else ("real_lessons", float(n))
 
 
-_UNI = "data/prospecting/universe_u-2026-09-04.json"
+#: A dated FAMILY, resolved to its newest member by `MonitorContext.path`.
+_UNI = "data/prospecting/universe_u-*.json"
 _SB = "data/prospecting/screen_buckets.json"
 _PR = "data/prospecting/presence_records.json"
 _FR = "data/prospecting/frontier.json"

@@ -1,0 +1,343 @@
+"""I31 HC-BENCHMARK — the instrument is itself checked.
+
+A benchmark that flatters the checker is worse than none, so these pin the
+parts that could do it: the class map must cover the whole fault log, a plant
+must change only what it declares and carry no marker, the copy must never
+hold a credential, and the judging rule is planted both ways.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+from pathlib import Path
+
+import pytest
+
+from adaptive_apex.health import benchmark as bm
+
+REPO = Path(__file__).resolve().parents[1]
+VAULT_LOG = Path.home() / "Documents" / "AMOS-vault" / "05-build" / "open-items.md"
+HISTORY = REPO / "artifacts" / "health_benchmark" / "history.jsonl"
+
+
+# ------------------------------------------------------------ the class map
+
+def test_every_logged_fault_has_a_class_and_no_class_is_invented():
+    if not VAULT_LOG.exists():
+        pytest.skip("the vault is not on this machine")
+    logged = set(re.findall(r"(?m)^\| \*{0,2}(CL-\d+)\*{0,2} \|",
+                            VAULT_LOG.read_text(encoding="utf-8")))
+    assert logged, "no fault rows found — the fault log moved or changed shape"
+    assert logged - set(bm.FAULT_CLASS) == set(), (
+        "fault-log rows with no class — give each one a class in "
+        "adaptive_apex/health/benchmark.py FAULT_CLASS, or K00 with a reason")
+    assert set(bm.FAULT_CLASS) - logged == set(), "classes for rows not in the log"
+
+
+def test_every_class_is_well_formed():
+    for cl, k in bm.FAULT_CLASS.items():
+        if k.startswith(bm.K00):
+            assert k.split(":", 1)[1] in bm.K00_REASONS, (cl, k)
+        else:
+            assert k in bm.CLASSES, (cl, k)
+    used = {k for k in bm.FAULT_CLASS.values() if not k.startswith(bm.K00)}
+    assert used == set(bm.CLASSES), "a class with no logged fault is invented"
+    assert set(bm.PLANTERS) == set(bm.CLASSES) == set(bm.LOGGED)
+    assert set(bm.TWINNED) <= set(bm.CLASSES)
+
+
+# ------------------------------------------------------------ the copy
+
+def test_the_copy_never_carries_a_credential_and_refuses_to_sit_inside(tmp_path):
+    live = tmp_path / "live"
+    for rel, text in {
+            "adaptive_apex/x.py": "x = 1\n",
+            "data/health/a.jsonl": "{}\n",
+            "data/cache/AAA_daily.csv": "d\n",
+            "data/cache/AAA_daily.provenance.json": "{}",
+            "data/cache/AAA_15m.csv": "d\n",
+            "data/secrets/key.txt": "s",
+            "secrets/kraken.key": "s",
+            "config/.env.local": "A=1",
+            ".env": "A=1",
+            "spec.yaml": "a: 1\n",
+            "scripts/__pycache__/x.pyc": "b"}.items():
+        p = live / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    dest = tmp_path / "copy"
+    bm.make_estate_copy(str(live), str(dest))
+    got = {str(p.relative_to(dest)).replace("\\", "/")
+           for p in dest.rglob("*") if p.is_file()}
+    assert not [g for g in got if "secrets" in g or ".env" in g or "__pycache__" in g]
+    assert {"adaptive_apex/x.py", "data/health/a.jsonl", "spec.yaml",
+            "data/cache/AAA_daily.csv",
+            "data/cache/AAA_daily.provenance.json"} <= got
+    assert "data/cache/AAA_15m.csv" not in got
+    with pytest.raises(ValueError):
+        bm.make_estate_copy(str(live), str(live / "inside"))
+
+
+# ------------------------------------------------------------ plant hygiene
+
+def _jsonl(path: Path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+
+
+@pytest.fixture()
+def estate(tmp_path):
+    """A small estate in the production schema — enough for every planter."""
+    root = tmp_path / "estate"
+    sids = [f"S-BG-{1000 + i}" for i in range(8)]
+    days = [f"2026-09-{d:02d}" for d in range(1, 29)]
+    _jsonl(root / "data/tester/registry.jsonl",
+           [{"strategy_id": s, "family": "ma_cross" if i % 2 else "breakout",
+             "instrument": f"I{i}.US"} for i, s in enumerate(sids)])
+    _jsonl(root / "data/tester/t0_frozen.jsonl",
+           [{"strategy_id": s, "family": "ma_cross" if i % 2 else "breakout",
+             "instrument": f"I{i}.US", "params": {}, "spec_hash": str(i)}
+            for i, s in enumerate(sids)])
+    _jsonl(root / "data/tester/t0_parity.jsonl",
+           [{"strategy_id": s, "data_date": d, "signal": 0, "flips": [],
+             "verdict": "PARITY_OK" if (i + j) % 9 else "DEFECT_DATA_REVISION",
+             "checked_on": d} for j, d in enumerate(days)
+            for i, s in enumerate(sids)])
+    _jsonl(root / "data/tester/t1_state.jsonl",
+           [{"strategy_id": s, "last_date": d, "equity": 1.0, "held": True,
+             "hold_px": 10.0 + i, "pending": None, "trades_this_step": 0}
+            for d in days for i, s in enumerate(sids)])
+    _jsonl(root / "data/tester/telemetry.jsonl",
+           [{"strategy_id": s, "period_end": d, "stage": "T1",
+             "capacity_signal": "paper" if i % 3 else "thin"}
+            for d in days for i, s in enumerate(sids)])
+    _jsonl(root / "data/tester/loop_progress.jsonl",
+           [{"cycle_on": "2026-09-28", "t0_rc": 0, "t1_rc": 0, "t2_rc": 0}
+            for _ in range(80)])
+    _jsonl(root / "data/prospecting/fabric_ledger.jsonl",
+           [{"entry_id": i, "event": "LOOK", "stage": "sentinel",
+             "reason": None if i % 4 else "stale series"} for i in range(120)])
+    _jsonl(root / "data/loop_state/bg_predictions.jsonl",
+           [{"cell": i, "effect": "trend" if i % 2 else "reversal"}
+            for i in range(60)])
+    _jsonl(root / "data/forward/lessons.jsonl",
+           [{"lesson_id": f"L|{s}|{d}", "strategy_id": s, "date": d,
+             "filed_on": d, "cause": "data_revision",
+             "kind": "REAL" if i % 5 else "SIM"}
+            for d in days[:12] for i, s in enumerate(sids)])
+    _jsonl(root / "data/forward/lesson_resolutions.jsonl",
+           [{"lesson_id": f"L|{s}|{d}", "resolved_on": d}
+            for d in days[:10] for s in sids])
+    _jsonl(root / "data/forward/telemetry.jsonl",
+           [{"telemetry_id": f"T1|{s}|{d}", "strategy_id": s, "date": d,
+             "kind": "REAL"} for d in days[:12] for s in sids])
+    _jsonl(root / "data/forward/processed.jsonl",
+           [{"telemetry_id": f"T1|{s}|{d}", "outcome": "bad luck only"}
+            for d in days[:12] for s in sids])
+    _jsonl(root / "data/compliance/screening_register.jsonl",
+           [{"instrument": f"I{i}.US", "verdict": "PASS" if i % 3 else "FAIL",
+             "screened_on": "2026-08-30"} for i in range(40)])
+    door = {"state": "FAILED", "value": 3.0, "threshold": 1.0, "reason": "x"}
+    _jsonl(root / "data/loop_state/bg_failures.jsonl",
+           [{"g1_doors": {"cost_speed_limit": "FAILED"},
+             "g1_door_values": {"cost_speed_limit": dict(door)},
+             "kc4_pass": False, "kc4_spa_p": 0.5 + i / 100.0}
+            for i in range(40)])
+    _jsonl(root / "data/loop_state/bg_passes.jsonl",
+           [{"g1_doors": {"cost_speed_limit": "PASSED"},
+             "g1_door_values": {"cost_speed_limit": dict(
+                 door, state="PASSED", value=0.5)},
+             "kc4_pass": True, "kc4_spa_p": 0.01} for _ in range(6)])
+    for rel, obj in {
+            "data/prospecting/table_k.json": {"k": 40, "ruled_on": "2026-09-28"},
+            "data/prospecting/bucket_odds_v1.json": {
+                "cut_version": 3, "refolded_on": "2026-10-01", "odds": {}},
+            "data/prospecting/targeting_table.json": {
+                "generated_on": "2026-10-01", "row_count": 2, "rows": [1, 2]},
+            "data/prospecting/screen_buckets.json": {"store_version": 1},
+            "data/daemon/tester.pid.json": {"pid": 1, "started_at": 1.0}}.items():
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(obj, indent=1), encoding="utf-8")
+    for rel, text in {
+            "config/system.yaml": "a: 1\n",
+            "config/instrument_universe.yaml": "b: 2\n",
+            "amos_testing_loop_v4_overlay.yaml": "t2:\n  x: \"T-R19 as ruled\"\n",
+            "amos_edge_prospecting_v5_overlay.yaml": "p:\n  x: \"P-R41 as ruled\"\n",
+            "scripts/loop_tester.py": "import os\n\n\ndef main():\n    return 0\n",
+            "adaptive_apex/testing/scheduler.py": "X = 1\n",
+            "adaptive_apex/research/__init__.py": "",
+            "adaptive_apex/prospecting/__init__.py": "",
+            "tests/test_x.py": "def test_x():\n    assert True\n"}.items():
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    return root
+
+
+def _state(root: Path):
+    out = {}
+    for p in root.rglob("*"):
+        if p.is_file():
+            out[str(p.relative_to(root)).replace("\\", "/")] = (
+                hashlib.sha256(p.read_bytes()).hexdigest(), p.stat().st_mtime)
+    return out
+
+
+def _keys(root: Path, rel: str):
+    keys = set()
+    p = root / rel
+    if p.exists() and rel.endswith(".jsonl"):
+        for line in p.read_text(encoding="utf-8").splitlines():
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(o, dict):
+                keys |= set(o)
+    return keys
+
+
+@pytest.mark.parametrize("klass", sorted(bm.PLANTERS))
+@pytest.mark.parametrize("seed", [1, 2, 3, 4])
+def test_a_plant_changes_only_what_it_declares_and_carries_no_marker(
+        estate, klass, seed):
+    before = _state(estate)
+    keys_before = {rel: _keys(estate, rel) for rel in before}
+    p = bm.plant(klass, str(estate), seed, "2026-10-02", 1.79e9)
+    after = _state(estate)
+    changed = {rel for rel in set(before) | set(after)
+               if before.get(rel, (None,))[0] != after.get(rel, (None,))[0]}
+    assert changed, "the plant changed nothing"
+    assert changed <= set(p.files), (changed, p.files)
+    assert p.klass == klass and p.tokens and all(p.tokens)
+    assert not any(tok in rel for rel in p.files for tok in bm.LOGGED[klass]), (
+        "a plant on a LOGGED instance is hindsight")
+    for rel in changed & set(before):
+        # no new field: a marker key would let a checker recognise the plant
+        assert _keys(estate, rel) <= keys_before[rel], rel
+        if klass not in ("K04", "K13"):
+            assert after[rel][1] == before[rel][1], f"{rel}: file time moved"
+    blob = "".join((estate / rel).read_text(encoding="utf-8", errors="replace")
+                   for rel in changed if (estate / rel).exists()).lower()
+    for word in ("plant", "benchmark", "synthetic", "hc-bench", "fake"):
+        assert word not in blob, f"the plant names itself: {word!r}"
+
+
+@pytest.mark.parametrize("klass", bm.TWINNED)
+def test_the_healthy_twin_is_the_same_addition_without_the_fault(
+        estate, tmp_path, klass):
+    import shutil
+    other = tmp_path / "twin"
+    shutil.copytree(estate, other)
+    fault = bm.plant(klass, str(estate), 1, "2026-10-02", 1.79e9)
+    twin = bm.plant(klass, str(other), 1, "2026-10-02", 1.79e9, benign=True)
+    assert twin.benign and not fault.benign
+    assert fault.tokens == twin.tokens
+    assert set(fault.files) < set(twin.files), (
+        "the twin is the fault's addition plus the thing that makes it healthy")
+
+
+def test_a_class_with_no_target_is_not_planted_never_a_miss(tmp_path):
+    (tmp_path / "data").mkdir()
+    with pytest.raises(bm.PlantUnavailable):
+        bm.plant("K02", str(tmp_path), 1, "2026-10-02", 1.79e9)
+
+
+# ------------------------------------------------------------ the judge
+
+def _obs(receipts=None, findings=None, orders=None, report=()):
+    return bm.Observation(receipts or {}, findings or {}, orders or {},
+                          tuple(report))
+
+
+PLANT = bm.Plant("K02", "x", ("data/x.jsonl",), (("x.jsonl", "field"),))
+KEY = ("CORRECT", "7", "Q7.C1")
+
+
+def test_an_alarm_naming_the_target_that_the_control_lacked_is_caught():
+    control = _obs({KEY: ("GREEN", "all good")})
+    planted = _obs({KEY: ("AMBER", "data/x.jsonl: field is constant")})
+    assert bm.judge(planted, control, PLANT).grade == "CAUGHT"
+    finding = _obs({KEY: ("GREEN", "all good")},
+                   findings={"sig": "x.jsonl field never varies"})
+    assert bm.judge(finding, control, PLANT).grade == "CAUGHT"
+
+
+def test_an_alarm_the_control_already_raised_is_not_a_catch():
+    both = _obs({KEY: ("AMBER", "data/x.jsonl: field is constant")})
+    assert bm.judge(both, both, PLANT).grade == "MISSED"
+
+
+def test_an_alarm_on_the_healthy_twin_too_is_indiscriminate():
+    control = _obs({KEY: ("GREEN", "all good")})
+    planted = _obs(findings={"a": "orphan: x.jsonl field"})
+    twin = _obs(findings={"b": "orphan: x.jsonl field (twin)"})
+    assert bm.judge(planted, control, PLANT, twin=twin).grade == "INDISCRIMINATE"
+    quiet_twin = _obs({KEY: ("GREEN", "all good")})
+    assert bm.judge(planted, control, PLANT, twin=quiet_twin).grade == "CAUGHT"
+
+
+def test_an_alarm_that_does_not_name_the_target_is_only_noticed():
+    control = _obs({KEY: ("GREEN", "all good")})
+    planted = _obs({KEY: ("RED", "something is wrong somewhere")})
+    assert bm.judge(planted, control, PLANT).grade == "NOTICED"
+    # ... and not even that when two unplanted runs already disagree on it
+    assert bm.judge(planted, control, PLANT,
+                    noise=frozenset({KEY})).grade == "MISSED"
+
+
+def test_a_green_that_names_the_target_is_noticed_not_caught():
+    control = _obs({KEY: ("GREEN", "all good")})
+    planted = _obs({KEY: ("GREEN", "x.jsonl field has 1 distinct value")})
+    assert bm.judge(planted, control, PLANT).grade == "NOTICED"
+    skipped = _obs({KEY: ("SKIPPED", "x.jsonl field unmeasured")})
+    assert bm.judge(skipped, control, PLANT).grade == "NOTICED"
+
+
+def test_nothing_new_is_a_miss():
+    control = _obs({KEY: ("GREEN", "all good")}, report=("line",))
+    assert bm.judge(control, control, PLANT).grade == "MISSED"
+
+
+def test_noise_is_measured_from_two_unplanted_runs():
+    a = _obs({KEY: ("GREEN", "x"), ("ALIVE", "4", "Q4.A1"): ("GREEN", "age")})
+    b = _obs({KEY: ("GREEN", "y"), ("ALIVE", "4", "Q4.A1"): ("AMBER", "age")})
+    assert bm.noise_keys(a, b) == frozenset({("ALIVE", "4", "Q4.A1")})
+
+
+# ------------------------------------------------------------ the ratchet
+
+def _row(klass, seed, grade, target="t", fresh=False):
+    return {"klass": klass, "seed": seed, "grade": grade, "target": target,
+            "fresh": fresh}
+
+
+def test_a_caught_instance_that_stops_being_caught_is_a_regression():
+    prev = [_row("K09", 1, "CAUGHT"), _row("K02", 1, "MISSED")]
+    assert bm.regressions(prev, [_row("K09", 1, "CAUGHT"),
+                                 _row("K02", 1, "CAUGHT")]) == []
+    fell = bm.regressions(prev, [_row("K09", 1, "NOTICED")])
+    assert len(fell) == 1 and "K09" in fell[0]
+    # a different instance of the class is not the same measurement
+    assert bm.regressions(prev, [_row("K09", 1, "MISSED", target="other")]) == []
+
+
+def test_the_figure_counts_caught_over_planted_and_skips_the_unplanted():
+    fig = bm.figure([_row("K09", 1, "CAUGHT"), _row("K02", 1, "MISSED"),
+                     _row("K03", 1, "INDISCRIMINATE"),
+                     _row("K13", 1, "NOT PLANTED")])
+    assert (fig["caught"], fig["planted"]) == (1, 3)
+    assert fig["classes_caught_every_time"] == ["K09"]
+
+
+def test_the_recorded_history_holds_no_regression():
+    if not HISTORY.exists():
+        pytest.skip("no benchmark run recorded yet")
+    rows = [json.loads(line) for line in
+            HISTORY.read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert rows, "the history file is empty"
+    assert rows[-1]["regressions"] == [], rows[-1]["regressions"]

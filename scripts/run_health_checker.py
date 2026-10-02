@@ -297,6 +297,18 @@ def main() -> int:
             detail=res.detail))
     mon_cov = coverage_of(results)
 
+    # 6b. I03 HC-STALE-INPUT (2026-10-02): a dated input named in code that
+    # has a newer sibling on disk. Three monitors read a September universe
+    # snapshot for a month and nothing asked.
+    from adaptive_apex.health.stale_inputs import stale_input_receipt
+    receipts.append(stale_input_receipt(run_on, ".")[0])
+
+    # 6c. I04 HC-BASELINE-PURGE (2026-10-02): is every liveness sample an
+    # observation of the estate? 708 of 1,231 were not — a drill's and a
+    # test's — and one deadline read 321 days.
+    from adaptive_apex.health.baseline_integrity import integrity_receipt
+    receipts.append(integrity_receipt(run_on))
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (
