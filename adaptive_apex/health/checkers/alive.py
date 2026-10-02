@@ -73,10 +73,19 @@ class StageObservation:
 
 class AliveBaselines:
     """Per-stage measured distributions. Persisted so the first phase's
-    measurements survive process restarts."""
+    measurements survive process restarts.
 
-    def __init__(self, root: str = HEALTH_DATA_DIR) -> None:
+    ``read_only`` (I02 HC-BOUNDARY, 2026-10-02): the baselines are loaded
+    and ``record`` updates them IN MEMORY only, so a caller may judge an
+    observation against the live estate without becoming one of its
+    samples. A test that evaluated a monitor on the live root recorded a
+    2027-epoch age into the truth layer's baseline and the deadline read
+    321.66 days (ledger addendum 496)."""
+
+    def __init__(self, root: str = HEALTH_DATA_DIR, *,
+                 read_only: bool = False) -> None:
         self.root = root
+        self.read_only = read_only
         self.path = os.path.join(root, BASELINE_BASENAME)
         self._last_on_path = os.path.join(root, "alive_last_on.json")
         self.samples: Dict[str, List[float]] = {}
@@ -87,7 +96,8 @@ class AliveBaselines:
         if os.path.exists(self._last_on_path):
             with open(self._last_on_path, encoding="utf-8") as fh:
                 self._last_on = json.load(fh)
-        os.makedirs(self.root, exist_ok=True)
+        if not read_only:
+            os.makedirs(self.root, exist_ok=True)
 
     def record(self, stage: str, age: float,
                on: Optional[str] = None) -> None:
@@ -101,9 +111,12 @@ class AliveBaselines:
             if last == on:
                 return
             self._last_on[stage] = on
-            with open(self._last_on_path, "w", encoding="utf-8") as fh:
-                json.dump(self._last_on, fh, sort_keys=True)
+            if not self.read_only:
+                with open(self._last_on_path, "w", encoding="utf-8") as fh:
+                    json.dump(self._last_on, fh, sort_keys=True)
         self.samples.setdefault(stage, []).append(age)
+        if self.read_only:
+            return
         os.makedirs(self.root, exist_ok=True)
         with open(self.path, "w", encoding="utf-8") as fh:
             json.dump(self.samples, fh, sort_keys=True)

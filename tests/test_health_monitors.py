@@ -123,6 +123,6 @@ def test_harness_self_check_reads_its_own_ladder(tmp_path):
     assert res.outcome == SKIPPED          # tmp health root: no self-test yet
     # against the production health root the same monitor evaluates:
     prod = MonitorContext(run_on="2026-09-05", now=1.799e9, root=".",
-                          health_root="data/health")
+                          health_root="data/health", read_only=True)
     res2 = reg["Q50.C1"](prod)
     assert res2.outcome in (GREEN, AMBER, RED)

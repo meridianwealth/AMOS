@@ -134,7 +134,7 @@ def test_q1c2_fires_on_the_real_repo_until_the_first_sync_runs():
     # first synced write lands. (If this test starts failing because the
     # sync ran: move the assertion to GREEN — that is the bridge working.)
     ctx = MonitorContext(run_on="2026-09-08", now=1.8e9, root=".",
-                         health_root="data/health")
+                         health_root="data/health", read_only=True)
     res = build_registry()["Q1.C2"](ctx)
     assert res.outcome in (GREEN, RED)
     if res.outcome == RED:

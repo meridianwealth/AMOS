@@ -188,16 +188,18 @@ def test_the_report_files_g8_with_a_spec_anchor_locator_and_refuses_an_empty_der
 
 
 def test_live_derivation_covers_the_six_loop_specs_and_names_the_register_gap(tmp_path):
+    # The derivation READS the live repo; its table is written under tmp_path
+    # (I02 HC-BOUNDARY — it used to be written into, and unlinked from, the
+    # live health store).
+    out = tmp_path / "sr.json"
     receipts, findings, meta = sr.requirements_report(
-        "2026-09-18", REPO, out_relpath=f"data/health/_test_sr_{tmp_path.name}.json")
-    try:
-        assert meta["specs_read"] == 6 and meta["specs_in_force"] == 6
-        assert sum(meta["by_grade"].values()) >= 120
-        assert meta["by_loop"]["creation"]["station"] >= 10
-        assert meta["by_loop"]["creation"]["ruling"] >= 28
-        assert meta["register_missing_rcl"] == ["R-CL-27", "R-CL-29", "R-CL-30"]
-        assert meta["scan"]["mirror_guard_fired"] == [1, 1]
-        assert "prospecting.ruling.P-R41" not in meta["absent"]
-        assert all(f.locator is not None for f in findings if f.gap_class == "G8")
-    finally:
-        (REPO / "data" / "health" / f"_test_sr_{tmp_path.name}.json").unlink(missing_ok=True)
+        "2026-09-18", REPO, out_path=out)
+    assert out.exists()
+    assert meta["specs_read"] == 6 and meta["specs_in_force"] == 6
+    assert sum(meta["by_grade"].values()) >= 120
+    assert meta["by_loop"]["creation"]["station"] >= 10
+    assert meta["by_loop"]["creation"]["ruling"] >= 28
+    assert meta["register_missing_rcl"] == ["R-CL-27", "R-CL-29", "R-CL-30"]
+    assert meta["scan"]["mirror_guard_fired"] == [1, 1]
+    assert "prospecting.ruling.P-R41" not in meta["absent"]
+    assert all(f.locator is not None for f in findings if f.gap_class == "G8")

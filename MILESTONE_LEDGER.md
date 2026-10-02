@@ -60115,3 +60115,153 @@ verdict, `judge_survivor` takes `cost_basis`);
 `tests/test_cost_block_publication.py` (new, 15 pins);
 `tests/test_creation_reads_cost_block.py` (new, 14 pins);
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`G09`).
+
+## Addendum 498 — `I02 HC-BOUNDARY` BUILT: a test can no longer write the live health store. The guard was switched on and the suite named **twelve tests that had been writing it** — eight through one module that ignored the health root it was handed, one that wrote and unlinked its own file there, and one of the charter's that appends to and restores a store the watcher is writing (2026-10-02)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3)
+
+**What was missing:** any boundary between a test run and the live health
+stores under the health data directory. **What the system did in its absence**
+(addendum 496, measured 2026-10-01): `tests/test_health_third_sweep.py` opened a
+monitor context on the live root with a 2027 epoch and recorded into the live
+liveness baselines, so the truth layer's deadline read 321.66 days; the nightly
+handed its self-test drill the live root and the store held 681 synthetic
+samples; and the 2026-09-18 note on addendum 317 records the suite writing 42
+snapshots into the live store by the same route. Each was found by reading a
+store after the damage. Nothing would have found the next one.
+
+### 2. WHAT WAS BUILT
+
+1. **The guard** — the repo-root conftest module. For the pytest process only, an
+   audit hook refuses any open-for-write, rename or remove whose target sits
+   under the live health directory while a test is running. The refusal is
+   raised at the write site, so the store is never touched, and it says what to
+   do instead: *"Give the code a temporary root, or a read-only context"*.
+2. **The swallowed refusal still counts.** Much of the estate wraps its writes
+   in a guard that catches everything. Every refusal is also recorded, and an
+   autouse fixture fails the test that caused it after the test body returns.
+   This is the part that found most of section 3: the nightly's own section
+   guard swallowed the exception, and the test would have passed.
+3. **A read-only mode** for the two things tests legitimately do against the
+   live estate — `adaptive_apex/health/checkers/alive.py` (`AliveBaselines`
+   records in memory and writes nothing) and `adaptive_apex/health/monitors.py`
+   (`MonitorContext`, which also stops its chart flush). A test may still JUDGE
+   an observation against the live baselines; it may not become one of them.
+4. **The default health root follows the root.** `MonitorContext` left at its
+   default used a path relative to the working directory, so a context pointed
+   at a copy of the estate still read and wrote the live baselines. It now sits
+   under the root it was given.
+5. **The nightly's drill gets a temporary root** — `scripts/run_health_checker.py`
+   no longer hands `run_self_test` the live directory.
+
+**What the mechanism does that the check does not require (R3's test).** The
+check was "the three known offenders stop writing". The guard names the test
+and the path for ANY write, at every one of the health package's write sites
+and any future one, without touching them — which is why section 3 exists.
+
+### 3. WHAT THE GUARD FOUND WHEN IT WAS SWITCHED ON
+
+First full suite under the guard: **5,963 passed, 7 skipped, 2 failed, 10
+errors** — 5,980 collected by arithmetic, since the two failed tests are also
+among the ten errors (they failed in the body and again at the boundary check)
+and the quiet run prints no collected line. Ten distinct tests, three causes,
+none of them known before the run:
+
+| Cause | Tests | Store written |
+|---|---|---|
+| `adaptive_apex/health/spec_requirements.py` wrote its table to the repo's live path whatever health root the run held | 8 — one in `tests/test_closure_chain.py`, three in `tests/test_health_full_assurance.py`, four in `tests/test_health_receipt_findings.py` | the live requirements table |
+| a test passed an output path INSIDE the live directory and unlinked it afterwards | 1 — `tests/test_health_spec_requirements.py` | its own scratch file, in the live store |
+| a test appends a planted row to a live store and writes the earlier bytes back | 1 — `tests/test_l_metamorphic.py` (the charter track's F25 proof) | the watcher cadence store |
+
+**The first cause is a defect in the checker, not in the tests** (R4 form — the
+file and the quote). `adaptive_apex/health/full_assurance.py` called
+`requirements_report(run_on, root)` with no health root at all, and the module
+ended by writing to the repo root joined to a fixed relative path. Every
+planted nightly that ran over the real
+repo with a temporary health root — which is how the three test files above
+build their worlds — rewrote the live table with a run dated in the test's own
+past. The eight tests were correct by their own lights and still wrote it.
+Fixed at the source: `requirements_report` takes an `out_path`, and the nightly
+passes the health root it is running under.
+
+**The second** now writes under the test's temporary directory. Edited by
+function identity; that file collects the same number of tests before and
+after.
+
+**The third is not mine to change and is recorded instead.** The test is the
+charter track's check of its own freeze, and changing a check to fit a build is
+what R3 forbids. It is allowed BY NAME — one entry, keyed on the test and the
+store, pinned so that a second entry fails. What it carries is real and is now
+a register row (`I32 HC-BOUNDARY-EXEMPT`): the restore writes back bytes read
+before two full builds, so a row the watcher appends in that window is lost,
+and a run killed between the append and the restore leaves the planted row
+(`alarms: 99`) in the live store. No such row is in the store today (counted:
+0). Lost watcher rows cannot be counted after the fact, which is the point.
+
+### 4. THE PLANTED CASES
+
+`tests/test_health_write_boundary.py`, ten tests. A planted write, an append, a
+low-level open and a rename are each refused and leave no file; a swallowed
+refusal is still on the record; a read of the live store is allowed; a write
+under a temporary root is allowed; the read-only baseline judges in memory and
+leaves the file byte-identical; a read-only context on the live root writes
+nothing; the default health root follows the root; the nightly's drill is not
+handed the live directory; the named exception is exactly one and the same
+store is still refused from any other test.
+
+**Cost of the hook** — derived from data, measured on this machine before it
+was adopted: 23.3 to 24.1 microseconds per open without it against 23.8 to 24.9
+with it, inside the run-to-run noise.
+
+### 5. LIMITS, STATED
+
+- A child process a test spawns carries no hook.
+- Only the health directory is guarded. The loops' own stores are not, and the
+  metamorphic helper's docstring says of them that it *"does not touch writes"*.
+- The loops and the watcher are separate processes: their writes during a suite
+  run are neither refused nor blamed on a test.
+- The samples already in the live baselines are still there. Removing them is
+  `I04 HC-BASELINE-PURGE`, which was waiting on this so they cannot return.
+- Suite cadence: targeted tests after each file, the full suite once for the
+  act. The full suite takes about twenty minutes; stated as a deviation from
+  the per-file rule, not hidden.
+
+### 6. THE REGISTER
+
+`I02 HC-BOUNDARY` BUILT. `I32 HC-BOUNDARY-EXEMPT` opened, not blocking, owner
+the charter track. `I04`, `I14` and `I31` named `I02` as their blocker and are
+freed by this.
+
+RULINGS: none raised. One SELF-RESOLVED under Hussain's 2026-10-02 delegation
+(*"solve the rulings and decisions yourself"*), standing until his confirm —
+**R-16: another track's test that writes the live store is exempted by name and
+its hazard registered, never edited to fit the guard.** Basis: chosen a priori
+from R3 (*"Nothing about the check may be changed to accommodate the build"*)
+and from the concurrent-session rule against committing the other track's work.
+
+FILES. the repo-root conftest module (the guard, the named exception);
+`tests/test_health_write_boundary.py` (new, ten tests);
+`adaptive_apex/health/checkers/alive.py`, `adaptive_apex/health/monitors.py`
+(read-only mode, the default health root);
+`adaptive_apex/health/spec_requirements.py`,
+`adaptive_apex/health/full_assurance.py` (the table follows the health root);
+`scripts/run_health_checker.py` (the drill's temporary root);
+`tests/test_health_third_sweep.py`, `tests/test_health_monitors.py`,
+`tests/test_creation_universe_bridge.py`,
+`tests/test_health_spec_requirements.py` (read-only contexts, the temporary
+output). Vault `05-build/open-items.md` rows `I02`, `I32`.
+
+*Dated note, 2026-10-02, same day — the suite, run AFTER this addendum was
+appended.* **5,983 collected — 5,971 passed, 7 skipped, 5 failed.** One of the
+five was this addendum's own: it cited the repo-root conftest as a backticked
+code path, and the citation resolver covers the code roots only, so a
+repo-root file does not resolve — by its own design, not a defect in it.
+Re-spelled in place here and in the register row; the claim is unchanged. The
+other four — two in `tests/test_done_index.py`, one in
+`tests/test_id_registry.py`, one in `tests/test_register_rows_from_findings.py`
+— are in files the concurrent session was editing while the suite ran (the
+register's new derived order column; one of the four test names no longer
+exists). Re-run alone after the suite: those three files and the citation
+file, 64 tests, all pass; the six governance files that read the ledger and
+the register, 81 tests, all pass. No test this act touched failed, and no
+second full run was made after the re-spelling — stated, not hidden.

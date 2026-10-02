@@ -348,8 +348,14 @@ def grade_all(reqs: Sequence[Requirement], *, code_hits: Mapping[str, List[str]]
 
 # ------------------------------------------------------------- the report
 
-def requirements_report(run_on: str, repo_root, *, out_relpath: str = OUT_RELPATH
-                        ) -> Tuple[list, list, dict]:
+def requirements_report(run_on: str, repo_root, *, out_relpath: str = OUT_RELPATH,
+                        out_path=None) -> Tuple[list, list, dict]:
+    """``out_path`` (I02 HC-BOUNDARY, 2026-10-02): where the derived table is
+    written, when the caller holds its own health root. Left None the table
+    goes to ``repo_root / out_relpath`` as before. The nightly's caller now
+    passes its ``health_root``: a run handed a temporary health root over the
+    real repo used to write the LIVE table regardless, which is how eight
+    suite tests wrote the live store."""
     repo = Path(repo_root)
     reqs, meta = derive_requirements(repo)
     own_test = repo / "tests" / "test_health_spec_requirements.py"
@@ -464,7 +470,7 @@ def requirements_report(run_on: str, repo_root, *, out_relpath: str = OUT_RELPAT
                      "WITHDRAWN": "status read from the spec; never a gap"},
                  "provisional": ("first pass: ABSENT and the register gap are filed; "
                                  "unpinned/unreached are reported, not filed")})
-    out = repo / out_relpath
+    out = Path(out_path) if out_path is not None else repo / out_relpath
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"meta": meta, "requirements": rows}, indent=1,
                               sort_keys=True), encoding="utf-8")

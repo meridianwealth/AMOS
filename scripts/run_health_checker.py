@@ -30,6 +30,7 @@ import argparse
 import datetime as _dt
 import os
 import sys
+import tempfile
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -211,7 +212,13 @@ def main() -> int:
     receipts = []
 
     # 1. self-test first: authority rests on tonight's measured recall.
-    recalls = run_self_test(ladder, HEALTH_DATA_DIR, seed=seed)
+    # I02 HC-BOUNDARY (2026-10-02): the drills run in a TEMPORARY root. They
+    # were handed the live health root, so `drill_alive` recorded its twenty
+    # synthetic samples into the estate's own liveness baselines every night
+    # (681 `drill.stage` samples by 2026-10-02). The recall still lands in
+    # the live ladder — that is the ladder's job; the drill's scratch does not.
+    with tempfile.TemporaryDirectory(prefix="health_selftest_") as drill_root:
+        recalls = run_self_test(ladder, drill_root, seed=seed)
     # H12a run-history feed (2026-09-09, addendum 234): the floor's
     # revocation observable was never accumulating — record_run had no
     # caller, so "zero false alarms over N runs" could never be earned

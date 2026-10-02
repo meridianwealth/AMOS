@@ -55,20 +55,37 @@ class MonitorResult:
 
 class MonitorContext:
     """Loaded once per run; monitors share the cache. ``now`` is the epoch
-    the runner read ONCE at its edge; ``run_on`` the ISO date."""
+    the runner read ONCE at its edge; ``run_on`` the ISO date.
+
+    I02 HC-BOUNDARY (2026-10-02), two things:
+
+    * ``health_root`` left at its default now sits UNDER ``root``. It used
+      to be the working-directory-relative ``data/health`` whatever ``root``
+      was, so a context pointed at a copy of the estate still read and wrote
+      the LIVE baselines and charts. For the nightly (``root="."``) the
+      string is unchanged.
+    * ``read_only``: baselines and charts are judged in memory and nothing
+      is written — for a caller that evaluates a monitor against the live
+      estate without becoming one of its samples."""
 
     def __init__(self, run_on: str, now: float, root: str = ".",
-                 health_root: str = "data/health") -> None:
+                 health_root: Optional[str] = None, *,
+                 read_only: bool = False) -> None:
         self.run_on = run_on
         self.now = now
         self.root = root
+        if health_root is None:
+            health_root = ("data/health" if root == "." else
+                           os.path.abspath(os.path.join(root, "data",
+                                                        "health")))
         self.health_root = health_root
+        self.read_only = read_only
         self._cache: Dict[str, object] = {}
         #: stores whose `jsonl` read hit its limit this run — see
         #: `truncated`, and `count_rows` for the counting route that
         #: cannot truncate.
         self._truncated: set = set()
-        self.alive = AliveBaselines(root=health_root)
+        self.alive = AliveBaselines(root=health_root, read_only=read_only)
         self._chart_path = os.path.join(health_root,
                                         "productive_baselines.json")
         self._charts: Dict[str, List[float]] = {}
@@ -190,6 +207,8 @@ class MonitorContext:
         return isinstance(seen, list) and seen == [self.run_on]
 
     def _flush_charts(self) -> None:
+        if self.read_only:
+            return
         os.makedirs(self.health_root, exist_ok=True)
         with open(self._chart_path, "w", encoding="utf-8") as fh:
             json.dump(self._charts, fh)

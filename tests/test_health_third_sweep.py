@@ -191,8 +191,11 @@ def test_all_200_evaluate_on_the_real_repo(tmp_path):
     assert leftovers == [], leftovers
     # And against the PRODUCTION health root, where real runs have written
     # the drill receipts and ladder, the run-supplied three evaluate too.
+    # I02 HC-BOUNDARY (2026-10-02): read-only. This context recorded a
+    # 2027-epoch age into the LIVE baselines whenever a nightly had run since
+    # the last suite; evaluating the estate must not make the test a sample.
     prod = MonitorContext(run_on="2026-09-07", now=1.799e9, root=".",
-                          health_root="data/health")
+                          health_root="data/health", read_only=True)
     reg = build_registry()
     for qid in ("Q17.C1", "Q50.C1", "Q50.G1"):
         assert reg[qid](prod).outcome in (GREEN, AMBER, RED), qid

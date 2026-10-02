@@ -510,7 +510,11 @@ def run_full_assurance(run_on: str, root: str = ".",
         # .py paths their text happens to mention. Runs BEFORE the
         # work-order machine so its findings persist tonight.
         from .spec_requirements import requirements_report
-        rs, fs, meta = requirements_report(run_on, root)
+        # The table lands under THIS run's health root (I02 HC-BOUNDARY):
+        # a planted run over the real repo must not write the live one.
+        rs, fs, meta = requirements_report(
+            run_on, root,
+            out_path=os.path.join(health_root, "spec_requirements.json"))
         section_state.setdefault("findings", []).extend(fs)
         v9_lines["spec_requirements"] = meta["line"]
         v9_lines["spec_requirements_absent"] = meta["absent"]
