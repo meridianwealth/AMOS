@@ -60524,3 +60524,232 @@ FILES. `scripts/mc_meta_plants_fire.py` (new),
 `tests/test_meta_plants_fire.py` (new, 10 pins),
 `tests/test_health_third_sweep.py` (the corrected citation),
 `MILESTONE_LEDGER.md` (this addendum). No gate and no data file was modified.
+
+
+## Addendum 501 — `I31 HC-BENCHMARK`, `I03 HC-STALE-INPUT` and `I04 HC-BASELINE-PURGE` BUILT. **The benchmark's first reading: the nightly catches 3 of 45 freshly planted faults — one class of fifteen — and 1 of 15 on a seed it had never seen.** 708 of the 1,231 liveness samples were not observations of the estate and are removed on the record. And a Monte Carlo REFUTED my own ruling on the liveness check before it was built (2026-10-02)
+
+### 1. WHY THE BENCHMARK CAME FIRST
+
+Hussain, 2026-10-02, in session: *"your benchmark for now is building to make
+sure next time an error like the ones in open items pop up, you're the one who
+catches them."* That is a prospective standard, and the audit (addendum 496)
+had only a hindsight figure — 2 of 76 logged faults — which a fix design can be
+fitted to; mine was, and held on 8 of 63 claims. So the instrument is built
+before the fixes it will measure, and every later step is scored by what it
+moves.
+
+### 2. `I31 HC-BENCHMARK` — WHAT WAS BUILT
+
+**The gap (R3).** Nothing measured the checker on a fault it had not already
+been shown. Its own drills plant into a toy gate defined in the runner.
+
+**The mechanism** — `adaptive_apex/health/benchmark.py`, run by
+`scripts/run_health_benchmark.py`:
+
+1. **Every row of the fault log has a class.** Fifteen plantable classes,
+   `K01` to `K15`, and `K00` for what cannot be planted with the reason named
+   (a design that was never ruled, a measured property of a rule, a fault that
+   lives at a venue, prose). 87 logged faults: 60 in a plantable class, 27 in
+   `K00`. A new fault row with no class fails the test — the benchmark grows
+   with the log.
+2. **A planter per class writes a NEW instance** into a temporary copy of the
+   estate: a different store, field or module from every logged one, in the
+   store's own schema, with values drawn from the store's own rows and no
+   marker. The copy holds code, config, specs and stores, and by construction
+   never the secrets folder or an environment file.
+3. **The real nightly runs inside the copy** — `scripts/run_health_checker.py`
+   itself, as a subprocess whose working directory is the copy. No refactor,
+   no test double. One unplanted run takes 56 seconds and grades 927 of 941
+   receipts the same as that night's live run; the rest are time-of-day ages
+   and three inputs the first copy lacked, since added.
+4. **The judging rule.** CAUGHT is an AMBER or RED receipt, a finding or a
+   work order that NAMES the planted target and that the unplanted control did
+   not raise. Where the plant adds something, a HEALTHY TWIN is run too — the
+   same addition without the fault — and an alarm that fires on both is
+   INDISCRIMINATE, not a catch: *"it is the checker reporting that something
+   is new, not that something is wrong."*
+5. **Two halves.** Fixed seeds are a ratchet — an instance once caught must
+   stay caught, or the runner exits 2. A fresh seed drawn from the run day has
+   never been planted before, and is the figure that answers the standard.
+
+**What the mechanism does that the check does not require.** It refuses to
+credit the checker for noticing the planting: file times are preserved, and a
+rewritten store under the append-only tamper check has that check's snapshot
+re-based, because a real fault arrives through the loops' own writes and never
+as an edit to history.
+
+### 3. THE FIRST READING
+
+Run at head `f993ac3`, 56 nightly runs in temporary copies, recorded in
+`artifacts/health_benchmark/history.jsonl`:
+
+| | Planted | Caught | Indiscriminate | Missed |
+|---|---|---|---|---|
+| Fixed seeds 1 and 2 | 30 | 2 | 1 | 27 |
+| Fresh seed 20261002 | 15 | **1** | 0 | 14 |
+
+**One class of fifteen is caught, every time: a requirement the spec states
+and no code implements** (`K09`) — a finding and a work order naming the new
+ruling id, and silence on the twin whose ruling is cited in code. That is the
+spec-requirements derivation of 2026-09-18 doing what it was built for.
+
+**Fourteen classes are missed outright**, including ones with no subtlety: a
+store whose final row is torn in half (three different stores, three misses),
+a row dated two days in the future, the same station failing on each of the
+newest forty cycles, a gate whose value equals its own threshold on 2,032
+rows.
+
+**The one INDISCRIMINATE reading is the instructive one.** A new module with a
+passing test and no caller draws an orphan alarm when it lands in the
+prospecting package — and so does the same module WITH a caller. In the
+research or testing package it draws nothing at all: the capability inventory
+is scoped to two packages. So the checker cannot tell built-and-wired from
+built-and-dead anywhere.
+
+**The instrument was wrong twice while it was being built, and both were found
+by running it.** Its hygiene test caught one of its own planters writing a
+file it had not declared. And a trial graded the unbuilt-ruling plant MISSED
+when the checker was right: the plant had put the ruling id inside prose,
+which the specs' own grammar reads as a citation, not a definition. Planted as
+a definition it is caught.
+
+### 4. `I03 HC-STALE-INPUT`
+
+**The gap (R3).** Three monitors read a September universe snapshot by its
+literal name while the fabric wrote a new dated file daily (fault log CL-84).
+Nothing asked whether a dated input named in code has a newer sibling.
+
+**Built.** `adaptive_apex/health/monitors.py`: a path with a `*` in its file
+name is a dated family and resolves to its newest member by the date in its
+NAME, so the four literal reads became one derived one — components 1, 6 and
+12 now grade the snapshot of 2026-10-02 (1,205 nodes). And
+`adaptive_apex/health/stale_inputs.py`, asked nightly: every string constant
+under the code roots that is a dated path is checked for later-dated siblings.
+Before the fix it named the four literals, each with 28 newer siblings; after,
+none in 692 files.
+
+**What it does that the check does not require.** The rule that would have
+found the fault, over every code root rather than the health package.
+
+**What it does not close, and the benchmark says so.** The stale-input class
+was planted as an UNDATED store that stopped being refreshed for 35 days, and
+was missed on all three seeds: a snapshot store's liveness answer is still
+*"cadence not applicable to a versioned snapshot"*. That is a second gap of
+the same class and is a new row, `I33 HC-SNAPSHOT-FRESH`.
+
+### 5. `I04 HC-BASELINE-PURGE`
+
+**The gap (R3).** The liveness deadlines are control limits over a baseline
+file, and nothing checked that what was measured was the estate.
+
+**Built.** `adaptive_apex/health/baseline_integrity.py` — two rules about what
+a sample CAN be, neither a threshold on what it should be: a stage name the
+nightly does not record is foreign; an age above its store's lifetime, taken
+from the date on the store's own first row, is impossible. The nightly asks it
+every night. The removal itself is `scripts/purge_baseline_nonobservations.py`
+and was applied once, on the record:
+
+| Stage | Removed | Rule | Deadline before | After |
+|---|---|---|---|---|
+| the self-test's drill stage | 681 of 681 | foreign stage | 2.23 d | — |
+| component 48, the truth layer | 27 of 56 | age above a 30-day lifetime (93 to 117 days) | **321.19 d** | 0.05 d |
+
+1,231 samples became 523. The originals are byte-for-byte under
+`artifacts/health_baseline_purge_2026-10-02/` beside the purge record. The
+estate-level pin failed before the act and passes after.
+
+**Stated:** the audit's count of the test's samples was 30 by eye and is 27 by
+the rule. Three samples the same test wrote with a plausible age cannot be
+told from observations and remain.
+
+### 6. THE LIVENESS RULING, REFUTED BEFORE IT WAS BUILT
+
+Build-order ruling R-6 (self-resolved, addendum 496) said the liveness check
+should judge an observation before recording it, so that a stall cannot raise
+its own deadline. Simulated before building — 400 worlds per cell, four
+policies, healthy and stalled, daily and irregular writers, nightly runs that
+are sometimes late:
+
+| Policy | False alarms per 100 healthy nights, daily writer | Irregular writer | Stall caught |
+|---|---|---|---|
+| as built: record, then judge | 1.55 | 10.78 | 100% |
+| judge first, record always | 2.21 | 10.97 | 100% |
+| **judge first, record only what did not breach (what R-6 implied)** | **10.81** | **16.18** | 100% |
+| baseline of spacing between writes; the open gap judged, never recorded | **0.00** | **2.52** | 100% |
+
+**R-6 as I wrote it would have made the check six times noisier** — leaving
+breaches out of the baseline truncates it, and the limit ratchets down. The
+order was never the problem. The statistic is: the baseline mixes two
+quantities. The backfill seeds it with *"gaps between consecutive DISTINCT
+dates = measured update cadence in days"*, and the nightly then appends the
+store's age at half past two in the morning into the same list. An age depends
+on when the run happened; a spacing does not. That contradiction between two
+owners of one baseline is the finding (R4, clause a), and `I08` is re-scoped
+to it: the live path records what the backfill records. Cost, stated: a daily
+store's stall is flagged on the second missed day (1.8 days mean) rather than
+the first (1.1).
+
+Basis for the figures: derived from data — the simulations are
+the policy study and its two companions under `artifacts/health_benchmark/`,
+seeds in the files. The table joins two runs with different seeds: rows two
+and three are from the first study (where the as-built row read 1.65 and
+10.87), rows one and four from the third.
+
+### 7. LIMITS
+
+- One instance per class per seed. 3 of 45 is a count, not a rate.
+- The class map is my reading of 87 rows, chosen a priori.
+- Only the nightly is exercised; the five-minute watcher is not.
+- "Names the target" is a substring test on a store, field or module name.
+- A fault row added to the log without a class turns one test red for whoever
+  adds it. That is deliberate and it is a cost to the other track.
+- The stale-input rule reads string constants; a dated name assembled at run
+  time is the correct shape and is not read.
+
+### 8. THE REGISTER
+
+`I31`, `I03`, `I04` BUILT. `I33 HC-SNAPSHOT-FRESH` opened. `I08` re-scoped as
+section 6 says. The build order in the vault carries a dated section for the
+baseline and the withdrawn ruling.
+
+RULINGS: none raised. Under Hussain's 2026-10-02 delegation (*"solve the
+rulings and decisions yourself"*), standing until his confirm: **R-6 is
+WITHDRAWN on the simulation in section 6 and replaced by R-6b — the liveness
+baseline holds the spacing between writes, and the open gap is judged against
+it and never recorded.** R-2 (the purge by recorded act) is exercised, not
+changed.
+
+FILES. `adaptive_apex/health/benchmark.py`, `scripts/run_health_benchmark.py`,
+`tests/test_health_benchmark.py` (new); `adaptive_apex/health/stale_inputs.py`,
+`tests/test_health_stale_inputs.py` (new);
+`adaptive_apex/health/baseline_integrity.py`,
+`scripts/purge_baseline_nonobservations.py`,
+`tests/test_health_baseline_integrity.py` (new);
+`adaptive_apex/health/monitors.py` (the dated family);
+`scripts/run_health_checker.py` (two nightly questions);
+`artifacts/health_benchmark/` (the history row, the three simulations);
+`artifacts/health_baseline_purge_2026-10-02/` (the originals, the record); the
+two live baseline files. Vault `05-build/open-items.md` rows `I03`, `I04`,
+`I08`, `I31`, `I33`.
+
+*Dated note under addendum 500, 2026-10-02 - the suite figure the entry above
+promised:*
+
+**SUITE: 6,081 collected / 6,073 passed / 8 skipped / ZERO FAILED.** The first
+fully green full run of this session, across seven of them. The two failures
+standing an hour earlier both cleared without being touched here: the
+concurrent session's interval-aware hunt floor landed with its replacement pin
+(`tests/test_hunt_floor_interval_aware.py`), retiring the bare-504 literal test,
+and `test_l_metamorphic` did not flake on this pass - its own comment records
+that it *"flaked four times in four days and passed every time it was re-run"*,
+so a green there is the absence of a race rather than evidence of a fix.
+
+The session's own arithmetic, for the record: 5,801 collected at the first run
+this session, 6,081 now. **+280, of which 69 are the tests added here** - 14
+(F34) + 6 (F32b) + 8 (F47) + 10 (G09 evidence) + 12 (coverage) + 18
+(cost-abstain) + 9 (parity supersede and resolution identity) + 10 (the meta
+gate's own pins) - and the remaining ~211 belong to the concurrent session,
+which appended addenda 481, 486, 488 and 492-499 in the same tree over the same
+hours. **Attribution stated rather than claimed:** a collected-count delta in a
+shared tree is not evidence about one session's work, and this note exists so
+that nobody later reads 280 as mine.
