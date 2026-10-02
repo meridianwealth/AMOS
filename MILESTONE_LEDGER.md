@@ -58997,3 +58997,87 @@ defaulted so the other crosses are byte-identical);
 `tests/test_venue_fee_adapters.py` (six guards re-pointed with their reasons);
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`G18`,
 `G19`, `D07`).
+
+## Addendum 491 — **`Y03`'s DISSOLUTION WAS MY OWN FALSE CLAIM AND IS WITHDRAWN**: E2-3 needs a SESSION, and a continuous venue has none, so Kraken crypto can never satisfy it however much is collected. And the fee-normalisation prerequisite is MEASURED — kraken 3 of 3, **ibkr 0 of 12** — because the two venues have two different fee SOURCES (2026-10-02)
+
+Continues the session of addenda 471 through 490.
+
+### `Y03`: I RAISED A DISSOLUTION OFF AN UNREAD CRITERION, FOR THE THIRD TIME IN THIS ESTATE
+
+On 2026-10-01 I recorded on `Y03`'s row that its blocker *"MAY BE DISSOLVED"*
+because 103 Kraken instruments now show a p90 quoted spread of 405 bps against an
+80 bps fee — spread dominating, which is what the row's one-line blocker asked
+for. **I read that one line and not E2-3's actual criterion.** Read now, in
+`execution/intraday_spread_profile.py`, three things that summary hid:
+
+  1. **E2-3's stressor is defined against a SESSION** — open, mid-session,
+     close. That module deliberately REFUSES to label crypto observations with
+     session phases because *"a continuous venue has none of the three"*, and
+     records them on a `UTC_HOUR` basis instead. **So Kraken crypto can never
+     satisfy E2-3, however much is collected** — my 103 instruments are the
+     wrong asset class for this row, not insufficient evidence for it.
+  2. **The blocker was never materiality.** The estate already holds **51,044
+     timestamped quotes with a real spread on every one** — but from COINBASE, a
+     venue Apex de-registered on 2026-07-29, and *"a spread observed at one
+     venue is not evidence about cost at another"*. **The 0.069-0.622 bps I
+     cited as evidence that spread is immaterial is coinbase's pooled hourly p99
+     RANGE — 9.0x of genuine structure**, which is the opposite of what I used
+     it to say.
+  3. **Wiring an observed spread into a resolved cost is a GOVERNANCE act**,
+     already ruled in `runtime/spread_monitor.py`'s `KNOWN_GAPS`: *"the
+     registry's whole discipline is that a cost figure comes from a dated,
+     measured schedule and never from a live reading."*
+
+**AND THAT MODULE NAMES THIS EXACT ERROR, having been written after two prior
+instances:** *"This is the second finding raised on an unread primary source,
+after #55. The rule from that one — read the clause that sets the criterion
+before raising a finding about it — applies to data files too."* **Mine is the
+third, and it is recorded here rather than quietly corrected**, because the
+pattern is the finding: a row's one-line blocker is a POINTER to a criterion,
+never the criterion.
+
+**What `Y03` actually needs:** matched-venue INTRADAY observations on an
+instrument whose venue HAS a session. That rules out crypto entirely and leaves
+equities — where IBKR grades DELAYED and frozen, and EODHD is a different venue
+from the one we would trade. **The same entitlement wall as `Y02`'s equity
+half**, which is a more useful thing to know than a false dissolution.
+
+### THE FEE-NORMALISATION PREREQUISITE, MEASURED RATHER THAN ASSUMED
+
+Addendum 488's break-test killed my three-stage plan on coverage: *"two measured
+pairs cannot normalise ten schedules"*. Measured properly across all fifteen:
+
+      kraken    3 of 3 schedules have an account-MEASURED fee
+      ibkr      0 of 12
+
+**And the reason is not that nobody has run the measurement — it is that the two
+venues have two different fee SOURCES, which the plan did not distinguish:**
+
+  * **kraken** — the account's own `TradeVolume` response, per pair, bitemporal
+    through `account_fee_state.rung_as_of`. This is a MEASUREMENT of what this
+    account is charged, and it is the source the normalisation wants.
+  * **ibkr** — IBKR's PUBLISHED tier schedule, which is primary-source grade A
+    provenance but is not account-measured, and lives in code comments rather
+    than in any store. Today's what-if previews reached only the **MINIMUM**
+    commission (ISUS 1.06 USD flat at every notional the preview accepted; AMD
+    0.36 USD at 1.625 shares, confirming the registered per-share schedule).
+    **Every order large enough to reveal the RATE was refused**, so the rate
+    remains unmeasured for both IBKR instruments.
+
+So the fee's single source is **two sources, one per venue** — an
+account-measured ledger and a declared published-tier table — and a
+normalisation that wired only `rung_as_of` would have left 12 of 15 schedules on
+the literal while appearing to centralise. **That is the duplication it was meant
+to remove, hidden behind a lookup.**
+
+**NOT BUILT, deliberately.** The remaining work is a design act — declaring a
+published-tier source with its own provenance and dates — and not the re-read
+this group was scoped to. Filed rather than half-wired.
+
+RULINGS: none raised. **`Y03`'s false dissolution is withdrawn on its own row**
+and the row returns to OPEN with its real criterion recorded, which is stronger
+than it was before: it now names what would satisfy it and why crypto cannot.
+
+FILES. vault `05-build/open-items.md` (`Y03`'s blocker replaced with the real
+criterion and the withdrawal stated); `MILESTONE_LEDGER.md` (this addendum). **No
+code changed** — this addendum withdraws a claim and records a measurement.
