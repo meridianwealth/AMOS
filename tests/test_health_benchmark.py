@@ -158,7 +158,9 @@ def estate(tmp_path):
             "data/prospecting/targeting_table.json": {
                 "generated_on": "2026-10-01", "row_count": 2, "rows": [1, 2]},
             "data/prospecting/screen_buckets.json": {"store_version": 1},
-            "data/daemon/tester.pid.json": {"pid": 1, "started_at": 1.0}}.items():
+            "data/daemon/tester.pid.json": {
+                "pid": 1, "started_at": 1.0, "script": "scripts/loop_tester.py",
+                "source_fp": "0123456789abcdef"}}.items():
         p = root / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(obj, indent=1), encoding="utf-8")
@@ -216,9 +218,11 @@ def test_a_plant_changes_only_what_it_declares_and_carries_no_marker(
     assert p.klass == klass and p.tokens and all(p.tokens)
     assert not any(tok in rel for rel in p.files for tok in bm.LOGGED[klass]), (
         "a plant on a LOGGED instance is hindsight")
+    # K07's instance IS a new field, and it is the one it declares.
+    allowed = {p.tokens[0][0]} if klass == "K07" else set()
     for rel in changed & set(before):
         # no new field: a marker key would let a checker recognise the plant
-        assert _keys(estate, rel) <= keys_before[rel], rel
+        assert _keys(estate, rel) - allowed <= keys_before[rel], rel
         if klass not in ("K04", "K13"):
             assert after[rel][1] == before[rel][1], f"{rel}: file time moved"
     blob = "".join((estate / rel).read_text(encoding="utf-8", errors="replace")
@@ -237,8 +241,17 @@ def test_the_healthy_twin_is_the_same_addition_without_the_fault(
     twin = bm.plant(klass, str(other), 1, "2026-10-02", 1.79e9, benign=True)
     assert twin.benign and not fault.benign
     assert fault.tokens == twin.tokens
-    assert set(fault.files) < set(twin.files), (
-        "the twin is the fault's addition plus the thing that makes it healthy")
+    if klass == "K07":
+        # the same two files; the twin's script also holds the reader
+        assert set(fault.files) == set(twin.files)
+        field = fault.tokens[0][0]
+        reads = f'row.get("{field}")'
+        assert reads in (other / "scripts" / "loop_tester.py").read_text()
+        assert reads not in (estate / "scripts" / "loop_tester.py").read_text()
+    else:
+        assert set(fault.files) < set(twin.files), (
+            "the twin is the fault's addition plus the thing that makes it "
+            "healthy")
 
 
 def test_a_class_with_no_target_is_not_planted_never_a_miss(tmp_path):
@@ -341,3 +354,26 @@ def test_the_recorded_history_holds_no_regression():
             HISTORY.read_text(encoding="utf-8").splitlines() if line.strip()]
     assert rows, "the history file is empty"
     assert rows[-1]["regressions"] == [], rows[-1]["regressions"]
+
+
+def test_a_constant_field_is_planted_from_some_point_on_and_history_is_untouched(estate):
+    """Planter v2: the logged faults of this class never un-vary history."""
+    path = estate / "data" / "tester" / "telemetry.jsonl"
+    was = [json.loads(line) for line in path.read_text().splitlines()]
+    for seed in range(1, 12):
+        p = bm.plant("K02", str(estate), seed, "2026-10-02", 1.79e9)
+        if p.files == ("data/tester/telemetry.jsonl",):
+            break
+    now = [json.loads(line) for line in path.read_text().splitlines()]
+    changed = [i for i, (a, b) in enumerate(zip(was, now)) if a != b]
+    assert changed and min(changed) >= len(was) - 40
+    assert len({r["capacity_signal"] for r in now[-40:]}) == 1
+    assert len({r["capacity_signal"] for r in now[:-40]}) == 2
+
+
+def test_a_loop_on_old_code_is_planted_as_a_changed_file_in_its_own_closure(estate):
+    """Planter v2: the logged fault is changed code, not changed config."""
+    p = bm.plant("K13", str(estate), 1, "2026-10-02", 1.79e9)
+    assert p.files == ("scripts/loop_tester.py",)
+    assert (estate / "scripts" / "loop_tester.py").stat().st_mtime == 1.79e9
+    assert not any(f.startswith("config/") for f in p.files)

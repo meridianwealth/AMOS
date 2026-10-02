@@ -193,9 +193,12 @@ CHANGES: Tuple[Registered, ...] = (
         (True, "silent unless a restart was missed"),
         adjacent_by_hand=(True, "one event of this class on record; nothing "
                                 "adjacent, stated"),
-        prospective_by_hand=(True, "live, unplanned: the six loops read AMBER "
-                                   "minutes after the walker changed and GREEN "
-                                   "after the manager's next cycle")),
+        prospective_by_hand=(True, "two closure files it had never been "
+                                   "shown, drawn by seeds 201 and 202, both "
+                                   "named (addendum 504); and live, unplanned: "
+                                   "AMBER on six loops minutes after the "
+                                   "walker changed, GREEN after the manager's "
+                                   "next cycle")),
     Registered(
         _c("I20", "relations between stores", "benchmark second reading: "
            "disagreeing owners, orphan ids, units that never came out",

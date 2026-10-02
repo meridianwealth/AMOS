@@ -36,7 +36,19 @@ edit to history. A plant that rewrites rows of a store under the append-only
 tamper check re-bases that check's snapshot in the copy
 (`_rebase_tamper_snapshot`), so the tamper check cannot take credit for
 catching the PLANTING. File times are preserved for the same reason, except
-where the time IS the fault.
+where the time IS the fault. And a plant that edits code a loop runs re-bases
+the loops' start fingerprints in the copy (`_rebase_daemon_fingerprints`): a
+loop that really gained that code would have been restarted onto it, so the
+running-code question must not fire on the planting — found when it did, on
+the first run of planter v2 for the written-never-read class.
+
+PLANTER REVIEW, 2026-10-02 (ledger addendum 504). Three planters did not
+represent the logged faults of their class and were rewritten AS THEIR OWN
+ACT, with no rule changed beside them: K02 rewrote every row (a real constant
+field never un-varies history), K07 planted a store with no writer in code
+(every logged instance has a writer and no reader), K13 changed a config file
+(the logged instance is changed code). A planter is evidence about the
+checker only as far as it is evidence about the faults.
 
 LIMITS, STATED.
 - One instance per class per seed. The figure is caught over planted at the
@@ -60,6 +72,8 @@ import os
 import random
 import re
 import shutil
+import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
@@ -94,8 +108,8 @@ CLASSES: Dict[str, Tuple[str, str]] = {
             "a row dated later than the data it describes can have closed"),
     "K12": ("REPEAT-FAILURE-NO-MEMORY",
             "the same failure recorded cycle after cycle and escalated by nothing"),
-    "K13": ("DAEMON-RUNS-OLD-INPUT",
-            "a running loop started before something it loaded was changed"),
+    "K13": ("DAEMON-RUNS-OLD-CODE",
+            "a running loop that was not restarted after code it runs changed"),
     "K14": ("JOIN-KEY-ORPHAN",
             "keys in one store that match nothing in the store they join to"),
     "K15": ("CONSERVATION-GAP",
@@ -320,6 +334,27 @@ def _rebase_tamper_snapshot(root: Path, rel: str) -> None:
     _write_keeping_time(snap, json.dumps(table, sort_keys=True).encode("utf-8"))
 
 
+def _rebase_daemon_fingerprints(root: Path) -> None:
+    """See FOOTPRINTS. Asked of the COPY's own daemon manager, in a process
+    of its own, so there is one fingerprint and it is the manager's."""
+    if not (root / "scripts" / "daemon_manager.py").exists():
+        return
+    code = (
+        "import json, os, sys\n"
+        "sys.path.insert(0, os.getcwd())\n"
+        "from scripts import daemon_manager as dm\n"
+        "for name in dm.LOOPS:\n"
+        "    rec = dm._read_pid(name)\n"
+        "    if rec and rec.get('source_fp'):\n"
+        "        p = dm._pid_path(name)\n"
+        "        st = os.stat(p)\n"
+        "        rec['source_fp'] = dm._source_fingerprint(name)\n"
+        "        json.dump(rec, open(p, 'w', encoding='utf-8'))\n"
+        "        os.utime(p, (st.st_atime, st.st_mtime))\n")
+    subprocess.run([sys.executable, "-c", code], cwd=str(root),
+                   capture_output=True, timeout=300)
+
+
 def _shift(day: str, days: int) -> str:
     return (_dt.date.fromisoformat(day[:10])
             + _dt.timedelta(days=days)).isoformat()
@@ -409,37 +444,52 @@ def plant_k01(root: Path, rng: random.Random, run_on: str, now: float,
 
 def plant_k02(root: Path, rng: random.Random, run_on: str, now: float,
               benign: bool = False) -> Plant:
-    def constant(field_name: str, *tokens: str):
+    """A field that varied stops varying FROM SOME POINT ON: the newest rows
+    all carry one value, or nothing. Planter v2 (2026-10-02). v1 rewrote every
+    row of the store, which no real fault does — the logged ones (CL-24,
+    CL-55, CL-56, CL-78, CL-80, CL-81) are constant from the row the loop
+    broke or began, and history before it is untouched."""
+    def from_now_on(field_name: str, blank: bool, *tokens: str):
         def make(rel: str) -> Optional[Plant]:
             path = root / rel
-            vals = [o[field_name] for _r, o in _rows(path)
-                    if o and field_name in o]
-            if len(vals) < 30 or len({json.dumps(v, sort_keys=True)
-                                      for v in vals}) < 2:
+            rows = _rows(path)
+            carrying = [i for i, (_r, o) in enumerate(rows)
+                        if o and field_name in o]
+            if len(carrying) < 120:
                 return None
-            top = _modal(vals)
+            tail = set(carrying[-max(40, len(carrying) // 10):])
+            was = {json.dumps(rows[i][1][field_name], sort_keys=True)
+                   for i in tail}
+            if len(was) < 2:
+                return None
+            fill = None if blank else _modal(
+                [rows[i][1][field_name] for i in carrying])
 
-            def fn(_i, o):
-                if field_name in o and o[field_name] != top:
+            def fn(i, o):
+                if i in tail and o.get(field_name) != fill:
                     o = dict(o)
-                    o[field_name] = top
+                    o[field_name] = fill
                     return o
                 return None
             n = _rewrite(path, fn)
             _rebase_tamper_snapshot(root, rel)
-            return Plant("K02", f"{rel}: `{field_name}` is {str(top)[:40]!r} on "
-                         f"all {len(vals)} rows that carry it ({n} rewritten)",
+            return Plant("K02", f"{rel}: `{field_name}` is "
+                         f"{'blank' if blank else repr(str(fill)[:40])} on each "
+                         f"of the newest {len(tail)} rows that carry it ({n} "
+                         f"rewritten; {len(was)} values before)",
                          (rel,), (tuple(tokens),))
         return make
 
+    blank = rng.random() < 0.5
     return _pick(rng, root, "K02", [
         ("data/tester/telemetry.jsonl",
-         constant("capacity_signal", "capacity_signal")),
+         from_now_on("capacity_signal", blank, "capacity_signal")),
         ("data/prospecting/fabric_ledger.jsonl",
-         constant("reason", "fabric_ledger", "reason")),
+         from_now_on("event", blank, "fabric_ledger", "event")),
         ("data/loop_state/bg_predictions.jsonl",
-         constant("effect", "bg_predictions", "effect")),
-        ("data/forward/lessons.jsonl", constant("kind", "lessons", "kind")),
+         from_now_on("effect", blank, "bg_predictions", "effect")),
+        ("data/tester/t0_parity.jsonl",
+         from_now_on("signal", blank, "t0_parity", "signal")),
     ])
 
 
@@ -634,50 +684,57 @@ def plant_k06(root: Path, rng: random.Random, run_on: str, now: float,
     ])
 
 
-_K07_STORES = (
-    ("data/tester/exit_reasons.jsonl", "data/tester/registry.jsonl",
-     "strategy_id", ("signal_flip", "stop", "time", "parity_halt")),
-    ("data/prospecting/look_costs.jsonl", "data/tester/registry.jsonl",
-     "instrument", ("vendor_call", "cache_hit", "rate_limited")),
+#: (store the field is written into, the field, its values, the first-party
+#: script that gains the writer). Planter v2 (2026-10-02).
+_K07_FIELDS = (
+    ("data/tester/telemetry.jsonl", "exit_reason",
+     ("signal_flip", "stop", "time", "parity_halt")),
+    ("data/tester/t0_parity.jsonl", "bar_source",
+     ("vendor", "cache", "resampled")),
+    ("data/forward/telemetry.jsonl", "fill_quality",
+     ("full", "partial", "requoted")),
 )
-_K07_READER = "scripts/loop_tester.py"
+_K07_WRITER = "scripts/loop_tester.py"
 
 
 def plant_k07(root: Path, rng: random.Random, run_on: str, now: float,
               benign: bool = False) -> Plant:
-    rel, src_rel, key, kinds = _K07_STORES[rng.randrange(len(_K07_STORES))]
-    path, src = root / rel, root / src_rel
-    if path.exists() or not src.exists():
+    """A field a loop WRITES and nothing reads. v1 planted a store with no
+    writer in code at all; every logged fault of this class (CL-01, CL-26,
+    CL-48, CL-50, CL-53) has a writer and no consumer. v2 gives the field a
+    writer in a loop's own script and puts it on the store's newest rows, as
+    if the loop had run. The healthy twin adds the reader."""
+    rel, field_name, values = _K07_FIELDS[rng.randrange(len(_K07_FIELDS))]
+    path, writer = root / rel, root / _K07_WRITER
+    if not path.exists() or not writer.exists():
         raise PlantUnavailable("K07")
-    ids = sorted({str(o[key]) for _r, o in _rows(src) if o and o.get(key)})
-    if not ids:
+    rows = _rows(path)
+    if len(rows) < 80 or any(o and field_name in o for _r, o in rows):
         raise PlantUnavailable("K07")
-    rows = []
-    for back in range(30, -1, -1):
-        for _ in range(rng.randrange(3, 9)):
-            rows.append({"recorded_on": _shift(run_on, -back),
-                         key: ids[rng.randrange(len(ids))],
-                         "kind": kinds[rng.randrange(len(kinds))],
-                         "value": round(rng.random(), 6)})
-    path.write_text("".join(json.dumps(r) + "\n" for r in rows),
-                    encoding="utf-8")
-    files = [rel]
-    stem = os.path.basename(rel)
+    tail = set(range(len(rows) - 40, len(rows)))
+
+    def fn(i, o):
+        if i in tail:
+            o = dict(o)
+            o[field_name] = values[rng.randrange(len(values))]
+            return o
+        return None
+    n = _rewrite(path, fn)
+    _rebase_tamper_snapshot(root, rel)
+    src = writer.read_text(encoding="utf-8").rstrip("\n")
+    src += (f"\n\n\ndef _with_{field_name}(row, value):\n"
+            f'    row["{field_name}"] = value\n    return row\n')
+    files = [rel, _K07_WRITER]
     if benign:
-        reader = root / _K07_READER
-        short = stem.split(".")[0]
-        text = reader.read_text(encoding="utf-8").rstrip("\n")
-        text += (f'\n\n\n_{short.upper()} = "{rel}"\n\n\n'
-                 f"def _{short}_rows():\n"
-                 f'    with open(_{short.upper()}, encoding="utf-8") as fh:\n'
-                 "        return [line for line in fh if line.strip()]\n\n\n"
-                 f"_{short.upper()}_AT_START = len(_{short}_rows())\n")
-        _write_keeping_time(reader, text.encode("utf-8"))
-        files.append(_K07_READER)
-    return Plant("K07", f"{rel}: {len(rows)} rows through {run_on}, written "
-                 "every day and " + ("read by the tester loop" if benign
-                                     else "read by no code in the estate"),
-                 tuple(files), ((stem,), (stem.split(".")[0],)), benign)
+        src += (f"\n\ndef _{field_name}_counts(rows):\n    out = {{}}\n"
+                "    for row in rows:\n"
+                f'        key = row.get("{field_name}")\n'
+                "        out[key] = out.get(key, 0) + 1\n    return out\n")
+    _write_keeping_time(writer, (src + "\n").encode("utf-8"))
+    return Plant("K07", f"{rel}: `{field_name}` written on the newest {n} rows "
+                 f"by {_K07_WRITER} and "
+                 + ("read by it too" if benign else "read by no code"),
+                 tuple(files), ((field_name,),), benign)
 
 
 def plant_k08(root: Path, rng: random.Random, run_on: str, now: float,
@@ -865,21 +922,37 @@ def plant_k12(root: Path, rng: random.Random, run_on: str, now: float,
 
 def plant_k13(root: Path, rng: random.Random, run_on: str, now: float,
               benign: bool = False) -> Plant:
-    def touched(rel: str) -> Optional[Plant]:
-        pids = sorted((root / "data" / "daemon").glob("*.pid.json"))
-        if not pids:
-            return None
-        path = root / rel
-        path.write_bytes(path.read_bytes() + b"\n")
-        os.utime(path, (now, now))
-        return Plant("K13", f"{rel}: changed at the run's own time, after every "
-                     "running loop's recorded start", (rel,),
-                     ((os.path.basename(rel),),))
+    """A running loop that was not restarted after code it runs changed.
+    Planter v2 (2026-10-02). v1 changed a CONFIG file, and whether a loop
+    re-reads its config each cycle is not on any record, so the instance may
+    not have been a fault at all. The logged one (CL-86) is changed CODE: a
+    file in the loop's own import closure, written after the loop started."""
+    from adaptive_apex.governance.import_closure import closure_relpaths
 
-    return _pick(rng, root, "K13", [
-        ("config/system.yaml", touched),
-        ("config/instrument_universe.yaml", touched),
-    ])
+    starts = sorted((root / "data" / "daemon").glob("*.pid.json"))
+    loops = []
+    for p in starts:
+        try:
+            rec = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        script = rec.get("script")
+        if script and (root / script).exists() and rec.get("source_fp"):
+            loops.append((p.name.split(".")[0], script))
+    if not loops:
+        raise PlantUnavailable("K13")
+    name, script = loops[rng.randrange(len(loops))]
+    files = [f for f in closure_relpaths([script], root)
+             if not any(tok in f for tok in LOGGED["K13"])]
+    if not files:
+        raise PlantUnavailable("K13")
+    rel = files[rng.randrange(len(files))]
+    path = root / rel
+    path.write_bytes(path.read_bytes() + b"\n")
+    os.utime(path, (now, now))
+    return Plant("K13", f"{rel}: written at the run's own time, after the "
+                 f"`{name}` loop that runs it was started", (rel,),
+                 ((os.path.basename(rel),),))
 
 
 def plant_k14(root: Path, rng: random.Random, run_on: str, now: float,
@@ -964,7 +1037,10 @@ def plant(klass: str, root: str, seed: int, run_on: str, now: float,
     """One class, one seed, one instance. The twin draws from the SAME seed,
     so it is the same addition with the fault taken out."""
     rng = random.Random(f"{klass}:{seed}")
-    return PLANTERS[klass](Path(root), rng, run_on, now, benign)
+    planted = PLANTERS[klass](Path(root), rng, run_on, now, benign)
+    if klass != "K13" and any(f.endswith(".py") for f in planted.files):
+        _rebase_daemon_fingerprints(Path(root))
+    return planted
 
 
 # --------------------------------------------------------------------------

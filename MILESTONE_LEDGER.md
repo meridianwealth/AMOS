@@ -61164,3 +61164,77 @@ it now stands was run end to end in a temporary copy before the commit: 965
 receipts, exit 0, each of the twelve new questions answering — three door
 questions AMBER on the four logged faults, the every-store pass UNMEASURED in
 shadow, the other eight GREEN.
+
+## Addendum 504 — `I35 HC-PLANTER-REVIEW`: three of the benchmark's planters did not represent the faults they stood for, and are rewritten as their own act. On never-planted seeds the result is one class newly caught and two honestly missed — **and the rewrite exposed a way the benchmark was about to flatter the checker** (2026-10-02)
+
+### 1. WHY THIS IS ITS OWN ACT
+
+A planter is evidence about the checker only as far as it is evidence about
+the faults. Changing one in the same act as a rule that would catch it is
+changing the check to fit the build, which R3 forbids. So nothing the checker
+asks is changed here — only `adaptive_apex/health/benchmark.py`, its tests, and
+one line of evidence in the gate's register.
+
+### 2. THE THREE, EACH AGAINST THE FAULT LOG
+
+| Class | What v1 planted | What the logged faults are | v2 |
+|---|---|---|---|
+| constant field | every row of a store rewritten to one value | CL-24, 55, 56, 78, 80, 81 — a field constant from the row the loop began or broke; history before it untouched | the newest tenth of the rows (at least forty) carry one value, or nothing |
+| written, never read | a new store with no writer anywhere in code | CL-01, 26, 48, 50, 53 — a writer in code, and no consumer | a field gains a writer in a loop's own script and sits on the store's newest rows; the healthy twin adds the reader |
+| loop on old code | a changed CONFIG file | CL-86 — changed code in the loop's closure | a file drawn from a running loop's own import closure, written after its start |
+
+The first matters most. A rule that caught v1 by noticing a field's distinct
+values SHRINK would have been catching the planting — an append-only store
+cannot lose a value — and would have scored five of five on a fault that
+never looks like that.
+
+### 3. THE RESULT, ON SEEDS 201 AND 202 (NEVER PLANTED BEFORE)
+
+| Class | v2, two unseen seeds |
+|---|---|
+| loop on old code | **caught 2 of 2** — the running-code question names the file |
+| constant field | missed 2 of 2 — no rule exists for it yet (`I18`) |
+| written, never read | missed 2 of 2 — it needs function-level reach (`I19`) |
+
+### 4. WHAT THE REWRITE EXPOSED
+
+On its first run the written-never-read plant read NOTICED, not missed: the
+running-code question went AMBER. Not because it saw an unread field — because
+the plant had edited a script a loop runs, so the loop's start fingerprint no
+longer matched. That is the PLANTING being detected. In the real fault the
+loop would be running that code. So a plant that edits code a loop runs now
+re-bases the loops' start fingerprints in the copy, through the copy's own
+daemon manager, the way a rewritten store already re-bases the tamper
+snapshot. Re-run, the class reads missed. Had it stood, the next reading
+would have credited the checker for a class it cannot see.
+
+### 5. THE GATE'S REGISTER
+
+The running-code change (`I05`) gains its unseen evidence: two closure files
+it had never been shown, both named. It stays answered by hand rather than
+from the benchmark's record, because the record's earlier instances of that
+class are v1's config files, which this addendum says were not the fault.
+
+### 6. LIMITS
+
+- v2's constant-field plant still rewrites the newest rows in place; a real
+  loop would have written them that way. The tamper snapshot is re-based.
+- Three planters were reviewed because three were found. The other twelve
+  were not re-examined against the log line by line.
+- History keeps v1's rows. The ratchet compares identical instances only, so
+  they neither help nor hurt a later reading.
+
+### 7. THE REGISTER
+
+`I35 HC-PLANTER-REVIEW` opened and BUILT in this act.
+
+RULINGS: none raised, none self-resolved. The separation applied is R3's own.
+
+FILES. `adaptive_apex/health/benchmark.py`, `tests/test_health_benchmark.py`,
+`adaptive_apex/health/detector_changes.py`; the benchmark history. Vault
+`05-build/open-items.md` row `I35`.
+
+*Dated note, 2026-10-02, same day — the suite, run AFTER this addendum was
+appended.* **6,167 collected — 6,160 passed, 7 skipped, 0 failed.** The delta
+from addendum 503's 6,165 is the two planter tests added; the benchmark test
+file holds 18 test functions where it held 16, none removed.
