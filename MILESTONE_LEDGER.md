@@ -61661,3 +61661,81 @@ to `PRICED` (addendum 487), on `fold_samples` retaining the dispersion (485),
 and on `can_answer_r6 = 38` (487) - and its own independent `measured_band` run
 returned 38 resolved and 67 unresolved, matching that figure from the other
 direction.
+## Addendum 510 — the estate's OWN DECAY RATE, item 3 of the edge scope note: it cannot be measured per strategy within any useful horizon — an anytime-valid monitor on daily P&L flags an edge that has died outright 7% of the time in 500 forward bars (2% false alarms) — Falck-Rej-Thesmar's overfitting predictors transposed to a single-instrument grid separate the spurious and decaying from the genuine at AUC 0.56–0.63 on 80 good-looking sealed-plant cells (marginal against a shuffle at 0.58) and cannot see a decay that begins after the dev window by construction, and the estate's fourteen real passes show a holdout BETTER than dev on nine (mean discount ratio above one), which is CL-59's contamination and not evidence; the decay rate is measurable only the way FRT measure it, pooled across many strategies' true reserved windows, which the estate does not yet have (2026-10-02)
+
+**SUITE: unchanged from 447 — no test file touched; one script, five artifacts.**
+
+Hussain: "keep going" on the edge scope note's item 3 — "the estate's own decay rate is unmeasured — the
+hunt (481) assumed decay a priori; Falck-Rej-Thesmar's stability predictors and Wang-Ramdas's terminal-
+wealth e-value were handed over in 489 and nothing computes them."
+
+**Research (A).** Falck, Rej & Thesmar 2021/2022 (read in full, 489): post-publication Sharpe drops 43%;
+the in-sample t-stat "is only a weak predictor of performance decay"; what predicts are OVERFITTING
+measures — the log quantile span (their eq. 10), the deviation from the best quantile, complexity
+dummies, minus months in sample, the log subset std (drop a random 10% of the pool, 100 times) and the
+diff SR with the top 0.1% of contributions dropped (Broderick et al. 2020); publication date alone 30%
+of the variance of decay, the overfitting set another 15%. McLean & Pontiff 2016 (58%). Waudby-Smith &
+Ramdas 2024 (betting e-processes, predictable plug-in bets, anytime-valid); Ramdas et al. 2023 with the
+three conditions of 489; Wang & Ramdas 2022 (terminal wealth as an e-value).
+
+**Transposition, stated.** FRT's predictors are cross-sectional over stocks; a single-instrument rule has
+a parameter GRID and DAYS. Log grid span = ln(std of the dev Sharpe over the family's own grid / |dev
+Sharpe at the default|); deviation from best = best grid Sharpe minus the default's; subset std = std of
+the dev Sharpe over 30 draws dropping a random 10% of dev days; drop-top = the dev Sharpe minus the Sharpe
+with the top 0.1% of daily contributions removed; t_IS; trades. Outcome = holdout Sharpe and the shortfall
+(dev minus holdout); FRT's own filter, dev Sharpe > 0.3. `scripts/mc_decay_predictors.py`.
+
+**Leg A — the sealed plants (454: 24 singles × 4 families; 459: 54 bucket members × 2 families; 204
+cells; truth opened at score).** 80 cells look good in dev (Sharpe > 0.3): 58 genuine, 12 spurious, 10
+DECAY. Mean holdout Sharpe 0.52 / −0.08 / 0.06; mean shortfall 0.18 / 0.58 / 0.69 — the holdout
+separates them, as it must. The predictors, AUC for spurious-or-decay against genuine: log grid span
+0.63, drop-top 0.61, deviation from best 0.60, subset std 0.56, trades 0.52, **dev Sharpe 0.41 and its t
+0.41** — among cells that look good, a HIGHER dev Sharpe is slightly more likely genuine, FRT's "weak
+predictor" confirmed and a touch inverted; Spearman of dev Sharpe with the shortfall +0.39 is regression
+to the mean. An in-sample OLS of the shortfall on all seven reads R² 0.25 and is a reading. **The plant,
+RED, is the honest bound:** with the truth labels shuffled the largest |AUC − 0.5| is 0.08, so the best
+predictor's 0.63 is 0.05 beyond what a shuffle produces at this n. And the DECAY class is the point: a
+decay that begins AFTER the dev window (the plant's own definition, and the literature's — decay is
+post-publication) leaves nothing in the dev window for any predictor to read; what the predictors can
+flag is OVERFITTING, which is a different failure the judge's doors already address.
+
+**Leg B — the estate's fourteen real passes (CL-57's list), dev the first 75% of each cached series,
+holdout the reserved last 25%.** Dev Sharpe 0.34–0.92; holdout 0.40–1.11; the holdout is BETTER than dev
+on nine of fourteen, the mean shortfall −0.17. This is not "no decay": CL-59 records that the sixteen
+families were chosen after the sessions had seen the full histories, so the reserved window is
+`window-contaminated` and a discount ratio above one is what selection on the holdout looks like. The
+estate's pooled discount ratio is therefore UNMEASURED today, not measured at one.
+
+**Leg C — the forward monitor.** A one-sided betting e-process against "the forward mean is at least
+half the dev mean", on daily strategy returns at σ 1%, flag at E ≥ 20 (α 0.05), 300 reps: dev Sharpe
+1.0 intact, flagged within 500 bars **2.0%** (the false alarm); the edge dead at once, **7.0%**, median
+47 bars among the flags; half-life 100 bars, 3.0%; dev Sharpe 0.5: 1.7% / 4.7% / 2.7%. Anytime-validity
+holds (the false alarm is under α) and the power is nil, by arithmetic: the daily mean at Sharpe 1 is
+0.063σ, the shift to be detected 0.031σ, and n ≈ (z/0.031)² ≈ 10⁴ bars. Two years of daily P&L cannot
+tell a dead edge from a live one on one strategy; 30 trades (CL-57's floor) cannot either. This is
+Carver's and Harvey-Liu's arithmetic, now measured on the estate's own scale.
+
+**The finding, one sentence.** The estate's decay rate is not a per-strategy quantity it can measure:
+it is a POOLED quantity (FRT's regression across sixty factors is the method) over many strategies'
+TRUE reserved windows, which exist only once CL-59's reservation rule and CL-57's replay are built — so
+481's decay assumption stays a priori, and the forward monitor's job is the live flag with its stated
+power, never a verdict.
+
+**What is added to the recommendation (CL-77 and the forward book):**
+  - every pass carries FRT's two cheapest readings as READINGS (log grid span, drop-top; AUC 0.6, never a
+    gate) and the e-process monitor on its forward P&L with the flag's power stated beside it;
+  - the pooled discount ratio (holdout Sharpe over dev Sharpe across all passes with a true reserved
+    window) is the estate's decay measurement, reported with its n and refused below n 30, first
+    computable after CL-57/CL-59;
+  - 481's per-phase decay p 0.3 and 486's discount are re-stated a priori until that number exists.
+
+**Not measured, stated.** 204 plant cells with three classes; the real leg is n 14 on a contaminated
+window; the monitor is simulated at one σ and two Sharpes with t5 innovations; FRT's complexity and
+sample-length predictors have no variation across our cells and were not scored.
+
+RULINGS: none resolved; none new.
+
+FILES. `scripts/mc_decay_predictors.py` (new); `artifacts/mc_decay_predictors.json`,
+`artifacts/mc_decay_predictors_plant_shuffle.json`, `artifacts/mc_decay_predictors_real.json`,
+`artifacts/mc_decay_predictors_monitor.json`, `data/plants/decay_predictors_20261002.jsonl` (new);
+`MILESTONE_LEDGER.md` (this addendum).
