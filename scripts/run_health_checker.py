@@ -349,6 +349,12 @@ def main() -> int:
     from adaptive_apex.health.repeat_failure import repeat_failure_receipt
     receipts.append(repeat_failure_receipt(run_on))
 
+    # 6j. I19 HC-REACH (2026-10-02): a module or a function that has joined
+    # what nothing running reaches. The backlog is recorded, not re-alarmed.
+    from adaptive_apex.health.reach import reach_receipt
+    receipts.append(reach_receipt(
+        run_on, shadow="HC.reach" in in_shadow)[0])
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

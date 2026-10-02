@@ -316,21 +316,35 @@ def _store_rows(repo: Path, rel: str) -> int:
 
 def grade_all(reqs: Sequence[Requirement], *, code_hits: Mapping[str, List[str]],
               test_hits: Mapping[str, List[str]], closure: set,
-              ledger_rows: Mapping[str, int]) -> List[dict]:
+              ledger_rows: Mapping[str, int],
+              closure_files: Optional[set] = None) -> List[dict]:
+    """I12 HC-WIRED-REACH (2026-10-02). WIRED means REACHED: cited in a
+    module, or a script, that a standing loop's import closure holds. Two
+    things changed. A citation in ANY script used to count as reached, so a
+    one-off study that mentioned a ruling wired it; a script now counts only
+    when it is in the closure (``closure_files``). And a requirement pinned
+    by a test but reached by nothing used to grade WIRED; it is TESTED, a
+    grade of its own below WIRED — built and checked, and run by nothing.
+    ``closure_files`` left None keeps the old script rule, for a caller that
+    has no file set to give."""
     rows = []
     for r in reqs:
         code = code_hits.get(r.req_id, [])
         tests = test_hits.get(r.req_id, [])
         reached = [c for c in code if (_module_of(c.split(":")[0]) in closure)
-                   or c.split(":")[0].startswith("scripts/")]
+                   or (c.split(":")[0].startswith("scripts/")
+                       and (closure_files is None
+                            or c.split(":")[0] in closure_files))]
         if r.status != "IN_FORCE":
             grade = "WITHDRAWN"
         elif not code:
             grade = "ABSENT"
         elif reached and ledger_rows.get(r.loop, 0) > 1:
             grade = "MEASURED"
-        elif reached or tests:
+        elif reached:
             grade = "WIRED"
+        elif tests:
+            grade = "TESTED"
         else:
             grade = "PRESENT"
         rows.append({
@@ -382,12 +396,19 @@ def requirements_report(run_on: str, repo_root, *, out_relpath: str = OUT_RELPAT
         _files, modules = _closure([e for e in entries if e.exists()], repo,
                                    follow_subprocesses=False)
         closure = set(modules)
+        closure_files = set()
+        for f in _files:
+            try:
+                closure_files.add(f.relative_to(repo.resolve()).as_posix())
+            except ValueError:
+                pass
     except Exception as exc:
-        closure = set()
+        closure, closure_files = set(), None
         meta["closure_error"] = f"{type(exc).__name__}: {exc}"[:160]
     ledger_rows = {loop: _store_rows(repo, rel) for loop, rel in LOOP_LEDGER.items()}
     rows = grade_all(reqs, code_hits=code_hits, test_hits=test_hits,
-                     closure=closure, ledger_rows=ledger_rows)
+                     closure=closure, ledger_rows=ledger_rows,
+                     closure_files=closure_files)
 
     # ---- the register's own scope gap
     try:
@@ -408,7 +429,7 @@ def requirements_report(run_on: str, repo_root, *, out_relpath: str = OUT_RELPAT
     unpinned = [row["req_id"] for row in rows
                 if row["grade"] in ("PRESENT", "WIRED", "MEASURED") and not row["pinned_by_test"]]
     unreached = [row["req_id"] for row in rows
-                 if row["grade"] == "PRESENT"]
+                 if row["grade"] in ("PRESENT", "TESTED")]
     head = _git_head(repo)
 
     findings = []
@@ -465,7 +486,8 @@ def requirements_report(run_on: str, repo_root, *, out_relpath: str = OUT_RELPAT
                  "grade_basis": {
                      "ABSENT": "no citation in adaptive_apex/scripts/tools",
                      "PRESENT": "cited (docstrings and comments count)",
-                     "WIRED": "pinned by a test OR cited in a module a standing loop reaches",
+                     "TESTED": "pinned by a test; cited in nothing a standing loop reaches",
+                     "WIRED": "cited in a module or script a standing loop reaches",
                      "MEASURED": "WIRED by reach AND the reaching loop's ledger has rows (weaker than the audit's per-store grade)",
                      "WITHDRAWN": "status read from the spec; never a gap"},
                  "provisional": ("first pass: ABSENT and the register gap are filed; "

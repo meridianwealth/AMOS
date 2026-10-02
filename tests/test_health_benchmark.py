@@ -377,3 +377,49 @@ def test_a_loop_on_old_code_is_planted_as_a_changed_file_in_its_own_closure(esta
     assert p.files == ("scripts/loop_tester.py",)
     assert (estate / "scripts" / "loop_tester.py").stat().st_mtime == 1.79e9
     assert not any(f.startswith("config/") for f in p.files)
+
+
+def test_a_question_that_tells_the_fault_from_its_twin_is_not_masked_by_one_that_cannot():
+    """Per-question discrimination (ledger addendum 505)."""
+    orphan = ("CAPABILITY", "50", "CAP.G8.x")
+    reach = ("CAPABILITY", "50", "HC.reach")
+    control = _obs()
+    planted = _obs({orphan: ("AMBER", "orphan: x.jsonl field"),
+                    reach: ("AMBER", "x.jsonl field joined the unreached")})
+    twin = _obs({orphan: ("AMBER", "orphan: x.jsonl field")})
+    v = bm.judge(planted, control, PLANT, twin=twin)
+    assert v.grade == "CAUGHT" and "HC.reach" in v.evidence[0]
+    both = _obs({orphan: ("AMBER", "orphan: x.jsonl field"),
+                 reach: ("AMBER", "x.jsonl field joined the unreached")})
+    assert bm.judge(planted, control, PLANT, twin=both).grade == "INDISCRIMINATE"
+
+
+def test_what_a_refused_question_would_have_raised_is_shadow_not_caught():
+    """A shadow catch is evidence for the gate and nothing in the figure."""
+    control = _obs({KEY: ("GREEN", "all good")})
+    planted = _obs({KEY: ("SKIPPED", "shadow — not adopted by the detector "
+                          "gate, so not raised; it would read amber: x.jsonl "
+                          "field is constant")})
+    v = bm.judge(planted, control, PLANT)
+    assert v.grade == "SHADOW"
+    # the same words on the healthy twin are not evidence
+    assert bm.judge(planted, control, PLANT, twin=planted).grade == "NOTICED"
+    # an unmeasured receipt that merely names the target is not a shadow catch
+    plain = _obs({KEY: ("SKIPPED", "unmeasured — x.jsonl field")})
+    assert bm.judge(plain, control, PLANT).grade == "NOTICED"
+    fig = bm.figure([_row("K02", 1, "SHADOW"), _row("K09", 1, "CAUGHT")])
+    assert (fig["caught"], fig["planted"]) == (1, 2)
+
+
+def test_the_gate_counts_a_shadow_catch_as_the_evidence_it_was_waiting_for():
+    from adaptive_apex.health import detector_changes as dc
+    from adaptive_apex.health.detector_gate import DetectorChange
+    reg = dc.Registered(
+        change=DetectorChange("X", "x", "e", "r"), questions=("HC.x",),
+        classes=("K03",), adopted_after_row=1,
+        catches_original=(True, "b"), quiet_on_non_events=(True, "b"),
+        alarm_cost_fits=(True, "b"), can_shadow=True)
+    history = [{"rows": [_row("K03", 1, "MISSED")]},
+               {"rows": [_row("K03", 1, "SHADOW"), _row("K03", 301, "SHADOW"),
+                         _row("K03", 302, "MISSED")]}]
+    assert dc.gate(reg, history).adopted

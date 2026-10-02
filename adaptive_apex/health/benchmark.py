@@ -30,6 +30,9 @@ the twin did not raise either. An alarm that fires on the healthy twin too is
 INDISCRIMINATE and is not a catch: it is the checker reporting that something
 is new, not that something is wrong. A change that is visible but not alarmed,
 or an alarm that does not name the target, is NOTICED. Anything else is MISSED.
+A question the detector gate has not adopted cannot raise an alarm; where it
+says it WOULD have, naming the target and not on the twin, the grade is
+SHADOW — evidence for the gate, never counted as caught.
 
 FOOTPRINTS. A real fault arrives through the loops' own writes, never as an
 edit to history. A plant that rewrites rows of a store under the append-only
@@ -182,7 +185,7 @@ LOGGED: Dict[str, Tuple[str, ...]] = {
     "K15": ("bg_failures", "bg_passes", "held_out"),
 }
 
-GRADES = ("MISSED", "NOTICED", "INDISCRIMINATE", "CAUGHT")
+GRADES = ("MISSED", "NOTICED", "INDISCRIMINATE", "SHADOW", "CAUGHT")
 ALARM = ("AMBER", "RED")
 
 
@@ -1126,22 +1129,37 @@ def _names(text: str, tokens: Tuple[Tuple[str, ...], ...]) -> bool:
     return any(all(_norm(t) in text for t in alt) for alt in tokens)
 
 
+SHADOW_MARK = "shadow —"
+
+
 def _alarms_naming(obs: Observation, control: Observation,
-                   tokens: Tuple[Tuple[str, ...], ...]) -> List[str]:
-    """Alarm-state items in ``obs`` that name the target and that
-    ``control`` did not already raise naming it."""
-    out = []
+                   tokens: Tuple[Tuple[str, ...], ...],
+                   shadow: bool = False) -> Dict[str, str]:
+    """Items in ``obs`` that name the target and that ``control`` did not
+    already raise naming it: {item key: evidence line}. With ``shadow`` the
+    items are a refused question's "would read AMBER" receipts instead of
+    raised alarms."""
+    out: Dict[str, str] = {}
+
+    def is_shadow(outcome, text):
+        return outcome == "SKIPPED" and text.startswith(SHADOW_MARK)
+
     for key, (outcome, text) in sorted(obs.receipts.items()):
-        if outcome in ALARM and _names(text, tokens):
+        hit = is_shadow(outcome, text) if shadow else outcome in ALARM
+        if hit and _names(text, tokens):
             c = control.receipts.get(key)
-            if not (c and c[0] in ALARM and _names(c[1], tokens)):
-                out.append("receipt " + "/".join(key) + f" {outcome}: {text[:240]}")
+            c_hit = c and (is_shadow(*c) if shadow else c[0] in ALARM)
+            if not (c_hit and _names(c[1], tokens)):
+                out["receipt " + "/".join(key)] = (
+                    "receipt " + "/".join(key) + f" {outcome}: {text[:240]}")
+    if shadow:
+        return out
     for sig, text in sorted(obs.findings.items()):
         if sig not in control.findings and _names(text, tokens):
-            out.append("finding: " + text[:240])
+            out["finding " + sig] = "finding: " + text[:240]
     for sig, text in sorted(obs.orders.items()):
         if sig not in control.orders and _names(text, tokens):
-            out.append("work order: " + text[:240])
+            out["order " + sig] = "work order: " + text[:240]
     return out
 
 
@@ -1155,15 +1173,44 @@ class Verdict:
 def judge(planted: Observation, control: Observation, the_plant: Plant,
           noise: frozenset = frozenset(),
           twin: Optional[Observation] = None) -> Verdict:
+    """Two corrections of 2026-10-02 (ledger addendum 505), both to this
+    instrument and neither to a rule:
+
+    * DISCRIMINATION IS PER QUESTION. An alarm the healthy twin also draws is
+      set aside, and what is left decides. Before, one indiscriminate
+      question made the whole instance INDISCRIMINATE, so a question that
+      told the fault from its twin was masked by one that could not.
+    * A SHADOW CATCH IS ITS OWN GRADE. A question the detector gate has not
+      adopted reports "would read AMBER" instead of raising it. That is not
+      a catch — nothing was raised — and it is not nothing: it is the
+      prospective evidence the gate is waiting for. Graded SHADOW, counted
+      by the gate, never by the headline figure.
+    """
     named = _alarms_naming(planted, control, the_plant.tokens)
+    twin_named = (_alarms_naming(twin, control, the_plant.tokens)
+                  if twin is not None else {})
+    # A receipt is the same question on fault and twin when its key is the
+    # same. A finding or a work order has no such key - its text carries
+    # counts that differ between the two runs - so where the twin drew ANY,
+    # the fault's are set aside together.
+    twin_filed = any(not k.startswith("receipt ") for k in twin_named)
+    telling = [line for key, line in named.items()
+               if key not in twin_named
+               and (key.startswith("receipt ") or not twin_filed)]
+    if telling:
+        return Verdict(the_plant.klass, "CAUGHT", tuple(telling[:5]))
+    shadowed = _alarms_naming(planted, control, the_plant.tokens, shadow=True)
+    twin_shadowed = (_alarms_naming(twin, control, the_plant.tokens, shadow=True)
+                     if twin is not None else {})
+    telling = [line for key, line in shadowed.items() if key not in twin_shadowed]
+    if telling:
+        return Verdict(the_plant.klass, "SHADOW", tuple(telling[:5]))
     if named:
-        if twin is not None:
-            twin_named = _alarms_naming(twin, control, the_plant.tokens)
-            if twin_named:
-                return Verdict(the_plant.klass, "INDISCRIMINATE", tuple(
-                    ["on the fault: " + named[0],
-                     "on the healthy twin: " + twin_named[0]]))
-        return Verdict(the_plant.klass, "CAUGHT", tuple(named[:5]))
+        key = sorted(named)[0]
+        return Verdict(the_plant.klass, "INDISCRIMINATE", (
+            "on the fault: " + named[key],
+            "on the healthy twin: " + twin_named.get(
+                key, twin_named[sorted(twin_named)[0]])))
     seen = []
     for key, (outcome, text) in sorted(planted.receipts.items()):
         c = control.receipts.get(key)

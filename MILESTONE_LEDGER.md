@@ -61238,3 +61238,198 @@ FILES. `adaptive_apex/health/benchmark.py`, `tests/test_health_benchmark.py`,
 appended.* **6,167 collected — 6,160 passed, 7 skipped, 0 failed.** The delta
 from addendum 503's 6,165 is the two planter tests added; the benchmark test
 file holds 18 test functions where it held 16, none removed.
+
+## Addendum 505 — the benchmark's JUDGING is corrected in two places, as its own act: a rule in shadow could never earn its way out, and one question that cannot tell a fault from its healthy twin was masking another that can (2026-10-02)
+
+### 1. WHY THIS IS ITS OWN ACT
+
+Both corrections are to the instrument, `adaptive_apex/health/benchmark.py`,
+and neither is to anything the checker asks. They were found while building
+the reach rule (the next addendum) and are recorded before it, with their own
+tests, because the reach rule's evidence is read through them: an instrument
+changed in the same breath as the rule it then credits is the thing R3
+forbids.
+
+### 2. A RULE IN SHADOW COULD NEVER LEAVE IT
+
+Addendum 503 ruled (R-18) that a question the detector gate refuses runs in
+shadow: asked every night, never raised, *"adopted the day the record shows it
+catching one"*. The record could never show that. The benchmark graded an
+instance CAUGHT only on a raised alarm, a shadowed question raises none, so
+its instances read NOTICED for ever and the gate's prospective check stayed
+empty. The first rule built after R-18 ran straight into it: eight instances,
+each one named in shadow, each graded as not caught.
+
+**Corrected.** Where a refused question says it WOULD have read AMBER, naming
+the planted target, on the fault and not on its twin, the grade is **SHADOW**.
+It is not counted as caught — nothing was raised, and the headline figure is
+what the checker raises. It IS what the gate reads as evidence, which is what
+shadow mode is for (H69's own sequence: shadow prediction, then a prospective
+test on unseen events, then qualification).
+
+### 3. ONE INDISCRIMINATE QUESTION MASKED THE REST
+
+Where a plant has a healthy twin, an alarm that fires on both is not a catch.
+The rule was applied to the INSTANCE: if any alarm naming the target also
+fired on the twin, the whole instance read INDISCRIMINATE. So when two
+questions spoke — the capability inventory's orphan alarm, which fires on any
+new module in two packages whether or not it is called, and a second question
+that fired on the fault alone — the first one's blindness erased the second
+one's sight.
+
+**Corrected.** Discrimination is per question: a receipt the twin also draws
+under the same question id is set aside, and what remains decides. Findings
+and work orders have no stable id across two runs — their text carries counts
+— so where the twin files any, the fault's are set aside together, which is
+the old, conservative behaviour for them.
+
+### 4. PLANTED BOTH WAYS
+
+Three tests in `tests/test_health_benchmark.py` (18 functions before, 21
+after, none removed): a telling question is not masked by a blind one, and is
+still INDISCRIMINATE when both fire on the twin; a shadow catch is SHADOW, the
+same words on the twin are not, an ordinary unmeasured receipt that names the
+target is not, and SHADOW adds nothing to the figure; the gate adopts on
+shadow evidence.
+
+### 5. WHAT THIS CAN AND CANNOT INFLATE
+
+It cannot raise the headline figure: SHADOW is excluded from it by a test. It
+can only turn an INDISCRIMINATE into a CAUGHT where a question fires on the
+fault and stays silent on the twin — which is the definition of
+discriminating. No recorded instance changes grade retroactively; history
+keeps what each run said under the rule it was judged by.
+
+RULINGS: none raised. R-18 (addendum 503) is completed, not changed: a shadow
+catch is the evidence the gate adopts on.
+
+FILES. `adaptive_apex/health/benchmark.py`,
+`adaptive_apex/health/detector_changes.py`, `tests/test_health_benchmark.py`.
+
+## Addendum 506 — `I19 HC-REACH` and `I12 HC-WIRED-REACH` BUILT. **Of the package's 491 modules, 258 are reached by nothing that runs — and 187 of those are imported by a test.** A module built and wired to nothing is now named the night it appears; the rule earned its adoption in shadow, on instances it had never seen; and the two stations nothing calls no longer grade WIRED (2026-10-02)
+
+### 1. THE MEASUREMENT
+
+"What runs" is derived, not listed: the daemon manager's own table of standing
+loops — six — plus the nightly. Their import closures, with first-party
+scripts followed since addendum 503, are the reached files.
+
+| | Count |
+|---|---|
+| modules under the package | 491 |
+| in the closure of nothing that runs | **258** |
+| of those, imported by a test | 187 |
+| public top-level functions and classes in the reached modules | 1,376 |
+| of those, used by no reached file | 143 |
+
+The audit of 2026-10-01 said most of v8 to v10 was tested code with no live
+caller. That was a sample. This is the count, and it is the whole estate, not
+the checker alone: the runtime package holds 71 of the unreached modules, the
+scenario package 39, research 37.
+
+**All five logged faults of this class are in the lists, found without being
+named:** the regime exit and forecast modules (CL-04, CL-05), the ensemble
+station (CL-51), the nested regime test (CL-52), and the permutation test — a
+function in a reached module that no reached file uses (CL-28).
+
+### 2. `I19 HC-REACH` — WHAT WAS BUILT
+
+**The gap (R3).** The checker grades a requirement by whether code cites it
+and a test pins it. It never asked whether anything that runs reaches the
+code.
+
+**Built** — `adaptive_apex/health/reach.py`. Both lists are written in full to
+a report beside the other health stores every night. An alarm on 258 modules
+would be a storm that says nothing new, so the lists are RECORDED on the first
+night and the nightly raises what has JOINED them since: a module built and
+wired to nothing, or a function that lost its last caller. The record shrinks
+when something is wired and never grows by itself — a new unreached module is
+named every night until a recorded act accepts it.
+
+**What it does that the check does not require.** The benchmark planted one
+module. This lists every module and function nothing reaches.
+
+**Reach is by NAME, and the module says so.** A function reached only through
+a computed attribute name would read uncalled. The literature's own figure for
+static Python call graphs is about 70% recall (Salis et al., PyCG, ICSE 2021 —
+grade A); this rule claims less than a call graph. A script run by hand, or by
+a scheduled task other than the nightly, is not "what runs" here.
+
+### 3. IT EARNED ADOPTION IN SHADOW
+
+The gate (addendum 503) refused the rule on arrival — it had no record — so it
+ran in shadow. Under the judging corrected in the addendum before this one:
+
+| Run | Result |
+|---|---|
+| eight instances, six planted before and seeds 301 and 302 never planted: in shadow | **8 of 8 named on the fault, silent on the wired twin** |
+| the gate, reading that | adjacent 6 of 6, prospective 2 of 2 — ADOPTED |
+| four of them again, the rule now raising | caught 4 of 4 |
+
+Two of the eight were the instances that had read INDISCRIMINATE since the
+first reading: a new module in the prospecting package draws the capability
+inventory's orphan alarm whether or not anything calls it. The reach rule
+fires on the uncalled one and not on its twin.
+
+**Built-not-called goes from caught on no seed to caught on every seed
+re-run.**
+
+### 4. `I12 HC-WIRED-REACH`
+
+**The gap (R3).** A spec requirement graded WIRED if a standing loop reached
+its code OR a test pinned it. So two creation stations that nothing calls
+graded WIRED on a test's word (CL-51, CL-52). And a citation in ANY script
+counted as reached, so a one-off study that mentioned a ruling wired it.
+
+**Built** — `adaptive_apex/health/spec_requirements.py`. WIRED means reached. A
+requirement pinned by a test and reached by nothing is **TESTED**, a grade of
+its own below WIRED. A script counts only when a standing loop's closure holds
+it.
+
+**On the live specs, exactly five requirements move, all from WIRED to
+TESTED:** the nested regime test (node and station), the ensemble station
+(node and station), and testing ruling T-R21. Nothing else changes grade: the
+any-script shortcut had been granting nothing on the live estate.
+
+| Grade | Before | After |
+|---|---|---|
+| MEASURED | 115 | 115 |
+| WIRED | 5 | 0 |
+| TESTED | — | 5 |
+| PRESENT | 8 | 8 |
+| ABSENT | 10 | 10 |
+| WITHDRAWN | 3 | 3 |
+
+### 5. WHAT IS NOT DONE
+
+- The written-never-read class is still missed. It needs to tell a field's
+  writer from its reader, and many fields are read by the page, not by Python.
+  Not attempted here.
+- The spec grader keeps its own short list of loop scripts rather than the
+  daemon manager's table. Two owners of "what runs"; noted, not fixed.
+- The recorded backlog — 258 modules, 143 functions — is a list, not a plan.
+  What to wire, what to retire and what is a library by design is the owner's
+  call, and the report is what he would read to make it.
+
+### 6. THE REGISTER
+
+`I19`, `I12` BUILT.
+
+RULINGS: none raised. Self-resolved under the 2026-10-02 delegation, standing
+until Hussain's confirm — **R-20: the unreached backlog is recorded once and
+the nightly raises only what joins it; an entry leaves the record by being
+wired, or by a recorded act.** Basis: derived from data — 258 modules cannot
+be an alarm, and R-17's rule for learned state is reused.
+
+FILES. `adaptive_apex/health/reach.py`, `tests/test_health_reach.py`;
+`adaptive_apex/health/spec_requirements.py`,
+`tests/test_health_wired_reach.py`; `adaptive_apex/health/detector_changes.py`;
+`scripts/run_health_checker.py`; the benchmark history; the reach record under
+the live health store. Vault `05-build/open-items.md` rows `I12`, `I19`.
+
+*Dated note, 2026-10-02, same day — the suite, run AFTER addenda 505 and 506
+were appended, once, on the tree that holds both.* **6,186 collected — 6,179
+passed, 7 skipped, 0 failed.** The delta from addendum 504's 6,167 is the 19
+tests the two acts added. The two acts are separate on the record and share
+one suite run and one commit; neither was run through the suite without the
+other, and that is stated rather than implied.

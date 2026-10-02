@@ -216,6 +216,19 @@ CHANGES: Tuple[Registered, ...] = (
         (True, "rule of three on 35 relations over 16 nights: under 0.6% a "
                "relation-night, under 1.5 a week at the bound; 0 observed")),
     Registered(
+        _c("I19", "reach from what runs", "CL-04, CL-28, CL-51, CL-52: "
+           "modules and stations built, tested and called by nothing",
+           "a module or function that joins what no standing loop reaches"),
+        ("HC.reach",), ("K03",), 7,
+        (True, "all five logged faults are in the first night's record of "
+               "unreached modules and uncalled functions, found without "
+               "being named"),
+        (True, "the recorded backlog (259 modules, 143 functions) is not "
+               "re-alarmed; a module with a caller in a standing loop is not "
+               "named (planted)"),
+        (True, "silent unless a module or function is added and not wired"),
+        can_shadow=True),
+    Registered(
         _c("I10a", "repeat failure", "the fabric's tick failing on eleven "
            "consecutive cycles, unremarked", "three or more non-zero return "
            "codes at the end of a field"),
@@ -249,7 +262,9 @@ def benchmark_checks(reg: Registered, history: Sequence[dict]
 
     def judge(keys, need_one, what):
         n = len(keys)
-        caught = sum(1 for k in keys if latest[k] == "CAUGHT")
+        # SHADOW is what a refused question would have raised: the
+        # evidence it is in shadow to earn.
+        caught = sum(1 for k in keys if latest[k] in ("CAUGHT", "SHADOW"))
         ok = (n > 0 or not need_one) and caught * 2 >= n
         return ok, (f"{caught} of {n} {what} of class "
                     f"{'/'.join(reg.classes)} caught, newest result")
