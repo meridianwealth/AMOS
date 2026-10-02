@@ -58696,3 +58696,160 @@ costs from the published distribution rather than from the rows' fee fields. The
 one claim of mine that 488 DOES bear on is already recorded above: the original
 105 rows carry BTC-USD's tier, so their all-in is overstated for the two
 stablecoin pairs among them. Nothing here reads those rows' tier field.
+## Addendum 489 — the edge reading list READ, not summarised: 28 papers Hussain downloaded, read in full by seven readers against 56 attributions this session had made from search extracts; 21 accurate, 24 partly accurate, 7 wrong, 4 not addressed by the paper at all; two statistics in addendum 461 are MISUSES of their sources (a Ledoit-Wolf bootstrap on a Sharpe ratio instead of a difference; an entropy over signed contributions that Meucci explicitly rejects), three figures were sourced to the wrong paper (the 20% latency share, the t ≥ 3 hurdle, the deflation formula), the hunt harness's "a found edge halves per looker" has no basis in Hanson-Sunderam, and four claims leaned on were put on planted controls by simulation (2026-10-02)
+
+**SUITE: unchanged from 447 — no test file touched; one script, one artifact, seven reader reports in the session scratchpad.**
+
+Hussain: "ive copied articles till online error control subject ... research thoroughly
+through it first and break test these from external sources and simulations."
+
+**Method.** The 28 PDFs in the reading folder were extracted to text (`pypdf`); seven readers
+each took four papers with a brief listing every claim this session had attributed to them
+(addenda 461–486), and reported per claim ACCURATE / PARTLY / WRONG / NOT ADDRESSED with a
+quote and page reference, the paper's own limits and data, where it breaks for a daily,
+long-only, unlevered, small-universe estate, and replications or critiques found by web
+search. The simulation half (`scripts/mc_reading_breaks.py`) put four claims on planted
+controls. One file in the folder, Harris's *Trading and Exchanges*, is chapter openers only
+(pages N-1 to N-3 of 29 chapters); the reader checked it against Harris's 1993 paper.
+
+**Scorecard, by paper (A = accurate, P = partly, W = wrong, N = not addressed):**
+
+      Cochrane 2011                 P, N    Grossman-Stiglitz 1980        P, N
+      Shleifer-Vishny 1997          P, P    Harris (draft)                P, A
+      Budish-Cramton-Shim 2015      P, W, P, A   Hanson-Sunderam 2014     P, A, W
+      Greenwood-Sammon 2022         A, P    Falck-Rej-Thesmar 2021        A, A, N
+      Hsu-Kuan (working paper)      P, P    Bailey et al. 2014            P, A, P
+      Harvey-Liu 2014               P, N    Harvey 2017                   A, P, A
+      Yan-Zheng 2017                A, P    Novy-Marx 2014                A, A
+      Hou-Xue-Zhang 2020            A, N    Chen-Velikov 2023             A, P
+      Gu-Kelly-Xiu 2020             P, N    Kelly-Malamud-Zhou 2024       P, A
+      Avramov-Cheng-Metzker 2023    A, P    López de Prado (slides)       P, P
+      Neely 1999                    A, A    Neely-Weller 2011             P, A, P
+      Arnott-Harvey-Markowitz 2019  P, A, P, W   Wang-Ramdas 2022         P, W
+      Ramdas et al. 2023            A, A, P   Ledoit-Wolf 2008            A (use: MISUSE)
+      Meucci 2009                   A (use: MISUSE)   Polakow-Gebbie 2008  A, P
+
+**The corrections that reach the record, by what they change.**
+
+  1. **Addendum 461 (bucket concentration) carries two misuses.** The leave-one-out
+     Sharpe RATIO with a joint block bootstrap is not Ledoit-Wolf's object: theirs is the
+     DIFFERENCE, with a delta-method standard error for that function and a GARCH-calibrated
+     block; "a non-studentized bootstrap does not provide improved inference accuracy"
+     (their Remark 3.3), and a ratio's denominator passes through zero for exactly the
+     buckets at the margin. The entropy of positive mean contributions is the weight-based
+     measure Meucci rejects by name ("do not account for the volatilities and the
+     correlations"); six names at ρ 0.9 with equal contributions score 6 under mine, 1–2
+     under his. Polakow-Gebbie warn against the same adaptation. **What stands from 461:**
+     the LOO ratio as a POINT reading that separated the planted buckets (it did; the plants
+     do not care what the statistic is called), and Hotelling for homogeneity. **What is
+     withdrawn:** the bootstrap interval on the ratio as a Ledoit-Wolf construction, and the
+     entropy reading as a Meucci measure. The faithful replacements are Ledoit-Wolf's
+     studentised difference on the (full, minus-k) pair with Romano-Wolf stepdown over the
+     N leave-one-out tests, and Meucci's conditional effective number of bets with the
+     budget constraint as the one conditioning factor (his Appendix A.4 is our case).
+  2. **Addendum 475 / CL-76 (cross-sectional screen).** The leave-one-name-out defence was
+     credited to Hou-Xue-Zhang; it is not theirs. Their claim is about microcaps as a SIZE
+     CLASS and their remedy is NYSE breakpoints, value weights and weighted least squares;
+     their transferable gift is the trading-frictions result — 96% of liquidity, volatility
+     and reversal anomalies fail to replicate — which is a prior AGAINST the price-and-volume
+     signals a daily hunt generates, and was not used. The leave-one-out check keeps its
+     measured standing (475: 2% on the one-name break) and is relabelled **chosen a priori,
+     by analogy**.
+  3. **Addendum 477 (rulings) and CL-76 (the level).** The t ≥ 3 figure is Harvey-Liu-Zhu
+     2016, not Harvey-Liu 2014, and Harvey 2017 says in terms that "making a decision based
+     on t > 3 is not sufficient either ... raising the threshold for significance may have
+     the unintended consequence of increasing the amount of data mining" — the exact shape
+     of a standing hunt with a fixed bar. Harvey-Liu 2014's own recommendation is BHY over
+     the FULL logged p-value vector, "not a mission to Mars". Ruling (a) — 5% per shape, cited
+     — stands, because it is the estate's existing level and a screen is not a claim; what
+     changes is the hunt's accounting: **every look's p-value is logged, not its count, and
+     the phase-end control is BHY over the vector** (the simulation below agrees: BH at the
+     phase end holds a 3% false-discovery rate at 26% power where per-look 5% runs 11%).
+  4. **Addendum 481 (hunting).** The crowding model "a found edge halves for the next
+     looker" is not in Hanson-Sunderam — their elasticities are linear in basis points of
+     short interest and their conclusion is that returns are NOT fully competed away. The
+     "20% of volume" latency figure is Aquilina-Budish-O'Neill 2022, not Budish-Cramton-Shim.
+     Falck-Rej-Thesmar do not address re-looking and find the in-sample t-statistic "only a
+     weak predictor of performance decay"; their best decay predictors are stability
+     measures (drop 10% of the pool, drop the top 0.1% of P&L) — computable per instrument
+     and not used. "One holdout read once" is not in Arnott-Harvey-Markowitz, who say "the
+     only true out of sample is the live trading experience" and whose operable instruction
+     — correlation-ADJUSTED trial counting, interactions counted — the hunt harness did not
+     apply. **What stands from 481:** every measured ranking of hunters, because none of it
+     depended on the crowding constant (finding 4 is re-read as "re-looking under ANY decay
+     is a counted trial spent on a shrinking thing", which the gradual-decay simulation
+     confirms); the budget finding; the unknown-unknowns finding. **What is withdrawn:** the
+     halving as a sourced model; it is now stated a priori and marked so.
+  5. **Addendum 486 (priors).** The e-process trigger was read as Ramdas et al.'s; it is,
+     with three conditions not carried: the bet fixed before the outcome, validity relative
+     to a declared filtration, and no grid-hacking ("e-hacking", their §6.4). "Honest but
+     blind to uninformative evidence" is a fair paraphrase of a real property (power-one
+     tests never accept) but not the paper's words. The rule stands; the conditions are
+     attached. The per-look "alpha budget earned back per discovery" was attributed to
+     Wang-Ramdas; it is Foster-Stine alpha-investing; Wang-Ramdas is a BATCH procedure
+     whose real gift is the terminal-net-wealth e-value of their Example 1 — a strategy's
+     wealth process as its own evidence, valid under any dependence — which we did not use.
+  6. **The sources of edge, re-read.** Cochrane's finding is about price-dividend VARIANCE
+     at annual horizons on 63 years of US data; he says timing and premia "are the same
+     thing" and that fine splits (small buckets) REDUCE Sharpe by idiosyncratic risk (his
+     Appendix 8.3.1) — a direct warning about six-name buckets. Grossman-Stiglitz give no
+     look budget and say the net return to information is zero in equilibrium and that
+     cheap public information yields none: the usable prior is the inverse of what I wrote —
+     hunt only where OUR information is costly for OTHERS. Shleifer-Vishny's mechanism is
+     agency, performance-based arbitrage, and their high-idiosyncratic-risk example is
+     OVERPRICING, unreachable long-only; Brav-Heaton-Li 2010 find long-side anomalies
+     stronger where idiosyncratic risk is LOW, so the "look where risk is high" prior points
+     a long-only estate at the wrong leg. Harris's zero-sum is benchmark-relative: a long-
+     only book's holding return is the UTILITARIAN return, payment for bearing risk, and
+     only the excess over holding is in the zero-sum game — G6-2 does not make that split.
+  7. **The machine-learning chain does not support the verdict it was used for.** Gu-Kelly-
+     Xiu's gains are in large liquid stocks ("not merely picking up small scale
+     inefficiencies"), trees do not double anything (0.81–0.98 vs 0.61; the neural net does),
+     and no cost analysis exists in the paper; Avramov's attenuation is a microcap and
+     distress composition effect with the alpha in the LONG leg and the paper's own six-point
+     protocol as the transferable part; Kelly-Malamud-Zhou's result is single-asset timing
+     in a twelve-month window that Nagel 2025 attributes to mechanical momentum. None tested
+     anything like our universe. "ML will not survive our costs" is withdrawn as a sourced
+     claim; what stands is alpha divided by turnover against the registry's own costs.
+  8. **The FX prior.** Neely-Weller price the literature's profits at 2.5–5 bps per position
+     change on interbank size; our crosses carry 11–29 bps of spread plus commission, three to
+     ten times that, and the paper's own noise bound says a 3,300-bar window cannot tell a
+     live regime from an extinguished one. Hsu-Hsu-Kuan 2010: the young-market technical
+     edge Hsu-Kuan found vanished once a liquid ETF existed — the pattern a crypto hunt should
+     expect once a venue lists a pair. The FX prior is re-priced at registry spreads before
+     it counts.
+
+**The simulation half (`scripts/mc_reading_breaks.py`, 300 reps; plant RED):**
+  - Bailey et al.'s expected null maximum matches a Gaussian world to 0.02 Sharpe and real
+    bootstrapped returns to 0.03 on 3,300 bars; 25 independent configurations reach a t of 2
+    and 268 reach the PSR bar; a grid correlated at 0.9 reaches a quarter of that — the
+    paper's own PCA instruction, which the reader found we dropped. Their compensation
+    effects (under memory the in-sample best is expected out-of-sample worst) were never used.
+  - Harvey-Liu's haircut, read against the SAME bar (my first implementation read "above
+    zero" and passed 40–49% of nulls; corrected before use), brings a 24-variant grid's null
+    pass from 51% to 7% (Bonferroni) and 1% (BHY) at a power cost on a planted 0.3 of 100% →
+    45% / 25%, and over-corrects on correlated variants — their stated caveat.
+  - Over a standing hunt of 640 looks: per-look 5% realises 11% false discoveries at 60%
+    power; BH at the phase end 3% at 26%; e-BH from calibrated p-values 0 discoveries;
+    alpha-investing 2. The e-value route needs e-processes or wealth, not calibrated p.
+  - Gradual decay at half-lives 5 / 10 / 20 phases: the discounted estimate of 486 tracks
+    better at every half-life (0.058–0.079 vs 0.082–0.158), so the rule holds under the
+    literature's decay shape, not only the step.
+
+**What did not change.** Every measurement on sealed plants stands as a measurement: the
+judge's refusals (454, 459), the per-shape screens (464–475), the hunters' ranking (481),
+the prior-update rule (486). What this reading corrects is the LABELS — which paper said
+what, which adaptation is faithful — and three design inputs: the trial accounting (log
+p-values, BHY at phase end, correlation-adjusted counts), the crowding and FX priors
+(re-stated a priori and re-priced), and two bucket statistics (replaced by their faithful
+forms). The honest summary of my earlier research: broad, correctly graded by each paper's
+standing, and thin in reading depth — 21 of 56 attributions were exactly right.
+
+**Reader reports** (session scratchpad, `reading/REPORT_G1.md` … `REPORT_G7.md`) carry every
+quote with page or line reference; the owner can check each against the PDF.
+
+RULINGS: none resolved; none new. Ruling (a) of 477 stands with its accounting corrected
+as above; the 486 rule stands with Ramdas et al.'s three conditions attached.
+
+FILES. `scripts/mc_reading_breaks.py` (new); `artifacts/mc_reading_breaks.json` (new);
+`MILESTONE_LEDGER.md` (this addendum).
