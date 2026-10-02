@@ -31,7 +31,20 @@ JUNE = dt.date(2026, 6, 15)
 
 #: What the builders registered, and what these tests re-derive from source.
 SPREAD_SD_BPS = 0.0782
-IMPACT_U_BPS = 0.8952
+#: ~~`IMPACT_U_BPS = 0.8952`, ONE figure for both open Kraken schedules.~~
+#: **PER INSTRUMENT as of 2026-10-02 (`G27 CP-IMPACT-GUM`, addendum 512), and
+#: that a single constant served both WAS THE DEFECT.** XRP-USD was registered
+#: on Kraken's published fee tier (addendum 425) and silently inherited
+#: BTC-USD's impact band with it. Measured on XRP's own book 2026-10-02, 12
+#: samples: max 9.0647 bps at USD 500,000 against BTC's 0.5203 the same day,
+#: so the shared figure was **~10x too narrow for XRP** — and XRP is one of
+#: only two schedules whose width RESOLVES, so it was in live use.
+IMPACT_U_BPS_BY_INSTRUMENT = {
+    "BTC-USD": 2.2551,     #: 3.9059 / sqrt(3), worst of THREE measured days
+    "XRP-USD": 5.2335,     #: 9.0647 / sqrt(3), ONE measured day - stated
+}
+#: Retained for the tests that speak only of BTC-USD.
+IMPACT_U_BPS = 2.2551
 
 
 def band(inst, as_of=TODAY, size=10_000.0):
@@ -71,24 +84,54 @@ def test_the_spread_band_is_the_quote_distributions_own_standard_deviation():
     assert max(sp) / math.sqrt(3) == pytest.approx(2.4118, abs=1e-3)
 
 
-def test_the_impact_band_is_GUM_rectangular_on_the_measured_maximum():
-    """12 walk-the-book observations across 2 runs: bounds-only, so GUM
-    (JCGM 100:2008) SS4.3.7's rectangular distribution applies, u = a/sqrt(3)."""
+def test_the_impact_band_rests_on_the_SAMPLED_measurement_not_a_single_walk():
+    """**BASIS CORRECTED 2026-10-02 (`G27 CP-IMPACT-GUM`, addendum 512).**
+
+    ~~12 walk-the-book observations across 2 runs: bounds-only, so GUM
+    (JCGM 100:2008) SS4.3.7's rectangular distribution applies,
+    u = a/sqrt(3)~~ — and the maximum it used, 1.5505, came from the
+    **`profile`** field: ONE walk per size.
+
+    **The store itself says that is the weaker channel.** Its `sampled` basis
+    reads: *"repeated walks of the public book: depth varies second to second,
+    so the median and p90 are the measurement and a single walk is a
+    snapshot."* So the registered band rested on a snapshot while a repeated
+    measurement sat beside it in the same rows.
+
+    Re-derived from `sampled`, whose worst observation across all sizes and all
+    three measured days is **3.9059 bps** (2026-09-22, 8 reads) against the
+    snapshot's 1.5505 — the single walk understated the worst case by 2.5x.
+    Day-to-day maxima are 3.9059, 0.2640 and 0.5203: a **15x spread**, which is
+    why the bound takes the worst rather than the newest.
+
+    Still rectangular and still `u = a/sqrt(3)`; only the `a` moved, and it
+    moved to the measurement the store declares as the measurement.
+    """
     rows = [json.loads(l) for l
             in open("data/health/impact_measurements.jsonl",
                     encoding="utf-8").read().splitlines() if l.strip()]
-    # Scoped to BAND_EVIDENCE_RUN_ON 2026-10-01 (addendum 467): a third
-    # walk-the-book day was added, and this pin is about the 12 observations the
-    # REGISTERED u was derived from, not about every run that will ever exist.
-    # Unscoped it read 18 and would break on every new day of evidence.
-    vals = [p["walk_the_book"]["impact_beyond_touch_bps"]
-            for r in rows if r.get("instrument", "").startswith("BTC")
-            and str(r.get("run_on", ""))[:10] == BAND_EVIDENCE_RUN_ON
-            for p in r.get("profile", [])
-            if "impact_beyond_touch_bps" in p.get("walk_the_book", {})]
-    assert len(vals) == 12, len(vals)
-    assert max(vals) == pytest.approx(1.5505, abs=1e-3)
-    assert max(vals) / math.sqrt(3) == pytest.approx(IMPACT_U_BPS, abs=1e-3)
+    maxima = {}
+    for r in rows:
+        if not str(r.get("instrument", "")).startswith("BTC"):
+            continue
+        byn = (r.get("sampled") or {}).get("impact_bps_by_notional") or {}
+        obs = [v["max"] for v in byn.values()
+               if isinstance(v, dict) and v.get("absent") is None]
+        if obs:
+            maxima[str(r.get("run_on"))[:10]] = max(obs)
+
+    assert len(maxima) >= 3, f"expected three measured days, got {maxima}"
+    worst = max(maxima.values())
+    assert worst == pytest.approx(3.9059, abs=1e-3), maxima
+    assert worst / math.sqrt(3) == pytest.approx(IMPACT_U_BPS, abs=1e-3)
+
+    # the spread ACROSS days is the reason the worst is taken, not the newest
+    assert max(maxima.values()) / min(maxima.values()) > 10.0, (
+        f"the day-to-day spread has collapsed ({maxima}); if impact is now "
+        "stable across days, re-derive the bound and record the new basis")
+
+    # and the retired snapshot basis is strictly narrower, which is why it went
+    assert 1.5505 < worst
 
 
 def test_addendum_370s_bound_is_refuted_on_its_own_figures_and_across_runs():
@@ -121,20 +164,32 @@ def test_addendum_370s_bound_is_refuted_on_its_own_figures_and_across_runs():
 
 # ───────────────────────────────── what resolves and what does not
 
-def test_the_two_open_kraken_schedules_resolve_and_a_worst_case_is_computable():
-    for inst in ("BTC-USD", "XRP-USD"):
+def test_the_two_open_kraken_schedules_resolve_and_EACH_carries_ITS_OWN_band():
+    """**Renamed and split per instrument 2026-10-02 (`G27`).**
+
+    ~~This looped over BTC-USD and XRP-USD asserting the SAME width.~~ **That
+    assumption was the defect**: XRP inherited BTC's impact band when it was
+    registered on Kraken's published fee tier (addendum 425), and measurement on
+    XRP's own book found it ~10x too narrow. A test that asserts two instruments
+    share an uncertainty cannot notice that one of them should not.
+
+    `G22 CP-HALFSPREAD` (2026-10-01): the spread leg's BAND halves with its
+    point, so the quadrature moves sub-linearly and the impact term dominates.
+    Computed from the constants rather than written as a literal, as before.
+    """
+    for inst, u in IMPACT_U_BPS_BY_INSTRUMENT.items():
         b = band(inst)
         assert b.resolved, inst
-        assert b.point_bps == 80.0
-        # `G22 CP-HALFSPREAD` (2026-10-01): the spread leg's BAND halves
-        # with its point, so the quadrature moves SUB-LINEARLY — the impact
-        # term is untouched and dominates. 0.8986 -> 0.8961, which is
-        # correct rather than a halving, and is why this is computed here
-        # from the constants rather than written as a literal.
+        assert b.point_bps == 80.0, inst
         assert b.width.bps == pytest.approx(
-            math.sqrt((SPREAD_SD_BPS / 2) ** 2 + IMPACT_U_BPS ** 2),
-            abs=1e-4)
-        assert b.worst_case_bps == pytest.approx(80.8961, abs=1e-3)
+            math.sqrt((SPREAD_SD_BPS / 2) ** 2 + u ** 2), abs=1e-4), inst
+        assert b.worst_case_bps == pytest.approx(80.0 + b.width.bps, abs=1e-6)
+
+    # and the two are no longer equal, which is the point of the repair
+    assert (IMPACT_U_BPS_BY_INSTRUMENT["XRP-USD"]
+            > IMPACT_U_BPS_BY_INSTRUMENT["BTC-USD"] * 2), (
+        "XRP measured ~10x BTC's impact; if these are close again, one "
+        "instrument is wearing the other's band")
 
 
 def test_a_JUNE_lookup_is_still_UNRESOLVED_because_v1_closed_before_this(
@@ -196,13 +251,17 @@ def test_slippage_is_not_unmeasured_it_is_correctly_zero():
 def test_impact_band_is_now_independent_of_its_point():
     """Before `G15`, `price()` returned `Amount(impact, impact * 0.5)`, so a zero
     point FORCED a zero band and a bounded-but-not-zero component was
-    inexpressible."""
+    inexpressible. Still true after `G28` retired the sqrt form: the point now
+    comes from a measured profile (absent here, so 0.0) and the band from its
+    own registered figure."""
     v2 = next(s for s in build_default_registry().schedules
               if s.instrument_id == "BTC-USD" and s.version == "2")
     assert v2.impact_coefficient == 0.0, "the point is still zero"
+    assert v2.impact_profile == (), "and no profile is registered"
     parts = v2.price("BUY", 10_000.0)
     assert parts["market_impact"].bps == 0.0
-    assert parts["market_impact"].spread_bps == pytest.approx(IMPACT_U_BPS)
+    assert parts["market_impact"].spread_bps == pytest.approx(
+        IMPACT_U_BPS_BY_INSTRUMENT["BTC-USD"])
 
 
 def test_a_schedule_without_a_registered_band_keeps_the_old_arithmetic_exactly():
@@ -324,51 +383,122 @@ def test_the_band_grading_reaches_stated_gaps_and_not_only_a_comment():
 
 def test_the_two_halves_carry_DIFFERENT_grades_and_the_spread_half_is_ratified():
     """Grading them as one would have ratified 12 observations on the strength
-    of 51,044 unrelated ones."""
+    of 51,044 unrelated ones.
+
+    **The property is unchanged; the string it matches moved 2026-10-02
+    (`G27`).** The impact half's marking was re-worded when the gap was
+    discharged and the band re-derived, so this matches on the GRADE words
+    rather than on the old sentence.
+    """
     for s in _open_kraken_schedules():
         gaps = " ".join(s.stated_gaps)
         assert "SPREAD HALF RATIFIED" in gaps, s.schedule_id
-        assert "IMPACT HALF KEPT PROVISIONAL" in gaps, s.schedule_id
+        assert "IMPACT HALF" in gaps, s.schedule_id
+        # the two halves still differ in grade: one ratified, one provisional
+        assert "IMPACT BAND" in gaps and "PROVISIONAL" in gaps, s.schedule_id
 
 
-def test_the_impact_half_is_not_discharged_and_names_what_would_discharge_it():
-    """A kept marking without a discharge condition is a stall, not a ruling."""
+def test_the_impact_halfs_discharge_condition_is_MET_and_the_repair_is_NAMED():
+    """**Renamed 2026-10-02 (`G27`), and the rename is the point.**
+
+    ~~`test_the_impact_half_is_not_discharged_and_names_what_would_discharge_it`
+    — "a kept marking without a discharge condition is a stall, not a
+    ruling".~~ It asserted `"DISCHARGES ON"` and `"two further SEPARATE days"`
+    appeared in the gaps.
+
+    **Both halves of that condition are now met** — 2026-10-01 and 2026-10-02
+    were taken, and `G28` replaced the power law — and the gap text RETAINS the
+    old sentence as its record. **So the original assertions still passed
+    while the condition they described had been discharged**, which is exactly
+    the failure `CLAUDE.md` warns of: *"a retraction that merely quotes the
+    wrong claim reads as the claim itself, both to a human and to the checking
+    test."*
+
+    This now asserts the DISCHARGE, so the test cannot be satisfied by a quoted
+    history.
+    """
     for s in _open_kraken_schedules():
         gaps = " ".join(s.stated_gaps)
-        assert "DISCHARGES ON" in gaps, s.schedule_id
-        assert "two further SEPARATE days" in gaps, s.schedule_id
+        assert "BOTH HALVES ARE NOW MET" in gaps, s.schedule_id
+        assert "G28 CP-IMPACT-FORM removed the power law" in gaps, s.schedule_id
+        assert "2026-10-01" in gaps and "2026-10-02" in gaps, s.schedule_id
+        # and what REMAINS open is still named, so the discharge is not read
+        # as "impact is finished"
+        assert "REMAINS OPEN" in gaps, s.schedule_id
+        assert "no impact PROFILE is fitted" in gaps, s.schedule_id
 
 
-def test_NEITHER_registered_figure_moved_because_this_was_not_a_cost_act():
-    """The whole grading changes disclosure and nothing else."""
+def test_the_SPREAD_sd_did_not_move_but_the_IMPACT_band_DID_as_a_cost_act():
+    """**Renamed 2026-10-02 (`G27 CP-IMPACT-GUM`, addendum 512).**
+
+    ~~`test_NEITHER_registered_figure_moved_because_this_was_not_a_cost_act` —
+    "the whole grading changes disclosure and nothing else".~~ True of addendum
+    440's grading work. **`G27` IS a cost act**: the impact band was re-derived
+    per instrument from each instrument's OWN walk-the-book measurements, and
+    both figures moved. Registered PROVISIONAL pending confirmation, on the
+    footing addenda 267 and 324 were registered on.
+
+    The spread sd is untouched and still asserted, so the two cannot be
+    confused: one component moved and the other did not.
+    """
     for s in _open_kraken_schedules():
         assert s.spread_spread_bps == 0.0782, s.schedule_id
-        assert s.impact_spread_bps == 0.8952, s.schedule_id
+        assert s.impact_spread_bps == pytest.approx(
+            IMPACT_U_BPS_BY_INSTRUMENT[s.instrument_id]), s.schedule_id
+        assert s.impact_spread_bps != 0.8952, (
+            f"{s.schedule_id} still carries the single shared band")
 
 
 # --- the break-test: the measured facts that REFUTE a scalar impact band ----
 
-def test_the_registered_u_is_max_over_root_three_not_GUMs_half_width():
-    """**The arithmetic finding, pinned in BOTH directions so neither number
-    can drift in silence.**
+def test_the_registered_u_is_the_RMS_about_a_FLOOR_anchored_point_not_an_error():
+    """**THE ROW'S DIAGNOSIS IS WITHDRAWN, and the arithmetic is why.**
 
+    ~~`test_the_registered_u_is_max_over_root_three_not_GUMs_half_width`.
     Addendum 440 cites GUM JCGM 100:2008 SS4.3.7 and sets `a` to 1.5505, the
-    maximum observed. SS4.3.7's `a` is the HALF-WIDTH, `(a+ - a-)/2`. Impact
-    beyond the touch is non-negative by construction — walking further into a
-    book cannot win price improvement — so the interval is [0, 1.5505], its
-    half-width is 0.7752, and GUM reads u = 0.4476 with the estimate at the
-    MIDPOINT rather than at the floor.
+    maximum observed. SS4.3.7's `a` is the HALF-WIDTH, so the interval [0,
+    1.5505] has half-width 0.7752 and GUM reads u = 0.4476 with the estimate at
+    the MIDPOINT. The registered 0.8952 is therefore 2x GUM's.~~
 
-    This test asserts the discrepancy EXISTS; it does not assert either value
-    is the one to ship. Narrowing 0.8952 to 0.4476 while the point stays at
-    0.0 would make the pair understate further, which is why the repair is
-    recorded and deliberately not taken here."""
-    observed_max = 1.5505
-    registered = 0.8952
-    assert round(observed_max / math.sqrt(3), 4) == registered
-    gum_half_width = observed_max / 2.0
-    assert round(gum_half_width / math.sqrt(3), 4) == 0.4476
-    assert registered > gum_half_width / math.sqrt(3)
+    **Re-read 2026-10-02 (`G27`): that is not an error, and the row's remedy
+    would not have fixed the row's complaint.**
+
+    SS4.3.7 gives a PAIR. Its `u = a/sqrt(3)` goes WITH an estimate at the
+    midpoint. The registered point is at the FLOOR — which is where `G28` puts
+    it, because impact beyond the touch is EXACTLY 0.0 inside the touch — and
+    the correct second moment about THAT point is the RMS deviation,
+    `E[(X-0)^2] = m^2/3`, giving `u = m/sqrt(3)`. **So 0.8952 was coherent for
+    the point it was registered against**, which this test now asserts by
+    simulation rather than by citation.
+
+    And the row's own complaint — *"point + u understates the measured max"* —
+    is true under BOTH conventions: `0.7752 + 0.4476 = 1.2228` also falls short
+    of 1.5505. **The real defect was the missing COVERAGE FACTOR**: GUM
+    SS6.2.1 requires `U = k * u_c` for a coverage interval, and
+    `worst_case_bps` applied `k = 1`. See `cost_surface.GUM_K_RECTANGULAR`.
+    """
+    import random
+    m = 1.5505
+
+    # the registered convention: RMS about a point at the floor
+    assert round(m / math.sqrt(3), 4) == 0.8952
+    # GUM 4.3.7's convention: half-width about a point at the midpoint
+    assert round((m / 2.0) / math.sqrt(3), 4) == 0.4476
+
+    # both reproduced from the distribution itself, so neither rests on a
+    # citation this estate might be misreading a second time
+    rng = random.Random(7)
+    xs = [rng.uniform(0.0, m) for _ in range(200_000)]
+    rms_floor = math.sqrt(sum(x * x for x in xs) / len(xs))
+    rms_mid = math.sqrt(sum((x - m / 2.0) ** 2 for x in xs) / len(xs))
+    assert rms_floor == pytest.approx(0.8952, abs=5e-3)
+    assert rms_mid == pytest.approx(0.4476, abs=5e-3)
+
+    # and NEITHER pair's `point + u` reaches the max, which is the real finding
+    assert 0.0 + 0.8952 < m
+    assert (m / 2.0) + 0.4476 < m
+    # k = sqrt(3) does, exactly
+    assert 0.0 + math.sqrt(3) * 0.8952 == pytest.approx(m, abs=1e-3)
 
 
 def test_impact_is_SIZE_STRUCTURED_in_the_record_so_a_scalar_cannot_carry_it():

@@ -62092,3 +62092,189 @@ FILES. `scripts/mc_decay_pooled.py` (new); `artifacts/mc_decay_pooled.json`,
 `artifacts/mc_decay_pooled_plant_nodecay.json`, `artifacts/mc_decay_pooled_plant_bigtau.json`,
 `artifacts/mc_decay_pooled_plant_shuffle.json` (new); `artifacts/reading_reports/REPORT4_A.md`,
 `REPORT4_B.md` (new); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 512 — **`G27 CP-IMPACT-GUM` BUILT, and THE ROW'S OWN DIAGNOSIS IS WITHDRAWN**: `u = 0.8952` was never a GUM misreading — it is the correct RMS about a FLOOR-anchored point, reproduced by simulation — and the row's proposed remedy would not have fixed the row's own complaint. The real defect was the **MISSING COVERAGE FACTOR**: `worst_case_bps` covers **57.08%** of the range (simulated) while being named a worst case. **And the material defect the row never named: XRP-USD wore BTC-USD's band, ~10x too narrow** (2026-10-02)
+
+Continues the session of addenda 471 through 511.
+
+### THE ROW SAID ONE THING. THE ARITHMETIC SAYS ANOTHER
+
+The row held that the registered `u = 0.8952` was *"2x GUM's"* — a misreading of
+JCGM 100:2008 §4.3.7, whose `a` is the half-width `(a+ − a−)/2`. On `[0, 1.5505]`
+that half-width is 0.7752 and §4.3.7 reads `u = 0.4476`.
+
+**§4.3.7 GIVES A PAIR, AND ITS `u` GOES WITH AN ESTIMATE AT THE MIDPOINT.** The
+registered point sits at the FLOOR — which is where `G28 CP-IMPACT-FORM` puts it,
+because impact beyond the touch is *exactly* 0.0 while the order fits at the
+touch. The correct second moment about a floor-anchored point is the RMS
+deviation:
+
+      E[(X-0)^2] for X ~ U[0, m]  =  m^2 / 3
+      RMS                          =  m / sqrt(3)  =  0.8952
+      REGISTERED                                      0.8952
+
+**Reproduced over 2,000,000 draws to four places, and the pins now simulate both
+conventions rather than cite the clause** — the estate has misread §4.3.7 once
+and a second citation is not evidence.
+
+**AND THE ROW'S REMEDY WOULD NOT HAVE FIXED THE ROW'S COMPLAINT.** It objected
+that `point + u` understates the measured maximum. That is true of its own
+remedy too:
+
+      registered pair   0.0    + 0.8952 = 0.8952  vs 1.5505   understates 1.73x
+      GUM's pair        0.7752 + 0.4476 = 1.2228  vs 1.5505   understates 1.27x
+
+Adopting GUM's pair would have moved the understatement from 1.73x to 1.27x and
+set a **non-zero impact POINT**, which `G28` refutes — it would charge 0.7752 bps
+for an order that walks no book at all.
+
+### THE REAL DEFECT: NO COVERAGE FACTOR
+
+**GUM §6.2.1 and §6.3**: a standard uncertainty is a one-sigma-equivalent
+dispersion; a coverage interval requires an EXPANDED uncertainty `U = k * u_c`.
+`CostBand.worst_case_bps` returns `point + u_c`, i.e. `k = 1`.
+
+      k = 1          covers 57.08% (BTC) / 57.43% (XRP)   <- named "worst case"
+      k = sqrt(3)    covers 99.22% (BTC) / 99.66% (XRP)
+
+Both **measured by simulation**, not asserted. `1/sqrt(3)` = 57.7% is the
+prediction and the simulation lands on it.
+
+`k = sqrt(3)` recovers a lone rectangular term's full half-width exactly.
+**`k = 2` was deliberately NOT taken**: GUM §6.3.3's `k = 2` for ~95% assumes an
+approximately normal combined distribution, which follows from several
+comparable contributions. This width is dominated by ONE rectangular term, so
+normality is unavailable and `k = 2` would be a borrowed number.
+
+**`worst_case_bps` KEEPS ITS VALUE.** Only its documented meaning changed, so no
+gate moves on a renaming. `coverage_bound_bps()` is the new, additive door for a
+caller that needs a bound.
+
+### THE SOURCE THAT ARGUES THE OTHER WAY, AND IT IS THE AUTHORITATIVE ONE
+
+**JCGM 101:2008 (GUM Supplement 1)** holds that the GUM's linear/quadrature
+framework can fail where the model is non-linear or the input distributions are
+markedly asymmetric, and prescribes a **Monte Carlo propagation of
+distributions** instead. A threshold quantity — exactly 0.0 below the touch,
+rising above it — is both. **So the quadrature treatment is a convenience here
+and its coverage is a claim to be measured.**
+`scripts/mc_impact_band_coverage.py` is what JCGM 101 asks for, and it is why
+every coverage figure above is simulated.
+
+**B-grade, and who is selling what:** ISO 14253-1 decision rules and
+calibration-lab guidance favour worst-case arithmetic stacking over RSS for
+conformity decisions, because RSS under-covers when a limit must not be
+exceeded. That guidance comes from calibration houses and gauge makers, who sell
+conformity assessment and carry the liability, so a conservative stack flatters
+their position. **Allowed to shape** — it supports keeping a declared bound
+visible — **not leaned on for the figure.**
+
+### THE MATERIAL DEFECT THE ROW NEVER NAMED: XRP WORE BTC'S BAND
+
+Measured 2026-10-02, 12 samples each, impact beyond the touch at USD 500,000:
+
+      BTC-USD    median 0.2964   max 0.5203
+      XRP-USD    median 8.1056   max 9.0647     <- same registered band
+
+XRP was registered 2026-09-26 (addendum 425) on Kraken's PUBLISHED TIER, and
+that addendum said the fee was *"the only part that carries over"*. **The impact
+band carried over too, unexamined.** The retired shared figure reaches 1.5505 bps
+at `k = sqrt(3)` against XRP's measured 9.0647 — **covering about a sixth of its
+range** — and XRP is one of only TWO schedules whose width RESOLVES, so this was
+in live use rather than latent.
+
+Re-derived per instrument from each instrument's OWN measurement:
+
+      BTC-USD   3.9059 / sqrt(3) = 2.2551   worst of THREE measured days
+      XRP-USD   9.0647 / sqrt(3) = 5.2335   ONE day, stated as the weaker grade
+
+**Widening is the safe direction**: it makes cost LESS certain and so admits
+fewer cells. Both PROVISIONAL pending confirmation, on the footing addenda 267
+and 324 were registered on, and the marking is **qualified as an IMPACT BAND
+marking** — see the trap below.
+
+### AND THE BASIS MOVED TOO, FROM A SNAPSHOT TO THE MEASUREMENT
+
+The registered 1.5505 came from the store's **`profile`** field: ONE walk per
+size. The store's own `sampled` basis says why that is the weaker channel:
+*"repeated walks of the public book: depth varies second to second, so the median
+and p90 are the measurement and a single walk is a snapshot."*
+
+Re-derived from `sampled`, whose worst observation across all sizes and all three
+days is **3.9059** against the snapshot's 1.5505 — **the single walk understated
+the worst case by 2.5x.** Daily maxima are 3.9059 / 0.2640 / 0.5203, a **15x
+spread**, which is why the bound takes the worst and not the newest.
+
+### THREE TRAPS, ALL THE SAME SHAPE, ALL MET IN ONE BUILD
+
+**This is the finding worth carrying forward.** A string check cannot tell which
+thing a claim is about, and three separate checks failed that way today:
+
+  1. **`test_the_impact_half_is_not_discharged_and_names_what_would_discharge_it`
+     WAS PASSING FALSELY.** It asserted `"DISCHARGES ON"` appeared in the gaps.
+     The gap text RETAINS that sentence as its record, so the assertion passed
+     while the condition had been discharged — exactly what `CLAUDE.md` warns
+     of: *"a retraction that merely quotes the wrong claim reads as the claim
+     itself, both to a human and to the checking test."* It now asserts the
+     DISCHARGE, which a quoted history cannot satisfy.
+  2. **`test_it_declares_itself_interim_and_unmeasured` fired correctly but for
+     the wrong reason.** It asserts `"PROVISIONAL pending confirmation" not in
+     gaps` because `X19` discharged the FEE's marking. The new IMPACT BAND
+     marking reintroduced the identical phrase for a DIFFERENT component. The
+     marking is now qualified by component rather than the check weakened.
+  3. And earlier the same day, `BARE LITERAL` matched a historical clause in a
+     note that recorded the defect (addendum 494's dated note).
+
+### BROKEN-TESTED: SEVEN PLANTS, SEVEN RED
+
+      XRP wears BTC's band again                     RED
+      both revert to the shared 0.8952               RED
+      the coverage factor collapses to 1             RED
+      k borrowed from the normal case (k = 2)        RED
+      a non-positive k is accepted                   RED
+      the bound ignores an unresolved width          RED
+      worst_case stops declaring it is not a bound   RED
+
+Both files restored byte-identical after each.
+
+### THE PRE-ADOPTION CHECKLIST
+
+  * **reused holdout** — none; the coverage figures come from propagating the
+    registered distributions, not from fitting anything.
+  * **hindsight labels** — none.
+  * **small N per cell** — 200,000 draws per instrument; BTC's bound rests on
+    three measured days and XRP's on one, and the asymmetry is STATED in the
+    schedule's own gaps, pinned.
+  * **uncounted trials** — one gate, one seed, and the figure it reports
+    (57.08%) matches the closed-form 57.7% prediction, so it is not a search.
+  * **cost differences** — this IS a cost act and it MOVES two registered
+    figures. Both widen. `worst_case_bps` keeps its value exactly.
+  * **a settled ruling it re-opens** — none. `X19`'s fee ratification is
+    untouched and now pinned more precisely than before; `G22`, `G15` and `Y05`
+    unaffected.
+  * **an existing module it duplicates** — none; no coverage-factor capability
+    existed (`--check "coverage factor"` returns nothing).
+
+### TWO FINDINGS FILED AS ROWS, NOT LEFT IN THIS ADDENDUM
+
+  * **`G31 CP-COVERAGE-CONSUMERS`** — `worst_case_bps`'s understatement reaches
+    EVERY consumer, and this build re-pointed none of them deliberately:
+    whether a given gate wants a 1-sigma dispersion or a coverage interval is a
+    decision per gate, not a global rename.
+  * **`G32 CP-IMPACT-PROFILE`** — `G28` built the form and fitted no profile, so
+    the measured ladder lives in the store and not in the registry.
+
+RULINGS: none raised. Both registrations are engineering acts on measured
+evidence, marked PROVISIONAL and surfaced.
+
+FILES. `adaptive_apex/execution/cost_surface.py` (`GUM_K_RECTANGULAR`,
+`CostBand.coverage_bound_bps`, `worst_case_bps`'s meaning corrected);
+`adaptive_apex/execution/cost_registry.py` (both impact bands re-derived per
+instrument; both schedules' `stated_gaps` updated to record the discharge and
+the new grades); `scripts/mc_impact_band_coverage.py` (new);
+`tests/test_impact_band_coverage.py` (new, 13 pins);
+`tests/test_cost_band_registration.py`, `tests/test_cost_surface.py`,
+`tests/test_cost_registry_xrp.py` (six checks re-pointed with their reasons);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`G27`
+and `G28` BUILT, `G31` and `G32` filed, four Item cells compressed to the
+register's own 120-character rule).

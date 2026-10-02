@@ -173,11 +173,18 @@ def test_kraken_NOW_has_a_measured_width_and_its_floor_equals_its_worst_case():
     all", which was true until `G15` registered the band. With every banded
     component declared, the FLOOR and the WORST CASE coincide — there is no
     unmeasured remainder for the floor to exclude, which is the floor's whole
-    reason for existing."""
+    reason for existing.
+
+    **UPDATED AGAIN 2026-10-02 (`G27 CP-IMPACT-GUM`, addendum 512):** the
+    impact band was re-derived from BTC-USD's OWN worst measured day,
+    ~~0.8952~~ **2.2551** = 3.9059 / sqrt(3). The property under test —
+    floor equals worst case when nothing is unmeasured — is unchanged; only the
+    figure moved, and it moved because it is a cost act.
+    """
     b = band_for("BTC-USD", "kraken")
     # `G22 CP-HALFSPREAD`: half of the registered 0.0782 full-spread sd.
     assert b.component_widths["spread_cost"] == 0.0782 / 2
-    assert b.component_widths["market_impact"] == 0.8952
+    assert b.component_widths["market_impact"] == pytest.approx(2.2551)
     assert b.component_widths["slippage"] == 0.0
     assert b.resolved
     assert b.worst_case_floor_bps == pytest.approx(b.worst_case_bps, abs=1e-12)

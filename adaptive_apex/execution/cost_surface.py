@@ -118,6 +118,8 @@ verdict, which is a real check.
 """
 from __future__ import annotations
 
+import math
+
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Dict, Optional, Tuple
@@ -130,6 +132,28 @@ from .cost_registry import (
 #: `fx_conversion` and `custody_platform` are contractual rates rather than
 #: estimates — a tax rate has no measurement error — so they carry no width and
 #: are not banded.
+
+#: `G27 CP-IMPACT-GUM` (2026-10-02). **The coverage factor the surface never
+#: had**, and its absence is the defect `G27` was really about.
+#:
+#: **GUM JCGM 100:2008 SS6.2.1 and SS6.3**: a standard uncertainty `u` is a
+#: ONE-SIGMA-EQUIVALENT dispersion, not a bound. A coverage interval requires an
+#: EXPANDED uncertainty `U = k * u_c`. `CostBand.worst_case_bps` returns
+#: `point + u_c` with `k` implicitly 1, so for a single rectangular input it
+#: covers `1/sqrt(3)` = **57.7% of the range while being called a worst case.**
+#:
+#: `k = sqrt(3)` recovers the FULL half-width of a rectangular distribution
+#: exactly, which is why it is named here: for the impact band, whose input is
+#: a bounded non-negative quantity, `point + sqrt(3) * u` is the measured
+#: maximum and not an approximation of it.
+#:
+#: **k = 2 is NOT the right default here.** GUM SS6.3.3's `k = 2` for ~95%
+#: assumes the combined distribution is approximately normal, which follows
+#: from the central limit theorem over SEVERAL comparable contributions. This
+#: surface's resolved width is dominated by ONE rectangular term, so normality
+#: is not available and `k = 2` would be a borrowed number.
+GUM_K_RECTANGULAR = math.sqrt(3.0)
+
 BANDED_COMPONENTS: Tuple[str, ...] = (
     "commission", "spread_cost", "slippage", "market_impact",
 )
@@ -189,11 +213,22 @@ class CostBand:
 
     @property
     def worst_case_bps(self) -> float:
-        """`point + width`, or a RAISE while the width is unresolved.
+        """`point + u_c` — **a 1-sigma-equivalent, NOT a bound.** See
+        `coverage_bound_bps` for a coverage interval.
 
         **The pin's substance.** A gate comparing cost to a threshold must
         either have a measured width or say out loud that it is proceeding
         without one (`point_bps`, with the unresolved list in hand).
+
+        **NAMING CORRECTED 2026-10-02 (`G27 CP-IMPACT-GUM`), behaviour
+        unchanged.** This returns `point + u_c` with the coverage factor
+        implicitly 1. GUM JCGM 100:2008 SS6.2.1 requires `U = k * u_c` for a
+        coverage interval, so on a width dominated by one rectangular term this
+        covers `1/sqrt(3)` = **57.7% of the range** — it is the standard
+        uncertainty added to the point, which is a useful quantity and is not
+        the worst case its name suggests. The figure is UNCHANGED so no gate
+        moves; what changed is that the understatement is now written down, and
+        `coverage_bound_bps()` exists for callers that need the bound.
         """
         if not self.width.resolved:
             raise CostSurfaceMisuse(
@@ -203,6 +238,36 @@ class CostBand:
                 "certainty. Either measure those components, or gate on "
                 "`point_bps` and record that the band was unknown.")
         return self.point_bps + float(self.width.bps)
+
+
+    def coverage_bound_bps(self, k: float = GUM_K_RECTANGULAR) -> float:
+        """`point + k * u_c` — an EXPANDED uncertainty, GUM JCGM 100:2008 SS6.2.1.
+
+        `G27 CP-IMPACT-GUM` (2026-10-02). **`worst_case_bps` is `point + u_c`,
+        which is not a bound**: a standard uncertainty is a one-sigma-equivalent
+        dispersion, and for a rectangular input `point + 1u` covers 57.7% of the
+        range. Reading it as a worst case understates by `sqrt(3)`.
+
+        The default `k = sqrt(3)` recovers a rectangular input's full half-width
+        exactly, so for the impact band this returns the MEASURED MAXIMUM rather
+        than an approximation of it. A caller wanting a different coverage must
+        name its own `k`, because a coverage factor is a claim about the
+        combined distribution's shape and not a free parameter.
+
+        Raises while the width is unresolved, exactly as `worst_case_bps` does:
+        a bound computed from an unmeasured width would read as certainty.
+        """
+        if float(k) <= 0.0:
+            raise CostSurfaceMisuse(
+                f"the coverage factor must be positive (got {k}): a "
+                f"non-positive k would narrow the interval below the point")
+        if not self.width.resolved:
+            raise CostSurfaceMisuse(
+                f"the cost band for {self.estimate.instrument_id} is "
+                f"UNRESOLVED: no measured uncertainty for "
+                f"{list(self.width.unmeasured)}. An expanded uncertainty over a "
+                f"zero width reads as certainty, which is what k exists to stop.")
+        return self.point_bps + float(k) * float(self.width.bps)
 
     @property
     def worst_case_floor_bps(self) -> float:

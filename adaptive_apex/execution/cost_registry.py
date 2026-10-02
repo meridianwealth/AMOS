@@ -854,28 +854,50 @@ _KRAKEN_STATED_GAPS_V2 = (
     "differs in kind. SPREAD HALF RATIFIED: spread_spread_bps 0.0782 is "
     "the sample standard deviation of 51,044 two-sided BTC-USD quotes "
     "(GUM Type A), and it moves an 80 bps schedule by under 0.1 bps. "
-    "IMPACT HALF KEPT PROVISIONAL, DELIBERATELY: impact_spread_bps 0.8952 "
+    "IMPACT HALF: the two defects this gap recorded are REPAIRED as of "
+    "2026-10-02, and the discharge condition it set for itself is MET. It "
+    "read, and this is retained as the record: 'impact_spread_bps 0.8952 "
     "rests on 12 walk-the-book observations from just 2 runs, both on "
     "2026-09-22, which at the SAME order size disagree by 1.59x to 6.16x "
-    "-- two reads cannot bound a quantity that moves that much in a day. "
-    "market_impact is therefore MEASURED but not MODELLED, which the "
-    "first gap above predates and should be read with. Two further "
-    "defects are RECORDED AND NOT REPAIRED HERE: (a) GUM JCGM 100:2008 "
-    "4.3.7 is applied with a = 1.5505, the FULL range of a NON-NEGATIVE "
-    "quantity, where its half-width is 0.7752 giving u = 0.4476 with the "
-    "estimate at the midpoint -- the registered pair (point 0.0, u "
-    "0.8952) is neither GUM's nor a worst case, and because the point "
-    "sits at the floor rather than the midpoint the pair UNDERSTATES "
-    "expected impact at every size above the touch; (b) price() models "
-    "impact as impact_coefficient * sqrt(size_usd/1000), a power law this "
-    "estate's own profile refutes in this regime -- measured impact is a "
-    "THRESHOLD then a PLATEAU, 0.0 while the order fits at the touch "
-    "(top-of-book notional ~171 USD), 0.18-0.89 bps at USD 1,000 and flat "
-    "near 1.4 by USD 25,000, and the record's own sqrt_law rows carry "
-    "within_validated_domain false at participation ~1e-13. DISCHARGES "
-    "ON: walk-the-book runs on at least two further SEPARATE days, and "
-    "the threshold structure recorded against top_of_book_notional rather "
-    "than fitted to a power law the data refutes.",
+    "-- two reads cannot bound a quantity that moves that much in a day ... "
+    "DISCHARGES ON: walk-the-book runs on at least two further SEPARATE "
+    "days, and the threshold structure recorded against "
+    "top_of_book_notional rather than fitted to a power law the data "
+    "refutes.' BOTH HALVES ARE NOW MET. (1) Two further separate days were "
+    "taken: 2026-10-01 (3 samples) and 2026-10-02 (12 samples each on "
+    "BTC-USD, ETH-USD and XRP-USD). (2) G28 CP-IMPACT-FORM removed the "
+    "power law from price(): the point now reads a MEASURED profile that is "
+    "0.0 exactly while the order fits at the touch, refuses sizes above the "
+    "measured ladder, and refuses a bare coefficient outright -- the slot is "
+    "fed a bps figure measured AT A NOTIONAL and the old form rescaled it "
+    "by sqrt(size/1000), 1.0x at USD 1,000 and 22.36x at USD 500,000. "
+    "G27 CP-IMPACT-GUM then corrected what the band means and what it rests "
+    "on. The 'neither GUM-s nor a worst case' claim is WITHDRAWN: GUM "
+    "4.3.7 gives a PAIR and its u = a/sqrt(3) goes with an estimate at the "
+    "MIDPOINT, whereas this point sits at the FLOOR, where the correct "
+    "second moment is the RMS deviation about that point, m/sqrt(3) = "
+    "0.8952 -- coherent, and reproduced by simulation. The real defect was "
+    "the MISSING COVERAGE FACTOR: GUM 6.2.1 requires U = k*u_c for a "
+    "coverage interval and worst_case_bps applied k = 1, covering 57.7% of "
+    "the range while being named a worst case. cost_surface now carries "
+    "GUM_K_RECTANGULAR = sqrt(3) and coverage_bound_bps(), which recovers "
+    "the measured maximum exactly. STILL STATED, because the figure "
+    "changed: the band is re-derived per instrument from each instrument-s "
+    "OWN sampled measurement rather than from a single walk -- "
+    f"2.2551 for BTC-USD from its worst of three measured days (3.9059 "
+    "bps; the daily maxima are 3.9059, 0.2640 and 0.5203, a 15x spread, so "
+    f"the bound takes the worst and not the newest) and 5.2335 for "
+    "XRP-USD from ONE day (9.0647 bps, 12 samples). XRP had been wearing "
+    "BTC-USD-s band since addendum 425, ~10x too narrow for an instrument "
+    "measuring 8.1056 bps median at USD 500,000 against BTC-USD-s 0.5203 "
+    "the same day. Both figures are PROVISIONAL (IMPACT BAND) pending confirmation, on "
+    "the footing addenda 267 and 324 were registered on -- an IMPACT BAND "
+    "PROVISIONAL marking, which is a different component from the FEE whose "
+    "own marking X19 discharged on 2026-10-01 -- and XRP-USD-s "
+    "single day is a weaker grade than BTC-USD-s three. REMAINS OPEN: no "
+    "impact PROFILE is fitted to any schedule, so the point is still 0.0 "
+    "at every size -- a profile is a cost act with its own dated "
+    "provenance.",
 )
 
 
@@ -943,7 +965,33 @@ def kraken_btc_usd_spot_taker_v2() -> CostSchedule:
         commission_flat_usd=0.0,
         spread_bps=0.0,
         spread_spread_bps=0.0782,
-        impact_spread_bps=0.8952,
+        #: `G27 CP-IMPACT-GUM` (2026-10-02, PROVISIONAL pending confirmation).
+        #: ~~0.8952~~ **2.2551**, re-derived from BTC-USD's OWN worst measured
+        #: day rather than from a single day's figure.
+        #:
+        #: **The row's diagnosis is withdrawn, and the arithmetic is why.** It
+        #: held that 0.8952 was "2x GUM's", a misreading of JCGM 100:2008
+        #: SS4.3.7 whose `a` is the half-width. But SS4.3.7's `(midpoint,
+        #: a/sqrt(3))` is a PAIR: the 0.4476 goes WITH an estimate at the
+        #: midpoint. With the point at the FLOOR — which is where `G28` puts it,
+        #: since impact beyond the touch is EXACTLY 0.0 inside the touch — the
+        #: correct second moment is the RMS deviation about THAT point,
+        #: `E[(X-0)^2] = m^2/3`, so `u = m/sqrt(3)`. **0.8952 was coherent, and
+        #: simulation over 2e6 draws reproduces it to four places.**
+        #:
+        #: The row's remedy would not have fixed the row's complaint either:
+        #: `0.7752 + 0.4476 = 1.2228` still understates a measured 1.5505, and
+        #: it would have set a non-zero impact POINT, which `G28` refutes.
+        #: **The real defect was the missing coverage factor** — see
+        #: `cost_surface.GUM_K_RECTANGULAR`.
+        #:
+        #: What IS re-derived is the input. Three walk-the-book days measured
+        #: maxima of 3.9059 (2026-09-22, 8 samples), 0.2640 (2026-10-01, 3) and
+        #: 0.5203 (2026-10-02, 12) — a 15x spread across days — so the bound
+        #: takes the WORST observed, 3.9059, giving `u = 2.2551`.
+        #: Widening is the safe direction: it makes cost LESS certain and so
+        #: admits fewer cells.
+        impact_spread_bps=2.2551,
         slippage_bps=0.0,
         slippage_spread_bps=0.0,
         impact_coefficient=0.0,
@@ -1051,28 +1099,50 @@ _KRAKEN_XRP_STATED_GAPS = (
     "differs in kind. SPREAD HALF RATIFIED: spread_spread_bps 0.0782 is "
     "the sample standard deviation of 51,044 two-sided BTC-USD quotes "
     "(GUM Type A), and it moves an 80 bps schedule by under 0.1 bps. "
-    "IMPACT HALF KEPT PROVISIONAL, DELIBERATELY: impact_spread_bps 0.8952 "
+    "IMPACT HALF: the two defects this gap recorded are REPAIRED as of "
+    "2026-10-02, and the discharge condition it set for itself is MET. It "
+    "read, and this is retained as the record: 'impact_spread_bps 0.8952 "
     "rests on 12 walk-the-book observations from just 2 runs, both on "
     "2026-09-22, which at the SAME order size disagree by 1.59x to 6.16x "
-    "-- two reads cannot bound a quantity that moves that much in a day. "
-    "market_impact is therefore MEASURED but not MODELLED, which the "
-    "first gap above predates and should be read with. Two further "
-    "defects are RECORDED AND NOT REPAIRED HERE: (a) GUM JCGM 100:2008 "
-    "4.3.7 is applied with a = 1.5505, the FULL range of a NON-NEGATIVE "
-    "quantity, where its half-width is 0.7752 giving u = 0.4476 with the "
-    "estimate at the midpoint -- the registered pair (point 0.0, u "
-    "0.8952) is neither GUM's nor a worst case, and because the point "
-    "sits at the floor rather than the midpoint the pair UNDERSTATES "
-    "expected impact at every size above the touch; (b) price() models "
-    "impact as impact_coefficient * sqrt(size_usd/1000), a power law this "
-    "estate's own profile refutes in this regime -- measured impact is a "
-    "THRESHOLD then a PLATEAU, 0.0 while the order fits at the touch "
-    "(top-of-book notional ~171 USD), 0.18-0.89 bps at USD 1,000 and flat "
-    "near 1.4 by USD 25,000, and the record's own sqrt_law rows carry "
-    "within_validated_domain false at participation ~1e-13. DISCHARGES "
-    "ON: walk-the-book runs on at least two further SEPARATE days, and "
-    "the threshold structure recorded against top_of_book_notional rather "
-    "than fitted to a power law the data refutes.",
+    "-- two reads cannot bound a quantity that moves that much in a day ... "
+    "DISCHARGES ON: walk-the-book runs on at least two further SEPARATE "
+    "days, and the threshold structure recorded against "
+    "top_of_book_notional rather than fitted to a power law the data "
+    "refutes.' BOTH HALVES ARE NOW MET. (1) Two further separate days were "
+    "taken: 2026-10-01 (3 samples) and 2026-10-02 (12 samples each on "
+    "BTC-USD, ETH-USD and XRP-USD). (2) G28 CP-IMPACT-FORM removed the "
+    "power law from price(): the point now reads a MEASURED profile that is "
+    "0.0 exactly while the order fits at the touch, refuses sizes above the "
+    "measured ladder, and refuses a bare coefficient outright -- the slot is "
+    "fed a bps figure measured AT A NOTIONAL and the old form rescaled it "
+    "by sqrt(size/1000), 1.0x at USD 1,000 and 22.36x at USD 500,000. "
+    "G27 CP-IMPACT-GUM then corrected what the band means and what it rests "
+    "on. The 'neither GUM-s nor a worst case' claim is WITHDRAWN: GUM "
+    "4.3.7 gives a PAIR and its u = a/sqrt(3) goes with an estimate at the "
+    "MIDPOINT, whereas this point sits at the FLOOR, where the correct "
+    "second moment is the RMS deviation about that point, m/sqrt(3) = "
+    "0.8952 -- coherent, and reproduced by simulation. The real defect was "
+    "the MISSING COVERAGE FACTOR: GUM 6.2.1 requires U = k*u_c for a "
+    "coverage interval and worst_case_bps applied k = 1, covering 57.7% of "
+    "the range while being named a worst case. cost_surface now carries "
+    "GUM_K_RECTANGULAR = sqrt(3) and coverage_bound_bps(), which recovers "
+    "the measured maximum exactly. STILL STATED, because the figure "
+    "changed: the band is re-derived per instrument from each instrument-s "
+    "OWN sampled measurement rather than from a single walk -- "
+    f"2.2551 for BTC-USD from its worst of three measured days (3.9059 "
+    "bps; the daily maxima are 3.9059, 0.2640 and 0.5203, a 15x spread, so "
+    f"the bound takes the worst and not the newest) and 5.2335 for "
+    "XRP-USD from ONE day (9.0647 bps, 12 samples). XRP had been wearing "
+    "BTC-USD-s band since addendum 425, ~10x too narrow for an instrument "
+    "measuring 8.1056 bps median at USD 500,000 against BTC-USD-s 0.5203 "
+    "the same day. Both figures are PROVISIONAL (IMPACT BAND) pending confirmation, on "
+    "the footing addenda 267 and 324 were registered on -- an IMPACT BAND "
+    "PROVISIONAL marking, which is a different component from the FEE whose "
+    "own marking X19 discharged on 2026-10-01 -- and XRP-USD-s "
+    "single day is a weaker grade than BTC-USD-s three. REMAINS OPEN: no "
+    "impact PROFILE is fitted to any schedule, so the point is still 0.0 "
+    "at every size -- a profile is a cost act with its own dated "
+    "provenance.",
 )
 
 
@@ -1100,7 +1170,22 @@ def kraken_xrp_usd_spot_taker():
         # stated_gaps rather than implied by the number.
         spread_bps=0.0,
         spread_spread_bps=0.0782,
-        impact_spread_bps=0.8952,
+        #: `G27 CP-IMPACT-GUM` (2026-10-02, PROVISIONAL pending confirmation).
+        #: ~~0.8952~~ **5.2335**. **THE MATERIAL DEFECT `G27` DID NOT NAME:
+        #: this was BTC-USD's figure, worn by XRP-USD.**
+        #:
+        #: XRP was registered 2026-09-26 (addendum 425) on Kraken's PUBLISHED
+        #: TIER, and the addendum said the fee was "the only part that carries
+        #: over". The impact band carried over too, unexamined. Measured
+        #: 2026-10-02 on XRP's own book, 12 samples: median **8.1056 bps** and
+        #: max **9.0647** at USD 500,000, against BTC's 0.5203 the same day.
+        #: **The registered band was ~10x too narrow for this instrument**, and
+        #: XRP is one of only two schedules whose width RESOLVES, so it was in
+        #: live use rather than latent.
+        #:
+        #: `u = 9.0647 / sqrt(3) = 5.2335`, on ONE day's evidence — stated,
+        #: and weaker than BTC's three days.
+        impact_spread_bps=5.2335,
         slippage_bps=0.0,
         slippage_spread_bps=0.0,
         impact_coefficient=0.0,

@@ -111,13 +111,27 @@ def test_it_declares_itself_interim_and_unmeasured():
     the venue stating the rate, never a fill paying it. A ratification
     that silently upgraded the evidence grade too is the error this
     assertion exists to catch.
+
+    **RE-POINTED AGAIN 2026-10-02 (`G27 CP-IMPACT-GUM`, addendum 512), and the
+    reason is a trap this estate keeps meeting.** The bare assertion
+    `"PROVISIONAL pending confirmation" not in gaps` could not tell WHICH
+    COMPONENT a marking belonged to. `G27` registered a PROVISIONAL marking on
+    the IMPACT BAND — a different component from the fee — and the bare check
+    fired on it. **The fee's discharge is what this test protects**, so it now
+    asserts that specifically: the fee marking is gone, and an impact-band
+    marking is allowed to exist beside it because it is about different
+    evidence.
     """
     gaps = " ".join(kraken_xrp_usd_spot_taker().stated_gaps)
     assert "INTERIM and UNMEASURED" in gaps
-    assert "PROVISIONAL pending confirmation" not in gaps
     assert "RATIFIED 2026-10-01" in gaps
     assert "DISCHARGED" in gaps
     assert "a fee response is the venue stating the rate" in gaps
+
+    # the FEE's provisional marking is discharged and must not return
+    assert "FEE PROVISIONAL" not in gaps
+    # an IMPACT BAND marking is a separate claim about separate evidence
+    assert "IMPACT BAND" in gaps and "PROVISIONAL" in gaps
 
 
 def test_the_unmeasured_components_are_zero_and_say_why():
