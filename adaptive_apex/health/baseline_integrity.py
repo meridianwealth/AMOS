@@ -19,10 +19,10 @@ stage whose deadline is 321 days cannot alarm.
 WHAT THIS DOES. Two rules, both about what a sample can be, neither a
 threshold on what it should be:
 
-1. FOREIGN STAGE. The nightly records two kinds of stage and no other: a
-   component's store (`c<NN>.<store file>`) and a standing loop
-   (`<loop>.loop`). A stage named anything else was not recorded by the
-   nightly.
+1. FOREIGN STAGE. The nightly records three kinds of stage and no other: a
+   component's store (`c<NN>.<store file>`), a standing loop (`<loop>.loop`)
+   and, since I33, a store no component is wired to (`store:data/...`). A
+   stage named anything else was not recorded by the nightly.
 2. IMPOSSIBLE AGE. An age is how long ago a store was last written. It cannot
    exceed how long the store has existed, and the store says when it began:
    the date on its own first row. A sample above that lifetime is not an
@@ -58,7 +58,7 @@ QUESTION_ID = "HC.baseline_integrity"
 #: The two stage forms the nightly records (`alive_monitor` in monitors.py;
 #: `LOOP_LEDGERS` in scripts/run_health_checker.py).
 _COMPONENT_STAGE = re.compile(r"^c(\d{2})\.(.+)$")
-_LOOP_STAGE = re.compile(r"^[a-z_]+\.loop$")
+_LOOP_STAGE = re.compile(r"^[a-z_]+\.loop$|^store:data/.+$")
 
 _ISO = re.compile(r"(?<!\d)(20\d{2})-(\d{2})-(\d{2})(?!\d)")
 _TICK = re.compile(r"(?<!\d)(20\d{2})(\d{2})(\d{2})(?!\d)")
@@ -104,7 +104,7 @@ def audit(samples: Dict[str, Sequence[float]], run_on: str,
             out.append({"stage": stage, "kind": "foreign-stage",
                         "count": len(xs), "indexes": list(range(len(xs))),
                         "why": "not a stage name the nightly records "
-                               "(c<NN>.<store> or <loop>.loop)"})
+                               "(c<NN>.<store>, <loop>.loop or store:data/...)"})
             continue
         if not m:
             continue

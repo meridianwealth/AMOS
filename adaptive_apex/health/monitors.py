@@ -36,7 +36,8 @@ import re
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
-from .checkers.alive import AliveBaselines
+from .checkers.alive import (
+    AliveBaselines, BASELINE_FLOOR as _ALIVE_FIRM_FLOOR)
 from .checkers.productive import (
     CHANGED, HELD, OUTSIDE, PROVISIONAL_FLOOR, STARVATION_RUN,
     UNMEASURED as P_UNMEASURED, judge, trailing_zero_run)
@@ -461,21 +462,35 @@ def alive_monitor(no: int, rel: str, waiting_name: str) -> Monitor:
         age = ctx.age_days(rel)
         if age is None:
             return _waiting(qid, waiting_name)
-        if not rel.endswith(".jsonl"):
-            # SNAPSHOT store (versioned config / workbook): cadence is not
-            # its liveness question — presence and parseability are.
-            return MonitorResult(qid, GREEN,
-                                 f"snapshot store present (age {age:.1f}d; "
-                                 "cadence not applicable to a versioned "
-                                 "snapshot)", f"artifact={rel}")
+        row_store = rel.endswith(".jsonl")
         stage = f"c{no:02d}.{os.path.basename(rel)}"
-        ctx.alive.record(stage, age, on=ctx.run_on)
+        # I08 (2026-10-02): the baseline holds the SPACING between writes.
+        # A write seen since the last look closes one; tonight's age — the
+        # open gap — is judged against their limit and never recorded.
+        ctx.alive.observe(stage, age, ctx.now, on=ctx.run_on)
         deadline = ctx.alive.deadline(stage)
         if deadline is None:
             n = len(ctx.alive.samples.get(stage, []))
+            quiet = ctx.alive.quiet_looks(stage)
+            if not row_store:
+                # SNAPSHOT store (versioned config / workbook). A signed
+                # record is meant to sit still, so stillness is not judged;
+                # once it has been REWRITTEN six times it has shown itself to
+                # be a refreshed store and is judged like any other (I33).
+                return MonitorResult(
+                    qid, GREEN,
+                    f"snapshot store present (age {age:.1f}d); {n}/6 "
+                    "rewrites seen, so no refresh spacing to judge it by",
+                    f"artifact={rel}")
+            if quiet >= _ALIVE_FIRM_FLOOR:
+                return MonitorResult(
+                    qid, AMBER,
+                    f"no write seen in {quiet} looks (age {age:.2f}d); too "
+                    "few spacings to set a deadline — the absence of a "
+                    "write is the measurement", f"artifact={rel}")
             return MonitorResult(qid, SKIPPED,
-                                 f"age {age:.2f}d recorded; deadline "
-                                 f"UNMEASURED ({n}/6 provisional floor)",
+                                 f"age {age:.2f}d; deadline UNMEASURED "
+                                 f"({n}/6 spacings between writes seen)",
                                  f"artifact={rel}")
         tier = ctx.alive.tier(stage)
         tag = "" if tier == "FIRM" else f" [{tier} deadline]"

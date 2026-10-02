@@ -60764,3 +60764,198 @@ section 8 was written: `I34 HC-ROW-INTEGRITY`. The benchmark missed a torn
 row, a repeated row and a future-dated row on every seed, and the build order
 had no step for any of the three — a gap in the order that the benchmark
 found and the audit had not.
+
+## Addendum 502 — `I34 HC-ROW-INTEGRITY`, `I08 HC-ALIVE-ORDER` and `I33 HC-SNAPSHOT-FRESH` BUILT. **The benchmark moves from 3 of 45 to 13 of 45, and on the never-seen seed from 1 of 15 to 3 of 15.** The liveness baseline is rebuilt in the right statistic from the nightly's own receipts, and the rebuild had a rounding defect that only the first live look showed (2026-10-02)
+
+### 1. THE SCORE, BEFORE AND AFTER
+
+Same instrument, same seeds, the real nightly in temporary copies
+(`artifacts/health_benchmark/history.jsonl`, rows one and two):
+
+| | Addendum 501 | Now |
+|---|---|---|
+| Fixed seeds 1 and 2, caught of 30 planted | 2 | **10** |
+| Fresh seed 20261002, caught of 15 planted | 1 | **3** |
+| Classes caught on every seed | 1 (ruled, not built) | 3 (+ torn record, + a date after the run day) |
+| Classes caught on the fixed seeds only | 0 | 2 (stale input, overcounted series) |
+
+No instance that was caught is now missed; the ratchet is clean.
+
+**The prediction registered before these builds** (vault build order, section
+11) said row integrity would move three classes and liveness two. Row
+integrity moved its three. Liveness moved the stale-input class and did NOT
+move the repeat-failure class: a station failing on each of forty cycles is a
+return code in a progress row, not a store that stopped being written. That
+prediction was wrong and the class stays with the outcome step (`I10`).
+
+**The two fresh-seed misses in classes that the fixed seeds catch are the
+honest edge of each rule**, not noise:
+- the stale store was one no component is wired to, first looked at tonight —
+  it needs six observed rewrites before it can be judged, about a week;
+- the overcounted series was the lessons ledger, which already repeats 94% of
+  its rows by construction, so a repeat there is not news.
+
+### 2. `I34 HC-ROW-INTEGRITY`
+
+**The gap (R3).** The checker asked whether a store was fresh and whether named
+fields were present. It never read a store as rows. A store torn in half on
+its last line graded GREEN.
+
+**Built** — `adaptive_apex/health/row_integrity.py`, three nightly questions
+over every row store under the data folders the loops fill (the list is
+derived; 54 stores, 485,623 rows, 2.5 seconds):
+
+1. every non-empty line is a row — an unparsable one is named with its store
+   and line number, and a torn final line is read twice before it is reported;
+2. a store recorded as never repeating a row does not repeat one, and an id
+   field recorded as unique stays unique;
+3. no date field is later than the run day.
+
+**The repeat rule is the one that needed measuring first.** 12 of the 35
+stores with thirty rows or more repeat whole lines by construction — the paper
+state repeats 97% of its rows, the lessons ledger 94% — so "no repeated rows"
+as a blanket rule would have raised twelve alarms on its first night. Instead
+each store's nature is recorded the first time it is seen at thirty rows or
+more, and only a change against that record is an alarm. *"a fault must not
+teach the check that it is normal"*: the record is not updated by a breach.
+
+**On the live estate it is silent** — all three GREEN, which is the result
+that matters for the storm budget.
+
+**What the mechanism does that the check does not require.** The benchmark
+planted into nine stores; this reads every row of every store nightly, and a
+store added tomorrow is read tomorrow.
+
+**Not seen by it, stated:** a consumer counting snapshots as observations
+(fault log CL-08) — that is in the consumer, not the store; a bar dated today
+that is still open (CL-62, CL-83); a repeat in a store already recorded as
+repeating.
+
+### 3. `I08 HC-ALIVE-ORDER` — THE BASELINE NOW HOLDS ONE STATISTIC
+
+**The gap (R3), as re-scoped by addendum 501.** The liveness baseline mixed two
+quantities: the backfill's spacing between writes, and each night's age at the
+moment of the run. An age depends on when the run happened.
+
+**Built** — `adaptive_apex/health/checkers/alive.py`: `observe` records the
+spacing between two last-writes when it sees that a write has happened since
+the last look. Tonight's age — the open gap, the thing being judged — is never
+recorded, so a stall cannot move its own limit. A row store with too few
+spacings to set a deadline that has not been seen written in twenty looks says
+so (AMBER) instead of reading UNMEASURED for ever; twenty is the firm-tier
+floor the estate already rules, reused.
+
+**The gate** — `scripts/mc_alive_spacing.py`, the worlds run through the
+production code:
+
+| Invariant | Result at 200 worlds |
+|---|---|
+| I1 daily writer, healthy, one run in five late: at most 1.0 alarm per 100 nights | 0.00 |
+| I2 irregular writer, healthy: at most half the as-built rule's alarms | 2.60 against 10.83 |
+| I3 every stall alarmed, on at least 95% of its nights | 400 of 400 |
+| I4 a stall does not move its own limit | none did |
+| I5 a store never seen written says so by the twentieth look | yes |
+
+Both plants turn it RED: recording the open gap as well breaks I2 and I4 (the
+limit moved in 400 of 400 stalls), and blinding the quiet-look count breaks
+I5. Provenance of the bounds: I1's 1.0 is chosen a priori as half the storm
+budget (H31, three a week) spread over about twenty liveness stages; I2's half
+is derived from the measured 2.6 against 10.8.
+
+**The cost, stated.** Mean delay to the first alarm is 5.5 days across the two
+stall worlds; a daily store is flagged on its second missed day, not its
+first. The as-built rule was faster on irregular stores and paid for it with
+one false alarm in nine nights.
+
+### 4. THE LIVE BASELINE, REBUILT FROM THE RECORD
+
+A list of ages cannot be carried into a baseline of spacings. But the nightly
+attested every age it saw, so the spacings are recoverable from
+`data/health/harness_ledger.jsonl`: two looks on days d1 and d2 with ages a1
+and a2 put the last writes at d1 − a1 and d2 − a2, and their difference is the
+spacing. `scripts/rebase_alive_baselines_to_spacing.py` does that, as a
+recorded act; the originals and a per-stage record are under
+`artifacts/health_alive_rebase_2026-10-02/`.
+
+| | Before | After |
+|---|---|---|
+| a store written every day (the tester's telemetry) | deadline 0.05 d — 70 minutes | 1.18 d |
+| the fabric ledger | 0.36 d | 1.23 d |
+| the three loops' progress ledgers | 0.02 to 0.05 d | 1.27 d |
+| the targeting table, and five other refreshed snapshot stores | none — never judged | 1.0 to 1.2 d |
+| the judge calibration ledger, not written in 35 days | 24.79 d, grown with the stall | no deadline; *no write seen in 27 looks* |
+
+The hour-scale deadlines explain a behaviour seen while building the
+benchmark: four liveness questions went AMBER in every copy run at four in the
+afternoon and were GREEN at half past two in the morning. They were measuring
+the time of day.
+
+**A defect in the rebuild, found by the first live look and fixed the same
+day.** A last-write rebuilt from an age printed to two decimals is off by up
+to seven minutes. The next live look reads the file's exact time, so a store
+that had NOT been written since looked written — by seconds — and its quiet
+count was reset: the judge calibration ledger read UNMEASURED, 1 of 6, instead
+of saying it had not been written in 27 looks. Where the file's own time
+agrees with the rebuilt one to within the print's precision, the file's own
+time is now what is kept. The first application was reverted from its own kept
+originals and re-applied.
+
+**What tomorrow's nightly will say, previewed read-only:** 47 liveness
+questions GREEN, 1 UNMEASURED, and 2 AMBER — the judge calibration ledger
+(known), and one that is NEW: **the strategy scorecard workbook, rewritten ten
+times in the 27 nights on record and not for the last 14 days, against a limit
+of 5.6 from its own history.** That is the rule doing what it is for. Whether
+it is a fault is not established here; it is raised, not judged.
+
+### 5. `I33 HC-SNAPSHOT-FRESH`
+
+**The gap (R3).** A snapshot store answered *"cadence not applicable"* whatever
+its age, and a store no component names was never looked at.
+
+**Built.** In the component's own liveness question a snapshot store is now
+judged once it has been seen rewritten six times — it has shown itself to be a
+refreshed store — and a signed record that never changes is still never called
+stalled. And `adaptive_apex/health/store_liveness.py` looks at every store no
+component is wired to (110 tonight), each earning its own limit the same way.
+None can be judged for about a week, and until one can the receipt reads
+UNMEASURED, not GREEN.
+
+### 6. LIMITS
+
+- The rebuilt spacings assume every nightly looked at the same time of day; a
+  receipt carries a day, not a time.
+- A stall of an irregular store is flagged late by construction (section 3).
+- The backfill still derives history from dates in rows, which for two stores
+  are data dates, not write dates. It no longer runs for any stage on the live
+  estate (its markers are set); it is not fixed.
+- The every-store pass and the component questions use separate baseline
+  objects in one nightly; they write the same file in sequence, not at once.
+- 13 of 45 is still 13 of 45. Ten classes are not caught on any seed.
+
+### 7. THE REGISTER
+
+`I34`, `I08`, `I33` BUILT.
+
+RULINGS: none raised. R-6b (addendum 501, self-resolved under the 2026-10-02
+delegation) is built as written. One addition under the same delegation,
+standing until Hussain's confirm — **R-17: a row store's repeat nature and a
+snapshot store's refresh nature are LEARNED from the store and changed only
+by a recorded act, never by drift.** Basis: derived from data — 12 of 35
+stores repeat by construction, so no blanket rule is possible, and a hand list
+is what H35a forbids.
+
+FILES. `adaptive_apex/health/row_integrity.py`,
+`tests/test_health_row_integrity.py` (new);
+`adaptive_apex/health/store_liveness.py`,
+`scripts/rebase_alive_baselines_to_spacing.py`, `scripts/mc_alive_spacing.py`,
+`tests/test_health_alive_spacing.py` (new);
+`adaptive_apex/health/checkers/alive.py`, `adaptive_apex/health/monitors.py`,
+`adaptive_apex/health/baseline_integrity.py`, `scripts/run_health_checker.py`;
+`artifacts/health_alive_rebase_2026-10-02/`; the benchmark history row; the
+live baseline files and the two new state files beside them. Vault
+`05-build/open-items.md` rows `I08`, `I33`, `I34`.
+
+*Dated note, 2026-10-02, same day — the suite, run AFTER this addendum was
+appended.* **6,115 collected — 6,108 passed, 7 skipped, 0 failed.** The delta
+from addendum 501's 6,081 is the 34 tests this act added (15 for row
+integrity, 19 for liveness).

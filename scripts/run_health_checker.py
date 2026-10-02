@@ -253,7 +253,8 @@ def main() -> int:
             continue
         age_days = (now - os.path.getmtime(path)) / 86400.0
         obs = StageObservation(run_on, stage, age_ticks=age_days,
-                               queue_len=0, heartbeat_age=age_days)
+                               queue_len=0, heartbeat_age=age_days,
+                               observed_at=now)
         rec, _ = check_alive(obs, baselines,
                              {"prospecting.loop": 16, "tester.loop": 38,
                               "creation.loop": 32}[stage],
@@ -308,6 +309,18 @@ def main() -> int:
     # test's — and one deadline read 321 days.
     from adaptive_apex.health.baseline_integrity import integrity_receipt
     receipts.append(integrity_receipt(run_on))
+
+    # 6d. I34 HC-ROW-INTEGRITY (2026-10-02): every row of every store the
+    # loops fill parses, a store recorded as never repeating does not
+    # repeat, and no date is after the run day. The benchmark planted all
+    # three and the nightly said nothing about any.
+    from adaptive_apex.health.row_integrity import row_integrity_receipts
+    receipts.extend(row_integrity_receipts(run_on))
+
+    # 6e. I33 HC-SNAPSHOT-FRESH (2026-10-02): every store no component is
+    # wired to, judged on the measured spacing between its own rewrites.
+    from adaptive_apex.health.store_liveness import store_liveness_receipt
+    receipts.append(store_liveness_receipt(run_on, now)[0])
 
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
