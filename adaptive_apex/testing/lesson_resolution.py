@@ -109,15 +109,30 @@ def resolve(lessons: Sequence[dict], progress: Optional[Sequence[dict]],
     resolved: List[dict] = []
     unruled: Set[str] = set()
     open_n = 0
+    #: ids already resolved IN THIS PASS. A lesson filed many times is still
+    #: ONE lesson, and this function's contract is "a resolution row per REAL
+    #: lesson". Without this it emitted one row per lesson ROW: measured
+    #: 2026-10-02, 424 rows for 15 lessons, the counts mirroring the legacy
+    #: REAL-row counts exactly (88, 75, 36 ...). `append_resolutions` dedupes
+    #: against the STORE, which catches a second run and not a first.
+    #: One pass per LESSON, not per lesson ROW — for the open tally as much
+    #: as for the resolved one. A lesson filed four times and unresolved is
+    #: ONE open lesson; counting it four times inflated `open` in exactly the
+    #: way the resolutions were inflated (measured 537 rows, 2026-10-02).
+    handled: Set[str] = set()
     for les in lessons:
         if les.get("kind") != "REAL":
             continue
+        lid = str(les.get("lesson_id") or "")
+        if lid and lid in handled:
+            continue        # already counted this pass, resolved or open
         cause = str(les.get("cause") or "")
         sid = str(les.get("strategy_id") or "")
         filed = str(les.get("date") or "")
         if cause == "intake_mismatch":
             rows_on = sorted(d for d in regd.get(sid, []) if d >= filed) if registry is not None else []
             if rows_on:
+                handled.add(lid)
                 resolved.append({"lesson_id": les.get("lesson_id"), "strategy_id": sid,
                                  "cause": cause, "filed": filed, "resolved_on": rows_on[0],
                                  "rule": RULES[cause],
@@ -125,6 +140,7 @@ def resolve(lessons: Sequence[dict], progress: Optional[Sequence[dict]],
                 continue
             later = sorted(d for d in adm.get(sid, []) if d > filed) if progress is not None else []
             if later:
+                handled.add(lid)
                 resolved.append({"lesson_id": les.get("lesson_id"), "strategy_id": sid,
                                  "cause": cause, "filed": filed, "resolved_on": later[0],
                                  "rule": RULES[cause],
@@ -133,6 +149,7 @@ def resolve(lessons: Sequence[dict], progress: Optional[Sequence[dict]],
         elif cause == "data_revision":
             later = sorted(d for d in pok.get(sid, []) if d > filed) if parity is not None else []
             if later:
+                handled.add(lid)
                 resolved.append({"lesson_id": les.get("lesson_id"), "strategy_id": sid,
                                  "cause": cause, "filed": filed, "resolved_on": later[0],
                                  "rule": RULES[cause],
@@ -140,6 +157,7 @@ def resolve(lessons: Sequence[dict], progress: Optional[Sequence[dict]],
                 continue
         else:
             unruled.add(cause)
+        handled.add(lid)
         open_n += 1
     return {"resolved": resolved, "unruled": sorted(unruled), "open": open_n}
 

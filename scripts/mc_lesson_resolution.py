@@ -54,6 +54,15 @@ def world(rng, root):
     lessons = [{"lesson_id": "L%d" % i, "kind": rng.choice(["REAL"] * 9 + ["PLACEHOLDER"]),
                 "cause": rng.choice(CAUSES), "strategy_id": rng.choice(SIDS), "date": _day(rng, base, 30)}
                for i in range(rng.randint(0, 25))]
+    # RE-FILED LESSONS, which the real ledger is full of: 427 data_revision
+    # rows across 15 ids, one of them filed 88 times. Every id here was
+    # UNIQUE until 2026-10-02, so the world could not exercise a repeat at
+    # all and `--plant-duplicate-rows` went GREEN as a no-op — the world was
+    # the blind spot, not the check. Repeats are EXACT copies, as a
+    # re-filing is, so the oracle stays unambiguous.
+    if lessons and rng.random() < 0.6:
+        for _ in range(rng.randint(1, 6)):
+            lessons.append(dict(rng.choice(lessons)))
     reg = None if rng.random() < 0.15 else [{"strategy_id": rng.choice(SIDS), "verified_on": _day(rng, base, 40)}
                                             for _ in range(rng.randint(0, 5))]
     prog = None if rng.random() < 0.15 else [{"cycle_on": _day(rng, base, 40), "intake": {"admitted": rng.sample(SIDS, rng.randint(0, 2))}}
@@ -100,6 +109,14 @@ def check(root, want, unruled, newest):
     r2 = lr.append_resolutions(root, "2027-01-01")
     rows = [json.loads(l) for l in open(os.path.join(root, lr.RESOLUTIONS), encoding="utf-8")] if os.path.exists(os.path.join(root, lr.RESOLUTIONS)) else []
     got = {r["lesson_id"]: r["resolved_on"] for r in rows}
+    # I5 (2026-10-02): ONE ROW PER LESSON. The dict comprehension above
+    # collapses duplicates, so this gate was blind to the real defect by
+    # construction — `resolve()` emitted one row per lesson ROW and 400
+    # worlds a night never saw it (measured: 424 rows for 15 lessons).
+    if len(rows) != len(got):
+        dupes = len(rows) - len(got)
+        bad.append(f"I5 {len(rows)} resolution rows for {len(got)} lessons "
+                   f"({dupes} duplicate): a lesson resolves ONCE")
     if got != want:
         bad.append("I1 resolved %s want %s" % (sorted(got.items())[:3], sorted(want.items())[:3]))
     if newest and any(v > newest for v in got.values()):
@@ -118,7 +135,24 @@ def main() -> int:
     ap.add_argument("--worlds", type=int, default=300)
     ap.add_argument("--seed", type=int, default=20260920)
     ap.add_argument("--plant-any-date", action="store_true")
+    ap.add_argument("--plant-duplicate-rows", action="store_true")
     a = ap.parse_args()
+    if a.plant_duplicate_rows:
+        # the shipped defect: one resolution per lesson ROW, so a lesson
+        # filed N times resolves N times. I5 must go RED.
+        _res = lr.resolve
+
+        def dup(lessons, *args, **kw):
+            out = _res(lessons, *args, **kw)
+            counts = {}
+            for les in lessons:
+                if les.get("kind") == "REAL":
+                    k = str(les.get("lesson_id"))
+                    counts[k] = counts.get(k, 0) + 1
+            out["resolved"] = [r for r in out["resolved"]
+                               for _ in range(counts.get(str(r["lesson_id"]), 1))]
+            return out
+        lr.resolve = dup
     if a.plant_any_date:
         _orig = lr.registry_days
         # the plant: any registry row counts whatever its date - the rule then sees a day >= every lesson
@@ -132,7 +166,8 @@ def main() -> int:
             if bad:
                 red += 1
                 first = first or (i, bad[:2])
-    tag = "PLANTED " if a.plant_any_date else ""
+    tag = ("PLANTED " if (a.plant_any_date or a.plant_duplicate_rows)
+           else "")
     if red:
         print(f"MC {tag}RED — {red} of {a.worlds} worlds broke an invariant; first: {first}")
         return 1

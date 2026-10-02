@@ -122,9 +122,13 @@ def run_parity(parity_path, frozen_path, *, strategy_id: str,
     data_date = dates[-1]
 
     # data-revision check: recorded history must still be true today
-    prior = {r["data_date"]: r["signal"]
-             for r in _read_jsonl(parity_path)
-             if r["strategy_id"] == strategy_id}
+    _own = [r for r in _read_jsonl(parity_path)
+            if r["strategy_id"] == strategy_id]
+    prior = {r["data_date"]: r["signal"] for r in _own}
+    #: the newest ROW per data date, same last-wins convention as `prior`
+    #: and as c34's own ordering. Needed because a supersede must compare
+    #: against the recorded VERDICT, not only the recorded signal.
+    prior_rows = {r["data_date"]: r for r in _own}
     flips = []
     for d in dates[-REVISION_WINDOW:]:
         if d in prior and prior[d] != signals[d]:
@@ -166,11 +170,44 @@ def run_parity(parity_path, frozen_path, *, strategy_id: str,
                               f"{REVISION_WINDOW}-bar window as of "
                               f"{data_date}")[:400]},
                 on=run_on or data_date)
-    if data_date not in prior:
-        _append(parity_path, {
-            "strategy_id": strategy_id, "data_date": data_date,
-            "signal": signals[data_date], "spec_hash": spec_hash,
-            "verdict": verdict, "flips": flips})
+    existing = prior_rows.get(data_date)
+    row = {"strategy_id": strategy_id, "data_date": data_date,
+           "signal": signals[data_date], "spec_hash": spec_hash,
+           "verdict": verdict, "flips": flips}
+    if run_on:
+        # WHEN THE CHECK RAN, as distinct from which data it covered. The
+        # row carried only `data_date`, which conflated the two: a parity
+        # verdict is a statement about a RUN, not about a bar.
+        row["checked_on"] = str(run_on)
+    if existing is None:
+        _append(parity_path, row)
+    elif str(existing.get("verdict")) != str(verdict):
+        # A LATER RUN REACHED A DIFFERENT VERDICT for a date already on the
+        # ledger — normally because a re-base changed what the recorded
+        # history says, so the flip this row was filed for no longer
+        # exists. Appended, never edited (the ledger is append-only and the
+        # stale verdict stays true of the day it was reached).
+        #
+        # THE SIGNAL IS CARRIED OVER UNCHANGED, DELIBERATELY. `signal` is
+        # the point-in-time record of what the rule produced when this date
+        # was the newest bar, and the flip detection compares against it.
+        # Rewriting it here would let every vendor restatement heal itself
+        # on the next run and would erase the evidence that one happened.
+        row["signal"] = existing.get("signal")
+        row["supersedes"] = {
+            "previous_verdict": existing.get("verdict"),
+            "previous_checked_on": existing.get("checked_on"),
+            "signal_carried_over": existing.get("signal"),
+            "why": ("a later parity run on the same data date reached a "
+                    "different verdict; the signal is the point-in-time "
+                    "record and is never rewritten here — only "
+                    "scripts/t0_rebase.py changes a recorded signal, and "
+                    "that is an operator act"),
+        }
+        _append(parity_path, row)
+    # An IDENTICAL verdict appends nothing, so re-running inside a day never
+    # stacks duplicates — which is what the original guard was protecting
+    # and what this keeps.
     streak = sum(1 for r in _read_jsonl(parity_path)
                  if r["strategy_id"] == strategy_id
                  and r["verdict"] == "PARITY_OK")
