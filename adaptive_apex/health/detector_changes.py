@@ -255,6 +255,18 @@ CHANGES: Tuple[Registered, ...] = (
                "form broke 14 times on the gap and was dropped"),
         (True, "one receipt; silent unless a flag crosses")),
     Registered(
+        _c("I36", "field reach", "CL-01, CL-26, CL-48, CL-53: a value recorded "
+           "and consumed by nothing", "a field a store carries that no code "
+           "and no page reads, new since the record"),
+        ("HC.field_reach",), ("K07",), 15,
+        (True, "the tier split's three members (CL-53) are in the first "
+               "night's record of 137, found without being named"),
+        (True, "the recorded backlog is not re-alarmed; provenance and prose "
+               "fields are not judged; a field with a reader in code or on a "
+               "page is not named (planted)"),
+        (True, "silent unless a new field arrives that nothing reads"),
+        can_shadow=True),
+    Registered(
         _c("I10a", "repeat failure", "the fabric's tick failing on eleven "
            "consecutive cycles, unremarked", "three or more non-zero return "
            "codes at the end of a field"),

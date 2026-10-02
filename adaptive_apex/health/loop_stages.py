@@ -108,9 +108,13 @@ OBSERVER_PREFIXES = ("adaptive_apex/reporting/", "adaptive_apex/health/")
 
 #: data/ subdirectories that are caches, fixtures or the checker's own —
 #: not ledgers any loop fills.
+#: `plants` added 2026-10-02 (ledger addendum 514): the planted worlds the
+#: MC gates write for their own runs are not a ledger any loop fills, and
+#: a gate run an hour before the nightly had 26 new fields there that no
+#: code reads - which is true, and is not the estate.
 EXCLUDED_DATA_DIRS = frozenset({"cache", "markets", "backtests", "batches",
                                 "receipts", "specifications", "infra_validation",
-                                "calibration", "daemon"})
+                                "calibration", "daemon", "plants"})
 STORE_SUFFIXES = (".jsonl", ".json", ".yaml")
 
 #: R1 provenance convention: a row that says what it rested on.

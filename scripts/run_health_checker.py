@@ -361,6 +361,12 @@ def main() -> int:
     receipts.append(blank_field_receipt(
         run_on, shadow="HC.blank_field" in in_shadow)[0])
 
+    # 6l. I36 HC-FIELD-REACH (2026-10-02): a field a store carries that no
+    # code and no page reads. The backlog is recorded; what joins it is named.
+    from adaptive_apex.health.field_reach import field_reach_receipt
+    receipts.append(field_reach_receipt(
+        run_on, shadow="HC.field_reach" in in_shadow)[0])
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

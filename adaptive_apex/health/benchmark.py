@@ -218,7 +218,10 @@ EXTRA_DIRS = ("artifacts/counterfactual", "artifacts/health_benchmark")
 #: benchmark can never duplicate a credential; the rest is bulk.
 NEVER_COPIED = frozenset({"secrets", ".git", "legend", "legacy", "logs",
                           "__pycache__", ".pytest_cache"})
-ROOT_SUFFIXES = (".yaml", ".yml", ".md", ".txt", ".py", ".xlsx")
+#: The pages are copied too (2026-10-02): the field-reach question counts a
+#: page as a reader, and a copy without the pages read fifteen fields as
+#: unread that the live estate did not.
+ROOT_SUFFIXES = (".yaml", ".yml", ".md", ".txt", ".py", ".xlsx", ".html", ".js")
 #: Intraday bar files are 2.5 GB and the nightly reads none of them
 #: (measured 2026-10-02: one open-logged run, no read under the cache but
 #: the provenance files). Daily bars and every provenance file are kept.
@@ -696,7 +699,12 @@ def plant_k06(root: Path, rng: random.Random, run_on: str, now: float,
 #: (store the field is written into, the field, its values, the first-party
 #: script that gains the writer). Planter v2 (2026-10-02).
 _K07_FIELDS = (
-    ("data/tester/telemetry.jsonl", "exit_reason",
+    # `exit_kind`, not `exit_reason` (2026-10-03, ledger addendum 515): by
+    # the estate's own habit a field named `..._reason` is prose for a
+    # reader, and the field-reach question does not judge prose. The
+    # planted value is a categorical code a consumer would fold by, and its
+    # name should say so.
+    ("data/tester/telemetry.jsonl", "exit_kind",
      ("signal_flip", "stop", "time", "parity_halt")),
     ("data/tester/t0_parity.jsonl", "bar_source",
      ("vendor", "cache", "resampled")),
