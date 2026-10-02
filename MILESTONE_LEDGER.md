@@ -59081,3 +59081,228 @@ than it was before: it now names what would satisfy it and why crypto cannot.
 FILES. vault `05-build/open-items.md` (`Y03`'s blocker replaced with the real
 criterion and the withdrawal stated); `MILESTONE_LEDGER.md` (this addendum). **No
 code changed** — this addendum withdraws a claim and records a measurement.
+## Addendum 492 — the per-shape SCREEN papers READ: 14 more papers Hussain downloaded, read in full by four readers against 47 attributions from addenda 469–477; 22 accurate, 16 partly, 2 wrong, 7 not addressed; the Campbell-Yogo pretest I built has the WRONG SHAPE (their Table 1 says it passes what mine refuses and refuses what mine passes), the Amihud-Hurvich arm over-rejected through the OLS standard error their paper says is downward-biased (31–45% false at nominal 5% on the transcribed form; 2–11% with their eq. 10), the oscillator shape NEEDS A VOLUME MARK the data gate waives (89% power / 2% false with it, 22–26% false without), the low-vol screen DOES separate a premium from beta (2% on beta-only, 92–96% on a true premium), Daniel-Moskowitz's crash has no long-only form — a rebound SHORTFALL of 23 bp/day against holding, flagged ex ante 81% of the time, which their dynamic weight cannot recover for a book that is already flat — and "the vol-timing gain is void under a no-leverage cap" is WRONG: Moreira-Muir test the cap at 1 and the Sharpe gain survives it, so ruling (d) now rests on this estate's measured detectability alone (2026-10-02)
+
+**SUITE: unchanged from 447 — no test file touched; one script, one artifact, four reader reports.**
+
+Hussain: "downloaded new articles to the folder for screening by shape research. do proper
+research and break test it. then propose and add onto the previous recommendation."
+
+**Method.** The same as 489: the 14 PDFs extracted to text, four readers with a brief
+listing every attribution this session had made to each paper when it built the per-shape
+screens (469 seasonality/event/ratio, 475 the five remaining shapes, 477 the rulings),
+verdict per claim with a quote and page, the paper's own data and limits, where it breaks
+for a daily long-only unlevered small universe, and replications or critiques found by web
+search. Where I had IMPLEMENTED a statistic from a paper the reader transcribed the paper's
+own formula so the implementation could be checked line by line — this is where one of the
+two WRONG verdicts comes from; the other is a claim the paper tests and refutes in a table. The simulation half, `scripts/mc_reading_breaks2.py` (200 reps,
+seed 20261002), put four of the corrections on planted controls.
+
+**Scorecard, by paper (A accurate, P partly, W wrong, N not addressed):**
+
+      Da-Liu-Schaumburg 2011        P, N      de Groot-Huij-Zhou 2012       A, P
+      Han-Yang-Zhou 2013            A, P      Neely-Rapach-Tu-Zhou 2014     A, P
+      Campbell-Yogo 2006            A, W, P   Amihud-Hurvich 2004           A (SE: omitted)
+      Kostakis-Magdalinos-S. 2015   A, A, P   Kothari-Warner 2007           A, A, N, P, A, P, N
+      Blitz-van Vliet 2007          A, A, P, P   Novy-Marx 2016             A, P
+      Daniel-Moskowitz 2016         A, P, A, P, N
+      Moreira-Muir 2017               A, P, W, N   Harvey et al. 2018          A, A, A, N, N
+      Frazzini-Pedersen 2014          A, A, A, P, P
+
+**The corrections, by what they change.**
+
+  1. **The Campbell-Yogo pretest in 469 has the wrong shape (W).** I built "refuse the OLS
+     t when |δ̂| > 0.5 and ρ̂ > 0.95, route to the bootstrap". Theirs (§3.2): a confidence
+     interval for the local-to-unity parameter c from the DF-GLS statistic via Stock's
+     (1991) belts, and the t is VALID when that interval lies outside the region (c_min,
+     c_max) of their Table 1 at the nearest tabulated δ — a region that exists for every
+     |δ| ≥ 0.15 and is absent only at |δ| ≤ 0.125. The reader worked both rules at n 3,300:
+     ρ̂ 0.95 is c = −165, outside every region, so the paper PASSES the t where my rule
+     refuses; δ̂ −0.45 with ρ̂ 0.995 is c = −16.5, inside Table 1's (−19.5, 5.6), so the
+     paper FLAGS what my rule passes. The 100% / 0% I measured in 469 is the discrimination
+     of MY rule on MY worlds, not of theirs. What stands: the ROUTE (persistent-correlated
+     → a null-imposing bootstrap or IVX, both measured at size in 469/475). What is
+     withdrawn: the rule's name. Table 1 is transcribed in the reader's report so the real
+     pretest can be built; its confidence belts are in Campbell-Yogo 2005, not in hand, and
+     the paper's own footnote 5 says the DF-GLS interval "should not be used on variables
+     that would not ordinarily be tested for an autoregressive unit root" — which includes
+     most ratio predictors a daily hunt would build. **The shipped rule becomes: any
+     predictor with |δ̂| > 0.125 goes to the bootstrap or IVX; the OLS t is for the rest.**
+     Chosen a priori from Table 1's boundary, stated.
+  2. **The Amihud-Hurvich arm omitted their standard error (eq. 10) — the paper says the
+     OLS SE "fails to take into account the additional variability due to the estimation of
+     ρ".** SE^c = sqrt{(φ̂^c)² (1 + 3/n + 9/n²)² SE(ρ̂)² + SE(β̂^c)²}, with θ̂^c subtracted
+     in the proxy. Their asymptotic ratio is δ²/(1−δ²): at δ −0.9 the true SD is 2.3× the
+     OLS SE at ANY n. Measured on 469's predictive world with the transcribed form:
+     OLS-SE arm 31–45% false at nominal 5% across ρ 0.5 / 0.9 / 0.99 and both n (469's own
+     row read 10% / 18%, with a proxy that omitted θ̂^c — the reader's "check the planted
+     δ" was right in direction; the transcribed form reads higher); **with their SE 2–6%
+     at n 3,300 and 2–11% at n 250** (the 11% is ρ 0.99 at n 250, their Table 1 case 2's
+     regime), power 69–76% against IVX's 76–83% and the OLS arm's 95–99% (which is the
+     over-rejection, not power). The arm is corrected in place; 469's verdict on it
+     ("over-rejects as implemented") stands and is now explained.
+  3. **IVX (475) omitted KMS's finite-sample intercept term** n z̄² Ω_FM in M (their eq.
+     20; "removes the finite-sample effects of estimating an intercept"; their Remark A(b):
+     the remainder is n^−0.025 at β 0.95 and does not decay, so the term is mandatory).
+     Built and measured: on these worlds the two agree to the rep (z̄ of a mean-zero
+     difference is ~0), so 475's size and power stand; the term is kept because the reader's
+     quote says when it bites — a persistent regressor whose innovations correlate with the
+     return's, with a non-zero mean difference. The heteroskedastic form M̃ (their P(iv))
+     is transcribed and not built; GARCH worlds showed no size distortion in their OA 2.7.
+     "Power ~77%" was never a scalar in the paper (N).
+  4. **The oscillator shape needs a volume mark, and the data gate waives volume on every
+     cell (CL-39).** Da-Liu-Schaumburg: price-only reversal is a MIXTURE — industry
+     momentum (−), cash-flow under-reaction (−, "about 89% of the total reversal profit" in
+     absolute terms), and the residual that reverts (+); separated by a NEWS proxy, not
+     volume; "the standard reversal profit becomes smaller and insignificant after the
+     1980s" (1990s t 0.42, 2000–09 t 0.90). Medhat-Schmeling 2022 (web): reversal exists
+     only among LOW-turnover names and high-turnover names show short-term MOMENTUM —
+     without turnover the SIGN is unknown. Simulated: a world where every large move is a
+     liquidity shock (reverts) or news (persists), both marked by volume. The direct
+     post-shock reversal read with a volume mark: 89% power on the mixed world, 2% false on
+     the null, 2% on bid-ask BOUNCE; the same read close-only: 76% / **22% / 26%** — a
+     close-only shock mark reads bounce and noise as reversal one time in four. The RSI
+     rule's PT screen unconditioned: 17% power; volume-gated 10% (it gates the entry, not
+     the read). **The shape's screen is the post-shock read on a volume-marked shock, and
+     the data gate's volume waiver is a HARD fail for this shape.** Liquidity provision
+     explains the LONG leg only, conditionally on lagged illiquidity and realised vol — a
+     regime gate that transfers; the short leg is sentiment and unreachable.
+  5. **Costs decide the oscillator shape before any statistic.** de Groot-Huij-Zhou's
+     30–50 bps/week net is 1990–2009 on the 100–500 largest US names with turnover HALVED
+     by hold-until-median (standard quintile L/S on 1,500 names: gross 61.7, net **−103.7**
+     bps/week at 677% weekly turnover); 2000–09 the smart-500 is 22.1 bps, t 1.7. Their
+     cost is a per-stock volume-decile impact model, not a spread — my arm "charges the
+     round-trip spread per flip" tests the construction they show FAILS. At 160 bps
+     round-trip on crypto the arithmetic is dead by two orders of magnitude; at 11 bps on
+     equities and fx it is their D7–D10 regime. **A cost gate per shape, before the look:
+     the shape's break-even cost per trade against the registry's cost — a cell whose
+     registry cost exceeds the shape's break-even is not screened, and the trial is not
+     spent.** Han-Yang-Zhou's Table 6 gives it for MA timing: break-even 28.8–64.5 bps per
+     trade for MA(10), 48–112 for MA(50) — 80 bps/side on crypto exceeds every MA(10)
+     break-even and every high-volatility decile's at every lag.
+  6. **The ma_cross prior "high-volatility names first" (475) does not transfer.** HYZ's
+     object is price against its own single MA on EQUAL-WEIGHTED volatility-decile
+     PORTFOLIOS, where stale-price autocorrelation of a small-stock index is what a 10-day
+     MA exploits (Huang-Huang 2020: the profit "reduces on tradable ETFs"); the gradient
+     dies for L ≥ 100 (High−Low alpha t 1.81, 1.41); value-weighted large names 3–5% a year.
+     Neely et al.'s technical indicators are MONTHLY on the S&P 500 (their footnote 7:
+     daily "in ongoing research"), predictability "highly concentrated during recessions"
+     with expansion R² negative for 12 of 14 indicators, and part of the economic value is
+     1.5× leverage. Neither licenses ma_cross on a daily single name; Zakamulin 2014/2018
+     finds MA timing "indistinguishable" from buy-and-hold once look-ahead is removed —
+     which is the hold comparator CL-74 already rules. The prior is withdrawn; what
+     replaces it is the cost gate above and the hold comparator.
+  7. **The event screen's verdict statistics.** Kothari-Warner never cite BMP (N — cite
+     Boehmer-Musumeci-Poulsen 1991 directly, already in CL-76's grade list); Corrado's
+     robustness is a footnote motivated by variance, not outliers (P); the chapter's
+     clustering result is the inflation √(1 + (N−1)ρ) (ρ 0.02, N 100 → 1.73), and its
+     preferred remedy for overlap is a HAC t on a CALENDAR-TIME series, with Mitchell-
+     Stafford's critique of bootstrap calibration — my shifted-calendar bootstrap (469: 9%
+     under clustering) is mine, measured, and now carries the calendar-time HAC arm beside
+     it as the cited form. Their §4.2.1(iii): events "defined on the basis of unusual prior
+     performance" make "historical estimates ... notoriously biased" — the oscillator-
+     extreme event IS this case, which is finding 4 from the other side. "≤ 40 days
+     reliable" is P: their split is twelve months.
+  8. **The low-vol shape (475, ruling (d)) — the screen separates the premium from beta;
+     the verdict statistic and the bound change.** Blitz-van Vliet: the 12% is a CAPM alpha
+     spread of EW global deciles (~200 large caps, 3-year weekly vol); FF-adjusted 8.1%;
+     the Sharpe ladder 0.72 → 0.05 is non-monotone and "driven primarily by the standard
+     deviation in the denominator"; long-only D1 collects +1.3% RETURN over the universe,
+     not alpha; sort WITHIN asset class; verdict by the Jobson-Korkie-Memmel Sharpe
+     difference. Novy-Marx: "completely explains" (not "partly") via size, value and
+     profitability; the long side is 12 of 68 bps/month; the controls do not exist for
+     crypto or fx, so the bound reads **unmeasurable here**, and the long-only prior is
+     "avoid the aggressive tail", not "harvest a premium". Simulated: 475's managed-on-
+     unmanaged alpha screens on a world where names differ ONLY in beta to one priced
+     factor read **2% / 2%**, on a true low-vol premium 96% / 92%, on the null 2% / 0% —
+     the alpha-on-basket screen is NOT reading beta. Ruling (d) stands (premium-across-
+     names family); its verdict statistic becomes the Sharpe difference within asset class.
+  9. **Daniel-Moskowitz's crash has no long-only form (N on my CRASH world).** Theirs is the
+     SHORT leg of WML — losers "crashing up" in a market rebound after a bear state (14 of
+     the 15 worst months after a negative 24-month market return, all in up months);
+     forecastable ex ante from I_B (24-month market return < 0) and σ̂²_m (126-day
+     variance); the fix w* = (1/2λ) μ/σ² with a GJR-GARCH variance. A long-only follower has
+     no short leg: its exposure is being FLAT in the rebound. Simulated on a world built
+     from their definition (250-bar decline, 120-bar rebound, both at twice the variance):
+     the follower's shortfall against HOLDING is **−23.1 bp/day in the rebound** and +0.5
+     in calm; the ex-ante state flags **81%** of rebound bars (47–51% base rate on the null
+     and trend worlds); the direction screen is NOT fooled by the state (6% on the bear-
+     rebound world, 3% null, 69% on a planted trend). And the long-only form of their
+     weight — zero in the state, one outside — makes it WORSE (Sharpe −0.05 against the
+     follower's −0.01), because the follower is already flat there. **So the state is a
+     REPORT line on every trend cell (expected shortfall versus holding in the flagged
+     state), not a screen and not a weight.** My 475 CRASH world ("the last 300 dev bars
+     reverse") was a different phenomenon and is relabelled. Their four-coefficient
+     conditioning regression is estimated on 1,035 months with 183 bear months; 3,300 bars
+     is 157 months and cannot estimate it.
+  10. **Group C — Moreira-Muir, Harvey et al. 2018, Frazzini-Pedersen.** Ruling (d) of 477 — vol_target admitted as a
+     premium-across-names family, not a timing one — was supported by three readings, and
+     none of the three papers says it. **"The vol-timing gain is void under a no-leverage
+     cap" is WRONG:** Moreira-Muir test the cap at 1 in their Tables 4 and 5 — alpha 2.12%
+     (s.e. 0.71), Sharpe 0.52 UNCHANGED from the unconstrained 0.52, turnover down from
+     0.73 to 0.16 and the break-even cost UP from 56 to 110 bps — and say "most investors
+     can benefit of volatility timing under very tight leverage constraints". What a cap
+     removes is the up-scaling in calm months; the de-levering in high-variance months
+     carries the whole Sharpe gain. "2–3× in calm markets" is their 90th percentile (P50
+     0.93, P75 1.59, P90 2.64); "undetectable at daily n with GARCH (0.05, 0.90)" is NOT
+     in the paper (monthly, 22-day realised variance, no GARCH, the horizon study runs
+     LONGER not shorter) — it is 475's own measurement and keeps only that standing.
+     Harvey et al. are single-asset time-series scaling throughout, and their account of
+     the gain IS a timing mechanism (the leverage effect "effectively introduces some
+     momentum"); for currencies the overlay is "a bet on mean reversion" with no Sharpe
+     gain, which is evidence AGAINST vol_target on the estate's three crosses; crypto does
+     not occur in the paper; their cost arithmetic (2 × cost × exposure × turnover) at 80
+     bps/side is the same order as the entire equity gain. Frazzini-Pedersen's object is
+     BETA, kept distinct from idiosyncratic vol; raw returns are FLAT across beta deciles
+     (P1 0.91 vs P10 0.97 %/month) and only the Sharpe declines — a long-only holder gets
+     the Sharpe, not the return, so a screen expecting a RETURN premium from low vol reads
+     the paper backwards and the planted world should hold the return row flat; BAB on fx
+     does not reject zero (t 1.23); and in their model the no-leverage investor is the
+     CONSTRAINED agent who PAYS the premium by overweighting high beta — the estate's
+     constraint is the premium's SOURCE, collectable only by deliberately tilting to the
+     low side; the mechanism itself is contested (lottery demand, IVOL mispricing,
+     coskewness each reported to absorb the alpha). **Ruling (d) stands on detectability
+     alone** — the premium across names is screenable at 3,300 bars (73% / 5% in 475; 96%
+     / 92% here) and the timing gain is not (2–3%) — and may be re-ruled when the estate
+     has the n the papers used (1,065 months). The per-instrument pre-screen the papers hand
+     us and nothing uses: Harvey's correlation of 1/vol with the past 21-day return (R²
+     45–60% of whether scaling helps), Moreira-Muir's two conditions (variance forecastable;
+     variance does not forecast return), and their capped row as the calibration target.
+
+**What did not change.** Every measurement on sealed plants in 469 and 475 stands as a
+measurement of the arm that was run; the labels change on two arms (the pretest, the AH
+standard error) and one world (CRASH). The per-shape table is still eleven of eleven, with
+the oscillator row now carrying a volume requirement, the ratio row the corrected
+pretest route and the AH standard error, the event row the calendar-time HAC arm, the
+low-vol row the Sharpe-difference verdict, and the trend row the market-state report line.
+
+**What is added to the recommendation (CL-76's component list and 481's hunt):**
+  - CORE gains a COST GATE per shape, before the look: break-even cost per trade for the
+    shape against the registry's cost for the cell; a cell that cannot clear it is not
+    screened and spends no trial (findings 5, 6).
+  - CORE gains a SHAPE-SPECIFIC DATA REQUIREMENT read from the gate: volume for the
+    oscillator shape is a hard fail, not a waiver (finding 4; CL-39).
+  - PER SHAPE: oscillator — post-shock read on a volume-marked shock, within-group
+    demeaning, lagged-illiquidity regime gate on the long leg; ratio/threshold — OLS t only
+    at |δ̂| ≤ 0.125, else the null-imposing bootstrap or IVX; AH with eq. 10; event —
+    calendar-time HAC beside the shifted-calendar bootstrap; low-vol — Sharpe difference
+    within asset class; trend — the market-state report line.
+  - HUNT: a price-only reversal prior for liquid names reads "insignificant since 1990"
+    (finding 4); the technical-indicator literature licenses nothing daily on a single name
+    (finding 6); the cost gate removes the crypto oscillator and crypto MA(10) cells from
+    the look budget before they are counted; vol_target cells on the fx crosses carry the
+    literature's evidence AGAINST, and each vol_target cell runs the Harvey correlation
+    pre-screen before a trial is spent (finding 10).
+
+**Reader reports** (`artifacts/reading_reports/REPORT2_A.md` … `REPORT2_D.md`, brief
+`BRIEF2.md`) carry every quote with page reference. Four plants from the first batch are not
+re-run; this script carries no harness plant of its own — its controls are the NULL worlds
+in every section (2–9% at nominal 5%), stated.
+
+RULINGS: none resolved; none new. Ruling (d) of 477 stands on the measurement alone, its
+literature support withdrawn and its verdict statistic changed as above. The CY pretest rule is replaced by a stated a-priori boundary, open to
+the real pretest when the belts are in hand.
+
+FILES. `scripts/mc_reading_breaks2.py` (new); `artifacts/mc_reading_breaks2.json` (new); `artifacts/reading_reports/REPORT2_A.md`,
+`REPORT2_B.md`, `REPORT2_C.md`, `REPORT2_D.md`, `BRIEF2.md` (new); `MILESTONE_LEDGER.md`
+(this addendum).
