@@ -206,14 +206,28 @@ def test_impact_band_is_now_independent_of_its_point():
 
 
 def test_a_schedule_without_a_registered_band_keeps_the_old_arithmetic_exactly():
+    """**NOTED 2026-10-02 (`G28`): this test is weaker than its name claims.**
+
+    It multiplied `impact_coefficient` by `sqrt(size/1000)` and compared — but
+    the coefficient is 0.0 on every registered schedule, so the product was
+    `0.0 * anything` and the assertion pinned NOTHING about the form. It passed
+    unchanged when the sqrt law was retired, which is the proof.
+
+    Left asserting what it can actually see — a zero point and a zero band,
+    exactly — with the form's own pins in
+    `tests/test_impact_form_measured.py`. Recorded rather than quietly
+    strengthened, because a test whose name overstates its reach is worth
+    knowing about.
+    """
     base = next(s for s in build_default_registry().schedules
                 if s.instrument_id == "ISUS" and s.version == "1")
     assert base.impact_spread_bps == 0.0
+    assert base.impact_coefficient == 0.0
+    assert base.impact_profile == ()
     for size in (100.0, 10_000.0, 1e6):
         parts = base.price("BUY", size)
-        impact = base.impact_coefficient * math.sqrt(size / 1000.0)
-        assert parts["market_impact"].bps == impact
-        assert parts["market_impact"].spread_bps == impact * 0.5
+        assert parts["market_impact"].bps == 0.0
+        assert parts["market_impact"].spread_bps == 0.0
 
 
 def test_registering_a_band_changes_no_POINT():
@@ -394,10 +408,17 @@ def test_the_two_runs_disagree_at_the_SAME_size_which_is_why_it_stays_provisiona
 
 
 def test_the_sqrt_law_the_point_uses_is_outside_its_validated_domain_here():
-    """`price()` computes impact as `impact_coefficient * sqrt(size/1000)`.
-    The record's own rows mark that form unvalidated at this participation, so
-    fitting the coefficient to this data would propagate a refuted form — the
-    reason the point is left at 0.0 rather than fitted."""
+    """The record's own rows mark the square-root form unvalidated here.
+
+    **This test asserts the RECORD, not the code, which is why it survived
+    `G28`.** ~~`price()` computes impact as
+    `impact_coefficient * sqrt(size/1000)`.~~ **Retired 2026-10-02 (`G28
+    CP-IMPACT-FORM`, addendum 504): `price()` now reads a MEASURED profile**,
+    and a bare coefficient with no profile raises. What this still pins is the
+    reason that had to happen — every `sqrt_law` row in the record carries
+    `within_validated_domain: false`, so fitting the coefficient to this data
+    would have propagated a refuted form. Kept because the record's own verdict
+    is the evidence the repair rests on."""
     if not os.path.exists(IMPACT_MEASUREMENTS):
         pytest.skip("no impact measurements in this environment")
     with open(IMPACT_MEASUREMENTS, encoding="utf-8") as fh:

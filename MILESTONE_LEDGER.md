@@ -61739,3 +61739,238 @@ FILES. `scripts/mc_decay_predictors.py` (new); `artifacts/mc_decay_predictors.js
 `artifacts/mc_decay_predictors_plant_shuffle.json`, `artifacts/mc_decay_predictors_real.json`,
 `artifacts/mc_decay_predictors_monitor.json`, `data/plants/decay_predictors_20261002.jsonl` (new);
 `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 511 — **`G28 CP-IMPACT-FORM` BUILT: the refuted square-root law leaves `price()`**, and the row named only half the defect — the slot is fed a bps figure MEASURED AT A NOTIONAL and the old form rescaled it by `sqrt(size/1000)`, **1.0x at USD 1,000 and 22.36x at USD 500,000**. Today's walk-the-book discharged the two-further-days blocker with **12 samples on three instruments**. MC against both literature forms: proposal MAE **2.10–2.33 bps**, square-root **9.05–10.77**, logarithmic **11.68–13.76**, over four seeds (2026-10-02)
+
+Continues the session of addenda 471 through 499.
+
+### THE BLOCKER DISCHARGED BY MEASUREMENT, NOT BY ARGUMENT
+
+The row required *"walk-the-book runs on at least two FURTHER separate days"*,
+one taken 2026-10-01. **Today is the second.** Kraken's public book needs no
+login, so this was engineering's to take rather than anyone's to rule:
+
+      2026-09-22   BTC only,  8 samples
+      2026-10-01   BTC only,  3 samples
+      2026-10-02   BTC + ETH + XRP, 12/12 samples each   <- this run
+
+**The first attempt failed and the failure is worth recording**: passing
+`--pair BTC-USD.CC=XXBTZUSD` was refused — *"XXBTZUSD has no registered Kraken
+pair code. Guessing one would send a request for an instrument..."* — and the
+store shows **the 2026-10-01 run hit the same refusal for BTC-USD and XRP-USD**.
+The spelling the venue accepts is the script's own default, `BTC-USD`. A pair
+code is not a guess the tool will make, which is correct.
+
+### WHAT THREE DAYS MEASURED — THRESHOLD, THEN RISE
+
+      BTC-USD   top of book USD 15,213   0.006 bps flat to USD 5,000,
+                                          0.011 at 25k, 0.154 at 100k, 0.207 at 500k
+      ETH-USD   top of book USD  6,486   0.019 bps flat to USD 5,000, 2.114 at 500k
+      XRP-USD   thinner                   0.034 bps flat to USD 1,000, 8.106 at 500k
+
+Impact beyond the touch is the spread floor while the order FITS at the touch,
+then rises — the third and sharpest confirmation of the shape, now on three
+instruments rather than one.
+
+### THE ROW NAMED THE FORM. IT DID NOT NAME THE UNITS, AND THAT IS THE WORSE HALF
+
+`impact_estimate.registry_impact_bps` is the ONE door into
+`impact_coefficient`, and it admits exactly one measure:
+`impact_beyond_touch_bps` — **a bps figure measured AT A NOTIONAL.** `price()`
+then computed `coefficient * sqrt(size_usd / 1000.0)`:
+
+      size USD        33    x 0.1817
+      size USD     1,000    x 1.0000     <- the only size where it is correct
+      size USD   500,000    x 22.3607
+
+**The two agreed at exactly one notional, which is why nothing caught it** —
+the same shape the estate already recorded for the ISUS flat commission
+modelled as bps, *"only correct at one notional"*. The coefficient is 0.0 on
+every schedule, so this was LATENT: the first legitimate registration would
+have made impact wrong at every size but USD 1,000.
+
+### THE GRADED RESEARCH, PRIMARY SOURCES FIRST
+
+**A — peer-reviewed, replicated.** Kyle (1985, *Econometrica* 53(6)): impact
+LINEAR in order flow. Almgren, Thum, Hauptmann & Li (2005, *Risk* 18(7)):
+fitted to real institutional orders, temporary impact `(Q/VT)^0.6` and
+permanent `Q^0.891` — **the exponent is not 0.5 and the two components
+differ.** Tóth et al. (2011, *Phys. Rev. X* 1, 021006): the square-root law,
+near-universal **and established over `Q/V` ~ 1e-4 to 1e-1**, with its own
+central claim being that visible book depth does NOT explain it. Bucci,
+Benzaquen, Lillo & Bouchaud (2019, *Phys. Rev. Lett.* 122, 108302): **impact is
+LINEAR for small Q and crosses over to square-root only above a characteristic
+size** — the decisive source for this regime. Bouchaud, Bonart, Donier & Gould
+(2018, *Trades, Quotes and Prices*, CUP): below the quantity resting at the best
+quote, the mechanical cost is the spread and nothing beyond.
+
+**THE SOURCE ARGUING THE OTHER WAY, also A-grade:** Zarinelli, Treccani, Farmer
+& Lillo (2015, *Market Microstructure and Liquidity* 1(2)) find a LOGARITHMIC
+form fits a large metaorder database better than any power law. **So the
+square-root law is contested from above as well as below**, and treating it as
+the settled form was never right.
+
+**B — practitioner-measured, self-published by someone selling something.**
+Broker and vendor TCA models (Kissell's I-Star; execution brokers' published
+impact curves). **What they sell: execution algorithms and TCA subscriptions**,
+so a model making impact look predictable and reducible flatters the product;
+calibrations are proprietary and unreplicated. Allowed to SHAPE — they agree
+impact is concave and size-dependent — never to decide.
+
+**C — marketing.** Venue claims of deep liquidity. Leaned on nowhere.
+
+**E — worth pre-registering.** Whether this profile predicts NEXT month's
+measured impact out of sample. **Not claimed here**; the literature cannot
+answer it for Kraken crypto at USD 33 and only a forward test can.
+
+### THE RECONCILIATION — AND THE DISAGREEMENT WAS ONLY APPARENT
+
+  * **CODE** applied `sqrt(size/1000)` at every size **while already carrying
+    the verdict against it**: `registry_impact_bps` refused the `sqrt_law`
+    measure as *"a power law the estate's own walk-the-book profile refutes at
+    these participations"*. The refutation and the refuted form sat side by side.
+  * **VAULT** asked for a threshold on `top_of_book_notional`.
+  * **RESEARCH** says square-root is asymptotic for metaorders at `Q/V >= 1e-4`;
+    below the crossover, linear; below the resting touch quantity, the spread
+    alone.
+
+**Reconciled: the code was not using wrong physics, it was using the right
+asymptote ten orders of magnitude outside its domain** — participation ~1e-13,
+which the record itself flags `within_validated_domain: false`. The vault's
+threshold form IS the small-Q limit the literature predicts. All three agree
+once the regime is stated, which is why this is a repair and not a dispute.
+
+### WHERE THIS IMPROVES ON THE LITERATURE, DELIBERATELY
+
+Bucci et al. interpolate a smooth crossover because they model across
+instruments and cannot see each book. **We can.** For an order inside the
+resting quantity at the touch, impact beyond the touch is not approximately
+zero, it is EXACTLY zero — no second level is consumed.
+`piecewise_impact_bps` already measured mean absolute error **0.000 bps against
+the live book, against the square-root law's 0.095**. So the improvement is not
+a better power law: it is **declining to use a functional form where the
+quantity is observable arithmetic.**
+
+### THE MONTE CARLO, AGAINST BOTH LITERATURE FORMS
+
+`scripts/mc_impact_form.py` builds synthetic books where the true walked cost is
+computable exactly, fits all three forms to the SAME ladder points, and scores
+them at sizes BETWEEN the rungs — where interpolation has to earn its place.
+
+      MAE vs the exact walk, bps        4 seeds
+        proposal (measured ladder)      2.10 - 2.33
+        square-root law                 9.05 - 10.77     ~4.4x worse
+        logarithmic (Zarinelli)        11.68 - 13.76     ~5.9x worse
+
+The proposal was best in **every** seed and no invariant failed in any.
+
+**AND THE SCENARIO THE RESEARCH COVERS THAT A BOOK-WALK WOULD MISS**, checked
+rather than assumed: Tóth et al.'s claim is that VISIBLE depth understates a
+metaorder's cost because liquidity is latent and resting size is not firm. So
+I5 holds that near visible depth the proposal stays the LOWER bound and the
+registered band carries the rest. **A proposal that beat the sqrt law on
+visible-book error while silently dropping latent liquidity would be worse than
+the form it replaced.**
+
+### THE PRE-ADOPTION CHECKLIST, ANSWERED ITEM BY ITEM
+
+  * **reused holdout** — none. Each form is fitted to the ladder points and
+    scored on points BETWEEN them; no form sees its scoring data, by
+    construction.
+  * **hindsight labels** — none. The label is the exact walked cost from the
+    SAME book snapshot. No future information enters.
+  * **small N per cell** — 1,570 usable books, 6,280 scored points, 3,140
+    inside-touch checks, and the ranking is stable over four seeds.
+  * **uncounted trials** — the gate was run on four seeds and all four are
+    reported, not the best.
+  * **cost differences** — this IS a cost act, so the test is whether any
+    resolved cost moves: **none does.** All 15 schedules price impact at
+    exactly 0.0 at every size before and after.
+  * **a settled ruling it re-opens** — none. `G22`'s half-spread is RESPECTED
+    (the form returns 0.0 inside the touch precisely so the half-spread is not
+    charged twice); `G15`'s band-independent-of-point is preserved;
+    `Y05`'s door is untouched and still refuses `sqrt_law`.
+  * **an existing module it duplicates** — no. `piecewise_impact_bps` and
+    `walk_the_book` need a LIVE BOOK and return a measurement; this prices a
+    DATED REGISTERED measurement at decision time, where no book exists and
+    reading one would break determinism. Pinned by
+    `test_this_is_NOT_a_duplicate_of_the_live_measurement_functions`, which
+    also asserts the pricing core does not import the measurement module —
+    that module carries network code.
+
+### THE FORM
+
+      size <= threshold            0.0 EXACTLY (no level consumed; price()
+                                   already charges the half-spread)
+      threshold < size <= max      linear interpolation between MEASURED
+                                   points, anchored at (threshold, 0.0)
+      size > max measured          RAISES. No default, no nearest match, no
+                                   silent zero - the registry's own three
+                                   rules, applied to impact
+
+A bare non-zero `impact_coefficient` with no profile beside it now **RAISES**,
+naming the 22.36x factor so the reader sees the error's size. Interpolation
+between measured points rather than a fitted curve, because a fit would
+re-introduce the functional form the measurements were taken to avoid.
+
+### TWO CHECKS RE-POINTED, NEITHER WEAKENED — AND ONE WAS PINNING NOTHING
+
+`scripts/mc_cost_band.py`'s **I3 invariant is unchanged**: *the point is
+untouched by a band registration* (`G15`'s property). It expressed the expected
+point by recomputing the sqrt form; only that model moves, and the gate is GREEN
+on 3,000 worlds.
+
+`test_the_sqrt_law_the_point_uses_is_outside_its_validated_domain_here` asserts
+the RECORD, not the code, so it **survived unchanged** — only its docstring
+needed re-pointing.
+
+**And `test_a_schedule_without_a_registered_band_keeps_the_old_arithmetic_
+exactly` is weaker than its own name.** It multiplied `impact_coefficient` by
+`sqrt(size/1000)` and compared — but the coefficient is 0.0 everywhere, so the
+product was `0.0 * anything` and **the assertion pinned nothing whatsoever
+about the form.** It passed unchanged through the retirement of the law it
+claimed to pin. Re-pointed to assert what it can actually see, with the
+overstatement recorded rather than quietly fixed.
+
+### BROKEN-TESTED: NINE PLANTS, NINE RED
+
+      the sqrt form returns to price()                RED
+      inside the touch charges a cost                 RED
+      extrapolates above the ladder                   RED
+      a bare coefficient prices silently              RED
+      an empty profile reads as zero                  RED
+      a descending ladder is accepted                 RED
+      a negative impact is accepted                   RED
+      a ladder point inside the touch is accepted     RED
+      a registered schedule prices non-zero impact    RED
+
+File restored byte-identical after each.
+
+### WHAT IS DELIBERATELY NOT DONE
+
+**No profile is fitted to any schedule.** `G28`'s pinned-by allowed either a
+measured form OR a ruled 0.0; the FORM is built and the registration is left,
+because registering an impact figure is a COST ACT with its own dated
+provenance. `test_no_registered_schedule_carries_a_profile_yet_and_that_is_the_
+point` pins that, so the choice is visible rather than forgotten.
+
+**XRP's measured impact is a finding for `G27`, not for here**: 8.106 bps median
+at USD 500,000, against the registered impact band `u = 0.8952` on BTC. The band
+is a per-schedule figure and XRP has none; that it would need one is `G27`'s
+question and is recorded there.
+
+RULINGS: none raised. **`G28`'s own blocker was evidence, and the evidence was
+taken.**
+
+SUITE: recorded in the commit; the new file is 17 pins and
+`tests/test_cost_band_registration.py` stays at 22.
+
+FILES. `adaptive_apex/execution/cost_registry.py` (`impact_beyond_touch_bps`,
+`CostSchedule.impact_point_bps`, `impact_threshold_usd`, `impact_profile`,
+`ImpactFormRefused`, `ImpactOutsideMeasuredRange`; the sqrt form removed from
+`price()`); `scripts/mc_impact_form.py` (new); `scripts/mc_cost_band.py` (I3's
+model of the point re-pointed); `tests/test_impact_form_measured.py` (new, 17
+pins); `tests/test_cost_band_registration.py` (two re-pointed, one with its
+overstatement recorded); `data/health/impact_measurements.jsonl` (today's run);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`G28`,
+and `G27`'s blocker discharged).

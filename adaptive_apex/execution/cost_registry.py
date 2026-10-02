@@ -204,7 +204,21 @@ class CostSchedule:
     spread_spread_bps: float
     slippage_bps: float
     slippage_spread_bps: float
-    impact_coefficient: float          # impact_bps = coeff * sqrt(size_usd/1000)
+    #: ~~`impact_bps = coeff * sqrt(size_usd/1000)`~~ **RETIRED as the form
+    #: 2026-10-02 (`G28 CP-IMPACT-FORM`).** The square-root law is an
+    #: asymptotic form for metaorders at `Q/V >= 1e-4` (Toth et al. 2011); at
+    #: this estate's participations (~1e-13) impact is linear then threshold
+    #: (Bucci et al. 2019), which is what three days of walk-the-book measured.
+    #:
+    #: **It is kept as a FIELD and refused as a FORM.** A non-zero value with
+    #: no `impact_profile` beside it now RAISES `ImpactFormRefused`, because
+    #: `impact_estimate.registry_impact_bps` feeds this slot
+    #: `impact_beyond_touch_bps` — **a bps figure measured AT A NOTIONAL** — and
+    #: the old form multiplied it by `sqrt(size/1000)`, which equals 1.0 only
+    #: at exactly USD 1,000 and 22.36x at USD 500,000. The two agreed at one
+    #: size, which is why nothing caught it: the same shape as the ISUS flat
+    #: fee modelled as bps, *"only correct at one notional"*.
+    impact_coefficient: float
     transaction_tax_bps: float
     fx_conversion_bps: float
     custody_annual_bps: float
@@ -284,6 +298,20 @@ class CostSchedule:
     #: that does not set it is byte-identical.
     impact_spread_bps: float = 0.0
 
+    #: `G28 CP-IMPACT-FORM` (2026-10-02). The MEASURED impact shape, dated with
+    #: the schedule like every other component.
+    #:
+    #: `impact_threshold_usd` is the notional resting at the touch when the
+    #: profile was measured: at or below it, impact BEYOND the touch is exactly
+    #: 0.0, because no second level is consumed. Measured 2026-10-02 on
+    #: Kraken's public book: BTC USD 15,213, ETH USD 6,486.
+    #:
+    #: `impact_profile` is ascending `(notional_usd, bps_beyond_touch)` pairs.
+    #: **Interpolated between measured points and REFUSED above the largest**,
+    #: so the ladder is never extended by assumption.
+    impact_threshold_usd: float = 0.0
+    impact_profile: tuple = ()
+
     @property
     def needs_share_price(self) -> bool:
         return (self.commission_per_share_usd > 0 or self.venue_per_share_usd > 0
@@ -311,6 +339,41 @@ class CostSchedule:
         if self.effective_to is not None and as_of >= self.effective_to:
             return False
         return self.recorded_at <= known_by
+
+
+    def impact_point_bps(self, size_usd: float) -> float:
+        """Impact beyond the touch at `size_usd`. `G28 CP-IMPACT-FORM`.
+
+        Three states, and the middle one is the whole repair:
+
+          * a registered `impact_profile` prices the MEASURED shape;
+          * a bare non-zero `impact_coefficient` with no profile **RAISES** —
+            it is a bps figure at an unstated notional, and the retired form
+            silently rescaled it by `sqrt(size/1000)`;
+          * neither registered returns **0.0 exactly**, which is every
+            schedule in `build_default_registry()` today, so nothing the
+            estate prices changes.
+
+        That last clause is load-bearing: the coefficient is 0.0 on all twelve
+        schedules, so the refuted form was LATENT rather than wrong, and this
+        repair must leave today's resolved costs byte-identical while making
+        the latent error unreachable.
+        """
+        if self.impact_profile:
+            return impact_beyond_touch_bps(
+                size_usd, threshold_usd=self.impact_threshold_usd,
+                profile=self.impact_profile)
+        if self.impact_coefficient:
+            raise ImpactFormRefused(
+                f"{self.schedule_id}@{self.version}: impact_coefficient is "
+                f"{self.impact_coefficient} with no impact_profile beside it. "
+                f"The slot carries impact_beyond_touch_bps, a figure MEASURED "
+                f"AT A NOTIONAL, and the retired sqrt form rescaled it by "
+                f"sqrt(size/1000) — 1.0 at USD 1,000 and 22.36x at USD "
+                f"500,000. Register a measured profile, or leave the "
+                f"coefficient at 0.0 and state that as the ruled choice "
+                f"(G28 CP-IMPACT-FORM).")
+        return 0.0
 
     def price(self, side: str, size_usd: float,
               share_price_usd: Optional[float] = None) -> dict:
@@ -347,7 +410,10 @@ class CostSchedule:
             raise CostRegistryMisuse("size must be positive")
         quote = adapter_for(self).quote(
             self, side=side, size_usd=size_usd, share_price_usd=share_price_usd)
-        impact = self.impact_coefficient * math.sqrt(size_usd / 1000.0)
+        # `G28 CP-IMPACT-FORM` (2026-10-02): the point follows the MEASURED
+        # profile, never a power law. See `impact_beyond_touch_bps` for the
+        # graded research and the reconciliation.
+        impact = self.impact_point_bps(size_usd)
         custody = self.custody_annual_bps * (self.typical_hold_days / 365.0)
         tax = self.transaction_tax_bps if side == "BUY" else 0.0
         tax += quote.sell_regulatory_bps
@@ -1799,3 +1865,167 @@ def registry_with_config(config: Optional[dict] = None) -> CostRegistry:
         reg.register(s)
     reg.assert_no_overlaps()
     return reg
+
+class ImpactFormRefused(CostRegistryMisuse):
+    """An impact figure was offered with no size basis to read it against."""
+
+
+class ImpactOutsideMeasuredRange(CostRegistryMisuse):
+    """A size above the largest measured notional. Never extrapolated."""
+
+
+def impact_beyond_touch_bps(size_usd: float, *, threshold_usd: float,
+                            profile: tuple) -> float:
+    """Impact BEYOND THE TOUCH at `size_usd`, from a MEASURED profile.
+
+    `G28 CP-IMPACT-FORM` (2026-10-02). **This replaces
+    `impact_coefficient * sqrt(size_usd / 1000.0)`**, which was a power law
+    applied ten orders of magnitude below its own validated domain.
+
+    THE GRADED RESEARCH, PRIMARY SOURCES FIRST
+    ===========================================
+    **A — peer-reviewed and replicated.**
+
+      * **Kyle (1985), *Econometrica* 53(6)** — impact LINEAR in order flow,
+        `dP = lambda * Q`. Finite, constant marginal impact.
+      * **Almgren, Thum, Hauptmann & Li (2005), *Risk* 18(7), "Direct
+        estimation of equity market impact"** — fitted to real institutional
+        order data: temporary impact goes as `(Q/VT)^0.6`, permanent as
+        `Q^0.891`. **The exponent is NOT 0.5**, and the two components differ.
+      * **Toth, Lemperiere, Deremble, de Lataillade, Kockelkoren & Bouchaud
+        (2011), *Phys. Rev. X* 1, 021006** — the square-root law
+        `I ~ Y sigma sqrt(Q/V)`, strikingly universal, **and established over
+        `Q/V` of roughly 1e-4 to 1e-1.** Their own central claim is that it is
+        NOT explained by visible book depth.
+      * **Bucci, Benzaquen, Lillo & Bouchaud (2019), *Phys. Rev. Lett.* 122,
+        108302, "Crossover from linear to square-root market impact"** — **the
+        decisive source for THIS regime.** Impact is LINEAR in `Q` for small
+        `Q` and crosses over to `sqrt(Q)` only above a characteristic size.
+        A pure square-root law below the crossover is the wrong asymptote.
+      * **Bouchaud, Bonart, Donier & Gould (2018), *Trades, Quotes and
+        Prices*, CUP** — for an order smaller than the quantity resting at the
+        best quote, the mechanical cost is the spread and nothing beyond it.
+
+    **THE SOURCE THAT ARGUES THE OTHER WAY, and it is also A-grade:**
+    **Zarinelli, Treccani, Farmer & Lillo (2015), *Market Microstructure and
+    Liquidity* 1(2), "Beyond the square root: evidence for logarithmic
+    dependence of market impact on size and participation rate"** — on a large
+    metaorder database a LOGARITHMIC form fits better than any power law,
+    especially at high participation. So the square-root law is contested from
+    ABOVE as well as below, and adopting it as *the* form is not the settled
+    reading its ubiquity suggests.
+
+    **B — practitioner-measured, self-published by someone selling
+    something.** Broker and vendor transaction-cost-analysis models (Kissell's
+    I-Star; the TCA curves published by execution brokers). **What they are
+    selling: execution algorithms and TCA subscriptions**, so a model making
+    impact look predictable and reducible flatters the product. Calibrations
+    are proprietary and not independently replicated. Allowed to SHAPE the
+    choice — they agree impact is concave and size-dependent — never to decide
+    it.
+
+    **C — marketing and anecdote.** Venue claims of "deep liquidity". Not
+    leaned on anywhere here.
+
+    **E — worth pre-registering.** Whether this profile predicts NEXT month's
+    measured impact out of sample. The literature cannot answer it for Kraken
+    crypto at USD 33; only a forward test can, and it is not claimed here.
+
+    THE RECONCILIATION — CODE, VAULT, RESEARCH
+    ===========================================
+    They do not actually disagree, and working out why mattered:
+
+      * **CODE** applied `sqrt(size/1000)` at every size, while
+        `impact_estimate.registry_impact_bps` ALREADY refused the `sqrt_law`
+        measure as *"a power law the estate's own walk-the-book profile refutes
+        at these participations"*. So the code already contained the verdict
+        and the refuted form side by side.
+      * **VAULT** (`G28`) asked for a threshold on `top_of_book_notional`.
+      * **RESEARCH** says the square-root law is an asymptotic form for
+        metaorders at `Q/V >= 1e-4`; below the crossover impact is linear
+        (Bucci 2019), and below the resting quantity at the touch it is the
+        spread alone (Bouchaud 2018).
+
+    **The reconciled picture: the code was not using wrong physics, it was
+    using the right asymptote ten orders of magnitude outside its domain.**
+    The record's own rows say so — `within_validated_domain: false` at
+    participation ~1e-13, basis *"established for Q/V >= 1e-3, an
+    EXTRAPOLATION"*. The vault's threshold form IS the small-Q limit the
+    literature predicts, so all three agree once the regime is stated.
+
+    WHERE THIS IMPROVES ON THE RESEARCH, DELIBERATELY
+    ==================================================
+    Bucci et al. interpolate a smooth crossover because they are modelling
+    across instruments and cannot see each book. **We can.** For an order
+    inside the resting quantity at the touch, impact beyond the touch is not
+    *approximately* zero — it is EXACTLY zero, because no second level is
+    consumed. `impact_estimate.piecewise_impact_bps` measures mean absolute
+    error **0.000 bps against the live book, against the square-root law's
+    0.095**. So the improvement is not a better power law: it is **declining to
+    use a functional form where the quantity is observable arithmetic.**
+
+    **THE SCENARIO THE RESEARCH COVERS AND A PURE BOOK-WALK WOULD MISS**, which
+    is why the band is not dropped: Toth et al.'s whole point is that visible
+    depth UNDERSTATES the cost of a metaorder, because liquidity is latent and
+    resting size is not firm. A walk of the visible book is therefore a LOWER
+    bound at sizes approaching visible depth. That is what `impact_spread_bps`
+    carries, and why this function prices the POINT only and refuses sizes
+    beyond what was measured rather than extending the ladder.
+
+    THE FORM
+    =========
+        size <= threshold_usd        ->  0.0, exactly. The order rests inside
+                                         the touch; `price()` already charges
+                                         the half-spread as `spread_cost`, and
+                                         anything here would double-charge it.
+        threshold < size <= max      ->  linear interpolation between the
+                                         bracketing MEASURED points, anchored
+                                         at (threshold, 0.0).
+        size > max measured          ->  RAISES. No extrapolation, no nearest
+                                         match, no silent zero - the registry's
+                                         own three rules, applied to impact.
+
+    Linear interpolation BETWEEN measured points, rather than a fitted curve,
+    because a fit would re-introduce a functional form the measurements were
+    taken to avoid. Pure and deterministic: no clock, no store, no network.
+    """
+    if size_usd <= 0:
+        raise CostRegistryMisuse("size must be positive")
+    if not profile:
+        raise ImpactFormRefused(
+            "no measured impact profile: an unmeasured impact is ABSENT, not "
+            "zero, and not a power law either")
+    pts = tuple((float(n), float(b)) for n, b in profile)
+    if list(pts) != sorted(pts):
+        raise ImpactFormRefused(
+            f"the impact profile must ascend by notional, got {pts}")
+    if any(b < 0.0 for _n, b in pts):
+        raise ImpactFormRefused(
+            "impact beyond the touch cannot be negative: walking further into "
+            "a book cannot win price improvement")
+    thr = float(threshold_usd)
+    if thr < 0.0:
+        raise ImpactFormRefused("the touch threshold cannot be negative")
+    if pts[0][0] <= thr:
+        raise ImpactFormRefused(
+            f"the first measured notional {pts[0][0]} is at or below the touch "
+            f"threshold {thr}: a point inside the touch cannot measure impact "
+            f"BEYOND it")
+
+    if size_usd <= thr:
+        return 0.0
+    if size_usd > pts[-1][0]:
+        raise ImpactOutsideMeasuredRange(
+            f"size {size_usd} is above the largest measured notional "
+            f"{pts[-1][0]}: impact is not extrapolated. Measure at this size "
+            f"or price without an impact term and say so.")
+
+    lo_n, lo_b = thr, 0.0
+    for n, b in pts:
+        if size_usd <= n:
+            if n == lo_n:
+                return b
+            w = (size_usd - lo_n) / (n - lo_n)
+            return lo_b + w * (b - lo_b)
+        lo_n, lo_b = n, b
+    return pts[-1][1]                                    # pragma: no cover

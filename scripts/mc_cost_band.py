@@ -53,9 +53,20 @@ AS_OF = dt.date(2026, 9, 26)
 ROOT = "absent-for-the-gate"
 
 
+def _expected_impact_point(sch, size_usd):
+    """The point `price()` should return, under the CURRENT form.
+
+    `G28 CP-IMPACT-FORM` (2026-10-02) retired
+    `impact_coefficient * sqrt(size_usd/1000)`. **I3's invariant is unchanged**
+    — *the point is untouched by a band registration* — and only this model of
+    the expected point moves with the ruling. Re-pointed, never weakened.
+    """
+    return sch.impact_point_bps(size_usd)
+
+
 def _legacy_impact_band(sch, size_usd):
     """What `price()` returned before `G15`: half the point, always."""
-    return sch.impact_coefficient * math.sqrt(size_usd / 1000.0) * 0.5
+    return _expected_impact_point(sch, size_usd) * 0.5
 
 
 def world(rng: random.Random) -> dict:
@@ -66,7 +77,17 @@ def world(rng: random.Random) -> dict:
     s.effective_from = dt.date(2026, 1, 1)
     s.effective_to = None
     s.recorded_at = dt.date(2026, 1, 1)
+    # `G28` (2026-10-02): a non-zero coefficient with NO measured profile is
+    # now refused outright, so this gate — which is about the BAND, not the
+    # form — registers the profile alongside whenever it sets a point. The
+    # refused state is planted deliberately in `scripts/mc_impact_form.py`.
     s.impact_coefficient = rng.choice([0.0, 0.0, 0.25, 4.0])
+    if s.impact_coefficient:
+        s.impact_threshold_usd = rng.choice([0.0, 171.0, 15_213.0])
+        top = s.impact_threshold_usd
+        s.impact_profile = tuple(
+            (top + n, s.impact_coefficient * f)
+            for n, f in ((1_000.0, 0.1), (25_000.0, 0.5), (1e7, 1.0)))
     registered = rng.random() < 0.5
     s.impact_spread_bps = rng.choice([0.8952, 0.05, 12.0]) if registered else 0.0
     if registered:
@@ -91,7 +112,7 @@ def run(worlds: int, seed: int) -> dict:
         parts = s.price("BUY", size, share_price_usd=w["share_price_usd"])
         got = parts["market_impact"].spread_bps
         point = parts["market_impact"].bps
-        want_point = s.impact_coefficient * math.sqrt(size / 1000.0)
+        want_point = _expected_impact_point(s, size)
 
         # ---- I3: the point is untouched, always
         if point != want_point:
