@@ -176,7 +176,7 @@ def test_all_200_evaluate_on_the_real_repo(tmp_path):
     # run-order artifacts (drill receipt / self-test ladder / tonight's
     # ledger), which the production run itself supplies before monitors.
     # A THIRD baseline-dependent skip class since F34 (2026-10-01, ledger
-    # addendum 481): a cumulative or state-size metric is charted as its
+    # addendum 482): a cumulative or state-size metric is charted as its
     # daily INCREMENT, and an increment needs two level observations. On
     # its first night it names the second observation as the input it
     # waits on — which in a fresh health root is every such station. The
