@@ -186,14 +186,22 @@ DECLARED_NEEDS: Tuple[Need, ...] = (
         name="creation hunt gate",
         consumer="scripts/loop_background.py (the bare inline `< 504` at the "
                  "per-interval series check)",
-        constant="a BARE LITERAL with no constant — it equals "
-                 "research.data_gate.MIN_HISTORY_BARS and is pinned to it by "
-                 "tests/test_data_need.py, which is the only thing keeping "
-                 "the two from drifting",
+        constant="research.data_gate.MIN_HISTORY_BARS, IMPORTED as "
+                 "scripts.loop_background.HUNT_FLOOR_DAILY_BARS and "
+                 "expressed per interval by hunt_floor_bars() "
+                 "(2026-10-02, X18/R7, ledger addendum 494). It was a "
+                 "BARE LITERAL until then, and the first attempt to "
+                 "fix the interval-blindness replaced it with a THIRD "
+                 "copy of 504; tests/test_data_need.py caught that, so "
+                 "the floor is now derived from the owner",
         bars=MIN_HISTORY_BARS,
-        basis="inherited from the data gate's 252 + 252 daily derivation and "
-              "applied at every interval the loop hunts, which is what makes "
-              "it interval-blind away from daily",
+        basis="the data gate's 252 + 252 daily derivation, carried to each "
+              "interval as the SAME SPAN rather than the same bar count "
+              "(X18/R7, 2026-10-02): 504 days at every interval, so 15m "
+              "asks 48,384 bars where the bare literal asked 504 — 5.25 "
+              "days. It WAS interval-blind away from daily, which is what "
+              "addendum 378 measured as 98.1% of intraday cells dying on "
+              "DATA with none ever reaching a gate",
         basis_interval="daily",
         intervals=("15m", "1h", "4h", "8h") + DAILY_SPELLINGS,
     ),

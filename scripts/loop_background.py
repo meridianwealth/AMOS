@@ -70,6 +70,8 @@ from adaptive_apex.research import creation_feedback as cf   # noqa: E402
 from adaptive_apex.research import hunt_allocation as ha     # noqa: E402
 from adaptive_apex.research.forward_feedback import RunningScoreLedger  # noqa: E402
 from adaptive_apex.research import cell_prediction as cp     # noqa: E402
+from adaptive_apex.research.data_gate import (        # noqa: E402
+    MIN_HISTORY_BARS as _MIN_HISTORY_BARS)
 
 #: Learning-edge memos (item 14 S2, 2026-09-18) — built ONCE per process
 #: like the held book; each is a REPORT the loop carries, never a gate.
@@ -303,6 +305,51 @@ CLASS_COST = {"crypto": 2 * 80.0 / 1e4, "forex": 2 * 2.0 / 1e4}
 #: 252 every existing verdict was judged at (session convention, and
 #: consistency beats precision for crypto's 365); intraday crypto is
 #: 24/7 so its grains count real hours. R1: arithmetic, stated.
+
+#: `X18 / R7` (2026-10-02, addendum 493) — ratified DEFERRED and superseded by
+#: this. **The creation hunt gate was INTERVAL-BLIND**: a bare `len(series) <
+#: 504` applied at every interval, which `health/data_need.py` already named as
+#: *"a BARE LITERAL with no constant ... applied at every interval the loop
+#: hunts"* and the nightly report already printed as *"504 bars is two years
+#: daily and five days at 15m"*.
+#:
+#: 504 bars at 15m is **5.25 days**, so the gate admitted a coin with a working
+#: week of intraday history. Addendum 378 measured the consequence: 23,058
+#: intraday cells, **98.1% dying on DATA and ZERO ever reaching a gate**, while
+#: the six liquid majors (215,238–319,415 fifteen-minute bars each) had never
+#: been tried.
+#:
+#: **THE DURATION IS UNCHANGED AND THAT IS THE POINT.** The daily floor's own
+#: basis is 252 + 252 — one trading year plus the standard warm-up, in equity
+#: TRADING days. What is carried to each interval is the SPAN those 504 bars
+#: covered on the same series — 504 days on a continuous venue — so the
+#: evidential standard is identical and only its expression in bars differs.
+#: Nothing is relaxed: the daily floor still resolves to exactly 504.
+#: **DERIVED, never a second literal.** `research/data_gate.py` OWNS this
+#: figure and declares its basis (252 + 252). A local `= 504` here would be
+#: a THIRD copy of it — R-002's shape — which is exactly what
+#: `tests/test_data_need.py` caught when the bare inline literal was
+#: replaced by one. The daily floor IS the data gate's floor; what this
+#: module adds is the per-interval expression of it.
+HUNT_FLOOR_DAILY_BARS = _MIN_HISTORY_BARS
+#: Bars per trading day at each hunted interval. Crypto trades continuously, so
+#: a "day" is 24h at every intraday interval; daily is 1 by definition.
+HUNT_BARS_PER_DAY = {"15m": 96.0, "1h": 24.0, "4h": 6.0, "8h": 3.0,
+                     "1d": 1.0, "daily": 1.0}
+
+
+def hunt_floor_bars(interval: str) -> int:
+    """The minimum series length for a cell at `interval`, same DURATION.
+
+    `X18 / R7`. An unknown interval returns the daily floor rather than zero:
+    a gate that silently vanished for an un-mapped interval would admit
+    everything, which is the failure this replaced facing the other way.
+    """
+    per_day = HUNT_BARS_PER_DAY.get(str(interval))
+    if per_day is None:
+        return HUNT_FLOOR_DAILY_BARS
+    return int(round(HUNT_FLOOR_DAILY_BARS * per_day))
+
 BARS_PER_YEAR = {"15m": 4 * 24 * 365, "1h": 24 * 365,
                  "4h": 6 * 365, "8h": 3 * 365, "1d": 252}
 #: The hunt configuration — WHAT to search (intervals per class, the
@@ -1062,8 +1109,15 @@ def main() -> None:
             if sym in TRUNCATE:
                 series = [(d, p) for d, p in series
                           if d >= TRUNCATE[sym]]
-            if len(series) < 504:
-                mark(iv_key, f"gate: {len(series)} bars < 504")
+            # `X18 / R7` (2026-10-02, addendum 493): the floor is now
+            # INTERVAL-AWARE and carries the SAME DURATION the daily floor
+            # always meant — 252 + 252 trading days. The bare 504 admitted
+            # 5.25 days of 15-minute history, which is why 98.1% of intraday
+            # cells died on DATA after passing this gate.
+            floor = hunt_floor_bars(hunt_iv)
+            if len(series) < floor:
+                mark(iv_key, f"gate: {len(series)} bars < {floor} "
+                             f"({hunt_iv} floor, same duration as 504 daily)")
                 continue
             # Series-quality gate (addendum 226): the sentinel's stale /
             # identity checks, applied where the HUNT reads the same

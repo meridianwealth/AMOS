@@ -59557,6 +59557,64 @@ floor and its refusal names which floor refused it);
 `tests/test_hunt_floor_interval_aware.py` (new, 18 pins);
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`X18`
 closed, `G10` deferred by ruling, `G24` cross-referenced).
+*Dated note, 2026-10-02, same day, appended inside this addendum rather than as
+a new one because it CORRECTS this addendum's own claims (495 was taken by the
+concurrent charter session):* **the full suite caught an `R-002` defect in the
+build recorded above, and the check that caught it was right twice over.**
+
+`tests/test_data_need.py::test_the_bare_504_in_loop_background_still_equals_the_
+data_gate_constant` failed. Its assert message had named both dispositions in
+advance: *"Either it now imports research.data_gate.MIN_HISTORY_BARS — in which
+case delete this test and the third entry in DECLARED_NEEDS' constant note — or
+the two copies of the figure have drifted, which is what this pins."*
+
+**NEITHER APPLIED.** The gate had stopped carrying the bare `< 504`, satisfying
+the first half — but the build replaced the literal with a NEW
+`HUNT_FLOOR_DAILY_BARS = 504`, **a THIRD copy of a figure `research/data_gate.py`
+already owns.** Closing an interval-blindness defect by creating a duplicate
+source is R-002's shape, and it went in under a green single-file run; only the
+full suite saw it. **Fixed at the BUILD and never at the check** (R3): the floor
+is now `HUNT_FLOOR_DAILY_BARS = _MIN_HISTORY_BARS`, imported from the owner.
+
+**The pin was retired by its own written instruction and REPLACED, not deleted.**
+It described itself as *"the only thing keeping the estate's two copies of 504
+together"*, so deleting it would have dropped the protection that had just proved
+it was needed. `test_the_creation_hunt_gate_DERIVES_its_floor_from_the_data_gate_
+constant` now asserts the stronger thing the fix makes available — **not that two
+copies agree, but that there is ONE** — in four parts: the owner's constant is
+imported, the floor is not a literal, it RESOLVES to the owner's value at daily
+so the derivation is real rather than a name spelled that way, and
+`DECLARED_NEEDS[2]` names the owner.
+
+**And that replacement's first assertion was itself too crude**, found by running
+it: it forbade the string `BARE LITERAL` anywhere in the declared note, and fired
+on the note's own HISTORICAL clause — *"it WAS a BARE LITERAL until then"* — which
+is a record and has to survive. It now forbids the DECLARATIVE phrase *"a BARE
+LITERAL with no constant"* and requires the note to NAME THE OWNER FIRST. This is
+the grep-for-a-defect-string trap this estate has met before, reappearing inside
+the fix for it.
+
+TWO CORRECTIONS TO THE TEXT ABOVE:
+
+  * ~~five plants, five RED~~ **SIX plants, six RED** — a sixth was added for
+    the defect the suite caught (`HUNT_FLOOR_DAILY_BARS` restored to a literal),
+    and a seventh for the owner's import being dropped; the interval-blind
+    helper, the unknown interval returning 0, the bare literal restored at the
+    gate and the refusal going silent all still go RED, the file restored
+    byte-identical after each.
+  * the FILES list above is short by two: **`adaptive_apex/health/data_need.py`**
+    (the third `Need`'s `constant` now names
+    `research.data_gate.MIN_HISTORY_BARS` as imported and its `basis` records
+    that the span, not the bar count, is what carries across intervals) and
+    **`tests/test_data_need.py`** (the pin retired and replaced by function
+    identity, never by span).
+
+SUITE: 1 failed / 5,916 passed / 7 skipped at the run that caught this, 5,924
+collected against 5,897 before the session's work — **+27, of which 18 are this
+build's**; the other 9 arrived from the concurrent charter session's commits and
+are not this addendum's. The green run is recorded in the commit message.
+
+
 ## Addendum 495 — the prior and shrinkage papers READ (ten more, three readers, 16 attributions checked: 3 accurate, 7 partly, 4 wrong, 2 not addressed by any paper), TRIANGULATED against the estate's own look ledger, and the TWO-WAY RATCHET built and measured: 486's homogeneity gate is my invention and points the wrong way — on the real ledger it passes on the screen's BIAS and the published prior's weight falls to zero by phase 6 and never returns; the fix is CALIBRATION (a look counts only when its screen is measured against planted nulls), which holds the prior at 1.00 on a biased coin where 486 reads −0.03; the ratchet on top adds zero premature moves and a 98–100% return to a right prior where the continuous rules return 39–78%; the two universe papers do not support the hunt prior as written — "dollar" is in neither, fx momentum at our breadth and cost is zero in Menkhoff's own appendix, and crypto trend beyond eight weeks is dead in Liu-Tsyvinski-Wu (2026-10-02)
 
 **SUITE: unchanged from 447 — no test file touched; one script, two artifacts, three reader reports and a brief.**

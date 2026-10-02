@@ -23,6 +23,7 @@ them read as a complete series.
 
 from __future__ import annotations
 
+import importlib.util
 import os
 
 import pytest
@@ -199,28 +200,66 @@ def test_every_declared_need_carries_the_owner_module_figure_not_a_copy():
             "should be imported — that is two sources for one number")
 
 
-def test_the_bare_504_in_loop_background_still_equals_the_data_gate_constant():
-    """The only thing keeping the estate's two copies of 504 together.
+def test_the_creation_hunt_gate_DERIVES_its_floor_from_the_data_gate_constant():
+    """There is ONE copy of 504 in the estate, and the hunt gate imports it.
 
-    `scripts/loop_background.py` gates a cell's series on a BARE inline
-    `< 504` with no constant behind it, and `research/data_gate.py` declares
-    `MIN_HISTORY_BARS = 504` with a stated basis. They are the same
-    requirement and nothing links them. The day one is edited and not the
-    other, this test is what says so.
+    **This function REPLACES `test_the_bare_504_in_loop_background_still_equals_
+    the_data_gate_constant`, retired 2026-10-02 by its own written
+    instruction** — *"if the gate is rewritten to import the constant, this test
+    should be retired deliberately, and its docstring is where that is
+    recorded"* (`X18 / R7`, ledger addendum 494).
 
-    It asserts the literal is PRESENT, not that the file is unchanged: if the
-    gate is rewritten to import the constant, this test should be retired
-    deliberately, and its docstring is where that is recorded.
+    **It was retired because it FIRED, and it was right twice over.** The gate
+    stopped carrying the bare `< 504`, so the first half of its assert message
+    was satisfied — but the build had replaced the literal with a NEW
+    `HUNT_FLOOR_DAILY_BARS = 504` in `loop_background.py`, a THIRD copy of a
+    figure that already has an owner. The old pin described itself as *"the only
+    thing keeping the estate's two copies of 504 together"*, so **deleting it
+    outright would have dropped exactly the protection that had just proved it
+    was needed.** What it pinned is therefore kept here in the stronger form the
+    fix makes available: not that the two copies agree, but that there is only
+    one.
     """
     path = os.path.join(REPO, "scripts", "loop_background.py")
     text = open(path, encoding="utf-8").read()
-    needle = f"len(series) < {MIN_HISTORY_BARS}"
-    assert needle in text, (
-        f"the creation hunt gate no longer reads {needle!r}. Either it now "
-        "imports research.data_gate.MIN_HISTORY_BARS — in which case delete "
-        "this test and the third entry in DECLARED_NEEDS' constant note — or "
-        "the two copies of the figure have drifted, which is what this pins")
+
+    # (a) the owner's constant is IMPORTED, which is the retirement condition
+    #     the old pin named.
+    assert "from adaptive_apex.research.data_gate import" in text
+    assert "MIN_HISTORY_BARS as _MIN_HISTORY_BARS" in text
+
+    # (b) the daily floor is DERIVED from it and is not a literal. This is the
+    #     defect the old pin caught; a bare assignment here is R-002's shape.
+    assert "HUNT_FLOOR_DAILY_BARS = _MIN_HISTORY_BARS" in text
+    assert f"HUNT_FLOOR_DAILY_BARS = {MIN_HISTORY_BARS}" not in text, (
+        "the hunt floor is a literal again — that is a second copy of a figure "
+        "research/data_gate.py owns, which is what R-002 names")
+
+    # (c) and it RESOLVES to the owner's value at daily, so the derivation is
+    #     real rather than a name that happens to be spelled that way.
+    spec = importlib.util.spec_from_file_location("loop_bg_floor", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.HUNT_FLOOR_DAILY_BARS == MIN_HISTORY_BARS
+    assert mod.hunt_floor_bars("1d") == MIN_HISTORY_BARS
+    assert mod.hunt_floor_bars("daily") == MIN_HISTORY_BARS
+
+    # (d) the declared need still answers for the same consumer, and its own
+    #     entry no longer calls the constant a bare literal.
     assert DECLARED_NEEDS[2].bars == MIN_HISTORY_BARS
+    # The forbidden thing is the DECLARATION, not any mention. The note now
+    # carries a historical clause — "it WAS a BARE LITERAL until then" — which
+    # is a record and must survive; matching on the bare phrase fired on it,
+    # which is the grep-for-a-defect-string trap this estate has met before.
+    assert "a BARE LITERAL with no constant" not in DECLARED_NEEDS[2].constant, (
+        "DECLARED_NEEDS still DECLARES the hunt gate's constant to be a bare "
+        "literal; the old pin's assert message said to update this note when "
+        "the gate started importing the constant")
+    assert DECLARED_NEEDS[2].constant.startswith(
+        "research.data_gate.MIN_HISTORY_BARS"), (
+        "the note must name the OWNER first — that is what makes this one copy "
+        "rather than two that happen to agree")
+    assert "MIN_HISTORY_BARS" in DECLARED_NEEDS[2].constant
 
 
 # ------------------------------------------------------------- THE TABLE ----
