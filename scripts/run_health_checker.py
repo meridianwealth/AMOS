@@ -355,6 +355,12 @@ def main() -> int:
     receipts.append(reach_receipt(
         run_on, shadow="HC.reach" in in_shadow)[0])
 
+    # 6k. I18 HC-BLANK-FIELD (2026-10-02): a slot every row carries and no
+    # row fills. The backlog is recorded; what joins it is named.
+    from adaptive_apex.health.blank_fields import blank_field_receipt
+    receipts.append(blank_field_receipt(
+        run_on, shadow="HC.blank_field" in in_shadow)[0])
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

@@ -229,6 +229,18 @@ CHANGES: Tuple[Registered, ...] = (
         (True, "silent unless a module or function is added and not wired"),
         can_shadow=True),
     Registered(
+        _c("I18", "slot never filled", "CL-55, CL-78: the trial registry's "
+           "regime label and cluster id, on every row and filled on none",
+           "a field thirty rows carry and every one leaves blank, new since "
+           "the record"),
+        ("HC.blank_field",), ("K16",), 12,
+        (True, "both logged slots are in the first night's record of 27, "
+               "found without being named"),
+        (True, "the recorded backlog is not re-alarmed; a slot filled on one "
+               "row in forty is not named (planted)"),
+        (True, "silent unless a new field arrives blank on every row"),
+        can_shadow=True),
+    Registered(
         _c("I10a", "repeat failure", "the fabric's tick failing on eleven "
            "consecutive cycles, unremarked", "three or more non-zero return "
            "codes at the end of a field"),

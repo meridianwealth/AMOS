@@ -218,8 +218,9 @@ def test_a_plant_changes_only_what_it_declares_and_carries_no_marker(
     assert p.klass == klass and p.tokens and all(p.tokens)
     assert not any(tok in rel for rel in p.files for tok in bm.LOGGED[klass]), (
         "a plant on a LOGGED instance is hindsight")
-    # K07's instance IS a new field, and it is the one it declares.
-    allowed = {p.tokens[0][0]} if klass == "K07" else set()
+    # K07's instance IS a new field, and so is K16's never-filled slot; each
+    # is the one it declares.
+    allowed = {p.tokens[0][0]} if klass in ("K07", "K16") else set()
     for rel in changed & set(before):
         # no new field: a marker key would let a checker recognise the plant
         assert _keys(estate, rel) - allowed <= keys_before[rel], rel
@@ -360,7 +361,8 @@ def test_a_constant_field_is_planted_from_some_point_on_and_history_is_untouched
     """Planter v2: the logged faults of this class never un-vary history."""
     path = estate / "data" / "tester" / "telemetry.jsonl"
     was = [json.loads(line) for line in path.read_text().splitlines()]
-    for seed in range(1, 12):
+    for seed in range(1, 40):
+        was = [json.loads(line) for line in path.read_text().splitlines()]
         p = bm.plant("K02", str(estate), seed, "2026-10-02", 1.79e9)
         if p.files == ("data/tester/telemetry.jsonl",):
             break
@@ -423,3 +425,15 @@ def test_the_gate_counts_a_shadow_catch_as_the_evidence_it_was_waiting_for():
                {"rows": [_row("K03", 1, "SHADOW"), _row("K03", 301, "SHADOW"),
                          _row("K03", 302, "MISSED")]}]
     assert dc.gate(reg, history).adopted
+
+
+def test_a_slot_never_filled_is_planted_as_a_new_field_blank_on_every_row(estate):
+    """Class K16, split from K02: the two logged faults are a slot on every
+    row that no row has filled."""
+    p = bm.plant("K16", str(estate), 1, "2026-10-02", 1.79e9)
+    slot = p.tokens[0][0]
+    rows = [json.loads(line) for line in
+            (estate / p.files[0]).read_text().splitlines()]
+    carrying = [r for r in rows if slot in r]
+    assert len(carrying) >= 40 and all(r[slot] is None for r in carrying)
+    assert rows.index(carrying[0]) == len(rows) - len(carrying)   # the newest

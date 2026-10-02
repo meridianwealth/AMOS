@@ -117,6 +117,8 @@ CLASSES: Dict[str, Tuple[str, str]] = {
             "keys in one store that match nothing in the store they join to"),
     "K15": ("CONSERVATION-GAP",
             "units that entered a stage and are neither resolved nor accounted for"),
+    "K16": ("SLOT-NEVER-FILLED",
+            "a field every row carries and no row has ever filled"),
 }
 
 #: The class that is NOT plantable, and why a row sits in it.
@@ -149,14 +151,14 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-44": "K00:design", "CL-45": "K09", "CL-46": "K00:design",
     "CL-47": "K05", "CL-48": "K07", "CL-49": "K06", "CL-50": "K07",
     "CL-51": "K03", "CL-52": "K03", "CL-53": "K07", "CL-54": "K09",
-    "CL-55": "K02", "CL-56": "K02", "CL-57": "K00:design",
+    "CL-55": "K16", "CL-56": "K02", "CL-57": "K00:design",
     "CL-58": "K00:design", "CL-59": "K00:design", "CL-60": "K06",
     "CL-61": "K10", "CL-62": "K11", "CL-63": "K12", "CL-64": "K10",
     "CL-65": "K00:measured", "CL-66": "K12", "CL-67": "K12",
     "CL-68": "K00:measured", "CL-69": "K06", "CL-70": "K06",
     "CL-71": "K00:venue", "CL-72": "K11", "CL-73": "K00:venue",
     "CL-74": "K00:design", "CL-75": "K00:design", "CL-76": "K00:measured",
-    "CL-77": "K00:design", "CL-78": "K02", "CL-79": "K06", "CL-80": "K02",
+    "CL-77": "K00:design", "CL-78": "K16", "CL-79": "K06", "CL-80": "K02",
     "CL-81": "K02", "CL-82": "K14", "CL-83": "K11", "CL-84": "K04",
     "CL-85": "K10", "CL-86": "K13", "CL-87": "K15",
 }
@@ -166,8 +168,7 @@ FAULT_CLASS: Dict[str, str] = {
 #: figure the first design was fitted to.
 LOGGED: Dict[str, Tuple[str, ...]] = {
     "K01": ("drawdown_envelope", "regime_lag", "edge_screen", "bg_data_gate"),
-    "K02": ("cluster_id", "regime_label", "w_form", "origin_reference",
-            "stamp", "tier"),
+    "K02": ("w_form", "origin_reference", "stamp", "tier"),
     "K03": ("regime_exit", "regime_forecast", "pbo", "signal_permutation",
             "spec_ensemble", "run_nested_test", "aux_trend", "aux_extreme",
             "volume_spike", "lead_lag"),
@@ -183,6 +184,7 @@ LOGGED: Dict[str, Tuple[str, ...]] = {
     "K13": ("run_specifications",),
     "K14": ("bg_hunt_allocation", "arms", "cost_registry"),
     "K15": ("bg_failures", "bg_passes", "held_out"),
+    "K16": ("regime_label", "cluster_id", "kc4_pool"),
 }
 
 GRADES = ("MISSED", "NOTICED", "INDISCRIMINATE", "SHADOW", "CAUGHT")
@@ -451,7 +453,11 @@ def plant_k02(root: Path, rng: random.Random, run_on: str, now: float,
     all carry one value, or nothing. Planter v2 (2026-10-02). v1 rewrote every
     row of the store, which no real fault does — the logged ones (CL-24,
     CL-55, CL-56, CL-78, CL-80, CL-81) are constant from the row the loop
-    broke or began, and history before it is untouched."""
+    broke or began, and history before it is untouched.
+
+    Two of the six (CL-55, CL-78) are a different fault — a slot that was
+    never filled at all — and since 2026-10-02 (ledger addendum 507) they
+    are their own class, K16, with their own planter."""
     def from_now_on(field_name: str, blank: bool, *tokens: str):
         def make(rel: str) -> Optional[Plant]:
             path = root / rel
@@ -1023,7 +1029,48 @@ def plant_k15(root: Path, rng: random.Random, run_on: str, now: float,
     ])
 
 
+_K16_SLOTS = (
+    ("data/tester/telemetry.jsonl", "liquidity_bucket"),
+    ("data/prospecting/fabric_ledger.jsonl", "venue_session"),
+    ("data/forward/telemetry.jsonl", "observed_slippage_bps"),
+    ("data/tester/t0_parity.jsonl", "bar_close_ts"),
+)
+
+
+def plant_k16(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    """A slot that was never filled: a field the store's newest rows carry,
+    blank on every one of them. The logged faults are the trial registry's
+    regime label and cluster id (CL-55, CL-78) — on every row, filled on
+    none. Split from K02 on 2026-10-02: a field that never held a value and
+    a field that stopped varying are two faults, and one rule cannot be asked
+    to answer for both."""
+    def never_filled(slot: str):
+        def make(rel: str) -> Optional[Plant]:
+            path = root / rel
+            rows = _rows(path)
+            if len(rows) < 120 or any(o and slot in o for _r, o in rows):
+                return None
+            tail = set(range(len(rows) - max(40, len(rows) // 10), len(rows)))
+
+            def fn(i, o):
+                if i in tail:
+                    o = dict(o)
+                    o[slot] = None
+                    return o
+                return None
+            n = _rewrite(path, fn)
+            _rebase_tamper_snapshot(root, rel)
+            return Plant("K16", f"{rel}: `{slot}` is carried by the newest {n} "
+                         "rows and blank on every one", (rel,), ((slot,),))
+        return make
+
+    return _pick(rng, root, "K16",
+                 [(rel, never_filled(slot)) for rel, slot in _K16_SLOTS])
+
+
 PLANTERS: Dict[str, Callable[..., Plant]] = {
+    "K16": plant_k16,
     "K01": plant_k01, "K02": plant_k02, "K03": plant_k03, "K04": plant_k04,
     "K05": plant_k05, "K06": plant_k06, "K07": plant_k07, "K08": plant_k08,
     "K09": plant_k09, "K10": plant_k10, "K11": plant_k11, "K12": plant_k12,

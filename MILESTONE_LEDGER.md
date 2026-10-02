@@ -61433,3 +61433,129 @@ passed, 7 skipped, 0 failed.** The delta from addendum 504's 6,167 is the 19
 tests the two acts added. The two acts are separate on the record and share
 one suite run and one commit; neither was run through the suite without the
 other, and that is stated rather than implied.
+
+## Addendum 507 — the constant-field class is SPLIT: a slot that was never filled (`K16`) and a field that stopped varying (`K02`) are two faults, and one rule cannot be asked to answer for both. A planter act, with nothing the checker asks changed beside it (2026-10-02)
+
+### 1. WHAT THE FAULT LOG SAYS, READ AGAIN
+
+Six logged faults sat in the constant-field class. Read row by row:
+
+| Rows | What the record shows | Form |
+|---|---|---|
+| CL-55 `regime_label`, CL-78 `cluster_id` | on every row of the trial registry, filled on none | **a slot never filled** |
+| CL-56 `w_form`, CL-80 `tier`, CL-81 `origin_reference`, CL-24 stamps | one real value on every row, or nearly | **a field that does not vary** |
+
+Addendum 504's planter v2 made an existing field stop varying from some
+point on. That is the second form and not the first: a slot never filled has
+no history to stop. So `K16 SLOT-NEVER-FILLED` is its own class — a field the
+store's newest rows carry, blank on every one — with its own planter, drawn
+from four slot names on four stores, and CL-55 and CL-78 move to it. `K02`
+keeps the other four.
+
+### 2. BASELINE BEFORE ANY RULE
+
+Seeds 501 and 502, never planted before, under the checker as it stood:
+**missed 2 of 2** (the fabric ledger's `venue_session`, the tester telemetry's
+`liquidity_bucket`, each carried by the newest tenth of the rows and blank).
+Recorded so the next addendum's claim has a before.
+
+### 3. LIMITS
+
+- The benchmark now has sixteen classes. The class map is still my reading of
+  87 rows.
+- `K02`'s "stopped varying" form has no rule, and the next addendum records
+  why a generic one was measured and dropped.
+
+RULINGS: none. The separation applied is R3's own (addendum 504).
+
+FILES. `adaptive_apex/health/benchmark.py`, `tests/test_health_benchmark.py`
+(22 test functions before and after; one rewritten by identity for the new
+class); the benchmark history.
+
+## Addendum 508 — `I18 HC-BLANK-FIELD` BUILT: **27 slots across the row stores are carried by every row and filled by none**, the two logged ones among them and twenty-five nobody had logged. Two wider rules were measured on the live stores and dropped before this one was built. The rule earned adoption in shadow on seeds it had never seen (2026-10-02)
+
+### 1. WHAT WAS MEASURED FIRST, AND DROPPED
+
+The build order's R-10 ruled the constant-field rule to derived scopes only.
+Before building to that, two generic rules were run against every field of
+every row store (624 fields carried on thirty rows or more):
+
+| Rule | Names tonight | Historical looks that fire |
+|---|---|---|
+| one value on every row | 120 of 624 | — |
+| stopped varying (a run at the end longer than twice any run before it, forty rows or more) | 11 of 624 | 147 of 1,548 (9.5%) |
+| **blank on every row** | **27 of 624** | — |
+
+The first two are storms. A constant can be a fact — a venue, a status, a
+basis string — and a field that stops varying is what every batch written on
+one day looks like. Both are dropped, recorded here. Blank is different in
+kind: nothing is not a measurement.
+
+### 2. WHAT THE 27 ARE
+
+The two logged slots (CL-55, CL-78) are in the list, found without being
+named. So are slots the log did not have:
+
+- the forward telemetry's `observed_regime_lag_bars` — blank on all 104 rows,
+  the learning channel for regime lag never carrying a value;
+- the creation record's `f28.delay_dial_bars` and `f28.parameter_dial_steps`
+  — blank on all 2,345 judged rows;
+- the per-cell prediction scores `scores.g1` and `scores.kc4` — blank on all
+  14,633;
+- the fabric ledger's `cost_vector` — blank on all 10,887 rows that carry it;
+- `refusal.retry_after` on 19,068 progress rows; eight findings fields and
+  three closure-chain fields in the checker's own stores; the value and
+  threshold of two doors that store neither; three `reason` fields.
+
+That is 27: 2 logged, 25 not.
+
+Whether each is a fault, a slot awaiting its first measurement, or a field
+declared and never meant to fill is not decided here. The list is written in
+full to the health store every night, and it is the owner's to read.
+
+### 3. `I18 HC-BLANK-FIELD` — WHAT WAS BUILT
+
+`adaptive_apex/health/blank_fields.py`. Every scalar field — top-level, or
+inside a small fixed object; a table keyed by instrument is not walked — that
+thirty rows carry and every one leaves blank. As with reach (R-20), the 27 are
+RECORDED on the first night and the nightly raises a slot that JOINS them.
+Blank is `None` or the empty string; zero and false are values.
+
+**Earned in shadow.** Refused by the gate on arrival, it ran in shadow on
+seeds 501 and 502 (planted before it, missed then) and 601 and 602 (never
+planted). The table in the dated note below is the record. Adopted, it raises.
+
+### 4. LIMITS
+
+- A slot filled once in a thousand rows is not blank on every row.
+- A field inside a list is not walked; a field inside an object with more
+  than twelve keys is a table and is not walked.
+- The nightly now reads every row of every store in five separate passes
+  (rows, doors, return codes, relations, blanks). One shared pass is a
+  tidy-up, not a defect; about twelve seconds in all.
+- `K02`'s four remaining faults — one real value on every row — are the rule
+  this addendum measured and declined. They stay missed, and the reason is
+  on the record rather than in a rule that would alarm on 120 fields.
+
+### 5. THE REGISTER
+
+`I18` BUILT; `K02`'s remaining form is noted on the row as not alarmed by
+design.
+
+RULINGS: none raised. R-10 (build order, addendum 496: constant-field rule
+on derived scopes only) is applied as measured: the scope that survives is
+"blank", which needs no declaration.
+
+FILES. `adaptive_apex/health/blank_fields.py`,
+`tests/test_health_blank_fields.py`; `adaptive_apex/health/detector_changes.py`;
+`scripts/run_health_checker.py`; the benchmark history; the blank-field record
+under the live health store. Vault `05-build/open-items.md` row `I18`.
+
+*Dated note, 2026-10-02, same day — the suite, run AFTER addenda 507 and 508
+were appended, once, on the tree that holds both.* **6,201 collected — 6,194
+passed, 7 skipped, 0 failed.** The delta from addendum 506's 6,186 is the 15
+tests the two acts added. In shadow the rule named 4 of 4 planted slots
+(seeds 501, 502, 601, 602) and raised none; adopted on that, it caught 2 of 2
+on seeds 601 and 602 re-run. One commit carries both acts and one small
+repair to the benchmark runner: its working copies were not fully removed on
+Windows (ten left behind by this date, read-only files); they are now.

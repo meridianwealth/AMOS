@@ -51,6 +51,19 @@ NIGHTLY = os.path.join("scripts", "run_health_checker.py")
 NIGHTLY_SEED = "7"
 
 
+def _remove(path: str) -> None:
+    """Remove a working copy. A plain rmtree left directories behind on
+    Windows (ten of them by 2026-10-02): a file a copy inherited read-only
+    cannot be deleted until it is made writable."""
+    def retry(func, target, _exc):
+        try:
+            os.chmod(target, 0o700)
+            func(target)
+        except OSError:
+            pass
+    shutil.rmtree(path, onerror=retry)
+
+
 def _env(work: str) -> dict:
     env = dict(os.environ)
     env.update(GIT_DIR=os.path.join(REPO, ".git"), GIT_WORK_TREE=work,
@@ -86,7 +99,7 @@ def run_one(base: str, scratch: str, label: str, run_on: str, now: float,
         return out
     finally:
         if not keep:
-            shutil.rmtree(work, ignore_errors=True)
+            _remove(work)
 
 
 def main() -> int:
@@ -142,7 +155,7 @@ def main() -> int:
                                   keep=args.keep)
     finally:
         if not args.keep:
-            shutil.rmtree(scratch, ignore_errors=True)
+            _remove(scratch)
 
     control = results["ctlA"]["obs"]
     noise = bm.noise_keys(control, results["ctlB"]["obs"])
