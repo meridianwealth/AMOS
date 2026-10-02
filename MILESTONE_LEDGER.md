@@ -60419,3 +60419,108 @@ cells, `ORDER_UNSET`); `tests/test_register_order_is_derived.py` (new, 12 pins);
 shape derived rather than restated, plus the immunity pin); `CLAUDE.md` (the
 order pointer); `MILESTONE_LEDGER.md` (this addendum); vault
 `05-build/open-items.md` (the `Order` column; `G09` marked BUILT).
+
+## Addendum 500 - THE GATE SWEEP FOUND NOTHING, and that NULL RESULT is the finding: four bugs in my own instrument, zero defects in the estate - and the five no-op plants were all in code written THAT WEEK (2026-10-02)
+
+**Hussain: *"sweep the gates."* Done, and the honest answer is that the estate's
+gates are in better shape than my accidental discoveries implied. Every claim
+the sweep made turned out to be an artefact of the sweep. Recorded in full
+because a null result that is not written down gets re-run.**
+
+### THE HYPOTHESIS, AND IT WAS REASONABLE
+
+Five plants were found to be NO-OPS by accident on 2026-10-01/02 (addenda 482,
+484, 493), four of them because the gate's WORLD could not produce the shape
+its invariant was about. With 70 `mc_*` gates and 104 declared plants, the
+obvious inference was that more were green for no reason.
+
+The test is mechanical rather than impressionistic: **run every gate clean
+(expect GREEN) and once per plant (expect RED); a plant that leaves its gate
+GREEN is a no-op by definition.** `scripts/mc_meta_plants_fire.py`.
+
+### WHAT IT CLAIMED, AND WHAT EACH CLAIM ACTUALLY WAS
+
+| the sweep said | verified cause |
+|---|---|
+| **8 gates RED** before any plant | **my detector searched the output for the word `RED` before reading the exit code** — on a comment I wrote asserting *"a gate's own verdict word wins over its exit code"* and never checked. Gates print RED routinely: in prose, in a column, and while reporting their own plant results. `mc_health_visibility` was called RED while its own last line reads `MC HEALTH-VISIBILITY GREEN` |
+| **10 no-op plants** across 6 gates | **all ten fire.** They are policy-comparison harnesses that print `-> RED (plant seen)` and exit 0 by design. One, `mc_venue_fee_adapters --plant-approx`, is documented *in its own output* as a deliberate WEAKENER where GREEN is the expected answer |
+| **`mc_uu_finder` crashing** (`ValueError: tuple.index(x)`) | **my tool fed it a number.** `mc_uu_finder --worlds` takes a comma-separated list of world NAMES (`--worlds NULL,GARCH`); `--worlds 40` asked for a world called "40". The gate is fine |
+| **19 gates with no plant** | stands as a fact, but several are measurement harnesses where a plant is not the idiom |
+
+**Verified NEW defects in the estate: ZERO.** The remaining reds are all
+accounted for and none is a regression:
+
+* `mc_order_races` — **RED BY DESIGN**, and its failure modes are already named
+  on this ledger with an exhaustive tally (`F3 DOUBLE_SEND — LOST_SUBMIT TICK
+  POLL RECONCILE TICK`; EXHAUSTIVE n=132,860, DOUBLE_SEND 80, DIVERGED 5,562,
+  STUCK 33,626). Its RED *is* the finding;
+* `mc_size_by_evidence` — deliberately RED, stated in `CLAUDE.md` (*"its RED is
+  on record, deliberately"*);
+* `mc_shadow_proposals` — honest insufficient evidence: *"60 measured days < 64
+  needed to score any rule; REPORTED only"*;
+* `mc_size_verdict` — RED, and its reason is inside its own JSON rather than in
+  a verdict line. **The one thing this sweep leaves unexplained**, and it is an
+  open question rather than a defect claim (R4's form: no file-and-quote, so no
+  claim).
+
+### FOUR BUGS IN THE INSTRUMENT, EACH THE SHAPE IT WAS HUNTING
+
+1. **Verdict by printed word rather than exit code** — an unverified comment of
+   mine. Measured instead across five gates: clean exits 0, planted exits 1, a
+   bad argument exits 2.
+2. **Plant discovery that could not read every declaration style.** The first
+   version parsed argparse calls and reported `mc_activity_stamps` as having NO
+   PLANTS. It has six, declared `"--plant-" + f` over a tuple. **A tool that
+   calls a gate never-tested because it cannot read that gate's spelling is
+   the exact false negative it exists to find.** It now scrapes every
+   `--plant*` token from the source AND expands `PLANTS` tuples, and a token
+   that is not a real flag comes back BAD-ARG from the gate itself — reported
+   as the tool's own noise, never as a finding.
+3. **`--worlds` passed wherever the string appeared**, then wherever the flag
+   was declared — now only where it is declared `type=int`, because the same
+   flag name means a count in most gates and a list of names in one.
+4. **A traceback read as a RED verdict.** A crash is a broken gate, never a
+   verdict, whatever the exit code.
+
+**Three of the four were found by this tool's own pins**
+(`tests/test_meta_plants_fire.py`, 10 of them), written against synthetic gates
+before trusting the sweep's output. The first was found by reading a result
+that contradicted itself — a gate reported RED whose own output said GREEN.
+
+### THE REFRAME, WHICH IS WHAT THE NULL RESULT IS WORTH
+
+**All five of the accidental no-op plants were in gates written or extended
+within the previous two days, and four of the five were mine.** The estate's
+older, settled gates all fire. So the lesson is not *"the estate's gates are
+blind"* — the sweep refutes that. It is narrower and more useful:
+
+> **A plant written in the same sitting as its gate is the one at risk**,
+> because the author's model of the world and their model of the check are the
+> same model. A blind spot in one is a blind spot in both, and nothing in the
+> gate's own output will say so.
+
+Which means this tool's standing use is **not** an estate-wide audit — that has
+now been run once and returned nothing. It is a check to run against a
+**newly written** gate, before trusting it, in the sitting that wrote it. Its
+`--only` filter exists for that.
+
+### ALSO FIXED — A MISATTRIBUTED CITATION OF MY OWN
+
+`tests/test_health_third_sweep.py` carried a comment of mine citing *"ledger
+addendum 481"* for F34's third skip class. **481 is the concurrent session's
+EDGE HUNTING entry; F34 is 482.** I wrote 481 when that number was still free
+and the concurrent session took it before I appended. A reader following that
+citation lands on an unrelated addendum. Corrected in place rather than struck,
+because it is a wrong pointer and not a retracted claim.
+
+SUITE: recorded in a dated note below, appended when the full run completes -
+the figure is not written here before it is measured.
+
+RULINGS: none raised and none needed. Nothing in the estate's gates was changed
+by this work: `mc_meta_plants_fire.py` runs them as subprocesses and asserts
+nothing about their subjects.
+
+FILES. `scripts/mc_meta_plants_fire.py` (new),
+`tests/test_meta_plants_fire.py` (new, 10 pins),
+`tests/test_health_third_sweep.py` (the corrected citation),
+`MILESTONE_LEDGER.md` (this addendum). No gate and no data file was modified.
