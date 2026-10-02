@@ -1374,6 +1374,42 @@ _FX_STATED_GAPS = (
 )
 
 
+
+#: `G18 CP-FX-CHFSGD` (2026-10-01, addendum 490). **CHFSGD's only real cost is a
+#: SYNTHETIC one.** Positive enumeration on the authenticated gateway found no
+#: CHF.SGD contract in any ordering (addendum 471), so the pair is reachable only
+#: through USD.CHF and USD.SGD — and `G26`'s signed disposition makes it
+#: RESEARCH-ONLY, never promotable to live.
+#:
+#: MEASURED 2026-10-01 from IBKR IDEALPRO realtime quotes, every counted sample
+#: graded REALTIME by the venue's own field 6509:
+#:
+#:      USD.CHF   median 0.2396 bps   (min 0.1198  max 0.4791)   n=10
+#:      USD.SGD   median 0.3126 bps   (min 0.1563  max 0.3907)   n=9
+#:      SUM                   0.5522 bps  <- the synthetic spread
+#:
+#: The sum is the CONSTRUCTION, not an estimate: a synthetic bid takes the leg
+#: combination giving the smallest result and the ask the largest, so both
+#: spreads are crossed (standard cross-rate construction; UMass FINOPMGT413).
+#: Our own CHF.ZAR measurement confirms the direction — direct 1.3082 against
+#: legs 1.7162, so a direct quote can beat the sum and a synthetic cannot.
+#:
+#: **v1's 11.510 was never a spread.** Corwin-Schultz on daily bars, and
+#: addendum 326 measured that family's noise floor at ~20 bps on volatile names —
+#: the same artefact `G17` found in CHFZAR's 20.37. 20.84x too wide.
+FX_CHFSGD_SYNTH_BPS = 0.5522
+#: The legs' own within-window ranges SUMMED (0.2395 + 0.0781). **NOT a
+#: between-window sd** — one window cannot produce one, which is why this is
+#: weaker evidence than CHFZAR's 0.181 across three windows.
+FX_CHFSGD_SYNTH_BAND_BPS = 0.3176
+FX_CHFSGD_SYNTH_EFFECTIVE = date(2026, 10, 1)
+FX_CHFSGD_SYNTH_RECORDED = date(2026, 10, 1)
+#: A synthetic SIDE is TWO orders, so the per-side commission is doubled. A
+#: round trip is FOUR orders, which is what made retention-as-tradeable
+#: arithmetically impossible at this account's size (G26).
+FX_CHFSGD_SYNTH_COMMISSION_BPS = 0.40
+FX_CHFSGD_SYNTH_COMMISSION_FLAT_USD = 4.00
+
 def fx_cross_ibkr_interim(instrument_id: str,
                           spread_bps: float,
                           *,
@@ -1384,6 +1420,12 @@ def fx_cross_ibkr_interim(instrument_id: str,
                           spread_band_bps: float = 0.0,
                           unmeasured: tuple = ("spread_cost", "slippage",
                                                "market_impact"),
+                          #: `G18` (2026-10-01): a SYNTHETIC cross's side is TWO
+                          #: orders, so its commission is DOUBLED. Defaulted to
+                          #: the single-order figures so every existing cross is
+                          #: byte-identical.
+                          commission_bps: float = 0.20,
+                          commission_flat_usd: float = 2.00,
                           extra_gaps: tuple = ()) -> CostSchedule:
     """One fx cross's interim IBKR schedule — see the block comment above
     for componentization and provenance. Registered per cross so each
@@ -1400,8 +1442,8 @@ def fx_cross_ibkr_interim(instrument_id: str,
         effective_to=effective_to,
         recorded_at=(recorded_at if recorded_at is not None
                      else FX_CROSS_SCHEDULES_RECORDED),
-        commission_bps=0.20,
-        commission_flat_usd=2.00,
+        commission_bps=commission_bps,
+        commission_flat_usd=commission_flat_usd,
         spread_bps=spread_bps,
         spread_spread_bps=spread_band_bps,
         slippage_bps=0.0,
@@ -1601,6 +1643,47 @@ def build_default_registry() -> CostRegistry:
                     "measured spread on an instrument the estate may not be "
                     "able to trade is still a measured spread, and the routing "
                     "gap is CP-FX-IDENTITY (Y06), behind the login.")))
+        elif inst == "CHFSGD.FOREX":
+            # `G18 CP-FX-CHFSGD` (2026-10-01, addendum 490): v1 CLOSES where the
+            # SYNTHETIC v2 opens. CHFSGD does not exist at IBKR in any ordering,
+            # so the leg sum is not an estimate of its spread — it IS its spread,
+            # because legging is the only route. RESEARCH-ONLY per `G26`.
+            reg.register(fx_cross_ibkr_interim(
+                inst, spread, effective_to=FX_CHFSGD_SYNTH_EFFECTIVE))
+            reg.register(fx_cross_ibkr_interim(
+                inst, FX_CHFSGD_SYNTH_BPS, version="2",
+                effective_from=FX_CHFSGD_SYNTH_EFFECTIVE,
+                recorded_at=FX_CHFSGD_SYNTH_RECORDED,
+                spread_band_bps=FX_CHFSGD_SYNTH_BAND_BPS,
+                commission_bps=FX_CHFSGD_SYNTH_COMMISSION_BPS,
+                commission_flat_usd=FX_CHFSGD_SYNTH_COMMISSION_FLAT_USD,
+                unmeasured=("slippage", "market_impact"),
+                extra_gaps=(
+                    "SPREAD MEASURED 2026-10-01 (G18, addendum 490) as a "
+                    "SYNTHETIC: USD.CHF 0.2396 + USD.SGD 0.3126 = 0.5522 bps, "
+                    "IBKR IDEALPRO realtime quotes, 10 and 9 samples, every "
+                    "counted sample graded REALTIME by field 6509. The sum is "
+                    "the CONSTRUCTION and not an estimate -- a synthetic bid "
+                    "takes the leg combination giving the smallest result and "
+                    "the ask the largest, so both spreads are crossed. Against "
+                    "v1's Corwin-Schultz 11.510, 20.84x too wide, which is the "
+                    "same daily-bar artefact G17 found in CHFZAR's 20.37.",
+                    "COMMISSION IS DOUBLED, DELIBERATELY: a synthetic SIDE is "
+                    "TWO orders (buy one leg, sell the other), so 0.40 bps and "
+                    "USD 4.00 per side, and a round trip is FOUR orders. A "
+                    "single-order commission here would understate by 2x "
+                    "whatever spread were registered.",
+                    "RESEARCH-ONLY per G26's signed disposition of 2026-10-01: "
+                    "no IBKR contract exists in any ordering, and at a USD 2.00 "
+                    "per-order minimum across four orders a sane synthetic trade "
+                    "needs ~USD 16,000 against a GBP 1,000 total pilot ceiling. "
+                    "This schedule prices PAPER evidence; it is not a live route.",
+                    "INTERIM by evidence grade and WEAKER than CHFZAR's: ONE "
+                    "window, European hours, 10 and 9 samples. The band 0.3176 "
+                    "is the legs' own within-window ranges summed and is NOT a "
+                    "between-window sd, which one window cannot produce. "
+                    "PROVISIONAL pending confirmation, on the footing addenda "
+                    "267 and 324 were registered on.")))
         elif inst == "CHFZAR.FOREX":
             # `G17 CP-FX-CHFZAR` (addendum 454): v1 CLOSES where the MEASURED
             # v2 opens. CHFSGD stays untouched and is `G18`'s -- and is now

@@ -170,9 +170,28 @@ def test_the_paper_book_was_undercharging_its_fx_crosses_by_5_3x():
     fx = {i: n for i, n in mis.items() if aa.asset_class_of(i) == "fx"}
     assert sum(fx.values()) == 4, fx
     assert set(fx) == {"CHFSGD.FOREX", "CHFZAR.FOREX", "MXNZAR.FOREX"}, fx
+    # **RE-MEASURED 2026-10-02 (addendum 490), as this test's own docstring
+    # instructs: "re-measure and record the new figure - do not weaken the
+    # assertion".** The factor has COLLAPSED from 5.345 to about 1.13, and not
+    # because the book changed: the fx class figure fell from a frozen literal
+    # 29.45 to a DERIVED 6.20 as G16, G17 and G18 re-registered all three
+    # crosses and G19 made the class cost follow them.
+    #
+    # The INVARIANT is unchanged and is the point: fx still costs MORE than
+    # equity, so charging equity cost to an fx cross still undercharges - which
+    # is the defect this row closed. What changed is the magnitude, and
+    # recording it is how a reader learns the defect is now nearly immaterial
+    # rather than 5x.
     under = aa.SIDE_COST_BY_CLASS["fx"] / aa.SIDE_COST_BY_CLASS["equity"]
-    assert under == pytest.approx(29.45 / 5.51, rel=1e-9)
-    assert under > 5.3
+    assert under == pytest.approx(
+        aa.widest_open_fx_side_cost_bps() / 5.51, rel=1e-9)
+    assert under > 1.0, (
+        "fx no longer costs more than equity, so assigning equity cost to an "
+        "fx cross would no longer undercharge and this row's defect has "
+        "dissolved - re-read the row rather than relaxing this")
+    assert under < 5.3, (
+        "the factor is back above 5.3: a cross has been re-registered WIDER, "
+        "and the class figure followed it")
 
 
 def test_there_is_exactly_one_side_cost_table_in_the_testing_package():

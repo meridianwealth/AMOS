@@ -84,8 +84,20 @@ def test_paper_class_cost_is_the_widest_registered_cross():
     registered cross's commission + spread (MXNZAR, 0.20 + 29.25), so
     paper never under-charges the tighter crosses. If a wider cross is
     ever registered, this test fails and the class figure follows it."""
-    widest = max(s for _, s in FX_CROSS_SPREADS)
-    assert SIDE_COST_BY_CLASS["fx"] == pytest.approx((0.20 + widest) / 1e4)
+    # `G19 CP-FX-CLASSCOST` (2026-10-01, addendum 490): the figure is now
+    # DERIVED from the registry's OPEN schedules rather than read off the v1
+    # constant tuple, so this asserts the same invariant against the same
+    # source the value now comes from. **Strictly stronger**: before, both
+    # sides were computed from `FX_CROSS_SPREADS` and a re-registration could
+    # move the registry without moving either.
+    from adaptive_apex.testing.asset_access import widest_open_fx_side_cost_bps
+    reg = build_default_registry()
+    open_sides = [(s.spread_bps + s.commission_bps, s.instrument_id)
+                  for s in reg.schedules
+                  if "FOREX" in s.instrument_id and s.effective_to is None]
+    assert open_sides, "no open fx cross: the class figure has no source"
+    assert SIDE_COST_BY_CLASS["fx"] == pytest.approx(max(open_sides)[0] / 1e4)
+    assert widest_open_fx_side_cost_bps() == pytest.approx(max(open_sides)[0])
 
 
 # --------------------------------------------------------------------------
@@ -177,7 +189,7 @@ def test_v2_discloses_the_re_measurement_and_the_routing_gap():
     assert "no symbol for MXN.ZAR" in gaps or "trade_via" in gaps
 
 
-def test_the_remaining_cross_CHFSGD_is_deliberately_untouched():
+def test_CHFSGD_is_now_a_DATED_SPLIT_and_no_longer_untouched():
     """*"EACH CROSS IS AN INDEPENDENT STEP. Do them one at a time, suite after
     each"* — because each one's blast radius is measured alone.
 
@@ -194,11 +206,23 @@ def test_the_remaining_cross_CHFSGD_is_deliberately_untouched():
     worth doing, so this row may well be retired by a governance act rather
     than by a measurement.
     """
-    rows = [s for s in build_default_registry().schedules
-            if s.instrument_id == "CHFSGD.FOREX"]
-    assert len(rows) == 1 and rows[0].version == "1"
-    assert rows[0].spread_bps == 11.51
-    assert rows[0].effective_to is None
+    rows = {s.version: s for s in build_default_registry().schedules
+            if s.instrument_id == "CHFSGD.FOREX"}
+    assert set(rows) == {"1", "2"}, rows
+    # v1 is RETAINED and CLOSED where v2 opens - a September decision still
+    # resolves to the 11.51 it was actually charged, which is the whole point
+    # of the bitemporal split (the BTC-USD v1/v2 pattern).
+    assert rows["1"].spread_bps == 11.51
+    assert rows["1"].effective_to == date(2026, 10, 1)
+    # v2 is the SYNTHETIC: USD.CHF 0.2396 + USD.SGD 0.3126, measured realtime.
+    assert rows["2"].spread_bps == 0.5522
+    assert rows["2"].effective_to is None
+    # COMMISSION IS DOUBLED: a synthetic SIDE is two orders, so a round trip is
+    # four. A single-order commission would understate by 2x whatever spread
+    # were registered, which is the defect this guarded against unknowingly.
+    assert rows["2"].commission_bps == 0.40
+    assert rows["2"].commission_flat_usd == 4.00
+    assert rows["1"].commission_bps == 0.20, "v1 must stay single-order"
 
 
 # --------------------------------------------------------------------------
@@ -321,9 +345,32 @@ def test_a_single_window_registration_is_REFUSED():
     assert "one liquid-hours window on one day" in str(exc.value)
 
 
-def test_the_class_wide_paper_figure_has_NOT_followed_yet():
-    """`SIDE_COST_BY_CLASS['fx']` is the WIDEST registered cross and still reads
-    MXNZAR's v1. It follows in `G19` once all three crosses are re-registered —
-    moving it now would make paper disagree with the registry for two of the
-    three."""
-    assert SIDE_COST_BY_CLASS["fx"] == pytest.approx((0.20 + 29.25) / 1e4)
+def test_the_class_wide_paper_figure_HAS_now_followed():
+    """~~`SIDE_COST_BY_CLASS['fx']` is the WIDEST registered cross and still
+    reads MXNZAR's v1. It follows in `G19` once all three crosses are
+    re-registered — moving it now would make paper disagree with the registry
+    for two of the three.~~
+
+    **`G19` LANDED 2026-10-01 (addendum 490), AND THIS TEST SET ITS
+    PRECONDITION.** All three crosses are now re-registered — MXNZAR by `G16`,
+    CHFZAR by `G17`, CHFSGD by `G18` the same day — so the condition this
+    docstring named is satisfied and the figure follows. It is no longer a
+    literal at all: `asset_access.widest_open_fx_side_cost_bps` derives it, so
+    the next re-registration cannot leave it behind as MXNZAR's v1 did for
+    twenty days.
+
+    The literal it replaced overstated by **4.75x** by its own definition —
+    29.45 against a widest open cross of 6.200 — and was charged to every fx
+    strategy in the paper book.
+    """
+    reg = build_default_registry()
+    widest = max((s.spread_bps + s.commission_bps)
+                 for s in reg.schedules
+                 if "FOREX" in s.instrument_id and s.effective_to is None)
+    assert SIDE_COST_BY_CLASS["fx"] == pytest.approx(widest / 1e4)
+    # the three crosses whose re-registration was the stated precondition
+    v2s = {s.instrument_id for s in reg.schedules
+           if "FOREX" in s.instrument_id and s.version == "2"}
+    assert v2s == {"MXNZAR.FOREX", "CHFZAR.FOREX", "CHFSGD.FOREX"}, v2s
+    # and it is NOT the old literal
+    assert SIDE_COST_BY_CLASS["fx"] != pytest.approx((0.20 + 29.25) / 1e4)

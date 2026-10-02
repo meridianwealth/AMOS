@@ -115,6 +115,17 @@ def test_twelve_of_fourteen_are_still_unresolved_and_which_two_are_not():
     two successive rows both measured a spread and both stayed unresolved is
     the distinction holding, not a failure to improve.
 
+
+    **UPDATED AGAIN 2026-10-01 (addendum 490, `G18 CP-FX-CHFSGD`):** fifteen
+    schedules, thirteen unresolved, and still only the same TWO resolve. CHFSGD
+    v2 carries a SYNTHETIC spread - USD.CHF 0.2396 + USD.SGD 0.3126, measured
+    from the venue's own realtime quotes - and is **still unresolved**, for the
+    third time running and for exactly MXNZAR v2's and CHFZAR v2's reason: no fx
+    depth feed exists, so slippage and impact are unmeasured. **Three successive
+    rows have now measured a spread and all three stayed unresolved**, which is
+    the component-versus-band distinction holding rather than a failure to
+    improve.
+
     When the count changes again, update it with the reason in the same way.
     """
     reg = build_default_registry()
@@ -125,9 +136,10 @@ def test_twelve_of_fourteen_are_still_unresolved_and_which_two_are_not():
         key = f"{s.instrument_id}@{s.version}"
         (unresolved if set(s.unmeasured_uncertainty) & set(cs.BANDED_COMPONENTS)
          else resolved).append(key)
-    assert len(reg.schedules) == 14
+    # 15 as of 2026-10-01: CHFSGD v2, the synthetic (G18, addendum 490).
+    assert len(reg.schedules) == 15
     assert sorted(resolved) == ["BTC-USD@2", "XRP-USD@1"], sorted(resolved)
-    assert len(unresolved) == 12, sorted(unresolved)
+    assert len(unresolved) == 13, sorted(unresolved)
     for closed in ("BTC-USD@1", "MXNZAR.FOREX@1", "CHFZAR.FOREX@1"):
         assert closed in unresolved, (
             f"{closed} is a CLOSED period and keeps its unmeasured mark")

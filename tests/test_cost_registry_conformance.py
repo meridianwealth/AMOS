@@ -505,7 +505,10 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
     # so v1's 20.37 was never a spread at all, it was the estimator's own
     # noise. v1 CLOSES 2026-09-29 where v2 opens, so a September 11th lookup
     # still resolves to 20.37. Same knowledge-boundary caveat as MXNZAR's.
-    assert len(schedules) == 14
+    # Fifteen as of 2026-10-01: CHFSGD v2, the SYNTHETIC (G18, addendum
+    # 489) - v1 closed and retained, so a September decision still
+    # resolves to the 11.51 it was charged.
+    assert len(schedules) == 15
     versioned = {(s.schedule_id, s.version) for s in schedules}
     assert versioned == {
         ("FX_MXNZAR_IBKR_INTERIM_UNMEASURED", "2"),
@@ -519,6 +522,10 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
         ("USEQ_AIQUY_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
         ("USEQ_ATEYY_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
         ("FX_CHFSGD_IBKR_INTERIM_UNMEASURED", "1"),
+        # G18 (2026-10-01, addendum 490): CHFSGD v2, the SYNTHETIC. v1 is
+        # closed and RETAINED so a September decision still resolves to the
+        # 11.51 it was actually charged.
+        ("FX_CHFSGD_IBKR_INTERIM_UNMEASURED", "2"),
         ("FX_CHFZAR_IBKR_INTERIM_UNMEASURED", "1"),
         ("FX_CHFZAR_IBKR_INTERIM_UNMEASURED", "2"),
         ("FX_MXNZAR_IBKR_INTERIM_UNMEASURED", "1"),

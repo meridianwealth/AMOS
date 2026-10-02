@@ -47,15 +47,65 @@ from adaptive_apex.data_vendors.market_data import (
 
 #: Declared side costs per class — R1: equity 5.51bps/side is the
 #: measured IBKR interim (t1_paper's own constant); crypto 80bps/side the
-#: registered Kraken figure; fx 29.45bps/side is the WIDEST of the three
-#: registered fx-cross interim schedules (MXNZAR: 0.20 commission + 29.25
-#: Corwin-Schultz spread, cost_registry.FX_CROSS_SPREADS, 2026-09-11) —
-#: class-wide conservative, deliberately overstating the tighter crosses;
-#: the per-cross truth lives in the registry. commodity carries NONE: no
-#: registered schedule exists, and the registry's no-silent-zero rule
-#: reaches paper.
+#: registered Kraken figure. commodity carries NONE: no registered schedule
+#: exists, and the registry's no-silent-zero rule reaches paper.
+#:
+#: **fx is DERIVED, not written down** — `G19 CP-FX-CLASSCOST` (2026-10-01,
+#: addendum 490). ~~fx 29.45bps/side is the WIDEST of the three registered
+#: fx-cross interim schedules (MXNZAR: 0.20 commission + 29.25 Corwin-Schultz
+#: spread, 2026-09-11)~~ — that definition was right and the LITERAL froze on
+#: the day it was written, while three re-registrations moved underneath it:
+#:
+#:      2026-09-11 written    widest MXNZAR 29.25 + 0.20 = 29.45   correct
+#:      2026-09-26 G16        MXNZAR -> 6.00                       stale
+#:      2026-09-29 G17        CHFZAR -> 1.309                      stale
+#:      2026-10-01 G18        CHFSGD -> 0.5522 synthetic           stale
+#:
+#: By 2026-10-01 the widest OPEN cross is MXNZAR at 6.200 bps/side, so the
+#: literal overstated by **4.75x by its own definition** — charged to every fx
+#: strategy in the paper book. The row's DoD asked that it *"follow the three
+#: crosses mechanically, because that is what its own definition says it is"*,
+#: so it now does: recomputing the literal by hand would simply be stale again
+#: at the next cross.
+#:
+#: The CONSERVATIVE direction is kept deliberately — still the WIDEST open
+#: cross and not a mean, because a class figure that understated the worst cross
+#: would admit cells the per-cross truth refuses. crypto and equity stay literal
+#: because their definitions cite ONE figure each, not a reduction over a set.
+
+
+class FxClassCostAbsent(RuntimeError):
+    """No open fx cross is registered, so the fx class has no cost.
+
+    Raised rather than defaulted: an fx class with nothing priced is a
+    condition to report, never a cost of zero (`G19`, the registry's
+    no-silent-zero rule reaching paper).
+    """
+
+
+def widest_open_fx_side_cost_bps(registry=None) -> float:
+    """The widest OPEN fx cross's side cost, in bps — the fx class figure.
+
+    Open means `effective_to is None`: a closed schedule describes a period the
+    estate has left, and including it would hold the class cost at a superseded
+    cross's width forever.
+    """
+    if registry is None:
+        from adaptive_apex.execution.cost_registry import build_default_registry
+        registry = build_default_registry()
+    sides = [(s.spread_bps + s.commission_bps, s.instrument_id)
+             for s in registry.schedules
+             if "FOREX" in s.instrument_id and s.effective_to is None]
+    if not sides:
+        raise FxClassCostAbsent(
+            "no OPEN fx cross is registered, so the fx class side cost cannot "
+            "be derived; an fx class with nothing priced is a condition, not a "
+            "cost of zero")
+    return max(sides)[0]
+
+
 SIDE_COST_BY_CLASS = {"equity": 5.51 / 1e4, "crypto": 80.0 / 1e4,
-                      "fx": 29.45 / 1e4}
+                      "fx": widest_open_fx_side_cost_bps() / 1e4}
 
 INTERVALS_OK = ("15m", "1h", "4h", "8h", "1d")
 

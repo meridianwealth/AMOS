@@ -167,9 +167,12 @@ def test_every_other_schedule_is_still_unresolved():
     for s in reg.schedules:
         (resolved if not s.unmeasured_uncertainty else unresolved).append(
             f"{s.instrument_id}@{s.version}")
-    assert len(reg.schedules) == 14
+    # 15 as of 2026-10-01: CHFSGD v2, the synthetic (G18, addendum 490),
+    # which measured a SPREAD and is still UNRESOLVED - the third row running
+    # to do so, for the same reason: no fx depth feed.
+    assert len(reg.schedules) == 15
     assert sorted(resolved) == ["BTC-USD@2", "XRP-USD@1"], resolved
-    assert len(unresolved) == 12
+    assert len(unresolved) == 13
     assert "MXNZAR.FOREX@2" in unresolved, (
         "G16 measured its spread, not its band")
     assert "CHFZAR.FOREX@2" in unresolved, (

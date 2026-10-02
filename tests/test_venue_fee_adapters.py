@@ -101,7 +101,15 @@ def test_the_counts_per_form_are_measured_not_assumed(registered):
     # tracks registrations rather than forms is what this test exists to be:
     # if a future registration ever DID change the form split, this is where
     # it would show.
-    assert len(by[base.NOTIONAL_FORM]) == 10, sorted(
+    # ELEVEN as of 2026-10-01: CHFSGD gained a dated v2 (addendum 490,
+    # `G18`), its spread a measured SYNTHETIC of two legs and its
+    # commission DOUBLED because a synthetic side is two orders. **The
+    # form is unchanged for the THIRD time, and by the biggest change of
+    # basis yet** - a two-leg construction rather than a single quote -
+    # because a doubled percentage of notional plus a doubled flat
+    # minimum is still a percentage of notional plus a flat minimum.
+    # That is the factoring holding where it would be easiest to break.
+    assert len(by[base.NOTIONAL_FORM]) == 11, sorted(
         s.schedule_id for s in by[base.NOTIONAL_FORM])
     assert len(by[base.PER_SHARE_FORM]) == 4, sorted(
         s.schedule_id for s in by[base.PER_SHARE_FORM])

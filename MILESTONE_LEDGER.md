@@ -58696,6 +58696,8 @@ costs from the published distribution rather than from the rows' fee fields. The
 one claim of mine that 488 DOES bear on is already recorded above: the original
 105 rows carry BTC-USD's tier, so their all-in is overstated for the two
 stablecoin pairs among them. Nothing here reads those rows' tier field.
+
+
 ## Addendum 489 — the edge reading list READ, not summarised: 28 papers Hussain downloaded, read in full by seven readers against 56 attributions this session had made from search extracts; 21 accurate, 24 partly accurate, 7 wrong, 4 not addressed by the paper at all; two statistics in addendum 461 are MISUSES of their sources (a Ledoit-Wolf bootstrap on a Sharpe ratio instead of a difference; an entropy over signed contributions that Meucci explicitly rejects), three figures were sourced to the wrong paper (the 20% latency share, the t ≥ 3 hurdle, the deflation formula), the hunt harness's "a found edge halves per looker" has no basis in Hanson-Sunderam, and four claims leaned on were put on planted controls by simulation (2026-10-02)
 
 **SUITE: unchanged from 447 — no test file touched; one script, one artifact, seven reader reports in the session scratchpad.**
@@ -58853,3 +58855,145 @@ as above; the 486 rule stands with Ramdas et al.'s three conditions attached.
 
 FILES. `scripts/mc_reading_breaks.py` (new); `artifacts/mc_reading_breaks.json` (new);
 `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 490 — `G18 CP-FX-CHFSGD` and `G19 CP-FX-CLASSCOST` BUILT. CHFSGD's 11.510 was never a spread: measured as the SYNTHETIC it is **0.5522, 20.84x too wide**, and its commission had to DOUBLE because a synthetic side is two orders. The fx class figure was a LITERAL frozen on 2026-09-11 — **4.75x overstated by its own definition** and charged to every fx strategy. **And `D07`'s excursion REVERTED on its own, so my recommendation to ratify it would have baselined a transient** (2026-10-02)
+
+Continues the session of addenda 471, 473, 474, 476, 479, 488 and 489.
+
+### WHY `G18` WAS STARTABLE AT ALL, AGAINST ITS OWN CELL
+
+Its blocker cell read *"Measuring a spread for a pair the venue cannot trade is
+not worth doing"*, which is **true for LIVE purposes and false for PAPER ones**.
+`G26`'s signed research-only disposition means CHFSGD will never trade live — and
+one paper strategy runs on it, charged the registered 11.510 against a measured
+0.5522, so its evidence was **20.84x wrong**. Worse, `SIDE_COST_BY_CLASS['fx']`
+is defined as the widest registered cross, and CHFSGD's 11.510 WAS the widest —
+so that one figure mis-priced every fx strategy in the book.
+
+### THE RESEARCH, GRADED BEFORE IMPLEMENTATION
+
+  * **GRADE A — the synthetic spread is the SUM of its legs BY CONSTRUCTION**,
+    not by estimate. A synthetic bid takes the leg combination giving the
+    smallest result and the ask the largest, so both spreads are crossed
+    (standard cross-rate construction; UMass FINOPMGT413 week 3 teaching
+    material). It is a derivation, so there is nothing to validate.
+  * **GRADE B — a synthetic is typically WIDER than a directly quoted cross**,
+    practitioner-published, **and confirmed by our own measurement**: CHF.ZAR
+    direct 1.3082 against its legs at 1.7162 (2026-10-01). So the leg sum is an
+    upper bound where a direct quote exists and the **EXACT** cost where none
+    does, which is CHFSGD's case.
+  * **THE SOURCE ARGUING THE OTHER WAY would claim a synthetic can beat the leg
+    sum. None does, and the construction forbids it** — you must cross both
+    books. Only a dealer quoting the cross directly can be tighter, which is
+    precisely what CHFSGD lacks.
+
+**RECONCILED, three ways:** the CODE said 11.510 (Corwin-Schultz on daily bars,
+inside addendum 326's ~20 bps noise floor for that family — the same artefact
+`G17` found in CHFZAR's 20.37); the VAULT's own DoD already said *"Roll reads
+near-zero when the bounce is too small for 15-minute closes"*; the RESEARCH says
+the leg sum is the construction. All three agreed 11.510 was not a spread.
+
+### THE ADOPTION CHECKLIST CAUGHT WHAT THE SCHEMA ALMOST HID
+
+A synthetic **SIDE is TWO orders** — buy one leg, sell the other — so a round
+trip is FOUR. `fx_cross_ibkr_interim` hardcoded `commission_bps=0.20,
+commission_flat_usd=2.00`, which prices ONE order, **so any spread registered
+here would have understated commission by 2x whatever it was.** The parameters
+are now passed, defaulting to the single-order figures so CHFZAR and MXNZAR are
+byte-identical, and CHFSGD v2 carries 0.40 bps and USD 4.00 per side.
+
+Measured end to end: a 2026-09-20 lookup still resolves to v1's 5.755 half-spread
+and 0.40 commission; from 2026-10-01 it reads 0.2761 and 0.80. Total 6.1550 ->
+1.0761.
+
+**EVIDENCE GRADE, stated not implied:** ONE window, 10 and 9 realtime-graded
+samples, European hours — **weaker than CHFZAR's three windows and 152 samples**.
+The band 0.3176 is the legs' own within-window ranges summed and is **NOT a
+between-window sd**, which one window cannot produce. PROVISIONAL pending
+confirmation, on the footing addenda 267 and 324 were registered on.
+
+### `G19`: THE CLASS FIGURE WAS A LITERAL THAT FROZE, AND ITS OWN COMMENT SAID WHAT IT SHOULD BE
+
+The constant defined itself as *"the WIDEST of the three registered fx-cross
+interim schedules (MXNZAR: 0.20 commission + 29.25 Corwin-Schultz spread,
+2026-09-11)"* — correct on the day written, and a LITERAL, so three
+re-registrations moved underneath it:
+
+      2026-09-11 written    widest MXNZAR 29.25 + 0.20 = 29.45    correct
+      2026-09-26 G16        MXNZAR -> 6.00                        stale
+      2026-09-29 G17        CHFZAR -> 1.309                       stale
+      2026-10-01 G18        CHFSGD -> 0.5522                      stale
+
+**By today the widest OPEN cross is MXNZAR at 6.200 bps/side, so the literal
+overstated by 4.75x BY ITS OWN DEFINITION** — charged to every fx strategy in a
+paper book of 15.
+
+It is now DERIVED by `asset_access.widest_open_fx_side_cost_bps`, because
+**recomputing the literal by hand would simply be stale again at the next
+cross**, which is this estate's recurring defect and the reason the row exists.
+Three properties kept deliberately: the CONSERVATIVE direction (still the widest,
+not a mean — a class figure understating the worst cross would admit cells the
+per-cross truth refuses); CLOSED schedules EXCLUDED (counting them would hold the
+figure at a superseded cross's width forever, which is exactly how it got stuck);
+and NO SILENT ZERO — an empty registry RAISES, because an fx class with nothing
+priced is a condition, not a cost of zero.
+
+**AND THE SEQUENCING WAS THE TEST'S, NOT MINE.**
+`test_the_class_wide_paper_figure_has_NOT_followed_yet` carried the condition
+*"It follows in `G19` once ALL THREE crosses are re-registered — moving it now
+would make paper disagree with the registry for two of the three."* All three now
+are, `G18` being the third, so **`G18` landing is what licensed `G19`** and the
+order was already written down.
+
+### `D07` REVERTED ON ITS OWN, AND MY RECOMMENDATION WOULD HAVE BEEN WRONG
+
+      2026-09-29   detection 15 / regime 6 / universe 1   <- the row's figure
+      2026-09-30   detection 16 / regime 5 / universe 1
+      2026-10-01   detection 16 / regime 5 / universe 1
+      2026-10-02   detection 15 / regime 6 / universe 1   <- back
+
+**I recommended Hussain ratify 16/5 as the figure. That would have baselined a
+TRANSIENT.** The excursion lasted two days and returned without intervention, so
+the row's recorded 15/6 is correct and `test_the_live_replay_shows_fifteen_at_
+detection_not_twenty_two` passes again. What is worth recording is the excursion
+itself — one named opportunity, `OPP-2026-09-03-3` (gap class G7), moved a stage
+earlier and came back, which is instability rather than regression. **A
+re-baselining would have destroyed the evidence that it moves at all.**
+
+### SIX GUARDS RE-POINTED BY FUNCTION IDENTITY, EACH WITH ITS DATED REASON
+
+Three fired because their own names say they exist to fire when this work lands —
+*"deliberately untouched"*, *"has NOT followed yet"*. Three are counts, and the
+files' own convention is an appended *"UPDATED AGAIN &lt;date&gt;"* paragraph with
+the name kept, which is followed here.
+
+One is worth naming. `test_the_paper_book_was_undercharging_its_fx_crosses_by_5_
+3x` instructed *"re-measure and record the new figure — do not weaken the
+assertion"*. **The factor has COLLAPSED from 5.345 to about 1.13**, not because
+the book changed but because the class figure fell from 29.45 to 6.20. The
+INVARIANT is kept and is the point — fx still costs more than equity, so charging
+equity cost to an fx cross still undercharges — and it is now bounded on BOTH
+sides, so a cross re-registered WIDER would fire it again.
+
+And `test_the_counts_per_form_are_measured_not_assumed` holds for the **third**
+time and under the biggest change of basis yet: a doubled percentage of notional
+plus a doubled flat minimum is still a percentage of notional plus a flat
+minimum, so the fee-form factoring survives a two-leg construction.
+
+RULINGS: none raised. `G18` registers PROVISIONAL on the established footing and
+surfaces it rather than resolving the grade; `G19` carries out an instruction its
+own check had written down. **`X21`'s MXNZAR hold is untouched** — nothing here
+moved that cross.
+
+FILES. `adaptive_apex/execution/cost_registry.py` (CHFSGD v1 closed and
+retained, v2 synthetic registered, the builder's commission parameterised and
+defaulted so the other crosses are byte-identical);
+`adaptive_apex/testing/asset_access.py` (the fx class cost DERIVED,
+`FxClassCostAbsent`, `widest_open_fx_side_cost_bps`);
+`tests/test_fx_synthetic_and_class_cost.py` (new, 11 pins);
+`tests/test_cost_registry_fx_conformance.py`,
+`tests/test_cost_registry_conformance.py`, `tests/test_cost_surface.py`,
+`tests/test_cost_band_registration.py`, `tests/test_asset_class_authority.py`,
+`tests/test_venue_fee_adapters.py` (six guards re-pointed with their reasons);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`G18`,
+`G19`, `D07`).
