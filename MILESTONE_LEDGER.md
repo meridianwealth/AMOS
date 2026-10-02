@@ -59557,6 +59557,7 @@ floor and its refusal names which floor refused it);
 `tests/test_hunt_floor_interval_aware.py` (new, 18 pins);
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`X18`
 closed, `G10` deferred by ruling, `G24` cross-referenced).
+
 *Dated note, 2026-10-02, same day, appended inside this addendum rather than as
 a new one because it CORRECTS this addendum's own claims (495 was taken by the
 concurrent charter session):* **the full suite caught an `R-002` defect in the
@@ -59958,3 +59959,159 @@ scripts); `MILESTONE_LEDGER.md` (this addendum); vault
 `05-build/health-checker-closure-build-order.md` (new);
 vault `05-build/open-items.md` (register rows `I01`-`I30`, ten fault rows, nine
 dated corrections).
+
+## Addendum 497 — **`G09 CP-FABRIC-COST` BUILT, all three wiring steps**: the fabric publishes a per-instrument cost block, creation reads it, and a cell inside its own cost band PARKS as NOT SURE. The judge had been charging **160 bps to every crypto cell while the measured round trip runs 160.24 to 13,373.70** — JUNO-USD alone is **83x** the constant. **And three defects in this build were my own, two of which shipped GREEN through a single-file run** (2026-10-02)
+
+Continues the session of addenda 471 through 494.
+
+### WHY THE ROW WAS STARTABLE AT ALL, AGAINST ITS OWN BLOCKER CELL
+
+`G09`'s cell said *"'near accurate' is NOT yet earned — one day, 3 samples, and
+the per-sample dispersion was discarded. Registration wants more days and the
+dispersion kept."* **Both halves are stale, and the first one blocks the row on
+the wrong thing.**
+
+  * **It blocks on REGISTRATION, which the done-when does not ask for.** The
+    done-when asks the FABRIC to publish, and `prospecting/cost_coverage.py`
+    already declares a `MEASURED` row **strictly JUNIOR** to a `PRICED` one. So
+    publishing a measured figure needs no governance act — only a declaration
+    that it is not a ratified schedule, which the block now carries in `basis`.
+  * **The dispersion IS kept.** `fold_samples` retains the samples and resolves a
+    width only when at least two DIFFER (addendum 485).
+  * **And the condition `cost_coverage.py` set for ITSELF is met**: *"`G09`
+    becomes buildable the day coverage is non-zero, and the estate can see that
+    day arrive rather than discover it."*
+
+        2026-09-26   registry priced 10 of 120 targeted, INTERSECTION ZERO
+        2026-10-02   105 of 120 (87.5%) carry a venue-MEASURED row
+
+    `measured_band` runs on all 105 without raising — **38 resolved, 67
+    unresolved** on `quoted_spread_width`, independently matching the
+    `can_answer_r6` = 38 already on record (addendum 487). The 15 absent are
+    European/US equities at a venue WITH a session: the same entitlement wall as
+    `Y02`/`Y03`, correctly ABSENT and not zero.
+
+### THE GAP, NAMED BEFORE BUILDING (R3)
+
+**What was missing:** nothing handed a per-instrument cost to the creation judge,
+and `research/cost_abstain.py` — R6's third verdict, fully built and pinned — had
+**NO CALLER ANYWHERE outside its own test.**
+
+**What the system did in its absence:** every crypto cell was judged against
+`CLASS_COST["crypto"]`, which is `2 x 80 bps` — **fee only, with no spread term
+at all.** Measured over the 105:
+
+      all-in round trip      min 160.24   median 193.66   max 13,373.70 bps
+      the constant                              160.00 bps
+      DEARER than it                      105 of 105  (100.0%)
+
+So the judge passed cells that could not pay their own spread, and it had no
+third verdict: a cell whose edge sat inside the cost uncertainty was DECIDED
+rather than parked.
+
+**WHAT THE MECHANISM DOES THAT THE DONE-WHEN DOES NOT REQUIRE** — R3's own test.
+The done-when asks only that a cell inside its band returns NOT SURE. This also
+keeps the ratified registry strictly senior, reports `can_answer_r6` separately
+from the cost so a point cannot pose as a band, states a basis on EVERY block
+including the absent ones, and never drops a row.
+
+### WHY ADDENDUM 363 STEP 8's PIN IS *NOT* IMPLEMENTED AS WRITTEN
+
+Step 8 said *"a row without a cost block is not passed to creation."* Implemented
+literally that is an OUTAGE, which is what `cost_coverage.py` measured and why
+this row sat for a week. **A row with no cost therefore gets a block that SAYS
+so**, and creation keeps the per-class constant as a DECLARED fallback — naming
+itself *"NOT a measurement of this instrument"* on the record. The constant was
+never laziness: it was *"the only thing that can price a 120-row universe against
+a 10-row registry."* It is now the fallback for 15 rows rather than the answer
+for 120.
+
+### THE MULTIPLICITY TRAP, WHICH THE RESEARCH HAD ALREADY SETTLED
+
+`scripts/break_cost_screen_selection.py` measured that a filter on COST ALONE may
+divide the multiple-testing hurdle by its survivors, while one comparing the EDGE
+to cost may NOT — FWER **0.1865 against alpha 0.05**, and **0.3380 (6.8x)** at a
+10% keep rate. **The toll gate is exactly such a filter.**
+`CostVerdict.counts_as_trial` is unconditionally True with no branch that can turn
+it off, and the parking branch is disposed of identically to a refusal —
+`mark(...)` then `continue` — so a parked cell stays in the candidate count.
+**Pinned on the AST**, because a string match cannot see control flow.
+
+### THREE DEFECTS IN MY OWN BUILD, AND TWO SHIPPED GREEN
+
+  1. **THE SILENT NO-OP, and it is the one worth carrying forward.**
+     `cost_blocks_for` referred to `ROOT`, which does not exist in that module —
+     it is `REPO`. The `NameError` was caught by a blanket `except Exception` and
+     turned into an empty map, so **every cell fell back to the constant and the
+     wiring LOOKED finished while doing nothing.** Measured at the time: **0
+     blocks where 120 exist.** The swallow is the real defect — *a silent except
+     around a feature's only entry point is indistinguishable from the feature
+     being absent* — so the loader now RECORDS its failure reason through
+     `cost_blocks_error`, and a pin asserts the map is non-empty AND the error
+     channel clear. A pin that only checked "creation does not crash" would have
+     passed throughout.
+  2. **A block claimed it could answer R6 while carrying no width**, for a
+     registry-priced row, because `RowCoverage.can_answer_r6` answers from
+     `band_resolved`. A band built from such a block would have been UNRESOLVED —
+     a straight contradiction. **My own test had that assertion scoped to
+     MEASURED rows, which is how the defect survived its own check**; the scope is
+     removed and the invariant holds across all four statuses.
+     **And the fix is a declared absence, not a derived width:** `floors_bps`
+     carries `worst_case_floor_bps`, a LOWER bound on the worst case, so
+     `floor - point` is a MINIMUM half-width. Using it would make the band too
+     NARROW, making NOT SURE rarer than the evidence warrants — biasing the gate
+     toward deciding, which is the wrong direction for a safety margin. No
+     targeted row is registry-priced today, so this path is pinned on a
+     constructed row.
+  3. **R1:** `cost_reason` recorded *"declared per-class interim"* on EVERY judged
+     row. True while the constant was the only cost; a lie about provenance the
+     moment a measured figure is used, written into the permanent record.
+     `judge_survivor` now takes `cost_basis`.
+
+Also fixed in passing: a `fee_tier` of the wrong TYPE raised inside the coverage
+pass and **took all 120 rows with it.** `or {}` covered absent and None but not a
+string. One malformed row now reads its tier as UNSTATED and keeps its cost.
+
+### BROKEN-TESTED: EIGHT PLANTS, AND ONE CAME BACK GREEN
+
+      the loader silently yields nothing              RED
+      flat constant read unconditionally             RED
+      toll gate refuses before R6                    RED
+      parked cell does not continue                  RED
+      unresolved width becomes a zero band           GREEN  <-- BLIND
+      cost_reason reverts to the standing sentence    RED
+      block claims R6 with no width                  RED
+      absent cost arrives as zero                    RED
+
+**The GREEN is the finding.** Substituting a ZERO-width band for an unresolved
+one is the exact `G08` error — *we do not know how wrong this is* becoming *this
+is exact* — and the suite did not notice. Every case in that test passed
+`can_answer_r6: False`, so an earlier guard returned None before the width check
+was ever reached and the defence-in-depth path was untested. **A test that only
+exercises the paths that already work cannot catch a defect on the one that does
+not.** Re-run after strengthening: eight of eight RED, both files restored
+byte-identical after each.
+
+MC GATE: `scripts/mc_cost_coverage.py` — 800 worlds, seed 20260926, 10,022 rows;
+I1 through I5 PASS, **GREEN**.
+
+SUITE: **5,956 passed, 7 skipped, 0 failed**; 5,963 collected against 5,924, **+39
+of which 29 are this build's** and 10 arrived from the concurrent charter session.
+
+RULINGS: none raised. `G09`'s route was already ruled (Hussain 2026-10-01,
+addendum 479: per-instrument and tier-recorded) and its governance blocker
+self-resolved (addendum 487). **Raised and NOT taken, unchanged:** whether the 105
+measured figures should be REGISTERED into `cost_registry` — that is a
+registration programme of 105 dated measurement acts and remains Hussain's, and
+nothing here depends on it, because a MEASURED block is declared junior rather
+than promoted.
+
+FILES. `adaptive_apex/prospecting/cost_coverage.py` (`cost_block`,
+`publish_cost_blocks`, `block_report_line`, `band_from_block`; the stale
+addendum-485 note struck and corrected to 38 of 105; the `fee_tier` type guard);
+`scripts/loop_background.py` (`cost_blocks_for`, `cost_blocks_error`, the judge
+reads the block with a declared fallback, the toll gate carries R6's third
+verdict, `judge_survivor` takes `cost_basis`);
+`tests/test_cost_block_publication.py` (new, 15 pins);
+`tests/test_creation_reads_cost_block.py` (new, 14 pins);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`G09`).

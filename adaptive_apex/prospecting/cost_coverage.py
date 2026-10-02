@@ -83,11 +83,17 @@ NEEDS_SHARE_PRICE = "NEEDS_SHARE_PRICE"
 #: bitemporally; a measured row is one day's observation of a public book. They
 #: are not the same evidence and the report must not add them together.
 #:
-#: **AND IT IS NOT A BAND.** Addendum 485 measured that every one of those 105
-#: rows carries NO resolved width — the three samples were taken 1.2 s apart and
-#: read the same book, so no dispersion was observed. A row can therefore be
-#: MEASURED and still be unable to answer R6's *is this inside its own cost
-#: band*, which is why `tally` counts the two separately and the report says so.
+#: **AND IT IS NOT NECESSARILY A BAND.** ~~Addendum 485 measured that every one
+#: of those 105 rows carries NO resolved width — the three samples were taken
+#: 1.2 s apart and read the same book, so no dispersion was observed.~~
+#: **CORRECTED 2026-10-02 (`G09`): that was true of the 485 sampling and is no
+#: longer true of the store.** Re-measured over the newest row per instrument:
+#: **38 of 105 carry a RESOLVED width and 67 do not**, the 67 failing on
+#: `quoted_spread_width` because their samples still never moved. The point the
+#: note was making SURVIVES and is why the split is kept — a row can be MEASURED
+#: and still be unable to answer R6's *is this inside its own cost band* — but
+#: the count is a majority, not all, and `tally`'s
+#: `measured_with_resolved_width` is the live figure rather than this sentence.
 MEASURED = "MEASURED"
 
 #: The notionals a cost block is reported at. **R1 — chosen a priori, and the
@@ -221,7 +227,12 @@ def coverage_for(rows: Sequence[dict], *, as_of: date,
         except CostScheduleAbsent as exc:
             m = measured.get((inst, venue))
             if m is not None:
-                tier = m.get("fee_tier") or {}
+                # A wrong TYPE here must not lose the other 119 rows. `or {}`
+                # covered absent and None; it did not cover a string, which
+                # raised and took the whole pass with it. Tier reads UNSTATED.
+                tier = m.get("fee_tier")
+                if not isinstance(tier, dict):
+                    tier = {}
                 out.append(RowCoverage(
                     inst, venue, cls, MEASURED,
                     measured_round_trip_bps=(
@@ -320,3 +331,210 @@ def unpriceable_by_class(coverages: Sequence[RowCoverage]) -> Dict[str, int]:
         if not c.costed:          # MEASURED rows are no longer a gap to fill
             out[c.asset_class or "?"] = out.get(c.asset_class or "?", 0) + 1
     return out
+
+#: The notional a published cost block is resolved AT. **R1 — primary source
+#: cited:** `config/system.yaml`'s own `placeholder_notional_usd`, which is what
+#: the creation loop already assumes everywhere else it needs a size. A
+#: per-share or flat-fee schedule's cost is a FUNCTION of notional, so a block
+#: published without one would be a number with no meaning; this names the one
+#: it was resolved at so a reader can tell.
+BLOCK_NOTIONAL_USD = 1_000.0
+
+#: The round-trip fraction creation uses when no block exists. **It is NOT a
+#: cost**: it is the declared per-class interim that stands in for one, and the
+#: block says so in `basis` and `source` so no reader can mistake the two.
+FALLBACK = "class_interim"
+REGISTRY = "registry"
+VENUE_MEASUREMENT = "venue_measurement"
+
+
+def cost_block(c: RowCoverage, *, notional_usd: float = BLOCK_NOTIONAL_USD
+               ) -> dict:
+    """ONE targeted row's cost block, in the shape creation consumes.
+
+    `G09 CP-FABRIC-COST`'s done-when, first half: *"fabric publishes the cost
+    block and creation reads it"*. `coverage_for` already decides WHAT a row's
+    cost is; this says it in round-trip FRACTION, which is the unit
+    `scripts/loop_background.py` has always worked in, and attaches the two
+    things a bare number cannot carry.
+
+    **Every block carries a `basis`, and it is never blank** (R1). A block whose
+    `round_trip` is None carries the reason it is None, so an absent cost is a
+    declared condition and never a zero — the rule the whole cost registry is
+    built on, restated at the point creation reads it.
+
+    **`can_answer_r6` is reported SEPARATELY from the cost.** A row can have a
+    perfectly good round-trip figure and still be unable to answer *is this
+    edge inside its own cost band*, because that needs a WIDTH. Collapsing the
+    two would make a point estimate look like a band, which is the error
+    `execution/cost_surface.py` was built to refuse.
+
+    Pure and deterministic: a `RowCoverage` in, a dict out, no clock and no
+    store.
+    """
+    block = {
+        "instrument": c.instrument,
+        "venue": c.venue,
+        "asset_class": c.asset_class,
+        "status": c.status,
+        "notional_usd": float(notional_usd),
+        "round_trip_bps": None,
+        "round_trip": None,
+        "width_bps": c.measured_width_bps,
+        # **NOT `c.can_answer_r6`.** `RowCoverage.can_answer_r6` answers for a
+        # PRICED row from `band_resolved`, but the registry band's WIDTH is not
+        # among the fields a block carries: `floors_bps` holds
+        # `worst_case_floor_bps`, a LOWER BOUND on the worst case, so
+        # `floor - point` is a MINIMUM half-width. Using it would make the band
+        # too NARROW, which makes NOT SURE rarer and biases the gate toward
+        # deciding — the wrong direction. So a block reports R6 only where it
+        # actually holds the width, and `_r6_reason` names why when it does not.
+        # Set below, after the per-status branches.
+        "can_answer_r6": False,
+        "source": None,
+        "measured_on": c.measured_on or "",
+        "tier": c.measured_tier or "",
+        "schedule": c.schedule or "",
+        "basis": "",
+        "reason": "",
+    }
+
+    if c.status == PRICED:
+        point = (c.points_bps or {}).get(float(notional_usd))
+        if point is None:
+            # The schedule exists but was not resolved at THIS notional. That
+            # is an absence of an input, not an absence of a cost, and the two
+            # must not read the same.
+            block["reason"] = (
+                f"registry schedule {c.schedule!r} is not resolved at "
+                f"{notional_usd:.0f} USD — the block's notional is not one the "
+                f"coverage pass priced; ask coverage_for for this size")
+            block["basis"] = "registry schedule, notional not resolved"
+            return block
+        block["round_trip_bps"] = float(point)
+        block["round_trip"] = float(point) / 1e4
+        block["source"] = REGISTRY
+        block["basis"] = (
+            f"registry schedule {c.schedule!r}, resolved bitemporally at "
+            f"{notional_usd:.0f} USD; a dated, ratified governance act")
+        if c.band_resolved:
+            # The schedule HAS a resolved band — but its width is not among the
+            # fields a coverage row carries, and deriving one from
+            # `worst_case_floor_bps` would understate it. Declared, not guessed.
+            block["reason"] = (
+                "the registry schedule has a RESOLVED band, but its width is "
+                "not plumbed through to the block: `floors_bps` carries "
+                "`worst_case_floor_bps`, a LOWER bound on the worst case, so "
+                "deriving a width from it would be too NARROW and would make "
+                "NOT SURE rarer than the evidence warrants. R6 is reported "
+                "UNANSWERABLE here rather than answered on an understated band "
+                "(G08). No currently targeted row is registry-priced, so this "
+                "path is unexercised by real data — it is the day a registered "
+                "instrument is targeted that needs the width plumbed")
+        else:
+            block["reason"] = (
+                "the registry schedule's band is UNRESOLVED — every interim "
+                "schedule reports a width of exactly 0.000 and a zero width on "
+                "an unmeasured figure reads as certainty (G08)")
+        return block
+
+    if c.status == MEASURED:
+        if c.measured_round_trip_bps is None:
+            block["reason"] = (
+                "the measured row carries no all-in round trip — MEASURED "
+                "without a figure is an absence, not a zero")
+            block["basis"] = "venue measurement, round trip absent"
+            return block
+        block["round_trip_bps"] = float(c.measured_round_trip_bps)
+        block["round_trip"] = float(c.measured_round_trip_bps) / 1e4
+        block["source"] = VENUE_MEASUREMENT
+        block["basis"] = (
+            f"derived from data: the venue's own public book on "
+            f"{c.measured_on or 'an undated day'}, fee tier "
+            f"{c.measured_tier or 'unstated'}. **One day's observation, "
+            f"STRICTLY JUNIOR to a registry schedule** — it is consulted only "
+            f"because the registry refused this identity")
+        if c.measured_width_bps is None:
+            block["reason"] = (
+                "the round trip is measured but its WIDTH is not: the samples "
+                "never moved, so no dispersion was OBSERVED. This row cannot "
+                "answer R6's *is the edge inside its own cost band*")
+        else:
+            block["can_answer_r6"] = True
+        return block
+
+    # ABSENT / NEEDS_SHARE_PRICE — carry the reason the coverage pass gave.
+    block["reason"] = c.reason or f"no cost of any grade: status {c.status}"
+    block["basis"] = f"no figure; {c.status}"
+    return block
+
+
+def publish_cost_blocks(rows, *, as_of, notional_usd=BLOCK_NOTIONAL_USD,
+                        **kwargs):
+    """`(instrument, venue) -> cost block` for every targeted row.
+
+    **Never drops a row, and never returns a partial map silently.** Addendum
+    363 step 8 proposed *"a row without a cost block is not passed to
+    creation"*, and `cost_coverage.py` measured that implementing it literally
+    handed creation ZERO rows, because the registry priced 10 of 120. So a row
+    with no cost gets a block that SAYS so, and the decision about what to do
+    with it belongs to creation, where the fallback can be declared rather than
+    hidden.
+
+    `kwargs` pass through to `coverage_for` — `registry`, `measured_rows`,
+    `share_prices`, `account_class`, `known_by`.
+    """
+    return {(c.instrument, c.venue): cost_block(c, notional_usd=notional_usd)
+            for c in coverage_for(rows, as_of=as_of, **kwargs)}
+
+
+def block_report_line(blocks) -> str:
+    """One line for the nightly report: what creation will actually read.
+
+    Distinct from `report_line`, which answers *what can the registry price*.
+    This answers *what did creation get handed*, and the two differ by exactly
+    the venue-measured rows.
+    """
+    vals = list(blocks.values())
+    if not vals:
+        return ("COST BLOCKS (what creation reads): none published — creation "
+                "falls back to the per-class interim for every cell")
+    with_cost = [b for b in vals if b["round_trip"] is not None]
+    by_src = {}
+    for b in with_cost:
+        by_src[b["source"]] = by_src.get(b["source"], 0) + 1
+    r6 = sum(1 for b in vals if b["can_answer_r6"])
+    parts = ", ".join(f"{n} {s}" for s, n in sorted(by_src.items())) or "none"
+    return (f"COST BLOCKS (what creation reads): {len(with_cost)} of "
+            f"{len(vals)} carry a cost ({parts}); {r6} can answer R6's *is "
+            f"the edge inside its own cost band*; "
+            f"{len(vals) - len(with_cost)} fall back to the per-class interim, "
+            f"each with its reason stated")
+
+def band_from_block(block):
+    """The cost BAND a published block supports, or None where it supports none.
+
+    Returns `cost_abstain.MeasuredBand`, which presents the same surface as
+    `execution/cost_surface.CostBand` — `resolved`, `point_bps`,
+    `best_case_bps`, `worst_case_bps` — so `cost_verdict` cannot tell the two
+    apart and a caller cannot either.
+
+    **None means the question cannot be asked, and that is not the same as a
+    cell that fails it.** A caller must branch on None rather than substituting a
+    zero width, which would turn "we do not know how wrong this cost is" into
+    "this cost is exact" — the error `G08` exists to refuse.
+    """
+    from adaptive_apex.research.cost_abstain import MeasuredBand
+    if not block or block.get("round_trip_bps") is None:
+        return None
+    if not block.get("can_answer_r6"):
+        return None
+    w = block.get("width_bps")
+    if w is None:
+        # Defence in depth: `cost_block` already refuses to claim R6 without a
+        # width, so reaching here means that invariant broke. Returning an
+        # UNRESOLVED band would be safe; returning None is safer still, because
+        # it cannot be mistaken for an answered question.
+        return None
+    return MeasuredBand(point_bps=float(block["round_trip_bps"]),
+                        width_bps=float(w))

@@ -300,6 +300,96 @@ TURNOVER = {"ts_momentum": 0.0176, "stretch_reversion": 0.0207,
             "vcp": 0.0215, "divergence": 0.0334, "dead_cat": 0.0084,
             "martingale_dca": 0.6464}
 #: per-class declared cost interims, round-trip fraction
+#: `G09 CP-FABRIC-COST` (2026-10-02) — the published cost blocks, loaded ONCE
+#: per run and keyed by instrument.
+#:
+#: **Why a module-level cache and not a per-cell read:** the targeting table and
+#: the venue-measurement store are files, and reading them inside the cell loop
+#: would make a 120-row pass into thousands of reads. The cache is keyed by the
+#: resolution DATE, so a run for a different date re-resolves rather than reusing
+#: another date's answer — the registry's own bitemporal rule, kept here.
+#:
+#: **Determinism:** `as_of` is the cell's own `run_on`, which is the DATA's date
+#: and never the wall clock. A cost resolved for a date cannot see a measurement
+#: taken after it (`measured_index` enforces that), so a decision is reproducible
+#: from the same stores.
+_COST_BLOCKS: dict = {}
+
+
+def cost_blocks_for(as_of):
+    """`instrument -> cost block` for every targeted row, as of `as_of`.
+
+    Returns an EMPTY dict where the stores are missing, which makes every cell
+    fall back to the per-class interim with its reason stated. That is the
+    declared behaviour rather than a crash: the creation loop must keep running
+    on a machine that has never fetched a targeting table.
+    """
+    key = str(as_of)
+    if key in _COST_BLOCKS:
+        return _COST_BLOCKS[key]
+
+    blocks: dict = {}
+    try:
+        import json as _json
+
+        from adaptive_apex.prospecting.cost_coverage import publish_cost_blocks
+
+        tt = REPO / "data" / "prospecting" / "targeting_table.json"
+        store = REPO / "data" / "health" / "per_instrument_cost.jsonl"
+        raw = _json.loads(tt.read_text(encoding="utf-8"))
+        rows = raw if isinstance(raw, list) else raw.get(
+            "rows", raw.get("table", []))
+        measured = []
+        if store.exists():
+            with open(store, encoding="utf-8") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if line:
+                        try:
+                            measured.append(_json.loads(line))
+                        except ValueError:
+                            continue
+        published = publish_cost_blocks(rows, as_of=as_of,
+                                        measured_rows=measured)
+        # Key by instrument. The targeting table's instruments are unique today
+        # (120 rows, 120 distinct), so this is unambiguous — but it is CHECKED
+        # rather than assumed, and a collision drops BOTH rather than picking a
+        # venue arbitrarily. A cost silently taken from the wrong venue is worse
+        # than no cost, because no cost is declared.
+        clashes = set()
+        for (inst, _venue), b in published.items():
+            if inst in blocks:
+                clashes.add(inst)
+            blocks[inst] = b
+        for inst in clashes:
+            blocks.pop(inst, None)
+    except Exception as exc:
+        # A missing or unreadable store must not stop creation. Every cell then
+        # falls back to the per-class interim.
+        #
+        # **BUT THE FAILURE IS RECORDED, because hiding it cost this feature a
+        # whole build.** The first spelling of this loader referred to `ROOT`,
+        # which does not exist in this module; the NameError was swallowed here
+        # and turned into an empty map, so every cell fell back to the constant
+        # and the wiring LOOKED done while doing nothing. Measured at the time:
+        # 0 blocks where 120 exist. A silent except around a feature's only
+        # entry point is indistinguishable from the feature being absent.
+        blocks = {"__error__": {"reason": f"{type(exc).__name__}: {exc}"}}
+
+    _COST_BLOCKS[key] = blocks
+    return blocks
+
+
+def cost_blocks_error(as_of):
+    """The reason the block map is empty, or None if it loaded cleanly.
+
+    Separate from `cost_blocks_for` so a caller cannot read the sentinel as an
+    instrument: the key `"__error__"` is not a symbol any venue lists, and
+    `.get(sym)` can never return it.
+    """
+    err = cost_blocks_for(as_of).get("__error__")
+    return (err or {}).get("reason") if err else None
+
 CLASS_COST = {"crypto": 2 * 80.0 / 1e4, "forex": 2 * 2.0 / 1e4}
 #: Bars per year for annualisation, per hunted interval. "1d" keeps the
 #: 252 every existing verdict was judged at (session convention, and
@@ -677,7 +767,7 @@ def _class_dial_measure(cls, series, run_on, pool_ids):
 def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    candidate, run_on, pool_ids, screening_note,
                    interval="1d", bars_per_year=252,
-                   capture_per_trip_bps=None):
+                   capture_per_trip_bps=None, cost_basis=None):
     """One-candidate held-out batch: sweeps, eight doors, SPA, g2."""
     batch_id = f"BG-{sid}"
     if batch_id not in pool_ids:
@@ -809,7 +899,14 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         resampled_p95_drawdown=p95, drawdown_limit=dd_lim,
         drawdown_reason=dd_why, cost_sr_per_year=cost_sr,
         family_cost_ceiling=ceiling,
-        cost_reason="declared per-class interim; ceiling = pre-cost SR/3",
+        # R1 — the basis of the cost figure ACTUALLY used, not a standing
+        # sentence. `G09` (2026-10-02): before the cost block existed the only
+        # possible basis WAS the per-class interim and this string was true. A
+        # measured figure recorded as an interim is a lie about provenance
+        # written into every judged row.
+        cost_reason=((str(cost_basis) + "; ceiling = pre-cost SR/3")
+                     if cost_basis else
+                     "declared per-class interim; ceiling = pre-cost SR/3"),
         kc1_pass=kc.kc1_pass, kc1_ratio=kc.kc1_ratio,
         kc2_pass=kc.kc2_pass, kc2_ratio=kc.kc2_ratio,
         kc3_pass=kc.kc3_pass if kc.kc3_evaluated else None,
@@ -1067,7 +1164,36 @@ def main() -> None:
                 # names the gap rather than silently dropping the vendor
                 # dimension, so the row is still distinguishable.
                 iv_key = f"{sym}@{hunt_iv}@UNROUTED"
-            cost = CLASS_COST.get(cls, DEFAULT_COST)
+            # `G09 CP-FABRIC-COST` (2026-10-02): the fabric publishes a
+            # per-instrument cost block and creation reads it. The flat
+            # per-class constant was never laziness — it was *"the only thing
+            # that can price a 120-row universe against a 10-row registry"*
+            # (`prospecting/cost_coverage.py`). Coverage is now 105 of 120, so
+            # the constant becomes the declared FALLBACK rather than the answer.
+            #
+            # Measured over those 105: the all-in round trip runs 160.24 to
+            # 13,373.70 bps and **every one is DEARER than the 160 bps
+            # constant**, because `CLASS_COST["crypto"]` is `2 x 80` — fee only,
+            # with no spread term at all.
+            _blk = cost_blocks_for(run_on).get(sym)
+            if _blk is not None and _blk.get("round_trip") is not None:
+                cost = float(_blk["round_trip"])
+                cost_source = _blk["source"]
+                cost_basis = _blk["basis"]
+            else:
+                cost = CLASS_COST.get(cls, DEFAULT_COST)
+                cost_source = "class_interim"
+                cost_basis = (
+                    f"declared per-class interim {cost*1e4:.0f}bps for class "
+                    f"{cls!r} — NOT a measurement of this instrument. "
+                    + (_blk.get("reason") or "no cost block published for "
+                       f"{sym}" if _blk else
+                       f"no cost block published for {sym}"))
+            _cost_band = None
+            if _blk is not None:
+                from adaptive_apex.prospecting.cost_coverage import (
+                    band_from_block)
+                _cost_band = band_from_block(_blk)
             screening_note = str(spec.get("screening", "")) + \
                 ("; trade route: " + str(spec.get("trade_via", ""))
                  if spec.get("trade_via") else "") + \
@@ -1284,10 +1410,41 @@ def main() -> None:
                                               / series[i - 1][1])
                 trips_dev = max(trips_bar * max(dev_n, 1) / 2, 1e-9)
                 capture_per_trip = gross_dev / trips_dev
+                # `G09` / R6's THIRD VERDICT (2026-10-02). Where the
+                # instrument's cost carries a measured WIDTH, a capture that
+                # sits INSIDE the cost band is NOT a failure — it is a cell
+                # whose answer depends on which figure inside the band is true.
+                # It PARKS as NOT SURE, which is a different record from "too
+                # dear", because a refusal is evidence about the cell and NOT
+                # SURE is evidence about what we can measure.
+                #
+                # **THE TRIAL STILL COUNTS.** This gate compares the EDGE to
+                # the cost, and `scripts/break_cost_screen_selection.py`
+                # measured that dividing the multiple-testing hurdle by the
+                # survivors of such a comparison inflates FWER to 0.1865
+                # against alpha 0.05 (0.3380 at a 10% keep rate).
+                # `CostVerdict.counts_as_trial` is unconditionally True and
+                # this branch does nothing to route around it: the cell is
+                # marked and skipped exactly as a toll-gate refusal is, so it
+                # stays in the candidate count either way.
+                if _cost_band is not None:
+                    from adaptive_apex.research.cost_abstain import cost_verdict
+                    _cv = cost_verdict(edge_bps=capture_per_trip * 1e4,
+                                       band=_cost_band)
+                    if _cv.not_sure:
+                        mark(cell,
+                             f"cost abstain (R6 NOT SURE): "
+                             f"{capture_per_trip*1e4:.1f}bps/trip is INSIDE "
+                             f"the cost band "
+                             f"[{_cv.best_case_bps:.1f}, "
+                             f"{_cv.worst_case_bps:.1f}]bps "
+                             f"({cost_source}) — parked, trial COUNTS",
+                             tier=tier, family=family)
+                        continue
                 if capture_per_trip < toll_multiple * cost:
                     mark(cell, f"toll gate: {capture_per_trip*1e4:.1f}bps"
                                f"/trip < {toll_multiple:.1f}x cost "
-                               f"{cost*1e4:.0f}bps",
+                               f"{cost*1e4:.0f}bps ({cost_source})",
                          tier=tier, family=family)
                     continue
 
@@ -1437,7 +1594,8 @@ def main() -> None:
                     cost, trips, candidate, use_run_on, pool_ids,
                     screening_note, interval=hunt_iv,
                     bars_per_year=BARS_PER_YEAR[hunt_iv],
-                    capture_per_trip_bps=capture_per_trip * 1e4)
+                    capture_per_trip_bps=capture_per_trip * 1e4,
+                    cost_basis=cost_basis)
                 mark(cell, f"judged: {row['judgement']}"
                            + (" FINAL PASS" if final else ""),
                      tier=tier, family=family, judged=row)
