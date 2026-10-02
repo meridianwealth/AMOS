@@ -241,6 +241,20 @@ CHANGES: Tuple[Registered, ...] = (
         (True, "silent unless a new field arrives blank on every row"),
         can_shadow=True),
     Registered(
+        _c("I20b", "relations between stores: a flag one boundary divides",
+           "CL-79 and benchmark K06: a verdict stored beside the number that "
+           "decides it, the two no longer agreeing",
+           "the fifth relation form; a break is a row beyond the other "
+           "side's extreme"),
+        (), ("K06",), 14,
+        (True, "the KC4 pass flag and its p-value, and the KC1 flag and its "
+               "ratio, are learned on the live creation record without being "
+               "named"),
+        (True, "learned on the stores of 2026-09-17, none broken on "
+               "2026-10-02 once a break meant beyond the far side; the first "
+               "form broke 14 times on the gap and was dropped"),
+        (True, "one receipt; silent unless a flag crosses")),
+    Registered(
         _c("I10a", "repeat failure", "the fabric's tick failing on eleven "
            "consecutive cycles, unremarked", "three or more non-zero return "
            "codes at the end of a field"),

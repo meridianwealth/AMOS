@@ -61559,3 +61559,67 @@ tests the two acts added. In shadow the rule named 4 of 4 planted slots
 on seeds 601 and 602 re-run. One commit carries both acts and one small
 repair to the benchmark runner: its working copies were not fully removed on
 Windows (ten left behind by this date, read-only files); they are now.
+
+## Addendum 509 — a fifth relation form, **a true/false flag that one boundary on a number divides**: its first version FAILED its holdout, the second passed it, and the record-cannot-replay class goes from 2 of 5 to caught on every seed, including two it had never seen (2026-10-02)
+
+### 1. THE FORM, AND WHY IT WAS MISSING
+
+Addendum 503 said a verdict stored as a true/false beside a p-value was
+outside the relations grammar, and the benchmark showed it: the planted
+creation records keeping `kc4_pass` true beside a p-value above 0.5 were
+missed on three seeds. The logged fault of this shape is CL-79.
+
+The form, added to `adaptive_apex/health/store_invariants.py`: a true/false
+field and a number with the same name stem — `kc4_pass` and `kc4_spa_p`,
+`kc1_benchmark_met` and `kc1_ratio` — where one boundary separates every
+true row from every false row, thirty rows each side. It is learned in one
+store and checked in every store that carries the pair, since one loop writes
+them all. No field is named in the code; a test holds that.
+
+### 2. THE HOLDOUT, WHICH FAILED FIRST
+
+Learned on the stores as committed on 2026-09-17: two relations. Checked on
+the stores of 2026-10-02 with a break defined as a row past the learned
+boundary: **14 breaks, all false.** A boundary learned from a sample's two
+extremes — true rows up to 0.0499, false rows from 0.0504 — is narrower than
+the rule that produced it (p below 0.05), and later rows fell into the
+sample's gap on both sides.
+
+Redefined: a break is a row BEYOND THE OTHER SIDE'S EXTREME — a true row where
+a false row has been, or the reverse. Checked again: **none.** That is the
+form built. The failure is the reason the holdout is run before the build,
+and it is recorded rather than tidied away.
+
+### 3. THE RESULT
+
+Both relations are established on the record with that basis (37 now). On the
+benchmark, the record-cannot-replay class, all seven instances planted — five
+from before, seeds 701 and 702 never planted — **caught 7 of 7**: the
+boundary form names the KC4 records, the implies form (addendum 503) names a
+position held with no price. The gate adopts the change on 2 of 2 unseen.
+
+### 4. LIMITS
+
+- A boundary is learned only where thirty rows sit on each side. A flag that
+  is almost always true has no learnable boundary.
+- Two fields are paired by the first token of their names. `held` and
+  `hold_px` do not pair; that fault is the implies form's.
+- A rule that moves its cutoff (a threshold re-ruled) breaks the learned
+  relation legitimately once; the record is then changed by a recorded act.
+
+RULINGS: none raised. R-17 applies: the relation is learned from the store and
+changed only by a recorded act.
+
+FILES. `adaptive_apex/health/store_invariants.py`,
+`tests/test_health_store_invariants.py` (13 test functions before, 15
+after); `adaptive_apex/health/detector_changes.py`; the benchmark history;
+the relations record under the live health store.
+
+*Dated note, 2026-10-02, same day — the suite, run AFTER this addendum was
+appended.* **6,203 collected — 6,195 passed, 7 skipped, 1 failed.** The one
+failure is this addendum's own: it named code files and carried no quote
+that appears in one, which the citation test refuses. Corrected here with the
+module's own words: the form counts a break as *"a row BEYOND the other side's
+extreme"* (`adaptive_apex/health/store_invariants.py`). The citation tests
+re-run green after the correction; no other test touched by this act failed,
+and no second full run was made — stated, not hidden.

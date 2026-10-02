@@ -201,3 +201,41 @@ def test_the_nightly_asks_the_question():
     calls = [n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Call)
              and getattr(n.func, "id", "") == "store_relations_receipt"]
     assert len(calls) == 1
+
+
+def _judged(root: Path, p_true, p_false, rel="data/loop_state/judged.jsonl"):
+    rows = ([{"kc4_pass": True, "kc4_spa_p": p} for p in p_true]
+            + [{"kc4_pass": False, "kc4_spa_p": p} for p in p_false])
+    _jsonl(root, rel, rows)
+
+
+def test_a_flag_one_boundary_divides_is_learned_and_a_row_beyond_the_far_side_breaks_it(tmp_path):
+    """The fifth form, and the holdout lesson: a row INSIDE the sample's gap
+    is not a break; a row beyond the other side's extreme is."""
+    _judged(tmp_path, [0.001 * i for i in range(1, 41)],       # true: up to 0.040
+            [0.06 + 0.001 * i for i in range(40)])             # false: from 0.060
+    rels = [r for r in si.relations_that_hold(str(tmp_path)) if r["kind"] == "divides"]
+    assert rels == [{"kind": "divides", "a": "data/loop_state/judged.jsonl",
+                     "flag": "kc4_pass", "number": "kc4_spa_p", "true_is": "low",
+                     "edge_true": 0.04, "edge_false": 0.06}]
+    health = _establish_all(tmp_path)
+    # a true row at 0.05 sits in the gap: the rule may simply be p < 0.055
+    _judged(tmp_path, [0.001 * i for i in range(1, 41)] + [0.05],
+            [0.06 + 0.001 * i for i in range(40)])
+    assert _ask(tmp_path, health)[0].outcome == "GREEN"
+    # a true row at 0.66 is where false rows live: that is the fault
+    _judged(tmp_path, [0.001 * i for i in range(1, 41)] + [0.66],
+            [0.06 + 0.001 * i for i in range(40)])
+    r, breaks = _ask(tmp_path, health)
+    assert r.outcome == "AMBER"
+    assert "`kc4_pass` no longer follows `kc4_spa_p`" in breaks[0]
+    assert "data/loop_state/judged.jsonl: 1 row(s)" in breaks[0]
+
+
+def test_the_boundary_learned_in_one_store_is_checked_in_every_store_with_the_pair(tmp_path):
+    _judged(tmp_path, [0.001 * i for i in range(1, 41)], [0.06 + 0.001 * i for i in range(40)])
+    health = _establish_all(tmp_path)
+    _jsonl(tmp_path, "data/loop_state/passed.jsonl",
+           [{"kc4_pass": True, "kc4_spa_p": 0.6588}] * 3)
+    r, breaks = _ask(tmp_path, health)
+    assert r.outcome == "AMBER" and "data/loop_state/passed.jsonl: 3 row(s)" in breaks[0]

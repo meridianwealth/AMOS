@@ -23,6 +23,17 @@ breaks. The grammar is deliberately small — four forms, each with a floor:
            it is sometimes empty when the first is false (30 true rows)
   count    a `..._count` field of a snapshot store equals the length of
            exactly one of its lists
+  divides  a true/false field and a number with the same name stem, where
+           one boundary separates every true row from every false row
+           (30 rows each side); checked in every store that carries the
+           pair, since one loop writes them all
+
+The fifth form was added on 2026-10-02 (ledger addendum 509) and its first
+version FAILED its holdout: a boundary learned as the two sides' extremes is
+narrower than the rule that produced it, and fourteen later rows fell into
+the sample's gap. A break is therefore a row BEYOND the other side's extreme
+— a true row where a false row has been, or the reverse — and on that form
+the holdout was clean.
 
 Nothing here names a store or a field. A relation is ESTABLISHED once it has
 held on six nights running (the provisional floor the estate already rules,
@@ -43,9 +54,7 @@ the stores of 2026-10-02: none had broken. That is 34 relations over sixteen
 nights with no false break; by the rule of three the per-relation-night rate
 is under 0.6% at 95%. Small N, stated: one estate, one period.
 
-WHAT IT DOES NOT DO. A verdict stored as a boolean beside a p-value is not a
-relation in this grammar (benchmark K06, one of three instances). Two
-snapshot stores that carry each other's version are not compared. The
+WHAT IT DOES NOT DO. Two snapshot stores that carry each other's version are not compared. The
 checker's own stores are not read. A relation between stores that did not
 exist six nights ago cannot be judged yet, and the receipt counts those.
 
@@ -105,6 +114,7 @@ def profile(root: str) -> Dict[str, dict]:
     for rel in _stores(root):
         ids: Dict[str, set] = {}
         carried: Dict[str, int] = {}
+        pairs: Dict[tuple, dict] = {}
         flags: Dict[str, dict] = {}
         keys: set = set()
         rows: Optional[list] = []
@@ -128,6 +138,13 @@ def profile(root: str) -> Dict[str, dict]:
                     if n > AGREE_MAX_ROWS:
                         rows = None
                 for k, v in row.items():
+                    if isinstance(v, bool):
+                        for num, nv in row.items():
+                            if (num != k and _stem(num) == _stem(k)
+                                    and isinstance(nv, (int, float))
+                                    and not isinstance(nv, bool)):
+                                side = pairs.setdefault((k, num), {True: [], False: []})
+                                side[v].append(nv)
                     if (_is_id(k) and isinstance(v, (str, int))
                             and not isinstance(v, bool)):
                         ids.setdefault(k, set()).add(v)
@@ -142,8 +159,12 @@ def profile(root: str) -> Dict[str, dict]:
                             if u != k and row.get(u) is None:
                                 bucket[u] = bucket.get(u, 0) + 1
         out[rel] = {"n": n, "ids": ids, "carried": carried, "flags": flags,
-                    "keys": keys, "rows": rows}
+                    "keys": keys, "rows": rows, "pairs": pairs}
     return out
+
+
+def _stem(name: str) -> str:
+    return name.split("_")[0]
 
 
 def _unique(p: dict, key: str) -> bool:
@@ -190,6 +211,19 @@ def relations_that_hold(root: str, prof: Optional[dict] = None) -> List[dict]:
                 if f["empty_on"].get(then, 0) == 0 and f["empty_off"].get(then, 0) > 0:
                     out.append({"kind": "implies", "a": a, "when": flag,
                                 "then": then})
+    for a in stores:
+        for (flag, num), side in prof[a]["pairs"].items():
+            on, off = side[True], side[False]
+            if len(on) < SUPPORT_FLOOR or len(off) < SUPPORT_FLOOR:
+                continue
+            if max(on) < min(off):
+                out.append({"kind": "divides", "a": a, "flag": flag,
+                            "number": num, "true_is": "low",
+                            "edge_true": max(on), "edge_false": min(off)})
+            elif min(on) > max(off):
+                out.append({"kind": "divides", "a": a, "flag": flag,
+                            "number": num, "true_is": "high",
+                            "edge_true": min(on), "edge_false": max(off)})
     for rel in _snapshot_stores(root):
         doc = _load(root, rel)
         if not isinstance(doc, dict):
@@ -228,6 +262,24 @@ def broken(relation: dict, root: str, prof: dict) -> Optional[str]:
         if isinstance(of, (list, dict)) and got != len(of):
             return (f"{relation['a']}: `{relation['field']}` is {got} and "
                     f"`{relation['of']}` holds {len(of)}")
+        return None
+    if kind == "divides":
+        bad = []
+        for rel, p in prof.items():
+            side = p["pairs"].get((relation["flag"], relation["number"]))
+            if not side:
+                continue
+            low = relation["true_is"] == "low"
+            n = (sum(1 for v in side[True] if (v >= relation["edge_false"] if low
+                                                else v <= relation["edge_false"]))
+                 + sum(1 for v in side[False] if (v <= relation["edge_true"] if low
+                                                   else v >= relation["edge_true"])))
+            if n:
+                bad.append(f"{rel}: {n} row(s)")
+        if bad:
+            return (f"`{relation['flag']}` no longer follows `{relation['number']}` "
+                    f"across the boundary learned in {relation['a']}: "
+                    + "; ".join(bad[:3]))
         return None
     a = prof.get(relation["a"])
     if a is None:
@@ -351,5 +403,5 @@ def store_relations_receipt(run_on: str, root: str = ".",
         run_on=run_on, checker="GROUNDED", component_no=50,
         component_label="Harness itself", question_id=QUESTION_ID,
         outcome=outcome, seed=None,
-        inputs_note=f"{len(prof)} row stores; subset, agree, implies, count",
+        inputs_note=f"{len(prof)} row stores; subset, agree, implies, count, divides",
         detail=detail), breaks
