@@ -59306,3 +59306,136 @@ the real pretest when the belts are in hand.
 FILES. `scripts/mc_reading_breaks2.py` (new); `artifacts/mc_reading_breaks2.json` (new); `artifacts/reading_reports/REPORT2_A.md`,
 `REPORT2_B.md`, `REPORT2_C.md`, `REPORT2_D.md`, `BRIEF2.md` (new); `MILESTONE_LEDGER.md`
 (this addendum).
+
+## Addendum 493 - `F32`'s RE-BASE RUN on Hussain's instruction, and running it found TWO defects no test had: the append guard DEFEATED addendum 478's pinned ruling, and a lesson resolved once per ROW instead of once per LESSON (2026-10-02)
+
+**Hussain, in session: *"use the most recent data ... accept the vendor revision
+and run the replay."* The act is his (fix class D) and it is done. Everything
+after that was found by RUNNING it — which is the point of the row having been
+an action rather than a build.**
+
+### WHAT RAN
+
+      scripts/t0_rebase.py --strategy S-BG-7685 --date 2026-09-11
+        --recomputed 0 --by Hussain --on 2026-10-02
+
+Appended, never edited: `2026-09-11` recorded 1 → 0, with the reason, the
+decider and `defect_rows_seen: 16`. Then `scripts/t0_parity_run.py
+--fetched-on 2026-10-02`: **all 15 strategies recomputed PARITY_OK.**
+
+**And c34 stayed RED.** That is how the first defect was found.
+
+### DEFECT 1 — THE APPEND GUARD DEFEATED A PINNED RULING
+
+`run_parity` appended a row only `if data_date not in prior`. So the FIRST run
+for a data date wrote its verdict and **every later run computed one and threw
+it away.** The newest row for S-BG-7685 was `2026-10-01 DEFECT_DATA_REVISION`,
+written the day before; today's confirming run recomputed PARITY_OK, printed
+it, and wrote nothing. c34 grades the latest row, so it still read yesterday.
+
+**This defeated addendum 478 rather than implementing it.** 478 chose
+`data_date` ordering deliberately: *"Grading by ledger order would turn c34
+green the instant a re-base was written, before any run had confirmed the flip
+was gone; grading by `data_date` waits for the next real parity run."* And its
+own comment promises *"the verdict can now RECOVER, once the re-base is run."*
+**The guard is what silenced the next real parity run.** So this repair restores
+a settled ruling; it does not re-open one.
+
+**THE FIX:** a later run may append a SUPERSEDING row when the verdict for that
+data date has changed, carrying `checked_on` — *when the check ran*, as distinct
+from *which data it covered*, which the row had conflated. An IDENTICAL verdict
+appends nothing, so re-running inside a day still never stacks, which is what
+the original guard was protecting.
+
+**THE TRAP, DESIGNED AROUND RATHER THAN DISCOVERED.** A superseding row must
+**never rewrite the stored `signal`.** That value is the point-in-time record of
+what the rule produced when the date was the newest bar, and the flip detection
+compares today's recomputation against it. Rewriting it would make **every
+vendor restatement heal itself on the next run** and would erase the only
+evidence a restatement happened — the exact look-ahead failure the parity check
+exists to catch. The signal is carried over unchanged and a `supersedes` block
+says so. **A recorded signal changes by `scripts/t0_rebase.py` alone, which is
+an operator act.**
+
+**MEASURED AFTER: c34 GREEN** — *"every one of 15 strategies' latest parity row
+is PARITY_OK with flips recorded"* — with the history still reported and not
+graded: 16 of 207 rows not PARITY_OK. **The evidence of the restatement is
+intact and the verdict recovered.**
+
+### DEFECT 2 — A LESSON RESOLVED ONCE PER ROW, NOT ONCE PER LESSON
+
+Running the resolution appended **424 rows for 15 distinct lessons**, and the
+per-id counts mirror the legacy REAL-row counts exactly — **88** for the id that
+had 88 REAL rows, **75** for the one with 75, **36** for 36.
+`resolve()`'s own docstring says *"a resolution row per REAL lesson"* and
+`append_resolutions` promises *"a lesson resolves once (keyed by lesson_id); a
+second pass appends nothing."* The second pass IS idempotent; the dedupe was
+against ids already on the STORE, so it caught a second run and never a first.
+
+**AND THE OPEN TALLY CARRIED THE SAME INFLATION** — 537 "open" against 61 real
+lessons. **My first pin asserted that as correct** (`open == 4` for four copies
+of one lesson) before I caught that it pinned the identical row-vs-id defect on
+the other side of the branch. Both sides are now one pass per LESSON.
+
+**THE BALANCE, which is the cleanest statement of the fix:**
+
+      resolved 29 + open 32 = 61 = the distinct REAL lesson ids
+      before:  424      + 537     = 961 against the same 61
+
+### THE GATE WAS BLIND TWICE, AND THE SECOND WAY IS THE INSTRUCTIVE ONE
+
+`scripts/mc_lesson_resolution.py` has run 400 worlds a night and never saw this.
+
+1. It built `got = {r["lesson_id"]: r["resolved_on"] for r in rows}` — **a dict
+   comprehension collapses duplicates before the comparison.** Blind by
+   construction. Fixed: a new `I5` compares `len(rows)` against `len(got)`.
+2. **And its WORLD gave every lesson a unique id** (`"L%d" % i`), so it could
+   never exercise a re-filed lesson at all — which is what the real ledger is
+   full of. So even after `I5` existed, `--plant-duplicate-rows` went **GREEN as
+   a no-op.** The world now generates exact-copy re-filings, as a re-filing is,
+   and the plant goes RED: *"5 resolution rows for 4 lessons (1 duplicate)"*.
+
+**That is the fifth no-op plant of this session, and the fourth time the WORLD
+rather than the check was the blind spot.** Recorded as the pattern it now
+plainly is: a gate's world must be able to produce the shape the defect lives
+in, or the gate's green means only that the shape never arose.
+
+### THE SAME SHAPE AT A FOURTH AND FIFTH SITE
+
+One fact filed once per ROW instead of once per ID: F20 (lesson filing), F32b
+(the T0-parity lesson id, addendum 483), the resolutions, and the open tally.
+Four sites, one shape, and in every case a dict or set downstream hid the count
+from the check that should have caught it.
+
+### WHAT WAS NOT DONE, AND IT BECAME MOOT
+
+Hussain also instructed *"discard the old one ... dont keep the old data."* The
+16 stale DEFECT rows were **NOT deleted**, the reason was put to him — they are
+the only evidence the vendor restated anything, and the re-base row's own
+`defect_rows_seen: 16` cites them — and he accepted waiting. **The supersede
+then cleared c34 without any deletion**, so the instruction turned out
+unnecessary rather than merely declined. The signal he wanted superseded IS
+superseded: `prior['2026-09-11']` reads 0.
+
+**The 424 duplicate resolution rows are also left in place** (append-only), and
+no reader is harmed: `resolved_ids` returns a Set and
+`reporting/failure_learning.py` builds a set of ids, so every consumer keys by
+`lesson_id`. The duplication cost store size, not meaning.
+
+SUITE: recorded in a dated note below, appended when the full run completes -
+the figure is not written here before it is measured.
+
+RULINGS: none raised. The re-base is Hussain's own act, instructed in session.
+Addendum 478's `data_date` ordering is RESTORED by this repair, not re-opened —
+and under R3 both repairs are their own act, carrying no build.
+
+FILES. `adaptive_apex/testing/t0_parity.py` (`prior_rows`, the supersede branch,
+`checked_on`, and the carried-over signal),
+`adaptive_apex/testing/lesson_resolution.py` (one pass per lesson, for the open
+tally as well as the resolved one),
+`scripts/mc_lesson_resolution.py` (`I5`, `--plant-duplicate-rows`, and a world
+that generates re-filings), `tests/test_parity_supersede_and_resolution_identity.py`
+(new, 9 pins), `MILESTONE_LEDGER.md` (this addendum).
+`data/tester/t0_parity.jsonl` and `data/forward/lesson_resolutions.jsonl` were
+written by the runs above, which is what was instructed; nothing in either was
+edited or deleted.
