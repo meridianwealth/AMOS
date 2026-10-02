@@ -26,6 +26,16 @@ docstring and calls it an import. Only first-party modules are followed;
 the standard library and third parties are not "code the loop runs" in the
 sense a change-watch cares about (they change by upgrade, not by commit).
 
+FIRST-PARTY IS MORE THAN ONE PACKAGE (I05 HC-CLOSURE-SCRIPTS, 2026-10-02).
+The walker kept only names beginning `adaptive_apex`, so the creation loop's
+`import scripts.run_specifications as rs` — the rule engine it runs every
+cell through — was dropped and its closure read 89 files without it. The
+daemon manager's watch set is this closure: the creation daemon was not
+restarted when the rule engine changed (fault log CL-86). A module under
+`scripts/` or `tools/` is first-party too, and so is a script's SIBLING
+imported by its bare name, which is how a script run from that folder
+imports its neighbours.
+
 DETERMINISM: no clock, no randomness; pure functions over files on disk. A
 missing file resolves to nothing rather than raising, so a caller with a
 redirected root (the daemon tests point ROOT at a temp dir) degrades to an
@@ -39,6 +49,9 @@ import pathlib
 from typing import Iterable, List, Set, Tuple
 
 FIRST_PARTY = "adaptive_apex"
+#: Top-level names that are this repo's own code. `tests` is not here: a
+#: loop does not run its tests.
+FIRST_PARTY_ROOTS = (FIRST_PARTY, "scripts", "tools")
 
 
 def _package_of(path: pathlib.Path, repo: pathlib.Path | None) -> List[str]:
@@ -89,7 +102,20 @@ def imports_of(path: pathlib.Path, repo: pathlib.Path | None = None
                 mods.add(stem)
                 for a in node.names:
                     mods.add(f"{stem}.{a.name}")
-    return {m for m in mods if m.split(".")[0] == FIRST_PARTY}
+    out = {m for m in mods if m.split(".")[0] in FIRST_PARTY_ROOTS}
+    # A sibling imported by its bare name, from a script folder.
+    if repo is not None and path.parent.name in FIRST_PARTY_ROOTS[1:]:
+        try:
+            in_repo = path.resolve().parent.parent == pathlib.Path(repo).resolve()
+        except OSError:
+            in_repo = False
+        if in_repo:
+            for m in mods:
+                root = m.split(".")[0]
+                if (root not in FIRST_PARTY_ROOTS
+                        and (path.parent / f"{root}.py").is_file()):
+                    out.add(f"{path.parent.name}.{root}")
+    return out
 
 
 def module_path(module: str, repo: pathlib.Path) -> pathlib.Path | None:

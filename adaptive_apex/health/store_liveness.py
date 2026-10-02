@@ -80,8 +80,11 @@ def _wired(root: str) -> set:
 
 def store_liveness_receipt(run_on: str, now: float, root: str = ".",
                            health_root: Optional[str] = None,
-                           read_only: bool = False
+                           read_only: bool = False, shadow: bool = False
                            ) -> Tuple[CheckReceipt, List[dict]]:
+    """``shadow``: the detector gate has not adopted this question (see
+    `detector_changes.py`). It still looks and still learns, and what would
+    have been an alarm is reported as a measurement, not raised."""
     health_root = health_root or os.path.join(root, "data", "health")
     alive = AliveBaselines(root=health_root, read_only=read_only)
     wired = _wired(root)
@@ -127,9 +130,14 @@ def store_liveness_receipt(run_on: str, now: float, root: str = ".",
             f"{judged} stores judged on their own refresh spacing, none late; "
             f"{unmeasured} not judged (fewer than {PROVISIONAL_FLOOR} rewrites "
             "seen — new tonight, or a store that does not change)")
+    if shadow and outcome == "AMBER":
+        outcome, detail = "SKIPPED", (
+            "SHADOW — not adopted by the detector gate, so not raised; it "
+            "would read AMBER: " + detail)
     return CheckReceipt(
         run_on=run_on, checker="ALIVE", component_no=50,
         component_label="Harness itself", question_id=QUESTION_ID,
         outcome=outcome, seed=None,
-        inputs_note=f"{looked} stores under data/ no component is wired to",
+        inputs_note=f"{looked} stores under data/ no component is wired to"
+                    + ("; shadow" if shadow else ""),
         detail=detail), late

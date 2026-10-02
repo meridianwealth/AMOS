@@ -1,0 +1,293 @@
+"""I21 HC-DETECTOR-GATE — every new question the checker asks goes through
+H68's five checks, on the record.
+
+THE GAP, NAMED BEFORE THE BUILD (R3). H68 rules that *"no detection
+improvement is adopted because it explains the event that inspired it"*, and
+`detector_gate.py` implements the five checks as a pure function. It had no
+caller: nothing was ever put through it, and a rule fitted to last week's
+fault would have been adopted for catching last week's fault. The first fix
+design for this checker was exactly that, and held on 8 of 63 claims when it
+was replayed (ledger addendum 496).
+
+WHAT THIS DOES. `CHANGES` is the register of detector changes made since
+2026-10-02. Each names the questions it adds and gives the five checks'
+evidence. Two of the five are not typed in here but READ FROM THE BENCHMARK'S
+RECORD (`artifacts/health_benchmark/history.jsonl`), for a change that claims
+a fault class:
+
+  holds_on_adjacent   the newest result on every instance planted BEFORE the
+                      change was adopted — caught on at least half
+  prospective_pass    the result on instances first planted AFTER it was
+                      adopted, which it could not have been shaped by —
+                      at least one, and caught on at least half
+
+Half is chosen a priori: H68 does not quantify "survives", a rule is not
+required to catch an instance it says it does not cover, and under half it is
+losing to a coin. A change that claims no benchmark class gives those two
+checks by hand, with what was planted.
+
+`gate_all` runs every change through `detector_change_gate` itself and
+`unclaimed_questions` lists any `HC.` question in the health package that no
+change claims — which `tests/test_health_detector_changes.py` holds at none,
+so a question cannot be wired in without an entry here.
+
+A REFUSED CHANGE RUNS IN SHADOW. A question the gate refuses is still
+asked every night — it has to be, to earn the evidence it lacks — but it may
+not alarm: `refused_questions` names it and the nightly caps its receipt at
+"would be AMBER". The first such is the every-store liveness pass, refused
+on the prospective check (0 of 2 unseen instances: both were a store no
+component is wired to, which needs six observed rewrites before it can be
+judged). It is adopted the day the record shows it catching one.
+
+WHAT IT DOES NOT DO. It gates; it does not deploy or remove. The alarm-cost
+check is an argued bound until nights of live running exist to count from.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Dict, List, Optional, Sequence, Tuple
+
+from .detector_gate import (DetectorChange, GateEvidence, GateVerdict,
+                            detector_change_gate)
+
+HISTORY = ("artifacts", "health_benchmark", "history.jsonl")
+_QUESTION = re.compile(r'"(HC\.[a-z_.]+)"')
+
+
+@dataclass(frozen=True)
+class Registered:
+    change: DetectorChange
+    questions: Tuple[str, ...]
+    classes: Tuple[str, ...]          #: benchmark classes it claims
+    adopted_after_row: int            #: history rows that existed at adoption
+    catches_original: Tuple[bool, str]
+    quiet_on_non_events: Tuple[bool, str]
+    alarm_cost_fits: Tuple[bool, str]
+    adjacent_by_hand: Optional[Tuple[bool, str]] = None
+    prospective_by_hand: Optional[Tuple[bool, str]] = None
+    #: True where the question's receipt can be capped by the nightly. A
+    #: refused change that cannot run in shadow fails the estate-level pin.
+    can_shadow: bool = False
+
+
+def _c(cid, detector, event, description) -> DetectorChange:
+    return DetectorChange(cid, detector, event, description)
+
+
+_SILENT = "0 alarms on the live estate of 2026-10-02 from this question"
+
+CHANGES: Tuple[Registered, ...] = (
+    Registered(
+        _c("I03", "stale dated input", "CL-84: three monitors read a September "
+           "universe snapshot", "name a dated path literal with a newer sibling"),
+        ("HC.stale_input",), (), 0,
+        (True, "named the four literals in the monitors before the fix, each "
+               "with 28 newer siblings (addendum 501)"),
+        (True, "after the fix: no dated literal with a newer sibling in 692 "
+               "files; a pin and a run-time date are planted and not named"),
+        (True, _SILENT),
+        adjacent_by_hand=(True, "one event of this class on record; nothing "
+                                "adjacent to hold on, stated"),
+        prospective_by_hand=(True, "a literal planted in a temporary repo, a "
+                                   "different family from the original, is "
+                                   "named with file and line")),
+    Registered(
+        _c("I04", "baseline integrity", "708 liveness samples that were a "
+           "drill's and a test's", "foreign stage; age above the store's lifetime"),
+        ("HC.baseline_integrity",), (), 0,
+        (True, "named the drill stage (681) and 27 impossible ages in the "
+               "truth layer's stage before the purge (addendum 501)"),
+        (True, "after the purge: 42 stages, 775 samples, none named"),
+        (True, _SILENT),
+        adjacent_by_hand=(True, "the two polluted stages are each other's "
+                                "adjacent event; both named"),
+        prospective_by_hand=(True, "a foreign stage and an impossible age "
+                                   "planted on a temporary root are named; an "
+                                   "old age on an old store is not")),
+    Registered(
+        _c("I34a", "row parse", "benchmark first reading: a torn final row "
+           "missed in three stores", "every non-empty line is a JSON row"),
+        ("HC.row.parse",), ("K10",), 1,
+        (True, "the three torn stores of the first reading are each named "
+               "with the line (addendum 502)"),
+        (True, "54 stores, 485,623 rows: none named"), (True, _SILENT)),
+    Registered(
+        _c("I34b", "row repeat", "benchmark first reading: rows written three "
+           "and four times over", "a repeat in a store recorded repeat-free"),
+        ("HC.row.repeat",), ("K08",), 1,
+        (True, "the telemetry store's 120 repeated rows are named on both "
+               "fixed seeds (addendum 502)"),
+        (True, "23 repeat-free stores silent; 12 that repeat by construction "
+               "are not judged"), (True, _SILENT)),
+    Registered(
+        _c("I34c", "row future date", "benchmark first reading: a row dated "
+           "two days ahead", "no date field later than the run day"),
+        ("HC.row.future",), ("K11",), 1,
+        (True, "all three future-dated rows of the first reading are named "
+               "with store and field (addendum 502)"),
+        (True, "349,429 dated fields read on the live estate: none ahead"),
+        (True, _SILENT)),
+    Registered(
+        _c("I08", "liveness on spacing between writes", "a deadline that "
+           "grew with the stall it judged; hour-scale limits",
+           "the baseline holds spacings; the open gap is never recorded"),
+        (), (), 1,
+        (True, "the judge calibration ledger, 35 days unwritten, is named on "
+               "the rebuilt baseline, where its old deadline had grown to 24.8"),
+        (True, "simulated: 0.00 alarms per 100 healthy nights on a daily "
+               "writer, 2.60 on an irregular one (scripts/mc_alive_spacing.py)"),
+        (True, "about four irregular stages at 2.6 per 100 nights is under "
+               "one alarm a week, inside H31's three"),
+        adjacent_by_hand=(True, "the wired targeting table planted 35 days "
+                                "stale is named on both fixed seeds"),
+        prospective_by_hand=(True, "400 of 400 simulated stalls alarmed in "
+                                   "worlds the rule was not shaped on, through "
+                                   "the production code")),
+    Registered(
+        _c("I33", "liveness of every unwired store", "benchmark first "
+           "reading: an undated store 35 days stale, missed three times",
+           "each store judged on the spacing between its own rewrites"),
+        ("HC.store_liveness",), ("K04",), 1,
+        (True, "the planted stale table is named where a component is wired "
+               "to it; an unwired store is looked at from tonight"),
+        (True, "110 unwired stores looked at on the live estate, none judged "
+               "yet, none named"),
+        (True, _SILENT), can_shadow=True),
+    Registered(
+        _c("I16", "door tally and self-comparison", "CL-02 and CL-03: two "
+           "creation doors that cannot fail", "never FAILED; value equals threshold"),
+        ("HC.door.tally", "HC.door.equal"), ("K01",), 2,
+        (True, "names both logged doors on the live record with no door "
+               "named in the code"),
+        (True, "the four doors that have rejected and replay are not named"),
+        (True, "three AMBERs on the live estate, each a fault already in the "
+               "log; none false")),
+    Registered(
+        _c("I17", "verdict replay", "CL-79: a door PASSED beside a value far "
+           "below its threshold", "the verdict follows from one learned comparison"),
+        ("HC.door.replay",), (), 2,
+        (True, "names both logged doors: 323 and 312 verdicts that do not "
+               "replay"),
+        (True, "the two doors that pass at or below their threshold and "
+               "replay on every row are not named"),
+        (True, "one AMBER on the live estate, a fault already in the log"),
+        adjacent_by_hand=(True, "the second logged door is the adjacent event "
+                                "to the first; both named"),
+        prospective_by_hand=(True, "a door planted on a temporary root with "
+                                   "seven verdicts that do not replay is named "
+                                   "with the count; a pass-below door is not")),
+    Registered(
+        _c("I05", "running code", "CL-86: the creation loop ran a rule engine "
+           "its watch set did not hold", "start fingerprint equals the "
+           "manager's own, recomputed"),
+        ("HC.daemon_code",), (), 2,
+        (True, "with the corrected walker: a loop started before a script it "
+               "imports changed is named with the file (planted)"),
+        (True, "six running loops on the live estate read GREEN once the "
+               "manager had restarted them"),
+        (True, "silent unless a restart was missed"),
+        adjacent_by_hand=(True, "one event of this class on record; nothing "
+                                "adjacent, stated"),
+        prospective_by_hand=(True, "live, unplanned: the six loops read AMBER "
+                                   "minutes after the walker changed and GREEN "
+                                   "after the manager's next cycle")),
+    Registered(
+        _c("I20", "relations between stores", "benchmark second reading: "
+           "disagreeing owners, orphan ids, units that never came out",
+           "subset, agree, implies, count — learned, established after six nights"),
+        ("HC.store.relations",), ("K05",), 2,
+        # CLAIMED FOR THE TWO-OWNER CLASS ONLY. The same rule names an
+        # orphan id (K14) and a unit that never came out (K15), but those
+        # relations are between stores too new to be established, and one
+        # form of K06 is outside the grammar. A claim is added when the
+        # benchmark's record supports it, not before.
+        (True, "the planted registry disagreement and the count off its "
+               "list are each named"),
+        (True, "35 relations learned on the stores of 2026-09-17, none broken "
+               "on those of 2026-10-02"),
+        (True, "rule of three on 35 relations over 16 nights: under 0.6% a "
+               "relation-night, under 1.5 a week at the bound; 0 observed")),
+    Registered(
+        _c("I10a", "repeat failure", "the fabric's tick failing on eleven "
+           "consecutive cycles, unremarked", "three or more non-zero return "
+           "codes at the end of a field"),
+        ("HC.repeat_failure",), ("K12",), 3,
+        (True, "the planted forty-cycle run is named with field and length"),
+        (True, "8 return-code fields in 3 live stores: no open run, GREEN; "
+               "the ended eleven-cycle run is not raised"),
+        (True, _SILENT)),
+)
+
+
+def load_history(repo_root=".") -> List[dict]:
+    p = Path(repo_root).joinpath(*HISTORY)
+    if not p.exists():
+        return []
+    return [json.loads(line) for line in
+            p.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def benchmark_checks(reg: Registered, history: Sequence[dict]
+                     ) -> Tuple[Tuple[bool, str], Tuple[bool, str]]:
+    """(holds_on_adjacent, prospective_pass) from the benchmark's record."""
+    first_row: Dict[tuple, int] = {}
+    latest: Dict[tuple, str] = {}
+    for i, row in enumerate(history):
+        for r in row["rows"]:
+            if r["klass"] in reg.classes and r["grade"] != "NOT PLANTED":
+                key = (r["klass"], r["seed"])
+                first_row.setdefault(key, i)
+                latest[key] = r["grade"]
+
+    def judge(keys, need_one, what):
+        n = len(keys)
+        caught = sum(1 for k in keys if latest[k] == "CAUGHT")
+        ok = (n > 0 or not need_one) and caught * 2 >= n
+        return ok, (f"{caught} of {n} {what} of class "
+                    f"{'/'.join(reg.classes)} caught, newest result")
+
+    before = [k for k, i in first_row.items() if i < reg.adopted_after_row]
+    after = [k for k, i in first_row.items() if i >= reg.adopted_after_row]
+    return (judge(before, False, "instances planted before adoption"),
+            judge(after, True, "instances first planted after adoption"))
+
+
+def gate(reg: Registered, history: Sequence[dict]) -> GateVerdict:
+    if reg.classes:
+        adjacent, prospective = benchmark_checks(reg, history)
+    else:
+        adjacent, prospective = reg.adjacent_by_hand, reg.prospective_by_hand
+    return detector_change_gate(reg.change, GateEvidence(
+        catches_original=reg.catches_original, holds_on_adjacent=adjacent,
+        quiet_on_non_events=reg.quiet_on_non_events,
+        prospective_pass=prospective, alarm_cost_fits=reg.alarm_cost_fits))
+
+
+def gate_all(repo_root=".") -> List[Tuple[Registered, GateVerdict]]:
+    history = load_history(repo_root)
+    return [(reg, gate(reg, history)) for reg in CHANGES]
+
+
+def refused_questions(repo_root=".") -> List[str]:
+    """Questions whose change the gate refuses on the record as it stands.
+    They are asked in shadow: measured, never alarmed."""
+    return sorted(q for reg, v in gate_all(repo_root) if not v.adopted
+                  for q in reg.questions)
+
+
+def unclaimed_questions(repo_root=".") -> List[str]:
+    """`HC.` questions asked somewhere in the health package that no
+    registered change claims."""
+    claimed = {q for reg in CHANGES for q in reg.questions}
+    asked = set()
+    folder = Path(repo_root) / "adaptive_apex" / "health"
+    for p in folder.glob("*.py"):
+        if p.name == "detector_changes.py":
+            continue
+        asked.update(_QUESTION.findall(p.read_text(encoding="utf-8")))
+    return sorted(asked - claimed)

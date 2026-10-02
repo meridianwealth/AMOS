@@ -60959,3 +60959,208 @@ live baseline files and the two new state files beside them. Vault
 appended.* **6,115 collected — 6,108 passed, 7 skipped, 0 failed.** The delta
 from addendum 501's 6,081 is the 34 tests this act added (15 for row
 integrity, 19 for liveness).
+
+## Addendum 503 — `I16`, `I17`, `I05`, `I20` and `I21` BUILT, and the repeat-failure half of `I10`. **On two seeds the checker had never been shown it catches 15 of 30 planted faults — it caught 1 of 15 this morning.** The door rules name the four logged creation doors with no door named in their code. The estate's detector gate (H68) had no caller; it now gates every new question, and it REFUSED one of mine (2026-10-02)
+
+### 1. THE SCORE
+
+The real nightly, in temporary copies, one fresh instance per fault class per
+seed (`artifacts/health_benchmark/history.jsonl`, five rows):
+
+| | First reading (501) | Second (502) | Now |
+|---|---|---|---|
+| Fixed seeds 1 and 2, of 30 | 2 | 10 | **16** |
+| The date-drawn seed, of 15 | 1 | 3 | **6** |
+| Seeds 101 and 102, never planted before today's last run, of 30 | — | — | **15** |
+
+The third line is the one that answers the standard. Seeds 101 and 102 were
+drawn after every rule in this addendum was written, so nothing here was
+shaped on them, and they score the same as the seeds that were looked at:
+half.
+
+By class, newest result on each of the five instances planted:
+
+| Caught on all five | Partly | Not at all |
+|---|---|---|
+| a gate that cannot reject; a ruling not built; a torn record; a date after the run day | two owners disagree 4; overcounted series 3; repeat failure 3; conservation gap 3; stale input 2; record cannot replay 2 | constant field; built, not called; written, never read; daemon on old input; orphan join key |
+
+### 2. `I16 HC-DOOR-TALLY` AND `I17 HC-VERDICT-REPLAY`
+
+**The gap (R3).** The checker asks whether a gate ran. It never asked whether
+the gate had ever come out the other way, or whether its stored verdict
+follows from the value and threshold stored beside it (fault log CL-20).
+
+**Built** — `adaptive_apex/health/door_records.py`. It finds every door record
+in the row stores — any object carrying a state, a value and a threshold, at
+any depth; the list is derived from the data — and asks three things of each
+door with thirty verdicts or more: has it ever been FAILED; on how many rows
+does its value EQUAL its threshold; and do its verdicts follow from one
+comparison, the direction LEARNED from the door's own rows.
+
+**On the live estate, with no door named in the module** (a test holds that):
+
+| Door | What the rule says | The logged fault |
+|---|---|---|
+| `regime_lag` | never rejected: PASSED on 2,044 of 2,044 | CL-03 |
+| `drawdown_envelope` | never rejected; value equal to its own threshold on 954 rows | CL-02 |
+| `kc1_risk_gate` | 323 of 2,044 verdicts do not follow from the stored value and threshold | CL-79 |
+| `kc2_return_floor` | 312 of 2,044 | CL-79 |
+| `cost_speed_limit`, `sample_sufficiency`, and two more | not named — all four have rejected, and the two that store numbers replay on every row | — |
+
+That is hindsight, and it is exact. The foresight half is the benchmark: a
+different door planted to pass on its own threshold is named on all five
+seeds.
+
+### 3. `I05 HC-CLOSURE-SCRIPTS`
+
+**The gap (R3).** The import-closure walker kept only names beginning
+`adaptive_apex`, so the creation loop's import of the rule engine was dropped
+and the daemon manager's watch set did not hold it (fault log CL-86). The
+manager compared two fingerprints of the wrong set and printed that nothing
+had changed.
+
+**Built.** `adaptive_apex/governance/import_closure.py` follows first-party
+modules under the scripts and tools folders, and a script's sibling imported
+by its bare name. The creation loop's closure went from 89 files to 111 and
+now holds `scripts/run_specifications.py`. And
+`adaptive_apex/health/daemon_code.py` asks nightly, with the manager's own
+fingerprint function and no second one, whether each running loop is on the
+code now on disk.
+
+**It was shown working live, unplanned.** Minutes after the walker changed,
+the question read AMBER on six of six loops — every watch set had grown. After
+the manager's next cycle it read GREEN on six of six: all six had been
+restarted onto the wider set. **That restart is a consequence of this
+change and is recorded here as such.**
+
+### 4. `I20 HC-TWO-OWNER` — RELATIONS BETWEEN STORES, LEARNED
+
+**The gap (R3).** Each store is checked alone; nothing compares two that hold
+the same fact.
+
+**Built** — `adaptive_apex/health/store_invariants.py`. Four forms, each with a
+floor, and no store or field named in the code: every id in one store is in
+another's field of the same name; two stores in which an id is unique agree on
+a same-named field; a true flag implies a filled field; a count field equals
+the length of its list. A relation is established after it has held six
+nights running, and is never dropped because it broke.
+
+**Graded research, and the paper that argues the other way.** Inferring
+invariants from observed data is Ernst et al.'s Daikon (IEEE TSE 2001 — grade
+A). The objection is precision: Polikarpova, Ciupa and Meyer (ISSTA 2009 —
+grade A) found about a third of inferred contracts wrong or irrelevant. Both
+point to the same answer: a small grammar, a support floor, and a holdout.
+
+**The holdout was run before the rule was built.** The relations were learned
+on the stores as committed on 2026-09-17 — 35 of them — and checked on the
+stores of 2026-10-02. **None had broken.** By the rule of three that bounds
+the false-break rate under 0.6% a relation-night at 95%. Small N, stated: one
+estate, one sixteen-night period. Those 35 are established on the record with
+that basis; 15 more that hold today are candidates.
+
+**What it names, from the benchmark:** a frozen strategy whose family no
+longer matches the registry, a table whose row count is 123 beside 120 rows, a
+position marked held with no holding price, two registered strategies with no
+paper state.
+
+**What it does not, yet:** an orphan id and an unprocessed unit between the
+two forward stores — those relations are among the 15 candidates and are six
+nights from being judged. And a verdict stored as a true/false beside a
+p-value is outside the grammar.
+
+### 5. THE REPEAT-FAILURE HALF OF `I10`
+
+`adaptive_apex/health/repeat_failure.py`: every return-code field in the row
+stores, at any depth; three or more non-zero at the END of a field is named.
+Three is the estate's own count from the freeze policy, reused. The live
+estate is silent tonight. **Its own record holds a real instance that nothing
+raised: the fabric's tick returned non-zero on eleven consecutive cycles.**
+`I10`'s other half — a disposition path for an alarm, and the external
+discoveries backfill — is not built; the row stays open.
+
+### 6. `I21 HC-DETECTOR-GATE` — AND WHAT IT REFUSED
+
+H68 rules that *"no detection improvement is adopted because it explains the
+event that inspired it"*. Its five checks existed as a pure function with no
+caller. `adaptive_apex/health/detector_changes.py` is the register: every
+`HC.` question the health package asks must be claimed by a change with the
+five checks answered, and a test fails when one is not. Two of the five are
+READ FROM THE BENCHMARK'S RECORD rather than typed: holds-on-adjacent is the
+newest result on instances planted before the change; prospective is the
+result on instances first planted after it. The bar is half, chosen a priori —
+H68 does not quantify "survives".
+
+| Change | Verdict | Prospective evidence |
+|---|---|---|
+| row parse; row future date; door tally; two owners | adopted | 2 of 2 unseen |
+| row repeat; repeat failure | adopted | 1 of 2 unseen |
+| stale dated input; baseline integrity; verdict replay; running code; liveness statistic | adopted | planted by hand, stated in the register |
+| **every-store liveness (`I33`)** | **REFUSED** | **0 of 2 unseen** |
+
+**The refusal is correct.** Both unseen stale-input instances were a store no
+component is wired to, re-ruled weekly; it needs six observed rewrites before
+it can be judged, which is six weeks. Addendum 502 called `I33` built and it
+is — but it has not caught anything it was not shown, and the gate says so. A
+refused question still runs, in SHADOW: it measures, and what would have been
+an alarm is reported as a measurement and not raised. It is adopted the day
+the record shows it catching one.
+
+**The gate also made me withdraw a claim.** The relations rule was registered
+as covering four classes and failed holds-on-adjacent at 4 of 12. It is now
+registered for the one class the record supports.
+
+### 7. WHAT I DID NOT BUILD, AND WHY
+
+**A rule for the written-never-read class was measured and dropped.** "A store
+no code names" would have caught the benchmark's instance. But every logged
+fault of that class (CL-01, CL-26, CL-48, CL-50, CL-53) has a writer in code
+and no reader — none is an unnamed store. The rule would have scored on my
+planter and on nothing real. The planter is unrepresentative and joins the
+constant-field and old-input planters on the list to review as its own act.
+
+### 8. LIMITS
+
+- Half is half. Five classes are caught on no seed.
+- The alarm-cost check is an argued bound. No week of live running exists yet
+  to count from.
+- The door rules name a healthy door that has simply never met a failing
+  input. That is what the record shows, and a human closes it.
+- Tonight's nightly will raise, for the first time: three door AMBERs (four
+  logged faults) and the scorecard workbook's liveness (addendum 502). None
+  is known to be false.
+- The benchmark copies now carry the benchmark's history, because the gate
+  reads it.
+
+### 9. THE REGISTER
+
+`I16`, `I17`, `I05`, `I20`, `I21` BUILT. `I10` stays open with one half built.
+
+RULINGS: none raised. Under Hussain's 2026-10-02 delegation, standing until
+his confirm — **R-18: a detector change the H68 gate refuses on the record
+runs in shadow: asked every night, never raised, adopted the day the
+benchmark's record supports it.** Basis: H68's own text, and the shadow
+ledger the v10 spec already rules for unearned authority. **R-19: the
+prospective check is met at half of the unseen instances, with at least
+one.** Basis: chosen a priori; H68 does not quantify it.
+
+FILES. `adaptive_apex/health/door_records.py`,
+`tests/test_health_door_records.py`; `adaptive_apex/health/daemon_code.py`,
+`tests/test_health_daemon_code.py`, `adaptive_apex/governance/import_closure.py`;
+`adaptive_apex/health/store_invariants.py`,
+`tests/test_health_store_invariants.py`;
+`adaptive_apex/health/repeat_failure.py`,
+`tests/test_health_repeat_failure.py`;
+`adaptive_apex/health/detector_changes.py`,
+`tests/test_health_detector_changes.py`;
+`adaptive_apex/health/store_liveness.py`, `adaptive_apex/health/benchmark.py`,
+`scripts/run_health_benchmark.py`, `scripts/run_health_checker.py`; the
+benchmark history; the relations record under the live health store. Vault
+`05-build/open-items.md` rows `I05`, `I16`, `I17`, `I20`, `I21`.
+
+*Dated note, 2026-10-02, same day — the suite, run AFTER this addendum was
+appended.* **6,165 collected — 6,158 passed, 7 skipped, 0 failed.** The delta
+from addendum 502's 6,115 is the 50 tests this act added. And the nightly as
+it now stands was run end to end in a temporary copy before the commit: 965
+receipts, exit 0, each of the twelve new questions answering — three door
+questions AMBER on the four logged faults, the every-store pass UNMEASURED in
+shadow, the other eight GREEN.

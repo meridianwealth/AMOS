@@ -320,7 +320,34 @@ def main() -> int:
     # 6e. I33 HC-SNAPSHOT-FRESH (2026-10-02): every store no component is
     # wired to, judged on the measured spacing between its own rewrites.
     from adaptive_apex.health.store_liveness import store_liveness_receipt
-    receipts.append(store_liveness_receipt(run_on, now)[0])
+    # A question the detector gate (H68, I21) has not adopted is asked in
+    # shadow: it measures and may not alarm.
+    from adaptive_apex.health.detector_changes import refused_questions
+    in_shadow = set(refused_questions("."))
+    receipts.append(store_liveness_receipt(
+        run_on, now, shadow="HC.store_liveness" in in_shadow)[0])
+
+    # 6f. I16 HC-DOOR-TALLY and I17 HC-VERDICT-REPLAY (2026-10-02): every
+    # door record in the row stores - has it ever rejected, is its value
+    # compared with itself, does its verdict follow from what it stored.
+    from adaptive_apex.health.door_records import door_receipts
+    receipts.extend(door_receipts(run_on))
+
+    # 6g. I05 HC-CLOSURE-SCRIPTS (2026-10-02): is each running loop on the
+    # code now on disk? Asked with the daemon manager's own fingerprint.
+    from adaptive_apex.health.daemon_code import daemon_code_receipt
+    receipts.append(daemon_code_receipt(run_on))
+
+    # 6h. I20 HC-TWO-OWNER (2026-10-02): relations between stores, learned
+    # from the stores, named when one breaks - two owners that disagree, an
+    # id that joins to nothing, a unit that never came out.
+    from adaptive_apex.health.store_invariants import store_relations_receipt
+    receipts.append(store_relations_receipt(run_on)[0])
+
+    # 6i. I10 HC-OUTCOME, the repeat-failure half (2026-10-02): a station
+    # whose return code is non-zero cycle after cycle.
+    from adaptive_apex.health.repeat_failure import repeat_failure_receipt
+    receipts.append(repeat_failure_receipt(run_on))
 
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.

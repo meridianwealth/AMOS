@@ -191,7 +191,10 @@ class PlantUnavailable(RuntimeError):
 # --------------------------------------------------------------------------
 
 COPY_DIRS = ("adaptive_apex", "scripts", "tools", "config", "tests", "data")
-EXTRA_DIRS = ("artifacts/counterfactual",)
+#: The counterfactual inputs one section reads, and the benchmark's own
+#: history — the nightly's detector gate reads it to decide what runs in
+#: shadow, and a copy without it would shadow more than the estate does.
+EXTRA_DIRS = ("artifacts/counterfactual", "artifacts/health_benchmark")
 #: Never copied, at any depth. `secrets` and any `.env` file are here so the
 #: benchmark can never duplicate a credential; the rest is bulk.
 NEVER_COPIED = frozenset({"secrets", ".git", "legend", "legacy", "logs",

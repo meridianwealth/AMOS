@@ -219,6 +219,14 @@ def main() -> int:
                 "figure_fixed": ff, "figure_fresh": fr,
                 "regressions": fell, "rows": rows}, sort_keys=True) + "\n")
         print(f"recorded: {os.path.relpath(HISTORY, REPO)}")
+        # H68 on the record as it now stands (I21).
+        from adaptive_apex.health import detector_changes as dc
+        print("\nDETECTOR GATE (H68), on the record:")
+        for reg, v in dc.gate_all(REPO):
+            print(f"  {reg.change.change_id:5s} "
+                  f"{'ADOPTED' if v.adopted else 'REFUSED — shadow':17s} "
+                  f"{reg.change.detector}"
+                  + ("" if v.adopted else f"  [{', '.join(v.failed_checks)}]"))
     return 2 if fell else 0
 
 

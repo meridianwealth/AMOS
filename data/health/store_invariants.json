@@ -1,0 +1,206 @@
+{
+ "candidates": {
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/forward/lessons.jsonl\", \"field\": \"lesson_id\", \"kind\": \"subset\"}": {
+   "last": "2026-10-02",
+   "nights": 1
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/forward/lessons.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "last": "2026-10-02",
+   "nights": 1
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/forward/telemetry.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "last": "2026-10-02",
+   "nights": 1
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/loop_state/bg_passes.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "last": "2026-10-02",
+   "nights": 1
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/tester/registry.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "last": "2026-10-02",
+   "nights": 1
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/tester/t0_frozen.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "last": "2026-10-02",
+   "nights": 1
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/tester/t0_parity.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "last": "2026-10-02",
+   "nights": 1
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/tester/t1_state.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "last": "2026-10-02",
+   "nights": 1
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/tester/telemetry.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "last": "2026-10-02",
+   "nights": 1
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "last": "2026-10-02",
+   "nights": 1
+  },
+  "{\"a\": \"data/forward/processed.jsonl\", \"b\": \"data/forward/telemetry.jsonl\", \"field\": \"telemetry_id\", \"kind\": \"subset\"}": {
+   "last": "2026-10-02",
+   "nights": 1
+  },
+  "{\"a\": \"data/forward/telemetry.jsonl\", \"b\": \"data/forward/processed.jsonl\", \"field\": \"telemetry_id\", \"kind\": \"subset\"}": {
+   "last": "2026-10-02",
+   "nights": 1
+  },
+  "{\"a\": \"data/forward/telemetry.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "last": "2026-10-02",
+   "nights": 1
+  },
+  "{\"a\": \"data/loop_state/bg_failures.jsonl\", \"kind\": \"implies\", \"then\": \"g2_creation_score\", \"when\": \"kc1_benchmark_met\"}": {
+   "last": "2026-10-02",
+   "nights": 1
+  },
+  "{\"a\": \"data/prospecting/fabric_ledger.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "last": "2026-10-02",
+   "nights": 1
+  }
+ },
+ "established": {
+  "{\"a\": \"data/forward/lessons.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/loop_state/bg_failures.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/loop_state/bg_failures.jsonl\", \"kind\": \"implies\", \"then\": \"g2_creation_score\", \"when\": \"kc4_pass\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/loop_state/bg_failures.jsonl\", \"kind\": \"implies\", \"then\": \"g3\", \"when\": \"kc1_benchmark_met\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/loop_state/bg_failures.jsonl\", \"kind\": \"implies\", \"then\": \"g3\", \"when\": \"kc4_pass\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/loop_state/bg_passes.jsonl\", \"b\": \"data/tester/registry.jsonl\", \"field\": \"family\", \"key\": \"strategy_id\", \"kind\": \"agree\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/loop_state/bg_passes.jsonl\", \"b\": \"data/tester/registry.jsonl\", \"field\": \"instrument\", \"key\": \"strategy_id\", \"kind\": \"agree\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/loop_state/bg_passes.jsonl\", \"b\": \"data/tester/t0_frozen.jsonl\", \"field\": \"family\", \"key\": \"strategy_id\", \"kind\": \"agree\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/loop_state/bg_passes.jsonl\", \"b\": \"data/tester/t0_frozen.jsonl\", \"field\": \"instrument\", \"key\": \"strategy_id\", \"kind\": \"agree\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/prospecting/bucket_odds_v1.json\", \"field\": \"cell_count\", \"kind\": \"count\", \"of\": \"odds\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/prospecting/frontier.json\", \"field\": \"entry_count\", \"kind\": \"count\", \"of\": \"entries\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/prospecting/presence_records.json\", \"field\": \"record_count\", \"kind\": \"count\", \"of\": \"records\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/prospecting/screen_buckets.json\", \"field\": \"verdict_count\", \"kind\": \"count\", \"of\": \"verdicts\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/prospecting/targeting_table.json\", \"field\": \"row_count\", \"kind\": \"count\", \"of\": \"rows\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/registry.jsonl\", \"b\": \"data/tester/t0_frozen.jsonl\", \"field\": \"family\", \"key\": \"strategy_id\", \"kind\": \"agree\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/registry.jsonl\", \"b\": \"data/tester/t0_frozen.jsonl\", \"field\": \"instrument\", \"key\": \"strategy_id\", \"kind\": \"agree\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/registry.jsonl\", \"b\": \"data/tester/t0_frozen.jsonl\", \"field\": \"spec_hash\", \"key\": \"strategy_id\", \"kind\": \"agree\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/t0_parity.jsonl\", \"b\": \"data/tester/registry.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/t0_parity.jsonl\", \"b\": \"data/tester/t0_frozen.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/t0_parity.jsonl\", \"b\": \"data/tester/t1_state.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/t0_parity.jsonl\", \"b\": \"data/tester/telemetry.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/t0_parity.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/t1_state.jsonl\", \"b\": \"data/tester/registry.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/t1_state.jsonl\", \"b\": \"data/tester/t0_frozen.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/t1_state.jsonl\", \"b\": \"data/tester/t0_parity.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/t1_state.jsonl\", \"b\": \"data/tester/telemetry.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/t1_state.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/t1_state.jsonl\", \"kind\": \"implies\", \"then\": \"hold_px\", \"when\": \"held\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/t1_state.jsonl\", \"kind\": \"implies\", \"then\": \"last_date\", \"when\": \"held\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/telemetry.jsonl\", \"b\": \"data/tester/registry.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/telemetry.jsonl\", \"b\": \"data/tester/t0_frozen.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/telemetry.jsonl\", \"b\": \"data/tester/t0_parity.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/telemetry.jsonl\", \"b\": \"data/tester/t1_state.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/tester/telemetry.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  },
+  "{\"a\": \"data/trials/kc4_pool.jsonl\", \"kind\": \"implies\", \"then\": \"result_summary\", \"when\": \"retrospective\"}": {
+   "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
+   "on": "2026-10-02"
+  }
+ }
+}
