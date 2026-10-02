@@ -1,0 +1,11 @@
+creation charge, bps round trip: default 11.02 class {'crypto': 160.0, 'forex': 4.0}
+  AIQUY.US      ibkr    share px (unadjusted close, ohlcv cache) 38.0  registry RT bps @1k/2.4k/10k: ['   23.85', '   19.77', '   18.69']  creation charges 11.02
+  AMD.US        ibkr    share px (unadjusted close, ohlcv cache) 459.61  registry RT bps @1k/2.4k/10k: ['    7.51', '    3.43', '    1.21']  creation charges 11.02
+  ATEYY.US      ibkr    share px (unadjusted close, ohlcv cache) 215.5  registry RT bps @1k/2.4k/10k: ['   63.51', '   59.43', '   57.21']  creation charges 11.02
+  BTC-USD       kraken  share px (unadjusted close, ohlcv cache) None  registry RT bps @1k/2.4k/10k: ['  160.00', '  160.00', '  160.00']  creation charges 160.00
+  CHFSGD.FOREX  ibkr    share px (unadjusted close, ohlcv cache) None  registry RT bps @1k/2.4k/10k: ['   81.35', '   34.69', '    9.35']  creation charges 4.00
+  CHFZAR.FOREX  ibkr    share px (unadjusted close, ohlcv cache) None  registry RT bps @1k/2.4k/10k: ['   41.71', '   18.38', '    5.71']  creation charges 4.00
+  CHRW.US       ibkr    share px (unadjusted close, ohlcv cache) 152.84  registry RT bps @1k/2.4k/10k: ['    8.29', '    4.20', '    1.99']  creation charges 11.02
+  ISUS          ibkr    share px (unadjusted close, ohlcv cache) None  registry RT bps @1k/2.4k/10k: ['   56.00', '   40.83', '   32.60']  creation charges 11.02
+  MXNZAR.FOREX  ibkr    share px (unadjusted close, ohlcv cache) None  registry RT bps @1k/2.4k/10k: ['   46.40', '   23.07', '   10.40']  creation charges 4.00
+  XRP-USD       kraken  share px (unadjusted close, ohlcv cache) None  registry RT bps @1k/2.4k/10k: ['  160.00', '  160.00', '  160.00']  creation charges 160.00

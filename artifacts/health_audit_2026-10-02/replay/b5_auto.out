@@ -1,0 +1,46 @@
+kc4_pool(REGISTERED)                 rows=79175   scalar fields=['basis', 'cluster_id', 'date', 'event', 'family', 'held_out_batch_id', 'instrument_bar_size', 'regime_label', 'result_summary', 'retrospective', 'strategy_id', 'trial_id', 'trial_type']
+bg_judged                            rows=5145    scalar fields=['batch_id', 'effective_trials', 'family', 'final_pass', 'g1_state', 'g2_creation_score', 'g3', 'g3_in_sample', 'g3_out_of_sample', 'g3_reason', 'holdout_note', 'instrument', 'interval', 'judgement', 'kc1_benchmark_met', 'kc1_ratio', 'kc4_pass', 'kc4_spa_p', 'run_on', 'screening_note', 'strategy_id']
+bg_progress                          rows=170701  scalar fields=['cell', 'family', 'outcome', 'tier']
+tester/registry                      rows=15      scalar fields=['bucket_of_origin', 'family', 'instrument', 'interval', 'membership_version', 'scorecard_status', 'source_batch', 'spec_hash', 'strategy_id', 'verified_on']
+tester/t0_frozen                     rows=15      scalar fields=['family', 'instrument', 'spec_hash', 'strategy_id']
+tester/t1_state(last row per id)     rows=15      scalar fields=['equity', 'held', 'hold_px', 'last_date', 'pending', 'strategy_id', 'trades_this_step']
+targeting_table                      rows=120     scalar fields=['asset_class', 'bucket_id', 'bucket_weight', 'index_value', 'instrument', 'patch_id', 'pin_reason', 'pinned', 'rank_basis', 'recorded_on', 'screen_ref', 'screen_status', 'venue']
+bg_data_gate                         rows=640     scalar fields=['_key', 'cells', 'ready', 'tradeable_basis', 'turnover_basis', 'use']
+
+PAIRS WITH A DISCOVERED KEY (store A, store B, key, field): joined rows, agreeing, first disagreement
+  kc4_pool(REGISTERED) ~ bg_judged on strategy_id: field family                 joined 5145   agree 2337   (0.454)  <-- DISAGREE ('S-BG-7903', 'rsi_reversion', 'stoch_rsi')
+  kc4_pool(REGISTERED) ~ tester/registry on strategy_id: field family                 joined 15     agree 10     (0.667)  <-- DISAGREE ('S-BG-7903', 'rsi_reversion', 'stoch_rsi')
+  kc4_pool(REGISTERED) ~ tester/t0_frozen on strategy_id: field family                 joined 15     agree 10     (0.667)  <-- DISAGREE ('S-BG-7903', 'rsi_reversion', 'stoch_rsi')
+  bg_judged ~ tester/registry on strategy_id: field family                 joined 14     agree 14     (1.000) 
+  bg_judged ~ tester/registry on strategy_id: field instrument             joined 14     agree 14     (1.000) 
+  bg_judged ~ tester/registry on strategy_id: field interval               joined 12     agree 12     (1.000) 
+  bg_judged ~ tester/t0_frozen on strategy_id: field family                 joined 14     agree 14     (1.000) 
+  bg_judged ~ tester/t0_frozen on strategy_id: field instrument             joined 14     agree 14     (1.000) 
+  tester/registry ~ tester/t0_frozen on strategy_id: field family                 joined 15     agree 15     (1.000) 
+  tester/registry ~ tester/t0_frozen on strategy_id: field instrument             joined 15     agree 15     (1.000) 
+  tester/registry ~ tester/t0_frozen on strategy_id: field spec_hash              joined 15     agree 15     (1.000) 
+  tester/registry ~ tester/t0_frozen on spec_hash: field family                 joined 15     agree 15     (1.000) 
+  tester/registry ~ tester/t0_frozen on spec_hash: field instrument             joined 15     agree 15     (1.000) 
+  tester/registry ~ tester/t0_frozen on spec_hash: field strategy_id            joined 15     agree 15     (1.000) 
+
+STORE PAIRS WITH NO DISCOVERABLE JOIN KEY (and the field names they nonetheless share):
+  kc4_pool(REGISTERED) ~ bg_progress: shared names ['family']
+  kc4_pool(REGISTERED) ~ targeting_table: shared names []
+  kc4_pool(REGISTERED) ~ bg_data_gate: shared names []
+  bg_judged ~ bg_progress: shared names ['family']
+  bg_judged ~ targeting_table: shared names ['instrument']
+  bg_judged ~ bg_data_gate: shared names []
+  bg_progress ~ tester/registry: shared names ['family']
+  bg_progress ~ tester/t0_frozen: shared names ['family']
+  bg_progress ~ tester/t1_state(last row per id): shared names []
+  bg_progress ~ targeting_table: shared names []
+  bg_progress ~ bg_data_gate: shared names []
+  tester/registry ~ targeting_table: shared names ['instrument']
+  tester/registry ~ bg_data_gate: shared names []
+  tester/t0_frozen ~ targeting_table: shared names ['instrument']
+  tester/t0_frozen ~ bg_data_gate: shared names []
+  tester/t1_state(last row per id) ~ targeting_table: shared names []
+  tester/t1_state(last row per id) ~ bg_data_gate: shared names []
+  targeting_table ~ bg_data_gate: shared names []
+
+store pairs examined: 28; with a key: 6; without: 18; field comparisons run: 14

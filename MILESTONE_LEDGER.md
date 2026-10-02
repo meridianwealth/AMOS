@@ -59826,3 +59826,135 @@ done here; the opportunity replay's own inputs moved. Noted rather than claimed.
 
 **No test regressed.** The 9 pins added here all pass, and c34 reads GREEN on
 the live store.
+
+## Addendum 496 — THE HEALTH CHECKER AUDITED AGAINST v10, AGAINST THE CREATION-LOOP FAULT LOG, AND AGAINST ITS OWN FIX DESIGN: most of v8-v10 is tested code with no live caller, the checker caught 2 of 76 logged faults, and a seventeen-component fix design held on 8 of 63 claims once it was attacked — so the build order filed here is the small one that survived (2026-10-02)
+
+### 1. WHAT WAS ASKED
+
+Hussain, 2026-10-01, in session: *"look at and read the most recent health
+checker design which is v10 and compare it against the code we've built for it
+and confirm it's doing what its intended to do."* Then the creation-loop fault
+log in vault `05-build/open-items.md` as the example of what must be caught,
+and on 2026-10-02: *"write me step by step build order on what you will do to
+close these gaps, wire everything that needs to be wired and make sure our
+health checker checks and reports everything properly. do what research you
+need to do and solve the rulings and decisions yourself."*
+
+This addendum is the RECORD act (register row `I01 HC-RECORD`). It builds
+nothing. The reasoning is in vault `05-build/health-checker-closure-build-order.md`
+and the evidence is under `artifacts/health_audit_2026-10-02/`.
+
+### 2. THE AUDIT — v10 AGAINST THE CODE AND THE LIVE RUN
+
+The nightly and the watcher run every night and a real core measures real
+things. It is not confirmed that the checker does what v10 intends.
+
+- **Built is not wired.** An import map over `adaptive_apex/`, `scripts/` and
+  `tools/` finds no live importer for `adaptive_apex/health/tester_scoring.py`,
+  `experiment_gate.py`, `interface_questions.py`, `gate_measurement.py`,
+  `detector_gate.py`, `class_maturity.py` or `adaptive_apex/health/checkers/double_loop.py`, and
+  only design simulations import `adaptive_apex/health/diagnostics.py`, `adversarial_judge.py`,
+  `decision_quality.py`, `closure_migration.py` and `prediction_pipeline.py`.
+  Addendum 252 recorded "READY - v10 built" on modules and planted tests.
+- **A RED stops nothing.** `adaptive_apex/health/authority.py`'s `effective_outcome` and
+  `estate_outcome` have no caller; no loop reads a health store.
+- **Live paths are fed stand-ins.** `scripts/run_health_checker.py` drills
+  `_toy_gate`, grounds one hard-coded citation, and calls
+  `constraint_receipt(run_on, [])`.
+- **Reads were capped at the head of the file** — `for i, line in enumerate(fh):`
+  with a break at the limit in `adaptive_apex/health/monitors.py` (partly
+  repaired by addendum 482).
+- **A test writes the live store.** `tests/test_health_third_sweep.py` opens
+  `health_root="data/health"`.
+- **A RED-grade result was reported as "could not run"** on three nights:
+  `capability_receipt` refuses RED and `guarded` turns the refusal into a
+  limitation line with no receipt.
+
+The 523 health tests all pass; they test the library.
+
+### 3. THE CHECKER AGAINST THE 76 LOGGED FAULTS, FROM ITS OWN RECEIPTS
+
+Caught and filed: 2 (CL-12, CL-54). Symptom raised, cause not found: 3
+(CL-14, CL-15, CL-55). Reported GREEN while faulty: 17. Never looked at: 54.
+Dealt with: none.
+
+### 4. THE FIRST FIX DESIGN WAS OVERCLAIMED, AND THE RATCHET SAID SO
+
+A seventeen-component design was drawn from outside literature. Hussain asked
+whether it had been triangulated; it had not. Three legs were then run: the
+design reconciled against v10, the code and this ledger; every "would catch"
+claim attacked, with a prototype replayed read-only on the real stores; and an
+independent review on a different model given the design alone.
+
+**Of 63 claims, 8 held as designed, 9 were already measured by hand, 26 held
+only with a named addition, 20 failed.** Fourteen of the seventeen components
+were things v10 already rules and codes. Five design sentences contradicted
+this ledger: zero tolerance (addendum 451), a declared maximum age (423), a
+hand-written design map (465), a permanent nightly RED (H9), a headline number
+(H44).
+
+What survived, each measured: a three-state door tally with "value equals its
+own threshold" (one flag on the real record, the right one); verdict replay;
+a registry field blank on every row; function-level static reach; a
+newer-input check; two-owner agreement on shared keys (three hits, all CL-30,
+no false alarms). Blind, the constant-field rule was 72% false alarms, so it
+runs on derived scopes only.
+
+### 5. FAULTS FOUND IN PASSING, NOW IN THE FAULT LOG
+
+Ten rows were appended to the fault log after its last row, and nine existing
+rows carry a dated correction. Verified by hand in the code or stores:
+`cluster_id` populated on 0 of 158,812 trial rows; a final pass whose KC1
+record stores PASSED against a value of -810.30 and a threshold of 1.0; every
+one of 18,598 spawn registrations frozen as tier known_known because
+`origin="mechanism-cited"` is a literal; the Faber hypothesis stamped as
+origin reference on known-unknown spawns; the allocator's arm key keeping the
+vendor; three health monitors reading `universe_u-2026-09-04.json`; the
+planted harness rewriting the live lag file because
+`LIVE_LAG = STATE / "bg_regime_lag_live.json"` is bound at import; and the
+closure walker's `FIRST_PARTY = "adaptive_apex"` leaving
+`scripts/run_specifications.py` out of the creation daemon's watch set.
+
+Corrections to the log itself: `main()` is 615 lines, not 1,496; the "passes
+noise more than real candidates" inversion is not reproduced by the driven
+judge; the 22.8% peeking figure describes a significance test, while the
+tester's gate is a precision criterion; and this ledger carries two addenda
+numbered 454.
+
+### 6. THE BUILD ORDER
+
+Thirty register rows, `I01` to `I30`, in six stages: record; repair the
+checker's own faults; wire what v10 ruled and built; five small rules, each
+through the never-called detector-change gate; the sealed-plant judge harness
+on a schedule; findings that act. The last row is a request to the creation
+track, because about twenty faults are invisible until the loop stores what a
+check would need.
+
+### 7. WHAT THIS DOES NOT CLAIM
+
+- Reviewer verdicts on the 20 failed claims were re-checked by hand for the
+  most consequential ones, not for all.
+- The 71 "constant by design" labels in the replay are one reading.
+- Detection delay was not measured; nothing was replayed against history by date.
+- Four of five reviewers ran on the author's model family.
+- One literature source, the Google dead-code article, was not opened by hand.
+
+RULINGS: three given by Hussain on 2026-10-02 — a finding may stop a loop
+("1. yes"); repairing the checker and wiring v10 is finishing v10, not a new
+fold ("2. finishing v10"); the dominant-share threshold was delegated ("3.
+research and recommend"). **Fifteen decisions are SELF-RESOLVED by Claude
+under his delegation quoted in section 1 and read as self-resolved until his
+confirm**; each is listed with its basis in the build order's section 6. The
+load-bearing ones: no dominant-share threshold (AUC 0.415 on the estate's own
+labelled flags, inside the no-information band); non-observation samples are
+removed from the liveness baselines by a recorded act; WIRED means reach by
+call and a test pin becomes its own lower grade; every new rule is AMBER-only
+under H12; runtime recorders, a hand design map, a permanent RED and a headline
+number are not built.
+
+FILES. `artifacts/health_audit_2026-10-02/` (the audit, the literature
+research, the ratchet result, the dominant-share study, the replay and probe
+scripts); `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/health-checker-closure-build-order.md` (new);
+vault `05-build/open-items.md` (register rows `I01`-`I30`, ten fault rows, nine
+dated corrections).

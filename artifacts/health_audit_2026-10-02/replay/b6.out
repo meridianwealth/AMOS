@@ -1,0 +1,80 @@
+run at (UTC): 2026-10-02T12:12:33+00:00
+==================== S1 cache sidecars: data/cache/*_daily.provenance.json  (CL-62, CL-72)
+   sidecars                                                                1059  (1.000)
+   C3 observed time has no time-of-day                                     1059  (1.000)
+   C6 no field distinguishing origin time from observed time by NAME       1059  (1.000)
+   C4 last bar date == fetched_on (bar not provably closed)                 472  (0.446)
+   C4b csv last bar date == day the file was written (UTC)                  435  (0.411)
+   C4d bar OPEN at write time under the declared close                      151  (0.143)
+   C4c csv last bar date == today (bar open NOW for a 24h market)            75  (0.071)
+   C5 fresh by fetched_on (<=1d) but data last bar >4d old                  103  (0.097)
+   C4d last==write day, suffix has NO declared close (undecidable)           35  (0.033)
+   C4d bar closed at write time under the declared close                    249  (0.235)
+   C2 fetched_on != file mtime date (UTC)                                    37  (0.035)
+   by symbol suffix (n, C4 last==fetched_on, C4b last==write day, C4c last==today):
+      .US       n=453  C4=205  C4b=185  C4c=0    open-at-write=0    closed-at-write=185  undeclared=0
+      .CC       n=353  C4=79   C4b=79   C4c=40   open-at-write=79   closed-at-write=0    undeclared=0
+      .FOREX    n=157  C4=148  C4b=136  C4c=35   open-at-write=72   closed-at-write=64   undeclared=0
+      .TO       n=24   C4=11   C4b=8    C4c=0    open-at-write=0    closed-at-write=0    undeclared=8
+      .SW       n=12   C4=10   C4b=10   C4c=0    open-at-write=0    closed-at-write=0    undeclared=10
+      .AU       n=10   C4=10   C4b=8    C4c=0    open-at-write=0    closed-at-write=0    undeclared=8
+      .LSE      n=9    C4=3    C4b=3    C4c=0    open-at-write=0    closed-at-write=0    undeclared=3
+      .AS       n=3    C4=1    C4b=1    C4c=0    open-at-write=0    closed-at-write=0    undeclared=1
+      .PA       n=2    C4=1    C4b=1    C4c=0    open-at-write=0    closed-at-write=0    undeclared=1
+      .CO       n=2    C4=2    C4b=2    C4c=0    open-at-write=0    closed-at-write=0    undeclared=2
+      .XETRA    n=2    C4=2    C4b=2    C4c=0    open-at-write=0    closed-at-write=0    undeclared=2
+   fetched_on - last (days): {'1': 450, '0': 472, '2-4': 29, '>30': 107, '5-30': 1}
+   sample C4 ('0G-USD.CC', {'symbol': '0G-USD.CC', 'vendor': 'EODHD', 'field': 'close', 'fetched_on': '2026-10-02', 'bars': 376, 'first': '2025-09-22', 'last': '2026-10-02', 'note': 'disposable cache of an API fetch (addendum 132); delete freely, it refetches on demand'})
+   sample C4d-CC ('0G-USD.CC', 'last', '2026-10-02', 'written', '2026-10-02T08:29+00:00')
+   sample C5 ('A-USD.CC', '2026-10-02', '2024-12-09')
+   sample C4d-FOREX ('AUDCAD.FOREX', 'last', '2026-10-02', 'written', '2026-10-02T03:36+00:00')
+   sample C2 ('VLTO.US', '2026-10-01', '2026-10-02T00:00+00:00')
+   cache csv files: 3087; without a sidecar: 0 []
+-- intraday sidecars: is the last cached bar still open at write time?
+      sample 1h 0G-USD.CC: last bar stamp 2026-10-02 08:00 UTC, vendor binance-public-klines, file written 2026-10-02T08:29+00:00
+      sample 1h EURJPY.FOREX: last bar stamp 2026-10-02 02:00 UTC, vendor eodhd-intraday, file written 2026-10-02T02:58+00:00
+   1h: {'n': 948, 'observed time is a date only': 948, 'last bar open+interval > file write time (bar still open when cached)': 228, '  open, suffix .CC': 226, '  open, suffix .FOREX': 2}
+      sample 15m 0G-USD.CC: last bar stamp 2026-10-02 08:15 UTC, vendor binance-public-klines, file written 2026-10-02T08:29+00:00
+   15m: {'n': 946, 'observed time is a date only': 946, 'last bar open+interval > file write time (bar still open when cached)': 226, '  open, suffix .CC': 226, 'last bar stamp AFTER the write time': 1}
+==================== S2 bg_progress.jsonl (CL-69)
+   rows 170701
+   E1 no event-time field                                                 170701  (1.000)
+   E2 no observed-time field                                              170701  (1.000)
+   E3 no join key (strategy_id / trial_id / batch_id / run_id / seq)      170701  (1.000)
+   (info) a date is embedded in the cell id string                        111000  (0.650)
+==================== S3 bg_run.log (CL-69)
+   non-blank lines 6159
+   E1 no time on the line at all                                            6159  (1.000)
+   (info) carries a strategy id                                             4241  (0.689)
+==================== S4 judged rows bg_passes+bg_failures (CL-49)
+   rows 5145
+   required field sharpe             present on     0 rows (0.000)
+   required field n                  present on  2285 rows (0.444)
+   required field skew               present on     0 rows (0.000)
+   required field kurtosis           present on     0 rows (0.000)
+   required field max_dd             present on     0 rows (0.000)
+   required field time_under_water   present on     0 rows (0.000)
+   required field hit_ratio          present on     0 rows (0.000)
+   required field avg_win            present on     0 rows (0.000)
+   required field avg_loss           present on     0 rows (0.000)
+   required field holding_period     present on     0 rows (0.000)
+   (n is recoverable as g1_door_values.sample_sufficiency.value on 1994 rows (0.388) -- under another name)
+   run_on format mix (the only time field): {'date': 2589, 'date hh:mm': 2556}
+==================== S5 aux series under artifacts/ (CL-10)
+   onchain_series_raw.csv     last data date 2026-08-25 age 38d; file mtime 2026-08-25; provenance sidecar: False; files naming it: ['scripts/run_specifications.py:reads']
+   breadth_series_raw.csv     last data date 2026-08-24 age 39d; file mtime 2026-08-25; provenance sidecar: False; files naming it: ['scripts/build_breadth_series.py:WRITES?', 'scripts/run_specifications.py:reads']
+   etf_volume_raw.csv         last data date 2026-08-24 age 39d; file mtime 2026-08-25; provenance sidecar: False; files naming it: ['scripts/run_specifications.py:reads']
+   leader_prices_raw.csv      last data date 2026-08-25 age 38d; file mtime 2026-08-25; provenance sidecar: False; files naming it: ['scripts/run_specifications.py:reads']
+==================== time-field spellings and store census
+   time-like field names (first 20,000 rows of each jsonl sampled for NAMES only):
+      date             ['kc4_pool.jsonl']
+      ended_at         ['runs.jsonl']
+      generated_on     ['targeting_table.json']
+      last_date        ['t1_state.jsonl']
+      run_on           ['bg_data_gate.json', 'bg_failures.jsonl', 'bg_hunt_allocation.jsonl', 'bg_passes.jsonl', 'bg_proposals.jsonl']
+      started_at       ['runs.jsonl']
+      t                ['chain.jsonl', 'runs.jsonl']
+      verified_on      ['registry.jsonl']
+   persisted stores under data/ (excluding cache and backtests), by top directory: {'.': 8, 'batches': 6, 'calibration': 1, 'compliance': 5, 'daemon': 6, 'forward': 15, 'health': 51, 'infra_validation': 6, 'loop_state': 19, 'markets': 8, 'plants': 116, 'prospecting': 49, 'receipts': 1, 'runs': 6, 'specifications': 2, 'tester': 19, 'trials': 2} total 320
+   pool `date` format mix:
+      {'other:NNNN-NN-NNb': 109, 'date': 100313, 'date hh:mm': 58033}

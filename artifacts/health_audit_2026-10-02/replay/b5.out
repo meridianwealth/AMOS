@@ -1,0 +1,83 @@
+============================== PAIR 1  family: kc4_pool vs judged rows vs tester registry (CL-30)
+pool spawn registrations (trial_id == strategy_id): 18556 duplicates 0
+judged rows 5145; join key strategy_id; found in pool: 5145 (1.0000)
+disagreeing rows: 2808 of 5145 joined (0.5458)
+judged families: 16; families with ANY disagreement: 10; families disagreeing on EVERY joined row: 10
+   judged family ma_crossover       -> pool family ma_cross           rows 845 of 845
+   judged family divergence         -> pool family stretch_reversion  rows 383 of 383
+   judged family log_corridor       -> pool family stretch_reversion  rows 363 of 363
+   judged family stoch_rsi          -> pool family rsi_reversion      rows 297 of 297
+   judged family bollinger_squeeze  -> pool family breakout           rows 246 of 246
+   judged family macd               -> pool family ma_cross           rows 215 of 215
+   judged family hull_ma            -> pool family ma_cross           rows 193 of 193
+   judged family vcp                -> pool family breakout           rows 172 of 172
+   judged family martingale_dca     -> pool family stretch_reversion  rows 54 of 54
+   judged family dead_cat           -> pool family stretch_reversion  rows 40 of 40
+   families agreeing on every row: ['breakout', 'ma_cross', 'rsi_reversion', 'seasonality', 'stretch_reversion', 'ts_momentum']
+tester registry rows 15; t0_frozen rows 15
+   S-BG-0238    pool=breakout           bg_judged=breakout         tester=breakout         t0=breakout
+   S-BG-0239    pool=ma_cross           bg_judged=ma_cross         tester=ma_cross         t0=ma_cross
+   BH-ISUS-001  pool=buy_and_hold       bg_judged=None             tester=buy_and_hold     t0=buy_and_hold  <-- DISAGREE
+   S-BG-7669    pool=stretch_reversion  bg_judged=stretch_reversion tester=stretch_reversion t0=stretch_reversion
+   S-BG-7685    pool=stretch_reversion  bg_judged=stretch_reversion tester=stretch_reversion t0=stretch_reversion
+   S-BG-7900    pool=stretch_reversion  bg_judged=stretch_reversion tester=stretch_reversion t0=stretch_reversion
+   S-BG-7903    pool=rsi_reversion      bg_judged=stoch_rsi        tester=stoch_rsi        t0=stoch_rsi  <-- DISAGREE
+   S-BG-8878    pool=ma_cross           bg_judged=ma_cross         tester=ma_cross         t0=ma_cross
+   S-BG-10385   pool=breakout           bg_judged=breakout         tester=breakout         t0=breakout
+   S-BG-10696   pool=stretch_reversion  bg_judged=divergence       tester=divergence       t0=divergence  <-- DISAGREE
+   S-BG-10924   pool=ma_cross           bg_judged=macd             tester=macd             t0=macd  <-- DISAGREE
+   S-BG-11265   pool=rsi_reversion      bg_judged=rsi_reversion    tester=rsi_reversion    t0=rsi_reversion
+   S-BG-12567   pool=ma_cross           bg_judged=ma_crossover     tester=ma_crossover     t0=ma_crossover  <-- DISAGREE
+   S-BG-14325   pool=rsi_reversion      bg_judged=stoch_rsi        tester=stoch_rsi        t0=stoch_rsi  <-- DISAGREE
+   S-BG-15164   pool=stretch_reversion  bg_judged=stretch_reversion tester=stretch_reversion t0=stretch_reversion
+   tester-registry strategies with a three-way disagreement: 6 of 15
+   fault-log example S-BG-10924 pool ma_cross / judged macd / tester macd
+   fault-log example S-BG-7903 pool rsi_reversion / judged stoch_rsi / tester stoch_rsi
+   fault-log example S-BG-12567 pool ma_cross / judged ma_crossover / tester ma_crossover
+   fault-log example S-BG-10696 pool stretch_reversion / judged divergence / tester divergence
+-- bg_progress join probe
+   progress keys: {'cell': 170701, 'outcome': 170701, 'tier': 17242, 'family': 17242, 'refusal': 18293}
+   cell "|"-part counts: {1: 822, 0: 58879, 2: 19702, 3: 91298}
+   progress rows with outcome "judged*": 5568; distinct cell ids among them: 5568; judged rows on file: 5145
+   composite (instrument, family, interval, run_on) over judged rows: 5145 distinct for 5145 rows; collisions: 0
+   judged rows reachable from a progress cell id by a GUESSED composite spelling: 1770 of 5145
+-- pilot record (CL-37/38): what the store holds
+   pilot resolutions by kind: {'kill: completed < minimum': 11335, 'continue': 5624, 'refused': 1569, 'kill: other': 19}
+   "N completed trades against a minimum of 30": n=11335 median N=17 p25=14 p75=25 share N in [10,23]=0.624 share N>=15=0.727
+============================== PAIR 2/3  cost: creation constant vs registry (CL-17), passes vs priceable (CL-06)
+   creation constants (AST-parsed, not imported): {'CLASS_COST': {'crypto': 160.0, 'forex': 4.0}, 'DEFAULT_COST': 0.001102} | DEFAULT_COST bps RT = 11.02
+   registry: 15 schedules over 10 instruments: ['AIQUY.US', 'AMD.US', 'ATEYY.US', 'BTC-USD', 'CHFSGD.FOREX', 'CHFZAR.FOREX', 'CHRW.US', 'ISUS', 'MXNZAR.FOREX', 'XRP-USD']
+   judged instruments: 773 distinct; exact id match to a registry instrument: 7 ['AIQUY.US', 'AMD.US', 'ATEYY.US', 'CHFSGD.FOREX', 'CHFZAR.FOREX', 'CHRW.US', 'MXNZAR.FOREX']; match only after stripping a vendor suffix (a GUESSED key): 2 ['BTC-USD.CC', 'XRP-USD.CC']
+   judged ROWS on an instrument with no registry schedule under either spelling: 5030 of 5145
+   PASSES: 22 rows over 12 distinct instruments; priceable 7 ['AIQUY.US', 'AMD.US', 'ATEYY.US', 'CHFSGD.FOREX', 'CHFZAR.FOREX', 'CHRW.US', 'MXNZAR.FOREX']; NOT priceable 5 ['009150.KO', 'ABBN.SW', 'DPLM.LSE', 'MCK.US', 'PSO.US']
+   record owner 2 (t2_status.json): 5 of 15 strategies REFUSED "cost dial ABSENT": {'S-BG-10385': '009150.KO', 'S-BG-12567': 'DPLM.LSE', 'S-BG-14325': 'MCK.US', 'S-BG-15164': 'PSO.US', 'S-BG-8878': 'ABBN.SW'}
+   registry round trip, bps, as of today, at USD 1,000 / 10,000 (share price from nothing -> ABSENT if required):
+      AIQUY.US       ibkr    RT@1k=CostRegistryMisuse: USEQ_AIQUY_IBKR_TIERED_INTERIM_UNMEASURED@1 prices per share  RT@10k=CostRegistryMisuse: USEQ_AIQUY_IBKR_TIERED_INTERIM_UNMEASURED@1 prices per share
+      AMD.US         ibkr    RT@1k=CostRegistryMisuse: USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 prices per share:   RT@10k=CostRegistryMisuse: USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 prices per share: 
+      ATEYY.US       ibkr    RT@1k=CostRegistryMisuse: USEQ_ATEYY_IBKR_TIERED_INTERIM_UNMEASURED@1 prices per share  RT@10k=CostRegistryMisuse: USEQ_ATEYY_IBKR_TIERED_INTERIM_UNMEASURED@1 prices per share
+      BTC-USD        kraken  RT@1k=160.0  RT@10k=160.0
+      CHFSGD.FOREX   ibkr    RT@1k=81.35  RT@10k=9.35
+      CHFZAR.FOREX   ibkr    RT@1k=41.71  RT@10k=5.71
+      CHRW.US        ibkr    RT@1k=CostRegistryMisuse: USEQ_CHRW_IBKR_TIERED_INTERIM_UNMEASURED@1 prices per share:  RT@10k=CostRegistryMisuse: USEQ_CHRW_IBKR_TIERED_INTERIM_UNMEASURED@1 prices per share:
+      ISUS           ibkr    RT@1k=56.0  RT@10k=32.6
+      MXNZAR.FOREX   ibkr    RT@1k=46.4  RT@10k=10.4
+      XRP-USD        kraken  RT@1k=160.0  RT@10k=160.0
+============================== PAIR 4  t1_state rows vs distinct bar-dates (CL-08)
+   t1_state keys: {'strategy_id': 7328, 'held': 7328, 'hold_px': 7328, 'equity': 7328, 'last_date': 7328, 'pending': 7328, 'trades_this_step': 7328}
+   strategy      rows bar-dates eq-changes  ratio   t2 evidence string
+   S-BG-0238      781        17         16   45.9   (16 informative of 780 steps)
+   S-BG-0239      780        17         17   45.9   (17 informative of 779 steps)
+   BH-ISUS-001    779        17         17   45.8   (17 informative of 778 steps)
+   S-BG-8878      555        14         13   39.6   None
+   S-BG-7669      554        16         15   34.6   (15 informative of 553 steps)
+   S-BG-7685      554        16          4   34.6   (4 informative of 553 steps)
+   S-BG-7900      554        18          8   30.8   (8 informative of 553 steps)
+   S-BG-7903      554        18         10   30.8   (10 informative of 553 steps)
+   S-BG-10385     377         7          5   53.9   None
+   S-BG-10696     375         9          0   41.7   374 steps, 0 informative
+   S-BG-10924     373         9          7   41.4   (7 informative of 372 steps)
+   S-BG-11265     365         8          0   45.6   364 steps, 0 informative
+   S-BG-12567     296         8          7   37.0   None
+   S-BG-14325     232         6          5   38.7   None
+   S-BG-15164     199         4          0   49.8   None
+   total rows 7328, total distinct bar-dates 184, oversampling 39.8x
