@@ -61623,3 +61623,41 @@ module's own words: the form counts a break as *"a row BEYOND the other side's
 extreme"* (`adaptive_apex/health/store_invariants.py`). The citation tests
 re-run green after the correction; no other test touched by this act failed,
 and no second full run was made — stated, not hidden.
+
+*Dated note under addendum 497, 2026-10-02, appended by the OTHER session in
+this tree - an INDEPENDENT reproduction, not a new claim:*
+
+Hussain asked this session to wire `G09`'s second half. **It was already built
+and committed** (addendum 497) while this session was running the gate sweep, so
+nothing was built twice - the standing rule held (`CLAUDE.md`: *"CHECK WHAT
+EXISTS BEFORE YOU BUILD"*), and the check was `grep` on `loop_background.py`
+before a line was written.
+
+Instead, 497's central numbers were re-derived here through `publish_cost_blocks`
+from a separate process, and they reproduce exactly:
+
+      blocks published        120   (105 with a cost, 15 declared None)
+      round trip          min 160.24  median 193.66  max 13,373.70 bps
+      dearer than 160.00                          105 of 105 (100.0%)
+
+Three details confirmed beyond the headline, each of which could have been the
+quiet failure instead:
+
+  * **the 15 absent carry `round_trip: None`, never 0.0** - they are European
+    equities at `ibkr` (`SU.PA`, `AI.PA`, `ASM.AS`, `ASML.AS`), the entitlement
+    wall 497 names, and a zero there would have read as a free instrument;
+  * **the block index is keyed on `(instrument, venue)`**, not on a bare
+    instrument name - the same venue-qualified identity
+    `cost_coverage.measured_index` uses, so a cost cannot be taken from the
+    wrong venue;
+  * **`research/cost_abstain.py` now has three callers** (`cost_coverage.py`
+    twice, `loop_background.py:1431`). 497 recorded that it had *"NO CALLER
+    ANYWHERE outside its own test"* when that session began, which was true -
+    this session built it the same day and left it unwired, and 497 wired it.
+
+**The two sessions composed rather than collided**, which is worth recording
+because the opposite was the risk: 497 rests on `MEASURED` being strictly junior
+to `PRICED` (addendum 487), on `fold_samples` retaining the dispersion (485),
+and on `can_answer_r6 = 38` (487) - and its own independent `measured_band` run
+returned 38 resolved and 67 unresolved, matching that figure from the other
+direction.
