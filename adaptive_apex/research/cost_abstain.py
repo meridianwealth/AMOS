@@ -198,20 +198,44 @@ def cost_verdict(*, edge_bps: float, band) -> CostVerdict:
                      "unresolved width is NOT a width of zero (addendum 485)"))
 
     lo = float(band.best_case_bps)
-    hi = float(band.worst_case_bps)
+    # `G31 CP-COVERAGE-CONSUMERS` (2026-10-02): the BOUND, not `worst_case_bps`.
+    #
+    # **The audit's finding.** Two band types reach this function through one
+    # duck-typed interface and meant different things by `worst_case_bps`:
+    # `MeasuredBand` returns `point +` half the observed RANGE, while
+    # `cost_surface.CostBand` returns `point + u_c`, a 1-sigma dispersion
+    # covering 57.7% of a rectangular range. So the same comparison applied two
+    # strictnesses depending on which object arrived, and nothing said so — a
+    # cell evaluated against a `CostBand` was PASSED whenever its edge cleared
+    # a 57% interval.
+    #
+    # A band must now DECLARE its bound. There is no fallback to
+    # `worst_case_bps`: a band that cannot say what its bound is cannot be
+    # decided against, and guessing is how the asymmetry got in.
+    try:
+        hi = float(band.bound_bps)
+        basis = str(band.bound_basis)
+    except AttributeError as exc:
+        raise CostAbstainMisuse(
+            f"the band does not declare `bound_bps` and `bound_basis`: {exc}. "
+            f"A gate comparing an edge to a cost needs to know WHETHER the "
+            f"figure it compares against is a coverage bound or a 1-sigma "
+            f"dispersion -- `worst_case_bps` meant both, on two different band "
+            f"types, which is the defect G31 CP-COVERAGE-CONSUMERS repaired.")
     e = float(edge_bps)
     if e > hi:
         return CostVerdict(
             DoorState.PASSED, None, e, lo, hi,
-            basis=(f"edge {e:.4g} bps clears the cost band's WORST case "
+            basis=(f"edge {e:.4g} bps clears the cost band's BOUND "
                    f"{hi:.4g} bps [{lo:.4g}, {hi:.4g}], so it pays on the "
-                   f"pessimistic figure too"))
+                   f"pessimistic figure too. Bound basis: {basis}"))
     if e < lo:
         return CostVerdict(
             DoorState.FAILED, None, e, lo, hi,
             basis=(f"edge {e:.4g} bps is below the cost band's BEST case "
                    f"{lo:.4g} bps [{lo:.4g}, {hi:.4g}], so it cannot pay its "
-                   f"cost on any figure inside the band"))
+                   f"cost on any figure inside the band. Bound basis: "
+                   f"{basis}"))
     return CostVerdict(
         DoorState.CANNOT_EVALUATE, INSIDE_BAND, e, lo, hi,
         basis=(f"NOT SURE — edge {e:.4g} bps is INSIDE its own cost band "
@@ -257,6 +281,39 @@ class MeasuredBand:
             raise CostAbstainMisuse(
                 "the measured band has no width; worst case is undefined")
         return self.point_bps + float(self.width_bps)
+
+    @property
+    def bound_basis(self) -> str:
+        """WHAT `bound_bps` is. `G31 CP-COVERAGE-CONSUMERS` (2026-10-02).
+
+        **Required because this band and `cost_surface.CostBand` disagreed
+        about `worst_case_bps` while sharing its name.** Here the width is
+        `execution/per_instrument_cost.py`'s `quoted_spread_width_bps` =
+        `(max - min) / 2`, HALF THE OBSERVED RANGE, whose own basis string says
+        *"a range at this n is a crude scale estimate and is not a sigma
+        claim"*. There it is a standard uncertainty. One name, two statistics.
+
+        **AND THIS ONE IS BIASED LOW.** For a sample of `n` from a bounded
+        quantity the range has expectation `m(n-1)/(n+1)`, so the half-range
+        understates the true half-width by `(n+1)/(n-1)` — **2.00x at n = 3 and
+        1.18x at n = 12**, both confirmed by simulation against the closed
+        form. The estate holds rows at both. Correcting it is
+        `G33 CP-RANGE-BIAS`; it is NOT done here, because changing a registered
+        width is a cost act and this row is about the INTERFACE.
+        """
+        return ("half the observed range over the sampled walks; a crude "
+                "scale estimate, NOT a sigma, and biased LOW by (n+1)/(n-1) "
+                "- see G33 CP-RANGE-BIAS")
+
+    @property
+    def bound_bps(self) -> float:
+        """The figure a gate may compare a threshold against. `G31`.
+
+        Equal to `worst_case_bps` here, so **the live path's behaviour is
+        unchanged** — a half-range already behaves like a bound. The point of
+        declaring it is that `CostBand` does NOT, and now has to say so.
+        """
+        return self.worst_case_bps
 
 
 def measured_band(row: dict) -> MeasuredBand:

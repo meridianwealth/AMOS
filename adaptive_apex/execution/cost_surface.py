@@ -269,6 +269,36 @@ class CostBand:
                 f"zero width reads as certainty, which is what k exists to stop.")
         return self.point_bps + float(k) * float(self.width.bps)
 
+
+    @property
+    def bound_basis(self) -> str:
+        """WHAT `bound_bps` is, in words. `G31 CP-COVERAGE-CONSUMERS`.
+
+        Required because two band types reach `research/cost_abstain.py`
+        through one duck-typed interface and **they meant different things by
+        `worst_case_bps`**: this one returns `point + u_c`, a 1-sigma
+        dispersion covering 57.7% of a rectangular range, while
+        `cost_abstain.MeasuredBand` returns `point +` HALF THE OBSERVED RANGE,
+        which its own basis string calls *"a crude scale estimate ... not a
+        sigma claim"*. A caller deciding PASS/FAIL against `band.worst_case_bps`
+        was therefore applying two different strictnesses and could not tell.
+        """
+        return (f"GUM JCGM 100:2008 SS6.2.1 expanded uncertainty, "
+                f"k = sqrt(3) = {GUM_K_RECTANGULAR:.4f} over the quadrature "
+                f"u_c; recovers a rectangular input's full half-width")
+
+    @property
+    def bound_bps(self) -> float:
+        """The figure a gate may compare a threshold against. `G31`.
+
+        **NOT `worst_case_bps`.** That returns `point + u_c` and covers 57.7%
+        of a rectangular range (`G27`, simulated at 57.08%/57.43%), so a cell
+        whose edge sat between `point + u_c` and `point + sqrt(3) u_c` was
+        being PASSED on a 57% interval. This is the coverage bound, and every
+        band that reaches a decision must offer one.
+        """
+        return self.coverage_bound_bps()
+
     @property
     def worst_case_floor_bps(self) -> float:
         """`point + the widths we DO have`. **A LOWER BOUND on the worst case.**

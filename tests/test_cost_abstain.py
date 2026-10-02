@@ -35,11 +35,44 @@ BAND = MeasuredBand(point_bps=192.8, width_bps=30.0)      # [162.8, 222.8]
 
 # ---- the three states ---------------------------------------------------
 
-def test_an_edge_above_the_worst_case_passes():
+def test_an_edge_above_the_BOUND_passes():
+    """**Renamed and re-pointed 2026-10-02 (`G31 CP-COVERAGE-CONSUMERS`).**
+
+    ~~`test_an_edge_above_the_worst_case_passes`, asserting the basis says
+    "clears the cost band's WORST case".~~ The property is unchanged — an edge
+    above the bound PASSES — but **the words "worst case" WERE the defect.**
+    Two band types reached `cost_verdict` through one duck-typed interface and
+    meant different things by `worst_case_bps`: `MeasuredBand` returns `point +`
+    half the observed RANGE, `cost_surface.CostBand` returns `point + u_c`, a
+    1-sigma dispersion covering 57.7% of a rectangular range. The comparison
+    applied two strictnesses and nothing said which.
+
+    A band now DECLARES `bound_bps` and `bound_basis`, and the recorded basis
+    names which strictness was applied — so this asserts the bound and the
+    declaration, not the old noun.
+    """
     v = cost_verdict(edge_bps=300.0, band=BAND)
     assert v.state is DoorState.PASSED
     assert v.not_sure is False and v.unmeasured is False
-    assert "clears the cost band's WORST case" in v.basis
+    assert "clears the cost band's BOUND" in v.basis
+    # the record must say WHICH strictness was applied, or the verdict cannot
+    # be audited after the fact
+    assert "Bound basis:" in v.basis
+    assert "half the observed range" in v.basis
+
+
+def test_a_band_that_does_NOT_declare_its_bound_is_REFUSED():
+    """`G31`. There is deliberately no fallback to `worst_case_bps`: a band
+    that cannot say what its bound is cannot be decided against, and guessing
+    is how the asymmetry got in."""
+    class Nameless:
+        resolved = True
+        point_bps = 100.0
+        best_case_bps = 90.0
+        worst_case_bps = 110.0       # present, but says nothing about itself
+
+    with pytest.raises(CostAbstainMisuse, match="does not declare"):
+        cost_verdict(edge_bps=200.0, band=Nameless())
 
 
 def test_an_edge_below_the_best_case_fails():
