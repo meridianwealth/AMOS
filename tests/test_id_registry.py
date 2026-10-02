@@ -151,8 +151,14 @@ def test_a_planted_bare_id_at_an_open_site_is_caught(planted_vault):
         if not line.startswith("|"):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) == 12 and cells[0] == "A01" and cells[1] == "REG-40":
-            cells[1] = "40"
+        # DERIVED from the declared site, not restated: `Order` landed after
+        # `Seq` on 2026-10-02 and both the width and the id's index moved. A
+        # literal 12 and a literal 1 here turned a real probe red for a reason
+        # that had nothing to do with what it probes.
+        ncols = len(ISSUANCE_SITES[0].header)
+        id_col = ISSUANCE_SITES[0].id_column
+        if len(cells) == ncols and cells[0] == "A01" and cells[id_col] == "REG-40":
+            cells[id_col] = "40"
             text[n] = "| " + " | ".join(cells) + " |"
             break
     else:                                                      # pragma: no cover

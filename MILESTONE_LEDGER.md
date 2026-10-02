@@ -60265,3 +60265,157 @@ exists). Re-run alone after the suite: those three files and the citation
 file, 64 tests, all pass; the six governance files that read the ledger and
 the register, 81 tests, all pass. No test this act touched failed, and no
 second full run was made after the re-spelling — stated, not hidden.
+
+## Addendum 499 — **THE REGISTER GAINS A COMPOUNDING `Order` COLUMN, GENERATED**: and the question it was built to answer found **eight live rows reading BLOCKED while every row they name had already finished** — startable, and nothing said so. `Seq` was NOT renumbered: it is the row's identity, cited 37 times in this ledger for `G09` alone. **Five declarations of the register's shape had to move together, each caught by its own guard, and one test had been silently mis-testing** (2026-10-02)
+
+Continues the session of addenda 471 through 497.
+
+Hussain, 2026-10-02: **"maybe go through the register again. add a column which
+marks the ones done as done and then reorder the seq row to make sure whatever we
+do compounds on the next task and lets us finish the register off quicker."**
+
+### TWO DEPARTURES FROM THE ASK, BOTH WITH A REASON
+
+**1. `Seq` IS NOT RENUMBERED, because it is an IDENTITY and not a position.**
+Measured before touching it: `G09` is cited **37 times in this ledger and across
+27 files** under `adaptive_apex/`, `scripts/` and `tests/`; `X18` eight and eight.
+Renumbering to express a new order would orphan every one — the id-collision
+defect addendum 430 paid for, and the reason `tools/id_namespace.py` exists. **So
+the order is a SEPARATE column and `Seq` never moves.**
+
+**2. THERE IS NO `Done` COLUMN, because `Status` already is one.**
+`tools/register.py`'s `_is_settled` already derives done-ness from
+`SETTLED_STATUS`, pinned by its own test. A stored `Done` column would be a
+second source for a fact the register already holds, free to disagree the first
+time one cell is edited and not the other — **R-002's shape, in the file whose
+entire purpose is being the one register.** So `Order` reads `DONE` for a settled
+row and is computed FROM `Status`, which makes disagreement impossible rather
+than merely unlikely; `test_done_ness_is_derived_from_status_and_cannot_disagree`
+asserts it in BOTH directions, because a one-way check would let a settled row
+keep a live number.
+
+### WHAT "COMPOUNDING" WAS MADE TO MEAN
+
+Four rules in precedence, all over the register's OWN declared cells:
+
+      1  UNBLOCK FIRST   a row other rows name as their blocker goes before
+                         them; among ready rows, the one freeing the most
+      2  LOWER TIER      the estate's own priority marker
+      3  STAY IN PLACE   prefer the same workstream as the row just emitted,
+                         so consecutive work reuses its context and tests
+      4  ASK ONCE        a Hussain row surfaces where it first blocks
+
+Ties break on `Seq`, so the plan is DETERMINISTIC — which is what makes
+`--check` mean anything.
+
+### THE FINDING THAT EARNED THE TOOL ITS PLACE
+
+`--freed` asks one question nothing else did: **which live rows are blocked on
+work that has already finished?**
+
+      G20  CP-FX-JUDGE       blocked on G09 (BUILT), G21 (CLOSED)
+      G23  CP-RELOOK         blocked on G09 (BUILT)
+      G24  CP-PROBE          blocked on D01 (BUILT)
+      G28  CP-IMPACT-FORM    blocked on X20 (RESOLVED)
+      X06  CP-J13            blocked on B03 (BUILT)
+      G04  HC-DQ-5b          blocked on B02, D01, D02 (all BUILT)
+      G10  CP-PAPER-SIG      blocked on X18 (CLOSED today)
+      X21  CP-FX-MXNZAR-GRADE blocked on G26, Y06 (both RESOLVED)
+
+**Eight of sixty, startable and not advertised as such.** `G20` and `G23` were
+freed outright by addendum 497 earlier the same day. No amount of reading finds
+these: each row's own cell is accurate and only the CROSS-REFERENCE is stale,
+which is precisely what a tool is for and prose is not.
+
+### FIVE DECLARATIONS OF ONE SHAPE, AND EVERY GUARD FIRED
+
+Adding one column took five coordinated edits. **Each was caught by a check that
+existed to catch it, which is the system working rather than the system
+objecting:**
+
+  1. **the register file** — the column itself, written by `--write`.
+  2. **`id_registry.ISSUANCE_SITES[0].header`** — raised
+     `RegisterShapeChanged`, whose own message gave the route: *"this site's
+     declaration must be re-read against the file, not deleted."*
+     **Its `id_column` moved 1 -> 2 with it**, and leaving it would have made
+     the tool read ORDER NUMBERS as ids — the exact defect
+     `scripts/check_claim.py`'s own comment records from 2026-09-25, when every
+     live row printed as `#A09`.
+  3. **`tests/test_register_schema_conformance.py`'s `EXPECTED_FIELDS`** — a
+     third, independent statement of the shape, so a change cannot be made
+     quietly in `id_registry` alone.
+  4. **`adaptive_apex/health/register_rows.py`** — it EMITS rows into the
+     register and was still emitting twelve cells. `order` defaults to UNSET
+     rather than to a number: a row cannot know its position in the whole
+     register, so a placeholder integer would be a claim about sequence that
+     nothing computed. `--check` then reports the unset cell.
+  5. **three plant harnesses** — and this is the one worth recording.
+
+### THE SILENT MIS-TEST, WHICH IS THE REAL FINDING OF THIS ADDENDUM
+
+Two plants in `tests/test_done_index.py` built their cells as **POSITIONAL
+TUPLES**. When `Order` shifted every cell one right, `Status` was read from
+`Item`'s slot — so a plant asserting `CLAIMED-NOT-VERIFIED` quietly returned
+`NOT-CLAIMED`. **The plant still ran. It simply stopped testing the thing in its
+own name**, and it was visible only because the shift happened to flip a
+comparison; a shift between two prose columns would have left it green and
+hollow.
+
+So the literals were NOT renumbered. The harnesses now build cells **BY NAME**
+from the live header, and the column count and id index are DERIVED from the
+declared site rather than restated. `tests/test_id_registry.py`'s own comment
+already held the lesson — *"Structure over text — the fourth time that lesson
+landed in one session"* — and **a positional tuple is text by another name.**
+
+`test_the_row_has_the_registers_own_twelve_columns` was renamed to
+`..._own_column_count`: its name asserted a fact that had stopped being true,
+and the count is now derived so the next column cannot make the name wrong
+again.
+
+### A CLAIM I MADE, BROKE-TESTED, AND HAD TO CHECK PROPERLY
+
+The by-name builder's docstring claims immunity to a future column. Break-tested
+by inserting a third column, it reported **"BROKE (not immune)"** — and **the
+break-test was the invalid part**: it moved the DECLARATION without the register
+file, so `build_index` rightly raised `RegisterShapeChanged` in the fixture and
+the five errors never reached the plants. Tested against the claim itself
+instead: a column inserted at the front shifts everything, every value still
+lands under its own name, an unmentioned column comes back blank, and an unknown
+name RAISES rather than being dropped. **The claim holds and is now pinned by
+`test_the_by_name_cell_builder_is_IMMUNE_to_a_shifted_column` rather than
+asserted in prose** — a silently dropped cell is how a plant stops planting.
+
+### THE HONEST LIMIT, CARRIED IN THE TOOL
+
+**It reads DECLARED blockers only.** A blocker named in prose that matches no row
+id is invisible, and **20 of 60 live rows are held by something they never
+name.** `--freed` prints that count rather than letting the order look
+authoritative over dependencies it cannot see. The order is also **not a gate
+chain** — the register says so of `Seq` and it is equally true here: a row that
+cannot start is a re-ordering, not a halt.
+
+### A CITATION OF MINE WAS TAKEN MID-FLIGHT
+
+`CLAUDE.md` and `register_rows.py` were written citing **addendum 498**, which
+the concurrent charter session then took for `I02 HC-BOUNDARY`. Both references
+are **re-spelled in place to 499, not struck** — the strike form resolves to
+neither number, which is why it is barred for renumbering. `I02` being BUILT also
+makes it settled, so the `Order` column was regenerated: **the tool's first real
+test was the register moving under it, and `--check` is what noticed.**
+
+SUITE: **5,976 passed, 7 skipped, 1 failed** on the run that caught the harnesses
+— the failure being `test_every_code_path_the_newest_addendum_names_resolves`,
+which reads the NEWEST addendum and saw the charter session's 498 land mid-run.
+It passes alone and the file passes whole (12).
+
+RULINGS: none raised.
+
+FILES. `tools/register_order.py` (new — the order, `--write`, `--check`,
+`--freed`); `adaptive_apex/governance/id_registry.py` (the declared shape
+re-read, `id_column` 1 -> 2); `adaptive_apex/health/register_rows.py` (thirteen
+cells, `ORDER_UNSET`); `tests/test_register_order_is_derived.py` (new, 12 pins);
+`tests/test_register_schema_conformance.py`, `tests/test_done_index.py`,
+`tests/test_id_registry.py`, `tests/test_register_rows_from_findings.py` (the
+shape derived rather than restated, plus the immunity pin); `CLAUDE.md` (the
+order pointer); `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (the `Order` column; `G09` marked BUILT).

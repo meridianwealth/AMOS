@@ -716,3 +716,11 @@ by `--check`** — never restated in either markdown file, and held by
 `tests/test_one_register.py` in both directions: an unfolded item and a
 disposition naming a row that no longer exists both fail. Ledger addendum 430
 is the record.
+
+*Dated addition, 2026-10-02 (append, not a table edit; ledger addendum 499):*
+one pointer, per this file's rules, and it is a COMPANION to the one-register
+row above rather than a second answer to it.
+
+| Question | Where the answer lives |
+|---|---|
+| **In what ORDER, so each task compounds on the last?** | `tools/register_order.py` over the same `Seq` table — the live rows ordered by what they FREE first, then tier, then staying in one workstream so consecutive work shares its context and tests. **`Seq` never moves**: it is the row's identity, cited 37 times in the ledger for `G09` alone and across 27 files, so re-ordering renumbers nothing. The `Order` column is **GENERATED — regenerate with `--write`, never hand-edit**, and it reads `DONE` for a settled row derived FROM `Status`, so there is no second done-ness to drift. `--freed` answers the question that earned the tool its place: **which rows read BLOCKED while every row they name has already finished** — eight of sixty when it was built, startable and not advertised as such. **The honest limit, carried in the tool's own docstring:** it reads DECLARED blockers only, and twenty live rows are held by something they never name |

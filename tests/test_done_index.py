@@ -57,6 +57,33 @@ def verdicts(ledger):
 # THE TWO PINS, VERBATIM FROM THE BUILD ORDER
 # --------------------------------------------------------------------------
 
+def _cells(**named):
+    """The live register's cells, built BY NAME from its declared header.
+
+    **The positional tuples this replaces were silently wrong the moment a
+    column was inserted.** `Order` landed after `Seq` on 2026-10-02 and every
+    cell shifted one right, so `Status` was read from `Item`'s position and a
+    plant asserting CLAIMED-NOT-VERIFIED quietly became NOT-CLAIMED — the plant
+    still ran, and no longer tested the thing in its own name.
+
+    Keys are header names lowercased with spaces as underscores
+    (`blocked_on`, `verified_by`). An unknown key raises rather than being
+    dropped, because a silently ignored cell is how a plant stops planting.
+    """
+    from adaptive_apex.governance.id_registry import ISSUANCE_SITES
+    header = ISSUANCE_SITES[0].header
+    slots = {h.lower().replace(" ", "_"): i for i, h in enumerate(header)}
+    unknown = set(named) - set(slots)
+    if unknown:
+        raise AssertionError(
+            f"no such register column(s): {sorted(unknown)}; "
+            f"the header is {header}")
+    out = [""] * len(header)
+    for key, value in named.items():
+        out[slots[key]] = value
+    return tuple(out)
+
+
 def test_the_32a_row_reads_built_and_verified_against_9b0f0a2(verdicts):
     """The build order's own worked example.
 
@@ -91,9 +118,13 @@ def test_a_planted_built_claim_with_no_matching_commit_is_not_verified(ledger):
         register="open-items.md", line=1, state=IssuanceState.ACTIVE,
         text="a build that never happened", qualified_at_source=True,
         site_key=LIVE_SITE,
-        cells=("Z99", "REG-999", "a build that never happened", "engineering",
-               "**BUILT 2099-01-01**", "none", "1", "multiplier", "all",
-               "pinned", "`adaptive_apex/governance/authority.py`", "999"),
+        cells=_cells(
+            seq="Z99", id="REG-999", item="a build that never happened",
+            owner="engineering", status="**BUILT 2099-01-01**",
+            blocked_on="none", tier="1", workstream="multiplier",
+            milestone="all", pinned_by="pinned",
+            verified_by="`adaptive_apex/governance/authority.py`",
+            source="999"),
     )
     verdict = verify_item(planted, ledger)
     assert verdict.state == CLAIMED_NOT_VERIFIED
@@ -111,9 +142,12 @@ def test_a_built_claim_naming_no_file_at_all_is_not_verified(ledger):
         register="open-items.md", line=1, state=IssuanceState.ACTIVE,
         text="names nothing", qualified_at_source=True,
         site_key=LIVE_SITE,
-        cells=("Z98", "REG-998", "names nothing", "engineering",
-               "**BUILT 2026-09-25**", "none", "1", "multiplier", "all",
-               "pinned", "—", "998"),
+        cells=_cells(
+            seq="Z98", id="REG-998", item="names nothing",
+            owner="engineering", status="**BUILT 2026-09-25**",
+            blocked_on="none", tier="1", workstream="multiplier",
+            milestone="all", pinned_by="pinned", verified_by="—",
+            source="998"),
     )
     verdict = verify_item(planted, ledger)
     assert verdict.state == CLAIMED_NOT_VERIFIED
@@ -127,8 +161,11 @@ def test_a_row_that_claims_nothing_is_not_claimed(ledger):
         register="open-items.md", line=1, state=IssuanceState.ACTIVE,
         text="still open", qualified_at_source=True,
         site_key=LIVE_SITE,
-        cells=("Z97", "REG-997", "still open", "engineering", "OPEN",
-               "none", "1", "multiplier", "all", "pinned", "—", "997"),
+        cells=_cells(
+            seq="Z97", id="REG-997", item="still open", owner="engineering",
+            status="OPEN", blocked_on="none", tier="1",
+            workstream="multiplier", milestone="all", pinned_by="pinned",
+            verified_by="—", source="997"),
     )
     assert verify_item(planted, ledger).state == NOT_CLAIMED
 
@@ -316,3 +353,42 @@ def test_the_prehistory_is_NOT_claimed_as_indexable(ledger):
         f"#{STRUCTURED_SEAM_PREHISTORY_CEILING} now carry a seam. If the "
         "prehistory is being retrofitted, REG-36b's forward-only caveat is no "
         "longer the right description and the row should be re-opened")
+
+
+def test_the_by_name_cell_builder_is_IMMUNE_to_a_shifted_column(monkeypatch):
+    """`_cells` claims values land by NAME, not position. Claims get checked.
+
+    **The positional tuples this replaced failed silently**: `Order` landed
+    after `Seq` on 2026-10-02, every cell shifted one right, `Status` was read
+    from `Item`'s slot, and a plant asserting CLAIMED-NOT-VERIFIED quietly
+    became NOT-CLAIMED. The plant still ran and no longer tested its own name,
+    which is the worst way for a test to break.
+
+    So the immunity is exercised rather than asserted: a column is inserted at
+    the FRONT, shifting everything, and each value must still land under its own
+    name. An unmentioned column must come back blank, and an unknown name must
+    RAISE — a silently dropped cell is how a plant stops planting.
+    """
+    from adaptive_apex.governance import id_registry as idreg
+
+    site = idreg.ISSUANCE_SITES[0]
+    before = _cells(seq="S", id="ID", status="ST", source="SRC")
+    assert before[site.header.index("Status")] == "ST"
+
+    shifted = idreg.Site(
+        register=site.register, kind=site.kind,
+        header=("Zzz",) + site.header, id_column=site.id_column + 1,
+        heading_pattern=site.heading_pattern,
+        default_prefix=site.default_prefix, closed=site.closed, what=site.what)
+    monkeypatch.setattr(idreg, "ISSUANCE_SITES",
+                        (shifted,) + idreg.ISSUANCE_SITES[1:])
+
+    after = _cells(seq="S", id="ID", status="ST", source="SRC")
+    assert len(after) == len(before) + 1
+    assert after[shifted.header.index("Status")] == "ST"
+    assert after[shifted.header.index("id")] == "ID"
+    assert after[shifted.header.index("Seq")] == "S"
+    assert after[0] == "", "an unmentioned column must be blank, not shifted into"
+
+    with pytest.raises(AssertionError, match="no such register column"):
+        _cells(not_a_column="x")

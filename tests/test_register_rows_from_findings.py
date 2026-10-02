@@ -128,12 +128,22 @@ def test_every_declared_lens_maps_to_a_workstream_the_register_uses():
 # THE ROW SHAPE — asserted against the register, not restated
 # --------------------------------------------------------------------------
 
-def test_the_row_has_the_registers_own_twelve_columns():
+def test_the_row_has_the_registers_own_column_count():
     """If the register's schema changes, this fails rather than emitting
-    rows that no longer fit it."""
-    assert len(ISSUANCE_SITES[0].header) == 12
-    assert len(row_for(_finding()).cells()) == 12
-    assert row_for(_finding()).render().count("|") == 13
+    rows that no longer fit it.
+
+    **Renamed from `..._own_twelve_columns` on 2026-10-02**, because the name
+    stated a fact that stopped being true: `Order` was added after `Seq` and the
+    header is thirteen wide. The count is now DERIVED from the declared site, so
+    the next column cannot make this name wrong again — what the test asserts is
+    that the emitter agrees with the register, which was always the point.
+    """
+    want = len(ISSUANCE_SITES[0].header)
+    assert len(row_for(_finding()).cells()) == want
+    assert row_for(_finding()).render().count("|") == want + 1
+    # and the new cell is where the header says it is
+    assert ISSUANCE_SITES[0].header[1] == "Order"
+    assert row_for(_finding()).cells()[1] == row_for(_finding()).order
 
 
 def test_a_generated_row_never_claims_built():

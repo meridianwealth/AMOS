@@ -83,13 +83,27 @@ WORKSTREAM_BY_LENS: Dict[str, str] = {
 DEFAULT_WORKSTREAM = "multiplier"
 
 
+#: What the `Order` cell reads before `tools/register_order.py --write` has
+#: computed it. NOT a number and never zero: an order is a position in the whole
+#: register, so a row cannot know its own, and a placeholder integer would be a
+#: claim about sequence that nothing computed.
+ORDER_UNSET = "—"
+
+
 class OwnerNotDerivable(ValueError):
     """A fix class with no owner rule. Never defaulted — see `role_for`."""
 
 
 @dataclass(frozen=True)
 class RegisterRow:
-    """One finding, as the twelve cells the live register holds."""
+    """One finding, as the THIRTEEN cells the live register holds.
+
+    ~~twelve~~ **thirteen as of 2026-10-02**: `Order` was added after `Seq`
+    (ledger addendum 499). `order` defaults to UNSET because a new row's
+    position is not knowable here — it is computed over the whole register by
+    `tools/register_order.py --write`, and an unset cell is then reported by
+    `--check` rather than silently ordered last.
+    """
 
     seq: str
     item_id: str
@@ -105,10 +119,21 @@ class RegisterRow:
     source: str
     role: str                   #: 39d's finer vocabulary; not a column.
 
+    #: The COMPOUNDING BUILD ORDER cell. Last in the field list because it
+    #: carries a default, but emitted SECOND in `cells()` — field order is not
+    #: cell order. Left unset here deliberately: see the class docstring.
+    order: str = ORDER_UNSET
+
     def cells(self) -> List[str]:
-        return [self.seq, self.item_id, self.item, self.owner, self.status,
-                self.blocked_on, self.tier, self.workstream, self.milestone,
-                self.pinned_by, self.verified_by, self.source]
+        """The row's cells IN THE REGISTER'S COLUMN ORDER.
+
+        `order` sits at index 1, immediately after `seq`, matching
+        `id_registry.ISSUANCE_SITES[0].header` — whose `id_column` is 2 for the
+        same reason.
+        """
+        return [self.seq, self.order, self.item_id, self.item, self.owner,
+                self.status, self.blocked_on, self.tier, self.workstream,
+                self.milestone, self.pinned_by, self.verified_by, self.source]
 
     def render(self) -> str:
         return "| " + " | ".join(self.cells()) + " |"
