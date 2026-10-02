@@ -59439,3 +59439,188 @@ that generates re-filings), `tests/test_parity_supersede_and_resolution_identity
 `data/tester/t0_parity.jsonl` and `data/forward/lesson_resolutions.jsonl` were
 written by the runs above, which is what was instructed; nothing in either was
 edited or deleted.
+## Addendum 495 — the prior and shrinkage papers READ (ten more, three readers, 16 attributions checked: 3 accurate, 7 partly, 4 wrong, 2 not addressed by any paper), TRIANGULATED against the estate's own look ledger, and the TWO-WAY RATCHET built and measured: 486's homogeneity gate is my invention and points the wrong way — on the real ledger it passes on the screen's BIAS and the published prior's weight falls to zero by phase 6 and never returns; the fix is CALIBRATION (a look counts only when its screen is measured against planted nulls), which holds the prior at 1.00 on a biased coin where 486 reads −0.03; the ratchet on top adds zero premature moves and a 98–100% return to a right prior where the continuous rules return 39–78%; the two universe papers do not support the hunt prior as written — "dollar" is in neither, fx momentum at our breadth and cost is zero in Menkhoff's own appendix, and crypto trend beyond eight weeks is dead in Liu-Tsyvinski-Wu (2026-10-02)
+
+**SUITE: unchanged from 447 — no test file touched; one script, two artifacts, three reader reports and a brief.**
+
+Hussain: "ive upload the prior and shrinkage articles in the directory as well. research, triangulate and
+use a two way ratchet and then only propose a add on to the recommendation above."
+
+**Method — three legs, in the order they were run.** (1) The papers: three readers, read-only, on the ten
+new PDFs, each attribution from addenda 481 and 486 checked against the text with a quote and page, every
+implemented statistic transcribed from the paper (`artifacts/reading_reports/BRIEF3.md`, `REPORT3_A.md`,
+`REPORT3_B.md`, `REPORT3_C.md`). (2) The estate's own record: the look ledger `data/loop_state/bg_progress.jsonl`
+read as the 486 rule would read it. (3) The simulation: `scripts/mc_prior_ratchet.py` (200 reps, seed 20261002),
+486's six worlds plus four built for the UP direction and the calibration leg, three plants. The add-on is what
+all three legs agree on; where they do not, the disagreement is recorded.
+
+**Scorecard, by paper (A accurate, P partly, W wrong, N not addressed):**
+
+      Efron-Morris 1977 (image-only scan, UNREAD; checked via Morris)   W [indirect]
+      Morris 1983                     P        Jones-Shanken 2005               A (cited against itself)
+      Harvey-Liu 2018 RFS (the file OP-REVF180014; not Review of Finance)   none made — decisive, unused
+      Hobbs-Sargent-Carlin 2012       P        Schmidli 2015 slides             P, W (0.2), A (ESS)
+      PracTools vignette (NOT Kish 1965)   P/W   Garivier-Moulines 2008 (not 2011)   P, W (γ 0.9)
+      Liu-Tsyvinski-Wu (NBER WP 2019, NOT JF 2022)   A as a sentence, prior's shape W
+      Menkhoff et al. 2012 (long version)   P (momentum), N ("dollar")
+
+**Leg 1 — what the papers corrected in 486, by what it changes.**
+
+  1. **The homogeneity gate is an invention, and it has the sign backwards.** No paper gates borrowing on a
+     significance test: Hobbs's commensurability parameter exists to AVOID the homogeneity / no-borrowing
+     dichotomy (their Table 2 shows both as the bad corners); Schmidli's MAP uses a hierarchical σ, not a
+     test; Garivier-Moulines have no homogeneity notion. Jones-Shanken (p.511) call a prior that refuses to
+     pool a "dogmatic" belief — "the returns on other funds will have no impact on the estimation of a given
+     fund's alpha" — and when the cells ARE genuinely alike the chi-square fails to reject, the gate stays
+     shut, and pooling is withheld where it is most valuable. Harvey-Liu (p.2522) say the asymptotic cutoff
+     is the wrong instrument at this cross-section size and simulate the null instead; under their
+     correlation model the clustered cutoffs are two to three times the independent ones (12.08 vs 3.64).
+  2. **The mixture weight is already the two-way weight, and no paper carries hysteresis.** Schmidli's
+     posterior weight (w̃_k ∝ w_k · B(a_k + r, b_k + n − r)/B(a_k, b_k), from the 2014 Biometrics paper the
+     estate does not hold — the slides have no formula) and Harvey-Liu's (D.3) are the same algebra: the
+     weight on the published component falls as a cell's evidence moves away and rises as it moves back or
+     goes thin. Every data-driven weight in the ten papers is a continuous function of the current
+     sufficient statistics; the only discrete devices are Hobbs's spike-and-slab on τ (eq. 8) and Morris's
+     Â⁺ = max(0, Â). A notched ratchet is therefore a DECISION rule with a stated loss (Morris p.54:
+     "choosing loss functions is pure guesswork"), pre-committed before the ledger is read (Jones-Shanken
+     p.515: "all of this exploration and refining of priors should occur, in principle, before making any
+     inference or decision with the actual data"), and proven by simulation — never by citation.
+  3. **The 0.9 discount has no stated unit and saturates.** Garivier-Moulines (p.8): N_t(γ,·) ≤ 1/(1−γ) — a
+     geometric discount caps the evidence it can ever hold, so per phase at 0.9 own evidence saturates at
+     200 raw (~100 Kish-effective) looks and the published prior's share FLOORS at 13–23%, invisibly. Their
+     tuning rule γ = 1 − (4B)⁻¹√(Υ_T/T) gives 0.982 per look for 200 looks and one break, or a window of
+     ~65 looks; 0.9 asserts a regime change every 6.25 units of a clock the rule never named. The sliding
+     window is "slightly better than the D-UCB" (Remark 9) and bias-free, and their padding function is the
+     paper's own "comes back when stale" mechanism. The year is 2008; D-UCB is Kocsis-Szepesvári's.
+  4. **Strength, weight and count were mislabelled.** "Worth 30 effective looks" is not the mixture's
+     effective sample size (Schmidli slide 11: the same prior reads ESS 18 as one Beta and 81 as a three-
+     component mixture); the vague weight 0.2 is unsourced (his example is 0.1 Beta(1,1), "e.g."); the
+     pseudo-count belongs to Jones-Shanken (A.3)/(A.6), not Morris, who parameterises strength as a
+     VARIANCE estimated from the cell dispersion and caps the prior's weight at (k−r−2)/(k−r) = 9/11 for
+     twelve cells; "1 − (k−3)σ²/S" in my brief is Morris's OWN-data weight, the complement of what I
+     claimed; Efron-Morris's case is EQUAL variance with one common shrinkage, and Morris says Stein's
+     estimator "should not be used" with unequal variances — ours; the clustering formula is Chen-Rust 2017
+     / Gabler et al. 1999, not Kish (his is 1 + CV²(w)), ρ is per analysis variable and can be negative, so
+     ESS can exceed n — a branch 486 lacks. Jones-Shanken (fn 3) call the empirical-Bayes plug-in "not
+     appropriate … given the relatively low precision with which individual alphas are generally estimated".
+  5. **Exchangeability is an unexamined premise.** Harvey-Liu §F.3 ("we do not have hundreds of gender
+     types") and Morris p.54 (a 19th item of a different kind "will harm estimation of both groups"): twelve
+     designed asset-class × shape cells are not draws from one population. Pooling is lawful WITHIN an
+     asset class; across classes it is the 19th-item error. Harvey-Liu also shrink "edge found" harder than
+     "no edge" (p.2526, −5.7% vs −3.4% a year) and say decaying edges call for MORE shrinkage toward the
+     data-estimated population, not less.
+  6. **The prior VALUES do not survive their own papers.** The crypto file is the unrefereed 2019 working
+     paper, not the 2022 Journal of Finance article: no cost, no turnover, no sub-period; momentum lives at
+     1–4 weeks held one week and is dead from eight weeks (t 0.42, 0.31, −0.76) — crypto trend has NEGATIVE
+     support; all ten volatility and beta sorts are insignificant — low-vol has negative support; the size
+     long leg is micro-caps (median $8m) the estate cannot hold and vanishes out of sample; momentum is
+     insignificant in Fama-MacBeth and when Bitcoin is shorted instead of losers, and lives in BIG coins
+     (4.2%/wk, t 2.57) not small (t 0.30); Fieberg-Liedtke-Zaremba 2024 find the alpha in the SHORT legs.
+     Menkhoff's headline 9.46% / SR 0.95 is gross, long-short and emerging-market dependent; net of their
+     own spreads it is 3.92% (costs "roughly 50%"), turnover 74% a month, and for DEVELOPED currencies
+     their Table A.13 reads 0.79% a year (t 0.44), Table A.14 −0.73% for 1992–2010: "basically non-existent
+     after transaction costs when looking at currencies of developed countries" — which is the estate's fx
+     universe at 11 bps. The cross-section needs N ≈ 36; fx buy-and-hold is zero (0.81%, t 0.53); inverse-
+     vol is INVERTED (momentum 8.09% among high-IVOL currencies vs 3.97% low); "dollar" appears in neither
+     paper. What transfers for fx at tens of instruments: per-currency MA-cross rules (5.1–5.3% a year, SR
+     0.77–0.88, GROSS) and time-series momentum (SR 0.45 per name, 0.76 equal-weighted, gross).
+
+**Leg 2 — the estate's own ledger, read as 486 would read it.** 14,336 looks with a screen outcome
+across 21 (class × shape) cells. Pooled pass rate 0.728; per cell crypto 0.63–0.97, equity 0.46–0.83, fx
+0.65–0.84. The chi-square homogeneity statistic is 2,326 (p ≈ 0): **the gate reads this ledger as
+INFORMATIVE.** It is the coin's bias: the pass rate drifted 0.52–0.57 (30–31 August) → 0.91–0.96 (2–9
+September, the family widening and multi-interval cells) → 0.67–0.74 (18 September on). Replaying 486's
+discounted robust mixture over twenty pseudo-phases of the real ledger, the published component's weight
+falls to 0.00 by phase 6–7 on four of six crypto cells and never returns — the one-way failure the ratchet
+was asked to prevent, produced not by evidence but by an unmeasured screen.
+
+**Leg 3 — the simulation (`scripts/mc_prior_ratchet.py`, 200 reps).** Worlds: 486's six plus BIASED-COIN
+(the screen at the ledger's own per-cell rates), COIN-LATE (measured screens for eight phases, then the
+biased coin), THIN (a right prior, a five-phase burst of misleading evidence, then two looks a phase), and
+WRONG-THEN-RIGHT (the true rate departs by +0.3 for eight phases and returns). Each phase a calibration
+stream re-measures the screen on 40 planted nulls; a false-pass above 0.15 (a priori, 0.05 + 3 SE) fails
+the phase and quarantines its looks. Ordering quality (Spearman vs truth), mean over 20 phases / phases
+9–20; RETURN = phases after the change until every cell is back within 0.05 of a right prior:
+
+      rule            RIGHT   WRONG   COIN  BIASED  COIN-LATE   THIN   W-T-R   prem  →truth(WRONG)  RETURN W-T-R / THIN / COIN-LATE
+      static           1.00   0.57   1.00   1.00     1.00      0.93    0.89   0.0   never          —
+      disc486 (486)    0.98   0.97   0.99  −0.03     0.58      0.86    0.93   0.8   10.3 (96%)     11.6 (2%) / never (0%) / never (0%)
+      mix_gateless     0.98   0.97  −0.15  −0.03     0.71      0.82    0.90   0.6   10.3 (90%)     never / never / never
+      window10         0.98   0.97  −0.16  −0.03     0.59      0.88    0.93   0.7   10.3 (88%)     10.1 (78%) / 11.5 (40%) / never
+      calib_window10   0.98   0.97   1.00   1.00     0.98      0.88    0.93   0.7   10.4 (88%)     10.1 (78%) / 11.5 (39%) / 4.4 (100%)
+      ratchet          1.00   0.92   1.00   1.00     1.00      0.87    0.90   0.0   10.7 (96%)      9.6 (98%) / 11.3 (100%) / 1.0 (100%)
+      ratchet_noup     1.00   0.92   1.00   1.00     0.99      0.84    0.90   0.0   10.7 (98%)     10.1 (74%) / 11.7 (4%) / 1.1
+      ratchet_band0    1.00   0.96   1.00   1.00     1.00      0.88    0.93   0.1    8.1 (98%)      8.8 / 10.5 / 1.0   chatter 4.3 vs 2.4
+
+  Four findings.
+  1. **Calibration is the load-bearing fix, not the ratchet.** The window with quarantine holds the prior
+     at 1.00 on both coins and returns in 4.4 phases (100%) when the screen degrades; 486's rule reads
+     −0.03 on the ledger-like coin and never returns; the gateless mixture reads −0.15 on the plain coin
+     (the mixture's "p ≈ 0.5 leaves w unmoved" is false once counts are large — the mean moves).
+  2. **The ratchet adds what the continuous rules cannot: no premature move from a right prior (0.0
+     against 0.6–0.8) and a return to it that the data alone do not deliver** — 98% after a transient
+     departure (window alone 78%), 100% after a streak followed by starvation (39%), at once when the
+     screen fails. Its cost is a slower, coarser adoption of a correction: a prior wrong by 0.3 is reached
+     in 10.7 phases (96%) against 10.3, and the WRONG ordering over twenty phases is 0.92 against 0.97 —
+     two phase-ends of confirmation before each notch.
+  3. **The notch cannot be keyed on the mixture weight.** Schmidli's weight with a Beta(1,1) vague
+     component reads 0.20 under a decisive conflict (data 0.25 against a prior of 0.55 over 200 looks, z ≈
+     10) — the mixture MEAN decides by conjugacy, the weight barely moves; a notch keyed on it stalled at
+     3/4 (first draft, kept in the docstring). Keyed on the standardised discrepancy against the own
+     standard error (the classical test of p = p0) it reaches the last notch; with Hobbs's v0 term in the
+     denominator z capped near 3.3 and the last notch was unreachable (second draft, kept).
+  4. **Plants RED, three of three:** the ratchet that never clicks up returns to a right prior 4% of the
+     time after starvation against 100%; a band of zero chatters 4.3 notch changes per cell per run
+     against 2.4 (and 4.2 against 0.8 on a RIGHT prior); shuffled truth collapses every rule to |ρ| ≤ 0.07.
+
+**THE ADD-ON — to CL-77's component (2) and the 486 rule; nothing else in the recommendation changes.**
+  (a) **The gate is withdrawn.** A look is evidence only when the screen that produced it is measured
+      against planted nulls for that shape (464–475) and logged as a calibrated p-value (489/492); the
+      calibration is re-measured every phase and a failed phase is quarantined, never weighed.
+  (b) **The continuous mixture weight stays as the inference layer**, vague component 0.1·Beta(1,1)
+      (Schmidli's example, a priori), the published component's strength stated as the mixture's computed
+      Morita effective sample size, never asserted as "30".
+  (c) **Staleness by a sliding window of ten phases** (≈ 200 looks, 486's own "enough evidence" figure;
+      a priori, measured against the 0.9 discount above), not a geometric discount.
+  (d) **The ratchet, a pre-committed decision rule over the window:** the ORDERING weight on the published
+      component moves through {1, ¾, ½, ¼, 0} at phase boundaries only, one notch per unit of the
+      standardised discrepancy z = |window mean − p0| / own SE; DOWN one notch when z exceeds the next
+      notch's threshold by the band at two consecutive phase ends; UP one notch when z is under the
+      current threshold by the band at two consecutive phase ends, or effective looks in the window fall
+      under 30, or the calibration check fails (full prior at once). Band 0.5 z for a move that claims more
+      edge than the prior, 0.3 z for one that claims less (Harvey-Liu's asymmetry). Every constant is a
+      priori and on record here; the rule is fixed before the ledger is read and changes only by a dated
+      ruling.
+  (e) **Pooling within asset class only**; the twelve cells are a designed taxonomy. Unequal looks per cell
+      take Morris's unequal-variance form, never James-Stein. Kish-effective counts carry ρ estimated per
+      cell with an explicit ρ̂ < 0 branch.
+  (f) **The prior values re-set per shape from the two universe papers, each source's strength by its
+      evidence grade** (Pastor-Stambaugh's principle: the prior's tightness is a stated quantity): 30 looks
+      for A-grade net-of-cost evidence on the estate's own universe type, 10 for gross-only or wrong-
+      universe, Beta(1,1) where the paper is silent. Crypto: premium SUPPORTS; cross-sectional 1–4-week
+      momentum SUPPORTS only at hundreds of names with a short leg; trend ≥ 8 weeks AGAINST; low-vol
+      AGAINST; size unholdable. Fx: per-instrument trend / MA-cross SUPPORTS (gross, 10 looks); cross-
+      sectional momentum ZERO at our breadth and cost; premium ZERO; low-vol INVERTED; "dollar" REMOVED.
+
+**Dated corrections to 486's attributions, carried here (append, not rewrite):** Efron-Morris 1975/1977 →
+equal-variance, one common shrinkage; "pseudo-count" → Jones-Shanken (A.3)/(A.6); Kish 1965 → Chen-Rust
+2017 / Gabler et al. 1999 for the clustering form; Garivier-Moulines 2011 → 2008 preprint, D-UCB is
+Kocsis-Szepesvári 2006; "Harvey-Liu 2018, RFS" stands (the file is theirs); Hobbs et al. 2012 stands as a
+name, its mechanism (eq. 5 clamp, eq. 8 spike) now used; Schmidli's 0.2 → 0.1 and the weight formula is
+from the 2014 paper, not the slides. 486's measurements stand as measurements of the rules that ran; the
+one finding withdrawn is finding 1's reading that "the cells must differ" is the test of informativeness —
+on the real ledger it is the test of the screen's bias.
+
+**Not measured, stated.** The calibration stream is simulated at 40 nulls a phase with a 0.15 bar; the
+real check is the per-shape harness's measured false-pass rate re-run on fresh planted nulls each phase,
+which no loop does today (CL-76's module). The band constants and the ten-phase window are a priori; the
+ratchet's RIGHT-prior chatter of 0.8 notch changes per cell per run is a cost not zero. Twelve cells, one
+true-rate profile, one biased-coin profile (the ledger's own). Efron-Morris was not read (scan); the
+Schmidli weight formula is the reader's transcription from a paper the estate does not hold.
+
+RULINGS: none resolved; one amended under the standing delegation — the 486 rule's gate is withdrawn and
+replaced by (a)–(f) above; reads as self-resolved until Hussain's confirm. None raised.
+
+FILES. `scripts/mc_prior_ratchet.py` (new); `artifacts/mc_prior_ratchet.json`,
+`artifacts/mc_prior_ratchet_plant_shuffle.json` (new); `artifacts/reading_reports/BRIEF3.md`,
+`REPORT3_A.md`, `REPORT3_B.md`, `REPORT3_C.md` (new); `MILESTONE_LEDGER.md` (this addendum).
