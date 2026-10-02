@@ -59439,6 +59439,124 @@ that generates re-filings), `tests/test_parity_supersede_and_resolution_identity
 `data/tester/t0_parity.jsonl` and `data/forward/lesson_resolutions.jsonl` were
 written by the runs above, which is what was instructed; nothing in either was
 edited or deleted.
+
+## Addendum 494 — **`X18 CP-R7` CLOSED BY HUSSAIN**: ratified *deferred, superseded by re-targeting the intraday budget*, and the re-targeting is BUILT. The root cause was never the allocator — the creation hunt gate was **INTERVAL-BLIND**: a bare `len(series) < 504` is **5.25 days at 15m**, so it admitted **59.5% of series that cannot answer anything** while BTC, ETH, SOL, XRP, ADA and LINK had never been tried. The estate had already NAMED the literal and PRINTED the consequence (2026-10-02)
+
+Continues the session of addenda 471 through 492.
+
+Hussain, 2026-10-02, closing ruling `R7` (addendum 372) on the recommendation
+put to him: **"rule R7 as 'deferred, superseded by re-targeting the intraday
+budget', and let me do the re-targeting — it is engineering work, needs no
+decision."** Ratified verbatim. **`R7`'s own recommendation was AFTER** — the
+starvation diagnosis before the paper engine's breaking change — so the
+disposition keeps that sequence and names what supersedes it.
+
+### THE ROUTING FOUND IT, NOT RESEARCH — AND IT STOPPED AT STEP 2
+
+`R4`'s routing, run against "the intraday budget is being wasted":
+
+      step 1  our own cached data      946 cached 15m series -- see the measurement
+      step 2  the failing thing's OWN docstring            *** ANSWERED HERE ***
+
+`health/data_need.py` already declares the defect in its own words:
+
+  *"a BARE LITERAL with no constant ... inherited from the data gate's 252 + 252
+  daily derivation and applied at every interval the loop hunts, which is what
+  makes it INTERVAL-BLIND away from daily"*
+
+and the nightly report already PRINTS the consequence: *"504 bars is two years
+daily and five days at 15m"*. **No external source was needed, and reaching for
+one would have been step 7 on a question step 2 answers.** Recorded because
+`R4`'s honest limit asks each use to name which step answered; this one is the
+cheapest possible outcome and the routing earned it.
+
+### WHAT THE SYSTEM DID IN ITS ABSENCE, MEASURED
+
+504 bars at 96 a day is **5.25 days**, so the gate accepted a long-tail coin
+holding a working WEEK of intraday history — while asking 504 DAYS of the same
+coin's daily series. Addendum 378 measured the result: **23,058 intraday cells,
+98.1% dying on DATA, and ZERO ever reaching a gate**, while the six liquid
+majors — 215,238 to 319,415 fifteen-minute bars each — had **never been tried at
+intraday at all**. The budget was being spent passing this gate and failing after
+it.
+
+### WHY NOT THE ALLOCATOR, WHICH IS WHERE A BUDGET QUESTION POINTS FIRST
+
+The arm allocation across (asset class x interval) on measured yield is **RULED
+(`R-A`, addendum 289)** and is not wrong. But an intraday arm's measured yield is
+DEPRESSED BY CELLS THAT NEVER HAD THE DATA, so re-weighting the arms would treat
+the symptom of a gate letting the wrong cells in — and it would re-open a settled
+ruling, which `R2` forbids. **The gap is in the admission test, so that is where
+the build went** (`R3`: build the gap, not the check).
+
+### THE FLOOR IS DERIVED, NOT CHOSEN — AND NOTHING IS RELAXED
+
+`hunt_floor_bars(interval)` carries the SPAN that 504 bars covered on the same
+series. "504" is inherited from the data gate's 252 + 252 derivation, whose unit
+is the equity trading day; on a continuous venue 504 daily bars is 504 calendar
+days, so **what is preserved is 504 days of history at every interval** — the
+same span the daily floor asked of the same crypto series, which is the only
+comparison that has to hold.
+
+      1d / daily       504 bars     unchanged, to the bar
+      8h             1,512
+      4h             3,024
+      1h            12,096
+      15m           48,384
+
+**An UNKNOWN interval returns the DAILY floor, not zero** — a gate that silently
+vanished for an un-mapped interval would admit everything, which is this very
+defect facing the other way.
+
+### THE MEASUREMENT, over all 946 cached 15-minute series
+
+      pass the OLD bare floor (504 bars = 5.25 days)      943
+      pass the NEW floor      (48,384 bars = 504 days)    382
+      EXCLUDED by the fix                                 561   59.5%
+
+      BTC   319,415 bars -> ADMITTED      XRP   294,615 -> ADMITTED
+      ETH   319,415      -> ADMITTED      ADA   296,263 -> ADMITTED
+      SOL   215,238      -> ADMITTED      LINK  270,055 -> ADMITTED
+
+**The old gate admitted 943 of 946 — it was not discriminating on history at
+all**, which is precisely why 98.1% died on DATA downstream. The fix removes
+nearly six in ten candidates and keeps every instrument it exists to admit.
+
+### BROKEN-TESTED: FIVE PLANTS, FIVE RED
+
+A pin that cannot fail is not a pin, so each defect was put back and the suite
+re-run, the file restored byte-identical after each:
+
+      interval-blind helper (returns the daily floor always)   RED
+      an unknown interval returns 0                           RED
+      the daily floor silently moved 504 -> 252                RED
+      the bare literal restored at the gate                   RED
+      the refusal stops naming its interval                    RED
+
+The structural pins exist because **a behavioural test cannot see a literal
+return**: the defect was a bare constant, and only reading the source proves it
+has gone.
+
+### THE HONEST LIMIT, CARRIED WITH THE BUILD
+
+**This changes what is ADMITTED. It does not yet show that intraday cells now
+REACH gates** — that is an effect measurement and it needs nights of the loop
+running under the new floor. So `G10 CP-PAPER-SIG` is recorded as DEFERRED BY
+RULING rather than unblocked: the ruling discharges the question that was
+Hussain's, and the engine change waits on the re-targeting showing effect, which
+is the sequence `R7` itself set out. **`G24 CP-PROBE` is cross-referenced and NOT
+moved** — its blocker is `HC-DQ-1`, whose gate refused the probe on refusal
+statuses, and nothing here touches that.
+
+RULINGS: none raised. `X18` is closed with a dated disposition and needs nothing
+further.
+
+FILES. `scripts/loop_background.py` (`HUNT_FLOOR_DAILY_BARS`,
+`HUNT_BARS_PER_DAY`, `hunt_floor_bars`; the hunt gate reads the interval-aware
+floor and its refusal names which floor refused it);
+`tests/test_hunt_floor_interval_aware.py` (new, 18 pins);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`X18`
+closed, `G10` deferred by ruling, `G24` cross-referenced).
 ## Addendum 495 — the prior and shrinkage papers READ (ten more, three readers, 16 attributions checked: 3 accurate, 7 partly, 4 wrong, 2 not addressed by any paper), TRIANGULATED against the estate's own look ledger, and the TWO-WAY RATCHET built and measured: 486's homogeneity gate is my invention and points the wrong way — on the real ledger it passes on the screen's BIAS and the published prior's weight falls to zero by phase 6 and never returns; the fix is CALIBRATION (a look counts only when its screen is measured against planted nulls), which holds the prior at 1.00 on a biased coin where 486 reads −0.03; the ratchet on top adds zero premature moves and a 98–100% return to a right prior where the continuous rules return 39–78%; the two universe papers do not support the hunt prior as written — "dollar" is in neither, fx momentum at our breadth and cost is zero in Menkhoff's own appendix, and crypto trend beyond eight weeks is dead in Liu-Tsyvinski-Wu (2026-10-02)
 
 **SUITE: unchanged from 447 — no test file touched; one script, two artifacts, three reader reports and a brief.**
@@ -59624,3 +59742,29 @@ replaced by (a)–(f) above; reads as self-resolved until Hussain's confirm. Non
 FILES. `scripts/mc_prior_ratchet.py` (new); `artifacts/mc_prior_ratchet.json`,
 `artifacts/mc_prior_ratchet_plant_shuffle.json` (new); `artifacts/reading_reports/BRIEF3.md`,
 `REPORT3_A.md`, `REPORT3_B.md`, `REPORT3_C.md` (new); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note under addendum 493, 2026-10-02 - the suite figure the entry above
+promised, with the attribution stated because this tree has two sessions in it:*
+
+**SUITE: 5,924 collected / 5,915 passed / 7 skipped / 2 failed.** Neither
+failure is this repair's:
+
+* `test_data_need::test_the_bare_504_in_loop_background_still_equals_the_data_gate_constant`
+  — **the concurrent session's, in flight.** Attributed read-only rather than by
+  stashing their work: the literal `< 504` appears **twice in HEAD and zero
+  times in the working copy** of `scripts/loop_background.py`, which that
+  session is mid-edit with its own stated reason (*"504 bars at 15m is 5.25
+  days, so the gate admitted a coin with a working..."*), and its replacement
+  pin `tests/test_hunt_floor_interval_aware.py` is sitting untracked beside it.
+* `test_l_metamorphic::test_same_inputs_build_byte_identical_l_except_seq` — the
+  flake its own comment documents (*"the pair flaked four times in four days and
+  passed every time it was re-run"*), because the three loops write between the
+  two builds.
+
+**And the standing failure is GONE:**
+`test_opportunity_disposition::test_the_live_replay_shows_fifteen_at_detection_not_twenty_two`
+passed for the first time in this session's five full runs — not by anything
+done here; the opportunity replay's own inputs moved. Noted rather than claimed.
+
+**No test regressed.** The 9 pins added here all pass, and c34 reads GREEN on
+the live store.
