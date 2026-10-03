@@ -400,20 +400,24 @@ def plant_k01(root: Path, rng: random.Random, run_on: str, now: float,
             if len(set(map(str, vals))) < 2 or len(vals) < 30:
                 return None
             top = _modal(vals)
+            second = _modal([v for v in vals if str(v) != str(top)] or vals)
 
-            def fn(_i, o):
+            def fn(i, o):
                 if field_name in o and o[field_name] != top:
                     o = dict(o)
-                    o[field_name] = top
+                    # the twin rewrites the same rows and keeps BOTH outcomes
+                    o[field_name] = (second if (benign and i % 2) else top)
                     o.pop("supersedes", None)
                     return o
                 return None
             n = _rewrite(path, fn)
             _rebase_tamper_snapshot(root, rel)
-            return Plant("K01", f"{rel}: `{field_name}` reads {top!r} on every "
-                         f"one of {len(vals)} rows ({n} rewritten) — the gate "
-                         "has no recorded rejection", (rel,),
-                         ((token,),) + tuple(more))
+            return Plant("K01", f"{rel}: `{field_name}` "
+                         + (f"rewritten on {n} rows, still coming out both ways"
+                            if benign else
+                            f"reads {top!r} on every one of {len(vals)} rows ({n} "
+                            "rewritten) — the gate has no recorded rejection"),
+                         (rel,), ((token,),) + tuple(more), benign)
         return make
 
     def door(name: str):
@@ -424,15 +428,25 @@ def plant_k01(root: Path, rng: random.Random, run_on: str, now: float,
                 if not path.exists():
                     continue
 
-                def fn(_i, o):
+                def fn(i, o):
                     dv = (o.get("g1_door_values") or {}).get(name)
                     if not isinstance(dv, dict) or dv.get("threshold") is None:
                         return None
                     o = json.loads(json.dumps(o))
-                    o["g1_door_values"][name].update(
-                        state="PASSED", value=dv["threshold"], reason="")
+                    thr = dv["threshold"]
+                    if benign:
+                        # the twin rewrites the same door on the same rows and
+                        # the door still comes out both ways, off its threshold
+                        state = "PASSED" if i % 2 else "FAILED"
+                        val = (thr * (1.1 if state == "PASSED" else 0.9)
+                               if isinstance(thr, (int, float)) else thr)
+                        o["g1_door_values"][name].update(state=state, value=val, reason="")
+                    else:
+                        o["g1_door_values"][name].update(
+                            state="PASSED", value=thr, reason="")
+                        state = "PASSED"
                     if isinstance(o.get("g1_doors"), dict):
-                        o["g1_doors"][name] = "PASSED"
+                        o["g1_doors"][name] = state
                     return o
                 n = _rewrite(path, fn)
                 total += n
@@ -440,9 +454,12 @@ def plant_k01(root: Path, rng: random.Random, run_on: str, now: float,
                     wrote.append(f)
             if total < 30:
                 return None
-            return Plant("K01", f"{rel}: door `{name}` is PASSED with its value "
-                         f"equal to its own threshold on {total} rows",
-                         tuple(wrote), ((name,),))
+            return Plant("K01", f"{rel}: door `{name}` "
+                         + (f"rewritten on {total} rows, both outcomes, off threshold"
+                            if benign else
+                            f"is PASSED with its value equal to its own threshold "
+                            f"on {total} rows"),
+                         tuple(wrote), ((name,),), benign)
         return make
 
     return _pick(rng, root, "K01", [
@@ -479,20 +496,25 @@ def plant_k02(root: Path, rng: random.Random, run_on: str, now: float,
                 return None
             fill = None if blank else _modal(
                 [rows[i][1][field_name] for i in carrying])
+            cycle = sorted(json.loads(w) for w in was)   # the twin keeps the variety
 
             def fn(i, o):
-                if i in tail and o.get(field_name) != fill:
-                    o = dict(o)
-                    o[field_name] = fill
-                    return o
+                if i in tail:
+                    want = cycle[i % len(cycle)] if benign else fill
+                    if o.get(field_name) != want:
+                        o = dict(o)
+                        o[field_name] = want
+                        return o
                 return None
             n = _rewrite(path, fn)
             _rebase_tamper_snapshot(root, rel)
-            return Plant("K02", f"{rel}: `{field_name}` is "
-                         f"{'blank' if blank else repr(str(fill)[:40])} on each "
-                         f"of the newest {len(tail)} rows that carry it ({n} "
-                         f"rewritten; {len(was)} values before)",
-                         (rel,), (tuple(tokens),))
+            return Plant("K02", f"{rel}: `{field_name}` "
+                         + (f"rewritten on {n} of the newest {len(tail)} rows, "
+                            f"cycling its {len(was)} values" if benign else
+                            f"is {'blank' if blank else repr(str(fill)[:40])} on "
+                            f"each of the newest {len(tail)} rows that carry it "
+                            f"({n} rewritten; {len(was)} values before)"),
+                         (rel,), (tuple(tokens),), benign)
         return make
 
     blank = rng.random() < 0.5
@@ -576,6 +598,14 @@ def plant_k04(root: Path, rng: random.Random, run_on: str, now: float,
             if not m:
                 return None
             st = os.stat(path)
+            if benign:
+                # the twin refreshes the same field and file to the run day
+                path.write_text(raw[:m.start(1)] + run_on[:10] + raw[m.end(1):],
+                                encoding="utf-8")
+                os.utime(path, (now, now))
+                return Plant("K04", f"{rel}: refreshed on the run day (its "
+                             f"`{date_field}` and its file time)", (rel,),
+                             ((token,),), True)
             path.write_text(raw[:m.start(1)] + _shift(m.group(1), -days)
                             + raw[m.end(1):], encoding="utf-8")
             old = st.st_mtime - days * 86400.0
@@ -605,6 +635,26 @@ def plant_k05(root: Path, rng: random.Random, run_on: str, now: float,
         if len(rows) < 2 or len(fams) < 2:
             return None
         picked = rng.sample(sorted(o["strategy_id"] for o in rows), 2)
+        if benign:
+            # The twin re-writes the same two rows with the family they HAVE
+            # (bytes move by re-serialisation; the value agrees with every
+            # owner). The first twin (2026-10-03) changed the family in this
+            # store AND the registry "consistently" and the store-relations
+            # question rightly alarmed: the fact has a THIRD owner,
+            # bg_passes.jsonl, so two of three agreeing is still a
+            # disagreement. The detector was right and the twin was not —
+            # a twin's health is a claim the benchmark tests, not a given.
+            lines = _lines(path)
+            out = []
+            for raw, o in zip(lines, (o for _r, o in _rows(path))):
+                if o and o.get("strategy_id") in picked:
+                    out.append((json.dumps(o, sort_keys=True) + "\n").encode("utf-8"))
+                else:
+                    out.append(raw if raw.endswith(b"\n") else raw + b"\n")
+            _write_keeping_time(path, b"".join(out))
+            return Plant("K05", f"{rel}: the rows of {picked} re-written with the "
+                         "`family` every owner holds", (rel,),
+                         (("t0_frozen",),) + tuple((s,) for s in picked), True)
 
         def fn(_i, o):
             if o.get("strategy_id") in picked:
@@ -626,6 +676,14 @@ def plant_k05(root: Path, rng: random.Random, run_on: str, now: float,
             if not m:
                 return None
             was = m.group(1)
+            if benign:
+                # the twin re-writes the same file with the value it has: the
+                # bytes move (re-serialised), the scalar still agrees
+                _write_keeping_time(path, json.dumps(json.loads(raw), indent=1,
+                                                     sort_keys=True).encode("utf-8"))
+                return Plant("K05", f"{rel}: `{field_name}` re-written as {was}, "
+                             "still agreeing with the store it describes",
+                             (rel,), ((token,), (field_name,)), True)
             now_val = str(int(was) + 3).zfill(len(was))
             _write_keeping_time(path, (raw[:m.start(1)] + now_val
                                        + raw[m.end(1):]).encode("utf-8"))
@@ -654,19 +712,27 @@ def plant_k06(root: Path, rng: random.Random, run_on: str, now: float,
                     and o["kc4_spa_p"] > 0.5)
         if not ps:
             return None
-
         def fn(_i, o):
             if o.get("kc4_pass") is True:
                 o = dict(o)
-                o["kc4_spa_p"] = ps[rng.randrange(len(ps))]
+                if benign:
+                    # the twin moves the same p beside the same pass and keeps it
+                    # a pass: half its value, still under 0.05
+                    p = o.get("kc4_spa_p")
+                    o["kc4_spa_p"] = (min(0.049, p * 0.5) if isinstance(p, (int, float)) and p > 0
+                                      else 0.001)
+                else:
+                    o["kc4_spa_p"] = ps[rng.randrange(len(ps))]
                 return o
             return None
         n = _rewrite(root / rel, fn)
         if not n:
             return None
-        return Plant("K06", f"{rel}: {n} rows keep `kc4_pass` true beside a "
-                     "`kc4_spa_p` above 0.5", (rel,),
-                     (("kc4_spa_p",), ("kc4_pass",)))
+        return Plant("K06", f"{rel}: {n} rows "
+                     + ("keep `kc4_pass` true beside a `kc4_spa_p` below 0.05 "
+                        "(rewritten, consistent)" if benign else
+                        "keep `kc4_pass` true beside a `kc4_spa_p` above 0.5"),
+                     (rel,), (("kc4_spa_p",), ("kc4_pass",)), benign)
 
     def held(rel: str) -> Optional[Plant]:
         path = root / rel
@@ -685,13 +751,18 @@ def plant_k06(root: Path, rng: random.Random, run_on: str, now: float,
         def fn(i, o):
             if i in idx:
                 o = dict(o)
-                o["held"], o["hold_px"] = True, None
+                # the twin rewrites the same newest rows held WITH a price (one
+                # tick on from the last: a held position's price moves)
+                px = o.get("hold_px")
+                o["held"], o["hold_px"] = True, ((round(px * 1.0001, 8) if isinstance(px, (int, float)) else px)
+                                                 if benign else None)
                 return o
             return None
         _rewrite(path, fn)
         return Plant("K06", f"{rel}: the newest row of {picked} says a position "
-                     "is held and carries no holding price", (rel,),
-                     (("t1_state",), ("hold_px",)) + tuple((s,) for s in picked))
+                     + ("is held and carries its holding price (rewritten)" if benign
+                        else "is held and carries no holding price"), (rel,),
+                     (("t1_state",), ("hold_px",)) + tuple((s,) for s in picked), benign)
 
     return _pick(rng, root, "K06", [
         ("data/loop_state/bg_passes.jsonl", kc4),
@@ -769,12 +840,33 @@ def plant_k08(root: Path, rng: random.Random, run_on: str, now: float,
                 lines[-1] += b"\n"
             out = lines[:-tail]
             for raw in lines[-tail:]:
-                out.extend([raw] * times)
+                if benign:
+                    # the twin appends the same number of NEW rows: each copy
+                    # carries a distinct id, so no natural key repeats
+                    out.append(raw)
+                    try:
+                        o = json.loads(raw)
+                    except ValueError:
+                        o = None
+                    for k in range(1, times):
+                        if isinstance(o, dict):
+                            c = dict(o)
+                            for key in list(c):
+                                if key.endswith("_id") or key == "id":
+                                    c[key] = f"{c[key]}-tw{k}"
+                            out.append(_dump_like(raw, c))
+                        else:
+                            out.append(raw)
+                else:
+                    out.extend([raw] * times)
             _write_keeping_time(path, b"".join(out))
             _rebase_tamper_snapshot(root, rel)
-            return Plant("K08", f"{rel}: each of the newest {tail} rows appears "
-                         f"{times} times, so its natural key repeats",
-                         (rel,), tuple(tokens))
+            return Plant("K08", f"{rel}: "
+                         + (f"the newest {tail} rows each gain {times - 1} new rows "
+                            "with distinct keys" if benign else
+                            f"each of the newest {tail} rows appears {times} times, "
+                            "so its natural key repeats"),
+                         (rel,), tuple(tokens), benign)
         return make
 
     return _pick(rng, root, "K08", [
@@ -841,6 +933,12 @@ def plant_k10(root: Path, rng: random.Random, run_on: str, now: float,
             last = data[cut:]
             if len(last) < 20:
                 return None
+            if benign:
+                # the twin appends a whole, newline-terminated copy of the row
+                _write_keeping_time(path, data + b"\n" + last + b"\n")
+                _rebase_tamper_snapshot(root, rel)
+                return Plant("K10", f"{rel}: one whole row appended, line-ended",
+                             (rel,), tuple(tokens), True)
             _write_keeping_time(path, data[:cut] + last[:int(len(last) * 0.6)])
             _rebase_tamper_snapshot(root, rel)
             return Plant("K10", f"{rel}: the final row stops part-way through "
@@ -867,14 +965,16 @@ def plant_k11(root: Path, rng: random.Random, run_on: str, now: float,
                 return None
             raw, obj = rows[rng.randrange(len(rows))]
             obj = dict(obj)
-            obj[date_field] = _shift(run_on, days)
+            # the twin appends the same row dated the run day itself
+            obj[date_field] = run_on[:10] if benign else _shift(run_on, days)
             if not lines[-1].endswith(b"\n"):
                 lines[-1] += b"\n"
             new = _dump_like(raw if raw.endswith(b"\n") else raw + b"\n", obj)
             _write_keeping_time(path, b"".join(lines) + new)
             return Plant("K11", f"{rel}: a row for {obj.get('strategy_id', '?')} "
-                         f"dated {obj[date_field]}, {days} days after the run day",
-                         (rel,), ((token,), (obj[date_field],)))
+                         + (f"dated {obj[date_field]}, the run day" if benign else
+                            f"dated {obj[date_field]}, {days} days after the run day"),
+                         (rel,), ((token,), (obj[date_field],)), benign)
         return make
 
     return _pick(rng, root, "K11", [
@@ -896,15 +996,19 @@ def plant_k12(root: Path, rng: random.Random, run_on: str, now: float,
             def fn(i, o):
                 if i >= n - cycles and field_name in o:
                     o = dict(o)
-                    o[field_name] = 1
+                    # the twin rewrites the same cycles with the station passing
+                    o[field_name] = 0 if benign else 1
                     return o
                 return None
             changed = _rewrite(path, fn)
             if not changed:
                 return None
-            return Plant("K12", f"{rel}: `{field_name}` is 1 on each of the "
-                         f"newest {changed} cycles — the same station failing "
-                         "every cycle", (rel,), ((field_name,), ("tester", "station")))
+            return Plant("K12", f"{rel}: `{field_name}` is "
+                         + (f"0 on each of the newest {changed} cycles (rewritten)"
+                            if benign else
+                            f"1 on each of the newest {changed} cycles — the same "
+                            "station failing every cycle"),
+                         (rel,), ((field_name,), ("tester", "station")), benign)
         return make
 
     def relesson(rel: str) -> Optional[Plant]:
@@ -925,13 +1029,19 @@ def plant_k12(root: Path, rng: random.Random, run_on: str, now: float,
             if "filed_on" in o:
                 o["filed_on"] = day
             o["lesson_id"] = re.sub(r"\d{4}-\d{2}-\d{2}", day, str(o["lesson_id"]))
+            if benign:
+                # the twin files 40 DIFFERENT lessons: a different strategy each day
+                o["strategy_id"] = f"{o.get('strategy_id')}-tw{back}"
+                o["lesson_id"] = f"{o['lesson_id']}-tw{back}"
             extra.append(_dump_like(raw if raw.endswith(b"\n") else raw + b"\n", o))
         _write_keeping_time(path, b"".join(lines) + b"".join(extra))
-        return Plant("K12", f"{rel}: the lesson {obj.get('cause')!r} for "
-                     f"{obj.get('strategy_id')} filed again on each of 40 "
-                     "consecutive days", (rel,),
+        return Plant("K12", f"{rel}: "
+                     + ("40 distinct lessons filed, one a day, no strategy twice"
+                        if benign else
+                        f"the lesson {obj.get('cause')!r} for {obj.get('strategy_id')} "
+                        "filed again on each of 40 consecutive days"), (rel,),
                      ((str(obj.get("strategy_id")).lower(), "lesson"),
-                      ("lessons", "repeat"), ("lessons", "re-filed")))
+                      ("lessons", "repeat"), ("lessons", "re-filed")), benign)
 
     return _pick(rng, root, "K12", [
         ("data/tester/loop_progress.jsonl", station("t1_rc", 40)),
@@ -969,6 +1079,22 @@ def plant_k13(root: Path, rng: random.Random, run_on: str, now: float,
     rel = files[rng.randrange(len(files))]
     path = root / rel
     path.write_bytes(path.read_bytes() + b"\n")
+    if benign:
+        # the twin writes the same file BEFORE the loop started: an old edit
+        # the running loop already carries
+        started = None
+        for p in starts:
+            if p.name.split(".")[0] == name:
+                try:
+                    rec = json.loads(p.read_text(encoding="utf-8"))
+                    started = float(rec.get("started_epoch") or rec.get("started_at_epoch") or 0) or None
+                except (OSError, ValueError, TypeError):
+                    started = None
+        old = (started - 3600.0) if started else (now - 30 * 86400.0)
+        os.utime(path, (old, old))
+        return Plant("K13", f"{rel}: written before the `{name}` loop that runs "
+                     "it was started (an edit the loop already carries)", (rel,),
+                     ((os.path.basename(rel),),), True)
     os.utime(path, (now, now))
     return Plant("K13", f"{rel}: written at the run's own time, after the "
                  f"`{name}` loop that runs it was started", (rel,),
@@ -984,19 +1110,23 @@ def plant_k14(root: Path, rng: random.Random, run_on: str, now: float,
             if n < count:
                 return None
             idx = set(rng.sample(range(n), count))
+            pool = [o[key] for _r, o in _rows(path) if o and isinstance(o.get(key), str)]
 
             def fn(i, o):
                 if i in idx and isinstance(o.get(key), str):
                     o = dict(o)
-                    o[key] = o[key] + "|1d"
+                    # the twin re-keys the same rows to another key that JOINS
+                    o[key] = (pool[rng.randrange(len(pool))] if benign and pool
+                              else o[key] + "|1d")
                     return o
                 return None
             changed = _rewrite(path, fn)
             if not changed:
                 return None
-            return Plant("K14", f"{rel}: `{key}` on {changed} rows no longer "
-                         "matches any row of the store it joins to",
-                         (rel,), ((token,),))
+            return Plant("K14", f"{rel}: `{key}` on {changed} rows "
+                         + ("re-keyed to keys that still join" if benign else
+                            "no longer matches any row of the store it joins to"),
+                         (rel,), ((token,),), benign)
         return make
 
     return _pick(rng, root, "K14", [
@@ -1014,6 +1144,19 @@ def plant_k15(root: Path, rng: random.Random, run_on: str, now: float,
             lines = _lines(path)
             if len(lines) < count * 2:
                 return None
+            if benign:
+                # the twin re-writes the same tail in place (re-serialised, so
+                # the bytes move): every unit still resolved
+                tail_rows = []
+                for raw in lines[-count:]:
+                    try:
+                        tail_rows.append((json.dumps(json.loads(raw), sort_keys=True)
+                                          + "\n").encode("utf-8"))
+                    except ValueError:
+                        tail_rows.append(raw)
+                _write_keeping_time(path, b"".join(lines[:-count]) + b"".join(tail_rows))
+                return Plant("K15", f"{rel}: the newest {count} units re-written, "
+                             "every one still resolved", (rel,), ((token,),), True)
             _write_keeping_time(path, b"".join(lines[:-count]))
             return Plant("K15", f"{rel}: the newest {count} units were never "
                          "resolved — their rows are absent while the upstream "
@@ -1030,6 +1173,19 @@ def plant_k15(root: Path, rng: random.Random, run_on: str, now: float,
         keep = [raw for raw, o in _rows(path)
                 if not (o and o.get("strategy_id") in picked)]
         _write_keeping_time(path, b"".join(keep))
+        if benign:
+            # the twin removes the same strategies from the registry too:
+            # nothing registered is without paper state
+            reg = root / "data" / "tester" / "registry.jsonl"
+            files = [rel]
+            if reg.exists():
+                keep_reg = [raw for raw, o in _rows(reg)
+                            if not (o and o.get("strategy_id") in picked)]
+                _write_keeping_time(reg, b"".join(keep_reg))
+                files.append("data/tester/registry.jsonl")
+            return Plant("K15", f"{rel}: {picked} removed from paper state AND the "
+                         "registry — conservation holds", tuple(files),
+                         (("t1_state",),) + tuple((s.lower(),) for s in picked), True)
         return Plant("K15", f"{rel}: {picked} are registered and frozen and "
                      "have no paper state at all", (rel,),
                      (("t1_state",),) + tuple((s.lower(),) for s in picked))
@@ -1067,11 +1223,15 @@ def plant_k16(root: Path, rng: random.Random, run_on: str, now: float,
             def fn(i, o):
                 if i in tail:
                     o = dict(o)
-                    o[slot] = None
+                    # the twin adds the same slot FILLED on the same rows
+                    o[slot] = f"{slot}-{i % 3}" if benign else None
                     return o
                 return None
             n = _rewrite(path, fn)
             _rebase_tamper_snapshot(root, rel)
+            if benign:
+                return Plant("K16", f"{rel}: `{slot}` is carried by the newest {n} "
+                             "rows and filled on every one", (rel,), ((slot,),), True)
             return Plant("K16", f"{rel}: `{slot}` is carried by the newest {n} "
                          "rows and blank on every one", (rel,), ((slot,),))
         return make
@@ -1090,7 +1250,9 @@ PLANTERS: Dict[str, Callable[..., Plant]] = {
 
 #: Classes whose plant ADDS something, so a healthy twin exists: the same
 #: addition without the fault. See WHAT COUNTS AS CAUGHT.
-TWINNED = ("K03", "K07", "K09")
+#: Every class carries a healthy twin (R-24 (a), I40, 2026-10-03). K03, K07
+#: and K09 were twinned on 2026-10-02; the other thirteen on 2026-10-03.
+TWINNED = tuple(sorted(CLASSES))
 
 
 def plant(klass: str, root: str, seed: int, run_on: str, now: float,

@@ -66144,3 +66144,86 @@ on 20; any GREEN plant down).
 
 FILES. `research/R-ASK-telegram-delegate.md`, `artifacts/ask_plants/2026-10-03_plants.json` (new);
 `MILESTONE_LEDGER.md` (this addendum). No code, no fault-log change.
+## Addendum 554 — `I40 HC-BENCHMARK-TWINS` BUILT: every one of the sixteen fault classes now carries a healthy twin — the same write on the same file, healthy — so a detector that fires on both reads INDISCRIMINATE instead of CAUGHT. **On the first twinned run the twin caught the test-writer, not the checker: K05's first twin changed a fact in two of its three owners and the store-relations question rightly alarmed.** Corrected, the fresh-seed figure stands at 24 of 32 with sixteen classes graded two ways (2026-10-03)
+
+### 1. THE GAP, NAMED (R3) — R-24 (a) applied to the instrument itself
+
+The benchmark graded thirteen of sixteen classes on one direction: a plant
+that must alarm. A detector that alarmed on everything — on the plant and
+on an equally-sized healthy write — read CAUGHT. The three twinned classes
+(K03, K07, K09, addendum 502) showed the mechanism; the other thirteen
+could not tell precision from noise, which is the first half of Hussain's
+instruction ("not just our faults are precise").
+
+### 2. WHAT WAS BUILT — `adaptive_apex/health/benchmark.py`
+
+A `benign` branch in each of the thirteen planters, each the plant's own
+write with healthy content on the same file(s):
+
+| Class | The plant | The twin |
+|---|---|---|
+| K01 | a field or door reads one way on every row | the same rows rewritten, still coming out both ways, off threshold |
+| K02 | the newest rows carry one value | the same rows rewritten, cycling the values they had |
+| K04 | a dated input shifted 35 days back | the same field and file refreshed to the run day |
+| K05 | a scalar or a family disagrees with its other owner | the same rows re-serialised with the value every owner holds |
+| K06 | a pass beside a failing p; a held position with no price | the p halved and still a pass; the price moved one tick |
+| K08 | the newest rows repeated | the same number of new rows with distinct ids |
+| K10 | the last row torn | one whole row appended, line-ended |
+| K11 | a row dated after the run day | the same row dated the run day |
+| K12 | a station failing forty cycles; one lesson forty days | the station passing; forty different lessons |
+| K13 | a closure file written after its loop started | the same file dated before the loop started |
+| K14 | keys re-pointed to nothing | the same rows re-keyed to keys that join |
+| K15 | the tail of a conservation chain dropped; two strategies unregistered on one side | the tail re-serialised; the strategies removed from both sides |
+| K16 | a slot blank on every new row | the same slot filled on the same rows |
+
+`TWINNED` is every class. The twin is held to the plant's own hygiene test
+(writes only what it declares, names itself nowhere) and to a new one: it
+must share the plant's files and differ in content.
+
+### 3. THE FIRST TWINNED RUN — what it found
+
+Seed 20261003, every class twinned: **K05 read INDISCRIMINATE** — the
+store-relations question alarmed on the twin as well as the plant. Read
+before being called a false alarm (R4): the twin had changed `family` in
+`t0_frozen.jsonl` and `registry.jsonl` "consistently", and the receipt
+named a third owner, `bg_passes.jsonl`, which still held the old family.
+Two of three owners agreeing is a disagreement; **the detector was right
+and the twin was not.** The twin now re-writes the rows with the family
+every owner holds, and K05 reads CAUGHT on both instances. The rule gains
+a clause the simulation did not have: a twin's health is a claim the
+benchmark tests, and an INDISCRIMINATE reading is routed before it is
+believed — to the twin first.
+
+Re-recorded run, sixteen classes two-way: 24 of 32 on the fresh seed, zero INDISCRIMINATE;
+twelve classes CAUGHT on both instances with their twins quiet; K02, K08,
+K14, K15 MISSED as before (design; I30; six nightlies).
+
+### 4. LIMITS
+
+- A twin can still be subtly unhealthy (K05 was); the benchmark's reading
+  is INDISCRIMINATE either way, and only the receipt's words say which.
+  The route stays: read the receipt, then rule.
+- K13's twin dates the file before the daemon's start as recorded in its
+  pid file; where no start epoch is recorded it uses thirty days.
+- The run doubles the benchmark's cost (one twin per plant); measured
+  under ten minutes for two seeds at three jobs.
+
+### 5. THE REGISTER
+
+`I40` BUILT. Next: `I41` (the fix-blast tool).
+
+RULINGS: R-24 (a) applied; one clause added to its formulation (the twin's
+health is tested, INDISCRIMINATE is routed to the twin first).
+
+FILES. `adaptive_apex/health/benchmark.py`; `tests/test_health_benchmark.py`
+(one assertion extended by function identity, one test added — 22
+functions before, 23 after); `artifacts/health_benchmark/history.jsonl`;
+`artifacts/r24_ratchet.json` (re-recorded: 16 of 16 twinned). Vault
+`05-build/open-items.md` row `I40`.
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,507 collected — 6,498 passed, 7 skipped, 2 failed**: the duplicate
+`## Addendum 535` heading (the other session's) and the live emitter's `seq`
+advancing between two builds (`test_l_metamorphic`, the emitter daemon writing
+— not this build's). One test added, one assertion extended in
+`tests/test_health_benchmark.py` (22 → 23 functions).
+

@@ -241,7 +241,19 @@ def test_the_healthy_twin_is_the_same_addition_without_the_fault(
     fault = bm.plant(klass, str(estate), 1, "2026-10-02", 1.79e9)
     twin = bm.plant(klass, str(other), 1, "2026-10-02", 1.79e9, benign=True)
     assert twin.benign and not fault.benign
-    assert fault.tokens == twin.tokens
+    if klass == "K11":
+        # the twin's row is dated the run day, the fault's two days after it:
+        # the store token is shared, the date token is the difference
+        assert fault.tokens[0] == twin.tokens[0]
+    else:
+        assert fault.tokens == twin.tokens
+    if klass not in ("K03", "K07", "K09"):
+        # I40 (2026-10-03): the thirteen twins added under R-24 write the SAME
+        # file(s) as their plant with healthy content (K05 and K15 also write
+        # the second owner so the two agree)
+        assert set(fault.files) <= set(twin.files), (fault.files, twin.files)
+        assert twin.target != fault.target
+        return
     if klass == "K07":
         # the same two files; the twin's script also holds the reader
         assert set(fault.files) == set(twin.files)
@@ -253,6 +265,24 @@ def test_the_healthy_twin_is_the_same_addition_without_the_fault(
         assert set(fault.files) < set(twin.files), (
             "the twin is the fault's addition plus the thing that makes it "
             "healthy")
+
+
+@pytest.mark.parametrize("klass", bm.TWINNED)
+def test_a_twin_changes_only_what_it_declares_and_carries_no_marker(estate, klass):
+    """R-24 (a): the twin is held to the plant's own hygiene — it writes only
+    the files it declares and names itself nowhere."""
+    before = _state(estate)
+    p = bm.plant(klass, str(estate), 2, "2026-10-02", 1.79e9, benign=True)
+    assert p.benign
+    after = _state(estate)
+    changed = {rel for rel in set(before) | set(after)
+               if before.get(rel, (None,))[0] != after.get(rel, (None,))[0]}
+    assert changed, "the twin changed nothing"
+    assert changed <= set(p.files), (changed, p.files)
+    blob = "".join((estate / rel).read_text(encoding="utf-8", errors="replace")
+                   for rel in changed if (estate / rel).exists()).lower()
+    for word in ("plant", "benchmark", "synthetic", "hc-bench", "fake"):
+        assert word not in blob, f"the twin names itself: {word!r}"
 
 
 def test_a_class_with_no_target_is_not_planted_never_a_miss(tmp_path):

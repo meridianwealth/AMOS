@@ -2,11 +2,11 @@
  "benchmark_classes": {
   "K01": {
    "name": "GATE-CANNOT-REJECT",
-   "twinned": false
+   "twinned": true
   },
   "K02": {
    "name": "CONSTANT-FIELD",
-   "twinned": false
+   "twinned": true
   },
   "K03": {
    "name": "BUILT-NOT-CALLED",
@@ -14,15 +14,15 @@
   },
   "K04": {
    "name": "STALE-INPUT",
-   "twinned": false
+   "twinned": true
   },
   "K05": {
    "name": "TWO-OWNERS-DISAGREE",
-   "twinned": false
+   "twinned": true
   },
   "K06": {
    "name": "RECORD-CANNOT-REPLAY",
-   "twinned": false
+   "twinned": true
   },
   "K07": {
    "name": "WRITTEN-NEVER-READ",
@@ -30,7 +30,7 @@
   },
   "K08": {
    "name": "OVERCOUNTED-SERIES",
-   "twinned": false
+   "twinned": true
   },
   "K09": {
    "name": "RULED-NOT-BUILT",
@@ -38,31 +38,31 @@
   },
   "K10": {
    "name": "TORN-RECORD",
-   "twinned": false
+   "twinned": true
   },
   "K11": {
    "name": "TIME-NOT-THE-DATAS",
-   "twinned": false
+   "twinned": true
   },
   "K12": {
    "name": "REPEAT-FAILURE-NO-MEMORY",
-   "twinned": false
+   "twinned": true
   },
   "K13": {
    "name": "DAEMON-RUNS-OLD-CODE",
-   "twinned": false
+   "twinned": true
   },
   "K14": {
    "name": "JOIN-KEY-ORPHAN",
-   "twinned": false
+   "twinned": true
   },
   "K15": {
    "name": "CONSERVATION-GAP",
-   "twinned": false
+   "twinned": true
   },
   "K16": {
    "name": "SLOT-NEVER-FILLED",
-   "twinned": false
+   "twinned": true
   }
  },
  "gates": {
@@ -265,6 +265,16 @@
    "why_not": [
     "no R24 declaration"
    ]
+  },
+  "mc_cost_block_as_of.py": {
+   "conforms": true,
+   "fixed_seeds": [
+    20261003
+   ],
+   "green": 1,
+   "health_track": false,
+   "red": 2,
+   "why_not": []
   },
   "mc_cost_by_instrument_and_size.py": {
    "conforms": false,
@@ -587,14 +597,17 @@
    ]
   },
   "mc_j1_session_vacuity.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    7,
+    999331,
+    20261003,
+    20261004
+   ],
+   "green": 1,
    "health_track": false,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 2,
+   "why_not": []
   },
   "mc_joint_cadence.py": {
    "conforms": false,
@@ -939,10 +952,10 @@
  },
  "tally": {
   "classes": 16,
-  "classes_twinned": 3,
+  "classes_twinned": 16,
   "health_conforming": 3,
   "health_gates": 26,
-  "other_conforming": 0,
-  "other_gates": 61
+  "other_conforming": 2,
+  "other_gates": 62
  }
 }
