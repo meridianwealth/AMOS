@@ -64057,3 +64057,112 @@ their rows when given.
 
 FILES. `scripts/mc_breadth_rulings.py` (new); `artifacts/mc_breadth_rulings.json` (new);
 `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 534 — **`X21` and `X22` RESOLVED, dated, with their reasons.** `X21`'s MXNZAR discharges by **the only route left open**: its two were *"state the feed"* or *"measure at IBKR"*, and the IBKR route is PERMANENTLY closed — no symbol in either ordering, and `G26` made the cross research-only. **The undeclared thing was the FEED**: the figure is EODHD-derived while the schedule declares `venue="ibkr"`, which the provenance sidecar proves. `X22`'s CHFZAR discharges IN AUTHORITY with INTERIM kept in evidence grade (2026-10-03)
+
+Continues the session of addenda 471 through 531.
+
+### BOTH ROWS ASK THE SAME THING, AND IT IS NOT "RATIFY"
+
+Each Definition of Done reads: *"the PROVISIONAL marking ... is discharged or
+deliberately kept, **dated either way**."* So either answer resolves the row and
+**leaving it undated is the only failure.** Neither disposition below claims its
+answer was the only available one.
+
+### `X21` MXNZAR — DISCHARGED, BY THE ONLY ROUTE LEFT OPEN
+
+The row named two: *"discharges by re-registering with the feed stated, or by
+measuring at IBKR (`Y06`)"*.
+
+**THE IBKR ROUTE IS PERMANENTLY CLOSED.** Addendum 441 found no symbol for
+MXN.ZAR in either ordering, and `G26`'s signed disposition of 2026-10-01 made
+the cross RESEARCH-ONLY. **No live IBKR fill will ever exist to measure
+against**, so that route cannot be waited for — it has to be written off, and
+writing it off is what makes the other one the answer rather than a shortcut.
+
+**THE UNDECLARED THING WAS THE FEED, and the sidecar proves it.**
+`data/cache/MXNZAR_FOREX_15m.provenance.json` reads `"vendor":
+"eodhd-intraday"`, native interval 5m, ALL-IN-ONE plan purchased 2026-09-17 —
+while the schedule declares `venue="ibkr"`. The gap text said only *"the
+estate's own 15-minute series"*, which is true and says nothing about whose
+feed. The row's objection was exactly this: *"ratifying would bless an IBKR
+figure derived from another venue's feed."* **So the discharge is not a
+concession; it is the repair** — the provenance is now stated in the schedule's
+own gaps.
+
+**AND THE DIRECTION IS THE SAFE ONE.** On CHFZAR, the one cross where both
+feeds exist, EODHD reads 3.122 bps against 1.309 measured at IBKR IDEALPRO —
+EODHD runs about **2.39x WIDER**. An EODHD-derived 6.00 therefore most likely
+**OVERSTATES** what IBKR would quote, which makes cost look worse and admits
+fewer cells.
+
+**THE ROW'S HONEST LIMIT IS CARRIED VERBATIM AND NO CORRECTION IS APPLIED:**
+*"2.39x is ONE cross and is not claimed as MXNZAR's correction factor."* Dividing
+by it would be the error `G33` refused the day before — a factor from one regime
+applied to another.
+
+**The figure does not move**: 6.00 bps, band 0.5662, unchanged. Stating a feed is
+a provenance act, not a cost act.
+
+### `X22` CHFZAR — DISCHARGED IN AUTHORITY, INTERIM KEPT IN EVIDENCE GRADE
+
+Exactly the split the row cites as its own footing, from addenda 267 and 324:
+*"RATIFIED ... Still interim / unmeasured by evidence grade; no longer
+provisional in authority."*
+
+**WHY THE AUTHORITY DISCHARGES: there is no estimator dispute left to hold
+open.** v1's 20.37 sat INSIDE its own estimator's measured noise floor — addendum
+326 put that family at around 20 bps on volatile names — so **v1 was an ARTEFACT
+and not a spread.** 1.309 comes from the venue's own realtime quotes, conid
+208558349, three windows, 152 samples, each graded REALTIME by field 6509. The
+row also states it is **not a cost act**: the figure does not move, so
+discharging changes no resolved cost.
+
+**WHY THE EVIDENCE GRADE STAYS INTERIM:** no Asian-hours window exists — all
+three windows fall between 11:36 and 15:00 UTC — so 1.309 is nearer a LOWER
+BOUND on the day than its average. **Discharging the authority marking must not
+read as upgrading the evidence**, and that conflation is precisely what
+`tests/test_cost_registry_xrp.py` already exists to catch. The pins assert the
+two stay separable on BOTH crosses, because the error would look identical on
+either.
+
+### BROKEN-TESTED: SEVEN PLANTS, SEVEN RED
+
+      every mention of the feed is stripped       RED
+      the direction is hidden                     RED
+      the honest limit is dropped                 RED
+      the closed IBKR route is not recorded       RED
+      CHFZAR evidence grade is upgraded too       RED
+      the precedent is not cited                  RED
+      MXNZAR's figure is quietly moved            RED
+
+**TWO PLANT-HARNESS CORRECTIONS, both mine and both the same shape as addendum
+519's.** The feed plant first removed ONE of two mentions and came back GREEN —
+the pin asserts the feed is named SOMEWHERE, which is the property that matters,
+so the plant was probing the wrong thing and had to strip every case variant.
+And three anchors were written from memory rather than read off the file and
+matched nothing. **A plant that fails to set up is not a passing pin**, which is
+why the setup failure is printed rather than skipped.
+
+### THE PRE-ADOPTION CHECKLIST
+
+  * **reused holdout / hindsight labels / small N / uncounted trials** — none
+    apply; no figure is estimated here. The 2.39x is quoted as the row measured
+    it and explicitly not used as a divisor.
+  * **cost differences** — **neither figure moves.** `X21` is a provenance act;
+    `X22` is a grading act the row itself calls *"NOT a cost act"*.
+  * **a settled ruling it re-opens** — none. `G26`'s research-only disposition
+    is relied on rather than revisited, and `Y06` stays open for the routing
+    question, which is not a cost question.
+  * **an existing module it duplicates** — none; both are statements inside
+    schedules that already exist.
+
+RULINGS: **two resolved, neither raised.** Both dispositions are dated, both
+state which of the row's permitted answers was taken, and both say why.
+
+FILES. `adaptive_apex/execution/cost_registry.py` (MXNZAR v2's gaps state the
+feed, the closed IBKR route, the direction and the honest limit; CHFZAR v2's
+state the authority/evidence split and its precedent);
+`tests/test_fx_provisional_dispositions.py` (new, 13 pins);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`X21`,
+`X22`).
