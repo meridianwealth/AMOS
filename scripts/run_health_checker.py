@@ -457,6 +457,14 @@ def main() -> int:
     _eff = effective_outcomes(receipts, ledger.receipts(), ladder, run_on)
     write_state(run_on, _eff)
     receipts.append(authority_receipt(run_on, _eff, ladder))
+    # I27 HC-FREEZE (2026-10-03, ruling R-7): the freeze board — one freeze
+    # per EFFECTIVE RED, scoped by the component's loop per
+    # freeze_policy.scope; empty while no suite holds RED_TRIGGER, which
+    # freezes nothing. The loops read it at their gates, fail-open.
+    from adaptive_apex.health.freeze_board import board_line, build_board, write_board
+    _board = build_board(run_on, _eff)
+    write_board(_board)
+    print(board_line(_board))
     from adaptive_apex.health.full_assurance import run_full_assurance
     cap_report = run_full_assurance(run_on, night_receipts=receipts, effective=_eff)
     print(f"capability light pass: {cap_report['receipts']} receipts; "

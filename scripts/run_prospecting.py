@@ -319,6 +319,21 @@ def main() -> int:
             gov = BudgetGovernor(Envelope.load(OUT / "envelope_phase1.json"))
             spend = BudgetGovernor.spend_from_ledger(ledger.path)
             tick = args.tick or on
+            # I27 HC-FREEZE (2026-10-03, R-7): level moves are the focus
+            # allocation. The board is read before it; fail-open; a freeze
+            # skips the allocation this tick, recorded, and the tick's other
+            # work (looks, index values already appended) stands.
+            try:
+                from adaptive_apex.health.freeze_board import frozen, record_refusal
+                _frz, _why = frozen("level_moves", health_root=str(REPO / "data" / "health"), today=on)
+            except Exception as _exc:                           # noqa: BLE001
+                _frz, _why = False, f"freeze board unreadable ({_exc}); fail-open"
+            if _frz:
+                print(_why)
+                record_refusal("level_moves", "PROSPECTING LOOP", _why, on,
+                               detail=f"allocate_attention skipped for tick {tick}",
+                               health_root=str(REPO / "data" / "health"))
+                return 0
             result = allocate_attention(
                 evidence=evidence, governor=gov, spend_so_far=spend,
                 ledger=ledger, on=on, tick_id=tick, top_k=args.top_k,

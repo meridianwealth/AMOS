@@ -65237,3 +65237,91 @@ on the second `## Addendum 535` heading — the concurrent session's, in HEAD
 since its commit c7088f7, restored here after this session's lost write
 (addendum 539's note), and theirs to renumber or strike. Five tests added in
 `tests/test_health_plant_weekly.py`; no test edited.
+
+## Addendum 541 — `I27 HC-FREEZE` BUILT: the freeze board — the checker writes it from the authority gate's effective REDs, scoped per `freeze_policy.scope`, and each of the three loops reads it at the one act the policy names, fail-open. **Tonight's board is EMPTY**, because no suite has earned RED under H12, and an empty board freezes nothing: that is ruling R-7's "inert until", now a file the loops read rather than a sentence (2026-10-03)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3)
+
+A RED stopped nothing. No loop read any health store: the creation loop
+judged, the tester promoted and the fabric moved levels whatever the
+checker had found, and the v10 master's `freeze_policy` — *"red: spawn and
+judge frozen … RED in a fabric station freezes fabric level-moves; RED in
+a creation station freezes spawn and judge; RED in a testing station
+freezes promotions; cross-loop freeze only when a shared fact type is
+affected"* — was text. Ruling R-7 (Hussain, "1. yes"): a freeze board the
+checker writes and each loop reads at its gate, scoped per
+`freeze_policy`, inert until a suite earns RED under H12. The row waited
+on a clean `scripts/loop_background.py`; all three loop scripts were clean
+tonight.
+
+### 2. WHAT WAS BUILT
+
+`adaptive_apex/health/freeze_board.py`:
+
+- **The board.** `freeze_board.json`, rewritten by the nightly right after
+  the authority gate's pass (I26): one freeze per EFFECTIVE RED — a RED
+  that stands on a RED_TRIGGER suite outside storm — scoped by its
+  component's loop: CREATION LOOP → `spawn_and_judge`, TESTING LOOP →
+  `promotions`, PROSPECTING LOOP → `level_moves`. A RED on the harness or
+  a shared component is UNSCOPED and named on the board (a shared fact
+  type is a ruling the policy names, not an inference). Every board is
+  appended to `freeze_board_history.jsonl`; the report prints the line.
+- **The gate.** `frozen(act, health_root, today)` — the one call a loop
+  makes before the act. FAIL-OPEN, each case saying which: no board, an
+  unreadable board, a board older than the estate's persistence figure
+  (3 days), or a board with no freeze on that act all freeze nothing. A
+  missing checker must not stop the estate; the checker's own liveness is
+  ALIVE's question.
+- **The loops.** Three edits, each at the act the policy names and each
+  wrapped so the board can never raise into the loop: `loop_background.py`
+  before `judge_survivor` (the cell is marked `frozen: judge skipped` and
+  the loop continues); `loop_tester.py` before the `t2_live_run.py`
+  station (rc `None`, the reason as its tail, the other stations run);
+  `run_prospecting.py` before `allocate_attention` (the tick's looks and
+  index values stand, the allocation is skipped). Each refusal is appended
+  to `freeze_refusals.jsonl` by the loop itself, so the estate can read
+  what a freeze actually stopped.
+
+### 3. THE FIRST MEASUREMENT
+
+`FREEZE BOARD (2026-10-02): empty — no effective RED; nothing frozen (inert
+until a suite earns RED under H12)`. All three gates read not-frozen with
+the reason *"board of 2026-10-02 has no freeze on <act>"*. This is the
+expected state: I26 downgraded every raw RED because no suite holds
+RED_TRIGGER (24 of 60 runs), so the board has nothing to carry, and the
+loops' behaviour tonight is unchanged by construction.
+
+### 4. LIMITS
+
+- The board follows the authority gate: a suite must earn RED_TRIGGER (36
+  more clean nights, and the I10 charges expected tonight will quarantine
+  two of four) before any freeze lands. Until then this is plumbing with
+  the water off — plumbing that is now tested end to end on planted REDs.
+- A freeze on `spawn_and_judge` skips the JUDGE of each surviving pilot;
+  the pilot itself (the look before the judge) still runs. The policy's
+  "spawn and judge" is read as the acts that create and admit a strategy.
+- The three loops restart when the daemon manager's ensure sees their
+  closure change; the first cycle after restart reads the board like any
+  other.
+
+### 5. THE REGISTER
+
+`I27` BUILT. With it the health-visibility rows that build a checker
+mechanism are all built; `I28` (spec true-up), `I29` (hindsight re-score)
+and `I30` (the creation track's persistence) remain.
+
+RULINGS: none raised. R-7 applied as written.
+
+FILES. `adaptive_apex/health/freeze_board.py`,
+`tests/test_health_freeze_board.py` (new); `scripts/run_health_checker.py`;
+`scripts/loop_background.py`; `scripts/loop_tester.py`;
+`scripts/run_prospecting.py`; `adaptive_apex/health/detector_changes.py`.
+Vault `05-build/open-items.md` row `I27`.
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,411 collected — 6,403 passed, 7 skipped, 1 failed** — the duplicate
+`## Addendum 535` heading again (the concurrent session's, in HEAD since
+c7088f7). Four tests added in `tests/test_health_freeze_board.py`; no test
+edited. The daemon manager's status reads SOURCE CHANGED on tester, creation
+and fabric: the scheduled elevated ensure restarts them onto this code; none
+was killed by hand.

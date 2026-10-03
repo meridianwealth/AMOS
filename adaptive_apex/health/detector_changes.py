@@ -483,6 +483,25 @@ CHANGES: Tuple[Registered, ...] = (
         prospective_by_hand=(True, "the planted dead door and the planted "
                                    "level lift are the two cases; the real "
                                    "harness is the fresh instance each week")),
+    Registered(
+        _c("I27", "freeze board written and read", "a RED stopped nothing: "
+           "no loop read any health store", "one freeze per effective RED, "
+           "scoped by the component's loop per freeze_policy.scope; each loop "
+           "reads the board at its gate, fail-open"),
+        (), (), 0,
+        (True, "a planted effective RED on a creation component freezes "
+               "spawn_and_judge and the gate reads frozen; a testing RED "
+               "freezes promotions; a prospecting RED freezes level_moves"),
+        (True, "no board, an unreadable board, a stale board or an empty "
+               "board freezes nothing; a harness RED is unscoped and named"),
+        (True, "no receipt; the board is a file the report prints; the loops "
+               "record each refusal they make"),
+        adjacent_by_hand=(True, "the live board tonight is EMPTY: every RED "
+                                "is downgraded (I26), so nothing freezes — "
+                                "inert until a suite earns RED under H12, as "
+                                "R-7 rules"),
+        prospective_by_hand=(True, "R-7 applied as written; the fault log "
+                                   "carries no freeze fault")),
 )
 
 

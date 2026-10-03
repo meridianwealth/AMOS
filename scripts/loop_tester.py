@@ -212,6 +212,21 @@ def run_stations(fetched_on: str) -> dict:
     for script, flag in (("t0_parity_run.py", "--fetched-on"),
                          ("t1_paper_run.py", "--fetched-on"),
                          ("t2_live_run.py", "--as-of")):
+        # I27 HC-FREEZE (2026-10-03, R-7): promotions are the T2 station.
+        # The board is read before it; fail-open; a freeze skips the
+        # station this cycle with rc=None and the reason as its tail.
+        if script == "t2_live_run.py":
+            try:
+                from adaptive_apex.health.freeze_board import frozen, record_refusal
+                _frz, _why = frozen("promotions", health_root=str(REPO / "data" / "health"), today=fetched_on)
+            except Exception as _exc:                           # noqa: BLE001
+                _frz, _why = False, f"freeze board unreadable ({_exc}); fail-open"
+            if _frz:
+                record_refusal("promotions", "TESTING LOOP", _why, fetched_on,
+                               detail="t2_live_run.py not run this cycle",
+                               health_root=str(REPO / "data" / "health"))
+                out[script] = {"rc": None, "tail": _why}
+                continue
         proc = subprocess.run(
             [sys.executable, str(REPO / "scripts" / script),
              flag, fetched_on],

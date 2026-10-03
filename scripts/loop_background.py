@@ -1662,6 +1662,24 @@ def main() -> None:
                     mark(cell, f"pilot: {outcome}", tier=tier, family=family)
                     continue
 
+                # I27 HC-FREEZE (2026-10-03, R-7): the health checker's
+                # freeze board is read before the judge. Fail-open — an
+                # absent, unreadable or stale board freezes nothing; a
+                # freeze on spawn_and_judge skips THIS cell's judgement,
+                # recorded, and the loop continues.
+                try:
+                    from adaptive_apex.health.freeze_board import frozen, record_refusal
+                    _frz, _why = frozen("spawn_and_judge", health_root=str(REPO / "data" / "health"), today=use_run_on)
+                except Exception as _exc:                       # noqa: BLE001
+                    _frz, _why = False, f"freeze board unreadable ({_exc}); fail-open"
+                if _frz:
+                    log(f"  [{sym}|{eff_name}] {_why}")
+                    record_refusal("spawn_and_judge", "CREATION LOOP", _why, use_run_on,
+                                   detail=f"{strategy.strategy_id} not judged",
+                                   health_root=str(REPO / "data" / "health"))
+                    mark(cell, "frozen: judge skipped (health freeze board)",
+                         tier=tier, family=family)
+                    continue
                 log(f"  [{sym}|{eff_name}] pilot survivor "
                     f"{strategy.strategy_id} — judging")
                 final, row = judge_survivor(
