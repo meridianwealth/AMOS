@@ -64300,6 +64300,112 @@ revised)** no numeric breadth target: the effective rank is measured yearly with
 may never fall, and every admission must raise it by R2's 0.5; 15–20 is the literature's ceiling, not a target.
 Each row carries the disposition. The theme list is a map version (CL-32's own words) and its first version
 is this list.
+
+## Addendum 535 — **`G32 CP-IMPACT-PROFILE`: BOTH of the row's options are REFUTED BY MEASUREMENT**, so neither was taken. The top-of-book notional ranges **USD 171 to USD 15,213 across four days — 89x** — so registering one day's value is the stale-figure defect; and the **GBP 1,000 pilot ceiling EXCEEDS the worst observation by 7.6x**, so a blanket ruled 0.0 would be false at a ceiling the programme already has. Built the third option: a size bound below which 0.0 is PROVABLE (2026-10-03)
+
+Continues the session of addenda 471 through 534.
+
+### THE ROW OFFERED TWO ANSWERS. MEASUREMENT CLOSED BOTH
+
+Its pinned-by: *"a profile registered per instrument from its OWN sampled
+measurement with `impact_threshold_usd` set to that instrument's measured
+top-of-book notional, dated, PROVISIONAL pending confirmation; **or** the 0.0
+point recorded as a RULED choice with the ladder cited as the reason it is
+safe."*
+
+**Measured before choosing** — every top-of-book notional on record:
+
+      2026-09-22  BTC-USD      USD    171
+      2026-09-22  BTC-USD      USD    172
+      2026-10-01  BTC-USD      USD  2,347
+      2026-10-02  BTC-USD      USD 15,213
+      2026-10-02  ETH-USD      USD  6,486
+      2026-10-02  XRP-USD      USD  4,637
+
+**OPTION 2 IS REFUTED BY THE PROGRAMME'S OWN PILOT CEILING.** Impact beyond the
+touch is exactly 0.0 only while the order fits at the touch. The ratified order
+size is GBP 7, about USD 9, which clears the WORST observation by **19x** — so
+0.0 is exact *today*, and that half of the row is sound. But the **GBP 1,000
+pilot ceiling is about USD 1,300 and exceeds the worst measured top-of-book of
+USD 171 by 7.6x**, and `config/system.yaml`'s own `placeholder_notional_usd =
+1000` exceeds it too. **A blanket ruled 0.0 would be false at a ceiling the
+programme already carries.**
+
+**OPTION 1 IS REFUTED BY THE SAME NUMBERS.** USD 171 to USD 15,213 is an **89x
+spread across four days**, and the store's own basis note calls depth
+second-to-second variable. Registering one day's value as `impact_threshold_usd`
+is the stale-figure defect this estate keeps paying for — and it would be a
+*dated constant* for a quantity that moved two orders of magnitude inside ten
+days.
+
+### THE THIRD OPTION, AND WHY IT IS THE HONEST ONE
+
+`zero_impact_ceiling_usd` reports the size below which 0.0 is **provable from
+the worst observation ever recorded**: **USD 171.39**, from 6 observations.
+Below it, no second level is consumed on ANY measured day, so 0.0 is arithmetic
+rather than a model. Above it the answer is **not "some impact"** — it is
+UNKNOWN on a thin day, which is a different claim, and the one `G28`'s ladder
+already refuses to extrapolate past.
+
+      GBP 7 ratified order     USD     9.10   holds, 18.8x inside
+      exactly the bound        USD   171.00   holds (inclusive: an order that
+                                              equals the resting notional fits)
+      config placeholder       USD 1,000.00   DOES NOT hold
+      GBP 1,000 pilot ceiling  USD 1,300.00   DOES NOT hold
+
+**THE MINIMUM IS USED AND NOT THE MEDIAN, and the direction is the whole safety
+argument**: a median ceiling would be wrong on half the days, and that error
+admits cells that cannot pay. The two plants that set the ceiling to the median
+and to the maximum each fail five pins.
+
+`zero_impact_holds` returns the margin and not a bare boolean, because a caller
+that learns only *no* cannot tell a size just over the bound from one far past
+the deepest book ever seen.
+
+### BROKEN-TESTED: SEVEN PLANTS, SEVEN RED
+
+      the ceiling becomes the median          RED (5 pins)
+      the ceiling becomes the maximum         RED (5 pins)
+      no measurement reads as infinite        RED
+      the inclusive boundary is lost          RED
+      the spread is hidden from the basis     RED
+      one bad row kills the bound             RED
+      the verdict loses its margin            RED
+
+One plant anchor was written with the wrong nested quoting and matched nothing;
+it was read off the file and re-run rather than reported as a pass. The file
+list includes four suites I did not write, per addendum 519.
+
+### THE PRE-ADOPTION CHECKLIST
+
+  * **reused holdout / hindsight labels** — neither; the bound is an extremum
+    over observations, not a fit.
+  * **small N per cell** — **6 observations, and that is STATED rather than
+    glossed.** The bound is an extremum, so it can only move DOWN as more
+    thin days are measured — which is the safe direction for a floor, and is
+    why a small N is tolerable here where it would not be for a mean.
+  * **uncounted trials** — none; no search.
+  * **cost differences** — **no figure moves.** No profile is registered and no
+    schedule changes; this adds a question the estate could not previously ask.
+  * **a settled ruling it re-opens** — none. `G28`'s form and its refusal to
+    extrapolate are relied on, not revisited.
+  * **an existing module it duplicates** — none; the inventory returns nothing
+    for a zero-impact size or a size ceiling.
+
+**THE HONEST LIMIT:** the bound rests on **6 observations of 3 instruments on 3
+days**, all Kraken crypto. It says nothing about an instrument never measured,
+and `zero_impact_ceiling_usd` is deliberately global rather than per-instrument
+because a per-instrument bound from one observation would be a stale constant
+wearing a tighter number.
+
+RULINGS: **none raised, and the row's own two options are RECORDED AS REFUTED
+with the measurement that refutes each** — which is R3's clause that where a
+build does not move the verdict, the finding is that the gap was misidentified.
+
+FILES. `adaptive_apex/execution/impact_estimate.py`
+(`zero_impact_ceiling_usd`, `zero_impact_holds`, `ImpactBoundUnmeasured`);
+`tests/test_zero_impact_ceiling.py` (new, 12 pins); `MILESTONE_LEDGER.md` (this
+addendum); vault `05-build/open-items.md` (`G32`).
 ## Addendum 536 — ALERTS AND NOTIFICATIONS researched for the estate (`research/R-ALERTS-notifications.md`): the estate produces every signal an alert needs — RED/AMBER receipts keyed on the defect, work orders with fix classes, the kill-switch tiers, the daemon status, the fix-class-I task list, the nightly verdict — and sends none of it anywhere; the SRE literature's rules (pages urgent, important, actionable, real; symptoms not causes; a human reacts with urgency a few times a day; under 50% accuracy is broken) map onto a four-tier taxonomy (page, attend, digest, record) that reuses the health estate's own dedup and persistence; Telegram is recommended as the primary channel (free, no public endpoint via long polling, 4,096 characters, two-way buttons, no templates) and WhatsApp as an optional one-template P0 fallback (business account, approved utility template, opt-in, public webhook, per-message billing, quality-rating pauses — from Meta's own documentation); nothing built (2026-10-03)
 
 **SUITE: unchanged from 447 — no code; one research document.**
@@ -64347,3 +64453,379 @@ small, the operational cost (template review, public webhook, quality rating) is
 (e) the P0 repeat interval and escalation hour (proposed 30 / 60 minutes, a priori).
 
 FILES. `research/R-ALERTS-notifications.md` (new); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 537 - `G20 CP-FX-JUDGE` BUILT, both halves: the creation judge reads a per-pair fx cost, and a Roll spread figure is published only where Roll's own identifying assumption holds. **The row named the wrong term** - the binding cost is IBKR's flat USD 2.00 minimum, 20 bps a side at the block's placeholder notional, and 97% of the figure. **And the two zeros were the visible symptom of a condition affecting seven of 28 pairs** (2026-10-03)
+
+Continues the session that ran `measure_strategy_metrics` for 2026-10-03 and
+pushed the branch (42 commits).
+
+### WHY THE ROW WAS STARTABLE AT ALL, AGAINST ITS OWN BLOCKER CELL
+
+`G20`'s cell read *"BLOCKED ... on `G09 CP-FABRIC-COST`'s route, which is
+Hussain's"* and *"IT IS THE SAME ACT AS CP-FABRIC-COST's step 9"*. Both halves
+are discharged: `G21` CLOSED on 2026-09-30 (addendum 455) and **`G09` itself
+was BUILT on 2026-10-02 (addendum 497)**, route ruled by Hussain on 2026-10-01
+(addendum 479). Nothing in the row was holding it; the cell was stale.
+
+### THE ROW'S OWN DIAGNOSIS IS WITHDRAWN, AND IT CONTRADICTED ITSELF
+
+The row reads *"charges a FLAT 4.00 bps for fx, against a registry measuring
+24-67"* while its risk column reads *"it LOWERS fx cost 4.9x-6.5x, so it
+ADMITS cells and the risk is the reduction"*. A registry measuring 24-67
+against a 4.00 constant cannot LOWER anything. Both halves are wrong, and
+measuring rather than reading settled it:
+
+  * **THE INTERSECTION IS EMPTY.** 28 fx instruments are targeted
+    (`config/instrument_universe.yaml`: ten ratified at addendum 137, eighteen
+    under delegated admissions at addendum 229). The registry prices THREE fx
+    crosses - CHFSGD, CHFZAR, MXNZAR - and **not one is in the targeted
+    universe.** Wiring the judge to the registry for fx, which is what the row
+    asks for, would have changed nothing for any cell the loop runs. This is
+    the state `G09` was in on 2026-09-26, and the reason it waited for a
+    measurement rather than a wiring.
+
+  * **"24-67" was v1 and is superseded.** At USD 10,000 the three registered
+    crosses resolve to 9.35 / 5.71 / 10.40 bps round trip against v1's 15.91 /
+    24.77 / 33.65 - the Corwin-Schultz figures were replaced by measured ones
+    at `G16`/`G17`/`G18`.
+
+  * **AND THE ROW NAMES THE WRONG TERM.** `cost_coverage.BLOCK_NOTIONAL_USD`
+    is USD 1,000, and there IBKR's flat USD 2.00 per-order minimum is 20 bps a
+    side:
+
+        CHFZAR.FOREX at USD  1,000   commission 40.400  spread 1.309  RT 41.709
+        CHFZAR.FOREX at USD 10,000   commission  4.400  spread 1.309  RT  5.709
+
+    **So the understatement at the block's own notional is 10.4x and 97% of
+    the cost is the commission minimum, not the spread.** The row is a spread
+    row; the binding term is a flat fee. The same shape as ISUS #32 and Kraken
+    #37.
+
+### THE GAP, NAMED BEFORE BUILDING (R3)
+
+**What was missing:** two things, and only the first is what the row asked
+for.
+
+1. Nothing handed a per-instrument fx cost to the creation judge. Every fx
+   cell was judged against `CLASS_COST["forex"]` = 2 x 2.00 bps, a fee-only
+   figure with no spread term, and the fabric's targeting table is crypto, so
+   no fx instrument ever reached `publish_cost_blocks`.
+
+2. **Nothing asked whether the spread estimator's own identifying assumption
+   held before its figure was used.** `spread_estimate.roll_spread_bps`
+   returns `0.0` where the lag-1 autocovariance is non-negative.
+
+**What the system did in its absence:** charged 4.00 bps round trip to all 28
+pairs, and would have accepted a spread figure from any series regardless of
+whether one was measurable.
+
+### THE ESTIMATOR HALF: WHAT THE RESEARCH SAYS, GRADED
+
+  * **A** - Roll (1984, J. Finance 39(4)) reports positive estimated
+    autocovariances himself over one-year samples, and the survey literature
+    records the three practices in use: treat the observation as MISSING, set
+    it to zero, or take |cov|. The estimator is *"noisy even in relatively
+    large samples"*, so a positive estimate is a property of the estimator.
+  * **B** - serial dependence in the EFFICIENT price (arXiv:2407.17401v3, a
+    preprint, so it shapes rather than decides): where the efficient price
+    carries positive serial dependence Roll UNDERESTIMATES, the bias being
+    `4 sigma^2 tau^(2H) (1 - 2^(2H-1))` at L=1. For a cost that is the
+    dangerous direction.
+  * **C** - the opposing published proposal, read and tested rather than
+    dismissed: Christopoulos (2020), *The Absolute Roll Measure*,
+    `S = 2 sqrt|cov|`, motivated explicitly by the *"omission of large amounts
+    of observations"*. Single-author working paper, never peer-reviewed,
+    validated only on FRED Aaa/Baa corporate CREDIT PREMIA - yield series,
+    not transaction prices.
+
+**THE DEFECT IS NOT THE SIGN CONVENTION. It is acting on the sign of a
+quantity whose confidence interval straddles zero** - all three practices
+branch on `cov < 0`, and that branch is a coin flip where `cov` is zero plus
+noise. Measured on the 28 targeted pairs, year to 2026-10-02, ~23,800
+fifteen-minute closes each:
+
+      21 of 28   gamma1 significantly negative       a real figure
+       7 of 28   gamma1 indistinguishable from zero  noise
+
+and of the seven, **TWO landed positive and published `0.0`** (AUDJPY,
+CADJPY) while **FIVE landed negative and published a perfectly plausible
+number** - USDJPY 1.025, AUDUSD 1.758, GBPJPY 0.673, EURJPY 0.579, NZDJPY
+0.455 bps. **The two zeros were the visible symptom of a condition affecting
+seven.** A build scoped to the zeros would have closed two and left five noise
+figures in the registry looking correct.
+
+This is the SIXTH instance of the shape the previous session predicted -
+*"a dispersion estimate collapsing to zero and the code publishing a number
+instead of declaring the collapse... Expect a sixth"* - and it generalises
+the shape: **the collapse is the loss of identification, and a published
+near-zero figure hides it better than a zero does.**
+
+### WHAT WAS BUILT
+
+`execution/spread_estimate.roll_identification` - three verdicts, and only one
+carries a number. IDENTIFIED (gamma1 significantly negative), UNIDENTIFIED
+(indistinguishable from zero - the literature's practice (1), and the only one
+of the three that does not invent a number), CONTRADICTED (significantly
+POSITIVE, so Roll's assumption is refuted and the spread is MASKED rather than
+small - distinct because it is information, not an absence of it).
+`roll_spread_bps_identified` raises rather than publishing noise.
+`roll_spread_bps` is unchanged and keeps its callers.
+
+**THE SE IS HETEROSKEDASTICITY-ROBUST AND THAT CHOICE IS LOAD-BEARING.**
+Bartlett's iid SE understates on volatility-clustered returns. Under Bartlett
+AUDUSD reads z = -3.57 and its noise figure is published; under the robust SE
+z = -1.64 and it is refused. The MC gate measures the iid SE inflating false
+identification from 5.0% to **12.8%** against a 7.27% ceiling.
+
+### WHAT I PROPOSED, MEASURED AND DROPPED
+
+**Trimming** the largest 1% or 5% of cross-products. Proposed because 20 of 21
+live points fall when trimmed, some by half (NZDUSD 2.100 -> 1.027).
+**Refuted:** against planted 2 and 5 bps, plain Roll's mean error is -0.031
+and +0.007 bps (RMSE 0.251 / 0.126) while trim1 reads -0.111 / -0.178 and
+trim5 -0.312 / -0.716. Trimming removes the most negative cross-products,
+which is where the bounce signal lives, so it biases DOWN - the dangerous
+direction for a cost. Recorded in the module so it is not proposed again.
+
+**Christopoulos's |cov| is refuted on this estate's question:** on 500
+true-spread-ZERO worlds it publishes a figure on **500 of 500**, the zero-floor
+on 258, and this build on 27 (5.4%, nominal 5%). Where the truth is zero,
+|cov| is an estimate of the sampling noise published as a spread.
+
+### THREE ERRORS OF MY OWN, EACH FOUND BY MEASURING RATHER THAN READING
+
+1. **"Roll overstates 6x"** (29.77 bps against a planted 5.00) - an artefact
+   of an UNCALIBRATED generator at 5x the live volatility and excess kurtosis
+   115 against the live median 29. It does not reproduce on worlds calibrated
+   to the live moments. The worlds are now fitted by grid search to the 28
+   pairs' own kurtosis, |d| persistence and tail ratio, and **a pure lognormal
+   SV model cannot match the live kurtosis and persistence at once** - lifting
+   kurtosis to 30 drags acf1 to 0.41 - so the calibration carries a jump term.
+2. **A top-1-share-of-sum statistic** reported -543% for NZDJPY, because it
+   divides by a sum that is near zero. Effective sample size is the
+   well-defined statistic; the share was dropped.
+3. **A winner's curse (+91% at a planted 0.50 bps)** reported from cells of
+   n=2 and n=17. It does not survive pooling: over 715 identified figures the
+   mean estimate/planted ratio is 0.999 and the median 0.970.
+
+### AND ONE ERROR IN THE CONSTANT'S OWN BASIS, CORRECTED
+
+`DELTA_SE_MIN_ABS_Z = 3.0` marks where the delta-method band stops being badly
+wrong. Its first basis binned figures by |z| and compared the POOLED p10..p90
+of their ratios against a band evaluated at the bin's representative z - which
+conflates figures carrying different bands, and reported the band failing at 7
+of 8 bins including above |z| 3, the opposite conclusion. **Per-figure
+coverage is the question actually being asked:**
+
+      |z| <  3   n 103   coverage 77.7% +/- 8.0%  |  n 107   80.4% +/- 7.5%
+      |z| >= 3   n 363   coverage 85.7% +/- 3.6%  |  n 367   88.8% +/- 3.2%
+
+two independent runs, against a nominal 90%. **So the band does NOT "cover",
+and the constant no longer claims it does** - at |z| >= 3 it is approximately
+a 90% interval, measured 86-89%; below, 78-80%. An earlier draft of the
+comment asserted COVERS on the 88.8% run alone and the second run at 85.7% put
+that claim outside its own interval, so the claim moved rather than the
+threshold. Five of the 21 identified live pairs sit below the threshold
+(GBPUSD, NZDUSD, CHFJPY, EURAUD, AUDCAD) and carry `se_covers=False`.
+
+**WITH MOMENTUM THE BAND FAILS, AND NOT BECAUSE IT IS NARROW:** coverage
+86.9% / 80.8% / **19.9%** at phi_r +0.00 / +0.01 / +0.03. At phi_r +0.03 -
+inside the live fx range, whose |rho1| runs to 0.09 - the band contains the
+truth one time in five, because the POINT is biased low. A standard error
+cannot cover a bias, so the serial-dependence understatement is declared on
+every figure's own reason string and never folded into the band.
+
+### THE WIRING HALF
+
+`scripts/measure_fx_spread_cost.py` measures all 28 targeted pairs and appends
+rows to `data/health/per_instrument_cost.jsonl` - the same store `G09`'s
+crypto measurement writes and `cost_coverage.coverage_for` already reads,
+consulted ONLY where the registry refuses. **It is a MEASUREMENT, not a
+registration**, which is addendum 497's own finding: a MEASURED row is
+strictly JUNIOR to a PRICED one, so publishing needs no governance act. The
+cost arithmetic is the registry's own `fx_cross_ibkr_interim` resolved in a
+scratch registry, never re-implemented (R-002).
+
+`scripts/loop_background.py` grows `_fx_targeting_rows()`, appended to the
+same `rows` list the crypto targeting table supplies, so fx travels the
+identical path. **It raises rather than returning [] on a malformed file**,
+because the caller's one `except` exists precisely to record that failure -
+an earlier silent one turned a NameError into an empty map and made the whole
+feature look wired while doing nothing.
+
+Measured live, 148 blocks (120 crypto + 28 fx), loader error None:
+
+      PRICED 21 of 28, source venue_measurement, can_answer_r6 True on all 21
+      all-in round trip at USD 1,000   min 41.67  median 42.03  max 45.16 bps
+      the judge's constant                                        4.00 bps
+      every measured pair is 10.4x to 11.3x dearer
+
+The 7 unidentified publish NO figure and read *"MEASURED without a figure is
+an absence, not a zero"*, so those cells fall back to the class interim with
+the reason stated.
+
+### SURFACED, NOT RESOLVED - AND `config/system.yaml` PREDICTED IT EXACTLY
+
+The 10.4x is real at USD 1,000 and almost entirely a flat fee divided by a
+notional that `config/system.yaml` declares of itself:
+
+> *"PLACEHOLDER, and knowingly so. The registry prices size-dependent cost
+> components (flat commission amortised over notional, market impact), but
+> Apex's pipeline computes cost BEFORE anything sizes the position, so there
+> is no real notional to hand it at that point. Sizing-before-cost is a
+> genuine architectural gap Milestone 4 surfaces and does not solve... **It
+> becomes load-bearing the moment a schedule with a flat fee or an impact
+> term is registered.**"*
+
+**This build is that moment.** The same 21 pairs, by notional, round trip bps:
+
+      USD     1,000   min 41.67   median 42.03   max 45.16
+      USD    10,000   min  5.67   median  6.03   max  9.16
+      USD   100,000   min  2.07   median  2.43   max  5.56
+      USD 1,000,000   min  1.71   median  2.07   max  5.20
+
+So the judge's 4.00 bps constant is roughly right at USD 10,000-100,000 and
+10x too cheap at the placeholder. Every row carries
+`round_trip_bps_by_notional` and a `notional_is_a_placeholder` block so no
+reader can take the point for a property of the pair.
+
+**WHICH NOTIONAL FX IS JUDGED AT IS AN OPERATOR CALL AND IS NOT TAKEN HERE.**
+Per the standing rule, the stated default - the placeholder - is what this
+writes and what the judge will read, marked provisional and surfaced. The
+consequence of the default is stated plainly: at USD 1,000 a 42 bps round trip
+against `min_net_edge_bps: 25.0` and an effective bar of gross >= 4x cost will
+refuse essentially every fx cell. **That is a true statement about trading fx
+in USD 1,000 clips, not a defect** - but it is a conclusion resting on a value
+its own file calls a placeholder, so it is Hussain's to rule, not mine.
+
+### GATES AND PINS
+
+`scripts/mc_roll_identification.py` - six invariants, worlds calibrated to the
+live fx moments, the planted spread as the only oracle. GREEN at 400 worlds x
+6,000 bars plus a dedicated 500-world size sample; `--dispersion` re-measures
+the constant's own basis and is GREEN.
+
+**Five plants, five RED, each on the invariant intended** - and one was a
+NO-OP first: `--plant-bartlett-se` passed because the size of a 5% test cannot
+be measured on the 60 W1 worlds a mixed run provides (ceiling 13.9% at n=60).
+I2 now has its own 500-world sample and the plant fires at 12.8% against
+7.267%. **An earlier I3 was wrong in the other direction** - a per-world hard
+bound on a quantity already measured to BE a distribution (p95 ratio 2.537,
+p99 4.673), which made the gate RED on 9 of 1,600 honest worlds; it is now a
+median-and-rate check.
+
+Pins: `tests/test_roll_identification.py` (11), `tests/test_fx_per_pair_cost.py`
+(11). `test_cost_registry_us_equity.py`'s
+`test_roll_recovers_a_planted_spread_at_intraday_frequency_and_reads_zero_without_bounce`
+is UNCHANGED and still passes - R3 forbids touching the check, and its own name
+records why it could not see this: it plants a spread without momentum and
+momentum without a spread, never the mixed cell the live data sits in.
+
+### LIMITS, STATED
+
+  * The fx caches are CLOSE-ONLY at every frequency, so EDGE, Corwin-Schultz
+    and Abdi-Ranaldo cannot run on them. **Roll is the only estimator this
+    data supports** - a constraint, not a preference.
+  * Every identified figure is a LOWER-leaning estimate wherever intraday
+    momentum is present, which the fx majors carry.
+  * No live IBKR fx fill exists for any targeted pair; the commission is the
+    published tier and the spread is derived from the estate's own cache.
+    Interim and UNMEASURED by evidence grade.
+  * The MC worlds are calibrated to the live MOMENTS, which does not make them
+    the live process. The routing's honest limit applies: the real test is the
+    next fx figure that looks wrong.
+
+## Addendum 538 — `I15 HC-SIGNALS-AND-PAGE` BUILT: four surfaces that read constants or history now read the record. **The crew page, rendered from tonight's receipts instead of the whole ledger, moves from 15 components failing / 16 watch / 19 fine to 3 / 5 / 42 and lists the hundred open orders it listed none of**; the constraint is named from the funnel (442 of 481 judged cells die at one door); the rotation receipt is a named SKIP; the predictive signals are fed (2026-10-03)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3), four times
+
+- **Predictive signals** (`compute_signals`) were fed `[]`, `0`, `0`: so
+  "unverified components" read 50 and "knowledge gaps" 0 every night,
+  whatever the estate did, and the XmR board learned a flat line.
+- **The constraint finder** (`SYS.P7`) was handed an empty list and read
+  *"constraint UNMEASURED: no waiting attributed yet"* while
+  `creation_funnel` measured, the same night, 442 of 481 judged cells
+  dying at the sample-sufficiency door.
+- **The rotation receipt** (`H29.rotation`) was GREEN unconditionally: it
+  computed tonight's heavy-rotation seventh and nothing ran on it — no
+  per-component heavy suite exists.
+- **The crew page** was rendered from the WHOLE harness ledger (an
+  all-history minimum per component: one RED in September coloured a
+  component for ever) for four of eight checkers, with no work orders.
+
+### 2. WHAT WAS BUILT
+
+- Signals: each count from its named source — the components with a
+  receipt tonight, the inventory rows whose status is `missing`, the
+  OPEN work orders raised on an H40 boundary question; the three inputs
+  are printed in the report JSON (`signal_inputs`).
+- Constraint (ruling R-14): `adaptive_apex/health/funnel_constraint.py` —
+  the door that killed the most cells in the funnel's window, against the
+  cells judged, plus the tail's top before-judgement outcome; **unit
+  stated (cells), days lost printed UNMEASURED** — there is no latency
+  ledger and no figure is invented. UNMEASURED when the funnel cannot be
+  read or nothing was killed.
+- Rotation (ruling R-13): a named SKIP that says what it would have run
+  and why nothing did.
+- Crew page: tonight's receipts only; every checker that wrote a receipt
+  tonight is graded (seven tonight, eight when HARMONY's nightly receipts
+  land from `I11`); the OPEN work orders listed (superseded duplicates
+  excluded, addendum 521).
+
+### 3. THE FIRST MEASUREMENT — the newest run day, both renders on temp roots
+
+| | whole ledger, 4 checkers, no orders (before) | tonight, 7 checkers, open orders (after) |
+|---|---|---|
+| fine | 19 | 42 |
+| watch | 16 | 5 |
+| failing | 15 | 3 |
+| orders listed | 0 | 100 |
+
+Twelve of the fifteen "failing" components were September's minima. The
+constraint tonight: *door sample_sufficiency — 442 of 481 judged cells in
+the 7-day window; next kc3_fragility 390 || before judgement: 'gate: #
+bars < # (#h floor)' ended 1,279 of the last 3,000 cells || unit: cells;
+days lost UNMEASURED.*
+
+### 4. LIMITS
+
+- "Fine" on the page is tonight's word; a component that failed yesterday
+  and wrote GREEN tonight reads fine — that is the page's job (the words
+  on top), and the work orders beneath it carry the persistence.
+- The signals' `open_boundary_findings` counts orders whose finding id
+  carries "boundary"; the H40 boundary audit itself still has no nightly
+  caller (its receipts would be the better source).
+- The page's render is not a receipt and is not graded by the gate.
+
+### 5. THE REGISTER
+
+`I15` BUILT.
+
+RULINGS: none raised. R-13 and R-14 applied as written.
+
+FILES. `adaptive_apex/health/funnel_constraint.py`,
+`tests/test_health_signals_and_page.py` (new); `scripts/run_health_checker.py`;
+`adaptive_apex/health/full_assurance.py`;
+`adaptive_apex/health/detector_changes.py`. Vault `05-build/open-items.md`
+row `I15`.
+
+*Dated note 2026-10-03, same day, on addendum 536 — the VALUE of the alert channel, measured and simulated
+(`scripts/mc_alert_value.py`, `artifacts/mc_alert_value.json`; Hussain: "how much will it improve our
+productivity and efficiency? statistically calculate and put things into relevant simulations if needed"):*
+the ledgers' own rates over 28 days — 48 work orders a day of which 1,313 of 1,349 are CAPABILITY churn
+(digest, never an alert); money-path orders 1; fix-class-I items 1 (it waited eleven days); rulings raised
+~6 a month; the paper book 0.27 orders a day; P0 events recorded 0 (the kill switch never tripped; the ensure
+restarts daemons), and once live CL-63's 25% stuck share puts P0 at ~2 a month. **The alert-worthy stream is
+0.34 events a day against the SRE fatigue bound of three** — fatigue is not the constraint; accuracy is.
+Awareness latency, with Hussain's checking habit the one unknown: at one look a day an event waits 24 h on
+average and 60% wait more than 12 h; with alerts a P0 is seen in 15 minutes, a P1 in under 7 h at the 90th
+percentile (quiet hours), the digest at 08:00. Operator time: at one look a day (10 min each) alerts save
+~3.5 h a month, at two looks 8.5 h, at a look every four days they COST 20 minutes (the digest is the extra
+look). The eleven-day wait is a plausible tail draw only at a look every four days (p90 9.2 d); alerts make it
+an afternoon. The live-P0 exposure of an unseen stuck GBP 10,000 position (1% daily vol) is ~GBP 150 a month
+of exposure-hours at one look a day against ~17 alerted — a scale, not a loss, and zero until the book is
+live. Both model plants RED. **The honest sum:** today the gain is awareness, not throughput — 704 orders are
+OPEN and 1 CLOSED, so the queue is bounded by resolution capacity (classes C and G, Claude Code's), which no
+alert moves; what alerts buy is that the handful of items only Hussain can unblock stop waiting days, a
+proof each morning that the estate ran, and — from the first live order — the one hour between a stuck
+position and a human.
