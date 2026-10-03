@@ -1,0 +1,75 @@
+{
+  "plant_unscreened": {
+    "ceiling": 5.326200938063887,
+    "result": "GREEN",
+    "screened": 6.99,
+    "unscreened": 10.355
+  },
+  "reps": 200,
+  "results": {
+    "REACH-4|fixed8": {
+      "ceiling": 5.326200938063886,
+      "dist": 2.673799061936113,
+      "final_target": 8.0,
+      "moves": 0.0,
+      "phases_above_reach": 8.0
+    },
+    "REACH-4|measured": {
+      "ceiling": 5.326200938063886,
+      "dist": 0.05451002218657239,
+      "final_target": 5.317368028402791,
+      "moves": 0.0,
+      "phases_above_reach": 0.0
+    },
+    "REACH-4|ratchet": {
+      "ceiling": 5.326200938063886,
+      "dist": 1.6637990619361125,
+      "final_target": 6.99,
+      "moves": 3.01,
+      "phases_above_reach": 5.97
+    },
+    "REACH-7|fixed8": {
+      "ceiling": 8.528173013008526,
+      "dist": 0.52817301300853,
+      "final_target": 8.0,
+      "moves": 0.0,
+      "phases_above_reach": 0.0
+    },
+    "REACH-7|measured": {
+      "ceiling": 8.528173013008526,
+      "dist": 0.3200801636800216,
+      "final_target": 8.263392909566642,
+      "moves": 0.0,
+      "phases_above_reach": 0.0
+    },
+    "REACH-7|ratchet": {
+      "ceiling": 8.528173013008526,
+      "dist": 0.8566875415444554,
+      "final_target": 9.1,
+      "moves": 2.51,
+      "phases_above_reach": 0.935
+    },
+    "STALL|fixed8": {
+      "ceiling": 5.326200938063886,
+      "dist": 2.673799061936113,
+      "final_target": 8.0,
+      "moves": 0.0,
+      "phases_above_reach": 8.0
+    },
+    "STALL|measured": {
+      "ceiling": 5.326200938063886,
+      "dist": 0.23341858436120114,
+      "final_target": 5.129862746968865,
+      "moves": 0.0,
+      "phases_above_reach": 0.0
+    },
+    "STALL|ratchet": {
+      "ceiling": 5.326200938063886,
+      "dist": 1.4987990619361125,
+      "final_target": 6.825,
+      "moves": 3.175,
+      "phases_above_reach": 5.475
+    }
+  },
+  "seed": 20261003
+}

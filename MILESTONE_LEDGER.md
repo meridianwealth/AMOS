@@ -63976,6 +63976,93 @@ FILES. `tests/test_environment_ceiling_table_route_is_refuted.py` (new, 8 pins);
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`X16`,
 `X15`). **`adaptive_apex/governance/authority.py` is UNCHANGED** — the build was
 reverted and the revert is the finding.
+
+## Addendum 532 — `I14 HC-DRILL-REAL` BUILT: the mutation drill runs the REAL data gate with the creation loop's own parameters, and **the first reading is that the gate refuses 0 of the 7 planted defects** — the one inside its declared scope, a 10% price-basis splice, passes under the seam check's 20x bound, and six are outside any check it claims. The toy gate that read 7/7 every night is retired (2026-10-03)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3)
+
+Step 5 of `scripts/run_health_checker.py` drilled `_toy_gate` — seven
+`if`s written into the runner on 2026-09-04 that recognised the seven
+planted defects by the field names the planter gives them — and filed
+*"Data gate: all planted defects caught and attributed"* as component
+17's verdict, every night, about a gate no loop runs. Its own docstring
+said the real gate "joins when its estimate mode is wired". The real gate,
+`adaptive_apex/research/data_gate.evaluate` (station 1 of the creation
+loop, pure, no I/O, R-CL-22 literal), was never drilled. The fault log's
+`bg_data_gate` row (K01: a gate whose record never came out the other
+way) is the same gate; this is the drill's reading of why.
+
+### 2. WHAT WAS BUILT
+
+`adaptive_apex/health/drill_real.py`. An adapter hands the drill's frame
+to the real gate as the creation loop hands its series: the loop's own
+provenance wording, bar size, turnover floor (`min(TURNOVER)`), the ruled
+30-trade minimum with its a-priori basis, regime labels marked FILTERED
+(the gate refuses hindsight labels, and the first attempt found that out
+by being refused on the clean frame). `mutation_drill` then runs
+unchanged. Each planted defect is reported in the gate's own words —
+REFUSED by a named HARD check, WAIVED by a named waiver (the series
+entered; counted as not caught), or PASSED — and against the gate's
+DECLARED scope: three defects its docstring says it does not infer
+("point-in-time is declared, not inferred"), one inside its scope
+(`mixed_price_basis` → `splice_seam`), three no check of the gate claims
+(a duplicate column, the embargo, mixed bar sizes). A waiver the CLEAN
+frame already carries — the close-only panel's `ohlc_fields` — is the
+panel's and is never attributed to a defect. RED when a defect inside the
+gate's scope passes; AMBER when only out-of-scope and declared ones do;
+GREEN when all are refused. The toy gate and the runner's numpy import
+are gone; the self-test's blind-vs-seeing control never used them.
+
+### 3. THE FIRST MEASUREMENT — three seeds, the same seven readings
+
+```
+mixed_price_basis       PASSED — inside the gate's scope (splice_seam) and not seen
+look_ahead_field        PASSED — declared, not inferred (gate design)
+survivor_only_universe  PASSED — declared, not inferred (gate design)
+duplicated_series       PASSED — no check of the gate claims it
+smoothed_labels         PASSED — declared, not inferred (gate design)
+missing_embargo         PASSED — no check of the gate claims it
+mixed_bar_sizes         PASSED — no check of the gate claims it
+panel waivers on the clean frame: ohlc_fields
+```
+
+Recall 0.00; the receipt is RED on the one in-scope miss. The splice
+seam's bound is `|log return| ≤ 3.0` — a 20x single-bar move, set a
+priori against ticker collisions (ARB's ±8.0 seam) — so a 10% basis
+splice is invisible to it by construction, and the check is a waiver
+besides. The toy gate's 0.05 threshold would have caught it; the toy
+gate is not the gate. Whether the real gate SHOULD see a 10% seam, or
+infer any of the three declared properties, is a change to the gate
+(§46.3's repair route) and is not taken here: the drill reports.
+
+What the nightly does with it: component 17 goes RED tonight; the
+authority gate (I26) downgrades it to AMBER — no suite holds RED_TRIGGER
+— and it files on persistence. Pinned by
+`test_the_first_reading_is_on_the_record_the_gate_refuses_none_of_the_seven`,
+whose docstring says to retire it deliberately if the gate ever catches
+more.
+
+### 4. LIMITS
+
+- The planted set is CORRECT's (H5), unchanged; three of its seven are
+  properties the gate declares undecidable from a series, and the receipt
+  says so beside each rather than counting them as the gate's failure.
+- One clean frame per night (600 bars, seeded); the reading is a property
+  of the gate's checks, not the sample — three seeds agree.
+- The gate's `ready` is read as passed; a WAIVER is passed, as the gate
+  itself means it.
+
+### 5. THE REGISTER
+
+`I14` BUILT (its declared blocker `I02` was built 2026-10-02).
+
+RULINGS: none raised. The 20x seam bound and the declared-not-inferred
+principle are the gate's own, on record with their bases.
+
+FILES. `adaptive_apex/health/drill_real.py`,
+`tests/test_health_drill_real.py` (new); `scripts/run_health_checker.py`
+(the toy gate removed); `adaptive_apex/health/detector_changes.py`. Vault
+`05-build/open-items.md` row `I14`.
 ## Addendum 533 — the three BREADTH rulings the fault log asks of Hussain (CL-32 the theme vocabulary, CL-35 the admission bar, CL-44 the closed set per theme), researched and break-tested before they are put to him: on a book built to CL-18's measured breadth (participation ratio 4.04 of 16) a NEW theme raises the effective rank by 0.76 and a VARIANT by 0.02 against a sampling noise of 0.10, so an admission bar of +0.5 admits the one and refuses the other every time — and admits a NOISE strategy every time too, which is why the bar is a conjunct with the edge screen and never a gate on its own; and a theme's closed set is TWO variants — with the trial count deflated, family-wise power peaks at k 2 (63%) and falls to 28% at k 12 while the undeflated pass rate climbs to 88% on nothing, which is CL-31's widening measured (2026-10-03)
 
 **SUITE: unchanged from 447 — no test file touched; one script, one artifact.**
@@ -64166,3 +64253,25 @@ state the authority/evidence split and its precedent);
 `tests/test_fx_provisional_dispositions.py` (new, 13 pins);
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`X21`,
 `X22`).
+
+*Dated note 2026-10-03, same day, hardening addendum 533's rulings before they are put to Hussain
+("have we triangulated or used a two way ratchet approach to make sure the proposal is robust?" — "apply
+where necessary"):* **R1's third leg** — the estate's own occupancy: the sixteen hunted families map through
+the shape map to momentum (trend, ma_cross, breakout: 9), short-term reversal (stretch, oscillator: 5) and
+seasonality (1) — three of the seven reachable themes; the four-style taxonomy (Asness-Ilmanen-Israel-
+Moskowitz) agrees on the reachable/unreachable split (momentum and defensive reachable; value needs
+fundamentals; carry is the Sharia line). **R4's second leg**, from the 459 record (`artifacts/planted_buckets.
+json`): the cell judge passed 1 of 108 cells across the nine planted buckets; the HOLD route passed both
+premium buckets, one of two trend buckets and the one-strong bucket; the POOLED route passed both premium,
+both trend and the one-strong; both routes passed 0 of 2 null buckets and 0 of 2 mixed/one-weak — five of
+seven edge buckets recovered by routes the loop does not have, against one by the judge it has. **R5's
+ratchet was BUILT and FAILED its break test** (`scripts/mc_breadth_target_ratchet.py`, 200 reps): a target
+stepping ±1 on two-phase evidence sits 0.9–1.7 bets from the world's reachable ceiling after eight years and
+spends six of eight phases above a ceiling the estate cannot reach, where the MEASURED effective rank itself
+sits within 0.05–0.32 of it — the quantity is measured with a sampling sd of 0.10 at 3,300 bars, so a ratchet
+adds lag without removing noise; and the unscreened-admission plant drove the target to 10.4 against a
+ceiling of 5.3 (R2's conjunct is load-bearing) but the screened ratchet also overshot (7.0), so the plant reads
+GREEN against the ratchet, which is the finding. **R5 is withdrawn as a number:** the breadth objective is the
+measured effective rank, reported yearly with its sd, required never to fall, every admission required to
+raise it by R2's 0.5; Dalio's 15–20 stays as the literature's ceiling and not as a target. FILES: `scripts/
+mc_breadth_target_ratchet.py`, `artifacts/mc_breadth_target_ratchet.json` (new, committed with this note).
