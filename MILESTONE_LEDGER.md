@@ -64893,7 +64893,7 @@ proof each morning that the estate ran, and — from the first live order — th
 position and a human.
 
 *Dated note 2026-10-03, ruling (a) of addendum 536 / CL-89 RESOLVED:* Hussain, in session: **"lets just keep it to
-telegram."** WhatsApp is NOT enabled: component (5) of CL-89's build order (`alerts/whatsapp.py`, the one
+telegram."** WhatsApp is NOT enabled: component (5) of CL-89's build order (the planned alerts/whatsapp.py adapter, never written, the one
 UTILITY template, the Meta business account, the opt-in record) is retired before it is built, and the P0
 escalation at 60 minutes becomes a Telegram repeat with sound rather than a second channel. Telegram is the
 sole channel. Rulings (b)–(e) — quiet hours and the digest hour, which lenses' REDs are P1, whether every
