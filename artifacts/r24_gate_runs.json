@@ -1,0 +1,588 @@
+{
+ "gates": {
+  "mc_alive_spacing.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 2.0,
+    "tail": "MC GREEN \u2014 seed 20261003, 200 worlds: I1 daily 0.00 alarms per 100 nights; I2 irregular 2.61 against 10.83 as built; I3 400 of 400 stalls alarmed, mean delay 5.4 days; I4 no stall moved its own limit; I5 a store never written says so"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-no-quiet-rule": {
+     "rc": 1,
+     "seconds": 2.0,
+     "tail": "MC (PLANTED) RED \u2014 seed 20261003, 200 worlds: I5 a store never seen written read UNMEASURED through 21 looks"
+    },
+    "--plant-record-the-open-gap": {
+     "rc": 1,
+     "seconds": 3.9,
+     "tail": "MC (PLANTED) RED \u2014 seed 20261003, 200 worlds: I2 irregular healthy: 11.15 alarms per 100 nights against 10.83 as built (not under half); I4 the limit moved during 400 of 400 stalls"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_allocator_learning.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 0.5,
+    "tail": "MC GREEN \u2014 seed 20261003, 300 worlds: I1 discipline by boundary, I2 frozen only with evidence, I3 unmeasured named, I4 six receipts on component 43"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-vacuous-green": {
+     "rc": 1,
+     "seconds": 0.6,
+     "tail": "MC PLANTED RED \u2014 75 of 300 worlds broke an invariant; first: (2, ['I2 not_frozen AMBER with nothing pending'])"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_cell_prediction.py": {
+   "fresh_seed": null,
+   "healthy": {
+    "rc": 0,
+    "seconds": 13.3,
+    "tail": "+0.2354]\n    hier_recent    n=  1051 brier=0.5274 (pool 0.6402) log=0.9063 skill=+0.1762 [+0.1459, +0.2043]\n    PLANT_leak     n=  1051 brier=0.4782 (pool 0.6409) log=0.8118 skill=+0.2540 [+0.2209, +0.2850]\n    PLANT_shuffle  n=  1051 brier=0.7338 (pool 0.6452) log=1.2496 skill=-0.1373 [-0.1782, -0.0983]\n    leakage bought +0.0494 skill on kc4; shuffle null skill -0.1373\n\nMC CELL-PREDICTION GREEN"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {},
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": false,
+   "two_way": false,
+   "why_not": [
+    "no plant went RED"
+   ]
+  },
+  "mc_closure_chain.py": {
+   "fresh_seed": null,
+   "healthy": {
+    "rc": 0,
+    "seconds": 1.0,
+    "tail": "\"sd\": 0.0006372960026549672\n   },\n   {\n    \"p\": 0.5,\n    \"single_night\": 0.5,\n    \"shipped_within_horizon\": 0.1279,\n    \"false_close\": 0.0627,\n    \"expected_false_close\": 0.06395,\n    \"sd\": 0.0017300346456068448\n   }\n  ]\n },\n \"B\": {\n  \"ok\": true\n },\n \"C\": {\n  \"ok\": true,\n  \"resolved_on_night\": 3\n },\n \"D\": {\n  \"ok\": true,\n  \"silent\": null,\n  \"sparse_greens_resolve_on\": 7\n },\n \"verdict\": \"GREEN\"\n}"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {},
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": false,
+   "two_way": false,
+   "why_not": [
+    "no plant went RED"
+   ]
+  },
+  "mc_command_args.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 0.1,
+    "tail": "MC-COMMAND-ARGS GREEN \u2014 400 worlds, seed 20261003: I1 rule-or-refused, I2 nothing-on-refusal, I3 one-element, I4 undeclared-refused"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-no-validate": {
+     "rc": 1,
+     "seconds": 0.1,
+     "tail": "/d1.py'}: I1/I4 accepted {'component': 'health/d1.py'}\nworld 3 CMD-007 {'component': 'H/x.py'}: I1/I4 accepted {'component': 'H/x.py'}\nworld 4 CMD-008 {'module': '../x.py'}: I1/I4 accepted {'module': '../x.py'}\nworld 5 CMD-007 {'component': '../x.py', 'extra_y': '1'}: I1/I4 accepted {'component': '../x.py', 'extra_y': '1'}\nMC-COMMAND-ARGS RED \u2014 357 of 400 worlds broke an invariant (seed 20261003)"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_component_grade.py": {
+   "fresh_seed": null,
+   "healthy": {
+    "rc": 0,
+    "seconds": 0.1,
+    "tail": "present+tested -> ok: ok (ok)\n  missing ref -> absent: absent (ok)\n  present+untested -> watch: watch (ok)\n  comment-only mention not tested -> watch: watch (ok)\n  no refs -> watch: watch (ok)\n\nMC COMPONENT-GRADE GREEN \u2014 seed 20260916: present+tested ok, missing absent, untested watch, comment-only not tested"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {},
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": false,
+   "two_way": false,
+   "why_not": [
+    "no plant went RED"
+   ]
+  },
+  "mc_component_implementation.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 0.2,
+    "tail": "MC GREEN \u2014 seed 20261003, 300 worlds (52 conflicting components seen): I1 partition, I2 exact reference, I3 source-not-disk, I4 observer per loop, I5 no exclusivity, I6 word honesty"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-agreed": {
+     "rc": 1,
+     "seconds": 0.2,
+     "tail": "MC PLANTED[agreed] RED \u2014 48 of 300 worlds broke an invariant; first: (2, [\"I6 c16 word 'CANDIDATE_AGREED' != 'CANDIDATE_CONFLICT'\"])"
+    },
+    "--plant-disk": {
+     "rc": 1,
+     "seconds": 0.2,
+     "tail": "MC PLANTED[disk] RED \u2014 297 of 300 worlds broke an invariant; first: (0, [\"I2/I3 c22 store links [] != ['adaptive_apex/execution/w0_0.py', 'adaptive_apex/runtime/both22.py']\", \"I4 c22 observers [] != ['adaptive_apex/reporting/o0.py']\"])"
+    },
+    "--plant-exclusive": {
+     "rc": 1,
+     "seconds": 0.2,
+     "tail": "MC PLANTED[exclusive] RED \u2014 262 of 300 worlds broke an invariant; first: (1, ['I5 c44 share 1 != 3', 'I5 c48 share 1 != 3'])"
+    },
+    "--plant-observer": {
+     "rc": 1,
+     "seconds": 0.2,
+     "tail": "ANTED[observer] RED \u2014 127 of 300 worlds broke an invariant; first: (1, [\"I2/I3 c48 store links ['adaptive_apex/prospecting/both48.py', 'adaptive_apex/testing/w2_0.py', 'adaptive_apex/testing/w2_1.py'] != ['adaptive_apex/health/o2.py', 'adaptive_apex/prospecting/both48.py', 'adaptive_apex/testing/w2_0.py', 'adaptive_apex/testing/w2_1.py']\", \"I4 c48 observers ['adaptive_apex/health/o2.py'] != []\"])"
+    },
+    "--plant-substring": {
+     "rc": 1,
+     "seconds": 0.2,
+     "tail": "x/prospecting/both45.py', 'adaptive_apex/prospecting/w1_0.py', 'adaptive_apex/research/decoy1.py'] != ['adaptive_apex/prospecting/both45.py', 'adaptive_apex/prospecting/w1_0.py']\", \"I2/I3 c36 store links ['adaptive_apex/prospecting/both45.py', 'adaptive_apex/prospecting/w1_0.py', 'adaptive_apex/research/decoy1.py'] != ['adaptive_apex/prospecting/both45.py', 'adaptive_apex/prospecting/w1_0.py']\"])"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_crew_activity.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 1.6,
+    "tail": "MC GREEN \u2014 seed 20261003, 300 worlds: I1 no clock, I2 counts and window, I3 absent never drawn, I4 incident newest, I5 drill newest"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-clock-day": {
+     "rc": 1,
+     "seconds": 1.7,
+     "tail": "MC PLANTED RED \u2014 299 of 300 worlds broke an invariant; first: (0, [\"I1 a projected date is later than any store date: ['2026-09-26', '2026-09-27', '2026-09-28'] > 2024-10-01\", 'I2 LO window ends 2026-10-03, store newest 2024-10-01', 'I2 LO count on 2026-09-29: 1 vs store 0'])"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_crew_probes.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 0.2,
+    "tail": "MC-CREW-PROBES GREEN \u2014 300 worlds, seed 20261003: I1 red-wins, I2 skips-not-graded, I3 newest-day-only, I4 partition"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-green-over-red": {
+     "rc": 1,
+     "seconds": 0.2,
+     "tail": "world 1: LO/CORRECT: an AMBER reads ok\nworld 3: I1 MA/CORRECT: a RED reads ok\nworld 5: I1 LO/CORRECT: a RED reads ok\nworld 8: I1 LO/ALIVE: a RED reads ok\nworld 9: MA/CORRECT: an AMBER reads ok\nMC-CREW-PROBES RED \u2014 258 of 300 worlds broke an invariant (seed 20261003)"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_design_absence.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 1.2,
+    "tail": "spec_p30': 0.254, 'human_p30': 0.253, 'RED_as_expected': True}\nPLANT P2_name_graded_lens_false_present: RED (plant seen) {'false_present_per_world': 2.656, 'expected_at_least': 2.64, 'RED_as_expected': True}\nPLANT P3_no_detection_off_reference: RED (plant seen) {'off_reference_detections': 0, 'RED_as_expected': True}\nhuman-only rows: ['CL-32', 'CL-33', 'CL-44', 'CL-46', 'CL-74', 'CL-75', 'CL-77']"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 2,
+   "plants": {},
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_diagnosability.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 0.1,
+    "tail": "by incident (fraction of the five questions answerable):\n  lost_submit            estate     0%   proposed   100%\n  venue_cancel           estate     0%   proposed   100%\n  cache_truncation       estate     0%   proposed   100%\n  vendor_404_storm       estate     0%   proposed   100%\n  restart_mid_decision   estate    20%   proposed   100%\n  judge_exception        estate    40%   proposed   100%"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-no-ids": {
+     "rc": 0,
+     "seconds": 0.1,
+     "tail": "werable):\n  lost_submit            estate     0%   proposed    60%\n  venue_cancel           estate     0%   proposed    60%\n  cache_truncation       estate     0%   proposed    60%\n  vendor_404_storm       estate     0%   proposed    60%\n  restart_mid_decision   estate    20%   proposed    60%\n  judge_exception        estate    40%   proposed    60%\n\nPLANT no-ids: WHICH/BEFORE -> RED (plant seen)"
+    },
+    "--plant-observed-only": {
+     "rc": 0,
+     "seconds": 0.1,
+     "tail": "st_submit            estate     0%   proposed    80%\n  venue_cancel           estate     0%   proposed    80%\n  cache_truncation       estate     0%   proposed    80%\n  vendor_404_storm       estate     0%   proposed   100%\n  restart_mid_decision   estate    20%   proposed    80%\n  judge_exception        estate    40%   proposed   100%\n\nPLANT observed-only: WHEN answerable 34% -> RED (plant seen)"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_discrimination.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 146.0,
+    "tail": "edian bars to pass \u2014 anytime 503.5, peeked 249.0, build 558.0\n  s=0.75: median bars to pass \u2014 anytime 541.5, peeked 209.0, build 700.0\n  s=1.0: median bars to pass \u2014 anytime 623.5, peeked 156.5, build 409.5\n\nHARVEY-LIU (pi_real=0.1, s*=0.5): fixed 0.95 -> power 30.0%, false pass 6.2%, FDR 65%\n  hurdle for FDR 5%: PSR>=0.994 -> power 10.5%, false pass 0.00%\n\nCALIBRATION: arm N null pass 6.2% -> OK"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-leak": {
+     "rc": 0,
+     "seconds": 147.0,
+     "tail": "peeked 264.0, build 680.0\n  s=0.75: median bars to pass \u2014 anytime 601.0, peeked 220.0, build 568.0\n  s=1.0: median bars to pass \u2014 anytime 557.0, peeked 176.5, build 434.0\n\nHARVEY-LIU (pi_real=0.1, s*=0.5): fixed 0.95 -> power 32.8%, false pass 10.8%, FDR 75%\n  no PSR hurdle reaches FDR 5% at this prior \u2014 the statistic cannot, on this n\n\nPLANT leak: null pass under leak = 10.8% -> RED (plant seen)"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_exception_handling.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 2.5,
+    "tail": "45          787       376         1.4       1.2       0.0\n\nARENA 2 \u2014 order path through the REAL LiveBot (200 ticks per world)\n           worlds  orders double_send orphaned blocked@end  stall% perm-refused  adopted\nestate        200   14204           0      803         155   58.9%            0        0\nproposed      200   37038           0        1           0    0.0%          809     1187"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-429-as-permanent": {
+     "rc": 0,
+     "seconds": 2.3,
+     "tail": "\u2014 order path through the REAL LiveBot (200 ticks per world)\n           worlds  orders double_send orphaned blocked@end  stall% perm-refused  adopted\nestate        200   14204           0      803         155   58.9%            0        0\nproposed      200   37038           0        1           0    0.0%          809     1187\n\nPLANT 429-as-permanent: false_permanent=42.5/world -> RED (plant seen)"
+    },
+    "--plant-nonidempotent-retry": {
+     "rc": 0,
+     "seconds": 2.4,
+     "tail": "ARENA 2 \u2014 order path through the REAL LiveBot (200 ticks per world)\n           worlds  orders double_send orphaned blocked@end  stall% perm-refused  adopted\nestate        200   14204           0      803         155   58.9%            0        0\nproposed      200   37759         782     1276           0    0.0%          824        0\n\nPLANT nonidempotent retry: double_send=782 -> RED (plant seen)"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_executor.py": {
+   "fresh_seed": null,
+   "healthy": {
+    "rc": null,
+    "seconds": 240,
+    "tail": "TIMEOUT"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-trust": {
+     "rc": null,
+     "seconds": 240,
+     "tail": "TIMEOUT"
+    },
+    "--plant-witness": {
+     "rc": null,
+     "seconds": 240,
+     "tail": "TIMEOUT"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": false,
+   "two_way": false,
+   "why_not": [
+    "healthy run exit None",
+    "plant --plant-trust timed out",
+    "plant --plant-witness timed out",
+    "no plant went RED"
+   ]
+  },
+  "mc_failure_learning.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 1.3,
+    "tail": "MC GREEN - seed 20261003, 300 worlds: I1 learned-only-when-measured, I2 unresolved-never-learned, I3 absent-listed, I4 counts hold"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-recorded-as-learned": {
+     "rc": 1,
+     "seconds": 1.4,
+     "tail": "world 0: I1 judge\nworld 1: I1 judge\nworld 2: I1 judge\nworld 3: I1 judge\nworld 4: I1 judge\nworld 5: I1 data gate\nworld 6: I1 judge\nworld 7: I1 data gate\nMC RED - 297 of 300 worlds violate an invariant (seed 20261003, planted)"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_fault_fix_loop.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 11.9,
+    "tail": "00 0.00   chatter 1.00\n\nPLANT never-down: false attention events across the broken windows 25 vs ratchet 8 -> RED (a one-way ratchet keeps a broken class loud)\nPLANT never-up: the DRIFT class recovers at window 5; final notch 0.03 never-up vs 0.64 ratchet -> RED (a class that comes back must be heard again)\nPLANT band-0: chatter 4.08 vs ratchet 2.52 -> RED (no hysteresis chatters)\n\nALL PLANTS RED"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 4,
+   "plants": {},
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_gap_escalation.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 0.8,
+    "tail": "MC GREEN \u2014 seed 20261003, 400 worlds: I1 window, I2 one level, I3 a root always, I4 no clock, I5 absent files nothing"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-skip-unmapped": {
+     "rc": 1,
+     "seconds": 0.8,
+     "tail": "MC PLANTED RED \u2014 398 of 400 worlds broke an invariant; first: (0, ['I2 G5 emitted 0 receipt(s)', 'I2 G7 emitted 0 receipt(s)'])"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_health_visibility.py": {
+   "fresh_seed": null,
+   "healthy": {
+    "rc": 0,
+    "seconds": 0.6,
+    "tail": "MC HEALTH-VISIBILITY GREEN \u2014 seed 20260916: words 300 populations + planted RED; inlet 300 (standing RED one id, AMBER persistence, station collapse) + planted CAPABILITY; funnel 300 estates + planted pass-in-window + planted dead ledger"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 1,
+   "plants": {},
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": false,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_learner_cards.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 0.1,
+    "tail": "MC GREEN - seed 20261003, 300 worlds: I1 newest-day, I2 skipped/absent-unmeasured, I3 last-wins, I4 word+binary, I5 stage-noise hold"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-skip-is-fine": {
+     "rc": 1,
+     "seconds": 0.1,
+     "tail": "I2/I3 fabric.disciplined fine != unmeasured\nworld 5: I2/I3 fabric.forgets_correctly fine != unmeasured\nworld 6: I2/I3 fabric.improving fine != unmeasured\nworld 7: I2/I3 fabric.disciplined fine != unmeasured\nworld 9: I2/I3 allocator.forgets_correctly fine != unmeasured\nworld 11: I2/I3 tester.not_overfitting fine != unmeasured\nMC RED - 221 of 300 worlds violate an invariant (seed 20261003, planted)"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_lesson_resolution.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 1.0,
+    "tail": "MC GREEN \u2014 seed 20261003, 300 worlds: I1 rule-and-date, I2 evidence-dated, I3 idempotent and the ledger untouched, I4 unruled listed"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-any-date": {
+     "rc": 1,
+     "seconds": 1.0,
+     "tail": "MC PLANTED RED \u2014 176 of 300 worlds broke an invariant; first: (1, [\"I1 resolved [('L0', '9999-99-99'), ('L1', '9999-99-99'), ('L2', '9999-99-99')] want [('L1', '2026-07-21')]\", 'I2 a resolved_on later than any record'])"
+    },
+    "--plant-duplicate-rows": {
+     "rc": 1,
+     "seconds": 1.0,
+     "tail": "MC PLANTED RED \u2014 65 of 300 worlds broke an invariant; first: (5, ['I5 4 resolution rows for 3 lessons (1 duplicate): a lesson resolves ONCE', 'I3 not idempotent'])"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_loop_stages.py": {
+   "fresh_seed": null,
+   "healthy": {
+    "rc": 0,
+    "seconds": 0.2,
+    "tail": "67%\n  lam=2.0:healthy        false/run-night naive=0.136 first=0.128 run=0.010\n  lam=2.0:stall          false/run-night naive=0.126 first=0.110 run=0.007  stall within 3: first 100% run 100%\n  lam=5.0:healthy        false/run-night naive=0.007 first=0.007 run=0.004\n  lam=5.0:stall          false/run-night naive=0.005 first=0.004 run=0.000  stall within 3: first 100% run 100%\nMC LOOP-STAGES GREEN"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {},
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": false,
+   "two_way": false,
+   "why_not": [
+    "no plant went RED"
+   ]
+  },
+  "mc_meta_plants_fire.py": {
+   "fresh_seed": null,
+   "healthy": {
+    "rc": null,
+    "seconds": 240,
+    "tail": "TIMEOUT"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {},
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": false,
+   "two_way": false,
+   "why_not": [
+    "healthy run exit None",
+    "no plant went RED"
+   ]
+  },
+  "mc_metric_gate.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 0.1,
+    "tail": "MC GREEN \u2014 seed 20261003, 500 worlds: I1 reliable untouched, I2 derived marked, I3 key set preserved, I4 no digit survives"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-leak-pf": {
+     "rc": 1,
+     "seconds": 0.1,
+     "tail": "MC PLANTED RED \u2014 201 of 500 worlds broke an invariant; first: (3, ['I4 a digit survived in pf: 0'])"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_owner_tasks.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 0.1,
+    "tail": "MC GREEN \u2014 seed 20261003, 300 worlds: I1 class-I-and-open only, I2 triple, I3 absent"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-any-class": {
+     "rc": 1,
+     "seconds": 0.1,
+     "tail": "MC PLANTED RED \u2014 233 of 300 worlds broke an invariant; first: (2, [\"I1 got ['WO-0'] want []\"])"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_part_coverage.py": {
+   "fresh_seed": 20261003,
+   "healthy": {
+    "rc": 0,
+    "seconds": 0.1,
+    "tail": "MC GREEN \u2014 seed 20261003, 300 worlds: I1 partition, I2 exact ref, I3 newest-day module receipts, I4 absent is None"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {
+    "--plant-substring": {
+     "rc": 1,
+     "seconds": 0.1,
+     "tail": "MC PLANTED RED \u2014 53 of 300 worlds broke an invariant; first: (4, ['I2 named 6 want 5'])"
+    }
+   },
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": true,
+   "two_way": true,
+   "why_not": []
+  },
+  "mc_size_by_evidence.py": {
+   "fresh_seed": null,
+   "healthy": {
+    "rc": 1,
+    "seconds": 1.3,
+    "tail": "0\": [\n    0.4500576018218934,\n    0.23309194807093853\n   ],\n   \"60\": [\n    0.4598593772583891,\n    0.26209767204382134\n   ],\n   \"120\": [\n    0.43006798052200723,\n    0.27051835721313\n   ],\n   \"250\": [\n    0.4016637246247624,\n    0.2706138016373037\n   ],\n   \"300\": [\n    0.39416978826824095,\n    0.2713094638842307\n   ]\n  }\n },\n \"E_construction\": {\n  \"ok\": true,\n  \"raised\": 0\n },\n \"verdict\": \"RED\"\n}"
+   },
+   "internal_plants_missed": 0,
+   "internal_plants_seen": 0,
+   "plants": {},
+   "run_on": "2026-10-03",
+   "seed": 20261003,
+   "takes_seed": false,
+   "two_way": false,
+   "why_not": [
+    "healthy run exit 1",
+    "no plant went RED"
+   ]
+  }
+ },
+ "run_on": "2026-10-03",
+ "seed": 20261003
+}

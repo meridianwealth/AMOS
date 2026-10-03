@@ -39,6 +39,25 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adaptive_apex.reporting import crew_activity as ca   # noqa: E402
 
+#: R-24 (addendum 549): the two directions this gate tests, MEASURED by
+#: tools/r24_run_gates.py and written here from the run, not by hand.
+R24 = {
+    "red": [
+        "--plant-clock-day: exit 1 on seed 20261003"
+    ],
+    "green": [
+        "the unplanted run over the gate's own worlds: exit 0 on seed 20261003"
+    ],
+    "same_path": "the gate's own worlds under the as-built rule (green) and the planted rule (red)",
+    "seeds": {
+        "fixed": [
+            20260920
+        ],
+        "fresh": "--seed 20261003 run on 2026-10-03"
+    },
+    "derived_by": "tools/r24_run_gates.py --declare, 2026-10-03, measured not declared"
+}
+
 EVENTS = ["LOOK", "ACQUISITION_FETCH", "FOCUS_DECISION", "SHADOW_CHALLENGE"]
 DOORS = ["sample_sufficiency", "kc3_fragility", "cost_speed_limit"]
 OUTCOMES = ["GREEN", "GREEN", "AMBER", "RED", "SKIPPED"]

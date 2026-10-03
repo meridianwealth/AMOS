@@ -45,6 +45,29 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from adaptive_apex.health import component_implementation as ci   # noqa: E402
 from adaptive_apex.health.question_bank import COMPONENTS         # noqa: E402
 
+#: R-24 (addendum 549): the two directions this gate tests, MEASURED by
+#: tools/r24_run_gates.py and written here from the run, not by hand.
+R24 = {
+    "red": [
+        "--plant-agreed: exit 1 on seed 20261003",
+        "--plant-disk: exit 1 on seed 20261003",
+        "--plant-exclusive: exit 1 on seed 20261003",
+        "--plant-observer: exit 1 on seed 20261003",
+        "--plant-substring: exit 1 on seed 20261003"
+    ],
+    "green": [
+        "the unplanted run over the gate's own worlds: exit 0 on seed 20261003"
+    ],
+    "same_path": "the gate's own worlds under the as-built rule (green) and the planted rule (red)",
+    "seeds": {
+        "fixed": [
+            20260930
+        ],
+        "fresh": "--seed 20261003 run on 2026-10-03"
+    },
+    "derived_by": "tools/r24_run_gates.py --declare, 2026-10-03, measured not declared"
+}
+
 IMPL_PKGS = ["prospecting", "research", "testing", "runtime", "execution"]
 OBS_PKGS = ["health", "reporting"]
 LOOPS = [n for n, (_l, lp) in COMPONENTS.items() if lp != ci.CROSS_CUTTING]

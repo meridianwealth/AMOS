@@ -50,6 +50,27 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adaptive_apex.health import closure_chain as cc      # noqa: E402
 
+#: R-24 (addendum 549): the two directions this gate tests, read from its
+#: recorded run of 2026-10-03 (its plants are internal), not invented.
+R24 = {
+    "red": [
+        "arm A: a probe that reads GREEN by chance on a LIVE fault — the shipped rule's false-resolution rate must stay under the pre-registered bar",
+        "arm D: a question with NO receipt on a night is not GREEN — silent nights must resolve nothing (0 resolutions)"
+    ],
+    "green": [
+        "arm C: a true fix (p_green = 1 after the apply) resolves within RESOLVED_GREEN_DAYS of the rule",
+        "arm B: the H39 re-probe at close counts as a fourth independent night"
+    ],
+    "same_path": "closure_chain.green_days_after with RESOLVED_GREEN_DAYS over the same simulated nights; live-fault worlds vs true-fix worlds",
+    "seeds": {
+        "fixed": [
+            20260916
+        ],
+        "fresh": "takes no --seed: fixed only (stated); SEED is a module constant"
+    },
+    "derived_by": "read from the gate's own pre-registered arms and its recorded verdict GREEN of 2026-10-03 (artifacts/r24_gate_runs.json)"
+}
+
 SEED = 20260916
 N_WORLDS = 20000
 P_GRID = (0.05, 0.1, 0.2, 0.3, 0.5)

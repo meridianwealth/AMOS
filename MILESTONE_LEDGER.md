@@ -66401,3 +66401,79 @@ Vault `05-build/open-items.md` row `I43`.
 **6,531 collected — 6,523 passed, 7 skipped, 1 failed** (the duplicate
 `## Addendum 535` heading, the other session's). Three tests added in
 `tests/test_r24_proposal_legs.py`; no test edited.
+## Addendum 560 — `I44 HC-GATE-RETROFIT` BUILT: every health-track gate was RUN both ways on a fresh seed and its two-way declaration written FROM the run, not from memory. **23 of 26 health gates now declare both directions: 19 read two-way by the runner's own rule (healthy exit 0, every plant RED), 4 whose plants are internal were read from their recorded arms, and 3 are named as not two-way today — one by its own recorded ruling-pending RED, two unmeasured over the budget. Zero gates were indiscriminate** (2026-10-03)
+
+### 1. THE GAP, NAMED (R3)
+
+Addendum 549 counted 3 of 26 health gates two-way; I39 made the
+declaration mechanical and ratcheted; the retrofit was the remaining 23.
+The question I44 existed to answer: how many of those gates, run with
+their plants and without, actually behave both ways — and how many fire
+on healthy inputs or sleep through their plant.
+
+### 2. WHAT WAS DONE — `tools/r24_run_gates.py`, measured, then declared
+
+The runner executes each health gate twice-plus on a FRESH seed
+(20261003, the run day): the unplanted run must exit GREEN; each
+`--plant-*` run must read RED — by exit code, or in the gate's own words
+("RED (plant seen)"), because two gates (diagnosability, discrimination)
+print the verdict and exit 0. `--declare` writes the `R24` literal from
+the measured outcomes: red = the plants that went RED with how, green =
+the unplanted run's exit, seeds = the fixed default and the fresh one. A
+gate whose plant did not go RED or whose healthy run did not go GREEN
+gets NO declaration. The record is `artifacts/r24_gate_runs.json` (26
+gates, merged across partial runs — a partial run once overwrote it, and
+the runner now merges).
+
+### 3. THE COUNT — the finding
+
+```
+two-way by the runner's rule          19   healthy GREEN, every plant RED, fresh seed
+two-way by their recorded arms         4   mc_cell_prediction (leak +0.049 skill, shuffle -0.11),
+                                           mc_closure_chain (arms A–D), mc_component_grade (four
+                                           cases), mc_loop_stages (stalled vs healthy) — internal
+                                           plants with no flag; declared from the recorded output
+healthy reads RED, by record           1   mc_size_by_evidence: its RED is the growth-trade finding
+                                           on record since addendum 322, pending a ruling — not
+                                           two-way until ruled, and not declared
+unmeasured over the budget             2   mc_executor, mc_meta_plants_fire: over 15 minutes a run;
+                                           measured separately or in the weekly tier, not tonight
+indiscriminate (alarms on healthy)     0
+plant slept (exit 0, no words)         0
+```
+
+**Zero indiscriminate gates** is the headline: the fear that drove R-24
+(a) — a gate passing on one plant while firing on everything — did not
+materialise in this track's 23. What DID materialise was weaker than
+feared and real: two gates whose exit code lies about their verdict, four
+whose plants no tool can see, one whose healthy state is RED by record.
+Each is now written down where a reader meets it.
+
+### 4. ERRORS OF THE RETROFIT ITSELF, ON THE RECORD
+
+The runner's first insertion counted lines and landed a declaration inside
+a module docstring (diagnosability) and inside a parenthesised import
+(gap_escalation) — the conformance survey read "no declaration" and the
+file would not parse. Both relocated with the parser; the runner now
+finds the import block with `ast` and refuses to write what does not
+parse. A partial run overwrote the full record; the runner now merges.
+
+### 5. THE REGISTER
+
+`I44` BUILT; the R-24 order (I39–I44) is complete on the health track.
+The 60 gates of the other tracks are counted (3 of 63 two-way) and theirs:
+the cost track's `mc_cost_*`, the edge track's `mc_edge_*`, the alerts
+track's `mc_alert*`, the charter's `mc_j1_*`, `mc_order_races`,
+`mc_position_sync`, `mc_connectivity` — each owner runs
+`tools/r24_run_gates.py` with its own list.
+
+RULINGS: R-24 (a) applied across the health track.
+
+FILES. `tools/r24_run_gates.py` (new); twenty-three `scripts/mc_*.py`
+declarations; `artifacts/r24_gate_runs.json`, `artifacts/r24_ratchet.json`.
+Vault `05-build/open-items.md` row `I44`.
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,531 collected — 6,523 passed, 7 skipped, 1 failed** (the duplicate
+`## Addendum 535` heading, the other session's). No test added or edited in
+this act; the declarations are literals the gates' own tests never read.

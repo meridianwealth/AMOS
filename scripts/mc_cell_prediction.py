@@ -68,6 +68,26 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adaptive_apex.research import cell_prediction as cp   # noqa: E402
 
+#: R-24 (addendum 549): the two directions this gate tests, read from its
+#: recorded run of 2026-10-03 (its plants are internal), not invented.
+R24 = {
+    "red": [
+        "internal plant `leak` (the rule fitted on fit + HOLDOUT, scored on the holdout) must buy skill it has no right to — measured +0.0494 on kc4, 2026-10-03",
+        "internal plant `shuffle` (labels shuffled) must read NO skill — measured -0.1121 [-0.1533, -0.0707], 2026-10-03"
+    ],
+    "green": [
+        "the SHIPPED hier rule's bootstrap 2.5% quantile of skill above 0 on the holdout: MC CELL-PREDICTION GREEN on the fixed seed, 2026-10-03"
+    ],
+    "same_path": "the same fit/holdout split and the same scoring; the shipped rule vs the leaked and shuffled rules",
+    "seeds": {
+        "fixed": [
+            20260916
+        ],
+        "fresh": "takes no --seed: fixed only (stated); SEED is a module constant"
+    },
+    "derived_by": "read from the gate's recorded output of 2026-10-03 (artifacts/r24_gate_runs.json), hand-declared because its plants are internal and print no 'RED (plant seen)' line"
+}
+
 SEED = 20260916
 N_BOOT = 300
 HOLDOUT = 0.20          # chronological share held out, a priori

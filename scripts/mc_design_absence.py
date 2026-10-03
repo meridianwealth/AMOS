@@ -56,6 +56,25 @@ from typing import Dict, List
 
 import numpy as np
 
+#: R-24 (addendum 549): the two directions this gate tests, MEASURED by
+#: tools/r24_run_gates.py and written here from the run, not by hand.
+R24 = {
+    "red": [
+        "internal plants: 2 RED (plant seen) line(s) on the gate's own run"
+    ],
+    "green": [
+        "the unplanted run over the gate's own worlds: exit 0 on seed 20261003"
+    ],
+    "same_path": "the gate's own worlds under the as-built rule (green) and the planted rule (red)",
+    "seeds": {
+        "fixed": [
+            20261003
+        ],
+        "fresh": "--seed 20261003 run on 2026-10-03"
+    },
+    "derived_by": "tools/r24_run_gates.py --declare, 2026-10-03, measured not declared"
+}
+
 N_ABSENCES = 17
 ON_REFERENCE = {13, 28, 33, 40, 56, 57, 58, 88}          # CL ids - 1 (0-based)
 PLANTABLE = {13, 28, 56, 57, 58}

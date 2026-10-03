@@ -127,14 +127,14 @@
    ]
   },
   "mc_allocator_learning.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260920
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 1,
+   "why_not": []
   },
   "mc_anytime_valid_gate.py": {
    "conforms": false,
@@ -197,54 +197,54 @@
    ]
   },
   "mc_cell_prediction.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260916
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 2,
+   "why_not": []
   },
   "mc_closure_chain.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260916
+   ],
+   "green": 2,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 2,
+   "why_not": []
   },
   "mc_command_args.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260919
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 1,
+   "why_not": []
   },
   "mc_component_grade.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260916
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 2,
+   "why_not": []
   },
   "mc_component_implementation.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260930
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 5,
+   "why_not": []
   },
   "mc_connectivity.py": {
    "conforms": false,
@@ -347,24 +347,24 @@
    ]
   },
   "mc_crew_activity.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260920
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 1,
+   "why_not": []
   },
   "mc_crew_probes.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260919
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 1,
+   "why_not": []
   },
   "mc_data_need.py": {
    "conforms": false,
@@ -397,34 +397,34 @@
    ]
   },
   "mc_design_absence.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20261003
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 1,
+   "why_not": []
   },
   "mc_diagnosability.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260930
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 2,
+   "why_not": []
   },
   "mc_discrimination.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260930
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 1,
+   "why_not": []
   },
   "mc_edge_hunt.py": {
    "conforms": false,
@@ -497,24 +497,24 @@
    ]
   },
   "mc_failure_learning.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260919
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 1,
+   "why_not": []
   },
   "mc_fault_fix_loop.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20261003
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 1,
+   "why_not": []
   },
   "mc_fee_ladder.py": {
    "conforms": false,
@@ -527,14 +527,14 @@
    ]
   },
   "mc_gap_escalation.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260922
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 1,
+   "why_not": []
   },
   "mc_grey_writer_decision.py": {
    "conforms": false,
@@ -547,14 +547,14 @@
    ]
   },
   "mc_health_visibility.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260916
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 1,
+   "why_not": []
   },
   "mc_hunt_allocation.py": {
    "conforms": false,
@@ -630,14 +630,14 @@
    ]
   },
   "mc_learner_cards.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260919
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 1,
+   "why_not": []
   },
   "mc_learning_loop_decision.py": {
    "conforms": false,
@@ -660,14 +660,14 @@
    ]
   },
   "mc_lesson_resolution.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260920
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 2,
+   "why_not": []
   },
   "mc_live_edge_monitor.py": {
    "conforms": false,
@@ -700,14 +700,14 @@
    ]
   },
   "mc_metric_gate.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260922
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 1,
+   "why_not": []
   },
   "mc_metric_reliability_basis.py": {
    "conforms": false,
@@ -740,24 +740,24 @@
    ]
   },
   "mc_owner_tasks.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260920
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 1,
+   "why_not": []
   },
   "mc_part_coverage.py": {
-   "conforms": false,
-   "fixed_seeds": [],
-   "green": 0,
+   "conforms": true,
+   "fixed_seeds": [
+    20260920
+   ],
+   "green": 1,
    "health_track": true,
-   "red": 0,
-   "why_not": [
-    "no R24 declaration"
-   ]
+   "red": 1,
+   "why_not": []
   },
   "mc_pending_expiry.py": {
    "conforms": false,
@@ -1004,7 +1004,7 @@
  "tally": {
   "classes": 16,
   "classes_twinned": 16,
-  "health_conforming": 3,
+  "health_conforming": 23,
   "health_gates": 26,
   "notes": 3,
   "notes_conforming": 1,

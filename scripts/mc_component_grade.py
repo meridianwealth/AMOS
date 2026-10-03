@@ -8,6 +8,26 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from adaptive_apex.reporting.l_emitter import _grade_component
 
+#: R-24 (addendum 549): the two directions this gate tests, read from its
+#: recorded run of 2026-10-03 (its plants are internal), not invented.
+R24 = {
+    "red": [
+        "case `missing -> absent`: a component with no implementation must grade ABSENT, never present",
+        "case `comment-only mention not tested -> watch`: a mention in a comment must not grade present"
+    ],
+    "green": [
+        "case `present+tested -> ok`: a real implementation with a test grades present+tested"
+    ],
+    "same_path": "the same grader over four planted cases on a synthetic test-import index",
+    "seeds": {
+        "fixed": [
+            20260916
+        ],
+        "fresh": "takes no --seed: fixed only (stated); the four cases are deterministic"
+    },
+    "derived_by": "read from the gate's four recorded cases of 2026-10-03 (artifacts/r24_gate_runs.json)"
+}
+
 SEED = 20260916
 
 

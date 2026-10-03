@@ -33,6 +33,26 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adaptive_apex.testing import lesson_resolution as lr   # noqa: E402
 
+#: R-24 (addendum 549): the two directions this gate tests, MEASURED by
+#: tools/r24_run_gates.py and written here from the run, not by hand.
+R24 = {
+    "red": [
+        "--plant-any-date: exit 1 on seed 20261003",
+        "--plant-duplicate-rows: exit 1 on seed 20261003"
+    ],
+    "green": [
+        "the unplanted run over the gate's own worlds: exit 0 on seed 20261003"
+    ],
+    "same_path": "the gate's own worlds under the as-built rule (green) and the planted rule (red)",
+    "seeds": {
+        "fixed": [
+            20260920
+        ],
+        "fresh": "--seed 20261003 run on 2026-10-03"
+    },
+    "derived_by": "tools/r24_run_gates.py --declare, 2026-10-03, measured not declared"
+}
+
 CAUSES = ["intake_mismatch", "intake_mismatch", "data_revision", "drawdown outside envelope"]
 SIDS = ["S1", "S2", "S3", "S4"]
 

@@ -35,6 +35,26 @@ from adaptive_apex.health import gap_escalation as ge   # noqa: E402
 from adaptive_apex.health.learning_health import (L2_LIMIT, L3_LIMIT_PROVISIONAL,   # noqa: E402
                                                   L4_LIMIT_PROVISIONAL)
 
+
+#: R-24 (addendum 549): the two directions this gate tests, MEASURED by
+#: tools/r24_run_gates.py and written here from the run, not by hand.
+R24 = {
+    "red": [
+        "--plant-skip-unmapped: exit 1 on seed 20261003"
+    ],
+    "green": [
+        "the unplanted run over the gate's own worlds: exit 0 on seed 20261003"
+    ],
+    "same_path": "the gate's own worlds under the as-built rule (green) and the planted rule (red)",
+    "seeds": {
+        "fixed": [
+            20260922
+        ],
+        "fresh": "--seed 20261003 run on 2026-10-03"
+    },
+    "derived_by": "tools/r24_run_gates.py --declare, 2026-10-03, measured not declared"
+}
+
 CLASSES = ["G2", "G5", "G7", "G8", "G11", "G12"]
 
 

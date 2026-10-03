@@ -20,6 +20,25 @@ from adaptive_apex.health.receipt_findings import (
     AMBER_PERSISTENCE_DAYS, mechanical_findings)
 from adaptive_apex.health.watcher import creation_starving, funnel_snapshot
 
+#: R-24 (addendum 549): the two directions this gate tests, MEASURED by
+#: tools/r24_run_gates.py and written here from the run, not by hand.
+R24 = {
+    "red": [
+        "internal plants: 1 RED (plant seen) line(s) on the gate's own run"
+    ],
+    "green": [
+        "the unplanted run over the gate's own worlds: exit 0 on seed fixed"
+    ],
+    "same_path": "the gate's own worlds under the as-built rule (green) and the planted rule (red)",
+    "seeds": {
+        "fixed": [
+            20260916
+        ],
+        "fresh": "takes no --seed: fixed only (stated)"
+    },
+    "derived_by": "tools/r24_run_gates.py --declare, 2026-10-03, measured not declared"
+}
+
 SEED = 20260916
 BAND = {"RED": 0, "ERROR": 0, "AMBER": 1, "GREEN": 2}
 WORD = {0: "failing", 1: "watch", 2: "fine"}

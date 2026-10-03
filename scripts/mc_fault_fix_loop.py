@@ -81,6 +81,25 @@ from pathlib import Path
 
 import numpy as np
 
+#: R-24 (addendum 549): the two directions this gate tests, MEASURED by
+#: tools/r24_run_gates.py and written here from the run, not by hand.
+R24 = {
+    "red": [
+        "internal plants: 4 RED (plant seen) line(s) on the gate's own run"
+    ],
+    "green": [
+        "the unplanted run over the gate's own worlds: exit 0 on seed 20261003"
+    ],
+    "same_path": "the gate's own worlds under the as-built rule (green) and the planted rule (red)",
+    "seeds": {
+        "fixed": [
+            20261003
+        ],
+        "fresh": "--seed 20261003 run on 2026-10-03"
+    },
+    "derived_by": "tools/r24_run_gates.py --declare, 2026-10-03, measured not declared"
+}
+
 ARRIVAL = 1.3                                     # non-capability orders / day, measured
 SHARES = {"R": .545, "G": .411, "D": .029, "C": .014, "I": .002}   # chain fix classes, measured
 K_PAGE, S_SESS, K_SESS, K_RULE = 3, 3, 2, 2       # a priori capacities (stated)
