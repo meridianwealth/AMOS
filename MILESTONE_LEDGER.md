@@ -62979,3 +62979,100 @@ FILES. `scripts/supersede_duplicate_orders.py`,
 
 *Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
 **6,272 collected — 6,265 passed, 7 skipped, 0 failed.**
+
+## Addendum 522 — `I22 HC-FRESHNESS-WIRE` BUILT: the freshness module runs nightly, and **wiring it found two defects in the module that a year of standing still would not have** — no `.US` series could ever read stale, and every intraday series fetched the morning after its newest bar did (2026-10-03)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3)
+
+`adaptive_apex/data_vendors/freshness.py` (HC-DQ-3, addendum 423) answers the
+one question no other check asks — a fetch SUCCEEDED and returned something
+old — in missing bars against each venue's own calendar, per vendor. It was
+measured once, on the day it was built (189 of 3,087 series ninety-plus days
+stale), and had no caller since. The watcher's H76 freshness alarm (addendum
+268) reads cache ages, not bars against a calendar; the two questions are
+different and only one was being asked.
+
+### 2. WHAT WAS BUILT
+
+`adaptive_apex/health/freshness_wire.py`, nightly step 6m in
+`scripts/run_health_checker.py`: one receipt `HC.freshness` — the module's own
+line per vendor (stale of total, the worst series, the unmeasurable), AMBER
+when any vendor has a stale series (R-12: AMBER only), GREEN when none,
+UNMEASURED when no sidecar carried a readable pair. It also counts per vendor
+and interval the series whose newest bar is dated the fetch day, and PRINTS
+that without judging it: a sidecar carries a day, not a time, so at day
+resolution an open bar (CL-62, CL-83) is indistinguishable from a session
+closed before the fetch. The open-bar faults need the fetch time and the
+venue's close; that is not built here and the receipt says so. Gate entry
+`I22` in `adaptive_apex/health/detector_changes.py`.
+
+### 3. TWO DEFECTS FOUND BY WIRING — routed under R4 before either was called one
+
+**(a) No equity series could ever be stale.** First live run: EODHD `0/1193
+stale` while 112 of those series had not been fetched for weeks. Step 2 of
+the routing (the module's own docstring) says the count is open days
+between the newest bar and the fetch; step 4 (what consumes the value)
+showed `venue_open` probing each day at 12:00 UTC ONLY — the US session
+opens at 13:30 UTC, so every equity day read CLOSED, every equity series had
+zero missing bars, and the 189 stale series of addendum 423 were all crypto.
+The probe now reads a day OPEN when any of six moments across it is
+tradeable. After: `EODHD: 122/1193 stale, worst CHF.US missing 6796 bars`.
+
+**(b) The fetch day counted against intraday.** After (a), 801 intraday
+series fetched the morning after their newest bar read stale: the count
+includes the fetch day (the module's existing tests pin three bars for
+Friday→Monday on crypto), and the one-bar in-progress tolerance absorbs that
+for daily bars and not for 96 fifteen-minute ones. The first attempt
+excluded the fetch day from the count — rejected, because it moved the
+module's pinned semantics in three tests to fit the receipt. What shipped
+instead: `Freshness.stale` tolerates ONE SESSION's bars at the series'
+interval, the count unchanged. After: `eodhd-intraday: 21/1356 stale`.
+
+**One existing test corrected by function identity, and it is the
+evidence.** `tests/test_series_freshness.py::test_an_equity_gap_over_a_
+weekend_is_not_staleness` asserted `missing_bars == 0` for a Friday bar
+fetched on Monday, and its docstring called that "zero trading days". It
+passed only through defect (a): Monday read closed. Under the module's own
+convention (the crypto twin, same dates, three bars) the Monday is one bar
+and the session in progress — now `missing_bars == 1`, `stale is False`,
+the docstring saying why. 13 test functions before and after. This is not
+the check bent to the build: the check pinned the defect.
+
+### 4. LIVE READING TONIGHT
+
+`AMBER 229 series return a well-formed answer with a stale newest bar` —
+EODHD 122/1193 (worst CHF.US, 6,796 bars), binance-public-klines 86/538
+(worst BTT-USD.CC, 165,024 bars), eodhd-intraday 21/1356 (worst
+XAUUSD.FOREX, 88,608 bars). These are the ninety-day-plus population of
+addendum 423 plus the equities that population could not see. No work order
+tonight (R-12: AMBER files on persistence).
+
+### 5. LIMITS
+
+- Open bars are counted and not judged; CL-62 / CL-83 stay open rows.
+- The session tolerance is one day for every venue; a venue closed on the
+  fetch day's calendar is one day of tolerance it did not need, which reads
+  fresh one day longer, never stale sooner.
+- The benchmark has no class for this question (K-classes are the fault
+  log's; a stale-but-successful fetch has no CL row) — `holds_on_adjacent`
+  and `prospective_pass` are by hand for `I22`, stated in the gate entry.
+
+### 6. THE REGISTER
+
+`I22` BUILT.
+
+RULINGS: none raised. R-12 applied.
+
+FILES. `adaptive_apex/health/freshness_wire.py`,
+`tests/test_health_freshness_wire.py` (new);
+`adaptive_apex/data_vendors/freshness.py` (two defects, dated in place);
+`tests/test_series_freshness.py` (one function corrected);
+`adaptive_apex/health/detector_changes.py`; `scripts/run_health_checker.py`.
+Vault `05-build/open-items.md` row `I22`.
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,276 collected — 6,267 passed, 7 skipped, 2 failed on the first run**, both
+`tests/test_register_order_is_derived.py`: the register's GENERATED `Order`
+column had not been regenerated after the row was marked BUILT. Regenerated
+with `tools/register_order.py --write` (95 DONE, 44 live); the two pass alone.
+No code changed.

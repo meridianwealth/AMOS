@@ -367,6 +367,11 @@ def main() -> int:
     receipts.append(field_reach_receipt(
         run_on, shadow="HC.field_reach" in in_shadow)[0])
 
+    # 6m. I22 HC-FRESHNESS-WIRE (2026-10-03): the freshness module's answer,
+    # per vendor, in missing bars against each venue's calendar.
+    from adaptive_apex.health.freshness_wire import freshness_receipt
+    receipts.append(freshness_receipt(run_on))
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

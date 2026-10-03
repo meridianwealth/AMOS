@@ -267,6 +267,25 @@ CHANGES: Tuple[Registered, ...] = (
         (True, "silent unless a new field arrives that nothing reads"),
         can_shadow=True),
     Registered(
+        _c("I22", "freshness wired", "HC-DQ-3's own measurement of 2026-09-26: "
+           "189 of 3,087 cached series stale by ninety days or more, measured "
+           "once and never again", "the module's per-vendor answer, nightly"),
+        ("HC.freshness",), (), 20,
+        (True, "the live cache tonight, after the two module defects wiring "
+               "found (no .US series could read stale; the fetch day counted "
+               "against intraday): EODHD 122 of 1,193, binance 86 of 538, "
+               "eodhd-intraday 21 of 1,356 series with a stale newest bar, "
+               "the worst named"),
+        (True, "a cache whose every series is fresh reads GREEN (planted); "
+               "the open-dated count is printed and not judged"),
+        (True, "one receipt per night; it stays AMBER while dead tickers "
+               "answer, which is one persisting condition, not a storm"),
+        adjacent_by_hand=(True, "the module's own measurement of 2026-09-26 "
+                                "and tonight's agree on the shape: dead tickers "
+                                "that still answer"),
+        prospective_by_hand=(True, "a planted stale sidecar beside a fresh one "
+                                   "is named as the vendor's worst")),
+    Registered(
         _c("I10a", "repeat failure", "the fabric's tick failing on eleven "
            "consecutive cycles, unremarked", "three or more non-zero return "
            "codes at the end of a field"),

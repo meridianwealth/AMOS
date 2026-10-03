@@ -90,8 +90,18 @@ class Freshness:
 
     @property
     def stale(self) -> bool:
-        return (self.missing_bars is not None
-                and self.missing_bars > IN_PROGRESS_BARS)
+        """Behind by more than the session in progress. The count includes
+        the fetch day, and a sidecar carries the fetch DAY, not the time: a
+        fetch made before that day's session returns the previous session's
+        newest bar and is not stale. One bar of tolerance absorbed that for
+        daily bars and not for intraday (2026-10-03, I22: 801 intraday series
+        fetched the morning after their newest bar read stale), so the
+        tolerance is one session's worth of bars at the series' interval."""
+        if self.missing_bars is None:
+            return False
+        seconds = INTERVAL_SECONDS.get(self.interval)
+        per_day = max(1, 86400 // seconds) if seconds else 1
+        return self.missing_bars > max(IN_PROGRESS_BARS, per_day)
 
 
 def _date(value: object) -> Optional[_dt.date]:
@@ -147,10 +157,19 @@ def assess(sidecar: dict, calendar=None) -> Freshness:
                                          else "ibkr"))
 
     def venue_open(day: _dt.date) -> bool:
+        # DEFECT FOUND BY WIRING THIS NIGHTLY (I22, 2026-10-03): the day was
+        # probed at 12:00 UTC only, and the US session opens at 13:30 UTC,
+        # so every equity day read CLOSED, every equity series had zero
+        # missing bars, and no `.US` ticker could ever be stale - the 189
+        # the first measurement counted were all crypto. A day is open when
+        # ANY probe across it finds the venue tradeable.
         try:
-            moment = _dt.datetime.combine(
-                day, _dt.time(12, 0), tzinfo=_dt.timezone.utc)
-            return is_tradeable(cal.state_for(venue, moment))
+            for hour in (2, 8, 12, 14, 16, 20):
+                moment = _dt.datetime.combine(
+                    day, _dt.time(hour, 0), tzinfo=_dt.timezone.utc)
+                if is_tradeable(cal.state_for(venue, moment)):
+                    return True
+            return False
         except Exception:
             return day.weekday() < 5
 

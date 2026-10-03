@@ -47,14 +47,22 @@ def _side(**kw) -> dict:
 def test_an_equity_gap_over_a_weekend_is_not_staleness():
     """**What a day-count threshold would get wrong.**
 
-    Friday 2026-07-31 to Monday 2026-08-03 is three calendar days and zero
-    trading days. A three-day rule would file a finding on a series that
+    Friday 2026-07-31 to Monday 2026-08-03 is three calendar days and ONE
+    trading day — the Monday the fetch was made on, whose session may not
+    have closed. A three-day rule would file a finding on a series that
     missed nothing.
+
+    Corrected 2026-10-03 (I22): this test read ``missing_bars == 0`` and
+    passed only because the venue-open probe looked at 12:00 UTC, before the
+    US open, so Monday read CLOSED — the defect that made every equity
+    series unmeasurable. The count includes the fetch day (the crypto twin
+    below pins three bars for the same dates), so the Monday is the one bar,
+    and it is the session in progress, not staleness.
     """
     r = assess(_side(symbol="AMD.US", vendor="EODHD", venue="ibkr",
                      interval="1d", last="2026-07-31",
                      fetched_on="2026-08-03"))
-    assert r.missing_bars == 0
+    assert r.missing_bars == 1
     assert r.stale is False
 
 
