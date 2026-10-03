@@ -88,6 +88,14 @@ LOOPS = {
     "executor": (["scripts/loop_executor.py", "--continuous",
                   "--interval-seconds", "5"],
                  "data/runs/executor_run.log"),
+    # CL-89 component 7 (addendum 536; rulings resolved 2026-10-03): the
+    # estate's notifier. Reads the records the health estate already writes,
+    # decides DELIVERY only, sends through Telegram, answers read-only
+    # commands. Takes NO date — like the executor it reads its clock once per
+    # poll at the edge. Unconfigured, it records and sends nothing.
+    "alerts": (["scripts/loop_alerts.py", "--continuous",
+                "--interval-seconds", "60"],
+               "data/alerts/alerts_run.log"),
 }
 
 
@@ -290,7 +298,7 @@ def _unmanaged() -> list:
             ["powershell", "-NoProfile", "-Command",
              "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" "
              "| Where-Object { $_.CommandLine -match "
-             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py' } "
+             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py' } "
              "| ForEach-Object { $_.ProcessId }"],
             capture_output=True, text=True, timeout=15)
         live = {int(x) for x in out.stdout.split() if x.strip().isdigit()}

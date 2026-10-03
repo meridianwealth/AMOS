@@ -65772,3 +65772,106 @@ shadow first, or decline it.
 FILES. `research/R-I38-design-absence.md`, `scripts/mc_design_absence.py`,
 `artifacts/mc_design_absence.json` (new). Vault `05-build/open-items.md`
 row `I38`.
+## Addendum 550 — **CL-89 ALERTS AND NOTIFICATIONS BUILT (components 1–4, 6–8; WhatsApp retired by ruling):** the estate now has ONE delivery layer, `adaptive_apex/alerts/`, that reads the conditions other modules already wrote — the kill switch, the live lifecycle, the daemon pid files, money-path work orders, fix-class-I tasks, T2 verdicts, cost drift, stale traded series, the newest addendum's RULINGS line — attaches a tier and the source's OWN id, records every decision in an append-only outbox BEFORE sending, sends through Telegram one message a second with the ruled repeats, quiet hours and mutes, answers READ-ONLY commands, and is watched by the health watcher's two dead-man alarms; all seven planted faults RED on the first run; the daemon is RUNNING under the manager, UNCONFIGURED (no bot yet) and recording — nothing has been delivered, by construction, until Hussain creates the bot (2026-10-03)
+
+**SUITE: before 6,402 collected / 6,393 passed / 7 skipped / 2 failed (the metamorphic flake, passed on re-run; CL-89 without a fault class, fixed by the other session); after 6,445 collected / 6,435 passed / 7 skipped / 3 failed — the delta of 43 collected is this build's 29 in `tests/test_alerts.py` plus the other session's 14; the three failures are not this build's: addendum 535 issued twice in HEAD by the concurrent session's own commits — red before this build and not touched by it — and two register-order tests that read the vault's Seq table while it was being edited and pass when re-run alone (10 of 10). Every test this build touches passes: `tests/test_alerts.py` 29, `tests/test_daemon_manager.py`, `tests/test_health_reach.py`, `tests/test_learning_wires_tester.py`, `tests/test_claude_md_makes_no_stale_claims.py` 26.**
+
+Hussain, 2026-10-03: "you have my ratification. start building it" — on the pre-build check reported the same
+day (the tree green at 6,393 of 6,402; the four handling points: the daemon table and ghost pattern, the
+watcher hook, the reach census, the other session's in-flight files; and the one process point: CL-89 has no
+register row, so this build runs outside the register's order on his word).
+
+**Inventory first.** `outbox`, `notify`, `telegram`: no module. `alert`: the freshness check and the vendor
+response taxonomy. `dedup`: the health estate's own (receipt_findings keys orders on the defect) — reused,
+not re-derived. `quiet hours`: only the value simulation (`scripts/mc_alert_value.py`).
+
+**The gap, named (R3).** Every signal an alert needs was on disk and nothing pushed it anywhere: a fix-class-I
+item waited eleven days on nobody's list; a kill-switch trip would have halted orders silently; a dead daemon
+was restarted by the ensure with no word to anyone; a RED on the money path became a work order nobody was
+told about. What the mechanism does that the check does not require: it carries ACKNOWLEDGEMENT and MUTE
+state per source id across days, it distinguishes a condition that pre-dated the notifier (baseline) from one
+that arose after it, it records a resolution when a key leaves the record, and it files its own failure on
+the harness ledger.
+
+**Built, by component (CL-89's build order).**
+(1) `adaptive_apex/alerts/outbox.py` — `data/alerts/outbox.jsonl`, append-only, thirteen row kinds, a torn
+trailing line is a count not a crash; `fold` gives the state per key (open = sent, not acked, not resolved; a
+`sent` after an ack re-opens — the same fault back); the dead-pipe clock is the first `failed` after the last
+success.
+(2) `adaptive_apex/alerts/rules.py` — P0: kill switch `enabled: false`; a live entry in ENTRY_SUBMITTED past
+4 h (chosen a priori — daily bars, the lifecycle has no timeout of its own, addendum 447 F1); a managed daemon
+with no live pid (liveness measured by the manager's own helpers, passed in). P1: an OPEN `money_path` work
+order; a fix-class-I task via the SAME projection the run room uses (`adaptive_apex/reporting/owner_tasks.py`); a T2 row
+in any state other than HOLDING_AT_T1 (derived from data: the holding word on 10 of the 15 rows that day);
+DRIFT / ABSENT from `adaptive_apex/execution/venue_fee_measure.py`'s own verdicts; a stale series inside
+`compliance.traded_universe`; the newest addendum's RULINGS line when it does not read none / resolved. P2:
+the digest from the nightly report's own `checker_words`, work orders by their dated ids, forward fills (a
+digest item by ruling d), the watcher heartbeat, the daemon table. Nothing from a GREEN run is a candidate,
+by construction; no overall number is composed. A source that cannot be read is a NAMED diagnostic.
+(3) `adaptive_apex/alerts/queue.py` — one decision per key however many candidates (the storm); P0 repeat at
+30 min, ESCALATED (with sound) at 60 min, stopped by the ack, never muted, never deferred; P1 once with ack /
+mute buttons, one repeat at 24 h, deferred in quiet hours 23:00–08:00, mutable 24 h / 7 d; FIRST RUN (empty
+outbox) records every pre-existing P1 as `baseline` and sends nothing of it (chosen a priori: a backlog flood
+is the storm with a different cause; the digest carries the counts); a key that leaves the record gets
+`resolved`, a P0's resolution a silent one-line note; one message a second, a 429 slept by its own
+`retry_after` and retried once; a body the content rules refuse becomes a `failed` row that never quotes
+the value.
+(4) `adaptive_apex/alerts/telegram.py` — `sendMessage` HTML, `disable_notification` for the digest and the
+notes, inline buttons `ack:<key>` / `mute:<key>:24h` (a key over 40 bytes rides by its sha-16, mapped back);
+`getUpdates` long polling, no public endpoint; an update from any chat but the configured one is ignored;
+commands status, tasks, digest, why (by finding id), ack, mute, help — every one read-only by
+construction (the handler's only side effect is an outbox row); anything else is answered with the refusal
+naming the rule. The token is scrubbed from every error string; no URL is ever printed.
+(6) `adaptive_apex/alerts/content.py` — three refusals before any send: a credential value (every key in
+the env file via `secret_env`, plus the two Telegram keys; compared in memory, never printed; values under six
+characters do not count); the word "compliant" in any form (G1-CERT — an alert is outside engineering; the
+word "compliance" is allowed because it names a path); a strategy-figure shape (the metric gate — enforced
+by construction too: no renderer reads a strategy metric). Bodies are HTML-escaped, cut at 4,096 with a
+visible mark, and dated by the DATA's day.
+(7) `scripts/loop_alerts.py` — under `scripts/daemon_manager.py` as `alerts` (no date: it reads its clock
+once per poll at the edge, like the executor; the script's basename in the ghost pattern); each poll folds the
+outbox, measures liveness, evaluates, plans, dispatches, sends the digest once after 08:00, polls and
+answers commands, files WATCH.alerts_pipe RED on component 50 after thirty minutes of refusals, writes
+`data/alerts/heartbeat.json` (no pid). `adaptive_apex/health/watcher.py` step 1b: WATCH.alerts_notifier RED
+when that heartbeat is thirty minutes old; WATCH.alerts_digest RED when a configured notifier has sent no
+digest by 09:00 — the dead-man's switch (CL-64).
+(8) `scripts/mc_alerts.py` — storm (500 on one key → 1 message), green (0 alerts, 1 digest), mute (P0
+sends under mute, P1 does not), rate (50 sends → 54 s slept with one 429), dead pipe (failed rows, RED
+receipt, nothing sent), leak (token body refused, value never quoted), clock (digest composed on 10-03 dated
+10-02). **ALL SEVEN RED.** `artifacts/mc_alerts.json`.
+(5) WhatsApp — RETIRED (Hussain, 2026-10-03: "lets just keep it to telegram"). Not built, not stubbed.
+
+**Rulings carried, all RESOLVED 2026-10-03 (notes under 536):** Telegram only; quiet 23:00–08:00, digest
+08:00; money-path RED is P1; fills digest, T2 verdict P1, stuck entry P0; P0 repeat 30 / escalate 60 min.
+
+**MEASURED on the real records, first cycle (the ensure started the daemon inside its five-minute cycle,
+before the hand run — the manager's own property, observed).** 10 conditions: 0 P0 (every daemon alive, the
+switch armed, the book flat), 9 P1 all pre-dating the notifier → `baseline`, never sent — one OPEN money-path
+order (WO-2026-09-16-BT-G04, the witness-feeds research request), one fix-class-I task (WO-2026-09-09-0003),
+five REFUSED T2 rows, ISUS/ibkr cost DRIFT, CHFZAR/ibkr cost ABSENT, and the newest addendum's open RULINGS
+line; the digest recorded `unconfigured`. Each of the nine is read from the record the run room itself reads.
+
+**Honest limits.** (a) The Tier-3 circuit breaker has NO persisted record anywhere
+(`adaptive_apex/testing/risk_switches.py` returns a state and writes nothing), so it cannot be paged; every cycle lists it
+as unobservable in its diagnostics — a gap for the live-path track, stated, not closed here. (b) The adapter
+is tested against a fake HTTP function and the plants against a fake sender; nothing has touched the Bot API
+because no bot exists — the first real delivery is the first evidence of the channel. (c) The baseline rule
+means the nine conditions above will NEVER be sent as alerts; they are in the digest's counts and the run
+room. (d) The daemon's quiet hours run on the machine's local clock (BST today). (e) Ewaschuk's accuracy
+audit (share of P0/P1 acted on; under 50% is broken) is due one month after the first delivery and is not
+built — it needs the ack rows, which now exist. (f) CL-89 has no register row; this build ran on Hussain's
+word outside the register's order and the row is still the register process's to issue.
+
+**Fault log.** CL-89 carries a dated BUILT note in its evidence cell and stays OPEN until the first
+delivered digest. `CLAUDE.md` carries one pointer: who is told, and what was sent.
+
+RULINGS. None raised; the five of 536 were carried as resolved. Hussain's remaining acts are not rulings:
+create the bot in BotFather, press Start, and place TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in the env file
+(names only here; the loop picks them up on its next poll without a restart).
+
+FILES. `adaptive_apex/alerts/__init__.py`, `adaptive_apex/alerts/outbox.py`, `adaptive_apex/alerts/rules.py`,
+`adaptive_apex/alerts/queue.py`, `adaptive_apex/alerts/telegram.py`, `adaptive_apex/alerts/content.py` (new);
+`scripts/loop_alerts.py`, `scripts/mc_alerts.py`, `tests/test_alerts.py` (new); `scripts/daemon_manager.py`
+(the `alerts` row, the ghost pattern), `adaptive_apex/health/watcher.py` (step 1b, two constants),
+`CLAUDE.md` (one pointer), `artifacts/mc_alerts.json` (new); vault `05-build/open-items.md` (CL-89 note);
+`MILESTONE_LEDGER.md` (this addendum).

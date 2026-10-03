@@ -46,6 +46,7 @@ stall reports once per day, not 288 times.
 
 from __future__ import annotations
 
+import datetime as _dt
 import json
 import os
 import re
@@ -56,6 +57,11 @@ from .finding import REQUIRED_VERIFICATION
 from .ledger import CheckReceipt, HarnessLedger
 
 HEARTBEAT_BASENAME = "watcher_heartbeat.json"
+#: CL-89 component 7 (2026-10-03). Thirty minutes = the notifier's own
+#: dead-pipe interval (a priori, addendum 536); 09:00 = one hour past the
+#: ruled digest hour (08:00), so a slow digest is not a dead one.
+ALERTS_HEARTBEAT_STALE_S = 30 * 60
+ALERTS_DIGEST_DEADLINE_HOUR = 9
 STATE_BASENAME = "watcher_state.json"
 FUNNEL_BASENAME = "funnel_history.jsonl"
 
@@ -427,6 +433,35 @@ def run_cycle(day: str, now: float, root: str = ".",
                   f"fill {f.get('fill_id')} carries NO status — neither "
                   "attributed nor held with a reason",
                   "data/forward/fills_unattributed.jsonl")
+
+    # 1b. The NOTIFIER's own liveness (CL-89 component 7, 2026-10-03): the
+    # alerts loop writes data/alerts/heartbeat.json every poll. Absent file =
+    # the loop has never run here (nothing to grade). A heartbeat older than
+    # thirty minutes means nothing is being sent; a configured notifier that
+    # has sent no digest by 09:00 is the dead-man's switch firing — a night
+    # on which nothing ran must not look like a quiet night (CL-64).
+    ahb = _read_json(os.path.join(root, "data/alerts/heartbeat.json"))
+    if ahb is not None:
+        try:
+            a_age = now - float(ahb.get("last_cycle_epoch") or 0)
+        except (TypeError, ValueError):
+            a_age = None
+        if a_age is None or a_age > ALERTS_HEARTBEAT_STALE_S:
+            alarm("alerts.heartbeat", "RED", 50, "Harness itself",
+                  "WATCH.alerts_notifier",
+                  "alerts loop heartbeat "
+                  + ("unreadable" if a_age is None else f"{a_age/60:.0f} min old")
+                  + " — nothing is being sent; the manager's ensure should "
+                  "have restarted it", "data/alerts/heartbeat.json")
+        hour = _dt.datetime.fromtimestamp(now).hour
+        if ahb.get("configured") and hour >= ALERTS_DIGEST_DEADLINE_HOUR:
+            obx = _read_jsonl(os.path.join(root, "data/alerts/outbox.jsonl")) or []
+            if not any(r.get("kind") == "digest" and r.get("day") == day for r in obx):
+                alarm("alerts.digest", "RED", 50, "Harness itself",
+                      "WATCH.alerts_digest",
+                      f"no digest went out on {day} by {ALERTS_DIGEST_DEADLINE_HOUR}:00 "
+                      "— the dead-man's switch: the notifier is configured and "
+                      "silent", "data/alerts/outbox.jsonl")
 
     # 2. Promotion trigger: the moment anything moves past T1, the owed
     # stores are checked NOW, not at 02:30.

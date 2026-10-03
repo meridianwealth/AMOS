@@ -1,0 +1,328 @@
+"""The four tiers, read from the source records — NO new statistics (CL-89 component 2).
+
+Every candidate here is a condition some OTHER module already decided and wrote:
+the kill switch's own file, the live lifecycle's own state, the daemon manager's
+own table, the work orders the health estate filed, the fix-class-I tasks the
+owner-task projection already derives, the T2 status the tester wrote, the drift
+verdicts the venue-fee loop computed, the freshness readings, the ledger's own
+RULINGS line. This module attaches a TIER and a DEDUP KEY (the source's own id)
+and nothing else. Where a source cannot be read, that is returned as a named
+diagnostic, never as "nothing is wrong".
+
+Tiers (addendum 536, rulings resolved 2026-10-03):
+  P0 PAGE    kill switch tripped; a live entry stuck past its timeout; a managed
+             daemon not running (the caller passes liveness, measured by the
+             manager's own pid files); Tier-3 circuit breaker — NO persisted record
+             exists for it today (risk_switches.evaluate_circuit_breaker returns a
+             state and writes nothing), so it is listed in DIAGNOSTICS as
+             unobservable, not silently absent.
+  P1 ATTEND  an OPEN money-path work order; a fix-class-I task (input from
+             Hussain); a T2 verdict (any state other than holding at T1); a cost
+             DRIFT or ABSENT line; a stale series in the traded universe; a ruling
+             raised by the newest addendum.
+  P2 DIGEST  `digest()` — one message a day, from the nightly report's own words.
+  P3 RECORD  everything else: never a candidate.
+
+Nothing from a GREEN run is a candidate, by construction: only a tripped switch,
+an open order, a non-holding state, a DRIFT, a stale reading or an unresolved
+RULINGS line produces one. No overall number is ever composed (by ruling).
+
+Constants with their provenance:
+  STUCK_ENTRY_S = 4 h — chosen a priori: the book trades daily bars and an entry
+  submitted at a close that has not filled four hours later is CL-63's stuck
+  position, not a slow fill; the lifecycle itself carries no timeout (addendum
+  447 F1), which is why the number lives here and is stated.
+  T2_HOLD_STATE = "HOLDING_AT_T1" — derived from data: the state every non-verdict
+  row in data/tester/t2_status.json carried on 2026-10-03 (10 of 15).
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+from dataclasses import dataclass
+from typing import Dict, List, Optional, Sequence, Tuple
+
+P0, P1, P2, P3 = "P0", "P1", "P2", "P3"
+STUCK_ENTRY_S = 4 * 3600
+T2_HOLD_STATE = "HOLDING_AT_T1"
+RULINGS_LINE = re.compile(r"^RULINGS[.:]\s*(.*)$", re.M | re.I)
+RULINGS_NONE = re.compile(r"\b(none|no ruling|nothing (?:is )?raised|all .*?(?:resolved|ruled|ratified)|resolved|ratified)\b", re.I)
+FIX_CLASS_INPUT = "I"
+
+
+@dataclass(frozen=True)
+class Candidate:
+    tier: str
+    key: str            # the source's OWN id — the dedup key
+    source_id: str
+    title: str
+    lines: Tuple[str, ...]
+    source: str         # the file the condition was read from
+    component_no: int   # the health estate's component for any receipt
+
+
+def _read_json(p: str) -> Optional[dict]:
+    try:
+        with open(p, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def _read_jsonl(p: str) -> Optional[List[dict]]:
+    if not os.path.exists(p):
+        return None
+    out: List[dict] = []
+    with open(p, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                out.append(json.loads(line))
+            except ValueError:
+                continue
+    return out
+
+
+# ---------------------------------------------------------------- P0 -------
+
+def kill_switch(root: str) -> Tuple[List[Candidate], List[str]]:
+    p = os.path.join(root, "data", "kill_switch.json")
+    ks = _read_json(p)
+    if ks is None or "enabled" not in ks:
+        return [], [f"kill switch unreadable: {p} (the watcher alarms on this)"]
+    if ks.get("enabled") is False:
+        fault = str(ks.get("tripped_by") or "unnamed")
+        return [Candidate(P0, f"kill_switch:{fault}", fault, "KILL SWITCH TRIPPED",
+                          (f"fault: {fault}", f"detail: {str(ks.get('detail') or '')[:200]}",
+                           "all new orders halted; re-arm is a signed run-room act"),
+                          "data/kill_switch.json", 46)], []
+    return [], []
+
+
+def stuck_entry(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
+    p = os.path.join(root, "data", "live_state.json")
+    d = _read_json(p)
+    if d is None:
+        return [], []                    # no live book yet: nothing to be stuck
+    life = (d.get("state") or {}).get("lifecycle") or {}
+    if life.get("state") != "ENTRY_SUBMITTED":
+        return [], []
+    since = life.get("entry_ts")
+    age = None if since is None else now - float(since)
+    if age is None or age > STUCK_ENTRY_S:
+        sym = str(life.get("symbol") or "?")
+        oid = str(life.get("entry_order_id") or "no-order-id")
+        return [Candidate(P0, f"stuck_entry:{sym}:{oid}", oid, "LIVE ENTRY STUCK",
+                          (f"{sym} in ENTRY_SUBMITTED for "
+                           + ("an unknown time (no entry_ts)" if age is None else f"{age/3600:.1f} h")
+                           + f" (timeout {STUCK_ENTRY_S//3600} h, a priori)",
+                           "CL-63: a stuck entry reads as a quiet strategy to every consumer"),
+                          "data/live_state.json", 37)], []
+    return [], []
+
+
+def daemons_down(daemon_alive: Optional[Dict[str, bool]]) -> Tuple[List[Candidate], List[str]]:
+    if daemon_alive is None:
+        return [], ["daemon liveness not supplied by the caller"]
+    out = []
+    for name in sorted(daemon_alive):
+        if not daemon_alive[name]:
+            out.append(Candidate(P0, f"daemon:{name}", name, "DAEMON NOT RUNNING",
+                                 (f"{name} has no live pid after the manager's ensure cycle",
+                                  "the elevated ensure restarts it within five minutes; "
+                                  "this page says it did not"),
+                                 "scripts/daemon_manager.py (pid files)", 49))
+    return out, []
+
+
+# ---------------------------------------------------------------- P1 -------
+
+def money_path_orders(root: str) -> Tuple[List[Candidate], List[str]]:
+    p = os.path.join(root, "data", "health", "work_orders.jsonl")
+    rows = _read_jsonl(p)
+    if rows is None:
+        return [], [f"work orders absent: {p}"]
+    newest: Dict[str, dict] = {}
+    for r in rows:
+        newest[str(r.get("order_id"))] = r            # newest row per id wins
+    out = []
+    for oid, r in sorted(newest.items()):
+        if str(r.get("status", "")).upper() == "OPEN" and r.get("money_path") is True:
+            out.append(Candidate(P1, oid, oid, "MONEY-PATH WORK ORDER OPEN",
+                                 (f"{oid} · lenses {', '.join(r.get('lenses') or [])} · severity {r.get('severity')}",
+                                  f"findings: {', '.join((r.get('finding_ids') or [])[:3])}",
+                                  "the run room's work-order shelf carries the closure chain"),
+                                 "data/health/work_orders.jsonl", int(r.get("origin_component_no") or 50)))
+    return out, []
+
+
+def input_tasks(root: str) -> Tuple[List[Candidate], List[str]]:
+    """Fix-class-I tasks via the SAME projection the run room uses."""
+    try:
+        from adaptive_apex.reporting.owner_tasks import input_tasks as _it
+    except Exception as e:                                          # pragma: no cover
+        return [], [f"owner_tasks unavailable: {e!r}"]
+    chain = _read_jsonl(os.path.join(root, "data", "health", "closure_chain.jsonl"))
+    orders = _read_jsonl(os.path.join(root, "data", "health", "work_orders.jsonl"))
+    if chain is None or orders is None:
+        return [], ["closure chain or work orders absent: fix-class-I tasks unreadable"]
+    out = []
+    for t in _it(chain, orders):
+        # the projection's row is {"do", "wy", "t"}; the order id is the first
+        # token after "Give your input on" in its own `do` text
+        do = str(t.get("do") or "")
+        m = re.search(r"Give your input on (\S+)", do)
+        oid = m.group(1) if m else str(t.get("order_id") or "?")
+        out.append(Candidate(P1, f"input:{oid}", oid, "INPUT NEEDED FROM HUSSAIN",
+                             (do[:300] or oid, "fix class I: only his input closes it"),
+                             "data/health/closure_chain.jsonl", 50))
+    return out, []
+
+
+def t2_verdicts(root: str) -> Tuple[List[Candidate], List[str]]:
+    p = os.path.join(root, "data", "tester", "t2_status.json")
+    d = _read_json(p)
+    if d is None:
+        return [], [f"T2 status absent: {p}"]
+    rows = d.get("status") or {}
+    out = []
+    for sid, r in sorted(rows.items()):
+        state = str(r.get("state") or "")
+        if state and state != T2_HOLD_STATE:
+            out.append(Candidate(P1, f"t2:{sid}:{state}", sid, f"T2 VERDICT: {state}",
+                                 (f"{sid} · {state}", str(r.get("why") or "")[:300],
+                                  f"status as of {d.get('as_of')}"),
+                                 "data/tester/t2_status.json", 43))
+    return out, []
+
+
+def cost_drift(root: str, *, day: str) -> Tuple[List[Candidate], List[str]]:
+    try:
+        from adaptive_apex.execution import venue_fee_measure as vfm
+        rows = vfm.latest_measurements(os.path.join(root, "data", "health"))
+        verdicts = vfm.drift_vs_registry(rows, on=day)
+    except Exception as e:
+        return [], [f"cost drift unreadable: {e!r}"]
+    out = []
+    for v in verdicts:
+        status = str(v.get("status") or "")
+        if status in ("DRIFT", "ABSENT"):
+            inst = str(v.get("instrument") or "?"); venue = str(v.get("venue") or "?")
+            out.append(Candidate(P1, f"cost:{status}:{inst}:{venue}", f"{inst}/{venue}",
+                                 f"COST {status}",
+                                 (f"{inst} at {venue}: {status}",
+                                  str(v.get("act") or v.get("detail") or "")[:300],
+                                  "the registry changes only by a dated commit"),
+                                 "data/health/venue_fee_measurements.jsonl", 45))
+    return out, []
+
+
+def stale_traded_series(root: str) -> Tuple[List[Candidate], List[str]]:
+    try:
+        from adaptive_apex.config import load_yaml, get_traded_universe
+        from adaptive_apex.data_vendors import freshness as fr
+        cfg = load_yaml(os.path.join(root, "config", "system.yaml"))
+        traded = set(get_traded_universe(cfg))
+        readings = fr.scan(os.path.join(root, "data", "cache"))
+    except Exception as e:
+        return [], [f"freshness unreadable: {e!r}"]
+    out = []
+    for f in readings:
+        if f.symbol in traded and f.stale:
+            out.append(Candidate(P1, f"stale:{f.symbol}:{f.interval}", f.symbol, "TRADED SERIES STALE",
+                                 (f"{f.symbol} {f.interval} via {f.vendor}: last bar {f.last_bar}, "
+                                  f"missing {f.missing_bars} bar(s)", f.reason[:200]),
+                                 "data/cache (sidecars)", 15))
+    return out, []
+
+
+def ruling_raised(root: str) -> Tuple[List[Candidate], List[str]]:
+    """The NEWEST addendum's RULINGS line, when it does not say none / resolved."""
+    try:
+        from adaptive_apex.governance.citation_check import split_addenda
+        from pathlib import Path
+        text = (Path(root) / "MILESTONE_LEDGER.md").read_text(encoding="utf-8", errors="replace")
+        adds = split_addenda(text)
+    except Exception as e:
+        return [], [f"ledger unreadable: {e!r}"]
+    if not adds:
+        return [], []
+    newest = max(adds, key=lambda a: a.number)
+    m = RULINGS_LINE.search(newest.text)
+    if not m:
+        return [], []
+    line = m.group(1).strip()
+    if not line or RULINGS_NONE.search(line):
+        return [], []
+    return [Candidate(P1, f"addendum:{newest.number}:rulings", str(newest.number), "RULING RAISED",
+                      (f"addendum {newest.number}: {line[:300]}",
+                       "a blank ruling bracket means HALT; the ledger entry is the record"),
+                      "MILESTONE_LEDGER.md", 50)], []
+
+
+# ------------------------------------------------------------- evaluate -----
+
+def evaluate(root: str = ".", *, now: float, day: str,
+             daemon_alive: Optional[Dict[str, bool]] = None) -> Tuple[List[Candidate], List[str]]:
+    """Every P0/P1 candidate on the record right now, plus the diagnostics —
+    the sources that could NOT be read (silence is not an explanation)."""
+    cands: List[Candidate] = []
+    diags: List[str] = ["Tier-3 circuit breaker: no persisted record exists "
+                        "(risk_switches.evaluate_circuit_breaker writes nothing) — unobservable here"]
+    for c, d in (kill_switch(root), stuck_entry(root, now=now), daemons_down(daemon_alive),
+                 money_path_orders(root), input_tasks(root), t2_verdicts(root),
+                 cost_drift(root, day=day), stale_traded_series(root), ruling_raised(root)):
+        cands.extend(c); diags.extend(d)
+    seen = set(); out = []
+    for c in cands:                      # one candidate per key, first wins
+        if c.key not in seen:
+            seen.add(c.key); out.append(c)
+    return out, diags
+
+
+# ---------------------------------------------------------------- P2 -------
+
+def digest(root: str = ".", *, day: str, daemon_alive: Optional[Dict[str, bool]] = None,
+           candidates: Optional[Sequence[Candidate]] = None) -> Tuple[List[str], str]:
+    """The day's digest lines and the DATA's day they describe. Reads the
+    nightly report's own words, the work orders by their dated ids, the
+    watcher heartbeat and the daemon table. Composes NO overall number.
+    Forward fills belong here by ruling (d), read from the forward telemetry."""
+    lines: List[str] = []
+    rep = _read_json(os.path.join(root, "data", "health", "full_assurance_report.json"))
+    data_day = day
+    if rep is None:
+        lines.append("nightly report: ABSENT — nothing graded (that is a condition, not a quiet night)")
+    else:
+        data_day = str(rep.get("run_on") or day)
+        words = rep.get("checker_words") or {}
+        bad = {k: v for k, v in words.items() if str(v).lower() not in ("ok", "green", "sound", "holding")}
+        lines.append(f"nightly words ({data_day}): " + (", ".join(f"{k} {v}" for k, v in sorted(bad.items())) if bad else "every checker reads well"))
+        if rep.get("no_overall_number") is not None:
+            lines.append("no overall number, by ruling")
+    orders = _read_jsonl(os.path.join(root, "data", "health", "work_orders.jsonl")) or []
+    newest: Dict[str, dict] = {}
+    for r in orders:
+        newest[str(r.get("order_id"))] = r
+    opened_today = [o for o in newest if o.startswith(f"WO-{data_day}")]
+    open_all = [o for o, r in newest.items() if str(r.get("status", "")).upper() == "OPEN"]
+    cap = [o for o, r in newest.items() if str(r.get("status", "")).upper() == "OPEN" and "CAPABILITY" in (r.get("lenses") or [])]
+    lines.append(f"work orders: {len(opened_today)} opened on {data_day}; {len(open_all)} open, of which {len(cap)} capability churn")
+    tel = _read_jsonl(os.path.join(root, "data", "forward", "telemetry.jsonl")) or []
+    fills = [t for t in tel if str(t.get("day") or t.get("date") or "").startswith(data_day) and "fill" in json.dumps(t).lower()]
+    lines.append(f"forward fills on {data_day}: {len(fills)} (ruling d: digest, not P1)")
+    hb = _read_json(os.path.join(root, "data", "health", "watcher_heartbeat.json"))
+    if hb:
+        lines.append(f"watcher: day {hb.get('day')}, alarms this cycle {hb.get('alarms_this_cycle')}")
+    else:
+        lines.append("watcher heartbeat: ABSENT")
+    if daemon_alive is not None:
+        down = sorted(n for n, a in daemon_alive.items() if not a)
+        lines.append("daemons: " + (f"{len(daemon_alive)} managed, all running" if not down else f"{len(down)} DOWN — {', '.join(down)}"))
+    if candidates is not None:
+        p0 = sum(1 for c in candidates if c.tier == P0); p1 = sum(1 for c in candidates if c.tier == P1)
+        lines.append(f"open conditions: {p0} P0, {p1} P1")
+    return lines, data_day
