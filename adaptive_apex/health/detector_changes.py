@@ -355,6 +355,27 @@ CHANGES: Tuple[Registered, ...] = (
         prospective_by_hand=(True, "the planted row past the cap (25,001 of "
                                    "a 20,000 cap) is the fresh instance; the "
                                    "benchmark has no planter for it yet")),
+    Registered(
+        _c("I11", "joints reconciled nightly", "harmony.reconcile and "
+           "check_joint had no caller: the HARMONY lens was one simulation "
+           "receipt a week", "spawns against registry, paper and intake "
+           "rejections from the loops' own stores; the Make -> Prove latency "
+           "against a deadline measured from its own first phase"),
+        ("SYS.reconcile", "SYS.make_to_prove", "SYS.look_to_make",
+         "SYS.prove_to_look", "SYS.pay_to_prove"), (), 0,
+        (True, "a planted spawn neither admitted nor halted is AMBER and "
+               "named; a planted slow hand-off past the measured p95 is RED"),
+        (True, "the live estate reconciles: 23 spawns = 14 registered + 9 "
+               "rejected at intake + 0 open; the benchmark row is set aside, "
+               "not counted; the three joints with no dated pair are SKIPPED "
+               "with the missing record named"),
+        (True, "five receipts a night, one condition each"),
+        adjacent_by_hand=(True, "the live Make -> Prove latencies, 14 admissions, "
+                                "are measuring toward the floor of twenty; the "
+                                "reconciliation was taken on the real stores before wiring"),
+        prospective_by_hand=(True, "the fault log carries no joint fault; the "
+                                   "planted open spawn and the planted slow "
+                                   "hand-off are the two cases")),
 )
 
 

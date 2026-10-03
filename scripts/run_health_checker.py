@@ -291,6 +291,12 @@ def main() -> int:
         print(f"backfilled {len(seeded)} baselines from ledger history: "
               f"{sum(seeded.values())} samples")
     results = run_all(ctx)
+    # I11 HC-HARMONY-NIGHTLY (2026-10-03): the three-ledger reconciliation
+    # and the Make -> Prove joint on the loops' own stores, every night —
+    # the HARMONY lens had one receipt a week (a simulation's direction).
+    from adaptive_apex.health.harmony_nightly import joint_receipts, reconcile_receipt
+    receipts.append(reconcile_receipt(run_on))
+    receipts.extend(joint_receipts(run_on))
     # I09 HC-READ-ATTEST (2026-10-03): what the capped reads covered.
     from adaptive_apex.health.monitors import read_attestation
     from adaptive_apex.health.read_attest import read_attest_receipt
