@@ -63492,6 +63492,75 @@ pooled number exists. Nothing else in 513 changes standing by this note. CL-77 c
 **6,304 collected — 6,297 passed, 7 skipped, 0 failed.** Six tests added in
 `tests/test_health_harmony_nightly.py`; no test edited.
 
+## Addendum 527 — `I13 HC-GROUNDED-PASS` BUILT: the nightly's GROUNDED step grounds the claims the estate's outputs actually make — **23 passes' screening PASS, 23 kc4 passes, 14 registered strategies' instruments, all through the resolvers built on 2026-09-04** — in place of the one constant citation it had resolved by hand every night since (2026-10-03)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3)
+
+Step 2 of `scripts/run_health_checker.py` resolved ONE citation, written
+into the runner on 2026-09-04 — `Citation("BTC-USD", "bucket",
+"approved")` against the screen store — and read *"all citations ground"*
+every night, a statement about a constant. `record_resolvers.py` (the
+screen verdicts and the kc4 pool, "the money/ruling paths GROUNDED must
+cover in full", H17) and `check_citations` were built, tested and never
+shown a claim an emitter had made.
+
+### 2. WHAT WAS BUILT
+
+`adaptive_apex/health/grounded_live.py` — the claims, each read from the
+output that makes it:
+
+- **`creation.passes`** → the screen store: every final pass carries a
+  `screening_note` beginning PASS, a claim that its instrument's verdict
+  exists with bucket approved. A pass on an unscreened or rejected
+  instrument is the compliance hallucination, the worst kind, in the
+  resolver's own words.
+- **`creation.passes.kc4`** → the kc4 pool: every pass with `kc4_pass`
+  claims a RESOLVED trial under its strategy id.
+- **`tester.registry`** → the screen store: every registry row of SPAWN
+  origin is a strategy admitted to paper on its instrument, the same
+  screen claim. A hand-registered row is SET ASIDE BY NAME and printed on
+  the receipt, never cited against a store that does not own its ruling.
+
+A RED halts the emitter on the halt board and the receipt files through
+the inlet as every lens's does (the finding object was never carried by
+the runner; still is not — the receipt route is the route). Three
+receipts a night under `Q50.G1`, one per emitter.
+
+### 3. THE FIRST MEASUREMENT, and why the benchmark is set aside
+
+All three GREEN on real claims: 23 / 23 / 14 citations ground.
+
+Measured on the live stores BEFORE wiring: citing every registry row
+would have read RED — `ISUS: cited record does not exist`. ISUS is the
+hand-ruled, ratified Sharia-screened ETF (addenda 136–137); its ruling
+lives in the ledger, not in the catalogue-discovery screen store. That is
+not a hallucination by the registry, it is a citation I would have
+manufactured against the wrong owner — so the benchmark row is set aside
+by name, and the receipt prints `set aside (ruled outside this store, not
+cited): BH-ISUS-001 (ISUS)`. The pattern is the same as `I11`'s: a row
+the store does not own is named, not counted and not silenced.
+
+### 4. LIMITS
+
+- The screen claim is grounded on `bucket == approved`; the `basis` text
+  on a pass (a prefix of the store's own basis) is not compared, because
+  `check_citations` compares for equality and the note is a truncation.
+- Nothing reads the halt board yet; a halted emitter is a record (I27).
+- The test for "no constant citation" checks for a `Citation` call whose
+  record id is a literal, not for text — my own dated comment quotes the
+  old literal, and a text check tripped on it.
+
+### 5. THE REGISTER
+
+`I13` BUILT.
+
+RULINGS: none raised.
+
+FILES. `adaptive_apex/health/grounded_live.py`,
+`tests/test_health_grounded_live.py` (new); `scripts/run_health_checker.py`;
+`adaptive_apex/health/detector_changes.py`. Vault `05-build/open-items.md`
+row `I13`.
+
 ## Addendum 528 — **`X02 CP-G5LAPSE` BUILT, and the "decision" turns out to have NO THIRD OPTION**: `DR02` carries the unverified-hold period **to the SHARIA AUTHORITY**, and the code already refuses a period set by anyone else — so neither engineering nor the operator can renew it. What the row actually asked for was the VISIBILITY, and that is built: the date had **three copies**, the warning read the same ninety days out as one day out, and after the date it would have said *"lapses"* in the future tense (2026-10-03)
 
 Continues the session of addenda 471 through 519.
@@ -63791,3 +63860,8 @@ RULINGS: none resolved; none new.
 
 FILES. `scripts/mc_sharpe_serial.py`, `scripts/mc_live_edge_monitor.py` (new); `artifacts/mc_sharpe_serial.json`,
 `artifacts/mc_live_edge_monitor.json` (new); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated correction 2026-10-03, same day, on addendum 530:* two references in its text to "the finder (512)"
+and "the finder's NONE lead (512, finding 4)" read the finder's addendum as 512 — it landed as **529**
+(renumbered at commit because the charter session had advanced the ledger meanwhile); the table row
+"CL-21 (529)" in the same addendum is right. Nothing else changes.
