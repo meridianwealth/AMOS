@@ -228,6 +228,18 @@ def run_full_assurance(run_on: str, root: str = ".",
                 f"{section}: could not run ({type(exc).__name__}: {exc}) "
                 "— assurance is LIMITED here; the run continued at the "
                 "strongest available level")
+            # I07 HC-RED-RECEIPT (2026-10-03): a section that raises is a
+            # RECEIPT, not only a line on the report. A RED-grade result was
+            # reported as "could not run" on three nights because the words
+            # on top are graded from receipts and a limitation line is not
+            # one. ERROR files at once (receipt_findings.IMMEDIATE).
+            slug = "".join(c if c.isalnum() else "_" for c in section.lower())
+            receipts.append(CheckReceipt(
+                run_on=run_on, checker="CORRECT", component_no=50,
+                component_label="Harness itself",
+                question_id=f"HC.section.{slug.strip('_')[:60]}",
+                outcome="ERROR", seed=None, inputs_note=section,
+                detail=f"section raised {type(exc).__name__}: {str(exc)[:300]}"))
 
     def _capability():
         from .capability import (SpecRequirement, derive_inventory,
@@ -615,7 +627,11 @@ def run_full_assurance(run_on: str, root: str = ".",
         # running); SKIPPED without a summary.
         from adaptive_apex.research.cost_sensitivity import one_line
         from .capability import capability_receipt
-        latest = os.path.join(root, "data", "health", "cost_sensitivity_latest.json")
+        # I07 (2026-10-03): the summary is read from THIS run's health root.
+        # It was read from the live one whatever root the run held, so a
+        # planted run over the real repo graded the live summary - and that
+        # summary's RED is what the ValueError had been hiding.
+        latest = os.path.join(health_root, "cost_sensitivity_latest.json")
         if not os.path.exists(latest):
             v9_lines["cost_sensitivity"] = ("no summary yet — the weekly loop has not "
                                             "run on line-12 code")
@@ -635,10 +651,15 @@ def run_full_assurance(run_on: str, root: str = ".",
             age = None
         outcome = ("RED" if not (summ.get("kc4_pool") or {}).get("untouched")
                    else "AMBER" if (age is None or age > 14) else "GREEN")
-        return [capability_receipt(
-            run_on=run_on, question_id="item10.cost_sensitivity",
-            outcome=outcome, detail=line,
-            inputs_note=f"{latest}; age {age} day(s)")]
+        # I07 / build-order ruling R-4 (2026-10-03): a section that can go
+        # RED reports under CORRECT, which may. Routed through the CAPABILITY
+        # receipt, its one RED-grade night raised ValueError and was reported
+        # as "could not run" instead.
+        return [CheckReceipt(
+            run_on=run_on, checker="CORRECT", component_no=50,
+            component_label="Harness itself",
+            question_id="item10.cost_sensitivity", outcome=outcome, seed=None,
+            inputs_note=f"{latest}; age {age} day(s)", detail=line)]
     guarded("cost sensitivity, the weekly counterfactual (item 10)",
             _cost_sensitivity)
 

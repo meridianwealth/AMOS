@@ -161,6 +161,7 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-77": "K00:design", "CL-78": "K16", "CL-79": "K06", "CL-80": "K02",
     "CL-81": "K02", "CL-82": "K14", "CL-83": "K11", "CL-84": "K04",
     "CL-85": "K10", "CL-86": "K13", "CL-87": "K15",
+    "CL-88": "K05",    # two owners of one ledger, one assuming exclusive access
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

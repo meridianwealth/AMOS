@@ -62618,6 +62618,13 @@ FILES. `adaptive_apex/health/full_assurance.py`,
 (the new row's class). Vault `05-build/open-items.md` row `I07` and fault row
 CL-88.
 
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,257 collected — 6,249 passed, 7 skipped, 1 failed.** The failure is in
+`tests/test_strategy_metric_reliability_basis.py`, a file the concurrent
+session had modified in the working tree while the suite ran (its F47 work,
+commit `9b9693a` and after); re-run alone after the suite it passes 10 of 10.
+Nothing this act touched failed.
+
 ## Addendum 518 - `F47`'s THREE DISPOSITIONS RULED BY HUSSAIN, and the one that is a build: the reliability ceiling is now SCALE-FREE on CAGR, cited to the documented extreme - with what that change COSTS stated, because it is not free (2026-10-03)
 
 **Hussain, in session: three recommendations put to him one by one, all three
