@@ -293,17 +293,32 @@ class MeasuredBand:
         *"a range at this n is a crude scale estimate and is not a sigma
         claim"*. There it is a standard uncertainty. One name, two statistics.
 
-        **AND THIS ONE IS BIASED LOW.** For a sample of `n` from a bounded
-        quantity the range has expectation `m(n-1)/(n+1)`, so the half-range
-        understates the true half-width by `(n+1)/(n-1)` — **2.00x at n = 3 and
-        1.18x at n = 12**, both confirmed by simulation against the closed
-        form. The estate holds rows at both. Correcting it is
-        `G33 CP-RANGE-BIAS`; it is NOT done here, because changing a registered
-        width is a cost act and this row is about the INTERFACE.
+        **AND THIS ONE UNDERSTATES, BUT NOT BY A KNOWN FACTOR.**
+
+        ~~For a sample of `n` from a bounded quantity the range has expectation
+        `m(n-1)/(n+1)`, so the half-range understates the true half-width by
+        `(n+1)/(n-1)` — 2.00x at n = 3 and 1.18x at n = 12.~~ **CORRECTED
+        2026-10-03 (`G33 CP-RANGE-BIAS`): that factor is UNIFORM-DERIVED and
+        the data refutes uniformity**, so quoting it was importing a formula
+        from outside the regime that justifies it — the same error `G28` had
+        just removed from the impact form.
+
+        What the store actually holds: **65 rows with all three samples
+        identical, 38 with exactly two distinct values, and NOT ONE with
+        three.** Every resolved width is therefore half of ONE observed
+        difference between two book states. The median sits exactly at an
+        endpoint of the range in 38 of 38 resolved cases against 7.6 expected
+        under uniformity (P < 0.0001). A two-valued sample has no shape to
+        estimate.
+
+        **What CAN be said, and it holds for any distribution:** an observed
+        range never exceeds the true range, so this is a LOWER BOUND on the
+        half-width. That is what `G33` declared, and it is why no arithmetic
+        correction was applied.
         """
         return ("half the observed range over the sampled walks; a crude "
-                "scale estimate, NOT a sigma, and biased LOW by (n+1)/(n-1) "
-                "- see G33 CP-RANGE-BIAS")
+                "scale estimate, NOT a sigma, and a distribution-free LOWER "
+                "BOUND on the half-width - see G33 CP-RANGE-BIAS")
 
     @property
     def bound_bps(self) -> float:

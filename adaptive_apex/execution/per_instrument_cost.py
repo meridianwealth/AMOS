@@ -244,13 +244,49 @@ def fold_samples(samples: Sequence[dict], *, interval_s: float) -> dict:
     row["quoted_spread_bps_samples"] = spreads
     if len(distinct) >= 2:
         row["quoted_spread_width_bps"] = (max(spreads) - min(spreads)) / 2.0
+        #: `G33 CP-RANGE-BIAS` (2026-10-03). How many of the samples DIFFER.
+        #: Recorded because it is the figure that decides what the width can
+        #: mean, and nothing reported it: measured across the whole store,
+        #: **65 rows have all three samples identical and 38 have exactly two
+        #: distinct values. NOT ONE ROW HAS THREE.** So every resolved width in
+        #: the estate is half of ONE observed difference between two book
+        #: states.
+        row["spread_distinct_samples"] = len(set(spreads))
+        row["spread_width_is_lower_bound"] = True
         row["spread_dispersion_basis"] = (
             f"derived from data: HALF THE OBSERVED RANGE over "
             f"{len(samples)} samples {float(interval_s):g}s apart "
-            f"([{min(spreads):.6g}, {max(spreads):.6g}] bps). A range at "
-            f"this n is a crude scale estimate and is not a sigma claim.")
+            f"([{min(spreads):.6g}, {max(spreads):.6g}] bps), of which "
+            f"{len(set(spreads))} are DISTINCT. "
+            f"A range at this n is a crude scale estimate and is "
+            f"not a sigma claim. "
+            f"**THIS IS A LOWER BOUND ON THE HALF-WIDTH, NOT AN ESTIMATE OF "
+            f"IT** (G33 CP-RANGE-BIAS): an observed range can never exceed the "
+            f"true range, so half of it can never exceed the true half-width, "
+            f"and that holds for ANY distribution. "
+            f"**The obvious arithmetic correction is REFUTED and deliberately "
+            f"NOT applied.** For a UNIFORM quantity the range has expectation "
+            f"m(n-1)/(n+1), so a half-range would be scaled up by (n+1)/(n-1) "
+            f"-- 2.00x at n=3 -- but the samples are not uniform and not "
+            f"nearly: across all 103 sampled rows the median sits EXACTLY at an "
+            f"endpoint of the observed range in 38 of 38 resolved cases, "
+            f"against 7.6 expected under uniformity (20,000 simulated worlds, "
+            f"P < 0.0001), because two of every three reads are IDENTICAL. "
+            f"A sample with two distinct values has no shape to estimate, so "
+            f"importing a distributional factor would be the error of applying "
+            f"a formula outside the regime that justifies it. "
+            f"**What would actually fix this is more samples spaced far enough "
+            f"apart for the touch to move** -- these are "
+            f"{float(interval_s):g}s apart and read the same book, which is "
+            f"addendum 485's finding reappearing as a quantity.")
     else:
         row["quoted_spread_width_bps"] = None
+        #: `G33` (2026-10-03): recorded on BOTH branches. 65 of 103 stored rows
+        #: land here, and the distinct count is precisely WHY — a reader who
+        #: sees only `samples_taken = 3` cannot tell three observations from
+        #: one read three times.
+        row["spread_distinct_samples"] = len(set(spreads))
+        row["spread_width_is_lower_bound"] = False
         row["spread_dispersion_basis"] = (
             f"UNRESOLVED — all {len(samples)} samples, taken "
             f"{float(interval_s):g}s apart, read the same "

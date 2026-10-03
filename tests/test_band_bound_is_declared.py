@@ -41,12 +41,26 @@ in. `MeasuredBand.bound_bps` equals its `worst_case_bps`, so the live path is
 unchanged; `CostBand.bound_bps` is the `k = sqrt(3)` coverage bound, which is
 the correction.
 
-**WHAT IS NOT REPAIRED HERE, AND IT IS FILED.** The half-range is a BIASED-LOW
-estimator of a half-width: for `n` samples the range has expectation
-`m(n-1)/(n+1)`, so the half-range understates by `(n+1)/(n-1)` — **2.00x at
-n = 3 and 1.18x at n = 12**, both confirmed by simulation against the closed
-form, and the estate holds rows at both. Correcting a registered width is a
-cost act, so it is `G33 CP-RANGE-BIAS` and not this row.
+**WHAT IS NOT REPAIRED HERE, AND IT IS FILED AS `G33 CP-RANGE-BIAS`.** The
+half-range understates the half-width it is used as.
+
+~~For `n` samples the range has expectation `m(n-1)/(n+1)`, so the half-range
+understates by `(n+1)/(n-1)` — 2.00x at n = 3 and 1.18x at n = 12.~~
+**CORRECTED 2026-10-03 when `G33` was built: that factor is UNIFORM-DERIVED and
+the data refutes uniformity**, so quoting it here as the estate's bias was
+importing a formula from outside the regime that justifies it — the error `G28`
+had just removed from the impact form, repeated one day later in the fix for it.
+
+Measured across the store: **65 rows have all three samples identical, 38 have
+exactly two distinct values, and NOT ONE has three.** So every resolved width is
+half of ONE observed difference between two book states, and the median sits
+exactly at an endpoint of the range in 38 of 38 resolved cases against 7.6
+expected under uniformity (P < 0.0001). A two-valued sample has no shape to
+estimate.
+
+What `G33` declared instead holds for ANY distribution: an observed range never
+exceeds the true range, so the half-range is a **LOWER BOUND** on the
+half-width.
 """
 from __future__ import annotations
 
@@ -183,16 +197,24 @@ def test_an_UNRESOLVED_band_still_abstains_before_the_bound_is_read():
 
 # ------------------------------------------- the filed bias, as arithmetic
 
-def test_the_half_range_is_BIASED_LOW_and_the_factor_is_recorded():
-    """`G33 CP-RANGE-BIAS`'s evidence, pinned here because this file is where
-    the half-range's semantics are declared.
+def test_the_uniform_correction_is_ARITHMETICALLY_right_and_REFUTED_HERE():
+    """**Renamed and re-pointed 2026-10-03 (`G33 CP-RANGE-BIAS`), and the
+    rename is the finding.**
 
-    For `n` draws from a bounded quantity the range has expectation
-    `m(n-1)/(n+1)`, so the half-range understates the true half-width `m/2` by
-    `(n+1)/(n-1)`. Simulated against the closed form at the two sample sizes
-    the estate actually holds.
+    ~~`test_the_half_range_is_BIASED_LOW_and_the_factor_is_recorded`~~ pinned
+    `(n+1)/(n-1)` as *the* correction factor. **The arithmetic is right and the
+    APPLICATION is not**: that factor is derived for a UNIFORM quantity, and
+    the estate's samples are not uniform and not nearly. Quoting it as the
+    estate's bias was importing a formula from outside the regime that
+    justifies it — the same error `G28` had just removed from the impact form,
+    committed one day later in the fix for it.
+
+    Both halves are asserted here so neither can drift: the algebra holds, and
+    the data refutes its use.
     """
     m, rng = 1.0, random.Random(3)
+
+    # (a) the algebra is correct FOR A UNIFORM quantity
     for n, want_factor in ((3, 2.000), (12, 1.182)):
         sims = [(max(xs) - min(xs)) / 2.0
                 for xs in ([rng.uniform(0, m) for _ in range(n)]
@@ -200,14 +222,112 @@ def test_the_half_range_is_BIASED_LOW_and_the_factor_is_recorded():
         got = statistics.fmean(sims)
         closed = m * (n - 1) / (2 * (n + 1))
         assert got == pytest.approx(closed, abs=5e-3), n
-        assert (m / 2.0) / got == pytest.approx(want_factor, abs=0.03), n
         assert (n + 1) / (n - 1) == pytest.approx(want_factor, abs=1e-3)
 
+    # (b) and the estate's own samples are NOT uniform, so it may not be used.
+    #     Under uniformity the middle of three draws is itself uniform on
+    #     [min, max], so landing EXACTLY on an endpoint has probability zero.
+    import json
+    import os
+    store = os.path.join("data", "health", "per_instrument_cost.jsonl")
+    if not os.path.exists(store):
+        pytest.skip("no per-instrument cost store in this environment")
+    at_endpoint = total = 0
+    for line in open(store, encoding="utf-8"):
+        line = line.strip()
+        if not line:
+            continue
+        row = json.loads(line)
+        s = row.get("quoted_spread_bps_samples")
+        if not s or row.get("quoted_spread_width_bps") is None:
+            continue
+        vals = sorted(float(x) for x in s)
+        if vals[-1] <= vals[0]:
+            continue
+        total += 1
+        pos = (statistics.median(vals) - vals[0]) / (vals[-1] - vals[0])
+        at_endpoint += pos in (0.0, 1.0)
+    if total == 0:
+        pytest.skip("no resolved widths in this environment")
+    assert at_endpoint == total, (
+        f"{at_endpoint} of {total} resolved widths have their median exactly "
+        "at an endpoint; if that stops being ALL of them the samples have "
+        "started to move and the distributional question reopens")
 
-def test_the_MeasuredBand_basis_POINTS_at_the_filed_row():
-    """The bias must be discoverable from the band that carries it, or the row
-    is the only record and a reader of the code will not find it."""
+
+def test_the_MeasuredBand_basis_declares_a_LOWER_BOUND_not_a_known_bias():
+    """**Re-pointed 2026-10-03 (`G33`).** ~~`"biased LOW by (n+1)/(n-1)"`~~ —
+    that factor is uniform-derived and the data refutes uniformity, so the
+    basis now says the one thing that holds for ANY distribution: an observed
+    range never exceeds the true range, so half of it is a LOWER BOUND."""
     mb = MeasuredBand(point_bps=200.0, width_bps=50.0).bound_basis
-    assert "biased LOW" in mb
-    assert "(n+1)/(n-1)" in mb
+    assert "LOWER BOUND" in mb
+    assert "NOT a sigma" in mb
     assert "G33" in mb
+    # the refuted factor must not be quoted as though it applied
+    assert "(n+1)/(n-1)" not in mb
+
+
+# ------------------------------------------- the WIDTH's own declaration
+#
+# **These five pins exist because the break-test found nothing covering them.**
+# `G33` changed `fold_samples` and FOUR of five planted defects came back GREEN:
+# the refuted uniform correction applied anyway, the lower-bound declaration
+# dropped, the basis stripped of "LOWER BOUND", and the distinct-sample count
+# hidden. Code with no pin is code that ships its own reversal unnoticed.
+
+def _folded(samples, interval_s=1.2):
+    from adaptive_apex.execution.per_instrument_cost import fold_samples
+    return fold_samples(
+        [{"quoted_spread_bps": v, "half_spread_bps": v / 2.0,
+          "all_in_round_trip_bps": 160.0 + v,
+          "profile": {}, "fee_tier": {"taker_bps": 80.0}} for v in samples],
+        interval_s=interval_s)
+
+
+def test_the_width_is_EXACTLY_half_the_raw_range_and_is_NOT_rescaled():
+    """**The refuted correction must not be applied.** `(n+1)/(n-1)` is
+    uniform-derived and the data refutes uniformity, so scaling by it would
+    import a formula from outside its regime."""
+    row = _folded([10.0, 10.0, 14.0])
+    assert row["quoted_spread_width_bps"] == pytest.approx(2.0)
+    # the uniform correction at n=3 would double it
+    assert row["quoted_spread_width_bps"] != pytest.approx(4.0)
+
+
+def test_the_width_declares_itself_a_LOWER_BOUND():
+    row = _folded([10.0, 10.0, 14.0])
+    assert row["spread_width_is_lower_bound"] is True
+    assert "LOWER BOUND ON THE HALF-WIDTH" in row["spread_dispersion_basis"]
+    assert "NOT AN ESTIMATE" in row["spread_dispersion_basis"]
+
+
+def test_the_basis_RECORDS_that_the_uniform_correction_is_refuted():
+    """A reader who reaches for `(n+1)/(n-1)` must find the refutation at the
+    figure, not only in the register."""
+    basis = _folded([10.0, 10.0, 14.0])["spread_dispersion_basis"]
+    assert "REFUTED" in basis
+    assert "(n+1)/(n-1)" in basis, "the factor must be NAMED to be refused"
+    assert "not uniform" in basis
+    assert "P < 0.0001" in basis
+
+
+def test_the_DISTINCT_sample_count_is_recorded_and_is_the_deciding_figure():
+    """Two distinct values out of three is what makes the width half of ONE
+    difference. If this is not recorded, a reader sees `n=3` and assumes three
+    observations of a distribution."""
+    assert _folded([10.0, 10.0, 14.0])["spread_distinct_samples"] == 2
+    assert _folded([10.0, 11.0, 14.0])["spread_distinct_samples"] == 3
+    # all-identical resolves NO width at all, which is addendum 485's rule
+    row = _folded([10.0, 10.0, 10.0])
+    assert row["quoted_spread_width_bps"] is None
+    assert row["spread_distinct_samples"] == 1
+
+
+def test_the_basis_NAMES_the_real_fix_rather_than_only_the_defect():
+    """What would actually resolve this is more samples spaced so the touch
+    moves — these are 1.2s apart and read the same book, which is addendum
+    485's finding reappearing as a quantity."""
+    basis = _folded([10.0, 10.0, 14.0])["spread_dispersion_basis"]
+    assert "more samples" in basis
+    assert "485" in basis

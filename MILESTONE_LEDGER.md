@@ -62921,3 +62921,146 @@ clean gate stable on seeds 20261001, 7 and 2222.
 `scripts/measure_strategy_metrics.py --measured-on <date>`. Re-measuring writes a
 production measurement file and is an operator run, not a build. Stated here so
 the change is not read as already visible.
+
+## Addendum 519 — **`G33 CP-RANGE-BIAS`: the obvious fix is REFUTED BY THE DATA, so it was dropped rather than shipped.** The `(n+1)/(n-1)` correction I proposed in addendum 516 is uniform-derived, and the samples are not uniform: **65 of 103 rows have all three reads IDENTICAL, 38 have exactly two distinct values, and NOT ONE has three** — so every resolved width is half of ONE difference. The width is declared a distribution-free LOWER BOUND. **And my own break-test found four of five pins blind** (2026-10-03)
+
+Continues the session of addenda 471 through 516.
+
+### WHAT I PROPOSED YESTERDAY, AND WHY IT IS WRONG
+
+Addendum 516 filed this row with a correction factor: for `n` draws from a
+bounded quantity the range has expectation `m(n-1)/(n+1)`, so a half-range
+understates the true half-width by `(n+1)/(n-1)` — 2.00x at n=3. **The algebra
+is right. The application is not.** That factor is derived for a UNIFORM
+quantity, and before applying it I measured whether the samples are uniform.
+
+      median's position within the observed range, 38 resolved rows
+        mean 0.553 ... but MEDIAN 1.000
+        EXACTLY at an endpoint: 38 of 38
+        expected under uniformity: 7.6 of 38    (20,000 worlds, P < 0.0001)
+
+A median landing exactly on an endpoint of its own range means **two of the
+three samples are IDENTICAL**. Confirmed directly across the whole store:
+
+      n=3, 1 distinct value   ->  65 rows     (width correctly UNRESOLVED)
+      n=3, 2 distinct values  ->  38 rows     (width = half of ONE difference)
+      n=3, 3 distinct values  ->   0 rows
+
+**Not one row in the estate has three distinct reads.** So every resolved width
+is literally half the gap between two book states — not a dispersion estimate in
+any statistical sense, and a two-valued sample has no shape to fit a
+distributional factor to.
+
+**Applying `(n+1)/(n-1)` would have been the exact error `G28` removed from the
+impact form one day earlier**: importing a formula from outside the regime that
+justifies it. The protocol's instruction is *"drop the fix if it can't be made
+honest"*, so it is dropped.
+
+### WHAT IS TRUE FOR ANY DISTRIBUTION, AND IS WHAT WAS BUILT
+
+**An observed range can never exceed the true range.** So half of it can never
+exceed the true half-width, whatever the shape. `quoted_spread_width_bps` is
+therefore declared a **LOWER BOUND**, not an estimate:
+`spread_width_is_lower_bound` on the row, the basis string saying so in full,
+and `spread_distinct_samples` recorded **on both branches** — because 65 of 103
+rows land in the unresolved one, and a reader who sees only `samples_taken = 3`
+cannot tell three observations from one read three times.
+
+The basis also **names the real fix**, which is not arithmetic: more samples,
+spaced far enough apart for the touch to move. These are 1.2s apart and read the
+same book — addendum 485's finding reappearing as a quantity.
+
+### MY OWN CLAIM FROM ADDENDUM 516, CORRECTED WHERE IT STANDS
+
+`MeasuredBand.bound_basis` said *"biased LOW by (n+1)/(n-1) — see G33"*, and its
+docstring and `tests/test_band_bound_is_declared.py`'s module docstring repeated
+it. All three are corrected in place: the factor is struck with its reason and
+replaced by the distribution-free LOWER BOUND. `test_the_half_range_is_BIASED_
+LOW_and_the_factor_is_recorded` is renamed to
+`test_the_uniform_correction_is_ARITHMETICALLY_right_and_REFUTED_HERE` and now
+asserts **both halves** — the algebra holds for a uniform quantity, and the
+estate's data refutes its use — so neither can drift.
+
+### THE BREAK-TEST FOUND FOUR OF FIVE PINS BLIND, WHICH IS THE PROCESS FINDING
+
+First run of the plants:
+
+      the refuted uniform correction is applied    GREEN  <- BLIND
+      the lower-bound declaration is dropped       GREEN  <- BLIND
+      the basis stops saying LOWER BOUND           GREEN  <- BLIND
+      the distinct-sample count is hidden          GREEN  <- BLIND
+      MeasuredBand quotes the refuted factor       RED
+
+**Nothing exercised `fold_samples`' new fields at all.** The code was written,
+the tests passed, and four of five reversals would have shipped unnoticed —
+*code with no pin is code that ships its own reversal*. Five pins added; and
+writing them found a real gap in the build itself: the unresolved branch was not
+recording `spread_distinct_samples`, which is the 65-row majority and the branch
+where the count matters most. Re-run: **five plants, five RED.**
+
+### THE PRE-ADOPTION CHECKLIST
+
+  * **reused holdout / hindsight labels** — neither; the uniformity test is a
+    goodness-of-fit against simulation, and the refutation is a count of
+    distinct values, not a fit.
+  * **small N per cell** — 103 stored rows, 38 resolved, 20,000 simulated
+    worlds; the signal is 38 of 38 against 7.6 expected, which needs no
+    delicacy.
+  * **uncounted trials** — one seed; the result is a count, not a search.
+  * **cost differences** — **no figure moved.** The width is unchanged; what
+    changed is what it DECLARES itself to be. A correction would have widened
+    every measured band, which is why it needed to be right.
+  * **a settled ruling it re-opens** — none. Addendum 485's rule (identical
+    samples resolve NO width) is untouched and now carries the count that
+    explains it.
+  * **an existing module it duplicates** — none.
+
+RULINGS: none raised. **The row's first option — *"the width carries an
+UNBIASED half-width estimate"* — is recorded as NOT AVAILABLE on this data**,
+and the second — *"the bias is declared with its factor at every consumer"* —
+is what was built, with the honest amendment that the factor is a BOUND
+DIRECTION rather than a multiplier.
+
+FILES. `adaptive_apex/execution/per_instrument_cost.py` (`fold_samples`
+declares the width a lower bound, records `spread_distinct_samples` on both
+branches, and refutes the uniform correction in its own basis);
+`adaptive_apex/research/cost_abstain.py` (addendum 516's factor claim corrected
+in place); `tests/test_band_bound_is_declared.py` (five pins added, two
+re-pointed, the module docstring corrected); `MILESTONE_LEDGER.md` (this
+addendum); vault `05-build/open-items.md` (`G33`).
+
+*Dated correction, 2026-10-03, same day, appended inside this addendum because
+it corrects this addendum's own claim:* **"four of five pins blind" was
+OVERSTATED, and the reason is a flaw in the break-test itself.**
+
+The plant harness ran **three test files** — the two I had just written plus
+`test_cost_abstain.py` — so a GREEN meant *"the files I CHOSE did not catch
+it"*, never *"nothing catches it"*. The full suite then failed on
+`tests/test_per_instrument_sample_dispersion.py`, a file the harness had
+omitted and which **does** pin the width arithmetic.
+
+Re-run with that file included: the first plant, *the refuted uniform
+correction is applied*, goes **RED with three failures**. It was never blind.
+The honest count is **THREE of five blind, not four** — the lower-bound
+declaration, the basis wording and the distinct-sample count, none of which any
+existing test asserted.
+
+**This is the narrowed-scope error a third time in two days**, and the pattern
+is now unmistakable:
+
+      a test scoped to the statuses that pass       (G09, the R6 invariant)
+      a plant scoped to one guard's own path        (G09, the zero-width band)
+      a BREAK-TEST scoped to the author's own files (here)
+
+Each time the scope was drawn around what the author had just written, and each
+time the defect sat outside it. **A break-test measures the pins it runs, so its
+file list is part of the claim** — the harness now carries that in a comment
+beside the list.
+
+Also corrected: the new basis string dropped the phrase *"not a sigma claim"*,
+which `test_differing_samples_give_half_the_observed_range` pins under R1 as
+*"the basis must not overclaim what a range at this n can support"*. The
+stronger LOWER BOUND wording did not make the weaker claim redundant — the
+existing pin was right to want both, and both are now there.
+
+
