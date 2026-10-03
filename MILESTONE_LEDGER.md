@@ -66477,3 +66477,11 @@ Vault `05-build/open-items.md` row `I44`.
 **6,531 collected — 6,523 passed, 7 skipped, 1 failed** (the duplicate
 `## Addendum 535` heading, the other session's). No test added or edited in
 this act; the declarations are literals the gates' own tests never read.
+
+*Dated note, 2026-10-03, same hour — a commit that took what was not mine:*
+the stage for this addendum's commit (a01186d) listed every gate carrying an
+`R24` literal by glob, and three of them were the concurrent session's new,
+untracked gates (`mc_cost_block_as_of.py`, `mc_cost_block_symbol_ns.py`,
+`mc_j1_session_vacuity.py` — they had adopted the declaration). Returned to
+untracked by e0eef19, files untouched. Rule, added to the session memory: a
+glob is not a path list; stage by names the addendum's FILES line carries.
