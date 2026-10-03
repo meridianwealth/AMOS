@@ -63561,6 +63561,10 @@ FILES. `adaptive_apex/health/grounded_live.py`,
 `adaptive_apex/health/detector_changes.py`. Vault `05-build/open-items.md`
 row `I13`.
 
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,309 collected — 6,302 passed, 7 skipped, 0 failed.** Five tests added in
+`tests/test_health_grounded_live.py`; no test edited.
+
 ## Addendum 528 — **`X02 CP-G5LAPSE` BUILT, and the "decision" turns out to have NO THIRD OPTION**: `DR02` carries the unverified-hold period **to the SHARIA AUTHORITY**, and the code already refuses a period set by anyone else — so neither engineering nor the operator can renew it. What the row actually asked for was the VISIBILITY, and that is built: the date had **three copies**, the warning read the same ninety days out as one day out, and after the date it would have said *"lapses"* in the future tense (2026-10-03)
 
 Continues the session of addenda 471 through 519.
