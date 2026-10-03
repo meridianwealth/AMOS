@@ -48,7 +48,18 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+
+#: R-24 (addendum 549): the two directions this gate tests, machine-readable.
+R24 = {
+    "red": ["stalled worlds (lambda drops to 0 at STALL_AT): shipped must file within 3 run-nights in >= 90% of paths"],
+    "green": ["healthy worlds (lambda constant): shipped's false-finding rate on healthy stores under the bar"],
+    "same_path": "the loop-stage filling rule over the same event-gated store, stalled vs healthy",
+    "seeds": {"fixed": [20260916], "fresh": "SEED override, recorded in the ratchet when run"},
+}
+
+
 from adaptive_apex.health.loop_stages import (   # noqa: E402
+
     expected_to_fill, quiet_run_files)
 
 SEED = 20260916

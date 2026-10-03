@@ -65952,3 +65952,137 @@ may NAME the next act's fix class and route (it reads them from the chain row; i
 
 FILES. `scripts/mc_fault_fix_loop.py`, `artifacts/mc_fault_fix_loop.json` (new); `MILESTONE_LEDGER.md` (this
 addendum). No fault-log change.
+## Addendum 549 — RULING R-24 RECORDED (Hussain, 2026-10-03, in session): **two-way ratchets and triangulation across the whole health-checker build — for the faults AND for the fixes.** The instruction verbatim, the formulation proposed for confirm, the measurement that prompted it (9 of 86 planted-control gates test both directions; 8 carry a ratchet; no proposal is required to triangulate), and the build order that follows (register rows I39–I44)
+
+### 1. THE INSTRUCTION, VERBATIM
+
+> "we should be triangulating and using ratchets across the whole heath
+> checker build to make sure not just our fauts are precise but the fixes are
+> as well and they dont break anything else"
+
+Given after this measurement, on the record (2026-10-03): of 86 `scripts/mc_*.py`
+planted-control gates, 72 carry a plant that must go RED and **9** also carry a
+healthy twin that must stay GREEN; **8** carry a fixed-seed ratchet; of the two
+research notes under `research/`, one has all three legs (graded source, own
+measurement, simulation) and nothing requires it. A design can pass today on one
+plant, one seed and one source.
+
+### 2. THE FORMULATION PROPOSED FOR CONFIRM (R1: nothing blank)
+
+**R-24 (a) — TWO-WAY, RATCHETED.** Every planted-control gate and every detector
+carries a plant that MUST alarm and a healthy twin that MUST stay quiet, the twin
+differing from the plant only by being healthy on the same path (a twin identical
+to the control is vacuous and does not count). Both run on the fixed seeds — the
+ratchet: neither direction may regress between runs — and on one fresh seed.
+Basis, grade A: DeMillo, Lipton & Sayward 1978 (a test set must kill the mutants
+AND pass the original); Chen, Cheung & Yiu 1998, metamorphic relations (the
+healthy twin is the relation that must hold). The benchmark's TWINNED classes are
+the estate's existing instance (addendum 502).
+
+**R-24 (b) — FIX PRECISION.** Every fix commits with a BLAST reading: the real
+nightly's receipts on an estate copy BEFORE and AFTER the change, every question
+whose outcome moved listed by id; the addendum names each moved question as
+intended or as a finding. A fix that moves a question it did not claim has broken
+something, by definition. Basis: the metamorphic principle applied to the
+checker itself (same inputs, one change, the difference enumerated) — the I37
+smoke test is the one-run half of this.
+
+**R-24 (c) — TRIANGULATION.** Every fault verdict and every design proposal rests
+on three INDEPENDENT legs that agree. For a fault: the log's claim, the
+benchmark's fresh-seed grade for its class, the live receipt — with the twin
+quiet (CAUGHT requires all three; today's re-score has two). For a proposal: a
+graded source (A or B), a measurement on our own stores, a simulation. **A
+disagreement between legs is the finding** — R4 clause (a), extended from stores
+to designs. Basis, grade A: Campbell & Fiske 1959 (multitrait-multimethod:
+convergence across independent methods is the evidence, a single method's
+agreement with itself is not); grade B: Denzin 1978, methodological
+triangulation.
+
+### 3. BREAK TESTS ON THE RULE ITSELF, before it is applied
+
+- **Cost.** A twin doubles a gate's planted runs. Measured bound: the health
+  gates run in seconds to a minute each; the benchmark's twinned classes added
+  one control run per class. Accepted, and measured per gate as the retrofit
+  lands (I44).
+- **Vacuous twins.** A twin that is the control under another name passes by
+  construction. The rule's own text forbids it ("differing from the plant only
+  by being healthy on the same path"); the conformance test (I39) requires the
+  twin to be declared with the field it shares with the plant.
+- **The ratchet freezing a correct change.** A ratchet that forbids any
+  movement also forbids a fix. A ratchet regression is a finding to be ruled
+  on, never a silent re-baseline — the benchmark's `regressions()` already
+  behaves so; a re-baseline is a dated act.
+- **Independence of legs.** Three legs that share a source are one leg. The
+  proposal-conformance test (I43) requires the legs to name different
+  provenance classes (A/B source · D measurement · simulation).
+
+### 4. THE BUILD ORDER — register rows I39–I44, vault §19
+
+I39 the conformance tests (both plants declared, per gate and per detector;
+the ratchet artifact); I40 twins for all sixteen benchmark classes; I41 the
+fix-blast tool and its commit gate; I42 the re-score's third leg; I43 the
+proposal-conformance pin; I44 the retrofit of the health gates that lack a
+twin, the indiscriminate count being the finding. The sixty-nine gates outside
+the health track are their tracks' follow-on, named in §19.
+
+RULINGS: R-24 raised and provisionally applied as formulated above —
+Hussain's instruction is the ruling, the formulation awaits his confirm.
+
+FILES. Vault `05-build/health-checker-closure-build-order.md` §19; vault
+`05-build/open-items.md` rows `I39`–`I44`. No code in this act.
+## Addendum 552 — `I39 HC-TWO-WAY-RULE` BUILT: R-24 made mechanical — every planted-control gate declares its RED plant, its GREEN twin, the path they share and its seeds as a literal a scanner reads without running it; the count of health gates that do not may only fall, the benchmark's twinned classes may only rise, and nothing recorded on the ratchet may lose a plant, a twin or a seed. **Baseline, measured: 3 of 26 health gates two-way, 3 of 16 classes twinned** (2026-10-03)
+
+### 1. THE GAP, NAMED (R3)
+
+Addendum 549 recorded the count: 72 of 86 gates have a plant that must go
+RED, 9 a twin that must stay GREEN, 8 a ratchet. None of that was readable
+by a machine — plants were `--plant-*` flags and healthy worlds were prose
+invariants, so no test could say whether a gate tested both directions, and
+nothing stopped a gate from losing one.
+
+### 2. WHAT WAS BUILT
+
+`tools/r24_conformance.py`: the declaration a gate carries — a module-level
+`R24` literal with `red`, `green`, `same_path` and `seeds {fixed, fresh}` —
+read by AST so no gate executes to be audited; the survey over every
+`scripts/mc_*.py` (the health track's 26 named, the other 61 counted); the
+benchmark's TWINNED classes; `--write` records the ratchet to
+`artifacts/r24_ratchet.json`; `regressions()` lists every gate that lost a
+plant, twin or fixed seed against the record. `tests/test_r24_two_way.py`:
+the non-conforming health count may only fall from 23, the untwinned classes
+only from 13, every conforming gate declares both directions, nothing on the
+ratchet regressed, and the scanner refuses a vacuous declaration (no twin, no
+path, no seed). Three gates that already tested both ways declare it from
+their own docstrings — `mc_alive_spacing` (two plants, two healthy writers),
+`mc_loop_stages` (stalled vs healthy stores), `mc_exception_handling` (two
+plants, healthy venue worlds). `mc_learning_wire_audit` is a static audit,
+not a planted gate, and is not on the list.
+
+### 3. WHAT THE SCANNER CANNOT JUDGE, STATED
+
+"The twin differs from the plant only by being healthy on the same path" is
+the rule's substance and a reading, not a parse: the scanner requires the
+path to be STATED and review reads it. A declared twin that is the control
+under another name conforms to the scanner and not to the rule.
+
+### 4. THE REGISTER
+
+`I39` BUILT. Next: `I40` (twins for the 13 untwinned benchmark classes).
+
+RULINGS: R-24 applied as formulated in addendum 549, pending confirm.
+
+FILES. `tools/r24_conformance.py`, `tests/test_r24_two_way.py`,
+`artifacts/r24_ratchet.json` (new); `scripts/mc_alive_spacing.py`,
+`scripts/mc_loop_stages.py`, `scripts/mc_exception_handling.py` (declarations).
+Vault `05-build/open-items.md` row `I39`.
+
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,461 collected — 6,451 passed, 7 skipped, 3 failed.** The duplicate
+`## Addendum 535` heading (the other session's); the register's generated
+`Order` column, stale after the other session added rows (regenerated; passes);
+`tests/test_creation_reads_cost_block.py` on the other session's uncommitted
+edit to `scripts/loop_background.py` (passes alone on this tree; not this
+build's, not committed here). Five tests added in `tests/test_r24_two_way.py`;
+no test edited.
+

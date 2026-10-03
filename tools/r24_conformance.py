@@ -1,0 +1,197 @@
+"""R-24 conformance — two-way ratchets and triangulation, read mechanically.
+
+Ruling R-24 (Hussain, 2026-10-03; ledger addendum 549): every planted-control
+gate and every detector carries a plant that MUST alarm and a healthy twin that
+MUST stay quiet, the twin differing from the plant only by being healthy on the
+same path; both on fixed seeds (the ratchet) and one fresh seed.
+
+THE DECLARATION a gate carries, as a module-level literal (read by AST, so no
+gate is executed to be audited):
+
+    R24 = {
+        "red":   ["--plant-record-the-open-gap: records each night's age ..."],
+        "green": ["I1 daily writer, healthy: at most 1.0 alarm per 100 nights"],
+        "same_path": "the alive baseline's spacing rule over the same writer",
+        "seeds": {"fixed": [7, 11], "fresh": "the run day"},
+    }
+
+A gate without the literal is NON-CONFORMING; a gate whose twin is the control
+under another name is non-conforming by the rule's text and is what review
+reads for — the scanner cannot judge "same path", it can only require it to
+be stated.
+
+THE RATCHET: `--write` records per-gate counts to artifacts/r24_ratchet.json;
+`tests/test_r24_two_way.py` refuses a run in which any recorded gate lost a
+red plant, a green twin or a fixed seed, and refuses the count of
+non-conforming gates rising. A re-baseline is a dated commit, never a silent
+rewrite.
+
+Usage:
+    python tools/r24_conformance.py            # print the table
+    python tools/r24_conformance.py --write    # also record the ratchet
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import json
+import os
+import sys
+from typing import Dict, List, Optional
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO)
+
+RATCHET = os.path.join("artifacts", "r24_ratchet.json")
+
+#: The health track's gates (the rows of the health-visibility workstream and
+#: the checker's own). Every other mc gate is its track's: counted, named,
+#: not required here.
+HEALTH_GATES = (
+    "mc_alive_spacing.py", "mc_cell_prediction.py", "mc_executor.py",
+    "mc_learner_cards.py", "mc_failure_learning.py", "mc_crew_activity.py",
+    "mc_owner_tasks.py", "mc_part_coverage.py", "mc_allocator_learning.py",
+    "mc_lesson_resolution.py", "mc_metric_gate.py", "mc_size_by_evidence.py",
+    "mc_command_args.py", "mc_health_visibility.py", "mc_loop_stages.py",
+    "mc_gap_escalation.py", "mc_design_absence.py", "mc_exception_handling.py",
+    "mc_diagnosability.py", "mc_discrimination.py",
+    "mc_fault_fix_loop.py", "mc_meta_plants_fire.py", "mc_component_grade.py",
+    "mc_component_implementation.py", "mc_closure_chain.py", "mc_crew_probes.py",
+)
+
+
+def read_r24(path: str) -> Optional[dict]:
+    """The module-level R24 literal, or None."""
+    try:
+        tree = ast.parse(open(path, encoding="utf-8").read())
+    except (OSError, SyntaxError):
+        return None
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name) and t.id == "R24":
+                    try:
+                        return ast.literal_eval(node.value)
+                    except (ValueError, SyntaxError):
+                        return {"malformed": True}
+    return None
+
+
+def conforms(decl: Optional[dict]) -> List[str]:
+    """Why a declaration falls short, or [] when it conforms."""
+    if decl is None:
+        return ["no R24 declaration"]
+    if decl.get("malformed"):
+        return ["R24 is not a literal"]
+    why = []
+    if not decl.get("red"):
+        why.append("no RED plant declared")
+    if not decl.get("green"):
+        why.append("no GREEN twin declared")
+    if not str(decl.get("same_path", "")).strip():
+        why.append("the shared path of plant and twin is not stated")
+    seeds = decl.get("seeds") or {}
+    if not seeds.get("fixed"):
+        why.append("no fixed seed (no ratchet)")
+    if not seeds.get("fresh"):
+        why.append("no fresh seed")
+    return why
+
+
+def survey(repo: str = REPO) -> Dict[str, object]:
+    gates: Dict[str, dict] = {}
+    sdir = os.path.join(repo, "scripts")
+    for name in sorted(os.listdir(sdir)):
+        if not (name.startswith("mc_") and name.endswith(".py")):
+            continue
+        decl = read_r24(os.path.join(sdir, name))
+        why = conforms(decl)
+        gates[name] = {
+            "health_track": name in HEALTH_GATES,
+            "conforms": not why, "why_not": why,
+            "red": len(decl.get("red", [])) if decl and not decl.get("malformed") else 0,
+            "green": len(decl.get("green", [])) if decl and not decl.get("malformed") else 0,
+            "fixed_seeds": sorted((decl.get("seeds") or {}).get("fixed", [])) if decl and not decl.get("malformed") else [],
+        }
+    from adaptive_apex.health.benchmark import CLASSES, TWINNED
+    classes = {k: {"twinned": k in TWINNED, "name": v[0]} for k, v in sorted(CLASSES.items())}
+    health = {k: v for k, v in gates.items() if v["health_track"]}
+    other = {k: v for k, v in gates.items() if not v["health_track"]}
+    return {
+        "gates": gates,
+        "benchmark_classes": classes,
+        "tally": {
+            "health_gates": len(health),
+            "health_conforming": sum(1 for v in health.values() if v["conforms"]),
+            "other_gates": len(other),
+            "other_conforming": sum(1 for v in other.values() if v["conforms"]),
+            "classes": len(classes),
+            "classes_twinned": sum(1 for v in classes.values() if v["twinned"]),
+        },
+    }
+
+
+def load_ratchet(repo: str = REPO) -> Optional[dict]:
+    p = os.path.join(repo, RATCHET)
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def regressions(recorded: Optional[dict], current: dict) -> List[str]:
+    """What fell against the recorded ratchet."""
+    if not recorded:
+        return []
+    out = []
+    for name, rec in recorded.get("gates", {}).items():
+        cur = current["gates"].get(name)
+        if cur is None:
+            out.append(f"{name}: gate recorded on the ratchet is gone")
+            continue
+        if rec.get("conforms") and not cur["conforms"]:
+            out.append(f"{name}: was conforming, now {cur['why_not']}")
+        if cur["red"] < rec.get("red", 0):
+            out.append(f"{name}: RED plants {rec['red']} -> {cur['red']}")
+        if cur["green"] < rec.get("green", 0):
+            out.append(f"{name}: GREEN twins {rec['green']} -> {cur['green']}")
+        lost = set(rec.get("fixed_seeds", [])) - set(cur["fixed_seeds"])
+        if lost:
+            out.append(f"{name}: fixed seed(s) dropped: {sorted(lost)}")
+    rt, ct = recorded.get("tally", {}), current["tally"]
+    if ct["health_conforming"] < rt.get("health_conforming", 0):
+        out.append(f"health gates conforming {rt['health_conforming']} -> {ct['health_conforming']}")
+    if ct["classes_twinned"] < rt.get("classes_twinned", 0):
+        out.append(f"benchmark classes twinned {rt['classes_twinned']} -> {ct['classes_twinned']}")
+    for k, rec in recorded.get("benchmark_classes", {}).items():
+        if rec.get("twinned") and not current["benchmark_classes"].get(k, {}).get("twinned"):
+            out.append(f"benchmark class {k} lost its twin")
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--write", action="store_true")
+    args = ap.parse_args()
+    cur = survey()
+    t = cur["tally"]
+    print(f"R-24 CONFORMANCE — health gates {t['health_conforming']}/{t['health_gates']} two-way; "
+          f"other tracks {t['other_conforming']}/{t['other_gates']}; benchmark classes twinned "
+          f"{t['classes_twinned']}/{t['classes']}")
+    for name, v in cur["gates"].items():
+        if v["health_track"]:
+            print(f"  {'OK ' if v['conforms'] else 'NO '} {name:36} red={v['red']} green={v['green']} "
+                  f"fixed={v['fixed_seeds']}" + ("" if v["conforms"] else f"  <- {'; '.join(v['why_not'])}"))
+    regs = regressions(load_ratchet(), cur)
+    for r in regs:
+        print("  REGRESSION:", r)
+    if args.write:
+        os.makedirs(os.path.join(REPO, "artifacts"), exist_ok=True)
+        with open(os.path.join(REPO, RATCHET), "w", encoding="utf-8") as fh:
+            json.dump(cur, fh, indent=1, sort_keys=True)
+        print("ratchet recorded:", RATCHET)
+    return 1 if regs else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

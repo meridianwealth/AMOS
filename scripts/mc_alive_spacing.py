@@ -50,7 +50,20 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+
+#: R-24 (addendum 549): the two directions this gate tests, machine-readable.
+R24 = {
+    "red": ["--plant-record-the-open-gap: records each night's age as an observation; must break I4 and I2",
+            "--plant-no-quiet-rule: blinds the quiet-look count; must break I3"],
+    "green": ["I1 daily writer, healthy: at most 1.0 alarm per 100 nights after warm-up",
+              "I2 irregular writer, healthy: at most half the alarms of the as-built rule"],
+    "same_path": "the alive baseline's spacing rule over the same simulated writer",
+    "seeds": {"fixed": [20261002], "fresh": "--seed <an unseen integer>, recorded in the ratchet when run"},
+}
+
+
 from adaptive_apex.health.checkers.alive import (                  # noqa: E402
+
     BASELINE_FLOOR, PROVISIONAL_FLOOR, XMR_CONSTANT, AliveBaselines,
     StageObservation, check_alive)
 

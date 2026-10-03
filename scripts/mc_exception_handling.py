@@ -105,6 +105,16 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adaptive_apex.runtime import order_race_harness as h   # noqa: E402
 
+
+#: R-24 (addendum 549): the two directions this gate tests, machine-readable.
+R24 = {
+    "red": ["--plant-nonidempotent-retry: a retry that can double-send must go RED",
+            "--plant-429-as-permanent: a rate limit read as a permanent fault must go RED"],
+    "green": ["healthy venue worlds: no DOUBLE_SEND, no healthy cell marked unhealthy, no latch left set"],
+    "same_path": "the live bot's exception handling over the same FaultyVenue, faults planted vs healthy",
+    "seeds": {"fixed": [20260930], "fresh": "--seed <an unseen integer>, recorded in the ratchet when run"},
+}
+
 # ------------------------------------------------------------ arena 1
 CELLS, SWEEPS = 300, 60
 P_ABSENT = 0.15
