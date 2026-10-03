@@ -1,0 +1,50 @@
+{
+ "after_run": {
+  "rc": 0,
+  "seconds": 56.5,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 56.2,
+  "stderr_tail": ""
+ },
+ "appeared": [],
+ "base": "HEAD",
+ "base_sha": "382b157",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the working tree",
+ "before_run": {
+  "rc": 0,
+  "seconds": 60.4,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/execution/cost_registry.py",
+  "adaptive_apex/health/benchmark.py",
+  "scripts/fix_blast.py (untracked)",
+  "scripts/loop_background.py",
+  "scripts/mc_cost_block_as_of.py (untracked)",
+  "scripts/mc_j1_session_vacuity.py (untracked)",
+  "tests/test_creation_cost_block_as_of.py (untracked)",
+  "tests/test_health_benchmark.py",
+  "tests/test_j1_anti_vacuity_probe.py (untracked)"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.MILESTONE_LEDGER.md",
+  "HC.false_alarms",
+  "Q17.C1"
+ ],
+ "questions_after": 249,
+ "questions_before": 249,
+ "run_on": "2026-10-03",
+ "seed": "7",
+ "set_aside": {
+  "HC.daemon_code": {
+   "after": "GREEN",
+   "before": "AMBER",
+   "why": "coupled to live state, not to the code"
+  }
+ },
+ "vanished": []
+}

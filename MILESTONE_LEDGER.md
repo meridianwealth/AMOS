@@ -66227,3 +66227,77 @@ advancing between two builds (`test_l_metamorphic`, the emitter daemon writing
 — not this build's). One test added, one assertion extended in
 `tests/test_health_benchmark.py` (22 → 23 functions).
 
+## Addendum 556 — `I41 HC-FIX-BLAST` BUILT: what ELSE did this change move? The real nightly runs on two estate copies — code at the base revision, code as in the working tree, tonight's stores in both — and every question whose outcome moved is listed beyond noise. **The tool's own first readings refuted its method three times before it read true** — a daemon fingerprint coupled to live state, config files the daemons rewrite, and `git archive` stamping every file with the commit time — and the quiet case now reads zero on a change that touches no nightly code (2026-10-03)
+
+### 1. THE GAP, NAMED (R3) — R-24 (b)
+
+A fix lands on its own test and the full suite. Neither says which OTHER
+questions the nightly answers differently because of it; a fix to one lens
+that shifts a second lens's reading ships green. "The fixes are precise and
+they don't break anything else" needs a reading, not a belief.
+
+### 2. WHAT WAS BUILT — `scripts/fix_blast.py`, `tests/test_fix_blast.py`
+
+Two copies: BEFORE takes the tracked CODE at a revision (`git archive` —
+never a stash, never a checkout: this session's own incident, addendum 525)
+with tonight's stores; AFTER is the working tree the benchmark's way. The
+nightly runs in each, same run day and seed; the receipts are diffed per
+question. A NOISE PAIR — the after-copy run twice — lists the questions that
+move between two runs of the same code; STATE-COUPLED questions are set
+aside by name; the rest is the change's blast: moved, appeared, vanished.
+The code files differing from the base are listed so a reader in a shared
+tree can attribute. The pin: the newest blast artifact's moved questions
+must each be named in the newest addendum, as intended or as a finding.
+
+### 3. THE METHOD BROKE THREE TIMES, ON THE RECORD, BEFORE IT READ TRUE
+
+The first reading — HEAD (I39) against a working tree whose only nightly
+code was unchanged — moved THREE questions. Routed under R4, each:
+
+1. **`HC.daemon_code` AMBER → GREEN.** The question compares the copy's
+   code with the fingerprint of the daemons actually running; a copy at an
+   older revision always differs. Coupled to live state → set aside by name.
+2. **`Q1.C2` RED → GREEN.** The universe bridge reads
+   `config/instrument_universe_discovered.yaml` — a TRACKED file the daemons
+   rewrite (4,394 uncommitted lines today). The before copy took `config/`
+   from the revision. → `config/` comes from the live tree in both copies;
+   a config fix is blasted with `--include-config`, stated.
+3. **`Q32.A1` GREEN → AMBER.** ALIVE reads the scorecard workbook's age;
+   `git archive` stamps every extracted file with the commit time. → the
+   live tree's mtimes are restored on every archived path, and data-like
+   root files come from the live tree.
+
+After the three: **0 moved beyond noise, 0 appeared, 0 vanished, 1 set
+aside.** The quiet side of the two-way test reads quiet. Noise found, each a
+finding: `HC.false_alarms` and `ARCH.append_only.MILESTONE_LEDGER.md` write
+state the second run then reads (charge once; snapshot once — by design,
+named); **`Q17.C1` flaps between two runs of the same code with a fixed
+seed** — a non-determinism in a CORRECT drill, filed for the next session.
+
+### 4. LIMITS
+
+- The RED side of the tool is proven on dict inputs, not on a planted code
+  change in the live tree (nothing is planted into the working tree).
+  The first real fix after this will be its first live RED reading.
+- Three nightlies a blast: about three minutes.
+- In a shared tree the "working tree" includes the other session's edits;
+  the differing-files list is the attribution, not the tool.
+
+### 5. THE REGISTER
+
+`I41` BUILT. Next: `I42` (the re-score's third leg).
+
+RULINGS: R-24 (b) applied.
+
+FILES. `scripts/fix_blast.py`, `tests/test_fix_blast.py`,
+`artifacts/fix_blast/2026-10-03.json` (new). Vault `05-build/open-items.md`
+row `I41`.
+
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,511 collected — 6,501 passed, 7 skipped, 3 failed**, none this build's: the
+duplicate `## Addendum 535` heading; register row `CP-SYMBOL-NS` over the
+one-line limit (the other session's, added tonight);
+`test_creation_reads_cost_block` on the other session's uncommitted edit to
+`scripts/loop_background.py`. Four tests added in `tests/test_fix_blast.py`.
+
