@@ -65325,3 +65325,85 @@ c7088f7). Four tests added in `tests/test_health_freeze_board.py`; no test
 edited. The daemon manager's status reads SOURCE CHANGED on tester, creation
 and fabric: the scheduled elevated ensure restarts them onto this code; none
 was killed by hand.
+
+## Addendum 542 — `I28 HC-SPEC-TRUE-UP` BUILT: the v10 master and this repo's orientation file are brought level with what now RUNS, by dated append — seventeen entries naming every surface the closure built, its question ids and its addendum; the build order and its hash-tied MD are untouched; two pointers added to CLAUDE.md, and the stale-claims test passes (2026-10-03)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3)
+
+The v10 master's last dated section is the 2026-09-11 fold-in. Since
+2026-10-02 the nightly asks about thirty questions the master does not
+name (`HC.*`, `SYS.reconcile`, the joints, `Q50.G1` over real claims,
+`Q17.C1.drill` over the real gate, the freeze board), and CLAUDE.md's
+"where things live" had no row for the question the whole workstream
+exists to answer — would the checker catch the NEXT fault of each kind.
+A reader of the master or the orientation file would have found neither.
+R-002's shape: a document describing a state the code has left.
+
+### 2. WHAT WAS DONE — append, never rewrite
+
+- **`amos_health_checker_v10.yaml`**: one new top-level section,
+  `health_visibility_closure_2026_10_02_03`, seventeen dated entries —
+  each surface by module, question ids and addendum (I31 and the H68 gate;
+  I03, I04, I34, I08, I33; I16, I17, I05, I20, I21, I36, I35; I02, I06,
+  I07, I25; I22; I10; I26; I09; I11; I13; I14; I15; I24; I23; I27), and a
+  closing entry naming the self-resolved rulings pending confirm and the
+  rows still open. `build_order` is unchanged, so
+  `CLAUDE_CODE_HEALTH_CHECKER_BUILD.md` regenerates byte-identical (the
+  generator was run; git shows no change) — the closure build order lives
+  in the vault as rows I01–I36, not as v10 steps, and the section says so.
+- **`CLAUDE.md`**: a dated addition with two pointer rows — the benchmark
+  question (where the per-class verdict and the gate table live) and the
+  freeze question (the board, the gate, the ruled empty state). Paths that
+  the nightly has not yet written are named in prose, not backticks
+  (the 2026-09-22 lesson); `tests/test_claude_md_makes_no_stale_claims.py`
+  passes.
+
+### 3. LIMITS
+
+- The master's `question_bank` is not extended with the `HC.*` ids; the
+  new section names them beside their modules. Folding them into the bank
+  is a v11 act with its own hash-tied regeneration, not a dated append.
+- The entries record what runs tonight; a surface retired later is struck
+  there, never removed.
+
+### 4. THE REGISTER
+
+`I28` BUILT. Open in the workstream: `I29` (the stage gate — every logged
+fault re-scored against the built checker), `I30` (creation track),
+`I32` (charter track).
+
+RULINGS: none raised.
+
+FILES. `amos_health_checker_v10.yaml` (append); `CLAUDE.md` (append).
+Vault `05-build/open-items.md` row `I28`.
+
+*Dated note, 2026-10-03, same act — the quoted basis `tools/verify_citations.py`
+asks for:* the claim that the build MD regenerates byte-identical rests on
+`tools/gen_health_build_md.py`, whose own text says *"the hash below must
+match sha256 of the canonical JSON of the YAML's"* `build_order` list — the
+appended section is not in `build_order`, so the digest and the file do not
+move. The generator was run after the append; `git status` shows
+`CLAUDE_CODE_HEALTH_CHECKER_BUILD.md` unchanged.
+
+*Dated note, 2026-10-03, same act — a pin, and what it caught before landing.*
+`tools/done_index.py` verifies a BUILT claim through `.py` paths only, so a
+documentation-only true-up cannot verify on its own; rather than claim built
+on a yaml and a markdown file, this act adds `tests/test_health_spec_true_up.py`
+— every question `adaptive_apex/health/detector_changes.py` claims must be
+named in the master's closure section, the build order must still hold its
+35 steps, and CLAUDE.md must carry the two pointers. Run before the commit,
+the pin failed on thirteen ids: the section had used shorthand (`HC.rows.*`,
+`HC.doors.*`, `SYS.<joint>`, `HC.plants.doors / .power / .leak`) where the
+nightly's ids are `HC.row.parse`, `HC.door.tally`, `SYS.make_to_prove`,
+`HC.plants.power` and so on, and had `HC.stale_inputs` and `HC.blank_fields`
+for `HC.stale_input` and `HC.blank_field`. Corrected in the uncommitted
+section to the exact ids. A true-up that names the wrong ids is the drift it
+exists to stop; the pin is what made it checkable. FILES, in full:
+`amos_health_checker_v10.yaml`, `CLAUDE.md`, `tests/test_health_spec_true_up.py`.
+
+*Dated note, same day — the suite, run AFTER the addendum was appended and
+before the pin was added:* **6,411 collected — 6,402 passed, 7 skipped, 2
+failed**: the duplicate `## Addendum 535` heading (the other session's), and
+`tests/test_done_index.py` on this very row — which is the limitation above,
+now closed by the pin. The pin and the stale-claims test pass together
+(29 passed).
