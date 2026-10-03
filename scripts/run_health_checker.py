@@ -430,8 +430,17 @@ def main() -> int:
     # report since 2026-09-09). The list is passed in memory because it
     # is appended to the ledger only below; fix 2's finding inlet rides
     # the same list.
+    # I26 HC-AUTHORITY (2026-10-03): authority is consulted before any RED
+    # acts. The pass runs over tonight's receipts with the ladder as step 1
+    # left it, writes effective_outcomes.json for the freeze board, and
+    # the assurance's finding inlet files at once only on an EFFECTIVE RED.
+    from adaptive_apex.health.authority_gate import (
+        authority_receipt, effective_outcomes, write_state)
+    _eff = effective_outcomes(receipts, ledger.receipts(), ladder, run_on)
+    write_state(run_on, _eff)
+    receipts.append(authority_receipt(run_on, _eff, ladder))
     from adaptive_apex.health.full_assurance import run_full_assurance
-    cap_report = run_full_assurance(run_on, night_receipts=receipts)
+    cap_report = run_full_assurance(run_on, night_receipts=receipts, effective=_eff)
     print(f"capability light pass: {cap_report['receipts']} receipts; "
           f"words graded from {cap_report['receipts_graded']}; "
           f"mechanical findings {cap_report['v9_surfaces'].get('mechanical_findings')}; "

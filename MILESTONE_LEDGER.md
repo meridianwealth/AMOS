@@ -63177,3 +63177,94 @@ the live H63 ledger under the health data directory. Vault
 *Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
 **6,287 collected — 6,280 passed, 7 skipped, 0 failed.** Eleven tests added
 in `tests/test_health_false_alarms.py`; no test edited.
+
+## Addendum 524 — `I26 HC-AUTHORITY` BUILT: **authority is consulted before a RED acts**, and three consecutive ambers on one condition escalate. On the newest live run day every one of the three raw REDs is downgraded (no suite has earned RED_TRIGGER — 24 of 60 runs), and three AMBERs that had persisted three run days are named as the RED candidates they are (2026-10-03)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3)
+
+`AuthorityLadder.estate_outcome` — H12's rule that only a suite with 100%
+planted recall and a false-alarm rate under the ruled floor may raise RED,
+with H31's storm suspension — had no caller. A RED on any receipt filed a
+work order at once whatever its suite's rung (`receipt_findings.IMMEDIATE`),
+so the ladder's purpose in its own words, "a false red costs more than the
+bug", governed nothing: every suite was AMBER_ONLY and every RED acted as
+RED. And `freeze_policy.amber` — "three consecutive ambers on one metric =
+red" — existed nowhere: a persisting AMBER filed an order on its third day
+and stayed AMBER for ever. `I10` (addendum 523) made the ladder move; this
+row makes it govern.
+
+### 2. WHAT WAS BUILT
+
+`adaptive_apex/health/authority_gate.py` — one pass over tonight's receipts
+once they are all in. A raw RED keeps RED as its EFFECTIVE word only when
+its checker's drill suite holds RED_TRIGGER and the estate is not in storm
+(in storm, H31: corroboration by a second checker's RED on the same
+component tonight, or the same condition RED on the previous run day);
+otherwise the effective word is AMBER and the reason names the suite and
+its eligibility. A raw AMBER on a condition that read AMBER or worse on the
+two previous run days is ESCALATED to a RED candidate and gated by the same
+rule. ERROR is not a verdict and passes through. Checkers with no drill
+suite have no rung: AMBER-only, the ladder operating.
+
+**The record never changes — what ACTS does.** The receipt on the ledger
+keeps its raw word. `receipt_findings.mechanical_findings` takes the pass
+and files at once only on an effective RED (or ERROR); a downgraded RED
+files on persistence like any AMBER, and the tally counts it as
+`red_downgraded`. Callers that hand no pass in keep the raw behaviour. The
+pass is written to `effective_outcomes.json` for the freeze board (`I27`)
+and summarised in one receipt, `HC.authority`; the report prints the line
+`AUTHORITY GATE (H12/H31, freeze_policy.amber):`. The nightly gates before
+the assurance and hands the pass in; a standalone assurance run computes it
+from the persisted ladder.
+
+### 3. THE FIRST MEASUREMENT — the newest live run day, 2026-10-02, read-only
+
+940 receipts. **Three raw REDs, zero effective:** `Q34.C1`,
+`HC-DQ-6.shortfall`, `ARCH.append_only.MILESTONE_LEDGER.md` — all
+downgraded, because no suite stands at RED_TRIGGER (24 recorded runs
+against the 60 the floor requires; ARCHITECTURE has no suite). **Three
+AMBERs escalated** on three consecutive run days: `H32.tester.stage3_filling`,
+`Q2.C1`, `Q30.A1` — RED candidates the estate would freeze on if any suite
+had the authority, named as such and filed by persistence as before.
+
+### 4. TWO EXISTING TESTS GIVEN THE AUTHORITY THEY ASSUMED
+
+`tests/test_health_receipt_findings.py` — `test_words_grade_the_nights_
+receipts_and_the_page_says_so` and `test_a_standing_red_cuts_one_order_and_
+a_rerun_adds_nothing` assert the RED-at-once path on a temp estate with no
+ladder. Their claims stand; their fixture now carries a `correct.mutation_
+drill` suite that has earned RED_TRIGGER (`_earn_red`), which is the
+authority the claims always assumed. 12 test functions before and after.
+Not the check bent to the build: the fixture names a precondition the spec
+had always placed on the claim.
+
+### 5. LIMITS
+
+- Until a suite earns RED_TRIGGER (36 more clean runs, and `I10`'s first
+  night is expected to quarantine two of the four), every RED files on
+  persistence. That is the ladder operating; the report says so nightly.
+- Corroboration reads the harness ledger; a condition two checkers grade
+  under different question ids on the same component corroborates, one
+  checker's two questions do not.
+- The pass does not yet freeze anything — `I27`'s row.
+
+### 6. THE REGISTER
+
+`I26` BUILT. `I27` remains blocked on a clean `scripts/loop_background.py`.
+
+RULINGS: none raised. H12, H31 and `freeze_policy.amber` applied as the
+spec writes them.
+
+FILES. `adaptive_apex/health/authority_gate.py`,
+`tests/test_health_authority_gate.py` (new);
+`adaptive_apex/health/receipt_findings.py`;
+`adaptive_apex/health/full_assurance.py`; `scripts/run_health_checker.py`;
+`adaptive_apex/health/detector_changes.py`;
+`tests/test_health_receipt_findings.py` (two fixtures). Vault
+`05-build/open-items.md` row `I26`.
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,292 collected — 6,285 passed, 7 skipped, 0 failed.** Five tests added in
+`tests/test_health_authority_gate.py`; two fixtures in
+`tests/test_health_receipt_findings.py` given an earned suite (12 functions
+before and after).

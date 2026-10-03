@@ -317,6 +317,25 @@ CHANGES: Tuple[Registered, ...] = (
         prospective_by_hand=(True, "the fault log carries no false-alarm "
                                    "fault; the planted act and the planted "
                                    "cleared order are the two cases")),
+    Registered(
+        _c("I26", "authority consulted before a RED acts", "estate_outcome "
+           "had no caller: every RED filed at once whatever the suite's rung, "
+           "and three consecutive ambers never became anything", "the "
+           "effective word per receipt — a RED stands only on a RED_TRIGGER "
+           "suite outside storm; three consecutive run days AMBER escalate"),
+        ("HC.authority",), (), 0,
+        (True, "a planted RED on an AMBER_ONLY suite files on persistence, "
+               "not at once; a planted three-day AMBER is escalated and named"),
+        (True, "a single-night AMBER is neither escalated nor filed; a RED on "
+               "a RED_TRIGGER suite outside storm stands"),
+        (True, "one receipt a night; the raw words on the ledger never change"),
+        adjacent_by_hand=(True, "the live estate on 2026-10-03: every suite "
+                                "AMBER_ONLY (24 runs of the 60 required), so "
+                                "every RED tonight is downgraded — the ladder "
+                                "operating, stated on the report"),
+        prospective_by_hand=(True, "the fault log carries no authority fault; "
+                                   "the planted downgrade and the planted "
+                                   "escalation are the two cases")),
 )
 
 

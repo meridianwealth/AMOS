@@ -182,6 +182,7 @@ def run_full_assurance(run_on: str, root: str = ".",
                        with_acceptance: bool = False,
                        acceptance_runner=None,
                        night_receipts: Optional[Sequence[CheckReceipt]] = None,
+                       effective: Optional[Dict[str, dict]] = None,
                        ) -> Dict[str, object]:
     """The one-touch run: every checker's light surface that can run from
     the estate's stores tonight, plus the CAPABILITY inventory
@@ -878,10 +879,25 @@ def run_full_assurance(run_on: str, root: str = ".",
         history = (_ledger_rows if _ledger_rows is not None
                    else HarnessLedger(root=health_root).receipts())
         history = [r for r in history if r.run_on != run_on]
+        # I26 HC-AUTHORITY (2026-10-03): what ACTS is the effective word.
+        # The nightly hands the pass in (its ladder is in memory, updated
+        # tonight); a standalone run computes it from the persisted ladder.
+        from .authority import AuthorityLadder
+        from .authority_gate import effective_outcomes, write_state
+        eff = effective
+        if eff is None:
+            eff = effective_outcomes(list(night) + graded_this_run, history,
+                                     AuthorityLadder(root=health_root), run_on)
+            write_state(run_on, eff, health_root=health_root)
         found, tally = mechanical_findings(
-            list(night) + graded_this_run, history)
+            list(night) + graded_this_run, history, effective=eff)
         section_state.setdefault("findings", []).extend(found)
         v9_lines["mechanical_findings"] = tally
+        v9_lines["authority_gate"] = {
+            "effective_red": sorted(q for q, v in eff.items() if v["effective"] == "RED"),
+            "downgraded": sorted(q for q, v in eff.items()
+                                 if v["raw"] == "RED" and v["effective"] != "RED"),
+            "escalated": sorted(q for q, v in eff.items() if v["escalated"])}
         return []
 
     guarded("temporal + honesty surfaces (H60/H61/H63)",
@@ -995,6 +1011,14 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(v9_lines["data_need"])
     if "layer_map_status" in v9_lines:
         lines.append(f"LAYER MAP: {v9_lines['layer_map_status']}")
+    if "authority_gate" in v9_lines:
+        ag = v9_lines["authority_gate"]
+        lines.append(f"AUTHORITY GATE (H12/H31, freeze_policy.amber): effective RED "
+                     f"{len(ag['effective_red'])}; RED downgraded to AMBER "
+                     f"{len(ag['downgraded'])}; AMBER escalated on three run days "
+                     f"{len(ag['escalated'])}"
+                     + (f" ({', '.join(ag['escalated'][:5])})" if ag["escalated"] else "")
+                     + " — the ledger keeps the raw word; only what ACTS changes")
     if "discovery_ratio" in v9_lines:
         dr = v9_lines["discovery_ratio"]
         lines.append(f"DISCOVERY RATIO (H63, reporting only): self-detected "

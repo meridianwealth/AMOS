@@ -93,7 +93,23 @@ def test_green_and_skipped_file_nothing():
 # cuts one order per condition; re-runs add nothing.
 # ---------------------------------------------------------------------------
 
+def _earn_red(health_root, suite="correct.mutation_drill"):
+    """I26 HC-AUTHORITY (2026-10-03): a RED files at once only from a suite
+    that holds RED_TRIGGER. These two tests assert the RED-at-once path, so
+    their temp estate carries a suite that has earned it — the claim is
+    unchanged; the fixture names the authority it always assumed."""
+    from adaptive_apex.health.authority import MIN_RUNS_FOR_RED, AuthorityLadder
+    ladder = AuthorityLadder(root=str(health_root))
+    rec = ladder.suite(suite)
+    rec.mutation_recall = 1.0
+    for i in range(MIN_RUNS_FOR_RED):
+        rec.record_run(False, "2026-01-01")
+    rec.step_at_boundary()
+    ladder.persist()
+
+
 def test_words_grade_the_nights_receipts_and_the_page_says_so(tmp_path):
+    _earn_red(tmp_path)
     night = [_r("CORRECT", "RED"), _r("ALIVE", "GREEN", qid="Q26.A1", no=26,
                                       label="Spawn (single-first)"),
              _r("PRODUCTIVE", "AMBER", qid="Q14.P1", no=14,
@@ -144,6 +160,7 @@ def test_standalone_run_reads_the_ledger_for_that_day_only(tmp_path):
 
 
 def test_a_standing_red_cuts_one_order_and_a_rerun_adds_nothing(tmp_path):
+    _earn_red(tmp_path)
     night = [_r("CORRECT", "RED")]
     first = run_full_assurance("2026-09-17", root=".",
                                health_root=str(tmp_path),

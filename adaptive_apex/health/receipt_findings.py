@@ -39,7 +39,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from typing import Dict, Iterable, List, Sequence, Set, Tuple
+from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from .finding import REQUIRED_VERIFICATION, Finding
 from .ledger import CheckReceipt
@@ -162,12 +162,23 @@ def finding_from_receipts(group: Sequence[CheckReceipt], days: Sequence[str]
 def mechanical_findings(tonight: Sequence[CheckReceipt],
                         history: Iterable[CheckReceipt],
                         persistence_days: int = AMBER_PERSISTENCE_DAYS,
+                        effective: Optional[Dict[str, dict]] = None,
                         ) -> Tuple[List[Finding], Dict[str, int]]:
     """Findings owed by tonight's receipts. ``history`` is every earlier
     receipt (the ledger); it supplies the persistence count for AMBER.
     Returns (findings, tally) where the tally says what was filed and
     what was deliberately withheld — a withheld AMBER is a decision, and
-    the report prints it."""
+    the report prints it.
+
+    I26 HC-AUTHORITY (2026-10-03): ``effective`` is the authority gate's
+    pass (`authority_gate.effective_outcomes`), question id -> the word
+    that ACTS. With it, a RED files at once only when its effective word
+    is RED — a RED from a suite that has not earned RED_TRIGGER files on
+    persistence like any AMBER, and an AMBER escalated on three
+    consecutive run days files as a RED would. Without it (callers that
+    predate the gate, and the tests that plant receipts directly) the raw
+    word acts, as before. ERROR is not a verdict and always files at
+    once."""
     bad = ("RED", "AMBER", "ERROR")
     history = list(history)
     tonight_all = [r for r in tonight if r.checker != "CAPABILITY"]
@@ -203,7 +214,15 @@ def mechanical_findings(tonight: Sequence[CheckReceipt],
         group = sorted(groups[key], key=lambda r: (r.component_no,
                                                    r.question_id))
         days = sorted(bad_days[key])
-        immediate = any(r.outcome in IMMEDIATE for r in group)
+        if effective is None:
+            immediate = any(r.outcome in IMMEDIATE for r in group)
+        else:
+            immediate = any(
+                r.outcome == "ERROR"
+                or effective.get(r.question_id, {}).get("effective") == "RED"
+                for r in group)
+            if any(r.outcome == "RED" for r in group) and not immediate:
+                tally["red_downgraded"] = tally.get("red_downgraded", 0) + 1
         if immediate:
             tally["red_filed"] += 1
         elif len(days) >= persistence_days:
