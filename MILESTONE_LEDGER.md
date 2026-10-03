@@ -65585,3 +65585,60 @@ the module they import — HEAD's nightly imported a module HEAD did not have,
 while the working tree (which the daemons and every suite run read) had it.
 Committed with this act. Rule for the session memory: before every commit,
 every file the addendum's FILES line names must be tracked.
+
+## Addendum 545 — `I30 HC-PERSIST-ASK` HANDED OVER: the request to the creation track is written field by field — six persistences, each with the store, the writer, the fault it makes visible and the check that reads it once written — and the row moves to the creation track's ownership. **It is not a checker build, and nothing was built**; the health workstream's part is done when the ask is precise enough to be built without a conversation (2026-10-03)
+
+### 1. WHY A REQUEST AND NOT A BUILD
+
+The stage gate (addendum 544) leaves four benchmark classes uncaught, and
+three of them — K08 overcounted series, K02 constant field, K14/K15
+join-key orphan and conservation on the progress stream — are uncaught
+for one reason: the creation loop computes the value and never writes it.
+A check that reads stores cannot catch a value that lives only in a
+function's arguments; a check that infers it would be the mechanism
+guessing at the record, which R4 (c) forbids. The row was declared
+"NOT a checker build" at its creation (closure build order §7) and that
+holds.
+
+### 2. THE ASK — vault `05-build/health-checker-closure-build-order.md` §18
+
+Six rows, each: persist WHAT, WHERE (store and writer), the FAULT it makes
+visible (by CL id and benchmark class), and the CHECK already built or
+scoped that reads it once written —
+
+1. the charged cost per judged cell, bps and basis, as the judge used them
+   (CL-09, CL-17; K08) → store relations against the registry (I05), the
+   counterfactual re-judge (I06);
+2. the trade count in BOTH units, flips and round trips, on every pilot and
+   judge row (CL-37, CL-38; K08) → the `count` relation flips ≈ 2 × trips;
+3. `w_form` as produced, never the default (CL-56; K02) → the constant-field
+   rule on its derived scope;
+4. a loop-minted timestamp AND the data's own time, with the cell id as join
+   key, on every progress row (CL-69, CL-72; K14, K15) → join-key orphan and
+   conservation (I05 `subset`), repeat-failure memory on real spacing (I20);
+5. `cluster_id` and `regime_label` on every Trial registration (CL-78,
+   CL-55; K16) → the never-filled slot stops flagging them; effective-N by
+   cluster becomes computable (CL-18);
+6. the screen and the pilot separated from `main()` into callable stations
+   (CL-85's family) → the drill runs them on a temp root as it runs the
+   data gate (I14).
+
+No threshold, no new gate, no verdict changed: every row writes a value the
+loop already computes beside a verdict it already writes. The hand-back is
+one addendum naming the fields and the first run day they appear; the health
+track re-runs the benchmark and the re-score the next day, and K08/K02 move
+or do not — recorded whichever way.
+
+### 3. THE REGISTER
+
+`I30` — owner moves to the creation track; Status stays OPEN there with the
+ask as its specification; Blocked on: nothing (startable by its new owner).
+The health-visibility workstream's rows are now all BUILT except `I32`
+(charter track, OPEN-NOT-BLOCKING) and this hand-over.
+
+RULINGS: none raised. (Whether the loop SHOULD persist these is not a
+ruling — they are its own computed values; the only call is the creation
+track's scheduling.)
+
+FILES. Vault `05-build/health-checker-closure-build-order.md` §18; vault
+`05-build/open-items.md` row `I30`. No code.
