@@ -65875,3 +65875,80 @@ FILES. `adaptive_apex/alerts/__init__.py`, `adaptive_apex/alerts/outbox.py`, `ad
 (the `alerts` row, the ghost pattern), `adaptive_apex/health/watcher.py` (step 1b, two constants),
 `CLAUDE.md` (one pointer), `artifacts/mc_alerts.json` (new); vault `05-build/open-items.md` (CL-89 note);
 `MILESTONE_LEDGER.md` (this addendum).
+## Addendum 551 — **THE FAULT → FIX LOOP, researched and simulated against the alert channel (CL-89): the loop is starved of ACTS, not awareness** — 745 work orders, 1 closed; 652 of 657 chain rows parked at DIAGNOSED; 16 acts ever, all on one day; the H38b shadow ledger has no file. On the measured rates the channel cuts time-to-close by a day at one look a day and by five at a look every four days, a perfect channel with no session capacity leaves the code-and-ruling backlog unmoved (plant RED), and treating an acknowledgement as chain evidence closes 90% of orders with ~60 false closures a run (plant RED). A two-way LOUDNESS RATCHET per alert class on its measured acted share — down one notch under 50%, up one notch after two 28-day windows over 90%, digest the floor, the ruled P0 set a ceiling — demotes a broken class within two windows, re-admits a recovered one, and its three plants are RED. Six components proposed, nothing appended to the fault log (2026-10-03)
+
+**SUITE: unchanged from 550 — no estate module changed; one simulation script and its artifact.**
+
+Hussain, 2026-10-03: "how do we use this to close the fault to fix loop? research and find out. triangulate and
+use two way ratchet to make sure it doesnt break the estate and actually helps us fix things faster."
+
+**LEG 2 — THE RECORD (measured 2026-10-03).** `data/health/work_orders.jsonl`: 745 distinct orders — 1 CLOSED
+(WO-2026-09-05-0004, `closed_by` commit c32f8e6, fix class C), 100 OPEN (66 CAPABILITY churn), 90
+BLOCKED_STALE_LOCATOR, 554 SUPERSEDED; the 34 open non-capability orders are 12–29 days old (median 20).
+`data/health/closure_chain.jsonl`: 657 rows, fix classes R 358 / G 270 / D 19 / C 9 / I 1; the newest state on
+652 rows is DIAGNOSED — the automatic steps run (`adaptive_apex/health/closure_chain.py` `advance_all`, nightly)
+and nothing after them does, because the chain moves only by an ACT. `data/health/closure_acts.jsonl`: 16 acts,
+every one dated 2026-09-19, two through `claude_code_C`; the one closure above is their product. The shadow
+ledger `ShadowLedger` (`adaptive_apex/health/remediation_controller.py`, SHADOW_BASENAME shadow_ledger.jsonl)
+has NO FILE under the health data directory: its own docstring says it is *"live in shadow from day one"* and
+scores *"the counterfactual once the real (human-applied) outcome is known"* — sixteen outcomes exist, so it
+has learned nothing. **R4 clause (b): that silence is a defect claim surviving, not answered.** Reading: the
+alert channel moves awareness and ownership; it cannot write an act (H38a: *"there is deliberately no code
+path in this module that edits a file, runs a fix, or touches a loop"*), so the question is how much of
+time-to-close is awareness and how much is act capacity.
+
+**LEG 1 — THE LITERATURE (A unless marked).** SRE Workbook ch. 8 On-Call: a page needs *"an action we expect
+a human to take immediately after they receive the page that the system is unable to take itself"*; *"new
+alerts should be thoroughly and thoughtfully reviewed"* and run about a week before they page; *"a placeholder
+bug for each paging alert"* — our work order IS that bug. Ch. 9 Incident Response: *"Declare incidents early
+and often"*; assess → mitigate → root cause → fix and document; the commander delegates. SRE Book ch. 15:
+the postmortem is *"a written record of an incident, its impact, the actions taken ... the root cause(s), and
+the follow-up actions"*, blameless. DORA: *"speed and stability are not tradeoffs"*; metrics as signals,
+Goodhart named. B: Ewaschuk — under 50% accuracy is broken (536's record); PagerDuty — SMEs *"do not follow
+any actions unless told to do so"*. **What none of them gives:** a rule for raising or lowering an alert's
+loudness on its measured record; as in 495, hysteresis is a decision rule proven by simulation, not citation.
+
+**LEG 3 — THE SIMULATION** (`scripts/mc_fault_fix_loop.py`, `artifacts/mc_fault_fix_loop.json`; 24 weeks ×
+100 reps; arrivals 1.3/day at the measured class shares; every capacity a priori and stated: 3 page acts a
+look, 3 sessions a week closing 2 code and 2 ruling orders each; triage 0.5 d, 0.25 d with the finding's own
+why; H39 re-probe three green days; plausible-but-wrong 0.3; ack-SLO 7 d).
+  look cadence 1/day: look-only closes 95%, median R 6.4 d / G 6.2 / C 6.1 / I 6.1, backlog 10.0; the channel
+  96%, 5.2 / 5.3 / 5.3 / 5.3, backlog 7.9; with the finding's why 4.8 / 5.1 / 5.0; with the ack-SLO 7.8 backlog.
+  look cadence 1 per 4 days: look-only 77%, R median 32 d, backlog 50.8; the channel 79%, R 27 d, backlog 46.6;
+  acked-and-forgotten 35 either way (the SLO re-page REORDERS the queue, it creates no act); pushing fix-class-I
+  to the next look reads WORSE there (I median 5.4 → 26.2 d) because looks are rarer than sessions — route I to
+  whichever comes first.
+  PLANT capacity-zero (perfect channel, no sessions): C+G backlog 91.9 vs look-only 92.7 → RED — the channel
+  cannot move what only an act moves (CL-89's own finding).
+  PLANT ack-as-evidence (an ack advances the chain, no re-probe): 90% closed, 60–65 FALSE closures a run vs 0
+  with H39's re-probe → RED — an ack is awareness, never evidence.
+  THE LOUDNESS RATCHET (notches digest < P1-once < P1-repeat; 8 windows of 28 days, ~12 alerts a window):
+  DRIFT world (acted share 0.9 → 0.3 at window 3 → 0.9 at window 6): ratchet 2.00 2.00 1.12 0.21 0.03 0.03 0.47
+  0.63 (demoted to the digest within two windows; climbing back by two-window hysteresis); never-down stays at
+  2.00 throughout → 25 false attention events across the broken windows vs 8 → RED; never-up ends at 0.03 vs
+  0.63 → RED (a class that comes back must be heard again); band-0 chatters 4.11 vs 2.57 → RED. GOOD world
+  (0.95): 2.00 flat under every rule. BAD world (0.20): in the digest by window 2.
+  HONEST LIMITS: the capacities are a priori and generous — the record's own capacity is one closure in 745,
+  so the real estate sits far below every row of the table; the model says what the channel CAN do once acts
+  exist, not that acts exist. The ratchet's slow climb (two windows a notch) is the chosen asymmetry — H38b's
+  demote-fast — and a faster climb is a ruling, not a measurement.
+
+**THE SIX COMPONENTS (proposed; each one line; fault-log rows on Hussain's word).**
+(1) LOUDNESS RATCHET per alert class from the outbox's own ack and act rows: 28-day windows, down under 0.5 on
+≥ 5 alerts, up after two windows ≥ 0.9, digest floor, ruled P0 ceiling, notch recorded as an outbox row —
+RECOMMEND BUILD; the bands are a priori (Ewaschuk / SRE) and need ratification.
+(2) SESSION BRIEF in the digest: the open C and G orders oldest first with chain state and fix class, and the
+count parked at DIAGNOSED — RECOMMEND BUILD; this is the lever that creates acts.
+(3) FIX-CLASS-I ROUTING to whichever is sooner, next look or next session — RECOMMEND BUILD.
+(4) ACKED-AND-FORGOTTEN line in the digest with one re-page at 7 d — RECOMMEND BUILD as a MIRROR, stated as
+such in its own line (it reorders, it does not create capacity).
+(5) SHADOW LEDGER NEVER RECORDED — a fault-log row: H38b's learning path has no file because nothing is acted
+on; the controller docstring's "from day one" is a target, not the state (CLAUDE.md: check the code).
+(6) NEVER: an act written from Telegram; an ack read as chain evidence — refused by construction (the plant).
+
+RULINGS. Raised, none resolved: (a) the ratchet bands and window (0.5 / 0.9 / 28 d / two windows up —
+proposed values, a priori); (b) the ack-SLO of 7 days (a priori); (c) whether the digest's session brief
+may NAME the next act's fix class and route (it reads them from the chain row; it decides nothing).
+
+FILES. `scripts/mc_fault_fix_loop.py`, `artifacts/mc_fault_fix_loop.json` (new); `MILESTONE_LEDGER.md` (this
+addendum). No fault-log change.
