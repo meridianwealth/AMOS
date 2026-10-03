@@ -276,6 +276,16 @@
    "red": 2,
    "why_not": []
   },
+  "mc_cost_block_symbol_ns.py": {
+   "conforms": true,
+   "fixed_seeds": [
+    20261003
+   ],
+   "green": 1,
+   "health_track": false,
+   "red": 2,
+   "why_not": []
+  },
   "mc_cost_by_instrument_and_size.py": {
    "conforms": false,
    "fixed_seeds": [],
@@ -950,12 +960,55 @@
    ]
   }
  },
+ "notes": {
+  "R-ALERTS-notifications.md": {
+   "conforms": false,
+   "legs": {
+    "agreement_line": false,
+    "graded_source": false,
+    "own_measurement": false,
+    "simulation": false
+   },
+   "why_not": [
+    "no graded (A/B) source row",
+    "no measurement on our own stores (measured / derived from data)",
+    "no simulation leg (an mc_ script or worlds)",
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  "R-ASK-telegram-delegate.md": {
+   "conforms": false,
+   "legs": {
+    "agreement_line": false,
+    "graded_source": false,
+    "own_measurement": true,
+    "simulation": false
+   },
+   "why_not": [
+    "no graded (A/B) source row",
+    "no simulation leg (an mc_ script or worlds)",
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  "R-I38-design-absence.md": {
+   "conforms": true,
+   "legs": {
+    "agreement_line": true,
+    "graded_source": true,
+    "own_measurement": true,
+    "simulation": true
+   },
+   "why_not": []
+  }
+ },
  "tally": {
   "classes": 16,
   "classes_twinned": 16,
   "health_conforming": 3,
   "health_gates": 26,
-  "other_conforming": 2,
-  "other_gates": 62
+  "notes": 3,
+  "notes_conforming": 1,
+  "other_conforming": 3,
+  "other_gates": 63
  }
 }

@@ -36,6 +36,7 @@ import argparse
 import ast
 import json
 import os
+import re
 import sys
 from typing import Dict, List, Optional
 
@@ -117,10 +118,14 @@ def survey(repo: str = REPO) -> Dict[str, object]:
     classes = {k: {"twinned": k in TWINNED, "name": v[0]} for k, v in sorted(CLASSES.items())}
     health = {k: v for k, v in gates.items() if v["health_track"]}
     other = {k: v for k, v in gates.items() if not v["health_track"]}
+    notes = survey_notes(repo)
     return {
         "gates": gates,
         "benchmark_classes": classes,
+        "notes": notes,
         "tally": {
+            "notes": len(notes),
+            "notes_conforming": sum(1 for v in notes.values() if v["conforms"]),
             "health_gates": len(health),
             "health_conforming": sum(1 for v in health.values() if v["conforms"]),
             "other_gates": len(other),
@@ -129,6 +134,49 @@ def survey(repo: str = REPO) -> Dict[str, object]:
             "classes_twinned": sum(1 for v in classes.values() if v["twinned"]),
         },
     }
+
+
+# ---- R-24 (c): a proposal's three legs -----------------------------------
+
+_GRADE_ROW = re.compile(r"^\|\s*(A|B)\s*\|", re.M)
+_MEASURED = re.compile(r"\b(measured|derived from data)\b", re.I)
+_SIMULATION = re.compile(r"(scripts/mc_[a-z0-9_]+\.py|\b\d[\d,]*\s+worlds\b|\bsimulat(?:ion|ed)\b)", re.I)
+_AGREEMENT = re.compile(r"^(\*\*)?Agreement(\*\*)?\s*[:—-]", re.M | re.I)
+
+
+def note_legs(text: str) -> Dict[str, bool]:
+    """Which of the three legs a research note carries, and the agreement
+    line that says where they agree. Each leg is a different provenance
+    class: a graded A/B source, a D measurement on our own stores, a
+    simulation — three legs that share a source are one leg."""
+    return {
+        "graded_source": bool(_GRADE_ROW.search(text)),
+        "own_measurement": bool(_MEASURED.search(text)),
+        "simulation": bool(_SIMULATION.search(text)),
+        "agreement_line": bool(_AGREEMENT.search(text)),
+    }
+
+
+def note_conforms(legs: Dict[str, bool]) -> List[str]:
+    names = {"graded_source": "no graded (A/B) source row",
+             "own_measurement": "no measurement on our own stores (measured / derived from data)",
+             "simulation": "no simulation leg (an mc_ script or worlds)",
+             "agreement_line": "no Agreement: line saying where the legs agree or disagree"}
+    return [names[k] for k, v in legs.items() if not v]
+
+
+def survey_notes(repo: str = REPO) -> Dict[str, dict]:
+    out: Dict[str, dict] = {}
+    rdir = os.path.join(repo, "research")
+    if not os.path.isdir(rdir):
+        return out
+    for name in sorted(os.listdir(rdir)):
+        if name.startswith("R-") and name.endswith(".md"):
+            text = open(os.path.join(rdir, name), encoding="utf-8", errors="replace").read()
+            legs = note_legs(text)
+            why = note_conforms(legs)
+            out[name] = {"legs": legs, "conforms": not why, "why_not": why}
+    return out
 
 
 def load_ratchet(repo: str = REPO) -> Optional[dict]:
@@ -158,7 +206,13 @@ def regressions(recorded: Optional[dict], current: dict) -> List[str]:
         lost = set(rec.get("fixed_seeds", [])) - set(cur["fixed_seeds"])
         if lost:
             out.append(f"{name}: fixed seed(s) dropped: {sorted(lost)}")
+    for name, rec in recorded.get("notes", {}).items():
+        cur = current.get("notes", {}).get(name)
+        if cur is not None and rec.get("conforms") and not cur["conforms"]:
+            out.append(f"research note {name}: was conforming, now {cur['why_not']}")
     rt, ct = recorded.get("tally", {}), current["tally"]
+    if ct.get("notes_conforming", 0) < rt.get("notes_conforming", 0):
+        out.append(f"research notes conforming {rt['notes_conforming']} -> {ct['notes_conforming']}")
     if ct["health_conforming"] < rt.get("health_conforming", 0):
         out.append(f"health gates conforming {rt['health_conforming']} -> {ct['health_conforming']}")
     if ct["classes_twinned"] < rt.get("classes_twinned", 0):
@@ -177,7 +231,10 @@ def main() -> int:
     t = cur["tally"]
     print(f"R-24 CONFORMANCE — health gates {t['health_conforming']}/{t['health_gates']} two-way; "
           f"other tracks {t['other_conforming']}/{t['other_gates']}; benchmark classes twinned "
-          f"{t['classes_twinned']}/{t['classes']}")
+          f"{t['classes_twinned']}/{t['classes']}; research notes with three legs + agreement "
+          f"{t['notes_conforming']}/{t['notes']}")
+    for name, v in cur["notes"].items():
+        print(f"  {'OK ' if v['conforms'] else 'NO '} {name:40}" + ("" if v["conforms"] else f"  <- {'; '.join(v['why_not'])}"))
     for name, v in cur["gates"].items():
         if v["health_track"]:
             print(f"  {'OK ' if v['conforms'] else 'NO '} {name:36} red={v['red']} green={v['green']} "

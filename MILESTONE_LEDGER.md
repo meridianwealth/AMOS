@@ -66356,3 +66356,48 @@ legs). Vault `05-build/open-items.md` row `I42`.
 **6,528 collected — 6,520 passed, 7 skipped, 1 failed** (the duplicate
 `## Addendum 535` heading, the other session's). Three tests added in
 `tests/test_rescore_three_legs.py`; no test edited.
+## Addendum 559 — `I43 HC-PROPOSAL-LEGS` BUILT: a research note must carry three INDEPENDENT legs — a graded A/B source, a measurement on our own stores, a simulation — and an **Agreement:** line saying where the legs agree and where they disagree; the count of notes without them may only fall, and a note may not lose a leg. **First reading: 1 of 3 notes conforms, and it is this session's own — only after its agreement section was written for this pin** (2026-10-03)
+
+### 1. THE GAP, NAMED (R3) — R-24 (c) for proposals
+
+Addendum 549 measured it: of the research notes under `research/`, one
+carried all three legs and nothing required it. A proposal could pass on
+one source and one simulation; three legs that share a source are one leg,
+and an "agreement" that is never stated cannot be found false.
+
+### 2. WHAT WAS BUILT — `tools/r24_conformance.py`, `tests/test_r24_proposal_legs.py`
+
+The survey reads every `research/R-*.md` for four parts, each a different
+provenance class: a graded source row (`| A |` or `| B |` in a sources
+table), a measurement on our own stores ("measured" / "derived from
+data"), a simulation (an `scripts/mc_*.py` named, or worlds), and an
+`Agreement:` line. The ratchet records the notes; the pin: non-conforming
+notes may only fall from 2, no recorded note may lose a leg, and this
+session's proposal note conforms. `R-I38-design-absence.md` gained its §7
+— the agreement and, more usefully, the disagreement: the literature frames
+the seven search-space rows as unknown-unknowns, the simulation as "never
+found", the measurement cannot see them — the ceiling is the reference, and
+no leg claims otherwise.
+
+### 3. WHAT THE SCANNER READS AND WHAT IT CANNOT
+
+It reads the FORM: a grade row, the word measured, a simulation named, an
+Agreement line. It cannot read whether the legs are independent in fact or
+whether the agreement line is true; those are review's. The two notes that
+do not conform (`R-ALERTS-notifications.md`, `R-ASK-telegram-delegate.md`)
+are the alerts track's and are named, not altered.
+
+### 4. THE REGISTER
+
+`I43` BUILT. Next: `I44` (the gate retrofit, the count being the finding).
+
+RULINGS: R-24 (c) applied to proposals.
+
+FILES. `tools/r24_conformance.py`; `tests/test_r24_proposal_legs.py` (new);
+`research/R-I38-design-absence.md` (§7 appended); `artifacts/r24_ratchet.json`.
+Vault `05-build/open-items.md` row `I43`.
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,531 collected — 6,523 passed, 7 skipped, 1 failed** (the duplicate
+`## Addendum 535` heading, the other session's). Three tests added in
+`tests/test_r24_proposal_legs.py`; no test edited.

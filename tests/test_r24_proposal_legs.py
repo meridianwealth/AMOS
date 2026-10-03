@@ -1,0 +1,51 @@
+"""I43 HC-PROPOSAL-LEGS (R-24 (c)) — a research note carries three
+independent legs (a graded A/B source, a measurement on our own stores, a
+simulation) and an Agreement line saying where they agree or disagree. The
+count of notes that do not may only fall; a note once conforming may not
+lose a leg.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "tools"))
+
+import r24_conformance as r24  # noqa: E402
+
+#: Measured 2026-10-03, the day the pin was written: of three notes under
+#: research/, one carried all four parts after its agreement section was
+#: added; the other two are another track's and carry two or three.
+NOTES_NONCONFORMING_BASELINE = 2
+
+
+def test_a_note_needs_three_legs_and_an_agreement_line():
+    full = ("| Grade | Source |\n|---|---|\n| A | Someone 2019 |\n"
+            "Measured on this tree: 3 of 9.\n`scripts/mc_x.py` over 4,000 worlds.\n"
+            "**Agreement:** the legs agree on the mechanism.\n")
+    assert r24.note_conforms(r24.note_legs(full)) == []
+    one_source = "| A | Someone |\n"
+    why = r24.note_conforms(r24.note_legs(one_source))
+    assert len(why) == 3 and any("simulation" in w for w in why) and any("Agreement" in w for w in why)
+    # three legs that share a source are one leg: no graded row, no leg
+    assert "no graded (A/B) source row" in r24.note_conforms(r24.note_legs("measured; simulated; Agreement: x"))
+
+
+def test_the_nonconforming_note_count_only_falls_and_no_note_regresses():
+    cur = r24.survey(str(REPO))
+    t = cur["tally"]
+    non = t["notes"] - t["notes_conforming"]
+    assert non <= NOTES_NONCONFORMING_BASELINE, (
+        f"{non} research notes lack a leg or an agreement line: "
+        f"{[k for k, v in cur['notes'].items() if not v['conforms']]}")
+    rec = r24.load_ratchet(str(REPO))
+    assert rec is not None
+    regs = [r for r in r24.regressions(rec, cur) if "research note" in r or "notes conforming" in r]
+    assert regs == [], regs
+
+
+def test_this_sessions_proposal_note_conforms():
+    cur = r24.survey(str(REPO))
+    assert cur["notes"]["R-I38-design-absence.md"]["conforms"], cur["notes"]["R-I38-design-absence.md"]

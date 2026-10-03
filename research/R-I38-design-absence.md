@@ -174,3 +174,18 @@ while the human-only rows stay silent.
    alone.
 
 Register row `I38 HC-DESIGN-ABSENCE`, PROPOSED. Not built in this act.
+
+## 7. Agreement between the legs — dated addition, 2026-10-03 (I43)
+
+**Agreement:** the three legs agree on the mechanism and disagree on the
+reach. The literature (leg 1, grade A) says a planted truth is the oracle
+when none exists and an external protocol is the reference a self-measuring
+system lacks; the measurement on our own tree (leg 2, grade D) says a
+name-graded reference lies — 3 of 9 items read PRESENT while absent — so
+the protocol must be graded on reach, which the literature's tick-box
+warning (grade B) also says; the simulation (leg 3) says the mechanisms
+move a 30-day catch from 0.27 to 0.68. **Where they disagree:** the
+literature frames the seven search-space rows as unknown-unknowns no
+technique elicits, the simulation treats them as "never found" and the
+measurement cannot see them at all — the disagreement is the finding: the
+ceiling is the reference, not the lens, and no leg claims otherwise.
