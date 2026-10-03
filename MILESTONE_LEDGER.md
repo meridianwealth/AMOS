@@ -64275,3 +64275,21 @@ GREEN against the ratchet, which is the finding. **R5 is withdrawn as a number:*
 measured effective rank, reported yearly with its sd, required never to fall, every admission required to
 raise it by R2's 0.5; Dalio's 15–20 stays as the literature's ceiling and not as a target. FILES: `scripts/
 mc_breadth_target_ratchet.py`, `artifacts/mc_breadth_target_ratchet.json` (new, committed with this note).
+
+*Dated note 2026-10-03, RATIFICATION of addendum 533's five breadth rulings as revised by the same-day
+hardening note above:* Hussain, in session, after the five were presented one by one with recommendations:
+**"taking your recommendation on all"**. The ratified formulations, verbatim from the presentation: **R1
+(CL-32)** a closed, versioned theme vocabulary of seven — momentum, short-term reversal, seasonality, low
+risk, skewness, liquidity, regime-fragility — with the fundamentals themes (value, quality, profitability,
+investment, accruals, debt issuance, leverage, profit growth), size and carry named out of mandate; **R2
+(CL-35)** a family is admitted only when it has passed CL-76's screen on at least one cell AND raises the
+book's effective rank (exp-entropy of the correlation eigenvalue shares, on the sample correlation at 3,300
+bars) by at least 0.5; the diversification check is never a gate on its own; **R3 (CL-44)** two variants per
+theme per instrument on the first pass, each a counted trial; a third only by a dated ruling naming what it
+tests; the present grids of 9–12 points retired as search space; **R4 (CL-42)** three routes open — the
+hold/premium route (CL-74), the bucket verdict (CL-75), the unknown-unknown lead into a known-unknown (CL-21);
+the regime-conditioned and re-entry routes stay shut until forward evidence exists; **R5 (CL-18 / X07 GOV-Q1,
+revised)** no numeric breadth target: the effective rank is measured yearly with its sd (0.10 at 3,300 bars),
+may never fall, and every admission must raise it by R2's 0.5; 15–20 is the literature's ceiling, not a target.
+Each row carries the disposition. The theme list is a map version (CL-32's own words) and its first version
+is this list.
