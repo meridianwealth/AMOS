@@ -426,10 +426,23 @@ def run_full_assurance(run_on: str, root: str = ".",
             "no blind spots or observability entries recorded yet — an "
             "EMPTY register is a claim of completeness nobody has made; "
             "entries accrue from the assurance-of-assurance pass"]
-        raised_here = sum(1 for r in receipts
-                          if r.outcome in ("AMBER", "RED"))
-        v9_lines["discovery_ratio"] = discovery_ratio(
-            self_detected=raised_here, root=health_root)
+        # I10 HC-OUTCOME (2026-10-03): this read "self-detected 51,
+        # external 1, share 0.981" — TONIGHT's AMBER/RED receipts against
+        # the ledger's LIFETIME count, while a human audit had logged 87
+        # faults the checker never raised. Same unit on both sides now:
+        # conditions. Self-detected is the distinct finding ids on
+        # non-superseded work orders (what the checker raised that became
+        # an order); external is the H63 ledger, backfilled from the fault
+        # log by scripts/backfill_external_discoveries.py.
+        from .closure_chain import latest_orders
+        self_conditions = {
+            fid for o in latest_orders(health_root).values()
+            if o.get("status") != "SUPERSEDED"
+            for fid in (o.get("finding_ids") or [])}
+        v9_lines["discovery_ratio"] = {
+            **discovery_ratio(self_detected=len(self_conditions), root=health_root),
+            "unit": "conditions: distinct finding ids on non-superseded work "
+                    "orders vs H63 external-discovery rows (lifetime, both)"}
         v9_lines["ttc_reporting_only"] = ttc_report(
             TTCLedger(root=health_root).records())
         v9_lines["open_predictions"] = CalibrationLedger(
@@ -982,6 +995,13 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(v9_lines["data_need"])
     if "layer_map_status" in v9_lines:
         lines.append(f"LAYER MAP: {v9_lines['layer_map_status']}")
+    if "discovery_ratio" in v9_lines:
+        dr = v9_lines["discovery_ratio"]
+        lines.append(f"DISCOVERY RATIO (H63, reporting only): self-detected "
+                     f"{dr.get('self_detected')} vs externally discovered "
+                     f"{dr.get('externally_discovered')} conditions; share "
+                     f"{dr.get('self_detected_share_reporting_only')} — "
+                     f"a human found the external ones first")
     # HC-CAP: ONCE per run, measured or explicitly unmeasured — never the
     # per-finding disclaimer that rode on all 700 CAPABILITY findings.
     try:

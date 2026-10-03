@@ -222,14 +222,21 @@ def main() -> int:
     # H12a run-history feed (2026-09-09, addendum 234): the floor's
     # revocation observable was never accumulating — record_run had no
     # caller, so "zero false alarms over N runs" could never be earned
-    # OR revoked. Each self-test drill records one run; false_alarm is
-    # False here because a drill raises no ESTATE alarm — real false
-    # alarms are recorded where they are adjudicated (the H10 quarantine
-    # path), never presumed at run time.
-    for _suite_name, _recall in recalls.items():
-        _rec = ladder.suite(_suite_name)
-        _rec.mutation_recall = _recall
-        _rec.record_run(false_alarm=False, run_on=run_on)
+    # OR revoked. Each self-test drill records one run.
+    # I10 HC-OUTCOME (2026-10-03): false_alarm was a constant False here
+    # because "real false alarms are recorded where they are adjudicated"
+    # and no adjudication existed — 24 runs, zero false alarms, on every
+    # suite, unmeasured. Now the two records that answer it are read first
+    # (a DO_NOTHING act whose reason says the alarm was wrong; an order
+    # cleared with no remediation applied, H10's own definition), each
+    # charged once to its checker's drill suite, and the run is recorded
+    # with the measured value. The storm counter is derived from that
+    # ledger's trailing week — it was reset to zero at every load before.
+    from adaptive_apex.health.false_alarms import (
+        apply_to_ladder, false_alarm_receipt, record_false_alarms)
+    _fa_new = record_false_alarms(run_on, ledger.rows())
+    apply_to_ladder(ladder, run_on, _fa_new, recalls)
+    receipts.append(false_alarm_receipt(run_on, _fa_new, ladder))
     receipts.append(CheckReceipt(
         run_on=run_on, checker="CORRECT", component_no=50,
         component_label="Harness itself", question_id="Q50.C1",

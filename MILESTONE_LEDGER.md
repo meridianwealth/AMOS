@@ -63076,3 +63076,104 @@ Vault `05-build/open-items.md` row `I22`.
 column had not been regenerated after the row was marked BUILT. Regenerated
 with `tools/register_order.py --write` (95 DONE, 44 live); the two pass alone.
 No code changed.
+
+## Addendum 523 — `I10 HC-OUTCOME` BUILT (both halves): **a false alarm can now be found, charged and moved on**, and the first measurement charges SIX — six orders the checker raised that cleared with nothing changed, over the weekly storm budget on the first night; **and the H63 ledger carries the fault log** — 88 external discoveries where it carried one, so the discovery ratio reads 0.685 instead of 0.981 (2026-10-03)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3)
+
+`adaptive_apex/health/authority.py` carries the whole false-alarm machinery
+— the per-suite count, the two-strike quarantine (H10), the 1/370 floor
+(H12), the weekly storm budget (H31) — and nothing reached it. The nightly
+recorded every run as `false_alarm=False` because, in its own words, "real
+false alarms are recorded where they are adjudicated", and no adjudication
+existed. `week_false_alarms` was reset to zero at every load, so storm mode
+could never trigger across nights. The ladder read 24 runs, zero false
+alarms, on every suite: an unmeasured zero that reads as a clean record.
+
+`honesty.record_external_discovery` (H63: "a human found it first") had one
+row, written retroactively on 2026-09-09, while the fault log compiled by
+Hussain's audit (addendum 496) carried 87 faults the checker never raised.
+The nightly's discovery ratio read **self-detected 51, externally
+discovered 1, share 0.981** — tonight's AMBER/RED receipts against the
+ledger's lifetime count, a checker that had missed nearly everything
+reporting itself as finding nearly everything. The repeat-failure half
+(`I10a`) was built in addendum 503; this closes the row.
+
+### 2. WHAT WAS BUILT
+
+**`adaptive_apex/health/false_alarms.py`.** A false alarm is found from
+the two records that already carry it, each rule from the spec's own text:
+
+- **DISPOSITIONED** — a `DO_NOTHING` act on the order whose H59 reason is
+  "insufficient evidence" or "preferable current state". The other three
+  reasons concede the defect and decline the fix: a real alarm.
+- **CLEARED** — H10's own definition, *red-without-code-change*: an order
+  never remediated whose every question has read GREEN on
+  `RESOLVED_GREEN_DAYS` distinct run days since it was filed. A transient
+  real fault lands here too, and that is H10's choice, stated in the module.
+
+Each is recorded ONCE on `false_alarms.jsonl` (append-only, by order id) and
+charged to the drill suite of the checker that asked the order's questions —
+the ladder's own namespace; a checker with no drill suite is recorded with
+`suite: null` and the receipt says it has no authority to lose. Superseded
+duplicate orders (addendum 521) are never charged. The nightly's step 1 now
+records each suite's run with the MEASURED value, each alarm a strike
+(`SuiteRecord.record_false_alarm`, factored out of `record_run`: H10 counts
+alarms, not nights), and the storm counter is the ledger's trailing seven
+days — derived, never reset. One receipt a night, `HC.false_alarms`: AMBER
+when a charge lands (suite, basis, quarantine and storm named), GREEN with
+the standing figures otherwise.
+
+**`scripts/backfill_external_discoveries.py`.** Reads the fault-log table
+(a splitter that keeps pipes inside backticks and rejoins the prose cells
+where CL-76 and CL-77 write absolute-value bars) and appends one H63 row
+per fault through the ledger's own writer, every post-mortem field from the
+row's own columns and the benchmark's fault class as what detector was
+missing. CL-88 is excluded by name: the nightly's own pool check raised it
+(addendum 517), so it is self-detected. Idempotent by fault id. **Applied
+once, on the record: 88 rows, 87 added.** The discovery ratio now compares
+like with like — distinct finding ids on non-superseded work orders against
+the H63 rows, both lifetime — and is PRINTED on the report (it was computed
+into the JSON and never shown): **191 self-detected vs 88 external, share
+0.685.**
+
+### 3. THE FIRST MEASUREMENT
+
+Six orders cleared with nothing changed: `productive.charts` three
+(Q35.P1, Q11.P1/Q13.P1, Q26.P1), `alive.deadlines` two (Q20.A1, Q23.A1),
+one ARCHITECTURE append-only order with no suite. Six in one week is over
+H31's budget of three, so the estate is in STORM on the first night — and
+`AuthorityLadder.estate_outcome` has no caller, which is `I26`'s row: the
+storm governs nothing tonight, and the record says so rather than the
+ladder reading calm. Measured on a copy of the live stores; the live ledger
+is written by the nightly.
+
+### 4. LIMITS
+
+- Two alarms charged to one suite on one night quarantine it; the first
+  nightly will quarantine `productive.charts` and `alive.deadlines`. That is
+  H10 applied to the record as it stands, not a judgement that those alarms
+  were wrong in substance — the CLEARED rule is the spec's.
+- The charge reads the checker from the harness ledger's first receipt on
+  the question; a question two checkers ask charges the first seen.
+- The benchmark has no false-alarm class (the fault log carries none);
+  `holds_on_adjacent` and `prospective_pass` are by hand in the gate entry.
+
+### 5. THE REGISTER
+
+`I10` BUILT. `I26` is now startable (its blocker was this row).
+
+RULINGS: none raised. R-8 (backfill from the fault log) applied; R-2
+(recorded act, originals kept) applied.
+
+FILES. `adaptive_apex/health/false_alarms.py`,
+`tests/test_health_false_alarms.py`,
+`scripts/backfill_external_discoveries.py` (new);
+`adaptive_apex/health/authority.py`; `adaptive_apex/health/full_assurance.py`;
+`adaptive_apex/health/detector_changes.py`; `scripts/run_health_checker.py`;
+the live H63 ledger under the health data directory. Vault
+`05-build/open-items.md` row `I10`.
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,287 collected — 6,280 passed, 7 skipped, 0 failed.** Eleven tests added
+in `tests/test_health_false_alarms.py`; no test edited.

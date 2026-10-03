@@ -82,16 +82,22 @@ class SuiteRecord:
     def record_run(self, false_alarm: bool, run_on: str) -> None:
         self.runs += 1
         if false_alarm:
-            self.false_alarms += 1
-            self.consecutive_false_alarms += 1
-            if self.consecutive_false_alarms >= QUARANTINE_STRIKES:
-                self.rung = QUARANTINED
-                self.quarantine_note = (
-                    f"{run_on}: {QUARANTINE_STRIKES} consecutive false "
-                    "alarms (H10); repair and re-measure mutation recall "
-                    "before any rung above QUARANTINED")
+            self.record_false_alarm(run_on)
         else:
             self.consecutive_false_alarms = 0
+
+    def record_false_alarm(self, run_on: str) -> None:
+        """One strike (H10). Factored out of record_run on 2026-10-03
+        (I10): a night that charges several false alarms to one suite is
+        several alarms, and the spec counts alarms, not nights."""
+        self.false_alarms += 1
+        self.consecutive_false_alarms += 1
+        if self.consecutive_false_alarms >= QUARANTINE_STRIKES:
+            self.rung = QUARANTINED
+            self.quarantine_note = (
+                f"{run_on}: {QUARANTINE_STRIKES} consecutive false "
+                "alarms (H10); repair and re-measure mutation recall "
+                "before any rung above QUARANTINED")
 
     @property
     def false_alarm_rate(self) -> Optional[float]:

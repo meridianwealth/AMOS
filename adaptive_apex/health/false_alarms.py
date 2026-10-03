@@ -1,0 +1,257 @@
+"""I10 HC-OUTCOME (the false-alarm half) — an alarm can be found FALSE, the
+finding is recorded, and the authority ladder moves on it.
+
+THE GAP, NAMED BEFORE THE BUILD (R3). `authority.py` carries the whole
+false-alarm machinery — the per-suite count, the two-strike quarantine
+(H10), the 1/370 floor (H12), the weekly storm budget (H31) — and nothing
+ever reached it. The nightly recorded every run as ``false_alarm=False``
+because "real false alarms are recorded where they are adjudicated" and no
+adjudication existed; `week_false_alarms` is reset to zero at every load,
+so storm mode could never trigger across nights. Twenty-four runs, zero
+false alarms, on every suite: an unmeasured zero read as a clean record.
+
+WHAT A FALSE ALARM IS — two rules, each from the record it already lives in:
+
+  DISPOSITIONED  the operator or a session filed a DO_NOTHING act on the
+                 order with the reason "insufficient evidence" or
+                 "preferable current state" (H59's reasons, reused). The
+                 other three reasons — risk over benefit, unsafe timing,
+                 undemonstrated benefit — concede the defect and decline
+                 the fix: a real alarm, not a false one.
+  CLEARED        H10's own definition, "red-without-code-change": an order
+                 that never reached REMEDIATION_APPLIED whose every question
+                 has read GREEN on RESOLVED_GREEN_DAYS distinct run days
+                 since it was filed. The condition went away with nothing
+                 changed. A transient real fault lands here too, and that
+                 is H10's choice, not this module's: a check that fires on
+                 what clears by itself is paying the false-alarm cost
+                 either way.
+
+Each is recorded ONCE on `false_alarms.jsonl` (append-only, keyed by order
+id) with the suite it is charged to. The suite is the drill suite of the
+checker that asked the order's questions — the ladder's own namespace — and
+a checker with no drill suite is recorded with ``suite: null``: it has no
+authority to lose, and the row says so rather than inventing a suite.
+
+THE LADDER MOVES ON IT. The nightly's step 1 records each suite's run with
+``false_alarm`` = whether a false alarm was charged to it tonight (the
+quarantine counts consecutive NIGHTS, as the ladder always did), and the
+storm counter is the ledger's rows in the trailing seven days — derived,
+never reset.
+
+New rule: none. H10, H12, H31 and H59 are the spec's; the two rules above
+name which existing records answer them.
+"""
+
+from __future__ import annotations
+
+import datetime as _dt
+import json
+import os
+from typing import Dict, Iterable, List, Optional, Sequence
+
+from . import HEALTH_DATA_DIR
+from .authority import STORM_BUDGET_PER_WEEK, AuthorityLadder
+from .closure_chain import (RESOLVED_GREEN_DAYS, all_green, latest_orders, load_acts,
+                            load_chain, question_days)
+from .ledger import CheckReceipt
+
+FALSE_ALARMS_BASENAME = "false_alarms.jsonl"
+QUESTION_ID = "HC.false_alarms"
+
+#: H59 reasons that say the ALARM was wrong, not that the fix is declined.
+FALSE_ALARM_REASONS = ("insufficient evidence", "preferable current state")
+
+#: Checker -> the drill suite the ladder grades it under (self_test.py's
+#: names). Checkers absent here have no suite and no RED to lose.
+SUITE_OF_CHECKER = {
+    "ALIVE": "alive.deadlines",
+    "CORRECT": "correct.mutation_drill",
+    "GROUNDED": "grounded.deterministic",
+    "PRODUCTIVE": "productive.charts",
+}
+
+STORM_WINDOW_DAYS = 7
+
+
+def _rows(path: str) -> List[dict]:
+    if not os.path.exists(path):
+        return []
+    out = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if line:
+                out.append(json.loads(line))
+    return out
+
+
+def _append(path: str, row: dict) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
+
+
+def checker_of_questions(ledger_rows: Iterable, qids: Sequence[str]) -> Optional[str]:
+    """The checker that asked these questions, from the harness ledger.
+    Questions asked by more than one checker charge the first seen."""
+    want = set(qids)
+    for r in ledger_rows:
+        q = r.question_id if hasattr(r, "question_id") else r.get("question_id")
+        if q in want:
+            return r.checker if hasattr(r, "checker") else r.get("checker")
+    return None
+
+
+def _history_states(order: dict) -> List[str]:
+    out = []
+    for h in order.get("history") or []:
+        out.append(h.get("to") if isinstance(h, dict) else str(h))
+    return out
+
+
+def dispositioned(acts_by_order: Dict[str, List[dict]]) -> Dict[str, dict]:
+    """order_id -> the DO_NOTHING act whose reason says the alarm was false."""
+    out: Dict[str, dict] = {}
+    for oid, acts in acts_by_order.items():
+        for a in acts:
+            if a.get("kind") == "DO_NOTHING" and a.get("reason") in FALSE_ALARM_REASONS:
+                out[oid] = a
+                break
+    return out
+
+
+def cleared_without_change(chain: Dict[str, dict], ledger_rows: Sequence,
+                           run_on: str, superseded: Optional[set] = None,
+                           ) -> Dict[str, dict]:
+    """order_id -> {green_days, since} for orders never remediated whose
+    questions have all read GREEN on RESOLVED_GREEN_DAYS distinct run days
+    after they were filed (H10: red-without-code-change)."""
+    out: Dict[str, dict] = {}
+    for oid, order in chain.items():
+        if order.get("state") == "CLOSED":
+            continue
+        if superseded is not None and oid in superseded:
+            continue        # a duplicate of a condition another order carries
+        if "REMEDIATION_APPLIED" in _history_states(order):
+            continue
+        qids = list(order.get("question_ids") or [])
+        if not qids:
+            continue
+        filed = str(order.get("recorded_on") or "")[:10]
+        days = question_days(ledger_rows, qids)
+        green = sorted(d for d, day in days.items()
+                       if d > filed and d <= run_on and all_green(day, qids))
+        if len(green) >= RESOLVED_GREEN_DAYS:
+            out[oid] = {"green_days": green[:RESOLVED_GREEN_DAYS], "since": filed,
+                        "question_ids": qids}
+    return out
+
+
+def record_false_alarms(run_on: str, ledger_rows: Sequence,
+                        health_root: str = HEALTH_DATA_DIR) -> List[dict]:
+    """Append the false alarms not yet on the ledger; return the new rows."""
+    path = os.path.join(health_root, FALSE_ALARMS_BASENAME)
+    known = {r["order_id"] for r in _rows(path)}
+    chain = load_chain(health_root)
+    new: List[dict] = []
+
+    def charge(oid: str, basis: str, detail: dict) -> None:
+        if oid in known:
+            return
+        qids = list((chain.get(oid) or {}).get("question_ids") or detail.get("question_ids") or [])
+        checker = checker_of_questions(ledger_rows, qids)
+        row = {"order_id": oid, "recorded_on": run_on, "basis": basis,
+               "checker": checker, "suite": SUITE_OF_CHECKER.get(checker or ""),
+               "question_ids": qids, **detail}
+        _append(path, row)
+        known.add(oid)
+        new.append(row)
+
+    for oid, act in dispositioned(load_acts(health_root)).items():
+        charge(oid, "DISPOSITIONED (H59 DO_NOTHING: %s)" % act.get("reason"),
+               {"act_by": act.get("by"), "act_on": act.get("run_on"),
+                "act_detail": act.get("detail")})
+    superseded = {oid for oid, o in latest_orders(health_root).items()
+                  if o.get("status") == "SUPERSEDED"}
+    for oid, d in cleared_without_change(chain, ledger_rows, run_on, superseded).items():
+        charge(oid, "CLEARED (H10 red-without-code-change: %d GREEN run days, "
+                    "no remediation applied)" % RESOLVED_GREEN_DAYS, d)
+    return new
+
+
+def charged_tonight(new_rows: Sequence[dict]) -> Dict[str, int]:
+    """suite -> false alarms charged in this run (unsuited rows excluded)."""
+    out: Dict[str, int] = {}
+    for r in new_rows:
+        if r.get("suite"):
+            out[r["suite"]] = out.get(r["suite"], 0) + 1
+    return out
+
+
+def week_count(run_on: str, health_root: str = HEALTH_DATA_DIR) -> int:
+    """H31's storm counter: ledger rows in the trailing seven days."""
+    end = _dt.date.fromisoformat(run_on[:10])
+    start = end - _dt.timedelta(days=STORM_WINDOW_DAYS - 1)
+    n = 0
+    for r in _rows(os.path.join(health_root, FALSE_ALARMS_BASENAME)):
+        try:
+            d = _dt.date.fromisoformat(str(r.get("recorded_on"))[:10])
+        except ValueError:
+            continue
+        if start <= d <= end:
+            n += 1
+    return n
+
+
+def apply_to_ladder(ladder: AuthorityLadder, run_on: str,
+                    new_rows: Sequence[dict], recalls: Dict[str, float],
+                    health_root: str = HEALTH_DATA_DIR) -> Dict[str, int]:
+    """The nightly's step 1, with the measured value: one run per drilled
+    suite, false_alarm = charged tonight; the storm counter derived."""
+    charged = charged_tonight(new_rows)
+    for suite, recall in recalls.items():
+        rec = ladder.suite(suite)
+        rec.mutation_recall = recall
+        rec.record_run(false_alarm=suite in charged, run_on=run_on)
+        for _ in range(charged.get(suite, 0) - 1):     # H10 counts alarms
+            rec.record_false_alarm(run_on)
+    ladder.week_false_alarms = week_count(run_on, health_root)
+    return charged
+
+
+def false_alarm_receipt(run_on: str, new_rows: Sequence[dict],
+                        ladder: AuthorityLadder,
+                        health_root: str = HEALTH_DATA_DIR) -> CheckReceipt:
+    """AMBER when a false alarm was charged tonight (the suite named, and
+    whether it is now quarantined or the estate in storm); GREEN otherwise
+    with the ledger's standing figures — a measured zero of a ledger with a
+    live write path, not a vacuous tick."""
+    total = len(_rows(os.path.join(health_root, FALSE_ALARMS_BASENAME)))
+    week = ladder.week_false_alarms
+    standing = "; ".join(
+        f"{name} {rec.false_alarms}/{rec.runs} runs ({rec.rung})"
+        for name, rec in sorted(ladder.suites.items()))
+    if new_rows:
+        parts = []
+        for r in new_rows:
+            suite = r.get("suite") or f"{r.get('checker')} (no drill suite — no authority to lose)"
+            parts.append(f"{r['order_id']} charged to {suite}: {r['basis']}")
+        quarantined = sorted(n for n, rec in ladder.suites.items() if rec.rung == "QUARANTINED")
+        outcome, detail = "AMBER", (
+            f"{len(new_rows)} false alarm(s) recorded tonight — " + "; ".join(parts)
+            + f" || week {week}/{STORM_BUDGET_PER_WEEK}"
+            + (" STORM" if ladder.storm else "")
+            + (f" || quarantined: {quarantined}" if quarantined else "")
+            + f" || ladder: {standing}")
+    else:
+        outcome, detail = "GREEN", (
+            f"no false alarm charged tonight; ledger {total} row(s), week {week}"
+            + (" STORM" if ladder.storm else "") + f" || ladder: {standing}")
+    return CheckReceipt(
+        run_on=run_on, checker="CORRECT", component_no=50,
+        component_label="Harness itself", question_id=QUESTION_ID,
+        outcome=outcome, seed=None,
+        inputs_note="closure_acts.jsonl DO_NOTHING reasons; closure_chain.jsonl "
+                    "orders never remediated against the harness ledger's GREEN days",
+        detail=detail)

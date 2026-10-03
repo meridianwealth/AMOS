@@ -294,6 +294,29 @@ CHANGES: Tuple[Registered, ...] = (
         (True, "8 return-code fields in 3 live stores: no open run, GREEN; "
                "the ended eleven-cycle run is not raised"),
         (True, _SILENT)),
+    Registered(
+        _c("I10b", "false alarm found and charged", "24 runs, zero false "
+           "alarms, on every suite: record_run(false_alarm=False) was a "
+           "constant, week_false_alarms reset at every load", "a DO_NOTHING "
+           "act whose reason says the alarm was wrong, or an order cleared "
+           "with no remediation applied (H10), charged once to the checker's "
+           "drill suite; the storm week derived from the ledger"),
+        ("HC.false_alarms",), (), 0,
+        (True, "the planted insufficient-evidence act on an ALIVE order is "
+               "charged to alive.deadlines; two charged nights quarantine"),
+        (True, "declining a real fix (risk over benefit) is not charged; an "
+               "order whose remediation was applied is a fix, not a false "
+               "alarm; a quiet night is GREEN with the standing figures"),
+        (True, "one receipt a night; a charge is one row per order, once"),
+        adjacent_by_hand=(True, "the live estate on 2026-10-03, measured on a "
+                                "copy before wiring: six orders cleared with no "
+                                "remediation — productive.charts three, "
+                                "alive.deadlines two, ARCHITECTURE one with no "
+                                "suite; six in one week is over the storm "
+                                "budget of three on the first night"),
+        prospective_by_hand=(True, "the fault log carries no false-alarm "
+                                   "fault; the planted act and the planted "
+                                   "cleared order are the two cases")),
 )
 
 
