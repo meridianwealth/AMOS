@@ -63486,3 +63486,8 @@ the precision-weighted combination with the prior at its published standard erro
 correction and bump diagnostic on forward readings; JKP's κ shrinkage at τ 0.35 beside every raw
 Sharpe; and the hunt's decay constant and the look prior's discount held a priori until the
 pooled number exists. Nothing else in 513 changes standing by this note. CL-77 carries the same.
+
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,304 collected — 6,297 passed, 7 skipped, 0 failed.** Six tests added in
+`tests/test_health_harmony_nightly.py`; no test edited.
