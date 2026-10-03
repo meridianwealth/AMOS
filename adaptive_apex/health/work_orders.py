@@ -213,7 +213,16 @@ class WorkOrderQueue:
     wait VISIBLY (returned by ``waiting``, never dropped). Stale locators
     block the order, not the queue."""
 
-    def __init__(self, orders: Iterable[WorkOrder], head_commit: str) -> None:
+    def __init__(self, orders: Iterable[WorkOrder], head_commit: str,
+                 freshness=None) -> None:
+        """``freshness`` (I24, 2026-10-03): an optional rule
+        ``order -> "FRESH" | "STALE" | "NO_LOCATOR" | "UNMEASURED"`` that
+        replaces the bare commit comparison. Without it the old rule holds
+        (callers and tests that predate it). With it, a STALE order is
+        blocked, and a BLOCKED order whose locator reads FRESH again — the
+        files it names unchanged since its commit — is re-opened: H28 says
+        stale until regenerated, and code that has not moved has not made
+        a locator stale."""
         self.head = head_commit
         # HC-39b — **THE CLIMB IS AN ORDERING, NOT AN INFLATED NUMBER.**
         #
@@ -238,6 +247,13 @@ class WorkOrderQueue:
                                    -(o.persistence if o.persistence
                                      is not None else -1)))
         for o in self.orders:
+            if freshness is not None:
+                state = freshness(o)
+                if o.status == "OPEN" and state == "STALE":
+                    o.status = "BLOCKED_STALE_LOCATOR"
+                elif o.status == "BLOCKED_STALE_LOCATOR" and state == "FRESH":
+                    o.status = "OPEN"
+                continue
             if o.status == "OPEN" and o.freshness(head_commit) == "STALE" \
                     and o.locator_commit != "MIXED":
                 o.status = "BLOCKED_STALE_LOCATOR"
@@ -274,10 +290,15 @@ class WorkOrderQueue:
                 return
         raise WorkOrderMisuse(f"no order {order_id!r} in the queue")
 
-    def persist(self, root: str = HEALTH_DATA_DIR) -> str:
+    def persist(self, root: str = HEALTH_DATA_DIR,
+                only: Optional[Iterable[WorkOrder]] = None) -> str:
+        """Append a row per order — or, with ``only`` (I24), per order whose
+        state is new or changed, so a queue built over the standing open
+        set does not re-write a hundred unchanged rows a night."""
         os.makedirs(root, exist_ok=True)
         path = os.path.join(root, WORK_ORDERS_BASENAME)
+        rows = self.orders if only is None else list(only)
         with open(path, "a", encoding="utf-8") as fh:
-            for o in self.orders:
+            for o in rows:
                 fh.write(json.dumps(asdict(o), sort_keys=True) + "\n")
         return path

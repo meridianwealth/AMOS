@@ -515,18 +515,59 @@ def run_full_assurance(run_on: str, root: str = ".",
         v9_lines["findings_persisted_new"] = len(fresh)
         v9_lines["findings_seen_total"] = len(found)
         if not fresh:
-            v9_lines["work_orders"] = "none new this run"
-            return []
+            # I24: no new order tonight, but the standing open set is still
+            # judged for freshness and the cap below — this returned here.
+            v9_lines["work_orders_new"] = "none new this run"
         graph = MeasuredDependencyGraph(
             LineageRecorder(root=health_root).events())
         # component_tasks {} is the honest start: the canonical
         # component->task mapping is unmeasured for these lens findings,
         # so each finding stands as its own order at blast radius 0 —
         # severity underestimates rather than fabricates (H16 posture).
+        #
+        # I24 HC-WORK-ORDERS (2026-10-03). head_commit was the literal
+        # "full-assurance": the 90 orders with a REAL locator compared a
+        # sha to it and were blocked for ever; the 1,256 without one read
+        # fresh. HEAD is the repo's now; a locator is fresh when the files
+        # it names are unchanged since its commit. The queue is built over
+        # the OPEN set (standing + tonight's), so the WIP cap holds against
+        # the hundred standing open, not tonight's handful; only new or
+        # changed rows are persisted.
+        from .closure_chain import latest_findings, latest_orders
+        from .order_freshness import freshness_of, head_commit, locator_files
+        from .work_orders import WorkOrder as _WO
+        head = head_commit(root)
         orders = group_by_origin(fresh, graph, component_tasks={},
-                                 head_commit="full-assurance")
-        queue = WorkOrderQueue(orders, head_commit="full-assurance")
-        queue.persist(root=health_root)
+                                 head_commit=head or "full-assurance")
+        new_ids = {o.order_id for o in orders}
+        standing_rows = {oid: row for oid, row in latest_orders(health_root).items()
+                         if row.get("status") in ("OPEN", "BLOCKED_STALE_LOCATOR")
+                         and oid not in new_ids}
+        _fields = {f for f in _WO.__dataclass_fields__}
+        standing = [_WO(**{k: v for k, v in row.items() if k in _fields})
+                    for row in standing_rows.values()]
+        before = {o.order_id: o.status for o in standing}
+        fmap = latest_findings(health_root)
+        fresh_states: Dict[str, str] = {}
+
+        def _freshness(o):
+            state, _why = freshness_of(o.locator_commit,
+                                       locator_files(o.finding_ids, fmap), head, root)
+            fresh_states[state] = fresh_states.get(state, 0) + 1
+            return state
+
+        queue = WorkOrderQueue(orders + standing, head_commit=head or "full-assurance",
+                               freshness=_freshness)
+        changed = [o for o in queue.orders
+                   if o.order_id in new_ids or before.get(o.order_id) != o.status]
+        queue.persist(root=health_root, only=changed)
+        v9_lines["order_freshness"] = {"head": head, "states": fresh_states,
+                                       "reopened": sorted(o.order_id for o in standing
+                                                          if before[o.order_id] == "BLOCKED_STALE_LOCATOR"
+                                                          and o.status == "OPEN"),
+                                       "newly_blocked": sorted(o.order_id for o in standing
+                                                               if before[o.order_id] == "OPEN"
+                                                               and o.status == "BLOCKED_STALE_LOCATOR")}
         # HC-39b: the climb, as a count per rung. VISIBILITY only — the
         # rungs order the queue and name a state; nothing here grants or
         # withholds authority, and the checker stays orchestrate-only
@@ -537,9 +578,11 @@ def run_full_assurance(run_on: str, root: str = ".",
             rungs[o.persistence_state] += 1
         v9_lines["work_orders"] = {
             "cut": len(orders),
+            "open_set": len(orders) + len(standing),
             "open_in_wip": len(queue.open_slots()),
             "waiting_visible": len(queue.waiting()),
-            "blocked_stale": len(queue.blocked())}
+            "blocked_stale": len(queue.blocked()),
+            "rows_persisted": len(changed)}
         v9_lines["persistence_rungs"] = rungs
         return []
 
@@ -1031,6 +1074,12 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(v9_lines["data_need"])
     if "layer_map_status" in v9_lines:
         lines.append(f"LAYER MAP: {v9_lines['layer_map_status']}")
+    if "order_freshness" in v9_lines:
+        of = v9_lines["order_freshness"]
+        lines.append(f"ORDER FRESHNESS (H28 at HEAD {of.get('head')}): {of.get('states')}; "
+                     f"re-opened {len(of.get('reopened', []))}, newly blocked "
+                     f"{len(of.get('newly_blocked', []))}; WIP cap over the open set "
+                     f"{(v9_lines.get('work_orders') or {}).get('open_set', '?')}")
     if "authority_gate" in v9_lines:
         ag = v9_lines["authority_gate"]
         lines.append(f"AUTHORITY GATE (H12/H31, freeze_policy.amber): effective RED "

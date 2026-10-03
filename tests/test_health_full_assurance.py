@@ -123,7 +123,12 @@ def test_same_day_rerun_appends_no_duplicate_findings(tmp_path):
     second = run_full_assurance("2026-09-10", root=".",
                                 health_root=str(tmp_path))
     assert second["v9_surfaces"]["findings_persisted_new"] == 0
-    assert second["v9_surfaces"]["work_orders"] == "none new this run"
+    # I24 (2026-10-03): the standing open set is judged every run, so the
+    # machine's line is now the dict and "none new" is its own key; the
+    # claim here — a same-day rerun cuts nothing and appends nothing — is
+    # unchanged.
+    assert second["v9_surfaces"]["work_orders_new"] == "none new this run"
+    assert second["v9_surfaces"]["work_orders"]["cut"] == 0
     with open(os.path.join(str(tmp_path), "work_orders.jsonl"),
               encoding="utf-8") as fh:
         assert len(fh.readlines()) == orders_after_first

@@ -156,6 +156,23 @@ def finding_from_receipts(group: Sequence[CheckReceipt], days: Sequence[str]
         do_not=["do not change the check to accommodate the build (R3)",
                 "do not treat a green re-run as closure without the "
                 "full verification set (H28)"],
+        # I24: an H41 escalation rides the CAPABILITY lens and names its
+        # gap class in the question id (H41.L3.G7) — H35's class, read
+        # from the receipt, never defaulted.
+        gap_class=(lead.question_id.split(".")[2]
+                   if lead.checker == "CAPABILITY"
+                   and lead.question_id.startswith("H41.")
+                   and lead.question_id.count(".") >= 2 else None),
+        # and its H43 decision is the one the receipt IS: escalate — the
+        # what/why/how are the receipt's own words, the next test that the
+        # class stops recurring. Nothing invented here.
+        decision=({"choice": "escalate",
+                   "what": lead.detail[:200],
+                   "why": f"the class recurred past the limit ({lead.inputs_note[:120]})",
+                   "how": f"open the review the level names ({lead.question_id})",
+                   "next_test": "no H41 receipt on this class within the recurrence window"}
+                  if lead.checker == "CAPABILITY" and lead.question_id.startswith("H41.")
+                  else None),
     )
 
 
@@ -181,13 +198,18 @@ def mechanical_findings(tonight: Sequence[CheckReceipt],
     once."""
     bad = ("RED", "AMBER", "ERROR")
     history = list(history)
-    tonight_all = [r for r in tonight if r.checker != "CAPABILITY"]
+    # I24 HC-WORK-ORDERS (2026-10-03): CAPABILITY receipts are excluded
+    # (the 700-finding disclaimer storm), EXCEPT the H41 escalations that
+    # ride that lens — "a review is a work order", and seven L3/L4
+    # receipts had never become one.
+    from .order_freshness import mechanical_receipt_keeps
+    tonight_all = [r for r in tonight if mechanical_receipt_keeps(r)]
     tonight = [r for r in tonight_all if r.outcome in bad]
     skipped = [r for r in tonight_all if r.outcome == "SKIPPED"]
     bad_days: Dict[Tuple[str, str], Set[str]] = defaultdict(set)
     skip_days: Dict[Tuple[str, str], Set[str]] = defaultdict(set)
     for r in history:
-        if r.checker == "CAPABILITY":
+        if not mechanical_receipt_keeps(r):
             continue
         if r.outcome in bad:
             bad_days[defect_key(r)].add(r.run_on)

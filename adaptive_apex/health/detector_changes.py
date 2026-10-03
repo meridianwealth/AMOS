@@ -437,6 +437,30 @@ CHANGES: Tuple[Registered, ...] = (
                                 "where it listed none"),
         prospective_by_hand=(True, "rulings R-13 and R-14 applied as written; "
                                    "no fault class — a reporting surface")),
+    Registered(
+        _c("I24", "work orders: freshness, cap, escalation", "head_commit was "
+           "the literal 'full-assurance', so the 90 orders with a real locator "
+           "were blocked for ever and the 1,256 without one read fresh; the "
+           "cap held against tonight's new orders; seven H41 escalations never "
+           "became orders", "freshness against the real HEAD and the files a "
+           "locator names; the queue over the open set; H41 receipts kept by "
+           "the inlet"),
+        (), (), 0,
+        (True, "a locator whose named file changed since its commit is STALE "
+               "and blocked; one whose files did not move is FRESH and a "
+               "blocked order re-opens; an H41 receipt on the CAPABILITY lens "
+               "becomes a finding on persistence"),
+        (True, "an order with no locator is never blocked by this rule; a "
+               "plain CAPABILITY receipt still never files; only new or "
+               "changed rows are persisted"),
+        (True, "no receipt: the machine's section line reports states and "
+               "counts; nothing alarms"),
+        adjacent_by_hand=(True, "measured on the live store before wiring: 90 "
+                                "BLOCKED_STALE_LOCATOR rows all compared a sha "
+                                "to the literal; the first run with HEAD "
+                                "re-judges them by their files"),
+        prospective_by_hand=(True, "H28's rule applied as written; the fault "
+                                   "log carries no locator fault")),
 )
 
 

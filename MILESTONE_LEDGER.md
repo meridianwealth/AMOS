@@ -65026,3 +65026,103 @@ FILES. `adaptive_apex/execution/impact_estimate.py`
 (`zero_impact_ceiling_usd`, `zero_impact_holds`, `ImpactBoundUnmeasured`);
 `tests/test_zero_impact_ceiling.py` (new, 12 pins); `MILESTONE_LEDGER.md` (this
 addendum); vault `05-build/open-items.md` (`G32`).
+
+## Addendum 539 — `I24 HC-WORK-ORDERS` BUILT: locator freshness resolves the real HEAD and the files a locator names — **the 90 orders blocked as stale for weeks were the only ones WITH a locator, and every one of them is FRESH: no file they name has changed** — the WIP cap holds over the open set of 190 rather than tonight's handful, and an H41 escalation receipt becomes a work order (2026-10-03)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3), three times
+
+1. `full_assurance` built every order and every queue with
+   `head_commit="full-assurance"`, a literal. `WorkOrder.freshness`
+   compares the locator's commit to it: the 90 orders whose finding
+   carried a REAL locator (a file and line pinned at a real commit)
+   compared `403e8d1 != "full-assurance"` and were `BLOCKED_STALE_LOCATOR`
+   for ever; the 1,256 rows with no locator at all compared the literal to
+   itself and read FRESH. H28's rule blocked exactly the orders it was
+   meant to keep honest and passed the ones with nothing to check.
+2. The queue — "at most 8 open, severity-ordered; the rest wait visibly"
+   (H28) — was built over TONIGHT's new orders only. The cap held against
+   the two or three cut tonight and never against the hundred standing.
+3. The H41 escalation receipts (L3 architectural review, L4
+   meta-capability) ride the CAPABILITY lens, which the finding inlet
+   drops wholesale. Seven L3/L4 receipts on the ledger since 2026-09-27;
+   zero orders. "A review is a work order" was never true.
+
+### 2. WHAT WAS BUILT
+
+`adaptive_apex/health/order_freshness.py`. `head_commit(root)` is the
+repo's real HEAD. A locator is FRESH when generated at HEAD, or when
+every file it names is unchanged between its commit and HEAD (`git diff
+--quiet`) — code that has not moved has not made a locator stale, which
+is H28's own reason ("predates the code it points to") read literally;
+STALE when a named file changed; NO_LOCATOR for the sentinel or an empty
+file list (nothing to be stale, never blocked by this rule); UNMEASURED
+when git cannot answer. `WorkOrderQueue` takes the rule, blocks STALE and
+RE-OPENS a blocked order that reads FRESH; the machine builds it over the
+OPEN SET — standing open and blocked orders (latest row per id,
+superseded excluded) plus tonight's — on every run including nights with
+no new finding, and persists only new or changed rows. The report prints
+`ORDER FRESHNESS (H28 at HEAD …)`. The inlet keeps CAPABILITY receipts
+whose question is an `H41.` escalation; the finding carries the gap class
+the question id names and the H43 decision the receipt IS — `escalate`,
+its what/why/how the receipt's own words — so H35 and H43 are satisfied
+from the record, not defaulted.
+
+### 3. THE FIRST MEASUREMENT — read-only against HEAD c7088f7
+
+```
+OPEN                    100   NO_LOCATOR   (nothing to be stale)
+BLOCKED_STALE_LOCATOR    90   FRESH        (no named file changed since the locator's commit)
+```
+
+Tonight's run re-opens the 90. The open set becomes 190; the cap puts 8
+in WIP and 182 waiting visibly, where before it reported 0–3. Nothing
+was stale. The seven H41 receipts, now in the inlet's history, file as
+AMBER-on-persistence orders under their gap classes.
+
+### 4. LIMITS
+
+- "Unchanged files" is a file-level test; a locator's LINE can move inside
+  an unchanged file only if the file changed, so the test is exact for
+  what it claims and says nothing about semantic drift elsewhere.
+- Re-opening is this rule's; a blocked order whose files later change
+  blocks again. The stream records each change as a row.
+- The escalation decision's `next_test` is the recurrence window's silence
+  — measurable from the ledger, not yet measured by a check.
+
+### 5. THE REGISTER
+
+`I24` BUILT.
+
+RULINGS: none raised. H28, H35, H43 applied as written.
+
+FILES. `adaptive_apex/health/order_freshness.py`,
+`tests/test_health_order_freshness.py` (new);
+`adaptive_apex/health/work_orders.py`; `adaptive_apex/health/full_assurance.py`;
+`adaptive_apex/health/receipt_findings.py`;
+`adaptive_apex/health/detector_changes.py`;
+`tests/test_health_full_assurance.py` (one assertion re-keyed, claim
+unchanged; 12 functions before and after). Vault `05-build/open-items.md`
+row `I24`.
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,402 collected — 6,393 passed, 7 skipped, 2 failed.**
+`tests/test_health_benchmark.py::test_every_logged_fault_has_a_class_and_no_class_is_invented`:
+the concurrent session added fault-log row `CL-89` (no notifier, addendum 536)
+after this build's suite began; it is given class `K00:design` in
+`adaptive_apex/health/benchmark.py` with the reason (an absence of a
+mechanism, no store to plant in) — the mapping's own contract, kept
+current. `tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq`:
+the emitted `seq` advanced by two between two consecutive builds (24165 vs
+24164), which is the live emitter daemon writing between them — it fails
+alone on HEAD the same way and touches nothing in this build. Five tests
+added in `tests/test_health_order_freshness.py`; one assertion in
+`tests/test_health_full_assurance.py` re-keyed (12 functions before and after).
+
+*Dated note, same day — a lost write, found and restored:* this addendum was
+appended by a script that read the ledger, built the new text, and wrote it
+back; between the read and the write the concurrent session appended its own
+block (a second copy of addendum 535, at the file's end) and committed it, so
+this write clobbered theirs on disk while HEAD kept it. Found by the diff
+showing 108 deleted lines under HEAD; their block was re-inserted from HEAD
+verbatim before this addendum, and the diff is additions only. The duplicate
+`## Addendum 535` heading is theirs to strike; it is not touched here.

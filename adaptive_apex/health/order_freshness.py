@@ -1,0 +1,117 @@
+"""I24 HC-WORK-ORDERS — locator freshness against the real HEAD; the WIP
+cap over the OPEN set; escalation receipts reach the inlet.
+
+THE GAP, NAMED BEFORE THE BUILD (R3), three times:
+
+1. `full_assurance` built every order and every queue with
+   ``head_commit="full-assurance"`` — a literal string. `WorkOrder.freshness`
+   compares the locator's commit to it, so an order whose finding carried a
+   REAL locator (a file and line pinned at a real commit, 90 of them)
+   compared `403e8d1 != "full-assurance"` and was BLOCKED_STALE_LOCATOR for
+   ever, while the 1,256 orders with no locator at all compared the literal
+   to itself and read FRESH. The rule meant to block stale locators blocked
+   exactly the orders that had one.
+2. The queue — "at most WIP_CAP open, severity-ordered; the rest wait
+   visibly" (H28) — was built over TONIGHT's new orders only, so the cap
+   held against the handful cut tonight and never against the hundred
+   standing open.
+3. The H41 escalation receipts (L3 architectural review, L4
+   meta-capability) ride the CAPABILITY lens, and the finding inlet drops
+   every CAPABILITY receipt; "a review is a work order" never became one —
+   seven L3/L4 receipts on the ledger, zero orders.
+
+WHAT THIS DOES.
+
+  FRESHNESS   `head_commit(root)` is the repo's real HEAD. A locator is FRESH
+              when it was generated at HEAD, or when every file it names is
+              UNCHANGED between its commit and HEAD (`git diff --quiet`):
+              code that has not moved has not made the locator stale. STALE
+              only when a named file changed. An order with no locator
+              (the "full-assurance" sentinel, or MIXED) has nothing to be
+              stale and is never blocked by this rule; the receipt says so.
+  THE CAP     the queue is built over the OPEN set — the standing open
+              orders (latest row per id, superseded excluded) plus
+              tonight's — and only orders whose STATUS changed (or are new)
+              are persisted, so the stream stays one row per change.
+  ESCALATION  the inlet keeps CAPABILITY receipts whose question is an
+              `H41.` escalation; nothing else about the CAPABILITY exclusion
+              moves (the 700-finding disclaimer storm it prevents stays
+              prevented).
+
+New rule: none. H28's freshness and cap are the spec's; "unchanged files
+are fresh" is H28's own reason ("predates the code it points to") read
+literally.
+"""
+
+from __future__ import annotations
+
+import os
+import subprocess
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+
+NO_LOCATOR = ("full-assurance", "MIXED")
+
+
+def head_commit(repo_root: str = ".") -> Optional[str]:
+    """The repo's short HEAD, or None when git cannot answer (then nothing
+    is blocked and the receipt says freshness was unmeasured)."""
+    try:
+        out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=repo_root,
+                             capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if out.returncode != 0:
+        return None
+    return out.stdout.strip() or None
+
+
+def files_changed_since(commit: str, files: Sequence[str], repo_root: str = ".",
+                        ) -> Optional[bool]:
+    """True when any named file changed between ``commit`` and HEAD; False
+    when none did; None when git cannot say (unknown commit)."""
+    paths = sorted({f.split(":")[0] for f in files if f})
+    if not paths:
+        return None
+    try:
+        out = subprocess.run(["git", "diff", "--quiet", commit, "HEAD", "--", *paths],
+                             cwd=repo_root, capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if out.returncode == 0:
+        return False
+    if out.returncode == 1:
+        return True
+    return None          # bad revision or other git error
+
+
+def freshness_of(locator_commit: str, files: Sequence[str], head: Optional[str],
+                 repo_root: str = ".") -> Tuple[str, str]:
+    """(state, reason): FRESH | STALE | NO_LOCATOR | UNMEASURED."""
+    if locator_commit in NO_LOCATOR or not locator_commit or not any(files):
+        return "NO_LOCATOR", "the order carries no locator; nothing to be stale"
+    if head is None:
+        return "UNMEASURED", "git could not answer for HEAD"
+    if locator_commit == head:
+        return "FRESH", f"generated at HEAD {head}"
+    changed = files_changed_since(locator_commit, files, repo_root)
+    if changed is None:
+        return "UNMEASURED", f"git could not compare {locator_commit}..{head} for {list(files)[:3]}"
+    if changed:
+        return "STALE", f"a named file changed between {locator_commit} and {head}"
+    return "FRESH", f"no named file changed between {locator_commit} and {head}"
+
+
+def locator_files(order_finding_ids: Iterable[str], findings_by_id: Dict[str, dict]) -> List[str]:
+    out: List[str] = []
+    for fid in order_finding_ids:
+        loc = (findings_by_id.get(fid) or {}).get("locator") or {}
+        out.extend(loc.get("files") or [])
+    return out
+
+
+def mechanical_receipt_keeps(receipt) -> bool:
+    """The inlet's rule for a receipt: every non-CAPABILITY receipt, and the
+    CAPABILITY receipts that are H41 escalations (a review is a work order)."""
+    if receipt.checker != "CAPABILITY":
+        return True
+    return str(receipt.question_id).startswith("H41.")
