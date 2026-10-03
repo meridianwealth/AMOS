@@ -170,11 +170,65 @@ def main() -> int:
     shape_ok = all(s[0]["disagree_rate"] is not None and s[-1]["disagree_rate"] == 0.0
                    and s[0]["disagree_rate"] > s[2]["disagree_rate"] for s in arm2.values())
     rep["verdict"] = "GREEN" if (arm1_ok and ok3 and shape_ok and arm6_ok) else "RED"
+
+    # WHY, named. The verdict was a single word inside a JSON dump, so this
+    # gate read as an unexplained RED in an estate-wide sweep and stayed that
+    # way. The criteria are PRE-REGISTERED and none of them moves here; this
+    # reports which one failed and with what number, nothing else.
+    why = []
+    if not arm1_ok:
+        why.append("arm1 B'=A: the size-aware verdict does not reproduce the "
+                   "size-blind one where it should")
+    if not ok3:
+        for k, v in sorted(arm3.items()):
+            if k == "200" and v["window_within_one_step"] < 0.95:
+                why.append(f"arm3 n=200 window_within_one_step "
+                           f"{v['window_within_one_step']:.3f} < 0.95 "
+                           "(pre-registered)")
+            if k == "30" and v["window_inside_truth"] < 0.95:
+                why.append(f"arm3 n=30 window_inside_truth "
+                           f"{v['window_inside_truth']:.5f} < 0.95 "
+                           "(pre-registered)")
+    if not shape_ok:
+        for name, ser in sorted(arm2.items()):
+            if ser[0]["disagree_rate"] is None:
+                why.append(f"arm2 {name}: the nearest-breakeven bin has no "
+                           "disagreement rate")
+            elif ser[-1]["disagree_rate"] != 0.0:
+                why.append(
+                    f"arm2 {name}: the farthest bin "
+                    f"{ser[-1]['se_from_breakeven']} disagrees at "
+                    f"{ser[-1]['disagree_rate']:.6f} over n="
+                    f"{ser[-1]['n']:,}, and the pre-registered shape asks for "
+                    "EXACTLY 0.0 — an exact zero on a Monte Carlo rate, which "
+                    "4,000 worlds cannot deliver. **Reported, not relaxed:** "
+                    "the arm was written before the first run and R3 forbids "
+                    "moving a check to suit a build. It is a candidate for "
+                    "the pre-registration's own repair route (ARCH-06 "
+                    "§46.3), which is a separate act with its own ruling")
+            elif not (ser[0]["disagree_rate"] > ser[2]["disagree_rate"]):
+                why.append(f"arm2 {name}: disagreement does not fall with "
+                           "distance from breakeven")
+    if not arm6_ok:
+        why.append("arm6 speed limit: the A and B' speed-limit windows "
+                   "disagree, or the speed-limit window is not a subset of "
+                   "the break-even one")
+    rep["why"] = why
+
     with open(os.path.join(ROOT, "artifacts", "mc_size_verdict.json"), "w", encoding="utf-8") as fh:
         json.dump(rep, fh, indent=1, default=float)
     print(json.dumps({k: v for k, v in rep.items() if k != "arm2_disagreement_shape"}, indent=1, default=float))
     print(json.dumps(rep["arm2_disagreement_shape"], indent=1))
-    return 0 if rep["verdict"] == "GREEN" else 1
+    print()
+    if rep["verdict"] == "GREEN":
+        print(f"MC GREEN — seed {rep['seed']}, {rep['worlds']:,} worlds: "
+              "arms 1, 3 and 6 hold and arm 2 shows the stated shape")
+        return 0
+    print(f"MC RED — seed {rep['seed']}, {rep['worlds']:,} worlds, "
+          f"{len(why)} arm(s):")
+    for w in why:
+        print(f"  - {w}")
+    return 1
 
 
 if __name__ == "__main__":

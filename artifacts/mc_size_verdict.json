@@ -232,5 +232,9 @@
   }
  },
  "arm5_cost_ratio_A_over_Bprime": 8,
- "verdict": "RED"
+ "verdict": "RED",
+ "why": [
+  "arm3 n=200 window_within_one_step 0.881 < 0.95 (pre-registered)",
+  "arm2 200: the farthest bin [4,1000000000.0) disagrees at 0.001401 over n=19,986, and the pre-registered shape asks for EXACTLY 0.0 \u2014 an exact zero on a Monte Carlo rate, which 4,000 worlds cannot deliver. **Reported, not relaxed:** the arm was written before the first run and R3 forbids moving a check to suit a build. It is a candidate for the pre-registration's own repair route (ARCH-06 \u00a746.3), which is a separate act with its own ruling"
+ ]
 }

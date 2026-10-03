@@ -316,6 +316,33 @@ TURNOVER = {"ts_momentum": 0.0176, "stretch_reversion": 0.0207,
 _COST_BLOCKS: dict = {}
 
 
+def _fx_targeting_rows():
+    """The targeted fx instruments as targeting rows, or [] with the reason
+    recorded on the row map's error sentinel.
+
+    `G20` (2026-10-03). The hand file is senior everywhere and no fx row has
+    ever come from a machine file, so this reads
+    `config/instrument_universe.yaml` only.
+
+    **It raises rather than returning [] on a malformed file.** The caller
+    already wraps this in the one `except` that records its failure on
+    `__error__`, and that except exists because an earlier silent one turned a
+    NameError into an empty map and made the whole feature look wired while
+    doing nothing (measured at the time: 0 blocks where 120 exist). Returning
+    [] here would reinstate exactly that.
+    """
+    import yaml as _yaml
+    path = REPO / "config" / "instrument_universe.yaml"
+    uni = _yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    out = []
+    for r in (uni.get("forex") or []):
+        sym = r.get("symbol")
+        if sym:
+            out.append({"instrument": sym, "venue": "ibkr",
+                        "asset_class": "forex"})
+    return out
+
+
 def cost_blocks_for(as_of):
     """`instrument -> cost block` for every targeted row, as of `as_of`.
 
@@ -329,6 +356,7 @@ def cost_blocks_for(as_of):
         return _COST_BLOCKS[key]
 
     blocks: dict = {}
+    fx_error = None
     try:
         import json as _json
 
@@ -339,6 +367,35 @@ def cost_blocks_for(as_of):
         raw = _json.loads(tt.read_text(encoding="utf-8"))
         rows = raw if isinstance(raw, list) else raw.get(
             "rows", raw.get("table", []))
+        # `G20 CP-FX-JUDGE` (2026-10-03): the targeting table is the FABRIC's,
+        # and the fabric prospects crypto — so no fx instrument has ever
+        # appeared in it, and every fx cell fell back to
+        # `CLASS_COST["forex"]` = 2 x 2.00 bps no matter what was measured.
+        #
+        # Measured at the cost block's own notional (USD 1,000), the all-in
+        # round trip on the 21 targeted fx pairs whose spread is identifiable
+        # runs 41.67 to 45.16 bps — **10.4x to 11.3x the constant** — and 97%
+        # of that is IBKR's flat USD 2.00 per-order minimum, 20 bps a side at
+        # this notional, not the spread. `scripts/measure_fx_spread_cost.py`
+        # is the measurement and carries the full provenance.
+        #
+        # The fx rows are appended to the SAME `rows` list the crypto
+        # targeting table supplies, so they travel the identical path:
+        # `publish_cost_blocks` -> `coverage_for`, where a measured row is
+        # consulted only where the registry refuses and is strictly JUNIOR to
+        # a PRICED schedule. Nothing about the crypto path changes.
+        # Its own try, and that isolation is the point. `_fx_targeting_rows`
+        # RAISES rather than returning [] so it cannot hide a broken file —
+        # but the one `except` below replaces the WHOLE map on any exception,
+        # so an fx failure would otherwise cost the 120 CRYPTO blocks too and
+        # send every crypto cell back to its class constant in silence. No
+        # yaml was read on this path before `G20`, so that blast radius is
+        # one this build would have introduced.
+        try:
+            rows = list(rows) + _fx_targeting_rows()
+        except Exception as _fx_exc:
+            fx_error = f"{type(_fx_exc).__name__}: {_fx_exc}"
+            rows = list(rows)
         measured = []
         if store.exists():
             with open(store, encoding="utf-8") as fh:
@@ -376,6 +433,13 @@ def cost_blocks_for(as_of):
         # entry point is indistinguishable from the feature being absent.
         blocks = {"__error__": {"reason": f"{type(exc).__name__}: {exc}"}}
 
+    if fx_error and "__error__" not in blocks:
+        # A DISTINCT sentinel: the crypto blocks are intact and must stay
+        # readable, but the fx universe is missing and that may not be
+        # silent. `.get(sym)` can never return it — no venue lists a symbol
+        # with underscores at both ends.
+        blocks["__fx_error__"] = {"reason": fx_error}
+
     _COST_BLOCKS[key] = blocks
     return blocks
 
@@ -387,8 +451,19 @@ def cost_blocks_error(as_of):
     instrument: the key `"__error__"` is not a symbol any venue lists, and
     `.get(sym)` can never return it.
     """
-    err = cost_blocks_for(as_of).get("__error__")
-    return (err or {}).get("reason") if err else None
+    blocks = cost_blocks_for(as_of)
+    err = blocks.get("__error__")
+    if err:
+        return (err or {}).get("reason")
+    fx = blocks.get("__fx_error__")
+    if fx:
+        # Reported, and deliberately NOT None: the crypto blocks loaded, so
+        # this is a partial failure rather than a total one, and a partial
+        # failure that reads as success is the shape this module's own
+        # comment above records having cost a whole build.
+        return ("fx targeting rows absent (the crypto blocks loaded): "
+                + (fx or {}).get("reason", ""))
+    return None
 
 CLASS_COST = {"crypto": 2 * 80.0 / 1e4, "forex": 2 * 2.0 / 1e4}
 #: Bars per year for annualisation, per hunted interval. "1d" keeps the

@@ -30,6 +30,8 @@ from __future__ import annotations
 
 import csv
 import math
+from dataclasses import dataclass
+from statistics import NormalDist
 from typing import Iterable, List, Optional, Sequence, Tuple
 
 _K = 3.0 - 2.0 * math.sqrt(2.0)
@@ -271,3 +273,333 @@ def edge_spread_from_ohlcv_csv(path: str, *, start: str, end: str) -> dict:
     bps, n = edge_spread_bps(cols["open"], cols["high"], cols["low"], cols["close"])
     return {"spread_bps": round(bps, 2), "pairs": n, "first": first, "last": last,
             "method": "EDGE (Ardia-Guidotti-Kroencke 2024) on daily OHLC"}
+
+
+# ------------------------------------------------- Roll, with identification
+#
+# `G20 CP-FX-JUDGE` (2026-10-03). `roll_spread_bps` above returns 0.0 where
+# the lag-1 autocovariance is non-negative, documented as *"a positive
+# autocovariance (no bounce visible) reads ZERO, never a negative spread"*.
+# **That is one of the literature's three conventions, and for a COST it is
+# the wrong one of the three.**
+#
+# PRIMARY SOURCE, grade A — Roll (1984, J. Finance 39(4)) himself reports
+# positive estimated autocovariances for several stocks over one-year
+# samples, and the survey literature records the three practices in use:
+# (1) treat the observation as MISSING, (2) set the estimate to zero,
+# (3) take |cov| and report a signed spread. Roll's estimator is *"noisy
+# even in relatively large samples"*, so the large number of positive
+# estimates is a property of the estimator, not of the assets.
+#
+# **The defect is not the sign convention — it is acting on the sign of a
+# quantity whose confidence interval straddles zero.** All three practices
+# branch on `cov < 0`, and where `cov` is zero plus sampling noise that
+# branch is a coin flip:
+#
+#     measured on the estate's own 28 targeted fx pairs, year to 2026-10-02,
+#     ~23,800 fifteen-minute closes each (2026-10-03):
+#
+#       21 of 28   gamma1 significantly negative      -> a real figure
+#        7 of 28   gamma1 indistinguishable from zero -> noise
+#
+#     and of those seven, TWO landed on the positive side and published
+#     `0.0` (AUDJPY, CADJPY) while FIVE landed on the negative side and
+#     published a perfectly plausible-looking number: USDJPY 1.025,
+#     AUDUSD 1.758, GBPJPY 0.673, EURJPY 0.579, NZDJPY 0.455 bps.
+#
+# **The two zeros were the visible symptom of a condition affecting seven.**
+# A build scoped to the zeros would have closed two and left five noise
+# figures in the registry looking correct.
+#
+# DIRECTION OF THE ERROR, grade B (Hediger-Hubner-Vaes style serial-
+# dependence analysis, arXiv:2407.17401v3 — a PREPRINT, not peer-reviewed,
+# so it shapes rather than decides): where the EFFICIENT price carries
+# positive serial dependence (H > 1/2), Roll UNDERESTIMATES the spread, the
+# bias being 4 sigma^2 tau^(2H) (1 - 2^(2H-1)) at L=1. Positive serial
+# dependence in the efficient price cancels the bounce's negative
+# autocovariance, so the estimator slides toward zero and through it. For a
+# cost that is the dangerous direction: an understated cost admits a
+# strategy that cannot pay its own spread, which is the defect `G09` closed
+# for crypto from the other side.
+#
+# WHY NOT |cov| (Christopoulos 2020, "The Absolute Roll Measure", grade C —
+# single-author working paper, never peer-reviewed, validated only on FRED
+# Aaa/Baa corporate CREDIT PREMIA, which are yield series and not
+# transaction prices). It proposes `S = 2 sqrt(|cov|)` precisely to avoid
+# *"omission of large amounts of observations"*. It is the honest opposing
+# proposal and it is REFUTED on this estate's own question by
+# `scripts/mc_roll_identification.py`: where the true spread is zero,
+# |cov| is an estimate of the SAMPLING NOISE, published as a spread, on
+# every world rather than half of them. It converts an unanswerable
+# question into a confident wrong answer — strictly worse here than the
+# zero it replaces, because a zero is at least visibly absurd.
+#
+# SE(gamma1) IS HETEROSKEDASTICITY-ROBUST, AND THAT CHOICE IS LOAD-BEARING.
+# Bartlett's iid SE(rho1) = 1/sqrt(n) understates the true SE on
+# volatility-clustered returns. Measured on the same 28 pairs, the robust SE
+# runs about 1.6x Bartlett's, and under Bartlett AUDUSD reads z = -3.57
+# (IDENTIFIED, its noise figure published) against a robust z = -1.64
+# (UNIDENTIFIED). The permissive SE fails in the direction that publishes
+# noise, so the robust one is the registered choice.
+
+
+#: Below this |z| the delta-method standard error on the spread is measured
+#: to be materially optimistic about the figure's true dispersion — so a
+#: figure there is published with its band declared insufficient rather than
+#: with a band that reads as precision it does not have. At or above it the
+#: band is approximately right; see the table below for what "approximately"
+#: was measured to mean, because it is not "correct".
+#:
+#: DERIVED FROM DATA (`scripts/mc_roll_identification.py --dispersion`, 1,137
+#: identified figures over 2,400 worlds calibrated to the live fx 15m moments
+#: — 5 planted spreads x 3 efficient-price AR(1) levels x 4 volatilities,
+#: 24,000 bars each, 2026-10-03). **The measurement is PER-FIGURE COVERAGE:
+#: does each figure's own +/-1.645 SE band contain the planted spread.** On
+#: worlds with no efficient-price momentum:
+#:
+#:     |z| <  3   n 103   coverage 77.7% +/- 8.0%  |  n 107   80.4% +/- 7.5%
+#:     |z| >= 3   n 363   coverage 85.7% +/- 3.6%  |  n 367   88.8% +/- 3.2%
+#:
+#: — two independent runs, against a nominal 90%.
+#:
+#: **SO THE BAND DOES NOT "COVER", AND THIS CONSTANT DOES NOT CLAIM IT
+#: DOES.** At |z| >= 3 the band is APPROXIMATELY a 90% interval, measured
+#: 86-89%; below 3 it is measured 78-80%, which is optimistic by ten points
+#: or more. The threshold marks where the band stops being badly wrong, not
+#: where it becomes right. An earlier draft of this comment asserted
+#: "COVERS" on the strength of the 88.8% run alone; the second run at 85.7%
+#: put the claim outside its own confidence interval, so the claim moved
+#: rather than the threshold.
+#:
+#: **THE INSTRUMENT MATTERS AND THE FIRST ONE WAS WRONG.** An earlier basis
+#: for this constant binned figures by |z| and compared the POOLED p10..p90
+#: of their ratios against a band evaluated at the bin's representative z.
+#: That conflates figures carrying different bands, and it reported the band
+#: failing at 7 of 8 bins including above |z| 3 — the opposite conclusion.
+#: Per-figure coverage is the question actually being asked.
+#:
+#: **Pooled BIAS is not the problem on clean worlds**: over the no-momentum
+#: figures the mean estimate/planted ratio is 1.118 and the median 1.011. An
+#: earlier reading of a winner's curse (+91% at a planted 0.50 bps) came from
+#: cells of n=2 and n=17 and does not survive pooling.
+#:
+#: **WITH MOMENTUM THE BAND FAILS, AND NOT BECAUSE IT IS NARROW.** Same
+#: measurement, by efficient-price AR(1):
+#:
+#:     phi_r +0.00   n 474   coverage 86.9% +/- 3.0%
+#:     phi_r +0.01   n 386   coverage 80.8% +/- 3.9%
+#:     phi_r +0.03   n 277   coverage 19.9% +/- 4.7%
+#:
+#: At phi_r +0.03 — within the live fx range, whose |rho1| runs to 0.09 — the
+#: band contains the truth one time in five, because the POINT is biased low.
+#: A standard error cannot cover a bias, which is why the serial-dependence
+#: understatement is declared on every figure's own reason string rather than
+#: folded into the band.
+DELTA_SE_MIN_ABS_Z = 3.0
+
+#: WHAT WAS PROPOSED, MEASURED AND DROPPED, recorded so it is not rebuilt.
+#: Trimming the largest 1% or 5% of |x| before averaging — proposed here
+#: because 20 of 21 live fx points fall when trimmed, some by half (NZDUSD
+#: 2.100 -> 1.027) — is REFUTED on the calibrated worlds: against planted
+#: spreads of 2 and 5 bps, plain Roll's mean error is -0.031 and +0.007 bps
+#: (RMSE 0.251 / 0.126) while trim1 reads -0.111 / -0.178 and trim5
+#: -0.312 / -0.716. Trimming removes the most negative cross-products, which
+#: are where the bounce signal is, so it biases DOWN — the dangerous
+#: direction for a cost. A median-of-cross-products location is worse again
+#: (-1.081 / -2.311). **Plain Roll is the registered point.**
+#:
+#: An earlier session-local reading that Roll "overstates 6x" (29.77 bps
+#: against a planted 5.00) was an artefact of an UNCALIBRATED generator —
+#: vol 5x the live scale and excess kurtosis 115 against the live median 29.
+#: It does not reproduce on calibrated worlds.
+
+
+class RollNotIdentified(Exception):
+    """Raised by `roll_spread_bps_identified` where no figure may be published.
+
+    Carries the verdict and the reason so a caller can declare the condition
+    rather than substitute a number. **A caller must not catch this and fall
+    back to zero** — that reinstates the defect this class exists to name.
+    """
+
+    def __init__(self, identification: "RollIdentification"):
+        super().__init__(identification.reason)
+        self.identification = identification
+
+
+@dataclass(frozen=True)
+class RollIdentification:
+    """Roll's estimate together with whether it is identified at all.
+
+    `spread_bps` is None on every verdict but IDENTIFIED. That is the whole
+    point: there is no number to publish, and `0.0` is a number.
+    """
+
+    gamma1: float
+    se: float
+    z: float
+    n_products: int
+    rho1: float
+    verdict: str                      # IDENTIFIED | UNIDENTIFIED | CONTRADICTED
+    spread_bps: Optional[float]
+    spread_se_bps: Optional[float]
+    alpha: float
+    z_critical: float
+    reason: str
+    #: False where |z| < DELTA_SE_MIN_ABS_Z: the figure is identified, but
+    #: `spread_se_bps` is MEASURED not to cover its true dispersion, so a
+    #: consumer must not read the band as the uncertainty. None on a verdict
+    #: that carries no figure at all.
+    se_covers: Optional[bool] = None
+
+    @property
+    def identified(self) -> bool:
+        return self.verdict == "IDENTIFIED"
+
+
+#: The verdicts, named so a caller cannot misspell one silently.
+ROLL_IDENTIFIED = "IDENTIFIED"
+ROLL_UNIDENTIFIED = "UNIDENTIFIED"
+ROLL_CONTRADICTED = "CONTRADICTED"
+ROLL_VERDICTS = (ROLL_IDENTIFIED, ROLL_UNIDENTIFIED, ROLL_CONTRADICTED)
+
+
+def roll_identification(closes: Sequence[float], *, alpha: float = 0.05
+                        ) -> RollIdentification:
+    """Roll (1984) with a one-sided robust test that its own gamma1 < 0 holds.
+
+    gamma1 is estimated as the mean of the cross-products
+    x_t = (d_t - dbar)(d_{t+1} - dbar) over log price changes d, and its
+    standard error as sd(x)/sqrt(n) — the White/HAC analogue, robust to the
+    volatility clustering that makes Bartlett's iid SE too small.
+
+    Three verdicts, and only the first carries a number:
+
+      IDENTIFIED    z < -z_crit. gamma1 is significantly negative; the bounce
+                    is visible. `spread_bps` = 2 sqrt(-gamma1), in bps, with
+                    `spread_se_bps` by the delta method.
+      UNIDENTIFIED  |z| <= z_crit. gamma1 is indistinguishable from zero. The
+                    series places NO bound on the spread and no figure is
+                    published — the literature's practice (1), and the only
+                    one of the three that does not invent a number.
+      CONTRADICTED  z > +z_crit. gamma1 is significantly POSITIVE: Roll's own
+                    identifying assumption (a random-walk efficient price, so
+                    the bounce is the only autocovariance) is refuted. The
+                    efficient price's serial dependence dominates, Roll
+                    understates, and the true spread is MASKED rather than
+                    small. Distinct from UNIDENTIFIED because it is
+                    information, not an absence of it.
+
+    Determinism: a pure function of `closes` and `alpha`. No clock, no
+    randomness. Refuses fewer than four closes, as `roll_spread_bps` does.
+    """
+    if not 0.0 < alpha < 0.5:
+        raise SpreadEstimateMisuse(
+            f"alpha must be in (0, 0.5), got {alpha!r} — a one-sided test at "
+            "alpha >= 0.5 would identify on noise by construction")
+    n = len(closes)
+    if n < 4:
+        raise SpreadEstimateMisuse("need at least four closes")
+    lp = [math.log(x) for x in closes if x > 0]
+    if len(lp) != n:
+        raise SpreadEstimateMisuse("closes must be positive")
+    d = [lp[i + 1] - lp[i] for i in range(n - 1)]
+    m = sum(d) / len(d)
+    x = [(d[i] - m) * (d[i + 1] - m) for i in range(len(d) - 1)]
+    k = len(x)
+    if k < 2:
+        raise SpreadEstimateMisuse("need at least two cross-products")
+    g1 = sum(x) / k
+    xbar = g1
+    var_x = sum((v - xbar) ** 2 for v in x) / (k - 1)
+    se = math.sqrt(var_x / k)
+    var_d = sum((v - m) ** 2 for v in d) / (len(d) - 1)
+    rho1 = g1 / var_d if var_d > 0 else float("nan")
+    z_crit = NormalDist().inv_cdf(1.0 - alpha)
+    # A zero SE means every cross-product is identical — a degenerate series
+    # (a constant price, or one that alternates by exactly the same step). It
+    # is a collapse of the TEST, not an identification, and it is declared as
+    # one rather than dividing by zero.
+    if se <= 0.0:
+        return RollIdentification(
+            gamma1=g1, se=se, z=float("nan"), n_products=k, rho1=rho1,
+            verdict=ROLL_UNIDENTIFIED, spread_bps=None, spread_se_bps=None,
+            alpha=alpha, z_critical=z_crit,
+            reason=("UNIDENTIFIED — every lag-1 cross-product is identical, so "
+                    "the standard error of gamma1 is exactly zero and no test "
+                    "is possible. A degenerate series (constant or exactly "
+                    "periodic price), not a measurement of a spread."))
+    z = g1 / se
+    if z < -z_crit:
+        s = 2.0 * math.sqrt(-g1)
+        # delta method: S = 2 sqrt(-g), dS/dg = -1/sqrt(-g). Note this makes
+        # spread_se_bps / spread_bps exactly 1 / (2|z|), so the band is a
+        # function of z alone — which is why its coverage can be tabulated
+        # against z at all (DELTA_SE_MIN_ABS_Z).
+        s_se = se / math.sqrt(-g1)
+        covers = abs(z) >= DELTA_SE_MIN_ABS_Z
+        return RollIdentification(
+            gamma1=g1, se=se, z=z, n_products=k, rho1=rho1,
+            verdict=ROLL_IDENTIFIED, spread_bps=1e4 * s,
+            spread_se_bps=1e4 * s_se, alpha=alpha, z_critical=z_crit,
+            se_covers=covers,
+            reason=(f"IDENTIFIED — gamma1 {g1:.4e} is negative at z={z:.2f} "
+                    f"against a one-sided {alpha:.0%} critical value of "
+                    f"{-z_crit:.3f} over {k:,} lag-1 cross-products "
+                    f"(rho1 {rho1:+.5f}); robust SE, not Bartlett's. "
+                    + ("The +/-%.3f bps band is approximately a 90%% "
+                       "interval — measured 86-89%% coverage at this |z|, so "
+                       "slightly optimistic, not wrong." % (1e4 * s_se)
+                       if covers else
+                       "**THE BAND UNDERSTATES.** |z| %.2f is below %.1f, "
+                       "where the delta-method SE was measured at 78-80%% "
+                       "coverage against a nominal 90%%: the true figure can "
+                       "be well over twice this one (observed p90 ratio 2.447 "
+                       "at |z| 1.65-2.0). The point stands; the +/-%.3f bps is "
+                       "not the uncertainty." % (abs(z), DELTA_SE_MIN_ABS_Z,
+                                                 1e4 * s_se))
+                    + " STATED GAP, measured: where the efficient price carries "
+                      "positive serial dependence the figure UNDERSTATES — at "
+                      "phi_r=+0.03 and a planted 5 bps the mean error is "
+                      "-0.288 bps, and at a planted 1 bps the estimator is not "
+                      "defined on any of 50 worlds. So an identified figure is "
+                      "a lower-leaning estimate wherever intraday momentum is "
+                      "present, which the fx majors carry."))
+    if z > z_crit:
+        return RollIdentification(
+            gamma1=g1, se=se, z=z, n_products=k, rho1=rho1,
+            verdict=ROLL_CONTRADICTED, spread_bps=None, spread_se_bps=None,
+            alpha=alpha, z_critical=z_crit,
+            reason=(f"CONTRADICTED — gamma1 {g1:.4e} is significantly POSITIVE "
+                    f"at z={z:+.2f} (rho1 {rho1:+.5f}) over {k:,} "
+                    "cross-products. Roll's identifying assumption is refuted: "
+                    "the efficient price carries positive serial dependence "
+                    "that dominates the bid-ask bounce, so Roll UNDERSTATES "
+                    "and the spread is masked rather than small. No figure."))
+    return RollIdentification(
+        gamma1=g1, se=se, z=z, n_products=k, rho1=rho1,
+        verdict=ROLL_UNIDENTIFIED, spread_bps=None, spread_se_bps=None,
+        alpha=alpha, z_critical=z_crit,
+        reason=(f"UNIDENTIFIED — gamma1 {g1:.4e} is indistinguishable from "
+                f"zero at z={z:+.2f} against +/-{z_crit:.3f} (one-sided "
+                f"{alpha:.0%}) over {k:,} cross-products (rho1 {rho1:+.5f}). "
+                f"The series places no bound on the spread. Roll's zero-floor "
+                f"would publish "
+                f"{(2e4 * math.sqrt(-g1)) if g1 < 0 else 0.0:.3f} bps and "
+                f"|cov| would publish {2e4 * math.sqrt(abs(g1)):.3f} bps; "
+                "both are readings of the sampling noise."))
+
+
+def roll_spread_bps_identified(closes: Sequence[float], *,
+                               alpha: float = 0.05) -> Tuple[float, int]:
+    """`roll_spread_bps`'s signature, but RAISES instead of publishing noise.
+
+    Use this wherever the figure is going to be registered, charged or
+    compared against an edge. `roll_spread_bps` remains for the raw estimate
+    and keeps its zero-floor convention, which several existing measurements
+    cite; it is not the function to price an instrument with.
+    """
+    ident = roll_identification(closes, alpha=alpha)
+    if not ident.identified:
+        raise RollNotIdentified(ident)
+    return ident.spread_bps, ident.n_products

@@ -64738,6 +64738,28 @@ momentum without a spread, never the mixed cell the live data sits in.
     the live process. The routing's honest limit applies: the real test is the
     next fx figure that looks wrong.
 
+RULINGS: ONE raised and deliberately NOT taken - **which notional fx is
+judged at**. `config/system.yaml`'s `placeholder_notional_usd` is 1,000, that
+file calls it a PLACEHOLDER of itself and states it *"becomes load-bearing the
+moment a schedule with a flat fee or an impact term is registered"*, and this
+build is that moment: 97% of the published fx figure is IBKR's flat minimum
+divided by that notional. The stated default (the placeholder) is what ships,
+marked provisional, and its consequence is stated - at USD 1,000 essentially
+every fx cell is refused. Operator call, surfaced not resolved. R1, R2, R3 and
+R-002 applied as written; `G23 CP-RELOOK` carries a dated read of its own
+blockers with no status change.
+
+FILES. `adaptive_apex/execution/spread_estimate.py`;
+`scripts/mc_roll_identification.py` (new);
+`scripts/measure_fx_spread_cost.py` (new); `scripts/loop_background.py`;
+`scripts/mc_size_verdict.py` (reporting only, no criterion moved);
+`tests/test_roll_identification.py` (new);
+`tests/test_fx_per_pair_cost.py` (new);
+`data/health/per_instrument_cost.jsonl` (28 measured fx rows, appended);
+`artifacts/mc_size_verdict.json`. Vault `05-build/open-items.md` rows `G20`
+and `G23`. Separately, in the charter repo, `.gitignore` gains an `.env`
+refusal.
+
 ### Dated note, 2026-10-03, same day: the 21/7 split is 22/6, and the pair that moved is the point
 
 A vendor fetcher refreshed the fx caches during this session - EURUSD's newest
