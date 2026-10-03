@@ -63709,3 +63709,85 @@ RULINGS: none resolved; none new.
 FILES. `scripts/mc_uu_finder.py` (new); `artifacts/mc_uu_finder.json`,
 `artifacts/mc_uu_finder_plant_shuffle.json` (new); `data/plants/uu_finder_v4_20261002.jsonl`,
 `data/plants/uu_finder_v4_20261002_shuffle.jsonl` (new); `MILESTONE_LEDGER.md` (this addendum).
+## Addendum 530 — the EDGE thread REVIEWED against the whole fault log (88 rows) and the protocols the literature hands over: screening and hunting are covered by CL-76 and CL-77 and their notes, the statistical analysis of edge by thirteen rows already open (CL-13, 15, 25–29, 41, 49, 65, 79, 87) — and two break tests settle the two questions the review raised: the estate's Sharpe inference is iid and its own rules' P&L is not, but the dependence is too small to matter (|ρ₁| ≤ 0.15, false-pass at most three points over nominal; a Newey-West effective-sample correction is on record), and an ESTATE-LEVEL live-edge monitor has NO power at the book's own correlation (a weak book flagged 4–9% of the time in two years at ρ 0.3, 43% if the strategies were independent) — so breadth, CL-18 and CL-35, is the binding constraint on EVIDENCE as well as on return; one correction to the record (a sub-period decay module exists and is called by the library route) (2026-10-03)
+
+**SUITE: unchanged from 447 — no test file touched; two scripts, two artifacts.**
+
+Hussain: "what else do we need to cover for edge screening, hunting, making sure our edges are well supported
+and doing statistical analysis of edge? review the fault log thoroughly and do a triangulating or two way
+ratchet research and break test it and then reply."
+
+**The review.** All 88 rows read by title and the edge rows in full; the inventory queried for impact,
+capacity, overfitting, serial dependence, the G6-2 bound, anytime validity and transfer; the protocols
+triangulated from the readers' reports (Arnott-Harvey-Markowitz's seven, Avramov's six, Bailey's compensation
+effects and PCA counting, Harvey-Liu's accounting, Hou-Xue-Zhang's weighting, Chen-Zimmermann's exclusion of
+uncontrolled mining). What the protocols ask for and where the log already holds it:
+
+      pre-registration of window and hypothesis    §25, `research/holdout.py`, CL-59, presence_preregistration
+      every look a counted trial, p logged          CL-22, CL-76, CL-77, CP-RELOOK, 380
+      a calibrated screen per shape                 CL-76 (464–475, 492)
+      the comparator (hold, not cash)               CL-74
+      bucket-level verdict and concentration        CL-75 (461, 489)
+      overfitting: CSCV / PBO, permutation, leak    CL-27, CL-28, CL-29, CL-58
+      rolling held-out, per-fold stability          CL-25, CL-26, CL-87
+      data depth and MinBTL                         CL-41, CL-15
+      deflation and the DSR                         CL-07, CL-13, CL-65 (the judge's measured discrimination)
+      the performance profile persisted             CL-49, CL-79
+      costs before the look; impact measured        492 (cost gate), `execution/impact_estimate.py`
+      sizing by evidence with a lower bound         `testing/evidence_sizing.py` (`edge_lower_95` — G6-2's bound)
+      decay: prior, pooled estimate, combination    CL-77 (510, 513, ratified)
+      the finder for what has no name               CL-21 (529)
+      breadth as effective bets                     CL-18, CL-31, CL-35
+      the lookahead and open-candle sources         CL-58, CL-62, CL-83
+
+**Two questions the review raised with no row, each break-tested.**
+
+  1. **Serial dependence in the Sharpe inference** (`scripts/mc_sharpe_serial.py`, 300 reps). The judge's PSR and
+     MinTRL (Bailey & López de Prado, `deflated_sharpe.py`) carry √(T − 1): an iid sample. A rule that holds for
+     days has autocorrelated P&L. Simulated on AR(1) daily P&L at T 1,100 (the holdout): PSR ≥ 0.95 passes a
+     true-zero strategy 4.3% at ρ 0, 7.3% at 0.1, 9.7% at 0.2, **13.7% at 0.3**; a Newey-West effective sample
+     (T / (1 + 2Σ w_k ρ_k), Bartlett weights, automatic lag) brings it to 5.3 / 6.3 / 6.0 / 7.7%, with the iid
+     plant RED (T_eff/T 1.02, 5.3%). **Measured on the estate's own rules and series:** the lag-1
+     autocorrelation of the default candidate's daily P&L across five families and the six base series runs
+     −0.15 to +0.13, and across the fourteen real passes −0.10 to +0.06; T_eff/T 0.59 (breakout on BTC) to 1.46
+     (stretch on PSO); the corrected PSR moves the fourteen passes by at most 0.005. The followers carry small
+     positive dependence (confidence slightly overstated), the reversion families negative (understated). **Not
+     material at the estate's rules; a reading, not a row** — the correction is on record for a family whose
+     P&L ever shows ρ₁ above 0.2, where the false-pass doubles.
+  2. **An estate-level live-edge monitor** (`scripts/mc_live_edge_monitor.py`, 300 reps). 510 measured that one
+     strategy's P&L cannot show a dead edge inside two years; the pooled book was the remaining hope (Harvey-
+     Liu's precision is in the cross-section). An anytime-valid e-process on the equal-weight daily P&L of N
+     live strategies, flag at 20:1, 500 bars: with INDEPENDENT strategies a weak book (every strategy at Sharpe
+     0.3) is flagged 7% at N 1, 12% at 14, 26% at 30, **43% at 60**; at the book's own correlation (ρ 0.3,
+     which reproduces CL-18's four effective bets of sixteen) it is flagged **4–9% at every N** — the null rate;
+     a book whose edges die after a year is flagged 1–5% everywhere; the ρ-1 plant (one strategy copied) reads
+     as N 1, RED. **Pooling buys nothing at the book's correlation.** The binding constraint on the estate's
+     ability to ever VERIFY its live edge is the same as the one on its return — effective breadth (CL-18, CL-
+     35) — and no monitor design changes that. This is a dated note on CL-18, not a row: the gap is already
+     open under another name.
+
+**The detectability floor, composed from what is measured (a note on CL-65).** Screen (464–475): the per-shape
+screens see a planted edge 45–98% where the shape is named, the hold screen 44% at the plants' drifts; the
+judge (454/459): 0 of 204 single-instrument cells with a planted Sharpe of 0.25–1.0 pass, 2 of 204 trend cells
+in buckets; the forward monitor (510): 7% on a dead edge, nil on a live one in two years; the finder (512):
+100% on structures of ≥ 0.25σ a bar, 8–25% below. Read together: **the estate can today confirm no planted
+edge of Sharpe ≤ 1 on one instrument at 3,300 bars; what it can confirm is a premium (the hold route, 459) and a
+bucket-wide effect (461).** The floor is the judge's (CL-65, CL-15), not the screen's.
+
+**One correction to the record (R4).** 510 and 513 said FRT's predictors and the e-value "nothing computes" and
+that decay was unmeasured per strategy; `adaptive_apex/research/edge_decay.py` EXISTS — McLean-Pontiff's three-
+plateau and a sub-period trend, with `contradicts_durability_claim()` against the scorecard's dimension 4 — and
+is called by six modules on the library route (`measurement_runner`, `parameter_plateau`, `post_test_record`,
+`library_backtest`, `mc_edge_hunting`, `mc_learning_loop_decision`). What 510/513 add is the deflated pooled
+estimator, the per-tier prior and the forward monitor's measured power; what they wrongly implied absent is
+the sub-period reading, which the creation loop does not call. Corrected here; CL-77's note carries it.
+
+**What else is NOT covered, and is the build:** items (1) and (2) of the edge scope note — CL-76's screening
+core with per-phase calibration and CL-77's hunt are designed and measured on plants and exist in no loop; the
+finder's NONE lead (512, finding 4); items (4) other bar sizes, (6) the Harris intake field, (7) the three
+readings. Nothing else surfaced that is not already a row or a dated note.
+
+RULINGS: none resolved; none new.
+
+FILES. `scripts/mc_sharpe_serial.py`, `scripts/mc_live_edge_monitor.py` (new); `artifacts/mc_sharpe_serial.json`,
+`artifacts/mc_live_edge_monitor.json` (new); `MILESTONE_LEDGER.md` (this addendum).
