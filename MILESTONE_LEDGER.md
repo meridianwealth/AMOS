@@ -64917,3 +64917,109 @@ material; (d) a forward fill is DIGEST material — P1 on the forward book is th
 stuck position is P0; (e) a P0 repeats every 30 minutes until acknowledged and escalates at 60 minutes to a
 Telegram repeat with sound (WhatsApp retired by ruling (a)). All five of CL-89's rulings are now given; the
 proposed values are a priori and may be re-ruled on the first month's accuracy audit (Ewaschuk's bar).
+
+## Addendum 535 — **`G32 CP-IMPACT-PROFILE`: BOTH of the row's options are REFUTED BY MEASUREMENT**, so neither was taken. The top-of-book notional ranges **USD 171 to USD 15,213 across four days — 89x** — so registering one day's value is the stale-figure defect; and the **GBP 1,000 pilot ceiling EXCEEDS the worst observation by 7.6x**, so a blanket ruled 0.0 would be false at a ceiling the programme already has. Built the third option: a size bound below which 0.0 is PROVABLE (2026-10-03)
+
+Continues the session of addenda 471 through 534.
+
+### THE ROW OFFERED TWO ANSWERS. MEASUREMENT CLOSED BOTH
+
+Its pinned-by: *"a profile registered per instrument from its OWN sampled
+measurement with `impact_threshold_usd` set to that instrument's measured
+top-of-book notional, dated, PROVISIONAL pending confirmation; **or** the 0.0
+point recorded as a RULED choice with the ladder cited as the reason it is
+safe."*
+
+**Measured before choosing** — every top-of-book notional on record:
+
+      2026-09-22  BTC-USD      USD    171
+      2026-09-22  BTC-USD      USD    172
+      2026-10-01  BTC-USD      USD  2,347
+      2026-10-02  BTC-USD      USD 15,213
+      2026-10-02  ETH-USD      USD  6,486
+      2026-10-02  XRP-USD      USD  4,637
+
+**OPTION 2 IS REFUTED BY THE PROGRAMME'S OWN PILOT CEILING.** Impact beyond the
+touch is exactly 0.0 only while the order fits at the touch. The ratified order
+size is GBP 7, about USD 9, which clears the WORST observation by **19x** — so
+0.0 is exact *today*, and that half of the row is sound. But the **GBP 1,000
+pilot ceiling is about USD 1,300 and exceeds the worst measured top-of-book of
+USD 171 by 7.6x**, and `config/system.yaml`'s own `placeholder_notional_usd =
+1000` exceeds it too. **A blanket ruled 0.0 would be false at a ceiling the
+programme already carries.**
+
+**OPTION 1 IS REFUTED BY THE SAME NUMBERS.** USD 171 to USD 15,213 is an **89x
+spread across four days**, and the store's own basis note calls depth
+second-to-second variable. Registering one day's value as `impact_threshold_usd`
+is the stale-figure defect this estate keeps paying for — and it would be a
+*dated constant* for a quantity that moved two orders of magnitude inside ten
+days.
+
+### THE THIRD OPTION, AND WHY IT IS THE HONEST ONE
+
+`zero_impact_ceiling_usd` reports the size below which 0.0 is **provable from
+the worst observation ever recorded**: **USD 171.39**, from 6 observations.
+Below it, no second level is consumed on ANY measured day, so 0.0 is arithmetic
+rather than a model. Above it the answer is **not "some impact"** — it is
+UNKNOWN on a thin day, which is a different claim, and the one `G28`'s ladder
+already refuses to extrapolate past.
+
+      GBP 7 ratified order     USD     9.10   holds, 18.8x inside
+      exactly the bound        USD   171.00   holds (inclusive: an order that
+                                              equals the resting notional fits)
+      config placeholder       USD 1,000.00   DOES NOT hold
+      GBP 1,000 pilot ceiling  USD 1,300.00   DOES NOT hold
+
+**THE MINIMUM IS USED AND NOT THE MEDIAN, and the direction is the whole safety
+argument**: a median ceiling would be wrong on half the days, and that error
+admits cells that cannot pay. The two plants that set the ceiling to the median
+and to the maximum each fail five pins.
+
+`zero_impact_holds` returns the margin and not a bare boolean, because a caller
+that learns only *no* cannot tell a size just over the bound from one far past
+the deepest book ever seen.
+
+### BROKEN-TESTED: SEVEN PLANTS, SEVEN RED
+
+      the ceiling becomes the median          RED (5 pins)
+      the ceiling becomes the maximum         RED (5 pins)
+      no measurement reads as infinite        RED
+      the inclusive boundary is lost          RED
+      the spread is hidden from the basis     RED
+      one bad row kills the bound             RED
+      the verdict loses its margin            RED
+
+One plant anchor was written with the wrong nested quoting and matched nothing;
+it was read off the file and re-run rather than reported as a pass. The file
+list includes four suites I did not write, per addendum 519.
+
+### THE PRE-ADOPTION CHECKLIST
+
+  * **reused holdout / hindsight labels** — neither; the bound is an extremum
+    over observations, not a fit.
+  * **small N per cell** — **6 observations, and that is STATED rather than
+    glossed.** The bound is an extremum, so it can only move DOWN as more
+    thin days are measured — which is the safe direction for a floor, and is
+    why a small N is tolerable here where it would not be for a mean.
+  * **uncounted trials** — none; no search.
+  * **cost differences** — **no figure moves.** No profile is registered and no
+    schedule changes; this adds a question the estate could not previously ask.
+  * **a settled ruling it re-opens** — none. `G28`'s form and its refusal to
+    extrapolate are relied on, not revisited.
+  * **an existing module it duplicates** — none; the inventory returns nothing
+    for a zero-impact size or a size ceiling.
+
+**THE HONEST LIMIT:** the bound rests on **6 observations of 3 instruments on 3
+days**, all Kraken crypto. It says nothing about an instrument never measured,
+and `zero_impact_ceiling_usd` is deliberately global rather than per-instrument
+because a per-instrument bound from one observation would be a stale constant
+wearing a tighter number.
+
+RULINGS: **none raised, and the row's own two options are RECORDED AS REFUTED
+with the measurement that refutes each** — which is R3's clause that where a
+build does not move the verdict, the finding is that the gap was misidentified.
+
+FILES. `adaptive_apex/execution/impact_estimate.py`
+(`zero_impact_ceiling_usd`, `zero_impact_holds`, `ImpactBoundUnmeasured`);
+`tests/test_zero_impact_ceiling.py` (new, 12 pins); `MILESTONE_LEDGER.md` (this
+addendum); vault `05-build/open-items.md` (`G32`).

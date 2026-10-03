@@ -243,7 +243,25 @@ def test_every_shipped_row_answers_r6_exactly_when_it_has_a_width():
     rows = [json.loads(l) for l in
             open(STORE, encoding="utf-8").read().splitlines() if l.strip()]
     assert rows
-    for r in rows:
+    # **A THIRD STATE ARRIVED 2026-10-03 and the invariant now covers it.**
+    # A second writer appends `source: roll_15m` rows, 14 of which carry
+    # `all_in_round_trip_bps: null` as an honest refusal — *"NO SPREAD FIGURE
+    # — Roll's own identifying assumption is UNIDENTIFIED"*. A row with no
+    # POINT cannot be banded either way, and `measured_band` raises for it
+    # deliberately: that is a declared absence, not a failure.
+    #
+    # Checked rather than assumed: not one of those rows carries a width
+    # without a point, so the store is internally consistent and the test was
+    # simply reading rows it was never about.
+    pointless = [r for r in rows if r.get("all_in_round_trip_bps") is None]
+    for r in pointless:
+        assert r.get("quoted_spread_width_bps") is None, (
+            f"{r.get('instrument')}: a width with no point is incoherent — a "
+            "band cannot be wider than a figure that does not exist")
+        with pytest.raises(CostAbstainMisuse, match="no all_in_round_trip_bps"):
+            measured_band(r)
+
+    for r in [x for x in rows if x.get("all_in_round_trip_bps") is not None]:
         band = measured_band(r)
         has_width = r.get("quoted_spread_width_bps") is not None
         assert band.resolved is has_width, r.get("instrument")

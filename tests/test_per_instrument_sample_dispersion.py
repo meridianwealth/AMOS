@@ -142,7 +142,17 @@ def test_the_shipped_rows_show_the_samples_never_moved():
         pytest.skip("no per-instrument cost store on this machine")
     rows = [json.loads(l) for l in
             open(STORE, encoding="utf-8").read().splitlines() if l.strip()]
-    legacy = [r for r in rows if "sample_interval_s" not in r]
+    # **SELECTED BY WHAT THEY ARE, not by what they lack (2026-10-03).**
+    # "legacy" means a pre-fold WALK row. Selecting on the absence of
+    # `sample_interval_s` alone also swept in a second writer's `roll_15m`
+    # rows, which never had that field and carry `spread_bps` instead of
+    # `quoted_spread_bps` — so the selector KeyError'd on rows it was never
+    # about. An absence is a weak identity; the fields the test then reads are
+    # the real one.
+    legacy = [r for r in rows
+              if "sample_interval_s" not in r
+              and "quoted_spread_bps" in r
+              and "quoted_spread_bps_median" in r]
     if not legacy:
         pytest.skip("no pre-fold rows left in the store")
     agree = [r for r in legacy

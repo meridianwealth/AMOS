@@ -419,3 +419,137 @@ def impact_profile(*, notionals: Sequence[float], book: Optional[dict] = None,
         row["amihud_bps"] = (amihud_impact_bps(illiq, n) if illiq else None)
         out.append(row)
     return out
+
+#: `G32 CP-IMPACT-PROFILE` (2026-10-03). Where the measured top-of-book
+#: notionals live, so the bound below is DERIVED and not restated.
+IMPACT_MEASUREMENT_STORE = "data/health/impact_measurements.jsonl"
+
+
+class ImpactBoundUnmeasured(ImpactMisuse):
+    """No measured top-of-book exists, so no zero-impact bound is derivable."""
+
+
+def zero_impact_ceiling_usd(rows) -> dict:
+    """The order size below which impact beyond the touch is **provably 0.0**.
+
+    `G32 CP-IMPACT-PROFILE` (2026-10-03). **BOTH of the row's stated options are
+    refuted by measurement, which is why this is a third one.**
+
+    THE ROW OFFERED TWO, AND MEASUREMENT CLOSED BOTH
+    =================================================
+    *"a profile registered per instrument ... with `impact_threshold_usd` set to
+    that instrument's measured top-of-book notional, dated"* **OR** *"the 0.0
+    point recorded as a RULED choice with the ladder cited as the reason it is
+    safe"*.
+
+    **Option 2 is refuted by the pilot ceiling.** Impact beyond the touch is
+    exactly 0.0 only while the order fits at the touch, and the measured
+    top-of-book notionals are:
+
+        2026-09-22  BTC-USD      USD    171
+        2026-09-22  BTC-USD      USD    172
+        2026-10-01  BTC-USD      USD  2,347
+        2026-10-02  BTC-USD      USD 15,213
+        2026-10-02  ETH-USD      USD  6,486
+        2026-10-02  XRP-USD      USD  4,637
+
+    The ratified order size is GBP 7 (about USD 9), which clears the WORST of
+    those by 19x — so 0.0 is exact today. **But the GBP 1,000 pilot ceiling is
+    about USD 1,300, which EXCEEDS the worst measured top-of-book of USD 171 by
+    7.6x**, and `config/system.yaml`'s own `placeholder_notional_usd` of 1,000
+    exceeds it too. A blanket ruled 0.0 would be false at the ceiling the
+    programme already has.
+
+    **Option 1 is refuted by the same numbers.** The top-of-book ranges USD 171
+    to USD 15,213 across four measured days — an **89x** spread — so registering
+    one day's value as `impact_threshold_usd` is the stale-figure defect this
+    estate keeps paying for, on a quantity that moves second to second by the
+    store's own basis note.
+
+    THE THIRD OPTION, AND WHY IT IS HONEST
+    =======================================
+    Report the size below which 0.0 is **provable from the worst observation
+    ever recorded**, and say what it rests on. Below it, no second level is
+    consumed on ANY measured day, so 0.0 is arithmetic rather than a model.
+    Above it, the answer is not "some impact" — it is **UNKNOWN on a thin day**,
+    which is a different claim and the one `G28`'s ladder refuses to extrapolate
+    past.
+
+    This is deliberately the MINIMUM and not the median: a ceiling set at the
+    median top-of-book would be wrong on half the days, and the direction of
+    that error admits cells that cannot pay.
+
+    Pure: takes the rows, reads no store and no clock. `rows` are
+    `data/health/impact_measurements.jsonl` dicts.
+    """
+    tops = []
+    for r in rows or ():
+        if not isinstance(r, dict):
+            continue
+        t = r.get("top_of_book_usd")
+        if t is None:
+            continue
+        try:
+            v = float(t)
+        except (TypeError, ValueError):
+            continue
+        if v > 0:
+            tops.append((v, str(r.get("run_on") or "undated"),
+                         str(r.get("instrument") or "?")))
+    if not tops:
+        raise ImpactBoundUnmeasured(
+            "no measured top-of-book notional on record, so no zero-impact "
+            "bound is derivable. An unmeasured bound is ABSENT, not infinite - "
+            "and not zero either.")
+    tops.sort()
+    worst, worst_on, worst_inst = tops[0]
+    best = tops[-1][0]
+    return {
+        "ceiling_usd": worst,
+        "observations": len(tops),
+        "worst_on": worst_on,
+        "worst_instrument": worst_inst,
+        "largest_usd": best,
+        "spread_ratio": (best / worst) if worst else None,
+        "basis": (
+            f"the SMALLEST top-of-book notional ever measured: USD {worst:,.2f} "
+            f"on {worst_on} ({worst_inst}), over {len(tops)} observations "
+            f"spanning USD {worst:,.0f} to USD {best:,.0f} - a "
+            f"{best / worst:.0f}x spread across days. Below this an order "
+            f"consumes no second level on ANY measured day, so impact beyond "
+            f"the touch is 0.0 by arithmetic. The MINIMUM is used and not the "
+            f"median deliberately: a median ceiling would be wrong on half the "
+            f"days, and that error admits cells that cannot pay."),
+    }
+
+
+def zero_impact_holds(size_usd: float, rows) -> dict:
+    """Is 0.0 impact beyond the touch PROVABLE at this size? `G32`.
+
+    Returns the verdict and the margin, never a bare boolean: a caller that
+    learns only *no* cannot tell a size just over the bound from one far past
+    the deepest book ever seen.
+    """
+    if size_usd is None or float(size_usd) <= 0:
+        raise ImpactMisuse("size must be positive")
+    c = zero_impact_ceiling_usd(rows)
+    size = float(size_usd)
+    holds = size <= c["ceiling_usd"]
+    return {
+        "holds": holds,
+        "size_usd": size,
+        "ceiling_usd": c["ceiling_usd"],
+        "margin": (c["ceiling_usd"] / size) if size else None,
+        "verdict": (
+            f"0.0 beyond the touch is PROVABLE at USD {size:,.2f}: it is "
+            f"{c['ceiling_usd'] / size:.1f}x inside the worst measured "
+            f"top-of-book"
+            if holds else
+            f"0.0 beyond the touch is NOT provable at USD {size:,.2f}: it "
+            f"exceeds the worst measured top-of-book of USD "
+            f"{c['ceiling_usd']:,.2f} by {size / c['ceiling_usd']:.1f}x. On a "
+            f"thin day this order walks the book, and the impact is UNKNOWN "
+            f"rather than some particular number - G28's ladder refuses to "
+            f"extrapolate past what was measured."),
+        "basis": c["basis"],
+    }
