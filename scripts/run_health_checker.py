@@ -291,6 +291,10 @@ def main() -> int:
         print(f"backfilled {len(seeded)} baselines from ledger history: "
               f"{sum(seeded.values())} samples")
     results = run_all(ctx)
+    # I09 HC-READ-ATTEST (2026-10-03): what the capped reads covered.
+    from adaptive_apex.health.monitors import read_attestation
+    from adaptive_apex.health.read_attest import read_attest_receipt
+    receipts.append(read_attest_receipt(run_on, read_attestation(ctx)))
     lens_map = {"C": "CORRECT", "A": "ALIVE", "G": "GROUNDED",
                 "P": "PRODUCTIVE"}
     for res in results:

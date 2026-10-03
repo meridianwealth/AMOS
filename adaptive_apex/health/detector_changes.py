@@ -336,6 +336,25 @@ CHANGES: Tuple[Registered, ...] = (
         prospective_by_hand=(True, "the fault log carries no authority fault; "
                                    "the planted downgrade and the planted "
                                    "escalation are the two cases")),
+    Registered(
+        _c("I09", "capped read attested", "eight monitors judged the fabric "
+           "ledger's whole population over its OLDEST 20,000 of 52,663 rows "
+           "and printed the cap as the ledger", "whole-population checks "
+           "stream uncapped; latest-row readers read the tail; every receipt "
+           "over a capped read says rows read against rows available"),
+        ("HC.read_attest",), (), 0,       # K04's planter plants stale inputs, not a row past a cap
+        (True, "a back-dated entry planted as row 25,001 is RED; a planted "
+               "head read over the cap is AMBER and names the store"),
+        (True, "a store under its cap reads GREEN with the figures; no capped "
+               "read reads UNMEASURED"),
+        (True, "one receipt a night; the stamp rides existing receipts"),
+        adjacent_by_hand=(True, "the live estate on 2026-10-03: fabric ledger "
+                                "52,663 and kc4 pool 161,168 rows over their "
+                                "caps; the harness ledger at 18,643 two nights "
+                                "from handing the drill reader September"),
+        prospective_by_hand=(True, "the planted row past the cap (25,001 of "
+                                   "a 20,000 cap) is the fresh instance; the "
+                                   "benchmark has no planter for it yet")),
 )
 
 

@@ -63268,3 +63268,100 @@ FILES. `adaptive_apex/health/authority_gate.py`,
 `tests/test_health_authority_gate.py`; two fixtures in
 `tests/test_health_receipt_findings.py` given an earned suite (12 functions
 before and after).
+
+## Addendum 525 — `I09 HC-READ-ATTEST` BUILT: **eight monitors were judging the fabric ledger's whole population over its OLDEST 20,000 of 52,663 rows and printing the cap as the ledger**; streamed, one of them goes RED on 2,936 LOOK rows the head read could never see. Every receipt over a capped read now says rows read against rows available, and the drill reader reads the tail two nights before the head would have handed it September for ever (2026-10-03)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3)
+
+`MonitorContext.jsonl` reads at most 20,000 rows (60,000 for the kc4
+pool) from the HEAD of a store, `truncated()` recorded that it had, and
+nothing read the record. Measured tonight: the fabric ledger 52,663 rows,
+the kc4 pool 161,168 — both over their caps — and eight monitors (c4, c5,
+c7, c15, c16, the component-4 G-lens, c20, c23) judging whole-population
+invariants over the oldest rows: *"no back-dated entries in 20000"*,
+*"cost vectors non-negative across 20000 entries"*, *"30,072
+registrations, every resolution closes a registered trial"* — each a
+statement about the cap. The harness ledger stood at 18,643 rows growing
+~940 a night; `_last_drill_outcome` reads it through the cap and takes the
+last row, so in two nights it would have returned September's drill for
+ever. This is the fault log's K04 (an input that stopped moving and is
+still read) produced by the READER rather than the writer.
+
+### 2. WHAT WAS BUILT
+
+`monitors.py`: `rows_where(rel, where, key)` streams the whole store with
+no limit and keeps the filtered subset (the LOOK rows, the FOCUS_DECISION
+rows, the REGISTERED rows — what the check needs, which fits); every
+whole-population check above now uses it or `count_rows`. `jsonl(...,
+tail=True)` keeps the LAST rows for a reader that wants the newest state
+— the drill reader and the loop-progress tail reader read the tail. Every
+capped read is recorded, and `run_all` stamps the receipt of every
+monitor that read through the cap with *rows read of rows available,
+head or tail, TRUNCATED when the cap bit* — the attestation rides the
+receipt it qualifies. `adaptive_apex/health/read_attest.py` turns the
+run's read record into one receipt, `HC.read_attest`: AMBER when any
+monitor judged over a head-truncated read, GREEN with the capped reads
+listed, UNMEASURED when none was taken.
+
+### 3. THE VERDICT MOVED — the finding, recorded and not fixed (R3, R4 clause a)
+
+Before and after, live, read-only (HEAD's monitors run from a scratchpad
+copy):
+
+| Check | HEAD (oldest 20,000 / 60,000) | Streamed |
+|---|---|---|
+| c4 sentinel LOOKs carry a quality finding | GREEN, 10,865 LOOKs | **RED — 2,936 of 32,066 LOOKs without one** |
+| c5 no performance language | GREEN, rows=20000 | GREEN, looks=32,066 |
+| c15 cost vectors non-negative | GREEN, 20,000 entries | GREEN, 52,663 |
+| c16 no back-dated entries | GREEN, in 20000 | GREEN, in 52,663 |
+| c20 resolved episodes carry results | GREEN, 10,826 | GREEN, 28,368 |
+| c23 registrations unique, resolutions closed | GREEN, 30,072 | GREEN, 80,672 |
+
+The 2,936 rows begin at row 27,614 — every one past the cap. They are
+`stage: hand_off` LOOK rows the fabric began writing on 2026-09-18 from
+the creation loop's spawns (`findings: "ASML.US 1d: spawned 2026-08-30 by
+the creation loop from a table row; gate: ..."`), not sentinel scans. Two
+owners disagree about what a LOOK row is — the fabric's hand-off record
+and c4's contract that every LOOK carries a quality probe — and that
+contradiction IS the finding. The check is not changed in this act; the
+nightly files it (downgraded to AMBER by the authority gate, filed on
+persistence), and whether the fabric mislabels hand-offs or the contract
+needs a stage is the fabric track's call.
+
+### 4. LIMITS
+
+- The capped `jsonl` remains for readers that want a bounded sample;
+  the attestation makes a head read over the cap visible, it does not
+  forbid it.
+- The benchmark has no planter for a row past a cap; `holds_on_adjacent`
+  and `prospective_pass` are by hand in the gate entry, and the planted
+  back-dated row 25,001 in the test is the fresh instance.
+
+### 5. AN INCIDENT DURING THIS BUILD, ON THE RECORD
+
+To compare HEAD's verdicts I ran `git stash`. It failed halfway — three
+files the daemons hold open could not be unlinked — and left the working
+tree HALF reset: 59 live data stores at HEAD (the kc4 pool 161,168 →
+88,688 rows, the harness ledger 18,643 → 6,407) while the stash entry
+held the real content; `git stash pop` refused. Every path was restored
+from the stash entry by name within about a minute (`git checkout
+stash@{0} -- <path>`), the three counts read back exactly, and the loops'
+own logs show no write in the window (the creation loop's last log line
+was an hour earlier). The comparison was then done from `git show
+HEAD:...` into the scratchpad. Memory written: never a whole-tree git
+operation in this tree.
+
+### 6. THE REGISTER
+
+`I09` BUILT.
+
+RULINGS: none raised. R-12 applied (AMBER only).
+
+FILES. `adaptive_apex/health/read_attest.py`,
+`tests/test_health_read_attest.py` (new); `adaptive_apex/health/monitors.py`;
+`scripts/run_health_checker.py`; `adaptive_apex/health/detector_changes.py`.
+Vault `05-build/open-items.md` row `I09`.
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,298 collected — 6,291 passed, 7 skipped, 0 failed.** Six tests added in
+`tests/test_health_read_attest.py`; no test edited.

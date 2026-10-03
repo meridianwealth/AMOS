@@ -86,6 +86,12 @@ class MonitorContext:
         #: `truncated`, and `count_rows` for the counting route that
         #: cannot truncate.
         self._truncated: set = set()
+        #: I09 HC-READ-ATTEST (2026-10-03): every capped read on record —
+        #: rel -> {"read", "limit", "mode"}; `attest` prints it against the
+        #: store's streamed count, and `run_all` stamps it on the receipt
+        #: of every monitor that touched the store.
+        self._reads: Dict[str, dict] = {}
+        self._touched: Optional[set] = None
         self.alive = AliveBaselines(root=health_root, read_only=read_only)
         self._chart_path = os.path.join(health_root,
                                         "productive_baselines.json")
@@ -199,11 +205,16 @@ class MonitorContext:
         taken over a truncated read is the LIMIT, not the store."""
         return rel in self._truncated
 
-    def jsonl(self, rel: str, limit: int = 20000) -> Optional[List[dict]]:
-        # The limit is part of the cache key: it was not, so a second
-        # caller asking for more rows silently got the first caller's
-        # truncated list (found 2026-10-01 alongside the saturation).
-        key = f"L:{rel}:{limit}"
+    def rows_where(self, rel: str, where: Callable[[dict], bool],
+                   where_key: str) -> Optional[List[dict]]:
+        """The rows of a jsonl store that satisfy ``where`` — streamed,
+        with NO read limit. I09 HC-READ-ATTEST (2026-10-03): a whole-
+        population invariant ("every LOOK carries a finding", "no entry is
+        back-dated") judged over `jsonl`'s capped list is judged over the
+        OLDEST rows — the fabric ledger's 52,663 rows read as its first
+        20,000 and every recent entry was invisible. The filtered subset is
+        what the check needs and it fits; the cap was never about it."""
+        key = f"W:{rel}:{where_key}"
         if key in self._cache:
             return self._cache[key]  # type: ignore[return-value]
         p = self.path(rel)
@@ -212,18 +223,90 @@ class MonitorContext:
             out = []
             try:
                 with open(p, encoding="utf-8") as fh:
-                    for i, line in enumerate(fh):
-                        if i >= limit:
-                            self._truncated.add(rel)
-                            break
+                    for line in fh:
                         line = line.strip()
-                        if line:
-                            try:
-                                out.append(json.loads(line))
-                            except json.JSONDecodeError:
-                                continue
+                        if not line:
+                            continue
+                        try:
+                            row = json.loads(line)
+                        except json.JSONDecodeError:
+                            continue
+                        if isinstance(row, dict) and where(row):
+                            out.append(row)
             except OSError:
                 out = None
+        self._cache[key] = out
+        return out
+
+    def _touch(self, rel: str) -> None:
+        if self._touched is not None:
+            self._touched.add(rel)
+
+    def attest(self, rel: str) -> Optional[str]:
+        """What a capped read of this store actually covered, against the
+        store's streamed count: 'fabric_ledger.jsonl 20,000 of 52,663 rows
+        (head, TRUNCATED)'. None when no capped read of it was taken."""
+        rec = self._reads.get(rel)
+        if rec is None:
+            return None
+        n = self.count_rows(rel)
+        total = f"{n:,}" if n is not None else "?"
+        trunc = ", TRUNCATED" if rel in self._truncated else ""
+        return (f"{os.path.basename(rel)} {rec['read']:,} of {total} rows "
+                f"({rec['mode']}{trunc})")
+
+    def jsonl(self, rel: str, limit: int = 20000,
+              tail: bool = False) -> Optional[List[dict]]:
+        """Up to ``limit`` rows. ``tail=True`` keeps the LAST ``limit`` rows
+        (I09: a reader that wants the newest state must not be handed the
+        oldest rows when the store outgrows the cap). The read is recorded
+        for `attest`."""
+        # The limit is part of the cache key: it was not, so a second
+        # caller asking for more rows silently got the first caller's
+        # truncated list (found 2026-10-01 alongside the saturation).
+        key = f"L:{rel}:{limit}:{'tail' if tail else 'head'}"
+        self._touch(rel)
+        if key in self._cache:
+            return self._cache[key]  # type: ignore[return-value]
+        p = self.path(rel)
+        out: Optional[List[dict]] = None
+        if os.path.exists(p):
+            out = []
+            try:
+                if tail:
+                    from collections import deque
+                    buf: deque = deque(maxlen=limit)
+                    seen = 0
+                    with open(p, encoding="utf-8") as fh:
+                        for line in fh:
+                            line = line.strip()
+                            if line:
+                                seen += 1
+                                buf.append(line)
+                    if seen > limit:
+                        self._truncated.add(rel)
+                    for line in buf:
+                        try:
+                            out.append(json.loads(line))
+                        except json.JSONDecodeError:
+                            continue
+                else:
+                    with open(p, encoding="utf-8") as fh:
+                        for i, line in enumerate(fh):
+                            if i >= limit:
+                                self._truncated.add(rel)
+                                break
+                            line = line.strip()
+                            if line:
+                                try:
+                                    out.append(json.loads(line))
+                                except json.JSONDecodeError:
+                                    continue
+            except OSError:
+                out = None
+        if out is not None:
+            self._reads[rel] = {"read": len(out), "limit": limit,
+                                "mode": "tail" if tail else "head"}
         self._cache[key] = out
         return out
 
@@ -646,11 +729,24 @@ def _targeting(ctx):
     d = ctx.json("data/prospecting/targeting_table.json")
     return None if d is None else d.get("rows", [])
 
+_FL_REL = "data/prospecting/fabric_ledger.jsonl"
+_KC_REL = "data/trials/kc4_pool.jsonl"
+
+
 def _fabric(ctx):
-    return ctx.jsonl("data/prospecting/fabric_ledger.jsonl")
+    # I09 (2026-10-03): the capped list, kept for callers that want a
+    # bounded sample; every whole-population check below streams instead.
+    return ctx.jsonl(_FL_REL)
+
+def _fabric_all(ctx):
+    """Every row, streamed (the G-lens field check is whole-population)."""
+    return ctx.rows_where(_FL_REL, lambda r: True, "all")
+
+def _fabric_events(ctx, event):
+    return ctx.rows_where(_FL_REL, lambda r, e=event: r.get("event") == e, event)
 
 def _kc4(ctx):
-    return ctx.jsonl("data/trials/kc4_pool.jsonl", limit=60000)
+    return ctx.jsonl(_KC_REL, limit=60000)
 
 
 def _kc4_registrations(ctx):
@@ -659,27 +755,20 @@ def _kc4_registrations(ctx):
     is the CONTRACT, not double-counting (mis-modeled on first wiring
     2026-09-05, corrected same day; inspection: 22,622 unique ids across
     22,622 registrations, every 'duplicate' a REGISTERED/RESOLVED pair)."""
-    rows = _kc4(ctx)
-    if rows is None:
-        return None
-    return [r for r in rows
-            if str(r.get("event", "")).startswith("REGISTERED")]
+    return ctx.rows_where(
+        _KC_REL, lambda r: str(r.get("event", "")).startswith("REGISTERED"),
+        "REGISTERED*")
 
 
 def _kc4_resolved(ctx):
-    rows = _kc4(ctx)
-    if rows is None:
-        return None
-    return [r for r in rows if r.get("event") == "RESOLVED"]
+    return ctx.rows_where(_KC_REL, lambda r: r.get("event") == "RESOLVED",
+                          "RESOLVED")
 
 
 def _fabric_looks_rows(ctx):
     """cost_vector and patch_id are LOOK-row fields; INDEX_VALUE and
     decision events legitimately carry neither (inspected 2026-09-05)."""
-    rows = _fabric(ctx)
-    if rows is None:
-        return None
-    return [r for r in rows if r.get("event") == "LOOK"]
+    return _fabric_events(ctx, "LOOK")
 
 
 def _telemetry_periods(ctx):
@@ -830,14 +919,13 @@ def c3(ctx):   # pre-screener/governor: the envelope exists and no budget
 
 
 def c4(ctx):   # sentinel: LOOK events carry quality findings; zero KC4
-    rows = _fabric(ctx)
-    kc4 = _kc4(ctx)
-    if rows is None:
+    looks = _fabric_looks_rows(ctx)
+    if looks is None:
         return _c(SKIPPED, "UNMEASURED — waiting on: fabric_ledger", "")
-    looks = [r for r in rows if r.get("event") == "LOOK"]
     bad = [r for r in looks if "quality" not in str(r.get("findings", ""))]
-    sentinel_trials = [r for r in (kc4 or [])
-                       if "sentinel" in str(r.get("trial_id", "")).lower()]
+    sentinel_trials = ctx.rows_where(
+        _KC_REL, lambda r: "sentinel" in str(r.get("trial_id", "")).lower(),
+        "sentinel") or []
     problems = []
     if bad:
         problems.append(f"{len(bad)}/{len(looks)} LOOKs without a quality "
@@ -852,16 +940,16 @@ def c4(ctx):   # sentinel: LOOK events carry quality findings; zero KC4
 
 
 def c5(ctx):   # L1: no performance metric in fabric findings for looks
-    rows = _fabric(ctx)
+    rows = _fabric_looks_rows(ctx)
     if rows is None:
         return _c(SKIPPED, "UNMEASURED — waiting on: fabric_ledger", "")
     perf_words = ("sharpe", "pnl", "profit", "return=")
-    leaks = [r for r in rows if r.get("event") == "LOOK" and any(
+    leaks = [r for r in rows if any(
         w in str(r.get("findings", "")).lower() for w in perf_words)]
     return _c(GREEN if not leaks else RED,
               f"{len(leaks)} LOOK findings carry performance language"
               if leaks else "no performance metric in scan outputs",
-              f"rows={len(rows)}")
+              f"looks={len(rows)}")
 
 
 def c6(ctx):   # availability probe: listed nodes carry catalogue bar sizes
@@ -879,10 +967,9 @@ def c6(ctx):   # availability probe: listed nodes carry catalogue bar sizes
 
 
 def c7(ctx):   # ladder: FOCUS_DECISION events ARE the move trace (third
-    rows = _fabric(ctx)   # sweep: entry_id + ev_basis + occurred_at give
-    if rows is None:      # patch, decomposition and tick)
+    moves = _fabric_events(ctx, "FOCUS_DECISION")   # sweep: entry_id +
+    if moves is None:     # ev_basis + occurred_at give patch, decomposition, tick
         return _c(SKIPPED, "UNMEASURED — waiting on: fabric_ledger", "")
-    moves = [r for r in rows if r.get("event") == "FOCUS_DECISION"]
     if not moves:
         return _c(SKIPPED, "UNMEASURED — no focus decisions recorded yet", "")
     unbased = [r for r in moves if not r.get("ev_basis")]
@@ -1043,37 +1130,43 @@ def c14(ctx):  # condition stamps: every targeting row carries stamps
 
 
 def c15(ctx):  # governor: cost vectors present and non-negative
-    rows = _fabric(ctx)
-    if rows is None:
+    n = ctx.count_rows(_FL_REL)
+    if n is None:
         return _c(SKIPPED, "UNMEASURED — waiting on: fabric_ledger", "")
-    bad = 0
-    for r in rows:
+
+    def _negative(r):
         cv = r.get("cost_vector") or {}
-        if any(isinstance(v, (int, float)) and v < 0 for v in cv.values()):
-            bad += 1
+        return any(isinstance(v, (int, float)) and v < 0 for v in cv.values())
+
+    bad = ctx.count_rows(_FL_REL, _negative, "negative_spend") or 0
     return _c(GREEN if not bad else RED,
               f"{bad} entries with negative spend" if bad else
               f"cost vectors present and non-negative across "
-              f"{len(rows)} entries", f"rows={len(rows)}")
+              f"{n} entries", f"rows={n}")
 
 
 def c16(ctx):  # ledger written at decision time: recorded_on >= occurred_at
-    rows = _fabric(ctx)
-    if rows is None:
+    n = ctx.count_rows(_FL_REL)
+    if n is None:
         return _c(SKIPPED, "UNMEASURED — waiting on: fabric_ledger", "")
-    back = [r for r in rows
-            if r.get("occurred_at") and r.get("recorded_on")
-            and str(r["recorded_on"]) < str(r["occurred_at"])]
+    back = ctx.rows_where(
+        _FL_REL, lambda r: bool(r.get("occurred_at") and r.get("recorded_on")
+                                and str(r["recorded_on"]) < str(r["occurred_at"])),
+        "back_dated") or []
     return _c(GREEN if not back else RED,
               f"{len(back)} BACK-DATED entries (recorded before they "
               "occurred)" if back else
-              f"no back-dated entries in {len(rows)}",
-              f"rows={len(rows)}")
+              f"no back-dated entries in {n}",
+              f"rows={n}")
 
 
 def _last_drill_outcome(ctx, component_no):
+    # I09 (2026-10-03): the LAST drill. The harness ledger stood at 18,643
+    # rows with ~940 added a night; two nights on, a head read would have
+    # returned September's drill for ever. The tail is the newest rows.
     rows = ctx.jsonl(os.path.join(ctx.health_root,
-                                  "harness_ledger.jsonl").replace("\\", "/"))
+                                  "harness_ledger.jsonl").replace("\\", "/"),
+                     tail=True)
     if rows is None:
         return None
     drills = [r for r in rows if r.get("component_no") == component_no
@@ -1223,15 +1316,14 @@ def c22(ctx):  # tier budget: module built; re-ruling records are owed
 
 def c23(ctx):  # trial registry: N registrations = N unique ids; every
     regs = _kc4_registrations(ctx)   # resolution closes a registered trial
-    allrows = _kc4(ctx)
     if regs is None:
         return _c(SKIPPED, "UNMEASURED — waiting on: kc4_pool", "")
     ids = [r.get("trial_id") for r in regs if r.get("trial_id")]
     dupes = len(ids) - len(set(ids))
     unnamed = len(regs) - len(ids)
-    orphan_res = [r for r in (allrows or [])
-                  if r.get("event") == "RESOLVED"
-                  and r.get("trial_id") not in set(ids)]
+    id_set = set(ids)
+    orphan_res = [r for r in (_kc4_resolved(ctx) or [])
+                  if r.get("trial_id") not in id_set]
     problems = []
     if dupes:
         problems.append(f"{dupes} duplicate REGISTRATIONS (double-counting)")
@@ -1406,7 +1498,8 @@ def c32(ctx):  # scorecard: workbook opens and carries a recognisable header
 
 
 def _loop_progress(ctx):
-    return ctx.jsonl("data/tester/loop_progress.jsonl")
+    # I09: its readers take the newest station tails — the tail of the store.
+    return ctx.jsonl("data/tester/loop_progress.jsonl", tail=True)
 
 
 def c33(ctx):  # feed verification: registry rows verified against the
@@ -1877,7 +1970,7 @@ WIRINGS: Dict[int, Wiring] = {
               "screen_buckets", _m_screen_pass_rate, "screen_buckets"),
     3: Wiring(_SB, _screen_verdicts, ("basis",), "screen_buckets",
               _m_screen_pass_rate, "governor spend ledger"),
-    4: Wiring(_FL, _fabric, ("entry_id", "occurred_at", "recorded_on"),
+    4: Wiring(_FL, _fabric_all, ("entry_id", "occurred_at", "recorded_on"),
               "fabric_ledger", _m_fabric_looks, "fabric_ledger"),
     5: Wiring(_FL, _fabric_looks_rows, ("entry_id", "patch_id"),
               "fabric_ledger LOOKs", _m_fabric_looks, "fabric_ledger"),
@@ -2216,8 +2309,36 @@ def _creation_funnel_monitor(ctx: MonitorContext) -> MonitorResult:
 
 
 def run_all(ctx: MonitorContext) -> List[MonitorResult]:
+    """Every monitor, in id order. I09 HC-READ-ATTEST (2026-10-03): a
+    monitor that read a store through the capped `jsonl` has the read
+    stamped on its inputs_note — rows read against rows available, head
+    or tail, TRUNCATED when the cap bit — so a receipt over a capped read
+    says so in the same breath as its verdict."""
     reg = build_registry()
-    return [reg[qid](ctx) for qid in sorted(reg)]
+    out: List[MonitorResult] = []
+    for qid in sorted(reg):
+        ctx._touched = set()
+        res = reg[qid](ctx)
+        notes = [ctx.attest(rel) for rel in sorted(ctx._touched)]
+        notes = [n for n in notes if n]
+        ctx._touched = None
+        if notes:
+            res = MonitorResult(res.qid, res.outcome, res.detail,
+                                (res.inputs_note + " || read: " if res.inputs_note
+                                 else "read: ") + "; ".join(notes))
+        out.append(res)
+    return out
+
+
+def read_attestation(ctx: MonitorContext) -> Dict[str, dict]:
+    """rel -> {read, available, mode, truncated} for every capped read
+    this run took — the nightly's HC.read_attest receipt reads it."""
+    out: Dict[str, dict] = {}
+    for rel, rec in ctx._reads.items():
+        out[rel] = {"read": rec["read"], "limit": rec["limit"], "mode": rec["mode"],
+                    "available": ctx.count_rows(rel),
+                    "truncated": rel in ctx._truncated}
+    return out
 
 
 def coverage_of(results: Sequence[MonitorResult]) -> Dict[str, object]:
