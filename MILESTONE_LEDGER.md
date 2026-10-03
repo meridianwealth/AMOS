@@ -64735,6 +64735,68 @@ momentum without a spread, never the mixed cell the live data sits in.
     the live process. The routing's honest limit applies: the real test is the
     next fx figure that looks wrong.
 
+### Dated note, 2026-10-03, same day: the 21/7 split is 22/6, and the pair that moved is the point
+
+A vendor fetcher refreshed the fx caches during this session - EURUSD's newest
+bar moved from `2026-10-02 01:55` to `2026-10-02 21:25` - and re-measured on
+the refreshed cache the split reads **22 identified, 6 unidentified**.
+
+**The pair that crossed is AUDUSD, and it read z = -1.64 against a one-sided
+5% critical value of -1.645.** Five thousandths. A few hours of fresh bars
+decided it, which is exactly what the mechanism is for: AUDUSD is now
+IDENTIFIED at |z| just past the threshold, so it carries `se_covers=False`
+and its reason says the band understates. **The figure the old estimator
+published for it - 1.758 bps - was never trustworthy, and it still is not;
+what changed is only that the estate can now see that.**
+
+Two consequences, both recorded rather than fixed by editing:
+
+  * **The headline figures above stay as written.** "21 of 28" was true of the
+    cache as it stood when measured, and the ledger is a record of what was
+    measured, not a live reading. This note is the correction route.
+  * **A PIN OF MINE WAS A TRAP AND IS RESTATED.**
+    `test_the_live_fx_universe_splits_as_the_build_recorded_it` asserted the
+    exact 21/7 split and the exact five plausible-looking pairs, against a
+    cache a daemon refreshes - so it passed when written and failed within the
+    hour. It is now
+    `test_the_live_fx_universe_discriminates_on_real_series` and asserts
+    invariants instead: that the mechanism discriminates in both directions,
+    that **a non-negative gamma1 can never be identified** (an exact
+    invariant - there is no real root - rather than a measurement), and the
+    shape of what each verdict may carry.
+
+**And a structural pattern the fixed split makes plain: all six unidentified
+pairs are JPY crosses** - USDJPY, EURJPY, GBPJPY, AUDJPY, CADJPY, NZDJPY -
+six of the universe's seven, CHFJPY alone identifying and only marginally
+(z = -2.05, `se_covers=False`). That is a cleaner reading than the count: the
+JPY crosses are where Roll's bounce signal is swamped, which is what the
+serial-dependence finding predicts and is worth a measurement of its own
+before any fx figure on a JPY cross is relied upon.
+
+### Dated note, 2026-10-03: two further acts in the same session
+
+  * **`scripts/mc_size_verdict.py` now says WHY it is RED.** Its verdict was a
+    single word inside a JSON dump, so an estate-wide sweep recorded it as an
+    unexplained RED and it stayed that way. Two pre-registered arms fail:
+    `arm3 n=200 window_within_one_step` reads **0.881 against >= 0.95**, and
+    `arm2`'s farthest-from-breakeven bin disagrees at **0.001401 over n=19,986
+    where the pre-registered shape asks for EXACTLY 0.0** - an exact zero on a
+    Monte Carlo rate, which 4,000 worlds cannot deliver. **REPORTED, NOT
+    RELAXED:** the arms were written before the first run, R3 forbids moving a
+    check to suit anything, and the second is a candidate for the
+    pre-registration's own repair route with its own ruling. Reporting only;
+    the exit code is computed from the same expression as before.
+  * **`scripts/mc_meta_plants_fire.py` earned its keep on a gate written in
+    the same sitting**, which is the standing use its own docstring names. It
+    reported `mc_roll_identification` CLEAN-RED at the reduced `--worlds 120`
+    the sweep uses: the mixed loop yielded 18 identified W2 figures and I3
+    refused to judge a distribution on that many. **A RED meaning
+    "insufficient sample" is not a finding, and skipping the invariant would
+    be a vacuous pass** - the failure mode this estate keeps paying for. I3
+    now draws its own sample (`--recovery-figures`), topped up from the mixed
+    loop, exactly as I2 draws its own true-spread-ZERO sample. The meta gate
+    then reports OK: clean GREEN and five of five plants RED.
+
 ## Addendum 538 — `I15 HC-SIGNALS-AND-PAGE` BUILT: four surfaces that read constants or history now read the record. **The crew page, rendered from tonight's receipts instead of the whole ledger, moves from 15 components failing / 16 watch / 19 fine to 3 / 5 / 42 and lists the hundred open orders it listed none of**; the constraint is named from the funnel (442 of 481 judged cells die at one door); the rotation receipt is a named SKIP; the predictive signals are fed (2026-10-03)
 
 ### 1. THE GAP, NAMED BEFORE THE BUILD (R3), four times
@@ -64829,3 +64891,10 @@ OPEN and 1 CLOSED, so the queue is bounded by resolution capacity (classes C and
 alert moves; what alerts buy is that the handful of items only Hussain can unblock stop waiting days, a
 proof each morning that the estate ran, and — from the first live order — the one hour between a stuck
 position and a human.
+
+*Dated note 2026-10-03, ruling (a) of addendum 536 / CL-89 RESOLVED:* Hussain, in session: **"lets just keep it to
+telegram."** WhatsApp is NOT enabled: component (5) of CL-89's build order (`alerts/whatsapp.py`, the one
+UTILITY template, the Meta business account, the opt-in record) is retired before it is built, and the P0
+escalation at 60 minutes becomes a Telegram repeat with sound rather than a second channel. Telegram is the
+sole channel. Rulings (b)–(e) — quiet hours and the digest hour, which lenses' REDs are P1, whether every
+forward fill is P1 or digest, the P0 repeat and escalation intervals — remain open with their proposed values.
