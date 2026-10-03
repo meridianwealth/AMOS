@@ -461,6 +461,28 @@ CHANGES: Tuple[Registered, ...] = (
                                 "re-judges them by their files"),
         prospective_by_hand=(True, "H28's rule applied as written; the fault "
                                    "log carries no locator fault")),
+    Registered(
+        _c("I23", "sealed plants weekly", "the planted-control harness ran "
+           "once by hand and its pass-rate criterion missed the holdout leak "
+           "at full strength", "weekly, fresh seed, detached; a three-state "
+           "door tally, power against H2's 0.80, the level criterion for the "
+           "leak"),
+        ("HC.plants.doors", "HC.plants.power", "HC.plants.leak"), (), 0,
+        (True, "the 2026-09-30 run read through the tally: regime_lag a dead "
+               "door (PASSED on all 96 honest cells, CL-03), power 0.00 on "
+               "every class, the leak lifting the level on 28 of 48 pairs "
+               "with a pass-rate shift of +2"),
+        (True, "a door that came out both ways is not dead; a leak that lifts "
+               "fewer than half the pairs reads GREEN; a tampered truth is "
+               "refused"),
+        (True, "three receipts a week; the harness runs detached and never "
+               "holds the nightly"),
+        adjacent_by_hand=(True, "the tally over the hand run of 2026-09-30 "
+                                "agrees with addendum 464's reading: the leak "
+                                "is in the level, not the pass rate"),
+        prospective_by_hand=(True, "the planted dead door and the planted "
+                                   "level lift are the two cases; the real "
+                                   "harness is the fresh instance each week")),
 )
 
 

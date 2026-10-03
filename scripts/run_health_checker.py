@@ -121,6 +121,22 @@ def run_weekly_heavy(run_on: str, receipts: list, ladder) -> None:
     except Exception:                                        # noqa: BLE001
         pass
 
+    # I23 HC-PLANT-WEEKLY (2026-10-03): the sealed-plant judge harness,
+    # launched detached under a fresh seed (the run day); the receipts read
+    # the newest COMPLETE run — a three-state door tally (a dead door
+    # named), power against H2's 0.80 (R-3), and the LEVEL criterion for
+    # the holdout leak, which a pass-rate criterion missed at full
+    # strength. Guarded: the harness never breaks the nightly.
+    try:
+        from adaptive_apex.health.plant_weekly import plant_weekly_receipts
+        receipts.extend(plant_weekly_receipts(run_on))
+    except Exception as exc:                                 # noqa: BLE001
+        receipts.append(CheckReceipt(
+            run_on=run_on, checker="CORRECT", component_no=30,
+            component_label="Judge gates 1–5", question_id="HC.plants.doors",
+            outcome="ERROR", seed=None, inputs_note="plant_weekly raised",
+            detail=f"could not run: {type(exc).__name__}: {exc}"))
+
     ladder.reset_week()   # H31: the false-alarm budget is weekly.
 
 

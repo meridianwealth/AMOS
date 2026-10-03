@@ -65148,3 +65148,92 @@ this write clobbered theirs on disk while HEAD kept it. Found by the diff
 showing 108 deleted lines under HEAD; their block was re-inserted from HEAD
 verbatim before this addendum, and the diff is additions only. The duplicate
 `## Addendum 535` heading is theirs to strike; it is not touched here.
+
+## Addendum 540 — `I23 HC-PLANT-WEEKLY` BUILT: the sealed-plant judge harness runs weekly under a fresh seed, and its reading is a three-state door tally and a LEVEL criterion. **Read through the tally, the hand run of 2026-09-30 says: `regime_lag` is a dead door (PASSED on all 96 honest cells — CL-03), the real judge admitted 0 of 96 planted cells including Sharpe-1.0 drift (power 0.00 against H2's 0.80), and the holdout leak lifted the level on 28 of 48 pairs while moving the pass rate by two** (2026-10-03)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3)
+
+`scripts/plant_strategies.py` validates the REAL creation judge against
+instruments whose edge was sealed before the judge looked — Hussain's
+"what if I didn't trust the test results we had at all" (2026-09-30). It
+ran once, by hand, and its `score` phase reports pass rates; a pass-rate
+criterion missed the holdout leak at full strength (addendum 464: the
+level moved +0.81 → +1.00, the pass rate 10/18 → 10/18). Nothing re-ran
+it and nothing read it: the judge could go blind on a Tuesday and the
+estate would learn it from a strategy.
+
+### 2. WHAT WAS BUILT
+
+`adaptive_apex/health/plant_weekly.py`, in the weekly heavy tier. The
+three phases — generate, judge, judge `--trap-leak` — are LAUNCHED
+DETACHED under a fresh seed (the run day as an integer; the judge has
+never seen it); the judge drives the eight G1 doors and KC4 SPA over ~150
+cells and must not hold the nightly. The receipts read the NEWEST COMPLETE
+run — tonight's if it finished, else last week's — and say which, with
+the sealed truth's hash verified against the manifest:
+
+- **`HC.plants.doors`** — per G1 door, PASSED / FAILED / CANNOT_EVALUATE
+  over the honest cells; a door with ONE state across every cell is a
+  DEAD DOOR, named (K01). AMBER on a dead door.
+- **`HC.plants.power`** — final pass by planted class (false pass on NULL,
+  power on DRIFT by Sharpe, DECAY admitted, TREND), reported AGAINST H2's
+  0.80 with the figure named and never re-derived — ruling R-3: the
+  harness reads far below it, AMBER under H12, no new number.
+- **`HC.plants.leak`** — the LEVEL criterion: for each (symbol, family)
+  judged both honest and with the leaked candidate, the paired shift in
+  the creation score g2 and the share of pairs the leak lifted; the
+  pass-rate shift printed beside it, which is what a pass-rate criterion
+  would have seen. AMBER when the leak lifts the level on more than half
+  the pairs — CL-58 demonstrated this week, not a new finding each time.
+
+### 3. THE FIRST READING — the hand run of 2026-09-30, through the tally
+
+```
+doors   regime_lag P96/F0/C0  ← DEAD: one state across every planted cell (CL-03)
+        drawdown_envelope P53/F0/C43   kc1_risk_gate P24/F72   kc2_return_floor P25/F71
+        kc3_fragility P16/F80   sample_sufficiency P..   cost_speed_limit P56/F40   parameter_plateau P..
+power   NULL 0/24  DRIFT@0.25 0/12  DRIFT@0.5 0/12  DRIFT@1.0 0/12  DECAY 0/12  TREND 0/24
+        → best DRIFT pass rate 0.00 against H2's 0.80; false pass on NULL 0/24
+leak    the leaked candidate LIFTS the level on 28/48 pairs (mean g2 shift +0.118);
+        pass-rate shift +2
+```
+
+Three AMBERs. The power line is the one to read twice: the real judge
+admitted none of 96 planted cells, including twelve with a planted
+annualised Sharpe of 1.0 — the same judge that has passed 23 live
+strategies. That is the harness doing what it was built for; what it
+means for the judge is the creation track's, and `R-3` already says the
+reading would be far below H2.
+
+### 4. LIMITS
+
+- The weekly run is detached; the first receipts after a launch read the
+  previous complete run and say so. A harness that never completes leaves
+  the reading on the hand run of 2026-09-30, named.
+- The level criterion's "more than half the pairs" is a sign test with no
+  size; at 48 pairs 28 is 58%, inside noise for a coin — the criterion is
+  the direction the leak moves the level, which addendum 464 found with
+  the same sign, not a significance claim.
+- `drawdown_envelope` reads CANNOT_EVALUATE on 43 cells and never FAILED;
+  the tally's dead-door rule counts two states as alive. CL-02's "cannot
+  fail" is a two-state door, caught by the benchmark's K01 planter, not by
+  this rule — stated so the two are not confused.
+
+### 5. THE REGISTER
+
+`I23` BUILT (its declared blocker `I06` was built 2026-10-03, addendum 520).
+
+RULINGS: none raised. R-3 applied as written.
+
+FILES. `adaptive_apex/health/plant_weekly.py`,
+`tests/test_health_plant_weekly.py` (new); `scripts/run_health_checker.py`;
+`adaptive_apex/health/detector_changes.py`. Vault `05-build/open-items.md`
+row `I23`.
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,407 collected — 6,399 passed, 7 skipped, 1 failed.** The failure is
+`tests/test_addendum_citations_are_quote_verified.py::test_the_addendum_number_space_gains_no_new_duplicates`
+on the second `## Addendum 535` heading — the concurrent session's, in HEAD
+since its commit c7088f7, restored here after this session's lost write
+(addendum 539's note), and theirs to renumber or strike. Five tests added in
+`tests/test_health_plant_weekly.py`; no test edited.
