@@ -63865,3 +63865,110 @@ FILES. `scripts/mc_sharpe_serial.py`, `scripts/mc_live_edge_monitor.py` (new); `
 and "the finder's NONE lead (512, finding 4)" read the finder's addendum as 512 — it landed as **529**
 (renumbered at commit because the charter session had advanced the ledger meanwhile); the table row
 "CL-21 (529)" in the same addendum is right. Nothing else changes.
+
+## Addendum 531 — **`X16 M14-38`'s deferred choice is SETTLED, and the answer is that the CHEAP ROUTE CANNOT WORK**: the obvious derivation was built, and the suite proved it would make **A4 and A5 unreachable in every environment** — Stages 3 and 4 add no environments, so the highest environment ceiling anywhere is A3. Reverted; the refutation is pinned so nobody builds it again. **And `X15 GOV-37b` is ruled on evidence the row already contained** (2026-10-03)
+
+Continues the session of addenda 471 through 528.
+
+### `X16`: THE CHOICE CAME DUE, AND I GOT IT WRONG FIRST
+
+The row was ruled 2026-09-24 to *"leave the gap open"*, deferring one thing:
+*"the table-vs-S51 choice is taken before Stage-1 exit, not now."* Stage-1 exit
+is the current milestone, so it came due.
+
+**THE TABLE ROUTE, AND WHY IT LOOKED RIGHT.** Fix 3 §3's environment column is
+CUMULATIVE — *"+ SHADOW, PAPER"* — and `_STAGE_1_ENVIRONMENTS` encodes that by
+union, so each environment is admitted at exactly one stage. The derivation
+*environment ceiling = the ceiling of the stage that first admits it* is total
+(verified: all eight numbered-stage environments have exactly one first stage),
+needs no amendment, and **produces the row's done-when exactly**:
+`min(stage 1 = A2, LOCAL = A1)` is A1.
+
+I built it, and it worked: Stage-1-in-LOCAL resolved A1 with a note naming why,
+PAPER and SHADOW stayed at A2, RECOVERY still overrode to A0, and Stage-0 was
+untouched. **Every clause of the done-when, satisfied.**
+
+**THEN THE SUITE REFUSED IT.**
+`test_g5_unverified_hold.py::test_stages_2_and_3_are_unblocked_under_the_interim
+_override[3-CONTROLLED-A4-Scaled]` failed, and the reason generalises:
+
+      Stages 3 and 4 add NO environments -- the table reads "(unchanged)" and
+      _STAGE_3_ENVIRONMENTS = _STAGE_2_ENVIRONMENTS encodes it
+
+      so the highest environment ceiling available anywhere is A3,
+      and stage 3's A4 and stage 4's A5 become UNREACHABLE EVERYWHERE
+
+**The derivation does not tighten a loose ceiling. It kills the two highest
+ones.** Measured rather than reasoned: at stage 3 and stage 4 the set of
+environments whose derived ceiling reaches the stage's own is EMPTY.
+
+**SO THE ANSWER IS S51, AND THAT IS A GOVERNANCE ACT.** An amendment is needed
+where a table is silent; here the table is not silent, it is **INCOMPATIBLE** —
+which is a stronger result than silence, because it rules the cheap route out
+instead of leaving it untried. The amendment must state each environment's
+ceiling as its own fact AND say what Stages 3 and 4 operate in if their
+environments cap below their stages. I am not inventing that.
+
+**The 2026-09-24 ruling to "leave the gap open" therefore STANDS, and is now
+EVIDENCED rather than merely deferred.**
+
+**REVERTED, and the proof kept.** `adaptive_apex/governance/authority.py` is
+byte-identical to HEAD; `tests/test_environment_ceiling_table_route_is_refuted.py`
+asserts the refutation in both directions — that the derivation is well-formed
+and tempting, and that it kills A4/A5 — plus that the gap is still OPEN, so if
+anyone closes it the test fails and must be retired WITH the amendment cited.
+A future session reaching for the obvious derivation finds out in seconds
+instead of by breaking the authority model.
+
+**Keeping `environment_ceiling` as an unused helper was rejected**: a built,
+uncalled mechanism is this estate's three-times-recorded failure, and a
+refutation does not need the refuted code to sit beside it.
+
+### `X15 GOV-37b`: RULED ON EVIDENCE THE ROW ALREADY CONTAINED
+
+*"Is cost-and-paper part of M14's DoD or a PREDECESSOR milestone?"* The row's
+own cell says the stakes: *"either answer produces the SAME work; it changes
+what 'done' means for M14, not what gets built."*
+
+**RULED: part of M14's DoD, and the evidence is that both are in progress right
+now.** A predecessor milestone is one that must COMPLETE before its successor
+starts. M14 is the active milestone (the working branch is
+`m14/kc4-spa-and-library-backtesting`, and the current milestone is Stage-1 exit)
+while cost-and-paper rows were being built throughout this session — `G09`,
+`G27`, `G28`, `G31`, `G33`. **Concurrent progress is consistent with a DoD
+component and inconsistent with a predecessor**, so the answer is not a
+preference between two defensible readings: one of them is already refuted by
+what the repository has been doing.
+
+The row also recorded that *"parallel track"* was eliminated because
+cost-and-paper feeds M14's bottleneck. That survives and reinforces it: a
+parallel track could be abandoned without touching M14's completion, and this
+cannot.
+
+**Nothing is built for this row, by its own terms** — *"it changes what 'done'
+means for M14, not what gets built"*. What changes is that M14 cannot be
+declared done while cost-and-paper rows are open, which is now on the record
+instead of being an open question.
+
+### THE PRE-ADOPTION CHECKLIST, FOR THE REVERTED BUILD
+
+  * **reused holdout / hindsight labels / small N / uncounted trials** — none
+    apply; the refutation is a finite enumeration over nine environments and
+    five stages, and it is exhaustive rather than sampled.
+  * **cost differences** — none; no cost figure is touched.
+  * **a settled ruling it re-opens** — **none, and the opposite**: the standing
+    "leave the gap open" ruling is confirmed with evidence. D3 (RECOVERY
+    overrides) and D1 (G6 alone confers A4) are untouched, and it is D1 that the
+    refutation protects — a derivation that made A4 unreachable would have
+    emptied the gate D1 exists for.
+  * **an existing module it duplicates** — none; the inventory returns nothing
+    for an authority ceiling.
+
+RULINGS: **two resolved by research, neither raised.** `X16`'s deferred choice
+resolves to S51 with the table route refuted and proven; `X15` resolves to
+M14's DoD on the repository's own concurrent progress.
+
+FILES. `tests/test_environment_ceiling_table_route_is_refuted.py` (new, 8 pins);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`X16`,
+`X15`). **`adaptive_apex/governance/authority.py` is UNCHANGED** — the build was
+reverted and the revert is the finding.
