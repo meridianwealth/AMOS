@@ -65642,3 +65642,66 @@ track's scheduling.)
 
 FILES. Vault `05-build/health-checker-closure-build-order.md` §18; vault
 `05-build/open-items.md` row `I30`. No code.
+
+## Addendum 546 — `I37 HC-NIGHTLY-SMOKE` BUILT: the real nightly now runs end to end, in a copy of the estate, on every suite run — the gap addendum 543 named (no test executed the runner's `main`, so a crash at step 1 shipped through four green suites) closed by running the thing, 57 seconds measured (2026-10-03)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3)
+
+Addendum 543: `ledger.rows()` in the nightly's step 1 — a call on an
+object that has `receipts()` — passed four full suites because every step
+of `scripts/run_health_checker.py` is tested as a module and nothing runs
+the runner. The static pin added there
+(`tests/test_health_nightly_attributes_resolve.py`) catches that one
+shape — an attribute the runner names that its object lacks — and nothing
+else: a wrong argument, a changed return type, a step that raises on the
+live stores' shape would all ship the same way. The benchmark's control
+run is the one place the real `main` executed, and the benchmark is not
+in the suite.
+
+### 2. WHAT WAS BUILT
+
+`tests/test_health_nightly_smoke.py`: the benchmark's own estate copy
+(`make_estate_copy` — the data stores, never `secrets`, `.git` or `legend`;
+asserted), the nightly as a subprocess exactly as the 02:30 task runs it
+(fixed seed, run day threaded in, the live `.git` as `GIT_DIR` read-only),
+then: a clean exit; more than a hundred receipts for the run day on the
+copy's harness ledger; a receipt from each of CORRECT, GROUNDED, ALIVE,
+PRODUCTIVE and HARMONY; the questions wired today asked by id
+(`HC.false_alarms`, `HC.authority`, `HC.read_attest`, `SYS.reconcile`,
+`HC.freshness`, `Q17.C1.drill`, `SYS.P7`); the freeze board and the
+effective-outcomes file written. The copy is removed. **What it does that
+the static pin does not require:** it exercises every step against the
+live stores' real shapes and the real import closure, so the next crash
+of any kind at any step fails the suite before it reaches the task.
+
+### 3. COST, STATED
+
+57 seconds on 2026-10-03 (copy ~5 s, nightly ~50 s), in a suite of
+sixteen to eighteen minutes. The subprocess carries its own fourteen-minute
+timeout, so a hung nightly fails rather than hangs the suite.
+
+### 4. LIMITS
+
+- The copy excludes `secrets`, so a step that needs a credential (none
+  tonight — the venue-fee loop runs elsewhere) would read UNMEASURED here,
+  not fail; that is the copy's rule and the nightly's.
+- The weekly tier is not exercised unless the run day is a boundary; the
+  sealed-plant launch and the harmony direction run are the benchmark's.
+- A run day fixed in the test ages: the stale-input and freshness
+  questions read against it, not against today, which is what a smoke
+  test over copied stores can do.
+
+### 5. THE REGISTER
+
+`I37` added after `I36` and BUILT.
+
+RULINGS: none raised.
+
+FILES. `tests/test_health_nightly_smoke.py` (new). Vault
+`05-build/open-items.md` row `I37`.
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,416 collected — 6,408 passed, 7 skipped, 1 failed** (the duplicate
+`## Addendum 535` heading, the other session's). One test added; it ran inside
+the suite in under a minute. `git ls-files` confirms the test file is tracked
+in this commit (the rule from addendum 544's note).
