@@ -1,0 +1,288 @@
+{
+ "arms": {
+  "all_routes@m=0.4": {
+   "detections_by_route_share": {
+    "R1": 0.033,
+    "R2": 0.067,
+    "R3": 0.483,
+    "R4": 0.067,
+    "human": 0.35
+   },
+   "false_present_per_world": 0.0,
+   "mean_days_to_detect_when_detected": 26.3,
+   "never_detected_share": 0.13,
+   "p_detected_by_180": 0.87,
+   "p_detected_by_30": 0.647,
+   "p_detected_by_7": 0.578,
+   "p_detected_by_90": 0.762,
+   "standing_alarms_per_night": 0
+  },
+  "all_routes@m=0.6": {
+   "detections_by_route_share": {
+    "R1": 0.032,
+    "R2": 0.063,
+    "R3": 0.453,
+    "R4": 0.063,
+    "human": 0.39
+   },
+   "false_present_per_world": 0.0,
+   "mean_days_to_detect_when_detected": 26.3,
+   "never_detected_share": 0.075,
+   "p_detected_by_180": 0.925,
+   "p_detected_by_30": 0.677,
+   "p_detected_by_7": 0.585,
+   "p_detected_by_90": 0.82,
+   "standing_alarms_per_night": 0
+  },
+  "all_routes@m=0.9": {
+   "detections_by_route_share": {
+    "R1": 0.03,
+    "R2": 0.06,
+    "R3": 0.43,
+    "R4": 0.06,
+    "human": 0.42
+   },
+   "false_present_per_world": 0.0,
+   "mean_days_to_detect_when_detected": 23.8,
+   "never_detected_share": 0.031,
+   "p_detected_by_180": 0.969,
+   "p_detected_by_30": 0.719,
+   "p_detected_by_7": 0.6,
+   "p_detected_by_90": 0.882,
+   "standing_alarms_per_night": 0
+  },
+  "all_routes_no_ruled_absent_state@m=0.4": {
+   "detections_by_route_share": {
+    "R1": 0.033,
+    "R2": 0.067,
+    "R3": 0.483,
+    "R4": 0.067,
+    "human": 0.35
+   },
+   "false_present_per_world": 0.0,
+   "mean_days_to_detect_when_detected": 26.1,
+   "never_detected_share": 0.129,
+   "p_detected_by_180": 0.871,
+   "p_detected_by_30": 0.647,
+   "p_detected_by_7": 0.578,
+   "p_detected_by_90": 0.765,
+   "standing_alarms_per_night": 3
+  },
+  "all_routes_no_ruled_absent_state@m=0.6": {
+   "detections_by_route_share": {
+    "R1": 0.031,
+    "R2": 0.063,
+    "R3": 0.451,
+    "R4": 0.063,
+    "human": 0.392
+   },
+   "false_present_per_world": 0.0,
+   "mean_days_to_detect_when_detected": 25.8,
+   "never_detected_share": 0.072,
+   "p_detected_by_180": 0.928,
+   "p_detected_by_30": 0.683,
+   "p_detected_by_7": 0.588,
+   "p_detected_by_90": 0.826,
+   "standing_alarms_per_night": 3
+  },
+  "all_routes_no_ruled_absent_state@m=0.9": {
+   "detections_by_route_share": {
+    "R1": 0.031,
+    "R2": 0.059,
+    "R3": 0.427,
+    "R4": 0.059,
+    "human": 0.423
+   },
+   "false_present_per_world": 0.0,
+   "mean_days_to_detect_when_detected": 23.2,
+   "never_detected_share": 0.027,
+   "p_detected_by_180": 0.973,
+   "p_detected_by_30": 0.726,
+   "p_detected_by_7": 0.605,
+   "p_detected_by_90": 0.891,
+   "standing_alarms_per_night": 3
+  },
+  "human_only@m=0.4": {
+   "detections_by_route_share": {
+    "R1": 0.0,
+    "R2": 0.0,
+    "R3": 0.0,
+    "R4": 0.0,
+    "human": 1.0
+   },
+   "false_present_per_world": 0.0,
+   "mean_days_to_detect_when_detected": 73.1,
+   "never_detected_share": 0.299,
+   "p_detected_by_180": 0.701,
+   "p_detected_by_30": 0.176,
+   "p_detected_by_7": 0.042,
+   "p_detected_by_90": 0.452,
+   "standing_alarms_per_night": 0
+  },
+  "human_only@m=0.6": {
+   "detections_by_route_share": {
+    "R1": 0.0,
+    "R2": 0.0,
+    "R3": 0.0,
+    "R4": 0.0,
+    "human": 1.0
+   },
+   "false_present_per_world": 0.0,
+   "mean_days_to_detect_when_detected": 64.8,
+   "never_detected_share": 0.167,
+   "p_detected_by_180": 0.833,
+   "p_detected_by_30": 0.268,
+   "p_detected_by_7": 0.07,
+   "p_detected_by_90": 0.589,
+   "standing_alarms_per_night": 0
+  },
+  "human_only@m=0.9": {
+   "detections_by_route_share": {
+    "R1": 0.0,
+    "R2": 0.0,
+    "R3": 0.0,
+    "R4": 0.0,
+    "human": 1.0
+   },
+   "false_present_per_world": 0.0,
+   "mean_days_to_detect_when_detected": 54.7,
+   "never_detected_share": 0.067,
+   "p_detected_by_180": 0.933,
+   "p_detected_by_30": 0.358,
+   "p_detected_by_7": 0.099,
+   "p_detected_by_90": 0.737,
+   "standing_alarms_per_night": 0
+  },
+  "lens_R3_only@m=0.4": {
+   "detections_by_route_share": {
+    "R1": 0.0,
+    "R2": 0.0,
+    "R3": 0.512,
+    "R4": 0.0,
+    "human": 0.488
+   },
+   "false_present_per_world": 0.0,
+   "mean_days_to_detect_when_detected": 35.9,
+   "never_detected_share": 0.175,
+   "p_detected_by_180": 0.825,
+   "p_detected_by_30": 0.53,
+   "p_detected_by_7": 0.449,
+   "p_detected_by_90": 0.683,
+   "standing_alarms_per_night": 0
+  },
+  "lens_R3_only@m=0.6": {
+   "detections_by_route_share": {
+    "R1": 0.0,
+    "R2": 0.0,
+    "R3": 0.464,
+    "R4": 0.0,
+    "human": 0.536
+   },
+   "false_present_per_world": 0.0,
+   "mean_days_to_detect_when_detected": 34.9,
+   "never_detected_share": 0.095,
+   "p_detected_by_180": 0.905,
+   "p_detected_by_30": 0.573,
+   "p_detected_by_7": 0.462,
+   "p_detected_by_90": 0.765,
+   "standing_alarms_per_night": 0
+  },
+  "lens_R3_only@m=0.9": {
+   "detections_by_route_share": {
+    "R1": 0.0,
+    "R2": 0.0,
+    "R3": 0.437,
+    "R4": 0.0,
+    "human": 0.563
+   },
+   "false_present_per_world": 0.0,
+   "mean_days_to_detect_when_detected": 31.1,
+   "never_detected_share": 0.04,
+   "p_detected_by_180": 0.96,
+   "p_detected_by_30": 0.626,
+   "p_detected_by_7": 0.48,
+   "p_detected_by_90": 0.848,
+   "standing_alarms_per_night": 0
+  },
+  "planted_R1_only@m=0.4": {
+   "detections_by_route_share": {
+    "R1": 0.364,
+    "R2": 0.0,
+    "R3": 0.0,
+    "R4": 0.0,
+    "human": 0.636
+   },
+   "false_present_per_world": 0.0,
+   "mean_days_to_detect_when_detected": 50.6,
+   "never_detected_share": 0.214,
+   "p_detected_by_180": 0.786,
+   "p_detected_by_30": 0.407,
+   "p_detected_by_7": 0.204,
+   "p_detected_by_90": 0.61,
+   "standing_alarms_per_night": 0
+  },
+  "planted_R1_only@m=0.6": {
+   "detections_by_route_share": {
+    "R1": 0.319,
+    "R2": 0.0,
+    "R3": 0.0,
+    "R4": 0.0,
+    "human": 0.681
+   },
+   "false_present_per_world": 0.0,
+   "mean_days_to_detect_when_detected": 47.2,
+   "never_detected_share": 0.113,
+   "p_detected_by_180": 0.887,
+   "p_detected_by_30": 0.467,
+   "p_detected_by_7": 0.221,
+   "p_detected_by_90": 0.717,
+   "standing_alarms_per_night": 0
+  },
+  "planted_R1_only@m=0.9": {
+   "detections_by_route_share": {
+    "R1": 0.292,
+    "R2": 0.0,
+    "R3": 0.0,
+    "R4": 0.0,
+    "human": 0.708
+   },
+   "false_present_per_world": 0.0,
+   "mean_days_to_detect_when_detected": 40.2,
+   "never_detected_share": 0.046,
+   "p_detected_by_180": 0.954,
+   "p_detected_by_30": 0.544,
+   "p_detected_by_7": 0.257,
+   "p_detected_by_90": 0.824,
+   "standing_alarms_per_night": 0
+  }
+ },
+ "calibration": "see module docstring",
+ "horizon_days": 180,
+ "human_only_rows": [
+  "CL-32",
+  "CL-33",
+  "CL-44",
+  "CL-46",
+  "CL-74",
+  "CL-75",
+  "CL-77"
+ ],
+ "plants": {
+  "P1_own_spec_reference_equals_human_baseline": {
+   "RED_as_expected": true,
+   "human_p30": 0.256,
+   "own_spec_p30": 0.259
+  },
+  "P2_name_graded_lens_false_present": {
+   "RED_as_expected": true,
+   "expected_at_least": 2.64,
+   "false_present_per_world": 2.661
+  },
+  "P3_no_detection_off_reference": {
+   "RED_as_expected": true,
+   "off_reference_detections": 0
+  }
+ },
+ "seed": 20261003,
+ "worlds": 4000
+}

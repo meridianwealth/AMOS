@@ -65705,3 +65705,70 @@ FILES. `tests/test_health_nightly_smoke.py` (new). Vault
 `## Addendum 535` heading, the other session's). One test added; it ran inside
 the suite in under a minute. `git ls-files` confirms the test file is tracked
 in this commit (the rule from addendum 544's note).
+
+## Addendum 547 — `I38 HC-DESIGN-ABSENCE` RESEARCHED, BREAK-TESTED AND SIMULATED, NOT BUILT: can the checker tell us a design element is MISSING? **Yes for ten of the seventeen logged design absences, by three mechanisms — a planted truth the stage should refuse, a claim with no falsifier, an external protocol graded by reach — and no for seven (the hunt / taxonomy / route family), by the literature's own frame. The simulation moves a 30-day catch from 0.27 to 0.68; a name-graded lens is refuted on our own tree (three of nine items read PRESENT while absent)** (2026-10-03)
+
+### 1. THE QUESTION (Hussain, in session)
+
+*"How do we have the health checker tell us if a certain element of the
+design needs an upgrade — so it would have told us we need PIT replay rather
+than us identifying the need?"* The checker measures the estate against its
+own spec, and a design absence is what the spec also lacks; so the question
+is: against WHAT.
+
+### 2. WHAT WAS DONE — `research/R-I38-design-absence.md`, `scripts/mc_design_absence.py`
+
+Research, graded: Arnott–Harvey–Markowitz 2019 (A, the external protocol),
+Bailey et al. 2014 (A), Davis–Weyuker 1981 pseudo-oracles (A — a planted
+truth is the oracle when none exists), DeMillo et al. 1978 coupling effect
+(A — one planter per stage), Sutcliffe–Sawyer RE'13 (A — unknown-unknowns
+are not elicitable by technique: the limit), Leveson 2011 / Haddon-Cave 2009
+(B — conformance becomes tick-box). Four routes proposed: R1 planted truths
+per stage, R2 claim-without-falsifier → UNVERIFIED, R3 external protocol
+lens, R4 structure metrics.
+
+Break tests, each measured: **B1** a NAME-graded lens on the live inventory
+reads `notif` 4 and `alert` 10 modules (CL-89: no notifier exists),
+`fresh_screen` and `light_scan` 2 each (both UNREACHED) — three of nine
+probed items false-PRESENT, Haddon-Cave's finding with our files in it;
+PRESENT may be granted only on reach AND a planted exercise. **B2** the
+reference is the ceiling: by hand, R3 covers 8 of 17, R1 5, R2 2, R4 1,
+union 10; the seven human-only rows (CL-32, 33, 44, 46, 74, 75, 77) are one
+family — the shape of the search space — which no protocol names. **B3**
+three absences are ABSENT BY RULING; a lens without a RULED-ABSENT state
+alarms on each nightly. **B4** PIT specifically: R1 already said it on
+2026-09-30 (the leak plant passes the judge) and nobody read a pass rate as
+a design absence; R2 and R3 would both have read it on day one.
+
+Simulation: 4,000 worlds per arm, seed 20261003, human audits Poisson at
+1/60 days (derived: one audit compiled the log after ~57 days), per-item
+find probability m swept. At m = 0.6: human-only finds 0.27 of absences by
+day 30 and never finds 0.17; all four routes 0.68 and 0.07; the lens alone
+0.57; planted truths alone 0.47; without the RULED-ABSENT state, three
+standing alarms a night. Plants, all RED as they must be: a lens whose
+reference is our own spec detects exactly the human baseline (0.259 vs
+0.256); the name-graded lens shows 2.66 false PRESENT per world against the
+measured 2.64; zero detections off any route's set.
+
+### 3. THE HONEST LIMIT, CARRIED
+
+The hand classification of the seventeen rows is the proposal's CLAIM, not
+its evidence — argued would-catch held on 8 of 63 before (addendum 496). The
+simulation models the proposal; the proof is one item built in SHADOW (PIT
+replay on the protocol lens) reading ABSENT on the live record for seven
+nights while the human-only rows stay silent. And the seven search-space
+rows stay human-only under any build: the checker can be given a reference,
+a planted truth or a falsifier rule; it cannot want a thing nobody has
+written down.
+
+### 4. THE REGISTER
+
+`I38 HC-DESIGN-ABSENCE` added, PROPOSED — not built. Blocked on: Hussain's
+ruling on the proposal (the research note §6 gives its shape).
+
+RULINGS: R-23 raised — build I38 as shaped in the research note §6, R3 in
+shadow first, or decline it.
+
+FILES. `research/R-I38-design-absence.md`, `scripts/mc_design_absence.py`,
+`artifacts/mc_design_absence.json` (new). Vault `05-build/open-items.md`
+row `I38`.
