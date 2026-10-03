@@ -4,3 +4,10 @@ verify/playwright-report/
 verify/soak-runs/
 dist/
 verify/dist/
+
+# Secrets. The repo gained a remote on 2026-10-02 (charter/apex-wiring-v41),
+# so an untracked .env here is one `git add -A` away from being published.
+# No .env has ever been tracked; this is preventive.
+.env
+.env.*
+!.env.example
