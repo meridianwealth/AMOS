@@ -1,0 +1,120 @@
+{
+  "admission": {
+    "NEW": {
+      "divratio_up": 1.0,
+      "enb+0.25": 1.0,
+      "enb+0.50": 1.0,
+      "enb+1.00": 0.0,
+      "maxcorr<=0.5": 1.0,
+      "mean_enb_change": 0.7597541945449143,
+      "sd_enb_change": 0.007692855274843507
+    },
+    "NOISE": {
+      "divratio_up": 1.0,
+      "enb+0.25": 1.0,
+      "enb+0.50": 1.0,
+      "enb+1.00": 0.0,
+      "maxcorr<=0.5": 1.0,
+      "mean_enb_change": 0.7819552475820598,
+      "sd_enb_change": 0.00589884676497323
+    },
+    "VARIANT": {
+      "divratio_up": 0.0033333333333333335,
+      "enb+0.25": 0.0,
+      "enb+0.50": 0.0,
+      "enb+1.00": 0.0,
+      "maxcorr<=0.5": 0.0,
+      "mean_enb_change": 0.024987303443829198,
+      "sd_enb_change": 0.013992957972395546
+    },
+    "book_enb_sample": {
+      "mean": 6.535893446575449,
+      "pr_true": 4.037854889589905,
+      "sd": 0.10123689989871663,
+      "true": 6.536686461682098
+    }
+  },
+  "closed_set": {
+    "k1": {
+      "SR0.0": {
+        "deflated_any_pass": 0.03333333333333333,
+        "raw_any_pass": 0.03333333333333333
+      },
+      "SR0.5": {
+        "deflated_any_pass": 0.55,
+        "raw_any_pass": 0.55
+      },
+      "k_eff": 1.0
+    },
+    "k12": {
+      "SR0.0": {
+        "deflated_any_pass": 0.0033333333333333335,
+        "raw_any_pass": 0.17
+      },
+      "SR0.5": {
+        "deflated_any_pass": 0.28,
+        "raw_any_pass": 0.88
+      },
+      "k_eff": 4.300000000000001
+    },
+    "k2": {
+      "SR0.0": {
+        "deflated_any_pass": 0.05,
+        "raw_any_pass": 0.05
+      },
+      "SR0.5": {
+        "deflated_any_pass": 0.6333333333333333,
+        "raw_any_pass": 0.64
+      },
+      "k_eff": 1.3
+    },
+    "k3": {
+      "SR0.0": {
+        "deflated_any_pass": 0.03,
+        "raw_any_pass": 0.06333333333333334
+      },
+      "SR0.5": {
+        "deflated_any_pass": 0.56,
+        "raw_any_pass": 0.71
+      },
+      "k_eff": 1.6
+    },
+    "k4": {
+      "SR0.0": {
+        "deflated_any_pass": 0.04,
+        "raw_any_pass": 0.11333333333333333
+      },
+      "SR0.5": {
+        "deflated_any_pass": 0.5633333333333334,
+        "raw_any_pass": 0.75
+      },
+      "k_eff": 1.9000000000000001
+    },
+    "k6": {
+      "SR0.0": {
+        "deflated_any_pass": 0.023333333333333334,
+        "raw_any_pass": 0.15666666666666668
+      },
+      "SR0.5": {
+        "deflated_any_pass": 0.43333333333333335,
+        "raw_any_pass": 0.8233333333333334
+      },
+      "k_eff": 2.5
+    },
+    "k8": {
+      "SR0.0": {
+        "deflated_any_pass": 0.01,
+        "raw_any_pass": 0.13333333333333333
+      },
+      "SR0.5": {
+        "deflated_any_pass": 0.35333333333333333,
+        "raw_any_pass": 0.8233333333333334
+      },
+      "k_eff": 3.1000000000000005
+    }
+  },
+  "plant_a": "RED",
+  "plant_b": "RED",
+  "reps": 300,
+  "seed": 20261003
+}

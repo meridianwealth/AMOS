@@ -63976,3 +63976,84 @@ FILES. `tests/test_environment_ceiling_table_route_is_refuted.py` (new, 8 pins);
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (`X16`,
 `X15`). **`adaptive_apex/governance/authority.py` is UNCHANGED** — the build was
 reverted and the revert is the finding.
+## Addendum 533 — the three BREADTH rulings the fault log asks of Hussain (CL-32 the theme vocabulary, CL-35 the admission bar, CL-44 the closed set per theme), researched and break-tested before they are put to him: on a book built to CL-18's measured breadth (participation ratio 4.04 of 16) a NEW theme raises the effective rank by 0.76 and a VARIANT by 0.02 against a sampling noise of 0.10, so an admission bar of +0.5 admits the one and refuses the other every time — and admits a NOISE strategy every time too, which is why the bar is a conjunct with the edge screen and never a gate on its own; and a theme's closed set is TWO variants — with the trial count deflated, family-wise power peaks at k 2 (63%) and falls to 28% at k 12 while the undeflated pass rate climbs to 88% on nothing, which is CL-31's widening measured (2026-10-03)
+
+**SUITE: unchanged from 447 — no test file touched; one script, one artifact.**
+
+Hussain: "do proper research and break test your research on the rulings you require from me. then present
+each ruling one by one in one line high level language with your recommendation attached so i can ratify or
+question."
+
+**The rulings as the log states them.** CL-32: "Hussain rules the theme vocabulary ... a closed vocabulary,
+versioned like the shape map"; CL-35: "Hussain rules the bar ... ENB must rise by at least x"; CL-44: "the
+closed sets per theme are rulings". Two neighbours bear on them: CL-42 ("which routes open is a ruling") and
+CL-18 / X07 GOV-Q1 (the breadth target itself).
+
+**Research (A unless marked).** Jensen-Kelly-Pedersen 2023: 153 factors in **13 correlation-clustered themes** —
+Accruals, Debt Issuance, Investment, Low Leverage, Low Risk, Momentum, Profit Growth, Profitability, Quality,
+Seasonality, Size, Skewness, Value (confirmed against the published taxonomy; short-term reversal is not its own
+theme there) — within-theme correlation above 0.5 for ten of the thirteen (REPORT4_A). Asness-Ilmanen-Israel-
+Moskowitz 2015 (B): four styles across asset classes (value, momentum, carry, defensive). Meucci 2009: the
+effective number of bets as exp(entropy) of principal-portfolio variance shares — on an EQUAL-WEIGHT book of
+positively correlated strategies it reads ~1.0 (one dominant principal portfolio; measured 1.03 on the first
+run), a statement about the weights and not the estate's question; the estate's measure (CL-18) is the
+weights-free participation ratio of the correlation eigenspectrum, and its entropy twin, the effective rank,
+is used here. Choueifaty-Coignard 2008 (the diversification ratio); Roncalli-Weisang 2016. Bailey-Borwein-
+López de Prado-Zhu 2014: E[max of k nulls]; Arnott-Harvey-Markowitz 2019: correlation-adjusted trial counts,
+k_eff = 1 + (k − 1)(1 − ρ̄); Harvey-Liu-Zhu 2016.
+
+**The mandate filter on the themes (price-only data, long-only, spot, Sharia-screened).** Reachable: Momentum
+(time-series trend and cross-sectional), Short-term reversal (the estate's own theme; JKP fold it into
+Momentum), Seasonality, Low risk (a Sharpe tilt, not a return premium — 492), Skewness (the lottery / MAX
+premium is price-based), Liquidity (volume-based, once the data gate carries volume — 492), and the estate's
+own Regime-fragility (CL-32). Out: Value, Quality, Profitability, Investment, Accruals, Debt Issuance,
+Leverage, Profit Growth (fundamentals the estate does not buy, and crypto and fx have none), Size (the long leg
+is micro-caps, unholdable — 492), Carry (rates, the Sharia line). The sixteen families occupy three.
+
+**The simulation (`scripts/mc_breadth_rulings.py`, 300 reps; two plants RED).** A book of 16 strategies in six
+shape clusters (4/3/3/2/2/2), within-cluster correlation 0.85, across 0.35, daily t5 returns over 3,300 bars —
+its participation ratio is **4.04**, CL-18's measured figure; its effective rank 6.54 with a sampling sd of
+**0.10** at 3,300 bars.
+  A. **The admission bar.** Three candidates added to the book: a NEW theme (correlation 0.10 to every
+     strategy, Sharpe 0.5), a VARIANT (0.85 to one cluster, Sharpe 0.5), NOISE (0.0 to all, Sharpe 0). Effective
+     rank rises by **0.76 / 0.02 / 0.78**. A bar of +0.25 or +0.50 admits NEW 100% and VARIANT 0%; +1.00
+     admits nothing; a maximum-correlation bar of 0.5 and "the diversification ratio rises" separate the same
+     way. **Every diversification measure admits NOISE 100%** — a strategy with no edge is the most
+     diversifying thing there is. Plant A RED (the variant never clears the bar that admits the new theme).
+  B. **The closed set.** A theme with k variants at within-theme correlation 0.70, the judge at PSR 95% with
+     Bailey's deflation for k_eff trials: family-wise FALSE pass on a null theme 3% at k 1, 5% at 2, 4% at 4,
+     0% at 12 after deflation (the undeflated rate climbs 3% → 17%, plant B RED); family-wise POWER on a true
+     Sharpe-0.5 theme **55% at k 1, 63% at k 2, 56% at k 3–4, 43% at 6, 35% at 8, 28% at 12** deflated,
+     against 55% → 88% undeflated. The second variant is worth four points of power; every one after it costs
+     power, because the bar rises faster than the chance of a lucky variant. The sweep's practice today —
+     grids of 9–12 points and four variants of one shape — is the 17%-null / 28%-power corner, which is CL-31
+     measured from the other side.
+
+**The rulings, each in one line with the recommendation (presented to Hussain, 2026-10-03):**
+  R1 (CL-32) THE THEME VOCABULARY — recommend a closed, versioned list of SEVEN reachable themes: momentum,
+     short-term reversal, seasonality, low risk, skewness, liquidity, regime-fragility; the other six JKP
+     themes and carry declared out of mandate by name, so a new permission lights a theme up (CL-33).
+  R2 (CL-35) THE ADMISSION BAR — recommend: a family is admitted only when it has passed CL-76's screen on at
+     least one cell AND raises the book's effective rank by at least 0.5 on the sample correlation at 3,300
+     bars (a variant adds 0.02, a new theme 0.76, the noise 0.10); the diversification check is never a gate
+     on its own, because noise is the most diversifying strategy there is.
+  R3 (CL-44) THE CLOSED SET PER THEME — recommend TWO variants per theme per instrument on the first pass
+     (one speed and one exit, or two speeds), each a counted trial; a third variant is admitted only by a
+     dated ruling naming what it tests; the present grids of 9–12 points are retired as search space.
+  R4 (CL-42, bears on breadth) THE ROUTES — recommend opening three: the hold/premium route (CL-74; the
+     bucket plants' premia were recovered by it and by nothing else, 459), the bucket verdict (CL-75), and
+     the unknown-unknown lead into a known-unknown (CL-21, 529); the regime-conditioned and re-entry routes
+     stay shut until forward evidence exists. Evidence from 454/459/529, not re-simulated here, stated.
+  R5 (CL-18 / X07 GOV-Q1) THE BREADTH TARGET — recommend a stated target of EIGHT effective bets (from four),
+     a priori: Dalio's 15–20 is the ceiling of useful breadth, four themes at two variants each is where the
+     mandate's reachable list and R3 meet; the target is what R2's bar is for.
+
+**Not measured, stated.** One book structure and one candidate correlation each; the deflation uses the
+iid-normal expected maximum; the closed-set test holds within-theme correlation at 0.70; R4 and R5 carry no
+simulation of their own in this addendum.
+
+RULINGS: five RAISED, none resolved — they are Hussain's; dispositions will be recorded as dated notes on
+their rows when given.
+
+FILES. `scripts/mc_breadth_rulings.py` (new); `artifacts/mc_breadth_rulings.json` (new);
+`MILESTONE_LEDGER.md` (this addendum).
