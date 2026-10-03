@@ -64300,3 +64300,50 @@ revised)** no numeric breadth target: the effective rank is measured yearly with
 may never fall, and every admission must raise it by R2's 0.5; 15–20 is the literature's ceiling, not a target.
 Each row carries the disposition. The theme list is a map version (CL-32's own words) and its first version
 is this list.
+## Addendum 536 — ALERTS AND NOTIFICATIONS researched for the estate (`research/R-ALERTS-notifications.md`): the estate produces every signal an alert needs — RED/AMBER receipts keyed on the defect, work orders with fix classes, the kill-switch tiers, the daemon status, the fix-class-I task list, the nightly verdict — and sends none of it anywhere; the SRE literature's rules (pages urgent, important, actionable, real; symptoms not causes; a human reacts with urgency a few times a day; under 50% accuracy is broken) map onto a four-tier taxonomy (page, attend, digest, record) that reuses the health estate's own dedup and persistence; Telegram is recommended as the primary channel (free, no public endpoint via long polling, 4,096 characters, two-way buttons, no templates) and WhatsApp as an optional one-template P0 fallback (business account, approved utility template, opt-in, public webhook, per-message billing, quality-rating pauses — from Meta's own documentation); nothing built (2026-10-03)
+
+**SUITE: unchanged from 447 — no code; one research document.**
+
+Hussain: "do an extensive research on the best way to produce relevant alerts and notifications. do extensive
+research on what we would need. preferably look into giving alerts and notifications via whatsapp or telegram."
+
+**Inventory first.** `notify`, `telegram`, `whatsapp`, `email`, `pushover` return no module; `alert` returns the
+data-freshness check and the vendor response taxonomy only. The estate has no outbound notifier. The signals,
+all on disk: `health/receipt_findings.py` (RED files one finding and one order per DEFECT, AMBER after
+persistence), `health/watcher.py` (once-a-day `already_alarmed` per key), `reporting/owner_tasks.py` (fix-class-I
+orders — what waits on Hussain), `testing/risk_switches.py` (Tier 1 operational trip, Tier 2 multiplier, Tier 3
+circuit breaker pending human re-entry), `scripts/daemon_manager.py status`, the forward book's lifecycle states
+(CL-63's stuck position), `data/vendors` freshness, the nightly words-on-top report.
+
+**The literature (A: the SRE chapter; Telegram and Meta documentation; B: Ewaschuk, PagerDuty).** Quoted in the
+document. The design rule that follows: the alert layer decides DELIVERY only — tier, channel, repeat, ack,
+mute — and re-derives nothing the health estate already settled.
+
+**The taxonomy proposed.** P0 PAGE (kill-switch trip, circuit breaker awaiting re-entry, stuck live position,
+daemon not running after the ensure, venue link down with a position, feed loss on a traded instrument): sound,
+repeat every 30 minutes until acknowledged, WhatsApp template at 60 minutes if enabled, never muted. P1 ATTEND
+(a money-path RED order, a new fix-class-I task, a T2 containment verdict, cost DRIFT, a stale traded series, a
+ruling raised): once with ack/mute buttons, repeated once at 24 hours unacknowledged. P2 DIGEST: one silent
+message a day with the lens verdicts and counts. P3 RECORD: never sent. Nothing from a GREEN run is sent; no
+overall number is sent (by ruling).
+
+**The mechanics proposed.** An append-only outbox ledger (record first, send second); dedup by the source's own
+key; a one-message-a-second queue honouring `retry_after`; quiet hours for P1/P2 only; time-boxed mutes; two-way
+commands (`/status`, `/tasks`, `/ack`, `/mute`, `/digest now`) by long polling under `daemon_manager`; content
+rules (never a credential, never a metric the gate withholds, never the word "compliant" — G1-CERT); tokens in
+`.env`, never logged; the notifier's own heartbeat watched; the daily digest as the dead-man's switch.
+
+**Break tests before trust (the plants).** Storm (500 REDs → one message), GREEN (zero), mute (P0 bypasses),
+rate (50 in a second → ≥ 50 s, no 429), dead pipe (failed rows + RED receipt + the fallback once), leak (a body
+with a token refused structurally), clock (the digest dated by the data's day), and Ewaschuk's accuracy bar
+after a month.
+
+**Channel recommendation.** Telegram primary. WhatsApp only as a one-template P0 fallback, and only if Hussain
+opens the Meta business account, approves the template and records the opt-in; the per-message charge is
+small, the operational cost (template review, public webhook, quality rating) is the reason it is not primary.
+
+**Rulings this raises (none resolved).** (a) enable WhatsApp at all; (b) quiet hours and the digest hour;
+(c) which lenses' REDs are P1 (proposed: the money-path flag); (d) whether every forward fill is P1 or digest;
+(e) the P0 repeat interval and escalation hour (proposed 30 / 60 minutes, a priori).
+
+FILES. `research/R-ALERTS-notifications.md` (new); `MILESTONE_LEDGER.md` (this addendum).
