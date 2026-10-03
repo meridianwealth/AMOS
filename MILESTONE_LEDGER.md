@@ -64454,6 +64454,9 @@ small, the operational cost (template review, public webhook, quality rating) is
 
 FILES. `research/R-ALERTS-notifications.md` (new); `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note 2026-10-03, same day, under addendum 536 — a RULINGS line, added by insertion:* `tests/test_done_index.py` requires every addendum from 402 to open a line with the word RULINGS, and this addendum's rulings paragraph opened in bold instead; the commit gate runs four ledger tests and that one is not among them, so the addendum went in red against it (commit 7566334) and the pre-build suite run of this date found it. The dispositions themselves are in the dated notes at the ledger's end (Telegram only; (b)–(e) at the proposed values).
+RULINGS. (a)–(e) raised here; all five RESOLVED 2026-10-03 — see those notes.
+
 ## Addendum 537 - `G20 CP-FX-JUDGE` BUILT, both halves: the creation judge reads a per-pair fx cost, and a Roll spread figure is published only where Roll's own identifying assumption holds. **The row named the wrong term** - the binding cost is IBKR's flat USD 2.00 minimum, 20 bps a side at the block's placeholder notional, and 97% of the figure. **And the two zeros were the visible symptom of a condition affecting seven of 28 pairs** (2026-10-03)
 
 Continues the session that ran `measure_strategy_metrics` for 2026-10-03 and
