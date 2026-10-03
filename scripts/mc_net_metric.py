@@ -22,7 +22,13 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import scripts.measure_strategy_metrics as M
 
 SEED = 20260916
-CEILING = 100_000.0   # generous; the broken ones were 48k-30M%
+#: ~~CEILING = 100_000.0 on CUMULATIVE net~~ — **RETIRED 2026-10-03, ruled by
+#: Hussain.** A cumulative bound is span-dependent: it fired on S-BG-0238 at a
+#: 21.6% CAGR held for 36 years. The gate now asserts the same property against
+#: the ANNUALISED bound the module uses, imported rather than copied so the two
+#: cannot drift apart (they were two constants with one value, which is how the
+#: estate's R-002 defect travels).
+CEILING_CAGR = M.CAGR_CEILING_PCT
 
 
 def _gen(rng, n=400, drift=0.0003, vol=0.02):
@@ -57,14 +63,14 @@ def main() -> int:
         # the fix's promise: a net shown as RELIABLE must be under the
         # ceiling. An implausible series is allowed a huge number ONLY if
         # it is flagged unreliable (the UI then gates it, never shows it).
-        if m["net_reliable"] and abs(m["net"]) > CEILING:
-            fails.append(f"arm1 {s['strategy_id']}: net {m['net']}% "
+        if m["net_reliable"] and abs(m["cagr"]) > CEILING_CAGR:
+            fails.append(f"arm1 {s['strategy_id']}: CAGR {m['cagr']}%/yr "
                          f"marked RELIABLE but implausible ({m['net_basis']})")
         if s["strategy_id"] in broken:
             seen_broken.add(s["strategy_id"])
-            if m["net_reliable"] and abs(m["net"]) > CEILING:
+            if m["net_reliable"] and abs(m["cagr"]) > CEILING_CAGR:
                 fails.append(f"arm1 {s['strategy_id']}: known-broken still "
-                             "reliable+huge")
+                             "reliable+implausible")
     print(f"arm1: {len(reg)} strategies checked; a reliable net is always "
           "under the ceiling, an implausible one is flagged not shown")
 

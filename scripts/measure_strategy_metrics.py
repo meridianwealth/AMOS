@@ -25,6 +25,26 @@ Metric definitions (R1 — derived from data, definitions declared here):
          was judged (bg_passes); 0.0 for the benchmark twin, which was
          never judged — stated, not hidden
 
+THE RELIABILITY CEILING IS ON CAGR, AND WHAT THAT COST (F47 b, ruled by
+Hussain 2026-10-03)
+====================================================================
+The bound was on CUMULATIVE net at 100,000%, which is span-dependent: it
+implies 20.9%/yr over 36.4 years, 99.6%/yr over 10 and 298%/yr over 5. So
+it marked a long honest history unreliable — S-BG-0238 at a 21.6% CAGR on
+the same AMD.US series that carries S-BG-0239 as RELIABLE — and would have
+let a short implausible one through.
+
+**What the change costs, stated because it is not free.** The defect this
+clause was built for was a 30,000,000% net (commit a494337, "30M% ->
+honest"), and over 36.4 years that annualises to **41.41%/yr** — INSIDE the
+documented range of real long-run records (Medallion ~39% net, ~66% gross).
+**No CAGR bound can separate it from a great strategy.** A cumulative bound
+could; a scale-free one cannot. So the CAGR ceiling is a PLAUSIBILITY
+tripwire and NOT a data-defect detector, and the detection it gives up is
+already covered upstream where it belongs and where the 30M% case was
+actually fixed: `_series` prefers `adjusted_close` so a split is not a fake
+return, and `_dispersion` plus the k·MAD guard catch per-bar glitches.
+
 Usage:  python scripts/measure_strategy_metrics.py --measured-on 2026-09-14
 """
 
@@ -89,15 +109,39 @@ _MAD_K = 8.0
 #: chosen a priori.
 DROP_RATE_BAR = 0.02
 
-#: CHOSEN A PRIORI and MEASURED TO BE SPAN-DEPENDENT (F47, 2026-10-01): a
-#: bound on CUMULATIVE net is not scale-free. 100,000% over 36.4 years is
-#: only 19.9%/yr, over 10 years it is 99.6%/yr and over 5 years 298%/yr —
-#: so this ceiling flags LONG HISTORIES, not implausible ones. S-BG-0238
-#: trips it at a 22.1% CAGR. Whether it should be re-expressed on CAGR is
-#: an operator decision (it would publish nine currently-gated figures)
-#: and is SURFACED, not taken: the value stands and the basis string now
-#: states the span-dependence wherever this clause fires.
+#: ~~CHOSEN A PRIORI and MEASURED TO BE SPAN-DEPENDENT (F47, 2026-10-01): a
+#: bound on CUMULATIVE net is not scale-free ... the value stands and the
+#: basis string now states the span-dependence wherever this clause fires.~~
+#:
+#: **RETIRED 2026-10-03, RULED BY HUSSAIN** ("recommendation taken"): the
+#: cumulative bound is replaced by the CAGR bound below. The constant is kept
+#: DEFINED and unused so that anything importing it still resolves, and
+#: struck rather than deleted so a reader can see what it used to decide.
 NET_CEILING_PCT = 100_000.0
+
+#: THE SCALE-FREE CEILING, and its basis is CITED rather than chosen blind.
+#:
+#: **Cornell (2019), "Medallion Fund: The Ultimate Counterexample?"** (SSRN;
+#: UCLA financial economist, no commercial interest in the conclusion — grade
+#: B, academic but not peer-reviewed) documents the extreme of any known
+#: long-run record: Medallion compounded at roughly **66%/yr gross and ~39%
+#: net from 1988 to 2018**, and Cornell writes that in *"forty plus years of
+#: reading hundreds of papers on investment anomalies, including some that
+#: benefited from data snooping and ex-post selection bias, I have never seen
+#: any performance approaching that reported by Medallion."*
+#:
+#: 100%/yr is set ABOVE that documented extreme with room, so the clause
+#: cannot fire on anything a real strategy has ever achieved. It is a
+#: PLAUSIBILITY tripwire for a figure no return series could produce — NOT a
+#: data-defect detector, and the module docstring states what that costs.
+CAGR_CEILING_PCT = 100.0
+
+#: A CAGR needs a year to BE one. Over a shorter span it is an extrapolation:
+#: +20% in a month annualises to 792%/yr and +50% in six months to 125%/yr,
+#: so a bound applied there would flag short honest windows — the mirror of
+#: the defect being fixed. Below this span the clause does not fire and the
+#: basis says so. Chosen a priori; one year is the unit the rate is quoted in.
+CAGR_MIN_YEARS = 1.0
 
 
 def _dispersion(series) -> dict:
@@ -257,7 +301,10 @@ def measure(family: str, params: dict, series, cost_side: float,
     # series") took its premise from that string.
     drop_rate = dropped / raw_n if raw_n else 0.0
     bad_drop = drop_rate > DROP_RATE_BAR
-    bad_net = abs(net) > NET_CEILING_PCT
+    # F47 (b), ruled 2026-10-03: the ceiling is on the ANNUALISED rate, and
+    # only where the replay spans long enough for one to mean anything.
+    cagr_applies = years >= CAGR_MIN_YEARS
+    bad_net = cagr_applies and abs(cagr) > CAGR_CEILING_PCT
     degenerate = bool(disp["degenerate"])
     reliable = not (bad_drop or bad_net or degenerate)
     causes = []
@@ -275,14 +322,12 @@ def measure(family: str, params: dict, series, cost_side: float,
             f"{dropped} of {raw_n} bars beyond {_MAD_K:g}·MAD "
             f"({drop_rate*100:.1f}%, bar {DROP_RATE_BAR*100:g}%)")
     if bad_net:
-        ceiling_cagr = (((1.0 + NET_CEILING_PCT / 100.0) ** (1 / years))
-                        - 1) * 100
         causes.append(
-            f"cumulative net {net:,.0f}% is over the "
-            f"{NET_CEILING_PCT:,.0f}% ceiling — but that bound is "
-            f"SPAN-DEPENDENT: over {years:.1f} years it implies only "
-            f"{ceiling_cagr:.1f}%/yr, and this replay's CAGR is "
-            f"{cagr:.1f}%/yr")
+            f"CAGR {cagr:,.1f}%/yr is over the {CAGR_CEILING_PCT:,.0f}%/yr "
+            f"ceiling over {years:.1f} years (cumulative net {net:,.0f}%). "
+            f"The bound is SCALE-FREE and set above the documented extreme of "
+            f"any long-run record — Medallion ~66%/yr gross, ~39% net, 1988 to "
+            f"2018 (Cornell 2019) — so a real strategy cannot trip it")
     if not reliable:
         basis = "UNRELIABLE — " + "; ".join(causes) + ". Net not trustworthy."
     elif dropped:
@@ -291,6 +336,10 @@ def measure(family: str, params: dict, series, cost_side: float,
                  f"price path is preserved — R-A1 MAD guard)")
     else:
         basis = f"adjusted-close replay, {raw_n} bars, clean"
+    if reliable and not cagr_applies:
+        basis += (f"; the CAGR ceiling was NOT applied — {years:.2f} years is "
+                  f"under the {CAGR_MIN_YEARS:g}-year span an annualised rate "
+                  f"needs to be one, so no plausibility bound was tested")
     pf = (gross_w / gross_l) if gross_l > 0 else (99.0 if gross_w else 0.0)
     win = (wins / len(closed) * 100) if closed else 0.0
     stab = _corr(list(range(len(curve))), curve)

@@ -54,6 +54,16 @@ def _steady_growth(n=4200, steps=(0.002, 0.0015, 0.0025)):
     return out
 
 
+def _fast_growth(n=600, step=0.004):
+    """>100%/yr over more than a year, with varying returns so the MAD is
+    positive and nothing is dropped. 0.4%/bar compounds to ~165%/yr."""
+    out, p = [], 1.0
+    for i in range(n):
+        p *= 1.0 + step * (1.0 + 0.1 * ((i % 3) - 1))
+        out.append((f"d{i:04d}", p))
+    return out
+
+
 def _walk(n=600, seed=11):
     out, p, x = [], 100.0, seed
     for i in range(n):
@@ -110,20 +120,26 @@ def test_without_the_declaration_the_guard_would_flag_every_moving_bar():
 
 # ---- PIN 2: the basis names the clause that FIRED -----------------------
 
-def test_a_clean_series_over_the_ceiling_is_not_called_glitchy():
-    """S-BG-0238's defect: the bars passed and the string blamed them."""
-    s = _steady_growth()
+def test_a_clean_series_over_the_CAGR_ceiling_is_not_called_glitchy():
+    """S-BG-0238's defect: the bars passed and the string blamed them.
+
+    **Re-pointed 2026-10-03 (ruled by Hussain).** The bound is now on the
+    ANNUALISED rate, so the series must compound fast rather than merely
+    for a long time — which is the whole point of the change: the old
+    cumulative form fired on a 21.6% CAGR held for 36 years.
+    """
+    s = _fast_growth()
     clean, dropped = M._clean_series(s)
     assert dropped / len(s) <= M.DROP_RATE_BAR      # the bars PASS
     m = M.measure("buy_and_hold", {}, s, 0.0, 252)
-    assert abs(m["net"]) > M.NET_CEILING_PCT        # the ceiling fires
+    assert abs(m["cagr"]) > M.CAGR_CEILING_PCT      # the ceiling fires
     assert m["net_reliable"] is False
     b = m["net_basis"]
-    assert "ceiling" in b
+    assert "ceiling" in b and "%/yr" in b
     assert "mis-scaled" not in b and "glitchy" not in b
     assert "bars beyond" not in b                  # no false bar blame
-    # and the span-dependence travels with the clause
-    assert "SPAN-DEPENDENT" in b and "%/yr" in b
+    # the bound names the record it is set above, or it is a bare number
+    assert "SCALE-FREE" in b and "Medallion" in b
 
 
 def test_the_drop_rate_clause_still_names_itself():
@@ -175,14 +191,40 @@ def test_clean_series_still_returns_two_values():
 
 # ---- the constants carry their provenance ------------------------------
 
-def test_the_two_bars_are_named_with_their_basis():
+def test_the_bars_are_named_with_their_basis():
     assert M.DROP_RATE_BAR == 0.02
-    assert M.NET_CEILING_PCT == 100_000.0
-    # the span-dependence is recorded where the value lives
+    assert M.CAGR_CEILING_PCT == 100.0
+    assert M.CAGR_MIN_YEARS == 1.0
     import inspect
     src = inspect.getsource(M)
-    assert "SPAN-DEPENDENT" in src
-    # the measured illustration: the ceiling over a long span is ordinary
-    for yrs, want in ((36.4, 20.0), (5.0, 298.0)):
-        implied = (((1.0 + M.NET_CEILING_PCT / 100.0) ** (1 / yrs)) - 1) * 100
-        assert implied == pytest.approx(want, abs=1.0)
+    # the citation travels with the value, or the bound is a bare number
+    assert "Cornell" in src and "Medallion" in src
+    # and WHAT THE CHANGE COST is stated, not only what it bought
+    assert "41.41" in src and "no cagr bound can" in src.lower()
+
+
+def test_the_retired_cumulative_bound_decides_nothing_but_still_resolves():
+    """Kept DEFINED so an importer resolves, and struck in place so a reader
+    sees what it used to decide. It must not appear in any verdict."""
+    assert M.NET_CEILING_PCT == 100_000.0
+    s = _steady_growth()                     # 298,000% net, 21.6%/yr
+    m = M.measure("buy_and_hold", {}, s, 0.0, 252)
+    assert abs(m["net"]) > M.NET_CEILING_PCT       # over the OLD bound
+    assert m["net_reliable"] is True              # and reliable anyway
+    assert "ceiling" not in m["net_basis"]
+
+
+def test_a_span_under_a_year_is_not_given_a_CAGR_verdict():
+    """+20% in a month annualises to 792%/yr. A bound applied there would
+    flag short honest windows — the mirror of the defect being fixed."""
+    # returns must VARY or the MAD is zero and the STALE clause fires
+    # instead — which is what the first spelling of this fixture did.
+    p, s = 100.0, []
+    for i in range(21):
+        p *= 1.0 + 0.006 * (1.0 + 0.2 * ((i % 3) - 1))
+        s.append((f"d{i:03d}", p))
+    m = M.measure("buy_and_hold", {}, s, 0.0, 252)
+    assert m["cagr"] > M.CAGR_CEILING_PCT         # annualises absurdly
+    assert m["net_reliable"] is True              # and is NOT flagged
+    assert "CAGR ceiling was NOT applied" in m["net_basis"]
+    assert "under the 1-year span" in m["net_basis"]

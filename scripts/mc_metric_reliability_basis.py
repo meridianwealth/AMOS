@@ -66,8 +66,12 @@ def world(rng):
                 p *= 1.0 + rng.choice([0.005, 0.01, -0.008])
             s.append((f"d{i:05d}", p))
     elif kind == HIGH_DRIFT:
-        steps = (0.002, 0.0015, 0.0025)
-        n = max(n, 4200)                       # enough span to clear it
+        # re-pointed 2026-10-03: the bound is annualised, so the world must
+        # compound FAST rather than merely for a long time. 0.4%/bar is
+        # ~165%/yr; the old (0.002, 0.0015, 0.0025) was 21%/yr and would
+        # never trip a 100%/yr ceiling however long it ran.
+        steps = (0.004, 0.0035, 0.0045)
+        n = max(n, 600)
         for i in range(n):
             p *= 1.0 + steps[i % 3]
             s.append((f"d{i:05d}", p))
@@ -83,6 +87,13 @@ def world(rng):
                 s[j][1] = s[j][1] * rng.choice([20.0, 0.05])
             s = [tuple(x) for x in s]
     return kind, s
+
+
+def years_of(s, bars_per_year=252.0):
+    """The replay's span in years, as `measure` computes it — from the
+    CLEANED bar count, because that is what the rate is annualised over."""
+    clean, _ = M._clean_series(s)
+    return max(len(clean) / bars_per_year, 1e-9)
 
 
 def total_lr(s):
@@ -115,7 +126,10 @@ def check(kind, s):
     b = m["net_basis"]
     drop_rate = dropped / len(s) if s else 0.0
     fired_drop = drop_rate > M.DROP_RATE_BAR
-    fired_net = abs(m["net"]) > M.NET_CEILING_PCT
+    # re-pointed 2026-10-03: the bound is on the annualised rate and
+    # only applies over a year or more (ruled by Hussain).
+    fired_net = (years_of(s) >= M.CAGR_MIN_YEARS
+                 and abs(m["cagr"]) > M.CAGR_CEILING_PCT)
     fired_stale = own_mad(s) == 0.0
 
     # ---- I1: a stale series is declared, not cleaned -------------------
@@ -144,9 +158,13 @@ def check(kind, s):
     if not fired_stale and "STALE" in b:
         bad.append("I2 the basis calls a series with dispersion stale")
 
-    # ---- I3: the ceiling states its span-dependence ---------------------
-    if fired_net and ("SPAN-DEPENDENT" not in b or "%/yr" not in b):
-        bad.append("I3 the ceiling fired without stating span-dependence")
+    # ---- I3: the ceiling names the record it is set above ---------------
+    # was "states its span-dependence", which the cumulative bound needed.
+    # The scale-free bound must instead name the documented extreme it sits
+    # above, or it is a bare number with no basis (R1).
+    if fired_net and ("SCALE-FREE" not in b or "Medallion" not in b
+                      or "%/yr" not in b):
+        bad.append("I3 the CAGR ceiling fired without naming its basis")
 
     # ---- I4: excision keeps the price path ------------------------------
     # Stated as "no RETAINED price is altered", not as "the total is
