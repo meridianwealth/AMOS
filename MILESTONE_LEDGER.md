@@ -63491,3 +63491,111 @@ pooled number exists. Nothing else in 513 changes standing by this note. CL-77 c
 *Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
 **6,304 collected — 6,297 passed, 7 skipped, 0 failed.** Six tests added in
 `tests/test_health_harmony_nightly.py`; no test edited.
+
+## Addendum 528 — **`X02 CP-G5LAPSE` BUILT, and the "decision" turns out to have NO THIRD OPTION**: `DR02` carries the unverified-hold period **to the SHARIA AUTHORITY**, and the code already refuses a period set by anyone else — so neither engineering nor the operator can renew it. What the row actually asked for was the VISIBILITY, and that is built: the date had **three copies**, the warning read the same ninety days out as one day out, and after the date it would have said *"lapses"* in the future tense (2026-10-03)
+
+Continues the session of addenda 471 through 519.
+
+### THE ROW'S DoD IS A MECHANISM, NOT THE RENEWAL
+
+Its pinned-by: *"the date is visible in the register and not only in a table the
+header dismisses; **a lapse is a DECISION on the record, never a surprise on the
+day**"*. And `compliance/eligibility_registry.py` says the renewal cannot be
+manufactured in code: *"a real ruling always wins and does not expire — it is
+the thing DR02 asks for, not a stand-in for it."*
+
+### AND RESEARCHING THE DECISION REMOVED THE THIRD OPTION
+
+`UnverifiedHoldRuling` carries its own ruling authority because **DR02 carries
+the maximum unverified-hold period to the SHARIA AUTHORITY**, so *"a period set
+by anyone else is not the thing DR02 is"* asking for. The interim override's own
+note states it outright: **"NOT a Sharia ruling; DR02 carried item 2 remains
+unruled."**
+
+**So the interim cannot be renewed by engineering, and not by the operator
+either.** The two outcomes are: the authority rules before 2026-11-30, or it
+lapses and Stage 2 stops. **There is no renew-with-evidence path the code would
+accept, because the gate checks the SOURCE of the period and not its
+justification.** That is the ruling, resolved by reading what the gate requires,
+and it reduces the row to a scheduling fact — which is exactly what the
+mechanism now escalates.
+
+### THREE DEFECTS, ALL IN THE CONSUMERS
+
+  1. **THE DATE HAD THREE COPIES.** `INTERIM_HOLD_EXPIRES_ON` is the authority,
+     and `reporting/l_emitter.py` carried the literal date **twice** — in the
+     blockers list and in the dated-clause calendar. A renewal would have moved
+     the constant and left the estate announcing the old date: **R-002's shape,
+     on a date that stops a capital gate.**
+  2. **THE WARNING NEVER CHANGED.** Both sites were flat sentences, identical
+     ninety days out and one day out. **A flat sentence on the final day IS the
+     surprise the row forbids.**
+  3. **AND IT WOULD HAVE USED THE FUTURE TENSE AFTER THE EVENT** — "lapses
+     2026-11-30" read on 2026-12-01 describes a past lapse as a coming one.
+
+### THE LADDER IS THE PROGRAMME'S OWN, NOT A CHOICE OF MINE
+
+Every threshold comes from the source `INTERIM_HOLD_MAX_DAYS` already cites —
+**Approval Pack v1.0 §6**: *"target resolution within 10 business days;
+mandatory escalation at 30 calendar days"*. The module's own comment two fields
+above forbids anything else: *"Engineering picking a number out of the air is
+exactly what this field must not contain."*
+
+      > 30 days   NOTICE       58d today; on the record, nothing compelled
+      <= 30 days  ESCALATION   the pack's MANDATORY escalation threshold
+      <= 14 days  OVERDUE      inside its 10-business-day target window
+      past        LAPSED       past tense, refusal code named, and it says a
+                               renewal cannot be backdated
+
+**WHAT IT ADDS BEYOND THE DoD** (R3's test): a non-date `as_of` is REFUSED, so a
+lapse notice can never be dated by the wall clock and re-write history on a
+re-emit; and the line names the JOINT lapse — the interim BTC-USD/Kraken
+eligibility record expires the same day, so the screening record and the capital
+gate go together, which a gate-only notice understated.
+
+### A NEAR-MISS WORTH RECORDING
+
+The first application put `date.fromisoformat` into two `l_emitter` functions.
+**`l_emitter` has no module-level `date` import** — it imports `datetime` per
+function — so the emit raised `NameError` and **59 tests failed.** Caught by
+running the emitter suites before committing, not by the targeted ones I had
+written. The local-import convention is now followed.
+
+### BROKEN-TESTED: SEVEN PLANTS, SEVEN RED
+
+      the warning goes flat (one state)          RED
+      the thresholds become invented              RED
+      future tense after the event                RED
+      a non-date as_of is accepted                RED
+      the joint lapse is hidden                   RED
+      a literal date returns to the emitter       RED
+      the as-of thread is cut                     RED
+
+**The file list was widened before running**, per addendum 519's correction: it
+includes `tests/test_l_emitter.py` and `tests/test_eligibility_registry.py`,
+neither of which I wrote, because a break-test scoped to the author's own files
+measures only those.
+
+### THE PRE-ADOPTION CHECKLIST
+
+  * **reused holdout / hindsight labels / small N** — none apply; this is a date
+    comparison against a sourced ladder.
+  * **uncounted trials** — none; the ladder is enumerated and every boundary is
+    pinned on both sides.
+  * **cost differences** — none; no cost figure is touched.
+  * **a settled ruling it re-opens** — **none, and this is the load-bearing
+    one.** DR02's carried item 2 stays unruled, the interim stays NOT a Sharia
+    ruling, and nothing here grants authority the code would refuse.
+  * **an existing module it duplicates** — none; the inventory returns nothing
+    for an expiry warning or a countdown.
+
+RULINGS: **resolved by research, not raised.** The renewal requires the Sharia
+authority; no engineering or operator act substitutes; the row's own DoD was the
+mechanism, and it is built.
+
+FILES. `adaptive_apex/compliance/eligibility_registry.py`
+(`interim_hold_status`, `HOLD_ESCALATION_DAYS`, `HOLD_TARGET_RESOLUTION_DAYS`,
+the four states); `adaptive_apex/reporting/l_emitter.py` (both sites DERIVE the
+date and carry the countdown; `_arch` and `_cal` take the as-of);
+`tests/test_g5_lapse_is_a_decision.py` (new, 22 pins); `MILESTONE_LEDGER.md`
+(this addendum); vault `05-build/open-items.md` (`X02`).

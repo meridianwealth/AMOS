@@ -1181,7 +1181,7 @@ def _authority(root: str) -> Optional[dict]:
     return {"suites": suites}
 
 
-def _arch(root: str) -> Optional[dict]:
+def _arch(root: str, today: str = "") -> Optional[dict]:
     rep = _read_json(os.path.join(root,
                                   "data/health/full_assurance_report.json"))
     if not rep:
@@ -1205,6 +1205,19 @@ def _arch(root: str) -> Optional[dict]:
                "WAITING · unblocks missing/wrong-shape keys",
                "owner: Hussain"]] if n_cr else
              [["none waiting", "—", "—"]])
+    from datetime import date
+
+    from adaptive_apex.compliance.eligibility_registry import (
+        INTERIM_HOLD_EXPIRES_ON, interim_hold_status,
+    )
+    # `X02 CP-G5LAPSE`: DERIVED from the owning constant, with the
+    # countdown, so the blocker cannot read the same on the last day
+    # as it did three months out.
+    _g5 = (interim_hold_status(date.fromisoformat(today)) if today
+           else {"state": "NO AS-OF",
+                 "line": f"G5 interim hold acceptance lapses "
+                         f"{INTERIM_HOLD_EXPIRES_ON.isoformat()}; no "
+                         f"as-of date supplied, so no countdown"})
     return {"drift": f"{v9.get('h35a_scope', 'spec scope not reported')} · "
                      "layer map RATIFIED, rows derived nightly (H35a)",
             "gov": gov,
@@ -1212,10 +1225,9 @@ def _arch(root: str) -> Optional[dict]:
             "blockers": ([[f"CR signatures ({n_cr})",
                            " ".join(proposed + questions)[:80]
                            + " — owner: Hussain"]] if n_cr else [])
-                        + [["G5 interim hold acceptance",
-                            "lapses 2026-11-30; gate then refuses "
-                            "(GATE_PRECONDITION_EXPIRED_G5) — dated "
-                            "clause, vault open-items"]]}
+                        + [[f"G5 interim hold acceptance [{_g5['state']}]",
+                            _g5["line"][:160] + " — dated clause, vault "
+                            "open-items"]]}
 
 
 def _nearmiss(root: str) -> Optional[dict]:
@@ -1872,11 +1884,33 @@ _VENUE_SYM = {"XXBTZUSD": "BTC/USD", "XXLMZGBP": "XLM/GBP",
               "XETHZUSD": "ETH/USD"}
 
 
-def _cal(root: str) -> Optional[list]:
-    """The dated clauses, collected from their owning records (CR-012)."""
-    out = [["2026-11-30", "G5 interim hold acceptance lapses — gate then "
-            "refuses (GATE_PRECONDITION_EXPIRED_G5); renew or obtain the "
-            "ruling before this date"]]
+def _cal(root: str, today: str = "") -> Optional[list]:
+    """The dated clauses, collected from their owning records (CR-012).
+
+    **`X02 CP-G5LAPSE` (2026-10-03): the G5 row is DERIVED, not written.** It
+    carried the literal `2026-11-30` and a flat sentence, so a renewal would
+    have moved `INTERIM_HOLD_EXPIRES_ON` and left this announcing the old date,
+    and the sentence read the same ninety days out as one day out.
+    """
+    from datetime import date
+
+    from adaptive_apex.compliance.eligibility_registry import (
+        interim_hold_status,
+    )
+    if today:
+        st = interim_hold_status(date.fromisoformat(today))
+        out = [[st["expires_on"], st["line"]]]
+    else:
+        # No date in hand: say the date and say that the countdown is absent.
+        # Inventing one from the clock here is what the threading exists to
+        # avoid, and a silent omission would hide a dated clause entirely.
+        from adaptive_apex.compliance.eligibility_registry import (
+            INTERIM_HOLD_EXPIRES_ON,
+        )
+        out = [[INTERIM_HOLD_EXPIRES_ON.isoformat(),
+                "G5 interim hold acceptance lapses — gate then refuses "
+                "(GATE_PRECONDITION_EXPIRED_G5); renew or obtain the ruling "
+                "before this date. (No as-of date supplied, so no countdown.)"]]
     k = _read_json(os.path.join(root, "data/prospecting/table_k.json"))
     if k:
         out.append([f"weekly ({k.get('week', '?')} ruled "
@@ -2898,7 +2932,7 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
         "lq": _lq(),
         "attest": _attest(root, today),
         "authority": _authority(root),
-        "arch": _arch(root),
+        "arch": _arch(root, today),
         "nearmiss": _nearmiss(root),
         "verdicts": _verdicts(root),
         "workorders": _workorders(root),
@@ -2919,7 +2953,7 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
         "envelopes": _envelopes(root),
         "parts": _parts(root, now),
         "sharia": _sharia(root),
-        "cal": _cal(root),
+        "cal": _cal(root, today),
         "inbox": _inbox(root),
         "alloc": _alloc(root),
         "kk": _kk(root),

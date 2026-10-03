@@ -1054,3 +1054,95 @@ def build_default_registry(
     reg.register(interim_isus_ibkr())
     reg.register(interim_xrp_usd_kraken())
     return reg
+
+#: `X02 CP-G5LAPSE` (2026-10-03). The escalation ladder for the interim hold's
+#: approach to expiry. **Every threshold is the programme's own, quoted from the
+#: same source this module already cites for `INTERIM_HOLD_MAX_DAYS`** —
+#: Approval Pack v1.0 §6: *"target resolution within 10 business days;
+#: mandatory escalation at 30 calendar days"*.
+#:
+#: Engineering picking a number out of the air is what this module's own
+#: comment forbids two fields above, so no threshold here is invented: 30
+#: calendar days is the pack's MANDATORY ESCALATION point and 14 calendar days
+#: is its 10-business-day target-resolution window.
+HOLD_ESCALATION_DAYS = 30
+HOLD_TARGET_RESOLUTION_DAYS = 14
+
+HOLD_NOTICE = "NOTICE"
+HOLD_ESCALATION = "ESCALATION"
+HOLD_OVERDUE = "OVERDUE"
+HOLD_LAPSED = "LAPSED"
+
+
+def interim_hold_status(as_of: date) -> dict:
+    """How close the interim G5 hold is to lapsing, and what that means today.
+
+    `X02 CP-G5LAPSE`. **The row's Definition of Done is a visibility mechanism,
+    not the renewal itself**: *"a lapse is a DECISION on the record, never a
+    surprise on the day"*. The decision cannot be manufactured here — this
+    module already says *"a real ruling always wins and does not expire — it is
+    the thing DR02 asks for, not a stand-in for it"* — so what is built is the
+    thing that makes the decision unmissable.
+
+    THREE DEFECTS THIS REPLACES, all found by reading the consumers
+    =============================================================
+    **(1) THE DATE HAD THREE COPIES.** `INTERIM_HOLD_EXPIRES_ON` is the
+    authority, and `reporting/l_emitter.py` carried the literal `2026-11-30`
+    **twice** — in the blockers list and in the dated-clause calendar. Renewing
+    the hold would have moved the constant and left the estate announcing the
+    old date, which is R-002's shape on a date that stops a capital gate.
+
+    **(2) THE WARNING DID NOT CHANGE AS THE DATE APPROACHED.** Both sites were
+    flat sentences: *"lapses 2026-11-30"*, identical ninety days out and one day
+    out. **A flat sentence on the final day IS the surprise the row forbids.**
+
+    **(3) AND IT WOULD HAVE READ IN THE FUTURE TENSE AFTER THE EVENT.**
+    *"lapses 2026-11-30"* on 2026-12-01 describes a past lapse as a coming one.
+
+    THE LADDER, AND WHY THESE NUMBERS
+    ==================================
+        > 30 days      NOTICE       on the record, no action compelled
+        <= 30 days     ESCALATION   Approval Pack v1.0 SS6's MANDATORY
+                                    escalation threshold
+        <= 14 days     OVERDUE      inside the pack's 10-business-day target
+                                    resolution window with no resolution
+        past           LAPSED       the gate refuses; past tense, and the
+                                    refusal code named
+
+    Pure and deterministic: `as_of` is threaded, never read from a clock, so a
+    report for a past day says what was true THEN. That is this estate's rule
+    and it matters here — a lapse notice dated by the wall clock would re-write
+    history every time an old report was regenerated.
+    """
+    if not isinstance(as_of, date):
+        raise TypeError("as_of must be a date: a lapse notice dated by the "
+                        "wall clock would re-write history on every re-emit")
+    days = (INTERIM_HOLD_EXPIRES_ON - as_of).days
+    if days < 0:
+        state = HOLD_LAPSED
+        line = (f"G5 interim hold acceptance LAPSED on "
+                f"{INTERIM_HOLD_EXPIRES_ON.isoformat()}, "
+                f"{abs(days)} day(s) ago — the gate now refuses with "
+                f"GATE_PRECONDITION_EXPIRED_G5. Only DR02's real ruling "
+                f"restores it; a renewal cannot be backdated.")
+    else:
+        if days <= HOLD_TARGET_RESOLUTION_DAYS:
+            state = HOLD_OVERDUE
+        elif days <= HOLD_ESCALATION_DAYS:
+            state = HOLD_ESCALATION
+        else:
+            state = HOLD_NOTICE
+        line = (f"G5 interim hold acceptance lapses in {days} day(s), on "
+                f"{INTERIM_HOLD_EXPIRES_ON.isoformat()} — the gate then "
+                f"refuses with GATE_PRECONDITION_EXPIRED_G5, and the interim "
+                f"BTC-USD/Kraken eligibility record expires the same day, so "
+                f"the screening record and the capital gate lapse TOGETHER. "
+                f"Renew with evidence, or let it lapse deliberately and accept "
+                f"that Stage 2 stops. [{state}]")
+    return {"state": state, "days_remaining": days,
+            "expires_on": INTERIM_HOLD_EXPIRES_ON.isoformat(),
+            "line": line,
+            "basis": ("thresholds from Approval Pack v1.0 SS6, the same source "
+                      "INTERIM_HOLD_MAX_DAYS cites: target resolution within "
+                      "10 business days, mandatory escalation at 30 calendar "
+                      "days")}
