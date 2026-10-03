@@ -382,9 +382,29 @@ def run_full_assurance(run_on: str, root: str = ".",
         from .predictive_signals import SignalBoard, compute_signals
         graph = MeasuredDependencyGraph(
             LineageRecorder(root=health_root).events())
-        vals = compute_signals(graph, components_with_receipts=[],
-                               inventory_missing=0,
-                               open_boundary_findings=0)
+        # I15 HC-SIGNALS-AND-PAGE (2026-10-03): the three counts were
+        # constants ([], 0, 0), so "unverified components" read 50 and
+        # "knowledge gaps" 0 every night whatever the estate did. Each is
+        # now the plain count from its named source: the components with a
+        # receipt tonight, the inventory rows whose status is "missing",
+        # and the OPEN work orders raised on an H40 boundary question.
+        from .closure_chain import latest_orders
+        # the night's receipts (the assurance's own are graded later in
+        # this run and are not yet in hand here)
+        with_receipts = sorted({r.component_no for r in night})
+        inv_rows = section_state.get("inventory") or []
+        inventory_missing = sum(1 for c in inv_rows if getattr(c, "status", "") == "missing")
+        open_boundary = sum(
+            1 for o in latest_orders(health_root).values()
+            if o.get("status") == "OPEN"
+            and any("boundary" in str(f) for f in (o.get("finding_ids") or [])))
+        vals = compute_signals(graph, components_with_receipts=with_receipts,
+                               inventory_missing=inventory_missing,
+                               open_boundary_findings=open_boundary)
+        v9_lines["signal_inputs"] = {
+            "components_with_receipts": len(with_receipts),
+            "inventory_missing": inventory_missing,
+            "open_boundary_orders": open_boundary}
         return SignalBoard(root=health_root).record(run_on, vals)
 
     def _necessity():

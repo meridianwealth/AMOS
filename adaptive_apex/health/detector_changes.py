@@ -419,6 +419,24 @@ CHANGES: Tuple[Registered, ...] = (
                                    "(K01 bg_data_gate: never came out the "
                                    "other way) are the same gate; this is the "
                                    "drill's reading of why")),
+    Registered(
+        _c("I15", "signals, constraint, rotation, page fed from the record",
+           "predictive signals fed constants; the constraint finder an empty "
+           "list; the rotation receipt GREEN unconditionally; the crew page "
+           "an all-history minimum for four of eight checkers with no orders",
+           "each reads its real input or reports a named SKIP"),
+        ("SYS.P7", "H29.rotation"), (), 0,
+        (True, "the live funnel names the door killing 442 of 481 judged "
+               "cells as the constraint, unit stated, days lost UNMEASURED"),
+        (True, "an empty or unreadable funnel is UNMEASURED, never a zero; "
+               "the rotation is a named SKIP because nothing runs on it"),
+        (True, "two receipts a night; the page is a render, not a receipt"),
+        adjacent_by_hand=(True, "the crew page re-rendered from tonight's "
+                                "receipts alone grades eight checkers where it "
+                                "graded four, and lists the hundred open orders "
+                                "where it listed none"),
+        prospective_by_hand=(True, "rulings R-13 and R-14 applied as written; "
+                                   "no fault class — a reporting surface")),
 )
 
 

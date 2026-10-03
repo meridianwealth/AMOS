@@ -64898,3 +64898,14 @@ UTILITY template, the Meta business account, the opt-in record) is retired befor
 escalation at 60 minutes becomes a Telegram repeat with sound rather than a second channel. Telegram is the
 sole channel. Rulings (b)–(e) — quiet hours and the digest hour, which lenses' REDs are P1, whether every
 forward fill is P1 or digest, the P0 repeat and escalation intervals — remain open with their proposed values.
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,396 collected — 6,382 passed, 7 skipped, 7 failed.** All seven are the
+concurrent session's in-flight work and touch none of this build's files:
+`test_done_index.py` ×3 (register row `M14-38` BUILT with no date; addenda
+536 and 537 without RULINGS/FILES lines), `test_register_schema_conformance.py`
+(row `CP-FX-JUDGE` with no verifier), `test_cost_abstain.py` and
+`test_per_instrument_sample_dispersion.py` (shipped cost rows missing
+`quoted_spread_bps`), `test_roll_identification.py` (the live fx universe).
+This build's four tests pass with the assurance and receipt-findings files
+(37 passed, run alone); no test edited.

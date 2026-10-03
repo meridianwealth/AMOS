@@ -41,7 +41,6 @@ from adaptive_apex.health.authority import AuthorityLadder
 from adaptive_apex.health.checkers.alive import (
     AliveBaselines, StageObservation, check_alive)
 from adaptive_apex.health.checkers.grounded import Citation, HaltBoard, run_grounded_check
-from adaptive_apex.health.checkers.productive import StageWait, constraint_receipt
 from adaptive_apex.health.crew_page import render_crew_page
 from adaptive_apex.health.ledger import CheckReceipt, HarnessLedger
 from adaptive_apex.health.record_resolvers import (
@@ -246,9 +245,14 @@ def main() -> int:
                              stage)
         receipts.append(rec)
 
-    # 4. PRODUCTIVE: the constraint receipt (waits attributed when the
-    # latency ledger holds them; empty is reported, not invented).
-    receipts.append(constraint_receipt(run_on, []))
+    # 4. PRODUCTIVE: the binding constraint. I15 (2026-10-03, ruling
+    # R-14): there is no latency ledger, so days lost stays UNMEASURED and
+    # the constraint is reported from the creation funnel in the unit it
+    # measures — cells killed per gate in its window. An empty list here
+    # read "UNMEASURED: no waiting attributed yet" every night while the
+    # funnel measured 442 of 481 judged cells dying at one door.
+    from adaptive_apex.health.funnel_constraint import funnel_constraint_receipt
+    receipts.append(funnel_constraint_receipt(run_on))
 
     # 5. CORRECT: fresh-seeded mutation drill on the REAL data gate.
     # I14 HC-DRILL-REAL (2026-10-03): this drilled `_toy_gate`, seven ifs
@@ -399,12 +403,19 @@ def main() -> int:
             detail="WATCHER NEVER RAN: no heartbeat file on disk"))
     iso_week, weekday = calendar_cell(run_on)
     rotated = rotation_for_night(list(range(1, 51)), iso_week, weekday)
+    # I15 (2026-10-03, ruling R-13): this read GREEN unconditionally. The
+    # rotation is computed and NOTHING runs on it — no per-component heavy
+    # suite exists — so the receipt is a named SKIP that says what it
+    # would have run, never a GREEN about work that did not happen.
     receipts.append(CheckReceipt(
         run_on=run_on, checker="CORRECT", component_no=50,
         component_label="Harness itself", question_id="H29.rotation",
-        outcome="GREEN", seed=None,
+        outcome="SKIPPED", seed=None,
         inputs_note=f"iso_week={iso_week} weekday={weekday}",
-        detail=f"tonight's heavy-rotation seventh: {rotated}"))
+        detail=(f"UNMEASURED — tonight's heavy-rotation seventh is {rotated}, "
+                "and no per-component heavy suite exists to run on it; the "
+                "weekly tier runs the harmony direction and the enforcement "
+                "scan estate-wide, not per component")))
     weekly = args.weekly or is_weekly_boundary(run_on)
     if weekly:
         run_weekly_heavy(run_on, receipts, ladder)
@@ -441,8 +452,23 @@ def main() -> int:
         ledger.append(rec)
     ladder.persist()
 
-    page = render_crew_page(ledger.receipts(), [], VindicationLedger(),
-                            run_on, graded_checkers=GRADED_CHECKERS,
+    # I15 (2026-10-03): the page was rendered from the WHOLE ledger — an
+    # all-history minimum per component, so one RED in September coloured
+    # a component for ever — for four of the eight checkers, with no work
+    # orders. It now renders tonight's receipts, grades every checker
+    # that wrote one tonight, and lists the OPEN orders (superseded
+    # duplicates excluded, addendum 521).
+    from adaptive_apex.health.closure_chain import latest_orders as _latest_orders
+    from types import SimpleNamespace as _NS
+    _tonight = [r for r in ledger.receipts() if r.run_on == run_on]
+    _graded = tuple(sorted({r.checker for r in _tonight}))
+    _open = [_NS(order_id=o["order_id"], origin_component_no=o.get("origin_component_no", 0),
+                 lenses=list(o.get("lenses") or []), severity=float(o.get("severity") or 0.0),
+                 status=o.get("status", ""))
+             for o in sorted(_latest_orders(HEALTH_DATA_DIR).values(), key=lambda o: o["order_id"])
+             if o.get("status") == "OPEN"]
+    page = render_crew_page(_tonight, _open, VindicationLedger(),
+                            run_on, graded_checkers=_graded or GRADED_CHECKERS,
                             monitor_coverage=mon_cov)
     print(f"{run_on}: {len(receipts)} receipts appended "
           f"[tier={'weekly-heavy' if weekly else 'nightly-light'}]; "
