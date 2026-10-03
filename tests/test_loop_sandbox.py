@@ -1,0 +1,69 @@
+"""I06 HC-PLANT-LEAK — a harness that sandboxes the creation loop's judge
+moves every path the loop binds, and the three harnesses do so.
+"""
+
+from __future__ import annotations
+
+import ast
+import types
+from pathlib import Path
+
+from adaptive_apex.research.loop_sandbox import live_paths_left, redirect_loop_paths
+
+REPO = Path(__file__).resolve().parents[1]
+
+
+def _fake_loop(tmp_path):
+    repo = tmp_path / "repo"
+    mod = types.ModuleType("fake_loop")
+    mod.REPO = repo
+    mod.POOL = repo / "data" / "trials" / "kc4_pool.jsonl"
+    mod.STATE = repo / "data" / "loop_state"
+    mod.PROGRESS = mod.STATE / "bg_progress.jsonl"
+    mod.LIVE_LAG = mod.STATE / "bg_regime_lag_live.json"
+    mod.AS_TEXT = str(repo / "data" / "loop_state" / "bg_dials.json")
+    mod.CACHE = repo / "data" / "cache"
+    mod.CODE = repo / "scripts" / "x.py"
+    mod.NUMBER = 504
+    mod.NAME = "kc4_pool"
+    return mod, repo
+
+
+def test_every_path_under_the_data_folder_moves_and_nothing_else_does(tmp_path):
+    mod, repo = _fake_loop(tmp_path)
+    scratch = tmp_path / "scratch"
+    moved = redirect_loop_paths(mod, scratch)
+    assert set(moved) == {"POOL", "STATE", "PROGRESS", "LIVE_LAG", "AS_TEXT", "CACHE"}
+    assert mod.LIVE_LAG == scratch / "loop_state" / "bg_regime_lag_live.json"
+    assert mod.POOL == scratch / "trials" / "kc4_pool.jsonl"
+    assert isinstance(mod.AS_TEXT, str) and mod.AS_TEXT.endswith("bg_dials.json")
+    assert mod.CODE == repo / "scripts" / "x.py" and mod.NUMBER == 504
+    assert live_paths_left(mod, repo / "data") == []
+
+
+def test_what_is_left_live_is_named(tmp_path):
+    mod, repo = _fake_loop(tmp_path)
+    mod.POOL = tmp_path / "scratch" / "pool.jsonl"      # one moved by hand
+    assert live_paths_left(mod, repo / "data") == [
+        "AS_TEXT", "CACHE", "LIVE_LAG", "PROGRESS", "STATE"]
+
+
+def test_the_real_loop_module_has_no_live_path_left_after_the_redirect(tmp_path):
+    import scripts.loop_background as lb
+    before = {k: v for k, v in vars(lb).items()}
+    try:
+        moved = redirect_loop_paths(lb, tmp_path / "scratch")
+        assert "LIVE_LAG" in moved and "PROGRESS" in moved and "POOL" in moved
+        assert live_paths_left(lb, REPO / "data") == []
+    finally:
+        for k, v in before.items():                 # the import is shared
+            setattr(lb, k, v)
+
+
+def test_every_harness_that_sandboxes_the_judge_moves_every_path():
+    for rel in ("scripts/plant_strategies.py", "scripts/plant_buckets.py",
+                "scripts/counterfactual_cost_rejudge.py"):
+        src = (REPO / rel).read_text(encoding="utf-8")
+        calls = [n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Call)
+                 and getattr(n.func, "id", "") == "redirect_loop_paths"]
+        assert calls, f"{rel} sandboxes the judge and moves two paths by hand"

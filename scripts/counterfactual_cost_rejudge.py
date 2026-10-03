@@ -108,6 +108,12 @@ def _init_worker(scratch_dir: str, cost_rt_bps: float, tag: str, run_on: str):
     import run_specifications as rs
     from adaptive_apex.data_vendors.market_data import get_bars
     from adaptive_apex.runtime.regime_estimator import filtered_labels
+    # I06 HC-PLANT-LEAK (2026-10-03): every path the loop binds under the
+    # estate's data folder is moved into the scratch, not only the pool. Until
+    # this the weekly run left the loop's progress, dial and live regime-lag
+    # paths bound to the estate while it judged.
+    from adaptive_apex.research.loop_sandbox import redirect_loop_paths
+    redirect_loop_paths(lb, scratch_dir)
     lb.POOL = os.path.join(scratch_dir, f"scratch_pool_{os.getpid()}.jsonl")
     _W.update(lb=lb, rs=rs, get_bars=get_bars, labels=filtered_labels,
               universe=_universe(), cost=cost_rt_bps / 1e4, cost_bps=cost_rt_bps,

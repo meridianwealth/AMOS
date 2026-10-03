@@ -177,6 +177,12 @@ def judge(seed, families, trap_leak):
     # (addendum 380's rule), so the trap phase judges against its own scratch pool
     scratch = PLANTS / (f"scratch_{seed}_leak" if trap_leak else f"scratch_{seed}")
     scratch.mkdir(parents=True, exist_ok=True)
+    # I06 HC-PLANT-LEAK (2026-10-03): EVERY path the loop binds under the
+    # estate's data folder is moved into the scratch first - the two below
+    # were the only ones moved before, and the live regime-lag file (CL-85)
+    # and the progress and dial stores stayed live.
+    from adaptive_apex.research.loop_sandbox import redirect_loop_paths
+    redirect_loop_paths(lb, scratch)
     lb.POOL = scratch / "kc4_pool.jsonl"      # never the estate's registry
     lb.STATE = scratch                          # never the estate's verdict stores
     out = PLANTS / f"verdicts_{seed}.jsonl"

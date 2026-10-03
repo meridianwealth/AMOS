@@ -251,6 +251,12 @@ def judge(seed, level, families):
     symbols = man["level_A_symbols"] if level == "A" else [s for ms in man["buckets"].values() for s in ms]
     scratch = PLANTS / f"scratch_{seed}_{level}"
     scratch.mkdir(parents=True, exist_ok=True)
+    # I06 HC-PLANT-LEAK (2026-10-03): EVERY path the loop binds under the
+    # estate's data folder is moved into the scratch first - the two below
+    # were the only ones moved before, and the live regime-lag file (CL-85)
+    # and the progress and dial stores stayed live.
+    from adaptive_apex.research.loop_sandbox import redirect_loop_paths
+    redirect_loop_paths(lb, scratch)
     lb.POOL = scratch / "kc4_pool.jsonl"      # never the estate's registry
     lb.STATE = scratch                          # never the estate's verdict stores
     out = PLANTS / f"bucket_verdicts_{seed}_{level}.jsonl"
