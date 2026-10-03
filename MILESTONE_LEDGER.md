@@ -64909,3 +64909,11 @@ concurrent session's in-flight work and touch none of this build's files:
 `quoted_spread_bps`), `test_roll_identification.py` (the live fx universe).
 This build's four tests pass with the assurance and receipt-findings files
 (37 passed, run alone); no test edited.
+
+*Dated note 2026-10-03, rulings (b)–(e) of addendum 536 / CL-89 RESOLVED at the proposed values:* Hussain, in
+session: **"proposed values"**. (b) quiet hours 23:00–08:00 local for P1 and P2 only (a P0 ignores them); the
+digest at 08:00; (c) a RED is P1 when its work order carries the money-path flag, otherwise it is digest
+material; (d) a forward fill is DIGEST material — P1 on the forward book is the T2 containment verdict and a
+stuck position is P0; (e) a P0 repeats every 30 minutes until acknowledged and escalates at 60 minutes to a
+Telegram repeat with sound (WhatsApp retired by ruling (a)). All five of CL-89's rulings are now given; the
+proposed values are a priori and may be re-ruled on the first month's accuracy audit (Ewaschuk's bar).
