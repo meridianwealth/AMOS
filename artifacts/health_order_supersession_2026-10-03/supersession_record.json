@@ -1,0 +1,3886 @@
+{
+ "run_on": "2026-10-03",
+ "open_before": 654,
+ "open_after": 100,
+ "conditions": 100,
+ "rows": [
+  {
+   "superseded": "WO-2026-09-10-0006",
+   "by": "WO-2026-09-26-0009",
+   "condition": [
+    "F-CAP-fact:instrument_universe"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0001",
+   "by": "WO-2026-09-26-0009",
+   "condition": [
+    "F-CAP-fact:instrument_universe"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0001",
+   "by": "WO-2026-09-26-0009",
+   "condition": [
+    "F-CAP-fact:instrument_universe"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0001",
+   "by": "WO-2026-09-26-0009",
+   "condition": [
+    "F-CAP-fact:instrument_universe"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0001",
+   "by": "WO-2026-09-26-0009",
+   "condition": [
+    "F-CAP-fact:instrument_universe"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0001",
+   "by": "WO-2026-09-26-0009",
+   "condition": [
+    "F-CAP-fact:instrument_universe"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0005",
+   "by": "WO-2026-09-26-0009",
+   "condition": [
+    "F-CAP-fact:instrument_universe"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0006",
+   "by": "WO-2026-09-26-0009",
+   "condition": [
+    "F-CAP-fact:instrument_universe"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0007",
+   "by": "WO-2026-09-26-0009",
+   "condition": [
+    "F-CAP-fact:instrument_universe"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0007",
+   "by": "WO-2026-09-26-0009",
+   "condition": [
+    "F-CAP-fact:instrument_universe"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0007",
+   "by": "WO-2026-09-26-0009",
+   "condition": [
+    "F-CAP-fact:instrument_universe"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0007",
+   "by": "WO-2026-09-26-0009",
+   "condition": [
+    "F-CAP-fact:instrument_universe"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0007",
+   "by": "WO-2026-09-26-0009",
+   "condition": [
+    "F-CAP-fact:instrument_universe"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0007",
+   "by": "WO-2026-09-26-0010",
+   "condition": [
+    "F-CAP-fact:hunt_config"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0002",
+   "by": "WO-2026-09-26-0010",
+   "condition": [
+    "F-CAP-fact:hunt_config"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0002",
+   "by": "WO-2026-09-26-0010",
+   "condition": [
+    "F-CAP-fact:hunt_config"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0002",
+   "by": "WO-2026-09-26-0010",
+   "condition": [
+    "F-CAP-fact:hunt_config"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0007",
+   "by": "WO-2026-09-26-0010",
+   "condition": [
+    "F-CAP-fact:hunt_config"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0008",
+   "by": "WO-2026-09-26-0010",
+   "condition": [
+    "F-CAP-fact:hunt_config"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0008",
+   "by": "WO-2026-09-26-0010",
+   "condition": [
+    "F-CAP-fact:hunt_config"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0008",
+   "by": "WO-2026-09-26-0010",
+   "condition": [
+    "F-CAP-fact:hunt_config"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0008",
+   "by": "WO-2026-09-26-0010",
+   "condition": [
+    "F-CAP-fact:hunt_config"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0008",
+   "by": "WO-2026-09-26-0010",
+   "condition": [
+    "F-CAP-fact:hunt_config"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0008",
+   "by": "WO-2026-09-26-0011",
+   "condition": [
+    "F-CAP-fact:market_cache"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0003",
+   "by": "WO-2026-09-26-0011",
+   "condition": [
+    "F-CAP-fact:market_cache"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0003",
+   "by": "WO-2026-09-26-0011",
+   "condition": [
+    "F-CAP-fact:market_cache"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0003",
+   "by": "WO-2026-09-26-0011",
+   "condition": [
+    "F-CAP-fact:market_cache"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0003",
+   "by": "WO-2026-09-26-0011",
+   "condition": [
+    "F-CAP-fact:market_cache"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0003",
+   "by": "WO-2026-09-26-0011",
+   "condition": [
+    "F-CAP-fact:market_cache"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0007",
+   "by": "WO-2026-09-26-0011",
+   "condition": [
+    "F-CAP-fact:market_cache"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0008",
+   "by": "WO-2026-09-26-0011",
+   "condition": [
+    "F-CAP-fact:market_cache"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0009",
+   "by": "WO-2026-09-26-0011",
+   "condition": [
+    "F-CAP-fact:market_cache"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0009",
+   "by": "WO-2026-09-26-0011",
+   "condition": [
+    "F-CAP-fact:market_cache"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0009",
+   "by": "WO-2026-09-26-0011",
+   "condition": [
+    "F-CAP-fact:market_cache"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0009",
+   "by": "WO-2026-09-26-0011",
+   "condition": [
+    "F-CAP-fact:market_cache"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0009",
+   "by": "WO-2026-09-26-0011",
+   "condition": [
+    "F-CAP-fact:market_cache"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0009",
+   "by": "WO-2026-09-26-0012",
+   "condition": [
+    "F-CAP-fact:regime_dials"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0004",
+   "by": "WO-2026-09-26-0012",
+   "condition": [
+    "F-CAP-fact:regime_dials"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0004",
+   "by": "WO-2026-09-26-0012",
+   "condition": [
+    "F-CAP-fact:regime_dials"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0004",
+   "by": "WO-2026-09-26-0012",
+   "condition": [
+    "F-CAP-fact:regime_dials"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0004",
+   "by": "WO-2026-09-26-0012",
+   "condition": [
+    "F-CAP-fact:regime_dials"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0004",
+   "by": "WO-2026-09-26-0012",
+   "condition": [
+    "F-CAP-fact:regime_dials"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0004",
+   "by": "WO-2026-09-26-0012",
+   "condition": [
+    "F-CAP-fact:regime_dials"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0008",
+   "by": "WO-2026-09-26-0012",
+   "condition": [
+    "F-CAP-fact:regime_dials"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0009",
+   "by": "WO-2026-09-26-0012",
+   "condition": [
+    "F-CAP-fact:regime_dials"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0010",
+   "by": "WO-2026-09-26-0012",
+   "condition": [
+    "F-CAP-fact:regime_dials"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0010",
+   "by": "WO-2026-09-26-0012",
+   "condition": [
+    "F-CAP-fact:regime_dials"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0010",
+   "by": "WO-2026-09-26-0012",
+   "condition": [
+    "F-CAP-fact:regime_dials"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0010",
+   "by": "WO-2026-09-26-0012",
+   "condition": [
+    "F-CAP-fact:regime_dials"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0010",
+   "by": "WO-2026-09-26-0012",
+   "condition": [
+    "F-CAP-fact:regime_dials"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0010",
+   "by": "WO-2026-09-26-0013",
+   "condition": [
+    "F-CAP-fact:universe_graph"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0005",
+   "by": "WO-2026-09-26-0013",
+   "condition": [
+    "F-CAP-fact:universe_graph"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0005",
+   "by": "WO-2026-09-26-0013",
+   "condition": [
+    "F-CAP-fact:universe_graph"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0005",
+   "by": "WO-2026-09-26-0013",
+   "condition": [
+    "F-CAP-fact:universe_graph"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0005",
+   "by": "WO-2026-09-26-0013",
+   "condition": [
+    "F-CAP-fact:universe_graph"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0009",
+   "by": "WO-2026-09-26-0013",
+   "condition": [
+    "F-CAP-fact:universe_graph"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0010",
+   "by": "WO-2026-09-26-0013",
+   "condition": [
+    "F-CAP-fact:universe_graph"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0011",
+   "by": "WO-2026-09-26-0013",
+   "condition": [
+    "F-CAP-fact:universe_graph"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0011",
+   "by": "WO-2026-09-26-0013",
+   "condition": [
+    "F-CAP-fact:universe_graph"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0011",
+   "by": "WO-2026-09-26-0013",
+   "condition": [
+    "F-CAP-fact:universe_graph"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0011",
+   "by": "WO-2026-09-26-0013",
+   "condition": [
+    "F-CAP-fact:universe_graph"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0011",
+   "by": "WO-2026-09-26-0013",
+   "condition": [
+    "F-CAP-fact:universe_graph"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0011",
+   "by": "WO-2026-09-26-0014",
+   "condition": [
+    "F-CAP-fact:envelope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0006",
+   "by": "WO-2026-09-26-0014",
+   "condition": [
+    "F-CAP-fact:envelope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0006",
+   "by": "WO-2026-09-26-0014",
+   "condition": [
+    "F-CAP-fact:envelope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0006",
+   "by": "WO-2026-09-26-0014",
+   "condition": [
+    "F-CAP-fact:envelope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0006",
+   "by": "WO-2026-09-26-0014",
+   "condition": [
+    "F-CAP-fact:envelope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0006",
+   "by": "WO-2026-09-26-0014",
+   "condition": [
+    "F-CAP-fact:envelope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0010",
+   "by": "WO-2026-09-26-0014",
+   "condition": [
+    "F-CAP-fact:envelope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0011",
+   "by": "WO-2026-09-26-0014",
+   "condition": [
+    "F-CAP-fact:envelope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0012",
+   "by": "WO-2026-09-26-0014",
+   "condition": [
+    "F-CAP-fact:envelope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0012",
+   "by": "WO-2026-09-26-0014",
+   "condition": [
+    "F-CAP-fact:envelope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0012",
+   "by": "WO-2026-09-26-0014",
+   "condition": [
+    "F-CAP-fact:envelope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0012",
+   "by": "WO-2026-09-26-0014",
+   "condition": [
+    "F-CAP-fact:envelope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0012",
+   "by": "WO-2026-09-26-0014",
+   "condition": [
+    "F-CAP-fact:envelope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0012",
+   "by": "WO-2026-09-26-0015",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0007",
+   "by": "WO-2026-09-26-0015",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0007",
+   "by": "WO-2026-09-26-0015",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0007",
+   "by": "WO-2026-09-26-0015",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0007",
+   "by": "WO-2026-09-26-0015",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0007",
+   "by": "WO-2026-09-26-0015",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0001",
+   "by": "WO-2026-09-26-0015",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0011",
+   "by": "WO-2026-09-26-0015",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0012",
+   "by": "WO-2026-09-26-0015",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0013",
+   "by": "WO-2026-09-26-0015",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0013",
+   "by": "WO-2026-09-26-0015",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0013",
+   "by": "WO-2026-09-26-0015",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0013",
+   "by": "WO-2026-09-26-0015",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0013",
+   "by": "WO-2026-09-26-0015",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0013",
+   "by": "WO-2026-09-26-0016",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0008",
+   "by": "WO-2026-09-26-0016",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0008",
+   "by": "WO-2026-09-26-0016",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0008",
+   "by": "WO-2026-09-26-0016",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0008",
+   "by": "WO-2026-09-26-0016",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0008",
+   "by": "WO-2026-09-26-0016",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0002",
+   "by": "WO-2026-09-26-0016",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0012",
+   "by": "WO-2026-09-26-0016",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0013",
+   "by": "WO-2026-09-26-0016",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0014",
+   "by": "WO-2026-09-26-0016",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0014",
+   "by": "WO-2026-09-26-0016",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0014",
+   "by": "WO-2026-09-26-0016",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0014",
+   "by": "WO-2026-09-26-0016",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0014",
+   "by": "WO-2026-09-26-0016",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0014",
+   "by": "WO-2026-09-26-0017",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0009",
+   "by": "WO-2026-09-26-0017",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0009",
+   "by": "WO-2026-09-26-0017",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0009",
+   "by": "WO-2026-09-26-0017",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0009",
+   "by": "WO-2026-09-26-0017",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0009",
+   "by": "WO-2026-09-26-0017",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0003",
+   "by": "WO-2026-09-26-0017",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0013",
+   "by": "WO-2026-09-26-0017",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0014",
+   "by": "WO-2026-09-26-0017",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0015",
+   "by": "WO-2026-09-26-0017",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0015",
+   "by": "WO-2026-09-26-0017",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0015",
+   "by": "WO-2026-09-26-0017",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0015",
+   "by": "WO-2026-09-26-0017",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0015",
+   "by": "WO-2026-09-26-0017",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-02-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0015",
+   "by": "WO-2026-09-26-0018",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0010",
+   "by": "WO-2026-09-26-0018",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0010",
+   "by": "WO-2026-09-26-0018",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0010",
+   "by": "WO-2026-09-26-0018",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0010",
+   "by": "WO-2026-09-26-0018",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0010",
+   "by": "WO-2026-09-26-0018",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0004",
+   "by": "WO-2026-09-26-0018",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0014",
+   "by": "WO-2026-09-26-0018",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0015",
+   "by": "WO-2026-09-26-0018",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0016",
+   "by": "WO-2026-09-26-0018",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0016",
+   "by": "WO-2026-09-26-0018",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0016",
+   "by": "WO-2026-09-26-0018",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0016",
+   "by": "WO-2026-09-26-0018",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0016",
+   "by": "WO-2026-09-26-0018",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0016",
+   "by": "WO-2026-09-26-0019",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0011",
+   "by": "WO-2026-09-26-0019",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0011",
+   "by": "WO-2026-09-26-0019",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0011",
+   "by": "WO-2026-09-26-0019",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0011",
+   "by": "WO-2026-09-26-0019",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0011",
+   "by": "WO-2026-09-26-0019",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0005",
+   "by": "WO-2026-09-26-0019",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0015",
+   "by": "WO-2026-09-26-0019",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0016",
+   "by": "WO-2026-09-26-0019",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0017",
+   "by": "WO-2026-09-26-0019",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0017",
+   "by": "WO-2026-09-26-0019",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0017",
+   "by": "WO-2026-09-26-0019",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0017",
+   "by": "WO-2026-09-26-0019",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0017",
+   "by": "WO-2026-09-26-0019",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0017",
+   "by": "WO-2026-09-26-0020",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0012",
+   "by": "WO-2026-09-26-0020",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0012",
+   "by": "WO-2026-09-26-0020",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0012",
+   "by": "WO-2026-09-26-0020",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0012",
+   "by": "WO-2026-09-26-0020",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0012",
+   "by": "WO-2026-09-26-0020",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0006",
+   "by": "WO-2026-09-26-0020",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0016",
+   "by": "WO-2026-09-26-0020",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0017",
+   "by": "WO-2026-09-26-0020",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0018",
+   "by": "WO-2026-09-26-0020",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0018",
+   "by": "WO-2026-09-26-0020",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0018",
+   "by": "WO-2026-09-26-0020",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0018",
+   "by": "WO-2026-09-26-0020",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0018",
+   "by": "WO-2026-09-26-0020",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-03-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0018",
+   "by": "WO-2026-09-26-0021",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0013",
+   "by": "WO-2026-09-26-0021",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0013",
+   "by": "WO-2026-09-26-0021",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0013",
+   "by": "WO-2026-09-26-0021",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0013",
+   "by": "WO-2026-09-26-0021",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0013",
+   "by": "WO-2026-09-26-0021",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0007",
+   "by": "WO-2026-09-26-0021",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0017",
+   "by": "WO-2026-09-26-0021",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0018",
+   "by": "WO-2026-09-26-0021",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0019",
+   "by": "WO-2026-09-26-0021",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0019",
+   "by": "WO-2026-09-26-0021",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0019",
+   "by": "WO-2026-09-26-0021",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0019",
+   "by": "WO-2026-09-26-0021",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0019",
+   "by": "WO-2026-09-26-0021",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0019",
+   "by": "WO-2026-09-26-0022",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0014",
+   "by": "WO-2026-09-26-0022",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0014",
+   "by": "WO-2026-09-26-0022",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0014",
+   "by": "WO-2026-09-26-0022",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0014",
+   "by": "WO-2026-09-26-0022",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0014",
+   "by": "WO-2026-09-26-0022",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0008",
+   "by": "WO-2026-09-26-0022",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0015",
+   "by": "WO-2026-09-26-0022",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0018",
+   "by": "WO-2026-09-26-0022",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0019",
+   "by": "WO-2026-09-26-0022",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0020",
+   "by": "WO-2026-09-26-0022",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0020",
+   "by": "WO-2026-09-26-0022",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0020",
+   "by": "WO-2026-09-26-0022",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0020",
+   "by": "WO-2026-09-26-0022",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0020",
+   "by": "WO-2026-09-26-0022",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0020",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0015",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0015",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0015",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0015",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0015",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0015",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0009",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0016",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0019",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0020",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0021",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0021",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0021",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0021",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0021",
+   "by": "WO-2026-09-26-0023",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-04-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0021",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0016",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0016",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0016",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0016",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0016",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0016",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0010",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0017",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0020",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0021",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0022",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0022",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0022",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0022",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0022",
+   "by": "WO-2026-09-26-0024",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0022",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0017",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0017",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0017",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0017",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0017",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0017",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0011",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0018",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0021",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0022",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0023",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0023",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0023",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0023",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0023",
+   "by": "WO-2026-09-26-0025",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0023",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0018",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0018",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0018",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0018",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0018",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0018",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0012",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0019",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0022",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0023",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0024",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0024",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0024",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0024",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0024",
+   "by": "WO-2026-09-26-0026",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-05-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0024",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0019",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0019",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0019",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0019",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0019",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0019",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0013",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0020",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0023",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0024",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0025",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0025",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0025",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0025",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0025",
+   "by": "WO-2026-09-26-0027",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0025",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0020",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0020",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0020",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0020",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0020",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0020",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0014",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0021",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0024",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0025",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0026",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0026",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0026",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0026",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0026",
+   "by": "WO-2026-09-26-0028",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0026",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0021",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0021",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0021",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0021",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0021",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0021",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0015",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0022",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0025",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0026",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0027",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0027",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0027",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0027",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0027",
+   "by": "WO-2026-09-26-0029",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-06-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0027",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0022",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0022",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0022",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0022",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0022",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0022",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0016",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0023",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0026",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0027",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0028",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0028",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0028",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0028",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0028",
+   "by": "WO-2026-09-26-0030",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0028",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0023",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0023",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0023",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0023",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0023",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0023",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0017",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0024",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0027",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0028",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0029",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0029",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0029",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0029",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0029",
+   "by": "WO-2026-09-26-0031",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0029",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0024",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0024",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0024",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0024",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0024",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0024",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0018",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0025",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0028",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0029",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0030",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0030",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0030",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0030",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0030",
+   "by": "WO-2026-09-26-0032",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-07-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0030",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0025",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0025",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0025",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0025",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0025",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0025",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0019",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0026",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0029",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0030",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0031",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0031",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0031",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0031",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0031",
+   "by": "WO-2026-09-26-0033",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0031",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0026",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0026",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0026",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0026",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0026",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0026",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0020",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0027",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0030",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0031",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0032",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0032",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0032",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0032",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0032",
+   "by": "WO-2026-09-26-0034",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-2"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0032",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0027",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0027",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0027",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0027",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0027",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0027",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0021",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0028",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0031",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0032",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0033",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0033",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0033",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0033",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0033",
+   "by": "WO-2026-09-26-0035",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-08-3"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0033",
+   "by": "WO-2026-09-26-0037",
+   "condition": [
+    "F-CAP-amos_creation_loop_v24_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0028",
+   "by": "WO-2026-09-26-0037",
+   "condition": [
+    "F-CAP-amos_creation_loop_v24_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0028",
+   "by": "WO-2026-09-26-0037",
+   "condition": [
+    "F-CAP-amos_creation_loop_v24_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0028",
+   "by": "WO-2026-09-26-0037",
+   "condition": [
+    "F-CAP-amos_creation_loop_v24_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0028",
+   "by": "WO-2026-09-26-0037",
+   "condition": [
+    "F-CAP-amos_creation_loop_v24_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0028",
+   "by": "WO-2026-09-26-0037",
+   "condition": [
+    "F-CAP-amos_creation_loop_v24_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0028",
+   "by": "WO-2026-09-26-0037",
+   "condition": [
+    "F-CAP-amos_creation_loop_v24_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0030",
+   "by": "WO-2026-09-26-0037",
+   "condition": [
+    "F-CAP-amos_creation_loop_v24_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0033",
+   "by": "WO-2026-09-26-0037",
+   "condition": [
+    "F-CAP-amos_creation_loop_v24_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0034",
+   "by": "WO-2026-09-26-0037",
+   "condition": [
+    "F-CAP-amos_creation_loop_v24_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0035",
+   "by": "WO-2026-09-26-0037",
+   "condition": [
+    "F-CAP-amos_creation_loop_v24_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0035",
+   "by": "WO-2026-09-26-0037",
+   "condition": [
+    "F-CAP-amos_creation_loop_v24_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0035",
+   "by": "WO-2026-09-26-0037",
+   "condition": [
+    "F-CAP-amos_creation_loop_v24_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0035",
+   "by": "WO-2026-09-26-0037",
+   "condition": [
+    "F-CAP-amos_creation_loop_v24_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0035",
+   "by": "WO-2026-09-26-0037",
+   "condition": [
+    "F-CAP-amos_creation_loop_v24_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0034",
+   "by": "WO-2026-09-26-0038",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v4.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0029",
+   "by": "WO-2026-09-26-0038",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v4.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0029",
+   "by": "WO-2026-09-26-0038",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v4.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0029",
+   "by": "WO-2026-09-26-0038",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v4.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0029",
+   "by": "WO-2026-09-26-0038",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v4.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0029",
+   "by": "WO-2026-09-26-0038",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v4.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0029",
+   "by": "WO-2026-09-26-0038",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v4.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0031",
+   "by": "WO-2026-09-26-0038",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v4.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0034",
+   "by": "WO-2026-09-26-0038",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v4.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0035",
+   "by": "WO-2026-09-26-0038",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v4.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0036",
+   "by": "WO-2026-09-26-0038",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v4.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0036",
+   "by": "WO-2026-09-26-0038",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v4.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0036",
+   "by": "WO-2026-09-26-0038",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v4.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0036",
+   "by": "WO-2026-09-26-0038",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v4.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0036",
+   "by": "WO-2026-09-26-0038",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v4.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0035",
+   "by": "WO-2026-09-26-0039",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v5_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0030",
+   "by": "WO-2026-09-26-0039",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v5_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0030",
+   "by": "WO-2026-09-26-0039",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v5_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0030",
+   "by": "WO-2026-09-26-0039",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v5_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0030",
+   "by": "WO-2026-09-26-0039",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v5_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0030",
+   "by": "WO-2026-09-26-0039",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v5_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0030",
+   "by": "WO-2026-09-26-0039",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v5_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0032",
+   "by": "WO-2026-09-26-0039",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v5_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0035",
+   "by": "WO-2026-09-26-0039",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v5_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0036",
+   "by": "WO-2026-09-26-0039",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v5_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0037",
+   "by": "WO-2026-09-26-0039",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v5_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0037",
+   "by": "WO-2026-09-26-0039",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v5_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0037",
+   "by": "WO-2026-09-26-0039",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v5_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0037",
+   "by": "WO-2026-09-26-0039",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v5_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0037",
+   "by": "WO-2026-09-26-0039",
+   "condition": [
+    "F-CAP-amos_edge_prospecting_v5_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0036",
+   "by": "WO-2026-09-26-0040",
+   "condition": [
+    "F-CAP-amos_testing_loop_v3.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0031",
+   "by": "WO-2026-09-26-0040",
+   "condition": [
+    "F-CAP-amos_testing_loop_v3.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0031",
+   "by": "WO-2026-09-26-0040",
+   "condition": [
+    "F-CAP-amos_testing_loop_v3.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0031",
+   "by": "WO-2026-09-26-0040",
+   "condition": [
+    "F-CAP-amos_testing_loop_v3.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0031",
+   "by": "WO-2026-09-26-0040",
+   "condition": [
+    "F-CAP-amos_testing_loop_v3.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0031",
+   "by": "WO-2026-09-26-0040",
+   "condition": [
+    "F-CAP-amos_testing_loop_v3.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0031",
+   "by": "WO-2026-09-26-0040",
+   "condition": [
+    "F-CAP-amos_testing_loop_v3.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0033",
+   "by": "WO-2026-09-26-0040",
+   "condition": [
+    "F-CAP-amos_testing_loop_v3.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0036",
+   "by": "WO-2026-09-26-0040",
+   "condition": [
+    "F-CAP-amos_testing_loop_v3.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0037",
+   "by": "WO-2026-09-26-0040",
+   "condition": [
+    "F-CAP-amos_testing_loop_v3.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0038",
+   "by": "WO-2026-09-26-0040",
+   "condition": [
+    "F-CAP-amos_testing_loop_v3.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0038",
+   "by": "WO-2026-09-26-0040",
+   "condition": [
+    "F-CAP-amos_testing_loop_v3.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0038",
+   "by": "WO-2026-09-26-0040",
+   "condition": [
+    "F-CAP-amos_testing_loop_v3.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0038",
+   "by": "WO-2026-09-26-0040",
+   "condition": [
+    "F-CAP-amos_testing_loop_v3.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0038",
+   "by": "WO-2026-09-26-0040",
+   "condition": [
+    "F-CAP-amos_testing_loop_v3.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-10-0037",
+   "by": "WO-2026-09-26-0041",
+   "condition": [
+    "F-CAP-amos_testing_loop_v4_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-11-0032",
+   "by": "WO-2026-09-26-0041",
+   "condition": [
+    "F-CAP-amos_testing_loop_v4_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0032",
+   "by": "WO-2026-09-26-0041",
+   "condition": [
+    "F-CAP-amos_testing_loop_v4_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0032",
+   "by": "WO-2026-09-26-0041",
+   "condition": [
+    "F-CAP-amos_testing_loop_v4_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0032",
+   "by": "WO-2026-09-26-0041",
+   "condition": [
+    "F-CAP-amos_testing_loop_v4_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0032",
+   "by": "WO-2026-09-26-0041",
+   "condition": [
+    "F-CAP-amos_testing_loop_v4_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0032",
+   "by": "WO-2026-09-26-0041",
+   "condition": [
+    "F-CAP-amos_testing_loop_v4_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0034",
+   "by": "WO-2026-09-26-0041",
+   "condition": [
+    "F-CAP-amos_testing_loop_v4_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0037",
+   "by": "WO-2026-09-26-0041",
+   "condition": [
+    "F-CAP-amos_testing_loop_v4_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0038",
+   "by": "WO-2026-09-26-0041",
+   "condition": [
+    "F-CAP-amos_testing_loop_v4_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0039",
+   "by": "WO-2026-09-26-0041",
+   "condition": [
+    "F-CAP-amos_testing_loop_v4_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0039",
+   "by": "WO-2026-09-26-0041",
+   "condition": [
+    "F-CAP-amos_testing_loop_v4_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0039",
+   "by": "WO-2026-09-26-0041",
+   "condition": [
+    "F-CAP-amos_testing_loop_v4_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0039",
+   "by": "WO-2026-09-26-0041",
+   "condition": [
+    "F-CAP-amos_testing_loop_v4_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0039",
+   "by": "WO-2026-09-26-0041",
+   "condition": [
+    "F-CAP-amos_testing_loop_v4_overlay.yaml"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0033",
+   "by": "WO-2026-09-26-0042",
+   "condition": [
+    "F-CAP-04-findings_00-findings-register.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0033",
+   "by": "WO-2026-09-26-0042",
+   "condition": [
+    "F-CAP-04-findings_00-findings-register.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0033",
+   "by": "WO-2026-09-26-0042",
+   "condition": [
+    "F-CAP-04-findings_00-findings-register.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0033",
+   "by": "WO-2026-09-26-0042",
+   "condition": [
+    "F-CAP-04-findings_00-findings-register.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0033",
+   "by": "WO-2026-09-26-0042",
+   "condition": [
+    "F-CAP-04-findings_00-findings-register.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0035",
+   "by": "WO-2026-09-26-0042",
+   "condition": [
+    "F-CAP-04-findings_00-findings-register.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0038",
+   "by": "WO-2026-09-26-0042",
+   "condition": [
+    "F-CAP-04-findings_00-findings-register.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0047",
+   "by": "WO-2026-09-26-0042",
+   "condition": [
+    "F-CAP-04-findings_00-findings-register.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0040",
+   "by": "WO-2026-09-26-0042",
+   "condition": [
+    "F-CAP-04-findings_00-findings-register.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0040",
+   "by": "WO-2026-09-26-0042",
+   "condition": [
+    "F-CAP-04-findings_00-findings-register.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0040",
+   "by": "WO-2026-09-26-0042",
+   "condition": [
+    "F-CAP-04-findings_00-findings-register.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0040",
+   "by": "WO-2026-09-26-0042",
+   "condition": [
+    "F-CAP-04-findings_00-findings-register.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0040",
+   "by": "WO-2026-09-26-0042",
+   "condition": [
+    "F-CAP-04-findings_00-findings-register.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-12-0034",
+   "by": "WO-2026-09-24-0041",
+   "condition": [
+    "F-CAP-05-build_open-items.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-13-0034",
+   "by": "WO-2026-09-24-0041",
+   "condition": [
+    "F-CAP-05-build_open-items.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-14-0034",
+   "by": "WO-2026-09-24-0041",
+   "condition": [
+    "F-CAP-05-build_open-items.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-15-0034",
+   "by": "WO-2026-09-24-0041",
+   "condition": [
+    "F-CAP-05-build_open-items.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-16-0034",
+   "by": "WO-2026-09-24-0041",
+   "condition": [
+    "F-CAP-05-build_open-items.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0036",
+   "by": "WO-2026-09-24-0041",
+   "condition": [
+    "F-CAP-05-build_open-items.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0039",
+   "by": "WO-2026-09-24-0041",
+   "condition": [
+    "F-CAP-05-build_open-items.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0048",
+   "by": "WO-2026-09-24-0041",
+   "condition": [
+    "F-CAP-05-build_open-items.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0041",
+   "by": "WO-2026-09-24-0041",
+   "condition": [
+    "F-CAP-05-build_open-items.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0041",
+   "by": "WO-2026-09-24-0041",
+   "condition": [
+    "F-CAP-05-build_open-items.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0041",
+   "by": "WO-2026-09-24-0041",
+   "condition": [
+    "F-CAP-05-build_open-items.md"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-17-0022",
+   "by": "WO-2026-09-26-0036",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-14-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0029",
+   "by": "WO-2026-09-26-0036",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-14-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0032",
+   "by": "WO-2026-09-26-0036",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-14-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0033",
+   "by": "WO-2026-09-26-0036",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-14-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0034",
+   "by": "WO-2026-09-26-0036",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-14-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0034",
+   "by": "WO-2026-09-26-0036",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-14-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0034",
+   "by": "WO-2026-09-26-0036",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-14-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0034",
+   "by": "WO-2026-09-26-0036",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-14-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0034",
+   "by": "WO-2026-09-26-0036",
+   "condition": [
+    "F-CAP-replay-OPP-2026-09-14-1"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0001",
+   "by": "WO-2026-09-26-0005",
+   "condition": [
+    "F-CAP-adaptive_apex_health_spec_requirements.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0002",
+   "by": "WO-2026-09-26-0005",
+   "condition": [
+    "F-CAP-adaptive_apex_health_spec_requirements.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0003",
+   "by": "WO-2026-09-26-0005",
+   "condition": [
+    "F-CAP-adaptive_apex_health_spec_requirements.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0004",
+   "by": "WO-2026-09-26-0005",
+   "condition": [
+    "F-CAP-adaptive_apex_health_spec_requirements.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0004",
+   "by": "WO-2026-09-26-0005",
+   "condition": [
+    "F-CAP-adaptive_apex_health_spec_requirements.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0004",
+   "by": "WO-2026-09-26-0005",
+   "condition": [
+    "F-CAP-adaptive_apex_health_spec_requirements.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0004",
+   "by": "WO-2026-09-26-0005",
+   "condition": [
+    "F-CAP-adaptive_apex_health_spec_requirements.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0004",
+   "by": "WO-2026-09-26-0005",
+   "condition": [
+    "F-CAP-adaptive_apex_health_spec_requirements.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0002",
+   "by": "WO-2026-09-26-0007",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_certified_holdings.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0003",
+   "by": "WO-2026-09-26-0007",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_certified_holdings.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0004",
+   "by": "WO-2026-09-26-0007",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_certified_holdings.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0005",
+   "by": "WO-2026-09-26-0007",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_certified_holdings.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0005",
+   "by": "WO-2026-09-26-0007",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_certified_holdings.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0005",
+   "by": "WO-2026-09-26-0007",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_certified_holdings.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0005",
+   "by": "WO-2026-09-26-0007",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_certified_holdings.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0005",
+   "by": "WO-2026-09-26-0007",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_certified_holdings.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0003",
+   "by": "WO-2026-09-26-0008",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_handoff.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0004",
+   "by": "WO-2026-09-26-0008",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_handoff.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0005",
+   "by": "WO-2026-09-26-0008",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_handoff.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0006",
+   "by": "WO-2026-09-26-0008",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_handoff.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0006",
+   "by": "WO-2026-09-26-0008",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_handoff.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0006",
+   "by": "WO-2026-09-26-0008",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_handoff.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0006",
+   "by": "WO-2026-09-26-0008",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_handoff.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0006",
+   "by": "WO-2026-09-26-0008",
+   "condition": [
+    "F-CAP-adaptive_apex_prospecting_handoff.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-18-0014",
+   "by": "WO-2026-09-26-0053",
+   "condition": [
+    "F-CAP-spec-req-register-scope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0050",
+   "by": "WO-2026-09-26-0053",
+   "condition": [
+    "F-CAP-spec-req-register-scope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0059",
+   "by": "WO-2026-09-26-0053",
+   "condition": [
+    "F-CAP-spec-req-register-scope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0052",
+   "by": "WO-2026-09-26-0053",
+   "condition": [
+    "F-CAP-spec-req-register-scope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0052",
+   "by": "WO-2026-09-26-0053",
+   "condition": [
+    "F-CAP-spec-req-register-scope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0052",
+   "by": "WO-2026-09-26-0053",
+   "condition": [
+    "F-CAP-spec-req-register-scope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0052",
+   "by": "WO-2026-09-26-0053",
+   "condition": [
+    "F-CAP-spec-req-register-scope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0051",
+   "by": "WO-2026-09-26-0053",
+   "condition": [
+    "F-CAP-spec-req-register-scope"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-19-0001",
+   "by": "WO-2026-09-26-0003",
+   "condition": [
+    "F-CAP-adaptive_apex_health_creation_funnel.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0002",
+   "by": "WO-2026-09-26-0003",
+   "condition": [
+    "F-CAP-adaptive_apex_health_creation_funnel.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0003",
+   "by": "WO-2026-09-26-0003",
+   "condition": [
+    "F-CAP-adaptive_apex_health_creation_funnel.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0003",
+   "by": "WO-2026-09-26-0003",
+   "condition": [
+    "F-CAP-adaptive_apex_health_creation_funnel.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0003",
+   "by": "WO-2026-09-26-0003",
+   "condition": [
+    "F-CAP-adaptive_apex_health_creation_funnel.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0003",
+   "by": "WO-2026-09-26-0003",
+   "condition": [
+    "F-CAP-adaptive_apex_health_creation_funnel.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0003",
+   "by": "WO-2026-09-26-0003",
+   "condition": [
+    "F-CAP-adaptive_apex_health_creation_funnel.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-20-0001",
+   "by": "WO-2026-09-26-0002",
+   "condition": [
+    "F-CAP-adaptive_apex_health_closure_chain.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0002",
+   "by": "WO-2026-09-26-0002",
+   "condition": [
+    "F-CAP-adaptive_apex_health_closure_chain.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0002",
+   "by": "WO-2026-09-26-0002",
+   "condition": [
+    "F-CAP-adaptive_apex_health_closure_chain.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0002",
+   "by": "WO-2026-09-26-0002",
+   "condition": [
+    "F-CAP-adaptive_apex_health_closure_chain.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0002",
+   "by": "WO-2026-09-26-0002",
+   "condition": [
+    "F-CAP-adaptive_apex_health_closure_chain.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0002",
+   "by": "WO-2026-09-26-0002",
+   "condition": [
+    "F-CAP-adaptive_apex_health_closure_chain.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-21-0001",
+   "by": "WO-2026-09-26-0001",
+   "condition": [
+    "F-CAP-adaptive_apex_health_allocator_learning.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-22-0001",
+   "by": "WO-2026-09-26-0001",
+   "condition": [
+    "F-CAP-adaptive_apex_health_allocator_learning.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-23-0001",
+   "by": "WO-2026-09-26-0001",
+   "condition": [
+    "F-CAP-adaptive_apex_health_allocator_learning.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-24-0001",
+   "by": "WO-2026-09-26-0001",
+   "condition": [
+    "F-CAP-adaptive_apex_health_allocator_learning.py"
+   ]
+  },
+  {
+   "superseded": "WO-2026-09-25-0001",
+   "by": "WO-2026-09-26-0001",
+   "condition": [
+    "F-CAP-adaptive_apex_health_allocator_learning.py"
+   ]
+  }
+ ]
+}

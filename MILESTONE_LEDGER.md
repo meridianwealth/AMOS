@@ -62930,3 +62930,52 @@ suite ran; re-run alone after the suite it passes 10 of 10. Nothing this act
 touched failed. The addendum itself reached the ledger in the concurrent
 session's commit `93ee7a4`, which carried the whole file; this note and the
 code are in this session's own.
+
+## Addendum 521 — `I25 HC-DUPLICATE-ORDERS` BUILT: **654 open work orders were 100 conditions**, one of them filed 121 times under dated ids before the ids were made stable; the duplicates are superseded by a recorded act, nothing is deleted, and the open count is now the count of conditions (2026-10-03)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3)
+
+Until HC-39a (2026-09-25) a finding's id carried the run day, so the same
+condition was a new finding every night and a new work order every night.
+The ids are stable now and nothing new is duplicated — two orders were cut on
+2026-10-01 — but the pile stood: measured today by the store's own rule (the
+last row per order id is its state), **654 open orders, 100 distinct
+conditions**; the three replay opportunities alone 121, 112 and 112 times. A
+queue of 654 where 554 are the same thing said again cannot be read, and the
+new nightly questions of addenda 501–517 will add to it.
+
+### 2. WHAT WAS BUILT
+
+`scripts/supersede_duplicate_orders.py`. Two orders are the same CONDITION
+when their finding ids match once the old run-day prefix is removed and their
+lenses match. For each condition with more than one open order the newest is
+kept and each other is SUPERSEDED — a new row appended naming the order that
+stands for it, which every reader honours because every reader takes the last
+row. Nothing is rewritten or deleted. Idempotent; a record of what was
+superseded by what is under `artifacts/health_order_supersession_2026-10-03/`.
+
+Applied once: **654 open orders to 100.** The estate-level pin says the live
+store holds one open order per condition.
+
+### 3. LIMITS
+
+- `I24`'s three defects — locator freshness inverted, the WIP cap over
+  tonight's orders only, escalation receipts never becoming orders — are not
+  touched here and the row stays open.
+- The owner-tasks projection counts any row with status OPEN rather than the
+  last row per order; a superseded order with an older OPEN row may still
+  show there. Not this act's gap; noted for the reporting track.
+
+### 4. THE REGISTER
+
+`I25` BUILT.
+
+RULINGS: none raised. R-2 (close by recorded act, originals kept) applied.
+
+FILES. `scripts/supersede_duplicate_orders.py`,
+`tests/test_supersede_duplicate_orders.py` (new); the live work-order store;
+`artifacts/health_order_supersession_2026-10-03/`. Vault
+`05-build/open-items.md` row `I25`.
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,272 collected — 6,265 passed, 7 skipped, 0 failed.**
