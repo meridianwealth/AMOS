@@ -17,11 +17,22 @@ TWO READINGS PER FAULT, each from a record, never from an argument:
           live estate tonight. The tokens are printed so a match can be
           judged; a token match is a reading, not a proof.
 
-THE VERDICT, from the two:
-  CAUGHT          class CAUGHT fresh, and the live symptom raised
-  CLASS-CAUGHT    class CAUGHT fresh, no live receipt names it (the fault
-                  may be fixed, or this instance is not firing — say which
-                  the row's Status says)
+THE THIRD LEG (I42, R-24 (c), 2026-10-03): the TWIN — the benchmark's
+healthy twin of the class, planted beside the fault on the same seed. A
+class whose detector alarms on the twin too reads INDISCRIMINATE on the
+history, and that is a leg DISAGREEING with the other two: the checker
+"caught" the fault only in the way it catches everything. CAUGHT needs all
+three legs; the legs are printed per fault, and a disagreement is the
+finding, not an average.
+
+THE VERDICT, from the three:
+  CAUGHT          class CAUGHT fresh WITH its twin quiet, and the live symptom raised
+  CLASS-CAUGHT    class CAUGHT fresh with its twin quiet, no live receipt names it
+                  (the fault may be fixed, or this instance is not firing)
+  INDISCRIMINATE  the class's detector alarmed on the healthy twin too — the
+                  legs disagree; the finding is the detector, not the fault
+  TWO-LEGS        class CAUGHT fresh but the class has no twin on the record:
+                  two legs agree, the third is unmeasured — not CAUGHT
   SYMPTOM         a live receipt names it, the class not caught fresh
   MISSED          neither
   NOT-A-STORE     class K00 (prose / design / measured): no store carries it,
@@ -104,17 +115,20 @@ def tokens_of(row: Dict[str, str]) -> List[str]:
     return sorted(out)
 
 
-def newest_fresh_grade(history_path: str) -> Dict[str, Tuple[str, str, int]]:
-    """class -> (grade, run_on, seed) from the newest history row whose
-    fresh rows include the class."""
-    out: Dict[str, Tuple[str, str, int]] = {}
+def newest_fresh_grade(history_path: str) -> Dict[str, Tuple[str, str, int, bool]]:
+    """class -> (grade, run_on, seed, twinned) from the newest history row
+    whose fresh rows include the class. ``twinned`` is the third leg: the
+    healthy twin was planted beside the fault, so a CAUGHT grade says the
+    detector told them apart and INDISCRIMINATE says it did not."""
+    out: Dict[str, Tuple[str, str, int, bool]] = {}
     if not os.path.exists(history_path):
         return out
     rows = [json.loads(l) for l in open(history_path, encoding="utf-8") if l.strip()]
     for h in rows:                       # history is append-only: later wins
         for r in h.get("rows", []):
             if r.get("fresh"):
-                out[r["klass"]] = (r.get("grade", "?"), h.get("run_on", "?"), r.get("seed"))
+                out[r["klass"]] = (r.get("grade", "?"), h.get("run_on", "?"), r.get("seed"),
+                                   bool(r.get("twinned")))
     return out
 
 
@@ -143,27 +157,49 @@ def rescore(vault: str, on: str, repo: str = REPO) -> dict:
                 hits.append({"question_id": r["question_id"], "outcome": r["outcome"],
                              "checker": r.get("checker"), "named": named})
         grade = grades.get(k)
+        g = grade[0] if grade else None
+        twinned = bool(grade[3]) if grade else False
+        legs = {
+            "class": g or "unmeasured",
+            "live": f"{len(hits)} receipt(s) name it" if hits else "no live receipt names it",
+            "twin": ("quiet" if twinned and g in ("CAUGHT", "SHADOW", "MISSED", "NOTICED")
+                     else "ALARMED — the detector cannot tell the fault from its twin" if g == "INDISCRIMINATE"
+                     else "no twin on the record"),
+        }
         if k == "K00":
             verdict = "NOT-A-STORE"
-        elif grade and grade[0] in ("CAUGHT", "SHADOW") and hits:
+        elif g == "INDISCRIMINATE":
+            verdict = "INDISCRIMINATE"
+        elif g in ("CAUGHT", "SHADOW") and not twinned:
+            verdict = "TWO-LEGS"
+        elif g in ("CAUGHT", "SHADOW") and hits:
             verdict = "CAUGHT"
-        elif grade and grade[0] in ("CAUGHT", "SHADOW"):
+        elif g in ("CAUGHT", "SHADOW"):
             verdict = "CLASS-CAUGHT"
         elif hits:
             verdict = "SYMPTOM"
         else:
             verdict = "MISSED"
+        agreement = ("all three legs agree" if verdict == "CAUGHT" else
+                     "legs DISAGREE: the detector alarms on the healthy twin" if verdict == "INDISCRIMINATE" else
+                     "two legs, the twin unmeasured" if verdict == "TWO-LEGS" else
+                     "class and twin agree; the live leg is silent tonight" if verdict == "CLASS-CAUGHT" else
+                     "legs DISAGREE: live names it, the class is not caught" if verdict == "SYMPTOM" else
+                     "no leg catches it" if verdict == "MISSED" else "outside a store's reach")
         results.append({"fault": cl, "class": klass, "class_name": CLASSES.get(k, ("—",))[0],
-                        "fresh_grade": grade[0] if grade else None,
+                        "fresh_grade": g, "twinned": twinned, "legs": legs, "agreement": agreement,
                         "fresh_run": f"{grade[1]} seed {grade[2]}" if grade else None,
                         "tokens": toks, "live_hits": hits[:6], "verdict": verdict,
                         "status": row.get("Status", ""), "register_row": row.get("Register row", "")})
     tally = Counter(r["verdict"] for r in results)
     return {"on": on, "newest_nightly": newest, "faults": len(results), "tally": dict(tally),
-            "by_class_fresh": {k: v[0] for k, v in sorted(grades.items())}, "rows": results,
-            "basis": ("CLASS = benchmark newest fresh-seed grade per class (history.jsonl); "
-                      "LIVE = the newest nightly's non-GREEN receipts naming a token from the "
-                      "fault's Where cell; a token match is a reading, not a proof")}
+            "by_class_fresh": {k: v[0] for k, v in sorted(grades.items())},
+            "by_class_twinned": {k: v[3] for k, v in sorted(grades.items())}, "rows": results,
+            "basis": ("THREE LEGS (R-24 (c)): CLASS = benchmark newest fresh-seed grade per class "
+                      "(history.jsonl); TWIN = the healthy twin planted beside it was quiet "
+                      "(INDISCRIMINATE when it was not); LIVE = the newest nightly's non-GREEN "
+                      "receipts naming a token from the fault's Where cell. CAUGHT needs all "
+                      "three; a disagreement is the finding; a token match is a reading, not a proof")}
 
 
 def render_md(res: dict) -> str:
@@ -171,13 +207,13 @@ def render_md(res: dict) -> str:
              f"Newest nightly read: {res['newest_nightly']}. {res['faults']} faults. "
              f"Tally: {json.dumps(res['tally'], sort_keys=True)}", "",
              f"Basis: {res['basis']}", "",
-             "| Fault | Class | Fresh grade | Live receipt(s) naming it | Verdict |",
-             "|---|---|---|---|---|"]
+             "| Fault | Class | Leg 1: class (fresh seed) | Leg 2: twin | Leg 3: live receipt(s) | Verdict | Agreement |",
+             "|---|---|---|---|---|---|---|"]
     for r in res["rows"]:
         hits = "; ".join(f"{h['question_id']} {h['outcome']} ({', '.join(h['named'][:2])})"
                          for h in r["live_hits"][:3]) or "—"
         lines.append(f"| {r['fault']} | {r['class']} {r['class_name']} | {r['fresh_grade'] or '—'} "
-                     f"| {hits} | **{r['verdict']}** |")
+                     f"| {r['legs']['twin']} | {hits} | **{r['verdict']}** | {r['agreement']} |")
     return "\n".join(lines) + "\n"
 
 

@@ -66301,3 +66301,58 @@ one-line limit (the other session's, added tonight);
 `test_creation_reads_cost_block` on the other session's uncommitted edit to
 `scripts/loop_background.py`. Four tests added in `tests/test_fix_blast.py`.
 
+## Addendum 558 — `I42 HC-TRIANGULATED-RESCORE` BUILT: the fault re-score carries its third leg — the healthy twin — explicitly, CAUGHT needs all three, and a disagreement between legs is printed as the finding. **On the record of 2026-10-03: 20 faults with all three legs agreeing, 30 with class and twin agreeing and the live leg silent, 4 where the legs DISAGREE (live names it, the class is not caught), 7 no leg catches, 28 outside a store's reach; zero INDISCRIMINATE, zero TWO-LEGS** (2026-10-03)
+
+### 1. THE GAP, NAMED (R3) — R-24 (c)
+
+Addendum 544's re-score had two legs — the benchmark's fresh-seed grade
+for the fault's class and the newest nightly's receipts naming the fault —
+and called their agreement CAUGHT. A detector that alarms on everything
+agrees with both: it catches the fresh instance and it names the live
+one. The third leg is the healthy twin (I40): a class whose detector
+alarms on the twin as well reads INDISCRIMINATE on the history, and that is
+a leg disagreeing with the other two, not a third vote for CAUGHT.
+
+### 2. WHAT WAS BUILT — `scripts/rescore_fault_log.py`
+
+The history's `twinned` flag is read per class: CAUGHT requires the class
+CAUGHT with its twin quiet AND a live receipt; INDISCRIMINATE is its own
+verdict ("the finding is the detector, not the fault"); a class CAUGHT
+without a twin on the record reads TWO-LEGS, not CAUGHT. Each row carries
+`legs` (class, twin, live) and an `agreement` line; the markdown table
+shows the three legs side by side. `tests/test_rescore_three_legs.py` pins
+the verdict logic on planted histories and the live record's state.
+
+### 3. THE READING
+
+```
+all three legs agree                                     20
+class and twin agree; the live leg is silent tonight     30
+legs DISAGREE: live names it, the class is not caught     4   CL-08, CL-24, CL-81, CL-87
+no leg catches it                                         7
+outside a store's reach                                  28
+legs DISAGREE: the detector alarms on the twin            0
+two legs, the twin unmeasured                             0
+```
+
+The four disagreements are findings, each one of two things: a live
+receipt whose words contain the fault's token by coincidence (the token
+match is a reading, as the basis line says), or a live symptom caught by a
+mechanism the class's planter does not exercise. They are listed, not
+resolved; the 2026-10-04 re-run reads them against the first nightly on
+this code.
+
+### 4. THE REGISTER
+
+`I42` BUILT. Next: `I43` (proposal conformance), `I44` (the gate retrofit).
+
+RULINGS: R-24 (c) applied to faults; proposals are I43's.
+
+FILES. `scripts/rescore_fault_log.py`; `tests/test_rescore_three_legs.py`
+(new); `artifacts/health_rescore_2026-10-03/` (re-written with the three
+legs). Vault `05-build/open-items.md` row `I42`.
+
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,528 collected — 6,520 passed, 7 skipped, 1 failed** (the duplicate
+`## Addendum 535` heading, the other session's). Three tests added in
+`tests/test_rescore_three_legs.py`; no test edited.
