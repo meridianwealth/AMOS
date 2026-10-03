@@ -62853,6 +62853,41 @@ in place); `tests/test_band_bound_is_declared.py` (five pins added, two
 re-pointed, the module docstring corrected); `MILESTONE_LEDGER.md` (this
 addendum); vault `05-build/open-items.md` (`G33`).
 
+*Dated correction, 2026-10-03, same day, appended inside this addendum because
+it corrects this addendum's own claim:* **"four of five pins blind" was
+OVERSTATED, and the reason is a flaw in the break-test itself.**
+
+The plant harness ran **three test files** — the two I had just written plus
+`test_cost_abstain.py` — so a GREEN meant *"the files I CHOSE did not catch
+it"*, never *"nothing catches it"*. The full suite then failed on
+`tests/test_per_instrument_sample_dispersion.py`, a file the harness had
+omitted and which **does** pin the width arithmetic.
+
+Re-run with that file included: the first plant, *the refuted uniform
+correction is applied*, goes **RED with three failures**. It was never blind.
+The honest count is **THREE of five blind, not four** — the lower-bound
+declaration, the basis wording and the distinct-sample count, none of which any
+existing test asserted.
+
+**This is the narrowed-scope error a third time in two days**, and the pattern
+is now unmistakable:
+
+      a test scoped to the statuses that pass       (G09, the R6 invariant)
+      a plant scoped to one guard's own path        (G09, the zero-width band)
+      a BREAK-TEST scoped to the author's own files (here)
+
+Each time the scope was drawn around what the author had just written, and each
+time the defect sat outside it. **A break-test measures the pins it runs, so its
+file list is part of the claim** — the harness now carries that in a comment
+beside the list.
+
+Also corrected: the new basis string dropped the phrase *"not a sigma claim"*,
+which `test_differing_samples_give_half_the_observed_range` pins under R1 as
+*"the basis must not overclaim what a range at this n can support"*. The
+stronger LOWER BOUND wording did not make the weaker claim redundant — the
+existing pin was right to want both, and both are now there.
+
+
 ## Addendum 520 — `I06 HC-PLANT-LEAK` BUILT: a harness that sandboxes the creation loop's judge now moves EVERY path the loop binds, derived from the loop's own namespace — and the weekly cost-sensitivity run was the third such harness, moving only the pool (2026-10-03)
 
 ### 1. THE GAP, NAMED BEFORE THE BUILD (R3)
@@ -63365,3 +63400,89 @@ Vault `05-build/open-items.md` row `I09`.
 *Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
 **6,298 collected — 6,291 passed, 7 skipped, 0 failed.** Six tests added in
 `tests/test_health_read_attest.py`; no test edited.
+
+## Addendum 526 — `I11 HC-HARMONY-NIGHTLY` BUILT: the three-ledger reconciliation and the Make → Prove joint run nightly on the loops' own counts. **The live estate reconciles — 23 spawns = 14 registered + 9 rejected at intake + 0 lost** — and the joint's fourteen latencies are on record, measuring toward their own deadline; the three joints with no dated pair are SKIPPED with the missing record named (2026-10-03)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3)
+
+`adaptive_apex/health/checkers/harmony.py` owns the four joints and the
+reconciliation — *"spawns = registry rows = paper strategies + rejections;
+verdicts issued = ledger entries"* — and nothing called `reconcile` or
+`check_joint` from a live run. The HARMONY lens had one receipt a week:
+the direction re-run of a simulation. The v10 master says no lens is ever
+entirely weekly, and three loops that fire each other desynchronise at
+the joints while nothing counts.
+
+### 2. WHAT WAS BUILT
+
+`adaptive_apex/health/harmony_nightly.py`, five receipts a night:
+
+- **`SYS.reconcile`** from the real stores: spawns are the creation
+  loop's final passes (`bg_passes.jsonl`); registry rows are the tester
+  registry's rows of SPAWN origin — the hand-registered benchmark
+  `BH-ISUS-001` is named and set aside, never counted against the joint;
+  paper strategies are registry rows with a T2 status row; rejections are
+  the distinct spawn ids the tester's intake halted or settled as parked
+  (`loop_progress.jsonl`). In this estate a rejection happens at INTAKE,
+  before the registry, so the spec's first equality is read as *every
+  spawn is accounted for at the joint* — registered, rejected, or open —
+  and the terms are printed in the receipt. A spawn passed and neither
+  admitted nor halted is an OPEN hand-off: AMBER, named, its age printed.
+  The verdict equality has no ledger to count — the T2 status holds no
+  matured verdict — and is passed as equal-by-absence with that said in
+  the inputs note, never as a reconciling zero.
+- **`SYS.make_to_prove`**: each admitted spawn's latency, registry
+  `verified_on` minus the pass's `run_on`, kept once per id in
+  `harmony_joints.json`; the newest admission is the observation; the
+  deadline is MEASURED from the store's own p95 once twenty observations
+  exist (the estate's baseline floor, reused) and UNMEASURED before —
+  `check_joint`'s own rule, *measuring, not passing*.
+- **`SYS.look_to_make`, `SYS.prove_to_look`, `SYS.pay_to_prove`**: no
+  store carries a dated pair for them tonight (the fabric's hand-off rows
+  carry no spawn date; no matured verdict; no sign-off ledger). SKIPPED
+  with the missing record named. Part 1b of `receipt_findings` will file
+  each as an owed input after three nights — that is the rule working,
+  and the three records are the fabric and tester tracks' to add.
+
+### 3. THE FIRST MEASUREMENT
+
+**Reconciles.** 23 spawns; 14 in the registry, all 14 with a paper row;
+9 rejected at intake (one id halted and later admitted is counted once,
+as admitted); 0 open. Make → Prove latencies, 14 admissions, in days:
+0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 10 — the 10 is `S-BG-8878`,
+passed 2026-09-01 and registered 2026-09-11, the tester's first intake
+after a nine-day gap; the newest admission took one day. Six observations
+short of a deadline. The spec's *"within one tick"* is not yet a number
+here: the deadline will be the joint's own distribution, as H16's pattern
+and the ALIVE lens's rule have it, not an invented one.
+
+### 4. LIMITS
+
+- "Rejections" counts intake halts; a registered strategy later REFUSED at
+  T2 is registered and paper, not a rejection — the second equality holds
+  by construction on that reading, and the receipt's terms say so.
+- The joint store keeps each admission once; a re-registration under the
+  same id is not a second observation.
+- One joint of four is measured. The other three are not silent; they are
+  named absences.
+
+### 5. THE REGISTER
+
+`I11` BUILT.
+
+RULINGS: none raised. R-6b's floor applied to the joint deadline.
+
+FILES. `adaptive_apex/health/harmony_nightly.py`,
+`tests/test_health_harmony_nightly.py` (new); `scripts/run_health_checker.py`;
+`adaptive_apex/health/detector_changes.py`. Vault `05-build/open-items.md`
+row `I11`.
+
+*Dated note 2026-10-03, ratification of addendum 513's decay model:* Hussain, in session, on the
+decay approach ("is this approach break tested? yes or no" — yes): **"okay good ratified"**. The
+ratified formulation is addendum 513's THE DECAY MODEL, items (a)–(f) verbatim: the per-tier
+prior discount with its grade and source; the estate's own number as the deflated pooled ratio
+over passes with a window reserved before the family was chosen, refused below N 30 or H 500;
+the precision-weighted combination with the prior at its published standard error; Pénasse's
+correction and bump diagnostic on forward readings; JKP's κ shrinkage at τ 0.35 beside every raw
+Sharpe; and the hunt's decay constant and the look prior's discount held a priori until the
+pooled number exists. Nothing else in 513 changes standing by this note. CL-77 carries the same.
