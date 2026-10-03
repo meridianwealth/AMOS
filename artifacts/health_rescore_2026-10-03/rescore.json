@@ -1,0 +1,2794 @@
+{
+ "basis": "CLASS = benchmark newest fresh-seed grade per class (history.jsonl); LIVE = the newest nightly's non-GREEN receipts naming a token from the fault's Where cell; a token match is a reading, not a proof",
+ "by_class_fresh": {
+  "K01": "CAUGHT",
+  "K02": "MISSED",
+  "K03": "CAUGHT",
+  "K04": "CAUGHT",
+  "K05": "CAUGHT",
+  "K06": "CAUGHT",
+  "K07": "CAUGHT",
+  "K08": "MISSED",
+  "K09": "CAUGHT",
+  "K10": "CAUGHT",
+  "K11": "CAUGHT",
+  "K12": "CAUGHT",
+  "K13": "CAUGHT",
+  "K14": "MISSED",
+  "K15": "MISSED",
+  "K16": "CAUGHT"
+ },
+ "faults": 89,
+ "newest_nightly": "2026-10-02",
+ "on": "2026-10-03",
+ "rows": [
+  {
+   "class": "K07",
+   "class_name": "WRITTEN-NEVER-READ",
+   "fault": "CL-01",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "ALIVE",
+     "named": [
+      "judge"
+     ],
+     "outcome": "AMBER",
+     "question_id": "Q30.A1"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "judge",
+    "judge.py"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K01",
+   "class_name": "GATE-CANNOT-REJECT",
+   "fault": "CL-02",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "calculate",
+    "drawdown_limit",
+    "drawdown_limit.py",
+    "robustness_gate",
+    "robustness_gate.py"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K01",
+   "class_name": "GATE-CANNOT-REJECT",
+   "fault": "CL-03",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "robustness_gate",
+    "robustness_gate.py"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K03",
+   "class_name": "BUILT-NOT-CALLED",
+   "fault": "CL-04",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "regime_exit",
+    "regime_exit.py",
+    "runtime"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K00:prose",
+   "class_name": "—",
+   "fault": "CL-05",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "regime_forecast",
+    "regime_forecast.py",
+    "runtime"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K14",
+   "class_name": "JOIN-KEY-ORPHAN",
+   "fault": "CL-06",
+   "fresh_grade": "MISSED",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [],
+   "verdict": "MISSED"
+  },
+  {
+   "class": "K05",
+   "class_name": "TWO-OWNERS-DISAGREE",
+   "fault": "CL-07",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "compute",
+    "creation_score",
+    "creation_score.py"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K08",
+   "class_name": "OVERCOUNTED-SERIES",
+   "fault": "CL-08",
+   "fresh_grade": "MISSED",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "testing"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H35a.requirements"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "t1_paper",
+    "t1_paper.paper_running_score",
+    "t1_paper_run",
+    "t1_paper_run.py",
+    "testing"
+   ],
+   "verdict": "SYMPTOM"
+  },
+  {
+   "class": "K08",
+   "class_name": "OVERCOUNTED-SERIES",
+   "fault": "CL-09",
+   "fresh_grade": "MISSED",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "run_specifications",
+    "run_specifications.py"
+   ],
+   "verdict": "MISSED"
+  },
+  {
+   "class": "K04",
+   "class_name": "STALE-INPUT",
+   "fault": "CL-10",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "artifacts",
+    "breadth_series_raw",
+    "breadth_series_raw.csv",
+    "etf_volume_raw",
+    "etf_volume_raw.csv",
+    "leader_prices_raw",
+    "leader_prices_raw.csv",
+    "onchain_series_raw",
+    "onchain_series_raw.csv"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K03",
+   "class_name": "BUILT-NOT-CALLED",
+   "fault": "CL-11",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "EFFECTS",
+    "run_specifications",
+    "run_specifications.SINGLE"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K09",
+   "class_name": "RULED-NOT-BUILT",
+   "fault": "CL-12",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "governance"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H35a.scope"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "governance",
+    "ruling_register",
+    "ruling_register.py"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K00:measured",
+   "class_name": "—",
+   "fault": "CL-13",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-14",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "config",
+      "hunt_config"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G5.hunt_config"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "config"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H35a.scope"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "config",
+    "hunt_config",
+    "hunt_config.yaml",
+    "min_capture_toll_multiple"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K00:measured",
+   "class_name": "—",
+   "fault": "CL-15",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "robustness_gate",
+    "sample_sufficiency"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K15",
+   "class_name": "CONSERVATION-GAP",
+   "fault": "CL-16",
+   "fresh_grade": "MISSED",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "get_bars"
+   ],
+   "verdict": "MISSED"
+  },
+  {
+   "class": "K05",
+   "class_name": "TWO-OWNERS-DISAGREE",
+   "fault": "CL-17",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "check **G09 CP-FABRIC-COST** / **G20 CP-FX-JUDGE** first",
+   "status": "OPEN",
+   "tokens": [
+    "CLASS_COST",
+    "DEFAULT_COST",
+    "cost_registry",
+    "cost_registry.py",
+    "execution"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K00:measured",
+   "class_name": "—",
+   "fault": "CL-18",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "X07 GOV-Q1",
+   "status": "OPEN",
+   "tokens": [
+    "EFFECTS"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-19",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K01",
+   "class_name": "GATE-CANNOT-REJECT",
+   "fault": "CL-20",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K09",
+   "class_name": "RULED-NOT-BUILT",
+   "fault": "CL-21",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "— *(dated cross-reference 2026-09-29: depends on **CL-53**: the tier budget applies no split, so a re-ruling that ran would have nothing to act on)*",
+   "status": "OPEN",
+   "tokens": [
+    "edge_screen",
+    "edge_screen.py",
+    "spawnable=False"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K00:measured",
+   "class_name": "—",
+   "fault": "CL-22",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "edge_screen",
+    "edge_screen.py"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K03",
+   "class_name": "BUILT-NOT-CALLED",
+   "fault": "CL-23",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "EFFECTS",
+    "known_knowns",
+    "known_knowns.py",
+    "shape_family_map",
+    "shape_family_map.py"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K02",
+   "class_name": "CONSTANT-FIELD",
+   "fault": "CL-24",
+   "fresh_grade": "MISSED",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/availability_v"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/certified_hold"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/cost_coverage."
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/data_profile.p"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/departures.py"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/handoff.py"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "prospecting",
+    "spawn_priors",
+    "spawn_priors.py",
+    "targeting_table",
+    "targeting_table.json"
+   ],
+   "verdict": "SYMPTOM"
+  },
+  {
+   "class": "K09",
+   "class_name": "RULED-NOT-BUILT",
+   "fault": "CL-25",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "0"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.reconcile"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "0"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-02-1"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "0"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-02-2"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "0"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-02-3"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "0"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-03-1"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "0"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-03-2"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "0",
+    "0.75",
+    "dated",
+    "dev_n",
+    "walk_forward",
+    "walk_forward.py"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K07",
+   "class_name": "WRITTEN-NEVER-READ",
+   "fault": "CL-26",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "judge_survivor",
+    "run_specifications",
+    "run_specifications.py",
+    "walk_forward_score"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K03",
+   "class_name": "BUILT-NOT-CALLED",
+   "fault": "CL-27",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "judge_survivor",
+    "pbo",
+    "pbo.py"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K03",
+   "class_name": "BUILT-NOT-CALLED",
+   "fault": "CL-28",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "judge_survivor",
+    "monte_carlo",
+    "monte_carlo.py",
+    "signal_permutation"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-29",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "judge_survivor",
+    "mc_cell_prediction",
+    "mc_cell_prediction.py"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K05",
+   "class_name": "TWO-OWNERS-DISAGREE",
+   "fault": "CL-30",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "KU_HYPS",
+    "SHAPE_TO_FAMILY",
+    "shape-family-map-1",
+    "shape=",
+    "shape_family_map",
+    "shape_family_map.py",
+    "spawn"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K00:measured",
+   "class_name": "—",
+   "fault": "CL-31",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "X07 GOV-Q1",
+   "status": "OPEN",
+   "tokens": [
+    "EFFECTS",
+    "KU_HYPS",
+    "shape_family_map",
+    "shape_family_map.SHAPE_TO_FAMILY"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-32",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-33",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "PROHIBITED_INSTRUMENT_TYPES",
+    "admission",
+    "admission.py",
+    "authority_signoff",
+    "authority_signoff.json",
+    "compliance",
+    "sharia",
+    "sharia.py"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-34",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "governance"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H35a.scope"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "cell_prediction"
+     ],
+     "outcome": "AMBER",
+     "question_id": "item5.cell_predictions"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "cell_prediction",
+    "cell_prediction.py",
+    "detection_power",
+    "edge_screen",
+    "edge_screen.py",
+    "governance",
+    "hypothesis",
+    "hypothesis_registry",
+    "hypothesis_registry.py",
+    "k_eff"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-35",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "trial_clustering",
+    "trial_clustering.py"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K06",
+   "class_name": "RECORD-CANNOT-REPLAY",
+   "fault": "CL-36",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "robustness_gate",
+    "robustness_gate.py"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K05",
+   "class_name": "TWO-OWNERS-DISAGREE",
+   "fault": "CL-37",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "need"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/health/data_need.py"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "need"
+     ],
+     "outcome": "AMBER",
+     "question_id": "cost.drift"
+    },
+    {
+     "checker": "CORRECT",
+     "named": [
+      "flips"
+     ],
+     "outcome": "RED",
+     "question_id": "Q34.C1"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "completed_trades",
+    "flips",
+    "minimum_trades=30",
+    "need",
+    "pilot_test",
+    "pilot_test.run_pilot",
+    "posmap",
+    "trips_bar",
+    "trips_per_bar=trips_bar",
+    "window_bars_for"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K08",
+   "class_name": "OVERCOUNTED-SERIES",
+   "fault": "CL-38",
+   "fresh_grade": "MISSED",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "pilot_test",
+    "pilot_test._count_round_trips"
+   ],
+   "verdict": "MISSED"
+  },
+  {
+   "class": "K01",
+   "class_name": "GATE-CANNOT-REJECT",
+   "fault": "CL-39",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "\"research_only\"",
+    "data_gate",
+    "data_gate.py",
+    "data_gate_record",
+    "else",
+    "evaluate",
+    "tradeable="
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K07",
+   "class_name": "WRITTEN-NEVER-READ",
+   "fault": "CL-40",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "bg_data_gate",
+    "bg_data_gate.json",
+    "data_gate",
+    "data_gate.py",
+    "waiver=True"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-41",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "MIN_HISTORY_BARS",
+    "compliance",
+    "data_gate",
+    "data_gate.py",
+    "deflated_sharpe",
+    "deflated_sharpe.minimum_track_record_length",
+    "pilot_test",
+    "pilot_test.window_bars_for",
+    "shortlist",
+    "shortlist.py"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K03",
+   "class_name": "BUILT-NOT-CALLED",
+   "fault": "CL-42",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "— *(dated cross-reference 2026-09-29: the four aux families' specific gap is **CL-11**; the ensemble route is **CL-51**; the regime-conditioned route is **CL-52**)*",
+   "status": "OPEN",
+   "tokens": [
+    "spawn",
+    "spawn.py"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K06",
+   "class_name": "RECORD-CANNOT-REPLAY",
+   "fault": "CL-43",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "creation_feedback",
+    "creation_feedback.tier_rerule",
+    "hunt_allocation",
+    "lab-found",
+    "mechanism-cited",
+    "origin",
+    "origin_reference",
+    "spawn",
+    "spawn.py"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-44",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "EFFECTS",
+    "hull_ma",
+    "ma_cross",
+    "ma_crossover",
+    "macd",
+    "regime_weight_test",
+    "seasonality",
+    "spec_ensemble",
+    "spec_ensemble.triple_barrier_exit",
+    "ts_momentum"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K09",
+   "class_name": "RULED-NOT-BUILT",
+   "fault": "CL-45",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "rs"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G5.instrument_universe"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "rs"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G5.hunt_config"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "rs"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G5.market_cache"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "rs"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G5.regime_dials"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "rs"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G5.universe_graph"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "rs"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G5.envelope"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "amos_creation_loop_v21",
+    "amos_creation_loop_v21.yaml",
+    "candidate",
+    "family_conventions",
+    "family_conventions.fit",
+    "rs",
+    "rs.GRIDS[family][1]"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-46",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/availability_v"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/certified_hold"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/cost_coverage."
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/data_profile.p"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/departures.py"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/handoff.py"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "PresenceRecord",
+    "attention_order",
+    "bucket_odds_v1",
+    "bucket_odds_v1.json",
+    "family",
+    "hunt_plan",
+    "instrument",
+    "n_attempts",
+    "n_hits",
+    "presence",
+    "presence.py",
+    "present",
+    "prior_order",
+    "prospecting",
+    "tier"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K05",
+   "class_name": "TWO-OWNERS-DISAGREE",
+   "fault": "CL-47",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "event"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-02-2"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "event"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-03-3"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "event"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-04-2"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "event"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-05-3"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "event"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-06-2"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "event"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-07-1"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "06-reference",
+    "cross_sectional",
+    "edge_screen",
+    "edge_screen.py",
+    "event",
+    "family_mechanism",
+    "family_mechanism.py",
+    "glossary",
+    "glossary.md",
+    "hypothesis",
+    "origin=\"mechanism-cited\"",
+    "spawn",
+    "spawn.py",
+    "time_series"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K07",
+   "class_name": "WRITTEN-NEVER-READ",
+   "fault": "CL-48",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "loop_state"
+     ],
+     "outcome": "AMBER",
+     "question_id": "item5.cell_predictions"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "creation_feedback",
+    "creation_feedback.tier_rerule",
+    "family_fade",
+    "hunt_allocation",
+    "hunt_allocation.py",
+    "hunt_arm_rates_measured",
+    "hunt_arm_rates_measured.json",
+    "loop_state",
+    "proposal_decide",
+    "proposal_decide.py",
+    "shadow_proposals"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K06",
+   "class_name": "RECORD-CANNOT-REPLAY",
+   "fault": "CL-49",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "CreationScore",
+    "CreationScore.sharpe",
+    "cagr",
+    "creation_score",
+    "creation_score.py",
+    "deflated_sharpe",
+    "drawdown_limit",
+    "drawdown_limit.py",
+    "exact_recovery_bars",
+    "judge_survivor",
+    "kurtosis",
+    "maxdd",
+    "measure_strategy_metrics",
+    "measure_strategy_metrics.py",
+    "retdd",
+    "skewness",
+    "stab",
+    "time_under_water_limit_bars",
+    "trades"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K07",
+   "class_name": "WRITTEN-NEVER-READ",
+   "fault": "CL-50",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "rs"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G5.instrument_universe"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "rs"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G5.hunt_config"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "rs"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G5.market_cache"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "rs"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G5.regime_dials"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "rs"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G5.universe_graph"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "rs"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G5.envelope"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "Strategy-Intake-Feasibility-Checklist",
+    "Strategy-Intake-Feasibility-Checklist.md",
+    "amos_creation_loop_v21",
+    "amos_creation_loop_v21.yaml",
+    "candidate",
+    "family_conventions",
+    "family_conventions.forward_feedback",
+    "rs",
+    "rs.GRIDS[family][1]",
+    "validate"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K03",
+   "class_name": "BUILT-NOT-CALLED",
+   "fault": "CL-51",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "with"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/health/allocator_learning."
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "with"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/health/closure_chain.py"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "with"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/health/component_implement"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "with"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/health/creation_funnel.py"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "with"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/health/data_need.py"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "with"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/health/deferral.py"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "\"strategy",
+    "[pilot_test",
+    "[spec_ensemble",
+    "amos_creation_loop_v21",
+    "amos_creation_loop_v21.yaml",
+    "averaged",
+    "candidate",
+    "judge_survivor",
+    "pass]",
+    "regime_weight_test",
+    "rule\"]",
+    "spec_ensemble",
+    "spec_ensemble.py",
+    "with"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K03",
+   "class_name": "BUILT-NOT-CALLED",
+   "fault": "CL-52",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "ALIVE",
+     "named": [
+      "judge"
+     ],
+     "outcome": "AMBER",
+     "question_id": "Q30.A1"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "\"equity",
+    "[regime_weight_test",
+    "benchmark",
+    "controls\"]",
+    "curves",
+    "judge",
+    "regime_weight_test",
+    "regime_weight_test.py",
+    "run_nested_test"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K07",
+   "class_name": "WRITTEN-NEVER-READ",
+   "fault": "CL-53",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "hunt_allocation",
+    "hunt_allocation.py",
+    "tier_budget"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K09",
+   "class_name": "RULED-NOT-BUILT",
+   "fault": "CL-54",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "— *(dated cross-reference 2026-09-29: no trigger while **CL-39** keeps station 1 record-only; route 1 (width) is the pooled fit of **CL-45**, route 3 (bar size) is **CL-16**)*",
+   "status": "OPEN",
+   "tokens": [
+    "\"knock",
+    "REMEDY_ROUTES",
+    "[not_ready_remedy",
+    "again\"]",
+    "data_gate",
+    "data_gate.py",
+    "not_ready_remedy"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K16",
+   "class_name": "SLOT-NEVER-FILLED",
+   "fault": "CL-55",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "register"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H35a.scope"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "register"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H35a.requirements"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "register"
+     ],
+     "outcome": "AMBER",
+     "question_id": "item5.cell_predictions"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "\"label",
+    "POOL",
+    "Trial",
+    "[regime_detect",
+    "edge_screen",
+    "edge_screen.py",
+    "episode\"]",
+    "joins",
+    "pilot_test",
+    "pilot_test.py",
+    "regime_label",
+    "register",
+    "spawn",
+    "spawn.py",
+    "trial_registry",
+    "trial_registry.py"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K02",
+   "class_name": "CONSTANT-FIELD",
+   "fault": "CL-56",
+   "fresh_grade": "MISSED",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "\"weights",
+    "[edge_map",
+    "shape\"]",
+    "spawn",
+    "spawn.py",
+    "w_form"
+   ],
+   "verdict": "MISSED"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-57",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "cost"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/cost_coverage."
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "testing"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H35a.requirements"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "cost"
+     ],
+     "outcome": "AMBER",
+     "question_id": "cost.drift"
+    }
+   ],
+   "register_row": "**F04 CP-SURV-1, F05 CP-SURV-2** (the survivorship-free universe it needs: 0 departures across 19,280 node-observations, *\"the field a survivorship correction reads is a CONSTANT\"*)",
+   "status": "OPEN",
+   "tokens": [
+    "06-reference",
+    "aligned_series_replay",
+    "aligned_series_replay.py",
+    "cost",
+    "last_date",
+    "replay",
+    "run_specifications",
+    "run_specifications.py",
+    "single_returns",
+    "start_after",
+    "step_paper",
+    "strategy-run-order",
+    "strategy-run-order.md",
+    "t1_paper",
+    "t1_paper.py",
+    "testing"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-58",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "CL-28, CL-29, F04/F05",
+   "status": "OPEN",
+   "tokens": [
+    "aligned_series_replay",
+    "aligned_series_replay.py",
+    "data_gate",
+    "mc_cell_prediction",
+    "mc_cell_prediction.py",
+    "monte_carlo",
+    "monte_carlo.signal_permutation",
+    "parameter_store",
+    "regime_estimator",
+    "regime_estimator.filtered_labels",
+    "replay",
+    "step_paper"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-59",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [
+    {
+     "checker": "ARCHITECTURE",
+     "named": [
+      "MILESTONE_LEDGER",
+      "MILESTONE_LEDGER.md"
+     ],
+     "outcome": "RED",
+     "question_id": "ARCH.append_only.MILESTONE_LEDGER.md"
+    }
+   ],
+   "register_row": "CL-25, CL-27, CL-07, CP-RELOOK (register G23)",
+   "status": "OPEN",
+   "tokens": [
+    "MILESTONE_LEDGER",
+    "MILESTONE_LEDGER.md",
+    "holdout",
+    "holdout.py",
+    "holdout_is_lab_unseen",
+    "trial_registry",
+    "trial_registry.py"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K06",
+   "class_name": "RECORD-CANNOT-REPLAY",
+   "fault": "CL-60",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "CL-18, CL-45, CL-51, CL-57",
+   "status": "OPEN",
+   "tokens": [
+    "break_five_arms",
+    "break_five_arms.py",
+    "break_partial_pooling",
+    "break_partial_pooling.py",
+    "break_pit_replay",
+    "break_pit_replay.py",
+    "collin",
+    "collin.py"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K10",
+   "class_name": "TORN-RECORD",
+   "fault": "CL-61",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "os"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/health/closure_chain.py"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "os"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/availability_v"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "os"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/certified_hold"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "os"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/cost_coverage."
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "os"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/data_profile.p"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "os"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/departures.py"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "_eodhd_intraday",
+    "asset_access",
+    "asset_access.py",
+    "cached[-1][0][",
+    "data_vendors",
+    "fetched_on=",
+    "get_bars",
+    "get_daily",
+    "get_daily_ohlcv",
+    "market_data",
+    "market_data.py",
+    "os",
+    "os.replace",
+    "path",
+    "path.write_text",
+    "provenance",
+    "provenance.json",
+    "refresh",
+    "testing"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K11",
+   "class_name": "TIME-NOT-THE-DATAS",
+   "fault": "CL-62",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "date"
+     ],
+     "outcome": "AMBER",
+     "question_id": "cost.drift"
+    }
+   ],
+   "register_row": "CL-57, CL-58",
+   "status": "OPEN",
+   "tokens": [
+    "aligned_series_replay",
+    "aligned_series_replay.py",
+    "cached[-1]",
+    "date",
+    "date.fromisoformat",
+    "fetched_on",
+    "market_data",
+    "market_data.get_daily",
+    "replay",
+    "today"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K12",
+   "class_name": "REPEAT-FAILURE-NO-MEMORY",
+   "fault": "CL-63",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "testing"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H35a.requirements"
+    }
+   ],
+   "register_row": "(live-path rows, other session)",
+   "status": "OPEN",
+   "tokens": [
+    "creation_feedback",
+    "creation_feedback.py",
+    "evidence_sizing",
+    "evidence_sizing.py",
+    "live_lifecycle",
+    "live_lifecycle.py",
+    "runtime",
+    "testing"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K10",
+   "class_name": "TORN-RECORD",
+   "fault": "CL-64",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "CL-61, CL-62, CL-63; addendum 447",
+   "status": "OPEN",
+   "tokens": [
+    "EVENTS",
+    "adjusted_close",
+    "data_snapshot_hash",
+    "data_vendors",
+    "get_daily",
+    "market_data",
+    "market_data.py",
+    "order_race_harness",
+    "order_race_harness.py",
+    "runtime",
+    "trial_registry",
+    "trial_registry.py"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K00:measured",
+   "class_name": "—",
+   "fault": "CL-65",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "CL-07, CL-13, CL-14, CL-18, CL-20, CL-45, CL-51, CL-57",
+   "status": "OPEN",
+   "tokens": [
+    "artifacts",
+    "deflated_sharpe",
+    "hansen_spa",
+    "mc_discrimination",
+    "mc_discrimination.json",
+    "mc_discrimination.py"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K12",
+   "class_name": "REPEAT-FAILURE-NO-MEMORY",
+   "fault": "CL-66",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "Exception",
+    "data_vendors",
+    "except",
+    "http_client",
+    "http_client.py",
+    "market_data",
+    "market_data.py",
+    "response_taxonomy",
+    "response_taxonomy.py",
+    "urllib"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K12",
+   "class_name": "REPEAT-FAILURE-NO-MEMORY",
+   "fault": "CL-67",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "referred: testing engine fault log; addendum 449",
+   "status": "OPEN",
+   "tokens": [
+    "RuntimeError",
+    "_mark_adapter_unhealthy",
+    "_private_request",
+    "apex_harness_m11",
+    "apex_harness_m11.py",
+    "contracts",
+    "execution",
+    "live_bot",
+    "live_bot.py",
+    "live_kraken_adapter",
+    "live_kraken_adapter.py",
+    "order_rejection",
+    "order_rejection.py",
+    "order_tagging",
+    "order_tagging.py",
+    "process_symbol",
+    "reconciliation_required",
+    "runtime",
+    "scenarios",
+    "submit_order"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K00:measured",
+   "class_name": "—",
+   "fault": "CL-68",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "testing"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H35a.requirements"
+    }
+   ],
+   "register_row": "referred: testing engine fault log; addenda 293, 448",
+   "status": "OPEN",
+   "tokens": [
+    "--interval-seconds",
+    "3600",
+    "loop_tester",
+    "loop_tester.py",
+    "promotion_judge",
+    "promotion_judge.py",
+    "shortfall_ci_gate",
+    "testing"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K06",
+   "class_name": "RECORD-CANNOT-REPLAY",
+   "fault": "CL-69",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "import"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H35a.requirements"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "loop_state"
+     ],
+     "outcome": "AMBER",
+     "question_id": "item5.cell_predictions"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "bg_failures",
+    "bg_failures.jsonl",
+    "bg_passes",
+    "bg_passes.jsonl",
+    "bg_progress",
+    "bg_progress.jsonl",
+    "bg_run",
+    "bg_run.log",
+    "flush=True",
+    "import",
+    "logging",
+    "loop_state",
+    "outcome",
+    "print",
+    "refusal}",
+    "strategy_id",
+    "{cell"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K06",
+   "class_name": "RECORD-CANNOT-REPLAY",
+   "fault": "CL-70",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "open"
+     ],
+     "outcome": "AMBER",
+     "question_id": "item5.cell_predictions"
+    }
+   ],
+   "register_row": "referred: testing engine fault log; addendum 450; open item #30",
+   "status": "OPEN",
+   "tokens": [
+    "DecisionJournal",
+    "KNOWN_GAPS",
+    "artifacts",
+    "contracts",
+    "decisions",
+    "decisions.jsonl",
+    "live",
+    "live_bot",
+    "live_bot.py",
+    "open",
+    "order_tagging",
+    "order_tagging.py",
+    "restart_recovery",
+    "restart_recovery.py",
+    "runtime",
+    "save"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K00:venue",
+   "class_name": "—",
+   "fault": "CL-71",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "reconcile"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.reconcile"
+    }
+   ],
+   "register_row": "referred: testing engine fault log; addenda 447, 451; open items #12/#14 (`reconcile.py` unwired), #30",
+   "status": "OPEN",
+   "tokens": [
+    "LiveAdapterBase",
+    "LiveBot",
+    "LiveBot.reconcile",
+    "RECONCILE_FAILED",
+    "cancel_order",
+    "cancel_orders_for_suspended",
+    "capital_state",
+    "capital_state.py",
+    "execution",
+    "get_account_snapshot",
+    "get_open_positions",
+    "list_open_orders",
+    "live_adapter_base",
+    "live_adapter_base.py",
+    "live_bot",
+    "live_bot.py",
+    "live_factory",
+    "live_factory.py",
+    "live_kraken_adapter",
+    "live_kraken_adapter.py",
+    "position_book",
+    "reconcile",
+    "reconcile.py",
+    "reconciler",
+    "reconciler.py",
+    "runtime"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K11",
+   "class_name": "TIME-NOT-THE-DATAS",
+   "fault": "CL-72",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "date"
+     ],
+     "outcome": "AMBER",
+     "question_id": "cost.drift"
+    }
+   ],
+   "register_row": "CL-62, CL-61, CL-69, addenda 448, 452; R-TB-3",
+   "status": "OPEN",
+   "tokens": [
+    "\"ts\"",
+    "STALENESS_DETECTED",
+    "aligned_series_replay",
+    "aligned_series_replay.py",
+    "data_integrity",
+    "data_integrity.py",
+    "data_vendors",
+    "date",
+    "date.fromisoformat",
+    "date.today",
+    "execution",
+    "fetched_on",
+    "get_latest_market_event",
+    "live_kraken_adapter",
+    "live_kraken_adapter.py",
+    "market_data",
+    "market_data.py",
+    "replay",
+    "runtime",
+    "today"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K00:venue",
+   "class_name": "—",
+   "fault": "CL-73",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "referred: testing engine fault log; CL-71, CL-67; addenda 447, 449, 451, 452",
+   "status": "OPEN",
+   "tokens": [
+    "SystemStatus",
+    "cancel_all_orders_after",
+    "cancel_order",
+    "execution",
+    "execution_probe",
+    "execution_probe.py",
+    "is_session_live",
+    "live_bot",
+    "live_bot.py",
+    "live_kraken_adapter",
+    "live_kraken_adapter.py",
+    "runtime",
+    "source_health",
+    "source_health.py"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-74",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [],
+   "register_row": "CL-23, CL-42, CL-75; addenda 130, 454, 459",
+   "status": "OPEN",
+   "tokens": [
+    "06-reference",
+    "EFFECTS",
+    "known_knowns",
+    "known_knowns.py",
+    "run_specifications",
+    "run_specifications.py",
+    "strategy-run-order",
+    "strategy-run-order.md"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-75",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/availability_v"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/certified_hold"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/cost_coverage."
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/data_profile.p"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/departures.py"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/handoff.py"
+    }
+   ],
+   "register_row": "CL-35, CL-45, CL-46, CL-74; addenda 459, 461",
+   "status": "OPEN",
+   "tokens": [
+    "bucket_admission",
+    "bucket_admission.py",
+    "judge_survivor",
+    "prospecting",
+    "testing",
+    "trial_clustering",
+    "trial_clustering.py"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K00:measured",
+   "class_name": "—",
+   "fault": "CL-76",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/availability_v"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/certified_hold"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/cost_coverage."
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/data_profile.p"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/departures.py"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/handoff.py"
+    }
+   ],
+   "register_row": "CL-22, CL-45, CL-46, CL-74, CL-75; addenda 464, 469; P-R33, P-R35",
+   "status": "OPEN",
+   "tokens": [
+    "edge_screen",
+    "edge_screen.py",
+    "fresh_screen",
+    "fresh_screen.py",
+    "light_scan",
+    "light_scan.py",
+    "m_off",
+    "m_on",
+    "open_screen",
+    "presence_records",
+    "presence_records.json",
+    "present",
+    "prospecting",
+    "shape_family_map",
+    "shape_family_map.py"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-77",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "loop_state"
+     ],
+     "outcome": "AMBER",
+     "question_id": "item5.cell_predictions"
+    }
+   ],
+   "register_row": "CL-21, CL-22, CL-24, CL-42, CL-48, CL-76; addenda 481, 486, 489, 492; R-CL-14, R-CL-30, CP-RELOOK",
+   "status": "OPEN",
+   "tokens": [
+    "EFFECTS",
+    "bg_tier_rerule",
+    "bg_tier_rerule.json",
+    "edge_screen",
+    "edge_screen.py",
+    "hunt_allocation",
+    "hunt_allocation.py",
+    "hunt_plan",
+    "loop_state",
+    "shape_family_map",
+    "shape_family_map.py",
+    "spawn_priors",
+    "spawn_priors.py"
+   ],
+   "verdict": "NOT-A-STORE"
+  },
+  {
+   "class": "K16",
+   "class_name": "SLOT-NEVER-FILLED",
+   "fault": "CL-78",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "register"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H35a.scope"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "register"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H35a.requirements"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "register"
+     ],
+     "outcome": "AMBER",
+     "question_id": "item5.cell_predictions"
+    }
+   ],
+   "register_row": "I18 HC-BLANK-FIELD",
+   "status": "OPEN",
+   "tokens": [
+    "cluster_id",
+    "register",
+    "reporting",
+    "scorecard_writer",
+    "scorecard_writer.py",
+    "trial_registry",
+    "trial_registry.py"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K06",
+   "class_name": "RECORD-CANNOT-REPLAY",
+   "fault": "CL-79",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "I17 HC-VERDICT-REPLAY",
+   "status": "OPEN",
+   "tokens": [
+    "kill_criteria",
+    "kill_criteria.py",
+    "robustness_gate",
+    "robustness_gate.py",
+    "strategy_testing",
+    "threshold=1",
+    "threshold=1.0",
+    "value=kc1_ratio"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K02",
+   "class_name": "CONSTANT-FIELD",
+   "fault": "CL-80",
+   "fresh_grade": "MISSED",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "_derive_tier",
+    "origin=\"mechanism-cited\"",
+    "spawn",
+    "spawn.py"
+   ],
+   "verdict": "MISSED"
+  },
+  {
+   "class": "K02",
+   "class_name": "CONSTANT-FIELD",
+   "fault": "CL-81",
+   "fresh_grade": "MISSED",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "tier"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H42.dependency_growth"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "\"known_unknown\"",
+    "FABER_HYP",
+    "KU_HYPS",
+    "citation",
+    "eff_name",
+    "else",
+    "known_knowns",
+    "known_knowns.by_name",
+    "tier"
+   ],
+   "verdict": "SYMPTOM"
+  },
+  {
+   "class": "K14",
+   "class_name": "JOIN-KEY-ORPHAN",
+   "fault": "CL-82",
+   "fresh_grade": "MISSED",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "head",
+    "head.split",
+    "hunt_allocation",
+    "hunt_allocation.py",
+    "hunt_iv",
+    "refusal_key",
+    "vendor_for_symbol"
+   ],
+   "verdict": "MISSED"
+  },
+  {
+   "class": "K11",
+   "class_name": "TIME-NOT-THE-DATAS",
+   "fault": "CL-83",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "I22 HC-FRESHNESS-WIRE",
+   "status": "OPEN",
+   "tokens": [
+    "b[4]",
+    "data_vendors",
+    "float",
+    "market_data",
+    "market_data.py",
+    "series",
+    "series.append"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K04",
+   "class_name": "STALE-INPUT",
+   "fault": "CL-84",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/availability_v"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/certified_hold"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/cost_coverage."
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/data_profile.p"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/departures.py"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "prospecting"
+     ],
+     "outcome": "AMBER",
+     "question_id": "CAP.G8.adaptive_apex/prospecting/handoff.py"
+    }
+   ],
+   "register_row": "I03 HC-STALE-INPUT",
+   "status": "OPEN",
+   "tokens": [
+    "monitors",
+    "monitors.py",
+    "prospecting",
+    "universe_u-2026-09-04",
+    "universe_u-2026-09-04.json"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K10",
+   "class_name": "TORN-RECORD",
+   "fault": "CL-85",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "I06 HC-PLANT-LEAK",
+   "status": "OPEN",
+   "tokens": [
+    "\"bg_regime_lag_live",
+    "\"bg_regime_lag_live.json\"",
+    "LIVE_LAG",
+    "STATE",
+    "lb",
+    "lb.POOL",
+    "lb.STATE",
+    "plant_strategies",
+    "plant_strategies.py"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K13",
+   "class_name": "DAEMON-RUNS-OLD-CODE",
+   "fault": "CL-86",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "governance"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H35a.scope"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "import",
+      "scripts"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H35a.requirements"
+    }
+   ],
+   "register_row": "I05 HC-CLOSURE-SCRIPTS",
+   "status": "OPEN",
+   "tokens": [
+    "\"adaptive_apex\"",
+    "FIRST_PARTY",
+    "governance",
+    "import",
+    "import_closure",
+    "import_closure.py",
+    "scripts",
+    "scripts.run_specifications"
+   ],
+   "verdict": "CAUGHT"
+  },
+  {
+   "class": "K15",
+   "class_name": "CONSERVATION-GAP",
+   "fault": "CL-87",
+   "fresh_grade": "MISSED",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "kc4_pool",
+      "kc4_pool.jsonl",
+      "trials"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-02-2"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "kc4_pool",
+      "kc4_pool.jsonl",
+      "trials"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-03-3"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "kc4_pool",
+      "kc4_pool.jsonl",
+      "trials"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-04-2"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "kc4_pool",
+      "kc4_pool.jsonl",
+      "trials"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-05-3"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "kc4_pool",
+      "kc4_pool.jsonl",
+      "trials"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-06-2"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "kc4_pool",
+      "kc4_pool.jsonl",
+      "trials"
+     ],
+     "outcome": "AMBER",
+     "question_id": "REPLAY.OPP-2026-09-07-1"
+    }
+   ],
+   "register_row": "—",
+   "status": "OPEN",
+   "tokens": [
+    "bg_failures",
+    "bg_failures.jsonl",
+    "bg_passes",
+    "bg_passes.jsonl",
+    "kc4_pool",
+    "kc4_pool.jsonl",
+    "loop_state",
+    "trials"
+   ],
+   "verdict": "SYMPTOM"
+  },
+  {
+   "class": "K05",
+   "class_name": "TWO-OWNERS-DISAGREE",
+   "fault": "CL-88",
+   "fresh_grade": "CAUGHT",
+   "fresh_run": "2026-10-03 seed 20261003",
+   "live_hits": [],
+   "register_row": "I07 (surfaced); the fix is the cost-sensitivity script's own",
+   "status": "OPEN",
+   "tokens": [
+    "cost_sensitivity",
+    "cost_sensitivity.py"
+   ],
+   "verdict": "CLASS-CAUGHT"
+  },
+  {
+   "class": "K00:design",
+   "class_name": "—",
+   "fault": "CL-89",
+   "fresh_grade": null,
+   "fresh_run": null,
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "testing"
+     ],
+     "outcome": "AMBER",
+     "question_id": "H35a.requirements"
+    },
+    {
+     "checker": "ARCHITECTURE",
+     "named": [
+      "MILESTONE_LEDGER",
+      "MILESTONE_LEDGER.md"
+     ],
+     "outcome": "RED",
+     "question_id": "ARCH.append_only.MILESTONE_LEDGER.md"
+    }
+   ],
+   "register_row": "CL-20, CL-63, CL-64, CL-72, CL-73, CL-86; addendum 536; the register row for the build order is to be issued by the register process (none yet)",
+   "status": "OPEN",
+   "tokens": [
+    "MILESTONE_LEDGER",
+    "MILESTONE_LEDGER.md",
+    "WATCH",
+    "WATCH.funnel_creation",
+    "alarms_this_cycle",
+    "already_alarmed",
+    "daemon_manager",
+    "daemon_manager.py",
+    "data_vendors",
+    "email",
+    "findings",
+    "findings.jsonl",
+    "freshness",
+    "freshness.py",
+    "full_assurance_report",
+    "full_assurance_report.txt",
+    "kill_switch",
+    "kill_switch.json",
+    "live_lifecycle",
+    "live_lifecycle.py",
+    "notify",
+    "owner_tasks",
+    "owner_tasks.py",
+    "pushover",
+    "receipt_findings",
+    "receipt_findings.py",
+    "reporting",
+    "risk_switches",
+    "risk_switches.py",
+    "runs",
+    "runs.jsonl",
+    "runtime",
+    "status",
+    "tasks",
+    "telegram",
+    "testing",
+    "watcher",
+    "watcher.py",
+    "whatsapp",
+    "work_orders",
+    "work_orders.jsonl"
+   ],
+   "verdict": "NOT-A-STORE"
+  }
+ ],
+ "tally": {
+  "CAUGHT": 20,
+  "CLASS-CAUGHT": 30,
+  "MISSED": 7,
+  "NOT-A-STORE": 28,
+  "SYMPTOM": 4
+ }
+}

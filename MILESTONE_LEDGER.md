@@ -65407,3 +65407,181 @@ failed**: the duplicate `## Addendum 535` heading (the other session's), and
 `tests/test_done_index.py` on this very row — which is the limitation above,
 now closed by the pin. The pin and the stale-claims test pass together
 (29 passed).
+
+## Addendum 543 — **THE BENCHMARK CAUGHT A BUG THE SUITE SHIPPED**: `I10`'s nightly wiring (addendum 523) called `ledger.rows()` on a `HarnessLedger` that has `receipts()`; every nightly since would have crashed at step 1. Found by the benchmark's unplanted control run, which runs the REAL nightly; fixed, pinned, and the stage-gate benchmark re-run (2026-10-03)
+
+### 1. WHAT HAPPENED
+
+The I29 stage gate began with a fresh benchmark run on everything built
+today. Its first act is a CONTROL run — the real `scripts/run_health_checker.py`
+in an unplanted copy of the estate — and it stopped:
+
+```
+the nightly did not run cleanly in an unplanted copy; nothing can be graded
+  File ".../run_health_checker.py", line 226, in main
+    _fa_new = record_false_alarms(run_on, ledger.rows())
+AttributeError: 'HarnessLedger' object has no attribute 'rows'
+```
+
+The patch that wired `I10` (addendum 523) wrote `ledger.rows()`; the ledger's
+reader is `receipts()`. Four full-suite runs passed over it (addenda 523–542)
+because no test executes the nightly's `main`; the step-1 code path exists
+only there. Had it reached 02:30, the nightly would have died before its
+first receipt, and the health estate would have been silent — the exact
+shape the fault log's K03/K12 rows describe, this time inside the checker.
+
+### 2. WHAT WAS DONE
+
+- `scripts/run_health_checker.py` line 226: `ledger.receipts()`.
+- `tests/test_health_nightly_attributes_resolve.py`: every `ledger.X(`,
+  `ladder.X(` and `board.X(` the runner writes must be an attribute of
+  `HarnessLedger`, `AuthorityLadder` or `HaltBoard`. Cheap, static, and it
+  fails on exactly this. The expensive half — executing the nightly's
+  `main` in a temporary copy inside the suite — is what the benchmark
+  already does and the suite does not; left as it is and named.
+- The benchmark re-run on seed 20261003 is the stage gate's evidence
+  (addendum below).
+
+### 3. WHAT IT SAYS
+
+Hussain's benchmark for this workstream was prospective: the next fault
+of each kind must be caught by the checker, not by him. The checker's own
+fault was caught by the checker's own benchmark on its first run after
+the build — before the nightly, before the user. That is the mechanism
+doing what it was built for, and it is also a fault the suite should have
+caught and did not; the pin closes the cheap half and says so.
+
+RULINGS: none raised.
+
+FILES. `scripts/run_health_checker.py`;
+`tests/test_health_nightly_attributes_resolve.py` (new).
+
+## Addendum 544 — `I29 HC-RESCORE`, R3's STAGE GATE: **the benchmark on a seed the checker had never seen catches 24 of 32 planted faults — twelve of sixteen classes, both instances each — up from 3 of 45 and one class of fifteen on 2026-10-02**, and every one of the 89 logged faults carries its re-score from the record: 20 CAUGHT, 30 CLASS-CAUGHT, 4 SYMPTOM, 7 MISSED, 28 not a store's to catch (2026-10-03)
+
+### 1. THE RULE THIS SERVES
+
+R3, verbatim: *"every scenario bearing on a mechanism built during a stage is
+re-scored before that stage is declared finished, and the result recorded
+whichever way it goes. A mechanism built and never re-scored is an assertion
+that the gap is closed, not evidence of it."* The stage is the
+health-visibility closure (register rows I01–I36, addenda 496–543). The
+scenarios are the fault log's 89 rows and the benchmark's sixteen classes.
+
+### 2. THE EVIDENCE — two records, no argument
+
+**The benchmark, seed 20261003, unseen** (`scripts/run_health_benchmark.py`,
+run after every build of the day, after the control run had first caught
+the nightly's own crash — addendum 543):
+
+```
+caught       K01 gate-cannot-reject · K03 built-not-called · K04 stale-input
+             K05 two-owners-disagree · K06 record-cannot-replay · K07 written-never-read
+             K09 ruled-not-built · K10 torn-record · K11 time-not-the-data's
+             K12 repeat-failure-no-memory · K13 daemon-runs-old-code · K16 slot-never-filled
+missed       K02 constant-field (by design: the generic rules were measured at 72%
+             false alarms and dropped; it runs on derived scopes only — addendum 496)
+             K08 overcounted-series · K14 join-key-orphan · K15 conservation-gap
+             (K14, K15: the store-relations rule establishes a relation after six
+             nights of candidates; the planted break has nothing to break against
+             until then — the design, stated at I20)
+noise        1 receipt differs between two unplanted runs
+```
+
+24 of 32 on the fresh seed; the detector gate adopts 25 changes and holds
+two in shadow (`I34b` row repeat, `I33` unwired-store liveness — their
+prospective bar not yet met, so they measure and cannot alarm).
+
+**The fault log, row by row** (`scripts/rescore_fault_log.py`, written to
+`artifacts/health_rescore_2026-10-03/`): each fault's CLASS reading (the
+benchmark's fresh grade for its class) and its LIVE reading (the newest
+nightly's non-GREEN receipts naming a token from the fault's own "Where"
+cell — printed, so the match can be judged; a token match is a reading, not
+a proof). The verdict is the pair:
+
+```
+CAUGHT         20   class caught fresh AND a live receipt names the fault
+CLASS-CAUGHT   30   class caught fresh, no live receipt names it tonight
+SYMPTOM         4   a live receipt names it, the class not caught fresh
+MISSED          7   neither — K02 ×2 (design), K08 ×2, K14 ×2, K15 ×1
+NOT-A-STORE    28   K00 (prose, design, measured): no store carries it
+```
+
+The LIVE reading is against the 2026-10-02 nightly — the last that ran
+before today's builds; the first nightly on this code is 2026-10-04 02:30,
+and the re-score is re-run then by the same script into its own dated
+directory. CLASS-CAUGHT is the honest middle: the checker catches a fresh
+instance of the kind, and this instance either is fixed (the row's Status
+says) or is not firing tonight.
+
+### 3. WHICH WAY IT WENT, PER R3
+
+- **Moved the verdict:** K01, K03, K04, K05, K06, K07, K09, K10, K11,
+  K12, K13, K16 — twelve classes from MISSED to CAUGHT on seeds never
+  seen. On 2026-10-02 morning the figure was one class of fifteen.
+- **Did not move, and that is the finding:** K08 (overcounted series: the
+  effective-N rule's instance is an argument inside a judge call, which no
+  store records — I30's persistence ask), K14 and K15 (six nightlies to
+  establish), K02 (dropped by measurement). Recorded, not built again on
+  the same reading.
+- **Found by the stage gate itself:** the nightly's own crash (addendum
+  543) — the benchmark's control run is the one place the real `main`
+  executes outside the 02:30 task.
+
+### 4. LIMITS
+
+- The LIVE half predates the code it grades; the 2026-10-04 re-run is the
+  reading that counts for the SYMPTOM and CAUGHT columns.
+- "Token from the Where cell" is a text match on backticked names; a fault
+  whose Where names only a line range has no token and reads by its class.
+- Two seeds (the fixed ratchet and the fresh) on one day; the per-class
+  table over days is what the history file accumulates.
+
+### 5. THE REGISTER
+
+`I29` BUILT. The health-visibility stage is DECLARED FINISHED on this
+evidence, whichever way each row went. Open in the workstream: `I30`
+(creation track), `I32` (charter track); the rulings R-1..R-22
+self-resolved under delegation await Hussain's confirm.
+
+RULINGS: none raised.
+
+FILES. `scripts/rescore_fault_log.py` (new);
+`artifacts/health_rescore_2026-10-03/`; `artifacts/health_benchmark/history.jsonl`
+(the seed-20261003 rows). Vault `05-build/open-items.md` row `I29`.
+
+*Dated note, 2026-10-03, same act — what the fresh seed moved, and the gate
+doing its job:* the seed-20261003 run REFUSED `I34b` (row repeat, claiming
+class K08) on `prospective_pass` — K08 was missed on the unseen seed — and
+`HC.row.repeat` had no shadow path, so the gate's own invariant
+(`test_what_the_gate_refuses_on_the_record_can_only_run_in_shadow`) failed
+in the suite. Built the path rather than loosening the claim:
+`row_integrity_receipts` takes `shadow=(question ids)` and writes an AMBER it
+would have raised as SKIPPED "SHADOW — would read AMBER"; the nightly caps
+each of the three row questions by membership in the refused set; `I34b` is
+marked `can_shadow`. The invariant test accepts the multi-question membership
+literal `"<q>" in in_shadow` beside the one-question `shadow="<q>" in
+in_shadow` — the claim ("the nightly must cap it") unchanged, the literal
+widened to the form a three-question receipt can take; 10 functions before
+and after. H68 as designed: a question that lost its prospective evidence
+measures in shadow until it earns it back.
+
+*Dated note, same day — the suite, run AFTER addenda 543 and 544 were appended
+and before the shadow path above:* **6,415 collected — 6,406 passed, 7
+skipped, 2 failed**: the duplicate `## Addendum 535` heading (the other
+session's) and the invariant above, closed by the shadow path. A second full
+run follows the fix.
+
+*Dated note, 2026-10-03, same day — the suite after the shadow path:* **6,415
+collected — 6,407 passed, 7 skipped, 1 failed** (the duplicate `## Addendum
+535` heading, the other session's).
+
+*Dated note, same day — two files committed late, found by a tracked-files
+check before this commit:* `adaptive_apex/health/grounded_live.py` and
+`tests/test_health_grounded_live.py` (I13, addendum 527) were never committed.
+The `git add` that named them sat in a shell chain that aborted on a helper's
+assertion; the follow-up commit (b50a7fe) staged only the ledger note, and the
+I14 commit (4471485) carried I13's edits to the runner and the gate without
+the module they import — HEAD's nightly imported a module HEAD did not have,
+while the working tree (which the daemons and every suite run read) had it.
+Committed with this act. Rule for the session memory: before every commit,
+every file the addendum's FILES line names must be tracked.

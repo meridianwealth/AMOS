@@ -223,7 +223,7 @@ def main() -> int:
     # ledger's trailing week — it was reset to zero at every load before.
     from adaptive_apex.health.false_alarms import (
         apply_to_ladder, false_alarm_receipt, record_false_alarms)
-    _fa_new = record_false_alarms(run_on, ledger.rows())
+    _fa_new = record_false_alarms(run_on, ledger.receipts())
     apply_to_ladder(ladder, run_on, _fa_new, recalls)
     receipts.append(false_alarm_receipt(run_on, _fa_new, ladder))
     receipts.append(CheckReceipt(
@@ -332,16 +332,23 @@ def main() -> int:
     # loops fill parses, a store recorded as never repeating does not
     # repeat, and no date is after the run day. The benchmark planted all
     # three and the nightly said nothing about any.
-    from adaptive_apex.health.row_integrity import row_integrity_receipts
-    receipts.extend(row_integrity_receipts(run_on))
-
-    # 6e. I33 HC-SNAPSHOT-FRESH (2026-10-02): every store no component is
-    # wired to, judged on the measured spacing between its own rewrites.
-    from adaptive_apex.health.store_liveness import store_liveness_receipt
     # A question the detector gate (H68, I21) has not adopted is asked in
     # shadow: it measures and may not alarm.
     from adaptive_apex.health.detector_changes import refused_questions
     in_shadow = set(refused_questions("."))
+    from adaptive_apex.health.row_integrity import row_integrity_receipts
+    _row_shadow = []
+    if "HC.row.parse" in in_shadow:
+        _row_shadow.append("HC.row.parse")
+    if "HC.row.repeat" in in_shadow:
+        _row_shadow.append("HC.row.repeat")
+    if "HC.row.future" in in_shadow:
+        _row_shadow.append("HC.row.future")
+    receipts.extend(row_integrity_receipts(run_on, shadow=tuple(_row_shadow)))
+
+    # 6e. I33 HC-SNAPSHOT-FRESH (2026-10-02): every store no component is
+    # wired to, judged on the measured spacing between its own rewrites.
+    from adaptive_apex.health.store_liveness import store_liveness_receipt
     receipts.append(store_liveness_receipt(
         run_on, now, shadow="HC.store_liveness" in in_shadow)[0])
 

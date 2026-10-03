@@ -48,7 +48,7 @@ from __future__ import annotations
 import json
 import os
 import re
-from typing import Dict, List, Optional, Tuple
+from typing import Sequence, Dict, List, Optional, Tuple
 
 from .ledger import CheckReceipt
 from .loop_stages import EXCLUDED_DATA_DIRS
@@ -138,7 +138,12 @@ def _load_state(health_root: str) -> dict:
 
 def row_integrity_receipts(run_on: str, root: str = ".",
                            health_root: Optional[str] = None,
-                           read_only: bool = False) -> List[CheckReceipt]:
+                           read_only: bool = False,
+                           shadow: Sequence[str] = ()) -> List[CheckReceipt]:
+    """``shadow`` (H68, 2026-10-03): the question ids the detector gate has
+    not adopted. A shadowed question still measures; an AMBER it would
+    have raised is written as SKIPPED "SHADOW — would read AMBER", so it
+    earns adoption on evidence and cannot alarm until it does."""
     health_root = health_root or os.path.join(root, "data", "health")
     state = _load_state(health_root)
     stores = row_stores(root)
@@ -209,11 +214,16 @@ def row_integrity_receipts(run_on: str, root: str = ".",
             outcome, detail = "GREEN", green
         if not stores:
             outcome, detail = "SKIPPED", "UNMEASURED — no row store found under data/"
+        if qid in shadow and outcome == "AMBER":
+            outcome, detail = "SKIPPED", (
+                "SHADOW — not adopted by the detector gate, so not raised; it "
+                "would read AMBER: " + detail)
         return CheckReceipt(
             run_on=run_on, checker=checker, component_no=50,
             component_label="Harness itself", question_id=qid, outcome=outcome,
             seed=None, inputs_note=f"{len(stores)} row stores under data/, "
-                                   f"{total} rows", detail=detail)
+                                   f"{total} rows" + ("; shadow" if qid in shadow else ""),
+            detail=detail)
 
     return [
         receipt("HC.row.parse", "GROUNDED", torn,

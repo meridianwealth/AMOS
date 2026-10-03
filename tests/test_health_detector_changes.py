@@ -95,7 +95,13 @@ def test_what_the_gate_refuses_on_the_record_can_only_run_in_shadow():
     src = (REPO / "scripts" / "run_health_checker.py").read_text(encoding="utf-8")
     for reg, _v in refused:
         for q in reg.questions:
-            assert f'shadow="{q}" in in_shadow' in src, (
+            # A one-question receipt caps with `shadow="<q>" in in_shadow`;
+            # a receipt that asks several questions (row integrity, I34)
+            # caps each by the same membership literal `"<q>" in in_shadow`
+            # (added 2026-10-03 when I34b was first refused on a fresh seed
+            # and HC.row.repeat had to be capped alongside its siblings).
+            assert (f'shadow="{q}" in in_shadow' in src
+                    or f'"{q}" in in_shadow' in src), (
                 f"{q} is refused by the gate and the nightly does not cap it")
 
 

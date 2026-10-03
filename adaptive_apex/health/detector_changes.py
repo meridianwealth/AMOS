@@ -123,7 +123,8 @@ CHANGES: Tuple[Registered, ...] = (
         (True, "the telemetry store's 120 repeated rows are named on both "
                "fixed seeds (addendum 502)"),
         (True, "23 repeat-free stores silent; 12 that repeat by construction "
-               "are not judged"), (True, _SILENT)),
+               "are not judged"), (True, _SILENT),
+        can_shadow=True),
     Registered(
         _c("I34c", "row future date", "benchmark first reading: a row dated "
            "two days ahead", "no date field later than the run day"),
