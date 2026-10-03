@@ -63599,3 +63599,113 @@ the four states); `adaptive_apex/reporting/l_emitter.py` (both sites DERIVE the
 date and carry the countdown; `_arch` and `_cal` take the as-of);
 `tests/test_g5_lapse_is_a_decision.py` (new, 22 pins); `MILESTONE_LEDGER.md`
 (this addendum); vault `05-build/open-items.md` (`X02`).
+## Addendum 529 — the UNKNOWN-UNKNOWNS FINDER, item 5 of the edge scope note, decided, researched and break-tested: the tier's job is one model-free question (is this instrument's MEAN predictable beyond its own null) and one attribution (which shape, or none); built as a BATTERY of five cheap statistics on 299 shared residual-shuffle resamples combined by Westfall-Young min-p, with a two-learner forecast model kept for attribution only — on sixteen planted worlds it reads 0% on iid and GARCH nulls, 100% on a hidden 11-bar cycle, a volatility-conditioned mean, post-breakout drift and lag-1 autocorrelation, 58–75% on lead-lag, volume-marked reversal and an OU overshoot, and 8–25% on a weak trend, a turn-of-month, a two-lag sign rule and a day-of-week drift; the attribution names the planted cluster 83–100% on five worlds and cannot say NONE; three break-test rounds corrected the null twice and the p-value resolution once (2026-10-03)
+
+**SUITE: unchanged from 447 — no test file touched; one script, two artifacts, two per-cell stores.**
+
+Hussain: "start with item 5. make sure you do thorough research and make sure you first make your mind what
+is it that we're intending to build under the unknown unknown tier. create a internal task and your
+research should help us achieve it. break test your logic and then tell me what you find."
+
+**What the tier is for — decided before the research, recorded in the plan file.** The spec: "hypothesis-
+free — feature-importance / clustering / anomaly search; output is a lead, never a strategy", 15% of the
+trial budget, exploration by "feature importance (MDA / permutation), not backtests". The contract
+(`adaptive_apex/research/edge_screen.py`): a UU record is `spawnable=False` and becomes a strategy only by
+re-entering as a known-unknown with a mechanism. THE FINDER runs on one instrument's own series, with no
+named effect, before any trial on a rule is spent, and answers: **Q1 DETECT** — is there predictable
+structure in the MEAN beyond this series' own null; **Q2 ATTRIBUTE** — which of the eleven shapes it
+resembles, or NONE. The output is a LEAD (instrument, shape-or-NONE, statistic, calibrated p, window, null
+parameters), registered before the look, counted against the UU budget, BH-controlled across the universe
+at phase end; a shape lead goes to CL-34's proposer and CL-76's shape screen; a NONE lead to governance as
+a new-shape candidate. Not a backtest, not a rule generator, regime-blind by contract; the spec's
+"clustering" serves bucket formation (CL-75), not finding.
+
+**Research (A unless marked).** Brock-Dechert-Scheinkman-LeBaron 1996 (BDS: iid null, power against
+linear and nonlinear alternatives, "rejection by itself does not identify a particular alternative");
+Hinich-Patterson (windowed bicorrelation: nonlinear dependence is EPISODIC); Lo-MacKinlay 1988 and Chow-
+Denning 1993 (joint variance ratios, size by the studentised maximum modulus); Fisher 1929 (exact g for a
+hidden periodicity of unknown frequency); Bandt-Pompe 2002 and Zunino et al. 2009/2010 (permutation
+entropy; inefficiency correlates with forbidden ordinal patterns); Timmermann 2008 and Farmer-Schmidt-
+Timmermann 2023 (predictability is LOCAL and short-lived — a lead is dated); Breiman 2001 and López de
+Prado 2018/2020 (B: MDA out-of-sample, substitution effects, clustered importance); Gu-Kelly-Xiu 2020;
+Kelly-Malamud-Zhou 2024 with Nagel 2025 (complexity that reads as momentum); White 2000 (a search over K
+statistics is K trials); Lim-Brooks 2011 (the survey: time-varying rejection everywhere).
+
+**Three break-test rounds, each of which changed the design (`scripts/mc_uu_finder.py`):**
+  1. **The base the other harnesses use is not a null for this question.** On a block bootstrap of real
+     returns BDS, bicorrelation and permutation entropy fired 100% — they answer "is it iid", and no real
+     series is, because its VARIANCE is predictable. The question is the MEAN. First fix: a random-sign
+     null (keeps |r| and every volatility dynamic). Second round: random signs destroy SKEW, the dependence
+     of sign on size, and the shuffle plant read 67–83% on skewed worlds through BDS and the sweep's hold
+     door (a MEAN test, which a shuffle keeps). THE NULL IS THE RESIDUAL SHUFFLE: returns divided by their
+     own lagged 20-bar volatility, permuted, rescaled by the original volatility path, winsorised at ten
+     standard deviations and held to the observed mean; observed and resampled series standardised by
+     their OWN path (self-standardising iid data induces dependence both must carry). Nulls now read 0%.
+  2. **Resampled p-values have a resolution.** At 60 resamples the smallest p is 1/61, so Bonferroni over
+     six statistics (needs ≤ 0.0083) and BH over 80 instruments at 10% (needs ≤ 0.00125 for the first
+     rank) can NEVER pass; the battery read 0% on every world by arithmetic. Now 299 shared resamples for
+     five cheap statistics, combined by Westfall-Young min-p (the observed smallest p ranked among the
+     resamples' own smallest p's — the K trials paid for exactly); BDS at 60, reported, not in the battery.
+  3. **A forecast model cannot be the detector but is the attributor.** At the planted sizes (lag-1
+     autocorrelation 0.10; a conditional mean of 0.12σ) the cross-validated R² sits inside its own
+     estimation noise on 1,500 test bars while the targeted statistics see the same structures at 100%; its
+     clustered MDA named the planted cluster before its own p ever moved. Q1 is the battery (bicorrelation,
+     Chow-Denning VR, Fisher's g, permutation entropy, a ridge R²); Q2 is the two-learner model's clustered
+     MDA, nine feature clusters, one per shape family.
+
+**Measured (sixteen worlds, 12 reps, 3,300 bars; detection at p ≤ 0.05; universe = 48 nulls + 32
+structured, BH at 10%):**
+
+      world         battery   best member            sweep   lead (attribution) ok
+      NULL / GARCH     0% / 0%                       8% / 0%
+      REAL            25%   perm_ent 50%             17%     — (the real series' own dependence)
+      BOUNCE          42%   perm_ent 42%, mvr 33%     8%     — (bid-ask bounce: structure, not edge)
+      TREND            8%   mvr 25%                  33%     0%
+      REVERT-OU       67%   mvr 100%                 33%     42%
+      TOM             25%   fisher_g 25%            100%     25%  (the sweep KNOWS the calendar)
+      BREAKOUT       100%   mvr / fisher_g 100%     100%     83%
+      PREMIUM          0%   —                        58%     — (the hold screen's job, correctly)
+      CYCLE-11       100%   fisher_g 100%             0%     0%   (attributed TREND; cannot say NONE)
+      VOL-COND       100%   mvr 100%, ridge 83%     100%    100%
+      TWO-LAG         25%   perm_ent 33%              0%     25%  (INTERACT 100% where read)
+      LEADLAG         58%   ridge 75%                 8%     58%  (PARTNER 92%)
+      VOLUME-REV      75%   mvr 67%, perm_ent 50%    17%     8%   (reads as lag structure, not volume)
+      DOW              8%   —                        25%     0%
+      AR1            100%   mvr 100%, perm_ent 75%    0%     83%  (the complexity plant: RED)
+      universe BH    battery 16.3 true / 5.6 false; sweep 9.8 / 2.3; mvr 11.8 / 5.4; fisher_g 5.9 / 0.9
+
+**Findings.**
+  1. **The finder sees what the estate's sweep cannot, and the reverse.** The battery finds the hidden
+     cycle, the vol-conditioned mean, the lead-lag and the lag structure the sweep reads at 0–8%; the sweep
+     finds the premium, the turn-of-month and the weak trend because its rules NAME them. Neither replaces
+     the other: the UU finder is the search for what has no name, the sweep is the known-known check.
+  2. **What stays invisible to everything:** a weak trend (8% / 33%), a 0.12σ day-of-week drift (8% / 25%,
+     481's "found only by chance" confirmed), a two-lag sign rule at 0.12σ (25%). An edge of that size is
+     below the finder's floor at 3,300 bars.
+  3. **Bid-ask bounce is the universe's false discoveries.** Of the 5.6 false discoveries at BH 10%, the
+     bounce world supplies nearly all (42% detection on it, 0% on the true nulls) — it IS sequential
+     structure, and not edge; the cost gate per shape (492) is the station that refuses it, not the finder.
+  4. **Attribution names a cluster and cannot say NONE.** The hidden cycle is attributed to the lag
+     cluster (0% lead-ok) and volume-marked reversal to lags (8%): a lead's shape is right where a shape
+     feature carries the structure (83–100% on four worlds) and wrong where none does. A NONE rule needs
+     a per-cluster significance that the clustered MDA does not carry — stated as the finder's open gap.
+  5. **Plants:** the causal check refuses a next-bar feature structurally (RED); the complexity plant
+     attributes AR1 to the lag cluster 83% (RED); the shuffle plant on the corrected null (96 shuffled cells, six a world) reads 0.0–6.2% per finder
+     pooled against a bar of 11.7% — RED; its first criterion, a per-world bar at six reps, read 33% against 32%
+     on one 2-of-6 cell among 112 and was corrected to the pooled rate (kept on record).
+
+**What is added to the recommendation (CL-21 and CL-77's component (7)):** the UU finder is the battery
+with the residual-shuffle null and 299 shared resamples, one calibrated p per instrument per phase,
+Westfall-Young over its members, BH over the universe at phase end, the two-learner clustered MDA as the
+attribution, and three stated limits: the cost gate takes the bounce, an edge under ~0.15σ a bar is below
+the floor, and NONE is not yet a lead the finder can issue.
+
+**Not measured, stated.** 12 reps a world; one amplitude per structure; the universe draw pools three
+nulls of which one is bounce; the finder's cost is ~20 s per instrument-phase at 299 resamples; the real-
+data leg (the finder run on the estate's cached series) was not run — the plants came first.
+
+RULINGS: none resolved; none new.
+
+FILES. `scripts/mc_uu_finder.py` (new); `artifacts/mc_uu_finder.json`,
+`artifacts/mc_uu_finder_plant_shuffle.json` (new); `data/plants/uu_finder_v4_20261002.jsonl`,
+`data/plants/uu_finder_v4_20261002_shuffle.jsonl` (new); `MILESTONE_LEDGER.md` (this addendum).
