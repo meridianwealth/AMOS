@@ -64063,6 +64063,13 @@ FILES. `adaptive_apex/health/drill_real.py`,
 `tests/test_health_drill_real.py` (new); `scripts/run_health_checker.py`
 (the toy gate removed); `adaptive_apex/health/detector_changes.py`. Vault
 `05-build/open-items.md` row `I14`.
+*Dated note, 2026-10-03 — the suite, run AFTER this addendum was appended.*
+**6,358 collected — 6,350 passed, 7 skipped, 1 failed.** The failure is
+`tests/test_done_index.py::test_no_row_in_the_register_is_a_false_done` on
+register row `M14-38` (addendum 531, the concurrent session's: BUILT with
+no date) — not this build's; it fails alone on HEAD without these files.
+Six tests added in `tests/test_health_drill_real.py`; no test edited.
+
 ## Addendum 533 — the three BREADTH rulings the fault log asks of Hussain (CL-32 the theme vocabulary, CL-35 the admission bar, CL-44 the closed set per theme), researched and break-tested before they are put to him: on a book built to CL-18's measured breadth (participation ratio 4.04 of 16) a NEW theme raises the effective rank by 0.76 and a VARIANT by 0.02 against a sampling noise of 0.10, so an admission bar of +0.5 admits the one and refuses the other every time — and admits a NOISE strategy every time too, which is why the bar is a conjunct with the edge screen and never a gate on its own; and a theme's closed set is TWO variants — with the trial count deflated, family-wise power peaks at k 2 (63%) and falls to 28% at k 12 while the undeflated pass rate climbs to 88% on nothing, which is CL-31's widening measured (2026-10-03)
 
 **SUITE: unchanged from 447 — no test file touched; one script, one artifact.**

@@ -35,13 +35,11 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import numpy as np
 
 from adaptive_apex.health import HEALTH_DATA_DIR
 from adaptive_apex.health.authority import AuthorityLadder
 from adaptive_apex.health.checkers.alive import (
     AliveBaselines, StageObservation, check_alive)
-from adaptive_apex.health.checkers.correct import mutation_drill, drill_receipt
 from adaptive_apex.health.checkers.grounded import Citation, HaltBoard, run_grounded_check
 from adaptive_apex.health.checkers.productive import StageWait, constraint_receipt
 from adaptive_apex.health.crew_page import render_crew_page
@@ -59,30 +57,6 @@ LOOP_LEDGERS = {
 }
 
 GRADED_CHECKERS = ("GROUNDED", "ALIVE", "PRODUCTIVE", "CORRECT")
-
-
-def _toy_gate(frame):
-    """The sandbox station set the mutation drill runs against (the real
-    data gate joins when its estimate mode is wired; the drill's job
-    tonight is proving the DRILL fires, which the self-test measures)."""
-    if "signal_next_close" in frame:
-        return False, "data_gate.lookahead"
-    if "close_dup" in frame and np.array_equal(frame["close_dup"], frame["close"]):
-        return False, "data_gate.duplicate"
-    if "regime" in frame:
-        lab = np.asarray(frame["regime"])
-        if not np.all(np.isin(lab, (0.0, 1.0, 2.0))):
-            return False, "regime_detect.smoothed_labels"
-    if "universe_flag" in frame and np.all(frame["universe_flag"] == 1):
-        return False, "data_gate.survivorship"
-    if "embargo_len" in frame and np.all(frame["embargo_len"] == 0):
-        return False, "standing_rules.embargo"
-    if "bar_size_d" in frame and "bar_size_4h" in frame:
-        return False, "data_gate.mixed_bars"
-    close = np.asarray(frame["close"])
-    if np.any(np.abs(np.diff(np.log(close))) > 0.05):
-        return False, "data_gate.price_basis"
-    return True, ""
 
 
 def run_weekly_heavy(run_on: str, receipts: list, ladder) -> None:
@@ -245,13 +219,17 @@ def main() -> int:
         detail=f"self-test recalls: {recalls}"))
 
     # 2. GROUNDED over the real money/ruling stores.
-    screen = screen_verdict_resolver()
-    r, _ = run_grounded_check(
-        run_on, "screening.register", 2, "Screen-on-touch gate",
-        "PROSPECTING LOOP",
-        [Citation("BTC-USD", "bucket", "approved", output_ts=1)],
-        screen, board)
-    receipts.append(r)
+    # I13 HC-GROUNDED-PASS (2026-10-03): this resolved ONE citation written
+    # here by hand — Citation("BTC-USD", "bucket", "approved") — and read
+    # "all citations ground" every night about a constant. It now grounds
+    # the claims the estate's outputs actually make (each pass's screening
+    # PASS and kc4 pass, each registered strategy's instrument) through the
+    # same resolvers; a hand-registered row is set aside by name. The
+    # finding object is still not carried here: a RED receipt files through
+    # the receipt inlet, as every other lens's does.
+    from adaptive_apex.health.grounded_live import grounded_receipts
+    _g_receipts, _g_findings = grounded_receipts(run_on, board)
+    receipts.extend(_g_receipts)
 
     # 3. ALIVE from the loops' own ledgers (age in days via mtime).
     baselines = AliveBaselines()
@@ -272,14 +250,17 @@ def main() -> int:
     # latency ledger holds them; empty is reported, not invented).
     receipts.append(constraint_receipt(run_on, []))
 
-    # 5. CORRECT: fresh-seeded mutation drill on the sandbox stations.
-    rng = np.random.default_rng(seed)
-    frame = {"close": 100 + np.cumsum(rng.standard_normal(300) * 0.4),
-             "regime": np.zeros(300)}
-    results = mutation_drill(_toy_gate, frame, seed=seed)
-    receipts.append(drill_receipt(run_on, results, seed=seed,
-                                  component_no=17,
-                                  component_label="Data gate"))
+    # 5. CORRECT: fresh-seeded mutation drill on the REAL data gate.
+    # I14 HC-DRILL-REAL (2026-10-03): this drilled `_toy_gate`, seven ifs
+    # written here that caught the seven planted defects by their planted
+    # field names, and filed "all planted defects caught" as component
+    # 17's verdict every night. The real gate (research/data_gate.evaluate,
+    # the creation loop's station 1) is drilled now, with the loop's own
+    # parameters, and the receipt reports each defect in the gate's own
+    # words: refused, waived, or passed — and whether the gate ever
+    # claimed to see it.
+    from adaptive_apex.health.drill_real import real_drill_receipt
+    receipts.append(real_drill_receipt(run_on, seed))
 
     # 6. THE FULL BANK: every wired monitor, one receipt each (2026-09-05).
     from adaptive_apex.health.monitors import (

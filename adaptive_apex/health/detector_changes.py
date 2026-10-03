@@ -376,6 +376,49 @@ CHANGES: Tuple[Registered, ...] = (
         prospective_by_hand=(True, "the fault log carries no joint fault; the "
                                    "planted open spawn and the planted slow "
                                    "hand-off are the two cases")),
+    Registered(
+        _c("I13", "real citations grounded", "the nightly's GROUNDED step "
+           "resolved one constant citation written by hand and read all "
+           "citations ground every night", "each pass's screening PASS and "
+           "kc4 pass, each registered strategy's instrument, resolved against "
+           "the screen store and the kc4 pool; hand-registered rows set aside "
+           "by name"),
+        ("Q50.G1",), (), 0,
+        (True, "a planted pass on a rejected instrument is RED, halts the "
+               "emitter and files the hallucination finding; a planted pass "
+               "claiming an unregistered kc4 trial is RED"),
+        (True, "the live estate: 23 passes ground on the screen store, 23 on "
+               "the kc4 pool, 14 registry rows ground, the ISUS benchmark set "
+               "aside — GREEN three times on real claims"),
+        (True, "three receipts a night, one per emitter"),
+        adjacent_by_hand=(True, "measured on the live stores before wiring: "
+                                "citing the benchmark against the screen store "
+                                "would have been a false RED (ISUS is ruled in "
+                                "the ledger), which is why it is set aside"),
+        prospective_by_hand=(True, "the fault log carries no citation fault; "
+                                   "the two planted bad citations are the cases")),
+    Registered(
+        _c("I14", "real gate drilled", "the nightly drilled a toy gate of "
+           "seven ifs and filed 7/7 caught as the data gate's verdict every "
+           "night", "research/data_gate.evaluate drilled with the creation "
+           "loop's own parameters; per defect refused, waived or passed, "
+           "against the gate's declared scope"),
+        ("Q17.C1.drill",), (), 0,
+        (True, "the first reading: the real gate refuses 0 of 7 — the one "
+               "defect in its scope, a 10% price-basis splice, passes under "
+               "the 20x seam bound; six are outside its claimed scope"),
+        (True, "a frame below the history floor is REFUSED by name; the "
+               "clean frame's own panel waiver (ohlc_fields) is never "
+               "attributed to a defect"),
+        (True, "one receipt a night; RED until the gate changes or the "
+               "planted set is re-ruled — the record, not a storm"),
+        adjacent_by_hand=(True, "three seeds give the same seven readings; "
+                                "the result is a property of the gate's "
+                                "checks, not of the sample"),
+        prospective_by_hand=(True, "the fault log's CL rows on the data gate "
+                                   "(K01 bg_data_gate: never came out the "
+                                   "other way) are the same gate; this is the "
+                                   "drill's reading of why")),
 )
 
 
