@@ -66885,3 +66885,5 @@ wiring over the ledger must leave a 25,001-row store untruncated — and the
 pin was shown RED on the re-planted fault before it was trusted (R-24 (a)).
 Tonight's receipt should read GREEN with every store `of N (head)` complete;
 if it does not, the store named is the next finding, not this one again.
+
+*Dated note, 2026-10-04, same day:* the four admitted probes are now register rows rather than "the owner track's to open" — `I45 HC-SCREEN-SPAN`, `I46 HC-PILOT-RESERVATION`, `I47 HC-INTAKE-FIELD-COMPARE`, `I48 HC-ALLOCATOR-EDGE-FLOOR` (the last blocked on a ruling: the floor's value, zero a priori). Each row's done-when is the probe reading refused with the twin still admitted — the drill is the pin.
