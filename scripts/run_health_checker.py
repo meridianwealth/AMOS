@@ -397,6 +397,36 @@ def main() -> int:
     from adaptive_apex.health.freshness_wire import freshness_receipt
     receipts.append(freshness_receipt(run_on))
 
+    # 6n. I38b HC-PROTOCOL-LENS (2026-10-04): the estate graded against the
+    # EXTERNAL protocol reference, item by item, on reach (6j's census,
+    # recomputed above) and exercise (the harness ledger's newest receipts
+    # before tonight's). In shadow until the detector gate adopts it on
+    # benchmark class K17.
+    from adaptive_apex.health.protocol_lens import protocol_receipts
+    receipts.extend(protocol_receipts(
+        run_on, shadow="HC.protocol" in in_shadow))
+
+    # 6o. I38c HC-STAGE-PLANTERS (2026-10-04): a planted truth per stage
+    # (screen, pilot, intake, allocator) against the REAL stage function in
+    # a temporary root, with its honest twin; a probe the stage admits is a
+    # design absence demonstrated.
+    from adaptive_apex.health.stage_plants import stage_plant_receipts
+    receipts.extend(stage_plant_receipts(
+        run_on, shadow="HC.stage" in in_shadow))
+
+    # 6p. I38d HC-UNVERIFIED-FIGURES (2026-10-04): every published metric
+    # block classified by its falsifier — the forward-evidence block the
+    # T2 status already carries; a block with none is named.
+    from adaptive_apex.health.unverified_figures import unverified_receipt
+    receipts.append(unverified_receipt(run_on))
+
+    # 6q. I38e HC-STRUCTURE (2026-10-04): functions longer than any
+    # ordinary function here, with stages sharing one frame; the backlog
+    # recorded, what joins it named.
+    from adaptive_apex.health.structure import structure_receipt
+    receipts.append(structure_receipt(
+        run_on, shadow="HC.structure" in in_shadow)[0])
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

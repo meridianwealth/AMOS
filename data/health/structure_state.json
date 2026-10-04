@@ -1,0 +1,22 @@
+{
+ "over": [
+  "adaptive_apex/health/closure_chain.py::advance_all",
+  "adaptive_apex/health/full_assurance.py::run_full_assurance",
+  "adaptive_apex/health/loop_stages.py::grade",
+  "adaptive_apex/runtime/live_bot.py::process_symbol",
+  "adaptive_apex/runtime/pipeline.py::__init__",
+  "adaptive_apex/runtime/pipeline.py::process_market_event",
+  "adaptive_apex/scenarios/apex_harness.py::_pipeline_eval",
+  "scripts/break_paper_defects_3_to_13.py::main",
+  "scripts/calibration_run.py::main",
+  "scripts/emit_register_rows.py::build_candidates",
+  "scripts/loop_background.py::judge_survivor",
+  "scripts/loop_background.py::main",
+  "scripts/mc_cost_by_instrument_and_size.py::main",
+  "scripts/mc_roll_identification.py::main",
+  "scripts/run_health_checker.py::main",
+  "scripts/run_prospecting.py::main",
+  "scripts/run_specifications.py::main"
+ ],
+ "recorded_on": "2026-10-04"
+}

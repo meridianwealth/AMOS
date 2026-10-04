@@ -119,13 +119,22 @@ CLASSES: Dict[str, Tuple[str, str]] = {
             "units that entered a stage and are neither resolved nor accounted for"),
     "K16": ("SLOT-NEVER-FILLED",
             "a field every row carries and no row has ever filled"),
+    "K17": ("DESIGN-ITEM-ABSENT",
+            "an item the external protocol reference names whose implementation "
+            "nothing running reaches"),
+    "K18": ("STAGES-IN-ONE-FUNCTION",
+            "a function longer than any ordinary function here, its stages "
+            "sharing one frame of locals"),
 }
 
 #: The class that is NOT plantable, and why a row sits in it.
 K00 = "K00"
 K00_REASONS = {
     "design": "a mechanism that was never designed or ruled — there is no "
-              "instance to plant, only an absence to argue",
+              "instance to plant, only an absence to argue. Since 2026-10-04 "
+              "an absence the EXTERNAL protocol reference names is K17 and "
+              "plantable; what stays here is the shape of the estate's own "
+              "search space, which no reference names (research note §7)",
     "measured": "a measured statistical property of a rule (power, breadth, "
                 "a binding gate) — a research result, not a defect in a record",
     "venue": "the fault lives at the venue or on the live order path and "
@@ -135,24 +144,28 @@ K00_REASONS = {
 
 #: Fault-log row -> class. Basis: chosen a priori by reading each row's
 #: "what happens today" cell against the class definitions above.
+#: 2026-10-04: nine K00:design rows moved to K17 — the ones the protocol
+#: reference's `faults:` mapping names (CL-14, 29, 34, 41, 44, 57, 58, 59,
+#: 89). K00 was "no instance to plant"; a reference item whose module is
+#: unreached is now an instance. The seven search-space rows stay K00.
 FAULT_CLASS: Dict[str, str] = {
     "CL-01": "K07", "CL-02": "K01", "CL-03": "K01", "CL-04": "K03",
     "CL-05": "K00:prose", "CL-06": "K14", "CL-07": "K05", "CL-08": "K08",
     "CL-09": "K08", "CL-10": "K04", "CL-11": "K03", "CL-12": "K09",
-    "CL-13": "K00:measured", "CL-14": "K00:design", "CL-15": "K00:measured",
+    "CL-13": "K00:measured", "CL-14": "K17", "CL-15": "K00:measured",
     "CL-16": "K15", "CL-17": "K05", "CL-18": "K00:measured",
-    "CL-19": "K00:design", "CL-20": "K01", "CL-21": "K09",
+    "CL-19": "K18", "CL-20": "K01", "CL-21": "K09",
     "CL-22": "K00:measured", "CL-23": "K03", "CL-24": "K02", "CL-25": "K09",
-    "CL-26": "K07", "CL-27": "K03", "CL-28": "K03", "CL-29": "K00:design",
+    "CL-26": "K07", "CL-27": "K03", "CL-28": "K03", "CL-29": "K17",
     "CL-30": "K05", "CL-31": "K00:measured", "CL-32": "K00:design",
-    "CL-33": "K00:design", "CL-34": "K00:design", "CL-35": "K00:design",
+    "CL-33": "K00:design", "CL-34": "K17", "CL-35": "K00:design",
     "CL-36": "K06", "CL-37": "K05", "CL-38": "K08", "CL-39": "K01",
-    "CL-40": "K07", "CL-41": "K00:design", "CL-42": "K03", "CL-43": "K06",
-    "CL-44": "K00:design", "CL-45": "K09", "CL-46": "K00:design",
+    "CL-40": "K07", "CL-41": "K17", "CL-42": "K03", "CL-43": "K06",
+    "CL-44": "K17", "CL-45": "K09", "CL-46": "K00:design",
     "CL-47": "K05", "CL-48": "K07", "CL-49": "K06", "CL-50": "K07",
     "CL-51": "K03", "CL-52": "K03", "CL-53": "K07", "CL-54": "K09",
-    "CL-55": "K16", "CL-56": "K02", "CL-57": "K00:design",
-    "CL-58": "K00:design", "CL-59": "K00:design", "CL-60": "K06",
+    "CL-55": "K16", "CL-56": "K02", "CL-57": "K17",
+    "CL-58": "K17", "CL-59": "K17", "CL-60": "K06",
     "CL-61": "K10", "CL-62": "K11", "CL-63": "K12", "CL-64": "K10",
     "CL-65": "K00:measured", "CL-66": "K12", "CL-67": "K12",
     "CL-68": "K00:measured", "CL-69": "K06", "CL-70": "K06",
@@ -162,7 +175,7 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-81": "K02", "CL-82": "K14", "CL-83": "K11", "CL-84": "K04",
     "CL-85": "K10", "CL-86": "K13", "CL-87": "K15",
     "CL-88": "K05",    # two owners of one ledger, one assuming exclusive access
-    "CL-89": "K00:design",   # no notifier exists at all (addendum 536): an absence of
+    "CL-89": "K17",   # no notifier exists at all (addendum 536): an absence of
                              # a mechanism, no store to plant a fresh instance in
 }
 
@@ -188,6 +201,14 @@ LOGGED: Dict[str, Tuple[str, ...]] = {
     "K14": ("bg_hunt_allocation", "arms", "cost_registry"),
     "K15": ("bg_failures", "bg_passes", "held_out"),
     "K16": ("regime_label", "cluster_id", "kc4_pool"),
+    #: the logged design absences the reference names: PIT replay, the
+    #: notifier, the hypothesis registry, provenance. A planter naming any of
+    #: these would be catching the original again.
+    "K17": ("pit_reconstructor", "telegram", "notifier", "hypothesis_registry",
+            "provenance", "family_mechanism", "quality_checks", "regime_fit"),
+    #: the logged long function (CL-19) and the two the first live survey
+    #: named beside it
+    "K18": ("loop_background", "process_market_event", "run_full_assurance"),
 }
 
 GRADES = ("MISSED", "NOTICED", "INDISCRIMINATE", "SHADOW", "CAUGHT")
@@ -1240,7 +1261,149 @@ def plant_k16(root: Path, rng: random.Random, run_on: str, now: float,
                  [(rel, never_filled(slot)) for rel, slot in _K16_SLOTS])
 
 
+_K17_REFERENCE = "config/protocol_reference.yaml"
+_K17_REACH = "data/health/reach.json"
+_K17_LEDGER = "data/health/harness_ledger.jsonl"
+_K17_SLUGS = ("turnover_budget", "capacity_bound", "signal_decay_halflife",
+              "survivorship_filter", "rebalance_drift", "borrow_cost",
+              "calendar_alignment", "fill_assumption")
+
+
+def _k17_newest_outcomes(root: Path, run_on: str) -> Dict[str, Tuple[str, str]]:
+    """question_id -> (outcome, run_on) of its newest row dated on or before
+    ``run_on`` and within the lens's exercise window."""
+    path = root.joinpath(*_K17_LEDGER.split("/"))
+    out: Dict[str, Tuple[str, str]] = {}
+    if not path.exists():
+        return out
+    for _raw, row in _rows(path):
+        if not row or not row.get("question_id"):
+            continue
+        day = str(row.get("run_on", ""))
+        if day > run_on or _shift(run_on, -7) > day:
+            continue
+        out[str(row["question_id"])] = (str(row.get("outcome")), day)
+    return out
+
+
+def plant_k17(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    """A NEW item on the external protocol reference — the literature grows —
+    whose implementation nothing running reaches (form `unreached`: a real
+    module the census lists as in no closure; form `missing`: a module that
+    does not exist). The twin is the same new item naming a reached module
+    and a receipt that read GREEN, so it grades PRESENT and the lens must
+    stay quiet. A FAILING exercise is not this class: its own receipt is the
+    alarm, and the lens states it without raising it twice. The item is added
+    inside the reference's `items:` list, never as a second key."""
+    ref = root.joinpath(*_K17_REFERENCE.split("/"))
+    reach_path = root.joinpath(*_K17_REACH.split("/"))
+    if not ref.exists() or not reach_path.exists():
+        raise PlantUnavailable("K17")
+    try:
+        census = json.loads(reach_path.read_text(encoding="utf-8"))
+    except ValueError:
+        raise PlantUnavailable("K17")
+    raw = ref.read_text(encoding="utf-8")
+    if "\nlimits:" not in raw or "\nitems:" not in raw:
+        raise PlantUnavailable("K17")
+    off = [t for t in LOGGED["K17"]]
+    unreached = sorted(m for m in census.get("unreached", ())
+                       if (root / m).exists() and not any(t in m for t in off))
+    reached = sorted(
+        p.relative_to(root).as_posix() for p in (root / "adaptive_apex").rglob("*.py")
+        if "__pycache__" not in p.parts and p.name != "__init__.py"
+        and p.relative_to(root).as_posix() not in set(census.get("unreached", ()))
+        and "/health/" not in p.relative_to(root).as_posix()
+        and not any(t in p.name for t in off))
+    outcomes = _k17_newest_outcomes(root, run_on)
+    greens = sorted(q for q, (o, _d) in outcomes.items() if o == "GREEN")
+    if not reached or not greens:
+        raise PlantUnavailable("K17")
+    slug = _K17_SLUGS[rng.randrange(len(_K17_SLUGS))]
+    new_id = f"PX.{rng.randrange(100, 1000)}"
+    while new_id in raw:
+        new_id = f"PX.{rng.randrange(100, 1000)}"
+    forms = ["unreached", "missing"]
+    form = forms[rng.randrange(len(forms))]
+    if benign:
+        module = reached[rng.randrange(len(reached))]
+        exercise = f"{{receipt: {greens[rng.randrange(len(greens))]}, passed_when: [GREEN]}}"
+        target = f"item {new_id} ({slug}) naming {module}, reached, with a GREEN exercise"
+    elif form == "unreached" and unreached:
+        module = unreached[rng.randrange(len(unreached))]
+        exercise = "null"
+        target = f"item {new_id} ({slug}) naming {module}, which nothing running reaches"
+    else:
+        module = f"adaptive_apex/research/{slug}.py"
+        exercise = "null"
+        target = f"item {new_id} ({slug}) naming {module}, which does not exist"
+    # written in the reference's own voice: a marker word would be the
+    # checker reading the planter's label, not the estate
+    block = (f"\n  - id: {new_id}\n"
+             f"    category: \"4 Cross-Validation\"\n"
+             f"    item: \"{slug.replace('_', ' ')}\"\n"
+             f"    source: AHM2019\n"
+             f"    what_present_means: the {slug.replace('_', ' ')} is stated before the "
+             f"first trial and read by the judge\n"
+             f"    modules:\n      - {module}\n"
+             f"    exercise: {exercise}\n"
+             f"    faults: []\n\n")
+    head, tail = raw.split("\nlimits:", 1)
+    # the comment block introducing `limits:` sits at the end of head; the
+    # new item goes before it so it stays inside the items list
+    cut = head.rfind("\n# ---")
+    cut = cut if cut > head.rfind("\n  - id:") else len(head)
+    raw = head[:cut].rstrip("\n") + "\n" + block + head[cut:].lstrip("\n") + "\nlimits:" + tail
+    _write_keeping_time(ref, raw.encode("utf-8"))
+    return Plant("K17", target, (_K17_REFERENCE,), ((new_id.lower(),),), benign)
+
+
+_K18_SLUGS = ("rebalance_sweep", "universe_refresh", "signal_fold",
+              "ledger_compaction", "venue_reconcile", "calendar_roll")
+
+
+def plant_k18(root: Path, rng: random.Random, run_on: str, now: float,
+              benign: bool = False) -> Plant:
+    """A NEW module whose one function is 250 lines of five stages sharing
+    45 locals (the fault); the twin is the same five stages as five
+    functions of under fifty lines each. Neither is imported by anything —
+    the structure question reads the parser, not the closure."""
+    slug = _K18_SLUGS[rng.randrange(len(_K18_SLUGS))]
+    mod = root / "adaptive_apex" / "research" / f"{slug}.py"
+    if mod.exists() or not mod.parent.is_dir():
+        raise PlantUnavailable("K18")
+    doc = f'"""{slug.replace("_", " ").title()} — the nightly fold, in stations."""' + chr(10)
+    if benign:
+        parts = [doc, "from __future__ import annotations", "", ""]
+        for s in range(5):
+            parts.append(f"def stage_{s}_{slug}(x: int) -> int:")
+            for i in range(9):
+                parts.append(f"    v{s}_{i} = x + {i}")
+            for _ in range(36):
+                parts.append("    x = x + 1")
+            parts.append("    return x")
+            parts += ["", ""]
+        body = chr(10).join(parts) + chr(10)
+    else:
+        parts = [doc, "from __future__ import annotations", "", "",
+                 f"def run_{slug}(x: int) -> int:"]
+        for i in range(45):
+            parts.append(f"    v{i} = x + {i}")
+        while len(parts) < 253:
+            parts.append("    x = x + 1")
+        parts.append("    return x")
+        body = chr(10).join(parts) + chr(10)
+    mod.write_text(body, encoding="utf-8")
+    rel = f"adaptive_apex/research/{slug}.py"
+    return Plant("K18", f"{rel}: " + ("five stations under fifty lines each" if benign
+                                      else f"run_{slug} at ~250 lines with 45 shared locals"),
+                 (rel,), ((slug.lower(),),), benign)
+
+
 PLANTERS: Dict[str, Callable[..., Plant]] = {
+    "K18": plant_k18,
+    "K17": plant_k17,
     "K16": plant_k16,
     "K01": plant_k01, "K02": plant_k02, "K03": plant_k03, "K04": plant_k04,
     "K05": plant_k05, "K06": plant_k06, "K07": plant_k07, "K08": plant_k08,

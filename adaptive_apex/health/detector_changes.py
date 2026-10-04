@@ -503,6 +503,107 @@ CHANGES: Tuple[Registered, ...] = (
                                 "R-7 rules"),
         prospective_by_hand=(True, "R-7 applied as written; the fault log "
                                    "carries no freeze fault")),
+    Registered(
+        _c("I38b", "protocol lens: the estate graded against an EXTERNAL "
+           "backtest protocol on reach and exercise", "CL-57/58/59 (no "
+           "point-in-time replay), CL-89 (no notifier), CL-34, 41, 44, 14, 29: "
+           "design absences a human found by reading against something "
+           "outside the spec, which no check had on the record",
+           "one receipt per reference item — PRESENT only on a reached module "
+           "AND a passed exercise; ABSENT, FAILING, UNEXERCISED, RULED-ABSENT, "
+           "NOT-GRADEABLE otherwise — and a summary carrying the design-gap "
+           "list; a name is never evidence (research note B1: 3 of 9 false "
+           "PRESENT by name on this tree)"),
+        ("HC.protocol",), ("K17",), 23,
+        (True, "on the live record of 2026-10-04 P4.1 (out of sample is not "
+               "out of sample — PIT replay) reads ABSENT: pit_reconstructor "
+               "unreached, no replay path; six items read FAILING on their own "
+               "exercises (the leaked holdout lifts the level, a dead regime "
+               "door, cost drift) — the lens said it without being told"),
+        (True, "the three ruled absences (regime-conditioned and re-entry "
+               "routes, addendum 534; WhatsApp, addendum 550) read RULED-"
+               "ABSENT and never alarm; the healthy twin — a new reference "
+               "item naming a reached module with a GREEN exercise — reads "
+               "PRESENT on four seeds (planted)"),
+        (True, "one receipt per item and one summary; an ABSENT item is one "
+               "standing condition that persists into one work order keyed on "
+               "the item and is not re-filed — the lens's output IS the design "
+               "gap list, by design"),
+        can_shadow=True),
+    Registered(
+        _c("I38c", "stage plants: a planted truth per stage against the real "
+           "stage function, with its honest twin", "CL-29 (no planted-leak "
+           "gate for the strategy backtest), CL-58/59 at the pilot: four "
+           "stages — screen, pilot, intake, allocator — had no planted truth "
+           "they must refuse (research note R-I38 §3 route R1)",
+           "HC.stage.<stage>: controls the stage's docstring says it refuses, "
+           "one probe the external protocol says it must refuse, one honest "
+           "twin it must admit; a probe ADMITTED is a design absence "
+           "demonstrated, named with its protocol item"),
+        ("HC.stage",), (), 24,
+        (True, "on the real code of 2026-10-04 all four probes are ADMITTED: "
+               "the screen cannot see a window past the span (P3.1), the pilot "
+               "trusts the caller's holdout index (P3.1/P4.1 — CL-58's shape), "
+               "the intake admits a family/instrument drift its own docstring "
+               "calls a defect (P3.2), the allocator fills a vacant slot with a "
+               "negative edge (P4.3)"),
+        (True, "every control refused and every twin admitted on the same run; "
+               "a malformed control (the same id twice) was found by the "
+               "function's own docstring and corrected in the planter, not the "
+               "stage"),
+        (True, "four receipts a night; an admitted probe is one standing "
+               "condition per stage until built or ruled (RULED_ADMITTED)"),
+        adjacent_by_hand=(True, "the two stages that already had planted "
+                                "truths — the judge (I23) and the data gate "
+                                "(I14) — read their faults the same way: a "
+                                "truth admitted is the gap"),
+        prospective_by_hand=(True, "tests/test_stage_plants.py: a control "
+                                   "admitted and a twin refused both read "
+                                   "AMBER; the honest readings GREEN"),
+        can_shadow=True),
+    Registered(
+        _c("I38d", "unverified figures: every published metric block "
+           "classified by its falsifier", "research note R-I38 §3 route R2 "
+           "and break test B4: every strategy page before the paper book's "
+           "first trade published replay figures nothing could have proved "
+           "wrong, as clean digits",
+           "HC.unverified.figures: UNFALSIFIABLE (no T2 row) is AMBER by "
+           "name; UNCOUNTED (T2 refused before counting), UNVERIFIED (zero "
+           "informative observations) and THIN are counted and listed; the "
+           "page marks the first three (reporting/falsifier_gate.py)"),
+        ("HC.unverified.figures",), (), 24,
+        (True, "on the live stores of 2026-10-04: UNFALSIFIABLE 0, UNCOUNTED 5 "
+               "(all 'cost dial ABSENT'), UNVERIFIED 2, THIN 8, TESTED 0 of 15 "
+               "— no strategy's figures have yet survived the ruled 30 forward "
+               "observations"),
+        (True, "GREEN on the live stores: every block has a falsifier; the "
+               "five uncounted were first read UNFALSIFIABLE and routed (R4) to "
+               "T2 rows that REFUSED before counting — the mechanism existed, "
+               "its reading did not, so a fifth state was added rather than a "
+               "false alarm raised"),
+        (True, "one receipt; UNCOUNTED and UNVERIFIED are other receipts' "
+               "conditions (cost.drift, the funnel) and are never alarmed here"),
+        adjacent_by_hand=(True, "R-A1 (metric_gate.py) is the same rule for the "
+                                "series; this extends it to the falsifier and "
+                                "leaves R-A1's mark senior"),
+        prospective_by_hand=(True, "tests/test_falsifier_gate.py: a block with "
+                                   "no T2 row reads AMBER; its tested twin GREEN")),
+    Registered(
+        _c("I38e", "structure: functions longer than any ordinary function "
+           "here, stages sharing one frame", "CL-19: loop_background.main was "
+           "1,496 lines of eight stages sharing one set of locals, found by a "
+           "human reading the file", "HC.structure: length > 200 (a priori, "
+           "~1.5x the measured p99 of 127 over 5,896 functions) with locals "
+           "counted; the backlog recorded on the first night, what JOINS it "
+           "named"),
+        ("HC.structure",), ("K18",), 24,
+        (True, "the live tree of 2026-10-04 names 17 functions, the three "
+               "longest pipeline.process_market_event 1060, the checker's own "
+               "run_full_assurance 972 and loop_background.main 746"),
+        (True, "the recorded backlog is not re-alarmed; a 250-line function "
+               "split into five 48-line stations reads GREEN (planted)"),
+        (True, "one receipt; silent unless a function joins the set"),
+        can_shadow=True),
 )
 
 

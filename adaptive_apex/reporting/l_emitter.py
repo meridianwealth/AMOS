@@ -2377,6 +2377,14 @@ def _strategies(root: str) -> Optional[list]:
         # reading "UNRELIABLE - 866 of 9,561 bars implausible".
         from adaptive_apex.reporting.metric_gate import gate as _gate
         metrics = _gate(metrics, m.get("net_reliable") is not False)
+        # I38d (2026-10-04; ruled BUILD at addendum 561): a figure nothing
+        # could prove wrong is not a measurement. The falsifier is the
+        # forward-evidence block the T2 row already carries (evidence_sizing,
+        # the ruled 30 floor); a block with none, or with no reading of it,
+        # renders the mark and `net` says why. R-A1's mark stays senior.
+        from adaptive_apex.reporting.falsifier_gate import (
+            evidence_for as _ev_for, gate as _fgate, t2_row_for as _t2_row)
+        metrics, _falsifier_state = _fgate(metrics, _ev_for(t2, sid), _t2_row(t2, sid))
         out.append({
             "id": sid,
             "n": f"{sid} · {s.get('family')} on {s.get('instrument')}",

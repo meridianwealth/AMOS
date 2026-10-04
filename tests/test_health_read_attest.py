@@ -95,3 +95,24 @@ def test_the_nightly_asks_the_question():
     src = (REPO / "scripts" / "run_health_checker.py").read_text(encoding="utf-8")
     names = [getattr(n.func, "id", "") for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Call)]
     assert names.count("read_attest_receipt") == 1 and names.count("read_attestation") == 1
+
+
+def test_no_g_lens_wiring_over_the_fabric_ledger_reads_it_head_capped(tmp_path):
+    """2026-10-04: the first nightly after I09 still said `fabric_ledger.jsonl
+    20,000 of 54,140 (head, TRUNCATED)` — wiring 16's G-lens rows extractor
+    was the one capped reader the sweep missed. Every wiring over the ledger
+    must stream: after each extractor runs over a 25,001-row store, the
+    store is not truncated."""
+    rows = [{"event": "LOOK", "entry_id": f"e{i}", "occurred_at": "2026-09-01",
+             "recorded_on": "2026-09-01", "findings": "quality ok", "cost_vector": {"a": 1}}
+            for i in range(25001)]
+    _store(tmp_path, "data/prospecting/fabric_ledger.jsonl", rows)
+    from adaptive_apex.health import monitors as m
+    for no, w in m.WIRINGS.items():
+        if w.artifact != "data/prospecting/fabric_ledger.jsonl" or w.rows is None:
+            continue
+        ctx = _ctx(tmp_path)
+        got = w.rows(ctx)
+        assert got is not None, no
+        assert not ctx.truncated("data/prospecting/fabric_ledger.jsonl"), \
+            f"wiring {no} judges the fabric ledger over a head-capped read"

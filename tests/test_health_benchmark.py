@@ -164,9 +164,26 @@ def estate(tmp_path):
         p = root / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(obj, indent=1), encoding="utf-8")
+    # K17 (2026-10-04): the protocol reference, the reach census and a
+    # harness ledger carrying one GREEN and one AMBER receipt dated the
+    # plant day, so both the fault and its twin have something to name.
+    _jsonl(root / "data/health/harness_ledger.jsonl",
+           [{"run_on": "2026-10-02", "question_id": "EX.green", "outcome": "GREEN",
+             "detail": "fine"},
+            {"run_on": "2026-10-02", "question_id": "EX.amber", "outcome": "AMBER",
+             "detail": "not fine"}])
+    (root / "data/health/reach.json").write_text(json.dumps(
+        {"run_on": "2026-10-02", "unreached": ["adaptive_apex/research/dead_mod.py"],
+         "uncalled": [], "modules": 2, "reached": 1, "defs": 0}), encoding="utf-8")
     for rel, text in {
             "config/system.yaml": "a: 1\n",
             "config/instrument_universe.yaml": "b: 2\n",
+            "config/protocol_reference.yaml": (
+                "version: 1\nsources: {T: {grade: A, citation: t}}\nitems:\n"
+                "  - id: P0\n    category: T\n    item: x\n    source: T\n"
+                "    what_present_means: x\n    modules: []\n    exercise: null\n"
+                "    faults: []\n\nlimits:\n  - none\n"),
+            "adaptive_apex/research/dead_mod.py": "X = 1\n",
             "amos_testing_loop_v4_overlay.yaml": "t2:\n  x: \"T-R19 as ruled\"\n",
             "amos_edge_prospecting_v5_overlay.yaml": "p:\n  x: \"P-R41 as ruled\"\n",
             "scripts/loop_tester.py": "import os\n\n\ndef main():\n    return 0\n",

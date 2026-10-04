@@ -66556,3 +66556,332 @@ FILES. `adaptive_apex/alerts/ask.py`, `adaptive_apex/alerts/ask_plants.py`, `scr
 `adaptive_apex/alerts/content.py`, `adaptive_apex/alerts/rules.py`, `scripts/loop_alerts.py`,
 `tests/test_alerts.py`, `CLAUDE.md`; vault `05-build/open-items.md` (CL-89 note); `MILESTONE_LEDGER.md`
 (this addendum).
+## Addendum 565 — `I38a HC-PROTOCOL-REF` and `I38b HC-PROTOCOL-LENS` BUILT: the health checker now grades the estate against an EXTERNAL backtest protocol, item by item, on REACH and EXERCISE — and on its first live reading says, unprompted, that point-in-time replay is ABSENT (2026-10-04)
+
+### 1. THE GAP, NAMED BEFORE THE BUILD (R3)
+
+Every check in `adaptive_apex/health/` measures the estate against the
+estate's own spec; none could see what the spec also lacked. Seventeen
+rows of the fault log are design absences a human found by reading the
+pipeline against something outside it. Hussain's question (addendum 547,
+R-23 resolved at 561): *"how do we have the health checker tell us if a
+certain element of the design needs an upgrade — so it would have told us
+we need PIT replay, rather than us identifying the need?"* What the system
+did in the gap's absence: nothing — a design absence was a work order only
+once a human had already named it.
+
+### 2. WHAT WAS BUILT
+
+**I38a — `config/protocol_reference.yaml`, the something outside.** The
+Arnott–Harvey–Markowitz 2019 protocol (grade A; the paper fetched and
+read, its Exhibit 2 and every subheading quoted verbatim as the item name)
+expanded to **21 gradeable items** across its seven categories, plus
+Bailey–Borwein–López de Prado–Zhu 2014 (minimum backtest length, grade A)
+and 2017 (PBO by CSCV, grade A), one alerting item from the SRE book
+(grade B, stated as practitioner), and **three RULED-ABSENT items** carrying
+their addenda (regime-conditioned and re-entry routes — addendum **534** R4,
+not 533 as the research note said; WhatsApp — addendum 550 (5)). **25
+items.** Each carries: `what_present_means` in one sentence, the
+`modules` that would implement it (repo-relative, as the reach census
+spells them), the `exercise` receipt on the harness ledger that would prove
+it and the outcomes that count, and the fault-log rows the mapping claims
+(the PROPOSAL's claim, stated as such). The file's own `limits` section
+carries the ceiling: the seven search-space rows no literature names.
+
+**I38b — `adaptive_apex/health/protocol_lens.py`.** One receipt per item,
+`HC.protocol.<id>`, and `HC.protocol.summary`. Six states:
+
+| State | Read from | Receipt |
+|---|---|---|
+| PRESENT | a named module in `data/health/reach.json`'s closure (I21's census, recomputed by the nightly at 6j before this runs at 6n) AND the exercise receipt passed within 7 days (a priori: the harness and the heavy run are weekly) | GREEN |
+| FAILING | reached; exercise ran and did not pass | SKIPPED, stated — **not raised twice**: the exercise's own receipt (`HC.plants.leak`, `cost.drift`…) is the alarm, and a second receipt on one condition is R-002's shape |
+| UNEXERCISED | reached; no exercise named or it did not run — the planter backlog I38c builds against | SKIPPED, stated |
+| ABSENT | no named module reached: none exists or those that do are dead code | **AMBER** — the design-gap list |
+| RULED-ABSENT | the reference's dated ruling | SKIPPED, addendum named, never alarms (break test B3) |
+| NOT-GRADEABLE | a process item (research culture, delegated research) | SKIPPED, where the evidence lives named |
+
+A name is never evidence — the research note's break test B1 read 3 of 9
+items PRESENT by name on this tree while absent or dead. The census must be
+no older than two days or the lens declines to grade (a stale census grades
+yesterday's tree). Tonight's own receipts are not read as exercise.
+
+**Wired**: `scripts/run_health_checker.py` step 6n, shadow-aware;
+`full_assurance.py` prints `PROTOCOL LENS (I38b):` from the lens's record
+and grades nothing itself; the v10 master's dated closure section names
+`HC.protocol` (I28's pin). **Claimed** in `detector_changes.py` as I38b,
+class K17, `can_shadow=True`.
+
+**Benchmark class K17 DESIGN-ITEM-ABSENT**, twinned (R-24 (a)): the plant
+is a NEW item on the reference — the literature grows — naming a module the
+census lists as reached by nothing, or one that does not exist; the twin is
+the same new item naming a reached module with a GREEN exercise, which must
+read PRESENT. The item is written in the reference's own voice (the
+benchmark's marker test caught the first draft saying "planted"), inserted
+INSIDE the `items:` list (a second `items:` key would silently replace the
+list under PyYAML). A FAILING exercise is deliberately not this class.
+**Nine K00:design rows moved to K17** — the ones the reference's mapping
+names: CL-14, 29, 34, 41, 44, 57, 58, 59, 89. K00 meant "no instance to
+plant"; a reference item whose module is unreached is now an instance. The
+seven search-space rows stay K00 (`K00_REASONS` says why).
+
+### 3. THE THREE LEGS (R-24 (c)) AND THE GATE
+
+- **Class leg** — `scripts/run_health_benchmark.py --classes K17`: fixed
+  seed 1 and FRESH seed 20261004 both **SHADOW** (the lens said "would read
+  AMBER" naming the planted item; the twin quiet; zero noise receipts, no
+  regressions). History row 24.
+- **Gate** — H68 refused I38b on `prospective_pass` before the run (no
+  instance planted after adoption); after it, `gate_all` reads **I38b
+  passes all five checks; adoption may proceed** — so from tonight the lens
+  ALARMS, not shadows. The gate ruled, not the author.
+- **Live leg** — the lens over the live record of 2026-10-04 (reach census
+  of the same day, harness ledger through the 02:30 run):
+  **PRESENT 0 · FAILING 6 · UNEXERCISED 7 · ABSENT 7 · RULED-ABSENT 3 ·
+  NOT-GRADEABLE 2.** The design-gap list: **P4.1 "out of sample is not
+  really out of sample" — `pit_reconstructor.py` exists and is reached by
+  nothing, no replay path (CL-57/58)**; P1.1 ex-ante foundation
+  (`hypothesis_registry.py`, `family_mechanism.py` both unreached); P3.3
+  provenance (`series/provenance.py` unreached); P3.4/P3.5 no outlier or
+  winsorization policy anywhere — **two items the reference names that the
+  fault log never did**; P6.2 the two-variants-per-theme bound ruled at
+  534 R3 and enforced by no module; P6.3 interpretable mechanism
+  (unreached). The six FAILING restate alarms already on the ledger: the
+  leaked holdout lifts the level 28/48 (P3.1, P4.2), the dead regime door
+  (P5.1, P6.1), the harness power (P2.1), cost drift (P4.3).
+- **Fault re-score** (`scripts/rescore_fault_log.py`, same nightly):
+  CAUGHT 32 (was 25), CLASS-CAUGHT 27 (was 25), SYMPTOM 5, MISSED 6
+  (unchanged: CL-09/38/56/80 wait on I30, CL-06/16 on six nights of
+  relations candidates), **NOT-A-STORE 19 (was 28)**. The nine K17 rows:
+  seven CAUGHT, two CLASS-CAUGHT (CL-29, CL-44 — live leg silent, because
+  the live receipts in this re-score predate the lens; tonight's nightly is
+  the first with `HC.protocol` on the ledger).
+
+**Agreement:** the three legs agree. The reference (A) says PIT replay and
+an ex-ante foundation are required; the lens on our tree (D) says both are
+ABSENT by reach; the benchmark (simulation) says a fresh absence is named
+on an unseen seed with the twin quiet. **Where they disagree:** the
+research note's falsifier was "PIT replay reads ABSENT in shadow for seven
+nights"; the gate adopted after one fresh catch, by its own rule. Both
+stand: the seven nightly `HC.protocol.P4.1` rows from 2026-10-05 are the
+reading, recorded on the register row, and the adoption is the gate's.
+
+### 4. FOUND ON THE WAY — not mine to fix, routed (R4)
+
+- `WATCH.alerts_notifier` — named in `adaptive_apex/alerts/rules.py` as the
+  notifier's dead-man alarm — has **no receipt on the harness ledger**
+  (O1.1 reads UNEXERCISED for that reason, not FAILING). The alerts build is
+  the concurrent session's (addenda 550, 564); surfaced here, not touched.
+- The first draft of the reference wrote PBO **ABSENT** from a glob that
+  missed `adaptive_apex/research/pbo.py` (reached, S=16). The validation
+  run caught it the same hour; corrected in place before commit; the
+  inventory rule's own failure mode, inside the file meant to catch
+  absences.
+- `test_k17_is_a_class…` caught CL-29 (no planted-leak gate) missing from
+  the mapping of the item whose exercise IS the planted leak (P3.1) — the
+  reference was corrected, not the pin.
+
+### 5. TWO-WAY (R-24 (a)), ON RECORD
+
+`tests/test_protocol_lens.py` (11): PRESENT needs reach AND a passed
+exercise, never a name (a module on disk and unreached reads ABSENT — the
+teaching case); ruled and process items never alarm; FAILING stated not
+raised; the shadow cap; stale/absent census → UNMEASURED; tonight's own
+receipt not read; the K17 planter and twin on five seeds (fault ABSENT,
+twin PRESENT, item inside the list, limits untouched, no LOGGED token); the
+nine moved rows ⊆ the reference's mapping; the reference well-formed with
+every module on disk and seven AHM categories present; every ruled-absent
+addendum exists in this ledger; P4.1 may not read PRESENT while the census
+says `pit_reconstructor` is unreached (retire deliberately the day a
+replay path is reached); claimed by the gate, can shadow.
+`tests/test_health_benchmark.py`'s `estate` fixture gained the three inputs
+K17 reads (edited by identity, appended).
+
+### 6. HONEST LIMITS
+
+Reach is IMPORT reach — a module imported and never called reads reached
+(I21's `uncalled` is the finer grain, not read here). The `faults:` mapping
+is the proposal's claim; the nightly reading is the evidence; the two
+CLASS-CAUGHT rows are exactly where they disagree today. The lens cannot
+grade the seven search-space absences and says so in the reference's own
+`limits`. Seven standing ABSENT items persist into seven work orders keyed
+on the item — the design-gap list as orders, by design; P3.4 and P3.5 are
+one policy and will be two orders, stated.
+
+RULINGS: none new. R-23's build proceeds; I38c (stage planters), I38d
+(UNVERIFIED figures) and I38e (structure) are next in that order. The
+formulations of R-1..R-24 still await Hussain's confirm.
+
+FILES. `config/protocol_reference.yaml` (new), `adaptive_apex/health/protocol_lens.py`
+(new), `tests/test_protocol_lens.py` (new); `adaptive_apex/health/benchmark.py`
+(K17 class, planter, LOGGED, nine FAULT_CLASS rows), `adaptive_apex/health/detector_changes.py`
+(I38b registered), `adaptive_apex/health/full_assurance.py` (report block),
+`scripts/run_health_checker.py` (step 6n), `amos_health_checker_v10.yaml`
+(dated closure line), `tests/test_health_benchmark.py` (fixture inputs);
+`artifacts/health_benchmark/history.jsonl` (row 24), `artifacts/health_rescore_2026-10-04/`
+(re-run). Register rows I38a, I38b → DONE.
+## Addendum 566 — `I38c HC-STAGE-PLANTERS`, `I38d HC-UNVERIFIED-FIGURES` and `I38e HC-STRUCTURE` BUILT: the other three routes to a design absence — a planted truth per stage, a figure's falsifier, and the code's shape — and on the first live reading **all four stages admit a truth the protocol says they must refuse** (2026-10-04)
+
+### 1. THE GAPS, NAMED BEFORE THE BUILD (R3)
+
+The research note (`research/R-I38-design-absence.md` §3) found four routes
+to a design absence; addendum 565 built the external-reference lens (R3).
+This act builds the other three, each closing a named gap:
+
+- **R1, planted truths per stage** — existed for the judge (I23) and the
+  creation data gate (I14); absent for the screen, the pilot, the tester's
+  intake and the allocator. In the gap's absence each refused what its
+  author remembered to refuse, and nothing asked whether it refused what
+  the protocol requires.
+- **R2, claim without falsifier** — R-A1 marked a figure when its SERIES
+  was distrusted; nothing marked a figure NOTHING COULD PROVE WRONG. Break
+  test B4: every strategy page before the paper book's first trade
+  published replay figures as clean digits.
+- **R4, structure** — CL-19 (`loop_background.main`, 1,496 lines of eight
+  stages sharing one frame) fits no other route and was found by a human
+  reading the file. Nothing measured shape.
+
+### 2. WHAT WAS BUILT
+
+**I38c — `adaptive_apex/health/stage_plants.py`, `HC.stage.<screen|pilot|intake|allocator>`
+(step 6o).** Every plant runs the REAL stage function (`edge_screen.open_screen`,
+`pilot_test.run_pilot`, `intake.verify`, `scheduler.allocate`) in a
+temporary root; nothing live is read or written. Per stage: **controls**
+(inputs the stage's own docstring says it refuses — the drill's RED side;
+a control admitted is K01's shape), **one probe** (an input the external
+protocol says it must refuse, with its item id), **one honest twin** (must
+be admitted; a twin refused is INDISCRIMINATE and voids the night's
+reading). A probe ADMITTED is a design absence demonstrated, named with its
+protocol item; it stays AMBER until the stage is built to see it or a
+ruling says it need not (`RULED_ADMITTED`, empty). Davis & Weyuker 1981:
+where no oracle exists, the planted truth is the oracle.
+
+**First live reading, 2026-10-04 — every control refused, every twin
+admitted, and ALL FOUR PROBES ADMITTED:**
+
+| Stage | Probe | Protocol | What the stage cannot see |
+|---|---|---|---|
+| screen | a 4,000-bar window over a 3,300-bar development span | P3.1 | the `ScreenRecord` carries no data span, so a window that must read the holdout cannot be refused here |
+| pilot | the whole series handed in with the holdout said to start at its end | P3.1 / P4.1 | no record of the reservation exists for the pilot to check against — it trusts the caller's index. CL-58's shape ("anti-lookahead is prevented by construction and PROVEN by nothing") at the pilot, demonstrated |
+| intake | a feed row whose family and instrument disagree with the ledger row for the same id | P3.2 | `verify` checks status and spec hash; **its own docstring says "a mismatch is a DEFECT"** — a contradiction between two owners, which is the finding (R4 clause a) |
+| allocator | a candidate with forward edge −0.2 and a vacant slot | P4.3 | the slot score has no floor; the book buys a bet the evidence says loses |
+
+One control was malformed on the first run (`intake.control.duplicate`
+wrote the same id twice and read "admitted"); routed at R4 step 2 —
+`ledger_status`'s docstring says the first sighting of an id decides its
+key — and corrected in the planter, not the stage.
+
+**I38d — `adaptive_apex/reporting/falsifier_gate.py` (the rule and the page's
+gate) + `adaptive_apex/health/unverified_figures.py`, `HC.unverified.figures`
+(step 6p).** The falsifier is the forward record as `evidence_sizing.py`
+already counts it into every T2 row's `budget.evidence` block (informative
+observations; the ruled 30 floor, addendum 99) — this adds no estimator and
+no count. Five states, chosen a priori and stated: **UNFALSIFIABLE** (no T2
+row — no mechanism could prove the figure wrong; marked; AMBER by name),
+**UNCOUNTED** (a T2 row that REFUSED before counting; marked with the row's
+own `why`), **UNVERIFIED** (zero informative observations; marked),
+**THIN** (below the floor; digits stay, `net` carries the count), **TESTED**.
+The mark goes on the DERIVED fields `metric_gate` already admits a string
+for; R-A1's mark stays senior; `trades`/`fit` stay digits for the stated
+contract reason (CR-046). Wired into `l_emitter._strategies` after the R-A1
+gate. **First live reading: UNFALSIFIABLE 0 · UNCOUNTED 5 · UNVERIFIED 2 ·
+THIN 8 · TESTED 0 of 15** — no strategy's figures have yet survived the
+ruled floor. The five UNCOUNTED were first read UNFALSIFIABLE; routing (R4)
+found T2 rows that REFUSED on "cost dial ABSENT" before the forward record
+was counted — the mechanism existed, its reading did not — so a fifth state
+was added rather than a false alarm raised. UNCOUNTED and UNVERIFIED are
+other receipts' conditions (`cost.drift`, the funnel) and are never alarmed
+here: one condition, one alarm.
+
+**I38e — `adaptive_apex/health/structure.py`, `HC.structure` (step 6q).**
+The parser over `adaptive_apex/`, `scripts/`, `tools/`: length and
+distinct assigned locals per function. **Thresholds with their basis (R1):
+measured 2026-10-04 over 5,896 functions — median 12, p90 46, p95 67, p99
+127; LENGTH 200 chosen a priori at ~1.5× the p99; LOCALS 40 a priori as the
+companion.** The first night RECORDS the backlog (17 functions, 13 with over
+40 locals — `pipeline.process_market_event` 1,060, **the checker's own
+`run_full_assurance` 972**, `loop_background.main` 746, already down from
+CL-19's 1,496) and raises nothing; what JOINS is AMBER by name. Benchmark
+class **K18 STAGES-IN-ONE-FUNCTION**, twinned: a new 250-line function with
+45 shared locals against the same work as five sub-fifty-line stations.
+CL-19 moved K00:design → K18.
+
+### 3. THREE LEGS (R-24 (c)), THE GATE, AND THE RE-SCORE
+
+- **Benchmark** (`--classes K18,K17`, fixed seed 1 and fresh 20261004):
+  **K17 CAUGHT on both** (adopted at 565, now alarming — the twin quiet);
+  **K18 SHADOW on both**, twin quiet, no regressions, zero noise receipts.
+  History row 25 (one run, both classes, both seeds).
+- **Gate (H68)**: I38c and I38d registered with by-hand adjacent and
+  prospective evidence (their two-way pins); I38e on K18. After the run
+  `refused_questions` reads `HC.row.repeat`, `HC.store_liveness` only —
+  **all three new questions adopted on the record**, so from tonight they
+  alarm. The gate ruled, not the author.
+- **Fault re-score**: CAUGHT 32, CLASS-CAUGHT 28 (was 27), MISSED 6,
+  SYMPTOM 5, **NOT-A-STORE 18 (was 28 this morning, 19 at 565)** — CL-19
+  reads CLASS-CAUGHT (class SHADOW, twin quiet, live leg silent until
+  tonight's nightly carries `HC.structure`).
+- **Nightly smoke** (`tests/test_health_nightly_smoke.py`): the real nightly
+  runs end to end with steps 6n–6q in a copy.
+
+**Agreement:** the legs agree on the mechanisms and the reading. The
+literature (A) says a planted truth is the oracle and a claim needs a
+falsifier; the real stages (D) admit all four probes and no strategy's
+figures are TESTED; the benchmark (simulation) names a fresh long function
+on an unseen seed. **Where they disagree, the finding:** the intake's
+docstring and its code disagree about what a mismatch is — that is a
+defect claim with its file and quote (`adaptive_apex/testing/intake.py`:
+*"A mismatch is a DEFECT, not a discrepancy to smooth over"*), and it is
+the register's, not this act's, to resolve.
+
+### 4. THE FOUR ADMITTED PROBES ARE NOT FIXED HERE — deliberately
+
+R3: a mechanism built in the same act as the check that found it is scoped
+to the check. Each admitted probe is a standing `HC.stage.<stage>` AMBER
+that persists into one work order keyed on the stage; whether the screen
+record should carry a span, the pilot read a reservation record (CL-59's
+route), the intake compare family/instrument, and the allocator carry an
+edge floor are four builds with their own evidence. They are what the lens
+was built to produce, and it produced them on its first night.
+
+### 5. SUITE
+
+Before this act's wiring (addendum 565's run): **6,647 passed, 5 failed,
+7 skipped** of 6,659 collected. Two failures were this build's own
+unclaimed questions mid-write (now claimed); three are live-store pins
+outside this build's files — `test_the_addendum_number_space_gains_no_new_duplicates`
+(the concurrent session's duplicate 535, standing since c7088f7),
+`test_the_live_replay_shows_fifteen_at_detection_not_twenty_two` (16 ≠ 15
+on `opportunity_traces.jsonl`, rewritten by the 02:30 nightly) and
+`test_the_live_store_holds_one_open_order_per_condition` (80 duplicate open
+orders on `work_orders.jsonl`, same). None of those three reads a file this
+act touched; recorded, not mine to fix. The post-wiring full run is below
+this entry's commit.
+
+RULINGS: none new; four probe admissions surfaced as findings for the
+register (rows to be opened by the owner track). R-1..R-24 formulations
+still await confirm.
+
+FILES. New: `adaptive_apex/health/stage_plants.py`, `adaptive_apex/health/unverified_figures.py`,
+`adaptive_apex/health/structure.py`, `adaptive_apex/reporting/falsifier_gate.py`,
+`tests/test_stage_plants.py`, `tests/test_falsifier_gate.py`, `tests/test_structure.py`.
+Edited: `scripts/run_health_checker.py` (6o–6q), `adaptive_apex/health/detector_changes.py`
+(I38c/d/e), `adaptive_apex/health/benchmark.py` (K18, CL-19), `adaptive_apex/health/full_assurance.py`
+(report lines), `adaptive_apex/reporting/l_emitter.py` (falsifier gate after R-A1),
+`amos_health_checker_v10.yaml` (dated closure line); `artifacts/health_benchmark/history.jsonl`
+(row 25), `artifacts/health_rescore_2026-10-04/`, `data/health/structure_state.json`
+(the first record). Register rows I38c, I38d, I38e → DONE; I38 → DONE.
+
+*Dated note, 2026-10-04, same act — the `HC.read_attest` finding from the
+02:30 nightly ROUTED and closed (R4, step 4: who consumes the value).* The
+receipt read *"fabric_ledger.jsonl 20,000 of 54,140 (head, TRUNCATED)"* on
+the first nightly after I09 (addendum 525). The capped reader was
+`monitors.py`'s `_fabric`, and its one remaining consumer was **wiring 16's
+G-lens rows extractor** — the same store and the same three grounded fields
+as wiring 4, which I09 had already moved to the streamed `_fabric_all`; the
+sweep missed the second entry. Fixed: wiring 16 streams; `_fabric` retired
+(no caller). Pinned by `tests/test_health_read_attest.py`
+`test_no_g_lens_wiring_over_the_fabric_ledger_reads_it_head_capped` — every
+wiring over the ledger must leave a 25,001-row store untruncated — and the
+pin was shown RED on the re-planted fault before it was trusted (R-24 (a)).
+Tonight's receipt should read GREEN with every store `of N (head)` complete;
+if it does not, the store named is the next finding, not this one again.

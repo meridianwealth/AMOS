@@ -848,6 +848,33 @@ def run_full_assurance(run_on: str, root: str = ".",
     guarded("loop learning stages 3-5, filling / self / cross (item 14)",
             _loop_stages)
 
+    def _protocol_lens():
+        # I38b (2026-10-04): the external-protocol lens's words. The lens
+        # itself runs in the nightly (step 6n) and writes its record under
+        # the health root; this READS that record and grades nothing — a
+        # report block, no receipt, so a copy of the estate without the
+        # record says "not graded" rather than re-grading on its own.
+        from .protocol_lens import REPORT as _PL_REPORT, report_lines
+        v9_lines["protocol_lens"] = report_lines(
+            root, path=os.path.join(health_root, os.path.basename(_PL_REPORT)),
+            run_on=run_on)
+        return []
+    guarded("protocol lens, the external reference's words (I38b)", _protocol_lens)
+
+    def _design_absence_lines():
+        # I38c / I38d / I38e (2026-10-04): the stage drills, the unverified
+        # set and the structure record — each READ from the record its
+        # nightly step wrote under the health root; nothing re-graded here.
+        from .stage_plants import REPORT as _SP_REPORT, report_lines as _sp_lines
+        from .unverified_figures import REPORT as _UF_REPORT, report_line as _uf_line
+        v9_lines["stage_plants"] = _sp_lines(
+            root, path=os.path.join(health_root, os.path.basename(_SP_REPORT)), run_on=run_on)
+        v9_lines["unverified_figures"] = _uf_line(
+            root, path=os.path.join(health_root, os.path.basename(_UF_REPORT)), run_on=run_on)
+        return []
+    guarded("stage plants and unverified figures, the records' words (I38c/d)",
+            _design_absence_lines)
+
     def _component_implementation():
         # F17, RATIFIED 2026-10-01 (Hussain, in session: "the useful half
         # where the code for a component is missing is good. signing that").
@@ -1068,6 +1095,12 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(f"COST DRIFT (measured vs registry): {v9_lines['cost_drift']}")
     if "loop_stages" in v9_lines:
         lines.append(f"LOOP LEARNING STAGES (item 14 S3-S5): {v9_lines['loop_stages']}")
+    if "protocol_lens" in v9_lines:
+        lines.extend(v9_lines["protocol_lens"])
+    if "stage_plants" in v9_lines:
+        lines.extend(v9_lines["stage_plants"])
+    if "unverified_figures" in v9_lines:
+        lines.append(v9_lines["unverified_figures"])
     if "component_implementation" in v9_lines:
         lines.append(v9_lines["component_implementation"])
     if "data_need" in v9_lines:

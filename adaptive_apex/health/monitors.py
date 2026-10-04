@@ -733,11 +733,6 @@ _FL_REL = "data/prospecting/fabric_ledger.jsonl"
 _KC_REL = "data/trials/kc4_pool.jsonl"
 
 
-def _fabric(ctx):
-    # I09 (2026-10-03): the capped list, kept for callers that want a
-    # bounded sample; every whole-population check below streams instead.
-    return ctx.jsonl(_FL_REL)
-
 def _fabric_all(ctx):
     """Every row, streamed (the G-lens field check is whole-population)."""
     return ctx.rows_where(_FL_REL, lambda r: True, "all")
@@ -1995,7 +1990,11 @@ WIRINGS: Dict[int, Wiring] = {
                "targeting_table", _m_targeting_rows, "targeting_table"),
     15: Wiring(_FL, _fabric_looks_rows, ("cost_vector",),
                "fabric_ledger LOOKs", _m_fabric_looks, "governor ledger"),
-    16: Wiring(_FL, _fabric, ("entry_id", "occurred_at", "recorded_on"),
+    # 2026-10-04: was `_fabric`, the capped list — the one G-lens reader
+    # I09's sweep missed, so component 16 was judged over the OLDEST 20,000
+    # of 54,140 rows and HC.read_attest said so on the first nightly after
+    # I09. Streams now, as wiring 4 over the same store already did.
+    16: Wiring(_FL, _fabric_all, ("entry_id", "occurred_at", "recorded_on"),
                "fabric_ledger", _m_fabric_looks, "fabric_ledger"),
     17: Wiring(_TT, _targeting, ("screen_ref", "screen_status"),
                "targeting_table", _m_targeting_rows, "targeting_table"),
