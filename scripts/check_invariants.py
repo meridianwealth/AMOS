@@ -64,16 +64,38 @@ def _seq_advanced(L):
 
 SEQ_NOTE = ""
 
+#: Identities whose GUARD was false on the last `check`, as
+#: "<id> (<clause>)". Not violations - they did not evaluate at all, which is
+#: a different and quieter thing. Named because "every APPLICABLE identity
+#: holds" is only honest if the inapplicable ones are listed: measured
+#: 2026-10-04, four of eleven were inapplicable on the live L, among them
+#: I4-universe-screen (law 8 - a screen-failed instrument must never be
+#: marked tradable) and I5-schedules-bounded. A reader took GREEN for "the
+#: laws hold".
+INAPPLICABLE = []
+
 
 def check(L, record_seq=True):
-    """-> list of violation SENTENCES (empty = all identities hold)."""
+    """-> list of violation SENTENCES (empty = all identities hold).
+
+    Also refreshes `INAPPLICABLE`, the identities that did not evaluate. A
+    caller that prints only the return value reports a GREEN that is silent
+    about them, which is the defect this list exists to end.
+    """
     B = BACKEND
     out = []
+    del INAPPLICABLE[:]
     # I1-cash-equity (law 1)
     try:
         if (False):
             if not (True):
                 out.append('I1-cash-equity: N/A-BY-SHAPE: no cash/equity keys exist in contract 1.9.0 — recorded so the identity is not mistaken for checked; activates when a cash key ships')
+        else:
+            # The guard is false, so this identity did not evaluate. Recorded
+            # rather than passed over: an identity that RAISES is already a
+            # finding below, and one that is simply skipped was silent until
+            # 2026-10-04.
+            INAPPLICABLE.append("I1-cash-equity (law 1)")
     except Exception as exc:
         out.append("identity I1-cash-equity could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -82,6 +104,12 @@ def check(L, record_seq=True):
         if (bool(L.get('fills'))):
             if not (all(f.get('qty') and f.get('px') and str(f.get('rcp','')).strip() for f in L['fills'])):
                 out.append('I2-fills-well-formed: a fill without qty, px, or an rcp disclosure is on the emit (CR-017: every fill cites its receipt state)')
+        else:
+            # The guard is false, so this identity did not evaluate. Recorded
+            # rather than passed over: an identity that RAISES is already a
+            # finding below, and one that is simply skipped was silent until
+            # 2026-10-04.
+            INAPPLICABLE.append("I2-fills-well-formed (CR-017)")
     except Exception as exc:
         out.append("identity I2-fills-well-formed could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -90,6 +118,12 @@ def check(L, record_seq=True):
         if (bool(L.get('learned'))):
             if not (all(all(str(e.get(k,'')).strip() for k in ('who','what','ev','eff','rcp')) for e in L['learned'])):
                 out.append('I3-learned-complete: a learned entry lacks who/what/ev/eff/rcp — law 10 forbids emitting a move as a lesson')
+        else:
+            # The guard is false, so this identity did not evaluate. Recorded
+            # rather than passed over: an identity that RAISES is already a
+            # finding below, and one that is simply skipped was silent until
+            # 2026-10-04.
+            INAPPLICABLE.append("I3-learned-complete (CR-007)")
     except Exception as exc:
         out.append("identity I3-learned-complete could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -98,6 +132,12 @@ def check(L, record_seq=True):
         if (bool(L.get('universe'))):
             if not (all(not (isinstance(r.get('screen'),dict) and r['screen'].get('pass') is False and r.get('tradable')) for r in L['universe'])):
                 out.append('I4-universe-screen: a screen-failed instrument is marked tradable — law 8 violated on the emit itself')
+        else:
+            # The guard is false, so this identity did not evaluate. Recorded
+            # rather than passed over: an identity that RAISES is already a
+            # finding below, and one that is simply skipped was silent until
+            # 2026-10-04.
+            INAPPLICABLE.append("I4-universe-screen (CR-004/005)")
     except Exception as exc:
         out.append("identity I4-universe-screen could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -106,6 +146,12 @@ def check(L, record_seq=True):
         if (bool(L.get('schedules'))):
             if not (all(isinstance(p.get('left'),(int,float)) and isinstance(p.get('of'),(int,float)) and str(p.get('next','')).strip() for p in L['schedules'])):
                 out.append('I5-schedules-bounded: a schedule row lacks its bounds (left/of/next) — unbounded standing authority on the emit')
+        else:
+            # The guard is false, so this identity did not evaluate. Recorded
+            # rather than passed over: an identity that RAISES is already a
+            # finding below, and one that is simply skipped was silent until
+            # 2026-10-04.
+            INAPPLICABLE.append("I5-schedules-bounded (CR-006)")
     except Exception as exc:
         out.append("identity I5-schedules-bounded could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -114,6 +160,12 @@ def check(L, record_seq=True):
         if (bool((L.get('drift') or {}).get('chain'))):
             if not (all(__import__('os').path.exists(__import__('os').path.join(B, r['repo'].split(' ')[0])) and __import__('os').path.exists(__import__('os').path.join(B, r['test'].split(' ')[0])) for r in L['drift']['chain'] if r.get('st')=='aligned')):
                 out.append('I6-drift-refs-resolve: an aligned drift row cites a repo artefact or test that does not exist on disk — the chain is claiming an alignment nothing enforces')
+        else:
+            # The guard is false, so this identity did not evaluate. Recorded
+            # rather than passed over: an identity that RAISES is already a
+            # finding below, and one that is simply skipped was silent until
+            # 2026-10-04.
+            INAPPLICABLE.append("I6-drift-refs-resolve (CR-008)")
     except Exception as exc:
         out.append("identity I6-drift-refs-resolve could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -122,6 +174,12 @@ def check(L, record_seq=True):
         if (isinstance((L.get('meta') or {}).get('seq'), int)):
             if not (_seq_advanced(L) if record_seq else True):
                 out.append("P1-seq-monotonic: the emit's seq did not advance on the previous seen emit — a replayed or stuck emitter")
+        else:
+            # The guard is false, so this identity did not evaluate. Recorded
+            # rather than passed over: an identity that RAISES is already a
+            # finding below, and one that is simply skipped was silent until
+            # 2026-10-04.
+            INAPPLICABLE.append("P1-seq-monotonic (CR-023)")
     except Exception as exc:
         out.append("identity P1-seq-monotonic could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -130,6 +188,12 @@ def check(L, record_seq=True):
         if (bool(L.get('envelopes'))):
             if not (all(not (e.get('st')=='not-viable' and isinstance(e.get('floor'),(int,float)) and isinstance(e.get('ceiling'),(int,float)) and e['floor'] <= e['ceiling']) for e in L['envelopes'])):
                 out.append('P2-envelope-arithmetic: an envelope claims not-viable while its own floor does not exceed its ceiling — the verdict contradicts its arithmetic')
+        else:
+            # The guard is false, so this identity did not evaluate. Recorded
+            # rather than passed over: an identity that RAISES is already a
+            # finding below, and one that is simply skipped was silent until
+            # 2026-10-04.
+            INAPPLICABLE.append("P2-envelope-arithmetic (CR-019)")
     except Exception as exc:
         out.append("identity P2-envelope-arithmetic could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -138,6 +202,12 @@ def check(L, record_seq=True):
         if (isinstance((L.get('wip') or {}).get('open'), int) and isinstance(L.get('workorders'), list)):
             if not (L['wip']['open'] >= len(L['workorders'])):
                 out.append('P3-wip-covers-workorders: wip.open is smaller than the work orders shown — the count and the list disagree')
+        else:
+            # The guard is false, so this identity did not evaluate. Recorded
+            # rather than passed over: an identity that RAISES is already a
+            # finding below, and one that is simply skipped was silent until
+            # 2026-10-04.
+            INAPPLICABLE.append("P3-wip-covers-workorders (H28)")
     except Exception as exc:
         out.append("identity P3-wip-covers-workorders could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -146,6 +216,12 @@ def check(L, record_seq=True):
         if (bool(L.get('strategies')) and bool(L.get('positions'))):
             if not (all(any(str(p.get('by','')).startswith(s['id']) for p in L['positions']) for s in L['strategies'])):
                 out.append('P4-strategies-on-book: a databank strategy has no leg on the paper book — the databank and the book disagree about who exists')
+        else:
+            # The guard is false, so this identity did not evaluate. Recorded
+            # rather than passed over: an identity that RAISES is already a
+            # finding below, and one that is simply skipped was silent until
+            # 2026-10-04.
+            INAPPLICABLE.append("P4-strategies-on-book (CR-002)")
     except Exception as exc:
         out.append("identity P4-strategies-on-book could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -154,6 +230,12 @@ def check(L, record_seq=True):
         if (isinstance((L.get('money') or {}).get('total'),(int,float))):
             if not (L['money']['total'] >= 0):
                 out.append('P5-money-progress: the money total is negative on a long-only, no-leverage book — impossible by constitution (CA-001)')
+        else:
+            # The guard is false, so this identity did not evaluate. Recorded
+            # rather than passed over: an identity that RAISES is already a
+            # finding below, and one that is simply skipped was silent until
+            # 2026-10-04.
+            INAPPLICABLE.append("P5-money-progress (law 4)")
     except Exception as exc:
         out.append("identity P5-money-progress could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -173,8 +255,17 @@ def main() -> int:
         for v in violations:
             print("  " + v)
         return 1
+    total = len(INAPPLICABLE) + 0
     print("INVARIANTS GREEN - every applicable identity holds "
           "(shallow-lie coverage only; see module docstring)")
+    if INAPPLICABLE:
+        # Named, because "applicable" is otherwise doing silent work. This is
+        # a REPORT, not a verdict: a false guard is often legitimate (no fills
+        # today means nothing to check). What it must never be is invisible.
+        print(f"  NOT EVALUATED - {len(INAPPLICABLE)} identity(ies) had no "
+              f"data to check, so this GREEN says nothing about them:")
+        for i in INAPPLICABLE:
+            print("    - " + i)
     if SEQ_NOTE:
         print("  note: " + SEQ_NOTE)
     return 0

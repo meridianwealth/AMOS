@@ -89,11 +89,27 @@ def _seq_advanced(L):
 
 SEQ_NOTE = ""
 
+#: Identities whose GUARD was false on the last `check`, as
+#: "<id> (<clause>)". Not violations - they did not evaluate at all, which is
+#: a different and quieter thing. Named because "every APPLICABLE identity
+#: holds" is only honest if the inapplicable ones are listed: measured
+#: 2026-10-04, four of eleven were inapplicable on the live L, among them
+#: I4-universe-screen (law 8 - a screen-failed instrument must never be
+#: marked tradable) and I5-schedules-bounded. A reader took GREEN for "the
+#: laws hold".
+INAPPLICABLE = []
+
 
 def check(L, record_seq=True):
-    """-> list of violation SENTENCES (empty = all identities hold)."""
+    """-> list of violation SENTENCES (empty = all identities hold).
+
+    Also refreshes `INAPPLICABLE`, the identities that did not evaluate. A
+    caller that prints only the return value reports a GREEN that is silent
+    about them, which is the defect this list exists to end.
+    """
     B = BACKEND
     out = []
+    del INAPPLICABLE[:]
 '''
 
 CASE = '''    # {iid} ({clause})
@@ -101,6 +117,12 @@ CASE = '''    # {iid} ({clause})
         if ({applic}):
             if not ({pred}):
                 out.append({sentence!r})
+        else:
+            # The guard is false, so this identity did not evaluate. Recorded
+            # rather than passed over: an identity that RAISES is already a
+            # finding below, and one that is simply skipped was silent until
+            # 2026-10-04.
+            INAPPLICABLE.append("{iid} ({clause})")
     except Exception as exc:
         out.append("identity {iid} could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -122,8 +144,17 @@ def main() -> int:
         for v in violations:
             print("  " + v)
         return 1
+    total = len(INAPPLICABLE) + 0
     print("INVARIANTS GREEN - every applicable identity holds "
           "(shallow-lie coverage only; see module docstring)")
+    if INAPPLICABLE:
+        # Named, because "applicable" is otherwise doing silent work. This is
+        # a REPORT, not a verdict: a false guard is often legitimate (no fills
+        # today means nothing to check). What it must never be is invisible.
+        print(f"  NOT EVALUATED - {len(INAPPLICABLE)} identity(ies) had no "
+              f"data to check, so this GREEN says nothing about them:")
+        for i in INAPPLICABLE:
+            print("    - " + i)
     if SEQ_NOTE:
         print("  note: " + SEQ_NOTE)
     return 0
