@@ -26,6 +26,16 @@
 //   node verify/walk/mc_walk.js --plant-<x>     one planted defect; the run MUST go RED (five plants)
 //   node verify/walk/mc_walk.js --pages a,b     restrict the walk (default: all 20 pages)
 //   node verify/walk/mc_walk.js --width 390     walk at a narrow viewport (F24's gate matrix)
+//   node verify/walk/mc_walk.js --without a,b   DIAGNOSTIC: delete those top-level L keys before
+//                                               walking, so a finding can be attributed to a key
+//                                               CAUSALLY rather than by which page it sits on.
+//                                               Writes nothing - not the census, not the baseline.
+//   node verify/walk/mc_walk.js --dump f.json   DIAGNOSTIC: write the flattened finding set to a
+//                                               file, for an external partition. Writes nothing else.
+//
+// Every --baseline also writes <baseline>.input.json: the key set and a digest of the L it was
+// recorded against. A normal run REPORTS the drift against that record so a stale baseline names
+// its own cause. It is evidence, never a verdict - the data changes daily and that is not a fault.
 "use strict";
 const fs = require("fs");
 const os = require("os");
@@ -49,16 +59,32 @@ const headings = require("./lib/headings");
 const verdictsLib = require("./lib/verdicts");
 const { tokens, isIdentifier, skeleton, skelAt } = require("./lib/tokens");
 
+const crypto = require("crypto");
 const argv = process.argv.slice(2);
 const has = f => argv.includes(f);
 const val = (f, d) => { const i = argv.indexOf(f); return i > -1 ? argv[i + 1] : d; };
 const WRITE_BASELINE = has("--baseline");
 const MC = parseInt(val("--mc", "0"), 10) || 0;
 const WIDTH = parseInt(val("--width", "1600"), 10);
+// DIAGNOSTIC flags (2026-10-04). Both default to off and neither changes what the walk DECIDES.
+// `--without` exists because a baseline goes stale by CAUSE, not site by site: L.json grew 59 -> 72
+// keys after the 2026-09-30 baseline and the walk reported 348 new sites, which is far past any
+// threshold at which a human review of a diff is real. Deleting the suspected keys and re-walking
+// says which findings exist BECAUSE of them. Ablation can also ADD findings (an emptied section
+// renders its own site), so the caller must partition three ways and not two.
+const WITHOUT = (val("--without", "") || "").split(",").map(x => x.trim()).filter(Boolean);
+const DUMP = val("--dump", "");
 // One baseline per WIDTH: a narrow viewport renders different content, so a 390px walk compared against the
 // wide baseline reports every wide-only finding as "no longer present" and says nothing (measured
 // 2026-09-22: 1,500 of them). The default width keeps the original filename.
 const BASELINE = path.join(BASELINE_DIR, WIDTH === 1600 ? "baseline.json" : "baseline-" + WIDTH + ".json");
+
+// The record of what a baseline was recorded AGAINST (2026-10-04). Without it a stale baseline is
+// unattributable: the served L is uncommitted and each emit overwrites it, so the input a baseline
+// was taken from ceases to exist the next time the emitter runs. Measured that day: the walk went
+// RED on 348 new sites, HEAD's L.json predated the baseline by a fortnight so a git diff was the
+// wrong instrument, and ablation could account for only 18 of them.
+const BASELINE_INPUT = BASELINE.replace(/\.json$/, "") + ".input.json";
 const PLANTS = {
   date: has("--plant-literal-date"),
   static: has("--plant-static-number"),
@@ -122,6 +148,29 @@ function restore() { if (uiBackup !== null) { fs.writeFileSync(UI, uiBackup); ui
 // ---------------------------------------------------------------- bridge
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "walk-"));
 const baseL = JSON.parse(fs.readFileSync(BASE_L, "utf-8"));
+// A digest of the L AS SERVED, taken before any ablation, so the record describes the real page
+// state. Key order is sorted so a re-serialisation with different ordering is not read as a change.
+function lDigest(L) {
+  const keys = Object.keys(L).sort();
+  const canon = JSON.stringify(keys.map(k => [k, L[k]]));
+  return { keys, sha256: crypto.createHash("sha256").update(canon).digest("hex") };
+}
+
+// The ablation, and it REFUSES a key that is not there: a silent no-op would make the partition
+// read "all 348 explained" while having changed nothing, which is the failure mode this whole
+// diagnostic exists to avoid.
+if (WITHOUT.length) {
+  const missing = WITHOUT.filter(k => !(k in baseL));
+  if (missing.length) {
+    console.error("WALK ERROR: --without names " + missing.length + " key(s) absent from "
+                + "state/L.json: " + missing.join(", ") + ". A no-op ablation would report every "
+                + "finding as explained while changing nothing.");
+    process.exit(1);
+  }
+  for (const k of WITHOUT) delete baseL[k];
+  console.log("WALK --without: " + WITHOUT.length + " key(s) ablated (" + WITHOUT.join(", ")
+            + "); " + Object.keys(baseL).length + " key(s) served. DIAGNOSTIC - writes nothing.");
+}
 function serve(L) { fs.writeFileSync(path.join(scratch, "L.json"), JSON.stringify(L)); }
 serve(baseL);
 plant();
@@ -429,7 +478,7 @@ function selfTest() {
   // running the plants carried the planted finding - measured: the census committed with F13 held the
   // heading plant s row, and a later comparison against it read as a real change. The census is the
   // page s state; a plant is not the page.
-  if (!ANY_PLANT) {
+  if (!ANY_PLANT && !WITHOUT.length) {
     fs.mkdirSync(CENSUS_DIR, { recursive: true });
     fs.writeFileSync(path.join(CENSUS_DIR, "census.json"), JSON.stringify(census, null, 1));
   }
@@ -440,7 +489,27 @@ function selfTest() {
   await browser.close();
 
   const now = flatten(census);
+  if (DUMP) {
+    fs.writeFileSync(DUMP, JSON.stringify([...now].sort(), null, 1));
+    console.log("WALK DUMP - " + now.size + " finding(s) written to " + DUMP);
+  }
+  if (WRITE_BASELINE && WITHOUT.length) {
+    console.error("WALK ERROR: --baseline with --without would record an ABLATED page as the "
+                + "starting state. Refused.");
+    bye(1);
+  }
   if (WRITE_BASELINE) {
+    const d = lDigest(baseL);
+    fs.writeFileSync(BASELINE_INPUT, JSON.stringify({
+      recorded_on: new Date().toISOString().slice(0, 10),
+      width: WIDTH, pages: PAGES, lenses: LENSES,
+      l_sha256: d.sha256, l_key_count: d.keys.length, l_keys: d.keys,
+      note: "The L this baseline was recorded against. state/L.json is "
+          + "uncommitted and each emit overwrites it, so without this record "
+          + "a stale baseline cannot be attributed to a cause."
+    }, null, 1));
+    console.log("WALK BASELINE INPUT RECORDED — " + d.keys.length
+              + " key(s), sha256 " + d.sha256.slice(0, 12));
     fs.writeFileSync(BASELINE, JSON.stringify([...now].sort(), null, 1));
     console.log("WALK BASELINE WRITTEN — " + now.size + " finding(s) recorded as the starting state");
     bye(0);
@@ -453,6 +522,36 @@ function selfTest() {
   }
 
   if (!fs.existsSync(BASELINE)) { console.error("FAIL: no baseline. Run with --baseline once, deliberately."); bye(1); }
+  // INPUT DRIFT — evidence, not a verdict. It says what changed about the baseline's own input, so
+  // a new finding can be attributed instead of guessed at.
+  if (!WITHOUT.length) {
+    if (!fs.existsSync(BASELINE_INPUT)) {
+      console.log("WALK INPUT RECORD: ABSENT for this baseline — it was taken before the record "
+                + "existed, so any new finding below CANNOT be attributed to an input change. "
+                + "Re-baselining would bury it. Record one with the next deliberate --baseline.");
+    } else {
+      const rec = JSON.parse(fs.readFileSync(BASELINE_INPUT, "utf-8"));
+      const d = lDigest(baseL);
+      if (d.sha256 === rec.l_sha256) {
+        console.log("WALK INPUT RECORD: the served L is IDENTICAL to the baseline's "
+                  + "(sha256 " + d.sha256.slice(0, 12) + "), so any new finding below is a PAGE "
+                  + "change, not a data change.");
+      } else {
+        const was = new Set(rec.l_keys || []);
+        const nowk = new Set(d.keys);
+        const addedK = d.keys.filter(k => !was.has(k));
+        const goneK = (rec.l_keys || []).filter(k => !nowk.has(k));
+        console.log("WALK INPUT RECORD: the served L DIFFERS from the baseline's "
+                  + "(recorded " + rec.recorded_on + ", " + rec.l_key_count + " keys; now "
+                  + d.keys.length + ")."
+                  + (addedK.length ? " keys ADDED: " + addedK.join(",") : "")
+                  + (goneK.length ? " keys REMOVED: " + goneK.join(",") : "")
+                  + ((!addedK.length && !goneK.length)
+                      ? " Same key set, so the CONTENT changed — use --without <keys> to attribute."
+                      : ""));
+      }
+    }
+  }
   const baseline = new Set(JSON.parse(fs.readFileSync(BASELINE, "utf-8")));
   const added = [...now].filter(x => !baseline.has(x));
   const gone = [...baseline].filter(x => !now.has(x));
