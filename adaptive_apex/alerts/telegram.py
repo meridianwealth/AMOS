@@ -133,6 +133,8 @@ class Reply:
     outbox_rows: List[dict] = field(default_factory=list)
     callback_id: Optional[str] = None
     html: bool = False        # True only for a body already rendered by content.py
+    ask_text: Optional[str] = None     # set when the message is an ASK for the worker (rung >= ASK)
+    ask_rows: List[dict] = field(default_factory=list)   # rating / confirm acts for the asks ledgers
 
 
 def _chat_of(update: dict) -> Optional[str]:
@@ -155,12 +157,26 @@ def handle(update: dict, *, root: str, now: float, day: str, chat_id: str,
         return _callback(data, now=now, day=day, states=states, callback_id=str(cq.get("id") or ""))
     text = str((update.get("message") or {}).get("text") or "").strip()
     if not text.startswith("/"):
-        return Reply(REFUSAL)
+        # the ASK tier (rulings a–e, 2026-10-04): free text is an investigation when the
+        # tier stands at ASK or above; at COMMANDS it is refused with the reason
+        from .ask import read_rung
+        rung = read_rung(root).get("rung", "ASK")
+        if rung == "COMMANDS" or not text:
+            return Reply(REFUSAL + (f" (the ask tier stands at COMMANDS: {read_rung(root).get('reason')})" if text else ""))
+        return Reply("", ask_text=text)
     parts = text.split()
     cmd = parts[0].split("@")[0].lower()
     args = parts[1:]
     if cmd == "/help":
-        return Reply("commands (read-only): " + ", ".join(READ_ONLY_COMMANDS))
+        return Reply("commands (read-only): " + ", ".join(READ_ONLY_COMMANDS) + ", /drafts, /rung. "
+                     "Anything else you type is an ASK: one read-only Claude Code run over the estate; "
+                     "say 'think hard' for Fable, 'quick' for Sonnet.")
+    if cmd == "/drafts":
+        return Reply(drafts_text(root))
+    if cmd == "/rung":
+        from .ask import read_rung
+        r = read_rung(root)
+        return Reply(f"ask tier: {r.get('rung')} — {r.get('reason')}")
     if cmd == "/status":
         return Reply(status_text(daemon_alive, heartbeat_age_s))
     if cmd == "/tasks":
@@ -224,10 +240,42 @@ def _callback(data: str, *, now: float, day: str, states: Dict[str, Any], callba
         r = _ack(":".join(parts[1:]), now=now, day=day, states=states)
     elif parts[0] == "mute" and len(parts) >= 3:
         r = _mute(":".join(parts[1:-1]), parts[-1], now=now, day=day, states=states)
+    elif parts[0] == "rate" and len(parts) == 3 and parts[2] in ("up", "down"):
+        # the accuracy record the ask tier's ratchet reads
+        r = Reply(f"noted: {parts[1]} rated {'👍' if parts[2] == 'up' else '👎'}",
+                  ask_rows=[{"kind": "rating", "ask_id": parts[1], "up": parts[2] == "up", "at": now, "day": day}])
+    elif parts[0] == "confirm" and len(parts) == 2:
+        # the owner's word on a DRAFT: a row, never a write — a session applies it
+        r = Reply(f"confirmed {parts[1]} — recorded as your word; the next session applies it by the record's own route "
+                  "and quotes this confirmation. Nothing has been written yet.",
+                  ask_rows=[{"kind": "confirm", "draft_id": parts[1], "at": now, "day": day}])
     else:
         r = Reply(REFUSAL)
     r.callback_id = callback_id
     return r
+
+
+def ask_buttons(ask_id: str) -> List[Tuple[str, str]]:
+    return [("👍", f"rate:{ask_id}:up"), ("👎", f"rate:{ask_id}:down")]
+
+
+def draft_buttons(draft_ids: Sequence[str]) -> List[Tuple[str, str]]:
+    return [(f"confirm {d}", f"confirm:{d}") for d in draft_ids][:4]
+
+
+def drafts_text(root: str) -> str:
+    from .ask import drafts as _drafts
+    rows = _drafts(root)
+    if not rows:
+        return "no drafts on the record"
+    by = {r["draft_id"]: r for r in rows if r.get("kind") == "draft"}
+    confirmed = {r["draft_id"] for r in rows if r.get("kind") == "confirm"}
+    applied = {r["draft_id"] for r in rows if r.get("kind") == "applied"}
+    lines = []
+    for did, r in by.items():
+        state = "APPLIED" if did in applied else ("CONFIRMED, awaiting a session" if did in confirmed else "staged, awaiting your confirm")
+        lines.append(f"{did} [{r.get('draft_kind')}] {state}: {str(r.get('body') or '')[:120]}")
+    return "\n".join(lines[-12:])
 
 
 def status_text(daemon_alive: Optional[Dict[str, bool]], heartbeat_age_s: Optional[float]) -> str:

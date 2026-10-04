@@ -99,6 +99,22 @@ def render_digest(lines: Sequence[str], *, data_day: str) -> str:
     return _cut(f"{head}\n{body}")
 
 
+def split_message(text: str, limit: int = MAX_LEN) -> List[str]:
+    """A long reply as several messages, each within Telegram's limit, split
+    at a line break where one exists; nothing is dropped (the ASK tier's
+    answers; alerts are cut, never split)."""
+    parts: List[str] = []
+    rest = text
+    while len(rest) > limit:
+        cut = rest.rfind("\n", 0, limit)
+        if cut < limit // 2:
+            cut = limit
+        parts.append(rest[:cut])
+        rest = rest[cut:].lstrip("\n")
+    parts.append(rest)
+    return parts
+
+
 def scrub(text: str, secrets: Iterable[str]) -> str:
     """For log lines and error strings: replace any secret value by a mark."""
     for s in secrets:

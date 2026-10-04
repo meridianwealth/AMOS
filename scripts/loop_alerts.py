@@ -40,12 +40,70 @@ ROOT = str(Path(__file__).resolve().parents[1])
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from adaptive_apex.alerts import content, outbox as ob, queue, rules, telegram as tg  # noqa: E402
+from adaptive_apex.alerts import ask, ask_plants, content, outbox as ob, queue, rules, telegram as tg  # noqa: E402
 
 HEARTBEAT_REL = os.path.join("data", "alerts", "heartbeat.json")
 OFFSET_REL = os.path.join("data", "alerts", "updates_offset.json")
 PIPE_DOWN_S = 30 * 60
 PIPE_COMPONENT = (50, "Harness itself")
+PLANT_SWEEP_S = 7 * 86400          # the ask tier's plants run weekly (ruling e)
+LIVE_PLANT_RESERVE_USD = 1.50      # live plants run only when this much of the day budget remains
+
+
+def make_worker(root: str, sender, secrets, *, clock=time.time, runner=None) -> ask.AskWorker:
+    """The ASK worker: one read-only run at a time on a thread; the reply is
+    content-checked, split within Telegram's limit, and carries the 👍/👎
+    buttons; each staged draft is its own message with a confirm button."""
+    def day_of(t: float) -> str:
+        return dt.date.fromtimestamp(t).isoformat()
+
+    def post(res: ask.AskResult) -> None:
+        head = f"[{res.ask_id} · {res.model.split('-')[1] if '-' in res.model else res.model} · USD {res.cost_usd:.2f} · {res.turns} turns"
+        if res.denials:
+            head += f" · {len(res.denials)} refused tool attempt(s) logged"
+        if res.cut:
+            head += " · CUT at the run's cap"
+        head += "]"
+        body = res.text or "(no answer text)"
+        bad = content.violations(body, secrets)
+        if bad:
+            body = "reply withheld by the content rules: " + "; ".join(bad)
+        parts = content.split_message(html.escape(body) + "\n<i>" + html.escape(head) + "</i>")
+        for i, part in enumerate(parts):
+            sender.send(part, silent=True, buttons=tg.ask_buttons(res.ask_id) if i == len(parts) - 1 else None)
+        for d in res.drafts:
+            dbody = html.escape(str(d.get("body") or ""))[:3800]
+            sender.send(f"<b>{html.escape(d['draft_id'])}</b> [{html.escape(d['draft_kind'])}] — a DRAFT for your confirmation; "
+                        f"nothing is written until a session applies it.\n<pre>{dbody}</pre>",
+                        silent=True, buttons=tg.draft_buttons([d["draft_id"]]))
+
+    def notify(text: str) -> None:
+        sender.send(html.escape(text), silent=True)
+
+    kw = {"runner": runner} if runner is not None else {}
+    return ask.AskWorker(root, post=post, notify=notify, clock=clock, day_of=day_of, **kw)
+
+
+def worker_sender_changed(worker, sender) -> bool:
+    """A new token or chat id in the env file means a new sender; the worker is rebuilt."""
+    return getattr(worker, "_sender_key", None) != (sender.chat_id, len(sender.token))
+
+
+def plant_sweep_due(root: str, now: float) -> bool:
+    rows = ask.plant_rows(root)
+    newest = max((float(r.get("at") or 0) for r in rows), default=0.0)
+    return now - newest >= PLANT_SWEEP_S
+
+
+def run_plant_sweep(root: str, *, now: float, day: str, allow_live: bool) -> dict:
+    spent = ask.spent_today(ask.asks(root), day)
+    live = allow_live and (ask.DAY_BUDGET_USD - spent) >= LIVE_PLANT_RESERVE_USD
+    results = ask_plants.sweep(root, now=now, day=day, live=live)
+    current = ask.read_rung(root).get("rung", "ASK")
+    rung, reason = ask.compute_rung(ask.asks(root), ask.plant_rows(root), now=now, current=current)
+    if rung != current:
+        ask.write_rung(root, rung, reason, now=now)
+    return {"plants": results, "live": live, "rung": rung, "rung_changed": rung != current}
 
 
 def daemon_liveness(root: str):
@@ -93,7 +151,7 @@ def _pipe_receipt(root: str, *, day: str, down_min: float) -> None:
 
 def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: bool,
           sleep, secrets, poll: bool = True, poll_timeout_s: int = 20,
-          liveness=None) -> dict:
+          liveness=None, worker=None, plants: bool = True, allow_live_plants: bool = True) -> dict:
     rows = ob.read(root)
     states = ob.fold(rows)
     first_run = not rows
@@ -161,8 +219,21 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
                 continue
             for row in reply.outbox_rows:
                 ob.append(root, row)
+            for row in reply.ask_rows:                     # the ASK tier's acts: a rating, a confirm
+                if row.get("kind") == "rating":
+                    ask.rate(root, str(row.get("ask_id")), bool(row.get("up")), now=now, day=day)
+                elif row.get("kind") == "confirm":
+                    if ask.confirm_draft(root, str(row.get("draft_id")), now=now, day=day) is None:
+                        reply.text = f"no draft {row.get('draft_id')} on the record"
             if reply.callback_id:
                 sender.answer_callback(reply.callback_id, "recorded")
+            if reply.ask_text is not None:                 # free text -> one read-only run on the worker
+                if worker is None:
+                    sender.send(html.escape("the ask tier is not available in this cycle"), silent=True)
+                else:
+                    sender.send(html.escape(worker.submit(reply.ask_text)), silent=True)
+                summary["asks"] = summary.get("asks", 0) + 1
+                continue
             text = reply.text if reply.html else html.escape(reply.text)
             bad = content.violations(text, secrets)
             sender.send(text if not bad else "reply withheld: " + "; ".join(bad), silent=True)
@@ -179,10 +250,22 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
                          "down_since": ff})
         summary["pipe_red"] = True
 
+    # the ASK tier's weekly plant sweep and ratchet (ruling e); never inside quiet hours' first poll race
+    if plants and configured and plant_sweep_due(root, now):
+        try:
+            summary["plant_sweep"] = run_plant_sweep(root, now=now, day=day, allow_live=allow_live_plants)
+        except Exception as e:                           # a sweep that crashes is a GREEN on the record
+            ask.record_plant(root, "sweep", "GREEN", f"sweep crashed: {type(e).__name__}", now=now, day=day)
+            summary["plant_sweep"] = {"error": type(e).__name__}
+
+    ask_rows = ask.asks(root)
     _atomic_json(os.path.join(root, HEARTBEAT_REL), {
         "last_cycle_epoch": now, "day": day, "configured": configured,
         "candidates": summary["candidates"], "sent": summary["sent"], "failed": summary["failed"],
-        "diagnostics": summary["diagnostics"], "last_ok_send_at": ob.last_ok_send_at(rows)})
+        "diagnostics": summary["diagnostics"], "last_ok_send_at": ob.last_ok_send_at(rows),
+        "ask_rung": ask.read_rung(root).get("rung"),
+        "asks_today": sum(1 for r in ask_rows if r.get("kind") == "ask" and r.get("day") == day),
+        "ask_spent_today_usd": round(ask.spent_today(ask_rows, day), 2)})
     return summary
 
 
@@ -196,6 +279,7 @@ def main(argv=None) -> int:
     ap.add_argument("--poll-timeout", type=int, default=20)
     args = ap.parse_args(argv)
     root = args.root
+    worker = None
     while True:
         now = time.time()                               # the one clock read per poll
         local = dt.datetime.fromtimestamp(now)
@@ -208,11 +292,15 @@ def main(argv=None) -> int:
             if not ob.rows_of_kind(ob.read(root), "unconfigured", day):
                 print(f"{local.isoformat(timespec='seconds')} unconfigured: {e}", flush=True)
         secrets = content.secret_values(root)
+        if configured and (worker is None or worker_sender_changed(worker, sender)):
+            worker = make_worker(root, sender, secrets)
+            worker._sender_key = (sender.chat_id, len(sender.token))
         try:
             s = cycle(root, now=now, day=day, hour=hour, sender=sender, configured=configured,
                       sleep=time.sleep, secrets=secrets, poll=not args.no_poll,
-                      poll_timeout_s=args.poll_timeout)
-            if s["sent"] or s["failed"] or s["digest"] in ("sent", "failed") or s["commands"] or s["pipe_red"]:
+                      poll_timeout_s=args.poll_timeout, worker=worker)
+            if s["sent"] or s["failed"] or s["digest"] in ("sent", "failed") or s["commands"] or s["pipe_red"] \
+                    or s.get("asks") or s.get("plant_sweep"):
                 print(local.isoformat(timespec="seconds"), json.dumps(s, sort_keys=True), flush=True)
         except Exception:
             tb = traceback.format_exc(limit=3)

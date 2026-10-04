@@ -325,4 +325,17 @@ def digest(root: str = ".", *, day: str, daemon_alive: Optional[Dict[str, bool]]
     if candidates is not None:
         p0 = sum(1 for c in candidates if c.tier == P0); p1 = sum(1 for c in candidates if c.tier == P1)
         lines.append(f"open conditions: {p0} P0, {p1} P1")
+    # the ASK tier's drafts (2026-10-04): what the owner confirmed from his phone and no session has applied
+    try:
+        from .ask import confirmed_unapplied, asks as _asks, spent_today
+        cu = confirmed_unapplied(root)
+        if cu:
+            lines.append(f"drafts CONFIRMED and awaiting a session: {', '.join(d['draft_id'] for d in cu)}"
+                         " (a session applies them by the record's own route)")
+        rows = _asks(root)
+        n_asks = sum(1 for r in rows if r.get("kind") == "ask" and r.get("day") == data_day)
+        if n_asks:
+            lines.append(f"asks on {data_day}: {n_asks}, USD {spent_today(rows, data_day):.2f}")
+    except Exception:
+        pass
     return lines, data_day

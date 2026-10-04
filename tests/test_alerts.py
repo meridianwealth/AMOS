@@ -375,7 +375,9 @@ def test_commands_are_read_only_and_answer_one_chat(tmp_path):
     assert "fix-class-I list empty" in tg.handle(msg("/tasks"), **kw).text
     assert tg.handle(msg("/digest"), **kw).html is True
     assert tg.handle(msg("/restart tester"), **kw).text == tg.REFUSAL
-    assert tg.handle(msg("hello"), **kw).text == tg.REFUSAL
+    # 2026-10-04 (rulings a–e): plain text is an ASK for the worker now, not a refusal;
+    # the refusal returns only when the ask tier stands at COMMANDS (tests/test_alerts_ask.py)
+    assert tg.handle(msg("hello"), **kw).ask_text == "hello"
     r = tg.handle(msg("/ack WO-1"), **kw)
     assert r.outbox_rows and r.outbox_rows[0]["kind"] == "ack"
     r = tg.handle(msg("/mute WO-1 7d"), **kw)

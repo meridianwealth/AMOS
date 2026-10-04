@@ -740,3 +740,15 @@ this date):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **Who is TOLD when something is wrong, and what was actually sent?** | the alerts layer `adaptive_apex/alerts/` decides DELIVERY only — tier, channel, repeat, ack, mute — and re-derives nothing the health estate settled: `adaptive_apex/alerts/rules.py` attaches a tier and the source's OWN id to conditions other modules already wrote (kill switch, live lifecycle, daemon pid files, money-path work orders, fix-class-I tasks, T2 verdicts, cost drift, stale traded series, the newest addendum's RULINGS line); `data/alerts/outbox.jsonl` is the append-only record — the row first, the send second, a failed send a row that says so; `scripts/loop_alerts.py` under the daemon manager sends through Telegram and answers READ-ONLY commands; the watcher raises WATCH.alerts_notifier on a stale heartbeat and WATCH.alerts_digest when no digest went out by 09:00. Telegram only, by ruling; quiet hours 23:00–08:00 for P1/P2, never P0. Unconfigured (no TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID in the env file), it RECORDS and sends nothing. The plants are `scripts/mc_alerts.py` |
+
+*Dated note, 2026-10-04 (append; CL-89's ASK tier, rulings a–e ratified "yes for
+all. for 3. lets use opus as default"):* the alerts pointer above now also
+answers **"Can I ask the estate a question from my phone, and what can that
+do?"** — free text to the bot is ONE read-only Claude Code run
+(`adaptive_apex/alerts/ask.py`: dontAsk, Read/Grep/Glob, no shell, no network, Opus 5
+default, USD 1 a run and 10 a day) whose reply carries 👍/👎; an ask to add or log
+something yields a DRAFT in the record's own form (the drafts ledger under the alerts data directory, written on the first draft) that
+the owner confirms and **a session applies — the bot writes nothing but its own
+ledgers**. Confirmed, unapplied drafts are listed in the digest and by the bot's
+drafts command; a session resuming should read them. The plants are
+`scripts/mc_ask_plants.py`; the ratchet stands the tier down on any GREEN.
