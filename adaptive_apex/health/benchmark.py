@@ -195,6 +195,7 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-101": "K06",         # a BUILT claim checked against content HEAD no longer has
     "CL-102": "K00:design",  # a tool's write path rewrites a config file: no store to plant in
     "CL-103": "K00:design",  # a commit method that synthesises the ledger: process, not store
+    "CL-104": "K00:design",  # the checker's own unvetted component list: a detector of unknown precision
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

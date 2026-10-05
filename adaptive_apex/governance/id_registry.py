@@ -717,6 +717,8 @@ CL_DISPOSITION: dict = {
     "89": FOLDED_DONE,
     # concurrent appends tear and lose rows (addendum 582's break test)
     "100": "HC-APPEND-ATOMIC",
+    # the checker's unvetted component list (2026-10-05)
+    "104": "HC-COMPONENT-VET",
 }
 
 
