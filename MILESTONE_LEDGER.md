@@ -71498,3 +71498,5 @@ Edited: `scripts/run_health_checker.py` (6s),
 `adaptive_apex/health/benchmark.py` (CL-105), `amos_health_checker_v10.yaml`,
 `CLAUDE.md` (one dated pointer). Register: I52 age half built, OPEN on X24;
 CL-93 evidence struck and noted; CL-105 filed.
+
+*Dated note, 2026-10-05 (append; where this addendum's and 592's records landed):* the code and research went in as repo commit 8763d07. The CL-105 disposition in adaptive_apex/governance/id_registry.py and the folded baseline 16 in tests/test_one_register.py landed in 0375c23, and the vault register rows (I49 narrowed, I52 age half, I56 BUILT, CL-91 FIXED, CL-93 struck and noted, CL-105 filed) in vault commit 745d9e6. Both were the L06 session's commits, which staged those files whole while this session's suite ran. Nothing was lost or altered: each was checked against HEAD after the fact.
