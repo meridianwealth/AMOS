@@ -72,17 +72,36 @@ def index():
 
 
 def test_only_one_site_is_open_for_issuance(index):
-    """The structural form of "one register", from this row's angle."""
-    from adaptive_apex.governance.id_registry import NAMESPACE_BY_PREFIX
+    """The structural form of "one register", from this row's angle.
+
+    **AMENDED 2026-10-05 (Hussain's ruling, quoted in the addendum that
+    commits this): the premise is "one register issues WORK".** The fault log
+    at the end of the same file issues FAULT ids — its own preamble: *"THIS
+    IS NOT A SECOND REGISTER ... no build order, no resolutions, no plans"* —
+    and had to be declared an issuance site so a register row citing a fault
+    cites something (`--check CL-37` read NOTHING ISSUES IT). So: exactly one
+    open site whose header is the Seq header (work), at most one open site
+    whose header is the fault log's (fault ids), both in open-items.md, and
+    nothing else open. A second WORK site still fails here.
+    """
+    from adaptive_apex.governance.id_registry import (
+        FAULT_LOG_HEADER, NAMESPACE_BY_PREFIX)
     open_sites = [s for s in ISSUANCE_SITES if not s.closed]
-    assert len(open_sites) == 1, [s.key for s in open_sites]
-    assert open_sites[0].register == "open-items.md"
-    # And the spaces it issues into are the only OPEN ones.
+    work = [s for s in open_sites if s.header == ISSUANCE_SITES[0].header]
+    faults = [s for s in open_sites if s.header == FAULT_LOG_HEADER]
+    assert len(work) == 1, [s.key for s in work]
+    assert len(faults) <= 1, [s.key for s in faults]
+    assert len(open_sites) == len(work) + len(faults), [s.key for s in open_sites]
+    assert all(s.register == "open-items.md" for s in open_sites)
+    # And the spaces they issue into are OPEN ones.
     open_spaces = {p for p, n in NAMESPACE_BY_PREFIX.items()
                    if n.status is SpaceStatus.OPEN}
-    issued_live = {i.prefix for i in index.issuances
-                   if i.site_key == open_sites[0].key}
-    assert issued_live <= open_spaces
+    for site in open_sites:
+        issued_live = {i.prefix for i in index.issuances if i.site_key == site.key}
+        assert issued_live <= open_spaces, (site.key, issued_live - open_spaces)
+    # The fault log issues ONLY fault ids.
+    for site in faults:
+        assert {i.prefix for i in index.issuances if i.site_key == site.key} <= {"CL"}
 
 
 @pytest.mark.parametrize("name,phrase", sorted(SUBORDINATION.items()))
@@ -144,10 +163,14 @@ def test_the_register_is_the_only_file_carrying_live_rows(index):
     would reopen `REG-37`. That is what this now asks.
     """
     key = ISSUANCE_SITES[0].key
-    from adaptive_apex.governance.id_registry import NAMESPACE_BY_PREFIX
+    from adaptive_apex.governance.id_registry import (
+        FAULT_LOG_SITE, NAMESPACE_BY_PREFIX)
     in_register = {i.qualified for i in index.issuances if i.site_key == key}
+    # A fault id is not a live WORK row: the fault log's own preamble says
+    # so, and CL_DISPOSITION (below) is what maps each fault to its row.
     stray = [i for i in index.issuances
              if i.site_key != key
+             and i.site_key != FAULT_LOG_SITE.key
              and i.is_active
              and i.register != RETIREMENT_STORE
              and i.qualified not in in_register
@@ -248,3 +271,69 @@ def test_the_disposition_map_does_not_invent_items(index):
     phantom = sorted(set(CPB_DISPOSITION) - issued)
     assert not phantom, (
         f"dispositions for ids the build order does not issue: {phantom}")
+
+
+# --------------------------------------------------------------------------
+# THE FAULT-LOG FOLD — one mechanism cluster per session from 2026-10-05
+# (vault 05-build/fault-build-order.md). Same two directions as the CPB fold,
+# with one difference stated: the CPB map had to be COMPLETE on the day it
+# landed, because its file was closed. The fault log is OPEN and is folded a
+# cluster at a time, so completeness is a RATCHET here — the set of active
+# fault ids with no disposition may only shrink — and a fold session that
+# leaves it larger has un-folded something.
+# --------------------------------------------------------------------------
+
+from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
+
+#: MEASURED 2026-10-05, after the first fold (L01: CL-37, CL-38; the control
+#: CL-89): 99 fault rows, 3 with a disposition. May only fall.
+UNFOLDED_CL_BASELINE = 96
+
+
+def _cl(index):
+    return [i for i in index.issuances if i.prefix == "CL"]
+
+
+def test_the_fault_log_parses_as_an_issuance_site(index):
+    """The probe that NOTHING ISSUES IT used to print: every bold CL id is seen."""
+    ids = sorted(int(i.local) for i in _cl(index))
+    assert ids and ids[0] == 1 and ids == list(range(1, len(ids) + 1)), ids[:5]
+
+
+def test_the_unfolded_fault_set_may_only_shrink(index):
+    undeclared = sorted(i.local for i in _cl(index)
+                        if i.is_active and i.local not in CL_DISPOSITION)
+    assert len(undeclared) <= UNFOLDED_CL_BASELINE, (
+        f"{len(undeclared)} fault ids have no disposition against a baseline of "
+        f"{UNFOLDED_CL_BASELINE}: a fault was logged or a fold was undone — "
+        f"either fold it (vault 05-build/fault-build-order.md) or lower the "
+        f"baseline only when a cluster lands")
+
+
+def test_every_register_id_a_fault_disposition_names_is_a_live_register_row(index):
+    key = ISSUANCE_SITES[0].key
+    live = {i.qualified for i in index.issuances if i.site_key == key}
+    dangling = [f"CL-{local} -> {row}"
+                for local, disposition in sorted(CL_DISPOSITION.items())
+                if disposition not in LITERALS
+                for row in disposition.split() if row not in live]
+    assert not dangling, dangling
+
+
+def test_a_planted_unfolded_fault_is_caught(index):
+    """The probe must fire before its zero is worth anything."""
+    planted = dict(CL_DISPOSITION)
+    planted.pop("37")
+    undeclared = [i.local for i in _cl(index) if i.is_active and i.local not in planted]
+    assert "37" in undeclared and len(undeclared) == UNFOLDED_CL_BASELINE + 1
+    planted = dict(CL_DISPOSITION)
+    planted["37"] = "CR-PILOT-TRADE-UNIT-RENAMED"
+    key = ISSUANCE_SITES[0].key
+    live = {i.qualified for i in index.issuances if i.site_key == key}
+    assert planted["37"] not in live
+
+
+def test_the_fault_disposition_map_does_not_invent_faults(index):
+    issued = {i.local for i in _cl(index)}
+    phantom = sorted(set(CL_DISPOSITION) - issued)
+    assert not phantom, phantom

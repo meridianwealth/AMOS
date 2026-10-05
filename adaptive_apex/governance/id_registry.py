@@ -377,6 +377,11 @@ SUBITEM_HEADING = r"^#{3,4}\s+((?:CPB-)?\d{1,3}[a-z])\.\s"
 #:
 #: Every header below was read off the file on 2026-09-25 and is asserted, not
 #: guessed: a site whose header is absent raises `RegisterShapeChanged`.
+#: The fault log's exact header, read off the file 2026-10-05 (ten cells).
+FAULT_LOG_HEADER = ("ID", "Fault", "Where", "What happens today",
+                    "Evidence (measured / quoted)", "Why it matters", "Owner",
+                    "Needs a ruling", "Register row", "Status")
+
 ISSUANCE_SITES: tuple[Site, ...] = (
     Site(
         register="open-items.md",
@@ -546,7 +551,35 @@ ISSUANCE_SITES: tuple[Site, ...] = (
         what="the environment-authority item, stated at length here and "
              "carried as a row in the live register",
     ),
+    # ------------------------------------------------------------------
+    # THE FAULT LOG — declared 2026-10-05 by the first fold session, and
+    # APPENDED LAST deliberately: `tests/test_register_schema_conformance.py`
+    # and `tests/test_one_register.py` key on `ISSUANCE_SITES[0]` as the live
+    # register. It issues FAULT ids (CL-nn), never work: the table's own
+    # preamble says "THIS IS NOT A SECOND REGISTER ... no build order, no
+    # resolutions, no plans". Before this declaration `--check CL-37` printed
+    # NOTHING ISSUES IT, so a register row citing a fault cited nothing (the
+    # items-33/34 failure mode, measured 2026-10-05 in the fold plan).
+    # OPEN because faults keep being logged; which register row owns a fault
+    # is CL_DISPOSITION's to say, never the Site's. `default_prefix=None`
+    # like the live register's: every fault id is written QUALIFIED
+    # (**CL-37**), so a bare `37` here would be recorded under `?` and
+    # caught by `bare_issuances_at_open_sites` — a site with a default
+    # prefix is a bare-issuing site and must be closed
+    # (`tests/test_id_registry.py`), which this one is not.
+    Site(
+        register="open-items.md",
+        kind="table",
+        header=FAULT_LOG_HEADER,
+        id_column=0,                # the parser strips the bold
+        heading_pattern=None,
+        default_prefix=None,        # qualified ids only, as the live register
+        closed=False,
+        what="the fault log — issues fault ids, never work",
+    ),
 )
+
+FAULT_LOG_SITE = ISSUANCE_SITES[-1]
 
 SITE_BY_KEY = {s.key: s for s in ISSUANCE_SITES}
 
@@ -651,6 +684,27 @@ CPB_DISPOSITION: dict = {
     "39d": "HC-39d",
     "39e": "HC-39e",
     "39f": "HC-39f",
+}
+
+#: A `CL` (fault-log) id's disposition: the register row that carries the
+#: work, or a literal. **EVERY ACTIVE `CL` ID THAT HAS BEEN FOLDED MUST APPEAR
+#: HERE**, and any register id named must resolve to a live row — asserted by
+#: `tests/test_one_register.py`. A fault not yet folded is ABSENT here and
+#: that absence is the fold programme's remaining work, listed by
+#: `tools/id_namespace.py --check CL-nn` as "logged, not yet folded" rather
+#: than failed: the CPB fold mapped a CLOSED file in one act; this fold
+#: proceeds one mechanism cluster per session (vault
+#: 05-build/fault-build-order.md), so the ratchet is "the unfolded set may
+#: only SHRINK" (`UNFOLDED_CL_BASELINE` in the test), not "must be empty".
+#:
+#: FOLDED_DONE here means built and verified with no register row owed —
+#: CL-89's alerts layer, closed from the outbox's first delivered digest.
+CL_DISPOSITION: dict = {
+    # L01 — the pilot's trade unit (addendum 580)
+    "37": "CR-PILOT-TRADE-UNIT",
+    "38": "CR-PILOT-TRADE-UNIT",
+    # the station-1 control: built (addenda 550, 564, 568, 569), closed 2026-10-05
+    "89": FOLDED_DONE,
 }
 
 

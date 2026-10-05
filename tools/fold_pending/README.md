@@ -6,14 +6,10 @@ session that holds the pen, then moved out (the ledger note under the fold's
 addendum records when). They are not tools: nothing imports them and the suite
 does not run them.
 
-- `L01_apply_fold.py <open-items.md> <addendum N>` — the Seq row L01, the dated
-  notes at the end of CL-37/CL-38/CL-89's Evidence cells, CL-89's Status →
-  CLOSED; asserts nothing else moved. Dry-run on a vault copy 2026-10-05.
-- `L01_patch_fold_code.py` (from the repo root, after Hussain's ruling on the
-  one-open-site test) — `FAULT_LOG_HEADER`, the `CL` Site, `CL_DISPOSITION`,
-  the `tests/test_one_register.py` amendment and extension (the unfolded-set
-  ratchet's baseline is MEASURED from the register at apply time), and the
-  `tools/id_namespace.py` print. Replace `%%N%%` with the addendum number.
+- L01's two scripts were APPLIED 2026-10-05 (Hussain: "you do it") and removed
+  here in the same act; commit 238860a holds them if a later cluster wants the
+  shape (a row-and-notes applier that asserts nothing else moved; a code patch
+  whose ratchet baseline is MEASURED from the register at apply time).
 - `stage_slice.py <N> <paths...>` — stages `MILESTONE_LEDGER.md` as HEAD plus
   one addendum slice while the duplicate-535 check is red on HEAD.
 

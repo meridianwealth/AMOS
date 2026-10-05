@@ -52,7 +52,8 @@ if str(REPO_ROOT) not in sys.path:                             # pragma: no cove
     sys.path.insert(0, str(REPO_ROOT))
 
 from adaptive_apex.governance.id_registry import (              # noqa: E402
-    CPB_DISPOSITION, DEFAULT_VAULT, FOLDED_DONE, FOLDED_HERE, FOLDED_STRUCK,
+    CL_DISPOSITION, CPB_DISPOSITION, DEFAULT_VAULT, FOLDED_DONE, FOLDED_HERE,
+    FOLDED_STRUCK,
     NAMESPACES, SpaceStatus, build_index,
 )
 
@@ -80,6 +81,17 @@ def cmd_check(index, token: str) -> int:
               f"   written as {i.local!r}"
               f"{'' if i.qualified_at_source else '  (BARE at source)'}")
         print(f"      {i.text}")
+        if i.prefix == "CL":
+            d = CL_DISPOSITION.get(i.local)
+            if d is None:
+                print("      REGISTER ROW: none yet — logged, not yet folded"
+                      " (the method is vault 05-build/fault-build-order.md;"
+                      " tests/test_one_register.py lets the unfolded set only shrink)")
+            elif d in (FOLDED_HERE, FOLDED_STRUCK, FOLDED_DONE):
+                print(f"      REGISTER ROW: {d} — no row is owed")
+            else:
+                print(f"      REGISTER ROW: {d}"
+                      "   <- act on this, not on the fault row")
         if i.prefix == "CPB":
             # **WHERE THE WORK ACTUALLY LIVES NOW.** The build order is a
             # VIEW, so resolving one of its ids and stopping there sends a
