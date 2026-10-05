@@ -730,6 +730,31 @@ CHANGES: Tuple[Registered, ...] = (
                                     "so whether naming them gets them sat is "
                                     "unrecorded — shadow until it is"),
         can_shadow=True),
+    Registered(
+        _c("I51", "cited values against their owners",
+           "the checker read architecture -> code only; a constant claimed "
+           "'H19's threshold, reused … nothing new is chosen' for 0.10 and H19 "
+           "states no 0.10; R-EST-9 names two rulings and the haircut is absent "
+           "from the register — the orphan check passed both (the ids exist)",
+           "HC.arch.cited_values: a constant whose own comment claims its value "
+           "from a cited owner, checked against the owner's text; a titled "
+           "citation whose title shares no word with the ruling it names"),
+        ("HC.arch.cited_values",), (), 25,
+        (True, "on the live tree: 6 UNBACKED of 86 cited constants and 1 MISNAMED "
+               "of 7 titled citations, each hand-checked true against its owner "
+               "(H19, H33 x2, H37, R-CL-16 x2; R-EST-9)"),
+        (True, "tests/test_cited_values.py: an agreeing twin, a context citation, "
+               "a declared basis, a superseded id beside the agreeing one, a "
+               "far-away figure, a non-ARCH-06 section and a mid-sentence clause "
+               "all stay quiet"),
+        (True, "one receipt a night naming file, constant and owner"),
+        adjacent_by_hand=(True, "scripts/mc_cited_values.py: precision 1.00 at "
+                                "recall 1.00 against the naive form's 0.27; the "
+                                "orphan check sees none"),
+        prospective_by_hand=(False, "the rule was shaped on the live tree's 14 "
+                                    "first flags (5 causes fixed): no unseen "
+                                    "instance yet — shadow until one is caught"),
+        can_shadow=True),
 )
 
 

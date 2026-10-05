@@ -780,3 +780,10 @@ ledger addenda 583–587):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **Which self-resolved rulings wait on Hussain's confirm, how long, and can his sitting even SEE them?** | `adaptive_apex/health/governance_interval.py` — read from each provisional's OWN record (the closure build order's R-ids, the ledger's self-resolving RULINGS paragraphs), settled only by his ticket in the sitting's ledger or a past-tense confirm that governs the id; the nightly receipt `HC.governance.interval` (shadow until a sitting answers one). The sitting itself is `adaptive_apex/alerts/rulings.py`, and what it cannot see is fault-log CL-105 — the routing is his to rule, not this tool's to fix |
+
+*Dated addition, 2026-10-05 (append, not a table edit; ledger addendum
+594):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **Does the ruling a constant cites actually STATE the value the code uses, and does each titled ruling id name the ruling it means?** | `adaptive_apex/health/cited_values.py` — a module constant whose own comment claims its value from a register ruling, a master H-rule or an ARCH-06 section, read against that owner's text (AGREE / UNBACKED / SILENT / UNRESOLVED), and a titled citation checked against the ruling its id resolves to; the nightly receipt `HC.arch.cited_values` (shadow). It names the disagreement and never says which owner is right; the existence of an id is the ARCHITECTURE checker's orphan check, not this |

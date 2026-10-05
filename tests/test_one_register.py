@@ -304,7 +304,7 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 UNFOLDED_CL_BASELINE = 89   # lowered by the L06 fold of CL-61 (2026-10-05)
 
 #: The folded count may only RISE. Raised by a fold, never by a logged fault.
-FOLDED_CL_BASELINE = 16   # raised by the L06 fold of CL-61 (2026-10-05); and CL-105 -> X24 (addendum 593)
+FOLDED_CL_BASELINE = 17   # raised by the L06 fold of CL-61 (2026-10-05); and CL-105 -> X24 (addendum 593); CL-106 -> I51 (594)
 
 
 def _cl(index):

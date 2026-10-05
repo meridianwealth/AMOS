@@ -442,6 +442,14 @@ def main() -> int:
     receipts.append(interval_receipt(
         run_on, ".", shadow="HC.governance.interval" in in_shadow))
 
+    # 6t. I51 HC-ARCH-DRIFT (2026-10-05): the reverse lens — a constant whose
+    # comment claims its value from a ruling, H-rule or ARCH-06 section is
+    # checked against that owner's text; a titled ruling id against the ruling
+    # it names. In shadow until an unseen instance is caught.
+    from adaptive_apex.health.cited_values import cited_values_receipt
+    receipts.append(cited_values_receipt(
+        run_on, ".", shadow="HC.arch.cited_values" in in_shadow)[0])
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

@@ -71500,3 +71500,85 @@ Edited: `scripts/run_health_checker.py` (6s),
 CL-93 evidence struck and noted; CL-105 filed.
 
 *Dated note, 2026-10-05 (append; where this addendum's and 592's records landed):* the code and research went in as repo commit 8763d07. The CL-105 disposition in adaptive_apex/governance/id_registry.py and the folded baseline 16 in tests/test_one_register.py landed in 0375c23, and the vault register rows (I49 narrowed, I52 age half, I56 BUILT, CL-91 FIXED, CL-93 struck and noted, CL-105 filed) in vault commit 745d9e6. Both were the L06 session's commits, which staged those files whole while this session's suite ran. Nothing was lost or altered: each was checked against HEAD after the fact.
+## Addendum 594 — `I51 HC-ARCH-DRIFT` BUILT, in shadow: the reverse lens reads what a constant CLAIMS its ruling says against what the ruling says — six claims the owners do not carry, and **R-EST-9 NAMES TWO RULINGS**, the calibration haircut absent from the register (2026-10-05)
+
+### 1. THE GAP
+
+The checker read architecture → code only. The ARCHITECTURE checker's
+governance conformance checks that a cited ruling id EXISTS (orphan
+citations) and is cited by a test — never that the value a module says it
+took from a ruling is the value the ruling states. Built under Hussain's
+standing instruction of 2026-10-05 for health-checker upgrades.
+
+### 2. WHAT WAS BUILT
+
+`adaptive_apex/health/cited_values.py`. For every module constant whose OWN
+comment cites an owner — a register ruling, a v10 master H-rule (prefix-keyed:
+H2 resolves `H2_power_target`), or an ARCH-06 section (never one belonging to
+another document: AMOS, ACS-, SAS-, a research note) — the pair is AGREE,
+UNBACKED (the comment claims THIS value from the owner and the owner does not
+state it), SILENT (cited for context) or UNRESOLVED. And a titled citation
+("R-ID — Title", the id opening its line) whose title shares no word with the
+ruling's register text is MISNAMED. `HC.arch.cited_values` nightly at step
+6t, in SHADOW (H68: the prospective check fails honestly — the rule was shaped
+on the live tree's first flags).
+
+### 3. RESULT ON THE ESTATE (each hand-checked against its owner)
+
+86 cited constants: AGREE 45, UNBACKED 6, SILENT 31, UNRESOLVED 4.
+- `adaptive_apex/health/checkers/double_loop.py` AMBIGUITY_FLOOR 0.10 —
+  "H19's threshold, reused … Nothing new is chosen"; H19 states only the
+  measured 0.20 of weighted sums.
+- `adaptive_apex/health/closure_chain.py` and
+  `adaptive_apex/health/gap_escalation.py`, 28-day windows — "H33's window";
+  H33 states no window.
+- `adaptive_apex/research/design_sims/tablesim.py` MOVER_RATE 3 — "ruled …
+  (H37 list rate)"; H37 says the qualifying-move list is the owner's input,
+  still awaited.
+- `adaptive_apex/research/deflated_sharpe.py` and
+  `adaptive_apex/research/drawdown_limit.py`, 0.95 — each quotes R-CL-16 as
+  "the 95% confidence is the same level used for MinTRL and PSR"; the
+  register's R-CL-16 text (a LEDGER_FORMULATION) carries no such clause.
+
+7 titled citations: 1 MISNAMED — `adaptive_apex/runtime/regime_forecast.py`
+"R-EST-9 — THE CALIBRATION HAIRCUT. Ruled by Hussain, 2026-08-25" (addendum
+82), while the register's R-EST-9 is the 2026-08-14 ruling that statsmodels
+is a test-side oracle. **One id, two rulings, and the haircut is not in the
+register** — the R-GOV-1 gap class and the R-EST-3 collision class at once.
+The orphan check passed it because the id exists. No record names it before
+today (ledger, register, fault log and id registry searched).
+
+### 4. BREAK TESTS (`research/R-I51-cited-values.md`, three legs, Agreement, six drill sections)
+
+The first form flagged 14, 8 of them false, from five causes (a possessive
+about another figure, a declared basis, a superseded id beside the agreeing
+one, a dated quote with the § only as context, a value in words) — each fixed
+by its cause; a three-line window bled one constant's comment into the next;
+"AMOS §23" was read as ARCH-06; unit forms hid agreement; and the value rule
+could not see R-EST-9 at all, which is why the number-free title check
+exists — whose first form flagged two mid-sentence clauses. Different-value
+contradictions proper: 0 true of the first 8 candidates; not graded, stated.
+`tests/test_cited_values.py` (11, two-way). `scripts/mc_cited_values.py`
+(R24, both plants RED): precision 1.00 at recall 1.00 against the naive
+form's 0.27; the orphan check sees none.
+
+### 5. FILED, NOT FIXED
+
+CL-106: the six unbacked provenance claims and the R-EST-9 collision. Which
+owner is right is not this lens's to decide — a module may carry a ruling the
+record never wrote down, and registering or renumbering a ruling is the
+register's act.
+
+SUITE: tests/test_cited_values.py new (11 collected, 11 passed); full suite
+recorded in the commit.
+
+RULINGS: none raised. Two choices made a priori and stated — a claim reaches a constant's value within 100 characters, and the only unit conversions are weeks to days and per-week to per-year; no number in a decision path.
+
+FILES. New: `adaptive_apex/health/cited_values.py`, `tests/test_cited_values.py`,
+`scripts/mc_cited_values.py`, `artifacts/mc_cited_values.json`,
+`research/R-I51-cited-values.md`. Edited: `scripts/run_health_checker.py`
+(6t), `adaptive_apex/health/detector_changes.py` (I51, shadow),
+`adaptive_apex/health/benchmark.py` (CL-106),
+`adaptive_apex/governance/id_registry.py` (CL-106 -> HC-ARCH-DRIFT),
+`tests/test_one_register.py` (folded baseline 17), `amos_health_checker_v10.yaml`,
+`CLAUDE.md` (one dated pointer). Register: I51 BUILT; CL-106 filed.

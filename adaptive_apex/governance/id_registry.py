@@ -726,6 +726,8 @@ CL_DISPOSITION: dict = {
     "104": "HC-COMPONENT-VET",
     # the sitting cannot see self-resolutions (addendum 593): routing is the owner's
     "105": "GOV-DELEGATION-INTERVAL",
+    # constants claiming values their cited owners do not state; R-EST-9 names two rulings (addendum 594)
+    "106": "HC-ARCH-DRIFT",
 }
 
 

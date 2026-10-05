@@ -197,6 +197,7 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-103": "K00:design",  # a commit method that synthesises the ledger: process, not store
     "CL-104": "K00:design",  # the checker's own unvetted component list: a detector of unknown precision
     "CL-105": "K00:design",  # the sitting's reader cannot see self-resolutions: a routing rule, no store to plant in
+    "CL-106": "K00:design",  # provenance a constant claims from an owner that does not carry it: source text, no store
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
