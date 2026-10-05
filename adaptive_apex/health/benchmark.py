@@ -191,6 +191,10 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-98": "K09",          # a ruling no code enforces
     "CL-99": "K03",          # built modules nothing running reaches
     "CL-100": "K10",         # concurrent appends tear and lose rows: a torn record
+    # the concurrent session's rows of 2026-10-05, classed so the pin holds:
+    "CL-101": "K06",         # a BUILT claim checked against content HEAD no longer has
+    "CL-102": "K00:design",  # a tool's write path rewrites a config file: no store to plant in
+    "CL-103": "K00:design",  # a commit method that synthesises the ledger: process, not store
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

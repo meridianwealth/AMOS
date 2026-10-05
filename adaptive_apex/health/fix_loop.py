@@ -1,0 +1,458 @@
+"""The FAULT-TO-FIX LOOP — the checker opens and closes, the agent builds,
+neither can do the other's act, and the queue is a fold of two logs.
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** Measured 2026-10-05
+(`research/R-F2F-fault-to-fix-loop.md` §1): 785 work orders ever, **1
+closed**; 782 of 787 closure-chain rows at DIAGNOSED; fixes happen on a fourth
+track (register rows built by sessions) that closes none of the stores that
+found the fault. Detection filled; nothing drained; nothing inspected the
+handoff or the fix. What the system did in the gap's absence: nothing after
+the order was written.
+
+**THE DESIGN, AS THE BREAK TEST LEFT IT** (`scripts/mc_two_log_register.py`,
+addendum 582): each side appends only to ITS OWN log, through the locked
+append (I53); a row's id is its DEFECT KEY (the finding id without its date),
+never a counter; the queue is FOLDED causally by instance number — the
+checker's `opened`/`reopened` mint instances, the agent's `taken`/`proved`/
+`recorded` name the instance they act on — so order between the logs cannot
+change the outcome, the agent cannot close, and a proof of a previous
+instance cannot close a reopened row.
+
+**THE REGISTER IS NOT WRITTEN (settled ruling, HC-39d: "The register is
+governance and no tool edits it").** The fold renders `fix_queue.json` — the
+agent's inbox — and a block of proposed register rows in the register's own
+schema (`health/register_rows.row_for`) for a person to review. The checker
+"takes away" in the stores it owns: it appends a CLOSED row to the work-order
+stream when it closes, never a cell in the vault.
+
+**THE CHECKER'S RULES (`checker_step`)**
+  open      an OPEN work order whose condition is FIRING tonight and whose row
+            is not open → `opened` (first time) or `reopened` (instance + 1).
+  close     an open row whose detector has read GREEN on each of the last
+            QUIET_DAYS run days → `closed` for the current instance, and a
+            CLOSED row on the work-order stream. QUIET_DAYS = 3 = receipt_
+            findings' AMBER_PERSISTENCE_DAYS: the persistence that opens an
+            order is the persistence that closes it (derived, R1). A SKIPPED
+            receipt is neither quiet nor firing — a missing measurement is
+            not a fixed fault (R4 clause c).
+  inspect   three receipts:
+            HC.fixloop.untaken    one of the top WIP_CAP rows of the triaged
+                                  queue has waited > UNTAKEN_DAYS with no
+                                  `taken` — the HANDOFF failed (bounded to the
+                                  WIP cap, so a backlog is not 200 alarms).
+            HC.fixloop.claimed    a row `proved` for its current instance
+                                  whose detector still fires on a run day
+                                  after the proof — CLAIMED FIXED, STILL FIRING.
+            HC.fixloop.summary    the queue: open by role, closed with proof,
+                                  closed without proof (the condition went
+                                  quiet with no fix on record — listed, not an
+                                  alarm: the world can change on its own).
+
+**DELEGATION (who a row is for).** Role from the fix class by HC-39d's rule
+(`register_rows.ROLE_BY_FIX_CLASS`): C/G → engineering (the agent's inbox),
+D/R → operator, I → Hussain (`reporting/owner_tasks` already lists those). A
+row on the money path is PARKED for the sitting whatever its class —
+provisional until X24's HALT list is ratified (research/R-GOV §5), stated.
+
+**TRIAGE (the inbox's order).** Exposure, never count (Kerr 1975): days open
+× (2 on the money path) × (1 + the order's severity). The weights are chosen a
+priori and stated; the order is the evidence's to re-rule (I52's sitting).
+
+UNTAKEN_DAYS = 7 and WIP_CAP = 8: 7 a priori (the weekly heavy cadence — a
+row the agent has not taken in a week of nightlies has not been delivered);
+8 is the WIP cap the work-order queue already rules (`work_orders.py`).
+
+DETERMINISM: dates threaded; no clock.
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import json
+import os
+import re
+from collections import defaultdict
+from typing import Dict, List, Optional, Tuple
+
+from adaptive_apex.governance.locked_append import append_line
+
+from .ledger import CheckReceipt
+
+LOOP_DIR = "fix_loop"
+CHECKER_LOG = "checker_events.jsonl"
+AGENT_LOG = "agent_events.jsonl"
+QUEUE_BASENAME = "fix_queue.json"
+ROWS_BASENAME = "fix_queue_register_rows.md"
+
+CHECKER_VERBS = ("opened", "reopened", "closed")
+AGENT_VERBS = ("taken", "proved", "recorded")
+QUIET_DAYS = 3          # = receipt_findings.AMBER_PERSISTENCE_DAYS (derived)
+UNTAKEN_DAYS = 7        # a priori: the weekly heavy cadence
+WIP_CAP = 8             # the work-order queue's ruled WIP cap
+ALARM = ("AMBER", "RED", "ERROR")
+COMPONENT = (50, "Harness itself")
+_DATE = re.compile(r"^F-\d{4}-\d{2}-\d{2}-")
+
+
+def condition_key(finding_id: str) -> str:
+    """The defect, not the day it was filed: `F-2026-10-04-CAP-fact:x` →
+    `CAP-fact:x`. 835 findings were 207 conditions (measured 2026-10-05)."""
+    return _DATE.sub("", finding_id)
+
+
+def row_id(order: dict) -> Optional[str]:
+    fids = sorted(order.get("finding_ids") or [])
+    return ("FX-" + condition_key(fids[0])) if fids else None
+
+
+def _rows(path: str) -> List[dict]:
+    out = []
+    if not os.path.exists(path):
+        return out
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            if not line.endswith("\n"):
+                continue                      # an append in flight
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(r, dict):
+                out.append(r)
+    return out
+
+
+def loop_paths(health_root: str) -> Tuple[str, str]:
+    d = os.path.join(health_root, LOOP_DIR)
+    return os.path.join(d, CHECKER_LOG), os.path.join(d, AGENT_LOG)
+
+
+# --------------------------------------------------------------------------
+# the fold
+# --------------------------------------------------------------------------
+
+def fold(checker_events: List[dict], agent_events: List[dict]) -> Dict[str, dict]:
+    """Causal fold. Each verb is accepted only from its owner and only for an
+    instance number; nothing compares timestamps across the two logs."""
+    rows: Dict[str, dict] = {}
+
+    def _row(rid):
+        return rows.setdefault(rid, {"row": rid, "instance": 0, "opened_on": {}, "closed": {},
+                                     "taken": {}, "proved": {}, "recorded": {}, "meta": {},
+                                     "violations": []})
+    for e in checker_events:
+        r = _row(e.get("row"))
+        v, inst = e.get("verb"), int(e.get("inst") or 0)
+        if e.get("who") != "checker" or v not in CHECKER_VERBS:
+            r["violations"].append(f"{e.get('who')} may not write {v} in the checker's log")
+            continue
+        if v in ("opened", "reopened"):
+            r["instance"] = max(r["instance"], inst)
+            r["opened_on"][inst] = e.get("on")
+            r["meta"] = {k: e.get(k) for k in ("order_id", "fix_class", "role", "money_path",
+                                               "severity", "question_ids", "symptom", "since")}
+        else:
+            r["closed"][inst] = e.get("on")
+    for e in agent_events:
+        r = _row(e.get("row"))
+        v, inst = e.get("verb"), int(e.get("inst") or 0)
+        if e.get("who") != "agent" or v not in AGENT_VERBS:
+            r["violations"].append(f"{e.get('who')} may not write {v} in the agent's log")
+            continue
+        r[v][inst] = {k: e.get(k) for k in ("on", "plant", "twin", "commit", "addendum", "note")}
+    for r in rows.values():
+        cur = r["instance"]
+        if cur == 0:
+            r["state"] = "UNKNOWN"            # an agent event for a row the checker never opened
+        elif cur in r["closed"]:
+            r["state"] = "CLOSED" if cur in r["proved"] else "CLOSED_WITHOUT_PROOF"
+        elif cur in r["proved"]:
+            r["state"] = "PROVED_AWAITING_CHECKER"
+        elif cur in r["taken"]:
+            r["state"] = "TAKEN"
+        else:
+            r["state"] = "OPEN"
+    return rows
+
+
+def load(health_root: str) -> Dict[str, dict]:
+    cp, ap = loop_paths(health_root)
+    return fold(_rows(cp), _rows(ap))
+
+
+# --------------------------------------------------------------------------
+# the detector's word
+# --------------------------------------------------------------------------
+
+def _matches(qid: str, wanted: List[str]) -> bool:
+    return any(qid == w or qid.startswith(w + ".") for w in wanted)
+
+
+def detector_days(ledger_rows: List[dict], question_ids: List[str], run_on: str) -> Dict[str, str]:
+    """run_on -> FIRING | GREEN | UNMEASURED for the given questions, from the
+    harness ledger, every day up to ``run_on``. A shadow "would read AMBER"
+    is FIRING; a plain SKIPPED is UNMEASURED; GREEN only when every receipt
+    of those questions that day is GREEN."""
+    by: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
+    for r in ledger_rows:
+        day = str(r.get("run_on", ""))
+        if day > run_on or not _matches(str(r.get("question_id", "")), question_ids):
+            continue
+        by[day].append((str(r.get("outcome")), str(r.get("detail", ""))))
+    out = {}
+    for day, recs in by.items():
+        if any(o in ALARM or (o == "SKIPPED" and d.startswith("SHADOW")) for o, d in recs):
+            out[day] = "FIRING"
+        elif all(o == "GREEN" for o, _d in recs):
+            out[day] = "GREEN"
+        else:
+            out[day] = "UNMEASURED"
+    return out
+
+
+def is_quiet(days: Dict[str, str]) -> bool:
+    last = sorted(days)[-QUIET_DAYS:]
+    return len(last) == QUIET_DAYS and all(days[d] == "GREEN" for d in last)
+
+
+def _days_between(a: str, b: str) -> int:
+    try:
+        return (_dt.date.fromisoformat(b[:10]) - _dt.date.fromisoformat(a[:10])).days
+    except (TypeError, ValueError):
+        return 0
+
+
+# --------------------------------------------------------------------------
+# triage and delegation
+# --------------------------------------------------------------------------
+
+def role_of(fix_class: Optional[str], money_path: bool) -> str:
+    from .register_rows import ROLE_BY_FIX_CLASS
+    if money_path:
+        return "sitting"                      # provisional until X24's HALT list is ratified
+    return ROLE_BY_FIX_CLASS.get(str(fix_class or ""), "unclassified")
+
+
+def exposure(row: dict, run_on: str) -> float:
+    m = row.get("meta") or {}
+    # exposure runs from when the fault was FIRST FILED (the order's date),
+    # not from the loop's first night: the loop's start must not reset the
+    # record's 11-day median age to one
+    opened = m.get("since") or row["opened_on"].get(row["instance"]) or run_on
+    days = max(1, _days_between(opened, run_on))
+    return round(days * (2.0 if m.get("money_path") else 1.0) * (1.0 + float(m.get("severity") or 0.0)), 3)
+
+
+def queue(rows: Dict[str, dict], run_on: str) -> List[dict]:
+    live = [r for r in rows.values() if r["state"] in ("OPEN", "TAKEN", "PROVED_AWAITING_CHECKER")]
+    out = []
+    for r in live:
+        m = r.get("meta") or {}
+        out.append({"row": r["row"], "instance": r["instance"], "state": r["state"],
+                    "role": m.get("role"), "fix_class": m.get("fix_class"),
+                    "order_id": m.get("order_id"), "money_path": bool(m.get("money_path")),
+                    "opened_on": r["opened_on"].get(r["instance"]),
+                    "exposure": exposure(r, run_on), "symptom": (m.get("symptom") or "")[:200],
+                    "question_ids": m.get("question_ids") or []})
+    out.sort(key=lambda x: (-x["exposure"], x["row"]))
+    return out
+
+
+# --------------------------------------------------------------------------
+# the checker's step
+# --------------------------------------------------------------------------
+
+def _newest_chain(health_root: str) -> Dict[str, dict]:
+    from .closure_chain import _rows as chain_rows
+    out = {}
+    for r in chain_rows(os.path.join(health_root, "closure_chain.jsonl")):
+        out[r.get("order_id")] = r
+    return out
+
+
+def checker_step(run_on: str, health_root: str, write: bool = True) -> Tuple[List[CheckReceipt], dict]:
+    from .closure_chain import latest_findings, latest_orders
+    cp, ap = loop_paths(health_root)
+    rows = fold(_rows(cp), _rows(ap))
+    orders = latest_orders(health_root)
+    findings = latest_findings(health_root)
+    # one condition is filed under many dated ids: look a finding up by its
+    # CONDITION, newest filing wins (the row's own key)
+    by_condition = {}
+    for fid in sorted(findings, key=lambda k: str(findings[k].get("run_on", ""))):
+        by_condition[condition_key(fid)] = findings[fid]
+    chain = _newest_chain(health_root)
+    ledger_rows = _rows(os.path.join(health_root, "harness_ledger.jsonl"))
+    events, closed_orders = [], []
+    detector_cache: Dict[str, Dict[str, str]] = {}
+
+    def det(qids):
+        key = "|".join(sorted(qids))
+        if key not in detector_cache:
+            detector_cache[key] = detector_days(ledger_rows, qids, run_on)
+        return detector_cache[key]
+
+    # open / reopen: OPEN orders whose condition fires tonight. Several open
+    # orders can share one condition (234 orders over 164 conditions,
+    # measured 2026-10-05): the row opens once, keyed on the condition.
+    opened_tonight = set()
+    for o in sorted(orders.values(), key=lambda o: o["order_id"]):
+        if o.get("status") != "OPEN":
+            continue
+        rid = row_id(o)
+        if rid is None:
+            continue
+        f = by_condition.get(condition_key(sorted(o.get("finding_ids"))[0])) or {}
+        qids = list(f.get("question_ids") or [])
+        if not qids:
+            continue
+        days = det(qids)
+        tonight = days.get(run_on) or (days[sorted(days)[-1]] if days else None)
+        if tonight != "FIRING":
+            continue
+        r = rows.get(rid)
+        if rid in opened_tonight or (r is not None and r["state"] in ("OPEN", "TAKEN", "PROVED_AWAITING_CHECKER")):
+            continue
+        opened_tonight.add(rid)
+        m_date = re.match(r"WO-(\d{4}-\d{2}-\d{2})", o["order_id"])
+        inst = (r["instance"] + 1) if r is not None else 1
+        fx = (chain.get(o["order_id"]) or {}).get("fix_class") or f.get("fix_class")
+        mp = bool(o.get("money_path"))
+        events.append({"row": rid, "who": "checker", "verb": "reopened" if r else "opened", "inst": inst,
+                       "on": run_on, "order_id": o["order_id"], "fix_class": fx,
+                       "role": role_of(fx, mp), "money_path": mp,
+                       "severity": float(o.get("severity") or 0.0), "question_ids": qids,
+                       "symptom": f.get("symptom"),
+                       "since": (m_date.group(1) if (m_date and r is None) else run_on)})
+    # close: open rows whose detector has been quiet QUIET_DAYS run days
+    for r in rows.values():
+        if r["state"] not in ("OPEN", "TAKEN", "PROVED_AWAITING_CHECKER"):
+            continue
+        qids = (r.get("meta") or {}).get("question_ids") or []
+        if qids and is_quiet(det(qids)):
+            events.append({"row": r["row"], "who": "checker", "verb": "closed", "inst": r["instance"],
+                           "on": run_on, "proved": r["instance"] in r["proved"]})
+            oid = (r.get("meta") or {}).get("order_id")
+            if oid and oid in orders:
+                closed_orders.append(dict(orders[oid], status="CLOSED",
+                                          closed_by=f"fix loop {run_on}: detector GREEN on the last "
+                                                    f"{QUIET_DAYS} run days"
+                                                    + ("" if r["instance"] in r["proved"]
+                                                       else " (no proof on record)")))
+    if write:
+        for e in events:
+            append_line(cp, json.dumps(e, sort_keys=True))
+        for o in closed_orders:
+            from .work_orders import WORK_ORDERS_BASENAME
+            append_line(os.path.join(health_root, WORK_ORDERS_BASENAME), json.dumps(o, sort_keys=True))
+    rows = fold(_rows(cp) if write else _rows(cp) + events, _rows(ap))
+    q = queue(rows, run_on)
+    receipts = inspect(rows, q, run_on, det)
+    rec = {"run_on": run_on, "events": len(events),
+           "opened": sum(1 for e in events if e["verb"] in ("opened", "reopened")),
+           "closed": sum(1 for e in events if e["verb"] == "closed"),
+           "queue": q,
+           "by_state": {s: sum(1 for r in rows.values() if r["state"] == s)
+                        for s in ("OPEN", "TAKEN", "PROVED_AWAITING_CHECKER", "CLOSED",
+                                  "CLOSED_WITHOUT_PROOF", "UNKNOWN")}}
+    if write:
+        path = os.path.join(health_root, LOOP_DIR, QUEUE_BASENAME)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(rec, fh, indent=1, sort_keys=True)
+        os.replace(tmp, path)
+        _render_register_rows(q, findings, orders, os.path.join(health_root, LOOP_DIR, ROWS_BASENAME))
+    return receipts, rec
+
+
+def inspect(rows: Dict[str, dict], q: List[dict], run_on: str, det) -> List[CheckReceipt]:
+    note = f"{LOOP_DIR}/{CHECKER_LOG} + {LOOP_DIR}/{AGENT_LOG}, folded causally; harness ledger"
+    out = []
+    # the handoff: the top of the agent's inbox, untaken
+    inbox = [x for x in q if x["role"] == "engineering"][:WIP_CAP]
+    stale = [x for x in inbox if x["state"] == "OPEN"
+             and _days_between(x["opened_on"] or run_on, run_on) > UNTAKEN_DAYS]
+    out.append(_r(run_on, "HC.fixloop.untaken", "AMBER" if stale else "GREEN", note,
+                  (f"{len(stale)} of the top {WIP_CAP} engineering rows waited over {UNTAKEN_DAYS} days "
+                   f"with no `taken` — the handoff did not land: "
+                   + "; ".join(f"{x['row']} ({x['opened_on']}, exposure {x['exposure']})" for x in stale[:5]))
+                  if stale else
+                  f"every one of the top {len(inbox)} engineering rows is taken or under {UNTAKEN_DAYS} days old"))
+    # the fix: proved and still firing
+    claimed = []
+    for r in rows.values():
+        cur = r["instance"]
+        if r["state"] != "PROVED_AWAITING_CHECKER":
+            continue
+        proved_on = (r["proved"].get(cur) or {}).get("on") or run_on
+        days = det((r.get("meta") or {}).get("question_ids") or [])
+        if any(d > proved_on and v == "FIRING" for d, v in days.items()):
+            claimed.append(r["row"])
+    out.append(_r(run_on, "HC.fixloop.claimed", "AMBER" if claimed else "GREEN", note,
+                  (f"{len(claimed)} row(s) PROVED by the agent whose detector still fires after the "
+                   f"proof — claimed fixed, still firing: {', '.join(sorted(claimed)[:6])}")
+                  if claimed else "no proved row fires after its proof"))
+    by = defaultdict(int)
+    for r in rows.values():
+        by[r["state"]] += 1
+    roles = defaultdict(int)
+    for x in q:
+        roles[x["role"]] += 1
+    viol = sum(len(r["violations"]) for r in rows.values())
+    out.append(_r(run_on, "HC.fixloop.summary", "AMBER" if viol else "GREEN", note,
+                  f"queue {len(q)} live rows by role {dict(sorted(roles.items()))}; states "
+                  f"{dict(sorted(by.items()))}; authority violations {viol}"
+                  + (" — an event written by the wrong side was IGNORED" if viol else "")))
+    return out
+
+
+def _r(run_on, qid, outcome, note, detail) -> CheckReceipt:
+    return CheckReceipt(run_on=run_on, checker="CAPABILITY", component_no=COMPONENT[0],
+                        component_label=COMPONENT[1], question_id=qid, outcome=outcome,
+                        seed=None, inputs_note=note, detail=detail)
+
+
+def _render_register_rows(q: List[dict], findings: Dict[str, dict], orders: Dict[str, dict], path: str) -> None:
+    """The proposed register rows for the live queue, in the register's own
+    schema, for a person to review — HC-39d: the register is never edited by a
+    tool."""
+    from .finding import Finding
+    from .register_rows import emit, row_for
+    rows = []
+    for x in q:
+        o = orders.get(x["order_id"]) or {}
+        fid = sorted(o.get("finding_ids") or [None])[0]
+        f = findings.get(fid)
+        if not f:
+            continue
+        try:
+            fobj = Finding(**{k: f.get(k) for k in Finding.__dataclass_fields__ if k in f})
+            rows.append(row_for(fobj))
+        except Exception:                        # noqa: BLE001 — a malformed finding is listed, not fatal
+            continue
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write("<!-- proposed register rows from the fix loop's live queue; review and commit by hand "
+                 "(HC-39d: no tool edits the register) -->\n")
+        fh.write(emit(rows) if rows else "(no live rows)\n")
+    os.replace(tmp, path)
+
+
+# --------------------------------------------------------------------------
+# the agent's verbs — the only writer of the agent log
+# --------------------------------------------------------------------------
+
+def agent_event(health_root: str, *, row: str, verb: str, on: str, **fields) -> dict:
+    """Append one agent event for the row's CURRENT instance. The agent has
+    no `closed` verb; that is the checker's."""
+    if verb not in AGENT_VERBS:
+        raise ValueError(f"the agent's verbs are {AGENT_VERBS}; {verb!r} is not one of them")
+    rows = load(health_root)
+    r = rows.get(row)
+    if r is None or r["state"] in ("CLOSED", "CLOSED_WITHOUT_PROOF", "UNKNOWN"):
+        raise ValueError(f"{row} is not a live row in the queue (state "
+                         f"{r['state'] if r else 'absent'}); only the checker opens rows")
+    e = {"row": row, "who": "agent", "verb": verb, "inst": r["instance"], "on": on}
+    e.update({k: v for k, v in fields.items() if v is not None})
+    _cp, ap = loop_paths(health_root)
+    append_line(ap, json.dumps(e, sort_keys=True))
+    return e

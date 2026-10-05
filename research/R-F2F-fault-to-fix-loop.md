@@ -144,3 +144,32 @@ saturated (Little), and the one that felt smallest (write the plant first)
 buys the most; the loop's bottleneck is not where the faults are kept but
 how early they are found and whether the fix is proved both ways before it
 ships.
+
+## 7. Dated addition, 2026-10-05 — the build, and what reconciling code, vault and research changed in it
+
+**Vault vs proposal.** The session's proposal had the checker append rows to
+the register. The vault and the code already ruled otherwise: HC-39d —
+*"The register is governance and no tool edits it"* (`health/register_rows.py`).
+The proposal is the one that moved: the checker writes its OWN event log and
+closes in the store it owns (a CLOSED row on the work-order stream); the fold
+renders the agent's inbox and a block of proposed register rows in the
+register's own schema for a person to commit. No settled ruling re-opened.
+
+**Code vs proposal — three defects found by the dry run on the live stores,
+before any test:** (1) 145 open events for 75 rows — several open orders share
+one condition, so the row opens once per condition per night; (2) exposure
+restarted at one day on the loop's first night — it now runs from the
+condition's FIRST FILING, so the record's 11-day median age survives the
+loop's birth; (3) a reopen was missed when a newer order's own finding row was
+absent — findings are now looked up by CONDITION, the row's own key.
+
+**Research vs proposal.** "Quiet" needed a rule: GREEN on each of the last 3
+run days — the persistence that opens an order closes it (receipt_findings'
+AMBER_PERSISTENCE_DAYS, derived); a SKIPPED night is neither quiet nor firing
+(R4 clause c: a missing measurement places no bound on a fault). The untaken
+alarm is bounded to the WIP cap (8) so a backlog is one condition (Kerr: a
+loop graded on count closes cheap rows; this one is triaged by exposure).
+
+**Agreement (the build):** the vault's ruling, the break test's three
+conditions and the literature's two-way proof agree on the shape built; where
+the session's first proposal disagreed with the vault, the vault was right.

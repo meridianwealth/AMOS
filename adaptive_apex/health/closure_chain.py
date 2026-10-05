@@ -150,8 +150,9 @@ def _rows(path: str) -> List[dict]:
 
 def _append(path: str, row: dict) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "a", encoding="utf-8") as fh:
-        fh.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
+    # I53 (2026-10-05): one locked row per call (CL-100)
+    from adaptive_apex.governance.locked_append import append_line
+    append_line(path, json.dumps(row, sort_keys=True, ensure_ascii=False))
 
 
 def latest_orders(health_root: str) -> Dict[str, dict]:

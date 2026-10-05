@@ -58,6 +58,14 @@ def _writer(path, who, n, pad):
             fh.flush()
 
 
+def _writer_locked(path, who, n, pad):
+    # I53 (2026-10-05): the same rows through the estate's locked append
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from adaptive_apex.governance.locked_append import append_line
+    for i in range(n):
+        append_line(path, json.dumps({"who": who, "i": i, "pad": "x" * pad}))
+
+
 def _writer_unbuffered_parts(path, who, n, pad):
     # the NAIVE form: a row written in two write() calls (as a careless
     # serialiser or a large row past the buffer does)
@@ -83,7 +91,8 @@ def count_bad(path):
 def a1(tmp, procs=4, n=400, pad=600):
     out = {}
     for form, target in (("naive_shared_split_writes", _writer_unbuffered_parts),
-                         ("hardened_shared_single_write", _writer),):
+                         ("hardened_shared_single_write", _writer),
+                         ("locked_shared", _writer_locked),):
         p = os.path.join(tmp, f"a1_{form}.jsonl")
         ws = [mp.Process(target=target, args=(p, k, n, pad)) for k in range(procs)]
         [w.start() for w in ws]; [w.join() for w in ws]
@@ -287,8 +296,12 @@ def main() -> int:
         print(f"A4-6 {k:20} naive outcomes {v['naive_distinct_outcomes']}  hardened outcomes "
               f"{v['hardened_distinct_outcomes']} -> {v['hardened_outcome']}")
     fails = []
-    if r1["hardened_shared_single_write"][1] or r1["hardened_own_files"][1]:
-        fails.append("A1 hardened appends tore lines")
+    expected = 4 * 400
+    if r1["hardened_own_files"] != (expected, 0):
+        fails.append("A1 own-file appends tore or lost lines")
+    if r1["locked_shared"] != (expected, 0):
+        fails.append(f"A1 LOCKED shared appends tore or lost lines: {r1['locked_shared']}")
+    # the bare shared single write is the measured exposure (CL-100), reported not failed
     if r2["hardened_torn_mid"]:
         fails.append("A2 hardened render saw a torn line mid-file")
     if r3["hardened_keyed"]["duplicates"]:

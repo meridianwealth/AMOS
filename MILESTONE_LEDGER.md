@@ -70057,6 +70057,80 @@ RULINGS: none; nothing built.
 FILES. New: `scripts/mc_two_log_register.py`, `artifacts/mc_two_log_register.json`.
 
 *Dated note, 2026-10-05, same act — the quote the citation check asks for, and a process fault owned.* The fold's order-independence rests on one line of `scripts/mc_two_log_register.py`: *"nothing compares timestamps across logs — only instance numbers."* The reader's tail rule is *"an append in flight: skip, read next time"*. This entry was first committed (e9eec58) with two checks RED — the fault-fold ratchet and this citation check — because the shell chain ran the commit after the checks without gating on them; the same failure as the 2026-09-22 piped-exit note in CLAUDE.md. Fixed in the next commit: CL-100 folded into register row `I53 HC-APPEND-ATOMIC` (`CL_DISPOSITION["100"]`), the baseline untouched; this quote added.
+## Addendum 583 — `I53 HC-APPEND-ATOMIC` and `I54 HC-FIX-LOOP` BUILT: one locked row per append, and the fault-to-fix loop closed — the checker opens and closes, the agent builds, neither can do the other's act, the handoff and the fix are both inspected (Hussain, 2026-10-05: "proceed with this build now and fill in this last patch so our fault to fix loop is created properly")
+
+### 1. I53 — the last patch first
+
+`adaptive_apex/governance/locked_append.py`: an exclusive OS lock on a sidecar
+(`msvcrt.locking` / `fcntl.flock`), the whole row in one write, a bounded wait
+that RAISES with nothing written. Basis graded in its docstring: POSIX (A)
+promises an end-of-file offset per append, not atomicity; the C runtime (B,
+vendor doc) emulates append by seek-then-write; the "small appends are atomic
+in practice" claim (C) is refuted on this machine. **Measured against the
+attack that found the fault** (`scripts/mc_two_log_register.py` A1, new
+locked arm): **1,600 / 1,600 rows, 0 torn, on five seeds** where the bare
+shared append lost rows on every one of the same seeds. The harness ledger,
+findings, work orders and closure chain now write through it; the stores
+still appending bare are listed on CL-100. `tests/test_locked_append.py`
+(four, two-way: four processes lose nothing; a held lock times out with
+nothing written; a two-line row is refused).
+
+### 2. I54 — the loop
+
+`adaptive_apex/health/fix_loop.py` + `scripts/fix_loop.py`, nightly step 9:
+
+| Side | Verbs | Rule |
+|---|---|---|
+| checker | opened · reopened · closed | opens a row per FIRING condition (row id = the defect key, never a counter); closes on GREEN for 3 run days (the persistence that opens an order closes it — derived); a SKIPPED night is not quiet (R4 c); appends a CLOSED work order when it closes |
+| agent | taken · proved · recorded | `prove` RUNS the plant and the twin and appends only if both pass and differ; `record` refuses a commit git does not know; **no close verb** |
+| fold | — | causal by instance number; a verb from the wrong side is ignored and named; a proof of a previous instance never closes a reopened row |
+
+**Delegation** by HC-39d's fix-class rule (C/G → engineering inbox, D/R →
+operator, I → Hussain); a money-path row PARKS for the sitting, provisional
+until X24. **Triage** by exposure from the first filing × money path ×
+severity, never by count. **Inspection:** `HC.fixloop.untaken` (a top-8
+engineering row untaken past 7 days — the handoff failed), `HC.fixloop.claimed`
+(proved and still firing — the fix failed), `HC.fixloop.summary` (the queue,
+closed-without-proof listed, authority violations). Registered under H68 as
+I54; master named.
+
+**The register is never written** — HC-39d's settled ruling: the fold renders
+`data/health/fix_loop/fix_queue.json` and proposed register rows in the
+register's own schema for a person to commit. The session's first proposal
+had the checker append to the register; the vault was right and the design
+moved (research note §7).
+
+### 3. FOUND BY THE DRY RUN ON THE LIVE STORES, BEFORE ANY TEST
+
+145 open events for 75 rows (several orders share a condition → open once
+per condition); exposure reset to one day on the loop's first night (→ from
+the first filing; the top row reads 156, not 6); a reopen missed when a newer
+order's own finding row was absent (→ findings looked up by condition). The
+live fold: **234 OPEN orders → 75 firing conditions** — 69 engineering, 5
+operator, 1 Hussain.
+
+### 4. PROOF
+
+`tests/test_fix_loop.py` (8, two-way): order-independence over every
+interleaving; wrong-side verbs ignored and named; a stale proof never closes;
+open once per condition; two quiet days are not three; a skipped night is not
+quiet; a shadow AMBER fires and reopens at instance 2; take → prove → the
+checker closes WITH proof; the agent's `closed` refused; an untaken top row
+AMBER and its taken twin GREEN; a proved-and-firing row AMBER and its quiet
+twin GREEN; the CLI refuses identical or failing plant/twin and an unknown
+commit. The real nightly ran end to end in an estate copy with step 9 live
+(`tests/test_health_nightly_smoke.py`).
+
+RULINGS: none new. X24 (the HALT list; the money-path parking is provisional
+under it) and the earlier queue still await the sitting.
+
+FILES. New: `adaptive_apex/governance/locked_append.py`, `adaptive_apex/health/fix_loop.py`,
+`scripts/fix_loop.py`, `tests/test_locked_append.py`, `tests/test_fix_loop.py`.
+Edited: `adaptive_apex/health/{ledger,finding,work_orders,closure_chain,detector_changes}.py`,
+`scripts/run_health_checker.py` (step 9), `scripts/mc_two_log_register.py`
+(locked arm), `amos_health_checker_v10.yaml`, `research/R-F2F-fault-to-fix-loop.md` (§7).
+Register: I53 BUILT, I54 BUILT.
+
 ## Addendum 584 — THE FAULT-LOG FOLD, THIRD CLUSTER: `L03 CR-BOUNDARY-OWNER` (CL-95, CL-96) re-verified, researched against a source that argues for duplication, break-tested and BUILT AND WIRED — §46.9's boundary had **eighteen owners across nine production files, over five different inputs**, and two of them put the same instrument's boundary **68 bars apart**. All eighteen now call one function, as a no-op proven on 84 real combinations. **Two further findings: the count rule breaches §46.9's own span floor on real instruments, and a check I nearly built on one reading of it would have filed a breach against a perfectly regular series** (2026-10-05)
 
 **SUITE: the register-and-gate set reads 91 passed; `tests/test_boundary_owner.py` adds 15 and `tests/test_holdout_partition.py`'s 31 are unchanged; the 119-test set over every rewired script passes. The full run is recorded in the dated note below.** The five standing failures are the concurrent session's and are listed in addendum 581's note.

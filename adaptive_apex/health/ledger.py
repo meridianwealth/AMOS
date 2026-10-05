@@ -106,8 +106,10 @@ class HarnessLedger:
 
     def append(self, receipt: CheckReceipt) -> None:
         os.makedirs(self.root, exist_ok=True)
-        with open(self.path, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(asdict(receipt), sort_keys=True) + "\n")
+        # I53 (2026-10-05): one locked row per call — the nightly and the
+        # manual CMD runs both append here (CL-100)
+        from adaptive_apex.governance.locked_append import append_line
+        append_line(self.path, json.dumps(asdict(receipt), sort_keys=True))
 
     def receipts(self) -> List[CheckReceipt]:
         if not os.path.exists(self.path):

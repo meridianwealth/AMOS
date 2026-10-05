@@ -27,6 +27,7 @@ Zero KC4: nothing here touches the held-out or registers a trial.
 from __future__ import annotations
 
 import argparse
+from dataclasses import asdict
 import datetime as _dt
 import os
 import sys
@@ -512,6 +513,23 @@ def main() -> int:
     for rec in receipts:
         ledger.append(rec)
     ladder.persist()
+
+    # 9. THE FAULT-TO-FIX LOOP (2026-10-05, register row I54): the checker's
+    # step runs AFTER tonight's work orders and receipts are persisted, since
+    # it reads both — it opens a row per firing condition, closes a row whose
+    # detector has been GREEN three run days (and appends a CLOSED work order),
+    # and inspects the handoff and the fix. Its receipts file into the ledger
+    # here and reach the work-order inlet on the next night (persistence).
+    from adaptive_apex.health.fix_loop import checker_step as _fix_step
+    _fix_receipts, _fix_rec = _fix_step(run_on, HEALTH_DATA_DIR)
+    for rec in _fix_receipts:
+        if rec.question_id in in_shadow and rec.outcome == "AMBER":
+            rec = CheckReceipt(**dict(asdict(rec), outcome="SKIPPED",
+                                      detail="SHADOW — not adopted by the detector gate, so not "
+                                             "raised; it would read AMBER: " + rec.detail))
+        ledger.append(rec)
+    print(f"fix loop: opened {_fix_rec['opened']}, closed {_fix_rec['closed']}; "
+          f"queue {len(_fix_rec['queue'])} live; states {_fix_rec['by_state']}")
 
     # I15 (2026-10-03): the page was rendered from the WHOLE ledger — an
     # all-history minimum per component, so one RED in September coloured

@@ -605,6 +605,29 @@ CHANGES: Tuple[Registered, ...] = (
                "split into five 48-line stations reads GREEN (planted)"),
         (True, "one receipt; silent unless a function joins the set"),
         can_shadow=True),
+    Registered(
+        _c("I54", "the fault-to-fix loop: the checker opens and closes rows, "
+           "the agent builds, and the handoff and the fix are inspected",
+           "785 work orders, 1 closed; 782 of 787 chain rows at DIAGNOSED; "
+           "nothing inspected a handoff or a claimed fix (R-F2F §1)",
+           "HC.fixloop.untaken (a top-of-inbox row untaken past 7 days), "
+           "HC.fixloop.claimed (proved and still firing), HC.fixloop.summary "
+           "(the queue, and any event written by the wrong side)"),
+        ("HC.fixloop.untaken", "HC.fixloop.claimed", "HC.fixloop.summary"), (), 25,
+        (True, "the live dry run of 2026-10-05: 234 OPEN orders fold to 75 "
+               "firing conditions (69 engineering, 5 operator, 1 Hussain); "
+               "exposure from the first filing, 156 at the top"),
+        (True, "tests/test_fix_loop.py: an untaken top row past 7 days AMBER "
+               "and its taken twin GREEN; a proved row still firing AMBER and "
+               "its quiet twin GREEN; a skipped night is not quiet"),
+        (True, "three receipts a night; the untaken alarm is bounded to the "
+               "WIP cap of 8 so a backlog is one condition, not 75"),
+        adjacent_by_hand=(True, "the two-log break test (addendum 582): the "
+                                "causal fold held in every interleaving"),
+        prospective_by_hand=(True, "a stale proof of a previous instance never "
+                                   "closes a reopened row; an agent `closed` is "
+                                   "ignored and named (planted)"),
+        can_shadow=True),
 )
 
 

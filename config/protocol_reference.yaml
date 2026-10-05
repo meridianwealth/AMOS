@@ -232,7 +232,7 @@ items:
       exclusion is logged with its rule.
     modules: []
     exercise: null
-    faults: []
+    faults: [CL-97]
     note: >-
       no module in adaptive_apex/ names an outlier policy (ESTATE, glob over
       *outlier* and *winsor*, 2026-10-04). ABSENT and not previously logged
@@ -248,7 +248,7 @@ items:
       with a date before the first trial, never tuned on the result.
     modules: []
     exercise: null
-    faults: []
+    faults: [CL-97]
     note: same absence as P3.4; two items, one policy to write.
 
   # ---- 4  Cross-Validation ---------------------------------------------------

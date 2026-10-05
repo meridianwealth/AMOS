@@ -266,8 +266,9 @@ class FindingStore:
     def append(self, finding: Finding) -> None:
         os.makedirs(self.root, exist_ok=True)
         record = asdict(finding)
-        with open(self.path, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(record, sort_keys=True) + "\n")
+        # I53 (2026-10-05): one locked row per call (CL-100)
+        from adaptive_apex.governance.locked_append import append_line
+        append_line(self.path, json.dumps(record, sort_keys=True))
 
     def findings(self) -> List[Finding]:
         if not os.path.exists(self.path):

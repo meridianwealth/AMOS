@@ -298,7 +298,8 @@ class WorkOrderQueue:
         os.makedirs(root, exist_ok=True)
         path = os.path.join(root, WORK_ORDERS_BASENAME)
         rows = self.orders if only is None else list(only)
-        with open(path, "a", encoding="utf-8") as fh:
-            for o in rows:
-                fh.write(json.dumps(asdict(o), sort_keys=True) + "\n")
+        # I53 (2026-10-05): one locked row per call (CL-100)
+        from adaptive_apex.governance.locked_append import append_line
+        for o in rows:
+            append_line(path, json.dumps(asdict(o), sort_keys=True))
         return path
