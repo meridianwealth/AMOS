@@ -61,7 +61,7 @@ API_KEY_NAME = "ANTHROPIC_API_KEY"
 DRAFT_OPEN = re.compile(r"<<DRAFT kind=(fault_row|register_row|closure_act)>>", re.I)
 DRAFT_CLOSE = "<<END DRAFT>>"
 
-#: The reply SHAPE (2026-10-05; research/R-ASK-telegram-delegate.md §9). Three labelled lines the
+#: The reply SHAPE (2026-10-05; research/R-ASK-telegram-delegate.md section 9). Three labelled lines the
 #: owner reads on a phone — Cowan's four chunks, SBAR's order, two disclosure levels and no third —
 #: then everything else behind <<MORE>>; or ONE closed question with tappable options when the record
 #: cannot decide (CLAM: ask only when ambiguous). Enforced structurally by `parse_reply`, not trusted.

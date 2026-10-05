@@ -66961,3 +66961,78 @@ FILES. `adaptive_apex/alerts/ask.py`, `adaptive_apex/alerts/telegram.py`, `scrip
 `tests/test_alerts_ask.py`, `research/R-ASK-telegram-delegate.md` (§9–§10 appended); `tests/test_alerts_ask_shape.py`,
 `scripts/mc_ask_dialogue.py`, `artifacts/ask_plants/dialogue_2026-10-05.json` (new); vault `05-build/open-items.md`
 (CL-89 note); `MILESTONE_LEDGER.md` (this addendum).
+## Addendum 569 — **THE RULINGS SITTING built (CL-89; `research/R-ASK-telegram-delegate.md` §11):** everything that waits on Hussain's decision — 58 items on this date from four records: 16 register rows he owns or that name a ruling, 34 fault-log rows needing a ruling and OPEN, 7 ledger addenda whose RULINGS line no later note resolves, 1 fix-class-I order — queued and ORDERED by what each decision frees, presented from his phone ONE AT A TIME as a brief built from the record (no model run), his answer recorded VERBATIM as a TICKET (RT-n) that a session turns into the ledger entry and stamps with the addendum number; the formulation rule enforced (accept records the proposed default's own text; a typed ruling is echoed and recorded only on confirm; "okay" is never a ruling); one-way doors routed to session; two ratchets (authority TICKET → NOTE after 20 applied with no reversal; batch 5, ±1); simulated — frees-first unblocks four times what FIFO does after one sitting; six plants RED; restated in plain words by one model pass per sitting; amend and reopen without editing; 11 tests (2026-10-05)
+
+**SUITE: 6,709 collected / 6,697 passed / 7 skipped / 5 failed. Four of the five are the concurrent session's (the addendum-535 duplicate in HEAD; its fx per-pair test on the live cache; its two live-store health tests). ONE WAS THIS BUILD'S: the charter emitter's live vault walk read two code files as new references to ARCH-06 §11 — my docstrings cited the research note's section 11 with a bare section sign, which in this estate always means ARCH-06 (CLAUDE.md). Every such reference in the alerts code was re-spelled as 'section N' and the test passes alone; the alerts test files pass: `tests/test_alerts_rulings.py` 11, `tests/test_alerts_ask_shape.py` 9, `tests/test_alerts_ask.py` 20, `tests/test_alerts.py` 29.**
+
+Hussain, 2026-10-05: "I wanna scope the focus of work that gets done via the bot to actually maximise
+productivity. I need a system created where Im using the bot to clear things in open-items which are blocked
+on me, things that need my decisions so I use the bot to solve those in a systematic manner … the bot then
+takes those rulings and records it in either an addendum where it gives me the addendum number as a ticket
+number which we can then give to a session to fetch the answers from … if there are 10 things waiting on me
+… it gives me each item one by one so I get one, I ask questions for clarity and solve it, it records the
+ruling and then presents the next one. do extensive research and break testing and use a two way ratchet."
+
+**Measured first (leg 2).** 58 items wait on him across the four records; 8 are one-way doors (an
+architecture amendment, §51, Sharia, the Seq table by their own words). The register's declared-blocker
+graph gives each a `frees` count; most free nothing directly, a few free one row. Before this, nothing
+listed them in one place, and the ledger alone carried 57 addenda from 500 with a raised RULINGS line of
+which 50 are resolved by later notes the regexes now read.
+
+**The literature (leg 1; quotes in the note).** A: Nygard's ADRs — a decision needs its *context,
+decision, status, consequences*, short, never deleted, *"marked as superseded"*; Bezos 2015 — Type 1
+*"consequential and irreversible … made methodically, carefully, slowly"*, Type 2 *"changeable, reversible …
+made quickly"*, the failure being the heavy process on reversible decisions; CLAM (§9) — clarify only when
+ambiguous. B: Rubinstein, Meyer & Evans 2001 on switching cost; Danziger et al. 2011 on decisions decaying
+across a session (contested; carried as B). The estate's own: R1, R2, the verbatim-formulation rule, and
+the ratified line that the bot writes nothing but its own ledgers.
+
+**Built.** `adaptive_apex/alerts/rulings.py` — `queue` (four sources, de-duplicated, ticketed and deferred
+items removed, dated dispositions and resolution notes read), `order` (frees desc, two-way before one-way,
+tier, age), `brief` (WHAT / WHY / NEXT from the record, markdown stripped, phone-length), the tickets
+ledger `data/alerts/rulings.jsonl` (`record_ticket`, `mark_applied`, `mark_reversed`, `open_tickets`,
+`applied_map`), the sitting state (`start_sitting`, `advance`, `abandoned`, `end_sitting`), the formulation
+guard `is_agreement_only`, and the two ratchets (`authority_rung`, `ratchet_batch`, `batch_size`).
+PLAIN WORDS (same day; Hussain on the first live sitting: "the rulings presented contains too many jargon"): `plain_briefs` — one model pass per sitting over the batch, no tools, one turn, Sonnet by default, the record's words as DATA, restating each item as WHAT / WHY / ASK in everyday words with no identifier but the item's own; cached in the sitting; the brief shows it and the record's own words sit behind *more*, with *ask the estate* one tap further; measured on the first five real items — 5 of 5 restated, 0 jargon flags, one run. `adaptive_apex/alerts/telegram.py` — commands /rulings, /next, /skip, /done, /tickets; buttons
+`rl:<item>:accept|other|more|defer|ruled|session|confirm|rewrite`; free text while a sitting awaits a typed
+ruling goes to the sitting first (echo, then confirm); `more` shows the record's own words at once (free), and *ask the estate* one tap further hands the item
+with its context to the ask tier. `scripts/loop_alerts.py` — an abandoned sitting (thirty minutes mid-answer) is closed, the batch
+ratchets down, one line to him. AMEND / REOPEN (same day; Hussain: "how do i edit a ruling ive passed in? or reopen it?"): /amend RT-n records a NEW ticket superseding the old, which stays on the record (never edited; a session that had applied it appends a dated note under that addendum and stamps the new ticket); /reopen <item> returns the item to the queue with its tickets kept; neither moves the authority ratchet — only a session-marked REVERSAL (the record disagrees with what he said) does. `tools/rulings_tickets.py` — the session side (superseded tickets shown as such): open tickets with the
+verbatim formulation; `--applied RT-n --addendum N`; `--reversed RT-n --reason`. `tests/test_alerts_rulings.py`
+— 11 tests on a planted vault and ledger, the model stubbed. `scripts/mc_rulings_queue.py` — the simulation and six plants
+(`artifacts/mc_rulings_queue.json`). `CLAUDE.md` — one pointer: a resuming session reads the open tickets
+first, because they are rulings already given.
+
+**THE LINE, kept.** The bot does not write the addendum. The ticket is his word on the record; the session
+writes the ledger entry by the record's own route, quotes the ticket, and stamps the ticket with the
+addendum number, which he sees at /tickets. Why: rulings a–e, and the ledger's own gates read the newest
+addendum — a bot-written one that failed them would block every commit. The AUTHORITY ratchet earns the
+next step (a dated ruling note) after 20 applied tickets with no reversal; its writing is a further build.
+
+**SIMULATED (`scripts/mc_rulings_queue.py`, 108-item worlds shaped like the measured queue, 200 reps).**
+Register rows unblocked after ONE sitting: FIFO 6.8, tier-first 6.6, random 7.2, **frees-first 28.1**; after
+three, 78 against 21. Batch under a fatigue prior (reversal probability 0.02 + 0.015 × position in the
+sitting, a priori, grade B): fixed 10 → 9.9 reversals per 100 decisions; the ratchet 7.7; fixed 3 → 5.1
+but 40 sittings to clear against the ratchet's 17.6. PLANTS RED: frees-first over FIFO by more than half
+again; never-down reverses more; never-up clears slower; a two-row blocker cycle with nothing on him is
+never presented; a row with a dated disposition is skipped (R2); "okay" is not a formulation.
+
+**Honest limits.** (a) Whether a ledger RULINGS line is resolved is read by regex over later notes; a ruling
+recorded in a form the regexes do not know is presented again and costs one *already ruled* tap, which a
+session then verifies — the error that costs a tap was chosen over the one that hides an open ruling. On
+this date the regexes retired 50 of 57 raised lines; the 7 left are the open ones by the record's own
+words (537's deliberately untaken notional, 551's three, 564's one, 531, 534, 547, 528). (b) `frees` counts
+DECLARED blockers only. (c) The fatigue slope is a prior; the batch ratchet exists so the tickets ledger
+can measure it. (d) One-way doors are detected by words. (e) `proposed` is parsed from the record's own
+"proposed" / "RECOMMEND" phrasing and most items carry none, so most briefs end on *rule in one sentence*.
+
+**Fault log.** CL-89 carries the dated note with the instruction verbatim and the build.
+
+RULINGS. None raised: the sitting is his instruction carried as specified, and its own first use is the
+test — the 58 items are his to clear. One point stated for the record, not raised: the bot does not write
+the addendum (rulings a–e stand); the authority ratchet earns the ruling-note step.
+
+FILES. `adaptive_apex/alerts/rulings.py`, `tools/rulings_tickets.py`, `tests/test_alerts_rulings.py`,
+`scripts/mc_rulings_queue.py`, `artifacts/mc_rulings_queue.json` (new); `adaptive_apex/alerts/telegram.py`,
+`scripts/loop_alerts.py`, `research/R-ASK-telegram-delegate.md` (§11), `CLAUDE.md`; vault `05-build/open-items.md`
+(CL-89 note); `MILESTONE_LEDGER.md` (this addendum).

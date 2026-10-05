@@ -1,4 +1,4 @@
-"""The reply SHAPE and the one-question thread (2026-10-05; research/R-ASK-telegram-delegate.md §9).
+"""The reply SHAPE and the one-question thread (2026-10-05; research/R-ASK-telegram-delegate.md section 9).
 
 Structural, not trusted: whatever the model writes, the owner receives at most three lines and 420
 characters above the line, the rest behind "more"; one closed question with tappable options when the

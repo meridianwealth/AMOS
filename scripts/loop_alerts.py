@@ -208,6 +208,19 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
                 ob.append(root, {**base, "kind": "failed", "result": str(res.get("error") or "send failed")[:200]})
                 summary["digest"] = "failed"
 
+    # a rulings sitting left mid-answer for thirty minutes is abandoned: closed, the batch ratchets down, one line to him
+    try:
+        from adaptive_apex.alerts import rulings as RL
+        s_open = RL.sitting(root)
+        if configured and s_open and RL.abandoned(s_open, now=now):
+            ended = RL.end_sitting(root, now=now, reason="abandoned")
+            b = RL.ratchet_batch(root, ended, now=now, reason="abandoned")
+            sender.send(html.escape(f"the rulings sitting was left mid-answer for 30 minutes and is closed "
+                                    f"({len(ended.get('done') or [])} decided); next batch {b}. /rulings resumes."), silent=True)
+            summary["sitting_abandoned"] = True
+    except Exception:
+        pass
+
     # read-only commands
     if configured and poll:
         off_path = os.path.join(root, OFFSET_REL)
@@ -245,7 +258,8 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
                 continue
             text = reply.text if reply.html else html.escape(reply.text)
             bad = content.violations(text, secrets)
-            sender.send(text if not bad else "reply withheld: " + "; ".join(bad), silent=True)
+            sender.send(text if not bad else "reply withheld: " + "; ".join(bad), silent=True,
+                        buttons=reply.buttons if not bad else None)
             summary["commands"] += 1
         if newest != off:
             _atomic_json(off_path, {"offset": newest})

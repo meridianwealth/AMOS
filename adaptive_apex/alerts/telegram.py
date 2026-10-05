@@ -137,6 +137,7 @@ class Reply:
     ask_rows: List[dict] = field(default_factory=list)   # rating / confirm acts for the asks ledgers
     ask_resume: Optional[str] = None   # a session id: the text answers the pending question and continues it
     ask_resume_id: Optional[str] = None
+    buttons: Optional[List[Tuple[str, str]]] = None   # inline buttons to send with the text (the sitting)
 
 
 def _chat_of(update: dict) -> Optional[str]:
@@ -161,6 +162,15 @@ def handle(update: dict, *, root: str, now: float, day: str, chat_id: str,
         return _callback(data, now=now, day=day, states=states, callback_id=str(cq.get("id") or ""))
     text = str((update.get("message") or {}).get("text") or "").strip()
     if not text.startswith("/"):
+        # an amend awaiting its new formulation takes the text first (2026-10-05)
+        from . import rulings as RL
+        am = RL._read_json(os.path.join(root, AMEND_REL))
+        if am and text and now - float(am.get("at") or 0) < RL.ABANDON_S:
+            return _amend_text(root, am, text, now=now, day=day)
+        # a sitting awaiting a typed ruling takes the text next
+        s = RL.sitting(root)
+        if s and s.get("awaiting") and text:
+            return _sitting_text(root, s, text, now=now, day=day)
         # the ASK tier (rulings a–e, 2026-10-04): free text is an investigation when the
         # tier stands at ASK or above; at COMMANDS it is refused with the reason
         from .ask import read_rung, pending
@@ -176,11 +186,18 @@ def handle(update: dict, *, root: str, now: float, day: str, chat_id: str,
     cmd = parts[0].split("@")[0].lower()
     args = parts[1:]
     if cmd == "/help":
-        return Reply("commands (read-only): " + ", ".join(READ_ONLY_COMMANDS) + ", /drafts, /rung. "
+        return Reply("commands (read-only): " + ", ".join(READ_ONLY_COMMANDS) + ", /drafts, /rung, /rulings, /skip, /next, /done, "
+                     "/tickets, /amend RT-n, /reopen <item>. "
                      "Anything else you type is an ASK: one read-only Claude Code run over the estate; "
                      "say 'think hard' for Fable, 'quick' for Sonnet.")
     if cmd == "/drafts":
         return Reply(drafts_text(root))
+    if cmd in ("/rulings", "/next", "/done", "/tickets", "/skip"):
+        return _sitting_command(root, cmd, now=now, day=day)
+    if cmd == "/amend":
+        return _amend_start(root, args[0] if args else "", now=now, day=day)
+    if cmd == "/reopen":
+        return _reopen(root, " ".join(args), now=now, day=day)
     if cmd == "/rung":
         from .ask import read_rung
         r = read_rung(root)
@@ -264,6 +281,10 @@ def _callback(data: str, *, now: float, day: str, states: Dict[str, Any], callba
             r = Reply("", ask_text=choice, ask_resume=p.get("session_id"), ask_resume_id=p.get("ask_id"))
         else:
             r = Reply("that question is no longer open; ask again in words")
+    elif parts[0] == "rl" and len(parts) >= 3:
+        r = _sitting_callback(_ROOT_FOR_CALLBACKS or ".", ":".join(parts[1:-1]), parts[-1], now=now, day=day)
+    elif parts[0] == "am" and len(parts) == 3:
+        r = _amend_callback(_ROOT_FOR_CALLBACKS or ".", parts[1], parts[2], now=now, day=day)
     elif parts[0] == "confirm" and len(parts) == 2:
         # the owner's word on a DRAFT: a row, never a write — a session applies it
         r = Reply(f"confirmed {parts[1]} — recorded as your word; the next session applies it by the record's own route "
@@ -292,6 +313,203 @@ def option_buttons(ask_id: str, options: Sequence[str]) -> List[Tuple[str, str]]
 
 def draft_buttons(draft_ids: Sequence[str]) -> List[Tuple[str, str]]:
     return [(f"confirm {d}", f"confirm:{d}") for d in draft_ids][:4]
+
+
+# ------------------------------------------------------------- the sitting ---
+
+def _brief_reply(root: str, s: dict, lead: str = "") -> Reply:
+    from . import rulings as RL
+    it = RL.current_item(s)
+    if it is None:
+        ended = RL.end_sitting(root, now=float(s.get("last_at") or 0), reason="completed")
+        RL.ratchet_batch(root, ended or s, now=float(s.get("last_at") or 0), reason="completed")
+        n_open = len(RL.open_tickets(root))
+        return Reply((lead + "\n" if lead else "") + f"sitting complete — {len(s.get('done') or [])} decided, "
+                     f"{len(s.get('skipped') or [])} skipped; {n_open} ticket(s) await a session. /rulings starts the next batch.")
+    text, buttons = RL.brief(it, position=int(s.get("pos") or 0) + 1, total=len(s.get("items") or []), plain=RL.current_plain(s))
+    r = Reply((lead + "\n\n" if lead else "") + text)
+    r.buttons = buttons
+    return r
+
+
+def _sitting_command(root: str, cmd: str, *, now: float, day: str) -> Reply:
+    from . import rulings as RL
+    s = RL.sitting(root)
+    if cmd == "/tickets":
+        return Reply(RL.tickets_text(root))
+    if cmd == "/done":
+        if s is None:
+            return Reply("no sitting is open")
+        ended = RL.end_sitting(root, now=now, reason="done")
+        b = RL.ratchet_batch(root, ended, now=now, reason="done")
+        return Reply(f"sitting closed — {len(ended.get('done') or [])} decided of {len(ended.get('items') or [])}; next batch {b}")
+    if cmd == "/skip":
+        if s is None:
+            return Reply("no sitting is open; /rulings starts one")
+        it = RL.current_item(s)
+        if it:
+            s.setdefault("skipped", []).append(it.id)
+        RL.advance(s); s["last_at"] = now; RL.save_sitting(root, s)
+        return _brief_reply(root, s, lead=f"skipped {it.id if it else ''} (it returns next sitting)")
+    if cmd == "/next":
+        if s is None:
+            return Reply("no sitting is open; /rulings starts one")
+        return _brief_reply(root, s)
+    # /rulings: continue an open sitting, or start one
+    if s is not None and RL.current_item(s) is not None and not RL.abandoned(s, now=now):
+        return _brief_reply(root, s, lead="continuing the open sitting")
+    if s is not None:
+        ended = RL.end_sitting(root, now=now, reason="abandoned" if RL.abandoned(s, now=now) else "completed")
+        RL.ratchet_batch(root, ended, now=now, reason="abandoned" if RL.abandoned(s, now=now) else "completed")
+    items = RL.queue(root)
+    if not items:
+        return Reply("nothing waits on you — every ruling on the record is taken, ticketed or deferred")
+    s = RL.start_sitting(root, items, now=now)
+    lead = (f"{len(items)} item(s) wait on you; this sitting takes {len(s['items'])}, what frees the most first. "
+            "Tap, or type after 'rule (type)'. /skip, /done, /tickets any time.")
+    return _brief_reply(root, s, lead=lead)
+
+
+def _sitting_callback(root: str, item_id: str, act: str, *, now: float, day: str) -> Reply:
+    from . import rulings as RL
+    s = RL.sitting(root)
+    if s is None:
+        return Reply("no sitting is open; /rulings starts one")
+    it = RL.current_item(s)
+    if it is None or it.id != item_id:
+        return Reply(f"{item_id} is not the current item; /next shows it")
+    s["last_at"] = now
+    if act == "accept":
+        if not it.proposed:
+            return Reply("there is no proposed default on the record for this item — tap 'rule (type)'")
+        t = RL.record_ticket(root, it, disposition="ACCEPT_DEFAULT", formulation=it.proposed, his_words="accept (tap)", now=now, day=day)
+        s.setdefault("done", []).append(t["ticket"]); RL.advance(s); RL.save_sitting(root, s)
+        return _brief_reply(root, s, lead=f"recorded {t['ticket']} — {it.id}: the proposed default, as written. A session writes the ledger entry and the addendum number comes back on {t['ticket']}.")
+    if act == "other":
+        s["awaiting"] = {"mode": "other", "item": it.id}; RL.save_sitting(root, s)
+        return Reply(f"type the ruling for {it.id} in one sentence — I will read it back before recording")
+    if act == "more":
+        # the record's own words, free and at once; a typed question then goes to the ask tier with the item's context
+        RL.save_sitting(root, s)
+        r = Reply(RL.record_text(it))
+        r.buttons = [("ask the estate", f"rl:{it.id}:ask")] + [b for b in RL.brief(it, position=1, total=1)[1] if b[1].split(":")[-1] in ("accept", "other", "defer")]
+        return r
+    if act == "ask":
+        q = (f"Item {it.id} ({it.source}): {it.title}. It waits on the owner's ruling: {it.waits_on}. "
+             f"Proposed default on the record: {it.proposed or 'none'}. In the reply shape and in everyday words, say what the "
+             f"decision IS, the two or three options with the consequence of each, and what the record says bears on it; then ask which he wants.")
+        return Reply("", ask_text=q)
+    if act == "defer":
+        t = RL.record_ticket(root, it, disposition="DEFER", formulation="deferred by the owner", his_words="defer (tap)", now=now, day=day)
+        s.setdefault("done", []).append(t["ticket"]); RL.advance(s); RL.save_sitting(root, s)
+        return _brief_reply(root, s, lead=f"{it.id} deferred ({t['ticket']}); it leaves the queue until a session re-opens it")
+    if act == "ruled":
+        t = RL.record_ticket(root, it, disposition="ALREADY_RULED", formulation="the owner says this is already ruled; a session verifies against the record (R2)",
+                             his_words="already ruled (tap)", now=now, day=day)
+        s.setdefault("done", []).append(t["ticket"]); RL.advance(s); RL.save_sitting(root, s)
+        return _brief_reply(root, s, lead=f"{it.id} marked already ruled ({t['ticket']}); a session finds the disposition and closes the row")
+    if act == "session":
+        t = RL.record_ticket(root, it, disposition="SESSION", formulation="to be decided in session (one-way door)", his_words="decide in session (tap)", now=now, day=day)
+        s.setdefault("done", []).append(t["ticket"]); RL.advance(s); RL.save_sitting(root, s)
+        return _brief_reply(root, s, lead=f"{it.id} goes to the next session ({t['ticket']})")
+    if act == "confirm":
+        aw = s.get("awaiting") or {}
+        if aw.get("mode") != "confirm" or not aw.get("text"):
+            return Reply("nothing is waiting to be confirmed")
+        t = RL.record_ticket(root, it, disposition="OTHER", formulation=aw["text"], his_words=aw.get("raw") or aw["text"], now=now, day=day)
+        s.setdefault("done", []).append(t["ticket"]); RL.advance(s); RL.save_sitting(root, s)
+        return _brief_reply(root, s, lead=f"recorded {t['ticket']} — {it.id}: «{aw['text'][:160]}». A session writes the ledger entry; the addendum number comes back on {t['ticket']}.")
+    if act == "rewrite":
+        s["awaiting"] = {"mode": "other", "item": it.id}; RL.save_sitting(root, s)
+        return Reply(f"type the ruling for {it.id} again, in one sentence")
+    return Reply(REFUSAL)
+
+
+def _sitting_text(root: str, s: dict, text: str, *, now: float, day: str) -> Reply:
+    """Free text while a sitting awaits a typed ruling: echo and ask to confirm,
+    or refuse an agreement-only line as not a formulation."""
+    from . import rulings as RL
+    it = RL.current_item(s)
+    aw = s.get("awaiting") or {}
+    if it is None or aw.get("item") != it.id:
+        s["awaiting"] = None; RL.save_sitting(root, s)
+        return _brief_reply(root, s)
+    s["last_at"] = now
+    if RL.is_agreement_only(text):
+        RL.save_sitting(root, s)
+        r = Reply(f"that reads as agreement, not a ruling — for {it.id} tap 'accept default' if you mean the proposed default, "
+                  "or type the ruling itself in one sentence")
+        r.buttons = [("accept default", f"rl:{it.id}:accept")] if it.proposed else []
+        return r
+    s["awaiting"] = {"mode": "confirm", "item": it.id, "text": text.strip(), "raw": text}
+    RL.save_sitting(root, s)
+    r = Reply(f"record this as the ruling for {it.id}?\n«{text.strip()[:400]}»")
+    r.buttons = [("confirm", f"rl:{it.id}:confirm"), ("rewrite", f"rl:{it.id}:rewrite")]
+    return r
+
+
+AMEND_REL = os.path.join("data", "alerts", "amend_pending.json")
+
+
+def _amend_start(root: str, ticket: str, *, now: float, day: str) -> Reply:
+    from . import rulings as RL
+    if not ticket:
+        return Reply("usage: /amend RT-n — then type the new ruling in one sentence")
+    t = RL.ticket_by_id(root, ticket)
+    if t is None:
+        return Reply(f"no ticket {ticket} on the record (/tickets lists them)")
+    if ticket in RL.superseded_tickets(root):
+        return Reply(f"{ticket} was already superseded by {RL.superseded_tickets(root)[ticket]}; amend that one")
+    RL._write_json(os.path.join(root, AMEND_REL), {"ticket": ticket, "at": now, "mode": "text"})
+    applied = RL.applied_map(root).get(ticket)
+    return Reply(f"amending {ticket} ({t['item']}). Current ruling: «{str(t.get('formulation') or '')[:300]}»"
+                 + (f" — already written as addendum {applied}; a session will append a dated note under it." if applied else "")
+                 + "\nType the new ruling in one sentence; I will read it back before recording.")
+
+
+def _amend_text(root: str, am: dict, text: str, *, now: float, day: str) -> Reply:
+    from . import rulings as RL
+    if RL.is_agreement_only(text):
+        return Reply("that reads as agreement, not a ruling — type the new ruling itself in one sentence, or /tickets to leave it")
+    RL._write_json(os.path.join(root, AMEND_REL), {**am, "mode": "confirm", "text": text.strip(), "raw": text, "at": now})
+    r = Reply(f"record this as the new ruling for {am['ticket']}'s item (superseding {am['ticket']})?\n«{text.strip()[:400]}»")
+    r.buttons = [("confirm", f"am:{am['ticket']}:confirm"), ("rewrite", f"am:{am['ticket']}:rewrite"), ("cancel", f"am:{am['ticket']}:cancel")]
+    return r
+
+
+def _amend_callback(root: str, ticket: str, act: str, *, now: float, day: str) -> Reply:
+    from . import rulings as RL
+    p = os.path.join(root, AMEND_REL)
+    am = RL._read_json(p) or {}
+    if am.get("ticket") != ticket:
+        return Reply(f"no amendment of {ticket} is in progress")
+    if act == "cancel":
+        os.replace(p, p + ".last")
+        return Reply(f"amendment of {ticket} cancelled; the ruling stands")
+    if act == "rewrite":
+        RL._write_json(p, {"ticket": ticket, "at": now, "mode": "text"})
+        return Reply("type the new ruling again, in one sentence")
+    if act == "confirm" and am.get("mode") == "confirm" and am.get("text"):
+        new = RL.amend_ticket(root, ticket, formulation=am["text"], his_words=am.get("raw") or am["text"], now=now, day=day)
+        os.replace(p, p + ".last")
+        if new is None:
+            return Reply(f"{ticket} could not be amended (missing or already superseded)")
+        tail = (f" {ticket} was written as addendum {new['old_applied_as']}; a session appends a dated note under it and stamps {new['ticket']}."
+                if new.get("old_applied_as") else f" A session writes {new['ticket']} into the ledger; {ticket} stays on the record as superseded.")
+        return Reply(f"recorded {new['ticket']} — supersedes {ticket}: «{am['text'][:200]}»." + tail)
+    return Reply("nothing is waiting to be confirmed")
+
+
+def _reopen(root: str, item: str, *, now: float, day: str) -> Reply:
+    from . import rulings as RL
+    item = item.strip()
+    if not item:
+        return Reply("usage: /reopen <item id> — the item returns to the queue; its tickets stay on the record")
+    ticketed, deferred = RL.settled_items(root)
+    if item not in ticketed and item not in deferred:
+        return Reply(f"{item} is not settled by a ticket (it is either in the queue already or not an item); /tickets lists tickets")
+    RL.reopen_item(root, item, reason="reopened by the owner from the phone", now=now, day=day)
+    return Reply(f"{item} is back in the queue at its place; its earlier ticket(s) stay on the record. /rulings to take it.")
 
 
 def drafts_text(root: str) -> str:

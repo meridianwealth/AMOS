@@ -1,6 +1,6 @@
 r"""LIVE plants for the reply SHAPE — does the answering model, under the tier's exact flags and system
 prompt, keep to three plain lines, surface a buried fact, and ask ONE question when the ask is ambiguous?
-(research/R-ASK-telegram-delegate.md §9; the shape itself is enforced by `ask.parse_reply`, so these
+(research/R-ASK-telegram-delegate.md section 9; the shape itself is enforced by `ask.parse_reply`, so these
 plants measure how often the cut has to fire and whether what is above the line is the right thing.)
 
     py -3.14 scripts/mc_ask_dialogue.py [--model claude-opus-5] [--artifact artifacts/ask_plants/dialogue_<day>.json]

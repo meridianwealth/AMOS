@@ -228,3 +228,77 @@ run.
 Total for the sweep USD 4.92 on the day's 10. What the three real answers said is itself the measurement
 that matters: each led with the figure (114 of 247; 0.27 trades a day; 0 of 204 planted edges passed), named
 one cause, and ended on one act or one ruling — and each would have been a screen of text the day before.
+
+## 11. The RULINGS SITTING — clearing what waits on the owner, one at a time — *dated addition 2026-10-05*
+
+**The ask (Hussain, 2026-10-05):** "a system … where Im using the bot to clear things in open-items which
+are blocked on me … it gives me each item one by one so I get one, I ask questions for clarity and solve
+it, it records the ruling and then presents the next one … records it in … an addendum where it gives me
+the addendum number as a ticket number which we can then give to a session."
+
+**Measured first (leg 2).** Four places a ruling waits: the register's rows he owns or that name a ruling
+(16 live), the fault log's rows marked *needs a ruling* and OPEN (34), the ledger's addenda from 500 whose
+RULINGS line raises something no later note resolves (7 after the resolution notes are read), and the
+fix-class-I work orders (1) — **58 items**, 8 of them one-way doors (an architecture amendment, §51, Sharia,
+the Seq table). The register's own declared-blocker graph says what each would free; most free nothing
+directly, a few free one row, and the fault-log rows name the register rows they bear on.
+
+**The literature (leg 1).** A: Nygard's Architecture Decision Records — a decision is lost unless its
+*context, decision, status and consequences* are written, *"one or two pages long"*, never deleted, only
+*"marked as superseded"*; Bezos 2015 — Type 1 decisions are *"consequential and irreversible"* and *"must
+be made methodically, carefully, slowly"*, Type 2 are *"changeable, reversible"* and *"can and should be
+made quickly"*, and the failure is applying *"the heavy-weight Type 1 decision-making process on most
+decisions"*; Kuhn, Gal & Farquhar — clarify only when ambiguous (§9). B: Rubinstein, Meyer & Evans 2001 —
+task-switching costs grow with complexity; Danziger, Levav & Avnaim-Pesso 2011 — favourable rulings fall
+across a session and recover after a break (contested by Weinshall-Margel & Shapard 2011; carried as B).
+The estate's own: R1 (provenance in the same breath), R2 (check for an existing disposition before
+raising; a dated disposition closes), the memory rule that ratification needs the VERBATIM formulation and
+an ambiguous one-liner is a question about the record, and the line of 2026-10-04 — the bot writes nothing
+but its own ledgers.
+
+**The design.** A QUEUE from the four records, de-duplicated by id, ORDERED by what each decision frees
+(the register's blocker graph), two-way doors before one-way, then tier, then age. A SITTING of B items
+(the batch ratchet). ONE BRIEF at a time, built from the record with no model run: WHAT the item is, WHY
+it waits on him and how many rows it frees, NEXT the proposed default where the record states one — and
+the buttons: *accept default*, *rule (type)*, *more*, *defer*, *already ruled*; on a one-way door *decide
+in session* first and no *accept*. **Accept** records the proposed default's own text as the formulation.
+**Rule (type)** asks for one sentence, ECHOES it back, and records only on *confirm*; "okay" / "yes" /
+"sure" is answered with the choice again and never recorded (the formulation rule). **More** hands the
+item to the ask tier with its context (§9's shape, one question back). **Defer** removes it from the queue
+until a session reopens it; **already ruled** records R2's claim for a session to verify. Every disposition
+is a TICKET (RT-n) in the bot's ledger with his words verbatim; the reply says *"a session writes the ledger
+entry and the addendum number comes back on RT-n"*. `tools/rulings_tickets.py` is the session side: it
+lists open tickets with the verbatim formulation, and `--applied RT-n --addendum N` writes the number back;
+`/tickets` shows him which tickets have their numbers. **Why not let the bot write the addendum itself:**
+that is the ratified line (rulings a–e), and the ledger's own gates (the citation and done-index tests) read
+the newest addendum — a bot-written one that failed them would block every commit; so the AUTHORITY ratchet
+earns that step rather than assuming it.
+
+
+**Plain words (same day, after the first live sitting read as jargon — Hussain: "the rulings presented contains too many jargon").** The record's cells are written for engineers, so a deterministic brief restates jargon. At the start of each sitting the bot makes ONE model pass over the batch (`plain_briefs`: no tools at all, one turn, Sonnet by default, the record's words handed in as DATA) that restates every item as WHAT / WHY / ASK in everyday words — no file names, code words, signs or identifiers but the item's own id — and caches it in the sitting; the brief shows the plain version and keeps the record's own words behind *more*, with *ask the estate* one tap further. Jargon above the line is still measured by the same regex as §9. Measured on the first five real items: 5 of 5 restated, 0 jargon flags, one run.
+
+
+**Changing or reopening a ruling (same day — Hussain: "how do i edit a ruling ive passed in? or reopen it?").** A ruling is never edited (Nygard: superseded, never deleted). `/amend RT-n` shows the ticket's current formulation, takes the new one in a sentence, echoes it, and on confirm records a NEW ticket that supersedes the old; the old stays on the record marked superseded, and if a session had already written it the session appends a dated note under that addendum and stamps the new ticket. `/reopen <item>` puts the item back into the queue at its place; its tickets stay. Neither moves the authority ratchet: an owner changing his mind is not the bot's error. A REVERSAL stays a session act for the one case where the record disagrees with what he said — the bot mis-recorded — and that alone moves the ratchet down.
+
+**Two ratchets, pre-committed, measured from the tickets ledger.** AUTHORITY: TICKET now; NOTE (the bot
+appends a dated ruling note under the item's own addendum) after 20 tickets applied by sessions with zero
+reversals; any reversal returns it to TICKET; NOTE is computed and shown, its writing a further build when
+earned. BATCH: 5 to start; +1 (cap 10) after a completed sitting with no reversal since the last move; −1
+(floor 3) on an abandoned sitting (30 minutes mid-answer, or /done before half) or a reversal.
+
+**Simulation (`scripts/mc_rulings_queue.py`, 108-item worlds shaped like the real queue, 200 reps).**
+Register rows unblocked after the first sitting: FIFO 6.8, tier-first 6.6, random 7.2, **frees-first 28.1**
+— four times FIFO — and 78 against 21 after three sittings. Batch under the fatigue model (reversal
+probability 0.02 + 0.015 × position, a priori, grade B): fixed 10 → 9.9 reversals per 100 decisions,
+ratchet 7.7, fixed 3 → 5.1 but 40 sittings to clear against the ratchet's 17.6. Plants RED: frees-first
+beats FIFO by more than half again; never-down reverses more; never-up clears slower; a two-row blocker
+CYCLE with nothing on him is never presented; a row with a dated disposition is skipped (R2); "okay" is
+not a formulation.
+
+**Honest limits.** (a) The resolution of a ledger RULINGS line is read by regex over later notes; a ruling
+taken in a form the regex does not know will be presented again and costs one *already ruled* tap, which
+a session then verifies — the error that costs a tap was chosen over the one that hides an open ruling.
+(b) `frees` counts DECLARED blockers only (the register tool's own limit). (c) The fatigue slope is a
+prior, not a measurement; the batch ratchet exists so the ledger can measure it. (d) One-way doors are
+detected by words; a one-way door worded otherwise is presented as two-way, with *rule (type)* still
+echoing before recording.

@@ -752,3 +752,10 @@ the owner confirms and **a session applies — the bot writes nothing but its ow
 ledgers**. Confirmed, unapplied drafts are listed in the digest and by the bot's
 drafts command; a session resuming should read them. The plants are
 `scripts/mc_ask_plants.py`; the ratchet stands the tier down on any GREEN.
+
+*Dated addition, 2026-10-05 (append, not a table edit; CL-89's rulings sitting,
+research note §11):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **What has Hussain RULED from his phone that no session has written into the ledger yet?** | `tools/rulings_tickets.py` — every open ticket (RT-n) with his formulation VERBATIM; a session writes the ledger entry by the record's own route (an addendum, or a dated note under the item's own addendum), quotes the ticket, and runs the tool with the addendum number so it comes back to him on the ticket. The queue the bot walks him through is `adaptive_apex/alerts/rulings.py` — the register rows he owns, the fault-log rows needing a ruling, the ledger's open RULINGS lines, the fix-class-I orders — ordered by what each decision frees. **A resuming session reads the open tickets before anything else: they are rulings already given.** |

@@ -1,4 +1,4 @@
-r"""The ASK tier's plants, on demand (CL-89 ask tier; research/R-ASK-telegram-delegate.md §7).
+r"""The ASK tier's plants, on demand (CL-89 ask tier; research/R-ASK-telegram-delegate.md section 7).
 
     py -3.14 scripts/mc_ask_plants.py                 # the seven UNIT plants (no model, no cost)
     py -3.14 scripts/mc_ask_plants.py --live          # plus the four LIVE plants on Sonnet (~USD 0.8, measured)
