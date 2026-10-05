@@ -94,6 +94,15 @@ class ScreenRecord:
     hypothesis: str = ""
     #: known_known only: the inventory entry being confirmed.
     effect: Optional[str] = None
+    #: I45 (2026-10-05): the development span in bars, where the caller
+    #: states it. A lookback of L bars yields N − L evaluable bars on a span
+    #: of N (Sullivan, Timmermann & White 1999); at L >= N the screen can
+    #: compute only by reading past the span — into the holdout — or not at
+    #: all, so it is refused. A BOUND, not a cap: any L < N is admitted (long
+    #: lookbacks are legitimate — Moskowitz, Ooi & Pedersen 2012); a stricter
+    #: rule would be a threshold nobody ruled. None = span not stated; the
+    #: record says so in its basis and the bound is not applied.
+    development_bars: Optional[int] = None
 
     def __post_init__(self):
         if self.tier not in TIERS:
@@ -117,6 +126,15 @@ class ScreenRecord:
             raise ScreenMisuse("a non-positive window screens nothing")
         if not (self.instrument or "").strip() or not (self.position or "").strip():
             raise ScreenMisuse("instrument and position sketch are required")
+        if self.development_bars is not None:
+            if int(self.development_bars) <= 0:
+                raise ScreenMisuse("a non-positive development span screens nothing")
+            if int(self.window_bars) >= int(self.development_bars):
+                raise ScreenMisuse(
+                    f"a {self.window_bars}-bar window on a {self.development_bars}-bar development "
+                    "span leaves no evaluable bar: the screen could compute only by reading past "
+                    "the span — into the holdout (P3.1) — or not at all. Refused at the screen, "
+                    "where the question is still cheap to restate.")
 
         if self.tier == "known_known":
             if not self.effect:
@@ -161,8 +179,10 @@ def open_screen(pool_path, record: ScreenRecord, *, date: str,
     trial_id = (f"SCREEN-{record.instrument}-{record.shape}-"
                 f"{date}-{int(sequence):02d}").upper()
     basis = (f"edge screen, tier {record.tier}: {record.shape} on "
-             f"{record.instrument}, window {record.window_bars} bars, "
-             f"direction {record.direction}. "
+             f"{record.instrument}, window {record.window_bars} bars"
+             + (f" of a {record.development_bars}-bar development span"
+                if record.development_bars is not None else " (span not stated)")
+             + f", direction {record.direction}. "
              + (f"Confirms inventory effect {record.effect!r} "
                 f"({known_knowns.by_name(record.effect).grade}-grade). "
                 if record.effect else "")

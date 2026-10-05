@@ -129,14 +129,34 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
               minimum_trades_provenance: str,
               trips_per_bar: float,
               regime_labels: Mapping,
-              run_on: str) -> PilotVerdict:
+              run_on: str,
+              reservation=None) -> PilotVerdict:
     """Size the window, place it, verify it, and return continue-or-kill.
 
     `in_sample_returns` is the strategy's dated-order return sequence up to
     and excluding the holdout; `holdout_start_index` is where the holdout
     begins in that ordering, so the pilot block is placed immediately before
     it — position by rule, never chosen.
+
+    **I46 (2026-10-05, research/R-I45-47-stage-contracts.md B2).** The pilot
+    sees `index == len(in_sample)` on every honest call and on a leaked one
+    alike, so it cannot tell the reserved boundary from the caller's say-so.
+    `reservation` is the record written when the boundary was fixed
+    (`research/holdout_reservation.py`): PRESENT and mismatched → REFUSED
+    (the slice is not the reserved development span — a leak or a moved
+    boundary); PRESENT and matching → the verdict says VERIFIED; ABSENT →
+    the verdict says UNVERIFIED, never refused — a loop not yet wired to
+    reserve is not halted by the check that asks it to. The record proves
+    order and boundary, not that nothing peeked (Szollosi et al. 2020).
     """
+    from adaptive_apex.research.holdout_reservation import check as _check_reservation
+    res_state, res_reason = _check_reservation(
+        reservation, holdout_start_index=holdout_start_index,
+        n_in_sample=len(in_sample_returns))
+    if res_state == "MISMATCH":
+        raise PilotRefused(
+            f"the holdout boundary the caller states is not the reserved one — {res_reason}. "
+            "A pilot placed against an unreserved boundary may sit inside the holdout (CL-59).")
     if not (minimum_trades_provenance or "").strip():
         raise PilotRefused(
             "the minimum trade count is on the spec's unmeasured list; using "
@@ -209,9 +229,9 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
                      "the loop asks")
 
     outcome = "kill" if kills else "continue"
-    reason = "; ".join(kills) if kills else (
+    reason = ("; ".join(kills) if kills else (
         f"{trades} trades over {bars} bars spanning {len(states)} regimes; "
-        "performance recorded, threshold unruled")
+        "performance recorded, threshold unruled")) + f" || holdout boundary {res_state}: {res_reason}"
     resolve(pool_path, trial_id, result_summary=f"{outcome}: {reason}",
             date=run_on)
     return PilotVerdict(

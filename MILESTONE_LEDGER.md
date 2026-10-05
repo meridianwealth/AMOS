@@ -67210,3 +67210,99 @@ Mechanical findings 43, six AMBERs filed on persistence; the predicted set, no
 more.
 
 
+## Addendum 571 — `I45 HC-SCREEN-SPAN`, `I46 HC-PILOT-RESERVATION`, `I47 HC-INTAKE-FIELD-COMPARE` RESEARCHED AND BUILT: the three stages the drill caught admitting what the protocol says they must refuse now refuse it, each with its honest twin still admitted — and the holdout has, for the first time, a RECORD (2026-10-05)
+
+### 1. THE GAPS (R3), from the drill's own readings of 2026-10-04/05
+
+| Row | Stage | Admitted | Could not see |
+|---|---|---|---|
+| I45 | edge screen | a 4,000-bar lookback on a 3,300-bar span | the span — `ScreenRecord` carried none |
+| I46 | pilot | the whole series with "the holdout starts at its end" | any record of the reservation — none existed; the pilot sees `index == len(in_sample)` on every honest call and every leaked one alike |
+| I47 | tester intake | a feed row whose family/instrument disagree with the ledger row for the same id | nothing — the ledger row was in hand; only status and spec hash were compared, while the docstring has said since 2026-08-30 *"A mismatch is a DEFECT"* (R4 clause a) |
+
+### 2. RESEARCH — `research/R-I45-47-stage-contracts.md` (three legs, Agreement; conforms to I43's pin)
+
+Grade A for the rule (AHM 2019 category 3; Nosek et al. 2018 — a time-stamped
+record is what makes "ex ante" checkable; Sullivan–Timmermann–White 1999 — a
+lookback of L leaves N − L evaluable bars). **Two contrary A sources read and
+applied, not ranked away:** Moskowitz–Ooi–Pedersen 2012 (long lookbacks are
+legitimate) makes I45 a BOUND — L must be < N — and never a cap, which would be
+a threshold nobody ruled; Szollosi et al. 2020 (preregistration proves order,
+not purity) makes I46's check a boundary-and-order check, stated as such, so
+CL-58's "proven by nothing" is narrowed, not closed. The estate's own
+ratification (B, self-published) shapes I47 and does not decide it. Checked
+before adopting: no reused holdout, no hindsight labels, N per cell unchanged,
+no uncounted trial (a reservation is NOT a `TrialType` — a seventh member
+would move every deflated score, the registry says so), no cost change, no
+settled ruling re-opened (§46.9's 25% stands), no duplicate module
+(`holdout.py` partitions in memory and has never WRITTEN a reservation; the
+new module is the missing half).
+
+### 3. WHAT WAS BUILT
+
+- **I45 — `adaptive_apex/research/edge_screen.py`:** `ScreenRecord.development_bars`
+  (optional). Stated: `window_bars >= development_bars` is refused at the
+  record ("leaves no evaluable bar: the screen could compute only by reading
+  past the span — into the holdout (P3.1) — or not at all"); any L < N
+  admitted; the trial's basis carries "of a N-bar development span" or
+  "(span not stated)". No number introduced.
+- **I46 — `adaptive_apex/research/holdout_reservation.py` (new) + `pilot_test.run_pilot(reservation=)`:**
+  one append-only row per (instrument, bar size, series end) — boundary
+  index and date, series length, reserved_on, basis — in
+  `data/trials/holdout_reservations.jsonl` beside the pool; `reserve` is
+  idempotent on the same boundary and **REFUSES a moved one** ("resizing the
+  split after the fact — the mechanism §46.9's split exists to prevent");
+  `check` reads VERIFIED / MISMATCH / UNVERIFIED and never claims purity. The
+  pilot refuses a MISMATCH, writes VERIFIED or UNVERIFIED into its verdict's
+  reason, and does **not** refuse an absent record — a loop never wired to
+  reserve is not halted by the check that asks it to.
+- **I47 — `adaptive_apex/testing/intake.py`:** `ledger_status_and_row` returns
+  the FIRST-sighting row the status came from (the duplicate rule's row, so
+  two reads of one ledger cannot disagree about which row is the strategy);
+  `verify` compares the feed's family and instrument to it — case and
+  whitespace are not a mismatch, an absent field has nothing to compare and
+  says so — and halts with both sides quoted, filing the lesson through the
+  shared rule. **Live immediately:** `scripts/loop_tester.py` calls `verify`.
+
+**The drill, same path, both ways:** every control refused, **every probe
+refused, every twin admitted — all four stages GREEN** (`HC.stage.*`). The
+probe pins in `tests/test_stage_plants.py` flipped to refused in the same
+commit, as that test's docstring requires. `tests/test_stage_contracts_i45_47.py`
+(seven, two-way): the bound and the cap distinction; reserve/idempotent/moved;
+the three check states; the pilot on a leaked, a reserved and an unrecorded
+boundary; the identity halt with the lesson filed and the two non-mismatches;
+the compare reading the status's own row.
+
+### 4. WHAT THE LOOPS MUST STILL DO (named, not done here)
+
+The screen's span and the pilot's reservation reach production only when the
+callers pass them. **Found on the way (R-002's shape, four owners):** the
+boundary §46.9 defines once is re-derived as `int(len * 0.75)` in
+`scripts/loop_background.py:934`, `scripts/loop_first_pass.py:231/304` and
+`scripts/loop_kk_queue.py:182`, none of which calls `holdout.partition`. The
+creation track's `loop_background.py` carries 107 uncommitted lines in
+flight and is not touched (concurrent-session rule); the wiring is two lines
+per caller — `development_bars=dev_n` on the `ScreenRecord`, and
+`holdout_reservation.reserve(...)` before the first trial on an instrument
+with the result passed to `run_pilot` — and is recorded on rows I45/I46 as
+the creation track's step. Until then the pilot's verdicts read
+`holdout boundary UNVERIFIED` by name, which is the honest state and the
+funnel's to show.
+
+### 5. AGREEMENT (R-24 (c))
+
+The legs agree: the literature says define the window first and record it;
+the record shows three stages that could not check it; the drill shows each
+refusal landing with its twin admitted. Where they disagree is the limit the
+contrary source supplies — a record proves order, not that nothing peeked —
+and the build says so in every verdict it writes.
+
+RULINGS: none. R-1..R-24 still await confirm; CL-02/03/65's rulings are I50's
+research, next.
+
+FILES. New: `research/R-I45-47-stage-contracts.md`,
+`adaptive_apex/research/holdout_reservation.py`, `tests/test_stage_contracts_i45_47.py`.
+Edited: `adaptive_apex/research/edge_screen.py`, `adaptive_apex/research/pilot_test.py`,
+`adaptive_apex/testing/intake.py`, `adaptive_apex/health/stage_plants.py`,
+`tests/test_stage_plants.py`. Register rows I45, I46, I47 → BUILT (the
+callers' wiring named as the creation track's).

@@ -218,8 +218,16 @@ def ledger_status(passes_path, strategy_id: str) -> Optional[str]:
     holds (measured 2026-09-18: the same five AMD strategies), so
     nothing is lost by leaving it out.
     """
+    status, _row = ledger_status_and_row(passes_path, strategy_id)
+    return status
+
+
+def ledger_status_and_row(passes_path, strategy_id: str):
+    """`ledger_status` and THE ROW that decided it — the first sighting of
+    the id, the same row the duplicate rule keys on. I47 (2026-10-05): the
+    identity compare must read the row the status came from, or two reads of
+    one ledger could disagree about which row is the strategy."""
     seen = set()
-    found = None
     for row in _pass_rows(passes_path):
         key = _spec_key(row)
         duplicate = key in seen
@@ -227,16 +235,13 @@ def ledger_status(passes_path, strategy_id: str) -> Optional[str]:
             seen.add(key)
         if str(row.get("strategy_id")) == str(strategy_id):
             if duplicate:
-                found = "parked"
-            elif row.get("final_pass"):
-                found = "passed"
-            else:
-                found = "failed"
-            # keep scanning: a later row must not change an earlier
-            # verdict, and the FIRST sighting of an id is the one that
-            # decided its key, exactly as the regenerator reads it.
-            break
-    return found
+                return "parked", row
+            if row.get("final_pass"):
+                return "passed", row
+            return "failed", row
+            # the FIRST sighting of an id is the one that decided its key,
+            # exactly as the regenerator reads it; later rows never change it
+    return None, None
 
 
 def reconcile_authorities(passes_path, book_path) -> list:
@@ -306,7 +311,7 @@ def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
     if not bool(feed_row.get("final_pass")):
         _halt("the feed row does not claim final_pass — nothing to admit")
 
-    status = ledger_status(passes_path, sid)
+    status, ledger_row = ledger_status_and_row(passes_path, sid)
     if status is None:
         _halt("no pass row exists in the creation loop's ledger for this "
               "strategy, so there is nothing to admit. The ledger is the "
@@ -331,6 +336,24 @@ def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
         _halt(f"ledger-derived status is {status!r}, not passed. The row "
               "does not claim a final pass, so it does not enter and the "
               "defect is reported.")
+
+    # I47 (2026-10-05; research/R-I45-47-stage-contracts.md B5): the
+    # docstring above has said since 2026-08-30 that a mismatch is a DEFECT,
+    # and until today only status and spec hash were compared — a feed row
+    # whose family or instrument drifted from the ledger row entered. The
+    # compare reads the SAME row the status came from; case and whitespace
+    # are not a mismatch (one loop writes both); a feed row without the field
+    # has nothing to compare and says so rather than passing silently.
+    def _norm(v):
+        return str(v or "").strip().lower()
+    for field_name in ("family", "instrument"):
+        feed_v, led_v = feed_row.get(field_name), ledger_row.get(field_name)
+        if feed_v is None or str(feed_v).strip() == "":
+            continue
+        if _norm(feed_v) != _norm(led_v):
+            _halt(f"the feed row's {field_name} is {feed_v!r} but the ledger row that passed this "
+                  f"id says {led_v!r}. The ledger is the authority; a feed row that disagrees with "
+                  "it about WHAT the strategy is does not enter, and the defect is reported.")
 
     spec_hash = spec_hash_from_pool(pool_path, sid)
     return VerifiedStrategy(

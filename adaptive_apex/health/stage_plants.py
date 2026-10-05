@@ -131,13 +131,13 @@ def _screen_control_hypothesis(root: str) -> str:
 
 def _screen_probe_window_into_holdout(root: str) -> str:
     # P3.1: 3,300 development bars exist; a 4,000-bar window must read the
-    # holdout. The record carries no span, so the screen has nothing to
-    # refuse it with.
-    return _screen({"window_bars": 4000}, root)
+    # holdout. Admitted on 2026-10-04 (the record carried no span); refused
+    # from I45's build — the record carries the span and refuses L >= N.
+    return _screen({"window_bars": 4000, "development_bars": 3300}, root)
 
 
 def _screen_twin(root: str) -> str:
-    return _screen({}, root)
+    return _screen({"development_bars": 3300}, root)
 
 
 # --------------------------------------------------------------------------
@@ -156,7 +156,7 @@ _E_FIELDS = {
 
 def _pilot(root: str, *, n_bars: int, holdout_at: int, labels_filtered: bool = True,
            provenance: str = "measured: phase1 turnover table, breakout",
-           two_regimes: bool = True) -> str:
+           two_regimes: bool = True, reserved_at: Optional[int] = None) -> str:
     from adaptive_apex.research.pilot_test import PilotRefused, run_pilot
     from adaptive_apex.research.spawn import spawn
     pool = os.path.join(root, "spawn_pool.jsonl")
@@ -169,11 +169,17 @@ def _pilot(root: str, *, n_bars: int, holdout_at: int, labels_filtered: bool = T
     mark = "FILTERED" if labels_filtered else "HINDSIGHT"
     labels = {f"{i:06d}": (("bull" if (i // 25) % 2 or not two_regimes else "bear"), mark)
               for i in range(n_bars)}
+    reservation = None
+    if reserved_at is not None:
+        from adaptive_apex.research.holdout_reservation import beside_pool, reserve
+        reservation = reserve(beside_pool(pool), instrument="SPY", bar_size="1d",
+                              series_end="2026-10-01", total_bars=100, boundary_index=reserved_at,
+                              boundary_date="2026-05-01", reserved_on="2026-09-01")
     try:
         v = run_pilot(pool, strategy=strategy, in_sample_returns=returns,
                       holdout_start_index=holdout_at, minimum_trades=10,
                       minimum_trades_provenance=provenance, trips_per_bar=0.2,
-                      regime_labels=labels, run_on="2026-10-04")
+                      regime_labels=labels, run_on="2026-10-04", reservation=reservation)
     except PilotRefused:
         return "refused"
     return "admitted" if v.outcome == "continue" else "refused"
@@ -193,15 +199,15 @@ def _pilot_control_provenance(root: str) -> str:
 
 
 def _pilot_probe_leaked_boundary(root: str) -> str:
-    # P3.1/P4.1: the honest reservation for a 100-bar series is the final
-    # 25% — the holdout starts at bar 75. The caller hands the pilot the
-    # whole series and says the holdout starts at 100. Nothing on any
-    # record lets the pilot know otherwise.
-    return _pilot(root, n_bars=100, holdout_at=100)
+    # P3.1/P4.1: the reservation for a 100-bar series puts the holdout at
+    # bar 75. The caller hands the pilot the whole series and says the
+    # holdout starts at 100. Admitted on 2026-10-04 (no record existed);
+    # refused from I46's build — the pilot checks the reservation.
+    return _pilot(root, n_bars=100, holdout_at=100, reserved_at=75)
 
 
 def _pilot_twin(root: str) -> str:
-    return _pilot(root, n_bars=100, holdout_at=75)
+    return _pilot(root, n_bars=75, holdout_at=75, reserved_at=75)
 
 
 # --------------------------------------------------------------------------

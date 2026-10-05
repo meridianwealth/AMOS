@@ -128,9 +128,11 @@ def test_the_four_probes_read_as_recorded_on_2026_10_04(tmp_path):
     the reservation, the intake does not compare family/instrument, the
     allocator has no edge floor. When a stage is built to see its probe,
     flip that entry here deliberately, in the same commit as the build."""
-    expected = {"screen.probe.window_into_holdout": "admitted",
-                "pilot.probe.leaked_boundary": "admitted",
-                "intake.probe.family_drift": "admitted",
+    expected = {# I45–I47 built 2026-10-05 (research/R-I45-47-stage-contracts.md):
+                # the three probes flipped to refused in the same commit as the builds
+                "screen.probe.window_into_holdout": "refused",
+                "pilot.probe.leaked_boundary": "refused",
+                "intake.probe.family_drift": "refused",
                 # I48 built 2026-10-05: eligibility derived from the current
                 # evidence block by §43 G6-2 — the two allocator probes flipped
                 # to refused in the same commit as the build
