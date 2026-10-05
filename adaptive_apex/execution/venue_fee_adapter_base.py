@@ -209,9 +209,18 @@ FEE_BEARING_FIELDS: tuple = (
 #: `build_default_registry()` rather than asserted.
 NOTIONAL_FORM = "notional_bps_v1"
 PER_SHARE_FORM = "per_share_v1"
+#: `G37 CP-FEE-FLOOR` (2026-10-05, addendum 573). A rate on notional FLOORED
+#: at a minimum — measured as IBKR's own arithmetic on ISUS, against which
+#: `notional_bps_v1`'s flat ADD overstated commission 1.50x to 2.15x.
+NOTIONAL_MIN_FORM = "notional_bps_min_v1"
 
 NOTIONAL_FIELDS = frozenset({"commission_bps", "commission_flat_usd"})
 PER_SHARE_FIELDS = frozenset(FEE_BEARING_FIELDS) - NOTIONAL_FIELDS
+#: The third form reads exactly two fields and no others. **Deliberately NOT
+#: the union of the two sets**: a row of this form carrying a cap, a per-share
+#: rate or a regulatory term is a fourth shape and must be declared, so
+#: `check_consumes` refuses it rather than silently ignoring the extra field.
+NOTIONAL_MIN_FIELDS = frozenset({"commission_bps", "commission_min_usd"})
 
 
 @dataclass(frozen=True)
@@ -287,7 +296,28 @@ def resolve_form(schedule) -> str:
     """
     notional = any(float(getattr(schedule, n)) != 0.0 for n in NOTIONAL_FIELDS)
     per_share = any(float(getattr(schedule, n)) != 0.0 for n in PER_SHARE_FIELDS)
+
+    # `G37 CP-FEE-FLOOR` (2026-10-05, addendum 573). **THE THIRD FORM THIS
+    # FUNCTION'S OWN RAISE PREDICTED** — "a row using both is a third form and
+    # must be declared, not inferred". It is now declared, and this is the
+    # declaration: a rate on notional FLOORED at a minimum, which is what
+    # IBKR's own arithmetic was measured doing on ISUS.
+    #
+    # **Checked BEFORE the ambiguity raise and narrowly**, so the raise keeps
+    # every other mixed row it was protecting: this branch requires the
+    # notional side to be the RATE ALONE (no flat fee, which would be a
+    # different shape again) and the per-share side to be the MINIMUM ALONE.
+    # A row carrying a per-share rate, a cap, or a regulatory term alongside
+    # `commission_bps` still raises, undeclared, exactly as before.
     if notional and per_share:
+        only_rate = (float(schedule.commission_bps) != 0.0
+                     and float(schedule.commission_flat_usd) == 0.0)
+        only_min = (float(schedule.commission_min_usd) != 0.0
+                    and not any(float(getattr(schedule, f)) != 0.0
+                                for f in PER_SHARE_FIELDS
+                                if f != "commission_min_usd"))
+        if only_rate and only_min:
+            return NOTIONAL_MIN_FORM
         raise VenueFeeFormAmbiguous(
             f"{schedule.schedule_id}@{schedule.version} carries both a notional "
             "commission and a per-share commission. The two forms are disjoint "

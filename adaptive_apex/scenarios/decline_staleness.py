@@ -965,7 +965,51 @@ def surface() -> tuple:
 #: REPRICING of scenarios already scored, not a harvest of declined ones, and
 #: the combined re-scoring it belongs to is `X21`'s and `G21`'s. No decline
 #: moves either way on it.
-VERIFIED_ON = "2026-10-01"
+#: ═══════ RE-VERIFIED 2026-10-05, on the arrival of
+#: `execution/venue_fee_notional_min.py` of `G37 CP-FEE-FLOOR` ═══════
+#:
+#: **HARVEST: NIL — and it needed MEASURING, because `G05`'s argument does not
+#: transfer.**
+#:
+#: The four fee-adapter modules of 2026-09-26 harvested nil on the strongest
+#: possible ground: *"Bit-identity IS the evidence that no capability
+#: arrived — a decline saying 'Apex lacks X' cannot have gone stale on a
+#: change that provably alters nothing Apex produces."* **This module is the
+#: opposite case. It deliberately changes a number**: ISUS's commission falls
+#: from `rate + minimum/notional` to `max(rate, minimum)`, measured at up to
+#: **2.15x cheaper** (addendum 574).
+#:
+#: **AND A CHEAPER ISUS IS THE EXACT MECHANISM THAT HAS UN-VACUUMED A
+#: SCENARIO BEFORE.** Addendum 407: halving ISUS's spread made it affordable,
+#: the economics gate stopped refusing, a GBP 1,000 order was sized, and
+#: `J1-3` turned from a vacuous PASS into a genuine Class 1 FAIL. Four
+#: `#54-BLOCKED` oracles gate on `order_size_gbp > 0` and are unscoreable
+#: only because Apex places no order. So the question this harvest had to
+#: answer is not "did a capability arrive" but **"did the gate tip"**.
+#:
+#: **MEASURED, on this tree, after the registration:**
+#:
+#:       scored 113   passed 113   failed 0   class-1 EMPTY
+#:       ORDERS PLACED ANYWHERE: ['G1-3']
+#:
+#: Exactly one scenario places an order and it is the same legitimate one as
+#: before — `test_exactly_one_scenario_places_an_order_and_it_is_the_
+#: legitimate_one` passes unchanged. **The gate did not tip.**
+#:
+#: **Why not, arithmetically, so the result is not luck.** ISUS's commission
+#: is the smaller half of its cost. At GBP 2,077 the registry resolved
+#: commission 11.259 bps + spread 10.000 bps = 21.26 bps per side; the
+#: correction takes commission to ~5.29, giving ~15.29. The 20 bps spread
+#: PLACEHOLDER (halved to 10 by `G22`) still dominates and the economics gate
+#: still refuses. **The corollary is uncomfortable and is recorded: the day
+#: that placeholder is replaced by a measured spread, this harvest must be
+#: re-run, because the margin protecting it is a figure nobody has measured.**
+#:
+#: Structurally, as for the other four: nothing under `runtime/` or
+#: `scenarios/` imports this module. Its single import edge is
+#: `execution/venue_fee_factory.py`, which `execution/cost_registry.py`
+#: consumes.
+VERIFIED_ON = "2026-10-05"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1085,6 +1129,10 @@ VERIFIED_SURFACE = (
     "execution/venue_fee_factory.py",        # arrived 2026-09-26, harvest NIL
     "execution/venue_fee_measure.py",
     "execution/venue_fee_notional.py",       # arrived 2026-09-26, harvest NIL
+    "execution/venue_fee_notional_min.py",   # arrived 2026-10-05, harvest
+                                            # NIL **by measurement**: the
+                                            # gate did not tip, orders
+                                            # placed still ['G1-3']
     "execution/venue_fee_per_share.py",      # arrived 2026-09-26, harvest NIL
     "runtime/adaptive_proposal.py",
     "runtime/ambiguity.py",

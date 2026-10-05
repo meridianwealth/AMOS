@@ -24,10 +24,11 @@ to charge us — and the adapter is then chosen by the dated row itself.
 from __future__ import annotations
 
 from .venue_fee_adapter_base import (
-    NOTIONAL_FORM, PER_SHARE_FORM, VenueFeeAdapter, VenueFeeAdapterAbsent,
-    resolve_form,
+    NOTIONAL_FORM, NOTIONAL_MIN_FORM, PER_SHARE_FORM, VenueFeeAdapter,
+    VenueFeeAdapterAbsent, resolve_form,
 )
 from .venue_fee_notional import NotionalBpsFeeAdapter
+from .venue_fee_notional_min import NotionalBpsMinFeeAdapter
 from .venue_fee_per_share import PerShareFeeAdapter
 
 #: form id -> the adapter that implements it. **A form id is versioned and its
@@ -37,6 +38,7 @@ from .venue_fee_per_share import PerShareFeeAdapter
 #: mapping as a ratchet that may only GAIN entries.
 ADAPTERS: dict = {
     NOTIONAL_FORM: NotionalBpsFeeAdapter(),
+    NOTIONAL_MIN_FORM: NotionalBpsMinFeeAdapter(),
     PER_SHARE_FORM: PerShareFeeAdapter(),
 }
 
@@ -47,9 +49,14 @@ ADAPTERS: dict = {
 #: Read off `build_default_registry()` on 2026-09-26 rather than assumed:
 #:   kraken  — 3 schedules, all notional (BTC-USD v1/v2, XRP-USD)
 #:   ibkr    — 5 notional (ISUS v1/v2, three fx crosses) + 4 per-share (US eq)
+#: `G37 CP-FEE-FLOOR` (2026-10-05): ibkr gains `notional_bps_min_v1` because
+#: its own what-if arithmetic was MEASURED charging a floored rate on ISUS.
+#: **Kraken does not gain it** — nothing has been measured charging Kraken a
+#: minimum, and a venue priced by a form it does not use is this module's own
+#: definition of "a number with no basis".
 VENUE_FORMS: dict = {
     "kraken": frozenset({NOTIONAL_FORM}),
-    "ibkr": frozenset({NOTIONAL_FORM, PER_SHARE_FORM}),
+    "ibkr": frozenset({NOTIONAL_FORM, NOTIONAL_MIN_FORM, PER_SHARE_FORM}),
 }
 
 

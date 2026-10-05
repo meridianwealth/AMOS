@@ -137,9 +137,19 @@ def test_twelve_of_fourteen_are_still_unresolved_and_which_two_are_not():
         (unresolved if set(s.unmeasured_uncertainty) & set(cs.BANDED_COMPONENTS)
          else resolved).append(key)
     # 15 as of 2026-10-01: CHFSGD v2, the synthetic (G18, addendum 490).
-    assert len(reg.schedules) == 15
+    # Sixteen as of 2026-10-05: ISUS v3, the MEASURED schedule (`G37
+    # CP-FEE-FLOOR`, addendum 573) - IBKR's own what-if arithmetic on
+    # account U24529019 put commission at max(1.00, 5.285 bps x notional),
+    # against v2's rate PLUS the minimum, which overstated it 1.50x-2.15x.
+    # It is the first row on the third fee form `notional_bps_min_v1`.
+    # v2 CLOSES 2026-10-05 where v3 opens and is retained, so a September
+    # decision still resolves the 2.34 it was charged.
+    assert len(reg.schedules) == 16
     assert sorted(resolved) == ["BTC-USD@2", "XRP-USD@1"], sorted(resolved)
-    assert len(unresolved) == 13, sorted(unresolved)
+    # 13 -> 14 on 2026-10-05: ISUS v3 (G37, addendum 573). Same reason as
+    # v1 and v2 - the 20bps spread placeholder is unverified, so the row is
+    # unresolved for a band even though its commission is MEASURED.
+    assert len(unresolved) == 14, sorted(unresolved)
     for closed in ("BTC-USD@1", "MXNZAR.FOREX@1", "CHFZAR.FOREX@1"):
         assert closed in unresolved, (
             f"{closed} is a CLOSED period and keeps its unmeasured mark")

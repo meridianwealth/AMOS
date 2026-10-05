@@ -386,10 +386,24 @@ class CostSchedule:
         spread, slippage and impact are ESTIMATED rather than scheduled, and the
         BUY-side transaction tax is a jurisdiction's, not a venue's.
 
-        **Spread is untouched deliberately.** Ruling R2 charges a HALF spread
-        per side and its build is `G22 CP-HALFSPREAD`, reverted behind the
-        `CP-RESCORE` stage. Touching the spread leg here would ship that build
-        without its re-scoring stage.
+        ~~**Spread is untouched deliberately.** Ruling R2 charges a HALF
+        spread per side and its build is `G22 CP-HALFSPREAD`, reverted behind
+        the `CP-RESCORE` stage. Touching the spread leg here would ship that
+        build without its re-scoring stage.~~
+
+        **STRUCK 2026-10-03 — IT SAID THE OPPOSITE OF THE CODE 28 LINES
+        BELOW IT.** `G21 CP-RESCORE` CLOSED on 2026-09-30 (ledger addendum
+        455) and `G22 CP-HALFSPREAD` shipped on 2026-10-01 (addendum 466);
+        the spread leg of the returned dict has read `self.spread_bps / 2.0`
+        ever since, with its own Corwin & Schultz citation beside it. **The
+        paragraph above was not updated when the leg it describes changed in
+        this same method.** It is struck rather than deleted because `R4`
+        step 2 routes a session with a spread question to *"the failing
+        thing's OWN docstring"* FIRST, and until this date that step answered
+        "the half spread is not shipped" — a wrong answer at the one step
+        designed to stop a false defect claim. Found while measuring `X06
+        CP-J13` (addendum 548), by reading the code against the docstring
+        rather than either alone.
 
         BIT-IDENTICAL, AND PROVEN RATHER THAN ASSERTED. The legacy expression
         was `commission_bps + flat_bps + per_share_bps`; the two forms are
@@ -1334,7 +1348,11 @@ def isus_ibkr_tiered_interim() -> CostSchedule:
         instrument_id="ISUS",
         liquidity_role="taker",
         effective_from=ISUS_TIERED_EFFECTIVE,
-        effective_to=None,
+        #: CLOSED 2026-10-05 at v3's measured switch (`G37`), the same
+        #: convention v1 used at the tiered switch. RETAINED, not deleted:
+        #: it was true of its own period and a date inside that period must
+        #: still resolve it.
+        effective_to=ISUS_MEASURED_EFFECTIVE,
         recorded_at=ISUS_TIERED_RECORDED,
         commission_bps=5.0,
         commission_flat_usd=ISUS_TIERED_MIN_USD,
@@ -1350,6 +1368,129 @@ def isus_ibkr_tiered_interim() -> CostSchedule:
         stated_gaps=_ISUS_TIERED_STATED_GAPS,
         #: Its own gaps: "Interim, unmeasured schedule"; the 20bps spread
         #: is a placeholder and slippage and impact were never measured.
+        unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
+        asset_class="equity",
+    )
+
+
+# --------------------------------------------- `G37 CP-FEE-FLOOR`, ISUS v3
+#: **MEASURED, grade A: IBKR's own what-if arithmetic on account U24529019**,
+#: 2026-10-05, ISUS conid 59731455 (ISHARES MSCI USA ISLAMIC [LSEETF]).
+#: Raw responses in `artifacts/ibkr_tier_2026-10-05/`; ledger addendum 573.
+#:
+#:   qty  notional GBP   commission        implied bps/side
+#:     1         83.08   1.00 ... 1.06     the FLOOR binds
+#:    10        830.80   1.00 ... 1.06     the FLOOR binds
+#:    25      2,077.00   1.09 ... 1.15     5.25 - 5.54
+#:    36      2,990.88   1.57 ... 1.63     5.25 - 5.45
+#:    48      3,987.84   2.10 ... 2.16     5.27 - 5.42
+#:    54      4,486.32   2.36 ... 2.42     5.26 - 5.39
+#:
+#: Least squares over the six points above the floor fits **5.285 bps on BOTH
+#: bounds** with a zero intercept (-0.0087 lower, +0.0513 upper) and a
+#: constant 0.06 GBP band. So the venue charges `max(minimum, rate x
+#: notional)` and v2's `rate + minimum/notional` was wrong by a near-constant
+#: +1.20 GBP — 2.15x at GBP 2,077, 1.50x at GBP 4,486, unbounded below.
+#:
+#: **RATIFIED by Hussain, 2026-10-05 ("confirming"), BEFORE registration**,
+#: because this correction makes ISUS CHEAPER and therefore ADMITS cells a
+#: too-high cost had been refusing. ISUS is the estate's only Sharia-screened
+#: equity, so every equity cell judged from 2026-07-31 to this date carried
+#: the overstatement.
+ISUS_MEASURED_RECORDED = date(2026, 10, 5)
+ISUS_MEASURED_EFFECTIVE = date(2026, 10, 5)
+#: The fitted rate, identical on both bounds of the venue's returned range.
+ISUS_MEASURED_BPS = 5.285
+
+#: **THE FLOOR, AT ITS MEASURED VALUE AND NOT v2's CONVERSION OF IT.**
+#: The venue charged exactly **1.00** at qty 1 (notional 83.08) and qty 10
+#: (notional 830.80), in the same unit the notional is expressed in — GBP,
+#: this line being LSE-listed and GBP-denominated.
+#:
+#: v2 carried `ISUS_TIERED_MIN_USD = 1.30`, a GBP->USD conversion made for a
+#: USD-named field. **Reusing it here was measured costing +0.30 GBP on every
+#: order below the crossover** — v3 resolved 1.30 against a measured 1.00, a
+#: 30% overstatement, which below GBP 2,000 is the DOMINANT error and not a
+#: rounding detail. So the measured figure is carried and the conversion is
+#: not.
+#:
+#: **THE UNIT AMBIGUITY IS INHERITED AND IS STATED, NOT FIXED.** The field is
+#: `commission_min_usd` and `CostSchedule.price` takes `size_usd`, while this
+#: row's figures are GBP throughout — rate, floor and the notionals the
+#: measurement was taken at. That mismatch is estate-wide (`G06
+#: CP-COST-CONFIG`'s territory) and predates this row; carrying a converted
+#: number to honour a field NAME would make the figure wrong to make the
+#: label right. A caller passing a genuine USD notional for ISUS would floor
+#: at USD 1.00 rather than GBP 1.00 and so UNDER-charge by ~23% — recorded as
+#: this row's one admitting-direction exposure, and bounded: it binds only
+#: below the crossover, which is GBP 1,892 at 5.285 bps.
+ISUS_MEASURED_MIN = 1.00
+
+_ISUS_MEASURED_STATED_GAPS = (
+    "commission is MEASURED at grade A — IBKR's own what-if arithmetic on "
+    "this account at eight sizes, BUY side. It is NOT a published rate. "
+    "FOUR gaps, each stated rather than priced: (1) the SELL side is "
+    "UNMEASURED — every sell preview returned an em-dash because no position "
+    "is held, so a sell is a short; 5.285 bps is buy-side only and is not "
+    "mirrored. (2) The venue returns a RANGE and a schedule carries one "
+    "number: 5.285 is the LOWER bound's fit and a constant 0.06 GBP band "
+    "sits above it, unmodelled. (3) The floor is GBP 1.00 and is carried in "
+    "USD at 1.30, v2's own convention, so it is exact only at GBPUSD 1.30 — "
+    "inherited, not introduced. (4) Nothing above GBP 4,486 is measured: "
+    "qty 59 was refused for CASH ('Available settled cash converted to "
+    "base: 4987.67 GBP'), never for size, so no cap was observed and none "
+    "is modelled. spread_bps 20 remains the UNVERIFIED placeholder it has "
+    "always been — bid and ask both read null, so no spread is obtainable "
+    "from IBKR on this account (X23's ruling); EODHD is its only route."
+)
+
+
+def isus_ibkr_measured() -> CostSchedule:
+    """v3: the MEASURED schedule. The GBP 1.00 minimum becomes a FLOOR.
+
+    Same instrument, same venue, same account class; the rate moves 5.0 ->
+    5.285 and the minimum moves from `commission_flat_usd` (an addition) to
+    `commission_min_usd` (a floor), which is what selects
+    `notional_bps_min_v1` over `notional_bps_v1`. v2 closes on the effective
+    date and is RETAINED — it was true of its own period.
+    """
+    return CostSchedule(
+        schedule_id="ISUS_IBKR_MEASURED",
+        version="3",
+        venue="ibkr",
+        account_class="retail_spot",
+        instrument_id="ISUS",
+        liquidity_role="taker",
+        effective_from=ISUS_MEASURED_EFFECTIVE,
+        effective_to=None,
+        recorded_at=ISUS_MEASURED_RECORDED,
+        commission_bps=ISUS_MEASURED_BPS,
+        #: **ZERO, and DELIBERATELY so — this is the defect being closed.**
+        #: v2 carried the GBP 1.00 here, where the arithmetic amortises it
+        #: over size and ADDS it: `flat_bps = (flat/size) * 10_000`, then
+        #: `commission = commission_bps + flat_bps`. The measurement showed
+        #: the venue floors instead, so the flat leg is empty and the same
+        #: 1.30 moves to `commission_min_usd` below. The field is required
+        #: positionally, which is why the zero is written rather than
+        #: omitted: a reader sees that it was considered.
+        commission_flat_usd=0.0,
+        #: THE FLOOR, not an addition. Carrying it in `commission_min_usd`
+        #: rather than `commission_flat_usd` is the whole change: the field
+        #: chosen IS the arithmetic, because `resolve_form` reads the row's
+        #: own fields to pick the form.
+        commission_min_usd=ISUS_MEASURED_MIN,
+        spread_bps=20.0,
+        spread_spread_bps=0.0,
+        slippage_bps=0.0,
+        slippage_spread_bps=0.0,
+        impact_coefficient=0.0,
+        transaction_tax_bps=0.0,
+        fx_conversion_bps=0.0,
+        custody_annual_bps=0.0,
+        typical_hold_days=0.0,
+        stated_gaps=_ISUS_MEASURED_STATED_GAPS,
+        #: `spread_cost` stays unmeasured; `commission` LEAVES this tuple,
+        #: because it is now the one component on this row that IS measured.
         unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
         asset_class="equity",
     )
@@ -1762,6 +1903,7 @@ def build_default_registry() -> CostRegistry:
     reg.register(kraken_xrp_usd_spot_taker())   # CP-XRP, 2026-09-26
     reg.register(isus_ibkr_interim())
     reg.register(isus_ibkr_tiered_interim())     # tiered plan from 2026-09-22
+    reg.register(isus_ibkr_measured())           # MEASURED from 2026-10-05
     for inst, spread in FX_CROSS_SPREADS:
         # `G16 CP-FX-MXNZAR` (addendum 441): MXNZAR's v1 CLOSES where its
         # Roll-15m v2 opens. The other two crosses are `G17` and `G18` and are

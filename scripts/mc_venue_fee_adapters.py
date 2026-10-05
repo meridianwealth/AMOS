@@ -139,7 +139,16 @@ def _adapter_commission_and_tax(s: CostSchedule, side: str, size_usd: float,
 
 
 # ----------------------------------------------------------------- worlds
-REGISTERED = list(build_default_registry().schedules)
+#: *Dated 2026-10-05 (`G37 CP-FEE-FLOOR`, addendum 573).* **Only the forms
+#: the LIFT refactored.** This gate's whole claim is bit-identity against a
+#: frozen copy of the pre-refactor arithmetic; `notional_bps_min_v1` did not
+#: exist then, so there is no frozen expression for it and no identity to
+#: assert. Its correctness is held against the MEASUREMENT instead
+#: (`tests/test_cost_registry_isus_measured.py`), which is the stronger
+#: claim. Scoped by FORM so any future row on a lifted form is still swept.
+_LIFTED_FORMS = (base.NOTIONAL_FORM, base.PER_SHARE_FORM)
+REGISTERED = [s for s in build_default_registry().schedules
+              if base.resolve_form(s) in _LIFTED_FORMS]
 
 
 def world(rng: random.Random) -> dict:

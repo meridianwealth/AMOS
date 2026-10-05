@@ -225,9 +225,20 @@ def test_every_other_schedule_is_still_unresolved():
     # 15 as of 2026-10-01: CHFSGD v2, the synthetic (G18, addendum 490),
     # which measured a SPREAD and is still UNRESOLVED - the third row running
     # to do so, for the same reason: no fx depth feed.
-    assert len(reg.schedules) == 15
+    # Sixteen as of 2026-10-05: ISUS v3, the MEASURED schedule (`G37
+    # CP-FEE-FLOOR`, addendum 573) - IBKR's own what-if arithmetic on
+    # account U24529019 put commission at max(1.00, 5.285 bps x notional),
+    # against v2's rate PLUS the minimum, which overstated it 1.50x-2.15x.
+    # It is the first row on the third fee form `notional_bps_min_v1`.
+    # v2 CLOSES 2026-10-05 where v3 opens and is retained, so a September
+    # decision still resolves the 2.34 it was charged.
+    assert len(reg.schedules) == 16
     assert sorted(resolved) == ["BTC-USD@2", "XRP-USD@1"], resolved
-    assert len(unresolved) == 13
+    # 13 -> 14 on 2026-10-05: ISUS v3 (G37, addendum 573) is registered
+    # and its spread is still the UNVERIFIED 20bps placeholder, so it joins
+    # the unresolved set exactly as v1 and v2 did. Its COMMISSION is now
+    # measured; a band is about the spread, which no subscription can supply.
+    assert len(unresolved) == 14
     assert "MXNZAR.FOREX@2" in unresolved, (
         "G16 measured its spread, not its band")
     assert "CHFZAR.FOREX@2" in unresolved, (

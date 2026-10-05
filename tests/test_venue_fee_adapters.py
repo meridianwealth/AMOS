@@ -56,14 +56,37 @@ def test_the_two_forms_are_disjoint_across_every_registered_schedule(registered)
     forms are no longer disjoint, `resolve_form` cannot infer, and this build's
     central premise is gone. It would be a third form and must be declared.
     """
+    # *Dated 2026-10-05 (`G37 CP-FEE-FLOOR`, addendum 573).* **THE THIRD FORM
+    # THIS TEST PREDICTED NOW EXISTS**, and the prediction came with its own
+    # instruction: *"It would be a third form and must be declared."* It is
+    # declared — `notional_bps_min_v1`, a rate on notional FLOORED at a
+    # minimum, measured as IBKR's own arithmetic on ISUS.
+    #
+    # **The invariant this test exists for is unchanged and is still asserted
+    # below: `resolve_form` must INFER a single form for every row.** What
+    # moves is only the means — a row carrying both field groups is no longer
+    # impossible, it is the declared third form, and any OTHER such row still
+    # raises. The both-carrying rows are named so a second one cannot appear
+    # unnoticed.
+    both = []
     for s in registered:
         notional = [n for n in base.NOTIONAL_FIELDS
                     if float(getattr(s, n)) != 0.0]
         per_share = [n for n in base.PER_SHARE_FIELDS
                      if float(getattr(s, n)) != 0.0]
-        assert not (notional and per_share), (
-            f"{s.schedule_id}@{s.version} carries both forms: {notional} and "
-            f"{per_share}. resolve_form can no longer infer.")
+        if notional and per_share:
+            both.append((f"{s.schedule_id}@{s.version}",
+                         base.resolve_form(s), notional, per_share))
+            continue
+        assert base.resolve_form(s) in (base.NOTIONAL_FORM,
+                                        base.PER_SHARE_FORM)
+
+    assert [b[0] for b in both] == ["ISUS_IBKR_MEASURED@3"], (
+        f"a row other than ISUS v3 now carries both field groups: {both}")
+    for _name, form, _n, _p in both:
+        assert form == base.NOTIONAL_MIN_FORM, (
+            "a both-carrying row resolved to an inferred form, so the "
+            "declaration is not what is deciding")
 
 
 def test_every_registered_schedule_resolves_to_a_declared_form(registered):
@@ -83,7 +106,11 @@ def test_the_two_venues_share_a_form_which_is_why_forms_are_the_unit(registered)
     forms_by_venue = {}
     for s in registered:
         forms_by_venue.setdefault(s.venue, set()).add(base.resolve_form(s))
-    assert len(forms_by_venue["ibkr"]) == 2, forms_by_venue
+    # 2 -> 3 on 2026-10-05: ibkr gained `notional_bps_min_v1` (`G37`). The
+    # claim this test makes is about the RELATIONSHIP, not the number — a
+    # venue-keyed adapter would still have to branch internally, and more
+    # forms at one venue strengthens that rather than weakening it.
+    assert len(forms_by_venue["ibkr"]) == 3, forms_by_venue
     assert forms_by_venue["kraken"] < forms_by_venue["ibkr"], forms_by_venue
     assert base.NOTIONAL_FORM in forms_by_venue["kraken"] & forms_by_venue["ibkr"]
 
@@ -199,8 +226,24 @@ def test_the_form_mapping_is_a_ratchet_that_may_only_gain_entries():
 
 def test_the_registered_rows_price_as_they_did_before_the_lift(registered):
     """The floor. Three sizes per row, against figures computed from the
-    schedule's own fields by the pre-refactor expression."""
-    for s in registered:
+    schedule's own fields by the pre-refactor expression.
+
+    *Dated 2026-10-05 (`G37`).* **Scoped to the forms the LIFT refactored.**
+    `notional_bps_min_v1` did not exist at the lift, so a row on it has no
+    "before" to price as — `_legacy_commission` below is the pre-refactor
+    expression and it has no floor branch for a notional row, by construction.
+    Scoping by FORM rather than by schedule name, because the form is the
+    property that decides it: any future row on either lifted form is swept
+    automatically, and a row on the new form is covered by
+    `tests/test_cost_registry_isus_measured.py` against the MEASUREMENT
+    instead, which is a stronger check than identity with an old formula.
+    """
+    lifted = (base.NOTIONAL_FORM, base.PER_SHARE_FORM)
+    swept = [s for s in registered if base.resolve_form(s) in lifted]
+    assert len(swept) >= 12, (
+        f"only {len(swept)} rows on the lifted forms; the identity floor has "
+        "lost its population")
+    for s in swept:
         px = 10.0 if s.needs_share_price else None
         for size in (1_000.0, 100_000.0, 5_000_000.0):
             for side in ("BUY", "SELL_TO_CLOSE"):

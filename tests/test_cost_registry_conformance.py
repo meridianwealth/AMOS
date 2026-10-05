@@ -508,7 +508,14 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
     # Fifteen as of 2026-10-01: CHFSGD v2, the SYNTHETIC (G18, addendum
     # 489) - v1 closed and retained, so a September decision still
     # resolves to the 11.51 it was charged.
-    assert len(schedules) == 15
+    # Sixteen as of 2026-10-05: ISUS v3, the MEASURED schedule (`G37
+    # CP-FEE-FLOOR`, addendum 573) - IBKR's own what-if arithmetic on
+    # account U24529019 put commission at max(1.00, 5.285 bps x notional),
+    # against v2's rate PLUS the minimum, which overstated it 1.50x-2.15x.
+    # It is the first row on the third fee form `notional_bps_min_v1`.
+    # v2 CLOSES 2026-10-05 where v3 opens and is retained, so a September
+    # decision still resolves the 2.34 it was charged.
+    assert len(schedules) == 16
     versioned = {(s.schedule_id, s.version) for s in schedules}
     assert versioned == {
         ("FX_MXNZAR_IBKR_INTERIM_UNMEASURED", "2"),
@@ -517,6 +524,10 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
         ("KRAKEN_XRP_USD_SPOT_TAKER", "1"),
         ("ISUS_IBKR_INTERIM_UNMEASURED", "1"),
         ("ISUS_IBKR_INTERIM_UNMEASURED", "2"),
+        # A NEW schedule_id, not a v3 of the old one, and deliberately: the
+        # two interim rows are UNMEASURED by name and v3 is MEASURED, so
+        # reusing their id would make the id lie about the row (G37).
+        ("ISUS_IBKR_MEASURED", "3"),
         ("USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
         ("USEQ_CHRW_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
         ("USEQ_AIQUY_IBKR_TIERED_INTERIM_UNMEASURED", "1"),

@@ -248,13 +248,20 @@ ibkr:
   gateway_url: https://127.0.0.1:5000
   timeout_s: 10
   verify_tls: false
-  account_id: null
+  # WRITTEN FROM THE LIVE SESSION 2026-10-05 (`X03 CP-LOGIN`, addendum 573)
+  # by `scripts/ibkr_probe_prepare.py` rather than hand-typed: Meridian
+  # Wealth Limited, GBP. `null` until the gateway was first authenticated.
+  account_id: "U24529019"
   # `X04 CP-INSTALL`: the install path, recorded so it resolves from config and
   # not from someone's memory of a session. Found 2026-09-27 — the Client Portal
   # Gateway was already running on port 5000 and its location was written nowhere.
   gateway_install_path: C:\Users\info\Downloads\clientportal.gw
   symbol_to_conid:
     SGLN: "86656185"
+    # RESOLVED FROM THE LIVE SESSION 2026-10-05 (addendum 573): ISHARES MSCI
+    # USA ISLAMIC, LSEETF. The estate's only Sharia-screened equity, and the
+    # instrument `G37 CP-FEE-FLOOR`'s eight measured points were priced on.
+    ISUS: "59731455"
     # VERIFIED 2026-09-27 on the authenticated gateway: CHF/ZAR, IDEALPRO, CASH.
     # This REFUTES addendum 388, which inferred from the PUBLIC contract search
     # returning "No symbol found" that the cross might not be tradeable. Recorded
