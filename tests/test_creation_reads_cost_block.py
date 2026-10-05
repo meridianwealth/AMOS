@@ -141,7 +141,27 @@ def test_the_judge_no_longer_reads_the_FLAT_constant_unconditionally():
     unconditionally.
     """
     src = _gate_source()
-    assert "_blk = cost_blocks_for(run_on).get(sym)" in src
+    # *Dated repair, 2026-10-03 (`G34 CP-SYMBOL-NS`).* This pin read
+    # `"_blk = cost_blocks_for(run_on).get(sym)"`, and `G34` replaced that
+    # single-namespace lookup: the loop hunts the data-vendor spelling while
+    # blocks key on the venue's symbol, so a bare `.get(sym)` reached 38 of
+    # the 148 published blocks. **This function's STATED criterion — the AST
+    # positional one below — did not move and still passes untouched**, and
+    # `cost_source = _blk["source"]` is unchanged; only the literal spelling
+    # of HOW the map is consulted did. Replaced by the substance it stood
+    # for, which asserts MORE than the old line: the map still comes from
+    # `cost_blocks_for(run_on)` AND is read through the namespace resolver
+    # AND the venue route is passed. The precedent is this function's own
+    # docstring — a string pin here was wrong once before and was replaced
+    # by the AST walk rather than kept.
+    assert "cost_blocks_for(run_on)" in src, (
+        "the judge no longer reads the published cost block map at all")
+    assert "resolve_block_for_symbol(" in src, (
+        "the block is looked up by a bare key again — G34 measured that "
+        "reaching 38 of 148 published blocks")
+    assert 'trade_via=spec.get("trade_via")' in src, (
+        "the venue route is no longer passed, so the two namespaces cannot "
+        "be reconciled and no suffix may be guessed instead")
     assert 'cost_source = _blk["source"]' in src
 
     def _is_class_cost_assign(node):

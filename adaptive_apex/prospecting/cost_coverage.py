@@ -488,6 +488,139 @@ def publish_cost_blocks(rows, *, as_of, notional_usd=BLOCK_NOTIONAL_USD,
             for c in coverage_for(rows, as_of=as_of, **kwargs)}
 
 
+#: `G34 CP-SYMBOL-NS` (2026-10-03, ledger addendum 553+). The marker a
+#: universe entry uses to name the venue it would actually be traded at:
+#: `trade_via: "BTC-USD @ kraken"`. Operator-ruled — `config/
+#: instrument_universe.yaml` carries it on every tradeable crypto row under
+#: the contract recorded in ledger addendum 132, and
+#: `prospecting/creation_universe_sync.py` writes it for synced rows.
+TRADE_VIA_SEPARATOR = "@"
+
+
+class BlockRoute:
+    """How a cost block was found for a symbol — or why it was not.
+
+    **A THIRD STATE, deliberately.** `found` and `absent` are not enough: a
+    `trade_via` whose venue DISAGREES with the block's own venue is neither a
+    hit nor a miss, it is a CONTRADICTION, and taking the block anyway would
+    be a cost silently read from the wrong venue. `cost_coverage`'s own
+    collision rule says that *"a cost silently taken from the wrong venue is
+    worse than no cost, because no cost is declared"*, and this is the same
+    rule one layer out.
+    """
+
+    __slots__ = ("block", "route", "reason")
+
+    def __init__(self, block, route: str, reason: str):
+        self.block = block
+        self.route = route          # vendor_symbol | trade_via | none
+        self.reason = reason
+
+    @property
+    def found(self) -> bool:
+        return self.block is not None
+
+    def __repr__(self) -> str:
+        return (f"BlockRoute(route={self.route!r}, found={self.found}, "
+                f"reason={self.reason!r})")
+
+
+def resolve_block_for_symbol(blocks, *, symbol, trade_via=None) -> BlockRoute:
+    """The cost block for a universe entry, across TWO namespaces.
+
+    `G34 CP-SYMBOL-NS`. The creation loop hunts the DATA-VENDOR spelling
+    (`ACA-USD.CC`, `EURUSD.FOREX` — see `data_vendors/market_data.py` and
+    `data_vendors/routing.py`, which keys vendor routing on `.CC`), while the
+    targeting table, the cost registry and therefore every published block key
+    on the VENUE's own symbol (`ACA-USD`). Both are canonical in their own
+    domain, so neither may be rewritten into the other.
+
+    **NO SUFFIX IS STRIPPED AND NONE IS GUESSED.** The translation is READ
+    from the entry's own `trade_via`, which is operator-ruled data, not a
+    rule inferred here. Measured 2026-10-03 over the 1,276-entry merged
+    universe the loop walks: 38 entries resolve by their own symbol and
+    **110 only via `trade_via`, which is 148 — exactly the number of
+    published blocks.** The route spans the whole published set and leaves
+    nothing over, which is why it is a translation rather than a heuristic.
+
+    Precedence, and it matters: the entry's OWN symbol wins. A block keyed on
+    the vendor spelling is a block somebody published under that identity, and
+    a declared trade route must not override an exact match.
+
+    The venue is CHECKED, not assumed. `trade_via` names a venue and a block
+    carries one; where they disagree the block is REFUSED with both named.
+
+    Returns a `BlockRoute` whose `reason` is always fit to put in a cost
+    basis — an absence here becomes the sentence a cell is judged under, so it
+    has to say what was tried.
+    """
+    sym = str(symbol or "").strip()
+    if not sym:
+        return BlockRoute(None, "none", "no symbol to resolve")
+    # `__error__` / `__fx_error__` are the loader's sentinels. `.get(sym)`
+    # could never return one for a real symbol, but this function also takes
+    # a `trade_via` instrument from a config file, so the guard is explicit.
+    if sym.startswith("__"):
+        return BlockRoute(None, "none",
+                          f"{sym!r} is a loader sentinel, not an instrument")
+
+    direct = blocks.get(sym)
+    if direct is not None:
+        return BlockRoute(direct, "vendor_symbol",
+                          f"cost block published under {sym!r} itself")
+
+    if not trade_via:
+        return BlockRoute(
+            None, "none",
+            f"no cost block published for {sym} and the universe entry "
+            f"declares no trade route, so no venue identity to look up")
+
+    text = str(trade_via).strip()
+    if TRADE_VIA_SEPARATOR not in text:
+        return BlockRoute(
+            None, "none",
+            f"no cost block published for {sym}; its trade route "
+            f"{text!r} names no venue (expected "
+            f"'INSTRUMENT {TRADE_VIA_SEPARATOR} venue') so it cannot be "
+            f"resolved")
+
+    inst, _, venue = text.partition(TRADE_VIA_SEPARATOR)
+    inst, venue = inst.strip(), venue.strip()
+    if not inst:
+        return BlockRoute(None, "none",
+                          f"no cost block published for {sym}; its trade "
+                          f"route {text!r} names no instrument")
+    if inst.startswith("__"):
+        return BlockRoute(None, "none",
+                          f"trade route {text!r} names a loader sentinel")
+
+    routed = blocks.get(inst)
+    if routed is None:
+        return BlockRoute(
+            None, "none",
+            f"no cost block published for {sym} or for its trade route "
+            f"{inst!r} at {venue or 'an unnamed venue'}")
+
+    block_venue = str((routed or {}).get("venue") or "").strip()
+    if venue and block_venue and venue.casefold() != block_venue.casefold():
+        # **THE REFUSAL THIS FUNCTION EXISTS FOR.** A name match is not a
+        # reference: the instrument agreed and the venue did not, so the
+        # block prices a different market than the one this entry would be
+        # traded at.
+        return BlockRoute(
+            None, "none",
+            f"REFUSED a cost block for {sym}: its trade route names "
+            f"{inst!r} at {venue!r} but the published block for {inst!r} is "
+            f"priced at {block_venue!r} — a cost taken from the wrong venue "
+            f"is worse than no cost, because no cost is declared")
+
+    return BlockRoute(
+        routed, "trade_via",
+        f"cost block resolved via the declared trade route {inst!r} at "
+        f"{block_venue or venue!r}, because {sym} is the data-vendor "
+        f"spelling and blocks key on the venue's own symbol")
+
+
 def block_report_line(blocks) -> str:
     """One line for the nightly report: what creation will actually read.
 

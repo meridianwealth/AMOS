@@ -343,6 +343,55 @@ def _fx_targeting_rows():
     return out
 
 
+def _as_of_date(as_of):
+    """`as_of` as a `datetime.date`, whatever shape the caller held it in.
+
+    **THE BUG THIS CLOSES, measured 2026-10-03 (ledger addendum 549).** This
+    loop's `run_on` is a STRING and in continuous mode it carries a TIME
+    (`"2026-10-03 04:00"` — see any row of `data/loop_state/bg_failures.jsonl`).
+    `cost_coverage.measured_index` is typed `as_of: date` and opens with
+    `cutoff = as_of.isoformat()`, so **every call from this loop raised
+    `AttributeError`**, the broad `except` below replaced all 148 published
+    blocks with the error sentinel, and every cell fell back to its per-class
+    constant. `G09`'s R6 NOT SURE park never executed once and `G20`'s fx
+    measurement never reached a verdict.
+
+    **Coerced HERE, at this module's own boundary into the library, and NOT by
+    widening `measured_index`.** The library's contract is correct: `as_of`
+    also flows to `coverage_for`'s registry resolve, which is bitemporal and
+    needs a real date. The caller was violating a right contract, so the
+    caller is what changes.
+
+    **Raises on anything unparseable rather than defaulting to today.** A
+    silently wrong date would resolve the wrong fee schedule, which is the
+    whole class of defect `R-002` and the bitemporal registry exist to close;
+    and a swallowed failure here is precisely how this bug survived.
+    """
+    import datetime as _dt
+
+    if isinstance(as_of, _dt.datetime):      # before `date` — it subclasses it
+        return as_of.date()
+    if isinstance(as_of, _dt.date):
+        return as_of
+    # **TYPE-CHECKED, not stringified, and the probe found this.** The first
+    # spelling did `str(as_of)[:10]`, and `date.fromisoformat` accepts the
+    # BASIC form, so the int `20261003` coerced silently to 2026-10-03.
+    # Accidentally right is still type confusion, which is the very class of
+    # defect this function exists to close — so anything that is not a date
+    # or a string is refused by name.
+    if not isinstance(as_of, str):
+        raise TypeError(
+            f"cost_blocks_for: as_of must be a date, datetime or str, got "
+            f"{type(as_of).__name__} ({as_of!r})")
+    text = as_of.strip()
+    if not text:
+        raise ValueError("cost_blocks_for: as_of is empty")
+    # "2026-10-03", "2026-10-03 04:00", "2026-10-03T04:00:00Z" all carry the
+    # date in their first ten characters, and `fromisoformat` is what rejects
+    # anything that is not a date rather than a regex guessing.
+    return _dt.date.fromisoformat(text[:10])
+
+
 def cost_blocks_for(as_of):
     """`instrument -> cost block` for every targeted row, as of `as_of`.
 
@@ -350,8 +399,15 @@ def cost_blocks_for(as_of):
     fall back to the per-class interim with its reason stated. That is the
     declared behaviour rather than a crash: the creation loop must keep running
     on a machine that has never fetched a targeting table.
+
+    `as_of` may be a `date`, a `datetime` or a string with or without a time —
+    see `_as_of_date`, which is where this loop's string `run_on` is reconciled
+    with the library's bitemporal `date`. **The cache is keyed on the COERCED
+    date**, so every intraday `run_on` of the same day shares one entry, which
+    is correct: a cost block is dated by the day, not by the bar.
     """
-    key = str(as_of)
+    as_of = _as_of_date(as_of)
+    key = as_of.isoformat()
     if key in _COST_BLOCKS:
         return _COST_BLOCKS[key]
 
@@ -1250,7 +1306,33 @@ def main() -> None:
             # 13,373.70 bps and **every one is DEARER than the 160 bps
             # constant**, because `CLASS_COST["crypto"]` is `2 x 80` — fee only,
             # with no spread term at all.
-            _blk = cost_blocks_for(run_on).get(sym)
+            # `G34 CP-SYMBOL-NS` (2026-10-03): the block is resolved across
+            # TWO namespaces. This loop hunts the DATA-VENDOR spelling
+            # (`ACA-USD.CC`) and every published block keys on the VENUE's own
+            # symbol (`ACA-USD`), so a direct `.get(sym)` found 38 of the 148
+            # published blocks and missed 110. **No suffix is stripped**: the
+            # translation is READ from this entry's own operator-ruled
+            # `trade_via`, and the venue it names is CHECKED against the
+            # block's. See `cost_coverage.resolve_block_for_symbol`.
+            from adaptive_apex.prospecting.cost_coverage import (
+                resolve_block_for_symbol)
+            _route = resolve_block_for_symbol(
+                cost_blocks_for(run_on), symbol=sym,
+                trade_via=spec.get("trade_via"))
+            _blk = _route.block
+            # **THE LOADER'S OWN FAILURE, READ RATHER THAN INFERRED
+            # (addendum 549).** `cost_blocks_error` was written so a caller
+            # could not read the sentinel as an instrument, and until this
+            # date NOTHING CALLED IT. So when the loader died the fallback
+            # basis said *"no cost block published for <sym>"* — true of the
+            # map in hand and false about the world, since 148 blocks were
+            # published and the loader had crashed before reading them. **A
+            # per-class fallback that cannot say WHY is indistinguishable
+            # from the feature being absent**, which is the exact sentence
+            # the `except` in `cost_blocks_for` carries about the last time
+            # this happened. Named here so the next loader failure is one
+            # grep away instead of one build away.
+            _loader_error = cost_blocks_error(run_on)
             if _blk is not None and _blk.get("round_trip") is not None:
                 cost = float(_blk["round_trip"])
                 cost_source = _blk["source"]
@@ -1258,12 +1340,31 @@ def main() -> None:
             else:
                 cost = CLASS_COST.get(cls, DEFAULT_COST)
                 cost_source = "class_interim"
+                if _loader_error:
+                    # A DISTINCT source, because "no block for this symbol"
+                    # and "no blocks for anything" are different facts and
+                    # only one of them is about this instrument. Kept as a
+                    # REFINEMENT of the declared fallback rather than a
+                    # ternary, so `test_the_FALLBACK_is_declared_and_names_
+                    # itself_as_not_a_measurement`'s pin on the literal
+                    # assignment still holds — the check is right and does
+                    # not move for this build (R3).
+                    cost_source = "class_interim_loader_failed"
+                    _why = (f"THE COST BLOCK LOADER FAILED and no block could "
+                            f"be read for ANY instrument: {_loader_error}")
+                elif _blk is not None:
+                    _why = (_blk.get("reason")
+                            or f"no cost block published for {sym}")
+                else:
+                    # `G34`: the ROUTE's own reason, which names what was
+                    # tried — the symbol, the declared trade route, or the
+                    # venue contradiction that was refused. The old sentence
+                    # said only "no cost block published for <sym>" and could
+                    # not tell a missing block from a refused one.
+                    _why = _route.reason
                 cost_basis = (
                     f"declared per-class interim {cost*1e4:.0f}bps for class "
-                    f"{cls!r} — NOT a measurement of this instrument. "
-                    + (_blk.get("reason") or "no cost block published for "
-                       f"{sym}" if _blk else
-                       f"no cost block published for {sym}"))
+                    f"{cls!r} — NOT a measurement of this instrument. " + _why)
             _cost_band = None
             if _blk is not None:
                 from adaptive_apex.prospecting.cost_coverage import (
