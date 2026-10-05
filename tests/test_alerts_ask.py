@@ -45,7 +45,7 @@ def test_argv_holds_the_line():
     for t in ("Write", "Edit", "Bash", "PowerShell", "NotebookEdit", "WebFetch", "WebSearch", "Agent"):
         assert t in dis
     assert "--max-budget-usd 1.00" in s and "--max-turns 12" in s and "--model claude-opus-5" in s
-    assert "never write the word compliant" in argv[argv.index("--append-system-prompt") + 1]
+    assert "never write the word compliant" in argv[argv.index("--append-system-prompt") + 1].lower()
 
 
 def test_model_choice_is_ruled_opus_by_default():
@@ -272,7 +272,7 @@ def test_loop_hands_free_text_to_the_worker_and_acknowledges(tmp_path):
         def __init__(self):
             self.got = []
 
-        def submit(self, text):
+        def submit(self, text, *, resume=None, resume_ask_id=None):
             self.got.append(text); return "working on it"
     w = StubWorker()
     s.update_batches = [[{"update_id": 1, "message": {"chat": {"id": 42}, "text": "which daemons are down?"}}]]

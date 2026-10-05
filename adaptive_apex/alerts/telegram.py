@@ -135,6 +135,8 @@ class Reply:
     html: bool = False        # True only for a body already rendered by content.py
     ask_text: Optional[str] = None     # set when the message is an ASK for the worker (rung >= ASK)
     ask_rows: List[dict] = field(default_factory=list)   # rating / confirm acts for the asks ledgers
+    ask_resume: Optional[str] = None   # a session id: the text answers the pending question and continues it
+    ask_resume_id: Optional[str] = None
 
 
 def _chat_of(update: dict) -> Optional[str]:
@@ -151,6 +153,8 @@ def handle(update: dict, *, root: str, now: float, day: str, chat_id: str,
     Read-only: the only side effects are outbox rows the caller appends."""
     if _chat_of(update) != str(chat_id):
         return None
+    global _ROOT_FOR_CALLBACKS
+    _ROOT_FOR_CALLBACKS = root
     cq = update.get("callback_query")
     if cq:
         data = str(cq.get("data") or "")
@@ -159,11 +163,15 @@ def handle(update: dict, *, root: str, now: float, day: str, chat_id: str,
     if not text.startswith("/"):
         # the ASK tier (rulings a–e, 2026-10-04): free text is an investigation when the
         # tier stands at ASK or above; at COMMANDS it is refused with the reason
-        from .ask import read_rung
+        from .ask import read_rung, pending
         rung = read_rung(root).get("rung", "ASK")
         if rung == "COMMANDS" or not text:
             return Reply(REFUSAL + (f" (the ask tier stands at COMMANDS: {read_rung(root).get('reason')})" if text else ""))
-        return Reply("", ask_text=text)
+        p = pending(root, now=now)
+        if p and p.get("session_id") and not text.lower().startswith("new:"):
+            # the owner is answering the bot's one open question: continue that thread
+            return Reply("", ask_text=text, ask_resume=p["session_id"], ask_resume_id=p.get("ask_id"))
+        return Reply("", ask_text=text[4:].strip() if text.lower().startswith("new:") else text)
     parts = text.split()
     cmd = parts[0].split("@")[0].lower()
     args = parts[1:]
@@ -244,6 +252,18 @@ def _callback(data: str, *, now: float, day: str, states: Dict[str, Any], callba
         # the accuracy record the ask tier's ratchet reads
         r = Reply(f"noted: {parts[1]} rated {'👍' if parts[2] == 'up' else '👎'}",
                   ask_rows=[{"kind": "rating", "ask_id": parts[1], "up": parts[2] == "up", "at": now, "day": day}])
+    elif parts[0] == "more" and len(parts) == 2:
+        from .ask import more_for
+        m = more_for(_ROOT_FOR_CALLBACKS or ".", parts[1])
+        r = Reply(m if m else f"nothing more on the record for {parts[1]}")
+    elif parts[0] == "opt" and len(parts) == 3 and parts[2].isdigit():
+        from .ask import pending as _pending
+        p = _pending(_ROOT_FOR_CALLBACKS or ".", now=now)
+        if p and p.get("ask_id") == parts[1] and int(parts[2]) < len(p.get("options") or []):
+            choice = p["options"][int(parts[2])]
+            r = Reply("", ask_text=choice, ask_resume=p.get("session_id"), ask_resume_id=p.get("ask_id"))
+        else:
+            r = Reply("that question is no longer open; ask again in words")
     elif parts[0] == "confirm" and len(parts) == 2:
         # the owner's word on a DRAFT: a row, never a write — a session applies it
         r = Reply(f"confirmed {parts[1]} — recorded as your word; the next session applies it by the record's own route "
@@ -255,8 +275,19 @@ def _callback(data: str, *, now: float, day: str, states: Dict[str, Any], callba
     return r
 
 
-def ask_buttons(ask_id: str) -> List[Tuple[str, str]]:
-    return [("👍", f"rate:{ask_id}:up"), ("👎", f"rate:{ask_id}:down")]
+_ROOT_FOR_CALLBACKS: Optional[str] = None     # set by handle() so callbacks read the same root
+
+
+def ask_buttons(ask_id: str, *, has_more: bool = False) -> List[Tuple[str, str]]:
+    out = [("👍", f"rate:{ask_id}:up"), ("👎", f"rate:{ask_id}:down")]
+    if has_more:
+        out.append(("more", f"more:{ask_id}"))
+    return out
+
+
+def option_buttons(ask_id: str, options: Sequence[str]) -> List[Tuple[str, str]]:
+    """One tappable button per option (2–4); the label is the option, cut to fit."""
+    return [(str(o)[:32], f"opt:{ask_id}:{i}") for i, o in enumerate(options[:4])]
 
 
 def draft_buttons(draft_ids: Sequence[str]) -> List[Tuple[str, str]]:

@@ -65,12 +65,20 @@ def make_worker(root: str, sender, secrets, *, clock=time.time, runner=None) -> 
             head += " · CUT at the run's cap"
         head += "]"
         body = res.text or "(no answer text)"
-        bad = content.violations(body, secrets)
+        bad = content.violations(body, secrets) + (content.violations(res.more, secrets) if res.more else [])
         if bad:
             body = "reply withheld by the content rules: " + "; ".join(bad)
-        parts = content.split_message(html.escape(body) + "\n<i>" + html.escape(head) + "</i>")
-        for i, part in enumerate(parts):
-            sender.send(part, silent=True, buttons=tg.ask_buttons(res.ask_id) if i == len(parts) - 1 else None)
+        if res.question:
+            # ONE closed question, its options as buttons (CLAM: ask only when the record cannot decide)
+            qtext = html.escape(res.question["text"])
+            opts = res.question.get("options") or []
+            buttons = tg.option_buttons(res.ask_id, opts) if opts else None
+            sender.send(f"{qtext}\n<i>{html.escape(head)}</i>", silent=True, buttons=buttons)
+        else:
+            parts = content.split_message(html.escape(body) + "\n<i>" + html.escape(head) + "</i>")
+            for i, part in enumerate(parts):
+                sender.send(part, silent=True,
+                            buttons=tg.ask_buttons(res.ask_id, has_more=bool(res.more and not bad)) if i == len(parts) - 1 else None)
         for d in res.drafts:
             dbody = html.escape(str(d.get("body") or ""))[:3800]
             sender.send(f"<b>{html.escape(d['draft_id'])}</b> [{html.escape(d['draft_kind'])}] — a DRAFT for your confirmation; "
@@ -231,7 +239,8 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
                 if worker is None:
                     sender.send(html.escape("the ask tier is not available in this cycle"), silent=True)
                 else:
-                    sender.send(html.escape(worker.submit(reply.ask_text)), silent=True)
+                    sender.send(html.escape(worker.submit(reply.ask_text, resume=reply.ask_resume,
+                                                          resume_ask_id=reply.ask_resume_id)), silent=True)
                 summary["asks"] = summary.get("asks", 0) + 1
                 continue
             text = reply.text if reply.html else html.escape(reply.text)
