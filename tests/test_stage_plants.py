@@ -131,6 +131,10 @@ def test_the_four_probes_read_as_recorded_on_2026_10_04(tmp_path):
     expected = {"screen.probe.window_into_holdout": "admitted",
                 "pilot.probe.leaked_boundary": "admitted",
                 "intake.probe.family_drift": "admitted",
-                "allocator.probe.negative_edge": "admitted"}
+                # I48 built 2026-10-05: eligibility derived from the current
+                # evidence block by §43 G6-2 — the two allocator probes flipped
+                # to refused in the same commit as the build
+                "allocator.probe.negative_edge": "refused",
+                "allocator.probe.no_evidence": "refused"}
     rs = {r.plant_id: r.result for r in sp.run_plants(root=str(tmp_path)) if r.kind == "probe"}
     assert rs == expected, rs

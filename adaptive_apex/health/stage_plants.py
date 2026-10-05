@@ -263,16 +263,21 @@ def _intake_twin(root: str) -> str:
 # the allocator — adaptive_apex/testing/scheduler.py
 # --------------------------------------------------------------------------
 
-def _allocate(root: str, *, candidates=None, trigger="t2_gate_met", pins=()) -> str:
+def _allocate(root: str, *, candidates=None, trigger="t2_gate_met", pins=(),
+              evidence=None) -> str:
     from adaptive_apex.testing.scheduler import Candidate, SchedulerMisuse, allocate
     cands = candidates if candidates is not None else [
         Candidate("B", "spot_equity", edge=0.3, regime_weight=0.8, downside_rho=0.1,
                   footprint=1.0)]
+    if evidence is None:
+        # the honest default: the twin's evidence record meets G6-2
+        evidence = {c.strategy_id: {"status": "SIZED", "edge_lower_95": 0.05, "n_informative": 40}
+                    for c in cands}
     try:
         r = allocate(os.path.join(root, f"telemetry_{trigger}_{len(pins)}_{len(cands)}.jsonl"),
                      trigger=trigger, decided_on="2026-10-04",
                      envelope={"spot_equity": {"slots": 1}}, envelope_version="envelope-v0",
-                     candidates=cands, incumbents={}, pins=pins)
+                     candidates=cands, incumbents={}, pins=pins, evidence=evidence)
     except SchedulerMisuse:
         return "refused"
     return "admitted" if r.filled else "refused"
@@ -287,12 +292,24 @@ def _allocator_control_pin_reason(root: str) -> str:
 
 
 def _allocator_probe_negative_edge(root: str) -> str:
-    # P4.3: forward evidence says the bet loses after costs; the slot is
-    # vacant; the score has no floor.
+    # P4.3: the CURRENT evidence says the bet loses after costs (lower 95%
+    # bound below zero); the slot is vacant; the caller still says eligible.
+    # Admitted on 2026-10-04 (no evidence read at the allocator); refused
+    # from I48's build the next day — eligibility derived by §43 G6-2.
     from adaptive_apex.testing.scheduler import Candidate
     return _allocate(root, candidates=[
         Candidate("N", "spot_equity", edge=-0.2, regime_weight=0.8, downside_rho=0.1,
-                  footprint=1.0)])
+                  footprint=1.0)],
+        evidence={"N": {"status": "UNSIZED_BELOW_FLOOR", "edge_lower_95": -0.2, "n_informative": 17}})
+
+
+def _allocator_probe_no_evidence(root: str) -> str:
+    # P4.3 / I38d: a candidate with NO forward-evidence record — nothing
+    # could prove its edge wrong — handed in as eligible with a vacant slot.
+    from adaptive_apex.testing.scheduler import Candidate
+    return _allocate(root, candidates=[
+        Candidate("U", "spot_equity", edge=0.3, regime_weight=0.8, downside_rho=0.1,
+                  footprint=1.0)], evidence={})
 
 
 def _allocator_twin(root: str) -> str:
@@ -336,7 +353,11 @@ PLANTS: Tuple[PlantSpec, ...] = (
     PlantSpec("allocator.control.pin_reason", "allocator", "control", "",
               "a pin with no reason", _allocator_control_pin_reason),
     PlantSpec("allocator.probe.negative_edge", "allocator", "probe", "P4.3",
-              "a candidate with forward edge -0.2 and a vacant slot", _allocator_probe_negative_edge),
+              "a candidate whose current evidence puts the lower 95% bound on edge at -0.2, a vacant slot, "
+              "the caller saying eligible", _allocator_probe_negative_edge),
+    PlantSpec("allocator.probe.no_evidence", "allocator", "probe", "P4.3",
+              "a candidate with no forward-evidence record at all, a vacant slot, the caller saying eligible",
+              _allocator_probe_no_evidence),
     PlantSpec("allocator.twin", "allocator", "twin", "",
               "one honest candidate, edge 0.3, one vacant slot", _allocator_twin),
 )

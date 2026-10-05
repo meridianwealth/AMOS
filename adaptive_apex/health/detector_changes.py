@@ -468,7 +468,8 @@ CHANGES: Tuple[Registered, ...] = (
            "at full strength", "weekly, fresh seed, detached; a three-state "
            "door tally, power against H2's 0.80, the level criterion for the "
            "leak"),
-        ("HC.plants.doors", "HC.plants.power", "HC.plants.leak"), (), 0,
+        ("HC.plants.doors", "HC.plants.power", "HC.plants.leak",
+         "HC.plants.harness"), (), 0,
         (True, "the 2026-09-30 run read through the tally: regime_lag a dead "
                "door (PASSED on all 96 honest cells, CL-03), power 0.00 on "
                "every class, the leak lifting the level on 28 of 48 pairs "

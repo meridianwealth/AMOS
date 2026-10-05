@@ -103,3 +103,38 @@ class TestDiversificationRecompute:
                  candidates=[A, B, clone], rho_after_fill=rho_after)
         order = [f[0] for f in r.filled]
         assert order == ["B", "A"]   # the clone scored near zero
+
+
+class TestEligibilityByEvidence:
+    """I48 (2026-10-05): no number at the allocator — eligibility is DERIVED
+    from the current evidence block by ARCH-06 §43 G6-2 (lower 95% bound on
+    net edge above zero). Two-way: a negative bound or no record is refused;
+    a positive bound fills."""
+
+    def test_the_definition_is_g6_2_and_introduces_no_number(self):
+        from adaptive_apex.testing.scheduler import eligibility_from_evidence as e
+        assert e({"status": "SIZED", "edge_lower_95": 0.01})[0] is True
+        assert e({"status": "SIZED", "edge_lower_95": 0.0})[0] is False
+        assert e({"status": "UNSIZED_BELOW_FLOOR", "edge_lower_95": -0.2})[0] is False
+        assert e({"status": "NO_EVIDENCE", "edge_lower_95": 0.3})[0] is False
+        assert e({})[0] is False and e(None)[0] is False
+        assert "G6-2" in e({"status": "SIZED"})[1]
+
+    def test_a_callers_eligible_flag_is_overridden_never_restored(self, tmp_path):
+        neg = Candidate("N", "spot_equity", edge=-0.2, regime_weight=0.8,
+                        downside_rho=0.1, footprint=1.0)
+        r = _run(tmp_path, candidates=[neg], evidence={"N": {"status": "SIZED", "edge_lower_95": -0.2}})
+        assert r.filled == () and "N" in r.remainder
+        row = [x for x in r.table if x["strategy_id"] == "N"][0]
+        assert row["outcome"] == "ineligible" and "G6-2 unmet" in row["reason"]
+        # the twin: the same candidate shape with evidence that meets G6-2 fills
+        r = _run(tmp_path / "t", candidates=[B], evidence={"B": {"status": "SIZED", "edge_lower_95": 0.05}})
+        assert r.filled[0][0] == "B"
+        # a caller's eligible=False is never turned back on by good evidence
+        off = Candidate("B", "spot_equity", 0.3, 0.8, 0.1, 1.0, eligible=False, ineligibility="parked")
+        r = _run(tmp_path / "u", candidates=[off], evidence={"B": {"status": "SIZED", "edge_lower_95": 0.05}})
+        assert r.filled == ()
+
+    def test_without_an_evidence_mapping_the_callers_flags_stand_as_before(self, tmp_path):
+        r = _run(tmp_path)
+        assert r.filled[0][0] == "B"

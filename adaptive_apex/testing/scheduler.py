@@ -51,6 +51,40 @@ class SchedulerMisuse(Exception):
     pass
 
 
+def eligibility_from_evidence(evidence) -> "tuple[bool, str]":
+    """I48 (2026-10-05, research/R-I48-gate-floor-and-calibration.md): is
+    this candidate eligible for a live slot BY THE CURRENT EVIDENCE?
+
+    No number is introduced here. The definition is the architecture's —
+    ARCH-06 §43 G6-2, edge is the lower 95% bound on realised NET Sharpe over
+    a pre-registered window — read from the T2 row's `budget.evidence` block
+    that `evidence_sizing.py` already writes (`edge_lower_95`, `status`).
+    Why at the allocator and not only at the T2 gate: a gate verdict is about
+    its moment (time-of-check / time-of-use — Bishop & Dilger 1996), and
+    `allocate` runs on later triggers; and the growth-optimal fraction at a
+    non-positive edge is zero (MacLean–Thorp–Ziemba), so a vacant slot holds
+    nothing rather than the least-negative candidate. Not a second gate: one
+    owner of the figure (the evidence block), one definition (§43).
+
+    Returns (eligible, reason). No block, or a block without the bound, is
+    INELIGIBLE with the reason — a figure nothing could prove wrong is not
+    evidence (I38d's rule, applied where money is placed).
+    """
+    if not isinstance(evidence, Mapping) or not evidence:
+        return False, "no forward-evidence block: nothing could prove the edge wrong (G6-2 unmet)"
+    status = str(evidence.get("status", ""))
+    if status == "NO_EVIDENCE":
+        return False, "evidence status NO_EVIDENCE"
+    lo = evidence.get("edge_lower_95")
+    try:
+        lo_f = float(lo)
+    except (TypeError, ValueError):
+        return False, "the evidence block carries no lower 95% bound on edge (G6-2 unmet)"
+    if not lo_f > 0.0:
+        return False, f"G6-2 unmet: lower 95% bound on net edge is {lo_f:+.4f}, not above zero"
+    return True, f"G6-2 met: lower 95% bound on net edge {lo_f:+.4f}"
+
+
 @dataclass(frozen=True)
 class Candidate:
     strategy_id: str
@@ -86,7 +120,8 @@ def allocate(telemetry_path, *, trigger: str, decided_on: str,
              pins: Sequence[Mapping] = (),
              parks: Sequence[Mapping] = (),
              rho_after_fill=None,
-             thresholds_version: str = "thresholds-v0") -> Allocation:
+             thresholds_version: str = "thresholds-v0",
+             evidence: Optional[Mapping] = None) -> Allocation:
     """The six-step procedure, measurement-lane. Every run writes the
     full table; `rho_after_fill(candidate, filled_ids)` lets the caller
     recompute D as the book grows (defaults to the candidate's own rho).
@@ -126,6 +161,23 @@ def allocate(telemetry_path, *, trigger: str, decided_on: str,
             raise SchedulerMisuse(
                 "a pin or park without a one-line reason is an input "
                 "nobody can audit (T-R18)")
+
+    # I48: eligibility is DERIVED from the current evidence where the
+    # caller supplies it (strategy_id -> the T2 row's budget.evidence block);
+    # a caller's eligible=True is overridden, never the reverse. Without an
+    # evidence mapping the caller's flags stand, as before — stated, so the
+    # future production caller knows which path it is on.
+    if evidence is not None:
+        derived = []
+        for c in candidates:
+            ok, why = eligibility_from_evidence(evidence.get(c.strategy_id))
+            if c.eligible and not ok:
+                derived.append(Candidate(c.strategy_id, c.slot_class, c.edge, c.regime_weight,
+                                         c.downside_rho, c.footprint, eligible=False,
+                                         ineligibility=why))
+            else:
+                derived.append(c)
+        candidates = derived
 
     filled, table = [], []
     live = {cls: list(ids) for cls, ids in incumbents.items()}

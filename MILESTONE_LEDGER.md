@@ -67036,3 +67036,146 @@ FILES. `adaptive_apex/alerts/rulings.py`, `tools/rulings_tickets.py`, `tests/tes
 `scripts/mc_rulings_queue.py`, `artifacts/mc_rulings_queue.json` (new); `adaptive_apex/alerts/telegram.py`,
 `scripts/loop_alerts.py`, `research/R-ASK-telegram-delegate.md` (§11), `CLAUDE.md`; vault `05-build/open-items.md`
 (CL-89 note); `MILESTONE_LEDGER.md` (this addendum).
+## Addendum 567 — `I48` RESEARCHED, BREAK-TESTED, SIMULATED AND BUILT, and the claim that produced it REFUTED in part: the allocator needs no number (eligibility is DERIVED from the current evidence by §43 G6-2), the "gates are shut" reading was a mis-specified measurement, and the weekly plant harness had crashed on every cell while the checker would have read it GREEN (2026-10-05)
+
+### 1. THE INSTRUCTION, VERBATIM
+
+> "thats what the gates are for in creation right? if a strategy passes the
+> gates then it means they are good. now the gates are what we should be
+> checking with two way ratchets to make sure our gates are robust. so they
+> shouldnt be either too strict neither should they be too lenient. the
+> balance is what proper graded research with break testing will help us find"
+>
+> "agree from research. maybe what ive said has gaps too. research and breaktest"
+
+Both his claim and this session's reply ("the harness shows the gates are
+shut — 0 of 36 real edges pass") were put through the same route.
+`research/R-I48-gate-floor-and-calibration.md` is the record (three legs,
+Agreement line; conforms to I43's pin).
+
+### 2. WHAT THE BREAK TESTS FOUND
+
+**His claim — right in its conclusion, with two gaps in its reasoning.**
+(B1) The growth-optimal fraction at a non-positive edge is zero
+(MacLean–Thorp–Ziemba, grade A): a vacant slot should hold NOTHING rather
+than the least-negative candidate, and `allocate`'s greedy fill picked the
+maximum score whatever its sign. That refusal is sizing arithmetic, not a
+threshold. (B2) "Passed the gates" is a verdict about THEN — time-of-check /
+time-of-use (Bishop & Dilger 1996, grade A) — and `allocate` runs on later
+triggers; the T2 record of 2026-10-04 already carries a strategy whose lower
+95% bound on edge is negative beside a positive mean. (B3) A NUMBER at the
+allocator would be R-002's shape, exactly as he said. **Resolution that
+survives all three: no number; eligibility derived at the moment of use from
+the T2 row's `budget.evidence` block by the ONE ruled definition — ARCH-06
+§43 G6-2, the lower 95% bound on realised net Sharpe above zero.** The
+ruling I48 was blocked on ("the floor's value") is dissolved by R2: a
+disposition already exists.
+
+**This session's claim — does not survive.** The 0.00 power reading is
+mis-specified three ways. (B5) The harness's DRIFT class is, in its author's
+own words, *"a premium a long holder owns"*; KC1 and KC2 are measured
+against buy-and-hold, which on pure drift is the optimum, so a timing family
+MUST fail them there — 32/36 and 29/36 FAILED is the doors being right about
+the strategy. The power line reports that class as power. (B6) H2 owes power
+*"at MinTRL lengths"* (v10 master, verbatim); the ruled MinTRL at 95% for
+the planted Sharpes is 10,911 bars at 0.25, 2,730 at 0.5, 684 at 1.0 —
+against 3,300 development bars. Two thirds of the "36 real edges" are
+edges the ruled arithmetic cannot distinguish from nothing at this length.
+(B7) **The first fresh weekly run, seed 20261004, RAISED `FileNotFoundError:
+…bg_regime_dials.json` on 192 of 192 cells.** Over all-RAISED rows the door
+tally is empty, so `HC.plants.doors` would have read GREEN — "every door
+came out more than one way" — on a crashed harness. The 02:30 nightly read
+the previous seed only because the run had not finished writing; tonight's
+would have read the crash as health.
+
+### 3. THE SIMULATION — `scripts/mc_gate_power_ceiling.py` (R24 declared, two plants RED)
+
+Seed 20261005, 300 worlds × 3,300 bars; the first door applies the ruled
+MinTRL at 95% with observed skew and kurtosis; a strategy in the market a
+fraction c of bars.
+
+| c | SR 0 (false pass) | 0.25 | 0.5 | 1.0 | 1.5 | 2.0 |
+|---|---|---|---|---|---|---|
+| 1.0 | 0.050 | 0.23 | 0.57 | 0.98 | 1.00 | 1.00 |
+| 0.5 | 0.030 | 0.16 | 0.33 | 0.82 | 0.98 | 1.00 |
+
+False pass on NULL sits at the 5% a 95% rule allows: **the first door is
+calibrated.** H2's 0.80 is reachable only from Sharpe 1.0 captured — so
+TREND's "perfect follower earns 1.0" leaves a real follower at power ≈ 0.33
+by arithmetic alone. Plants: a door ignoring MinTRL false-passes ~50% of
+NULL → RED; a length-blind door passes everything → RED.
+
+### 4. WHAT WAS BUILT
+
+- **I48 — `adaptive_apex/testing/scheduler.py`:** `eligibility_from_evidence`
+  (G6-2 from the evidence block: no block, NO_EVIDENCE, no bound, or bound
+  ≤ 0 → ineligible with the reason) and `allocate(..., evidence=None)`: where
+  the caller supplies `strategy_id → budget.evidence`, a candidate's
+  `eligible=True` is OVERRIDDEN to False with the reason in the table; a
+  caller's False is never restored; without the mapping the flags stand as
+  before (stated — the future production caller must pass it). **No number
+  introduced.** The stage drill's allocator probe now carries the evidence
+  record (lower bound −0.2) and a second probe carries none; both read
+  REFUSED, the twin admitted; `tests/test_stage_plants.py`'s probe pin
+  flipped in the same commit, as its docstring requires;
+  `tests/test_scheduler.py` `TestEligibilityByEvidence` (three, two-way).
+- **I23 amendment — `adaptive_apex/health/plant_weekly.py`:**
+  `HC.plants.harness` — ERROR when the newest finished run judged nothing
+  (every cell RAISED, the first exception quoted), AMBER when some did,
+  GREEN when none; `newest_complete_seed(sound=True)` skips an all-RAISED
+  run and the doors/power/leak readings fall back to the newest SOUND seed,
+  named in the receipt. On the live directory tonight: `HC.plants.harness`
+  ERROR for 20261004, readings from 20260930. Claimed under I23; master's
+  dated closure line; `tests/test_health_plant_weekly.py` two-way (an
+  all-raised run → ERROR, fallback named; a sound run → GREEN).
+
+### 5. WHAT WAS DELIBERATELY NOT BUILT (R3 / §46.3 / ISA-18.2)
+
+The harness's class design and its power line are an INSTRUMENT found wrong
+by this research — and nothing about a check may be changed to accommodate
+a build, nor a gate moved in the same act as the measurement that questions
+it. Two rows are opened instead, each with this evidence attached:
+
+- **`I49 HC-HARNESS-REPAIR`** — the power line reads DRIFT (buy-and-hold's
+  class) as power and at lengths where H2 owes none; the planted TREND
+  strength (perfect SR 1.0) is below what any follower can be certified on
+  in 3,300 bars; the dials dependency crashes the scratch root. Needs a
+  ruling on the planted strengths and where power is owed (H2's "at MinTRL
+  lengths" applied), then the §46.3 repair.
+- **`I50 HC-GATE-CALIBRATION`** — from the same table, three door findings
+  that stand whatever the harness says: `regime_lag` is DEAD (84 of 84
+  PASSED), `drawdown_envelope` never fails and CANNOT_EVALUATE 42 of 84,
+  `kc3_fragility` fails planted edge MORE than planted noise on every class
+  (anti-discriminating). Per door: graded research on what it measures and
+  why, a planted world the door is FOR at MinTRL length, both error rates,
+  then — only by ruling — a move. No threshold moves here.
+
+The dials dependency itself is `scripts/loop_background.py`'s, the creation
+track's file with 107 uncommitted lines in flight; routed to that track, not
+touched (R4; concurrent-session rule).
+
+### 6. AGREEMENT (R-24 (c))
+
+The legs agree: literature says edge ≤ 0 sizes to zero, a verdict is about
+its moment, and a gate is judged on both error rates at significance
+length; the record shows the KC doors failing buy-and-hold's class, MinTRL
+binding on sub-certifiable edges, one dead and one anti-discriminating
+door; the simulation shows the first door false-passing exactly its 5% and
+reaching 0.80 only from captured Sharpe 1.0. **Where they disagree is the
+finding:** the harness's power line and the spec's H2 disagree about WHERE
+power is owed, and that — not a loose or tight threshold — is why the gates
+read as shut.
+
+RULINGS: I48's "floor value" dissolved by an existing disposition (§43
+G6-2; R2). New rulings asked, both engineering-prepared and his to give:
+I49's planted strengths and power length; any door move under I50.
+R-1..R-24 still await confirm.
+
+FILES. New: `research/R-I48-gate-floor-and-calibration.md`,
+`scripts/mc_gate_power_ceiling.py`, `artifacts/mc_gate_power_ceiling.json`.
+Edited: `adaptive_apex/testing/scheduler.py`, `adaptive_apex/health/plant_weekly.py`,
+`adaptive_apex/health/stage_plants.py`, `adaptive_apex/health/detector_changes.py`
+(I23 claims `HC.plants.harness`), `amos_health_checker_v10.yaml`,
+`tests/test_scheduler.py`, `tests/test_stage_plants.py`, `tests/test_health_plant_weekly.py`
+(two wording pins re-pointed: "newest complete" → "newest sound"; one test
+appended; 5 → 6 collected). Register: I48 → BUILT; I49, I50 opened.

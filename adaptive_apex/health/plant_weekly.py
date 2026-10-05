@@ -97,9 +97,17 @@ def launch_harness(seed: int, repo_root: str = ".", python: Optional[str] = None
     return None
 
 
-def newest_complete_seed(plants_dir: str) -> Optional[int]:
+def _raised(row: dict) -> bool:
+    return str(row.get("judgement", "")).startswith("RAISED")
+
+
+def newest_complete_seed(plants_dir: str, sound: bool = False) -> Optional[int]:
     """The newest seed with a manifest, a truth and verdicts carrying both
-    honest and leaked rows — a run that finished all three phases."""
+    honest and leaked rows — a run that finished all three phases. With
+    ``sound``, a run whose cells ALL raised is skipped: it finished writing
+    and judged nothing (2026-10-05: seed 20261004 raised FileNotFoundError on
+    192 of 192 cells, and the tally over it would have read every door as
+    "came out more than one way" — a vacuous GREEN on a crashed harness)."""
     seeds = []
     if not os.path.isdir(plants_dir):
         return None
@@ -120,6 +128,10 @@ def newest_complete_seed(plants_dir: str) -> Optional[int]:
         except (OSError, json.JSONDecodeError):
             continue
         if "none" in traps and len(traps) > 1:
+            if sound:
+                rows = _rows(v)
+                if rows and all(_raised(r) for r in rows):
+                    continue
             return seed
     return None
 
@@ -144,6 +156,8 @@ def tally(seed: int, plants_dir: str) -> Dict[str, object]:
     truth = json.loads(truth_text)
     by_symbol = {v["symbol"]: v for v in truth.values()}
     rows = _rows(os.path.join(plants_dir, f"verdicts_{seed}.jsonl"))
+    raised = [r for r in rows if _raised(r)]
+    rows = [r for r in rows if not _raised(r)]
     honest = [r for r in rows if r.get("trap", "none") == "none"]
     leak = [r for r in rows if r.get("trap", "none") != "none"]
 
@@ -182,6 +196,8 @@ def tally(seed: int, plants_dir: str) -> Dict[str, object]:
     mean_shift = (sum(b - a for a, b, _, _ in pairs) / len(pairs)) if pairs else None
     pass_shift = (sum(1 for *_, hb, lb in pairs if lb) - sum(1 for *_, hb, lb in pairs if hb)) if pairs else None
     return {"seed": seed, "cells_honest": len(honest), "cells_leak": len(leak),
+            "cells_raised": len(raised),
+            "raised_example": (str(raised[0].get("judgement"))[:200] if raised else ""),
             "doors": {d: dict(c) for d, c in sorted(doors.items())}, "dead_doors": dead,
             "power": power, "leak_pairs": len(pairs), "leak_lifted": lifted,
             "leak_mean_g2_shift": mean_shift, "leak_pass_shift": pass_shift}
@@ -191,6 +207,31 @@ def _receipt(run_on: str, qid: str, outcome: str, note: str, detail: str) -> Che
     return CheckReceipt(run_on=run_on, checker="CORRECT", component_no=COMPONENT[0],
                         component_label=COMPONENT[1], question_id=qid, outcome=outcome,
                         seed=None, inputs_note=note, detail=detail)
+
+
+def harness_receipt(run_on: str, seed: int, t: Optional[Dict[str, object]],
+                    exc: Optional[str] = None) -> CheckReceipt:
+    """`HC.plants.harness` — did the newest run JUDGE anything? ERROR when
+    every cell raised (the harness is broken and the week's reading is the
+    previous seed's), AMBER when some did, GREEN when none, SKIPPED when the
+    files could not be read."""
+    note = f"plants seed {seed}"
+    if t is None:
+        return _receipt(run_on, "HC.plants.harness", "SKIPPED", note,
+                        f"UNMEASURED — the harness's files could not be read: {exc}")
+    raised = int(t.get("cells_raised", 0))
+    judged = int(t["cells_honest"]) + int(t["cells_leak"])
+    if raised and not judged:
+        return _receipt(run_on, "HC.plants.harness", "ERROR", note,
+                        f"HARNESS BROKEN — every one of {raised} cells RAISED and none was judged; "
+                        f"this week's doors/power/leak readings are from the previous sound seed. "
+                        f"First exception: {t.get('raised_example')}")
+    if raised:
+        return _receipt(run_on, "HC.plants.harness", "AMBER", note,
+                        f"{raised} of {raised + judged} cells RAISED and were left out of the tally; "
+                        f"first exception: {t.get('raised_example')}")
+    return _receipt(run_on, "HC.plants.harness", "GREEN", note,
+                    f"every one of {judged} cells was judged; none raised")
 
 
 def receipts_from_tally(run_on: str, t: Dict[str, object]) -> List[CheckReceipt]:
@@ -236,18 +277,27 @@ def plant_weekly_receipts(run_on: str, repo_root: str = ".",
     seed = fresh_seed(run_on)
     plants = os.path.join(repo_root, "data", "plants")
     launched = launch_harness(seed, repo_root) if launch else "not launched (caller's choice)"
-    complete = newest_complete_seed(plants)
+    newest = newest_complete_seed(plants)
+    complete = newest_complete_seed(plants, sound=True)
+    extra: List[CheckReceipt] = []
+    if newest is not None and newest != complete:
+        # the newest finished run judged nothing: say so by name, then read
+        # the newest SOUND one below
+        try:
+            extra.append(harness_receipt(run_on, newest, tally(newest, plants)))
+        except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+            extra.append(harness_receipt(run_on, newest, None, str(exc)))
     if complete is None:
-        return [_receipt(run_on, "HC.plants.doors", "SKIPPED",
-                         f"fresh seed {seed} launched: {launched or 'yes'}",
-                         "UNMEASURED — no complete sealed-plant run exists yet")]
+        return extra + [_receipt(run_on, "HC.plants.doors", "SKIPPED",
+                                 f"fresh seed {seed} launched: {launched or 'yes'}",
+                                 "UNMEASURED — no sound sealed-plant run exists yet")]
     try:
         t = tally(complete, plants)
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
-        return [_receipt(run_on, "HC.plants.doors", "SKIPPED", f"seed {complete}",
-                         f"UNMEASURED — the harness's files could not be read: {exc}")]
-    out = receipts_from_tally(run_on, t)
-    age = (f"tonight's" if complete == seed else f"seed {complete}, the newest complete run")
+        return extra + [_receipt(run_on, "HC.plants.doors", "SKIPPED", f"seed {complete}",
+                                 f"UNMEASURED — the harness's files could not be read: {exc}")]
+    out = extra + ([harness_receipt(run_on, complete, t)] if not extra else []) + receipts_from_tally(run_on, t)
+    age = (f"tonight's" if complete == seed else f"seed {complete}, the newest sound run")
     return [CheckReceipt(run_on=r.run_on, checker=r.checker, component_no=r.component_no,
                          component_label=r.component_label, question_id=r.question_id,
                          outcome=r.outcome, seed=None,

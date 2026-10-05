@@ -82,12 +82,12 @@ def test_the_newest_complete_seed_needs_both_phases_and_the_receipts_say_which_r
     _plants(plants, 20260908, [_row("P-A", "f")], _truth())            # judge ran, trap did not
     assert newest_complete_seed(str(plants)) == 20260901
     rs = plant_weekly_receipts("2026-10-03", repo_root=str(tmp_path), launch=False)
-    assert all("seed 20260901, the newest complete run" in r.inputs_note for r in rs)
+    assert all("seed 20260901, the newest sound run" in r.inputs_note for r in rs)
     assert fresh_seed("2026-10-03") == 20261003
     empty = tmp_path / "e"
     (empty / "data" / "plants").mkdir(parents=True)
     rs = plant_weekly_receipts("2026-10-03", repo_root=str(empty), launch=False)
-    assert len(rs) == 1 and rs[0].outcome == "SKIPPED" and "no complete" in rs[0].detail
+    assert len(rs) == 1 and rs[0].outcome == "SKIPPED" and "no sound" in rs[0].detail
 
 
 def test_the_weekly_tier_asks_the_question():
@@ -96,3 +96,30 @@ def test_the_weekly_tier_asks_the_question():
     fn = [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "run_weekly_heavy"][0]
     names = [getattr(n.func, "id", "") for n in ast.walk(fn) if isinstance(n, ast.Call)]
     assert names.count("plant_weekly_receipts") == 1
+
+
+def test_a_run_whose_every_cell_raised_is_a_broken_harness_not_a_vacuous_green(tmp_path):
+    """2026-10-05: seed 20261004 raised FileNotFoundError on 192 of 192 cells.
+    Over those rows the door tally is empty, so "every door came out more
+    than one way" would read GREEN on a crashed harness. Two-way: the
+    all-raised newest run reads ERROR by name and the reading falls back to
+    the newest SOUND seed; a sound newest run reads GREEN."""
+    plants = tmp_path / "data" / "plants"
+    _plants(plants, 20260901, [_row("P-A", "f"), _row("P-B", "f", final=True),
+                               _row("P-A", "f", trap="leak")], _truth())
+    raised = [dict(_row("P-A", "f"), judgement="RAISED FileNotFoundError: dials", g1_doors={}),
+              dict(_row("P-A", "f", trap="leak"), judgement="RAISED FileNotFoundError: dials", g1_doors={})]
+    _plants(plants, 20260908, raised, _truth())
+    assert newest_complete_seed(str(plants)) == 20260908
+    assert newest_complete_seed(str(plants), sound=True) == 20260901
+    rs = {r.question_id: r for r in plant_weekly_receipts("2026-10-05", repo_root=str(tmp_path), launch=False)}
+    assert rs["HC.plants.harness"].outcome == "ERROR" and "every one of 2 cells RAISED" in rs["HC.plants.harness"].detail
+    assert "FileNotFoundError" in rs["HC.plants.harness"].detail
+    assert "seed 20260901, the newest sound run" in rs["HC.plants.doors"].inputs_note
+    assert rs["HC.plants.doors"].outcome != "GREEN" or "regime_lag" not in rs["HC.plants.doors"].detail
+    # the twin: the newest run judged every cell
+    _plants(plants, 20260915, [_row("P-A", "f"), _row("P-B", "f", final=True),
+                               _row("P-A", "f", trap="leak")], _truth())
+    rs = {r.question_id: r for r in plant_weekly_receipts("2026-10-05", repo_root=str(tmp_path), launch=False)}
+    assert rs["HC.plants.harness"].outcome == "GREEN" and "none raised" in rs["HC.plants.harness"].detail
+    assert "seed 20260915" in rs["HC.plants.doors"].inputs_note
