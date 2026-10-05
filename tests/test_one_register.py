@@ -286,10 +286,10 @@ def test_the_disposition_map_does_not_invent_items(index):
 from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 
 #: MEASURED 2026-10-05, after the second fold (L01: CL-37, CL-38; L02: CL-57,
-#: CL-58, CL-59; the control CL-89), the concurrent session's CL-100, and CL-101/CL-102
+#: CL-58, CL-59; the control CL-89), the concurrent session's CL-100, and CL-101/CL-102/CL-103
 #: logged by this session (the done index's reverted-commit credit; the probe's
-#: comment-stripping write):
-#: 102 fault rows, 7 with a disposition, 95 without.
+#: comment-stripping write; the commit technique that dropped eleven addenda):
+#: 103 fault rows, 7 with a disposition, 96 without.
 #:
 #: **THE UNFOLDED RATCHET CANNOT BE THE WHOLE CHECK, AND A REAL SUITE RUN
 #: PROVED IT THE DAY IT WAS WRITTEN.** It went RED on 2026-10-05 because the
@@ -301,7 +301,7 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: of the two, because logging a fault leaves it alone and undoing a fold
 #: lowers it. Nothing is weakened; the second is strictly stronger for the case
 #: the first was written for.
-UNFOLDED_CL_BASELINE = 95
+UNFOLDED_CL_BASELINE = 96
 
 #: The folded count may only RISE. Raised by a fold, never by a logged fault.
 FOLDED_CL_BASELINE = 7
