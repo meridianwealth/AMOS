@@ -68018,3 +68018,29 @@ Seq row **`L02 CR-PIT-REPLAY`**, tier 1, workstream creation-loop, Order 8 by `t
 RULINGS. One RESOLVED-PROVISIONAL (CL-59's admissibility rule, derived from the row's own text and two records, no number introduced). One DEFAULT IMPLEMENTED AND SURFACED, still Hussain's (CL-59's disposition of the sixteen existing families' replays, routed to `evidence_sizing`'s existing informative-forward rule). None raised newly.
 
 FILES. New: `adaptive_apex/research/pit_replay.py`, `scripts/measure_pit_replay.py`, `artifacts/measure_pit_replay.json`, `scripts/mc_pit_replay.py`, `artifacts/mc_pit_replay.json`, `tests/test_pit_replay.py`, `research/R-CL57-59-pit-replay.md`, `tools/fold_pending/L02_apply_fold.py`. Edited: `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION`), `tests/test_one_register.py` (the ratchet's measured baseline), `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md` (the L02 row, three dated notes, the regenerated Order column) and `05-build/fault-build-order.md` (L02 folded, L03 named).
+## Addendum 582 — THE TWO-LOG REGISTER BREAK-TESTED before anything is built (Hussain, 2026-10-05: "can you break test this approach of fixing and then let me know of the result"): the separation of authority holds in every interleaving; **two writers on ONE file are unsafe on this machine even append-only** — rows are torn AND silently lost — so each side must own its own file, and the estate's existing shared append-only stores carry the same exposure
+
+### 1. THE HARNESS — `scripts/mc_two_log_register.py` (R24 declared; six attacks, naive vs hardened, same draws; five seeds)
+
+| Attack | Naive form | Hardened form |
+|---|---|---|
+| A1 concurrent appends, 4 writers × 400 rows | split writes: ~38% of lines torn | **one shared file, single write per row: 32–59 torn lines AND up to ~400 of 1,600 rows MISSING, on 4 of 5 seeds** · **own file per writer: 1,600 / 1,600 clean, every seed** |
+| A2 render reading mid-append | the attack never produced a partial tail on this filesystem (711 reads) — **inconclusive, not proof**; the hardened reader skips an unterminated last line and flags a torn middle line as K10 | — |
+| A3 two sides minting ids | `max + 1`: **133–137 duplicates of ~290 (47%)** — the addendum-number race reproduced | defect-keyed ids: 0 duplicates; but 9–17 corrupt lines because both still shared one file — A1 again |
+| A4 order dependence, every interleaving of the two logs | last-write-wins gives 2 different states in all 4 scenarios | causal fold (instance numbers, never cross-log timestamps): exactly 1 outcome in every scenario |
+| A5 the agent writes `closed` itself | honoured | ignored; row stays TAKEN, flagged as a VIOLATION |
+| A6 checker reopens; agent proves the OLD instance | closed on the stale proof | CLOSED_WITHOUT_PROOF — the checker's quiet is not credited to a proof of a previous instance; a finding, not a close |
+
+One harness expectation was wrong and corrected in the same run (A5 expected OPEN; TAKEN + violation is the right answer) — recorded so it is not mistaken for a design change.
+
+### 2. WHAT SURVIVES
+
+The design as proposed survives on three conditions the break test made explicit: **(1) one file per writer, never shared** — single-write appends from separate processes on this machine's filesystem tear and LOSE rows; **(2) row ids keyed on the defect, never minted by counting**; **(3) the register is folded causally by instance number, with each verb accepted only from its owner** — order between the logs then cannot change the outcome, the agent cannot close, and a stale proof cannot close a reopened row.
+
+### 3. FOUND ON THE WAY — an existing exposure, routed not fixed
+
+A1 applies to every store in the estate that two PROCESSES append to: `MILESTONE_LEDGER.md` (this session and the concurrent one, both via "a" mode since addendum 539's hardening), `data/health/harness_ledger.jsonl` (the nightly and manual CMD runs), the findings and work-order stores. The hardening of 2026-10-03 removed the read-whole/write-whole clobber; it did not make concurrent appends atomic on Windows. The rate is low because appends there are seconds apart rather than microseconds, which is a property of the schedule, not of the write. Logged as a fault-log row for the owner track; nothing changed here.
+
+RULINGS: none; nothing built.
+
+FILES. New: `scripts/mc_two_log_register.py`, `artifacts/mc_two_log_register.json`.

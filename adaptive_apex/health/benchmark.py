@@ -190,6 +190,7 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-97": "K17",          # a protocol item the reference names, nothing implements
     "CL-98": "K09",          # a ruling no code enforces
     "CL-99": "K03",          # built modules nothing running reaches
+    "CL-100": "K10",         # concurrent appends tear and lose rows: a torn record
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -1,0 +1,84 @@
+{
+ "seed": 3,
+ "a1": {
+  "naive_shared_split_writes": [
+   865,
+   527
+  ],
+  "hardened_shared_single_write": [
+   1292,
+   59
+  ],
+  "hardened_own_files": [
+   1600,
+   0
+  ]
+ },
+ "a2": {
+  "reads": 683,
+  "naive_render_crashed": 0,
+  "hardened_skipped_tail": 0,
+  "hardened_torn_mid": 0
+ },
+ "a3": {
+  "naive_max_plus_one": {
+   "minted": 293,
+   "duplicates": 135,
+   "corrupt_lines": 0
+  },
+  "hardened_keyed": {
+   "minted": 281,
+   "duplicates": 0,
+   "corrupt_lines": 9
+  }
+ },
+ "a4_a6": {
+  "normal": {
+   "naive_distinct_outcomes": 2,
+   "naive_outcomes": [
+    "{\"r1\": \"closed\"}",
+    "{\"r1\": \"proved\"}"
+   ],
+   "hardened_distinct_outcomes": 1,
+   "hardened_outcome": [
+    "{\"r1\": \"CLOSED\"}"
+   ]
+  },
+  "agent_self_close": {
+   "naive_distinct_outcomes": 2,
+   "naive_outcomes": [
+    "{\"r2\": \"closed\"}",
+    "{\"r2\": \"opened\"}"
+   ],
+   "hardened_distinct_outcomes": 1,
+   "hardened_outcome": [
+    "{\"r2\": \"TAKEN +VIOLATION\"}"
+   ]
+  },
+  "stale_proof": {
+   "naive_distinct_outcomes": 2,
+   "naive_outcomes": [
+    "{\"r3\": \"closed\"}",
+    "{\"r3\": \"proved\"}"
+   ],
+   "hardened_distinct_outcomes": 1,
+   "hardened_outcome": [
+    "{\"r3\": \"CLOSED_WITHOUT_PROOF\"}"
+   ]
+  },
+  "reopen_after_close": {
+   "naive_distinct_outcomes": 2,
+   "naive_outcomes": [
+    "{\"r4\": \"proved\"}",
+    "{\"r4\": \"reopened\"}"
+   ],
+   "hardened_distinct_outcomes": 1,
+   "hardened_outcome": [
+    "{\"r4\": \"OPEN\"}"
+   ]
+  }
+ },
+ "fails": [
+  "A1 hardened appends tore lines"
+ ]
+}
