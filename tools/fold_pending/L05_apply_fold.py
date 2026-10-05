@@ -10,11 +10,71 @@ until it found a match, which cannot tell a lost line from a reordered one.
 
     py -3.14 tools/fold_pending/L05_apply_fold.py <path-to-open-items.md> <addendum N>
 """
+import subprocess
 import sys
 from pathlib import Path
 
 path, N = Path(sys.argv[1]), sys.argv[2]
 DATE = "2026-10-05"
+
+
+def _already_dirty(p: Path) -> None:
+    """WHAT DOES THIS FILE ALREADY CARRY AGAINST ITS OWN HEAD?
+
+    ADDED 2026-10-05, after this script's own fold got it wrong (ledger
+    addendum 589's dated note). The survival proof below shows the edit is
+    ADDITIVE against the file AS FOUND, which says nothing about what the file
+    already carried from another session — and the vault commit's message
+    asserted "other sessions' uncommitted work ... left alone" on the strength
+    of the ledger's superset proof, which was run on the wrong file.
+
+    So: print it, before anything is written. The committer then cannot claim
+    a clean file without having read this.
+    """
+    # THE FIRST VERSION OF THIS CHECK REPORTED A FALSE CLEAN, and it was caught
+    # by running it on a scratch copy minutes after it was written: outside a
+    # work tree `git diff` fails, stdout is empty, and empty-stdout was being
+    # read as "unmodified". **SILENCE IS NOT AN EXPLANATION** (R4 clause (b)) —
+    # a check that cannot tell "nothing changed" from "nobody answered" is the
+    # defect it was built to prevent, wearing the fix's clothes. So git must
+    # ANSWER: exit 0, from inside a work tree, or this says UNKNOWN.
+    def _git(*args):
+        try:
+            return subprocess.run(["git", *args], cwd=str(p.parent),
+                                  capture_output=True, text=True,
+                                  encoding="utf-8", errors="replace",
+                                  timeout=30)
+        except (OSError, subprocess.SubprocessError) as exc:   # pragma: no cover
+            print(f"  !! could not run git: {exc}")
+            return None
+
+    probe = _git("rev-parse", "--is-inside-work-tree")
+    if probe is None or probe.returncode != 0 \
+            or (probe.stdout or "").strip() != "true":
+        print(f"  !! {p.name} is NOT inside a git work tree, so what it already "
+              f"carries is UNKNOWN — not clean.")
+        print("  !! do NOT claim a clean file in the commit message.")
+        return
+    out = _git("diff", "--numstat", "HEAD", "--", p.name)
+    if out is None or out.returncode != 0:
+        print(f"  !! git refused to diff {p.name} "
+              f"({(out.stderr or '').strip()[:120] if out else 'no result'}): "
+              f"what it already carries is UNKNOWN — not clean.")
+        print("  !! do NOT claim a clean file in the commit message.")
+        return
+    line = (out.stdout or "").strip()
+    if not line:
+        print(f"  {p.name} is UNMODIFIED against HEAD (git answered): nothing "
+              f"else travels.")
+        return
+    print(f"  {p.name} ALREADY DIFFERS FROM HEAD before this fold: {line}")
+    print("  >> those lines are SOMEONE ELSE'S and will travel in your commit.")
+    print("  >> name them in the commit message. `git diff HEAD -- "
+          f"{p.name} | grep -E '^[+-]\\| '` says which rows.")
+
+
+print(f"pre-flight on {path}:")
+_already_dirty(path)
 mtime_before = path.stat().st_mtime_ns
 text = path.read_text(encoding="utf-8")
 lines = text.split("\n")

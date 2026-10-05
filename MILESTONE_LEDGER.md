@@ -70980,3 +70980,31 @@ FILES. `adaptive_apex/research/robustness_gate.py`,
 `artifacts/measure_door_record.json`, `artifacts/mc_door_record.json`,
 and in the vault, `05-build/open-items.md` (one Seq row, two dated notes) and
 `05-build/fault-build-order.md` (the worksheet).
+
+
+*Dated note, 2026-10-05, same day — A CORRECTION TO THIS SESSION'S OWN VAULT
+COMMIT MESSAGE, recorded here because the ledger is the record and git history
+on a shared tree is not rewritten.* The vault commit `a24e5bd` says *"Only
+these two files are staged ... other sessions' uncommitted work ... deliberately
+left alone."* **That is true of which FILES were staged and NOT true of what
+travelled inside one of them.** `05-build/open-items.md` was already modified in
+that tree before this session touched it, so the commit carries the concurrent
+session's uncommitted register work: the Seq row **`I56 HC-COMPONENT-VET`** and
+the fault row **`CL-104`**, plus the `Order`-column renumbering their insertion
+caused across 24 other rows (`register_order.py --write` derives that column, so
+the renumber is generated, not authored). Their `CL_DISPOSITION` entry for
+`CL-104` was already committed in this repo and is not this commit's.
+
+The handover for this programme names this exact failure — *"Expect the other
+session's uncommitted work to travel in your commit: say so plainly in the
+message and name what of it is theirs — a commit message that overstates its own
+check is the defect addendum 584's dated note corrected."* It was stated for the
+LEDGER and the check I ran was the ledger's: 281 added lines, all mine, no other
+session's ledger work travelling, which is why the repo commit `6b7c522`'s claim
+stands as written. **The check was not run on the vault file, and the message
+asserted the conclusion anyway.** The gap is that the ledger has a superset
+proof and the register has none; `tools/fold_pending/L05_apply_fold.py` proves
+its own edit is additive against the file AS IT FOUND IT, which says nothing
+about what that file already carried against HEAD. A register-side
+`git diff HEAD` before staging is the missing step, and it belongs in the fold
+drill rather than in a session's diligence — logged for the next cluster.
