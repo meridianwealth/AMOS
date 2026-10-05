@@ -207,6 +207,38 @@ def main() -> int:
     if inv.returncode != 0:
         return 1
 
+    # Phase 1b (CR-049, 2026-10-04): the INTERESTING WITNESS. Every
+    # law-bearing identity must be demonstrably capable of failing, proved by
+    # a planted fault. Without it the phase above reports "every APPLICABLE
+    # identity holds" over identities that did not evaluate — measured 4 of
+    # 11 on the live L, carrying law 8, law 10 and CR-006's bound — and a
+    # reader takes that for "the laws hold".
+    #
+    # THE RULING ON CR-049, and what it is NOT. A law being UNEVALUATED stays
+    # a WARNING (option A), because Beer et al. (FMSD 2001) establish that
+    # vacuity warns rather than failing, and option C would couple this gate
+    # to ruling 2 on `universe`, which is blocked. What goes RED here is a law
+    # check that is BROKEN or UNWITNESSED — a predicate that can no longer
+    # fail, or one with no fault written. Those are defects in the checker,
+    # not properties of today's data, and neither waits on a ruling.
+    wit = os.path.join(os.path.dirname(here), "verify", "identity_witness.py")
+    if os.path.exists(wit):
+        w = subprocess.run([sys.executable, wit], capture_output=True,
+                           text=True)
+        if w.returncode != 0:
+            # Print the harness's own words; it names which identity and why.
+            sys.stdout.write(w.stdout)
+            sys.stdout.write(w.stderr[:400])
+            print("CHECK RED — a law-bearing identity is not demonstrably "
+                  "capable of failing (CR-049). An unevaluated law is a "
+                  "warning; an unwitnessable one is a defect.")
+            return 1
+        # On success say only the one line that matters, so the gate's output
+        # does not grow a second full report.
+        for line in w.stdout.splitlines():
+            if line.startswith("WITNESSED ") or "WITNESS GREEN" in line:
+                print("  " + line.strip())
+
     # Phase 2 (GAP CLOSURE): the clean adversarial replay is BLOCKING —
     # recorded inputs must replay deterministically. (Mutation cases run
     # as the chaos-suite extension, non-blocking here.)
