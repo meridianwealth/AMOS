@@ -49,7 +49,10 @@ def test_a_door_with_one_state_across_every_cell_is_dead_and_amber(tmp_path):
     assert t["power"] == {"DRIFT@1.0": (1, 1), "NULL": (0, 1), "TREND": (0, 1)}
     rs = {r.question_id: r for r in receipts_from_tally("2026-10-03", t)}
     assert rs["HC.plants.doors"].outcome == "AMBER" and "regime_lag" in rs["HC.plants.doors"].detail
-    assert rs["HC.plants.power"].outcome == "AMBER" and "H2's 0.80" in rs["HC.plants.power"].detail
+    # I49 (2026-10-05): one TREND cell cannot show a shortfall against the
+    # first door's ceiling, and DRIFT is buy-and-hold's class — not counted
+    assert rs["HC.plants.power"].outcome == "GREEN" and "H2's 0.80" in rs["HC.plants.power"].detail
+    assert "DRIFT@1.0 1/1" in rs["HC.plants.power"].detail and "not counted" in rs["HC.plants.power"].detail
     # the leak lifted one of two pairs: not a majority, GREEN, pass-rate shift printed
     assert rs["HC.plants.leak"].outcome == "GREEN" and "1/2 pairs" in rs["HC.plants.leak"].detail
     assert "pass-rate shift +0" in rs["HC.plants.leak"].detail
@@ -123,3 +126,38 @@ def test_a_run_whose_every_cell_raised_is_a_broken_harness_not_a_vacuous_green(t
     rs = {r.question_id: r for r in plant_weekly_receipts("2026-10-05", repo_root=str(tmp_path), launch=False)}
     assert rs["HC.plants.harness"].outcome == "GREEN" and "none raised" in rs["HC.plants.harness"].detail
     assert "seed 20260915" in rs["HC.plants.doors"].inputs_note
+
+
+# ---- I49 (2026-10-05; research/R-I49-power-line.md): the power line grades
+# the class a timing family is FOR against what MinTRL itself would pass at the
+# development length, never DRIFT against H2's bare 0.80 — two-way.
+
+def test_trend_far_below_the_first_doors_ceiling_is_amber():
+    from adaptive_apex.health.plant_weekly import power_receipt
+    t = {"power": {"TREND": (0, 24), "NULL": (0, 24), "DRIFT@0.25": (0, 12)}}
+    r = power_receipt("2026-10-05", t, "n")
+    assert r.outcome == "AMBER" and "POWER LOST BEYOND THE SIGNIFICANCE DOOR" in r.detail
+    assert "ceiling 0.57" in r.detail
+
+
+def test_trend_at_its_ceiling_with_drift_failing_is_green():
+    from adaptive_apex.health.plant_weekly import power_receipt
+    # the old line read this AMBER ("best DRIFT pass rate 0.00"); a timing
+    # family failing buy-and-hold's class is the gate working
+    t = {"power": {"TREND": (14, 24), "NULL": (1, 24), "DRIFT@1.0": (0, 12)}}
+    r = power_receipt("2026-10-05", t, "n")
+    assert r.outcome == "GREEN" and "DRIFT@1.0 0/12" in r.detail
+
+
+def test_null_passing_beyond_its_band_is_amber_even_with_trend_healthy():
+    from adaptive_apex.health.plant_weekly import power_receipt
+    t = {"power": {"TREND": (14, 24), "NULL": (8, 24)}}
+    r = power_receipt("2026-10-05", t, "n")
+    assert r.outcome == "AMBER" and "NULL FALSE PASS" in r.detail
+
+
+def test_the_ceiling_matches_the_simulated_power_ceiling():
+    from adaptive_apex.health.plant_weekly import first_door_ceiling
+    # scripts/mc_gate_power_ceiling.py measured 0.98 at Sharpe 1.0, 0.57 at 0.5
+    assert abs(first_door_ceiling(1.0, 3300) - 0.98) < 0.01
+    assert abs(first_door_ceiling(0.5, 3300) - 0.57) < 0.01

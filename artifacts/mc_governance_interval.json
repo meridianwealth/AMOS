@@ -1,0 +1,103 @@
+[
+ {
+  "seed": 20261005,
+  "worlds": 300,
+  "plants": {},
+  "results": {
+   "RULE": {
+    "hidden": 0.0,
+    "false_waiting": 0.0,
+    "lists_waiting": 1.0
+   },
+   "SENTENCE": {
+    "hidden": 0.588,
+    "false_waiting": 0.0
+   },
+   "SITTING": {
+    "carries_waiting": 0.052
+   }
+  }
+ },
+ {
+  "seed": 20261005,
+  "worlds": 300,
+  "plants": {
+   "waiting_nouns": false
+  },
+  "results": {
+   "RULE": {
+    "hidden": 0.0,
+    "false_waiting": 0.0,
+    "lists_waiting": 1.0
+   },
+   "SENTENCE": {
+    "hidden": 0.0,
+    "false_waiting": 0.0
+   },
+   "SITTING": {
+    "carries_waiting": 0.053
+   }
+  }
+ },
+ {
+  "seed": 20261005,
+  "worlds": 300,
+  "plants": {
+   "all_raised": true
+  },
+  "results": {
+   "RULE": {
+    "hidden": 0.0,
+    "false_waiting": 0.0,
+    "lists_waiting": 1.0
+   },
+   "SENTENCE": {
+    "hidden": 0.58,
+    "false_waiting": 0.0
+   },
+   "SITTING": {
+    "carries_waiting": 0.709
+   }
+  }
+ },
+ {
+  "seed": 20261005,
+  "worlds": 300,
+  "plants": {
+   "all_raised": true
+  },
+  "results": {
+   "RULE": {
+    "hidden": 0.0,
+    "false_waiting": 0.0,
+    "lists_waiting": 1.0
+   },
+   "SENTENCE": {
+    "hidden": 0.594,
+    "false_waiting": 0.0
+   },
+   "SITTING": {
+    "carries_waiting": 1.0
+   }
+  }
+ },
+ {
+  "seed": 20261005,
+  "worlds": 300,
+  "plants": {},
+  "results": {
+   "RULE": {
+    "hidden": 0.0,
+    "false_waiting": 0.0,
+    "lists_waiting": 1.0
+   },
+   "SENTENCE": {
+    "hidden": 0.588,
+    "false_waiting": 0.0
+   },
+   "SITTING": {
+    "carries_waiting": 0.052
+   }
+  }
+ }
+]

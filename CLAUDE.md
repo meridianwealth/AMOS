@@ -773,3 +773,10 @@ ledger addenda 583–587):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **I am taking a register row — how is it built, and who closes it?** | `FIX_DRILL.md` at the repo root — the one copy of the drill, every step leaving an artefact; `scripts/fix_loop.py` is the builder's only writer and REFUSES a proof without the diagnosis (with an alternative), the fix contract, a conforming research note and, where required, an agreeing blind read by another session; the nightly checker (`adaptive_apex/health/fix_loop.py`, `adaptive_apex/health/fix_judgement.py`) opens rows, closes them after three GREEN run days, scores the contract, and audits the record. The builder never closes a row |
+
+*Dated addition, 2026-10-05 (append, not a table edit; ledger addendum
+593):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **Which self-resolved rulings wait on Hussain's confirm, how long, and can his sitting even SEE them?** | `adaptive_apex/health/governance_interval.py` — read from each provisional's OWN record (the closure build order's R-ids, the ledger's self-resolving RULINGS paragraphs), settled only by his ticket in the sitting's ledger or a past-tense confirm that governs the id; the nightly receipt `HC.governance.interval` (shadow until a sitting answers one). The sitting itself is `adaptive_apex/alerts/rulings.py`, and what it cannot see is fault-log CL-105 — the routing is his to rule, not this tool's to fix |

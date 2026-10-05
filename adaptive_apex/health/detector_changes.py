@@ -468,7 +468,9 @@ CHANGES: Tuple[Registered, ...] = (
            "at full strength", "weekly, fresh seed, detached; a three-state "
            "door tally, power against H2's 0.80, the level criterion for the "
            "leak"),
-        ("HC.plants.doors", "HC.plants.power", "HC.plants.leak",
+        # HC.plants.power moved to I49 on 2026-10-05: the question changed
+        # (R-I49 — DRIFT against H2's bare 0.80 was mis-specified)
+        ("HC.plants.doors", "HC.plants.leak",
          "HC.plants.harness"), (), 0,
         (True, "the 2026-09-30 run read through the tally: regime_lag a dead "
                "door (PASSED on all 96 honest cells, CL-03), power 0.00 on "
@@ -679,6 +681,54 @@ CHANGES: Tuple[Registered, ...] = (
         prospective_by_hand=(True, "both plants RED; the first collision plant "
                                    "MISSED and found the rule's second source of "
                                    "precision (refusing 'no name' as 'absent')"),
+        can_shadow=True),
+    Registered(
+        _c("I49", "planted power against the first door's ceiling",
+           "the weekly power receipt read 'best DRIFT pass rate 0.00 against "
+           "H2's 0.80' — DRIFT is buy-and-hold's class, which KC1/KC2 measure "
+           "against, and H2 owes power only at MinTRL lengths",
+           "HC.plants.power: TREND's pass rate against the MinTRL door's "
+           "analytic ceiling at the development length (2-sigma floor); NULL "
+           "against a 5% band; DRIFT and DECAY listed, not counted"),
+        ("HC.plants.power",), (), 25,
+        (True, "on the newest complete seed: TREND 0/24 against a ceiling of "
+               "0.57 reads AMBER — power lost beyond the significance door, "
+               "the CL-13/CL-65 finding I50 points at"),
+        (True, "tests/test_health_plant_weekly.py: TREND at its ceiling with "
+               "DRIFT failing reads GREEN (the old line read it AMBER); one "
+               "cell cannot show a shortfall and reads GREEN"),
+        (True, "one receipt a week, replacing the old one"),
+        adjacent_by_hand=(True, "the analytic ceiling matches "
+                                "scripts/mc_gate_power_ceiling.py's simulated "
+                                "0.98 at Sharpe 1.0 and 0.57 at 0.5"),
+        prospective_by_hand=(True, "NULL beyond its band reads AMBER with TREND "
+                                   "healthy; the planted shortfall reads AMBER, "
+                                   "its at-ceiling twin GREEN"),
+        can_shadow=True),
+    Registered(
+        _c("I52", "provisional rulings in front of the sitting",
+           "CL-93: R-1..R-24 self-resolved 2026-10-02/03 waited with nothing "
+           "reporting it; measured 2026-10-05, the sitting's queue carried none "
+           "of them (its ledger reader needs 'raised'; the build order is unread)",
+           "HC.governance.interval: each provisional from its own record with "
+           "its age; AMBER where one awaiting confirm is invisible to the sitting; "
+           "overturn rate from the sitting's tickets, UNMEASURED at none"),
+        ("HC.governance.interval",), (), 25,
+        (True, "on the live records: 24 of 25 waiting provisionals invisible "
+               "(R-1..R-22 less the withdrawn R-6, R-24, addendum 592); 581 the "
+               "one the sitting carries; hand-checked against addendum 571's "
+               "'R-1..R-24 still await confirm' and 561's R-23 ruling"),
+        (True, "tests/test_governance_interval.py: a confirmed ruling, a "
+               "withdrawn one, a reference and 'none self-resolved' are not "
+               "waiting; a provisional the queue mentions reads GREEN"),
+        (True, "one receipt a night; it names ids, it files nothing in shadow"),
+        adjacent_by_hand=(True, "scripts/mc_governance_interval.py: the "
+                                "governing-reference rule against the sentence "
+                                "rule and the sitting's own reader on generated "
+                                "records"),
+        prospective_by_hand=(False, "no sitting has yet answered a provisional, "
+                                    "so whether naming them gets them sat is "
+                                    "unrecorded — shadow until it is"),
         can_shadow=True),
 )
 

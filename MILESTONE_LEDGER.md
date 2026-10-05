@@ -71344,3 +71344,157 @@ commit, because the concurrent session took 590 for `I56 HC-COMPONENT-VET`. The
 two rows of mine that cited it were re-pointed individually, with an assertion
 that no other row's `590` moved — a whole-file replace of that number corrupted
 six of the other session's rows once before.
+## Addendum 592 — `I49 HC-HARNESS-REPAIR`, the power half (CL-91): the weekly power receipt graded buy-and-hold's class against a bar the spec does not owe at this length — it now grades TREND against what the significance door itself would pass, and it still reads AMBER, for a true reason (2026-10-05)
+
+### 1. THE DEFECT, AND WHAT IT WAS BUILT UNDER
+
+`HC.plants.power` read *"best DRIFT pass rate 0.00 against H2's 0.80"*,
+AMBER, every week. CL-91 (filed under addendum 567's correction) is the
+record: DRIFT is, in the harness author's words, a premium a long holder
+owns, and KC1/KC2 measure a candidate AGAINST buy-and-hold, so a timing family
+MUST fail it; and H2 owes 0.80 "at MinTRL lengths", which 3,300 bars are not
+for the weaker plants. The receipt would have read AMBER on a perfect estate.
+Built under Hussain's standing instruction of 2026-10-05 for health-checker
+upgrades this session; the row's ruling ("the planted strengths and where
+power is owed") is **self-ruled and marked as such** (§4).
+
+### 2. WHAT WAS BUILT
+
+`adaptive_apex/health/plant_weekly.py` `power_receipt`: TREND's pass rate
+against the first door's analytic ceiling Φ(SR·√L − z₉₅) at the development
+length (3,300 bars), with a capture of 0.5 (**chosen a priori**: a follower
+lagging a quarter of each ~120-bar regime keeps half the mean) and a 2σ
+binomial floor; NULL against a 5% band with its 2σ allowance; DRIFT and DECAY
+listed with the reason each is not a power class, never counted. AMBER names
+the shortfall as *POWER LOST BEYOND THE SIGNIFICANCE DOOR* — the other doors
+refusing edges MinTRL would admit — and routes it to I50, not to a door.
+`adaptive_apex/health/detector_changes.py`: `HC.plants.power` moved from I23
+to a new registered change I49 (the question changed); the gate adopts it;
+no question unclaimed.
+
+### 3. RESULT ON THE ESTATE
+
+The newest complete seed: **TREND 0/24 against a ceiling of 0.57 (floor
+0.36)** — AMBER. The verdict does not hang on the a-priori capture: the floor
+at n = 24 stays above zero for any capture ≥ 0.2. This is the evidence
+CL-13 / CL-65 (I50) lacked in this form: the full gate set passes none of a
+class whose first door alone would pass more than half. Whether that refusal
+is right is I50's ruling (the SESOI and cost ratio), and the contrary source
+(Harvey & Liu 2015: a multiple-testing door below the single-test ceiling can
+be legitimate) is why the receipt says SIGNAL, not BROKEN.
+
+### 4. BREAK TESTS, AND A CORRECTION THEY FOUND (`research/R-I49-power-line.md`, three legs, Agreement, six drill sections)
+
+The repair does not lower the bar until it passes (still AMBER on the live
+seed); a single cell cannot read a shortfall (the old pin re-pinned by
+function identity, GREEN with DRIFT "not counted"); NULL beyond its band
+reads AMBER with TREND healthy; the analytic ceiling reproduces
+`scripts/mc_gate_power_ceiling.py`'s 0.98 at SR 1.0 and 0.57 at 0.5 to 0.01.
+**Reconciling the analytic leg against the simulation found a misread in
+R-I48 §5**: "a real follower (c ≈ 0.5) at power ≈ 0.33" read the SR 0.5
+column; in that simulation c is time in the market, so S = 1.0, c = 0.5
+reads 0.82 in its own table. The conclusion it supported stands on the 0.25
+and 0.5 columns; the sentence does not. Dated correction appended to R-I48.
+**Planted strengths NOT re-ruled** — the receipt reads the instrument at its
+own strengths honestly, so the §46.3 repair the row anticipated is not needed.
+
+### 5. A LOOSE END OF MINE, CLOSED
+
+Addendum 590 said *"Register: I56 BUILT"*, and the row still read OPEN.
+Settled today: I56 BUILT 2026-10-05 with its files named, its Item cut to the
+one-line limit, the Order column regenerated (`tools/register_order.py
+--write`, which wrote CRLF over an LF file — restored to LF; the diff is three
+rows plus the derived Order cells, checked against a pre-edit copy).
+
+### 6. WHAT STAYS OPEN
+
+I49 stays OPEN on its crash half only: the harness scratch root lacks the
+dials file `scripts/loop_background.py` reads (192/192 cells raised on seed
+20261004) — the creation track's file; `HC.plants.harness` names it ERROR
+until fixed.
+
+SUITE: tests/test_health_plant_weekly.py 6 collected before, 10 after (+4,
+two-way); full suite recorded in the commit.
+
+RULINGS: one self-ruled under the standing instruction of §1 — where H2's power is owed (the first door's ceiling at the development length, on TREND) — marked for Hussain's confirm.
+
+FILES. New: `research/R-I49-power-line.md`. Edited:
+`adaptive_apex/health/plant_weekly.py` (`power_receipt`, `first_door_ceiling`),
+`adaptive_apex/health/detector_changes.py` (I49), `tests/test_health_plant_weekly.py`,
+`research/R-I48-gate-floor-and-calibration.md` (dated correction),
+`amos_health_checker_v10.yaml`. Register: I49 narrowed to the crash half;
+I56 BUILT; CL-91 FIXED.
+## Addendum 593 — `I52 HC-GOV-INTERVAL`, the age receipt (CL-93): 24 of 25 self-resolved rulings awaiting Hussain's confirm have NEVER REACHED HIS SITTING — the queue reads only lines that say "raised" and never opens the file the R-rulings live in (2026-10-05)
+
+### 1. THE DEFECT
+
+CL-93 said provisional self-resolutions age "with nothing reporting it", and
+gave as evidence *"the sitting presents every item"*. Measured today, it
+does not: the sitting's queue (`adaptive_apex/alerts/rulings.py`, 62 items)
+carries **none of R-1..R-24**. Its ledger reader requires a RULINGS line to
+say "raised" and drops one that begins "none"; the R-rulings live in vault
+`05-build/health-checker-closure-build-order.md` §6, which it never opens.
+R-GOV (`research/R-GOV-delegation-interval.md` §6) named the receipt as the
+one thing to build; built under Hussain's standing instruction of 2026-10-05
+for health-checker upgrades.
+
+### 2. WHAT WAS BUILT
+
+`adaptive_apex/health/governance_interval.py`: the provisionals read from
+their OWN records — the R-ids the build order defines, dated by the section
+that names each, a withdrawn one dropped; and the ledger addenda whose
+RULINGS paragraph MAKES a self-resolution (not one that refers to an R-id,
+nor "none self-resolved"). Settled by the owner's ticket (the sitting's own
+ledger) or by a later past-tense confirm that GOVERNS the id. One receipt,
+`HC.governance.interval`, nightly at step 6s of `scripts/run_health_checker.py`,
+in SHADOW (H68: the prospective check fails honestly — no sitting has
+answered a provisional yet): AMBER where a waiting provisional is invisible
+to the sitting — no number decides it; the age is reported, never
+thresholded. Overturn rate from tickets, UNMEASURED at none. HALT-class leg
+SKIPPED and named (X24 unratified); cap K unruled (X24).
+
+### 3. RESULT ON THE ESTATE
+
+*24 of 25 provisionals awaiting confirm are INVISIBLE to the sitting (oldest
+3 days)*: R-1..R-22 less the withdrawn R-6 (R-6b in its place), R-24, and
+addendum 592's own self-ruling; addendum 581 is the one the sitting carries.
+Hand-checked against addendum 571 (*"R-1..R-24 still await confirm"*) and
+561 (R-23 ruled by Hussain, so not a self-resolution).
+
+### 4. BREAK TESTS (`research/R-I52-governance-interval.md`, three legs, Agreement, six drill sections)
+
+Four rules broke on the live record before they were trusted — **the first
+confirm rule hid R-18 and R-24** (the noun "his confirm"; "proposed for
+confirm"), the sentence-level match read 561's R-23 ruling as confirming
+R-24, a one-line read counted 506's wrapped R-20 twice, and "R-6 withdrawn
+for R-6b" withdrew the successor. Each fixed by its cause and planted two-way
+in `tests/test_governance_interval.py` (9). `scripts/mc_governance_interval.py`
+(R24, both plants RED), 300 records × 25 provisionals: the rule hides 0.00
+of waiting provisionals where the first form hid 0.59; **the sitting carries
+0.05**. **The second plant MISSED first** — with every line saying "raised"
+the sitting still carried 0.71, because "none raised. Self-resolved …"
+(506's form) fails its "starts with none" filter: **a second blind spot**.
+
+### 5. WHAT WAS NOT BUILT, AND WHY
+
+Routing the provisionals into the sitting changes what is sent to Hussain's
+phone — an external send, on X24's proposed HALT list — and the contrary
+source (Parasuraman & Manzey 2010, automation complacency; measured in
+R-GOV2's `mc_ai_governance_compare.py`) says 24 items dumped on one sitting
+invite a one-tap batch accept. Filed as fault-log **CL-105** with the remedy
+proposed; Hussain's to route. CL-93's evidence sentence struck in place with
+a dated note.
+
+SUITE: tests/test_governance_interval.py new (9 collected, 9 passed); full
+suite recorded in the commit.
+
+RULINGS: none raised. One choice made a priori and stated — a confirm governs the nearest reference within 80 characters (the planted forms and the live record both inside it); no number in a decision path.
+
+FILES. New: `adaptive_apex/health/governance_interval.py`,
+`tests/test_governance_interval.py`, `scripts/mc_governance_interval.py`,
+`artifacts/mc_governance_interval.json`, `research/R-I52-governance-interval.md`.
+Edited: `scripts/run_health_checker.py` (6s),
+`adaptive_apex/health/detector_changes.py` (I52, shadow),
+`adaptive_apex/health/benchmark.py` (CL-105), `amos_health_checker_v10.yaml`,
+`CLAUDE.md` (one dated pointer). Register: I52 age half built, OPEN on X24;
+CL-93 evidence struck and noted; CL-105 filed.

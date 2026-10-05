@@ -1,0 +1,296 @@
+"""I52 HC-GOV-INTERVAL — how long each self-resolved ruling has waited for
+the owner, and whether the owner's sitting can even SEE it (CL-93).
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** Since 2026-10-02 rulings have been
+self-resolved under delegation and "listed for the sitting"
+(research/R-GOV-delegation-interval.md §5). Nothing reports how long they
+have waited, and — measured 2026-10-05 — the sitting cannot see most of them:
+`adaptive_apex/alerts/rulings.py` reads a ledger RULINGS line only when it
+says "raised", and reads the closure build order not at all, so R-1..R-24
+and the self-ruled lines of addenda 506 and 592 reach no queue. CL-93's
+evidence said "the sitting presents every item"; for these it presents none.
+Two misreadings (addenda 561, 567) were caught by the owner's questions, not
+by the structure — which is what a sitting is for, and what an invisible
+provisional cannot get.
+
+**WHAT THIS DOES.** Enumerates the provisionals from their OWN records — the
+R-ids defined in vault `05-build/health-checker-closure-build-order.md`
+(whose §6 says every one "reads as self-resolved until his confirm"), and the
+ledger addenda whose RULINGS line MAKES a self-resolution (self-ruled,
+self-resolved, provisionally applied, RESOLVED-PROVISIONAL — not one that
+only refers to an earlier one, nor "none self-resolved"). Each is dated by
+its own record (the section's "dated addition", the addendum's header). A
+provisional is SETTLED by the owner's ticket on it (the sitting's own ledger)
+or by a later ledger sentence that names it with a confirm or ratify verb and
+no waiting word. One receipt, `HC.governance.interval`, in SHADOW (H68: no
+sitting has yet scored a provisional, so the question has no prospective
+record):
+
+  AMBER  some provisional awaiting confirm is INVISIBLE to the sitting — the
+         sitting's queue neither carries it nor mentions it, and no ticket
+         settles it. No number decides this: invisibility is the defect,
+         and the age is REPORTED, never thresholded.
+  GREEN  every waiting provisional is in front of the sitting.
+
+It also states the overturn rate (tickets on provisionals answered OTHER, of
+those answered) — UNMEASURED while none is answered, never 0 (R4 clause c) —
+and the leg it cannot grade yet: a HALT-class act taken without a ruling
+needs the HALT list, which is X24's and unratified, so that leg is SKIPPED
+and named.
+
+**WHAT IT DOES NOT DO.** It does not add anything to the sitting's queue:
+the sitting sends to the owner's phone, and an external send is on the
+proposed HALT list (X24), so routing the invisible ones is filed, not built.
+It does not decide whether a self-resolution was right. It does not write
+the register (HC-39d).
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import os
+import re
+from dataclasses import dataclass
+from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
+
+from .ledger import CheckReceipt
+
+QUESTION = "HC.governance.interval"
+COMPONENT = (50, "Harness itself")      # the estate's governance of its own build, as fix_loop's receipts
+
+
+def _receipt(run_on: str, outcome: str, note: str, detail: str) -> CheckReceipt:
+    return CheckReceipt(run_on=run_on, checker="CAPABILITY", component_no=COMPONENT[0],
+                        component_label=COMPONENT[1], question_id=QUESTION, outcome=outcome,
+                        seed=None, inputs_note=note, detail=detail)
+DEFAULT_VAULT = os.path.join(os.path.expanduser("~"), "Documents", "AMOS-vault")
+BUILD_ORDER_REL = os.path.join("05-build", "health-checker-closure-build-order.md")
+LEDGER_FROM = 500        # the delegation chain began at 498/501 (2026-10-02); the sitting reads from the same
+
+_RID = re.compile(r"(?<![\w-])R-(\d+)(b?)(?![\w-])")
+_RANGE = re.compile(r"(?<![\w-])R-(\d+)\s*(?:\.\.|–|—|-|to)\s*R-(\d+)(?![\w-])")
+_DATED = re.compile(r"dated addition,\s*(\d{4}-\d{2}-\d{2})", re.I)
+_OPENED = re.compile(r"\bOpened (\d{4}-\d{2}-\d{2})")
+_ISO = re.compile(r"\d{4}-\d{2}-\d{2}")
+_WITHDRAWN = re.compile(r"\bwithdrawn\b", re.I)
+_MADE = re.compile(r"self[- ](ruled|resolved)|provisionally applied|RESOLVED-PROVISIONAL", re.I)
+_NEGATED = re.compile(r"\bnone\b[^.;]{0,20}\bself[- ]resolved", re.I)
+#: past tense only: "his confirm" and "proposed for confirm" are the WAITING
+#: noun (both on the live ledger, at R-18 and R-24, and both read as settled
+#: by the first form of this rule — the dangerous direction, hiding a ruling
+#: that waits)
+_CONFIRM = re.compile(r"\b(confirmed|ratified)\b|\bRESOLVED \(Hussain", re.I)
+_WAITING = re.compile(r"\b(await\w*|pending|still|until|unsat|queued|not yet|unconfirmed|unratified|to be)\b", re.I)
+#: the whole RULINGS paragraph, not its first line: addendum 506's wraps and
+#: names R-20 on its second line, which a one-line read counted twice
+_RULINGS_LINE = re.compile(r"^RULINGS[.:]\s*(.*?)(?:\n\s*\n|\Z)", re.M | re.I | re.S)
+_HEADER = re.compile(r"^## Addendum (\d+)", re.M)
+
+
+@dataclass(frozen=True)
+class Provisional:
+    id: str              # "R-7", "R-6b", or "ADD-592"
+    source: str          # "build_order" | "ledger"
+    made_on: Optional[str]
+    text: str
+
+
+def _ids_in(text: str) -> Set[str]:
+    """Every R-id named in ``text``, ranges expanded ("R-1..R-24")."""
+    out = {f"R-{m.group(1)}{m.group(2)}" for m in _RID.finditer(text)}
+    for m in _RANGE.finditer(text):
+        a, b = int(m.group(1)), int(m.group(2))
+        if 0 < a <= b <= a + 100:
+            out.update(f"R-{k}" for k in range(a, b + 1))
+    return out
+
+
+def build_order_provisionals(text: str) -> List[Provisional]:
+    """The R-ids the closure build order DEFINES, dated by the section that
+    first names each; a withdrawn one is left out (it is not awaiting)."""
+    opened = _OPENED.search(text)
+    date = opened.group(1) if opened else None
+    first: Dict[str, Tuple[Optional[str], str]] = {}
+    for para in re.split(r"\n\s*\n", text):
+        h = _DATED.search(para) if para.lstrip().startswith("#") else None
+        if h:
+            date = h.group(1)
+        for m in _RID.finditer(para):
+            rid = f"R-{m.group(1)}{m.group(2)}"
+            if rid not in first:
+                first[rid] = (date, para.strip()[:300])
+    out = []
+    for rid, (d, para) in first.items():
+        # the id BEFORE the word is the one withdrawn: "R-6 withdrawn for R-6b"
+        # withdraws R-6 and names its successor
+        withdrawn = re.search(re.escape(rid) + r"(?![\w-])[^.]{0,40}" + _WITHDRAWN.pattern, text, re.I)
+        if not withdrawn:
+            out.append(Provisional(rid, "build_order", d, para))
+    return sorted(out, key=lambda p: (int(re.sub(r"\D", "", p.id)), p.id))
+
+
+def _addenda(ledger_text: str) -> List[Tuple[int, str]]:
+    parts = _HEADER.split(ledger_text)
+    return [(int(parts[i]), parts[i + 1]) for i in range(1, len(parts) - 1, 2)]
+
+
+def _addendum_date(body: str) -> Optional[str]:
+    head = "\n".join(body.strip().splitlines()[:3])
+    m = _ISO.search(head)
+    return m.group(0) if m else None
+
+
+def ledger_provisionals(ledger_text: str, known_ids: Iterable[str] = ()) -> List[Provisional]:
+    """Addenda whose RULINGS line MAKES a self-resolution. A line that names
+    an R-id the build order already defines is a reference to it, not a
+    second provisional."""
+    known = set(known_ids)
+    out = []
+    for n, body in _addenda(ledger_text):
+        if n < LEDGER_FROM:
+            continue
+        m = _RULINGS_LINE.search(body)
+        if not m:
+            continue
+        line = " ".join(m.group(1).split())
+        if not _MADE.search(line) or _NEGATED.search(line):
+            continue
+        if _ids_in(line) & known:
+            continue
+        out.append(Provisional(f"ADD-{n}", "ledger", _addendum_date(body), line[:300]))
+    return out
+
+
+#: how far before a confirm verb the thing it confirms may stand
+GOVERN_CHARS = 80
+_ADD_REF = re.compile(r"\baddendum (\d+)\b", re.I)
+
+
+def _governed(window: str, ledger: bool) -> Set[str]:
+    """The ids a confirm verb at the END of ``window`` governs: the NEAREST
+    reference before it (a range counts as one reference). "RULING R-23
+    RESOLVED … under R-24" confirms R-23 and not R-24 — the live case that
+    showed a sentence-level match is too coarse."""
+    if ledger:
+        refs = list(_ADD_REF.finditer(window))
+        return {f"ADD-{refs[-1].group(1)}"} if refs else set()
+    spans = [(m.start(), m.end()) for m in _RANGE.finditer(window)]
+    spans += [(m.start(), m.end()) for m in _RID.finditer(window)
+              if not any(a <= m.start() < b for a, b in spans)]
+    if not spans:
+        return set()
+    a, b = max(spans)
+    return _ids_in(window[a:b])
+
+
+def confirmed_in_ledger(ledger_text: str, p: Provisional) -> bool:
+    """A later sentence confirms it: a past-tense confirm verb whose nearest
+    preceding reference (within GOVERN_CHARS) is this provisional, in a
+    sentence with no waiting word."""
+    after = ledger_text
+    if p.source == "ledger":
+        n = int(p.id.split("-")[1])
+        after = "".join(body for k, body in _addenda(ledger_text) if k > n)
+    for sentence in re.split(r"(?<=[.;])\s+|\n", after):
+        if _WAITING.search(sentence):
+            continue
+        for v in _CONFIRM.finditer(sentence):
+            window = sentence[max(0, v.start() - GOVERN_CHARS):v.start()]
+            if p.id in _governed(window, p.source == "ledger"):
+                return True
+    return False
+
+
+def _ticket_state(tickets: Sequence[dict], pid: str) -> Optional[str]:
+    """The newest disposition on this provisional, by item id or by the
+    ticket's own text naming it; None if never answered."""
+    state = None
+    for t in tickets:
+        if t.get("kind") != "ticket":
+            continue
+        text = " ".join(str(t.get(k) or "") for k in ("item", "title", "waits_on", "formulation"))
+        named = t.get("item") == pid or (pid.startswith("R-") and pid in _ids_in(text))
+        if named:
+            state = t.get("disposition")
+    return state
+
+
+def _visible(queue_items: Sequence[object], pid: str) -> bool:
+    for it in queue_items:
+        if getattr(it, "id", None) == pid:
+            return True
+        text = " ".join(str(getattr(it, k, "") or "") for k in ("title", "waits_on", "proposed"))
+        if pid.startswith("R-") and pid in _ids_in(text):
+            return True
+    return False
+
+
+def _age(made_on: Optional[str], run_on: str) -> Optional[int]:
+    if not made_on:
+        return None
+    return (_dt.date.fromisoformat(run_on) - _dt.date.fromisoformat(made_on)).days
+
+
+def assess(run_on: str, *, build_order_text: str, ledger_text: str,
+           queue_items: Sequence[object], tickets: Sequence[dict]) -> dict:
+    bo = build_order_provisionals(build_order_text)
+    led = ledger_provisionals(ledger_text, [p.id for p in bo])
+    rows = []
+    for p in bo + led:
+        state = _ticket_state(tickets, p.id)
+        settled = state in ("ACCEPT_DEFAULT", "OTHER", "ALREADY_RULED", "SESSION") \
+            or confirmed_in_ledger(ledger_text, p)
+        rows.append({"id": p.id, "source": p.source, "made_on": p.made_on,
+                     "age_days": _age(p.made_on, run_on), "ticket": state,
+                     "settled": settled, "visible": settled or _visible(queue_items, p.id)})
+    waiting = [r for r in rows if not r["settled"]]
+    invisible = [r for r in waiting if not r["visible"]]
+    answered = [r for r in rows if r["ticket"] in ("ACCEPT_DEFAULT", "OTHER")]
+    overturned = [r for r in answered if r["ticket"] == "OTHER"]
+    return {"rows": rows, "waiting": waiting, "invisible": invisible,
+            "answered": len(answered), "overturned": len(overturned)}
+
+
+def _fmt(r: dict) -> str:
+    age = f"{r['age_days']}d" if r["age_days"] is not None else "undated"
+    return f"{r['id']} {age}"
+
+
+def receipt_from(run_on: str, a: dict, shadow: bool = False) -> CheckReceipt:
+    w, inv = a["waiting"], a["invisible"]
+    ages = [r["age_days"] for r in w if r["age_days"] is not None]
+    oldest = f"oldest {max(ages)} days" if ages else "no dated provisional"
+    rate = (f"overturn {a['overturned']} of {a['answered']} answered"
+            if a["answered"] else "overturn rate UNMEASURED — no provisional answered at a sitting yet")
+    if inv:
+        outcome = "AMBER"
+        head = (f"{len(inv)} of {len(w)} provisionals awaiting confirm are INVISIBLE to the sitting "
+                f"({oldest}): " + ", ".join(_fmt(r) for r in inv[:30])
+                + (f", +{len(inv) - 30} more" if len(inv) > 30 else ""))
+    else:
+        outcome = "GREEN"
+        head = f"{len(w)} provisionals awaiting confirm, every one in front of the sitting ({oldest})"
+    detail = (f"{head} || {rate} || HALT-class acts without a ruling: SKIPPED — the HALT list is "
+              f"X24's, unratified || sitting cap K: unruled (X24)")
+    if shadow and outcome == "AMBER":
+        outcome, detail = "SKIPPED", ("SHADOW — not adopted by the detector gate, so not raised; it "
+                                      "would read AMBER: " + detail)
+    note =(f"vault {BUILD_ORDER_REL}; MILESTONE_LEDGER.md from addendum {LEDGER_FROM}; "
+            f"the sitting's queue and tickets (adaptive_apex/alerts/rulings.py)")
+    return _receipt(run_on, outcome, note, detail)
+
+
+def interval_receipt(run_on: str, repo: str = ".", vault: Optional[str] = None,
+                     shadow: bool = False) -> CheckReceipt:
+    vault = vault or DEFAULT_VAULT
+    bo_path = os.path.join(vault, BUILD_ORDER_REL)
+    led_path = os.path.join(repo, "MILESTONE_LEDGER.md")
+    if not os.path.exists(bo_path) or not os.path.exists(led_path):
+        return _receipt(run_on, "SKIPPED", f"{bo_path}; {led_path}",
+                        f"a record is absent: {'build order' if not os.path.exists(bo_path) else 'ledger'}")
+    from adaptive_apex.alerts import rulings as _r
+    a = assess(run_on,
+               build_order_text=open(bo_path, encoding="utf-8", errors="replace").read(),
+               ledger_text=open(led_path, encoding="utf-8", errors="replace").read(),
+               queue_items=_r.queue(repo, vault, exclude_ticketed=False),
+               tickets=_r.tickets(repo))
+    return receipt_from(run_on, a, shadow=shadow)

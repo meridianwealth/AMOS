@@ -234,6 +234,74 @@ def harness_receipt(run_on: str, seed: int, t: Optional[Dict[str, object]],
                     f"every one of {judged} cells was judged; none raised")
 
 
+#: I49 (2026-10-05; research/R-I49-power-line.md, CL-91). The power line read
+#: "best DRIFT pass rate 0.00 against H2's 0.80" — DRIFT is, in the harness
+#: author's words, "a premium a long holder owns", and KC1/KC2 are measured
+#: AGAINST buy-and-hold, so a timing family must fail it; and H2 owes power
+#: "at MinTRL lengths", which 3,300 bars are not for the weaker plants. The
+#: line now compares each class the families are FOR with the arithmetic
+#: CEILING of the first door at the development length — what MinTRL itself
+#: would pass — and a pass rate far below the ceiling is the finding: OTHER
+#: doors are killing edges the significance door admits (I50's signal).
+DEV_BARS_DEFAULT = 3300          # the harness's development span (plant_strategies.DEV_N)
+ANN = 252
+Z95 = 1.6448536269514722         # MinTRL's 95% (deflated_sharpe.MINTRL_CONFIDENCE)
+OWED = {"TREND": (1.0, 0.5)}     # perfect-follower Sharpe and a real follower's capture (R-I48 §5)
+NOT_POWER = {"DRIFT": "buy-and-hold's class — KC1/KC2 compare against it, so a timing family must fail it",
+             "DECAY": "its truth changes at the holdout boundary — the leak check and the forward phase grade it"}
+
+
+def _phi(x: float) -> float:
+    import math
+    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
+
+
+def first_door_ceiling(sharpe_annual: float, bars: int) -> float:
+    """P(the MinTRL door at 95% passes) for a true annual Sharpe over `bars`
+    daily bars: Phi(s_bar * sqrt(L) - z). Matches scripts/mc_gate_power_ceiling.py
+    (0.98 at 1.0, 0.57 at 0.5, 3,300 bars) — the analytic and the simulated legs."""
+    import math
+    return _phi(sharpe_annual / math.sqrt(ANN) * math.sqrt(bars) - Z95)
+
+
+def power_receipt(run_on: str, t: Dict[str, object], note: str,
+                  dev_bars: int = DEV_BARS_DEFAULT) -> CheckReceipt:
+    import math
+    pw = t["power"]
+    lines, short = [], []
+    for cls, (sr, capture) in OWED.items():
+        if cls not in pw or not pw[cls][1]:
+            lines.append(f"{cls}: not planted")
+            continue
+        k, n = pw[cls]
+        ceil = first_door_ceiling(sr * capture, dev_bars)
+        floor = max(0.0, ceil - 2 * math.sqrt(ceil * (1 - ceil) / n))
+        lines.append(f"{cls} {k}/{n} = {k / n:.2f} against the first door's ceiling {ceil:.2f} "
+                     f"(Sharpe {sr} x capture {capture}, {dev_bars} bars)")
+        if k / n < floor:
+            short.append(f"{cls} {k}/{n} below {floor:.2f}")
+    null = pw.get("NULL")
+    null_bad = False
+    if null and null[1]:
+        band = 0.05 + 2 * math.sqrt(0.05 * 0.95 / null[1])
+        null_bad = null[0] / null[1] > band
+        lines.append(f"NULL false pass {null[0]}/{null[1]} (band {band:.2f})")
+    for k, (p, n) in pw.items():
+        base = k.split("@")[0]
+        if base in NOT_POWER:
+            lines.append(f"{k} {p}/{n} — {NOT_POWER[base]} (not counted)")
+    if short or null_bad:
+        head = ("POWER LOST BEYOND THE SIGNIFICANCE DOOR — " + "; ".join(short)
+                + ": the other doors refuse edges MinTRL would admit (I50's calibration signal)"
+                if short else "") + ("; NULL FALSE PASS beyond the 95% band" if null_bad else "")
+        outcome = "AMBER"
+    else:
+        head, outcome = "the classes the families are FOR pass at the first door's ceiling; NULL inside its band", "GREEN"
+    return _receipt(run_on, "HC.plants.power", outcome, note,
+                    f"{head} || " + "; ".join(lines)
+                    + f" || H2's {H2_POWER:.2f} is owed 'at MinTRL lengths' — the ceiling is that, at this length")
+
+
 def receipts_from_tally(run_on: str, t: Dict[str, object]) -> List[CheckReceipt]:
     note = f"plants seed {t['seed']}: {t['cells_honest']} honest cells, {t['cells_leak']} leak cells"
     out: List[CheckReceipt] = []
@@ -243,16 +311,7 @@ def receipts_from_tally(run_on: str, t: Dict[str, object]) -> List[CheckReceipt]
     out.append(_receipt(run_on, "HC.plants.doors", "AMBER" if dead else "GREEN", note,
                         (f"DEAD DOOR(S) — one state across every planted cell: {dead} || " if dead
                          else "every door came out more than one way || ") + door_line))
-    pw = t["power"]
-    null = pw.get("NULL")
-    drift = {k: v for k, v in pw.items() if k.startswith("DRIFT")}
-    power_line = "; ".join(f"{k} {p}/{n}" for k, (p, n) in pw.items())
-    best = max((p / n for p, n in drift.values() if n), default=None)
-    out.append(_receipt(run_on, "HC.plants.power", "AMBER", note,
-                        f"against H2's {H2_POWER:.2f} power (named, not re-derived — R-3): "
-                        f"best DRIFT pass rate {('%.2f' % best) if best is not None else 'n/a'}; "
-                        f"false pass on NULL {(str(null[0]) + '/' + str(null[1])) if null else 'n/a'} || "
-                        + power_line))
+    out.append(power_receipt(run_on, t, note))
     n = t["leak_pairs"]
     lifted = t["leak_lifted"]
     shift = t["leak_mean_g2_shift"]

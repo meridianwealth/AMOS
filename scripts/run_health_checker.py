@@ -435,6 +435,13 @@ def main() -> int:
     receipts.append(vetting_receipt(
         run_on, shadow="HC.components.vetted" in in_shadow)[0])
 
+    # 6s. I52 HC-GOV-INTERVAL (2026-10-05, CL-93): every self-resolved ruling
+    # awaiting the owner's confirm, with its age, and AMBER where the sitting
+    # cannot see it. In shadow until a sitting has scored a provisional.
+    from adaptive_apex.health.governance_interval import interval_receipt
+    receipts.append(interval_receipt(
+        run_on, ".", shadow="HC.governance.interval" in in_shadow))
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

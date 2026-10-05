@@ -182,3 +182,12 @@ door false-passing exactly its 5% and reaching 0.80 power only from Sharpe
 line and the spec's H2 disagree about WHERE power is owed — the line reads
 DRIFT at 3,300 bars, the spec says "at MinTRL lengths" — and that
 disagreement, not a loose or tight threshold, is why the gates read as shut.
+
+*Dated correction, 2026-10-05 (append; found by `research/R-I49-power-line.md`
+§8 test 5):* §5's sentence "leaves a real follower (c ≈ 0.5, captured SR ≈
+0.5) at power ≈ 0.33" read the wrong column. In this simulation `c` is time
+in the market, so the captured Sharpe is S·√c: at S = 1.0 and c = 0.5 the
+table above reads **0.82**, which the analytic formula reproduces; 0.33 is
+the S = 0.5 column. The conclusion it was used for (weak plants are not
+certifiable at the first door at 3,300 bars) rests on the 0.25 and 0.5
+columns and stands; the sentence does not.
