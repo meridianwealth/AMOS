@@ -78,6 +78,7 @@ from adaptive_apex.strategy_testing.kill_criteria import (  # noqa: E402
     KC1_MULTIPLE,
 )
 from scripts.build_conviction_register import load as load_register, save
+from adaptive_apex.research.holdout import boundary_for_dated
 
 SPEC_FILE = REPO / "data" / "specifications" / "section_e_library_2026-08-25.json"
 PRICES = (REPO / "artifacts" / "gtaa5_basket_prices_raw.csv",
@@ -1429,7 +1430,7 @@ def walk_forward_score(per, family, params, cost, holdout_frac=0.25):
     rets = evaluate(per, family, params, cost)
     if len(rets) < 400:
         return None
-    dev_n = int(len(rets) * (1.0 - holdout_frac))
+    dev_n = boundary_for_dated(rets, fraction=holdout_frac).index
     dev = rets[:dev_n]
 
     rows = [_WFRow(i) for i in range(len(dev))]

@@ -253,6 +253,7 @@ from adaptive_apex.runtime.regime_estimator import (          # noqa: E402
     filtered_labels, smoothed_labels)
 from adaptive_apex.strategy_testing.kill_criteria import (    # noqa: E402
     evaluate_kill_criteria)
+from adaptive_apex.research.holdout import boundary_for_dated
 
 POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
 STATE = REPO / "data" / "loop_state"
@@ -931,7 +932,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         dated = [(series[i][0], net[i - rs.WARMUP])
                  for i in range(rs.WARMUP, len(series))]
         dated = [(d, r) for d, r in dated if d in labels]
-        dev_n = int(len(dated) * 0.75)
+        dev_n = boundary_for_dated(dated).index
         if not is_cand and vid not in resolved:
             vals = [r for _, r in dated[:dev_n]]
             resolve(POOL, vid, date=run_on,
@@ -1548,7 +1549,7 @@ def main() -> None:
                 dated = [(series[i][0], net[i - rs.WARMUP])
                          for i in range(rs.WARMUP, len(series))]
                 dated = [(d, r) for d, r in dated if d in labels]
-                dev_n = int(len(dated) * 0.75)
+                dev_n = boundary_for_dated(dated).index
                 # positions ONCE per cell: turnover and per-trip capture
                 # are MEASURED on this instrument at this interval, not
                 # read from a global constant (addendum 162's toll rule)

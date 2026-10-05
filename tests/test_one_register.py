@@ -289,7 +289,7 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: CL-58, CL-59; the control CL-89), the concurrent session's CL-100, and CL-101/CL-102/CL-103
 #: logged by this session (the done index's reverted-commit credit; the probe's
 #: comment-stripping write; the commit technique that dropped eleven addenda):
-#: 103 fault rows, 7 with a disposition, 96 without.
+#: 103 fault rows, 9 with a disposition, 94 without.
 #:
 #: **THE UNFOLDED RATCHET CANNOT BE THE WHOLE CHECK, AND A REAL SUITE RUN
 #: PROVED IT THE DAY IT WAS WRITTEN.** It went RED on 2026-10-05 because the
@@ -301,10 +301,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: of the two, because logging a fault leaves it alone and undoing a fold
 #: lowers it. Nothing is weakened; the second is strictly stronger for the case
 #: the first was written for.
-UNFOLDED_CL_BASELINE = 96
+UNFOLDED_CL_BASELINE = 94
 
 #: The folded count may only RISE. Raised by a fold, never by a logged fault.
-FOLDED_CL_BASELINE = 7
+FOLDED_CL_BASELINE = 9
 
 
 def _cl(index):

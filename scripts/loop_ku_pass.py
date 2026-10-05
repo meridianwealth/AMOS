@@ -56,6 +56,7 @@ from adaptive_apex.research.pilot_test import run_pilot      # noqa: E402
 from adaptive_apex.research.spawn import spawn, respawn      # noqa: E402
 from adaptive_apex.research.trial_registry import read, resolve  # noqa: E402
 from adaptive_apex.runtime.regime_estimator import filtered_labels  # noqa: E402
+from adaptive_apex.research.holdout import boundary_for_dated   # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
@@ -123,7 +124,7 @@ def main() -> None:
             dated = [(series[i][0], gross[i - rs.WARMUP])
                      for i in range(rs.WARMUP, len(series))]
             dated = [(d, r) for d, r in dated if d in labels]
-            dev_n = int(len(dated) * 0.75)
+            dev_n = boundary_for_dated(dated).index
             on_r, off_r = [], []
             for d, _ in dated[:dev_n]:
                 i = idx[d]
@@ -170,7 +171,7 @@ def main() -> None:
         dated_net = [(series[i][0], net[i - rs.WARMUP])
                      for i in range(rs.WARMUP, len(series))]
         dated_net = [(d, r) for d, r in dated_net if d in labels]
-        dev_n = int(len(dated_net) * 0.75)
+        dev_n = boundary_for_dated(dated_net).index
         in_sample = dated_net[:dev_n]
         plabels = {d: labels[d] for d, _ in in_sample}
 

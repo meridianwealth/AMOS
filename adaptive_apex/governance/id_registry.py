@@ -707,6 +707,9 @@ CL_DISPOSITION: dict = {
     "57": "CR-PIT-REPLAY",
     "58": "CR-PIT-REPLAY",
     "59": "CR-PIT-REPLAY",
+    # L03 — one owner for §46.9's boundary and the stage contracts (addendum 584)
+    "95": "CR-BOUNDARY-OWNER",
+    "96": "CR-BOUNDARY-OWNER",
     # the station-1 control: built (addenda 550, 564, 568, 569), closed 2026-10-05
     "89": FOLDED_DONE,
     # concurrent appends tear and lose rows (addendum 582's break test)

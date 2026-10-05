@@ -79,6 +79,7 @@ from adaptive_apex.research.pilot_test import (              # noqa: E402
 from adaptive_apex.research.spawn import spawn               # noqa: E402
 from adaptive_apex.research.trial_registry import read, resolve  # noqa: E402
 from adaptive_apex.runtime.regime_estimator import filtered_labels  # noqa: E402
+from adaptive_apex.research.holdout import boundary_for_dated   # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
@@ -179,7 +180,7 @@ def _screen_single(cfg, effect, family, params, run_on, pool_ids, rec):
     dated_gross = [(series[i][0], strat[i - rs.WARMUP])
                    for i in range(rs.WARMUP, len(series))]
     dated_gross = [(d, r) for d, r in dated_gross if d in labels]
-    dev_n = int(len(dated_gross) * 0.75)
+    dev_n = boundary_for_dated(dated_gross).index
     need = window_bars_for(minimum_trades=fp.MIN_TRADES,
                            trips_per_bar=TURNOVER[family])
     if need > dev_n:
@@ -260,7 +261,7 @@ def _screen_single(cfg, effect, family, params, run_on, pool_ids, rec):
     dated_net = [(series[i][0], net[i - rs.WARMUP])
                  for i in range(rs.WARMUP, len(series))]
     dated_net = [(d, r) for d, r in dated_net if d in labels]
-    dev_n = int(len(dated_net) * 0.75)
+    dev_n = boundary_for_dated(dated_net).index
     in_sample = dated_net[:dev_n]
     pilot = run_pilot(
         POOL, strategy=strategy,
@@ -314,7 +315,7 @@ def _screen_carry(effects_rec, effect, run_on, pool_ids):
     bars = sorted(set(idx["ISUS"]) & set(idx["BTC-USD"]))
     held, switches, held_bars = None, 0, 0
     chosen_r, other_r = [], []
-    dev_bar_n = int(len(bars) * 0.75)
+    dev_bar_n = boundary_for_dated(bars).index
     for j in range(rs.WARMUP, dev_bar_n):
         d, prev = bars[j], bars[j - 1]
         if j < params["look"]:
@@ -380,7 +381,7 @@ def _screen_carry(effects_rec, effect, run_on, pool_ids):
     dated = [(bars[j], rot[j - rs.WARMUP])
              for j in range(rs.WARMUP, len(bars)) if j - rs.WARMUP < len(rot)]
     dated = [(d, r) for d, r in dated if d in labels]
-    dev_n = int(len(dated) * 0.75)
+    dev_n = boundary_for_dated(dated).index
     if need > dev_n:
         rec["skipped_spawn"] = (
             f"pilot window infeasible at the MEASURED turnover: {need} bars "

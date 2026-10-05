@@ -46,6 +46,7 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "scripts"))
 
 import yaml                                                    # noqa: E402
+from adaptive_apex.research.holdout import boundary_for_dated   # noqa: E402
 
 TOLL = re.compile(r"toll gate: (-?[\d.]+)bps/trip < ([\d.]+)x cost (\d+)bps")
 
@@ -144,7 +145,7 @@ def _one_cell(cell):
         net = rs.single_returns({sym: series}, family, candidate, cost)
         dated = [(series[i][0], net[i - rs.WARMUP]) for i in range(rs.WARMUP, len(series))]
         dated = [(d, r) for d, r in dated if d in labels]
-        dev_n = int(len(dated) * 0.75)
+        dev_n = boundary_for_dated(dated).index
         fn = rs.SINGLE[family]
         pos, posmap, flips = 0, {}, 0
         for i in range(rs.WARMUP, len(series)):

@@ -70057,3 +70057,90 @@ RULINGS: none; nothing built.
 FILES. New: `scripts/mc_two_log_register.py`, `artifacts/mc_two_log_register.json`.
 
 *Dated note, 2026-10-05, same act — the quote the citation check asks for, and a process fault owned.* The fold's order-independence rests on one line of `scripts/mc_two_log_register.py`: *"nothing compares timestamps across logs — only instance numbers."* The reader's tail rule is *"an append in flight: skip, read next time"*. This entry was first committed (e9eec58) with two checks RED — the fault-fold ratchet and this citation check — because the shell chain ran the commit after the checks without gating on them; the same failure as the 2026-09-22 piped-exit note in CLAUDE.md. Fixed in the next commit: CL-100 folded into register row `I53 HC-APPEND-ATOMIC` (`CL_DISPOSITION["100"]`), the baseline untouched; this quote added.
+## Addendum 584 — THE FAULT-LOG FOLD, THIRD CLUSTER: `L03 CR-BOUNDARY-OWNER` (CL-95, CL-96) re-verified, researched against a source that argues for duplication, break-tested and BUILT AND WIRED — §46.9's boundary had **eighteen owners across nine production files, over five different inputs**, and two of them put the same instrument's boundary **68 bars apart**. All eighteen now call one function, as a no-op proven on 84 real combinations. **Two further findings: the count rule breaches §46.9's own span floor on real instruments, and a check I nearly built on one reading of it would have filed a breach against a perfectly regular series** (2026-10-05)
+
+**SUITE: the register-and-gate set reads 91 passed; `tests/test_boundary_owner.py` adds 15 and `tests/test_holdout_partition.py`'s 31 are unchanged; the 119-test set over every rewired script passes. The full run is recorded in the dated note below.** The five standing failures are the concurrent session's and are listed in addendum 581's note.
+
+### 1. WHAT WAS ASKED
+
+Hussain, 2026-10-05: **"continue doing L03"**, under the standing method — graded research, a source that argues the other way, the three sources reconciled rather than ranked, the solution into Monte Carlo, and the adoption checks before implementing.
+
+L03 was named in addendum 581 as waiting on `scripts/loop_background.py` being committed. That happened earlier this session (commit 948fce9), so the cluster was startable.
+
+### 2. STATION 1 — RE-VERIFIED TODAY (`scripts/measure_boundary_sites.py`, new; `artifacts/measure_boundary_sites.json`)
+
+The script parses the AST rather than grepping the literal, so `0.750` or `1 − HOLDOUT_FRACTION` is caught too, and it separates production loops from harnesses because only the first group decides anything.
+
+| figure | the rows said | measured 2026-10-05 | outcome |
+|---|---|---|---|
+| files re-deriving the boundary | 3 | **9** | **RESTATED** |
+| sites | 4 | **18** | **RESTATED** |
+| callers of the library that owns §46.9's rule | — | `holdout.partition` has **one**, and it is not a loop | the intent exists and is unreachable |
+| stage contracts with no production caller | 2 | **4 of 4** | **LIVE and GROWN** |
+
+**AND THE CLONE WAS ALREADY INCONSISTENT, WHICH IS THE WHOLE ARGUMENT.** The eighteen sites split **five different inputs** — `dated`, `dated_net`, `dated_gross`, `bars`, `rets` — and use **two spellings of the fraction**: seventeen hardcode `0.75` and `run_specifications.py:1432` alone reads `1.0 − holdout_frac`. `loop_kk_queue.py:317` splits RAW bars where every other site splits the label-filtered returns, and the two conventions put the same instrument's boundary **68 bars apart on every one of five instruments** — exactly 0.25 of the 272 bars dropped before the split (252 warm-up plus 20 unlabelled). One ruled decision, two live answers, and nothing in the estate compared them.
+
+**Why `partition` had no loop caller, measured rather than assumed:** its contract takes rows carrying `information_anchor` and `resolved_at` — the evidence corpus's shape — while every loop holds `[(date, return)]` tuples. **The intent was built for a different caller.** That explains eighteen copies better than any account of carelessness, and it dictated the fix.
+
+### 3. A SECOND FINDING: THE COUNT RULE BREACHES §46.9's OWN FLOOR
+
+The section says *"a contiguous most-recent holdout of at least 25% of the span"*. The loops split by COUNT. As a share of calendar span, measured on six real instruments:
+
+      AMD 25.0%    SPY 25.0%    009150.KO 25.1%     met
+      BTC-USD 25.0%                                  short on one reading of two
+      ISUS 24.3%   MXNZAR 24.1%                      SHORT ON BOTH READINGS
+
+### 4. AND THE TRAP INSIDE THAT MEASUREMENT, WHICH NEARLY PRODUCED A FALSE FINDING
+
+There are two readings of the holdout's span: from the boundary row's own date, or from the last development row's. **The holdout holds `n − i` ROWS but only `n − 1 − i` INTERVALS**, so on a perfectly gapless 400-day series the first reading gives 0.248 and the second 0.251. A check built on the first alone would have filed a breach against correct behaviour — the identical trap `scripts/mc_pit_replay.py`'s I2 fell into one fold earlier, and the second time this fold has caught its own invariant being wrong rather than the code. So both readings are carried on every result and a breach is claimed only when BOTH are short. ISUS and MXNZAR survive that test; the gapless case goes quiet.
+
+### 5. STATION 2 — ONE MECHANISM
+
+Both rows are the same act seen twice: a loop deciding where development ends. CL-95 is the boundary it computes; CL-96 is what it then fails to hand the stages that check it. One owner fixes the first and turns the second from *"two lines per caller"* into one.
+
+### 6. STATION 5 — RESEARCH (`research/R-CL95-96-boundary-owner.md`; three legs, Agreement; conforms to I43's pin)
+
+**A, and it argues the other way:** Kapser & Godfrey, *"Cloning considered harmful" considered harmful*, Empirical Software Engineering 13:645–692 (2008) — cloning is *"often used as a principled engineering tool"*, with as many as **71% of clones having a positive effect on maintainability**. So duplication is not a defect per se and a consolidation needs a reason beyond tidiness. **A:** Juergens, Deissenboeck, Hummel & Wagner, *Do Code Clones Matter?*, ICSE 2009, read from the paper — *"inconsistent changes to code duplicates can lead to unexpected behavior"*, and in their case study *"we not only found that inconsistent changes to clones are very frequent but also identified a significant number of faults induced by such changes."* **A:** Parnas 1972 — *"Every module … is characterized by its knowledge of a design decision which it hides from all others"*, and the decisions to hide are those most likely to change. **B**, shaping only, self-published by authors selling the book: Hunt & Thomas on a single authoritative representation. **C:** blog advocacy either way, named and not leaned on.
+
+**THE RECONCILIATION, AND KAPSER & GODFREY DECIDE IT AGAINST THEMSELVES.** Their defence rests on clones that evolve INDEPENDENTLY by design, which implies the test: are the copies expected to change together? §46.9 rules ONE boundary for the estate, so all eighteen must move together or strategies are judged on different windows — their own criterion puts this clone in the harmful class rather than the 71%. Juergens supplies the fault class, and here it is realised at 68 bars rather than hypothetical. Parnas supplies the remedy and the reason it is a module rather than a constant: hide the decision, because the decision is what changes.
+
+**Where the three disagree:** the vault intended one owner (`holdout.py`: *"the partition happens once, at the outermost level"*), the code had eighteen, and the library had one non-loop caller. Not staleness and not unbuilt intent — a contract built for a different caller. So the fix is a second entry point to ONE rule, not an instruction to use the first.
+
+### 7. STATION 6 — BREAK TEST (`scripts/mc_boundary_owner.py`, 600 worlds, seed 20261005; `artifacts/mc_boundary_owner.json`)
+
+Dated sequences over four calendar patterns and thirteen lengths from 4 to 12,000.
+
+      I1  NO-OP: index == int(len * 0.75) on every world        OK  0 of 300 differ
+      I2  both sides partition; unsplittable length refused      OK
+      I3  NO FALSE BREACH on a gapless world                     OK  0 of 67
+      I4  short on BOTH readings is reported                      OK  108 of 108
+      I5  unsorted and mixed-key refused; a dateless caller
+          makes no span claim                                     OK
+      I6  the reservation: one row, idempotent, moved REFUSED     OK
+
+      --plant-round-index     RED  round() for int(): 55 of 300 boundaries MOVE
+      --plant-single-reading  RED  57 of 67 gapless worlds falsely breached
+      --plant-allow-unsorted  RED  the date-order refusal dropped
+      --plant-resize-thin     RED  36 of 300 moved by widening a thin window —
+                                   the overfitting mechanism the split exists to
+                                   prevent, in the module that forbids it
+
+**I1 IS THE INVARIANT THE WHOLE BUILD RESTS ON.** If the owner's arithmetic were not bit-identical, consolidating eighteen live sites would silently re-judge every past verdict. Verified twice: 300 random worlds here, and **84 real (instrument, family, input) combinations with zero differences** on the cached series.
+
+### 8. WHAT WAS BUILT, AND WIRED
+
+`adaptive_apex/research/holdout.py` — `boundary_for_dated` (the loops' entry point to §46.9's rule, bit-identical to what it replaces, reporting the span fraction on both readings and whether the ruled floor is met; refusing an empty sequence, an improper fraction, a split leaving no development span, an **unsorted** dated sequence — *"the most recent"* has no meaning without an order — and a **mixed key space**), `reserve_dated` (the boundary AND I46's reservation record in ONE call), `DatedBoundary`, and `THIN_HOLDOUT_ROWS` naming once the figure the existing method had as a local default.
+
+**WIRED: all 18 production sites across 9 files now call the owner**, and the measurement reads **0 re-derivations**. Two probes found their own defects during the build and both are recorded in the code: the import was first placed by a line regex, which matched the opening line of a parenthesised import and broke the file (now placed by AST end-line); and the span block first required three keys to parse before checking anything, so a mixed-key sequence skipped the check in silence.
+
+### 9. CHECKED BEFORE ADOPTING
+
+No reused holdout — the boundary is unmoved at every site, proven. No hindsight labels. N per cell unchanged by construction; a thin holdout is reported in the module's existing words and never resized. No uncounted trial. No cost change. No duplicate module — the entry points live IN `holdout.py` beside `partition`, sharing `HOLDOUT_FRACTION` and one thin figure. **No settled ruling re-opened, and this is where the build stops short deliberately:** §46.9's fraction is untouched and the two verdict-moving questions are left alone — `loop_kk_queue.py:317`'s raw-bar split, and the span-versus-count reading that leaves ISUS at 24.3% and MXNZAR at 24.1%. Both MOVE a boundary and re-judge history, which a build authorised to remove duplication may not do (R3), so both are recorded on the row as the operator's decision.
+
+### 10. THE FOLD
+
+Seq row **`L03 CR-BOUNDARY-OWNER`**, tier 1, workstream creation-loop, Status BUILT, Order `DONE` derived from that status (`--check` reads 171 of 171). `CL_DISPOSITION` gains 95 and 96; **nine of 103 fault ids now carry a disposition**, the folded ratchet rises 7 → 9 and the unfolded falls 96 → 94. Dated notes at the end of both Evidence cells with today's figures. `tools/register.py --startable` is unchanged — L03 is BUILT, so it is not startable, which is the right answer. `tools/id_namespace.py --check CL-95` resolves to the row.
+
+RULINGS: none resolved, none newly raised. **Two decisions surfaced on the row, both because taking them would move a boundary:** whether `loop_kk_queue`'s cross-asset arm should split the same input as the other seventeen, and whether §46.9's *"25% of the span"* governs over the loops' count rule, which would move ISUS's and MXNZAR's windows.
+
+FILES. New: `scripts/measure_boundary_sites.py`, `artifacts/measure_boundary_sites.json`, `scripts/mc_boundary_owner.py`, `artifacts/mc_boundary_owner.json`, `tests/test_boundary_owner.py`, `research/R-CL95-96-boundary-owner.md`, `tools/fold_pending/L03_apply_fold.py`. Edited: `adaptive_apex/research/holdout.py` (the two entry points and the named thin figure), `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION`), `tests/test_one_register.py` (the measured baselines), and the nine rewired runners — `scripts/loop_background.py`, `loop_first_pass.py`, `loop_kk_queue.py`, `loop_extended_pilots.py`, `loop_ku_continue.py`, `loop_ku_pass.py`, `loop_open_universe.py`, `counterfactual_cost_rejudge.py`, `run_specifications.py`. Vault: `05-build/open-items.md` (the L03 row, two dated notes, the regenerated Order column) and `05-build/fault-build-order.md` (L03 folded, L04 named).

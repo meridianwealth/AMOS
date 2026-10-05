@@ -79,6 +79,7 @@ from adaptive_apex.research.spawn import spawn               # noqa: E402
 from adaptive_apex.research.tier_budget import opening_split  # noqa: E402
 from adaptive_apex.research.trial_registry import read, resolve  # noqa: E402
 from adaptive_apex.runtime.regime_estimator import filtered_labels  # noqa: E402
+from adaptive_apex.research.holdout import boundary_for_dated   # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
@@ -228,7 +229,7 @@ def _screen_and_maybe_spawn(cfg, effect, run_on, pool_ids, record):
     dated = [(series[i][0], strat_rets[i - rs.WARMUP])
              for i in range(rs.WARMUP, len(series))]
     dated = [(d, r) for d, r in dated if d in labels]
-    dev_n = int(len(dated) * 0.75)
+    dev_n = boundary_for_dated(dated).index
     dev_dates = [d for d, _ in dated[:dev_n]]
 
     on_r, off_r = [], []
@@ -301,7 +302,7 @@ def _screen_and_maybe_spawn(cfg, effect, run_on, pool_ids, record):
     dated_net = [(series[i][0], net[i - rs.WARMUP])
                  for i in range(rs.WARMUP, len(series))]
     dated_net = [(d, r) for d, r in dated_net if d in labels]
-    dev_n = int(len(dated_net) * 0.75)
+    dev_n = boundary_for_dated(dated_net).index
     in_sample = dated_net[:dev_n]
     pilot = run_pilot(
         POOL, strategy=strategy,

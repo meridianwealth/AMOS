@@ -46,6 +46,7 @@ from adaptive_apex.research.spawn import (                   # noqa: E402
     SpawnedStrategy, respawn)
 from adaptive_apex.research.trial_registry import read, resolve  # noqa: E402
 from adaptive_apex.runtime.regime_estimator import filtered_labels  # noqa: E402
+from adaptive_apex.research.holdout import boundary_for_dated   # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
@@ -76,7 +77,7 @@ def _pilot_chain(inst, cfg, base_strategy, params, run_on, pool_ids, rec):
     dated = [(series[i][0], net[i - rs.WARMUP])
              for i in range(rs.WARMUP, len(series))]
     dated = [(d, r) for d, r in dated if d in labels]
-    dev_n = int(len(dated) * 0.75)
+    dev_n = boundary_for_dated(dated).index
     in_sample = dated[:dev_n]
     plabels = {d: labels[d] for d, _ in in_sample}
 
@@ -209,7 +210,7 @@ def main() -> None:
         dated = [(series[i][0], gross[i - rs.WARMUP])
                  for i in range(rs.WARMUP, len(series))]
         dated = [(d, r) for d, r in dated if d in labels]
-        dev_n = int(len(dated) * 0.75)
+        dev_n = boundary_for_dated(dated).index
         on_r, off_r = [], []
         for d, _ in dated[:dev_n]:
             i = idx[d]
