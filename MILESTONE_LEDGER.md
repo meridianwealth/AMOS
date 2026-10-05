@@ -70308,3 +70308,56 @@ RULINGS: one asked — approve the banner text and the order of (1)–(5);
 
 FILES. New: `HANDOVER_2026-10-05_fix_loop_agent.md`, `research/R-DRILL-default.md`,
 `scripts/mc_drill_compliance.py`, `artifacts/mc_drill_compliance.json`.
+## Addendum 586 — MAKING A WRONG JUDGEMENT CATCHABLE AT THE AUDIT researched across the error-hunting fields, break-tested and simulated, proposals only (Hussain, 2026-10-05: "how do we make the gap between the checker audit and judgement step part smaller so majority of it gets captured at the audit"): from 0% caught today to ~75% with owner load near zero, and the drift detector was never the limit
+
+### 1. THE GAP IS TWO PROBLEMS (measured on this session's own record)
+
+Six wrong judgements: four caught by a KNOWN ANSWER or a FALSIFIED CLAIM (549
+K05's twin, 565 PBO, 566 the intake control, 567 "the gates are shut"); **two
+were MISREADINGS OF THE RECORD caught only by the owner's question** (561, 567
+— premature closure, Graber 2005). Two problems, two remedies.
+
+### 2. THE PROPOSAL (`research/R-JUDGE-audit.md`, three legs, Agreement)
+
+**For misreadings:** a forced differential and pre-mortem before the gap is
+named (Graber, A; Mitchell 1989, A); a BLIND re-derivation from the evidence
+pack by an assigned perspective — R4's consumer/store/ruling steps made into
+reading perspectives (Basili 1996, A) — with a different prompt and, where
+available, a different model against the correlation Knight & Leveson (A)
+and self-preference (B) predict; a THIRD reader before the owner. **For wrong
+mechanisms:** a FALSIFIABLE FIX CONTRACT written before the fix — what goes
+quiet, what must not move, by when — scored by the checker at closure
+(Mellers 2014, A; Nosek 2018, A). **For the judge:** CANARY ROWS — sealed
+known-answer faults from the benchmark's planters in the agent's own queue
+(Eick 1992, A), the bound derived from the agent's own baseline.
+
+### 3. THE SIMULATION — `scripts/mc_judgement_audit.py` (R24; both plants RED; five seeds)
+
+| policy | caught at the audit | owner items | agent-days |
+|---|---|---|---|
+| presence only (today) | 0% | 0 | 4,000 |
+| self-review (contrary arm — Huang 2024) | 9–11% | 0 | 4,060 |
+| fix contract only | 55% | 0 | 4,330 |
+| all five, first form | 82–83% | **173–203** | ~5,250 |
+| **all five after the break test** | **71–77%** | **6–9** | ~4,900 |
+
+Break tests: the first form flooded the owner (the third reader cut it 95%);
+its canary bound was set at the agent's own baseline and flapped (a derived
+bound noticed the drift on every seed); a CUSUM detector did not help — the
+limit is the canary COUNT (~60 known answers to tell 0.15 from 0.30, ~600 rows
+of work at 10%), so drift latency is a capacity dial for the owner.
+
+### 4. RANKED PROPOSALS (none built)
+
+(1) the fix contract — a `contracted` verb before `proved`, scored at closure,
+`HC.fixloop.contract_broken`; (2) the differential + pre-mortem section in
+the note, presence-checked; (3) canary rows at 10%, sealed, `HC.fixloop.canary`;
+(4) the blind re-derivation with a third-reader tie-break on the top quarter
+and on drift — the independent validator CL-94 found missing, in the form a
+one-owner estate can staff; (5) the canary share as Hussain's dial.
+
+RULINGS: none taken. Asked: approve (1)–(4) for the build order; set the
+canary share (5).
+
+FILES. New: `research/R-JUDGE-audit.md`, `scripts/mc_judgement_audit.py`,
+`artifacts/mc_judgement_audit.json`.
