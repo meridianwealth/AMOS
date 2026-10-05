@@ -70251,3 +70251,60 @@ an addendum. The accurate statement: no row was lost; the only cells that
 changed on rows I did not write were that session's own, on its own row.
 
 RULINGS: none. FILES. `MILESTONE_LEDGER.md` (this note).
+## Addendum 585 — THE FIX-LOOP AGENT'S HANDOVER written, and HOW THE DRILL BECOMES THE DEFAULT researched, break-tested and simulated, proposals only (Hussain, 2026-10-05: "create a handover prompt for an agent which will monitor the register … and then we also need to work on how we update the governance for the open-items.md file so the agent that enters it knows what the drill is by default")
+
+### 1. THE HANDOVER
+
+`HANDOVER_2026-10-05_fix_loop_agent.md`: the agent's role in the loop (it
+builds; the checker opens and closes; no close verb); the start of every
+session; **THE DRILL — 19 steps, each leaving the artefact that proves it**
+(take · route by R4 · check what exists · name the gap · classify against the
+delegation interval · graded research with a contrary source · reconcile code,
+vault and research · measure on our stores · plant and twin first · simulate
+with R24 on fixed and fresh seeds and check for missed scenarios ·
+break-test before adopting · triangulate with an Agreement line · build the gap
+· prove · record · commit · link · watch, never close · learn); R1–R4 verbatim
+as CLAUDE.md requires, R-24, the rest of the standing rules; the traps this
+estate has paid for; when to stop.
+
+### 2. MAKING IT THE DEFAULT — `research/R-DRILL-default.md` (three legs, Agreement)
+
+**Measured:** the register's banner says WHAT to build ("THE ONLY THING YOU
+NEED IS THE `Seq` TABLE … Start at A01" — stale) and nothing about HOW; the
+vault's CLAUDE.md was **not loaded** this session; R4 was skipped twice while
+loaded; every build defect was caught by a mechanism, none by re-reading a
+rule. **Graded:** Haynes 2009 (A, pause-point checklists work) against Urbach
+2014 (A, contrary — mandated, they did not); Liu 2024 (A, the middle of a long
+context is the weakest place); Leveson, Reason (A); poka-yoke (B); Haddon-Cave
+(B, contrary — tick-box). **Simulated** (`scripts/mc_drill_compliance.py`,
+R24, both plants RED; per 100 rows):
+
+| delivery | wrong fixes | wrong gaps | unruled HALT acts |
+|---|---|---|---|
+| vault file, not loaded | 11.9 | 24.8 | 5.0 |
+| loaded CLAUDE.md | 4.3 | 11.3 | 1.8 |
+| + register banner | 2.9 | 7.6 | 1.1 |
+| + tool refuses a missing artefact | 0.9 | 6.2 | 1.1 |
+| + checker audits the record | 0.1 | 6.0 | 1.0 |
+| + judgement steps leave artefacts | 0.07 | 0.3 (presence, not quality) | 0.03 |
+
+**The break test that matters:** the last row credits a PRESENT artefact as a
+CORRECT one — Urbach's and Haddon-Cave's failure. Presence removes the skip,
+not the wrong judgement; the floor is a READER (the capped sitting; the
+independent validator CL-94 names).
+
+### 3. PROPOSALS (none built; ranked by the evidence)
+
+(1) one canonical `FIX_DRILL.md` in the repo, the handover a pointer to it;
+(2) a five-line pause-point banner at the TOP of `open-items.md` replacing
+"Start at A01", plus one pointer row in CLAUDE.md — **the banner is Hussain's
+text**; (3) `fix_loop.py prove`/`record` refuse a missing note, gate,
+addendum or citation; (4) `HC.fixloop.drill` audits every recorded row's
+artefacts, in shadow; (5) the research-note template gains the four judgement
+sections, presence-checked; (6) a reader for the judgement — Hussain's.
+
+RULINGS: one asked — approve the banner text and the order of (1)–(5);
+(6) is CL-94's.
+
+FILES. New: `HANDOVER_2026-10-05_fix_loop_agent.md`, `research/R-DRILL-default.md`,
+`scripts/mc_drill_compliance.py`, `artifacts/mc_drill_compliance.json`.
