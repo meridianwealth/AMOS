@@ -67512,3 +67512,97 @@ await the sitting.
 FILES. New: `research/R-GOV-delegation-interval.md`, `scripts/mc_governance_balance.py`,
 `artifacts/mc_governance_balance.json`. Register: rows `G-DELEGATION-INTERVAL`
 (Hussain) and `HC-ARCH-DRIFT`, `HC-GOV-INTERVAL` (engineering, shadow) opened.
+## Addendum 576 — AI GOVERNANCE vs REAL GOVERNANCE vs OURS, in one simulation (Hussain, 2026-10-05: "put the research into the simulation and understand AI governance against real governance … see if we can find something that others are not doing"): the risk the frameworks put in the AGENT, the record and the literature put in the OVERSEER's load; earned authority without shadow is the most harmful policy in the set; five things we found no framework doing, and one thing they do that we do not
+
+### 1. WHAT WAS READ (`research/R-GOV2-ai-vs-real-governance.md` §2, graded)
+
+AI governance as the world practises it — the EU AI Act (A, law), ISO/IEC
+42001 (A, standard), NIST AI RMF (B), the RSP and Preparedness frameworks (B,
+self-published by labs selling the model), AI Control (Greenblatt et al.
+2024, B — the one that budgets human audits), scalable oversight and
+constitutional AI (B). Real governance — SR 11-7 model risk management (A),
+Ostrom's eight principles (A), Bainbridge's *Ironies of Automation* (A),
+Perrow and Reason (A), SOX §404 (A, law), and **the contrary case: the 737 MAX
+report (A) — authority delegated to the regulated party, exercised in
+production with no shadow and a captured reviewer**. Decided on A; B shaped;
+nothing leaned on C.
+
+### 2. THE SIMULATION — `scripts/mc_ai_governance_compare.py` (R24; both plants RED)
+
+Four policy bundles over 960 worlds each, 180 days; a reviewer facing a
+backlog rubber-stamps (Bainbridge, as a parameter):
+
+| policy | standing harm | leaked past review | items the owner reviewed |
+|---|---|---|---|
+| AI_GOV_2025 — risk tiers + human in the loop | 0.36 | 0.36 | 37 |
+| REAL_GOV — + independent validation + graduated authority, no shadow | **2.28** | 0.14 | 19 |
+| OURS — halt irreversible + shadow + two-way proof + routing + sitting | **0** | 0.17 | 35 |
+| OURS_PLUS — + earned authority on SHADOWED classes + capped sitting, irreversible first | **0** | **0** | **13** |
+
+Progress is equal here (all four halt irreversible acts; the progress
+question was `R-GOV`'s). **Plant 1:** a reviewer who never fatigues leaves
+the human-in-the-loop with no leaks — RED: the whole difference between
+policies rests on fatigue being real. **Plant 2:** OURS without shadow
+carries harm — RED.
+
+### 3. THE BREAK TESTS
+
+The human in the loop fails on LOAD, not on principle (B1). **Graduated
+authority without shadow is the 737 MAX — the most harmful policy in the set,
+six times the plain human-in-the-loop** (B2); it is safe only when what is
+freed has been running where a wrong decision does rework, never harm — H38
+has this right for checks, the delegation interval must keep it for the
+agent's decisions. One-way evaluation would have "fixed" K05's correct
+detector (B3). R1/R4 caught two of this session's four misreadings before
+anyone read them — the structure is half of what it needs to be, measured
+(B4). A capped, irreversible-first sitting is the cheapest mechanism in the
+set: leaks 0.17 → 0, owner load −62% (B5).
+
+### 4. FIVE THINGS WE FOUND NO FRAMEWORK DOING — stated as that, never as "nobody does"
+
+1. Authority earned per MECHANISM on a shadow record (not per capability
+   level or tier), demoted on measured false alarms — H38/H68.
+2. Two-way planted proof — RED on the fault AND quiet on the twin, on an
+   unseen seed — as a precondition of adoption (red-teaming is one-way;
+   validation is outcome-based).
+3. The overseer's capacity as a governed quantity: a hard sitting cap,
+   irreversible first, the rest WAITING by name.
+4. Provenance and defect-routing in the same breath as the act (R1/R4), on
+   an append-only ledger that keeps the wrong text struck beside the
+   correction — the agent's account checkable against the record by its
+   successor.
+5. Governance under its own prospective two-way test: the benchmark grades
+   the checker, I44 graded the gates, I43 grades the research notes.
+
+**And the honest reverse — what they do that we do not:** no INDEPENDENT party
+validates the agent's work (SR 11-7's defining feature; the owner is one
+person and the agent writes its own tests); no written constitution beyond
+the standing rules; no formal risk tiering of the agent's acts beyond
+R-GOV's HALT list. The first is the real gap: the only independent reader
+this estate has is the concurrent session — another instance of the same
+agent.
+
+### 5. WHAT THIS CHANGES IN THE PLAN
+
+`I52 HC-GOV-INTERVAL`'s shape is now specified by the simulation: the sitting
+cap and irreversible-first ordering are the first thing it emits, and earned
+authority applies ONLY to classes whose record was made in shadow. `X24`
+(Hussain's delegation-interval file) gains two fields: the sitting capacity K
+and the rule that an earned class returns to review on its first overturn.
+Neither is built here; both are rows.
+
+### 6. AGREEMENT (R-24 (c))
+
+The legs agree on the mechanisms. **Where they disagree is the finding:** the
+governance frameworks and the simulation's own framing locate the risk in
+the agent; Bainbridge and the MAX report locate it in the overseer's load —
+and the plant that removes fatigue shows the simulation agrees with
+Bainbridge once asked. The mechanism to build first protects Hussain's
+sitting, not the agent's leash.
+
+RULINGS: none new; X24's file gains K and the first-overturn rule as
+proposals. Everything previously listed still awaits the sitting.
+
+FILES. New: `research/R-GOV2-ai-vs-real-governance.md`,
+`scripts/mc_ai_governance_compare.py`, `artifacts/mc_ai_governance_compare.json`.
+Register: I52's and X24's "done when" cells extended.
