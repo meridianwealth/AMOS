@@ -716,12 +716,16 @@ CL_DISPOSITION: dict = {
     # L05 — a door record states the comparison that produced it (addendum 589)
     "36": "CR-DOOR-SELF-STATING",
     "79": "CR-DOOR-SELF-STATING",
+    # L06 — the series cache's pair, written under one lock (addendum 591)
+    "61": "CR-CACHE-PAIR-WRITE",
     # the station-1 control: built (addenda 550, 564, 568, 569), closed 2026-10-05
     "89": FOLDED_DONE,
     # concurrent appends tear and lose rows (addendum 582's break test)
     "100": "HC-APPEND-ATOMIC",
     # the checker's unvetted component list (2026-10-05)
     "104": "HC-COMPONENT-VET",
+    # the sitting cannot see self-resolutions (addendum 593): routing is the owner's
+    "105": "GOV-DELEGATION-INTERVAL",
 }
 
 

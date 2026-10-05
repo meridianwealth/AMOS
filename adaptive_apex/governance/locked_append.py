@@ -32,7 +32,9 @@ silent unlocked write.
 """
 from __future__ import annotations
 
+import contextlib
 import os
+import threading
 import time
 
 if os.name == "nt":                      # pragma: no cover - platform branch
@@ -84,4 +86,91 @@ def append_line(path, text: str, *, timeout: float = 30.0, poll: float = 0.002) 
                 fh.write(data)
                 fh.flush()
         finally:
+            _unlock(lk)
+
+
+# --------------------------------------------------------------- the PAIR lock
+#
+# L06 `CR-CACHE-PAIR-WRITE` (2026-10-05; fault CL-61). `append_line` above
+# serialises one APPEND. This serialises a whole-file READ-OR-WRITE, which is
+# the other shape the estate has: `data_vendors/market_data.py` rewrites a
+# series cache CSV and its `.provenance.json` sidecar with two `write_text`
+# calls while two other daemons read the same files.
+#
+# WHY A LOCK AND NOT tmp + `os.replace`, which is what CL-61 itself prescribes
+# and what `data_vendors/storage.py` already does: MEASURED on this machine
+# (`scripts/mc_cache_pair_write.py`, research note
+# `research/R-CL61-cache-pair-write.md` §4), the replace fails 99.4% of writes
+# with `PermissionError: [WinError 5]`. Microsoft's `CreateFileW` reference says
+# why — "You cannot request a sharing mode that conflicts with the access mode
+# that is specified in an existing request that has an open handle. CreateFile
+# would fail and the GetLastError function would return
+# ERROR_SHARING_VIOLATION" — and a replace needs delete access the reader's
+# handle denies, because CPython's `open()` does not request
+# `FILE_SHARE_DELETE`. POSIX `rename()` is atomic and this would be
+# unnecessary there; this estate runs Windows 11.
+#
+# IT IS RE-ENTRANT PER THREAD, and that is load-bearing rather than tidy.
+# `market_data.get_bars` DELEGATES — its `1d` branch returns `get_daily(...)`
+# and its intraday branch returns `_eodhd_intraday(...)` — so a lock taken in
+# both caller and callee would take the same byte range on a second handle and
+# SELF-DEADLOCK until the timeout. A per-thread held set makes nesting safe by
+# construction instead of by a comment nobody reads.
+
+#: paths this THREAD already holds, and how deep. Thread-local, never global:
+#: two threads must still serialise against each other.
+_HELD = threading.local()
+
+
+def _held() -> dict:
+    d = getattr(_HELD, "depth", None)
+    if d is None:
+        d = _HELD.depth = {}
+    return d
+
+
+@contextlib.contextmanager
+def pair_lock(path, *, timeout: float = 30.0, poll: float = 0.002):
+    """Hold an exclusive advisory lock on ``path``'s sidecar for a read or a
+    write. Re-entrant within one thread; serialising across threads and
+    processes.
+
+    The lock file is ``<path>.rwlock`` beside the thing it guards, so a cache
+    the estate rules DISPOSABLE (ledger addendum 132 — "delete the directory
+    wholesale and everything refetches on demand") stays deletable: the lock
+    files are inside the directory being deleted.
+
+    Raises AppendLockTimeout if the lock is not obtained in ``timeout``
+    seconds. It never proceeds unlocked — that would be the fault with extra
+    steps.
+    """
+    key = os.path.abspath(os.fspath(path))
+    depth = _held()
+    if depth.get(key):
+        # already ours: nest without re-acquiring, and do not release on exit
+        depth[key] += 1
+        try:
+            yield
+        finally:
+            depth[key] -= 1
+        return
+    lock_path = key + ".rwlock"
+    os.makedirs(os.path.dirname(lock_path) or ".", exist_ok=True)
+    deadline = time.monotonic() + timeout
+    with open(lock_path, "a+b") as lk:
+        while True:
+            try:
+                _lock(lk)
+                break
+            except OSError:
+                if time.monotonic() > deadline:
+                    raise AppendLockTimeout(
+                        f"no pair lock on {key} within {timeout}s; nothing read "
+                        f"or written")
+                time.sleep(poll)
+        depth[key] = 1
+        try:
+            yield
+        finally:
+            depth[key] = 0
             _unlock(lk)

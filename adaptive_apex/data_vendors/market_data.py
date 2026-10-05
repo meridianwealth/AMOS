@@ -47,6 +47,7 @@ from datetime import date, datetime, timezone
 from typing import Optional
 
 from adaptive_apex.data_vendors import bar_completeness as _bc
+from adaptive_apex.governance.locked_append import pair_lock
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 CACHE = REPO / "data" / "cache"
@@ -109,6 +110,46 @@ def _api_key() -> str:
     raise MarketDataMisuse("EODHD_API_KEY not found")
 
 
+def _read_cached(path, parse):
+    """Read a cache CSV UNDER THE PAIR LOCK, and parse it with `parse`.
+
+    L06 `CR-CACHE-PAIR-WRITE` (2026-10-05, fault CL-61). Three daemons share
+    `data/cache/` and this module rewrote a CSV and its sidecar with two
+    in-place `write_text` calls, so a reader could land on a half-written file.
+    MEASURED on this machine (`scripts/mc_cache_pair_write.py`): without the
+    lock, 283 of 3,617 reads were clean — 2,042 short, 1,272 unparseable, and
+    1,953 with a sidecar disagreeing with the CSV beside it.
+
+    THE READER MUST LOCK TOO. Locking only the writer leaves 1,684 short reads
+    (the gate's arm F), which is what a careless reading of CL-61 produces.
+
+    NOT tmp + `os.replace`, which is what CL-61 prescribes: on this platform it
+    fails 99%+ of writes with `PermissionError [WinError 5]`, because a Windows
+    reader's open handle denies the delete a replace needs. See
+    `research/R-CL61-cache-pair-write.md` §4 and §5.
+    """
+    with pair_lock(path):
+        with path.open(encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+    return parse(rows)
+
+
+def _publish(path, text: str, sidecar: dict, *, indent: int = 2) -> None:
+    """Write a cache CSV and its sidecar as ONE unit, under the pair lock.
+
+    The pair is the unit because L04 put the bar-completeness declaration in
+    the sidecar: a CSV published without its sidecar is a completeness answer
+    about a different series. `write_text` is kept deliberately — under the
+    lock there is nothing for an atomic rename to add, and a rename would
+    break any reader that does not hold the lock.
+    """
+    CACHE.mkdir(parents=True, exist_ok=True)
+    with pair_lock(path):
+        path.write_text(text, encoding="utf-8")
+        path.with_suffix(".provenance.json").write_text(
+            json.dumps(sidecar, indent=indent), encoding="utf-8")
+
+
 def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
               refresh: bool = False,
               observed_at: Optional[str] = None) -> list:
@@ -136,8 +177,8 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     safe = symbol.replace("/", "-").replace(".", "_")
     path = CACHE / f"{safe}_daily.csv"
     if path.exists() and not refresh:
-        rows = list(csv.DictReader(path.open(encoding="utf-8")))
-        return [(r["date"], float(r["value"])) for r in rows]
+        return _read_cached(
+            path, lambda rows: [(r["date"], float(r["value"])) for r in rows])
 
     from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter
     adapter = EodhdAdapter(api_key=_api_key(),
@@ -152,10 +193,6 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
             series.append((str(b.date), float(value)))
     if not series:
         raise MarketDataMisuse(f"{symbol}: the vendor returned nothing")
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_text("date,value\n"
-                    + "\n".join(f"{d},{v}" for d, v in series),
-                    encoding="utf-8")
     sidecar = {
         "symbol": symbol, "vendor": "EODHD", "field": field,
         "interval": "1d",
@@ -167,8 +204,8 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     sidecar.update(_completeness_sidecar(
         series, symbol=symbol, interval="1d", observed_at=observed_at,
         source="eodhd"))
-    path.with_suffix(".provenance.json").write_text(
-        json.dumps(sidecar, indent=2), encoding="utf-8")
+    _publish(path, "date,value\n" + "\n".join(f"{d},{v}" for d, v in series),
+             sidecar)
     return series
 
 
@@ -199,11 +236,11 @@ def get_daily_ohlcv(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     safe = symbol.replace("/", "-").replace(".", "_")
     path = CACHE / f"{safe}_ohlcv.csv"
     if path.exists() and not refresh:
-        rows = list(csv.DictReader(path.open(encoding="utf-8")))
-        return [(r["date"], float(r["open"]), float(r["high"]),
-                 float(r["low"]), float(r["close"]),
-                 float(r["adjusted_close"]), float(r["volume"]))
-                for r in rows]
+        return _read_cached(path, lambda rows: [
+            (r["date"], float(r["open"]), float(r["high"]),
+             float(r["low"]), float(r["close"]),
+             float(r["adjusted_close"]), float(r["volume"]))
+            for r in rows])
 
     from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter
     adapter = EodhdAdapter(api_key=_api_key(),
@@ -216,11 +253,7 @@ def get_daily_ohlcv(spec: dict, *, fetched_on: str, end: Optional[date] = None,
               for b in bars if b.close]
     if not series:
         raise MarketDataMisuse(f"{symbol}: the vendor returned nothing")
-    CACHE.mkdir(parents=True, exist_ok=True)
     header = "date,open,high,low,close,adjusted_close,volume\n"
-    path.write_text(header + "\n".join(",".join(str(v) for v in row)
-                                       for row in series),
-                    encoding="utf-8")
     sidecar = {
         "symbol": symbol, "vendor": "EODHD", "fields": "ohlcv+adj",
         "interval": "1d",
@@ -234,8 +267,8 @@ def get_daily_ohlcv(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     sidecar.update(_completeness_sidecar(
         series, symbol=symbol, interval="1d", observed_at=observed_at,
         source="eodhd"))
-    path.with_suffix(".provenance.json").write_text(
-        json.dumps(sidecar, indent=2), encoding="utf-8")
+    _publish(path, header + "\n".join(",".join(str(v) for v in row)
+                                      for row in series), sidecar)
     return series
 
 
@@ -281,8 +314,8 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
     safe = symbol.replace("/", "-").replace(".", "_")
     path = CACHE / f"{safe}_{interval}.csv"
     if path.exists() and not refresh:
-        rows = list(csv.DictReader(path.open(encoding="utf-8")))
-        return [(r["date"], float(r["value"])) for r in rows]
+        return _read_cached(
+            path, lambda rows: [(r["date"], float(r["value"])) for r in rows])
     import time as _time
     import urllib.error
     import urllib.request
@@ -326,10 +359,6 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
     if interval in _EODHD_RESAMPLE:
         k = _EODHD_RESAMPLE[interval]
         series = series[k - 1::k]
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_text("date,value\n"
-                    + "\n".join(f"{d},{v}" for d, v in series),
-                    encoding="utf-8")
     sidecar = {
         "symbol": symbol, "vendor": "eodhd-intraday",
         "native_interval": native, "interval": interval,
@@ -345,8 +374,8 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
     sidecar.update(_completeness_sidecar(
         series, symbol=symbol, interval=interval, observed_at=observed_at,
         source="eodhd-intraday"))
-    path.with_suffix(".provenance.json").write_text(
-        json.dumps(sidecar, indent=1), encoding="utf-8")
+    _publish(path, "date,value\n" + "\n".join(f"{d},{v}" for d, v in series),
+             sidecar, indent=1)
     return series
 
 #: WHICH VENDOR SERVES THIS REQUEST — ONE DECLARATION, TWO READERS.
@@ -421,8 +450,8 @@ def get_bars(spec: dict, *, interval: str, fetched_on: str,
     safe = symbol.replace("/", "-").replace(".", "_")
     path = CACHE / f"{safe}_{interval}.csv"
     if path.exists() and not refresh:
-        rows = list(csv.DictReader(path.open(encoding="utf-8")))
-        return [(r["date"], float(r["value"])) for r in rows]
+        return _read_cached(
+            path, lambda rows: [(r["date"], float(r["value"])) for r in rows])
 
     import time as _time
     import urllib.request
@@ -457,10 +486,6 @@ def get_bars(spec: dict, *, interval: str, fetched_on: str,
         raise IntradayUnavailable(
             f"{symbol}: no {interval} bars from the public source "
             f"(pair {base} may not be listed)")
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_text("date,value\n"
-                    + "\n".join(f"{d},{v}" for d, v in series),
-                    encoding="utf-8")
     sidecar = {
         "symbol": symbol, "vendor": "binance-public-klines",
         "interval": interval, "fetched_on": fetched_on,
@@ -473,8 +498,8 @@ def get_bars(spec: dict, *, interval: str, fetched_on: str,
     sidecar.update(_completeness_sidecar(
         series, symbol=symbol, interval=interval, observed_at=observed_at,
         source="binance-public-klines", vendor_close_times=closes))
-    path.with_suffix(".provenance.json").write_text(
-        json.dumps(sidecar, indent=2), encoding="utf-8")
+    _publish(path, "date,value\n" + "\n".join(f"{d},{v}" for d, v in series),
+             sidecar)
     return series
 
 
