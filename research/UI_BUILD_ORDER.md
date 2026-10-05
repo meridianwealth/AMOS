@@ -1071,3 +1071,88 @@ both rulings were delegated (read bottom-up):*
 | **verified** | sweep GREEN · dead_code GREEN · mc_render GREEN PR1–PR25 · check_contract GREEN at 1.12.0. Walk against the session's OWN pre-edit dump rather than the stale baseline: 1,311 → 1,312 sites, **+1 net**, and `look numsite` reads 53 arrived / 53 gone, **net +0** — a third independent confirmation of the re-keying diagnosis. No `parts` or learners finding arrived |
 | **LIMIT, stated** | the branch is reachable only via a **malformed** live `learnerCards`, and neither the walker (which deletes keys, letting the page's embedded fixture backfill them) nor the sweep can synthesise that state. No live regression is verified; **the degraded path itself is not render-tested** |
 | Order from here | the **22-finding review set** from `verify/walk/distinct.py` — then F9 (with F30) · F6 · F8 · F24 · F25 · F13 · then the four learners one per session · then F31's ten-page walk. `universe`'s feed-versus-nullable-cap ruling (GAPS.md **G-02**, ruling 2) remains **Hussain's**, and law 8 stays unexercised until it lands |
+
+
+*Dated disposition, 2026-10-05 — **FOUR ROWS WERE ALREADY BUILT, and the
+fifth attempt re-opened a settled ruling and was reverted.** Read bottom-up.*
+
+**The finding that matters more than any single row: this document's rows lag
+the work, and a session that follows them builds what is already built.**
+Measured this date, four in a row:
+
+| row | the row says | the code says |
+|---|---|---|
+| **F34** | *"F34's build (scoped above, first thing next session)"* | **BUILT.** `chart_increment` in `adaptive_apex/health/monitors.py` carries F34's dated rationale verbatim — the 19-of-58 monotone finding, the explicit STARVING alarm on a zero increment, the refusal to difference the level baselines. Gate GREEN at 400 worlds, 14 pins. The handover queuing it was written at 15:08 on 2026-10-01, **hours before the build landed** |
+| **F24** | *"the row is now 'add the narrow walk to the standing gate list'"* | **DONE.** `SUCCESSOR_PROMPT.md:592` already reads *"The standing gate list now has two walks, and both must be run after any page change"*, and `baseline-390.json` exists. F24 delivered the walker's seventh check (overflow) and a baseline per width |
+| **F9** | *"BUILD (small, charter) — drop the EVP counter…"* | **DONE.** The page carries *"F9 (2026-09-22, ruled: 'drop it'; B-016): the evidence-points counter is GONE… a score nobody records is a score nobody has."* And the second half is built too — the sweep carries **three** guards: no `EVP++` in live code, a render of every page × lens checking `innerText` for "evidence point", and a page-copy check |
+| **F13** | four home literals named | **DONE.** Three of the four are gone; the fourth is ratified behaviour, not residue — see below |
+
+### F13, and the mistake I made on it
+
+I read `vFamily()`'s `hc(L.status)==='up'?'Everything is okay.':…` as an
+overclaim: one served field licensing a claim about the whole estate, the
+same shape as B-053's *"vacuous truth shown as a clean bill of health"*. I
+rewrote it to quote the field in both branches.
+
+**The sweep went RED and it was right.** F13's own check, written 2026-09-22,
+pins BOTH directions:
+
+    L.status='attention' -> must NOT say "Everything is okay", must say the word
+    L.status='on-track'  -> MUST say "Everything is okay"   <- plainness, deliberate
+
+The defect F13 named was that the sentence rendered **unconditionally** while
+`status` read "attention". That is fixed. **An ok estate reading plainly is
+the ratified requirement**, because the family lens is the one a non-engineer
+reads. I had treated a settled, checked decision as a defect — *"a settled
+ruling it re-opens"*, which is on the adoption-hazard list I was given.
+**Reverted; all gates GREEN.** The check is the spec, and when a check fails
+the build is wrong.
+
+### Recorded, not built: nothing checks a whole-population claim that carries no number
+
+Looking for F13's residue surfaced a real gap. The walker's `claims` lens
+tests RATIOS — its findings read *"#/# · neither side of the ratio is a
+served count"*. **A universal claim with no number at all is invisible to
+it**: "everything", "all", "none", "no X" are unchecked. A check for those
+would have to know that the family lens's plainness is a RULED exception, so
+it is not a mechanical addition.
+
+**Not built now, on sequencing rather than reluctance**: the walk baseline is
+already red and unattributable, so a new check would pile findings onto a
+gate whose output cannot yet be reviewed. The review comes first.
+
+### The 390-px walk, which I owed and had not run
+
+*"Both must be run after any page change"* — and F27 changed the page. Run:
+**199 raw new findings → 15 distinct** by `verify/walk/distinct.py`, the same
+structure as 1600 (look 30/28 re-keying, 4.6x lens inflation). **The six
+`parts` findings appear at BOTH widths**, so they are real and not
+width-specific.
+
+### What those six actually are, and whose they are
+
+Traced to `L.components.registry` rows 2,3,4,5,7 — the **CL-89 alerts
+components** registered by the concurrent session:
+
+    "CONTENT rules - what may never leave the estate, enforced before a send
+     (CL-89 component 6)"
+    "The OUTBOX - an append-only ledger of every delivery decision
+     (CL-89 component 1)"
+
+The flagged number is **"component 6"** — a component index embedded as PROSE
+inside a description rather than carried as a served field. Same shape as the
+OneClick estate's own `exit_reason` note: *"prose by the estate's own naming
+habit, and the field-reach question does not judge prose."* **They belong to
+the session that added CL-89**, and this is the second time CL-89 has
+surfaced as an unfinished edge of that work — the first being
+`tests/test_health_benchmark.py` failing on `CL-89` unclassed in
+`adaptive_apex/health/benchmark.py`'s `FAULT_CLASS`.
+
+### Order from here, corrected
+
+**F8** (retire `remedy`/`effects`; needs a removal CR first — CR-042 is
+signed and `failureLearning` reads the stores) · **F6** (a ruling: 0 H33
+receipts exist, so keying process roots to gap classes would invent a join) ·
+the **whole-population claims check** · then the four learners one per
+session · then F31's ten-page walk. **F34, F24, F9, F13 are DONE and their
+rows above are stale** — strike them before working from them again.
