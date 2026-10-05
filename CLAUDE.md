@@ -759,3 +759,10 @@ research note §11):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **What has Hussain RULED from his phone that no session has written into the ledger yet?** | `tools/rulings_tickets.py` — every open ticket (RT-n) with his formulation VERBATIM; a session writes the ledger entry by the record's own route (an addendum, or a dated note under the item's own addendum), quotes the ticket, and runs the tool with the addendum number so it comes back to him on the ticket. The queue the bot walks him through is `adaptive_apex/alerts/rulings.py` — the register rows he owns, the fault-log rows needing a ruling, the ledger's open RULINGS lines, the fix-class-I orders — ordered by what each decision frees. **A resuming session reads the open tickets before anything else: they are rulings already given.** |
+
+*Dated addition, 2026-10-05 (append, not a table edit; the fault-log fold's
+first session):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **How does a fault become a register row?** | the VIEW at vault `05-build/fault-build-order.md` — seven stations (re-verify, cluster by mechanism, rank, rulings first, research, break test, fold), the measured shape of the log, and the cluster worksheet naming each cluster's addendum; the fault stays in the CL table as the log entry, the work is the Seq row, and `tools/id_namespace.py` with `--check CL-nn` resolves which row owns a fault id (the `CL_DISPOSITION` map in `adaptive_apex/governance/id_registry.py`). The VIEW is never the record: the addendum each worksheet row names is |

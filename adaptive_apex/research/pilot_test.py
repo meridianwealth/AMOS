@@ -56,6 +56,43 @@ The two-regime condition counts distinct labels in `{ts: (state, "FILTERED")}`
 form. A SMOOTHED label is refused — a pilot whose coverage was established
 with hindsight labels would claim regime breadth the live loop will not have.
 
+THE UNIT OF A TRADE — ONE DEFINITION, OWNED HERE (CL-37, CL-38; 2026-10-05)
+==============================================================================
+The pilot's minimum is stated in COMPLETED TRADES, and the window rule sizes
+the span to hold that many. Both halves used a different unit before this
+date, and the fault log measured the consequence:
+
+  * **CL-37 — sizing.** Every caller computed `trips_per_bar` as position
+    FLIPS per bar (`flips / len(posmap)`), and a round trip is TWO flips, so
+    the window held ~15 round trips where the pilot then demanded 30.
+    Re-measured 2026-10-05 over 24 cells of the four named families: true
+    round trips completed inside the sized window 11 to 23, never 30
+    (`scripts/measure_pilot_trade_unit.py`). In the pool, 23,360 pilot
+    resolutions read "N completed trades against a minimum of 30" against
+    5,808 continues, median N/M 0.57.
+  * **CL-38 — counting.** `_count_round_trips` reads trips off the NET
+    RETURN stream as runs of non-zero bars. A flat close inside a position
+    splits one trip in two; the half-cost charged on an exit bar makes a
+    flat bar non-zero and merges two trips. Measured full-series
+    counted/true 0.73x to 2.15x (AMD/rsi_reversion 232 counted vs 108 true).
+
+**The one definition is now the POSITION SEQUENCE.** `round_trips` counts a
+trip OPENED where the position leaves flat and COMPLETED where it returns to
+flat — or reverses, which completes one and opens another (the futures
+glossaries' "round turn": a purchase and its liquidating sale). It is the
+same definition for sizing (`trips_per_bar_from_positions`) and for
+verification (`run_pilot(in_sample_positions=...)`), so the two halves of the
+window rule cannot disagree about what a trade is. The return-runs
+approximation is kept ONLY as the fallback for a caller that has no position
+sequence, and a verdict reached that way SAYS SO in its reason and its
+`count_basis`. It is not a second definition; it is a declared degradation.
+
+What this does that the measurement did not require: a reversing family
+(long/short) is counted correctly, which the runs approximation never could;
+the respawn's `measured = completed_trades / window_bars` inherits a count
+in the right unit; and `scripts/phase1_measurements.py`'s turnover table can
+read the same function instead of restating the approximation (R-002).
+
 DETERMINISM
 ===========
 No clock, no randomness, no I/O beyond the registry's own guarded appends.
@@ -94,14 +131,20 @@ class PilotVerdict:
     pilot_net_return: Optional[float]
     performance_threshold: str = "unruled"
     reason: str = ""
+    #: How `completed_trades` was counted — "positions" (the one definition) or
+    #: "return runs (approximation)" when the caller supplied no positions.
+    count_basis: str = "return runs (approximation)"
 
 
 def window_bars_for(*, minimum_trades: int, trips_per_bar: float) -> int:
     """The shortest span expected to yield the minimum count.
 
-    `trips_per_bar` is the family's measured turnover on this bar size
-    (Phase 1's table; `scripts/phase1_measurements.py` re-derives it). The
-    calendar falls out, as the spec says — nobody chooses a window length.
+    `trips_per_bar` is the family's measured turnover on this bar size, **in
+    COMPLETED ROUND TRIPS per bar** — the unit `minimum_trades` is stated in.
+    Derive it with `trips_per_bar_from_positions`; a caller passing position
+    FLIPS per bar sizes a window that holds half the trades it will then be
+    asked to verify (CL-37). The calendar falls out, as the spec says —
+    nobody chooses a window length.
     """
     if minimum_trades < 1:
         raise PilotRefused(
@@ -114,12 +157,57 @@ def window_bars_for(*, minimum_trades: int, trips_per_bar: float) -> int:
 
 
 def _count_round_trips(returns: Sequence[float]) -> int:
-    """Completed trades as in-market runs bounded by flat bars — the same
-    approximation `phase1_measurements` documents, valid for the current
-    long-only families and to be revisited if a reversing family is ratified.
+    """THE APPROXIMATION — in-market runs bounded by flat bars, read off NET
+    returns. **Wrong in both directions and kept only as the declared
+    fallback** (CL-38, measured 0.73x to 2.15x of the true count): an
+    unchanged close inside a position reads flat and splits a trip; the
+    half-cost on an exit bar makes a flat bar non-zero and merges two. Use
+    `round_trips` on the position sequence wherever one exists.
     """
     active = [abs(r) > 1e-12 for r in returns]
     return sum(1 for i, a in enumerate(active) if a and not (i and active[i - 1]))
+
+
+def _sign(p) -> int:
+    return 0 if not p else (1 if p > 0 else -1)
+
+
+def round_trips(positions: Sequence, *, prior=0) -> tuple:
+    """(opened, completed) round trips in a position sequence — THE definition.
+
+    A trip OPENS where the position leaves flat and COMPLETES where it
+    returns to flat. A reversal (long to short, or back) completes one trip
+    and opens another in the same bar. `prior` is the position held before
+    the first element, so a window cut out of a longer sequence counts the
+    transition INTO its first bar — without it, a trip that completes on the
+    window's first bar would be invisible.
+
+    Only the SIGN of a position is read, so a scaled position (0.5, 1.0) is
+    one trip until it goes flat; a sizing change is not a trade.
+    """
+    opened = completed = 0
+    prev = _sign(prior)
+    for p in positions:
+        cur = _sign(p)
+        if cur != prev:
+            if prev:
+                completed += 1
+            if cur:
+                opened += 1
+        prev = cur
+    return opened, completed
+
+
+def trips_per_bar_from_positions(positions: Sequence, *, prior=0) -> float:
+    """COMPLETED round trips per bar over a position sequence — the figure
+    `window_bars_for` wants. The loop's former `flips / len(posmap)` is
+    `(opened + completed) / n`, twice this for a long-only rule (CL-37).
+    """
+    n = len(positions)
+    if n == 0:
+        return 0.0
+    _opened, completed = round_trips(positions, prior=prior)
+    return completed / n
 
 
 def run_pilot(pool_path, *, strategy: SpawnedStrategy,
@@ -130,7 +218,8 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
               trips_per_bar: float,
               regime_labels: Mapping,
               run_on: str,
-              reservation=None) -> PilotVerdict:
+              reservation=None,
+              in_sample_positions: Optional[Sequence] = None) -> PilotVerdict:
     """Size the window, place it, verify it, and return continue-or-kill.
 
     `in_sample_returns` is the strategy's dated-order return sequence up to
@@ -148,8 +237,24 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
     the verdict says UNVERIFIED, never refused — a loop not yet wired to
     reserve is not halted by the check that asks it to. The record proves
     order and boundary, not that nothing peeked (Szollosi et al. 2020).
+
+    **CL-37 / CL-38 (2026-10-05).** `in_sample_positions`, aligned bar for
+    bar with `in_sample_returns` (the position AT each bar; its return is the
+    one earned by the position held at the bar before), is the ONE definition
+    of a trade: completed trades are counted by `round_trips` on the window's
+    slice with the bar before the window as `prior`. A caller that supplies
+    none gets the return-runs approximation and a verdict whose `count_basis`
+    and reason say so — a loop not yet wired to pass positions is not halted
+    by the check that asks it to, and is not allowed to look verified either.
+    A positions sequence of the wrong length is REFUSED: a misaligned count
+    is worse than an absent one.
     """
     from adaptive_apex.research.holdout_reservation import check as _check_reservation
+    if in_sample_positions is not None and len(in_sample_positions) != len(in_sample_returns):
+        raise PilotRefused(
+            f"{len(in_sample_positions)} positions against {len(in_sample_returns)} "
+            "returns: the position sequence must cover the in-sample series bar "
+            "for bar, or the trade count is taken over the wrong window")
     res_state, res_reason = _check_reservation(
         reservation, holdout_start_index=holdout_start_index,
         n_in_sample=len(in_sample_returns))
@@ -197,7 +302,14 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
                 "loop will not have — the same refusal regime_lag makes.")
         states.add(value[0])
 
-    trades = _count_round_trips(window)
+    if in_sample_positions is not None:
+        prior = in_sample_positions[start - 1] if start > 0 else 0
+        _opened, trades = round_trips(in_sample_positions[start:holdout_start_index],
+                                      prior=prior)
+        count_basis = "positions"
+    else:
+        trades = _count_round_trips(window)
+        count_basis = "return runs (approximation)"
     mean = sum(window) / len(window) if window else 0.0
     var = (sum((x - mean) ** 2 for x in window) / (len(window) - 1)
            if len(window) > 1 else 0.0)
@@ -231,7 +343,9 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
     outcome = "kill" if kills else "continue"
     reason = ("; ".join(kills) if kills else (
         f"{trades} trades over {bars} bars spanning {len(states)} regimes; "
-        "performance recorded, threshold unruled")) + f" || holdout boundary {res_state}: {res_reason}"
+        "performance recorded, threshold unruled")) + (
+        f" || trades counted from {count_basis}"
+        f" || holdout boundary {res_state}: {res_reason}")
     resolve(pool_path, trial_id, result_summary=f"{outcome}: {reason}",
             date=run_on)
     return PilotVerdict(
@@ -239,4 +353,4 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
         window_start_index=start, window_end_index=holdout_start_index,
         completed_trades=trades, minimum_trades=minimum_trades,
         regimes_spanned=len(states), pilot_sharpe=sharpe,
-        pilot_net_return=net, reason=reason)
+        pilot_net_return=net, reason=reason, count_basis=count_basis)

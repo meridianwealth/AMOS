@@ -221,6 +221,33 @@ NAMESPACES: tuple[Namespace, ...] = (
              "flags a governance call, implement the default and surface it.",
     ),
     Namespace(
+        prefix="CR",
+        title="Creation-loop fault folds",
+        authority="engineering, via the live register",
+        status=SpaceStatus.OPEN,
+        note="The register rows the fault log's clusters become — one row per "
+             "MECHANISM (the Where cell's owner module plus the gap the rows "
+             "name), issued under Seq L01, L02, ... by the fold sessions of "
+             "2026-10-05 onward (vault 05-build/fault-build-order.md is the "
+             "method's VIEW). Every CL id a row carries is mapped to it in "
+             "CL_DISPOSITION below, pinned both ways by "
+             "tests/test_one_register.py.",
+    ),
+    Namespace(
+        prefix="CL",
+        title="The fault log's own ids",
+        authority="the fault log table; faults are logged there, work is "
+                  "registered in the Seq table",
+        status=SpaceStatus.OPEN,
+        note="The `Open items in the creation loop` table at the END of "
+             "open-items.md — 89 rows on 2026-10-05, every id written "
+             "qualified and bold (**CL-01**). OPEN because faults keep being "
+             "logged (CL-90 will come); it issues FAULT ids and never work, "
+             "which is why its site is declared separately from the live "
+             "register's and why a CL id resolves to a register row only "
+             "through CL_DISPOSITION.",
+    ),
+    Namespace(
         prefix="CPB",
         title="Cost-and-paper build order, its own numbering",
         authority="closed — new rows go to the live register, namespaced",
@@ -269,7 +296,7 @@ NAMESPACE_BY_PREFIX = {n.prefix: n for n in NAMESPACES}
 
 #: A qualified id: PREFIX-local. The shape matches `ruling_register.py`'s
 #: `R-[A-Z]{2,4}-\d+` family deliberately — one convention, not two.
-QUALIFIED = re.compile(r"^(REG|CPB|CP|HC|M14|GOV|LEG|RET)-(.+)$")
+QUALIFIED = re.compile(r"^(REG|CPB|CP|HC|M14|GOV|LEG|RET|CR|CL)-(.+)$")
 
 #: A bare local part as the registers actually write them: 38, 35a, 39f.
 BARE_LOCAL = re.compile(r"^\d{1,3}[a-z]?$")

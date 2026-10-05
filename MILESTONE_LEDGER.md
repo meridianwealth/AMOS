@@ -67660,3 +67660,264 @@ skipped-step field) are proposals for the register once Hussain reads this.
 
 FILES. New: `research/R-F2F-fault-to-fix-loop.md`, `scripts/mc_fault_to_fix_loop.py`,
 `artifacts/mc_fault_to_fix_loop.json`.
+## Addendum 580 — THE FAULT-LOG FOLD, FIRST CLUSTER: `L01 CR-PILOT-TRADE-UNIT` (CL-37, CL-38) re-verified, researched, break-tested and its mechanism BUILT in the owner module — the pilot's trade is now ONE definition, the position sequence, for sizing and for verification; CL-89 CLOSED at station 1 as the method's control; the register row, the `CL` issuance site and `CL_DISPOSITION` are PREPARED and dry-run on a vault copy, and WAIT on the pen and on one ruling that is not engineering's (2026-10-05)
+
+**SUITE BEFORE: 6,739 collected / 6,727 passed / 8 skipped / 4 failed. SUITE AFTER: 6,751 collected / 6,738 passed / 8 skipped / 5 failed. The delta is this session's 12 new tests, all passing. Four failures are the pre-existing ones below; the FIFTH, `tests/test_protocol_lens.py::test_k17_is_a_class_twinned_and_the_nine_reference_rows_moved_to_it`, appeared between the two runs with the concurrent session's commit 8114741 (CL-90..CL-99 classified into the benchmark's FAULT_CLASS, which that test pins to nine rows), fails alone on files this session never touched, and is that session's. The four pre-existing failures, each re-run alone before being attributed, are the concurrent session's: `tests/test_addendum_citations_are_quote_verified.py::test_the_addendum_number_space_gains_no_new_duplicates` (the heading of addendum 535 appears twice in HEAD — the frozenset of historical duplicates is that session's ratchet and is not widened here), `tests/test_fx_per_pair_cost.py::test_an_fx_failure_does_not_cost_the_crypto_blocks` (the live targeting table holds 82 rows), `tests/test_opportunity_disposition.py::test_the_live_replay_shows_fifteen_at_detection_not_twenty_two`, `tests/test_supersede_duplicate_orders.py::test_the_live_store_holds_one_open_order_per_condition`.**
+
+### 1. WHAT THIS SESSION IS, AND WHAT IT IS NOT
+
+Hussain, 2026-10-05, the handover: *"You are folding the fault log into the
+register: ONE MECHANISM GROUP PER SESSION — re-verified, researched,
+break-tested and ratcheted before it becomes a register row. Nothing else this
+session."* And the same day: *"make sure we do proper graded research before
+implementation ... Read at least one source that argues the other way ...
+Decide on A; let B shape; never lean on C ... put the solution into monte carlo
+... before adopting it: reused holdout, hindsight labels, small N per cell,
+uncounted trials, cost differences, a settled ruling it re-opens, an existing
+module it duplicates ... Only after that we implement."*
+
+The method is the seven stations of the plan section "2026-10-05 — FOLDING
+THE FAULT LOG INTO THE REGISTER", now carried as a VIEW at vault
+`05-build/fault-build-order.md` (first lines: *"THIS FILE IS A VIEW. THE
+LEDGER IS THE RECORD."*), with one pointer added to `CLAUDE.md`. Stations 1–6
+are complete for the first cluster. Station 7 — the Seq row, the dispositions,
+the dated notes on the fault rows — is PREPARED and dry-run, and is not
+written, for two reasons that are both Hussain's: the pen on `open-items.md`
+(the concurrent session holds 38 uncommitted insertions there, CL-90..CL-99
+among them), and the ruling in §7 below.
+
+### 2. RESUME PROTOCOL, AS RUN
+
+Suite first (above). `tools/rulings_tickets.py`: no open tickets. The pen:
+`git status --short 05-build/open-items.md` read ` M` (53 lines changed when
+first read, 63 by the end of the session) — the concurrent session's edits;
+reported to Hussain, nothing in that file touched.
+
+### 3. STATION 1 — RE-VERIFIED TODAY, NOT FROM MEMORY
+
+No harness reproduced the figures the two rows quote, so one was BUILT:
+`scripts/measure_pilot_trade_unit.py` over the loop's OWN functions —
+`run_specifications.SINGLE` / `GRIDS` / `single_returns`,
+`pilot_test.window_bars_for` and `_count_round_trips`, `held_book.load_adjusted_series`
+— on the six cached series the rows name plus the two ratified traded
+instruments, 117 cells; artifact `artifacts/measure_pilot_trade_unit.json`.
+
+| row | the Evidence cell said (2026-09-27) | measured 2026-10-05 | outcome |
+|---|---|---|---|
+| CL-37 | true round trips inside the sized window 10 to 23, never 30 (14 cells) | **11 to 23, never 30** over 24 named-family cells; 0 of 24 reach the minimum | **LIVE** |
+| CL-37 | pool: 10,065 "pilot kill ... minimum of 30" vs 5,098 continue | **23,360 vs 5,808** (11,679 pre-September form + 11,681 current form); median N/M 0.57; 16,997 kills in 0.5 ≤ N/M < 1 | **LIVE — grown to 80% of pilot resolutions** |
+| CL-38 | counted/true: AMD/ts_momentum 2.00x, breakout 1.66x, stretch 1.39x; EURUSD 0.87x; BTC 0.81x | AMD/ts_momentum **1.98x** (226 vs 114), breakout 1.65x, stretch 1.39x, rsi 2.15x; EURUSD/ts_momentum 0.89x; BTC/ts_momentum 0.81x; range 0.73x–2.15x | **LIVE** |
+| CL-89 (the CONTROL) | "the row closes on the first delivered digest" | `data/alerts/outbox.jsonl` carries `{"kind": "digest", "day": "2026-10-03", "message_id": 5}` — the first delivered digest; message_id 30 on 2026-10-04 follows | **CLOSED-BY addendum 550** |
+
+The control closed from a store row, as the method requires. Two things the
+rows did not say, found while measuring: (a) the runs counter counts runs
+STARTED (trips opened), not completed — a third, one-trip slip; (b) the Where
+cell's line numbers have moved (`loop_background.py` ~1556–1567 today), the
+arithmetic has not. Across all 117 cells today's arithmetic kills 103; the
+unit-corrected pilot kills 52, and 25 of those are the doubled window
+exceeding the development span — the data gate's *"infeasible ex ante"*, not
+a pilot verdict.
+
+### 4. STATION 2 — ONE MECHANISM, AND WHY
+
+Both rows name the pilot's completed-trade count at the two places it is
+produced on one call path (`loop_background → run_pilot`), owned by
+`adaptive_apex/research/pilot_test.py`: the window that must hold it (sized in
+position FLIPS, CL-37) and the counter that verifies it (runs of non-zero net
+return, CL-38). The loop's own arithmetic proves they are one: the AMD cells
+that CONTINUE today do so only because the over-count cancels the half-sized
+window. A fix to either alone leaves the verdict set by the other. Register-row
+cells read "—", so the cluster attaches to nothing and earns a new row.
+
+### 5. STATIONS 3 AND 4 — RANK, AND NO RULING
+
+Tier 1, a priori and stated: the pilot is the creation funnel's dominant kill
+(80% of its resolutions), on the constraint — the chain to the first
+live-ready strategy. It frees no declared register row (`register_order.py
+--freed`) and no health-estate question measures the pilot's unit, so it also
+meets tier 2's detection clause. Neither row needs a ruling: `MIN_TRADES = 30`
+and its provenance stand, R-CL-22's continue/kill stands, v21 line 24 stands —
+the window rule's own words are *"the family's minimum completed-trade
+count"*, and this act makes the code mean them.
+
+### 6. STATION 5 — RESEARCH, GRADED (`research/R-CL37-38-pilot-trade-unit.md`, three legs, Agreement; conforms to I43's pin)
+
+Leg 1, the record (§3). Leg 2: **A** Lo 2002 (PDF read) — *"the variances of
+both estimators approach zero as T increases, reflecting the fact that the
+estimation errors become smaller as the sample size grows"*; the precision
+unit is return OBSERVATIONS, not trades, so a trade floor is a TURNOVER floor
+and is not sold here as a significance test. **A** Bailey–López de Prado
+MinTRL (López de Prado's slides, read: *"How long should a track record be in
+order to have statistical confidence that its Sharpe ratio is above a given
+threshold?"*, in observations) — the estate's ratified door already answers
+sufficiency in the right unit (R-CL-15, addendum 104); the pilot's 30 stays
+the loop's a-priori floor. **A (definition)** the NFA's round turn — *"all
+transactions where an actual futures position is closed out or offset"* — a
+trade completes when the position closes, which the position sequence
+implements and the return stream cannot. **A, contrary** Moskowitz–Ooi–Pedersen
+2012: long-hold rules legitimately complete few trips, so a window in the right
+unit is twice as long and more cells go INFEASIBLE — the honest state, never a
+reason to keep a half window that reads feasible. **B** Tomasini–Jaekle's
+~30-per-parameter rule of thumb and the estate's own addenda 99/104 (the
+"30 trades" rule graded B/C there) — shape only: the floor is stated in
+trades, so it must be counted in trades. **C** vendor pages — named, not
+leaned on.
+
+Checked before adopting: no reused holdout (the window stays before the
+holdout, longer, refused when the span cannot hold it); no hindsight labels
+(positions are the rule's causal output); N per cell rises; no uncounted trial;
+no cost change; no settled ruling re-opened; no duplicate module —
+`round_trips` is the estate's only positions-based counter (inventory
+`--check round_trip` returns cost modules only) and `_count_round_trips` is
+kept as the DECLARED fallback, not a second definition.
+
+**A fourth site, found on the way:** the loop's `TURNOVER` table is documented
+as *"position flips per bar"* and labelled trips; it is the data gate's
+`family_trips_per_bar`, so the gate's `estimated = bars × family_trips_per_bar`
+reads about 2x the trades a cell will complete. `scripts/phase1_measurements.py`'s
+turnover table counts the same return runs. Named on the row; not built here —
+the table lives in the creation track's file, in flight.
+
+### 7. STATION 6 — BREAK TEST BEFORE THE ROW: `scripts/mc_pilot_trade_unit.py` (400 worlds, seed 20261005; `artifacts/mc_pilot_trade_unit.json`)
+
+Seeded Markov position sequences with planted (opened, completed) truth —
+long-only, reversing and scaled — and net returns in the loop's own
+convention (half the round-trip cost on a change bar; a share of in-position
+closes exactly flat). Six invariants, four plants, R-24 declared:
+
+      I1  the count is exact on the full sequence        OK   0/400 miscounted
+      I2  the window is unbiased in its own unit          OK   mean true-in-window/30 = 0.991
+      I3  the window count is exact, with `prior`         OK   0/386 miscounted
+      I4  the runs approximation is wrong where the log
+          says and right on the known-good world         OK   over-counts 55 flat-close worlds,
+                                                              under-counts 19 re-entry worlds
+      I5  through run_pilot: exact, basis stated,
+          wrong length REFUSED                            OK   20 real pilot runs
+      I6  the all-flat world refuses                      OK
+
+      --plant-flips      RED  I2 reads 0.539 — the sizing every caller ran until today
+      --plant-runs       RED  I3: 371 of 386 windows miscounted — the counter the pilot ran
+      --plant-no-prior   RED  I3: 26 windows, the trip completing on the window's first bar
+      --plant-sign-blind RED  I1: 100 of 400 (the scaled worlds)
+
+No parameter is set by the design, so there is no ratchet to build: a unit
+correction has nothing to notch. Where it was Gaussian-measured (the pool's
+kill share), it is a figure to RE-MEASURE after the wiring, not to combine.
+
+### 8. WHAT WAS BUILT — the owner module, and the line it keeps
+
+`adaptive_apex/research/pilot_test.py`: `round_trips(positions, prior=)` —
+(opened, completed), a reversal completes one and opens another, sign only;
+`trips_per_bar_from_positions`; `run_pilot(in_sample_positions=)` counts from
+positions and says so in `count_basis` and the reason; a positions sequence
+of the wrong length is REFUSED; absent, the return-runs approximation runs
+and the verdict DECLARES it — *"a loop not yet wired to pass positions is not
+halted by the check that asks it to, and is not allowed to look verified
+either."* All 13 existing pins in `tests/test_pilot_test.py` pass unchanged;
+`tests/test_pilot_trade_unit.py` adds 12, two-way: each measured defect
+reproduced on a planted sequence where the old arithmetic reads wrong and the
+new reads right, and the fault's whole claim on one cell — same rule, same
+data, the old pilot KILLS and the corrected one CONTINUES.
+
+**The live loop is NOT wired, deliberately, and the wiring is three lines, not
+one.** `scripts/loop_background.py` is the concurrent session's file in flight
+(107 uncommitted lines on 2026-10-05). When it is wired: `trips_bar` from
+`trips_per_bar_from_positions`, `in_sample_positions` passed to `run_pilot`,
+and the two `/ 2` at the trips/yr cap and the toll gate DROPPED — they were
+correcting the flips unit locally and would halve a correct figure. The four
+other callers (`counterfactual_cost_rejudge.py`, which must mirror the live
+loop to stay a counterfactual; `loop_kk_queue.py`, `loop_first_pass.py`,
+`loop_extended_pilots.py`, which size from `TURNOVER`) follow the same step.
+CL-96, appended by the concurrent session today, names the same call site for
+I45/I46's wiring — the two land together.
+
+### 9. STATION 7 — PREPARED, DRY-RUN, NOT WRITTEN
+
+Dry-run on a COPY of the vault (99 fault rows): the Seq row parses, is the
+only change to `tools/register.py --startable` (live: G10 G35 G36 G38 I30 I32
+I51 Y07; copy: + L01), `register_order.py --write` places it at Order 7 and
+`--check` reads all 167 rows matching; the `CL` issuance Site parses 99 fault
+ids and `--check CL-37` resolves to the row at `open-items.md:518`; the
+extended `tests/test_one_register.py` passes against the copy with the
+unfolded-set ratchet at 96. The prepared texts:
+
+      Seq L01 | id CR-PILOT-TRADE-UNIT | Owner engineering | Tier 1 |
+      Workstream creation-loop | Milestone M14 | Status OPEN — mechanism
+      BUILT 2026-10-05 (this addendum) in pilot_test.py; the live loop's
+      wiring is the creation track's and is NOT done | Blocked on: none —
+      startable (the three lines above once loop_background.py is
+      committed; then TURNOVER and phase1 re-derived; the four callers) |
+      Done when: plants RED (4 of 4); the live loop passes positions and
+      sizes in completed trips, and the pool's kill-on-minimum share (80%
+      of 29,168 pilot resolutions today) is re-measured after; the data
+      gate's turnover estimate reads the same unit; the re-score of every
+      scenario bearing on the pilot recorded | Source: this addendum
+
+      CL_DISPOSITION: 37 -> CR-PILOT-TRADE-UNIT, 38 -> CR-PILOT-TRADE-UNIT,
+      89 -> FOLDED_DONE. Namespaces CR (creation-loop fault folds, OPEN)
+      and CL (the fault log's own ids, OPEN — CL-90 came today, as
+      predicted) are DECLARED in this commit; QUALIFIED matches both.
+
+      Dated notes at the END of the Evidence cells of CL-37, CL-38, CL-89
+      with today's figures beside the old; CL-89's Status OPEN -> CLOSED
+      2026-10-05 (this addendum); "-> L01 CR-PILOT-TRADE-UNIT" appended
+      to the two Register-row cells.
+
+**THE RULING THIS WAITS ON, PUT TO HUSSAIN IN SESSION (not the phone — it
+amends a check, and R3 says never in the same act as a build).**
+`tests/test_one_register.py::test_only_one_site_is_open_for_issuance`
+asserts `len(open_sites) == 1`. Declaring the fault log an issuance site
+with `closed=False` fails the count; declaring it `closed=True` makes every
+future fault row a new id in a closed space, which the Site's own docstring
+calls a defect. Neither is engineering's to pick. **Recommended:** the test's
+premise is *"one register issues WORK"*; amend it to assert exactly one open
+site whose header is the Seq header (work) plus at most one open site whose
+header is the fault log's (fault ids), both in `open-items.md`, and the
+stray-row check to exclude the fault-log site — in its own commit with his
+words quoted. The amended test is written and dry-run; it still fails on a
+second WORK site.
+
+### 10. THE PLANTS OF THE METHOD ITSELF (first session, once)
+
+CL-89 closed at station 1 from the outbox row: YES. `--check CL-37` resolves
+after 7(b): YES on the copy (NOTHING ISSUES IT before). A planted CL id with
+no disposition fails `test_one_register`: YES on the copy
+(`test_a_planted_unfolded_fault_is_caught`). `register_order` refuses a
+hand-set Order: inherited, `tests/test_register_order_is_derived.py`.
+`--startable` changes only by the fold's row: YES on the copy.
+
+### 11. HONEST LIMITS
+
+(a) The mechanism is built in the owner module and NOT reached by the live
+loop until the three-line wiring lands; until then every live pilot verdict
+reads *"trades counted from return runs (approximation)"* by name, which is
+the honest state and the funnel's to show. (b) The re-measurement keeps every
+bar; the loop drops bars without a regime label before sizing, so the live
+window differs by a few bars where labels are sparse — a reproduction of the
+arithmetic, not a replay of one night. (c) The pool count spans two result
+forms and both epochs of the loop; the 80% is of pilot resolutions that
+reached the minimum-trade test, not of all cells. (d) The corrected window
+doubles, and 25 of 117 measured cells become infeasible on their development
+span — fewer pilot kills AND more ex-ante refusals is the honest effect, and
+the fault log did not state the second half. (e) The CFTC glossary page
+truncates before "Round Turn"; the NFA definition is quoted via a secondary
+copy and graded accordingly.
+
+RULINGS. One raised, prepared, recommended: amend
+`test_only_one_site_is_open_for_issuance` to "one WORK site plus at most one
+FAULT-ID site, both in open-items.md" (his words to be quoted in the commit
+that applies it). None resolved by this act. The pen on `open-items.md` is
+his to hand over.
+
+FILES. New: `scripts/measure_pilot_trade_unit.py`, `artifacts/measure_pilot_trade_unit.json`,
+`scripts/mc_pilot_trade_unit.py`, `artifacts/mc_pilot_trade_unit.json`,
+`tests/test_pilot_trade_unit.py`, `research/R-CL37-38-pilot-trade-unit.md`;
+vault `05-build/fault-build-order.md` (the VIEW, committed in the vault by
+path). Edited: `adaptive_apex/research/pilot_test.py` (the one definition;
+the approximation kept as the declared fallback), `adaptive_apex/governance/id_registry.py`
+(namespaces CR and CL; QUALIFIED), `CLAUDE.md` (one pointer),
+`MILESTONE_LEDGER.md` (this addendum). Prepared and NOT applied: the Seq
+row, the fault-row notes, the `CL` Site, `CL_DISPOSITION`, the
+`tests/test_one_register.py` extension and the `tools/id_namespace.py` print
+— each lands with a dated note under this addendum when the pen and the
+ruling arrive.
