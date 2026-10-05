@@ -285,11 +285,26 @@ def test_the_disposition_map_does_not_invent_items(index):
 
 from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 
-#: MEASURED 2026-10-05. After the SECOND fold (L01: CL-37, CL-38; L02: CL-57, CL-58,
-#: CL-59; the control CL-89): 99 fault rows, 6 with a disposition.
-#: May only fall — the fold is one mechanism cluster a session, so completeness is a
-#: ratchet here and not a precondition.
-UNFOLDED_CL_BASELINE = 93
+#: MEASURED 2026-10-05, after the second fold (L01: CL-37, CL-38; L02: CL-57,
+#: CL-58, CL-59; the control CL-89), the concurrent session's CL-100, and CL-101/CL-102
+#: logged by this session (the done index's reverted-commit credit; the probe's
+#: comment-stripping write):
+#: 102 fault rows, 7 with a disposition, 95 without.
+#:
+#: **THE UNFOLDED RATCHET CANNOT BE THE WHOLE CHECK, AND A REAL SUITE RUN
+#: PROVED IT THE DAY IT WAS WRITTEN.** It went RED on 2026-10-05 because the
+#: concurrent session LOGGED `CL-100` before its disposition landed — correct
+#: behaviour by the log's own rules, since faults keep being logged — and this
+#: count cannot tell that from the defect it exists for, a fold being UNDONE.
+#: Both raise it. So it stays as the PRESSURE to keep folding, and the check
+#: below carries the invariant: the FOLDED count is monotone under exactly one
+#: of the two, because logging a fault leaves it alone and undoing a fold
+#: lowers it. Nothing is weakened; the second is strictly stronger for the case
+#: the first was written for.
+UNFOLDED_CL_BASELINE = 95
+
+#: The folded count may only RISE. Raised by a fold, never by a logged fault.
+FOLDED_CL_BASELINE = 7
 
 
 def _cl(index):
@@ -300,6 +315,32 @@ def test_the_fault_log_parses_as_an_issuance_site(index):
     """The probe that NOTHING ISSUES IT used to print: every bold CL id is seen."""
     ids = sorted(int(i.local) for i in _cl(index))
     assert ids and ids[0] == 1 and ids == list(range(1, len(ids) + 1)), ids[:5]
+
+
+def test_the_folded_fault_set_may_only_grow(index):
+    """The invariant the unfolded count cannot carry: a fold is never undone.
+
+    A fault id that HAD a disposition and lost one is a fold reverted — the
+    register row renamed, retired or deleted while the fault still points at
+    it. The unfolded count rises on that AND on an ordinary logged fault, so
+    it cannot separate them; this can, because logging a fault does not change
+    the folded count at all.
+    """
+    folded = [i.local for i in _cl(index)
+              if i.is_active and i.local in CL_DISPOSITION]
+    assert len(folded) >= FOLDED_CL_BASELINE, (
+        f"{len(folded)} fault ids carry a disposition against a baseline of "
+        f"{FOLDED_CL_BASELINE}: a fold was UNDONE. A logged fault cannot cause "
+        f"this — it leaves the folded count alone — so a register row a fault "
+        f"points at has been renamed, retired or deleted.")
+
+
+def test_a_planted_undone_fold_is_caught(index):
+    """The probe must fire before its zero is worth anything."""
+    planted = dict(CL_DISPOSITION)
+    planted.pop("57")
+    folded = [i.local for i in _cl(index) if i.is_active and i.local in planted]
+    assert len(folded) == FOLDED_CL_BASELINE - 1 < FOLDED_CL_BASELINE
 
 
 def test_the_unfolded_fault_set_may_only_shrink(index):
