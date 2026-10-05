@@ -70218,3 +70218,36 @@ Seq row **`L03 CR-BOUNDARY-OWNER`**, tier 1, workstream creation-loop, Status BU
 RULINGS: none resolved, none newly raised. **Two decisions surfaced on the row, both because taking them would move a boundary:** whether `loop_kk_queue`'s cross-asset arm should split the same input as the other seventeen, and whether §46.9's *"25% of the span"* governs over the loops' count rule, which would move ISUS's and MXNZAR's windows.
 
 FILES. New: `scripts/measure_boundary_sites.py`, `artifacts/measure_boundary_sites.json`, `scripts/mc_boundary_owner.py`, `artifacts/mc_boundary_owner.json`, `tests/test_boundary_owner.py`, `research/R-CL95-96-boundary-owner.md`, `tools/fold_pending/L03_apply_fold.py`. Edited: `adaptive_apex/research/holdout.py` (the two entry points and the named thin figure), `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION`), `tests/test_one_register.py` (the measured baselines), and the nine rewired runners — `scripts/loop_background.py`, `loop_first_pass.py`, `loop_kk_queue.py`, `loop_extended_pilots.py`, `loop_ku_continue.py`, `loop_ku_pass.py`, `loop_open_universe.py`, `counterfactual_cost_rejudge.py`, `run_specifications.py`. Vault: `05-build/open-items.md` (the L03 row, two dated notes, the regenerated Order column) and `05-build/fault-build-order.md` (L03 folded, L04 named).
+
+*Dated note, 2026-10-05, same session, under addendum 584 — THE FULL SUITE, AND
+A CORRECTION TO MY OWN COMMIT MESSAGE.*
+
+**SUITE after the rewiring: 6,805 collected / 6,791 passed / 8 skipped / 6
+failed.** Five are the concurrent session's standing failures, listed in
+addendum 581's note and each re-run alone before being attributed. **The SIXTH
+was TRANSIENT and is green now, and it is worth recording because it is the
+two-session race measured in a real run rather than argued about:**
+`tests/test_health_benchmark.py::test_every_logged_fault_has_a_class_and_no_class_is_invented`
+fired in the window between this session appending `CL-101`, `CL-102` and
+`CL-103` to the fault log and the other session classing them in its commit
+`30bf0e9` (addendum 583). All 103 logged rows now carry a class — `CL-101` K06,
+`CL-102` and `CL-103` K00:design — and the check passes alone and in place.
+**That is exactly the shape `CL-100` and `I53 HC-APPEND-ATOMIC` describe**, and
+it resolved without intervention because the other session was working the same
+hour; a session appending a fault row and stopping would have left the suite red
+for whoever came next. Noted as a cost of the cadence, not as a defect in the
+check.
+
+**THE CORRECTION.** The vault commit `13ede01`'s message says that, on every
+surviving row, *"no cell other than the GENERATED Order column differs"*. That
+is **not what the check in front of me printed**: four cells of the other
+session's own `I53 HC-APPEND-ATOMIC` row had changed, and it had added a new row
+`I54 HC-FIX-LOOP`. Both are that session's work, both travel in my commit, and
+**nothing was lost** — the verification that mattered, that no Seq row and no
+`CL` row of the committed version is absent, did hold and still holds. But the
+sentence as written overstates the check it reports, and the rule that a claim
+is checkable at the moment it is made applies to a commit message as much as to
+an addendum. The accurate statement: no row was lost; the only cells that
+changed on rows I did not write were that session's own, on its own row.
+
+RULINGS: none. FILES. `MILESTONE_LEDGER.md` (this note).
