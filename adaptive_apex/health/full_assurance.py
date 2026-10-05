@@ -900,6 +900,10 @@ def run_full_assurance(run_on: str, root: str = ".",
             v9_lines["component_implementation"] = report_line(None)
             return []
         v9_lines["component_implementation"] = report_line(ci_project(root))
+        # I56 (2026-10-05, CL-104): F17's candidates VETTED by reach, printed
+        # beside it — the line a reader can act on; F17's stays as the record
+        from .component_vetting import report_line as _vet_line, vet as _vet
+        v9_lines["component_vetting"] = _vet_line(_vet(root))
         return []
     guarded("component implementation, the components no module implements (F17)",
             _component_implementation)
@@ -1103,6 +1107,8 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(v9_lines["unverified_figures"])
     if "component_implementation" in v9_lines:
         lines.append(v9_lines["component_implementation"])
+    if "component_vetting" in v9_lines:
+        lines.append(v9_lines["component_vetting"])
     if "data_need" in v9_lines:
         lines.append(v9_lines["data_need"])
     if "layer_map_status" in v9_lines:

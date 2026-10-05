@@ -654,6 +654,32 @@ CHANGES: Tuple[Registered, ...] = (
                                    "dropped before build; the real-row drift form "
                                    "was simulated without hindsight (V4)"),
         can_shadow=True),
+    Registered(
+        _c("I56", "component vetting: F17's candidate-unimplemented components "
+           "vetted by reach before any is called unimplemented",
+           "CL-104: the nightly named 17 of 50 components 'NO implementing "
+           "module' from a join it never vetted; hand-vetted, 13 were "
+           "implemented and reached, 3 built and unwired, 1 absent",
+           "HC.components.vetted: AMBER naming only VETTED absences and "
+           "unwired builds; weak evidence reads UNVETTED, never a verdict"),
+        ("HC.components.vetted",), (), 27,
+        (True, "on the live tree: of the 17, the rule's negatives are all true "
+               "(28 spec ensemble unwired) and no absence is hidden; on the 33 "
+               "it never saw, its three negatives (5 light scan, 6 availability "
+               "probe, 29 nested regime test) are all true by hand"),
+        (True, "tests/test_component_vetting.py: a reached named module "
+               "IMPLEMENTED and its unreached twin BUILT_UNREACHED; a generic "
+               "collision, a one-word head mention and a passing comment all "
+               "read UNVETTED; a checker's mention does not count"),
+        (True, "one receipt; it names only vetted negatives, so a backlog of "
+               "UNVETTED is listed, not alarmed"),
+        adjacent_by_hand=(True, "scripts/mc_component_vetting.py: negative-grade "
+                                "precision 1.0 against F17's 0.41, absences hidden "
+                                "0.02 against 0.43, on estates the rule never saw"),
+        prospective_by_hand=(True, "both plants RED; the first collision plant "
+                                   "MISSED and found the rule's second source of "
+                                   "precision (refusing 'no name' as 'absent')"),
+        can_shadow=True),
 )
 
 

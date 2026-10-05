@@ -71053,3 +71053,294 @@ row in `data/loop_state/` carries the new fields yet — the newest row with a
 `g1_door_values` block is dated 2026-10-02. The path is proven on real data with
 the real functions; the live store will carry it at the next sweep, and that is
 one grep when it does.
+## Addendum 590 — `I56 HC-COMPONENT-VET` BUILT (CL-104): the checker no longer prints a list of "unimplemented" components it never checked — it VETS each by reach first, and the line it was printing was right one time in seventeen (2026-10-05)
+
+### 1. THE DEFECT, AND THE STANDING INSTRUCTION IT WAS BUILT UNDER
+
+Hussain, on the nightly's *"17 of 50 spec components have NO implementing
+module"*: *"whats the point of highlighting 17 faults when the checker doesnt
+even know if they are actually faults?"* — logged as CL-104 under addendum
+588 (attributed there). Then: *"dont wait for my rulings on any health checker
+upgrade that we will do in this session. as long as what we are building is
+backed with breaktested research and our build is thorough, triangulated and
+has been put into simulations, you have my blessing."* Built under that.
+
+### 2. THE MEASUREMENT THAT DECIDED IT
+
+The 17 hand-vetted against the code: **13 implemented by a module a running
+loop reaches** (universe graph, extractability, budget governor, frontier,
+regime, family conventions, spawn, pilot, judge gates, simplicity gate,
+scorecard, twins, pilot sizing), **3 built and reached by nothing** (10
+crowding, 28 spec ensemble, 45 netting & exclusivity), **1 truly absent** (18
+not-ready remedy). The line was right about 1 in 17.
+
+### 3. WHAT WAS BUILT
+
+`adaptive_apex/health/component_vetting.py`, nightly step 6r,
+`HC.components.vetted` (H68 I56), and a `COMPONENT VETTING (I56)` line printed
+beside F17's. A component's anchor is its label's FIRST PART (labels are lists
+of parts with qualifiers). STRONG evidence — a module stem carrying every
+anchor word, or the module's DOCSTRING carrying the anchor as a phrase (one
+compound qualifier allowed) — is required for either verdict: IMPLEMENTED
+needs a strong carrier that is REACHED; BUILT_UNREACHED needs strong carriers
+all unreached and no reached weak one. Weak evidence (a stem with only a
+generic first word) supports NOTHING; ABSENT only when no non-checker source
+mentions the component; everything else UNVETTED, said and not guessed. For a
+CROSS-CUTTING component the harness counts as the implementation (F17's own
+observer rule).
+
+### 4. THE BREAK TESTS THAT SHAPED IT (`research/R-I56-component-vetting.md`, three legs, Agreement, all six drill sections)
+
+The loose rule hid the one true absence (both words in a data-gate docstring);
+the phrase-only rule was safe and timid; a one-word docstring anchor was weak;
+**the 33 held-out components caught over-fitting** — 3 of 6 negatives false —
+fixed by three causes (weak evidence supports no verdict; cross-cutting
+harness; compound qualifiers); a planted passing COMMENT counted as an
+implementation until the head channel read only the docstring. Hindsight
+stated: the held-out set was looked at while fixing, so the simulation and the
+planted tests are the out-of-sample legs.
+
+### 5. RESULT
+
+On the 17: every negative grade true, no absence hidden, 8 UNVETTED. On the 33:
+three negatives, all true by hand — **5 L1 light scan, 6 availability probe,
+29 nested regime test are built and wired to nothing**. Across the 50, four of
+the seven real gaps named with certainty. `scripts/mc_component_vetting.py`
+(R24, both plants RED): negative-grade precision **1.00 against F17's 0.41**,
+absences hidden **0.02 against 0.43**, on estates the rule never saw; the first
+collision plant MISSED and found the rule's second source of precision
+(refusing "no name" as "absent"). `tests/test_component_vetting.py` (9,
+two-way).
+
+RULINGS: none — built under the standing instruction of §1.
+
+FILES. New: `adaptive_apex/health/component_vetting.py`, `scripts/mc_component_vetting.py`,
+`artifacts/mc_component_vetting.json`, `tests/test_component_vetting.py`,
+`research/R-I56-component-vetting.md`. Edited: `scripts/run_health_checker.py`
+(6r), `adaptive_apex/health/full_assurance.py` (the line),
+`adaptive_apex/health/detector_changes.py` (I56), `amos_health_checker_v10.yaml`.
+Register: I56 BUILT; CL-104 FIXED (checker half).
+
+## Addendum 591 — THE FAULT-LOG FOLD'S SIXTH CLUSTER, L06 `CR-CACHE-PAIR-WRITE` (CL-61): the series cache is rewritten in place while two daemons read it — and **THE REMEDY THE FAULT ROW ITSELF PRESCRIBES FAILS 1,302 OF 1,315 WRITES ON THIS MACHINE**, so running the break test before the build is what stopped the obvious fix from shipping (2026-10-05)
+
+### 0. THE CLUSTER, AND WHY IT IS ONE ROW
+
+Station 2's rule is the Where cell's owner module plus the gap the row names.
+CL-61's owner is `adaptive_apex/data_vendors/market_data.py` and its gap is a
+non-atomic whole-file rewrite of a cache pair. The two nearest candidates are
+**separate clusters, deliberately**: CL-102 is a LOSSY SERIALISER
+(`scripts/ibkr_probe_prepare.py` destroying comments) and CL-88 is a DIGEST
+THAT CANNOT ATTRIBUTE A WRITE (`research/cost_sensitivity.py`) — different
+owners, different gaps. CL-100 is already folded to `HC-APPEND-ATOMIC`, and it
+is the APPEND shape; this is the whole-file shape, which needs a different
+primitive. So L06 is a one-row cluster and says so.
+
+`tools/rulings_tickets.py`: no open ticket. The row reads `Needs a ruling: no`.
+
+### 1. STATION 1 — THE ROW RESTATED THREE WAYS, and this is six for six
+
+`scripts/measure_cache_write.py`, artefact `artifacts/measure_cache_write.json`.
+
+**(1) THE ROW'S ABSENCE CLAIM IS FALSE.** It says *"No `os.replace`, no lock,
+anywhere in `data_vendors/`"*. There is one: `storage.py:118`, in
+`_atomic_write_rows`, whose module docstring opens *"Every write: to a `.tmp`
+file first, `os.replace` (atomic on POSIX and"*. **So this was a BYPASS, not an
+absence** — `market_data.py` sits beside a module whose entire discipline is
+atomic writes and used `write_text`. The line numbers the row cites
+(`:97/155/255/370`, `:100/158/258/373`) all moved when L04 edited the same four
+sites; found by AST rather than cited: four cache-CSV writes and four sidecar
+writes, **four PAIRS, each two separate calls**.
+
+**(2) THE REWRITE RATE is a property, not a date.** The row says *"1,043 of
+1,059 daily cache files carry an mtime of 2026-09-30"*. Today: 666 on
+2026-10-05 plus 377 on 2026-10-04 = **1,043**, the same 16 never refreshed. The
+figure is stable and the date was incidental.
+
+**(3) THE CONSEQUENCE IS REFUTED AS STATED, and bounded by a gate the row does
+not name.** The row says the lost tail is *"the reserved last-25% holdout every
+verdict is scored on"* and that *"the data gate's 504-bar floor cannot see a
+truncated tail on a 3,000-bar series"*. The floor cannot. But the hunt also
+applies the sentinel's staleness check (`STALE_MAX_AGE_DAYS = 30`, addendum
+226) to the series' last bar, which catches anything deeper. Measured, the
+deepest truncation that evades BOTH gates:
+
+| series | bars | floor | deepest SILENT drop | as % |
+|---|---|---|---|---|
+| BTC-USD.CC daily | 5,929 | 504 | **30** | 0.5% |
+| BTC-USD.CC 1h | 79,938 | 12,096 | **725** | 0.9% |
+| BTC-USD.CC 15m | 319,699 | 48,384 | **2,903** | 0.9% |
+| ISUS.LSE daily | 3,707 | 504 | **9** | 0.2% |
+
+**The bound is in CALENDAR DAYS, so it scales with the bar interval: an
+intraday cell can silently lose 2,903 bars — more history than the daily floor
+requires a cell to have at all.** That is the honest reason this still matters,
+and neither the row nor the gate states it.
+
+**(4) WHAT A TORN READ ACTUALLY RETURNS**, observed on the shipped reader
+against a truncated copy (`market_data.CACHE` redirected and restored,
+`refresh=False`, nothing live touched): a mid-line prefix **RAISES**
+`TypeError: float() argument must be a string or a real number`; a LINE-BOUNDARY
+prefix returns a short series **silently** (2,964 of 5,929, and 5,904 of 5,929);
+header-only and zero-byte return 0 bars silently. So the row's mechanism needs a
+line-boundary prefix — about one torn prefix in twenty at ~20-character lines.
+**The dominant harm is a write race MISATTRIBUTED to the vendor**: a mid-line
+tear is recorded as `no data: TypeError: ...` and a zero-byte read as
+`gate: 0 bars < 504`, then re-asked next sweep with no memory (CL-66's shape).
+
+**(5) `bars_disagree` = 0 of 3,087.** No pair on disk is torn right now. The
+fault was an EXPOSURE, and §2 is what made it concrete.
+
+### 2. STATION 6 — THE BREAK TEST THAT STOPPED THE OBVIOUS FIX
+
+`scripts/mc_cache_pair_write.py`, artefact `artifacts/mc_cache_pair_write.json`.
+REAL PROCESSES, not simulated ones — one writer and three readers per arm, 3
+seconds each, because the fault is BETWEEN PROCESSES and threads share a GIL
+and a page cache and would prove nothing.
+
+| arm | writes | write FAILS | clean reads | short | zero | parse err | pair skew |
+|---|---|---|---|---|---|---|---|
+| **A** `write_text` — HEAD | 2,477 | 0 | **277** | 2,873 | 58 | 2,590 | 1,953 |
+| **B** tmp + `os.replace` — **the row's own remedy** | 13 | **1,302 of 1,315** | 2,838 | 0 | 0 | 0 | 0 |
+| **D** THE DESIGN: pair lock on read AND write | 210 | **0** | 913 | **0** | **0** | **0** | **0** |
+| **F** pair lock on the WRITE only | 2,102 | 0 | 234 | 2,832 | 23 | 2,348 | 1,614 |
+
+Four things this settles that reading would not have:
+
+1. **A is not a latent exposure — under contention it is the common case.** 277
+   clean reads of 5,798; the shortest short read was 395 of 6,000 rows. And
+   `skew` is new: **1,953 reads saw a sidecar disagreeing with the CSV beside
+   it**, which after L04 means a bar-completeness declaration about a different
+   series.
+2. **B REFUTES THE REMEDY CL-61 NAMES.** The row says *"The estate's own
+   atomic-write pattern exists ... and is not used here."* Adopted here it fails
+   **99.0% of writes** with `PermissionError: [WinError 5] Access is denied`,
+   and readers additionally get `PermissionError: [Errno 13]`. It trades a torn
+   read for a failed write and a new read-side error. **Had the break test not
+   run first, the obvious fix would have shipped.**
+3. **F is the design trap.** Locking the WRITER alone leaves the reader exactly
+   as exposed — 2,832 short reads — and "lock the writer" is precisely what a
+   careless reading of CL-61 produces.
+4. **E (lock + replace) buys nothing** and adds a failure mode for any reader
+   outside the lock, so `write_text` is kept under the lock.
+
+### 3. WHY, FROM THE PLATFORM'S OWN DOCUMENTATION
+
+Microsoft's `CreateFileW` reference, on `dwShareMode`:
+
+> "You cannot request a sharing mode that conflicts with the access mode that is
+> specified in an existing request that has an open handle. **CreateFile** would
+> fail and the GetLastError function would return **ERROR_SHARING_VIOLATION**."
+
+A replace needs delete access on the destination; a reader holding a handle
+opened without `FILE_SHARE_DELETE` — which CPython's `open()` does not request —
+denies it. **POSIX `rename()` is atomic (SUSv4 XSI 2.9.7) and the fault row
+would be right there.** This estate runs Windows 11.
+
+And the primitive promises nothing where the estate would have read a promise.
+`os.replace.__doc__` on the interpreter this repo runs, verbatim:
+
+> "Rename a file or directory, overwriting the destination."
+
+### 4. WHAT WAS BUILT
+
+* `adaptive_apex/governance/locked_append.py` — `pair_lock`, a per-pair
+  exclusive advisory lock for a whole-file READ-OR-WRITE, in the module that
+  already owns this platform's primitive so the estate keeps ONE definition of
+  a lock. **RE-ENTRANT PER THREAD, and that is load-bearing:**
+  `market_data.get_bars` DELEGATES — its `1d` branch returns `get_daily(...)` —
+  so a naive lock takes the same byte range on a second handle and
+  SELF-DEADLOCKS until the timeout. The lock file sits beside the thing it
+  guards, inside `data/cache/`, so addendum 132's *"delete the directory
+  wholesale"* still works.
+* `adaptive_apex/data_vendors/market_data.py` — `_read_cached` and `_publish`.
+  The four read branches go through the first; the four write sites collapse to
+  ONE call of the second, which holds the lock across the CSV and its sidecar
+  **together**, because L04 put the completeness declaration in the sidecar and
+  a CSV published without it is an answer about a different series. Eight
+  in-place writes became one pair, pinned by an AST test so a new unguarded
+  write site fails.
+
+### 5. STATION 4 AND THE RULED PREMISE
+
+No ruling raised. Addendum 132 (2026-08-28, Hussain in session) rules the cache
+*"GITIGNORED and DISPOSABLE: delete the directory wholesale and everything
+refetches on demand"* — which **bounds the fix**: no fsync, no durability, no
+recovery is owed. What is owed is that a reader never observes an intermediate
+state, which a lock gives and, on this platform, a rename does not. Addendum
+582's append-tearing break test is the precedent for distrusting an
+assumed-safe file primitive on this machine, and it was followed.
+
+### 6. FOUR CHECKS OF MINE WERE WRONG, and the attack pass is what found them
+
+Recorded rather than tidied away; the programme's count is now nine across six
+clusters.
+
+1. **The "validators" count was a loose grep.** `"bars"` + `len(` +
+   `provenance` anywhere in a file flagged NINE modules including the
+   measurement script itself. Narrowed to an AST question — and the narrowed
+   version was **also wrong**, because `market_data`'s read FUNCTION contains
+   those tokens from its WRITE branch. A control-flow question needs control
+   flow or an experiment; §1(4) is the experiment, and the token count is now
+   printed as candidates only, asserting nothing.
+2. **I7 compared two noisy samples with a strict inequality.** It ran three
+   pairs under each scope and required design > directory; with the plant making
+   both sides `directory`, the sign of the difference was random — measured at
+   606 vs 569, so `--plant-lock-per-directory` PASSED. An underpowered check is
+   a 50% detector wearing a green tick. Replaced by the exact property: three
+   independent pairs must take **three distinct lock files**, read from the
+   files the shipped lock creates.
+3. **The first I7 fixture had ONE pair**, where a directory lock and a pair lock
+   are the same thing, so the plant could not be expressed at all. A plant a
+   fixture cannot express is not a weak plant, it is no plant.
+4. **The gate's VERDICT claimed what it had not run.** It printed *"GREEN with
+   every plant RED"* on a plant-free run, because `all()` over an empty set is
+   True — the same empty-means-pass shape as L05's three false checks, in a
+   verdict string. It now names how many plants ran and refuses the claim when
+   none did.
+
+### 7. THE VERDICT-MOVING PARTS: named, measured, NOT taken
+
+**Taken:** reads and writes through the one door serialise per cache pair. No
+figure changes, no verdict changes; a torn read stops being possible through the
+door.
+
+**NOT taken — `data_vendors/storage.py`'s own exposure.** Its
+`_atomic_write_rows` does tmp + `os.replace`, which §2 shows fails under
+concurrent readers here. Its callers are the canonical bar store, not the hunt's
+cache; whether they are ever concurrent is UNMEASURED. Named, not fixed, and
+not declared safe either.
+
+**NOT taken — the 17 cache readers OUTSIDE the door**, including
+`adaptive_apex/prospecting/emission.py`, `adaptive_apex/research/held_book.py`
+and ten scripts. They stay exposed. Routing them through the door changes
+behaviour in modules this cluster did not re-verify.
+
+**NOT taken — the staleness gate's 30 calendar days.** It bounds this fault by
+accident; tightening it re-judges which cells are admitted at all. Hussain's,
+with §1(3)'s table as the basis.
+
+### 8. VERIFICATION
+
+RULINGS: none raised. Addendum 132's disposable-cache ruling is the design's
+premise and is obeyed. ONE item is surfaced for Hussain and deliberately NOT
+taken: the staleness gate's calendar bound (§7).
+
+FILES. `adaptive_apex/governance/locked_append.py` (`pair_lock`),
+`adaptive_apex/data_vendors/market_data.py` (`_read_cached`, `_publish`, four
+read branches and four write sites rewired),
+`adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` 61 to
+`CR-CACHE-PAIR-WRITE`), `scripts/measure_cache_write.py` (new),
+`scripts/mc_cache_pair_write.py` (new),
+`tests/test_cache_pair_write.py` (new, 12),
+`tests/test_one_register.py` (both fault ratchets re-measured),
+`research/R-CL61-cache-pair-write.md` (new),
+`tools/fold_pending/L06_apply_fold.py` (new),
+`artifacts/measure_cache_write.json`, `artifacts/mc_cache_pair_write.json`,
+and in the vault, `05-build/open-items.md` (one Seq row, one dated note) and
+`05-build/fault-build-order.md` (the worksheet).
+
+NUMBERING: this addendum was written as 590 and **renumbered to 591** before the
+commit, because the concurrent session took 590 for `I56 HC-COMPONENT-VET`. The
+two rows of mine that cited it were re-pointed individually, with an assertion
+that no other row's `590` moved — a whole-file replace of that number corrupted
+six of the other session's rows once before.

@@ -428,6 +428,13 @@ def main() -> int:
     receipts.append(structure_receipt(
         run_on, shadow="HC.structure" in in_shadow)[0])
 
+    # 6r. I56 HC-COMPONENT-VET (2026-10-05, CL-104): the components F17 cannot
+    # join are VETTED by reach before any is reported as unimplemented; only a
+    # vetted absence or an unwired build is raised. Reads 6j's census.
+    from adaptive_apex.health.component_vetting import vetting_receipt
+    receipts.append(vetting_receipt(
+        run_on, shadow="HC.components.vetted" in in_shadow)[0])
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (
