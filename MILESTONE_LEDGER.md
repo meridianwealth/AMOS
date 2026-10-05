@@ -67921,3 +67921,4 @@ row, the fault-row notes, the `CL` Site, `CL_DISPOSITION`, the
 `tests/test_one_register.py` extension and the `tools/id_namespace.py` print
 — each lands with a dated note under this addendum when the pen and the
 ruling arrive.
+*Dated note, 2026-10-05, same session, under addendum 580:* the three prepared scripts (the Seq-row and fault-row application, the `CL` site / `CL_DISPOSITION` / test-amendment patch, and the ledger staging helper) are committed under `tools/fold_pending/` with a README, so the session that receives the pen and the ruling applies them rather than re-deriving them. They are removed from that directory in the same act that applies them.
