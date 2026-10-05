@@ -65,13 +65,21 @@ def _seq_advanced(L):
 SEQ_NOTE = ""
 
 #: Identities whose GUARD was false on the last `check`, as
-#: "<id> (<clause>)". Not violations - they did not evaluate at all, which is
-#: a different and quieter thing. Named because "every APPLICABLE identity
-#: holds" is only honest if the inapplicable ones are listed: measured
-#: 2026-10-04, four of eleven were inapplicable on the live L, among them
-#: I4-universe-screen (law 8 - a screen-failed instrument must never be
-#: marked tradable) and I5-schedules-bounded. A reader took GREEN for "the
-#: laws hold".
+#: (id, clause, declared sentence). Not violations - they did not evaluate at
+#: all, which is a different and quieter thing. Named because "every
+#: APPLICABLE identity holds" is only honest if the inapplicable ones are
+#: listed: measured 2026-10-04, four of eleven were inapplicable on the live
+#: L, among them I4-universe-screen (law 8) and I5-schedules-bounded (CR-006).
+#: A reader took GREEN for "the laws hold".
+#:
+#: **The declared SENTENCE travels with each one, because the reasons are not
+#: the same.** `I1-cash-equity` is declared *"N/A-BY-SHAPE: no cash/equity
+#: keys exist in contract 1.9.0 - recorded so the identity is not mistaken for
+#: checked"* - an identity with no key to check in THIS contract. `I4`, `I5`
+#: and `I3` guard keys the contract DOES declare and the emitter did not
+#: produce. A report that called all four "no data to check" described the
+#: first one wrongly and hid which three have a missing emit.
+TOTAL_IDENTITIES = 11
 INAPPLICABLE = []
 
 
@@ -95,7 +103,7 @@ def check(L, record_seq=True):
             # rather than passed over: an identity that RAISES is already a
             # finding below, and one that is simply skipped was silent until
             # 2026-10-04.
-            INAPPLICABLE.append("I1-cash-equity (law 1)")
+            INAPPLICABLE.append(("I1-cash-equity", "law 1", 'I1-cash-equity: N/A-BY-SHAPE: no cash/equity keys exist in contract 1.9.0 — recorded so the identity is not mistaken for checked; activates when a cash key ships'))
     except Exception as exc:
         out.append("identity I1-cash-equity could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -109,7 +117,7 @@ def check(L, record_seq=True):
             # rather than passed over: an identity that RAISES is already a
             # finding below, and one that is simply skipped was silent until
             # 2026-10-04.
-            INAPPLICABLE.append("I2-fills-well-formed (CR-017)")
+            INAPPLICABLE.append(("I2-fills-well-formed", "CR-017", 'I2-fills-well-formed: a fill without qty, px, or an rcp disclosure is on the emit (CR-017: every fill cites its receipt state)'))
     except Exception as exc:
         out.append("identity I2-fills-well-formed could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -123,7 +131,7 @@ def check(L, record_seq=True):
             # rather than passed over: an identity that RAISES is already a
             # finding below, and one that is simply skipped was silent until
             # 2026-10-04.
-            INAPPLICABLE.append("I3-learned-complete (CR-007)")
+            INAPPLICABLE.append(("I3-learned-complete", "CR-007", 'I3-learned-complete: a learned entry lacks who/what/ev/eff/rcp — law 10 forbids emitting a move as a lesson'))
     except Exception as exc:
         out.append("identity I3-learned-complete could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -137,7 +145,7 @@ def check(L, record_seq=True):
             # rather than passed over: an identity that RAISES is already a
             # finding below, and one that is simply skipped was silent until
             # 2026-10-04.
-            INAPPLICABLE.append("I4-universe-screen (CR-004/005)")
+            INAPPLICABLE.append(("I4-universe-screen", "CR-004/005", 'I4-universe-screen: a screen-failed instrument is marked tradable — law 8 violated on the emit itself'))
     except Exception as exc:
         out.append("identity I4-universe-screen could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -151,7 +159,7 @@ def check(L, record_seq=True):
             # rather than passed over: an identity that RAISES is already a
             # finding below, and one that is simply skipped was silent until
             # 2026-10-04.
-            INAPPLICABLE.append("I5-schedules-bounded (CR-006)")
+            INAPPLICABLE.append(("I5-schedules-bounded", "CR-006", 'I5-schedules-bounded: a schedule row lacks its bounds (left/of/next) — unbounded standing authority on the emit'))
     except Exception as exc:
         out.append("identity I5-schedules-bounded could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -165,7 +173,7 @@ def check(L, record_seq=True):
             # rather than passed over: an identity that RAISES is already a
             # finding below, and one that is simply skipped was silent until
             # 2026-10-04.
-            INAPPLICABLE.append("I6-drift-refs-resolve (CR-008)")
+            INAPPLICABLE.append(("I6-drift-refs-resolve", "CR-008", 'I6-drift-refs-resolve: an aligned drift row cites a repo artefact or test that does not exist on disk — the chain is claiming an alignment nothing enforces'))
     except Exception as exc:
         out.append("identity I6-drift-refs-resolve could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -179,7 +187,7 @@ def check(L, record_seq=True):
             # rather than passed over: an identity that RAISES is already a
             # finding below, and one that is simply skipped was silent until
             # 2026-10-04.
-            INAPPLICABLE.append("P1-seq-monotonic (CR-023)")
+            INAPPLICABLE.append(("P1-seq-monotonic", "CR-023", "P1-seq-monotonic: the emit's seq did not advance on the previous seen emit — a replayed or stuck emitter"))
     except Exception as exc:
         out.append("identity P1-seq-monotonic could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -193,7 +201,7 @@ def check(L, record_seq=True):
             # rather than passed over: an identity that RAISES is already a
             # finding below, and one that is simply skipped was silent until
             # 2026-10-04.
-            INAPPLICABLE.append("P2-envelope-arithmetic (CR-019)")
+            INAPPLICABLE.append(("P2-envelope-arithmetic", "CR-019", 'P2-envelope-arithmetic: an envelope claims not-viable while its own floor does not exceed its ceiling — the verdict contradicts its arithmetic'))
     except Exception as exc:
         out.append("identity P2-envelope-arithmetic could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -207,7 +215,7 @@ def check(L, record_seq=True):
             # rather than passed over: an identity that RAISES is already a
             # finding below, and one that is simply skipped was silent until
             # 2026-10-04.
-            INAPPLICABLE.append("P3-wip-covers-workorders (H28)")
+            INAPPLICABLE.append(("P3-wip-covers-workorders", "H28", 'P3-wip-covers-workorders: wip.open is smaller than the work orders shown — the count and the list disagree'))
     except Exception as exc:
         out.append("identity P3-wip-covers-workorders could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -221,7 +229,7 @@ def check(L, record_seq=True):
             # rather than passed over: an identity that RAISES is already a
             # finding below, and one that is simply skipped was silent until
             # 2026-10-04.
-            INAPPLICABLE.append("P4-strategies-on-book (CR-002)")
+            INAPPLICABLE.append(("P4-strategies-on-book", "CR-002", 'P4-strategies-on-book: a databank strategy has no leg on the paper book — the databank and the book disagree about who exists'))
     except Exception as exc:
         out.append("identity P4-strategies-on-book could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -235,7 +243,7 @@ def check(L, record_seq=True):
             # rather than passed over: an identity that RAISES is already a
             # finding below, and one that is simply skipped was silent until
             # 2026-10-04.
-            INAPPLICABLE.append("P5-money-progress (law 4)")
+            INAPPLICABLE.append(("P5-money-progress", "law 4", 'P5-money-progress: the money total is negative on a long-only, no-leverage book — impossible by constitution (CA-001)'))
     except Exception as exc:
         out.append("identity P5-money-progress could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -262,10 +270,26 @@ def main() -> int:
         # Named, because "applicable" is otherwise doing silent work. This is
         # a REPORT, not a verdict: a false guard is often legitimate (no fills
         # today means nothing to check). What it must never be is invisible.
-        print(f"  NOT EVALUATED - {len(INAPPLICABLE)} identity(ies) had no "
-              f"data to check, so this GREEN says nothing about them:")
-        for i in INAPPLICABLE:
-            print("    - " + i)
+        #
+        # Split by REASON. An identity declared N/A-BY-SHAPE has no key to
+        # check in this contract version; the rest guard a declared key the
+        # emitter did not produce, which is a different and more actionable
+        # thing.
+        shape = [i for i in INAPPLICABLE if "N/A-BY-SHAPE" in str(i[2])]
+        absent = [i for i in INAPPLICABLE if i not in shape]
+        print(f"  NOT EVALUATED - {len(INAPPLICABLE)} of "
+              f"{TOTAL_IDENTITIES} identity(ies); this GREEN says "
+              f"nothing about them:")
+        if absent:
+            print(f"    NO DATA EMITTED ({len(absent)}) - the contract "
+                  f"declares the key, the emit did not carry it:")
+            for iid, clause, sent in absent:
+                print(f"      - {iid} [{clause}] {str(sent)[:96]}")
+        if shape:
+            print(f"    N/A BY SHAPE ({len(shape)}) - declared as having no "
+                  f"key to check in this contract version:")
+            for iid, clause, sent in shape:
+                print(f"      - {iid} [{clause}] {str(sent)[:96]}")
     if SEQ_NOTE:
         print("  note: " + SEQ_NOTE)
     return 0

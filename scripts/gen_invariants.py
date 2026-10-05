@@ -90,13 +90,20 @@ def _seq_advanced(L):
 SEQ_NOTE = ""
 
 #: Identities whose GUARD was false on the last `check`, as
-#: "<id> (<clause>)". Not violations - they did not evaluate at all, which is
-#: a different and quieter thing. Named because "every APPLICABLE identity
-#: holds" is only honest if the inapplicable ones are listed: measured
-#: 2026-10-04, four of eleven were inapplicable on the live L, among them
-#: I4-universe-screen (law 8 - a screen-failed instrument must never be
-#: marked tradable) and I5-schedules-bounded. A reader took GREEN for "the
-#: laws hold".
+#: (id, clause, declared sentence). Not violations - they did not evaluate at
+#: all, which is a different and quieter thing. Named because "every
+#: APPLICABLE identity holds" is only honest if the inapplicable ones are
+#: listed: measured 2026-10-04, four of eleven were inapplicable on the live
+#: L, among them I4-universe-screen (law 8) and I5-schedules-bounded (CR-006).
+#: A reader took GREEN for "the laws hold".
+#:
+#: **The declared SENTENCE travels with each one, because the reasons are not
+#: the same.** `I1-cash-equity` is declared *"N/A-BY-SHAPE: no cash/equity
+#: keys exist in contract 1.9.0 - recorded so the identity is not mistaken for
+#: checked"* - an identity with no key to check in THIS contract. `I4`, `I5`
+#: and `I3` guard keys the contract DOES declare and the emitter did not
+#: produce. A report that called all four "no data to check" described the
+#: first one wrongly and hid which three have a missing emit.
 INAPPLICABLE = []
 
 
@@ -122,7 +129,7 @@ CASE = '''    # {iid} ({clause})
             # rather than passed over: an identity that RAISES is already a
             # finding below, and one that is simply skipped was silent until
             # 2026-10-04.
-            INAPPLICABLE.append("{iid} ({clause})")
+            INAPPLICABLE.append(("{iid}", "{clause}", {sentence!r}))
     except Exception as exc:
         out.append("identity {iid} could not evaluate: " + repr(exc)
                    + " - an unevaluable identity is a finding, not a pass")
@@ -151,10 +158,26 @@ def main() -> int:
         # Named, because "applicable" is otherwise doing silent work. This is
         # a REPORT, not a verdict: a false guard is often legitimate (no fills
         # today means nothing to check). What it must never be is invisible.
-        print(f"  NOT EVALUATED - {len(INAPPLICABLE)} identity(ies) had no "
-              f"data to check, so this GREEN says nothing about them:")
-        for i in INAPPLICABLE:
-            print("    - " + i)
+        #
+        # Split by REASON. An identity declared N/A-BY-SHAPE has no key to
+        # check in this contract version; the rest guard a declared key the
+        # emitter did not produce, which is a different and more actionable
+        # thing.
+        shape = [i for i in INAPPLICABLE if "N/A-BY-SHAPE" in str(i[2])]
+        absent = [i for i in INAPPLICABLE if i not in shape]
+        print(f"  NOT EVALUATED - {len(INAPPLICABLE)} of "
+              f"{TOTAL_IDENTITIES} identity(ies); this GREEN says "
+              f"nothing about them:")
+        if absent:
+            print(f"    NO DATA EMITTED ({len(absent)}) - the contract "
+                  f"declares the key, the emit did not carry it:")
+            for iid, clause, sent in absent:
+                print(f"      - {iid} [{clause}] {str(sent)[:96]}")
+        if shape:
+            print(f"    N/A BY SHAPE ({len(shape)}) - declared as having no "
+                  f"key to check in this contract version:")
+            for iid, clause, sent in shape:
+                print(f"      - {iid} [{clause}] {str(sent)[:96]}")
     if SEQ_NOTE:
         print("  note: " + SEQ_NOTE)
     return 0
@@ -179,6 +202,12 @@ def main() -> None:
                             pred=pred,
                             sentence=f"{iid}: {sentence.strip()}")
     body += FOOTER
+    # The identity TOTAL travels into the generated file so the skip
+    # report can say "4 of 11" rather than a bare count. Derived from
+    # the rows just parsed, never written by hand.
+    body = body.replace(
+        "INAPPLICABLE = []",
+        "TOTAL_IDENTITIES = %d\nINAPPLICABLE = []" % len(rows))
     with open(DST, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(body)
     print(f"generated {DST}: {len(rows)} identities")
