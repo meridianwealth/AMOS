@@ -24,6 +24,18 @@ window, fetched_on). `get_daily` returns ``[(iso_date, close), ...]``.
 
 Weekly bars derive locally via `to_weekly` — a resample is not a fetch,
 and a bar-size change stays a NEW hypothesis (route 3) when tested.
+
+COMPLETENESS IS DECLARED AT THE WRITE (L04, CL-62 / CL-83, 2026-10-05)
+=======================================================================
+R-TB-4 ratified on 2026-08-14 that *"Completeness is declared, not
+inferred"*, and until this date no sidecar this module wrote carried the
+declaration — 0 of 3,087 on disk, so R-TB-4 and R-TB-3 were not merely
+unenforced on the cache but INAPPLICABLE to it. Every write site now asks
+`bar_completeness.completeness` how many bars had closed at the moment of
+the fetch and emits the full `series/provenance.py` schema, so
+`load_provenance`, `trusted_prefix` and `load_trusted_bars` work on a cache
+file. **The returned series is UNCHANGED** — nothing is dropped here; the
+declaration travels beside the data and the consumer's own rule decides.
 """
 
 from __future__ import annotations
@@ -31,14 +43,55 @@ from __future__ import annotations
 import csv
 import json
 import pathlib
-from datetime import date
+from datetime import date, datetime, timezone
 from typing import Optional
+
+from adaptive_apex.data_vendors import bar_completeness as _bc
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 CACHE = REPO / "data" / "cache"
 
 #: Earlier than anything the estate trades has existed.
 DEFAULT_START = date(1990, 1, 1)
+
+
+def _observed_now() -> str:
+    """The moment of THIS fetch, in UTC. OpenTelemetry's `ObservedTimestamp`.
+
+    This is the collector's clock and is labelled as such; it is read at the
+    I/O boundary where the vendor is actually called, never inside a
+    decision path — the determinism rule bars the second, not the first, and
+    a fetch that could not say when it happened could establish no bar's
+    completeness at all. Every entry point takes `observed_at` so a test or
+    a replay threads its own moment instead.
+    """
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _completeness_sidecar(series, *, symbol: str, interval: str,
+                          observed_at: Optional[str], source: str,
+                          vendor_close_times=None,
+                          timestamp_convention: str = "open") -> dict:
+    """The provenance fields for one freshly fetched series.
+
+    Returns `{}` and never raises: a sidecar that cannot be enriched is a
+    sidecar in its old shape, which `bar_completeness.read_sidecar` reports
+    as UNDECLARED. A fetch must not fail because the declaration could not
+    be computed — that would turn a reporting gap into an outage.
+    """
+    try:
+        moment = observed_at or _observed_now()
+        result = _bc.completeness(
+            series, observed_at=moment, symbol=symbol, interval=interval,
+            timestamp_convention=timestamp_convention,
+            vendor_close_times=vendor_close_times)
+        return _bc.sidecar_fields(
+            result, symbol=symbol,
+            venue=_bc.venue_for(symbol) or "unregistered",
+            source=source, series_id=f"{symbol}@{interval}")
+    except Exception as exc:                       # noqa: BLE001
+        return {"completeness_basis": "UNDECLARED",
+                "completeness_reason": f"not computed: {exc!r}"}
 
 
 class MarketDataMisuse(Exception):
@@ -57,8 +110,14 @@ def _api_key() -> str:
 
 
 def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
-              refresh: bool = False) -> list:
-    """Daily closes for one universe entry, API-first, cache-through."""
+              refresh: bool = False,
+              observed_at: Optional[str] = None) -> list:
+    """Daily closes for one universe entry, API-first, cache-through.
+
+    `observed_at` is the fetch MOMENT (ISO UTC) and defaults to now at the
+    write. It is the observer's clock and is recorded under that name; the
+    bar's own close is derived separately and recorded as `origin_close`.
+    """
     symbol = (spec.get("symbol") or "").strip()
     source = (spec.get("source") or "eodhd").strip().lower()
     field = (spec.get("field") or
@@ -97,18 +156,25 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     path.write_text("date,value\n"
                     + "\n".join(f"{d},{v}" for d, v in series),
                     encoding="utf-8")
-    path.with_suffix(".provenance.json").write_text(json.dumps({
+    sidecar = {
         "symbol": symbol, "vendor": "EODHD", "field": field,
+        "interval": "1d",
         "fetched_on": fetched_on, "bars": len(series),
         "first": series[0][0], "last": series[-1][0],
         "note": "disposable cache of an API fetch (addendum 132); "
                 "delete freely, it refetches on demand",
-    }, indent=2), encoding="utf-8")
+    }
+    sidecar.update(_completeness_sidecar(
+        series, symbol=symbol, interval="1d", observed_at=observed_at,
+        source="eodhd"))
+    path.with_suffix(".provenance.json").write_text(
+        json.dumps(sidecar, indent=2), encoding="utf-8")
     return series
 
 
 def get_daily_ohlcv(spec: dict, *, fetched_on: str, end: Optional[date] = None,
-                    refresh: bool = False) -> list:
+                    refresh: bool = False,
+                    observed_at: Optional[str] = None) -> list:
     """Full daily OHLCV for one universe entry, API-first, cache-through.
 
     Added 2026-09-02 (prospecting stage 8, capability-register B2): the
@@ -155,13 +221,21 @@ def get_daily_ohlcv(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     path.write_text(header + "\n".join(",".join(str(v) for v in row)
                                        for row in series),
                     encoding="utf-8")
-    path.with_suffix(".provenance.json").write_text(json.dumps({
+    sidecar = {
         "symbol": symbol, "vendor": "EODHD", "fields": "ohlcv+adj",
+        "interval": "1d",
         "fetched_on": fetched_on, "bars": len(series),
         "first": series[0][0], "last": series[-1][0],
         "note": "disposable OHLCV cache (stage 8 act 1, addendum 173); "
                 "delete freely, it refetches on demand",
-    }, indent=2), encoding="utf-8")
+    }
+    # The OHLCV rows are 7-tuples; element 0 is the date, which is what the
+    # completeness owner reads. CL-62's Where cell did not name this site.
+    sidecar.update(_completeness_sidecar(
+        series, symbol=symbol, interval="1d", observed_at=observed_at,
+        source="eodhd"))
+    path.with_suffix(".provenance.json").write_text(
+        json.dumps(sidecar, indent=2), encoding="utf-8")
     return series
 
 
@@ -192,14 +266,15 @@ _EODHD_INTRADAY_START = "2020-10-01"
 
 
 def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
-                    refresh: bool = False) -> list:
+                    refresh: bool = False,
+                    observed_at: Optional[str] = None) -> list:
     """Intraday closes for a non-crypto symbol from EODHD, into the same
     disposable cache the Binance branch uses, with provenance. Raises
     IntradayUnavailable (never returns a partial series silently) when
     the vendor refuses (plan lapsed: 403) or serves nothing."""
     if interval in _RESAMPLE_FROM_1H:
         hourly = _eodhd_intraday(symbol, "1h", fetched_on=fetched_on,
-                                 refresh=refresh)
+                                 refresh=refresh, observed_at=observed_at)
         k = _RESAMPLE_FROM_1H[interval]
         return hourly[k - 1::k]
     native, max_days = _EODHD_NATIVE[interval]
@@ -255,7 +330,7 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
     path.write_text("date,value\n"
                     + "\n".join(f"{d},{v}" for d, v in series),
                     encoding="utf-8")
-    path.with_suffix(".provenance.json").write_text(json.dumps({
+    sidecar = {
         "symbol": symbol, "vendor": "eodhd-intraday",
         "native_interval": native, "interval": interval,
         "fetched_on": fetched_on, "bars": len(series),
@@ -263,7 +338,15 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
         "note": "disposable cache of an API fetch (addendum 132); "
                 "ALL-IN-ONE plan purchased 2026-09-17; closes only, "
                 "UTC stamps; non-US history from the vendor's "
-                "October 2020 start"}, indent=1), encoding="utf-8")
+                "October 2020 start"}
+    # CL-83's Where cell names only the Binance branch. This one has the
+    # same defect - 4 files measured 2026-10-05, small because the vendor's
+    # own publication lag usually hides it, which is luck not a mechanism.
+    sidecar.update(_completeness_sidecar(
+        series, symbol=symbol, interval=interval, observed_at=observed_at,
+        source="eodhd-intraday"))
+    path.with_suffix(".provenance.json").write_text(
+        json.dumps(sidecar, indent=1), encoding="utf-8")
     return series
 
 #: WHICH VENDOR SERVES THIS REQUEST — ONE DECLARATION, TWO READERS.
@@ -298,7 +381,8 @@ def vendor_for(symbol: str, interval: str) -> str:
 
 
 def get_bars(spec: dict, *, interval: str, fetched_on: str,
-             refresh: bool = False) -> list:
+             refresh: bool = False,
+             observed_at: Optional[str] = None) -> list:
     """Bars at any supported interval — the timeframe-agnostic entry
     point (operator directive 2026-09-01: the pipeline hunts all
     timeframes for all approved contracts).
@@ -320,16 +404,17 @@ def get_bars(spec: dict, *, interval: str, fetched_on: str,
         raise MarketDataMisuse(
             f"interval {interval!r} not in {INTERVALS}")
     if interval == "1d":
-        return get_daily(spec, fetched_on=fetched_on, refresh=refresh)
+        return get_daily(spec, fetched_on=fetched_on, refresh=refresh,
+                         observed_at=observed_at)
 
     symbol = (spec.get("symbol") or "").strip()
     if not symbol.upper().endswith(".CC"):
         return _eodhd_intraday(symbol, interval, fetched_on=fetched_on,
-                               refresh=refresh)
+                               refresh=refresh, observed_at=observed_at)
 
     if interval in _RESAMPLE_FROM_1H:
         hourly = get_bars(spec, interval="1h", fetched_on=fetched_on,
-                          refresh=refresh)
+                          refresh=refresh, observed_at=observed_at)
         k = _RESAMPLE_FROM_1H[interval]
         return hourly[k - 1::k]
 
@@ -343,7 +428,12 @@ def get_bars(spec: dict, *, interval: str, fetched_on: str,
     import urllib.request
     from datetime import datetime, timezone
     base = symbol.replace("-USD.CC", "USDT")
-    series, start = [], 0
+    # Index 6 is the vendor's own **"Close time"** (Binance Spot REST,
+    # Klines/Candlestick Data). Index 0 is **"Open time"**. Before L04 this
+    # loop read 0 and 4 and DISCARDED 6 - the vendor states when the bar
+    # closed and the estate threw it away, which is why 452 of 538 cached
+    # Binance files held a bar that had not closed when written.
+    series, closes, start = [], [], 0
     while True:
         url = ("https://api.binance.com/api/v3/klines?symbol="
                f"{base}&interval={_BINANCE_NATIVE[interval]}"
@@ -358,6 +448,7 @@ def get_bars(spec: dict, *, interval: str, fetched_on: str,
             ts = datetime.fromtimestamp(
                 b[0] / 1000, timezone.utc).strftime("%Y-%m-%d %H:%M")
             series.append((ts, float(b[4])))
+            closes.append(float(b[6]) / 1000.0 if len(b) > 6 else None)
         if len(batch) < 1000:
             break
         start = batch[-1][0] + 1
@@ -370,7 +461,7 @@ def get_bars(spec: dict, *, interval: str, fetched_on: str,
     path.write_text("date,value\n"
                     + "\n".join(f"{d},{v}" for d, v in series),
                     encoding="utf-8")
-    path.with_suffix(".provenance.json").write_text(json.dumps({
+    sidecar = {
         "symbol": symbol, "vendor": "binance-public-klines",
         "interval": interval, "fetched_on": fetched_on,
         "bars": len(series), "first": series[0][0],
@@ -378,18 +469,47 @@ def get_bars(spec: dict, *, interval: str, fetched_on: str,
         "note": "disposable cache of an API fetch (addendum 132); "
                 "RESEARCH data only — execution venue and costs stay "
                 "on the registry's Kraken schedule",
-    }, indent=2), encoding="utf-8")
+    }
+    sidecar.update(_completeness_sidecar(
+        series, symbol=symbol, interval=interval, observed_at=observed_at,
+        source="binance-public-klines", vendor_close_times=closes))
+    path.with_suffix(".provenance.json").write_text(
+        json.dumps(sidecar, indent=2), encoding="utf-8")
     return series
 
 
-def to_weekly(daily: list) -> list:
-    """Last close of each ISO week — a local resample, not a fetch."""
+def to_weekly(daily: list, *, drop_partial_week: bool = False) -> list:
+    """Last close of each ISO week — a local resample, not a fetch.
+
+    **THE FINAL WEEK MAY BE PARTIAL** (CL-62's mechanism at a third grain,
+    named by neither fault row): a series whose newest bar is a Wednesday
+    yields a "weekly close" built from three days. Measured 2026-10-05,
+    **139 of 1,059** cached daily series would do so today.
+
+    The default is UNCHANGED and deliberately so — this function has no
+    caller outside its own module, so the defect is latent, and changing a
+    default to fix a latent defect would move a verdict nobody asked to
+    move. `drop_partial_week=True` is the honest resample; a caller that
+    wants it asks for it, and `partial_final_week` below answers the
+    question without committing to either.
+    """
     out, current_week, last = [], None, None
     for d, v in daily:
         wk = date.fromisoformat(d).isocalendar()[:2]
         if current_week is not None and wk != current_week:
             out.append(last)
         current_week, last = wk, (d, v)
-    if last:
+    if last and not (drop_partial_week and partial_final_week(daily)):
         out.append(last)
     return out
+
+
+def partial_final_week(daily: list) -> bool:
+    """Is the last ISO week of this series unfinished at its own last bar?
+
+    True when the newest bar is not an ISO Sunday — the week it belongs to
+    has days still to come. Asks the series alone and reads no clock.
+    """
+    if not daily:
+        return False
+    return date.fromisoformat(daily[-1][0]).isocalendar()[2] < 7

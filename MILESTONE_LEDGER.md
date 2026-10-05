@@ -70638,3 +70638,60 @@ completeness helper, `to_weekly`), `adaptive_apex/governance/id_registry.py`
 (`CL_DISPOSITION`), `tests/test_one_register.py` (both re-measured baselines).
 Vault: `05-build/open-items.md` (the L04 row, two dated notes, the regenerated
 Order column) and `05-build/fault-build-order.md` (L04 folded, L05 named).
+
+*Dated note, 2026-10-05, same session, under addendum 588 — THE DECLINE-STALENESS
+CONTROL FIRED, AND IT WAS MINE.*
+
+The first full-suite run after the build went red on
+`tests/test_decline_staleness.py::test_the_declines_have_been_verified_against_the_current_surface`,
+which is **not** one of the five standing failures and was **not** on the
+handover's list. Re-run alone, it names the cause exactly:
+*"ARRIVED (1): data_vendors/bar_completeness.py"*. The guard watches
+`runtime/`, `execution/` and `data_vendors/` and fires when a module lands in
+one of them after the scenario declines were last read against the surface —
+because a decline of the form *"Apex has no X"* is a claim about that surface
+and silently stops being true when X arrives. **This is the control working,
+not a defect**, and it is worth recording that a build which touched no
+scenario and no harness still moved the ground under 29 declines.
+
+Its own docstring forbids the quick fix: *"The fix is to re-read the declines,
+not to re-record the fingerprint. Re-recording without re-reading turns this
+into a formality and restores exactly the condition it replaces."* So all 29
+currently declined scenarios were enumerated through
+`apex_harness_m11.classify` and each reason read against the new module.
+**HARVEST NIL**, and the reason is one sentence: every live decline is blocked
+either on the ABSENT ORDER — 21 of 29, each oracle's body sitting inside
+`order_size_gbp > 0`, which never holds because the economics gate refuses
+every candidate in this suite — or on an absent REGIME or LIQUIDITY-STATE
+concept (C1, C3, C4, ten between them), and bar completeness is neither.
+
+**Four declines sound adjacent and are not**, named in
+`adaptive_apex/scenarios/decline_staleness.py` so a later reader can see they
+were considered rather than missed: A5-1 and A5-2 are already RUN and A5-1
+turns on a stamp later than the run tick, a different claim; D4-1's own note
+records that `latency_monitor` already computes the effective age and that the
+absent order is the surviving blocker; J1-1's session calendar already exists
+and this module CONSUMES it rather than adding anything a J1 oracle reads; and
+B4-1, the nearest thing in the register to a claim about data arriving after
+the moment it describes, is SCORED.
+
+FILES. Edited: `adaptive_apex/scenarios/decline_staleness.py` (the re-read
+recorded in full, then `VERIFIED_SURFACE` extended). RULINGS: none.
+
+*Dated note, 2026-10-05, same session, under addendum 588 — THE FULL SUITE.*
+
+**6,837 collected / 6,825 passed / 8 skipped / 4 failed**, after the
+decline-staleness re-read above. All four are the concurrent session's
+standing failures, named on this session's handover and each re-run alone
+before being attributed: `test_addendum_citations_are_quote_verified`'s
+duplicate-number ratchet, `test_fx_per_pair_cost`,
+`test_opportunity_disposition` (17 at detection against a pinned 15) and
+`test_supersede_duplicate_orders` (80 extra open orders). **A fifth on that
+list, `test_protocol_lens::test_k17_is_a_class_twinned_and_the_nine_reference_rows_moved_to_it`,
+now PASSES** — the other session cleared it during this one.
+
+The run before the re-read read 6,824 passed / 5 failed; the delta of one is
+`test_decline_staleness`, which was mine and is the subject of the note above.
+**No test this session added is among the failures, and no previously passing
+test regressed.** The 23 tests of `tests/test_bar_completeness.py` are the
+whole of this session's addition to the collected count.

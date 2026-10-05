@@ -1,0 +1,186 @@
+{
+  "measured_on": "2026-10-05",
+  "input": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache",
+  "daily_tail_CL_62": {
+    "series_with_a_readable_pair": 1193,
+    "ends_on_the_fetch_day_by_suffix": {
+      ".CC": 83,
+      ".HK": 21,
+      ".FOREX": 127,
+      ".AU": 3
+    },
+    "ends_on_the_fetch_day": 234,
+    "proven_open_when_written_by_suffix": {
+      ".CC": 83
+    },
+    "verdicts": {
+      "OPEN AT WRITE: proven": 83,
+      "UNDETERMINED: no calendar registered for this suffix": 151
+    },
+    "examples": [
+      {
+        "symbol": "0G-USD.CC",
+        "last_bar": "2026-10-05",
+        "written_utc": "2026-10-05T07:33:18.535336+00:00",
+        "venue_close_utc": "2026-10-06T00:00:00+00:00",
+        "short_by_seconds": 59201
+      },
+      {
+        "symbol": "2Z-USD.CC",
+        "last_bar": "2026-10-05",
+        "written_utc": "2026-10-05T07:36:30.343742+00:00",
+        "venue_close_utc": "2026-10-06T00:00:00+00:00",
+        "short_by_seconds": 59009
+      },
+      {
+        "symbol": "AB-USD.CC",
+        "last_bar": "2026-10-05",
+        "written_utc": "2026-10-05T07:38:04.810270+00:00",
+        "venue_close_utc": "2026-10-06T00:00:00+00:00",
+        "short_by_seconds": 58915
+      },
+      {
+        "symbol": "AIOZ-USD.CC",
+        "last_bar": "2026-10-05",
+        "written_utc": "2026-10-05T05:03:57.233326+00:00",
+        "venue_close_utc": "2026-10-06T00:00:00+00:00",
+        "short_by_seconds": 68162
+      },
+      {
+        "symbol": "ALEO-USD.CC",
+        "last_bar": "2026-10-05",
+        "written_utc": "2026-10-05T07:47:48.714128+00:00",
+        "venue_close_utc": "2026-10-06T00:00:00+00:00",
+        "short_by_seconds": 58331
+      },
+      {
+        "symbol": "ALPHA-USD.CC",
+        "last_bar": "2026-10-05",
+        "written_utc": "2026-10-05T04:32:28.150769+00:00",
+        "venue_close_utc": "2026-10-06T00:00:00+00:00",
+        "short_by_seconds": 70051
+      },
+      {
+        "symbol": "ARKM-USD.CC",
+        "last_bar": "2026-10-05",
+        "written_utc": "2026-10-05T08:03:16.942351+00:00",
+        "venue_close_utc": "2026-10-06T00:00:00+00:00",
+        "short_by_seconds": 57403
+      },
+      {
+        "symbol": "ASTR-USD.CC",
+        "last_bar": "2026-10-05",
+        "written_utc": "2026-10-05T07:26:11.512215+00:00",
+        "venue_close_utc": "2026-10-06T00:00:00+00:00",
+        "short_by_seconds": 59628
+      }
+    ]
+  },
+  "intraday_tail_CL_83": {
+    "totals": {
+      "files": 1894,
+      "open_when_written": 456
+    },
+    "by_vendor": {
+      "eodhd-intraday": {
+        "files": 1356,
+        "open_when_written": 4
+      },
+      "binance-public-klines": {
+        "files": 538,
+        "open_when_written": 452
+      }
+    },
+    "examples": [
+      {
+        "symbol": "0G-USD.CC",
+        "interval": "15m",
+        "last_stamp": "2026-10-05 07:30",
+        "closes_utc": "2026-10-05T07:45:00+00:00",
+        "written_utc": "2026-10-05T07:33:46.644267+00:00"
+      },
+      {
+        "symbol": "0G-USD.CC",
+        "interval": "1h",
+        "last_stamp": "2026-10-05 07:00",
+        "closes_utc": "2026-10-05T08:00:00+00:00",
+        "written_utc": "2026-10-05T07:33:23.636816+00:00"
+      },
+      {
+        "symbol": "1INCH-USD.CC",
+        "interval": "15m",
+        "last_stamp": "2026-10-05 07:30",
+        "closes_utc": "2026-10-05T07:45:00+00:00",
+        "written_utc": "2026-10-05T07:36:10.935212+00:00"
+      },
+      {
+        "symbol": "1INCH-USD.CC",
+        "interval": "1h",
+        "last_stamp": "2026-10-05 07:00",
+        "closes_utc": "2026-10-05T08:00:00+00:00",
+        "written_utc": "2026-10-05T07:34:26.909683+00:00"
+      },
+      {
+        "symbol": "2Z-USD.CC",
+        "interval": "15m",
+        "last_stamp": "2026-10-05 07:30",
+        "closes_utc": "2026-10-05T07:45:00+00:00",
+        "written_utc": "2026-10-05T07:36:58.685645+00:00"
+      },
+      {
+        "symbol": "2Z-USD.CC",
+        "interval": "1h",
+        "last_stamp": "2026-10-05 07:00",
+        "closes_utc": "2026-10-05T08:00:00+00:00",
+        "written_utc": "2026-10-05T07:36:36.638603+00:00"
+      },
+      {
+        "symbol": "A-USD.CC",
+        "interval": "15m",
+        "last_stamp": "2026-10-05 07:30",
+        "closes_utc": "2026-10-05T07:45:00+00:00",
+        "written_utc": "2026-10-05T07:37:49.332807+00:00"
+      },
+      {
+        "symbol": "A-USD.CC",
+        "interval": "1h",
+        "last_stamp": "2026-10-05 07:00",
+        "closes_utc": "2026-10-05T08:00:00+00:00",
+        "written_utc": "2026-10-05T07:37:21.160984+00:00"
+      }
+    ]
+  },
+  "weekly_resample_unlogged_site": {
+    "daily_series": 1059,
+    "last_week_unfinished_at_fetch": 139,
+    "note": "to_weekly appends the final partial week unconditionally"
+  },
+  "sidecar_conformance_THE_GAP": {
+    "sidecars": 3087,
+    "required_fields": [
+      "schema_version",
+      "series_id",
+      "bar_interval_seconds",
+      "timestamp_unit",
+      "timestamp_convention",
+      "interval_declared_by",
+      "symbol",
+      "venue",
+      "source",
+      "trusted_bars"
+    ],
+    "present_count_per_required_field": {
+      "schema_version": 0,
+      "series_id": 0,
+      "bar_interval_seconds": 0,
+      "timestamp_unit": 0,
+      "timestamp_convention": 0,
+      "interval_declared_by": 0,
+      "symbol": 3087,
+      "venue": 0,
+      "source": 0,
+      "trusted_bars": 0
+    },
+    "sidecars_meeting_the_whole_schema": 0
+  }
+}

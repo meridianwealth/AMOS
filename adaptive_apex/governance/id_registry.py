@@ -710,6 +710,9 @@ CL_DISPOSITION: dict = {
     # L03 — one owner for §46.9's boundary and the stage contracts (addendum 584)
     "95": "CR-BOUNDARY-OWNER",
     "96": "CR-BOUNDARY-OWNER",
+    # L04 — the in-progress bar: completeness declared at the fetch (addendum 588)
+    "62": "CR-BARCLOSE-OWNER",
+    "83": "CR-BARCLOSE-OWNER",
     # the station-1 control: built (addenda 550, 564, 568, 569), closed 2026-10-05
     "89": FOLDED_DONE,
     # concurrent appends tear and lose rows (addendum 582's break test)

@@ -1036,6 +1036,36 @@ VERIFIED_SURFACE = (
     #: **THIS RE-READ IS WHY THE DIRECTORY WAS ADDED**, and the omission had
     #: already cost one: the depth adapter landed earlier the same day and
     #: this guard did not fire.
+    #: ═══ `bar_completeness.py` ARRIVED 2026-10-05 (L04, addendum 588) ═══
+    #: RE-READ, NOT RE-RECORDED. All 29 currently declined scenarios were
+    #: enumerated through `apex_harness_m11.classify` and each reason read
+    #: against the new module, which answers one question: *had the newest
+    #: bar closed when we fetched it?* **HARVEST NIL**, and the reason is
+    #: one sentence — every live decline is blocked either on the ABSENT
+    #: ORDER (21 of 29: each oracle's body sits inside
+    #: `order_size_gbp > 0`, which never holds because the economics gate
+    #: refuses every candidate in this suite) or on an absent REGIME or
+    #: LIQUIDITY-STATE concept (C1, C3, C4 — ten), and bar completeness is
+    #: neither.
+    #:
+    #: **The four that sound adjacent and are not**, named so a later reader
+    #: can see they were considered rather than missed:
+    #:
+    #:   * **A5-1 "Source clock is wrong"** and **A5-2 "Records arrive out
+    #:     of order"** — both already RUN, so no decline exists to move. A5-1
+    #:     turns on a stamp LATER THAN THE RUN TICK, a different claim from a
+    #:     bar whose interval has not ended.
+    #:   * **D4-1 "Steadily slow"** — staleness at the send. Its own note
+    #:     records that `latency_monitor` already computes the effective age
+    #:     and that the surviving blocker is the absent order.
+    #:   * **J1-1 "The market is closed"** — the session calendar already
+    #:     exists and already reports CLOSED; this module CONSUMES it and
+    #:     adds no capability a J1 oracle reads.
+    #:   * **B4-1 "Backfill arrives cleanly"** — *"no order originates from a
+    #:     backfilled evaluation"* is the nearest thing in the register to a
+    #:     claim about data arriving after the moment it describes, and it is
+    #:     SCORED, not declined.
+    "data_vendors/bar_completeness.py",    # arrived 2026-10-05, harvest NIL
     "data_vendors/base.py",
     "data_vendors/default_registry.py",
     "data_vendors/delisted_join.py",   # arrived 2026-09-26, harvest NIL
