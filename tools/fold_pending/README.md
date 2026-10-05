@@ -10,6 +10,11 @@ does not run them.
   here in the same act; commit 238860a holds them if a later cluster wants the
   shape (a row-and-notes applier that asserts nothing else moved; a code patch
   whose ratchet baseline is MEASURED from the register at apply time).
+- `L02_apply_fold.py` was applied the same day and is KEPT here as the worked
+  example the next cluster copies: it writes one Seq row and appends a dated
+  note to the END of each folded fault row's Evidence cell, then asserts that
+  exactly those rows and no others changed. Run it against a COPY of the vault
+  first (see the memory note on the USERPROFILE override).
 - `stage_slice.py <N> <paths...>` — stages `MILESTONE_LEDGER.md` as HEAD plus
   one addendum slice while the duplicate-535 check is red on HEAD.
 

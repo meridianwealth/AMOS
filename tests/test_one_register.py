@@ -285,9 +285,11 @@ def test_the_disposition_map_does_not_invent_items(index):
 
 from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 
-#: MEASURED 2026-10-05, after the first fold (L01: CL-37, CL-38; the control
-#: CL-89): 99 fault rows, 3 with a disposition. May only fall.
-UNFOLDED_CL_BASELINE = 96
+#: MEASURED 2026-10-05. After the SECOND fold (L01: CL-37, CL-38; L02: CL-57, CL-58,
+#: CL-59; the control CL-89): 99 fault rows, 6 with a disposition.
+#: May only fall — the fold is one mechanism cluster a session, so completeness is a
+#: ratchet here and not a precondition.
+UNFOLDED_CL_BASELINE = 93
 
 
 def _cl(index):

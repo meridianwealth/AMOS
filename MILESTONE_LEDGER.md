@@ -67923,3 +67923,98 @@ row, the fault-row notes, the `CL` Site, `CL_DISPOSITION`, the
 ruling arrive.
 *Dated note, 2026-10-05, same session, under addendum 580:* the three prepared scripts (the Seq-row and fault-row application, the `CL` site / `CL_DISPOSITION` / test-amendment patch, and the ledger staging helper) are committed under `tools/fold_pending/` with a README, so the session that receives the pen and the ruling applies them rather than re-deriving them. They are removed from that directory in the same act that applies them.
 *Dated note, 2026-10-05, same session, under addendum 580 — STATION 7 APPLIED.* Hussain, asked for the pen and the ruling in one line, answered **"you do it"**; the pen was taken on that word and the recommended amendment of `tests/test_one_register.py::test_only_one_site_is_open_for_issuance` — exactly one open WORK site (the Seq header) plus at most one open FAULT-ID site (the fault log's header), both in `open-items.md`, the fault-log site excluded from the stray-row check — is applied on the same word, with the recommendation having been put to him in session first (§9 above). Written: Seq row `L01 CR-PILOT-TRADE-UNIT` (Order 7 by `tools/register_order.py --write`, `--check` reads 167 of 167); the dated notes at the end of CL-37, CL-38 and CL-89's Evidence cells; CL-89's Status OPEN → CLOSED 2026-10-05 (addendum 580); `FAULT_LOG_HEADER`, the `CL` issuance Site (appended last; qualified ids only, so a bare fault id is caught by the forward half of REG-40's pin — planted and caught on a copy), `FAULT_LOG_SITE` and `CL_DISPOSITION` (37 and 38 → `CR-PILOT-TRADE-UNIT`, 89 → DONE) in `adaptive_apex/governance/id_registry.py`; five fault-fold tests in `tests/test_one_register.py` with the unfolded-set ratchet MEASURED at 96 of 99 fault rows; `tools/id_namespace.py --check CL-37` now resolves to the row and prints its disposition. `--startable` reads G10 G35 G36 G38 I30 I32 I51 L01 Y07 — L01 the only change. Gate tests 103 passed with the one red deselected. The vault file committed carries the concurrent session's uncommitted register rows (CL-90..CL-99, I51, I52, X24, the G10 re-open) alongside L01, because the pen was granted over the file as it stood; stated so the attribution is not misread. The applied scripts are removed from `tools/fold_pending/` (commit 238860a holds them).
+## Addendum 581 — THE FAULT-LOG FOLD, SECOND CLUSTER: `L02 CR-PIT-REPLAY` (CL-57, CL-58, CL-59) re-verified, researched against two sources that argue the other way, break-tested and BUILT — the replay through the paper engine now carries an admissibility LABEL derived from two records, one look per window, and a refusal of the candidate chosen on the window it is scored on. **CL-57's own reading of its central figure is REFUTED: the backtest-to-paper level gap is not cost — paper reads HIGHER on ten of fourteen cells — and one of this build's own invariants went RED and was wrong** (2026-10-05)
+
+**SUITE: 6,756 collected / 6,743 passed / 8 skipped / 5 failed BEFORE this cluster (the post-L01 run), and the fold added none of them. AFTER: the 12 new tests of `tests/test_pit_replay.py` pass and the 81-test register-and-gate set passes; the full run is recorded in the dated note below.** The five failures are the concurrent session's, each re-run alone before being attributed: the duplicate-heading check (addendum 535 twice in HEAD), `tests/test_fx_per_pair_cost.py` (the live targeting table holds 82 rows), `tests/test_opportunity_disposition.py`, `tests/test_supersede_duplicate_orders.py`, and `tests/test_protocol_lens.py::test_k17_is_a_class_twinned_and_the_nine_reference_rows_moved_to_it`, which that session's commit 8114741 moved by classifying CL-90..CL-99 into the benchmark's fault-class map.
+
+### 1. WHAT WAS ASKED
+
+Hussain, 2026-10-05: **"do L02"**, with the standing method — *"make sure we do proper graded research before implementation ... Read at least one source that argues the other way ... Decide on A; let B shape; never lean on C. Reconcile the three sources rather than rank them: the code shows what actually runs, the vault shows what was intended and ruled, the research shows what is known to work ... we should be break testing the research and see if we can double down and improvise on what's out there ... before adopting it: reused holdout, hindsight labels, small N per cell, uncounted trials, cost differences, a settled ruling it re-opens, an existing module it duplicates. Fix what breaks; drop the fix if it can't be made honest."*
+
+Both halves of that instruction bit this session, in the directions it warned about: a source that argues the other way changed the design, and something broke and was fixed rather than accommodated.
+
+### 2. STATION 1 — RE-VERIFIED TODAY (`scripts/measure_pit_replay.py`, new; `artifacts/measure_pit_replay.json`)
+
+No script, artifact or ledger line reproduced CL-57's figures — searched for *"sign agrees"*, *"paper-fill"* and *"MCK/stoch_rsi 96"* across `MILESTONE_LEDGER.md`, `scripts/`, `research/` and `artifacts/`: no hit. So the measurement was built, driving the SHIPPED `step_paper` over the reserved window of all fourteen pass cells into scratch stores.
+
+| figure | the row said (2026-09-28) | measured 2026-10-05 | outcome |
+|---|---|---|---|
+| sign agreement, backtest vs paper | 14/14 | **14/14** | LIVE |
+| level difference | "up to 2x" | **up to 3.05x** (CHFSGD/stretch 0.559 vs 0.183) | LIVE, wider |
+| windows with 30+ completed round trips | 9 of 14 | **9 of 14, and the five short ones are the same five** (DPLM/ma_crossover 4, CHRW 22, MXNZAR/stretch 24, AIQUY 25, ABBN 27) | LIVE |
+| regimes spanned | 3 on all 14 | **3 on all 14** | LIVE |
+| CL-58: `signal_permutation` production callers | zero | **zero** (one test file) | LIVE |
+| CL-59: a reservation record | none exists | **the store exists since 2026-10-05 (I46, addendum 571) and holds ZERO rows** | **RESTATED** — the fault moved from "no record" to "nothing writes it" |
+| the universe half | every node-observation `listed` | **1,205 of 1,205 across 35 snapshots** | LIVE |
+
+### 3. **AND CL-57 READS ITS OWN CENTRAL FIGURE WRONG, WHICH IS THE FINDING**
+
+The row presents the level gap as COST — the paper engine charging the full side cost where the backtest charges half per flip. It is not. **Paper reads HIGHER than the backtest on TEN of the fourteen cells.** Decomposed per cell in the artifact by holding one convention fixed at a time:
+
+      log -> simple return convention   -0.082 .. +0.237   positive on 12 of 14
+      one extra bar of delay            -0.569 .. +0.399   either way, and LARGER
+
+`single_returns` streams LOG returns; `step_paper` compounds SIMPLE ones, which raises the mean by about half the variance (Jensen) and so usually the Sharpe — **not always, because on a skewed series the variance moves too, so the Sharpe effect is not a theorem**. And `step_paper` decides at t-1 and fills at t, one bar later than the backtest's position at i-1 earning bar i. So *"the paper engine is the pessimistic one"* is false at the level of the curve. T-R1's pessimism is a claim about FILLS, it is exactly true there, and that is where this build checks it.
+
+### 4. STATION 2 — ONE MECHANISM
+
+All three rows are about ONE act: running a strategy over a reserved window through the production engine and deciding what the result counts as. CL-57 is the act; CL-58 and CL-59 are the two conditions under which it means anything. The rows say so themselves — *"Modular: this row is the PATH only ... lookahead is CL-58; snooping is CL-59"* — and they share the owner (`testing/t1_paper.py` plus the window rule) and the call path. Built apart they would each be useless: a path with no label produces numbers nobody may use; a label with no path labels nothing.
+
+### 5. STATIONS 3 AND 4 — RANK, AND THE RULINGS
+
+Tier 1: the constraint. The paper book has traded **thirteen times ever** and produced six trades in twenty-two days; 21.4 trades a strategy-year against a 30-observation floor is about 1.4 years per verdict. CL-59's two rulings are handled in §8 — one derived, one defaulted and surfaced. `tools/rulings_tickets.py`: no open tickets.
+
+### 6. STATION 5 — RESEARCH (`research/R-CL57-59-pit-replay.md`; three legs, Agreement; conforms to I43's pin)
+
+**Two grade-A sources argue against the row's own proposal, and both were applied rather than ranked away.** Arnott–Harvey–Markowitz 2019, Category #4, read from the paper: *"Researchers have lived through the hold-out sample and thus understand the history ... As such, no true out-of-sample data exist; the only true out of sample is the live trading experience."* And Bailey–Borwein–López de Prado–Zhu 2017: *"Standard statistical techniques designed to prevent regression overfitting, such as hold-out, tend to be unreliable and inaccurate in the context of investment backtests."* Also A: White 2000 on data snooping (*"used more than once for purposes of inference or model selection ... may simply be due to chance"*), Nosek et al. 2018 (*"The distinction between postdiction and prediction is appreciated conceptually but is not respected in practice"*), AHM Category #3 (*"The sample should never change after the research begins"*), and Shumway 1997 for the magnitude of the delisting bias the universe half still carries. B, shaping only, both self-published by authors selling the work: López de Prado's embargo → paper-trading → graduation lifecycle, and Masters 2020 on permutation tests. C — vendor claims that paper trading "proves" a strategy — named and not leaned on.
+
+**THE RECONCILIATION, AND IT IS THE DESIGN.** The vault says a replay *"is paper trading at historical speed"*; the research says the only true out-of-sample is live trading; the code says the two streams agree in sign 14/14 and the engine is replayable. All three are right about different things, and the disagreement is neither staleness nor unbuilt intent: **"forward evidence" has two independent halves nobody had separated.** PIPELINE AND COUNT — does it fill, at what cost, how many completed trades, does the timing beat chance — which a replay supplies exactly. UNSEEN INFORMATION — was the window unknown to whoever chose the rule — which a replay can never supply for a window the research lived through. **So the design is a replay that carries a LABEL.** The vault's proposal without it would have claimed precisely what AHM refutes; AHM without the vault's proposal leaves the estate waiting 1.4 years per verdict for evidence it already holds.
+
+**WHERE WE GO BEYOND ALL THREE.** The literature declares the sample ex ante and offers no CHECK — AHM states the rule, Nosek says a record is what makes it checkable, CSCV answers a different question. The estate had two records nobody had joined: the reservation's `reserved_on`, and the trial registry's first REGISTERED look at that instrument and family. Joining them yields a verdict a machine reaches: **ADMISSIBLE** where the reservation precedes the first look, **WINDOW-CONTAMINATED** where it does not with that look named and dated, **UNRESERVED** where no record exists.
+
+### 7. STATION 6 — BREAK TEST (`scripts/mc_pit_replay.py`; `artifacts/mc_pit_replay.json`)
+
+      I1  sign agreement on clear edge worlds            OK   10/10
+      I2  FILL pessimism, trade by trade, from the
+          engine's OWN telemetry rows                     OK   155 fills, 0 wrong
+      I3  the null is quiet                               OK   permutation p<0.05 on 0/15;
+                                                               mean paper SR -0.099
+      I4  the full-series candidate is REFUSED            OK   every world where it differed
+      I5  admissibility from DATES, both orderings        OK   on every world
+      I6  live store refused; free second look refused    OK
+
+      --plant-accept-full    RED  the leaked candidate admitted — and it out-scores the
+                                  honest one on 8 of 15 worlds, which is the harm
+      --plant-ignore-dates   RED  admissibility keyed on the reservation's EXISTENCE
+      --plant-live-store     RED  a replay written into the decision-time store
+      --plant-free-relook    RED  a second look as a free re-run
+      --plant-nominal-cost   RED  155 of 155 fills not worsened by the declared cost —
+                                  the `G13` fx under-charge (5.34x, addendum 438) as a replay
+
+**I2 WENT RED ON ITS FIRST RUN AND THE INVARIANT WAS WRONG, NOT THE BUILD.** It asserted that the paper equity Sharpe cannot exceed the backtest's. The simulation refuted it (mean 1.997 against 1.813) and so had the real cells (ten of fourteen) — for the convention reasons in §3. **A false invariant hides defects**, so it was replaced by the claim T-R1 actually makes: every buy fills at exactly close × (1 + cost_side), every sell at close × (1 − cost_side), and each row's `venue_fees_bps` equals the declared cost — read from the engine's own telemetry. The replacement has a plant; the original could not have had one. Two further claims written during the build were corrected the same way: *"always positive"* of the convention term (two real cells are negative) and *"raises the Sharpe systematically"* (the mean effect is a theorem, the Sharpe effect is not).
+
+**Does the simulation miss what the research covers?** Three things, each named rather than papered over. AHM's information half is not simulable — no world models what a researcher knew, which is why the label is a RECORD and not a statistic. Bailey et al.'s PBO is not computed here (`research/pbo.py` exists and the judge does not call it — CL-27, another cluster). Shumway's delisting bias cannot appear in worlds with no delistings, and the estate's departure path has still never executed.
+
+### 8. THE RULINGS CL-59 RAISES
+
+**Ruling 1 — the admissibility rule. RESOLVED-PROVISIONAL, because it is DERIVED rather than chosen.** The rule is CL-59's own sentence; what was missing was the two records to evaluate it. Provenance (R1): derived from that text plus `holdout_reservation.reserved_on` and the registry's first `REGISTERED` row for the cell. **No number is introduced.** Hussain's to confirm.
+
+**Ruling 2 — the sixteen existing families. The DEFAULT IS IMPLEMENTED AND IT ROUTES TO A MECHANISM ALREADY RULED.** The literature splits: AHM says exclude, Bailey et al. say one hold-out was weak evidence anyway so excluding it buys little and throws away the pipeline half. The reconciled default: **a WINDOW-CONTAMINATED replay is admitted as pipeline-and-count evidence and excluded from the evidence that sizes capital, because `evidence_sizing` (addendum 322) counts INFORMATIVE FORWARD observations and a contaminated replay is not one.** Nothing new is ruled — the label travels on the row and the existing sizing rule does the excluding. PROVISIONAL and surfaced; the row says the disposition is his.
+
+### 9. CHECKED BEFORE ADOPTING
+
+No reused holdout (one look per window per strategy, refused on a second; a relook is written as the counted look addendum 380 requires). No hindsight labels (a label not marked FILTERED raises). N per cell is reported and never resized — nine of fourteen reach thirty trips and the five short ones are reported, which is `holdout.py`'s own rule. No uncounted trial: the replay ledger is NOT the trial registry, because a seventh `TrialType` would move every deflated score the estate has produced, so registering the look is stated as the caller's step. Costs are the declared `SIDE_COST_BY_CLASS` per side, checked on every fill. **No settled ruling re-opened** — R-TB-3, §46.9's 25%, T-R1, addendum 380's relook rule and KC4's 0.05 level are all cited and none moved; the permutation p is REPORTED, never a gate. No duplicate module: `holdout.py` partitions, `holdout_reservation.py` records, `step_paper` fills, `signal_permutation` permutes, `aligned_series_replay` aligns — `research/pit_replay.py` composes them and owns none. **It also gives `signal_permutation` its first production caller, which is half of CL-28** (that row keeps its own fold).
+
+### 10. WHAT IS BUILT, AND WHAT IS NAMED AND NOT DONE
+
+`adaptive_apex/research/pit_replay.py`: `replay_window` (the shipped engine over the reserved window into REPLAY stores; a decision-time store path, a full-series candidate, hindsight labels and misaligned positions are each REFUSED), `admissibility` and `first_look`, `timing_skill`, and `record_replay`'s one-look rule.
+
+**Named, not done, and on the row:** the CALLER — the tester loop must call `replay_window` on admission and RESERVE the boundary at spawn, or every replay reads UNRESERVED; and the UNIVERSE half — a replay still trades names whose survival it could not have known, because the departure path has never executed. **No replay has produced evidence yet, and the row says so.**
+
+### 11. THE FOLD
+
+Seq row **`L02 CR-PIT-REPLAY`**, tier 1, workstream creation-loop, Order 8 by `tools/register_order.py --write` (`--check` reads 168 of 168). `CL_DISPOSITION` gains 57, 58 and 59 → `CR-PIT-REPLAY`; six of ninety-nine fault ids now carry a disposition and the unfolded ratchet falls 96 → 93. Dated notes at the end of each of the three Evidence cells with today's figures beside the old. `tools/register.py --startable` reads G10 G35 G36 G38 I30 I32 I51 L01 **L02** Y07 — L02 the only change. `tools/id_namespace.py --check CL-57` resolves to the row and prints its disposition.
+
+RULINGS. One RESOLVED-PROVISIONAL (CL-59's admissibility rule, derived from the row's own text and two records, no number introduced). One DEFAULT IMPLEMENTED AND SURFACED, still Hussain's (CL-59's disposition of the sixteen existing families' replays, routed to `evidence_sizing`'s existing informative-forward rule). None raised newly.
+
+FILES. New: `adaptive_apex/research/pit_replay.py`, `scripts/measure_pit_replay.py`, `artifacts/measure_pit_replay.json`, `scripts/mc_pit_replay.py`, `artifacts/mc_pit_replay.json`, `tests/test_pit_replay.py`, `research/R-CL57-59-pit-replay.md`, `tools/fold_pending/L02_apply_fold.py`. Edited: `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION`), `tests/test_one_register.py` (the ratchet's measured baseline), `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md` (the L02 row, three dated notes, the regenerated Order column) and `05-build/fault-build-order.md` (L02 folded, L03 named).

@@ -703,6 +703,10 @@ CL_DISPOSITION: dict = {
     # L01 — the pilot's trade unit (addendum 580)
     "37": "CR-PILOT-TRADE-UNIT",
     "38": "CR-PILOT-TRADE-UNIT",
+    # L02 — the point-in-time replay path and its two double-checks (addendum 581)
+    "57": "CR-PIT-REPLAY",
+    "58": "CR-PIT-REPLAY",
+    "59": "CR-PIT-REPLAY",
     # the station-1 control: built (addenda 550, 564, 568, 569), closed 2026-10-05
     "89": FOLDED_DONE,
 }
