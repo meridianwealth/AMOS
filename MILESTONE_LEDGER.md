@@ -67306,3 +67306,116 @@ Edited: `adaptive_apex/research/edge_screen.py`, `adaptive_apex/research/pilot_t
 `adaptive_apex/testing/intake.py`, `adaptive_apex/health/stage_plants.py`,
 `tests/test_stage_plants.py`. Register rows I45, I46, I47 → BUILT (the
 callers' wiring named as the creation track's).
+## Addendum 572 — `I50 HC-GATE-CALIBRATION` RESEARCHED to the ruling line: the three door questions the fault log asks (CL-02, CL-03, CL-65) each taken as far as evidence goes, one refuted candidate, one question found to be one step short, and the one engineering piece that needs no ruling built (2026-10-05)
+
+### 1. WHAT WAS ASKED, VERBATIM FROM THE LOG
+
+CL-02: *"which half a gate consumes. R-CL-16 forbids a chosen ceiling;
+candidate: `closed_form_loss`."* CL-03: *"which statistic gates."* CL-65:
+*"the cost ratio and the SESOI are the two numbers every hurdle derives
+from."* Hussain's standing instruction: *"solve any rulings you may need to
+solve on your own with proper research."* Where the research reaches a
+derivation, it is stated as resolved-provisional; where it reaches a NUMBER
+nobody can derive, it is stated as his, with the derivation path and a
+pre-registered proposal (E). `research/R-I50-door-rulings.md` is the record
+(three legs, Agreement; conforms to I43's pin).
+
+### 2. CL-02 — `drawdown_envelope`: the candidate REFUTED, the door's job found to be elsewhere
+
+`door_passes` tests `resampled_p95 <= min(max(closed_form, bootstrap_p95), hard_floor)`
+and `resampled_p95` IS `bootstrap_p95`: without a `hard_floor` the test is
+`x <= max(a, x)`. No caller supplies the floor. **B1:** the log's candidate,
+`bootstrap <= closed_form`, compares two estimates of the same quantile and
+fails exactly when the trades' tails are fatter than a Gaussian-innovation
+AR(1) predicts — measured, the bootstrap was the worse on **91.7%** of judged
+rows (936 of 1,021), so the candidate would fail ~92% of strategies for the
+model's deficiency, not for risk. Refuted. **B2:** R-CL-16's floor is broker
+margin, "a fact"; under R-CL-21 (no borrowed exposure) that fact is 1.0 for
+this book and never binds. By the rulings' own terms the door has nothing to
+reject at gate 1; the limit is already the live stop-out
+(`testing/stopout_distance.py`, `testing/risk_switches.py`), which is what
+Bailey–López de Prado 2015 (A) built it for. **Recommendation, Hussain's to
+rule (§51 amendment to R-CL-15):** retire `drawdown_envelope` as a gate-1
+door — seven doors — keeping the calculated limit as the stop-out it is. A
+third form is pre-registered as E (fail when the triple-penance recovery time
+exceeds the forward window the estate watches) and needs the window ruled.
+
+### 3. CL-03 — `regime_lag`: the question was one step short
+
+**Simulation — `scripts/mc_regime_lag_statistic.py`** (R24 declared; seed
+20261005; 1,620 worlds over regime length, detection lag, miss probability and
+hold; oracle = the damage lag does, the stale-label share minus a perfect
+detector's on the same truth, HARMFUL above 0.25 a priori; the planted dead
+statistic goes RED):
+
+| statistic vs the hold | hit on HARMFUL | quiet on HARMLESS |
+|---|---|---|
+| median (the door today) | 0.27 | 0.87 |
+| p90 | 0.58 | 0.65 |
+| mean of caught | 0.39 | 0.81 |
+| expected, misses at regime length | 0.94 | 0.61 |
+| miss rate ≤ 0.10 | 0.995 | 0.48 |
+
+**No lag quantile against the hold discriminates** — a missed 250-bar regime
+against a 5-bar hold is a huge lag and a small damage. The quantity that
+carries the harm is the **STALE SHARE**: (Σ caught lags + Σ missed regime
+lengths) / regime bars. The dial's author's reasoning survives intact: a miss
+is not averaged into a delay; it is counted as the bars it cost. **So CL-03's
+ruling is not "which statistic" (derived: the stale share) but "what stale
+share is tolerable" — a NUMBER; proposed 0.25 (the oracle's own figure),
+pre-registered as E, Hussain's to set.**
+
+**Built (engineering, no ruling):** `research/regime_lag.py` `measure_lag`
+now returns `stale_bars`, `regime_bars` and the `stale_share` property
+beside the median; **the door does not read it** (detection and setpoint are
+separate acts — H45/ISA-18.2). Pinned two-way by
+`tests/test_regime_lag_stale_share.py`: a perfect filter reads 0.0; a filter
+that misses one regime of three reads 1/3 while the median stays 0.0 and
+today's door still passes it — the dead door, demonstrated on the measurement
+that would wake it. Persisting the field is the creation track's one line
+(`_class_dial_measure`, `scripts/loop_background.py`, in flight).
+
+### 4. CL-65 — the two numbers ARE rulings, and here is their derivation path
+
+Lakens 2018 (A): the SESOI is a judgement about what would change a decision,
+never derivable from the sample under test. Harvey–Liu 2020 (A): the hurdle
+depends on the owner's relative cost of a false and a missed discovery. **E,
+pre-registered:** SESOI in net Sharpe = the smallest net edge at which
+`evidence_sizing` would size the strategy above the ruled floor at the
+quarter-Kelly (the budget floor GBP 1,815 at 5.51 bps, addendum 324) — below
+it a true edge is not actionable at this capital, so missing it costs
+nothing; it moves with capital and is re-ruled, not frozen. Cost ratio:
+Carver's one-third (B, shapes only) against the estate's measured toll
+figures (D); proposed as the ratio of modelled round-trip cost to the SESOI's
+gross-equivalent edge, bounded so net SESOI stays positive — one number once
+the SESOI is set, not two.
+
+### 5. CHECKED BEFORE ADOPTING
+
+No reused holdout; no hindsight labels (the MC's detector is causal; the
+live dial is filtered-vs-smoothed per §35); N stated (15 worlds × 108
+cells); no uncounted trial; no cost change; **settled rulings named and
+untouched — R-CL-15/16/19 — the recommendation goes through §51**; no
+duplicate module (the stale share is a field of the one measurer).
+
+### 6. AGREEMENT (R-24 (c))
+
+The legs agree on each door (literature, record, simulation — §7 of the
+note). **Where they disagree is the finding:** the fault log framed CL-03 as
+"which statistic" and the simulation answers "which bound on a different
+quantity" — the log's question was one step short, and the gate-calibration
+work Hussain asked for in session ("neither too strict nor too lenient") is,
+for this door, the setting of that bound on measured stale shares, once the
+dial persists them.
+
+RULINGS: three prepared for Hussain, none resolved by this act — CL-02 retire
+the door as a gate (recommended); CL-03 the stale-share bound (0.25 proposed,
+E); CL-65 the SESOI and cost ratio (derivation path, E). R-1..R-24 and I49's
+ruling still await confirm.
+
+FILES. New: `research/R-I50-door-rulings.md`, `scripts/mc_regime_lag_statistic.py`,
+`artifacts/mc_regime_lag_statistic.json`, `tests/test_regime_lag_stale_share.py`.
+Edited: `adaptive_apex/research/regime_lag.py` (two fields and a property;
+the door unchanged). Register: I50 → RESEARCHED, rulings prepared.
+
+

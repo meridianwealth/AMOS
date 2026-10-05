@@ -66,6 +66,20 @@ class LagMeasurement:
     median_lag: Optional[float]
     mean_lag: Optional[float]
     worst_lag: Optional[int]
+    #: I50 / CL-03 (2026-10-05, research/R-I50-door-rulings.md §4): the bars
+    #: the filtered label spent STALE across every transition — a caught
+    #: transition costs its lag, a missed one costs the whole regime it
+    #: missed — and the bars those regimes spanned. Their ratio is the
+    #: STALE SHARE: the quantity that carries the harm of lag (the simulation
+    #: found no lag quantile against the hold discriminates; this does). The
+    #: door does NOT read it: its bound is a number and the ruling is open.
+    stale_bars: int = 0
+    regime_bars: int = 0
+
+    @property
+    def stale_share(self) -> Optional[float]:
+        """Stale bars over regime bars; None where no regime was observed."""
+        return (self.stale_bars / self.regime_bars) if self.regime_bars else None
 
     def door_passes(self, *, median_holding_period_bars: float) -> bool:
         """Gate 1's third door: measured lag under the median hold.
@@ -143,6 +157,8 @@ def measure_lag(filtered: Mapping, smoothed: Mapping) -> LagMeasurement:
     lags = []
     unresolved = 0
     transitions = 0
+    stale_bars = 0
+    regime_bars = 0
     previous_state = truth_at[shared[0]]
     for i in range(1, len(shared)):
         ts = shared[i]
@@ -151,16 +167,21 @@ def measure_lag(filtered: Mapping, smoothed: Mapping) -> LagMeasurement:
             continue
         transitions += 1
         caught = None
+        end = len(shared)
         for j in range(i, len(shared)):
-            if call_at[shared[j]] == state:
-                caught = j - i
-                break
             if truth_at[shared[j]] != state:
-                break  # the regime ended before the filter arrived
+                end = j      # the regime ended here
+                break
+            if caught is None and call_at[shared[j]] == state:
+                caught = j - i
+        length = end - i
+        regime_bars += length
         if caught is None:
             unresolved += 1
+            stale_bars += length          # the whole regime, on a stale label
         else:
             lags.append(caught)
+            stale_bars += caught
         previous_state = state
 
     ordered = sorted(lags)
@@ -173,4 +194,5 @@ def measure_lag(filtered: Mapping, smoothed: Mapping) -> LagMeasurement:
         lags=tuple(lags), unresolved=unresolved, transitions=transitions,
         median_lag=median,
         mean_lag=(sum(lags) / len(lags)) if lags else None,
-        worst_lag=max(lags) if lags else None)
+        worst_lag=max(lags) if lags else None,
+        stale_bars=stale_bars, regime_bars=regime_bars)
