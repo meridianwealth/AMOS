@@ -67610,3 +67610,53 @@ Register: I52's and X24's "done when" cells extended.
 *Dated note, 2026-10-05, same day — the diagnosis build CLOSED here at Hussain's word ("let's leave the diagnosis build till here with a fault log appending these flaws"):* ten rows appended to the fault log, **CL-90..CL-99** — the harness crash (checker half fixed), the power receipt's mis-specified reading, the absent reverse arch-drift lens, the uncapped sitting and unaged provisionals, the absent independent validator, the thrice re-derived holdout boundary, the unwired span/reservation, the absent outlier policy, the unenforced two-variants bound, and the three protocol modules nothing reaches — each classified in `FAULT_CLASS` (K12, K00:measured, K00:design ×3, K05, K03 ×2, K17, K09). Re-score against the 2026-10-05 nightly over 99 rows: CAUGHT 37, CLASS-CAUGHT 29, SYMPTOM 5, MISSED 6, NOT-A-STORE 22. The next work is the fault-to-fix loop, researched before anything is built.
 
 
+## Addendum 579 — THE FAULT-TO-FIX LOOP researched, break-tested and simulated, NOTHING BUILT (Hussain, 2026-10-05: "create the best fault to fix loop … don't build anything, just tell me your findings"): the loop today is open at its last two steps and has four owners of "what is open"; the change that felt largest buys 3% and the one that felt smallest buys the most
+
+### 1. THE RECORD (R4 step 1)
+
+785 work orders ever, **1 CLOSED**, 550 superseded, 234 OPEN at a median age
+of 11 days; 782 of 787 closure-chain rows at DIAGNOSED, no act ever applied;
+**97 of 99 fault-log rows read OPEN, 14 of them under a register row already
+BUILT, 74 naming no register row**. Fixes happen through a fourth track (118
+of 168 register rows built, by sessions) that closes none of the three
+finding stores. This session: ~12 builds, **5 needed a correction**, every one
+caught by a ratchet, pin, benchmark or nightly — none by a reader.
+
+### 2. THE LITERATURE (`research/R-F2F-fault-to-fix-loop.md` §2)
+
+Yin et al. 2011 (A): 14.8–24.4% of fixes are incorrect. Smith et al. 2015 and
+Qi et al. 2015 (A): a fix validated only by the test that exposed the fault
+OVERFITS it — held-out tests catch it; the twin is the held-out side. SZZ (A):
+record the fix-inducing change. Leveson's CAST (A): fix the control structure,
+not the component. Little's law (A): a saturated fixer is drained by capacity,
+arrival or triage — never by routing. Contrary read: Lean's "stop the line, fix
+at once" (B) — speed over proof; refuted for this estate by Yin and the record.
+
+### 3. THE SIMULATION — `scripts/mc_fault_to_fix_loop.py` (R24; both plants RED)
+
+| design | backlog | wrong fixes shipped | exposure-days | human-found share |
+|---|---|---|---|---|
+| TODAY | 151 | **74** | 2,484 | 0.54 |
+| one record (P1) | 148 | 74 | 2,465 | 0.52 |
+| + plant and twin BEFORE the fix (P2) | 213 | **0** | **1,374** | 0.48 |
+| + every human-found fault becomes a planter (P4) | 215 | 0 | **709** | **0.11** |
+
+### 4. FINDINGS — the loop as the evidence shapes it
+
+DETECT (two-way, earned) → FILE (the finding IS the register row) → ROUTE
+(R4; the skipped step recorded when a claim was wrong) → CLASSIFY → TRIAGE
+(by exposure × money-path, never by count — Kerr) → RESEARCH → **PLANT (red
+and twin first)** → FIX (the gap, not the check) → PROVE (both ways;
+fix-blast) → RATCHET → RE-SCORE → RECORD (one row closes everything) → SIT →
+**LEARN (a human-found fault becomes a planter)**. The two bold steps are what
+the simulation prices highest; one record is what makes the loop honest;
+**capacity — one agent — is what bounds it, and no plumbing changes that**.
+Dropped after break test: auto-closing a finding when its receipt turns GREEN
+(a GREEN after an AMBER is as often a false alarm cleared as a fix landed).
+
+RULINGS: none; nothing built. The loop's steps that do not yet exist (one
+record with propagation; the plant-first rule as a pin; exposure triage; the
+skipped-step field) are proposals for the register once Hussain reads this.
+
+FILES. New: `research/R-F2F-fault-to-fix-loop.md`, `scripts/mc_fault_to_fix_loop.py`,
+`artifacts/mc_fault_to_fix_loop.json`.
