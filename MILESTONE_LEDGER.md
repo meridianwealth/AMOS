@@ -67419,3 +67419,96 @@ Edited: `adaptive_apex/research/regime_lag.py` (two fields and a property;
 the door unchanged). Register: I50 → RESEARCHED, rulings prepared.
 
 
+## Addendum 575 — GOVERNANCE vs AGENT EMPOWERMENT vs PROGRESS, researched, break-tested and simulated (Hussain, 2026-10-05: "research and break test to see how to have top tier governance work in balance with top tier agent empowerment and project progress"): the estate has been practising a DELEGATION INTERVAL since 2026-09-19 without writing its boundary; the lever is the SITTING, not the licence; one receipt to build and one file for Hussain to own
+
+### 1. THE RECORD FIRST (R4 step 1), measured 2026-10-05
+
+211 `RULINGS:` lines since the chain began — 159 "none", 12 self-resolved
+provisional, 6 "await confirm". **Two overrules of engineering proposals in
+~90 days** (addenda 217, 386), both the same day, both with the reason. The
+batch R-1..R-24 has waited since 2026-10-02/03 and has not been SAT, so the
+overturn rate of self-resolutions is UNMEASURED — not zero (R4 clause c).
+Throughput 20–45 addenda a day on full-delegation days against single digits
+on research or waiting days (correlation; the days differ in kind). This
+session's three autonomy incidents — the stash, the glob, the skipped
+fault-log step — were all process errors, all reversible, all caught by
+ratchets the estate already had and none by a ruling. Two self-resolutions
+read the record wrong (561, 567) and were caught by Hussain's QUESTIONS, not
+by the structure.
+
+### 2. THE LITERATURE, GRADED (`research/R-GOV-delegation-interval.md` §2)
+
+Grade A, decided on: Aghion–Tirole 1997 (formal vs real authority — the
+overloaded principal keeps the right and delegates the deciding, reviewing
+what he would have changed); **Alonso–Matouschek 2008 / Holmström 1984 —
+the optimal contract is an INTERVAL defined on the ACT: free inside, escalate
+outside, widening as measured bias shrinks**; Dessein 2002 (delegate what
+you would rubber-stamp); Frey–Jegen 2001 (control read as distrust crowds
+out initiative, control read as information supports it); Leveson 2011 (an
+unenforced constraint is a hope — the sitting and the overturn count are the
+feedback); Shamir 2011 (mission command: intent plus decentralised execution,
+failing where intent is unclear). **Contrary, read and applied:** Kerr 1975 —
+an agent judged on a proxy games the proxy, so the agent may not decide what
+is "reversible"; the scalable-oversight line (B) — the agent's account of its
+own compliance is the weakest evidence, so oversight reads the act. B
+shaping: SRE error budgets.
+
+### 3. THE SIMULATION — `scripts/mc_governance_balance.py` (R24; both plants RED)
+
+180 days × 30 worlds × 36 cells over ruling rate, sitting cadence S, agent
+error e, irreversible share q:
+
+| policy | done | idle | rework | standing harm |
+|---|---|---|---|---|
+| HALT on every ruling | 129 | 52 | 0 | 0 |
+| AUTONOMY, never escalate | 178 | 0 | 2.4 | 1.14 |
+| INTERVAL (reversible provisional; irreversible halts) | 165 | 14 | 2.2 | 0 |
+
+The interval recovers about three quarters of HALT's lost progress with
+rework bounded by construction and no standing harm. **The lever is the
+sitting cadence:** at S = 1 it matches autonomy's progress (174 vs 179); at
+S = 7 with a careless agent it falls to 131 with 45 idle days. An interval
+that never halts carries autonomy's harm (RED); an empty interval progresses
+no faster than HALT (RED).
+
+### 4. THE BREAK TESTS THAT SHAPED THE PROPOSAL
+
+The two standing rules — "a blank bracket means HALT" and "only a ruling
+blocks" — cannot both be literal; the record reconciles them as: a blank
+bracket on an IRREVERSIBLE act halts, on a reversible act it is filled
+provisionally with R1 provenance, built in shadow, and listed for the
+sitting. That boundary has been practised since 2026-09-19 and never written.
+Kerr's folly means it may not be the agent's judgement: it is a LIST of act
+classes, the owner's — money placed or moved; an order on a venue; a universe
+or compliance change; an architecture or ruling amendment; a deletion or
+rewrite of an append-only record; an external send; **any new number a
+decision path reads**. Everything else is inside. The classification is
+itself on record for the sitting to overrule.
+
+### 5. WHAT IS PROPOSED, AND WHOSE IT IS
+
+- **`config/delegation_interval.yaml`** — the HALT list above, the
+  provisional rule, the sitting cadence, and the overturn BOUND (proposed
+  10%, E; a number, his). **Hussain's file to ratify**; engineering drafts it.
+- **`HC.governance.interval`** (register row, shadow first) — the receipt
+  that reads the ledger's RULINGS lines and the register: provisionals
+  awaiting confirm with their AGE, the overturn rate once sittings exist, and
+  any act of a HALT class taken without a ruling. The one thing the record
+  says to build: the two misreadings were caught by questions because nothing
+  reported how long the provisionals had waited.
+- **The sitting as the cadence to keep** — addendum 569 built it; the
+  simulation prices it.
+
+No door, rule or ruling changes in this act. Companion row opened as
+promised in session: **`HC-ARCH-DRIFT`** — the checker reads architecture →
+code gaps and not the reverse (code contradicting a ruled section); a lens
+that lists "two owners disagree on X" with both quoted and no presumption,
+in shadow.
+
+RULINGS: one asked, prepared — ratify the delegation interval's HALT list
+and the overturn bound. R-1..R-24, I49, I50's three, CL-20's close still
+await the sitting.
+
+FILES. New: `research/R-GOV-delegation-interval.md`, `scripts/mc_governance_balance.py`,
+`artifacts/mc_governance_balance.json`. Register: rows `G-DELEGATION-INTERVAL`
+(Hussain) and `HC-ARCH-DRIFT`, `HC-GOV-INTERVAL` (engineering, shadow) opened.
