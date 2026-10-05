@@ -67179,3 +67179,34 @@ Edited: `adaptive_apex/testing/scheduler.py`, `adaptive_apex/health/plant_weekly
 `tests/test_scheduler.py`, `tests/test_stage_plants.py`, `tests/test_health_plant_weekly.py`
 (two wording pins re-pointed: "newest complete" → "newest sound"; one test
 appended; 5 → 6 collected). Register: I48 → BUILT; I49, I50 opened.
+
+*Dated correction, 2026-10-05, same day — R4 step 6 was SKIPPED before §5
+called its door findings new.* Hussain asked whether they were already in the
+fault log. They were: `regime_lag` dead is **CL-03** (OPEN; ruling asked: which
+statistic gates), `drawdown_envelope` cannot fail is **CL-02** (OPEN; ruling
+asked: which half a gate consumes; R-CL-16 forbids a chosen ceiling),
+`kc3_fragility` anti-discriminating is **CL-13** / **CL-65** (OPEN; CL-65's
+ruling asked: the cost ratio and the SESOI), the checker's silence on them is
+**CL-20**, and the MinTRL floor is **CL-15** with addendum 530 already stating
+*"the estate can today confirm no planted edge of Sharpe ≤ 1 on one instrument
+at 3,300 bars"*. Only two items were new: the harness crash and the power
+receipt's reading. The routing's honest-limit clause asked that the next false
+alarm name the step skipped: step 6, the ledger and the log. Register row `I50`
+is rewritten as a POINTER to those rows (their rulings are the ones already
+asked; no new ruling raised, R2); `I49` is narrowed to the two new items; the
+log's Register-row cells for CL-02/03/13/65 now read `I50`; **CL-20 is proposed
+for close** — the I23 dead-door tally names `regime_lag` nightly, K01 is caught
+on an unseen seed, and the re-score reads it CLASS-CAUGHT.
+
+*Same note — the first nightly with the whole I38 build live (02:30,
+2026-10-05, 600 receipts):* `HC.protocol.summary` AMBER, **`HC.protocol.P4.1`
+ABSENT (night 1 of the seven the research note asked for)**; `HC.stage.screen`,
+`.pilot`, `.intake` AMBER on their probes and **`HC.stage.allocator` GREEN** on
+the I48 code; `HC.unverified.figures` GREEN (5 uncounted, 2 unverified, 0
+tested); `HC.structure` GREEN (17 recorded, nothing joined); **`HC.read_attest`
+GREEN — "10 capped read(s), none truncated at the head"**, the wiring-16 fix
+verified on the live store. The plants receipts are weekly and did not run.
+Mechanical findings 43, six AMBERs filed on persistence; the predicted set, no
+more.
+
+
