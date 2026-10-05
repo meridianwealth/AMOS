@@ -35,6 +35,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Sequence
 
+# The record's own grammar: the one definition of applying a declared
+# comparison, so the verdict below and the record it produces read the same
+# operator table. `research` imports nothing from `strategy_testing`, and
+# `strategy_testing` already imports `research.bar_data` and
+# `research.detectability`, so this is the established direction and no cycle.
+from adaptive_apex.research.robustness_gate import apply_comparison
+
 
 @dataclass(frozen=True)
 class CurveStats:
@@ -74,6 +81,16 @@ class KillCriteriaResult:
     kc3_episode: dict[str, Any] | None
     kc3_stats: CurveStats | None
 
+    #: WHAT EACH KC DOOR ACTUALLY COMPARED (L05, 2026-10-05). The pair, the
+    #: comparison, the arm and the scale, for the door record the creation
+    #: loop persists. Optional with a None default so a caller constructing
+    #: this result by hand (the scenario harnesses do) is not broken; the
+    #: recorder marks an absent one `branch="undeclared"` rather than reading
+    #: it as verified.
+    kc1_door: "DoorComparison | None" = None
+    kc2_door: "DoorComparison | None" = None
+    kc3_door: "DoorComparison | None" = None
+
     kc4_evaluated: bool = False
     kc4_pass: bool | None = None
     kc4_note: str = ""
@@ -110,6 +127,195 @@ KC1_MULTIPLE = 1.25
 #: proves any better than buying and holding, we pursue that idea").
 KC1_GATE = 1.0
 KC2_FLOOR = 0.50         # §6 KC2: >= 50% of the comparator's net total return
+
+
+# ------------------------------------------- the door record's own branch owner
+#
+# L05 `CR-DOOR-SELF-STATING` (2026-10-05; faults CL-36 and CL-79). KC1 and KC2
+# each have THREE arms and KC3 has three, and until now the arm that ran was
+# recorded NOWHERE: the judged row stored the ratio against its nominal
+# threshold whichever arm decided, so 354 KC1 and 342 KC2 of the 2,192 records
+# carrying `g1_door_values` stored a pair their verdict was not judged by
+# (`scripts/measure_door_record.py`, 2026-10-05).
+#
+# THE ROUTE IS RULED, not chosen here. Addendum 238 (2026-09-09) closed the
+# verdict question — *"REJECTED_AS_INVALID, no defect"*, with the branch proof
+# — and set the route for the record: *"if it recurs, the fix is a branch note
+# on the EMITTER's row (creation loop, its own act), never on the gate."* So
+# NO VERDICT MOVES HERE. Each arm's `passed` is computed by applying the arm's
+# own declared comparison to the arm's own pair, which is the identical
+# expression the three `if` blocks below used before — the ONE definition now
+# serving both the decision and the record, so a record that disagrees with
+# its verdict is not expressible.
+
+BRANCH_RATIO = "ratio"
+#: The arm addendum 130 added, repairing 128: a comparator with non-positive
+#: return-per-maxDD is compared by DIFFERENCE, because dividing by a negative
+#: inverts the comparison. The ratio is still RECORDED (`kc1_ratio`) and is not
+#: what was judged.
+BRANCH_SIGN_CROSSED = "sign_crossed"
+#: No drawdown on one leg: the ratio is undefined. Reported as a FAIL by rule,
+#: never smuggled through CANNOT_EVALUATE, and not expressible as a comparison.
+BRANCH_UNDEFINED = "undefined"
+#: KC2 only: a comparator whose total return is exactly zero.
+BRANCH_COMPARATOR_FLAT = "comparator_flat"
+#: KC3 only: no drawdown-avoidance episode to remove.
+BRANCH_NO_EPISODE = "no_episode"
+#: KC2's positive-comparator arm, where the ratio reading and the exact
+#: comparison disagree at the last bit. Measured: never seen. See
+#: `kc2_comparison`.
+BRANCH_RETURN_FLOOR = "return_floor"
+#: KC3 only: the largest avoided drawdown restored, compared against the
+#: comparator's own return-per-maxDD. Not a ratio — the two figures are
+#: compared directly.
+BRANCH_RESTORED = "restored"
+
+
+@dataclass(frozen=True)
+class DoorComparison:
+    """WHAT A KC DOOR ACTUALLY COMPARED, and under which arm of §6's rule.
+
+    `passed` is derived by applying `comparison` to (`value`, `threshold`)
+    wherever a comparison exists, so the record and the verdict cannot drift:
+    there is one expression, not two. Where no comparison expresses the arm
+    (`BRANCH_UNDEFINED`, `BRANCH_COMPARATOR_FLAT`, `BRANCH_NO_EPISODE`),
+    `comparison` is None and `passed` is the arm's stated rule — and the record
+    SAYS it cannot be replayed rather than looking as though it can.
+    """
+
+    branch: str
+    value: float | None
+    threshold: float | None
+    comparison: str | None
+    #: what the pair is measured in, so a consumer with a step measured on one
+    #: scale does not take that step on another.
+    scale: str
+    passed: bool | None
+    reason: str
+
+    def as_record(self) -> dict:
+        """The plain mapping `robustness_gate.assemble` records."""
+        return {"branch": self.branch, "value": self.value,
+                "threshold": self.threshold, "comparison": self.comparison,
+                "scale": self.scale, "reason": self.reason}
+
+
+def _decided(branch: str, value, threshold, comparison: str, scale: str,
+             reason: str) -> DoorComparison:
+    """An arm whose verdict IS its comparison. One expression, two readers."""
+    return DoorComparison(
+        branch=branch, value=value, threshold=threshold,
+        comparison=comparison, scale=scale,
+        passed=apply_comparison(comparison, float(value), float(threshold)),
+        reason=reason)
+
+
+def kc1_comparison(strategy_rmdd: float | None,
+                   bh_rmdd: float | None) -> DoorComparison:
+    """KC1's three arms — return-per-maxDD against the comparator's.
+
+    Reproduces `evaluate_kill_criteria`'s own branching exactly; it IS that
+    branching now, called from there.
+    """
+    if strategy_rmdd is None or bh_rmdd is None:
+        return DoorComparison(
+            branch=BRANCH_UNDEFINED, value=None, threshold=None,
+            comparison=None, scale="return_over_maxdd", passed=False,
+            reason="no drawdown on one leg: the ratio is undefined, reported "
+                   "as a FAIL and never defaulted to a pass")
+    if bh_rmdd <= 0:
+        return _decided(
+            BRANCH_SIGN_CROSSED, strategy_rmdd, bh_rmdd, ">",
+            "return_over_maxdd",
+            f"comparator return-per-maxDD {bh_rmdd:.4f} is non-positive, so "
+            f"§6 compares by DIFFERENCE (addendum 130): strategy "
+            f"{strategy_rmdd:.4f} vs comparator {bh_rmdd:.4f}. The ratio "
+            f"{strategy_rmdd / bh_rmdd:.4f} is recorded and is NOT the "
+            f"comparison; the 1.25x multiple is meaningless across signs")
+    return _decided(
+        BRANCH_RATIO, strategy_rmdd / bh_rmdd, KC1_GATE, ">", "ratio",
+        f"return-per-maxDD ratio {strategy_rmdd / bh_rmdd:.4f} against the "
+        f"amended gate {KC1_GATE} (any better than buy-and-hold, strictly)")
+
+
+def kc2_comparison(strategy_total: float | None,
+                   bh_total: float | None) -> DoorComparison:
+    """KC2's three arms — net total return against the comparator's floor.
+
+    THE RATIO ARM KEEPS THE RATIO PAIR, and that is a measured decision rather
+    than a convenience. `strategy >= KC2_FLOOR * bh` and
+    `strategy / bh >= KC2_FLOOR` are the same inequality for `bh > 0` in exact
+    arithmetic and can differ at the last bit in floating point. Keeping the
+    ratio pair preserves the RATIO SCALE the published +-1-step sensitivity was
+    measured on; recording the exact pair instead would put every KC2 record on
+    a return scale and withdraw a published figure for 1,838 rows. So the arm
+    computes BOTH readings and falls back to the exact pair only on the rows
+    where they disagree — which `scripts/mc_door_record.py` has yet to produce
+    in any world, and which, if one ever appears, is recorded as
+    `BRANCH_RETURN_FLOOR` with the scale declared rather than rounded away.
+    """
+    if strategy_total is None or bh_total is None:
+        return DoorComparison(
+            branch=BRANCH_UNDEFINED, value=None, threshold=None,
+            comparison=None, scale="return", passed=False,
+            reason="strategy or comparator total return unavailable")
+    if bh_total == 0.0:
+        return DoorComparison(
+            branch=BRANCH_COMPARATOR_FLAT, value=None, threshold=None,
+            comparison=None, scale="return", passed=False,
+            reason="the comparator's total return is exactly zero: the ratio "
+                   "is undefined, reported as a FAIL")
+    if bh_total < 0:
+        return _decided(
+            BRANCH_SIGN_CROSSED, strategy_total, 0.0, ">=", "return",
+            f"comparator total return {bh_total:+.4f} is negative, so §6's "
+            f"ratified negative arm asks only that the strategy not lose "
+            f"money: {strategy_total:+.4f} >= 0. The ratio "
+            f"{strategy_total / bh_total:.4f} is recorded and is NOT the "
+            f"comparison")
+    exact = strategy_total >= KC2_FLOOR * bh_total
+    on_ratio = _decided(
+        BRANCH_RATIO, strategy_total / bh_total, KC2_FLOOR, ">=", "ratio",
+        f"total return {strategy_total:+.4f} against {KC2_FLOOR:.0%} of the "
+        f"comparator's {bh_total:+.4f}, read as a ratio "
+        f"{strategy_total / bh_total:.4f} >= {KC2_FLOOR}")
+    if on_ratio.passed is exact:
+        return on_ratio
+    return _decided(
+        BRANCH_RETURN_FLOOR, strategy_total, KC2_FLOOR * bh_total, ">=",
+        "return",
+        f"total return {strategy_total:+.6g} against {KC2_FLOOR:.0%} of the "
+        f"comparator's {bh_total:+.6g}. THE RATIO READING DISAGREES at this "
+        f"precision, so the EXACT pair is recorded and the scale is declared "
+        f"`return`: a +-1 step measured on the ratio scale may not be taken "
+        f"on it")
+
+
+def kc3_comparison(evaluated: bool, kc3_rmdd: float | None,
+                   bh_rmdd: float | None) -> DoorComparison:
+    """KC3's three arms — return-per-maxDD with the largest avoided drawdown
+    put back, against the comparator's.
+
+    HEAD recorded `value=None, threshold=None` for this door on every row,
+    which made 2,169 of 2,192 records uncomputable BY CONSTRUCTION while the
+    pair sat on `KillCriteriaResult` unused. The pair is now recorded.
+    """
+    if not evaluated:
+        return DoorComparison(
+            branch=BRANCH_NO_EPISODE, value=None, threshold=None,
+            comparison=None, scale="return_over_maxdd", passed=None,
+            reason="no drawdown-avoidance episode to remove: KC3 cannot be "
+                   "evaluated, which is not a pass and not a fail")
+    if kc3_rmdd is None or bh_rmdd is None:
+        return DoorComparison(
+            branch=BRANCH_UNDEFINED, value=None, threshold=None,
+            comparison=None, scale="return_over_maxdd", passed=False,
+            reason="no drawdown on one leg with the episode restored: "
+                   "undefined, reported as a FAIL")
+    return _decided(
+        BRANCH_RESTORED, kc3_rmdd, bh_rmdd, ">=", "return_over_maxdd",
+        f"with the largest avoided drawdown restored, return-per-maxDD "
+        f"{kc3_rmdd:.4f} against the comparator's {bh_rmdd:.4f}")
 
 # ---------------------------------------------------------------- KC4 and KC5
 #
@@ -369,35 +575,34 @@ def evaluate_kill_criteria(
     #     return-per-maxDD is compared by DIFFERENCE, the identical posture
     #     KC2's ratified negative branch has always taken;
     # (b) a tie remains a fail — "any better" is strict.
-    if strategy.return_over_max_dd is None or bh.return_over_max_dd is None:
-        kc1_ratio = None
+    # L05 (2026-10-05): the three arms live in `kc1_comparison`, which is the
+    # ONE definition of this branching — the verdict below and the door record
+    # the creation loop persists now come from the same expression, so a
+    # record that contradicts its own verdict is not expressible. The three
+    # derivations kept here (`kc1_ratio`, `kc1_benchmark_met`) are the same
+    # values as before, keyed on the arm the owner reports.
+    kc1_door = kc1_comparison(strategy.return_over_max_dd,
+                              bh.return_over_max_dd)
+    kc1_pass = bool(kc1_door.passed)
+    if kc1_door.branch == BRANCH_UNDEFINED:
         # No drawdown at all on either leg makes the ratio undefined, not
         # passing. Reported, never defaulted to a pass.
-        kc1_pass = False
+        kc1_ratio = None
         kc1_benchmark_met = None
-    elif bh.return_over_max_dd <= 0:
+    else:
+        kc1_ratio = strategy.return_over_max_dd / bh.return_over_max_dd
         # Sign-crossed: the ratio is recorded for the ledger but cannot
         # gate (dividing by a negative inverts the comparison), and the
         # 1.25x multiple is meaningless across signs.
-        kc1_ratio = strategy.return_over_max_dd / bh.return_over_max_dd
-        kc1_pass = strategy.return_over_max_dd > bh.return_over_max_dd
-        kc1_benchmark_met = None
-    else:
-        kc1_ratio = strategy.return_over_max_dd / bh.return_over_max_dd
-        kc1_pass = kc1_ratio > KC1_GATE
-        kc1_benchmark_met = kc1_ratio >= KC1_MULTIPLE
+        kc1_benchmark_met = (None if kc1_door.branch == BRANCH_SIGN_CROSSED
+                             else kc1_ratio >= KC1_MULTIPLE)
 
     # KC2 — net total return floor vs comparator.
-    if bh.total_return == 0.0:
-        kc2_ratio = None
-        kc2_pass = False
-    else:
-        kc2_ratio = strategy.total_return / bh.total_return
-        kc2_pass = (
-            strategy.total_return >= KC2_FLOOR * bh.total_return
-            if bh.total_return > 0
-            else strategy.total_return >= 0.0
-        )
+    kc2_door = kc2_comparison(strategy.total_return, bh.total_return)
+    kc2_pass = bool(kc2_door.passed)
+    kc2_ratio = (None if kc2_door.branch in (BRANCH_COMPARATOR_FLAT,
+                                             BRANCH_UNDEFINED)
+                 else strategy.total_return / bh.total_return)
 
     # KC3 — remove the single largest drawdown-avoidance episode.
     episode = _largest_drawdown_avoidance_episode(trades, closes)
@@ -410,11 +615,14 @@ def evaluate_kill_criteria(
         kc3_curve, kc3_in_market = build_strategy_curve(trades, closes, force_long_bars=forced)
         kc3_stats = _curve_stats(kc3_curve, kc3_in_market)
         kc3_evaluated = True
-        kc3_pass = (
-            kc3_stats.return_over_max_dd is not None
-            and bh.return_over_max_dd is not None
-            and kc3_stats.return_over_max_dd >= bh.return_over_max_dd
-        )
+    # The pair KC3 compares has always existed on this result and was recorded
+    # as None/None, which left 2,169 of 2,192 door records uncomputable by
+    # construction. One owner, one expression, and the pair is now recordable.
+    kc3_door = kc3_comparison(
+        kc3_evaluated,
+        kc3_stats.return_over_max_dd if kc3_stats is not None else None,
+        bh.return_over_max_dd)
+    kc3_pass = kc3_door.passed
 
     return KillCriteriaResult(
         candidate=candidate,
@@ -430,6 +638,9 @@ def evaluate_kill_criteria(
         kc3_pass=kc3_pass,
         kc3_episode=episode,
         kc3_stats=kc3_stats,
+        kc1_door=kc1_door,
+        kc2_door=kc2_door,
+        kc3_door=kc3_door,
         kc4_note=kc4_note or KC4_MISSING,
         kc4_readiness=kc4_readiness(kc1_ratio),
         kc5_note=kc5_note or KC5_MISSING,

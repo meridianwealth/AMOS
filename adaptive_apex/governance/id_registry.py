@@ -713,6 +713,9 @@ CL_DISPOSITION: dict = {
     # L04 — the in-progress bar: completeness declared at the fetch (addendum 588)
     "62": "CR-BARCLOSE-OWNER",
     "83": "CR-BARCLOSE-OWNER",
+    # L05 — a door record states the comparison that produced it (addendum 589)
+    "36": "CR-DOOR-SELF-STATING",
+    "79": "CR-DOOR-SELF-STATING",
     # the station-1 control: built (addenda 550, 564, 568, 569), closed 2026-10-05
     "89": FOLDED_DONE,
     # concurrent appends tear and lose rows (addendum 582's break test)

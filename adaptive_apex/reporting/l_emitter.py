@@ -1630,6 +1630,27 @@ DOOR_STEP = {
 }
 
 
+#: THE SCALE EACH STEP IN `DOOR_STEP` WAS MEASURED ON (L05, 2026-10-05). A
+#: step is a quantity in a unit, and a record now DECLARES what its pair is
+#: measured in: where the two differ, the step is not taken. `DOOR_STEP` keeps
+#: its three-tuple shape so nothing that unpacks it changes.
+#:
+#: WHY THIS IS NEEDED. KC1 and KC2 each have three arms and the arms do not
+#: share a scale: the sign-crossed arm compares two return-per-maxDD figures
+#: directly, the ratio arm compares a ratio against 1.0. A step of "0.05 of the
+#: risk ratio" has no meaning on the first. On the 2,192 records measured on
+#: 2026-10-05, 354 KC1 and 342 KC2 were having that step taken on them anyway
+#: — and `pass_now` was being reported opposite to their stored state.
+DOOR_SCALE = {
+    "sample_sufficiency": "observations",
+    "regime_lag": "bars",
+    "drawdown_envelope": "fraction of equity",
+    "cost_speed_limit": "SR/yr",
+    "kc1_risk_gate": "ratio",
+    "kc2_return_floor": "ratio",
+}
+
+
 def _passes(cmp: str, value: float, threshold: float) -> bool:
     return {">=": value >= threshold, ">": value > threshold,
             "<=": value <= threshold, "<": value < threshold}[cmp]
@@ -1639,13 +1660,32 @@ def door_replay(rows: list, door: str) -> dict:
     """The ±1-step replay for one door over judged rows that persisted
     values (C8b). looser: passes if the threshold moved one step in the
     passing direction; tighter: one step the other way. Rows without a
-    numeric value AND threshold are counted apart, never guessed."""
+    numeric value AND threshold are counted apart, never guessed.
+
+    AMENDED 2026-10-05 (L05 `CR-DOOR-SELF-STATING`, fault CL-79). The
+    comparison is READ FROM THE RECORD where the record declares one, instead
+    of being taken from `DOOR_STEP` for every row of the door. Three counts
+    are new and the old ones keep their names:
+
+    * `pass_now` uses each record's OWN comparison, so it can no longer read
+      opposite to the stored state;
+    * `step_absent` counts records whose declared SCALE is not the one this
+      door's step was measured on. **Those contribute no digits** — not to
+      `pass_looser`, not to `pass_tighter`, not to `pass_now` — because a step
+      of 0.05 "of the risk ratio" taken on a difference of return-per-maxDD is
+      a number with no basis, and the estate's rule for that is ABSENT with the
+      reason, never a figure;
+    * `legacy` counts records written before the declaration existed. They fall
+      back to `DOOR_STEP`'s comparison, which is what produced them, and are
+      REPORTED as legacy rather than read as verified.
+    """
     spec = DOOR_STEP.get(door)
     if spec is None:
         return {"replay": None, "note": "verdict-only door: no value to replay"}
     cmp, step, unit = spec
+    step_scale = DOOR_SCALE.get(door)
     sign = 1.0 if cmp in (">=", ">") else -1.0     # looser = lower bar for >= doors
-    with_values = no_values = 0
+    with_values = no_values = step_absent = legacy = 0
     now_pass = loose_pass = tight_pass = 0
     for r in rows:
         dv = ((r.get("g1_door_values") or {}).get(door)) or {}
@@ -1653,14 +1693,29 @@ def door_replay(rows: list, door: str) -> dict:
         if not isinstance(v, (int, float)) or not isinstance(t, (int, float)):
             no_values += 1
             continue
+        declared = dv.get("comparison")
+        scale = dv.get("scale")
+        if declared is None and "comparison" not in dv:
+            # pre-declaration record: DOOR_STEP's comparison IS what wrote it.
+            legacy += 1
+            declared, scale = cmp, step_scale
+        elif declared is None:
+            # the record declares it has no single comparison (a verdict the
+            # pair does not express). Nothing to replay, and nothing invented.
+            step_absent += 1
+            continue
+        if step_scale is not None and scale not in (step_scale, None, ""):
+            step_absent += 1
+            continue
         with_values += 1
-        now_pass += _passes(cmp, v, t)
-        loose_pass += _passes(cmp, v, t - sign * step)
-        tight_pass += _passes(cmp, v, t + sign * step)
+        now_pass += _passes(declared, v, t)
+        loose_pass += _passes(declared, v, t - sign * step)
+        tight_pass += _passes(declared, v, t + sign * step)
     return {"replay": {"with_values": with_values, "no_values": no_values,
                        "pass_now": now_pass, "pass_looser": loose_pass,
                        "pass_tighter": tight_pass, "step": step, "unit": unit,
-                       "cmp": cmp},
+                       "cmp": cmp, "step_absent": step_absent,
+                       "legacy": legacy, "step_scale": step_scale},
             "note": None}
 
 
@@ -1694,10 +1749,17 @@ def _door_rows(root: str, now: float, window_days: int = 7) -> list:
         if rp["replay"] is None:
             replay_txt = " · replay at ±1 step: " + rp["note"]
         elif rp["replay"]["with_values"] == 0:
+            R = rp["replay"]
             replay_txt = (" · replay at ±1 step: no judged row in the window "
                           "persisted this door's value yet (C8b persists them "
-                          "from 2026-09-19; " + str(rp["replay"]["no_values"])
-                          + " rows pre-date it)")
+                          "from 2026-09-19; " + str(R["no_values"])
+                          + " rows pre-date it)"
+                          # L05: a window where EVERY record is on another
+                          # scale is not an absence of values — say which.
+                          + (f" · and {R['step_absent']} rows declare a "
+                             f"comparison on another scale than this step's "
+                             f"({R['step_scale']}): ABSENT, not zero"
+                             if R.get("step_absent") else ""))
         else:
             R = rp["replay"]
             replay_txt = (f" · replay at ±1 step ({R['unit']}, over "
@@ -1706,6 +1768,20 @@ def _door_rows(root: str, now: float, window_days: int = 7) -> list:
                           f"tighter {R['pass_tighter']}"
                           + (f" · {R['no_values']} rows pre-date value "
                              "persistence" if R["no_values"] else "")
+                          # L05 (2026-10-05, fault CL-79): the rows WITHHELD
+                          # from the step, and why. A step measured on one
+                          # scale taken on another is a number with no basis,
+                          # and the estate's rule for that is ABSENT with the
+                          # reason — so the reason is printed, never implied by
+                          # a smaller denominator.
+                          + (f" · {R['step_absent']} rows WITHHELD: their arm "
+                             f"declares a comparison on another scale than "
+                             f"this step's ({R['step_scale']}), so no ±1 step "
+                             f"is taken on them"
+                             if R.get("step_absent") else "")
+                          + (f" · {R['legacy']} rows pre-date the declaration "
+                             f"and are read under this door's own table"
+                             if R.get("legacy") else "")
                           + " · a threshold change is a ruling, not a dial")
         out.append([f"Door {door}",
                     f"{window_days}d window, {n} judged: FAILED "

@@ -70699,3 +70699,284 @@ whole of this session's addition to the collected count.
 *Dated note, 2026-10-05, same day — a defect in the checker itself, raised by Hussain ("whats the point of highlighting 17 faults when the checker doesnt even know if they are actually faults?").* The nightly COMPONENT IMPLEMENTATION (F17) line names 17 of 50 spec components as having NO implementing module, from a join it calls *"CANDIDATE links only … the vetting is still owed"* — and no mechanism ever does the vetting. Three checked by hand have plain code (27 Pilot test, 30 Judge gates, 26 Spawn), so part of the list is the join failing. A finding of unknown precision that nothing resolves trains the reader to skip it, and a real absence among the 17 would be hidden by the same mechanism (R4 clause c, inside the checker). Logged as **CL-104**, classed K00:design, folded into register row **I56 HC-COMPONENT-VET** (vet each by REACH, report vetted counts only, a confirmed absence opens a fix-loop row); the fault-fold ratchet's folded baseline rose 11 → 12 by the fold, as its rule allows. Not built in this note.
 
 *Attribution note, 2026-10-05, same minute:* the CL-104 note directly above was written by the health-visibility session, not by the author of addendum 588; it landed here because the note helper appends under the NEWEST addendum and 588 had just been written by the concurrent session. It belongs with addendum 587 (the judgement audit). Left in place — the ledger is append-only — and attributed here.
+
+## Addendum 589 — THE FAULT-LOG FOLD'S FIFTH CLUSTER, L05 `CR-DOOR-SELF-STATING` (CL-36, CL-79): the record of a gate's decision never said WHICH COMPARISON made it, so 696 of 2,192 judged records cannot replay their own verdict — and the estate has built the CHECK for this four times while the WRITER went untouched (2026-10-05)
+
+### 0. THE CLUSTER, AND WHY IT IS ONE MECHANISM
+
+Station 2's rule is the Where cell's owner module plus the gap the row names.
+CL-36 names `research/robustness_gate.py:259-265`; CL-79 names
+`research/robustness_gate.py:257`. **Adjacent lines of one construction
+site**, and one gap behind both: a persisted G1 door record carries
+`(state, value, threshold, reason)` and NOT the comparison that produced the
+state. CL-79 is that gap in the numbers, CL-36 is the same gap in the prose —
+the `reason` field is the only place the comparison could have been said, and
+it was blanked on every pass and overwritten by a contradicting fallback on
+every KC failure.
+
+Neither row needed a ruling (`Needs a ruling: no` on both, and
+`tools/rulings_tickets.py` reads no open ticket). Chosen over the two
+candidates L04 surfaced (CL-61's non-atomic cache write, CL-72's
+origin-vs-observed convention) because it is the only one of the three whose
+defect is **invisible to the health estate in its published half** — see §3.
+
+### 1. STATION 1 — BOTH ROWS RESTATED, and this is five restatements out of five clusters
+
+Built for it: `scripts/measure_door_record.py`, over the two stores the rows
+name and the `g1_door_values` block only, with the comparison **imported from
+the consumer that publishes it** (`l_emitter.DOOR_STEP`) so the measurement is
+of the estate's own reading rather than of mine. Artefact
+`artifacts/measure_door_record.json`. 2,192 rows carry the block (2,185 in
+`bg_failures.jsonl`, 7 in `bg_passes.jsonl`).
+
+| door | rows | PASSED | FAILED | CE | replays | **DOES NOT** | uncomputable | **FAILED, reason says "not evaluated"** | PASSED, reason blank |
+|---|---|---|---|---|---|---|---|---|---|
+| `kc1_risk_gate` | 2,192 | 838 | 1,354 | 0 | 1,838 | **354** | 0 | **1,334** | 838 |
+| `kc2_return_floor` | 2,192 | 948 | 1,244 | 0 | 1,850 | **342** | 0 | **1,233** | 948 |
+| `kc3_fragility` | 2,192 | 438 | 1,731 | 23 | 0 | 0 | **2,169** | **1,731** | 438 |
+| `parameter_plateau` | 2,192 | 1,416 | 776 | 0 | 0 | 0 | 2,192 | 0 | 1,416 |
+| `sample_sufficiency` | 2,192 | 170 | 2,022 | 0 | 1,347 | 0 | 845 | 0 | 170 |
+| `regime_lag` | 2,192 | 2,192 | 0 | 0 | 2,192 | 0 | 0 | 0 | 2,192 |
+| `drawdown_envelope` | 2,192 | 1,089 | 0 | 1,103 | 1,089 | 0 | 0 | 0 | 1,089 |
+| `cost_speed_limit` | 2,192 | 1,036 | 1,156 | 0 | 2,192 | 0 | 0 | 0 | 1,036 |
+
+**CL-79's central figure exists FOUR TIMES AND READS FOUR WAYS.** The fault row
+says *"about 316 KC1 and 305 KC2 rows"*; the register row `I17`'s Source cell
+says *"323 and 312"*; `adaptive_apex/health/door_records.py`'s own docstring
+says *"321 and 310"*; today it is **354 and 342**. Four records of one
+quantity, and not one of them names the comparison it was counted under. That
+is the fault reproducing itself inside the accounts of the fault, and it is
+the cleanest argument for the fix there is.
+
+**CL-36's central figure moved UP**, from 887 / 817 / 1,153 = 2,857 to
+**1,334 / 1,233 / 1,731 = 4,298**. The store grew; the writer did not change.
+The blank-reason half, which the row stated without a number, is **8,127
+PASSED records carrying no reason at all**.
+
+**The 2026-10-02 correction on CL-36 is NOT contradicted — it is another
+scope.** Its *"FAILED 3,773, PASSED 1,373, CANNOT_EVALUATE 28 of 5,174"*
+counts the verdict-word `g1_doors` block over the whole store; this table
+counts the block that carries a pair. Both are true of their own object, and
+saying so is cheaper than discovering it again.
+
+**Two non-finite thresholds are on disk**, both dated 2026-09-18, under
+`sample_sufficiency` — before `door_records`'s own `_num` guard landed. LEGACY,
+named here so a later session does not restate them as live. No row after
+2026-09-18 carries one.
+
+### 2. THE MECHANISM, PROVED — and the naive reading REFUTED at 4%
+
+All 354 KC1 disagreements carry `kc1_benchmark_met = null`; all 1,838 that
+replay carry a boolean. That independently reproduces addendum 238's branch
+proof — *"null-benchmark-with-recorded-ratio is producible ONLY by that
+branch"* — on today's store. **So the verdicts are right and the recorded
+pairs are the wrong pairs.**
+
+My first reading took a NEGATIVE stored value as the branch marker. **It is
+wrong on 14 of 354.** Two negative legs give a ratio that is POSITIVE:
+`S-BG-18891` reads `PASSED` at 0.9517 against 1.0 and `S-BG-17719` reads
+`FAILED` at 12.6500 against 1.0, both sign-crossed. And **borrowing KC1's
+field to read KC2's arm is wrong on 12 rows that AGREE with it null** — KC2's
+arm is not recoverable from the record at all. R4 clause (a): a contradiction
+between two owners is the finding, not a question about which to trust.
+
+### 3. THE HALF NEITHER ROW NAMES: a live consumer PUBLISHES a figure from the wrong pair
+
+`adaptive_apex/reporting/l_emitter.py`'s `door_replay` applies
+`value > threshold` for both KC doors and publishes `pass now · looser ·
+tighter` on the strat page at a step of *"0.05 of the risk ratio"*. On those
+696 records the verdict was made on a DIFFERENCE of return-per-maxDD, so the
+step is being taken on a scale the verdict never used, and `pass now` reads
+opposite to the stored state. **Nothing in the health estate asks whether a
+published sensitivity was computed on the right scale** — I17 checks the
+record, not the publication; the walker traces a number to a served leaf and a
+wrong-basis number traces fine; `metric_gate.py` governs the T2 metrics. That
+undetectability is what puts this row at tier 2 rather than tier 3.
+
+### 4. STATION 4 — THE ROUTE WAS ALREADY RULED, and R2's search found it
+
+Addendum 238 (2026-09-09), ITEM 7, closed the verdict question
+(*"REJECTED_AS_INVALID, no defect"*) **and set the route for the record**:
+
+> RESIDUAL, recorded not acted on (R3: the check does not change in this act):
+> the raw ratio surfaces in watcher events without its branch marker — the same
+> reading hazard that raised this item; if it recurs, **the fix is a branch note
+> on the EMITTER's row (creation loop, its own act), never on the gate.**
+
+It has recurred twice since: in the C8b door records ten days later (addendum
+328) and in the published ±1-step replay (addendum 503). Addendum 238's own
+condition for acting is met and its route is binding, so **no ruling was
+raised and `kill_criteria`'s DECISION is untouched.** Addendum 126's
+(2026-08-26) grading of the fallback text as *"cosmetic; the ratios above are
+the evaluations"* is **SCOPE-LIMITED, not stale**: on that date the verdicts
+lived in prose in a calibration report, and the dependency that made them a
+machine-read artefact landed three weeks later. R4 clause on provenance AND
+ITS SCOPE, which is what step 3 is for.
+
+### 5. THE FINDING THAT IS BIGGER THAN THE CLUSTER
+
+**The estate has built the CHECK for this fault FOUR TIMES and the WRITER
+never once.** `I16 HC-DOOR-TALLY` and `I17 HC-VERDICT-REPLAY` (addendum 503)
+find non-replaying records nightly by INFERRING each door's comparison from
+the reading more of its rows satisfy. Addendum 509 added a whole new relation
+form to `health/store_invariants.py` for this shape and says so: *"The logged
+fault of this shape is CL-79."* The benchmark carries a
+record-cannot-replay class. Four detectors, zero writer changes — R3's own
+failure mode (*build the gap, not the check*) at estate scale, and worth a
+standing question at station 2 of every future cluster: **is this row's
+Register-row cell naming a DONE row that built the check?** CL-79's named
+`I17 HC-VERDICT-REPLAY`, which is DONE, and the gap was still open.
+
+### 6. RESEARCH (`research/R-CL36-79-door-record.md`, three legs, conforming)
+
+* **Leg 1** — §1 above, on this tree.
+* **Leg 2** — graded, quotes read from source. The **A** source **ARGUES THE
+  OTHER WAY**: Polyzotis, Zinkevich, Roy, Breck & Whang, *Data Validation for
+  Machine Learning*, MLSys 2019 — *"Any disagreement is flagged as an anomaly
+  and triggers an alert to the on-call for further investigation"*, and *"an
+  overfitted schema ... may even lead them to switch off data validation
+  altogether."* **It reversed the design**: the writer was going to RAISE on a
+  record that cannot replay, which loses a judged cell for a bookkeeping fault
+  and, on the only A-grade evidence available, gets wrapped in a `try`. It now
+  DECLARES `replays: false` and never refuses a row. Supporting, both **B**:
+  Eiffel Software's design-by-contract documentation (they sell the Eiffel
+  compiler) — a routine *"will either complete in a state in which the
+  postcondition is true, or cause a postcondition violation exception"*; and
+  PCAOB **AS 1215** ¶.06 — *"Audit documentation must clearly demonstrate that
+  the work was in fact performed"* and must let an experienced auditor
+  *"understand the nature, timing, extent, and results of the procedures
+  performed"*. Meyer's IEEE Computer 1992 paper is **CITED AND NOT QUOTED**
+  (paywalled). The schema-on-read trade blogs are graded **C** and not leaned
+  on. **Stated honestly: there is no A-grade source arguing FOR a hard
+  write-refusal on a telemetry record, and the write-refusal was dropped on
+  that basis rather than on a preference.**
+* **Leg 3** — `scripts/mc_door_record.py`, §7.
+
+### 7. STATION 6 — THE BREAK TEST, and THREE OF MY OWN INVARIANTS WERE FALSE
+
+`scripts/mc_door_record.py`: nine invariants, eight plants, 400 worlds through
+the shipped path, artefact `artifacts/mc_door_record.json`, stable on a fresh
+seed (777333, 300 worlds). **Run on HEAD FIRST and it failed**, reading
+`I1 x60: the shipped path does not carry it: assemble() got an unexpected
+keyword argument 'kc1_record'` — the seam did not exist, which is the gap.
+
+Every plant RED and each hits its own invariant: `--plant-ratio-pair` → I2;
+`--plant-sign-marker` → I5 (+I2, I6); `--plant-blank-pass-reason` → I4;
+`--plant-trust-label` → I3 (+I2); `--plant-consumer-computes` → I7;
+`--plant-kc3-null` → I8; `--plant-drop-comparison` → I9 (+I7, I8);
+`--plant-regrade-verdict` → I6. Every invariant is REACHED on the clean run
+(2,519 replayable records, 183 sign-crossed worlds of which 172 carry a
+positive ratio, 303 KC3 evaluations), so none is vacuous.
+
+**THREE INVARIANTS WERE WRONG and are recorded rather than tidied away** — the
+discipline cost of L02's I2, L03's span check and L04's docstring substring,
+now five across five clusters:
+
+1. **I7 counted 104 foreign-scale records against the 70 the publisher
+   withheld.** A foreign scale is only a withholding where there was a figure
+   to withhold; the 34 difference have no pair at all.
+2. **I6's first version was VACUOUS.** It compared the record-carrying
+   `assemble` call with the record-free one — both read the same verdict off
+   the same result, so a plant that RE-GRADED KC1 moved both identically and
+   I6 saw nothing. It is now HEAD's own three `if` blocks written out and
+   compared value by value, which is what proves the refactor a no-op.
+3. **I1 forbade a numeric pair with no comparison EVERYWHERE**, which would
+   have filed a breach against an honest `regime_lag` record whose caller
+   supplied the verdict — the identical shape as L03's span check against a
+   gapless series. Narrowed to the KC doors as I9, with its own plant, because
+   an invariant no plant can trip is unproven.
+
+**TWO PLANTS were also wrong.** `--plant-blank-pass-reason` was swallowed by
+the fix's own fallback, and `--plant-trust-label` forced a label to the value
+it already had. A plant the fix can absorb tests nothing.
+
+### 8. WHAT WAS BUILT
+
+* `adaptive_apex/research/robustness_gate.py` — the record's own grammar
+  (`COMPARISONS`, `apply_comparison`, which RAISES on an undeclared operator
+  because a silent default is the guess this removes); `Door` carries
+  `comparison`, `branch` and `scale`; `_door`'s ~~`"" if passed`~~ is struck so
+  the reason is carried on a PASS; `door_records` serialises the three fields
+  and **COMPUTES** `replays` (None where there is no pair, so *cannot be
+  replayed* and *replayed and disagreed* are different facts); `_kc_door`
+  records what the owner declared and marks an undeclared caller
+  `branch="undeclared"`; the three `"not evaluated"` fallbacks are struck for
+  text true on any state.
+* `adaptive_apex/strategy_testing/kill_criteria.py` — `DoorComparison` and
+  `kc1_comparison` / `kc2_comparison` / `kc3_comparison`, the ONE definition of
+  §6's arms, serving the verdict and the record from the same expression, so a
+  record that contradicts its own verdict is not expressible.
+  **KC3 now records the pair it always had**, closing 2,169 uncomputable
+  records. KC2's positive arm keeps the RATIO pair deliberately, to preserve
+  the scale the published step was measured on, and falls back to the exact
+  pair only where the two readings disagree.
+* `adaptive_apex/reporting/l_emitter.py` — `DOOR_SCALE` declares the scale each
+  step was measured on (`DOOR_STEP` keeps its three-tuple shape, so nothing
+  that unpacks it changes); `door_replay` READS the declared comparison,
+  WITHHOLDS the ±1 step on a foreign scale (`step_absent`) and counts
+  pre-declaration rows as `legacy` rather than reading them as verified; the
+  nightly line prints both, because a smaller denominator is not a reason.
+* `scripts/loop_background.py` — **WIRED**, unlike L01's and L02's mechanisms.
+
+### 9. THE VERDICT-MOVING PART: named, measured, and NOT taken
+
+**Taken:** the ±1-step figure published for the 696 KC records on a
+difference scale becomes ABSENT with the reason. That is the withdrawal of a
+number with no valid basis under the estate's own *ABSENT with the reason,
+never a zero* rule, and it re-judges no strategy.
+
+**NOT taken:** a ±1-step basis FOR that scale. A step of 0.05 "of the risk
+ratio" has no meaning on a difference of return-per-maxDD and choosing one is
+a NEW NUMBER in a path that reports sensitivity — Hussain's by the delegation
+interval's own list. Measured so the decision has a basis: 354 KC1 and 342 KC2
+records, 16.2% and 15.6% of the block.
+
+**NOT taken:** rewriting the 2,192 records on disk. They stay legacy, are
+counted as legacy and are read under the door's own table. Rewriting an
+append-only store is not a repair.
+
+**NOT taken:** anything in `kill_criteria`'s decision. Proven on six branches
+in test and 400 planted worlds, against HEAD's own expressions.
+
+### 10. ONE PRE-EXISTING PIN UPDATED, NOT SILENTLY (the 221 / 237 precedent)
+
+`tests/test_l_emitter_door_rows.py::test_door_records_serialise_values_thresholds_and_none`
+asserted `rec["sample_sufficiency"] == {...}` with `"reason": ""`, and its own
+comment said why it had to go: *"the gate keeps a reason only where unmet"*.
+That was the defect, pinned as the contract. **It FAILED FIRST**, was edited by
+function identity with the dated note in the test itself, and asserts the same
+state, value and threshold it always did — no verdict moved. A second
+pre-existing assertion was NOT changed: `DOOR_STEP`'s three-tuple shape, which
+`test_door_replay_is_monotone_over_seeded_rows` unpacks, is why the scale is a
+separate mapping.
+
+### 11. A SECOND DEFECT FOUND BY THIS BUILD'S OWN TEST, not by reading it
+
+The first version of the fix left the `"KC1 not evaluated"` fallback alive for
+any caller that supplies no record — unreachable on the wired path, so it
+looked finished. `test_no_reason_contradicts_its_own_state` failed on it. The
+three fallbacks are now true on any state, and "not evaluated" is reserved for
+CANNOT_EVALUATE.
+
+### 12. VERIFICATION
+
+RULINGS: **none raised, and that is the finding of station 4** — the route was
+already ruled by addendum 238 (2026-09-09) and obeyed; addendum 126's
+"cosmetic" grading is recorded as SCOPE-LIMITED rather than overturned. ONE
+item is surfaced for Hussain and deliberately NOT taken: the ±1-step basis for
+the difference-scale arms (§9), a new number in a reporting path.
+
+FILES. `adaptive_apex/research/robustness_gate.py`,
+`adaptive_apex/strategy_testing/kill_criteria.py`,
+`adaptive_apex/reporting/l_emitter.py`, `scripts/loop_background.py`,
+`adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` 36 and 79 →
+`CR-DOOR-SELF-STATING`), `scripts/measure_door_record.py` (new),
+`scripts/mc_door_record.py` (new),
+`tests/test_door_record_self_stating.py` (new, 23),
+`tests/test_l_emitter_door_rows.py` (one pin, §10),
+`tests/test_one_register.py` (both fault ratchets re-measured),
+`research/R-CL36-79-door-record.md` (new),
+`tools/fold_pending/L05_apply_fold.py` (new),
+`artifacts/measure_door_record.json`, `artifacts/mc_door_record.json`,
+and in the vault, `05-build/open-items.md` (one Seq row, two dated notes) and
+`05-build/fault-build-order.md` (the worksheet).

@@ -1,5 +1,14 @@
 """Gate 1 — eight doors, one verdict, and a third state no door may hide in.
 
+**THIS MODULE IS THE WRITER OF THE DOOR RECORD** (`door_records`), and it owns
+the record's grammar — which comparisons a record may declare and the one
+definition of applying one (`COMPARISONS`, `apply_comparison`). It is NOT the
+detector: `health/door_records.py` is. Said here because a session asking
+`tools/capability_inventory.py --check "door record"` on 2026-10-05 was shown
+the detector and not the owner, which is the inventory's own failure mode and
+the reason the check for this fault had been built four times and the writer
+never (L05 `CR-DOOR-SELF-STATING`, ledger addendum 589).
+
 **THE GAP, NAMED BEFORE THE BUILD (R3).** R-CL-15 (five doors) plus R-CL-23
 (KC1, KC2, KC3 join) define gate 1 as EIGHT pass/fail doors with values
 written to F28. The doors now exist as modules —
@@ -70,7 +79,41 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Optional
+from typing import Mapping, Optional
+
+#: THE RECORD'S GRAMMAR (L05 `CR-DOOR-SELF-STATING`, 2026-10-05). The only
+#: comparisons a door record may declare, and the one definition of applying
+#: one. A door record that cannot name its comparison cannot be replayed, and
+#: a consumer that has to GUESS the comparison guesses it wrong: on the 2,192
+#: judged rows carrying `g1_door_values`, the guess in
+#: `reporting/l_emitter.DOOR_STEP` disagrees with the stored state on 354 KC1
+#: and 342 KC2 records (`scripts/measure_door_record.py`, 2026-10-05).
+#:
+#: This lives HERE, in the recorder, rather than in the gate: it is the
+#: record's own grammar, and `strategy_testing/kill_criteria` imports it so
+#: there is ONE definition of "passes" shared by the verdict and the record.
+#: That direction already exists in the estate (`strategy_testing` imports
+#: `research.bar_data` and `research.detectability`); nothing in `research`
+#: imports `strategy_testing`, so the recorder stays free of the gate.
+COMPARISONS: tuple = (">", ">=", "<", "<=")
+
+
+def apply_comparison(comparison: str, value: float, threshold: float) -> bool:
+    """Apply a declared comparison. The ONE place the operators are read.
+
+    Raising on an undeclared operator is deliberate: a silent default would
+    reintroduce the guess this grammar exists to remove.
+    """
+    if comparison == ">":
+        return value > threshold
+    if comparison == ">=":
+        return value >= threshold
+    if comparison == "<":
+        return value < threshold
+    if comparison == "<=":
+        return value <= threshold
+    raise ValueError(f"undeclared comparison {comparison!r}; "
+                     f"a door record may declare one of {COMPARISONS}")
 
 
 class DoorState(str, Enum):
@@ -83,7 +126,13 @@ class DoorState(str, Enum):
 
 @dataclass(frozen=True)
 class Door:
-    """One of the eight, with its value for F28 and its reason where unmet."""
+    """One of the eight, with the comparison that produced its state.
+
+    ~~`reason` where unmet~~ *(2026-10-05, L05 `CR-DOOR-SELF-STATING`: the
+    reason is now carried on a PASS too. It read blank on all 8,127 PASSED
+    records, so the one field where the comparison could have been said was
+    empty exactly where the door had something to say.)*
+    """
 
     name: str
     state: DoorState
@@ -93,6 +142,21 @@ class Door:
     #: The threshold applied, where one exists.
     threshold: Optional[float]
     reason: str = ""
+    #: THE COMPARISON ACTUALLY APPLIED, from `COMPARISONS`. `None` means this
+    #: door's verdict is not one comparison of `value` against `threshold` —
+    #: either it has no pair (`parameter_plateau`), or its rule is not
+    #: expressible as one (KC1 with an undefined ratio). A record with a
+    #: numeric pair and no declared comparison is the defect CL-79 logged.
+    comparison: Optional[str] = None
+    #: WHICH BRANCH of the owner's rule ran. KC1 and KC2 each have three
+    #: (addendum 130, repairing 128), and two records of the same door are
+    #: otherwise indistinguishable: `kc1_benchmark_met` separates KC1's
+    #: perfectly and KC2's on 342 of 354 rows, so for KC2 the branch is not
+    #: recoverable from the record at all without this field.
+    branch: str = ""
+    #: What the pair is MEASURED IN, so a consumer with a step measured on one
+    #: scale does not take it on another. Free text, declared by the owner.
+    scale: str = ""
 
 
 @dataclass(frozen=True)
@@ -118,14 +182,67 @@ class GateVerdict:
         return tuple(d for d in self.doors if d.state is DoorState.CANNOT_EVALUATE)
 
 
-def _door(name, *, passed: Optional[bool], value, threshold, reason="") -> Door:
+def _door(name, *, passed: Optional[bool], value, threshold, reason="",
+          comparison: Optional[str] = None, branch: str = "",
+          scale: str = "") -> Door:
+    """One door's record.
+
+    AMENDED 2026-10-05 (L05 `CR-DOOR-SELF-STATING`, faults CL-36 and CL-79):
+
+    * the reason is carried on a PASS as well as a FAIL. ~~`"" if passed`~~ —
+      struck. It blanked the reason on 8,127 of the 2,192 rows' records, and
+      the reason is the only prose field a consumer could have read the
+      comparison out of. A blank reason also made the CL-36 fallback text
+      ("KC1 not evaluated") the ONLY reason ever persisted for a KC door,
+      on 4,298 records whose state contradicts it.
+    * `comparison`, `branch` and `scale` are carried through, so the record
+      states what was compared and under which arm of its owner's rule.
+
+    `reason` is defaulted rather than required, because a caller that has
+    nothing to say must not be able to say it silently: the fallback text
+    names the comparison, which is always available here.
+    """
+    if not str(reason or "").strip():
+        if comparison is not None:
+            reason = f"{value} {comparison} {threshold}"
+            if scale:
+                reason += f" ({scale})"
+        else:
+            reason = "no comparison declared by the door's owner"
     if passed is None:
         return Door(name=name, state=DoorState.CANNOT_EVALUATE, value=value,
-                    threshold=threshold, reason=reason or "not evaluable")
+                    threshold=threshold, reason=reason or "not evaluable",
+                    comparison=comparison, branch=branch, scale=scale)
     return Door(name=name,
                 state=DoorState.PASSED if passed else DoorState.FAILED,
-                value=value, threshold=threshold,
-                reason="" if passed else reason)
+                value=value, threshold=threshold, reason=reason,
+                comparison=comparison, branch=branch, scale=scale)
+
+
+def _kc_door(name, record: Optional[Mapping], *, passed: Optional[bool],
+             value, threshold, reason: str) -> Door:
+    """One KC door, from the record its OWNER built where there is one.
+
+    The VERDICT is always the caller's (`passed`): this module decides nothing,
+    and a supplied record never overrides it. What the record supplies is the
+    pair, the comparison, the branch and the scale — what the verdict was made
+    ON. Where the two disagree, `door_records` writes `replays: false` and the
+    nightly detector keeps the alarm; nothing raises, because a validator that
+    refuses the row loses a judged cell for a bookkeeping fault and, on the
+    only A-grade evidence there is, gets switched off (Polyzotis et al.,
+    *Data Validation for Machine Learning*, MLSys 2019 — see
+    `research/R-CL36-79-door-record.md` section 4.1).
+    """
+    if not record:
+        return _door(name, passed=passed, value=value, threshold=threshold,
+                     reason=reason, comparison=None, branch="undeclared",
+                     scale="")
+    return _door(name, passed=passed,
+                 value=record.get("value"), threshold=record.get("threshold"),
+                 reason=str(record.get("reason") or "") or reason,
+                 comparison=record.get("comparison"),
+                 branch=str(record.get("branch") or "undeclared"),
+                 scale=str(record.get("scale") or ""))
 
 
 def door_records(doors) -> dict:
@@ -146,9 +263,29 @@ def door_records(doors) -> dict:
         return float(x) if math.isfinite(x) else None
     out = {}
     for d in doors:
-        out[d.name] = {"state": d.state.value, "value": _num(d.value),
-                       "threshold": _num(d.threshold),
-                       "reason": str(d.reason or "")[:200]}
+        value, threshold = _num(d.value), _num(d.threshold)
+        # L05 (2026-10-05): the record SAYS whether it replays, and says it by
+        # COMPUTING it from its own three fields — never as a label a writer
+        # asserts. None where there is no pair and no comparison to apply, so
+        # "cannot be replayed by construction" is distinguishable from
+        # "replayed and disagreed", which is the distinction the nightly
+        # detector (`health/door_records.py`, I17) had to infer.
+        replays: Optional[bool]
+        if (d.comparison is None or value is None or threshold is None
+                or d.state is DoorState.CANNOT_EVALUATE):
+            replays = None
+        else:
+            replayed = (DoorState.PASSED
+                        if apply_comparison(d.comparison, value, threshold)
+                        else DoorState.FAILED)
+            replays = replayed is d.state
+        out[d.name] = {"state": d.state.value, "value": value,
+                       "threshold": threshold,
+                       "reason": str(d.reason or "")[:200],
+                       "comparison": d.comparison,
+                       "branch": str(d.branch or ""),
+                       "scale": str(d.scale or ""),
+                       "replays": replays}
     return out
 
 
@@ -171,7 +308,17 @@ def assemble(*,
              kc1_pass: Optional[bool], kc1_ratio: Optional[float],
              kc2_pass: Optional[bool], kc2_ratio: Optional[float],
              kc3_pass: Optional[bool],
-             kc_reason: str = "") -> GateVerdict:
+             kc_reason: str = "",
+             #: L05 (2026-10-05): the door record the KC owner built — a plain
+             #: mapping with `value` / `threshold` / `comparison` / `branch` /
+             #: `scale` / `reason`, as `kill_criteria.DoorComparison.as_record`
+             #: returns. A MAPPING and not the dataclass, deliberately: this
+             #: module imports nothing from the estate and must not start with
+             #: the gate it records. Omitted, the door keeps its old pair and
+             #: is marked `branch="undeclared"`.
+             kc1_record: Optional[Mapping] = None,
+             kc2_record: Optional[Mapping] = None,
+             kc3_record: Optional[Mapping] = None) -> GateVerdict:
     """The eight doors from values their owner modules produced.
 
     Every `Optional` is a CANNOT_EVALUATE channel: `None` means the caller
@@ -189,17 +336,25 @@ def assemble(*,
     if observations is None or min_track_record is None:
         doors.append(_door("sample_sufficiency", passed=None, value=None,
                            threshold=min_track_record,
-                           reason=mintrl_reason or "MinTRL or observation count unavailable"))
+                           reason=mintrl_reason or "MinTRL or observation count unavailable",
+                           branch="unavailable", scale="observations"))
     else:
         doors.append(_door(
             "sample_sufficiency", passed=observations >= min_track_record,
             value=float(observations), threshold=min_track_record,
             reason=f"{observations} observations against a MinTRL of "
-                   f"{min_track_record:.0f}"))
+                   f"{min_track_record:.0f}",
+            comparison=">=", branch="mintrl", scale="observations"))
 
     # 2 — parameter plateau, from parameter_plateau.evaluate's verdict.
+    # NO PAIR BY CONSTRUCTION: the plateau verdict is a shape read over a grid,
+    # not one number against one threshold, and `comparison=None` says so
+    # rather than leaving a consumer to find two Nones and guess.
     doors.append(_door("parameter_plateau", passed=plateau_passed,
-                       value=None, threshold=None, reason=plateau_reason))
+                       value=None, threshold=None,
+                       reason=plateau_reason or
+                       "the plateau verdict is a grid shape, not one comparison",
+                       branch="grid_shape", scale=""))
 
     # 3 — regime lag. The comparison itself lives in LagMeasurement; the
     # caller passes its outcome so this module does not re-decide the
@@ -208,27 +363,42 @@ def assemble(*,
                                     or median_hold_bars is None):
         doors.append(_door("regime_lag", passed=None, value=median_lag_bars,
                            threshold=median_hold_bars,
-                           reason=lag_reason or "lag or holding period unmeasured"))
+                           reason=lag_reason or "lag or holding period unmeasured",
+                           branch="unmeasured", scale="bars"))
     else:
-        outcome = (lag_door_passed if lag_door_passed is not None
+        # TWO BRANCHES, and only one of them is the recorded pair's. Where the
+        # caller supplies `lag_door_passed` the verdict is the caller's
+        # more-misses-than-catches rule, which the (lag, hold) pair does NOT
+        # express — so no comparison is declared and the branch says whose
+        # verdict it is. No production caller supplies it today (grep,
+        # 2026-10-05: only `tests/test_robustness_gate.py`), which is exactly
+        # why this arm could have gone on being recorded as if it replayed.
+        supplied = lag_door_passed is not None
+        outcome = (lag_door_passed if supplied
                    else median_lag_bars < median_hold_bars)
         doors.append(_door("regime_lag", passed=outcome,
                            value=median_lag_bars, threshold=median_hold_bars,
                            reason=lag_reason or
-                           f"median lag {median_lag_bars} vs hold {median_hold_bars}"))
+                           f"median lag {median_lag_bars} vs hold {median_hold_bars}",
+                           comparison=None if supplied else "<",
+                           branch="caller_outcome" if supplied else "median_lag",
+                           scale="bars"))
 
     # 4 — drawdown envelope, against R-CL-16's calculated limit.
     if resampled_p95_drawdown is None or drawdown_limit is None:
         doors.append(_door("drawdown_envelope", passed=None,
                            value=resampled_p95_drawdown, threshold=drawdown_limit,
-                           reason=drawdown_reason or "resampled p95 or limit unavailable"))
+                           reason=drawdown_reason or "resampled p95 or limit unavailable",
+                           branch="unavailable", scale="fraction of equity"))
     else:
         doors.append(_door(
             "drawdown_envelope",
             passed=resampled_p95_drawdown <= drawdown_limit,
             value=resampled_p95_drawdown, threshold=drawdown_limit,
             reason=f"p95 drawdown {resampled_p95_drawdown:.3f} vs limit "
-                   f"{drawdown_limit:.3f}"))
+                   f"{drawdown_limit:.3f}",
+            comparison="<=", branch="p95_vs_limit",
+            scale="fraction of equity"))
 
     # 5 — cost speed limit. Today this is CANNOT_EVALUATE for every instrument
     # in the working universe: the registry holds three schedules, the family
@@ -241,28 +411,69 @@ def assemble(*,
             reason=cost_reason or
             "no cost schedule for this instrument (CostScheduleAbsent) or no "
             "measured family ceiling; a ceiling is not invented to let the "
-            "door pass"))
+            "door pass",
+            branch="unavailable", scale="SR/yr"))
     else:
         doors.append(_door(
             "cost_speed_limit", passed=cost_sr_per_year <= family_cost_ceiling,
             value=cost_sr_per_year, threshold=family_cost_ceiling,
             reason=f"cost {cost_sr_per_year:.3f} SR/yr vs ceiling "
-                   f"{family_cost_ceiling:.3f}"))
+                   f"{family_cost_ceiling:.3f}",
+            comparison="<=", branch="cost_vs_ceiling", scale="SR/yr"))
 
     # 6/7/8 — the KC doors, from the ratified evaluator. None is the basket
     # disposition: no closed-trade ledger against one close series.
     # AMENDED 2026-08-28 (operator ruling, addendum 130): the gate is "any
     # better than buy-and-hold" (>1.0); §6's 1.25x survives as a recorded
     # benchmark on the KC row, not as this door's bar.
-    doors.append(_door("kc1_risk_gate", passed=kc1_pass, value=kc1_ratio,
-                       threshold=1.0,
-                       reason=kc_reason or "KC1 not evaluated"))
-    doors.append(_door("kc2_return_floor", passed=kc2_pass, value=kc2_ratio,
-                       threshold=0.50,
-                       reason=kc_reason or "KC2 not evaluated: no closed-trade ledger"))
-    doors.append(_door("kc3_fragility", passed=kc3_pass, value=None,
-                       threshold=None,
-                       reason=kc_reason or "KC3 not evaluated: no closed-trade ledger"))
+    #
+    # AMENDED 2026-10-05 (L05 `CR-DOOR-SELF-STATING`, faults CL-36 and CL-79;
+    # the route is addendum 238's own: *"the fix is a branch note on the
+    # EMITTER's row ... never on the gate"*). Each KC door now takes the
+    # record its OWNER built — `kill_criteria.kc1_comparison` and its two
+    # siblings — which carries the pair the verdict was actually made on, the
+    # comparison applied, the branch and the scale.
+    #
+    # ~~`value=kc1_ratio, threshold=1.0`~~ unconditionally, and
+    # ~~`reason=kc_reason or "KC1 not evaluated"`~~: struck. KC1 and KC2 each
+    # have THREE arms (addendum 130, repairing 128) and the ratio-against-1.0
+    # pair belongs to one of them, so 354 KC1 and 342 KC2 of 2,192 records
+    # stored a pair their verdict was not judged by; and the fallback text
+    # fired on 4,298 FAILED records that WERE evaluated, because
+    # `loop_background` passes `kc_reason=""` exactly when KC3 was.
+    #
+    # A caller that supplies no record keeps the old pair and is MARKED
+    # `branch="undeclared"` with no comparison — visible, never read as
+    # verified.
+    # ~~`kc_reason or "KC1 not evaluated"`~~ and its two siblings: STRUCK
+    # 2026-10-05. The fallback said "not evaluated" of a door that had been,
+    # on 4,298 FAILED records — because `loop_background` passes
+    # `kc_reason=""` EXACTLY WHEN KC3 was evaluated, so the text fired on the
+    # rows where it is false. The replacement is true on any state: it says
+    # what is actually missing, which is the owner's declaration, and
+    # "not evaluated" is now reserved for CANNOT_EVALUATE.
+    #
+    # FOUND BY THIS BUILD'S OWN TEST, not by reading: with a record supplied
+    # the record's reason wins and the fallback is unreachable, so the first
+    # version of this fix left the contradicting text alive for every
+    # undeclared caller and looked finished.
+    doors.append(_kc_door("kc1_risk_gate", kc1_record, passed=kc1_pass,
+                          value=kc1_ratio, threshold=1.0,
+                          reason=kc_reason or
+                          "KC1: the caller declared no comparison for this "
+                          "door, so the pair above is its nominal one and not "
+                          "provably the pair judged"))
+    doors.append(_kc_door("kc2_return_floor", kc2_record, passed=kc2_pass,
+                          value=kc2_ratio, threshold=0.50,
+                          reason=kc_reason or
+                          "KC2: the caller declared no comparison for this "
+                          "door, so the pair above is its nominal one and not "
+                          "provably the pair judged"))
+    doors.append(_kc_door("kc3_fragility", kc3_record, passed=kc3_pass,
+                          value=None, threshold=None,
+                          reason=kc_reason or
+                          "KC3: the caller declared no comparison for this "
+                          "door and persisted no pair"))
 
     failed = [d for d in doors if d.state is DoorState.FAILED]
     unknown = [d for d in doors if d.state is DoorState.CANNOT_EVALUATE]

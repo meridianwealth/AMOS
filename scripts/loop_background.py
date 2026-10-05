@@ -1042,7 +1042,17 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         kc1_pass=kc.kc1_pass, kc1_ratio=kc.kc1_ratio,
         kc2_pass=kc.kc2_pass, kc2_ratio=kc.kc2_ratio,
         kc3_pass=kc.kc3_pass if kc.kc3_evaluated else None,
-        kc_reason="" if kc.kc3_evaluated else "no closed-trade ledger")
+        kc_reason="" if kc.kc3_evaluated else "no closed-trade ledger",
+        # L05 `CR-DOOR-SELF-STATING` (2026-10-05, faults CL-36 and CL-79):
+        # WHAT each KC door compared, under which arm of §6's rule, on what
+        # scale — the branch note on the EMITTER's row that addendum 238
+        # ruled the route for on 2026-09-09. Without it the row stored the
+        # ratio against its nominal threshold whichever arm decided, so 354
+        # KC1 and 342 KC2 of 2,192 records could not replay their own
+        # verdict, and the reason read "not evaluated" on 4,298 that were.
+        kc1_record=kc.kc1_door.as_record() if kc.kc1_door else None,
+        kc2_record=kc.kc2_door.as_record() if kc.kc2_door else None,
+        kc3_record=kc.kc3_door.as_record() if kc.kc3_door else None)
 
     pool_rets = {",".join(f"{k}={v}" for k, v in sorted(p.items())):
                  [r for _, r in d[:n]]

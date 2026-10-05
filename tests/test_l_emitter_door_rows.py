@@ -108,6 +108,24 @@ def test_the_judged_row_persists_door_records_by_source():
 
 
 def test_door_records_serialise_values_thresholds_and_none():
+    """PIN UPDATED 2026-10-05 (L05 `CR-DOOR-SELF-STATING`, ledger addendum 589;
+    the 221/237 precedent — a pre-existing pin changed, never silently, and it
+    FAILED FIRST).
+
+    ~~`rec["sample_sufficiency"] == {"state", "value", "threshold", "reason"}`
+    with `"reason": ""`~~ — struck, and the struck text's own comment said why
+    it had to go: *"the gate keeps a reason only where unmet"*. That was the
+    DEFECT faults CL-36 and CL-79 logged, pinned as the contract. A blank
+    reason on every PASS emptied the one prose field a consumer could have read
+    the comparison out of, on 8,127 of the records measured on 2026-10-05, and
+    it made the contradicting fallback text ("KC1 not evaluated") the only
+    reason a KC door ever persisted.
+
+    What the record owes now: the same four fields, same values, plus the
+    comparison that produced the state, the arm of its owner's rule that ran,
+    the scale the pair is measured in, and whether it replays. NO VERDICT
+    MOVED — the states below are the states the struck assertion expected.
+    """
     from adaptive_apex.research.robustness_gate import door_records, assemble
     v = assemble(observations=40, min_track_record=30.0, plateau_passed=True,
                  median_lag_bars=2.0, median_hold_bars=5.0,
@@ -116,11 +134,24 @@ def test_door_records_serialise_values_thresholds_and_none():
                  kc1_pass=True, kc1_ratio=1.2, kc2_pass=None, kc2_ratio=None,
                  kc3_pass=None)
     rec = door_records(v.doors)
-    assert rec["sample_sufficiency"] == {"state": "PASSED", "value": 40.0,
-                                         "threshold": 30.0, "reason": ""}   # the gate keeps a reason only where unmet
-    assert "MinTRL" in rec["sample_sufficiency"]["reason"] or rec["sample_sufficiency"]["reason"] == ""
+    ss = rec["sample_sufficiency"]
+    assert (ss["state"], ss["value"], ss["threshold"]) == ("PASSED", 40.0, 30.0)
+    assert ss["reason"] == "40 observations against a MinTRL of 30"
+    assert (ss["comparison"], ss["branch"], ss["scale"]) == (">=", "mintrl",
+                                                             "observations")
+    assert ss["replays"] is True
+    assert "MinTRL" in ss["reason"]
+    # a reason on a PASS, on every door, is the whole of the change
+    assert all(r["reason"].strip() for r in rec.values()), rec
     assert rec["drawdown_envelope"]["value"] is None and rec["drawdown_envelope"]["state"] == "CANNOT_EVALUATE"
     assert rec["parameter_plateau"]["value"] is None and rec["parameter_plateau"]["state"] == "PASSED"
+    # no pair by construction reads `replays: None`, never False: "cannot be
+    # replayed" and "replayed and disagreed" are different facts.
+    assert rec["parameter_plateau"]["replays"] is None
+    assert rec["parameter_plateau"]["comparison"] is None
+    # a caller that supplies no KC record is MARKED, never read as verified
+    assert rec["kc1_risk_gate"]["branch"] == "undeclared"
+    assert rec["kc1_risk_gate"]["comparison"] is None
     assert set(rec) == {d.name for d in v.doors} and len(rec) == 8
 
 
