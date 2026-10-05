@@ -71008,3 +71008,48 @@ its own edit is additive against the file AS IT FOUND IT, which says nothing
 about what that file already carried against HEAD. A register-side
 `git diff HEAD` before staging is the missing step, and it belongs in the fold
 drill rather than in a session's diligence — logged for the next cluster.
+
+
+*Dated note, 2026-10-05, same day — THE PRODUCTION-PATH PROOF, asked for in
+session ("do it") because the fold's own report had to admit the wiring was
+pinned on SOURCE and on planted worlds and not on a real cell.*
+`scripts/prove_door_record_live.py` drives real cached series through the three
+calls the sweep makes — `rs.trades_for` → `evaluate_kill_criteria` →
+`assemble` → `door_records` — and writes nothing (it reads the cache directly
+rather than through `get_daily`, which is API-first and cache-through; CL-85 is
+the logged fault for a harness that moved live loop state). Artefact
+`artifacts/prove_door_record_live.json`.
+
+**33 real cells, both arms reached (18 `ratio`, 15 `sign_crossed`), zero
+breaches, and the counterfactual measured rather than described: 29 of 66 KC
+records would be UNREADABLE UNDER HEAD** — the pair HEAD would have stored
+replays to the opposite of the state actually reached. On
+`ts_momentum{N:63}@XRP-USD.CC` over 2013-08-05..2016-01-21 the record now reads
+`PASSED, value 1.5894 > threshold -0.0562` on the `return_over_maxdd` scale and
+replays; HEAD would have stored `-28.3042` against `1.0` and replayed FAILED
+against a stored PASSED. The publisher withholds the ±1 step on all 15
+sign-crossed records (`step_absent=15`) and takes it on the 18 ratio-arm ones
+(`with_values=18`), which is the designed behaviour and not an absence.
+
+**THE PART THAT TOOK THREE ATTEMPTS, and it is the finding, not the apology.**
+The first ten cells — full history on BTC, XRP, ISUS and the three ratified fx
+crosses — ALL landed on the `ratio` arm, ten of ten, and read as a clean pass.
+The arm is selected by the COMPARATOR's sign, and buy-and-hold on every one of
+those instruments has a POSITIVE return-per-maxDD over its whole history, so a
+proof built from full history never touches the arm CL-79 is about. The loop does
+not judge full history: it judges a DEVELOPMENT WINDOW, and inside a real
+sub-window the comparator can lose — which is where the 354 records came from.
+The script now DERIVES those windows from the data (`losing_window`) rather than
+choosing dates, and refuses to exit 0 if `sign_crossed` was never reached. **A
+proof that exercises only the healthy arm of a two-armed defect is the
+fifth false check of this session**, and the only reason it was caught is that
+the per-cell arm was printed rather than assumed.
+
+ISUS.LSE has no losing 900-bar window in its cached series; that is printed as a
+stated condition, never skipped silently.
+
+**What this still does not prove:** no daemon has swept since the commit, so no
+row in `data/loop_state/` carries the new fields yet — the newest row with a
+`g1_door_values` block is dated 2026-10-02. The path is proven on real data with
+the real functions; the live store will carry it at the next sweep, and that is
+one grep when it does.

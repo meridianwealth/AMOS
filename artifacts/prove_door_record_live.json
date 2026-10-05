@@ -1,0 +1,2879 @@
+{
+ "cells": [
+  {
+   "instrument": "BTC-USD.CC",
+   "window": "full",
+   "from": "2010-07-13",
+   "to": "2026-10-05",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 63
+   },
+   "bars": 5929,
+   "trades": 117,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 1594097.2944887762,
+   "strategy_rmdd": 212903.7767037809,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": 0.13355757985403188,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio 0.1336 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.13355757985403188,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": 0.11265748428514132,
+     "threshold": 0.5,
+     "reason": "total return +167334.7329 against 50% of the comparator's +1485340.5790, read as a ratio 0.1127 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.11265748428514132,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": 52255.35436422009,
+     "threshold": 1594097.2944887762,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD 52255.3544 against the comparator's 1594097.2945",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 5929.0,
+     "threshold": 2300.0,
+     "reason": "5929 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "window": "full",
+   "from": "2010-07-13",
+   "to": "2026-10-05",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 5929,
+   "trades": 26,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 1594097.2944887762,
+   "strategy_rmdd": 379025.47043038043,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": 0.23776809090685594,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio 0.2378 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.23776809090685594,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": 0.23776809090685594,
+     "threshold": 0.5,
+     "reason": "total return +353166.5938 against 50% of the comparator's +1485340.5790, read as a ratio 0.2378 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.23776809090685594,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": 151721.6532907859,
+     "threshold": 1594097.2944887762,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD 151721.6533 against the comparator's 1594097.2945",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 5929.0,
+     "threshold": 2300.0,
+     "reason": "5929 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "window": "full",
+   "from": "2010-07-13",
+   "to": "2026-10-05",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 5929,
+   "trades": 50,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 1594097.2944887762,
+   "strategy_rmdd": 160473.6981780396,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": 0.10066744277958466,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio 0.1007 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.10066744277958466,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": 0.08446709481625758,
+     "threshold": 0.5,
+     "reason": "total return +125462.4035 against 50% of the comparator's +1485340.5790, read as a ratio 0.0845 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.08446709481625758,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": 55890.48048657711,
+     "threshold": 1594097.2944887762,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD 55890.4805 against the comparator's 1594097.2945",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 5929.0,
+     "threshold": 2300.0,
+     "reason": "5929 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "window": "losing",
+   "from": "2017-12-03",
+   "to": "2020-05-20",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 63
+   },
+   "bars": 900,
+   "trades": 24,
+   "gate": "FAILED",
+   "arm": "sign_crossed",
+   "bh_rmdd": -0.19063176700076243,
+   "strategy_rmdd": 1.7898703168143069,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "PASSED",
+     "value": 1.7898703168143069,
+     "threshold": -0.19063176700076243,
+     "reason": "comparator return-per-maxDD -0.1906 is non-positive, so \u00a76 compares by DIFFERENCE (addendum 130): strategy 1.7899 vs comparator -0.1906. The ratio -9.3892 is recorded and is NOT the comparison; the 1.",
+     "comparison": ">",
+     "branch": "sign_crossed",
+     "scale": "return_over_maxdd",
+     "replays": true,
+     "head_value": -9.389150323550997,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": true
+    },
+    "kc2_return_floor": {
+     "state": "PASSED",
+     "value": 0.6295386554367348,
+     "threshold": 0.0,
+     "reason": "comparator total return -0.1590 is negative, so \u00a76's ratified negative arm asks only that the strategy not lose money: +0.6295 >= 0. The ratio -3.9597 is recorded and is NOT the comparison",
+     "comparison": ">=",
+     "branch": "sign_crossed",
+     "scale": "return",
+     "replays": true,
+     "head_value": -3.959736050791274,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": true
+    },
+    "kc3_fragility": {
+     "state": "PASSED",
+     "value": -0.11242772379224424,
+     "threshold": -0.19063176700076243,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.1124 against the comparator's -0.1906",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "FAILED",
+     "value": 900.0,
+     "threshold": 2300.0,
+     "reason": "900 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "window": "losing",
+   "from": "2017-12-03",
+   "to": "2020-05-20",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 900,
+   "trades": 3,
+   "gate": "FAILED",
+   "arm": "sign_crossed",
+   "bh_rmdd": -0.19063176700076243,
+   "strategy_rmdd": 0.05725841740106794,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "PASSED",
+     "value": 0.05725841740106794,
+     "threshold": -0.19063176700076243,
+     "reason": "comparator return-per-maxDD -0.1906 is non-positive, so \u00a76 compares by DIFFERENCE (addendum 130): strategy 0.0573 vs comparator -0.1906. The ratio -0.3004 is recorded and is NOT the comparison; the 1.",
+     "comparison": ">",
+     "branch": "sign_crossed",
+     "scale": "return_over_maxdd",
+     "replays": true,
+     "head_value": -0.3003613631763637,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": true
+    },
+    "kc2_return_floor": {
+     "state": "PASSED",
+     "value": 0.028046783712413648,
+     "threshold": 0.0,
+     "reason": "comparator total return -0.1590 is negative, so \u00a76's ratified negative arm asks only that the strategy not lose money: +0.0280 >= 0. The ratio -0.1764 is recorded and is NOT the comparison",
+     "comparison": ">=",
+     "branch": "sign_crossed",
+     "scale": "return",
+     "replays": true,
+     "head_value": -0.17641150327416322,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": true
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.5046303733306744,
+     "threshold": -0.19063176700076243,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.5046 against the comparator's -0.1906",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "FAILED",
+     "value": 900.0,
+     "threshold": 2300.0,
+     "reason": "900 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "window": "losing",
+   "from": "2017-12-03",
+   "to": "2020-05-20",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 900,
+   "trades": 5,
+   "gate": "FAILED",
+   "arm": "sign_crossed",
+   "bh_rmdd": -0.19063176700076243,
+   "strategy_rmdd": 0.813367976937346,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "PASSED",
+     "value": 0.813367976937346,
+     "threshold": -0.19063176700076243,
+     "reason": "comparator return-per-maxDD -0.1906 is non-positive, so \u00a76 compares by DIFFERENCE (addendum 130): strategy 0.8134 vs comparator -0.1906. The ratio -4.2667 is recorded and is NOT the comparison; the 1.",
+     "comparison": ">",
+     "branch": "sign_crossed",
+     "scale": "return_over_maxdd",
+     "replays": true,
+     "head_value": -4.2666969400440635,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": true
+    },
+    "kc2_return_floor": {
+     "state": "PASSED",
+     "value": 0.41929687269166105,
+     "threshold": 0.0,
+     "reason": "comparator total return -0.1590 is negative, so \u00a76's ratified negative arm asks only that the strategy not lose money: +0.4193 >= 0. The ratio -2.6373 is recorded and is NOT the comparison",
+     "comparison": ">=",
+     "branch": "sign_crossed",
+     "scale": "return",
+     "replays": true,
+     "head_value": -2.637335973641512,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": true
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.5741028502502699,
+     "threshold": -0.19063176700076243,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.5741 against the comparator's -0.1906",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "FAILED",
+     "value": 900.0,
+     "threshold": 2300.0,
+     "reason": "900 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "window": "full",
+   "from": "2013-08-05",
+   "to": "2026-10-04",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 63
+   },
+   "bars": 4809,
+   "trades": 124,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 281.48549269224776,
+   "strategy_rmdd": 26.535717357458342,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": 0.09427028406920507,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio 0.0943 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.09427028406920507,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": 0.09639535300317283,
+     "threshold": 0.5,
+     "reason": "total return +26.0122 against 50% of the comparator's +269.8492, read as a ratio 0.0964 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.09639535300317283,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": 11.847747377863266,
+     "threshold": 281.48549269224776,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD 11.8477 against the comparator's 281.4855",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 4809.0,
+     "threshold": 2300.0,
+     "reason": "4809 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "window": "full",
+   "from": "2013-08-05",
+   "to": "2026-10-04",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 4809,
+   "trades": 75,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 281.48549269224776,
+   "strategy_rmdd": 23.284386577406494,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": 0.08271966826675382,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio 0.0827 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.08271966826675382,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": 0.07961371869733569,
+     "threshold": 0.5,
+     "reason": "total return +21.4837 against 50% of the comparator's +269.8492, read as a ratio 0.0796 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.07961371869733569,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": 10.742833220939636,
+     "threshold": 281.48549269224776,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD 10.7428 against the comparator's 281.4855",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 4809.0,
+     "threshold": 2300.0,
+     "reason": "4809 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "window": "full",
+   "from": "2013-08-05",
+   "to": "2026-10-04",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 4809,
+   "trades": 81,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 281.48549269224776,
+   "strategy_rmdd": 15.414886636778162,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": 0.05476263266480836,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio 0.0548 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.05476263266480836,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": 0.05590844761756383,
+     "threshold": 0.5,
+     "reason": "total return +15.0868 against 50% of the comparator's +269.8492, read as a ratio 0.0559 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.05590844761756383,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": 6.978662761971801,
+     "threshold": 281.48549269224776,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD 6.9787 against the comparator's 281.4855",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 4809.0,
+     "threshold": 2300.0,
+     "reason": "4809 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "window": "losing",
+   "from": "2013-08-05",
+   "to": "2016-01-21",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 63
+   },
+   "bars": 900,
+   "trades": 13,
+   "gate": "FAILED",
+   "arm": "sign_crossed",
+   "bh_rmdd": -0.056155430572638526,
+   "strategy_rmdd": 1.5894347577819372,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "PASSED",
+     "value": 1.5894347577819372,
+     "threshold": -0.056155430572638526,
+     "reason": "comparator return-per-maxDD -0.0562 is non-positive, so \u00a76 compares by DIFFERENCE (addendum 130): strategy 1.5894 vs comparator -0.0562. The ratio -28.3042 is recorded and is NOT the comparison; the 1",
+     "comparison": ">",
+     "branch": "sign_crossed",
+     "scale": "return_over_maxdd",
+     "replays": true,
+     "head_value": -28.30420391356383,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": true
+    },
+    "kc2_return_floor": {
+     "state": "PASSED",
+     "value": 0.9944903303568768,
+     "threshold": 0.0,
+     "reason": "comparator total return -0.0535 is negative, so \u00a76's ratified negative arm asks only that the strategy not lose money: +0.9945 >= 0. The ratio -18.6002 is recorded and is NOT the comparison",
+     "comparison": ">=",
+     "branch": "sign_crossed",
+     "scale": "return",
+     "replays": true,
+     "head_value": -18.600189347489895,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": true
+    },
+    "kc3_fragility": {
+     "state": "PASSED",
+     "value": 0.18543203657207247,
+     "threshold": -0.056155430572638526,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD 0.1854 against the comparator's -0.0562",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "FAILED",
+     "value": 900.0,
+     "threshold": 2300.0,
+     "reason": "900 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "window": "losing",
+   "from": "2013-08-05",
+   "to": "2016-01-21",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 900,
+   "trades": 9,
+   "gate": "FAILED",
+   "arm": "sign_crossed",
+   "bh_rmdd": -0.056155430572638526,
+   "strategy_rmdd": -0.9445203492873586,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -0.9445203492873586,
+     "threshold": -0.056155430572638526,
+     "reason": "comparator return-per-maxDD -0.0562 is non-positive, so \u00a76 compares by DIFFERENCE (addendum 130): strategy -0.9445 vs comparator -0.0562. The ratio 16.8198 is recorded and is NOT the comparison; the 1",
+     "comparison": ">",
+     "branch": "sign_crossed",
+     "scale": "return_over_maxdd",
+     "replays": true,
+     "head_value": 16.81975081760965,
+     "head_threshold": 1.0,
+     "head_replays_to": "PASSED",
+     "head_disagrees": true
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -0.8347808995901164,
+     "threshold": 0.0,
+     "reason": "comparator total return -0.0535 is negative, so \u00a76's ratified negative arm asks only that the strategy not lose money: -0.8348 >= 0. The ratio 15.6131 is recorded and is NOT the comparison",
+     "comparison": ">=",
+     "branch": "sign_crossed",
+     "scale": "return",
+     "replays": true,
+     "head_value": 15.613105851388378,
+     "head_threshold": 0.5,
+     "head_replays_to": "PASSED",
+     "head_disagrees": true
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.976550246778219,
+     "threshold": -0.056155430572638526,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.9766 against the comparator's -0.0562",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "FAILED",
+     "value": 900.0,
+     "threshold": 2300.0,
+     "reason": "900 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "window": "losing",
+   "from": "2013-08-05",
+   "to": "2016-01-21",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 900,
+   "trades": 4,
+   "gate": "FAILED",
+   "arm": "sign_crossed",
+   "bh_rmdd": -0.056155430572638526,
+   "strategy_rmdd": 0.5529609216176131,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "PASSED",
+     "value": 0.5529609216176131,
+     "threshold": -0.056155430572638526,
+     "reason": "comparator return-per-maxDD -0.0562 is non-positive, so \u00a76 compares by DIFFERENCE (addendum 130): strategy 0.5530 vs comparator -0.0562. The ratio -9.8470 is recorded and is NOT the comparison; the 1.",
+     "comparison": ">",
+     "branch": "sign_crossed",
+     "scale": "return_over_maxdd",
+     "replays": true,
+     "head_value": -9.846971450113692,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": true
+    },
+    "kc2_return_floor": {
+     "state": "PASSED",
+     "value": 0.4014053709860932,
+     "threshold": 0.0,
+     "reason": "comparator total return -0.0535 is negative, so \u00a76's ratified negative arm asks only that the strategy not lose money: +0.4014 >= 0. The ratio -7.5076 is recorded and is NOT the comparison",
+     "comparison": ">=",
+     "branch": "sign_crossed",
+     "scale": "return",
+     "replays": true,
+     "head_value": -7.5075801921185885,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": true
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.14455418861738986,
+     "threshold": -0.056155430572638526,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.1446 against the comparator's -0.0562",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "FAILED",
+     "value": 900.0,
+     "threshold": 2300.0,
+     "reason": "900 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "window": "full",
+   "from": "2008-01-22",
+   "to": "2026-09-18",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 63
+   },
+   "bars": 3707,
+   "trades": 100,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 24.511686277607172,
+   "strategy_rmdd": -0.46111649270307004,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -0.018812108130003537,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio -0.0188 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.018812108130003537,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -0.035224191052939405,
+     "threshold": 0.5,
+     "reason": "total return -0.2113 against 50% of the comparator's +5.9999, read as a ratio -0.0352 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.035224191052939405,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.47954825597857226,
+     "threshold": 24.511686277607172,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.4795 against the comparator's 24.5117",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 3707.0,
+     "threshold": 2300.0,
+     "reason": "3707 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "window": "full",
+   "from": "2008-01-22",
+   "to": "2026-09-18",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 3707,
+   "trades": 45,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 24.511686277607172,
+   "strategy_rmdd": 1.6780186307078178,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": 0.06845790255731136,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio 0.0685 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.06845790255731136,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": 0.11547388736481624,
+     "threshold": 0.5,
+     "reason": "total return +0.6928 against 50% of the comparator's +5.9999, read as a ratio 0.1155 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.11547388736481624,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": 1.5259525707514114,
+     "threshold": 24.511686277607172,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD 1.5260 against the comparator's 24.5117",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 3707.0,
+     "threshold": 2300.0,
+     "reason": "3707 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "window": "full",
+   "from": "2008-01-22",
+   "to": "2026-09-18",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 3707,
+   "trades": 61,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 24.511686277607172,
+   "strategy_rmdd": 1.1466169159465707,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": 0.046778377585310026,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio 0.0468 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.046778377585310026,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": 0.08115160772061818,
+     "threshold": 0.5,
+     "reason": "total return +0.4869 against 50% of the comparator's +5.9999, read as a ratio 0.0812 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": 0.08115160772061818,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": 0.9286791760565493,
+     "threshold": 24.511686277607172,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD 0.9287 against the comparator's 24.5117",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 3707.0,
+     "threshold": 2300.0,
+     "reason": "3707 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "MXNZAR.FOREX",
+   "window": "full",
+   "from": "1990-05-30",
+   "to": "2026-10-04",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 63
+   },
+   "bars": 9582,
+   "trades": 214,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 1525.4999702771643,
+   "strategy_rmdd": -1.0,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -0.0006555227921887882,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio -0.0007 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.0006555227921887882,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -0.000983283228997052,
+     "threshold": 0.5,
+     "reason": "total return -1.0000 against 50% of the comparator's +1017.0000, read as a ratio -0.0010 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.000983283228997052,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -1.0,
+     "threshold": 1525.4999702771643,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -1.0000 against the comparator's 1525.5000",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 9582.0,
+     "threshold": 2300.0,
+     "reason": "9582 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "MXNZAR.FOREX",
+   "window": "full",
+   "from": "1990-05-30",
+   "to": "2026-10-04",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 9582,
+   "trades": 156,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 1525.4999702771643,
+   "strategy_rmdd": -0.9999998033203926,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -0.0006555226632608227,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio -0.0007 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.0006555226632608227,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -0.0009832755476616762,
+     "threshold": 0.5,
+     "reason": "total return -1.0000 against 50% of the comparator's +1017.0000, read as a ratio -0.0010 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.0009832755476616762,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.999999892720633,
+     "threshold": 1525.4999702771643,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -1.0000 against the comparator's 1525.5000",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 9582.0,
+     "threshold": 2300.0,
+     "reason": "9582 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "MXNZAR.FOREX",
+   "window": "full",
+   "from": "1990-05-30",
+   "to": "2026-10-04",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 9582,
+   "trades": 133,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 1525.4999702771643,
+   "strategy_rmdd": -1.0,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -0.0006555227921887882,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio -0.0007 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.0006555227921887882,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -0.0009832841168091074,
+     "threshold": 0.5,
+     "reason": "total return -1.0000 against 50% of the comparator's +1017.0000, read as a ratio -0.0010 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.0009832841168091074,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -1.0,
+     "threshold": 1525.4999702771643,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -1.0000 against the comparator's 1525.5000",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 9582.0,
+     "threshold": 2300.0,
+     "reason": "9582 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "MXNZAR.FOREX",
+   "window": "losing",
+   "from": "1991-07-26",
+   "to": "1995-01-06",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 63
+   },
+   "bars": 900,
+   "trades": 8,
+   "gate": "FAILED",
+   "arm": "sign_crossed",
+   "bh_rmdd": -0.7333333333333333,
+   "strategy_rmdd": -1.0,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -1.0,
+     "threshold": -0.7333333333333333,
+     "reason": "comparator return-per-maxDD -0.7333 is non-positive, so \u00a76 compares by DIFFERENCE (addendum 130): strategy -1.0000 vs comparator -0.7333. The ratio 1.3636 is recorded and is NOT the comparison; the 1.",
+     "comparison": ">",
+     "branch": "sign_crossed",
+     "scale": "return_over_maxdd",
+     "replays": true,
+     "head_value": 1.3636363636363638,
+     "head_threshold": 1.0,
+     "head_replays_to": "PASSED",
+     "head_disagrees": true
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -0.15579578858019827,
+     "threshold": 0.0,
+     "reason": "comparator total return -0.3333 is negative, so \u00a76's ratified negative arm asks only that the strategy not lose money: -0.1558 >= 0. The ratio 0.4674 is recorded and is NOT the comparison",
+     "comparison": ">=",
+     "branch": "sign_crossed",
+     "scale": "return",
+     "replays": true,
+     "head_value": 0.46738736574059475,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -1.0,
+     "threshold": -0.7333333333333333,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -1.0000 against the comparator's -0.7333",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "FAILED",
+     "value": 900.0,
+     "threshold": 2300.0,
+     "reason": "900 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "MXNZAR.FOREX",
+   "window": "losing",
+   "from": "1991-07-26",
+   "to": "1995-01-06",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 900,
+   "trades": 6,
+   "gate": "FAILED",
+   "arm": "sign_crossed",
+   "bh_rmdd": -0.7333333333333333,
+   "strategy_rmdd": -1.0,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -1.0,
+     "threshold": -0.7333333333333333,
+     "reason": "comparator return-per-maxDD -0.7333 is non-positive, so \u00a76 compares by DIFFERENCE (addendum 130): strategy -1.0000 vs comparator -0.7333. The ratio 1.3636 is recorded and is NOT the comparison; the 1.",
+     "comparison": ">",
+     "branch": "sign_crossed",
+     "scale": "return_over_maxdd",
+     "replays": true,
+     "head_value": 1.3636363636363638,
+     "head_threshold": 1.0,
+     "head_replays_to": "PASSED",
+     "head_disagrees": true
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -0.3555069956681832,
+     "threshold": 0.0,
+     "reason": "comparator total return -0.3333 is negative, so \u00a76's ratified negative arm asks only that the strategy not lose money: -0.3555 >= 0. The ratio 1.0665 is recorded and is NOT the comparison",
+     "comparison": ">=",
+     "branch": "sign_crossed",
+     "scale": "return",
+     "replays": true,
+     "head_value": 1.0665209870045496,
+     "head_threshold": 0.5,
+     "head_replays_to": "PASSED",
+     "head_disagrees": true
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -1.0,
+     "threshold": -0.7333333333333333,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -1.0000 against the comparator's -0.7333",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "FAILED",
+     "value": 900.0,
+     "threshold": 2300.0,
+     "reason": "900 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "MXNZAR.FOREX",
+   "window": "losing",
+   "from": "1991-07-26",
+   "to": "1995-01-06",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 900,
+   "trades": 7,
+   "gate": "FAILED",
+   "arm": "sign_crossed",
+   "bh_rmdd": -0.7333333333333333,
+   "strategy_rmdd": -1.0,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -1.0,
+     "threshold": -0.7333333333333333,
+     "reason": "comparator return-per-maxDD -0.7333 is non-positive, so \u00a76 compares by DIFFERENCE (addendum 130): strategy -1.0000 vs comparator -0.7333. The ratio 1.3636 is recorded and is NOT the comparison; the 1.",
+     "comparison": ">",
+     "branch": "sign_crossed",
+     "scale": "return_over_maxdd",
+     "replays": true,
+     "head_value": 1.3636363636363638,
+     "head_threshold": 1.0,
+     "head_replays_to": "PASSED",
+     "head_disagrees": true
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -0.47160528768027943,
+     "threshold": 0.0,
+     "reason": "comparator total return -0.3333 is negative, so \u00a76's ratified negative arm asks only that the strategy not lose money: -0.4716 >= 0. The ratio 1.4148 is recorded and is NOT the comparison",
+     "comparison": ">=",
+     "branch": "sign_crossed",
+     "scale": "return",
+     "replays": true,
+     "head_value": 1.414815863040838,
+     "head_threshold": 0.5,
+     "head_replays_to": "PASSED",
+     "head_disagrees": true
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -1.0,
+     "threshold": -0.7333333333333333,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -1.0000 against the comparator's -0.7333",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "FAILED",
+     "value": 900.0,
+     "threshold": 2300.0,
+     "reason": "900 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "CHFZAR.FOREX",
+   "window": "full",
+   "from": "2003-12-01",
+   "to": "2026-10-05",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 63
+   },
+   "bars": 6327,
+   "trades": 213,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 9.51103935928259,
+   "strategy_rmdd": -1.0,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -0.10514098009951135,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio -0.1051 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.10514098009951135,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -0.2514290196086661,
+     "threshold": 0.5,
+     "reason": "total return -0.7844 against 50% of the comparator's +3.1199, read as a ratio -0.2514 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.2514290196086661,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -1.0,
+     "threshold": 9.51103935928259,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -1.0000 against the comparator's 9.5110",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 6327.0,
+     "threshold": 2300.0,
+     "reason": "6327 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "CHFZAR.FOREX",
+   "window": "full",
+   "from": "2003-12-01",
+   "to": "2026-10-05",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 6327,
+   "trades": 113,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 9.51103935928259,
+   "strategy_rmdd": -0.726054289759737,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -0.07633805963079336,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio -0.0763 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.07633805963079336,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -0.12107052747681044,
+     "threshold": 0.5,
+     "reason": "total return -0.3777 against 50% of the comparator's +3.1199, read as a ratio -0.1211 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.12107052747681044,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.7966715064123313,
+     "threshold": 9.51103935928259,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.7967 against the comparator's 9.5110",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 6327.0,
+     "threshold": 2300.0,
+     "reason": "6327 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "CHFZAR.FOREX",
+   "window": "full",
+   "from": "2003-12-01",
+   "to": "2026-10-05",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 6327,
+   "trades": 132,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 9.51103935928259,
+   "strategy_rmdd": -1.0,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -0.10514098009951135,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio -0.1051 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.10514098009951135,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -0.15370019482786157,
+     "threshold": 0.5,
+     "reason": "total return -0.4795 against 50% of the comparator's +3.1199, read as a ratio -0.1537 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.15370019482786157,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -1.0,
+     "threshold": 9.51103935928259,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -1.0000 against the comparator's 9.5110",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 6327.0,
+     "threshold": 2300.0,
+     "reason": "6327 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "CHFZAR.FOREX",
+   "window": "losing",
+   "from": "2009-01-27",
+   "to": "2012-03-01",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 63
+   },
+   "bars": 900,
+   "trades": 23,
+   "gate": "FAILED",
+   "arm": "sign_crossed",
+   "bh_rmdd": -0.19370380965891373,
+   "strategy_rmdd": -0.3725393841415123,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -0.3725393841415123,
+     "threshold": -0.19370380965891373,
+     "reason": "comparator return-per-maxDD -0.1937 is non-positive, so \u00a76 compares by DIFFERENCE (addendum 130): strategy -0.3725 vs comparator -0.1937. The ratio 1.9232 is recorded and is NOT the comparison; the 1.",
+     "comparison": ">",
+     "branch": "sign_crossed",
+     "scale": "return_over_maxdd",
+     "replays": true,
+     "head_value": 1.9232424225290348,
+     "head_threshold": 1.0,
+     "head_replays_to": "PASSED",
+     "head_disagrees": true
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -0.07631240038439302,
+     "threshold": 0.0,
+     "reason": "comparator total return -0.0550 is negative, so \u00a76's ratified negative arm asks only that the strategy not lose money: -0.0763 >= 0. The ratio 1.3867 is recorded and is NOT the comparison",
+     "comparison": ">=",
+     "branch": "sign_crossed",
+     "scale": "return",
+     "replays": true,
+     "head_value": 1.3867279975048186,
+     "head_threshold": 0.5,
+     "head_replays_to": "PASSED",
+     "head_disagrees": true
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.7131124814310623,
+     "threshold": -0.19370380965891373,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.7131 against the comparator's -0.1937",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "FAILED",
+     "value": 900.0,
+     "threshold": 2300.0,
+     "reason": "900 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "CHFZAR.FOREX",
+   "window": "losing",
+   "from": "2009-01-27",
+   "to": "2012-03-01",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 900,
+   "trades": 8,
+   "gate": "FAILED",
+   "arm": "sign_crossed",
+   "bh_rmdd": -0.19370380965891373,
+   "strategy_rmdd": 0.19893674337207845,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "PASSED",
+     "value": 0.19893674337207845,
+     "threshold": -0.19370380965891373,
+     "reason": "comparator return-per-maxDD -0.1937 is non-positive, so \u00a76 compares by DIFFERENCE (addendum 130): strategy 0.1989 vs comparator -0.1937. The ratio -1.0270 is recorded and is NOT the comparison; the 1.",
+     "comparison": ">",
+     "branch": "sign_crossed",
+     "scale": "return_over_maxdd",
+     "replays": true,
+     "head_value": -1.0270151305871538,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": true
+    },
+    "kc2_return_floor": {
+     "state": "PASSED",
+     "value": 0.03608435197334159,
+     "threshold": 0.0,
+     "reason": "comparator total return -0.0550 is negative, so \u00a76's ratified negative arm asks only that the strategy not lose money: +0.0361 >= 0. The ratio -0.6557 is recorded and is NOT the comparison",
+     "comparison": ">=",
+     "branch": "sign_crossed",
+     "scale": "return",
+     "replays": true,
+     "head_value": -0.6557149414931097,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": true
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.4843441302800275,
+     "threshold": -0.19370380965891373,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.4843 against the comparator's -0.1937",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "FAILED",
+     "value": 900.0,
+     "threshold": 2300.0,
+     "reason": "900 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "CHFZAR.FOREX",
+   "window": "losing",
+   "from": "2009-01-27",
+   "to": "2012-03-01",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 900,
+   "trades": 11,
+   "gate": "FAILED",
+   "arm": "sign_crossed",
+   "bh_rmdd": -0.19370380965891373,
+   "strategy_rmdd": 0.12352975415326074,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "PASSED",
+     "value": 0.12352975415326074,
+     "threshold": -0.19370380965891373,
+     "reason": "comparator return-per-maxDD -0.1937 is non-positive, so \u00a76 compares by DIFFERENCE (addendum 130): strategy 0.1235 vs comparator -0.1937. The ratio -0.6377 is recorded and is NOT the comparison; the 1.",
+     "comparison": ">",
+     "branch": "sign_crossed",
+     "scale": "return_over_maxdd",
+     "replays": true,
+     "head_value": -0.6377249594149953,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": true
+    },
+    "kc2_return_floor": {
+     "state": "PASSED",
+     "value": 0.022406575338923762,
+     "threshold": 0.0,
+     "reason": "comparator total return -0.0550 is negative, so \u00a76's ratified negative arm asks only that the strategy not lose money: +0.0224 >= 0. The ratio -0.4072 is recorded and is NOT the comparison",
+     "comparison": ">=",
+     "branch": "sign_crossed",
+     "scale": "return",
+     "replays": true,
+     "head_value": -0.4071661380611117,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": true
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.4765840530001185,
+     "threshold": -0.19370380965891373,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.4766 against the comparator's -0.1937",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "FAILED",
+     "value": 900.0,
+     "threshold": 2300.0,
+     "reason": "900 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "CHFSGD.FOREX",
+   "window": "full",
+   "from": "1999-12-31",
+   "to": "2026-10-05",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 63
+   },
+   "bars": 7345,
+   "trades": 222,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 1.921370175206528,
+   "strategy_rmdd": -0.9941053726256353,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -0.5173939855284674,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio -0.5174 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.5173939855284674,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -1.8637400411243663,
+     "threshold": 0.5,
+     "reason": "total return -0.8837 against 50% of the comparator's +0.4742, read as a ratio -1.8637 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -1.8637400411243663,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.9943840805005613,
+     "threshold": 1.921370175206528,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.9944 against the comparator's 1.9214",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 7345.0,
+     "threshold": 2300.0,
+     "reason": "7345 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "CHFSGD.FOREX",
+   "window": "full",
+   "from": "1999-12-31",
+   "to": "2026-10-05",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 7345,
+   "trades": 150,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 1.921370175206528,
+   "strategy_rmdd": -0.9432089253580149,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -0.4909043231383715,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio -0.4909 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.4909043231383715,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -1.6071883922733259,
+     "threshold": 0.5,
+     "reason": "total return -0.7621 against 50% of the comparator's +0.4742, read as a ratio -1.6072 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -1.6071883922733259,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.9459514925956566,
+     "threshold": 1.921370175206528,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.9460 against the comparator's 1.9214",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 7345.0,
+     "threshold": 2300.0,
+     "reason": "7345 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "CHFSGD.FOREX",
+   "window": "full",
+   "from": "1999-12-31",
+   "to": "2026-10-05",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 7345,
+   "trades": 199,
+   "gate": "FAILED",
+   "arm": "ratio",
+   "bh_rmdd": 1.921370175206528,
+   "strategy_rmdd": -0.9857653347956599,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -0.51305331347183,
+     "threshold": 1.0,
+     "reason": "return-per-maxDD ratio -0.5131 against the amended gate 1.0 (any better than buy-and-hold, strictly)",
+     "comparison": ">",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -0.51305331347183,
+     "head_threshold": 1.0,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -1.8515073483327984,
+     "threshold": 0.5,
+     "reason": "total return -0.8779 against 50% of the comparator's +0.4742, read as a ratio -1.8515 >= 0.5",
+     "comparison": ">=",
+     "branch": "ratio",
+     "scale": "ratio",
+     "replays": true,
+     "head_value": -1.8515073483327984,
+     "head_threshold": 0.5,
+     "head_replays_to": "FAILED",
+     "head_disagrees": false
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.9871489264885653,
+     "threshold": 1.921370175206528,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.9871 against the comparator's 1.9214",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "PASSED",
+     "value": 7345.0,
+     "threshold": 2300.0,
+     "reason": "7345 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "CHFSGD.FOREX",
+   "window": "losing",
+   "from": "2003-06-18",
+   "to": "2006-08-06",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 63
+   },
+   "bars": 900,
+   "trades": 20,
+   "gate": "FAILED",
+   "arm": "sign_crossed",
+   "bh_rmdd": -0.1387572469166416,
+   "strategy_rmdd": -0.8153040759062539,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -0.8153040759062539,
+     "threshold": -0.1387572469166416,
+     "reason": "comparator return-per-maxDD -0.1388 is non-positive, so \u00a76 compares by DIFFERENCE (addendum 130): strategy -0.8153 vs comparator -0.1388. The ratio 5.8758 is recorded and is NOT the comparison; the 1.",
+     "comparison": ">",
+     "branch": "sign_crossed",
+     "scale": "return_over_maxdd",
+     "replays": true,
+     "head_value": 5.875758520894031,
+     "head_threshold": 1.0,
+     "head_replays_to": "PASSED",
+     "head_disagrees": true
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -0.15360294585115852,
+     "threshold": 0.0,
+     "reason": "comparator total return -0.0211 is negative, so \u00a76's ratified negative arm asks only that the strategy not lose money: -0.1536 >= 0. The ratio 7.2867 is recorded and is NOT the comparison",
+     "comparison": ">=",
+     "branch": "sign_crossed",
+     "scale": "return",
+     "replays": true,
+     "head_value": 7.286678876918305,
+     "head_threshold": 0.5,
+     "head_replays_to": "PASSED",
+     "head_disagrees": true
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.8503481441638553,
+     "threshold": -0.1387572469166416,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.8503 against the comparator's -0.1388",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "FAILED",
+     "value": 900.0,
+     "threshold": 2300.0,
+     "reason": "900 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "CHFSGD.FOREX",
+   "window": "losing",
+   "from": "2003-06-18",
+   "to": "2006-08-06",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 900,
+   "trades": 8,
+   "gate": "FAILED",
+   "arm": "sign_crossed",
+   "bh_rmdd": -0.1387572469166416,
+   "strategy_rmdd": -0.596758203885296,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -0.596758203885296,
+     "threshold": -0.1387572469166416,
+     "reason": "comparator return-per-maxDD -0.1388 is non-positive, so \u00a76 compares by DIFFERENCE (addendum 130): strategy -0.5968 vs comparator -0.1388. The ratio 4.3007 is recorded and is NOT the comparison; the 1.",
+     "comparison": ">",
+     "branch": "sign_crossed",
+     "scale": "return_over_maxdd",
+     "replays": true,
+     "head_value": 4.300735400463793,
+     "head_threshold": 1.0,
+     "head_replays_to": "PASSED",
+     "head_disagrees": true
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -0.07715960335371785,
+     "threshold": 0.0,
+     "reason": "comparator total return -0.0211 is negative, so \u00a76's ratified negative arm asks only that the strategy not lose money: -0.0772 >= 0. The ratio 3.6603 is recorded and is NOT the comparison",
+     "comparison": ">=",
+     "branch": "sign_crossed",
+     "scale": "return",
+     "replays": true,
+     "head_value": 3.6603285750374828,
+     "head_threshold": 0.5,
+     "head_replays_to": "PASSED",
+     "head_disagrees": true
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.6539409819950702,
+     "threshold": -0.1387572469166416,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.6539 against the comparator's -0.1388",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "FAILED",
+     "value": 900.0,
+     "threshold": 2300.0,
+     "reason": "900 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  },
+  {
+   "instrument": "CHFSGD.FOREX",
+   "window": "losing",
+   "from": "2003-06-18",
+   "to": "2006-08-06",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 900,
+   "trades": 19,
+   "gate": "FAILED",
+   "arm": "sign_crossed",
+   "bh_rmdd": -0.1387572469166416,
+   "strategy_rmdd": -0.8595354807826429,
+   "doors": {
+    "kc1_risk_gate": {
+     "state": "FAILED",
+     "value": -0.8595354807826429,
+     "threshold": -0.1387572469166416,
+     "reason": "comparator return-per-maxDD -0.1388 is non-positive, so \u00a76 compares by DIFFERENCE (addendum 130): strategy -0.8595 vs comparator -0.1388. The ratio 6.1945 is recorded and is NOT the comparison; the 1.",
+     "comparison": ">",
+     "branch": "sign_crossed",
+     "scale": "return_over_maxdd",
+     "replays": true,
+     "head_value": 6.194526771628791,
+     "head_threshold": 1.0,
+     "head_replays_to": "PASSED",
+     "head_disagrees": true
+    },
+    "kc2_return_floor": {
+     "state": "FAILED",
+     "value": -0.1852361009413821,
+     "threshold": 0.0,
+     "reason": "comparator total return -0.0211 is negative, so \u00a76's ratified negative arm asks only that the strategy not lose money: -0.1852 >= 0. The ratio 8.7873 is recorded and is NOT the comparison",
+     "comparison": ">=",
+     "branch": "sign_crossed",
+     "scale": "return",
+     "replays": true,
+     "head_value": 8.78730532473115,
+     "head_threshold": 0.5,
+     "head_replays_to": "PASSED",
+     "head_disagrees": true
+    },
+    "kc3_fragility": {
+     "state": "FAILED",
+     "value": -0.8903660878474059,
+     "threshold": -0.1387572469166416,
+     "reason": "with the largest avoided drawdown restored, return-per-maxDD -0.8904 against the comparator's -0.1388",
+     "comparison": ">=",
+     "branch": "restored",
+     "scale": "return_over_maxdd",
+     "replays": true
+    },
+    "regime_lag": {
+     "state": "PASSED",
+     "value": 0.0,
+     "threshold": 5.0,
+     "reason": "median lag 0.0 vs hold 5.0",
+     "comparison": "<",
+     "branch": "median_lag",
+     "scale": "bars",
+     "replays": true
+    },
+    "sample_sufficiency": {
+     "state": "FAILED",
+     "value": 900.0,
+     "threshold": 2300.0,
+     "reason": "900 observations against a MinTRL of 2300",
+     "comparison": ">=",
+     "branch": "mintrl",
+     "scale": "observations",
+     "replays": true
+    },
+    "parameter_plateau": {
+     "state": "PASSED",
+     "value": null,
+     "threshold": null,
+     "reason": "the plateau verdict is a grid shape, not one comparison",
+     "comparison": null,
+     "branch": "grid_shape",
+     "scale": "",
+     "replays": null
+    }
+   }
+  }
+ ],
+ "arms": {
+  "ratio": 18,
+  "sign_crossed": 15
+ },
+ "publisher": {
+  "kc1_risk_gate": {
+   "with_values": 18,
+   "no_values": 0,
+   "pass_now": 0,
+   "pass_looser": 0,
+   "pass_tighter": 0,
+   "step": 0.05,
+   "unit": "0.05 of the risk ratio",
+   "cmp": ">",
+   "step_absent": 15,
+   "legacy": 0,
+   "step_scale": "ratio"
+  },
+  "kc2_return_floor": {
+   "with_values": 18,
+   "no_values": 0,
+   "pass_now": 0,
+   "pass_looser": 0,
+   "pass_tighter": 0,
+   "step": 0.05,
+   "unit": "0.05 of the return ratio",
+   "cmp": ">",
+   "step_absent": 15,
+   "legacy": 0,
+   "step_scale": "ratio"
+  }
+ },
+ "cells_run": 33,
+ "unreadable_under_head": 29,
+ "kc_pairs": 66,
+ "breaches": [],
+ "verdict": "GREEN"
+}
