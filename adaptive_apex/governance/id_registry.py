@@ -709,6 +709,8 @@ CL_DISPOSITION: dict = {
     "59": "CR-PIT-REPLAY",
     # the station-1 control: built (addenda 550, 564, 568, 569), closed 2026-10-05
     "89": FOLDED_DONE,
+    # concurrent appends tear and lose rows (addendum 582's break test)
+    "100": "HC-APPEND-ATOMIC",
 }
 
 

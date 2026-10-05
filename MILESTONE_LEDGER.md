@@ -68044,3 +68044,5 @@ A1 applies to every store in the estate that two PROCESSES append to: `MILESTONE
 RULINGS: none; nothing built.
 
 FILES. New: `scripts/mc_two_log_register.py`, `artifacts/mc_two_log_register.json`.
+
+*Dated note, 2026-10-05, same act — the quote the citation check asks for, and a process fault owned.* The fold's order-independence rests on one line of `scripts/mc_two_log_register.py`: *"nothing compares timestamps across logs — only instance numbers."* The reader's tail rule is *"an append in flight: skip, read next time"*. This entry was first committed (e9eec58) with two checks RED — the fault-fold ratchet and this citation check — because the shell chain ran the commit after the checks without gating on them; the same failure as the 2026-09-22 piped-exit note in CLAUDE.md. Fixed in the next commit: CL-100 folded into register row `I53 HC-APPEND-ATOMIC` (`CL_DISPOSITION["100"]`), the baseline untouched; this quote added.
