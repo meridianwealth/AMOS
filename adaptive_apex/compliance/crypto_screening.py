@@ -159,16 +159,77 @@ class Section8Assessment:
     shadow_only: bool
 
 
-def normalise(venue_code: str) -> str:
-    """Kraken's code -> §8's plain asset name. Unknown codes pass through.
+#: `G34 CP-SYMBOL-NS` (2026-10-04). The ONE quote currency and the ONE
+#: vendor suffix that crypto pair spellings carry in this estate, **measured
+#: rather than assumed**: across `config/instrument_universe.yaml`, the
+#: synced and discovered files and `data/prospecting/targeting_table.json`,
+#: 1,314 pair spellings carry the quote `USD` and **no other quote appears at
+#: all**; 606 carry the vendor suffix `.CC` and 708 carry none.
+#:
+#: **DECLARED SETS, for the same reason `KRAKEN_LEGACY_CODES` is a map rather
+#: than a strip-the-X rule.** A generic "drop everything after the dash"
+#: would rewrite a future asset whose own ticker contains one, and a generic
+#: vendor-suffix strip would let an EQUITY spelling into the §8 CRYPTO
+#: screen — `.US`, `.KO`, `.CO` and `.TO` are deliberately absent, so
+#: `AMD.US` reaches the group lookup as itself and is refused there.
+SECTION8_QUOTE_CURRENCIES = ("USD",)
+SECTION8_VENDOR_SUFFIXES = (".CC",)
 
-    Pass-through is deliberate: an unmapped code must arrive at the group
-    lookup as itself and fail there with `AssetNotCoveredBySection8`, rather
-    than being mangled here into something that happens to match.
+
+def normalise(venue_code: str) -> str:
+    """A pair spelling or venue code -> §8's plain asset name.
+
+    Accepts every spelling this estate actually holds a crypto asset in, so
+    the screen answers the same question whichever namespace the caller came
+    from: `ETH`, `ETH-USD`, `ETH-USD.CC`, and Kraken's own `XETH`.
+
+    **WHY THIS WAS NEEDED (`G34 CP-SYMBOL-NS`, 2026-10-04).** Until this
+    date `assess("ETH-USD")` raised `AssetNotCoveredBySection8` while
+    `assess("ETH")` returned a full Group A assessment — the same
+    vendor-versus-venue namespace split that made the creation judge miss 110
+    of 148 published cost blocks, in a third place. A caller holding the
+    spelling every config file uses got "no interim treatment exists" for an
+    asset §8 names.
+
+    THE ORDER, AND IT MATTERS
+    ==========================
+    Vendor suffix, then quote currency, then the legacy map — so Kraken's own
+    code survives both strips: `XETH-USD.CC` -> `XETH-USD` -> `XETH` -> `ETH`.
+
+    **STRIPPING CANNOT TURN AN UNKNOWN ASSET INTO A KNOWN ONE**, which is the
+    one direction this module forbids, and three properties hold it:
+
+    * Only the declared quote and suffix are removed. The BASE TICKER is left
+      exactly as it came, so it must still appear in a named §8 set or the
+      group lookup refuses it.
+    * **A derivative or wrapped form never collapses onto its underlying.**
+      `WETH-USD` normalises to `WETH`, not `ETH`, and `ETH3L-USD` to
+      `ETH3L` — both refused, which is correct: §8's own conditions put
+      wrapping and leveraged tokens outside the ring fence, so silently
+      reading them as the underlying is the exact failure to avoid.
+    * **No collision is possible among the named assets**, verified rather
+      than argued: all 54 named assets are bare tickers, and not one contains
+      a dash, a dot or the letters `USD`, so no two can normalise together
+      and no name can be shortened by either strip.
+
+    A strip is applied only where it leaves a non-empty remainder, so `USD`
+    alone stays `USD` and is refused rather than becoming nothing.
     """
     if not str(venue_code or "").strip():
         raise Section8Misuse("empty asset code")
     code = venue_code.strip().upper()
+
+    for suffix in SECTION8_VENDOR_SUFFIXES:
+        if code.endswith(suffix) and len(code) > len(suffix):
+            code = code[:-len(suffix)]
+            break
+
+    for quote in SECTION8_QUOTE_CURRENCIES:
+        tail = "-" + quote
+        if code.endswith(tail) and len(code) > len(tail):
+            code = code[:-len(tail)]
+            break
+
     return KRAKEN_LEGACY_CODES.get(code, code)
 
 
