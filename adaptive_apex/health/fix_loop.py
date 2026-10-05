@@ -84,7 +84,10 @@ QUEUE_BASENAME = "fix_queue.json"
 ROWS_BASENAME = "fix_queue_register_rows.md"
 
 CHECKER_VERBS = ("opened", "reopened", "closed")
-AGENT_VERBS = ("taken", "proved", "recorded")
+AGENT_VERBS = ("taken", "diagnosed", "contracted", "proved", "recorded")
+#: R-JUDGE (addendum 587): `diagnosed` names the gap (fault class + locus +
+#: the differential), `contracted` is the falsifiable fix contract written
+#: BEFORE the fix; both are preconditions of `proved` (fix_judgement.py).
 QUIET_DAYS = 3          # = receipt_findings.AMBER_PERSISTENCE_DAYS (derived)
 UNTAKEN_DAYS = 7        # a priori: the weekly heavy cadence
 WIP_CAP = 8             # the work-order queue's ruled WIP cap
@@ -137,8 +140,8 @@ def fold(checker_events: List[dict], agent_events: List[dict]) -> Dict[str, dict
 
     def _row(rid):
         return rows.setdefault(rid, {"row": rid, "instance": 0, "opened_on": {}, "closed": {},
-                                     "taken": {}, "proved": {}, "recorded": {}, "meta": {},
-                                     "violations": []})
+                                     "taken": {}, "diagnosed": {}, "contracted": {}, "proved": {},
+                                     "recorded": {}, "meta": {}, "violations": []})
     for e in checker_events:
         r = _row(e.get("row"))
         v, inst = e.get("verb"), int(e.get("inst") or 0)
@@ -158,7 +161,7 @@ def fold(checker_events: List[dict], agent_events: List[dict]) -> Dict[str, dict
         if e.get("who") != "agent" or v not in AGENT_VERBS:
             r["violations"].append(f"{e.get('who')} may not write {v} in the agent's log")
             continue
-        r[v][inst] = {k: e.get(k) for k in ("on", "plant", "twin", "commit", "addendum", "note")}
+        r[v][inst] = {k: val for k, val in e.items() if k not in ("row", "who", "verb", "inst")}
     for r in rows.values():
         cur = r["instance"]
         if cur == 0:
@@ -347,6 +350,10 @@ def checker_step(run_on: str, health_root: str, write: bool = True) -> Tuple[Lis
     rows = fold(_rows(cp) if write else _rows(cp) + events, _rows(ap))
     q = queue(rows, run_on)
     receipts = inspect(rows, q, run_on, det)
+    # R-JUDGE (addendum 587): the judgement audit — contracts scored at
+    # closure, the blind reads' verdicts, the drift detector, the drill audit
+    from .fix_judgement import judgement_receipts
+    receipts += judgement_receipts(rows, q, run_on, det, health_root, events)
     rec = {"run_on": run_on, "events": len(events),
            "opened": sum(1 for e in events if e["verb"] in ("opened", "reopened")),
            "closed": sum(1 for e in events if e["verb"] == "closed"),
@@ -451,6 +458,8 @@ def agent_event(health_root: str, *, row: str, verb: str, on: str, **fields) -> 
     if r is None or r["state"] in ("CLOSED", "CLOSED_WITHOUT_PROOF", "UNKNOWN"):
         raise ValueError(f"{row} is not a live row in the queue (state "
                          f"{r['state'] if r else 'absent'}); only the checker opens rows")
+    from .fix_judgement import check_agent_event
+    check_agent_event(health_root, rows, r, verb, on, fields)   # raises ValueError with the reasons
     e = {"row": row, "who": "agent", "verb": verb, "inst": r["instance"], "on": on}
     e.update({k: v for k, v in fields.items() if v is not None})
     _cp, ap = loop_paths(health_root)

@@ -46,3 +46,7 @@ data/cache/
 
 # Playwright scratch (last-run pointer); the gate evidence lives in the charter repo
 test-results/
+
+# locked_append.py sidecars (I53, 2026-10-05): one per locked store, never committed
+*.jsonl.lock
+*.md.lock

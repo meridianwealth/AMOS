@@ -48,6 +48,53 @@ def _state(h):
     return rows["FX-CAP-x"]
 
 
+NOTE_TEXT = """# R-test
+
+## Route
+`a.py` says "x" (file and quote).
+
+## Differential
+Gap A or gap B; the store separates them.
+
+## Pre-mortem
+Assume it failed: the locus was wrong.
+
+## Gap
+What is missing, and what runs today.
+
+## Reconciliation
+Code, vault and research agree.
+
+## Classification
+Inside the delegation interval.
+
+| Grade | Source |
+|---|---|
+| A | Someone 2019 |
+Measured on this tree: 3 of 9.
+`scripts/mc_x.py` over 4,000 worlds.
+**Agreement:** the legs agree on the mechanism.
+"""
+
+
+def _drill(h, tmp_path, on="2026-10-01", reader=True):
+    """The ratified drill up to the proof (addendum 587): diagnosis with an
+    alternative, the contract, a conforming note, an agreeing blind read."""
+    fl.agent_event(str(h), row="FX-CAP-x", verb="diagnosed", on=on, klass="K06",
+                   locus="data/x.jsonl", gap="the verdict is stored beside a value that no longer reproduces it",
+                   alternatives=["a stale input feeding the verdict"])
+    fl.agent_event(str(h), row="FX-CAP-x", verb="contracted", on=on, quiet=["Q9.C1"],
+                   unmoved=["Q8.never"], by="2026-10-30")
+    if reader:
+        from adaptive_apex.health.fix_judgement import reader_event
+        reader_event(str(h), row="FX-CAP-x", on=on, klass="K06", locus="data/x.jsonl",
+                     gap="independently: the stored verdict and its value disagree",
+                     perspective="store", reader_id="reader-1")
+    note = tmp_path / "R-test.md"
+    note.write_text(NOTE_TEXT, encoding="utf-8")
+    return str(note)
+
+
 # ------------------------------------------------------------------ the fold
 
 def test_the_fold_is_order_independent_and_enforces_each_sides_verbs():
@@ -117,7 +164,9 @@ def test_the_full_loop_take_prove_and_the_checker_closes_with_proof(tmp_path):
     _night(h, "2026-10-01", "AMBER")
     fl.checker_step("2026-10-01", str(h))
     fl.agent_event(str(h), row="FX-CAP-x", verb="taken", on="2026-10-01")
-    fl.agent_event(str(h), row="FX-CAP-x", verb="proved", on="2026-10-01", plant="t::a", twin="t::b")
+    note = _drill(h, tmp_path)
+    fl.agent_event(str(h), row="FX-CAP-x", verb="proved", on="2026-10-01", plant="t::a", twin="t::b",
+                   note=note)
     assert _state(h)["state"] == "PROVED_AWAITING_CHECKER"   # the agent's word is not the close
     with pytest.raises(ValueError, match="verbs"):
         fl.agent_event(str(h), row="FX-CAP-x", verb="closed", on="2026-10-01")
@@ -135,14 +184,16 @@ def test_claimed_fixed_still_firing_is_amber_and_its_quiet_twin_green(tmp_path):
     h = _root(tmp_path)
     _night(h, "2026-10-01", "AMBER")
     fl.checker_step("2026-10-01", str(h))
-    fl.agent_event(str(h), row="FX-CAP-x", verb="proved", on="2026-10-01", plant="a", twin="b")
+    fl.agent_event(str(h), row="FX-CAP-x", verb="proved", on="2026-10-01", plant="a", twin="b",
+                   note=_drill(h, tmp_path))
     _night(h, "2026-10-02", "RED")
     rs = {r.question_id: r for r in fl.checker_step("2026-10-02", str(h))[0]}
     assert rs["HC.fixloop.claimed"].outcome == "AMBER" and "FX-CAP-x" in rs["HC.fixloop.claimed"].detail
     h2 = _root(tmp_path / "twin")
     _night(h2, "2026-10-01", "AMBER")
     fl.checker_step("2026-10-01", str(h2))
-    fl.agent_event(str(h2), row="FX-CAP-x", verb="proved", on="2026-10-01", plant="a", twin="b")
+    fl.agent_event(str(h2), row="FX-CAP-x", verb="proved", on="2026-10-01", plant="a", twin="b",
+                   note=_drill(h2, tmp_path / "twin"))
     _night(h2, "2026-10-02", "GREEN")
     rs = {r.question_id: r for r in fl.checker_step("2026-10-02", str(h2))[0]}
     assert rs["HC.fixloop.claimed"].outcome == "GREEN"
@@ -181,10 +232,11 @@ def test_the_cli_refuses_a_proof_that_is_not_two_passing_tests(tmp_path, monkeyp
     _night(h, "2026-10-01", "AMBER")
     fl.checker_step("2026-10-01", str(h))
     monkeypatch.setattr(cli, "HEALTH", str(h))
-    assert cli.main(["prove", "FX-CAP-x", "--plant", "t::a", "--twin", "t::a"]) == 2
+    note = _drill(h, tmp_path)
+    assert cli.main(["prove", "FX-CAP-x", "--plant", "t::a", "--twin", "t::a", "--note", note]) == 2
     monkeypatch.setattr(cli, "_pytest", lambda node: node != "t::fails")
-    assert cli.main(["prove", "FX-CAP-x", "--plant", "t::fails", "--twin", "t::b"]) == 2
+    assert cli.main(["prove", "FX-CAP-x", "--plant", "t::fails", "--twin", "t::b", "--note", note]) == 2
     assert _state(h)["state"] == "OPEN"
-    assert cli.main(["prove", "FX-CAP-x", "--plant", "t::a", "--twin", "t::b"]) == 0
+    assert cli.main(["prove", "FX-CAP-x", "--plant", "t::a", "--twin", "t::b", "--note", note]) == 0
     assert _state(h)["state"] == "PROVED_AWAITING_CHECKER"
     assert cli.main(["record", "FX-CAP-x", "--commit", "0000000000000000000000000000000000000000"]) == 2

@@ -84,6 +84,7 @@ P_SELF = 0.1
 DIFF_CUT = 0.25
 CANARY_SHARE, CANARY_WINDOW, CANARY_BOUND = 0.10, 30, 0.85
 BLIND_COST, BLIND_FALSE = 0.3, 0.08
+CANARY_COST = 1.0
 
 
 def run(policy, rows, seed, perfect=False, rho_one=False):
@@ -92,9 +93,12 @@ def run(policy, rows, seed, perfect=False, rho_one=False):
     cost = 0.0
     canary_hist = []
     adaptive_blind = False
-    v2 = policy in ("COMBINED_V2", "COMBINED_V3")
+    v2 = policy in ("COMBINED_V2", "COMBINED_V3", "COMBINED_V4")
     v3 = policy == "COMBINED_V3"
     cusum, p0, on_until = 0.0, None, -1
+    v4 = policy == "COMBINED_V4"
+    obs = []                      # V4: per real row, was an error OBSERVED (blind disagreement or broken contract)
+    base4 = None
     bound = CANARY_BOUND
     calibrated = not v2
     drift_at = rows // 2
@@ -102,12 +106,12 @@ def run(policy, rows, seed, perfect=False, rho_one=False):
     for i in range(rows):
         mult = DRIFT if i >= drift_at else 1.0
         rR, rM = (0.0, 0.0) if perfect else (R_R * mult, R_M * mult)
-        diff = policy in ("COMBINED", "COMBINED_V2", "COMBINED_V3")
+        diff = policy in ("COMBINED", "COMBINED_V2", "COMBINED_V3", "COMBINED_V4")
         if diff:
             rR, rM = rR * (1 - DIFF_CUT), rM * (1 - DIFF_CUT)
         # canaries: a share of the queue has a known answer
         if policy in ("COMBINED", "COMBINED_V2", "COMBINED_V3") and rng.random() < CANARY_SHARE:
-            cost += 1.0
+            cost += CANARY_COST
             ok = rng.random() >= (rR + rM)
             canary_hist.append(ok)
             if v3:
@@ -145,20 +149,22 @@ def run(policy, rows, seed, perfect=False, rho_one=False):
         cost += 1.0
         u = rng.random()
         kind = "R" if u < rR else ("M" if u < rR + rM else None)
-        blind_here = policy == "BLIND_ALL" or (policy in ("COMBINED", "COMBINED_V2", "COMBINED_V3") and (rng.random() < 0.25 or adaptive_blind))
+        blind_here = policy == "BLIND_ALL" or (policy in ("COMBINED", "COMBINED_V2", "COMBINED_V3", "COMBINED_V4") and (rng.random() < 0.25 or adaptive_blind))
         detected = False
         if kind:
             if policy == "SELF" and rng.random() < P_SELF:
                 detected = True
-            if policy in ("PREDICT", "COMBINED", "COMBINED_V2", "COMBINED_V3") and rng.random() < P_PRED[kind]:
+            if policy in ("PREDICT", "COMBINED", "COMBINED_V2", "COMBINED_V3", "COMBINED_V4") and rng.random() < P_PRED[kind]:
                 detected = True
             if blind_here:
                 rho = 1.0 if rho_one else RHO_BLIND[kind]
                 if rng.random() >= rho:
                     detected = True
+        false_dis = False
         if blind_here:
             cost += BLIND_COST
             if not kind and rng.random() < BLIND_FALSE:
+                false_dis = True
                 if v2:
                     # a THIRD independent reader breaks the tie; only a
                     # disagreement that survives it reaches the owner
@@ -167,6 +173,24 @@ def run(policy, rows, seed, perfect=False, rho_one=False):
                         sitting += 1
                 else:
                     sitting += 1              # a false disagreement goes to the owner
+        if v4:
+            # no sealed canaries (they cannot be blind in a live estate): the
+            # drift signal is what REAL rows reveal — a blind disagreement now,
+            # a broken contract at closure. Baseline and bound DERIVED from the
+            # first 300 rows (baseline + 2 s.e. of a 150-row window).
+            obs.append(1 if (detected or false_dis) else 0)
+            if base4 is None and len(obs) >= 300:
+                base4 = sum(obs) / len(obs)
+            if base4 is not None:
+                w = obs[-150:]
+                rate = sum(w) / len(w)
+                bound4 = base4 + 2 * (base4 * (1 - base4) / 150) ** 0.5
+                if rate > bound4 and not adaptive_blind:
+                    adaptive_blind = True
+                    if i >= drift_at and drift_seen_at is None:
+                        drift_seen_at = i - drift_at
+                elif rate < base4 and adaptive_blind:          # no hindsight: the detector never knows drift_at
+                    adaptive_blind = False
         if kind:
             if detected:
                 caught += 1
@@ -185,8 +209,16 @@ def main() -> int:
     ap.add_argument("--rows", type=int, default=4000)
     ap.add_argument("--plant-perfect-agent", action="store_true")
     ap.add_argument("--plant-blind-correlated", action="store_true")
+    ap.add_argument("--canary-share", type=float, default=None,
+                    help="canaries per queue draw (default CANARY_SHARE)")
+    ap.add_argument("--canary-cost", type=float, default=1.0,
+                    help="a canary's cost in row-days (1.0 = a full row; a diagnosis-only canary is less)")
     args = ap.parse_args()
-    pols = ["PRESENCE", "SELF", "PREDICT", "BLIND_ALL", "COMBINED", "COMBINED_V2", "COMBINED_V3"]
+    global CANARY_SHARE, CANARY_COST
+    if args.canary_share is not None:
+        CANARY_SHARE = args.canary_share
+    CANARY_COST = args.canary_cost
+    pols = ["PRESENCE", "SELF", "PREDICT", "BLIND_ALL", "COMBINED", "COMBINED_V2", "COMBINED_V3", "COMBINED_V4"]
     out = {p: run(p, args.rows, args.seed, args.plant_perfect_agent, args.plant_blind_correlated) for p in pols}
     print(f"seed {args.seed}; {args.rows} rows; agent drifts x{DRIFT} at row {args.rows // 2}")
     print(f"{'policy':10} {'caught_at_audit':>16} {'stood':>7} {'share_caught':>13} {'owner_items':>12} {'agent_days':>11} {'drift_seen':>11}")

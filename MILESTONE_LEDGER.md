@@ -70361,3 +70361,280 @@ canary share (5).
 
 FILES. New: `research/R-JUDGE-audit.md`, `scripts/mc_judgement_audit.py`,
 `artifacts/mc_judgement_audit.json`.
+## Addendum 587 — RATIFIED AND BUILT: the judgement audit (`I55 HC-JUDGEMENT-AUDIT`) and the drill as the register's default — the four mechanisms of addendum 586 in code, the sealed canaries break-tested and DROPPED for an honest real-row drift detector, and `FIX_DRILL.md` as the one copy every pointer names (2026-10-05)
+
+### 1. THE RATIFICATION, VERBATIM
+
+> "okay fold these in with my ratification and start building it. build it in
+> one shot and solve any decisions with research, two way ratchet and
+> breaktesting."
+
+Read as ratifying addendum 586's (1)–(4) — the fix contract, the differential
+and pre-mortem, the canary rows, the blind re-derivation with a third reader —
+and addendum 585's delivery proposals they depend on (one canonical drill, the
+register banner, the tool refusing a missing artefact, the checker auditing the
+record). The one decision left to research was the canary share.
+
+### 2. DECISIONS MADE BY RESEARCH AND BREAK TEST (research/R-JUDGE-audit.md §7)
+
+**The canary share → the canary DROPPED.** A diagnosis-only canary costs ~0.1
+of a row, so one per real row would notice drift within 2–43 rows. The
+break test then broke the canary: a planted fault lives in a COPY of the
+estate, so an agent reading the live estate can tell it from a real fault, and
+a canary built from a past real fault has its answer in the fault log — no
+blindness is possible here, and a non-blind canary measures exam behaviour, not
+judgement. By the instruction's own rule ("drop the fix if it can't be made
+honest") it was dropped, and replaced by **drift from REAL rows** (Gama et al.
+2014, A): the observed error rate — a blind disagreement now, a broken contract
+at closure — against a bound derived from its own baseline.
+`scripts/mc_judgement_audit.py` V4, five seeds, hindsight removed: **77–84% of
+wrong judgements caught at the audit (from 0%), 9–23 owner items in 4,000
+rows, +28–39% agent-days**.
+
+### 3. WHAT WAS BUILT
+
+- `adaptive_apex/health/fix_judgement.py` — new: the drill-note check (three
+  legs + Agreement via `r24_conformance`, and six required sections: Route,
+  Differential, Pre-mortem, Gap, Reconciliation, Classification); the blind
+  reader's log (one file per writer) with distinct reader and perspective
+  (`consumer`, `store`, `ruling` — R4's steps 4–6), the mechanical agreement
+  rule (same class, same locus), the verdict AGREED / AWAITING_READ /
+  AWAITING_THIRD / SITTING; contract scoring at closure; the drift detector
+  (baseline 30 observed judgements, a priori; UNMEASURED until then); the
+  drill audit. Four receipts: `HC.fixloop.contract`, `.blind`, `.drift`,
+  `.drill`, registered under H68 as I55.
+- `adaptive_apex/health/fix_loop.py` — two new agent verbs, `diagnosed` and
+  `contracted`; every agent event checked by `fix_judgement.check_agent_event`
+  before it is written, so `proved` is REFUSED without the diagnosis (with an
+  alternative), the contract, a conforming note and, on the top quarter or in
+  drift, an agreeing blind read.
+- `scripts/fix_loop.py` — `pack` (the evidence pack, no diagnosis in it),
+  `diagnose`, `contract`, `read` (the reader's verb), `prove --note`.
+- `FIX_DRILL.md` — new, at the repo root: the 23-step drill, the one copy; the
+  handover's drill table replaced by a dated pointer; a pause-point banner at
+  the TOP of vault `05-build/open-items.md` and its stale "Start at A01" struck
+  with a dated note; a pointer row appended to `CLAUDE.md`.
+
+### 4. PROOF
+
+`tests/test_fix_judgement.py` (9, two-way): a diagnosis without an
+alternative refused and with one admitted; a note missing one section named;
+a contract needing a diagnosis, a must-not-move set and a date; a contract
+BROKEN when a must-not-move receipt fires — the row CLOSED and the contract
+still AMBER — and its kept twin GREEN; the proof waiting on the blind read, a
+double disagreement to the sitting, an agreeing second reader admitted;
+readers distinct in identity and perspective and never the builder; the top
+quarter and drift requirement; drift UNMEASURED below baseline, AMBER on a
+rise, GREEN steady; the drill audit AMBER on a bare `recorded` and GREEN on a
+full row. `tests/test_fix_loop.py` — 8 collected before and after; three
+tests updated by function identity to follow the ratified drill. Live dry run:
+17 of 69 engineering rows need a blind read; drift UNMEASURED (0 of 30).
+
+RULINGS: Hussain's ratification recorded (§1); the canary share resolved by
+dropping the canary (§2), provisional for his confirm.
+
+FILES. New: `adaptive_apex/health/fix_judgement.py`, `FIX_DRILL.md`,
+`tests/test_fix_judgement.py`. Edited: `adaptive_apex/health/fix_loop.py`,
+`scripts/fix_loop.py`, `adaptive_apex/health/detector_changes.py` (I55),
+`scripts/mc_judgement_audit.py` (canary cost/share, V4),
+`tests/test_fix_loop.py`, `HANDOVER_2026-10-05_fix_loop_agent.md` (pointer),
+`CLAUDE.md` (dated pointer row), `amos_health_checker_v10.yaml`,
+`research/R-JUDGE-audit.md` (§7); vault `05-build/open-items.md` (banner, I55).
+## Addendum 588 — THE FAULT-LOG FOLD'S FOURTH CLUSTER, L04 `CR-BARCLOSE-OWNER` (CL-62, CL-83): the ingest path never asked whether a bar had closed, and **0 of 3,087 cache sidecars could carry the answer** — so R-TB-3 and R-TB-4, both ratified 2026-08-14, were not unenforced on the cache but INAPPLICABLE to it (2026-10-05)
+
+### 1. THE CLUSTER, AND WHY IT IS ONE MECHANISM
+
+CL-62 (the daily cache holds the fetch day's open candle) and CL-83 (the
+intraday cache holds the open kline) share ONE owner module —
+`adaptive_apex/data_vendors/market_data.py` — and ONE gap: no fetch or cache
+path tests whether the vendor's last bar had closed, so it is appended like
+any other and consumed as a close. CL-83's own cell says as much: *"CL-62 for
+daily series, here for one-hour and fifteen-minute"*, and *"no — CL-62's clock
+ruling covers it"*. Station 2's rule is the Where cell's owner module plus the
+gap the row names, and both rows give the same pair.
+
+**CL-72 was considered and NOT folded.** It is the estate-wide convention row
+(origin time versus observed time) and names four owner modules; its
+`market_data` clause is this cluster, its `live_kraken_adapter` and
+`data_integrity` clauses are not. Folding it would have claimed a closure for
+two consumers nothing here touches. It is named as an L05 candidate instead.
+
+### 2. STATION 1 — RE-VERIFIED, AND RESTATED FOR THE FOURTH TIME IN FOUR CLUSTERS
+
+`scripts/measure_barclose.py` over the live cache (`artifacts/measure_barclose.json`):
+
+| what | the row's figure | measured 2026-10-05 |
+|---|---|---|
+| daily series ending on the fetch day | 154 of 1,059 | **234 of 1,193** |
+| by suffix | 82 `.FOREX`, 67 `.CC`, 4 `.AU`, 1 `.KO` | **127 `.FOREX`, 83 `.CC`, 21 `.HK`, 3 `.AU`** |
+| of those, PROVABLY open when written | "149 of the 154" | **83** — the rest UNDETERMINED |
+| intraday files with an open tail | 226 of 269 Binance 1h | **452 of 538** Binance (1h+15m); **4 of 1,356** EODHD |
+| cache sidecars meeting `provenance._REQUIRED` | not measured | **0 of 3,087** |
+
+**CL-62's strongest number is not reproducible, and the reason is the
+finding.** *"149 of the 154 are open candles"* reads as 97% established.
+Tested against each venue's own session close, only **83 are provable** —
+every one of them `.CC`, where Kraken is always open and the UTC grid settles
+it. **151 are UNDETERMINED because the estate registers no session calendar
+for `.FOREX`, `.HK` or `.AU`**: `adaptive_apex/runtime/session_calendar.py` holds exactly
+`ibkr`, `kraken` and `lse`, and refuses a venue it does not know rather than
+guessing OPEN. The risk the row names is real; the figure it quotes was not
+checkable with what the estate owns.
+
+Two sites neither row names: **`get_daily_ohlcv`** (134 series, same path,
+absent from CL-62's Where cell) and **the EODHD intraday branch** (absent from
+CL-83's, which names Binance only). A third grain neither names:
+**`to_weekly` emits the partial final week** on **139 of 1,059** daily series
+— latent, because it has no caller outside its own module, and recorded as
+latent rather than inflated.
+
+### 3. STATION 4 — THE RULING WAS ALREADY GIVEN, TWICE, ON THE SAME DAY
+
+CL-62 carries **YES — which clock closes a bar (venue session vs UTC midnight
+vs wall clock)**. R2 says search the record before raising a ruling. The
+record answers it:
+
+* **R-TB-3** (`adaptive_apex/series/alignment.py`, ratified 2026-08-14) settles the clock by
+  refusing to answer it estate-wide: *"Which moment the stamp denotes is a
+  property of the source, so `SeriesProvenance` carries
+  `timestamp_convention` and this module refuses to guess."*
+* **R-TB-4** (`adaptive_apex/governance/ruling_register.py`, same day): *"Completeness is
+  declared, not inferred. … Bars beyond it are declared incomplete and must
+  not be consumed … A consumer that ignores the marker is the defect."*
+* The undetermined case was settled the same day in this ledger: *"declining
+  to consume a bar whose completeness cannot be established is R-TB-1's
+  posture expressed as the only value this field can carry."*
+
+**So nothing was newly ruled here**, and the row's flag is RESTATED to
+*already ruled*. What the measurement found instead is that the rules could
+not reach the cache at all: **0 of 3,087 sidecars carry nine of the ten fields
+`adaptive_apex/series/provenance.py` `_REQUIRED` names** (only `symbol`). R-TB-3 and R-TB-4
+were INAPPLICABLE to every series the estate judges, which is a different and
+worse condition than unenforced.
+
+### 4. STATION 5 — RESEARCH, THREE LEGS, AND A CONTRARY SOURCE THAT CHANGED THE DESIGN
+
+`research/R-CL62-83-barclose.md`. Leg 1 is the measurement above plus the two
+rulings. Leg 2 is graded, and the honest grades matter: **A** OpenTelemetry's
+log data model (`Timestamp` = *"the time at the source"* beside
+`ObservedTimestamp` = *"Time when the event was observed by the collection
+system"*, the observer's clock a fallback that announces itself); **A**
+Bańbura, Giannone & Reichlin (ECB WP 1275), **arguing the other way** —
+*"We define nowcasting as the prediction of the present"*, the *"'jagged' or
+'ragged' edge"* is the normal condition, and *"the timeliness of data matters,
+that is the exploitation of early releases leads to improvement in the nowcast
+accuracy"*; **B** Daniel, Sornette & Wöhrmann (arXiv:0810.1922), graded B and
+not A because this session could not place it in a peer-reviewed journal of
+record, sizing a filtration breach at *"up to 8% annum"* with *"a gross
+overestimation of performance metrics such as the Sharpe ratio"*; **B**
+Fowler on bitemporal history; **A** the Binance Spot REST docs, which
+document index 0 as **"Open time"** and index 6 as **"Close time"**.
+Snodgrass is CITED AND NOT QUOTED — the published PDF's font encoding
+defeated text extraction and no verbatim sentence is claimed.
+
+**The contrary source is right and the design changed because of it.**
+Nowcasting is correct for the LIVE path — at 14:00 the partial day is the best
+information in existence — and the estate's ruled posture is correct for the
+FITTING path, where scoring a signal against a close that had not happened is
+Daniel–Sornette's breach on the very statistic §43 G6-2 defines edge by. Both
+literatures converge on the same mechanism: **declare and expose, never
+silently use and never silently drop.** That is also what R-TB-4's
+`TailExclusion` already does.
+
+### 5. STATION 6 — BREAK-TESTED BEFORE THE ROW
+
+`scripts/mc_barclose.py` (4,000 worlds × 3 seeds, `artifacts/mc_barclose.json`):
+**7 invariants PASS, 5 plants RED, and 4 break tests run FIRST** — because two
+invariants of this programme's own making have been FALSE (L02's I2, L03's
+first span check) and a false invariant hides defects rather than finding
+them. The break tests attacked the short form of I3 (*"a bar dated the
+observation day is open"* — FALSE after the venue closes), the boundary case
+R-TB-3 clause 2 governs (a bar closing EXACTLY at the moment is admissible),
+I4 against a seven-year-old series (still withheld — the gap is evidence, not
+time, and that COST is stated), and the module's own known-good world
+(nothing withheld). The plants: UNDETERMINED made permissive; the vendor's
+stated close discarded; **origin time := observed time, which is the defect
+itself**; a legacy sidecar read as fully trusted; and the off-by-one against
+R-TB-3 clause 2.
+
+**The policy arm.** On driftless random walks, a rule with NO planted edge
+that reads the open bar as a close earns an annualised Sharpe of **19.1, 19.1,
+18.9** across the three seeds, against **0.36 / 0.15 / 0.23** when the open
+bar is dropped and **0.29 / −0.18 / −0.27** when it is declared and the score
+is taken on the real close. *The construction is the worst case and says so:
+signal and fill are the same number, which is exactly what `decide at t-1,
+fill at t` becomes when both read one cached partial bar.*
+
+### 6. WHAT WAS BUILT, AND WIRED
+
+`adaptive_apex/data_vendors/bar_completeness.py` — one question, four bases,
+strongest first: `VENDOR_CLOSE_TIME` (the vendor states it; Binance index 6,
+which the fetch loop read past), `SESSION_CALENDAR` (built in the venue's own
+zone so DST moves it), `UTC_GRID` (an always-open venue has no session close),
+else `UNDETERMINED` and **the final bar is withheld** — the conservative
+reading quoted, not re-decided. Two times travel with every series,
+`origin_close` and `observed_at`; everything in the cache today was the second
+wearing the first's name.
+
+**WIRED: all four write sites in `market_data.py`** now emit the whole
+`_REQUIRED` schema, so `load_provenance`, `trusted_prefix` and
+`load_trusted_bars` work on a cache file for the first time. The returned
+series is UNCHANGED at every site. A legacy sidecar reads **UNDECLARED**,
+never trusted-all. `to_weekly` gains `drop_partial_week` and
+`partial_final_week`, with the default deliberately unmoved.
+
+Two defects were found by building rather than by reading, and both are in the
+code: the basis was first computed in a second pass that asked
+`date.today()`, which is a wall-clock read in a decision path and would have
+made the same inputs answer differently at different times — the close and its
+basis are now returned together by one function; and the determinism test that
+caught it was itself first written as a SUBSTRING check, which fired on the
+docstring explaining the rule and would have missed
+`getattr(date, "today")()` — it reads the syntax tree now.
+
+### 7. CHECKED BEFORE ADOPTING
+
+No reused holdout, no hindsight labels, no uncounted trial, no cost change, no
+gate or threshold added or moved. No settled ruling re-opened — R-TB-3 and
+R-TB-4 are IMPLEMENTED, not amended. No duplicate module, and the risk was
+real: `adaptive_apex/series/provenance.py` owns the schema and the reader, `adaptive_apex/series/alignment.py`
+owns visibility at decision time, `adaptive_apex/data_vendors/freshness.py`
+owns *"is the newest bar OLDER than it should be?"* — the opposite question.
+The new module owns only *"had it closed when we fetched it?"*, and calls the
+calendar and the schema rather than restating either.
+
+### 8. THE FOLD
+
+Seq row **`L04 CR-BARCLOSE-OWNER`**, tier 1, workstream creation-loop, Status
+BUILT, Order `DONE` derived from that status. `CL_DISPOSITION` gains 62 and
+83; **eleven of 103 fault ids now carry a disposition**, the folded ratchet
+rises 9 → 11 and the unfolded falls 94 → 92, both re-measured from the
+register and not typed. Dated notes at the end of both Evidence cells.
+`tools/register.py --startable` is UNCHANGED at the ten-row baseline
+(G10 G35 G36 G38 I30 I32 I51 L01 L02 Y07) — L04 is BUILT, so it is not
+startable, which is the right answer.
+
+**A BUILD MAY NOT MOVE A VERDICT IT WAS NOT AUTHORISED TO MOVE.** Three things
+are named on the row and deliberately NOT taken: (a) **no consumer is switched
+to the trusted prefix** — that re-judges every result computed on the 234
+daily and 456 intraday series; (b) **registering session calendars for
+`.FOREX`, `.HK`, `.AU` and `.KO`** would move 151 series from UNDETERMINED to
+measured, changing which bars are trusted; (c) the 3,087 legacy sidecars read
+UNDECLARED until their next fetch rewrites them, which the disposable-cache
+ruling (addendum 132) makes a matter of time rather than a migration.
+
+RULINGS: none taken and none newly raised. **One RESTATED**: CL-62's *"which
+clock closes a bar"* was already ruled on 2026-08-14 by R-TB-3 and R-TB-4 and
+is recorded as such rather than re-asked. Three decisions surfaced on the row,
+each because taking it would move a verdict.
+
+FILES. New: `adaptive_apex/data_vendors/bar_completeness.py`,
+`scripts/measure_barclose.py`, `artifacts/measure_barclose.json`,
+`scripts/mc_barclose.py`, `artifacts/mc_barclose.json`,
+`tests/test_bar_completeness.py`, `research/R-CL62-83-barclose.md`,
+`tools/fold_pending/L04_apply_fold.py`. Edited:
+`adaptive_apex/data_vendors/market_data.py` (the four write sites, the
+completeness helper, `to_weekly`), `adaptive_apex/governance/id_registry.py`
+(`CL_DISPOSITION`), `tests/test_one_register.py` (both re-measured baselines).
+Vault: `05-build/open-items.md` (the L04 row, two dated notes, the regenerated
+Order column) and `05-build/fault-build-order.md` (L04 folded, L05 named).

@@ -45,35 +45,18 @@ take another.
 
 ---
 
-## 2. THE DRILL — every row, every step, in order, each leaving an artefact
+## 2. THE DRILL — it lives in ONE place: `FIX_DRILL.md`
 
-A step without its artefact did not happen. The artefacts are what the
-checker, the pins and the sitting read; your summary is not.
-
-| # | Step | The artefact that proves it |
-|---|---|---|
-| 1 | **TAKE** the row | `$py scripts/fix_loop.py take <ROW>` |
-| 2 | **ROUTE** the defect claim through R4's seven steps, in order, before calling anything broken | the claim, with its FILE and QUOTE, in your working notes; which step answered |
-| 3 | **CHECK WHAT EXISTS** | `$py tools/capability_inventory.py --check <term>` for every noun in the fix; a Glob by newest mtime before any absence claim |
-| 4 | **NAME THE GAP** (R3): what is missing, and what the system does today in its absence | the first paragraph of the research note |
-| 5 | **CLASSIFY** against the delegation interval | if the fix touches money, a venue order, the universe or compliance, an architecture or ruling amendment, an append-only rewrite, an external send, or puts a NEW NUMBER into a decision path: **STOP — park the row for the sitting** with the evidence; do not build it |
-| 6 | **RESEARCH**, graded | `research/R-<ROW>-<slug>.md`: primary sources first; **A** peer-reviewed and replicated · **B** practitioner-measured, self-published (say what they sell) · **C** marketing or anecdote · **E** worth pre-registering. **At least one source that argues the other way.** Decide on A; let B shape; never lean on C |
-| 7 | **RECONCILE** code, vault and research | the note's reconciliation section: what runs (code), what was intended and ruled (vault), what is known to work (research); where two disagree, WHY (stale document, unbuilt intent, an overturned assumption) |
-| 8 | **MEASURE ON OUR STORES** | the note's own-measurement leg — the words "measured on this tree" or "derived from data", with the store named |
-| 9 | **PLANT FIRST** | a RED plant test (the fault) and a GREEN twin test (the same path, healthy) written BEFORE the fix; run the plant on HEAD and see it fail |
-| 10 | **SIMULATE** where a figure, threshold or policy is involved | `scripts/mc_<slug>.py` with an `R24 = {...}` literal; its plants go RED, its healthy run green, on a FIXED seed AND a FRESH one (the run day); then check the simulation does not MISS a scenario the research covered |
-| 11 | **BREAK-TEST BEFORE ADOPTING** | in the note: reused holdout · hindsight labels · small N per cell · uncounted trials · cost differences · a settled ruling it re-opens · an existing module it duplicates. Fix what breaks; **drop the fix if it cannot be made honest** |
-| 12 | **TRIANGULATE** | the note's `**Agreement:**` line — where the three legs (graded source, own measurement, simulation) agree, and **where they disagree, because the disagreement is the finding**. `tests/test_r24_proposal_legs.py` reads it |
-| 13 | **BUILD THE GAP, NOT THE CHECK** (R3) | the change; state what the mechanism does that the check does not require — if nothing, the build is scoped to the check and the gap is still open |
-| 14 | **PROVE** | `$py scripts/fix_loop.py prove <ROW> --plant <node> --twin <node>` (it RUNS both); `scripts/fix_blast.py` (nothing else moved); the FULL suite, collected and passed recorded before and after; the only delta is your tests |
-| 15 | **RECORD** | an addendum (append with the locked helper; one number, checked at write time) with `RULINGS:` and `FILES.` seams; `$py tools/verify_citations.py` PASS; the register row's Status and Verified-by cells; `$py tools/register_order.py --write` |
-| 16 | **COMMIT** | explicit paths only; the ledger staged WHOLE after proving the working tree is a line-for-line superset of HEAD (CL-103); every check INSIDE the `&&` chain before `git commit` |
-| 17 | **LINK** | `$py scripts/fix_loop.py record <ROW> --commit <sha> --addendum <N>` |
-| 18 | **WATCH, DON'T CLOSE** | the checker closes after 3 GREEN nights. `HC.fixloop.claimed` AMBER on your row means your proof was wrong — reopen your research at step 2, never argue with the detector |
-| 19 | **LEARN** | if a HUMAN found the fault, propose a benchmark planter class for it (`adaptive_apex/health/benchmark.py`) so the next one is found by the checker; if your own work needed a correction, write in the addendum WHICH STEP of this drill or of R4 was skipped |
-
-A row parked at step 5 or dropped at step 11 is a correct outcome, recorded as
-such. A row built with a step missing is not.
+*Dated note, 2026-10-05, same day:* the 19-step table first written here
+moved to `FIX_DRILL.md` at the repo root when Hussain ratified the judgement
+audit (addendum 587) — one copy, so the handover, the register's banner and
+CLAUDE.md cannot drift apart (R-002's shape). The drill grew four steps in the
+move: a **differential** before the gap is named, a **pre-mortem**, a
+**falsifiable fix contract** written before the fix and scored by the checker,
+and a **blind read** by a different session on the top quarter of the queue
+and on every row while `HC.fixloop.drift` is AMBER. `scripts/fix_loop.py`
+refuses `proved` without them. Read `FIX_DRILL.md` before the first row of
+every session.
 
 ---
 

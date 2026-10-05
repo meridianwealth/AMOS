@@ -766,3 +766,10 @@ first session):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **How does a fault become a register row?** | the VIEW at vault `05-build/fault-build-order.md` — seven stations (re-verify, cluster by mechanism, rank, rulings first, research, break test, fold), the measured shape of the log, and the cluster worksheet naming each cluster's addendum; the fault stays in the CL table as the log entry, the work is the Seq row, and `tools/id_namespace.py` with `--check CL-nn` resolves which row owns a fault id (the `CL_DISPOSITION` map in `adaptive_apex/governance/id_registry.py`). The VIEW is never the record: the addendum each worksheet row names is |
+
+*Dated addition, 2026-10-05 (append, not a table edit; ratified by Hussain,
+ledger addenda 583–587):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **I am taking a register row — how is it built, and who closes it?** | `FIX_DRILL.md` at the repo root — the one copy of the drill, every step leaving an artefact; `scripts/fix_loop.py` is the builder's only writer and REFUSES a proof without the diagnosis (with an alternative), the fix contract, a conforming research note and, where required, an agreeing blind read by another session; the nightly checker (`adaptive_apex/health/fix_loop.py`, `adaptive_apex/health/fix_judgement.py`) opens rows, closes them after three GREEN run days, scores the contract, and audits the record. The builder never closes a row |

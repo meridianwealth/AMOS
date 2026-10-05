@@ -167,3 +167,41 @@ third reader is added. **Where they disagree, the finding:** the literature
 points to faster detectors (CUSUM) for drift, and the simulation says the
 detector was never the limit — the canary COUNT is, so how fast drift is noticed
 is a capacity decision for the owner, not a statistical one.
+
+## 7. Dated addition, 2026-10-05 — ratified, and what the build's own break tests changed
+
+Hussain ratified (1)–(4) and left the canary share to research. Two findings
+before code:
+
+**The canary share, decided — then the canary DROPPED.** A canary that only
+asks for the DIAGNOSIS (class and locus against a sealed answer) costs about a
+tenth of a row, not a whole one; at one canary per real row
+`mc_judgement_audit.py --canary-cost 0.1 --canary-share 0.5` noticed drift
+within 2–43 rows instead of 160–351. Then the canary itself was break-tested:
+**a planted fault lives in a COPY of the estate, so an agent with read access
+to the live estate finds nothing where the symptom points and can tell a canary
+from a real fault** — and a canary built from a past real fault has its answer
+in the fault log. Blindness is impossible here; a non-blind canary measures
+exam behaviour, not judgement (Hawthorne). By the instruction's own rule —
+*drop the fix if it can't be made honest* — it was dropped.
+
+**Its honest replacement (V4): drift from REAL rows.** Concept-drift
+monitoring with delayed labels (Gama et al., *A survey on concept drift
+adaptation*, ACM Computing Surveys 2014, A): the observed error rate on real
+work — a blind reader's disagreement now, a broken contract at closure —
+against a bound derived from its own baseline. Five seeds: **77–84% of wrong
+judgements caught at the audit, 9–23 owner items in 4,000 rows**, at +28–39%
+agent-days. A hindsight label in the first V4 harness (its switch-off rule
+read the drift's true date) was found and removed; the results were identical,
+so the branch never fired.
+
+**The build's honest limits:** a reader's blindness rests on its using the
+evidence pack — a log cannot prove what a session read; the differential's
+presence is checked, not its quality; the drift baseline needs 30 observed
+judgements (a priori, scaled from the simulation's 300 to this estate's rows
+a day) and reads UNMEASURED until then.
+
+**Agreement (the build):** the ratified design and the break tests agree on
+three mechanisms and disagree on one — the canary — and the disagreement was
+the finding: what measures the judge in this estate is its real work scored
+later, not a test it can recognise.

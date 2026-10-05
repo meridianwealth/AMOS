@@ -628,6 +628,32 @@ CHANGES: Tuple[Registered, ...] = (
                                    "closes a reopened row; an agent `closed` is "
                                    "ignored and named (planted)"),
         can_shadow=True),
+    Registered(
+        _c("I55", "the judgement audit: a wrong judgement made catchable, not "
+           "only a missing artefact", "six wrong judgements this session — "
+           "four caught by a known answer or falsified claim, two misreadings "
+           "caught only by the owner (R-JUDGE §1)",
+           "HC.fixloop.contract (a fix contract broken at closure), "
+           "HC.fixloop.blind (two independent readers disagree with the "
+           "diagnosis — to the sitting), HC.fixloop.drift (the observed error "
+           "rate on real rows over its derived bound), HC.fixloop.drill (a "
+           "recorded row missing its artefacts)"),
+        ("HC.fixloop.contract", "HC.fixloop.blind", "HC.fixloop.drift", "HC.fixloop.drill"), (), 26,
+        (True, "scripts/mc_judgement_audit.py V4: 77–84% of wrong judgements "
+               "caught at the audit from 0%, 9–23 owner items in 4,000 rows"),
+        (True, "tests/test_fix_judgement.py: a broken contract AMBER and its kept "
+               "twin GREEN; a double disagreement to the sitting and an agreeing "
+               "second reader admitted; drift AMBER on a rise, GREEN steady, "
+               "SKIPPED below its baseline; a recorded row missing its drill "
+               "AMBER and a full one GREEN"),
+        (True, "four receipts a night; drift is one condition, not one per row; "
+               "the blind receipt names only rows that reached the sitting"),
+        adjacent_by_hand=(True, "the record's own six judgements split as the "
+                                "two mechanisms predict (R-JUDGE §1)"),
+        prospective_by_hand=(True, "the sealed-canary form was break-tested and "
+                                   "dropped before build; the real-row drift form "
+                                   "was simulated without hindsight (V4)"),
+        can_shadow=True),
 )
 
 
