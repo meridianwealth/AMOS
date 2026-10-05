@@ -177,6 +177,19 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-88": "K05",    # two owners of one ledger, one assuming exclusive access
     "CL-89": "K17",   # no notifier exists at all (addendum 536): an absence of
                              # a mechanism, no store to plant a fresh instance in
+    # 2026-10-05, the diagnosis build's own flaws (addenda 567-576):
+    "CL-90": "K12",          # a harness that raised on every cell, read as health: a
+                             # repeat failure with no memory — the all-RAISED run
+    "CL-91": "K00:measured", # the power line's reading is a research result about
+                             # the instrument, not a store defect
+    "CL-92": "K00:design",   # the reverse arch-drift lens does not exist (I51)
+    "CL-93": "K00:design",   # the sitting cap / provisional age receipt (I52)
+    "CL-94": "K00:design",   # an independent validator is a governance absence
+    "CL-95": "K05",          # four owners of one boundary, none recorded
+    "CL-96": "K03",          # built contracts no caller passes
+    "CL-97": "K17",          # a protocol item the reference names, nothing implements
+    "CL-98": "K09",          # a ruling no code enforces
+    "CL-99": "K03",          # built modules nothing running reaches
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

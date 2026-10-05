@@ -67606,3 +67606,7 @@ proposals. Everything previously listed still awaits the sitting.
 FILES. New: `research/R-GOV2-ai-vs-real-governance.md`,
 `scripts/mc_ai_governance_compare.py`, `artifacts/mc_ai_governance_compare.json`.
 Register: I52's and X24's "done when" cells extended.
+
+*Dated note, 2026-10-05, same day — the diagnosis build CLOSED here at Hussain's word ("let's leave the diagnosis build till here with a fault log appending these flaws"):* ten rows appended to the fault log, **CL-90..CL-99** — the harness crash (checker half fixed), the power receipt's mis-specified reading, the absent reverse arch-drift lens, the uncapped sitting and unaged provisionals, the absent independent validator, the thrice re-derived holdout boundary, the unwired span/reservation, the absent outlier policy, the unenforced two-variants bound, and the three protocol modules nothing reaches — each classified in `FAULT_CLASS` (K12, K00:measured, K00:design ×3, K05, K03 ×2, K17, K09). Re-score against the 2026-10-05 nightly over 99 rows: CAUGHT 37, CLASS-CAUGHT 29, SYMPTOM 5, MISSED 6, NOT-A-STORE 22. The next work is the fault-to-fix loop, researched before anything is built.
+
+
