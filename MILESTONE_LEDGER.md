@@ -71800,3 +71800,49 @@ derivation struck), `adaptive_apex/governance/id_registry.py`
 `artifacts/mc_spawn_provenance.json`, and in the vault,
 `05-build/open-items.md` (one Seq row, two dated notes) and
 `05-build/fault-build-order.md` (the worksheet).
+## Addendum 596 — `I49 HC-HARNESS-REPAIR` BUILT, the crash half: the weekly planted harness judged nothing because I06's sandbox redirected into folders it never made — **the register row had blamed the creation track's file for this track's own fault**; fixed, and the door findings REPLICATE on an unseen seed (2026-10-06)
+
+### 1. THE DEFECT, ROUTED (R4)
+
+Seed 20261004 raised `FileNotFoundError: …scratch_20261004\loop_state\bg_regime_dials.json`
+on 192 of 192 cells. The register row (I49) read it as "a dials file the
+scratch root lacks — the creation track's". R4 step 2 refuted that: the
+loop's reader is `json.loads(DIALS.read_text(...)) if DIALS.exists() else {}`
+and tolerates a missing file; the raise is the WRITE, into a `loop_state/`
+folder the scratch never had. Step 6: `redirect_loop_paths` (I06,
+2026-10-03) moved every data path into the scratch and created none of their
+folders; the last sound run, 2026-09-30, predates it. The fault was this
+track's, on its own side of ruling R-15. Hussain: "okay lets do I49".
+
+### 2. WHAT WAS BUILT
+
+`adaptive_apex/research/loop_sandbox.py` `redirect_loop_paths` makes the
+folder of every path it redirects — the scratch mirrors the data folder's
+LAYOUT and copies none of its CONTENTS. All three consumers
+(`scripts/plant_strategies.py`, `scripts/plant_buckets.py`,
+`scripts/counterfactual_cost_rejudge.py`) are covered by the one function.
+Copying the live dials was refused (`research/R-I49-harness-crash.md` §8):
+it would make a planted verdict depend on the live estate's day — I06's leak
+back by the other door — and skip the R-CL-19 measurement the loop performs
+on a fresh estate.
+
+### 3. RESULT
+
+Seed 20261006, all three phases on the fixed harness: **192 of 192 cells
+judged, 0 raised**; the scratch measured its own dial. `HC.plants.harness`
+GREEN. The weekly readings come from a fresh seed for the first time since
+2026-09-30 and **replicate on it**: `regime_lag` dead (PASSED on all 96
+honest cells, CL-03); TREND 0/24 against the first door's ceiling of 0.57
+(I50); the leak lifts the level on 56 of 96 pairs at a pass-rate shift of +0
+(CL-58). The I50 door rulings now rest on two seeds.
+
+SUITE: tests/test_loop_sandbox.py 4 collected before, 6 after (+2, two-way:
+the first write into a redirected folder succeeds; no live file is copied);
+full suite recorded in the commit.
+
+RULINGS: none raised. The register row's blocker ("the creation track's") is withdrawn as a misdiagnosis, recorded here.
+
+FILES. Edited: `adaptive_apex/research/loop_sandbox.py`,
+`tests/test_loop_sandbox.py`. New: `research/R-I49-harness-crash.md`.
+Register: I49 BUILT (both halves). The harness stores under `data/plants/`
+stay untracked, as they always have been.

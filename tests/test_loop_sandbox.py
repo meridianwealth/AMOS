@@ -67,3 +67,28 @@ def test_every_harness_that_sandboxes_the_judge_moves_every_path():
         calls = [n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Call)
                  and getattr(n.func, "id", "") == "redirect_loop_paths"]
         assert calls, f"{rel} sandboxes the judge and moves two paths by hand"
+
+
+# ---- I49 (2026-10-05; research/R-I49-harness-crash.md): the scratch mirrors
+# the data folder's LAYOUT, never its contents — two-way.
+
+def test_the_loops_first_write_into_a_redirected_folder_succeeds(tmp_path):
+    mod, repo = _fake_loop(tmp_path)
+    mod.DIALS = mod.STATE / "bg_regime_dials.json"
+    scratch = tmp_path / "scratch"
+    redirect_loop_paths(mod, scratch)
+    # the write that raised on 192 of 192 cells of seed 20261004
+    mod.DIALS.write_text("{}", encoding="utf-8")
+    assert (scratch / "loop_state" / "bg_regime_dials.json").exists()
+    assert mod.STATE.is_dir() and mod.CACHE.is_dir()
+
+
+def test_no_live_file_is_copied_into_the_scratch(tmp_path):
+    mod, repo = _fake_loop(tmp_path)
+    live = repo / "data" / "loop_state"
+    live.mkdir(parents=True)
+    (live / "bg_regime_dials.json").write_text('{"24-7": 3.0}', encoding="utf-8")
+    mod.DIALS = live / "bg_regime_dials.json"
+    redirect_loop_paths(mod, tmp_path / "scratch")
+    assert not Path(mod.DIALS).exists()          # hermetic: measured afresh, never inherited
+    assert (live / "bg_regime_dials.json").read_text(encoding="utf-8") == '{"24-7": 3.0}'

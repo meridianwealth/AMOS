@@ -22,6 +22,14 @@ property a planted run must hold before it writes a verdict.
 
 Build-order ruling R-15: the leak is fixed on the harness side; the loop is
 not edited to accommodate its sandbox.
+
+I49 (2026-10-05, research/R-I49-harness-crash.md): the redirect moved every
+path but created none of their folders, so the loop's first write under the
+scratch raised — the weekly run of seed 20261004 judged nothing. Each
+redirected path now has its folder made. The scratch is HERMETIC: the layout
+is mirrored, no live file is copied, so a learned store (the regime dials)
+starts empty and is measured on the planted series the way the loop measures
+it on a fresh estate.
 """
 
 from __future__ import annotations
@@ -71,6 +79,13 @@ def redirect_loop_paths(module, scratch, data_root=None
             continue
         rel = path.resolve().relative_to(data_root.resolve())
         target = scratch / rel
+        # I49 (2026-10-05): the scratch mirrors the data folder's LAYOUT, never
+        # its contents. Without the folder, the loop's first write into it
+        # raised: seed 20261004 lost 192 of 192 cells to FileNotFoundError on
+        # `loop_state/bg_regime_dials.json`. A path with no suffix is taken
+        # for a folder and made itself (an empty extra folder in a scratch
+        # is harmless); any other gets its parent.
+        (target if not target.suffix else target.parent).mkdir(parents=True, exist_ok=True)
         setattr(module, name, target if isinstance(value, Path) else str(target))
         moved[name] = (str(value), str(target))
     return moved
