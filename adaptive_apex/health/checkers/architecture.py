@@ -141,15 +141,68 @@ def orphan_citations(paths: Iterable[str],
     return orphans
 
 
+#: I58 / CL-110 (2026-10-06; research/R-I58-append-only-monitor.md). The
+#: monitor hashed raw bytes, so a line-ending change (core.autocrlf, a
+#: mixed-EOL file) and the in-place corrections the ledger's own rules
+#: sanction (strike the wrong text, leave it struck, append a dated note)
+#: read RED "history rewritten" — intermittently since 2026-09-19 — and it
+#: kept no diff, so a real rewrite could not be told from either.
+SNAPSHOT_FORMAT = 2                         # 2 = line-ending-normalised prefix
+PREV_DIR = "append_only_prev"               # last-seen text of a TEXT ledger, compressed
+CHANGES_BASENAME = "append_only_changes.jsonl"
+#: what marks a sanctioned in-place correction in a text ledger
+_SANCTION = re.compile(r"~~|\*\((?:struck|dated|corrected)|dated (?:note|correction|addition)|"
+                       r"\(struck\b|re-spelled", re.I)
+_WORD = re.compile(r"[^\s~*`_]+")
+
+
+def _norm(data: bytes) -> bytes:
+    return data.replace(b"\r\n", b"\n")
+
+
+def kept_in(old_line: str, new_line: str) -> bool:
+    """The old line's words survive, in order, in the new line."""
+    old, new = _WORD.findall(old_line), _WORD.findall(new_line)
+    it = iter(new)
+    return bool(old) and all(w in it for w in old)
+
+
+def classify_text_change(old_text: str, new_text: str) -> Tuple[str, List[str], int]:
+    """("GREEN" | "RED", lost lines, sanctioned corrections) for a text
+    ledger whose prefix changed. A line that vanished is KEPT when its words
+    survive in order in a new line carrying a strike or a dated-correction
+    mark — the ledger's own rule. Anything else is history lost."""
+    from collections import Counter as _C
+    old_c, new_c = _C(old_text.split("\n")), _C(new_text.split("\n"))
+    gone = [ln for ln, n in (old_c - new_c).items() for _ in range(n) if ln.strip()]
+    added = [ln for ln, n in (new_c - old_c).items() for _ in range(n)]
+    marked = [ln for ln in added if _SANCTION.search(ln)]
+    lost, corrected = [], 0
+    for ln in gone:
+        if any(kept_in(ln, m) for m in marked):
+            corrected += 1
+        else:
+            lost.append(ln)
+    return ("RED" if lost else "GREEN"), lost, corrected
+
+
 class AppendOnlyMonitor:
     """Prefix-hash snapshots: an append extends the file, so yesterday's
     prefix hashes identically today. An in-place edit changes the prefix
-    and is caught (governance check 3)."""
+    and is caught (governance check 3).
+
+    I58 / CL-110: the prefix is compared line-ending-normalised; a TEXT
+    ledger (`.md`) whose prefix changed is diffed against its last-seen text
+    and a sanctioned, struck correction reads GREEN with the count named,
+    while a line whose words are gone reads RED, named; every change is
+    recorded in `append_only_changes.jsonl`. A machine store (`.jsonl`)
+    allows no correction: any prefix change is RED."""
 
     def __init__(self, root: str = HEALTH_DATA_DIR) -> None:
         self.root = root
         self.path = os.path.join(root, SNAPSHOT_BASENAME)
         self.snaps: Dict[str, Dict[str, object]] = {}
+        self.last: Dict[str, str] = {}
         if os.path.exists(self.path):
             with open(self.path, encoding="utf-8") as fh:
                 self.snaps = json.load(fh)
@@ -158,33 +211,64 @@ class AppendOnlyMonitor:
     def _prefix_hash(path: str, length: int) -> str:
         h = hashlib.sha256()
         with open(path, "rb") as fh:
-            h.update(fh.read(length))
+            h.update(_norm(fh.read())[:length])
         return h.hexdigest()
 
+    def _prev_path(self, ledger_path: str) -> str:
+        return os.path.join(self.root, PREV_DIR, os.path.basename(ledger_path) + ".gz")
+
     def check_and_update(self, ledger_path: str) -> str:
-        """GREEN on append or unchanged; RED on mutation; SKIPPED first
-        sight (a snapshot must exist before mutation is checkable)."""
+        """GREEN on append or unchanged (or a sanctioned text correction);
+        RED on lost history; SKIPPED first sight or a snapshot of the older
+        format (a snapshot must exist before mutation is checkable)."""
+        import gzip
         if not os.path.exists(ledger_path):
             return "SKIPPED"
-        size = os.path.getsize(ledger_path)
+        with open(ledger_path, "rb") as fh:
+            data = _norm(fh.read())
+        size = len(data)
+        text_ledger = ledger_path.endswith(".md")
         snap = self.snaps.get(ledger_path)
-        if snap is None:
+        self.last[ledger_path] = ""
+        if snap is None or snap.get("format") != SNAPSHOT_FORMAT:
             verdict = "SKIPPED"
+            self.last[ledger_path] = "first sight in this format — snapshot taken"
         else:
             old_len = int(snap["length"])
-            if size < old_len:
-                verdict = "RED"       # truncation is mutation
-            elif self._prefix_hash(ledger_path, old_len) != snap["sha256"]:
-                verdict = "RED"       # rewritten history
-            else:
+            prefix_ok = size >= old_len and hashlib.sha256(data[:old_len]).hexdigest() == snap["sha256"]
+            if prefix_ok:
                 verdict = "GREEN"
-        self.snaps[ledger_path] = {
-            "length": size,
-            "sha256": self._prefix_hash(ledger_path, size)}
+            elif text_ledger and os.path.exists(self._prev_path(ledger_path)):
+                with gzip.open(self._prev_path(ledger_path), "rb") as fh:
+                    old_text = fh.read().decode("utf-8", errors="replace")
+                verdict, lost, corrected = classify_text_change(old_text, data.decode("utf-8", errors="replace"))
+                self.last[ledger_path] = (
+                    f"{corrected} sanctioned in-place correction(s), history kept"
+                    + (f"; {len(lost)} line(s) LOST: " + " | ".join(l[:90] for l in lost[:3]) if lost else ""))
+                self._record(ledger_path, verdict, corrected, lost)
+            else:
+                verdict = "RED"       # truncation or a rewritten machine store
+                self.last[ledger_path] = "the prefix changed and this store allows no correction"
+                self._record(ledger_path, verdict, 0, [])
+        self.snaps[ledger_path] = {"length": size, "sha256": hashlib.sha256(data).hexdigest(),
+                                   "format": SNAPSHOT_FORMAT}
         os.makedirs(self.root, exist_ok=True)
+        if text_ledger:
+            os.makedirs(os.path.dirname(self._prev_path(ledger_path)), exist_ok=True)
+            with gzip.open(self._prev_path(ledger_path), "wb") as fh:
+                fh.write(data)
         with open(self.path, "w", encoding="utf-8") as fh:
             json.dump(self.snaps, fh, sort_keys=True)
         return verdict
+
+    def _record(self, ledger_path: str, verdict: str, corrected: int, lost: List[str]) -> None:
+        try:
+            from adaptive_apex.governance.locked_append import append_line
+        except ImportError:                                   # pragma: no cover
+            return
+        append_line(os.path.join(self.root, CHANGES_BASENAME), json.dumps(
+            {"ledger": ledger_path, "verdict": verdict, "corrected": corrected,
+             "lost": [l[:300] for l in lost[:20]], "lost_count": len(lost)}, sort_keys=True))
 
 
 def single_writer_receipt(run_on: str, graph: MeasuredDependencyGraph,

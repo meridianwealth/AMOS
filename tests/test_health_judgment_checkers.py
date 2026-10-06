@@ -259,3 +259,56 @@ def test_dod_recurring_class_escalates_with_named_root():
 def test_unmapped_class_escalates_visibly_not_silently():
     esc = escalate({"novel_class": 5})
     assert esc and "unmapped" in esc[0].process_root
+
+
+# ---- I58 / CL-110 (2026-10-06; research/R-I58-append-only-monitor.md): the
+# append-only monitor tells lost history from a sanctioned correction and a
+# line-ending change — two-way.
+
+def _mon(tmp_path, name, text):
+    led = tmp_path / name
+    led.write_bytes(text.encode("utf-8"))
+    mon = AppendOnlyMonitor(root=str(tmp_path / "h"))
+    assert mon.check_and_update(str(led)) == "SKIPPED"
+    return led, mon
+
+
+def test_a_line_ending_change_alone_is_not_a_rewrite(tmp_path):
+    led, mon = _mon(tmp_path, "L.md", "a line\nanother line\n")
+    led.write_bytes(b"a line\r\nanother line\r\n")
+    assert mon.check_and_update(str(led)) == "GREEN"
+
+
+def test_a_struck_correction_keeps_history_and_reads_green_with_its_count(tmp_path):
+    led, mon = _mon(tmp_path, "L.md", "## Addendum 1\n\nthe figure is 80 bps\n")
+    led.write_text("## Addendum 1\n\nthe figure is ~~80 bps~~ 40 bps *(struck 2026-10-06)*\n", encoding="utf-8")
+    assert mon.check_and_update(str(led)) == "GREEN"
+    assert "1 sanctioned" in mon.last[str(led)]
+
+
+def test_a_silent_rewrite_of_a_text_ledger_is_red_and_names_the_line(tmp_path):
+    led, mon = _mon(tmp_path, "L.md", "## Addendum 1\n\nthe figure is 80 bps\n")
+    led.write_text("## Addendum 1\n\nthe figure is 40 bps\n", encoding="utf-8")
+    assert mon.check_and_update(str(led)) == "RED"
+    assert "80 bps" in mon.last[str(led)]
+    log = (tmp_path / "h" / "append_only_changes.jsonl").read_text(encoding="utf-8")
+    assert '"verdict": "RED"' in log and "80 bps" in log
+
+
+def test_a_machine_store_allows_no_correction_at_all(tmp_path):
+    led, mon = _mon(tmp_path, "s.jsonl", '{"a": 1}\n')
+    led.write_text('{"a": ~~1~~ 2}\n', encoding="utf-8")
+    assert mon.check_and_update(str(led)) == "RED"
+
+
+def test_a_snapshot_of_the_old_format_is_rebased_once_not_read_as_a_rewrite(tmp_path):
+    import json as _json
+    led = tmp_path / "L.md"
+    led.write_text("x\n", encoding="utf-8")
+    h = tmp_path / "h"
+    h.mkdir()
+    (h / "append_only_snapshots.json").write_text(
+        _json.dumps({str(led): {"length": 1, "sha256": "0" * 64}}), encoding="utf-8")
+    mon = AppendOnlyMonitor(root=str(h))
+    assert mon.check_and_update(str(led)) == "SKIPPED"
+    assert mon.check_and_update(str(led)) == "GREEN"

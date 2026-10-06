@@ -73303,3 +73303,297 @@ FILES. New: `research/R-I58-fix-loop-detector.md`, `scripts/mc_fix_loop_detector
 `scripts/fix_loop.py`, `tests/test_fix_loop.py`, `tests/test_fix_judgement.py`,
 `tests/test_health_spec_requirements.py`. Register: CL-108 FIXED; I58 stays
 OPEN on CL-109 and CL-110.
+## Addendum 606 — `I58` part 2, CL-109 FIXED: H32.creation.forgets_correctly counted siblings and respawns as forgetting — **on the whole question, a later day and the ruled floor, the creation loop re-asked 0 of 7,590, where the old key counted 1,127** (2026-10-06)
+
+### 1. THE DEFECT
+
+`adaptive_apex/health/learning_health.py` `analyze_creation_learning` read
+RED: "1417 redundant exact-spec re-registrations … the ruled floor
+(hunt_config.reask_min_new_bars=21) makes sub-floor re-asks a defect". It
+keyed on (family, cell, basis[:200]) and never applied the floor it cites, so
+it counted respawns (a new window under a new id — a counted trial by R-CL-22,
+the marker past character 200), sibling effects of one shape sharing a screen
+on the same day, and pilots past the floor. The blind read (addendum 598)
+found about five plausible. The loop's own rule, `needs_reask` in
+`scripts/loop_background.py`, is the ruled definition.
+
+### 2. WHAT WAS BUILT
+
+A FORGOTTEN re-ask is now the same WHOLE question (trial type, family, cell,
+full basis) asked again on a LATER day, where even the most bars the interval
+can produce (a round-the-clock market — an upper bound, so a flag cannot have
+been a new question) stay under the floor, read from `config/hunt_config.yaml`.
+A basis that carries its own date can never repeat: counted and named as
+UNMEASURED in the receipt, never as zero. The 5% threshold is unchanged.
+
+### 3. RESULT
+
+Live: GREEN — 0 forgotten re-asks of 7,590 in the window; 1,461 named
+unreadable. The whole-question key repeats 8,283 times across history, so it
+can fire (not a dead door). `scripts/mc_forgets_correctly.py` (R24, both
+plants RED): precision 1.00 at recall 1.00 where the old key reached 0.075.
+**The existing test planted the defect's shape** — ten identical specs on one
+day, which is sibling effects — and expected RED; replaced by function
+identity with a later-day re-ask on an 8h cell, its siblings and past-floor
+re-asks made its quiet twin (`research/R-I58-forgets-correctly.md`).
+
+SUITE: the four learning test files 31 collected before, 33 after (+2;
+one test replaced by identity); full suite recorded in the commit.
+
+RULINGS: none raised. The floor is read from its owner; the bar bound is an upper bound chosen so a flag cannot be wrong, stated.
+
+FILES. New: `research/R-I58-forgets-correctly.md`, `scripts/mc_forgets_correctly.py`,
+`artifacts/mc_forgets_correctly.json`. Edited: `adaptive_apex/health/learning_health.py`,
+`tests/test_health_creation_learning.py`. Register: CL-109 FIXED.
+## Addendum 607 — `I58` part 3, CL-110 FIXED, and I58 BUILT: the append-only monitor now tells LOST history from a sanctioned correction and a line-ending change — **replayed over 380 ledger commits, 28 lossless changes the old monitor called rewrites, and 17 real in-place edits the rule forbids, two of them this session's own 2026-10-03 clobber** (2026-10-06)
+
+### 1. THE DEFECT
+
+`adaptive_apex/health/checkers/architecture.py` `AppendOnlyMonitor` hashed a
+raw byte prefix against yesterday's snapshot: a line-ending change
+(`core.autocrlf`, a mixed-EOL file) and the corrections CLAUDE.md sanctions
+("strike the wrong text, leave it struck, append a dated note") read RED
+"history rewritten", intermittently since 2026-09-19, and it kept no diff —
+found by the blind read of addendum 598.
+
+### 2. WHAT WAS BUILT
+
+The prefix is compared line-ending-normalised (the fast path, unchanged in
+kind). A TEXT ledger (`.md`) whose prefix changed is diffed against its
+last-seen text (kept compressed under the health data directory): a line that
+vanished is KEPT when its words survive in order in a new line carrying a
+strike or a dated-correction mark — the rule's correction, nothing wider —
+and reads GREEN with the count named; any other vanished line reads RED,
+named. Machine stores (`.jsonl`) allow no correction at all. Every change is
+recorded in `append_only_changes.jsonl` (locked append). The snapshot format
+is bumped, so each watched store re-bases once as SKIPPED.
+
+### 3. RESULT
+
+Replay over the 380 ledger commits since 2026-09-15: 335 appends, 28 changes
+that lose nothing, **17 that lose lines with no strike** — the 2026-10-03
+clobber that dropped two addenda from HEAD (df8d333, f665e19; restored later),
+a renumbered heading (ab041ed), re-worded and re-wrapped lines. The monitor
+names them; whether a re-wrap matters is a person's read.
+`scripts/mc_append_only_monitor.py` (R24, both plants RED): false alarms on
+line-ending flips and struck corrections 1.00 → 0.00, every silent rewrite
+still RED; with the previous copy lost a change still never reads GREEN.
+
+### 4. I58 BUILT
+
+All three detector defects the blind reads found are fixed (CL-108 addendum
+605, CL-109 addendum 606, CL-110 here), each with research, two-way tests,
+a simulation and a live replay.
+
+SUITE: tests/test_health_judgment_checkers.py 23 collected before, 28 after
+(+5, two-way); full suite recorded in the commit.
+
+RULINGS: none raised.
+
+FILES. New: `research/R-I58-append-only-monitor.md`, `scripts/mc_append_only_monitor.py`,
+`artifacts/mc_append_only_monitor.json`. Edited:
+`adaptive_apex/health/checkers/architecture.py`, `scripts/run_health_checker.py`
+(the receipt names what changed), `tests/test_health_judgment_checkers.py`.
+Register: CL-110 FIXED; I58 BUILT.
+
+
+## Addendum 608 — `X07 GOV-Q1` CLOSED, and it needed no ruling: **the architecture ruling it was blocked on was taken on 2026-08-07** and `gate_review.PLANNING_ICC` shipped the same day. The floor IS reachable — **exactly 80.0 at the registered 176**, and the live 147 is **29 scenarios short**. And the proposal this session took in — drop the floor, the bootstrap covers it — **was REFUTED by its own break test over 478 counterexamples** (2026-10-06)
+
+### 1. WHAT WAS ASKED, AND THE SCOPE IT CARRIED
+
+Hussain, 2026-10-06: **"do x07"**, under the standing graded-research
+instruction. And earlier, on this same row: **"we'll have to check it and if
+not we drop the effective N either the threshold or the N floor itself. you
+have to solve this ruling yourself with research and triangulation."**
+
+That is explicit authority to drop either. **Neither is dropped, and the
+reason is a refutation rather than a preference** — the proposal was
+registered before it was tested and the test killed it (§8 below).
+
+### 2. THE ROW'S TWO HALVES, AND R4 STEP 4
+
+`X07` read: *"Is the effective-N floor reachable at all? Four rows say no —
+it swings 3.3x at constant coverage, in the wrong direction"*, blocked on
+*"an architecture ruling (S51 route)"*.
+
+**Half one is TRUE and reproduced.** `scripts/icc_sensitivity.py` on this
+tree: coverage held at 147, only the failing verdicts moved, measured-basis
+effective N ranges **50.72 .. 147.00**; four failures spread one-per-family
+report **147.00** against **50.72** for four in one family. More failures,
+more apparent evidence.
+
+**Half two was answered by R4 step 4 — who CONSUMES the value — and by
+nothing before it.** Steps 1–3 read as inconclusive, which is why the
+routing is ORDERED and not a checklist. `gate_scorer.evaluate_gate` is not
+the live gate: `scripts/m14_gate_score.py:149` calls
+`adaptive_apex/scenarios/apex_gate.evaluate_apex_gate`, which overrides the
+ICC with `PLANNING_ICC` and carries the measured figure beside it as
+`measured_icc` / `measured_basis_effective_n`, governing nothing.
+
+**So the swing has not reached the criterion since 2026-08-07.**
+`adaptive_apex/scenarios/gate_review.py` was built that day on open item
+**#58**'s own ruling — Hussain: *"we can have an ICC value set when
+everything is coherent and working fine but then set a threshold on when
+things need to be put on performance review"*. **`X07`'s blocker was stale:
+the §51 route it waited for had already been walked.**
+
+### 3. THE FLOOR IS REACHABLE, AND THE SHORTFALL IS COVERAGE
+
+Measured through the live gate, 2026-10-06:
+
+      nominal            147        families  44
+      CRITERION   icc 0.4 (PLANNING)  deff 2.2000   effN  66.82   NOT MET
+      MEASURED    icc 0.2153          deff 1.5039   effN  97.75   would clear
+      concentration 1.50     lower bound 0.9524
+      reason: effective N 66.8 < 80 - §46.2 (planning ICC 0.4)
+
+At the registered **176 in families of 4**, `176 / 2.2 = 80.0` **exactly** —
+the floor and §46.2's own sizing target are ONE decision met with zero
+headroom, and one scenario short is short. **The gap is 29 scenarios**, which
+is M14 coverage work and not a governance question at all.
+
+**Note the inversion this makes load-bearing:** the measured basis reads
+97.75 and would CLEAR the floor while the criterion reads 66.82 and does
+not. Reading the measured figure as the criterion does not blur the answer,
+it **reverses** it.
+
+### 4. THE PROPOSAL, REGISTERED BEFORE IT WAS TESTED, AND REFUTED
+
+**First real use of `adaptive_apex/research/breaktest_record.py`** (built
+2026-10-06 under `X24`). Prescribed as `X07-EFFN`, claim type DEFECT, BEFORE
+the test ran — ARCH-06 §25 refuses a prediction *"written after the result
+was known"*. Claim, verbatim: *"The effective-N floor of 80 is REDUNDANT:
+the cluster bootstrap over families, already live in the same gate, refuses
+every suite the effective-N floor would refuse ... so dropping the
+effective-N floor loses no protection."*
+
+**REFUTED. Over 3,873 generated suites, 478 were refused by the effective-N
+floor and NOT by the bootstrap.** The cleanest deterministic form, now
+pinned:
+
+> **44 scenarios in 11 families where EVERYTHING passes: bootstrap lower
+> bound 1.0000, effective N 44.00.**
+
+The bootstrap cannot refuse a suite in which nothing failed. **The bootstrap
+bounds what the evidence SAYS; the floor bounds how much of it THERE IS** —
+and no amount of passing makes a small suite a large one. The floor is the
+only criterion in the gate that speaks to sufficiency of evidence, so it is
+load-bearing and stays.
+
+Second counterexample, at the registered size: **176 scenarios, one whole
+family failing → measured effN 44.00 refused, bootstrap 0.9318 passes,
+planning criterion 80.0 clears.** A 45% collapse decided by WHERE one
+failure sat, at full coverage.
+
+**Both obvious repairs were tried and shown wrong** before anything was
+built: unifying the two `m` values moves the figure 97.75 → 95.41 (**2.4%**)
+and leaves the whole 3.34x swing; eigenvalue Meff returns **43.98**
+(Nyholt) and **43.00** (Li & Ji) against 44 families, because each scenario
+sits in exactly one family so the indicator matrix is orthogonal by
+construction and carries no information about the verdicts. **And the
+contrary grade-A source refutes Meff in general** — arXiv 1612.04535:
+*"none of these methods use the concept of FWER in the derivation of Meff,
+and there is no mathematical justification that FWER is controlled"*.
+
+### 5. THREE LIVE DEFECTS IN `X07`'S OWN CITED EVIDENCE
+
+**(a) `scripts/icc_sensitivity.py`'s conclusion was a HARDCODED STRING, and
+all three of its clauses were false.** It printed *"every row above is below
+it"*, *"these 76 scenarios"* and *"44 vs 76"* beside live numbers reading
+**147** with **six of seven arrangements clearing the floor**. It also never
+named the planning basis, so a reader concludes the gate swings. **`X07` was
+composed from that sentence rather than from the output above it.** Fixed by
+removing the MECHANISM, not the string: every figure in the conclusion is now
+DERIVED from the rows it just printed, and the two bounds are reported as
+`nominal / m` and `nominal` rather than as literals. *(One of my own
+derivations was wrong first time and is recorded in the file: `icc1_end =
+nominal / (nominal / min(effs))` cancels to `min(effs)`, so it printed the
+observed minimum under the label of a theoretical bound.)*
+
+**(b) `gate_scorer.estimate_icc`'s docstring claimed a protection that
+cannot operate.** It asserted §46.2 v1.3's *"pass scenario RATES, not binary
+verdicts ... thresholding discards most of the clustering signal"*. Measured:
+**all 147 live scenarios reach it at `n_runs == 1`** (`score_scenario([run])`
+with one run), so `rate = passed / 1` is exactly 0.0 or 1.0 and **the rate IS
+the verdict** — nothing to discard. True for a second independent reason
+(**#50**, ratified 2026-08-07: every oracle is deterministic). **STRUCK, not
+deleted**, with the measurement beside it, because it read as a live
+safeguard. `gate_review`'s docstring has recorded the same condition since
+2026-08-07; **the two sat 200 lines apart contradicting each other for sixty
+days.**
+
+**(c) Two different `m` values, which the Kish form does not permit.**
+`estimate_icc` computes `m` over families with more than one member
+(**3.5122**); `effective_n` is called with the mean over ALL families
+including the three singletons (**3.3409**). **RECORDED, NOT CORRECTED** —
+2.4% on a descriptive figure and nothing on the criterion, and changing a
+published number for no decision benefit is not a fix. Pinned as a CONDITION
+with a 5% bound, to be retired WITH any unification rather than before it.
+
+### 6. THE PINS WERE THEMSELVES BROKEN, AND TWO PLANTS COULD NOT FIRE
+
+`tests/test_x07_effective_n_reachability.py` — **12 pins, all 12 green**.
+Break-tested by planting each regression in the LIVE files and reverting
+byte-for-byte: the struck docstring restored, a count hardcoded back into the
+conclusion, the criterion priced at the measured ICC, the floor moved off the
+registered size — **all four RED, twin GREEN**.
+
+**Two earlier plants are recorded in the harness because they proved
+nothing.** `base.icc if False else PLANNING_ICC` is a no-op and stayed GREEN
+— the plant was wrong, not the pin; and a one-line replacement of a two-line
+call left `REGISTER_FAMILY_SIZE)` dangling, which would have gone RED on a
+`SyntaxError` rather than on the assertion. **A plant that cannot fire reads
+as a pin that holds**, which is `mc_meta_plants_fire`'s whole subject.
+
+### 7. SIMULATION — `scripts/mc_effective_n_floor.py`
+
+4,000 worlds, families 8–60 at unequal sizes 1–5, seeds 20261006 and
+20261007. Six invariants, all OK: **I1** floor-only refusals **2,345**;
+**I1b** of those, **1,403** on suites of 88+ scenarios; **I1c** refusals
+above the registered size **0** — the honest statement of the floor's SCOPE,
+added because I1 alone is too easily satisfied when most generated suites are
+simply under-covered; **I2** bootstrap-only **66**; **I3** purity 0
+off-formula and one distinct value across 200 placements; **I4** 1,857
+verdict disagreements between the bases. Plants
+`--plant-bootstrap-subsumes` (the refuted proposal as a rule) and
+`--plant-criterion-from-measured` both RED, R-24 declared and conforming.
+
+**The world floor is NOT an invariant, and making it one was a defect this
+session caught in its own gate.** It read RED at the 40 worlds
+`mc_meta_plants_fire` sweeps every gate at — the gate's own sufficiency
+guard mistaken for a finding, which is the `mc_cost_block_symbol_ns` lesson
+exactly. It now governs what may be ASSERTED, on the estate's own rule:
+**INSUFFICIENT below the floor, never a zero**, and only I2 depends on
+sample size for its rate (66 in 4,000, so a zero at 40 worlds says nothing).
+
+### 8. WHAT THIS DOES NOT REACH
+
+The **29-scenario coverage gap is not closed** and is not this row's; §46.2's
+reason keeps firing until the suite reaches 176. **Whether 80 is the right
+amount of evidence is asked nowhere here** — it is §46.2's number, met
+exactly at §46.2's own registered size, and the two can only move together.
+One pin, `test_the_live_suite_is_short_of_the_registered_size`, **retires
+deliberately** when coverage lands and its docstring says so, so a future
+session reads that failure as the milestone and does not relax the bound to
+keep it green.
+
+RULINGS: **none raised, and none needed.** `X07`'s declared blocker — *"an
+architecture ruling (S51 route)"* — was discharged on 2026-08-07 by open
+item #58's ruling and the `gate_review` amendment; this is R2's *"check the
+record for an existing disposition before raising a ruling; if one exists, do
+not re-ask"*. Hussain's standing authority to drop the threshold or the floor
+is exercised by **declining both**, on the break test, with the refutation on
+record so a future proposal to drop the floor meets it.
+
+FILES. `scripts/icc_sensitivity.py` (conclusion derived, planning basis
+named, the self-cancelling bound fixed);
+`adaptive_apex/scenarios/gate_scorer.py` (`estimate_icc`'s docstring: the
+false paragraph struck with its measurement, the two-`m` condition
+recorded); `tests/test_x07_effective_n_reachability.py` (**new, 12 pins**);
+`scripts/mc_effective_n_floor.py` (**new**, 6 invariants, 2 plants RED, R-24
+declared); `research/R-X07-effective-n.md` (**new**, three legs + Agreement,
+one contrary grade-A source); `data/research/break_tests.jsonl` (**new** —
+the break-test record's first real use: 6 prescribed, 0 skipped, 4 faults
+caught, both rates correctly UNMEASURED against the ruled floor of 30);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`
+(`X07`'s row). **No ruling, no architecture change, no scenario touched.**

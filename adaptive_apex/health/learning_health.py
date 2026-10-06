@@ -174,6 +174,41 @@ PROCESS_ROOTS = {
 }
 
 
+#: the ruled information-increment floor (hunt_config.reask_min_new_bars,
+#: ruled 2026-09-07) — read from its owner; this value stands only when the
+#: config cannot be read, and the receipt names the floor it used
+REASK_FLOOR_RULED = 21
+
+
+def _reask_floor(root: str) -> int:
+    import os as _os
+    p = _os.path.join(root, "config", "hunt_config.yaml")
+    try:
+        import yaml as _yaml
+        v = (_yaml.safe_load(open(p, encoding="utf-8")) or {}).get("reask_min_new_bars")
+        return int(v) if v is not None else REASK_FLOOR_RULED
+    except (OSError, ValueError, TypeError):
+        return REASK_FLOOR_RULED
+
+
+def _max_new_bars(cell: str, since: str, on: str):
+    """The MOST bars a cell's interval can have produced between two dates —
+    a round-the-clock market, an upper bound — so "fewer than the floor"
+    holds for every venue. None for an interval it cannot read."""
+    import datetime as _dt
+    import re as _re
+    m = _re.search(r"(\d+)\s*([mhdw])$", cell.strip())
+    if not m:
+        return None
+    n, u = int(m.group(1)), m.group(2)
+    minutes = n * {"m": 1, "h": 60, "d": 1440, "w": 10080}[u]
+    try:
+        days = (_dt.date.fromisoformat(on) - _dt.date.fromisoformat(since)).days
+    except ValueError:
+        return None
+    return days * 1440 / minutes
+
+
 def analyze_creation_learning(run_on: str, root: str = ".",
                               ) -> Tuple[List[CheckReceipt], Dict[str, object]]:
     """H32 for the creation loop, MEASURED from its own logs (built
@@ -232,13 +267,45 @@ def analyze_creation_learning(run_on: str, root: str = ".",
                        if r.get("date")})
     window = set(all_days[-7:])
     wregs = [r for r in regs if str(r.get("date", ""))[:10] in window]
+    # I58 / CL-109 (2026-10-06; research/R-I58-forgets-correctly.md). A
+    # FORGOTTEN re-ask is the SAME question asked again on a LATER day before
+    # the ruled floor of new bars could exist — `needs_reask` in the loop's
+    # own words. The first form keyed on (family, cell, basis[:200]) and
+    # never applied the floor it cites: respawns (a new window under a new
+    # id, a counted trial by R-CL-22 — the marker sits past character 200),
+    # sibling effects sharing one shape's screen on the same day, and pilots
+    # past the floor were all counted (1,127 of 7,590 on 2026-10-06; the
+    # blind read found about five plausible). Now: the WHOLE question
+    # (trial type, family, cell, the full basis), a LATER day, and a gap in
+    # which even the most bars the interval can produce stay under the
+    # floor — so a flag is a re-ask that cannot have been a new question.
+    floor = _reask_floor(root)
     spec = _Counter((r.get("family"), r.get("instrument_bar_size"),
                      str(r.get("basis"))[:200])
                     for r in wregs if r.get("family"))
-    redundant = sum(n - 1 for n in spec.values() if n > 1)
+    seen_on: Dict[tuple, List[str]] = {}
+    redundant = 0
+    blind = 0
+    for r in sorted(regs, key=lambda r: str(r.get("date", ""))):
+        if not r.get("family"):
+            continue
+        d = str(r.get("date", ""))[:10]
+        k = (r.get("trial_type"), r.get("family"), r.get("instrument_bar_size"),
+             str(r.get("basis")))
+        prior = [p for p in seen_on.get(k, []) if p < d]
+        if d in window:
+            if d in str(r.get("basis")):
+                blind += 1                 # a basis carrying its own date can never repeat
+            elif prior:
+                most = _max_new_bars(str(r.get("instrument_bar_size", "")), max(prior), d)
+                if most is not None and most < floor:
+                    redundant += 1
+        seen_on.setdefault(k, []).append(d)
     share = (redundant / len(wregs)) if wregs else 0.0
     stats["redundant_reasks"] = redundant
     stats["reask_share"] = round(share, 3)
+    stats["reask_floor"] = floor
+    stats["reask_unreadable"] = blind
     receipts.append(CheckReceipt(
         run_on=run_on, checker="DOUBLE_LOOP", component_no=23,
         component_label="Trial registry",
@@ -246,12 +313,15 @@ def analyze_creation_learning(run_on: str, root: str = ".",
         outcome="RED" if share > 0.05 else "GREEN", seed=None,
         inputs_note=(f"window={sorted(window)[:1]}..{sorted(window)[-1:]} "
                      f"registrations={len(wregs)} specs={len(spec)}"),
-        detail=(f"{redundant} redundant exact-spec re-registrations in "
-                f"the last {len(window)} recorded days ({share:.0%}): "
-                "identical (family, cell, basis) re-asked. Since "
-                "2026-09-07 the ruled floor (hunt_config."
-                "reask_min_new_bars=21) makes sub-floor re-asks a "
-                "defect, not a design choice. Threshold 5% a priori.")))
+        detail=(f"{redundant} forgotten re-asks in the last {len(window)} "
+                f"recorded days ({share:.0%}): the same whole question "
+                f"asked again on a later day before {floor} new bars "
+                "(hunt_config.reask_min_new_bars, ruled 2026-09-07) could "
+                "exist. Same-day repeats (siblings of one shape) and "
+                "re-asks past the floor are new questions, not forgetting. "
+                f"{blind} registration(s) carry their own date in the basis "
+                "and cannot be read for a repeat (UNMEASURED, not zero). "
+                "Threshold 5% a priori.")))
 
     first_seen: Dict[tuple, str] = {}
     for r in sorted(regs, key=lambda r: str(r.get("date", ""))):

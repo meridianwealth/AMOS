@@ -159,9 +159,11 @@ def run_arch_light(run_on: str, receipts: list) -> None:
             component_label="Shared truth layer",
             question_id=f"ARCH.append_only.{os.path.basename(ledger_path)}",
             outcome=verdict, seed=None, inputs_note=f"ledger={ledger_path}",
-            detail=("append-only holds" if verdict == "GREEN" else
-                    "first sight — snapshot taken" if verdict == "SKIPPED"
-                    else f"MUTATION: {ledger_path} history rewritten")))
+            detail=(("append-only holds" if verdict == "GREEN" else
+                     "first sight — snapshot taken" if verdict == "SKIPPED"
+                     else f"MUTATION: {ledger_path} history rewritten")
+                    # I58 / CL-110: what changed, when anything did
+                    + (f" — {mon.last[ledger_path]}" if mon.last.get(ledger_path) else ""))))
     ids = {r.ruling_id for r in RULINGS}
     orphans = orphan_citations(
         _glob.glob("adaptive_apex/health/*.py")

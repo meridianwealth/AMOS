@@ -24,13 +24,37 @@ def _reg(i, fam="ma_cross", cell="SOL-USD.CC 8h", basis="same spec",
 
 
 def test_reask_detector_fires_on_planted_identical_specs(tmp_path):
-    _pool(tmp_path, [_reg(i) for i in range(10)])       # 10x same spec
+    # I58 / CL-109 (2026-10-06): a FORGOTTEN re-ask is the same question on a
+    # LATER day before the floor of new bars could exist. The first form of
+    # this plant put ten identical specs on ONE day — the shape of sibling
+    # effects sharing a screen, which the old detector wrongly counted
+    rows = [_reg(i, date=f"2026-09-0{1 + i}") for i in range(6)]   # 8h, one day apart
+    _pool(tmp_path, rows)
     receipts, stats = analyze_creation_learning("2026-09-07",
                                                 root=str(tmp_path))
     forgets = [r for r in receipts
                if "forgets" in r.question_id][0]
     assert forgets.outcome == "RED"
-    assert stats["redundant_reasks"] == 9
+    assert stats["redundant_reasks"] == 5          # at most 3 new 8h bars a day, under the 21 floor
+
+
+def test_same_day_siblings_and_reasks_past_the_floor_are_not_forgetting(tmp_path):
+    siblings = [_reg(i, date="2026-09-06") for i in range(10)]                    # one shape, ten effects
+    past_floor = [_reg(100, cell="A 1d", basis="b", date="2026-08-01"),
+                  _reg(101, cell="A 1d", basis="b", date="2026-09-06")]           # 36 days > 21 daily bars
+    _pool(tmp_path, siblings + past_floor)
+    receipts, stats = analyze_creation_learning("2026-09-07", root=str(tmp_path))
+    forgets = [r for r in receipts if "forgets" in r.question_id][0]
+    assert forgets.outcome == "GREEN" and stats["redundant_reasks"] == 0
+
+
+def test_a_basis_carrying_its_own_date_is_unmeasured_not_counted(tmp_path):
+    rows = [_reg(i, basis=f"run of 2026-09-0{1 + i}", date=f"2026-09-0{1 + i}") for i in range(6)]
+    _pool(tmp_path, rows)
+    receipts, stats = analyze_creation_learning("2026-09-07", root=str(tmp_path))
+    forgets = [r for r in receipts if "forgets" in r.question_id][0]
+    assert stats["redundant_reasks"] == 0 and stats["reask_unreadable"] == 6
+    assert "UNMEASURED" in forgets.detail
 
 
 def test_distinct_specs_stay_green(tmp_path):
