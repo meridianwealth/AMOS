@@ -74138,3 +74138,210 @@ because git history is append-only in the same sense this ledger is.
 FILES: this note only. `adaptive_apex/governance/id_registry.py` line 767 is
 left EXACTLY as that session wrote it — reverting a correct entry to tidy an
 attribution would be a second error on top of the first.
+
+
+## Addendum 611 — THE FIRST SITTING ON THE SELF-RESOLVED PROVISIONALS: nine ruled of twenty-four (`R-1`..`R-9`), **one amended on Hussain's correction**, **one OVERTURNED AND BUILT** — and the sitting itself found three live defects, including that the estate raised **76 REDs and froze nothing** and that a freeze would be **invisible** if it happened (2026-10-06)
+
+### 1. WHAT WAS ASKED
+
+Hussain, 2026-10-06: **"the 24 provisional ones. one by one present them to
+me along with what the provisional is and once i ratify one present the other
+one. do not stop till the queue is cleared up"**.
+
+`I52 HC-GOV-INTERVAL` had measured the queue: **24 of 25 provisionals awaiting
+confirm were INVISIBLE to the sitting** (`adaptive_apex/alerts/rulings.py`
+reads a ledger RULINGS line only when it says "raised", and the closure build
+order not at all), oldest 4 days. This is the first time any of them has been
+put in front of him.
+
+### 2. THE NINE, AND THEIR DISPOSITIONS
+
+      R-1    RATIFIED              no constant-field threshold; fires at exactly one
+                                   value over >=30 rows (AUC 0.415; 0.95 adds 13
+                                   flags and 0 faults)
+      R-2    RATIFIED              drill and test samples removed from the live
+                                   liveness baselines (NIST 6.3.2; precedent 202)
+      R-3    RATIFIED AS AMENDED   see section 3 - HIS correction
+      R-4    RATIFIED              CORRECT carries a RED that CAPABILITY may not
+                                   emit; ALREADY APPLIED at one of three sites
+      R-5    RATIFIED              WIRED = reach from a standing entry point;
+                                   "pinned by a test" is its own lower grade TESTED
+      R-6b   RATIFIED              the liveness baseline holds SPACING BETWEEN
+                                   WRITES (false alarms 1.6 -> 0.0 daily,
+                                   10.8 -> 2.5 irregular, every stall still caught)
+      R-7    RATIFIED              a freeze board the checker writes and each loop
+                                   reads at its gate, inert until a suite earns RED
+      R-8    RATIFIED              human-found faults backfilled into the
+                                   external-discovery ledger (H63)
+      R-9    OVERTURNED AND BUILT  see section 4
+
+### 3. **`R-3` AMENDED ON HUSSAIN'S OWN CORRECTION, AND HE WAS RIGHT TWICE**
+
+`R-3` read *"the planted harness **will read far below** H2's 0.80 power"*.
+He objected: **"but how can you declare the test is small when you dont even
+know for a fact if the test is small?"** That is **R4 clause (c)** —
+*"unmeasured"* licenses no claim about a VALUE — and the resolution asserted
+one.
+
+Then, on being told the bar was unreachable: **"if you're missing data to
+achieve the sharpe target you dont say achieving the target is impossible, you
+should raise it as a fault that we need data to achieve it. it is possible and
+you just need data to get it would be the right framing."**
+
+**Measured against that framing, and it changes the disposition entirely.**
+H2's 0.80 at planted Sharpe 0.5 needs **24.7 span-years** at breadth 1; the
+real BTC archive is **3,180 bars, 2017-08 to 2026-05, about 8.7 years**. But
+**breadth closes it on the data already held**: B independent edges at Sharpe
+0.5 give a portfolio Sharpe of 0.5*sqrt(B), so **2.7 independent edges clear
+0.80 on 8.7 years** (B=3 reads 0.83). Higher frequency buys nothing — a
+Sharpe's standard error scales with calendar span, not sampling density (Lo
+2002, grade A). Ceiling reproduced: **0.57 analytic against 0.550 simulated**
+over 400 worlds, seed 20261005.
+
+So **H2 STANDS at 0.80** and the shortfall is filed as a DATA FAULT —
+insufficient effective breadth — whose remedy is already a register row,
+`Z3 M14-BREADTH-RESTATED`. Nobody had connected `R-3`'s power shortfall to
+`Z3`'s breadth measurement; they are the same problem. `traded_universe` is 2
+and both members are Kraken spot, so effective breadth is probably under 2,
+which `Z3`'s own done-when already predicts as the finding.
+
+### 4. **`R-9` OVERTURNED: the watcher is BUILT AND WIRED, and its refusal was sound arithmetic about the wrong design**
+
+`R-9` read *"NOT built. Revisit when a fault is shown that static reach
+provably misses"*, on a measured cost — *"~0% for reach recording, +536% for
+capturing callers"*. Hussain: **"build the watcher then ... i dont want to
+find problems like this again. finding problems is why the checkers were set
+up and if we find a gap or limitation we try our best to fix and upgrade it
+rather than leaving it."**
+
+**The figure is CORRECT and reproduces** — re-measured on this machine,
+Python 3.14.3, 2,000,000 calls, best of 5:
+
+      baseline                                        0.103s
+      PY_START + DISABLE (first-seen)                 0.104s     +0.9%
+      + run-scoped ROOT tag (what was built)          0.101s     -1.4%
+      every call + caller frame walk (R-9's design)   0.644s   +527.3%
+
+**+527% against R-9's +536%, within 2%. But it priced a question `R-5` never
+asks.** Capturing the immediate CALLER needs a `sys._getframe` walk per call;
+`R-5` defines WIRED as reach from a **standing entry point**, which is a
+property of the stack's **ROOT** — one value per run, set once at the loop's
+entry, free.
+
+**One limitation found and CLOSED rather than carried:** `mon.DISABLE` is
+permanent per code object, so a function reached by two loops was credited
+only to the first (measured: `[('shared','creation')]` against
+`[('shared','creation'),('shared','tester')]`). `mark_run()` calls
+`restart_events()` at each run entry — one callback per function per run,
+never per call — at **+2.2%** over 200 runs x 10,000 calls.
+
+**It sees what static tracing cannot**, each case attacked rather than argued:
+dict dispatch, `getattr`, an exception path, another thread, a generator body
+and a C-level callback (`sorted(key=...)`) all **SEEN**; a module merely
+IMPORTED yields only its module-level code object, so an import does not forge
+reach for the functions inside it. Filtered to the repo, because an unfiltered
+probe captured 128 qualnames of mostly stdlib in a few lines.
+
+**And it mechanises `R-9`'s own trigger**, which was stated and unmonitored:
+`static_reach_misses()` names every module static reach calls unreached that a
+standing root actually ran.
+
+**WIRED, fail-open, into all three standing loops** — `arm("creation")` in
+`scripts/loop_background.py`, `arm("tester")` in `scripts/loop_tester.py`,
+`arm("prospecting")` in `scripts/loop_fabric.py`, each with `cycle_done()` per
+cycle. A bad root, an unwritable store and a failed flush all return False
+rather than raising, and a failed flush leaves the watcher armed so the next
+cycle still records. Verified: **78 foreign tests pass with it armed, exit 0,
+1.93s against a 1.93s baseline, zero non-repo leakage.**
+
+### 5. THREE LIVE DEFECTS THE SITTING FOUND, ALL FILED
+
+**(a) `I59 HC-ZERO-TOLERANCE-RAISE` (tier 1) — the estate raised 76 REDs and
+froze nothing.** `full_assurance.py:688` and `:795` each compute
+`outcome = "RED" if <breach>` and hand it to `capability_receipt`, which
+RAISES on RED by H34 — proved by calling it. So a **Class-1 apply** and a
+**broken 2x-Kelly sizing bound** CRASH rather than alarm, and
+`full_assurance.py:707` records that this already hid one real RED. `R-4` is
+already applied at the third site (`_cost_sensitivity`, 2026-10-03, the code
+cites the ruling), so this is finishing a proven ruling, not deciding
+anything. **And `SUITE_OF_CHECKER` maps only 4 of 8 checkers**, so
+ARCHITECTURE (11 raw REDs) and DOUBLE_LOOP (7) can never earn RED authority at
+any run count AND their false alarms are never counted against H10 — outside
+accountability in both directions.
+
+**(b) `CL-114` [HEALTH], folded onto `I59` — a freeze would be INVISIBLE.**
+Hussain: *"if a certain part of the estate gets frozen i want the health
+checker to cleanly highlight it"*, then *"do we have the checker checking if a
+loop is frozen"*. Measured: **`FREEZE BOARD` appears 0 times in
+`full_assurance_report.txt`** — `board_line` is printed to stdout at
+`run_health_checker.py:529`, the line BEFORE `run_full_assurance` is called —
+and no question asks freeze state at all, the four `H32.<loop>.not_frozen`
+being LEARNER staleness in a different sense of the word.
+
+**(c) tonight's ledger RED is a FALSE ALARM, and could not have acted
+anyway.** `ARCH.append_only.MILESTONE_LEDGER.md` read **RED** —
+*"MUTATION: history rewritten"* — on the single most protected invariant in
+the estate, and was demoted with *"ARCHITECTURE has no drill suite: no
+authority to raise RED"*. Verified false: the first 4,156,090 bytes are
+byte-identical to the 02:31 snapshot and the file grew 121,480 bytes by pure
+append. It came from PRE-I58 code (`architecture.py`'s fix landed 10:36; the
+nightly ran 02:31), and that code's own docstring admits the pattern — *"a
+sanction ... read RED 'history rewritten' ... and it kept no diff"*.
+
+### 6. **FIVE ERRORS OF MINE IN THE SITTING, EACH CAUGHT AND EACH RECORDED**
+
+1. **A REGRESSION I CAUSED AND THE SUITE CAUGHT.** I struck the false
+   paragraph in `gate_scorer.estimate_icc` — and `gate_scorer.py` is a PORT,
+   byte-pinned to the Meridian reference. Three tests in
+   `test_scenario_oracle_fidelity.py` went red. **The warning was in a
+   sentence I had quoted that same day**: `m14_gate_score.py:146`, *"The port
+   itself is untouched — it is pinned byte-for-byte."* Reverted; the dated
+   note under addendum 608 is the record.
+2. **A false absence.** I claimed `loop_fabric.py` had no freeze gate. It is
+   in the child process, `run_prospecting.py:327`. Following the subprocess
+   caught it.
+3. **A self-cancelling formula.** `icc1_end = nominal / (nominal / min(effs))`
+   cancels to `min(effs)`, so it printed the observed minimum under the label
+   of a theoretical bound.
+4. **An invalid measurement that printed its own refutation.** The first
+   watcher timings reported `+3.8%` and `+1.7%` for callbacks that had
+   captured NOTHING — `DISABLE` had retired the workload — and the zero was on
+   screen. Every figure in section 4 comes from a run that asserts a non-zero
+   capture count before reporting a time.
+5. **A defect in my own fail-open wrapper, caught by my own test on its first
+   run.** `arm()` caught the already-armed refusal and called `stop()` in the
+   handler, so a stray second arm **silently disarmed a live watcher** while
+   every call still returned cleanly.
+
+**The common shape, named by the concurrent L09 session and worth carrying:
+verifying one dimension of a claim and asserting the other.** Six instances in
+one day across two sessions, every one under full attention — which is why the
+remedy is a mechanical check and not more diligence. It is now in
+`tools/fold_clusters.py --protocol`.
+
+RULINGS: **nine ruled by Hussain in session — `R-1`, `R-2`, `R-4`, `R-5`,
+`R-6b`, `R-7`, `R-8` ratified as written; `R-3` RATIFIED AS AMENDED on his two
+corrections; `R-9` OVERTURNED, built and wired.** `R-9` is the FIRST OVERTURN
+on record, so under `config/delegation_interval.yaml`
+`overturn.on_classification.classification_count: 1` its class returns to
+review. **Fifteen provisionals remain** (`R-10`..`R-22`, `R-24`, `ADD-581`,
+`ADD-592`). Nothing was self-resolved in this addendum.
+
+FILES. `adaptive_apex/health/runtime_reach.py` (**new** — the watcher);
+`tests/test_runtime_reach.py` (**new**, 20 pins);
+`scripts/loop_background.py`, `scripts/loop_tester.py`,
+`scripts/loop_fabric.py` (wired, fail-open);
+`scripts/icc_sensitivity.py` (conclusion DERIVED, the planning basis named,
+the self-cancelling bound fixed); `tests/test_x07_effective_n_reachability.py`
+(**new**, 12 pins); `scripts/mc_effective_n_floor.py` (**new**, 6 invariants,
+2 plants RED); `research/R-X07-effective-n.md` (**new**, three legs + one
+contrary grade-A source); `data/research/break_tests.jsonl` (**new** — the
+§25 record's first three real uses: `X07-EFFN`, `R4-LENS-ROUTE`,
+`R9-RUNTIME-REACH`; 19 items prescribed, 0 skipped, 13 faults caught, both
+rates correctly UNMEASURED under the ruled floor of 30);
+`tests/test_one_register.py` (`FOLDED_CL_BASELINE` 25 -> 26);
+`adaptive_apex/governance/id_registry.py` (`CL-114` -> `I59`, carried into
+HEAD by the L09 session's cb6a7c6 and attributed in their 967e978); vault
+`05-build/open-items.md` (`I59` and `CL-114` filed, `X07` closed).
+**`adaptive_apex/scenarios/gate_scorer.py` is deliberately UNCHANGED** — the
+revert above.

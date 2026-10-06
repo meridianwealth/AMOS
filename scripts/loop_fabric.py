@@ -197,6 +197,15 @@ def main() -> int:
     ap.add_argument("--interval-seconds", type=int, default=3600)
     args = ap.parse_args()
     on = args.run_on
+    # RUNTIME REACH (R-9, overturned 2026-10-06): what this standing entry
+    # point actually EXECUTES, per cycle. -1.4% measured, FAIL-OPEN — a
+    # watcher fault cannot stop this loop. NOTE this loop dispatches its real
+    # work to `scripts/run_prospecting.py` in a SUBPROCESS, so what is
+    # recorded here is the loop's own closure; the child's reach is the
+    # child's to record. That asymmetry is why `loop_fabric` once read as
+    # having no freeze gate when the gate was in the child all along.
+    from adaptive_apex.health.runtime_reach import arm, cycle_done
+    arm("prospecting", f"prospecting-{int(time.time())}")
     while True:
         # ONE clock read per cycle, here and nowhere else, threaded into the
         # cycle (F14). `one_cycle` and every module it calls stay clock-free,
@@ -204,6 +213,7 @@ def main() -> int:
         recorded_at = _dt.datetime.now().replace(microsecond=0).isoformat(
             timespec="seconds")
         row = one_cycle(on, recorded_at=recorded_at)
+        cycle_done(on)
         print(json.dumps({k: row[k] for k in row if k != "tick_tail"},
                          ensure_ascii=False))
         if not args.continuous:

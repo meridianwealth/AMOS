@@ -339,6 +339,11 @@ def main() -> int:
     args = ap.parse_args()
 
     on = args.run_on
+    # RUNTIME REACH (R-9, overturned 2026-10-06): what this standing entry
+    # point actually EXECUTES, per cycle. -1.4% measured, FAIL-OPEN — a
+    # watcher fault cannot stop this loop.
+    from adaptive_apex.health.runtime_reach import arm, cycle_done
+    arm("tester", f"tester-{int(time.time())}")
     while True:
         # ONE clock read per cycle, here and nowhere else (F14). `one_cycle`
         # and every module it calls stay clock-free, which is why the stamp has
@@ -346,6 +351,7 @@ def main() -> int:
         recorded_at = _dt.datetime.now().replace(microsecond=0).isoformat(
             timespec="seconds")
         row = one_cycle(on, recorded_at=recorded_at)
+        cycle_done(on)
         print(json.dumps({k: row[k] for k in
                           ("cycle_on", "intake", "t0_rc", "t1_rc")},
                          ensure_ascii=False))

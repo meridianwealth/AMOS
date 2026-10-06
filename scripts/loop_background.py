@@ -1935,10 +1935,21 @@ def main() -> None:
 
 if __name__ == "__main__":
     import time
+    # RUNTIME REACH (R-9, overturned by Hussain 2026-10-06). Records which
+    # functions this standing entry point actually EXECUTES, which is the
+    # question `R-5` asks and static tracing cannot answer for a call made
+    # through a dict, a getattr, a lazy import or a C-level callback.
+    # Measured at -1.4% against baseline; FAIL-OPEN, so a watcher fault
+    # cannot stop this loop. See adaptive_apex/health/runtime_reach.py.
+    from adaptive_apex.health.runtime_reach import arm, cycle_done
     ap_probe = "--continuous" in sys.argv
+    _run_id = f"creation-{int(time.time())}"
+    arm("creation", _run_id)
     if not ap_probe:
         main()
+        cycle_done()
     else:
         while True:   # runs until the operator stops the task
             main()
+            cycle_done()
             time.sleep(3600)
