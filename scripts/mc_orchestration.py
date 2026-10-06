@@ -181,6 +181,12 @@ class Policy:
     tier_gate: bool = True
     #: one integrator lands every fold, so the ratchets are computed once
     integrator: bool = False
+    #: the ratchet is a GROW-ONLY SET of folded ids rather than a COUNT.
+    #: By CALM (Hellerstein & Alvaro) a monotonic problem needs NO
+    #: coordination, and a G-Set merges by union (Shapiro et al. 2011) — so
+    #: two sessions folding at once cannot lose each other's update and no
+    #: integrator is required for this channel. Tested, not assumed.
+    monotonic_ratchet: bool = False
     #: do this cluster before anything else
     first: tuple = ()
     #: hold this cluster back until everything else is done — the control for
@@ -213,6 +219,13 @@ POLICIES = (
     # policy with itself. That is the finding, and this is the control it
     # needed.
     Policy("protocol+F21-LAST", concurrency=5, last=("F21-GOVERNANCE-TOOLING",)),
+    # THE PROPOSAL UNDER TEST: no integrator process at all, just a
+    # data-structure change that makes the shared ratchet monotonic.
+    Policy("monotonic-ratchet", concurrency=5, monotonic_ratchet=True),
+    Policy("monotonic+F21+F19", concurrency=5, monotonic_ratchet=True,
+           first=("F21-GOVERNANCE-TOOLING", "F19-LOOP-MAIN-REFACTOR")),
+    Policy("monotonic-wide", concurrency=10, monotonic_ratchet=True,
+           first=("F21-GOVERNANCE-TOOLING", "F19-LOOP-MAIN-REFACTOR")),
 )
 
 
@@ -333,7 +346,7 @@ def simulate(world: World, pol: Policy, rates: dict, rng: random.Random,
 
         # ---- folds landing this round
         landing = [k for k in keys if running[k] <= 0]
-        if len(landing) > 1 and not pol.integrator:
+        if len(landing) > 1 and not (pol.integrator or pol.monotonic_ratchet):
             # Every fold rewrites the same two ratchet literals. The rate is
             # CONSULTED here — it was declared and never read in the first
             # version, so `--plant-no-serialisation` set a number nothing
@@ -345,7 +358,8 @@ def simulate(world: World, pol: Policy, rates: dict, rng: random.Random,
             rework += clashes
             if rng.random() < rates["p_stale_generated_column"]:
                 stale_columns += 1
-        if (landing and not pol.integrator and len(landing) > 1
+        serialised = pol.integrator or pol.monotonic_ratchet
+        if (landing and not serialised and len(landing) > 1
                 and rates["p_ratchet_clash_per_pair"] > 0):
             if not pol.prove_diff and rng.random() < rates["p_sweep_peer_line"]:
                 swept_lines += 1
@@ -621,7 +635,8 @@ def main(argv=None) -> int:
             pol = tuple(Policy(name=x.name, concurrency=1,
                                disjoint=x.disjoint, tier_gate=x.tier_gate,
                                integrator=x.integrator, first=x.first,
-                               last=x.last, prove_diff=x.prove_diff)
+                               last=x.last, prove_diff=x.prove_diff,
+                               monotonic_ratchet=x.monotonic_ratchet)
                         for x in POLICIES)
         r = run(world, rates_for(p), args.seeds, max(60, args.reps // 4),
                 policies=pol)
