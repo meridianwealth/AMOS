@@ -728,6 +728,28 @@ CROSS-SESSION HYGIENE
   * Stage EXPLICIT paths. Other sessions hold untracked files in the same
     directories, so `git add adaptive_apex/research/` sweeps their work into
     your commit. Check `git ls-files --others` first.
+  * **STAGING A PATH IS NOT AUDITING WHAT IS IN IT**, and this one was paid
+    for twice over on 2026-10-06. An explicit path protects you from sweeping
+    a peer's whole FILE; it does NOTHING about a peer's LINE inside a file you
+    both edited -- and `CL_DISPOSITION` and the two ratchet literals are
+    exactly that kind of shared content. The L09 session took a peer's advice
+    to stage explicit paths, followed it precisely, and still carried that
+    peer's own disposition entry into commit `cb6a7c6` under a message saying
+    no other session's work travelled (corrected by `967e978` and a dated note
+    under addendum 610). The advice was not wrong; it was INCOMPLETE, and both
+    sessions had to find that out.
+    So: `git diff <file>` BEFORE you stage a tracked file and read whose lines
+    are in it, then `git diff --cached` AFTER staging and read it again. The
+    path being yours to stage says nothing about the content being yours to
+    commit.
+  * THE GENERAL SHAPE, named because it recurred six times in one day across
+    two sessions: **verifying one dimension of a claim and asserting the
+    other.** Checked untracked, asserted tracked. Wrote the R24 declaration,
+    did not read the checker. Wrote the grade table, did not read the regex.
+    Verified a docstring paragraph was false, did not verify the file was a
+    byte-pinned port. Verified a loop file had no freeze gate, did not verify
+    the subprocess it shells into. When you are about to assert something,
+    ask which dimension you have NOT measured.
   * Name whose addenda travel in your commit message.
   * ListAgents + SendMessage before writing, and verify any id free yourself
     with `--check` plus grep of BOTH trees. Do not take a peer's word, and do
