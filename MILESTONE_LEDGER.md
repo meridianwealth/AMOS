@@ -74068,3 +74068,73 @@ vault `05-build/fault-build-order.md` (a section pointing at it, replacing
 "choose your cluster at station 2" for every future session);
 vault `05-build/open-items.md` (the `Order` column regenerated LAST, after a
 concurrent session's row landed — 33 live rows).
+
+*Dated correction 2026-10-06, same day, under addendum 610 — commit `cb6a7c6`
+carries ANOTHER SESSION'S WORK and its message says it does not:*
+
+**THE CLAIM THAT IS WRONG.** `cb6a7c6`'s message states *"No other session's
+work is in this commit; fx's untracked files under `adaptive_apex/research/`,
+`scripts/`, `tests/` and `research/` were deliberately not staged."* The second
+half is true and was verified with `git ls-files --others`. **The first half is
+false.** That commit contains, at `adaptive_apex/governance/id_registry.py`
+line 767, the `fx` session's own disposition entry:
+
+    "114": "HC-ZERO-TOLERANCE-RAISE",
+
+It is CL-114 — the freeze path written, honoured and observed by nothing —
+logged and folded onto `I59` by that session in one act, which is why the
+unfolded count stayed at 88 while the folded count moved. Their work, in my
+commit, under my message saying otherwise.
+
+**HOW IT HAPPENED, because the mechanism matters more than the instance.** I
+checked the UNTRACKED files for contamination — correctly, and the `fx` session
+had warned me that `git add adaptive_apex/research/` would sweep its
+`breaktest_record.py`. I staged explicit paths and that hazard did not fire.
+**But I never diffed the TRACKED files I was staging against HEAD to ask whose
+changes were already in them.** `id_registry.py` was a file I had edited, so I
+staged it whole, and a concurrent session had appended one line to the same
+dict between my edit and my `git add`.
+
+**This is the session's own repeated error in its fourth costume.** Four times
+today I verified one dimension of a claim and asserted the other: the `R24`
+literal (wrote the declaration, did not read the checker); the grade column
+(wrote the table, did not read the regex); the cluster map's `files` lists
+(wrote the note "the conflict graph will say so", did not check that it could);
+and now a commit's provenance (checked untracked, did not check tracked).
+**The general form is the one L08 already named — MEASURING a blast radius is
+not AUDITING it — and it now has a second limb: STAGING a path is not
+AUDITING what is in it.**
+
+**THE RULE, for any session landing work in a shared tree:** before committing,
+run `git diff --cached` over every TRACKED file you staged and read it, not
+just `git ls-files --others`. An explicit path protects you from sweeping a
+peer's whole FILE; it does not protect you from sweeping a peer's LINE inside a
+file you both edited. `CL-103` already forbids synthesising a ledger to avoid
+this; the same hazard lives in every shared dict, and `CL_DISPOSITION` is one.
+
+**WHAT IS NOT WRONG, verified rather than assumed.** The entry itself is
+correct and I am not reverting it: `tools/id_namespace.py --check CL-114`
+resolves to `open-items.md:623`, the map reads 26 entries, and measured on the
+live register there are 114 active fault ids, 26 folded and **88 unfolded** —
+so `UNFOLDED_CL_BASELINE = 88` is unchanged and still right, and
+`FOLDED_CL_BASELINE` is correctly 26 in the working tree (raised by that
+session a second time this date, with my L09 note kept verbatim beneath it).
+`tools/fold_clusters.py --check` is still green: 88 open rows, 24 clusters,
+every row in exactly one cluster — CL-114 is folded, so it does not need a
+cluster. 50 register and done-index tests pass together on the tree as it
+stands.
+
+**ONE STALE READING CORRECTED IN THE OTHER DIRECTION.** That session reported
+`test_every_row_built_today_is_one_line` failing on `('CR-SCREEN-CORE', 137)`.
+Measured now: the L09 row's `Item` cell is **115 characters**, under the ruled
+120. It was 137, it was shortened before `cb6a7c6` was made, and their reading
+predates the fix. Recorded so the next reader does not go looking for a
+failure that is closed.
+
+RULINGS: none required and none taken. The provenance error is engineering's
+own and is corrected by this note rather than by rewriting a commit message,
+because git history is append-only in the same sense this ledger is.
+
+FILES: this note only. `adaptive_apex/governance/id_registry.py` line 767 is
+left EXACTLY as that session wrote it — reverting a correct entry to tidy an
+attribution would be a second error on top of the first.
