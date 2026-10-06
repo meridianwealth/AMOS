@@ -381,3 +381,88 @@ Best-prepared, in my judgement and with the reason:
 read both. The note carries the final suite numbers, the two further failures
 that were mine, and why the baseline above is not one. The VIEW is never the
 record; the addendum is.*
+
+---
+
+## 11. F19 — STATION 1 IS DONE. START AT STATION 5.
+
+*Measured 2026-10-06 by the L09 session, which stopped BEFORE the extraction on
+a context judgement. `scripts/measure_loop_main_stages.py`, artifact
+`artifacts/measure_loop_main_stages.json`. Re-run it rather than trusting these
+figures — the file grows daily.*
+
+**F19 IS THE UNLOCK: 18 waves become 5 once this lands.** Measured, not argued
+(`tools/fold_clusters.py --waves` and the simulation in addendum 610).
+
+### The row's figure is wrong, and it moves where the defect is
+
+CL-19 says *"`main()` is 1,496 lines with no separable stages"*.
+
+* `main()` is **777 lines**, 40% of a 1,944-line file.
+* It has **NEVER** been 1,496 in the file's recorded history; its maximum is
+  today's 777.
+* **The FILE was exactly 1,496 lines at commit `7cad574` (2026-09-26).** The
+  row took the file's length and attributed it to the function, so the stated
+  scale is roughly double the real one.
+* **The finding the row does NOT state is the growth rate:** 241 lines
+  (2026-08-30) to 777 (2026-10-06) — **+536 lines in 37 days** — while 17 of
+  24 clusters queued up behind it. That, not the absolute size, is what
+  justifies acting first.
+
+### "No separable stages" is also wrong. There are four, and one boundary matters
+
+```
+main() 777
+├── SETUP                                     82   args, universe, config, queues, stamp priors
+├── while  →  for cls in classes             578   33 statements at the branching level
+│   ├── per-INSTRUMENT prologue             ~158   cost route, cost band, series fetch,
+│   │                                              truncation, bar floor, staleness,
+│   │                                              reference price, labels, gate records,
+│   │                                              hand-off rows
+│   └── for eff_name, family in EFFECTS      353   THE PER-CELL PIPELINE
+└── TEARDOWN                                  64   six try blocks
+```
+
+`main()`'s own seams are CLEAN — one statement is 75% of it. **The K18
+instance is the sweep body, and the stage boundary that frees the 17 clusters
+is PER-INSTRUMENT vs PER-CELL, not setup vs sweep.** The live mean-comparison
+screen CL-22 names (`:1689`) sits inside the 353-line inner loop, and so do
+most of the queued call sites. A refactor that extracted setup and teardown
+would feel like progress and free nobody.
+
+### What the extraction has to thread
+
+**19 locals cross a seam inside the sweep** (and 29 across `main()`'s own
+statements) — enumerated in the artifact under
+`M1_M3_shape.sweep.cross_seam_locals`. The heavy ones in `main()` are
+`run_on`, `hunt`, `classes`, `queues`, `_plan`, `args`, `_trows`. That list IS
+the stage signature; K18's definition is *"its stages sharing one frame of
+locals"*, so the locals are the defect rather than a side effect of it.
+
+### THE HARD PART, and it is not the extraction
+
+**A refactor must be a provable NO-OP, and this loop writes nine ledgers.**
+The honest proof is a before/after run on the same inputs producing
+byte-identical writes — not a passing suite, which would not notice a cell
+processed in a different order. Budget most of the cluster for that harness,
+and note L03's precedent: it consolidated 18 sites and proved the change a
+no-op on 84 real combinations before shipping.
+
+Two traps specific to this file:
+
+* `--continuous` changes `cell_run_on` to the DATA's date rather than
+  `run_on` (`:1498`). Any stage taking a date must take it as a parameter;
+  threading `run_on` where `cell_run_on` was meant is a silent determinism
+  break.
+* `prod-10` committed `_fx_targeting_rows()` here (`3dfa980`) and `L07` struck
+  a redundant tier derivation inside the inner loop. Read addenda 595 and the
+  `cost_blocks_for` region before moving anything.
+
+### Why this session stopped here
+
+Station 1 is the non-obvious part and it is complete. The extraction needs the
+511 lines read in full, 19 locals threaded, and the no-op harness built — and
+this is the one file 17 clusters depend on, so a half-extracted inner loop is
+the worst loose end in the programme. Starting it on a nearly-full context
+would have risked exactly that. **A fresh window starts at station 5 with the
+decomposition already decided.**
