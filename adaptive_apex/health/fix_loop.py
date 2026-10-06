@@ -98,8 +98,28 @@ _DATE = re.compile(r"^F-\d{4}-\d{2}-\d{2}-")
 
 def condition_key(finding_id: str) -> str:
     """The defect, not the day it was filed: `F-2026-10-04-CAP-fact:x` →
-    `CAP-fact:x`. 835 findings were 207 conditions (measured 2026-10-05)."""
-    return _DATE.sub("", finding_id)
+    `F-CAP-fact:x`. 835 findings were 207 conditions (measured 2026-10-05).
+
+    I58 / CL-108 (2026-10-06): the canonical form is the STABLE finding id
+    (`adaptive_apex/health/finding.py` `stable_finding_id`, "keyed on the
+    DEFECT"), which the estate switched to on 2026-09-26. The first form of
+    this key stripped "F-<date>-" and left a stable id untouched, so one
+    defect filed both ways became TWO rows (`FX-CAP-x` and `FX-F-CAP-x`; ten
+    live pairs on 2026-10-06)."""
+    return _DATE.sub("F-", str(finding_id))
+
+
+def canon_row(rid: Optional[str]) -> Optional[str]:
+    """A row id in the canonical form. Rows opened before CL-108 under a
+    dated condition (`FX-CAP-x`) fold onto the stable one (`FX-F-CAP-x`); the
+    two logs are append-only, so the mapping is applied when they are READ."""
+    if not rid or not str(rid).startswith("FX-") or str(rid).startswith("FX-F-"):
+        return rid
+    return "FX-F-" + str(rid)[3:]
+
+
+def row_condition(rid: str) -> str:
+    return str(canon_row(rid))[3:]
 
 
 def row_id(order: dict) -> Optional[str]:
@@ -143,7 +163,7 @@ def fold(checker_events: List[dict], agent_events: List[dict]) -> Dict[str, dict
                                      "taken": {}, "diagnosed": {}, "contracted": {}, "proved": {},
                                      "recorded": {}, "meta": {}, "violations": []})
     for e in checker_events:
-        r = _row(e.get("row"))
+        r = _row(canon_row(e.get("row")))
         v, inst = e.get("verb"), int(e.get("inst") or 0)
         if e.get("who") != "checker" or v not in CHECKER_VERBS:
             r["violations"].append(f"{e.get('who')} may not write {v} in the checker's log")
@@ -156,7 +176,7 @@ def fold(checker_events: List[dict], agent_events: List[dict]) -> Dict[str, dict
         else:
             r["closed"][inst] = e.get("on")
     for e in agent_events:
-        r = _row(e.get("row"))
+        r = _row(canon_row(e.get("row")))
         v, inst = e.get("verb"), int(e.get("inst") or 0)
         if e.get("who") != "agent" or v not in AGENT_VERBS:
             r["violations"].append(f"{e.get('who')} may not write {v} in the agent's log")
@@ -190,25 +210,91 @@ def _matches(qid: str, wanted: List[str]) -> bool:
     return any(qid == w or qid.startswith(w + ".") for w in wanted)
 
 
-def detector_days(ledger_rows: List[dict], question_ids: List[str], run_on: str) -> Dict[str, str]:
+#: I58 / CL-108 (2026-10-06). A producer that writes ONE receipt per firing
+#: condition every night it runs, and a completion heartbeat in the same run,
+#: is a ROSTER: on a night its heartbeat is on the ledger, a condition it did
+#: not name has cleared. That is the closed-world assumption (Reiter 1978),
+#: which holds only for a COMPLETE record — hence the heartbeat, and hence
+#: GREEN-by-absence only from the first night the roster carried per-item
+#: receipts. Longest prefix first: a spec requirement's receipt also matches
+#: "CAP.G8.". Each pair read from its producer's code, never inferred.
+ROSTERS: Tuple[Tuple[str, str], ...] = (
+    ("CAP.G8.spec-req-", "H35a.requirements"),   # spec_requirements.py
+    ("CAP.G8.", "CAP.reconcile"),                # capability.py, the G8 gaps
+    ("CAP.G5.", "CAP.reconcile"),                # capability.py, the G5 facts
+)
+
+
+def roster_of(qid: str) -> Optional[Tuple[str, str]]:
+    for prefix, beat in ROSTERS:
+        if qid.startswith(prefix):
+            return prefix, beat
+    return None
+
+
+def _day_state(recs: List[Tuple[str, str]]) -> str:
+    if any(o in ALARM or (o == "SKIPPED" and d.startswith("SHADOW")) for o, d in recs):
+        return "FIRING"
+    if all(o == "GREEN" for o, _d in recs):
+        return "GREEN"
+    return "UNMEASURED"
+
+
+def detector_days(ledger_rows: List[dict], question_ids: List[str], run_on: str,
+                  condition: Optional[str] = None) -> Dict[str, str]:
     """run_on -> FIRING | GREEN | UNMEASURED for the given questions, from the
     harness ledger, every day up to ``run_on``. A shadow "would read AMBER"
     is FIRING; a plain SKIPPED is UNMEASURED; GREEN only when every receipt
-    of those questions that day is GREEN."""
-    by: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
+    of those questions that day is GREEN.
+
+    With ``condition`` (a ROW's reading — I58 / CL-108, 2026-10-06): only the
+    row's OWN receipts decide — those carrying a finding id of this condition,
+    or this exact question id. The question ids of a CAPABILITY finding name
+    its gap CLASS ("CAP.G8") while its receipts name the module
+    ("CAP.G8.<module>"), and the prefix match read every other module's gap
+    as this row firing: 57 of 74 live rows could never close. On a night with
+    no own receipt the row reads GREEN only if its producer's roster
+    completed that night (``ROSTERS``), else UNMEASURED — never a guess."""
+    if condition is None:
+        by: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
+        for r in ledger_rows:
+            day = str(r.get("run_on", ""))
+            if day > run_on or not _matches(str(r.get("question_id", "")), question_ids):
+                continue
+            by[day].append((str(r.get("outcome")), str(r.get("detail", ""))))
+        return {day: _day_state(recs) for day, recs in by.items()}
+    # the row's SPECIFIC questions, learned from receipts that carry its own
+    # finding id ("REPLAY.OPP-2026-09-02-1" for a finding filed under the
+    # stage class "REPLAY.detection"): a producer's GREEN for the same item
+    # often carries no finding id, and must still count as the row's
+    exact = set(question_ids)
+    learned = {str(r.get("question_id", "")) for r in ledger_rows
+               if r.get("finding_id") and condition_key(r["finding_id"]) == condition}
+    own: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
+    rosters = set()
     for r in ledger_rows:
         day = str(r.get("run_on", ""))
-        if day > run_on or not _matches(str(r.get("question_id", "")), question_ids):
+        if day > run_on:
             continue
-        by[day].append((str(r.get("outcome")), str(r.get("detail", ""))))
-    out = {}
-    for day, recs in by.items():
-        if any(o in ALARM or (o == "SKIPPED" and d.startswith("SHADOW")) for o, d in recs):
-            out[day] = "FIRING"
-        elif all(o == "GREEN" for o, _d in recs):
-            out[day] = "GREEN"
-        else:
-            out[day] = "UNMEASURED"
+        qid = str(r.get("question_id", ""))
+        fid = r.get("finding_id")
+        mine = (condition_key(fid) == condition) if fid else (qid in exact or qid in learned)
+        if mine:
+            own[day].append((str(r.get("outcome")), str(r.get("detail", ""))))
+            ro = roster_of(qid)
+            if ro and fid:
+                rosters.add(ro)
+    out = {day: _day_state(recs) for day, recs in own.items()}
+    if len(rosters) != 1:
+        return out                       # no roster, or an ambiguous one: own receipts only
+    prefix, beat = next(iter(rosters))
+    since = min((str(r.get("run_on", "")) for r in ledger_rows
+                 if roster_of(str(r.get("question_id", ""))) == (prefix, beat) and r.get("finding_id")),
+                default=None)
+    beats = {str(r.get("run_on", "")) for r in ledger_rows if r.get("question_id") == beat}
+    for day in beats:
+        if since and since <= day <= run_on and day not in out:
+            out[day] = "GREEN"               # the roster completed and did not name this condition
     return out
 
 
@@ -288,10 +374,10 @@ def checker_step(run_on: str, health_root: str, write: bool = True) -> Tuple[Lis
     events, closed_orders = [], []
     detector_cache: Dict[str, Dict[str, str]] = {}
 
-    def det(qids):
-        key = "|".join(sorted(qids))
+    def det(qids, condition=None):
+        key = "|".join(sorted(qids)) + "#" + str(condition)
         if key not in detector_cache:
-            detector_cache[key] = detector_days(ledger_rows, qids, run_on)
+            detector_cache[key] = detector_days(ledger_rows, qids, run_on, condition)
         return detector_cache[key]
 
     # open / reopen: OPEN orders whose condition fires tonight. Several open
@@ -304,11 +390,12 @@ def checker_step(run_on: str, health_root: str, write: bool = True) -> Tuple[Lis
         rid = row_id(o)
         if rid is None:
             continue
-        f = by_condition.get(condition_key(sorted(o.get("finding_ids"))[0])) or {}
+        cond = condition_key(sorted(o.get("finding_ids"))[0])
+        f = by_condition.get(cond) or {}
         qids = list(f.get("question_ids") or [])
         if not qids:
             continue
-        days = det(qids)
+        days = det(qids, cond)
         tonight = days.get(run_on) or (days[sorted(days)[-1]] if days else None)
         if tonight != "FIRING":
             continue
@@ -331,7 +418,7 @@ def checker_step(run_on: str, health_root: str, write: bool = True) -> Tuple[Lis
         if r["state"] not in ("OPEN", "TAKEN", "PROVED_AWAITING_CHECKER"):
             continue
         qids = (r.get("meta") or {}).get("question_ids") or []
-        if qids and is_quiet(det(qids)):
+        if qids and is_quiet(det(qids, row_condition(r["row"]))):
             events.append({"row": r["row"], "who": "checker", "verb": "closed", "inst": r["instance"],
                            "on": run_on, "proved": r["instance"] in r["proved"]})
             oid = (r.get("meta") or {}).get("order_id")
@@ -363,6 +450,9 @@ def checker_step(run_on: str, health_root: str, write: bool = True) -> Tuple[Lis
                                   "CLOSED_WITHOUT_PROOF", "UNKNOWN")}}
     if write:
         path = os.path.join(health_root, LOOP_DIR, QUEUE_BASENAME)
+        # the folder existed only as a side effect of an event append; a night
+        # with no event (now the usual case for a quiet queue) raised here
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         tmp = path + ".tmp"
         with open(tmp, "w", encoding="utf-8") as fh:
             json.dump(rec, fh, indent=1, sort_keys=True)
@@ -391,7 +481,7 @@ def inspect(rows: Dict[str, dict], q: List[dict], run_on: str, det) -> List[Chec
         if r["state"] != "PROVED_AWAITING_CHECKER":
             continue
         proved_on = (r["proved"].get(cur) or {}).get("on") or run_on
-        days = det((r.get("meta") or {}).get("question_ids") or [])
+        days = det((r.get("meta") or {}).get("question_ids") or [], row_condition(r["row"]))
         if any(d > proved_on and v == "FIRING" for d, v in days.items()):
             claimed.append(r["row"])
     out.append(_r(run_on, "HC.fixloop.claimed", "AMBER" if claimed else "GREEN", note,
@@ -453,6 +543,7 @@ def agent_event(health_root: str, *, row: str, verb: str, on: str, **fields) -> 
     no `closed` verb; that is the checker's."""
     if verb not in AGENT_VERBS:
         raise ValueError(f"the agent's verbs are {AGENT_VERBS}; {verb!r} is not one of them")
+    row = canon_row(row)
     rows = load(health_root)
     r = rows.get(row)
     if r is None or r["state"] in ("CLOSED", "CLOSED_WITHOUT_PROOF", "UNKNOWN"):

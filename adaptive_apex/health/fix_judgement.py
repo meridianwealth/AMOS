@@ -108,7 +108,8 @@ def load_reads(health_root: str) -> Dict[str, Dict[int, List[dict]]]:
     for e in _rows(reader_path(health_root)):
         if e.get("who") != "reader" or e.get("verb") != "read":
             continue
-        out.setdefault(e.get("row"), {}).setdefault(int(e.get("inst") or 0), []).append(e)
+        from .fix_loop import canon_row
+        out.setdefault(canon_row(e.get("row")), {}).setdefault(int(e.get("inst") or 0), []).append(e)
     return out
 
 
@@ -179,6 +180,8 @@ def reader_event(health_root: str, *, row: str, on: str, klass: str, locus: str,
         raise ValueError(f"klass {klass!r} is not a benchmark class (K01..K18 or K00:<reason>)")
     if not reader_id or reader_id.lower() in ("agent", "builder"):
         raise ValueError("a reader names itself, and is not the agent that builds the row")
+    from .fix_loop import canon_row
+    row = canon_row(row)
     r = load(health_root).get(row)
     if r is None or r["state"] in ("CLOSED", "CLOSED_WITHOUT_PROOF", "UNKNOWN"):
         raise ValueError(f"{row} is not a live row")
@@ -229,10 +232,10 @@ def ledger_detector(health_root: str, on: str):
     ledger_rows = _rows(os.path.join(health_root, "harness_ledger.jsonl"))
     cache: Dict[str, Dict[str, str]] = {}
 
-    def det(qids):
-        k = "|".join(sorted(qids))
+    def det(qids, condition=None):
+        k = "|".join(sorted(qids)) + "#" + str(condition)
         if k not in cache:
-            cache[k] = detector_days(ledger_rows, list(qids), on)
+            cache[k] = detector_days(ledger_rows, list(qids), on, condition)
         return cache[k]
     return det
 
@@ -293,13 +296,20 @@ def score_contract(r: dict, inst: int, det) -> Tuple[bool, str]:
     quiet = list(c.get("quiet") or [])
     unmoved = list(c.get("unmoved") or [])
     bad = []
+    # I58 / CL-108: a question that is one of the ROW's own is read for the
+    # row's condition, never by prefix across every module of its gap class
+    from .fix_loop import row_condition
+    own = set((r.get("meta") or {}).get("question_ids") or [])
+
+    def read(qid):
+        return det([qid], row_condition(r["row"])) if qid in own else det([qid])
     for qid in quiet:
-        days = det([qid])
+        days = read(qid)
         if days.get(closed_on) != "GREEN":
             bad.append(f"{qid} was not GREEN on the closing day ({days.get(closed_on, 'no receipt')})")
     since = str(c.get("on") or "")
     for qid in unmoved:
-        fired = [d for d, v in det([qid]).items() if since <= d <= closed_on and v == "FIRING"]
+        fired = [d for d, v in read(qid).items() if since <= d <= closed_on and v == "FIRING"]
         if fired:
             bad.append(f"{qid} MOVED (fired on {fired[0]}) though the contract said it would not")
     by = str(c.get("by") or "")

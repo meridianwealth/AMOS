@@ -73231,3 +73231,75 @@ than duplicated.
 FILES. `MILESTONE_LEDGER.md` (this addendum); vault
 `05-build/open-items.md` (six rows added, legacy #3's Status). **No code
 changed.**
+## Addendum 605 — `I58` part 1, CL-108 FIXED: the fix loop now reads each row from its OWN receipts — **57 of 74 rows were read through their class and could never close; one defect filed two ways was two rows; and 22 real known-opportunity misses were never opened at all** (2026-10-06)
+
+### 1. THE DEFECT (found by the I54 blind reads, addendum 598)
+
+`adaptive_apex/health/fix_loop.py` matched a row's question ids against the
+harness ledger by prefix, and a CAPABILITY finding names its gap CLASS
+(`CAP.G8`) while its receipt names the module (`CAP.G8.<module>`): every
+other module's gap kept every G8 row FIRING, so none could close. Measured on
+the live stores: 57 of 74 rows matched only by prefix. Two more faults in the
+same mechanism surfaced while building — `condition_key` was written for
+dated finding ids and never followed the 2026-09-26 switch to stable ids
+(`adaptive_apex/health/finding.py` `stable_finding_id`), so ten defects were
+two rows each; and the known-opportunity replay files its finding under the
+STAGE (`REPLAY.detection`) and receipts per opportunity (`REPLAY.OPP-...`),
+which the prefix never matched — 22 conditions firing every night were never
+opened. Built under Hussain's standing instruction for health-checker
+upgrades.
+
+### 2. WHAT WAS BUILT
+
+`adaptive_apex/health/fix_loop.py`: `condition_key` maps dated and stable
+filings of one defect to one key, and `canon_row` folds legacy row ids onto
+it when the append-only logs are read (also at `agent_event`, `reader_event`,
+the reader-log fold and the CLI). `detector_days(..., condition=)` reads a
+row from its OWN receipts — by finding id, by exact question, or by the
+specific question its own receipts carry (a producer's GREEN often carries no
+finding id) — and never from a receipt carrying another condition's id. A
+night with no own receipt reads GREEN only if the producer's ROSTER completed
+that night: `ROSTERS` names each producer that writes one receipt per firing
+condition with a completion heartbeat in the same run, each pair read from
+its producer's code (capability.py → `CAP.reconcile`; spec_requirements.py →
+`H35a.requirements`), and only from the first night the roster carried
+per-item receipts — the closed-world assumption over a provably complete
+record. `adaptive_apex/health/spec_requirements.py` now writes one receipt
+per ABSENT requirement after its aggregate, so a spec row has a nightly
+signal of its own. Contract scoring reads a row's own question the same way.
+The queue writer makes its own folder (it existed only as a side effect of
+an event append, and a quiet night raised).
+
+### 3. RESULT (dry run on the live stores)
+
+The five rows two readers called false alarms CLOSE (`health.vocabulary`,
+`health.diagnostics`, `health.coverage_closure`, and the two "orphan"
+modules); the ten duplicate pairs fold (74 → 64 live rows before tonight's
+opens); the 22 replay misses OPEN for the first time; no spec requirement
+closes on history — they read nothing until tonight's per-item receipts.
+`scripts/mc_fix_loop_detector.py` (R24, both plants RED): cleared conditions
+close at 0.99 against the old reading's 0.00, with 0.00 false closes. **The
+first plant MISSED** and found the old reading's second defect: with no
+siblings at all it still closed nothing, because a roster writes nothing for
+a cleared condition and absence was never read as GREEN.
+
+**The builder disagrees with both readers on the locus** (they placed it in
+`adaptive_apex/health/capability.py`): three producers share the class-versus-
+item shape and several consumers key on the class question, so the fix is in
+the one place that compares. Recorded, not hidden
+(`research/R-I58-fix-loop-detector.md` §3).
+
+SUITE: tests/test_fix_loop.py, tests/test_fix_judgement.py,
+tests/test_health_spec_requirements.py 22 collected before, 28 after (+6,
+two-way); the fixture's receipt now carries its finding id, as the estate's
+producers write it — its first form was the shape of the bug; full suite
+recorded in the commit.
+
+RULINGS: none raised. One choice a priori in the simulation only (a roster crash one night in twelve); no number in a decision path; QUIET_DAYS unchanged.
+
+FILES. New: `research/R-I58-fix-loop-detector.md`, `scripts/mc_fix_loop_detector.py`,
+`artifacts/mc_fix_loop_detector.json`. Edited: `adaptive_apex/health/fix_loop.py`,
+`adaptive_apex/health/fix_judgement.py`, `adaptive_apex/health/spec_requirements.py`,
+`scripts/fix_loop.py`, `tests/test_fix_loop.py`, `tests/test_fix_judgement.py`,
+`tests/test_health_spec_requirements.py`. Register: CL-108 FIXED; I58 stays
+OPEN on CL-109 and CL-110.

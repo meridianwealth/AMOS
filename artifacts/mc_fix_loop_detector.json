@@ -1,0 +1,74 @@
+[
+ {
+  "seed": 20261006,
+  "worlds": 200,
+  "k": 8,
+  "heartbeat": true,
+  "results": {
+   "PREFIX": {
+    "closed": 0.0,
+    "false_close": 0.0,
+    "opened": 0.479
+   },
+   "OWN": {
+    "closed": 0.994,
+    "false_close": 0.0,
+    "opened": 0.978
+   }
+  }
+ },
+ {
+  "seed": 20261006,
+  "worlds": 200,
+  "k": 1,
+  "heartbeat": true,
+  "results": {
+   "PREFIX": {
+    "closed": 0.0,
+    "false_close": 0.0,
+    "opened": 0.474
+   },
+   "OWN": {
+    "closed": 0.992,
+    "false_close": 0.0,
+    "opened": 0.94
+   }
+  }
+ },
+ {
+  "seed": 20261006,
+  "worlds": 200,
+  "k": 8,
+  "heartbeat": false,
+  "results": {
+   "PREFIX": {
+    "closed": 0.0,
+    "false_close": 0.0,
+    "opened": 0.479
+   },
+   "OWN": {
+    "closed": 0.493,
+    "false_close": 0.0,
+    "opened": 0.978
+   }
+  }
+ },
+ {
+  "seed": 20261006,
+  "worlds": 200,
+  "k": 1,
+  "heartbeat": true,
+  "results": {
+   "PREFIX": {
+    "closed": 1.0,
+    "false_close": 0.0,
+    "opened": 0.94
+   },
+   "OWN": {
+    "closed": 1.0,
+    "false_close": 0.0,
+    "opened": 0.94
+   }
+  }
+ }
+]

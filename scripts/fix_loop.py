@@ -73,6 +73,7 @@ def main(argv=None) -> int:
         print(f"{len(items)} shown ({a.role})")
         return 0
     if a.cmd == "pack":
+        a.row = fl.canon_row(a.row)
         r = fl.load(HEALTH).get(a.row)
         if r is None:
             print(f"REFUSED: no row {a.row}"); return 2
@@ -82,7 +83,7 @@ def main(argv=None) -> int:
         pack = {"row": a.row, "instance": r["instance"], "state": r["state"], "symptom": m.get("symptom"),
                 "order_id": m.get("order_id"), "fix_class": m.get("fix_class"),
                 "question_ids": m.get("question_ids"), "since": m.get("since"),
-                "detector_days": det(m.get("question_ids") or [])}
+                "detector_days": det(m.get("question_ids") or [], fl.row_condition(a.row))}
         print(json.dumps(pack, indent=1, sort_keys=True))   # NO diagnosis, NO contract: the reader stays blind
         return 0
     try:

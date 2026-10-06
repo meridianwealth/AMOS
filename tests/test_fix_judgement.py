@@ -131,7 +131,8 @@ def test_the_proof_waits_for_the_blind_read_and_a_double_disagreement_goes_to_th
     with pytest.raises(ValueError, match="sitting"):
         fl.agent_event(str(h), row=ROW, verb="proved", on="2026-10-01", plant="a", twin="b", note=note)
     rs = {r.question_id: r for r in fl.checker_step("2026-10-01", str(h))[0]}
-    assert rs["HC.fixloop.blind"].outcome == "AMBER" and ROW in rs["HC.fixloop.blind"].detail
+    # ROW is the legacy id; the receipt names the canonical row (I58 / CL-108)
+    assert rs["HC.fixloop.blind"].outcome == "AMBER" and fl.canon_row(ROW) in rs["HC.fixloop.blind"].detail
     # the twin: the second reader agrees, and the proof is admitted
     h2 = _open(tmp_path / "twin")
     fl.agent_event(str(h2), row=ROW, verb="diagnosed", on="2026-10-01", **DIAG)

@@ -39,13 +39,16 @@ def _root(tmp_path, *, orders=None, money=False, fix_class="G"):
 
 
 def _night(h, day, outcome, detail="d"):
+    # I58 / CL-108 (2026-10-06): the receipt carries its finding's id, as the
+    # estate's producers write it; the first form keyed it only by a sub-
+    # question of the finding's class and was the shape of the bug itself
     _w(h / "harness_ledger.jsonl", [{"run_on": day, "question_id": "Q9.C1.x", "outcome": outcome,
-                                     "detail": detail}])
+                                     "detail": detail, "finding_id": f"F-{day}-CAP-x"}])
 
 
 def _state(h):
     rows = fl.load(str(h))
-    return rows["FX-CAP-x"]
+    return rows["FX-F-CAP-x"]          # the canonical (stable-id) row (I58 / CL-108)
 
 
 NOTE_TEXT = """# R-test
@@ -188,7 +191,8 @@ def test_claimed_fixed_still_firing_is_amber_and_its_quiet_twin_green(tmp_path):
                    note=_drill(h, tmp_path))
     _night(h, "2026-10-02", "RED")
     rs = {r.question_id: r for r in fl.checker_step("2026-10-02", str(h))[0]}
-    assert rs["HC.fixloop.claimed"].outcome == "AMBER" and "FX-CAP-x" in rs["HC.fixloop.claimed"].detail
+    # the legacy id given above lands on the canonical row (I58 / CL-108)
+    assert rs["HC.fixloop.claimed"].outcome == "AMBER" and "FX-F-CAP-x" in rs["HC.fixloop.claimed"].detail
     h2 = _root(tmp_path / "twin")
     _night(h2, "2026-10-01", "AMBER")
     fl.checker_step("2026-10-01", str(h2))
@@ -240,3 +244,64 @@ def test_the_cli_refuses_a_proof_that_is_not_two_passing_tests(tmp_path, monkeyp
     assert cli.main(["prove", "FX-CAP-x", "--plant", "t::a", "--twin", "t::b", "--note", note]) == 0
     assert _state(h)["state"] == "PROVED_AWAITING_CHECKER"
     assert cli.main(["record", "FX-CAP-x", "--commit", "0000000000000000000000000000000000000000"]) == 2
+
+
+# ---- I58 / CL-108 (2026-10-06; research/R-I58-fix-loop-detector.md): a ROW
+# is read from its OWN receipts — two-way on the same ledger.
+
+def _r(day, qid, outcome, fid=None):
+    d = {"run_on": day, "question_id": qid, "outcome": outcome, "detail": "d"}
+    if fid:
+        d["finding_id"] = fid
+    return d
+
+
+def test_a_siblings_alarm_does_not_fire_a_row_that_cleared():
+    led = [_r("2026-10-01", "CAP.G8.a.py", "AMBER", "F-2026-10-01-CAP-a.py"),
+           _r("2026-10-01", "CAP.G8.b.py", "AMBER", "F-2026-10-01-CAP-b.py")]
+    for d in ("2026-10-02", "2026-10-03", "2026-10-04"):
+        led += [_r(d, "CAP.G8.b.py", "AMBER", f"F-{d}-CAP-b.py"), _r(d, "CAP.reconcile", "GREEN")]
+    led.append(_r("2026-10-01", "CAP.reconcile", "GREEN"))
+    a = fl.detector_days(led, ["CAP.G8"], "2026-10-04", "F-CAP-a.py")
+    b = fl.detector_days(led, ["CAP.G8"], "2026-10-04", "F-CAP-b.py")
+    assert a["2026-10-01"] == "FIRING" and fl.is_quiet(a)               # cleared: closes
+    assert not fl.is_quiet(b) and b["2026-10-04"] == "FIRING"           # its sibling: still firing
+    old = fl.detector_days(led, ["CAP.G8"], "2026-10-04")               # the prefix reading
+    assert old["2026-10-04"] == "FIRING"                                # read b's alarm as a's
+
+
+def test_absence_is_green_only_on_a_night_the_roster_completed():
+    led = [_r("2026-10-01", "CAP.G8.a.py", "AMBER", "F-2026-10-01-CAP-a.py"),
+           _r("2026-10-01", "CAP.reconcile", "GREEN"),
+           _r("2026-10-02", "CAP.reconcile", "GREEN"),
+           # 10-03: the roster raised before its heartbeat — nothing may be inferred
+           _r("2026-10-04", "CAP.reconcile", "GREEN")]
+    d = fl.detector_days(led, ["CAP.G8"], "2026-10-04", "F-CAP-a.py")
+    assert d.get("2026-10-02") == "GREEN" and "2026-10-03" not in d and not fl.is_quiet(
+        {k: v for k, v in d.items() if k <= "2026-10-02"})
+
+
+def test_no_roster_history_means_absence_proves_nothing():
+    # a spec requirement before its producer wrote per-item receipts: the
+    # heartbeat ran every night, and the row must NOT read quiet on that
+    led = [_r(d, "H35a.requirements", "AMBER") for d in ("2026-10-01", "2026-10-02", "2026-10-03")]
+    assert fl.detector_days(led, ["CAP.G8"], "2026-10-03", "F-CAP-spec-req-x") == {}
+
+
+def test_an_explicit_green_without_a_finding_id_counts_for_the_row_it_names():
+    led = [_r("2026-10-01", "REPLAY.OPP-1", "AMBER", "F-2026-10-01-CAP-replay-OPP-1"),
+           _r("2026-10-01", "REPLAY.OPP-2", "AMBER", "F-2026-10-01-CAP-replay-OPP-2")]
+    for d in ("2026-10-02", "2026-10-03", "2026-10-04"):
+        led += [_r(d, "REPLAY.OPP-1", "GREEN"), _r(d, "REPLAY.OPP-2", "AMBER", f"F-{d}-CAP-replay-OPP-2")]
+    one = fl.detector_days(led, ["REPLAY.detection"], "2026-10-04", "F-CAP-replay-OPP-1")
+    two = fl.detector_days(led, ["REPLAY.detection"], "2026-10-04", "F-CAP-replay-OPP-2")
+    assert fl.is_quiet(one) and not fl.is_quiet(two)
+    assert fl.detector_days(led, ["REPLAY.detection"], "2026-10-04") == {}   # the prefix reading never saw them
+
+
+def test_a_dated_and_a_stable_filing_of_one_defect_are_one_row():
+    assert fl.condition_key("F-2026-09-18-CAP-x") == fl.condition_key("F-CAP-x") == "F-CAP-x"
+    assert fl.canon_row("FX-CAP-x") == "FX-F-CAP-x" and fl.canon_row("FX-F-MECH-y") == "FX-F-MECH-y"
+    rows = fl.fold([{"row": "FX-CAP-x", "who": "checker", "verb": "opened", "inst": 1, "on": "2026-09-20"},
+                    {"row": "FX-F-CAP-x", "who": "checker", "verb": "opened", "inst": 1, "on": "2026-09-26"}], [])
+    assert list(rows) == ["FX-F-CAP-x"] and rows["FX-F-CAP-x"]["state"] == "OPEN"

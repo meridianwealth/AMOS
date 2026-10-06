@@ -203,3 +203,18 @@ def test_live_derivation_covers_the_six_loop_specs_and_names_the_register_gap(tm
     assert meta["scan"]["mirror_guard_fired"] == [1, 1]
     assert "prospecting.ruling.P-R41" not in meta["absent"]
     assert all(f.locator is not None for f in findings if f.gap_class == "G8")
+
+
+def test_each_absent_requirement_writes_its_own_roster_receipt_after_the_aggregate(tmp_path):
+    # I58 / CL-108 (2026-10-06): the fix loop reads a spec row's OWN nightly
+    # receipt; a finding filed once under a stable id gave it none
+    repo = _planted_repo(tmp_path, {"amos_creation_loop_v21.yaml": CREATION,
+                                    "amos_testing_loop_v3.yaml": TESTING})
+    receipts, findings, _meta = sr.requirements_report("2026-09-18", repo, out_relpath="out/sr.json")
+    assert receipts[0].question_id == "H35a.requirements"          # the heartbeat stays first
+    per_item = {r.finding_id: r for r in receipts[1:]}
+    absent = {f.finding_id for f in findings if "spec-req-" in f.finding_id and "register-scope" not in f.finding_id}
+    assert absent and set(per_item) == absent
+    r = per_item["F-CAP-spec-req-testing.ruling.T-R17"]
+    assert r.question_id == "CAP.G8.spec-req-testing.ruling.T-R17" and r.outcome == "AMBER"
+    assert "F-CAP-spec-req-register-scope" not in per_item            # the G12 escalation is not an item

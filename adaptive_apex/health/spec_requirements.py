@@ -501,4 +501,18 @@ def requirements_report(run_on: str, repo_root, *, out_relpath: str = OUT_RELPAT
         outcome="GREEN" if not absent else "AMBER", detail=line,
         inputs_note=f"loop specs via spec_scope.discover_specs; scan of "
                     f"{CODE_ROOTS} + tests; import closure of the 7 standing entries")]
+    # I58 / CL-108 (2026-10-06): one receipt per ABSENT requirement, carrying
+    # its finding's id — the nightly ROSTER the fix loop reads, as
+    # capability.py already writes for its gaps. Without it a spec row had no
+    # nightly signal of its own: its finding is filed once under a stable id,
+    # so the loop could neither see it still firing nor see it clear. The
+    # aggregate above stays first and is the roster's completion heartbeat.
+    for f in findings:
+        if f.symptom and str(f.finding_id).split("CAP-", 1)[-1].startswith("spec-req-") \
+                and "register-scope" not in str(f.finding_id):
+            receipts.append(capability_receipt(
+                run_on=run_on, question_id="CAP.G8." + str(f.finding_id).split("CAP-", 1)[-1],
+                outcome="AMBER", detail=f.symptom[:400],
+                inputs_note="spec_requirements roster (one receipt per ABSENT requirement)",
+                finding_id=f.finding_id))
     return receipts, findings, meta
