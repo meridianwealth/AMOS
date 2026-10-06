@@ -333,7 +333,105 @@ UNFOLDED_CL_BASELINE = 88   # LOWERED 2026-10-06 by the L09 fold (addendum
 #: and it did not move.
 
 #: The folded count may only RISE. Raised by a fold, never by a logged fault.
-FOLDED_CL_BASELINE = 25   # RAISED 2026-10-06 by the L09 fold (addendum 609):
+#: THE FOLDED RATCHET, as a GROW-ONLY SET — one id per line, sorted.
+#:
+#: **Why a set and not a count.** `FOLDED_CL_BASELINE` was a COUNT, and a
+#: count has no merge: each session recomputed it from a register the others
+#: were writing, so two folds landing together was a lost update. It broke
+#: twice on 2026-10-06 — the two tests failing in-suite and passing
+#: standalone — and the literal was raised twice in one day by two different
+#: sessions. Containment against a grow-only set is monotone and merges by
+#: union (Shapiro, Preguiça, Baquero & Zawirski 2011), so the coordination
+#: requirement is removed rather than scheduled around. Measured equivalent to
+#: a serialised integrator on every channel: `scripts/mc_orchestration.py`,
+#: research `research/R-ORCH-monotonic-ratchet.md`, 2.6x on rounds.
+#:
+#: **ONE ID PER LINE, SORTED** — the `fx` session's condition, raised because
+#: monotonic merge semantics do not give you a mergeable FILE: a set written
+#: as one long literal still has two sessions editing the SAME LINE.
+#:
+#: **THAT CONDITION WAS BREAK-TESTED AND ITS STATED FORM IS REFUTED.** Measured
+#: with real `git merge-file` three-way merges, 2026-10-06:
+#:
+#:   count, both sessions raise 26 -> 27 : exit 0, clean -- AND ONE FOLD IS
+#:                                         SILENTLY LOST
+#:   count, A -> 27 and B -> 28          : exit 1, visible conflict
+#:   set, one id per line, two new ids   : exit 1, visible conflict
+#:   set, grouped by CLUSTER KEY,
+#:        two sessions on different
+#:        clusters                       : exit 0, clean, BOTH folds present
+#:   set, cluster keys sorting adjacent  : exit 1, visible conflict
+#:
+#: One id per line does NOT give conflict-free merges, because fault ids are
+#: issued in ascending order so every concurrent fold inserts at the SAME
+#: place — the end. Sorting guarantees the collision rather than avoiding it.
+#:
+#: **SO THE REAL ARGUMENT IS NOT "NO CONFLICTS", IT IS "NO SILENT WRONG
+#: ANSWER".** The count form's danger was never that it conflicts; it is that
+#: two sessions raising it to the same number merge CLEANLY and the register
+#: then claims one fold where two happened. The set form either merges
+#: correctly or refuses in a way a human must look at. That is the CRDT
+#: property surviving to the text layer, and it is the property worth having.
+#:
+#: **The measured refinement, available and NOT taken here:** grouping the ids
+#: by cluster key spreads concurrent folds across the file and merges cleanly
+#: for sessions on different clusters, which is the common case. It is a
+#: better form and it is recorded rather than adopted, because changing the
+#: shape twice in one act is how a check stops being trustworthy.
+#:
+#: **It may only GROW.** Adding the ids your cluster folded is the whole act;
+#: nothing is ever removed. A RETIREMENT — a fault row leaving the active set,
+#: as CL-89 did — is a tombstone, needs coordination by the CRDT literature's
+#: own contrary case, and is a governance act of Hussain's rather than a
+#: concurrent engineering write. If one is ever required, it is its own dated
+#: ruling and not a line edit here.
+FOLDED_CL_IDS = frozenset({
+    "22",     # L09 CR-SCREEN-CORE (addendum 609)
+    "36",     # L05 CR-DOOR-SELF-STATING (addendum 589)
+    "37",     # L01 CR-PILOT-TRADE-UNIT (addendum 580)
+    "38",     # L01 CR-PILOT-TRADE-UNIT (addendum 580)
+    "57",     # L02 CR-PIT-REPLAY (addendum 581)
+    "58",     # L02 CR-PIT-REPLAY (addendum 581)
+    "59",     # L02 CR-PIT-REPLAY (addendum 581)
+    "61",     # L06 CR-CACHE-PAIR-WRITE (addendum 591)
+    "62",     # L04 CR-BARCLOSE-OWNER (addendum 588)
+    "76",     # L09 CR-SCREEN-CORE (addendum 609)
+    "79",     # L05 CR-DOOR-SELF-STATING (addendum 589)
+    "80",     # L07 CR-SPAWN-PROVENANCE (addendum 595)
+    "81",     # L07 CR-SPAWN-PROVENANCE (addendum 595)
+    "83",     # L04 CR-BARCLOSE-OWNER (addendum 588)
+    "89",     # the station-1 control, CLOSED (addendum 550)
+    "95",     # L03 CR-BOUNDARY-OWNER (addendum 584)
+    "96",     # L03 CR-BOUNDARY-OWNER (addendum 584)
+    "100",    # HC-APPEND-ATOMIC (addendum 582)
+    "104",    # HC-COMPONENT-VET
+    "105",    # GOV-DELEGATION-INTERVAL (addendum 593)
+    "106",    # HC-ARCH-DRIFT (addendum 594)
+    "107",    # L08 CR-ROW-SHAPE (addendum 599)
+    "108",    # HC-DETECTOR-REPAIR (addendum 598)
+    "109",    # HC-DETECTOR-REPAIR (addendum 598)
+    "110",    # HC-DETECTOR-REPAIR (addendum 598)
+    "114",    # HC-ZERO-TOLERANCE-RAISE — the fx session's fold, R-7's sitting
+})
+
+#: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
+#: above, and kept struck because the file's history is how a reader tells a
+#: fold from a logging. **The 26 was the `fx` session's line**, its second
+#: raise of that day, for CL-114 (the freeze path written, honoured and
+#: observed by nothing) logged AND folded onto `I59 HC-ZERO-TOLERANCE-RAISE`
+#: in one act — which is why only the folded side moved. Carried here with its
+#: attribution on that session's explicit agreement; it declined to commit on
+#: a peer's ask, correctly, that being its user's call. The earlier raise the
+#: same day, to 25, was this session's L09 fold of CL-22 and CL-76 (addendum
+#: 609). Both are now ids in the set, where neither can overwrite the other.
+FOLDED_CL_BASELINE = len(FOLDED_CL_IDS)   # derived; no longer hand-maintained
+#: `R-7` (addendum 608's sitting): CL-114 — the freeze path is written,
+#: honoured and observed by nothing — is logged AND folded onto `I59
+#: HC-ZERO-TOLERANCE-RAISE` in the same act, so `UNFOLDED_CL_BASELINE` stays at
+#: 88 and only this count moves. That is the case the note above describes:
+#: a logged-and-folded fault is invisible to the unfolded count, and this is
+#: the ratchet that sees it. The earlier raise, same day, was:
+#: RAISED 2026-10-06 by the L09 fold (addendum 609):
 #: CL-22 and CL-76 both map to `CR-SCREEN-CORE`. MEASURED at 25 of 113 active
 #: CL issuances. **CL-76's own row is in `MISSHAPED_ROWS` and carries no
 #: "folded as" note** — it cannot be written safely and L08 refused mechanical
@@ -366,21 +464,46 @@ def test_the_folded_fault_set_may_only_grow(index):
     it cannot separate them; this can, because logging a fault does not change
     the folded count at all.
     """
-    folded = [i.local for i in _cl(index)
-              if i.is_active and i.local in CL_DISPOSITION]
-    assert len(folded) >= FOLDED_CL_BASELINE, (
-        f"{len(folded)} fault ids carry a disposition against a baseline of "
-        f"{FOLDED_CL_BASELINE}: a fold was UNDONE. A logged fault cannot cause "
-        f"this — it leaves the folded count alone — so a register row a fault "
-        f"points at has been renamed, retired or deleted.")
+    folded = {i.local for i in _cl(index)
+              if i.is_active and i.local in CL_DISPOSITION}
+
+    # THE RATCHET IS A GROW-ONLY SET, NOT A COUNT. `declared` is a watermark:
+    # every id that has ever been folded. The claim is containment, which is
+    # monotone and merges by union (Shapiro et al. 2011 G-Set), so two
+    # sessions folding concurrently cannot lose each other's update. The
+    # COUNT form could not say that: each session recomputed one literal from
+    # a register the other was writing, and it broke twice on 2026-10-06.
+    # Research: `research/R-ORCH-monotonic-ratchet.md`.
+    missing = sorted(FOLDED_CL_IDS - folded, key=int)
+    if missing:
+        # TWO CAUSES, SEPARATED — the `fx` session's condition. An id that the
+        # disposition map NEVER had is a typo in this set and would fail
+        # forever while reading as an undone fold.
+        never = sorted((i for i in missing if i not in CL_DISPOSITION),
+                       key=int)
+        left = sorted((i for i in missing if i in CL_DISPOSITION), key=int)
+        raise AssertionError(
+            f"the folded set lost {len(missing)} id(s): {missing}. "
+            + (f"FOLD UNDONE for {left} — these ids still carry a disposition "
+               f"but their fault row is no longer active, so a register row "
+               f"was renamed, retired or deleted. " if left else "")
+            + (f"NEVER DECLARED: {never} — these ids are in FOLDED_CL_IDS and "
+               f"have no CL_DISPOSITION entry at all, which is a TYPO in that "
+               f"set rather than an undone fold. Do not go looking for a fold "
+               f"that never existed. " if never else "")
+            + "A logged fault cannot cause either: logging leaves the folded "
+              "set untouched.")
 
 
 def test_a_planted_undone_fold_is_caught(index):
     """The probe must fire before its zero is worth anything."""
     planted = dict(CL_DISPOSITION)
     planted.pop("57")
-    folded = [i.local for i in _cl(index) if i.is_active and i.local in planted]
-    assert len(folded) == FOLDED_CL_BASELINE - 1 < FOLDED_CL_BASELINE
+    folded = {i.local for i in _cl(index) if i.is_active and i.local in planted}
+    # The SET form names the id that left, which the count form could not.
+    missing = FOLDED_CL_IDS - folded
+    assert missing == {"57"}, missing
+    assert len(folded) == len(FOLDED_CL_IDS) - 1
 
 
 def test_the_unfolded_fault_set_may_only_shrink(index):
