@@ -95,6 +95,21 @@ exists to catch. The precise form is the named-commit path, which is why
 that names its commit gets the exact check; a row that does not gets the
 day-grained one and this paragraph.
 
+F21 (2026-10-06) — TWO READINGS THE ABOVE PROMISED AND THE CODE DID NOT DO
+=============================================================================
+* **CL-111 — the claim is the Status cell's LEADING word** (`declared_state`),
+  as the section above always said; the code read a substring, and four rows
+  that declare OPEN graded DONE. A row that declares open and says a part is
+  built is reported by `part_built()`, never graded done.
+* **CL-101 — the credited commit's content must SURVIVE** at the graded
+  revision, by line provenance (`git blame -w -M`). A reverted build no
+  longer verifies; a claim dated before its code landed is refused with the
+  surviving later commit named. Grading at a past revision (`rev=`) is how
+  the break test replays the logged instance at `e0eef19`.
+
+Both are pinned two ways in `tests/test_done_index.py` and gated by
+`scripts/mc_f21_governance_tooling.py`; the record is the F21 addendum.
+
 DETERMINISM
 -------------
 Git is read; the wall clock is not. Every date in a verdict comes from the
@@ -118,6 +133,38 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 #: in capitals, and a case-insensitive match would read the word "built"
 #: occurring in ordinary prose inside a Status cell as a claim.
 BUILT = "BUILT"
+
+#: **F21 / CL-111 (2026-10-06): THE CLAIM IS THE STATUS CELL'S LEADING WORD.**
+#: The docstring above always said the claim is read from a controlled
+#: vocabulary in a structured position, and the code asked `BUILT in status` —
+#: a SUBSTRING anywhere in the cell. Measured 2026-10-06 over 391 rows: four
+#: rows whose Status DECLARES itself open (`CR-PILOT-TRADE-UNIT`,
+#: `CR-PIT-REPLAY`, `CL-93`: *"OPEN — mechanism BUILT 2026-10-05 …"*; `CL-95`:
+#: *"record BUILT …; wiring OPEN"*) graded BUILT-AND-VERIFIED, i.e. DONE,
+#: because a part of each is built and the cell says so in prose.
+#: `test_no_row_in_the_register_is_a_false_done` could not see it: it asks
+#: whether a claim is BACKED, and these were backed — the defect was in
+#: whether a claim was MADE.
+#:
+#: The leading word is `tools/register.py`'s rule for "is this row settled"
+#: (`_is_settled`, measured there on 2026-10-01 for the same reason), and the
+#: vocabulary is `tests/test_register_schema_conformance.py`'s. What is
+#: skipped before the word is decoration only: emphasis, a check-box glyph, an
+#: emoji — and a STRUCK span, because the ledger's own rule is that struck
+#: text is retracted, so `~~OPEN~~ BUILT 2026-…` declares BUILT.
+_STRUCK = re.compile(r"~~.*?~~", re.S)
+_LEAD_WORD = re.compile(r"[A-Za-z][A-Za-z-]*")
+
+
+def declared_state(status: str) -> str:
+    """The word a Status cell DECLARES, upper-cased; '' when it has none.
+
+    The first alphabetic token after struck spans are removed. Hyphenated
+    vocabulary (`OPEN-NOT-BLOCKING`) is one word. Nothing after the first
+    word is read, so prose further along the cell cannot make a claim.
+    """
+    m = _LEAD_WORD.search(_STRUCK.sub(" ", status or ""))
+    return m.group(0).upper() if m else ""
 
 #: `**BUILT 2026-09-25**`, `✅ **BUILT 2026-09-24**`.
 BUILT_DATE = re.compile(r"\bBUILT\s+(\d{4}-\d{2}-\d{2})\b")
@@ -181,14 +228,74 @@ class DoneVerdict:
     why: str
     register: str
     line: int
+    #: F21 / CL-111: the word the Status cell declares (`declared_state`).
+    #: Defaulted so a verdict built before the field existed still compares.
+    declared: str = ""
+    #: F21 / CL-111: True when the cell declares something OTHER than BUILT
+    #: and still carries a BUILT token in its prose — a row that says a PART
+    #: of it is built. Not graded as done; reported by `part_built()`.
+    built_in_prose: bool = False
 
 
 def _git(*args: str) -> str:
     try:
         return subprocess.run(["git", *args], cwd=REPO_ROOT, text=True,
+                              encoding="utf-8", errors="replace",
                               capture_output=True, timeout=30).stdout.strip()
     except Exception:                                          # pragma: no cover
         return ""
+
+
+#: **F21 / CL-101 (2026-10-06): A COMMIT VERIFIES A CLAIM ONLY IF SOMETHING
+#: IT WROTE IS STILL IN THE REVISION BEING GRADED.** Before this, the earliest
+#: commit on or after the claim touching a named file verified it, and nothing
+#: asked whether that commit's content survived. Measured on the fault row:
+#: `a01186d` added `scripts/mc_cost_block_symbol_ns.py` and `e0eef19` deleted
+#: it one minute later, so at `e0eef19` a claim crediting `a01186d` read
+#: BUILT-AND-VERIFIED over a file that did not exist.
+#:
+#: Survival is LINE PROVENANCE — `git blame -w -M` attributes each line of the
+#: file at the graded revision to the commit that last wrote it, the SZZ
+#: family's primitive (research/R-F21-governance-tooling.md §2). `-w` and
+#: `-M` keep whitespace changes and in-file moves from stealing attribution.
+#: Its known bias is toward reading a commit GONE when a later commit rewrote
+#: every line it wrote (a reformat); that direction produces a refusal a human
+#: reads, never a silent pass, and it was measured at **0 of 137** live
+#: verdicts on 2026-10-06. A commit that only DELETED lines can never show
+#: provenance and so never verifies by survival — stated, not hidden.
+#:
+#: **Only a SUBSTANTIVE line counts** (research note §2, B-SZZ's measured
+#: false-survive mode): a blank line, a lone bracket or an import outlives a
+#: hand revert of the work around it, so a reverted commit owning one of
+#: those would read as surviving. A line counts when it carries a word and is
+#: not an import statement.
+_BLAME_CACHE: dict = {}
+_TRIVIAL = re.compile(r"^\s*(?:$|[^\w]*$|import\s|from\s+\S+\s+import\s)")
+
+
+def _blamed_commits(rel: str, rev: str) -> frozenset:
+    """Full hashes of every commit that wrote a SUBSTANTIVE line of `rel` at
+    `rev`. Porcelain output: a header line per line group whose first field
+    is the hash, then the line's content prefixed by a tab."""
+    key = (rev, rel)
+    if key not in _BLAME_CACHE:
+        out = _git("blame", "-w", "-M", "--porcelain", rev, "--", rel)
+        found, current = set(), None
+        for line in out.splitlines():
+            if line.startswith("\t"):
+                if current and not _TRIVIAL.match(line[1:]):
+                    found.add(current)
+                continue
+            head = line.split(" ", 1)[0]
+            if len(head) == 40 and all(c in "0123456789abcdef" for c in head):
+                current = head
+        _BLAME_CACHE[key] = frozenset(found)
+    return _BLAME_CACHE[key]
+
+
+def _survives(commit: str, rel: str, rev: str) -> bool:
+    full = _git("rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}")
+    return bool(full) and full in _blamed_commits(rel, rev)
 
 
 #: Path resolution is `citation_check.resolve_code_path`, not a second copy.
@@ -237,10 +344,43 @@ def _touched_since(rel: str, date: str) -> Optional[str]:
     day.** Earliest does not remove the weakness — two commits on ONE day
     touching one file are still indistinguishable — but it removes every
     case where a LATER day's work steals the credit, which was all of them.
+
+    **F21 / CL-101: and its content must SURVIVE at the graded revision.**
+    The candidates are the commits on the FIRST DAY any commit touched the
+    file on or after the claim — the day-grained unit this docstring already
+    declares indistinguishable — and the earliest of them with a line still
+    attributed to it by blame is credited. A commit on a LATER day is not
+    tried: that is the 2026-09-25 narrowing, and widening it here would let
+    any later edit to a busy file stand in for a reverted build.
     """
-    out = _git("log", f"--since={date}T00:00:00", "--reverse",
-               "--format=%h", "--", rel)
-    return out.splitlines()[0].strip() if out else None
+    return _touched_since_detail(rel, date)[0]
+
+
+def _touched_since_detail(rel: str, date: str, rev: str = "HEAD") -> tuple:
+    """(credited commit or None, the first-day commits that did NOT survive,
+    the earliest LATER-day commit that does survive or None).
+
+    The third value is never credited — it is a hint for the refusal message:
+    a claim dated before its code landed (measured: `CP-SYMBOL-NS`, dated
+    2026-10-03, code first committed in `948fce9` on 2026-10-05) is repaired
+    by naming that commit in the row, which the named-commit path verifies.
+    """
+    out = _git("log", rev, f"--since={date}T00:00:00", "--reverse",
+               "--format=%h %cs", "--", rel)
+    rows = [ln.split() for ln in out.splitlines() if ln.strip()]
+    if not rows:
+        return None, (), None
+    first_day = rows[0][1]
+    gone = []
+    for short, day in rows:
+        if day != first_day:
+            break
+        if _survives(short, rel, rev):
+            return short, tuple(gone), None
+        gone.append(short)
+    later = next((s for s, day in rows
+                  if day != first_day and _survives(s, rel, rev)), None)
+    return None, tuple(gone), later
 
 
 def _dirty() -> set:
@@ -256,18 +396,25 @@ def _dirty() -> set:
     return paths
 
 
-def _commit_touches(commit: str, files: tuple) -> Optional[str]:
+def _commit_touches(commit: str, files: tuple,
+                    rev: str = "HEAD") -> Optional[str]:
+    """A named file the named commit touched AND still has a line in at
+    `rev` (F21 / CL-101: a named commit that was reverted names nothing)."""
     names = _git("show", "--name-only", "--format=", commit)
     if not names:
         return None
     touched = {n.strip() for n in names.splitlines() if n.strip()}
     for rel in files:
-        if rel in touched:
+        if rel in touched and _survives(commit, rel, rev):
             return rel
     return None
 
 
-def verify_item(issuance, ledger: str) -> DoneVerdict:
+def verify_item(issuance, ledger: str, rev: str = "HEAD") -> DoneVerdict:
+    """Grade one row. `rev` is the revision graded against — HEAD, except in
+    a replay of history (F21's break test grades at `e0eef19`), where the
+    working tree is not consulted because it belongs to a different revision.
+    """
     # L08 / CL-107: ask BEFORE reading. A row whose columns cannot be located
     # has no Status cell to fetch, and `cell()` raises rather than guess.
     if not getattr(issuance, "shape_ok", True):
@@ -280,11 +427,24 @@ def verify_item(issuance, ledger: str) -> DoneVerdict:
             issuance.register, issuance.line)
     status = issuance.cell("Status") or issuance.cell("State")
     row = " ".join(issuance.cells) if issuance.cells else issuance.text
+    declared = declared_state(status)
 
-    if BUILT not in status:
-        return DoneVerdict(issuance.qualified, NOT_CLAIMED, None, (), (),
-                           None, "no BUILT token in the row's status column",
-                           issuance.register, issuance.line)
+    def verdict(state, claimed_on, addenda, files, commit, why):
+        return DoneVerdict(issuance.qualified, state, claimed_on, addenda,
+                           files, commit, why, issuance.register,
+                           issuance.line, declared=declared)
+
+    # F21 / CL-111: the CLAIM is the declared word, never a token in prose.
+    if declared != BUILT:
+        in_prose = BUILT in status
+        return DoneVerdict(
+            issuance.qualified, NOT_CLAIMED, None, (), (), None,
+            (f"the Status column declares {declared or 'no word'}; the BUILT "
+             f"in its prose describes a PART, and a part is not the row — "
+             f"see part_built()") if in_prose else
+            "no BUILT token in the row's status column",
+            issuance.register, issuance.line, declared=declared,
+            built_in_prose=in_prose)
 
     m = BUILT_DATE.search(status)
     claimed_on = m.group(1) if m else None
@@ -296,60 +456,75 @@ def verify_item(issuance, ledger: str) -> DoneVerdict:
     files = tuple(dict.fromkeys(files))
 
     if not files:
-        return DoneVerdict(
-            issuance.qualified, CLAIMED_NOT_VERIFIED, claimed_on, addenda, (),
-            None,
+        return verdict(
+            CLAIMED_NOT_VERIFIED, claimed_on, addenda, (), None,
             "claims BUILT and names no file, in the row or in any addendum "
-            "it cites. A claim with nothing to check is not a verified one",
-            issuance.register, issuance.line)
+            "it cites. A claim with nothing to check is not a verified one")
 
     for commit in COMMIT_REF.findall(row):
-        hit = _commit_touches(commit, files)
+        hit = _commit_touches(commit, files, rev)
         if hit:
-            return DoneVerdict(
-                issuance.qualified, BUILT_AND_VERIFIED, claimed_on, addenda,
-                files, commit, f"named commit {commit} touches {hit}",
-                issuance.register, issuance.line)
+            return verdict(
+                BUILT_AND_VERIFIED, claimed_on, addenda, files, commit,
+                f"named commit {commit} touches {hit} and still has a line "
+                f"in it at {rev}")
 
     if claimed_on:
+        gone_all, later_all = [], []
         for rel in files:
-            commit = _touched_since(rel, claimed_on)
+            commit, gone, later = _touched_since_detail(rel, claimed_on, rev)
+            gone_all.extend(f"{g} on {rel}" for g in gone)
+            if later:
+                later_all.append(f"{later} on {rel}")
             if commit:
-                return DoneVerdict(
-                    issuance.qualified, BUILT_AND_VERIFIED, claimed_on,
-                    addenda, files, commit,
-                    f"commit {commit} touches {rel} on or after {claimed_on}",
-                    issuance.register, issuance.line)
-        dirty = _dirty() & set(files)
+                return verdict(
+                    BUILT_AND_VERIFIED, claimed_on, addenda, files, commit,
+                    f"commit {commit} touches {rel} on or after {claimed_on} "
+                    f"and still has a line in it at {rev}")
+        dirty = (_dirty() & set(files)) if rev == "HEAD" else set()
         if dirty:
-            return DoneVerdict(
-                issuance.qualified, CLAIMED_UNCOMMITTED, claimed_on, addenda,
-                files, None,
+            return verdict(
+                CLAIMED_UNCOMMITTED, claimed_on, addenda, files, None,
                 f"{sorted(dirty)[0]} is changed in the working tree and not "
                 f"yet committed — the row and its code go in ONE commit, so "
-                f"this is the window before that commit, not a false done",
-                issuance.register, issuance.line)
-        return DoneVerdict(
-            issuance.qualified, CLAIMED_NOT_VERIFIED, claimed_on, addenda,
-            files, None,
+                f"this is the window before that commit, not a false done")
+        if gone_all:
+            return verdict(
+                CLAIMED_NOT_VERIFIED, claimed_on, addenda, files, None,
+                f"claims BUILT on {claimed_on}; the commit(s) that touched its "
+                f"files then ({', '.join(gone_all[:4])}) have NO line left in "
+                f"those files at {rev} — reverted, deleted or wholly "
+                f"rewritten, so the content the claim rests on is not there "
+                f"(CL-101)" + (
+                    f". A LATER commit does survive ({later_all[0]}): if that "
+                    f"is this claim's work, the claim is mis-dated — name the "
+                    f"commit in the row" if later_all else ""))
+        return verdict(
+            CLAIMED_NOT_VERIFIED, claimed_on, addenda, files, None,
             f"claims BUILT on {claimed_on} and no commit touches any of the "
             f"{len(files)} file(s) it names on or after that date, and none "
-            f"of them is changed in the working tree either",
-            issuance.register, issuance.line)
+            f"of them is changed in the working tree either")
 
-    return DoneVerdict(
-        issuance.qualified, CLAIMED_NOT_VERIFIED, None, addenda, files, None,
+    # Two repairs, not one (the `fx` session's X07, 2026-10-06): a row that IS
+    # a build dates its claim; a row that never was one drops the word. A
+    # message offering only "add a date" pushes the second into claiming a
+    # build it did not do.
+    return verdict(
+        CLAIMED_NOT_VERIFIED, None, addenda, files, None,
         "claims BUILT with no date, so there is nothing to verify the "
-        "commits against", issuance.register, issuance.line)
+        "commits against — date the claim if this row IS a build, or "
+        "remove the word if it never was one")
 
 
 def build_done_index(vault: Optional[Path] = None,
-                     ledger: Optional[str] = None) -> tuple:
+                     ledger: Optional[str] = None,
+                     rev: str = "HEAD") -> tuple:
     """Every issuance with a row, verified. Generated — never hand-written."""
     from .citation_check import ledger_text
+    _BLAME_CACHE.clear()        # one reading of git per index, never a stale one
     text = ledger if ledger is not None else ledger_text()
     index = build_index(vault or DEFAULT_VAULT)
-    return tuple(verify_item(i, text) for i in index.issuances if i.cells)
+    return tuple(verify_item(i, text, rev) for i in index.issuances if i.cells)
 
 
 def claimed(verdicts) -> tuple:
@@ -376,3 +551,11 @@ def uncommitted(verdicts) -> tuple:
 def false_dones(verdicts) -> tuple:
     """The one state that causes damage in both directions."""
     return tuple(v for v in verdicts if v.state == CLAIMED_NOT_VERIFIED)
+
+
+def part_built(verdicts) -> tuple:
+    """F21 / CL-111: rows that DECLARE themselves not built and say in prose
+    that a part of them is — the built-and-not-wired shape the estate keeps
+    finding. Not done, and not silent either: this is how they stay visible
+    after the grader stopped (wrongly) counting them as finished."""
+    return tuple(v for v in verdicts if v.built_in_prose)

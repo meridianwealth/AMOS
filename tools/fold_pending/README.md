@@ -15,8 +15,14 @@ does not run them.
   note to the END of each folded fault row's Evidence cell, then asserts that
   exactly those rows and no others changed. Run it against a COPY of the vault
   first (see the memory note on the USERPROFILE override).
-- `stage_slice.py <N> <paths...>` — stages `MILESTONE_LEDGER.md` as HEAD plus
-  one addendum slice while the duplicate-535 check is red on HEAD.
+- ~~`stage_slice.py <N> <paths...>` — stages `MILESTONE_LEDGER.md` as HEAD plus
+  one addendum slice while the duplicate-535 check is red on HEAD.~~
+  *(struck 2026-10-06, F21 / CL-103: documented here as intended, it dropped
+  every other session's uncommitted addendum from the commit — eleven for
+  three days. It now REFUSES and points to `tools/stage_ledger.py`, which
+  proves the working tree a superset of HEAD and stages the ledger WHOLE; a
+  new duplicate is refused against HEAD's own set, so 535 no longer needs a
+  workaround.)*
 
 The record is `MILESTONE_LEDGER.md` addendum 580; the method is the vault VIEW
 `05-build/fault-build-order.md`.

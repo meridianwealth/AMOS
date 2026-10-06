@@ -199,7 +199,13 @@ def test_live_derivation_covers_the_six_loop_specs_and_names_the_register_gap(tm
     assert sum(meta["by_grade"].values()) >= 120
     assert meta["by_loop"]["creation"]["station"] >= 10
     assert meta["by_loop"]["creation"]["ruling"] >= 28
-    assert meta["register_missing_rcl"] == ["R-CL-27", "R-CL-29", "R-CL-30"]
+    # ~~== ["R-CL-27", "R-CL-29", "R-CL-30"]~~ — re-scored 2026-10-06 by F21 /
+    # CL-12 (addendum 612): the three were registered, which is the closure
+    # this detector's own finding declares ("next_test": rcl_missing == []).
+    # The detector's power is now proven by a PLANT instead:
+    # `tests/test_f21_governance_tooling.py` removes R-CL-27 from the register
+    # and asserts it is named here again.
+    assert meta["register_missing_rcl"] == []
     assert meta["scan"]["mirror_guard_fired"] == [1, 1]
     assert "prospecting.ruling.P-R41" not in meta["absent"]
     assert all(f.locator is not None for f in findings if f.gap_class == "G8")

@@ -2448,6 +2448,79 @@ RULINGS: tuple = (
                "research/simplicity_gate.py."),
     ),
 
+    # ── F21 / CL-12 (2026-10-06): the three siblings R-CL-28 was registered
+    # without. All four were ratified TOGETHER by the creation v24 overlay
+    # (`amos_creation_loop_v24_overlay.yaml` line 2: "Ratified: R-CL-27,
+    # R-CL-28, R-CL-29, R-CL-30"), adopted in addendum 186; R-CL-28 reached
+    # this register on 2026-09-07 because the nightly ARCH.orphans receipt
+    # named it, and these three did not because no file in the health
+    # package cited them until `benchmark.py` did — at which point the same
+    # receipt went AMBER on exactly these three ids (harness ledger,
+    # 2026-10-06). Texts are the overlay's clauses, carried whole; nothing in
+    # the ledger supersedes, amends or withdraws any of them (searched
+    # 2026-10-06 for each id beside supersed/amend/withdr/overturn/replac).
+    Ruling(
+        ruling_id="R-CL-27",
+        ratified_on="2026-09-03",
+        ratified_by="Hussain",
+        text=("Single-first spawn: single-instrument versions of a rule "
+              "spawn first for any bucket. A multi-instrument strategy is "
+              "permitted only if the family mechanism == cross_sectional "
+              "(ranking/selection within a set) AND pooled conventions are "
+              "ruled for this bucket version. Membership is frozen at spawn "
+              "and versioned; a membership change is a new spawn; a decayed "
+              "member (R-CL-26) is dropped from sizing, never re-selected. "
+              "Each family carries mechanism: time_series | cross_sectional | "
+              "event — ruled once per family, versioned; R-CL-27 reads this "
+              "flag and nothing else."),
+        text_provenance="LEDGER_FORMULATION",
+        basis=("Creation-loop ruling, anchor_node_spawn.single_first_rule "
+               "and anchor_node_family_conventions.mechanism_attribute of the "
+               "creation v24 overlay, ratified with R-CL-28/29/30 and adopted "
+               "in addendum 186 (2026-09-03). Enforced by "
+               "research/family_mechanism.py (mech-v1 refused every multi; "
+               "cs_momentum met both conditions under mech-v2, addendum "
+               "196). Registered 2026-10-06 by F21 / CL-12."),
+    ),
+    Ruling(
+        ruling_id="R-CL-29",
+        ratified_on="2026-09-03",
+        ratified_by="Hussain",
+        text=("Net-exposure decomposition, recorded for any multi-instrument "
+              "strategy M on bucket B: passive = BH_B return; "
+              "diversification = S_B − BH_B; selection = M − S_B. The lesson "
+              "card names which part was delivered; the router credits the "
+              "bucket for selection only."),
+        text_provenance="LEDGER_FORMULATION",
+        basis=("Creation-loop ruling, canonical "
+               "creation.net_exposure_decomposition, creation v24 overlay; "
+               "adopted in addendum 186 (2026-09-03). Goyal-Jegadeesh, RFS "
+               "2018 (grade A): the time-series-vs-cross-sectional difference "
+               "is largely time-varying net-long exposure. Recorded by "
+               "research/simplicity_gate.py; first in the field on "
+               "cs_momentum (addendum 196). Registered 2026-10-06 by F21 / "
+               "CL-12."),
+    ),
+    Ruling(
+        ruling_id="R-CL-30",
+        ratified_on="2026-09-03",
+        ratified_by="Hussain",
+        text=("Stamp consumption: the spawner uses P-R38 stamps and P-R34 "
+              "timeframe labels to set family x bar priors and eligibility "
+              "for the spawn queue — they decide what is TRIED, never what "
+              "PASSES; the judge cannot read them. R-CL-30 requires P-R34 in "
+              "force for its timeframe labels."),
+        text_provenance="LEDGER_FORMULATION",
+        basis=("Creation-loop ruling, anchor_node_spawn.stamp_consumption of "
+               "the creation v24 overlay; adopted in addendum 186 "
+               "(2026-09-03), where P-R34 was self-resolved for boundary "
+               "review. Enforced by research/spawn_priors.py (try-weights "
+               "1.0/0.5/0.2 — UNSUITABLE is tried rarely, never never) and "
+               "wired in scripts/loop_background.py; the judge's access is "
+               "refused by an import-scan pin. Registered 2026-10-06 by F21 / "
+               "CL-12."),
+    ),
+
 )
 
 

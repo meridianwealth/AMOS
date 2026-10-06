@@ -62,9 +62,44 @@ def _rule(title: str) -> None:
     print(f"\n{title}\n" + "-" * max(12, len(title)))
 
 
+def _ruling(token: str):
+    """The machine ruling register's entry for `token`, or None.
+
+    **F21 / CL-12 (2026-10-06).** This tool is where CLAUDE.md sends a reader
+    for *"what an id MEANS"*, and it answered NOTHING ISSUES IT for every
+    ruling id in the estate — not only the three CL-12 named (R-CL-27/29/30)
+    but R-PS-1 and R-CL-26, which have been registered for weeks. The vault
+    registers are the only spaces it parsed; `ruling_register.py` is the
+    other place ids are issued. Read, never written.
+    """
+    from adaptive_apex.governance.ruling_register import by_id
+    return by_id(token.strip().upper())
+
+
+def _print_ruling(r) -> None:
+    _rule("RULING — adaptive_apex/governance/ruling_register.py")
+    print(f"  {r.ruling_id}   {r.status.value}   ratified {r.ratified_on} "
+          f"by {r.ratified_by}   ({r.text_provenance})")
+    for line in _wrap(r.text, 70):
+        print(f"      {line}")
+    if getattr(r, "superseded_by", None):
+        print(f"  SUPERSEDED BY {r.superseded_by} — read that entry")
+    if getattr(r, "basis", None):
+        print("  basis:")
+        for line in _wrap(r.basis, 70):
+            print(f"      {line}")
+    print("  Ratification is the dated ledger entry, never this listing "
+          "(CLAUDE.md, Sharia rule (b)).")
+
+
 def cmd_check(index, token: str) -> int:
     hits = index.resolve(token)
+    ruling = _ruling(token)
     print(f"ID: {token!r}\n" + "=" * 72)
+    if ruling is not None:
+        _print_ruling(ruling)
+        if not hits:
+            return 0
     if not hits:
         print("\nNOTHING ISSUES IT.")
         print("  A citation of an id no register issues is the failure mode")

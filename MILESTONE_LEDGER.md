@@ -74345,3 +74345,187 @@ HEAD by the L09 session's cb6a7c6 and attributed in their 967e978); vault
 `05-build/open-items.md` (`I59` and `CL-114` filed, `X07` closed).
 **`adaptive_apex/scenarios/gate_scorer.py` is deliberately UNCHANGED** — the
 revert above.
+
+## Addendum 612 — F21 `GOVERNANCE-TOOLING` folded as `L10 CR-GOV-READINGS`: the done index graded FOUR open rows DONE (not two, and not as false dones — as VERIFIED), a reverted build still verified, the ledger stager dropped every peer's addendum by design, and the tool for "what an id means" resolved NO ruling at all (2026-10-06)
+
+**Date:** 2026-10-06. Cluster `F21-GOVERNANCE-TOOLING` (addendum 610), six
+fault rows: CL-12, CL-93, CL-94, CL-101, CL-103, CL-111. Tier 1, run ALONE.
+Research: `research/R-F21-governance-tooling.md` (three legs, graded, with the
+counter-sources). Gate: `scripts/mc_f21_governance_tooling.py`.
+**R3 held throughout:** every row repairs a CHECK, and nothing here rides
+along with a build — no screen, gate or register row's content was changed to
+suit a tool.
+
+### 1. STATION 1 — five of six rows moved, as every cluster before
+
+* **CL-111 fires on FOUR rows, and they grade BUILT-AND-VERIFIED.** The brief
+  measured two (`CR-PILOT-TRADE-UNIT`, `CR-PIT-REPLAY`) and called them false
+  dones. Over all 391 register rows: 138 carry the token BUILT, 134 declare
+  it as their LEADING word, and the other four — those two, plus `CL-93`
+  (*"OPEN — the receipt half BUILT …"*) and `CL-95` (*"record BUILT …; wiring
+  OPEN"*) in the fault table — are graded DONE, because each is BACKED by a
+  real commit. That is why `test_no_row_in_the_register_is_a_false_done` was
+  green: it asks whether a claim is backed, and the defect is in whether a
+  claim was MADE. The brief's sixth question, answered.
+* **CL-101 is LATENT at HEAD and REPLAYS exactly in history.** 0 of 137
+  credited commits fail a blame-survival check today; `CP-SYMBOL-NS` no longer
+  reproduces because `948fce9` re-committed its code on 2026-10-05. Graded at
+  revision `e0eef19`, the pre-F21 rule credits `a01186d` over a file that
+  revision does not contain.
+* **CL-12's evidence was TRUE AND NON-DISCRIMINATING.** `tools/id_namespace.py
+  --check` answered NOTHING ISSUES IT for every ruling in the estate — R-PS-1
+  and R-CL-26 included — because it never read `ruling_register.py`. The three
+  named rulings were missing (R-CL-28, ratified with them in the v24 overlay,
+  was present), and the nightly `ARCH.orphans` receipt was AMBER on exactly
+  those three ids. Widening the scan to the whole estate found three more:
+  R-RGM-4 (absent DELIBERATELY, addendum 244) and **R-ECON-1 / R-ECON-2**,
+  cited as Hussain's rulings in `config/system.yaml` and
+  `adaptive_apex/runtime/economics.py` with no ledger entry and no verbatim
+  text anywhere — logged as **CL-115**, not registered (§4).
+* **CL-93's blocker had already resolved and the row never heard.** X24 is
+  BUILT and ratified (addendum 602): K = 4 and eight HALT classes are live in
+  `config/delegation_interval.yaml`, which nothing yet reads. The first sitting
+  happened (addendum 611), so the overturn rate the receipt calls UNMEASURED
+  has its first reading.
+* **CL-103 confirmed;** the working tree today is a clean superset of HEAD.
+
+### 2. WHAT WAS BUILT — four check repairs, each pinned two ways
+
+* **CL-111 — `adaptive_apex/governance/done_index.py`.** The claim is the
+  Status cell's LEADING word (`declared_state`): decoration and STRUCK spans
+  skipped (struck text is retracted, by the ledger's own rule), the
+  vocabulary closed — an unknown leading word is not a claim and never falls
+  back to the substring. A row that declares not-built and says a part is
+  built is graded NOT-CLAIMED and listed by `part_built()`, printed by
+  `tools/done_index.py`, so four false DONEs did not become four silences.
+  The no-date refusal now names BOTH repairs — date the claim if the row IS a
+  build, drop the word if it never was (the `fx` session's X07 case: a row
+  that was never a build must not be pushed into claiming one).
+* **CL-101 — same file.** A commit verifies only if it still owns a
+  SUBSTANTIVE line of a named file at the graded revision, by `git blame -w
+  -M`. Survival is tried only among the FIRST DAY's commits, so the
+  2026-09-25 narrowing stands and no later edit to a busy file can stand in
+  for a reverted build; a refused claim names the later surviving commit
+  where there is one (a mis-dated claim, repaired by naming the commit).
+  `rev=` grades at a past revision, which is how the logged instance is
+  replayed. **The substantive-line filter was earned, not assumed:** without
+  it a hand revert that leaves a blank line and an import, and a full
+  rewrite, read as surviving — 6 of 6 such worlds wrong; with it, 0.
+* **CL-103 — `adaptive_apex/governance/ledger_stage.py` and
+  `tools/stage_ledger.py`.** Proves the working tree loses no HEAD line
+  (struck corrections KEPT, read with I58's own `classify_text_change`,
+  imported), refuses a NEW duplicate heading against HEAD's own set (so 535
+  neither blocks nor hides one), refuses a travelling addendum missing its
+  RULINGS or FILES seam unless named, NAMES every other session's addendum
+  that travels, stages the WHOLE file and re-proves the STAGED blob.
+  `tools/fold_pending/stage_slice.py` now REFUSES and points to it — kept as a
+  refusal, not deleted, so a habit gets a pointer rather than a workaround;
+  the README's line documenting it as intended is struck.
+* **CL-12 — `adaptive_apex/governance/ruling_register.py`** carries R-CL-27,
+  R-CL-29 and R-CL-30, IN_FORCE, ratified 2026-09-03 with R-CL-28, texts
+  from the overlay's clauses (searched: nothing supersedes, amends or
+  withdraws any of them). **`tools/id_namespace.py --check`** now falls
+  through to the ruling register and prints the entry; an id nothing issues
+  is still refused. `ARCH.orphans` at its nightly scope now reads none.
+
+### 3. THE BREAK TEST, and what it refuted
+
+`scripts/mc_f21_governance_tooling.py`, seeds 20261006 and 20261007, GREEN;
+all three plants RED. Pre-F21 against F21 errors: CL-111, 1,545 against 0 of
+4,000 cells; CL-101, 30 against 0 of 48 repositories over eight event kinds;
+CL-103, 1,995 peer addenda dropped against 0 errors over 1,000 ledgers. The
+last 60 real ledger commits replayed through the stager: 0 refused. **One
+thing broke and it was the GATE, not the stager:** its first run numbered
+synthetic addenda from 1, below the seam era (402), and read 216 errors that
+were the world being off-domain. Fixed in the world, not in the code under
+test.
+
+### 4. RULINGS — one self-resolved provisionally, one raised
+
+* **`R-F21-1` (CL-94).** Engineering introduces no new reader. The
+  same-model reader — FIX_DRILL step 16's blind read and the concurrent peers
+  — is KEPT and DECLARED NOT INDEPENDENT in SR 11-7's sense (Knight & Leveson
+  1986; Panickssery et al. 2024; Kim et al. 2025, all grade A): it catches
+  slips, as it did twice on 2026-10-06, not shared blind spots. The
+  in-interval substitute is METHOD diversity judged by outcome, which SR 11-7
+  itself allows: planted faults harvested from the real log, whose oracle the
+  agent does not control (Just et al. 2014, A). A different model family or
+  any external review is HALT class 6 (an external send); a scheduled human
+  reader is his time — both his. Classified inside the interval; it decides
+  nothing in a HALT class. Row `L11 CR-INDEPENDENT-READER`.
+* **CL-115 (logged): R-ECON-1 and R-ECON-2** bind code and config with no
+  ledger entry and no verbatim text. Not registered — a register entry needs
+  his formulation, and a paraphrase is the defect R-PS-1 produced.
+* **CL-93:** no ruling owed. Folded onto `I52 HC-GOV-INTERVAL`, whose receipt
+  legs are now startable; routing provisionals INTO the sitting sends to his
+  phone, HALT class 6, and waits on his word.
+
+### 5. THE FOLD
+
+`L10 CR-GOV-READINGS` (BUILT) owns CL-12, CL-101, CL-103 and CL-111;
+`L11 CR-INDEPENDENT-READER` (Hussain's, OPEN) owns CL-94; CL-93 attaches to
+`I52`. Each fault row carries a dated folded-as note at the end of its
+Evidence cell. `CL_DISPOSITION` gains six keys and `FOLDED_CL_IDS` six ids;
+`UNFOLDED_CL_BASELINE` is re-measured after CL-115 is logged.
+
+### 6. LEFT OPEN, NAMED
+
+* **The `tools/fold_pending/` duplication** — nine per-cluster apply scripts
+  re-implementing one mtime check, byte-identity proof and git preflight —
+  is a BUILD and is not done here (R3). Logged on `L10` as open work.
+* **Two siblings of CL-111's substring still read `"BUILT" in Status`** in
+  `tests/test_register_schema_conformance.py` (the one-line rule and the
+  `Verified by` rule). They are deliberately LEFT: there the substring is the
+  conservative direction — it applies each rule to MORE rows — so changing
+  them would weaken a check, which R3 forbids in this act.
+* **A cross-file move** reads as GONE in the old file (`-C` is not used, as it
+  would credit a commit with lines in a file it never touched); a delete-only
+  or move-only commit cannot show provenance. Both refuse, the safe direction.
+* **Index time doubles** to ~23 s (blame ~0.2 s per file).
+
+RULINGS: Raised for Hussain — (a) `R-F21-1` on CL-94 is SELF-RESOLVED PROVISIONALLY (no new reader introduced by engineering; the same-model reader declared NOT independent; method diversity by planted faults as the in-interval substitute; a different model family or external review is HALT class 6 and a human reader is his time), awaiting his confirm or overturn; (b) CL-115: R-ECON-1 and R-ECON-2 need his VERBATIM formulation before either can be registered. No other ruling taken; CL-93's values were ratified under X24 (addendum 602).
+
+FILES: `adaptive_apex/governance/done_index.py` (CL-111 leading word, `part_built`; CL-101 blame survival, `rev`); `tools/done_index.py` (the PART-BUILT listing); `adaptive_apex/governance/ledger_stage.py` (new); `tools/stage_ledger.py` (new); `tools/fold_pending/stage_slice.py` (now refuses); `tools/fold_pending/README.md` (its line struck); `adaptive_apex/governance/ruling_register.py` (R-CL-27, R-CL-29, R-CL-30); `tools/id_namespace.py` (ruling fall-through); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION`); `adaptive_apex/health/benchmark.py` (`FAULT_CLASS` CL-115); `tests/test_done_index.py` (+16); `tests/test_f21_governance_tooling.py` (new, 15); `tests/test_one_register.py` (the two ratchets); `scripts/mc_f21_governance_tooling.py` (new); `artifacts/mc_f21_governance_tooling.json`; `research/R-F21-governance-tooling.md`; vault `05-build/open-items.md` (rows L10, L11, I52's Blocked on, six fault rows, CL-115).
+
+*Dated note, 2026-10-06, same session — VERIFICATION FOR ADDENDUM 612.*
+
+**Suite, baseline (taken before any edit to a file the suite reads first):**
+7,046 collected — 7,033 passed, 5 failed, 8 skipped, 2 errors. The four
+standing failures (duplicate 535; fx per-pair cost; the opportunity replay;
+the duplicate-orders live store), plus CL-114 unclassed and two teardown
+errors from the runtime reach watcher writing the live health store — both
+the `fx` session's, reported to it and fixed by it in `f2ce3bd`.
+
+**Suite, after:** 7,077 collected — 7,064 passed, 5 failed, 8 skipped, 0
+errors (27 min). The +31 is exactly this act's tests (16 in
+`tests/test_done_index.py`, 15 in `tests/test_f21_governance_tooling.py`).
+Four failures are the standing ones. **The fifth was MINE, and it is a
+re-score, not a regression:**
+`tests/test_health_spec_requirements.py::test_live_derivation_covers_the_six_loop_specs_and_names_the_register_gap`
+pinned the LIVE register gap as `["R-CL-27", "R-CL-29", "R-CL-30"]` — the
+defect's presence. Its detector's own finding declares the closure:
+`"next_test": "spec_requirements meta shows rcl_missing == []"`
+(`adaptive_apex/health/spec_requirements.py`). The pin now reads `[]`, struck
+in place with the old value kept, and the detector's power is proven by a
+PLANT instead: a new test removes R-CL-27 from the register and asserts it is
+named again. Both files pass (22). Collected after the re-score: 7,078.
+**This is the R3 boundary held, not crossed:** the check's criterion is
+unchanged — it was always "rcl_missing == []" — and only the reading of the
+live store moved, because the fault it was reading was fixed.
+
+**A stated limit, seen on this act's own row:** `L10 CR-GOV-READINGS` grades
+BUILT-AND-VERIFIED against `db23ff2` (L08's commit, same day, touching
+`adaptive_apex/governance/done_index.py`), not against this act's commit — the day-grained limit the
+module has always declared, and survival does not narrow it, since both
+commits survive. Recorded rather than worked around.
+
+**Also written by this act** (the FILES line below adds them): `CLAUDE.md`
+(one dated pointer to `tools/stage_ledger.py`, its checker 26/26);
+`tests/test_health_spec_requirements.py` (the re-score);
+vault `05-build/fault-build-order.md` (the L10 worksheet row; the next fold is
+L12, as L11 is `CR-INDEPENDENT-READER`). The `Order` column was regenerated by
+`tools/register_order.py --write` (34 live rows, 156 DONE).
+
+RULINGS: none taken by this note; addendum 612's two raised items stand.
+
+FILES: `CLAUDE.md`; `tests/test_health_spec_requirements.py`; `tests/test_f21_governance_tooling.py` (+1, the planted detector test); `artifacts/mc_f21_governance_tooling.json`; vault `05-build/fault-build-order.md`.

@@ -216,6 +216,7 @@ FAULT_CLASS: Dict[str, str] = {
     # explicitly "no instance to plant", and this one is plantable: add a
     # second effect of a shape already screened that day and see whether
     # anything notices the inherited verdict.
+    "CL-115": "K09",  # rulings cited as binding with no ledger entry or verbatim text: CL-12's class, F21 (addendum 612)
     "CL-113": "K08",  # a check asserting exclusive use of a shared counter: a test's own assumption, no store
     # The freeze board is WRITTEN every night (data/health/freeze_board.json)
     # and nothing consumes it: `board_line` goes to the daemon's stdout from

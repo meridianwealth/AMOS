@@ -1,15 +1,24 @@
-import re, subprocess, sys, os, tempfile
-from pathlib import Path
-num, files = sys.argv[1], sys.argv[2:]
-mark = f"## Addendum {num} —"
-head = subprocess.run(["git", "show", "HEAD:MILESTONE_LEDGER.md"], capture_output=True).stdout.decode("utf-8")
-assert head.count(mark) == 0, "that number is already in HEAD: renumber yours"
-wt = Path("MILESTONE_LEDGER.md").read_text(encoding="utf-8"); i = wt.index("\n" + mark); rest = wt[i + 1:]
-nxt = re.search(r"^## Addendum \d+ —", rest[len(mark):], re.M); mine = rest if not nxt else rest[: len(mark) + nxt.start()]
-assert mine.count("## Addendum") == 1
-staged = (head if head.endswith("\n") else head + "\n") + mine.rstrip("\n") + "\n"
-tmp = Path(tempfile.gettempdir()) / "ledger_staged.md"; tmp.write_text(staged, encoding="utf-8", newline="\n")
-sha = subprocess.run(["git", "hash-object", "-w", str(tmp)], capture_output=True, text=True).stdout.strip()
-subprocess.run(["git", "update-index", "--cacheinfo", f"100644,{sha},MILESTONE_LEDGER.md"], check=True)
-subprocess.run(["git", "add", *files], check=True)
-print(subprocess.run(["git", "diff", "--cached", "--numstat", "MILESTONE_LEDGER.md"], capture_output=True, text=True).stdout)
+"""RETIRED 2026-10-06 (F21 / CL-103) — this script now REFUSES.
+
+It staged MILESTONE_LEDGER.md as `git show HEAD` plus the caller's own
+addendum, so every addendum another session had appended to the working tree
+and not yet committed was left out of the commit and every commit after it:
+eleven addenda, three of them ratifications, sat on disk only for three days
+(recovered in 05a29b9). Its 14-line body is in git history at the commit
+before the F21 one.
+
+Use instead:
+
+    py -3.14 tools/stage_ledger.py --mine <N> [paths...]
+
+which proves the working tree loses no HEAD line (struck corrections kept),
+refuses a new duplicate heading, names every other session's addendum that
+travels, and stages the WHOLE file. It refuses rather than drops — kept as a
+refusal here, not deleted, so a session running this by habit is told where
+to go instead of getting a "file not found" it might work around.
+"""
+import sys
+
+sys.exit("stage_slice.py is RETIRED (F21 / CL-103): it dropped other "
+         "sessions' uncommitted addenda. Run: py -3.14 tools/stage_ledger.py "
+         "--mine <N> [paths...]")

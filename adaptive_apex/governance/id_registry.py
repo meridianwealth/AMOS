@@ -765,6 +765,18 @@ CL_DISPOSITION: dict = {
     # onto `I59` rather than given its own row, because `I59` already owns the
     # same shape — the estate found something and did not tell the owner.
     "114": "HC-ZERO-TOLERANCE-RAISE",
+    # L10 / F21 — the governance tools' readings (addendum 612): a done-claim
+    # read from prose, a reverted commit credited, a synthesised ledger
+    # staged, three rulings unregistered. Each repairs a CHECK (R3).
+    "12": "CR-GOV-READINGS",
+    "101": "CR-GOV-READINGS",
+    "103": "CR-GOV-READINGS",
+    "111": "CR-GOV-READINGS",
+    # CL-93 attaches to the row that already owns it (station 2's rule): the
+    # age receipt is I52's, and X24 ratified the cap it waited on.
+    "93": "HC-GOV-INTERVAL",
+    # L11 — who reads the agent's work is Hussain's (R-F21-1 provisional).
+    "94": "CR-INDEPENDENT-READER",
 }
 
 

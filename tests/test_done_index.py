@@ -392,3 +392,121 @@ def test_the_by_name_cell_builder_is_IMMUNE_to_a_shifted_column(monkeypatch):
 
     with pytest.raises(AssertionError, match="no such register column"):
         _cells(not_a_column="x")
+
+
+# --------------------------------------------------------------------------
+# F21 / CL-111 — the claim is the Status cell's LEADING word, never prose
+# --------------------------------------------------------------------------
+#
+# `test_no_row_in_the_register_is_a_false_done` asks whether a claim is
+# BACKED. CL-111 is a defect in whether a claim was MADE, so that test was
+# green over four rows that declared OPEN and graded DONE (2026-10-06). These
+# ask the other question, each with a RED plant and a GREEN twin on one path.
+
+def _plant(status, verified_by="`adaptive_apex/research/pilot_test.py`",
+           local="995"):
+    return Issuance(
+        qualified=f"REG-{local}", prefix="REG", local=local,
+        register="open-items.md", line=1, state=IssuanceState.ACTIVE,
+        text="F21 plant", qualified_at_source=True, site_key=LIVE_SITE,
+        cells=_cells(seq="Z95", id=f"REG-{local}", item="F21 plant",
+                     owner="engineering", status=status, blocked_on="none",
+                     tier="1", workstream="multiplier", milestone="all",
+                     pinned_by="pinned", verified_by=verified_by,
+                     source=local))
+
+
+def test_a_row_declaring_OPEN_with_BUILT_in_its_prose_is_not_graded_done(
+        ledger):
+    """RED plant: L01's own Status, verbatim in shape. Before F21 this read
+    BUILT-AND-VERIFIED against `b449fb6` — DONE, for a row whose first word
+    is OPEN and whose open work is named in the same cell."""
+    from adaptive_apex.governance.done_index import part_built
+    v = verify_item(_plant(
+        "**OPEN — mechanism BUILT 2026-10-05 (addendum 580)**; the live "
+        "loop's wiring is NOT done"), ledger)
+    assert v.state == NOT_CLAIMED, v.why
+    assert v.declared == "OPEN" and v.built_in_prose
+    assert part_built((v,)) == (v,)
+
+
+def test_its_twin_declaring_BUILT_on_the_same_files_is_verified(ledger):
+    """GREEN twin: the same date, the same file, BUILT as the leading word —
+    so the plant above is refused for what it DECLARES, not for its files."""
+    v = verify_item(_plant("**BUILT 2026-10-05 (addendum 580)**"), ledger)
+    assert v.state == BUILT_AND_VERIFIED, v.why
+    assert v.declared == "BUILT" and not v.built_in_prose
+
+
+@pytest.mark.parametrize("status, declared", [
+    ("BUILT 2026-09-25 (addendum 413)", "BUILT"),
+    ("**OPEN — mechanism BUILT 2026-10-05**", "OPEN"),
+    ("record BUILT 2026-10-05 (addendum 571); wiring OPEN", "RECORD"),
+    ("☑ **CLOSED** — conditions met", "CLOSED"),
+    ("✅ **BUILT 2026-09-24**", "BUILT"),
+    ("OPEN-NOT-BLOCKING 2026-10-01", "OPEN-NOT-BLOCKING"),
+    # the ledger's own rule: struck text is retracted, so it declares nothing
+    ("~~OPEN~~ **BUILT 2026-10-06**", "BUILT"),
+    ("~~BUILT 2026-10-01~~ OPEN — reverted", "OPEN"),
+    ("", ""),
+])
+def test_declared_state_reads_the_first_unstruck_word_only(status, declared):
+    from adaptive_apex.governance.done_index import declared_state
+    assert declared_state(status) == declared
+
+
+def test_no_live_row_is_graded_on_a_word_it_does_not_declare(verdicts):
+    """The estate-wide half: every verdict that grades a claim declares BUILT,
+    and every row carrying BUILT only in prose is listed, never silent."""
+    from adaptive_apex.governance.done_index import part_built
+    for v in claimed(verdicts):
+        assert v.declared == "BUILT", (v.item, v.declared, v.why)
+    for v in part_built(verdicts):
+        assert v.state == NOT_CLAIMED and v.declared != "BUILT", v.item
+
+
+# --------------------------------------------------------------------------
+# F21 / CL-101 — a commit verifies only if its content SURVIVES
+# --------------------------------------------------------------------------
+#
+# Replayed on the logged instance, in real history that cannot move:
+# `a01186d` added `scripts/mc_cost_block_symbol_ns.py` on 2026-10-03 and
+# `e0eef19` deleted it 24 seconds later.
+
+_CL101_FILE = "`scripts/mc_cost_block_symbol_ns.py`"
+
+
+def test_a_claim_on_a_REVERTED_commit_is_not_verified(ledger):
+    """RED plant: graded at `e0eef19`, the pre-F21 rule credited `a01186d`
+    over a file that did not exist at that revision."""
+    v = verify_item(_plant("BUILT 2026-10-03", _CL101_FILE, "994"),
+                    ledger, rev="e0eef19")
+    assert v.state == CLAIMED_NOT_VERIFIED, v.why
+    assert "a01186d" in v.why and "CL-101" in v.why
+
+
+def test_the_same_claim_before_the_revert_is_verified(ledger):
+    """GREEN twin: the same row graded at `a01186d` itself, where the content
+    exists — so the plant is refused for the revert, not for the row."""
+    v = verify_item(_plant("BUILT 2026-10-03", _CL101_FILE, "994"),
+                    ledger, rev="a01186d")
+    assert v.state == BUILT_AND_VERIFIED, v.why
+    assert v.commit == "a01186d"
+
+
+def test_a_NAMED_commit_that_was_reverted_names_nothing(ledger):
+    """The named-commit path had the same hole: naming `a01186d` verified the
+    row at `e0eef19` by touch alone."""
+    v = verify_item(_plant("BUILT 2026-10-03 in `a01186d`", _CL101_FILE,
+                           "993"), ledger, rev="e0eef19")
+    assert v.state == CLAIMED_NOT_VERIFIED, v.why
+
+
+def test_a_misdated_claim_is_refused_with_the_surviving_commit_named(ledger):
+    """At HEAD the file exists — re-committed by `948fce9` on 2026-10-05 —
+    so a claim dated 2026-10-03 is a claim dated before its code landed. It
+    is refused (crediting a later day's commit would let any later edit stand
+    in for a reverted build) and the refusal names the repair."""
+    v = verify_item(_plant("BUILT 2026-10-03", _CL101_FILE, "992"), ledger)
+    assert v.state == CLAIMED_NOT_VERIFIED, v.why
+    assert "948fce9" in v.why and "mis-dated" in v.why

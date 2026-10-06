@@ -787,3 +787,10 @@ ledger addenda 583–587):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **Does the ruling a constant cites actually STATE the value the code uses, and does each titled ruling id name the ruling it means?** | `adaptive_apex/health/cited_values.py` — a module constant whose own comment claims its value from a register ruling, a master H-rule or an ARCH-06 section, read against that owner's text (AGREE / UNBACKED / SILENT / UNRESOLVED), and a titled citation checked against the ruling its id resolves to; the nightly receipt `HC.arch.cited_values` (shadow). It names the disagreement and never says which owner is right; the existence of an id is the ARCHITECTURE checker's orphan check, not this |
+
+*Dated addition, 2026-10-06 (append, not a table edit; ledger addendum
+612):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **How do I commit `MILESTONE_LEDGER.md` without dropping another session's addendum?** | `tools/stage_ledger.py`, run with `--mine` and your addendum number, then any other paths — the proof is `adaptive_apex/governance/ledger_stage.py`: no HEAD line lost (a struck correction is kept, read by the append-only monitor's own classifier), no NEW duplicate heading, no travelling addendum missing its RULINGS/FILES seam unless named; it stages the WHOLE file, re-proves the staged blob and prints every other session's addendum that travels, for the commit message. The old HEAD-plus-my-slice script now refuses (fault CL-103: eleven addenda sat on disk only, for three days) |

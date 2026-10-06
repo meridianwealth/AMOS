@@ -307,7 +307,18 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: four were folded in the SAME act, so each entered both sets at once and
 #: neither side of the ratchet moved. A logged-and-folded fault is invisible
 #: to this count; the FOLDED count below is what sees it.
-UNFOLDED_CL_BASELINE = 88   # LOWERED 2026-10-06 by the L09 fold (addendum
+UNFOLDED_CL_BASELINE = 83   # LOWERED 2026-10-06 by the L10 / F21 fold
+#: (addendum 612): CL-12, CL-101, CL-103 and CL-111 became `CR-GOV-READINGS`,
+#: CL-93 attached to `HC-GOV-INTERVAL` and CL-94 became `CR-INDEPENDENT-
+#: READER`, which takes six OUT of this set, and CL-115 (R-ECON-1/2 cited as
+#: binding with no ledger entry or verbatim text) was logged INTO it in the
+#: same act. Net 88 - 6 + 1 = 83, MEASURED, not reasoned: `build_index()`
+#: reports 115 active CL issuances, 32 carrying a disposition and 83 without.
+#: CL-115 is logged-not-folded because its fix needs Hussain's verbatim
+#: formulation, which no engineering act can supply.
+#:
+#: The previous occupant, kept because the file is append-only:
+#: ~~88~~   # LOWERED 2026-10-06 by the L09 fold (addendum
 #: 609): CL-22 and CL-76 both became `CR-SCREEN-CORE`, which takes two OUT of
 #: this set, and CL-113 was logged into it in the same act — the screen's
 #: trial id is keyed on the SHAPE, so 10 of 16 effects inherit a verdict
@@ -416,6 +427,12 @@ FOLDED_CL_IDS = frozenset({
     "109",    # HC-DETECTOR-REPAIR (addendum 598)
     "110",    # HC-DETECTOR-REPAIR (addendum 598)
     "114",    # HC-ZERO-TOLERANCE-RAISE — the fx session's fold, R-7's sitting
+    "12",     # L10 CR-GOV-READINGS (addendum 612)
+    "93",     # I52 HC-GOV-INTERVAL — attached by the F21 fold (addendum 612)
+    "94",     # L11 CR-INDEPENDENT-READER (addendum 612)
+    "101",    # L10 CR-GOV-READINGS (addendum 612)
+    "103",    # L10 CR-GOV-READINGS (addendum 612)
+    "111",    # L10 CR-GOV-READINGS (addendum 612)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
