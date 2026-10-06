@@ -1,0 +1,3283 @@
+{
+  "seeds": 20261006,
+  "reps": 400,
+  "R24": {
+    "red": [
+      "--plant-blind-map: `p_map_blind` forced to 1.0 \u2014 every cluster's declared surface is missing a file. I1 RED: the protocol policies lose their collision advantage over the naive one entirely, which is the proof that their advantage COMES from the map rather than from the protocol's wording.",
+      "--plant-perfect-grader: `p_false_done` forced to 0.0. I2 RED \u2014 no policy can be distinguished on escaped false dones, so any ranking the gate reports on that metric when the rate is real is not an artefact of the scoring.",
+      "--plant-one-session: every policy run at one concurrent session. I3 RED \u2014 collisions and ratchet clashes go to zero for all of them, so a policy that still showed disharmony would be measuring the harness.",
+      "--plant-no-serialisation: the shared write set is treated as conflict-free. I4 RED \u2014 the ratchet clash rate collapses, which is what identifies the ratchets rather than the clusters as the binding constraint."
+    ],
+    "green": [
+      "the measured base rates (map blindness 2/24, the four recorded cross-session faults of 2026-10-06) over all policies on the same seeds; four invariants."
+    ],
+    "same_path": "Every policy runs through the SAME `simulate()` with the same world and the same seeds; a policy is a scheduling function and a set of protocol flags, never a different simulator. So a policy cannot win by being simulated differently.",
+    "seeds": {
+      "fixed": [
+        20261006,
+        20261007
+      ],
+      "fresh": "--seeds, any value; figures reproduce exactly on a repeat"
+    }
+  },
+  "n_clusters": 24,
+  "base_rates": {
+    "p_map_blind": 0.08333333333333333,
+    "p_sweep_peer_line": 0.25,
+    "p_ratchet_clash_per_pair": 1.0,
+    "p_false_done_unrepaired": 0.12,
+    "p_false_done_repaired": 0.03,
+    "p_peer_catches_false_done": 0.5,
+    "p_stale_generated_column": 0.5
+  },
+  "base_rate_provenance": {
+    "p_map_blind": "DERIVED FROM DATA \u2014 2 blind spots found in 24 clusters, 2026-10-06",
+    "p_sweep_peer_line": "DERIVED FROM DATA \u2014 1 in 4 commits",
+    "p_stale_generated_column": "DERIVED FROM DATA \u2014 1 in 2 Order regenerations",
+    "p_peer_catches_false_done": "DERIVED FROM DATA, n=2, entered at 0.5 not 1.0",
+    "p_false_done_unrepaired": "CHOSEN A PRIORI, swept \u2014 the grader is known defective (CL-111) but has no rate",
+    "p_false_done_repaired": "CHOSEN A PRIORI as a 4x reduction, swept",
+    "p_ratchet_clash_per_pair": "CHOSEN A PRIORI at certainty \u2014 the mechanism is deterministic"
+  },
+  "measured_point": {
+    "serial": {
+      "rounds": {
+        "mean": 89.0,
+        "p90": 89,
+        "max": 89
+      },
+      "collisions": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "ratchet_clashes": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "swept_peer_lines": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "stale_columns": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "false_dones_ESCAPED": {
+        "mean": 0.85,
+        "p90": 2,
+        "max": 4
+      },
+      "rework_rounds": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "completed": {
+        "mean": 24.0,
+        "p90": 24,
+        "max": 24
+      },
+      "false_dones_ESCAPED_per_cluster": {
+        "mean": 0.04,
+        "p90": 0.08,
+        "max": 0.1667
+      },
+      "collisions_per_cluster": {
+        "mean": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      }
+    },
+    "parallel-naive": {
+      "rounds": {
+        "mean": 42.1,
+        "p90": 42,
+        "max": 45
+      },
+      "collisions": {
+        "mean": 41.42,
+        "p90": 42,
+        "max": 48
+      },
+      "ratchet_clashes": {
+        "mean": 12.7,
+        "p90": 13,
+        "max": 13
+      },
+      "swept_peer_lines": {
+        "mean": 1.8,
+        "p90": 3,
+        "max": 5
+      },
+      "stale_columns": {
+        "mean": 3.58,
+        "p90": 5,
+        "max": 7
+      },
+      "false_dones_ESCAPED": {
+        "mean": 0.57,
+        "p90": 2,
+        "max": 4
+      },
+      "rework_rounds": {
+        "mean": 95.87,
+        "p90": 98,
+        "max": 105
+      },
+      "completed": {
+        "mean": 24.0,
+        "p90": 24,
+        "max": 24
+      },
+      "false_dones_ESCAPED_per_cluster": {
+        "mean": 0.02,
+        "p90": 0.08,
+        "max": 0.1667
+      },
+      "collisions_per_cluster": {
+        "mean": 1.73,
+        "p90": 1.75,
+        "max": 2.0
+      }
+    },
+    "parallel-protocol": {
+      "rounds": {
+        "mean": 71.03,
+        "p90": 71,
+        "max": 73
+      },
+      "collisions": {
+        "mean": 0.05,
+        "p90": 0,
+        "max": 3
+      },
+      "ratchet_clashes": {
+        "mean": 1.97,
+        "p90": 2,
+        "max": 3
+      },
+      "swept_peer_lines": {
+        "mean": 0.11,
+        "p90": 1,
+        "max": 1
+      },
+      "stale_columns": {
+        "mean": 0.97,
+        "p90": 2,
+        "max": 2
+      },
+      "false_dones_ESCAPED": {
+        "mean": 0.75,
+        "p90": 2,
+        "max": 4
+      },
+      "rework_rounds": {
+        "mean": 2.16,
+        "p90": 3,
+        "max": 7
+      },
+      "completed": {
+        "mean": 24.0,
+        "p90": 24,
+        "max": 24
+      },
+      "false_dones_ESCAPED_per_cluster": {
+        "mean": 0.03,
+        "p90": 0.08,
+        "max": 0.1667
+      },
+      "collisions_per_cluster": {
+        "mean": 0.0,
+        "p90": 0.0,
+        "max": 0.125
+      }
+    },
+    "protocol+F19-first": {
+      "rounds": {
+        "mean": 27.0,
+        "p90": 27,
+        "max": 27
+      },
+      "collisions": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "ratchet_clashes": {
+        "mean": 9.0,
+        "p90": 9,
+        "max": 9
+      },
+      "swept_peer_lines": {
+        "mean": 0.36,
+        "p90": 1,
+        "max": 3
+      },
+      "stale_columns": {
+        "mean": 3.4,
+        "p90": 5,
+        "max": 7
+      },
+      "false_dones_ESCAPED": {
+        "mean": 0.59,
+        "p90": 2,
+        "max": 4
+      },
+      "rework_rounds": {
+        "mean": 9.3,
+        "p90": 10,
+        "max": 11
+      },
+      "completed": {
+        "mean": 24.0,
+        "p90": 24,
+        "max": 24
+      },
+      "false_dones_ESCAPED_per_cluster": {
+        "mean": 0.02,
+        "p90": 0.08,
+        "max": 0.1667
+      },
+      "collisions_per_cluster": {
+        "mean": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      }
+    },
+    "protocol+F21-first": {
+      "rounds": {
+        "mean": 71.03,
+        "p90": 71,
+        "max": 73
+      },
+      "collisions": {
+        "mean": 0.05,
+        "p90": 0,
+        "max": 3
+      },
+      "ratchet_clashes": {
+        "mean": 1.97,
+        "p90": 2,
+        "max": 3
+      },
+      "swept_peer_lines": {
+        "mean": 0.11,
+        "p90": 1,
+        "max": 1
+      },
+      "stale_columns": {
+        "mean": 0.97,
+        "p90": 2,
+        "max": 2
+      },
+      "false_dones_ESCAPED": {
+        "mean": 0.75,
+        "p90": 2,
+        "max": 4
+      },
+      "rework_rounds": {
+        "mean": 2.16,
+        "p90": 3,
+        "max": 7
+      },
+      "completed": {
+        "mean": 24.0,
+        "p90": 24,
+        "max": 24
+      },
+      "false_dones_ESCAPED_per_cluster": {
+        "mean": 0.03,
+        "p90": 0.08,
+        "max": 0.1667
+      },
+      "collisions_per_cluster": {
+        "mean": 0.0,
+        "p90": 0.0,
+        "max": 0.125
+      }
+    },
+    "protocol+F21+F19-first": {
+      "rounds": {
+        "mean": 27.0,
+        "p90": 27,
+        "max": 27
+      },
+      "collisions": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "ratchet_clashes": {
+        "mean": 9.0,
+        "p90": 9,
+        "max": 9
+      },
+      "swept_peer_lines": {
+        "mean": 0.36,
+        "p90": 1,
+        "max": 3
+      },
+      "stale_columns": {
+        "mean": 3.4,
+        "p90": 5,
+        "max": 7
+      },
+      "false_dones_ESCAPED": {
+        "mean": 0.5,
+        "p90": 1,
+        "max": 3
+      },
+      "rework_rounds": {
+        "mean": 9.3,
+        "p90": 10,
+        "max": 11
+      },
+      "completed": {
+        "mean": 24.0,
+        "p90": 24,
+        "max": 24
+      },
+      "false_dones_ESCAPED_per_cluster": {
+        "mean": 0.02,
+        "p90": 0.04,
+        "max": 0.125
+      },
+      "collisions_per_cluster": {
+        "mean": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      }
+    },
+    "integrator": {
+      "rounds": {
+        "mean": 71.03,
+        "p90": 71,
+        "max": 73
+      },
+      "collisions": {
+        "mean": 0.05,
+        "p90": 0,
+        "max": 3
+      },
+      "ratchet_clashes": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "swept_peer_lines": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "stale_columns": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "false_dones_ESCAPED": {
+        "mean": 0.75,
+        "p90": 2,
+        "max": 4
+      },
+      "rework_rounds": {
+        "mean": 0.19,
+        "p90": 1,
+        "max": 6
+      },
+      "completed": {
+        "mean": 24.0,
+        "p90": 24,
+        "max": 24
+      },
+      "false_dones_ESCAPED_per_cluster": {
+        "mean": 0.03,
+        "p90": 0.08,
+        "max": 0.1667
+      },
+      "collisions_per_cluster": {
+        "mean": 0.0,
+        "p90": 0.0,
+        "max": 0.125
+      }
+    },
+    "integrator+F21+F19": {
+      "rounds": {
+        "mean": 27.0,
+        "p90": 27,
+        "max": 27
+      },
+      "collisions": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "ratchet_clashes": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "swept_peer_lines": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "stale_columns": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "false_dones_ESCAPED": {
+        "mean": 0.51,
+        "p90": 1,
+        "max": 4
+      },
+      "rework_rounds": {
+        "mean": 0.33,
+        "p90": 1,
+        "max": 3
+      },
+      "completed": {
+        "mean": 24.0,
+        "p90": 24,
+        "max": 24
+      },
+      "false_dones_ESCAPED_per_cluster": {
+        "mean": 0.02,
+        "p90": 0.04,
+        "max": 0.1667
+      },
+      "collisions_per_cluster": {
+        "mean": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      }
+    },
+    "integrator-wide": {
+      "rounds": {
+        "mean": 21.0,
+        "p90": 21,
+        "max": 21
+      },
+      "collisions": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "ratchet_clashes": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "swept_peer_lines": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "stale_columns": {
+        "mean": 0.0,
+        "p90": 0,
+        "max": 0
+      },
+      "false_dones_ESCAPED": {
+        "mean": 0.51,
+        "p90": 1,
+        "max": 4
+      },
+      "rework_rounds": {
+        "mean": 0.33,
+        "p90": 1,
+        "max": 3
+      },
+      "completed": {
+        "mean": 24.0,
+        "p90": 24,
+        "max": 24
+      },
+      "false_dones_ESCAPED_per_cluster": {
+        "mean": 0.02,
+        "p90": 0.04,
+        "max": 0.1667
+      },
+      "collisions_per_cluster": {
+        "mean": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      }
+    },
+    "protocol+F21-LAST": {
+      "rounds": {
+        "mean": 71.03,
+        "p90": 71,
+        "max": 73
+      },
+      "collisions": {
+        "mean": 0.05,
+        "p90": 0,
+        "max": 3
+      },
+      "ratchet_clashes": {
+        "mean": 1.97,
+        "p90": 2,
+        "max": 3
+      },
+      "swept_peer_lines": {
+        "mean": 0.1,
+        "p90": 0,
+        "max": 2
+      },
+      "stale_columns": {
+        "mean": 0.99,
+        "p90": 2,
+        "max": 2
+      },
+      "false_dones_ESCAPED": {
+        "mean": 2.52,
+        "p90": 4,
+        "max": 9
+      },
+      "rework_rounds": {
+        "mean": 2.4,
+        "p90": 3,
+        "max": 7
+      },
+      "completed": {
+        "mean": 24.0,
+        "p90": 24,
+        "max": 24
+      },
+      "false_dones_ESCAPED_per_cluster": {
+        "mean": 0.11,
+        "p90": 0.17,
+        "max": 0.375
+      },
+      "collisions_per_cluster": {
+        "mean": 0.0,
+        "p90": 0.0,
+        "max": 0.125
+      }
+    }
+  },
+  "checks": {
+    "I1": {
+      "ok": true,
+      "detail": {
+        "naive": 41.42,
+        "protocol": 0.05,
+        "state": "ok"
+      }
+    },
+    "I2": {
+      "ok": true,
+      "detail": {
+        "F21_LAST": 0.11,
+        "F21_first": 0.03,
+        "reduction": 0.08,
+        "note": "Compared against a policy that DEFERS F21, not against the default \u2014 the default already runs F21 first under tier-1 ordering, so the original form of this invariant was comparing a policy with itself and could never fail.",
+        "state": "ok"
+      }
+    },
+    "I3": {
+      "ok": true,
+      "detail": {
+        "collisions": 0,
+        "clashes": 0,
+        "swept": 0,
+        "state": "ok"
+      }
+    },
+    "I4": {
+      "ok": true,
+      "detail": {
+        "n_clusters": 24,
+        "short": {},
+        "state": "ok"
+      }
+    },
+    "I5": {
+      "ok": true,
+      "detail": {
+        "rework_protocol": 2.16,
+        "rework_integrator": 0.19,
+        "clashes_protocol": 1.97,
+        "clashes_integrator": 0.0,
+        "state": "ok"
+      }
+    }
+  },
+  "sweep": {
+    "0.25": {
+      "serial": {
+        "rounds": {
+          "mean": 89.0,
+          "p90": 89,
+          "max": 89
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.16,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "parallel-naive": {
+        "rounds": {
+          "mean": 42.01,
+          "p90": 42,
+          "max": 43
+        },
+        "collisions": {
+          "mean": 41.01,
+          "p90": 41,
+          "max": 42
+        },
+        "ratchet_clashes": {
+          "mean": 13.0,
+          "p90": 13,
+          "max": 13
+        },
+        "swept_peer_lines": {
+          "mean": 0.45,
+          "p90": 1,
+          "max": 3
+        },
+        "stale_columns": {
+          "mean": 0.89,
+          "p90": 2,
+          "max": 4
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.15,
+          "p90": 1,
+          "max": 1
+        },
+        "rework_rounds": {
+          "mean": 95.04,
+          "p90": 95,
+          "max": 97
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0417
+        },
+        "collisions_per_cluster": {
+          "mean": 1.71,
+          "p90": 1.71,
+          "max": 1.75
+        }
+      },
+      "parallel-protocol": {
+        "rounds": {
+          "mean": 71.0,
+          "p90": 71,
+          "max": 71
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 2.0,
+          "p90": 2,
+          "max": 2
+        },
+        "swept_peer_lines": {
+          "mean": 0.04,
+          "p90": 0,
+          "max": 1
+        },
+        "stale_columns": {
+          "mean": 0.28,
+          "p90": 1,
+          "max": 2
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.15,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 2.0,
+          "p90": 2,
+          "max": 2
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "protocol+F19-first": {
+        "rounds": {
+          "mean": 27.0,
+          "p90": 27,
+          "max": 27
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 9.0,
+          "p90": 9,
+          "max": 9
+        },
+        "swept_peer_lines": {
+          "mean": 0.12,
+          "p90": 1,
+          "max": 1
+        },
+        "stale_columns": {
+          "mean": 0.97,
+          "p90": 2,
+          "max": 4
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.14,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 9.01,
+          "p90": 9,
+          "max": 10
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "protocol+F21-first": {
+        "rounds": {
+          "mean": 71.0,
+          "p90": 71,
+          "max": 71
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 2.0,
+          "p90": 2,
+          "max": 2
+        },
+        "swept_peer_lines": {
+          "mean": 0.04,
+          "p90": 0,
+          "max": 1
+        },
+        "stale_columns": {
+          "mean": 0.28,
+          "p90": 1,
+          "max": 2
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.15,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 2.0,
+          "p90": 2,
+          "max": 2
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "protocol+F21+F19-first": {
+        "rounds": {
+          "mean": 27.0,
+          "p90": 27,
+          "max": 27
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 9.0,
+          "p90": 9,
+          "max": 9
+        },
+        "swept_peer_lines": {
+          "mean": 0.12,
+          "p90": 1,
+          "max": 1
+        },
+        "stale_columns": {
+          "mean": 0.97,
+          "p90": 2,
+          "max": 4
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.12,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 9.01,
+          "p90": 9,
+          "max": 10
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "integrator": {
+        "rounds": {
+          "mean": 71.0,
+          "p90": 71,
+          "max": 71
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.16,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "integrator+F21+F19": {
+        "rounds": {
+          "mean": 27.0,
+          "p90": 27,
+          "max": 27
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.15,
+          "p90": 1,
+          "max": 1
+        },
+        "rework_rounds": {
+          "mean": 0.01,
+          "p90": 0,
+          "max": 1
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0417
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "integrator-wide": {
+        "rounds": {
+          "mean": 21.0,
+          "p90": 21,
+          "max": 21
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.15,
+          "p90": 1,
+          "max": 1
+        },
+        "rework_rounds": {
+          "mean": 0.01,
+          "p90": 0,
+          "max": 1
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0417
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "protocol+F21-LAST": {
+        "rounds": {
+          "mean": 71.0,
+          "p90": 71,
+          "max": 71
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 2.0,
+          "p90": 2,
+          "max": 2
+        },
+        "swept_peer_lines": {
+          "mean": 0.06,
+          "p90": 0,
+          "max": 1
+        },
+        "stale_columns": {
+          "mean": 0.25,
+          "p90": 1,
+          "max": 2
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.77,
+          "p90": 2,
+          "max": 3
+        },
+        "rework_rounds": {
+          "mean": 2.01,
+          "p90": 2,
+          "max": 3
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.03,
+          "p90": 0.08,
+          "max": 0.125
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "0.5": {
+      "serial": {
+        "rounds": {
+          "mean": 89.0,
+          "p90": 89,
+          "max": 89
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.38,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.02,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "parallel-naive": {
+        "rounds": {
+          "mean": 42.04,
+          "p90": 42,
+          "max": 43
+        },
+        "collisions": {
+          "mean": 41.11,
+          "p90": 41,
+          "max": 46
+        },
+        "ratchet_clashes": {
+          "mean": 12.92,
+          "p90": 13,
+          "max": 13
+        },
+        "swept_peer_lines": {
+          "mean": 0.92,
+          "p90": 2,
+          "max": 4
+        },
+        "stale_columns": {
+          "mean": 1.96,
+          "p90": 3,
+          "max": 5
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.31,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 95.21,
+          "p90": 96,
+          "max": 101
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 1.71,
+          "p90": 1.71,
+          "max": 1.9167
+        }
+      },
+      "parallel-protocol": {
+        "rounds": {
+          "mean": 71.0,
+          "p90": 71,
+          "max": 71
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 2.0,
+          "p90": 2,
+          "max": 2
+        },
+        "swept_peer_lines": {
+          "mean": 0.06,
+          "p90": 0,
+          "max": 1
+        },
+        "stale_columns": {
+          "mean": 0.51,
+          "p90": 1,
+          "max": 2
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.33,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 2.03,
+          "p90": 2,
+          "max": 3
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "protocol+F19-first": {
+        "rounds": {
+          "mean": 27.0,
+          "p90": 27,
+          "max": 27
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 9.0,
+          "p90": 9,
+          "max": 9
+        },
+        "swept_peer_lines": {
+          "mean": 0.29,
+          "p90": 1,
+          "max": 3
+        },
+        "stale_columns": {
+          "mean": 1.91,
+          "p90": 3,
+          "max": 5
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.23,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 9.05,
+          "p90": 9,
+          "max": 11
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "protocol+F21-first": {
+        "rounds": {
+          "mean": 71.0,
+          "p90": 71,
+          "max": 71
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 2.0,
+          "p90": 2,
+          "max": 2
+        },
+        "swept_peer_lines": {
+          "mean": 0.06,
+          "p90": 0,
+          "max": 1
+        },
+        "stale_columns": {
+          "mean": 0.51,
+          "p90": 1,
+          "max": 2
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.33,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 2.03,
+          "p90": 2,
+          "max": 3
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "protocol+F21+F19-first": {
+        "rounds": {
+          "mean": 27.0,
+          "p90": 27,
+          "max": 27
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 9.0,
+          "p90": 9,
+          "max": 9
+        },
+        "swept_peer_lines": {
+          "mean": 0.29,
+          "p90": 1,
+          "max": 3
+        },
+        "stale_columns": {
+          "mean": 1.91,
+          "p90": 3,
+          "max": 5
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.21,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 9.05,
+          "p90": 9,
+          "max": 11
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "integrator": {
+        "rounds": {
+          "mean": 71.0,
+          "p90": 71,
+          "max": 71
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.36,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 0.01,
+          "p90": 0,
+          "max": 1
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.02,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "integrator+F21+F19": {
+        "rounds": {
+          "mean": 27.0,
+          "p90": 27,
+          "max": 27
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.32,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 0.05,
+          "p90": 0,
+          "max": 2
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "integrator-wide": {
+        "rounds": {
+          "mean": 21.0,
+          "p90": 21,
+          "max": 21
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.32,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 0.05,
+          "p90": 0,
+          "max": 2
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "protocol+F21-LAST": {
+        "rounds": {
+          "mean": 71.0,
+          "p90": 71,
+          "max": 71
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 2.0,
+          "p90": 2,
+          "max": 2
+        },
+        "swept_peer_lines": {
+          "mean": 0.08,
+          "p90": 0,
+          "max": 1
+        },
+        "stale_columns": {
+          "mean": 0.53,
+          "p90": 1,
+          "max": 2
+        },
+        "false_dones_ESCAPED": {
+          "mean": 1.39,
+          "p90": 3,
+          "max": 4
+        },
+        "rework_rounds": {
+          "mean": 2.07,
+          "p90": 2,
+          "max": 3
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.06,
+          "p90": 0.12,
+          "max": 0.1667
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "1.0": {
+      "serial": {
+        "rounds": {
+          "mean": 89.0,
+          "p90": 89,
+          "max": 89
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.84,
+          "p90": 2,
+          "max": 3
+        },
+        "rework_rounds": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.04,
+          "p90": 0.08,
+          "max": 0.125
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "parallel-naive": {
+        "rounds": {
+          "mean": 42.11,
+          "p90": 42,
+          "max": 44
+        },
+        "collisions": {
+          "mean": 41.45,
+          "p90": 43,
+          "max": 46
+        },
+        "ratchet_clashes": {
+          "mean": 12.69,
+          "p90": 13,
+          "max": 13
+        },
+        "swept_peer_lines": {
+          "mean": 1.91,
+          "p90": 3,
+          "max": 4
+        },
+        "stale_columns": {
+          "mean": 3.7,
+          "p90": 5,
+          "max": 7
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.44,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 96.0,
+          "p90": 98,
+          "max": 102
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.02,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 1.73,
+          "p90": 1.79,
+          "max": 1.9167
+        }
+      },
+      "parallel-protocol": {
+        "rounds": {
+          "mean": 71.01,
+          "p90": 71,
+          "max": 72
+        },
+        "collisions": {
+          "mean": 0.01,
+          "p90": 0,
+          "max": 1
+        },
+        "ratchet_clashes": {
+          "mean": 1.99,
+          "p90": 2,
+          "max": 2
+        },
+        "swept_peer_lines": {
+          "mean": 0.16,
+          "p90": 1,
+          "max": 1
+        },
+        "stale_columns": {
+          "mean": 1.03,
+          "p90": 2,
+          "max": 2
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.67,
+          "p90": 2,
+          "max": 3
+        },
+        "rework_rounds": {
+          "mean": 2.15,
+          "p90": 3,
+          "max": 4
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.03,
+          "p90": 0.08,
+          "max": 0.125
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0417
+        }
+      },
+      "protocol+F19-first": {
+        "rounds": {
+          "mean": 27.0,
+          "p90": 27,
+          "max": 27
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 9.0,
+          "p90": 9,
+          "max": 9
+        },
+        "swept_peer_lines": {
+          "mean": 0.48,
+          "p90": 1,
+          "max": 3
+        },
+        "stale_columns": {
+          "mean": 3.57,
+          "p90": 5,
+          "max": 7
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.49,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 9.31,
+          "p90": 10,
+          "max": 11
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.02,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "protocol+F21-first": {
+        "rounds": {
+          "mean": 71.01,
+          "p90": 71,
+          "max": 72
+        },
+        "collisions": {
+          "mean": 0.01,
+          "p90": 0,
+          "max": 1
+        },
+        "ratchet_clashes": {
+          "mean": 1.99,
+          "p90": 2,
+          "max": 2
+        },
+        "swept_peer_lines": {
+          "mean": 0.16,
+          "p90": 1,
+          "max": 1
+        },
+        "stale_columns": {
+          "mean": 1.03,
+          "p90": 2,
+          "max": 2
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.67,
+          "p90": 2,
+          "max": 3
+        },
+        "rework_rounds": {
+          "mean": 2.15,
+          "p90": 3,
+          "max": 4
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.03,
+          "p90": 0.08,
+          "max": 0.125
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0417
+        }
+      },
+      "protocol+F21+F19-first": {
+        "rounds": {
+          "mean": 27.0,
+          "p90": 27,
+          "max": 27
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 9.0,
+          "p90": 9,
+          "max": 9
+        },
+        "swept_peer_lines": {
+          "mean": 0.48,
+          "p90": 1,
+          "max": 3
+        },
+        "stale_columns": {
+          "mean": 3.57,
+          "p90": 5,
+          "max": 7
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.44,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 9.31,
+          "p90": 10,
+          "max": 11
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.02,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "integrator": {
+        "rounds": {
+          "mean": 71.01,
+          "p90": 71,
+          "max": 72
+        },
+        "collisions": {
+          "mean": 0.01,
+          "p90": 0,
+          "max": 1
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.73,
+          "p90": 2,
+          "max": 3
+        },
+        "rework_rounds": {
+          "mean": 0.12,
+          "p90": 1,
+          "max": 2
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.03,
+          "p90": 0.08,
+          "max": 0.125
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0417
+        }
+      },
+      "integrator+F21+F19": {
+        "rounds": {
+          "mean": 27.0,
+          "p90": 27,
+          "max": 27
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.45,
+          "p90": 1,
+          "max": 3
+        },
+        "rework_rounds": {
+          "mean": 0.38,
+          "p90": 1,
+          "max": 2
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.02,
+          "p90": 0.04,
+          "max": 0.125
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "integrator-wide": {
+        "rounds": {
+          "mean": 21.0,
+          "p90": 21,
+          "max": 21
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.45,
+          "p90": 1,
+          "max": 3
+        },
+        "rework_rounds": {
+          "mean": 0.38,
+          "p90": 1,
+          "max": 2
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.02,
+          "p90": 0.04,
+          "max": 0.125
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "protocol+F21-LAST": {
+        "rounds": {
+          "mean": 71.01,
+          "p90": 71,
+          "max": 72
+        },
+        "collisions": {
+          "mean": 0.01,
+          "p90": 0,
+          "max": 1
+        },
+        "ratchet_clashes": {
+          "mean": 1.99,
+          "p90": 2,
+          "max": 2
+        },
+        "swept_peer_lines": {
+          "mean": 0.09,
+          "p90": 0,
+          "max": 1
+        },
+        "stale_columns": {
+          "mean": 1.08,
+          "p90": 2,
+          "max": 2
+        },
+        "false_dones_ESCAPED": {
+          "mean": 2.46,
+          "p90": 4,
+          "max": 7
+        },
+        "rework_rounds": {
+          "mean": 2.35,
+          "p90": 3,
+          "max": 5
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.1,
+          "p90": 0.17,
+          "max": 0.2917
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0417
+        }
+      }
+    },
+    "2.0": {
+      "serial": {
+        "rounds": {
+          "mean": 89.0,
+          "p90": 89,
+          "max": 89
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 1.6,
+          "p90": 3,
+          "max": 5
+        },
+        "rework_rounds": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.07,
+          "p90": 0.12,
+          "max": 0.2083
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "parallel-naive": {
+        "rounds": {
+          "mean": 42.3,
+          "p90": 43,
+          "max": 47
+        },
+        "collisions": {
+          "mean": 42.17,
+          "p90": 45,
+          "max": 51
+        },
+        "ratchet_clashes": {
+          "mean": 12.24,
+          "p90": 13,
+          "max": 13
+        },
+        "swept_peer_lines": {
+          "mean": 3.76,
+          "p90": 6,
+          "max": 7
+        },
+        "stale_columns": {
+          "mean": 7.06,
+          "p90": 8,
+          "max": 9
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.29,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 97.97,
+          "p90": 102,
+          "max": 111
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 1.76,
+          "p90": 1.88,
+          "max": 2.125
+        }
+      },
+      "parallel-protocol": {
+        "rounds": {
+          "mean": 71.11,
+          "p90": 71,
+          "max": 73
+        },
+        "collisions": {
+          "mean": 0.19,
+          "p90": 1,
+          "max": 3
+        },
+        "ratchet_clashes": {
+          "mean": 1.98,
+          "p90": 2,
+          "max": 3
+        },
+        "swept_peer_lines": {
+          "mean": 0.26,
+          "p90": 1,
+          "max": 1
+        },
+        "stale_columns": {
+          "mean": 1.97,
+          "p90": 2,
+          "max": 2
+        },
+        "false_dones_ESCAPED": {
+          "mean": 1.16,
+          "p90": 2,
+          "max": 3
+        },
+        "rework_rounds": {
+          "mean": 2.69,
+          "p90": 4,
+          "max": 8
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.05,
+          "p90": 0.08,
+          "max": 0.125
+        },
+        "collisions_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.125
+        }
+      },
+      "protocol+F19-first": {
+        "rounds": {
+          "mean": 27.0,
+          "p90": 27,
+          "max": 27
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 9.0,
+          "p90": 9,
+          "max": 9
+        },
+        "swept_peer_lines": {
+          "mean": 0.84,
+          "p90": 2,
+          "max": 4
+        },
+        "stale_columns": {
+          "mean": 7.0,
+          "p90": 7,
+          "max": 7
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.47,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 10.14,
+          "p90": 11,
+          "max": 13
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.02,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "protocol+F21-first": {
+        "rounds": {
+          "mean": 71.11,
+          "p90": 71,
+          "max": 73
+        },
+        "collisions": {
+          "mean": 0.19,
+          "p90": 1,
+          "max": 3
+        },
+        "ratchet_clashes": {
+          "mean": 1.98,
+          "p90": 2,
+          "max": 3
+        },
+        "swept_peer_lines": {
+          "mean": 0.26,
+          "p90": 1,
+          "max": 1
+        },
+        "stale_columns": {
+          "mean": 1.97,
+          "p90": 2,
+          "max": 2
+        },
+        "false_dones_ESCAPED": {
+          "mean": 1.16,
+          "p90": 2,
+          "max": 3
+        },
+        "rework_rounds": {
+          "mean": 2.69,
+          "p90": 4,
+          "max": 8
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.05,
+          "p90": 0.08,
+          "max": 0.125
+        },
+        "collisions_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.125
+        }
+      },
+      "protocol+F21+F19-first": {
+        "rounds": {
+          "mean": 27.0,
+          "p90": 27,
+          "max": 27
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 9.0,
+          "p90": 9,
+          "max": 9
+        },
+        "swept_peer_lines": {
+          "mean": 0.84,
+          "p90": 2,
+          "max": 4
+        },
+        "stale_columns": {
+          "mean": 7.0,
+          "p90": 7,
+          "max": 7
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.29,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 10.14,
+          "p90": 11,
+          "max": 13
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "integrator": {
+        "rounds": {
+          "mean": 71.11,
+          "p90": 71,
+          "max": 73
+        },
+        "collisions": {
+          "mean": 0.19,
+          "p90": 1,
+          "max": 3
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 1.24,
+          "p90": 2,
+          "max": 4
+        },
+        "rework_rounds": {
+          "mean": 0.71,
+          "p90": 2,
+          "max": 8
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.05,
+          "p90": 0.08,
+          "max": 0.1667
+        },
+        "collisions_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.125
+        }
+      },
+      "integrator+F21+F19": {
+        "rounds": {
+          "mean": 27.0,
+          "p90": 27,
+          "max": 27
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.27,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 1.27,
+          "p90": 3,
+          "max": 4
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "integrator-wide": {
+        "rounds": {
+          "mean": 21.0,
+          "p90": 21,
+          "max": 21
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.27,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 1.27,
+          "p90": 3,
+          "max": 4
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "protocol+F21-LAST": {
+        "rounds": {
+          "mean": 71.11,
+          "p90": 71,
+          "max": 73
+        },
+        "collisions": {
+          "mean": 0.19,
+          "p90": 1,
+          "max": 3
+        },
+        "ratchet_clashes": {
+          "mean": 1.98,
+          "p90": 2,
+          "max": 3
+        },
+        "swept_peer_lines": {
+          "mean": 0.2,
+          "p90": 1,
+          "max": 1
+        },
+        "stale_columns": {
+          "mean": 1.97,
+          "p90": 2,
+          "max": 2
+        },
+        "false_dones_ESCAPED": {
+          "mean": 4.32,
+          "p90": 7,
+          "max": 8
+        },
+        "rework_rounds": {
+          "mean": 3.94,
+          "p90": 5,
+          "max": 10
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.18,
+          "p90": 0.29,
+          "max": 0.3333
+        },
+        "collisions_per_cluster": {
+          "mean": 0.01,
+          "p90": 0.04,
+          "max": 0.125
+        }
+      }
+    },
+    "4.0": {
+      "serial": {
+        "rounds": {
+          "mean": 89.0,
+          "p90": 89,
+          "max": 89
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 3.22,
+          "p90": 5,
+          "max": 7
+        },
+        "rework_rounds": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.13,
+          "p90": 0.21,
+          "max": 0.2917
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "parallel-naive": {
+        "rounds": {
+          "mean": 43.26,
+          "p90": 45,
+          "max": 50
+        },
+        "collisions": {
+          "mean": 44.53,
+          "p90": 48,
+          "max": 59
+        },
+        "ratchet_clashes": {
+          "mean": 11.11,
+          "p90": 13,
+          "max": 13
+        },
+        "swept_peer_lines": {
+          "mean": 7.04,
+          "p90": 8,
+          "max": 9
+        },
+        "stale_columns": {
+          "mean": 7.04,
+          "p90": 8,
+          "max": 9
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.7,
+          "p90": 2,
+          "max": 3
+        },
+        "rework_rounds": {
+          "mean": 102.83,
+          "p90": 110,
+          "max": 128
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.03,
+          "p90": 0.08,
+          "max": 0.125
+        },
+        "collisions_per_cluster": {
+          "mean": 1.86,
+          "p90": 2.0,
+          "max": 2.4583
+        }
+      },
+      "parallel-protocol": {
+        "rounds": {
+          "mean": 71.47,
+          "p90": 73,
+          "max": 75
+        },
+        "collisions": {
+          "mean": 0.7,
+          "p90": 2,
+          "max": 6
+        },
+        "ratchet_clashes": {
+          "mean": 1.9,
+          "p90": 2,
+          "max": 3
+        },
+        "swept_peer_lines": {
+          "mean": 0.44,
+          "p90": 1,
+          "max": 2
+        },
+        "stale_columns": {
+          "mean": 1.87,
+          "p90": 2,
+          "max": 2
+        },
+        "false_dones_ESCAPED": {
+          "mean": 2.53,
+          "p90": 4,
+          "max": 7
+        },
+        "rework_rounds": {
+          "mean": 4.0,
+          "p90": 8,
+          "max": 14
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.11,
+          "p90": 0.17,
+          "max": 0.2917
+        },
+        "collisions_per_cluster": {
+          "mean": 0.03,
+          "p90": 0.08,
+          "max": 0.25
+        }
+      },
+      "protocol+F19-first": {
+        "rounds": {
+          "mean": 27.0,
+          "p90": 27,
+          "max": 27
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 9.0,
+          "p90": 9,
+          "max": 9
+        },
+        "swept_peer_lines": {
+          "mean": 1.5,
+          "p90": 3,
+          "max": 5
+        },
+        "stale_columns": {
+          "mean": 7.0,
+          "p90": 7,
+          "max": 7
+        },
+        "false_dones_ESCAPED": {
+          "mean": 1.04,
+          "p90": 2,
+          "max": 3
+        },
+        "rework_rounds": {
+          "mean": 11.48,
+          "p90": 13,
+          "max": 16
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.04,
+          "p90": 0.08,
+          "max": 0.125
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "protocol+F21-first": {
+        "rounds": {
+          "mean": 71.47,
+          "p90": 73,
+          "max": 75
+        },
+        "collisions": {
+          "mean": 0.7,
+          "p90": 2,
+          "max": 6
+        },
+        "ratchet_clashes": {
+          "mean": 1.9,
+          "p90": 2,
+          "max": 3
+        },
+        "swept_peer_lines": {
+          "mean": 0.44,
+          "p90": 1,
+          "max": 2
+        },
+        "stale_columns": {
+          "mean": 1.87,
+          "p90": 2,
+          "max": 2
+        },
+        "false_dones_ESCAPED": {
+          "mean": 2.53,
+          "p90": 4,
+          "max": 7
+        },
+        "rework_rounds": {
+          "mean": 4.0,
+          "p90": 8,
+          "max": 14
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.11,
+          "p90": 0.17,
+          "max": 0.2917
+        },
+        "collisions_per_cluster": {
+          "mean": 0.03,
+          "p90": 0.08,
+          "max": 0.25
+        }
+      },
+      "protocol+F21+F19-first": {
+        "rounds": {
+          "mean": 27.0,
+          "p90": 27,
+          "max": 27
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 9.0,
+          "p90": 9,
+          "max": 9
+        },
+        "swept_peer_lines": {
+          "mean": 1.5,
+          "p90": 3,
+          "max": 5
+        },
+        "stale_columns": {
+          "mean": 7.0,
+          "p90": 7,
+          "max": 7
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.67,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 11.48,
+          "p90": 13,
+          "max": 16
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.03,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "integrator": {
+        "rounds": {
+          "mean": 71.47,
+          "p90": 73,
+          "max": 75
+        },
+        "collisions": {
+          "mean": 0.7,
+          "p90": 2,
+          "max": 6
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 2.54,
+          "p90": 4,
+          "max": 6
+        },
+        "rework_rounds": {
+          "mean": 2.06,
+          "p90": 5,
+          "max": 13
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.11,
+          "p90": 0.17,
+          "max": 0.25
+        },
+        "collisions_per_cluster": {
+          "mean": 0.03,
+          "p90": 0.08,
+          "max": 0.25
+        }
+      },
+      "integrator+F21+F19": {
+        "rounds": {
+          "mean": 27.0,
+          "p90": 27,
+          "max": 27
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.72,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 2.52,
+          "p90": 4,
+          "max": 7
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.03,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "integrator-wide": {
+        "rounds": {
+          "mean": 21.0,
+          "p90": 21,
+          "max": 21
+        },
+        "collisions": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "ratchet_clashes": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "swept_peer_lines": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "stale_columns": {
+          "mean": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "false_dones_ESCAPED": {
+          "mean": 0.72,
+          "p90": 1,
+          "max": 2
+        },
+        "rework_rounds": {
+          "mean": 2.52,
+          "p90": 4,
+          "max": 7
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.03,
+          "p90": 0.04,
+          "max": 0.0833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "protocol+F21-LAST": {
+        "rounds": {
+          "mean": 71.47,
+          "p90": 73,
+          "max": 75
+        },
+        "collisions": {
+          "mean": 0.7,
+          "p90": 2,
+          "max": 6
+        },
+        "ratchet_clashes": {
+          "mean": 1.9,
+          "p90": 2,
+          "max": 3
+        },
+        "swept_peer_lines": {
+          "mean": 0.44,
+          "p90": 1,
+          "max": 2
+        },
+        "stale_columns": {
+          "mean": 1.87,
+          "p90": 2,
+          "max": 2
+        },
+        "false_dones_ESCAPED": {
+          "mean": 8.67,
+          "p90": 11,
+          "max": 14
+        },
+        "rework_rounds": {
+          "mean": 6.25,
+          "p90": 10,
+          "max": 17
+        },
+        "completed": {
+          "mean": 24.0,
+          "p90": 24,
+          "max": 24
+        },
+        "false_dones_ESCAPED_per_cluster": {
+          "mean": 0.36,
+          "p90": 0.46,
+          "max": 0.5833
+        },
+        "collisions_per_cluster": {
+          "mean": 0.03,
+          "p90": 0.08,
+          "max": 0.25
+        }
+      }
+    }
+  },
+  "sweep_verdict": {
+    "rounds": {
+      "winner_every_scale": "integrator-wide",
+      "winners_seen": [
+        "integrator-wide"
+      ],
+      "stable": true
+    },
+    "false_dones_ESCAPED_per_cluster": {
+      "winner_every_scale": null,
+      "winners_seen": [
+        "parallel-naive",
+        "serial"
+      ],
+      "stable": false
+    },
+    "collisions_per_cluster": {
+      "winner_every_scale": "serial",
+      "winners_seen": [
+        "serial"
+      ],
+      "stable": true
+    },
+    "rework_rounds": {
+      "winner_every_scale": "serial",
+      "winners_seen": [
+        "serial"
+      ],
+      "stable": true
+    }
+  },
+  "plants": {
+    "blind-map": {
+      "target": "I1",
+      "fired": true,
+      "n_policies": 10
+    },
+    "perfect-grader": {
+      "target": "I2",
+      "fired": true,
+      "n_policies": 10
+    },
+    "one-session": {
+      "target": "I3",
+      "fired": true,
+      "n_policies": 10
+    },
+    "no-serialisation": {
+      "target": "I5",
+      "fired": true,
+      "n_policies": 10
+    }
+  },
+  "verdict": {
+    "all_invariants_ok": true,
+    "failed": [],
+    "n_plants_run": 4,
+    "n_plants_fired": 4,
+    "string": "GREEN: 5 invariants, 4 of 4 plants fired"
+  }
+}
