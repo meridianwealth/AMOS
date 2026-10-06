@@ -73597,3 +73597,474 @@ the break-test record's first real use: 6 prescribed, 0 skipped, 4 faults
 caught, both rates correctly UNMEASURED against the ruled floor of 30);
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`
 (`X07`'s row). **No ruling, no architecture change, no scenario touched.**
+
+
+*Dated note, 2026-10-06, same day — **A REGRESSION THIS ADDENDUM CAUSED, FOUND
+BY THE FULL SUITE AND REVERTED.** The section above headed "(b)
+`gate_scorer.estimate_icc`'s docstring claimed a protection that cannot
+operate" records the strike as an act of this session. **The strike was
+WRONG — not in its content, which measurement stands, but in its LOCATION —
+and it broke three passing tests.***
+
+`adaptive_apex/scenarios/gate_scorer.py` is a **PORT**, byte-identical to the
+Meridian pack's `gate_poc/gate_scorer.py` below its sentinel. Striking the
+paragraph inserted 39 lines into `estimate_icc`'s docstring and turned
+`tests/test_scenario_oracle_fidelity.py` red on three tests —
+`test_ported_body_matches_pinned_reference_hash[gate_scorer.py]`,
+`test_ported_body_matches_the_reference_file_itself[gate_scorer.py]` and
+`test_gate_scorer_was_not_rewritten_at_all`. That file's own docstring states
+the reason the pin exists: *"an oracle quietly adjusted to suit the system it
+judges has stopped being a test, and the adjustment would be invisible in a
+passing suite"*, and it names the exact case — *"someone 'fixing' an oracle to
+make a scenario pass"*.
+
+**The warning was already in front of me and I read past it.**
+`scripts/m14_gate_score.py`, the file whose call site this session traced to
+answer `X07` at R4 step 4, carries at lines 146–149: *"`evaluate_apex_gate` is
+the ported scorer plus §46.2's amendment, ratified 2026-08-07 (open item #58).
+**The port itself is untouched — it is pinned byte-for-byte by
+tests/test_scenario_oracle_fidelity.py.**"* I quoted the amendment half of
+that comment into this addendum's §2 and acted against its second sentence.
+
+**REVERTED.** `git checkout -- adaptive_apex/scenarios/gate_scorer.py`; the
+file is clean at HEAD and all 30 fidelity tests pass. **No measurement in this
+addendum changes** — the `n_runs == 1` finding, the two-`m` inconsistency and
+the 97.75-against-66.82 inversion were measured outside that file and are
+unaffected.
+
+**What replaced the strike, and why it is a better pin than the one it
+replaces.** `tests/test_x07_effective_n_reachability.py`'s
+`test_the_struck_docstring_claim_is_not_quietly_restored` asserted the strike
+was present, so it had to go. Its replacement,
+`test_the_false_claim_stays_in_the_port_and_is_corrected_OUTSIDE_it`, asserts
+the opposite and encodes the rule: the ported paragraph must remain unchanged,
+no strike marker may appear inside the ported body, and the correction must
+exist in `gate_review.py`'s docstring — which is NOT a port, and which has
+carried this condition since 2026-08-07. **The cost is stated rather than
+hidden: a reader of `estimate_icc` alone is still told a protection operates
+which cannot, and that cannot be fixed in place without destroying the only
+thing that makes the oracle trustworthy.** It retires with a re-port, never
+with an edit.
+
+**One further correction to this addendum's own FILES line, same cause.**
+`X07`'s register row read *"ALREADY RULED AND BUILT"*, and
+`tools/done_index.py`'s `BUILT_DATE` requires `BUILT <ISO date>`, so
+`test_no_row_in_the_register_is_a_false_done` read it as *"claims BUILT with
+no date, so there is nothing to verify the commits against"*. The token is
+**removed rather than given a date**, because nothing was built for `X07`:
+`gate_review` shipped in August under its own row, and this session produced
+pins, a gate and a note. The cell now reads *"ALREADY RULED, AND THE MECHANISM
+SHIPPED 2026-08-07"*.
+
+**Not mine, and recorded so it is not re-attributed:**
+`tests/test_r24_proposal_legs.py::test_the_nonconforming_note_count_only_falls_and_no_note_regresses`
+is red at 3 notes against a baseline of 2, naming
+`R-ALERTS-notifications.md`, `R-ASK-telegram-delegate.md` and
+`R-CL22-76-screen-core.md`. The third is the concurrent L09 fault-fold
+session's note, created while this suite ran; `R-X07-effective-n.md` conforms
+and is not in that list. The remaining four reds are the session's known
+non-mine set (the duplicated addendum number in HEAD, the fx targeting table,
+and two live health stores the nightly rewrites).
+
+**Suite after the revert and the two fixes:** `tests/test_x07_effective_n_
+reachability.py` 12 passed, `tests/test_scenario_oracle_fidelity.py` 30
+passed, and `tests/test_done_index.py` + `tests/test_register_schema_
+conformance.py` + `tests/test_one_register.py` 40 passed. The full-suite run
+that found this read **6,991 collected · 6,974 passed · 8 skipped · 9
+failed**; of those nine, three were this regression, one was the register row
+above, one is the L09 session's note, and four are the known non-mine set.
+
+## Addendum 609 — L09 `CR-SCREEN-CORE`: the screening core, ONCE; the break test refuted part of it and the answer was to build
+
+*2026-10-06. Fault-log fold, cluster L09. Faults CL-22 and CL-76 FOLDED; fault
+CL-113 LOGGED. Seq row `L09` written. Model: Opus 5.*
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** CL-76's modularity note says the
+three proof harnesses *"each re-implement the shared core — the Newey-West t,
+the direction test, the block bootstrap, the hold screen — so the core exists
+three times in the PROOFS and zero times in the estate."* What the estate runs
+instead, on every cell of every family, is `present = m_on > m_off`. **What the
+system does in the mechanism's absence** is spend a counted KC4 trial on a
+comparison that passes 52% of planted nulls and record the outcome as the
+English words "edge present".
+
+**What the mechanism does that no check requires:** it returns a CALIBRATED
+p-value per look and makes it the primary result. A screen whose output is a
+boolean cannot be aggregated across looks, so CL-77 component (5) — *"every
+look's p-value logged, BHY over the vector at phase end"* — is not computable
+from anything on disk. That is the module's reason to exist beyond
+de-duplication.
+
+### Station 1 — every figure both rows state was restated. Nine clusters of nine.
+
+`scripts/measure_screen_core.py`, artifact `artifacts/measure_screen_core.json`.
+
+| the row says | measured 2026-10-06 |
+|---|---|
+| the core exists "three times in the PROOFS" | **23 implementations of 11 concepts.** 8 duplicated; **exactly 1 of the 8 behaviourally identical**; 7 diverge by return arity, short-sample guard or signature |
+| the core exists "zero times in the estate" | **0 — confirmed** by an AST search over every module in `adaptive_apex/` |
+| `present = m_on > m_off` at `loop_background.py` ~:1275-1290 | **:1689** — the row's line numbers had already moved once (L06) and moved again |
+| the screen does not read the shape map | sharper: **`srec.shape` is in scope EIGHTEEN LINES BELOW the comparison.** The key is in hand and ignored |
+| `light_scan.py`, `fresh_screen.py` "no caller" | **0 production callers each — HOLDS**, with the scope stated: both are referenced only by one proof harness and by tests |
+| presence store 7,471 / 7,459 recut / 12 / 0 fresh | **7,489 / 7,477 / 12 / 0**; the store's own `record_count` agrees with its list |
+| screen kills 3,310 | **4,020** |
+| judge fails 4,844 of 4,877 | **5,776 of 5,813** |
+| — (on neither row) | **0 of 9,542** screen trials carry a p-value |
+| — (on neither row) | **16 effects collapse onto 6 shapes; 10 of 16 inherit another effect's verdict** |
+
+**A DEFECT CLAIM THAT SURVIVES — R4 clause (b), not explained away.** CL-22's
+`pilot: killed` figure of 4,189 cannot be reconciled.
+`data/loop_state/bg_progress.jsonl` is proven monotone: at `e930b43` it held
+92,393 rows with that count at 1,579; today 206,731 rows and 3,436. Screen
+kills and judge failures both fall INSIDE the store's own range and are
+stale-but-sourced. **4,189 is ABOVE today's count in a store that only grows**,
+so it is not a past reading of that outcome, and it is not `killed + refused`
+(5,040). Its source is not located. It is CONTEXT on CL-22, no parameter of
+this build reads it, and it is recorded open rather than rounded to a number
+that fits.
+
+### Station 4 — the rulings were already given
+
+CL-76's five rulings (a)–(e) are SELF-RESOLVED under Hussain's delegation of
+2026-10-01 (addendum 477) and read as self-resolved until his confirm. Ruling
+(a)'s level is implemented as given: **5%, the estate's existing level, cited
+not chosen.** No blank bracket, nothing re-opened. The decay model (addendum
+513) is ratified and untouched; R-CL-05's unsuppliable tier is untouched.
+
+### The build — one core, each divergence adjudicated in the open
+
+`adaptive_apex/research/screen_core.py`. Seven divergences, settled here rather
+than by whichever copy was read first: ONE HAC regression returning a result
+that carries both its `t` and its slope (five copies, two arities — neither
+caller was wrong, they were working around a return type); ONE
+Pesaran-Timmermann KEEPING the `n < 10` guard two of three copies lacked, and
+raising it to a refusal because 1.0 is a value a caller cannot tell from a
+computed "no evidence"; ONE `on_off` whose sufficiency flag is not optional;
+ONE wrapper over the EXISTING `deflated_sharpe.probabilistic_sharpe`; ONE
+bootstrap keeping the `cost_per_flip` its twin had no parameter for.
+
+Four stations CL-76 and addendum 492 name: the dev frame, **which CALLS L03's
+`holdout.boundary_for_dated`** rather than becoming a 24th copy of a figure
+that once had eighteen (CL-95); registration before the look, enforced —
+`run_screen` refuses without a trial id; one calibrated null, seeded per cell;
+and a **fail-closed cost gate** — an absent schedule raises
+`CostGateRefused(absent=True)` and PARKS the cell with its reason, never a
+zero, because a gate that defaulted the registry would screen exactly the cells
+it exists to exclude. Shape routing is keyed off `shape_family_map`'s closed
+vocabulary and returns SPEC SILENT rather than a neighbour's statistic — the
+74-collapse's error one level down.
+
+### THE BREAK TEST REFUTED PART OF THE DESIGN, AND THE ANSWER WAS TO BUILD
+
+`scripts/mc_screen_core.py`: **11 invariants, 9 of 9 plants RED**, verdict
+string naming how many ran. Three of this session's own checks came back FALSE
+and are recorded in the script:
+
+1. **I3 was measuring the wrong statistic.** It read pass rates off the sweep,
+   which screens `ma_cross` → the DIRECTION statistic, while **the bandwidth
+   enters only `hac_t`.** It reported INCONCLUSIVE for a reason unrelated to
+   its own claim.
+2. **I4 was false and the coin plant passed it.** I4 asked only for separation;
+   `--plant-coin` scored power 0.958 at a SIZE of 0.517 — addendum 464's
+   measured 52% false pass, reproduced through the shipped core — and a tilted
+   coin separates. I4 now requires a CONTROLLED SIZE as well as separation.
+3. **The harness was non-deterministic.** `rates()` seeded worlds from
+   `hash(world_name)`, which Python randomises per process: the asymptotic rate
+   moved 0.075 → 0.217 between two runs differing only in rep count. That is
+   "never introduce unseeded randomness" broken inside the gate meant to
+   enforce it, found because the figures would not reproduce.
+
+Then **I3 went RED on its first honest full run**, exactly as the script said it
+might (120 reps, 199 draws, 3-sigma bound 0.110 on the ruled 5%):
+
+| rho | calibrated | asymptotic |
+|---|---|---|
+| 0.00 | 0.050 | 0.058 |
+| 0.40 | 0.025 | 0.033 |
+| 0.80 | 0.050 | 0.067 |
+| 0.95 | 0.092 | 0.225 |
+| 0.99 | **0.133** | 0.275 |
+
+The calibration absorbs the textbook bandwidth's distortion to rho 0.95 — where
+the asymptotic route rejects 4.5x nominal and the calibrated one holds — and
+**BREACHES at 0.99.** The response was to BUILD `persistence_guard` and
+`MAX_SCREENABLE_PERSISTENCE`, not to relax: **rho 0.99 is still swept**, I3 is
+now HOLD-OR-REFUSE (strictly stronger than the version that failed), and I11
+pins the guard in both directions. Dropping 0.99 from the sweep would have been
+fitting the check to the build, which R3 forbids.
+
+**AND THE GUARD'S FIRST VERSION WAS ITSELF WRONG, IN BOTH DIRECTIONS.** It read
+BOTH series' persistence. Measured: a real SMA(200) position has lag-1
+autocorrelation **0.93–0.97** over 133 cached series, so the both-series form
+would have refused **12.8% of SMA(200) cells** — and `faber_sma` is the estate's
+most-used effect. On a genuine null with benign returns and exactly such a
+sticky position the calibrated level HOLDS (0.025 / 0.033 / 0.033 at return
+persistences 0.0 / 0.1 / 0.4). The position is held FIXED across every null
+draw, so its own dependence cannot bias the null. The guard now reads the
+**RETURNS only**. The same measurement showed the both-series form also MISSED
+the real risk — a short-lookback rule's position reads only 0.77 — and that
+short-lookback case is **not** a calibration failure: on AR(1) returns an
+SMA(20) rule passes 14% at rho 0.1 and 82% at rho 0.4, but an AR(1) series IS
+predictable at one bar, so those are TRUE passes of a real edge. CL-76 records
+the same thing — *"a past-return predictor passes 13-17% because it IS
+predictive at one bar (the toll gate's job)"*. Killing a real-but-untradeable
+edge belongs to the cost and toll gates, not to this guard.
+
+**Where the estate actually sits, measured over 134 cached series with 400+
+bars:** daily log returns have median |rho_1| 0.024, p95 0.112, p99 0.194, max
+0.428, and **none above 0.5.** The guard does not bind today, and that is stated
+so nobody reads it as a live constraint. It independently reproduces addendum
+530's reading on CL-15.
+
+### A SHARED ACCESSOR WAS NOT CHANGED, AND THE CALLERS WERE WALKED ANYWAY
+
+L08's hardest-won lesson is that MEASURING a blast radius is not AUDITING it.
+This cluster added only NEW files to `adaptive_apex/` and changed no existing
+signature, so there is no blast radius of that kind — and I checked rather than
+assumed: the only estate modules touched are new. `holdout.boundary_for_dated`
+and `deflated_sharpe.probabilistic_sharpe` are CALLED, not modified. The one
+existing repo file edited for behaviour is `id_registry.py`'s `CL_DISPOSITION`
+(two entries added) and the two ratchet literals in `tests/test_one_register.py`.
+
+### CL-113, LOGGED NOT FOLDED
+
+The screen's trial id is `SCREEN-{instrument}-{shape}-{date}-01`, so effect
+identity is absent from it. The loop's 16 `EFFECTS` collapse onto 6 shapes and
+**10 of 16 effects (62.5%) inherit a verdict computed on another rule's
+positions** — `stretch` carries five effects, `ma_cross` four. The inheriting
+look registers NO trial, so the reuse is invisible in the pool by construction
+and had to be measured from the code; all 19,073 SCREEN rows carry sequence
+`01`. Raised as a lead by the `-f2` session's I54 blind reader and VERIFIED
+here rather than taken on trust — it is worse than the lead stated. It is
+logged and not folded because it repairs the IDENTITY of a look rather than its
+statistic, and R3 forbids riding a second mechanism along with a build.
+
+### What is open on the row, named
+
+(a) **The live loop is NOT wired to the core.** `loop_background.py:1689` still
+runs the mean comparison. Wiring it changes what spawns on the money path, so
+it is its own act with its own before-and-after — the L01/L02 precedent.
+(b) **The eleven per-shape statistics are not built.** This is the CORE;
+`SHAPE_STATISTIC` declares seven of eleven and the rest are SPEC SILENT by
+construction.
+(c) **CL-76's own fault row carries no "folded as" note** — it is declared in
+`MISSHAPED_ROWS` and cannot be written safely; L08 refused mechanical repair of
+such rows on principle, so `CL_DISPOSITION` is the record of its fold, which is
+what `tests/test_one_register.py` reads in any case. CL-22's row did get its
+dated note.
+
+### Suite
+
+Baseline before this session's work: **6,991 collected, 6,972 passed, 8
+skipped, 11 failed.** Seven of the eleven were not the handover's four known
+failures, and the attribution is on record: **six were MINE** — my
+non-conforming `R24` literal (a bare string where `tools/r24_conformance.py`
+reads `seeds.get("fixed")`, raising AttributeError at its line 95) and a grade
+table whose grade was not the first column, both on disk mid-run; all six pass
+now. The seventh, `test_done_index::test_no_row_in_the_register_is_a_false_done`,
+PASSES STANDALONE and ~~is the concurrent-write race the `fx` session warned of~~ — **STRUCK the same day, 2026-10-06: that attribution was WRONG, and the defect it explained away was real and someone else's row.** The `fx` session reconciled it and named the cause: X07's `Status` cell read `ALREADY RULED AND BUILT`, and `done_index`'s BUILT_DATE pattern requires a DATE after the token, so an undated `BUILT` reads as a BUILT claim with nothing to verify its commits against. It passed standalone for me only because that session had already fixed it — by REMOVING the token rather than dating it, since nothing was built for X07 (gate_review shipped in August under its own row). **Recorded because attributing a real defect to concurrency is precisely what stops the next session looking for it**, which is this programme's own CL-111 lesson in a different coat: a passing suite is not a closed gap. Two further baseline failures were also that session's and not a race — three in `tests/test_scenario_oracle_fidelity.py`, from annotating `gate_scorer.estimate_icc`'s docstring when the module is a PORT pinned byte-for-byte to the Meridian reference; reverted, all 30 fidelity tests pass.
+
+RULINGS: none required and none taken. CL-76's rulings (a)–(e) were already
+SELF-RESOLVED under the 2026-10-01 delegation (addendum 477) and remain
+provisional pending Hussain's confirm; ruling (a)'s 5% is implemented as
+given. No blank bracket was encountered. Two items are the operator's and are
+surfaced rather than resolved: whether the live loop is wired to the core (it
+changes money-path behaviour), and whether `MAX_SCREENABLE_PERSISTENCE` at 0.95
+stands as a refusal or becomes a route to the null-imposing bootstrap / IVX that
+addendum 492 ships for the ratio shape.
+
+FILES: `adaptive_apex/research/screen_core.py` (new);
+`scripts/measure_screen_core.py` (new); `scripts/mc_screen_core.py` (new);
+`tests/test_screen_core.py` (new, 35);
+`research/R-CL22-76-screen-core.md` (new);
+`artifacts/measure_screen_core.json` (new);
+`artifacts/mc_screen_core.json` (new);
+`adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION`: CL-22 and CL-76
+to `CR-SCREEN-CORE`);
+`tests/test_one_register.py` (both ratchets: unfolded 89 to 88, folded 23 to
+25, each with its reason);
+vault `05-build/open-items.md` (one Seq row `L09`, one fault row `CL-113`, and
+a dated note appended to CL-22's Evidence cell);
+vault `05-build/fault-build-order.md` (the L09 worksheet row).
+
+*Dated note 2026-10-06, same day, under addendum 609 — the FINAL suite, two
+further failures that were MINE, and a baseline that was never clean:*
+
+**FINAL SUITE: 7,026 collected, 7,012 passed, 8 skipped, 6 failed.** Against
+the handover's four known failures, all four present and unchanged
+(`test_addendum_citations_are_quote_verified`, `test_fx_per_pair_cost`,
+`test_opportunity_disposition`, `test_supersede_duplicate_orders`). **The two
+others were MINE, found by this run and fixed:**
+
+1. `tests/test_health_benchmark.py::test_every_logged_fault_has_a_class_and_no_class_is_invented`
+   — **logging CL-113 without giving it a class.** The benchmark's whole point
+   is that it grows with the log rather than being fitted to one reading of it,
+   so a classless row is a real hole and not a formality. Classed **K08
+   (OVERCOUNTED-SERIES)**, because the mechanism K08 names is exactly this one:
+   a series whose NATURAL KEY REPEATS where it must be unique. Two things
+   stated rather than left for a reader to trip on — K08's own line says counts
+   come out INFLATED and here they come out DEFLATED (9,542 screens where 16
+   effects per cell were looked at, and one trial credited with several rules'
+   decisions); and it is **not** `K00`, because all four K00 reasons are
+   explicitly "no instance to plant" and this one is plantable (add a second
+   effect of a shape already screened that day and see whether anything
+   notices the inherited verdict). Taking the `K00:design` escape every fault
+   since CL-105 has taken would have been the easy and wrong answer.
+2. `tests/test_register_schema_conformance.py::test_every_row_built_today_is_one_line`
+   — **the L09 row's `Item` cell ran to 137 characters against the ruled 120**
+   (`REG-37c`, `ITEM_MAX_CHARS`). The rule's reason is that a row whose Item is
+   an essay is the register restating its own Source addendum, which is R-002's
+   shape. Rewritten to 115 characters, that cell only, every other cell proven
+   byte-identical. Worth naming that this check is deliberately NOT a ratchet —
+   its docstring says a ratchet alone would permit one long row for every row
+   compressed — so it caught a row written the same day by the session that
+   should have known the rule.
+
+Both are the same failure mode as the six in the baseline paragraph above: a
+NEW artefact of mine that an existing estate-wide check reads, written without
+first asking what that check requires of it. Three times in one session
+(`R24`'s `seeds` shape, the grade column's position, and now these two), which
+is a pattern and is recorded as one.
+
+**AND THE BASELINE WAS NEVER CLEAN — the paragraph above overstates it.** The
+`fx` session reconciled and reported that three further failures in
+`tests/test_scenario_oracle_fidelity.py` were also theirs on the day (a
+docstring annotation to `gate_scorer.estimate_icc`, which is a PORT pinned
+byte-for-byte to the Meridian reference; reverted, all 30 fidelity tests
+pass) — and **those three do not appear in this session's baseline 11 at all.**
+So that baseline was a snapshot of a tree three sessions were writing, not a
+measurement of HEAD. Recorded because a "baseline" that moved under the run is
+not a baseline, and the next session should take its own rather than inherit
+this number.
+
+FILES: `adaptive_apex/health/benchmark.py` (`FAULT_CLASS`: CL-113 to K08, with
+the direction of the count error and the not-K00 reasoning stated);
+vault `05-build/open-items.md` (the L09 row's `Item` cell only, 137 to 115
+characters);
+`MILESTONE_LEDGER.md` (addendum 609's suite paragraph: the
+concurrent-write-race attribution STRUCK in place and the real cause named).
+
+RULINGS: none required and none taken by this note. The two items addendum 609
+surfaced as the operator's are unchanged and still his: whether the live loop
+is wired to `screen_core`, and whether `MAX_SCREENABLE_PERSISTENCE` stands as a
+refusal or becomes a route to the null-imposing bootstrap / IVX.
+
+## Addendum 610 — the whole fault log clustered for PARALLEL sessions, and the honest ceiling on how many
+
+*2026-10-06, same session as 609. **Ruled by Hussain this date:** "I dont wanna
+do L10,L11,L12 in series form. I need the clusters made for the whole fault log
+so i can have multiple sessions building simultaneously and compounding the
+build." Model: Opus 5.*
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** L01–L09 were folded one cluster per
+session, and **every session re-ran station 2 over the whole log to pick its
+next cluster** — nine times, with the choice thrown away each time. What the
+system does in the mechanism's absence is serialise: 88 open rows at one
+cluster per session is 24 sessions deep, each waiting on the last for no
+reason but that nobody had written down which rows go together.
+
+**What this does that the request did not ask for:** it answers **which
+clusters may run AT THE SAME TIME**, which a serial queue never had to. The
+clustering alone would still have left a scheduler guessing.
+
+### The artefact is a TOOL, not a document, and that is the point
+
+`tools/fold_clusters.py`. A hand-written list of 88 rows in 24 clusters is a
+restatement of the register, and a restatement drifts — which is R-002, the
+defect this programme exists to fix. So **only the MAP is written down**,
+because it is judgement and cannot be derived; coverage, conflicts, waves and
+readiness are all COMPUTED from the live register. `--check` fails when a fault
+is logged and not clustered, which is the same ratchet `CL_DISPOSITION` carries
+and the reason this cannot go quietly stale.
+
+**MEASURED: 88 open rows, 24 clusters, every row in exactly one cluster, over
+4 waves.** `--check` is green. The map states on its face that it is
+**judgement and not a ruling** — one reading of the log, written to be argued
+with; a cluster that turns out to be two mechanisms is a re-clustering, not a
+failure.
+
+### THE FINDING, and it is not the clustering
+
+**The binding constraint on parallelism is the SHARED WRITE SET, not the file
+graph.** The conflict graph reports 19 clusters as simultaneously safe, and
+that answer is true and useless: every fold, in every wave, writes the same
+five places — `MILESTONE_LEDGER.md`, vault `open-items.md`,
+`id_registry.CL_DISPOSITION`, the two ratchets in `tests/test_one_register.py`,
+and the fold's VIEW. Those are excluded from the graph by construction, because
+excluding them is the only way the graph says anything at all.
+
+**The evidence is this session itself, and it is not an argument but a
+measurement.** THREE concurrent sessions in this tree on this date produced: a
+false attribution written into addendum 609 and struck the same day; a
+"baseline" of 11 failures that was a snapshot of a moving tree and did not even
+contain three of the failures live at the time; six test failures that could
+not be assigned at first; and two ratchet literals that failed in-suite while
+passing standalone. **That was three sessions.** A further case landed while
+this very addendum was being written: `register_order.py --write` was run, and
+by the final suite the `Order` column was stale again and two
+`test_register_order_is_derived.py` tests were red — because another session
+added a live row in between (32 live rows at the first write, **33** at the
+second). Nothing was wrong with either session; the column is simply derived
+from a file two sessions were writing.
+
+**So the stated ceiling is 3 to 5 concurrent sessions, from DIFFERENT tracks,
+and the ceiling is the two ratchet COUNTS rather than the clusters.** An
+addendum number serialises cleanly because it is taken inside a lock, and
+register rows are independent if every session proves its diff and refuses on
+mismatch; the ratchets are one literal each and must be reconciled by hand.
+
+**The one build that would raise it, named and NOT taken:** have each session
+emit its fold as a PENDING PATCH — its addendum block, its register rows, its
+disposition entries — and let ONE integrator land them in sequence, computing
+the ratchets once from the register instead of guessing them N times.
+`tools/fold_pending/` already exists for exactly that shape. That is what turns
+5 into 20, it is a cluster's worth of work, and it is the operator's call
+whether it comes before the 24.
+
+### What else the tool carries
+
+`--protocol` prints the shared-write rules, **each one paid for** — including
+the four estate-wide checks that caught this session (an `R24` literal whose
+`seeds` must be a mapping and not prose; a research note's grade cell which
+must be the FIRST column; a newly logged fault needing a class in
+`FAULT_CLASS`, where all four `K00` reasons mean "no instance to plant"; and a
+BUILT row's `Item` cell capped at 120 characters by a check that is
+deliberately not a ratchet). The rule that covers all four is stated once:
+**before you write a NEW artefact of any kind, open the check that reads it.**
+
+Two clusters are marked `alone` and the reason is stated rather than assumed:
+`F19-LOOP-MAIN-REFACTOR`, because eight clusters must touch
+`scripts/loop_background.py` and a 1,496-line `main()` cannot be refactored
+under them; and `F21-GOVERNANCE-TOOLING`, because every row in it repairs a
+CHECK (R3) and because `done_index` and the staging tools are what every other
+session lands its work through. `--waves` places both LAST and says that this
+is a CHOICE, not a derivation — taking F19 first would make eight later
+clusters cheaper, at the cost of re-basing eight sessions' work onto a moved
+file.
+
+### A DEFECT IN THIS SESSION'S OWN MAP, found by reading its output
+
+`F22-HARNESS-HYGIENE` carries CL-85, whose owner module is
+`scripts/plant_strategies.py` — and that file was **missing from F22's
+declared file list**, while the cluster's own note claimed "the conflict graph
+will say so". It could not: the graph reads the file lists, so `F20` and `F22`
+reported as parallel-safe when both must edit that file. Found by reading
+`--conflicts` against the ROWS rather than against the lists. Fixed, and `F22`
+correctly falls to wave 2. **A map that asserts its own completeness is the
+thing this estate keeps catching**, and it caught it here one layer up from
+where L09 caught it three times.
+
+RULINGS: the clustering itself is ruled — Hussain, this date, quoted verbatim
+above. Two items are surfaced as the operator's and are NOT resolved here:
+(a) whether the pending-patch integrator is built before the 24 clusters, which
+decides whether the practical ceiling stays at 3–5 sessions or rises; and
+(b) whether `F19-LOOP-MAIN-REFACTOR` is taken FIRST or LAST, which `--waves`
+answers LAST by choice and says so. No blank bracket was encountered. The map
+is judgement and is explicitly not a ruling.
+
+FILES: `tools/fold_clusters.py` (new — the map, the ratchet, the conflict
+graph, the waves and the shared-write protocol);
+vault `05-build/fault-build-order.md` (a section pointing at it, replacing
+"choose your cluster at station 2" for every future session);
+vault `05-build/open-items.md` (the `Order` column regenerated LAST, after a
+concurrent session's row landed — 33 live rows).

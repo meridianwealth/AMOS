@@ -203,7 +203,20 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-109": "K00:design",  # an analyzer whose key merges distinct trials: a detector's key, no store to plant in
     "CL-110": "K00:design",  # the append-only monitor's byte-prefix rule: a comparison rule, no store
     "CL-111": "K00:design",  # a grader that finds its BUILT token in prose: a matching rule, no store
-    "CL-112": "K00:design",  # a check asserting exclusive use of a shared counter: a test's own assumption, no store
+    "CL-112": "K00:design",
+    # CL-113 (L09, addendum 609): the screen trial id is
+    # SCREEN-{instrument}-{shape}-{date}-01, so the EFFECT is absent from
+    # the key and 10 of 16 effects inherit a verdict computed on another
+    # rule's positions. K08 because the mechanism K08 names IS this one —
+    # a series whose NATURAL KEY REPEATS where it must be unique. Stated
+    # so a reader is not misled: K08's line says counts come out
+    # INFLATED and here they come out DEFLATED (9,542 screens where 16
+    # effects per cell were looked at, and one trial credited with
+    # several rules' decisions). NOT K00 — all four K00 reasons are
+    # explicitly "no instance to plant", and this one is plantable: add a
+    # second effect of a shape already screened that day and see whether
+    # anything notices the inherited verdict.
+    "CL-113": "K08",  # a check asserting exclusive use of a shared counter: a test's own assumption, no store
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

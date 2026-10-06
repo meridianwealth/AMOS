@@ -748,6 +748,23 @@ CL_DISPOSITION: dict = {
     "108": "HC-DETECTOR-REPAIR",
     "109": "HC-DETECTOR-REPAIR",
     "110": "HC-DETECTOR-REPAIR",
+    # L09 — the screening CORE: the statistics a screen is made of, ONCE.
+    # Measured 23 implementations of 11 concepts across three proof harnesses
+    # and ZERO in the estate, of which only 1 of the 8 duplicated concepts is
+    # behaviourally identical. CL-22 is the live mean comparison; CL-76 is the
+    # module that replaces it. **CL-76's own row is in `MISSHAPED_ROWS` and
+    # carries no "folded as" note** — it cannot be written safely and L08
+    # refused mechanical repair on principle, so THIS MAP is the record of its
+    # fold, which is what `tests/test_one_register.py` reads anyway.
+    "22": "CR-SCREEN-CORE",
+    "76": "CR-SCREEN-CORE",
+    # I59 — the freeze path is written, honoured and observed by nothing.
+    # Raised by Hussain in the 2026-10-06 sitting on `R-7`: "if a certain part
+    # of the estate gets frozen i want the health checker to cleanly highlight
+    # it", then "do we have the checker checking if a loop is frozen". Folded
+    # onto `I59` rather than given its own row, because `I59` already owns the
+    # same shape — the estate found something and did not tell the owner.
+    "114": "HC-ZERO-TOLERANCE-RAISE",
 }
 
 

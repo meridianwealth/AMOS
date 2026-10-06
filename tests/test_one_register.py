@@ -307,7 +307,20 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: four were folded in the SAME act, so each entered both sets at once and
 #: neither side of the ratchet moved. A logged-and-folded fault is invisible
 #: to this count; the FOLDED count below is what sees it.
-UNFOLDED_CL_BASELINE = 89   # RAISED 2026-10-06 by the LOGGING of CL-111
+UNFOLDED_CL_BASELINE = 88   # LOWERED 2026-10-06 by the L09 fold (addendum
+#: 609): CL-22 and CL-76 both became `CR-SCREEN-CORE`, which takes two OUT of
+#: this set, and CL-113 was logged into it in the same act — the screen's
+#: trial id is keyed on the SHAPE, so 10 of 16 effects inherit a verdict
+#: computed on another rule's positions. Net 89 - 2 + 1 = 88, MEASURED, not
+#: reasoned: `build_index()` reports 113 active CL issuances, 25 carrying a
+#: disposition and 88 without. CL-113 is logged-not-folded because it repairs
+#: the IDENTITY of a look rather than its statistic, and R3 forbids riding a
+#: second mechanism along with a build.
+#:
+#: The note below is the previous occupant of this literal and stays for the
+#: reason the file is append-only — the history of a ratchet is how a reader
+#: tells a fold from a logging:
+#: ~~89~~  # RAISED 2026-10-06 by the LOGGING of CL-111
 #: and CL-112 (a determinism check asserting exclusive use of a shared
 #: counter), both found while VERIFYING this cluster rather than by
 #: reading, and both logged-not-folded because each repairs a CHECK,
@@ -320,7 +333,15 @@ UNFOLDED_CL_BASELINE = 89   # RAISED 2026-10-06 by the LOGGING of CL-111
 #: and it did not move.
 
 #: The folded count may only RISE. Raised by a fold, never by a logged fault.
-FOLDED_CL_BASELINE = 23   # MEASURED 2026-10-06: raised by the L08 fold of
+FOLDED_CL_BASELINE = 25   # RAISED 2026-10-06 by the L09 fold (addendum 609):
+#: CL-22 and CL-76 both map to `CR-SCREEN-CORE`. MEASURED at 25 of 113 active
+#: CL issuances. **CL-76's own row is in `MISSHAPED_ROWS` and carries no
+#: "folded as" note** — it cannot be written safely and L08 refused mechanical
+#: repair of such rows on principle, so `CL_DISPOSITION` is the record of its
+#: fold, which is what this test reads in any case.
+#:
+#: The previous occupant, kept because the file is append-only:
+#: ~~23~~  # MEASURED 2026-10-06: raised by the L08 fold of
 #: CL-107 and by the concurrent session's CL-108..110 (HC-DETECTOR-REPAIR),
 #: which that session asked be counted here so the two commits do not fight
 #: over one literal. 19 of the 23 pre-date today.

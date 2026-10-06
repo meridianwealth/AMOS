@@ -1,0 +1,925 @@
+"""THE WHOLE FAULT LOG, CLUSTERED — for PARALLEL sessions, not a serial queue.
+
+Ruled by Hussain 2026-10-06: *"I dont wanna do L10,L11,L12 in series form. I
+need the clusters made for the whole fault log so i can have multiple sessions
+building simultaneously and compounding the build."*
+
+L01-L09 were folded one cluster per session, each session re-doing station 2
+over the whole log to pick its next one. This tool does station 2 and station 3
+ONCE, for every remaining row, and then answers the question a serial queue
+never had to: **which clusters may run AT THE SAME TIME.**
+
+WHY A TOOL AND NOT A DOCUMENT
+==============================
+A hand-written list of 88 rows in 24 clusters is a restatement of the register,
+and a restatement drifts — which is R-002, the defect this whole programme
+exists to fix. So the MAP is the only thing written down (it is judgement, and
+cannot be derived), and everything else is COMPUTED from the live register:
+coverage, conflicts, waves, readiness. `--check` fails when a fault is logged
+and not clustered, the same ratchet `CL_DISPOSITION` has.
+
+**THE MAP IS JUDGEMENT AND IS NOT A RULING.** It is one reading of the log by
+the L09 session, written to be argued with. A cluster that turns out to be two
+mechanisms is a re-clustering, not a failure — say so in the addendum and move
+the rows.
+
+WHAT ACTUALLY LIMITS PARALLELISM — measured, not assumed
+=========================================================
+Not the clustering. **The shared write set.** Every fold, whatever its
+mechanism, writes the same four places:
+
+    MILESTONE_LEDGER.md                       (an addendum)
+    vault 05-build/open-items.md              (a Seq row, a fault row's note)
+    adaptive_apex/governance/id_registry.py   (CL_DISPOSITION)
+    tests/test_one_register.py                (the two ratchets)
+
+Those are SERIALISATION POINTS, and they are the reason three concurrent
+sessions on 2026-10-06 produced a false attribution, a baseline that was not
+one, and six test failures nobody could assign at first. `SHARED_WRITES` names
+them and `--protocol` prints the rules that make them survivable. A cluster's
+own `files` are its EXCLUSIVE claim; the shared four are everyone's and are
+taken in a different way.
+
+`scripts/loop_background.py` is the second bottleneck and is NOT shared-by-
+necessity: it is a 1,496-line `main()` (CL-19) that eight clusters must touch.
+That is why `F19-LOOP-MAIN-REFACTOR` exists, why it is marked `alone`, and why
+the waves put it where they do.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
+
+#: Written by EVERY fold, so they can never be a cluster's exclusive claim.
+#: Handled by `--protocol`, not by the conflict graph: excluding them is what
+#: lets the graph say anything useful at all.
+SHARED_WRITES = (
+    "MILESTONE_LEDGER.md",
+    "vault:05-build/open-items.md",
+    "adaptive_apex/governance/id_registry.py",
+    "tests/test_one_register.py",
+    "vault:05-build/fault-build-order.md",
+)
+
+
+@dataclass(frozen=True)
+class Cluster:
+    """One mechanism: an owner surface plus the gap its rows name."""
+
+    key: str
+    mechanism: str
+    rows: tuple
+    #: The cluster's EXCLUSIVE write claim. Two clusters sharing any entry
+    #: cannot run at the same time. Shared-by-necessity files are excluded by
+    #: construction — they are in `SHARED_WRITES`.
+    files: tuple
+    #: 1 = on the money path or the binding constraint; 2 = frees another
+    #: cluster, or undetectable by the health estate; 3 = everything else.
+    tier: int
+    #: Cluster keys that must land first, and WHY in one line.
+    after: tuple = ()
+    #: True where the cluster cannot share the tree with any other, stated.
+    alone: bool = False
+    note: str = ""
+
+
+CLUSTERS = (
+    # ---------------- the judge and its gates -------------------------
+    Cluster(
+        key="F01-JUDGE-VALIDATION-SET",
+        mechanism="`research/judge.py` + the judge call site — four "
+                  "overfitting validators are BUILT, TESTED and called by "
+                  "nothing, and the judge's own split is a fixed 75/25 where "
+                  "a rolling held-out window is ruled",
+        rows=("25", "26", "27", "28", "29"),
+        files=("adaptive_apex/research/pbo.py",
+               "adaptive_apex/research/monte_carlo.py",
+               "adaptive_apex/research/walk_forward.py",
+               "adaptive_apex/research/judge.py",
+               "scripts/run_specifications.py"),
+        tier=1,
+        note="The K03 BUILT-NOT-CALLED family at its highest concentration. "
+             "Verdict-moving: these are the gates that would catch an "
+             "overfit, and nothing runs them. Needs a shadow design so "
+             "turning them on does not silently re-judge the existing book.",
+    ),
+    Cluster(
+        key="F02-GATES-THAT-CANNOT-FAIL",
+        mechanism="`research/robustness_gate.py` + `drawdown_limit.py` — "
+                  "doors whose own record shows they have never come out the "
+                  "other way, and a creation score that is recorded and never "
+                  "compared to anything",
+        rows=("01", "02", "03", "13", "65"),
+        files=("adaptive_apex/research/robustness_gate.py",
+               "adaptive_apex/research/drawdown_limit.py",
+               "adaptive_apex/research/creation_score.py",
+               "scripts/mc_discrimination.py"),
+        tier=1,
+        note="K01 GATE-CANNOT-REJECT. CL-13 and CL-65 carry the measured "
+             "discrimination, so the cluster already has its own evidence "
+             "leg. CL-20 is the HEALTH half of the same finding and is "
+             "deliberately in F20 — the gap there is a checker that cannot "
+             "see this, which is a different mechanism.",
+    ),
+    Cluster(
+        key="F03-DATA-GATE-GATES-NOTHING",
+        mechanism="`research/data_gate.py` — the gate as built admits "
+                  "everything (its `tradeable` input is a class constant, not "
+                  "eligibility), 53 instruments carry a splice-seam waiver "
+                  "whose own consequence voids every statistic over the seam, "
+                  "no per-strategy depth requirement is composed, and the "
+                  "four ruled shortfall remedies exist as a string tuple "
+                  "nothing reads",
+        rows=("39", "40", "41", "54"),
+        files=("adaptive_apex/research/data_gate.py",
+               "adaptive_apex/compliance/shortlist.py",
+               "data/loop_state/bg_data_gate.json"),
+        tier=1,
+        note="Blocks the oscillator shape's volume requirement in L09's "
+             "core (addendum 492: volume is a HARD fail, never a waiver), so "
+             "this frees per-shape screening work.",
+    ),
+    # ---------------- the shape vocabulary and the spawn --------------
+    Cluster(
+        key="F04-SHAPE-MAP-COVERAGE",
+        mechanism="`research/shape_family_map.py` + the loop's `EFFECTS` — "
+                  "ten of sixteen families are outside the map (so their KC4 "
+                  "trials and frozen F19 bindings are unfiled), sixteen "
+                  "families trade six shapes, three of eight published "
+                  "effects can never spawn, and four implemented non-price "
+                  "families are unreachable from the hunt",
+        rows=("11", "23", "30", "31", "44"),
+        files=("adaptive_apex/research/shape_family_map.py",
+               "adaptive_apex/research/known_knowns.py"),
+        tier=1,
+        note="THE STRUCTURAL CAUSE of 4.4 effective bets out of 16 (CL-31). "
+             "It is also what L09's `SHAPE_STATISTIC` is keyed on, so every "
+             "per-shape screen depends on this vocabulary being right. "
+             "Highest leverage in the log on that count.",
+    ),
+    Cluster(
+        key="F05-SPAWN-ROUTE-AND-EDGE-MAP",
+        mechanism="`research/spawn.py` — nine of ten designed creation routes "
+                  "cannot reach `spawn()`, a strategy carries no route id so "
+                  "nothing can fold performance by how it was born, "
+                  "`edge_map` arrives as the constant `\"flat\"`, and "
+                  "\"mechanism\" means two different things across the estate "
+                  "with the glossary defining neither",
+        rows=("42", "43", "47", "56"),
+        files=("adaptive_apex/research/spawn.py",
+               "adaptive_apex/research/family_mechanism.py",
+               "adaptive_apex/governance/hypothesis_registry.py"),
+        tier=2,
+        note="CL-47 is a VOCABULARY fault and wants settling before the "
+             "others build on the word.",
+    ),
+    Cluster(
+        key="F06-TRIAL-REGISTRY-BLANK-SLOTS",
+        mechanism="`research/trial_registry.py` — two declared slots that no "
+                  "writer has ever filled: `Trial.regime_label` (the spec's "
+                  "own join point, left blank) and `Trial.cluster_id`",
+        rows=("55", "78"),
+        files=("adaptive_apex/research/trial_registry.py",
+               "adaptive_apex/reporting/scorecard_writer.py"),
+        tier=2,
+        note="K16 SLOT-NEVER-FILLED, twice, in one module. Small and clean — "
+             "a good first cluster for a session new to the drill.",
+    ),
+    # ---------------- the hunt, on top of L09 -------------------------
+    Cluster(
+        key="F07-HUNT-ALLOCATOR-LEARNER",
+        mechanism="`research/hunt_allocation.py` — the learner's return path "
+                  "is unplugged and the one plugged-in learner is fed a zero, "
+                  "`tier_budget` allocates nothing (the ruled 50/35/15 is "
+                  "reported per arm and never applied), the arm key keeps a "
+                  "vendor suffix so some arms can never be queued, and the "
+                  "only instrument-to-family link that exists is inert",
+        rows=("24", "48", "53", "82"),
+        files=("adaptive_apex/research/hunt_allocation.py",
+               "adaptive_apex/research/spawn_priors.py",
+               "adaptive_apex/research/tier_budget.py",
+               "data/loop_state/hunt_arm_rates_measured.json"),
+        tier=2,
+    ),
+    Cluster(
+        key="F08-HUNT-BY-SHAPE",
+        mechanism="`research/edge_screen.py` + L09's `screen_core` — there is "
+                  "no HUNT: edge is found by a fixed sweep with no budget, no "
+                  "prior and no cost gate per shape; the unknown-unknown tier "
+                  "is unbuilt and its zero deadlocks the tier re-ruling; no "
+                  "mechanism proposer exists so a UU lead has no path to a "
+                  "stated mechanism; and a screen's trial id is keyed on the "
+                  "SHAPE so 10 of 16 effects inherit another rule's verdict",
+        rows=("21", "34", "77", "113"),
+        files=("adaptive_apex/research/edge_screen.py",
+               "adaptive_apex/research/screen_core.py"),
+        tier=1,
+        after=("L09 — the screening core it is built on (addendum 609, DONE)",),
+        note="CL-77 declares TWO rulings and is UNPARSEABLE by tooling — "
+             "read it by hand. Its decay model is already RATIFIED (addendum "
+             "513) and its prior rule SELF-RESOLVED (495), so the rulings "
+             "are mostly discharged. CL-113 is measured and classed K08.",
+    ),
+    # ---------------- the loop's own record and cost ------------------
+    Cluster(
+        key="F09-LOOP-RECORD-UNTIMED",
+        mechanism="`scripts/loop_background.py` + `data/loop_state/` — the "
+                  "loop's own logs are untimed prose, so the record cannot "
+                  "say WHEN, WHICH or WHY; the judged row persists no "
+                  "performance profile, so the moments and durations the "
+                  "gates need are recomputed or absent; and the judged-row "
+                  "files are not the full judgement record (29 held-out "
+                  "batches were never resolved)",
+        rows=("49", "69", "87"),
+        files=("data/loop_state/bg_progress.jsonl",
+               "data/loop_state/bg_failures.jsonl",
+               "data/loop_state/bg_passes.jsonl",
+               "scripts/measure_strategy_metrics.py"),
+        tier=2,
+        note="Every other cluster's evidence leg reads these stores, so "
+             "fixing the record first makes nine other clusters cheaper to "
+             "verify. Strong candidate for an early wave.",
+    ),
+    Cluster(
+        key="F10-LOOP-COST-INPUT",
+        mechanism="the loop's cost input — the judge admits instruments the "
+                  "cost registry cannot price, the loop's cost figure is "
+                  "wrong in BOTH directions, the toll gate's bar is "
+                  "break-even rather than edge, and `r_volume_spike` charges "
+                  "cost on every bar of its hold rather than per trip",
+        rows=("06", "09", "14", "17"),
+        files=("config/hunt_config.yaml",
+               "adaptive_apex/execution/cost_registry.py",
+               "scripts/run_specifications.py"),
+        tier=1,
+        note="READ-MOSTLY on the registry: it is bitemporal and fail-closed "
+             "by ruling, and the fx track owns its schedules. Coordinate "
+             "before touching `cost_registry.py` — prefer fixing the CALLER.",
+    ),
+    # ---------------- stations that are skipped ----------------------
+    Cluster(
+        key="F11-REGIME-MODULES-UNREACHED",
+        mechanism="`runtime/regime_exit.py`, `runtime/regime_forecast.py` and "
+                  "`research/regime_weight_test.py` — one passed its own gate "
+                  "and reaches no consumer, one FAILED and the file does not "
+                  "say so, and R-CL-09's station between the ensemble and the "
+                  "judge is skipped",
+        rows=("04", "05", "52"),
+        files=("adaptive_apex/runtime/regime_exit.py",
+               "adaptive_apex/runtime/regime_forecast.py",
+               "adaptive_apex/research/regime_weight_test.py"),
+        tier=3,
+        note="CL-05 is the one to read first: a module that failed and whose "
+             "file does not say so is a DOCUMENT fault as much as a code one.",
+    ),
+    Cluster(
+        key="F12-ENSEMBLE-STATION",
+        mechanism="`research/spec_ensemble.py` — the ensemble station is "
+                  "skipped, so the judge sees the book's single point rather "
+                  "than the family's average; and experiment E1 was never "
+                  "run, where the pooled fit wins and today's cited defaults "
+                  "come LAST",
+        rows=("45", "51"),
+        files=("adaptive_apex/research/spec_ensemble.py",
+               "amos_creation_loop_v21.yaml"),
+        tier=2,
+    ),
+    Cluster(
+        key="F13-BREADTH-AND-THEME",
+        mechanism="`research/trial_clustering.py` + the mandate — nominal "
+                  "breadth is 3.6x effective, no theme taxonomy exists so the "
+                  "estate cannot say which return sources it captures, theme "
+                  "reachability is not derived from the mandate, breadth "
+                  "admission is never measured, and the ruled "
+                  "two-variants-per-theme bound is enforced by no module",
+        rows=("18", "32", "33", "35", "98"),
+        files=("adaptive_apex/research/trial_clustering.py",
+               "adaptive_apex/compliance/sharia.py",
+               "adaptive_apex/compliance/admission.py"),
+        tier=2,
+        note="TOUCHES COMPLIANCE. AMOS is Sharia-SCREENED, never compliant. "
+             "CL-33's admission question is plausibly the operator's, not "
+             "engineering's — check for a ruling before designing.",
+    ),
+    # ---------------- data in ----------------------------------------
+    Cluster(
+        key="F14-VENDOR-FETCH-AND-TIME",
+        mechanism="`data_vendors/market_data.py` + the fetch path — every "
+                  "exception is caught as one exception and re-asked next "
+                  "sweep with no memory, aux series are stale with three of "
+                  "four having no refresh path, intraday cells are produced "
+                  "in volume and have never reached a gate, and a timestamp "
+                  "the estate minted itself is used where the DATA's own time "
+                  "is owed (estate-wide, three loops)",
+        rows=("10", "16", "66", "72"),
+        files=("adaptive_apex/data_vendors/market_data.py",
+               "adaptive_apex/data_vendors/http_client.py",
+               "adaptive_apex/data_vendors/response_taxonomy.py",
+               "adaptive_apex/runtime/data_integrity.py"),
+        tier=2,
+        after=("L04/L06 — `market_data.py` already carries the bar-close "
+               "declaration and the per-pair write lock; read addenda 588 "
+               "and 591 before touching it",),
+        note="CL-72 is ESTATE-WIDE and was carried forward unspent through "
+             "L09. It is the convention, not a single site.",
+    ),
+    Cluster(
+        key="F15-PREMIUM-AND-BUCKET-ROUTE",
+        mechanism="the fabric-to-creation handover — the fabric holds "
+                  "presence at family x instrument and hands creation only "
+                  "family x bucket, no bucket VERDICT exists so creation "
+                  "judges bucket members individually, and creation has no "
+                  "hold/premium route at all (a premium its sweep finds is "
+                  "refused by KC1 on every timing bar)",
+        rows=("46", "74", "75"),
+        files=("adaptive_apex/prospecting/presence.py",
+               "adaptive_apex/prospecting/bucket_admission.py",
+               "data/prospecting/bucket_odds_v1.json"),
+        tier=2,
+        note="CL-74's hold route is what L09's core already implements as "
+             "`hold_screen_psr` (the one screen on every cell regardless of "
+             "shape, 2.3 judge calls per true edge against 10.4) — so the "
+             "statistic exists and the ROUTE is what is missing.",
+    ),
+    # ---------------- forward and feedback ---------------------------
+    Cluster(
+        key="F16-PAPER-AND-FORWARD-EVIDENCE",
+        mechanism="the forward path — `paper_running_score` is computed on a "
+                  "~47x-oversampled series, and forward evidence cannot tell "
+                  "a QUIET strategy from a STUCK engine because the same \"no "
+                  "trades\" reaches both",
+        rows=("08", "63"),
+        files=("scripts/t1_paper_run.py",
+               "adaptive_apex/runtime/live_lifecycle.py",
+               "adaptive_apex/testing/evidence_sizing.py",
+               "adaptive_apex/research/creation_feedback.py"),
+        tier=1,
+        note="ON THE MONEY PATH and on the BINDING CONSTRAINT: the paper "
+             "book produced six trades in twenty-two days, so telling quiet "
+             "from stuck is the difference between evidence accruing and "
+             "nothing happening.",
+    ),
+    Cluster(
+        key="F17-CREATION-FEEDBACK-CIRCUIT",
+        mechanism="`research/creation_score.py` + the checklist — deflation "
+                  "scope contradicts `creation_score`'s own stated contract, "
+                  "and there is no closed circuit from a failed strategy to "
+                  "the next spawn's convention (the pieces exist and nothing "
+                  "joins them)",
+        rows=("07", "50"),
+        files=("adaptive_apex/research/creation_score.py",
+               "Strategy-Intake-Feasibility-Checklist.md"),
+        tier=2,
+        note="CL-07 is R4 clause (a) in pure form — two owners disagree, and "
+             "THAT is the finding.",
+    ),
+    Cluster(
+        key="F18-STATISTICAL-POLICY",
+        mechanism="estate-wide statistical policy with no owner — MinTRL is "
+                  "the binding gate and it is a bar-length problem, and no "
+                  "outlier or winsorization policy exists anywhere",
+        rows=("15", "97"),
+        files=("adaptive_apex/research/deflated_sharpe.py",),
+        tier=3,
+        note="CL-15 is UNPARSEABLE — read it by hand. Its own text says "
+             "\"No change to search design reaches this. Only more bars do, "
+             "which is CL-16\", so check F14 first and expect this cluster to "
+             "be a POLICY ruling rather than a build.",
+    ),
+    # ---------------- the contention hub -----------------------------
+    Cluster(
+        key="F19-LOOP-MAIN-REFACTOR",
+        mechanism="`scripts/loop_background.py` — `main()` is 1,496 lines "
+                  "with no separable stages, its stages sharing one frame of "
+                  "locals (K18)",
+        rows=("19",),
+        files=("scripts/loop_background.py",),
+        tier=2,
+        alone=True,
+        note="**THE SCHEDULING BOTTLENECK, and the reason this tool exists.** "
+             "Eight other clusters must touch this file. Running it "
+             "concurrently with any of them guarantees a conflict, so it is "
+             "marked `alone`. Two honest options, and it is the operator's "
+             "call: take it FIRST and make every later cluster cheaper, or "
+             "take it LAST and avoid re-basing eight sessions' work onto a "
+             "moved file. `--waves` assumes LAST, because a refactor that "
+             "lands under eight in-flight sessions is the one change nobody "
+             "can review.",
+    ),
+    # ---------------- other tracks -----------------------------------
+    Cluster(
+        key="F20-HEALTH-ESTATE",
+        mechanism="`adaptive_apex/health/` — the checker has no "
+                  "discrimination question so it raised neither CL-02 nor "
+                  "CL-03, three monitors grade a month-old universe "
+                  "snapshot, the weekly sealed-plant harness crashed on every "
+                  "cell and the checker would have reported a pass, the power "
+                  "receipt reports a class at a length where the spec owes "
+                  "nothing, the cost-sensitivity pool check cannot tell its "
+                  "own writes from the loop's, and the checker reads "
+                  "architecture-to-code gaps and never the reverse",
+        rows=("20", "84", "88", "90", "91", "92"),
+        files=("adaptive_apex/health/monitors.py",
+               "adaptive_apex/health/plant_weekly.py",
+               "adaptive_apex/health/spec_requirements.py",
+               "adaptive_apex/health/component_implementation.py",
+               "adaptive_apex/research/cost_sensitivity.py",
+               "scripts/plant_strategies.py"),
+        tier=2,
+        note="A SEPARATE TRACK with its own standing permission: Hussain "
+             "2026-10-05 — build checker upgrades once the research is "
+             "break-tested, triangulated and simulated; do not stop to ask. "
+             "Overlaps nothing in the creation track, so it parallelises "
+             "cleanly.",
+    ),
+    Cluster(
+        key="F21-GOVERNANCE-TOOLING",
+        mechanism="`governance/done_index.py` and the fold's own tools — a "
+                  "BUILT claim is read out of PROSE so an OPEN row can grade "
+                  "as a FALSE DONE, a BUILT claim is verified against a "
+                  "commit whose content no longer exists in HEAD, staging a "
+                  "SYNTHESISED ledger drops other sessions' addenda, three "
+                  "in-force rulings are missing from the canonical register, "
+                  "provisional self-resolutions age with nothing reporting "
+                  "it, and there is no independent validator of the agent's "
+                  "own work",
+        rows=("12", "93", "94", "101", "103", "111"),
+        files=("adaptive_apex/governance/done_index.py",
+               "adaptive_apex/governance/ruling_register.py",
+               "tools/fold_pending/stage_slice.py"),
+        tier=1,
+        alone=True,
+        note="**EVERY ROW HERE REPAIRS A CHECK, so R3 forbids any of it "
+             "riding along with a build** — and it is `alone` for a second "
+             "reason: `done_index` and the staging tools are what every other "
+             "session uses to land its work. Changing them under eight live "
+             "sessions is the same hazard as F19. CL-111 is LATENT, not "
+             "fixed, and green only because a session reworded its own row. "
+             "CL-94's independent-validator question is the operator's.",
+    ),
+    Cluster(
+        key="F22-HARNESS-HYGIENE",
+        mechanism="harnesses and daemons that contaminate what they measure — "
+                  "the planted judge harness writes into LIVE loop state, the "
+                  "creation daemon is not restarted when the rule engine "
+                  "changes, the broker probe rewrites `config/system.yaml` "
+                  "through a YAML dumper and destroys every comment, and a "
+                  "determinism test asserts exclusive ownership of a SHARED "
+                  "global counter",
+        rows=("85", "86", "102", "112"),
+        files=("adaptive_apex/governance/import_closure.py",
+               "scripts/ibkr_probe_prepare.py",
+               "adaptive_apex/reporting/l_emitter.py",
+               "tests/test_l_metamorphic.py",
+               # CL-85's own owner module, and LEAVING IT OUT WAS A REAL
+               # DEFECT IN THIS MAP: the note below claimed "the conflict
+               # graph will say so" while the graph could not see it, so F20
+               # and F22 reported as parallel-safe when both must edit this
+               # file. Found by reading the --conflicts output against the
+               # rows rather than against the file lists. A map that asserts
+               # its own completeness is the thing this estate keeps catching.
+               "scripts/plant_strategies.py"),
+        tier=2,
+        note="CL-112 repairs a CHECK (R3), so it may need to split out. "
+             "CL-85 shares `scripts/plant_strategies.py` with F20, so the "
+             "two are NOT parallel-safe — the conflict graph now says so, "
+             "which it did not until the file was added here.",
+    ),
+    Cluster(
+        key="F23-TESTING-ENGINE-LOG",
+        mechanism="five rows whose own text says **REFERRED TO THE TESTING "
+                  "ENGINE'S FAULT LOG (to be created)** — the live order path "
+                  "treats every rejection alike, the tester re-evaluates a "
+                  "fixed set, the live decision journal cannot replay a "
+                  "restart, account and position sync has no owner, and "
+                  "nothing decides what happens while our link or feed is "
+                  "down; plus the order-race candidate list, which declares "
+                  "ITSELF incomplete",
+        rows=("64", "67", "68", "70", "71", "73"),
+        files=("adaptive_apex/runtime/live_bot.py",
+               "adaptive_apex/execution/live_kraken_adapter.py",
+               "adaptive_apex/runtime/order_race_harness.py",
+               "adaptive_apex/testing/promotion_judge.py"),
+        tier=2,
+        note="**THE CLUSTER'S FIRST ACT IS NOT A BUILD — IT IS CREATING THE "
+             "LOG THESE ROWS WERE REFERRED TO.** Five rows were deferred to a "
+             "document that does not exist, so they are currently filed "
+             "nowhere and invisible to the fold. CL-64 is OPEN-ENDED by its "
+             "own declaration and one named candidate is unmeasured, which "
+             "under R4 clause (c) bounds nothing.",
+    ),
+    Cluster(
+        key="F24-EVIDENCE-NOT-IN-THE-TREE",
+        mechanism="evidence that is not in the repository — the measurements "
+                  "four rows cite exist only in a session scratchpad, with no "
+                  "script or artifact in the tree; and three modules "
+                  "(hypothesis registry, family mechanism, series provenance) "
+                  "are reachable and unreached",
+        rows=("60", "99"),
+        files=("adaptive_apex/series/provenance.py",),
+        tier=3,
+        note="CL-60 is the cheapest row in the log to make honest and the "
+             "most dangerous to leave: four rows rest on figures nobody can "
+             "recompute. Either reproduce them as scripts with artifacts, or "
+             "strike the figures and say so.",
+    ),
+)
+
+
+# --------------------------------------------------------------------------
+# Everything below is COMPUTED. Nothing here restates the register.
+# --------------------------------------------------------------------------
+
+def open_rows() -> set:
+    from adaptive_apex.governance.id_registry import (
+        build_index, CL_DISPOSITION)
+    idx = build_index()
+    return {i.local for i in idx.issuances
+            if i.prefix == "CL" and i.is_active
+            and i.local not in CL_DISPOSITION}
+
+
+def coverage() -> dict:
+    live = open_rows()
+    mapped: dict = {}
+    for c in CLUSTERS:
+        for r in c.rows:
+            mapped.setdefault(r, []).append(c.key)
+    return {
+        "n_open": len(live),
+        "n_mapped": len(mapped),
+        "unclustered": sorted(live - set(mapped), key=lambda s: int(s)),
+        "in_two_clusters": {r: k for r, k in mapped.items() if len(k) > 1},
+        "mapped_but_not_open": sorted(set(mapped) - live,
+                                      key=lambda s: int(s)),
+        "n_clusters": len(CLUSTERS),
+    }
+
+
+#: Modules named in a Where cell that are NOT a contention surface: a cluster
+#: READS these rather than editing them, or they are data stores written by a
+#: loop rather than by a session. Declared, because the alternative is a
+#: conflict graph so dense it says nothing.
+NOT_CONTENTION = (
+    "MILESTONE_LEDGER.md", "open-items.md", "glossary.md",
+    "strategy-run-order.md", "Strategy-Intake-Feasibility-Checklist.md",
+)
+
+
+def row_modules(c: "Cluster") -> set:
+    """The modules the cluster's OWN ROWS name, read from the live register.
+
+    **THIS EXISTS BECAUSE THE HAND-MAINTAINED `files` LIST WAS BLIND TWICE.**
+    First `scripts/plant_strategies.py` was missing from `F22` while that
+    cluster's own note claimed "the conflict graph will say so" — it could
+    not. Then an audit of the same shape found **16 of 24 clusters whose rows
+    name `scripts/loop_background.py` while not one of them declared it**, so
+    `--waves` reported 19 clusters as simultaneously safe when sixteen of them
+    must edit the same 1,496-line function.
+
+    Fixing the instances would have left the CLASS of bug in place: a map that
+    asserts its own completeness. So contention is now DERIVED from the
+    register's own `Where` cells and unioned with the declared claim. A new
+    fault row drags its modules in automatically; nobody has to remember.
+    """
+    import re
+    from adaptive_apex.governance.id_registry import build_index
+    idx = build_index()
+    by_local = {i.local: i for i in idx.issuances if i.prefix == "CL"}
+    mods = set()
+    for r in c.rows:
+        i = by_local.get(r)
+        if i is None:
+            continue
+        try:
+            where = i.cell("Where") or ""
+        except Exception:          # a MISSHAPED row cannot be read at all
+            continue
+        for m in re.findall(r"`([^`]+\.(?:py|json|jsonl|yaml|csv|md))[^`]*`",
+                            where):
+            name = m.split("/")[-1]
+            if name in NOT_CONTENTION or m in NOT_CONTENTION:
+                continue
+            mods.add(name)          # by BASENAME: the Where cells spell the
+            #                        same module several ways
+    return mods
+
+
+def surfaces(c: "Cluster") -> set:
+    """A cluster's full contention surface: declared claim + what its rows name."""
+    return {f.split("/")[-1] for f in c.files} | row_modules(c)
+
+
+def conflicts(derived: bool = True) -> dict:
+    """Pairs that may NOT run together, and why.
+
+    `derived` unions the declared claim with the modules the rows name. That
+    is the honest graph; `--declared-only` shows the old, blind one so the
+    difference is visible rather than asserted.
+    """
+    surf = {c.key: (surfaces(c) if derived
+                    else {f.split("/")[-1] for f in c.files})
+            for c in CLUSTERS}
+    out = {}
+    for a in CLUSTERS:
+        for b in CLUSTERS:
+            if a.key >= b.key:
+                continue
+            shared = sorted(surf[a.key] & surf[b.key])
+            if shared or a.alone or b.alone:
+                reason = shared or ["one of them is marked `alone`"]
+                out[f"{a.key} | {b.key}"] = reason
+    return out
+
+
+def waves() -> list:
+    """Greedy packing into waves of mutually non-conflicting clusters.
+
+    Tier first, then the cluster that frees the most others. `alone` clusters
+    get a wave to themselves, placed LAST — see F19's note for why that is a
+    choice and not a derivation.
+    """
+    surf = {c.key: surfaces(c) for c in CLUSTERS}
+    pending = [c for c in CLUSTERS if not c.alone]
+    solo = [c for c in CLUSTERS if c.alone]
+    blocked_by = {c.key: set() for c in CLUSTERS}
+    for a in CLUSTERS:
+        for b in CLUSTERS:
+            if a.key != b.key and (surf[a.key] & surf[b.key]):
+                blocked_by[a.key].add(b.key)
+
+    pending.sort(key=lambda c: (c.tier, -len(blocked_by[c.key]), c.key))
+    out = []
+    while pending:
+        wave, taken = [], set()
+        for c in list(pending):
+            if taken & surf[c.key]:
+                continue
+            wave.append(c)
+            taken |= surf[c.key]
+            pending.remove(c)
+        out.append(wave)
+    for c in solo:
+        out.append([c])
+    return out
+
+
+PROTOCOL = """\
+THE SHARED WRITE SET — the four places every fold touches, and the rules that
+make concurrent folds survivable. Each rule was paid for on 2026-10-06, when
+three sessions in this tree produced a false attribution, a baseline that was
+not one, and six failures nobody could assign at first.
+
+1. MILESTONE_LEDGER.md — ONE addendum per session.
+   * Take the number INSIDE the lock: `tools/fold_pending/append_addendum.py`
+     re-checks it. The max moved ~70 in a day while one session worked
+     elsewhere, so a number read at the start of a session is already stale.
+   * Heading must be `## Addendum N ` (two hashes). Every addendum from 402
+     carries a `RULINGS:` and a `FILES:` line; `FILES,` with a comma does not
+     match.
+   * APPEND IT BEFORE THE FINAL SUITE — tests read the newest addendum.
+   * Correct in place by STRIKING and leaving struck, never by rewriting.
+     `note_under_addendum.py` inserts inside a closed block.
+
+2. vault 05-build/open-items.md — ROW BY ROW, never a blanket replace.
+   * Write an apply script that PROVES every pre-existing line byte-identical
+     and REFUSES rather than writes on any mismatch. This caught two of the
+     L09 session's own mistakes.
+   * A BUILT row's `Item` cell must be <= 120 chars (ITEM_MAX_CHARS, REG-37c),
+     and that check is deliberately not a ratchet.
+   * The `Order` column is GENERATED: `tools/register_order.py --write`, LAST,
+     after other sessions' rows have landed.
+   * A row in `id_registry.MISSHAPED_ROWS` cannot be written safely at all —
+     leave it alone and let `CL_DISPOSITION` be the record of its fold.
+
+3. adaptive_apex/governance/id_registry.py — CL_DISPOSITION only.
+   * Keys are BARE strings ("22", not "CL-22"). Asserting the qualified form
+     returns False and reads as a phantom miss.
+
+4. tests/test_one_register.py — the two ratchets.
+   * They are COUNTS, so they are the single most collision-prone literal in
+     the estate. Measure them (`build_index()`), never reason them, and say
+     the measurement in the comment.
+   * They fail IN-SUITE and pass STANDALONE when another session writes the
+     register mid-run. Compare the register's mtime to the suite window before
+     attributing the failure to anyone.
+
+5. A newly LOGGED fault needs a class in `adaptive_apex/health/benchmark.py`
+   `FAULT_CLASS`, or `tests/test_health_benchmark.py` fails. The four K00
+   reasons all mean "no instance to plant" — do not use K00 for a plantable
+   defect.
+
+AND THE RULE THAT COVERS ALL FIVE: before you write a NEW artefact of any kind
+-- an mc_ gate, a research note, a fault row, a register row -- OPEN THE CHECK
+THAT READS IT. Four estate-wide checks caught the L09 session this way, each
+costing a 25-minute suite to discover.
+
+CROSS-SESSION HYGIENE
+  * Never `git stash`. Never blanket-replace a shared file.
+  * Stage EXPLICIT paths. Other sessions hold untracked files in the same
+    directories, so `git add adaptive_apex/research/` sweeps their work into
+    your commit. Check `git ls-files --others` first.
+  * Name whose addenda travel in your commit message.
+  * ListAgents + SendMessage before writing, and verify any id free yourself
+    with `--check` plus grep of BOTH trees. Do not take a peer's word, and do
+    not infer ownership from "not mine" -- ask.
+  * Never taskkill by image; kill by PID and verify `daemon_manager status`.
+"""
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--check", action="store_true",
+                    help="fail unless every open fault is in exactly one "
+                         "cluster (the ratchet)")
+    ap.add_argument("--waves", action="store_true",
+                    help="parallel-safe waves of clusters")
+    ap.add_argument("--conflicts", action="store_true")
+    ap.add_argument("--declared-only", action="store_true",
+                    help="the BLIND graph, from the hand-written file "
+                         "lists alone — for comparison")
+    ap.add_argument("--hot", action="store_true",
+                    help="the most contended modules, and how many "
+                         "clusters touch each")
+    ap.add_argument("--protocol", action="store_true",
+                    help="the shared-write-set rules")
+    ap.add_argument("--cluster", help="one cluster in full")
+    ap.add_argument("--tier", type=int)
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args(argv)
+
+    sys.stdout.reconfigure(encoding="utf-8")
+    cov = coverage()
+
+    if args.json:
+        print(json.dumps({
+            "coverage": cov,
+            "clusters": [{"key": c.key, "rows": list(c.rows),
+                          "files": list(c.files), "tier": c.tier,
+                          "alone": c.alone, "after": list(c.after),
+                          "mechanism": c.mechanism, "note": c.note}
+                         for c in CLUSTERS],
+            "waves": [[c.key for c in w] for w in waves()],
+            "shared_writes": list(SHARED_WRITES),
+        }, indent=2))
+        return 0
+
+    if args.protocol:
+        print(PROTOCOL)
+        return 0
+
+    if args.cluster:
+        hits = [c for c in CLUSTERS if args.cluster.upper() in c.key]
+        if not hits:
+            print(f"no cluster matching {args.cluster!r}")
+            return 1
+        for c in hits:
+            print(f"{c.key}   [tier {c.tier}"
+                  f"{' / ALONE' if c.alone else ''}]")
+            print(f"  rows: {', '.join('CL-' + r for r in c.rows)}")
+            print(f"  mechanism: {c.mechanism}")
+            print(f"  exclusive files:")
+            for f in c.files:
+                print(f"    {f}")
+            for a in c.after:
+                print(f"  after: {a}")
+            if c.note:
+                print(f"  note: {c.note}")
+            print()
+        return 0
+
+    if args.check:
+        ok = True
+        print(f"OPEN FAULTS {cov['n_open']} | CLUSTERS {cov['n_clusters']} | "
+              f"MAPPED {cov['n_mapped']}")
+        if cov["unclustered"]:
+            ok = False
+            print(f"  UNCLUSTERED ({len(cov['unclustered'])}): "
+                  f"{', '.join('CL-' + r for r in cov['unclustered'])}")
+            print("  -> a fault was logged and not clustered. Put it in a "
+                  "cluster, or add one.")
+        if cov["in_two_clusters"]:
+            ok = False
+            print(f"  IN TWO CLUSTERS: {cov['in_two_clusters']}")
+            print("  -> a row belongs to ONE mechanism. Split the row or "
+                  "merge the clusters.")
+        if cov["mapped_but_not_open"]:
+            ok = False
+            print(f"  CLUSTERED BUT NOT OPEN: "
+                  f"{', '.join('CL-' + r for r in cov['mapped_but_not_open'])}")
+            print("  -> folded or retired since this map was written. Remove "
+                  "it from its cluster.")
+        print("OK — every open fault is in exactly one cluster" if ok
+              else "NOT OK")
+        return 0 if ok else 1
+
+    if args.hot:
+        from collections import Counter
+        hot = Counter()
+        for c in CLUSTERS:
+            for m in surfaces(c):
+                hot[m] += 1
+        print("THE CONTENTION SURFACE — how many clusters touch each module")
+        print()
+        for m, n in hot.most_common(14):
+            bar = "#" * n
+            print(f"  {n:2d}  {m:34s} {bar}")
+        print()
+        print("Anything above ~4 is a file that cannot be edited by that "
+              "many sessions at once.")
+        return 0
+
+    if args.conflicts:
+        con = conflicts(derived=not args.declared_only)
+        if args.declared_only:
+            print("** THE BLIND GRAPH — declared file lists only. Shown for "
+                  "comparison; do not schedule from it. **")
+            print()
+        print(f"{len(con)} conflicting pair(s) — these may NOT run together\n")
+        for pair, why in sorted(con.items()):
+            print(f"  {pair}")
+            for w in why:
+                print(f"      {w}")
+        return 0
+
+    if args.waves:
+        print("PARALLEL-SAFE WAVES — clusters in one wave share no exclusive "
+              "file.\nThe SHARED WRITE SET is excluded by construction; see "
+              "--protocol.\n")
+        for n, w in enumerate(waves(), 1):
+            rows = sum(len(c.rows) for c in w)
+            print(f"WAVE {n}  —  {len(w)} cluster(s), {rows} fault row(s), "
+                  f"{len(w)} session(s) in parallel")
+            for c in w:
+                flag = "  [ALONE]" if c.alone else ""
+                print(f"    {c.key:32s} tier {c.tier}  "
+                      f"{len(c.rows)} rows{flag}")
+            print()
+        print(f"{len(CLUSTERS)} clusters over {len(waves())} waves. A serial "
+              f"queue would be {len(CLUSTERS)} sessions deep.\n")
+        print("""\
+BUT DO NOT RUN TWENTY SESSIONS. The wave above is the answer to "which
+clusters claim disjoint FILES", and that is not the binding constraint.
+
+THE BINDING CONSTRAINT IS THE SHARED WRITE SET (--protocol). Every fold, in
+every wave, writes the same five places: the ledger, the register, the
+disposition map, the two ratchets, and the VIEW. Those do not appear in the
+conflict graph because excluding them is the only way the graph says anything
+-- but they are where concurrency actually hurts. MEASURED, on 2026-10-06:
+THREE concurrent sessions in this tree produced one false attribution, a
+baseline that was not a baseline, six test failures that could not be assigned
+at first, and two ratchet literals that failed in-suite while passing
+standalone. That was three.
+
+WHAT THE RATE IS GOVERNED BY, honestly:
+  * the two ratchet COUNTS in tests/test_one_register.py are one literal each,
+    so two sessions folding at once must reconcile them by hand;
+  * an addendum number is taken inside a lock, so the ledger serialises
+    cleanly -- that part scales;
+  * the register's rows are independent, so row-by-row writes scale IF every
+    session proves its diff and refuses on mismatch.
+
+SO: 3 to 5 concurrent sessions is what this protocol supports today, and the
+ceiling is the ratchets, not the clusters. Pick clusters from DIFFERENT tracks
+(creation / health / governance / testing-engine) to keep the review surfaces
+apart as well as the files.
+
+TO RAISE THE CEILING, and it is a real build rather than a wish: have each
+session emit its fold as a PENDING PATCH (tools/fold_pending/ already exists
+for exactly this shape) -- its addendum block, its register rows, its
+disposition entries -- and let ONE integrator session land them in sequence.
+Then the ratchets are computed once, from the register, instead of being
+guessed N times. That is the one change that turns 5 into 20, and it is not
+built.""")
+        return 0
+
+    # default: the table
+    print(f"THE FAULT LOG, CLUSTERED — {cov['n_clusters']} clusters over "
+          f"{cov['n_open']} open rows\n")
+    for t in (1, 2, 3):
+        group = [c for c in CLUSTERS if c.tier == t
+                 and (args.tier is None or args.tier == t)]
+        if not group:
+            continue
+        print(f"--- TIER {t} " + "-" * 56)
+        for c in group:
+            flag = "  [ALONE]" if c.alone else ""
+            print(f"  {c.key:32s} {len(c.rows):2d} rows{flag}")
+            print(f"      {', '.join('CL-' + r for r in c.rows)}")
+        print()
+    if cov["unclustered"]:
+        print(f"UNCLUSTERED: {cov['unclustered']} — run --check")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
