@@ -1,23 +1,31 @@
-# BUILD ORDERS — all 24 clusters, ready to paste
+# BUILD ORDERS — every cluster, ready to paste
 
-*Generated 2026-10-06 from `tools/fold_clusters.py`, so every cluster
-name is exact. 88 open fault rows in 24 clusters.*
+*Generated 2026-10-06 from `tools/fold_clusters.py`, so every cluster name is
+exact and every DONE marking is derived from the live register rather than
+remembered.*
+
+**24 clusters to do, 1 already
+done.** Re-generate this file if it has been a while: the first version of it
+was stale within the hour because a session folded a whole cluster while it was
+being written.
 
 **How to use this.** Open a fresh Claude Code window, expand the block for the
 cluster you are starting, copy the whole thing, paste it as ONE message. That
 is all — the window does the rest and reports back. Nothing in a block needs
 editing.
 
-**The order.** Work down this document. The first two run **alone** and in
-this order for measured reasons:
+**The order.** Work down this document; it is already in the order to run.
+Tier 1 and tier 2 come before tier 3 (your ruling of 2026-10-06), and the two
+clusters marked **RUNS ALONE** must have the tree to themselves.
 
-1. **F21-GOVERNANCE-TOOLING** repairs the tool that decides whether a job is finished.
-   It is broken now — it reads the word BUILT anywhere in a row and marks the
-   row done, so two of our own jobs already report finished when they are not.
-   Fixing it first cuts false "done" reports by roughly two thirds.
-2. **F19-LOOP-MAIN-REFACTOR** splits the one file that **17 of the 24 clusters** must
-   edit. Until it lands they mostly cannot run in parallel: doing it early
-   takes the programme from about 18 rounds to about 5.
+**The one that is worth doing early even though it looks like tidying** is
+`F19-LOOP-MAIN-REFACTOR`. It splits the single file that **17 of the clusters
+must edit**; until it lands they mostly cannot run in parallel, and doing it
+early takes the programme from about 18 rounds to about 5. Its station 1 is
+already done in section 11 of the handover.
+
+Anything struck at the END of this file is already finished — do not start a
+window on it.
 
 After those two, run **3 to 5 windows at a time**, picking clusters from
 different areas (trading loop / health estate / governance) so a collision is
@@ -36,59 +44,7 @@ window. Running 10 at a time is about 5 rounds rather than 24.
 
 ---
 
-## 1. F21-GOVERNANCE-TOOLING
-**tier 1 · 6 fault rows · RUNS ALONE**
-
-`governance/done_index.py` and the fold's own tools — a BUILT claim is read out of PROSE so an OPEN row can grade as a FALSE DONE, a BUILT claim is verified against a commit whose content no longer exists in HEAD, staging a SYNTHESISED ledger drops other sessions' addenda, three in-force rulings are…
-
-**THIS CLUSTER RUNS ALONE.** Nothing else may be writing the tree while it does — it edits machinery every other window lands its work through.
-
-<details><summary>paste this whole block into a fresh window</summary>
-
-```text
-Take cluster F21-GOVERNANCE-TOOLING. Read `BRIEF_F21_GOVERNANCE_TOOLING.md` at the repo root FIRST, in full — its station 1 is already done and the brief corrects the handover on CL-111.
-
-Before writing anything, run these in order:
-  py -3.14 tools/fold_clusters.py --cluster F21-GOVERNANCE-TOOLING
-  py -3.14 tools/fold_clusters.py --protocol
-  py -3.14 tools/rulings_tickets.py
-  git -C ~/Documents/AMOS-vault status --short 05-build/
-  py -3.14 -m pytest tests/ -q
-
-Then read, in full:
-  HANDOVER_2026-10-06_fault_fold_L10.md   (the seven stations, the standing
-                                           rules R1-R4 verbatim, and the
-                                           cross-session protocol)
-  MILESTONE_LEDGER.md, bottom-up          (609, 610, 611 are the newest)
-
-THE SUITE IS NOT GREEN AND IT IS NOT YOUR FAULT. Four long-standing failures
-are named individually in the handover's section 1. Record tests COLLECTED
-alongside tests PASSED, before and after your own changes, and compare against
-those four. Never report a pass count alone — a pass count cannot detect a
-deleted test.
-
-OTHER SESSIONS ARE LIVE IN THIS TREE. Use ListAgents and SendMessage.
-Coordinate ids and shared files BEFORE you write. Never git stash. Never
-blanket-replace a shared file. Read `git diff` on every TRACKED file before
-you stage it — staging a path is not auditing what is in it.
-
-ONE CLUSTER ONLY. Stop and report when it is done. Report tests collected and
-passed, the addendum number you wrote, and anything you did NOT finish.
-
-okay let's do it in the following manner: make sure we do proper graded research before implementation. Primary sources first: journal papers, the practitioner's own book or blog, interview transcripts. Read at least one source that argues the other way. Grade every finding — **A** peer-reviewed and replicated · **B** practitioner-measured but self-published by someone selling something (say what) · **C** marketing or anecdote · **E** worth pre-registering as an experiment. Decide on A; let B shape; never lean on C. Reconcile the three sources rather than rank them: the code shows what actually runs, the vault shows what was intended and ruled, the research shows what is known to work each can be missing something the others supply. Where they disagree, work out *why* (stale document, unbuilt intent, an assumption the literature has since overturned) and decide on the reconciled picture not only that we should be break testing the research and see if we can double down and improvise on what's out there. if we do have a solution proposal which we think would be more superior we should put the solution into monte carlo to test it and then also double check if it misses scenarios that the research covered. before adopting it: reused holdout, hindsight labels, small N per cell, uncounted trials, cost differences, a settled ruling it re-opens, an existing module it duplicates. Fix what breaks; drop the fix if it can't be made honest. Only after that we implement.
-
-We will keep everything modular and will use a step by step approach. you need to work professionally and responsibly here. do as much as you can in one shot
-
-and solve any rulings you may need to solve on your own with proper research.
-
-before every build check the context as I don't want you to be in a position where your context is full mid build. once the context is full report back but till then you keep building. this is a very important mission and I don't want any loose ends
-```
-
-</details>
-
----
-
-## 2. F19-LOOP-MAIN-REFACTOR
+## 1. F19-LOOP-MAIN-REFACTOR
 **tier 2 · 1 fault rows · RUNS ALONE**
 
 `scripts/loop_background.py` — `main()` is 1,496 lines with no separable stages, its stages sharing one frame of locals (K18)
@@ -140,7 +96,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 3. F01-JUDGE-VALIDATION-SET
+## 2. F01-JUDGE-VALIDATION-SET
 **tier 1 · 5 fault rows · can share a wave**
 
 `research/judge.py` + the judge call site — four overfitting validators are BUILT, TESTED and called by nothing, and the judge's own split is a fixed 75/25 where a rolling held-out window is ruled
@@ -190,7 +146,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 4. F02-GATES-THAT-CANNOT-FAIL
+## 3. F02-GATES-THAT-CANNOT-FAIL
 **tier 1 · 5 fault rows · can share a wave**
 
 `research/robustness_gate.py` + `drawdown_limit.py` — doors whose own record shows they have never come out the other way, and a creation score that is recorded and never compared to anything
@@ -240,7 +196,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 5. F03-DATA-GATE-GATES-NOTHING
+## 4. F03-DATA-GATE-GATES-NOTHING
 **tier 1 · 4 fault rows · can share a wave**
 
 `research/data_gate.py` — the gate as built admits everything (its `tradeable` input is a class constant, not eligibility), 53 instruments carry a splice-seam waiver whose own consequence voids every statistic over the seam, no per-strategy depth requirement is composed, and the four ruled shortfall…
@@ -290,7 +246,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 6. F04-SHAPE-MAP-COVERAGE
+## 5. F04-SHAPE-MAP-COVERAGE
 **tier 1 · 5 fault rows · can share a wave**
 
 `research/shape_family_map.py` + the loop's `EFFECTS` — ten of sixteen families are outside the map (so their KC4 trials and frozen F19 bindings are unfiled), sixteen families trade six shapes, three of eight published effects can never spawn, and four implemented non-price families are unreachable …
@@ -340,7 +296,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 7. F08-HUNT-BY-SHAPE
+## 6. F08-HUNT-BY-SHAPE
 **tier 1 · 4 fault rows · can share a wave**
 
 `research/edge_screen.py` + L09's `screen_core` — there is no HUNT: edge is found by a fixed sweep with no budget, no prior and no cost gate per shape; the unknown-unknown tier is unbuilt and its zero deadlocks the tier re-ruling; no mechanism proposer exists so a UU lead has no path to a stated mec…
@@ -390,7 +346,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 8. F10-LOOP-COST-INPUT
+## 7. F10-LOOP-COST-INPUT
 **tier 1 · 4 fault rows · can share a wave**
 
 the loop's cost input — the judge admits instruments the cost registry cannot price, the loop's cost figure is wrong in BOTH directions, the toll gate's bar is break-even rather than edge, and `r_volume_spike` charges cost on every bar of its hold rather than per trip
@@ -440,7 +396,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 9. F16-PAPER-AND-FORWARD-EVIDENCE
+## 8. F16-PAPER-AND-FORWARD-EVIDENCE
 **tier 1 · 2 fault rows · can share a wave**
 
 the forward path — `paper_running_score` is computed on a ~47x-oversampled series, and forward evidence cannot tell a QUIET strategy from a STUCK engine because the same "no trades" reaches both
@@ -452,6 +408,56 @@ Take cluster F16-PAPER-AND-FORWARD-EVIDENCE.
 
 Before writing anything, run these in order:
   py -3.14 tools/fold_clusters.py --cluster F16-PAPER-AND-FORWARD-EVIDENCE
+  py -3.14 tools/fold_clusters.py --protocol
+  py -3.14 tools/rulings_tickets.py
+  git -C ~/Documents/AMOS-vault status --short 05-build/
+  py -3.14 -m pytest tests/ -q
+
+Then read, in full:
+  HANDOVER_2026-10-06_fault_fold_L10.md   (the seven stations, the standing
+                                           rules R1-R4 verbatim, and the
+                                           cross-session protocol)
+  MILESTONE_LEDGER.md, bottom-up          (609, 610, 611 are the newest)
+
+THE SUITE IS NOT GREEN AND IT IS NOT YOUR FAULT. Four long-standing failures
+are named individually in the handover's section 1. Record tests COLLECTED
+alongside tests PASSED, before and after your own changes, and compare against
+those four. Never report a pass count alone — a pass count cannot detect a
+deleted test.
+
+OTHER SESSIONS ARE LIVE IN THIS TREE. Use ListAgents and SendMessage.
+Coordinate ids and shared files BEFORE you write. Never git stash. Never
+blanket-replace a shared file. Read `git diff` on every TRACKED file before
+you stage it — staging a path is not auditing what is in it.
+
+ONE CLUSTER ONLY. Stop and report when it is done. Report tests collected and
+passed, the addendum number you wrote, and anything you did NOT finish.
+
+okay let's do it in the following manner: make sure we do proper graded research before implementation. Primary sources first: journal papers, the practitioner's own book or blog, interview transcripts. Read at least one source that argues the other way. Grade every finding — **A** peer-reviewed and replicated · **B** practitioner-measured but self-published by someone selling something (say what) · **C** marketing or anecdote · **E** worth pre-registering as an experiment. Decide on A; let B shape; never lean on C. Reconcile the three sources rather than rank them: the code shows what actually runs, the vault shows what was intended and ruled, the research shows what is known to work each can be missing something the others supply. Where they disagree, work out *why* (stale document, unbuilt intent, an assumption the literature has since overturned) and decide on the reconciled picture not only that we should be break testing the research and see if we can double down and improvise on what's out there. if we do have a solution proposal which we think would be more superior we should put the solution into monte carlo to test it and then also double check if it misses scenarios that the research covered. before adopting it: reused holdout, hindsight labels, small N per cell, uncounted trials, cost differences, a settled ruling it re-opens, an existing module it duplicates. Fix what breaks; drop the fix if it can't be made honest. Only after that we implement.
+
+We will keep everything modular and will use a step by step approach. you need to work professionally and responsibly here. do as much as you can in one shot
+
+and solve any rulings you may need to solve on your own with proper research.
+
+before every build check the context as I don't want you to be in a position where your context is full mid build. once the context is full report back but till then you keep building. this is a very important mission and I don't want any loose ends
+```
+
+</details>
+
+---
+
+## 9. F25-GOV-CITED-RULINGS
+**tier 1 · 1 fault rows · can share a wave**
+
+`config/system.yaml` + `runtime/economics.py` — two decision-path numbers (the edge-to-cost bar 2.0 and the haircut 0.5, with a future 0.75 gated on KC4) are attributed to `R-ECON-1` and `R-ECON-2`, and `ruling_register.by_id` returns NOTHING for either: no ledger entry, no register entry, no verbat…
+
+<details><summary>paste this whole block into a fresh window</summary>
+
+```text
+Take cluster F25-GOV-CITED-RULINGS.
+
+Before writing anything, run these in order:
+  py -3.14 tools/fold_clusters.py --cluster F25-GOV-CITED-RULINGS
   py -3.14 tools/fold_clusters.py --protocol
   py -3.14 tools/rulings_tickets.py
   git -C ~/Documents/AMOS-vault status --short 05-build/
@@ -1237,6 +1243,16 @@ before every build check the context as I don't want you to be in a position whe
 ```
 
 </details>
+
+---
+
+## ~~F21-GOVERNANCE-TOOLING~~ — DONE, every row folded
+**tier 1 · 6 fault rows · CLOSED**
+
+Do NOT start a window on this. Its rows (CL-12, CL-93, CL-94, CL-101, CL-103, CL-111) all carry
+a disposition, so the work is finished and the record holds it. Kept here
+struck rather than deleted so the numbering of what remains does not shift
+under you.
 
 ---
 

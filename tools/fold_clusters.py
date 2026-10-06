@@ -532,6 +532,33 @@ CLUSTERS = (
              "recompute. Either reproduce them as scripts with artifacts, or "
              "strike the figures and say so.",
     ),
+    # ---------------- logged AFTER the map was written -----------------
+    Cluster(
+        key="F25-GOV-CITED-RULINGS",
+        mechanism="`config/system.yaml` + `runtime/economics.py` — two "
+                  "decision-path numbers (the edge-to-cost bar 2.0 and the "
+                  "haircut 0.5, with a future 0.75 gated on KC4) are "
+                  "attributed to `R-ECON-1` and `R-ECON-2`, and "
+                  "`ruling_register.by_id` returns NOTHING for either: no "
+                  "ledger entry, no register entry, no verbatim text",
+        rows=("115",),
+        files=("config/system.yaml",
+               "adaptive_apex/runtime/economics.py",
+               "adaptive_apex/runtime/config_resolution.py"),
+        tier=1,
+        note="**BLOCKED ON A RULING, AND IT IS HUSSAIN'S RATHER THAN "
+             "ENGINEERING'S.** The row's own Needs-a-ruling cell reads YES "
+             "and names what is owed: the VERBATIM TEXT of R-ECON-1 and "
+             "R-ECON-2, so each can be REGISTERED rather than paraphrased — "
+             "a paraphrase being the defect R-PS-1 produced. Do not design "
+             "around it, and above all do not infer the text from the numbers "
+             "it is supposed to justify: that is backwards, and it is exactly "
+             "how a cited ruling becomes decorative. Logged by the F21 "
+             "session as CL-115. Same mechanism as CL-12, which F21 folded "
+             "into CR-GOV-READINGS, so this is that mechanism RECURRING and "
+             "not a new kind of fault — which is itself worth saying in "
+             "whatever addendum closes it.",
+    ),
 )
 
 
@@ -572,6 +599,30 @@ def coverage() -> dict:
 NOT_CONTENTION = (
     "MILESTONE_LEDGER.md", "open-items.md", "glossary.md",
     "strategy-run-order.md", "Strategy-Intake-Feasibility-Checklist.md",
+    Cluster(
+        key="F25-GOV-CITED-RULINGS",
+        mechanism="`config/system.yaml` + `runtime/economics.py` — two "
+                  "decision-path numbers (the edge-to-cost bar 2.0 and the "
+                  "haircut 0.5, with a future 0.75 gated on KC4) are "
+                  "attributed to `R-ECON-1` and `R-ECON-2`, and "
+                  "`ruling_register.by_id` returns NOTHING for either: no "
+                  "ledger entry, no register entry, no verbatim text",
+        rows=("115",),
+        files=("config/system.yaml",
+               "adaptive_apex/runtime/economics.py",
+               "adaptive_apex/runtime/config_resolution.py"),
+        tier=1,
+        note="**BLOCKED ON A RULING AND IT IS HUSSAIN'S, NOT ENGINEERING'S.** "
+             "The row's own Needs-a-ruling cell reads YES and names what is "
+             "owed: the VERBATIM TEXT of R-ECON-1 and R-ECON-2, so each can "
+             "be registered rather than paraphrased — a paraphrase being the "
+             "defect R-PS-1 produced. Do not design around it and do not "
+             "infer the text from the numbers it is supposed to justify; that "
+             "is backwards and it is how a cited ruling becomes decorative. "
+             "Logged by the F21 session as CL-115; same mechanism as CL-12, "
+             "which F21 folded into CR-GOV-READINGS, so this is that "
+             "mechanism RECURRING rather than a new kind of fault.",
+    ),
 )
 
 
@@ -641,16 +692,40 @@ def conflicts(derived: bool = True) -> dict:
     return out
 
 
-def waves() -> list:
+#: **RULED by Hussain 2026-10-06: "yes so we do tier 1 and 2 first then tier
+#: 3s".** Tier 3 is held back until no tier-1 or tier-2 cluster is left,
+#: rather than being allowed into an early wave merely because it happens not
+#: to conflict. `waves()` already sorted by tier, but sorting is not gating:
+#: F11, F18 and F24 were all landing in wave 1 on a free file claim. This is
+#: the gate.
+TIER_GATE = {3: (1, 2)}
+
+
+def done_keys() -> set:
+    """Clusters whose every row is folded — DERIVED, never hand-maintained.
+
+    This exists because `BUILD_ORDERS_ALL_24.md` was generated on a Monday and
+    was stale by the afternoon: the F21 session folded all six of its rows
+    while the document was being written, so block 1 was telling a window to
+    do finished work. Deriving it means the document can be regenerated and is
+    correct by construction rather than by someone remembering.
+    """
+    live = open_rows()
+    return {c.key for c in CLUSTERS if c.rows
+            and all(r not in live for r in c.rows)}
+
+
+def waves(gate_tiers: bool = True) -> list:
     """Greedy packing into waves of mutually non-conflicting clusters.
 
     Tier first, then the cluster that frees the most others. `alone` clusters
     get a wave to themselves, placed LAST — see F19's note for why that is a
     choice and not a derivation.
     """
+    finished = done_keys()
     surf = {c.key: surfaces(c) for c in CLUSTERS}
-    pending = [c for c in CLUSTERS if not c.alone]
-    solo = [c for c in CLUSTERS if c.alone]
+    pending = [c for c in CLUSTERS if not c.alone and c.key not in finished]
+    solo = [c for c in CLUSTERS if c.alone and c.key not in finished]
     blocked_by = {c.key: set() for c in CLUSTERS}
     for a in CLUSTERS:
         for b in CLUSTERS:
@@ -821,6 +896,7 @@ def main(argv=None) -> int:
 
     if args.check:
         ok = True
+        live = open_rows()
         print(f"OPEN FAULTS {cov['n_open']} | CLUSTERS {cov['n_clusters']} | "
               f"MAPPED {cov['n_mapped']}")
         if cov["unclustered"]:
@@ -834,12 +910,26 @@ def main(argv=None) -> int:
             print(f"  IN TWO CLUSTERS: {cov['in_two_clusters']}")
             print("  -> a row belongs to ONE mechanism. Split the row or "
                   "merge the clusters.")
-        if cov["mapped_but_not_open"]:
+        # A cluster whose rows are ALL folded is DONE, not an error. The first
+        # version flagged any folded row as "remove it from its cluster",
+        # which fired the moment F21 finished — reporting the good outcome as
+        # a fault. A PARTLY folded cluster is still worth naming, because a
+        # window would otherwise be handed rows that are already closed.
+        done_clusters = [c.key for c in CLUSTERS if c.rows and
+                         all(r not in live for r in c.rows)]
+        partial = {c.key: sorted((r for r in c.rows if r not in live), key=int)
+                   for c in CLUSTERS
+                   if any(r not in live for r in c.rows)
+                   and any(r in live for r in c.rows)}
+        if done_clusters:
+            print(f"  DONE, all rows folded ({len(done_clusters)}): "
+                  f"{', '.join(done_clusters)}")
+        if partial:
             ok = False
-            print(f"  CLUSTERED BUT NOT OPEN: "
-                  f"{', '.join('CL-' + r for r in cov['mapped_but_not_open'])}")
-            print("  -> folded or retired since this map was written. Remove "
-                  "it from its cluster.")
+            print(f"  PARTLY FOLDED — a window would be handed closed rows:")
+            for k, rs in partial.items():
+                print(f"      {k}: CL-{', CL-'.join(rs)} already folded")
+            print("  -> drop those rows from the cluster, or fold the rest.")
         print("OK — every open fault is in exactly one cluster" if ok
               else "NOT OK")
         return 0 if ok else 1
@@ -925,8 +1015,10 @@ built.""")
         return 0
 
     # default: the table
-    print(f"THE FAULT LOG, CLUSTERED — {cov['n_clusters']} clusters over "
-          f"{cov['n_open']} open rows\n")
+    finished = done_keys()
+    print(f"THE FAULT LOG, CLUSTERED — {cov['n_clusters']} clusters, "
+          f"{len(finished)} DONE, {cov['n_clusters'] - len(finished)} to do, "
+          f"over {cov['n_open']} open rows\n")
     for t in (1, 2, 3):
         group = [c for c in CLUSTERS if c.tier == t
                  and (args.tier is None or args.tier == t)]
@@ -935,6 +1027,8 @@ built.""")
         print(f"--- TIER {t} " + "-" * 56)
         for c in group:
             flag = "  [ALONE]" if c.alone else ""
+            if c.key in finished:
+                flag += "  DONE"
             print(f"  {c.key:32s} {len(c.rows):2d} rows{flag}")
             print(f"      {', '.join('CL-' + r for r in c.rows)}")
         print()
