@@ -1,0 +1,213 @@
+r"""L08 `CR-ROW-SHAPE` (fault CL-107, ledger addendum 597) — a register row that
+cannot be read correctly says so instead of serving a shifted value.
+
+THE GAP THESE TESTS PIN, and how it was found. At L08's own station 2 the fold's
+clustering listing printed two fault rows' **Register-row** cell as `δ̂` and
+`window mean − p0`. Those rows (CL-76, CL-77) each read `**YES**` in
+Needs-a-ruling, and the listing showed them as needing none, because every
+column after a bare `|` was read from the wrong place. **The fault log's own
+shape defeated the fold's station 4, in the direction of treating a required
+ruling as not required.**
+
+TWO DEFECTS, and the fix differs for each (measured:
+`scripts/measure_register_row_shape.py`). Of nine mis-shaped rows, ONE (`CL-28`)
+was correctly escaped as `\|` and still mis-parsed because `_cells` split on
+every pipe — a PARSER defect, now fixed, 5 of its 10 columns were wrong. The
+other eight carry a BARE `|`, which no reader can disambiguate — a ROW defect,
+DECLARED rather than repaired, because the fold's line is *"You never write: a
+fault row's existing words"*.
+
+WHY REFUSE RATHER THAN REPAIR: RFC 9413 §4.1 — tolerating the variation is a
+*"pathological feedback cycle"* whose errors *"become entrenched"*; §5.1,
+"Virtuous Intolerance". The estate reached the same conclusion one level up, in
+this module: `RegisterShapeChanged` exists because *"A parser that silently
+finds nothing would report zero collisions and read as a pass."*
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from adaptive_apex.governance.id_registry import (
+    MISSHAPED_ROWS, RowShapeUnknown, SITE_BY_KEY, build_index, _cells)
+
+
+@pytest.fixture(scope="module")
+def index():
+    return build_index()
+
+
+# --------------------------------------------------------- the escape is honoured
+def test_an_escaped_pipe_is_one_cell():
+    r"""`\|` is a literal pipe in a markdown table, not a separator."""
+    assert _cells(r"| a | b\|c | d |") == ["a", "b|c", "d"]
+    assert _cells("| a | b | c |") == ["a", "b", "c"]
+    # a trailing escape at the very end of a cell
+    assert _cells(r"| x | y\| | z |") == ["x", "y|", "z"]
+    # the struck behaviour: a BARE pipe still splits, and must
+    assert _cells("| a | b|c | d |") == ["a", "b", "c", "d"]
+
+
+def test_the_row_that_was_correctly_escaped_now_reads(index):
+    """CL-28 was right all along; the parser was wrong. 5 of its 10 columns
+    read from the wrong place before this."""
+    cl28 = next(i for i in index.issuances if i.qualified == "CL-28")
+    assert cl28.shape_ok, "CL-28 is correctly escaped and must read as shaped"
+    assert cl28.cell("Status") == "OPEN"
+    assert cl28.cell("Owner") == "eng"
+    assert cl28.cell("Needs a ruling") == "no"
+    assert "CL-28" not in MISSHAPED_ROWS, "it needs no excuse"
+
+
+# ----------------------------------------------------- a bare pipe is refused
+def test_a_misshaped_row_refuses_every_cell(index):
+    mis = [i for i in index.issuances if not i.shape_ok]
+    assert mis, "the probe must fire before its zero is worth anything"
+    for i in mis:
+        site = SITE_BY_KEY[i.site_key]
+        with pytest.raises(RowShapeUnknown) as e:
+            i.cell(str(site.header[-1]))
+        # the refusal names the row, both counts, and the remedy
+        msg = str(e.value)
+        assert i.qualified in msg and str(i.line) in msg
+        assert str(len(site.header)) in msg and r"\|" in msg
+
+
+def test_a_misshaped_row_is_still_IN_the_index_with_its_id(index):
+    """Refusing to read a cell is not refusing to see the row. Dropping it
+    would be worse: nothing would report it."""
+    ids = {i.qualified for i in index.issuances}
+    for q in MISSHAPED_ROWS:
+        assert q in ids, f"{q} vanished from the index"
+
+
+def test_a_well_formed_row_is_untouched(index):
+    """The fix may not move a value in the rows that were already right."""
+    ok = [i for i in index.issuances if i.shape_ok]
+    assert len(ok) > 380, len(ok)
+    for i in ok:
+        site = SITE_BY_KEY.get(i.site_key)
+        if site and site.header:
+            i.cell(str(site.header[-1]))        # must not raise
+
+
+# ------------------------------------------------------------- the ratchet
+def test_the_declared_set_equals_what_the_registers_hold(index):
+    """BOTH directions. A tenth mis-shaped row fails; so does an excuse for a
+    row that is no longer mis-shaped — an excuse list that outlives its rows is
+    how a real new fault gets absorbed."""
+    live = {i.qualified for i in index.issuances if not i.shape_ok}
+    declared = set(MISSHAPED_ROWS)
+    assert live - declared == set(), (
+        f"NEW mis-shaped row(s) {sorted(live - declared)}: a literal pipe "
+        f"inside a cell must be written `\\|`. Fix the row rather than adding "
+        f"it here.")
+    assert declared - live == set(), (
+        f"{sorted(declared - live)} are excused and are no longer mis-shaped — "
+        f"remove them from MISSHAPED_ROWS; the set may only shrink.")
+
+
+def test_the_live_register_has_no_misshaped_row(index):
+    """The Seq table is what decides what to build; it must be readable."""
+    live_site = next(s for s in SITE_BY_KEY.values()
+                     if "the live register" in s.what)
+    bad = [i.qualified for i in index.issuances
+           if i.site_key == live_site.key and not i.shape_ok]
+    assert bad == [], bad
+
+
+def test_the_count_only_falls():
+    """The ratchet, stated as a number so a session cannot quietly grow it.
+
+    MEASURED 2026-10-06 from the registers: nine rows were mis-shaped, one of
+    which (CL-28) the escape-aware parser repaired, leaving eight.
+    """
+    assert len(MISSHAPED_ROWS) <= 8, (
+        f"{len(MISSHAPED_ROWS)} rows excused against a baseline of 8")
+
+
+def test_the_fold_cannot_read_a_ruling_off_a_misshaped_row(index):
+    """The demonstrated harm, held as a test.
+
+    CL-76 and CL-77 each read `**YES**` in Needs-a-ruling. Station 4's rule is
+    that no cluster is researched around an un-ruled premise; a tool that
+    returned a value here would make that rule unenforceable. It must raise.
+    """
+    for q in ("CL-76", "CL-77"):
+        row = next(i for i in index.issuances if i.qualified == q)
+        with pytest.raises(RowShapeUnknown):
+            row.cell("Needs a ruling")
+
+
+def test_the_raw_rows_really_do_say_yes():
+    """And the value a human can read is what the test above protects.
+
+    Read from the file, not through the parser — the parser is the thing that
+    cannot read it.
+    """
+    site = next(s for s in SITE_BY_KEY.values() if "the fault log" in s.what)
+    path = Path.home() / "Documents" / "AMOS-vault" / "05-build" / site.register
+    if not path.is_file():                      # pragma: no cover
+        pytest.skip("the vault is not mounted in this environment")
+    text = path.read_text(encoding="utf-8")
+    for q in ("CL-76", "CL-77"):
+        line = next(l for l in text.split("\n")
+                    if l.startswith(f"| **{q}** |"))
+        assert "**YES**" in line, q
+
+# ------------------------------------------- the blast radius, found by the suite
+# L08's own measurement said 28 call sites read a cell BY NAME and would inherit
+# the shift. The build shipped the refusal WITHOUT auditing them, and the
+# full-suite run turned `tests/test_done_index.py` from 4 known failures into 5
+# ERRORS: `done_index` reads `cell("Status")` over every issuance, so the five
+# mis-shaped rows in `retired-items.md` made the tool that answers "what is
+# BUILT" raise instead of answer. These two pin the repair.
+
+
+@pytest.fixture(scope="module")
+def done_verdicts():
+    from adaptive_apex.governance.done_index import build_done_index
+    return build_done_index()
+
+
+def test_the_done_index_grades_every_row_it_can_and_names_the_rest(done_verdicts):
+    """The refusal must reach the READER as a verdict, not as an exception.
+
+    A tool that answers "what is BUILT" is useless if one mis-shaped row three
+    registers away makes it raise. The row is reported, by name, as one this
+    tool cannot grade.
+    """
+    from adaptive_apex.governance.done_index import ROW_UNREADABLE, unreadable
+
+    named = {v.item for v in unreadable(done_verdicts)}
+    assert named, "the probe must fire before its zero is worth anything"
+    # exactly the declared set, restricted to rows this index actually walks
+    walked = {v.item for v in done_verdicts}
+    assert named == set(MISSHAPED_ROWS) & walked, named
+    for v in unreadable(done_verdicts):
+        assert v.state == ROW_UNREADABLE
+        assert "NOTHING was read" in v.why
+        assert v.register and v.line, v.item
+
+
+def test_an_unreadable_row_is_not_reported_as_unclaimed(done_verdicts):
+    """The distinction that is the whole point of a fifth state.
+
+    `NOT-CLAIMED` asserts the row's status carries no BUILT token. On a
+    mis-shaped row nothing was read, so saying that would be the shifted value
+    in a different costume: a verdict presented as a reading when there was no
+    reading. It must be neither NOT-CLAIMED nor counted among the claims.
+    """
+    from adaptive_apex.governance.done_index import (
+        NOT_CLAIMED, ROW_UNREADABLE, claimed, false_dones, unreadable)
+
+    for v in unreadable(done_verdicts):
+        assert v.state != NOT_CLAIMED
+        assert v.claimed_on is None and v.files == () and v.commit is None
+
+    graded = {v.item for v in claimed(done_verdicts)}
+    assert graded.isdisjoint({v.item for v in unreadable(done_verdicts)})
+    # and it may never be smuggled into the one state that causes damage
+    assert all(v.state != ROW_UNREADABLE for v in false_dones(done_verdicts))

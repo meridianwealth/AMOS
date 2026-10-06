@@ -71846,3 +71846,1388 @@ FILES. Edited: `adaptive_apex/research/loop_sandbox.py`,
 `tests/test_loop_sandbox.py`. New: `research/R-I49-harness-crash.md`.
 Register: I49 BUILT (both halves). The harness stores under `data/plants/`
 stay untracked, as they always have been.
+
+
+## Addendum 597 — `X24`'s break-test lens MEASURED, then its two guesses REMOVED: the claim-type lens catches **86.6% on 6.1 items against a fixed list's 84.1% on 12** — but only above **6% skim**, and it is **WORSE than the dumb list above 20% misclassification**. Both bounds were the agent's own numbers; `breaktest_record.py` makes them readings instead (2026-10-06)
+
+### 1. WHAT WAS ASKED, IN THREE STEPS
+
+Hussain, 2026-10-06, on `X24`'s file: **"I need to add breaktesting and
+triangulation checklist as well as the grades of research to make sure when
+you're looking, you're looking properly with a dynamic lens"**, then — on a
+checklist argued rather than tested — **"i want it measured"**, then, on the
+measurement's own admitted guesses, **"how do we eliminate the guess part?"**
+and **"okay yes lets do that"**.
+
+### 2. THE RECORD FIRST (R4 step 1) — TWO OF THE THREE ADDITIONS ALREADY EXIST
+
+* **The triangulation checklist is BUILT and ratcheted.** `I43
+  HC-PROPOSAL-LEGS` (R-24 (c), 2026-10-03) pins every `research/R-*.md` to
+  three independent legs — a graded A/B source, a measurement on our own
+  stores, a simulation — plus an Agreement line, and **three legs sharing one
+  source count as one leg**. Nothing to add; `X24` should point at it.
+* **The grade scale is used everywhere and defined NOWHERE canonically — and
+  it has already drifted.** Four files restate it, and two of five grades
+  differ: grade **A** reads *"peer-reviewed and replicated"* in three and
+  *"…(or a normative standard, said)"* in `R-CL61`; grade **B** gains *"or
+  vendor-documented"* in the same file. **Grade D is used in live work** —
+  the ISUS v3 derivation is marked grade D — **and is defined in none of the
+  four.** That is CLAUDE.md's own law: every restatement is a copy that
+  drifts. One canonical list, cited not restated, with D's limit stated: our
+  own measurement is strong evidence about US and none about the world.
+* **The break-test checklist is the real gap.** Nothing enumerates what must
+  be ATTEMPTED.
+
+### 3. **THE DYNAMIC LENS IS NOT A PREFERENCE — IT IS LEVESON'S FINDING**
+
+Hussain's word "dynamic" is load-bearing and the reason is already graded B
+in `research/R-I38-design-absence.md`: Leveson (2011) and the Nimrod Review
+— *checklist conformance degrades into a tick-box exercise with confirmation
+bias, so PRESENT must be evidence and never declaration.* **A list long
+enough to skim is a list that gets skimmed.** So the checklist selects its
+items by the KIND of claim, and the axis is not new — it is CLAUDE.md's own
+five claim rules: BUILD, ABSENCE, DOCUMENT, RULING, DEFECT.
+
+### 4. THE MEASUREMENT — `scripts/mc_breaktest_lens.py`
+
+**Population: 34 REAL faults**, ours, not invented — the eighteen benchmark
+classes `K01..K18` (`health/benchmark.py`), plus sixteen METHOD failures of
+2026-10-02..06 each with a known cause: the narrowed-scope error ×4, the
+historical-mention trap ×4, three string pins that needed an AST, a plant
+flaky at 8 worlds and RED at 40, two "obvious fixes" wrong by 100x and 30%,
+a defect in the seam between two passing tests, and a bulk replace whose
+blast radius exceeded what was read.
+
+      policy                     items/fault   caught
+      no checklist                       0.0     0.0%
+      the four universal items only      4.0    39.4%
+      FIXED list, everything always     12.0    84.1%
+      CLAIM-TYPE lens                    6.1    86.6%
+
+**The lens catches more on half the work — and the headline is the least
+interesting part.** The result is conditional, with both thresholds printed:
+
+      skim    FIXED   LENS   winner        misclass   FIXED   LENS   winner
+      0.00      570    524   fixed             0.00     680    752   LENS
+      0.04      527    503   fixed             0.10     675    712   LENS
+      0.06      489    511   LENS              0.20     668    652   fixed
+      0.18      351    435   LENS              0.35     674    605   fixed
+
+  **CROSSOVER: the lens wins only above 6% skim.** Below it the honest
+  answer is the fixed list, and `--plant-no-skim` proves it load-bearing —
+  set skimming to zero and the crossover vanishes, RED. **This is addendum
+  576's plant 1 one layer down:** *"the human in the loop fails on LOAD, not
+  on principle"*, now shown of the agent's own checklist.
+
+  **AND IT LOSES above 20% misclassification.** Keying on a claim type means
+  guessing the type. **Note the fixed list's column barely moves** — it does
+  not care what the agent thinks, and that stupidity is its virtue. Kerr's
+  folly lands exactly here.
+
+### 5. **THE TWO GUESSES, NAMED BY THE GATE ITSELF**
+
+* **6% skim was grade E** — chosen a priori. What the gate measures is the
+  CROSSOVER; **nobody has ever measured how often a prescribed break-test
+  item is not performed.**
+* **The 34-fault claim-type mapping was the agent's opinion, written after
+  the fact** — by the same agent whose judgement it was grading. The
+  scalable-oversight line (grade B) says that is the weakest evidence there
+  is.
+
+So the policy rested on two unobservable numbers about the agent, one
+supplied by introspection.
+
+### 6. HOW BOTH BECOME READINGS — ARCH-06 §25, WHICH ALREADY RULED IT
+
+    "Before any test or replay run, a prediction is registered ... A run for
+    which no prediction was registered before it started, or whose prediction
+    was too vague to be wrong, or whose prediction was written after the
+    result was known, is NOT ADMISSIBLE as evidence."
+
+`adaptive_apex/research/breaktest_record.py` — three rows per break test, in
+this order and never otherwise:
+
+      PRESCRIBED  the claim, the claim TYPE assigned, and the items the lens
+                  prescribes. Written BEFORE the test runs.
+      PERFORMED   which of those items were actually carried out.
+                  **The gap IS the skim rate** - not an estimate of it.
+      CAUGHT      written only when a fault is later found, naming what
+                  ACTUALLY caught it. **A catcher outside the prescription
+                  IS the misclassification** - measured by the catch, never
+                  assigned by opinion.
+
+**The ordering is enforced, not trusted.** A PERFORMED or CAUGHT row with no
+prescription is refused; a SECOND prescription for one test id is refused,
+because that is how a prediction gets rewritten in practice — not by a
+forged timestamp but by quietly restating it once the answer is in hand. A
+claim under 20 characters is refused as *"too vague to be wrong"*, §25's own
+words. An undeclared claim type is refused rather than silently given the
+universal items.
+
+**Both rates read UNMEASURED below the ruled 30 floor** — `evidence_sizing`
+exists because capital *"STEPS from zero to the full ruled fraction at one
+count"*, and a rate on four observations is that same cliff.
+
+**And the sequence is a parameter, never the clock** — pinned by a test that
+greps the module for `datetime.now`, `date.today`, `time.time` and `utcnow`.
+
+### 7. THE HONEST LIMIT, CARRIED IN THE MODULE
+
+**The misclassification rate is over DISCOVERED faults and is a LOWER BOUND
+on the true one.** A break test that misses something nobody ever finds
+leaves no CAUGHT row. The module says so in its own docstring and the
+summary prints it, because a rate that looks complete and is not is worse
+than a declared gap.
+
+### 8. THE GATES
+
+`scripts/mc_breaktest_lens.py` — 3,990 faults drawn over 34 real ones, the
+crossover and the misclassification limit both printed. Plants:
+`--plant-no-skim` RED (no crossover — the fixed list wins everywhere, so the
+lens is unjustified); `--plant-dynamic-covers-all` RED (the lens becomes the
+fixed list and I2 fails as vacuous).
+
+`scripts/mc_breaktest_record.py` — 600 random stores, 79 below the floor and
+521 above, and the gate goes RED if either is zero. I1 recomputes both rates
+independently from each world's own sets; I2 sweeps the two refusals; I3
+proves no number leaks below the floor; I4 that the four universals are in
+every prescription. Plants: `--plant-estimate-skim` RED — **it replaces the
+measured gap with a constant 6%, which is exactly the guess being removed**;
+`--plant-allow-rewrite` RED — it permits §25's named violation.
+
+`mc_meta_plants_fire --only` reads **OK, 2 plant(s) all RED** for both.
+R-24 declared on both; the health ratchet is unmoved at 3.
+
+### 9. WHAT IS RECOMMENDED FOR `X24`, AND WHAT IS STILL HIS
+
+**Recommended, now measured rather than argued:** adopt the claim-type lens
+with the four universal items **unskippable** (39.4% alone), and the
+classification **recorded** so the 20% limit stays checkable — without that
+record the policy rests on an assumption about the agent that nobody can
+check, which addendum 576 named as this estate's real gap.
+
+**Still his, and not taken here:** the canonical grade list (including
+whether A admits a normative standard, and D's stated limit), the five claim
+types as the lens's axis, and the two thresholds as ratified numbers rather
+than measured ones.
+
+RULINGS: none taken. Three additions prepared for `X24` and measured; the
+file itself remains Hussain's to ratify.
+
+FILES. New: `adaptive_apex/research/breaktest_record.py`,
+`tests/test_breaktest_record.py` (20 pins),
+`scripts/mc_breaktest_lens.py`, `scripts/mc_breaktest_record.py`. Register:
+row `X24` appended with the measurement; `I53 HC-LENS-RECORD` opened for the
+nightly reading of the two rates. **No existing code changed.**
+## Addendum 598 — `I54` bootstrapped: the 17 high-exposure rows each carry a BLIND READ, taken before any builder diagnosis — and the readers found that **three of the checker's own detectors are wrong**, one of them the fix loop's (2026-10-06)
+
+### 1. WHAT WAS DONE
+
+Hussain: "okay do it", to blind reads by fresh sub-agents, with the limit
+stated (same model, so its blind spots may match the builder's). The fix
+loop's own rule (`adaptive_apex/health/fix_judgement.py` `blind_required`,
+the top quarter by exposure) named **17 of the 74 live rows**. Six fresh
+sub-agents read them, grouped by kind, each given only the row's evidence
+pack (`scripts/fix_loop.py pack`), an assigned perspective (consumer, store,
+ruling) and the K-class list, forbidden the fix loop's agent and reader
+logs, read-only. No builder had diagnosed any of the 17, so every read is
+blind by construction. All 17 were recorded through the loop's one writer
+(`scripts/fix_loop.py read`, reader ids `blind-subagent-opus5.5-<perspective>-<group>`,
+each gap ending "(same-model sub-agent reader)"); the reader log holds 17
+reads on 17 rows.
+
+### 2. WHAT THE READERS FOUND
+
+**Three detectors are themselves wrong** (filed CL-108, CL-109, CL-110; one
+register row, I58):
+- **CL-108 — the fix loop's detector, this session's own I54 code.** A
+  CAPABILITY finding records its question as the GAP CLASS
+  (`adaptive_apex/health/capability.py:248`, `question_ids=[f"CAP.{gap_class}"]`)
+  while its receipt is per module (`:323`, `f"CAP.{g}.{cap.name[:40]}"`), and
+  `adaptive_apex/health/fix_loop.py:190` matches by prefix — so ANY `CAP.G8.*`
+  receipt anywhere keeps EVERY CAPABILITY row FIRING. 40 such receipts on
+  2026-10-06 alone. No CAPABILITY row can ever reach three quiet days and
+  close. Two readers, independently, from two perspectives (store, ruling),
+  found it on five rows that are pure false alarms: the two "orphan" modules
+  and the three "missing" health requirements have traced since the
+  2026-09-10 term correction.
+- **CL-109 — `H32.creation.forgets_correctly`**
+  (`adaptive_apex/health/learning_health.py:235-238`) keys on (family, bar
+  size, basis[:200]) and never applies the `reask_min_new_bars` floor it
+  cites; respawns (new counted trials, R-CL-22), sibling effects sharing a
+  shape and intraday pilots past the floor read as forgotten re-asks. On
+  today's window: 1,050 flagged, about 5 plausibly sub-floor.
+- **CL-110 — the append-only monitor**
+  (`adaptive_apex/health/checkers/architecture.py:177-183`) hashes a raw byte
+  prefix against yesterday's snapshot, so sanctioned in-place strikes and
+  re-spellings and line-ending churn (`core.autocrlf`, a mixed-EOL file) read
+  RED "history rewritten", intermittently since 2026-09-19; it re-snapshots
+  every run and keeps no diff, so a real unsanctioned edit cannot be told
+  apart. Medium confidence — a few re-wordings may be real signal.
+
+**The ten spec rows split.** Three are implemented and only uncited (P-R2 in
+`adaptive_apex/prospecting/focus_allocator.py`, P-R12 in the design sims'
+seeded record, T-R17 in `adaptive_apex/testing/scheduler.py`). Seven are real:
+not_ready_remedy (routes listed, none chosen — 26 of 966 not ready, 0
+routed), the fresh presence screen built and unreached (P-R33 ratified
+2026-09-02; 0 fresh records), the resource governor's dual prices never
+updated (the reserve is a fixed zero), the deployment scheduler unreached
+(0 ALLOC- batches), and P-R21, P-R31, P-R32 not built (no bounded semantic
+prior; no measured ladder cost ratios — every look approved at zero cost; no
+corporate-event re-bucketing of a cached PASS). One side observation, not a
+row: the creation loop's screen id is keyed on SHAPE, so a second effect of
+the same shape on the same day reuses the first effect's screen verdict
+(`scripts/loop_background.py` around line 1665) — named here for the record,
+unverified.
+
+### 3. THE LIMIT, CARRIED
+
+Same model as the builder: agreement between these reads and a later
+diagnosis is weaker evidence than a different reader's would be. Where they
+disagree with the builder, the second read (a different perspective) is due
+per the drill. Nothing was fixed in this act.
+
+RULINGS: none raised.
+
+FILES. The reader log under the health data directory (17 rows, written by the loop's own writer). Vault `05-build/open-items.md`: CL-108, CL-109, CL-110 filed; row I58 HC-DETECTOR-REPAIR opened. Edited: `adaptive_apex/health/benchmark.py`, `adaptive_apex/governance/id_registry.py` (dispositions), `tests/test_one_register.py` (folded baseline).
+
+## Addendum 599 — THE FAULT-LOG FOLD'S EIGHTH CLUSTER, L08 `CR-ROW-SHAPE` (CL-107, logged by this session): a register row with an extra delimiter is read with its columns SHIFTED — and **the fault log's own shape defeated this programme's station 4**, hiding two rows' YES on whether a ruling was required (2026-10-06)
+
+### 0. THE CLUSTER, and it was FOUND rather than chosen
+
+Every prior cluster was chosen at station 2 by reading the log. This one was
+found BY station 2, in the act of reading it.
+
+The clustering listing printed two fault rows' **Register-row** cell as
+mathematics — a `δ̂`, a `window mean − p0` — where a register id belongs. I
+noted it looked wrong and moved on. **CL-76 and CL-77 each actually declare a
+ruling is required** — *"YES (three)"* and *"YES (two)"*, in bold in the file —
+and my listing marked neither as needing one, because the value it read for that
+column was prose from four cells earlier.
+
+Station 4's rule is that *"no cluster is researched around an un-ruled
+premise"*. **A row that hides its own YES makes that rule unenforceable,
+silently, and in the one direction that matters.** That is the harm, and it is
+demonstrated on this session rather than argued from the code.
+
+### 1. STATION 1 — there was no row to re-verify, which RAISES the evidence bar
+
+Seven for seven, station 1 found a fault row restating its own figures. Here
+there is no row: I wrote CL-107 in the same act as folding it. So the station's
+protection — the log's claim measured against the tree — is absent by
+construction, and everything in §2 is measured from the registers through the
+estate's OWN parser (`id_registry.build_index`), never from a splitter written
+for the occasion. That was L05's lesson: measuring my own reading proves nothing
+about the estate's.
+
+### 2. MEASURED — nine rows, TWO defects, and the eight by name
+
+`scripts/measure_register_row_shape.py`, artefact
+`artifacts/measure_register_row_shape.json`: **9 mis-shaped rows of 372
+issuances**, across two registers. The live Seq register is CLEAN — all 177 rows
+well-formed — so nothing in `tools/register.py`'s path moves today.
+
+**THE CAUSE SEPARATES INTO TWO DEFECTS AND THE FIX DIFFERS FOR EACH.**
+
+**(a) ONE PARSER DEFECT, repaired.** `CL-28` wrote its pipe correctly as an
+escaped pipe and `_cells` split on it anyway. **5 of its 10 columns read
+wrong**, and the last of them is the one that decides whether anybody looks at
+it:
+
+| column | the estate read | the row says |
+|---|---|---|
+| Owner | the Why-it-matters prose | `eng` |
+| Needs a ruling | `eng` | `no` |
+| Register row | `no` | a dash |
+| Status | a dash | **`OPEN`** |
+
+**(b) EIGHT ROW DEFECTS, declared and NOT repaired.** Each carries a BARE pipe
+inside a cell — absolute-value notation around a correlation, a delta, an error,
+a window mean. A bare pipe is indistinguishable from a column separator, so **no
+reader can know which cell is which**, and the repair is one escaped character
+inside cells whose words are not engineering's. The fold's own line is *"You
+never write: a fault row's existing words"*. They are listed here, with the
+values a human can read, so the refusal costs nobody the content:
+
+| row | cells / declared | the trailing columns, read from the right |
+|---|---|---|
+| `CL-15` | 12 / 10 | Needs a ruling `no` · Register row a dash · Status **`OPEN`** |
+| `CL-76` | 14 / 10 | Needs a ruling **YES (three)** · Register row `CL-22, CL-45, CL-46, CL-74, CL-75; addenda 464, 469; P-R33, P-R35` · Status **`OPEN`** |
+| `CL-77` | 14 / 10 | Needs a ruling **YES (two)** · Register row `CL-21, CL-22, CL-24, CL-42, CL-48, CL-76; addenda 481, 486, 489, 492` · Status **`OPEN`** |
+| `CP-G1` | 11 / 5 | last two: a dash · `393, 394` |
+| `CP-G2` | 11 / 5 | last two: a dash · `394` |
+| `CP-Q3` | 11 / 5 | last two: a dash · `395` |
+| `CP-Q4` | 11 / 5 | last two: a dash · `396` |
+| `REG-42` | 11 / 5 | last two: `16bb5d6, bdebaef` · `392` |
+
+**And the honest statement about that table, because it bears on the refusal:**
+for all eight, counting fields from the RIGHT happens to recover the trailing
+columns, which is how the values above were obtained. That does not make the
+rows machine-readable. **A parser cannot know where the tear is**, so it cannot
+know which columns lie left of it and are unrecoverable; a reader who counts from
+the right is relying on having SEEN that the mathematics sits early in the row.
+That is a human reading, and it is why the mechanism refuses rather than guesses.
+
+**THE PARSER NEVER CHECKED THE SHAPE AT ALL.** `_parse_table_site` admits a row
+on `len(cells) > site.id_column` — a LOWER bound, enough cells to find the id.
+Nothing anywhere compared a row's width with its header's.
+
+### 3. STATION 4 — no ruling needed, and the record says why
+
+**The estate has already adopted this exact posture, one level up, in this very
+function.** `_parse_table_site` raises `RegisterShapeChanged` when a declared
+header is absent, and its reason is written down: *"A parser that silently finds
+nothing would report zero collisions and read as a pass."*
+
+That is the TABLE level. The gap was the same posture at the ROW level, so this
+build EXTENDS a settled decision rather than opening one. No ruling is raised and
+none is owed.
+
+### 4. HOW BIG IS IT, HONESTLY — 28 call sites, and a measurement I got wrong first
+
+**28 call sites read an issuance's cell BY NAME**, across four files, and every
+one inherits the shift. *The first measurement said 124 and was wrong*: it
+counted every `.cell(` in the estate, most belonging to
+`adaptive_apex/reporting/scorecard_writer.py`'s unrelated scorecard-cell API. A
+substring is not a reference — the same mistake L06's reader census made twice,
+caught here by reading the callers instead of trusting the count.
+
+The accessor's own docstring is apposite and half-right: *"By name because an
+index is what `scripts/check_claim.py` had wrong… A name survives a column being
+inserted; an index does not."* **A name does not survive a row gaining a
+delimiter.** The module learned half the lesson.
+
+### 5. RESEARCH (`research/R-CL107-register-row-shape.md`, three legs, conforming)
+
+| Grade | Source | Read |
+|---|---|---|
+| A | Sassaman, Patterson, Bratus & Locasto, *Security Applications of Formal Language Theory*, IEEE Systems Journal 7(3), 2013 | **CITED AND NOT QUOTED** — the langsec.org host failed TLS verification. Wording from search summaries is not read from source and shapes nothing |
+| B | **RFC 9413** (IAB), *Maintaining Robust Protocols* | **QUOTED** |
+| B | **RFC 1122 §1.2.2** | **QUOTED. ARGUES THE OTHER WAY** |
+
+Both RFCs are graded **B** rather than A for consistency with L07's grading of
+the ICMJE requirement: authoritative standards, not replicated empirical results.
+Said rather than quietly inflated.
+
+**The contrary source, quoted:** *"Be liberal in what you accept, and
+conservative in what you send"* — read straight, this argues for REPAIRING the
+mis-shaped row, and it is the default instinct.
+
+**Why it loses here, quoted.** RFC 9413 §4.1: *"An implementation that reacts to
+variations in the manner recommended in the robustness principle enters a
+pathological feedback cycle"*, and those errors *"can become entrenched, forcing
+other implementations to be tolerant of those errors"*. §4.2: *"Tolerating
+unexpected input instead conceals problems, making it harder, if not impossible,
+to fix them later."* §5.1's title is the design adopted — **"Virtuous
+Intolerance"**: *"Choosing to generate fatal errors for unspecified conditions
+instead of attempting error recovery can ensure that faults receive attention."*
+
+**And it wins for a reason specific to this estate rather than by authority:**
+the register is not a protocol between strangers, it is the record station 4
+reads to decide whether a ruling is required, so concealment costs a governance
+check and not an interoperability edge.
+
+**THE HONEST LIMIT, carried in the note:** the one A-grade source is cited and
+not quoted. The decision rests on leg 1 — the demonstrated station-4 failure —
+and on the estate's own precedent in the same function, with RFC 9413 as the
+articulation rather than the authority.
+
+**Leg 1 is also the only leg that could have told us the obvious fix is not
+enough.** Honouring the escape repairs ONE row of nine. Reading would have left
+the other eight looking solved.
+
+### 6. STATION 6 — THE BREAK TEST, and FOUR of my own checks were wrong
+
+`scripts/mc_register_row_shape.py`, artefact
+`artifacts/mc_register_row_shape.json`: 6 invariants, 6 plants, every plant RED
+over the SHIPPED parser, with addendum 495's two-way ratchet.
+
+**The attack pass rewrote three plants and one invariant**, and these are the
+twelfth through fifteenth of this programme's own checks to come back false:
+
+* `--plant-tolerate` was INCOMPLETE — it swapped `_cells` and left the shape
+  check standing, so it was testing half the mechanism.
+* `--plant-guess` broke the live 13-column table with a hardcoded bound, which is
+  a different fault from the one it claims to plant.
+* `--plant-break-good` was a POSITIVE CONTROL mislabelled as a plant: it
+  asserted the mechanism works, which no plant does.
+* **I6 had no plant at all** — added `--plant-shift-good`. An invariant whose
+  plant does not exist is an invariant nobody has shown can fail.
+* I6 also hardcoded an owner of `eng` while CL-01's owner is `Hussain`, so the
+  CLEAN arm failed its own invariant. It now captures a baseline from an
+  unplanted parse and compares against that.
+
+The apply script earned its own entry: it asserted its new row's width with a
+naive split on every pipe and got 15 where the row has 12 — **the very fault
+being folded, inside the tool folding it.** It now imports the shipped `_cells`.
+
+### 7. WHAT WAS BUILT
+
+`adaptive_apex/governance/id_registry.py`:
+
+* **`_cells` is escape-aware** — it splits on UNESCAPED pipes only, which repairs
+  CL-28 outright. The struck behaviour is kept in the docstring.
+* **`Issuance` carries `shape_ok`**, set by `_parse_table_site` from
+  `len(cells) == len(site.header)` — the DECLARED count, not a lower bound.
+* **`cell()` RAISES `RowShapeUnknown`** on a mis-shaped row, naming the row, both
+  counts and the remedy. **It does not return an empty string**: that is a value
+  a caller cannot tell from a blank cell, which is the same silence in a
+  different costume.
+* **The row stays IN the index with its id.** Dropping it would be worse than
+  serving it: nothing would report it at all.
+* **`MISSHAPED_ROWS` declares the eight**, measured from the registers and
+  shrink-only.
+
+`tools/id_namespace.py` prints a MIS-SHAPED ROW warning with the remedy — the
+surface where a human would otherwise be misled, which is where this fault was
+found.
+
+### 8. THE VERDICT-MOVING PARTS: named, measured, and NOT taken
+
+**Taken:** the escape is honoured; a row whose width differs from its header's is
+recorded as mis-shaped; no reader can be handed a value from one; the set is a
+two-way ratchet, so a tenth row fails a test and a repair makes the baseline
+fall.
+
+**Measured, so the size is not guessed:** 9 of 372 rows, 28 call sites, and the
+live register clean.
+
+**NOT taken — repairing the eight bare-pipe rows.** That is editing a fault row's
+existing words. They are surfaced by name in §2 with their real trailing values
+and left for the pen that owns them.
+
+**NOT taken — repairing them MECHANICALLY, and this is refused on principle
+rather than on effort.** A parser that guesses which pipes are separators is RFC
+9413 §4.1's *"pathological feedback cycle"* with this register as the protocol.
+`--plant-guess` goes RED for exactly that.
+
+**NOT taken — a grammar rule that a cell may not contain a pipe at all.** That
+would outlaw absolute-value notation in a document whose job is to record
+measurements. The escape already exists; what was missing was a reader that
+honours it and a check that notices when it is absent.
+
+**NOT taken — raising on the LIVE register.** All 177 Seq rows are well-formed.
+The refusal bites on the fault log and `retired-items.md`, which is where it
+should.
+
+### 9. VERIFICATION
+
+`tests/test_register_row_shape.py` (10): both ratchet directions; that CL-28 now
+reads `OPEN`; that a mis-shaped row is still IN the index; that a well-formed row
+is untouched; and that **CL-76 and CL-77's declared YES is read from the FILE**,
+because the parser is the thing that cannot read it.
+
+**THE TWO RATCHETS IN `tests/test_one_register.py` WERE RE-MEASURED, NOT
+ADJUSTED.** `FOLDED_CL_BASELINE` rises 19 to **23**: CL-107 here, and **CL-108,
+CL-109, CL-110 from the concurrent session**, which asked that its three
+dispositions be counted here so the two commits do not fight over one literal.
+`UNFOLDED_CL_BASELINE` stays at **87 for a reason rather than by not looking** —
+all four of those faults were logged AND folded in the same act, so each entered
+both sets at once and neither side moved. A logged-and-folded fault is invisible
+to the unfolded count; the folded count is what sees it. The no-gap check over CL
+ids reads contiguous 1..110 again, which it did not between the two sessions'
+commits.
+
+RULINGS: none raised. §3 is the argument that this build extends
+`RegisterShapeChanged`'s own settled posture rather than opening a decision. One
+thing is surfaced and deliberately NOT taken: the eight rows' own words, which
+are their authors' to fix.
+
+FILES. `adaptive_apex/governance/id_registry.py` (escape-aware `_cells`,
+`RowShapeUnknown`, `Issuance.shape_ok`, `MISSHAPED_ROWS`, and `CL_DISPOSITION`
+107 to `CR-ROW-SHAPE`), `tools/id_namespace.py` (the warning at the surface),
+`adaptive_apex/health/benchmark.py` (CL-107 classed `K00:design`),
+`scripts/measure_register_row_shape.py` (new),
+`scripts/mc_register_row_shape.py` (new),
+`tests/test_register_row_shape.py` (new, 10),
+`tests/test_one_register.py` (both fault ratchets re-measured),
+`research/R-CL107-register-row-shape.md` (new),
+`tools/fold_pending/L08_apply_fold.py` (new),
+`artifacts/measure_register_row_shape.json`,
+`artifacts/mc_register_row_shape.json`, and in the vault,
+`05-build/open-items.md` (one Seq row and the NEW fault row CL-107) and
+`05-build/fault-build-order.md` (the worksheet: L08 folded, L09 nominated with a
+fourth station-1 question — **does the row you are reading PARSE?**).
+
+*Dated note, 2026-10-06, under addendum 599 (appended the same day, because it
+names a file the FILES list above does not):* **`tools/verify_citations.py` was
+repaired in this commit, and the defect was found by running it on this very
+addendum.** It resolved 36 of 52 quoted spans and then died —
+`UnicodeEncodeError: 'charmap' codec can't encode character '−'`, the MINUS
+SIGN inside the register row's `window mean − p0`, under the cp1252 console
+codepage. So **the gate CLAUDE.md names for checking an addendum's citations
+before it is committed could not finish on an addendum whose citations were
+sound**, and the verdict was simply unobtainable at the command line; the
+tracked suite would still have run, which is why this was a usability defect in
+the pre-commit gate and not a silent pass. Fixed exactly as
+`tools/id_namespace.py` already fixes the same defect in the same estate, with
+its reasoning carried over: the text printed is the ledger's own, and a
+replacement character is an honest rendering where dropping the line would be a
+silent omission. Addendum 599 then reads VERIFIED. **No register row is owed:
+this is the second instance of a defect the estate has already ruled on and
+fixed once** — if a third surface crashes the same way, that is a pattern and
+the pattern is the finding, not the third fix.
+
+
+## Addendum 600 — `X24`'s FILE, DRAFTED VERBATIM FOR RATIFICATION: the complete proposed contents of `config/delegation_interval.yaml`, every number carrying its grade and its basis, and **the four values that are HIS marked as awaiting rather than filled** (2026-10-06)
+
+### 1. WHY THE TEXT IS CARRIED HERE RATHER THAN WRITTEN TO THE FILE
+
+Hussain, 2026-10-06: **"append the contents so i can ratify"**.
+
+Writing `config/delegation_interval.yaml` would BE the ruling — the file is
+the boundary of the agent's own authority, and an agent that writes it has
+drawn its own boundary, which is the one thing Kerr 1975 says it may not do.
+So the text is carried here verbatim, on addendum 408's own precedent:
+
+> *"A blessing recorded as 'X is approved' authorises a summary, and the
+> summary is not what goes into the file. The standing rule that will be
+> appended is reproduced below in the form authorised, so the build is a
+> transcription rather than a fresh act of judgement."*
+
+**On ratification the build is a transcription of §3 and nothing else.**
+
+### 2. WHAT IS MINE AND WHAT IS HIS, STATED BEFORE THE TEXT
+
+**Mine (measured, and the basis is in §3 inline):** the eight HALT classes,
+the claim-type lens, the four universal items, the grade definitions, and
+the two ambiguity rulings.
+
+**His, and left as `AWAITING_RATIFICATION` rather than filled** — four
+values, because a number the agent supplies for its own interval is the
+agent widening its own interval:
+
+      sitting.cadence_days          recommended 1   (simulation, grade D)
+      sitting.capacity_K            recommended 8   (simulation, grade D)
+      lens.skim_threshold           measured 0.06   (crossover, grade D)
+      lens.misclass_threshold       measured 0.20   (crossover, grade D)
+
+**AND ONE DISAGREEMENT RECORDED RATHER THAN RESOLVED.** `R-GOV`'s proposal
+carries a **10% overturn bound** (grade E). I recommend against it and the
+reason is this estate's own: at 26 rulings per 102 addenda a sitting batch
+is single digits, so 10% is **below one item** — the exact pathology Hussain
+ratified away in addendum 570, where *"10% of the window's budget"* worked
+out to 0.67 failures. **The draft carries a COUNT instead, and both forms
+are in the text so he can choose.**
+
+### 3. THE PROPOSED FILE, VERBATIM
+
+```yaml
+# config/delegation_interval.yaml
+#
+# THE DELEGATION INTERVAL — which decisions the agent must bring to the
+# operator, and which it may resolve itself.
+#
+# RATIFIED BY: ____________________   ON: ____________
+#
+# This file is the OPERATOR'S. The agent drafts it and may not amend it;
+# a change here is a governance act (ARCH-06 §51's route), never a build.
+#
+# Basis: ledger addenda 575 (the interval, researched and simulated), 576
+# (AI vs real governance, four policy bundles), 597 (the break-test lens
+# measured over 34 real faults). Grades per `research_grades` below.
+
+version: 1
+supersedes: "the unwritten boundary practised since 2026-09-19"
+
+# ---------------------------------------------------------------- the HALT list
+# The agent STOPS and asks. It does not judge reversibility — Kerr 1975: an
+# agent judged on a proxy games the proxy, so the classes are a LIST and the
+# list is the operator's.
+#
+# Classes 1-7 are `R-GOV`'s, ratified in substance by the research record.
+# Class 8 is NEW and was earned: on 2026-10-05 a bulk renumber silently
+# rewrote six rows belonging to the concurrent session. NO class 1-7 covered
+# it, and it was the only real damage of that session.
+halt_classes:
+  - id: 1
+    act: "money placed or moved"
+    note: >
+      The AUTHORISATION is the halt, not each order. The operator authorises
+      a capital allocation once ("this strategy may trade up to X") and every
+      order inside it executes with nothing waiting on a human, so latency is
+      untouched. A halt per order would put a person in the execution path.
+  - id: 2
+    act: "an order on a venue"
+    note: >
+      A what-if PREVIEW is not an order and is inside the interval; the live
+      orders endpoint is a halt. Measured 2026-10-05: eight ISUS previews
+      placed nothing.
+  - id: 3
+    act: "a universe or compliance change"
+    note: >
+      Includes the Sharia screen. Harm here is religious and reputational and
+      needs no money to move, which is why the brake is keyed to HARM and not
+      to money.
+  - id: 4
+    act: "an architecture or ruling amendment (§51 / §46.3)"
+  - id: 5
+    act: "a deletion or rewrite of an append-only record"
+  - id: 6
+    act: "an external send"
+  - id: 7
+    act: "any number a decision path newly reads"
+    note: >
+      RULED WIDER THAN PROPOSED, and twice measured. A CORRECTED number
+      counts: ISUS v3's 5.285 replaced 5.0 and was correctly halted. A
+      NEWLY-REACHED number counts too: `G34` introduced no new number and
+      still changed what 125 cells were priced at, by making 148 existing
+      blocks reachable — that was NOT halted and should have been.
+  - id: 8
+    act: "a mechanical edit across records not individually read"
+    note: >
+      NEW, 2026-10-05. A whole-file replace, a bulk pattern edit, any change
+      whose blast radius is defined by a pattern rather than by a list of
+      records read first. INSIDE the interval if each touched record is named
+      and read. Earned by the six rows corrupted by a `549 -> 553` renumber.
+
+ambiguity: HALT
+ambiguity_note: >
+  An act the agent cannot confidently classify is a HALT, recorded with both
+  readings. Kerr again: if the agent is judged on throughput, a borderline
+  class is one it is tempted to call reversible, so the default removes the
+  temptation rather than trusting the agent to resist it.
+
+# -------------------------------------------------------------- the provisional
+provisional:
+  applies_to: "every act not in halt_classes"
+  requires:
+    - "R1 provenance in the same breath as the figure"
+    - "built in shadow where a lens or a detector is involved"
+    - "listed for the sitting, with its CLASSIFICATION as well as its result"
+  overrulable: "both the resolution AND the classification"
+
+# ------------------------------------------------------------------ the sitting
+# The simulation's finding: the cadence is worth more than any widening of
+# the interval. At S=1 the interval matches full autonomy's progress (174 vs
+# 179); at S=7 with a careless agent it falls to 131 with 45 idle days.
+sitting:
+  cadence_days: AWAITING_RATIFICATION      # recommended 1   (grade D)
+  capacity_K: AWAITING_RATIFICATION        # recommended 8   (grade D)
+  order: "irreversible first, then by age; the rest WAITING BY NAME"
+  basis: >
+    addendum 576: a capped, irreversible-first sitting took items leaking
+    past review from 0.17 to 0 and cut the operator's load 62%.
+  note: >
+    The queue at ratification is 11 operator rulings plus R-1..R-24 plus
+    I49/I50's, so no capacity clears it in one sitting. The remainder must be
+    named, never silently deferred.
+
+# ------------------------------------------------------- when the operator differs
+# TWO KINDS OF OVERTURN, and they are not the same error. This distinction is
+# the agent's recommendation and is the one place it argues for a HARSHER
+# rule on itself than the research proposed.
+overturn:
+  on_resolution:
+    consequence: "none — measured, not punished"
+    basis: >
+      Hussain, 2026-10-06: "I'd rather you learn from your mistakes ...
+      calibrate your ruling like people calibrate strategies in paper".
+      Supported by the estate's own ratified build: `evidence_sizing` exists
+      because capital "STEPS from zero to the full ruled fraction at one
+      count" — a pass/fail budget is that same cliff. And `mc_governance_
+      balance` measured standing harm INSIDE the interval at 0: being wrong
+      there costs rework (2.2 days), not harm.
+    recorded_as: >
+      every ruling carries a PRE-REGISTERED claim per ARCH-06 §25, specific
+      enough to be wrong; the sitting records confirmed / overturned /
+      reclassified; the skill is measured and reads UNMEASURED below 30
+      decisions.
+  on_classification:
+    consequence: "ONE occurrence returns that class to HALT until re-earned"
+    basis: >
+      Being overturned on WHETHER TO ASK is not a skill gap — it is the agent
+      drawing the harm boundary in its own favour, and it is the one error
+      the HALT list cannot catch because the agent applies the list.
+  rejected_alternative:
+    form: "a 10% overturn-rate budget (R-GOV's proposal, grade E)"
+    why: >
+      At 26 rulings per 102 addenda a sitting batch is single digits, so 10%
+      is BELOW ONE ITEM. Addendum 570 ratified exactly this objection when
+      "10% of the window's budget" worked out to 0.67 failures. A count works
+      at small n; a percentage does not. If a rate is wanted it should
+      activate only once a class carries >= 20 decisions, which is the
+      derive-from-counted-buckets shape already ratified for HC-DQ-5b.
+
+# ------------------------------------------------------------- earned authority
+earned_authority:
+  precondition: "the class's record was made in SHADOW"
+  demotion: "the FIRST overturn returns the class to review"
+  basis: >
+    addendum 576 break test B2: graduated authority WITHOUT shadow was the
+    most harmful policy of four — six times plain human-in-the-loop — and is
+    the 737 MAX shape (authority delegated to the regulated party, exercised
+    in production, no shadow, a captured reviewer).
+
+# -------------------------------------------------------------- research grades
+# ONE canonical definition. Notes CITE this; they do not restate it.
+# Measured 2026-10-06: four files restate the scale and two of five grades
+# already differ — grade A gains "or a normative standard" in R-CL61 alone,
+# grade B gains "or vendor-documented", and grade D is USED in live work (the
+# ISUS v3 derivation) and defined in none of the four.
+research_grades:
+  A:
+    is: "peer-reviewed and replicated, OR a published law or normative standard"
+    use: "decide on it"
+    note: "the 'or a standard' clause is NEW — one note already assumed it"
+  B:
+    is: >
+      practitioner-measured but self-published by someone with an interest,
+      which must be NAMED
+    use: "let it shape; never decide"
+  C:
+    is: "marketing, anecdote, or an unsupported claim"
+    use: "never lean on it"
+  D:
+    is: "our own measurement or simulation"
+    use: >
+      decide on it FOR THIS ESTATE ONLY. A grade-D figure is strong evidence
+      about us and NO evidence about the world. This limit is new; D was
+      previously undefined while in use.
+  E:
+    is: "chosen a priori with stated reasoning; nothing measured"
+    use: "use it, mark it PROVISIONAL, and say it is unmeasured"
+
+# ------------------------------------------------------- triangulation checklist
+# ALREADY BUILT AND RATCHETED — pointed at, not restated.
+triangulation:
+  enforced_by: "I43 HC-PROPOSAL-LEGS, tests/test_r24_proposal_legs.py"
+  legs:
+    - "a graded A or B source"
+    - "a measurement on our own stores"
+    - "a simulation"
+    - "an Agreement line saying where the three agree, or why they do not"
+  rule: "three legs sharing one source count as ONE leg"
+
+# ---------------------------------------------------------- break-test lens
+# Items are selected by the KIND of claim. The axis is CLAUDE.md's own five
+# claim rules; no new taxonomy. A FIXED list is not used because Leveson
+# (2011) and the Nimrod Review (grade B) measured that checklist conformance
+# degrades into a tick-box exercise: a list long enough to skim gets skimmed.
+break_test_lens:
+  measured_by: "scripts/mc_breaktest_lens.py over 34 real faults"
+  result: >
+    the claim-type lens caught 86.6% on 6.1 items per fault against a fixed
+    list's 84.1% on 12 — but ONLY above the skim threshold, and it is WORSE
+    than the fixed list above the misclassification threshold.
+  skim_threshold: AWAITING_RATIFICATION    # measured crossover 0.06 (grade D)
+  misclass_threshold: AWAITING_RATIFICATION  # measured 0.20 (grade D)
+  universal_items:        # ALWAYS applied; not skippable; 39.4% alone
+    - "attack the check's own claim"
+    - "include files I did not write"
+    - "vary the world size"
+    - "try the obvious fix and show it is wrong"
+  by_claim:
+    BUILD:
+      - "run it where I did not write the tests"
+      - "reproduce on the unchanged code first"
+      - "walk it on the AST, not on a string"
+    ABSENCE:
+      - "search positively: inventory, then glob, then newest mtime"
+    DOCUMENT:
+      - "read the code, not the document"
+    RULING:
+      - "find the dated entry; never a draft, never chat"
+    DEFECT:
+      - "walk the seven routing steps in order"
+      - "a declared gap bounds an ABSENCE, never a VALUE"
+  recorded_by: "adaptive_apex/research/breaktest_record.py (ARCH-06 §25)"
+  record_note: >
+    PRESCRIBED before the test; PERFORMED after (the gap IS the skim rate);
+    CAUGHT when a fault is found (a catcher outside the prescription IS the
+    misclassification). Both rates read UNMEASURED below 30 observations.
+    The misclassification rate is over DISCOVERED faults and is a LOWER
+    BOUND on the true one.
+
+# ------------------------------------------------------------- the stated gap
+known_gap: >
+  NO INDEPENDENT PARTY VALIDATES THE AGENT'S WORK. SR 11-7's defining
+  feature is absent: the operator is one person and the agent writes its own
+  tests. The only other reader is the concurrent session, which is another
+  instance of the same agent. The SITTING is the whole mitigation, which is
+  why its cadence is worth more than any widening of this interval.
+```
+
+### 4. WHAT RATIFICATION LOOKS LIKE
+
+Four values to fill, one choice to make between the count and the rate form
+in `overturn.rejected_alternative`, and the signature line. **On his word the
+build transcribes §3 into `config/delegation_interval.yaml` and changes
+nothing else**; `I52 HC-GOV-INTERVAL` then reads it and `I57 HC-LENS-RECORD`
+reads the two rates.
+
+RULINGS: one ASKED, drafted verbatim and not taken — `X24`'s file. **Four
+numbers deliberately left unfilled**, because a number the agent supplies for
+its own interval is the agent widening its own interval.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` row `X24` (pointer appended). **No yaml written and
+no code changed.**
+
+## Addendum 601 — L08 `CR-ROW-SHAPE` CAUSED A REGRESSION, the full suite caught it, and repairing it UNCOVERED A SECOND DEFECT THE CRASH HAD BEEN HIDING: the done index now declares a row it cannot grade, and `done_index` reading a BUILT claim out of PROSE is logged as **CL-111** (2026-10-06)
+
+*This is an addendum rather than the dated note it was written as: the note could not be appended under addendum 599 because addendum 600 landed from a concurrent session while it was being written, and a note appended after a later heading reads as belonging to that heading. The locked appender refused it for exactly that reason — `tools/fold_pending/append_note.py`, which re-checks INSIDE the lock, printing* *"ABORTED inside the lock: newest heading is 600, not 599." **It belongs to addendum 599 and corrects nothing in addendum 600.***
+
+**It extends addendum 599**, whose §8 claims the refusal reaches no reader with a shifted value — which is true, and said nothing about what happens to the readers that now RAISE. Section references below (§4, §8) are addendum 599's.
+
+**THE REGRESSION, and it is the blast radius §4 measured and did not audit.**
+§4 recorded that **28 call sites read an issuance's cell BY NAME** and would
+inherit the shift. The build shipped the refusal without walking them. The first
+one is `adaptive_apex/governance/done_index.py`, whose `verify_item` reads
+`cell("Status")` over EVERY issuance — so the five mis-shaped rows in
+`retired-items.md` turned the tool that answers *"what is BUILT"* into an
+exception. `tests/test_done_index.py` went from 4 known failures to **5 ERRORS**
+in the full-suite run: 6,947 passed, 4 failed, 8 skipped, 5 errors. **Measuring
+a blast radius is not auditing it**, and nothing in this fold's own stations
+required me to; that is the gap in the drill, not in the arithmetic.
+
+**THE REPAIR — a fifth verdict state, not a retreat from the refusal.**
+`done_index` now returns **`ROW-UNREADABLE`** for a row whose width differs from
+its header's. It is deliberately **NOT folded into `NOT-CLAIMED`**, and that
+distinction is the whole point: `NOT-CLAIMED` asserts the row's status carries no
+BUILT token, and on a mis-shaped row NOTHING WAS READ, so returning it would be
+the shifted value in a different costume — a verdict presented as a reading when
+there was no reading. `claimed()` excludes it for the same reason it excludes
+`NOT-CLAIMED`, and a new `unreadable()` accessor plus a line in
+`tools/done_index.py` keep it VISIBLE, because otherwise the refusal becomes the
+silence it exists to replace. Pinned by two tests appended to
+`tests/test_register_row_shape.py` (now 12): that the named set equals the
+declared mis-shaped rows the index actually walks, and that such a row is never
+`NOT-CLAIMED`, never counted among the claims, and never smuggled into
+`false_dones()`.
+
+**WHAT THE CRASH WAS HIDING — logged as `CL-111`, with its file and its quote
+(R4's form).** With the index runnable again,
+`test_no_row_in_the_register_is_a_false_done` ran for the first time and reported
+row `I57` `HC-LENS-RECORD` as a FALSE DONE. **The row is not at fault and
+neither is the fold.** Its Status reads *"**OPEN — opened 2026-10-06 (addendum
+597).** `adaptive_apex/research/breaktest_record.py` is BUILT and tested"* — the
+row declares OPEN and the word BUILT describes a MODULE. The defect is at
+`adaptive_apex/governance/done_index.py` line 284, `if BUILT not in status:`
+with `BUILT = "BUILT"` at line 120: **a bare substring test with no guard for a
+status that declares its own state.** A substring is not a reference — the same
+class as both of this fold's own mis-measurements (§4's 124, and L06's reader
+census twice).
+
+**R4 clause (a) applies and is why this is a finding rather than a question:** the
+row says OPEN and the tool says a broken done claim; the contradiction between
+two owners IS the finding.
+
+**WHY CL-111 IS LOGGED AND NOT FOLDED, in the same breath as logging it.**
+Fixing it changes a CHECK's grading rule, and R3's line is that *"Nothing about
+the check may be changed to accommodate the build"*, and never in the same act as
+one. So CL-111 carries **no Seq row and no `CL_DISPOSITION` entry** — which is
+what `tools/id_namespace.py --check CL-111` reports as "logged, not yet folded".
+CL-111 was confirmed free before use (`--check` returned NOTHING ISSUES IT, grep
+found no mention in the repo or the vault, and the concurrent session states it
+holds nothing past CL-110). `UNFOLDED_CL_BASELINE` therefore RISES 87 to **88**,
+which is the one movement that count cannot distinguish from a fold being undone
+— so the FOLDED ratchet is the one that carries the invariant here, and it did
+not move from 23.
+
+**A KNOWN FAILURE IS DECLARED, and it is not this build's.**
+`tests/test_done_index.py::test_no_row_in_the_register_is_a_false_done` stays RED
+until CL-111 is fixed or the third session rewords its own row. **Nobody rewords
+`I57`:** it was opened by addendum 597's X24 work, the words are that session's,
+and the concurrent session (which owns neither) asked explicitly that no one edit
+it on that session's behalf. The known-failure count therefore moves from 4 to 5,
+every one of them attributed. **This is not a regression shipped to fix later:**
+before this commit the test did not fail, it ERRORED, and the change converts an
+opaque crash in an unrelated register into one named, actionable, logged defect.
+
+FILES, in addition to those named above:
+`adaptive_apex/governance/done_index.py` (`ROW_UNREADABLE`, the guard in
+`verify_item`, `unreadable()`, `claimed()` narrowed),
+`tools/done_index.py` (the state printed, never omitted),
+`adaptive_apex/health/benchmark.py` (`CL-111` classed `K00:design`; `CL-107`
+given the comment its neighbours all carry),
+`tests/test_register_row_shape.py` (two tests appended, 10 to 12),
+`tests/test_one_register.py` (the unfolded ratchet raised with its reason),
+`tools/fold_pending/CL111_log_fault.py` (new),
+`tools/fold_pending/append_note.py` (new — appends a dated NOTE under the lock,
+asserting INSIDE the lock that the addendum it belongs under is still the
+newest; a note appended after a later heading landed would silently read as
+belonging to that heading), and in the vault `05-build/open-items.md` (the
+CL-111 log entry only — no Seq row).
+
+*Dated note, 2026-10-06, under addendum 601 — **IT SHIPPED WITHOUT THE TWO
+MANDATORY SEAM LINES AND THE SUITE CAUGHT IT.** Appended rather than corrected in
+place, because the ledger is append-only and the wrong text is the evidence:*
+
+`tests/test_done_index.py::test_every_addendum_from_the_baseline_carries_rulings_and_files`
+went RED on this addendum with *"601: no RULINGS line / 601: no FILES line"*.
+Both were real. There was **no RULINGS line at all** — the block was written as a
+dated note, where that line is not the convention, and converting it to an
+addendum did not add one. And its file list opened `FILES,` with a COMMA, while
+the seam the whole generated done-index reads is `^FILES[.:]` — so a list that
+was present and complete was invisible to the parser, which is this addendum's
+own subject arriving one level up: **a reader matching a literal, and a record
+that looks right to a human and says nothing to the tool.**
+
+Three tests failed on it, not one: the two `done_index` seam tests and
+`tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq`,
+which reads the newest addendum's RULINGS line. **This is the second time today
+the newest-addendum seam has been the thing that checked my work**, and it is why
+the addendum is appended BEFORE the suite rather than after it.
+
+RULINGS: none raised. Addendum 601 raises none and 599 raised none. One item is
+surfaced and NOT taken, as 599 §8 records: the eight bare-pipe rows' own words.
+`CL-111` is LOGGED and deliberately not folded — fixing it changes a check's
+grading rule, which R3 forbids in the same act as a build — so it owes a Seq row
+later and no ruling now.
+
+FILES: exactly those named in addendum 601 above, re-stated here only so the
+seam can find them — `adaptive_apex/governance/done_index.py`,
+`tools/done_index.py`, `adaptive_apex/health/benchmark.py`,
+`tests/test_register_row_shape.py`, `tests/test_one_register.py`,
+`tools/fold_pending/CL111_log_fault.py`, `tools/fold_pending/append_note.py`,
+and in the vault `05-build/open-items.md`. Nothing is added by this note; the
+list is unchanged.
+
+*Dated note, 2026-10-06, under addendum 601 — **THE DECLARED KNOWN FAILURE
+CLEARED BEFORE THE COMMIT, BY THE SECOND EXIT THIS ADDENDUM NAMED. `CL-111` IS
+STILL OPEN AND IS NOW LATENT, WHICH IS A WORSE PLACE FOR IT, NOT A BETTER
+ONE:***
+
+The note above declared `test_no_row_in_the_register_is_a_false_done` RED *"until
+CL-111 is fixed or the third session rewords its own row"*. **That session
+reworded its own row**, which was always its call and nobody else's: row `I57`'s
+Status now reads *"`adaptive_apex/research/breaktest_record.py` EXISTS and is
+tested"* where it read *"is BUILT and tested"*. The row's claim is unchanged; the
+word the grader matches on is gone.
+
+**So the final suite is at the estate's own baseline and nothing is owed:
+6,954 passed, 8 skipped, and the SAME FOUR known failures that stood before this
+cluster** — the addendum-number duplicate space, the fx-per-pair cost isolation,
+the opportunity replay's fifteen-at-detection, and the work-order supersede
+store. The 5 errors this build caused are gone and the known-failure count did
+NOT move from 4. The count stated in the note above, 5, was true when written and
+is superseded by this line.
+
+**`CL-111` IS NOT FIXED AND MUST NOT READ AS FIXED.**
+`adaptive_apex/governance/done_index.py` line 284 still asks
+`if BUILT not in status:` against `BUILT = "BUILT"` at line 120, with no guard for
+a status that declares its own state. Nothing about the grader changed. What
+changed is that no row currently contains the word in prose, so **the defect is
+now LATENT: it will fire again the next time anyone writes "BUILT" descriptively
+in a Status cell, and it will fire as a FALSE DONE on a row that says OPEN.**
+
+**This is the one outcome the fold's own rules warn about** — *"Where a build
+does not move the verdict, that is the finding"* has a mirror here: where a
+GREEN arrives from somewhere other than the fix, the green is not evidence the
+gap closed. Recorded so a future session reading a passing suite does not
+conclude CL-111 was addressed. It is logged, unfolded, and owes a Seq row.
+
+RULINGS: none raised.
+
+FILES: none changed by this note. Row `I57` in vault `05-build/open-items.md` was
+edited by its own session, not by this one.
+
+*Dated note, 2026-10-06, under addendum 601 — **A SECOND FAULT FOUND WHILE
+VERIFYING THIS COMMIT, LOGGED AS `CL-112`. Both faults this cluster logged were
+found by VERIFYING it, not by reading it:***
+
+`tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq`
+went red at the last pre-commit check, asserting
+`b["meta"]["seq"] == a["meta"]["seq"] + 1`. **It is not this build's and it is
+not determinism.** `adaptive_apex/reporting/l_emitter.py`'s `_next_seq` is a
+read-modify-write on ONE shared counter file, and the test requires it to advance
+by exactly one across two builds — so any other emitter advancing it in between
+fails the assertion.
+
+**MEASURED rather than argued, which is the only reason it can be attributed:**
+the test failed three consecutive runs, and the counter was then sampled twice
+**six seconds apart with nothing of this session's running — 30032, then
+30034**. A live emitter advances it about every three seconds. It PASSED in the
+full-suite run minutes earlier, which is the same signature its own comment
+already records: *"the pair flaked four times in four days and passed every time
+it was re-run alone"*. The F25 fix froze the STORES and not the counter.
+
+**The invariant it asserts is one the design explicitly refuses to promise.**
+`_emit_lock_acquire` (C1, 2026-09-19) serialises writers and says so:
+*"on timeout the emit proceeds WITHOUT the lock (a loop is never blocked on
+reporting)"*. No caller ever has exclusive use. And the determinism the test
+exists for is already proven by the byte-identity assertion on the line above it.
+
+**Logged, not fixed, for the same reason as `CL-111`:** the repair is to a CHECK,
+and R3 forbids changing a check inside a build act. `CL-112` was verified free
+before use. `UNFOLDED_CL_BASELINE` therefore reads **89**, raised twice today by
+logging and not once by an undone fold; `FOLDED_CL_BASELINE` stays **23**.
+
+**THE PATTERN, and it is the honest finding of this cluster's verification
+phase:** L08 logged two new faults, `CL-111` and `CL-112`, and **neither was
+found by reading code — both were found by running the verification and asking
+why a red was red.** The crash hid one; a passing full suite hid the other.
+
+RULINGS: none raised.
+
+FILES: `adaptive_apex/health/benchmark.py` (`CL-112` classed `K00:design`),
+`tests/test_one_register.py` (the unfolded ratchet, 88 to 89),
+`tools/fold_pending/CL112_log_fault.py` (new), and in the vault
+`05-build/open-items.md` (the `CL-112` log entry only — no Seq row).
+
+
+## Addendum 602 — `X24 GOV-DELEGATION-INTERVAL` RATIFIED AND TRANSCRIBED: `config/delegation_interval.yaml` is live. **Eight HALT classes, `ambiguity: HALT`, and FOUR OF THE FIVE VALUES MEASURED rather than chosen** — the sitting capacity measured at **K = 4, HALF the agent's guess of 8**, because 4 is the last cap that clears the real 39-item queue with ZERO rubber-stamping (2026-10-06)
+
+### 1. THE RULING, IN TWO ACTS
+
+Hussain, 2026-10-06: **"ratified"** on the text carried verbatim in addendum
+600 §3 — then, asked whether the five outstanding values had been researched,
+**"these 5 figures have been decided via research? yes or no"**. The honest
+answer was **no — three of five**. He then said **"measure K"**, and on the
+result **"okay ratifying all 5 now"**.
+
+**The agent did not fill the blanks itself**, and the reason is in the file:
+a number the agent supplies for its own interval is the agent widening its
+own interval. `ambiguity: HALT` was ratified in the first act, and this was
+the first thing it applied to.
+
+### 2. **K = 4, NOT 8 — THE GUESS WAS DOUBLE**
+
+`scripts/mc_sitting_capacity.py`, 400 worlds per K, over the REAL queue.
+Inputs measured, not assumed: **backlog 39** (11 live operator rows +
+`R-1..R-24`, which the ledger says *"still await Hussain's confirm"*, +
+`I49`/`I50` + `CL-20`), and **lambda = 1.36 operator-rulings per ACTIVE
+day**, counted from the ledger's own `RULINGS:` lines over 2026-09-23..10-06,
+using the **observed bursty day-counts** (0,1,2,1,0,3,0,2,1,4,1) rather than
+a smooth fit — a fit hides the four-item day, and bursts are what a cap
+meets.
+
+      K     mean wait   leaked   queue left
+      1        31.7 d     0.00        82.1   UNSTABLE (K < lambda)
+      2         6.6 d     0.00         0.8
+      3         2.5 d     0.00         0.2
+      4         1.5 d     0.00         0.0   <-- the KNEE
+      5         1.1 d     0.98         0.0
+      8         0.7 d     4.96         0.0   the agent's guess
+     20         0.3 d    21.94         0.0
+
+**K = 4 is the last capacity that clears the queue with zero
+rubber-stamping.** Past it each extra slot buys under a day of waiting and
+starts costing reviews that did not happen — at the guessed 8, about **five
+rulings per run are nodded through**. The knee is stable at 4 across four
+seeds.
+
+  **WAITING DAYS AND LEAKED RULINGS ARE DELIBERATELY NOT COMBINED.** The
+  exchange rate between one rubber-stamped ruling and one day of the agent
+  idle is measured nowhere, and inventing one would smuggle a grade-E number
+  into a grade-D answer. The gate prints the front and names the knee.
+
+  **AND THE CASE FOR A CAP IS PROVEN LOAD-BEARING.**
+  `--plant-no-fatigue` — attention that does not fall with position in the
+  sitting — goes **RED with no knee at all**, so the honest conclusion would
+  become "make K as large as you like". That is addendum 576's own plant 1 in
+  this setting. `--plant-no-backlog` goes RED too: from an empty queue K
+  barely matters at lambda 1.36, and the gate would be answering a question
+  the estate does not have.
+
+### 3. THE FIVE VALUES AS RATIFIED
+
+      sitting.cadence_days                1      grade D, measured (174 vs 179)
+      sitting.capacity_K                  4      grade D, MEASURED (the knee)
+      break_test_lens.skim_threshold      0.06   grade D, measured crossover
+      break_test_lens.misclass_threshold  0.20   grade D, measured crossover
+      overturn.classification_count       1      grade E, PROVISIONAL
+
+**The fifth is marked PROVISIONAL in the file and cannot yet be otherwise:**
+a count of overturns needs sittings to have happened, and none has. It is
+carried under this file's own rule for grade E — *"use it, mark it
+PROVISIONAL, and say it is unmeasured"* — and is re-rulable once a track
+record exists. **The agent's own inconsistency is recorded beside it**: two
+was proposed earlier and one in the draft; one is ratified.
+
+**The 10% overturn-rate budget is REJECTED at ratification**, on this
+estate's own grounds: at 26 rulings per 102 addenda a sitting batch is single
+digits, so 10% is below one item — the 0.67-failure pathology addendum 570
+ratified away eleven days earlier. A count works at small n; a percentage
+does not.
+
+### 4. WHAT THE FILE NOW BINDS
+
+**Eight HALT classes.** Seven from `R-GOV`, plus one EARNED on 2026-10-05: *a
+mechanical edit across records not individually read*. No existing class
+covered the bulk renumber that silently rewrote six of the concurrent
+session's rows, and that was the only real damage of that session.
+
+**Class 7 is ruled WIDER than proposed, and against the agent.** A CORRECTED
+number counts (ISUS v3's 5.285 for 5.0 — correctly halted) and so does a
+NEWLY-REACHED one (`G34` introduced no new number and still changed what 125
+cells were priced at — **not halted, and should have been**).
+
+**Class 1 halts the AUTHORISATION, never the order**, so nothing in the
+execution path waits on a human and latency is untouched — the concern
+Hussain raised, answered in the file's own text.
+
+**`ambiguity: HALT`.** An act the agent cannot confidently classify is a
+halt, recorded with both readings. Kerr 1975: an agent judged on throughput
+is tempted to call a borderline class reversible, so the default removes the
+temptation rather than trusting the agent to resist it.
+
+**One canonical grade scale**, which notes now cite rather than restate —
+and the drift was already real: grade A gained *"or a normative standard"* in
+`R-CL61` alone, grade B gained *"or vendor-documented"*, and **grade D was
+used in live work (the ISUS v3 derivation) and defined in none of the four
+files that restate the scale**.
+
+**And the estate's own weakness is written into its governance file** rather
+than left in a research note: `known_gap` — no independent party validates
+the agent's work, SR 11-7's defining feature is absent, the only other
+reader is another instance of the same agent, and **the sitting is the whole
+mitigation**, which is why its cadence is worth more than any widening of
+the interval.
+
+### 5. THE REGISTER
+
+      X24 GOV-DELEGATION-INTERVAL   BUILT 2026-10-06 — ratified and
+                                    transcribed; four of five values measured
+
+RULINGS: one ratified in two acts and transcribed verbatim. **Nothing here
+was decided by the agent** — the structure is his, the four measured values
+are readings, and the fifth is marked unmeasured rather than passed off as
+research.
+
+FILES. `config/delegation_interval.yaml` (NEW — the transcription of addendum
+600 §3 with the five values filled), `scripts/mc_sitting_capacity.py` (NEW —
+4 invariants, 2 plants, both RED). Vault `05-build/open-items.md` row `X24`.
+**No other code changed.**
+
+
+## Addendum 603 — `X13 GOV-AUDIT` CLOSED by ROUTING, not by auditing: its own sizing was wrong. It claimed *"about 19 need Hussain"* and **measured, almost none do** — **10 of the 18 legacy rows are already carried by a live row on his track**, **#38 was already ruled by `X23`**, and the remaining **7 are engineering's or research's by their own Owner cells** (2026-10-06)
+
+### 1. WHAT WAS ASKED
+
+Hussain, 2026-10-06: **"x13 now"**, then — on the measurement — approval of
+the routing plan.
+
+`X13` read: *"The ~~58~~ **EIGHTEEN** legacy rows need a governance-owned
+audit **(corrected 2026-09-25 — this row SIZED a governance work item off a
+count that was wrong)**; about 19 need Hussain, and compressing an 8KB
+governance row is re-adjudicating it."*
+
+**The row had already been corrected once for sizing itself off a wrong
+count. It was wrong a second time, in the same way.**
+
+### 2. THE MEASUREMENT
+
+Exactly **18** legacy rows exist — bare-numbered, on a 5-column schema
+distinct from the register's 13. The split was measured against all 180 live
+rows' Source cells rather than read off prose:
+
+**TEN ARE ALREADY CARRIED by a live row on Hussain's own track.** Auditing
+them here would be ruling the same question twice:
+
+      #6, #7, #13   ->  X14 GOV-Q7
+      #11, #15,
+      #16, #35      ->  X08 GOV-Q5
+      #21           ->  X01 GOV-Q6
+      #28           ->  X07 GOV-Q1
+      #54           ->  X12 GOV-Q2
+
+**ONE IS ALREADY RULED.** `#38` — *"IBKR requires its own market-data
+subscription … not yet priced or purchased"*, owner **Operator** — was
+decided by `X23 CP-MKTDATA-BUY` on 2026-10-04: **do not buy**. It read as
+uncarried only because `X23`'s Source cites addenda 410/471/512 rather than
+legacy 38. Same subject, already decided.
+
+**SEVEN BELONG TO ENGINEERING OR RESEARCH, and their own Owner cells said
+so** while they sat on the operator's track where nobody works them:
+
+      engineering   #3   cost decomposition beyond the measured taker figure
+                    #9   nothing guarantees InstrumentSpec.venue and the
+                         market event's venue agree
+                    #23  the BTC archive is missing ALL of November 2025
+                    #30  decisions.jsonl has no id or timestamp and trade_id
+                         collides to ONE value across 12,513 records
+                    #43  traded_universe is a second place instruments are
+                         named, alongside the eligibility registry
+      research      #4   history span and mean pairwise correlation —
+                         decides whether Stage 3 is reachable
+                    #8   no decision dated before 2026-05-31 can be priced
+                         at all, the registry's first effective_from
+
+  **TWO OF THE SEVEN ARE LIVE DEFECTS, NOT OPEN QUESTIONS**, and are flagged
+  as such on their rows rather than routed quietly: **#23** means any
+  committed run on the BTC series is using a series with a one-month hole,
+  and **#30** means nothing downstream can tell two trades apart.
+
+### 3. **THE METHOD WAS THE ROW'S OWN WARNING**
+
+> *"compressing an 8KB governance row is re-adjudicating it"*
+
+So **not one `Item` cell was touched**, and that is asserted rather than
+intended: the script compares each Item byte-for-byte before and after, and
+the whole edit refuses unless exactly the 18 intended lines changed. Only
+dispositions and owners were written.
+
+**And nothing was answered.** The ten subsumed rows remain OPEN on their
+carriers — `X07`, `X08`, `X12`, `X14`, `X01` — all of which are Hussain's.
+Routing is not resolving.
+
+### 4. WHY THIS WAS A ROUTING QUESTION AND NOT AN AUDIT
+
+An audit of eighteen 1–3KB governance rows is a day of the operator's
+reading. **What the rows actually needed was a disposition on their SHAPE:**
+that the ten are duplicates of live rows, and that seven are not his. The
+audit never had to happen; the sizing is what made it look as though it did.
+
+  **AND THE ROW IS THE SECOND INSTANCE OF ITS OWN DEFECT.** It was corrected
+  on 2026-09-25 for sizing a governance work item off a wrong count (58 ->
+  18). The count was then right and the OWNERSHIP was wrong, which produced
+  the same error one layer out: a work item sized off something nobody had
+  measured.
+
+### 5. THE REGISTER
+
+      X13 GOV-AUDIT   CLOSED 2026-10-06 — a routing disposition
+      18 legacy rows  10 SUBSUMED (carrier named), 1 ANSWERED, 7 RE-ROUTED
+      X14 GOV-Q7      its "waits on X13" blocker is discharged
+
+RULINGS: one disposition taken under the plan Hussain approved. **Nothing
+was summarised, merged, compressed or answered** — the ten subsumed
+questions stay open on their carriers, which are his.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (18 legacy rows' Status or Owner cells, and the
+`X13` row). **Every legacy Item cell is byte-identical. No code changed.**
+
+
+## Addendum 604 — the seven re-routed legacy rows FOLDED, each re-measured against the code first: **two of them have had their OWN revisit trigger fire unnoticed** (#9's second Kraken instrument arrived on 2026-08-20; #43's traded universe grew past one), **#30 is stale by 94x** (133 records recorded, 12,513 measured), and **#3 is SUBSUMED rather than folded** because folding it would recreate the duplication `X13` had just removed (2026-10-06)
+
+### 1. WHAT WAS ASKED
+
+Hussain, 2026-10-06: **"fold them in the register. make sure they're all well
+researched and get folded in properly with no gaps left"**, on the seven rows
+`X13` re-routed to engineering and research (addendum 603).
+
+**Every claim was CHECKED AGAINST THE CODE, not carried over from the row's
+prose.** Legacy #21 is the precedent for why: its first clause — *"ETH is not
+Sharia-screened"* — was false when read against `crypto_screening` (addendum
+562 §5). A fold that trusts the prose propagates whatever has gone stale.
+
+### 2. SIX FOLDED, ONE SUBSUMED
+
+      legacy  ->  Seq   id                        workstream       tier
+         #4   ->  Z3    M14-BREADTH-RESTATED      m14-stage-1       3
+         #8   ->  G39   CP-PRICEABLE-SPAN         cost-and-paper    3
+         #9   ->  H2    CP-VENUE-IDENTITY         live-plumbing     2
+        #23   ->  D9    HC-DQ-BTC-NOV2025         data-quality      2
+        #30   ->  D10   HC-DQ-DECISION-KEY        data-quality      2
+        #43   ->  G40   CP-UNIVERSE-TWO-SOURCES   cost-and-paper    2
+         #3   ->  SUBSUMED by `Y07 CP-POSTONLY`
+
+**#3 was NOT folded, deliberately.** Half of it is already answered — the
+cost DECOMPOSITION exists and resolves seven components (commission,
+spread_cost, slippage, market_impact, transaction_tax, fx_conversion,
+custody_platform) — and what survives is the maker path, which `Y07` carries
+precisely: fill, time-to-fill and markout measured to grade D on 2026-10-01
+*without* an order, with cancel and timeout still needing a live resting
+order. **Folding it would have recreated exactly the duplication `X13` had
+just removed**, one addendum earlier.
+
+### 3. **TWO ROWS' OWN TRIGGERS HAD FIRED AND NOBODY NOTICED**
+
+**#9 → `H2`.** Recorded as *"a named hard blocker on any second instrument on
+Kraken"*. Measured today: `config/system.yaml`'s `traded_universe` is
+**['BTC-USD', 'XRP-USD'] — both Kraken spot**, expanded 2026-08-20. **The
+blocker it warned about became live 47 days ago.** And the defect itself is
+confirmed for the third time: `compliance/universe.py` still carries **zero
+`__post_init__`**, so compliance resolves eligibility against the
+INSTRUMENT's venue while cost resolves against the MARKET EVENT's venue —
+two independently-set values, equal only by coincidence.
+
+**#43 → `G40`.** Its own words: *"revisit before the traded universe grows
+past one instrument."* It has grown to two. The condition the row was carried
+under has expired, and addendum 399 separately measured `traded_universe`
+carrying **40 references**, so this is not one call site to re-point.
+
+### 4. ONE ROW IS STALE BY 94x, AND THE DEFECT IS WORSE THAN RECORDED
+
+**#30 → `D10`.** The row recorded **133 records**;
+`artifacts/live/decisions.jsonl` now holds **12,513** — and the identifier
+fields are **still entirely absent**: no `id`, `uuid`, `run_id`, `seq`, `ts`
+or `timestamp`, and `trade_id` is not on this store at all. So nothing
+downstream can order, deduplicate or distinguish 12,513 decisions, and any
+trade-level count or timing read from these files is unsound. It blocks the
+counterparty-act pointer **DR03** deferred, which states no field name is to
+be invented until a real per-record key exists — so the key comes first.
+
+### 5. ONE ROW RE-MEASURED AND STILL BROKEN 69 DAYS ON
+
+**#23 → `D9`.** `data/BTCUSDT_1d_full.csv`: 3,180 bars spanning 2017-08 to
+2026-05, with **2025-11 carrying ZERO bars against 31 in October and 31 in
+December** — exactly the single interior gap recorded on 2026-07-29,
+unrepaired. `STRATEGY_HISTORY.md` §8 names this repair by name and states
+that **"a series that fails integrity is not used"**. It is also `Z3`'s
+input, because M0's correlation-breadth measurement ran on this series.
+
+### 6. ONE ROW'S ANSWER STANDS WHILE ITS PREMISE MOVED
+
+**#4 → `Z3`.** M0's figures hold — years-to-evidence **67.7 / 30.1 / 10.8 /
+4.2** at Sharpe 0.2 / 0.3 / 0.5 / 0.8 — but they were computed
+*"ring-fenced, single-instrument (n=1, effective breadth forced to 1.00)"*,
+and the hunted universe is now **1,276 entries** with `traded_universe` at
+**2**. **And breadth is no longer forced:** `runtime/universe_state.py`
+carries `effective_breadth` as Optional *"and that is load-bearing"*, with a
+materiality threshold and a minimum. So the row is a RE-MEASUREMENT, not a
+build — and the honest prediction, recorded in its done-when, is that at n=2
+with both members Kraken spot the figures may barely move, **which is itself
+the finding**.
+
+### 7. ONE ROW CONFIRMED EXACTLY
+
+**#8 → `G39`.** The registry now holds **16 schedules** and its earliest
+`effective_from` is **still 2026-05-31**, while the BTC archive runs from
+2017-08 — so roughly **8.8 years of history cannot be costed at all**. The
+bitemporal registry refuses it rather than guessing, which is correct and is
+the whole point of the row. Kept distinct from `Z3`: that asks whether the
+history is STATISTICALLY enough, this whether it can be COSTED at all.
+
+### 8. NO GAPS — WHAT "PROPERLY" REQUIRED
+
+Each folded row carries all thirteen columns with a real done-when, and none
+is a restatement of the row's title:
+
+* `Z3` — the breadth is STATED beside the figures; the n=1 figures are
+  struck, not deleted; and a non-result is recorded as the result.
+* `G39` — the priced span is a figure beside the available span, and
+  extending a schedule backwards is **a HALT class** under
+  `config/delegation_interval.yaml` (any number a decision path newly reads).
+* `H2` — a venue disagreement is REFUSED at the boundary, naming both
+  venues, and the check is WIRED rather than injectable (the `CP-RECON`
+  defect).
+* `D9` — the runs that used the holed series are NAMED, because a repair
+  that does not say what it invalidates is one nobody can audit.
+* `D10` — the key is the DATA's own, never the wall clock; the 12,513
+  existing records are back-filled or declared unkeyable BY NAME; and a
+  count is refused rather than returned while the key is absent.
+* `G40` — one source, or a CHECK that fails when the two disagree; never one
+  silently deferring to the other; and the 40 references swept, not sampled.
+
+**Three ids were renamed before the fold stood:** `M0-`, `DQ-` and a second
+`DQ-` are not declared namespaces (`tools/id_namespace.py` knows CL, CP, CPB,
+CR, GOV, HC, LEG, M14, REG, RET), and `test_only_one_site_is_open_for_issuance`
+refused them — *"a register row citing a fault must cite something"*. They
+became `M14-BREADTH-RESTATED`, `HC-DQ-BTC-NOV2025` and
+`HC-DQ-DECISION-KEY`. **The check was right and nothing about it moved.**
+
+**And no legacy `Item` cell was touched**, asserted byte-for-byte as in
+addendum 603 — the fold writes new rows and dispositions, never a rewrite of
+what the legacy row said.
+
+### 9. THE REGISTER
+
+      Z3  M14-BREADTH-RESTATED     OPEN, research      m14-stage-1  t3
+      G39 CP-PRICEABLE-SPAN        OPEN, research      cost/paper   t3
+      H2  CP-VENUE-IDENTITY        OPEN, engineering   live-plumb   t2
+      D9  HC-DQ-BTC-NOV2025        OPEN, engineering   data-qual    t2
+      D10 HC-DQ-DECISION-KEY       OPEN, engineering   data-qual    t2
+      G40 CP-UNIVERSE-TWO-SOURCES  OPEN, engineering   cost/paper   t2
+      legacy #3                    SUBSUMED by Y07
+
+RULINGS: none raised. Four of the seven were re-measured as still true, two
+had their own trigger fire, one was stale by 94x, and one was subsumed rather
+than duplicated.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (six rows added, legacy #3's Status). **No code
+changed.**

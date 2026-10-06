@@ -37,7 +37,7 @@ if str(REPO_ROOT) not in sys.path:                             # pragma: no cove
 
 from adaptive_apex.governance.done_index import (               # noqa: E402
     BUILT_AND_VERIFIED, CLAIMED_NOT_VERIFIED, CLAIMED_UNCOMMITTED,
-    NOT_CLAIMED, build_done_index, claimed, false_dones,
+    NOT_CLAIMED, ROW_UNREADABLE, build_done_index, claimed, false_dones,
 )
 
 
@@ -82,8 +82,11 @@ def main(argv=None) -> int:
         tally[v.state] = tally.get(v.state, 0) + 1
     print("DONE INDEX — generated, never hand-maintained\n" + "=" * 72)
     print(f"  rows read              {len(verdicts)}")
+    # ROW_UNREADABLE last and never omitted: a row the index cannot grade is
+    # printed as such (L08 / CL-107), because leaving it out of the listing is
+    # the silence the refusal exists to replace.
     for state in (BUILT_AND_VERIFIED, CLAIMED_UNCOMMITTED,
-                  CLAIMED_NOT_VERIFIED, NOT_CLAIMED):
+                  CLAIMED_NOT_VERIFIED, NOT_CLAIMED, ROW_UNREADABLE):
         print(f"  {state:22s} {tally.get(state, 0)}")
     print("\nCLAIMED:")
     for v in sorted(claimed(verdicts), key=lambda v: v.item):

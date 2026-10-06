@@ -302,6 +302,16 @@ QUALIFIED = re.compile(r"^(REG|CPB|CP|HC|M14|GOV|LEG|RET|CR|CL)-(.+)$")
 BARE_LOCAL = re.compile(r"^\d{1,3}[a-z]?$")
 
 
+class RowShapeUnknown(Exception):
+    """A row whose width differs from its header's: no cell can be located.
+
+    L08 `CR-ROW-SHAPE` (fault CL-107). Raised by `Issuance.cell` rather than
+    returning a value from a shifted index. The sibling of
+    `RegisterShapeChanged` one level down: that one says the TABLE is not the
+    shape declared, this one says a ROW is not.
+    """
+
+
 class RegisterShapeChanged(RuntimeError):
     """A declared issuance site no longer parses.
 
@@ -731,7 +741,35 @@ CL_DISPOSITION: dict = {
     "105": "GOV-DELEGATION-INTERVAL",
     # constants claiming values their cited owners do not state; R-EST-9 names two rulings (addendum 594)
     "106": "HC-ARCH-DRIFT",
+    # L08 - a register row with an extra delimiter is read with its columns
+    # shifted; logged by the fold's own station 2 being misled by it (addendum 599)
+    "107": "CR-ROW-SHAPE",
+    # three of the checker's own detectors raise false alarms (blind reads, addendum 598)
+    "108": "HC-DETECTOR-REPAIR",
+    "109": "HC-DETECTOR-REPAIR",
+    "110": "HC-DETECTOR-REPAIR",
 }
+
+
+#: ROWS KNOWN TO BE MIS-SHAPED, and it may only SHRINK.
+#:
+#: L08 `CR-ROW-SHAPE` (fault CL-107). Each of these carries a BARE `|` inside a
+#: cell — absolute-value notation such as `|ρ₁|` or `|δ̂|` — which no reader can
+#: tell from a column separator, so `Issuance.cell` refuses them. They are
+#: declared here rather than repaired because the fold's own line is *"You never
+#: write: a fault row's existing words"*: the repair is one escaped character in
+#: a cell whose words are not engineering's.
+#:
+#: MEASURED 2026-10-06 from the registers themselves, never typed:
+#: `scripts/measure_register_row_shape.py`. `tests/test_register_row_shape.py`
+#: holds this equal to what the files contain, in BOTH directions — a tenth
+#: mis-shaped row fails, and so does an excuse for a row that is no longer
+#: mis-shaped. **CL-28 is deliberately absent:** it was correctly escaped all
+#: along and the escape-aware `_cells` reads it, so it needs no excuse.
+MISSHAPED_ROWS: tuple = (
+    "CL-15", "CL-76", "CL-77",                      # the fault log
+    "CP-G1", "CP-G2", "CP-Q3", "CP-Q4", "REG-42",   # retired-items.md
+)
 
 
 @dataclass(frozen=True)
@@ -753,6 +791,11 @@ class Issuance:
     qualified_at_source: bool
     site_key: str
     cells: tuple = ()           # the whole row, for a table site
+    #: Does this row have exactly as many cells as its site's header declares?
+    #: L08 `CR-ROW-SHAPE` (fault CL-107). False means a cell cannot be located
+    #: at all — not that it is empty — and `cell()` refuses rather than
+    #: returning whatever a shifted index lands on.
+    shape_ok: bool = True
 
     def cell(self, column: str) -> str:
         """One cell of this row, by its HEADER NAME rather than its index.
@@ -761,10 +804,30 @@ class Issuance:
         it read the id from position 1, which is the position in a table
         schema the live register stopped using. A name survives a column
         being inserted; an index does not.
+
+        **AND A NAME DOES NOT SURVIVE A ROW GAINING A DELIMITER** — L08, fault
+        CL-107. If this row's width differs from its header's, the mapping from
+        name to cell is undefined and this RAISES. It does not return `""`:
+        an empty string is a value, and a caller cannot tell it from a cell
+        that is genuinely blank. The row is still in the index and still
+        reports its id (`shape_ok` is False), so the fault is visible rather
+        than silently served or silently dropped.
+
+        The posture is this module's own, one level down: `_parse_table_site`
+        already raises `RegisterShapeChanged` when a declared header is absent,
+        because *"A parser that silently finds nothing would report zero
+        collisions and read as a pass."*
         """
         site = SITE_BY_KEY.get(self.site_key)
         if site is None or not site.header or not self.cells:
             return ""
+        if not self.shape_ok:
+            raise RowShapeUnknown(
+                f"{self.register}:{self.line} ({self.qualified}): the row has "
+                f"{len(self.cells)} cells and its header declares "
+                f"{len(site.header)}, so column {column!r} cannot be located. "
+                f"A literal pipe inside a cell must be written `\\|`. Read the "
+                f"row by hand; nothing can read it for you.")
         try:
             i = site.header.index(column)
         except ValueError:
@@ -780,7 +843,43 @@ STRUCK = re.compile(r"^~~(.*?)~~$")
 
 
 def _cells(line: str) -> list:
-    return [c.strip() for c in line.strip().strip("|").split("|")]
+    r"""One row's cells, splitting on UNESCAPED pipes only.
+
+    L08 `CR-ROW-SHAPE` (2026-10-06, fault CL-107). ~~`line.strip().strip("|")
+    .split("|")`~~ — struck. A markdown table escapes a literal pipe as `\|`,
+    and the old split honoured no escape, so a correctly written row was torn
+    into too many cells and every column after the break was read from the
+    wrong place. Measured: of nine mis-shaped rows across the registers, ONE
+    (`CL-28`) was correctly escaped and still mis-parsed, with 5 of its 10
+    columns wrong — its `Status` read `—` where the row says `OPEN`.
+
+    This fixes that one. The other eight carry a BARE `|` (absolute-value
+    notation: `|ρ₁|`, `|δ̂|`), which no reader can disambiguate from a column
+    separator — those are refused by `cell()` rather than guessed at, because
+    "repair it and carry on" is RFC 9413 §4.1's *"pathological feedback
+    cycle"* with this register as the protocol.
+    """
+    s = line.strip()
+    if s.startswith("|"):
+        s = s[1:]
+    if s.endswith("|"):
+        s = s[:-1]
+    out: list = []
+    cur: list = []
+    k = 0
+    while k < len(s):
+        if s[k] == "\\" and k + 1 < len(s) and s[k + 1] == "|":
+            cur.append("|")
+            k += 2
+        elif s[k] == "|":
+            out.append("".join(cur).strip())
+            cur = []
+            k += 1
+        else:
+            cur.append(s[k])
+            k += 1
+    out.append("".join(cur).strip())
+    return out
 
 
 def _is_rule_row(line: str) -> bool:
@@ -872,7 +971,8 @@ def _parse_table_site(text: str, site: Site) -> list:
                     out.append(Issuance(qualified, prefix, local,
                                         site.register, n + 1, state,
                                         body[:180], at_source, site.key,
-                                        tuple(cells)))
+                                        tuple(cells),
+                                        len(cells) == len(site.header)))
             n += 1
     if not found_header:
         raise RegisterShapeChanged(

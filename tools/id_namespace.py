@@ -81,6 +81,16 @@ def cmd_check(index, token: str) -> int:
               f"   written as {i.local!r}"
               f"{'' if i.qualified_at_source else '  (BARE at source)'}")
         print(f"      {i.text}")
+        # L08 `CR-ROW-SHAPE` (fault CL-107): a row whose width differs from its
+        # header's cannot have any cell located, and this is the surface where a
+        # human would otherwise be misled. CL-76 and CL-77 each read `**YES**`
+        # in Needs-a-ruling and the fold's own clustering listing showed them as
+        # needing none.
+        if not getattr(i, "shape_ok", True):
+            print("      !! MIS-SHAPED ROW: a bare `|` inside a cell (write it "
+                  "`\\|`). No column after the break can be located, so every "
+                  "field below the id is UNREADABLE by any tool — read the row "
+                  "in the file by hand. Declared in id_registry.MISSHAPED_ROWS.")
         if i.prefix == "CL":
             d = CL_DISPOSITION.get(i.local)
             if d is None:

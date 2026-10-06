@@ -198,6 +198,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-104": "K00:design",  # the checker's own unvetted component list: a detector of unknown precision
     "CL-105": "K00:design",  # the sitting's reader cannot see self-resolutions: a routing rule, no store to plant in
     "CL-106": "K00:design",  # provenance a constant claims from an owner that does not carry it: source text, no store
+    "CL-107": "K00:design",  # a register row read with its columns shifted: the parser's own grammar, no store
+    "CL-108": "K00:design",  # the fix loop's detector matches a gap class by prefix: a matching rule, no store
+    "CL-109": "K00:design",  # an analyzer whose key merges distinct trials: a detector's key, no store to plant in
+    "CL-110": "K00:design",  # the append-only monitor's byte-prefix rule: a comparison rule, no store
+    "CL-111": "K00:design",  # a grader that finds its BUILT token in prose: a matching rule, no store
+    "CL-112": "K00:design",  # a check asserting exclusive use of a shared counter: a test's own assumption, no store
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

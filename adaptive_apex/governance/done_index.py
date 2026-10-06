@@ -151,6 +151,24 @@ CLAIMED_UNCOMMITTED = "CLAIMED-UNCOMMITTED"
 CLAIMED_NOT_VERIFIED = "CLAIMED-NOT-VERIFIED"
 NOT_CLAIMED = "NOT-CLAIMED"
 
+#: **A FIFTH STATE, AND THE SUITE FOUND IT RATHER THAN THE DESIGN.** L08
+#: (fault CL-107) made `Issuance.cell` RAISE on a row whose width differs from
+#: its header's, instead of serving a value read from the wrong column. This
+#: module reads `cell("Status")` over EVERY issuance, so five mis-shaped rows in
+#: `retired-items.md` turned the whole index into an exception — a tool that
+#: answers *"what is BUILT"* returning nothing at all. The fold measured a blast
+#: radius of 28 call sites by name and shipped the refusal without auditing
+#: them; this is the first of those sites, and the full-suite run is what caught
+#: it.
+#:
+#: **IT IS NOT `NOT_CLAIMED`, and that distinction is the whole point.**
+#: `NOT_CLAIMED` asserts something about the row's content — that its status
+#: column carries no BUILT token. On a mis-shaped row NOTHING was read, so
+#: claiming that would be the shifted value in a different costume: a verdict
+#: presented as a reading when there was no reading. The row is reported,
+#: by name, as a row this tool cannot grade.
+ROW_UNREADABLE = "ROW-UNREADABLE"
+
 
 @dataclass(frozen=True)
 class DoneVerdict:
@@ -250,6 +268,16 @@ def _commit_touches(commit: str, files: tuple) -> Optional[str]:
 
 
 def verify_item(issuance, ledger: str) -> DoneVerdict:
+    # L08 / CL-107: ask BEFORE reading. A row whose columns cannot be located
+    # has no Status cell to fetch, and `cell()` raises rather than guess.
+    if not getattr(issuance, "shape_ok", True):
+        return DoneVerdict(
+            issuance.qualified, ROW_UNREADABLE, None, (), (), None,
+            "this row's width differs from its header's, so no column can be "
+            "located and NOTHING was read — not a reading that it is "
+            "unclaimed. A literal pipe inside a cell must be written `\\|`; "
+            "the row is declared in id_registry.MISSHAPED_ROWS",
+            issuance.register, issuance.line)
     status = issuance.cell("Status") or issuance.cell("State")
     row = " ".join(issuance.cells) if issuance.cells else issuance.text
 
@@ -325,7 +353,20 @@ def build_done_index(vault: Optional[Path] = None,
 
 
 def claimed(verdicts) -> tuple:
-    return tuple(v for v in verdicts if v.state != NOT_CLAIMED)
+    # ROW_UNREADABLE is excluded for the same reason NOT_CLAIMED is, and NOT by
+    # being folded into it: this tool does not know whether such a row claims
+    # anything. `unreadable()` below is how it stays visible instead of silent.
+    return tuple(v for v in verdicts
+                 if v.state not in (NOT_CLAIMED, ROW_UNREADABLE))
+
+
+def unreadable(verdicts) -> tuple:
+    """The rows this tool refuses to grade, by name.
+
+    Without this accessor the refusal would be a silence, and the estate's own
+    line on that is *"not graded is a condition, not a silence"*.
+    """
+    return tuple(v for v in verdicts if v.state == ROW_UNREADABLE)
 
 
 def uncommitted(verdicts) -> tuple:

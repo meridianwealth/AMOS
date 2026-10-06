@@ -301,10 +301,29 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: of the two, because logging a fault leaves it alone and undoing a fold
 #: lowers it. Nothing is weakened; the second is strictly stronger for the case
 #: the first was written for.
-UNFOLDED_CL_BASELINE = 87   # lowered by the L07 fold of CL-80 and CL-81 (2026-10-06)
+#: MEASURED 2026-10-06 after the L08 fold, and it is UNCHANGED at 87 for a
+#: reason rather than by not looking: four faults were logged that day
+#: (CL-107 by the L08 cluster, CL-108..110 by the concurrent session) and all
+#: four were folded in the SAME act, so each entered both sets at once and
+#: neither side of the ratchet moved. A logged-and-folded fault is invisible
+#: to this count; the FOLDED count below is what sees it.
+UNFOLDED_CL_BASELINE = 89   # RAISED 2026-10-06 by the LOGGING of CL-111
+#: and CL-112 (a determinism check asserting exclusive use of a shared
+#: counter), both found while VERIFYING this cluster rather than by
+#: reading, and both logged-not-folded because each repairs a CHECK,
+#: which is the one thing this count cannot tell from the defect it exists
+#: for, as the note above already says: a fault logged and a fold undone
+#: both raise it. CL-111 (done_index grading a BUILT claim out of prose) is
+#: logged and deliberately NOT folded, because its fix changes a CHECK's
+#: grading rule and R3 forbids that in the same act as a build. The FOLDED
+#: count below is the ratchet that would have caught an undone fold here,
+#: and it did not move.
 
 #: The folded count may only RISE. Raised by a fold, never by a logged fault.
-FOLDED_CL_BASELINE = 19   # raised by the L07 fold of CL-80 and CL-81 (2026-10-06); 17 of them pre-date it
+FOLDED_CL_BASELINE = 23   # MEASURED 2026-10-06: raised by the L08 fold of
+#: CL-107 and by the concurrent session's CL-108..110 (HC-DETECTOR-REPAIR),
+#: which that session asked be counted here so the two commits do not fight
+#: over one literal. 19 of the 23 pre-date today.
 
 
 def _cl(index):

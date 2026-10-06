@@ -28,6 +28,23 @@ import argparse
 import sys
 from pathlib import Path
 
+#: **The ledger carries mathematics and Windows stdout does not.** Verifying
+#: addendum 599 resolved 36 of 52 quoted spans and then died printing one of
+#: them: `UnicodeEncodeError: 'charmap' codec can't encode character
+#: '−'` — the MINUS SIGN in a register row's `window mean - p0`, under
+#: the cp1252 console codepage. So the gate CLAUDE.md names for *"checks an
+#: addendum's citations before it is committed"* refused to finish on an
+#: addendum whose citations were sound, and the verdict was unobtainable at
+#: the command line. Fixed exactly as `tools/id_namespace.py` already fixes
+#: the same defect, with its reasoning: the text printed is the ledger's own,
+#: and a replacement character is an honest rendering where dropping the line
+#: would be a silent omission. Found 2026-10-06 by the L08 fold.
+for _stream in (sys.stdout, sys.stderr):                       # pragma: no cover
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, OSError, ValueError):
+        pass
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:                             # pragma: no cover
     sys.path.insert(0, str(REPO_ROOT))
