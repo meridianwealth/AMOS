@@ -373,11 +373,15 @@ UNFOLDED_CL_BASELINE = 88   # LOWERED 2026-10-06 by the L09 fold (addendum
 #: correctly or refuses in a way a human must look at. That is the CRDT
 #: property surviving to the text layer, and it is the property worth having.
 #:
-#: **The measured refinement, available and NOT taken here:** grouping the ids
-#: by cluster key spreads concurrent folds across the file and merges cleanly
-#: for sessions on different clusters, which is the common case. It is a
-#: better form and it is recorded rather than adopted, because changing the
-#: shape twice in one act is how a check stops being trustworthy.
+#: **The measured refinement, available and NOT taken here — WITH ITS
+#: CAVEAT, because the caveat matters more than the refinement.** Grouping the
+#: ids by cluster key merges cleanly (exit 0, both folds present) for two
+#: sessions in DIFFERENT clusters, and goes to exit 1 for two whose cluster
+#: keys sort ADJACENT — the fifth measured row above. **So it is not "better"
+#: unconditionally: it moves the conflict from ALWAYS to SOMETIMES, and never
+#: reintroduces a silent loss.** Recorded rather than adopted because changing
+#: the shape twice in one act is how a check stops being trustworthy. Whoever
+#: takes it should take this sentence with it.
 #:
 #: **It may only GROW.** Adding the ids your cluster folded is the whole act;
 #: nothing is ever removed. A RETIREMENT — a fault row leaving the active set,

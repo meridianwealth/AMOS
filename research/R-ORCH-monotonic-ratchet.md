@@ -3,6 +3,15 @@
 *Orchestration research, 2026-10-06. For the parallel-fold programme (addendum
 610) and the simulation `scripts/mc_orchestration.py`.*
 
+**THE RESULT, IN ONE SENTENCE** (the `fx` session's formulation, adopted
+because it is sharper than my own): *a G-Set's merge is correct at the VALUE
+layer, and the text layer either reproduces that correctness or refuses. What
+it can never do is produce a different, plausible value — which is precisely
+what the count does.* Both of us first argued for "no conflicts", which
+optimises for the thing that does not matter: **a clean merge that is wrong is
+strictly worse than a conflict, because a conflict has a human in the loop by
+construction.**
+
 **The gap, named before the build (R3).** Two literals in
 `tests/test_one_register.py` — `FOLDED_CL_BASELINE` and
 `UNFOLDED_CL_BASELINE` — are COUNTS of the fault register that every fold must
@@ -142,6 +151,16 @@ equivalent on throughput.
 * **Touching `tools/fold_pending/`'s 9 duplicate scripts.** Real duplication,
   but its own cluster — and `stage_slice.py` is fault CL-103, which belongs to
   `F21-GOVERNANCE-TOOLING` and repairs a CHECK, so R3 forbids it riding along.
+* **The cluster-keyed grouping, and the caveat matters more than the
+  refinement.** Measured: it merges cleanly (exit 0, both folds present) for
+  two sessions in DIFFERENT clusters, and **exit 1 for two whose cluster keys
+  sort adjacent** — the fifth row of leg 3's merge table. So it is NOT "the
+  better form" unconditionally, and the `fx` session is right to insist the
+  file say so before someone takes it as settled. **The honest summary:
+  grouping moves the conflict from ALWAYS to SOMETIMES, and never
+  reintroduces a silent loss.** Better for the common case, identical for the
+  contended one.
+
 * **Removing the unfolded ratchet.** Its job — catching a fault that is logged
   and never clustered — is already done better by `tools/fold_clusters.py
   --check`, which names the id. Saying so is a finding; retiring the literal is
