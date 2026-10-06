@@ -71582,3 +71582,221 @@ FILES. New: `adaptive_apex/health/cited_values.py`, `tests/test_cited_values.py`
 `adaptive_apex/governance/id_registry.py` (CL-106 -> HC-ARCH-DRIFT),
 `tests/test_one_register.py` (folded baseline 17), `amos_health_checker_v10.yaml`,
 `CLAUDE.md` (one dated pointer). Register: I51 BUILT; CL-106 filed.
+
+## Addendum 595 — THE FAULT-LOG FOLD'S SEVENTH CLUSTER, L07 `CR-SPAWN-PROVENANCE` (CL-80, CL-81): the loop built a record carrying each family's true tier and its own hypothesis, then froze a literal that contradicted it three lines later — and **a RULING redirected the fix away from where both rows point** (2026-10-06)
+
+### 0. THE CLUSTER, chosen at station 2 from the measured shape of the log
+
+87 unfolded rows on this date. `loop_background.py` is named by **34** of them,
+which the VIEW has said since L01 cannot be one cluster; it splits by the gap
+each row names, not by the module. Inside it, CL-80 and CL-81 name ONE gap at
+ONE site — the spawn call's provenance arguments — and both read
+`Needs a ruling: no`. `tools/rulings_tickets.py`: no open ticket.
+
+**CL-43 was in this cluster at station 2 and was EXCLUDED at step 6**, on a
+constraint found rather than assumed — §5.
+
+### 1. STATION 1 — both rows RESTATED, and this is seven for seven clusters
+
+`scripts/measure_spawn_provenance.py`, artefact
+`artifacts/measure_spawn_provenance.json`.
+
+| claim | the row says | MEASURED 2026-10-06 |
+|---|---|---|
+| CL-80, frozen tier | 18,598 of 18,598 `known_known` | **38,540 of 38,540**, and `origin` is `mechanism-cited` on all 38,540 |
+| CL-81, the Faber citation | 11,328 of 18,598 | **23,406 of 38,540** |
+| CL-81's split, *"not re-derived by hand"* | 6,672 on shapes other than `ma_cross` | **13,924** — stretch 7,394, breakout 4,094, oscillator_extreme 2,436 |
+
+Both counts roughly doubled with the store; **both claims' SHAPE is exactly
+confirmed** (100% of frozen records read one tier); and the half CL-81
+explicitly declined to derive is now derived and is **more than twice its
+estimate**.
+
+**A FIELD GREP OVER THE STORE THE ROW NAMES FINDS NOTHING.** CL-80 cites
+`kc4_pool.jsonl` for a `tier` count; that store has 164,672 rows, one key-shape,
+and **no `tier` key at all**. The tier reaches disk only as PROSE, inside the
+Trial's single `basis` string:
+
+    basis = f"... origin {origin}: {origin_reference}; tier {tier}"
+
+So the figure is right and the form is not, and the measurement parses rather
+than greps. **A field grep returning zero is not an absence of the fault — it
+can be an absence of the FIELD**, and that is now a station-1 question for every
+future cluster.
+
+**THE CONTRADICTION, measured on BOTH sides (R4 clause a).** CL-80 says *"Two
+owners disagree"*:
+
+* frozen records: **38,540 of 38,540 `known_known`**
+* the loop's own progress rows: **`known_unknown` 12,928 / `known_known` 6,152**
+  — 68% of attempts are known-unknown
+
+Three owners agree and one disagrees. The loop derives the tier correctly at
+`loop_background.py:1500`, again at `:1701`, and a third time into the
+`ScreenRecord` at `:1645`/`:1653`. **Five places wrote the tier rule out**, by
+AST. The sixth derivation — `spawn._derive_tier(origin, mechanism_stated)` — is
+the authoritative one and **cannot see the family at all**.
+
+### 2. THE DEFECT, precisely, and it is ONE defect
+
+`loop_background.py:1640-1664` builds a `ScreenRecord` that already carries the
+truth: `faber_sma` and the ten `KU_HYPS` families get `tier="known_unknown"`
+and, for the ten, **their own hypothesis unpacked into a local variable at
+`:1648`**. Then the spawn call passes `origin="mechanism-cited"` unconditionally
+and `FABER_HYP` for every known-unknown.
+
+**The loop claims a mechanism citation for ten families whose citation it does
+not have, and substitutes Faber's — with the right value three lines away.** Two
+of those ten hypotheses are explicitly graded *"B, sells books"* in the loop's
+own table; they were frozen citing a moving-average paper instead.
+
+### 3. STATION 4 — A RULING REDIRECTED THE FIX
+
+Addendum 111 (2026-08-26) records `R-CL-05`:
+
+> **The tier is DERIVED and cannot be supplied.** R-CL-05's derivation is
+> computed from origin and mechanism (mechanism-cited → known_known; lab-found
+> with a mechanism → known_unknown; without → unknown_unknown). A caller who
+> could pass `tier=` would upgrade its own deflation hurdle; the parameter does
+> not exist, and a test pins the signature.
+
+So `_derive_tier` is **correct and ruled**; the defect is not where either fault
+row points. The fix may not add a `tier=` parameter — the absence is deliberate
+and pinned. **What the caller owes is a truthful `origin`**, the rule's own
+input: `lab-found` with a stated mechanism derives `known_unknown`, which is
+exactly what all three correct owners already say.
+
+**AND THE DIRECTION IS WHY THIS IS ENGINEERING'S, not a ruling.**
+`tier_budget.OPENING_SPLIT` is `known_known 0.50 / known_unknown 0.35 /
+unknown_unknown 0.15`. R-CL-05's stated hazard is a caller who would *"upgrade
+its own deflation hurdle"*. **The loop was doing exactly that** — labelling 68%
+of its attempts as the 0.50 tier for families whose mechanism it cannot cite.
+Correcting it moves them to 0.35. The fix is **self-penalising**, the opposite
+of the gaming the ruling guards against, and `mc_spawn_provenance.py`'s I5
+asserts that direction rather than trusting it.
+
+### 4. HOW BIG IS IT, HONESTLY: nothing consumes the frozen tier
+
+R4 step 4. `tier_budget.re_rule` is fed by
+`creation_feedback.tier_rerule(cf._jsonl(PROGRESS))` — **the progress rows,
+which already carry the correct tier**. Grep finds no reader of the frozen tier
+anywhere.
+
+**So this is a provenance defect, not a live-verdict defect.** No budget, no
+deflation and no gate changes. CL-80's *"Any fold by tier over frozen records
+reads one tier"* is true and no such fold exists. Said plainly because the
+smaller claim is the true one, and the row implies a larger one.
+
+### 5. WHAT THE RECORD BOUNDED OUT — CL-43 EXCLUDED at step 6
+
+Station 2 grouped CL-43 (*"No creation-route id on a strategy"*) with these two,
+and the measurement shows its complaint exactly: `SpawnedStrategy` has twelve
+fields, `Trial` has seven keys, and **none of `origin`, `origin_reference`,
+`tier` or `shape` has its own key** — all four reach disk inside one string.
+
+But `trial_registry.RECORD_FIELDS` is a **closed set** and says so: *"Closed: a
+field absent from a row is a question never asked, and that must be
+distinguishable from an answer of None"*, with the module adding that a further
+member *"would be a governance act, not a new member here"*. **So the groupable
+route key is Hussain's**, CL-43 stays open, and this cluster makes the prose
+TRUE without making it groupable.
+
+### 6. RESEARCH (`research/R-CL80-81-spawn-provenance.md`, three legs, conforming)
+
+The only source I could QUOTE is **ICMJE's clinical-trial registration
+requirement**, graded **B** (an authoritative standard, not a replicated result
+— said rather than inflated to A):
+
+> "inadequate trial registrations missing any of the 24 data fields, those that
+> have fields that **contain uninformative information**"
+
+**This estate already cites that clause** — `trial_registry.MIN_BASIS_LENGTH`'s
+own note quotes it to justify a twenty-character floor, and says *"It is a floor
+on EFFORT, not a check on truthfulness — nothing mechanical reaches that."*
+CL-80 and CL-81 are the same failure mode one level up: **the field is long,
+specific and wrong.**
+
+**The A-grade sources on BOTH sides are CITED AND NOT QUOTED, and the note says
+so**: the registered-vs-published-outcomes review (PMC served a reCAPTCHA) and
+COMPare on one side; Pham & Oh's *Preregistration Is Neither Sufficient nor
+Necessary for Good Science* and Szollosi et al.'s *Is Preregistration
+Worthwhile?* on the other (Wiley 403; TiCS unreachable). Nothing rests on their
+magnitudes. **The contrary position still shaped the build**: taken seriously, it
+argues against adding registration machinery, and this cluster adds no field, no
+vocabulary and no check — it makes an existing record true. It is also why CL-43
+is left to a ruling rather than treated as an obvious improvement.
+
+### 7. STATION 6 — THE BREAK TEST, and a plant that was a duplicate
+
+`scripts/mc_spawn_provenance.py`: 7 invariants, 5 plants, all 16 families
+through the shipped `spawn()` into a scratch pool, artefact
+`artifacts/mc_spawn_provenance.json`. Clean: 11 `known_unknown`, 5
+`known_known`, and **exactly one** record citing Faber — the family it belongs
+to. Every plant RED: `--plant-claim-mechanism` (HEAD's behaviour) → I1/I3/I5;
+`--plant-faber-everywhere` (HEAD's other half) → I2; `--plant-supply-tier` → I4,
+refused by the shipped signature; `--plant-upgrade-tier` → I5;
+`--plant-new-field` → I6.
+
+**TWO OF MY OWN CHECKS WERE WRONG and the attack pass found them.** The
+programme's count is now eleven across seven clusters.
+
+1. **The docstring claimed the clean arm reproduces the fault on HEAD. It does
+   not** — the clean arm drives the FIX, so it is green on HEAD by construction,
+   and HEAD's behaviour is `--plant-claim-mechanism`. A gate that misdescribes
+   which of its arms is the fault invites exactly the misreading L05's I6 was
+   vacuous for. Corrected in the docstring, and the loop's own call site is
+   pinned by test instead.
+2. **`--plant-upgrade-tier` was a DUPLICATE of `--plant-claim-mechanism`** —
+   both returned `mechanism-cited` for all sixteen families and fired the same
+   three invariants, so it tested nothing the other did not. Rewritten to
+   upgrade ONE family (`stoch_rsi`), which makes I5 prove it catches a subtle
+   single-family mislabel and not only a wholesale one. It does: 1 family named,
+   not 11.
+
+### 8. WHAT WAS BUILT
+
+`scripts/loop_background.py`'s spawn call derives `origin` from `srec.tier` and
+`origin_reference` from `srec.hypothesis`, with the inventory citation as the
+known-known fallback (`ScreenRecord.hypothesis` is required for a known-unknown
+and blank for a known-known). The duplicate tier derivation beside the call is
+**struck as a provable no-op** — `eff_name` is bound only by the sweep's own
+`for`, asserted by test — taking the rule from five written-out copies to two.
+Nothing in `research/spawn.py` changed.
+
+### 9. THE VERDICT-MOVING PARTS: named, measured, and NOT taken
+
+**Taken:** future spawns of the eleven known-unknown families freeze
+`origin="lab-found"` → `tier="known_unknown"`, and carry their own hypothesis.
+**Measured, so the size is not guessed: it moves nothing today** (§4).
+
+**NOT taken — the 38,540 records already on disk.** They keep their wrong
+`basis` prose. `kc4_pool.jsonl` is an append-only PRE-REGISTRATION store, and
+rewriting a registered trial's basis is precisely the outcome switching a
+registry exists to prevent. Forward-only, and the old rows stay as evidence of
+what was claimed.
+
+**NOT taken — a machine-readable route key** (CL-43, §5). Hussain's.
+
+**NOT taken — the four remaining owners of the tier rule.** They live in
+`main()`'s 1,496 lines (CL-19), which this cluster did not re-verify.
+
+### 10. VERIFICATION
+
+RULINGS: none raised. `R-CL-05` is obeyed and §3 is the argument that this
+correction is its purpose rather than its re-opening; `RECORD_FIELDS` stays
+closed. ONE item is surfaced for Hussain and deliberately NOT taken: CL-43's
+groupable route key, a new member of a closed set.
+
+FILES. `scripts/loop_background.py` (the spawn call's provenance; one duplicate
+derivation struck), `adaptive_apex/governance/id_registry.py`
+(`CL_DISPOSITION` 80 and 81 → `CR-SPAWN-PROVENANCE`),
+`scripts/measure_spawn_provenance.py` (new),
+`scripts/mc_spawn_provenance.py` (new),
+`tests/test_spawn_provenance.py` (new, 27),
+`tests/test_one_register.py` (both fault ratchets re-measured),
+`research/R-CL80-81-spawn-provenance.md` (new),
+`tools/fold_pending/L07_apply_fold.py` (new),
+`artifacts/measure_spawn_provenance.json`,
+`artifacts/mc_spawn_provenance.json`, and in the vault,
+`05-build/open-items.md` (one Seq row, two dated notes) and
+`05-build/fault-build-order.md` (the worksheet).

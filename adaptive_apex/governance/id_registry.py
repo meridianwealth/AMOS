@@ -718,6 +718,9 @@ CL_DISPOSITION: dict = {
     "79": "CR-DOOR-SELF-STATING",
     # L06 — the series cache's pair, written under one lock (addendum 591)
     "61": "CR-CACHE-PAIR-WRITE",
+    # L07 — the spawn's frozen provenance says what produced it (addendum 595)
+    "80": "CR-SPAWN-PROVENANCE",
+    "81": "CR-SPAWN-PROVENANCE",
     # the station-1 control: built (addenda 550, 564, 568, 569), closed 2026-10-05
     "89": FOLDED_DONE,
     # concurrent appends tear and lose rows (addendum 582's break test)

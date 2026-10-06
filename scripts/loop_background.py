@@ -1698,20 +1698,51 @@ def main() -> None:
 
                 sid = f"S-BG-{n_next:04d}"
                 n_next += 1
-                tier = ("known_unknown"
-                        if (eff_name == "faber_sma"
-                            or eff_name in KU_HYPS)
-                        else "known_known")
+                # ~~a second `tier = (...)` derivation, identical to the one at
+                # the top of this loop body~~ — STRUCK 2026-10-06 (L07
+                # `CR-SPAWN-PROVENANCE`). `eff_name` is bound only by this
+                # loop's own `for`, so re-deriving it here was provably a
+                # no-op; the tier rule was written out five times and this was
+                # one of them.
                 shape = srec.shape
+                # L07 `CR-SPAWN-PROVENANCE` (faults CL-80, CL-81). THE SCREEN
+                # RECORD OWNS THIS STRATEGY'S PROVENANCE — it was built from
+                # `KU_HYPS` / `known_knowns` a few lines above and already
+                # carries the right tier and the family's OWN hypothesis.
+                # Before this, the call passed `origin="mechanism-cited"` for
+                # every family and Faber's hypothesis for every known-unknown,
+                # so 38,540 of 38,540 frozen records read `tier known_known`
+                # and 23,406 cited a moving-average paper — 13,924 of those on
+                # shapes that are not `ma_cross`.
+                #
+                # WHY THE ORIGIN AND NOT THE TIER: `R-CL-05` (ledger addendum
+                # 111) rules that *"the tier is DERIVED and cannot be
+                # supplied ... A caller who could pass `tier=` would upgrade
+                # its own deflation hurdle; the parameter does not exist, and a
+                # test pins the signature."* So what the caller owes is a
+                # TRUTHFUL ORIGIN, which is the rule's own input. `lab-found`
+                # with a stated mechanism derives `known_unknown`, which is
+                # what all three correct owners already say.
+                #
+                # THE DIRECTION IS WHY THIS IS ENGINEERING'S: `known_known`
+                # carries 0.50 of the research budget against `known_unknown`'s
+                # 0.35 (`tier_budget.OPENING_SPLIT`), so the old literal was
+                # claiming the MORE favourable tier. Correcting it is
+                # self-penalising, the opposite of the gaming R-CL-05 guards
+                # against.
+                origin = ("mechanism-cited" if srec.tier == "known_known"
+                          else "lab-found")
+                # `ScreenRecord.hypothesis` is REQUIRED for a known_unknown and
+                # blank for a known_known, whose inventory effect carries the
+                # citation instead.
+                basis = (srec.hypothesis
+                         or known_knowns.by_name(eff_name).citation)
                 strategy = spawn(
                     POOL, strategy_id=sid, spawned_on=use_run_on, shape=shape,
                     convention_cutoff="2026-08-25", instrument=sym,
-                    bar_size=hunt_iv, origin="mechanism-cited",
+                    bar_size=hunt_iv, origin=origin,
                     origin_reference=(f"background sweep; screen {probe}; "
-                                      + (FABER_HYP if tier ==
-                                         "known_unknown" else
-                                         known_knowns.by_name(
-                                             eff_name).citation)),
+                                      + basis),
                     mechanism_stated=True,
                     e_fields={**E_COMMON, **E_FIELDS[family]})
                 pool_ids.add(sid)

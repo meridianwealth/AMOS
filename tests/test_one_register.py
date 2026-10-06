@@ -301,10 +301,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: of the two, because logging a fault leaves it alone and undoing a fold
 #: lowers it. Nothing is weakened; the second is strictly stronger for the case
 #: the first was written for.
-UNFOLDED_CL_BASELINE = 89   # lowered by the L06 fold of CL-61 (2026-10-05)
+UNFOLDED_CL_BASELINE = 87   # lowered by the L07 fold of CL-80 and CL-81 (2026-10-06)
 
 #: The folded count may only RISE. Raised by a fold, never by a logged fault.
-FOLDED_CL_BASELINE = 17   # raised by the L06 fold of CL-61 (2026-10-05); and CL-105 -> X24 (addendum 593); CL-106 -> I51 (594)
+FOLDED_CL_BASELINE = 19   # raised by the L07 fold of CL-80 and CL-81 (2026-10-06); 17 of them pre-date it
 
 
 def _cl(index):
