@@ -330,7 +330,7 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
     return row
 
 
-def main() -> int:
+def main(reach_root: Optional[str] = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-on", required=True,
                     help="ISO data date for the first cycle")
@@ -342,8 +342,19 @@ def main() -> int:
     # RUNTIME REACH (R-9, overturned 2026-10-06): what this standing entry
     # point actually EXECUTES, per cycle. -1.4% measured, FAIL-OPEN — a
     # watcher fault cannot stop this loop.
-    from adaptive_apex.health.runtime_reach import arm, cycle_done
-    arm("tester", f"tester-{int(time.time())}")
+    # RUNTIME REACH is OPT-IN BY THE CALLER, and that is a regression fix.
+    # The watcher was armed unconditionally inside main(), and
+    # tests/test_activity_stamps.py calls main() directly - so the flush
+    # tried to write the LIVE health store from a test and the I02 boundary
+    # guard recorded it at teardown. `cycle_done` swallows the refusal, which
+    # is exactly the shape tests/test_health_write_boundary.py warns about:
+    # *"Much of the estate guards its writes with a bare except. The refusal
+    # must not vanish with the exception."* So the root is passed by the
+    # entry point instead of sniffed for pytest: None means record nothing.
+    _reach = bool(reach_root)
+    if _reach:
+        from adaptive_apex.health.runtime_reach import arm, cycle_done
+        arm("tester", f"tester-{int(time.time())}")
     while True:
         # ONE clock read per cycle, here and nowhere else (F14). `one_cycle`
         # and every module it calls stay clock-free, which is why the stamp has
@@ -351,7 +362,8 @@ def main() -> int:
         recorded_at = _dt.datetime.now().replace(microsecond=0).isoformat(
             timespec="seconds")
         row = one_cycle(on, recorded_at=recorded_at)
-        cycle_done(on)
+        if _reach:
+            cycle_done(on, reach_root)
         print(json.dumps({k: row[k] for k in
                           ("cycle_on", "intake", "t0_rc", "t1_rc")},
                          ensure_ascii=False))
@@ -363,5 +375,7 @@ def main() -> int:
         on = _dt.date.today().isoformat()
 
 
+from adaptive_apex.health import HEALTH_DATA_DIR
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(reach_root=HEALTH_DATA_DIR))

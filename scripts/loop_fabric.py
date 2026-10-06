@@ -190,7 +190,7 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
     return row
 
 
-def main() -> int:
+def main(reach_root: Optional[str] = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-on", required=True)
     ap.add_argument("--continuous", action="store_true")
@@ -204,8 +204,19 @@ def main() -> int:
     # recorded here is the loop's own closure; the child's reach is the
     # child's to record. That asymmetry is why `loop_fabric` once read as
     # having no freeze gate when the gate was in the child all along.
-    from adaptive_apex.health.runtime_reach import arm, cycle_done
-    arm("prospecting", f"prospecting-{int(time.time())}")
+    # RUNTIME REACH is OPT-IN BY THE CALLER, and that is a regression fix.
+    # The watcher was armed unconditionally inside main(), and
+    # tests/test_activity_stamps.py calls main() directly - so the flush
+    # tried to write the LIVE health store from a test and the I02 boundary
+    # guard recorded it at teardown. `cycle_done` swallows the refusal, which
+    # is exactly the shape tests/test_health_write_boundary.py warns about:
+    # *"Much of the estate guards its writes with a bare except. The refusal
+    # must not vanish with the exception."* So the root is passed by the
+    # entry point instead of sniffed for pytest: None means record nothing.
+    _reach = bool(reach_root)
+    if _reach:
+        from adaptive_apex.health.runtime_reach import arm, cycle_done
+        arm("prospecting", f"prospecting-{int(time.time())}")
     while True:
         # ONE clock read per cycle, here and nowhere else, threaded into the
         # cycle (F14). `one_cycle` and every module it calls stay clock-free,
@@ -213,7 +224,8 @@ def main() -> int:
         recorded_at = _dt.datetime.now().replace(microsecond=0).isoformat(
             timespec="seconds")
         row = one_cycle(on, recorded_at=recorded_at)
-        cycle_done(on)
+        if _reach:
+            cycle_done(on, reach_root)
         print(json.dumps({k: row[k] for k in row if k != "tick_tail"},
                          ensure_ascii=False))
         if not args.continuous:
@@ -222,5 +234,7 @@ def main() -> int:
         on = _dt.date.today().isoformat()
 
 
+from adaptive_apex.health import HEALTH_DATA_DIR
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(reach_root=HEALTH_DATA_DIR))

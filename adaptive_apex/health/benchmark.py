@@ -217,6 +217,17 @@ FAULT_CLASS: Dict[str, str] = {
     # second effect of a shape already screened that day and see whether
     # anything notices the inherited verdict.
     "CL-113": "K08",  # a check asserting exclusive use of a shared counter: a test's own assumption, no store
+    # The freeze board is WRITTEN every night (data/health/freeze_board.json)
+    # and nothing consumes it: `board_line` goes to the daemon's stdout from
+    # run_health_checker.py:529 — the line BEFORE run_full_assurance is called
+    # — so FREEZE BOARD appears 0 times in full_assurance_report.txt and never
+    # reaches the digest's full_assurance_report.json either; and no question
+    # grades freeze state (the four H32.<loop>.not_frozen measure LEARNER
+    # staleness, a different sense of the word). NOT K03: the board IS called,
+    # by all three loop gates, which is the half that works. NOT K01: the gate
+    # can reject, it has simply never earned the authority, which is ruled
+    # behaviour under R-7.
+    "CL-114": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
