@@ -1,0 +1,21 @@
+UU NONE PATH — per world, 8 reps, K=199  [PLANT shuffle]
+world        sweep  batt  sw|bt  NONE A  ok A  NONE B  ok B
+NULL            0%   12%    12%    100%    —       0%    — 
+GARCH          12%    0%    12%      —     —       —     — 
+BOUNCE          0%   12%    12%      0%    —       0%    — 
+REAL            0%    0%     0%      —     —       —     — 
+TREND          12%   12%    25%      0%  100%      0%  100%
+REVERT-OU      12%    0%    12%      —     —       —     — 
+TOM            38%    0%    38%      —     —       —     — 
+BREAKOUT      100%    0%   100%      —     —       —     — 
+DOW            50%    0%    50%      —     —       —     — 
+AR1            12%    0%    12%      —     —       —     — 
+CYCLE-11       12%    0%    12%      —     —       —     — 
+VOL-COND       12%    0%    12%      —     —       —     — 
+TWO-LAG         0%    0%     0%      —     —       —     — 
+VOLUME-REV      0%    0%     0%      —     —       —     — 
+SKEW-COND       0%    0%     0%      —     —       —     — 
+LEADLAG         0%   38%    38%     33%   33%     67%   67%
+
+PLANT shuffle: NONE (rule A) on 128 shuffled cells 1.6% against 10.8% -> RED
+artifact: artifacts/mc_uu_none_path_plant_shuffle.json

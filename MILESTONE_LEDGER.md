@@ -76322,3 +76322,41 @@ the shadow record showing the bound rejects nearly everything or nothing.
 
 RULINGS: one ruled by Hussain in session — CL-03: regime_lag reads the stale share at 0.25, in shadow first (§51 amendment to the gate-1 door; "adopt it.", the quoted block). None self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-03's and I50's rows, their own lines only).
+
+## Addendum 624 — CL-65: the smallest edge worth finding is TIED TO CAPITAL, and the backtest hurdle leans toward NOT MISSING real edges because forward testing is the second filter — ruled by Hussain in session; the figures go to their own session (2026-10-07)
+
+**Rulings sitting, 2026-10-07, in session; no ticket — this addendum is the record. ONE-WAY DOOR: the hurdle
+every gate-1 statistical door derives from.**
+
+**The question** (CL-65, the last ruling I50 holds): every hurdle derives from two numbers no one has set —
+the SESOI (smallest effect size of interest, in net Sharpe) and the cost ratio (a false pass against a missed
+edge). `research/R-I50-door-rulings.md` §5 (addendum 572): both are owner trade-offs (Lakens 2018; Harvey–Liu
+2020; grade A) and *"never derivable from the sample"*; proposed (E) — the SESOI as *"the smallest net edge at
+which the paper book would size the strategy above the ruled floor"*, *"re-ruled, not frozen"*, the cost ratio
+then following, which *"reduces the 'two numbers' to one"*. The session recommended ruling the METHOD now and
+deriving the figures in their own session (capital is an input to
+`adaptive_apex/testing/budget_estimator.py`, not a ruled figure; the sizing chain was not run in the sitting).
+
+**His answer, verbatim:**
+
+> **"edge has to be tied to capital and what I dont want is us missing real edges because we were being too
+> careful. things get proven after backtests in forward as well so let's make sure not to lose considerable
+> real edges too early on"**
+
+**What the ruling settles.** (1) The SESOI is tied to capital — R-I50 §5's method: the smallest edge worth
+trading at current capital, re-derived when capital changes, never frozen. (2) The cost ratio's DIRECTION at
+the backtest stage: a missed real edge is the costlier error, because forward evidence is a second filter —
+the backtest hurdle is set for power, and false-pass control is carried jointly with the forward stage, not
+by the backtest alone. Consistent with CL-65's own measurement: the joint build (pooled holdout, deflated,
+then admitted on the anytime-valid forward boundary) read 0.0% false pass where single-holdout hurdles
+could not hold 5% — with the honest limit the row carries (addendum 454: those figures are upper bounds for
+the statistical doors alone, not the real judge).
+
+**What it does not settle.** No number. The SESOI figure at today's capital and the cost ratio's value go to
+a dedicated session, which derives them under this ruling — tied to capital, leaning to power, forward as
+the second filter — and brings the figures back to him. Nothing about the doors changes until then.
+
+RULINGS: one ruled by Hussain in session — CL-65: SESOI tied to capital; the backtest hurdle leans toward not missing real edges, forward testing as the second filter (his words, quoted). The figures are owed by a dedicated session and come back to him. None self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-65's and I50's rows, their own lines only).
+
+*Dated note, 2026-10-07, same session (citation check):* `tools/verify_citations.py` read this addendum UNVERIFIED — its quoted spans come from `research/R-I50-door-rulings.md`, a research note the checker does not count, and none from the code file it names. The code basis, quoted: `adaptive_apex/testing/budget_estimator.py` takes capital as an argument, `capital_gbp: float`, and refuses without it (`"no capital, no budget question"`) — capital is an input there, not a ruled constant.

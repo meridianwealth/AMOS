@@ -1,0 +1,169 @@
+{
+  "K": 199,
+  "plant": "shuffle",
+  "plant_rate": 0.015625,
+  "plant_result": "RED",
+  "reps": 8,
+  "results": {
+    "AR1": {
+      "battery": 0.0,
+      "correct_A": null,
+      "correct_B": null,
+      "n": 8,
+      "none_A": null,
+      "none_B": null,
+      "sweep": 0.125,
+      "sweep_or_battery": 0.125
+    },
+    "BOUNCE": {
+      "battery": 0.125,
+      "n": 8,
+      "none_A": 0.0,
+      "none_B": 0.0,
+      "sweep": 0.0,
+      "sweep_or_battery": 0.125
+    },
+    "BREAKOUT": {
+      "battery": 0.0,
+      "correct_A": null,
+      "correct_B": null,
+      "n": 8,
+      "none_A": null,
+      "none_B": null,
+      "sweep": 1.0,
+      "sweep_or_battery": 1.0
+    },
+    "CYCLE-11": {
+      "battery": 0.0,
+      "correct_A": null,
+      "correct_B": null,
+      "n": 8,
+      "none_A": null,
+      "none_B": null,
+      "sweep": 0.125,
+      "sweep_or_battery": 0.125
+    },
+    "DOW": {
+      "battery": 0.0,
+      "correct_A": null,
+      "correct_B": null,
+      "n": 8,
+      "none_A": null,
+      "none_B": null,
+      "sweep": 0.5,
+      "sweep_or_battery": 0.5
+    },
+    "GARCH": {
+      "battery": 0.0,
+      "n": 8,
+      "none_A": null,
+      "none_B": null,
+      "sweep": 0.125,
+      "sweep_or_battery": 0.125
+    },
+    "LEADLAG": {
+      "battery": 0.375,
+      "correct_A": 0.3333333333333333,
+      "correct_B": 0.6666666666666666,
+      "n": 8,
+      "none_A": 0.3333333333333333,
+      "none_B": 0.6666666666666666,
+      "sweep": 0.0,
+      "sweep_or_battery": 0.375
+    },
+    "NULL": {
+      "battery": 0.125,
+      "n": 8,
+      "none_A": 1.0,
+      "none_B": 0.0,
+      "sweep": 0.0,
+      "sweep_or_battery": 0.125
+    },
+    "REAL": {
+      "battery": 0.0,
+      "n": 8,
+      "none_A": null,
+      "none_B": null,
+      "sweep": 0.0,
+      "sweep_or_battery": 0.0
+    },
+    "REVERT-OU": {
+      "battery": 0.0,
+      "correct_A": null,
+      "correct_B": null,
+      "n": 8,
+      "none_A": null,
+      "none_B": null,
+      "sweep": 0.125,
+      "sweep_or_battery": 0.125
+    },
+    "SKEW-COND": {
+      "battery": 0.0,
+      "correct_A": null,
+      "correct_B": null,
+      "n": 8,
+      "none_A": null,
+      "none_B": null,
+      "sweep": 0.0,
+      "sweep_or_battery": 0.0
+    },
+    "TOM": {
+      "battery": 0.0,
+      "correct_A": null,
+      "correct_B": null,
+      "n": 8,
+      "none_A": null,
+      "none_B": null,
+      "sweep": 0.375,
+      "sweep_or_battery": 0.375
+    },
+    "TREND": {
+      "battery": 0.125,
+      "correct_A": 1.0,
+      "correct_B": 1.0,
+      "n": 8,
+      "none_A": 0.0,
+      "none_B": 0.0,
+      "sweep": 0.125,
+      "sweep_or_battery": 0.25
+    },
+    "TWO-LAG": {
+      "battery": 0.0,
+      "correct_A": null,
+      "correct_B": null,
+      "n": 8,
+      "none_A": null,
+      "none_B": null,
+      "sweep": 0.0,
+      "sweep_or_battery": 0.0
+    },
+    "VOL-COND": {
+      "battery": 0.0,
+      "correct_A": null,
+      "correct_B": null,
+      "n": 8,
+      "none_A": null,
+      "none_B": null,
+      "sweep": 0.125,
+      "sweep_or_battery": 0.125
+    },
+    "VOLUME-REV": {
+      "battery": 0.0,
+      "correct_A": null,
+      "correct_B": null,
+      "n": 8,
+      "none_A": null,
+      "none_B": null,
+      "sweep": 0.0,
+      "sweep_or_battery": 0.0
+    }
+  },
+  "seed": 20261007,
+  "vocab": [
+    "TREND",
+    "MA",
+    "OSC",
+    "BRK",
+    "CAL"
+  ]
+}
