@@ -145,7 +145,8 @@ def run_arch_light(run_on: str, receipts: list) -> None:
     """ARCHITECTURE nightly light: append-only snapshots over the
     load-bearing ledgers, orphan-citation scan over the health package."""
     from adaptive_apex.health.checkers.architecture import (
-        AppendOnlyMonitor, orphan_citations)
+        AppendOnlyMonitor, estate_orphan_citations, orphan_citations,
+        stale_exemptions)
     from adaptive_apex.governance.ruling_register import RULINGS
     import glob as _glob
     mon = AppendOnlyMonitor()
@@ -165,9 +166,18 @@ def run_arch_light(run_on: str, receipts: list) -> None:
                     # I58 / CL-110: what changed, when anything did
                     + (f" — {mon.last[ledger_path]}" if mon.last.get(ledger_path) else ""))))
     ids = {r.ruling_id for r in RULINGS}
-    orphans = orphan_citations(
-        _glob.glob("adaptive_apex/health/*.py")
-        + _glob.glob("adaptive_apex/health/checkers/*.py"), ids)
+    # CL-115 (2026-10-07): the scope was the HEALTH PACKAGE, 102 files, so a
+    # ruling cited anywhere else was invisible to this receipt -- which is why
+    # R-ECON-1 and R-ECON-2 sat unregistered in config/system.yaml and
+    # adaptive_apex/runtime/ for 47 days and were found by a session widening
+    # this scan BY HAND, not by any standing check. Now 878 files: every .py
+    # under adaptive_apex/, scripts/ and tools/, plus config/*.yaml. Markdown
+    # stays OUT -- a ratified ruling may be deliberately unregistered there
+    # (R-F16-1..3, addendum 625 under the 611 precedent), so a markdown orphan
+    # would be WRONG rather than merely noisy. `orphan_citations` is unchanged
+    # and still serves its own callers.
+    orphans, exempted = estate_orphan_citations(ids)
+    stale = stale_exemptions(ids)
     # The register SELF-DECLARES incompleteness ("NOT the full history"),
     # so an id absent from it is not proof of hallucination — it may be a
     # ratified-but-unregistered ruling, which is the R-GOV-1 gap class
@@ -176,13 +186,21 @@ def run_arch_light(run_on: str, receipts: list) -> None:
     receipts.append(CheckReceipt(
         run_on=run_on, checker="ARCHITECTURE", component_no=50,
         component_label="Harness itself", question_id="ARCH.orphans",
-        outcome="GREEN" if not orphans else "AMBER", seed=None,
-        inputs_note="scope=health package; register self-declares partial",
-        detail=("no citations outside the register" if not orphans else
-                f"ids cited but not in the machine register {orphans} — "
-                "either a hallucinated citation or a ratified ruling "
-                "owed its register entry (the R-GOV-1 class); resolve "
-                "against the ledger before treating as either")))
+        outcome="GREEN" if not (orphans or stale) else "AMBER", seed=None,
+        inputs_note=("scope=adaptive_apex/, scripts/, tools/ (.py) and "
+                     "config/*.yaml; markdown excluded; register "
+                     "self-declares partial"),
+        detail=(("no citations outside the register" if not orphans else
+                 f"ids cited but not in the machine register {orphans} — "
+                 "either a hallucinated citation or a ratified ruling "
+                 "owed its register entry (the R-GOV-1 class); resolve "
+                 "against the ledger before treating as either")
+                # Exemptions are NAMED every night, never silent: the
+                # unnamed suppression is the one that rots (FSE 2025).
+                + (f" || exempt, absence deliberate and recorded: {exempted}"
+                   if exempted else "")
+                + (f" || STALE EXEMPTION(S), no longer earned — remove: "
+                   f"{stale}" if stale else ""))))
 
 
 def main() -> int:

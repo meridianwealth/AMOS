@@ -141,6 +141,158 @@ def orphan_citations(paths: Iterable[str],
     return orphans
 
 
+# ---------------------------------------------------------------- CL-115 --
+#
+# **THE GAP, NAMED BEFORE THE BUILD (R3).** `orphan_citations` above is
+# correct and its callers pass it `adaptive_apex/health/*.py` plus
+# `checkers/*.py` -- the health package, and nothing else (see
+# `scripts/run_health_checker.py`, `run_arch_light`). A ruling id cited
+# anywhere else in the estate is invisible to the nightly `ARCH.orphans`
+# receipt, which therefore reads GREEN while orphans exist.
+#
+# WHAT THE SYSTEM DID IN ITS ABSENCE, measured rather than argued: the two
+# economics-gate rulings CL-115 names were cited by `config/system.yaml`,
+# `runtime/economics.py` and `runtime/config_resolution.py` from 2026-08-21
+# and were absent from the register for 47 days. They were found on
+# 2026-10-06 by a session widening this scan BY HAND during F21's station 1.
+# No standing check could have found them, and after they are registered no
+# standing check would find the next one either. That is the gap; registering
+# the two ids closes the instance and leaves the class open.
+#
+# **THE IDS ARE NOT SPELLED OUT IN THIS FILE, ON PURPOSE.** A checker that
+# documents a fault by naming the ruling ids becomes a CITER of them, and
+# this file sits inside the health-package glob the old scan reads -- so the
+# prose describing the blind spot would itself fill it, and the measurement
+# proving the old scope blind would stop reproducing. Found by running
+# `tests/test_cl115_cited_rulings.py`, not by reading this. The ids are in
+# `adaptive_apex/governance/orphan_exemptions.py`, the ledger, and the
+# register.
+#
+# **WHAT THIS DOES THAT THE FAULT DID NOT REQUIRE.** CL-115 is about two ids
+# in two runtime modules and one YAML file. This covers every `.py` under
+# `adaptive_apex/`, `scripts/` and `tools/` and every `config/*.y[a]ml` --
+# config being a first-class citer the old scan's own regex would have
+# matched but whose files it never opened -- and it REPORTS ITS OWN SCOPE in
+# the receipt, so a future narrowing is visible rather than silent.
+#
+# ── SCOPE, and why it stops where it does ──────────────────────────────────
+# Markdown is deliberately OUT: the ledger, research notes and the vault cite
+# rulings narratively, and a ratified ruling may be deliberately unregistered
+# there. The live case that settled it (session `-f2`, 2026-10-07): R-F16-1..3
+# are ratified in ledger addendum 625 and deliberately absent from the
+# register under the sitting precedent of addendum 611. A markdown-scoped
+# orphan check would call all three orphans and be WRONG, not merely noisy.
+# The boundary is therefore: a citation that BINDS CODE BEHAVIOUR is in scope
+# -- which is why `config/` is in, since `gates.economics.min_edge_to_cost`
+# and `edge_realization_haircut` are decision-path values -- and a narrative
+# citation is out.
+#: Where a ruling citation can bind behaviour. Globs, relative to the repo.
+ORPHAN_SCAN_GLOBS: Tuple[str, ...] = (
+    "adaptive_apex/**/*.py",
+    "scripts/**/*.py",
+    "tools/**/*.py",
+    "config/*.yaml",
+    "config/*.yml",
+)
+
+# ── THE EXEMPTION ─────────────────────────────────────────
+#
+# Widening the scan leaves exactly one id that is cited, unregistered, and
+# will never be registered. The list of such ids, the research that shaped
+# its self-retiring form, and the rule for adding one all live in
+# `adaptive_apex/governance/orphan_exemptions.py` — NOT here, and the reason
+# is worth the line: an entry must QUOTE the record that makes the absence
+# deliberate, so it contains the ruling id as a literal, and this file sits
+# inside the health-package glob that `ARCH.orphans` and
+# `tests/test_f21_governance_tooling.py` both scan. Held here, the checker's
+# own suppression list read as an orphan citation and took that test red.
+# A suppression that trips the check it suppresses is in the wrong layer.
+from ...governance.orphan_exemptions import (  # noqa: E402
+    EXEMPT_ORPHANS, SCAN_SELF)
+
+
+def scan_paths(repo: str = ".",
+               globs: Iterable[str] = ORPHAN_SCAN_GLOBS) -> List[str]:
+    """Every file in scope, sorted, repo-relative with forward slashes.
+
+    This module is excluded: see `SCAN_SELF`.
+    """
+    import glob as _g
+    out = set()
+    for pattern in globs:
+        for p in _g.glob(os.path.join(repo, pattern), recursive=True):
+            if os.path.isfile(p):
+                rel = os.path.relpath(p, repo).replace("\\", "/")
+                if rel != SCAN_SELF:
+                    out.add(rel)
+    return sorted(out)
+
+
+def estate_orphan_citations(
+        register_ids: Set[str], repo: str = ".",
+        globs: Iterable[str] = ORPHAN_SCAN_GLOBS,
+        exempt: Optional[Dict[str, str]] = None,
+) -> Tuple[Dict[str, List[str]], Dict[str, List[str]]]:
+    """``(orphans, exempted)``, each ``id -> the files citing it``.
+
+    Keyed on the ID rather than the path, unlike `orphan_citations`: the
+    question "is this ruling resolvable?" is a property of the id, and an
+    id-keyed report is what lets the exemption be about the ruling rather
+    than about wherever it happens to be mentioned today.
+    """
+    exempt = EXEMPT_ORPHANS if exempt is None else exempt
+    orphans: Dict[str, List[str]] = {}
+    exempted: Dict[str, List[str]] = {}
+    for rel in scan_paths(repo, globs):
+        try:
+            with open(os.path.join(repo, rel), encoding="utf-8",
+                      errors="replace") as fh:
+                text = fh.read()
+        except OSError:
+            continue
+        for rid in sorted(set(_RULING_CITE.findall(text))):
+            if rid in register_ids:
+                continue
+            (exempted if rid in exempt else orphans).setdefault(
+                rid, []).append(rel)
+    return orphans, exempted
+
+
+def stale_exemptions(register_ids: Set[str], repo: str = ".",
+                     globs: Iterable[str] = ORPHAN_SCAN_GLOBS,
+                     exempt: Optional[Dict[str, str]] = None) -> Dict[str, str]:
+    """Exemptions that are no longer EARNED -> why. The self-retiring half.
+
+    An exemption is earned only while BOTH hold: the id is still cited
+    somewhere in scope (otherwise it suppresses nothing -- the FSE 2025
+    "practically useless" case, 50.8% of the suppressions they measured) and
+    the id is still absent from the register (otherwise it suppresses a
+    question that now has an answer). Checked as a CONJUNCTION on one id;
+    R-EST-15's audit is the estate's record of what reading two clauses
+    separately costs.
+    """
+    exempt = EXEMPT_ORPHANS if exempt is None else exempt
+    cited: Set[str] = set()
+    for rel in scan_paths(repo, globs):
+        try:
+            with open(os.path.join(repo, rel), encoding="utf-8",
+                      errors="replace") as fh:
+                cited |= set(_RULING_CITE.findall(fh.read()))
+        except OSError:
+            continue
+    stale = {}
+    for rid, basis in sorted(exempt.items()):
+        if rid in register_ids:
+            stale[rid] = ("now IN the register, so the exemption suppresses a "
+                          "question that has an answer -- remove it")
+        elif rid not in cited:
+            stale[rid] = ("no longer cited anywhere in scope, so the "
+                          "exemption suppresses nothing -- remove it")
+        elif not basis.strip():
+            stale[rid] = "carries no basis; an unjustified exemption is a hole"
+    return stale
+
+
 #: I58 / CL-110 (2026-10-06; research/R-I58-append-only-monitor.md). The
 #: monitor hashed raw bytes, so a line-ending change (core.autocrlf, a
 #: mixed-EOL file) and the in-place corrections the ledger's own rules

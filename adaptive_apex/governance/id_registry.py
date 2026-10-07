@@ -768,6 +768,7 @@ CL_DISPOSITION: dict = {
     # onto `I59` rather than given its own row, because `I59` already owns the
     # same shape — the estate found something and did not tell the owner.
     "114": "HC-ZERO-TOLERANCE-RAISE",
+    "115": "CR-GOV-CITED-RULINGS",   # F25, addendum 629
     # L10 / F21 — the governance tools' readings (addendum 612): a done-claim
     # read from prose, a reverted commit credited, a synthesised ledger
     # staged, three rulings unregistered. Each repairs a CHECK (R3).
@@ -794,6 +795,13 @@ CL_DISPOSITION: dict = {
     # CL-128 and CL-129 are LOGGED by this fold, not folded.
     "15": "CR-STAT-POLICY",
     "97": "CR-STAT-POLICY",
+    # CL-129 attaches to L17, the row that named it as open work (c): the
+    # reach census records its POSITIVE list and the tree digest it read, and
+    # every reader (the protocol lens, component vetting, the K17 planter)
+    # reads it through `reach.verified_reach` — trusted while the digest
+    # matches, recomputed when not, never "reached" by absence. Fixed as its
+    # own CHECK-repair act 2026-10-07 (F30; research/R-F30-lens-reach-stale.md).
+    "129": "CR-STAT-POLICY",
     # L19 / F23 — the live order path: refusals classified and never resent,
     # every order event journaled write-ahead, the Kraken venue contract and
     # the picture repaired toward the venue, the venue's mode / clock /
@@ -815,6 +823,11 @@ CL_DISPOSITION: dict = {
     "20": "CR-CHECK-CAN-ANSWER",
     "88": "CR-CHECK-CAN-ANSWER",
     "119": "CR-CHECK-CAN-ANSWER",
+    # CL-118 attaches to L14, the row that named it as open work (c): the
+    # counterfactual re-judge names each spawn by its cell, never by a salted
+    # hash and a pid, and hands its rows back in order - fixed as its own act
+    # 2026-10-07 (F31; research/R-CL118-rejudge-spawn-ids.md).
+    "118": "CR-CHECK-CAN-ANSWER",
     "84": "HC-STALE-INPUT",
     "90": "HC-HARNESS-REPAIR",
     "91": "HC-HARNESS-REPAIR",
@@ -840,6 +853,24 @@ CL_DISPOSITION: dict = {
     # untouched because it is another session's line; this entry is the
     # record.
     "123": "CR-REGIME-LIFECYCLE",
+    # L22 / F08 — the hunt BY SHAPE (addendum of 2026-10-07): CL-113's screen id
+    # carries the RULE (one trial per rule, spelled once by
+    # `edge_screen.screen_trial_id`); CL-77's hunt planned, run and closed per
+    # phase with BHY over every look and draws sized to m (`shape_hunt`,
+    # `look_ledger`, `shape_prior`); CL-21's finder as a module (`uu_finder`);
+    # CL-34's proposer ledger (`mechanism_proposer`, budget PROVISIONAL — the
+    # ruling is session 7d's sitting). CL-77's row is in MISSHAPED_ROWS and
+    # carries no note: this map is the record of its fold, as for CL-76.
+    "21": "CR-HUNT-BY-SHAPE",
+    "34": "CR-HUNT-BY-SHAPE",
+    "77": "CR-HUNT-BY-SHAPE",
+    "113": "CR-HUNT-BY-SHAPE",
+    # L23 / F28 — the live path's residue: a short entry is ADOPTED at what
+    # filled on two identical reads, DUST below the venue's minimum, a re-read
+    # only raises (CL-121, R-F28-1 provisional); one live runner per venue
+    # account by a process-lifetime OS lock (CL-122, `runtime/account_lock.py`).
+    "121": "CR-LIVE-PATH-RESIDUE",
+    "122": "CR-LIVE-PATH-RESIDUE",
     # L25 / F27 — the fault log's INTAKE DOOR (CL-117): `tools/log_fault.py`
     # over `governance/fault_intake.py` validates a row against every reader of
     # the log, proposes clusters without picking one, issues the id INSIDE a

@@ -2521,6 +2521,142 @@ RULINGS: tuple = (
                "CL-12."),
     ),
 
+    # ══════════ F25 / CL-115 (2026-10-07): the two economics-gate rulings,
+    # registered from addendum 619 and the dated note under it.
+    #
+    # **THIS IS CL-12's MECHANISM RECURRING, NOT A NEW KIND OF FAULT**, and
+    # saying so is the point: F21 folded CL-12 (three in-force rulings absent
+    # from this register) on 2026-10-06 and CL-115 was logged by that same
+    # station-1 pass, from the same widened orphan scan. A register gains a
+    # ruling only when some write turn is instructed to carry it, which is
+    # the module docstring's own diagnosis -- rulings used as PREMISES fall
+    # through. These two were premises for 47 days (2026-08-21 -> 2026-10-07).
+    #
+    # **WHY THE DATES DIFFER FROM THE ADOPTION DATE.** `ratified_on` is
+    # 2026-08-21 for both: that is the date the DECISIONS were taken and the
+    # date every citation in the estate carries (`config/system.yaml:173`,
+    # `adaptive_apex/runtime/economics.py:61`, nine test files). What did not
+    # exist until 2026-10-07 was any TEXT -- every statement of either ruling
+    # was engineering's paraphrase inside the code that applies it, which is
+    # precisely CL-115. Dating these entries 2026-10-07 would erase the
+    # 2026-08-21 decision the whole estate cites; dating the TEXT 2026-08-21
+    # would claim words existed when none did. Both facts are kept: the date
+    # is the decision's, and the basis names the adoption.
+    Ruling(
+        ruling_id="R-ECON-1",
+        ratified_on="2026-08-21",
+        ratified_by="Hussain (text adopted verbatim 2026-10-07: \"adopt that line\")",
+        status=RulingStatus.IN_FORCE,
+        # LEDGER_FORMULATION, and the distinction is finer here than in any
+        # entry before it. R-COV-18's comment is the precedent: the operator
+        # ratified a disposition in a sentence and the text was the session's
+        # formulation of what was ratified, so recording it as verbatim would
+        # "claim they authored wording they never saw". Here he DID see the
+        # wording -- he asked for R-ECON-1 "in non technical line", the
+        # session wrote the block below and marked it as its own explanation,
+        # and he answered "adopt that line". That is stronger than R-COV-18
+        # and still not authorship, so the honest label is the same one, with
+        # the adoption named in `ratified_by` as R-KILL-7 names its own.
+        text_provenance="LEDGER_FORMULATION",
+        text=('We only take a trade if the backtest says it earns at least fo'
+              'ur times what it costs to trade. We assume half of any backtes'
+              "t's profit disappears in real trading, so the half that remain"
+              's must still cover the costs at least twice over. We set that '
+              "bar on 2026-08-21 and kept it even though we knew it wouldn't "
+              'unlock any new trades. It sits where our best-measured strateg'
+              'y actually performs.'),
+        basis=(
+            "THE ECONOMICS GATE'S BAR. Maps to the code so a reader can "
+            "check it: \"four times\" is min_edge_to_cost / "
+            "edge_realization_haircut = 2.0 / 0.5; \"half disappears\" is "
+            "the haircut 0.5; \"covers the costs at least twice over\" is "
+            "min_edge_to_cost 2.0; \"kept even though it wouldn't unlock\" "
+            "is the measured null in `adaptive_apex/runtime/economics.py` "
+            "(the harness alpha resolves to an edge-to-cost of 1.755, which "
+            "clears neither the 4x bar nor the 2.67x one haircut 0.75 would "
+            "give); \"where our best-measured strategy actually performs\" "
+            "is S023's realistic edge-to-cost of 3.98-4.16. "
+            "**THE TEXT IS PROSE AND STATES NO DIGIT**, by his own request "
+            "for a non-technical line, so no mechanical check can read 2.0 "
+            "or 0.5 out of it -- recorded here rather than worked around, "
+            "because `adaptive_apex/health/cited_values.py` reads an owner's "
+            "text for the value a constant claims from it and this owner "
+            "cannot supply one. The mapping above is engineering's, not his. "
+            "Decision 2026-08-21 (retune 3.5 -> 2.0 and 0.25 -> 0.5, applied, "
+            "measured, reverted, reported, reaffirmed); text supplied and "
+            "adopted in the rulings sitting of 2026-10-07, ledger addendum "
+            "619. Registered 2026-10-07 by F25 / CL-115."
+        ),
+    ),
+    Ruling(
+        ruling_id="R-ECON-2",
+        ratified_on="2026-08-21",
+        ratified_by="Hussain (text adopted verbatim 2026-10-07: \"adopt your recommendation\")",
+        # IN_FORCE **with** a trigger_condition, which is R-COV-16's shape and
+        # not PENDING_TRIGGER's. PENDING_TRIGGER means "NOT YET RATIFIED, AND
+        # NOT YET NEEDED -- an open question"; R-ECON-2 is a RATIFIED rule
+        # whose consequent is conditional. The difference is load-bearing:
+        # `adaptive_apex/runtime/economics.py:119` has claimed since
+        # 2026-08-21 that R-ECON-2 "is PENDING_TRIGGER", a register status
+        # asserted for a ruling this register did not hold at all.
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        trigger_condition=(
+            "KC4 decides promotions to paper or live, not just library "
+            "backtests. MECHANICAL, and evaluated by "
+            "tests/test_cl115_cited_rulings.py: KC4 is a conjunct of the "
+            "creation loop's `final_pass` (`scripts/loop_background.py`, "
+            "`final = state == \"PASSED\" and kc4`) AND the tester admits "
+            "nothing without `final_pass` (`adaptive_apex/testing/intake.py` "
+            "halts: \"the feed row does not claim final_pass\"). Both limbs "
+            "must hold; checking them separately is how R-EST-15's audit got "
+            "a conjunction wrong."
+        ),
+        text=('R-ECON-2: the haircut moves from 0.5 to 0.75 only when KC4 dec'
+              'ides promotions to paper or live, not just library backtests. '
+              'Until then it stays at 0.5, because the haircut is still doing'
+              " KC4's job of guarding against lucky backtests."),
+        basis=(
+            "WHEN THE HAIRCUT MAY MOVE TO 0.75. "
+            "**THE CONDITION WAS MEASURED TRUE ON 2026-10-07 AND THE CONFIG "
+            "STILL READS 0.5. THAT IS A FINDING RAISED FOR HUSSAIN, NOT A "
+            "CHANGE ENGINEERING MAY TAKE** -- the haircut is a money-path "
+            "value and the consequent is his to apply. What was measured: "
+            "`kc4_verdict` is called at `scripts/loop_background.py` inside "
+            "the creation judge and `final_pass` is false without it; "
+            "`adaptive_apex/testing/intake.py` halts on a feed row that does "
+            "not claim `final_pass`; on the live stores 23 of 23 pass rows "
+            "carry both flags true, and 14 of the 15 ids in the tester "
+            "registry are creation-loop spawns. The 15th, BH-ISUS-001, is a "
+            "hand-registered buy-and-hold benchmark, not a strategy selected "
+            "on backtest results, so selection bias does not apply to it. "
+            "**THIS CORRECTS THE NOTE THAT RATIFIED IT** (R4 clause a -- the "
+            "contradiction is the finding): addendum 619's note listed "
+            "kc4_verdict's callers as library_backtest.py, "
+            "backtest_all_runnable.py and regime_weight_test.py and inferred "
+            "from promotion_judge.py not calling KC4 that the trigger had NOT "
+            "fired. Three callers were missed, loop_background.py among them, "
+            "and the promotion judge is not the gate into paper -- intake is. "
+            "The note named the gap itself: \"callers were read, not the "
+            "flow ... if they are, the trigger has effectively fired and this "
+            "is the place to say so.\" "
+            "LITERATURE, and it does not simply endorse the move: Harvey & "
+            "Liu's own published code (Haircut_SR.m, accompanying "
+            "\"Backtesting\", JPM; grade A) computes the haircut as "
+            "`hc = (sr_annual - sr_adjusted)/sr_annual` -- an OUTPUT of the "
+            "multiple-testing correction over `num_test` trials and `RHO`, "
+            "never a constant anyone picks. So a flat scalar cannot do what "
+            "this ruling's own text says it has been doing (\"still doing "
+            "KC4's job\"), and the same source puts the appropriate haircut "
+            "ABOVE 50% below roughly 0.4 Sharpe -- i.e. for a weak strategy "
+            "0.5 is already too lenient and 0.75 far too lenient. The "
+            "decision is sound and conservative; the stated reason is not "
+            "what the primary source supports, and that is recorded rather "
+            "than smoothed over. See research/R-F25-cited-rulings.md. "
+            "Registered 2026-10-07 by F25 / CL-115."
+        ),
+    ),
+
 )
 
 

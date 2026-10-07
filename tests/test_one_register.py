@@ -307,19 +307,65 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: four were folded in the SAME act, so each entered both sets at once and
 #: neither side of the ratchet moved. A logged-and-folded fault is invisible
 #: to this count; the FOLDED count below is what sees it.
-UNFOLDED_CL_BASELINE = 73   # RAISED 2026-10-07 by the L25 / F27 fold (addendum 630)
-#: F27 LOGGED four faults through the new intake door (CL-130, CL-131,
-#: CL-132, CL-133, all open) and FOLDED one (CL-117). HEAD read 71 while it
-#: already carried CL-123's disposition (c580ff6), so HEAD measured 70:
-#: 70 + 4 - 1 = 73. MEASURED on
-#: what THIS COMMIT carries — `build_index()` over HEAD's register plus this
-#: fold: 129 active CL issuances, 56 with a disposition, 73 without. The four
-#: WITHDRAWN ids (CL-124..127) are issued to no row and are in neither count.
-#: The working tree read 64 at the same moment, because peers'
-#: uncommitted dispositions sat on top; each committer re-measures.
+#: ~~UNFOLDED_CL_BASELINE = 66~~   # LOWERED 2026-10-07 by the L22 / F08 fold
+#: LOWERED 2026-10-07 by the L26 / F25 fold (CL-115, addendum 629).
+#: MEASURED with `build_index()` AFTER session -f2's CL-116 landed
+#: (repo ebd8a3c), not derived from the previous value: the undeclared
+#: set reads 65 against a literal of 66, and CL-115 is the one id that
+#: left it. Measured rather than reasoned because a count read before
+#: another session's write is a lost update, which broke these two
+#: literals twice on 2026-10-06.
+#: ~~UNFOLDED_CL_BASELINE = 65~~   # LOWERED 2026-10-07 by CL-118's fix (F31,
+#: attached to L14). MEASURED with `build_index()` after -10's CL-115 landed
+#: on disk and with the "118" disposition in place: 128 active CL issuances,
+#: 64 with a disposition and 64 without; CL-118 is the one id that left.
+#: ~~UNFOLDED_CL_BASELINE = 64~~   # LOWERED 2026-10-07 by CL-129's fix (F30,
+#: attached to L17). MEASURED with `build_index()` with the "129" disposition
+#: in place and every other session's dispositions as they stood on disk:
+#: 128 active CL issuances, 65 with a disposition and 63 without; CL-129 is
+#: the one id that left.
+#: ~~UNFOLDED_CL_BASELINE = 63~~
+UNFOLDED_CL_BASELINE = 64   # RAISED 2026-10-07 by the F27 intake door: CL-133
+#: (the ledger stager's travelling report counts headings only) LOGGED, open,
+#: in its own cluster F36. MEASURED with `build_index()` with every session's
+#: dispositions as they stood on disk: 129 active CL issuances, 65 with a
+#: disposition and 64 without. Logging raises this count by design; the
+#: FOLDED set below is the ratchet a logged fault leaves alone.
+#: RE-MEASURED 2026-10-07 by the L25 / F27 fold and UNCHANGED, for a reason
+#: rather than by not looking: F27 LOGGED three faults through the new intake
+#: door (CL-130, CL-131, CL-132, all open) and FOLDED one (CL-117), while the
+#: L23 / F28 session's dispositions for CL-121 and CL-122 landed in the same
+#: window: 66 + 3 - 1 - 2 = 66. `build_index()` reports 128 active CL
+#: issuances, 62 with a disposition and 66 without. The four WITHDRAWN ids
+#: (CL-124..127) are issued to no row, so they are in neither count.
+#: CL-21, CL-34, CL-77 and CL-113 folded as `CR-HUNT-BY-SHAPE` (addendum 627).
+#: MEASURED, not reasoned, after the dispositions AND the `L22` row landed (the
+#: dangling-disposition test needs the row): `build_index()` through this
+#: file's own `_cl` reports 125 active CL issuances, 59 with a disposition and
+#: 66 without. No fault was logged by this fold.
 #:
 #: The previous occupant, kept because the file is append-only:
-#: ~~UNFOLDED_CL_BASELINE = 71   # LOWERED 2026-10-07 by CL-116's fix (addendum 625)~~
+#: ~~UNFOLDED_CL_BASELINE = 70~~   # LOWERED 2026-10-07 by the L24 / F32 fold
+#: CL-123 folded as `CR-REGIME-LIFECYCLE`: the two regime loops registered in
+#: `daemon_manager.LOOPS`, which is the table the P0 daemon alarm derives from.
+#: MEASURED, not reasoned, after the disposition landed: `build_index()`
+#: reports 125 active CL issuances, 55 carrying a disposition and 70 without.
+#:
+#: **EXPECT THIS TO RISE TO 72 WITHIN HOURS, AND IT IS NOT A REGRESSION.** This
+#: fold found two faults it deliberately did NOT log itself: a K05 (two
+#: differently-defined cross-asset panels under one name, the one the loop
+#: reads having no producer in the tree) and a K09 (the store-liveness census
+#: is scoped to `data/`, so every store under `artifacts/` — including both
+#: regime loops' own call logs — is outside liveness entirely, which is why a
+#: loop went silent for 42 days with nothing noticing). They were NOT given
+#: hand-picked ids: CL-124..127 are the residue of the ABOLISHED wave-1 block
+#: scheme (addendum 614) and the F27 session's intake door issues at max+1
+#: inside a lock. Both statements are in this fold's addendum so nothing is
+#: lost if the ids land later. When that door issues them the unfolded set
+#: grows by two.
+#:
+#: The previous occupant, kept because the file is append-only:
+#: ~~UNFOLDED_CL_BASELINE = 71~~   # LOWERED 2026-10-07 by CL-116's fix (addendum 625)
 #: CL-116 attached to `CR-FORWARD-EXPOSURE` (L12), no fault logged by that act.
 #: MEASURED, not reasoned: `build_index()` reports 125 active CL issuances,
 #: 54 carrying a disposition and 71 without.
@@ -542,6 +588,7 @@ FOLDED_CL_IDS = frozenset({
     "109",    # HC-DETECTOR-REPAIR (addendum 598)
     "110",    # HC-DETECTOR-REPAIR (addendum 598)
     "114",    # HC-ZERO-TOLERANCE-RAISE — the fx session's fold, R-7's sitting
+    "115",    # L26 CR-GOV-CITED-RULINGS (addendum 629)
     "12",     # L10 CR-GOV-READINGS (addendum 612)
     "93",     # I52 HC-GOV-INTERVAL — attached by the F21 fold (addendum 612)
     "94",     # L11 CR-INDEPENDENT-READER (addendum 612)
@@ -570,7 +617,19 @@ FOLDED_CL_IDS = frozenset({
     "05",     # L18 CR-REGIME-REACH (addendum 616)
     "52",     # L18 CR-REGIME-REACH (addendum 616)
     "123",    # L24 CR-REGIME-LIFECYCLE — the loops registered and alarmed
+    "21",     # L22 CR-HUNT-BY-SHAPE — the UU finder as a module
+    "34",     # L22 CR-HUNT-BY-SHAPE — the proposer ledger (budget provisional)
+    "77",     # L22 CR-HUNT-BY-SHAPE — the hunt, planned / run / closed per phase
+    "113",    # L22 CR-HUNT-BY-SHAPE — the screen id carries the rule
     "117",    # L25 CR-FAULT-INTAKE — the fault log's one intake door
+    "121",    # L23 CR-LIVE-PATH-RESIDUE — a short fill held, never latched (addendum 628)
+    "122",    # L23 CR-LIVE-PATH-RESIDUE — one live runner per venue account (addendum 628)
+    #: L23 MEASURED, not reasoned, after its row and dispositions landed:
+    #: `build_index()` reads 128 active CL issuances, 62 disposed, 66 not —
+    #: so `UNFOLDED_CL_BASELINE = 66` already holds with CL-121/122 folded
+    #: (as -eb measured and composed under the literal) and is left alone.
+    "118",    # L14 CR-CHECK-CAN-ANSWER — the re-judge names each spawn by its cell (F31)
+    "129",    # L17 CR-STAT-POLICY — the census is read verified, never by absence (F30)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
