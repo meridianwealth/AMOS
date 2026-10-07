@@ -77661,3 +77661,235 @@ and is not. A private `GIT_INDEX_FILE`, a `commit-tree` on a named parent, and
 an `update-ref` carrying the OLD value as a guard remove the race. That guard
 refused this act's first attempt when HEAD moved to `fb89221`, and the commit
 was rebuilt on it.
+
+## Addendum 632 — F31 `REJUDGE-SPAWN-IDS` (CL-118) fixed as its own act, attached to L14 as its open item (c): the re-judge now names each spawn by its CELL, never by a salted hash and a pid, and hands its rows back in order. **Two real runs on the same inputs now write byte-identical rows**, where before 0 of 23 shared cells kept their id while 23 of 23 kept their verdict. Two siblings logged through the intake door, one of them a latent scheduling race (2026-10-07)
+
+**Date:** 2026-10-07. Session `-d3`, Opus 5.5. Cluster `F31-REJUDGE-SPAWN-IDS`,
+tier 3, one row. No new fold label: L14 `CR-CHECK-CAN-ANSWER` named it as
+open work (c), the precedent of CL-116 on L12 (addendum 625).
+
+### 1. Station 1: the row's claims, measured
+
+The row quoted the line exactly. It is now gone from
+`scripts/counterfactual_cost_rejudge.py`, and `git show HEAD` carries it.
+
+* **The id does not repeat. HOLDS.** `val2` and `rt33_full` under
+  `artifacts/counterfactual/` were both run on 2026-09-17 at 33 bps with no
+  sample seed, so they are natural re-runs. They share 23 judged cells:
+  **0 of 23** have the same `strategy_id`.
+* **"no pass rate moves". HOLDS, now measured, not argued.** The same 23 cells
+  are **23 of 23** identical on `final_pass`, `judgement`, `kc4_spa_p`,
+  `g2_creation_score`, `g1_state` and `effective_trials`.
+* **Unstated, real, negligible.** Two cells in one worker that hash equal
+  mod 10^8 raise `already registered` in `spawn`, and the cell is caught as
+  `errors`. At `rt33_full`'s roughly 40 spawns per worker that is about 8e-6
+  per worker. Every recorded run shows 0 errors.
+* **Unstated, and the same mechanism in the same file.** `imap_unordered`
+  wrote `rows.jsonl` in FINISHING order, so two runs could not be diffed line
+  by line even with stable ids.
+* **Every consumer of the id was read before the id changed.** The SPA
+  candidate label cannot meet a pool key. `simplicity_for_row` returns early
+  for a scalar instrument. `initialise_f25` writes a per-process in-memory
+  ledger. `_forward_regime()` reads the sandboxed store. **None persists the
+  id across runs**, so a stable id cannot turn a random miss into a cross-run
+  hit. The one hard constraint is the `CF-` token by which CL-88's witness
+  attributes a leaked row, and the new id keeps it.
+
+### 2. Research and the decision
+
+`research/R-CL118-rejudge-spawn-ids.md`, three legs, conforming (checked with
+`r24_conformance.note_legs` before the suite). Every source is grade A and was
+quoted from source:
+* the Python data-model docs and `PYTHONHASHSEED` docs (the salt, and how to
+  disable it);
+* Crosby & Wallach, USENIX Security 2003, **the source that argues the other
+  way**: the salt is deliberate, so it is not switched off;
+* PEP 456;
+* Lamb & Zacchiroli, IEEE Software 2022, which names BOTH halves: output
+  derived from *"the arbitrary order of process scheduling"*, remedied by
+  *"sorting the results of hash iterations and parallelized tasks before generating output"*;
+* Sandve et al. 2013, Rule 6;
+* Nix (LISA 2004);
+* RFC 9562 §6.5/§6.7 (the random-id counter-view);
+* NIST SP 800-107 §5.1.
+
+Four repairs were break-tested:
+1. **`PYTHONHASHSEED=0` in the workers: REFUSED.** It re-opens what Crosby &
+   Wallach closed, changes iteration order in every worker, and leaves the
+   pid.
+2. **A counter, as the live loop does: REFUSED.** In a parallel pool a
+   counter is scheduling order.
+3. **The row's truncated digest: works.** But it needs a width argued from
+   NIST's bound, and it is unreadable.
+4. **ADOPTED: `spawn_id`, i.e. `CF-{tag}-{instrument}|{effect}|{interval}`.**
+   It is injective BY CONSTRUCTION, because it refuses a field holding the
+   separator. It is legible, keeps the marker, and joins across cost points
+   on the cell. Rows come back through `pool.imap`, in the cells' order.
+
+**What it does that the check does not require (R3):** a row names its own
+cell, the run's ids join across cost points, the collision path into `errors`
+is gone, and `rows.jsonl` diffs line by line. A byte-identical no-op proof in
+the F19 style needs exactly that from any harness it reuses.
+
+**One improvement DROPPED, honestly.** The plan was to put the worker's
+scratch-pool file on each row, to keep the pointer the pid gave. The break
+test showed that which worker takes a cell is itself scheduling. That field
+would have made identical runs differ, re-introducing the defect.
+
+### 3. The gate and the end-to-end
+
+`scripts/mc_cl118_rejudge_ids.py`, R-24 declared (fixed seeds 7 and 11, fresh
+seed the run day's ordinal). Record: `artifacts/mc_cl118_rejudge_ids.json`,
+verdict GREEN, **6 of 6 plants RED (6 ran)**.
+
+Over **2,691** real candidate cells at 20 bps:
+* **I1:** the shipped ids are identical in 4 interpreters (PYTHONHASHSEED 7,
+  11, the run day, `random`).
+* **I2:** 5,382 spawn and respawn ids, 0 duplicates.
+* **I3:** 0 ids unattributable by the witness.
+* **I4:** a real Pool whose tasks finish in reverse hands them back in order.
+
+The plants:
+* salted hash plus pid: 4 distinct digests across 4 interpreters;
+* **salted hash alone, no pid** (the salt by itself breaks it);
+* a two-hex-character digest: 4,870 duplicates;
+* the interval dropped: 1,794 duplicates;
+* no marker;
+* `imap_unordered`.
+
+The gate was run twice and its record diffed: **byte-identical**.
+
+**END-TO-END ON THE REAL RUNNER:** two runs of `rejudge` at 20 bps, same tag,
+sample seed 7, 16 cells on 16 workers, fresh scratch each time.
+* **`rows.jsonl` byte-identical** across the two runs.
+* 10 judged rows; tally: toll 3, pilot refused 1, pilot killed 2, judged 10,
+  final 0, errors 0.
+* The summary is identical except for `elapsed_s`.
+* The isolation proof held on every worker.
+* The e2e tag's folder was removed afterwards, so the weekly reader never
+  sees it.
+
+**Scope:** the judge READS the live held book and the forward regime weights
+at run time, so identity holds while those inputs hold. That is an input,
+like the cached bars.
+
+**The adoption checks:**
+* no holdout or label is touched;
+* the trial count per cell is unchanged, and scratch is never counted;
+* cost is not in the id;
+* no ruling is re-opened: the loop is not edited, and the leak stays fixed on
+  the harness side as the sandbox module's docstring records;
+* the inventory finds no stable-id module to duplicate.
+
+### 4. Found and LOGGED, not fixed
+
+Both were logged through the F27 intake door (`tools/log_fault.py`, which
+issued the ids inside its lock):
+
+* **CL-134, cluster F37-SALTED-HASH-SEEDS, K00:design.** A grep of every
+  builtin `hash(` call under `adaptive_apex/`, `scripts/` and `tools/` found
+  the same mechanism at two seed sites:
+  - `scripts/mc_decay_predictors.py` line 130, the gate of addendum 510;
+  - `adaptive_apex/research/design_sims/remediation_authority_sim.py`
+    line 145, the sim addendum 219 reproduced on directions and orderings.
+
+  A third site, `adaptive_apex/health/row_integrity.py` line 98, is benign: an
+  in-process dedupe key. How far the salt moves either recorded figure is
+  UNMEASURED (R4 clause c).
+* **CL-135, cluster F38-REJUDGE-DIAL-RACE, K00:design.** The break test found
+  that every worker of a re-judge run shares one scratch
+  `bg_regime_dials.json`. `_class_dial_measure` therefore fixes a class's
+  dial on whichever instrument reaches the judge FIRST. That is scheduling,
+  not data. **Routed before declared broken (R4):**
+  - MEASURED: the dial is **0.0 on all 626** candidate instrument-intervals
+    (1d 136, 1h 134, 4h 148, 8h 125, 15m 83);
+  - addendum 623 says the median lag is zero and rejects nothing;
+  - so the race moves **no verdict today**. It is latent, and logged rather
+    than built on: a fix now would change nothing measurable.
+
+My cluster key was first written as F33, which collided with `-eb`'s F33. The
+door then refused only an exact key, not a reused number. I renamed it to F37
+before commit, and `-eb` fixed the door in 65419db. **One miss of my own,
+named:** my grep for taken F-numbers used double quotes, the keys used single
+quotes, and it returned nothing. That was an absence claim from a search that
+could not see the thing it looked for.
+
+### 5. Tests and the suite
+
+* **`tests/test_cl118_rejudge_spawn_ids.py`: 10 new, all passing.** The
+  wiring test was proven non-vacuous: its own logic reports HEAD's source as
+  calling `hash`, calling `imap_unordered` and not using `spawn_id`. The
+  salt test asserts the two interpreters' `hash()` really differed.
+* **`test_pool_witness`, `test_cost_sensitivity` and `test_loop_sandbox` read
+  the re-judge's source: all pass.**
+* **Baseline**, before any edit: **7,337 collected, 7,318 passed, 8 skipped,
+  11 failed.** The 11 were:
+  - the handover's four;
+  - CL-112's `test_l_metamorphic`;
+  - three `test_one_register` reds from peers' writes mid-run;
+  - `test_f21_governance_tooling` (orphan scope, a peer's widening);
+  - `test_decline_staleness`;
+  - `test_ruling_register_conformance` (R-COV-18, measured by `-10` as no
+    fold's).
+
+  None is in a file I wrote.
+* **Final:** see the dated note under this addendum.
+
+RULINGS: none needed and none taken. The CL-118 row's ruling cell reads no, and the repair re-opens no settled ruling. No blank bracket was encountered.
+
+FILES: `scripts/counterfactual_cost_rejudge.py` (`CELL_SEP`, `spawn_id`, the
+`sid` line, `pool.imap`); `scripts/mc_cl118_rejudge_ids.py` (new);
+`artifacts/mc_cl118_rejudge_ids.json` (new); `tests/test_cl118_rejudge_spawn_ids.py`
+(new, 10); `research/R-CL118-rejudge-spawn-ids.md` (new);
+`adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "118", ALREADY IN
+HEAD via `-10`'s fb89221, named there); `tests/test_one_register.py`
+(`FOLDED_CL_IDS` "118", also travelled in fb89221; `UNFOLDED_CL_BASELINE` 64 to
+66 MEASURED, raised for CL-134 and CL-135); `adaptive_apex/health/benchmark.py`
+and `tools/fold_clusters.py` (the door's `FAULT_CLASS` and cluster entries for
+CL-134 and CL-135); vault `05-build/open-items.md` (CL-118 FIXED with a dated
+evidence note, L14 item (c) DONE, rows CL-134 and CL-135, and the `Order` column
+regenerated last).
+
+*Dated note, 2026-10-07, same session (`-d3`), the final suite:* **7,448
+collected, 7,435 passed, 8 skipped, 5 failed**, against the baseline's 7,337 /
+7,318 / 8 / 11. The five are the handover's four long-standing failures and
+`test_ruling_register_conformance` (R-COV-18, measured by `-10` as no fold's).
+None is in a file this fold wrote. The ten new tests in
+`tests/test_cl118_rejudge_spawn_ids.py` all pass, and so do the three reds in
+`test_one_register` from the baseline. Collected rose by 111: ten are this
+fold's, and the rest are peers' landing in the window. NOT COMMITTED by this
+session: the brief asked for none, and both shared code files carry other
+folds' uncommitted lines.
+
+## Addendum 633 — CL-131: the two regime loops' live call stores MOVE UNDER `data/`, where the store-liveness census already looks; the census is NOT widened to `artifacts/` — ruled by Hussain in session (2026-10-07)
+
+**Rulings sitting, 2026-10-07, in session; no ticket — this addendum is the record.** CL-131:
+`adaptive_apex/health/store_liveness.py` `stores()` walks `data/<folder>/` only, so a store under `artifacts/`
+can stop with no signal; both regime loops write their live append-only call stores there
+(`scripts/regime_loop.py`: `LOG = REPO / "artifacts" / "regime_loop_calls.jsonl"`; `scripts/cross_asset_loop.py`:
+`LOG = REPO / "artifacts" / "cross_asset_regime_calls.jsonl"`), which is how CL-123's 42-day silence went
+unseen. The row offered two remedies and no default; the F32 fold judged the move *"not engineering's
+unilateral call"* (addendum 626).
+
+**Measured before presenting (2026-10-07):** `artifacts/` holds 2,764 .json/.jsonl files, 1,019 written in
+the last 7 days — almost all one-off simulation outputs, so a census widened to `artifacts/` would watch
+thousands of files that are written once and raise false staleness nightly. `artifacts/regime_loop_calls.jsonl`
+is 52 MB and gitignored (`.gitignore` line 34); a moved store must stay out of git. Limit: files were counted,
+not classified live; "two live stores under `artifacts/`" rests on the F32 fold's finding.
+
+**Put to him** (his request: *"high level"*), as the session's explanation, not a ruling:
+
+> **"We have a nightly check that raises an alarm if any of our record-keeping files stops being updated.
+> But it only looks in one folder. Our two market-mood logs are kept in a different folder, so when one of
+> them stopped for six weeks, nobody noticed. The simple fix is to move those two logs into the folder the
+> check already watches. The alternative, pointing the check at the other folder too, would mean watching
+> nearly 3,000 one-off files and crying wolf every night."**
+
+His answer, verbatim: **"adopt it"**. The quoted block is the ruling. What it asks of engineering: the two live
+call stores written under `data/` (gitignored there too), the census picking them up with no new code, the
+old `artifacts/` files left in place frozen (append-only: not deleted, not rewritten), and the alive
+baselines keyed on the new paths. Both loop scripts are held today by the F32 session (CL-123), whose build
+this is. What re-opens it: another live store found under `artifacts/`.
+
+RULINGS: one ruled by Hussain in session — CL-131: the regime loops' live call stores move under data/; the census is not widened to artifacts/ ("adopt it", the quoted block). None self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-131's row, its own line only).
