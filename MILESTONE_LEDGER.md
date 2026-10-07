@@ -76742,6 +76742,27 @@ FILES: `scripts/daemon_manager.py`, `scripts/regime_loop.py`,
 `FOLDED_CL_IDS` + `"123"`), `CLAUDE.md` (one pointer), vault
 `05-build/open-items.md` (the `L24` row and CL-123's disposition cell).
 
+*Dated note, 2026-10-07, same day — §7's two faults now have ids.* The F27
+intake door issued them at max+1 inside its lock, both citing this addendum's
+§7: **CL-130** (K05, the two differently-defined cross-asset panels under one
+name, the one the loop reads having no producer — new cluster
+`F33-CROSS-ASSET-PANEL-OWNERS`) and **CL-131** (K09, the store-liveness census
+scoped to `data/` so every store under `artifacts/` is outside liveness — new
+cluster `F34-LIVENESS-SCOPE`, carrying **needs-a-ruling YES**, because §7
+judged the two candidate remedies to be Hussain's and not engineering's).
+Recorded here because §7 as written named no ids, and a fault statement that
+cannot be resolved to an id is the citation defect this estate has paid for
+twice (addendum 412 §2(iii), and the `CL-125` miscitation corrected earlier
+today). Nothing in §7 is struck: the ids are an addition to it, not a
+correction of it.
+
+One figure in §7's own text is superseded by the same act and is left standing
+with this note beside it: the sentence *"When that door issues them the
+unfolded set grows by two"* was written against a baseline of 70, and the
+literal had moved to 66 before it was read and to 64 after both faults issued
+and the L22/L25 folds landed. The RELATIONSHIP it states is what was meant and
+remains true; the arithmetic in it was never load-bearing.
+
 ## Addendum 627 — F08 `HUNT-BY-SHAPE` folded as `L22 CR-HUNT-BY-SHAPE` (CL-21, CL-34, CL-77, CL-113): the inherited screen verdict was WRONG for its own rule **324 times in 850 (38.1%)** on real series, and the ruled phase-end control **could discover nothing** at the screen core's default calibration — power 0.00 in every world — until the draws were sized to the phase (2026-10-07)
 
 **CLUSTER.** `F08-HUNT-BY-SHAPE`, tier 1, after L09. Four fault rows, one mechanism: edge is found by a fixed
@@ -76854,6 +76875,8 @@ leaves **5**: the four long-standing failures the L10 handover names, plus
 
 RULINGS: none taken and none self-resolved by this fold. CL-77 (a) and (b) obeyed as ruled by Hussain 2026-10-07 (notes under addenda 481 and 495). CL-34's budget share remains Hussain's, held in session -7d's sitting; the formulation built against is PROVISIONAL. Two owner contradictions recorded for a ruling: BH vs BHY (addendum 489 against the ruling — the ruling governs) and registry vs fabric as the cost owner that gates a look.
 FILES: `adaptive_apex/research/edge_screen.py`; `scripts/loop_background.py` (15 lines); `adaptive_apex/research/look_ledger.py`, `adaptive_apex/research/shape_prior.py`, `adaptive_apex/research/shape_hunt.py`, `adaptive_apex/research/uu_finder.py`, `adaptive_apex/research/mechanism_proposer.py` (new); `tests/test_screen_trial_identity.py`, `tests/test_look_ledger.py`, `tests/test_shape_prior.py`, `tests/test_shape_hunt.py`, `tests/test_uu_finder.py`, `tests/test_mechanism_proposer.py` (new); `scripts/mc_hunt_by_shape.py` (new) and `artifacts/mc_hunt_by_shape.json`; `research/R-F08-hunt-by-shape.md` (new); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` keys 21, 34, 77, 113 only); `tests/test_one_register.py` (four ids in `FOLDED_CL_IDS`, the unfolded count re-measured); vault `05-build/open-items.md` (row `L22`, and folded-as notes on CL-21, CL-34 and CL-113; CL-77 untouched, misshaped).
+
+*Dated note, 2026-10-07, same session — THE FINAL SUITE, and what each red is.* Run started 15:45:49 after this addendum, the L22 row and both ratchets landed: **7,337 collected, 7,319 passed, 8 skipped, 10 failed** (41 min). Against the contaminated baseline's 7,243 collected, the +94 are this fold's 62 new tests plus peers' tests landed in the window; no test file of mine was removed or edited by range. The ten, each routed rather than assumed: **four long-standing** (`test_the_addendum_number_space_gains_no_new_duplicates`, `test_an_fx_failure_does_not_cost_the_crypto_blocks`, `test_the_live_replay_shows_fifteen_at_detection_not_twenty_two`, `test_the_live_store_holds_one_open_order_per_condition`); **four that PASS standalone after the run** — three in `tests/test_one_register.py` (peers wrote it and `adaptive_apex/governance/id_registry.py` during the window, 16:19–16:20 by mtime; `-eb`'s withdrawn CL-124..127 set landed then, repairing the issuance-site test) and `test_the_declines_have_been_verified_against_the_current_surface` (its surface was edited 16:00); **`test_same_inputs_build_byte_identical_l_except_seq`**, CL-112's shared-counter check with live emitters running, passing standalone; and **`test_a_pending_ruling_that_is_already_recorded_is_a_failure`**, which still fails standalone on `R-COV-18`: recorded in the ledger by addendum 625 (commit ebd8a3c), its register status not promoted — not this fold's file or ruling, and named here so it is not hunted in F08's diff. None of the ten touches a file this fold wrote.
 
 ## Addendum 628 — F28 `LIVE-PATH-RESIDUE` folded as `L23 CR-LIVE-PATH-RESIDUE` (CL-121, CL-122): a short fill latched the bot in **27.2% of the orderings that hold one**, by THREE paths where the row names two, and the second runner the row did not name builds an order-sending bot with no `validate_only` at all. Latches **6,411 → 0**; one live runner per venue account, held by the OS (2026-10-07)
 
@@ -77365,7 +77388,7 @@ the aid narrowed, and a person decided, which is the design.
 
 ### 5. WHAT IS NOT DONE
 
-* **Fold appliers stay hand-rolled.** `L..._apply_fold.py` (Seq rows and fold
+* **Fold appliers stay hand-rolled.** ~~L..._apply_fold.py~~ (re-spelled in place: the L02..L19 fold appliers, `tools/fold_pending/L19_apply_fold.py` and its siblings) (Seq rows and fold
   notes) are a different act; CL-117's duplication is closed for LOGGING only.
   `CL111_log_fault.py` and `CL112_log_fault.py` now REFUSE and point at the
   door (the `stage_slice.py` precedent), and the README says so.
@@ -77402,3 +77425,7 @@ rather than re-opening it (§2). CL-131's remedy is RAISED as his (`**YES**` on
 its row) and not taken. No blank bracket was encountered.
 
 FILES: `adaptive_apex/governance/fault_intake.py` (new); `tools/log_fault.py` (new); `scripts/mc_fault_intake.py` (new); `artifacts/mc_fault_intake.json`; `tests/test_fault_intake.py` (new, 20 functions, 37 collected); `research/R-F27-fault-intake.md` (new); `tests/test_one_register.py` (`test_the_fault_log_parses_as_an_issuance_site` repaired by function identity; `FOLDED_CL_IDS` +"117"; a measured comment under `UNFOLDED_CL_BASELINE`); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "117"); `adaptive_apex/health/benchmark.py` (`FAULT_CLASS` CL-130..132, written by the door); `tools/fold_clusters.py` (F33, F34, F35 written by the door; `--protocol` rule 5); `tools/fold_pending/CL111_log_fault.py` and `CL112_log_fault.py` (retired to refusals); `tools/fold_pending/README.md`; vault `05-build/open-items.md` (CL-130..132 by the door; CL-117's Status and Register cells; the `L25` row; `Order` regenerated last); `CLAUDE.md` (one dated pointer).
+
+*Dated correction 2026-10-07, same day, under addendum 630 — one span RE-SPELLED in place, the claim unchanged:* §5's first bullet named the fold appliers as a backticked wildcard ending in `.py`. `adaptive_apex/governance/citation_check.py` reads every backticked `.py` span as a code path (`CODE_PATH`) and refuses one that resolves to nothing, so `test_every_code_path_the_newest_addendum_names_resolves` went RED on this addendum. The span was re-spelled as prose naming the real `tools/fold_pending/L19_apply_fold.py` and its siblings, under the ledger's append lock, with the line count proven unchanged. It was RE-SPELLED and not struck, because that check reads struck text too, by design (the CLAUDE.md 2026-09-19 precedent). **Attribution, corrected for the record:** a peer reported this red as a third session's. It was this session's own, found by its own targeted run before the final suite.
+
+*Second dated correction 2026-10-07, same day, under addendum 630 — the first re-spelling BLOCKED EVERY SESSION'S LEDGER STAGE, and is itself corrected:* the re-spelling above replaced the old words, so `tools/stage_ledger.py`'s superset proof (`classify_text_change`, the append-only monitor's own classifier) read the HEAD line as LOST and REFUSED the ledger for every session. The creation-loop session reported it. The two checks pull opposite ways. The citation check reads struck text too, so a strike of a backticked wildcard keeps it red. The stager keeps a changed line only if its words survive in order beside a sanction mark. **One line satisfies both, and it is now the line:** the old span STRUCK and written WITHOUT backticks (the stager's word pattern ignores backticks, and `CODE_PATH` reads only backticked spans), with the re-spelling beside it. Both were checked on the exact line before writing it (`kept_in` True, a sanction mark present, no unresolvable path). The general shape, for the next session that hits it: **to correct a backticked span in a committed addendum, strike it without its backticks.**
