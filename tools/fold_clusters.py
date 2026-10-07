@@ -118,7 +118,7 @@ CLUSTERS = (
                   "doors whose own record shows they have never come out the "
                   "other way, and a creation score that is recorded and never "
                   "compared to anything",
-        rows=("01", "02", "03", "13", "65"),
+        rows=("01", "02", "03", "13", "65", "128"),
         files=("adaptive_apex/research/robustness_gate.py",
                "adaptive_apex/research/drawdown_limit.py",
                "adaptive_apex/research/creation_score.py",
@@ -624,6 +624,90 @@ CLUSTERS = (
              "**Tier 1 on the 'undetectable by the health estate' test, and "
              "it conflicts with nothing**, so it can run beside any wave.",
     ),
+    Cluster(
+        key="F28-LIVE-PATH-RESIDUE",
+        mechanism="the live order path after L19: a SHORT fill latches the "
+                  "lifecycle in ERROR and blocks the bot for good (two call "
+                  "sites, both `mark_error`), and nothing stops two live "
+                  "runners trading one account",
+        rows=("121", "122"),
+        files=("adaptive_apex/run_live_loop.py",),
+        tier=2,
+        after=("F23-TESTING-ENGINE-LOG — the venue contract, the journal and "
+               "the reconcile gate these rows build on (addendum 615, DONE)",),
+        note="Logged by F23's triangular check (CL-64, addendum 615). CL-121 "
+             "has NO measurement — the order-race alphabet has no partial-fill "
+             "event — so its first act is to add one and measure (R4 c). Its "
+             "two call sites are `live_bot.sync_order_into_lifecycle` and "
+             "`live_lifecycle.on_entry_ended` (the L12 session's, by design): "
+             "coordinate with whoever holds `live_lifecycle.py`. CL-122 "
+             "is one pid lock; the daemon manager's ghost sweep is the "
+             "estate's existing shape for it.",
+    ),
+    Cluster(
+        key="F29-RESTATED-CACHES",
+        mechanism="`research/trial_registry.py` and the `.US` caches — a "
+                  "judged trial carries no fingerprint of the bytes it was "
+                  "scored on, while `market_data.get_daily` re-fetches "
+                  "back-adjusted closes that restate on every dividend",
+        rows=("120",),
+        files=("adaptive_apex/data_vendors/market_data.py",),
+        tier=2,
+        note="MEASURED at logging: 25 of 62 US series fetched on two days "
+             "differ on shared history, 12 back-adjusted (max 4.133%) — "
+             "`scripts/f23_race_triangle.py` re-measures it. The 432-row KC4 "
+             "composite hash (`record_kc4_decomposition.data_hash`) is the "
+             "estate's own working pattern: hash name, size and bytes per "
+             "file. `market_data.py` is also F14's surface (CL-72's origin "
+             "time); the conflict graph will say so.",
+    ),
+    Cluster(
+        key="F30-LENS-REACH-STALE",
+        mechanism="`health/protocol_lens.py` `reach_of` — a module absent "
+                  "from the reach census because it did not exist when the "
+                  "census ran is graded REACHED, so an item naming it reads "
+                  "UNEXERCISED (silent) where the rule says ABSENT (AMBER)",
+        rows=("129",),
+        files=("adaptive_apex/health/protocol_lens.py",),
+        tier=3,
+        note="Logged by the F18 fold (L17, addendum 614) naming its own "
+             "shadow module on P3.4/P3.5. A CHECK repair, so its own act "
+             "(R3). Bounded today: the nightly recomputes the census before "
+             "the lens, so only an ad-hoc grade between censuses is wrong. "
+             "CL-128 (the MinTRL 'never' contract) went to F02, whose door "
+             "it is.",
+    ),
+    Cluster(
+        key="F31-REJUDGE-SPAWN-IDS",
+        mechanism="`scripts/counterfactual_cost_rejudge.py` `_one_cell_judged` "
+                  "names its spawns `CF-{tag}-{pid}-{abs(hash(cell))}`: Python's "
+                  "per-process string hash and the worker pid, so identical "
+                  "re-runs write different trial ids and cannot be diffed",
+        rows=("118",),
+        files=("scripts/counterfactual_cost_rejudge.py",),
+        tier=3,
+        note="Logged by the F20 fold (L14, addendum 617) while wiring CL-88's "
+             "isolation proof into the same file. The ids are scratch and never "
+             "counted, so no pass rate moves; a stable digest of the cell is the "
+             "obvious repair, its own act. The same file also carries CL-88's "
+             "hook, so an edit here is read against `tests/test_pool_witness.py`.",
+    ),
+    Cluster(
+        key="F32-REGIME-LOOPS-NOT-RUNNING",
+        mechanism="`scripts/regime_loop.py` and `scripts/cross_asset_loop.py` "
+                  "last wrote 2026-09-01 and 2026-08-26 and neither is under "
+                  "the daemon manager, so the estate's current-regime answer "
+                  "is a month old and the decay monitor's recorder (CL-04) "
+                  "records nothing",
+        rows=("123",),
+        files=("scripts/regime_loop.py", "scripts/cross_asset_loop.py"),
+        tier=3,
+        note="Logged by the F11 fold (L18, addendum 616). Operations, not a "
+             "ruling: whether these loops belong under the daemon manager is "
+             "the runtime owner's call. `scripts/cross_asset_loop.py` was "
+             "edited by F11 to record fragility; restarting it re-writes its "
+             "historical sweep, which `--score` already de-duplicates.",
+    ),
 )
 
 
@@ -907,6 +991,9 @@ def main(argv=None) -> int:
     ap.add_argument("--cluster", help="one cluster in full")
     ap.add_argument("--tier", type=int)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--status", action="store_true",
+                    help="ONE SCREEN to resume on: what is done, what is "
+                         "live, what is left, and what waits on the owner")
     args = ap.parse_args(argv)
 
     sys.stdout.reconfigure(encoding="utf-8")
@@ -923,6 +1010,68 @@ def main(argv=None) -> int:
             "waves": [[c.key for c in w] for w in waves()],
             "shared_writes": list(SHARED_WRITES),
         }, indent=2))
+        return 0
+
+    if args.status:
+        # THE RESUME VIEW. Everything here is DERIVED from the live register
+        # and the live git log, so it cannot go stale the way a hand-written
+        # status did within the hour on 2026-10-06.
+        import subprocess
+        finished = done_keys()
+        live = [c for c in CLUSTERS if c.key not in finished]
+        print("=" * 72)
+        print(f"  {cov['n_open']} open faults | {cov['n_clusters']} clusters "
+              f"| {len(finished)} DONE | {len(live)} to do")
+        print("=" * 72)
+        print()
+        print("DONE — do not start a window on these:")
+        for k in sorted(finished):
+            rows = next(c.rows for c in CLUSTERS if c.key == k)
+            print(f"  {k:32s} {len(rows)} rows")
+        if not finished:
+            print("  (none yet)")
+        print()
+        print("NEXT, by wave — everything in wave 1 is safe together:")
+        for n, w in enumerate(waves(), 1):
+            if n > 2:
+                print(f"  ... {sum(len(x.rows) for ww in waves()[2:] for x in ww)}"
+                      f" rows in {len(waves()) - 2} later waves")
+                break
+            for c in w:
+                flag = "  [ALONE]" if c.alone else ""
+                blocked = "  BLOCKED ON A RULING" if "BLOCKED ON A RULING"                     in c.note else ""
+                print(f"  wave {n}  {c.key:32s} tier {c.tier} "
+                      f"{len(c.rows)} rows{flag}{blocked}")
+        print()
+        print("WAITING ON THE OWNER — these block or distort work:")
+        owed = [c for c in CLUSTERS
+                if "BLOCKED ON A RULING" in c.note and c.key not in finished]
+        for c in owed:
+            print(f"  {c.key:32s} CL-{', CL-'.join(c.rows)}")
+        print("  (also check: py -3.14 tools/rulings_tickets.py)")
+        print()
+        print("LAST 6 COMMITS — what the waves actually achieved:")
+        log = subprocess.run(["git", "log", "--oneline", "-6"],
+                             capture_output=True, text=True,
+                             encoding="utf-8", cwd=str(REPO)).stdout
+        for line in log.strip().splitlines():
+            print(f"  {line[:98]}")
+        print()
+        print("BEFORE YOU START A WINDOW:")
+        print("  py -3.14 tools/gen_build_orders.py    # refresh BUILD_ORDERS.md")
+        print("  py -3.14 tools/fold_clusters.py --waves")
+        print("  then paste that cluster's block from BUILD_ORDERS.md")
+        print()
+        print("KNOWN TEST FAILURES THAT ARE NOBODY'S REGRESSION — compare "
+              "against these:")
+        print("  test_addendum_citations..::..gains_no_new_duplicates  "
+              "(addendum 535, long-standing)")
+        print("  test_fx_per_pair_cost::..does_not_cost_the_crypto_blocks")
+        print("  test_opportunity_disposition::..fifteen_at_detection")
+        print("  test_supersede_duplicate_orders::..one_open_order_per_condition")
+        print("  test_one_register::test_the_fault_log_parses_as_an_issuance_site")
+        print("      ^ the CL ids are not contiguous (gaps are now CORRECT by "
+              "ruling); the assertion is what needs repair, not the ids")
         return 0
 
     if args.protocol:
