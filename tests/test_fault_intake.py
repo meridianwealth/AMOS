@@ -102,6 +102,10 @@ PLANTS = {
     "NEW_CLUSTER_FIELDS": dict(cluster=None, new_cluster={"key": "F99-X"}),
     "NEW_CLUSTER_EXISTS": dict(cluster=None, new_cluster={
         "key": "F27-FAULT-INTAKE", "mechanism": "m", "files": ["a.py"], "tier": 3}),
+    "NEW_CLUSTER_KEY": dict(cluster=None, new_cluster={
+        "key": "no-number-here", "mechanism": "m", "files": ["a.py"], "tier": 3}),
+    "NEW_CLUSTER_NUMBER_TAKEN": dict(cluster=None, new_cluster={
+        "key": "F27-A-DIFFERENT-NAME", "mechanism": "m", "files": ["a.py"], "tier": 3}),
 }
 
 
@@ -325,3 +329,24 @@ def test_the_repaired_id_space_check_fails_each_plant_and_passes_its_twin(
         assert probs == []
     else:
         assert any(expect in p for p in probs), (plant, probs)
+
+
+def test_a_taken_cluster_number_is_refused_inside_the_lock_too():
+    """The exact-key test let a second F33 in (2026-10-07). The number is
+    re-checked by `add_cluster` itself, so two doors racing on one number
+    cannot both pass validation and both write."""
+    src = CLUSTERS.read_text(encoding="utf-8")
+    with pytest.raises(FI.IntakeRefused, match="taken"):
+        FI.add_cluster(src, {"key": "F27-SOMETHING-ELSE", "mechanism": "m",
+                             "files": ["a.py"], "tier": 3}, "9999")
+    n = FI.next_cluster_number(FI._cluster_rows(src))
+    assert n > max(FI.cluster_number(k) or 0 for k in FI._cluster_rows(src))
+
+
+def test_the_door_writes_keys_in_the_files_own_double_quotes():
+    """A peer's key="F3 grep missed the door's repr()-quoted keys (2026-10-07)."""
+    out = FI.add_cluster(CLUSTERS.read_text(encoding="utf-8"),
+                         {"key": "F99-PLANTED", "mechanism": "it's planted",
+                          "files": ["scripts/x.py"], "tier": 3, "note": "n"}, "9999")
+    assert 'key="F99-PLANTED"' in out and "key='F99" not in out
+    assert FI._cluster_rows(out)["F99-PLANTED"] == ("9999",)

@@ -57,6 +57,7 @@ unattended may call it — `tests/test_fault_intake.py` asserts no module under
 from __future__ import annotations
 
 import ast
+import json
 import math
 import os
 import re
@@ -316,9 +317,35 @@ def validate(d: FaultDraft, *, repo: Path = REPO,
             out.append(Problem("NEW_CLUSTER_FIELDS", f"new_cluster lacks {miss}"))
         elif nc["key"] in keys:
             out.append(Problem("NEW_CLUSTER_EXISTS", f"{nc['key']!r} exists"))
+        elif cluster_number(nc["key"]) is None:
+            out.append(Problem("NEW_CLUSTER_KEY",
+                               f"{nc['key']!r} is not F<n>-<NAME> — "
+                               f"use F{next_cluster_number(keys)}-<NAME>"))
+        elif cluster_number(nc["key"]) in {cluster_number(k) for k in keys}:
+            # Found 2026-10-07 by its first other user: the exact-key test let
+            # a SECOND F33 in (`F33-SALTED-HASH-SEEDS` beside
+            # `F33-CROSS-ASSET-PANEL-OWNERS`). A cluster NUMBER is an id like
+            # a fault id, so it is issued, never reused.
+            out.append(Problem("NEW_CLUSTER_NUMBER_TAKEN",
+                               f"F{cluster_number(nc['key'])} is taken — the "
+                               f"next free cluster number is "
+                               f"F{next_cluster_number(keys)}"))
         elif nc.get("tier") not in (1, 2, 3):
             out.append(Problem("NEW_CLUSTER_TIER", "tier must be 1, 2 or 3"))
     return out
+
+
+_CLUSTER_KEY = re.compile(r"^F(\d+)-[A-Z0-9][A-Z0-9-]*$")
+
+
+def cluster_number(key: str) -> Optional[int]:
+    m = _CLUSTER_KEY.match(key or "")
+    return int(m.group(1)) if m else None
+
+
+def next_cluster_number(keys) -> int:
+    nums = [n for n in (cluster_number(k) for k in keys) if n is not None]
+    return (max(nums) if nums else 0) + 1
 
 
 def _resolves(p: str, repo: Path) -> bool:
@@ -539,20 +566,29 @@ def add_cluster(src: str, nc: dict, local: str) -> str:
     before = _cluster_rows(src)
     if nc["key"] in before:
         raise IntakeRefused(f"cluster {nc['key']!r} exists")
+    # re-checked here, INSIDE the door's lock, so two doors cannot take one
+    # number between their validations
+    if cluster_number(nc["key"]) in {cluster_number(k) for k in before}:
+        raise IntakeRefused(f"cluster number F{cluster_number(nc['key'])} is "
+                            f"taken; next free is F{next_cluster_number(before)}")
     tup = _clusters_node(src)
     lines = src.split("\n")
     close = tup.end_lineno - 1
     if lines[close].strip() != ")":
         raise IntakeRefused("CLUSTERS' closing paren is not on its own line")
-    files = ", ".join(repr(f) for f in nc["files"]) + ("," if len(nc["files"]) == 1 else "")
+    # DOUBLE quotes, as every hand-written entry in the file: the first door
+    # writes used repr()'s single quotes, and a peer's `key="F3` grep missed
+    # them (2026-10-07). json.dumps of a str is a valid Python literal.
+    q = lambda v: json.dumps(v, ensure_ascii=False)
+    files = ", ".join(q(f) for f in nc["files"]) + ("," if len(nc["files"]) == 1 else "")
     block = ["    Cluster(",
-             f"        key={nc['key']!r},",
-             f"        mechanism={nc['mechanism']!r},",
+             f"        key={q(nc['key'])},",
+             f"        mechanism={q(nc['mechanism'])},",
              f'        rows=("{local}",),',
              f"        files=({files}),",
              f"        tier={int(nc['tier'])},"]
     if nc.get("note"):
-        block.append(f"        note={nc['note']!r},")
+        block.append(f"        note={q(nc['note'])},")
     block.append("    ),")
     out = "\n".join(lines[:close] + block + lines[close:])
     after = _cluster_rows(out)

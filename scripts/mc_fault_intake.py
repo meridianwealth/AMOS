@@ -51,10 +51,10 @@ VAULT_LOG = Path(os.environ.get("AMOS_VAULT")
 
 R24 = {
     "red": [
-        "each of the door's twelve validation rules planted ALONE on a healthy "
+        "each of the door's fourteen validation rules planted ALONE on a healthy "
         "draft: CELL_EMPTY, WHERE_NO_PATH, OWNER_UNKNOWN, RULING_CELL, "
         "RULING_AMBIGUOUS, EVIDENCE_UNDATED, CLASS_UNKNOWN, CLASS_K00_REASON, "
-        "CLUSTER_UNKNOWN, CLUSTER_CHOICE, NEW_CLUSTER_FIELDS, NEW_CLUSTER_EXISTS "
+        "CLUSTER_UNKNOWN, CLUSTER_CHOICE, NEW_CLUSTER_FIELDS, NEW_CLUSTER_EXISTS, NEW_CLUSTER_KEY, NEW_CLUSTER_NUMBER_TAKEN (added 2026-10-07: a reused F-number got past an exact-key test) "
         "— each must be refused by its own code and write nothing",
         "--plant-skip-the-door: a writer that does not take the door's lock "
         "edits the log while the door holds it — the door must refuse and "
@@ -98,6 +98,10 @@ PLANTS = {
     "NEW_CLUSTER_FIELDS": dict(cluster=None, new_cluster={"key": "F99-X"}),
     "NEW_CLUSTER_EXISTS": dict(cluster=None, new_cluster={
         "key": "F27-FAULT-INTAKE", "mechanism": "m", "files": ["a.py"], "tier": 3}),
+    "NEW_CLUSTER_KEY": dict(cluster=None, new_cluster={
+        "key": "no-number-here", "mechanism": "m", "files": ["a.py"], "tier": 3}),
+    "NEW_CLUSTER_NUMBER_TAKEN": dict(cluster=None, new_cluster={
+        "key": "F27-A-DIFFERENT-NAME", "mechanism": "m", "files": ["a.py"], "tier": 3}),
 }
 
 

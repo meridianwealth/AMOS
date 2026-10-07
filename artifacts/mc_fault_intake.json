@@ -48,6 +48,18 @@
   "NEW_CLUSTER_FIELDS:twin": {
    "green": true
   },
+  "NEW_CLUSTER_KEY:plant": {
+   "red": true
+  },
+  "NEW_CLUSTER_KEY:twin": {
+   "green": true
+  },
+  "NEW_CLUSTER_NUMBER_TAKEN:plant": {
+   "red": true
+  },
+  "NEW_CLUSTER_NUMBER_TAKEN:twin": {
+   "green": true
+  },
   "OWNER_UNKNOWN:plant": {
    "red": true
   },
@@ -115,7 +127,7 @@
      0,
      0,
      0,
-     3
+     0
     ],
     "gaps": 0,
     "lost_rows": 1,
@@ -188,7 +200,12 @@
    "CL-121",
    "CL-122",
    "CL-123",
-   "CL-129"
+   "CL-129",
+   "CL-130",
+   "CL-131",
+   "CL-132",
+   "CL-133",
+   "CL-134"
   ],
   "refused": {
    "CL-100": [
@@ -198,7 +215,7 @@
     "RULING_CELL"
    ]
   },
-  "rows": 26
+  "rows": 31
  },
  "seeds": [
   20261007,
@@ -258,6 +275,6 @@
    "I3_door_race_clean": true,
    "I4_old_route_race_visible": true
   },
-  "string": "GREEN: 14 of 14 plants RED, 14 of 14 twins GREEN, door race clean on 2 seed(s): True, old-route collision visible: True; replay 26 rows since CL-100, 2 would be refused"
+  "string": "GREEN: 16 of 16 plants RED, 16 of 16 twins GREEN, door race clean on 2 seed(s): True, old-route collision visible: True; replay 31 rows since CL-100, 2 would be refused"
  }
 }
