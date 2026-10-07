@@ -96,6 +96,35 @@ LOOPS = {
     "alerts": (["scripts/loop_alerts.py", "--continuous",
                 "--interval-seconds", "60"],
                "data/alerts/alerts_run.log"),
+    # CL-123 (2026-10-07): the two regime loops. They were NEVER under this
+    # manager — `git log -S "regime_loop" -- scripts/daemon_manager.py` over
+    # the whole history returns no commit, and the same for cross_asset_loop
+    # — so nothing started them after a reboot, nothing restarted them, and
+    # no store they write sits inside any liveness census. Measured silence
+    # before this entry: `artifacts/regime_loop_calls.jsonl` last row
+    # 2026-09-01T11:57:23Z (36 days) and `artifacts/cross_asset_regime_
+    # calls.jsonl` 2026-08-26T11:39:20Z (42 days), with no alarm of any kind.
+    #
+    # REGISTRATION IS THE MECHANISM, NOT A NEW MONITOR. `LOOPS` is the one
+    # table `scripts/loop_alerts.py` `daemon_liveness` iterates, so a dead
+    # loop becomes a P0 "DAEMON NOT RUNNING" candidate in
+    # `adaptive_apex/alerts/rules.py` `daemons_down` within the alerts poll,
+    # and `HC.daemon_code` gains its code-freshness question for each. R1
+    # BASIS for restarting rather than only alarming: Gray 1985 (Tandem TR
+    # 85.7, primary, grade A) measured *"one out of 132 software faults was
+    # a Bohrbug, the remainder were Heisenbugs"* — retry cures the great
+    # majority. Gray's own discriminator is also why the cross-asset loop
+    # DECLARES its input rather than only being restarted: a fault that
+    # survives retry is solid, and restart will not cure it.
+    #
+    # PROVISIONAL. The CL-123 row says *"whether it belongs under the daemon
+    # manager is the runtime owner's"* call. Per CLAUDE.md's governance rule
+    # the stated default is implemented, marked provisional and surfaced —
+    # not resolved. Neither script takes arguments: each loops on its own.
+    "regime": (["scripts/regime_loop.py"],
+               "data/loop_state/regime_run.log"),
+    "cross_asset": (["scripts/cross_asset_loop.py"],
+                    "data/loop_state/cross_asset_run.log"),
 }
 
 
@@ -298,7 +327,7 @@ def _unmanaged() -> list:
             ["powershell", "-NoProfile", "-Command",
              "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" "
              "| Where-Object { $_.CommandLine -match "
-             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py' } "
+             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py' } "
              "| ForEach-Object { $_.ProcessId }"],
             capture_output=True, text=True, timeout=15)
         live = {int(x) for x in out.stdout.split() if x.strip().isdigit()}

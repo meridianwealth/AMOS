@@ -31,6 +31,30 @@ The threshold is recomputed from bars strictly before each labelled one, so a
 call could have been made on the day it applies to. A loop using the hindsight
 labeller would look excellent and be worthless.
 
+WHAT A ROW IS, AND WHY IT IS NOT ONE PER POLL (CL-123, 2026-10-07)
+==================================================================
+`hist[sym]` gains a bar ONLY on the UTC date roll, so `filtered_labels`
+returns the identical label on every poll in between: at one poll a minute
+over twenty series that is the same regime call written 28,800 times a day.
+DERIVED FROM DATA: the log on disk held 171,582 rows / 52.4 MB for roughly
+six days of running (171,582 / 20 series = 8,579 polls at 60s). `should_record`
+is now the rule — the FIRST poll, a LABEL CHANGE, or a BAR ROLL: every
+distinct call, and no duplicate of one. `live_price` and
+`ticks_since_bar_close` survive on the rows that are written; their
+within-day path does not, which is the stated cost of the change. Nothing
+reads this log today (measured 2026-10-07: zero code readers), so no
+consumer loses a field it was using.
+
+THE SEED STITCH IS NO LONGER SILENT (CL-123, 2026-10-07)
+========================================================
+The EOD seed ends wherever the price cache ends, and that is weeks behind a
+restart: MEASURED 2026-10-07, the cache's newest bars ran from 2026-08-20
+(BTC-USD, SPY, UUP) to 2026-08-25 (ETH-USD, XRP-USD) — a 42-day hole, which
+the loop then stitches to live Kraken ticks. The docstring above promises the
+FEED seam is never silent and `bar_source` carries it; the GAP was silent.
+Every row now carries `seed_last_bar` and `seed_gap_days` (`seed_gap_days()`,
+whose date is threaded in), recorded, never a decision input.
+
 DETERMINISM
 ===========
 The clock is read here, at the edge, and threaded into the record — never
@@ -43,7 +67,7 @@ import pathlib
 import sys
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
@@ -71,6 +95,32 @@ POLL_SECONDS = 60
 
 #: The dollar leg to divide out. UUP is the estate's dollar-index ETF.
 DEFLATOR = "UUP"
+
+
+def should_record(*, polls: int, changed: bool, rolled: bool) -> bool:
+    """Is this poll a CALL worth a row? CL-123.
+
+    Between UTC date rolls no bar is added, so the label cannot move and a row
+    per poll is the same answer restated — 28,800 times a day over twenty
+    series. A row is earned by the FIRST poll (the opening call), a LABEL
+    CHANGE, or a BAR ROLL (a new bar is a new information set even when the
+    label it yields is unchanged).
+
+    Named rather than inlined so the gate can exercise the real rule:
+    `scripts/mc_cl123_regime_loops.py`.
+    """
+    return bool(polls == 1 or changed or rolled)
+
+
+def seed_gap_days(seed_last_bar: str, as_of: date) -> int:
+    """Days between the EOD seed's last bar and `as_of` — the stitch's size.
+
+    `as_of` is THREADED IN. No clock is read here: the caller reads it once at
+    the edge, which keeps this a recorded field rather than a decision input.
+    A negative result would mean a seed bar dated after the day being asked
+    about and is returned as it is, not clamped — a clamp would hide it.
+    """
+    return (as_of - date.fromisoformat(seed_last_bar)).days
 
 
 def seed_history():
@@ -143,6 +193,17 @@ def main() -> int:
         print(f"  seeded {sym:<9}{len(rows)} bars, last {rows[-1]['ts']}")
 
     LOG.parent.mkdir(parents=True, exist_ok=True)
+
+    # CL-123: the stitch's own size, recorded on every row. ONE clock read,
+    # at the edge, for a RECORDED field — never a decision input.
+    seed_last = {s: rows[-1]["ts"] for s, rows in hist.items() if rows}
+    _start_day = datetime.now(timezone.utc).date()
+    seed_gap = {s: seed_gap_days(d, _start_day) for s, d in seed_last.items()}
+    if seed_gap:
+        print(f"  seed stitch: widest gap {max(seed_gap.values())} day(s) "
+              f"between the EOD cache and today, recorded per row as "
+              f"seed_gap_days", flush=True)
+
     pending: dict = {}          # sym -> (utc_date, [ticks])
     last_state: dict = {}
     polls = 0
@@ -176,12 +237,14 @@ def main() -> int:
             if sym not in hist:
                 continue
             day, ticks = pending.get(sym, (today, []))
+            rolled = False
             if day != today and ticks:
                 # **THE BAR CLOSES ON THE DATE ROLL, NOT ON A POLL.** Its
                 # close is the last tick of that UTC day.
                 hist[sym].append({"ts": day, "close": ticks[-1],
                                   "source": "kraken-live"})
                 day, ticks = today, []
+                rolled = True
             ticks.append(px)
             pending[sym] = (day, ticks)
 
@@ -192,6 +255,12 @@ def main() -> int:
             state, info_set = labels[last_ts]
             changed = last_state.get(sym) != state
             last_state[sym] = state
+
+            # CL-123: one row per CALL. `last_state` is updated above on
+            # EVERY poll, so skipping the write never makes the next poll
+            # read as a change it was not.
+            if not should_record(polls=polls, changed=changed, rolled=rolled):
+                continue
 
             rec = {
                 "recorded_at": now.isoformat(),
@@ -205,6 +274,11 @@ def main() -> int:
                 "changed": changed,
                 # The seam between the two feeds, on every row.
                 "bar_source": hist[sym][-1]["source"],
+                # CL-123: and the SIZE of the hole at that seam.
+                "seed_last_bar": seed_last.get(sym),
+                "seed_gap_days": seed_gap.get(sym),
+                "write_reason": ("first-poll" if polls == 1 else
+                                 "bar-roll" if rolled else "label-change"),
             }
             with LOG.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(rec) + "\n")

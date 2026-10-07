@@ -557,6 +557,7 @@ FOLDED_CL_IDS = frozenset({
     "04",     # L18 CR-REGIME-REACH (addendum 616)
     "05",     # L18 CR-REGIME-REACH (addendum 616)
     "52",     # L18 CR-REGIME-REACH (addendum 616)
+    "123",    # L24 CR-REGIME-LIFECYCLE — the loops registered and alarmed
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

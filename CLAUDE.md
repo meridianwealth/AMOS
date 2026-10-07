@@ -809,9 +809,21 @@ ledger addenda 583–587):* one pointer, per this file's rules.
 |---|---|
 | **Does a regime forecast beat its baseline — and WHICH baseline?** | `adaptive_apex/runtime/regime_forecast.py`: `HorizonClimatology` is the bar a DISTRIBUTION must beat (persistence is the bar for accuracy only), and `score_probabilistic` refuses a skill without it. The ruled `RegimeForecaster` loses to it; `AlignedForecaster` beats it and is a candidate pending R-EST-9, Hussain's. The measurement is `scripts/mc_f11_regime_modules.py`; the decay monitor's forward record is `scripts/cross_asset_loop.py` with `--score` |
 
-The map's row *"What regime is it, right now?"* names two loops that have not
+The map's row *"What regime is it, right now?"* names two loops that ~~have not
 written since 2026-08-26 and 2026-09-01 (fault CL-123). Until one runs, the
-answer it points to is a month old.
+answer it points to is a month old.~~
+
+*Struck 2026-10-07, same day, by the CL-123 fold (ledger addendum 626): both
+loops are now registered in `scripts/daemon_manager.py` and RUNNING under it,
+and the regime loop has written on current code. The dates and the fault id
+were accurate; what is no longer true is "until one runs". Read the row's
+answer as live for the per-asset loop. **The joint view is a different
+matter and is NOT fixed:** `scripts/cross_asset_loop.py` runs and can emit no
+live call at all, because `artifacts/cross_asset_panel.csv` has no producer
+anywhere in the tree and the panel builder writes a differently-defined JSON
+file — logged as its own fault through the fault-intake door. The loop now
+records a `panel-stalled` row saying so at every start, so the silence is on
+its record rather than inferred.*
 
 *Dated addition, 2026-10-07 (append, not a table edit; ledger addendum
 614):* one pointer, per this file's rules.
@@ -819,3 +831,10 @@ answer it points to is a month old.
 | Question | Where the answer lives |
 |---|---|
 | **Why did a strategy fail the MinTRL door, could more data have passed it, and may a bar or a P&L tail ever be excluded?** | `adaptive_apex/research/sufficiency_attribution.py` reads each judged row's door record as NEVER (holdout Sharpe at or below zero), SHORT or SUFFICIENT, states a SHORT cell's requirement as a CALENDAR multiple of its holdout, and names which route reaches it — more calendar or low-correlation breadth, never more bars of the same span (MinTRL's authors work it in years); `minimum_detectable_sharpe` in `adaptive_apex/research/deflated_sharpe.py` is MinTRL's exact inverse. Exclusion is `config/outlier_policy.yaml` (dated, provisional, in shadow) via `adaptive_apex/research/outlier_policy.py`: only an invalid print, by one neighbour rule; evaluated P&L is never winsorized or trimmed; a feature's winsorization level is declared there before the family is built. The MC gate is `scripts/mc_f18_statistical_policy.py` |
+
+*Dated addition, 2026-10-07 (append, not a table edit; ledger addendum
+626, fault CL-123 folded as L24):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **Is a standing loop actually RUNNING, and what notices when it stops?** | `scripts/daemon_manager.py`'s `LOOPS` — **the one table, and registration in it IS the alarm**: `scripts/loop_alerts.py` `daemon_liveness` iterates it and nothing else, so `adaptive_apex/alerts/rules.py` `daemons_down` raises a P0 `DAEMON NOT RUNNING` for any member whose pid is gone, and `HC.daemon_code` asks whether each is on current code. A loop ABSENT from that table is watched by nothing whatever — which is how both regime loops ran under no lifecycle and alarmed nothing for over a month. A loop's script must also be in the `_unmanaged` ghost pattern or a stale copy runs invisibly beside the managed one. **A store under `artifacts/` is outside the liveness census entirely** (`adaptive_apex/health/store_liveness.py` walks `data/` only), so a loop whose only output lands there cannot be watched by store freshness — its process liveness is the whole of its liveness. The gate is `scripts/mc_cl123_regime_loops.py`; read `research/R-CL123-regime-loop-lifecycle.md` §6 before trusting any of it, because three of this fix's own defects were found by RUNNING the loops and none by reading them |

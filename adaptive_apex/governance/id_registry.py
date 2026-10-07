@@ -826,6 +826,20 @@ CL_DISPOSITION: dict = {
     "04": "CR-REGIME-REACH",
     "05": "CR-REGIME-REACH",
     "52": "CR-REGIME-REACH",
+    # L24 / F32 — the regime loops' lifecycle. Both loops had NEVER been under
+    # the daemon manager (`git log -S` finds no commit for either name in it,
+    # ever), so nothing ran them, nothing restarted them and nothing alarmed:
+    # silent 36 and 42 days. Registering them in `daemon_manager.LOOPS` is the
+    # alarm — `loop_alerts.daemon_liveness` iterates that one table and
+    # `alerts/rules.daemons_down` raises P0 from it. Verified live: both now
+    # RUNNING under the manager and a planted death raises two P0s.
+    #
+    # NOTE, and it supersedes the L18 clause above rather than editing it:
+    # that comment reads "CL-123 is LOGGED, not folded", which was true when
+    # the F11 fold wrote it earlier on 2026-10-07 and is no longer. Left
+    # untouched because it is another session's line; this entry is the
+    # record.
+    "123": "CR-REGIME-LIFECYCLE",
 }
 
 

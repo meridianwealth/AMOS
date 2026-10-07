@@ -60,6 +60,29 @@ FORWARD test — `--score` reads the log back and scores every recorded call
 whose five-bar outcome has since arrived, so the monitor's AUC and the
 candidate's skill accrue on bars no fit has seen.
 
+RESTART SAFETY AND A DEAD INPUT (CL-123, 2026-10-07)
+====================================================
+**THE SWEEP NO LONGER DUPLICATES.** `main()` recomputes the historical sweep
+on every start, and the daemon manager restarts a loop on any change to code
+it imports, so an appending sweep wrote its whole 1,696 rows again per
+restart. The FIT still runs over the entire sweep — no parameter moves — and
+only bars already on the log are skipped when WRITING.
+
+**AND THE PANEL'S STALL IS ON THE RECORD.** `artifacts/cross_asset_panel.csv`
+has no producer in this tree: `scripts/build_cross_asset_panel.py` writes
+`cross_asset_panel.json`, which is a DIFFERENT panel (3,926 rows from
+2011-01-04 against the CSV's 4,989 from 2006-10-19, and every column a
+different definition — the CSV's `vix` is SPY's 21-bar realised vol at 0.0669,
+the JSON's is FRED VIXCLS at 17.38). So `if len(panel) <= seen` holds for
+ever and this loop can look alive while emitting nothing. It now writes one
+`panel-stalled` row per distinct stalled bar instead of polling silently. The
+row carries no `as_of_bar`, because a stall is not a call and would otherwise
+shadow the real call for that bar in `score_recorded_calls`.
+
+Repointing this loop at the JSON is NOT the fix and was not done: the
+parameter set is fitted on the CSV's definitions, so switching inputs would
+silently change what every call means. Logged as its own fault.
+
 DETERMINISM
 ===========
 The clock is read at the edge and threaded into the record, never inside a
@@ -164,6 +187,11 @@ def score_recorded_calls(rows) -> dict:
     """
     by_bar = {}
     for r in rows:
+        # CL-123: a `panel-stalled` diagnostic is not a call and carries no
+        # `as_of_bar`. Keying it by one would shadow the real call for that
+        # bar and drop it from the score.
+        if "as_of_bar" not in r:
+            continue
         by_bar[r["as_of_bar"]] = r
     bars = sorted(by_bar)
     H = RX.HORIZON_BARS
@@ -194,6 +222,119 @@ def load_panel():
     rows = list(csv.DictReader(PANEL.open(encoding="utf-8")))
     return [{k: (v if k == "ts" else float(v)) for k, v in r.items()}
             for r in rows]
+
+
+def recorded_bars(log=None, *, requiring=()) -> set:
+    """The `as_of_bar` values already on the log — CL-123's restart guard.
+
+    With `requiring`, only the bars whose NEWEST row carries every named
+    field. **This parameter is the difference between a guard and a
+    regression**, and it was found by running `--score` on the real log after
+    the guard went in: every one of the 1,696 rows on disk PREDATES the F11
+    fragility recorder, so a guard keyed on the bar alone skipped them all
+    and the recorder could never populate the log — the guard would have
+    silently blocked the very thing CL-04 built. `score_recorded_calls`
+    collapses by bar and the last row wins, so rewriting a bar once to gain
+    the fields is correct and not a duplicate.
+
+    A row with no `as_of_bar` (a `panel-stalled` diagnostic) is not a call and
+    contributes nothing here. A malformed line is skipped rather than ending
+    the loop: a recorder that dies on one bad row records nothing thereafter.
+
+    The `isinstance` is not defensive noise and was not reasoned — the gate's
+    own test planted the line `"not json at all"`, which is VALID json (a
+    string), so `json.loads` returns a `str` and `.get` raised
+    `AttributeError` straight past the `ValueError` guard. A guard that
+    catches only the error it was written for is a guard whose docstring is
+    false for the rest.
+    """
+    p = log or LOG
+    if not p.exists():
+        return set()
+    newest = {}
+    with p.open(encoding="utf-8") as fh:
+        for line in fh:
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            bar = row.get("as_of_bar") if isinstance(row, dict) else None
+            if bar:
+                newest[bar] = row          # last row per bar wins, as scored
+    return {b for b, r in newest.items()
+            if all(r.get(f) for f in requiring)}
+
+
+def sweep_bars_to_skip(present: set, complete: set, *,
+                       effective_from=None) -> set:
+    """Which sweep bars this run must NOT write again.
+
+    A bar is settled when it is recorded WITH the recorder's fields, or when
+    it is recorded and sits before `effective_from`, where the recorder
+    declines to speak at all (`fragility_fields` returns `{}` there). Without
+    that second clause the pre-`effective_from` bars would never read as
+    complete and would be rewritten on EVERY restart — the unbounded growth
+    this guard exists to stop, reintroduced for the oldest third of the log.
+
+    `effective_from` of None means no models were fitted, so no bar can gain
+    fields and everything already present is settled.
+    """
+    if effective_from is None:
+        return set(present)
+    return set(complete) | {b for b in present if b < effective_from}
+
+
+#: The `phase` a stalled-panel diagnostic carries. Not a call: no `as_of_bar`.
+PANEL_STALLED = "panel-stalled"
+
+
+def panel_has_stalled(*, sweep_len: int, already: int, written: int) -> bool:
+    """Has the panel gained nothing this loop can emit a call for?
+
+    Named rather than inlined so the GATE can plant the condition and not
+    only the row it produces — the first version of the stall was tested
+    through `panel_stall_row` alone, and the trigger beside it was wrong in a
+    way no plant could see (`scripts/mc_cl123_regime_loops.py`, P6).
+
+    `already` is how many call bars were on the log BEFORE this run, so a
+    first-ever run (nothing recorded yet) is not a stall, it is a cold start.
+    `written == 0` with a non-empty sweep is the stall: every bar the sweep
+    could emit was already recorded.
+    """
+    return bool(sweep_len > 0 and already > 0 and written == 0)
+
+
+def panel_stall_row(*, newest_bar: str, recorded_at: str, panel_rows: int,
+                    newest_call_bar: str = "") -> dict:
+    """One row saying the panel has not advanced, so the silence is a RECORD.
+
+    `newest_bar` is the PANEL's own last bar and `newest_call_bar` the newest
+    bar the sweep can actually emit for. **They differ by one, always**, and
+    the row carries both rather than one: the sweep walks
+    `range(cut + WINDOW, len(panel))` and takes `panel[j - WINDOW:j]`, so its
+    last window ends at `panel[len(panel) - 2]`. MEASURED on the live panel
+    2026-10-07: 4,989 rows, panel max `2026-08-20`, newest emittable call
+    `2026-08-19`.
+
+    That off-by-one is why the stall is triggered by the sweep having written
+    NOTHING rather than by comparing the panel's max bar to the log — the
+    first version of this compared the panel's max and could never fire,
+    because that bar is never on the log by construction. It was found by
+    RUNNING the loop, not by the gate: the gate planted this row builder and
+    not the condition that calls it.
+
+    Nothing here reads a clock and nothing here decides.
+    """
+    return {
+        "recorded_at": recorded_at,
+        "phase": PANEL_STALLED,
+        "panel_newest_bar": newest_bar,
+        "newest_call_bar": newest_call_bar,
+        "panel_rows": panel_rows,
+        "note": ("the panel has gained no bar since the last run, so this "
+                 "loop can emit no call; artifacts/cross_asset_panel.csv has "
+                 "no producer in the tree (CL-123)"),
+    }
 
 
 def main(argv=None) -> int:
@@ -248,7 +389,13 @@ def main(argv=None) -> int:
     else:
         print(f"  fragility recorder: fitted to {models['fit_end']}, "
               f"recording from {models['effective_from']}")
-    age, prev = 0, None
+    # CL-123: the restart guard. `age` must still advance across EVERY sweep
+    # row — it is the run length of the declared regime and a model input —
+    # so the skip happens at the WRITE, never in the walk.
+    already = sweep_bars_to_skip(
+        recorded_bars(), recorded_bars(requiring=("fragility",)),
+        effective_from=models["effective_from"] if models else None)
+    age, prev, written = 0, None, 0
     with LOG.open("a", encoding="utf-8") as fh:
         for rec in sweep:
             age = age + 1 if rec["declared_regime"] == prev else 0
@@ -259,11 +406,34 @@ def main(argv=None) -> int:
                 margin=rec["margin"], age=age, row=panel[i],
                 prior=panel[i - RX.HORIZON_BARS] if i >= RX.HORIZON_BARS
                 else None))
+            if rec["as_of_bar"] in already:
+                continue
             fh.write(json.dumps(rec) + "\n")
-    written = len(sweep)
+            written += 1
+    skipped = len(sweep) - written
+    if skipped:
+        print(f"  restart guard: {skipped} sweep bar(s) already on the log, "
+              f"{written} appended")
+
+    # CL-123: a panel that has not advanced is said, not left as silence.
+    # THE CONDITION IS "THE SWEEP WROTE NOTHING", not "the panel's newest bar
+    # is on the log" — the latter can never fire, because the sweep's last
+    # window ends one bar short of the panel by construction. See
+    # `panel_stall_row`: found by running the loop, not by the gate.
+    if panel_has_stalled(sweep_len=len(sweep), already=len(already),
+                         written=written):
+        stall = panel_stall_row(newest_bar=max(b["ts"] for b in panel),
+                                newest_call_bar=sweep[-1]["as_of_bar"],
+                                recorded_at=now, panel_rows=len(panel))
+        with LOG.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(stall) + "\n")
+        print(f"  PANEL STALLED — panel ends {stall['panel_newest_bar']}, "
+              f"newest emittable call {stall['newest_call_bar']}, nothing "
+              f"new to emit; recorded as phase={PANEL_STALLED}")
     last = (sweep[-1]["as_of_bar"], sweep[-1]["declared_regime"]) if sweep \
         else None
-    print(f"  historical sweep: {written} calls, last {last}")
+    print(f"  historical sweep: {len(sweep)} calls ({written} newly "
+          f"written), last {last}")
 
     print(f"  now polling every {POLL_SECONDS}s for new panel bars\n")
     seen = len(panel)
