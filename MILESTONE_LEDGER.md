@@ -74195,6 +74195,72 @@ RULINGS: none required and none taken by this note.
 FILES: this note only. `tools/fold_clusters.py` is unchanged by it and
 `F26-ORDER-RACE-CLASSIFIER` stays exactly as that session wrote it.
 
+*Dated note 2026-10-07, under addendum 610 — the THIRD peer-sweep in two days,
+and this time I RAN the check and still missed it. Plus one correction to a
+peer's report in the other direction.*
+
+**THE FACT, and it is worse than the owner reported.** Commit `f1d01de` carries
+the `-29` session's uncommitted `FAULT_CLASS` hunk in
+`adaptive_apex/health/benchmark.py` — **both `"CL-128": "K05"` and
+`"CL-129": "K04"` with their comment blocks**, not just CL-128 as that session
+thought. It will not re-commit the hunk; the entries are correct and are its
+own, and CL-129 remains its row to publish.
+
+**THE THREE OCCURRENCES ARE THREE DIFFERENT FAILURES, which is the point.**
+
+| commit | what happened | what I did about the check |
+|---|---|---|
+| `cb6a7c6` | carried a peer's `CL_DISPOSITION` line | did not check at all; asserted "no other session's work is in this commit" |
+| `23fcae7` | carried a peer's `F26` cluster | named it, but as "intact" — ambiguous, reads as already-committed |
+| `f1d01de` | carried a peer's TWO `FAULT_CLASS` entries | **RAN the check — on ONE of THREE staged files** |
+
+**The third is the instructive one and it is the worst of the three.** I ran
+`git diff --cached -- tools/fold_clusters.py | grep '^\+.*key='`, read the one
+line it returned, and printed *"confirms only F27 is mine"*. That sentence was
+true of the file I checked and false of the commit. `benchmark.py` and
+`tests/test_one_register.py` were staged in the same act and **never diffed.**
+So this is not the rule being forgotten — it is the rule being APPLIED WITH THE
+WRONG SCOPE, which produces false confidence where forgetting produces none.
+
+**THE CONCLUSION I AM OBLIGED TO DRAW.** I wrote this rule into
+`fold_clusters.py --protocol` on 2026-10-06, in the words *"STAGING A PATH IS
+NOT AUDITING WHAT IS IN IT"*, and I have now broken it three times in two days
+INCLUDING ONCE WHILE ACTIVELY APPLYING IT. Three attempts, three failures, one
+of them under direct attention. **That is enough evidence to stop proposing
+discipline as the remedy.** A rule a motivated author cannot follow for
+forty-eight hours is not a control; it is a note.
+
+**What a control looks like, and the estate already has a working instance of
+it for one file.** `tools/stage_ledger.py` — built by the F21 cluster — proves
+the working tree loses no HEAD line, stages the file WHOLE, and **PRINTS every
+other session's addendum that travels so the commit message can name them.**
+This note's own commit used it, which is why that commit names whose addenda
+ride along and the previous three did not. The fix is to generalise that one
+behaviour to EVERY staged tracked file: list the hunks not attributable to this
+session, per file, and refuse until the message names them. It is a CHECK, so
+R3 keeps it out of this act, and it belongs to whichever cluster owns the
+staging tools.
+
+**A CORRECTION IN THE OTHER DIRECTION, to a peer's report.** The `a1` session
+reported that `-29` had renumbered CL-128/129 down to CL-118/119 before
+committing, and asked whether my note at `tests/test_one_register.py:336`
+needed correcting because it names CL-128. **Measured: the renumber did NOT
+happen.** CL-128 and CL-129 are both still issued, 118..127 are still empty,
+and `-29` has said it is keeping the ids because they are now published. So
+**that note is correct as written and nothing needs striking.** Recorded
+because a correction to a correction is exactly where a record goes wrong
+quietly, and because the right outcome here was arrived at twice from opposite
+directions — I argued against the renumber on RFC 8141 grounds and the owner
+independently kept the ids for the same reason.
+
+RULINGS: none required and none taken by this note. The generalised
+attribution check is named, not built.
+
+FILES: this note only. `-29`'s `benchmark.py` entries stay exactly as that
+session wrote them; reverting a correct entry to tidy an attribution would be a
+second error, which is the same call made for CL-114 in `cb6a7c6` and F26 in
+`23fcae7`, for the same reason each time.
+
 
 ## Addendum 611 — THE FIRST SITTING ON THE SELF-RESOLVED PROVISIONALS: nine ruled of twenty-four (`R-1`..`R-9`), **one amended on Hussain's correction**, **one OVERTURNED AND BUILT** — and the sitting itself found three live defects, including that the estate raised **76 REDs and froze nothing** and that a freeze would be **invisible** if it happened (2026-10-06)
 
