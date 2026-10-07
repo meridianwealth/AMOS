@@ -75838,6 +75838,76 @@ RULINGS: none raised and none taken. Both builds repair or add a CHECK under the
 
 FILES: `adaptive_apex/research/pool_witness.py` (new); `adaptive_apex/research/cost_sensitivity.py`; `scripts/cost_sensitivity_weekly.py`; `scripts/counterfactual_cost_rejudge.py`; `adaptive_apex/health/question_proof.py` (new); `adaptive_apex/health/detector_changes.py` (Registered L14); `scripts/run_health_checker.py` (step 6u); `scripts/mc_cl88_pool_witness.py` (new); `scripts/mc_question_proof.py` (new); `artifacts/mc_cl88_pool_witness.json`; `artifacts/mc_question_proof.json`; `tests/test_pool_witness.py` (new, 20); `tests/test_question_proof.py` (new, 6); `research/R-CL88-pool-witness.md`; `research/R-F20-health-estate.md`; `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` 20, 84, 88, 90, 91, 92); `adaptive_apex/health/benchmark.py` (`FAULT_CLASS` CL-118, CL-119); `tests/test_one_register.py` (the two ratchets); vault `05-build/open-items.md` (row L14, six fault rows, CL-118).
 
+*Dated note, 2026-10-07, same session — VERIFICATION FOR ADDENDUM 617.*
+
+**Suite, baseline** (started before any edit of mine reached a file the suite
+reads): **7,078 collected — 7,054 passed, 16 failed, 8 skipped** (32 min). Four
+failures are the handover's standing ones (duplicate 535; fx per-pair cost; the
+opportunity replay; the duplicate-orders live store). The other twelve were
+re-run alone and attributed. Eleven passed on re-run: three planted-runner tests,
+six `test_hunt_reask_floor` (AttributeError during prod-10's live F19 refactor
+of `scripts/loop_background.py`) and both `test_one_register` ratchets (a peer's
+register write in flight). One stayed red, `test_l_metamorphic`'s seq assertion
+(`31438 == 31436 + 1`), which is CL-112, the shared counter a live emitter
+advances. None of the twelve touches a file of mine.
+
+**Suite, after** (started after this addendum was appended): **7,225 collected
+— 7,210 passed, 7 failed, 8 skipped** (32 min). Four are the standing ones. One
+is `tests/test_one_register.py::test_the_fault_log_parses_as_an_issuance_site`,
+the contiguity assertion that ids 124..127 break while the published CL-128/129
+stand (§2 of this addendum names it). One is `test_decline_staleness`, which
+passes on re-run alone, so it was transient. **The seventh was mine**:
+`tests/test_health_spec_true_up.py::test_every_claimed_hc_question_is_named_in_the_master`.
+A new `HC.` question must be named in the governing master, and I had not
+opened that check before writing one, which is the handover's §4 lesson
+exactly. Fixed by a dated append to `amos_health_checker_v10.yaml` (its
+`health_visibility_closure_2026_10_02_03` list, beside I51's line; not
+`build_order`, so the derived build MD is unchanged). After the fix, the 9 files
+that read my late edits (incl. `tests/test_health_detector_changes.py`,
+`tests/test_health_benchmark.py`, `tests/test_cost_sensitivity.py`): **209
+passed, 1 failed** (the contiguity check). The +147 collected is every live
+session's new tests; mine are `tests/test_pool_witness.py` (28) and
+`tests/test_question_proof.py` (6).
+
+**THE REAL-JUDGE SMOKE, run three times, and each run taught something.** Six
+cells, two workers, the real judge, with the live pool witnessed across the run:
+
+1. Hook as first built: one worker VOIDED on the judge's own
+   `git rev-parse HEAD` (`scripts/run_specifications.py:1860`). The allowlist
+   recorded in §2 was added, and Windows' flattening of argv to one string was
+   found by its own test.
+2. With the git allowlist: BOTH workers voided on
+   `powershell.exe -Command (Get-CimInstance -ClassName Win32_Processor).NumberOfCores`,
+   which is joblib/loky's physical-core count
+   (`joblib/externals/loky/backend/context.py` `_count_physical_cores_win32`,
+   read from the installed source), with a `wmic` fallback. Admitted only as
+   its EXACT argv, since a general-purpose shell admitted by prefix would admit
+   anything. Pinned both ways: a different PowerShell command, the same command
+   with a chained `; rm`, `git commit`, and a Python child all still void.
+3. With the exact allowlist: **isolation PROVEN on both workers, 0 errors, 6 of 6
+   cells processed** (4 judged, 1 toll, 1 pilot refused). **The witness read
+   `untouched: True` with 39 rows appended by the live loop during the run**
+   (run 2: 41), the normal night the old digest called RED. Witnessed live, not
+   simulated.
+
+Run 2's reading is the one to keep: **a fail-closed guard that cannot see what
+the real code launches would have made the weekly run judge nothing.** Only a
+run of the real thing found both children. The unit gate could not have, since
+it plants the routes it knows.
+
+**Also written by this act, beyond the FILES line above:**
+`tools/fold_clusters.py` (cluster F31-REJUDGE-SPAWN-IDS for CL-118;
+`--check` OK); `amos_health_checker_v10.yaml` (the dated append above); vault
+`05-build/fault-build-order.md` (the L14 worksheet row); the `Order` column
+regenerated by `tools/register_order.py --write` (35 live rows, 161 DONE, L14
+DONE). `UNFOLDED_CL_BASELINE` was measured at 73 with CL-118 logged unfolded,
+and has since been re-measured by prod-10's L13 (72, after CL-19's fold). That
+is the right reading, and mine is struck there.
+
+RULINGS: none taken by this note; addendum 617 raised none.
+
+FILES: `adaptive_apex/research/pool_witness.py` (the child allowlist, git prefix and exact loky argv); `tests/test_pool_witness.py` (20 → 28); `amos_health_checker_v10.yaml`; `tools/fold_clusters.py`; vault `05-build/fault-build-order.md`; vault `05-build/open-items.md` (L14's test count).
+
 ## Addendum 618 — F19 `LOOP-MAIN-REFACTOR` folded as `L13 CR-SWEEP-STAGES` (CL-19): the row's figure was already corrected on the row, "no separable stages" was false, and the literature **reversed the design I had chosen** — `main()` 777 → 220, proved a byte-identical no-op in both modes, and the gate's own first baseline was a false positive with two of its four plants riding it (2026-10-07)
 
 **CLUSTER.** `F19-LOOP-MAIN-REFACTOR`, the cluster `tools/fold_clusters.py`

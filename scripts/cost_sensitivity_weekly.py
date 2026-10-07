@@ -92,7 +92,12 @@ def measured_throughput(workers: int) -> dict:
 
 def run_once(*, run_on: str, budget_s: float, workers: int, dry_run: bool,
              sample_seed: int, rejudge=None) -> dict:
-    sha_before = cs.sha256_of(POOL)
+    # CL-88: the pool's complete-line prefix is marked before; after, the
+    # witness proves it intact and attributes every row appended meanwhile.
+    from adaptive_apex.research import pool_witness as pw
+    pool_before = pw.mark(POOL)
+    sha_before = pool_before.prefix_sha256 if pool_before.exists else None
+    isolations = []
     with PROGRESS.open(encoding="utf-8") as fh:
         fold = cs.fold_toll_rows(fh)
     # Judged cells (they cleared the toll and leave no toll row), keyed
@@ -141,16 +146,30 @@ def run_once(*, run_on: str, budget_s: float, workers: int, dry_run: bool,
                 continue
             s = rj(float(cost), f"{run_on}/rt{int(cost)}", per_point, run_on, workers,
                    sample_seed)
+            isolations.append(s.get("isolation"))
             sample["points"].append({"cost_rt_bps": cost, "judged": s["tally"].get("judged"),
                                      "final_pass": s["tally"].get("final_pass"),
                                      "elapsed_s": s.get("elapsed_s")})
     judged = cs.read_judged_artifacts(REPO, run_on=run_on)
     sha_after = cs.sha256_of(POOL)
+    if isolations:
+        # every re-judge call must carry a proof, and every proof must hold;
+        # a call that returned none (an older runner) is not a proof
+        isolation = {"points": len(isolations),
+                     "workers": sum(int((i or {}).get("workers") or 0) for i in isolations),
+                     "proven": all(bool((i or {}).get("proven")) for i in isolations),
+                     "unproven_points": sum(1 for i in isolations if not (i or {}).get("proven"))}
+    else:
+        isolation = {"points": 0, "workers": 0, "proven": True,
+                     "basis": "no re-judge ran (dry run, or the budget bought no cell); "
+                              "this process only reads the pool"}
+    witness = pw.witness(POOL, pool_before, isolation=isolation)
     summary = cs.summarise(run_on=run_on, fold=fold, registry_rt_by_class=reg["by_class"],
                            judged_by_cost=judged, toll_multiple=cs.DEFAULT_TOLL_MULTIPLE,
                            pool_sha_before=sha_before, pool_sha_after=sha_after,
                            sample=sample, judged_fold=judged_fold,
-                           reference_pass_rate=ref_rate, reference_basis=ref_basis)
+                           reference_pass_rate=ref_rate, reference_basis=ref_basis,
+                           pool_witness=witness)
     summary["registry_basis"] = reg["basis"]
     out_dir = REPO / "artifacts" / "counterfactual" / run_on
     out_dir.mkdir(parents=True, exist_ok=True)

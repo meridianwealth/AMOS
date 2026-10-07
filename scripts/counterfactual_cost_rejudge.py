@@ -114,16 +114,44 @@ def _init_worker(scratch_dir: str, cost_rt_bps: float, tag: str, run_on: str):
     # this the weekly run left the loop's progress, dial and live regime-lag
     # paths bound to the estate while it judged.
     from adaptive_apex.research.loop_sandbox import redirect_loop_paths
+    from adaptive_apex.research import pool_witness as pw
+    live_pool = str(lb.POOL)                      # the counted pool, before the move
+    data_root = str(pathlib.Path(lb.REPO) / "data")
     redirect_loop_paths(lb, scratch_dir)
     lb.POOL = os.path.join(scratch_dir, f"scratch_pool_{os.getpid()}.jsonl")
+    # CL-88 (2026-10-07, research/R-CL88-pool-witness.md): every write-capable
+    # Python-level open of the live pool is refused in this worker, by file
+    # identity, and the worker proves its isolation after every cell. An
+    # unproven worker judges nothing - fail closed, never a verdict from a
+    # sandbox that could not show it was one.
+    pw.install_open_audit(live_pool)
+    proof = pw.isolation_proof(lb, data_root, live_pool)
+    pw.write_proof(scratch_dir, proof)
     _W.update(lb=lb, rs=rs, get_bars=get_bars, labels=filtered_labels,
               universe=_universe(), cost=cost_rt_bps / 1e4, cost_bps=cost_rt_bps,
-              tag=tag, run_on=run_on, pool_ids=set(), eff_map=dict(lb.EFFECTS))
+              tag=tag, run_on=run_on, pool_ids=set(), eff_map=dict(lb.EFFECTS),
+              pw=pw, live_pool=live_pool, data_root=data_root, scratch_dir=scratch_dir,
+              proven=bool(proof["proven"]))
 
 
 def _one_cell(cell):
     """Returns (category, row_or_None). Categories mirror the loop's own
-    outcomes so the tally reads like bg_progress."""
+    outcomes so the tally reads like bg_progress. CL-88: the worker's
+    isolation proof is re-written after every cell (its LAST state is what
+    the run reads), and a worker that could not prove it judges nothing."""
+    if not _W.get("proven"):
+        return "errors", {"cell": list(cell), "error": "ISOLATION NOT PROVEN: this worker "
+                          "could not show the live pool is out of its reach; not judged"}
+    try:
+        return _one_cell_judged(cell)
+    finally:
+        pw = _W["pw"]
+        proof = pw.isolation_proof(_W["lb"], _W["data_root"], _W["live_pool"])
+        pw.write_proof(_W["scratch_dir"], proof)
+        _W["proven"] = bool(proof["proven"])
+
+
+def _one_cell_judged(cell):
     sym, eff_name, iv = cell
     lb, rs = _W["lb"], _W["rs"]
     cost, run_on, tag = _W["cost"], _W["run_on"], _W["tag"]
@@ -253,6 +281,8 @@ def rejudge(cost_rt_bps: float, tag: str, limit, run_on: str, workers: int,
     out_dir.mkdir(parents=True, exist_ok=True)
     for old in out_dir.glob("scratch_pool*.jsonl"):
         old.unlink()
+    for old in out_dir.glob("isolation_*.json"):          # CL-88: last run's proofs
+        old.unlink()
     cells = candidate_cells(cost_rt_bps, lb.EFFECTS)
     population = len(cells)
     if limit:
@@ -288,6 +318,8 @@ def rejudge(cost_rt_bps: float, tag: str, limit, run_on: str, workers: int,
                "sample_seed": sample_seed,
                "sampling": ("seeded random sample" if (limit and sample_seed is not None)
                             else "alphabetical head" if limit else "full population")}
+    from adaptive_apex.research import pool_witness as pw
+    summary["isolation"] = pw.combine_proofs(pw.read_proofs(out_dir))
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     print(json.dumps(summary, indent=1))
     return summary

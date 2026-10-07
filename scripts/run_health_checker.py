@@ -452,6 +452,14 @@ def main() -> int:
     receipts.append(cited_values_receipt(
         run_on, ".", shadow="HC.arch.cited_values" in in_shadow)[0])
 
+    # 6u. CL-20, the general form (2026-10-07, F20 / L14): has each of the
+    # checker's OWN questions ever come out the other way — live, or under a
+    # benchmark plant? UNPROVEN is named, never called broken; a GREEN streak
+    # is not evidence (research/R-F20-health-estate.md). Born in shadow.
+    from adaptive_apex.health.question_proof import question_proof_receipt
+    receipts.append(question_proof_receipt(
+        run_on, ".", shadow="HC.discrimination.questions" in in_shadow)[0])
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

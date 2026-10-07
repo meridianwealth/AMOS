@@ -755,6 +755,29 @@ CHANGES: Tuple[Registered, ...] = (
                                     "first flags (5 causes fixed): no unseen "
                                     "instance yet — shadow until one is caught"),
         can_shadow=True),
+    Registered(
+        _c("L14", "question discrimination evidence",
+           "CL-20: the checker never asks whether a check has ever come out the "
+           "other way; door half built (HC.door.tally), its OWN questions never "
+           "asked it — Q1.A1 read GREEN on a month-old snapshot for 27 days (CL-84)",
+           "HC.discrimination.questions: per question, PLANTED (flipped under a "
+           "benchmark plant graded CAUGHT/NOTICED/SHADOW), FIRED_LIVE, UNPROVEN "
+           "(a verdict, never flipped) or NO_VERDICT; AMBER while any is UNPROVEN"),
+        ("HC.discrimination.questions",), (), 25,
+        (True, "on the live ledger of 2026-10-07: Q1.A1 — CL-84's question, GREEN "
+               "on a stale input for 27 days — reads UNPROVEN, as do 634 others "
+               "of 1,232; 16 PLANTED, 211 FIRED_LIVE, 370 NO_VERDICT"),
+        (True, "tests/test_question_proof.py: a question flipped by a plant, one "
+               "fired live, a shadow's capped would-read, a SKIPPED/ERROR-only one "
+               "and an INDISCRIMINATE plant are each kept out of UNPROVEN"),
+        (True, "one receipt a night naming questions; it files nothing in shadow"),
+        adjacent_by_hand=(True, "scripts/mc_question_proof.py: synthetic ledgers "
+                                "with a dead question, a planted one, a false "
+                                "alarm and a broad plant, each labelled as owed"),
+        prospective_by_hand=(False, "no plant has yet been AIMED at an UNPROVEN "
+                                    "question (pre-registered, grade E) — shadow "
+                                    "until one moves a question out of the list"),
+        can_shadow=True),
 )
 
 

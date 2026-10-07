@@ -50,6 +50,15 @@ WHAT THIS DOES THAT THE SPEC'S CHECK DOES NOT REQUIRE
   script hashes data/trials/kc4_pool.jsonl before and after and writes
   both digests into the summary; a run that changed it is a RED summary,
   not a silent one.
+  *Dated correction, 2026-10-07 (CL-88):* the whole-file digest could not
+  do this — the creation loop appends to the pool every cycle, so the digest
+  changed on a normal night and a leak read the same. The proof is now `adaptive_apex/research/pool_witness.py` — the pre-run
+  prefix proved byte-identical, each appended row attributed (the run's
+  marker, an unmarked kind, or the loop's), and the re-judge workers'
+  isolation proof (an audit hook refusing every write-capable open of the
+  live pool). `untouched` keeps its meaning to its reader: THIS run wrote
+  nothing into the pool and its history is intact. The two digests stay on
+  the summary as the prefix digest before and the whole file after.
 
 DETERMINISM: no clock (run_on is threaded); the judged sample is drawn
 with a seed carried on the summary; the toll leg is a pure fold.
@@ -360,7 +369,8 @@ def summarise(*, run_on: str, fold: Mapping, registry_rt_by_class: Mapping[str, 
               pool_sha_before: Optional[str], pool_sha_after: Optional[str],
               sample: Mapping, judged_fold: Optional[Mapping] = None,
               reference_pass_rate: Optional[float] = None,
-              reference_basis: str = "") -> dict:
+              reference_basis: str = "",
+              pool_witness: Optional[Mapping] = None) -> dict:
     """ONE summary: per class the grid, the exact toll curve (with its
     declared unknown band), the sampled judged curve (crypto only today —
     the runner re-judges crypto cells; other classes say so), the
@@ -423,8 +433,12 @@ def summarise(*, run_on: str, fold: Mapping, registry_rt_by_class: Mapping[str, 
     return {
         "kind": "cost_sensitivity", "run_on": run_on, "toll_multiple": toll_multiple,
         "classes": classes,
+        # CL-88: with a witness, `untouched` is its verdict; without one (a
+        # caller on the old contract) the digest equality stands, as before.
         "kc4_pool": {"sha256_before": pool_sha_before, "sha256_after": pool_sha_after,
-                     "untouched": (pool_sha_before == pool_sha_after)},
+                     "untouched": (bool(pool_witness["untouched"]) if pool_witness
+                                   else (pool_sha_before == pool_sha_after)),
+                     "witness": dict(pool_witness) if pool_witness else None},
         "sample": dict(sample),
         "reference_pass_rate": {"value": reference_pass_rate, "basis": reference_basis},
         "not_measured": [
@@ -448,5 +462,6 @@ def one_line(summary: Mapping) -> str:
                        (f", judged leg censored at {len(cens)} point(s)" if cens else
                         ", judged leg not measured")))
     pool = summary.get("kc4_pool", {})
-    return ("; ".join(bits) + f"; kc4_pool untouched={pool.get('untouched')}; "
-            f"run_on {summary.get('run_on')}")
+    why = ((pool.get("witness") or {}).get("reason") or "") if not pool.get("untouched") else ""
+    return ("; ".join(bits) + f"; kc4_pool untouched={pool.get('untouched')}"
+            + (f" ({why})" if why else "") + f"; run_on {summary.get('run_on')}")
