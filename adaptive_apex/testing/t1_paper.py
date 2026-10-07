@@ -255,7 +255,15 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
     snapshot = {"strategy_id": strategy_id, "held": held,
                 "hold_px": hold_px, "equity": equity,
                 "last_date": last, "pending": pending,
-                "trades_this_step": len(trades)}
+                "trades_this_step": len(trades),
+                #: `L12 CR-FORWARD-EXPOSURE` (2026-10-07, CL-08 / CL-63). How
+                #: many NEW bars this step processed, and each one's equity.
+                #: The runner steps every cycle, so most snapshots repeat the
+                #: last bar; without the count a reader cannot tell a copy
+                #: from an observation, nor a quiet rule from an engine that
+                #: saw nothing. Bounded: one pair per new bar, usually 0 or 1.
+                "bars_this_step": len(rets),
+                "bar_equity": [[p["date"], p["equity"]] for p in rets]}
     if expired is not None:
         # Recorded, never silent: a dropped order is a decision the engine
         # declined to act on, and a reader of the state must be able to see it.
@@ -268,7 +276,16 @@ def paper_running_score(equity_points: Sequence[Mapping]) -> Optional[float]:
     """FORWARD ONLY (F25's header): annualised Sharpe of the paper
     equity curve, weighted by T-R8's provisional 0.5. None below 20
     points — a score on a handful of bars is noise wearing a number
-    (floor chosen a priori; MinTRL governs anything that gates)."""
+    (floor chosen a priori; MinTRL governs anything that gates).
+
+    [Dated note, 2026-10-07, `L12 CR-FORWARD-EXPOSURE` (fault CL-08): this
+    function is correct only when each point is a BAR, and annualises by
+    252 whatever the instrument's calendar. `scripts/t1_paper_run.py` fed it
+    EVERY state row — a snapshot per loop cycle, ~46 a data day — so the
+    floor was met by repeats and the Sharpe was taken over the zeros
+    between copies. The runner now scores through `running_score_record`
+    below. This function is kept as written, for the break scripts that pin
+    its arithmetic; it is no longer the path a published score takes.]"""
     import math
     if len(equity_points) < 20:
         return None
@@ -281,16 +298,36 @@ def paper_running_score(equity_points: Sequence[Mapping]) -> Optional[float]:
     return PAPER_WEIGHT * (m / math.sqrt(var)) * math.sqrt(252)
 
 
+def running_score_record(state_rows: Sequence[Mapping], strategy_id: str
+                         ) -> dict:
+    """The published forward score, computed over one point per BAR.
+
+    `L12 CR-FORWARD-EXPOSURE` (2026-10-07, fault CL-08). Reduces the state
+    store to one equity point per bar date per leg (legs equal-weighted
+    AFTER that, R-CL-26), then scores with T-R8's weight, the existing
+    20-point floor counted in bars, the series' own calendar for the
+    annualisation, and Lo's standard error beside the number — see
+    `forward_exposure.score_from_path`. Returns the record; `score` is
+    None when the scorer refuses, and `reason` says why."""
+    from adaptive_apex.testing.forward_exposure import (
+        bar_path, score_from_path)
+    return score_from_path(bar_path(state_rows, strategy_id),
+                           weight=PAPER_WEIGHT)
+
+
 #: Why `paper_running_score` refuses — the same words its own docstring uses.
 SCORE_REFUSAL_REASON = ("T1: paper_running_score refused — fewer than 20 "
                         "equity points or zero variance; a score on a "
                         "handful of bars is noise wearing a number")
 
 
-def running_score_field(score):
+def running_score_field(score, reason: Optional[str] = None):
     """The store's form of the scorer's answer: the number, or the declared
     absence. ONE place, so `t1_paper_run` cannot reach for 0.0 again
-    (item 13A, addendum 304) and so the reason travels with the row."""
+    (item 13A, addendum 304) and so the reason travels with the row.
+    `reason` (L12, 2026-10-07): the bar-based scorer's own words for WHY it
+    refused, prefixed "T1: "; without it the fixed reason stands."""
     if score is None:
-        return {"not_applicable": SCORE_REFUSAL_REASON}
+        return {"not_applicable": (f"T1: {reason}" if reason
+                                   else SCORE_REFUSAL_REASON)}
     return float(score)

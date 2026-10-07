@@ -1115,30 +1115,68 @@ def _perf(root: str) -> Optional[dict]:
             "dd_now": _paper_dd_now(root)}
 
 
+def _paper_bar_series(root: str) -> Optional[dict]:
+    """{state key: [(bar date, equity), ...]} over the WHOLE paper store,
+    one point per bar (`L12 CR-FORWARD-EXPOSURE`, 2026-10-07, CL-08).
+
+    The two readers below took `_tail_jsonl(..., n=5000)`, which reads the
+    last 200 KB whatever `n` says — about 1,000 rows, one and a half data
+    days at ~690 cycle snapshots a day — and treated each SNAPSHOT as a
+    point. The drawdown therefore spanned a bar or two and aligned
+    strategies by ROW INDEX, and the 30-point sparkline was 30 copies of
+    the same few bars. None = the store is absent, never an empty book."""
+    path = os.path.join(root, "data/tester/t1_state.jsonl")
+    if not os.path.exists(path):
+        return None
+    out: dict = {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                sid, eq = r.get("strategy_id"), r.get("equity")
+                pts = r.get("bar_equity")
+                if not sid:
+                    continue
+                if isinstance(pts, list) and pts:
+                    for d, e in (x for x in pts if isinstance(x, list)
+                                 and len(x) == 2):
+                        out.setdefault(sid, {})[str(d)] = float(e)
+                elif (isinstance(r.get("last_date"), str)
+                      and isinstance(eq, (int, float))):
+                    out.setdefault(sid, {})[r["last_date"]] = float(eq)
+    except OSError:
+        return None
+    return {k: sorted(v.items()) for k, v in out.items() if v}
+
+
 def _paper_dd_now(root: str) -> str:
-    hist = _tail_jsonl(os.path.join(root, "data/tester/t1_state.jsonl"),
-                       n=5000) or []
-    by_day = {}
-    for r in hist:
-        sid = r.get("strategy_id")
-        eq = r.get("equity")
-        if sid and isinstance(eq, (int, float)):
-            by_day.setdefault(sid, []).append(float(eq))
-    if not by_day:
+    series = _paper_bar_series(root) or {}
+    if not series:
         return "not measured — no paper history"
-    n = max(len(v) for v in by_day.values())
-    means = []
-    for i in range(n):
-        vals = [v[i] for v in by_day.values() if len(v) > i]
-        if vals:
-            means.append(sum(vals) / len(vals))
+    # the book mean BY BAR DATE: each strategy enters on its first bar and
+    # carries its last equity across a date it has no bar for
+    dates = sorted({d for v in series.values() for d, _ in v})
+    last, means = {}, []
+    for d in dates:
+        for k, v in series.items():
+            for dd, e in v:
+                if dd == d:
+                    last[k] = e
+        if last:
+            means.append(sum(last.values()) / len(last))
     peak, dd = -1e9, 0.0
     for m in means:
         peak = max(peak, m)
         dd = min(dd, (m - peak) / peak * 100 if peak > 0 else 0.0)
     cur = (means[-1] - peak) / peak * 100 if peak > 0 else 0.0
     return (f"current {cur:+.2f}% from book-mean peak · worst "
-            f"{dd:+.2f}% (paper, measured from t1 history)")
+            f"{dd:+.2f}% (paper, measured from t1 history, "
+            f"{len(dates)} bar dates)")
 
 
 def _lq() -> list:
@@ -2405,15 +2443,10 @@ def _strategies(root: str) -> Optional[list]:
     # (append order IS time order), last 30 points, 4dp. The series is
     # measurement, not decoration: the databank's sparkline and the
     # day-delta both read it.
-    series_by = {}
-    hist = _tail_jsonl(os.path.join(root, "data/tester/t1_state.jsonl"),
-                       n=5000) or []
-    for r in hist:
-        sid_h = r.get("strategy_id")
-        eq = r.get("equity")
-        if sid_h and isinstance(eq, (int, float)):
-            series_by.setdefault(sid_h, []).append(round(float(eq), 4))
-    series_by = {k: v[-30:] for k, v in series_by.items()}
+    # L12 (2026-10-07, CL-08): the last 30 BARS, not the last 30 cycle
+    # snapshots — see `_paper_bar_series`.
+    series_by = {k: [round(e, 4) for _, e in v][-30:]
+                 for k, v in (_paper_bar_series(root) or {}).items()}
     t2 = _read_json(os.path.join(root, "data/tester/t2_status.json")) or {}
     states = t2.get("status") or {}
     book = {r.get("strategy_id"): r for r in (_paper_book(root) or [])}

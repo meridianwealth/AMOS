@@ -133,6 +133,12 @@ class EvidenceSizing:
     edge_at_two_kelly: float       # the TRUE mean at which sized IS 2x Kelly
     edge_lower_95: float           # mean - z * sqrt(variance / n_informative)
     basis: str
+    #: L12 (2026-10-07, CL-63): whether evidence is ARRIVING. UNRECORDED
+    #: when the caller supplied no exposure; ACCRUING when the engine sees
+    #: the market (or no bar is due yet); "NOT ACCRUING (<status>)" under
+    #: an engine fault — a shortfall below the floor is then a stopped
+    #: engine, not evidence on its way.
+    accrual: str = "UNRECORDED"
 
     def as_record(self) -> dict:
         return asdict(self)
@@ -170,10 +176,38 @@ def shrink_factor(t_squared: float) -> float:
 
 
 def evidence_sizing(returns: Sequence[float], *,
-                    floor: int = MIN_FORWARD_OBS) -> EvidenceSizing:
+                    floor: int = MIN_FORWARD_OBS,
+                    exposure_now: Optional[str] = None) -> EvidenceSizing:
     """The sizing record for one forward series. Never raises on data
     (a partial or flat series is a STATUS, not a crash); raises only on
-    a caller's misuse of the floor."""
+    a caller's misuse of the floor.
+
+    `exposure_now` (`L12 CR-FORWARD-EXPOSURE`, 2026-10-07, fault CL-63): the
+    strategy's latest `forward_exposure` status. Without it a below-floor
+    record said "keeps earning at T1" of a strategy whose engine had
+    stopped — the count reads the same either way. With it the record
+    says whether evidence is accruing, and under a fault says so in the
+    basis. It never changes a size: sizing is the evidence's, not the
+    engine's."""
+    out = _evidence_sizing(returns, floor=floor)
+    if exposure_now is None:
+        return out
+    from dataclasses import replace
+    from adaptive_apex.testing.forward_exposure import (
+        FAULTS, VOCABULARY)
+    if exposure_now not in VOCABULARY:
+        raise EnvelopeMisuse(f"{exposure_now!r} is not an exposure status")
+    if exposure_now in FAULTS:
+        return replace(out, accrual=f"NOT ACCRUING ({exposure_now})",
+                       basis=(f"NOT ACCRUING: the engine is {exposure_now}, so "
+                              "a shortfall below the floor is a stopped engine, "
+                              "not evidence still arriving (CL-63); "
+                              + out.basis))
+    return replace(out, accrual="ACCRUING")
+
+
+def _evidence_sizing(returns: Sequence[float], *,
+                     floor: int = MIN_FORWARD_OBS) -> EvidenceSizing:
     if floor < 2:
         raise EnvelopeMisuse("a floor below 2 cannot estimate a variance")
     rets = [float(x) for x in returns]

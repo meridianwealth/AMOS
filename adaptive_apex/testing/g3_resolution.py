@@ -77,23 +77,18 @@ def paper_daily_returns(state_rows: Sequence[Mapping], strategy_id: str
                         ) -> List[Tuple[str, float]]:
     """(date, return) from the paper equity path. Legs are averaged per
     date (R-CL-26's equal-weight aggregate), so a multi-leg strategy yields
-    one path."""
-    by_date: Dict[str, List[float]] = {}
-    for r in state_rows:
-        sid = str(r.get("strategy_id", ""))
-        if sid != strategy_id and not sid.startswith(strategy_id + "|"):
-            continue
-        eq = _num(r.get("equity"))
-        d = r.get("last_date")
-        if eq is None or not isinstance(d, str):
-            continue
-        by_date.setdefault(d, []).append(eq)
-    path = sorted((d, sum(v) / len(v)) for d, v in by_date.items())
-    out: List[Tuple[str, float]] = []
-    for (d0, e0), (d1, e1) in zip(path, path[1:]):
-        if e0 > 0:
-            out.append((d1, e1 / e0 - 1.0))
-    return out
+    one path.
+
+    [Dated correction, 2026-10-07, `L12 CR-FORWARD-EXPOSURE` (CL-08): this
+    averaged every ROW of a date across legs, so a leg with more cycle
+    snapshots on a date outweighed its sibling — "equal-weight" only when
+    every leg ran the same number of cycles. Latent: every registered
+    strategy has one leg. It now delegates to `forward_exposure.bar_returns`,
+    which collapses each leg to one value per bar FIRST and reads the bars
+    inside a multi-bar step; for a one-leg strategy whose steps each saw at
+    most one bar the result is identical.]"""
+    from adaptive_apex.testing.forward_exposure import bar_returns
+    return bar_returns(state_rows, strategy_id)
 
 
 def build_ledger(pass_rows: Sequence[Mapping], *, recorded_ids: set,

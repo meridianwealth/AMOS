@@ -27,8 +27,11 @@ from adaptive_apex.testing.grey_writer import (               # noqa: E402
     GreyBoundary, write_grey)
 from adaptive_apex.testing.t0_parity import SERIES_SPEC       # noqa: E402
 from adaptive_apex.testing.t1_paper import (                  # noqa: E402
-    paper_running_score, running_score_field, step_paper)
-from adaptive_apex.testing.telemetry_store import write_period  # noqa: E402
+    running_score_field, running_score_record, step_paper)
+from adaptive_apex.testing.telemetry_store import (            # noqa: E402
+    write_exposure, write_period)
+from adaptive_apex.testing.forward_exposure import (           # noqa: E402
+    BLOCKED, classify_leg_step, period_exposure)
 from adaptive_apex.research.forward_feedback import (         # noqa: E402
     RunningScoreLedger)
 from adaptive_apex.testing.composition_wire import composition_for  # noqa: E402
@@ -88,6 +91,10 @@ def main() -> None:
         params = ({} if family == "buy_and_hold"
                   else rs.GRIDS[family][1])
         leg_results = []
+        #: `L12 CR-FORWARD-EXPOSURE` (2026-10-07, CL-63): per leg, whether
+        #: the engine saw the market this run — so "no trades" downstream can
+        #: be told apart from a leg that was blocked or never got a bar.
+        leg_status = []
         for inst in legs:
             if interval == "1d" and inst in SERIES_SPEC:
                 # `G13 CP-ASSET-CLASS` (2026-09-26, addendum 438). This read
@@ -115,6 +122,8 @@ def main() -> None:
             if isinstance(access, Blocked):
                 blocked[f"{sid}|{inst}|{interval}"] = access.reason
                 print(f"{sid:<14} {inst} BLOCKED: {access.reason[:100]}")
+                leg_status.append((leg_key(sid, inst, legs), BLOCKED,
+                                   access.reason[:200]))
                 continue
             _cls, cost_side, series = access
             key = leg_key(sid, inst, legs)
@@ -127,6 +136,8 @@ def main() -> None:
                            series=series, cost_side=cost_side,
                            start_after=s["verified_on"])
             leg_results.append((key, r))
+            leg_status.append((key,) + classify_leg_step(
+                r, as_of=args.fetched_on, asset_class=_cls))
             with TELEMETRY.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps({
                     "shape": "bucket_fields", "strategy_id": key,
@@ -136,8 +147,14 @@ def main() -> None:
                     "as_of": args.fetched_on,
                     "basis": "T-R20: documentation contract",
                 }) + "\n")
+        exposure = period_exposure(leg_status, as_of=args.fetched_on)
         if not leg_results:
-            continue  # every leg blocked: held in the snapshot, not lost
+            # every leg blocked: held in the snapshot, not lost — and, from
+            # L12, ON THE RECORD: the blocked snapshot is overwritten each
+            # run, so without this row a week of blocking left no trace.
+            write_exposure(TELEMETRY, strategy_id=sid,
+                           as_of=args.fetched_on, exposure=exposure)
+            continue
         # R-CL-26: per-leg rows stand on their own keys; the strategy's
         # AGGREGATE is the equal-weight mean of leg equities (a priori),
         # scored beside them so a dead leg cannot hide in the average.
@@ -146,9 +163,14 @@ def main() -> None:
                    STATE.read_text(encoding="utf-8").splitlines()
                    if l.strip()]
         leg_keys = {k for k, _ in leg_results}
-        eq_points = [{"equity": row["equity"]} for row in eq_rows
-                     if row["strategy_id"] in leg_keys]
-        score = paper_running_score(eq_points)
+        # `L12 CR-FORWARD-EXPOSURE` (2026-10-07, fault CL-08). This fed EVERY
+        # state row — a snapshot per loop cycle, ~46 a data day — to
+        # `paper_running_score`, so the 20-point floor was met by repeats
+        # and the Sharpe was taken over the zeros between copies (S-BG-0238:
+        # 917 rows on 20 bar dates). The score now stands on one point per
+        # bar, and the row says how many and with what standard error.
+        score_rec = running_score_record(eq_rows, sid)
+        score = score_rec["score"]
         period_end = r["last_date"] or args.fetched_on
         # `G13`: the second copy of the same two-way ternary.
         cls0 = asset_class_of(legs[0])
@@ -171,7 +193,8 @@ def main() -> None:
         write_period(TELEMETRY, strategy_id=sid,
                      period_end=period_end,
                      stage="T1",
-                     running_score=running_score_field(score),
+                     running_score=running_score_field(
+                         score, score_rec["reason"]),
                      cusum_state={"shortfall_vs_dial": {
                          "not_applicable": "T1: the dial channels "
                          "activate with the live twin at T2"}},
@@ -188,7 +211,12 @@ def main() -> None:
                                                     "time; this field records "
                                                     "which rate that was")},
                          "f25_ledger": gate,
-                         "composition": composition})
+                         "composition": composition},
+                     exposure=exposure,
+                     running_score_basis={
+                         k: score_rec[k] for k in
+                         ("n_points", "n_returns", "returns_per_year", "se",
+                          "rho1", "reason")})
         # The RunningScoreLedger is per-process by design (in-memory); the
         # durable forward record is this period row, whose `learning`
         # block now carries the gate's result and the rate (item 14 S2).
@@ -196,7 +224,8 @@ def main() -> None:
                 "status_reason": (f"T1 paper live from admission "
                                   f"{s['verified_on']}; "
                                   f"{r['trades_this_step']} trade(s) "
-                                  f"this step; equity {r['equity']:.4f}"),
+                                  f"this step; equity {r['equity']:.4f}; "
+                                  f"exposure {exposure['status']}"),
                 "running_score": (round(score, 4) if score is not None
                                   else None)}
         try:
@@ -206,7 +235,8 @@ def main() -> None:
             note = f"grey deferred: {str(e)[:60]}"
         print(f"{sid:<14} {r['last_date']}  held={r['held']}  "
               f"equity={r['equity']:.4f}  trades+={r['trades_this_step']}"
-              f"  score={grey.get('running_score')}  [{note}]"
+              f"  score={grey.get('running_score')}"
+              f"  exposure={exposure['status']}  [{note}]"
               + (f"  legs={len(leg_results)}" if len(legs) > 1 else ""))
 
     (REPO / "data" / "tester" / "blocked_snapshot_t1.json").write_text(

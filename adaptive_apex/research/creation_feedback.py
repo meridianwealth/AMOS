@@ -87,7 +87,13 @@ def _num(v) -> Optional[float]:
 def family_fade_report(repo) -> dict:
     """Running scores grouped by family; whole-family fade reported per
     family (report only — the route to convention re-validation is the
-    forward-feedback router's, not this loop's)."""
+    forward-feedback router's, not this loop's).
+
+    `L12 CR-FORWARD-EXPOSURE` (2026-10-07, CL-63): `member_trends` now reads
+    one row per PERIOD and refuses to read a fade from a member whose
+    engine is faulted now; that count is reported beside the absences, so
+    a family that "did not trade" because its engines were down is visible
+    as such rather than as a quiet family."""
     repo = Path(repo)
     periods = [r for r in _jsonl(repo / "data/tester/telemetry.jsonl")
                if r.get("shape") == "period"]
@@ -98,6 +104,7 @@ def family_fade_report(repo) -> dict:
                   "scored": f.scored, "fell": f.fell,
                   "excluded_absent": f.excluded_absent,
                   "excluded_ambiguous_zero": f.excluded_ambiguous_zero,
+                  "excluded_engine_fault": f.excluded_engine_fault,
                   "basis": f.basis}
             for fam, f in sorted(fades.items())}
 

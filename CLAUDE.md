@@ -794,3 +794,10 @@ ledger addenda 583–587):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **How do I commit `MILESTONE_LEDGER.md` without dropping another session's addendum?** | `tools/stage_ledger.py`, run with `--mine` and your addendum number, then any other paths — the proof is `adaptive_apex/governance/ledger_stage.py`: no HEAD line lost (a struck correction is kept, read by the append-only monitor's own classifier), no NEW duplicate heading, no travelling addendum missing its RULINGS/FILES seam unless named; it stages the WHOLE file, re-proves the staged blob and prints every other session's addendum that travels, for the commit message. The old HEAD-plus-my-slice script now refuses (fault CL-103: eleven addenda sat on disk only, for three days) |
+
+*Dated addition, 2026-10-07 (append, not a table edit; ledger addendum
+613):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **What does a forward score stand on, and did the engine even SEE the market that period?** | `adaptive_apex/testing/forward_exposure.py` — the paper store reduced to ONE point per BAR per leg (a T1 cycle snapshot is not an observation: ~46 a data day), the score annualised on the series' own calendar with n, se and lag-1 autocorrelation beside it, and every period classified ACTIVE / QUIET / WAITING / STALE / BLOCKED / STUCK, where only ACTIVE and QUIET are exposure; the period row's `exposure` and `running_score_basis` keys carry it. A strategy with "no trades" under a STALE, BLOCKED or STUCK period has not been QUIET, and no forward reader may learn that it was. The MC gate is `scripts/mc_forward_exposure.py` |

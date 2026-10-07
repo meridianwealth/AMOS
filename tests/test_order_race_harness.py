@@ -151,10 +151,22 @@ def test_plant_count_reconciler_is_blind_to_a_quantity_divergence():
 # defect is fixed the test FAILS, and is retired with a dated note — that is
 # the intended lifecycle, stated in the name.
 
-def test_FINDING_an_unsolicited_venue_cancel_leaves_the_lifecycle_stuck_until_fixed():
+# RETIRED 2026-10-07 with this dated note, as its name intended:
+#   test_FINDING_an_unsolicited_venue_cancel_leaves_the_lifecycle_stuck_until_fixed
+# asserted `run_schedule((TICK, VENUE_CANCEL, POLL)).outcome == STUCK` and
+# `lifecycle_state == "ENTRY_SUBMITTED"`. F1 is FIXED by `L12
+# CR-FORWARD-EXPOSURE` (`live_lifecycle.on_entry_ended`, wired in
+# `live_bot.sync_order_into_lifecycle`), and that schedule now settles CLEAN
+# and FLAT. The test below pins the fix in its place; the schedule is the
+# same one, so the finding and its repair can be compared.
+
+def test_an_unsolicited_venue_cancel_returns_the_lifecycle_to_flat_once_confirmed():
     r = h.run_schedule((h.TICK, h.VENUE_CANCEL, h.POLL))
-    assert r.outcome == h.STUCK, r
-    assert r.lifecycle_state == "ENTRY_SUBMITTED"
+    assert r.outcome == h.CLEAN, r
+    assert r.lifecycle_state == "FLAT"
+    # unsettled, one poll is ONE observation: still waiting for its confirm
+    one = h.run_schedule((h.TICK, h.VENUE_CANCEL, h.POLL), settle=False)
+    assert one.lifecycle_state == "ENTRY_SUBMITTED"
 
 
 def test_FINDING_a_lagged_lookup_rewinds_an_applied_fill_until_fixed():

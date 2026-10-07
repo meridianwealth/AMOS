@@ -63,6 +63,8 @@ class FamilyFade:
     excluded_absent: int
     excluded_ambiguous_zero: int
     basis: str
+    #: L12 (2026-10-07): members whose latest period is an engine fault.
+    excluded_engine_fault: int = 0
 
 
 def _score(v) -> Tuple[Optional[float], str]:
@@ -80,21 +82,46 @@ def member_trends(period_rows: Sequence[Mapping], *, window: int = 5
                   ) -> Dict[str, MemberTrend]:
     """Per strategy: the mean of its earliest `window` scored periods vs
     the mean of its latest `window`. Fewer than 2*window scored periods ->
-    unscored (a trend needs two ends)."""
+    unscored (a trend needs two ends).
+
+    `L12 CR-FORWARD-EXPOSURE` (2026-10-07, fault CL-08 / CL-63). A PERIOD
+    is a distinct `period_end`, not a row: T1 writes a period row every
+    cycle (~46 a data day), so "the earliest 5 and the latest 5" over raw
+    rows compared a few hours with a few hours, and 2*window was met in
+    about five hours. The live store carried 15 `running_score_fell`
+    flags into `forward_intake` that way. Rows are reduced to the last per
+    (strategy, period_end) first — `g3_resolution.step`'s own reduction.
+    And a period whose recorded exposure is an ENGINE FAULT (STALE,
+    BLOCKED, STUCK) is not evidence about the strategy: it is dropped from
+    the trend, and a member whose LATEST period is a fault is excluded
+    with the status named, so a halted engine cannot read as a fade."""
+    from adaptive_apex.testing.forward_exposure import (
+        FAULTS, exposure_of, one_per_period)
     by: Dict[str, List[Tuple[str, float]]] = {}
     excl: Dict[str, str] = {}
-    for r in period_rows:
-        if r.get("shape") != "period":
-            continue
+    latest_fault: Dict[str, Tuple[str, Optional[str]]] = {}
+    for r in one_per_period(period_rows):
         sid = r["strategy_id"]
+        status = exposure_of(r)
+        pe = str(r.get("period_end", ""))
+        if sid not in latest_fault or pe >= latest_fault[sid][0]:
+            latest_fault[sid] = (pe, status if status in FAULTS else None)
+        if status in FAULTS:
+            continue
         val, why = _score(r.get("running_score"))
         if val is None:
             excl.setdefault(sid, why)
             continue
         by.setdefault(sid, []).append((str(r.get("period_end", "")), val))
     out: Dict[str, MemberTrend] = {}
-    for sid in set(by) | set(excl):
+    for sid in set(by) | set(excl) | set(latest_fault):
         rows = sorted(by.get(sid, []))
+        fault = latest_fault.get(sid, ("", None))[1]
+        if fault is not None:
+            out[sid] = MemberTrend(sid, None, None, None,
+                                   f"engine fault now ({fault}): not evidence "
+                                   "about the strategy, no trend is read")
+            continue
         if len(rows) < 2 * window:
             out[sid] = MemberTrend(sid, None, None, None,
                                    excl.get(sid) or
@@ -130,6 +157,7 @@ def whole_family_fade(period_rows: Sequence[Mapping],
         fell = sum(1 for m in scored if m.fell)
         absent = sum(1 for m in members if "absence" in m.excluded_reason)
         amb = sum(1 for m in members if "ambiguous zero" in m.excluded_reason)
+        eng = sum(1 for m in members if "engine fault" in m.excluded_reason)
         frac = (fell / len(scored)) if scored else None
         whole = (None if len(scored) < MIN_SCORED_MEMBERS
                  else frac >= family_fraction)
@@ -137,12 +165,14 @@ def whole_family_fade(period_rows: Sequence[Mapping],
             family=fam, members=tuple(sorted(members, key=lambda m: m.strategy_id)),
             scored=len(scored), fell=fell, fraction_fell=frac,
             whole_family_fade=whole, excluded_absent=absent,
-            excluded_ambiguous_zero=amb,
+            excluded_ambiguous_zero=amb, excluded_engine_fault=eng,
             basis=(f"member fell = latest {window}-period mean < earlier "
                    f"{window}-period mean - {fall_pp} (a priori, UNRULED); "
                    f"whole-family = fraction fell >= {family_fraction} of "
                    f">= {MIN_SCORED_MEMBERS} scored members (a priori, "
                    "UNRULED); declared absences and pre-13A zeros EXCLUDED "
-                   "and counted; REPORT ONLY — routes to family_conventions "
+                   "and counted; periods are distinct period_ends and a "
+                   "member whose latest period is an engine fault is "
+                   "excluded (L12); REPORT ONLY — routes to family_conventions "
                    "re-validation only through the forward-feedback router"))
     return out

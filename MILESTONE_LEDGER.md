@@ -74800,3 +74800,480 @@ the t²/(1+t²) shrink), which would re-open a ruling. No blank bracket was
 encountered.
 
 FILES: `adaptive_apex/testing/forward_exposure.py` (new); `adaptive_apex/testing/t1_paper.py`; `adaptive_apex/testing/telemetry_store.py`; `adaptive_apex/testing/evidence_sizing.py`; `adaptive_apex/testing/budget_estimator.py`; `adaptive_apex/testing/g3_resolution.py`; `adaptive_apex/research/family_fade.py`; `adaptive_apex/research/creation_feedback.py`; `adaptive_apex/runtime/live_lifecycle.py`; `adaptive_apex/runtime/live_bot.py` (one function, F23's file, agreed); `adaptive_apex/reporting/l_emitter.py` (two readers, F22's file, no F22 session live); `adaptive_apex/health/benchmark.py` (`FAULT_CLASS` CL-116); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` 08, 63); `scripts/t1_paper_run.py`; `scripts/t2_live_run.py`; `scripts/mc_forward_exposure.py` (new); `artifacts/mc_forward_exposure.json`; `artifacts/mc_order_races_l12.json`; `research/R-F16-forward-exposure.md`; `tests/test_forward_exposure.py` (new, 17); `tests/test_live_lifecycle_entry_ended.py` (new, 11); `tests/test_order_race_harness.py` (one FINDING retired 1:1); `tests/test_evidence_sizing.py` (fixture dates); `tests/test_one_register.py` (the two ratchets); `CLAUDE.md` (one dated pointer); vault `05-build/open-items.md` (row L12; CL-08 and CL-63 folded-as notes; CL-116 logged); vault `05-build/fault-build-order.md` (the L12 worksheet row).
+
+*Dated note, 2026-10-07, same session — VERIFICATION FOR ADDENDUM 613.*
+
+**Suite, baseline:** 7,078 collected — 7,066 passed, 4 failed, 8 skipped
+(10:17–10:47). The 4 are exactly the standing four: the duplicate 535; the
+fx per-pair cost; the opportunity replay; the duplicate-orders live store.
+**A caveat on the baseline:** my first edits landed while it ran. Test
+modules are imported at collection, before any edit, but a test that reads
+source text or subprocesses a script would have seen edited files. The
+baseline matched the standing four exactly, which is the evidence that
+none did.
+
+**Suite, after:** 7,124 collected — 7,101 passed, 15 failed, 8 skipped
+(10:49–11:21). **The register's mtime moved DURING the run** (three peer
+sessions logged CL-117, CL-128 and CL-129 and committed `f1d01de`), so
+every in-suite register failure was re-run standalone before it was
+attributed. None of the 15 is this act's:
+
+- **4** are the standing four.
+- **5 in `tests/test_creation_reads_cost_block.py`, 1 in
+  `tests/test_cell_prediction.py`, 1 in `tests/test_protocol_lens.py`, and
+  `test_the_unfolded_fault_set_may_only_shrink` and
+  `test_a_planted_unfolded_fault_is_caught`** all PASS standalone on the
+  same tree. They are in-suite transients of the concurrent register
+  writes.
+- **`test_one_register.py::test_the_fault_log_parses_as_an_issuance_site`**
+  fails standalone too: `At index 117 diff: 128 != 118`. CL-128 and
+  CL-129 were logged by other sessions ahead of 118..127. This is not this
+  act's, and was reported by the a1 session.
+- **`test_decline_staleness.py::test_the_declines_have_been_verified_against_the_current_surface`**
+  fails standalone. Its ARRIVED list is `execution/venue_errors.py`,
+  `runtime/account_sync.py`, `runtime/order_event_log.py`,
+  `runtime/submit_resolution.py`, `runtime/venue_guard.py`, all of them
+  the F23 session's new modules. This act ADDED no module under runtime/
+  or execution/; it EDITED `runtime/live_lifecycle.py`, which the surface
+  already listed.
+
+**Collected +46 = 28 this act's** (17 in `tests/test_forward_exposure.py`
+and 11 in `tests/test_live_lifecycle_entry_ended.py`; the retired FINDING
+test was replaced one for one) **+ 18 other sessions'**, whose
+uncommitted tests were on disk during the after-run. Every test file this
+act added or edited passed in-suite.
+
+**WHERE MY SHARED LINES LANDED, because two of them landed in OTHER
+sessions' commits:**
+- `tools/fold_clusters.py` cluster `F26-ORDER-RACE-CLASSIFIER` is in
+  `23fcae7` (test-creation-loop-mechanism's own fix of its duplicated F25).
+- `adaptive_apex/health/benchmark.py` `FAULT_CLASS["CL-116"]` and
+  `tests/test_one_register.py` (`FOLDED_CL_IDS` "08"/"63", and my
+  `UNFOLDED_CL_BASELINE = 82` line) are in `f1d01de` (that session's
+  CL-117). My 82 is STRUCK there under its 85, because four sessions
+  logged faults within the hour. That is correct, and the reason for it
+  is written there.
+- This act's own commit carries everything else in the FILES lines, and
+  `adaptive_apex/governance/id_registry.py`'s `CL_DISPOSITION` "08"/"63",
+  which `f1d01de`'s `FOLDED_CL_IDS` already names. Until this commit,
+  HEAD was briefly inconsistent: a folded id with its disposition only on
+  disk.
+
+RULINGS: none taken by this note; addendum 613's three provisional
+self-resolutions stand.
+
+FILES: `tools/fold_clusters.py` (F26, landed in `23fcae7`); `adaptive_apex/health/benchmark.py` and `tests/test_one_register.py` (landed in `f1d01de`); vault `05-build/fault-build-order.md` (the L12 worksheet row; the next-row label struck to `L13+`).
+
+## Addendum 614 — F18 `STATISTICAL-POLICY` folded as `L17 CR-STAT-POLICY`: MinTRL is a CALENDAR requirement, so **more bars never reach it** (the door passes 42% / 40% / 39% at 1d / 1h / 15m over one span) and **39% of its "binding" failures are not short at all**; and the outlier policy CL-97 called absent was three unwritten rules in three units, **one of which excises 6,949 real daily bars where the literature's rule finds four bad prints** (2026-10-07)
+
+**Date:** 2026-10-07. Cluster `F18-STATISTICAL-POLICY` (addendum 610), two
+fault rows: CL-15 and CL-97. Tier 3, wave 1, beside six peers (F08, F11, F16,
+F20, F23, F25). Research: `research/R-F18-statistical-policy.md` (three legs,
+graded, a counter-source on each question). Gate:
+`scripts/mc_f18_statistical_policy.py`. **R3 held:** no threshold, door,
+ruling or check criterion was changed. MinTRL (R-CL-15), its 0.95, and R8MAD's
+k = 8 (R-A1) all stand. Two CHECK defects found on the way are logged, not
+fixed.
+
+### 1. STATION 1 — both rows moved; one remedy and one absence claim were false
+
+**CL-15.** The door, read from `scripts/loop_background.py`: MinTRL on the
+HOLDOUT's own per-bar Sharpe, at threshold 0, against the holdout's own
+length. A holdout Sharpe ≤ 0 is written as `inf`. So the door is exactly
+PSR ≥ 0.95 on the holdout.
+
+Measured on `data/loop_state/bg_failures.jsonl` (5,402 rows; 2,267 carry a
+C8b door record):
+
+* FAILED 5,083 / 5,402 = 94.1%, against the row's 94.5% of 4,435. Sole killer
+  in 230 rows, against the row's 180.
+* **NEVER 893 (39.4%)**: the holdout Sharpe was ≤ 0, and no data of any
+  frequency passes that holdout.
+* **SHORT 1,206 (53.2%)**: of these, **496 need more than 10× their holdout's
+  calendar span**, and only 239 are within 2×.
+* SUFFICIENT 168.
+* **The row's remedy does not survive its own measurement.** The remedy reads
+  *"Only more bars do, which is CL-16."* The median calendar multiple a SHORT
+  cell needs is:
+
+  | Interval | Median multiple |
+  |---|---|
+  | 1d | 4.49× |
+  | 1h | 5.15× |
+  | 4h | 7.73× |
+  | 8h | 5.41× |
+  | 15m | 3.26× |
+
+  Intraday is no nearer, and 15m reads NEVER most often (149 of 263).
+
+**CL-97.** *"No outlier or winsorization policy exists anywhere"* was a glob
+over FILE NAMES. The CONTENT holds three bad-data rules in three units, none
+written as policy and none on the judge's path:
+
+| Rule | Where | Unit | Acts |
+|---|---|---|---|
+| R50 | `quality_checks.flag_return_outliers` | simple return, \|r\| > 0.5 | flags only; 0 production callers |
+| R6Z | `runtime/data_integrity.py` | z of the PRICE LEVEL against the prior 200 prices | live ingest |
+| R8MAD | `scripts/measure_strategy_metrics.py` `_clean_series` (R-A1) | log return against the whole series' MAD | **excises** rows from the published metrics |
+
+On the adjusted daily cache (134 series, 771,206 bars), R8MAD flags 6,949
+bars:
+
+* **82.6% persist** (the next bar does not revert them);
+* **31.7% fall on market-wide days** (≥15% of series beyond 4 MAD that day).
+
+These are AHM's own example of the egregious exclusion.
+
+### 2. RESEARCH — decided on A, the counter-sources read
+
+**CL-15 (grade A).**
+
+* Merton 1980 (NBER w0444, p. A2): *"nothing is gained in terms of accuracy of
+  the expected return estimate by choosing finer observation intervals"*.
+* Bailey & López de Prado 2012 (*J. Risk*, p. 11): *"MinTRL is expressed in
+  terms of number of observations, not annual or calendar terms"*, worked in
+  years. Daily against weekly costs only +3.7%.
+* BBLZ 2014 (Theorem 2): MinBTL *"in years"*.
+* Lo 2002, on serial correlation.
+* Shiller & Perron 1985 (abstract): power depends on span.
+
+The counter-source, Hentschel (2026, frequency through the volatility term),
+could not be read and is **E**. What it gets right: more bars help through
+the volatility term only at very coarse sampling, and a strategy that makes
+more independent bets per year has a higher annual Sharpe. That is a property
+of the strategy, not of the sampling.
+
+**CL-97 (grade A).**
+
+* AHM 2019, items 3(d) and 3(e) and the checklist, quoted verbatim.
+* Barndorff-Nielsen, Hansen, Lunde & Shephard 2009, rule Q4 (10 mean absolute
+  deviations from a centred median of 25 + 25, excluding the point; footnote 8
+  applies it to prices).
+* Brownlees & Gallo 2006: the neighbourhood rule with granularity γ, which on
+  GE was USD 0.02 against a 0.01 increment.
+* BLdP 2012 §2.4 and Goetzmann–Ingersoll–Spiegel–Welch 2007, on why tails
+  must stay in an evaluated P&L.
+
+The counter-source is Leone, Minutti-Meza & Wasley 2019 (abstract): robust
+regression beats winsorization in CROSS-SECTIONS. It is right there, and in
+building features. **No source supports winsorizing a strategy's evaluated
+P&L.**
+
+### 3. THE BREAK TEST, and what it refuted
+
+`scripts/mc_f18_statistical_policy.py` covers six invariants, each with a
+plant on the same path. Seeds 20261007 and 20261008 both read **GREEN: 6 of 6
+invariants hold; 6 of 6 plants ran and read RED**. Two runs on one seed are
+byte-identical.
+
+| Invariant | Result |
+|---|---|
+| I1 frequency | 42% / 40% / 39% at a fixed 7.6-year span. The plant (per-bar Sharpe not rescaled, the row's implicit model) reads 40% / 98% / 100% |
+| I2 calendar | 43% → 59% → 88% at 1×, 2×, 4× the span |
+| I3 breadth | a simulated 16-instrument book at ρ 0.3 passes 41.5%, against the module's formula 40.0%; independent, 95.7% |
+| I4 the data-error rule | glitch recall 97.8%, real moves flagged 0.4%, 0.0 clean per 10k. R8MAD on the same worlds: real moves flagged 99.8%, 343 clean per 10k |
+| I5 granularity | load-bearing (0 against 11 exclusions on a quantised series) |
+| I6 winsorization | 1%/99% winsorization lifts a zero-edge short-volatility strategy's PSR false pass from 3.7% to 39.7%. Pre-registered over 1,000 series: 4.6% → 44.1% at 1/99 and 82.1% at 2.5/97.5, +0.44 / +0.92 annual Sharpe. **Directional: it rewards crash risk** |
+
+**What broke, in order:**
+
+1. **My improvisation was refuted and dropped.** It was a sharper spike rule
+   (deviation from the two adjacent bars over local return volatility). It
+   lifted small-glitch recall from ~40% to 85–96% and **excised 22–88% of
+   REAL one-bar overreactions**, so it misses the scenario the literature
+   covers.
+2. **A tighter window was not adopted.** Half-window 10 catches ~70% of small
+   glitches but is not strictly better on every class, and choosing it after
+   the result is AHM 3(e)'s fault. Five settings were tried and counted; the
+   published 10/25 stands, and 10/10 is pre-registered (E).
+3. **My first rule omitted B&G's γ, and the cache refuted it within the
+   hour.** 27 of the first 30 daily exclusions were single increments of
+   MXNZAR, a valid series quantised to one digit. With γ = 2 increments the
+   adjusted daily cache yields **exactly 4 exclusions**, verified by hand:
+   * STX-USD 2023-07-27, a 100× print;
+   * a reverting three-bar 2× plateau in ARB-USD, 2024-01-05..07.
+4. **The gate's I3 plant was vacuous.** It re-used the invariant's own margin,
+   and was replaced by a simulated correlated book.
+
+### 4. WHAT WAS BUILT
+
+* **`adaptive_apex/research/deflated_sharpe.py`.**
+  `minimum_detectable_sharpe`, MinTRL's exact inverse solved from the same V.
+  It answers the question a failed fixed-length holdout actually asks: what
+  Sharpe could this span certify? It is the same ANNUAL bar at every sampling
+  frequency (pinned). Nothing existing changed.
+* **`adaptive_apex/research/sufficiency_attribution.py`** (new). From the
+  persisted door record alone, it separates NEVER, SHORT and SUFFICIENT.
+  It states each SHORT cell's requirement as a frequency-invariant calendar
+  multiple, and says which literature route reaches it:
+  * more calendar;
+  * low-correlation breadth, capped at 1/ρ effective bets, where ρ has no
+    default.
+
+  More bars are never offered. **What it does that no check requires:** it
+  routes the register's work by what can reach the door, not by the door's
+  unit.
+* **`adaptive_apex/research/outlier_policy.py` + `config/outlier_policy.yaml`**
+  (new, dated 2026-10-07):
+  * one data-error rule, BNHLS Q4 on log prices with B&G's γ, refusing a
+    one-sided or degenerate neighbourhood;
+  * every exclusion a record carrying its rule and version;
+  * evaluation P&L never winsorized or trimmed, with `winsorization_flattery`
+    as a labelled sensitivity only;
+  * feature winsorization only at a dated per-family declaration, an
+    undeclared family refused;
+  * R50, R6Z and R8MAD registered at their CURRENT values, each with its
+    measured finding.
+
+  **In shadow: nothing running imports it.**
+* **`config/protocol_reference.yaml`.** P3.4 and P3.5 name the module, each
+  old note kept with a dated correction appended. Criterion text unchanged.
+
+### 5. RULINGS — two self-resolved PROVISIONALLY, inside the interval
+
+* **`R-F18-1` (CL-15).**
+  * The ruling: the sample-sufficiency door stays exactly as R-CL-15 rules it.
+    Its requirement is read in CALENDAR units. CL-16 (intraday) is NOT a
+    route to CL-15, except for a strategy that genuinely makes more
+    independent bets per year. The routes are more calendar, low-correlation
+    breadth, or a higher true Sharpe. A NEVER is reported apart from a SHORT.
+  * Classification: inside the interval. It is a reading of a ruled door's
+    own arithmetic plus a correction to a register row's remedy, and no
+    number reaches a decision path.
+* **`R-F18-2` (CL-97).**
+  * The ruling: the policy is `config/outlier_policy.yaml` as written, which
+    is the form CL-97's own ruling cell asks for (*"a written rule before the
+    model; the level fixed in config with a date"*).
+  * Classification: inside the interval, because no decision path reads the
+    file. **Wiring any consumer to it is HALT class 7** and is not done.
+* Two faults logged in this session's agreed block (CL-128..130):
+  * **CL-128** (K05). `robustness_gate.assemble`'s contract says a "never"
+    MinTRL reaches the door as CANNOT_EVALUATE; the loop passes `inf` and it
+    reads FAILED. That is R4(a): the contradiction is the finding, and which
+    owner is right is F19's and F02's call.
+  * **CL-129** (K04). The protocol lens's `reach_of` grades a module the
+    census never saw as REACHED, which is how naming this act's own module
+    read P3.4 as UNEXERCISED in an ad-hoc grade. It is a check repair, so R3
+    keeps it separate.
+
+### 6. THE FOLD
+
+`L17 CR-STAT-POLICY` (BUILT) owns CL-15 and CL-97.
+
+* CL-97's row carries a dated folded-as note.
+* CL-15's row is in `MISSHAPED_ROWS` and gets no note, by L08's rule;
+  `CL_DISPOSITION` is the record of its fold.
+* `CL_DISPOSITION` gains `"15"` and `"97"`, and `FOLDED_CL_IDS` gains both.
+* `UNFOLDED_CL_BASELINE` is re-measured by `build_index()` after CL-128 and
+  CL-129 are logged.
+
+### 7. LEFT OPEN, NAMED
+
+* **Wiring** the judge, the metrics publisher (R-A1's R8MAD) or the live gate
+  to the policy. Each is HALT class 7, and each consumer is another cluster's
+  (F19, the store-record cluster, F14).
+* **CL-16's own row** still says *"The only route to CL-15"*. That row is
+  F14's, so it is not edited here; this addendum is the record that the claim
+  is refuted.
+* **Small one-bar glitches.** The rule catches ~40%. 10/10 is pre-registered.
+  At 15m, 8 of 2.56 million real bars it flags are ambiguous (an FX holiday
+  plateau, a rollover print, an opening print).
+* **Breadth's reach** depends on ρ, which the attribution takes as stated. The
+  book's measured ρ (addendum 530) is the reading the hunt should use; it is
+  not chosen here.
+
+**Suite, baseline:** 7,106 collected — 7,089 passed, 9 failed, 8 skipped
+(09:40–10:12Z).
+
+* Four failures are the standing ones (duplicate 535; fx per-pair cost; the
+  opportunity replay; the duplicate-orders live store).
+* **Five more passed standalone immediately afterwards.** Each reads a file a
+  peer wrote INSIDE the window, measured by mtime:
+  * the register at 09:48;
+  * `benchmark.py` at 09:42;
+  * `test_one_register.py` at 09:46;
+  * a1's `cost_sensitivity.py` at 09:45;
+  * `detector_changes.py` at 10:04.
+
+  None of those files was this session's at the time.
+
+RULINGS: Self-resolved PROVISIONALLY inside the delegation interval, both awaiting his confirm or overturn (resolution and classification): (a) `R-F18-1` on CL-15 — the door stands as R-CL-15 rules it; its requirement is a CALENDAR requirement; CL-16 is not a route to CL-15 save for strategies with more independent bets per year; NEVER reported apart from SHORT; (b) `R-F18-2` on CL-97 — the outlier policy is `config/outlier_policy.yaml` as written (one neighbour rule at the primary sources' values; evaluation P&L never winsorized; feature winsorization only at a dated declaration), in shadow; wiring any consumer is HALT class 7 and not done. No other ruling taken.
+
+FILES: `adaptive_apex/research/deflated_sharpe.py` (`minimum_detectable_sharpe`); `adaptive_apex/research/sufficiency_attribution.py` (new); `adaptive_apex/research/outlier_policy.py` (new); `config/outlier_policy.yaml` (new); `config/protocol_reference.yaml` (P3.4, P3.5 modules and dated notes); `adaptive_apex/health/benchmark.py` (`FAULT_CLASS` CL-128, CL-129); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` 15, 97); `tests/test_one_register.py` (the two ratchets); `tests/test_f18_statistical_policy.py` (new); `scripts/mc_f18_statistical_policy.py` (new); `artifacts/mc_f18_statistical_policy.json`; `research/R-F18-statistical-policy.md` (new); vault `05-build/open-items.md` (row L17; CL-97's note; fault rows CL-128, CL-129); vault `05-build/fault-build-order.md` (the L17 worksheet row); `CLAUDE.md` (one dated pointer).
+
+## Addendum 615 — F23 `TESTING-ENGINE-LOG` folded as `L19 CR-LIVE-ORDER-PATH`: the "log to be created" was never needed — the rows were filed all along — and the live order path now refuses, records, reconciles and goes dark the way the venue documents, with **449's own remedy refuted by the venue's own page** (2026-10-07)
+
+**Date:** 2026-10-07. Cluster `F23-TESTING-ENGINE-LOG` (addendum 610), six
+fault rows: CL-64, CL-67, CL-68, CL-70, CL-71, CL-73. Tier 2. Research:
+`research/R-F23-testing-engine-log.md` (three legs, graded, counter-sources
+read). Gate: `scripts/mc_f23_testing_engine.py`. Triangle:
+`scripts/f23_race_triangle.py`. Model: Opus 5.5. **Nothing here trades:**
+`config/system.yaml` reads `live.enabled: false` and `run_live_loop.py`
+hard-codes `validate_only=True`; both are untouched.
+
+### 1. THE CLUSTER'S "FIRST ACT" — the premise was false, and the answer is a declaration
+
+The map said five rows were "REFERRED TO THE TESTING ENGINE'S FAULT LOG (to be
+created)" and so "filed nowhere and invisible to the fold". Measured: all five
+sit in the one fault table, all five are clustered, all five carry a benchmark
+class, all five are counted by the unfolded ratchet. A separate log would be a
+second register — the table's own header forbids it. **Created by
+declaration:** a dated scope note on the fault table states it is the
+estate's ONE fault log, creation loop, testing engine and live path alike.
+
+### 2. STATION 1 — six rows, and two claims outside them moved
+
+* **CL-64:** `data_snapshot_hash` is NOT in `trial_registry.py`; it lives in
+  `post_test_record.py`. 778 of 1,369 post-test rows carry none; the 432-row
+  composite hash recomputes exactly today.
+* **CL-67 is WORSE than its row:** on Kraken `reconcile()` could never run
+  (no `get_open_positions`), so a submit exception latched the bot until
+  RESTART. No real adapter carried `is_healthy`, so the breaker set nothing.
+* **CL-67's proposed remedy is REFUTED by Kraken's own documentation**:
+  addendum 449's arm retried "under the SAME client order id, which the venue
+  dedupes"; Kraken: *"Kraken verifies `cl_ord_id` uniqueness across open orders
+  for each client"* — a filled market order is closed and NOT deduplicated.
+  The gate plants it: 37 / 53 worlds of double exposure.
+* **CL-68:** 22.8% does not transfer (496 holds) — but a precision rule
+  re-read every cycle IS biased (§4).
+* **`contracts/order_tagging.py` is wrong** that Kraken's `cl_ord_id` "can"
+  carry the AMOS1 tag: Kraken takes a UUID or *"Free format ascii text up to 18
+  characters"*. The venue gets a 32-hex digest; the tag travels in the journal.
+* **`live_factory`'s Binance branch has been unconstructible** (abstract
+  `get_ohlc_bars` missing). Recorded; outside this cluster.
+
+### 3. CL-64 — THE TRIANGULAR CHECK, run before any race build, as the row requires
+
+`scripts/f23_race_triangle.py` → `artifacts/f23_race_triangle.json`. Research
+(5 named + 12 encoded scenarios; **13 mechanisms NOT ON DISK** — "sources in
+the session", R4 b) × harness (9 events) × estate (lessons, findings, code).
+**The named candidate, MEASURED:** 25 of 62 US series fetched on two days
+differ on shared history — 12 back-adjusted (max 4.133%, TTE.US), 13 bar
+corrections — while the creation loop refreshes `.US` caches daily and its
+trials carry no snapshot. Nine candidates: three LOGGED (CL-120 restated
+caches under judged trials; CL-121 a partial fill latches ERROR; CL-122 two
+live runners on one account), two built here (dead-man; the kill switch now
+cancels working orders), the rest owned (CL-62 / L04; Y01) or bounded (no exit
+exists to lock out).
+
+### 4. WHAT WAS BUILT — modular, each with its own test
+
+* **`adaptive_apex/execution/venue_errors.py` (CL-67):** typed `VenueError`
+  (still a `RuntimeError`), Kraken's vocabulary classed BY OPERATION — an
+  unknown outcome on a SUBMIT is AMBIGUOUS, on a read TRANSIENT; a process-wide
+  locked `NonceSource`; `venue_client_order_id`.
+* **`adaptive_apex/execution/live_kraken_adapter.py` (CL-71, CL-73):** inherits
+  `LiveAdapterBase`; balances (`BalanceEx`, `Balance`), positions, cash, open
+  orders, cancel, lookup by `cl_ord_id`, `SystemStatus`, server `Time`,
+  `CancelAllOrdersAfter`, `ordermin`; AddOrder sends `cl_ord_id` and the engine
+  `deadline`. `live_factory` refuses a non-contract adapter at construction.
+* **`adaptive_apex/runtime/submit_resolution.py` (CL-67):** ADOPT / ABSENT /
+  UNKNOWN. **The deadline is the proof** — past it, on a verified clock, an
+  empty lookup means the engine will never accept the order; without one,
+  three empty lookups, named "taken, not proven". It never resends.
+* **`adaptive_apex/runtime/order_event_log.py` (CL-70):** one row per order
+  event; ids that join; origin and observed time; per-row checksum; the
+  intent fsynced BEFORE the send (no journal row, no order — FAIL_CLOSED);
+  unanswered intents recovered at restart; a torn tail read, a middle
+  corruption named. Decision rows carry `decision_id` and `ts_origin`.
+* **`adaptive_apex/runtime/account_sync.py` (CL-71):** the gate reads the
+  PICTURE, not the reconciler's `clean` (which needs a matched cash leg and so
+  could never be true while nothing tracks cash); K = 2 consecutive
+  disagreements quarantine an identity and repair the PICTURE toward the
+  venue, never an order; a book invariant catches a fill applied twice.
+* **`adaptive_apex/runtime/venue_guard.py` (CL-73):** venue modes as Kraken
+  states them; clock skew against the venue (beyond 1 s the deadline proof is
+  off); the dead-man's switch at 60 s **armed only while an entry rests** —
+  Kraken's switch cancels "*all* client orders", also "when the trading engine
+  comes back from downtime", so armed over a future venue-held stop it would
+  remove the stop; the outage side.
+* **`adaptive_apex/runtime/live_bot.py`:** the wiring — classified refusals
+  (PERMANENT and TRANSIENT latch nothing; 3 consecutive permanents halt until a
+  NAMED re-enable; 3 transients open the breaker, a half-open probe closes it),
+  lookups by client id every tick and at every reconcile, adoption of a venue
+  order carrying our id, the mode gate, the heartbeat, `halt_and_cancel`.
+  **447 F3 struck in place** in `reconcile()`; the count-only reconciler path
+  is LEFT AS IT WAS (production wires the per-identity one, H01) so its plant's
+  blindness stays visible. f2's `sync_order_into_lifecycle` block untouched.
+* **`adaptive_apex/runtime/live_order_state.py` (447 F2, proposed as
+  `CP-RACE-REWIND` and never filed):** state moves forward only — a terminal
+  status is never rewound by a lagged lookup, a filled quantity never shrinks.
+* **`adaptive_apex/testing/promotion_judge.py` (CL-68):** `STOP_Z` = 2.576 —
+  the gate STOPS on the wider coefficient and REPORTS at 95% (`R-F23-1`, §7).
+* **`adaptive_apex/run_live_loop.py`:** the journal and the clock wired; the
+  kill switch now cancels working orders before it stops.
+
+### 5. THE BREAK TEST — four of the gate's own claims came back false first
+
+`scripts/mc_f23_testing_engine.py`, through the REAL `LiveBot`, seeds 20261007
+and 20260930: **both GREEN, 12 of 12 invariants, 5 of 5 plants RED, 5 of 5
+twins quiet, two runs byte-identical.** Before that:
+1. **The first GREEN hid 638 BLOCKED_FOREVER schedules** — invariant I2 never
+   named the class. Real cause, two defects in my own build: an unknown order
+   was looked up only on a tick (a settle has none), and a venue-cancelled lost
+   order was pushed into the lifecycle. Both fixed; I2 names the class.
+2. **The fault arena ran the bot with no clock** — no deadline, no proof — and
+   two worlds ended blocked. Production passes a clock; the arena now runs it.
+3. **The F3 plant read GREEN on the Kraken venue** because the id lookup now
+   answers a lost order before any reconcile; moved to the venue that cannot be
+   asked by id, where the held gate is the guard. Plant and twin share it.
+4. **Exhaustive, length 6, the harness's own venue:** 17,841 schedules end
+   BLOCKED_FOREVER — a lost order still RESTING at a venue that does not echo
+   client ids is a foreign order and stays quarantined. Fail-closed by design;
+   on the Kraken-faithful venue the class is 0 because Kraken echoes
+   `cl_ord_id`. **IBKR's echo is not modelled** — stated.
+
+Headlines (seed 20261007 / 20260930): stall **3.6% / 3.5% against 58.2%**
+(449); orphaned venue quantity **0 / 0 against 1,194** orders; strict double
+exposure 0; refusals that latched **0 of 3,068 / 0 of 2,963**; races on the
+Kraken venue STUCK, REWOUND, BLOCKED and strict double all 0; unattended fills
+after the dead-man window **0 / 0 against 304 / 283** with the switch planted
+out; precision claim held **0.990, 0.990, 0.977** (normal, t3, skew) at
+z = 2.576 against **0.944, 0.950, 0.912** at 1.96, at 1.44–1.73x the fills
+where the anytime-valid width needs 2.1–2.4x.
+
+**Re-scoring (R3 gates the STAGE):** `scripts/mc_order_races.py --max-len 6
+--worlds 8000 --seed 20260930` on the new code — every directed scenario
+CLEAN but `lagged_lookup_after_fill`, which the forward-only guard then closed
+(its replacement test asserts CLEAN). Two FINDING tests retired one for one
+(F2, F3), each struck in place with a dated note; F4 remains pinned (on the
+harness's venue, one reconcile is below K).
+
+### 6. A TEST THAT PINNED THE DEFECT — re-scored, not regressed
+
+`tests/test_live_bot_wiring.py::test_working_orders_for_a_suspended_instrument_are_pulled`
+gave its fake adapter NO `cancel_order` and asserted the order ended
+CANCELLED — exactly CL-71's defect, and the opposite of the method's own
+docstring ("the local status is only updated when it succeeds"). Two owners
+contradicting is the finding (R4 a). Its intent — pulled at the venue — is
+kept by giving the fake venue a cancel that succeeds; its criterion is
+unchanged; the old fixture is struck in a dated comment; a new test pins that
+a cancel-less adapter leaves the order live.
+
+### 7. RULINGS — one self-resolved provisionally, one left with Hussain
+
+* **`R-F23-1` (CL-68) — SELF-RESOLVED PROVISIONALLY** under the delegation of
+  addendum 477: the precision gate stops at z = 2.576 and reports at 95%.
+  Grounds: Singham & Schruben 2012 (A) — *"it is optimal to increase the
+  confidence coefficient used in the stopping rule"* — measured in §5. T-R3's
+  95%, 25%-of-dial and n ≥ 30 are unchanged; admission slows by 1.44–1.73x
+  fills, which CL-65's open admission-lag ruling may weigh.
+* **CL-71's own ruling cell — whether a quarantined book may be traded out of
+  by hand — is Hussain's, NOT taken.** The quarantine blocks entries and never
+  sends an order.
+
+### 8. THE FOLD, AND WHAT IS LEFT OPEN, NAMED
+
+`L19 CR-LIVE-ORDER-PATH` (BUILT) owns CL-64, CL-67, CL-68, CL-70, CL-71 and
+CL-73; each row carries a dated note. CL-120..122 are LOGGED and NOT folded —
+CL-120 in `F29-RESTATED-CACHES`, CL-121 and CL-122 in `F28-LIVE-PATH-RESIDUE`.
+**Not built, each stated on its row:** the WS delta stream (REST is the
+authority, by Kraken's own guide); the CASH LEDGER (venue cash is read; the
+local side stays CASH_UNOBSERVED, named); the venue-held stop (447's OCO; no
+exit exists); a neutral probe endpoint (the outage side reads UNDETERMINED
+without one); IBKR's client-id echo and its persist-across-disconnect
+behaviour; partial fills (CL-121); a single-instance guard (CL-122).
+
+RULINGS: one self-resolved PROVISIONALLY — `R-F23-1` (CL-68: the precision gate stops at z = 2.576, reports at 95%), awaiting Hussain's confirm or overturn; one left with him — CL-71's hand-trading of a quarantined book. No other ruling taken; every constant carries its provenance at its definition.
+
+FILES: `adaptive_apex/execution/venue_errors.py` (new); `adaptive_apex/execution/live_kraken_adapter.py`; `adaptive_apex/execution/live_factory.py`; `adaptive_apex/runtime/order_event_log.py` (new); `adaptive_apex/runtime/submit_resolution.py` (new); `adaptive_apex/runtime/account_sync.py` (new); `adaptive_apex/runtime/venue_guard.py` (new); `adaptive_apex/runtime/live_bot.py` (F23 hunks only; f2's L12 block untouched); `adaptive_apex/runtime/live_order_state.py`; `adaptive_apex/testing/promotion_judge.py`; `adaptive_apex/run_live_loop.py`; `scripts/mc_f23_testing_engine.py` (new); `scripts/f23_race_triangle.py` (new); `artifacts/mc_f23_testing_engine.json`; `artifacts/f23_race_triangle.json`; `research/R-F23-testing-engine-log.md` (new); `tests/test_f23_testing_engine.py` (new, 42); `tests/test_order_race_harness.py` (F2 and F3 FINDING tests retired one for one); `tests/test_live_bot_wiring.py` (one re-score, +1 test); `tools/fold_clusters.py` (F28, F29); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` six keys); `adaptive_apex/health/benchmark.py` (`FAULT_CLASS` CL-120..122); `tests/test_one_register.py` (the two ratchets, measured); vault `05-build/open-items.md` (row L19, six fault rows' notes, CL-120..122, one scope note); vault `05-build/fault-build-order.md` (the worksheet row).

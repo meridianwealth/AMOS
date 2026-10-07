@@ -20,7 +20,8 @@ from adaptive_apex.runtime.execution_token import (
 from adaptive_apex.runtime.live_event_enricher import LiveEventEnricher
 from adaptive_apex.runtime.live_order_state import LiveOrder, LiveOrderBook
 from adaptive_apex.runtime.live_position_state import LivePositionState
-from adaptive_apex.runtime.live_lifecycle import LiveLifecycleManager
+from adaptive_apex.runtime.live_lifecycle import (
+    TERMINAL_UNFILLED, LiveLifecycleManager)
 from adaptive_apex.runtime.live_reconcile import LiveReconciler
 from adaptive_apex.runtime.live_risk import LiveRiskManager
 from adaptive_apex.runtime.open_positions import OpenPositionBook
@@ -711,6 +712,25 @@ class LiveBot:
         filled_quantity = float(status.get("filled_quantity", 0.0) or 0.0)
         requested_quantity = float(status.get("requested_quantity", 0.0) or 0.0)
         avg_fill_price = float(status.get("avg_fill_price", 0.0) or 0.0)
+
+        # `L12 CR-FORWARD-EXPOSURE` (2026-10-07, CL-63 / addendum 447 F1): an
+        # entry the venue ended unfilled used to fall through to
+        # NO_LIFECYCLE_CHANGE below and sit in ENTRY_SUBMITTED forever. Only
+        # the entry IN FLIGHT is ended here; the lifecycle confirms on a
+        # second identical poll, branches on the filled quantity, and halts
+        # after repeated unfilled entries (`live_lifecycle.on_entry_ended`).
+        position = self.lifecycle.position
+        if (broker_status in TERMINAL_UNFILLED
+                and position.state == "ENTRY_SUBMITTED"
+                and position.entry_order_id == order_id):
+            ended = self.lifecycle.on_entry_ended(
+                order_id, broker_status, filled_quantity)
+            return {
+                "status": f"ENTRY_ENDED_{ended}",
+                "reason": f"broker_status={broker_status}, "
+                          f"filled_quantity={filled_quantity}",
+                "lifecycle_state": position.state,
+            }
 
         if broker_status != "FILLED":
             return {

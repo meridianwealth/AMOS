@@ -29,6 +29,13 @@ FOUR SHAPES, ONE FILE EACH (append-only JSONL):
   the record the tester-calibration loop (M-R1–M-R7) consumes. A store
   without these rows orphans that spec.
 
+[Dated note, 2026-10-07, `L12 CR-FORWARD-EXPOSURE`: "four shapes" was
+already not the file's whole content — `scripts/t1_paper_run.py` writes
+`bucket_fields` rows into the same file (T-R20), and `health/monitors.py`
+names them. This act adds a sixth, **per-exposure** (`write_exposure`),
+for a run in which a strategy wrote no period row because every leg was
+blocked. Readers here filter by shape, so neither moves a period count.]
+
 DETERMINISM: dates are threaded, never read from a clock; writes are
 pure appends; identical inputs produce identical rows.
 """
@@ -115,8 +122,18 @@ def write_period(path, *, strategy_id: str, period_end: str, stage: str,
                  running_score, cusum_state: Mapping,
                  dials_vs_f28: Mapping, capacity_signal: str,
                  counterparty_act: str = "none observed",
-                 learning: Optional[Mapping] = None) -> dict:
+                 learning: Optional[Mapping] = None,
+                 exposure: Optional[Mapping] = None,
+                 running_score_basis: Optional[Mapping] = None) -> dict:
     """One period's forward record.
+
+    `exposure` and `running_score_basis` (`L12 CR-FORWARD-EXPOSURE`,
+    2026-10-07, faults CL-63 / CL-08) are optional and omitted when None, so
+    every earlier row reads unchanged. `exposure` is
+    `forward_exposure.period_exposure`'s block — whether the engine saw the
+    market this period at all — and its status must be in the closed
+    vocabulary; `running_score_basis` says how many BARS the score stands on
+    and its standard error, so a published number carries its own noise.
 
     `learning` (item 14 S2, 2026-09-18) is the optional block the learning
     wires ride on the SAME row as the score they qualify: the exchange
@@ -169,8 +186,37 @@ def write_period(path, *, strategy_id: str, period_end: str, stage: str,
            "counterparty_act": counterparty_act}
     if learning is not None:
         row["learning"] = dict(learning)
+    if exposure is not None:
+        _check_exposure(exposure, "per-period")
+        row["exposure"] = dict(exposure)
+    if running_score_basis is not None:
+        row["running_score_basis"] = dict(running_score_basis)
     _require(row, ("strategy_id", "period_end", "capacity_signal"),
              "per-period")
+    _append(path, row)
+    return row
+
+
+def _check_exposure(exposure: Mapping, owner: str) -> None:
+    from adaptive_apex.testing.forward_exposure import VOCABULARY
+    if exposure.get("status") not in VOCABULARY:
+        raise StoreRefused(
+            f"{owner}: exposure status {exposure.get('status')!r} is not in "
+            f"the closed vocabulary {VOCABULARY}")
+
+
+def write_exposure(path, *, strategy_id: str, as_of: str,
+                   exposure: Mapping) -> dict:
+    """A run in which the strategy wrote NO period row — every leg was
+    blocked — still leaves its exposure on the record (`L12`, CL-63).
+    Before this the only trace was `blocked_snapshot_t1.json`, overwritten
+    every run, so a strategy blocked for a week read downstream exactly as
+    one whose rule gave no signal. A separate shape, so it never counts as
+    a period: `g3_resolution`'s tick counts period rows."""
+    _check_exposure(exposure, "per-exposure")
+    row = {"shape": "exposure", "strategy_id": strategy_id, "as_of": as_of,
+           "exposure": dict(exposure)}
+    _require(row, ("strategy_id", "as_of"), "per-exposure")
     _append(path, row)
     return row
 

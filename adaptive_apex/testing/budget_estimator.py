@@ -121,7 +121,10 @@ def estimate_budget(*, strategy_id: str, venue: str,
                     capital_gbp: float,
                     forward_returns: Sequence[float],
                     current_drawdown: float,
-                    ruled_dd_limit: float) -> BudgetEstimate:
+                    ruled_dd_limit: float,
+                    exposure_now: Optional[str] = None) -> BudgetEstimate:
+    # `exposure_now` (L12, 2026-10-07, CL-63): passed to `evidence_sizing`
+    # so the evidence block says whether evidence is accruing at all.
     if capital_gbp <= 0:
         raise BudgetMisuse("no capital, no budget question")
     floor = cost_floor_gbp(venue=venue,
@@ -137,7 +140,7 @@ def estimate_budget(*, strategy_id: str, venue: str,
     # Item 11: the evidence is computed FIRST and rides on every branch,
     # so a NOT VIABLE or below-floor row still shows what has been
     # measured — evidence accumulates on the record before a size exists.
-    es = evidence_sizing(list(forward_returns))
+    es = evidence_sizing(list(forward_returns), exposure_now=exposure_now)
     ev, bound = es.as_record(), es.bound_statement
 
     if floor > ceiling:

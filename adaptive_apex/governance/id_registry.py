@@ -777,6 +777,11 @@ CL_DISPOSITION: dict = {
     "93": "HC-GOV-INTERVAL",
     # L11 — who reads the agent's work is Hussain's (R-F21-1 provisional).
     "94": "CR-INDEPENDENT-READER",
+    # L12 / F16 — forward evidence read a loop cycle as a bar (CL-08) and a
+    # stopped engine as a quiet strategy (CL-63); one reduction, one exposure
+    # vocabulary, and the live lifecycle's unfilled-entry transition (addendum 613).
+    "08": "CR-FORWARD-EXPOSURE",
+    "63": "CR-FORWARD-EXPOSURE",
 }
 
 

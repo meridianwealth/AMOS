@@ -230,18 +230,33 @@ def _budget_for(s: dict, cls: str, dial_bps: float) -> dict:
     from dataclasses import asdict
     sid = s["strategy_id"]
     inst = legs_of(s)[0]
-    # forward per-step returns from the twin's equity snapshots
-    eq = []
+    # `L12 CR-FORWARD-EXPOSURE` (2026-10-07, faults CL-08 / CL-63). This
+    # read "forward per-step returns from the twin's equity snapshots" —
+    # one per T1 CYCLE, ~46 a data day, and only rows keyed exactly `sid`,
+    # so a multi-leg strategy (keys `sid|leg`) read NO returns at all. The
+    # zeros between copies were dropped by `evidence_sizing` as flat steps,
+    # which hid the first defect; the second was silent. Now: one return
+    # per BAR over every leg (R-CL-26), and the latest exposure, so the
+    # evidence block can say whether evidence is accruing.
+    from adaptive_apex.testing.forward_exposure import (
+        bar_path, latest_exposure)
+    state_rows = []
     state_path = T1_STATE
     if state_path.exists():
-        for line in state_path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                row = json.loads(line)
-                if row["strategy_id"] == sid:
-                    eq.append(row["equity"])
+        state_rows = [json.loads(l) for l in
+                      state_path.read_text(encoding="utf-8").splitlines()
+                      if l.strip()]
+    path = bar_path(state_rows, sid)
+    eq = [e for _, e in path]
     rets = [b / a - 1 for a, b in zip(eq, eq[1:]) if a > 0]
     peak = max(eq) if eq else 1.0
     dd = (peak - eq[-1]) / peak if eq else 0.0
+    tel_rows = []
+    if TELEMETRY.exists():
+        tel_rows = [json.loads(l) for l in
+                    TELEMETRY.read_text(encoding="utf-8").splitlines()
+                    if l.strip()]
+    exposure_now = latest_exposure(tel_rows, sid)
     # ADV from the stage-8 OHLCV cache, if this instrument has one
     adv = None
     safe = inst.replace("/", "-").replace(".", "_")
@@ -257,6 +272,7 @@ def _budget_for(s: dict, cls: str, dial_bps: float) -> dict:
         declared_side_cost_bps=dial_bps / 2,  # dial is round-trip
         median_dollar_volume=adv, capital_gbp=1000.0,
         forward_returns=rets, current_drawdown=dd,
+        exposure_now=exposure_now,
         # R-CL-16's calculated limit needs forward history this book
         # does not have yet; path_risk's stated 30% ruin floor stands
         # in, declared provisional.
