@@ -708,6 +708,38 @@ CLUSTERS = (
              "edited by F11 to record fragility; restarting it re-writes its "
              "historical sweep, which `--score` already de-duplicates.",
     ),
+    Cluster(
+        key='F33-CROSS-ASSET-PANEL-OWNERS',
+        mechanism='`artifacts/cross_asset_panel.csv` (read by the cross-asset loop, no producer) and `artifacts/cross_asset_panel.json` (written by `scripts/build_cross_asset_panel.py`, read by nothing) are two definitions under one name',
+        rows=("130",),
+        files=('scripts/build_cross_asset_panel.py', 'artifacts/cross_asset_panel.csv'),
+        tier=2,
+        note="Logged through the F27 intake door for the F32 fold (L24, addendum 626), which found it and declined to repoint the loop: the parameter set is fitted on the CSV's definitions. Choosing one panel and giving it a producer is the build; `scripts/cross_asset_loop.py` is F32's file and was folded there.",
+    ),
+    Cluster(
+        key='F34-LIVENESS-SCOPE',
+        mechanism="`adaptive_apex/health/store_liveness.py` `stores()` walks `data/` only, so every store under `artifacts/` (both regime loops' call stores among them) is outside the liveness census",
+        rows=("131",),
+        files=('adaptive_apex/health/store_liveness.py',),
+        tier=2,
+        note="Logged through the F27 intake door for the F32 fold (L24, addendum 626). Rule the remedy first: which of the two moves where the estate's evidence lives is the owner's call. CL-20's grading-shape class (addendum 617) is related and is NOT this.",
+    ),
+    Cluster(
+        key='F35-SITTING-RULING-ROUTE',
+        mechanism='`adaptive_apex/alerts/rulings.py` routes a fault row to the rulings sitting on `"YES" in needs.upper()`, a substring, so conditional rulings are mis-routed in both directions',
+        rows=("132",),
+        files=('adaptive_apex/alerts/rulings.py',),
+        tier=2,
+        note="Logged by the F27 fold, which found it while measuring what the intake door must enforce. The door refuses the ambiguous shapes on new rows; the two existing rows (CL-43, CL-128) and the reader are this cluster's. It is Hussain's queue: read the sitting's own tests before changing what it routes.",
+    ),
+    Cluster(
+        key='F36-STAGE-REPORT-NOTES',
+        mechanism='`adaptive_apex/governance/ledger_stage.py` reports travelling work by new addendum HEADING only, so dated notes inserted inside existing blocks travel unreported',
+        rows=("133",),
+        files=('adaptive_apex/governance/ledger_stage.py', 'tools/stage_ledger.py'),
+        tier=3,
+        note="Logged through the F27 intake door on the creation-loop session's report (its commit 1bf1784). A REPORT repair, not a proof repair: the superset proof is sound. Count the added lines per existing block whose text HEAD lacks, and name their blocks.",
+    ),
 )
 
 
@@ -931,6 +963,12 @@ not one, and six failures nobody could assign at first.
    `FAULT_CLASS`, or `tests/test_health_benchmark.py` fails. The four K00
    reasons all mean "no instance to plant" — do not use K00 for a plantable
    defect.
+   * SINCE 2026-10-07 (F27, CL-117): LOG A FAULT ONLY THROUGH THE DOOR,
+     `py -3.14 tools/log_fault.py --draft <draft.json> [--write]`. It checks
+     the row against every reader of the log, proposes clusters without
+     picking one, issues the id INSIDE a lock (never a block, never a number
+     read at the start of a session — CL-124..127 are withdrawn because of
+     that), and writes the row, the class and the cluster in one act.
 
 AND THE RULE THAT COVERS ALL FIVE: before you write a NEW artefact of any kind
 -- an mc_ gate, a research note, a fault row, a register row -- OPEN THE CHECK

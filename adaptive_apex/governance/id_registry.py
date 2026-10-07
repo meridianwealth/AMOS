@@ -840,6 +840,14 @@ CL_DISPOSITION: dict = {
     # untouched because it is another session's line; this entry is the
     # record.
     "123": "CR-REGIME-LIFECYCLE",
+    # L25 / F27 — the fault log's INTAKE DOOR (CL-117): `tools/log_fault.py`
+    # over `governance/fault_intake.py` validates a row against every reader of
+    # the log, proposes clusters without picking one, issues the id INSIDE a
+    # lock as max(issued + withdrawn) + 1, and writes the vault row, the
+    # FAULT_CLASS entry and the cluster in one act. CL-124..127 are declared
+    # WITHDRAWN there (`WITHDRAWN_FAULT_IDS`), never issued. CL-130..132 were
+    # the first faults logged through it and are OPEN, in their own clusters.
+    "117": "CR-FAULT-INTAKE",
 }
 
 

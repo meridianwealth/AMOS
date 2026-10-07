@@ -274,6 +274,22 @@ FAULT_CLASS: Dict[str, str] = {
     # stopped being refreshed and is still being read. The call logs carry
     # the instance.
     "CL-123": "K04",
+    # (F27 door, addendum 626 section 7): two cross-asset panels under one
+    # name, each true to its own script - two owners of one value; the two
+    # files carry the instance.
+    "CL-130": "K05",
+    # (F27 door, addendum 626 section 7): the liveness census claims every
+    # store the loops fill and walks data/ only - class as chosen by the
+    # finding session.
+    "CL-131": "K09",
+    # (F27 door): the rulings sitting routes on a substring of the
+    # Needs-a-ruling cell - a matching rule with no store to plant in,
+    # CL-111's class.
+    "CL-132": "K00:design",
+    # (F27 door): the ledger stager's travelling report keys on new headings,
+    # so notes inside closed blocks are unreported - a report rule with no
+    # store to plant in.
+    "CL-133": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -838,3 +838,10 @@ its record rather than inferred.*
 | Question | Where the answer lives |
 |---|---|
 | **Is a standing loop actually RUNNING, and what notices when it stops?** | `scripts/daemon_manager.py`'s `LOOPS` — **the one table, and registration in it IS the alarm**: `scripts/loop_alerts.py` `daemon_liveness` iterates it and nothing else, so `adaptive_apex/alerts/rules.py` `daemons_down` raises a P0 `DAEMON NOT RUNNING` for any member whose pid is gone, and `HC.daemon_code` asks whether each is on current code. A loop ABSENT from that table is watched by nothing whatever — which is how both regime loops ran under no lifecycle and alarmed nothing for over a month. A loop's script must also be in the `_unmanaged` ghost pattern or a stale copy runs invisibly beside the managed one. **A store under `artifacts/` is outside the liveness census entirely** (`adaptive_apex/health/store_liveness.py` walks `data/` only), so a loop whose only output lands there cannot be watched by store freshness — its process liveness is the whole of its liveness. The gate is `scripts/mc_cl123_regime_loops.py`; read `research/R-CL123-regime-loop-lifecycle.md` §6 before trusting any of it, because three of this fix's own defects were found by RUNNING the loops and none by reading them |
+
+*Dated addition, 2026-10-07 (append, not a table edit; ledger addendum
+630):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **I found a fault — how do I log it?** | ONLY through the door, `tools/log_fault.py` (run it with `--draft` first, then `--write`) over `adaptive_apex/governance/fault_intake.py`: it refuses a row any reader of the log would misread, PROPOSES clusters and never picks one, issues the id INSIDE a lock as max(issued + withdrawn) + 1 and writes the vault row, the `FAULT_CLASS` entry and the cluster in one act. Never pick a fault id by hand or agree a block of them — CL-124..127 are WITHDRAWN (`WITHDRAWN_FAULT_IDS`) because a block did exactly that. The MC gate is `scripts/mc_fault_intake.py` |

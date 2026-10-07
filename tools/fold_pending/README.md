@@ -26,3 +26,13 @@ does not run them.
 
 The record is `MILESTONE_LEDGER.md` addendum 580; the method is the vault VIEW
 `05-build/fault-build-order.md`.
+
+*Dated addition, 2026-10-07 (F27 / CL-117):* **a fault is no longer LOGGED from
+here.** `CL111_log_fault.py` and `CL112_log_fault.py` were two of the
+hand-rolled loggers CL-117 counted, and both now refuse and point to the one
+door, `tools/log_fault.py`: it validates the row against every reader of the
+log, proposes clusters without picking one, issues the id inside a lock, and
+writes the vault row, the `FAULT_CLASS` entry and the cluster in one act. The
+`L..._apply_fold.py` scripts are FOLD appliers (Seq rows and fold notes), not
+loggers, and stay hand-rolled; that duplication is named in the F27 addendum
+as surviving, not fixed.

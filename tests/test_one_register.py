@@ -307,7 +307,19 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: four were folded in the SAME act, so each entered both sets at once and
 #: neither side of the ratchet moved. A logged-and-folded fault is invisible
 #: to this count; the FOLDED count below is what sees it.
-UNFOLDED_CL_BASELINE = 71   # LOWERED 2026-10-07 by CL-116's fix (addendum 625)
+UNFOLDED_CL_BASELINE = 73   # RAISED 2026-10-07 by the L25 / F27 fold (addendum 630)
+#: F27 LOGGED four faults through the new intake door (CL-130, CL-131,
+#: CL-132, CL-133, all open) and FOLDED one (CL-117). HEAD read 71 while it
+#: already carried CL-123's disposition (c580ff6), so HEAD measured 70:
+#: 70 + 4 - 1 = 73. MEASURED on
+#: what THIS COMMIT carries — `build_index()` over HEAD's register plus this
+#: fold: 129 active CL issuances, 56 with a disposition, 73 without. The four
+#: WITHDRAWN ids (CL-124..127) are issued to no row and are in neither count.
+#: The working tree read 64 at the same moment, because peers'
+#: uncommitted dispositions sat on top; each committer re-measures.
+#:
+#: The previous occupant, kept because the file is append-only:
+#: ~~UNFOLDED_CL_BASELINE = 71   # LOWERED 2026-10-07 by CL-116's fix (addendum 625)~~
 #: CL-116 attached to `CR-FORWARD-EXPOSURE` (L12), no fault logged by that act.
 #: MEASURED, not reasoned: `build_index()` reports 125 active CL issuances,
 #: 54 carrying a disposition and 71 without.
@@ -558,6 +570,7 @@ FOLDED_CL_IDS = frozenset({
     "05",     # L18 CR-REGIME-REACH (addendum 616)
     "52",     # L18 CR-REGIME-REACH (addendum 616)
     "123",    # L24 CR-REGIME-LIFECYCLE — the loops registered and alarmed
+    "117",    # L25 CR-FAULT-INTAKE — the fault log's one intake door
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
@@ -596,9 +609,30 @@ def _cl(index):
 
 
 def test_the_fault_log_parses_as_an_issuance_site(index):
-    """The probe that NOTHING ISSUES IT used to print: every bold CL id is seen."""
+    """The probe that NOTHING ISSUES IT used to print: every bold CL id is seen.
+
+    ~~`assert ids and ids[0] == 1 and ids == list(range(1, len(ids) + 1))`~~ —
+    struck 2026-10-07 by F27 (CL-117), as a CHECK repair recorded apart from the
+    intake door's build (R3). Contiguity asserted something the docstring does
+    not claim and the estate's issuance cannot support: CL-124..CL-127 were
+    issued to no row by the abolished wave-1 id block (addendum 614) while
+    CL-128/CL-129 were PUBLISHED, so the old check could never pass again and
+    no renumbering is allowed (RFC 8141 §5). The repair keeps every protection
+    the old line gave and states its claim: a row the parser misses fails; an
+    id that is neither issued nor DECLARED withdrawn, with a reason, fails; a
+    withdrawn id that is issued fails (CNA Rules v4.0 §4.5.3.5). The rule and
+    its plants: `fault_intake.id_space_problems`, `tests/test_fault_intake.py`.
+    """
+    import re as _re
+    from adaptive_apex.governance.fault_intake import (WITHDRAWN_FAULT_IDS,
+                                                       id_space_problems)
+    from adaptive_apex.governance.id_registry import BUILD_DIR, DEFAULT_VAULT
     ids = sorted(int(i.local) for i in _cl(index))
-    assert ids and ids[0] == 1 and ids == list(range(1, len(ids) + 1)), ids[:5]
+    assert ids and ids[0] == 1, ids[:5]
+    log = DEFAULT_VAULT.joinpath(*BUILD_DIR, "open-items.md")
+    carried = [int(n) for n in _re.findall(r"(?m)^\| \*{0,2}CL-(\d+)\*{0,2} \|",
+                                           log.read_text(encoding="utf-8"))]
+    assert id_space_problems(ids, carried, WITHDRAWN_FAULT_IDS) == []
 
 
 def test_the_folded_fault_set_may_only_grow(index):

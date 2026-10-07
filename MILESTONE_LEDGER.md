@@ -77064,6 +77064,48 @@ RULINGS: one self-resolved PROVISIONALLY — `R-F28-1` (a confirmed short entry 
 
 FILES: `adaptive_apex/runtime/account_lock.py` (new); `adaptive_apex/runtime/live_lifecycle.py`; `adaptive_apex/runtime/live_bot.py` (`sync_order_into_lifecycle`, `_dust_floor`, one import; F23's hunks untouched); `adaptive_apex/run_live_loop.py`; `adaptive_apex/run_live_bot.py`; `.gitignore` (one dated line); `scripts/mc_f28_live_path.py` (new); `artifacts/mc_f28_live_path.json`; `research/R-F28-live-path-residue.md` (new); `tests/test_f28_live_path_residue.py` (new, 26); `tests/test_livebot_sync_lifecycle.py` (one re-score by function identity); `adaptive_apex/scenarios/decline_staleness.py` (one re-verification note, one surface entry); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "121", "122"); `tests/test_one_register.py` (the ratchets, measured); vault `05-build/open-items.md` (row L23; CL-121 and CL-122 notes).
 
+*Dated note, 2026-10-07, same session — VERIFICATION FOR ADDENDUM 628.*
+
+**Suite, baseline** (15:33–16:12; it started BEFORE any edit of this act, but
+this act's files were written while it ran, and peers wrote the fault log,
+register and ratchets during it — a baseline taken on a MOVING tree, not a
+clean one): **7,337 collected — 7,320 passed, 9 failed, 8 skipped.** The four
+standing (duplicate 535; fx per-pair cost; the opportunity replay; the
+duplicate-orders live store); `test_l_metamorphic` (CL-112); three
+`test_one_register` failures matching peers' mid-run fault-log writes (F27's
+CL-130..132); `test_ruling_register_conformance` on `R-COV-18`. None names a
+file of this act.
+
+**Suite, after** (16:10–16:44, addendum 628 already appended, six full suites
+on the machine at once): **7,433 collected — 7,416 passed, 9 failed, 8
+skipped.** This act's tests: **+26** (`tests/test_f28_live_path_residue.py`)
+and one re-score one for one (`tests/test_livebot_sync_lifecycle.py`, 15
+collected in its two files before and after); the other +70 collected are
+peers'. Of the nine: the four standing; `R-COV-18` (as before); `-d3`'s
+CL-118 gate test, its artifact not yet written; the two register ratchets
+and the newest-addendum code-path check — all four **pass on re-run** once
+the peers' rows and addenda 629–631 landed (19 passed), the newest addendum
+being a peer's. **None is this act's.** Because that check reads only the
+NEWEST addendum, 628 was verified directly: `tools/verify_citations.py
+--number 628` — **VERIFIED.**
+
+**The gate, final:** `scripts/mc_f28_live_path.py` GREEN on 20261007 and
+20260930, 9 of 9 invariants, 6 of 6 plants RED (6 ran), byte-identical on
+re-run after the wall-clock timings were stripped from the artifact. R24
+conforming (gate and note). `tools/fold_clusters.py --check`: F28 DONE.
+`UNFOLDED_CL_BASELINE` MEASURED at 66 with CL-121/122 folded and left alone
+(as `-eb` composed it); `FOLDED_CL_IDS` gained "121" and "122". The `Order`
+column regenerated LAST (`tools/register_order.py --write`: 35 live, 166 DONE).
+
+**Also written by this act** (the FILES line below adds them): `CLAUDE.md`
+(one dated pointer, its checker 26/26). **Not committed**: the user has not
+asked for a commit, and this act's hunks share `live_bot.py`,
+`run_live_loop.py` and `decline_staleness.py` with F23's uncommitted build.
+
+RULINGS: none taken by this note; addendum 628's `R-F28-1` (provisional) stands.
+
+FILES: `CLAUDE.md`; vault `05-build/open-items.md` (the `Order` column).
+
 ## Addendum 629 — F25 `GOV-CITED-RULINGS` (CL-115): R-ECON-1 and R-ECON-2 registered, and the orphan scan widened from 102 files to 883 because registering them closed the instance and left the class (2026-10-07)
 
 **Cluster `F25-GOV-CITED-RULINGS`, fault CL-115, folded.** The row: *"Two rulings cited as
@@ -77429,3 +77471,137 @@ FILES: `adaptive_apex/governance/fault_intake.py` (new); `tools/log_fault.py` (n
 *Dated correction 2026-10-07, same day, under addendum 630 — one span RE-SPELLED in place, the claim unchanged:* §5's first bullet named the fold appliers as a backticked wildcard ending in `.py`. `adaptive_apex/governance/citation_check.py` reads every backticked `.py` span as a code path (`CODE_PATH`) and refuses one that resolves to nothing, so `test_every_code_path_the_newest_addendum_names_resolves` went RED on this addendum. The span was re-spelled as prose naming the real `tools/fold_pending/L19_apply_fold.py` and its siblings, under the ledger's append lock, with the line count proven unchanged. It was RE-SPELLED and not struck, because that check reads struck text too, by design (the CLAUDE.md 2026-09-19 precedent). **Attribution, corrected for the record:** a peer reported this red as a third session's. It was this session's own, found by its own targeted run before the final suite.
 
 *Second dated correction 2026-10-07, same day, under addendum 630 — the first re-spelling BLOCKED EVERY SESSION'S LEDGER STAGE, and is itself corrected:* the re-spelling above replaced the old words, so `tools/stage_ledger.py`'s superset proof (`classify_text_change`, the append-only monitor's own classifier) read the HEAD line as LOST and REFUSED the ledger for every session. The creation-loop session reported it. The two checks pull opposite ways. The citation check reads struck text too, so a strike of a backticked wildcard keeps it red. The stager keeps a changed line only if its words survive in order beside a sanction mark. **One line satisfies both, and it is now the line:** the old span STRUCK and written WITHOUT backticks (the stager's word pattern ignores backticks, and `CODE_PATH` reads only backticked spans), with the re-spelling beside it. Both were checked on the exact line before writing it (`kept_in` True, a sanction mark present, no unresolvable path). The general shape, for the next session that hits it: **to correct a backticked span in a committed addendum, strike it without its backticks.**
+
+*Dated addition 2026-10-07, same day, under addendum 630 — a FOURTH fault logged through the door, CL-133:* the creation-loop session reported a defect, and this session verified it on the code and the commit before logging. `adaptive_apex/governance/ledger_stage.py` builds its travelling report from NEW HEADINGS only (`travelling = tuple((a.number, a.title) for a in new if a.number not in mine)`), so a dated note inside an existing block travels unreported. Commit `1bf1784` added 4 dated lines, 3 of them other sessions' notes, while `tools/stage_ledger.py` printed 0 travelling. Logged as **CL-133** (K00:design) in a new cluster, `F36-STAGE-REPORT-NOTES`, tier 3. It is a REPORT repair; the superset proof is sound. The proposer offered nothing, and a person chose the cluster. **The ratchet, measured:** in the working tree `UNFOLDED_CL_BASELINE` was raised 63 → 64 (129 active, 65 disposed), the old value struck. What THIS fold's commit carries reads 73, measured against its own blobs: HEAD read 71 while it already carried CL-123's disposition (`c580ff6`), so HEAD measured 70, and 70 + 4 − 1 = 73. The builder caught my own first figure of 74 by measuring instead of reasoning.
+
+*Dated note 2026-10-07, same day, under addendum 630 — THE TWO SUITES, and what each red is.* **Baseline: 7,337 collected, 7,320 passed, 8 skipped, 9 failed.** It ran while this fold's edits were landing, so it is a snapshot of a moving tree, not a clean baseline. **Final: 7,433 collected, 7,417 passed, 8 skipped, 8 failed.** Of the +96 collected, 37 are this act's (`tests/test_fault_intake.py`, 20 functions); the rest are peers' work landing in the window. Every final red, attributed by standalone re-run:
+* the four standing failures: duplicate 535; fx per-pair cost; the opportunity replay; the duplicate-orders live store;
+* `test_the_unfolded_fault_set_may_only_shrink` and `test_a_planted_unfolded_fault_is_caught` — **this act's**: CL-133 was logged through the door while the suite ran, so the count moved under it. Both PASS standalone (185 of 187 in the re-run set);
+* `test_cl118_rejudge_spawn_ids.py` — the -d3 session's CL-118 gate, whose artifact is not yet written;
+* `test_ruling_register_conformance.py`, `R-COV-18` PENDING_RECORD — the -10 session's CL-115 fold, 136 uncommitted lines in `ruling_register.py`.
+`test_the_fault_log_parses_as_an_issuance_site`, red in the baseline and for three sessions before it, is GREEN after this act's check repair.
+
+## Addendum 631 — F30 `LENS-REACH-STALE` (CL-129), fixed as its own CHECK-repair act and attached to `L17 CR-STAT-POLICY`: the reach census was readable ONLY by its absences, so **13 modules read reached that nothing runs** on the day it was measured — and the row's own remedy, simulated, **left the false-safe direction open**. The census now records what it reached and the digest of the tree it read; every reader verifies it, recomputes when it cannot, and never says "reached" by absence (2026-10-07)
+
+*Session `-29`, one cluster. Research note: `research/R-F30-lens-reach-stale.md`.
+The note is the reasoning; this addendum is the record.*
+
+### 1. Station 1 — the row re-verified, and the class it belongs to
+
+The row quoted `adaptive_apex/health/protocol_lens.py` `reach_of`, whose
+docstring read that a module on disk and not on the unreached list is in a
+running closure. The census, `adaptive_apex/health/reach.py` `survey`, wrote
+only the UNREACHED list and two counts — so no reader of it could say
+"reached" except by absence.
+
+MEASURED on the live tree, 2026-10-07: census `data/health/reach.json`
+(run_on 2026-10-07, written 02:30) against the closure recomputed by
+`reach.reached_files` at about 16:00.
+
+- **532 modules in the census, 550 on disk.** Of the 18 the census never saw,
+  **13 are in no running closure** and the old rule graded every one reached.
+- **P3.4 and P3.5 reproduced exactly** — UNEXERCISED, reached by
+  `adaptive_apex/research/outlier_policy.py`.
+- **The other direction, which the row does not name:** 4 modules the census
+  listed unreached are reached now. The old rule reads them unreached (a false
+  alarm).
+- **Cut off since the census** — the false-safe direction the row also does
+  not name — is not measurable from the old record at all: it kept no
+  positive list.
+- **The bound the row states ("the nightly recomputes the census first")
+  holds for the nightly only.** Two more readers infer presence from absence:
+  `adaptive_apex/health/component_vetting.py` — *"strong_reached = [m for m in
+  strong if m not in unreached]"*, whose carriers include `scripts/`, which
+  the census never surveyed — and the benchmark's K17 planter
+  (`adaptive_apex/health/benchmark.py` `plant_k17`) choosing its "reached"
+  healthy twin. Vetting moves **0 of 17** verdicts today, measured.
+  `runtime_reach` and `field_reach` do not infer presence (read).
+
+### 2. Research (station 5) — graded, one source against
+
+**A** Mokhov, Mitchell & Peyton Jones, *Build systems à la carte*, JFP 2020,
+quoted from source: correctness §3.6; **verifying traces §5.2** — record the
+hashes a result was computed from and rebuild when any differs; MAKE's
+mtime dirty bit §5.1 and why content, not time, is hashed. **A, against:**
+Wickens et al., Human Factors 51(4) 2009 — a 45% false-alert rate did not
+induce cry-wolf behaviour; it argues a fail-closed remedy is affordable.
+Reconciled in the note §3: it is affordable, and it is not enough, because
+no strictness on a stale record can see a module cut off since.
+
+### 3. Break test (station 6) — the row's remedy refuted on its own measurement
+
+`scripts/mc_f30_lens_reach.py` over **48 worlds** (seeds 7, 11, 29 and the
+fresh seed from the run day), real trees on disk, a census by the shipped
+`reach.survey`, one day of edits at the rates MEASURED above (cut-offs at an
+a-priori 1 in 50, stressed): **P0 the old rule 242 false-safe and 103 false
+alarms; P1 the row's remedy (the positive list only) 70 false-safe — every
+one a module cut off since — and 171 false alarms; P2 the shipped view 0 and
+0.** Five plants, five ran, five RED: the old rule; a content-blind digest; the
+digest taken after the closure while a file changes mid-census; a fallback
+that counts an uncensused file reached; an mtime digest. Every unedited world
+reads basis `census`. Run twice: identical. Artifact
+`artifacts/mc_f30_lens_reach.json`: *"GREEN — 5 of 5 invariants hold; 5 of 5
+plants ran and read RED, over 48 worlds"*.
+
+### 4. What was built (station 7)
+
+- `adaptive_apex/health/reach.py`: `tree_digest` (sha256 over path and bytes
+  of every `.py` under the walker's first-party roots — measured 0.09 s over
+  871 files); `package_modules`; `survey` now writes `reached_files` and
+  `tree_digest`, the digest taken BEFORE the closure; `ReachView` and
+  `verified_reach` — basis `census` while the digest matches, `live` (the same
+  walker, 6.3 s measured) when it does not, `unverified` when nothing that
+  runs exists under the root, where a file the census never listed reads
+  UNCENSUSED and never reached.
+- `adaptive_apex/health/protocol_lens.py`: `reach_of` and `grade_all` read
+  through the view; the summary names the basis.
+- `adaptive_apex/health/component_vetting.py` and `benchmark.plant_k17`: the
+  same view (R-F30-2).
+- Tests: `tests/test_f30_lens_reach_stale.py` (11, both directions, plant and
+  twin on one path); the census fixtures in `tests/test_protocol_lens.py`,
+  `tests/test_component_vetting.py` and `tests/test_health_benchmark.py` now
+  write the census as the census writes it — each edited by function
+  identity, collected counts unchanged (11, 9, 128).
+
+**What the mechanism does that the check does not require (R3):** the row
+asks for a born-after module to read ABSENT. The build also catches a module
+CUT OFF since the census (the false-safe direction the row never named),
+stops the false alarm on a module born-and-wired or wired since, closes the
+same inference in two other readers, and makes every census verifiable by any
+later reader rather than trusted by date.
+
+**Nothing about the check was loosened:** `REACH_WINDOW_DAYS` (a census older
+than two days is UNMEASURED) is unchanged — a recompute would hide a dead
+census, so it stays refused. The lens remains in SHADOW (H68).
+
+### 5. Re-scoring
+
+The lens on the live tree, through the verified view (basis `live` — today's
+census predates the digest): **ABSENT 7, UNEXERCISED 7, FAILING 6,
+RULED-ABSENT 3, NOT-GRADEABLE 2**, against the old rule's ABSENT 5,
+UNEXERCISED 9. The two that moved are P3.4 and P3.5 — exactly the row's.
+
+### 6. NOT done, named
+
+- `tools/fold_clusters.py`'s F30 entry lists one exclusive file; this act
+  touched four. The entry is left as written (another session's diff is in
+  that file); this addendum is the record of the files.
+- The nightly's own census will first carry the digest after the next nightly
+  run; until then every reader recomputes (6.3 s).
+- R-F30-1 and R-F30-2 are self-resolved and PROVISIONAL.
+
+RULINGS: R-F30-1 (self-resolved, PROVISIONAL, Hussain's confirm) — a stale or
+unverifiable census is RECOMPUTED by its reader, not refused and not failed
+closed; grounds note §3 and the 48-world measurement. R-F30-2 (self-resolved,
+PROVISIONAL) — `component_vetting` and the K17 planter adopt the same view in
+this act, one owner of what "reached" means. No settled ruling is re-opened.
+
+FILES: `adaptive_apex/health/reach.py`, `adaptive_apex/health/protocol_lens.py`,
+`adaptive_apex/health/component_vetting.py`, `adaptive_apex/health/benchmark.py`
+(`plant_k17` only), `adaptive_apex/governance/id_registry.py` (`"129"` only),
+`scripts/mc_f30_lens_reach.py`, `artifacts/mc_f30_lens_reach.json`,
+`research/R-F30-lens-reach-stale.md`, `tests/test_f30_lens_reach_stale.py`,
+`tests/test_protocol_lens.py`, `tests/test_component_vetting.py`,
+`tests/test_health_benchmark.py`, `tests/test_one_register.py`
+(`"129"` and `UNFOLDED_CL_BASELINE` 64 → 63, measured: 128 active, 65 disposed,
+63 not); vault `05-build/open-items.md` row CL-129.
