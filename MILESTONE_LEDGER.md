@@ -76209,3 +76209,38 @@ while their folds were lopsided — then a door is earned in shadow first (R-GOV
 
 RULINGS: one ruled by Hussain in session — CL-26: per-fold stability recorded on every judged row, not a door ("adopt it", the quoted block). None self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum); `artifacts/rulings_sitting_2026-10-07/cl26_fold_door_sim.py` (the break-test); vault `05-build/open-items.md` (CL-26's row, its own line only).
+
+## Addendum 621 — CL-01: the creation score (g2, the deflated Sharpe) is a RANKING score, labelled as one, and gates nothing — KC4 stays the one many-tries door, as R-CL-23 already makes it (2026-10-07)
+
+**Rulings sitting, 2026-10-07, in session; no ticket — this addendum is the record.** CL-01 (logged, unfolded):
+`adaptive_apex/research/judge.py` returns PASSED on g1 PASSED with g2 merely present; nothing compares
+`g2.deflated_sharpe` to anything, and `DeflatedSharpe.significant` (> 0.95, `deflated_sharpe.py`) is read only
+by a `__str__`. g3 and g4 carry an `unruled` stamp; g2 carries none, so a reader takes it for a gate. The row
+asked: *"was g2 meant to gate, or is it a ranking statistic to be stamped `unruled` like g3/g4?"* — no default.
+
+**What the record already said.** R-CL-23 (IN_FORCE): *"The creation score is the DEFLATED SHARPE RATIO …
+KC4 is the Hansen SPA p-value on the same registered pool, a door. PBO is recorded, not gated."* — KC4 is
+named as the door; the DSR is named as the score. `judge.py`'s own docstring: g2 is *"The only gate that
+scores."* `scripts/loop_background.py`: `final = state == "PASSED" and kc4`.
+
+**Measured before presenting** (`data/loop_state/bg_passes.jsonl`, 2026-10-07): 23 final passes, every one
+with KC4 SPA p ≤ 0.0474; **10 of the 23 carry a creation score ≤ 0.95** (lowest 0.9264) and would fall to a
+0.95 gate. N is smaller than 23: S-BG-0238 / 0835 / 1673 carry identical scores (one strategy re-judged), as
+do 0239 / 0836 / 1674. Limits stated: no forward evidence yet on whether low-score passes do worse; Bailey &
+Lopez de Prado 2014 (the 0.95 bar) cited, not quoted.
+
+**Put to him** (his request: *"high level"*), as the session's explanation, not a ruling:
+
+> **"Every candidate already has to pass one 'were you just lucky after many tries?' test, and that's the
+> one you already made the gate (KC4). The creation score asks the same question a second way. Using it as
+> a second gate would throw out about 10 of our 23 passing strategies without any evidence they're worse.
+> So: use the score to rank strategies, label it clearly as a ranking, and don't let it pass or fail
+> anything. Once we have enough live results, check whether low-scoring strategies really do worse."**
+
+His answer, verbatim: **"adopt it"**. The quoted block is the ruling. What it asks of engineering: g2 stamped
+on every judgement as a ranking score that gates nothing (the stamp g3/g4 carry, in g2's own words), and
+`DeflatedSharpe.significant` no longer read as a verdict. What re-opens it: the forward record, at N ≥ 30
+distinct strategies, showing low-score passes doing worse than high-score ones.
+
+RULINGS: one ruled by Hussain in session — CL-01: the creation score ranks and gates nothing; KC4 remains the door ("adopt it", the quoted block). None self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-01's row, its own line only).
