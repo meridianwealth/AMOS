@@ -76171,3 +76171,41 @@ FILES: `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL
 His answer, verbatim: **"adopt your recommendation"**. The quoted block is R-ECON-2's ratified text as of this date. What it was put on: KC4 (Hansen SPA, R-KILL-1) is built and its parameters ruled (`adaptive_apex/governance/ruling_register.py`, the entry answering R-KILL-2: alpha 0.05, block length 5.0, 10,000 resamples); `kc4_verdict` is called on the library and research route (`scripts/library_backtest.py`, `scripts/backtest_all_runnable.py`, `adaptive_apex/research/regime_weight_test.py`) and NOT by `adaptive_apex/testing/promotion_judge.py`, so on the adopted reading the trigger has NOT fired and 0.5 stands. Limit put with it: callers were read, not the flow — whether library-route survivors are the only route into paper was not traced; if they are, the trigger has effectively fired and this is the place to say so. Both CL-115 texts now exist; registering R-ECON-1 and R-ECON-2 in the ruling register is engineering's half and remains open.
 
 RULINGS (this note): one ruled by Hussain in session — R-ECON-2's verbatim text, by adoption ("adopt your recommendation"). None self-resolved.
+
+## Addendum 620 — CL-26: per-fold stability is RECORDED on every judged row and is NOT a door — ruled in the rulings sitting on a break-test that found the door adds almost nothing the held-out window does not already do (2026-10-07)
+
+**Rulings sitting, 2026-10-07, in session; no ticket — this addendum is the record.** CL-26 (logged, unfolded):
+`scripts/run_specifications.py` `walk_forward_score` reports each rule's sign per fold, and
+`judge_survivor` in `scripts/loop_background.py` never asks — the judge sees one development aggregate and one
+held-out aggregate per cell. The row put the question as *"Hussain rules whether it becomes a door"* —
+*"YES if it gates; no if recorded only"*. No default on record.
+
+**The break-test, run before presenting** (`artifacts/rulings_sitting_2026-10-07/cl26_fold_door_sim.py`,
+seed 20261007; grade D, the session's own). Worlds: the best of 10 variants selected on 1,000 development
+bars, then judged as development Sharpe > 1.0 and a held-out t > 1.65 over 250 bars; four kinds — null, an
+edge in ONE development fold only, an edge that dies at the holdout, a stable edge (Sharpe 0.8). Pass rates,
+no door against the door:
+
+    door >= 3 of 5 folds positive: identical in every world (null 0.008, episodic 0.049, decayed 0.055, stable 0.189)
+    door >= 4 of 5:  episodic 0.055 -> 0.045, stable 0.207 -> 0.205
+    door  = 5 of 5:  episodic 0.051 -> 0.020, decayed 0.051 -> 0.027, stable 0.194 -> 0.135 (30% of real edges lost)
+
+The held-out window already does most of this door's job; only the strictest form bites, at the price of a
+third of the true edges. Limits stated with it: iid Gaussian returns, one shape of instability, five folds,
+the session's own simulation; Lopez de Prado's case for path-wise testing was CITED AND NOT QUOTED.
+
+**Put to him** (his request: *"high level"*), as the session's explanation, not a ruling:
+
+> **"We already test every rule on data it has never seen, and that test catches almost all the rules that
+> only got lucky in one stretch of time. Adding a 'must win in every time slice' check on top would catch a
+> few more flukes but throw away about a third of the real winners. So: write the slice results down on
+> every rule so we can see later whether they'd have mattered, but don't use them to pass or fail anything
+> yet."**
+
+His answer, verbatim: **"adopt it"**. The quoted block is the ruling. What it asks of engineering: the
+per-fold signs (and fold count) carried on every judged row in `bg_passes.jsonl` and `bg_failures.jsonl`;
+no door. What would re-open it: judged rows, once the signs are recorded, showing passes whose holdout dies
+while their folds were lopsided — then a door is earned in shadow first (R-GOV2 §4), by a later ruling.
+
+RULINGS: one ruled by Hussain in session — CL-26: per-fold stability recorded on every judged row, not a door ("adopt it", the quoted block). None self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum); `artifacts/rulings_sitting_2026-10-07/cl26_fold_door_sim.py` (the break-test); vault `05-build/open-items.md` (CL-26's row, its own line only).
