@@ -1,5 +1,45 @@
 """The DECAY MONITOR: how fragile is the regime we are in?
 
+RE-MEASURED 2026-10-07 — AND WHERE IT IS CALLED (F11, fault CL-04)
+===================================================================
+*Nothing below this block was deleted.*
+
+**The discrimination claim HOLDS; the figures it was stated with do not
+reproduce, because the script that made them was never committed.** Addendum
+88's AUC 0.846 / 0.753 was fitted on a labelling of the cross-asset panel in
+which HIGH_VOLATILITY_DISLOCATION had 55 observations; the estimator's own
+emitted calls (`artifacts/cross_asset_regime_calls.jsonl`) carry 554. Re-run
+from this file's code by `scripts/mc_f11_regime_modules.py` (seed 7, byte-
+identical on re-run), fitted on the first 40% by calendar, scored on the
+last 40%:
+
+    world                          state                   AUC     n test
+    cross-asset calls              HIGH_VOL_DISLOCATION    0.814     209
+                                   RISK_ON_TREND           0.699     349
+                                   RISK_OFF_TREND          base rate (n < 200)
+    9 ETFs, filtered labels        LOW_VOLATILITY_RANGE    0.761  19,139
+                                   VOLATILE_DRAWDOWN       0.685   2,961
+                                   VOLATILE_ADVANCE        0.576   2,569
+    11 US stocks, untouched        LOW_VOLATILITY_RANGE    0.782  33,590
+                                   VOLATILE_DRAWDOWN       0.663   3,293
+                                   VOLATILE_ADVANCE        0.568   2,639
+
+With the covariates shuffled among observations the same code reads 0.51 /
+0.42 — the RED plant — and on a world whose exit hazard IS a logistic in one
+covariate it reads 0.83-0.91, the GREEN twin. The single-asset covariates are
+price-derived proxies named in the gate; it is shown to discriminate ON
+THOSE INPUTS.
+
+**Where it is called now.** `scripts/cross_asset_loop.py` fits it on the
+first 40% of its own held-out calls and RECORDS, on every later call, the
+fragility and the five-bar forecasts beside the climatology — a recorded
+value that selects nothing, scored forward by the same loop's `--score`.
+Its designed DECISION consumer is still absent and is not engineering's to
+supply: a sizing response keyed on fragility is the 2026-08-19 sizing
+ruling's unruled half (`ExitAssessment.is_fragile` refuses for that reason).
+And note the composition finding in `regime_forecast`: P(ends WITHIN H) is
+not P(differs AT H) — `aligned` below fits this same monitor on the second.
+
 **THE GAP, NAMED BEFORE THE BUILD (R3).** Detection answers *"what regime is
 this?"* and stops. Nothing in the estate answers *"is it about to end?"* —
 `liquidity_regime`'s `persistence` counter is a debounce, `regime_events`
@@ -146,6 +186,52 @@ def features_from(row: Mapping, *, age: int, margin: float,
         "d_term_ratio": (float(row.get("term_ratio", 0.0))
                          - float(prior.get("term_ratio", 0.0))) if prior else 0.0,
     }
+
+
+def observations(series: Sequence[tuple], covariates: Mapping[str, Mapping],
+                 *, margins: Optional[Mapping[str, float]] = None,
+                 unit: str = "", horizon_bars: int = HORIZON_BARS) -> list:
+    """`[(ts, state), ...]`, oldest first -> one observation per bar.
+
+    **THE ONE BUILDER** (added 2026-10-07, F11). The monitor's labels were
+    built by uncommitted scripts twice, and the two disagree; this is the
+    builder the gate, the loop and any future fit share.
+
+    Each row carries TWO labels, because the record had conflated them:
+
+    * `ends` — the regime changes at least once within the horizon. What
+      `fit` reads and what this monitor answers: FRAGILITY.
+    * `target` — the state AT t + horizon. What a forecast is scored on.
+
+    They differ whenever a regime leaves and returns inside the horizon;
+    `aligned` swaps the second into `ends` for a monitor that must answer
+    the forecaster's question. Bars with no covariate row are skipped; the
+    last `horizon_bars` bars have no outcome yet and are not emitted.
+    """
+    margins = margins or {}
+    out, age = [], 0
+    for i in range(len(series) - horizon_bars):
+        ts, state = series[i]
+        age = age + 1 if i and series[i - 1][1] == state else 0
+        row = covariates.get(ts)
+        if row is None:
+            continue
+        prior = covariates.get(series[i - horizon_bars][0]) \
+            if i >= horizon_bars else None
+        feats = features_from(row, age=age, margin=margins.get(ts, 0.0),
+                              prior=prior)
+        out.append({"ts": ts, "unit": unit, "state": state,
+                    "ends": any(series[i + k][1] != state
+                                for k in range(1, horizon_bars + 1)),
+                    "target": series[i + horizon_bars][1], **feats})
+    return out
+
+
+def aligned(rows: Sequence[Mapping]) -> list:
+    """Copies of `observations` rows with `ends` := state differs AT the
+    horizon — the label `regime_forecast.AlignedForecaster` needs its monitor
+    fitted on. The monitor's code is unchanged; only its question is."""
+    return [dict(r, ends=r["target"] != r["state"]) for r in rows]
 
 
 def _standardise(rows: Sequence[Mapping]) -> tuple:

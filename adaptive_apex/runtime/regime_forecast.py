@@ -1,5 +1,55 @@
 """PREDICTION: which regime at t+k, and why persistence is the bar to beat.
 
+THE MEASURED OUTCOME — READ THIS BEFORE THE DESIGN BELOW (dated 2026-10-07)
+============================================================================
+*Added by the F11 fold (fault CL-05: "the file does not say it failed").
+Nothing below this block was deleted; where it is contradicted, this block
+says so and the older text stays as written.*
+
+**`RegimeForecaster` as ruled (FORECAST-2, R-EST-9 haircut 0.5) LOSES to the
+right baseline, in every world measured.** `scripts/mc_f11_regime_modules.py`
+re-measured it from this file's own code (seed 7; byte-identical on re-run;
+artifact `artifacts/mc_f11_regime_modules.json`), 40/20/40 calendar split,
+Brier skill against `HorizonClimatology` — the state-conditional climatology,
+P(state at t+H | state at t) counted on the fit window:
+
+    world (held-out bars)               ruled default   0.5 toward own base
+    cross-asset calls       (677)          -8.7%            -36.5%
+    9 ETFs, filtered labels (24,669)      -48.1%             -2.4%
+    11 US stocks, untouched (39,522)      -53.4%             -1.1%
+
+Each is outside its paired block-bootstrap 95% interval. Under the default
+`DEFAULT_BASE_RATE = 0.5` the ruled forecast is worse than even the POINT
+MASS on the two single-asset worlds (-20.8%, -28.4%): shrinking a calm
+state's 6% exit rate toward 50% inflates the exit mass it was meant to tame.
+
+**WHY THE RECORD SAID THE OPPOSITE.** Addendum 82 scored against a point mass
+on the current state, and a point mass is the weakest probabilistic reference
+there is: `HorizonClimatology`, which knows nothing about the bar in front of
+it, beats it by 16-36% in every world. The "17.6% better than persistence"
+below is reproduced IN KIND (+16.5%, own base, 9 ETFs) and is entirely the
+climatology's gain, not the monitor's. The reference a probabilistic score
+needs is climatology (Murphy 1973; Wilks, ch. 9); `score_probabilistic`
+below now refuses to report a skill without one. Addendum 82's research
+script was never committed, so its own figures cannot be re-run; addendum
+88's -3.41% came from a third, also uncommitted, script.
+
+**THE MONITOR IS NOT THE PROBLEM — THE COMPOSITION IS.** `regime_exit`
+discriminates in every world (AUC 0.57-0.81 on its fitted states — weakest
+on the volatile-advance state, 0.57-0.58 — and ~0.5 when its covariates are
+shuffled). The ruled composition feeds P(regime ENDS
+WITHIN H) into a slot that means P(state DIFFERS AT H); labels that flicker
+and return make the two far apart. `AlignedForecaster` below fits the same
+monitor on the forecaster's own target and beats `HorizonClimatology` in all
+three worlds (+3.3%, +1.4%, and +4.8% on the untouched holdout — the
+pre-registered criterion, intervals clear of zero). It is a CANDIDATE, wired
+to no consumer: adopting it in place of the ruled composition is a question
+about R-EST-9, which is Hussain's (ledger, F11 addendum).
+
+**The 96.4% in the next section is ONE-BAR persistence** on the cross-asset
+detector. This forecaster answers at five bars, where persistence measured
+57.9% (cross-asset calls), 88.7% (9 ETFs) and 91.6% (11 stocks).
+
 **THE GAP, NAMED BEFORE THE BUILD (R3).** Detection says what regime this is;
 the decay monitor says whether it is about to end. Neither says WHAT COMES
 NEXT, and a sizing rule that wants to pre-position needs the successor, not
@@ -129,6 +179,14 @@ class Forecast:
     #: that collapses this to `most_likely` receives none of the benefit and
     #: would be right to conclude the forecaster is worthless, because to that
     #: consumer it is.
+    #:
+    #: *Dated note, 2026-10-07 (F11, CL-05) — the paragraph above stands as
+    #: written and is CONTRADICTED by measurement:* the 17.6% is skill against
+    #: a point mass, and the state-conditional climatology (`HorizonClimatology`)
+    #: beats that point mass by more, while beating this forecaster in all three
+    #: measured worlds. Reading the distribution is still right; this
+    #: forecaster's distribution is not yet worth reading. See the module's
+    #: first block and `scripts/mc_f11_regime_modules.py`.
     distribution: Mapping[str, float]
     from_state: str
     horizon_bars: int
@@ -328,3 +386,228 @@ def score(forecasts: Mapping, actuals: Mapping) -> dict:
         "turns": turns,
         "turn_accuracy": (turn_hits / turns) if turns else None,
     }
+
+
+# =========================================================================
+# ADDED 2026-10-07 (F11, CL-05): the baseline a probabilistic forecast must
+# beat, a composition that beats it, and a scorer that cannot omit it.
+# =========================================================================
+
+CLIMATOLOGY_FAMILY = "regime.forecast.horizon_climatology"
+CLIMATOLOGY_VERSION = "CLIMATOLOGY-H1"
+ALIGNED_VERSION = "FORECAST-H1"
+
+
+def count_horizon_transitions(sequences: Sequence[Sequence[str]],
+                              horizon_bars: int) -> dict:
+    """P(state at t+H | state at t), counted over every bar of every sequence.
+
+    **Counts BARS, not changes — the opposite of `count_transitions`, and
+    deliberately.** That function describes what follows an exit; this one
+    is the climatology a forecast at horizon H is scored against, so it must
+    include the bars where nothing changed and the regimes that left and
+    came back within H. Sequences are counted separately and pooled, so no
+    pair spans two instruments.
+    """
+    counts: dict = {}
+    for seq in sequences:
+        for a, b in zip(seq, seq[horizon_bars:]):
+            row = counts.setdefault(a, {})
+            row[b] = row.get(b, 0) + 1
+    return {a: {b: n / sum(row.values()) for b, n in sorted(row.items())}
+            for a, row in sorted(counts.items())}
+
+
+def fit_climatology(states_by_unit: Mapping[str, Mapping], *,
+                    fit_input_span_end: str, recorded_at: str,
+                    effective_from: str, horizon_bars: int = 5,
+                    decided_by: str = "",
+                    decision_basis: str = "") -> ParameterSet:
+    """The H-step state climatology, on rows at or before the span end.
+
+    `states_by_unit` is {unit: {date: state}} — one unit for a single series.
+    """
+    seqs = []
+    for unit in sorted(states_by_unit):
+        series = states_by_unit[unit]
+        seqs.append([series[d] for d in sorted(series)
+                     if str(d) <= fit_input_span_end])
+    n = sum(len(s) for s in seqs)
+    if n < 250:
+        raise ExitMonitorError(
+            f"{n} labelled bars to {fit_input_span_end} against R-EST-5's "
+            "floor of 250")
+    return ParameterSet(
+        family=CLIMATOLOGY_FAMILY,
+        instance_id=f"{CLIMATOLOGY_FAMILY}@{fit_input_span_end}",
+        model_version=CLIMATOLOGY_VERSION, recorded_at=recorded_at,
+        fit_input_span_end=fit_input_span_end, effective_from=effective_from,
+        effective_from_decided_by=decided_by,
+        effective_from_decision_basis=decision_basis,
+        window_depth_bars=n, rng_seed=0,
+        parameters={"matrix": count_horizon_transitions(seqs, horizon_bars),
+                    "horizon_bars": horizon_bars, "units": len(seqs)},
+        stated_gaps=(
+            "Unconditional on everything but the current state: it is the "
+            "baseline, and a forecaster that cannot beat it has not used its "
+            "covariates.",
+            "A state absent from the fit window has no row; the baseline "
+            "then forecasts persistence for it and says so in the note."))
+
+
+class HorizonClimatology:
+    """**The baseline a probabilistic forecast must beat** — implemented, the
+    way `PersistenceOnly` is, so it is always scored beside a forecast.
+
+    `PersistenceOnly` is the right bar for ACCURACY. For a DISTRIBUTION it is
+    the weakest reference there is: a point-mass forecast scores a Brier of
+    twice the share of horizons on which the state changes, so any forecast
+    that moves mass off the current state at the historical rate beats it
+    without knowing anything about the bar in front of it. Gneiting & Raftery
+    (2007, JASA): *"The reference forecast is typically a climatological
+    forecast."* Measured 2026-10-07, this object beats the point mass by
+    16-36% Brier in each of three worlds while using no covariate at all —
+    which is how addendum 82's "17.6% better than persistence" was earned by
+    the climatology, not by the monitor.
+    """
+
+    def __init__(self, store: ParameterStore):
+        self._store = store
+        self._resolved: Optional[ParameterSet] = None
+
+    @property
+    def model_version(self) -> str:
+        if self._resolved is None:
+            return CLIMATOLOGY_VERSION
+        return (f"{CLIMATOLOGY_VERSION}@{self._resolved.instance_id}"
+                f"/known={self._resolved.recorded_at}")
+
+    def forecast(self, *, state: str, computed_at: str) -> Forecast:
+        self._resolved = self._store.resolve(effective_at=computed_at,
+                                             family=CLIMATOLOGY_FAMILY)
+        horizon = self._resolved.parameters["horizon_bars"]
+        row = self._resolved.parameters["matrix"].get(state)
+        if not row:
+            return Forecast(distribution={state: 1.0}, from_state=state,
+                            horizon_bars=horizon, basis="PERSISTENCE_ONLY",
+                            note=(f"{state} absent from the climatology's fit "
+                                  "window; persistence forecast instead"))
+        return Forecast(distribution=dict(row), from_state=state,
+                        horizon_bars=horizon, basis="CLIMATOLOGY",
+                        note="state-conditional H-step climatology")
+
+
+class AlignedForecaster:
+    """**A CANDIDATE, wired to no consumer.** The exit monitor, asked the
+    question this forecast needs answered.
+
+    `RegimeForecaster` feeds the monitor's P(regime ENDS WITHIN H) into the
+    slot for P(state DIFFERS AT H). Where labels flicker and return, the two
+    are far apart, and the composition loses to `HorizonClimatology` in every
+    world measured. Here the monitor is fitted on the target itself —
+    `regime_exit.fit` over `regime_exit.aligned(observations)` — and the
+    probability spreads over the climatology's off-diagonal, i.e. over where
+    the state actually IS H bars later when it is not here.
+
+    MEASURED (2026-10-07, `scripts/mc_f11_regime_modules.py`, seed 7), Brier
+    skill against `HorizonClimatology`, untuned (no haircut):
+
+        cross-asset calls       +3.3%   95% interval clear of zero
+        9 ETFs                  +1.4%   clear of zero
+        11 US stocks, untouched +4.8%   clear of zero — the pre-registered
+                                        criterion, set before that run
+
+    The design came AFTER the first two worlds' test slices were read, so
+    only the third is a clean test of it; one design, counted as one trial.
+
+    **NO HAIRCUT, AND THAT IS WHY IT IS NOT THE DEFAULT.** R-EST-9 rules that
+    the exit monitor's probability is shrunk by 0.5 before it moves a
+    forecast. This monitor answers a different question, and validation chose
+    three different haircuts in three worlds (0.5, 0.4, 1.0). A haircut is a
+    linear pool with climatology, which Ranjan & Gneiting (2010, JRSS-B) show
+    is uncalibrated unless the raw forecast is over-confident — so a fixed
+    shrink is not a safe default either. Adopting this composition would
+    re-open a ratified ruling, which is not engineering's act.
+    """
+
+    model_version = ALIGNED_VERSION
+
+    def __init__(self, climatology: HorizonClimatology):
+        self._climatology = climatology
+
+    def forecast(self, *, state: str, computed_at: str,
+                 exit_assessment: Optional[ExitAssessment] = None) -> Forecast:
+        """`exit_assessment` must come from a monitor fitted on ALIGNED
+        labels. Absent, the climatology is returned and says so — never
+        persistence, which this composition was built to stop reading as a
+        baseline."""
+        base = self._climatology.forecast(state=state, computed_at=computed_at)
+        p = None if exit_assessment is None else exit_assessment.probability
+        off = {s: q for s, q in base.distribution.items() if s != state}
+        total = sum(off.values())
+        if p is None or base.basis != "CLIMATOLOGY" or total <= 0:
+            return Forecast(
+                distribution=base.distribution, from_state=state,
+                horizon_bars=base.horizon_bars, basis=base.basis,
+                note=("no aligned exit probability, or no observed successor "
+                      "at this horizon; the climatology stands"))
+        p = max(0.0, min(1.0, p))
+        dist = {state: 1.0 - p}
+        for s, q in off.items():
+            dist[s] = dist.get(s, 0.0) + p * q / total
+        return Forecast(distribution=dist, from_state=state,
+                        horizon_bars=base.horizon_bars, basis="ALIGNED_EXIT",
+                        exit_probability=p,
+                        note=("monitor fitted on P(state differs at H); mass "
+                              "spread over the climatology's off-diagonal; "
+                              "no R-EST-9 haircut — a candidate, not the "
+                              "ruled forecaster"))
+
+
+def score_probabilistic(forecasts: Mapping, actuals: Mapping, *,
+                        references: Mapping[str, Mapping]) -> dict:
+    """Brier and log score, with SKILL against each reference.
+
+    **REFUSES WITHOUT A CLIMATOLOGY REFERENCE.** `references` maps a name to
+    {ts: Forecast}; one name must be "climatology". A probabilistic skill
+    reported against persistence alone is the exact reading that made a
+    losing forecaster look 17.6% better than its baseline (addendum 82).
+
+    Scored on the timestamps every input shares, so no reference is scored on
+    an easier subset than the forecast. The scorers are the estate's own
+    (`research.cell_prediction`), imported here rather than at module load so
+    the runtime layer does not pull the research layer in to be imported.
+    """
+    from adaptive_apex.research.cell_prediction import brier, log_score
+
+    if "climatology" not in references:
+        raise ValueError(
+            "no 'climatology' reference: a probabilistic skill against a "
+            "point mass alone is not a skill. Pass HorizonClimatology's "
+            "forecasts as references['climatology'].")
+    shared = set(forecasts) & set(actuals)
+    for ref in references.values():
+        shared &= set(ref)
+    shared = sorted(shared)
+    if not shared:
+        return {"n": 0}
+    states = sorted({actuals[t] for t in shared}
+                    | {s for t in shared for s in forecasts[t].distribution}
+                    | {s for r in references.values() for t in shared
+                       for s in r[t].distribution})
+
+    def mean_scores(fc):
+        b = sum(brier(fc[t].distribution, actuals[t], states)
+                for t in shared) / len(shared)
+        lg = sum(log_score(fc[t].distribution, actuals[t])
+                 for t in shared) / len(shared)
+        return b, lg
+
+    b, lg = mean_scores(forecasts)
+    out = {"n": len(shared), "brier": b, "log_score": lg, "skill": {}}
+    for name, ref in sorted(references.items()):
+        rb, rl = mean_scores(ref)
+        out["skill"][name] = {
+            "reference_brier": rb, "reference_log_score": rl,
+            "brier_skill": (1 - b / rb) if rb > 0 else None}
+    return out

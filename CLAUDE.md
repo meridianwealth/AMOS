@@ -803,6 +803,17 @@ ledger addenda 583–587):* one pointer, per this file's rules.
 | **What does a forward score stand on, and did the engine even SEE the market that period?** | `adaptive_apex/testing/forward_exposure.py` — the paper store reduced to ONE point per BAR per leg (a T1 cycle snapshot is not an observation: ~46 a data day), the score annualised on the series' own calendar with n, se and lag-1 autocorrelation beside it, and every period classified ACTIVE / QUIET / WAITING / STALE / BLOCKED / STUCK, where only ACTIVE and QUIET are exposure; the period row's `exposure` and `running_score_basis` keys carry it. A strategy with "no trades" under a STALE, BLOCKED or STUCK period has not been QUIET, and no forward reader may learn that it was. The MC gate is `scripts/mc_forward_exposure.py` |
 
 *Dated addition, 2026-10-07 (append, not a table edit; ledger addendum
+616, the F11 fold):* one pointer, and a warning against an older row.
+
+| Question | Where the answer lives |
+|---|---|
+| **Does a regime forecast beat its baseline — and WHICH baseline?** | `adaptive_apex/runtime/regime_forecast.py`: `HorizonClimatology` is the bar a DISTRIBUTION must beat (persistence is the bar for accuracy only), and `score_probabilistic` refuses a skill without it. The ruled `RegimeForecaster` loses to it; `AlignedForecaster` beats it and is a candidate pending R-EST-9, Hussain's. The measurement is `scripts/mc_f11_regime_modules.py`; the decay monitor's forward record is `scripts/cross_asset_loop.py` with `--score` |
+
+The map's row *"What regime is it, right now?"* names two loops that have not
+written since 2026-08-26 and 2026-09-01 (fault CL-123). Until one runs, the
+answer it points to is a month old.
+
+*Dated addition, 2026-10-07 (append, not a table edit; ledger addendum
 614):* one pointer, per this file's rules.
 
 | Question | Where the answer lives |

@@ -269,6 +269,11 @@ FAULT_CLASS: Dict[str, str] = {
     # other way while its function has no caller (CL-52). K01's shape, but a
     # monitor's rule with no store to plant in, so K00:design like CL-108..111.
     "CL-119": "K00:design",
+    # CL-123 (F11 / L18, addendum 616): both regime loops silent since
+    # 2026-08-26 / 2026-09-01 and read as the current regime — an input that
+    # stopped being refreshed and is still being read. The call logs carry
+    # the instance.
+    "CL-123": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

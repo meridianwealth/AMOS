@@ -1,5 +1,66 @@
 """The nested regime test — position = signal x w(regime), default case only.
 
+WHAT CHANGED 2026-10-07 (F11, fault CL-52) — nothing below was deleted
+======================================================================
+**The station had zero callers.** `run_nested_test` raises on every refusal,
+which makes it unsafe to place in a per-cell loop: one refused cell would
+end the cell. `run_station` below is the callable a loop takes — it returns
+a `StationRecord` (RAN, or REFUSED with the reason) and never raises for an
+envelope refusal, carrying the spec's checklist fields for this station
+(controls used, w cases run, results per case, and the cost basis the
+caller states). **Its call site is in `scripts/loop_background.py`'s per-
+cell stage, which fault cluster F19 holds ALONE while it extracts that
+stage; the wire is registered as a row blocked on F19, not made here.**
+
+**The refusal reason was stale AND named the wrong N.** It cited "effective
+N 16 (addendum 110) against §46.2's floor of 80". §46.2's effective N is the
+M14 scenario gate's — how many independent SCENARIOS bear on a gate — not
+anything about one strategy's regime-conditioned test; and addendum 608
+since measured it at 50.7-147 (planning basis exactly 80.0). The N that
+decides whether a challenger can win is the count in the conditioned CELLS
+of the strategy's own series, which `research/data_gate`'s per-cell
+"cannot test" verdict already owns. The message now says so, quoting the
+old figure as superseded. The challenger stays refused: Phase 4 authorises
+the default case only (build order, line 4), and that authorisation is not
+this fold's to widen.
+
+**The precondition is real code and gates nothing today.** `door_passes`
+compares the label's median lag with the median hold, and fault CL-03 found
+that median 0.0 on every class while 16-29% of transitions are never caught.
+The station does not re-rule that door (fault cluster F02 owns it, and a
+statistic choice is a ruling); `StationRecord.lag_evidence` carries the
+unresolved share beside the verdict so the vacuity is visible where the
+verdict is read.
+
+**THE RULINGS CL-52 NAMED — SELF-RESOLVED under Hussain's delegation of
+2026-10-01 (addendum 477), each standing on his confirm:**
+
+* *Regime-weight scaling* (default `volatility-scaled` case):
+  w_t = min(1, target_t / sigma_t), sigma_t the realised volatility of the
+  `VOL_LOOKBACK_BARS` bars strictly before t, target_t the MEDIAN of every
+  sigma strictly before t, none until `TARGET_MIN_HISTORY` exist (full size
+  until then). Moreira & Muir (2017, J. Finance) scale by the previous
+  month's realised variance and set their constant on the full sample,
+  noting that *"the fact that we use the full sample to compute c does not
+  impact our results"* — true uncapped, false under this estate's cap at 1,
+  where a full-sample target is look-ahead (Liu, Tang & Zhou 2019 find the
+  usual construction carries a look-ahead bias). Hence the causal target.
+* *Base floor:* **none (0).** No graded source sets one; every floor is a
+  further unmeasured number, and under the cap the weight is already bounded
+  below by target / the largest sigma seen. Chosen a priori, stated.
+* *Expectation, not a ruling:* addendum 477(d) measured the vol-TIMING gain
+  void under the estate's cap, and Cederburg, O'Doherty, Wang & Yan (2020,
+  JFE) find real-time volatility management beats its unmanaged twin in 53
+  of 103 strategies. The default case is expected to tie; the station's
+  value is its controls, as the spec's `expected_by_evidence` says.
+* *'Extreme' percentiles for the challenger:* **10th / 90th of the trailing
+  (expanding, strictly-before-t) distribution of the same sigma**,
+  pre-registered here before any challenger has run, counted once. No A or B
+  source sets a percentile (Daniel & Moskowitz condition on a bear flag and
+  trailing variance; Barroso & Santa-Clara scale continuously); 10/90 is the
+  spec's own example and is chosen a priori. Under the cap only the upper
+  cut can act — scaling up below the 10th would be leverage.
+
 **THE GAP, NAMED BEFORE THE BUILD (R3).** R-CL-09 collapsed the three
 regime-use arms into ONE nested test — `position = signal x w(regime)` — and
 the build order's Phase 4 authorises the DEFAULT case only (w flat or
@@ -82,6 +143,29 @@ SPA_ALPHA = 0.05
 #: size, so w is capped at 1 and the scaling only ever de-risks.
 MAX_WEIGHT = 1.0
 
+#: SELF-RESOLVED 2026-10-07 (F11, CL-52; addendum 477's delegation). Bars of
+#: realised volatility behind each weight. R1 — BASIS: primary source cited —
+#: Moreira & Muir (2017) scale by the previous month's realised variance from
+#: daily returns; 21 trading days is that month.
+VOL_LOOKBACK_BARS = 21
+
+#: SELF-RESOLVED, same act. Sigmas that must exist strictly before t before a
+#: causal target exists; until then the weight is full size, the module's
+#: existing rule for an unmeasurable sigma. R1 — BASIS: chosen a priori — one
+#: trading year, the estate's standard warm-up (`data_gate`'s 252).
+TARGET_MIN_HISTORY = 252
+
+#: SELF-RESOLVED, same act: no floor. R1 — BASIS: chosen a priori, because
+#: no graded source sets one and a floor is one more unmeasured number; see
+#: the module's first block.
+BASE_FLOOR = 0.0
+
+#: SELF-RESOLVED, same act, PRE-REGISTERED for the challenger case, which
+#: stays refused under Phase 4. Percentiles of the trailing, strictly-before-t
+#: distribution of the same sigma. R1 — BASIS: chosen a priori — the spec's
+#: own example; no A or B source sets a value (graded research, F11 note).
+EXTREME_PERCENTILES = (10, 90)
+
 
 class RegimeWeightTestRefused(Exception):
     """The test was asked to run outside its authorised or honest envelope."""
@@ -143,7 +227,14 @@ def run_nested_test(pool_path, *, strategy: SpawnedStrategy,
             "measured effective N (16 against a floor of 80 — the spec's own "
             "low-N note), and running them would burn counted trials on a "
             "foregone conclusion. Admitting them later is a ruling, because "
-            "the 'extreme' percentiles are pre-registered values (R-CL-18).")
+            "the 'extreme' percentiles are pre-registered values (R-CL-18). "
+            "[CORRECTED 2026-10-07, F11: the figure quoted above is SUPERSEDED "
+            "and was the wrong N — it is the M14 scenario gate's §46.2 "
+            "effective N, measured 50.7-147 by addendum 608. The N that "
+            "decides a challenger is the per-cell count data_gate already "
+            "rules; the percentiles are now pre-registered at 10/90 "
+            "(EXTREME_PERCENTILES, self-resolved). What still refuses is the "
+            "Phase 4 authorisation, which is default-case only.]")
     if not lag.door_passes(median_holding_period_bars=median_hold_bars):
         raise RegimeWeightTestRefused(
             "the regime label has NOT passed the real-time lag test — the "
@@ -207,3 +298,135 @@ def run_nested_test(pool_path, *, strategy: SpawnedStrategy,
         benchmark_mean=bench_mean, spa_p_value=spa.p_consistent,
         spa_significant=significant, placebo_note=placebo_note,
         trial_id=trial_id)
+
+
+# =========================================================================
+# ADDED 2026-10-07 (F11, CL-52): the station a loop can call.
+# =========================================================================
+
+def causal_sigma_and_target(returns: Sequence[float], *,
+                            lookback: int = VOL_LOOKBACK_BARS,
+                            min_history: int = TARGET_MIN_HISTORY) -> tuple:
+    """Per-bar (sigma, target) using ONLY bars strictly before each one.
+
+    sigma_t is the sample standard deviation of the `lookback` returns before
+    bar t; target_t is the median of every sigma before t. Both are None
+    until they can be computed, which `_volatility_weights` reads as full
+    size. **This is the self-resolved scaling rule**: a target computed over
+    the whole series would be look-ahead the moment the weight is capped.
+    """
+    sig = []
+    for t in range(len(returns)):
+        w = returns[max(0, t - lookback):t]
+        if len(w) < lookback:
+            sig.append(None)
+            continue
+        m = sum(w) / lookback
+        sig.append(math.sqrt(sum((x - m) ** 2 for x in w) / (lookback - 1)))
+    targets, seen = [], []
+    for s in sig:
+        if len(seen) >= min_history:
+            ordered = sorted(seen)
+            k = len(ordered)
+            targets.append(ordered[k // 2] if k % 2 else
+                           0.5 * (ordered[k // 2 - 1] + ordered[k // 2]))
+        else:
+            targets.append(None)
+        if s is not None:
+            seen.append(s)
+    return sig, targets
+
+
+def causal_volatility_weights(returns: Sequence[float]) -> list:
+    """w_t = max(BASE_FLOOR, min(MAX_WEIGHT, target_t / sigma_t)), causal.
+
+    Full size wherever sigma or its target does not yet exist — the module's
+    standing rule that a test does not manufacture a weight nobody computed.
+    """
+    sig, tgt = causal_sigma_and_target(returns)
+    return [MAX_WEIGHT if (s is None or t is None or s <= 0)
+            else max(BASE_FLOOR, min(MAX_WEIGHT, t / s))
+            for s, t in zip(sig, tgt)]
+
+
+@dataclass(frozen=True)
+class StationRecord:
+    """What the station hands the judge — RAN or REFUSED, never an exception.
+
+    The spec's checklist for this station (`checklist_fields_by_station`):
+    *"[controls used, w cases run, net-of-cost results per case]"*. The cost
+    basis is the CALLER's statement of what the returns are net of; this
+    module cannot know, and a blank is refused rather than assumed net.
+    """
+
+    status: str                       # RAN | REFUSED
+    reason: str
+    w_cases_run: tuple
+    controls_used: tuple
+    cost_basis: str
+    result: Optional[NestedTestResult]
+    #: The lag door's own evidence beside its verdict: transitions caught,
+    #: never caught, and the share never caught (fault CL-03 — the median
+    #: the door reads is 0.0 while this share runs 16-29%).
+    lag_evidence: Mapping
+
+
+def run_station(pool_path, *, strategy: SpawnedStrategy,
+                dated_returns: Mapping, benchmark_returns: Mapping,
+                lag: LagMeasurement, median_hold_bars: float,
+                pool_returns: Mapping, run_on: str, seed: int,
+                cost_basis: str,
+                rejected_placebo_count: int = 0) -> StationRecord:
+    """The nested regime-weight station, as a loop calls it.
+
+    * Never raises for an envelope refusal: a refused cell carries a REFUSED
+      record to the judge and the loop moves on. Misuse (a blank cost basis)
+      still raises, because that is a caller bug, not a cell outcome.
+    * A `volatility-scaled` strategy is scaled by the SELF-RESOLVED causal
+      rule (`causal_volatility_weights`); the caller supplies no sigma and no
+      target, so a full-sample target cannot be passed in.
+    * One trial per run, registered and resolved by `run_nested_test`
+      (R-CL-09); a refusal consumes none.
+    """
+    if not str(cost_basis).strip():
+        raise RegimeWeightTestRefused(
+            "cost_basis is blank: the station records results net of what "
+            "the caller states, and an unstated basis would read as net")
+    unresolved = getattr(lag, "unresolved", None)
+    transitions = getattr(lag, "transitions", None)
+    lag_evidence = {
+        "median_lag": getattr(lag, "median_lag", None),
+        "transitions": transitions, "unresolved": unresolved,
+        "unresolved_share": (unresolved / (unresolved + transitions))
+        if unresolved is not None and transitions is not None
+        and (unresolved + transitions) > 0 else None,
+    }
+    controls = ("buy-and-hold null", f"Hansen SPA alpha={SPA_ALPHA}",
+                "rejected-candidate placebos (secondary)"
+                if rejected_placebo_count else
+                "rejected-candidate placebos: none supplied")
+    kw = {}
+    if strategy.w_form == "volatility-scaled":
+        dates = sorted(dated_returns)
+        sig, tgt = causal_sigma_and_target([dated_returns[d] for d in dates])
+        # Hand the module's existing per-bar path a sigma series whose ratio
+        # to the target reproduces the causal weight; where either is
+        # absent the weight is full size, as `_volatility_weights` rules.
+        kw = {"realised_sigma": [None if (s is None or t is None) else s / t
+                                 for s, t in zip(sig, tgt)],
+              "target_sigma": 1.0}
+    try:
+        res = run_nested_test(
+            pool_path, strategy=strategy, dated_returns=dated_returns,
+            benchmark_returns=benchmark_returns, lag=lag,
+            median_hold_bars=median_hold_bars, pool_returns=pool_returns,
+            run_on=run_on, seed=seed,
+            rejected_placebo_count=rejected_placebo_count, **kw)
+    except RegimeWeightTestRefused as refused:
+        return StationRecord(status="REFUSED", reason=str(refused),
+                             w_cases_run=(), controls_used=(),
+                             cost_basis=cost_basis, result=None,
+                             lag_evidence=lag_evidence)
+    return StationRecord(status="RAN", reason="", w_cases_run=(strategy.w_form,),
+                         controls_used=controls, cost_basis=cost_basis,
+                         result=res, lag_evidence=lag_evidence)
