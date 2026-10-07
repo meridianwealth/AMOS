@@ -76244,3 +76244,43 @@ distinct strategies, showing low-score passes doing worse than high-score ones.
 
 RULINGS: one ruled by Hussain in session — CL-01: the creation score ranks and gates nothing; KC4 remains the door ("adopt it", the quoted block). None self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-01's row, its own line only).
+
+## Addendum 622 — CL-02: `drawdown_envelope` RETIRED as a gate-1 door (seven doors) — a §51 amendment to R-CL-15, ruled by Hussain in session, WITH A RE-RAISE TRIGGER: the door comes back up when a real loss limit is ruled (2026-10-07)
+
+**Rulings sitting, 2026-10-07, in session; no ticket — this addendum is the record. ONE-WAY DOOR: an
+amendment through §51 to R-CL-15 (the gate-1 door set), decided in his own words, not by accepting a
+default.**
+
+**The defect** (CL-02, pointed by I50): the door tests `resampled_p95 <= binding_loss` where
+`binding_loss = max(closed_form, bootstrap_p95)` and `resampled_p95` is the bootstrap p95 — with no
+`hard_floor` supplied by any caller, `x <= max(a, x)`, true by construction. Re-counted before presenting
+(`data/loop_state/bg_passes.jsonl` + `bg_failures.jsonl`, 2026-10-07): **0 FAILED in 5,428** judged rows
+(2,353 PASSED, 3,075 CANNOT_EVALUATE). The researched default, `research/R-I50-door-rulings.md` §3 (addendum
+572): *"Recommendation to Hussain: (a)"* — retire the door, keep the calculated limit as the live stop-out it
+already is (`adaptive_apex/testing/stopout_distance.py`, `adaptive_apex/testing/risk_switches.py`); the log's
+candidate fix (gate on `closed_form_loss`) refuted there as failing ~92% of strategies for the AR(1)-Gaussian
+model's fat-tail misfit, not for risk; R-CL-16's broker-margin floor never binds on an unlevered spot book.
+
+**How it was put.** He asked *"high level"*, then *"what is the check in high level"*; the session explained
+the check (reshuffle the strategy's own trades thousands of times, take the 1-in-20 bad case, compare it to a
+limit that is the larger of two estimates one of which IS the number checked — "is your height at most the
+taller of you and your neighbour?") and offered two choices: remove it as a check, or give it a real limit
+by ruling an X% of capital never accepted. His answer, verbatim:
+
+> **"remove it as a check but make sure it gets bought up when we set the real limit"**
+
+**What the ruling does.** (1) `drawdown_envelope` is no longer a gate-1 door: gate 1 has SEVEN doors. R-CL-15
+is amended accordingly; R-CL-11's "and at sizing" half is untouched — the calculated limit keeps working as the
+live stop-out. (2) **A RE-RAISE TRIGGER, part of the ruling:** when a real loss limit for this book is ruled
+— a capital-at-risk or maximum-loss fraction that is a fact for this book, R-I50 §3 option (b) — the door is
+brought back up for a ruling on whether it returns as a gate against that limit. No such limit is ruled
+today, and none is set by this addendum.
+
+**Where the trigger lives, so it cannot be lost.** On this addendum; on CL-02's and I50's register rows;
+and, engineering's half, as a `PENDING_TRIGGER` entry in `adaptive_apex/governance/ruling_register.py`
+whose "what makes this question live" field names the ruling of that limit. Until that entry exists the
+trigger is on the record but nothing surfaces it automatically — stated so a reader does not assume a
+mechanism that is not built.
+
+RULINGS: one ruled by Hussain in session — CL-02: drawdown_envelope retired as a gate-1 door (§51 amendment to R-CL-15, seven doors), with a re-raise trigger on the ruling of a real loss limit ("remove it as a check but make sure it gets bought up when we set the real limit"). None self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-02's and I50's rows, their own lines only).
