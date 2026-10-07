@@ -853,6 +853,12 @@ CL_DISPOSITION: dict = {
     # untouched because it is another session's line; this entry is the
     # record.
     "123": "CR-REGIME-LIFECYCLE",
+    # CL-131 logged by the same cluster (addendum 626 §7), issued by the
+    # F27 door, RULED by Hussain in session ("adopt it", addendum 633) and
+    # built under this row (addendum 634): the two live call stores moved
+    # under `data/` where the census already looks; the census was NOT
+    # widened to `artifacts/`, which was the alternative he declined.
+    "131": "CR-REGIME-LIFECYCLE",
     # L22 / F08 — the hunt BY SHAPE (addendum of 2026-10-07): CL-113's screen id
     # carries the RULE (one trial per rule, spelled once by
     # `edge_screen.screen_trial_id`); CL-77's hunt planned, run and closed per

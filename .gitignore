@@ -33,6 +33,12 @@ artifacts/_*.log
 # parameters are what would need pinning, not their tick-by-tick output.
 artifacts/regime_loop_calls.jsonl
 artifacts/cross_asset_regime_calls.jsonl
+# CL-131 (addendum 633): the LIVE stores moved under `data/` so the
+# store-liveness census sees them. Still out of git for the same reason —
+# regime_loop_calls is 52 MB and grows while a loop runs. The two paths
+# above are the FROZEN originals, kept in place by the same ruling.
+data/loop_state/regime_loop_calls.jsonl
+data/loop_state/cross_asset_regime_calls.jsonl
 
 # Raw constituent volume, 2.8M rows / 90MB, fetched by
 # `scripts/fetch_constituent_volume.py` from a plan we hold. It is SCRATCH:

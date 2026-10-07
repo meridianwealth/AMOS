@@ -223,3 +223,66 @@ loop now says so on its own record every start.
   runs, all of which must alarm. That proves the mechanisms are present and
   the twins quiet; it does not prove the registration survives a real reboot,
   which only a reboot shows.
+
+---
+
+## §7 — Dated addition, 2026-10-07: CL-131 ruled, and the move built
+
+§1 and §3 above state that both loops write their live call store under
+`artifacts/`, and that this is why nothing alarmed. **That was true when
+written and is no longer.** CL-131 was ruled by Hussain in session the same
+day (ledger addendum 633, his verbatim answer *"adopt it"*), and the build
+landed here because both loop scripts belong to this cluster.
+
+**What he adopted, as put to him at his request for "high level":**
+
+> "We have a nightly check that raises an alarm if any of our record-keeping
+> files stops being updated. But it only looks in one folder. Our two
+> market-mood logs are kept in a different folder, so when one of them stopped
+> for six weeks, nobody noticed. The simple fix is to move those two logs into
+> the folder the check already watches. The alternative, pointing the check at
+> the other folder too, would mean watching nearly 3,000 one-off files and
+> crying wolf every night."
+
+**Built, and measured after:**
+
+| | Before | After |
+|---|---|---|
+| regime store | `artifacts/regime_loop_calls.jsonl` | `data/loop_state/regime_loop_calls.jsonl` |
+| cross-asset store | `artifacts/cross_asset_regime_calls.jsonl` | `data/loop_state/cross_asset_regime_calls.jsonl` |
+| stores the census returns | 145, **zero** under `artifacts/` | **147**, still zero under `artifacts/` |
+| either store in the census | no | **both**, and neither skipped as already-wired |
+
+**THE MOVE IS A COPY, AND THAT MATTERS FOR ONE REASON.** The ruling leaves the
+old files frozen — not deleted, not rewritten — so the content was copied to
+the new paths byte-identical (171,602 and 2,718 rows, sha256 equal both ways)
+rather than the loops starting fresh. Had they started fresh, the cross-asset
+restart guard would have found an empty log and re-swept all 1,696 bars, and
+the forward record this cluster had just populated would have restarted.
+Measured across the move: `--score` reads **n_scored 1013, monitor_auc 0.792,
+Brier skill +0.0236** — identical either side of it. The record moved; it did
+not restart.
+
+Verified after the restart: the live stores gained rows at the new paths while
+the frozen originals' mtimes did not move, and the cross-asset loop's own log
+reads *"restart guard: 1696 sweep bar(s) already on the log, 0 appended"*
+followed by its panel-stalled line — so the copy was read, not re-derived.
+
+**The refusal is pinned as positively as the move.** Widening the census was
+the alternative he declined, and a later session reading only the first half of
+the ruling could "finish the job" by pointing `stores()` at `artifacts/`. A
+test asserts the census reaches nothing under `artifacts/`.
+
+**What is NOT done, and is not an oversight.** `scripts/mc_f11_regime_modules.py`
+still reads the FROZEN `artifacts/` copy. The F11 measurement's basis is a
+recorded window, and freezing it is what keeps that measurement reproducible;
+repointing it would silently change what the gate measured. Stated here so the
+next reader does not treat it as a missed reference.
+
+**The alive baselines are NOT hand-written, deliberately.** The ruling asks for
+them keyed on the new paths; a baseline here is the MEASURED spacing between a
+store's own rewrites, and H16 forbids invented deadlines. Both paths are in the
+census and neither is wired elsewhere, so the nightly keys them as it observes
+rewrites — six before a provisional deadline exists. Until then a stall in
+either is not yet seen, which is `store_liveness`'s own stated limit and not a
+new gap. **What re-opens CL-131: another live store found under `artifacts/`.**

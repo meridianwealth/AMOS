@@ -845,3 +845,19 @@ its record rather than inferred.*
 | Question | Where the answer lives |
 |---|---|
 | **I found a fault — how do I log it?** | ONLY through the door, `tools/log_fault.py` (run it with `--draft` first, then `--write`) over `adaptive_apex/governance/fault_intake.py`: it refuses a row any reader of the log would misread, PROPOSES clusters and never picks one, issues the id INSIDE a lock as max(issued + withdrawn) + 1 and writes the vault row, the `FAULT_CLASS` entry and the cluster in one act. Never pick a fault id by hand or agree a block of them — CL-124..127 are WITHDRAWN (`WITHDRAWN_FAULT_IDS`) because a block did exactly that. The MC gate is `scripts/mc_fault_intake.py` |
+
+*Dated correction, 2026-10-07, same day (CL-131 ruled by Hussain in session,
+"adopt it" — ledger addendum 633):* the pointer above says a store under
+`artifacts/` is outside the liveness census and that a loop whose only output
+lands there has its process liveness as the whole of its liveness. **Both
+clauses remain true of `artifacts/` as a general rule, and the census was
+deliberately NOT widened** — widening it would watch nearly 3,000 one-off
+files and cry wolf nightly, which is the alternative he was given and
+declined. What is no longer true is that it describes these two loops: their
+live call stores now sit under `data/loop_state/`, which the census already
+walks, so both are watched by store freshness as well as by the P0 daemon
+alarm. The old `artifacts/` copies are frozen in place by the same ruling —
+neither deleted nor rewritten — and their content was moved across
+byte-identical, so the forward record is continuous. `research/R-CL123-regime-loop-lifecycle.md`
+§7 carries the measurements. What re-opens it: another live store found under
+`artifacts/`.

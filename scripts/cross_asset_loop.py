@@ -107,7 +107,18 @@ from adaptive_apex.runtime import regime_forecast as RF  # noqa: E402
 from adaptive_apex.runtime.parameter_store import ParameterStore  # noqa: E402
 
 PANEL = REPO / "artifacts" / "cross_asset_panel.csv"
-LOG = REPO / "artifacts" / "cross_asset_regime_calls.jsonl"
+#: CL-131 (ruled by Hussain in session, 2026-10-07; ledger addendum 633,
+#: "adopt it"): under `data/`, where the store-liveness census already looks.
+#: See `scripts/regime_loop.py`'s own note for the reasoning and the
+#: alternative he declined. The old `artifacts/cross_asset_regime_calls.jsonl`
+#: is FROZEN by the same ruling; its 2,718 rows were copied here
+#: byte-identical, so the restart guard still sees every bar it already
+#: recorded and the forward record is continuous rather than re-swept.
+#:
+#: `scripts/mc_f11_regime_modules.py` still reads the FROZEN artifacts copy.
+#: That is deliberate and not an oversight: the F11 measurement's basis is a
+#: recorded window, and freezing it keeps that measurement reproducible.
+LOG = REPO / "data" / "loop_state" / "cross_asset_regime_calls.jsonl"
 POLL_SECONDS = 900          # 15 minutes; the panel changes once a day
 WINDOW = 300
 

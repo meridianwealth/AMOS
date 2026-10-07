@@ -617,6 +617,7 @@ FOLDED_CL_IDS = frozenset({
     "05",     # L18 CR-REGIME-REACH (addendum 616)
     "52",     # L18 CR-REGIME-REACH (addendum 616)
     "123",    # L24 CR-REGIME-LIFECYCLE — the loops registered and alarmed
+    "131",    # L24 CR-REGIME-LIFECYCLE — the stores moved under data/ (addendum 634)
     "21",     # L22 CR-HUNT-BY-SHAPE — the UU finder as a module
     "34",     # L22 CR-HUNT-BY-SHAPE — the proposer ledger (budget provisional)
     "77",     # L22 CR-HUNT-BY-SHAPE — the hunt, planned / run / closed per phase

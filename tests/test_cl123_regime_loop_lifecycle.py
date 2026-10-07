@@ -273,3 +273,83 @@ def test_both_loops_import_without_running():
     for f in ("regime_loop.py", "cross_asset_loop.py"):
         src = (REPO / "scripts" / f).read_text(encoding="utf-8")
         assert 'if __name__ == "__main__":' in src, f"{f} has no main guard"
+
+
+# ── CL-131: the live stores moved under data/, census NOT widened ───────────
+#
+# Ruled by Hussain in session 2026-10-07 ("adopt it"; ledger addendum 633).
+# The quoted block he adopted: the nightly freshness check looks in one folder
+# only, the two market-mood logs were in another, so when one stopped for six
+# weeks nobody noticed — move the logs into the folder already watched, rather
+# than point the check at a folder of nearly 3,000 one-off files and cry wolf
+# nightly.
+
+@pytest.mark.parametrize("mod,name", [("regime", "regime_loop_calls.jsonl"),
+                                      ("cross", "cross_asset_regime_calls.jsonl")])
+def test_the_live_call_store_is_under_data_where_the_census_looks(mod, name):
+    L = _regime() if mod == "regime" else _cross()
+    rel = L.LOG.relative_to(REPO).as_posix()
+    assert rel == f"data/loop_state/{name}", rel
+    assert "artifacts/" not in rel, (
+        "a store under artifacts/ is outside store_liveness's census, which "
+        "is how CL-123's 42-day silence went unseen")
+
+
+@pytest.mark.parametrize("name", ["regime_loop_calls.jsonl",
+                                  "cross_asset_regime_calls.jsonl"])
+def test_the_census_actually_sees_the_moved_store(name):
+    """Not that the path LOOKS right — that the real census returns it.
+    A name match is not a reference; this calls `stores()` and reads it."""
+    from adaptive_apex.health import store_liveness as SL
+    stores = SL.stores(str(REPO))
+    key = f"store:data/loop_state/{name}"
+    assert key in stores, (
+        f"{name} is not in the derived census; moving it bought nothing")
+    assert key not in SL._wired(str(REPO)), (
+        "if a component already wires it, store_liveness skips it and the "
+        "freshness question belongs to that component instead")
+
+
+def test_the_census_was_not_widened_to_artifacts():
+    """The HALF OF THE RULING THAT IS A REFUSAL, and it needs its own pin.
+
+    Widening the census was the alternative he was given and DECLINED: it
+    would watch nearly 3,000 one-off files and cry wolf nightly. A later
+    session reading only the first half of the ruling could "finish the job"
+    by pointing `stores()` at `artifacts/` and undo the decision, so the
+    refusal is asserted as positively as the move.
+    """
+    from adaptive_apex.health import store_liveness as SL
+    stores = SL.stores(str(REPO))
+    leaked = sorted(k for k in stores if "artifacts" in k)
+    assert not leaked, (
+        f"the census now reaches artifacts/: {leaked[:5]}. Hussain declined "
+        "widening it (addendum 633) — the stores move to data/, the census "
+        "stays where it is.")
+
+
+def test_the_frozen_originals_are_still_there_and_are_not_the_live_path():
+    """Append-only: the ruling leaves the old files in place, neither deleted
+    nor rewritten. Their content was copied to the new path byte-identical,
+    so the record MOVED rather than restarting — which is what keeps the
+    forward score continuous across the move."""
+    for mod, name in (("regime", "regime_loop_calls.jsonl"),
+                      ("cross", "cross_asset_regime_calls.jsonl")):
+        frozen = REPO / "artifacts" / name
+        if not frozen.exists():                        # pragma: no cover
+            pytest.skip(f"{name}'s frozen original is not in this tree")
+        live = (_regime() if mod == "regime" else _cross()).LOG
+        assert frozen.resolve() != live.resolve(), (
+            f"{name}'s frozen original must not BE the live store")
+        assert frozen.stat().st_size > 0
+
+
+@pytest.mark.parametrize("name", ["regime_loop_calls.jsonl",
+                                  "cross_asset_regime_calls.jsonl"])
+def test_the_moved_store_stays_out_of_git(name):
+    """52 MB that grows every 60 seconds, by the same reasoning that kept the
+    artifacts copies out. The ruling says gitignored there too."""
+    gi = (REPO / ".gitignore").read_text(encoding="utf-8")
+    assert f"data/loop_state/{name}" in gi, (
+        f"data/loop_state/{name} is not gitignored; moving the store must not "
+        "put a moving 52 MB file under version control")

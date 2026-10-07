@@ -77893,3 +77893,111 @@ this is. What re-opens it: another live store found under `artifacts/`.
 
 RULINGS: one ruled by Hussain in session — CL-131: the regime loops' live call stores move under data/; the census is not widened to artifacts/ ("adopt it", the quoted block). None self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-131's row, its own line only).
+
+## Addendum 634 — CL-131 BUILT under L24: the two regime loops' live call stores moved under `data/`, the census picks them up with no new code, the old `artifacts/` copies frozen — and the forward record survived the move intact (2026-10-07)
+
+**Cluster F32-REGIME-LOOPS-NOT-RUNNING, fold label L24, second act.** CL-131
+was logged by this cluster (addendum 626 §7), issued by the F27 door, and
+ruled by Hussain in session the same day — addendum 633, his verbatim answer
+**"adopt it"**. Both loop scripts belong to this cluster, so the build is this
+cluster's.
+
+### 1. The ruling verified before acting on it
+
+It arrived by peer message, so it was read from the ledger rather than taken
+on the relay's word: addendum 633 carries the quoted block and the verbatim
+**"adopt it"**, and names this session's cluster as holding the build. The
+relay was accurate in every particular.
+
+What the quoted block asks: the two live call stores written under `data/`
+(gitignored there too), the census picking them up with no new code, the old
+`artifacts/` files left frozen, the alive baselines keyed on the new paths,
+and the census **NOT** widened to `artifacts/`.
+
+### 2. Built, and measured after
+
+| | Before | After |
+|---|---|---|
+| regime store | `artifacts/regime_loop_calls.jsonl` | `data/loop_state/regime_loop_calls.jsonl` |
+| cross-asset store | `artifacts/cross_asset_regime_calls.jsonl` | `data/loop_state/cross_asset_regime_calls.jsonl` |
+| stores `stores('.')` returns | 145, **zero** under `artifacts/` | **147**, still zero under `artifacts/` |
+| either store censused | no | **both**, neither skipped as already-wired |
+
+No line of `adaptive_apex/health/store_liveness.py` was touched: the census
+picked both up by derivation, which is what the ruling bought.
+
+### 3. THE MOVE IS A COPY, AND THAT IS THE LOAD-BEARING DETAIL
+
+The ruling leaves the old files frozen — not deleted, not rewritten — so the
+content was copied to the new paths **byte-identical** (171,602 and 2,718
+rows; sha256 equal both ways) rather than the loops starting fresh at an empty
+file.
+
+Had they started fresh, the cross-asset restart guard would have found an
+empty log and re-swept all 1,696 bars, and **the forward record this cluster
+had just populated would have restarted.** Measured across the move,
+`--score` reads **n_scored 1013, monitor_auc 0.792, Brier skill +0.0236**
+against `HorizonClimatology` — identical either side of it. The record moved;
+it did not restart.
+
+Verified after the restart, from the loops' own output rather than inferred:
+the live stores gained rows at the new paths (regime 171,602 → 171,622, one
+first-poll row per instrument; cross-asset 2,718 → 2,719, its stall row) while
+**the frozen originals' mtimes did not move**, and the cross-asset loop's log
+reads *"restart guard: 1696 sweep bar(s) already on the log, 0 appended"* — so
+the copy was READ, not re-derived.
+
+The two loops were stopped through the manager (`daemon_manager.py stop`,
+never by image) before the copy, so the frozen files could not diverge from it
+mid-write, and restarted after: `regime` pid 75996, `cross_asset` pid 79956,
+both on `0cc532c6`.
+
+### 4. The refusal is pinned as positively as the move
+
+Widening the census was the alternative he was **given and declined**. A later
+session reading only the first half of the ruling could "finish the job" by
+pointing `stores()` at `artifacts/` and silently undo the decision, so
+`test_the_census_was_not_widened_to_artifacts` asserts the census reaches
+nothing under `artifacts/` and says why in its own message.
+
+### 5. Two things NOT done, each stated rather than left to be found
+
+* **`scripts/mc_f11_regime_modules.py` still reads the FROZEN `artifacts/`
+  copy, deliberately.** The F11 measurement's basis is a recorded window, and
+  freezing it is what keeps that measurement reproducible; repointing it would
+  silently change what the gate measured. Not an oversight, and not mine to
+  change — flagged so the next reader does not treat it as a missed reference.
+* **The alive baselines are NOT hand-written.** The ruling asks for them keyed
+  on the new paths; a baseline here is the MEASURED spacing between a store's
+  own rewrites, and H16 forbids invented deadlines. Both paths are censused
+  and neither is wired elsewhere, so the nightly keys them as it observes
+  rewrites — six before even a provisional deadline exists. Until then a stall
+  in either is not yet seen, which is `store_liveness`'s own stated limit, not
+  a new gap. Writing entries by hand would have been the "invented deadline"
+  the module exists to refuse, and the estate has already paid for a test that
+  wrote a 2027-epoch age into the truth layer (addendum 496).
+
+### 6. Tests
+
+`tests/test_cl123_regime_loop_lifecycle.py` grows from 29 to **37**: both LOG
+paths resolve under `data/loop_state/`; the real `stores()` returns both and
+`_wired` claims neither; the census reaches nothing under `artifacts/`; the
+frozen originals still exist and are not the live path; and both new paths are
+gitignored, because a 52 MB file that grows every 60 seconds does not belong
+in git wherever it lives.
+
+RULINGS: none owed and none self-resolved by this act. It IMPLEMENTS one
+already given — CL-131, ruled by Hussain in session 2026-10-07 (addendum 633,
+"adopt it"). The PROVISIONAL default from addendum 626 — that these loops
+belong under the daemon manager at all — is still his to confirm or reverse
+and is untouched here. **What re-opens CL-131: another live store found under
+`artifacts/`.**
+
+FILES: `scripts/regime_loop.py` (`LOG` under `data/`), `scripts/cross_asset_loop.py`
+(same), `.gitignore` (both new paths; the frozen originals' lines kept),
+`tests/test_cl123_regime_loop_lifecycle.py` (eight added),
+`research/R-CL123-regime-loop-lifecycle.md` (§7), `CLAUDE.md` (a dated
+correction to this cluster's own pointer),
+`adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION`, one key),
+`tests/test_one_register.py` (`FOLDED_CL_IDS` + `"131"`), vault
+`05-build/open-items.md` (CL-131's row and L24's).

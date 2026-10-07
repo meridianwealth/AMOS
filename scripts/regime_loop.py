@@ -89,7 +89,19 @@ PAIRS = {
 TICKER = ("https://api.kraken.com/0/public/Ticker?pair="
           "XBTUSD,ETHUSD,ADAUSD,ATOMUSD,AVAXUSD,DOTUSD,LINKUSD,SOLUSD,"
           "XLMUSD,XRPUSD")
-LOG = REPO / "artifacts" / "regime_loop_calls.jsonl"
+#: CL-131 (ruled by Hussain in session, 2026-10-07; ledger addendum 633,
+#: "adopt it"): the live call store lives under `data/`, because
+#: `adaptive_apex/health/store_liveness.py` `stores()` walks `data/<folder>/`
+#: only — so a store under `artifacts/` can stop with no signal, which is
+#: exactly how CL-123's 42-day silence went unseen. The census picks this up
+#: with NO new code and `data/loop_state/` is already in it. The alternative
+#: he was given and declined was widening the census to `artifacts/`, which
+#: would watch nearly 3,000 one-off files and cry wolf nightly.
+#:
+#: The old `artifacts/regime_loop_calls.jsonl` is FROZEN in place by the same
+#: ruling — not deleted, not rewritten. Its content was copied here
+#: byte-identical (171,602 rows) so the record moved rather than restarted.
+LOG = REPO / "data" / "loop_state" / "regime_loop_calls.jsonl"
 POLL_SECONDS = 60
 
 
