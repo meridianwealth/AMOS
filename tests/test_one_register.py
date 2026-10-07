@@ -307,7 +307,67 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: four were folded in the SAME act, so each entered both sets at once and
 #: neither side of the ratchet moved. A logged-and-folded fault is invisible
 #: to this count; the FOLDED count below is what sees it.
-UNFOLDED_CL_BASELINE = 83   # LOWERED 2026-10-06 by the L10 / F21 fold
+UNFOLDED_CL_BASELINE = 85   # RAISED 2026-10-07. **THIS LITERAL IS NOW
+#: THRASHING AND THE FIX IS A DECISION, NOT ANOTHER RAISE.** MEASURED at the
+#: moment of writing: 119 active CL issuances, 34 folded, 85 unfolded.
+#:
+#: It went 82 -> 83 -> 84 -> 85 inside one hour, and only ONE of those raises
+#: was mine (CL-117). Four sessions are logging faults concurrently against a
+#: shared COUNT, so every session that raises it discovers the number has
+#: already moved — the lost-update treadmill, on a literal.
+#:
+#: **THIS WAS PREDICTED AND THE REMEDY IS ALREADY WRITTEN.**
+#: `research/R-ORCH-monotonic-ratchet.md` measured exactly this and converted
+#: the FOLDED side to a grow-only SET (`FOLDED_CL_IDS`), which cannot lose a
+#: concurrent update because containment merges by union. This side was LEFT as
+#: a count deliberately, agreed with the `fx` session: its job — catching a
+#: fault logged and never clustered — is already done better by
+#: `tools/fold_clusters.py --check`, which NAMES the id, and retiring a
+#: governance ratchet is Hussain's call rather than engineering's.
+#:
+#: **That call is now load-bearing.** Three options, and the third is the one
+#: the research supports: (a) keep raising it, which costs every session a red
+#: suite and a reconciliation; (b) convert it to a grow-only set of UNCLUSTERED
+#: ids, which merges but still needs a write per logging; (c) RETIRE it, on the
+#: ground that `--check` already answers the same question better and names the
+#: id. Until he rules, (a) is what happens, and this comment is the record of
+#: what it costs.
+#:
+#: **CL-128 is NOT mine** — it was logged by another live session (the id
+#: blocks the sessions agreed put 125+ outside my range) and I raise the
+#: literal only because the count is shared and one number cannot be raised
+#: twice. Whoever owns 128 should name it in its own addendum; this comment is
+#: not an attribution of it.
+#:
+#: **CL-117 IS mine**, and the first half of this note is its reason — the
+#: fault log has no intake door (nine near-duplicate appliers, no conformance
+#: check on a row at write time, unaided cluster assignment). Logged and NOT
+#: folded, because the fix is a new tool PLUS a conformance CHECK on a register
+#: row and R3 forbids building a check inside another act; it has its own
+#: cluster, `F27-FAULT-INTAKE`. MEASURED: `build_index()` reports 117 active CL
+#: issuances, 34 carrying a disposition and 83 without. This is the case the
+#: note above describes — a logged fault raises this count and leaves the
+#: FOLDED set untouched, which is how the two sides tell a logging from an
+#: undone fold.
+#:
+#: **The row it logs was BREAK-TESTED BEFORE IT WAS WRITTEN and two of its
+#: three proposed parts were dropped** — one re-opened settled ruling HC-39d
+#: (*"the register is never edited by a tool"*), the other reinvented
+#: `benchmark.py`'s own MISSED/NOTICED grading. `F27`'s note carries both
+#: refusals so the cluster does not rebuild them.
+#:
+#: The previous occupant, kept because the file is append-only, and it is the
+#: `fx`/`f2` session's line rather than mine:
+#: ~~UNFOLDED_CL_BASELINE = 82~~   # LOWERED 2026-10-07 by the L12 / F16 fold
+#: (addendum 613): CL-08 and CL-63 became `CR-FORWARD-EXPOSURE`, which takes
+#: two OUT of this set, and CL-116 (the order-race classifier counting a
+#: re-entry after an unfilled cancel as a DOUBLE_SEND — a CHECK repair, so
+#: R3 keeps it out of the act that moved its verdict) was logged INTO it.
+#: Net 83 - 2 + 1 = 82, MEASURED, not reasoned: `build_index()` reports 116
+#: active CL issuances, 34 carrying a disposition and 82 without.
+#:
+#: The previous occupant, kept because the file is append-only:
+#: ~~UNFOLDED_CL_BASELINE = 83~~   # LOWERED 2026-10-06 by the L10 / F21 fold
 #: (addendum 612): CL-12, CL-101, CL-103 and CL-111 became `CR-GOV-READINGS`,
 #: CL-93 attached to `HC-GOV-INTERVAL` and CL-94 became `CR-INDEPENDENT-
 #: READER`, which takes six OUT of this set, and CL-115 (R-ECON-1/2 cited as
@@ -433,6 +493,8 @@ FOLDED_CL_IDS = frozenset({
     "101",    # L10 CR-GOV-READINGS (addendum 612)
     "103",    # L10 CR-GOV-READINGS (addendum 612)
     "111",    # L10 CR-GOV-READINGS (addendum 612)
+    "08",     # L12 CR-FORWARD-EXPOSURE (addendum 613)
+    "63",     # L12 CR-FORWARD-EXPOSURE (addendum 613)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

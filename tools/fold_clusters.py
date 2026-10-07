@@ -581,6 +581,49 @@ CLUSTERS = (
              "decomposition in addendum 613 are the before. Logged by the L12 "
              "session (F16).",
     ),
+    Cluster(
+        key="F27-FAULT-INTAKE",
+        mechanism="`tools/fold_pending/` + `tools/fold_clusters.py` — the "
+                  "fault log has no INTAKE DOOR: a new fault is appended by "
+                  "whatever one-off script its session writes (NINE "
+                  "near-duplicate appliers now), nothing checks the row "
+                  "conforms to `FAULT_LOG_HEADER` before it lands, and "
+                  "assigning it to a cluster is unaided manual judgement — so "
+                  "the path from a found fault to buildable work has no owner",
+        rows=("117",),
+        files=("tools/fold_pending/L02_apply_fold.py",
+               "tools/fold_pending/CL111_log_fault.py",
+               "tools/fold_pending/CL112_log_fault.py",
+               "tools/fold_pending/README.md"),
+        tier=1,
+        note="**THE PROPOSAL WAS BREAK-TESTED BEFORE THE ROW WAS LOGGED AND "
+             "SHRANK FROM THREE PARTS TO ONE.** Do not rebuild what was "
+             "refused. (a) 'the health checker appends faults it finds' "
+             "RE-OPENS settled ruling HC-39d, *'the register is never edited "
+             "by a tool'* (`health/fix_loop.py:21`, `:513`) — the checker "
+             "PROPOSES rows for a person to review, and that is the design "
+             "rather than a shortfall. (b) 'compute which fault classes the "
+             "checker has never caught, to direct the hunt' is REINVENTION: "
+             "`benchmark.py` already grades every class MISSED / NOTICED / "
+             "INDISCRIMINATE / SHADOW / CAUGHT (its `GRADES`, line 275), and "
+             "the metric I proposed — classes with no logged fault — measured "
+             "VACUOUS, because all 18 declared classes already carry one. "
+             "Surfacing those verdicts as a hunt list belongs to F20, which "
+             "owns the checker's blind spots through CL-20. "
+             "**The clustering aid is already measured, so the cluster starts "
+             "with its own evidence:** scoring a row's `Where` modules "
+             "against each cluster's surface reproduces the human clustering "
+             "on 67 of 80 rows (84%), with a measured SIZE BIAS — every miss "
+             "proposed the cluster holding the most files. Four variants were "
+             "tried; the best reached 70 of 80, a gain of 3 rows of 80 with 4 "
+             "trials selected on the same set, so it is inside the noise and "
+             "NO variant is adopted on that evidence. The honest claim is "
+             "that it NARROWS the choice and never makes it — which is also "
+             "what HC-39d requires, since a person decides. 10 of 90 rows "
+             "carry a `Where` cell no scorer can read at all. "
+             "**Tier 1 on the 'undetectable by the health estate' test, and "
+             "it conflicts with nothing**, so it can run beside any wave.",
+    ),
 )
 
 

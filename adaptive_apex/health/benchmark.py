@@ -229,6 +229,36 @@ FAULT_CLASS: Dict[str, str] = {
     # can reject, it has simply never earned the authority, which is ruled
     # behaviour under R-7.
     "CL-114": "K07",
+    # CL-116 (L12, 2026-10-07): the order-race harness's `_classify` reads
+    # `venue.accepted_count >= 2` as DOUBLE_SEND, so a cancelled-UNFILLED
+    # entry followed by a re-entry — one position, never two — is a double
+    # send. Reachable only once F1 was fixed (73 exhaustive schedules moved
+    # STUCK->DOUBLE_SEND, every one at venue quantity <= one order). K00:design
+    # like CL-108/109/111: a detector's classification rule, no store to plant
+    # in; the harness is the check, and R3 forbids repairing it in the act
+    # that moved its verdict.
+    "CL-116": "K00:design",
+    # CL-128 (L17 / F18, 2026-10-07): `robustness_gate.assemble`'s contract
+    # says a "never" MinTRL reaches the door as None -> CANNOT_EVALUATE; the
+    # loop passes inf and the door reads FAILED (893 recorded rows). K05:
+    # two owners of one value disagree, and the store carries the instance.
+    "CL-128": "K05",
+    # CL-117 (F27-FAULT-INTAKE): the fault log has no intake door — nine
+    # near-duplicate appliers, no conformance check on a row at write time,
+    # unaided cluster assignment. K00 because there is NO INSTANCE TO PLANT:
+    # the defect is the ABSENCE of a door, and a planter cannot add a missing
+    # tool to a copy of the estate and then ask whether the nightly noticed.
+    # Not K09 (RULED-NOT-BUILT) — no ruling states this door should exist; it
+    # is the estate's own search-space shape, which is what K00:design covers.
+    # **Logging CL-117 without this entry took test_health_benchmark RED — the
+    # exact defect CL-117 itself cites (CL-114 did the same two days ago). The
+    # fault reproduced itself at the moment of being logged.**
+    "CL-117": "K00:design",
+    # CL-129 (L17 / F18, 2026-10-07): the protocol lens reads a module the
+    # reach census never saw as REACHED. K04, a stale input: the census is
+    # older than the tree it is read against; plantable by adding a module
+    # after the census and grading an item that names it.
+    "CL-129": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
