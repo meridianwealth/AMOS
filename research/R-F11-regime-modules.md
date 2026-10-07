@@ -25,7 +25,7 @@ that was never committed.
 * **Both regime loops are dead.** `artifacts/cross_asset_regime_calls.jsonl`
   was last written 2026-08-26 and `artifacts/regime_loop_calls.jsonl`
   2026-09-01; neither loop is under the daemon manager. CLAUDE.md still points
-  at them as *"per-asset, live"*. Logged as **CL-125**, not fixed here.
+  at them as *"per-asset, live"*. Logged as ~~**CL-125**~~ **CL-123**, not fixed here *(id corrected 2026-10-07: CL-125 was the pre-agreed block id, abolished before writing; the issued id is CL-123, per `tools/id_namespace.py --check CL-123`)*.
 * **CL-52's refusal reason names the wrong N.** "Effective N 16 (addendum
   110) against §46.2's floor of 80" is the M14 scenario gate's N; addendum 608
   measured it at 50.7–147. The N that decides a challenger is the count in the
@@ -164,7 +164,8 @@ Hussain's.
 * Cross-asset test slice is 677 bars over one period (2024–2026).
 * Addendum 82 used 23 instruments; the cache holds 10 of any plausible list,
   and BTC was excluded for lacking fit-slice history.
-* The recorder records; it is not RUNNING, because its loop is not (CL-125).
+* **The panel this note's cross-asset leg joins on has NO PRODUCER in the tree** (found 2026-10-07 by the F32 session's Station 1): `artifacts/cross_asset_panel.csv` was committed as data, and `scripts/build_cross_asset_panel.py` writes a DIFFERENT panel (JSON, other column definitions). The measurement re-runs from the committed CSV; the CSV itself cannot be regenerated. Tracked under F32, not here.
+* The recorder records; it is not RUNNING, because its loop is not (~~CL-125~~ CL-123).
 
 **Agreement:** the three legs agree. The literature says skill is read against
 climatology and that regime models lose their value in the forecast step; our
