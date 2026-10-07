@@ -114,7 +114,17 @@ SETTLE: tuple[str, ...] = (POLL, RECONCILE, POLL)
 
 # ---------------------------------------------------------------- outcomes
 CLEAN = "CLEAN"
-DOUBLE_SEND = "DOUBLE_SEND"          # the venue accepted two orders for one position
+DOUBLE_SEND = "DOUBLE_SEND"          # the venue accepted an order while one position was already committed
+#: [Dated correction, 2026-10-07, CL-116 (L12 follow-on): the comment above read
+#: "the venue accepted two orders for one position" and `_classify` tested
+#: `accepted_count >= 2`. Once F1 was fixed, an entry the venue ended UNFILLED
+#: followed by a re-entry - one position, never two - read as DOUBLE_SEND (73
+#: exhaustive schedules, every one at venue quantity <= one order). The class
+#: now means what its harm is: an accept on top of exposure ALREADY COMMITTED
+#: at the venue - a held position or another live order (FIA 2024: limits are
+#: set on POSITION; FIX: a new order after the first ENDED is a new order, a
+#: duplicate is the SAME order received twice). A sequential re-entry is
+#: counted in `venue_reentries`, visible, and is not a defect.]
 DIVERGED = "DIVERGED"                # after settling, local position != venue position
 STUCK = "STUCK"                      # lifecycle waits on an order the venue has ended without a fill
 REWOUND = "REWOUND"                  # the book read FILLED and later read non-terminal for the same order
@@ -152,6 +162,11 @@ class ScriptedVenue:
         self.orders: dict[str, dict] = {}
         self.position_qty = 0.0
         self.accepted_count = 0
+        #: CL-116: accepts made while exposure was already committed at the
+        #: venue (the DOUBLE_SEND harm), and accepts made after an earlier
+        #: order ENDED unfilled with nothing committed (a re-entry, recorded).
+        self.overlapping_accepts = 0
+        self.reentries = 0
         self._lose_next_submit = False
         self._lag_next_poll = False
         self._seq = 0
@@ -199,6 +214,14 @@ class ScriptedVenue:
         return []
 
     def submit_order(self, order_request):
+        committed = self.position_qty + sum(
+            o["vol"] - o["vol_exec"] for o in self.orders.values()
+            if o["status"] == "OPEN")
+        if committed > 1e-12:
+            self.overlapping_accepts += 1
+        elif any(o["status"] in _ENDED_UNFILLED and o["vol_exec"] == 0.0
+                 for o in self.orders.values()):
+            self.reentries += 1
         self._seq += 1
         oid = f"V{self._seq}"
         self.orders[oid] = {"symbol": order_request["symbol"],
@@ -310,6 +333,8 @@ class RunResult:
     lifecycle_state: str
     reconcile_reports: list = field(default_factory=list)
     steps: list = field(default_factory=list)
+    venue_overlapping: int = 0      #: CL-116: accepts on top of committed exposure
+    venue_reentries: int = 0        #: CL-116: accepts after an unfilled end, nothing committed
 
 
 def _book_status(order) -> str:
@@ -417,6 +442,8 @@ def run_schedule(schedule, plants: Plants = Plants(), *, settle: bool = True) ->
                                 reports=reports)
     return RunResult(schedule=tuple(schedule), outcome=outcome, detail=detail,
                      venue_accepted=venue.accepted_count, venue_qty=venue_qty,
+                     venue_overlapping=venue.overlapping_accepts,
+                     venue_reentries=venue.reentries,
                      local_qty=local_qty, lifecycle_state=state,
                      reconcile_reports=reports, steps=steps)
 
@@ -438,8 +465,10 @@ def _classify(*, bot, venue, refused, crashed, rewound, venue_qty, local_qty, st
         if "clean" not in last and not last.get("position_mismatch", True):
             return RECONCILER_BLIND, (f"venue {venue_qty} vs local {local_qty} and the "
                                       f"count reconciler saw no mismatch")
-    if venue.accepted_count >= 2:
-        return DOUBLE_SEND, f"venue accepted {venue.accepted_count} orders for one position"
+    if venue.overlapping_accepts >= 1:
+        return DOUBLE_SEND, (f"venue accepted {venue.overlapping_accepts} order(s) on "
+                             "top of exposure already committed (a held position or "
+                             f"a live order); {venue.accepted_count} accepted in all")
     if rewound:
         return REWOUND, "book read FILLED and later read a non-terminal status for the same order"
     if state == "ENTRY_SUBMITTED":

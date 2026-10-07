@@ -187,3 +187,40 @@ def test_FINDING_a_lost_submit_that_fills_is_a_position_the_bot_thinks_it_does_n
     r = h.run_schedule((h.LOST_SUBMIT, h.TICK, h.FILL))
     assert r.outcome == h.DIVERGED, r
     assert r.venue_qty > 0 and r.local_qty == 0
+
+# --------------------------------------------- CL-116: what DOUBLE_SEND means
+# The classifier read `accepted_count >= 2`. Once F1 was fixed, a cancelled-
+# UNFILLED entry followed by a re-entry - one position, never two - read as
+# the gravest class. DOUBLE_SEND now means an accept on top of exposure
+# ALREADY COMMITTED at the venue (a held position or another live order).
+
+def test_a_reentry_after_a_confirmed_unfilled_cancel_is_clean_and_counted():
+    r = h.run_schedule((h.TICK, h.VENUE_CANCEL, h.POLL, h.POLL, h.TICK))
+    assert r.outcome == h.CLEAN, r
+    assert r.venue_accepted == 2 and r.venue_overlapping == 0
+    assert r.venue_reentries == 1          # visible, never silent
+
+
+def test_an_accept_on_top_of_a_live_order_is_still_a_double_send():
+    # the lost submit: the venue holds V1 OPEN while the bot believes nothing
+    r = h.run_schedule((h.LOST_SUBMIT, h.TICK, h.TICK),
+                       h.Plants(forget_ambiguity=True))
+    assert r.outcome == h.DOUBLE_SEND and r.venue_overlapping >= 1
+
+
+def test_an_accept_on_top_of_a_held_position_is_still_a_double_send():
+    r = h.run_schedule((h.TICK, h.FILL, h.POLL, h.TICK),
+                       h.Plants(no_lifecycle_gate=True))
+    assert r.outcome == h.DOUBLE_SEND and r.venue_overlapping == 1
+
+
+def test_no_double_exposure_is_ever_left_unclassified():
+    """Over every ordering to length 5: venue quantity above one order is
+    never CLEAN, and DOUBLE_SEND is never read without an overlapping
+    accept — the definition is the venue's truth, both directions."""
+    for s in h.enumerate_schedules(5):
+        r = h.run_schedule(s)
+        if r.venue_qty > h.QUANTITY + 1e-12:
+            assert r.outcome != h.CLEAN, s
+        if r.outcome == h.DOUBLE_SEND:
+            assert r.venue_overlapping >= 1, s

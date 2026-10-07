@@ -307,7 +307,13 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: four were folded in the SAME act, so each entered both sets at once and
 #: neither side of the ratchet moved. A logged-and-folded fault is invisible
 #: to this count; the FOLDED count below is what sees it.
-UNFOLDED_CL_BASELINE = 72   # LOWERED 2026-10-07 by the L13 / F19 fold
+UNFOLDED_CL_BASELINE = 71   # LOWERED 2026-10-07 by CL-116's fix (addendum 625)
+#: CL-116 attached to `CR-FORWARD-EXPOSURE` (L12), no fault logged by that act.
+#: MEASURED, not reasoned: `build_index()` reports 125 active CL issuances,
+#: 54 carrying a disposition and 71 without.
+#:
+#: The previous occupant, kept because the file is append-only:
+#: ~~UNFOLDED_CL_BASELINE = 72~~   # LOWERED 2026-10-07 by the L13 / F19 fold
 #: (addendum 618): CL-19 folded as `CR-SWEEP-STAGES`, so the unfolded set
 #: falls by one and no fault was logged by this act. MEASURED, not reasoned:
 #: `build_index()` after the disposition landed reports 125 active CL
@@ -532,6 +538,7 @@ FOLDED_CL_IDS = frozenset({
     "111",    # L10 CR-GOV-READINGS (addendum 612)
     "08",     # L12 CR-FORWARD-EXPOSURE (addendum 613)
     "63",     # L12 CR-FORWARD-EXPOSURE (addendum 613)
+    "116",    # L12 CR-FORWARD-EXPOSURE — CL-116 fixed (addendum 625)
     "64",     # L19 CR-LIVE-ORDER-PATH (addendum 615)
     "67",     # L19 CR-LIVE-ORDER-PATH (addendum 615)
     "68",     # L19 CR-LIVE-ORDER-PATH (addendum 615)

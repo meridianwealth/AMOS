@@ -14,7 +14,12 @@ after a sequence of venue events, not how much money that costs. The picture
 is judged after the schedule SETTLES (poll, reconcile, poll), against the
 scripted venue's own truth. Outcomes are the research's failure classes:
 
-  DOUBLE_SEND       the venue accepted two orders for one position
+  DOUBLE_SEND       the venue accepted an order on top of exposure already
+                    committed (a held position or another live order)
+                    [CL-116, 2026-10-07: this read "the venue accepted two
+                    orders for one position", and once F1 was fixed a
+                    re-entry after an UNFILLED cancel read as one — 79
+                    exhaustive schedules, none above one order's quantity]
   DIVERGED          local position != venue position after settling
   STUCK             the lifecycle waits on an order the venue ended unfilled
   REWOUND           the book read FILLED, then read non-terminal for the same order
