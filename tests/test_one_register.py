@@ -325,7 +325,24 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: 128 active CL issuances, 65 with a disposition and 63 without; CL-129 is
 #: the one id that left.
 #: ~~UNFOLDED_CL_BASELINE = 63~~
-UNFOLDED_CL_BASELINE = 64   # RAISED 2026-10-07 by the F27 intake door: CL-133
+#: ~~UNFOLDED_CL_BASELINE = 64~~   # RAISED 2026-10-07 by the F27 intake door: CL-133
+#: RAISED 2026-10-07 by the F31 fold (CL-118, attached to L14), which LOGGED two
+#: faults through the intake door and folded none of them: CL-134 (salted-hash
+#: seeds at two harness sites, cluster F37) and CL-135 (the re-judge sandbox's
+#: dial race, latent, cluster F38). MEASURED with `build_index()` after both
+#: rows landed: 131 active CL issuances, 66 without a disposition.
+UNFOLDED_CL_BASELINE = 65   # LOWERED 2026-10-07 by CL-131, built under L24
+#: CL-131 (ruled by Hussain in session, "adopt it" - addendum 633) built as
+#: addendum 634: the two regime loops' live call stores moved under `data/`
+#: where the store-liveness census already looks, and the census was NOT
+#: widened to `artifacts/`, which was the alternative he declined.
+#: MEASURED at the write moment with `build_index()` through this file's own
+#: `_cl`, never derived from the previous value: 131 active CL issuances, 66
+#: carrying a disposition and 65 without; CL-131 is the one id that left it.
+#: No fault was logged by this act.
+#:
+#: The previous occupant, kept because the file is append-only:
+#: ~~UNFOLDED_CL_BASELINE = 66~~   # the L25 / F27 fold's re-measurement
 #: (the ledger stager's travelling report counts headings only) LOGGED, open,
 #: in its own cluster F36. MEASURED with `build_index()` with every session's
 #: dispositions as they stood on disk: 129 active CL issuances, 65 with a

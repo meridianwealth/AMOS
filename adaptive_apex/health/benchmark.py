@@ -290,6 +290,11 @@ FAULT_CLASS: Dict[str, str] = {
     # so notes inside closed blocks are unreported - a report rule with no
     # store to plant in.
     "CL-133": "K00:design",
+    # a seed rule in two harnesses - no store to plant in
+    "CL-134": "K00:design",
+    # a scheduling race in a harness - no store to plant in while every dial
+    # reads 0.0
+    "CL-135": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

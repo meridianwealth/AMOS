@@ -740,6 +740,22 @@ CLUSTERS = (
         tier=3,
         note="Logged through the F27 intake door on the creation-loop session's report (its commit 1bf1784). A REPORT repair, not a proof repair: the superset proof is sound. Count the added lines per existing block whose text HEAD lacks, and name their blocks.",
     ),
+    Cluster(
+        key='F37-SALTED-HASH-SEEDS',
+        mechanism='`scripts/mc_decay_predictors.py` and `adaptive_apex/research/design_sims/remediation_authority_sim.py` derive a seed from the salted builtin `hash()`; a stable digest of the same inputs (as `adaptive_apex/research/shape_hunt.py` does with sha256) is the repair, with each recorded figure re-run to measure how far it moves',
+        rows=("134",),
+        files=('scripts/mc_decay_predictors.py', 'adaptive_apex/research/design_sims/remediation_authority_sim.py'),
+        tier=3,
+        note='Logged by the F31 fold (CL-118). Re-running either changes a recorded artifact, so the repair carries a before-and-after on each figure.',
+    ),
+    Cluster(
+        key="F38-REJUDGE-DIAL-RACE",
+        mechanism="`scripts/counterfactual_cost_rejudge.py`: the parallel workers share one learned dial store, so a class's dial is measured on the first instrument to arrive; the harness-side repair is to measure each class's dial in the parent, in sorted order, before the pool starts (the loop is not edited)",
+        rows=("135",),
+        files=("scripts/counterfactual_cost_rejudge.py",),
+        tier=3,
+        note="Logged by the F31 fold (CL-118). Latent: every dial measures 0.0 today, so it moves no verdict until the regime_lag door's statistic changes (CL-03).",
+    ),
 )
 
 

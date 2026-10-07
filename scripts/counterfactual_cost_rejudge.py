@@ -101,6 +101,29 @@ def candidate_cells(cost_rt_bps: float, effects):
 
 # ----------------------------------------------------------------- worker
 
+#: CL-118 (2026-10-07, research/R-CL118-rejudge-spawn-ids.md): the separator
+#: between the three fields of a cell in its spawn id. No instrument, effect
+#: or interval in the estate contains it, and `spawn_id` refuses one that does,
+#: so the id is injective by construction rather than with high probability.
+CELL_SEP = "|"
+
+
+def spawn_id(tag: str, cell) -> str:
+    """The re-judge's id for one cell's spawn: the run's tag and the cell
+    itself, NAMED, so identical inputs give identical ids in any process.
+
+    CL-118 (2026-10-07): it was ``CF-{tag}-{pid}-{abs(hash(cell)) % 10**8}``.
+    Python salts ``hash()`` of a str per process, and the pid differs per
+    worker, so the same cell got a different id on every run and two runs
+    could not be joined on it. The ``CF-`` prefix stays: it is the run marker
+    `adaptive_apex/research/pool_witness.py` attributes a leaked row by."""
+    fields = [str(f) for f in cell]
+    if len(fields) != 3 or any(CELL_SEP in f or not f.strip() for f in fields):
+        raise ValueError(f"cell {cell!r} cannot be named injectively: it needs "
+                         f"three non-blank fields, none containing {CELL_SEP!r}")
+    return f"CF-{tag}-{CELL_SEP.join(fields)}"
+
+
 _W = {}
 
 
@@ -206,7 +229,7 @@ def _one_cell_judged(cell):
             (on_r if posmap.get(i - 1) else off_r).append(r)
         if len(on_r) < 2 or len(off_r) < 2 or not (sum(on_r) / len(on_r) > sum(off_r) / len(off_r)):
             return "screen_absent", None
-        sid = f"CF-{tag}-{os.getpid()}-{abs(hash(cell)) % 10**8:08d}"
+        sid = spawn_id(tag, cell)                 # CL-118: named, never salted
         if eff_name == "faber_sma":
             shape, cite = "ma_cross", lb.FABER_HYP
         elif eff_name in lb.KU_HYPS:
@@ -300,7 +323,12 @@ def rejudge(cost_rt_bps: float, tag: str, limit, run_on: str, workers: int,
     with open(out_dir / "rows.jsonl", "w", encoding="utf-8") as out, \
             Pool(workers, initializer=_init_worker,
                  initargs=(str(out_dir), cost_rt_bps, tag, run_on)) as pool:
-        for n, (cat, row) in enumerate(pool.imap_unordered(_one_cell, cells, chunksize=1), 1):
+        # CL-118 (2026-10-07): `imap`, not `imap_unordered` - the rows and the
+        # `passes` list come back in the cells' sorted order whatever finishes
+        # first, so two identical runs write the same file and can be diffed
+        # line by line. The workers still run in parallel; only the hand-back
+        # waits on order.
+        for n, (cat, row) in enumerate(pool.imap(_one_cell, cells, chunksize=1), 1):
             tally[cat] = tally.get(cat, 0) + 1
             if row:
                 out.write(json.dumps(row, default=str) + "\n")
