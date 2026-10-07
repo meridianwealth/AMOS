@@ -76284,3 +76284,41 @@ mechanism that is not built.
 
 RULINGS: one ruled by Hussain in session — CL-02: drawdown_envelope retired as a gate-1 door (§51 amendment to R-CL-15, seven doors), with a re-raise trigger on the ruling of a real loss limit ("remove it as a check but make sure it gets bought up when we set the real limit"). None self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-02's and I50's rows, their own lines only).
+
+## Addendum 623 — CL-03: the `regime_lag` door reads the STALE SHARE against 0.25, run in SHADOW first — a §51 amendment to the gate-1 door, ruled by Hussain in session (2026-10-07)
+
+**Rulings sitting, 2026-10-07, in session; no ticket — this addendum is the record. ONE-WAY DOOR: an
+amendment through §51 to a gate-1 door, decided in his own words.**
+
+**The defect** (CL-03, pointed by I50): the door tests `median_lag_bars < median_hold_bars`; the median is
+0.0 on every class, so it passes everything, while the same measurement carries transitions NEVER caught.
+Live dial `data/forward/regime_lag_dial.json` (measured 2026-08-28, session-market 1d): miss rates EFA 0.29,
+GSG 0.19, IEF 0.16, SPY 0.17, VNQ 0.28, worst lag to 13+ bars. Researched default,
+`research/R-I50-door-rulings.md` §4 (addendum 572): the hold is the wrong comparator — no lag quantile
+discriminates (`scripts/mc_regime_lag_statistic.py`, 1,620 worlds: the median hits 0.27 of harmful worlds) —
+and the quantity carrying the harm is the STALE SHARE, (Σ caught lags + Σ missed regime lengths) / bars;
+*"proposed 0.25 as E, the oracle's own figure, pre-registered, Hussain's to set."* `stale_share` exists on
+`LagMeasurement` in `adaptive_apex/research/regime_lag.py` and is persisted nowhere.
+
+**Estimate put with it (the session's, stated as rough):** stale share ≈ miss rate if missed regimes are of
+average length, so ~0.16–0.29 — EFA and VNQ would fail at 0.25, SPY / IEF / GSG pass: the door would finally
+discriminate. Missed regimes are likelier short, so the true shares are probably lower. Limits: 0.25 is grade
+E; the stale share is unmeasured until persisted.
+
+**Put to him** (his request: *"high leve"*), as the session's explanation, not a ruling:
+
+> **"We label the market's current mood (calm, trending, choppy, and so on), and a check is meant to make
+> sure that label keeps up when the mood changes. Right now it measures the typical delay, which is zero,
+> and that hides the fact that 1 in 5 mood changes are missed entirely, so the strategy trades on the wrong
+> label. The better measure is how much of the time the label is wrong. I'd set the limit at 25% of the
+> time, but first run it on the side for a while, recording what it would reject without rejecting
+> anything, so we know it's sensible before it starts blocking strategies."**
+
+His answer, verbatim: **"adopt it."** The quoted block is the ruling. What it does: the `regime_lag` door's
+statistic becomes the stale share, its bound 0.25; the door runs in SHADOW — computed, persisted on every
+judged row, recording what it WOULD reject, rejecting nothing — until a later ruling makes it binding on the
+shadow record. Until then the median test stays as it is (it rejects nothing either way). What re-opens it:
+the shadow record showing the bound rejects nearly everything or nothing.
+
+RULINGS: one ruled by Hussain in session — CL-03: regime_lag reads the stale share at 0.25, in shadow first (§51 amendment to the gate-1 door; "adopt it.", the quoted block). None self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-03's and I50's rows, their own lines only).
