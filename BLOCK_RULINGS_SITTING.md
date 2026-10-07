@@ -32,26 +32,14 @@ blocking set first and present THOSE, in wave order, before anything else —
 then he can deploy the waves and carry on ruling while they build, which is
 the whole point:
 
-  py -3.14 -c "
-import os,sys; sys.path.insert(0,'.')
-from tools.fold_clusters import CLUSTERS, waves, done_keys
-from adaptive_apex.alerts import rulings as RL
-q=RL.queue('.', os.path.expanduser('~/Documents/AMOS-vault'))
-qids={str(getattr(i,'item_id',None) or getattr(i,'id','?')) for i in q}
-W=waves(); done=done_keys()
-for n,w in enumerate(W[:4],1):
-    for c in w:
-        if c.key in done: continue
-        hits=[f'CL-{r}' for r in c.rows if f'CL-{r}' in qids]
-        if hits: print(f'WAVE {n}  {c.key:32s} tier {c.tier}  blocked by: '+', '.join(hits))
-near={f'CL-{r}' for n,w in enumerate(W[:4]) for c in w if c.key not in done for r in c.rows}
-print(f'queue {len(qids)} | blocking the next waves: {len(qids & near)} | the rest: {len(qids-near)}')
-"
+  py -3.14 tools/fold_clusters.py --blockers
 
-Measured 2026-10-07: only **8 of 65** rulings blocked waves 1-3 — CL-34 and
-CL-77 (F08), CL-115 (F25), CL-26 (F01), and CL-01/02/03/65 (F02). The other 57
-block nothing and can be ruled at leisure. Re-run the command yourself; the
-waves move as clusters land.
+**RE-RUN IT AFTER EVERY CLUSTER LANDS.** The waves re-pack when a cluster
+finishes, so a ruling that blocked wave 1 this morning may block nothing by
+the afternoon, and one that blocked nothing may become the only thing in the
+way. That is why this is a COMMAND and not a list: any list of blockers is
+stale by design. When it was first run it reported 8 of 65 blocking waves 1-3;
+by the next run the queue had already moved to 64.
 
 So the order of business is: the blocking set in wave order, told to him as
 "these N unblock waves 1-3", then the rest in the sitting's own order. If he

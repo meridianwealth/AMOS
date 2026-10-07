@@ -991,6 +991,12 @@ def main(argv=None) -> int:
     ap.add_argument("--cluster", help="one cluster in full")
     ap.add_argument("--tier", type=int)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--blockers", action="store_true",
+                    help="which QUEUED RULINGS block the next waves — "
+                         "recomputed live, because the waves re-pack as "
+                         "clusters land")
+    ap.add_argument("--waves-deep", type=int, default=3,
+                    help="how many waves ahead --blockers looks (default 3)")
     ap.add_argument("--status", action="store_true",
                     help="ONE SCREEN to resume on: what is done, what is "
                          "live, what is left, and what waits on the owner")
@@ -1010,6 +1016,61 @@ def main(argv=None) -> int:
             "waves": [[c.key for c in w] for w in waves()],
             "shared_writes": list(SHARED_WRITES),
         }, indent=2))
+        return 0
+
+    if args.blockers:
+        # WHICH QUEUED RULINGS BLOCK THE NEXT WAVES — recomputed every run.
+        #
+        # This exists because a LIST goes stale the moment a cluster lands:
+        # the waves re-pack, so a ruling that blocked wave 1 this morning may
+        # block nothing by the afternoon, and one that blocked nothing may
+        # become the only thing in the way. Measured 2026-10-07, only 8 of 65
+        # queued rulings blocked waves 1-3 — so the sitting that unblocks the
+        # near-term build is eight decisions rather than sixty-five, and that
+        # ratio is the whole reason to compute it rather than work the queue
+        # in its own order.
+        #
+        # The sitting (`alerts/rulings.py`) orders by what each decision frees
+        # in GOVERNANCE terms and knows nothing about the cluster waves, so it
+        # cannot answer this on its own.
+        import os
+        try:
+            from adaptive_apex.alerts import rulings as RL
+        except Exception as exc:                       # pragma: no cover
+            print(f"the sitting is unreadable: {exc}")
+            return 1
+        vault = os.environ.get("AMOS_VAULT") or os.path.expanduser(
+            "~/Documents/AMOS-vault")
+        q = RL.queue(str(REPO), vault)
+        qids = {str(getattr(i, "item_id", None) or getattr(i, "id", "?"))
+                for i in q}
+        finished, W = done_keys(), waves()
+        depth = max(1, args.waves_deep)
+        print(f"RULINGS THAT BLOCK THE NEXT {depth} WAVE(S) — rule these "
+              f"first, then deploy")
+        print()
+        any_hit = False
+        for n, w in enumerate(W[:depth], 1):
+            for c in w:
+                if c.key in finished:
+                    continue
+                hits = [f"CL-{r}" for r in c.rows if f"CL-{r}" in qids]
+                if hits:
+                    any_hit = True
+                    print(f"  WAVE {n}  {c.key:32s} tier {c.tier}")
+                    print(f"           blocked by: {', '.join(hits)}")
+        if not any_hit:
+            print("  NONE — no queued ruling blocks these waves. Deploy them,")
+            print("  and rule the rest at leisure.")
+        near = {f"CL-{r}" for w in W[:depth] for c in w
+                if c.key not in finished for r in c.rows}
+        blocking = qids & near
+        print()
+        print(f"  queue {len(qids)} | blocking these waves {len(blocking)} | "
+              f"the rest {len(qids) - len(blocking)} block nothing near-term")
+        print()
+        print("  Re-run this after EVERY cluster lands: the waves re-pack, so")
+        print("  the blocking set moves. A list of these is stale by design.")
         return 0
 
     if args.status:
