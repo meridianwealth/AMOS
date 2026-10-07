@@ -259,6 +259,16 @@ FAULT_CLASS: Dict[str, str] = {
     # older than the tree it is read against; plantable by adding a module
     # after the census and grading an item that names it.
     "CL-129": "K04",
+    # CL-118 (L14, 2026-10-07): the counterfactual re-judge names its spawns
+    # with Python's per-process hash() and the pid - an id rule, no store to
+    # plant in.
+    "CL-118": "K00:design",
+    # CL-119 (L14, 2026-10-07; found by the -86 session): `_batch_station`
+    # grades four questions GREEN on a module file and a batch file existing,
+    # never reading the station's output - a gate that cannot come out the
+    # other way while its function has no caller (CL-52). K01's shape, but a
+    # monitor's rule with no store to plant in, so K00:design like CL-108..111.
+    "CL-119": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
