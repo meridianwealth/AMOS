@@ -77617,3 +77617,47 @@ FILES: `adaptive_apex/health/reach.py`, `adaptive_apex/health/protocol_lens.py`,
 `tests/test_health_benchmark.py`, `tests/test_one_register.py`
 (`"129"` and `UNFOLDED_CL_BASELINE` 64 → 63, measured: 128 active, 65 disposed,
 63 not); vault `05-build/open-items.md` row CL-129.
+
+*Dated note, 2026-10-07, same session (`-29`) — the suite, the commit, and two corrections to the text above.*
+
+**Suite, collected and passed, both ends.** Baseline, taken before any edit:
+**7,433 collected — 7,417 passed, 8 skipped, 8 failed.** Final, after this
+addendum: **7,448 collected — 7,432 passed, 8 skipped, 8 failed.** The +15
+collected are this act's 11 (`tests/test_f30_lens_reach_stale.py`) and 4 from
+concurrent sessions. No test was deleted: collected counts per edited file were
+recorded before and after (11, 9, 128, unchanged). The baseline run overlapped
+the start of the build (modules were imported at collection, before any edit),
+so it is stated as a baseline with that caveat. Eight failures at the end, none
+from this act:
+the handover's four long-standing ones (addendum 535 duplicated; fx per-pair
+cost; opportunity disposition; supersede duplicate orders);
+`test_ruling_register_conformance` (in the baseline too);
+`test_every_logged_fault_has_a_class` (identical at 323739e without this act:
+other sessions' logged faults carry no class yet); and the two
+`test_one_register` ratchets, which read 65 against 64 because CL-134 sits
+UNCOMMITTED in the live vault, so a clean checkout of both repos at HEAD is
+green (measured by session -10 and confirmed here at fb89221 and at this act's
+commit alike).
+
+**Commit `92ecfb4`**, built in a PRIVATE index (`GIT_INDEX_FILE`) from HEAD
+`fb89221` plus this act's lines only. The section-4 FILES line overstates what
+that commit carries, which is corrected here rather than struck: the `"129"`
+lines in `adaptive_apex/governance/id_registry.py` and
+`tests/test_one_register.py` travelled in `fb89221` (session -10, named in its
+message), and the `UNFOLDED_CL_BASELINE` 64 → 63 stated above was superseded
+the same hour. Another session logged CL-133, so the literal reads 64 again,
+written by that session and measured 129 active, 65 disposed, 64 not. The
+vault row travelled in vault `d5f68b0`.
+
+**The finding the commit paid for, recorded for every session in this tree:**
+the git INDEX is a single shared mutable object. Session -10's audit read 0
+staged files two minutes before its stage, and 22 after, and this session's
+HEAD-plus-mine blobs were overwritten between `update-index` and the audit.
+Every rule in the protocol (stage explicit paths, `git ls-files --others`,
+`git diff` before staging and `git diff --cached` after) is about the working
+tree or about whose lines are whose. None of them covers a peer writing the
+index between the audit and the commit, so following them reads as sufficient
+and is not. A private `GIT_INDEX_FILE`, a `commit-tree` on a named parent, and
+an `update-ref` carrying the OLD value as a guard remove the race. That guard
+refused this act's first attempt when HEAD moved to `fb89221`, and the commit
+was rebuilt on it.
