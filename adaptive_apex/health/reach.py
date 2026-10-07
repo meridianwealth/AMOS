@@ -51,6 +51,7 @@ from __future__ import annotations
 import ast
 import json
 import os
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
@@ -96,13 +97,53 @@ def _names(tree) -> Set[str]:
     return out
 
 
-def survey(root: str = ".") -> dict:
-    """{"unreached": [module], "uncalled": ["module::name"], counts}."""
+def package_modules(root: str = ".") -> List[str]:
+    """Every module file under the package, the census's universe."""
     base = Path(root)
-    live = reached_files(root)
-    modules = sorted(
+    return sorted(
         p.relative_to(base).as_posix() for p in (base / PACKAGE).rglob("*.py")
         if "__pycache__" not in p.parts and p.name != "__init__.py")
+
+
+def tree_digest(root: str = ".") -> str:
+    """A content digest of every file the closure walker can read — the
+    first-party roots' `.py` files, path and bytes — so a reader can VERIFY
+    that a census still describes the tree in front of it (F30, CL-129).
+
+    Content, not modification time: a copied estate (the benchmark's) keeps
+    its digest, and a file touched without change does not move it — the
+    verifying-trace rule of Mokhov, Mitchell & Peyton Jones, JFP 2020 §5.2,
+    where a stored result is reused only while the hashes it was computed
+    from still match. The walker reads `.py` files only, so nothing else
+    can change a closure and nothing else is hashed."""
+    import hashlib
+    from ..governance.import_closure import FIRST_PARTY_ROOTS
+
+    base = Path(root)
+    h = hashlib.sha256()
+    for top in FIRST_PARTY_ROOTS:
+        for p in sorted((base / top).rglob("*.py")):
+            if "__pycache__" in p.parts:
+                continue
+            try:
+                body = p.read_bytes()
+            except OSError:
+                continue
+            h.update(p.relative_to(base).as_posix().encode("utf-8") + b"\0" + body + b"\0")
+    return h.hexdigest()
+
+
+def survey(root: str = ".") -> dict:
+    """{"unreached": [module], "uncalled": ["module::name"], counts, and the
+    positive record: "reached_files" and the "tree_digest" it was taken on}.
+
+    The digest is taken BEFORE the closure, so a file that changes while the
+    census runs leaves a digest the tree no longer matches, and every reader
+    recomputes rather than trusting a census of a tree that never existed."""
+    base = Path(root)
+    digest = tree_digest(root)
+    live = reached_files(root)
+    modules = package_modules(root)
     unreached = [m for m in modules if m not in live]
     used: Set[str] = set()
     defs: List[Tuple[str, str]] = []
@@ -120,7 +161,63 @@ def survey(root: str = ".") -> dict:
     uncalled = sorted(f"{rel}::{name}" for rel, name in defs if name not in used)
     return {"unreached": unreached, "uncalled": uncalled,
             "modules": len(modules), "reached": len(modules) - len(unreached),
-            "defs": len(defs)}
+            "defs": len(defs), "reached_files": sorted(live),
+            "tree_digest": digest}
+
+
+@dataclass(frozen=True)
+class ReachView:
+    """What a reader of the census may say about a file, and on what basis.
+
+    THE GAP (F30, CL-129). The census recorded only what it found UNREACHED,
+    so a reader could say "reached" of a file only by its absence from that
+    list — and a file born after the census was absent from it too. Absence
+    from a census is not presence in a closure. This view answers from a
+    POSITIVE record, on one of three bases:
+
+      census       the census's digest matches the tree: its reached list is
+                   today's truth.
+      live         it does not (or carries none): the closure is recomputed
+                   now, by the same walker, over the tree in front of us.
+      unverified   neither is possible (no entry exists under this root): the
+                   census's positive list alone, so a file it never saw reads
+                   UNCENSUSED — never reached.
+    """
+    reached: frozenset
+    unreached: frozenset
+    basis: str
+    note: str
+
+    def state(self, rel: str) -> str:
+        """reached | unreached | uncensused."""
+        if rel in self.reached:
+            return "reached"
+        if rel in self.unreached:
+            return "unreached"
+        return "uncensused"
+
+
+def verified_reach(root: str, census: Optional[dict]) -> ReachView:
+    """The census, verified against the tree, or the closure recomputed."""
+    census = census or {}
+    digest = tree_digest(root)
+    recorded = census.get("tree_digest")
+    listed = census.get("reached_files")
+    if recorded == digest and isinstance(listed, list):
+        return ReachView(frozenset(listed), frozenset(census.get("unreached") or ()),
+                         "census", f"census of {census.get('run_on')} verified: "
+                         f"its tree digest matches the tree")
+    why = ("the census carries no tree digest" if not recorded
+           else f"the tree has changed since the census of {census.get('run_on')}")
+    if entries(root):
+        live = set(reached_files(root))
+        mods = package_modules(root)
+        return ReachView(frozenset(live), frozenset(m for m in mods if m not in live),
+                         "live", f"{why}; the closure was recomputed over the tree now")
+    return ReachView(frozenset(listed or ()), frozenset(census.get("unreached") or ()),
+                     "unverified", f"{why}, and nothing that runs exists under this root "
+                     "to recompute from; a file the census did not list as reached "
+                     "reads uncensused")
 
 
 def _load(path: str) -> Optional[dict]:

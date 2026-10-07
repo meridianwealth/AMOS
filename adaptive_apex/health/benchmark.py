@@ -1421,14 +1421,20 @@ def plant_k17(root: Path, rng: random.Random, run_on: str, now: float,
     if "\nlimits:" not in raw or "\nitems:" not in raw:
         raise PlantUnavailable("K17")
     off = [t for t in LOGGED["K17"]]
-    unreached = sorted(m for m in census.get("unreached", ())
-                       if (root / m).exists() and not any(t in m for t in off))
+    # F30 (CL-129): both lists come from the VERIFIED view, never from
+    # absence on the census — a module born after the census is not a
+    # reached twin, and the copy's nightly (which re-takes the census) would
+    # grade it ABSENT and read the healthy twin as an alarm.
+    from .reach import package_modules, verified_reach
+    view = verified_reach(str(root), census)
+    unreached = sorted(m for m in package_modules(str(root))
+                       if view.state(m) == "unreached"
+                       and not any(t in m for t in off))
     reached = sorted(
-        p.relative_to(root).as_posix() for p in (root / "adaptive_apex").rglob("*.py")
-        if "__pycache__" not in p.parts and p.name != "__init__.py"
-        and p.relative_to(root).as_posix() not in set(census.get("unreached", ()))
-        and "/health/" not in p.relative_to(root).as_posix()
-        and not any(t in p.name for t in off))
+        m for m in package_modules(str(root))
+        if view.state(m) == "reached"
+        and "/health/" not in m
+        and not any(t in m.rsplit("/", 1)[-1] for t in off))
     outcomes = _k17_newest_outcomes(root, run_on)
     greens = sorted(q for q, (o, _d) in outcomes.items() if o == "GREEN")
     if not reached or not greens:

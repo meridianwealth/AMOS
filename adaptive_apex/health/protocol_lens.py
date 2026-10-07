@@ -23,7 +23,10 @@ which this module writes:
              — `data/health/reach.json`, I21's census, recomputed by the
              nightly before this runs. A module on disk that no loop and not
              the nightly imports is dead code, and dead code implements
-             nothing.
+             nothing. The census is read only through `reach.verified_reach`
+             (F30, CL-129): trusted while its tree digest matches the tree,
+             recomputed by the same walker when it does not, and a module
+             it never listed as reached is never graded reached.
   exercise   the item's named receipt on the harness ledger passed on a day
              within the window — a planted truth the stage refused, or a
              measurement against the venue. A mechanism nobody has ever
@@ -139,19 +142,24 @@ def _days_between(a: str, b: str) -> Optional[int]:
         return None
 
 
-def reach_of(root: str, modules: Sequence[str], reach: dict) -> Tuple[Tuple[str, str], ...]:
-    """Per module: reached | unreached | missing. A module not on disk is
-    missing whatever the census says; a module on disk and in the census's
-    unreached list is unreached; otherwise it is in a running closure."""
-    unreached = set(reach.get("unreached", ()))
+def reach_of(root: str, modules: Sequence[str], reach) -> Tuple[Tuple[str, str], ...]:
+    """Per module: reached | unreached | uncensused | missing. A module not
+    on disk is missing whatever the census says; otherwise its state is read
+    from a POSITIVE record — `reach.ReachView` — never from absence.
+
+    (F30, CL-129: this read "otherwise it is in a running closure", so a
+    module born after the census was graded reached. Absence from a census
+    is not presence in a closure.) ``reach`` is the view, or a raw census,
+    which is verified against the tree here."""
+    from .reach import ReachView, verified_reach
+
+    view = reach if isinstance(reach, ReachView) else verified_reach(root, reach)
     out = []
     for m in modules:
         if not os.path.exists(os.path.join(root, m)):
             out.append((m, "missing"))
-        elif m in unreached:
-            out.append((m, "unreached"))
         else:
-            out.append((m, "reached"))
+            out.append((m, view.state(m)))
     return tuple(out)
 
 
@@ -204,7 +212,7 @@ def exercise_of(root: str, exercise: Optional[dict], run_on: str
     return "failed", f"{qid} {outcome} on {row.get('run_on')}: {str(row.get('detail', ''))[:160]}"
 
 
-def grade_item(root: str, item: dict, reach: dict, run_on: str) -> ItemGrade:
+def grade_item(root: str, item: dict, reach, run_on: str) -> ItemGrade:
     iid = str(item.get("id"))
     name = str(item.get("item", ""))
     cat = str(item.get("category", ""))
@@ -228,6 +236,10 @@ def grade_item(root: str, item: dict, reach: dict, run_on: str) -> ItemGrade:
         else:
             why = "named module(s) " + ", ".join(f"{m} ({s})" for m, s in reached) + \
                   " — none in the import closure of anything that runs"
+            if any(s == "uncensused" for _m, s in reached):
+                why += (" (an uncensused module is one the census never listed as "
+                        "reached and the closure could not be recomputed here: "
+                        "absence from a census is not presence in a closure)")
         return ItemGrade(iid, name, cat, "ABSENT", why, reached,
                          "not asked — nothing reached to exercise", faults)
     status, line = exercise_of(root, item.get("exercise"), run_on)
@@ -262,11 +274,14 @@ def grade_all(root: str = ".", run_on: Optional[str] = None
         return (f"UNMEASURED — the reach census is dated {reach.get('run_on')}, "
                 f"older than {REACH_WINDOW_DAYS} days; a stale census grades yesterday's tree",
                 [], {})
-    grades = [grade_item(root, it, reach, run_on) for it in ref["items"] if isinstance(it, dict)]
+    from .reach import verified_reach
+    view = verified_reach(root, reach)
+    grades = [grade_item(root, it, view, run_on) for it in ref["items"] if isinstance(it, dict)]
     # yaml reads bare dates as date objects; the record wants strings
     census = {"reference_version": ref.get("version"),
               "reference_recorded_on": str(ref.get("recorded_on")),
-              "reach_run_on": str(reach.get("run_on")), "items": len(grades)}
+              "reach_run_on": str(reach.get("run_on")), "items": len(grades),
+              "reach_basis": view.basis, "reach_note": view.note}
     return None, grades, census
 
 
@@ -312,7 +327,8 @@ def protocol_receipts(run_on: str, root: str = ".", shadow: bool = False,
     summary_outcome = "AMBER" if gaps else "GREEN"
     counts = ", ".join(f"{s} {len(v)}" for s, v in by_state.items())
     detail = (f"protocol reference v{census['reference_version']} ({census['items']} items) "
-              f"graded on reach of {census['reach_run_on']}: {counts}. "
+              f"graded on reach of {census['reach_run_on']} ({census['reach_basis']}: "
+              f"{census['reach_note']}): {counts}. "
               + (f"DESIGN-GAP LIST (ABSENT): {', '.join(gaps)}. " if gaps else "no item ABSENT. ")
               + (f"FAILING: {', '.join(failing)}. " if failing else "")
               + (f"planter backlog (UNEXERCISED): {', '.join(by_state['UNEXERCISED'])}."

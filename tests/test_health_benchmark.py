@@ -172,9 +172,6 @@ def estate(tmp_path):
              "detail": "fine"},
             {"run_on": "2026-10-02", "question_id": "EX.amber", "outcome": "AMBER",
              "detail": "not fine"}])
-    (root / "data/health/reach.json").write_text(json.dumps(
-        {"run_on": "2026-10-02", "unreached": ["adaptive_apex/research/dead_mod.py"],
-         "uncalled": [], "modules": 2, "reached": 1, "defs": 0}), encoding="utf-8")
     for rel, text in {
             "config/system.yaml": "a: 1\n",
             "config/instrument_universe.yaml": "b: 2\n",
@@ -194,6 +191,15 @@ def estate(tmp_path):
         p = root / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
+    # the census LAST, as the census is written since F30 (CL-129): the
+    # positive record under the digest of the finished tree, so the K17
+    # planter reads it as verified rather than inferring reach from absence
+    from adaptive_apex.health import reach
+    (root / "data/health/reach.json").write_text(json.dumps(
+        {"run_on": "2026-10-02", "unreached": ["adaptive_apex/research/dead_mod.py"],
+         "uncalled": [], "modules": 2, "reached": 1, "defs": 0,
+         "reached_files": ["adaptive_apex/testing/scheduler.py"],
+         "tree_digest": reach.tree_digest(str(root))}), encoding="utf-8")
     return root
 
 

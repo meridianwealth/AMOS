@@ -21,9 +21,15 @@ def _tree(tmp_path, files, unreached=()):
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
     (tmp_path / "data" / "health").mkdir(parents=True, exist_ok=True)
-    (tmp_path / "data" / "health" / "reach.json").write_text(
-        json.dumps({"run_on": "2026-10-05", "unreached": list(unreached)}), encoding="utf-8")
+    # the census as it is written since F30 (CL-129): every planted file not
+    # declared unreached is on the POSITIVE record, under the tree's digest
+    from adaptive_apex.health import reach
     (tmp_path / "scripts").mkdir(exist_ok=True)
+    (tmp_path / "data" / "health" / "reach.json").write_text(
+        json.dumps({"run_on": "2026-10-05", "unreached": list(unreached),
+                    "reached_files": sorted(r for r in files
+                                            if r.endswith(".py") and r not in set(unreached)),
+                    "tree_digest": reach.tree_digest(str(tmp_path))}), encoding="utf-8")
     return str(tmp_path)
 
 

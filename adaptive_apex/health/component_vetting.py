@@ -139,6 +139,16 @@ def _carrier_sources(root: str, cross_cutting: bool) -> List[str]:
     return sorted(out)
 
 
+class _NotReached:
+    """Membership = "not positively reached" under a `reach.ReachView`."""
+
+    def __init__(self, view):
+        self.view = view
+
+    def __contains__(self, rel: str) -> bool:
+        return self.view.state(rel) != "reached"
+
+
 def vet_one(label: str, root: str, sources: List[str], unreached: set,
             cross_cutting: bool = False) -> Tuple[str, List[str]]:
     """(grade, evidence modules) for one component label.
@@ -189,9 +199,15 @@ def vet(root: str = ".", components: Optional[List[Tuple[int, str, str]]] = None
         components = [tuple(x) for x in project(root)["unimplemented_named"]]
     try:
         reach = json.load(open(os.path.join(root, "data", "health", "reach.json"), encoding="utf-8"))
-        unreached = set(reach.get("unreached") or [])
     except (OSError, ValueError):
         return {"measured": False, "why": "no reach census — the vetting needs REACH, never a name alone"}
+    # F30 (CL-129): read the census through the verified view, so a carrier
+    # the census never listed as reached is never counted reached by its
+    # absence from the unreached list (a module born after the census, or a
+    # script the census does not survey). `vet_one` asks only `m in unreached`.
+    from .reach import verified_reach
+    view = verified_reach(root, reach)
+    unreached = _NotReached(view)
     sources = _sources(root)
     rows = []
     for no, label, loop in components:

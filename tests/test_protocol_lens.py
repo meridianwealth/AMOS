@@ -20,6 +20,7 @@ sys.path.insert(0, str(REPO))
 
 from adaptive_apex.health import benchmark as bm  # noqa: E402
 from adaptive_apex.health import protocol_lens as pl  # noqa: E402
+from adaptive_apex.health import reach  # noqa: E402
 
 RUN_ON = "2026-10-04"
 
@@ -37,9 +38,15 @@ def _mini(tmp_path: Path, items: str, ledger_rows=()) -> Path:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("X = 1\n", encoding="utf-8")
     (root / "data" / "health").mkdir(parents=True)
+    # the census as the census writes it since F30 (CL-129): the POSITIVE
+    # record and the tree digest it was taken on, so the lens verifies it
+    # rather than reading "reached" off absence from the unreached list
     (root / "data" / "health" / "reach.json").write_text(json.dumps(
         {"run_on": RUN_ON, "unreached": ["adaptive_apex/research/dead_mod.py"],
-         "uncalled": [], "modules": 3, "reached": 2, "defs": 0}), encoding="utf-8")
+         "uncalled": [], "modules": 3, "reached": 2, "defs": 0,
+         "reached_files": ["adaptive_apex/research/other_reached.py",
+                           "adaptive_apex/research/reached_mod.py"],
+         "tree_digest": reach.tree_digest(str(root))}), encoding="utf-8")
     rows = list(ledger_rows) or [
         {"run_on": RUN_ON, "question_id": "EX.green", "outcome": "GREEN", "detail": "fine"},
         {"run_on": RUN_ON, "question_id": "EX.red", "outcome": "AMBER", "detail": "a planted truth passed"},
