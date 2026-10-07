@@ -276,6 +276,66 @@ def minimum_track_record_length(*, sharpe: float, threshold: float,
     return 1.0 + variance_term * (z / (sharpe - threshold)) ** 2
 
 
+def minimum_detectable_sharpe(*, observations: float, threshold: float,
+                              skewness: float, kurtosis: float,
+                              confidence: float = MINTRL_CONFIDENCE) -> float:
+    """The smallest per-bar Sharpe that `observations` can certify.
+
+    **F18 / CL-15 (2026-10-07). The question MinTRL answers, turned round.**
+    MinTRL asks how long a record a given Sharpe needs. A holdout has a
+    FIXED length, so the useful question for a cell that failed the door is
+    the other one: what Sharpe could this span have certified at all? That is
+    the bar the door actually sets, and it is set by the span: under iid
+    sampling at k bars per period it scales as 1/sqrt(k), so it is the SAME
+    annualised bar at every sampling frequency (Merton 1980; Bailey & López
+    de Prado 2012, p.11: *"MinTRL is expressed in terms of number of
+    observations, not annual or calendar terms"*). More bars of the same
+    calendar span do not lower it.
+
+    **THE EXACT INVERSE OF `minimum_track_record_length`, solved from the
+    same V**, never a second formula. Setting T = 1 + V(SR) (z/(SR-c))^2 with
+    V(SR) = 1 - g3 SR + a SR^2, a = (g4-1)/4, gives the quadratic
+
+        (T-1 - z^2 a) SR^2 - (2c(T-1) - z^2 g3) SR + (c^2 (T-1) - z^2) = 0
+
+    whose root above `c` is returned. `test_minimum_detectable_sharpe_is_
+    mintrls_exact_inverse` asserts the round trip.
+
+    **REFUSES where no Sharpe is certifiable** — when the leading coefficient
+    is not positive, the kurtosis term grows as fast as the evidence and no
+    finite Sharpe clears the bar at this length; returning a number would
+    invent one. `kurtosis` is NON-EXCESS, as everywhere in this module.
+    """
+    if not 0.0 < confidence < 1.0:
+        raise DeflatedSharpeMisuse(
+            f"confidence {confidence} is not a probability in (0, 1)")
+    if observations <= 1:
+        raise DeflatedSharpeMisuse(
+            "a track record of one observation certifies nothing")
+    z2 = _norm_ppf(confidence) ** 2
+    n1 = observations - 1.0
+    a = (kurtosis - 1.0) / 4.0
+    qa = n1 - z2 * a
+    qb = -(2.0 * threshold * n1 - z2 * skewness)
+    qc = threshold * threshold * n1 - z2
+    if qa <= 0:
+        raise DeflatedSharpeMisuse(
+            f"at {observations:g} observations and kurtosis {kurtosis:.3f} "
+            "no Sharpe is certifiable: the kurtosis term grows as fast as the "
+            "evidence does")
+    disc = qb * qb - 4.0 * qa * qc
+    if disc < 0:
+        raise DeflatedSharpeMisuse(
+            "the moments admit no Sharpe that clears the threshold at this "
+            "length")
+    root = (-qb + math.sqrt(disc)) / (2.0 * qa)
+    if root <= threshold:
+        raise DeflatedSharpeMisuse(
+            "the only solution sits at or below the threshold, which no "
+            "track record certifies against itself")
+    return root
+
+
 def deflate(*, sharpe: float, observations: int, skewness: float,
             kurtosis: float, trials: int, trial_sr_variance: float,
             kurtosis_is_excess: bool) -> DeflatedSharpeResult:

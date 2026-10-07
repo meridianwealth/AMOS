@@ -801,3 +801,10 @@ ledger addenda 583–587):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **What does a forward score stand on, and did the engine even SEE the market that period?** | `adaptive_apex/testing/forward_exposure.py` — the paper store reduced to ONE point per BAR per leg (a T1 cycle snapshot is not an observation: ~46 a data day), the score annualised on the series' own calendar with n, se and lag-1 autocorrelation beside it, and every period classified ACTIVE / QUIET / WAITING / STALE / BLOCKED / STUCK, where only ACTIVE and QUIET are exposure; the period row's `exposure` and `running_score_basis` keys carry it. A strategy with "no trades" under a STALE, BLOCKED or STUCK period has not been QUIET, and no forward reader may learn that it was. The MC gate is `scripts/mc_forward_exposure.py` |
+
+*Dated addition, 2026-10-07 (append, not a table edit; ledger addendum
+614):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **Why did a strategy fail the MinTRL door, could more data have passed it, and may a bar or a P&L tail ever be excluded?** | `adaptive_apex/research/sufficiency_attribution.py` reads each judged row's door record as NEVER (holdout Sharpe at or below zero), SHORT or SUFFICIENT, states a SHORT cell's requirement as a CALENDAR multiple of its holdout, and names which route reaches it — more calendar or low-correlation breadth, never more bars of the same span (MinTRL's authors work it in years); `minimum_detectable_sharpe` in `adaptive_apex/research/deflated_sharpe.py` is MinTRL's exact inverse. Exclusion is `config/outlier_policy.yaml` (dated, provisional, in shadow) via `adaptive_apex/research/outlier_policy.py`: only an invalid print, by one neighbour rule; evaluated P&L is never winsorized or trimmed; a feature's winsorization level is declared there before the family is built. The MC gate is `scripts/mc_f18_statistical_policy.py` |

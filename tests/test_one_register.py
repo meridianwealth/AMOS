@@ -307,7 +307,13 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: four were folded in the SAME act, so each entered both sets at once and
 #: neither side of the ratchet moved. A logged-and-folded fault is invisible
 #: to this count; the FOLDED count below is what sees it.
-UNFOLDED_CL_BASELINE = 85   # RAISED 2026-10-07. **THIS LITERAL IS NOW
+UNFOLDED_CL_BASELINE = 80   # LOWERED 2026-10-07 by the L17 / F18 fold
+#: (addendum 614). MEASURED by `build_index()` at the moment of writing, not
+#: reasoned: 122 active CL issuances, 80 with no disposition — after L17's two
+#: folds (15, 97), L19's six (64, 67, 68, 70, 71, 73) and the logging of
+#: CL-120..122 and CL-128/129. Measured on the live tree, so it includes the
+#: peers' rows present at that instant; the agreement below (a)-(c) stands.
+#: ~~UNFOLDED_CL_BASELINE = 85~~   # RAISED 2026-10-07. **THIS LITERAL IS NOW
 #: THRASHING AND THE FIX IS A DECISION, NOT ANOTHER RAISE.** MEASURED at the
 #: moment of writing: 119 active CL issuances, 34 folded, 85 unfolded.
 #:
@@ -495,6 +501,8 @@ FOLDED_CL_IDS = frozenset({
     "111",    # L10 CR-GOV-READINGS (addendum 612)
     "08",     # L12 CR-FORWARD-EXPOSURE (addendum 613)
     "63",     # L12 CR-FORWARD-EXPOSURE (addendum 613)
+    "15",     # L17 CR-STAT-POLICY (addendum 614)
+    "97",     # L17 CR-STAT-POLICY (addendum 614)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

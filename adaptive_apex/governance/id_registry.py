@@ -782,6 +782,12 @@ CL_DISPOSITION: dict = {
     # vocabulary, and the live lifecycle's unfilled-entry transition (addendum 613).
     "08": "CR-FORWARD-EXPOSURE",
     "63": "CR-FORWARD-EXPOSURE",
+    # L17 / F18 — estate-wide statistical policy (addendum 614): MinTRL read in
+    # its invariant (calendar) unit with NEVER apart from SHORT (CL-15), and a
+    # dated outlier policy written before the model, in shadow (CL-97).
+    # CL-128 and CL-129 are LOGGED by this fold, not folded.
+    "15": "CR-STAT-POLICY",
+    "97": "CR-STAT-POLICY",
 }
 
 

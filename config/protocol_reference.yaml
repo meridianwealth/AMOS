@@ -230,7 +230,8 @@ items:
     what_present_means: >-
       an outlier policy exists, is written before the model, and every
       exclusion is logged with its rule.
-    modules: []
+    modules:
+      - adaptive_apex/research/outlier_policy.py
     exercise: null
     faults: [CL-97]
     note: >-
@@ -238,6 +239,13 @@ items:
       *outlier* and *winsor*, 2026-10-04). ABSENT and not previously logged
       as a fault — the first item the reference names that the fault log
       does not.
+      DATED CORRECTION 2026-10-07 (L17 / F18): the glob was over FILE NAMES;
+      the CONTENT held three bad-data rules in three units (quality_checks
+      R50, data_integrity R6Z, measure_strategy_metrics R8MAD), none written
+      as policy. The policy is now config/outlier_policy.yaml (dated, written
+      before any model reads it) with its owner module named above — BUILT
+      IN SHADOW: nothing running imports it, so this item still reads ABSENT
+      by reach, correctly, until a consumer is wired (HALT class 7).
 
   - id: P3.5
     category: "3 Sample Choice and Data"
@@ -246,10 +254,16 @@ items:
     what_present_means: >-
       where returns or features are winsorized, the level is fixed in config
       with a date before the first trial, never tuned on the result.
-    modules: []
+    modules:
+      - adaptive_apex/research/outlier_policy.py
     exercise: null
     faults: [CL-97]
-    note: same absence as P3.4; two items, one policy to write.
+    note: >-
+      same absence as P3.4; two items, one policy to write.
+      DATED CORRECTION 2026-10-07 (L17 / F18): written — config/
+      outlier_policy.yaml bans winsorizing evaluation P&L and requires a
+      dated per-family declaration before any feature is winsorized (none
+      is today); in shadow, as P3.4.
 
   # ---- 4  Cross-Validation ---------------------------------------------------
   - id: P4.1

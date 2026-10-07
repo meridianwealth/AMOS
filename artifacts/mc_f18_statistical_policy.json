@@ -1,0 +1,73 @@
+{
+ "seed": 20261007,
+ "reps": 600,
+ "invariants": {
+  "I1": {
+   "rates": {
+    "1": 0.4216666666666667,
+    "7": 0.4,
+    "26": 0.39
+   },
+   "spread": 0.031666666666666676,
+   "tolerance": 0.11404417597612812,
+   "holds": true,
+   "plant_rates": {
+    "1": 0.3983333333333333,
+    "7": 0.9816666666666667,
+    "26": 1.0
+   },
+   "plant_red": true
+  },
+  "I2": {
+   "rates": [
+    0.43166666666666664,
+    0.5883333333333334,
+    0.875
+   ],
+   "holds": true,
+   "plant_rates": [
+    0.045,
+    0.04,
+    0.05
+   ],
+   "plant_red": true
+  },
+  "I3": {
+   "simulated_rho0.3_M16": 0.415,
+   "formula_rho0.3_M16": 0.4,
+   "simulated_independent_M16": 0.9566666666666667,
+   "tolerance": 0.11378927893259541,
+   "cap_exact": true,
+   "holds": true,
+   "plant_red": true
+  },
+  "I4": {
+   "rule": {
+    "glitch_recall": 0.9796296296296296,
+    "real_flagged": 0.0,
+    "clean_per_10k": 0.0
+   },
+   "holds": true,
+   "plant_r8mad": {
+    "glitch_recall": 1.0,
+    "real_flagged": 0.9910913140311804,
+    "clean_per_10k": 336.3303363303363
+   },
+   "plant_red": true
+  },
+  "I5": {
+   "excluded_with_allowance": 0,
+   "excluded_without": 5,
+   "holds": true,
+   "plant_red": true
+  },
+  "I6": {
+   "raw_false_pass": 0.06333333333333334,
+   "symmetric_raw_false_pass": 0.03666666666666667,
+   "winsorized_false_pass": 0.4633333333333333,
+   "holds": true,
+   "plant_red": true
+  }
+ },
+ "verdict": "GREEN: 6 of 6 invariants hold; 6 of 6 plants ran and read RED"
+}
