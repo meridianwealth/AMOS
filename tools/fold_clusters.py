@@ -559,6 +559,28 @@ CLUSTERS = (
              "not a new kind of fault — which is itself worth saying in "
              "whatever addendum closes it.",
     ),
+    Cluster(
+        key="F26-ORDER-RACE-CLASSIFIER",
+        mechanism="`runtime/order_race_harness.py` `_classify` reads "
+                  "`venue.accepted_count >= 2` as DOUBLE_SEND, so a "
+                  "cancelled-UNFILLED entry followed by a re-entry — one "
+                  "position, never two — is graded the gravest live class; "
+                  "reachable only since L12 fixed F1 (73 exhaustive schedules "
+                  "moved STUCK->DOUBLE_SEND, every one at venue quantity <= one "
+                  "order)",
+        rows=("116",),
+        files=("adaptive_apex/runtime/order_race_harness.py",
+               "scripts/mc_order_races.py"),
+        tier=2,
+        note="**A CHECK REPAIR (R3): never in the same act as a build, and "
+             "never inside F23's build although it shares F23's harness "
+             "file** — the conflict graph sequences the two. The repair is "
+             "§46.3's route: DOUBLE_SEND should mean two orders that could "
+             "BOTH fill, i.e. venue quantity above one order or two orders "
+             "live at once; `artifacts/mc_order_races_l12.json` and the "
+             "decomposition in addendum 613 are the before. Logged by the L12 "
+             "session (F16).",
+    ),
 )
 
 
@@ -599,31 +621,21 @@ def coverage() -> dict:
 NOT_CONTENTION = (
     "MILESTONE_LEDGER.md", "open-items.md", "glossary.md",
     "strategy-run-order.md", "Strategy-Intake-Feasibility-Checklist.md",
-    Cluster(
-        key="F25-GOV-CITED-RULINGS",
-        mechanism="`config/system.yaml` + `runtime/economics.py` — two "
-                  "decision-path numbers (the edge-to-cost bar 2.0 and the "
-                  "haircut 0.5, with a future 0.75 gated on KC4) are "
-                  "attributed to `R-ECON-1` and `R-ECON-2`, and "
-                  "`ruling_register.by_id` returns NOTHING for either: no "
-                  "ledger entry, no register entry, no verbatim text",
-        rows=("115",),
-        files=("config/system.yaml",
-               "adaptive_apex/runtime/economics.py",
-               "adaptive_apex/runtime/config_resolution.py"),
-        tier=1,
-        note="**BLOCKED ON A RULING AND IT IS HUSSAIN'S, NOT ENGINEERING'S.** "
-             "The row's own Needs-a-ruling cell reads YES and names what is "
-             "owed: the VERBATIM TEXT of R-ECON-1 and R-ECON-2, so each can "
-             "be registered rather than paraphrased — a paraphrase being the "
-             "defect R-PS-1 produced. Do not design around it and do not "
-             "infer the text from the numbers it is supposed to justify; that "
-             "is backwards and it is how a cited ruling becomes decorative. "
-             "Logged by the F21 session as CL-115; same mechanism as CL-12, "
-             "which F21 folded into CR-GOV-READINGS, so this is that "
-             "mechanism RECURRING rather than a new kind of fault.",
-    ),
 )
+#: **A WHOLE `Cluster(...)` OBJECT WAS PASTED INSIDE THIS TUPLE** by a failed
+#: insertion on 2026-10-06 that reported success and landed in the wrong place;
+#: the real F25 entry was then added to `CLUSTERS` by a second edit without
+#: checking the first had not written anything. Removed 2026-10-07 on the `f2`
+#: session's report.
+#:
+#: **Nothing broke, and that is the point worth recording.** A `Cluster` object
+#: can never equal a filename string, so every membership test behaved
+#: correctly, `--check` stayed green and the whole suite passed. It was a
+#: SILENT corruption of a shared file — the same class this estate keeps
+#: naming: a clean result that is wrong beats a conflict only in appearance,
+#: because a conflict has a reader in the loop and this had none. It was found
+#: by a PEER READING THE FILE, which is the mechanism the orchestration
+#: simulation measured as the largest reducer of escaped defects.
 
 
 def row_modules(c: "Cluster") -> set:
