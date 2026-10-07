@@ -710,6 +710,9 @@ CPB_DISPOSITION: dict = {
 #: FOLDED_DONE here means built and verified with no register row owed —
 #: CL-89's alerts layer, closed from the outbox's first delivered digest.
 CL_DISPOSITION: dict = {
+    # L13 — the creation sweep's two stages, extracted and proved a
+    # no-op in both modes (addendum 618)
+    "19": "CR-SWEEP-STAGES",
     # L01 — the pilot's trade unit (addendum 580)
     "37": "CR-PILOT-TRADE-UNIT",
     "38": "CR-PILOT-TRADE-UNIT",
@@ -788,6 +791,38 @@ CL_DISPOSITION: dict = {
     # CL-128 and CL-129 are LOGGED by this fold, not folded.
     "15": "CR-STAT-POLICY",
     "97": "CR-STAT-POLICY",
+    # L19 / F23 — the live order path: refusals classified and never resent,
+    # every order event journaled write-ahead, the Kraken venue contract and
+    # the picture repaired toward the venue, the venue's mode / clock /
+    # dead-man, the precision gate's stopping coefficient; CL-64's triangle
+    # run before the build (addendum 615). CL-120..122 are LOGGED, not folded.
+    "64": "CR-LIVE-ORDER-PATH",
+    "67": "CR-LIVE-ORDER-PATH",
+    "68": "CR-LIVE-ORDER-PATH",
+    "70": "CR-LIVE-ORDER-PATH",
+    "71": "CR-LIVE-ORDER-PATH",
+    "73": "CR-LIVE-ORDER-PATH",
+    # L14 / F20 - a check must be able to answer its own question (addendum of
+    # 2026-10-07): the weekly pool proof read a concurrent append as a leak
+    # (CL-88), the checker's own questions were never asked whether they can
+    # come out the other way (CL-20), and four batch-station questions read
+    # GREEN on a file's existence (CL-119, open on L14). CL-84, CL-90/91 and
+    # CL-92 attach to the rows that had already fixed them. CL-118 is logged,
+    # not folded: a different mechanism (unseeded spawn ids).
+    "20": "CR-CHECK-CAN-ANSWER",
+    "88": "CR-CHECK-CAN-ANSWER",
+    "119": "CR-CHECK-CAN-ANSWER",
+    "84": "HC-STALE-INPUT",
+    "90": "HC-HARNESS-REPAIR",
+    "91": "HC-HARNESS-REPAIR",
+    "92": "HC-ARCH-DRIFT",
+    # L18 / F11 — the regime modules re-measured from their own code; the
+    # forecaster loses to climatology, its monitor gains a recording caller,
+    # the nested station returns a record (addendum 616). CL-123 is LOGGED,
+    # not folded; the station's call site is L21, blocked on F19.
+    "04": "CR-REGIME-REACH",
+    "05": "CR-REGIME-REACH",
+    "52": "CR-REGIME-REACH",
 }
 
 

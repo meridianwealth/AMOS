@@ -307,7 +307,37 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: four were folded in the SAME act, so each entered both sets at once and
 #: neither side of the ratchet moved. A logged-and-folded fault is invisible
 #: to this count; the FOLDED count below is what sees it.
-UNFOLDED_CL_BASELINE = 80   # LOWERED 2026-10-07 by the L17 / F18 fold
+UNFOLDED_CL_BASELINE = 72   # LOWERED 2026-10-07 by the L13 / F19 fold
+#: (addendum 618): CL-19 folded as `CR-SWEEP-STAGES`, so the unfolded set
+#: falls by one and no fault was logged by this act. MEASURED, not reasoned:
+#: `build_index()` after the disposition landed reports 125 active CL
+#: issuances, 53 carrying a disposition, 72 without. Two findings this
+#: cluster recorded belong to other clusters and were deliberately NOT
+#: logged as faults here — `tools/id_namespace.py` not declaring the `L`
+#: label space, and `main()` resting 20 lines above `HC.structure`'s a
+#: priori 200 — so neither moves this count.
+#:
+#: The previous occupant, kept because the file is append-only:
+#: ~~UNFOLDED_CL_BASELINE = 73~~   # RAISED 2026-10-07 by the L14 / F20 fold
+#: (addendum 617): CL-20, CL-84, CL-88, CL-90, CL-91 and CL-92 were already
+#: counted OUT by the L18 session's measurement above (it read the L14
+#: dispositions on disk before this fold landed). This act LOGGED two faults:
+#: CL-119 (`_batch_station` GREEN on a file's existence) logged and folded in
+#: the same act, so it enters neither side; CL-118 (the re-judge's unseeded
+#: spawn ids) logged UNFOLDED — a different mechanism, named on L14, its own
+#: act — so the set rises by one. MEASURED, not reasoned: `build_index()`
+#: reports 125 active CL issuances, 52 carrying a disposition, 73 without.
+#:
+#: The previous occupant, kept because the file is append-only:
+#: ~~UNFOLDED_CL_BASELINE = 72~~   # LOWERED 2026-10-07 by the L18 / F11 fold
+#: (addendum 616). MEASURED by `build_index()` at the moment of writing: 123
+#: active CL issuances, 51 with a disposition, 72 without. The arithmetic, so
+#: a reader can check it rather than trust it: 80 (L17's measurement below)
+#: minus a1's six L14 folds on disk (20, 84, 88, 90, 91, 92) minus F11's three
+#: (04, 05, 52) plus F11's one logged fault (CL-123) = 72. a1's CL-118/119 are
+#: not yet in the log at this instant; both carry dispositions, so their
+#: landing leaves this count unchanged.
+#: ~~UNFOLDED_CL_BASELINE = 80~~   # LOWERED 2026-10-07 by the L17 / F18 fold
 #: (addendum 614). MEASURED by `build_index()` at the moment of writing, not
 #: reasoned: 122 active CL issuances, 80 with no disposition — after L17's two
 #: folds (15, 97), L19's six (64, 67, 68, 70, 71, 73) and the logging of
@@ -467,6 +497,7 @@ UNFOLDED_CL_BASELINE = 80   # LOWERED 2026-10-07 by the L17 / F18 fold
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "19",     # L13 CR-SWEEP-STAGES (addendum 618)
     "22",     # L09 CR-SCREEN-CORE (addendum 609)
     "36",     # L05 CR-DOOR-SELF-STATING (addendum 589)
     "37",     # L01 CR-PILOT-TRADE-UNIT (addendum 580)
@@ -501,8 +532,24 @@ FOLDED_CL_IDS = frozenset({
     "111",    # L10 CR-GOV-READINGS (addendum 612)
     "08",     # L12 CR-FORWARD-EXPOSURE (addendum 613)
     "63",     # L12 CR-FORWARD-EXPOSURE (addendum 613)
+    "64",     # L19 CR-LIVE-ORDER-PATH (addendum 615)
+    "67",     # L19 CR-LIVE-ORDER-PATH (addendum 615)
+    "68",     # L19 CR-LIVE-ORDER-PATH (addendum 615)
+    "70",     # L19 CR-LIVE-ORDER-PATH (addendum 615)
+    "71",     # L19 CR-LIVE-ORDER-PATH (addendum 615)
+    "73",     # L19 CR-LIVE-ORDER-PATH (addendum 615)
     "15",     # L17 CR-STAT-POLICY (addendum 614)
     "97",     # L17 CR-STAT-POLICY (addendum 614)
+    "20",     # L14 CR-CHECK-CAN-ANSWER (addendum of 2026-10-07)
+    "88",     # L14 CR-CHECK-CAN-ANSWER
+    "119",    # L14 CR-CHECK-CAN-ANSWER (logged and folded in the same act)
+    "84",     # I03 HC-STALE-INPUT - attached by the F20 fold
+    "90",     # I49 HC-HARNESS-REPAIR - attached by the F20 fold
+    "91",     # I49 HC-HARNESS-REPAIR - attached by the F20 fold
+    "92",     # I51 HC-ARCH-DRIFT - attached by the F20 fold
+    "04",     # L18 CR-REGIME-REACH (addendum 616)
+    "05",     # L18 CR-REGIME-REACH (addendum 616)
+    "52",     # L18 CR-REGIME-REACH (addendum 616)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

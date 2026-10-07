@@ -48,6 +48,8 @@ import sys
 REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
+from typing import (Any, Dict, List, NamedTuple, Optional,    # noqa: E402
+                    Tuple)                                    # noqa: E402
 import yaml                                                   # noqa: E402
 
 import scripts.run_specifications as rs                       # noqa: E402
@@ -1276,580 +1278,19 @@ def main() -> None:
                 continue
             spec = queues[cls][idx[cls]]
             idx[cls] += 1
-            sym = spec["symbol"]
-            hunt_iv = spec.get("_iv", "1d")
-            # CP-VENDOR-4: the key carries the VENDOR.
-            #
-            # It was `sym` at 1d and `sym@interval` otherwise, and the
-            # missing dimension was never the interval — addendum 409
-            # corrected that. It is the vendor: a Binance -> Kraken
-            # fallback cannot read a vendorless key, because it cannot
-            # tell "try the other one" from "already tried both", and a
-            # success on the second vendor cannot clear the first's mark.
-            #
-            # The bare `sym` form at 1d looked symbol-shaped only because
-            # there has only ever been one daily vendor.
-            #
-            # **Backward compatible by construction**: every reader of
-            # this key takes `split("@")[0]` for the symbol
-            # (`research/cost_sensitivity.py`,
-            # `scripts/mc_tiered_cost_pass_rate.py`,
-            # `scripts/measure_creation_funnel_by_gate.py`), so a third
-            # part changes nothing for them. Checked before changing it.
-            try:
-                from adaptive_apex.data_vendors.routing import (
-                    refusal_key, vendor_for_symbol)
-                iv_key = refusal_key(sym, hunt_iv,
-                                     vendor_for_symbol(sym, hunt_iv))
-            except Exception:
-                # An unrouted combination must not stop the cell. The key
-                # names the gap rather than silently dropping the vendor
-                # dimension, so the row is still distinguishable.
-                iv_key = f"{sym}@{hunt_iv}@UNROUTED"
-            # `G09 CP-FABRIC-COST` (2026-10-02): the fabric publishes a
-            # per-instrument cost block and creation reads it. The flat
-            # per-class constant was never laziness — it was *"the only thing
-            # that can price a 120-row universe against a 10-row registry"*
-            # (`prospecting/cost_coverage.py`). Coverage is now 105 of 120, so
-            # the constant becomes the declared FALLBACK rather than the answer.
-            #
-            # Measured over those 105: the all-in round trip runs 160.24 to
-            # 13,373.70 bps and **every one is DEARER than the 160 bps
-            # constant**, because `CLASS_COST["crypto"]` is `2 x 80` — fee only,
-            # with no spread term at all.
-            # `G34 CP-SYMBOL-NS` (2026-10-03): the block is resolved across
-            # TWO namespaces. This loop hunts the DATA-VENDOR spelling
-            # (`ACA-USD.CC`) and every published block keys on the VENUE's own
-            # symbol (`ACA-USD`), so a direct `.get(sym)` found 38 of the 148
-            # published blocks and missed 110. **No suffix is stripped**: the
-            # translation is READ from this entry's own operator-ruled
-            # `trade_via`, and the venue it names is CHECKED against the
-            # block's. See `cost_coverage.resolve_block_for_symbol`.
-            from adaptive_apex.prospecting.cost_coverage import (
-                resolve_block_for_symbol)
-            _route = resolve_block_for_symbol(
-                cost_blocks_for(run_on), symbol=sym,
-                trade_via=spec.get("trade_via"))
-            _blk = _route.block
-            # **THE LOADER'S OWN FAILURE, READ RATHER THAN INFERRED
-            # (addendum 549).** `cost_blocks_error` was written so a caller
-            # could not read the sentinel as an instrument, and until this
-            # date NOTHING CALLED IT. So when the loader died the fallback
-            # basis said *"no cost block published for <sym>"* — true of the
-            # map in hand and false about the world, since 148 blocks were
-            # published and the loader had crashed before reading them. **A
-            # per-class fallback that cannot say WHY is indistinguishable
-            # from the feature being absent**, which is the exact sentence
-            # the `except` in `cost_blocks_for` carries about the last time
-            # this happened. Named here so the next loader failure is one
-            # grep away instead of one build away.
-            _loader_error = cost_blocks_error(run_on)
-            if _blk is not None and _blk.get("round_trip") is not None:
-                cost = float(_blk["round_trip"])
-                cost_source = _blk["source"]
-                cost_basis = _blk["basis"]
-            else:
-                cost = CLASS_COST.get(cls, DEFAULT_COST)
-                cost_source = "class_interim"
-                if _loader_error:
-                    # A DISTINCT source, because "no block for this symbol"
-                    # and "no blocks for anything" are different facts and
-                    # only one of them is about this instrument. Kept as a
-                    # REFINEMENT of the declared fallback rather than a
-                    # ternary, so `test_the_FALLBACK_is_declared_and_names_
-                    # itself_as_not_a_measurement`'s pin on the literal
-                    # assignment still holds — the check is right and does
-                    # not move for this build (R3).
-                    cost_source = "class_interim_loader_failed"
-                    _why = (f"THE COST BLOCK LOADER FAILED and no block could "
-                            f"be read for ANY instrument: {_loader_error}")
-                elif _blk is not None:
-                    _why = (_blk.get("reason")
-                            or f"no cost block published for {sym}")
-                else:
-                    # `G34`: the ROUTE's own reason, which names what was
-                    # tried — the symbol, the declared trade route, or the
-                    # venue contradiction that was refused. The old sentence
-                    # said only "no cost block published for <sym>" and could
-                    # not tell a missing block from a refused one.
-                    _why = _route.reason
-                cost_basis = (
-                    f"declared per-class interim {cost*1e4:.0f}bps for class "
-                    f"{cls!r} — NOT a measurement of this instrument. " + _why)
-            _cost_band = None
-            if _blk is not None:
-                from adaptive_apex.prospecting.cost_coverage import (
-                    band_from_block)
-                _cost_band = band_from_block(_blk)
-            screening_note = str(spec.get("screening", "")) + \
-                ("; trade route: " + str(spec.get("trade_via", ""))
-                 if spec.get("trade_via") else "") + \
-                ("; RESEARCH-ONLY: " + str(spec.get("nearest_halal", ""))
-                 if cls == "research_only" else "")
-            try:
-                # In continuous mode the cache refreshes when its last
-                # bar is older than the wall-clock day — clock use is
-                # ORCHESTRATION (when to ask the vendor), never a
-                # decision input: every trial below is dated by the
-                # DATA's own last bar, deterministically.
-                refresh = False
-                if args.continuous:
-                    import datetime as _dt
-                    cached = get_bars(spec, interval=hunt_iv,
-                                      fetched_on=run_on)
-                    today = _dt.date.today().isoformat()
-                    refresh = cached and cached[-1][0][:10] < today
-                series = get_bars(spec, interval=hunt_iv,
-                                  fetched_on=run_on, refresh=refresh)
-            except IntradayUnavailable as exc:
-                mark(iv_key, f"vendor-blocked: {str(exc)[:90]}",
-                     refusal=_refusal_row(exc, sym, hunt_iv))
+            cell_ctx = prepare_instrument(
+                spec, cls=cls, args=args, run_on=run_on, hunt_ivs=hunt_ivs)
+            if cell_ctx is None:
                 continue
-            except Exception as exc:
-                # The MESSAGE, not just the class name. Until 2026-09-24 this
-                # recorded `type(exc).__name__` alone, so 18,047 intraday
-                # refusals read "no data: HTTPError" and carried no
-                # diagnosable reason — one line below a handler that keeps
-                # the status (ledger addendum 383). An HTTPError's str()
-                # carries its code, and the code is what distinguishes a
-                # PERMANENT absence (404: no data at this interval) from a
-                # TRANSIENT one (429: we asked too fast). That distinction
-                # must exist before anything records an availability verdict,
-                # or a rate limit becomes a permanent blacklist.
-                mark(iv_key, f"no data: {type(exc).__name__}: {str(exc)[:90]}",
-                     refusal=_refusal_row(exc, sym, hunt_iv))
-                continue
-            if sym in TRUNCATE:
-                series = [(d, p) for d, p in series
-                          if d >= TRUNCATE[sym]]
-            # `X18 / R7` (2026-10-02, addendum 493): the floor is now
-            # INTERVAL-AWARE and carries the SAME DURATION the daily floor
-            # always meant — 252 + 252 trading days. The bare 504 admitted
-            # 5.25 days of 15-minute history, which is why 98.1% of intraday
-            # cells died on DATA after passing this gate.
-            floor = hunt_floor_bars(hunt_iv)
-            if len(series) < floor:
-                mark(iv_key, f"gate: {len(series)} bars < {floor} "
-                             f"({hunt_iv} floor, same duration as 504 daily)")
-                continue
-            # Series-quality gate (addendum 226): the sentinel's stale /
-            # identity checks, applied where the HUNT reads the same
-            # cache — 91 of 353 cached series were dead-token history
-            # and 15 fresh ones tracked the wrong asset (JUP/ARB class);
-            # trials on those series measure nothing about the listed
-            # instrument. Reference snapshot is edge-fetched; absent, the
-            # identity half is a named gap and only staleness gates.
-            from adaptive_apex.prospecting.sentinel import (
-                IDENTITY_MAX_RATIO, STALE_MAX_AGE_DAYS, _age_days)
-            _age = _age_days(series[-1][0], run_on)
-            if _age is not None and _age > STALE_MAX_AGE_DAYS:
-                mark(iv_key, f"gate: stale series — last bar "
-                             f"{series[-1][0]} is {_age}d old "
-                             f"(dead/wrong-entity vendor data)")
-                continue
-            _ref = _reference_prices().get(f"{sym.split('.')[0]}")
-            if _ref and series[-1][1] and series[-1][1] > 0:
-                import math as _math
-                _ratio = abs(_math.log(series[-1][1] / _ref))
-                if _ratio > _math.log(IDENTITY_MAX_RATIO):
-                    mark(iv_key, f"gate: identity mismatch — cached "
-                                 f"{series[-1][1]:.6g} vs venue "
-                                 f"{_ref:.6g} "
-                                 f"({_math.exp(_ratio):.0f}x apart): "
-                                 "probable ticker collision")
-                    continue
-            labels = filtered_labels(
-                [{"ts": d, "close": p} for d, p in series])
-            if not labels:
-                mark(iv_key, "gate: no labels")
-                continue
-            # C10 (item 14 S2): the ruled data gate's verdict RECORDED
-            # beside the loop's own gates above — it changes no verdict
-            # here (its tradeable=None is a hard fail by design, and the
-            # loop has already ruled on these series). The record feeds
-            # the fabric's hand_off rows and the feasibility feedback.
-            _GATE_RECORDS[iv_key] = cf.data_gate_record(
-                instrument=iv_key,
-                dated_closes=dict(series), bar_size=hunt_iv,
-                provenance=(f"vendor cache via get_bars(interval={hunt_iv}, "
-                            f"fetched_on={run_on}); adjusted closes"
-                            + (f"; truncated at {TRUNCATE[sym]}"
-                               if sym in TRUNCATE else "")),
-                tradeable=(False if cls == "research_only" else True),
-                regime_labels=labels,
-                family_trips_per_bar=min(TURNOVER.values()),
-                minimum_trades_per_cell=MIN_TRADES,
-                minimum_trades_provenance=MIN_TRADES_BASIS)
-            _GATE_RECORDS[iv_key]["tradeable_basis"] = (
-                "membership under a tradeable class of the operator's "
-                "hand-ruled universe file (research_only -> False)")
-            _GATE_RECORDS[iv_key]["turnover_basis"] = (
-                "the most demanding family turnover prior, so can_test is "
-                "the conservative reading across families")
-            try:      # written per instrument: the fabric's hand_off rows
-                STATE.mkdir(parents=True, exist_ok=True)   # read it mid-sweep
-                (STATE / "bg_data_gate.json").write_text(
-                    json.dumps({"run_on": run_on, "records": _GATE_RECORDS},
-                               indent=1, sort_keys=True), encoding="utf-8")
-            except Exception:
-                pass
-
-            data_date = series[-1][0]
-            cell_run_on = data_date if args.continuous else run_on
-            for eff_name, family in EFFECTS:
-                tier = ("known_unknown"
-                        if (eff_name == "faber_sma" or eff_name in KU_HYPS)
-                        else "known_known")
-                base = (f"{sym}|{eff_name}" if hunt_iv == "1d"
-                        else f"{sym}|{eff_name}|@{hunt_iv}")
-                cell = (f"{base}|{data_date}" if args.continuous
-                        else base)
-                if args.continuous:
-                    # A cell re-runs ONLY when its data has genuinely
-                    # advanced past every date already asked — including
-                    # the first sweep's undated legacy cells, which are
-                    # SEEDED at the current data date on first sight
-                    # rather than re-asked. Same data = same question =
-                    # the register rule: never search the same
-                    # instrument over and over. (Defect caught by the
-                    # monitor 2026-08-30: a weekend pass duplicated the
-                    # AMD verdicts to twelve decimals; addendum 141.)
-                    prior = [d for d in done
-                             if d == base or d.startswith(base + "|")]
-                    dated = sorted(d.rsplit("|", 1)[1] for d in prior
-                                   if "|" in d[len(base):] and
-                                   d != base)
-                    if base in done and not dated:
-                        mark(cell, "seeded: legacy cell credited at "
-                                   "this data date, not re-asked")
-                        done.add(cell)
-                        continue
-                    if dated and not needs_reask(
-                            dated, [d for d, _ in series], reask_floor):
-                        continue    # same question until the data has
-                        # moved by >= reask_min_new_bars (hunt config)
-                if cell in done:
-                    continue
-                _arm = ha.arm_of(sym, hunt_iv)
-                _qkey = (eff_name, _bucket_of.get(sym, "unbucketed"))
-                _is_quota = _qkey in _quota_pending
-                if (not _is_quota
-                        and _run_by_arm.get(_arm, 0) >= _cap_by_arm.get(_arm, 10 ** 9)):
-                    _deferred_by_arm[_arm] = _deferred_by_arm.get(_arm, 0) + 1
-                    continue          # deferred, NOT marked: next pass
-                _run_by_arm[_arm] = _run_by_arm.get(_arm, 0) + 1
-                if _is_quota:
-                    _quota_pending.discard(_qkey)
-                    _quota_spent.append(list(_qkey))
-                cells_run += 1
-                # Item 5: the expectation, ON DISK before the cell's first
-                # computation. Refused-by-the-ledger or failed writes are
-                # logged and the cell runs unpredicted — never skipped.
-                if _PRED_SEAM is not None:
-                    try:
-                        _PRED_SEAM.register(
-                            cell=cell, effect=eff_name, family=family, sym=sym,
-                            iv=hunt_iv, tier=tier, run_on=cell_run_on)
-                    except Exception as exc:
-                        log(f"  prediction register failed for {cell}: "
-                            f"{type(exc).__name__}: {exc}")
-                candidate = rs.GRIDS[family][1]
-                net = rs.single_returns({sym: series}, family, candidate,
-                                        cost)
-                dated = [(series[i][0], net[i - rs.WARMUP])
-                         for i in range(rs.WARMUP, len(series))]
-                dated = [(d, r) for d, r in dated if d in labels]
-                dev_n = boundary_for_dated(dated).index
-                # positions ONCE per cell: turnover and per-trip capture
-                # are MEASURED on this instrument at this interval, not
-                # read from a global constant (addendum 162's toll rule)
-                fn = rs.SINGLE[family]
-                pos, posmap, flips = 0, {}, 0
-                for i in range(rs.WARMUP, len(series)):
-                    nxt = fn(series, i, candidate, pos)
-                    if nxt != pos:
-                        flips += 1
-                    pos = nxt
-                    posmap[i] = pos
-                trips_bar = (flips / len(posmap)) if posmap else 0.0
-                trips_bar = trips_bar or TURNOVER.get(family, 0.02)
-                min_trades, min_trades_basis = min_trades_for(family)
-                need = window_bars_for(minimum_trades=min_trades,
-                                       trips_per_bar=trips_bar)
-                if need > dev_n:
-                    mark(cell, "infeasible window ex ante", tier=tier, family=family)
-                    continue
-                bpy = BARS_PER_YEAR[hunt_iv]
-                trips_yr = trips_bar / 2 * bpy
-                if max_trips_yr and trips_yr > float(max_trips_yr):
-                    mark(cell, f"hunt-config: {trips_yr:.0f} trips/yr "
-                               f"over the {max_trips_yr} cap",
-                         tier=tier, family=family)
-                    continue
-                # the toll gate: dev GROSS capture per round trip must
-                # clear the registry round-trip cost x the ruled multiple
-                iidx = {d: i for i, (d, _) in enumerate(series)}
-                gross_dev = 0.0
-                for d, _ in dated[:dev_n]:
-                    i = iidx[d]
-                    if i > rs.WARMUP and posmap.get(i - 1):
-                        gross_dev += math.log(series[i][1]
-                                              / series[i - 1][1])
-                trips_dev = max(trips_bar * max(dev_n, 1) / 2, 1e-9)
-                capture_per_trip = gross_dev / trips_dev
-                # `G09` / R6's THIRD VERDICT (2026-10-02). Where the
-                # instrument's cost carries a measured WIDTH, a capture that
-                # sits INSIDE the cost band is NOT a failure — it is a cell
-                # whose answer depends on which figure inside the band is true.
-                # It PARKS as NOT SURE, which is a different record from "too
-                # dear", because a refusal is evidence about the cell and NOT
-                # SURE is evidence about what we can measure.
-                #
-                # **THE TRIAL STILL COUNTS.** This gate compares the EDGE to
-                # the cost, and `scripts/break_cost_screen_selection.py`
-                # measured that dividing the multiple-testing hurdle by the
-                # survivors of such a comparison inflates FWER to 0.1865
-                # against alpha 0.05 (0.3380 at a 10% keep rate).
-                # `CostVerdict.counts_as_trial` is unconditionally True and
-                # this branch does nothing to route around it: the cell is
-                # marked and skipped exactly as a toll-gate refusal is, so it
-                # stays in the candidate count either way.
-                if _cost_band is not None:
-                    from adaptive_apex.research.cost_abstain import cost_verdict
-                    _cv = cost_verdict(edge_bps=capture_per_trip * 1e4,
-                                       band=_cost_band)
-                    if _cv.not_sure:
-                        mark(cell,
-                             f"cost abstain (R6 NOT SURE): "
-                             f"{capture_per_trip*1e4:.1f}bps/trip is INSIDE "
-                             f"the cost band "
-                             f"[{_cv.best_case_bps:.1f}, "
-                             f"{_cv.worst_case_bps:.1f}]bps "
-                             f"({cost_source}) — parked, trial COUNTS",
-                             tier=tier, family=family)
-                        continue
-                if capture_per_trip < toll_multiple * cost:
-                    mark(cell, f"toll gate: {capture_per_trip*1e4:.1f}bps"
-                               f"/trip < {toll_multiple:.1f}x cost "
-                               f"{cost*1e4:.0f}bps ({cost_source})",
-                         tier=tier, family=family)
-                    continue
-
-                # screen (registered, then computed; idempotent)
-                use_run_on = cell_run_on if args.continuous else run_on
-                if eff_name == "faber_sma":
-                    srec = ScreenRecord(
-                        instrument=f"{sym} {hunt_iv}",
-                        position="close > SMA(200)",
-                        window_bars=200, direction="positive",
-                        shape="ma_cross", tier="known_unknown",
-                        hypothesis=FABER_HYP)
-                elif eff_name in KU_HYPS:
-                    ku_shape, ku_window, ku_hyp = KU_HYPS[eff_name]
-                    srec = ScreenRecord(
-                        instrument=f"{sym} {hunt_iv}",
-                        position=E_FIELDS[family]["E9_entry"],
-                        window_bars=ku_window, direction="positive",
-                        shape=ku_shape, tier="known_unknown",
-                        hypothesis=ku_hyp)
-                else:
-                    effect = known_knowns.by_name(eff_name)
-                    srec = ScreenRecord(
-                        instrument=f"{sym} {hunt_iv}",
-                        position=E_FIELDS[family]["E9_entry"],
-                        window_bars=int(candidate.get("N")
-                                        or candidate.get("n")
-                                        or candidate.get("d") or 1),
-                        direction="positive", shape=effect.shape,
-                        tier="known_known", effect=effect.name)
-                probe = (f"SCREEN-{srec.instrument}-{srec.shape}-"
-                         f"{use_run_on}-01").upper()
-                if probe in pool_ids:
-                    row = next(t for t in read(POOL)
-                               if t.trial_id == probe)
-                    present = "edge present" in (row.result_summary or "")
-                else:
-                    trial = open_screen(POOL, srec, date=use_run_on)
-                    pool_ids.add(trial.trial_id)
-                    on_r, off_r = [], []
-                    # posmap and iidx already computed for this cell's
-                    # toll gate — one position pass per cell, reused
-                    for d, _ in dated[:dev_n]:
-                        i = iidx[d]
-                        if i <= rs.WARMUP:
-                            continue
-                        r = math.log(series[i][1] / series[i - 1][1])
-                        (on_r if posmap.get(i - 1) else off_r).append(r)
-                    if len(on_r) < 2 or len(off_r) < 2:
-                        present = False
-                        result = "undecidable: one side has no sample"
-                    else:
-                        m_on = sum(on_r) / len(on_r)
-                        m_off = sum(off_r) / len(off_r)
-                        present = m_on > m_off
-                        result = (f"{'edge present' if present else 'edge absent'}: "
-                                  f"on {m_on*1e4:.2f} vs off "
-                                  f"{m_off*1e4:.2f} bps/day, dev only")
-                    resolve(POOL, trial.trial_id, result_summary=result,
-                            date=use_run_on)
-                if not present:
-                    mark(cell, "screen: absent", tier=tier, family=family)
-                    continue
-
-                sid = f"S-BG-{n_next:04d}"
-                n_next += 1
-                # ~~a second `tier = (...)` derivation, identical to the one at
-                # the top of this loop body~~ — STRUCK 2026-10-06 (L07
-                # `CR-SPAWN-PROVENANCE`). `eff_name` is bound only by this
-                # loop's own `for`, so re-deriving it here was provably a
-                # no-op; the tier rule was written out five times and this was
-                # one of them.
-                shape = srec.shape
-                # L07 `CR-SPAWN-PROVENANCE` (faults CL-80, CL-81). THE SCREEN
-                # RECORD OWNS THIS STRATEGY'S PROVENANCE — it was built from
-                # `KU_HYPS` / `known_knowns` a few lines above and already
-                # carries the right tier and the family's OWN hypothesis.
-                # Before this, the call passed `origin="mechanism-cited"` for
-                # every family and Faber's hypothesis for every known-unknown,
-                # so 38,540 of 38,540 frozen records read `tier known_known`
-                # and 23,406 cited a moving-average paper — 13,924 of those on
-                # shapes that are not `ma_cross`.
-                #
-                # WHY THE ORIGIN AND NOT THE TIER: `R-CL-05` (ledger addendum
-                # 111) rules that *"the tier is DERIVED and cannot be
-                # supplied ... A caller who could pass `tier=` would upgrade
-                # its own deflation hurdle; the parameter does not exist, and a
-                # test pins the signature."* So what the caller owes is a
-                # TRUTHFUL ORIGIN, which is the rule's own input. `lab-found`
-                # with a stated mechanism derives `known_unknown`, which is
-                # what all three correct owners already say.
-                #
-                # THE DIRECTION IS WHY THIS IS ENGINEERING'S: `known_known`
-                # carries 0.50 of the research budget against `known_unknown`'s
-                # 0.35 (`tier_budget.OPENING_SPLIT`), so the old literal was
-                # claiming the MORE favourable tier. Correcting it is
-                # self-penalising, the opposite of the gaming R-CL-05 guards
-                # against.
-                origin = ("mechanism-cited" if srec.tier == "known_known"
-                          else "lab-found")
-                # `ScreenRecord.hypothesis` is REQUIRED for a known_unknown and
-                # blank for a known_known, whose inventory effect carries the
-                # citation instead.
-                basis = (srec.hypothesis
-                         or known_knowns.by_name(eff_name).citation)
-                strategy = spawn(
-                    POOL, strategy_id=sid, spawned_on=use_run_on, shape=shape,
-                    convention_cutoff="2026-08-25", instrument=sym,
-                    bar_size=hunt_iv, origin=origin,
-                    origin_reference=(f"background sweep; screen {probe}; "
-                                      + basis),
-                    mechanism_stated=True,
-                    e_fields={**E_COMMON, **E_FIELDS[family]})
-                pool_ids.add(sid)
-
-                in_sample = dated[:dev_n]
-                plabels = {d: labels[d] for d, _ in in_sample}
-                trips = trips_bar          # measured on THIS cell
-                outcome = None
-                for attempt in ("apriori", "measured"):
-                    try:
-                        pilot = run_pilot(
-                            POOL, strategy=strategy,
-                            in_sample_returns=[r for _, r in in_sample],
-                            holdout_start_index=dev_n,
-                            minimum_trades=min_trades,
-                            minimum_trades_provenance=min_trades_basis,
-                            trips_per_bar=trips, regime_labels=plabels,
-                            run_on=use_run_on)
-                    except PilotRefused as exc:
-                        resolve(POOL, strategy.strategy_id,
-                                result_summary=f"pilot REFUSED: {exc}"[:400],
-                                date=run_on)
-                        outcome = "refused"
-                        break
-                    if pilot.outcome == "continue":
-                        resolve(POOL, strategy.strategy_id,
-                                result_summary=("pilot continue: "
-                                                + pilot.reason)[:400],
-                                date=run_on)
-                        outcome = "continue"
-                        trips = pilot.completed_trades / pilot.window_bars
-                        break
-                    if (attempt == "measured"
-                            or pilot.regimes_spanned < 2
-                            or pilot.completed_trades == 0):
-                        resolve(POOL, strategy.strategy_id,
-                                result_summary=("pilot kill: "
-                                                + pilot.reason
-                                                + ". PARKS.")[:400],
-                                date=run_on)
-                        outcome = "killed"
-                        break
-                    measured = pilot.completed_trades / pilot.window_bars
-                    resolve(POOL, strategy.strategy_id,
-                            result_summary=(f"pilot kill: {pilot.reason}."
-                                            f" measured respawn "
-                                            f"{measured:.5f}")[:400],
-                            date=run_on)
-                    sid2 = f"S-BG-{n_next:04d}"
-                    n_next += 1
-                    strategy = respawn(
-                        POOL, predecessor=strategy, new_strategy_id=sid2,
-                        spawned_on=run_on,
-                        origin_reference=(strategy.origin_reference
-                                          + f"; measured respawn "
-                                            f"{measured:.5f}"))
-                    pool_ids.add(sid2)
-                    trips = measured
-                if outcome != "continue":
-                    mark(cell, f"pilot: {outcome}", tier=tier, family=family)
-                    continue
-
-                # I27 HC-FREEZE (2026-10-03, R-7): the health checker's
-                # freeze board is read before the judge. Fail-open — an
-                # absent, unreadable or stale board freezes nothing; a
-                # freeze on spawn_and_judge skips THIS cell's judgement,
-                # recorded, and the loop continues.
-                try:
-                    from adaptive_apex.health.freeze_board import frozen, record_refusal
-                    _frz, _why = frozen("spawn_and_judge", health_root=str(REPO / "data" / "health"), today=use_run_on)
-                except Exception as _exc:                       # noqa: BLE001
-                    _frz, _why = False, f"freeze board unreadable ({_exc}); fail-open"
-                if _frz:
-                    log(f"  [{sym}|{eff_name}] {_why}")
-                    record_refusal("spawn_and_judge", "CREATION LOOP", _why, use_run_on,
-                                   detail=f"{strategy.strategy_id} not judged",
-                                   health_root=str(REPO / "data" / "health"))
-                    mark(cell, "frozen: judge skipped (health freeze board)",
-                         tier=tier, family=family)
-                    continue
-                log(f"  [{sym}|{eff_name}] pilot survivor "
-                    f"{strategy.strategy_id} — judging")
-                final, row = judge_survivor(
-                    strategy.strategy_id, family, sym, series, labels,
-                    cost, trips, candidate, use_run_on, pool_ids,
-                    screening_note, interval=hunt_iv,
-                    bars_per_year=BARS_PER_YEAR[hunt_iv],
-                    capture_per_trip_bps=capture_per_trip * 1e4,
-                    cost_basis=cost_basis)
-                mark(cell, f"judged: {row['judgement']}"
-                           + (" FINAL PASS" if final else ""),
-                     tier=tier, family=family, judged=row)
-                if not final:
-                    STATE.mkdir(parents=True, exist_ok=True)
-                    with FAILURES.open("a", encoding="utf-8") as fh:
-                        fh.write(json.dumps(row, ensure_ascii=False)
-                                 + "\n")
-                if final:
-                    STATE.mkdir(parents=True, exist_ok=True)
-                    with PASSES.open("a", encoding="utf-8") as fh:
-                        fh.write(json.dumps(row, ensure_ascii=False)
-                                 + "\n")
-                    # NEVER STOP THE LOOP (operator, 2026-08-30): the
-                    # pass is on the file for the monitor; continue.
-                    log(f"\n*** FINAL PASS: {strategy.strategy_id} "
-                        f"({family} on {sym}) — recorded, continuing ***")
-            done.add(f"{sym}|*")
+            n_next, cells_run = run_cell_pipeline(
+                cell_ctx,
+                args=args, run_on=run_on, done=done, pool_ids=pool_ids,
+                n_next=n_next, cells_run=cells_run, reask_floor=reask_floor,
+                toll_multiple=toll_multiple, max_trips_yr=max_trips_yr,
+                _bucket_of=_bucket_of, _quota_pending=_quota_pending,
+                _quota_spent=_quota_spent, _run_by_arm=_run_by_arm,
+                _cap_by_arm=_cap_by_arm, _deferred_by_arm=_deferred_by_arm)
+            done.add(f"{cell_ctx.sym}|*")
 
     # Sweep-end learning records (item 14 S2). Guarded: a record never
     # breaks the sweep, and a failure is written as such.
@@ -1931,6 +1372,717 @@ def main() -> None:
         sys.exit(2)
     log(f"\nsweep pass complete: {cells_run} cells run; sleeping, then "
         "sweeping again on whatever new data days have arrived")
+
+
+
+
+# --------------------------------------------------------------- the stages
+#: `L13 CR-SWEEP-STAGES` (fault `CL-19`, benchmark class `K18`). What crosses
+#: the PROLOGUE -> CELL seam, and nothing else.
+#:
+#: MEASURED, not chosen: `scripts/measure_loop_main_stages.py` found 19 locals
+#: crossing this one seam, 15 of them written on the prologue side and read
+#: only on the cell side. That one-way flow is why the carrier is FROZEN — a
+#: stage that cannot write back cannot be the K18 defect. `cost_band` is the
+#: single rename (`_cost_band` is a local spelling, not a field name); every
+#: other field keeps the name it had as a local, so the moved body reads
+#: unchanged and the text-reading checks still find their literals.
+#:
+#: Why a dataclass and not a dict: the field list IS the declaration of what
+#: a stage depends on, which is the thing `CL-19` says does not exist. A dict
+#: would carry the same values and declare nothing.
+class InstrumentCell(NamedTuple):
+    """One instrument at one interval, prepared and gated, ready for cells.
+
+    A `NamedTuple` AND NOT A FROZEN DATACLASS, and the reason is measured.
+    This module carries `from __future__ import annotations`, and nineteen
+    estate tests load it with `spec_from_file_location` + `exec_module`
+    WITHOUT registering it in `sys.modules` (for example
+    `tests/test_hunt_floor_interval_aware.py::_loop`). Under exactly that
+    combination `@dataclass` raises at import time —
+    `AttributeError: 'NoneType' object has no attribute '__dict__'` out of
+    `dataclasses.py`, because it resolves string annotations through
+    `sys.modules[cls.__module__]`, which is absent. The first build of this
+    carrier WAS a frozen dataclass and it took 19 tests red; the four
+    carriers were then measured against that loader rather than argued
+    about. `NamedTuple` loads, is immutable, and still declares its fields
+    and their types, which is the whole point of the carrier: the field
+    list IS the statement of what a stage depends on.
+
+    THE RULE THIS LEAVES BEHIND: do not add a dataclass to this file.
+    `tests/test_sweep_stages.py` pins the import under that loader.
+    """
+
+    sym: str
+    hunt_iv: str
+    series: List[Tuple[str, float]]
+    labels: Dict[str, str]
+    data_date: str
+    cell_run_on: str
+    cost: float
+    cost_source: str
+    cost_basis: str
+    cost_band: Any
+    screening_note: str
+
+
+def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
+                      done: set, pool_ids: set, n_next: int, cells_run: int,
+                      reask_floor: int, toll_multiple: float, max_trips_yr,
+                      _bucket_of: dict, _quota_pending: set,
+                      _quota_spent: list, _run_by_arm: dict,
+                      _cap_by_arm: dict, _deferred_by_arm: dict,
+                      ) -> Tuple[int, int]:
+    """Every cell of ONE prepared instrument: budget, feasibility, toll,
+    screen, spawn, pilot, freeze gate, judge.
+
+    LIFTED OUT OF `main()` 2026-10-07 AND PROVED A NO-OP, not asserted to be
+    one: `scripts/mc_loop_stage_noop.py` drives HEAD's `main()` and this one
+    over the same seeded estate in BOTH one-shot and continuous mode and
+    compares three things (BERT's: state, calls, outputs) — 167 recorded
+    calls and 20 ledgers identical, with four planted defects each caught.
+
+    **The six mutable accumulators are passed BY REFERENCE and mutated in
+    place**, exactly as they were when they were `main()`'s own locals;
+    `n_next` and `cells_run` are integers and so are returned. That
+    asymmetry is deliberate and is the honest shape of this seam rather
+    than a tidier one that would have changed behaviour.
+
+    The leading underscores on six parameters are kept ON PURPOSE. Three
+    tests read this file as TEXT and one of them takes a 400-character
+    window from `_run_by_arm.get(_arm, 0) >= _cap_by_arm.get(_arm` and
+    requires a `continue` inside it with no `mark(` before. Renaming them to
+    something prettier would make that check read a defect that is not
+    there, and R3 forbids changing the check to suit the build.
+    """
+    sym = cell_ctx.sym
+    hunt_iv = cell_ctx.hunt_iv
+    series = cell_ctx.series
+    labels = cell_ctx.labels
+    data_date = cell_ctx.data_date
+    cell_run_on = cell_ctx.cell_run_on
+    cost = cell_ctx.cost
+    cost_source = cell_ctx.cost_source
+    cost_basis = cell_ctx.cost_basis
+    _cost_band = cell_ctx.cost_band
+    screening_note = cell_ctx.screening_note
+    for eff_name, family in EFFECTS:
+        tier = ("known_unknown"
+                if (eff_name == "faber_sma" or eff_name in KU_HYPS)
+                else "known_known")
+        base = (f"{sym}|{eff_name}" if hunt_iv == "1d"
+                else f"{sym}|{eff_name}|@{hunt_iv}")
+        cell = (f"{base}|{data_date}" if args.continuous
+                else base)
+        if args.continuous:
+            # A cell re-runs ONLY when its data has genuinely
+            # advanced past every date already asked — including
+            # the first sweep's undated legacy cells, which are
+            # SEEDED at the current data date on first sight
+            # rather than re-asked. Same data = same question =
+            # the register rule: never search the same
+            # instrument over and over. (Defect caught by the
+            # monitor 2026-08-30: a weekend pass duplicated the
+            # AMD verdicts to twelve decimals; addendum 141.)
+            prior = [d for d in done
+                     if d == base or d.startswith(base + "|")]
+            dated = sorted(d.rsplit("|", 1)[1] for d in prior
+                           if "|" in d[len(base):] and
+                           d != base)
+            if base in done and not dated:
+                mark(cell, "seeded: legacy cell credited at "
+                           "this data date, not re-asked")
+                done.add(cell)
+                continue
+            if dated and not needs_reask(
+                    dated, [d for d, _ in series], reask_floor):
+                continue    # same question until the data has
+                # moved by >= reask_min_new_bars (hunt config)
+        if cell in done:
+            continue
+        _arm = ha.arm_of(sym, hunt_iv)
+        _qkey = (eff_name, _bucket_of.get(sym, "unbucketed"))
+        _is_quota = _qkey in _quota_pending
+        if (not _is_quota
+                and _run_by_arm.get(_arm, 0) >= _cap_by_arm.get(_arm, 10 ** 9)):
+            _deferred_by_arm[_arm] = _deferred_by_arm.get(_arm, 0) + 1
+            continue          # deferred, NOT marked: next pass
+        _run_by_arm[_arm] = _run_by_arm.get(_arm, 0) + 1
+        if _is_quota:
+            _quota_pending.discard(_qkey)
+            _quota_spent.append(list(_qkey))
+        cells_run += 1
+        # Item 5: the expectation, ON DISK before the cell's first
+        # computation. Refused-by-the-ledger or failed writes are
+        # logged and the cell runs unpredicted — never skipped.
+        if _PRED_SEAM is not None:
+            try:
+                _PRED_SEAM.register(
+                    cell=cell, effect=eff_name, family=family, sym=sym,
+                    iv=hunt_iv, tier=tier, run_on=cell_run_on)
+            except Exception as exc:
+                log(f"  prediction register failed for {cell}: "
+                    f"{type(exc).__name__}: {exc}")
+        candidate = rs.GRIDS[family][1]
+        net = rs.single_returns({sym: series}, family, candidate,
+                                cost)
+        dated = [(series[i][0], net[i - rs.WARMUP])
+                 for i in range(rs.WARMUP, len(series))]
+        dated = [(d, r) for d, r in dated if d in labels]
+        dev_n = boundary_for_dated(dated).index
+        # positions ONCE per cell: turnover and per-trip capture
+        # are MEASURED on this instrument at this interval, not
+        # read from a global constant (addendum 162's toll rule)
+        fn = rs.SINGLE[family]
+        pos, posmap, flips = 0, {}, 0
+        for i in range(rs.WARMUP, len(series)):
+            nxt = fn(series, i, candidate, pos)
+            if nxt != pos:
+                flips += 1
+            pos = nxt
+            posmap[i] = pos
+        trips_bar = (flips / len(posmap)) if posmap else 0.0
+        trips_bar = trips_bar or TURNOVER.get(family, 0.02)
+        min_trades, min_trades_basis = min_trades_for(family)
+        need = window_bars_for(minimum_trades=min_trades,
+                               trips_per_bar=trips_bar)
+        if need > dev_n:
+            mark(cell, "infeasible window ex ante", tier=tier, family=family)
+            continue
+        bpy = BARS_PER_YEAR[hunt_iv]
+        trips_yr = trips_bar / 2 * bpy
+        if max_trips_yr and trips_yr > float(max_trips_yr):
+            mark(cell, f"hunt-config: {trips_yr:.0f} trips/yr "
+                       f"over the {max_trips_yr} cap",
+                 tier=tier, family=family)
+            continue
+        # the toll gate: dev GROSS capture per round trip must
+        # clear the registry round-trip cost x the ruled multiple
+        iidx = {d: i for i, (d, _) in enumerate(series)}
+        gross_dev = 0.0
+        for d, _ in dated[:dev_n]:
+            i = iidx[d]
+            if i > rs.WARMUP and posmap.get(i - 1):
+                gross_dev += math.log(series[i][1]
+                                      / series[i - 1][1])
+        trips_dev = max(trips_bar * max(dev_n, 1) / 2, 1e-9)
+        capture_per_trip = gross_dev / trips_dev
+        # `G09` / R6's THIRD VERDICT (2026-10-02). Where the
+        # instrument's cost carries a measured WIDTH, a capture that
+        # sits INSIDE the cost band is NOT a failure — it is a cell
+        # whose answer depends on which figure inside the band is true.
+        # It PARKS as NOT SURE, which is a different record from "too
+        # dear", because a refusal is evidence about the cell and NOT
+        # SURE is evidence about what we can measure.
+        #
+        # **THE TRIAL STILL COUNTS.** This gate compares the EDGE to
+        # the cost, and `scripts/break_cost_screen_selection.py`
+        # measured that dividing the multiple-testing hurdle by the
+        # survivors of such a comparison inflates FWER to 0.1865
+        # against alpha 0.05 (0.3380 at a 10% keep rate).
+        # `CostVerdict.counts_as_trial` is unconditionally True and
+        # this branch does nothing to route around it: the cell is
+        # marked and skipped exactly as a toll-gate refusal is, so it
+        # stays in the candidate count either way.
+        if _cost_band is not None:
+            from adaptive_apex.research.cost_abstain import cost_verdict
+            _cv = cost_verdict(edge_bps=capture_per_trip * 1e4,
+                               band=_cost_band)
+            if _cv.not_sure:
+                mark(cell,
+                     f"cost abstain (R6 NOT SURE): "
+                     f"{capture_per_trip*1e4:.1f}bps/trip is INSIDE "
+                     f"the cost band "
+                     f"[{_cv.best_case_bps:.1f}, "
+                     f"{_cv.worst_case_bps:.1f}]bps "
+                     f"({cost_source}) — parked, trial COUNTS",
+                     tier=tier, family=family)
+                continue
+        if capture_per_trip < toll_multiple * cost:
+            mark(cell, f"toll gate: {capture_per_trip*1e4:.1f}bps"
+                       f"/trip < {toll_multiple:.1f}x cost "
+                       f"{cost*1e4:.0f}bps ({cost_source})",
+                 tier=tier, family=family)
+            continue
+
+        # screen (registered, then computed; idempotent)
+        use_run_on = cell_run_on if args.continuous else run_on
+        if eff_name == "faber_sma":
+            srec = ScreenRecord(
+                instrument=f"{sym} {hunt_iv}",
+                position="close > SMA(200)",
+                window_bars=200, direction="positive",
+                shape="ma_cross", tier="known_unknown",
+                hypothesis=FABER_HYP)
+        elif eff_name in KU_HYPS:
+            ku_shape, ku_window, ku_hyp = KU_HYPS[eff_name]
+            srec = ScreenRecord(
+                instrument=f"{sym} {hunt_iv}",
+                position=E_FIELDS[family]["E9_entry"],
+                window_bars=ku_window, direction="positive",
+                shape=ku_shape, tier="known_unknown",
+                hypothesis=ku_hyp)
+        else:
+            effect = known_knowns.by_name(eff_name)
+            srec = ScreenRecord(
+                instrument=f"{sym} {hunt_iv}",
+                position=E_FIELDS[family]["E9_entry"],
+                window_bars=int(candidate.get("N")
+                                or candidate.get("n")
+                                or candidate.get("d") or 1),
+                direction="positive", shape=effect.shape,
+                tier="known_known", effect=effect.name)
+        probe = (f"SCREEN-{srec.instrument}-{srec.shape}-"
+                 f"{use_run_on}-01").upper()
+        if probe in pool_ids:
+            row = next(t for t in read(POOL)
+                       if t.trial_id == probe)
+            present = "edge present" in (row.result_summary or "")
+        else:
+            trial = open_screen(POOL, srec, date=use_run_on)
+            pool_ids.add(trial.trial_id)
+            on_r, off_r = [], []
+            # posmap and iidx already computed for this cell's
+            # toll gate — one position pass per cell, reused
+            for d, _ in dated[:dev_n]:
+                i = iidx[d]
+                if i <= rs.WARMUP:
+                    continue
+                r = math.log(series[i][1] / series[i - 1][1])
+                (on_r if posmap.get(i - 1) else off_r).append(r)
+            if len(on_r) < 2 or len(off_r) < 2:
+                present = False
+                result = "undecidable: one side has no sample"
+            else:
+                m_on = sum(on_r) / len(on_r)
+                m_off = sum(off_r) / len(off_r)
+                present = m_on > m_off
+                result = (f"{'edge present' if present else 'edge absent'}: "
+                          f"on {m_on*1e4:.2f} vs off "
+                          f"{m_off*1e4:.2f} bps/day, dev only")
+            resolve(POOL, trial.trial_id, result_summary=result,
+                    date=use_run_on)
+        if not present:
+            mark(cell, "screen: absent", tier=tier, family=family)
+            continue
+
+        sid = f"S-BG-{n_next:04d}"
+        n_next += 1
+        # ~~a second `tier = (...)` derivation, identical to the one at
+        # the top of this loop body~~ — STRUCK 2026-10-06 (L07
+        # `CR-SPAWN-PROVENANCE`). `eff_name` is bound only by this
+        # loop's own `for`, so re-deriving it here was provably a
+        # no-op; the tier rule was written out five times and this was
+        # one of them.
+        shape = srec.shape
+        # L07 `CR-SPAWN-PROVENANCE` (faults CL-80, CL-81). THE SCREEN
+        # RECORD OWNS THIS STRATEGY'S PROVENANCE — it was built from
+        # `KU_HYPS` / `known_knowns` a few lines above and already
+        # carries the right tier and the family's OWN hypothesis.
+        # Before this, the call passed `origin="mechanism-cited"` for
+        # every family and Faber's hypothesis for every known-unknown,
+        # so 38,540 of 38,540 frozen records read `tier known_known`
+        # and 23,406 cited a moving-average paper — 13,924 of those on
+        # shapes that are not `ma_cross`.
+        #
+        # WHY THE ORIGIN AND NOT THE TIER: `R-CL-05` (ledger addendum
+        # 111) rules that *"the tier is DERIVED and cannot be
+        # supplied ... A caller who could pass `tier=` would upgrade
+        # its own deflation hurdle; the parameter does not exist, and a
+        # test pins the signature."* So what the caller owes is a
+        # TRUTHFUL ORIGIN, which is the rule's own input. `lab-found`
+        # with a stated mechanism derives `known_unknown`, which is
+        # what all three correct owners already say.
+        #
+        # THE DIRECTION IS WHY THIS IS ENGINEERING'S: `known_known`
+        # carries 0.50 of the research budget against `known_unknown`'s
+        # 0.35 (`tier_budget.OPENING_SPLIT`), so the old literal was
+        # claiming the MORE favourable tier. Correcting it is
+        # self-penalising, the opposite of the gaming R-CL-05 guards
+        # against.
+        origin = ("mechanism-cited" if srec.tier == "known_known"
+                  else "lab-found")
+        # `ScreenRecord.hypothesis` is REQUIRED for a known_unknown and
+        # blank for a known_known, whose inventory effect carries the
+        # citation instead.
+        basis = (srec.hypothesis
+                 or known_knowns.by_name(eff_name).citation)
+        strategy = spawn(
+            POOL, strategy_id=sid, spawned_on=use_run_on, shape=shape,
+            convention_cutoff="2026-08-25", instrument=sym,
+            bar_size=hunt_iv, origin=origin,
+            origin_reference=(f"background sweep; screen {probe}; "
+                              + basis),
+            mechanism_stated=True,
+            e_fields={**E_COMMON, **E_FIELDS[family]})
+        pool_ids.add(sid)
+
+        in_sample = dated[:dev_n]
+        plabels = {d: labels[d] for d, _ in in_sample}
+        trips = trips_bar          # measured on THIS cell
+        outcome = None
+        for attempt in ("apriori", "measured"):
+            try:
+                pilot = run_pilot(
+                    POOL, strategy=strategy,
+                    in_sample_returns=[r for _, r in in_sample],
+                    holdout_start_index=dev_n,
+                    minimum_trades=min_trades,
+                    minimum_trades_provenance=min_trades_basis,
+                    trips_per_bar=trips, regime_labels=plabels,
+                    run_on=use_run_on)
+            except PilotRefused as exc:
+                resolve(POOL, strategy.strategy_id,
+                        result_summary=f"pilot REFUSED: {exc}"[:400],
+                        date=run_on)
+                outcome = "refused"
+                break
+            if pilot.outcome == "continue":
+                resolve(POOL, strategy.strategy_id,
+                        result_summary=("pilot continue: "
+                                        + pilot.reason)[:400],
+                        date=run_on)
+                outcome = "continue"
+                trips = pilot.completed_trades / pilot.window_bars
+                break
+            if (attempt == "measured"
+                    or pilot.regimes_spanned < 2
+                    or pilot.completed_trades == 0):
+                resolve(POOL, strategy.strategy_id,
+                        result_summary=("pilot kill: "
+                                        + pilot.reason
+                                        + ". PARKS.")[:400],
+                        date=run_on)
+                outcome = "killed"
+                break
+            measured = pilot.completed_trades / pilot.window_bars
+            resolve(POOL, strategy.strategy_id,
+                    result_summary=(f"pilot kill: {pilot.reason}."
+                                    f" measured respawn "
+                                    f"{measured:.5f}")[:400],
+                    date=run_on)
+            sid2 = f"S-BG-{n_next:04d}"
+            n_next += 1
+            strategy = respawn(
+                POOL, predecessor=strategy, new_strategy_id=sid2,
+                spawned_on=run_on,
+                origin_reference=(strategy.origin_reference
+                                  + f"; measured respawn "
+                                    f"{measured:.5f}"))
+            pool_ids.add(sid2)
+            trips = measured
+        if outcome != "continue":
+            mark(cell, f"pilot: {outcome}", tier=tier, family=family)
+            continue
+
+        # I27 HC-FREEZE (2026-10-03, R-7): the health checker's
+        # freeze board is read before the judge. Fail-open — an
+        # absent, unreadable or stale board freezes nothing; a
+        # freeze on spawn_and_judge skips THIS cell's judgement,
+        # recorded, and the loop continues.
+        try:
+            from adaptive_apex.health.freeze_board import frozen, record_refusal
+            _frz, _why = frozen("spawn_and_judge", health_root=str(REPO / "data" / "health"), today=use_run_on)
+        except Exception as _exc:                       # noqa: BLE001
+            _frz, _why = False, f"freeze board unreadable ({_exc}); fail-open"
+        if _frz:
+            log(f"  [{sym}|{eff_name}] {_why}")
+            record_refusal("spawn_and_judge", "CREATION LOOP", _why, use_run_on,
+                           detail=f"{strategy.strategy_id} not judged",
+                           health_root=str(REPO / "data" / "health"))
+            mark(cell, "frozen: judge skipped (health freeze board)",
+                 tier=tier, family=family)
+            continue
+        log(f"  [{sym}|{eff_name}] pilot survivor "
+            f"{strategy.strategy_id} — judging")
+        final, row = judge_survivor(
+            strategy.strategy_id, family, sym, series, labels,
+            cost, trips, candidate, use_run_on, pool_ids,
+            screening_note, interval=hunt_iv,
+            bars_per_year=BARS_PER_YEAR[hunt_iv],
+            capture_per_trip_bps=capture_per_trip * 1e4,
+            cost_basis=cost_basis)
+        mark(cell, f"judged: {row['judgement']}"
+                   + (" FINAL PASS" if final else ""),
+             tier=tier, family=family, judged=row)
+        if not final:
+            STATE.mkdir(parents=True, exist_ok=True)
+            with FAILURES.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(row, ensure_ascii=False)
+                         + "\n")
+        if final:
+            STATE.mkdir(parents=True, exist_ok=True)
+            with PASSES.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(row, ensure_ascii=False)
+                         + "\n")
+            # NEVER STOP THE LOOP (operator, 2026-08-30): the
+            # pass is on the file for the monitor; continue.
+            log(f"\n*** FINAL PASS: {strategy.strategy_id} "
+                f"({family} on {sym}) — recorded, continuing ***")
+    return n_next, cells_run
+
+
+def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
+                       hunt_ivs: dict) -> "Optional[InstrumentCell]":
+    """ONE instrument at ONE interval, prepared and gated — or `None`.
+
+    LIFTED OUT OF `main()` 2026-10-07 (step B of `L13 CR-SWEEP-STAGES`, fault
+    `CL-19`) and proved a no-op by `scripts/mc_loop_stage_noop.py` rather
+    than asserted to be one.
+
+    **`None` IS A GATE, NOT AN ERROR, and every one of the six has already
+    recorded itself through `mark()` before returning.** That is the whole
+    reason this returns an Optional instead of raising: the six exits were
+    `mark(); continue` inside the sweep, and the caller's `if cell_ctx is
+    None: continue` preserves each of them one-for-one. The gate's I4 counts
+    `mark()` calls and exits across the file for exactly this reason — the
+    literature's dominant refactoring failure is a guard lost at a new call
+    boundary (Di Penta et al. 2020: 71% of true positives are a bug in the
+    refactored code, mostly logic, exception handling and initialisation).
+
+    The six, in order: vendor-blocked intraday, any other fetch failure, the
+    interval-aware bar floor (`X18` / `R7`), a stale series, an identity
+    mismatch against the venue snapshot, and no regime labels. Pass all six
+    and a prepared `InstrumentCell` comes back.
+
+    SIX, AND IT WAS SEVEN UNTIL THE SCRIPT COUNTED. `research/R-CL19-loop-
+    main-stages.md` said seven in its B2 and the apply script REFUSED rather
+    than convert six — the seventh was the success path, counted as an exit
+    by the hand that wrote the note. Corrected in the note with a dated line.
+    This is why the apply script asserts the count instead of trusting it.
+
+    WHAT IT DOES NOT DO: it does not advance the queue (`idx` stays the
+    sweep's), it does not touch the budget, and it reads no clock. The one
+    clock read in its body is `datetime.date.today()` under `--continuous`,
+    which the code's own comment declares ORCHESTRATION — when to ask the
+    vendor — and never a decision input; every trial below is dated by the
+    DATA's own last bar.
+    """
+    sym = spec["symbol"]
+    hunt_iv = spec.get("_iv", "1d")
+    # CP-VENDOR-4: the key carries the VENDOR.
+    #
+    # It was `sym` at 1d and `sym@interval` otherwise, and the
+    # missing dimension was never the interval — addendum 409
+    # corrected that. It is the vendor: a Binance -> Kraken
+    # fallback cannot read a vendorless key, because it cannot
+    # tell "try the other one" from "already tried both", and a
+    # success on the second vendor cannot clear the first's mark.
+    #
+    # The bare `sym` form at 1d looked symbol-shaped only because
+    # there has only ever been one daily vendor.
+    #
+    # **Backward compatible by construction**: every reader of
+    # this key takes `split("@")[0]` for the symbol
+    # (`research/cost_sensitivity.py`,
+    # `scripts/mc_tiered_cost_pass_rate.py`,
+    # `scripts/measure_creation_funnel_by_gate.py`), so a third
+    # part changes nothing for them. Checked before changing it.
+    try:
+        from adaptive_apex.data_vendors.routing import (
+            refusal_key, vendor_for_symbol)
+        iv_key = refusal_key(sym, hunt_iv,
+                             vendor_for_symbol(sym, hunt_iv))
+    except Exception:
+        # An unrouted combination must not stop the cell. The key
+        # names the gap rather than silently dropping the vendor
+        # dimension, so the row is still distinguishable.
+        iv_key = f"{sym}@{hunt_iv}@UNROUTED"
+    # `G09 CP-FABRIC-COST` (2026-10-02): the fabric publishes a
+    # per-instrument cost block and creation reads it. The flat
+    # per-class constant was never laziness — it was *"the only thing
+    # that can price a 120-row universe against a 10-row registry"*
+    # (`prospecting/cost_coverage.py`). Coverage is now 105 of 120, so
+    # the constant becomes the declared FALLBACK rather than the answer.
+    #
+    # Measured over those 105: the all-in round trip runs 160.24 to
+    # 13,373.70 bps and **every one is DEARER than the 160 bps
+    # constant**, because `CLASS_COST["crypto"]` is `2 x 80` — fee only,
+    # with no spread term at all.
+    # `G34 CP-SYMBOL-NS` (2026-10-03): the block is resolved across
+    # TWO namespaces. This loop hunts the DATA-VENDOR spelling
+    # (`ACA-USD.CC`) and every published block keys on the VENUE's own
+    # symbol (`ACA-USD`), so a direct `.get(sym)` found 38 of the 148
+    # published blocks and missed 110. **No suffix is stripped**: the
+    # translation is READ from this entry's own operator-ruled
+    # `trade_via`, and the venue it names is CHECKED against the
+    # block's. See `cost_coverage.resolve_block_for_symbol`.
+    from adaptive_apex.prospecting.cost_coverage import (
+        resolve_block_for_symbol)
+    _route = resolve_block_for_symbol(
+        cost_blocks_for(run_on), symbol=sym,
+        trade_via=spec.get("trade_via"))
+    _blk = _route.block
+    # **THE LOADER'S OWN FAILURE, READ RATHER THAN INFERRED
+    # (addendum 549).** `cost_blocks_error` was written so a caller
+    # could not read the sentinel as an instrument, and until this
+    # date NOTHING CALLED IT. So when the loader died the fallback
+    # basis said *"no cost block published for <sym>"* — true of the
+    # map in hand and false about the world, since 148 blocks were
+    # published and the loader had crashed before reading them. **A
+    # per-class fallback that cannot say WHY is indistinguishable
+    # from the feature being absent**, which is the exact sentence
+    # the `except` in `cost_blocks_for` carries about the last time
+    # this happened. Named here so the next loader failure is one
+    # grep away instead of one build away.
+    _loader_error = cost_blocks_error(run_on)
+    if _blk is not None and _blk.get("round_trip") is not None:
+        cost = float(_blk["round_trip"])
+        cost_source = _blk["source"]
+        cost_basis = _blk["basis"]
+    else:
+        cost = CLASS_COST.get(cls, DEFAULT_COST)
+        cost_source = "class_interim"
+        if _loader_error:
+            # A DISTINCT source, because "no block for this symbol"
+            # and "no blocks for anything" are different facts and
+            # only one of them is about this instrument. Kept as a
+            # REFINEMENT of the declared fallback rather than a
+            # ternary, so `test_the_FALLBACK_is_declared_and_names_
+            # itself_as_not_a_measurement`'s pin on the literal
+            # assignment still holds — the check is right and does
+            # not move for this build (R3).
+            cost_source = "class_interim_loader_failed"
+            _why = (f"THE COST BLOCK LOADER FAILED and no block could "
+                    f"be read for ANY instrument: {_loader_error}")
+        elif _blk is not None:
+            _why = (_blk.get("reason")
+                    or f"no cost block published for {sym}")
+        else:
+            # `G34`: the ROUTE's own reason, which names what was
+            # tried — the symbol, the declared trade route, or the
+            # venue contradiction that was refused. The old sentence
+            # said only "no cost block published for <sym>" and could
+            # not tell a missing block from a refused one.
+            _why = _route.reason
+        cost_basis = (
+            f"declared per-class interim {cost*1e4:.0f}bps for class "
+            f"{cls!r} — NOT a measurement of this instrument. " + _why)
+    _cost_band = None
+    if _blk is not None:
+        from adaptive_apex.prospecting.cost_coverage import (
+            band_from_block)
+        _cost_band = band_from_block(_blk)
+    screening_note = str(spec.get("screening", "")) + \
+        ("; trade route: " + str(spec.get("trade_via", ""))
+         if spec.get("trade_via") else "") + \
+        ("; RESEARCH-ONLY: " + str(spec.get("nearest_halal", ""))
+         if cls == "research_only" else "")
+    try:
+        # In continuous mode the cache refreshes when its last
+        # bar is older than the wall-clock day — clock use is
+        # ORCHESTRATION (when to ask the vendor), never a
+        # decision input: every trial below is dated by the
+        # DATA's own last bar, deterministically.
+        refresh = False
+        if args.continuous:
+            import datetime as _dt
+            cached = get_bars(spec, interval=hunt_iv,
+                              fetched_on=run_on)
+            today = _dt.date.today().isoformat()
+            refresh = cached and cached[-1][0][:10] < today
+        series = get_bars(spec, interval=hunt_iv,
+                          fetched_on=run_on, refresh=refresh)
+    except IntradayUnavailable as exc:
+        mark(iv_key, f"vendor-blocked: {str(exc)[:90]}",
+             refusal=_refusal_row(exc, sym, hunt_iv))
+        return None
+    except Exception as exc:
+        # The MESSAGE, not just the class name. Until 2026-09-24 this
+        # recorded `type(exc).__name__` alone, so 18,047 intraday
+        # refusals read "no data: HTTPError" and carried no
+        # diagnosable reason — one line below a handler that keeps
+        # the status (ledger addendum 383). An HTTPError's str()
+        # carries its code, and the code is what distinguishes a
+        # PERMANENT absence (404: no data at this interval) from a
+        # TRANSIENT one (429: we asked too fast). That distinction
+        # must exist before anything records an availability verdict,
+        # or a rate limit becomes a permanent blacklist.
+        mark(iv_key, f"no data: {type(exc).__name__}: {str(exc)[:90]}",
+             refusal=_refusal_row(exc, sym, hunt_iv))
+        return None
+    if sym in TRUNCATE:
+        series = [(d, p) for d, p in series
+                  if d >= TRUNCATE[sym]]
+    # `X18 / R7` (2026-10-02, addendum 493): the floor is now
+    # INTERVAL-AWARE and carries the SAME DURATION the daily floor
+    # always meant — 252 + 252 trading days. The bare 504 admitted
+    # 5.25 days of 15-minute history, which is why 98.1% of intraday
+    # cells died on DATA after passing this gate.
+    floor = hunt_floor_bars(hunt_iv)
+    if len(series) < floor:
+        mark(iv_key, f"gate: {len(series)} bars < {floor} "
+                     f"({hunt_iv} floor, same duration as 504 daily)")
+        return None
+    # Series-quality gate (addendum 226): the sentinel's stale /
+    # identity checks, applied where the HUNT reads the same
+    # cache — 91 of 353 cached series were dead-token history
+    # and 15 fresh ones tracked the wrong asset (JUP/ARB class);
+    # trials on those series measure nothing about the listed
+    # instrument. Reference snapshot is edge-fetched; absent, the
+    # identity half is a named gap and only staleness gates.
+    from adaptive_apex.prospecting.sentinel import (
+        IDENTITY_MAX_RATIO, STALE_MAX_AGE_DAYS, _age_days)
+    _age = _age_days(series[-1][0], run_on)
+    if _age is not None and _age > STALE_MAX_AGE_DAYS:
+        mark(iv_key, f"gate: stale series — last bar "
+                     f"{series[-1][0]} is {_age}d old "
+                     f"(dead/wrong-entity vendor data)")
+        return None
+    _ref = _reference_prices().get(f"{sym.split('.')[0]}")
+    if _ref and series[-1][1] and series[-1][1] > 0:
+        import math as _math
+        _ratio = abs(_math.log(series[-1][1] / _ref))
+        if _ratio > _math.log(IDENTITY_MAX_RATIO):
+            mark(iv_key, f"gate: identity mismatch — cached "
+                         f"{series[-1][1]:.6g} vs venue "
+                         f"{_ref:.6g} "
+                         f"({_math.exp(_ratio):.0f}x apart): "
+                         "probable ticker collision")
+            return None
+    labels = filtered_labels(
+        [{"ts": d, "close": p} for d, p in series])
+    if not labels:
+        mark(iv_key, "gate: no labels")
+        return None
+    # C10 (item 14 S2): the ruled data gate's verdict RECORDED
+    # beside the loop's own gates above — it changes no verdict
+    # here (its tradeable=None is a hard fail by design, and the
+    # loop has already ruled on these series). The record feeds
+    # the fabric's hand_off rows and the feasibility feedback.
+    _GATE_RECORDS[iv_key] = cf.data_gate_record(
+        instrument=iv_key,
+        dated_closes=dict(series), bar_size=hunt_iv,
+        provenance=(f"vendor cache via get_bars(interval={hunt_iv}, "
+                    f"fetched_on={run_on}); adjusted closes"
+                    + (f"; truncated at {TRUNCATE[sym]}"
+                       if sym in TRUNCATE else "")),
+        tradeable=(False if cls == "research_only" else True),
+        regime_labels=labels,
+        family_trips_per_bar=min(TURNOVER.values()),
+        minimum_trades_per_cell=MIN_TRADES,
+        minimum_trades_provenance=MIN_TRADES_BASIS)
+    _GATE_RECORDS[iv_key]["tradeable_basis"] = (
+        "membership under a tradeable class of the operator's "
+        "hand-ruled universe file (research_only -> False)")
+    _GATE_RECORDS[iv_key]["turnover_basis"] = (
+        "the most demanding family turnover prior, so can_test is "
+        "the conservative reading across families")
+    try:      # written per instrument: the fabric's hand_off rows
+        STATE.mkdir(parents=True, exist_ok=True)   # read it mid-sweep
+        (STATE / "bg_data_gate.json").write_text(
+            json.dumps({"run_on": run_on, "records": _GATE_RECORDS},
+                       indent=1, sort_keys=True), encoding="utf-8")
+    except Exception:
+        pass
+
+    data_date = series[-1][0]
+    cell_run_on = data_date if args.continuous else run_on
+    return InstrumentCell(
+        sym=sym, hunt_iv=hunt_iv, series=series, labels=labels,
+        data_date=data_date, cell_run_on=cell_run_on, cost=cost,
+        cost_source=cost_source, cost_basis=cost_basis,
+        cost_band=_cost_band, screening_note=screening_note)
 
 
 if __name__ == "__main__":
