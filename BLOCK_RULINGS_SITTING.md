@@ -21,9 +21,42 @@ FIRST, build the queue and tell me how many there are:
   py -3.14 -c "import os;from adaptive_apex.alerts import rulings as RL;q=RL.queue('.',os.path.expanduser('~/Documents/AMOS-vault'));print(len(q))"
 
 The sitting is `adaptive_apex/alerts/rulings.py`. Read its docstring before
-you start — it orders items by what each decision FREES, so take them in the
-order the queue gives, not by id. `RL.brief(item)` renders the item's own
-brief; `RL.current_item` and `RL.advance` walk the queue.
+you start. `RL.brief(item)` renders the item's own brief; `RL.current_item`
+and `RL.advance` walk the queue.
+
+**BUT DO NOT TAKE THE QUEUE IN ITS OWN ORDER. RE-ORDER IT SO THE RULINGS THAT
+BLOCK THE NEXT WAVES COME FIRST.** The sitting orders by what each decision
+frees in GOVERNANCE terms; it does not know about the cluster waves, so it
+will hand you items that block nothing while a wave sits idle. Compute the
+blocking set first and present THOSE, in wave order, before anything else —
+then he can deploy the waves and carry on ruling while they build, which is
+the whole point:
+
+  py -3.14 -c "
+import os,sys; sys.path.insert(0,'.')
+from tools.fold_clusters import CLUSTERS, waves, done_keys
+from adaptive_apex.alerts import rulings as RL
+q=RL.queue('.', os.path.expanduser('~/Documents/AMOS-vault'))
+qids={str(getattr(i,'item_id',None) or getattr(i,'id','?')) for i in q}
+W=waves(); done=done_keys()
+for n,w in enumerate(W[:4],1):
+    for c in w:
+        if c.key in done: continue
+        hits=[f'CL-{r}' for r in c.rows if f'CL-{r}' in qids]
+        if hits: print(f'WAVE {n}  {c.key:32s} tier {c.tier}  blocked by: '+', '.join(hits))
+near={f'CL-{r}' for n,w in enumerate(W[:4]) for c in w if c.key not in done for r in c.rows}
+print(f'queue {len(qids)} | blocking the next waves: {len(qids & near)} | the rest: {len(qids-near)}')
+"
+
+Measured 2026-10-07: only **8 of 65** rulings blocked waves 1-3 — CL-34 and
+CL-77 (F08), CL-115 (F25), CL-26 (F01), and CL-01/02/03/65 (F02). The other 57
+block nothing and can be ruled at leisure. Re-run the command yourself; the
+waves move as clusters land.
+
+So the order of business is: the blocking set in wave order, told to him as
+"these N unblock waves 1-3", then the rest in the sitting's own order. If he
+rules only the blocking set and stops, that is a SUCCESSFUL sitting — say so
+rather than pressing on.
 
 BEFORE YOU PRESENT AN ITEM, RESEARCH IT. He wants a recommendation he can
 start from, not a bare default. Research the CURRENT item only — never
