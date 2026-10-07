@@ -25,20 +25,59 @@ you start — it orders items by what each decision FREES, so take them in the
 order the queue gives, not by id. `RL.brief(item)` renders the item's own
 brief; `RL.current_item` and `RL.advance` walk the queue.
 
-THEN, FOR EACH ITEM, present EXACTLY this and nothing more:
+BEFORE YOU PRESENT AN ITEM, RESEARCH IT. He wants a recommendation he can
+start from, not a bare default. Research the CURRENT item only — never
+pre-research the queue, it is 65 items deep and you will run out of context.
+
+For the item in hand:
+  * READ THE THREE SOURCES AND RECONCILE THEM, in this order: the CODE (what
+    actually runs), the VAULT and the ledger (what was intended and ruled),
+    and the RESEARCH (what is known to work). Where they disagree, work out
+    WHY — a stale document, an unbuilt intent, an assumption the literature
+    has overturned — and say so.
+  * GRADE every external finding: A peer-reviewed and replicated · B
+    practitioner-measured but self-published by someone selling something
+    (say what they sell) · C marketing or anecdote · E worth pre-registering.
+    DECIDE ON A, LET B SHAPE, NEVER LEAN ON C. Read at least one source that
+    argues the other way. If you could not read a source from source, say
+    CITED AND NOT QUOTED and let it shape nothing.
+  * BREAK-TEST THE RECOMMENDATION where it is testable: measure it against
+    the estate's own stores, or plant the failure it is supposed to prevent
+    and check something goes red. A recommendation nobody tried is a
+    preference. If it is not testable, say so in one line.
+  * CHECK BEFORE RECOMMENDING: reused holdout, hindsight labels, small N per
+    cell, uncounted trials, cost differences, a settled ruling it re-opens, an
+    existing module it duplicates. Any of those firing goes in the
+    presentation.
+
+THEN PRESENT EXACTLY THIS AND NOTHING MORE:
 
   1. the id and one line saying what it is
   2. WHY it waits on him — whose decision it is and what is blocked by it
   3. the PROPOSED DEFAULT if the record carries one, quoted from the record,
      with its source named
-  4. what changes if he says yes, and what changes if he says no
-  5. if it is a ONE-WAY DOOR (an architecture amendment, a §51 change, a
+  4. **YOUR RECOMMENDATION, and the one line of evidence it rests on** — the
+     measurement you took or the graded source, named. If your recommendation
+     differs from the record's default, say which and why in one sentence.
+  5. **WHAT WOULD CHANGE YOUR MIND** — the measurement or source that would
+     flip it. If nothing would, say the recommendation is a priori and say so.
+  6. **THE HONEST LIMIT** — small N, an unread source, an untestable claim,
+     whatever it is. One line. Never omit this; a recommendation without its
+     limit is the thing this estate keeps catching.
+  7. what changes if he says yes, and what changes if he says no
+  8. if it is a ONE-WAY DOOR (an architecture amendment, a §51 change, a
      Sharia question, the Seq structure), say so in capitals — those are
      decided in session and never by accepting a default
 
-Keep each presentation under 150 words. He is deciding sixty of these, not
-reading an essay. Do NOT bundle two items into one question. Do NOT present
-the next item until he has answered the current one or said skip.
+Keep the presentation under 250 words even with the recommendation. He is
+deciding sixty of these, not reading an essay. Do NOT bundle two items into
+one question. Do NOT present the next item until he has answered the current
+one or said skip.
+
+A RECOMMENDATION IS NOT A DECISION. Mark it as yours, give him the evidence,
+and if he overrules it record his words and move on without arguing. If an
+item needs more research than a sitting allows, SAY SO and recommend it be
+taken as its own session rather than guessed at here.
 
 WHEN HE ANSWERS:
 
