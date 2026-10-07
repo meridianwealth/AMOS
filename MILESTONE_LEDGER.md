@@ -76129,3 +76129,45 @@ from source, one against my own decision); `artifacts/mc_loop_stage_noop.json`;
 `tests/test_one_register.py` (the two count ratchets, re-measured with
 `build_index()`); vault `05-build/open-items.md` (the `L13` row and `CL-19`'s
 folded-as note).
+
+## Addendum 619 — CL-115: R-ECON-1 given its VERBATIM text in the rulings sitting — the economics gate's bar, in Hussain's adopted words (2026-10-07)
+
+**Rulings sitting, 2026-10-07, in session; no ticket — this addendum is the record.** CL-115 (logged under
+addendum 612) found that R-ECON-1 and R-ECON-2 bind two numbers a decision path reads —
+`config/system.yaml` `gates.economics.min_edge_to_cost` 2.0 and `edge_realization_haircut` 0.5, and a
+future 0.75 gated on KC4 — with no ledger entry, no register entry and no verbatim text: every statement of
+either was engineering's paraphrase in code comments (`config/system.yaml:173–185`,
+`adaptive_apex/runtime/economics.py:61–125`). A paraphrase is the defect R-PS-1 produced, so the sitting put
+the item to him as a BLANK BRACKET needing his words.
+
+**How the words came to be.** He asked for R-ECON-1 *"in non technical line"*; the session gave this, marked
+as its explanation and not a ruling:
+
+> **"We only take a trade if the backtest says it earns at least four times what it costs to trade. We
+> assume half of any backtest's profit disappears in real trading, so the half that remains must still
+> cover the costs at least twice over. We set that bar on 2026-08-21 and kept it even though we knew it
+> wouldn't unlock any new trades. It sits where our best-measured strategy actually performs."**
+
+His answer, verbatim: **"adopt that line"**. The quoted block above is therefore R-ECON-1's ratified text
+as of this date — his formulation by adoption, not a paraphrase of one. Mapping to the code, stated so a
+reader can check it: "four times" is min_edge_to_cost / haircut = 2.0 / 0.5; "half disappears" is the
+haircut 0.5; "covers the costs at least twice over" is min_edge_to_cost 2.0; "kept even though … wouldn't
+unlock" is `economics.py`'s measured null (harness alpha 1.755×, recorded against a known null result);
+"where our best-measured strategy actually performs" is S023's realistic edge-to-cost 3.98–4.16.
+
+**What it does not settle.** R-ECON-2 (the haircut to 0.75 when KC4 goes live) is a separate question and
+was not ruled here. A check raised while putting it: the promotion judge already applies KC4, so R-ECON-2's
+trigger MAY have fired unnoticed — unverified, carried to that item. Registering R-ECON-1 in
+`adaptive_apex/governance/ruling_register.py` is engineering's half of CL-115 (the row's owner split) and
+is not done by this addendum.
+
+RULINGS: one ruled by Hussain in session — R-ECON-1's verbatim text, by adoption ("adopt that line"), the quoted block above. R-ECON-2 still owed (CL-115's second half). None self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-115's row, its own line only).
+
+*Dated note, 2026-10-07, same sitting (in session; no ticket — this note is the record):* **R-ECON-2 given its VERBATIM text, by adoption.** Put to him as the session's recommendation, marked as the session's:
+
+> **"R-ECON-2: the haircut moves from 0.5 to 0.75 only when KC4 decides promotions to paper or live, not just library backtests. Until then it stays at 0.5, because the haircut is still doing KC4's job of guarding against lucky backtests."**
+
+His answer, verbatim: **"adopt your recommendation"**. The quoted block is R-ECON-2's ratified text as of this date. What it was put on: KC4 (Hansen SPA, R-KILL-1) is built and its parameters ruled (`adaptive_apex/governance/ruling_register.py`, the entry answering R-KILL-2: alpha 0.05, block length 5.0, 10,000 resamples); `kc4_verdict` is called on the library and research route (`scripts/library_backtest.py`, `scripts/backtest_all_runnable.py`, `adaptive_apex/research/regime_weight_test.py`) and NOT by `adaptive_apex/testing/promotion_judge.py`, so on the adopted reading the trigger has NOT fired and 0.5 stands. Limit put with it: callers were read, not the flow — whether library-route survivors are the only route into paper was not traced; if they are, the trigger has effectively fired and this is the place to say so. Both CL-115 texts now exist; registering R-ECON-1 and R-ECON-2 in the ruling register is engineering's half and remains open.
+
+RULINGS (this note): one ruled by Hussain in session — R-ECON-2's verbatim text, by adoption ("adopt your recommendation"). None self-resolved.
