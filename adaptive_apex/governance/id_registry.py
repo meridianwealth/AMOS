@@ -1084,6 +1084,16 @@ CL_DISPOSITION: dict = {
     "13": "CR-GATES-CAN-FAIL",
     "128": "CR-GATES-CAN-FAIL",
     "165": "CR-GATES-CAN-FAIL",
+    # F50 — the forward stage gets its STANDING JUDGE (CL-150): T-R7's
+    # dial-crossed demote, R-CL-16's stop-out and T-R14's retire, wired into
+    # the tester loop per addendum 651 and its dated note; the CUSUM leg left
+    # UNWIRED because no in-control run length is ruled. CL-162: a falling
+    # score's lesson names T-R14's re-check as its response, and decay is
+    # filed only on a retirement the fresh-data edge check confirms
+    # (testing/forward_judge.py, research/forward_edge_check.py,
+    # research/R-F50-forward-judge.md).
+    "150": "CR-FORWARD-JUDGE",
+    "162": "CR-FORWARD-JUDGE",
 }
 
 

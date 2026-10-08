@@ -890,6 +890,8 @@ FOLDED_CL_IDS = frozenset({
     "128",    # L39 CR-GATES-CAN-FAIL — the "never" branch declared, no verdict moved
     "165",    # L39 CR-GATES-CAN-FAIL — haircut_sharpe no longer raises past z ~ 8.3 (logged and fixed by F02)
     "151",    # L10 CR-GOV-READINGS — the Order writer moves only the cells that change (F51)
+    "150",    # L40 CR-FORWARD-JUDGE — the forward stage's standing judge: T-R7 dial demote, R-CL-16 stop-out, T-R14 retire on an ABSENT edge check; CUSUM leg unwired (F50)
+    "162",    # L40 CR-FORWARD-JUDGE — a falling score's lesson names T-R14's re-check; decay filed only on a confirmed retirement (F50)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

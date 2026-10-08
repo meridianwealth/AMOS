@@ -59,6 +59,23 @@ from adaptive_apex.research.forward_feedback import (
 NO_LESSON_ROUTES = frozenset({
     "no action — drawdown inside the resampled envelope is expected"})
 
+#: The REQUIRED RESPONSE when the router returns its decay route (fault
+#: CL-162, cluster F50). `attribute` follows the spec's earlier
+#: failure_attribution table — *"none crossed, score fell -> genuine decay;
+#: retire"* — but T-R14, the later and more specific ruling of the same
+#: ratified spec, *"splits the final attribution route in two"*: the edge lab
+#: re-checks fresh data first. A lesson that states "retire" on a falling
+#: score states the wrong response, and `prospecting.boundary_learning`
+#: counted it as a decayed instrument. So the lesson carries the router's
+#: verbatim route as `router_route` and THIS as its `response_route`; a
+#: `ROUTE_DECAY` lesson is filed only when `testing/forward_judge` retires on
+#: an edge check reading ABSENT — decay learned from confirmed decay.
+ROUTE_T_R14 = ("T-R14 — the edge lab re-checks fresh data for the edge itself "
+               "(testing/forward_judge): absent -> retire; present with "
+               "capture fallen -> family-convention re-validation; undecided "
+               "-> hold and keep measuring. Not a retirement on this reading "
+               "(T-R11)")
+
 INTAKE_FIELDS = ("telemetry_id", "kind", "date", "strategy_id",
                  "observed_cost_bps", "observed_delay_bars",
                  "observed_parameter_drift_steps", "observed_regime_lag_bars",
@@ -157,6 +174,8 @@ def run_monitor(*, intake_path, processed_path, lessons_path,
         lesson_id = None
         if attribution.route not in NO_LESSON_ROUTES:
             lesson_id = f"LESSON-{row['telemetry_id']}"
+            response = (ROUTE_T_R14 if attribution.route == ROUTE_DECAY
+                        else attribution.route)
             _append(lessons_path, {
                 "lesson_id": lesson_id,
                 "kind": row["kind"],
@@ -167,9 +186,10 @@ def run_monitor(*, intake_path, processed_path, lessons_path,
                 "cause": attribution.cause,
                 "statement": (
                     f"[{row['kind']}] {strategy_id}: {attribution.cause} -> "
-                    f"required response: {attribution.route}. "
+                    f"required response: {response}. "
                     f"{attribution.note}".strip()),
-                "response_route": attribution.route,
+                "response_route": response,
+                "router_route": attribution.route,
                 "resolved": False,
             })
         _append(processed_path, {"telemetry_id": row["telemetry_id"],

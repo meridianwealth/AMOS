@@ -107,6 +107,23 @@ def forward_learning(on: str) -> dict:
                                    if r.attribution is None)}
     except Exception as exc:
         out["monitor_error"] = f"{type(exc).__name__}: {exc}"[:300]
+    # F50 (CL-150, addendum 651): the forward stage's STANDING JUDGE. The
+    # monitor files lessons; this turns the ruled ones into state — T-R7
+    # demote on a dial lesson, R-CL-16 retire on a measured stop-out, T-R14
+    # retire only on a fresh-data edge check reading ABSENT. Runs after the
+    # monitor so it reads this cycle's lessons; the T2 station reads its
+    # stage record on the next cycle. Its failure is recorded, not swallowed.
+    try:
+        from adaptive_apex.research.forward_edge_check import (
+            edge_check_from_stores)
+        from adaptive_apex.testing.forward_judge import run_cycle
+        j = run_cycle(REPO, on=on,
+                      edge_check=edge_check_from_stores(REPO, on=on))
+        out["judge"] = {"counts": j["counts"],
+                        "events_written": j["events_written"],
+                        "not_askable": len(j["not_askable"])}
+    except Exception as exc:
+        out["judge_error"] = f"{type(exc).__name__}: {exc}"[:300]
     try:
         from adaptive_apex.testing.g3_resolution import step as g3_step
         out["g3"] = g3_step(REPO, on=on)

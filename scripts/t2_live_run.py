@@ -116,6 +116,8 @@ TELEMETRY = REPO / "data" / "tester" / "telemetry.jsonl"
 ENVELOPE = REPO / "data" / "tester" / "t2_envelope_v1.json"
 OUT = REPO / "data" / "tester" / "t2_status.json"
 T1_STATE = REPO / "data" / "tester" / "t1_state.jsonl"
+#: F50: the forward judge's append-only stage record (testing/forward_judge).
+STAGE_EVENTS = REPO / "data" / "tester" / "stage_events.jsonl"
 
 #: The dossier-class name the sign-off record uses, per asset class.
 #: spot_forex signed 2026-09-17 (addendum 290's dated note).
@@ -171,11 +173,16 @@ def _parity_streak_unbroken(sid: str) -> bool:
     return bool(mine) and all(r["verdict"] == "PARITY_OK" for r in mine)
 
 
-def _paper_fills_bps(sid: str) -> list:
+def _paper_fills_bps(sid: str, since: "str | None" = None) -> list:
     """Per-fill paper shortfall vs decision price, bps, from telemetry
     trade rows (the twin's own record). Paper charges the declared cost
     by construction, so these cluster at the interim — the CI gate is
-    measuring the RULER until live fills arrive, which is the point."""
+    measuring the RULER until live fills arrive, which is the point.
+
+    `since` (F50, R-F50-1): after a demotion is lifted the gate's evidence
+    clock restarts, so only trades decided on or after the reinstatement
+    day count — "promote only on the full gate" (T-R7) on evidence the
+    demoting cause did not touch."""
     if not TELEMETRY.exists():
         return []
     out = []
@@ -184,6 +191,8 @@ def _paper_fills_bps(sid: str) -> list:
             continue
         row = json.loads(line)
         if row.get("strategy_id") != sid or row.get("shape") != "trade":
+            continue
+        if since and str(row.get("decided_on") or "")[:10] < since:
             continue
         # The dial bounds COSTS: explicit + implicit per Perold. Delay
         # (overnight drift) and opportunity are tracked in the same
@@ -297,8 +306,27 @@ def main() -> int:
     # carries who is in it and each member's own n (item 1, addendum 303).
     class_of = {s["strategy_id"]: asset_class_of(legs_of(s)[0])
                 for s in strategies}
-    fills_by_sid = {s["strategy_id"]: _paper_fills_bps(s["strategy_id"])
-                    for s in strategies}
+    # F50 (CL-150, addendum 651): the forward judge's stage record. A
+    # strategy DEMOTED to T0 or RETIRED is refused here with its event named
+    # (R-F50-2) and contributes nothing to its pool; T1 paper keeps stepping
+    # as an observation. Absent record = every strategy at T1 (T-R15).
+    from adaptive_apex.testing.forward_judge import fold_stages, _jsonl
+    stages = fold_stages(_jsonl(STAGE_EVENTS))
+    for s in list(strategies):
+        st = stages.get(s["strategy_id"])
+        if st is not None and (st.retired or st.stage == "T0"):
+            status[s["strategy_id"]] = {
+                "state": "RETIRED" if st.retired else "DEMOTED",
+                "why": (f"forward judge: {st.stage} since {st.since} "
+                        f"({st.open_cause}); see data/tester/"
+                        "stage_events.jsonl"),
+                "stage": {"stage": st.stage, "since": st.since,
+                          "cause": st.open_cause}}
+            strategies.remove(s)
+    fills_by_sid = {s["strategy_id"]: _paper_fills_bps(
+        s["strategy_id"],
+        since=getattr(stages.get(s["strategy_id"]), "evidence_since", None))
+        for s in strategies}
     # R-B (line 11): the dial per strategy from the registry, as of the
     # cycle day, BEFORE pooling — a member the registry cannot price has
     # no budget to be contained within, so it is refused here and keyed
