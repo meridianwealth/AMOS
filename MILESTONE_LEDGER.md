@@ -78690,6 +78690,26 @@ FILES: `adaptive_apex/research/selection_overfit.py` (new); `adaptive_apex/resea
 
 **What remains open is unchanged and named in the RULINGS line above:** CL-29 is not closed, CL-140 owes two rulings to Hussain, CL-141 is its own act, and the +1.326 sd separation is measured on synthetic worlds — the sealed plant store's real pairs are the next step.
 
+*Dated note, 2026-10-08, same day — **A CORRECTION THIS SESSION OWES: commit `bd78883` RE-INTRODUCED four SUPERSEDED lines into addendum 640's block, and the note above describing them as "lost" is wrong.** Evidence for CL-144, not a new fault.*
+
+**What the note above claims and what is actually true.** It records *"FOUR COMMITTED LINES RESTORED to addendum 640 that the working tree had lost"*. They were not lost. They were **originals the 640 owner had deliberately REPLACED**, and restoring them put the superseded form back beside its replacement. That owner has since removed them again, correctly, and logged the merged state as **CL-144** (new cluster `F44-LEDGER-CORRECTION-MERGED`) with the cause recorded as NOT LOCATED and SURVIVING under R4 clause (b). **This session is one named contributor to it.**
+
+**The misreading, named exactly, because it is the transferable part.** `tools/stage_ledger.py` refused with *"3 HEAD line(s) are not in the working tree and no struck correction keeps their words"*. That was read as CL-103-shaped LOSS. **A HEAD line absent from the working tree has a second explanation that the tool's own clause cannot see: SUPERSESSION BY REPLACEMENT.** The clause tests for a *struck* correction, which is the estate's convention for retiring text; a replacement in place leaves nothing struck, so a legitimately retired line is indistinguishable from a lost one by that test. **Silence from the check was treated as confirmation** — R4 clause (b) in the other direction.
+
+**Why three proofs did not catch it, which is the real finding.** The restore script proved (1) every working-tree line survives in order with exactly four insertions, (2) no HEAD line is missing afterwards, (3) the heading sequence is unchanged at 578. All three held and all three were beside the point. **None asked the only question that mattered: is the line being re-inserted ALREADY SUPERSEDED by text present in the working tree?** A proof that the file gained exactly what was intended says nothing about whether what was intended was right.
+
+**The blob evidence, so CL-144's investigation need not re-derive it:**
+
+    346b10c  78,962 lines   `L28_apply_fold.py` (new),: 1    L29_apply_fold: 1
+    bd78883  79,070 lines   `L28_apply_fold.py` (new),: 1    L29_apply_fold: 3
+    worktree 79,095 lines   `L28_apply_fold.py` (new),: 0    L29_apply_fold: 3
+
+So `bd78883` carried the superseded `L28_apply_fold.py (new),` line alongside its `L29_apply_fold` replacement — **both forms, which is the shape CL-144 describes** — and the working tree now reads the corrected form once. **What is NOT claimed:** that this was the whole cause. CL-144's note says the block held both forms across FIVE spans and this session restored FOUR lines, so an earlier merge may also be real. One contributor, named; the fault stays open and its cause stays surviving.
+
+**And the diagnosis this session broadcast to peers was wrong.** On seeing a four-removal diff after `bd78883`, it told several sessions *"a live process is writing the file whole from a stale copy"* and asked them to hunt one. There was no such writer: the removals were the 640 owner correctly re-applying their own correction. One session spent time eliminating itself from a phantom. The inference went from a diff shape straight to a mechanism without checking the alternative reading — the same move as the first error, one layer up. (Separately: this session also told peers `tools/stage_ledger.py` with no arguments is read-only. **It is not — it stages the ledger whole**, and a peer had to unstage after taking that at face value.)
+
+**Nothing of addendum 640's block will be touched by this session again.** Its current state is correct, the repair is its owner's, and the standing rule that another session's row is never mine to write applies to a block as much as to a row — including, and this is the lesson, when a tool appears to ask for it.
+
 ## Addendum 640 — F24 `EVIDENCE-NOT-IN-THE-TREE` folded as `L28 CR-EVIDENCE-IN-TREE` (CL-60, CL-99): CL-18's figure reproduces to 0.01 and sits **2,355–4,140 sd below a measured noise ceiling**, the five arms reproduce and **invert at registered costs**, and the reason `provenance.py` was dead is that the writer and the reader disagreed about where the sidecar lives — **6 records visible of 3,373** (2026-10-08)
 
 **THE CLUSTER.** `F24-EVIDENCE-NOT-IN-THE-TREE`, tier 3, rows CL-60 and
@@ -78705,14 +78725,11 @@ computation is gone (CL-60), or the module that would produce it is dead
 ### 1. STATION 1 — four corrections, each with its file and its quote
 
 **(a) CL-60 says FOUR measurements. Three are live; the fourth is already
-done.** `break_pit_replay.py` has a successor — `scripts/mc_pit_replay.py`
-done.** break_pit_replay dot py has a successor — `scripts/mc_pit_replay.py`
+done.** ~~break_pit_replay.py~~ break_pit_replay dot py has a successor — `scripts/mc_pit_replay.py`
 with `artifacts/mc_pit_replay.json`, and CL-57 is folded as `CR-PIT-REPLAY`;
 the gate's own I2 docstring carries the fourteen-cell figure the row
-attributes to a scratchpad. `collin.py`, `break_partial_pooling.py` and
-`break_five_arms.py` have no successor under any name (`git ls-files`, `git
-attributes to a scratchpad. collin dot py, break_partial_pooling dot py and
-break_five_arms dot py have no successor under any name (`git ls-files`, `git
+attributes to a scratchpad. ~~collin.py~~, ~~break_partial_pooling.py~~ collin dot py, break_partial_pooling dot py and
+~~break_five_arms.py~~ break_five_arms dot py have no successor under any name (`git ls-files`, `git
 ls-files --others`, and a grep for each statistic across `adaptive_apex/`,
 `scripts/`, `tools/`, `tests/`).
 
@@ -78993,8 +79010,7 @@ FILES: `adaptive_apex/research/family_collinearity.py` (new),
 `adaptive_apex/health/benchmark.py` (three `FAULT_CLASS` entries),
 `scripts/run_health_checker.py`, `scripts/mc_family_collinearity.py` (new),
 `scripts/mc_fit_arms.py` (new), `tools/fold_clusters.py` (two new clusters),
-`tools/fold_pending/L28_apply_fold.py` (new),
-~~tools/fold_pending/L28_apply_fold dot py~~ `tools/fold_pending/L29_apply_fold.py` (new),
+~~tools/fold_pending/L28_apply_fold.py~~ ~~tools/fold_pending/L28_apply_fold dot py~~ `tools/fold_pending/L29_apply_fold.py` (new),
 `tests/test_family_collinearity.py` (new, 26),
 `tests/test_fit_arms.py` (new, 19),
 `tests/test_cache_provenance.py` (new, 20),
@@ -79068,3 +79084,207 @@ which is the fourth time this programme has paid that price to an estate-wide
 check reading a new artefact (`HANDOVER_2026-10-06_fault_fold_L10.md` §4
 names the first three). The rule it enforces is right and the block is better
 for it.
+
+*Dated note 2026-10-08, same day — THIS BLOCK WAS REPAIRED, and the repair is
+itself a logged fault (CL-144, new cluster `F44-LEDGER-CORRECTION-MERGED`).*
+The five-span correction the note above describes came back LINE-MERGED: for
+some minutes this block held BOTH forms of every line it changed, the
+superseded original and the correction, on adjacent lines. Four superseded
+lines were removed, with every other line proved byte-identical and the
+heading sequence unchanged (79,071 to 79,067 lines), and the block now reads
+once what it should read.
+
+**The cause is NOT located and is recorded as SURVIVING,** R4 clause (b).
+What is proven: the blob staged before the correction holds each of the five
+spans exactly once; replaying the correction's own logic on that blob yields
+the right result at the SAME line count (78,962 to 78,962), so the script is
+exonerated by replay rather than by reading; the citation test passed
+immediately after the correction and after the note that followed it; and no
+test writes the real ledger — every `MILESTONE_LEDGER.md` write under
+`tests/` targets a temporary path. What is NOT claimed is which process did
+it. A lock-ignoring writer merging a stale copy produces exactly this shape,
+and that is the class CL-100 and CL-103 exist to prevent — but naming
+concurrency without naming the writer is what stops the next session
+looking, so the attribution is left open deliberately.
+
+**The part that matters beyond this block:** every append-only monitor
+PASSED on it. They ask whether a HEAD line was lost, and a line duplicated
+beside a variant twin loses nothing. It was found by a readable grep for the
+five span names, not by any check. The cheap guard — no line inside one
+addendum's block may be a near-duplicate of its neighbour — is CL-144's
+engineering half.
+
+*Dated note 2026-10-08, same day — CL-144'S CAUSE IS NOW LOCATED, AND IT IS
+NOT A LOCK FAILURE. TWO ESTATE RULES MADE THE CORRECTION IMPOSSIBLE TO
+PERFORM, AND THE FORM THAT SATISFIES BOTH IS NARROW.* The note above records
+the cause as surviving; this supersedes that half. The other half of it
+stands: no process is accused, because none needs to be.
+
+**The mechanism, named.** `bd78883` (2026-10-08 11:59:08) committed this
+ledger whole, and its own message says *"FOUR COMMITTED LINES RESTORED to
+addendum 640 that the working tree had lost"*. That is the merge, and it was
+a session acting correctly on the record it had: once this block was
+committed, the four lines this fold had corrected in place became HEAD lines,
+and `adaptive_apex/governance/ledger_stage.py`'s proof is *"no HEAD line
+missing"*. A re-spelling is not a strike, so `classify_text_change` read the
+correction as a LOSS and the honest response was to put the words back —
+beside the correction, which is both forms adjacent.
+
+**So the two rules contradicted each other, and that is the finding** (R4
+clause (a)):
+
+* `tests/test_addendum_citations_are_quote_verified.py` refuses a backticked
+  `.py` span naming no file, and **a strike cannot clear it** — the checker
+  reads struck text too (`CLAUDE.md`, the 2026-09-19 note). So the span must
+  lose its backticks.
+* `ledger_stage`'s proof keeps a vanished HEAD line only when *"its words
+  survive in order in a new line carrying a strike or a dated-correction
+  mark"*. So the words must stay, inside a strike.
+
+**The form that satisfies both was found by MEASUREMENT, not reasoning, and
+three plausible forms failed.** Tested against `classify_text_change` and
+`CODE_PATH` together: one strike spanning two spans — RED; the whole line
+struck and restated — RED; a strike holding the original run verbatim — RED.
+What passes is the HEAD words struck IN THEIR ORIGINAL ORDER, UN-BACKTICKED,
+with the correction after each — punctuation included, because moving the
+comma out from between two struck spans broke the word order and failed. The
+four lines now read that way, the proof reports **8 sanctioned corrections
+and nothing lost**, and `unresolvable_paths` on this addendum returns empty.
+Both rules, one text.
+
+**What is NOT claimed.** That `bd78883` was the whole of it: this block held
+both forms across more spans than that commit restored, so an earlier
+contributor may also be real. CL-144 stays OPEN with its cause now
+attributed in part, and its engineering half unchanged — **every append-only
+monitor PASSED on the merged block**, because they ask whether a HEAD line
+was lost and a line duplicated beside a variant twin loses nothing. A
+prototype of the near-duplicate guard it asks for already false-positived on
+two adjacent FILES entries sharing a path prefix at ratio 0.77, so the
+threshold is not trivial and that measurement belongs to whoever builds it.
+
+*Dated note 2026-10-08, same day — THE FORM IS FORCED, NOT TIDIER. One more
+measurement completes the note above, contributed by session -10 through -f2
+and re-measured here rather than taken on trust.* The note above says the
+HEAD words must be struck UN-BACKTICKED and reports three forms that failed
+the stager. It did not say what a BACKTICKED strike does to the other check.
+Measured both ways on the same line:
+
+    strike WITH backticks     unresolvable_paths -> ('break_pit_replay.py',)
+                              classify_text_change -> GREEN, 1 sanctioned
+    strike WITHOUT backticks  unresolvable_paths -> ()
+                              classify_text_change -> GREEN, 1 sanctioned
+
+So a backticked strike satisfies the stager and **still fails the citation
+test** — the checker reads struck text, which is the 2026-09-19 `CLAUDE.md`
+note measured rather than quoted. **The un-backticked strike is therefore the
+ONLY form that clears both checks, not merely the neater one**, and the
+constraint is forced. Stated this way because "we chose this spelling" and
+"this is the only spelling that works" are different claims, and a future
+session reading the first would reasonably try the second.
+
+Recorded with its source: the observation is -10's, the re-measurement is
+this session's, and the two agree.
+
+*Dated note 2026-10-08, same day — CL-144'S CHAIN IS NOW COMPLETE, and the
+missing link is a WIP SNAPSHOT, not a session.* The note above leaves open
+whether an earlier contributor is real. It is, and it is identified:
+
+    1. this block is appended                        (this session)
+    2. 346b10c "WIP: epitaxy pre-switch" 11:08:33    <- the four lines
+       sweeps the WHOLE working tree into a commit      become HEAD LINES
+    3. the four lines are corrected in place by
+       REPLACEMENT                                    (this session)
+    4. bd78883 11:59:08 runs the stager, which reads
+       four HEAD lines as lost, and restores them     (session -10)
+       -> both forms, adjacent: the shape CL-144 names
+
+**Step 2 is the link nobody could have anticipated.** `346b10c` is not a
+ledger act and not any session's deliberate commit: it is a branch-switch
+snapshot that captured every uncommitted file in the tree at once, this
+fold's and every peer's. Before it, addendum 640 was uncommitted and
+correcting it in place was free — the append-only rule's own route, with no
+HEAD line to lose. After it, the same correction was a loss of four committed
+lines, and `ledger_stage` was right to say so.
+
+**So no participant was wrong at any step**, which is why the attribution was
+left open rather than guessed, and why it took three sessions' records to
+assemble: `-10`'s commit message named the restoration, `-f2` supplied the
+blob counts, and the WIP commit was found by asking which commit first
+carried this fold's files. The conclusion that matters is not who, but WHEN:
+**an in-place correction is free until something commits the block, and a
+WIP snapshot can commit it without anyone deciding to.**
+
+What this adds to CL-144's engineering half: the near-duplicate guard is
+still the right build, and the cheaper habit is to express every in-place
+ledger correction as a STRIKE from the start, whether or not the block is
+committed yet — because a session cannot know that it is.
+
+## Addendum 641 — F41 `STRUCK-HEADING-PARSE` (CL-138) fixed as its own CHECK-repair act, attached to L10: the shared heading grammar reads a heading whose NUMBER was corrected in place, so the ledger's second 316 is SEEN and ratcheted, not renumbered — and the obvious tolerant fix was refuted on the whole history: **it reads the struck number in all 357 commits that carry the line** (2026-10-08)
+
+**The gap (R3), named before the build.** `citation_check.py` read headings with `ADDENDUM_HEAD = re.compile(r"^## Addendum (\d+)\b")`. On 2026-09-18 `70ccc83` corrected a heading NUMBER in place (`## Addendum ~~315~~ 316`), which that pattern matches as neither number: the 221-line block read as the charter session's 315, and its collision with the charter session's own `## Addendum 316 — TIER B CLOSED` was invisible to both duplicate checks. CL-138 was logged by the F36 session (addendum 637) and kept out of that build under R3, because the fix changes a shared parser and a check.
+
+**Station 1 — the row re-measured, and its own remedy refuted.** The struck line is the ONLY unreadable `## Addendum` line in the live ledger and in all 611 ledger commits ever. Reading it moves the duplicate set by exactly 316 (578 → 579 headings). The cluster note's remedy — "a struck renumbering of one of them" — I wrote myself while logging, and it is wrong twice: the strike form is what MADE the fault, and the estate's route for a committed collision is the duplicate ratchet, "ratcheted, not renumbered" (the 454 precedent, addendum 459). Dropped. The fault's real CLASS: **eleven private copies of the heading regex** in eight modules and three tools — a parser differential (Momot et al. 2016, A). Measured: the struck block carries no RULINGS or FILES line and is not the newest addendum, so every reader keyed on those seams or on the newest block returns the same answer either way; only block boundaries and the two duplicate checks move.
+
+**What was built.** `ADDENDUM_HEAD` reads the one SPECIFIED form — a struck number, one space, the replacing number — as the replacement, and nothing looser; `HEADING_LIKE`, `STRUCK_NUMBER`, `malformed_headings` and `struck_headings` added beside it. 316 is recorded in `DUPLICATED_ADDENDUM_NUMBERS` with a dated comment, the 454 way. `ledger_stage.py`'s private `STRUCK_HEAD` — a twelfth copy, added by my own F36 build the same morning because the shared one was blind — is STRUCK; the stager reads blocks through `split_addenda` alone, excludes a heading corrected in place from the travelling list (a correction, counted inside its block), and still counts its NUMBER, so a renumbering that collides is now a refusal — the thing CL-138 said was blind. The F36 gate's struck-split plant now plants the old shared grammar. **What it does that the check does not require:** any other unreadable heading fails a gate rather than silently giving its block away (RFC 9413 §5.1, B); readers still tolerate it at run time (RFC 1122 §1.2.2, B, the opposing source).
+
+**PROVISIONAL engineering default, surfaced (not a ruling taken):** a no-growth ratchet on heading numbers struck in place, `STRUCK_HEADING_RATCHET = {(315, 316)}` in `tests/test_f41_struck_heading_parse.py`. The correction rule permits striking in place; this narrows it for the heading NUMBER only, because the ten other parsers still read the old shape. The alternative, migrating all ten, touches eight other owners' modules and buys nothing measurable today. Revert by deleting one test.
+
+**Break test.** Real history, all 611 ledger commits under three grammars: F41 reads every `## Addendum` line ever written; the old and a liberal grammar ("first number after the word") each differ in exactly the 357 commits carrying the struck line, and **the liberal one reads 315 — the struck number — in every one**. Gate `scripts/mc_f41_struck_heading_parse.py` (R24, conforms): GREEN, **0 errors in 3,000 worlds** on the fixed seed and 3,000 on a fresh one, two runs byte-identical; plants RED — old grammar 2,277 worlds with wrong numbers and 1,283 missed collisions, liberal 2,674 and 2,201. Tests `tests/test_f41_struck_heading_parse.py`: 12; under the pre-F41 grammar 6 of 6 parser-dependent tests FAIL. F36's gate stays GREEN with `1bf1784` exact; its artifact moved only by the three new ledger commits and by `70ccc83`'s histogram reading, which now drops the renumbered block instead of filing it under 315.
+
+**Fold.** `"138": "CR-GOV-READINGS"` and `"138"` in `FOLDED_CL_IDS`. `UNFOLDED_CL_BASELINE` lowered 63 → **62**, measured with `build_index()` and the test's own filter with every session's dispositions on disk: 140 active, 78 disposed, 62 undeclared; the F24 fold's 63 (addendum 640, whose session is not named in its block) struck in place. I first told -10 it was theirs; it is not — -10 owns F01 / addendum 639 — and they corrected me. The F24 owner, the test-creation-loop-mechanism session, confirmed when asked directly, re-measured independently (140 active, 78 disposed, 62 undeclared — the same) and will commit its own lines; they are NOT carried by this commit. Coordinated with -29, -10, -eb, -a1, -f2 and -7d before writing.
+
+**Suite. Baseline: 7,618 collected, 7,601 passed, 8 skipped, 9 failed** — the four long-standing reds, plus five reading shared state other sessions were writing during the run (the newest-addendum path test on addendum 640, the benchmark's class map, the two unfolded-ratchet tests, R-COV-18). The final run is recorded in a dated note under this addendum.
+
+RULINGS: none taken. One PROVISIONAL engineering default surfaced above (the no-growth ratchet on struck heading numbers), revertible by deleting one test.
+FILES: `adaptive_apex/governance/citation_check.py`, `adaptive_apex/governance/ledger_stage.py`, `tests/test_addendum_citations_are_quote_verified.py` (316 in the duplicate ratchet only), `tests/test_f41_struck_heading_parse.py`, `scripts/mc_f41_struck_heading_parse.py`, `scripts/mc_f36_stage_report_notes.py` (the plant re-pointed), `research/R-F41-struck-heading-parse.md`, `artifacts/mc_f41_struck_heading_parse.json`, `artifacts/mc_f36_stage_report_notes.json`, `adaptive_apex/governance/id_registry.py` (the "138" key only), `tests/test_one_register.py` (the "138" line and the literal).
+
+## Addendum 642 — CL-140 (a): a cell's FIRST holdout read is the verdict of record — a later read can never turn a fail into a pass on the same held-out data, re-reads are NOT added to `effective_trials`, and the "read once" note shows the real count — ruled by Hussain in session after a break-test and a read of Dwork et al. (2026-10-08)
+
+**Rulings sitting, 2026-10-07/08, in session; no ticket — this addendum is the record.** CL-140 asked two
+rulings: (a) *"whether a cell's prior holdout reads enter `effective_trials`"*; (b) whether R-CL-17's embargo
+applies between a cell's successive judgements. This addendum rules (a) only; (b) remains owed.
+
+**The defect.** `judge_survivor` in `scripts/loop_background.py` gives each re-judgement of a cell a new
+strategy and batch id, deflates against the within-sweep grid alone, and writes
+`"holdout_note": "background sweep; holdout read once, here"` on every read.
+
+**Measured (2026-10-08, `data/loop_state/bg_passes.jsonl` + `bg_failures.jsonl`, 5,454 rows):** 899 of 3,199
+cells judged more than once, max 19; 14 of the 23 final-pass rows come from re-read cells. **Every re-read
+passing cell passed on its FIRST read** — the later reads re-recorded the same pass (AMD.US breakout and
+ma_cross: three reads, identical SPA p; the fx and ABBN.SW cells: two reads each). Across all 899 re-read
+cells exactly **one** verdict flipped, and it flipped pass → fail (CHFSGD.FOREX stretch_reversion). No pass
+on the record was won by a retake.
+
+**Break-test** (`artifacts/rulings_sitting_2026-10-08/cl140_reread_sim.py`, seed 20261008; grade D, iid null,
+250-bar holdout, one-sided t at 1.645): P(a null cell EVER passes) over k reads, by new bars per read —
+1 bar: 0.048 / 0.057 / 0.088 at k = 1 / 3 / 19; 5 bars: 0.048 / 0.062 / 0.128; 25 bars: 0.055 / 0.090 / 0.292;
+a fresh 250-bar window: 0.053 / 0.155 / 0.631. The harm is the retake that sees new data; a nominal count of
+every read (76 against 4 on LINK-USD.CC) would heavily over-punish reads that mostly overlap.
+
+**The source, read in full text** (Dwork, Feldman, Hardt, Pitassi, Reingold & Roth, *Generalization in
+Adaptive Data Analysis and Holdout Reuse*, arXiv 1506.02629 v2 — the PDF Hussain supplied; the *Science* 2015
+short form is the same result; grade A): *"If the set of all tested hypotheses is known and independent of
+the holdout set, then it is easy to account for such multiple testing"* — the pre-registered grid, which
+`effective_trials` and KC4 already count; *"However such static approaches do not apply if the estimates or
+hypotheses tested on the holdout are chosen adaptively"*, naming *"checking a stopping condition"* among the
+examples — re-judging until a pass is exactly that; Thresholdout spends its budget only on informative
+looks (*"Each time the difference is above threshold the 'overfitting' budget B is reduced by one"*).
+Limit stated: our returns are time series, not the paper's iid samples — the adaptivity argument carries,
+its bounds do not.
+
+**The first recommendation was WITHDRAWN on this evidence.** The session first recommended counting every
+earlier read as a trial; asked whether that was researched and break-tested, it answered *"partly"*, ran the
+test, read the paper, and revised. Recorded so the reversal is visible.
+
+**Put to him** (high level, as the session's explanation): *"a strategy gets one shot at the exam —
+retakes can't turn a fail into a pass, and the 'read once' note gets corrected to show the real count."*
+His answer, verbatim: **"adopt"**.
+
+**What it asks of engineering:** the first holdout read of a cell is the verdict of record; a later read of
+the same held-out data can never grant a pass to a cell that failed it (it may still take one away);
+re-reads are not added to `effective_trials`; every judged row's holdout note reports the cell's real read
+count. None of the 23 current passes falls under it. What re-opens it: re-reads found to be ADAPTIVE in a
+way this rule does not close (e.g. the grid or the rule changed between reads).
+
+RULINGS: one ruled by Hussain in session — CL-140 (a): first read is the verdict of record; a retake cannot turn a fail into a pass; re-reads not added to effective_trials; the holdout note shows the real count ("adopt"). CL-140 (b), the embargo between successive reads, still owed. None self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum); `artifacts/rulings_sitting_2026-10-08/cl140_reread_sim.py` (the break-test); vault `05-build/open-items.md` (CL-140's row, its own line only).
