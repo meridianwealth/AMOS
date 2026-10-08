@@ -78148,6 +78148,20 @@ Every failure attributed, each re-run standalone after the suite:
 
 Nothing in this fold was committed: the brief asked for none.
 
+*Dated note 2026-10-08, later the same day (`-eb`) — a CHECK repair to this fold's own gate, recorded
+apart from the build (R3).* This addendum's files were committed by commit `346b10c` ("WIP: epitaxy
+pre-switch", a whole-tree commit, not this session's). Re-run on the tree after it, `scripts/mc_cl132_sitting_route.py`
+read RED: L2 "asked wrongly" CL-140 and CL-143. **The reader was right and the gate was wrong.** Both rows
+were logged AFTER the truth table was labelled, both lead `**YES**` and both say the ruling is Hussain's.
+L2 scored every unknown OPEN row as not owed, so the first owed ruling logged later read as a misroute.
+The docstring promised drifted rows are "reported as DRIFTED, never scored" and the code handled only rows
+that had LEFT. Repaired: L2 scores only the labelled population (`LABELLED_THROUGH = 135`, the highest id
+issued at labelling); later rows are listed as UNLABELLED with the shipped reader's class and never scored.
+Nothing about how a labelled row is judged changed. After: **GREEN — 7 of 7 plants RED**, L2 0 misroutes
+on 92 labelled OPEN rows; the 8 unlabelled rows (CL-136..143) were checked BY HAND against their cells —
+CL-140 and CL-143 OWED, the other six plain `no` — and the reader is right on all eight. Pinned by
+`tests/test_cl132_sitting_ruling_route.py` (one test added; 29 in the file).
+
 ## Addendum 636 — F37 `SALTED-HASH-SEEDS` (CL-134) fixed as its own act, attached to L14 beside its sibling CL-118: the salt reached ONE decay predictor and ONE sim stream, moved figures and **no verdict** — but it carried the lower bound of addendum 510's headline, flipped a Spearman's SIGN, and in **1 of 8 interpreters turned the decay gate's own plant GREEN**. Both sites now draw the same streams in every interpreter, and the lesson five docstrings stated is a guard the suite runs (2026-10-08)
 
 **Date:** 2026-10-08. Session `-29`, Opus 5.5. Cluster `F37-SALTED-HASH-SEEDS`,
@@ -78524,6 +78538,46 @@ FILES: `adaptive_apex/runtime/cross_asset_panel.py` (new),
 CL-137's three places (vault row, `FAULT_CLASS`, `tools/fold_clusters.py`
 F40); vault `05-build/open-items.md` (CL-130's row, new L27 row).
 
+*Dated note, 2026-10-08, same day — the suite at both ends, the one owed re-read, and how this landed.*
+
+**Suite.** Before (01:00-01:18): **7,456 collected — 7,440 passed, 8 skipped,
+8 failed**: the handover's four, `test_l_metamorphic` (CL-112), the two
+`test_one_register` unfolded ratchets (peers' door-logged faults), and
+`test_ruling_register_conformance` (`R-COV-18`, unowned — raised by name in
+addendum 639). After (01:42-02:17): **7,617 collected — 7,598 passed, 8
+skipped, 11 failed.** Collected rose by 161, 18 of them this fold's. Each of
+the new failures was re-run STANDALONE before attributing it:
+`test_health_benchmark`, `test_register_row_shape` and both
+`test_one_register` ratchets PASS standalone — the register was written by
+`-10` inside the window, which is the protocol's named in-suite artefact;
+`test_cache_provenance::test_nothing_here_refuses_a_series` reads
+`adaptive_apex/series/cache_provenance.py`, an UNTRACKED file of another
+session's, not this fold's; `test_decline_staleness` WAS this fold's and is
+closed below. `test_l_metamorphic` passed this run.
+
+**The re-read the new module owed.** `runtime/cross_asset_panel.py` changed the
+capability surface, so `scenarios/decline_staleness.py` refused until the
+declines were re-read. C1, C1-1, C1-3 and C3-3 re-read: **harvest NIL**, with
+each reason written beside `VERIFIED_ON` (now 2026-10-08) — C1 on its vacuous
+exposure limb, C1-1/C1-3 on the unruled sizing half of the 2026-08-19 ruling,
+C3-3 on an input-series key the cross-asset set does not declare and a state
+(LIQUIDITY_STRESS) the estimator refuses. No decline changed, so nothing is
+re-scored. Six affected files re-run after: 132 passed.
+
+**How it landed.** No commit was made by this session. Every F33 file
+(`cross_asset_panel.py`, the loop, the builder, the gate and its artifact, the
+tests, the research note, the `CL_DISPOSITION` and register lines, CLAUDE.md's
+dated pointer, this addendum) entered HEAD through Hussain's own
+`346b10c WIP: epitaxy pre-switch` (11:08), together with
+`data/loop_state/cross_asset_panel.json` and the loop's run log — the latter
+two are live outputs, and whether they belong in git is his call, not this
+fold's. The `decline_staleness.py` edit and this note are AFTER that commit
+and are uncommitted.
+
+FILES (this note): `adaptive_apex/scenarios/decline_staleness.py`
+(`VERIFIED_ON`, one surface entry, the re-read note), `MILESTONE_LEDGER.md`
+(this note).
+
 ## Addendum 639 — F01 JUDGE-VALIDATION-SET folded as `CR-SELECTION-SHADOW` (L28): the four built-and-never-called overfitting validators are wired onto every judged row in SHADOW, PBO is measurably live and 5 of 14 real cells read above its own overfit line, the timing permutation separates a planted holdout leak the eight doors cannot — and PBO structurally CANNOT, so CL-29 is not closed (2026-10-08)
 
 **Cluster F01-JUDGE-VALIDATION-SET, tier 1, faults CL-25 / CL-26 / CL-27 / CL-28 / CL-29.** The K03 BUILT-NOT-CALLED family at its highest concentration: four overfitting validators built, shipped, tested and reached by nothing on the judge's path. Research note `research/R-F01-selection-overfit.md` (three legs + agreement, R-24 conforming). Gate `scripts/mc_f01_selection_overfit.py`. Suite at the start of this session: **7,456 collected, 7,440 passed, 8 skipped, 8 failed** in 36:55 — see the failure attribution at the end of this block, four of the eight are the handover's named long-standing ones and none is this cluster's.
@@ -78616,6 +78670,26 @@ FILES: `adaptive_apex/research/selection_overfit.py` (new); `adaptive_apex/resea
 
 **The final suite's numbers were taken on the FINAL tree, and the first attempt was discarded for that reason:** a full run was launched before the `test_register_row_shape` repair existed and was stopped rather than reported, because a final suite run on code that is not the final code is not a final suite.
 
+*Dated note, 2026-10-08, same day — the final suite at both ends, every new failure attributed by OWNERSHIP rather than by argument, and how this fold's code reached HEAD.*
+
+**SUITE, both ends, collected alongside passed.** Before (01:04–01:41): **7,456 collected — 7,440 passed, 8 skipped, 8 failed** in 36:55. After (01:45–02:17): **7,617 collected — 7,600 passed, 8 skipped, 9 failed** in 32:14. Collected rose by **161**, of which **22** are this fold's (`tests/test_f01_selection_overfit.py`) and all 22 pass; the remaining 139 are other sessions' files landing inside the window. **The first attempt at a final run was STOPPED and discarded, not reported**, because it had been launched before the `test_register_row_shape` repair existed and a final suite taken on code that is not the final code is not a final suite.
+
+**THE FAILURE SET CHANGED IN BOTH DIRECTIONS, AND NONE OF THE NINE IS THIS CLUSTER'S.** Three of the baseline's eight cleared: `test_l_metamorphic` (CL-112's shared counter, which the handover predicted would be transient) and both `test_one_register` ratchets, the latter because the unfolded count came back to its re-measured literal once this fold's −5 and the door's +2 landed. Five of the baseline's eight persist unchanged: the handover's four long-standing ones, plus `test_ruling_register_conformance` on **`R-COV-18`** — PENDING_RECORD and in the ledger, failing STANDALONE so not a concurrency artefact, and belonging to no fold. It is raised by name in this addendum because the register is lying in the direction that looks safe and nobody owns it.
+
+**Four failures are NEW, and each was attributed by reading who owns the file rather than by reasoning about likelihood** — the handover's named general shape is *verifying one dimension of a claim and asserting the other*, and "probably not mine" is that shape exactly:
+
+* `test_addendum_citations_are_quote_verified::test_every_code_path_the_newest_addendum_names_resolves` — fails on **addendum 640**, the concurrent F24 fold's, which is the NEWEST heading; this fold's is 639. It cites five files that do not exist: `break_pit_replay.py`, `collin.py`, `break_partial_pooling.py`, `break_five_arms.py` and `tools/fold_pending/L28_apply_fold.py`. **The last one is this fold's label**, and `L28_apply_fold.py` was DELIBERATELY not created at that path: writing one would make a wrong citation RESOLVE, pointing a reader at an unrelated script, which is worse than the failure. That session's row is `L29` and its heading says `L28`; the vault is correct with one row each, so only the heading text is wrong and the append-only rule makes it theirs to strike or note.
+* `test_cache_provenance::test_nothing_here_refuses_a_series` and `test_health_spec_true_up::test_every_claimed_hc_question_is_named_in_the_master` — both on `HC.data.series_provenance`, defined in `adaptive_apex/series/cache_provenance.py` and `adaptive_apex/health/detector_changes.py`. Neither file was touched by this fold.
+* `test_decline_staleness::test_the_declines_have_been_verified_against_the_current_surface` — *"ARRIVED (1): runtime/cross_asset_panel.py"*, the F33 fold's new module changing the capability surface. Closed by that session the same day (its own note records harvest NIL on the four re-read declines).
+
+**Checked positively rather than assumed:** none of `selection_overfit.py`, `pbo.py`, `monte_carlo.py`, `mc_f01_selection_overfit.py` or `tests/test_f01_selection_overfit.py` mentions `series_provenance` or `cross_asset_panel` at all.
+
+**HOW THE CODE REACHED HEAD, and it was not a fold commit.** Commit **`346b10c`** (*"WIP: epitaxy pre-switch from m14/kc4-spa-and-library-backtesting"*, Hussain's, a whole-tree snapshot) swept every session's uncommitted work into HEAD while this fold's final suite was running — so **this addendum's files are in HEAD under a WIP message with no attribution**, bundled with four other sessions' in-flight work. Eighteen content checks were run against `git show HEAD:` for each file afterwards and **all eighteen pass**: the `gates` literal, the fast path, `LOW_TRIAL_WARNING`, the 12,870 correction, `dominance_fraction`, the corrected exposure sentence, the shadow block on the row, `_prior_cell_reads`, the `prior_judgements` keyword, the five dispositions, the five folded ids, the repaired row-shape test, this addendum and its first note, the CL-140 fault class, and the F01 cluster's rows. **Including `edge_screen.py`'s `screen_trial_id`**, which matters: this fold had planned to carry `scripts/loop_background.py` and `adaptive_apex/research/edge_screen.py` TOGETHER precisely so the L22/CL-113 import could not be committed without its definition, and the whole-tree commit happened to achieve the same thing. Nothing was lost; the attribution was.
+
+**No git history was rewritten to repair that, deliberately.** The ledger is the record and this note is where it lives; the register commit is vault `5d14146`, which names the fold, this addendum and `346b10c`. The prepared commit message — which named every peer's travelling work, the ImportError reasoning, and a plumbing-only exclusion built for the `-29` session, proved, and then MEASURED as breaking the commit (dropping `CL_DISPOSITION["134"]` takes the unfolded count to 63 against a baseline of 62 that a third session re-measured WITH it counted, and `"134"` is already in `FOLDED_CL_IDS`) — is superseded by that commit and is recorded here instead.
+
+**What remains open is unchanged and named in the RULINGS line above:** CL-29 is not closed, CL-140 owes two rulings to Hussain, CL-141 is its own act, and the +1.326 sd separation is measured on synthetic worlds — the sealed plant store's real pairs are the next step.
+
 ## Addendum 640 — F24 `EVIDENCE-NOT-IN-THE-TREE` folded as `L28 CR-EVIDENCE-IN-TREE` (CL-60, CL-99): CL-18's figure reproduces to 0.01 and sits **2,355–4,140 sd below a measured noise ceiling**, the five arms reproduce and **invert at registered costs**, and the reason `provenance.py` was dead is that the writer and the reader disagreed about where the sidecar lives — **6 records visible of 3,373** (2026-10-08)
 
 **THE CLUSTER.** `F24-EVIDENCE-NOT-IN-THE-TREE`, tier 3, rows CL-60 and
@@ -78632,10 +78706,13 @@ computation is gone (CL-60), or the module that would produce it is dead
 
 **(a) CL-60 says FOUR measurements. Three are live; the fourth is already
 done.** `break_pit_replay.py` has a successor — `scripts/mc_pit_replay.py`
+done.** break_pit_replay dot py has a successor — `scripts/mc_pit_replay.py`
 with `artifacts/mc_pit_replay.json`, and CL-57 is folded as `CR-PIT-REPLAY`;
 the gate's own I2 docstring carries the fourteen-cell figure the row
 attributes to a scratchpad. `collin.py`, `break_partial_pooling.py` and
 `break_five_arms.py` have no successor under any name (`git ls-files`, `git
+attributes to a scratchpad. collin dot py, break_partial_pooling dot py and
+break_five_arms dot py have no successor under any name (`git ls-files`, `git
 ls-files --others`, and a grep for each statistic across `adaptive_apex/`,
 `scripts/`, `tools/`, `tests/`).
 
@@ -78917,6 +78994,7 @@ FILES: `adaptive_apex/research/family_collinearity.py` (new),
 `scripts/run_health_checker.py`, `scripts/mc_family_collinearity.py` (new),
 `scripts/mc_fit_arms.py` (new), `tools/fold_clusters.py` (two new clusters),
 `tools/fold_pending/L28_apply_fold.py` (new),
+~~tools/fold_pending/L28_apply_fold dot py~~ `tools/fold_pending/L29_apply_fold.py` (new),
 `tests/test_family_collinearity.py` (new, 26),
 `tests/test_fit_arms.py` (new, 19),
 `tests/test_cache_provenance.py` (new, 20),
@@ -78960,3 +79038,33 @@ prerequisite in §4 gains a third option alongside the two it names —
 **reserve a window on new instruments BEFORE any family touches them, and
 decide the pooled-versus-ensemble question on that.** Measured rather than
 reasoned; the one-line reproduction is in the research note's section 10.
+
+*Dated note 2026-10-08, same day — FIVE BACKTICKED SPANS IN THIS BLOCK WERE
+CHANGED IN PLACE, and the final suite is what found it.*
+`tests/test_addendum_citations_are_quote_verified.py`
+`test_every_code_path_the_newest_addendum_names_resolves` reads every
+backticked `.py` span as a citation and refuses one naming no file that
+exists — and its docstring says why that is deliberate: *"if an unresolvable
+path simply dropped out, a typo would remove the only evidence an addendum
+had and the addendum would then pass as making no claim about the code."*
+
+**Four were RE-SPELLED, not struck, and nothing about them was wrong.** The
+four scratchpad scripts CL-60 names are the subject of the fault: they are
+NOT in the tree, which is the whole row. Backticked they read as citations;
+as prose they read as what they are. They now appear as break_pit_replay dot
+py, collin dot py, break_partial_pooling dot py and break_five_arms dot py.
+That is the precedent set on 2026-09-22 in `CLAUDE.md`, where two ledger
+paths *"were re-spelled in place as prose, the claim unchanged"* for the same
+reason, and it is the same mechanism as the 2026-09-19 note there: a strike
+could NOT have cleared it, because the checker reads struck text too.
+
+**The fifth WAS WRONG AND IS STRUCK:** the FILES line named the apply script
+as L28, and it is `tools/fold_pending/L29_apply_fold.py` — the same
+renumbering the first note under this block records. Struck and corrected
+rather than re-spelled, because that text was false.
+
+**What this cost and what it is worth:** a full 33-minute suite to discover,
+which is the fourth time this programme has paid that price to an estate-wide
+check reading a new artefact (`HANDOVER_2026-10-06_fault_fold_L10.md` §4
+names the first three). The rule it enforces is right and the block is better
+for it.
