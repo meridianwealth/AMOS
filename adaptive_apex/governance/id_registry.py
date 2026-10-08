@@ -885,6 +885,12 @@ CL_DISPOSITION: dict = {
     # WITHDRAWN there (`WITHDRAWN_FAULT_IDS`), never issued. CL-130..132 were
     # the first faults logged through it and are OPEN, in their own clusters.
     "117": "CR-FAULT-INTAKE",
+    # F36 — the ledger stager names text that travels INSIDE an existing
+    # addendum (a peer's dated note or struck correction), per block, beside
+    # the new headings it already named (CL-133). Attaches to L10, the row
+    # that built the stager; the proof is unchanged
+    # (research/R-F36-stage-report-notes.md). CL-138 is LOGGED by this fold.
+    "133": "CR-GOV-READINGS",
 }
 
 

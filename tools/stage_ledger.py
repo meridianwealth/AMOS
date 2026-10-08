@@ -15,6 +15,14 @@ explicit paths, re-proves the STAGED blob (another session may append between
 the proof and the add; an append keeps the proof true, anything else is
 caught), and prints whose addenda travel so the commit message can name them.
 It never commits.
+
+F36 / CL-133: it also names text added INSIDE existing addenda — another
+session's dated note or struck correction under a closed block, which no new
+heading announces — per block, with a line to paste into the commit message.
+Name a block you wrote a note under with `--note-under N`; it is then
+reported as yours, and refused if it gained nothing. The re-proof after the
+add compares these too, so a peer's note landing between proof and add is
+caught. It names the BLOCK, never the author: read that block's diff.
 """
 
 from __future__ import annotations
@@ -28,7 +36,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:                             # pragma: no cover
     sys.path.insert(0, str(REPO_ROOT))
 
-from adaptive_apex.governance.ledger_stage import prove_stageable  # noqa: E402
+from adaptive_apex.governance.ledger_stage import (PREAMBLE,  # noqa: E402
+                                                   prove_stageable)
 
 LEDGER = "MILESTONE_LEDGER.md"
 
@@ -36,6 +45,27 @@ LEDGER = "MILESTONE_LEDGER.md"
 def _git_bytes(*args: str) -> bytes:
     return subprocess.run(["git", *args], cwd=REPO_ROOT, capture_output=True,
                           check=True).stdout
+
+
+def _block_line(b) -> str:
+    where = "the preamble" if b.number == PREAMBLE else f"addendum {b.number}"
+    fix = f", {b.corrections} a struck correction" if b.corrections else ""
+    return f"under {where}: {b.lines} line{'' if b.lines == 1 else 's'}{fix}"
+
+
+def _report_notes(v) -> None:
+    for b in v.mine_notes:
+        print(f"  yours, inside a block: {_block_line(b)} — a peer's lines in "
+              f"the same block cannot be told apart; read its diff")
+    n = len(v.travelling_notes)
+    print(f"  TRAVELLING INSIDE EXISTING BLOCKS: {n} block"
+          f"{'' if n == 1 else 's'}"
+          + ("" if not n else " — NAME THESE in the commit message"))
+    for b in v.travelling_notes:
+        print(f"      {_block_line(b)} — {b.title[:80]}")
+    if n:
+        print("  paste: Other sessions' text travels inside existing blocks: "
+              + "; ".join(_block_line(b) for b in v.travelling_notes) + ".")
 
 
 def _report(v) -> None:
@@ -46,6 +76,7 @@ def _report(v) -> None:
           + ("" if not v.travelling else " — NAME THESE in the commit message"))
     for n, title in v.travelling:
         print(f"      {title[:110]}")
+    _report_notes(v)
     for r in v.reasons:
         print(f"  REFUSED: {r}")
     for line in v.lost[:10]:
@@ -63,12 +94,16 @@ def main(argv=None) -> int:
     ap.add_argument("--allow-incomplete", type=int, action="append",
                     default=[], help="a travelling addendum known complete "
                     "though it lacks a seam (repeatable; never wholesale)")
+    ap.add_argument("--note-under", type=int, action="append", default=[],
+                    help="an EXISTING addendum this session wrote a note "
+                    "inside (repeatable; refused if it gained no text)")
     ap.add_argument("paths", nargs="*", help="other explicit paths to stage")
     args = ap.parse_args(argv)
 
     head = _git_bytes("show", f"HEAD:{LEDGER}").decode("utf-8")
     wt = (REPO_ROOT / LEDGER).read_bytes().decode("utf-8")
-    v = prove_stageable(head, wt, args.mine, args.allow_incomplete)
+    v = prove_stageable(head, wt, args.mine, args.allow_incomplete,
+                        args.note_under)
     print(f"LEDGER STAGE PROOF over HEAD — {'OK' if v.ok else 'REFUSED'}")
     _report(v)
     if not v.ok:
@@ -78,8 +113,11 @@ def main(argv=None) -> int:
     subprocess.run(["git", "add", "--", LEDGER, *args.paths], cwd=REPO_ROOT,
                    check=True)
     staged = _git_bytes("show", f":{LEDGER}").decode("utf-8")
-    again = prove_stageable(head, staged, args.mine, args.allow_incomplete)
-    if not again.ok or again.travelling != v.travelling:
+    again = prove_stageable(head, staged, args.mine, args.allow_incomplete,
+                            args.note_under)
+    if (not again.ok or again.travelling != v.travelling
+            or again.travelling_notes != v.travelling_notes
+            or again.mine_notes != v.mine_notes):
         print("STAGED BLOB DIFFERS from what was proved — another session "
               "wrote between the proof and the add. Re-proved:")
         _report(again)

@@ -54,6 +54,39 @@ It does not prove the ledger is COHERENT — a clean union can still be wrong
 (Brun et al. 2011: 33% of clean merges were build or test conflicts), which
 is what the suite and the citation checks are for. It reads; it never writes
 the ledger.
+
+F36 / CL-133 — WORK THAT TRAVELS INSIDE A BLOCK, NOT ONLY UNDER A HEADING
+==========================================================================
+**The gap (R3):** `travelling` above is built from NEW HEADINGS only, so a
+dated note or a struck correction that another session wrote INSIDE an
+existing addendum (`tools/fold_pending/note_under_addendum.py` writes exactly
+that) rode along unreported: the stager printed "TRAVELLING: 0" and the
+committer wrote that nothing else travelled. Measured on the real history
+(research/R-F36-stage-report-notes.md): **120 of 607 consecutive ledger
+commit pairs** added text inside an existing block while the heading report
+read zero; the logged instance is `1bf1784` — 23 non-blank lines under three
+blocks (626, 627, 630), one of them a correction. The PROOF was sound; only
+the REPORT was narrower than it read.
+
+`notes_in_existing_blocks` names, per EXISTING block, the non-blank lines
+the working tree adds that HEAD's block lacks — as a MULTISET per block, not
+a line alignment, because alignment misreads moved text (the full-file
+recovery `05a29b9` re-ordered blocks: a histogram diff reads 242 lines added,
+the multiset reads none, and none were) — and splits out the struck
+corrections, which keep a gone line's words under the estate's own sanction
+mark. What it does that the check does not require: the preamble counts as a
+block; a heading corrected IN PLACE (`## Addendum ~~315~~ 316`, which the
+shared heading pattern cannot see) is split back out and paired with the
+heading it corrects, so a renumbering reads as one correction and not as 200
+lines under a neighbour; a block the caller names as carrying its OWN note
+(`notes_under`) must show added text or the proof refuses, like `--mine`.
+
+**What it cannot do, deliberately:** say WHOSE a line is. The text carries
+no author, and line attribution is unreliable even for people — four human
+labellers disagreed on ~11% of lines in Herbold et al. 2022. So it names the
+BLOCK and the COUNT; the committer reads that block's diff and names the
+owner. A block holding both the caller's note and a peer's is reported as
+the caller's, with that limit printed beside it.
 """
 
 from __future__ import annotations
@@ -61,16 +94,38 @@ from __future__ import annotations
 import re
 from collections import Counter
 from dataclasses import dataclass, field
-from typing import Iterable, Tuple
+from typing import Iterable, List, Tuple
 
 from adaptive_apex.governance.citation_check import split_addenda
-from adaptive_apex.health.checkers.architecture import classify_text_change
+from adaptive_apex.health.checkers.architecture import (_SANCTION,
+                                                        classify_text_change,
+                                                        kept_in)
 
 RULINGS_SEAM = re.compile(r"^RULINGS[.:]", re.M | re.I)
 FILES_SEAM = re.compile(r"^FILES[.:]", re.M | re.I)
 #: from `tests/test_done_index.py` MANDATORY_FROM — the seams are mandatory
 #: from here, so only an addendum at or above it can be judged incomplete
 SEAMS_MANDATORY_FROM = 402
+#: a heading corrected in place — `## Addendum ~~315~~ 316` — which the
+#: shared `citation_check.ADDENDUM_HEAD` (`^## Addendum (\d+)\b`) does not
+#: match; the number read is the one AFTER the strike. Used only to split a
+#: block for this report; every other reader still sees what that pattern sees
+STRUCK_HEAD = re.compile(r"^## Addendum ~~\d+~~\s*(\d+)\b")
+#: the number a BlockNote carries for the text before the first heading
+PREAMBLE = 0
+
+
+@dataclass(frozen=True)
+class BlockNote:
+    """Text added INSIDE one block HEAD already had (F36 / CL-133)."""
+    number: int                           # PREAMBLE (0) for the head of file
+    title: str                            # the block's heading as it now reads
+    notes: int                            # added non-blank lines, not corrections
+    corrections: int                      # struck corrections keeping a gone line
+
+    @property
+    def lines(self) -> int:
+        return self.notes + self.corrections
 
 
 @dataclass(frozen=True)
@@ -84,10 +139,127 @@ class StageVerdict:
     missing_mine: Tuple[int, ...]
     incomplete: Tuple[int, ...]           # new addenda lacking a seam
     reasons: Tuple[str, ...] = field(default=())
+    # F36 / CL-133: work travelling INSIDE existing blocks
+    mine_notes: Tuple[BlockNote, ...] = field(default=())
+    travelling_notes: Tuple[BlockNote, ...] = field(default=())
+    missing_notes: Tuple[int, ...] = field(default=())
 
 
 def _norm(text: str) -> str:
     return text.replace("\r\n", "\n")
+
+
+def _blocks(text: str) -> List[Tuple[int, str, str]]:
+    """(number, heading, text) for the preamble and every addendum, in file
+    order — `split_addenda`'s blocks, each split again at a STRUCK heading."""
+    lines = text.split("\n")
+    adds = split_addenda(text)
+    first = adds[0].start_line - 1 if adds else len(lines)
+    segments = [(PREAMBLE, "(before the first addendum)", "\n".join(lines[:first]))]
+    segments += [(a.number, a.title, a.text) for a in adds]
+    out = []
+    for number, title, body in segments:
+        part, cur = [], (number, title)
+        for ln in body.split("\n"):
+            m = STRUCK_HEAD.match(ln)
+            if m and part:
+                out.append((cur[0], cur[1], "\n".join(part)))
+                part, cur = [], (int(m.group(1)), ln.strip())
+            part.append(ln)
+        out.append((cur[0], cur[1], "\n".join(part)))
+    return out
+
+
+def _tally(number: int, title: str, old: str, new: str):
+    added = Counter(new.split("\n")) - Counter(old.split("\n"))
+    gone = Counter(old.split("\n")) - Counter(new.split("\n"))
+    lines = [ln for ln, k in added.items() for _ in range(k) if ln.strip()]
+    if not lines:
+        return None
+    gone_l = [ln for ln, k in gone.items() for _ in range(k) if ln.strip()]
+    corr = sum(1 for ln in lines
+               if _SANCTION.search(ln) and any(kept_in(g, ln) for g in gone_l))
+    return BlockNote(number, title, len(lines) - corr, corr)
+
+
+#: above this many blocks sharing one number AND heading, pairing is greedy
+EXACT_PAIRING_MAX = 6
+
+
+def _assign(js, cands, head, wt) -> dict:
+    """Pair working-tree blocks `js` with HEAD blocks `cands` that share a
+    key. Usually one each. Where a number AND its heading repeat (a
+    duplicate whose copies read alike), file order can pair a copy with the
+    wrong original and invent the difference as notes — so the pairing is
+    the one that LOSES the fewest HEAD lines (an append-only block keeps its
+    text), then adds the fewest, chosen jointly over the group."""
+    if len(js) == 1 and len(cands) == 1:
+        return {js[0]: cands[0]}
+    ctr = lambda side, k: Counter(side[k][2].split("\n"))
+
+    def cost(j, i):
+        h, w = ctr(head, i), ctr(wt, j)
+        return (sum((h - w).values()), sum((w - h).values()))
+
+    c = {(j, i): cost(j, i) for j in js for i in cands}
+    if len(js) <= EXACT_PAIRING_MAX and len(cands) <= EXACT_PAIRING_MAX:
+        from itertools import permutations
+        best = None
+        if len(js) <= len(cands):
+            for perm in permutations(cands, len(js)):
+                tot = tuple(map(sum, zip(*(c[j, i] for j, i in zip(js, perm)))))
+                if best is None or tot < best[0]:
+                    best = (tot, dict(zip(js, perm)))
+        else:
+            for perm in permutations(js, len(cands)):
+                tot = tuple(map(sum, zip(*(c[j, i] for j, i in zip(perm, cands)))))
+                if best is None or tot < best[0]:
+                    best = (tot, dict(zip(perm, cands)))
+        return best[1]
+    out, free = {}, list(cands)
+    for j in js:
+        if not free:
+            break
+        i = min(free, key=lambda i: c[j, i])
+        free.remove(i)
+        out[j] = i
+    return out
+
+
+def notes_in_existing_blocks(head_text: str, wt_text: str) -> Tuple[BlockNote, ...]:
+    """Every block HEAD already had that the working tree ADDS text inside,
+    in working-tree order. A block new to HEAD is never here — it is a
+    travelling (or the caller's) addendum, reported whole."""
+    head, wt = _blocks(_norm(head_text)), _blocks(_norm(wt_text))
+    pool: dict = {}
+    for i, (n, t, _) in enumerate(head):
+        pool.setdefault((n, t), []).append(i)
+    used = set()
+    pairs, unmatched, groups = {}, [], {}
+    for j, (n, t, _) in enumerate(wt):
+        (groups.setdefault((n, t), []) if (n, t) in pool else unmatched).append(j)
+    for key, js in groups.items():
+        pairs.update(_assign(js, pool[key], head, wt))
+    used.update(pairs.values())
+    # a heading corrected in place: the wt heading keeps the HEAD heading's
+    # words under a sanction mark — the same rule the proof uses for a line
+    for j in unmatched:
+        wt_head = wt[j][1]
+        if not _SANCTION.search(wt_head):
+            continue
+        free = [i for i, (n, t, _) in enumerate(head)
+                if i not in used and i and kept_in(t, wt_head)]
+        if free:
+            i = _assign([j], free, head, wt)[j]
+            used.add(i)
+            pairs[j] = i
+    out = []
+    for j in sorted(pairs):
+        n, t, text = wt[j]
+        note = _tally(n, t, head[pairs[j]][2], text)
+        if note:
+            out.append(note)
+    return tuple(out)
 
 
 def _dupes(numbers: Iterable[int]) -> set:
@@ -96,10 +268,13 @@ def _dupes(numbers: Iterable[int]) -> set:
 
 
 def prove_stageable(head_text: str, wt_text: str, mine: Iterable[int] = (),
-                    allow_incomplete: Iterable[int] = ()) -> StageVerdict:
-    """Whether `wt_text` may be committed whole over `head_text`."""
+                    allow_incomplete: Iterable[int] = (),
+                    notes_under: Iterable[int] = ()) -> StageVerdict:
+    """Whether `wt_text` may be committed whole over `head_text`.
+    `notes_under`: existing addenda the caller wrote a note INSIDE (F36)."""
     head, wt = _norm(head_text), _norm(wt_text)
     mine, allow = tuple(sorted(set(mine))), set(allow_incomplete)
+    under = tuple(sorted(set(notes_under)))
 
     verdict, lost, corrected = classify_text_change(head, wt)
 
@@ -126,6 +301,12 @@ def prove_stageable(head_text: str, wt_text: str, mine: Iterable[int] = (),
         and not (RULINGS_SEAM.search(a.text) and FILES_SEAM.search(a.text))
         and a.number not in allow))
 
+    in_block = notes_in_existing_blocks(head, wt)
+    mine_notes = tuple(b for b in in_block if b.number in under)
+    travelling_notes = tuple(b for b in in_block if b.number not in under)
+    missing_notes = tuple(n for n in under
+                          if not any(b.number == n for b in in_block))
+
     reasons = []
     if lost:
         reasons.append(f"{len(lost)} HEAD line(s) are not in the working tree "
@@ -140,7 +321,13 @@ def prove_stageable(head_text: str, wt_text: str, mine: Iterable[int] = (),
         reasons.append(f"new addendum(s) {list(incomplete)} lack a RULINGS or "
                        f"FILES seam — possibly mid-write; name each with "
                        f"--allow-incomplete only once its owner says it is done")
+    if missing_notes:
+        reasons.append(f"addendum(s) {list(missing_notes)} named as carrying "
+                       f"your note gain no text in the working tree")
     return StageVerdict(ok=not reasons, lost=tuple(lost), corrected=corrected,
                         mine=found_mine, travelling=travelling,
                         new_duplicates=new_dupes, missing_mine=missing_mine,
-                        incomplete=incomplete, reasons=tuple(reasons))
+                        incomplete=incomplete, reasons=tuple(reasons),
+                        mine_notes=mine_notes,
+                        travelling_notes=travelling_notes,
+                        missing_notes=missing_notes)

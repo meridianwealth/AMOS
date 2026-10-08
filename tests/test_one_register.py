@@ -648,6 +648,7 @@ FOLDED_CL_IDS = frozenset({
     #: (as -eb measured and composed under the literal) and is left alone.
     "118",    # L14 CR-CHECK-CAN-ANSWER — the re-judge names each spawn by its cell (F31)
     "129",    # L17 CR-STAT-POLICY — the census is read verified, never by absence (F30)
+    "133",    # L10 CR-GOV-READINGS — the stager names text travelling inside blocks (F36)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

@@ -295,6 +295,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a scheduling race in a harness - no store to plant in while every dial
     # reads 0.0
     "CL-135": "K00:design",
+    # the duplicate-number gate cannot reject a collision made by a heading
+    # corrected in place
+    "CL-138": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

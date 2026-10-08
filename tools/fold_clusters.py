@@ -755,6 +755,14 @@ CLUSTERS = (
         files=("scripts/counterfactual_cost_rejudge.py",),
         tier=3,
         note="Logged by the F31 fold (CL-118). Latent: every dial measures 0.0 today, so it moves no verdict until the regime_lag door's statistic changes (CL-03).",
+    Cluster(
+        key="F41-STRUCK-HEADING-PARSE",
+        mechanism="`citation_check.ADDENDUM_HEAD` does not match a heading corrected in place, so a struck-number heading is body text to every ledger reader and its collisions are invisible to the duplicate checks",
+        rows=("138",),
+        files=("adaptive_apex/governance/citation_check.py",),
+        tier=3,
+        note="Found by the F36 session's real-history leg (70ccc83). A CHECK repair under R3: never in the same act as a build. The ledger's two 316s need a struck renumbering of one of them by the ledger's own correction rule; F36's report already splits struck headings for its own count only.",
+    ),
     ),
 )
 
