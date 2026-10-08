@@ -26,7 +26,17 @@
   "L2": {
    "drifted": [],
    "examples": [],
-   "n": 101,
+   "n": 92,
+   "unlabelled": {
+    "CL-136": "NOT_OWED",
+    "CL-137": "NOT_OWED",
+    "CL-138": "NOT_OWED",
+    "CL-139": "NOT_OWED",
+    "CL-140": "OWED",
+    "CL-141": "NOT_OWED",
+    "CL-142": "NOT_OWED",
+    "CL-143": "OWED"
+   },
    "watch_missed": 0,
    "wrongly_asked": 0,
    "wrongly_hidden": 0
@@ -84,7 +94,17 @@
     "examples": [
      "CL-128"
     ],
-    "n": 101,
+    "n": 92,
+    "unlabelled": {
+     "CL-136": "NOT_OWED",
+     "CL-137": "NOT_OWED",
+     "CL-138": "NOT_OWED",
+     "CL-139": "NOT_OWED",
+     "CL-140": "OWED",
+     "CL-141": "NOT_OWED",
+     "CL-142": "NOT_OWED",
+     "CL-143": "OWED"
+    },
     "watch_missed": 1,
     "wrongly_asked": 0,
     "wrongly_hidden": 0
@@ -139,7 +159,17 @@
    "L2": {
     "drifted": [],
     "examples": [],
-    "n": 101,
+    "n": 92,
+    "unlabelled": {
+     "CL-136": "NOT_OWED",
+     "CL-137": "NOT_OWED",
+     "CL-138": "NOT_OWED",
+     "CL-139": "NOT_OWED",
+     "CL-140": "OWED",
+     "CL-141": "NOT_OWED",
+     "CL-142": "NOT_OWED",
+     "CL-143": "OWED"
+    },
     "watch_missed": 0,
     "wrongly_asked": 0,
     "wrongly_hidden": 0
@@ -201,7 +231,17 @@
      "CL-43",
      "CL-44"
     ],
-    "n": 101,
+    "n": 92,
+    "unlabelled": {
+     "CL-136": "NOT_OWED",
+     "CL-137": "NOT_OWED",
+     "CL-138": "NOT_OWED",
+     "CL-139": "NOT_OWED",
+     "CL-140": "OWED",
+     "CL-141": "NOT_OWED",
+     "CL-142": "NOT_OWED",
+     "CL-143": "OWED"
+    },
     "watch_missed": 0,
     "wrongly_asked": 6,
     "wrongly_hidden": 1
@@ -256,7 +296,17 @@
    "L2": {
     "drifted": [],
     "examples": [],
-    "n": 101,
+    "n": 92,
+    "unlabelled": {
+     "CL-136": "NOT_OWED",
+     "CL-137": "NOT_OWED",
+     "CL-138": "NOT_OWED",
+     "CL-139": "NOT_OWED",
+     "CL-140": "OWED",
+     "CL-141": "NOT_OWED",
+     "CL-142": "NOT_OWED",
+     "CL-143": "OWED"
+    },
     "watch_missed": 0,
     "wrongly_asked": 0,
     "wrongly_hidden": 0
@@ -311,7 +361,17 @@
    "L2": {
     "drifted": [],
     "examples": [],
-    "n": 101,
+    "n": 92,
+    "unlabelled": {
+     "CL-136": "NOT_OWED",
+     "CL-137": "NOT_OWED",
+     "CL-138": "NOT_OWED",
+     "CL-139": "NOT_OWED",
+     "CL-140": "OWED",
+     "CL-141": "NOT_OWED",
+     "CL-142": "NOT_OWED",
+     "CL-143": "OWED"
+    },
     "watch_missed": 0,
     "wrongly_asked": 0,
     "wrongly_hidden": 0
@@ -366,7 +426,17 @@
    "L2": {
     "drifted": [],
     "examples": [],
-    "n": 101,
+    "n": 92,
+    "unlabelled": {
+     "CL-136": "NOT_OWED",
+     "CL-137": "NOT_OWED",
+     "CL-138": "NOT_OWED",
+     "CL-139": "NOT_OWED",
+     "CL-140": "OWED",
+     "CL-141": "NOT_OWED",
+     "CL-142": "NOT_OWED",
+     "CL-143": "OWED"
+    },
     "watch_missed": 0,
     "wrongly_asked": 0,
     "wrongly_hidden": 0
@@ -421,7 +491,17 @@
    "L2": {
     "drifted": [],
     "examples": [],
-    "n": 101,
+    "n": 92,
+    "unlabelled": {
+     "CL-136": "NOT_OWED",
+     "CL-137": "NOT_OWED",
+     "CL-138": "NOT_OWED",
+     "CL-139": "NOT_OWED",
+     "CL-140": "OWED",
+     "CL-141": "NOT_OWED",
+     "CL-142": "NOT_OWED",
+     "CL-143": "OWED"
+    },
     "watch_missed": 0,
     "wrongly_asked": 0,
     "wrongly_hidden": 0

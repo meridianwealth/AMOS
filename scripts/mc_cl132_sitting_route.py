@@ -74,6 +74,7 @@ REAL_QUEUED = {"CL-11", "CL-14", "CL-22", "CL-23", "CL-30", "CL-34", "CL-39", "C
                "CL-105", "CL-106"}
 REAL_WATCHED = {"CL-43", "CL-128"}
 REAL_OPEN_AT_LABEL = 2026_10_08
+LABELLED_THROUGH = 135      # the highest CL id issued when the table was labelled; later rows are UNLABELLED
 
 
 # ------------------------------------------------------------------ L1 world --
@@ -172,15 +173,23 @@ def l1(seed: int, n: int, tmp: Path) -> dict:
 # ------------------------------------------------------------------ L2 real --
 
 def l2(vault: str, repo: str) -> dict:
+    """Scores ONLY the population the truth table was labelled over (CL-01..CL-135). A row logged later is
+    UNLABELLED — listed with the shipped reader's class, never scored. Until 2026-10-08's dated note under
+    addendum 635 every unknown OPEN row was scored as 'none', so the first owed ruling logged after the
+    labelling (CL-140, CL-143) read as a misroute of a reader that had routed it correctly."""
     rows = RL.routing(vault)
-    truth = {}
+    truth, unlabelled = {}, {}
     for r in rows:
         if not r["open"]:
+            continue
+        if int(r["id"].split("-")[1]) > LABELLED_THROUGH:
+            unlabelled[r["id"]] = r["class"]
             continue
         truth[r["id"]] = ("queued" if r["id"] in REAL_QUEUED else "watched" if r["id"] in REAL_WATCHED else "none")
     drifted = sorted((REAL_QUEUED | REAL_WATCHED) - set(truth))
     out = score(vault, repo, truth)
     out["drifted"] = drifted
+    out["unlabelled"] = dict(sorted(unlabelled.items(), key=lambda kv: int(kv[0].split("-")[1])))
     return out
 
 
@@ -285,6 +294,7 @@ def main(argv=None) -> int:
     g2 = out["green"]["L2"]
     print(f"L2 real, shipped: n={g2['n']} asked-wrongly={g2['wrongly_asked']} hidden={g2['wrongly_hidden']} "
           f"watch-missed={g2['watch_missed']} drifted={g2['drifted']}")
+    print(f"L2 unlabelled (logged after CL-{LABELLED_THROUGH}, listed, not scored): {g2['unlabelled']}")
     for s, r in out["green"]["L1"].items():
         print(f"L1 seed {s}, shipped: n={r['n']} asked-wrongly={r['wrongly_asked']} hidden={r['wrongly_hidden']} "
               f"watch-missed={r['watch_missed']}")

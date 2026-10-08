@@ -150,3 +150,14 @@ def test_the_tickets_tool_prints_the_conditional_watch(tmp_path):
                          encoding="utf-8").stdout
     assert "conditional rulings WATCHED, not asked (2)" in out and "CL-43" in out and "CL-128" in out
     assert "CL-34" not in out.split("WATCHED")[1]
+
+
+def test_the_gate_lists_a_row_logged_after_its_labelling_and_never_scores_it(tmp_path):
+    """The real leg's truth table covers CL-01..CL-135. A later OWED row (CL-140's shape) must read
+    UNLABELLED, not as a misroute of a reader that routed it correctly (dated note under addendum 635)."""
+    sys.path.insert(0, str(REPO / "scripts"))
+    import mc_cl132_sitting_route as G
+    vault = _vault(tmp_path, [_row("CL-11", "**YES** — the gap raise"), _row("CL-200", "**YES** — a later ruling")])
+    out = G.l2(vault, _repo(tmp_path))
+    assert out["unlabelled"] == {"CL-200": RL.OWED}
+    assert out["wrongly_asked"] == 0 and out["n"] == 1
