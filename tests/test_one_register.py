@@ -846,6 +846,7 @@ FOLDED_CL_IDS = frozenset({
     #: UNFOLDED baseline's move to 70; nothing else travels with it.
     "140",    # L32 CR-HOLDOUT-DISCIPLINE (addendum 649)
     "141",    # L32 CR-HOLDOUT-DISCIPLINE (addendum 649)
+    "159",    # L34 CR-CLUSTER-STATUS — the cluster tool counts OPEN rows; known failures verified (F27)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

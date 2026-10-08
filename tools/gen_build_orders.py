@@ -17,7 +17,8 @@ from pathlib import Path
 REPO = Path(r"C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod")
 sys.path.insert(0, str(REPO))
 
-from tools.fold_clusters import CLUSTERS, done_keys  # noqa: E402
+from tools.fold_clusters import (  # noqa: E402
+    CLUSTERS, done_keys, folded_in, open_in, open_rows, rows_label)
 
 METHOD = """okay let's do it in the following manner: make sure we do proper graded research before implementation. Primary sources first: journal papers, the practitioner's own book or blog, interview transcripts. Read at least one source that argues the other way. Grade every finding — **A** peer-reviewed and replicated · **B** practitioner-measured but self-published by someone selling something (say what) · **C** marketing or anecdote · **E** worth pre-registering as an experiment. Decide on A; let B shape; never lean on C. Reconcile the three sources rather than rank them: the code shows what actually runs, the vault shows what was intended and ruled, the research shows what is known to work each can be missing something the others supply. Where they disagree, work out *why* (stale document, unbuilt intent, an assumption the literature has since overturned) and decide on the reconciled picture not only that we should be break testing the research and see if we can double down and improvise on what's out there. if we do have a solution proposal which we think would be more superior we should put the solution into monte carlo to test it and then also double check if it misses scenarios that the research covered. before adopting it: reused holdout, hindsight labels, small N per cell, uncounted trials, cost differences, a settled ruling it re-opens, an existing module it duplicates. Fix what breaks; drop the fix if it can't be made honest. Only after that we implement.
 
@@ -41,6 +42,8 @@ EXTRA_READ = {
 
 
 DONE = done_keys()
+#: CL-159: every count below is OPEN rows, read once from the live register.
+LIVE = open_rows()
 
 
 def order() -> list:
@@ -52,6 +55,16 @@ def order() -> list:
     live = [c for c in out + rest if c.key not in DONE]
     shut = [c for c in out + rest if c.key in DONE]
     return live + shut
+
+
+def folded_note(c) -> str:
+    """CL-159: a partly-folded cluster says which rows are NOT the work."""
+    done = folded_in(c, LIVE)
+    if not done:
+        return ""
+    return ("\n**Already folded, not this window's work:** "
+            f"CL-{', CL-'.join(done)}. **Open:** "
+            f"CL-{', CL-'.join(open_in(c, LIVE))}.\n")
 
 
 def block(n: int, c) -> str:
@@ -78,8 +91,8 @@ under you.
 ---
 
 ## {n}. {c.key}
-**tier {c.tier} · {len(c.rows)} fault rows · {'RUNS ALONE' if c.alone else 'can share a wave'}**
-
+**tier {c.tier} · {rows_label(c, LIVE)} · {'RUNS ALONE' if c.alone else 'can share a wave'}**
+{folded_note(c)}
 {c.mechanism[:300]}{'…' if len(c.mechanism) > 300 else ''}
 {alone}
 <details><summary>paste this whole block into a fresh window</summary>
@@ -98,13 +111,15 @@ Then read, in full:
   HANDOVER_2026-10-06_fault_fold_L10.md   (the seven stations, the standing
                                            rules R1-R4 verbatim, and the
                                            cross-session protocol)
-  MILESTONE_LEDGER.md, bottom-up          (609, 610, 611 are the newest)
+  MILESTONE_LEDGER.md, bottom-up          (start at the newest addendum;
+                                           the number moves hourly)
 
-THE SUITE IS NOT GREEN AND IT IS NOT YOUR FAULT. Four long-standing failures
-are named individually in the handover's section 1. Record tests COLLECTED
-alongside tests PASSED, before and after your own changes, and compare against
-those four. Never report a pass count alone — a pass count cannot detect a
-deleted test.
+THE SUITE IS NOT GREEN AND IT MAY NOT BE YOUR FAULT. The failures that are
+nobody's regression, and whether each one STILL fails, are verified live by
+  py -3.14 tools/known_failures.py
+— compare against that, never against a list written in a document. Record
+tests COLLECTED alongside tests PASSED, before and after your own changes.
+Never report a pass count alone — a pass count cannot detect a deleted test.
 
 OTHER SESSIONS ARE LIVE IN THIS TREE. Use ListAgents and SendMessage.
 Coordinate ids and shared files BEFORE you write. Never git stash. Never
@@ -188,7 +203,7 @@ window. Running 10 at a time is about 5 rounds rather than 24.
     print(f"wrote {out.name}: {len(cs)} blocks")
     for i, c in enumerate(cs, 1):
         print(f"  {i:2d}. {c.key:32s} tier {c.tier} "
-              f"{len(c.rows)} rows{'  ALONE' if c.alone else ''}")
+              f"{rows_label(c, LIVE)}{'  ALONE' if c.alone else ''}")
     return 0
 
 

@@ -590,7 +590,7 @@ CLUSTERS = (
                   "conforms to `FAULT_LOG_HEADER` before it lands, and "
                   "assigning it to a cluster is unaided manual judgement — so "
                   "the path from a found fault to buildable work has no owner",
-        rows=("117", "159"),
+        rows=("117", "159", "166"),
         files=("tools/fold_pending/L02_apply_fold.py",
                "tools/fold_pending/CL111_log_fault.py",
                "tools/fold_pending/CL112_log_fault.py",
@@ -957,8 +957,15 @@ NOT_CONTENTION = (
 #: simulation measured as the largest reducer of escaped defects.
 
 
-def row_modules(c: "Cluster") -> set:
+def row_modules(c: "Cluster", open_only: bool = False) -> set:
     """The modules the cluster's OWN ROWS name, read from the live register.
+
+    `open_only` reads only the rows still OPEN (CL-159): a folded row's
+    modules are not going to be edited by the window that takes the cluster,
+    so counting them as contention is counting finished work as work. The
+    default stays False because `scripts/mc_orchestration.py` and
+    `scripts/measure_loop_main_stages.py` measured on the whole map, and
+    their recorded figures must not move under them.
 
     **THIS EXISTS BECAUSE THE HAND-MAINTAINED `files` LIST WAS BLIND TWICE.**
     First `scripts/plant_strategies.py` was missing from `F22` while that
@@ -978,7 +985,8 @@ def row_modules(c: "Cluster") -> set:
     idx = build_index()
     by_local = {i.local: i for i in idx.issuances if i.prefix == "CL"}
     mods = set()
-    for r in c.rows:
+    rows = open_in(c) if open_only else c.rows
+    for r in rows:
         i = by_local.get(r)
         if i is None:
             continue
@@ -996,9 +1004,10 @@ def row_modules(c: "Cluster") -> set:
     return mods
 
 
-def surfaces(c: "Cluster") -> set:
+def surfaces(c: "Cluster", open_only: bool = False) -> set:
     """A cluster's full contention surface: declared claim + what its rows name."""
-    return {f.split("/")[-1] for f in c.files} | row_modules(c)
+    return ({f.split("/")[-1] for f in c.files}
+            | row_modules(c, open_only=open_only))
 
 
 def conflicts(derived: bool = True) -> dict:
@@ -1008,12 +1017,16 @@ def conflicts(derived: bool = True) -> dict:
     is the honest graph; `--declared-only` shows the old, blind one so the
     difference is visible rather than asserted.
     """
-    surf = {c.key: (surfaces(c) if derived
+    # CL-159: a DONE cluster will never run again, so it can conflict with
+    # nothing, and a folded row's modules are no part of what a window edits.
+    finished = done_keys()
+    todo = [c for c in CLUSTERS if c.key not in finished]
+    surf = {c.key: (surfaces(c, open_only=True) if derived
                     else {f.split("/")[-1] for f in c.files})
-            for c in CLUSTERS}
+            for c in todo}
     out = {}
-    for a in CLUSTERS:
-        for b in CLUSTERS:
+    for a in todo:
+        for b in todo:
             if a.key >= b.key:
                 continue
             shared = sorted(surf[a.key] & surf[b.key])
@@ -1046,6 +1059,34 @@ def done_keys() -> set:
             and all(r not in live for r in c.rows)}
 
 
+def open_in(c: "Cluster", live: set = None) -> tuple:
+    """The cluster's rows that are still OPEN — the work a window is handed.
+
+    **CL-159.** Every display printed `len(c.rows)`, which counts the rows a
+    cluster has ALREADY folded: on 2026-10-08 `F21-GOVERNANCE-TOOLING` read
+    "7 fault rows" with six folded and one open, and `F27-FAULT-INTAKE` read
+    "2 rows" with one folded. `done_keys()` already derived the all-folded
+    case; the partly-folded case was the one nothing derived. The MAP keeps
+    every row it ever held — it is the record of which cluster folded what —
+    and the work is computed from the live register beside it.
+    """
+    live = open_rows() if live is None else live
+    return tuple(r for r in c.rows if r in live)
+
+
+def folded_in(c: "Cluster", live: set = None) -> tuple:
+    """The cluster's rows that already carry a disposition."""
+    live = open_rows() if live is None else live
+    return tuple(r for r in c.rows if r not in live)
+
+
+def rows_label(c: "Cluster", live: set = None) -> str:
+    """'N rows', or 'N of M rows open' when some are already folded."""
+    live = open_rows() if live is None else live
+    o, n = len(open_in(c, live)), len(c.rows)
+    return f"{n} rows" if o == n else f"{o} of {n} rows open"
+
+
 def waves(gate_tiers: bool = True) -> list:
     """Greedy packing into waves of mutually non-conflicting clusters.
 
@@ -1053,29 +1094,47 @@ def waves(gate_tiers: bool = True) -> list:
     get a wave to themselves, placed LAST — see F19's note for why that is a
     choice and not a derivation.
     """
+    # CL-159: a DONE cluster will never run, so it frees nothing and blocks
+    # nothing — it used to sit in `blocked_by` and steer the order — and a
+    # folded row's modules are no part of what a window edits.
     finished = done_keys()
-    surf = {c.key: surfaces(c) for c in CLUSTERS}
-    pending = [c for c in CLUSTERS if not c.alone and c.key not in finished]
-    solo = [c for c in CLUSTERS if c.alone and c.key not in finished]
-    blocked_by = {c.key: set() for c in CLUSTERS}
-    for a in CLUSTERS:
-        for b in CLUSTERS:
+    todo = [c for c in CLUSTERS if c.key not in finished]
+    surf = {c.key: surfaces(c, open_only=True) for c in todo}
+    blocked_by = {c.key: set() for c in todo}
+    for a in todo:
+        for b in todo:
             if a.key != b.key and (surf[a.key] & surf[b.key]):
                 blocked_by[a.key].add(b.key)
 
-    pending.sort(key=lambda c: (c.tier, -len(blocked_by[c.key]), c.key))
+    def pack(group: list) -> list:
+        group = sorted(group,
+                       key=lambda c: (c.tier, -len(blocked_by[c.key]), c.key))
+        packed = []
+        while group:
+            wave, taken = [], set()
+            for c in list(group):
+                if taken & surf[c.key]:
+                    continue
+                wave.append(c)
+                taken |= surf[c.key]
+                group.remove(c)
+            packed.append(wave)
+        return packed
+
+    # THE TIER GATE. `TIER_GATE` was declared on 2026-10-06 with "This is the
+    # gate" and read by NOTHING (commit a643029 introduced both the constant
+    # and the unused `gate_tiers` parameter), so on 2026-10-08 wave 1 held
+    # three tier-3 clusters beside open tier-1 and tier-2 work while
+    # `tools/gen_build_orders.py`'s `order()` honoured the ruling — two owners
+    # of one ruling disagreeing. A gated tier is packed only into waves AFTER
+    # every wave holding a tier it waits on, `alone` clusters included.
+    gated = {t for t, waits in TIER_GATE.items()} if gate_tiers else set()
     out = []
-    while pending:
-        wave, taken = [], set()
-        for c in list(pending):
-            if taken & surf[c.key]:
-                continue
-            wave.append(c)
-            taken |= surf[c.key]
-            pending.remove(c)
-        out.append(wave)
-    for c in solo:
-        out.append([c])
+    for phase in ([t for t in (1, 2, 3) if t not in gated], sorted(gated)):
+        if not phase:
+            continue
+        out += pack([c for c in todo if not c.alone and c.tier in phase])
+        out += [[c] for c in todo if c.alone and c.tier in phase]
     return out
 
 
@@ -1202,11 +1261,13 @@ def main(argv=None) -> int:
 
     sys.stdout.reconfigure(encoding="utf-8")
     cov = coverage()
+    live_now = open_rows()
 
     if args.json:
         print(json.dumps({
             "coverage": cov,
             "clusters": [{"key": c.key, "rows": list(c.rows),
+                          "open": list(open_in(c, live_now)),
                           "files": list(c.files), "tier": c.tier,
                           "alone": c.alone, "after": list(c.after),
                           "mechanism": c.mechanism, "note": c.note}
@@ -1286,27 +1347,46 @@ def main(argv=None) -> int:
         print("DONE — do not start a window on these:")
         for k in sorted(finished):
             rows = next(c.rows for c in CLUSTERS if c.key == k)
-            print(f"  {k:32s} {len(rows)} rows")
+            print(f"  {k:32s} {len(rows)} rows, all folded")
         if not finished:
             print("  (none yet)")
         print()
         print("NEXT, by wave — everything in wave 1 is safe together:")
         for n, w in enumerate(waves(), 1):
             if n > 2:
-                print(f"  ... {sum(len(x.rows) for ww in waves()[2:] for x in ww)}"
-                      f" rows in {len(waves()) - 2} later waves")
+                print(f"  ... {sum(len(open_in(x, live_now)) for ww in waves()[2:] for x in ww)}"
+                      f" open rows in {len(waves()) - 2} later waves")
                 break
             for c in w:
                 flag = "  [ALONE]" if c.alone else ""
                 blocked = "  BLOCKED ON A RULING" if "BLOCKED ON A RULING"                     in c.note else ""
                 print(f"  wave {n}  {c.key:32s} tier {c.tier} "
-                      f"{len(c.rows)} rows{flag}{blocked}")
+                      f"{rows_label(c, live_now)}{flag}{blocked}")
         print()
-        print("WAITING ON THE OWNER — these block or distort work:")
-        owed = [c for c in CLUSTERS
-                if "BLOCKED ON A RULING" in c.note and c.key not in finished]
-        for c in owed:
-            print(f"  {c.key:32s} CL-{', CL-'.join(c.rows)}")
+        print("WAITING ON THE OWNER — open rows of live clusters that the "
+              "rulings sitting holds:")
+        # CL-159: this read a cluster's NOTE for the words "BLOCKED ON A
+        # RULING" — prose written once, which stays true after the ruling is
+        # given. The sitting's queue is the live record (`--blockers` already
+        # reads it); a row leaves this list the moment it leaves the queue.
+        try:
+            import os
+            from adaptive_apex.alerts import rulings as RL
+            vault = os.environ.get("AMOS_VAULT") or os.path.expanduser(
+                "~/Documents/AMOS-vault")
+            qids = {str(getattr(i, "item_id", None) or getattr(i, "id", "?"))
+                    for i in RL.queue(str(REPO), vault)}
+        except Exception as exc:                       # pragma: no cover
+            qids = None
+            print(f"  the sitting is unreadable ({exc}) — not answered here")
+        if qids is not None:
+            owed = [(c, [f"CL-{r}" for r in open_in(c, live_now)
+                         if f"CL-{r}" in qids]) for c in live]
+            owed = [(c, h) for c, h in owed if h]
+            for c, h in owed:
+                print(f"  {c.key:32s} {', '.join(h)}")
+            if not owed:
+                print("  none — no open row of a live cluster is in the queue")
         print("  (also check: py -3.14 tools/rulings_tickets.py)")
         print()
         print("LAST 6 COMMITS — what the waves actually achieved:")
@@ -1321,16 +1401,16 @@ def main(argv=None) -> int:
         print("  py -3.14 tools/fold_clusters.py --waves")
         print("  then paste that cluster's block from BUILD_ORDERS.md")
         print()
-        print("KNOWN TEST FAILURES THAT ARE NOBODY'S REGRESSION — compare "
-              "against these:")
-        print("  test_addendum_citations..::..gains_no_new_duplicates  "
-              "(addendum 535, long-standing)")
-        print("  test_fx_per_pair_cost::..does_not_cost_the_crypto_blocks")
-        print("  test_opportunity_disposition::..fifteen_at_detection")
-        print("  test_supersede_duplicate_orders::..one_open_order_per_condition")
-        print("  test_one_register::test_the_fault_log_parses_as_an_issuance_site")
-        print("      ^ the CL ids are not contiguous (gaps are now CORRECT by "
-              "ruling); the assertion is what needs repair, not the ids")
+        # CL-159: this block was a LITERAL list, and one of its five entries
+        # had passed since five hours after it was written. The attribution
+        # is declared once in `tools/known_failures.py`; whether each entry
+        # STILL fails is run here, every time (0.64 s measured 2026-10-08).
+        print("KNOWN TEST FAILURES THAT ARE NOBODY'S REGRESSION — verified "
+              "NOW, compare against these:")
+        import datetime as _dt
+        from tools import known_failures as KF
+        for line in KF.render(KF.verify(), _dt.date.today()):
+            print(line)
         return 0
 
     if args.protocol:
@@ -1345,7 +1425,16 @@ def main(argv=None) -> int:
         for c in hits:
             print(f"{c.key}   [tier {c.tier}"
                   f"{' / ALONE' if c.alone else ''}]")
-            print(f"  rows: {', '.join('CL-' + r for r in c.rows)}")
+            print(f"  rows: {', '.join('CL-' + r for r in c.rows)}"
+                  f"   ({rows_label(c, live_now)})")
+            done_here = folded_in(c, live_now)
+            if done_here:
+                from adaptive_apex.governance.id_registry import CL_DISPOSITION
+                print("  ALREADY FOLDED — not this window's work:")
+                for r in done_here:
+                    print(f"    CL-{r} -> {CL_DISPOSITION.get(r, '?')}")
+                print(f"  OPEN — the work: "
+                      f"{', '.join('CL-' + r for r in open_in(c, live_now)) or 'none'}")
             print(f"  mechanism: {c.mechanism}")
             print(f"  exclusive files:")
             for f in c.files:
@@ -1431,13 +1520,13 @@ def main(argv=None) -> int:
               "file.\nThe SHARED WRITE SET is excluded by construction; see "
               "--protocol.\n")
         for n, w in enumerate(waves(), 1):
-            rows = sum(len(c.rows) for c in w)
-            print(f"WAVE {n}  —  {len(w)} cluster(s), {rows} fault row(s), "
+            rows = sum(len(open_in(c, live_now)) for c in w)
+            print(f"WAVE {n}  —  {len(w)} cluster(s), {rows} open fault row(s), "
                   f"{len(w)} session(s) in parallel")
             for c in w:
                 flag = "  [ALONE]" if c.alone else ""
                 print(f"    {c.key:32s} tier {c.tier}  "
-                      f"{len(c.rows)} rows{flag}")
+                      f"{rows_label(c, live_now)}{flag}")
             print()
         print(f"{len(CLUSTERS)} clusters over {len(waves())} waves. A serial "
               f"queue would be {len(CLUSTERS)} sessions deep.\n")
@@ -1492,7 +1581,7 @@ built.""")
             flag = "  [ALONE]" if c.alone else ""
             if c.key in finished:
                 flag += "  DONE"
-            print(f"  {c.key:32s} {len(c.rows):2d} rows{flag}")
+            print(f"  {c.key:32s} {rows_label(c, live_now)}{flag}")
             print(f"      {', '.join('CL-' + r for r in c.rows)}")
         print()
     if cov["unclustered"]:

@@ -377,6 +377,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a register row whose own cells cannot be split by any reader but one,
     # and the unsafe-row list misses two of five
     "CL-161": "K06",
+    # fold_clusters --check vs the intake door: partly-folded is NOT OK to one
+    # and written by the other
+    "CL-166": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

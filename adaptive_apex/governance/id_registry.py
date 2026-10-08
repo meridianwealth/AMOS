@@ -1019,6 +1019,15 @@ CL_DISPOSITION: dict = {
     # cache at all (`adaptive_apex/series/trusted_series.py`,
     # research/R-CL142-trusted-prefix-at-the-sweep.md).
     "142": "CR-TRUSTED-PREFIX",
+    # F27 — the cluster tool reports OPEN work: every display derives a
+    # cluster's open rows from the live register (`open_in`, `rows_label`),
+    # `waves()` stops counting folded rows' modules and DONE clusters, and
+    # the ruled TIER_GATE is enforced at last (it was read by nothing). The
+    # known-failure list is an attribution with a COMPUTED state in
+    # `tools/known_failures.py` — FAILS / CHANGED / PASSES / FLAKY /
+    # NOT_COLLECTED / UNVERIFIED — and the suite goes red the run a declared
+    # failure turns green (CL-159; research/R-F27-CL159-cluster-status.md).
+    "159": "CR-CLUSTER-STATUS",
 }
 
 
