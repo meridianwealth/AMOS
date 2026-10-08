@@ -332,7 +332,28 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: dial race, latent, cluster F38). MEASURED with `build_index()` after both
 #: rows landed: 131 active CL issuances, 66 without a disposition.
 #: ~~UNFOLDED_CL_BASELINE = 72~~   # LOWERED 2026-10-08 by the L31 / F43 fold (CL-142, addendum 648)
-UNFOLDED_CL_BASELINE = 70   # LOWERED 2026-10-08 by the F44 fold (CL-144, attached to L10)
+#: ~~UNFOLDED_CL_BASELINE = 70~~   # LOWERED 2026-10-08 by the F44 fold (CL-144, attached to L10)
+UNFOLDED_CL_BASELINE = 71   # RAISED 2026-10-08 by CL-161, logged through the door by the L32 / F01-remainder fold
+#: MEASURED with `build_index()` and this file's own `_cl` filter twice
+#: immediately after the door issued CL-161, both runs identical: **157 active
+#: CL issuances, 86 carrying a disposition and 71 without**, max id 161.
+#: CL-161 is the ONE id that entered and nothing was folded or un-folded by
+#: that act, so this is strictly +1 on f2's 70 and banks none of its work.
+#: **WHAT CL-161 IS, because it bears on this file more than on most.** Five
+#: fault rows carry a BARE PIPE inside a cell — `CL-15` (13 pipes, the span
+#: `\|ρ₁\|`), `CL-28` (12), `CL-76` (15), `CL-77` (15), `CL-107` (14) — against
+#: a fault-log header of 11, and `MISSHAPED_ROWS` declares only three of the
+#: five. That is what lets a column-normalising tool compute a 15-wide table
+#: and re-render the whole register, twice on 2026-10-08 (CL-146). The half
+#: worth carrying here: the tool reads the bare pipe as a boundary and pads
+#: AROUND it, so a whitespace-collapsed row comparison — the natural check
+#: after a re-render, and the one two sessions reached for — reports no
+#: content lost on a file whose cell text HAS changed. Found by this fold
+#: measuring the pipe counts; the content-damage half was found by session
+#: -10 diffing its own repair against HEAD rather than trusting that the file
+#: parsed. Logged, not fixed: escaping the pipes edits rows the list exists to
+#: declare unsafe to edit, which is circular, so the remedy wants its own
+#: ruling.
 #: MEASURED with `build_index()` and this file's own `_cl` filter with the
 #: "144" disposition in place and every other session's rows as they stood on
 #: disk: **156 active CL issuances, 86 carrying a disposition and 70

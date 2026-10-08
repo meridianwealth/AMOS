@@ -815,7 +815,7 @@ CLUSTERS = (
     Cluster(
         key="F46-REGISTER-SHAPE-UNWATCHED",
         mechanism="the one register's SHAPE is watched by nothing on its own account: an external writer can re-render `05-build/open-items.md` wholesale and every append-only monitor passes because no content is lost, while every register reader fails at once and the obvious repair, a git checkout of the file, destroys uncommitted rows",
-        rows=("146",),
+        rows=("146", "161"),
         files=("adaptive_apex/governance/id_registry.py",),
         tier=2,
         note="Found 2026-10-08 by the F43 session from a peer's warning, and DELIBERATELY NOT folded into F44 (CL-144, the ledger line-merge): f2, which owns F44, states its guard is base-relative and per run, refusing an ADDED line that nearly duplicates the HEAD line beside it inside `ledger_stage`, so a whole-file table re-pad over a different file aligns as REPLACE runs with no kept twin and its guard cannot and should not claim the catch. What the two share is only the class. The writer is NOT located (R4 clause (b))",
@@ -891,6 +891,14 @@ CLUSTERS = (
         files=("data/health/work_orders.jsonl", "tests/test_supersede_duplicate_orders.py"),
         tier=2,
         note="Make the one-per-condition rule a property of filing, not a periodic act.",
+    ),
+    Cluster(
+        key="F56-DONE-CREDITED-TO-ANY-COMMIT",
+        mechanism="`done_index` verifies a BUILT claim by asking whether a commit touched a file the claim names on or after the claim's date, never whether that commit contains the claimed work - so a shared file committed by other sessions verifies claims that are still entirely uncommitted",
+        rows=("160",),
+        files=("adaptive_apex/governance/done_index.py",),
+        tier=2,
+        note="Found 2026-10-08 by the F43 session on its own row while checking its fold had landed, and measured rather than reasoned: the crediting commit is named, dated three hours before the build, and shown not to contain it. DISTINCT from CL-111 (the claim read as a substring) and CL-101 (a claim checked against content HEAD no longer has), which are both about the CLAIM; this is about the VERIFICATION. Not folded into F21-GOVERNANCE-TOOLING, which already holds CL-111 and is PARTLY FOLDED, because adding a row to a partly-folded cluster is what `tools/fold_clusters.py --check` reports as handing a window closed rows",
     ),
 )
 

@@ -371,6 +371,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-158": "K08",
     # the status row count and the dispositions hold one fact and disagree
     "CL-159": "K05",
+    # a BUILT claim credited to a commit that does not contain the work:
+    # verification satisfied by any same-day touch of a shared file
+    "CL-160": "K06",
+    # a register row whose own cells cannot be split by any reader but one,
+    # and the unsafe-row list misses two of five
+    "CL-161": "K06",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
