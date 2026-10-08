@@ -23,6 +23,11 @@ Name a block you wrote a note under with `--note-under N`; it is then
 reported as yours, and refused if it gained nothing. The re-proof after the
 add compares these too, so a peer's note landing between proof and add is
 caught. It names the BLOCK, never the author: read that block's diff.
+
+F44 / CL-144: it REFUSES a correction carried in both forms — an added line
+nearly duplicating the HEAD line beside it — and, where a lost HEAD line was
+in fact replaced in place, prints what replaced it and says to STRIKE rather
+than restore: restoring a line beside its replacement is how CL-144 was made.
 """
 
 from __future__ import annotations
@@ -79,8 +84,17 @@ def _report(v) -> None:
     _report_notes(v)
     for r in v.reasons:
         print(f"  REFUSED: {r}")
+    replaced = dict(v.replaced)
     for line in v.lost[:10]:
         print(f"      lost: {line[:110]}")
+        if line in replaced:
+            print(f"        replaced in place by: {replaced[line][:96]}")
+    # F44 / CL-144: a correction carried in both forms
+    for m in v.merged[:10]:
+        where = "the preamble" if m.number == PREAMBLE else f"addendum {m.number}"
+        print(f"      both forms, under {where} (similarity {m.score}):")
+        print(f"        kept : {m.kept[:100]}")
+        print(f"        added: {m.added[:100]}")
 
 
 def main(argv=None) -> int:

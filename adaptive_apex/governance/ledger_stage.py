@@ -89,6 +89,29 @@ labellers disagreed on ~11% of lines in Herbold et al. 2022. So it names the
 BLOCK and the COUNT; the committer reads that block's diff and names the
 owner. A block holding both the caller's note and a peer's is reported as
 the caller's, with that limit printed beside it.
+
+F44 / CL-144 — A CORRECTION IN BOTH FORMS, AND THE REMEDY THAT MADE IT
+=======================================================================
+**The gap (R3):** the proof is "no HEAD line lost", and a line DUPLICATED by
+a variant loses nothing — so on 2026-10-08 addendum 640 was committed
+(`bd78883`) holding four superseded lines beside their four corrections, and
+this proof read OK. Worse, THIS module invited it: the four had been
+re-spelled in place with no strike, the proof reported them LOST, and the
+session put them back byte-equal after their HEAD predecessors, directly
+above their replacements. Lost was right on its record; restore was the
+wrong remedy, and nothing said so.
+
+So the proof now (1) REFUSES a merged correction — an added line that nearly
+duplicates the HEAD line beside it, judged per block against HEAD by
+`adaptive_apex/governance/merged_correction.py` (base-relative and per run,
+because the static form was refuted on the live ledger), and (2) names a
+lost line that was REPLACED in place, so the refusal says *strike, do not
+restore*. What it does that the check does not require: (2) — CL-144 asks
+for a detector; the defect was made by a remedy, and a detector alone would
+have let it be made and then refused it. The form the refusal prescribes is
+the one addendum 640's CL-144 note found by measurement to satisfy both this
+proof and the citation test: the HEAD words struck in original order on the
+same line, the correction after each.
 """
 
 from __future__ import annotations
@@ -99,6 +122,7 @@ from dataclasses import dataclass, field
 from typing import Iterable, List, Tuple
 
 from adaptive_apex.governance.citation_check import split_addenda
+from adaptive_apex.governance.merged_correction import replacements, twins
 from adaptive_apex.health.checkers.architecture import (_SANCTION,
                                                         classify_text_change,
                                                         kept_in)
@@ -146,6 +170,10 @@ class StageVerdict:
     mine_notes: Tuple[BlockNote, ...] = field(default=())
     travelling_notes: Tuple[BlockNote, ...] = field(default=())
     missing_notes: Tuple[int, ...] = field(default=())
+    # F44 / CL-144: a correction carried in both forms, and lost lines
+    # that were in fact replaced in place (gone line, what stands there)
+    merged: Tuple["MergedLine", ...] = field(default=())
+    replaced: Tuple[Tuple[str, str], ...] = field(default=())
 
 
 def _norm(text: str) -> str:
@@ -223,6 +251,21 @@ def notes_in_existing_blocks(head_text: str, wt_text: str) -> Tuple[BlockNote, .
     """Every block HEAD already had that the working tree ADDS text inside,
     in working-tree order. A block new to HEAD is never here — it is a
     travelling (or the caller's) addendum, reported whole."""
+    head, wt, pairs = _paired_blocks(head_text, wt_text)
+    out = []
+    for j in sorted(pairs):
+        n, t, text = wt[j]
+        note = _tally(n, t, head[pairs[j]][2], text)
+        if note:
+            out.append(note)
+    return tuple(out)
+
+
+def _paired_blocks(head_text: str, wt_text: str):
+    """(HEAD blocks, working-tree blocks, {wt index: HEAD index}) — the one
+    pairing every per-block reading here uses (F44 lifted it out of
+    `notes_in_existing_blocks` unchanged, so the notes report and the
+    merged-correction check can never pair a block two ways)."""
     head, wt = _blocks(_norm(head_text)), _blocks(_norm(wt_text))
     pool: dict = {}
     for i, (n, t, _) in enumerate(head):
@@ -246,12 +289,51 @@ def notes_in_existing_blocks(head_text: str, wt_text: str) -> Tuple[BlockNote, .
             i = _assign([j], free, head, wt)[j]
             used.add(i)
             pairs[j] = i
+    return head, wt, pairs
+
+
+@dataclass(frozen=True)
+class MergedLine:
+    """F44 / CL-144: a line the working tree adds beside the HEAD line it
+    nearly duplicates — a correction carried in BOTH its forms."""
+    number: int                 # the block (PREAMBLE for the head of file)
+    added: str
+    kept: str
+    score: float
+
+
+def merged_corrections(head_text: str, wt_text: str) -> Tuple[MergedLine, ...]:
+    """Every merged correction inside a block HEAD already had, judged per
+    block against HEAD's own copy by `merged_correction.twins`."""
+    head, wt, pairs = _paired_blocks(head_text, wt_text)
     out = []
     for j in sorted(pairs):
-        n, t, text = wt[j]
-        note = _tally(n, t, head[pairs[j]][2], text)
-        if note:
-            out.append(note)
+        n, _t, text = wt[j]
+        old = head[pairs[j]][2]
+        if old == text:
+            continue
+        for tw in twins(old.split("\n"), text.split("\n")):
+            out.append(MergedLine(n, tw.added, tw.kept, tw.score))
+    return tuple(out)
+
+
+def replaced_in_place(head_text: str, wt_text: str,
+                      lost: Iterable[str]) -> Tuple[Tuple[str, str], ...]:
+    """F44: which LOST HEAD lines were in fact REPLACED — a near-twin stands
+    where each was. The stager's "lost" is right on its own record and the
+    remedy it invites (put the line back) is what made CL-144: restored
+    beside its replacement, the block carries both. Naming the replacement
+    lets the refusal say what to do instead."""
+    lost = set(lost)
+    head, wt, pairs = _paired_blocks(head_text, wt_text)
+    out = []
+    for j in sorted(pairs):
+        old, text = head[pairs[j]][2], wt[j][2]
+        if old == text:
+            continue
+        for r in replacements(old.split("\n"), text.split("\n")):
+            if r.gone in lost:
+                out.append((r.gone, r.by))
     return tuple(out)
 
 
@@ -311,10 +393,25 @@ def prove_stageable(head_text: str, wt_text: str, mine: Iterable[int] = (),
     missing_notes = tuple(n for n in under
                           if not any(b.number == n for b in in_block))
 
+    merged = merged_corrections(head, wt)
+    replaced = replaced_in_place(head, wt, lost) if lost else ()
+
     reasons = []
     if lost:
         reasons.append(f"{len(lost)} HEAD line(s) are not in the working tree "
                        f"and no struck correction keeps their words")
+    if replaced:
+        reasons.append(
+            f"{len(replaced)} of them were REPLACED IN PLACE, not lost — do NOT "
+            f"restore a HEAD line beside its replacement (that is CL-144, a "
+            f"correction in both forms); strike the HEAD words in their "
+            f"original order on the same line and put the correction after "
+            f"them, so the line keeps its words under the sanction mark")
+    if merged:
+        reasons.append(
+            f"{len(merged)} added line(s) nearly duplicate the HEAD line they "
+            f"stand beside — a correction carried in BOTH forms (CL-144); keep "
+            f"one line, with the HEAD words struck in it")
     if new_dupes:
         reasons.append(f"new duplicate addendum number(s) {list(new_dupes)} — "
                        f"renumber before committing; after, it is permanent")
@@ -334,4 +431,5 @@ def prove_stageable(head_text: str, wt_text: str, mine: Iterable[int] = (),
                         incomplete=incomplete, reasons=tuple(reasons),
                         mine_notes=mine_notes,
                         travelling_notes=travelling_notes,
-                        missing_notes=missing_notes)
+                        missing_notes=missing_notes,
+                        merged=merged, replaced=replaced)

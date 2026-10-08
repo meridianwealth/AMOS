@@ -393,11 +393,17 @@ class AppendOnlyMonitor:
             elif text_ledger and os.path.exists(self._prev_path(ledger_path)):
                 with gzip.open(self._prev_path(ledger_path), "rb") as fh:
                     old_text = fh.read().decode("utf-8", errors="replace")
-                verdict, lost, corrected = classify_text_change(old_text, data.decode("utf-8", errors="replace"))
+                new_text = data.decode("utf-8", errors="replace")
+                verdict, lost, corrected = classify_text_change(old_text, new_text)
+                merged = merged_text_lines(old_text, new_text)
                 self.last[ledger_path] = (
                     f"{corrected} sanctioned in-place correction(s), history kept"
-                    + (f"; {len(lost)} line(s) LOST: " + " | ".join(l[:90] for l in lost[:3]) if lost else ""))
-                self._record(ledger_path, verdict, corrected, lost)
+                    + (f"; {len(lost)} line(s) LOST: " + " | ".join(l[:90] for l in lost[:3]) if lost else "")
+                    # F44 / CL-144, SHADOW: named, never a verdict change
+                    + (f"; SHADOW: {len(merged)} line(s) carried in BOTH forms beside their "
+                       f"original (CL-144): " + " | ".join(m[:90] for m in merged[:3])
+                       if merged else ""))
+                self._record(ledger_path, verdict, corrected, lost, merged)
             else:
                 verdict = "RED"       # truncation or a rewritten machine store
                 self.last[ledger_path] = "the prefix changed and this store allows no correction"
@@ -413,14 +419,35 @@ class AppendOnlyMonitor:
             json.dump(self.snaps, fh, sort_keys=True)
         return verdict
 
-    def _record(self, ledger_path: str, verdict: str, corrected: int, lost: List[str]) -> None:
+    def _record(self, ledger_path: str, verdict: str, corrected: int, lost: List[str],
+                merged: List[str] = ()) -> None:
         try:
             from adaptive_apex.governance.locked_append import append_line
         except ImportError:                                   # pragma: no cover
             return
-        append_line(os.path.join(self.root, CHANGES_BASENAME), json.dumps(
-            {"ledger": ledger_path, "verdict": verdict, "corrected": corrected,
-             "lost": [l[:300] for l in lost[:20]], "lost_count": len(lost)}, sort_keys=True))
+        row = {"ledger": ledger_path, "verdict": verdict, "corrected": corrected,
+               "lost": [l[:300] for l in lost[:20]], "lost_count": len(lost)}
+        if merged:
+            row["merged_shadow"] = [m[:300] for m in merged[:20]]
+            row["merged_count"] = len(merged)
+        append_line(os.path.join(self.root, CHANGES_BASENAME), json.dumps(row, sort_keys=True))
+
+
+def merged_text_lines(old_text: str, new_text: str) -> List[str]:
+    """F44 / CL-144, SHADOW: the lines a text ledger's change ADDS that nearly
+    duplicate the line they stand beside — a correction carried in BOTH its
+    forms, which `classify_text_change` cannot see because nothing is lost.
+    Read per block through `ledger_stage.merged_corrections` (the stager's
+    own pairing), imported here lazily because that module imports this one.
+
+    RECORDED AND NAMED, NEVER A VERDICT CHANGE: the stager REFUSES the same
+    shape at commit; here it rides on the existing receipt's detail until a
+    detector change claims it with evidence (the detector gate's rule)."""
+    try:
+        from adaptive_apex.governance.ledger_stage import merged_corrections
+    except ImportError:                                       # pragma: no cover
+        return []
+    return [m.added for m in merged_corrections(old_text, new_text)]
 
 
 def single_writer_receipt(run_on: str, graph: MeasuredDependencyGraph,
