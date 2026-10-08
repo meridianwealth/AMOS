@@ -92,6 +92,63 @@ def persistence_state(persistence: Optional[int]) -> str:
     return "STANDING" if persistence >= STANDING_RUN_DAYS else "TRANSIENT"
 
 
+#: F55 / CL-158 (2026-10-08): the statuses that hold a condition's ONE live
+#: order. BLOCKED is live: it is in the queue's standing set and I24's
+#: freshness rule re-opens it. The I25 act of 2026-10-03 de-duplicated OPEN
+#: only — 654 OPEN, 90 BLOCKED at its start — and the 80 duplicates of
+#: 2026-10-08 were all among those 90, re-opened after the act. Measured,
+#: not argued: no order filed since the act duplicates any condition.
+LIVE_STATUSES = ("OPEN", "BLOCKED_STALE_LOCATOR")
+
+
+def order_condition(order) -> tuple:
+    """The CONDITION an order stands for: its finding ids in the canonical
+    (date-free) form, and its lenses. One definition, shared by the queue's
+    admission rule, the I25 act and — through ``condition_key`` — the fix
+    loop's row key, so the three cannot drift apart. Accepts a stored row
+    (dict) or a ``WorkOrder``."""
+    from .fix_loop import condition_key          # the canonical finding key
+    get = order.get if isinstance(order, dict) else (lambda k: getattr(order, k, None))
+    return (tuple(sorted(condition_key(str(f)) for f in get("finding_ids") or [])),
+            tuple(sorted(get("lenses") or [])))
+
+
+def admit_one_per_condition(orders: Iterable, filed_tonight: Iterable[str] = ()
+                            ) -> List[tuple]:
+    """H30's *one work order per root cause*, as a property of admission.
+
+    Among a condition's LIVE orders exactly one stands; the rest are returned
+    as ``(order, keeper_id)`` to be superseded on the record — never deleted.
+
+    THE KEEPER. An order that was standing before tonight ABSORBS one filed
+    tonight: a duplicate filing must not move a condition's history (its
+    fix-loop row, its closure-chain row) onto a new id — that split is the
+    harm CL-158 names. Among standing duplicates the NEWEST stands, which is
+    I25's rule kept rather than re-opened; measured on 2026-10-08, every
+    fix-loop row on the ten duplicated conditions is attached to the newest.
+    Pure: nothing is mutated or written here.
+    """
+    tonight = set(filed_tonight)
+    by_cond: Dict[tuple, list] = {}
+    for o in orders:
+        status = o.get("status") if isinstance(o, dict) else o.status
+        if status in LIVE_STATUSES:
+            by_cond.setdefault(order_condition(o), []).append(o)
+    out: List[tuple] = []
+    for rows in by_cond.values():
+        if len(rows) < 2:
+            continue
+        oid = (lambda r: str(r.get("order_id") if isinstance(r, dict) else r.order_id))
+        rows.sort(key=lambda r: (oid(r) not in tonight, oid(r)))
+        keep = oid(rows[-1])
+        out.extend((r, keep) for r in rows[:-1])
+    return out
+
+
+def superseded_by(keeper_id: str, why: str) -> str:
+    return f"superseded by {keeper_id} — {why}"
+
+
 class WorkOrderMisuse(Exception):
     """The queue or an order was used in a way H27/H28 forbid."""
 
@@ -107,7 +164,7 @@ class WorkOrder:
     severity: float
     money_path: bool
     locator_commit: str          #: Commit the locator was generated at.
-    status: str = "OPEN"         #: OPEN | BLOCKED_STALE_LOCATOR | CLOSED.
+    status: str = "OPEN"         #: OPEN | BLOCKED_STALE_LOCATOR | CLOSED | SUPERSEDED.
     closed_by: Optional[str] = None  #: Git evidence on close.
     #: HC-39b: distinct run days this order's defect has been seen on.
     #: None is UNCOUNTED and is never read as 1. Last, because the fields
@@ -214,7 +271,7 @@ class WorkOrderQueue:
     block the order, not the queue."""
 
     def __init__(self, orders: Iterable[WorkOrder], head_commit: str,
-                 freshness=None) -> None:
+                 freshness=None, filed_tonight: Iterable[str] = ()) -> None:
         """``freshness`` (I24, 2026-10-03): an optional rule
         ``order -> "FRESH" | "STALE" | "NO_LOCATOR" | "UNMEASURED"`` that
         replaces the bare commit comparison. Without it the old rule holds
@@ -246,6 +303,16 @@ class WorkOrderQueue:
             orders, key=lambda o: (-o.severity,
                                    -(o.persistence if o.persistence
                                      is not None else -1)))
+        # F55 / CL-158: one LIVE order per condition, applied every time the
+        # queue is assembled — so every filing and every re-open passes
+        # through it, which a periodic act cannot promise. Before the
+        # freshness pass, so a superseded order is never re-opened by it.
+        self.superseded = admit_one_per_condition(self.orders, filed_tonight)
+        for o, keep in self.superseded:
+            o.status = "SUPERSEDED"
+            o.closed_by = superseded_by(
+                keep, "one live order per condition, applied at the queue's "
+                      "admission (F55 / CL-158)")
         for o in self.orders:
             if freshness is not None:
                 state = freshness(o)

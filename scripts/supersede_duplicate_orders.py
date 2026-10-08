@@ -20,6 +20,11 @@ The originals are not copied — nothing is overwritten — and the record of
 what was superseded by what is written to the output folder. Idempotent: a
 second run finds nothing to do. The wall clock is read once, for the default
 run day.
+
+F55 / CL-158 (2026-10-08): the rule is now `work_orders.admit_one_per_condition`,
+applied by the nightly queue at every admission; this script is the same rule
+run on demand. It read OPEN only, so the 90 BLOCKED orders of 2026-10-03 stood
+outside it and came back as 80 duplicates when I24 re-opened them.
 """
 
 from __future__ import annotations
@@ -28,23 +33,21 @@ import argparse
 import datetime as _dt
 import json
 import os
-import re
 import sys
 import time
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple  # noqa: F401
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adaptive_apex.health import HEALTH_DATA_DIR                    # noqa: E402
-from adaptive_apex.health.work_orders import WORK_ORDERS_BASENAME  # noqa: E402
-
-_DATED_PREFIX = re.compile(r"^F-\d{4}-\d{2}-\d{2}-")
+from adaptive_apex.health.work_orders import (WORK_ORDERS_BASENAME,  # noqa: E402
+                                              admit_one_per_condition,
+                                              order_condition)
 
 
 def condition_of(order: dict) -> Tuple[Tuple[str, ...], Tuple[str, ...]]:
-    ids = tuple(sorted(_DATED_PREFIX.sub("F-", str(f))
-                       for f in order.get("finding_ids") or []))
-    return ids, tuple(sorted(order.get("lenses") or []))
+    """F55 / CL-158: the ONE definition, `work_orders.order_condition`."""
+    return order_condition(order)
 
 
 def latest_orders(path: str) -> Dict[str, dict]:
@@ -63,19 +66,14 @@ def latest_orders(path: str) -> Dict[str, dict]:
 
 
 def plan(path: str) -> List[Tuple[dict, str]]:
-    """[(order to supersede, order id that stands for the condition)]."""
-    by_cond: Dict[tuple, List[dict]] = {}
-    for oid, r in latest_orders(path).items():
-        if r.get("status") == "OPEN":
-            by_cond.setdefault(condition_of(r), []).append(r)
-    out = []
-    for cond, rows in by_cond.items():
-        if len(rows) < 2:
-            continue
-        rows.sort(key=lambda r: str(r.get("order_id")))
-        keep = rows[-1]["order_id"]
-        out.extend((r, keep) for r in rows[:-1])
-    return out
+    """[(order to supersede, order id that stands for the condition)].
+
+    F55 / CL-158: the queue's own admission rule over the LIVE set (OPEN and
+    BLOCKED_STALE_LOCATOR). The first form read OPEN only and skipped the 90
+    blocked orders that I24's freshness rule later re-opened as 80
+    duplicates. All standing, so the newest stands, as before."""
+    return sorted(admit_one_per_condition(latest_orders(path).values()),
+                  key=lambda t: str(t[0].get("order_id")))
 
 
 def main() -> int:
@@ -91,7 +89,7 @@ def main() -> int:
     open_before = sum(1 for r in latest.values() if r.get("status") == "OPEN")
     todo = plan(path)
     conditions = len({condition_of(r) for r in latest.values()
-                      if r.get("status") == "OPEN"})
+                      if r.get("status") in ("OPEN", "BLOCKED_STALE_LOCATOR")})
     print(f"open orders {open_before}, distinct conditions {conditions}, "
           f"to supersede {len(todo)}")
     if not todo:
@@ -108,12 +106,14 @@ def main() -> int:
         json.dump({"run_on": run_on, "open_before": open_before,
                    "open_after": open_before - len(todo),
                    "conditions": conditions, "rows": record}, fh, indent=1)
-    with open(path, "a", encoding="utf-8") as fh:
-        for r, keep in todo:
-            fh.write(json.dumps({**r, "status": "SUPERSEDED",
-                                 "closed_by": f"superseded by {keep} — the same "
-                                              f"condition under a dated id (I25 act "
-                                              f"{run_on})"}, sort_keys=True) + "\n")
+    # F55 / CL-158: one locked row per append (I53, CL-100) — the nightly
+    # filer writes this store too.
+    from adaptive_apex.governance.locked_append import append_line
+    for r, keep in todo:
+        append_line(path, json.dumps({**r, "status": "SUPERSEDED",
+                                      "closed_by": f"superseded by {keep} — the same "
+                                                   f"condition under a dated id (I25 act "
+                                                   f"{run_on})"}, sort_keys=True))
     print(f"applied: {len(todo)} superseded; open {open_before} -> "
           f"{open_before - len(todo)}; record in {out}")
     return 0

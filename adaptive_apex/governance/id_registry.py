@@ -1028,6 +1028,14 @@ CL_DISPOSITION: dict = {
     # NOT_COLLECTED / UNVERIFIED — and the suite goes red the run a declared
     # failure turns green (CL-159; research/R-F27-CL159-cluster-status.md).
     "159": "CR-CLUSTER-STATUS",
+    # F55 — one LIVE work order per condition, held at the queue's admission
+    # (`work_orders.admit_one_per_condition`, applied in `WorkOrderQueue`)
+    # rather than by a one-off act (CL-158). Station 1 refuted the row's
+    # mechanism: nothing was re-filed — the 80 duplicates were 80 of the 90
+    # BLOCKED orders the I25 act's OPEN-only predicate skipped, re-opened by
+    # I24's freshness rule. Attached to I25's own row; no new L-row
+    # (research/R-F55-work-order-admission.md).
+    "158": "HC-DUPLICATE-ORDERS",
 }
 
 

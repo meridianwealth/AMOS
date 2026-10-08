@@ -143,15 +143,17 @@ KNOWN_FAILURES = (
         "2026-10-06", "handover L10 section 1 (test from addendum 446)",
         "a live replay of a moving store: detection 17 against the pinned 15 "
         "(16 when the handover was written)", "CL-157", "'detection':"),
-    KnownFailure(
-        "tests/test_supersede_duplicate_orders.py::"
-        "test_the_live_store_holds_one_open_order_per_condition",
-        "2026-10-06", "handover L10 section 1 (test from addendum 566)",
-        "the live work-order store holds 80 duplicate open orders", "CL-158",
-        "== []"),
 )
 
 RETIRED = (
+    Retired(
+        "tests/test_supersede_duplicate_orders.py::"
+        "test_the_live_store_holds_one_open_order_per_condition",
+        "2026-10-08",
+        "repaired 2026-10-08 by F55 (addendum 655): the I25 act read OPEN only, "
+        "and the 90 BLOCKED orders it skipped came back as 80 duplicates when "
+        "I24 re-opened them; the queue now admits one live order per "
+        "condition, and 80 were superseded on the record (fault CL-158)"),
     Retired(
         "tests/test_one_register.py::"
         "test_the_fault_log_parses_as_an_issuance_site",

@@ -847,6 +847,13 @@ FOLDED_CL_IDS = frozenset({
     "140",    # L32 CR-HOLDOUT-DISCIPLINE (addendum 649)
     "141",    # L32 CR-HOLDOUT-DISCIPLINE (addendum 649)
     "159",    # L34 CR-CLUSTER-STATUS — the cluster tool counts OPEN rows; known failures verified (F27)
+    #: F55 MEASURED, not reasoned, after the "158" disposition landed (2026-10-08
+    #: ~17:20, twice, identical): `build_index()` reads **162 active CL
+    #: issuances, 90 disposed, 72 not**, max id 166, so `UNFOLDED_CL_BASELINE =
+    #: 72` ALREADY HOLDS and is LEFT ALONE — this fold's -1 is cancelled by
+    #: CL-165 and CL-166, issued through the door since 72 was written, net of
+    #: one other session's disposition, none of it banked here.
+    "158",    # I25 HC-DUPLICATE-ORDERS — one live work order per condition, held at admission (F55)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

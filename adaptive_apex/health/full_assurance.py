@@ -556,8 +556,11 @@ def run_full_assurance(run_on: str, root: str = ".",
             fresh_states[state] = fresh_states.get(state, 0) + 1
             return state
 
+        # F55 / CL-158: the queue admits one LIVE order per condition; a
+        # standing order absorbs one filed tonight. The supersessions are
+        # status changes, so `changed` below persists them on the record.
         queue = WorkOrderQueue(orders + standing, head_commit=head or "full-assurance",
-                               freshness=_freshness)
+                               freshness=_freshness, filed_tonight=new_ids)
         changed = [o for o in queue.orders
                    if o.order_id in new_ids or before.get(o.order_id) != o.status]
         queue.persist(root=health_root, only=changed)
@@ -582,7 +585,11 @@ def run_full_assurance(run_on: str, root: str = ".",
             "open_in_wip": len(queue.open_slots()),
             "waiting_visible": len(queue.waiting()),
             "blocked_stale": len(queue.blocked()),
-            "rows_persisted": len(changed)}
+            "rows_persisted": len(changed),
+            # F55 / CL-158: duplicates of a live condition superseded at
+            # admission tonight — 0 is the steady state; a positive count is
+            # a regrowth caught, named rather than silently absorbed.
+            "superseded_tonight": len(queue.superseded)}
         v9_lines["persistence_rungs"] = rungs
         return []
 
