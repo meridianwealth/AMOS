@@ -951,6 +951,47 @@ def _prior_cell_reads():
     return counts
 
 
+def holdout_note_for(sel_record) -> str:
+    """The judged row's holdout note, reporting the cell's REAL read count.
+
+    **RULED, CL-140 (a), ledger addendum 642 (Hussain, 2026-10-08, "adopt"):**
+    *"every judged row's holdout note reports the cell's real read count."*
+
+    ~~`"background sweep; holdout read once, here"`~~ — struck. That string
+    was written on EVERY read, and 642's own measurement says it was false for
+    **899 of 3,199 cells**, up to **19** reads on one cell, with **14 of the
+    23 final-pass rows** coming from re-read cells. The count it needs was
+    already computed one block above by F01's shadow reading; this only stops
+    the row asserting the opposite of it.
+
+    **UNKNOWN IS NOT ONE.** Where the caller supplied no prior count the note
+    says the count is unknown rather than falling back to "once" — the same
+    rule the shadow block's own refusal follows, and the reason the old string
+    went unnoticed for so long.
+
+    What this does NOT do: change any verdict. 642 also rules that a later
+    read can never turn a fail into a pass, and 643 that a PASSED cell is not
+    re-judged at all while a FAILED cell retries only behind a MinTRL-sized
+    block and an embargo, each retry a counted trial. **None of that is built
+    here** — those change what the judge DOES and are their own act.
+    """
+    block = (sel_record or {}).get("holdout") or {}
+    if block.get("state") == "MEASURED":
+        n = block.get("reads_of_this_holdout")
+        prior = block.get("prior_judgements_of_this_cell")
+        if n == 1:
+            return ("background sweep; this cell's FIRST holdout read — the "
+                    "verdict of record (CL-140 (a), addendum 642)")
+        return (f"background sweep; read {n} of this cell's holdout "
+                f"({prior} earlier read(s)). The FIRST read is the verdict of "
+                "record and a later read cannot turn a fail into a pass; "
+                "re-reads are NOT added to effective_trials "
+                "(CL-140 (a), addendum 642)")
+    return ("background sweep; the number of reads of this cell's holdout is "
+            "UNKNOWN — no prior count was supplied, and unknown is not one "
+            "(CL-140 (a), addendum 642)")
+
+
 def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    candidate, run_on, pool_ids, screening_note,
                    interval="1d", bars_per_year=252,
@@ -1250,7 +1291,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         "g2_creation_score": g2.deflated_sharpe if g2 else None,
         **g3_persisted_fields(g3), "judgement": state,
         "final_pass": final, "effective_trials": eff_n,
-        "holdout_note": "background sweep; holdout read once, here",
+        # CL-140 (a), addendum 642: the REAL read count, never "once"
+        "holdout_note": holdout_note_for(_sel_rec),
         "screening_note": screening_note,
         "f28": f28,
         "regime_weights_in_sample": regime_is,

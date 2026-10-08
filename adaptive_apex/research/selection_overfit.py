@@ -57,10 +57,15 @@ appear. This:
      each judgement reading a holdout window that overlaps the last almost
      entirely, each registering its own `HELD_OUT_BATCH` trial id, and every
      one of the 19 deflating g2 against `effective_trials = 4`, the within-
-     sweep grid alone. Meanwhile every row carries
-     `"holdout_note": "background sweep; holdout read once, here"`. That note
-     is **false for 28% of cells**, and no reader of the store could tell.
-     This block puts the count on the row so the next reader can.
+     sweep grid alone. ~~Meanwhile every row carries a note saying the holdout
+     was read once here, which is **false for 28% of cells** and no reader of
+     the store could tell.~~ **RULED AND FIXED 2026-10-08** — CL-140 (a),
+     ledger addendum 642 (Hussain, "adopt"): the first read is the verdict of
+     record, a later read can never turn a fail into a pass, re-reads are NOT
+     added to `effective_trials`, and *"every judged row's holdout note
+     reports the cell's real read count"*. That note is now
+     `loop_background.holdout_note_for`, which reads THIS block's count and
+     says UNKNOWN rather than "once" where none was supplied.
   5. **Is SHADOW, and structurally so.** `SelectionOverfit.gates` is the
      literal `False` and `assemble` returns no pass/fail of any kind. There
      is nothing here for a caller to read as a verdict, which is what keeps
@@ -367,8 +372,22 @@ def holdout_reads(prior: Optional[int], *, note: Optional[str] = None) -> dict:
     `prior` is a count the caller measures from the judged-row stores; `None`
     means the caller did not supply one, which is REFUSED rather than reported
     as zero. Zero and unknown are different facts and the difference is the
-    whole point of the field: 28.0% of cells have been judged more than once
-    while every row says *"holdout read once, here"*.
+    whole point of the field: 28.0% of cells have been judged more than once,
+    and ~~every row says the holdout was read once here~~ — struck 2026-10-08:
+    the row's note now reports the real count, derived from this field
+    (`loop_background.holdout_note_for`; CL-140 (a), addendum 642).
+
+    **AND THE RULING WENT FURTHER THAN THIS FIELD.** 642 also rules that a
+    later read cannot turn a fail into a pass and that re-reads are NOT added
+    to `effective_trials` — so the question this fault row raised, whether
+    prior reads enter the deflation, is answered **NO**, and measured: across
+    899 re-read cells exactly one verdict ever flipped, and it flipped pass to
+    fail. Addendum 643 then ruled the retry policy: a PASSED cell is not
+    re-judged on held-out data at all (forward monitoring owns it); a FAILED
+    cell retries only once its window has rolled forward by a MinTRL-sized
+    block behind one maximum holding period of embargo, each retry a counted
+    trial. **Neither of those is enforced here** — they change what the judge
+    DOES and are their own act; this field only makes the count visible.
     """
     if prior is None:
         return _refused(

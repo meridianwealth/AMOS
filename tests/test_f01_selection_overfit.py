@@ -322,3 +322,74 @@ def test_the_whole_record_serialises():
     take the judge down after the verdict."""
     import json
     json.dumps(_assembled().as_record())
+
+
+# ------------------------------------------- CL-140 (a), addendum 642's clause
+def test_the_judged_rows_holdout_note_reports_the_real_read_count():
+    """**RULED: CL-140 (a), ledger addendum 642** (Hussain, 2026-10-08,
+    "adopt") — *"every judged row's holdout note reports the cell's real read
+    count."*
+
+    ~~`"background sweep; holdout read once, here"`~~ was written on EVERY
+    read and was false for **899 of 3,199 cells** by 642's own measurement,
+    max 19 reads, with 14 of the 23 final-pass rows coming from re-read cells.
+
+    Four branches, and the fourth is the one the old string got wrong:
+    a first read says so; a later read gives the number; an UNSUPPLIED count
+    says UNKNOWN rather than falling back to "once"; and a block that RAISED
+    is treated as unknown too. **No branch may say "read once".**
+    """
+    import scripts.loop_background as lb
+
+    first = lb.holdout_note_for({"holdout": so.holdout_reads(0)})
+    assert "FIRST holdout read" in first and "verdict of record" in first
+
+    later = lb.holdout_note_for({"holdout": so.holdout_reads(18)})
+    assert "read 19 of this cell's holdout" in later
+    assert "18 earlier read(s)" in later
+    # the ruling's two other clauses ride on the row rather than being implied
+    assert "cannot turn a fail into a pass" in later
+    assert "NOT added to effective_trials" in later
+
+    for absent in ({"holdout": so.holdout_reads(None)}, {"state": "RAISED"},
+                   None, {}):
+        note = lb.holdout_note_for(absent)
+        assert "UNKNOWN" in note, note
+        assert "unknown is not one" in note, note
+
+    # the struck string may not come back by any route
+    for case in ({"holdout": so.holdout_reads(0)},
+                 {"holdout": so.holdout_reads(18)},
+                 {"holdout": so.holdout_reads(None)},
+                 {"state": "RAISED"}, None, {}):
+        assert "read once" not in lb.holdout_note_for(case)
+
+
+def test_the_note_is_a_record_and_changes_no_verdict():
+    """642 rules two further clauses — a later read may never turn a fail into
+    a pass, and 643 rules that a PASSED cell is not re-judged at all — and
+    **neither is built here.** What this pins is that the note is a RECORD: a
+    string, on every branch, never a verdict.
+
+    ~~The first version scanned the function's source for the tokens "final",
+    "verdict", "return True"...~~ — struck: the note's own prose SAYS "verdict
+    of record", so the scan failed on the text it was meant to protect. It was
+    testing for substrings in a string literal, not for control flow, and it
+    would have passed just as happily on a helper that returned a bool while
+    avoiding those words. The invariant that means something is the TYPE.
+
+    The static guarantee that `final` cannot read any of this lives in
+    `test_final_in_the_judge_does_not_read_the_shadow_block`, which reads the
+    judge's own `final = ...` line; it is not restated here.
+    """
+    import scripts.loop_background as lb
+
+    for case in ({"holdout": so.holdout_reads(0)},
+                 {"holdout": so.holdout_reads(18)},
+                 {"holdout": so.holdout_reads(None)},
+                 {"state": "RAISED"}, None, {}, {"holdout": {}}):
+        note = lb.holdout_note_for(case)
+        assert isinstance(note, str) and note, repr(note)
+        assert not isinstance(note, bool)
+        # it always says what it is, so no reader takes it for a verdict
+        assert note.startswith("background sweep;"), note
