@@ -1036,6 +1036,14 @@ CL_DISPOSITION: dict = {
     # I24's freshness rule. Attached to I25's own row; no new L-row
     # (research/R-F55-work-order-admission.md).
     "158": "HC-DUPLICATE-ORDERS",
+    # F54 — a stage verdict read from a slot is a pass on a value and
+    # UNMEASURED on a blank, never a loss (`stage_probers.py`: `regime_label`
+    # is blank on all 167,455 trial events, CL-55), and the replay's stage
+    # counts are re-read NIGHTLY by name (`REPLAY.moves`, `REPLAY.bottleneck`)
+    # instead of by a 15/6/1 pin that failed 22 of 29 nights. The two that
+    # moved fell OUT of the targeting table at K 120 -> 82: detection got
+    # worse (CL-157; research/R-F54-opportunity-stage-moved.md).
+    "157": "CR-OPPORTUNITY-STAGE",
 }
 
 

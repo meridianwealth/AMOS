@@ -103,10 +103,44 @@ def test_qualified_instrument_carries_through_to_paper(tmp_path):
     assert len(t.states) == 10
 
 
-def test_trials_without_regime_labels_fail_the_regime_stage(tmp_path):
+def test_trials_without_regime_labels_are_unmeasured_never_lost_at_regime(tmp_path):
+    """*(Re-pointed 2026-10-08, F54 / CL-157. This was*
+    ``test_trials_without_regime_labels_fail_the_regime_stage`` *and pinned
+    the defect: a blank label convicted the regime stage. On the live
+    estate the label is blank on every trial event (CL-55), so 4-6 ruled
+    opportunities a night read "first lost at regime" and G03 split its
+    bottleneck on it. A blank slot is not a measurement — the
+    missing-indicator bias, research/R-F54-opportunity-stage-moved.md.)*"""
     probe = _estate(tmp_path, trials=[_trial(regime_label=None)])
     t = trace_opportunity(_opp(), probe)
-    assert t.first_lost == "regime" and t.gap_class == "G7"
+    assert t.first_lost is None and t.unmeasured_from == "regime"
+    assert "blank on all" in t.states[-1].quantity
+    assert "CL-55" in t.states[-1].quantity
+
+
+def test_a_label_on_any_of_the_instruments_trials_passes_the_regime_stage(tmp_path):
+    """The positive control: the guard refuses to CONVICT, never to pass."""
+    probe = _estate(tmp_path, trials=[_trial(regime_label=None),
+                                      _trial(regime_label="trend")])
+    t = trace_opportunity(_opp(), probe)
+    assert "regime" in [s.stage for s in t.states if s.passed]
+
+
+def test_a_slot_blank_here_but_filled_elsewhere_says_the_writer_skipped_it(tmp_path):
+    """Per ROW, not per field: one row written elsewhere must not
+    re-convict every blank row (the field-level design, dropped)."""
+    other = _trial(regime_label="trend",
+                   instrument_bar_size="ZZZ-USD.CC 8h")
+    probe = _estate(tmp_path, trials=[_trial(regime_label=None), other])
+    t = trace_opportunity(_opp(), probe)
+    assert t.first_lost is None and t.unmeasured_from == "regime"
+    assert "skipped this instrument" in t.states[-1].quantity
+
+
+def test_a_blank_family_slot_convicts_nothing_either(tmp_path):
+    probe = _estate(tmp_path, trials=[_trial(family=None)])
+    t = trace_opportunity(_opp(), probe)
+    assert t.first_lost is None and t.unmeasured_from == "family"
 
 
 def test_prober_is_read_only_over_every_store(tmp_path):

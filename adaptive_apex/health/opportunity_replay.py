@@ -230,6 +230,98 @@ class OpportunityReplay:
                       "next_test": "run() returns traces instead of the "
                                    "unmeasured receipt"})
 
+    def moves_and_bottleneck(self, run_on: str,
+                             by_night: Optional[Dict[str, List[dict]]] = None
+                             ) -> Tuple[List[CheckReceipt], List[Finding]]:
+        """THE RE-READ, MADE NIGHTLY (F54 / CL-157). Two receipts over the
+        trace history, tonight's rows included:
+
+        * ``REPLAY.moves`` — every opportunity whose stop changed, by name
+          and direction. GREEN while it only lists; AMBER on the one night
+          a BACKWARD move settles (held ``SETTLE_NIGHTS``), so lost ground
+          is read once, not nightly and not never.
+        * ``REPLAY.bottleneck`` — G03's conclusion re-established from
+          tonight's stops. A different leader (or a tie) files a work order:
+          the register row's conclusion no longer holds.
+
+        Before this, the only reader was a test pinning 15/6/1, which the
+        nightly churn at the targeting table's margin failed on 22 of 29
+        nights; it was listed as a known failure and the real move went
+        unread.
+        """
+        from .opportunity_disposition import (
+            G03_BOTTLENECK, SETTLE_NIGHTS, _read_rows, bottleneck, lost_at,
+            moves_line, nights, settled_backward, stage_moves)
+        if by_night is None:
+            by_night = nights(_read_rows(self.trace_path))
+        if not by_night:
+            return [], []
+        moves = stage_moves(by_night)
+        settled = settled_backward(moves)
+        receipts = [capability_receipt(
+            run_on, "REPLAY.moves", "AMBER" if settled else "GREEN",
+            (f"lost ground SETTLED ({SETTLE_NIGHTS} nights): "
+             + moves_line(settled) + ". All moves: " if settled else
+             "moves: ") + moves_line(moves),
+            inputs_note=f"{len(by_night)} replay nights in {self.trace_path}")]
+        stages = lost_at(by_night[max(by_night)])
+        leader = bottleneck(stages)
+        where = ", ".join(f"{k} {v}" for k, v in sorted(stages.items()))
+        if leader == G03_BOTTLENECK:
+            receipts.append(capability_receipt(
+                run_on, "REPLAY.bottleneck", "GREEN",
+                f"G03's conclusion stands: {leader} is the sole leading "
+                f"loss stage ({where})", inputs_note=self.trace_path))
+            return receipts, []
+        if not any(not k.startswith("unmeasured:") and k != "carried"
+                   for k in stages):
+            receipts.append(capability_receipt(
+                run_on, "REPLAY.bottleneck", "AMBER",
+                f"G03's conclusion cannot be re-read tonight: no measured "
+                f"loss ({where}) — unmeasured is not agreement",
+                inputs_note=self.trace_path))
+            return receipts, []
+        # Small N, one night: a single night's lead change at the margin
+        # is churn until it has held as long as a move must to settle.
+        against = 0
+        for d in sorted(by_night, reverse=True):
+            if bottleneck(lost_at(by_night[d])) == G03_BOTTLENECK:
+                break
+            against += 1
+        detail = (f"G03's conclusion — {G03_BOTTLENECK} is the bottleneck "
+                  f"— does not hold tonight: the leading loss stage is "
+                  f"{leader or 'a tie'} ({where}); {against} of "
+                  f"{SETTLE_NIGHTS} nights to settle")
+        if against < SETTLE_NIGHTS:
+            receipts.append(capability_receipt(
+                run_on, "REPLAY.bottleneck", "AMBER", detail,
+                inputs_note=self.trace_path))
+            return receipts, []
+        fid = stable_finding_id("CAP", "replay-bottleneck")
+        receipts.append(capability_receipt(
+            run_on, "REPLAY.bottleneck", "AMBER", detail,
+            inputs_note=self.trace_path, finding_id=fid))
+        return receipts, [Finding(
+            finding_id=fid, run_on=run_on, seed=None, component_no=50,
+            component_label="Harness itself", loop="CROSS-CUTTING",
+            lens="CAPABILITY", symptom=detail,
+            question_ids=["REPLAY.bottleneck"],
+            evidence=[f"stops tonight: {where}", moves_line(moves)],
+            likely_cause="the stage losing most ruled opportunities moved",
+            fix_class="C",
+            safe_change_envelope="register row G03's conclusion and the "
+                                 "G03_BOTTLENECK constant only",
+            verification_required=sorted(REQUIRED_VERIFICATION),
+            do_not=["do not re-pin a count to make this quiet"],
+            gap_class="G7",
+            decision={"choice": "fix",
+                      "what": "re-read and re-state G03's bottleneck",
+                      "why": detail,
+                      "how": "read REPLAY.moves for which opportunities "
+                             "moved and the moved stage's own record",
+                      "next_test": "REPLAY.bottleneck GREEN against the "
+                                   "re-stated conclusion"})]
+
     def run(self, run_on: str, probe: StageProber,
             ) -> Tuple[List[CheckReceipt], List[Finding], List[Trace]]:
         opps = self.ruled_list()
@@ -259,8 +351,8 @@ class OpportunityReplay:
                     f"{len(measured)}/{len(STAGES)} stages "
                     f"({', '.join(s.stage for s in measured) or 'none'}, "
                     "all passed); UNMEASURED from "
-                    f"{t.unmeasured_from} — waiting on: wired stage "
-                    "probers (never reported as carried-through)",
+                    f"{t.unmeasured_from}: {t.states[-1].quantity} "
+                    "(never reported as carried-through)",
                     inputs_note=f"list={self.list_path}"))
                 continue
             if t.first_lost is None:
@@ -310,6 +402,9 @@ class OpportunityReplay:
             receipts.append(capability_receipt(
                 run_on, f"REPLAY.{o.opportunity_id}", "AMBER", detail,
                 inputs_note=t.states[-1].basis, finding_id=f.finding_id))
+        moved_r, moved_f = self.moves_and_bottleneck(run_on)
+        receipts.extend(moved_r)
+        findings.extend(moved_f)
         cov = coverage_table(traces, opps)
         receipts.append(capability_receipt(
             run_on, "REPLAY.coverage", "GREEN",

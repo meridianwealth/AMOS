@@ -85,31 +85,177 @@ class Disposition:
                     "an undated decision cannot be audited or revisited")
 
 
-def newest_traces(path: str = "data/health/opportunity_traces.jsonl"
-                  ) -> List[dict]:
-    """The most recent replay only. Older nights are history."""
+def _read_rows(path: str) -> List[dict]:
     p = Path(path)
     if not p.is_file():
         return []
-    rows = [json.loads(line) for line in
+    return [json.loads(line) for line in
             p.read_text(encoding="utf-8").splitlines() if line.strip()]
-    if not rows:
-        return []
-    newest = max(str(r.get("run_on", "")) for r in rows)
-    return [r for r in rows if str(r.get("run_on")) == newest]
+
+
+def nights(rows: Iterable[dict]) -> Dict[str, List[dict]]:
+    """Each replay night, **one row per opportunity — the last written**.
+
+    F54 (CL-157): the replay ran twice on 2026-09-09, -10, -11 and -18 and
+    appended both runs, so a night read whole counted 134 at detection out
+    of 22 opportunities. The last row an opportunity got on a night is that
+    night's reading; an earlier one is superseded, never added.
+    """
+    out: Dict[str, Dict[str, dict]] = {}
+    for r in rows:
+        out.setdefault(str(r.get("run_on", "")), {})[
+            str(r.get("opportunity_id"))] = r
+    return {d: list(by_id.values()) for d, by_id in sorted(out.items())}
+
+
+def newest_traces(path: str = "data/health/opportunity_traces.jsonl"
+                  ) -> List[dict]:
+    """The most recent replay only, one row per opportunity. Older nights
+    are history."""
+    by_night = nights(_read_rows(path))
+    return by_night[max(by_night)] if by_night else []
+
+
+def stage_of(trace: dict) -> str:
+    """The stage a trace stopped at: where it was first LOST, or —
+    marked — where it went UNMEASURED, or ``carried``.
+
+    F54 (CL-157): this used to read ``unknown`` for every unmeasured trace,
+    which merges "nobody can tell" with "the record is broken".
+    """
+    if trace.get("first_lost"):
+        return str(trace["first_lost"])
+    if trace.get("unmeasured_from"):
+        return f"unmeasured:{trace['unmeasured_from']}"
+    return "carried"
 
 
 def lost_at(traces: Iterable[dict]) -> Dict[str, int]:
-    """Where each opportunity was first lost. **Per stage, not a total.**
+    """Where each opportunity stopped. **Per stage, not a total.**
 
     The row merges three stages into one; this keeps them apart because
-    they have three different owners.
+    they have three different owners. An unmeasured stop is counted under
+    its own ``unmeasured:<stage>`` key, never as a loss.
     """
     out: Dict[str, int] = {}
     for trace in traces:
-        stage = str(trace.get("first_lost") or "unknown")
+        stage = stage_of(trace)
         out[stage] = out.get(stage, 0) + 1
     return out
+
+
+def bottleneck(stages: Dict[str, int]) -> Optional[str]:
+    """**The conclusion G03 rests on**: the one stage that loses more ruled
+    opportunities than any other, or None on a tie or with no loss.
+
+    Unmeasured and carried stops are not losses and never compete. This is
+    what a re-read must re-establish when the counts move — the counts
+    themselves move nightly at the table's margin (F54 measured 22 of 29
+    nights off the old 15/6/1 pin, and 0 of 29 off this conclusion).
+    """
+    lost = {k: v for k, v in stages.items()
+            if not k.startswith("unmeasured:") and k != "carried"}
+    if not lost:
+        return None
+    top = max(lost.values())
+    leaders = [k for k, v in lost.items() if v == top]
+    return leaders[0] if len(leaders) == 1 else None
+
+
+def _position(stage: str) -> int:
+    """Pipeline position of a stop: a loss at stage S and an unmeasured
+    stop from S sit at the same place — both passed everything before S.
+    So an old row convicting regime and a new row unmeasured from regime
+    is not a move."""
+    from .opportunity_replay import STAGES
+    if stage == "carried":
+        return len(STAGES)
+    return STAGES.index(stage.split(":", 1)[-1])
+
+
+#: The conclusion register row G03 rests on — *"candidate generation IS
+#: M14's bottleneck"*, ledger addendum 427 §2. PRIMARY SOURCE: that row and
+#: that addendum. The nightly replay re-reads it against ``bottleneck``;
+#: when they differ the row is wrong and a work order says so.
+G03_BOTTLENECK = "detection"
+
+#: A move SETTLES when the new stop has held this many consecutive replay
+#: nights. CHOSEN A PRIORI (R1): the fix loop's three-run-day close rule
+#: (H38a, FIX_DRILL.md), reused so one persistence rule governs the estate.
+#: Tested, not assumed: scripts/mc_f54_opportunity_stage.py measures it on
+#: the real 29-night history and on churned worlds.
+SETTLE_NIGHTS = 3
+
+FORWARD = "FORWARD"     #: now stops LATER in the pipeline — it got further.
+BACKWARD = "BACKWARD"   #: now stops EARLIER — the pipeline lost ground.
+
+
+@dataclass(frozen=True)
+class Move:
+    """One opportunity whose stop changed between two replay nights."""
+    opportunity_id: str
+    was: str
+    now: str
+    direction: str
+    since: str          #: the first night at the new stop.
+    held: int           #: consecutive nights at the new stop, to date.
+
+
+def stage_moves(by_night: Dict[str, List[dict]]) -> List[Move]:
+    """**By name**, every opportunity whose stop on the newest night
+    differs from the stop it held before its current run began.
+
+    Read, not alarmed: each is listed with its direction and how many
+    nights it has held. The tripwire this replaces (a pinned 15/6/1 on a
+    store that moves nightly) failed on 22 of 29 nights, was filed as a
+    known failure, and so the one move that mattered — two assets falling
+    out of the targeting table when its K went 120 -> 82 on 2026-10-05 —
+    was never read.
+    """
+    days = sorted(by_night)
+    if len(days) < 2:
+        return []
+    seq: Dict[str, List[str]] = {}
+    for d in days:
+        for t in by_night[d]:
+            seq.setdefault(str(t.get("opportunity_id")), []).append(
+                (d, stage_of(t)))
+    out: List[Move] = []
+    newest = days[-1]
+    for oid, hist in sorted(seq.items()):
+        if hist[-1][0] != newest:
+            continue
+        now = hist[-1][1]
+        held = 0
+        for _, s in reversed(hist):
+            if _position(s) != _position(now):
+                break
+            held += 1
+        if held == len(hist):
+            continue
+        prior = hist[-held - 1][1]
+        direction = (FORWARD if _position(now) > _position(prior)
+                     else BACKWARD)
+        out.append(Move(oid, prior, now, direction,
+                        hist[-held][0], held))
+    return out
+
+
+def settled_backward(moves: Sequence[Move]) -> List[Move]:
+    """The moves to ACT on: lost ground that has held exactly
+    SETTLE_NIGHTS nights — once per move, on the night it settles, not
+    every night after (the blank-field record's raise-on-JOIN posture)."""
+    return [m for m in moves
+            if m.direction == BACKWARD and m.held == SETTLE_NIGHTS]
+
+
+def moves_line(moves: Sequence[Move]) -> str:
+    if not moves:
+        return "no opportunity changed stop since its last run"
+    return "; ".join(
+        f"{m.opportunity_id} {m.was}->{m.now} ({m.direction}, "
+        f"{m.held} night{'s' if m.held != 1 else ''} since {m.since})"
+        for m in moves)
 
 
 def dispose(opportunity_ids: Iterable[str], traces: Sequence[dict],

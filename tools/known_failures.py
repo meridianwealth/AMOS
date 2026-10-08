@@ -137,15 +137,18 @@ KNOWN_FAILURES = (
         "2026-10-06", "handover L10 section 1 (test from addendum 574)",
         "an fx failure cost the crypto path: 82 blocks left, needs >= 100",
         "CL-156", "an fx failure cost the crypto path"),
-    KnownFailure(
-        "tests/test_opportunity_disposition.py::"
-        "test_the_live_replay_shows_fifteen_at_detection_not_twenty_two",
-        "2026-10-06", "handover L10 section 1 (test from addendum 446)",
-        "a live replay of a moving store: detection 17 against the pinned 15 "
-        "(16 when the handover was written)", "CL-157", "'detection':"),
 )
 
 RETIRED = (
+    Retired(
+        "tests/test_opportunity_disposition.py::"
+        "test_the_live_replay_shows_fifteen_at_detection_not_twenty_two",
+        "2026-10-08",
+        "re-pointed by F54 (addendum 656), by function identity, as "
+        "test_the_replay_g03_measured_shows_fifteen_at_detection_not_twenty_two: "
+        "the same 15/6/1 on the frozen 2026-09-26 night G03 measured; the live "
+        "re-read is now nightly (REPLAY.moves, REPLAY.bottleneck), and the "
+        "moved pair fell out of the targeting table at K 120 to 82 (fault CL-157)"),
     Retired(
         "tests/test_supersede_duplicate_orders.py::"
         "test_the_live_store_holds_one_open_order_per_condition",

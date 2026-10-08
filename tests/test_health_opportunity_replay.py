@@ -179,3 +179,90 @@ def test_coverage_table_counts_types_by_survival():
     assert cov["types_known"] == 2
     assert cov["types_detected"] == 1       # breakout died at data
     assert cov["types_qualifiable"] == 1    # carry B went all the way
+
+
+# --------------------------------------------------------------------------
+# F54 / CL-157 — THE RE-READ, NIGHTLY
+# --------------------------------------------------------------------------
+
+def _hist(stops_by_night):
+    """{day: {oid: stop}} -> the replay's own one-row-a-night history."""
+    out = {}
+    for day, stops in stops_by_night.items():
+        out[day] = [{"opportunity_id": o, "run_on": day,
+                     "first_lost": s, "unmeasured_from": None}
+                    for o, s in stops.items()]
+    return out
+
+
+def _receipt(receipts, qid):
+    return [r for r in receipts if r.question_id == qid][0]
+
+
+def test_moves_receipt_is_amber_only_on_the_night_lost_ground_settles(tmp_path):
+    rep = OpportunityReplay(root=str(tmp_path))
+    base = {f"D{i}": "detection" for i in range(5)}
+    seq = ["regime", "detection", "detection", "detection", "detection"]
+    outcomes = []
+    for k in range(1, len(seq) + 1):
+        h = _hist({f"2026-10-0{i + 1}": {**base, "X": seq[i]}
+                   for i in range(k)})
+        rec, _ = rep.moves_and_bottleneck(f"2026-10-0{k}", by_night=h)
+        outcomes.append(_receipt(rec, "REPLAY.moves").outcome)
+    assert outcomes == ["GREEN", "GREEN", "GREEN", "AMBER", "GREEN"]
+
+
+def test_the_bottleneck_stands_green_and_names_the_stops(tmp_path):
+    rep = OpportunityReplay(root=str(tmp_path))
+    h = _hist({"2026-10-01": {"A": "detection", "B": "detection",
+                              "C": "universe"}})
+    rec, fnd = rep.moves_and_bottleneck("2026-10-01", by_night=h)
+    r = _receipt(rec, "REPLAY.bottleneck")
+    assert r.outcome == "GREEN" and "detection 2" in r.detail and fnd == []
+
+
+def test_a_moved_bottleneck_files_one_order_only_once_it_has_settled(tmp_path):
+    """Small N, one night: a lead change is churn until it has held."""
+    rep = OpportunityReplay(root=str(tmp_path))
+    nights = {"2026-10-01": {"A": "detection", "B": "detection",
+                             "C": "universe"}}
+    for d in ("2026-10-02", "2026-10-03", "2026-10-04"):
+        nights[d] = {"A": "universe", "B": "universe", "C": "universe"}
+    filed = []
+    for k in range(2, 5):
+        h = _hist({d: nights[d] for d in sorted(nights)[:k]})
+        rec, fnd = rep.moves_and_bottleneck(sorted(h)[-1], by_night=h)
+        assert _receipt(rec, "REPLAY.bottleneck").outcome == "AMBER"
+        filed.append([f.finding_id for f in fnd])
+    assert filed == [[], [], ["F-CAP-replay-bottleneck"]]
+
+
+def test_a_night_with_no_measured_loss_cannot_re_read_and_files_nothing(tmp_path):
+    """Unmeasured is not agreement — and not a contradiction either."""
+    rep = OpportunityReplay(root=str(tmp_path))
+    h = {"2026-10-01": [{"opportunity_id": "A", "run_on": "2026-10-01",
+                         "first_lost": None, "unmeasured_from": "regime"}]}
+    rec, fnd = rep.moves_and_bottleneck("2026-10-01", by_night=h)
+    r = _receipt(rec, "REPLAY.bottleneck")
+    assert r.outcome == "AMBER" and "cannot be re-read" in r.detail
+    assert fnd == []
+
+
+def test_the_unmeasured_receipt_carries_the_stages_own_reason(tmp_path):
+    def blank_regime(opp, stage):
+        if stage in ("universe", "data", "detection"):
+            return StageState(stage=stage, passed=True, quantity="ok",
+                              basis="planted")
+        return StageState(stage=stage, passed=None,
+                          quantity="`regime_label` is blank on all 9 rows",
+                          basis="planted")
+    replay = OpportunityReplay(root=str(tmp_path))
+    with open(replay.list_path, "w", encoding="utf-8") as fh:
+        json.dump({"opportunities": [
+            {"opportunity_id": "OPP-B", "date": "2026-10-01",
+             "asset": "BTC-USD", "move_type": "breakout",
+             "size_bps": 300.0, "duration_days": 1.0}]}, fh)
+    receipts, findings, _ = replay.run("2026-10-08", blank_regime)
+    r = _receipt(receipts, "REPLAY.OPP-B")
+    assert r.outcome == "AMBER" and "blank on all 9 rows" in r.detail
+    assert not [f for f in findings if "OPP-B" in f.finding_id]

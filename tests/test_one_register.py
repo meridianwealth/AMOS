@@ -854,6 +854,7 @@ FOLDED_CL_IDS = frozenset({
     #: CL-165 and CL-166, issued through the door since 72 was written, net of
     #: one other session's disposition, none of it banked here.
     "158",    # I25 HC-DUPLICATE-ORDERS — one live work order per condition, held at admission (F55)
+    "157",    # L37 CR-OPPORTUNITY-STAGE — a blank slot convicts no stage; the stage counts are re-read nightly by name (F54)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
