@@ -334,7 +334,12 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 72~~   # LOWERED 2026-10-08 by the L31 / F43 fold (CL-142, addendum 648)
 #: ~~UNFOLDED_CL_BASELINE = 70~~   # LOWERED 2026-10-08 by the F44 fold (CL-144, attached to L10)
 #: ~~UNFOLDED_CL_BASELINE = 71~~   # RAISED 2026-10-08 by CL-161, logged through the door by the L32 / F01-remainder fold
-UNFOLDED_CL_BASELINE = 72   # LOWERED 2026-10-08 by the F51 fold (CL-151, attached to L10, addendum 652).
+UNFOLDED_CL_BASELINE = 66   # LOWERED 2026-10-08 by CL-166 (attached to L34, the clustering correction, addendum 659).
+#: MEASURED against the LIVE register, not reasoned from the committed 72: in a clean
+#: worktree at HEAD plus this act, test_a_planted_undone_fold_is_caught read 67 after
+#: un-folding one row, so the unplanted count is 66. The gap from 72 is other sessions'
+#: folds that reached the register before their literals reached HEAD; -1 is CL-166's.
+#: ~~UNFOLDED_CL_BASELINE = 72~~   # LOWERED 2026-10-08 by the F51 fold (CL-151, attached to L10, addendum 652).
 #: MEASURED with `build_index()` and this file's own `_cl` filter twice in
 #: succession after the "151" disposition landed, runs identical: **160 active
 #: CL issuances, 88 carrying a disposition and 72 without**, max id 164, "151"
@@ -867,6 +872,7 @@ FOLDED_CL_IDS = frozenset({
     "141",    # L32 CR-HOLDOUT-DISCIPLINE (addendum 649)
     "147",    # L33 CR-HELD-BOOK-SERIES — the held book reads the DECLARED research series (F47)
     "159",    # L34 CR-CLUSTER-STATUS — the cluster tool counts OPEN rows; known failures verified (F27)
+    "166",    # L34 CR-CLUSTER-STATUS — partly folded is open work, not a failure; the intake rule (2026-10-08)
     #: F55 MEASURED, not reasoned, after the "158" disposition landed (2026-10-08
     #: ~17:20, twice, identical): `build_index()` reads **162 active CL
     #: issuances, 90 disposed, 72 not**, max id 166, so `UNFOLDED_CL_BASELINE =

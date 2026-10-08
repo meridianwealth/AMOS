@@ -35,7 +35,8 @@ def healthy(**over) -> dict:
         evidence="measured 2026-10-07: one planted instance",
         why="a row nobody can read is work nobody can pick up",
         owner="eng", needs_ruling="no", fault_class="K00:design",
-        class_comment="a planted test row", cluster="F27-FAULT-INTAKE")
+        class_comment="a planted test row", cluster="F27-FAULT-INTAKE",
+        owner_module="adaptive_apex/governance/fault_intake.py")
     d.update(over)
     return d
 
@@ -118,7 +119,8 @@ def test_each_planted_defect_is_refused_by_its_own_rule(code):
 
 def test_an_absent_path_warns_and_does_not_refuse_because_absence_can_be_the_fault():
     probs = FI.validate(FI.FaultDraft.from_dict(
-        healthy(where="`artifacts/no_such_store_xyz.json` has no producer")),
+        healthy(where="`artifacts/no_such_store_xyz.json` has no producer",
+                owner_module="artifacts/no_such_store_xyz.json")),
         cluster_keys=keys())
     assert {p.code for p in probs} == {"WHERE_PATH_ABSENT"}
     assert not any(p.fatal for p in probs)

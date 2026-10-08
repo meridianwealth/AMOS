@@ -31,6 +31,13 @@ WHAT THE DOOR DOES — each step is a reader of the log, asked BEFORE the write
   3. **Proposes** clusters — never picks one. Three candidates by module
      overlap, scored as a NEW row arrives (in no cluster yet), with the
      measured hit rate printed beside them (`PROPOSER_MEASURED`).
+     **2026-10-08, the clustering correction:** a cluster is a MECHANISM (the
+     owner module of the fix + the gap); file overlap is the signal for
+     SCHEDULING, not membership. So the draft names its `owner_module` FIRST
+     in Where, a late sibling JOINS its mechanism's cluster even when that
+     cluster has folded other rows (CL-166), and opening a new cluster while
+     the door proposed existing ones needs a `not_joined` reason per key,
+     recorded in the new cluster's note. Basis: `INTAKE_RULE_BASIS`.
   4. **Issues the id inside a lock**: max(issued ∪ withdrawn) + 1, read while
      the lock is held, so two sessions cannot take one id and nobody can take
      a block. CNA Rules v4.0 §4.5.3.5: *"CNAs MUST reject unused or
@@ -144,6 +151,20 @@ class FaultDraft:
     cluster: Optional[str] = None
     new_cluster: Optional[dict] = None
     class_comment: str = ""
+    #: THE MODULE THAT OWNS THE FIX (2026-10-08, the clustering correction).
+    #: It must be the FIRST backticked path in `where`, so the label lands in
+    #: a cell every reader already parses — the register gains no column. The
+    #: method clusters by "the Where cell's owner module + the gap the row
+    #: names" (vault `05-build/fault-build-order.md`, station 2); measured on
+    #: 125 real rows, the first path as written until now matched the owner so
+    #: rarely that (first path, K-class) reproduced the mechanism grouping at
+    #: recall 0.035 — the label the rule needs did not exist. See
+    #: `INTAKE_RULE_BASIS`.
+    owner_module: str = ""
+    #: When the door PROPOSED clusters and the draft opens a new one instead,
+    #: one reason per proposed key ({key: reason}). Declining used to be
+    #: silent, and 30 of 57 clusters were singletons by 2026-10-08.
+    not_joined: Optional[dict] = None
 
     @classmethod
     def from_dict(cls, d: dict) -> "FaultDraft":
@@ -220,9 +241,32 @@ def where_paths(where: str) -> List[str]:
     return _PATH.findall(where or "")
 
 
+#: The intake rule's basis, kept beside the rule (R1). Research note:
+#: `research/R-CLUSTER-INTAKE.md`; Monte Carlo: `scripts/mc_cluster_intake.py`.
+INTAKE_RULE_BASIS = (
+    "MEMBERSHIP is decided by mechanism, SCHEDULING by file overlap: Chillarege "
+    "1992 (ODC, the type 'is implied by the eventual correction'), Cataldo 2006 "
+    "and Kasi & Sarma 2013 (conflicting tasks are ORDERED, not merged). "
+    "Planted-truth MC, seed 20261008: filename-overlap joining kept 0.12 of "
+    "same-mechanism pairs together and stranded 1.000 of late siblings; joining "
+    "on (owner, mechanism) kept 1.000 and stranded 0.000 with correct labels, "
+    "falling to 0.29 at 40% label error — the labels are the binding constraint. "
+    "Hub-weighted file overlap was tested and DROPPED (real top-1 0.596 -> 0.606, "
+    "one fault in 104); an automatic diagnosis re-merge was tested and DROPPED "
+    "(no gain).")
+#: Shortest reason accepted for declining a proposed cluster — long enough to
+#: name a mechanism, short enough that it is not an essay. Chosen a priori.
+NOT_JOINED_MIN_CHARS = 20
+
+
 def validate(d: FaultDraft, *, repo: Path = REPO,
-             cluster_keys: Optional[Sequence[str]] = None) -> List[Problem]:
-    """Every reason the row would land unreadable by one of its consumers."""
+             cluster_keys: Optional[Sequence[str]] = None,
+             proposals: Optional[Sequence[tuple]] = None) -> List[Problem]:
+    """Every reason the row would land unreadable by one of its consumers.
+
+    `proposals` is the door's cluster proposals for this Where cell; when not
+    given they are computed with `propose_clusters` (tests inject them).
+    """
     from adaptive_apex.health import benchmark as bm
     out: List[Problem] = []
     for name in ("fault", "where", "today", "evidence", "why", "owner",
@@ -332,7 +376,49 @@ def validate(d: FaultDraft, *, repo: Path = REPO,
                                f"F{next_cluster_number(keys)}"))
         elif nc.get("tier") not in (1, 2, 3):
             out.append(Problem("NEW_CLUSTER_TIER", "tier must be 1, 2 or 3"))
+
+    # THE OWNER MODULE — the label the mechanism rule needs (INTAKE_RULE_BASIS)
+    om = (d.owner_module or "").strip().strip("`")
+    if not om:
+        out.append(Problem(
+            "OWNER_MODULE",
+            "`owner_module` is empty: name the module whose code the FIX "
+            "changes, and put it FIRST among the Where cell's backticked paths "
+            "(the clustering rule joins by owner module + mechanism)"))
+    elif paths and paths[0] != om:
+        out.append(Problem(
+            "OWNER_MODULE_NOT_FIRST",
+            f"`owner_module` {om!r} must be the FIRST backticked path in "
+            f"`where` (found {paths[0]!r} first) — readers take the owner "
+            "from that position"))
+
+    # A NEW cluster while the door proposed existing ones: say why, per key
+    if d.new_cluster and not d.cluster:
+        props = (proposals if proposals is not None
+                 else propose_clusters(d.where))
+        declined = d.not_joined or {}
+        missing = [k for k, *_ in props
+                   if len(str(declined.get(k, "")).strip()) < NOT_JOINED_MIN_CHARS]
+        if missing:
+            out.append(Problem(
+                "NOT_JOINED_UNREASONED",
+                f"the door proposed {', '.join(missing)} and the draft opens a "
+                f"new cluster: give `not_joined` a reason (>= "
+                f"{NOT_JOINED_MIN_CHARS} chars) per proposed key, naming why its "
+                "MECHANISM differs — a cluster that has already folded other "
+                "rows is NOT a reason (CL-166: a late sibling joins its "
+                "mechanism's cluster as an open row)"))
     return out
+
+
+def note_with_declines(nc: dict, not_joined: Optional[dict]) -> dict:
+    """The new cluster's dict with each declined proposal recorded in its note,
+    so the next session reading the map sees why the fault was not joined."""
+    if not not_joined:
+        return nc
+    why = "; ".join(f"{k}: {str(v).strip()}" for k, v in sorted(not_joined.items()))
+    note = (str(nc.get("note") or "").rstrip() + " " if nc.get("note") else "")
+    return dict(nc, note=note + f"DECLINED PROPOSALS at intake — {why}.")
 
 
 _CLUSTER_KEY = re.compile(r"^F(\d+)-[A-Z0-9][A-Z0-9-]*$")
@@ -624,9 +710,14 @@ def audit_existing(index=None) -> Dict[str, List[str]]:
                        needs_ruling=i.cell("Needs a ruling"),
                        fault_class=bm.FAULT_CLASS.get(i.qualified, ""),
                        cluster="_" if (i.local in clustered
-                                       or i.local in CL_DISPOSITION) else None)
-        probs = [p.code for p in validate(d, cluster_keys=["_"]) if p.fatal
-                 and p.code not in ("ROUND_TRIP",)]
+                                       or i.local in CL_DISPOSITION) else None,
+                       # a DRAFT-only field (2026-10-08): rows written before
+                       # it carry no owner label, and the audit measures rows
+                       # against the rules a ROW can satisfy, never a new one
+                       owner_module=(where_paths(i.cell("Where")) or [""])[0])
+        probs = [p.code for p in validate(d, cluster_keys=["_"], proposals=[])
+                 if p.fatal and p.code not in ("ROUND_TRIP", "OWNER_MODULE",
+                                               "OWNER_MODULE_NOT_FIRST")]
         if probs:
             out[i.qualified] = probs
     return out

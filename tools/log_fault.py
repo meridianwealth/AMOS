@@ -12,7 +12,15 @@ cluster — the invoker decides all of them; the door decides none:
      "today": "...", "evidence": "measured 2026-10-07: ...", "why": "...",
      "owner": "eng", "needs_ruling": "no",
      "fault_class": "K05", "class_comment": "one line for benchmark.py",
+     "owner_module": "adaptive_apex/health/x.py",
      "cluster": "F20-HEALTH-ESTATE"}
+
+`owner_module` is the module whose code the FIX changes, and it must be the
+FIRST backticked path in `where`. JOIN the cluster whose MECHANISM this is,
+even when that cluster has already folded other rows (CL-166) — clusters are
+by mechanism, and file overlap only orders work. A `new_cluster` while the
+door proposed existing ones needs `"not_joined": {"<key>": "why its mechanism
+differs"}` per proposed key (2026-10-08 clustering correction).
 
 or, for a fault no cluster fits, `"new_cluster": {"key": "F33-...",
 "mechanism": "...", "files": ["..."], "tier": 3, "note": "..."}` in place of
@@ -76,7 +84,8 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
         say(f"REFUSED: the draft is unreadable: {exc}")
         return 2
     keys = FI._cluster_rows(clusters.read_text(encoding="utf-8"))
-    probs = FI.validate(d, cluster_keys=list(keys))
+    probs = FI.validate(d, cluster_keys=list(keys),
+                        proposals=FI.propose_clusters(d.where))
     for p in probs:
         say(f"  {p}")
     fatal = [p for p in probs if p.fatal]
@@ -104,7 +113,8 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
                                        cl_id, d.fault_class.strip(), d.class_comment)
         csrc = originals[clusters].decode("utf-8")
         new_clusters = (FI.add_to_cluster(csrc, d.cluster, local) if d.cluster
-                        else FI.add_cluster(csrc, d.new_cluster, local))
+                        else FI.add_cluster(csrc, FI.note_with_declines(
+                            d.new_cluster, d.not_joined), local))
         for p in originals:
             if p.stat().st_mtime_ns != mtimes[p]:
                 raise FI.IntakeRefused(f"{p.name} changed while the door held its "

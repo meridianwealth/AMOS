@@ -1046,6 +1046,13 @@ CL_DISPOSITION: dict = {
     # NOT_COLLECTED / UNVERIFIED — and the suite goes red the run a declared
     # failure turns green (CL-159; research/R-F27-CL159-cluster-status.md).
     "159": "CR-CLUSTER-STATUS",
+    # CL-166 (2026-10-08, the rulings-sitting session, Hussain's "fix it
+    # here"): `--check` reports a partly-folded cluster as open work and no
+    # longer fails it; with it the intake rule (owner_module first in Where, a
+    # `not_joined` reason per declined proposal). Attached to L34 beside
+    # CL-159, whose open-rows derivation made the refusal's premise false
+    # (research/R-CLUSTER-INTAKE.md).
+    "166": "CR-CLUSTER-STATUS",
     # F55 — one LIVE work order per condition, held at the queue's admission
     # (`work_orders.admit_one_per_condition`, applied in `WorkOrderQueue`)
     # rather than by a one-off act (CL-158). Station 1 refuted the row's

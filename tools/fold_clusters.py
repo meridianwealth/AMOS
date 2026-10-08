@@ -1473,11 +1473,29 @@ def main(argv=None) -> int:
         # A cluster whose rows are ALL folded is DONE, not an error. The first
         # version flagged any folded row as "remove it from its cluster",
         # which fired the moment F21 finished — reporting the good outcome as
-        # a fault. A PARTLY folded cluster is still worth naming, because a
-        # window would otherwise be handed rows that are already closed.
+        # a fault.
+        #
+        # ~~A PARTLY folded cluster is still worth naming, because a window
+        # would otherwise be handed rows that are already closed.~~
+        # **CL-166 (2026-10-08): a PARTLY folded cluster is the CORRECT home for
+        # a late sibling, and is reported, never failed.** The refusal's
+        # premise died with CL-159: every window is handed `open_in(c)` only
+        # (`tools/gen_build_orders.py` builds its block from `open_in` and
+        # `folded_in`), so no window is handed a closed row. What the refusal
+        # still did was push a new fault whose mechanism is an existing
+        # cluster's into a NEW cluster — "drop those rows" was not available
+        # (the map is the record of which cluster folded what) and "fold the
+        # rest" is not the logger's act. MEASURED: 10 of the 20 single-fault
+        # clusters folded by 2026-10-08 left a same-mechanism sibling open in
+        # another cluster (the fault-by-fault audit); in the planted-truth
+        # Monte Carlo (`scripts/mc_cluster_intake.py`, seed 20261008) the
+        # refusal strands EVERY late sibling (1.000) and its removal strands
+        # none (0.000) when labels are right. Clustering is by MECHANISM
+        # (vault `05-build/fault-build-order.md` station 2); whether a cluster
+        # has finished other rows is not a mechanism.
         done_clusters = [c.key for c in CLUSTERS if c.rows and
                          all(r not in live for r in c.rows)]
-        partial = {c.key: sorted((r for r in c.rows if r not in live), key=int)
+        partial = {c.key: (open_in(c, live), folded_in(c, live))
                    for c in CLUSTERS
                    if any(r not in live for r in c.rows)
                    and any(r in live for r in c.rows)}
@@ -1485,11 +1503,11 @@ def main(argv=None) -> int:
             print(f"  DONE, all rows folded ({len(done_clusters)}): "
                   f"{', '.join(done_clusters)}")
         if partial:
-            ok = False
-            print(f"  PARTLY FOLDED — a window would be handed closed rows:")
-            for k, rs in partial.items():
-                print(f"      {k}: CL-{', CL-'.join(rs)} already folded")
-            print("  -> drop those rows from the cluster, or fold the rest.")
+            print(f"  PARTLY FOLDED ({len(partial)}) — reported, not a fault: "
+                  "a window is handed the OPEN rows only")
+            for k, (o, f) in partial.items():
+                print(f"      {k}: open CL-{', CL-'.join(o)}; "
+                      f"already folded CL-{', CL-'.join(f)}")
         print("OK — every open fault is in exactly one cluster" if ok
               else "NOT OK")
         return 0 if ok else 1
