@@ -1093,6 +1093,13 @@ CL_DISPOSITION: dict = {
     # (testing/forward_judge.py, research/forward_edge_check.py,
     # research/R-F50-forward-judge.md).
     "150": "CR-FORWARD-JUDGE",
+    # F48 — the ledger's commit path refuses an addendum whose cited evidence
+    # the commit would not hold (CL-148): every cited repo-relative path in
+    # the carried text, judged by the INDEX, the caller's own refused, a
+    # peer's refused unless named, HEAD's own orphans named and never refused
+    # (governance/ledger_stage.py `evidence_not_in_commit`,
+    # research/R-F48-cited-evidence-unstaged.md).
+    "148": "CR-GOV-READINGS",
     "162": "CR-FORWARD-JUDGE",
 }
 

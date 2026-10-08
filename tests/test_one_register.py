@@ -334,7 +334,16 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 72~~   # LOWERED 2026-10-08 by the L31 / F43 fold (CL-142, addendum 648)
 #: ~~UNFOLDED_CL_BASELINE = 70~~   # LOWERED 2026-10-08 by the F44 fold (CL-144, attached to L10)
 #: ~~UNFOLDED_CL_BASELINE = 71~~   # RAISED 2026-10-08 by CL-161, logged through the door by the L32 / F01-remainder fold
-UNFOLDED_CL_BASELINE = 66   # LOWERED 2026-10-08 by CL-166 (attached to L34, the clustering correction, addendum 659).
+#: ~~UNFOLDED_CL_BASELINE = 66~~   # LOWERED 2026-10-08 by CL-166 (attached to L34, the clustering correction, addendum 659).
+#: F48 MEASURED, not reasoned (2026-10-08 ~18:25, session -86, against THIS
+#: commit's own content — HEAD's `CL_DISPOSITION` plus "148" — and the live
+#: register): **164 active CL issuances, 63 undeclared**. HEAD alone reads 64
+#: against its own literal of 66: the -2 are F50's "150" and "162", committed
+#: in 35e0f1c without the literal by agreement with this session — named, not
+#: claimed. -1 is F48's ("148", L10 CR-GOV-READINGS). The planted test
+#: asserts EQUALITY, so the literal reads the measurement. Peers' uncommitted
+#: folds (F02 -6, F52 and F53 net 0) move it again when they land.
+UNFOLDED_CL_BASELINE = 63   # LOWERED 2026-10-08 by the F48 fold (CL-148, L10) — and F50's committed "150" and "162", see above.
 #: MEASURED against the LIVE register, not reasoned from the committed 72: in a clean
 #: worktree at HEAD plus this act, test_a_planted_undone_fold_is_caught read 67 after
 #: un-folding one row, so the unplanted count is 66. The gap from 72 is other sessions'
@@ -823,6 +832,7 @@ FOLDED_CL_IDS = frozenset({
     "138",    # L10 CR-GOV-READINGS — a heading number struck in place is read (F41)
     "145",    # L10 CR-GOV-READINGS — a cited file resolves if a clone can carry it (F45)
     "144",    # L10 CR-GOV-READINGS — a correction in both forms is refused, a replacement named (F44)
+    "148",    # L10 CR-GOV-READINGS — the stager refuses an addendum whose cited files the commit would not hold (F48)
     #: F45 MEASURED, not reasoned, with "145" disposed and CL-148 (logged by
     #: the same act through the door, cluster F48) on disk: `build_index()`
     #: reads **144 active, 80 disposed, 64 not**, max id 148. The fold's -1

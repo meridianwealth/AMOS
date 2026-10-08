@@ -28,6 +28,16 @@ F44 / CL-144: it REFUSES a correction carried in both forms — an added line
 nearly duplicating the HEAD line beside it — and, where a lost HEAD line was
 in fact replaced in place, prints what replaced it and says to STRIKE rather
 than restore: restoring a line beside its replacement is how CL-144 was made.
+
+F48 / CL-148: it REFUSES a commit that would carry an addendum without the
+files it cites — every backticked repo-relative path in a new addendum or a
+note, on disk, not git-ignored, and neither in the index nor among the paths
+given here. Your own (`--mine`, `--note-under`): pass the files as paths.
+Another session's: its owner commits them first, or you name the addendum
+with `--allow-unstaged-evidence N` once its owner says so, and the stager
+prints a line saying so for the commit message. It also names, as advice,
+the files HEAD's ledger ALREADY cites that no commit holds. The re-proof
+after the add judges the real index.
 """
 
 from __future__ import annotations
@@ -41,8 +51,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:                             # pragma: no cover
     sys.path.insert(0, str(REPO_ROOT))
 
-from adaptive_apex.governance.ledger_stage import (PREAMBLE,  # noqa: E402
-                                                   prove_stageable)
+from adaptive_apex.governance.ledger_stage import (  # noqa: E402
+    PREAMBLE, evidence_not_in_commit, prove_stageable)
 
 LEDGER = "MILESTONE_LEDGER.md"
 
@@ -97,6 +107,41 @@ def _report(v) -> None:
         print(f"        added: {m.added[:100]}")
 
 
+def _where(n: int) -> str:
+    return "the preamble" if n == PREAMBLE else f"addendum {n}"
+
+
+def _report_evidence(e) -> None:
+    """F48 / CL-148: what the commit would carry without its files."""
+    print(f"  CITED EVIDENCE NOT IN THIS COMMIT: {len(e.refused)} refused, "
+          f"{len(e.allowed)} named as travelling without it")
+    for c in e.refused:
+        print(f"      {'yours' if c.mine else 'peer '} {_where(c.number)}: "
+              f"{c.rel}")
+    if e.allowed:
+        by = {}
+        for c in e.allowed:
+            by.setdefault(c.number, []).append(c.rel)
+        print("  paste: Travels WITHOUT its cited files, named by the "
+              "committer: " + "; ".join(
+                  f"{_where(n)} ({', '.join(sorted(set(r)))})"
+                  for n, r in sorted(by.items())) + ".")
+    for c in e.recited:
+        print(f"      re-cites an orphan HEAD already owes (not refused): "
+              f"{_where(c.number)}: {c.rel}")
+    if e.head_debt:
+        by = {}
+        for c in e.head_debt:
+            by.setdefault(c.number, set()).add(c.rel)
+        print(f"  ALREADY COMMITTED WITHOUT ITS EVIDENCE (advice — HEAD's "
+              f"ledger cites {len({c.rel for c in e.head_debt})} file(s) on "
+              f"disk that no commit holds):")
+        for n, rels in sorted(by.items()):
+            print(f"      {_where(n)}: {', '.join(sorted(rels))}")
+    for r in e.reasons:
+        print(f"  REFUSED: {r}")
+
+
 def main(argv=None) -> int:
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -111,6 +156,10 @@ def main(argv=None) -> int:
     ap.add_argument("--note-under", type=int, action="append", default=[],
                     help="an EXISTING addendum this session wrote a note "
                     "inside (repeatable; refused if it gained no text)")
+    ap.add_argument("--allow-unstaged-evidence", type=int, action="append",
+                    default=[], help="ANOTHER session's addendum that may "
+                    "travel without the files it cites, once its owner says "
+                    "so (repeatable; never wholesale; never your own)")
     ap.add_argument("paths", nargs="*", help="other explicit paths to stage")
     args = ap.parse_args(argv)
 
@@ -118,9 +167,14 @@ def main(argv=None) -> int:
     wt = (REPO_ROOT / LEDGER).read_bytes().decode("utf-8")
     v = prove_stageable(head, wt, args.mine, args.allow_incomplete,
                         args.note_under)
-    print(f"LEDGER STAGE PROOF over HEAD — {'OK' if v.ok else 'REFUSED'}")
+    e = evidence_not_in_commit(head, wt, REPO_ROOT, args.mine, args.note_under,
+                               args.allow_unstaged_evidence,
+                               also_staged=args.paths)
+    ok = v.ok and e.ok
+    print(f"LEDGER STAGE PROOF over HEAD — {'OK' if ok else 'REFUSED'}")
     _report(v)
-    if not v.ok:
+    _report_evidence(e)
+    if not ok:
         print("Nothing staged.")
         return 1
 
@@ -129,12 +183,19 @@ def main(argv=None) -> int:
     staged = _git_bytes("show", f":{LEDGER}").decode("utf-8")
     again = prove_stageable(head, staged, args.mine, args.allow_incomplete,
                             args.note_under)
+    # F48: judged now against the REAL index, the paths no longer assumed
+    e_again = evidence_not_in_commit(head, staged, REPO_ROOT, args.mine,
+                                     args.note_under,
+                                     args.allow_unstaged_evidence)
     if (not again.ok or again.travelling != v.travelling
             or again.travelling_notes != v.travelling_notes
-            or again.mine_notes != v.mine_notes):
+            or again.mine_notes != v.mine_notes
+            or not e_again.ok or e_again.allowed != e.allowed):
         print("STAGED BLOB DIFFERS from what was proved — another session "
-              "wrote between the proof and the add. Re-proved:")
+              "wrote between the proof and the add, or a path did not "
+              "stage. Re-proved:")
         _report(again)
+        _report_evidence(e_again)
         subprocess.run(["git", "reset", "-q", "--", LEDGER], cwd=REPO_ROOT,
                        check=True)
         print("The ledger was UNSTAGED. Run again.")

@@ -112,6 +112,56 @@ have let it be made and then refused it. The form the refusal prescribes is
 the one addendum 640's CL-144 note found by measurement to satisfy both this
 proof and the citation test: the HEAD words struck in original order on the
 same line, the correction after each.
+
+F48 / CL-148 — THE EVIDENCE AN ADDENDUM CITES MUST TRAVEL IN THE SAME COMMIT
+=============================================================================
+**The gap (R3):** the newest-addendum citation test runs in the suite,
+BEFORE the commit, when a file written for the addendum is untracked by
+construction, so it must let UNTRACKED resolve (F45, addendum 645). The
+commit is the one act that can hold the two together, and this proof read
+the ledger's own lines and never its citations. **What the system did in its
+absence, measured (research/R-F48-cited-evidence-unstaged.md):** replayed
+over all 621 ledger commits against each commit's own tree, **229 cited spans
+in 55 commits named a file the commit did not hold** — 153 in addenda the
+commit's own message names, 76 in addenda that travelled with someone else's
+commit. And it is LIVE, not latent as the fault row says: addenda 644, 647
+and 648 were committed whole in `ca006f4` while **seven code files they cite
+have never been committed** — invisible to the citation test because
+`citation_check.path_states` reads an untracked file under a code root as
+CODE (it judges tracked-ness for evidence outside the code roots only).
+
+`evidence_not_in_commit` reads every backticked repo-relative path the commit
+CARRIES — the new addenda whole, and the lines added inside existing blocks —
+and judges each against the INDEX plus the paths about to be staged: a file
+on disk, inside the repo, not git-ignored, and not going into the commit is
+REFUSED. The caller's own addenda (`mine`, `notes_under`) are refused
+outright, with the paths to stage; another session's are refused unless the
+caller NAMES the addendum (`allow`), exactly as `allow_incomplete` works —
+never wholesale, and the stager prints a line for the commit message.
+
+**What it does that the check does not require:** (1) it reads every cited
+path, not only `.py` spans — on the live ledger 7 of the 16 cited files on
+disk and outside git are `.json` artefacts and `.md` research notes, which the
+citation test cannot see at all; (2) it judges code-root files by the index,
+closing `path_states`' blind spot rather than inheriting it; (3) it names the
+debt HEAD ALREADY carries — every cited file on disk that HEAD's own ledger
+names and HEAD does not hold — on every stage, so an orphan like 644/647/648
+is read by the next committer and not only by a replay. A carried citation
+of a file HEAD ALREADY owes is named and not refused: the commit does not
+create that absence, and refusing it held a correct addendum hostage to an
+orphan no live session owns (addendum 653 on the day this was built).
+
+**What it deliberately does NOT do:** refuse a cited file that is MISSING
+from disk (a third-party path such as a library's own module, or a moved
+file) — that is the citation test's question, with its own history; refuse a
+git-ignored file — no commit can carry it, and the citation test refuses it
+as a `.py` (8 cited files on the live ledger are ignored; NOTE `data/` is not
+ignored wholesale — the estate tracks 500+ live stores under it, so a cited,
+untracked store is refused like any file, and its owner passes or names it);
+or compare the staged CONTENT of a tracked file with
+the working copy — measured over 381 addenda, a quote that verifies only
+against a later version flipped the citation verdict in 2, so a refusal there
+would be almost all noise. It never stages and never writes.
 """
 
 from __future__ import annotations
@@ -353,25 +403,13 @@ def prove_stageable(head_text: str, wt_text: str, mine: Iterable[int] = (),
 
     verdict, lost, corrected = classify_text_change(head, wt)
 
-    head_sections = Counter((a.number, a.title) for a in split_addenda(head))
-    new = []
-    for a in split_addenda(wt):
-        key = (a.number, a.title)
-        if head_sections[key] > 0:
-            head_sections[key] -= 1
-        else:
-            new.append(a)
     # F41: a heading corrected IN PLACE is not a new addendum — it keeps a
     # vanished HEAD heading's words under the sanction mark, and is reported
     # inside its block as a correction. Its NUMBER still counts below, so a
     # renumbering that collides is a new duplicate, which is the point.
-    vanished = [t for (n, t), k in head_sections.items() for _ in range(k)]
-    for a in list(new):
-        hit = next((t for t in vanished
-                    if _SANCTION.search(a.title) and kept_in(t, a.title)), None)
-        if hit is not None:
-            vanished.remove(hit)
-            new.remove(a)
+    # (F48 lifted this reading into `_new_addenda` unchanged, so the evidence
+    # check and this proof can never disagree on which addenda are new.)
+    new = _new_addenda(head, wt)
 
     head_nums = [a.number for a in split_addenda(head)]
     wt_nums = [a.number for a in split_addenda(wt)]
@@ -433,3 +471,206 @@ def prove_stageable(head_text: str, wt_text: str, mine: Iterable[int] = (),
                         travelling_notes=travelling_notes,
                         missing_notes=missing_notes,
                         merged=merged, replaced=replaced)
+
+
+# --------------------------------------------------------------------------
+# F48 / CL-148 — the cited evidence must travel in the same commit
+# --------------------------------------------------------------------------
+
+#: a backticked repo-relative path with a file extension — the `.py` spans
+#: go through `citation_check.path_states` (bare basenames, the package
+#: prefix); this reads every OTHER cited file, which that test cannot see
+CITED_PATH = re.compile(
+    r"`([A-Za-z0-9_][A-Za-z0-9_./-]*/[A-Za-z0-9_.-]+\.[A-Za-z0-9]{1,8})(?::\d+)?`")
+
+
+@dataclass(frozen=True)
+class Cited:
+    """One file a carried block cites that is on disk, inside the repo, not
+    git-ignored — and NOT going into the commit."""
+    number: int                 # the addendum (PREAMBLE for the head of file)
+    token: str                  # the span as written
+    rel: str                    # the repo-relative file it names
+    mine: bool                  # the caller's own addendum or note
+
+
+@dataclass(frozen=True)
+class EvidenceVerdict:
+    ok: bool
+    refused: Tuple[Cited, ...]        # mine, or travelling and not named
+    allowed: Tuple[Cited, ...]        # travelling, named by the caller
+    head_debt: Tuple[Cited, ...]      # HEAD already carries these (advisory)
+    judged: bool = True               # False: git could not answer
+    reasons: Tuple[str, ...] = field(default=())
+    recited: Tuple[Cited, ...] = field(default=())  # HEAD already owes these
+
+
+def _cited_tokens(text: str) -> Tuple[str, ...]:
+    """Every distinct cited path span, `.py` and otherwise, in text order."""
+    from adaptive_apex.governance.citation_check import CODE_PATH
+    return tuple(dict.fromkeys(CODE_PATH.findall(text)
+                               + CITED_PATH.findall(text)))
+
+
+def _carried(head_text: str, wt_text: str):
+    """(number, text) for what this commit CARRIES that HEAD lacks: every
+    new addendum whole, and the lines added inside each existing block —
+    read through the same pairing the notes report uses, so a block is
+    never read two ways."""
+    head, wt = _norm(head_text), _norm(wt_text)
+    out = [(a.number, a.text) for a in _new_addenda(head, wt)]
+    hb, wb, pairs = _paired_blocks(head, wt)
+    for j in sorted(pairs):
+        n, _t, text = wb[j]
+        old = hb[pairs[j]][2]
+        if old == text:
+            continue
+        have = Counter(old.split("\n"))
+        added = []
+        for ln in text.split("\n"):
+            if have[ln] > 0:
+                have[ln] -= 1
+            else:
+                added.append(ln)
+        if any(ln.strip() for ln in added):
+            out.append((n, "\n".join(added)))
+    return out
+
+
+def _new_addenda(head: str, wt: str) -> list:
+    """The working tree's addenda that HEAD does not hold, by (number,
+    heading) as a multiset — `prove_stageable`'s own reading, less the
+    headings corrected in place (a correction, not a new addendum)."""
+    head_sections = Counter((a.number, a.title) for a in split_addenda(head))
+    new = []
+    for a in split_addenda(wt):
+        key = (a.number, a.title)
+        if head_sections[key] > 0:
+            head_sections[key] -= 1
+        else:
+            new.append(a)
+    vanished = [t for (n, t), k in head_sections.items() for _ in range(k)]
+    for a in list(new):
+        hit = next((t for t in vanished
+                    if _SANCTION.search(a.title) and kept_in(t, a.title)), None)
+        if hit is not None:
+            vanished.remove(hit)
+            new.remove(a)
+    return new
+
+
+def _on_disk(token: str, root) -> "str | None":
+    """The repo-relative file a span names, on disk, or None. `.py` spans
+    resolve exactly as the citation test resolves them; anything else must
+    be a repo-relative path inside the repo."""
+    from adaptive_apex.governance.citation_check import (_evidence_rel,
+                                                         resolve_code_path)
+    if token.endswith(".py"):
+        rel = resolve_code_path(token, root)
+        if rel is not None:
+            return rel
+    return _evidence_rel(token, root)
+
+
+def evidence_not_in_commit(head_text: str, wt_text: str, root,
+                           mine: Iterable[int] = (),
+                           notes_under: Iterable[int] = (),
+                           allow: Iterable[int] = (),
+                           also_staged: Iterable[str] = (),
+                           index: "Iterable[str] | None" = None
+                           ) -> EvidenceVerdict:
+    """Does every file the carried text cites go into this commit?
+
+    `root` is the repository; `index` the repo-relative paths the index
+    holds (read from git when None); `also_staged` the explicit paths the
+    caller is about to stage with the ledger. A file is IN THE COMMIT when
+    it is in either. `allow`: another session's addenda the caller names
+    as travelling without their files, by number."""
+    from pathlib import Path
+
+    from adaptive_apex.governance.citation_check import _git_lines
+    root = Path(root)
+    mine_set = set(mine) | set(notes_under)
+    allow_set = set(allow)
+
+    def gather(blocks):
+        found = []
+        for number, text in blocks:
+            for tok in _cited_tokens(text):
+                rel = _on_disk(tok, root)
+                if rel is not None:
+                    found.append((number, tok, rel))
+        return found
+
+    carried = gather(_carried(head_text, wt_text))
+    debt_src = gather([(n, t) for n, _ti, t in _blocks(_norm(head_text))])
+    rels = sorted({rel for _n, _t, rel in carried + debt_src})
+    if not rels:
+        return EvidenceVerdict(True, (), (), ())
+    # stdin and whole listings, never paths on the command line: the live
+    # ledger cites ~1,000 files and Windows caps a command line at 32,767
+    ignored = _git_lines(root, "check-ignore", "--stdin", stdin="\n".join(rels))
+    if index is None:
+        index = _git_lines(root, "ls-files", "--cached")
+    head_tree = _git_lines(root, "ls-tree", "-r", "--name-only", "HEAD")
+    if ignored is None or index is None:
+        return EvidenceVerdict(
+            False, (), (), (), judged=False,
+            reasons=("git could not say which cited files are ignored or "
+                     "staged — the evidence check could not be judged",))
+    ignored, in_commit = set(ignored), set(index)
+    for p in also_staged:
+        p = Path(p).as_posix()
+        in_commit.add(p[2:] if p.startswith("./") else p)
+
+    # HEAD's own debt: cited by HEAD's ledger, on disk, in no commit yet —
+    # and not mended by this one
+    in_head = set(head_tree or ())
+    debt = tuple(Cited(n, tok, rel, False)
+                 for n, tok, rel in dict.fromkeys(debt_src)
+                 if rel not in ignored and rel not in in_head
+                 and rel not in in_commit)
+    owed = {c.rel for c in debt}
+
+    # A file HEAD ALREADY owes is not refused again: this commit does not
+    # create that absence, and refusing it would hold every later committer
+    # hostage to an orphan nobody live can commit (found 2026-10-08 on the
+    # live tree: addendum 653 cites F43's never-committed module by name, as
+    # the module it does NOT duplicate). It stays named, as debt.
+    refused, allowed, reread = [], [], []
+    seen = set()
+    for number, tok, rel in carried:
+        # one entry per (addendum, file): a path and its bare basename name
+        # the same file, and the first spelling is the one reported
+        if rel in ignored or rel in in_commit or (number, rel) in seen:
+            continue
+        seen.add((number, rel))
+        c = Cited(number, tok, rel, number in mine_set)
+        if rel in owed:
+            reread.append(c)
+        elif not c.mine and number in allow_set:
+            allowed.append(c)
+        else:
+            refused.append(c)
+
+    reasons = []
+    own = [c for c in refused if c.mine]
+    peer = [c for c in refused if not c.mine]
+    if own:
+        files = sorted({c.rel for c in own})
+        reasons.append(
+            f"your addend{'um' if len({c.number for c in own}) == 1 else 'a'} "
+            f"{sorted({c.number for c in own})} cite{'s' if len(files) == 1 else ''} "
+            f"{len(files)} file(s) on disk that this commit would not hold — "
+            f"pass them as paths: {' '.join(files)}")
+    if peer:
+        nums = sorted({c.number for c in peer})
+        reasons.append(
+            f"travelling addend{'um' if len(nums) == 1 else 'a'} {nums} cite "
+            f"{len({c.rel for c in peer})} file(s) on disk that this commit "
+            f"would not hold — its owner commits them first, or name each "
+            f"with --allow-unstaged-evidence once its owner says so (the "
+            f"commit then carries the claim without its basis, and says so)")
+    return EvidenceVerdict(ok=not reasons, refused=tuple(refused),
+                           allowed=tuple(allowed), head_debt=debt,
+                           reasons=tuple(reasons), recited=tuple(reread))
