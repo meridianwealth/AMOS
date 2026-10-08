@@ -1,0 +1,191 @@
+{
+ "as_of": "2026-10-07",
+ "legs": {
+  "research": {
+   "named_on_disk": [
+    "kill-switch vs in-flight",
+    "dead-man's switch",
+    "rate-limit lockout during exit",
+    "session expiry vs in-flight",
+    "corporate action price-before-position"
+   ],
+   "not_on_disk": 13,
+   "harness_scenarios_from_research": [
+    "cancel_crosses_fill",
+    "double_fill_after_lost",
+    "fill_then_cancel_request",
+    "lagged_lookup_after_fill",
+    "lost_submit_reconcile_tick",
+    "lost_submit_then_fill",
+    "reconcile_while_in_flight",
+    "restart_after_fill",
+    "restart_before_any_poll",
+    "restart_with_order_in_flight",
+    "two_restarts_no_poll",
+    "unsolicited_cancel"
+   ]
+  },
+  "harness": {
+   "events": [
+    "TICK",
+    "LOST_SUBMIT",
+    "FILL",
+    "VENUE_CANCEL",
+    "POLL",
+    "LAG_POLL",
+    "CANCEL_REQ",
+    "RESTART",
+    "RECONCILE"
+   ],
+   "n_events": 9
+  },
+  "estate": {
+   "record": {
+    "live_drift_ledger_exists": false,
+    "forward_lessons_by_cause": {
+     "intake_mismatch": 746,
+     "data_revision": 435,
+     "drawdown outside envelope, no dial crossed": 1,
+     "None": 1
+    },
+    "strategies_with_a_data_revision": [
+     "S-BG-7685"
+    ],
+    "health_findings_rows": 855
+   },
+   "code": {
+    "partial_fill_marks_lifecycle_error": true,
+    "live_runner_single_instance_guard": false,
+    "kraken_nonce_from_wall_clock_ms": true,
+    "kill_switch_cancels_working_orders": false
+   },
+   "restatement": {
+    "pairs_fetched_on_different_days": 62,
+    "pairs_whose_shared_history_differs": 25,
+    "pairs_back_adjusted": 12,
+    "pairs_with_bar_corrections_only": 13,
+    "median_shift_pct": 0.3655,
+    "max_shift_pct": 4.133,
+    "worst": [
+     [
+      4.133,
+      "TTE_US",
+      "2026-09-02",
+      "2026-10-06"
+     ],
+     [
+      3.278,
+      "NTDOY_US",
+      "2026-09-02",
+      "2026-10-06"
+     ],
+     [
+      3.14,
+      "CVX_US",
+      "2026-09-02",
+      "2026-10-06"
+     ],
+     [
+      2.147,
+      "ATEYY_US",
+      "2026-09-22",
+      "2026-10-06"
+     ],
+     [
+      1.209,
+      "TSM_US",
+      "2026-09-02",
+      "2026-10-06"
+     ],
+     [
+      0.619,
+      "TM_US",
+      "2026-09-02",
+      "2026-10-06"
+     ]
+    ],
+    "basis": "derived from data: data/cache/*_US_daily.csv against the same symbol's *_US_ohlcv.csv adjusted_close; early = median ratio over the first 250 common bars, late = over the last 20"
+   }
+  }
+ },
+ "candidates": [
+  {
+   "name": "corporate action restates a cached series under judged trials",
+   "research": true,
+   "harness": false,
+   "estate": true,
+   "measured": "25 of 62 US series fetched on two days differ on their shared history: 12 back-adjusted (max 4.133%), 13 bar corrections only",
+   "disposition": "NEW FAULT ROW \u2014 the trial store carries no snapshot of the bytes it was scored on"
+  },
+  {
+   "name": "dead-man's switch absent",
+   "research": true,
+   "harness": false,
+   "estate": true,
+   "measured": "no CancelAllOrdersAfter anywhere in adaptive_apex/",
+   "disposition": "this cluster, CL-73"
+  },
+  {
+   "name": "kill-switch vs in-flight order",
+   "research": true,
+   "harness": false,
+   "estate": false,
+   "measured": "kill_switch.py mentions cancel: False",
+   "disposition": "this cluster \u2014 the kill switch stops new orders; a working order is CL-73's cancel-on-halt"
+  },
+  {
+   "name": "rate-limit lockout during exit",
+   "research": true,
+   "harness": false,
+   "estate": false,
+   "measured": "no exit is built (live_lifecycle.evaluate_exit has no caller)",
+   "disposition": "bounded by absence: no exit path exists to lock out; carried to the exit build (447's OCO)"
+  },
+  {
+   "name": "session expiry vs in-flight (IBKR)",
+   "research": true,
+   "harness": false,
+   "estate": false,
+   "measured": "IBKR get_order_status returns UNKNOWN always (register Y01)",
+   "disposition": "owned by Y01; not reachable until IBKR orders are"
+  },
+  {
+   "name": "partial fill -> lifecycle ERROR -> blocked for good",
+   "research": false,
+   "harness": false,
+   "estate": true,
+   "measured": "sync_order_into_lifecycle marks ERROR on a short fill: True",
+   "disposition": "NEW FAULT ROW \u2014 a held quantity the bot records as an error state"
+  },
+  {
+   "name": "two live runners on one account",
+   "research": false,
+   "harness": false,
+   "estate": true,
+   "measured": "single-instance guard in run_live_loop: False; the estate paid for the shape twice (two bridge listeners; elevated-ensure restarts)",
+   "disposition": "NEW FAULT ROW \u2014 two processes, one book each, one venue"
+  },
+  {
+   "name": "nonce collision / clock step",
+   "research": false,
+   "harness": false,
+   "estate": true,
+   "measured": "Kraken nonce is wall-clock ms: True",
+   "disposition": "this cluster, CL-73 (clock tolerance) and CL-67 (EAPI:Invalid nonce classed)"
+  },
+  {
+   "name": "daily-bar revision under a forward signal",
+   "research": false,
+   "harness": false,
+   "estate": true,
+   "measured": "435 data_revision lessons on 1 strategy",
+   "disposition": "owned: CL-62 / L04 CR-BARCLOSE-OWNER (an FX close restated after the fact)"
+  }
+ ],
+ "new_fault_rows": [
+  "corporate action restates a cached series under judged trials",
+  "partial fill -> lifecycle ERROR -> blocked for good",
+  "two live runners on one account"
+ ],
+ "limit": "leg (1) is 5 named + 12 encoded of a research list whose other members are not on disk; the live drift ledger has never been written (no live run), so leg (3) carries no venue-truth row"
+}

@@ -1,4 +1,5 @@
 {
+ "c01.universe_u-*.json": "insufficient history",
  "c01.universe_u-2026-09-04.json": "insufficient history",
  "c02.rows_per_day": "backfilled_from=data/prospecting/screen_buckets.json n=3",
  "c02.screen_buckets.json": "backfilled_from=data/prospecting/screen_buckets.json n=2",
@@ -8,6 +9,7 @@
  "c04.rows_per_day": "backfilled_from=data/prospecting/fabric_ledger.jsonl n=7",
  "c05.fabric_ledger.jsonl": "backfilled_from=data/prospecting/fabric_ledger.jsonl n=6",
  "c05.rows_per_day": "backfilled_from=data/prospecting/fabric_ledger.jsonl n=7",
+ "c06.universe_u-*.json": "insufficient history",
  "c06.universe_u-2026-09-04.json": "insufficient history",
  "c07.frontier.json": "insufficient history",
  "c08.frontier.json": "insufficient history",
@@ -16,6 +18,7 @@
  "c10.crowding_gate.json": "insufficient history",
  "c11.presence_records.json": "backfilled_from=data/prospecting/presence_records.json n=0",
  "c11.rows_per_day": "backfilled_from=data/prospecting/presence_records.json n=1",
+ "c12.universe_u-*.json": "insufficient history",
  "c12.universe_u-2026-09-04.json": "insufficient history",
  "c13.presence_records.json": "backfilled_from=data/prospecting/presence_records.json n=0",
  "c13.rows_per_day": "backfilled_from=data/prospecting/presence_records.json n=1",

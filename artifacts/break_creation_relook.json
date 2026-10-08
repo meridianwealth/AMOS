@@ -4,10 +4,10 @@
   "inflation": 1.5
  },
  "arm1_size": {
-  "toll_refusal_rows": 78408,
-  "distinct_cells_refused": 78408,
-  "rows_with_positive_capture": 26180,
-  "distinct_cells_with_positive_capture": 26180,
+  "toll_refusal_rows": 82253,
+  "distinct_cells_refused": 82253,
+  "rows_with_positive_capture": 27381,
+  "distinct_cells_with_positive_capture": 27381,
   "verdict": "FAILS the size bar: this is a batch job, not an option on a gate",
   "note": "only cells with POSITIVE gross capture can ever be rescued by a lower cost; a negative-capture cell is not parked, it is dead, and conflating the two is what makes the set look unbounded"
  },
@@ -31,12 +31,12 @@
   "verdict": "within the inflation bar at 1.44x"
  },
  "arm4_prediction_ledger": {
-  "rows": 17254,
+  "rows": 34339,
   "states": {
-   "fitted": 38,
-   "registered": 8616,
-   "resolved": 8597,
-   "campaign": 3
+   "fitted": 105,
+   "registered": 17130,
+   "resolved": 17089,
+   "campaign": 15
   },
   "cells_already_resolved_more_than_once": 0,
   "verdict": "a relook resolves a prediction a SECOND time. Cells already resolved more than once exist, so the reader tolerates it \u2014 but the SKILL measure is against a per-sweep pool baseline, and a re-resolved cell would be scored against a baseline from a different sweep. That is the real hazard here."

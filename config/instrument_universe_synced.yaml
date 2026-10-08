@@ -4303,6 +4303,11 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: 000270.KO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: 000660.KO
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
@@ -4313,7 +4318,177 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: 009150.KO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 009540.KO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 012330.KO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 028260.KO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 068270.KO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 1093.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 1177.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 1308.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 1357.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 151.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 1530.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 1801.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 2015.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 2057.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 207940.KO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 2359.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 2367.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 241.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 2423.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 267260.KO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 268.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 285.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 300.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 3088.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 3606.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 373220.KO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 3750.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 3993.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 4204.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 4523.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 4684.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 5803.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: 6098.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 6181.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 6361.TSE
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
@@ -4323,7 +4498,32 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: 6504.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 6618.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 6762.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: 6857.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 6861.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 6971.TSE
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
@@ -4333,7 +4533,72 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: 7011.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 7453.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 7701.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 7733.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 7735.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: 8035.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 8136.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 9107.TSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 9633.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 9863.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 9866.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 9961.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: 9992.HK
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: A.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical'
@@ -4356,6 +4621,16 @@ equities_singles:
   symbol: ABBV.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ABT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ACN.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
   source: eodhd
   symbol: ADBE.US
@@ -4363,7 +4638,87 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: ADDYY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ADI.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ADM.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ADSK.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: AEM.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: AHCHY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: AI.PA
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: AIQUY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: AJNMY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: AKAM.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ALB.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ALC.SW
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ALFVY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ALGN.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ALLE.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ALPMY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: AMADY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
@@ -4383,12 +4738,97 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: ANET.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ANPDY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ANTO.LSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: AOS.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: APD.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ARM.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ASAZY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ASBFY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ASCCY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ASM.AS
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: ASML.AS
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: DJIM World member (Netherlands)'
   source: eodhd
   symbol: ASML.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ASR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ATDRY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ATEYY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ATLCY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ATLKY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ATRL.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: AUD.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-ratified-spot-conditions'
@@ -4458,12 +4898,22 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: AVY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: AZN.LSE
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: DJIM World member'
   source: eodhd
   symbol: AZN.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: AZO.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical'
@@ -4473,7 +4923,87 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: BBY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: BDNNY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: BDRFY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: BDX.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: BHP.AU
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: BHP.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: BIIB.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: BKNG.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: BLDR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: BRDCY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: BRL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: BSL.AU
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: BSX.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: BXBLY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: BYDDY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: BZ.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CAD.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-ratified-spot-conditions'
@@ -4536,9 +5066,44 @@ equities_singles:
   symbol: CADZAR.FOREX
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CAH.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CAJPY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CAR.AU
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CARR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
   source: eodhd
   symbol: CAT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CCO.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CDNS.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CDW.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical'
@@ -4548,7 +5113,37 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: CEG.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CF.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: CFR.SW
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CFRUY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CHD.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CHEOY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CHF.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-ratified-spot-conditions'
@@ -4611,9 +5206,79 @@ equities_singles:
   symbol: CHFZAR.FOREX
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CHGCY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CHRW.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CHT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CIEN.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
   source: eodhd
   symbol: CL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CLCGY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CLPBY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CLS.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CLX.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CMI.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CNQ.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CNR.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CNY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: COHR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: COO.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: S&P 500 Shariah member'
@@ -4621,9 +5286,34 @@ equities_singles:
   symbol: COP.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: COR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: S&P 500 Shariah member'
   source: eodhd
   symbol: COST.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CP.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CPRT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CRH.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CRL.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
@@ -4643,7 +5333,47 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: CSGP.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CSLLY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: CSU.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CSUAY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CSX.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CTAS.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CTSH.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CTVA.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: CVE.TO
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: S&P 500 Shariah member'
@@ -4651,9 +5381,164 @@ equities_singles:
   symbol: CVX.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DASH.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DASTY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DD.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
   source: eodhd
   symbol: DE.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DECK.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DFKUY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DHI.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DHR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DIFTY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DNPLY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DNZOY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DOL.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DOV.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DPLM.LSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DQJCY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DSCSY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DSFIR.AS
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DSG.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DSNKY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: DXCM.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: EBAY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ECL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: EDU.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: EFX.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: EL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: EMR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: EOG.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: EPOAY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: EQIX.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ERIC.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ESLOY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: EUR.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-ratified-spot-conditions'
@@ -4721,9 +5606,124 @@ equities_singles:
   symbol: EURZAR.FOREX
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: EW.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: EXPD.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: EXPE.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: EXPGY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FANG.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FANUY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FAST.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: copper miner; DJIM member'
   source: eodhd
   symbol: FCX.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FDXF.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FERG.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FFIV.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FICO.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FIX.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FJTSY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FLEX.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FRCOY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FSLR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FSUGY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FSV.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FTNT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FUJHY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: FUJIY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GALD.SW
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GBERY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-ratified-spot-conditions'
@@ -4791,9 +5791,34 @@ equities_singles:
   symbol: GBPZAR.FOREX
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GDDY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GEHC.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: S&P 500 Shariah via SPUS holdings, verified 2026-09-09'
   source: eodhd
   symbol: GEV.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GFI.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GIB/A.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GILD.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical'
@@ -4808,6 +5833,26 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: GLW.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GMAB.CO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GMG.AU
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GNRC.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: GOOG.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
@@ -4816,14 +5861,114 @@ equities_singles:
   symbol: GOOGL.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GPC.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GRMN.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GSK.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GVDNY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GWW.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: HAL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: HALMY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
   source: eodhd
   symbol: HD.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: HENKY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: HESAY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: HKD.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: HLN.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: HLTOY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: HNNMY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: HOCPY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
   source: eodhd
   symbol: HON.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: HSHCY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: HSY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: HTHIY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: HTHT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: HUBB.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: HXGBY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical'
@@ -4838,7 +5983,57 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: IBM.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ICLR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: IDEXY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: IDXX.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: IEX.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: IFNNY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: IFX.XETRA
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: IKTSY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: IMO.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: IMPUY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: INCY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: DJIM World member'
@@ -4851,14 +6046,54 @@ equities_singles:
   symbol: INTC.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: IR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
   source: eodhd
   symbol: ISRG.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: IT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ITW.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: JBHT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: JBL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: JCI.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: JD.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
   source: eodhd
   symbol: JNJ.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: JPY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-ratified-spot-conditions'
@@ -4921,9 +6156,39 @@ equities_singles:
   symbol: JPYZAR.FOREX
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: K.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: KAOOY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: KGSPY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: KHNGY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: S&P 500 Shariah via SPUS holdings, verified 2026-09-09'
   source: eodhd
   symbol: KLAC.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: KMB.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: KNYJY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
@@ -4931,14 +6196,74 @@ equities_singles:
   symbol: KO.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: KOF.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: KRYAY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: KVUE.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: LGRDY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: LH.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: LII.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
   source: eodhd
   symbol: LIN.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: LISN.SW
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: LISP.SW
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: LITE.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
   source: eodhd
   symbol: LLY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: LNNGY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: LOGN.SW
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: LOW.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: S&P 500 Shariah via SPUS holdings, verified 2026-09-09'
@@ -4951,9 +6276,104 @@ equities_singles:
   symbol: LRLCY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: LSRCY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: LULU.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: LZAGY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MAS.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MCHP.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MCK.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MDLZ.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MDT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: S&P 500 Shariah member'
   source: eodhd
   symbol: META.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MIELY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MKC.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MKKGY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MKTAY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MLM.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MMM.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MMYT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MNST.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MPNGY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MPWR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MRAAY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
@@ -4961,9 +6381,19 @@ equities_singles:
   symbol: MRK.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MRVL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM/S&P Shariah member'
   source: eodhd
   symbol: MSFT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: MTD.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: S&P 500 Shariah via SPUS holdings, verified 2026-09-09'
@@ -5018,12 +6448,52 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: MYR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NCLTY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NDEKY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NDSN.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NEM.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: NESN.SW
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NHYDY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NJDCY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
   source: eodhd
   symbol: NKE.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NOK.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-ratified-spot-conditions'
@@ -5091,9 +6561,44 @@ equities_singles:
   symbol: NOVO-B.CO
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NOW.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NRILY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NSC.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NSRGY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NTAP.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: Nintendo ADR; games are not gambling; DJIM World member'
   source: eodhd
   symbol: NTDOY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NTOIY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NUE.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: DJIM/S&P Shariah member'
@@ -5109,6 +6614,16 @@ equities_singles:
   screening: 'equity_screen v1: DJIM World member (Switzerland)'
   source: eodhd
   symbol: NVS.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NVZMY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: NXPI.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-ratified-spot-conditions'
@@ -5171,14 +6686,64 @@ equities_singles:
   symbol: NZDZAR.FOREX
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ODFL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ON.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ONC.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: S&P 500 Shariah via SPUS holdings, verified 2026-09-09'
   source: eodhd
   symbol: ORCL.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ORG.AU
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ORKLY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ORLY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: OTIS.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: OTSKY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical'
   source: eodhd
   symbol: OUNZ.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: OXY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: PAAS.TO
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical'
@@ -5191,6 +6756,11 @@ equities_singles:
   symbol: PANW.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: PDD.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
   source: eodhd
   symbol: PEP.US
@@ -5201,14 +6771,49 @@ equities_singles:
   symbol: PG.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: PHM.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical'
   source: eodhd
   symbol: PHYS.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: PKG.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: PLD.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical'
   source: eodhd
   symbol: PLTM.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: PME.AU
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: PNR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: PODD.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: PPG.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical'
@@ -5221,6 +6826,26 @@ equities_singles:
   symbol: PSLV.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: PSO.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: PTC.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: PWR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: Q.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
   source: eodhd
   symbol: QCOM.US
@@ -5228,7 +6853,102 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: RBGLY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: RCRUY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: RDDT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: RDY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: REGN.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: RELX.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: RHHBY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: RIO.AU
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: RIO.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: RL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: RMD.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: RO.SW
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ROK.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ROL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: ROP.SW
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ROP.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ROST.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: RSG.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: RVTY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: RYAAY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: DJIM World member (Germany)'
@@ -5239,6 +6959,46 @@ equities_singles:
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
   symbol: SAP.XETRA
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SAR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SAUHY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SBGSY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SCCO.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SCHP.SW
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SDVKY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SDZNY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SEK.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-ratified-spot-conditions'
@@ -5289,6 +7049,11 @@ equities_singles:
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-ratified-spot-conditions'
   source: eodhd
   symbol: SEKZAR.FOREX
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SGAPY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-ratified-spot-conditions'
@@ -5351,9 +7116,29 @@ equities_singles:
   symbol: SGDZAR.FOREX
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SGIOY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical'
   source: eodhd
   symbol: SGOL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SGPYY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SGSOY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SHECY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: DJIM World member'
@@ -5361,14 +7146,39 @@ equities_singles:
   symbol: SHEL.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SHW.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SHZHY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM World member (Germany)'
   source: eodhd
   symbol: SIEGY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SIG.AU
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical'
   source: eodhd
   symbol: SIVR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SKFRY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SLB.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical'
@@ -5378,7 +7188,47 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: SMCAY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SMERY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SMMNY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SMNNY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: SNDK.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SNN.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SNPS.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SNY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SONVY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: DJIM World member'
@@ -5386,9 +7236,49 @@ equities_singles:
   symbol: SONY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SOTGY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SOUHY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical'
   source: eodhd
   symbol: SPPP.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SSDOY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SSMXY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: STE.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: STLD.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: STN.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: STX.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
@@ -5401,6 +7291,66 @@ equities_singles:
   symbol: SU.TO
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SWKS.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SXYAY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SYK.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SZKMY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TECH.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TEL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TELWY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TER.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TFII.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TGT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: THB.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TIH.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: S&P 500 Shariah member'
   source: eodhd
   symbol: TJX.US
@@ -5411,9 +7361,54 @@ equities_singles:
   symbol: TM.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TMICY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
   source: eodhd
   symbol: TMO.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TOU.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TPL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TPR.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TRI.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TRMB.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TRUMY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TS.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TSCO.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: S&P 500 Shariah member (high-volatility end, deliberately)'
@@ -5426,14 +7421,49 @@ equities_singles:
   symbol: TSM.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TTD.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM World member (France)'
   source: eodhd
   symbol: TTE.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TTNDY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TWD.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
   source: eodhd
   symbol: TXN.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: TYL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: UBER.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: UCBJY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: DJIM World member'
@@ -5443,7 +7473,42 @@ equities_singles:
 - field: adjusted_close
   screening: 'catalogue discovery (addendum 231): PASS-business+index'
   source: eodhd
+  symbol: ULTA.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
   symbol: ULVR.LSE
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: UMC.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: UNICY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: UNP.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: UPMMY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: UPS.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: URI.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-ratified-spot-conditions'
@@ -5511,9 +7576,119 @@ equities_singles:
   symbol: USDZAR.FOREX
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: VIPS.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: VLTO.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: VMC.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: VRSN.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: VRT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: VRTX.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: VWDRY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: WAB.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: WAT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: WCN.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: WDAY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: WELL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: WFAFY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: Wipro ADR; DJIM World member'
   source: eodhd
   symbol: WIT.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: WM.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: WPM.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: WSM.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: WSP.TO
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: WST.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: WTC.AU
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: WTKWY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: WXXWY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: WY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical-route'
@@ -5524,6 +7699,11 @@ equities_singles:
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical-route'
   source: eodhd
   symbol: XAUUSD.FOREX
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: XIACY.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: S&P 500 Shariah member'
@@ -5539,6 +7719,21 @@ equities_singles:
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical-route'
   source: eodhd
   symbol: XPTUSD.FOREX
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: XRO.AU
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: XYL.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: YZJSGD.SG
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-ratified-spot-conditions'
@@ -5600,6 +7795,11 @@ equities_singles:
   source: eodhd
   symbol: ZARUSD.FOREX
   synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: ZBRA.US
+  synced: fabric universe bridge (addendum 210)
 research_only:
 - field: adjusted_close
   nearest_halal: '§8 Group B: research-only — statistics allowed, table hand-over
@@ -5629,4 +7829,4 @@ research_only:
   source: eodhd
   symbol: SUI-USD.CC
   synced: fabric universe bridge (addendum 210)
-# synced_on: 2026-09-09
+# synced_on: 2026-09-18

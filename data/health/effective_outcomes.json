@@ -1,0 +1,123 @@
+{
+ "basis": "H12 authority ladder, H31 storm, freeze_policy.amber; raw words stay on the ledger",
+ "outcomes": {
+  "HC.door.equal": {
+   "checker": "CORRECT",
+   "component_no": 50,
+   "effective": "AMBER",
+   "escalated": true,
+   "raw": "AMBER",
+   "reason": "three consecutive run days AMBER on this condition (2026-10-06, 2026-10-07, 2026-10-08) escalate to RED (freeze_policy.amber); correct.mutation_drill is AMBER_ONLY: history too short: 29/60 runs (H12)",
+   "suite": "correct.mutation_drill"
+  },
+  "HC.door.replay": {
+   "checker": "CORRECT",
+   "component_no": 50,
+   "effective": "AMBER",
+   "escalated": true,
+   "raw": "AMBER",
+   "reason": "three consecutive run days AMBER on this condition (2026-10-06, 2026-10-07, 2026-10-08) escalate to RED (freeze_policy.amber); correct.mutation_drill is AMBER_ONLY: history too short: 29/60 runs (H12)",
+   "suite": "correct.mutation_drill"
+  },
+  "HC.door.tally": {
+   "checker": "CORRECT",
+   "component_no": 50,
+   "effective": "AMBER",
+   "escalated": true,
+   "raw": "AMBER",
+   "reason": "three consecutive run days AMBER on this condition (2026-10-06, 2026-10-07, 2026-10-08) escalate to RED (freeze_policy.amber); correct.mutation_drill is AMBER_ONLY: history too short: 29/60 runs (H12)",
+   "suite": "correct.mutation_drill"
+  },
+  "HC.freshness": {
+   "checker": "GROUNDED",
+   "component_no": 50,
+   "effective": "AMBER",
+   "escalated": true,
+   "raw": "AMBER",
+   "reason": "three consecutive run days AMBER on this condition (2026-10-06, 2026-10-07, 2026-10-08) escalate to RED (freeze_policy.amber); grounded.deterministic is AMBER_ONLY: history too short: 29/60 runs (H12)",
+   "suite": "grounded.deterministic"
+  },
+  "HC.structure": {
+   "checker": "ARCHITECTURE",
+   "component_no": 50,
+   "effective": "AMBER",
+   "escalated": true,
+   "raw": "AMBER",
+   "reason": "three consecutive run days AMBER on this condition (2026-10-06, 2026-10-07, 2026-10-08) escalate to RED (freeze_policy.amber); ARCHITECTURE has no drill suite: no authority to raise RED (H12)",
+   "suite": null
+  },
+  "Q17.C1": {
+   "checker": "CORRECT",
+   "component_no": 17,
+   "effective": "AMBER",
+   "escalated": false,
+   "raw": "RED",
+   "reason": "correct.mutation_drill is AMBER_ONLY: history too short: 29/60 runs (H12)",
+   "suite": "correct.mutation_drill"
+  },
+  "Q17.C1.drill": {
+   "checker": "CORRECT",
+   "component_no": 17,
+   "effective": "AMBER",
+   "escalated": false,
+   "raw": "RED",
+   "reason": "correct.mutation_drill is AMBER_ONLY: history too short: 29/60 runs (H12)",
+   "suite": "correct.mutation_drill"
+  },
+  "Q2.C1": {
+   "checker": "CORRECT",
+   "component_no": 2,
+   "effective": "AMBER",
+   "escalated": true,
+   "raw": "AMBER",
+   "reason": "three consecutive run days AMBER on this condition (2026-10-06, 2026-10-07, 2026-10-08) escalate to RED (freeze_policy.amber); correct.mutation_drill is AMBER_ONLY: history too short: 29/60 runs (H12)",
+   "suite": "correct.mutation_drill"
+  },
+  "Q30.A1": {
+   "checker": "ALIVE",
+   "component_no": 30,
+   "effective": "AMBER",
+   "escalated": true,
+   "raw": "AMBER",
+   "reason": "three consecutive run days AMBER on this condition (2026-10-06, 2026-10-07, 2026-10-08) escalate to RED (freeze_policy.amber); alive.deadlines is QUARANTINED: quarantined (H10) (H12)",
+   "suite": "alive.deadlines"
+  },
+  "Q32.A1": {
+   "checker": "ALIVE",
+   "component_no": 32,
+   "effective": "AMBER",
+   "escalated": true,
+   "raw": "AMBER",
+   "reason": "three consecutive run days AMBER on this condition (2026-10-06, 2026-10-07, 2026-10-08) escalate to RED (freeze_policy.amber); alive.deadlines is QUARANTINED: quarantined (H10) (H12)",
+   "suite": "alive.deadlines"
+  },
+  "Q34.C1": {
+   "checker": "CORRECT",
+   "component_no": 34,
+   "effective": "AMBER",
+   "escalated": false,
+   "raw": "RED",
+   "reason": "correct.mutation_drill is AMBER_ONLY: history too short: 29/60 runs (H12)",
+   "suite": "correct.mutation_drill"
+  },
+  "Q35.P1": {
+   "checker": "PRODUCTIVE",
+   "component_no": 35,
+   "effective": "AMBER",
+   "escalated": true,
+   "raw": "AMBER",
+   "reason": "three consecutive run days AMBER on this condition (2026-10-06, 2026-10-07, 2026-10-08) escalate to RED (freeze_policy.amber); productive.charts is QUARANTINED: quarantined (H10) (H12)",
+   "suite": "productive.charts"
+  },
+  "Q4.C1": {
+   "checker": "CORRECT",
+   "component_no": 4,
+   "effective": "AMBER",
+   "escalated": false,
+   "raw": "RED",
+   "reason": "correct.mutation_drill is AMBER_ONLY: history too short: 29/60 runs (H12)",
+   "suite": "correct.mutation_drill"
+  }
+ },
+ "run_on": "2026-10-08"
+}

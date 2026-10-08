@@ -1,0 +1,26 @@
+{
+ "tag": "2026-10-03/rt160",
+ "cost_rt_bps": 160.0,
+ "run_on": "2026-10-03",
+ "workers": 8,
+ "tally": {
+  "cells": 20,
+  "no_data": 0,
+  "short": 0,
+  "infeasible": 0,
+  "toll": 4,
+  "screen_absent": 0,
+  "pilot_refused": 0,
+  "pilot_killed": 0,
+  "judged_fail": 0,
+  "final_pass": 0,
+  "errors": 16,
+  "judged": 0
+ },
+ "passes": [],
+ "elapsed_s": 218.0,
+ "candidate_population": 599,
+ "limit": 20,
+ "sample_seed": 20260916,
+ "sampling": "seeded random sample"
+}

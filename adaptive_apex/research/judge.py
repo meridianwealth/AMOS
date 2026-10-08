@@ -32,7 +32,12 @@ THE GATES, AND WHO OWNS WHAT
   (unmeasured_numbers, and the pending item in the spec's own list).
 * **g5** — annotates. The historical fade rate for the edge class rides
   through untouched; NO haircut is applied (the spec: *"strategy runs at full
-  weight until live numbers slip"*).
+  weight until live numbers slip"*). **And since 2026-10-08 (F24, CL-99) the
+  judge READS the family's ruled mechanism from `g5.edge_class` and carries
+  it on the verdict** — protocol item P6.3's own words, *"the judge's
+  family-fade block reads it"*. It is read, never supplied; an unruled family
+  records `mechanism=None` with the refusal as its note and is judged
+  normally. See `_mechanism_for`.
 
 **AN EMPTY HELD BOOK IS A RECORDED TRIVIALITY, NOT A RESULT.** On a cold start
 g4 has nothing to correlate against; the spec's build order says record that
@@ -125,6 +130,14 @@ class Judgement:
     #: Which gate decided the verdict, for the scorecard's "failed: G<n>".
     decided_by: str
     reason: str
+    #: THE CANDIDATE'S RULED MECHANISM, read here and not supplied (F24,
+    #: CL-99; protocol item P6.3). `None` means NO MECHANISM IS RULED for
+    #: this family, which is a state and never an absence: a candidate whose
+    #: mechanism the estate has not ruled is judged, recorded as such, and
+    #: visible. `mechanism_note` always says which of the two happened.
+    mechanism: Optional[str] = None
+    mechanism_version: Optional[str] = None
+    mechanism_note: str = ""
 
 
 def g3_predicted_retention(*, in_sample_score: float,
@@ -221,6 +234,40 @@ def g4_correlation_to_book(candidate_returns: dict, *,
                 "from the mean; gate 4 cannot pass on them"))
 
 
+def _mechanism_for(g5: Optional[G5Annotation]):
+    """(mechanism, version, note) for the candidate's family — READ, not given.
+
+    **THE GAP, NAMED BEFORE THE BUILD (R3), and it is CL-99's.**
+    `research/family_mechanism.py` holds the ruled table every family's
+    mechanism lives in and was in the import closure of nothing that runs;
+    protocol item P6.3 — *"each family's mechanism is stated in words a
+    reader can falsify, and the judge's family-fade block reads it"* — read
+    ABSENT for exactly that reason. What the system did in its absence: every
+    verdict carried an `edge_class` string and nothing said what kind of
+    mechanism that class IS, so a reader of the scorecard could not tell a
+    time-series rule from a cross-sectional one without leaving the record.
+
+    **It is read from `g5.edge_class` and never passed in.** A caller free to
+    supply the mechanism is a caller free to supply a different one than the
+    ruled table holds, which is the second-owner defect the table exists to
+    prevent (R-CL-27 reads this flag *"and nothing else"*).
+
+    **An unruled family does not raise.** `mechanism_of` refuses by design —
+    *"ruling one is a versioned governance entry here, never a guess at a
+    call site"* — and a judge that propagated that refusal would stop a
+    candidate on a governance gap rather than record it. So the refusal
+    becomes the note, which is what makes the gap countable.
+    """
+    if g5 is None:
+        return None, None, "no g5 annotation, so no family to read a mechanism for"
+    from .family_mechanism import MechanismMisuse, mechanism_of
+    try:
+        mech, version = mechanism_of(g5.edge_class)
+    except MechanismMisuse as exc:
+        return None, None, f"NO MECHANISM RULED: {exc}"
+    return mech, version, f"{g5.edge_class} is {mech} ({version}), read from the ruled table"
+
+
 def judge(*, g1: GateVerdict,
           g2: Optional[CreationScore],
           g3: Optional[G3Record],
@@ -232,14 +279,24 @@ def judge(*, g1: GateVerdict,
     # Gate 1 first, always. A failed g1 short-circuits: the spec's health
     # checks "disqualify, never rank", and scoring a disqualified strategy
     # would put a creation score on a row that must not carry one.
+    # The mechanism rides on EVERY verdict, not only on passes: a candidate
+    # disqualified at g1 is still a candidate whose mechanism a reader of the
+    # scorecard may need, and recording it only on passes would make the
+    # record's coverage depend on the outcome.
+    mech, mech_version, mech_note = _mechanism_for(g5)
+
     if g1.state is DoorState.FAILED:
         return Judgement(state=DoorState.FAILED, g1=g1, g2=None, g3=None,
                          g4=None, g5=g5, decided_by="G1",
-                         reason=f"failed: G1 — {g1.reason}")
+                         reason=f"failed: G1 — {g1.reason}",
+                         mechanism=mech, mechanism_version=mech_version,
+                         mechanism_note=mech_note)
     if g1.state is DoorState.CANNOT_EVALUATE:
         return Judgement(state=DoorState.CANNOT_EVALUATE, g1=g1, g2=None,
                          g3=None, g4=None, g5=g5, decided_by="G1",
-                         reason=f"cannot evaluate: G1 — {g1.reason}")
+                         reason=f"cannot evaluate: G1 — {g1.reason}",
+                         mechanism=mech, mechanism_version=mech_version,
+                         mechanism_note=mech_note)
 
     if g2 is None:
         raise JudgeMisuse(
@@ -261,4 +318,6 @@ def judge(*, g1: GateVerdict,
                      g5=g5, decided_by="G2",
                      reason=(f"passed: creation score {g2.deflated_sharpe:.4f} "
                              f"against {g2.effective_trials} effective trials; "
-                             "g3/g4 recorded (thresholds unruled); g5 annotated"))
+                             "g3/g4 recorded (thresholds unruled); g5 annotated"),
+                     mechanism=mech, mechanism_version=mech_version,
+                     mechanism_note=mech_note)

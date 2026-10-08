@@ -1,0 +1,28 @@
+{
+ "tag": "rt33_full",
+ "cost_rt_bps": 33.0,
+ "run_on": "2026-09-17",
+ "workers": 32,
+ "tally": {
+  "cells": 2048,
+  "no_data": 0,
+  "short": 0,
+  "infeasible": 0,
+  "toll": 81,
+  "screen_absent": 82,
+  "pilot_refused": 138,
+  "pilot_killed": 507,
+  "judged_fail": 1239,
+  "final_pass": 1,
+  "errors": 0,
+  "judged": 1240
+ },
+ "passes": [
+  [
+   "BOB-USD.CC",
+   "stoch_rsi",
+   "1d"
+  ]
+ ],
+ "elapsed_s": 10656.3
+}

@@ -1,11 +1,11 @@
 {
  "alive.deadlines": {
   "consecutive_false_alarms": 0,
-  "false_alarms": 0,
+  "false_alarms": 2,
   "mutation_recall": 1.0,
-  "quarantine_note": null,
-  "rung": "AMBER_ONLY",
-  "runs": 8,
+  "quarantine_note": "2026-10-04: 2 consecutive false alarms (H10); repair and re-measure mutation recall before any rung above QUARANTINED",
+  "rung": "QUARANTINED",
+  "runs": 29,
   "suite": "alive.deadlines"
  },
  "correct.mutation_drill": {
@@ -14,7 +14,7 @@
   "mutation_recall": 1.0,
   "quarantine_note": null,
   "rung": "AMBER_ONLY",
-  "runs": 8,
+  "runs": 29,
   "suite": "correct.mutation_drill"
  },
  "grounded.deterministic": {
@@ -23,16 +23,16 @@
   "mutation_recall": 1.0,
   "quarantine_note": null,
   "rung": "AMBER_ONLY",
-  "runs": 8,
+  "runs": 29,
   "suite": "grounded.deterministic"
  },
  "productive.charts": {
   "consecutive_false_alarms": 0,
-  "false_alarms": 0,
+  "false_alarms": 4,
   "mutation_recall": 1.0,
-  "quarantine_note": null,
-  "rung": "AMBER_ONLY",
-  "runs": 8,
+  "quarantine_note": "2026-10-04: 2 consecutive false alarms (H10); repair and re-measure mutation recall before any rung above QUARANTINED",
+  "rung": "QUARANTINED",
+  "runs": 29,
   "suite": "productive.charts"
  }
 }

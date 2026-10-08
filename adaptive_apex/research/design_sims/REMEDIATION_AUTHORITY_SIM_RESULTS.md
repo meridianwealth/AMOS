@@ -133,3 +133,29 @@ refinements to write into H38b's text: (1) the shadow ledger scores every
 I/D/R work order, with eligibility gating application only; (2) graduation
 requires CONSECUTIVE shadow vindications, reset on any wrong counterfactual.
 Grade D, seeds named, reproduce on Hussain's machine before landing.
+
+# CL-134 NOTE (2026-10-08, appended; nothing above is edited)
+
+The figures above were each ONE draw of the per-type multipliers, not a
+reproducible result: the multiplier stream was seeded from Python's builtin
+hash() of ("types", seed), which is salted per interpreter. Measured over 32
+interpreters (PYTHONHASHSEED 0-31) with the script as it then stood: every
+VERDICT and every direction held, 32 of 32 - B_FULL fails the constraint,
+B_FENCED and B_DYNAMIC pass it and beat A in every swept configuration. The
+magnitudes moved: governance incidents 12,756-15,192 (addendum 219 recorded
+14,940), B_DYNAMIC worst margin over A +0.26% to +0.40% (a band about half
+the margin), B_FENCED worst margin +3.13% to +3.36%, H39 false closures at
+catch 0.9 from 24.5-25.9 down to 2.5-2.8.
+
+The stream is now seeded by types_seed(seed) (a str seed, deterministic in
+every interpreter) and the script's whole output is byte-identical under any
+salt. Its run, saved as artifacts/remediation_authority_sim_cl134.txt: B_FULL
+14,952 governance incidents; B_FENCED worst +3.27%, auto 0.52, auto-wrong
+4.9-5.0; B_DYNAMIC worst +0.34%, auto 0.11, auto-wrong 0.9; H39 at catch 0.9
+25.6 -> 2.7 false closures, damage 631.5 -> 408.5 (-35.3%). The decision rule
+and the ruled package are unchanged.
+
+NOT re-derivable from the repo: the REV 4 B_COMBINED figures (+0.5%, -0.7%,
++0.3%, auto-wrong 0.5-0.9). They came from a driver over run_world that was
+never committed, in worlds whose changed constants were not recorded.
+Research note: research/R-CL134-salted-hash-seeds.md.

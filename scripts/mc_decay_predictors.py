@@ -44,6 +44,17 @@ Sharpe 1.0 and 0.5. This is the number of forward bars the estate needs before "
 
 PLANT (leg A): --plant shuffle-truth — labels shuffled at score: every AUC must fall to ~0.5.
 DETERMINISM: one seed; nothing reads the clock. Resumable per-cell store.
+
+CL-134 (2026-10-08, cluster F37-SALTED-HASH-SEEDS): the DETERMINISM line above was FALSE for leg A
+until this date. Each cell's generator was seeded `[seed, hash(sym) % 10**6, len(fam)]`; Python salts
+`hash()` of a str per interpreter, so `subset_std` (the only predictor that draws) changed on every
+fresh run: measured over 8 interpreters, its AUC read 0.517-0.635 and its Spearman against shortfall
+changed SIGN (-0.105 to +0.117), every other predictor byte-identical. `len(fam)` also keyed a cell by
+the LENGTH of its family's name. A cell's stream is now `cell_seed_entropy`: the cell's NAME as an
+integer, then the root seed (numpy's own recipe: deterministic, unique ids before the root seed). Store
+rows record `seed` and `seed_scheme`, and a resume refuses a store drawn under another seed or scheme,
+because the cache is keyed by cell and would otherwise mix two draws silently. The 2026-10-02 store
+and artifacts are kept as the record of addendum 510; the re-run is `--store` default below.
 """
 from __future__ import annotations
 
@@ -119,18 +130,50 @@ def plant_cells():
     return cells
 
 
-def run_plants(store, seed):
-    done = set(); rows = []
+#: CL-134: how a cell's generator is seeded. Recorded on every store row so a resume can refuse a
+#: store drawn any other way; bump it if `cell_seed_entropy` ever changes.
+SEED_SCHEME = "cl134-cell-name"
+CELL_SEP = "|"
+
+
+def cell_seed_entropy(sym, fam, seed):
+    """The entropy for one cell's generator: the cell's name `{sym}|{fam}` as an integer, then the root
+    seed. Deterministic in every interpreter (no `hash()`), and injective BY CONSTRUCTION: UTF-8 is
+    injective, a name never starts with a NUL byte so `int.from_bytes` keeps every byte, and a field
+    holding the separator is refused. numpy's recipe, varying id before the root seed (CL-134)."""
+    for part in (sym, fam):
+        if not part or CELL_SEP in part or part.startswith("\x00"):
+            raise ValueError(f"cell field {part!r} cannot name a cell (empty, a NUL lead or {CELL_SEP!r})")
+    return [int.from_bytes(f"{sym}{CELL_SEP}{fam}".encode("utf-8"), "big"), int(seed)]
+
+
+def read_store(store, seed):
+    """The cached rows, refusing a store drawn under another seed or seed scheme: the cache is keyed by
+    cell, so resuming it under a different draw would silently mix two (CL-134)."""
+    rows = []
     if store.exists():
         for line in store.read_text(encoding="utf-8").splitlines():
-            x = json.loads(line); rows.append(x); done.add((x["symbol"], x["family"]))
+            if line.strip():
+                rows.append(json.loads(line))
+    foreign = [(x["symbol"], x["family"]) for x in rows
+               if x.get("seed_scheme") != SEED_SCHEME or x.get("seed") != int(seed)]
+    if foreign:
+        raise SystemExit(f"REFUSED: {store} holds {len(foreign)} rows not drawn under seed {seed} and scheme "
+                         f"{SEED_SCHEME!r} (first {foreign[0]}); a resume would mix two draws. Use a fresh --store.")
+    return rows
+
+
+def run_plants(store, seed):
+    rows = read_store(store, seed)
+    done = {(x["symbol"], x["family"]) for x in rows}
     for level, sym, code, fam in plant_cells():
         if (sym, fam) in done:
             continue
-        rng = np.random.default_rng([seed, hash(sym) % 10 ** 6, len(fam)])
+        rng = np.random.default_rng(cell_seed_entropy(sym, fam, seed))
         series = ps._series(code)
         x = cell_predictors(series, fam, ps.DEV_N, lb.DEFAULT_COST, rng)
-        x.update({"level": level, "symbol": sym, "code": code, "family": fam}); rows.append(x)
+        x.update({"level": level, "symbol": sym, "code": code, "family": fam,
+                  "seed": int(seed), "seed_scheme": SEED_SCHEME}); rows.append(x)
         store.parent.mkdir(parents=True, exist_ok=True)
         with store.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(x) + "\n")
@@ -252,7 +295,9 @@ def main(argv=None) -> int:
     ap.add_argument("cmd", choices=["plants", "real", "monitor", "score"])
     ap.add_argument("--seed", type=int, default=20261002)
     ap.add_argument("--reps", type=int, default=500)
-    ap.add_argument("--store", default="data/plants/decay_predictors_20261002.jsonl")
+    # CL-134: the 2026-10-02 store (addendum 510's record) was drawn under the salted seed and is kept;
+    # the default is the re-run under `cell_seed_entropy`, which `read_store` will not mix with it.
+    ap.add_argument("--store", default="data/plants/decay_predictors_cl134_20261008.jsonl")
     ap.add_argument("--plant", choices=["shuffle-truth"], default=None)
     ap.add_argument("--artifact", default=None)
     a = ap.parse_args(argv)

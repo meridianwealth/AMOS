@@ -1,0 +1,98 @@
+{
+ "CMD-001": {
+  "title": "Run the daily screen",
+  "topic": "run.screen",
+  "runs": "python scripts/run_prospecting.py --as-of <today>",
+  "artefact": "data/prospecting/screen_buckets.json",
+  "timeout_s": 600,
+  "refused": null,
+  "note": "one prospecting measurement-lane tick, cache-only: every universe node through the screen-on-touch gate; read-only on capital, no network. The fabric daemon runs the same tick hourly — a manual tick beside it files its own looks to the fabric ledger.",
+  "args": null
+ },
+ "CMD-002": {
+  "title": "Pull market data",
+  "topic": "run.datapull",
+  "runs": "python scripts/fetch_crypto_universe.py --fetched-on <today>",
+  "artefact": "data/crypto_extended/*_usd_eod.provenance.json",
+  "timeout_s": 900,
+  "refused": null,
+  "note": "§8 Group A daily closes from EODHD (the vendor call happens here in OneClick; law 7 binds the bridge and the page). Needs EODHD_API_KEY in .env — absent, the run FAILS with the script's own words.",
+  "args": null
+ },
+ "CMD-003": {
+  "title": "Backtest sweep",
+  "topic": "run.backtest",
+  "runs": "python scripts/run_specifications.py --recorded-on <today>",
+  "artefact": "data/backtests/*/post_test.jsonl",
+  "timeout_s": 3600,
+  "refused": null,
+  "note": "the Section E specifications, each on its own terms; specs already recorded are skipped (never --rerun from here), so no counted trial is consumed twice.",
+  "args": null
+ },
+ "CMD-004": {
+  "title": "Grade matured verdicts",
+  "topic": "run.grade",
+  "runs": "python scripts/run_full_assurance.py --run-on <today>",
+  "artefact": "data/health/full_assurance_report.json",
+  "timeout_s": 1800,
+  "refused": null,
+  "note": "channel scoring on matured verdicts runs ONLY inside the nightly one-touch (tester_scoring is imported by full_assurance and by nothing else) — no standalone grader exists; this runs the whole nightly and says so.",
+  "args": null
+ },
+ "CMD-005": {
+  "title": "Reconcile the ledgers",
+  "topic": "run.reconcile",
+  "runs": null,
+  "artefact": null,
+  "timeout_s": 0,
+  "refused": "no reconciliation runner exists: the per-identity engine (runtime/reconciler.py, G-11) has no CLI and its venue legs are unexercised — no live session (Stage 1); the remediation engine (runtime/reconcile.py) is unwired (#12/#14)",
+  "note": "refused, stated",
+  "args": null
+ },
+ "CMD-006": {
+  "title": "Export the pack",
+  "topic": "run.export",
+  "runs": "python -m adaptive_apex.reporting.l_emitter",
+  "artefact": "<charter>/state/L.json",
+  "timeout_s": 120,
+  "refused": null,
+  "note": "a fresh emit of the pack the page reads (JSON now; the PDF investor pack is a disclosed gap). Witnessed by L.json's own seq advancing under the child.",
+  "args": null
+ },
+ "CMD-007": {
+  "title": "Check a component",
+  "topic": "run.check",
+  "runs": "python scripts/run_component_check.py --component <arg:component> --run-on <today>",
+  "artefact": "data/health/component_checks/c<arg:component>_<today>.json",
+  "timeout_s": 300,
+  "refused": null,
+  "note": "the health checker's OWN monitors for one spec component (its question-bank lenses), each result a receipt on the harness ledger marked as a manual check; the summary file is the witness. Nothing else runs; nothing is fixed.",
+  "args": {
+   "component": "(?:[1-9]|[1-4][0-9]|50)"
+  }
+ },
+ "CMD-008": {
+  "title": "Self-test a module",
+  "topic": "run.selftest",
+  "runs": "python scripts/run_module_selftest.py --module <arg:module> --run-on <today>",
+  "artefact": "data/runs/selftests/*_<today>.json",
+  "timeout_s": 900,
+  "refused": null,
+  "note": "pytest over the test files that IMPORT the module (the C9 test-import index); a module no test imports is reported untested, never passed. The summary file is the witness.",
+  "args": {
+   "module": "[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*\\.py"
+  }
+ },
+ "CMD-009": {
+  "title": "Measure one learner, or all",
+  "topic": "run.learners",
+  "runs": "python scripts/run_learner_measurement.py --run-on <today> --loop <arg:loop>",
+  "artefact": "data/health/learner_measurements/learners_<today>_<arg:loop>.json",
+  "timeout_s": 600,
+  "refused": null,
+  "note": "the H32 analyzers for today, for the named loop or `all`; receipts land on the harness ledger marked manual and the learner cards fold them at the next emit by ledger order. The summary file is the witness and it NAMES THE LOOP, so a one-loop run cannot witness as though every learner had been measured (F19). An on-demand measurement is usually about the loop whose behaviour just changed; re-running all four re-files the others' answers and supersedes them by ledger order for no reason.",
+  "args": {
+   "loop": "creation|fabric|tester|allocator|all"
+  }
+ }
+}

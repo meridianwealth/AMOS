@@ -1,0 +1,172 @@
+{
+ "basis": "ready rates over 11734 verdict(s); P-R9 proposals count as not-ready \u2014 data absent is the strongest not-ready",
+ "latency_basis": "2976 hand_off row(s); join to the creation ledger by strategy id for spawn/batch/pilot marks",
+ "on": "2026-10-08",
+ "pipeline_latency": {
+  "commodity/global/physical-etf": {
+   "sentinel": "2026-09-09"
+  },
+  "commodity/global/spot-metals": {
+   "sentinel": "2026-09-09"
+  },
+  "crypto/global/board-admitted": {
+   "hand_off": "2022-02-16 03:00",
+   "sentinel": "2026-09-08"
+  },
+  "crypto/global/commodity-gold": {
+   "sentinel": "2026-09-09"
+  },
+  "crypto/global/lookthrough-admitted": {
+   "hand_off": "2025-12-17 00:00",
+   "sentinel": "2026-09-08"
+  },
+  "crypto/global/research-only": {
+   "sentinel": "2026-09-08"
+  },
+  "crypto/global/spot-route": {
+   "hand_off": "2022-10-13 19:00",
+   "sentinel": "2026-09-01"
+  },
+  "equity/AU/unclassified": {
+   "hand_off": "2026-09-01",
+   "sentinel": "2026-09-09"
+  },
+  "equity/BR/materials": {
+   "sentinel": "2026-09-08"
+  },
+  "equity/CA/unclassified": {
+   "hand_off": "2026-09-25",
+   "sentinel": "2026-09-09"
+  },
+  "equity/CH/unclassified": {
+   "sentinel": "2026-09-09"
+  },
+  "equity/CN/tech": {
+   "sentinel": "2026-09-08"
+  },
+  "equity/DE/unclassified": {
+   "hand_off": "2026-08-30",
+   "sentinel": "2026-09-09"
+  },
+  "equity/DK/unclassified": {
+   "hand_off": "2026-09-01",
+   "sentinel": "2026-09-09"
+  },
+  "equity/EU/energy": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/EU/health": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/EU/industrials": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/EU/semis": {
+   "hand_off": "2026-08-30",
+   "sentinel": "2026-09-01"
+  },
+  "equity/EU/staples": {
+   "hand_off": "2026-08-30",
+   "sentinel": "2026-09-01"
+  },
+  "equity/EU/tech": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/FR/unclassified": {
+   "hand_off": "2026-09-01",
+   "sentinel": "2026-09-09"
+  },
+  "equity/HK/unclassified": {
+   "sentinel": "2026-09-18"
+  },
+  "equity/IN/tech": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/JP/discretionary": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/JP/tech": {
+   "hand_off": "2026-08-30",
+   "sentinel": "2026-09-01"
+  },
+  "equity/KR/unclassified": {
+   "sentinel": "2026-09-09"
+  },
+  "equity/NL/unclassified": {
+   "hand_off": "2026-09-18",
+   "sentinel": "2026-09-09"
+  },
+  "equity/TW/semis": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/UK/energy": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/UK/health": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/UK/staples": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/UK/unclassified": {
+   "sentinel": "2026-09-09"
+  },
+  "equity/US/discretionary": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/US/energy": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/US/health": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/US/industrials": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/US/materials": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/US/payments": {
+   "sentinel": "2026-09-08"
+  },
+  "equity/US/semis": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/US/staples": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/US/tech": {
+   "sentinel": "2026-09-01"
+  },
+  "equity/US/unclassified": {
+   "sentinel": "2026-09-09"
+  },
+  "forex/global/majors": {
+   "sentinel": "2026-09-09"
+  }
+ },
+ "ready_rate_by_patch": {
+  "crypto/global/board-admitted": 0.09090909090909091,
+  "crypto/global/lookthrough-admitted": 0.16243654822335024,
+  "crypto/global/research-only": 0.0,
+  "crypto/global/spot-route": 1.0,
+  "equity/AU/unclassified": 1.0,
+  "equity/BR/materials": 0.0,
+  "equity/CA/unclassified": 0.0,
+  "equity/CN/tech": 0.0,
+  "equity/DE/unclassified": 1.0,
+  "equity/DK/unclassified": 1.0,
+  "equity/EU/semis": 1.0,
+  "equity/FR/unclassified": 1.0,
+  "equity/HK/unclassified": 0.0,
+  "equity/JP/unclassified": 0.0,
+  "equity/NL/unclassified": 1.0,
+  "equity/SG/unclassified": 0.0,
+  "equity/US/discretionary": 0.0,
+  "equity/US/health": 0.0,
+  "equity/US/payments": 0.0,
+  "equity/US/tech": 0.0,
+  "equity/US/unclassified": 0.0
+ },
+ "use": "P6 / data_gate_feedback: recorded; the index term is a ruled-formula change, not taken here"
+}

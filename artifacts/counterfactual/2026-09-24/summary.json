@@ -1,0 +1,661 @@
+{
+ "kind": "cost_sensitivity",
+ "run_on": "2026-09-24",
+ "toll_multiple": 1.0,
+ "classes": {
+  "crypto": {
+   "grid": {
+    "grid_bps": [
+     20,
+     33,
+     50,
+     66,
+     80,
+     100,
+     120,
+     140,
+     160,
+     200
+    ],
+    "basis": "RULED \u2014 addendum 293 item 10: 20/33/50/66/80/100/120/140/160/200"
+   },
+   "toll_leg": {
+    "curve": [
+     {
+      "cost_rt_bps": 20.0,
+      "cells_clearing_toll": 2654,
+      "exact_cells": 2163,
+      "cleared_unknown_capture": 491,
+      "unknown_above_recorded": 0,
+      "of_cells": 15436
+     },
+     {
+      "cost_rt_bps": 33.0,
+      "cells_clearing_toll": 2081,
+      "exact_cells": 1590,
+      "cleared_unknown_capture": 491,
+      "unknown_above_recorded": 0,
+      "of_cells": 15436
+     },
+     {
+      "cost_rt_bps": 50.0,
+      "cells_clearing_toll": 1658,
+      "exact_cells": 1167,
+      "cleared_unknown_capture": 491,
+      "unknown_above_recorded": 0,
+      "of_cells": 15436
+     },
+     {
+      "cost_rt_bps": 66.0,
+      "cells_clearing_toll": 1364,
+      "exact_cells": 873,
+      "cleared_unknown_capture": 491,
+      "unknown_above_recorded": 0,
+      "of_cells": 15436
+     },
+     {
+      "cost_rt_bps": 80.0,
+      "cells_clearing_toll": 1177,
+      "exact_cells": 686,
+      "cleared_unknown_capture": 491,
+      "unknown_above_recorded": 0,
+      "of_cells": 15436
+     },
+     {
+      "cost_rt_bps": 100.0,
+      "cells_clearing_toll": 965,
+      "exact_cells": 474,
+      "cleared_unknown_capture": 491,
+      "unknown_above_recorded": 0,
+      "of_cells": 15436
+     },
+     {
+      "cost_rt_bps": 120.0,
+      "cells_clearing_toll": 807,
+      "exact_cells": 316,
+      "cleared_unknown_capture": 491,
+      "unknown_above_recorded": 0,
+      "of_cells": 15436
+     },
+     {
+      "cost_rt_bps": 140.0,
+      "cells_clearing_toll": 663,
+      "exact_cells": 172,
+      "cleared_unknown_capture": 491,
+      "unknown_above_recorded": 0,
+      "of_cells": 15436
+     },
+     {
+      "cost_rt_bps": 160.0,
+      "cells_clearing_toll": 527,
+      "exact_cells": 36,
+      "cleared_unknown_capture": 491,
+      "unknown_above_recorded": 0,
+      "of_cells": 15436
+     },
+     {
+      "cost_rt_bps": 200.0,
+      "cells_clearing_toll": 27,
+      "exact_cells": 27,
+      "cleared_unknown_capture": 0,
+      "unknown_above_recorded": 491,
+      "of_cells": 15436
+     }
+    ],
+    "exact": true,
+    "half_cost": {
+     "half_cost_bps": 68.77,
+     "from_value": 2654.0,
+     "at_cheapest_bps": 20.0,
+     "why": "",
+     "basis": "linear interpolation between grid points"
+    },
+    "unknown_capture_cells": 520,
+    "basis": "count of recorded cells whose best capture per trip >= 1.0 x cost (bg_progress toll rows + judged rows' F28 capture); a judged cell without a capture figure counts up to the cost it cleared and is banded above it"
+   },
+   "judged_leg": {
+    "curve": [
+     {
+      "cost_rt_bps": 20.0,
+      "judged": 15,
+      "final_pass": 0,
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+       0.0,
+       0.20388926630434784
+      ],
+      "candidate_cells": 2654,
+      "passes_expected_ci95": [
+       0.0,
+       541.1221127717391
+      ],
+      "status": "CENSORED",
+      "reference_pass_rate": 0.00440852314474651,
+      "judged_needed_rule_of_three": 681,
+      "why": "a sample of 15 judged cell(s) with no pass cannot resolve a pass at this cost: at the reference rate 4.41e-03 the rule of three needs 681 judged to expect to see one",
+      "door_pass_rates": {
+       "sample_sufficiency": 0.06666666666666667,
+       "parameter_plateau": 0.4,
+       "regime_lag": 1.0,
+       "drawdown_envelope": 0.3333333333333333,
+       "cost_speed_limit": 0.26666666666666666,
+       "kc1_risk_gate": 0.8666666666666667,
+       "kc2_return_floor": 0.8666666666666667,
+       "kc3_fragility": 0.6666666666666666
+      },
+      "kc4_pass_rate": 0.0
+     },
+     {
+      "cost_rt_bps": 33.0,
+      "judged": 15,
+      "final_pass": 0,
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+       0.0,
+       0.20388926630434784
+      ],
+      "candidate_cells": 2081,
+      "passes_expected_ci95": [
+       0.0,
+       424.29356317934787
+      ],
+      "status": "CENSORED",
+      "reference_pass_rate": 0.00440852314474651,
+      "judged_needed_rule_of_three": 681,
+      "why": "a sample of 15 judged cell(s) with no pass cannot resolve a pass at this cost: at the reference rate 4.41e-03 the rule of three needs 681 judged to expect to see one",
+      "door_pass_rates": {
+       "sample_sufficiency": 0.06666666666666667,
+       "parameter_plateau": 0.4,
+       "regime_lag": 1.0,
+       "drawdown_envelope": 0.26666666666666666,
+       "cost_speed_limit": 0.06666666666666667,
+       "kc1_risk_gate": 0.6666666666666666,
+       "kc2_return_floor": 0.6666666666666666,
+       "kc3_fragility": 0.5333333333333333
+      },
+      "kc4_pass_rate": 0.06666666666666667
+     },
+     {
+      "cost_rt_bps": 50.0,
+      "judged": 11,
+      "final_pass": 0,
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+       2.7755575615628914e-17,
+       0.2588400172488141
+      ],
+      "candidate_cells": 1658,
+      "passes_expected_ci95": [
+       4.601874437071274e-14,
+       429.1567485985338
+      ],
+      "status": "CENSORED",
+      "reference_pass_rate": 0.00440852314474651,
+      "judged_needed_rule_of_three": 681,
+      "why": "a sample of 11 judged cell(s) with no pass cannot resolve a pass at this cost: at the reference rate 4.41e-03 the rule of three needs 681 judged to expect to see one",
+      "door_pass_rates": {
+       "sample_sufficiency": 0.0,
+       "parameter_plateau": 0.6363636363636364,
+       "regime_lag": 1.0,
+       "drawdown_envelope": 0.18181818181818182,
+       "cost_speed_limit": 0.18181818181818182,
+       "kc1_risk_gate": 0.5454545454545454,
+       "kc2_return_floor": 0.5454545454545454,
+       "kc3_fragility": 0.5454545454545454
+      },
+      "kc4_pass_rate": 0.09090909090909091
+     },
+     {
+      "cost_rt_bps": 66.0,
+      "judged": 10,
+      "final_pass": 0,
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+       0.0,
+       0.2775401687666166
+      ],
+      "candidate_cells": 1364,
+      "passes_expected_ci95": [
+       0.0,
+       378.564790197665
+      ],
+      "status": "CENSORED",
+      "reference_pass_rate": 0.00440852314474651,
+      "judged_needed_rule_of_three": 681,
+      "why": "a sample of 10 judged cell(s) with no pass cannot resolve a pass at this cost: at the reference rate 4.41e-03 the rule of three needs 681 judged to expect to see one",
+      "door_pass_rates": {
+       "sample_sufficiency": 0.0,
+       "parameter_plateau": 0.4,
+       "regime_lag": 1.0,
+       "drawdown_envelope": 0.1,
+       "cost_speed_limit": 0.0,
+       "kc1_risk_gate": 0.6,
+       "kc2_return_floor": 0.7,
+       "kc3_fragility": 0.3
+      },
+      "kc4_pass_rate": 0.1
+     },
+     {
+      "cost_rt_bps": 80.0,
+      "judged": 13,
+      "final_pass": 0,
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+       0.0,
+       0.22810184305529166
+      ],
+      "candidate_cells": 1177,
+      "passes_expected_ci95": [
+       0.0,
+       268.4758692760783
+      ],
+      "status": "CENSORED",
+      "reference_pass_rate": 0.00440852314474651,
+      "judged_needed_rule_of_three": 681,
+      "why": "a sample of 13 judged cell(s) with no pass cannot resolve a pass at this cost: at the reference rate 4.41e-03 the rule of three needs 681 judged to expect to see one",
+      "door_pass_rates": {
+       "sample_sufficiency": 0.07692307692307693,
+       "parameter_plateau": 0.5384615384615384,
+       "regime_lag": 1.0,
+       "drawdown_envelope": 0.23076923076923078,
+       "cost_speed_limit": 0.07692307692307693,
+       "kc1_risk_gate": 0.6923076923076923,
+       "kc2_return_floor": 0.7692307692307693,
+       "kc3_fragility": 0.5384615384615384
+      },
+      "kc4_pass_rate": 0.07692307692307693
+     },
+     {
+      "cost_rt_bps": 100.0,
+      "judged": 13,
+      "final_pass": 0,
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+       0.0,
+       0.22810184305529166
+      ],
+      "candidate_cells": 965,
+      "passes_expected_ci95": [
+       0.0,
+       220.11827854835644
+      ],
+      "status": "CENSORED",
+      "reference_pass_rate": 0.00440852314474651,
+      "judged_needed_rule_of_three": 681,
+      "why": "a sample of 13 judged cell(s) with no pass cannot resolve a pass at this cost: at the reference rate 4.41e-03 the rule of three needs 681 judged to expect to see one",
+      "door_pass_rates": {
+       "sample_sufficiency": 0.0,
+       "parameter_plateau": 0.6153846153846154,
+       "regime_lag": 1.0,
+       "drawdown_envelope": 0.3076923076923077,
+       "cost_speed_limit": 0.15384615384615385,
+       "kc1_risk_gate": 0.9230769230769231,
+       "kc2_return_floor": 0.9230769230769231,
+       "kc3_fragility": 0.46153846153846156
+      },
+      "kc4_pass_rate": 0.07692307692307693
+     },
+     {
+      "cost_rt_bps": 120.0,
+      "judged": 15,
+      "final_pass": 0,
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+       0.0,
+       0.20388926630434784
+      ],
+      "candidate_cells": 807,
+      "passes_expected_ci95": [
+       0.0,
+       164.53863790760872
+      ],
+      "status": "CENSORED",
+      "reference_pass_rate": 0.00440852314474651,
+      "judged_needed_rule_of_three": 681,
+      "why": "a sample of 15 judged cell(s) with no pass cannot resolve a pass at this cost: at the reference rate 4.41e-03 the rule of three needs 681 judged to expect to see one",
+      "door_pass_rates": {
+       "sample_sufficiency": 0.0,
+       "parameter_plateau": 0.6,
+       "regime_lag": 1.0,
+       "drawdown_envelope": 0.26666666666666666,
+       "cost_speed_limit": 0.0,
+       "kc1_risk_gate": 0.7333333333333333,
+       "kc2_return_floor": 0.8,
+       "kc3_fragility": 0.3333333333333333
+      },
+      "kc4_pass_rate": 0.0
+     },
+     {
+      "cost_rt_bps": 140.0,
+      "judged": 11,
+      "final_pass": 0,
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+       2.7755575615628914e-17,
+       0.2588400172488141
+      ],
+      "candidate_cells": 663,
+      "passes_expected_ci95": [
+       1.840194663316197e-14,
+       171.61093143596375
+      ],
+      "status": "CENSORED",
+      "reference_pass_rate": 0.00440852314474651,
+      "judged_needed_rule_of_three": 681,
+      "why": "a sample of 11 judged cell(s) with no pass cannot resolve a pass at this cost: at the reference rate 4.41e-03 the rule of three needs 681 judged to expect to see one",
+      "door_pass_rates": {
+       "sample_sufficiency": 0.09090909090909091,
+       "parameter_plateau": 0.45454545454545453,
+       "regime_lag": 1.0,
+       "drawdown_envelope": 0.5454545454545454,
+       "cost_speed_limit": 0.18181818181818182,
+       "kc1_risk_gate": 0.7272727272727273,
+       "kc2_return_floor": 0.6363636363636364,
+       "kc3_fragility": 0.6363636363636364
+      },
+      "kc4_pass_rate": 0.09090909090909091
+     },
+     {
+      "cost_rt_bps": 160.0,
+      "judged": 16,
+      "final_pass": 0,
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+       0.0,
+       0.19361341827271994
+      ],
+      "candidate_cells": 527,
+      "passes_expected_ci95": [
+       0.0,
+       102.0342714297234
+      ],
+      "status": "CENSORED",
+      "reference_pass_rate": 0.00440852314474651,
+      "judged_needed_rule_of_three": 681,
+      "why": "a sample of 16 judged cell(s) with no pass cannot resolve a pass at this cost: at the reference rate 4.41e-03 the rule of three needs 681 judged to expect to see one",
+      "door_pass_rates": {
+       "sample_sufficiency": 0.0,
+       "parameter_plateau": 0.625,
+       "regime_lag": 1.0,
+       "drawdown_envelope": 0.375,
+       "cost_speed_limit": 0.1875,
+       "kc1_risk_gate": 0.625,
+       "kc2_return_floor": 0.625,
+       "kc3_fragility": 0.375
+      },
+      "kc4_pass_rate": 0.1875
+     }
+    ],
+    "exact": false,
+    "half_cost": {
+     "half_cost_bps": null,
+     "why": "no judged point resolves a pass at this sample size"
+    },
+    "censored_points": [
+     20.0,
+     33.0,
+     50.0,
+     66.0,
+     80.0,
+     100.0,
+     120.0,
+     140.0,
+     160.0
+    ]
+   },
+   "loop_priced_at_bps": {
+    "160": 72849,
+    "11": 466
+   },
+   "registry_round_trip_bps": 160.0
+  },
+  "equity": {
+   "grid": {
+    "grid_bps": [
+     25.0,
+     37.5,
+     50.0,
+     75.0,
+     100.0
+    ],
+    "basis": "registry round trip 50.00 bps x [0.5, 0.75, 1.0, 1.5, 2.0] (tier ladder CHOSEN A PRIORI, UNRULED; the next venue tier is unmeasured for this class)"
+   },
+   "toll_leg": {
+    "curve": [
+     {
+      "cost_rt_bps": 25.0,
+      "cells_clearing_toll": 788,
+      "exact_cells": 788,
+      "cleared_unknown_capture": 0,
+      "unknown_above_recorded": 394,
+      "of_cells": 3646
+     },
+     {
+      "cost_rt_bps": 37.5,
+      "cells_clearing_toll": 706,
+      "exact_cells": 706,
+      "cleared_unknown_capture": 0,
+      "unknown_above_recorded": 394,
+      "of_cells": 3646
+     },
+     {
+      "cost_rt_bps": 50.0,
+      "cells_clearing_toll": 653,
+      "exact_cells": 653,
+      "cleared_unknown_capture": 0,
+      "unknown_above_recorded": 394,
+      "of_cells": 3646
+     },
+     {
+      "cost_rt_bps": 75.0,
+      "cells_clearing_toll": 554,
+      "exact_cells": 554,
+      "cleared_unknown_capture": 0,
+      "unknown_above_recorded": 394,
+      "of_cells": 3646
+     },
+     {
+      "cost_rt_bps": 100.0,
+      "cells_clearing_toll": 478,
+      "exact_cells": 478,
+      "cleared_unknown_capture": 0,
+      "unknown_above_recorded": 394,
+      "of_cells": 3646
+     }
+    ],
+    "exact": true,
+    "half_cost": {
+     "half_cost_bps": null,
+     "from_value": 788.0,
+     "at_cheapest_bps": 25.0,
+     "why": "does not halve on the grid (478.0 of 788.0 at 100.0 bps)"
+    },
+    "unknown_capture_cells": 429,
+    "basis": "count of recorded cells whose best capture per trip >= 1.0 x cost (bg_progress toll rows + judged rows' F28 capture); a judged cell without a capture figure counts up to the cost it cleared and is banded above it"
+   },
+   "judged_leg": {
+    "curve": [],
+    "exact": false,
+    "half_cost": {
+     "half_cost_bps": null,
+     "why": "no judged artifacts for this class on this run day \u2014 the runner re-judges crypto cells only (extending it is its own act)"
+    },
+    "censored_points": []
+   },
+   "loop_priced_at_bps": {
+    "11": 2510
+   },
+   "registry_round_trip_bps": 50.0
+  },
+  "fx": {
+   "grid": {
+    "grid_bps": [
+     20.57,
+     30.86,
+     41.14,
+     61.71,
+     82.28
+    ],
+    "basis": "registry round trip 41.14 bps x [0.5, 0.75, 1.0, 1.5, 2.0] (tier ladder CHOSEN A PRIORI, UNRULED; the next venue tier is unmeasured for this class)"
+   },
+   "toll_leg": {
+    "curve": [
+     {
+      "cost_rt_bps": 20.57,
+      "cells_clearing_toll": 31,
+      "exact_cells": 31,
+      "cleared_unknown_capture": 0,
+      "unknown_above_recorded": 394,
+      "of_cells": 2723
+     },
+     {
+      "cost_rt_bps": 30.86,
+      "cells_clearing_toll": 19,
+      "exact_cells": 19,
+      "cleared_unknown_capture": 0,
+      "unknown_above_recorded": 394,
+      "of_cells": 2723
+     },
+     {
+      "cost_rt_bps": 41.14,
+      "cells_clearing_toll": 13,
+      "exact_cells": 13,
+      "cleared_unknown_capture": 0,
+      "unknown_above_recorded": 394,
+      "of_cells": 2723
+     },
+     {
+      "cost_rt_bps": 61.71,
+      "cells_clearing_toll": 6,
+      "exact_cells": 6,
+      "cleared_unknown_capture": 0,
+      "unknown_above_recorded": 394,
+      "of_cells": 2723
+     },
+     {
+      "cost_rt_bps": 82.28,
+      "cells_clearing_toll": 3,
+      "exact_cells": 3,
+      "cleared_unknown_capture": 0,
+      "unknown_above_recorded": 394,
+      "of_cells": 2723
+     }
+    ],
+    "exact": true,
+    "half_cost": {
+     "half_cost_bps": 36.86,
+     "from_value": 31.0,
+     "at_cheapest_bps": 20.57,
+     "why": "",
+     "basis": "linear interpolation between grid points"
+    },
+    "unknown_capture_cells": 395,
+    "basis": "count of recorded cells whose best capture per trip >= 1.0 x cost (bg_progress toll rows + judged rows' F28 capture); a judged cell without a capture figure counts up to the cost it cleared and is banded above it"
+   },
+   "judged_leg": {
+    "curve": [],
+    "exact": false,
+    "half_cost": {
+     "half_cost_bps": null,
+     "why": "no judged artifacts for this class on this run day \u2014 the runner re-judges crypto cells only (extending it is its own act)"
+    },
+    "censored_points": []
+   },
+   "loop_priced_at_bps": {
+    "11": 1365,
+    "4": 1218
+   },
+   "registry_round_trip_bps": 41.14
+  }
+ },
+ "kc4_pool": {
+  "sha256_before": "35c7f0ab3b50718942ef595cd14759e1fd9c00131951b0b1d435a8493b100749",
+  "sha256_after": "35c7f0ab3b50718942ef595cd14759e1fd9c00131951b0b1d435a8493b100749",
+  "untouched": true
+ },
+ "sample": {
+  "seed": 20260916,
+  "budget_s": 7200,
+  "workers": 8,
+  "dry_run": false,
+  "points": [
+   {
+    "cost_rt_bps": 20,
+    "judged": 15,
+    "final_pass": 0,
+    "elapsed_s": 2069.8
+   },
+   {
+    "cost_rt_bps": 33,
+    "judged": 15,
+    "final_pass": 0,
+    "elapsed_s": 1164.3
+   },
+   {
+    "cost_rt_bps": 50,
+    "judged": 11,
+    "final_pass": 0,
+    "elapsed_s": 250.9
+   },
+   {
+    "cost_rt_bps": 66,
+    "judged": 10,
+    "final_pass": 0,
+    "elapsed_s": 321.2
+   },
+   {
+    "cost_rt_bps": 80,
+    "judged": 13,
+    "final_pass": 0,
+    "elapsed_s": 1045.7
+   },
+   {
+    "cost_rt_bps": 100,
+    "judged": 13,
+    "final_pass": 0,
+    "elapsed_s": 1352.3
+   },
+   {
+    "cost_rt_bps": 120,
+    "judged": 15,
+    "final_pass": 0,
+    "elapsed_s": 398.1
+   },
+   {
+    "cost_rt_bps": 140,
+    "judged": 11,
+    "final_pass": 0,
+    "elapsed_s": 217.1
+   },
+   {
+    "cost_rt_bps": 160,
+    "judged": 16,
+    "final_pass": 0,
+    "elapsed_s": 609.8
+   },
+   {
+    "cost_rt_bps": 200,
+    "skipped": "budget exhausted"
+   }
+  ],
+  "throughput": {
+   "judged_per_s": 0.029090772594615392,
+   "basis": "measured: 1240 judged in 10656.3 s on 32 workers (artifacts\\counterfactual\\rt33_full\\summary.json), scaled to 8"
+  },
+  "cells_per_point": 20
+ },
+ "reference_pass_rate": {
+  "value": 0.00440852314474651,
+  "basis": "the loop's own judged pass rate: 18 passes / 4083 judged (bg_passes + bg_failures), derived"
+ },
+ "not_measured": [
+  "the judged leg for fx / equity / commodity: the runner re-judges crypto cells only",
+  "the next venue tier for fx and equity: a ladder stands in (UNRULED)",
+  "impact at size: the runner's pilot is impact-free by the envelope's own label"
+ ],
+ "registry_basis": {
+  "crypto": "BTC-USD/kraken schedule as of the run day (cost_dial)",
+  "fx": "median of the three registered fx-cross round trips (cost_dial)",
+  "equity": "ISUS/ibkr interim \u2014 the only registered equity-class schedule (an ETF)"
+ }
+}

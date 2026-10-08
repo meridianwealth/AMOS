@@ -470,6 +470,16 @@ def main() -> int:
     receipts.append(cited_values_receipt(
         run_on, ".", shadow="HC.arch.cited_values" in in_shadow)[0])
 
+    # 6v. F24 / CL-99 (2026-10-08): `series/provenance.py` gets its first
+    # reader on the creation path. Is each cached series the series its own
+    # record describes, and is any of them loaded PAST the prefix R-TB-4
+    # trusts? Born in shadow (H68) - the counts are on the record from the
+    # first night either way, which is the point: 143 malformed records and
+    # 315 series over the prefix were invisible because nothing asked.
+    from adaptive_apex.series.cache_provenance import provenance_receipt
+    receipts.append(provenance_receipt(
+        run_on, ".", shadow="HC.data.series_provenance" in in_shadow)[0])
+
     # 6u. CL-20, the general form (2026-10-07, F20 / L14): has each of the
     # checker's OWN questions ever come out the other way — live, or under a
     # benchmark plant? UNPROVEN is named, never called broken; a GREEN streak

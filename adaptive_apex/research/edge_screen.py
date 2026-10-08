@@ -103,8 +103,20 @@ class ScreenRecord:
     #: rule would be a threshold nobody ruled. None = span not stated; the
     #: record says so in its basis and the bound is not applied.
     development_bars: Optional[int] = None
+    #: CL-113 (2026-10-07): the RULE whose positions this screen measures —
+    #: the sweep's effect name. Two rules of one shape are two different
+    #: position series (faber_sma is `close > SMA(200)`, macd is not), so a
+    #: verdict on one is not a measurement of the other. When stated it enters
+    #: the trial id (`screen_trial_id`), and each rule spends its own trial.
+    #: None keeps the shape-keyed id, for callers that screen exactly one rule
+    #: per shape and probe that id (`loop_first_pass`, `loop_kk_queue`, ...).
+    rule: Optional[str] = None
 
     def __post_init__(self):
+        if self.rule is not None and not str(self.rule).strip():
+            raise ScreenMisuse(
+                "a blank rule names no position series; omit it (None) or "
+                "name the rule the screen measures")
         if self.tier not in TIERS:
             raise ScreenMisuse(
                 f"tier {self.tier!r} is not one of {TIERS} — the budget "
@@ -166,6 +178,25 @@ class ScreenRecord:
         return self.tier != "unknown_unknown"
 
 
+def screen_trial_id(record: ScreenRecord, *, date: str,
+                    sequence: int = 1) -> str:
+    """The ONE spelling of a screen's trial id — the opener's and the probe's.
+
+    CL-113 (2026-10-07). Before this function the id was spelled twice, here
+    and again by the live loop's reuse probe, and both keyed it on
+    (instrument, shape, date). The loop's 16 effects collapse onto 6 shapes,
+    so 10 of 16 effects found the FIRST effect's id already in the pool and
+    spawned or died on a verdict computed on a different rule's positions —
+    registering no trial of their own. With `record.rule` stated, the rule is
+    part of the key: a probe hits only the same rule's own earlier screen,
+    which is genuine idempotency (same rule, same instrument, same date, so
+    the same positions and the same answer).
+    """
+    rule = (f"-{record.rule}" if record.rule is not None else "")
+    return (f"SCREEN-{record.instrument}-{record.shape}{rule}-"
+            f"{date}-{int(sequence):02d}").upper()
+
+
 def open_screen(pool_path, record: ScreenRecord, *, date: str,
                 sequence: int = 1) -> Trial:
     """Register the screen as a prospective EPISODE trial — then look.
@@ -176,13 +207,13 @@ def open_screen(pool_path, record: ScreenRecord, *, date: str,
     with `trial_registry.resolve`, whatever the screen found — "no measurable
     edge" is an answer.
     """
-    trial_id = (f"SCREEN-{record.instrument}-{record.shape}-"
-                f"{date}-{int(sequence):02d}").upper()
+    trial_id = screen_trial_id(record, date=date, sequence=sequence)
     basis = (f"edge screen, tier {record.tier}: {record.shape} on "
              f"{record.instrument}, window {record.window_bars} bars"
              + (f" of a {record.development_bars}-bar development span"
                 if record.development_bars is not None else " (span not stated)")
              + f", direction {record.direction}. "
+             + (f"Rule {record.rule}. " if record.rule is not None else "")
              + (f"Confirms inventory effect {record.effect!r} "
                 f"({known_knowns.by_name(record.effect).grade}-grade). "
                 if record.effect else "")

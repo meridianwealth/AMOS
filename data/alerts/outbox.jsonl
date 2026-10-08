@@ -1,0 +1,186 @@
+{"at": 1791031810.6303337, "day": "2026-10-03", "key": "WO-2026-09-16-BT-G04", "kind": "baseline", "reason": "pre-dated the notifier", "source_id": "WO-2026-09-16-BT-G04", "tier": "P1"}
+{"at": 1791031810.6303337, "day": "2026-10-03", "key": "input:WO-2026-09-09-0003", "kind": "baseline", "reason": "pre-dated the notifier", "source_id": "WO-2026-09-09-0003", "tier": "P1"}
+{"at": 1791031810.6303337, "day": "2026-10-03", "key": "t2:S-BG-10385:REFUSED", "kind": "baseline", "reason": "pre-dated the notifier", "source_id": "S-BG-10385", "tier": "P1"}
+{"at": 1791031810.6303337, "day": "2026-10-03", "key": "t2:S-BG-12567:REFUSED", "kind": "baseline", "reason": "pre-dated the notifier", "source_id": "S-BG-12567", "tier": "P1"}
+{"at": 1791031810.6303337, "day": "2026-10-03", "key": "t2:S-BG-14325:REFUSED", "kind": "baseline", "reason": "pre-dated the notifier", "source_id": "S-BG-14325", "tier": "P1"}
+{"at": 1791031810.6303337, "day": "2026-10-03", "key": "t2:S-BG-15164:REFUSED", "kind": "baseline", "reason": "pre-dated the notifier", "source_id": "S-BG-15164", "tier": "P1"}
+{"at": 1791031810.6303337, "day": "2026-10-03", "key": "t2:S-BG-8878:REFUSED", "kind": "baseline", "reason": "pre-dated the notifier", "source_id": "S-BG-8878", "tier": "P1"}
+{"at": 1791031810.6303337, "day": "2026-10-03", "key": "cost:DRIFT:ISUS:ibkr", "kind": "baseline", "reason": "pre-dated the notifier", "source_id": "ISUS/ibkr", "tier": "P1"}
+{"at": 1791031810.6303337, "day": "2026-10-03", "key": "cost:ABSENT:CHFZAR:ibkr", "kind": "baseline", "reason": "pre-dated the notifier", "source_id": "CHFZAR/ibkr", "tier": "P1"}
+{"at": 1791031810.6303337, "data_day": "2026-10-02", "day": "2026-10-03", "key": "digest:2026-10-03", "kind": "unconfigured", "tier": "P2"}
+{"at": 1791032068.2010446, "body_sha": "e2a8762e080e4454", "day": "2026-10-03", "key": "addendum:547:rulings", "kind": "unconfigured", "source_id": "547", "tier": "P1"}
+{"at": 1791033019.053317, "body_sha": "efb9639eaefac5e1", "day": "2026-10-03", "key": "daemon:cost_sensitivity", "kind": "unconfigured", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791033166.8940773, "body_sha": "e0109bdeb6aacb47", "day": "2026-10-03", "key": "addendum:549:rulings", "kind": "unconfigured", "source_id": "549", "tier": "P1"}
+{"at": 1791033492.2700353, "body_sha": "d5a36dae3f825195", "day": "2026-10-03", "key": "addendum:552:rulings", "kind": "unconfigured", "source_id": "552", "tier": "P1"}
+{"at": 1791038627.978135, "body_sha": "26c24caf0a328c94", "count": 1, "day": "2026-10-03", "decision": "send", "key": "addendum:554:rulings", "kind": "queued", "source_id": "554", "tier": "P1"}
+{"at": 1791038627.978135, "body_sha": "26c24caf0a328c94", "count": 1, "day": "2026-10-03", "key": "addendum:554:rulings", "kind": "sent", "message_id": 4, "source_id": "554", "tier": "P1"}
+{"at": 1791038627.978135, "data_day": "2026-10-02", "day": "2026-10-03", "key": "digest:2026-10-03", "kind": "digest", "message_id": 5, "tier": "P2"}
+{"at": 1791038762.7247517, "day": "2026-10-03", "key": "addendum:554:rulings", "kind": "ack", "tier": "P1", "via": "telegram"}
+{"at": 1791038762.7247517, "day": "2026-10-03", "key": "addendum:554:rulings", "kind": "ack", "tier": "P1", "via": "telegram"}
+{"at": 1791039835.3135023, "body_sha": "ef7b732db46595aa", "count": 1, "day": "2026-10-03", "decision": "send", "key": "addendum:556:rulings", "kind": "queued", "source_id": "556", "tier": "P1"}
+{"at": 1791039835.3135023, "body_sha": "ef7b732db46595aa", "count": 1, "day": "2026-10-03", "key": "addendum:556:rulings", "kind": "sent", "message_id": 14, "source_id": "556", "tier": "P1"}
+{"at": 1791040183.518564, "day": "2026-10-03", "key": "addendum:556:rulings", "kind": "resolved", "reason": "no longer a candidate", "source_id": null, "tier": "P1"}
+{"at": 1791040952.6267877, "body_sha": "9052fa5881c8199b", "count": 1, "day": "2026-10-03", "decision": "send", "key": "addendum:558:rulings", "kind": "queued", "source_id": "558", "tier": "P1"}
+{"at": 1791040952.6267877, "body_sha": "9052fa5881c8199b", "count": 1, "day": "2026-10-03", "key": "addendum:558:rulings", "kind": "sent", "message_id": 15, "source_id": "558", "tier": "P1"}
+{"at": 1791042149.5972102, "body_sha": "71785010788c9c16", "count": 1, "day": "2026-10-03", "decision": "send", "key": "addendum:559:rulings", "kind": "queued", "source_id": "559", "tier": "P1"}
+{"at": 1791042149.5972102, "body_sha": "71785010788c9c16", "count": 1, "day": "2026-10-03", "key": "addendum:559:rulings", "kind": "sent", "message_id": 16, "source_id": "559", "tier": "P1"}
+{"at": 1791042149.5972102, "day": "2026-10-03", "key": "addendum:558:rulings", "kind": "resolved", "reason": "no longer a candidate", "source_id": null, "tier": "P1"}
+{"at": 1791043002.8553407, "body_sha": "efb9639eaefac5e1", "count": 1, "day": "2026-10-03", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791043002.8553407, "body_sha": "efb9639eaefac5e1", "count": 1, "day": "2026-10-03", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 17, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791043256.6667354, "body_sha": "9adfdf854a828d63", "count": 1, "day": "2026-10-03", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791043256.6667354, "day": "2026-10-03", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 18, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791048971.0467799, "body_sha": "b23f5e4b354dd4a2", "count": 1, "day": "2026-10-03", "decision": "send", "key": "addendum:560:rulings", "kind": "queued", "source_id": "560", "tier": "P1"}
+{"at": 1791048971.0467799, "body_sha": "b23f5e4b354dd4a2", "count": 1, "day": "2026-10-03", "key": "addendum:560:rulings", "kind": "sent", "message_id": 19, "source_id": "560", "tier": "P1"}
+{"at": 1791048971.0467799, "day": "2026-10-03", "key": "addendum:559:rulings", "kind": "resolved", "reason": "no longer a candidate", "source_id": null, "tier": "P1"}
+{"at": 1791049142.0605016, "body_sha": "efb9639eaefac5e1", "count": 1, "day": "2026-10-03", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791049142.0605016, "body_sha": "efb9639eaefac5e1", "count": 1, "day": "2026-10-03", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 20, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791049226.8317769, "body_sha": "9adfdf854a828d63", "count": 2, "day": "2026-10-03", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791049226.8317769, "day": "2026-10-03", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 21, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791081912.7036, "day": "2026-10-04", "key": "addendum:560:rulings", "kind": "resolved", "reason": "no longer a candidate", "source_id": null, "tier": "P1"}
+{"at": 1791082808.9416296, "body_sha": "211bcd63ba3f722d", "count": 1, "day": "2026-10-04", "decision": "send", "key": "daemon:tester", "kind": "queued", "source_id": "tester", "tier": "P0"}
+{"at": 1791082808.9416296, "body_sha": "211bcd63ba3f722d", "count": 1, "day": "2026-10-04", "key": "daemon:tester", "kind": "sent", "message_id": 22, "source_id": "tester", "tier": "P0"}
+{"at": 1791082834.2156584, "body_sha": "624f013aa8cc364a", "count": 1, "day": "2026-10-04", "decision": "resolved", "key": "daemon:tester", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791082834.2156584, "day": "2026-10-04", "key": "daemon:tester", "kind": "resolved", "message_id": 23, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791083347.9458609, "day": "2026-10-04", "key": "addendum:564:rulings", "kind": "deferred", "reason": "quiet hours", "source_id": "564", "tier": "P1"}
+{"at": 1791085808.581427, "body_sha": "211bcd63ba3f722d", "count": 1, "day": "2026-10-04", "decision": "send", "key": "daemon:tester", "kind": "queued", "source_id": "tester", "tier": "P0"}
+{"at": 1791085808.581427, "body_sha": "211bcd63ba3f722d", "count": 1, "day": "2026-10-04", "key": "daemon:tester", "kind": "sent", "message_id": 24, "source_id": "tester", "tier": "P0"}
+{"at": 1791085838.8951874, "body_sha": "624f013aa8cc364a", "count": 2, "day": "2026-10-04", "decision": "resolved", "key": "daemon:tester", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791085838.8951874, "day": "2026-10-04", "key": "daemon:tester", "kind": "resolved", "message_id": 25, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791090265.299658, "body_sha": "72dd00943c1c6b2a", "count": 1, "day": "2026-10-04", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791090265.299658, "body_sha": "72dd00943c1c6b2a", "count": 1, "day": "2026-10-04", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 26, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791090350.0269277, "body_sha": "8b8b457dc56bea2f", "count": 3, "day": "2026-10-04", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791090350.0269277, "day": "2026-10-04", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 27, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791094525.6937232, "body_sha": "72dd00943c1c6b2a", "count": 1, "day": "2026-10-04", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791094525.6937232, "body_sha": "72dd00943c1c6b2a", "count": 1, "day": "2026-10-04", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 28, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791094864.0223763, "body_sha": "8b8b457dc56bea2f", "count": 4, "day": "2026-10-04", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791094864.0223763, "day": "2026-10-04", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 29, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791097249.8138998, "data_day": "2026-10-04", "day": "2026-10-04", "key": "digest:2026-10-04", "kind": "digest", "message_id": 30, "tier": "P2"}
+{"at": 1791159914.6490095, "body_sha": "dc677f4998738a0e", "count": 1, "day": "2026-10-05", "decision": "send", "key": "daemon:fabric", "kind": "queued", "source_id": "fabric", "tier": "P0"}
+{"at": 1791159914.6490095, "body_sha": "dc677f4998738a0e", "count": 1, "day": "2026-10-05", "key": "daemon:fabric", "kind": "sent", "message_id": 58, "source_id": "fabric", "tier": "P0"}
+{"at": 1791159914.6490095, "day": "2026-10-05", "key": "addendum:567:rulings", "kind": "deferred", "reason": "quiet hours", "source_id": "567", "tier": "P1"}
+{"at": 1791159936.9243188, "body_sha": "0e65538d2da7537a", "count": 1, "day": "2026-10-05", "decision": "resolved", "key": "daemon:fabric", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791159936.9243188, "day": "2026-10-05", "key": "daemon:fabric", "kind": "resolved", "message_id": 59, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791164374.1508439, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791164374.1508439, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 67, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791164459.0189638, "body_sha": "8d40a75dcbbcd412", "count": 5, "day": "2026-10-05", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791164459.0189638, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 68, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791164716.511355, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791164716.511355, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 69, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791164732.0500503, "body_sha": "8d40a75dcbbcd412", "count": 6, "day": "2026-10-05", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791164732.0500503, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 70, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791167127.9312294, "body_sha": "d115b667b3283323", "count": 1, "day": "2026-10-05", "decision": "send", "key": "daemon:executor", "kind": "queued", "source_id": "executor", "tier": "P0"}
+{"at": 1791167127.9312294, "body_sha": "d115b667b3283323", "count": 1, "day": "2026-10-05", "key": "daemon:executor", "kind": "sent", "message_id": 71, "source_id": "executor", "tier": "P0"}
+{"at": 1791167139.0555277, "body_sha": "cf780d847719b3d3", "count": 1, "day": "2026-10-05", "decision": "resolved", "key": "daemon:executor", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791167139.0555277, "day": "2026-10-05", "key": "daemon:executor", "kind": "resolved", "message_id": 72, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791170249.1069999, "day": "2026-10-05", "key": "addendum:575:rulings", "kind": "deferred", "reason": "quiet hours", "source_id": "575", "tier": "P1"}
+{"at": 1791171102.58743, "day": "2026-10-05", "key": "addendum:577:rulings", "kind": "deferred", "reason": "quiet hours", "source_id": "577", "tier": "P1"}
+{"at": 1791171273.5470579, "day": "2026-10-05", "key": "addendum:578:rulings", "kind": "deferred", "reason": "quiet hours", "source_id": "578", "tier": "P1"}
+{"at": 1791173824.0107796, "day": "2026-10-05", "key": "addendum:580:rulings", "kind": "deferred", "reason": "quiet hours", "source_id": "580", "tier": "P1"}
+{"at": 1791176236.2005413, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791176236.2005413, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 76, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791176490.4965677, "body_sha": "8d40a75dcbbcd412", "count": 7, "day": "2026-10-05", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791176490.4965677, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 77, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791183619.378409, "body_sha": "a1765bcde91bc044", "count": 1, "day": "2026-10-05", "decision": "send", "key": "addendum:580:rulings", "kind": "queued", "source_id": "580", "tier": "P1"}
+{"at": 1791183619.378409, "body_sha": "a1765bcde91bc044", "count": 1, "day": "2026-10-05", "key": "addendum:580:rulings", "kind": "sent", "message_id": 78, "source_id": "580", "tier": "P1"}
+{"at": 1791183619.378409, "data_day": "2026-10-05", "day": "2026-10-05", "key": "digest:2026-10-05", "kind": "digest", "message_id": 79, "tier": "P2"}
+{"at": 1791196684.6052623, "day": "2026-10-05", "key": "addendum:580:rulings", "kind": "resolved", "reason": "no longer a candidate", "source_id": null, "tier": "P1"}
+{"at": 1791204251.0082185, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791204251.0082185, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 80, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791204335.8371406, "body_sha": "8d40a75dcbbcd412", "count": 8, "day": "2026-10-05", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791204335.8371406, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 81, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791207997.9258485, "body_sha": "b8e624a3d33387d3", "count": 1, "day": "2026-10-05", "decision": "send", "key": "addendum:585:rulings", "kind": "queued", "source_id": "585", "tier": "P1"}
+{"at": 1791207997.9258485, "body_sha": "b8e624a3d33387d3", "count": 1, "day": "2026-10-05", "key": "addendum:585:rulings", "kind": "sent", "message_id": 82, "source_id": "585", "tier": "P1"}
+{"at": 1791209537.7433147, "day": "2026-10-05", "key": "addendum:585:rulings", "kind": "resolved", "reason": "no longer a candidate", "source_id": null, "tier": "P1"}
+{"at": 1791211023.9971764, "body_sha": "4ccfd57d9f9fda81", "count": 1, "day": "2026-10-05", "decision": "send", "key": "cost:DRIFT:BTC-USD:kraken", "kind": "queued", "source_id": "BTC-USD/kraken", "tier": "P1"}
+{"at": 1791211023.9971764, "body_sha": "4ccfd57d9f9fda81", "count": 1, "day": "2026-10-05", "key": "cost:DRIFT:BTC-USD:kraken", "kind": "sent", "message_id": 83, "source_id": "BTC-USD/kraken", "tier": "P1"}
+{"at": 1791211386.370453, "body_sha": "d4810d80884204c2", "count": 1, "day": "2026-10-05", "decision": "send", "key": "addendum:588:rulings", "kind": "queued", "source_id": "588", "tier": "P1"}
+{"at": 1791211386.370453, "body_sha": "d4810d80884204c2", "count": 1, "day": "2026-10-05", "key": "addendum:588:rulings", "kind": "sent", "message_id": 84, "source_id": "588", "tier": "P1"}
+{"at": 1791215397.2915237, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791215397.2915237, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 85, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791215482.1289747, "body_sha": "8d40a75dcbbcd412", "count": 9, "day": "2026-10-05", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791215482.1289747, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 86, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791217324.1442766, "day": "2026-10-05", "key": "cost:DRIFT:BTC-USD:kraken", "kind": "resolved", "reason": "no longer a candidate", "source_id": null, "tier": "P1"}
+{"at": 1791217986.8420527, "day": "2026-10-05", "key": "addendum:588:rulings", "kind": "resolved", "reason": "no longer a candidate", "source_id": null, "tier": "P1"}
+{"at": 1791222480.1160421, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791222480.1160421, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 87, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791222649.5253446, "body_sha": "8d40a75dcbbcd412", "count": 10, "day": "2026-10-05", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791222649.5253446, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 88, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791231427.631539, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791231427.631539, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 89, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791231681.3812683, "body_sha": "8d40a75dcbbcd412", "count": 11, "day": "2026-10-05", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791231681.3812683, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 90, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791236844.970664, "body_sha": "1a171494bd0483aa", "count": 1, "day": "2026-10-05", "decision": "send", "key": "addendum:592:rulings", "kind": "queued", "source_id": "592", "tier": "P1"}
+{"at": 1791236844.970664, "body_sha": "1a171494bd0483aa", "count": 1, "day": "2026-10-05", "key": "addendum:592:rulings", "kind": "sent", "message_id": 91, "source_id": "592", "tier": "P1"}
+{"at": 1791236930.6010604, "day": "2026-10-05", "key": "addendum:592:rulings", "kind": "ack", "tier": "P1", "via": "telegram"}
+{"at": 1791239828.944127, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791239828.944127, "body_sha": "853cf023026f6600", "count": 1, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 93, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791240016.6998208, "body_sha": "8d40a75dcbbcd412", "count": 12, "day": "2026-10-05", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791240016.6998208, "day": "2026-10-05", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 94, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791268675.709181, "day": "2026-10-06", "key": "addendum:600:rulings", "kind": "deferred", "reason": "quiet hours", "source_id": "600", "tier": "P1"}
+{"at": 1791270028.1674647, "body_sha": "c02e1b2eb2bb67e8", "count": 1, "day": "2026-10-06", "decision": "send", "key": "addendum:600:rulings", "kind": "queued", "source_id": "600", "tier": "P1"}
+{"at": 1791270028.1674647, "body_sha": "c02e1b2eb2bb67e8", "count": 1, "day": "2026-10-06", "key": "addendum:600:rulings", "kind": "sent", "message_id": 95, "source_id": "600", "tier": "P1"}
+{"at": 1791270028.1674647, "data_day": "2026-10-06", "day": "2026-10-06", "key": "digest:2026-10-06", "kind": "digest", "message_id": 96, "tier": "P2"}
+{"at": 1791270621.7496858, "day": "2026-10-06", "key": "addendum:600:rulings", "kind": "resolved", "reason": "no longer a candidate", "source_id": null, "tier": "P1"}
+{"at": 1791271513.822966, "body_sha": "91109a749d3cb189", "count": 1, "day": "2026-10-06", "decision": "send", "key": "addendum:603:rulings", "kind": "queued", "source_id": "603", "tier": "P1"}
+{"at": 1791271513.822966, "body_sha": "91109a749d3cb189", "count": 1, "day": "2026-10-06", "key": "addendum:603:rulings", "kind": "sent", "message_id": 99, "source_id": "603", "tier": "P1"}
+{"at": 1791272360.2204914, "day": "2026-10-06", "key": "addendum:603:rulings", "kind": "ack", "tier": "P1", "via": "telegram"}
+{"at": 1791286209.4549613, "body_sha": "34c20c910f0d6714", "count": 1, "day": "2026-10-06", "decision": "send", "key": "addendum:610:rulings", "kind": "queued", "source_id": "610", "tier": "P1"}
+{"at": 1791286209.4549613, "body_sha": "34c20c910f0d6714", "count": 1, "day": "2026-10-06", "key": "addendum:610:rulings", "kind": "sent", "message_id": 101, "source_id": "610", "tier": "P1"}
+{"at": 1791294759.0002706, "body_sha": "ac201a81f1d6d4d3", "count": 1, "day": "2026-10-06", "decision": "send", "key": "addendum:611:rulings", "kind": "queued", "source_id": "611", "tier": "P1"}
+{"at": 1791294759.0002706, "body_sha": "ac201a81f1d6d4d3", "count": 1, "day": "2026-10-06", "key": "addendum:611:rulings", "kind": "sent", "message_id": 102, "source_id": "611", "tier": "P1"}
+{"at": 1791294759.0002706, "day": "2026-10-06", "key": "addendum:610:rulings", "kind": "resolved", "reason": "no longer a candidate", "source_id": null, "tier": "P1"}
+{"at": 1791301736.2579715, "body_sha": "bab96c4c0af3079d", "count": 1, "day": "2026-10-06", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791301736.2579715, "body_sha": "bab96c4c0af3079d", "count": 1, "day": "2026-10-06", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 103, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791301820.9510329, "body_sha": "dc4aab8c8aea517f", "count": 13, "day": "2026-10-06", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791301820.9510329, "day": "2026-10-06", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 104, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791309237.7673311, "body_sha": "bab96c4c0af3079d", "count": 1, "day": "2026-10-06", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791309237.7673311, "body_sha": "bab96c4c0af3079d", "count": 1, "day": "2026-10-06", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 105, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791309322.6873477, "body_sha": "dc4aab8c8aea517f", "count": 14, "day": "2026-10-06", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791309322.6873477, "day": "2026-10-06", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 106, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791311120.0556495, "body_sha": "49b459e74dd03553", "count": 1, "day": "2026-10-06", "decision": "send", "key": "daemon:executor", "kind": "queued", "source_id": "executor", "tier": "P0"}
+{"at": 1791311120.0556495, "body_sha": "49b459e74dd03553", "count": 1, "day": "2026-10-06", "key": "daemon:executor", "kind": "sent", "message_id": 107, "source_id": "executor", "tier": "P0"}
+{"at": 1791311130.911726, "body_sha": "a6b07150ed9e4512", "count": 2, "day": "2026-10-06", "decision": "resolved", "key": "daemon:executor", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791311130.911726, "day": "2026-10-06", "key": "daemon:executor", "kind": "resolved", "message_id": 108, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791311303.2033966, "day": "2026-10-06", "key": "addendum:611:rulings", "kind": "resolved", "reason": "no longer a candidate", "source_id": null, "tier": "P1"}
+{"at": 1791316633.369044, "body_sha": "bab96c4c0af3079d", "count": 1, "day": "2026-10-06", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791316633.369044, "body_sha": "bab96c4c0af3079d", "count": 1, "day": "2026-10-06", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 109, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791316887.9512079, "body_sha": "dc4aab8c8aea517f", "count": 15, "day": "2026-10-06", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791316887.9512079, "day": "2026-10-06", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 110, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791333905.4392116, "body_sha": "da20b5dab784110d", "count": 1, "day": "2026-10-07", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791333905.4392116, "body_sha": "da20b5dab784110d", "count": 1, "day": "2026-10-07", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 111, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791333990.9885485, "body_sha": "014a47b0e2d0cd21", "count": 16, "day": "2026-10-07", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791333990.9885485, "day": "2026-10-07", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 112, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791342872.0608797, "body_sha": "da20b5dab784110d", "count": 1, "day": "2026-10-07", "decision": "send", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791342872.0608797, "body_sha": "da20b5dab784110d", "count": 1, "day": "2026-10-07", "key": "daemon:cost_sensitivity", "kind": "sent", "message_id": 113, "source_id": "cost_sensitivity", "tier": "P0"}
+{"at": 1791342957.0628986, "body_sha": "014a47b0e2d0cd21", "count": 17, "day": "2026-10-07", "decision": "resolved", "key": "daemon:cost_sensitivity", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791342957.0628986, "day": "2026-10-07", "key": "daemon:cost_sensitivity", "kind": "resolved", "message_id": 114, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791356400.1423123, "data_day": "2026-10-07", "day": "2026-10-07", "key": "digest:2026-10-07", "kind": "digest", "message_id": 115, "tier": "P2"}
+{"at": 1791368430.202964, "body_sha": "0289837633aaf711", "count": 1, "day": "2026-10-07", "decision": "send", "key": "daemon:creation", "kind": "queued", "source_id": "creation", "tier": "P0"}
+{"at": 1791368430.202964, "body_sha": "0289837633aaf711", "count": 1, "day": "2026-10-07", "key": "daemon:creation", "kind": "sent", "message_id": 116, "source_id": "creation", "tier": "P0"}
+{"at": 1791368729.4896553, "body_sha": "376dae578a6ae2c9", "count": 1, "day": "2026-10-07", "decision": "resolved", "key": "daemon:creation", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791368729.4896553, "day": "2026-10-07", "key": "daemon:creation", "kind": "resolved", "message_id": 117, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791410775.819251, "body_sha": "9516fca13d97015a", "count": 1, "day": "2026-10-07", "decision": "send", "key": "daemon:cross_asset", "kind": "queued", "source_id": "cross_asset", "tier": "P0"}
+{"at": 1791410775.819251, "body_sha": "9516fca13d97015a", "count": 1, "day": "2026-10-07", "key": "daemon:cross_asset", "kind": "sent", "message_id": 118, "source_id": "cross_asset", "tier": "P0"}
+{"at": 1791410775.819251, "body_sha": "3b4a82c98e4f1e23", "count": 1, "day": "2026-10-07", "decision": "send", "key": "daemon:regime", "kind": "queued", "source_id": "regime", "tier": "P0"}
+{"at": 1791410775.819251, "body_sha": "3b4a82c98e4f1e23", "count": 1, "day": "2026-10-07", "key": "daemon:regime", "kind": "sent", "message_id": 119, "source_id": "regime", "tier": "P0"}
+{"at": 1791410862.737421, "body_sha": "aae80834d834a5a0", "count": 1, "day": "2026-10-07", "decision": "resolved", "key": "daemon:cross_asset", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791410862.737421, "day": "2026-10-07", "key": "daemon:cross_asset", "kind": "resolved", "message_id": 120, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791410862.737421, "body_sha": "b5f6b3c078b77d0d", "count": 1, "day": "2026-10-07", "decision": "resolved", "key": "daemon:regime", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791410862.737421, "day": "2026-10-07", "key": "daemon:regime", "kind": "resolved", "message_id": 121, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791411878.2977355, "body_sha": "9516fca13d97015a", "count": 1, "day": "2026-10-07", "decision": "send", "key": "daemon:cross_asset", "kind": "queued", "source_id": "cross_asset", "tier": "P0"}
+{"at": 1791411878.2977355, "body_sha": "9516fca13d97015a", "count": 1, "day": "2026-10-07", "key": "daemon:cross_asset", "kind": "sent", "message_id": 122, "source_id": "cross_asset", "tier": "P0"}
+{"at": 1791411878.2977355, "body_sha": "3b4a82c98e4f1e23", "count": 1, "day": "2026-10-07", "decision": "send", "key": "daemon:regime", "kind": "queued", "source_id": "regime", "tier": "P0"}
+{"at": 1791411878.2977355, "body_sha": "3b4a82c98e4f1e23", "count": 1, "day": "2026-10-07", "key": "daemon:regime", "kind": "sent", "message_id": 123, "source_id": "regime", "tier": "P0"}
+{"at": 1791411965.357417, "body_sha": "aae80834d834a5a0", "count": 2, "day": "2026-10-07", "decision": "resolved", "key": "daemon:cross_asset", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791411965.357417, "day": "2026-10-07", "key": "daemon:cross_asset", "kind": "resolved", "message_id": 124, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791411965.357417, "body_sha": "b5f6b3c078b77d0d", "count": 2, "day": "2026-10-07", "decision": "resolved", "key": "daemon:regime", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791411965.357417, "day": "2026-10-07", "key": "daemon:regime", "kind": "resolved", "message_id": 125, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791418535.5261662, "body_sha": "da69b236f31dbe00", "count": 1, "day": "2026-10-08", "decision": "send", "key": "daemon:regime", "kind": "queued", "source_id": "regime", "tier": "P0"}
+{"at": 1791418535.5261662, "body_sha": "da69b236f31dbe00", "count": 1, "day": "2026-10-08", "key": "daemon:regime", "kind": "sent", "message_id": 126, "source_id": "regime", "tier": "P0"}
+{"at": 1791418623.7040203, "body_sha": "bd0543866aa8db7d", "count": 3, "day": "2026-10-08", "decision": "resolved", "key": "daemon:regime", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791418623.7040203, "day": "2026-10-08", "key": "daemon:regime", "kind": "resolved", "message_id": 127, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791419306.4715652, "body_sha": "181daae305dabf37", "count": 1, "day": "2026-10-08", "decision": "send", "key": "daemon:cross_asset", "kind": "queued", "source_id": "cross_asset", "tier": "P0"}
+{"at": 1791419306.4715652, "body_sha": "181daae305dabf37", "count": 1, "day": "2026-10-08", "key": "daemon:cross_asset", "kind": "sent", "message_id": 128, "source_id": "cross_asset", "tier": "P0"}
+{"at": 1791419520.3723855, "body_sha": "aa827236fb17b57b", "count": 3, "day": "2026-10-08", "decision": "resolved", "key": "daemon:cross_asset", "kind": "queued", "source_id": null, "tier": "P0"}
+{"at": 1791419520.3723855, "day": "2026-10-08", "key": "daemon:cross_asset", "kind": "resolved", "message_id": 129, "reason": "resolution note sent", "source_id": null, "tier": "P0"}
+{"at": 1791442805.0365453, "data_day": "2026-10-08", "day": "2026-10-08", "key": "digest:2026-10-08", "kind": "digest", "message_id": 130, "tier": "P2"}

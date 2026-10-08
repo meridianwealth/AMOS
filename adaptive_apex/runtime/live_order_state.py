@@ -59,11 +59,35 @@ class LiveOrderBook:
 
         return result
 
+    #: Statuses an order never leaves (F23, 2026-10-07).
+    TERMINAL = frozenset({"FILLED", "CANCELLED", "CANCELED", "REJECTED", "EXPIRED"})
+
     def apply_order_status(self, synced_order: dict) -> None:
         order_id = synced_order["order_id"]
         status_data = synced_order["status"]
 
         existing = self._orders.get(order_id)
+
+        # STATE MOVES FORWARD ONLY (F23, 2026-10-07; addendum 447 F2, the
+        # REWOUND class — proposed as `CP-RACE-REWIND` and never filed). A
+        # lagged lookup inside the venue's eventual-consistency window answers
+        # `PENDING_LOOKUP` with no quantity fields
+        # (`live_kraken_adapter.get_order_status`), and this method wrote it
+        # over an applied FILLED — the book read PENDING_LOOKUP / 0.0 while the
+        # lifecycle stayed OPEN. A terminal status is never replaced by a
+        # non-terminal one, and a filled quantity never shrinks; the refused
+        # answer is counted so a venue that keeps contradicting itself shows.
+        if existing is not None:
+            old_status = existing["status"] if isinstance(existing, dict) else existing.status
+            new_status = status_data.get("status", "UNKNOWN")
+            if old_status in self.TERMINAL and new_status not in self.TERMINAL:
+                self.rewinds_refused = getattr(self, "rewinds_refused", 0) + 1
+                return
+            old_filled = float((existing.get("filled_quantity") if isinstance(existing, dict)
+                                else existing.filled_quantity) or 0.0)
+            if float(status_data.get("filled_quantity", old_filled) or 0.0) < old_filled:
+                self.rewinds_refused = getattr(self, "rewinds_refused", 0) + 1
+                return
 
         if isinstance(existing, LiveOrder):
             existing.status = status_data.get("status", "UNKNOWN")

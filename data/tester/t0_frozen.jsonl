@@ -6,3 +6,10 @@
 {"strategy_id": "S-BG-7685", "family": "stretch_reversion", "instrument": "CHFZAR.FOREX", "params": {"N": 20, "k": 2.0}, "spec_hash": "6238037913865163"}
 {"strategy_id": "S-BG-7900", "family": "stretch_reversion", "instrument": "MXNZAR.FOREX", "params": {"N": 20, "k": 2.0}, "spec_hash": "e2edcd2ab08f43c7"}
 {"strategy_id": "S-BG-7903", "family": "stoch_rsi", "instrument": "MXNZAR.FOREX", "params": {"n": 14, "lower": 0.2, "upper": 0.8}, "spec_hash": "d3461924fae51ac7"}
+{"strategy_id": "S-BG-10385", "family": "breakout", "instrument": "009150.KO", "params": {"N": 20, "M": 10}, "spec_hash": "6ba4a69d33652727"}
+{"strategy_id": "S-BG-10696", "family": "divergence", "instrument": "AIQUY.US", "params": {"N": 20, "vol_window": 21}, "spec_hash": "fcafe70101794071"}
+{"strategy_id": "S-BG-10924", "family": "macd", "instrument": "ATEYY.US", "params": {"fast": 12, "slow": 26, "signal": 9}, "spec_hash": "9b537a6673c3bda5"}
+{"strategy_id": "S-BG-11265", "family": "rsi_reversion", "instrument": "CHRW.US", "params": {"n": 14, "lower": 30, "upper": 70}, "spec_hash": "b1e1fee0aad076a8"}
+{"strategy_id": "S-BG-12567", "family": "ma_crossover", "instrument": "DPLM.LSE", "params": {"fast": 50, "slow": 200, "mode": "sma"}, "spec_hash": "40a41602175cfcce"}
+{"strategy_id": "S-BG-14325", "family": "stoch_rsi", "instrument": "MCK.US", "params": {"n": 14, "lower": 0.2, "upper": 0.8}, "spec_hash": "0a818c55222b9219"}
+{"strategy_id": "S-BG-15164", "family": "stretch_reversion", "instrument": "PSO.US", "params": {"N": 20, "k": 2.0}, "spec_hash": "f8409e8ae37d9450"}

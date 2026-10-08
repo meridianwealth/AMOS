@@ -78605,3 +78605,358 @@ Four are the handover's named long-standing ones: `test_addendum_citations_are_q
 RULINGS: none ruled by me. **Two self-resolved under Hussain's delegation of 2026-10-01 (addendum 477), both reported as self-resolved until his confirm:** (a) PBO, the timing permutation, the fold signs and the holdout re-read count are recorded in SHADOW with no threshold on any of them, on the grounds that R-CL-23 and addendum 620 rule two of them recorded and nothing rules a line on any — the alternative, a judge failing candidates on a threshold nobody ruled, is the governance decision R3 forbids a build to take; (b) R-CL-17's embargo is implemented as the MAXIMUM holding period, the ruling's own word, with the median carried beside it and the 24.7% cost reported, rather than substituted for the median because the maximum is expensive. **Two OWED, both Hussain's, both on CL-140:** whether a cell's prior holdout reads enter `effective_trials`, and whether R-CL-17's embargo applies between a cell's successive judgements as well as between folds. **CL-141 needs no ruling** and is its own engineering act. **CL-29 is NOT closed** by this fold and its row says so.
 
 FILES: `adaptive_apex/research/selection_overfit.py` (new); `adaptive_apex/research/pbo.py` (fast path, `LOW_TRIAL_WARNING`, `dominance_fraction`, the 12,870 correction); `adaptive_apex/research/monte_carlo.py` (the exposure claim corrected, code unchanged); `scripts/loop_background.py` (the import, `_prior_cell_reads`, the `prior_judgements` keyword, the aligned timing pair, the shadow block on the row, the call site); `scripts/mc_f01_selection_overfit.py` (new gate); `scripts/measure_f01_validators.py` and `scripts/measure_f01_permutation_null.py` (new measurements); `tests/test_f01_selection_overfit.py` (new, 22); `research/R-F01-selection-overfit.md` (new); `artifacts/measure_f01_validators.json`, `artifacts/measure_f01_permutation_null.json`, `artifacts/mc_f01_selection_overfit.json`; vault `05-build/open-items.md` (the `L28` row, CL-25..CL-29's own Status cells, and CL-140 / CL-141's rows written by the door); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` keys "25".."29"); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (written by the door); `tests/test_one_register.py` (the two ratchet literals, re-measured); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-10-08, the same day: ONE TEST EDIT THIS FOLD CAUSED, and the plant that found the limit in my own repair.*
+
+**The fold broke a passing test and the `-86` session found it before this session's own final suite reached it.** `tests/test_register_row_shape.py::test_the_row_that_was_correctly_escaped_now_reads` asserted `cl28.cell("Status") == "OPEN"`; writing CL-28's folded-as note changed that cell, so the test went red. It is L08/CL-107's test and its CLAIM is *"CL-28's columns are read from the right place"* — 5 of its 10 columns read from the wrong place before that fix. **The claim is untouched.** `"OPEN"` was a fixture value, and `Status` is the one cell in that table **every fold of the row is supposed to rewrite**, so pinning it to a constant made the test break on the register's own lifecycle rather than on the parser. The equality is struck in place, not deleted, and the replacement asserts the claim directly: the cell reads as a status (`OPEN` or a struck `~~OPEN~~`), and it is not equal to any of five neighbouring columns' values, which is what the pre-CL-107 shifted read produced. `Owner == "eng"` and `Needs a ruling == "no"` stay pinned, because a fold does not touch those. **Judged NOT to be R3's forbidden act** — the criterion is preserved and the replacement is stricter — but it is a test edit made to clear a failure this build caused, so it is on the record with the reasoning in the test's own docstring rather than silent.
+
+**AND THE PLANT -86 ASKED FOR FOUND A REAL LIMIT IN THE REPAIR.** Their ask was the right one: *a stricter-LOOKING assertion that cannot fail is the trap.* Planting the struck `_cells` — `line.strip().strip("|").split("|")`, honouring no escape — makes `shape_ok` read **False** and `cell("Status")` **raise** `RowShapeUnknown` (*"the row has 11 cells and its header declares 10"*), so both replacement assertions go red; and the exact symptom `_cells`' own docstring records, *"its `Status` read `—` where the row says `OPEN`"*, is caught by the first assertion directly, because the `Register row` cell reads `—`. **But the catch comes from the PARSER'S REFUSAL, not from the inequality**, since CL-107's fix made a torn row raise rather than mis-map. So what the inequality actually guards — a SILENT shift, `shape_ok` True with the mapping off by one — **is not reachable by that plant and is unproven by it.** Checked at the value level instead: all five neighbouring cells are distinct from `Status` today, so an off-by-one would be visible. The case it would miss is named in the docstring: a neighbour whose own cell came to read `OPEN…` would let a shifted read pass the inequality, and none does today (`Owner` 'eng', `Needs a ruling` 'no', `Register row` '—'). Every other test was grepped for the five folded rows; the only other hits are `R-CL-nn` RULING ids, a different namespace, and one `LEG` id.
+
+**The ratchet literals are NOT this fold's.** `UNFOLDED_CL_BASELINE` was re-measured to **62** by the concurrent L29 / F24 fold (addendum 640) at the same figures this session measured independently — **139 active CL issuances, 77 carrying a disposition, 62 without** — so the literal is correct and was left alone. This session wrote only the five ids into the grow-only `FOLDED_CL_IDS` and a comment block recording its own measurement. Two `test_one_register` failures seen mid-session were a read taken while that session was writing the file; 30 of 30 pass standalone after it landed.
+
+**The final suite's numbers were taken on the FINAL tree, and the first attempt was discarded for that reason:** a full run was launched before the `test_register_row_shape` repair existed and was stopped rather than reported, because a final suite run on code that is not the final code is not a final suite.
+
+## Addendum 640 — F24 `EVIDENCE-NOT-IN-THE-TREE` folded as `L28 CR-EVIDENCE-IN-TREE` (CL-60, CL-99): CL-18's figure reproduces to 0.01 and sits **2,355–4,140 sd below a measured noise ceiling**, the five arms reproduce and **invert at registered costs**, and the reason `provenance.py` was dead is that the writer and the reader disagreed about where the sidecar lives — **6 records visible of 3,373** (2026-10-08)
+
+**THE CLUSTER.** `F24-EVIDENCE-NOT-IN-THE-TREE`, tier 3, rows CL-60 and
+CL-99. Mechanism, as `tools/fold_clusters.py` states it: *"the measurements
+four rows cite exist only in a session scratchpad, with no script or artifact
+in the tree; and three modules … are reachable and unreached"*. Two forms of
+one defect: **the estate cannot produce the evidence it cites** — the
+computation is gone (CL-60), or the module that would produce it is dead
+(CL-99). Research note `research/R-F24-evidence-in-the-tree.md`.
+
+---
+
+### 1. STATION 1 — four corrections, each with its file and its quote
+
+**(a) CL-60 says FOUR measurements. Three are live; the fourth is already
+done.** `break_pit_replay.py` has a successor — `scripts/mc_pit_replay.py`
+with `artifacts/mc_pit_replay.json`, and CL-57 is folded as `CR-PIT-REPLAY`;
+the gate's own I2 docstring carries the fourteen-cell figure the row
+attributes to a scratchpad. `collin.py`, `break_partial_pooling.py` and
+`break_five_arms.py` have no successor under any name (`git ls-files`, `git
+ls-files --others`, and a grep for each statistic across `adaptive_apex/`,
+`scripts/`, `tools/`, `tests/`).
+
+**(b) The row UNDERSTATES itself: the unreproducible figure became
+load-bearing.** `scripts/mc_breadth_rulings.py`'s own docstring calibrates its
+synthetic book against CL-18 — *"the participation ratio of its TRUE
+correlation matrix is printed (must land near 4.4 or the model is wrong)"* —
+so a shipped gate validated its market model against a number nobody could
+recompute. CL-18's dated disposition (addendum 533, R5) goes further: *"the
+effective rank is measured yearly with its sd, may never fall"*, a yearly
+ratchet on a quantity with no implementation.
+
+**(c) CL-18 names FIVE instruments; CL-45 says FOUR and does not say which.**
+Not on the record anywhere, so the gate runs all five and prints every
+four-of-five subset's ordering. R4 clause (b): the silence is reported as
+surviving, not guessed.
+
+**(d) CL-99's absence claim HOLDS, and its words would mislead a checker.**
+All three modules are in `data/health/reach.json`'s `unreached` list on the
+2026-10-07 census (258 of 532). But *"reached by nothing"* is true only in
+that census's narrow sense — `adaptive_apex/health/reach.py` `entries()`
+defines what runs as the import closure of `daemon_manager.LOOPS` plus the
+nightly. `series/provenance.py` has **five** first-party non-test importers,
+every one of them itself unreached. A session checking by grep would have
+reported the row false.
+
+---
+
+### 2. THE REASON `provenance.py` WAS DEAD, AND IT IS NOT "NO CALLER"
+
+**The provenance is WRITTEN and never READ.**
+`adaptive_apex/data_vendors/market_data.py:149` is REACHED and emits a sidecar
+for every cached series; the VERIFIER was dead.
+`adaptive_apex/research/held_book.py:61` `load_adjusted_series` — the creation
+loop's own loader — opens the CSV with `csv.DictReader` and never opens the
+record beside it.
+
+**And it could not have been wired as it stood.** The writer and the reader
+disagreed about WHERE the record lives: `provenance.sidecar_path_for` resolved
+`foo.csv` to `foo.csv.provenance.json` (APPEND), while `market_data.py` writes
+`path.with_suffix(".provenance.json")` → `foo.provenance.json` (REPLACE).
+Measured over `data/`: **6 sidecars in the APPEND form against 3,367 in the
+REPLACE form, none with both.** The verifier could see **0.18%** of the
+estate's provenance and would have raised `ProvenanceAbsent` on every traded
+series. Wiring it "for reach" would have produced a check that reports a
+universal absence and teaches its reader to ignore it.
+
+**BUILT.** `provenance.resolve_sidecar` reads both spellings and returns which
+answered; two sidecars whose bytes differ raise `ProvenanceAmbiguous` rather
+than one being preferred — the same no-nearest-match posture, applied to a
+torn record. `sidecar_path_for` is UNCHANGED (three test files pin its
+spelling and it is still the form a writer should use).
+
+---
+
+### 3. CL-18 REPRODUCED — the method recovered, not guessed
+
+`adaptive_apex/research/family_collinearity.py`, gated by
+`scripts/mc_family_collinearity.py`. The 16 rules in `loop_background.EFFECTS`
+at `GRIDS[rule][1]`, gross, Pearson over the common prefix, PR =
+(Σλ)²/Σλ².
+
+| label | bars | PR | cited | drift | ENB | top eig | equicorr. ρ |
+|---|---|---|---|---|---|---|---|
+| AMD | 8,982 | **4.48** | 4.48 | −0.00 | 7.46 | 42.1% | 0.414 |
+| BTC | 5,644 | **4.03** | 4.04 | −0.01 | 6.59 | 44.4% | 0.445 |
+| EURUSD | 9,436 | **4.94** | 4.74 | **+0.20** | 8.04 | 39.8% | 0.386 |
+| SPY | 8,228 | **4.39** | 4.40 | −0.01 | 7.23 | 42.8% | 0.420 |
+| XAUUSD | 9,740 | **4.45** | 4.45 | +0.00 | 7.35 | 42.3% | 0.416 |
+
+Four of five to 0.01, the top eigenvalue share 39.8–44.4% against the row's
+*"about 42% in every case"*, and **both pairs the row names reproduce
+exactly** — `ma_cross`/`ma_crossover` +0.884 and `hull_ma`/`macd` +0.848 on
+AMD. That agreement is the evidence this is the row's measurement. EURUSD has
+drifted +0.20 as the cache grew, which is CL-60's remedy working as asked —
+*"so the figures … can go stale VISIBLY"*.
+
+**Three things the figure never had.**
+
+* **A NOISE CEILING, measured.** The counter-hypothesis is that 4.4 is a
+  sampling artefact, since a sample correlation matrix at finite T biases PR
+  DOWN. Simulated at the same (N, T): independent streams read **15.93 ± 0.01**
+  at T=3,300 and **15.97 ± 0.004** at T=9,436, and all five instruments sit
+  **2,355 to 4,140 sd below** the ceiling. The counter-hypothesis is dead by
+  measurement, not by dismissal. At T=24 the ceiling is **9.70 ± 0.27** for
+  N=16 — so assuming it is N is worth 6.6 spurious bets, which is why it is
+  measured and not assumed.
+* **BOTH statistics, with the refusal to conflate them.** PR reads 4.03–4.94;
+  Meucci's ENB on the equal-weight book reads **6.59–8.04** on the same
+  spectra. CL-18 quotes PR; `mc_breadth_rulings.py`'s admission bar is built
+  on ENB. A reader treating them as one quantity compares 4.4 against a bar
+  set on 7.
+* **The verdict rule's SIZE, measured.** The ceiling's minimum over K draws is
+  the empirical 1/(K+1) quantile, so the nominal false-COLLINEAR rate is
+  1/(K+1); K=24 gives 4.0%, under the 0.05 `pit_replay` already cites.
+  Measured over 200 fresh worlds per cell: **3.5% (T=24) and 4.5% (T=3,300) at
+  K=24**, 9.5%/14.0% at K=9, 2.0%/2.0% at K=49.
+
+---
+
+### 4. THE FIVE ARMS REPRODUCED — and the ruling cannot be made on net-of-cost evidence
+
+`adaptive_apex/research/fit_arms.py`, gated by `scripts/mc_fit_arms.py`. The
+ensemble arm calls the SHIPPED `spec_ensemble.ensemble`, which CL-51 measured
+at *"zero callers anywhere in `adaptive_apex/` or `scripts/`"* — so the arm's
+number is the station's own arithmetic. **This is not CL-51's wiring:** the
+loop still judges a single point at `loop_background.py:1526`.
+
+**Gross, five instruments, 80 cells per arm** — static **+0.341**, fitted
++0.369, shrunk +0.383, pooled +0.390, **ensemble +0.423** (medians +0.361 /
++0.413 / +0.439 / +0.451 / **+0.475**). The row's ORDERING reproduces and
+strengthens: the fixed default is last on every measure and the ensemble is
+first on mean and median rather than tied. **The ensemble leads in all five
+four-of-five subsets**, so the gross reading does not depend on which four
+CL-45 used. Levels are roughly double the cited ones: the cache has grown
+about twelve days and the holdout moved with it.
+
+**THEN THE REGISTRY WAS ASKED, AND IT CHANGED THE DESIGN.** The first version
+ran a second level at `config/system.yaml`'s undated 160 bps on all five.
+Resolved per instrument instead: **AMD.US / ibkr 1.7255 bps round trip,
+BTC-USD / kraken 160.0000 bps — a factor of 93 — and SPY.US, EURUSD.FOREX and
+XAUUSD.FOREX all raise `CostScheduleAbsent`.** A uniform 160 bps charges AMD
+about 93× its registered cost, so an arm ordering under it is an artefact of
+the uniform assumption. The gate now runs each instrument at its OWN charge
+and EXCLUDES the unregistered ones BY NAME — §29's no-default,
+no-nearest-match, no-silent-zero rule applied to a measurement — and keeps the
+uniform figure only as a labelled worst case.
+
+**At registered costs, the two covered instruments, 32 cells per arm** —
+static +0.138, **fitted +0.197**, shrunk +0.193, pooled +0.193, ensemble
++0.157; medians +0.277 / **+0.403** / +0.394 / +0.394 / +0.398; P(>0) 75.0 /
+78.1 / 78.1 / 78.1 / **81.2%**. The ensemble falls from first to **fourth on
+mean**, is second on median, and loses least often. The subsets separate
+completely: **AMD alone (1.73 bps) puts the ensemble FIRST; BTC alone (160 bps)
+puts it LAST.**
+
+**Two things that table structurally cannot do.** It cannot separate `shrunk`
+from `pooled` — they read identically because James-Stein is undefined below
+three groups and `james_stein_weight` returns 0.0 there by design, so with two
+instruments the shrunk arm IS the pooled arm. (The weight reading 0.00 on 16
+of 16 families at this level is therefore **not** a reproduction of CL-45's
+*"collapsed to 0.00"*; at gross over five instruments it collapses on 2 of 16.
+Recorded because claiming it would have been a cost-convention claim about a
+group-count effect.) And it cannot rank the arms at the costs the estate will
+pay, because three of the five instruments have no schedule.
+
+**RULINGS: so the answer to CL-45 and CL-51 is a PREREQUISITE, not a
+verdict** — register schedules for SPY.US, EURUSD.FOREX and XAUUSD.FOREX, or
+rule on gross evidence and record that the choice was gross. The figures are
+re-runnable either way, which is what CL-60 asked for.
+
+**Why the uniform worst case inverts the ensemble, and it is not a verdict on
+it.** At 160 bps uniform every arm's expected net is negative (static −0.604,
+pooled −0.333, ensemble −0.838) and the ensemble reads worst. Verified exactly
+on AMD's `ma_crossover` grid: the ensemble's annualised mean EQUALS the mean of
+its members' means to the digit (+0.1819 gross, +0.1297 at cost) while its
+volatility is lower (0.3773 against 0.4306). So diversification raises the
+Sharpe on a positive mean and LOWERS it on a negative one — dividing a
+reliable loss by a smaller denominator. A Sharpe ranking where every arm loses
+is not a statement about fitting policy.
+
+---
+
+### 5. WHAT WIRING THE PROVENANCE MEASURED, AND WHAT IT LOGGED
+
+`adaptive_apex/series/cache_provenance.py` gives `provenance.py` its first
+reader, with the nightly receipt `HC.data.series_provenance` (CORRECT /
+component 17, **born in SHADOW** per the detector gate, registered in
+`detector_changes.CHANGES`). `provenance.py` is now in the nightly's import
+closure — REACHED. **It RECORDS and does not REFUSE**, on
+`hypothesis_registry.py`'s own principle: *"A gate refuses; a record records."*
+The whole-cache census costs **0.9s**.
+
+Measured over the **1,340** instruments the loop can load: **1,197 OK, 143
+MALFORMED** (the legacy minimal `_ohlcv` shape — *"disposable OHLCV cache
+(stage 8 act 1, addendum 173)"* — which omits every R-TB-1 required field and
+sits on the files `load_adjusted_series` PREFERS under R-A1), and **315–316
+loaded PAST the prefix their own record trusts, every one by exactly +1 bar.**
+
+**The judge now READS the ruled family mechanism** (protocol item P6.3's own
+words), from `g5.edge_class` and never supplied — a caller free to supply it
+is free to supply a different value than the ruled table holds. An unruled
+family records `mechanism=None` with the refusal as its note and is judged
+normally; `tests/test_judge.py` passes 15/15 unchanged and g2's role is
+untouched.
+
+**THREE FAULTS LOGGED THROUGH THE DOOR** (`tools/log_fault.py`), none fixed
+here, each by R3 its own act:
+
+* **CL-139** (K05, new cluster `F42-SIM-CALIBRATION-UNCHECKED`) —
+  `scripts/mc_live_edge_monitor.py:17` and CL-18's dated note (addendum 530)
+  both state that **ρ 0.3 at N 16 reproduces four effective bets of sixteen.
+  It gives PR 6.81 and ENB 11.26**; the ρ that reproduces the measured PRs is
+  **0.386–0.445**. False under both statistics. Direction stated: the
+  simulated book is MORE diversified than the real one, so the monitor's flag
+  rates are an optimistic bound and the row's conclusion is unchanged or
+  strengthened.
+* **CL-142** (K09, new cluster `F43-TRUSTED-PREFIX-UNENFORCED`) — R-TB-4
+  (*"bars beyond the trusted count must not be consumed: excluded from replay
+  windows and from fitting"*) is ratified and its only first-party caller,
+  `research/bar_io.py:67`, is UNREACHED. 315 of 1,340 series are fitted one
+  bar past the prefix. Applying the exclusion moves the most recent signal on
+  315 instruments and needs a money-path before-and-after.
+* **CL-143** (K16, into `F05-SPAWN-ROUTE-AND-EDGE-MAP`) — **2 of the 16
+  families `EFFECTS` spawns, `stoch_rsi` and `vcp`, are absent from
+  `FAMILY_MECHANISM`**, so `mechanism_of` RAISES where the module's own
+  docstring promises a refusal. Found by wiring the judge. Needs a ruling:
+  ruling a mechanism for those two is a versioned governance entry and the
+  module says a guessed entry *"would open R-CL-27 by fiat"*.
+
+---
+
+### 6. BREAK TESTS — THREE CAME BACK FALSE
+
+1. **The zero-padding plant was too weak to be an invariant.** The magnitude
+   version measured dilution saturating at **+0.56 bets** even at 5% coverage,
+   because only 4 of 16 streams are short — so it would have gone RED only at
+   extreme raggedness, a plant with an undeclared domain (the L09
+   `persistence_guard` lesson). Replaced by the STRUCTURAL invariant: the
+   reported bar count must equal the shortest stream's length. The plant is now
+   RED deterministically on every ragged world; the dilution table is
+   REPORTED as why it matters.
+2. **The raggedness was modelled at the wrong end.** The first version
+   truncated stream HEADS, which breaks alignment in the honest path too —
+   `single_returns` emits every family from one global `WARMUP`, so heads are
+   aligned and the real case is a stream that ENDS early.
+3. **Homoscedastic worlds could not tell correlation from covariance.** The
+   worlds were given scales spanning two orders of magnitude (the estate's own
+   `TURNOVER` spans `seasonality` 0.0483 against `ma_crossover` 0.0054). The
+   covariance plant now reads **3.38 of 16** against the honest 15.94, caught
+   by the EXACT invariant — rescaling one stream moves PR by 1.78e-15.
+4. **One invariant was about the window, not the arms.** A fixed null-rate bar
+   would fail at short holdouts for no defect: the unselected pass rate is
+   19.4% at a 750-bar holdout and 38% at 100 bars. Replaced by the ANALYTIC
+   rate at the measured window, with J2 requiring the same arms to find a
+   planted edge — size and power, both conditions.
+5. **J4 failed on its first run and the module was right.** The reservation
+   check used `d00000` keys and `reserve_dated` refused them; the gate was
+   fixed to ISO dates and the refusal is now part of what it proves.
+
+Cross-checks that held: the pure-Python Jacobi spectrum against
+`numpy.linalg.eigvalsh` to **1.07e-14**; the clustered sample PR against its
+closed form (4.175 against 4.038); the clean collinearity gate GREEN on **8 of
+8 seeds**, identical on a repeat at each. And the measured confirmation of what
+the literature claims: on the leak plants, **`static` and `ensemble` do not
+move** (0.181→0.181, 0.198→0.212) while fitted/shrunk/pooled rise — the two
+arms that spend no selection trial are the two a leak cannot reach.
+
+---
+
+### 7. WHAT IS NOT DONE, NAMED
+
+* **`hypothesis_registry.py` is NOT wired** (P1.1/P1.2). `tools/fold_clusters.py`
+  makes it an EXCLUSIVE file of **F05**, not of this cluster — wiring it here
+  would take another cluster's ground. Recorded, not deferred by preference.
+* **R-TB-4's exclusion** → CL-142, its own cluster.
+* **`stoch_rsi` and `vcp`'s mechanisms** → CL-143, Hussain's.
+* **CL-45's and CL-51's ruling** is untouched; §4 states the prerequisite.
+* **CL-18's `mc_live_edge_monitor` ρ** → CL-139, not fixed here.
+
+RULINGS: four SELF-RESOLVED under the delegation of 2026-10-01 (addendum 477),
+each reversible in one line and all four stated in the research note §9 —
+**R-F24-1** the breadth statistic is PR with ENB reported beside it and never
+instead; **R-F24-2** the noise ceiling is MEASURED at the same (N, T), never
+assumed to be N; **R-F24-3** the COLLINEAR verdict's size is 1/(draws+1), K=24
+chosen a priori on that arithmetic and measured at 3.5–4.5%; **R-F24-4** a
+measurement on a reserved holdout records its look. OPEN and Hussain's: CL-45
+and CL-51's own ruling (which object is pre-registered, and the ~0.95 merge
+line), now blocked on three absent cost schedules rather than on evidence;
+whether `provenance.py`'s check may ever REFUSE a series at the loader (the
+implemented default is RECORD); and CL-143's two family mechanisms.
+
+FILES: `adaptive_apex/research/family_collinearity.py` (new),
+`adaptive_apex/research/fit_arms.py` (new),
+`adaptive_apex/series/cache_provenance.py` (new),
+`adaptive_apex/series/provenance.py`, `adaptive_apex/research/judge.py`,
+`adaptive_apex/health/detector_changes.py`,
+`adaptive_apex/health/benchmark.py` (three `FAULT_CLASS` entries),
+`scripts/run_health_checker.py`, `scripts/mc_family_collinearity.py` (new),
+`scripts/mc_fit_arms.py` (new), `tools/fold_clusters.py` (two new clusters),
+`tools/fold_pending/L28_apply_fold.py` (new),
+`tests/test_family_collinearity.py` (new, 26),
+`tests/test_fit_arms.py` (new, 19),
+`tests/test_cache_provenance.py` (new, 20),
+`tests/test_one_register.py` (`FOLDED_CL_IDS`, `UNFOLDED_CL_BASELINE`),
+`adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "60", "99"),
+`research/R-F24-evidence-in-the-tree.md` (new), vault
+`05-build/open-items.md` (one Seq row L28, two fault-row notes, three new
+fault rows), `artifacts/mc_family_collinearity.json`,
+`artifacts/mc_fit_arms.json`.
+
+*Dated note 2026-10-08, same day — THE SEQ ROW IS `L29`, NOT `L28`.* Every
+mention of `L28 CR-EVIDENCE-IN-TREE` above should be read as **`L29
+CR-EVIDENCE-IN-TREE`**. Nothing is struck, because nothing above was wrong
+when it was written: `L28` was the next free Seq when this block was composed,
+and a concurrent session landed `L28 CR-SELECTION-SHADOW` between that reading
+and the register write. The apply script's own guard —
+`assert not any(line.startswith("| L29 ") ...)` in
+`tools/fold_pending/L29_apply_fold.py` — REFUSED and wrote nothing, which is
+the only reason this is a renumbering and not a collision. **The number was
+checked immediately before writing and was still stale, which is the lesson:
+for the Seq table the guard is the check, not the reading.** Carried here
+rather than by editing the text above, per the append-only rule.
+
+*Dated note 2026-10-08, same day — THE ARM MEASUREMENT'S HOLDOUT IS
+`WINDOW-CONTAMINATED` BY THE ESTATE'S OWN RULE, AND THAT IS NOW ON THE
+RECORD.* Recording the look (J4) produced the first five rows the
+`holdout_reservation` store has ever held — CL-59's own complaint was that
+the record *"holds ZERO rows"* — and then scoring those rows through the
+shipped `pit_replay.admissibility` answered a question §4 above did not ask.
+Measured: the earliest registered trial in `data/trials/kc4_pool.jsonl` is
+**2022-01-16** and the reservations are `reserved_on` **2026-10-08**, so all
+five read **`WINDOW-CONTAMINATED`**, not ADMISSIBLE. By CL-59's rule — *"a
+replay counts as forward evidence only if the window was reserved before the
+family touched it"* — the five-arm table in §4 is **pipeline-and-count
+evidence, not forward evidence**, and so was CL-45's original. Nothing about
+the figures changes and nothing is withdrawn: the arms are a PAIRED
+comparison on one window, which is what they were built to be, and a shared
+contamination cancels in a paired comparison in a way it does not in a level.
+What changes is that the footing is now stated rather than assumed, and the
+prerequisite in §4 gains a third option alongside the two it names —
+**reserve a window on new instruments BEFORE any family touches them, and
+decide the pooled-versus-ensemble question on that.** Measured rather than
+reasoned; the one-line reproduction is in the research note's section 10.

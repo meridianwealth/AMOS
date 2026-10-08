@@ -34,18 +34,39 @@ and would not be the same quantity.
 COMMODITY_OR_INFLATION_SHOCK has no basis and the estimator declares itself
 unable to emit it rather than inferring it from breakevens alone.
 
+ONE PANEL, ONE PRODUCER (F33, fault CL-130, 2026-10-08)
+========================================================
+This script used to be the only place the arithmetic lived, it wrote its one
+output through a literal END of 2026-08-21, and nothing read that output. The
+cross-asset loop read a DIFFERENT, producer-less `cross_asset_panel.csv`
+instead. The arithmetic now lives in `adaptive_apex/runtime/cross_asset_panel.py`
+(`compute_rows`), which reproduces the frozen JSON 3,926 of 3,926 rows
+identically; the definition is named `PANEL-I1` and contract-checked there;
+and the live, advancing panel is that module's `refresh`, written under
+`data/loop_state/` and called by the loop itself each poll.
+
+This script keeps two jobs:
+
+* `--frozen` rebuilds the frozen history to a path you name and reports
+  whether it matches `artifacts/cross_asset_panel.json` — it NEVER writes the
+  frozen file (append-only `artifacts/`; CL-131's ruling forbids a live store
+  there).
+* `--refresh --fetched-on YYYY-MM-DD` runs the producer once by hand.
+
 DETERMINISM
 ===========
-No clock. Everything is threaded or read from cached files.
+No clock. `--fetched-on` is required for a refresh; everything else is read
+from cached files.
 
 Usage:
-    python scripts/build_cross_asset_panel.py
+    python scripts/build_cross_asset_panel.py --frozen OUT.json
+    python scripts/build_cross_asset_panel.py --refresh --fetched-on 2026-10-08
 """
 
 from __future__ import annotations
 
+import argparse
 import json
-import math
 import pathlib
 import sys
 
@@ -53,83 +74,58 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-import scripts.rebuild_breadth_pit as rb  # noqa: E402
-from adaptive_apex.data_vendors.fred_adapter import fetch_series  # noqa: E402
+from adaptive_apex.runtime import cross_asset_panel as P  # noqa: E402
 
-OUT = REPO_ROOT / "artifacts" / "cross_asset_panel.json"
-START, END = "2011-01-01", "2026-08-21"
-
-#: Names needed on a date before a cross-sectional statistic is computed from
-#: it. R1 — BASIS: chosen a priori, matching `rebuild_breadth_pit`'s own floor
-#: so the two series are defined on the same days.
-MIN_NAMES = 50
+#: The frozen history's window. END is no longer a producer's limit — the
+#: live panel advances past it through `P.refresh` — it is the date the
+#: frozen file was built through, and `--frozen` rebuilds exactly that.
+START, END = "2011-01-01", P.HISTORY_THROUGH
 
 
 def build() -> dict:
+    """The frozen history, recomputed from the point-in-time price cache."""
+    import scripts.rebuild_breadth_pit as rb
+    from adaptive_apex.data_vendors.fred_adapter import fetch_series
     prices, m = rb.load_prices(), rb.membership()
     dates = sorted({d for s in prices.values() for d in s})
     dates = [d for d in dates if START <= d <= END]
-
     vix = fetch_series("VIXCLS", observation_start=START).observations
     vxv = fetch_series("VXVCLS", observation_start=START).observations
     curve = fetch_series("T10Y2Y", observation_start=START).observations
-
-    # Rolling 200-day MA per name, for the participation column.
-    ma = {}
-    for t, s in prices.items():
-        it = sorted(s.items())
-        ds, vs = [d for d, _ in it], [v for _, v in it]
-        run, per = 0.0, {}
-        for i, v in enumerate(vs):
-            run += v
-            if i >= 200:
-                run -= vs[i - 200]
-            if i >= 199:
-                per[ds[i]] = run / 200
-        ma[t] = (dict(it), per)
-
-    panel = {}
-    for d, prev in zip(dates[1:], dates[:-1]):
-        members = m.members_on(d)
-        rets, below, n = [], 0, 0
-        for t in members:
-            got = ma.get(t)
-            if not got:
-                continue
-            px, mavg = got
-            a, b = px.get(d), px.get(prev)
-            if a and b and b > 0:
-                rets.append(math.log(a / b))
-            if d in px and d in mavg:
-                n += 1
-                if px[d] < mavg[d]:
-                    below += 1
-        if len(rets) < MIN_NAMES or n < MIN_NAMES:
-            continue
-
-        # **rho_proxy: index variance over mean single-name variance.**
-        # Both are measured on the SAME day's cross-section, so this is a
-        # co-movement statistic, not a trailing correlation — it moves the
-        # day the market stops discriminating rather than twenty days later.
-        k = len(rets)
-        index_ret = sum(rets) / k
-        mean_sq = sum(r * r for r in rets) / k
-        rho = (index_ret * index_ret) / mean_sq if mean_sq > 0 else 0.0
-
-        row = {"participation": below / n, "rho_proxy": rho, "names": k}
-        if d in vix:
-            row["vix"] = vix[d]
-        if d in vix and d in vxv and vxv[d] > 0:
-            row["term_ratio"] = vix[d] / vxv[d]
-        if d in curve:
-            row["curve"] = curve[d]
-        panel[d] = row
-    return panel
+    # **rho_proxy is index variance over mean single-name variance**, both on
+    # the SAME day's cross-section: a co-movement statistic that moves the
+    # day the market stops discriminating. The arithmetic is `compute_rows`.
+    return P.compute_rows(prices, m.members_on, dates, vix=vix, vxv=vxv,
+                          curve=curve)
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--frozen", metavar="OUT",
+                    help="rebuild the frozen history to OUT and compare")
+    ap.add_argument("--refresh", action="store_true",
+                    help="run the live producer once")
+    ap.add_argument("--fetched-on", help="the fetch day (required for --refresh)")
+    args = ap.parse_args(argv)
+    if args.refresh:
+        if not args.fetched_on:
+            ap.error("--refresh needs --fetched-on: no clock is read here")
+        res = P.refresh(fetched_on=args.fetched_on)
+        print(f"  built through {res['built_through']}, added {res['added']}, "
+              f"written {res['written']}, refused {res['refused']}, "
+              f"stopped {res.get('stopped')}")
+        return 0 if res["refused"] is None else 1
+    if not args.frozen:
+        ap.error("name --frozen OUT or --refresh; this script never writes "
+                 "artifacts/cross_asset_panel.json")
+    out = pathlib.Path(args.frozen).resolve()
+    if out == P.FROZEN_HISTORY.resolve():
+        ap.error("refusing to overwrite the frozen history")
     panel = build()
-    OUT.write_text(json.dumps(panel), encoding="utf-8")
+    out.write_text(json.dumps(panel), encoding="utf-8")
+    frozen = json.loads(P.FROZEN_HISTORY.read_text(encoding="utf-8"))
+    same = sum(1 for d in frozen if panel.get(d) == frozen[d])
+    print(f"  matches the frozen history on {same} of {len(frozen)} rows")
     ds = sorted(panel)
     print(f"cross-asset panel: {len(panel)} days  {ds[0]} .. {ds[-1]}")
     for col in ("vix", "term_ratio", "participation", "rho_proxy", "curve"):

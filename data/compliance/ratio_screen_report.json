@@ -1,0 +1,3199 @@
+{
+ "measured_on": "2026-09-18",
+ "methodology": "sp_shariah",
+ "provisional": true,
+ "count": 60,
+ "reports": [
+  {
+   "symbol": "MU.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-05-31",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 1129393151 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 6376000000.0,
+     "denominator": 305685647437.0356,
+     "value_pct": 2.0858028675727454,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 30.914197132427255,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1129393151 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 26022000000.0,
+     "denominator": 305685647437.0356,
+     "value_pct": 8.512666596608842,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 24.48733340339116,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1129393151 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 31025000000.0,
+     "denominator": 305685647437.0356,
+     "value_pct": 10.149315239404707,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 38.85068476059529,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1129393151 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Semiconductors & Semiconductor Equipment' / sub-industry 'Semiconductor Materials & Equipment' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "CSCO.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-07-31",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 3942586873 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 29533000000.0,
+     "denominator": 264314386116.39224,
+     "value_pct": 11.173436464784398,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 21.8265635352156,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 3942586873 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 15918000000.0,
+     "denominator": 264314386116.39224,
+     "value_pct": 6.022373671704129,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 26.97762632829587,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 3942586873 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 10862000000.0,
+     "denominator": 264314386116.39224,
+     "value_pct": 4.1095001144647725,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 44.89049988553523,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 3942586873 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Communications Equipment' / sub-industry 'Communications Equipment' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "LRCX.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 1251321000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 4121565000.0,
+     "denominator": 176046943753.875,
+     "value_pct": 2.3411738438141896,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 30.65882615618581,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1251321000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 5579171000.0,
+     "denominator": 176046943753.875,
+     "value_pct": 3.1691382315617145,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 29.830861768438286,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1251321000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 5339682000.0,
+     "denominator": 176046943753.875,
+     "value_pct": 3.0331012206978274,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 45.96689877930217,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1251321000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Semiconductors & Semiconductor Equipment' / sub-industry 'Semiconductor Materials & Equipment' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "PANW.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-07-31",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 818000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 2500000000.0,
+     "denominator": 160991602500.0,
+     "value_pct": 1.5528760265616959,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 31.447123973438305,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 818000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 3071000000.0,
+     "denominator": 160991602500.0,
+     "value_pct": 1.9075529110283873,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 31.092447088971614,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 818000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 4221000000.0,
+     "denominator": 160991602500.0,
+     "value_pct": 2.6218758832467675,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 46.378124116753234,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 818000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Software' / sub-industry 'Systems Software' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "ORCL.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-08-31",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 3023736000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 155931000000.0,
+     "denominator": 485037945320.4,
+     "value_pct": 32.148206445373496,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 0.8517935546265036,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 3023736000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 37077000000.0,
+     "denominator": 485037945320.4,
+     "value_pct": 7.644144207214172,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 25.355855792785828,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 3023736000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 11394000000.0,
+     "denominator": 485037945320.4,
+     "value_pct": 2.349094562585923,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 46.650905437414075,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 3023736000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Software' / sub-industry 'Systems Software' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "GEV.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "31 of 36 month-ends available; average over what exists: mean(adjusted month-end close) x current shares outstanding 266333581 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 3960000000.0,
+     "denominator": 144641955834.32935,
+     "value_pct": 2.7377948377134245,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 30.262205162286577,
+     "basis": "shortLongTermDebtTotal / 31 of 36 month-ends available; average over what exists: mean(adjusted month-end close) x current shares outstanding 266333581 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 13120000000.0,
+     "denominator": 144641955834.32935,
+     "value_pct": 9.070673805757608,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 23.929326194242392,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 31 of 36 month-ends available; average over what exists: mean(adjusted month-end close) x current shares outstanding 266333581 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 20622000000.0,
+     "denominator": 144641955834.32935,
+     "value_pct": 14.257274026092484,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 34.74272597390752,
+     "basis": "netReceivables / 31 of 36 month-ends available; average over what exists: mean(adjusted month-end close) x current shares outstanding 266333581 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Industrials' / industry 'Electrical Equipment' / sub-industry 'Heavy Electrical Equipment' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "KLAC.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 1306546783 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 6151713000.0,
+     "denominator": 135112035236.13689,
+     "value_pct": 4.553045914265579,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 28.446954085734422,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1306546783 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 4902408000.0,
+     "denominator": 135112035236.13689,
+     "value_pct": 3.628402156352692,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 29.371597843647308,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1306546783 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 2889208000.0,
+     "denominator": 135112035236.13689,
+     "value_pct": 2.1383794529854407,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 46.86162054701456,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1306546783 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Semiconductors & Semiconductor Equipment' / sub-industry 'Semiconductor Materials & Equipment' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "CRWD.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-07-31",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 1023934842 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 820179000.0,
+     "denominator": 111095474094.1136,
+     "value_pct": 0.7382649983609523,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 32.261735001639046,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1023934842 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 5013847000.0,
+     "denominator": 111095474094.1136,
+     "value_pct": 4.513097442432769,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 28.48690255756723,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1023934842 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 1038575000.0,
+     "denominator": 111095474094.1136,
+     "value_pct": 0.9348490642563709,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 48.06515093574363,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1023934842 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Software' / sub-industry 'Application Software' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "AAPL.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 14594180000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 84307000000.0,
+     "denominator": 3430395372917.055,
+     "value_pct": 2.4576467384956007,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 30.5423532615044,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 14594180000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 62399000000.0,
+     "denominator": 3430395372917.055,
+     "value_pct": 1.8190031531828552,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 31.180996846817145,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 14594180000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 58907000000.0,
+     "denominator": 3430395372917.055,
+     "value_pct": 1.717207306920663,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 47.28279269307934,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 14594180000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Technology Hardware, Storage & Peripherals' / sub-industry 'Technology Hardware, Storage & Peripherals' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "MSFT.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 7425545491 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 128808300000.0,
+     "denominator": 3178306382225.364,
+     "value_pct": 4.052733893760485,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 28.947266106239514,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 7425545491 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 76843000000.0,
+     "denominator": 3178306382225.364,
+     "value_pct": 2.4177341879229597,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 30.58226581207704,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 7425545491 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 80876000000.0,
+     "denominator": 3178306382225.364,
+     "value_pct": 2.5446256676920123,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 46.45537433230799,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 7425545491 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Software' / sub-industry 'Systems Software' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "GOOGL.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 5867155790 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 112756000000.0,
+     "denominator": 1310590934731.4795,
+     "value_pct": 8.603447270379755,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 24.396552729620247,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 5867155790 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 242474000000.0,
+     "denominator": 1310590934731.4795,
+     "value_pct": 18.501119882206364,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 14.498880117793636,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 5867155790 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 69175000000.0,
+     "denominator": 1310590934731.4795,
+     "value_pct": 5.278153401402316,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 43.721846598597686,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 5867155790 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Communication Services' / industry 'Interactive Media & Services' / sub-industry 'Interactive Media & Services' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "META.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 2205128509 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 112318000000.0,
+     "denominator": 1261324061847.5532,
+     "value_pct": 8.904769471810413,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 24.09523052818959,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2205128509 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 90260000000.0,
+     "denominator": 1261324061847.5532,
+     "value_pct": 7.155972262020405,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 25.844027737979594,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2205128509 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 21752000000.0,
+     "denominator": 1261324061847.5532,
+     "value_pct": 1.724536989180898,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 47.2754630108191,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2205128509 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Communication Services' / industry 'Interactive Media & Services' / sub-industry 'Interactive Media & Services' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "ADBE.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-08-31",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 397500000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 6762000000.0,
+     "denominator": 163273014583.3333,
+     "value_pct": 4.141529460490684,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 28.858470539509316,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 397500000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 5639000000.0,
+     "denominator": 163273014583.3333,
+     "value_pct": 3.4537244347392733,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 29.54627556526073,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 397500000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 2081000000.0,
+     "denominator": 163273014583.3333,
+     "value_pct": 1.2745523228750537,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 47.72544767712495,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 397500000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Software' / sub-industry 'Application Software' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "CRM.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-07-31",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 823000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 41743000000.0,
+     "denominator": 206294252186.11108,
+     "value_pct": 20.234688828044032,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 12.765311171955968,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 823000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 11403000000.0,
+     "denominator": 206294252186.11108,
+     "value_pct": 5.5275413052771984,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 27.472458694722803,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 823000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 6320000000.0,
+     "denominator": 206294252186.11108,
+     "value_pct": 3.063585113509769,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 45.93641488649023,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 823000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Software' / sub-industry 'Application Software' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "NVDA.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-07-31",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 24147000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 38860000000.0,
+     "denominator": 3416614702250.0,
+     "value_pct": 1.137383152229863,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 31.862616847770138,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 24147000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 99369000000.0,
+     "denominator": 3416614702250.0,
+     "value_pct": 2.9084052098283393,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 30.091594790171662,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 24147000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 63059000000.0,
+     "denominator": 3416614702250.0,
+     "value_pct": 1.8456573390752171,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 47.15434266092478,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 24147000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Semiconductors & Semiconductor Equipment' / sub-industry 'Semiconductors' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "AMD.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 1632475042 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 4276000000.0,
+     "denominator": 348956504582.05164,
+     "value_pct": 1.2253676156922204,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 31.77463238430778,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1632475042 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 13111000000.0,
+     "denominator": 348956504582.05164,
+     "value_pct": 3.757201779546469,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 29.24279822045353,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1632475042 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 7281000000.0,
+     "denominator": 348956504582.05164,
+     "value_pct": 2.086506456935233,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 46.91349354306477,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1632475042 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Semiconductors & Semiconductor Equipment' / sub-industry 'Semiconductors' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "QCOM.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 1068060487 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 15270000000.0,
+     "denominator": 169789545950.04315,
+     "value_pct": 8.993486562766863,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 24.00651343723314,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1068060487 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 8304000000.0,
+     "denominator": 169789545950.04315,
+     "value_pct": 4.890760472640212,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 28.10923952735979,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1068060487 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 4668000000.0,
+     "denominator": 169789545950.04315,
+     "value_pct": 2.7492858726257836,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 46.250714127374216,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1068060487 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Semiconductors & Semiconductor Equipment' / sub-industry 'Semiconductors' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "TXN.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 913247686 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 14052000000.0,
+     "denominator": 177379981359.02014,
+     "value_pct": 7.921976252527905,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 25.078023747472095,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 913247686 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 7001000000.0,
+     "denominator": 177379981359.02014,
+     "value_pct": 3.946894089378584,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 29.053105910621415,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 913247686 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 2520000000.0,
+     "denominator": 177379981359.02014,
+     "value_pct": 1.420678918045141,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 47.57932108195486,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 913247686 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Semiconductors & Semiconductor Equipment' / sub-industry 'Semiconductors' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "AVGO.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-07-31",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 4773629865 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 59419000000.0,
+     "denominator": 1157207797795.9897,
+     "value_pct": 5.134687142030068,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 27.865312857969933,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 4773629865 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 23975000000.0,
+     "denominator": 1157207797795.9897,
+     "value_pct": 2.0717973077663863,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 30.928202692233615,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 4773629865 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 13707000000.0,
+     "denominator": 1157207797795.9897,
+     "value_pct": 1.1844890801899417,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 47.81551091981006,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 4773629865 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Semiconductors & Semiconductor Equipment' / sub-industry 'Semiconductors' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "AMAT.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-07-31",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 793597443 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 7346000000.0,
+     "denominator": 197809263735.75864,
+     "value_pct": 3.7136784502737314,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 29.286321549726267,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 793597443 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 9233000000.0,
+     "denominator": 197809263735.75864,
+     "value_pct": 4.667627706422184,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 28.332372293577816,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 793597443 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 7691000000.0,
+     "denominator": 197809263735.75864,
+     "value_pct": 3.8880888866124788,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 45.11191111338752,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 793597443 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Semiconductors & Semiconductor Equipment' / sub-industry 'Semiconductor Materials & Equipment' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "JNJ.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 2409898597 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 49036000000.0,
+     "denominator": 428594447424.12024,
+     "value_pct": 11.441118823332749,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 21.55888117666725,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2409898597 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 20758000000.0,
+     "denominator": 428594447424.12024,
+     "value_pct": 4.8432731979513255,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 28.156726802048674,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2409898597 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 19046000000.0,
+     "denominator": 428594447424.12024,
+     "value_pct": 4.443827985749154,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 44.55617201425085,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2409898597 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Health Care' / industry 'Pharmaceuticals' / sub-industry 'Pharmaceuticals' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "LLY.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 891741406 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 54908000000.0,
+     "denominator": 770570273388.2651,
+     "value_pct": 7.125631742652711,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 25.87436825734729,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 891741406 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 8950000000.0,
+     "denominator": 770570273388.2651,
+     "value_pct": 1.1614774549563227,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 31.838522545043677,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 891741406 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 23475000000.0,
+     "denominator": 770570273388.2651,
+     "value_pct": 3.046445056435718,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 45.953554943564285,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 891741406 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Health Care' / industry 'Pharmaceuticals' / sub-industry 'Pharmaceuticals' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "MRK.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 2467171638 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 53906000000.0,
+     "denominator": 256441993685.74097,
+     "value_pct": 21.0207381502655,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 11.979261849734499,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2467171638 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 7141000000.0,
+     "denominator": 256441993685.74097,
+     "value_pct": 2.7846453294818008,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 30.2153546705182,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2467171638 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 12564000000.0,
+     "denominator": 256441993685.74097,
+     "value_pct": 4.899353580676284,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 44.100646419323716,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2467171638 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Health Care' / industry 'Pharmaceuticals' / sub-industry 'Pharmaceuticals' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "ABBV.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 1767117285 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 70822000000.0,
+     "denominator": 339370348800.5368,
+     "value_pct": 20.868646966451767,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 12.131353033548233,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1767117285 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 6569000000.0,
+     "denominator": 339370348800.5368,
+     "value_pct": 1.9356434712747683,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 31.06435652872523,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1767117285 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 13824000000.0,
+     "denominator": 339370348800.5368,
+     "value_pct": 4.073425992830324,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 44.92657400716968,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1767117285 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Health Care' / industry 'Biotechnology' / sub-industry 'Biotechnology' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "TMO.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 369747286 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 42549000000.0,
+     "denominator": 196702749153.85376,
+     "value_pct": 21.631116078972397,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 11.368883921027603,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 369747286 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 4064000000.0,
+     "denominator": 196702749153.85376,
+     "value_pct": 2.0660616170754618,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 30.933938382924538,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 369747286 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 9451000000.0,
+     "denominator": 196702749153.85376,
+     "value_pct": 4.80471169856796,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 44.19528830143204,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 369747286 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Health Care' / industry 'Life Sciences Tools & Services' / sub-industry 'Life Sciences Tools & Services' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "ISRG.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 358278038 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": null,
+     "denominator": 163983808231.76138,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "shortTermDebt + longTermDebt (shortLongTermDebtTotal absent); UNMEASURED — numerator absent"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 5216200000.0,
+     "denominator": 163983808231.76138,
+     "value_pct": 3.180923809640917,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 29.819076190359084,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 358278038 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 1774700000.0,
+     "denominator": 163983808231.76138,
+     "value_pct": 1.0822409963133575,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 47.91775900368664,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 358278038 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Health Care' / industry 'Health Care Equipment & Supplies' / sub-industry 'Health Care Equipment' not on the exclusion list"
+   },
+   "all_within": null,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "AMGN.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 540632005 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 57304000000.0,
+     "denominator": 163786892751.7502,
+     "value_pct": 34.986926632068766,
+     "threshold_pct": 33.0,
+     "within": false,
+     "headroom_pct": -1.9869266320687657,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 540632005 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 13989000000.0,
+     "denominator": 163786892751.7502,
+     "value_pct": 8.540976487784622,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 24.459023512215378,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 540632005 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 10227000000.0,
+     "denominator": 163786892751.7502,
+     "value_pct": 6.244089394565253,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 42.75591060543475,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 540632005 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Health Care' / industry 'Biotechnology' / sub-industry 'Biotechnology' not on the exclusion list"
+   },
+   "all_within": false,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "PG.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 2324433060 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 35026000000.0,
+     "denominator": 353076132469.3395,
+     "value_pct": 9.920240078261761,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 23.079759921738237,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2324433060 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 9942000000.0,
+     "denominator": 353076132469.3395,
+     "value_pct": 2.8158232986375387,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 30.18417670136246,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2324433060 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 6056000000.0,
+     "denominator": 353076132469.3395,
+     "value_pct": 1.7152108123666197,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 47.28478918763338,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2324433060 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Consumer Staples' / industry 'Household Products' / sub-industry 'Household Products' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "KO.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 4302549243 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 43543000000.0,
+     "denominator": 289377797395.1212,
+     "value_pct": 15.047111558647213,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 17.952888441352787,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 4302549243 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 16371000000.0,
+     "denominator": 289377797395.1212,
+     "value_pct": 5.657310321443482,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 27.342689678556518,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 4302549243 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 3732000000.0,
+     "denominator": 289377797395.1212,
+     "value_pct": 1.2896635587091243,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 47.71033644129088,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 4302549243 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Consumer Staples' / industry 'Beverages' / sub-industry 'Soft Drinks & Non-alcoholic Beverages' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "PEP.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 1366000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 53214000000.0,
+     "denominator": 199005861777.77777,
+     "value_pct": 26.73991586208754,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 6.260084137912461,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1366000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 10716000000.0,
+     "denominator": 199005861777.77777,
+     "value_pct": 5.384766008534034,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 27.615233991465967,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1366000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 13496000000.0,
+     "denominator": 199005861777.77777,
+     "value_pct": 6.781709784544169,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 42.21829021545583,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1366000000 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Consumer Staples' / industry 'Beverages' / sub-industry 'Soft Drinks & Non-alcoholic Beverages' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "CL.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 797172829 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 7857000000.0,
+     "denominator": 68812100318.89404,
+     "value_pct": 11.418049970264704,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 21.581950029735296,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 797172829 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 1370000000.0,
+     "denominator": 68812100318.89404,
+     "value_pct": 1.9909289117045494,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 31.00907108829545,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 797172829 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 1962000000.0,
+     "denominator": 68812100318.89404,
+     "value_pct": 2.8512427188060774,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 46.14875728119392,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 797172829 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Consumer Staples' / industry 'Household Products' / sub-industry 'Household Products' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "COST.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-05-31",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 443478804 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 5670000000.0,
+     "denominator": 389244283085.9909,
+     "value_pct": 1.4566687929357198,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 31.54333120706428,
+     "basis": "shortTermDebt + longTermDebt (shortLongTermDebtTotal absent) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 443478804 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 19996000000.0,
+     "denominator": 389244283085.9909,
+     "value_pct": 5.137133894804701,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 27.862866105195298,
+     "basis": "cash + shortTermInvestments (cashAndShortTermInvestments absent) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 443478804 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 3750000000.0,
+     "denominator": 389244283085.9909,
+     "value_pct": 0.963405286333148,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 48.03659471366685,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 443478804 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Consumer Staples' / industry 'Consumer Staples Distribution & Retail' / sub-industry 'Consumer Staples Merchandise Retail' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "HD.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-07-31",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 997689626 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 62567000000.0,
+     "denominator": 346339938892.57117,
+     "value_pct": 18.06519923750614,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 14.934800762493861,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 997689626 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 2085000000.0,
+     "denominator": 346339938892.57117,
+     "value_pct": 0.6020096921731952,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 32.3979903078268,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 997689626 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 6963000000.0,
+     "denominator": 346339938892.57117,
+     "value_pct": 2.0104525115596923,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 46.98954748844031,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 997689626 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Consumer Discretionary' / industry 'Specialty Retail' / sub-industry 'Home Improvement Retail' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "NKE.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-05-31",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 1199499281 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 11033000000.0,
+     "denominator": 82939531054.09756,
+     "value_pct": 13.302462480531378,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 19.69753751946862,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1199499281 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 9027000000.0,
+     "denominator": 82939531054.09756,
+     "value_pct": 10.883832938616582,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 22.11616706138342,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1199499281 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 5931000000.0,
+     "denominator": 82939531054.09756,
+     "value_pct": 7.150992927765032,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 41.84900707223497,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1199499281 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Consumer Discretionary' / industry 'Textiles, Apparel & Luxury Goods' / sub-industry 'Footwear' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "TJX.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-07-31",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 1099974061 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 14317000000.0,
+     "denominator": 136269140740.67146,
+     "value_pct": 10.506413940956838,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 22.49358605904316,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1099974061 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 6004000000.0,
+     "denominator": 136269140740.67146,
+     "value_pct": 4.405986540581466,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 28.594013459418534,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1099974061 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 1463000000.0,
+     "denominator": 136269140740.67146,
+     "value_pct": 1.0736106443821927,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 47.92638935561781,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1099974061 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Consumer Discretionary' / industry 'Specialty Retail' / sub-industry 'Apparel Retail' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "TSLA.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 3949547394 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 9342000000.0,
+     "denominator": 1243519385386.8933,
+     "value_pct": 0.7512548746550859,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 32.24874512534491,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 3949547394 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 43524000000.0,
+     "denominator": 1243519385386.8933,
+     "value_pct": 3.500066063421961,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 29.49993393657804,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 3949547394 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 4087000000.0,
+     "denominator": 1243519385386.8933,
+     "value_pct": 0.32866395554649286,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 48.671336044453504,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 3949547394 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Consumer Discretionary' / industry 'Automobiles' / sub-industry 'Automobile Manufacturers' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "XOM.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 4111911960 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 42368000000.0,
+     "denominator": 482062077430.5353,
+     "value_pct": 8.788909558251902,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 24.211090441748098,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 4111911960 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 10588000000.0,
+     "denominator": 482062077430.5353,
+     "value_pct": 2.196397620911328,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 30.803602379088673,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 4111911960 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 60558000000.0,
+     "denominator": 482062077430.5353,
+     "value_pct": 12.562282501619588,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 36.43771749838041,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 4111911960 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Energy' / industry 'Oil, Gas & Consumable Fuels' / sub-industry 'Integrated Oil & Gas' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "CVX.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 1961603274 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 37075000000.0,
+     "denominator": 300595202986.28674,
+     "value_pct": 12.333862826710304,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 20.666137173289698,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1961603274 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 8531000000.0,
+     "denominator": 300595202986.28674,
+     "value_pct": 2.8380359750415534,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 30.161964024958447,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1961603274 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 25256000000.0,
+     "denominator": 300595202986.28674,
+     "value_pct": 8.401997020941211,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 40.59800297905879,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1961603274 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Energy' / industry 'Oil, Gas & Consumable Fuels' / sub-industry 'Integrated Oil & Gas' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "COP.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 1201337479 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 23290000000.0,
+     "denominator": 125016847710.23116,
+     "value_pct": 18.62948908612898,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 14.37051091387102,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1201337479 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 7692000000.0,
+     "denominator": 125016847710.23116,
+     "value_pct": 6.152770719214431,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 26.84722928078557,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1201337479 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 6957000000.0,
+     "denominator": 125016847710.23116,
+     "value_pct": 5.564849960163131,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 43.43515003983687,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1201337479 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Energy' / industry 'Oil, Gas & Consumable Fuels' / sub-industry 'Oil & Gas Exploration & Production' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "LIN.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 460980163 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 28013000000.0,
+     "denominator": 206266773763.27426,
+     "value_pct": 13.580956103065644,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 19.419043896934355,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 460980163 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 4898000000.0,
+     "denominator": 206266773763.27426,
+     "value_pct": 2.3745947593194416,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 30.625405240680557,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 460980163 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 6064000000.0,
+     "denominator": 206266773763.27426,
+     "value_pct": 2.9398821193370956,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 46.0601178806629,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 460980163 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Materials' / industry 'Chemicals' / sub-industry 'Industrial Gases' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "FCX.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 1436017523 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 10359000000.0,
+     "denominator": 67869127983.964584,
+     "value_pct": 15.263198906058609,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 17.73680109394139,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1436017523 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 4080000000.0,
+     "denominator": 67869127983.964584,
+     "value_pct": 6.011569797926357,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 26.988430202073644,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1436017523 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 716000000.0,
+     "denominator": 67869127983.964584,
+     "value_pct": 1.0549715625772724,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 47.94502843742273,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1436017523 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Materials' / industry 'Metals & Mining' / sub-industry 'Copper' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "CAT.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 459674889 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 45146000000.0,
+     "denominator": 221057744778.20312,
+     "value_pct": 20.4227180754499,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 12.5772819245501,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 459674889 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 6713000000.0,
+     "denominator": 221057744778.20312,
+     "value_pct": 3.0367630895427102,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 29.96323691045729,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 459674889 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 24032000000.0,
+     "denominator": 221057744778.20312,
+     "value_pct": 10.871367580499092,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 38.12863241950091,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 459674889 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Industrials' / industry 'Machinery' / sub-industry 'Construction Machinery & Heavy Transportation Equipment' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "DE.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-07-31",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 269625412 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 64180000000.0,
+     "denominator": 126074471445.49336,
+     "value_pct": 50.9064200421791,
+     "threshold_pct": 33.0,
+     "within": false,
+     "headroom_pct": -17.9064200421791,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 269625412 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 10278000000.0,
+     "denominator": 126074471445.49336,
+     "value_pct": 8.152324481045758,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 24.84767551895424,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 269625412 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 10189000000.0,
+     "denominator": 126074471445.49336,
+     "value_pct": 8.08173128404118,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 40.91826871595882,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 269625412 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Industrials' / industry 'Machinery' / sub-industry 'Agricultural & Farm Machinery' not on the exclusion list"
+   },
+   "all_within": false,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "HON.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 316940010 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 33988000000.0,
+     "denominator": 66016013978.80717,
+     "value_pct": 51.48447770704699,
+     "threshold_pct": 33.0,
+     "within": false,
+     "headroom_pct": -18.48447770704699,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 316940010 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 9196000000.0,
+     "denominator": 66016013978.80717,
+     "value_pct": 13.929953424561731,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 19.07004657543827,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 316940010 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 8337000000.0,
+     "denominator": 66016013978.80717,
+     "value_pct": 12.628753990927702,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 36.371246009072294,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 316940010 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Industrials' / industry 'Industrial Conglomerates' / sub-industry 'Industrial Conglomerates' not on the exclusion list"
+   },
+   "all_within": false,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "ASML.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "CURRENCY MISMATCH: balance sheet in EUR, market cap in USD — no silent FX conversion; UNMEASURED until an FX-at-date conversion with its own basis exists (filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 1984400000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "shortLongTermDebtTotal; UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 7581500000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing); UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 8657900000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 49.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "netReceivables; UNMEASURED — denominator absent or zero"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Semiconductors & Semiconductor Equipment' / sub-industry 'Semiconductor Materials & Equipment' not on the exclusion list"
+   },
+   "all_within": null,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "currency mismatch: ratios UNMEASURED",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "SAP.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "CURRENCY MISMATCH: balance sheet in EUR, market cap in USD — no silent FX conversion; UNMEASURED until an FX-at-date conversion with its own basis exists (filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 9939000000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "shortLongTermDebtTotal; UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 11625000000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing); UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 7756000000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 49.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "netReceivables; UNMEASURED — denominator absent or zero"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Software' / sub-industry 'Application Software' not on the exclusion list"
+   },
+   "all_within": null,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "currency mismatch: ratios UNMEASURED",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "NVO.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "CURRENCY MISMATCH: balance sheet in DKK, market cap in USD — no silent FX conversion; UNMEASURED until an FX-at-date conversion with its own basis exists (filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 140127000000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "shortLongTermDebtTotal; UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 44982000000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing); UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 108512000000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 49.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "netReceivables; UNMEASURED — denominator absent or zero"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Health Care' / industry 'Pharmaceuticals' / sub-industry 'Pharmaceuticals' not on the exclusion list"
+   },
+   "all_within": null,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "currency mismatch: ratios UNMEASURED",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "AZN.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 1550895914 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 32201350000.0,
+     "denominator": 237675302861.67206,
+     "value_pct": 13.548462802944785,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 19.451537197055217,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1550895914 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 4962198000.0,
+     "denominator": 237675302861.67206,
+     "value_pct": 2.0878054809455815,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 30.912194519054417,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1550895914 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 15970328000.0,
+     "denominator": 237675302861.67206,
+     "value_pct": 6.719388934278457,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 42.280611065721544,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1550895914 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Health Care' / industry 'Pharmaceuticals' / sub-industry 'Pharmaceuticals' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "NVS.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 1900714840 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 49014196000.0,
+     "denominator": 221366019953.48123,
+     "value_pct": 22.141698174950267,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 10.858301825049733,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1900714840 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 7690031000.0,
+     "denominator": 221366019953.48123,
+     "value_pct": 3.4738985692637083,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 29.52610143073629,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1900714840 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 9854039000.0,
+     "denominator": 221366019953.48123,
+     "value_pct": 4.451468659042959,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 44.54853134095704,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 1900714840 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Health Care' / industry 'Pharmaceuticals' / sub-industry 'Pharmaceuticals' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "SIEGY.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "CURRENCY MISMATCH: balance sheet in EUR, market cap in USD — no silent FX conversion; UNMEASURED until an FX-at-date conversion with its own basis exists (filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 49903391000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "shortLongTermDebtTotal; UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 10925488000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing); UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 28577198000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 49.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "netReceivables; UNMEASURED — denominator absent or zero"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Industrials' / industry 'Industrial Conglomerates' / sub-industry 'Industrial Conglomerates' not on the exclusion list"
+   },
+   "all_within": null,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "currency mismatch: ratios UNMEASURED",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "TTE.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 2209035038 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 62639988000.0,
+     "denominator": 139344334782.8459,
+     "value_pct": 44.95337976790955,
+     "threshold_pct": 33.0,
+     "within": false,
+     "headroom_pct": -11.953379767909553,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2209035038 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 31682600000.0,
+     "denominator": 139344334782.8459,
+     "value_pct": 22.7369128779969,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 10.2630871220031,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2209035038 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 21161024000.0,
+     "denominator": 139344334782.8459,
+     "value_pct": 15.186138735368987,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 33.813861264631015,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2209035038 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Energy' / industry 'Oil, Gas & Consumable Fuels' / sub-industry 'Integrated Oil & Gas' not on the exclusion list"
+   },
+   "all_within": false,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "SHEL.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 2856675652 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 73076000000.0,
+     "denominator": 199208911736.07513,
+     "value_pct": 36.68309784093184,
+     "threshold_pct": 33.0,
+     "within": false,
+     "headroom_pct": -3.6830978409318433,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2856675652 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 31374000000.0,
+     "denominator": 199208911736.07513,
+     "value_pct": 15.749295413834853,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 17.25070458616515,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2856675652 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 52938000000.0,
+     "denominator": 199208911736.07513,
+     "value_pct": 26.574112341989846,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 22.425887658010154,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 2856675652 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Energy' / industry 'Oil, Gas & Consumable Fuels' / sub-industry 'Oil & Gas Exploration & Production' not on the exclusion list"
+   },
+   "all_within": false,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "UL.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "CURRENCY MISMATCH: balance sheet in EUR, market cap in USD — no silent FX conversion; UNMEASURED until an FX-at-date conversion with its own basis exists (filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 32096745000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "shortLongTermDebtTotal; UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 5871000000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing); UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 10201000000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 49.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "netReceivables; UNMEASURED — denominator absent or zero"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Consumer Staples' / industry 'Personal Care Products' / sub-industry 'Personal Care Products' not on the exclusion list"
+   },
+   "all_within": null,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "currency mismatch: ratios UNMEASURED",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "LRLCY.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "CURRENCY MISMATCH: balance sheet in EUR, market cap in USD — no silent FX conversion; UNMEASURED until an FX-at-date conversion with its own basis exists (filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 16705701000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "shortLongTermDebtTotal; UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 4047129000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing); UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 6743915000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 49.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "netReceivables; UNMEASURED — denominator absent or zero"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Consumer Staples' / industry 'Personal Care Products' / sub-industry 'Personal Care Products' not on the exclusion list"
+   },
+   "all_within": null,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "currency mismatch: ratios UNMEASURED",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "TM.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "CURRENCY MISMATCH: balance sheet in JPY, market cap in USD — no silent FX conversion; UNMEASURED until an FX-at-date conversion with its own basis exists (filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 43662986494000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "shortLongTermDebtTotal; UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 10274799320000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing); UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 21207797292000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 49.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "netReceivables; UNMEASURED — denominator absent or zero"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Consumer Discretionary' / industry 'Automobiles' / sub-industry 'Automobile Manufacturers' not on the exclusion list"
+   },
+   "all_within": null,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "currency mismatch: ratios UNMEASURED",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "SONY.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "CURRENCY MISMATCH: balance sheet in JPY, market cap in USD — no silent FX conversion; UNMEASURED until an FX-at-date conversion with its own basis exists (filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 1870598000000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "shortLongTermDebtTotal; UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 2201889000000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing); UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 1852291000000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 49.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "netReceivables; UNMEASURED — denominator absent or zero"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Consumer Discretionary' / industry 'Household Durables' / sub-industry 'Consumer Electronics' not on the exclusion list"
+   },
+   "all_within": null,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "currency mismatch: ratios UNMEASURED",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "NTDOY.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "CURRENCY MISMATCH: balance sheet in JPY, market cap in USD — no silent FX conversion; UNMEASURED until an FX-at-date conversion with its own basis exists (filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 69596466000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "shortLongTermDebtTotal; UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 1954915751000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing); UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 172691304000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 49.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "netReceivables; UNMEASURED — denominator absent or zero"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Communication Services' / industry 'Entertainment' / sub-industry 'Interactive Home Entertainment' not on the exclusion list"
+   },
+   "all_within": null,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "currency mismatch: ratios UNMEASURED",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "TSM.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "CURRENCY MISMATCH: balance sheet in TWD, market cap in USD — no silent FX conversion; UNMEASURED until an FX-at-date conversion with its own basis exists (filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 1068558503000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "shortLongTermDebtTotal; UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 3518013000000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing); UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 440923000000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 49.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "netReceivables; UNMEASURED — denominator absent or zero"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'Semiconductors & Semiconductor Equipment' / sub-industry 'Semiconductors' not on the exclusion list"
+   },
+   "all_within": null,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "currency mismatch: ratios UNMEASURED",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "INFY.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "36 month-ends: mean(adjusted month-end close) x current shares outstanding 4050299443 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 923000000.0,
+     "denominator": 67340109776.84121,
+     "value_pct": 1.3706541362328264,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 31.629345863767174,
+     "basis": "shortLongTermDebtTotal / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 4050299443 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 3124000000.0,
+     "denominator": 67340109776.84121,
+     "value_pct": 4.639137076480336,
+     "threshold_pct": 33.0,
+     "within": true,
+     "headroom_pct": 28.360862923519665,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing) / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 4050299443 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 5328000000.0,
+     "denominator": 67340109776.84121,
+     "value_pct": 7.912075013920368,
+     "threshold_pct": 49.0,
+     "within": true,
+     "headroom_pct": 41.087924986079635,
+     "basis": "netReceivables / 36 month-ends: mean(adjusted month-end close) x current shares outstanding 4050299443 — adjusted closes are split-comparable to today's count; buybacks/issuance and the dividend adjustment bias this (exact form: unadjusted close x shares-at-date, filed)"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'IT Services' / sub-industry 'IT Consulting & Other Services' not on the exclusion list"
+   },
+   "all_within": true,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  },
+  {
+   "symbol": "WIT.US",
+   "methodology": "sp_shariah",
+   "provisional": true,
+   "as_of_balance_sheet": "2026-06-30",
+   "mcap_basis": "CURRENCY MISMATCH: balance sheet in INR, market cap in USD — no silent FX conversion; UNMEASURED until an FX-at-date conversion with its own basis exists (filed)",
+   "lines": [
+    {
+     "name": "debt_to_mcap",
+     "numerator": 214156933000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "shortLongTermDebtTotal; UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "cash_interest_to_mcap",
+     "numerator": 398207198000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 33.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "cashAndShortTermInvestments (longTermInvestments excluded: may be equity stakes, not interest-bearing); UNMEASURED — denominator absent or zero"
+    },
+    {
+     "name": "receivables_to_mcap",
+     "numerator": 250570917000.0,
+     "denominator": null,
+     "value_pct": null,
+     "threshold_pct": 49.0,
+     "within": null,
+     "headroom_pct": null,
+     "basis": "netReceivables; UNMEASURED — denominator absent or zero"
+    }
+   ],
+   "impure_income": {
+    "not_applicable": "impermissible income share is not a statement line in any fundamentals feed; the 5% test remains the certifying board's (threshold 5.0% under S&P Shariah Indices Methodology)"
+   },
+   "exclusion": {
+    "excluded": false,
+    "category": null,
+    "basis": "GICS sector 'Information Technology' / industry 'IT Services' / sub-industry 'IT Consulting & Other Services' not on the exclusion list"
+   },
+   "all_within": null,
+   "notes": [
+    "PROVISIONAL: the screening basis (standard, ratios, thresholds) is DR02 item 5, open, reserved for the Sharia authority on appointment; default = S&P because S&P's board is the one deferred to via SPUS/SPWO",
+    "S&P Dow Jones Indices, S&P Shariah methodology (cited from knowledge, not fetched)",
+    "currency mismatch: ratios UNMEASURED",
+    "gates NOTHING: the certified-index verdict remains the screen (item 8 step 4 vocabulary unchanged)"
+   ]
+  }
+ ]
+}

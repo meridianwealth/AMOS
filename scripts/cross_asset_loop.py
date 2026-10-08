@@ -83,6 +83,38 @@ Repointing this loop at the JSON is NOT the fix and was not done: the
 parameter set is fitted on the CSV's definitions, so switching inputs would
 silently change what every call means. Logged as its own fault.
 
+ONE PANEL, PRODUCED, CONTRACT-CHECKED, FIT PINNED (F33 / CL-130, 2026-10-08)
+==========================================================================
+*Supersedes the two sections above where they disagree; they are left as
+written so the reasoning that was overturned stays readable.*
+
+The paragraph above was right that switching inputs changes what every call
+means, and the F33 measurement showed the meaning it would have preserved was
+not the estimator's: `runtime/cross_asset_regime.py` scales its logistics in
+VIX points, inverts the term structure at a structural 1.0 and reads
+`participation` as the share BELOW the 200-day MA — the JSON's definitions.
+Fed the CSV, its `together` term ranged 0.487..0.501 (dead) and it declared
+DISLOCATION on 33.1% of held-out days, against 1.0% on its own definition,
+which fires on every named stress episode in its span. So:
+
+* the panel is `runtime/cross_asset_panel.py`'s `PANEL-I1`, read through
+  `load`, which REFUSES a panel with no identity, another identity, or values
+  outside the declared units — the retired CSV fails on all three;
+* it is PRODUCED: `refresh` runs before the sweep and at every poll, extending
+  the frozen history through the newest day FRED publishes, after the live
+  series reproduce the frozen history's last 60 days within tolerance;
+* the fit is PINNED to `FIT_SPAN_END` / `EFFECTIVE_FROM` (the old 60% rule
+  applied once to the frozen history), so a growing panel never folds an
+  already-scored held-out day into a refit; the fragility monitor's 40% is
+  likewise taken over the sweep through `HISTORY_THROUGH` only;
+* every row carries `panel_definition`, and the restart guard and the scorer
+  key on it: the 2,7xx rows written on the retired CSV stay on the log
+  untouched and are scored apart, never shadowed by or mixed with a call on
+  another definition.
+
+`scripts/mc_f11_regime_modules.py` still reads the retired CSV and the frozen
+`artifacts/` call log, deliberately: its measurement is of THAT record.
+
 DETERMINISM
 ===========
 The clock is read at the edge and threaded into the record, never inside a
@@ -90,7 +122,6 @@ decision.
 """
 from __future__ import annotations
 
-import csv
 import json
 import pathlib
 import sys
@@ -101,12 +132,20 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
 
+from adaptive_apex.runtime import cross_asset_panel as CP  # noqa: E402
 from adaptive_apex.runtime import cross_asset_regime as C  # noqa: E402
 from adaptive_apex.runtime import regime_exit as RX  # noqa: E402
 from adaptive_apex.runtime import regime_forecast as RF  # noqa: E402
 from adaptive_apex.runtime.parameter_store import ParameterStore  # noqa: E402
 
-PANEL = REPO / "artifacts" / "cross_asset_panel.csv"
+#: F33 / CL-130: the ONE panel, produced and contract-checked
+#: (`runtime/cross_asset_panel.py`). The retired proxy CSV is
+#: `CP.RETIRED_PROXY_CSV`, frozen, read by nothing live.
+PANEL = CP.LIVE
+#: The definition the rows this loop writes are keyed on. A row carrying no
+#: `panel_definition` was written on the retired proxy CSV.
+DEFINITION = CP.DEFINITION
+LEGACY_DEFINITION = "PANEL-R0 (retired proxy CSV)"
 #: CL-131 (ruled by Hussain in session, 2026-10-07; ledger addendum 633,
 #: "adopt it"): under `data/`, where the store-liveness census already looks.
 #: See `scripts/regime_loop.py`'s own note for the reasoning and the
@@ -129,15 +168,22 @@ WINDOW = 300
 FRAGILITY_FIT_SHARE = 0.4
 
 
-def fragility_models(calls, panel_by_ts):
+def fragility_models(calls, panel_by_ts, *, fit_through=None):
     """Fit the monitor, the aligned monitor and the climatology on the first
     `FRAGILITY_FIT_SHARE` of `calls` ([{"as_of_bar", "declared_regime",
     "margin"}], oldest first). Returns None, with the reason, where the fit
     floor is not met — a recorder that cannot fit records nothing rather than
-    a number with no model behind it."""
+    a number with no model behind it.
+
+    `fit_through` PINS the share (F33): it is taken over the calls dated on or
+    before that day only, so a sweep that grows as the panel advances does not
+    move the monitor's fit forward over calls it has already scored. None
+    keeps the share over every call, as before."""
     series = [(c["as_of_bar"], c["declared_regime"]) for c in calls]
     margins = {c["as_of_bar"]: float(c.get("margin", 0.0)) for c in calls}
-    cut = int(len(series) * FRAGILITY_FIT_SHARE)
+    basis = series if fit_through is None else \
+        [s for s in series if s[0] <= fit_through]
+    cut = int(len(basis) * FRAGILITY_FIT_SHARE)
     if cut < 250 or cut >= len(series):
         return None, (f"{cut} calls in the fit share against R-EST-5's floor "
                       "of 250; fragility not recorded")
@@ -188,13 +234,23 @@ def fragility_fields(models, *, ts: str, state: str, margin: float, age: int,
     }
 
 
-def score_recorded_calls(rows) -> dict:
+def row_definition(row) -> str:
+    """The panel definition a recorded row was computed on."""
+    return row.get("panel_definition", LEGACY_DEFINITION) \
+        if isinstance(row, dict) else LEGACY_DEFINITION
+
+
+def score_recorded_calls(rows, definition=None) -> dict:
     """Forward score of every recorded call whose outcome has arrived.
 
     Reads only rows that CARRY the fields, so a call recorded before the
     recorder existed is never scored retroactively against a model that was
     fitted after it. Duplicate bars (a restarted loop re-writes its sweep)
     are collapsed to the last row per bar.
+
+    `definition` (F33) scores the calls of ONE panel definition only. Without
+    it a bar recorded under two definitions collapses to whichever came last,
+    and a score would silently average two models' calls as if they were one.
     """
     by_bar = {}
     for r in rows:
@@ -202,6 +258,8 @@ def score_recorded_calls(rows) -> dict:
         # `as_of_bar`. Keying it by one would shadow the real call for that
         # bar and drop it from the score.
         if "as_of_bar" not in r:
+            continue
+        if definition is not None and row_definition(r) != definition:
             continue
         by_bar[r["as_of_bar"]] = r
     bars = sorted(by_bar)
@@ -229,13 +287,17 @@ def score_recorded_calls(rows) -> dict:
             {"n": 0}}
 
 
-def load_panel():
-    rows = list(csv.DictReader(PANEL.open(encoding="utf-8")))
-    return [{k: (v if k == "ts" else float(v)) for k, v in r.items()}
-            for r in rows]
+def load_panel(path=None):
+    """The validated `PANEL-I1` panel, oldest first, one dict per row with `ts`.
+
+    Raises `CP.PanelContractBroken` on a panel with no identity, another
+    identity or values outside the declared units — the retired CSV is all
+    three, and reading it here is what CL-130 was.
+    """
+    return CP.load(path or PANEL)
 
 
-def recorded_bars(log=None, *, requiring=()) -> set:
+def recorded_bars(log=None, *, requiring=(), definition=None) -> set:
     """The `as_of_bar` values already on the log — CL-123's restart guard.
 
     With `requiring`, only the bars whose NEWEST row carries every named
@@ -258,6 +320,11 @@ def recorded_bars(log=None, *, requiring=()) -> set:
     `AttributeError` straight past the `ValueError` guard. A guard that
     catches only the error it was written for is a guard whose docstring is
     false for the rest.
+
+    `definition` (F33) reads only rows of that panel definition. **Without it
+    the guard would skip every bar the retired CSV had already called** — the
+    whole 2021-2026 span — so a sweep on the produced panel would write
+    nothing and the change of definition would be invisible on the log.
     """
     p = log or LOG
     if not p.exists():
@@ -270,6 +337,9 @@ def recorded_bars(log=None, *, requiring=()) -> set:
             except ValueError:
                 continue
             bar = row.get("as_of_bar") if isinstance(row, dict) else None
+            if bar and definition is not None \
+                    and row_definition(row) != definition:
+                continue
             if bar:
                 newest[bar] = row          # last row per bar wins, as scored
     return {b for b, r in newest.items()
@@ -297,6 +367,41 @@ def sweep_bars_to_skip(present: set, complete: set, *,
 
 #: The `phase` a stalled-panel diagnostic carries. Not a call: no `as_of_bar`.
 PANEL_STALLED = "panel-stalled"
+#: The `phase` of a row recording that the producer REFUSED to extend the
+#: panel (seam disagreement, a contract violation, or a raise). Not a call.
+PANEL_REFUSED = "panel-refused"
+
+
+def run_refresh(fetched_on: str, *, refresh=None):
+    """Run the producer once; never let it end the loop.
+
+    Returns `CP.refresh`'s result, or None where it raised — the caller
+    records that as a refusal. A loop that dies on a vendor timeout emits
+    nothing thereafter, which is the silence CL-123 and CL-130 were about.
+    """
+    try:
+        res = (refresh or CP.refresh)(fetched_on=fetched_on)
+    except Exception as exc:  # noqa: BLE001 — recorded by the caller
+        print(f"  panel refresh raised {type(exc).__name__}: {exc}")
+        return None
+    print("  panel refresh: " + refresh_outcome(res))
+    return res
+
+
+def refresh_outcome(res) -> str:
+    """One line saying what the producer did, for the log and a stall row."""
+    if res is None:
+        return "the refresh raised; see the loop's log"
+    if res.get("unchanged"):
+        return f"already current through {res['built_through']}"
+    parts = [f"built through {res['built_through']}", f"added {res['added']}"]
+    if res.get("refused"):
+        parts.append(f"REFUSED: {res['refused']}")
+    if res.get("stopped"):
+        parts.append(f"stopped: {res['stopped']}")
+    if res.get("failed"):
+        parts.append(f"{len(res['failed'])} name(s) failed to fetch")
+    return "; ".join(parts)
 
 
 def panel_has_stalled(*, sweep_len: int, already: int, written: int) -> bool:
@@ -316,7 +421,7 @@ def panel_has_stalled(*, sweep_len: int, already: int, written: int) -> bool:
 
 
 def panel_stall_row(*, newest_bar: str, recorded_at: str, panel_rows: int,
-                    newest_call_bar: str = "") -> dict:
+                    newest_call_bar: str = "", note: str = "") -> dict:
     """One row saying the panel has not advanced, so the silence is a RECORD.
 
     `newest_bar` is the PANEL's own last bar and `newest_call_bar` the newest
@@ -342,9 +447,10 @@ def panel_stall_row(*, newest_bar: str, recorded_at: str, panel_rows: int,
         "panel_newest_bar": newest_bar,
         "newest_call_bar": newest_call_bar,
         "panel_rows": panel_rows,
-        "note": ("the panel has gained no bar since the last run, so this "
-                 "loop can emit no call; artifacts/cross_asset_panel.csv has "
-                 "no producer in the tree (CL-123)"),
+        "note": note or ("the panel has gained no bar since the last run, so "
+                         "this loop can emit no call; its producer "
+                         "(runtime/cross_asset_panel.refresh) found no newer "
+                         "emittable day"),
     }
 
 
@@ -354,16 +460,25 @@ def main(argv=None) -> int:
     if "--score" in argv:
         rows = [json.loads(l) for l in LOG.open(encoding="utf-8")] \
             if LOG.exists() else []
-        print(json.dumps(score_recorded_calls(rows), indent=1, sort_keys=True))
+        # F33: scored PER DEFINITION, never pooled across two panels.
+        print(json.dumps({d: score_recorded_calls(rows, definition=d)
+                          for d in (DEFINITION, LEGACY_DEFINITION)},
+                         indent=1, sort_keys=True))
         return 0
+    # F33 / CL-130: produce before reading. The clock is read HERE, at the
+    # edge, and threaded as the fetch day; nothing inside decides on it.
+    refreshed = run_refresh(datetime.now(timezone.utc).date().isoformat())
     panel = load_panel()
-    cut = int(len(panel) * 0.6)
-    end = panel[cut - 1]["ts"]
+    pos_of = {r["ts"]: i for i, r in enumerate(panel)}
+    cut = pos_of[CP.EFFECTIVE_FROM]
+    end = CP.FIT_SPAN_END
     ps = C.fit({r["ts"]: r for r in panel[:cut]}, fit_input_span_end=end,
-               recorded_at=end, effective_from=panel[cut]["ts"],
-               decided_by="cross-asset loop 2026-08-26",
-               decision_basis="fitted on the first 60% of the panel; the "
-                              "remainder is held out and emitted on")
+               recorded_at=end, effective_from=CP.EFFECTIVE_FROM,
+               decided_by="cross-asset loop, F33 2026-10-08",
+               decision_basis=("fit span PINNED to the 60% rule applied once "
+                               f"to the frozen {CP.DEFINITION} history; the "
+                               "remainder, and every day the producer adds, "
+                               "is held out and emitted on"))
     store = ParameterStore()
     store.register(ps)
     est = C.CrossAssetEstimator(store)
@@ -389,12 +504,12 @@ def main(argv=None) -> int:
             "margin": round(sorted(dist.values())[-1]
                             - sorted(dist.values())[-2], 4),
             "note": note, "phase": "historical-sweep",
-            "participation_source": "breadth-804" if w[-1]["ts"] >= "2010-01-05"
-                                    else "etf-15-fallback",
+            "panel_definition": DEFINITION,
         })
     panel_by_ts = {r["ts"]: r for r in panel}
     pos = {r["ts"]: i for i, r in enumerate(panel)}
-    models, why = fragility_models(sweep, panel_by_ts)
+    models, why = fragility_models(sweep, panel_by_ts,
+                                   fit_through=CP.HISTORY_THROUGH)
     if models is None:
         print(f"  fragility recorder: {why}")
     else:
@@ -404,7 +519,8 @@ def main(argv=None) -> int:
     # row — it is the run length of the declared regime and a model input —
     # so the skip happens at the WRITE, never in the walk.
     already = sweep_bars_to_skip(
-        recorded_bars(), recorded_bars(requiring=("fragility",)),
+        recorded_bars(definition=DEFINITION),
+        recorded_bars(requiring=("fragility",), definition=DEFINITION),
         effective_from=models["effective_from"] if models else None)
     age, prev, written = 0, None, 0
     with LOG.open("a", encoding="utf-8") as fh:
@@ -433,9 +549,15 @@ def main(argv=None) -> int:
     # `panel_stall_row`: found by running the loop, not by the gate.
     if panel_has_stalled(sweep_len=len(sweep), already=len(already),
                          written=written):
-        stall = panel_stall_row(newest_bar=max(b["ts"] for b in panel),
-                                newest_call_bar=sweep[-1]["as_of_bar"],
-                                recorded_at=now, panel_rows=len(panel))
+        stall = panel_stall_row(
+            newest_bar=max(b["ts"] for b in panel),
+            newest_call_bar=sweep[-1]["as_of_bar"], recorded_at=now,
+            panel_rows=len(panel),
+            note=("the panel has gained no bar since the last run, so this "
+                  "loop can emit no call; its producer "
+                  "(runtime/cross_asset_panel.refresh) reported: "
+                  + refresh_outcome(refreshed)))
+        stall["panel_definition"] = DEFINITION
         with LOG.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(stall) + "\n")
         print(f"  PANEL STALLED — panel ends {stall['panel_newest_bar']}, "
@@ -448,8 +570,22 @@ def main(argv=None) -> int:
 
     print(f"  now polling every {POLL_SECONDS}s for new panel bars\n")
     seen = len(panel)
+    last_refusal = None
     while True:
         time.sleep(POLL_SECONDS)
+        res = run_refresh(datetime.now(timezone.utc).date().isoformat())
+        reason = None if res is None else (res.get("refused") or None)
+        if res is None:
+            reason = "refresh raised"
+        if reason and reason != last_refusal:
+            # One row per DISTINCT refusal, so a producer that cannot advance
+            # is on the record without a row every fifteen minutes.
+            with LOG.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps({
+                    "recorded_at": datetime.now(timezone.utc).isoformat(),
+                    "phase": PANEL_REFUSED, "panel_definition": DEFINITION,
+                    "reason": reason}) + "\n")
+        last_refusal = reason
         try:
             panel = load_panel()
         except Exception as exc:  # noqa: BLE001
@@ -472,7 +608,7 @@ def main(argv=None) -> int:
             "recorded_at": datetime.now(timezone.utc).isoformat(),
             "as_of_bar": w[-1]["ts"], "declared_regime": top,
             "distribution": dist, "margin": margin, "note": note,
-            "phase": "live",
+            "phase": "live", "panel_definition": DEFINITION,
         }
         rec.update(fragility_fields(
             models, ts=w[-1]["ts"], state=top, margin=margin, age=age,

@@ -1,0 +1,26 @@
+{
+ "tag": "2026-09-20/rt33",
+ "cost_rt_bps": 33.0,
+ "run_on": "2026-09-20",
+ "workers": 8,
+ "tally": {
+  "cells": 20,
+  "no_data": 0,
+  "short": 0,
+  "infeasible": 0,
+  "toll": 1,
+  "screen_absent": 1,
+  "pilot_refused": 3,
+  "pilot_killed": 6,
+  "judged_fail": 9,
+  "final_pass": 0,
+  "errors": 0,
+  "judged": 9
+ },
+ "passes": [],
+ "elapsed_s": 212.6,
+ "candidate_population": 2098,
+ "limit": 20,
+ "sample_seed": 20260916,
+ "sampling": "seeded random sample"
+}

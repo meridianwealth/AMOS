@@ -157,12 +157,18 @@ def test_the_stall_trigger_fires_only_on_a_real_stall(
 
 def test_the_panel_ends_one_bar_ahead_of_any_call_the_sweep_can_emit():
     """The off-by-one is a property of the sweep, so the row records BOTH
-    bars rather than conflating them. Measured against the live panel."""
-    import csv
+    bars rather than conflating them. Measured against the live panel.
+
+    F33 (2026-10-08): the loop reads the produced `PANEL-I1` panel now, not
+    the retired CSV, so the rows come through `load_panel` — or, where the
+    live panel has not been produced in this tree, the frozen history the
+    producer extends. The property is the sweep's, so it holds of either."""
     L = _cross()
-    if not L.PANEL.exists():                       # pragma: no cover
-        pytest.skip("the cross-asset panel is not in this tree")
-    rows = list(csv.DictReader(L.PANEL.open(encoding="utf-8")))
+    if L.PANEL.exists():
+        rows = L.load_panel()
+    else:
+        from adaptive_apex.runtime import cross_asset_panel as CP
+        rows = [dict(r, ts=d) for d, r in sorted(CP.frozen_history().items())]
     panel_max = max(r["ts"] for r in rows)
     newest_window_end = rows[len(rows) - 2]["ts"]
     assert newest_window_end < panel_max, (
@@ -183,7 +189,9 @@ def test_the_stall_row_names_its_bar_and_its_reason():
     assert row["panel_newest_bar"] == "2026-08-20"
     assert row["panel_rows"] == 4989
     assert row["recorded_at"] == "2026-10-07T00:00:00+00:00"
-    assert "no producer" in row["note"], (
+    # F33 (2026-10-08): the panel HAS a producer now, so the reason a stall
+    # row gives is what that producer reported, not that it is absent.
+    assert "producer" in row["note"], (
         "the row must say WHY no call can be emitted, not merely that none was")
 
 

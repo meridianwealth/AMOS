@@ -100,7 +100,7 @@ CLUSTERS = (
                   "overfitting validators are BUILT, TESTED and called by "
                   "nothing, and the judge's own split is a fixed 75/25 where "
                   "a rolling held-out window is ruled",
-        rows=("25", "26", "27", "28", "29"),
+        rows=("25", "26", "27", "28", "29", "140", "141"),
         files=("adaptive_apex/research/pbo.py",
                "adaptive_apex/research/monte_carlo.py",
                "adaptive_apex/research/walk_forward.py",
@@ -174,7 +174,7 @@ CLUSTERS = (
                   "`edge_map` arrives as the constant `\"flat\"`, and "
                   "\"mechanism\" means two different things across the estate "
                   "with the glossary defining neither",
-        rows=("42", "43", "47", "56"),
+        rows=("42", "43", "47", "56", "143"),
         files=("adaptive_apex/research/spawn.py",
                "adaptive_apex/research/family_mechanism.py",
                "adaptive_apex/governance/hypothesis_registry.py"),
@@ -755,6 +755,23 @@ CLUSTERS = (
         files=("scripts/counterfactual_cost_rejudge.py",),
         tier=3,
         note="Logged by the F31 fold (CL-118). Latent: every dial measures 0.0 today, so it moves no verdict until the regime_lag door's statistic changes (CL-03).",
+    ),
+    Cluster(
+        key="F39-SHUFFLE-PLANT-BAR",
+        mechanism="`scripts/mc_decay_predictors.py`'s `shuffle-truth` plant judges one label shuffle against a fixed 0.12 bar on the largest of seven AUCs, which the null clears ~32% of the time; the repair is a calibrated bar (the null's own quantile over many shuffles, or a per-predictor permutation p-value), with the recorded plant figures re-read under it",
+        rows=("136",),
+        files=("scripts/mc_decay_predictors.py",),
+        tier=3,
+        note="Found and logged by the F37 fold (CL-134), whose fix exposed it; a CHECK repair, so not taken in the same act (R3).",
+    ),
+    Cluster(
+        key="F40-CROSS-ASSET-SCALES",
+        mechanism="the cross-asset estimator's four logistic scales are absolute constants, not tied to each column's dispersion",
+        rows=("137",),
+        files=("adaptive_apex/runtime/cross_asset_regime.py",),
+        tier=3,
+        note="Found by the F33 fold (CL-130) once the estimator was finally read on its own definition. Changes every regime call; needs a before-and-after on the recorded calls and the named-event table.",
+    ),
     Cluster(
         key="F41-STRUCK-HEADING-PARSE",
         mechanism="`citation_check.ADDENDUM_HEAD` does not match a heading corrected in place, so a struck-number heading is body text to every ledger reader and its collisions are invisible to the duplicate checks",
@@ -763,6 +780,21 @@ CLUSTERS = (
         tier=3,
         note="Found by the F36 session's real-history leg (70ccc83). A CHECK repair under R3: never in the same act as a build. The ledger's two 316s need a struck renumbering of one of them by the ledger's own correction rule; F36's report already splits struck headings for its own count only.",
     ),
+    Cluster(
+        key="F42-SIM-CALIBRATION-UNCHECKED",
+        mechanism="a simulation's calibration constant is asserted to reproduce a real measured quantity and nothing checks it against the measurement — `scripts/mc_live_edge_monitor.py` runs its book at rho 0.3 on the stated ground that rho 0.3 reproduces CL-18's four effective bets of sixteen, and the measured equicorrelated rho for those figures is 0.386-0.445",
+        rows=("139",),
+        files=("scripts/mc_live_edge_monitor.py",),
+        tier=3,
+        note="ADJACENT TO F39-SHUFFLE-PLANT-BAR, deliberately not folded into it: F39 is a plant's BAR uncalibrated against its own null, this is a simulation's INPUT uncalibrated against a measurement of the real quantity. A session may fold the two together with one method (calibrate against the measurement, never assert a constant) and should read both notes first. Found by the F24 fold, which built the measurement that refutes it (`adaptive_apex/research/family_collinearity.py`); a CHECK/harness repair, so not taken in the same act (R3).",
+    ),
+    Cluster(
+        key="F43-TRUSTED-PREFIX-UNENFORCED",
+        mechanism="R-TB-4's trusted-prefix exclusion is ruled and reaches no loop: `series/provenance.py` `trusted_prefix` has one first-party caller, `research/bar_io.py`, which is unreached, while the creation loop's own loader `held_book.load_adjusted_series` reads the CSV whole — 315 of 1,340 cached series fitted one bar past their declared prefix",
+        rows=("142",),
+        files=("adaptive_apex/research/held_book.py",),
+        tier=2,
+        note="Found by the F24 fold (CL-99), which built the reader that measures it (`adaptive_apex/series/cache_provenance.py`, nightly receipt HC.data.series_provenance in shadow). The fix is a money-path change: excluding the newest bar moves the most recent signal on 315 instruments, so it needs a before-and-after on what the sweep spawns. The 143 series whose record cannot be read at all are the SAME cluster's second half: they cannot answer the question either way.",
     ),
 )
 

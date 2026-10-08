@@ -1,0 +1,26 @@
+{
+ "tag": "2026-09-23/rt120",
+ "cost_rt_bps": 120.0,
+ "run_on": "2026-09-23",
+ "workers": 8,
+ "tally": {
+  "cells": 20,
+  "no_data": 0,
+  "short": 0,
+  "infeasible": 0,
+  "toll": 3,
+  "screen_absent": 0,
+  "pilot_refused": 1,
+  "pilot_killed": 1,
+  "judged_fail": 15,
+  "final_pass": 0,
+  "errors": 0,
+  "judged": 15
+ },
+ "passes": [],
+ "elapsed_s": 395.0,
+ "candidate_population": 855,
+ "limit": 20,
+ "sample_seed": 20260916,
+ "sampling": "seeded random sample"
+}

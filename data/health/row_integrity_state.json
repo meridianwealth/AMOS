@@ -1,4 +1,16 @@
 {
+ "data/alerts/asks.jsonl": {
+  "established_on": "2026-10-05",
+  "repeat_free": true,
+  "rows": 33,
+  "unique_ids": []
+ },
+ "data/alerts/outbox.jsonl": {
+  "established_on": "2026-10-04",
+  "repeat_free": false,
+  "rows": 38,
+  "unique_ids": []
+ },
  "data/compliance/kraken_listing_queue.jsonl": {
   "established_on": "2026-10-02",
   "repeat_free": true,
@@ -57,6 +69,12 @@
   "rows": 657,
   "unique_ids": []
  },
+ "data/health/external_discoveries.jsonl": {
+  "established_on": "2026-10-04",
+  "repeat_free": true,
+  "rows": 88,
+  "unique_ids": []
+ },
  "data/health/findings.jsonl": {
   "established_on": "2026-10-02",
   "repeat_free": true,
@@ -77,6 +95,12 @@
   "rows": 18643,
   "unique_ids": []
  },
+ "data/health/impact_measurements.jsonl": {
+  "established_on": "2026-10-04",
+  "repeat_free": false,
+  "rows": 34,
+  "unique_ids": []
+ },
  "data/health/lineage.jsonl": {
   "established_on": "2026-10-02",
   "repeat_free": false,
@@ -93,6 +117,12 @@
   "established_on": "2026-10-02",
   "repeat_free": true,
   "rows": 208,
+  "unique_ids": []
+ },
+ "data/health/runtime_reach.jsonl": {
+  "established_on": "2026-10-08",
+  "repeat_free": true,
+  "rows": 82,
   "unique_ids": []
  },
  "data/health/venue_fee_measurements.jsonl": {
@@ -144,6 +174,18 @@
   "established_on": "2026-10-02",
   "repeat_free": true,
   "rows": 30,
+  "unique_ids": []
+ },
+ "data/loop_state/cross_asset_regime_calls.jsonl": {
+  "established_on": "2026-10-08",
+  "repeat_free": true,
+  "rows": 4022,
+  "unique_ids": []
+ },
+ "data/loop_state/regime_loop_calls.jsonl": {
+  "established_on": "2026-10-08",
+  "repeat_free": true,
+  "rows": 171702,
   "unique_ids": []
  },
  "data/plants/bucket_verdicts_20261001_A.jsonl": {

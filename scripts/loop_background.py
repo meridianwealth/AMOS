@@ -62,10 +62,11 @@ from adaptive_apex.research.deflated_sharpe import (          # noqa: E402
     minimum_track_record_length)
 from adaptive_apex.research.drawdown_limit import calculate   # noqa: E402
 from adaptive_apex.research.edge_screen import (              # noqa: E402
-    ScreenRecord, open_screen)
+    ScreenRecord, open_screen, screen_trial_id)
 from adaptive_apex.research.judge import (                    # noqa: E402
     G5Annotation, g3_persisted_fields, g3_predicted_retention,
     g4_correlation_to_book, judge)
+from adaptive_apex.research import selection_overfit as so    # noqa: E402
 from adaptive_apex.research.held_book import (  # noqa: E402
     fade_rate_for, load_held_book, load_adjusted_series)
 from adaptive_apex.research import creation_feedback as cf   # noqa: E402
@@ -898,11 +899,70 @@ def _class_dial_measure(cls, series, run_on, pool_ids):
     return dials[cls]
 
 
+#: (instrument, family, interval) -> judgements already on the stores, and
+#: the (passes, failures) byte sizes the count was read at.
+#:
+#: **WHY A SIZE AND NOT A CLOCK.** `--continuous` keeps this process alive for
+#: days, so a count cached once would silently under-report by the end of a
+#: run. The stores are append-only, so their byte size changes exactly when a
+#: row lands and never otherwise: it is a cache key, not a time input, and no
+#: decision reads it — the count it guards is SHADOW (F01).
+_PRIOR_READS: "dict" = {}
+_PRIOR_READS_AT: "tuple" = ()
+
+
+def _prior_cell_reads():
+    """How many times each cell has already been judged, from the stores.
+
+    Counted over `bg_passes.jsonl` and `bg_failures.jsonl` together, because a
+    cell whose earlier judgements all FAILED has still had its holdout read:
+    measured 2026-10-08, 897 of 3,199 distinct cells carry more than one
+    judgement (up to 19), each on its own `run_on`, each registering its own
+    `HELD_OUT_BATCH` trial, and `effective_trials` reads the within-sweep grid
+    on every one of them.
+    """
+    global _PRIOR_READS, _PRIOR_READS_AT
+    try:
+        sizes = tuple(f.stat().st_size if f.exists() else -1
+                      for f in (PASSES, FAILURES))
+    except OSError:
+        return _PRIOR_READS
+    if sizes == _PRIOR_READS_AT and _PRIOR_READS_AT:
+        return _PRIOR_READS
+    counts = {}
+    for f in (PASSES, FAILURES):
+        if not f.exists():
+            continue
+        try:
+            with f.open(encoding="utf-8") as fh:
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    try:
+                        r = json.loads(line)
+                    except ValueError:
+                        continue
+                    key = (r.get("instrument"), r.get("family"),
+                           r.get("interval"))
+                    counts[key] = counts.get(key, 0) + 1
+        except OSError:
+            return _PRIOR_READS
+    _PRIOR_READS, _PRIOR_READS_AT = counts, sizes
+    return counts
+
+
 def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    candidate, run_on, pool_ids, screening_note,
                    interval="1d", bars_per_year=252,
-                   capture_per_trip_bps=None, cost_basis=None):
-    """One-candidate held-out batch: sweeps, eight doors, SPA, g2."""
+                   capture_per_trip_bps=None, cost_basis=None,
+                   prior_judgements=None):
+    """One-candidate held-out batch: sweeps, eight doors, SPA, g2.
+
+    `prior_judgements` is how many times this cell has been judged BEFORE
+    this call, for the SHADOW selection-overfit block only. `None` is reported
+    as unknown and never as zero — the two are different facts and the
+    difference is the field's whole purpose. Nothing it feeds reaches `final`.
+    """
     batch_id = f"BG-{sid}"
     if batch_id not in pool_ids:
         register(POOL, Trial(
@@ -982,9 +1042,20 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     fn = rs.SINGLE[family]
     pos, episodes, run = 0, [], 0
     dev_end = dated[dev_n - 1][0]
+    # F01: the same walk yields the SIGNAL/RETURN pair Masters' timing test
+    # needs, and taking it here rather than recomputing it is what keeps the
+    # permutation on exactly the series the judge scored. `pos` at the TOP of
+    # iteration i is `fn(series, i-1, ...)`, which is the position
+    # `run_specifications.single_returns` earns bar i's return on
+    # (`held = positions[t].get(i - 1, 0)`) — decide at i-1, earn at i, read
+    # from that function rather than assumed.
+    _timing = []
     for i in range(rs.WARMUP, len(series)):
         if series[i][0] > dev_end:
             break
+        if i >= 1 and series[i - 1][1] > 0 and series[i][1] > 0:
+            _timing.append((series[i][0], float(pos),
+                            math.log(series[i][1] / series[i - 1][1])))
         nxt = fn(series, i, candidate, pos)
         if nxt:
             run += 1
@@ -994,6 +1065,36 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         pos = nxt
     if run:
         episodes.append(run)
+    # The label filter is the judge's own: `dated` is filtered to the dates in
+    # `labels`, so the permutation must be too or its p-value would refer to
+    # bars no score was taken on.
+    _tim = [(d, h, r) for d, h, r in _timing if d in labels]
+    # **AND THE EMBARGO'S UNITS ARE THE FOLD'S, NOT THE CALENDAR'S.**
+    # `episodes` counts RAW bars; the fold rows are label-FILTERED returns, so
+    # an embargo of `max(episodes)` fold rows is not one holding period of
+    # calendar wherever the filter drops bars — `holdout.py`'s count-versus-
+    # span trap in a second place. The holding period is therefore re-measured
+    # in the SAME units the folds index and both figures go on the row.
+    #
+    # **THE DIVERGENCE IS REAL IN PRINCIPLE AND NEGLIGIBLE TODAY, MEASURED.**
+    # The first draft of this comment said the filter drops "roughly a
+    # quarter" of the bars. It does not: measured 2026-10-08 on AMD.US,
+    # ATEYY.US and MXNZAR.FOREX, `filtered_labels` drops **20 bars on each —
+    # 0.2% to 0.3%** of the post-warmup span, so the two figures coincide on
+    # every cell seen so far. The quarter was `holdout.py`'s figure for the
+    # HOLDOUT fraction, restated here about a different filter without being
+    # checked. Both figures stay on the row because they are different units
+    # and a future label filter could separate them; the claim about their
+    # size is now the measured one.
+    _hold_rows, _hr = [], 0
+    for _, h, _r in _tim:
+        if h:
+            _hr += 1
+        elif _hr:
+            _hold_rows.append(_hr)
+            _hr = 0
+    if _hr:
+        _hold_rows.append(_hr)
 
     p95, dd_lim, dd_why = None, None, ""
     try:
@@ -1065,6 +1166,42 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                       resamples=rs.KC4_RESAMPLES, seed=rs.KC4_SEED)
     kc4 = rs.kc4_verdict(spa, alpha=rs.KC4_SIGNIFICANCE_LEVEL)
 
+    # ---- F01: the four selection-overfit validators, SHADOW -------------
+    # R-CL-23 rules PBO *"recorded, not gated"*; addendum 620 rules the
+    # per-fold signs recorded and explicitly NOT a door. Nothing below
+    # reaches `final`, `state` or any g1 door, and `SelectionOverfit.gates`
+    # is the literal False rather than a flag a caller could flip.
+    #
+    # **THE TRIAL MATRIX INCLUDES THE CANDIDATE.** `pool_rets` below excludes
+    # it, correctly, because the SPA needs the pool without the candidate in
+    # it; PBO measures the SELECTION, so a call over the losers alone would
+    # answer a different question and look right doing it.
+    _trial_rets = [[r for _, r in d[:n]] for _, d, n in variants]
+    try:
+        _sel = so.assemble(
+            trial_returns=_trial_rets,
+            positions=[h for _, h, _r in _tim],
+            asset_returns=[r for _, _h, r in _tim],
+            development=dev,
+            max_hold_bars=max(_hold_rows) if _hold_rows else None,
+            median_hold_bars=median(_hold_rows) if _hold_rows else None,
+            seed=SEED, prior_judgements=prior_judgements)
+        _sel_rec = _sel.as_record()
+        _sel_rec["max_hold_rows_filtered"] = (max(_hold_rows)
+                                              if _hold_rows else None)
+        _sel_rec["max_hold_bars_raw"] = max(episodes) if episodes else None
+        _sel_rec["units_note"] = (
+            "the embargo and purge are in FOLD ROWS (label-filtered returns), "
+            "which is the unit the fold structure indexes; the raw-bar figure "
+            "beside it is g1's own and is longer wherever the label filter "
+            "dropped bars")
+    except Exception as exc:                        # noqa: BLE001
+        # A shadow reading may never take the judge down with it. The failure
+        # is RECORDED as a failure — never swallowed into a silence, which is
+        # the thing that let four validators sit dark for a month.
+        _sel_rec = {"state": "RAISED", "gates": False,
+                    "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
+
     g2, g2_why = None, ""
     try:
         g2 = compute(held, effective_trials=eff_n,
@@ -1124,6 +1261,10 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                                 "note": "family has no admitted members"},
         "simplicity_gate": simplicity,
         "f25": f25,
+        # F01 (CL-25..CL-29): PBO/CSCV, Masters' timing permutation, the
+        # per-fold signs, and how many times this cell's holdout has been
+        # read. Recorded, never gating; `gates` inside it is False.
+        "selection_overfit": _sel_rec,
     }
     resolve(POOL, batch_id, date=run_on,
             result_summary=(f"{state}; SPA p={spa.p_consistent:.4f} "
@@ -1613,7 +1754,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                 position="close > SMA(200)",
                 window_bars=200, direction="positive",
                 shape="ma_cross", tier="known_unknown",
-                hypothesis=FABER_HYP)
+                hypothesis=FABER_HYP, rule=eff_name)
         elif eff_name in KU_HYPS:
             ku_shape, ku_window, ku_hyp = KU_HYPS[eff_name]
             srec = ScreenRecord(
@@ -1621,7 +1762,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                 position=E_FIELDS[family]["E9_entry"],
                 window_bars=ku_window, direction="positive",
                 shape=ku_shape, tier="known_unknown",
-                hypothesis=ku_hyp)
+                hypothesis=ku_hyp, rule=eff_name)
         else:
             effect = known_knowns.by_name(eff_name)
             srec = ScreenRecord(
@@ -1631,9 +1772,12 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                                 or candidate.get("n")
                                 or candidate.get("d") or 1),
                 direction="positive", shape=effect.shape,
-                tier="known_known", effect=effect.name)
-        probe = (f"SCREEN-{srec.instrument}-{srec.shape}-"
-                 f"{use_run_on}-01").upper()
+                tier="known_known", effect=effect.name, rule=eff_name)
+        # CL-113 (2026-10-07): the id carries the RULE, spelled once by
+        # `screen_trial_id` for the opener and this probe alike. A hit is
+        # now this same rule's own earlier screen (same positions, same
+        # date), never another rule of the same shape.
+        probe = screen_trial_id(srec, date=use_run_on)
         if probe in pool_ids:
             row = next(t for t in read(POOL)
                        if t.trial_id == probe)
@@ -1801,7 +1945,12 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             screening_note, interval=hunt_iv,
             bars_per_year=BARS_PER_YEAR[hunt_iv],
             capture_per_trip_bps=capture_per_trip * 1e4,
-            cost_basis=cost_basis)
+            cost_basis=cost_basis,
+            # F01: judgements of THIS cell already on the stores, for the
+            # shadow block's holdout re-read count. Read before this row is
+            # appended, so it is the count BEFORE this judgement.
+            prior_judgements=_prior_cell_reads().get(
+                (sym, family, hunt_iv), 0))
         mark(cell, f"judged: {row['judgement']}"
                    + (" FINAL PASS" if final else ""),
              tier=tier, family=family, judged=row)

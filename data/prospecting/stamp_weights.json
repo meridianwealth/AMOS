@@ -1,0 +1,29 @@
+{
+ "report": {
+  "deferred": "exploration slice: table arm 0 attempts < N_FLOOR 384 or yields unmeasured \u2014 the ruled comparison DEFERS; weights hold",
+  "stepped": 0
+ },
+ "stepped_on": "2026-10-01",
+ "weights": {
+  "tier1|unmeasured (no quote data at L0, declared)": {
+   "initial": 1.0,
+   "phases_below_shadow": 0,
+   "weight": 1.0
+  },
+  "tier3|unmeasured (no quote data at L0, declared)": {
+   "initial": 1.0,
+   "phases_below_shadow": 0,
+   "weight": 1.0
+  },
+  "tier4|unmeasured (no quote data at L0, declared)": {
+   "initial": 1.0,
+   "phases_below_shadow": 0,
+   "weight": 1.0
+  },
+  "unmeasured (no vetted volume)|unmeasured (no quote data at L0, declared)": {
+   "initial": 1.0,
+   "phases_below_shadow": 0,
+   "weight": 1.0
+  }
+ }
+}

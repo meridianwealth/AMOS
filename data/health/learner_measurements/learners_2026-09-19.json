@@ -1,0 +1,131 @@
+{
+ "basis": "the three H32 analyzers of health/learning_health.py, run on demand; one receipt per question on the harness ledger, marked manual H32 measurement",
+ "filed": 15,
+ "groups": {
+  "creation": {
+   "receipts": [
+    {
+     "component": "Trial registry",
+     "detail": "1270 redundant exact-spec re-registrations in the last 7 recorded days (11%): identical (family, cell, basis) re-asked. Since 2026-09-07 the ruled floor (hunt_config.reask_min_new_bars=21) makes sub-floor re-asks a defect, not a design choice. Threshold 5% a priori.",
+     "outcome": "RED",
+     "question": "forgets_correctly"
+    },
+    {
+     "component": "Edge screen",
+     "detail": "exploration: 640 first-seen cells against 7599 registrations over the last 4 recorded days (8.42% vs 4-11% on the pool's own healthy days; freeze floor 1%) \u2014 new cells still opening",
+     "outcome": "GREEN",
+     "question": "not_frozen"
+    },
+    {
+     "component": "Trial registry",
+     "detail": "the R-CL-14 tier split held inside its phase across 24 plan rows (phases ['2026-Q3']); a split may change only at a phase boundary (rule: spec H32 disciplined)",
+     "outcome": "GREEN",
+     "question": "disciplined"
+    },
+    {
+     "component": "Edge screen",
+     "detail": "finds per look: focus 0.00180 (16/8912) vs shadow 0.00000 (0/104666) - the learned allocation beats its no-learning shadow slice (P-R5)",
+     "outcome": "GREEN",
+     "question": "improving"
+    },
+    {
+     "component": "Edge screen",
+     "detail": "UNMEASURED - waiting on: a planted-world score series beside the resolved-cell series (bg_predictions.jsonl carries the live side only; the MC gate is run by hand, not stored per boundary)",
+     "outcome": "SKIPPED",
+     "question": "not_overfitting"
+    }
+   ],
+   "stats": {
+    "exploration_rate": 0.08422,
+    "focus_finds": 16,
+    "new_cells_last4d": 640,
+    "reask_share": 0.114,
+    "redundant_reasks": 1270,
+    "registrations_last4d": 7599,
+    "shadow_finds": 0,
+    "tier_split_off_boundary_updates": 0
+   },
+   "word": "failing"
+  },
+  "fabric": {
+   "receipts": [
+    {
+     "component": "Attention index",
+     "detail": "learned index beat its shadow in 80% of 40 challenges (8 promotions)",
+     "outcome": "GREEN",
+     "question": "improving"
+    },
+    {
+     "component": "Attention index",
+     "detail": "index values moved across 2026-09-17..2026-09-19",
+     "outcome": "GREEN",
+     "question": "not_frozen"
+    },
+    {
+     "component": "Attention index",
+     "detail": "one focus decision per patch per tick; bucket membership recut only at its boundary",
+     "outcome": "GREEN",
+     "question": "disciplined"
+    },
+    {
+     "component": "Attention index",
+     "detail": "UNMEASURED \u2014 waiting on: matured find outcomes vs the fabricsim planted reference",
+     "outcome": "SKIPPED",
+     "question": "not_overfitting"
+    },
+    {
+     "component": "Attention index",
+     "detail": "UNMEASURED \u2014 waiting on: measured input-rotation series (P-R14 derivation)",
+     "outcome": "SKIPPED",
+     "question": "forgets_correctly"
+    }
+   ],
+   "stats": {
+    "incumbent_win_share": 0.8,
+    "shadow_challenges": 40
+   },
+   "word": "fine"
+  },
+  "tester": {
+   "receipts": [
+    {
+     "component": "Promotion judge",
+     "detail": "no authority movement without matured evidence (moves=0, max n=1 vs floor 20/30)",
+     "outcome": "GREEN",
+     "question": "disciplined"
+    },
+    {
+     "component": "Promotion judge",
+     "detail": "UNMEASURED \u2014 waiting on: matured verdict outcomes (M-R1 horizons not yet reached)",
+     "outcome": "SKIPPED",
+     "question": "improving"
+    },
+    {
+     "component": "Promotion judge",
+     "detail": "UNMEASURED \u2014 waiting on: planted-vs-matured channel agreement series",
+     "outcome": "SKIPPED",
+     "question": "not_overfitting"
+    },
+    {
+     "component": "Promotion judge",
+     "detail": "UNMEASURED \u2014 waiting on: a matured update rule crossing (nothing has matured to move on)",
+     "outcome": "SKIPPED",
+     "question": "not_frozen"
+    },
+    {
+     "component": "Promotion judge",
+     "detail": "UNMEASURED \u2014 waiting on: channel authority history across phases",
+     "outcome": "SKIPPED",
+     "question": "forgets_correctly"
+    }
+   ],
+   "stats": {
+    "authority_moves": 0,
+    "max_matured_n": 1
+   },
+   "word": "fine"
+  }
+ },
+ "mark": "manual H32 measurement",
+ "run_on": "2026-09-19"
+}

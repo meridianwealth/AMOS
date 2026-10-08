@@ -11,14 +11,13 @@
   "data/health/findings.jsonl::locator",
   "data/health/findings.jsonl::origin_component_no",
   "data/health/findings.jsonl::pit_context",
-  "data/health/findings.jsonl::seed",
   "data/loop_state/bg_failures.jsonl::f28.delay_dial_bars",
   "data/loop_state/bg_failures.jsonl::f28.parameter_dial_steps",
-  "data/loop_state/bg_failures.jsonl::g1_door_values.kc3_fragility.threshold",
-  "data/loop_state/bg_failures.jsonl::g1_door_values.kc3_fragility.value",
+  "data/loop_state/bg_failures.jsonl::g1_door_values.parameter_plateau.comparison",
+  "data/loop_state/bg_failures.jsonl::g1_door_values.parameter_plateau.replays",
+  "data/loop_state/bg_failures.jsonl::g1_door_values.parameter_plateau.scale",
   "data/loop_state/bg_failures.jsonl::g1_door_values.parameter_plateau.threshold",
   "data/loop_state/bg_failures.jsonl::g1_door_values.parameter_plateau.value",
-  "data/loop_state/bg_failures.jsonl::g1_door_values.regime_lag.reason",
   "data/loop_state/bg_failures.jsonl::regime_weights_in_sample.cells.LOW_VOLATILITY_RANGE.reason",
   "data/loop_state/bg_predictions.jsonl::classes.stage.reason",
   "data/loop_state/bg_predictions.jsonl::scores.g1",
@@ -28,7 +27,11 @@
   "data/trials/kc4_pool.jsonl::cluster_id",
   "data/trials/kc4_pool.jsonl::regime_label"
  ],
- "fields_read": 624,
- "joined": [],
- "run_on": "2026-10-02"
+ "fields_read": 685,
+ "joined": [
+  "data/loop_state/bg_failures.jsonl::g1_door_values.parameter_plateau.comparison",
+  "data/loop_state/bg_failures.jsonl::g1_door_values.parameter_plateau.replays",
+  "data/loop_state/bg_failures.jsonl::g1_door_values.parameter_plateau.scale"
+ ],
+ "run_on": "2026-10-08"
 }

@@ -28,6 +28,39 @@ from adaptive_apex.runtime.open_positions import OpenPositionBook
 from adaptive_apex.runtime.pipeline import RuntimePipeline
 from adaptive_apex.runtime.trade_recorder import TradeRecorder
 
+# F23 (2026-10-07; CL-67, CL-70, CL-71, CL-73) — see the dated block at the
+# end of `__init__` for what each wires and why.
+from datetime import datetime, timezone
+
+from adaptive_apex.contracts.order_tagging import (
+    OrderTagMisuse, make_client_order_id)
+from adaptive_apex.execution.venue_errors import (
+    refusal_of, venue_client_order_id)
+from adaptive_apex.runtime import order_event_log as oel
+from adaptive_apex.runtime.account_sync import (
+    ADOPT_POSITION, DISAGREE, DROP_LOCAL_POSITION, LOOK_UP_ORDER,
+    TAKE_VENUE_QTY, AccountSync, book_invariant)
+from adaptive_apex.runtime.order_rejection import RejectionClass, RejectionLedger
+from adaptive_apex.runtime import submit_resolution as sr
+# L23 (CL-121): the one judgement of a partial fill (B3-3) and its tolerance
+from adaptive_apex.runtime.partial_position import (
+    FILL_TOLERANCE as _FILL_TOLERANCE, assess_fill)
+from adaptive_apex.runtime.venue_guard import ClockCheck, DeadMan, mode_permits
+
+#: Consecutive PERMANENT refusals before the bot stops submitting until an
+#: authorised person re-enables it. Chosen a priori to equal
+#: `live_lifecycle.HALT_AFTER_UNFILLED` (3) so the estate's two
+#: repeated-failure halts agree; FIA's "repeated automated failure" is the
+#: shape both answer.
+REFUSAL_HALT_AFTER = 3
+#: Consecutive TRANSIENT refusals that open the breaker — addendum 449's
+#: measured policy (k = 3).
+BREAKER_AFTER = 3
+#: Ticks an open breaker waits before its half-open probe. Chosen a priori:
+#: 15 s at the runner's 5 s poll, inside Kraken's own "start at 1s, cap at
+#: 60s" backoff.
+BREAKER_COOLDOWN_TICKS = 3
+
 
 class ReconciliationImpossibleError(RuntimeError):
     pass
@@ -56,6 +89,10 @@ class LiveBot:
         ambiguity=None,
         capital_state=None,
         pause_ledger=None,
+        event_log=None,
+        clock=None,
+        strategy_id: str = "APEX",
+        account_sync=None,
     ):
         self.adapter = adapter
 
@@ -143,6 +180,36 @@ class LiveBot:
         # restored order isn't in a terminal state; cleared by reconcile().
         self.reconciliation_required = False
 
+        # ---- F23, 2026-10-07 -------------------------------------------
+        # CL-70: the durable order-event journal. Optional and None by
+        # default, so no test or harness writes a live store; the runner
+        # wires `data/live/order_events.jsonl`.
+        self.event_log = event_log
+        # The clock is THREADED, never read here unasked (determinism): it
+        # stamps a journal row's observed time and an order's engine
+        # deadline. With no clock there is no deadline and no deadline
+        # proof — `submit_resolution` then needs its confirmations.
+        self.clock = clock
+        # `make_client_order_id` refuses a hyphen in the id.
+        self.strategy_id = str(strategy_id).replace("-", "")
+        # CL-67: the classifier existed (`order_rejection`) and only a
+        # scenario harness called it. Counts per venue client id.
+        self.rejections = RejectionLedger()
+        self.consecutive_refusals = 0
+        self.consecutive_transients = 0
+        self.refusal_halt: str | None = None
+        self._unhealthy_ticks = 0
+        # Orders whose existence is UNKNOWN, by venue client id: the tag,
+        # the deadline sent, the empty lookups so far, the ambiguity id.
+        self.pending_unknown: dict[str, dict] = {}
+        # CL-71: the picture's owner. CL-73: the venue's mode, our clock
+        # against the venue's, and the dead-man's switch.
+        self.account_sync = account_sync or AccountSync()
+        self.quarantined: list[str] = []
+        self.clock_check = ClockCheck()
+        self.dead_man = DeadMan()
+        self.last_venue_mode: str | None = None
+
     def connect(self) -> dict:
         try:
             self.adapter.connect()
@@ -156,19 +223,42 @@ class LiveBot:
         return {"status": "CONNECTED"}
 
     def process_symbol(self, instrument: InstrumentSpec) -> dict:
+        # F23 (CL-67): an order whose existence is unknown is RESOLVED by
+        # asking the venue for it by client id, every tick, before anything
+        # else — instead of waiting on a reconcile that cleared the gate
+        # whatever it read (447 F3) or, on Kraken, could not run (CL-71).
+        if self.pending_unknown:
+            self._resolve_pending_unknown()
+
         if self.reconciliation_required:
             return {
                 "status": "BLOCKED_BY_RECONCILIATION",
-                "reason": "in_flight_order_marked_unknown_at_restart_pending_reconciliation",
+                "reason": ("unknown order(s) pending venue lookup: "
+                           f"{sorted(self.pending_unknown)}"
+                           if self.pending_unknown else
+                           "in_flight_order_marked_unknown_at_restart_pending_reconciliation"),
+                "symbol": instrument.symbol,
+            }
+
+        if self.refusal_halt:
+            return {
+                "status": "BLOCKED_BY_REPEATED_REFUSAL",
+                "reason": self.refusal_halt,
                 "symbol": instrument.symbol,
             }
 
         if self._adapter_is_unhealthy():
-            return {
-                "status": "BLOCKED_BY_ADAPTER",
-                "reason": self._adapter_last_error(),
-                "symbol": instrument.symbol,
-            }
+            # The breaker's HALF-OPEN probe (CL-67). The real adapters now
+            # carry `is_healthy`, so the latch is real — and a latch nothing
+            # lifts is the stall 449 measured at 58% of ticks.
+            self._unhealthy_ticks += 1
+            if not (self._unhealthy_ticks >= BREAKER_COOLDOWN_TICKS
+                    and self._probe_adapter()):
+                return {
+                    "status": "BLOCKED_BY_ADAPTER",
+                    "reason": self._adapter_last_error(),
+                    "symbol": instrument.symbol,
+                }
 
         try:
             raw_market_event = self.adapter.get_latest_market_event(instrument.symbol)
@@ -202,6 +292,10 @@ class LiveBot:
         # machine needs successes to count, and its five-observation stability
         # hold is what stops a flapping source being trusted on one good bar.
         self.source_health.observe(instrument.symbol, available=True)
+        # CL-73: the dead-man's heartbeat rides every tick on which the venue
+        # answered — while an entry rests, the switch is re-armed; otherwise
+        # it is disarmed once.
+        self.venue_heartbeat()
 
         symbol = str(market_event["symbol"])
         venue = str(market_event["venue"])
@@ -237,8 +331,13 @@ class LiveBot:
             self._cancelled_on_suspension = self.cancel_orders_for_suspended(
                 symbol, "|".join(result.decision.reasons or ())[:160])
 
+        # CL-70: the decision row gets an id and its ORIGIN time (the market
+        # event's own clock) — open item #30's two missing fields.
+        decision_id = f"{symbol}@{market_event.get('ts')}"
         self.recorder.record_decision(
             {
+                "decision_id": decision_id,
+                "ts_origin": market_event.get("ts"),
                 "symbol": result.symbol,
                 "venue": result.venue,
                 "status": result.status,
@@ -353,9 +452,64 @@ class LiveBot:
                 "reason": "validate_only_enabled_but_validate_flag_missing",
             }
 
+        # CL-73: the venue's MODE, read before every submit where the adapter
+        # can say it. A closed venue refuses the order with NO latch — the
+        # refusal is the venue's known state, not an unknown outcome.
+        mode_block = self._venue_mode_blocks(order_request)
+        if mode_block is not None:
+            return {"status": "BLOCKED_BY_VENUE_MODE", "symbol": symbol,
+                    "venue": venue, "reason": mode_block}
+
+        # CL-67 / CL-70: the order's identity, before it exists. The AMOS1 tag
+        # names the strategy and the signal time; the venue gets the 32-hex
+        # id derived from it (Kraken's free-text limit is 18 characters).
+        tag, client_id = self._order_identity(market_event)
+        order_request["client_order_id"] = client_id
+        deadline = None
+        if self.clock is not None and not self.validate_only:
+            deadline = float(self.clock()) + sr.DEADLINE_SECONDS
+            order_request["deadline_epoch"] = deadline
+        written = self._journal(oel.SUBMIT_INTENT, ts_origin=market_event.get("ts"),
+                                decision_id=decision_id, tag=tag,
+                                client_order_id=client_id, symbol=symbol,
+                                quantity=self.quantity, deadline=deadline)
+        if self.event_log is not None and not written:
+            # Write-ahead or not at all: an order sent with no intent on disk
+            # is the half-decision a crash loses without a trace (CL-70).
+            return {"status": "FAIL_CLOSED", "symbol": symbol, "venue": venue,
+                    "reason": "order intent could not be journaled: "
+                              f"{getattr(self, 'journal_error', '')}"}
+
         try:
             order_response = self.adapter.submit_order(order_request)
         except Exception as exc:
+            refusal = refusal_of(exc)
+            if refusal.rejection_class is RejectionClass.PERMANENT:
+                # The venue DECIDED. No order exists, nothing to reconcile,
+                # nothing to latch: the lifecycle never left FLAT (the submit
+                # raised before `on_entry_submitted`).
+                return self._refused(symbol, venue, decision_id, tag, client_id,
+                                     refusal, market_event)
+            if refusal.rejection_class is RejectionClass.TRANSIENT:
+                # Refused before the engine (rate limit, nonce, venue mode):
+                # nothing exists. The next market event is a NEW decision; a
+                # run of these opens the breaker.
+                return self._refused(symbol, venue, decision_id, tag, client_id,
+                                     refusal, market_event)
+            # AMBIGUOUS or UNCLASSIFIED: the order MAY exist. Register it for
+            # lookup by client id, then latch exactly as before.
+            self.pending_unknown[client_id] = {
+                "tag": tag, "deadline": deadline, "empty": 0,
+                "action_id": f"{symbol}@{market_event.get('ts')}:submit",
+                "decision_id": decision_id, "symbol": symbol,
+                "class": refusal.rejection_class.value}
+            self._journal(oel.SUBMIT_UNKNOWN, ts_origin=market_event.get("ts"),
+                          decision_id=decision_id, tag=tag,
+                          client_order_id=client_id, symbol=symbol,
+                          rejection_class=refusal.rejection_class.value,
+                          reason=refusal.detail)
+            if refusal.rejection_class is RejectionClass.UNCLASSIFIED:
+                self.rejections.observe_rejection(client_id, refusal.codes[0])
             # THE GAP THIS CLOSES (family B1, 2026-08-13). This handler used to
             # return here and nothing else. `LiveOrder(...)` below was never
             # reached, so a request that the venue ACCEPTED before the response
@@ -378,7 +532,12 @@ class LiveBot:
                 detail=f"{type(exc).__name__}:{str(exc)[:160]}",
             )
             self.reconciliation_required = True
-            self._mark_adapter_unhealthy(str(exc))
+            # Only an UNRECOGNISED failure marks the adapter unhealthy (the
+            # prior behaviour, kept for what nobody has named). A typed
+            # AMBIGUOUS answer is the venue's known vocabulary: the latch and
+            # the lookup are the response, not a dead link.
+            if refusal.rejection_class is RejectionClass.UNCLASSIFIED:
+                self._mark_adapter_unhealthy(str(exc))
             return {
                 "status": "ORDER_SUBMIT_FAILED",
                 "symbol": symbol,
@@ -389,7 +548,17 @@ class LiveBot:
                 # satisfied a fortiori by it.
                 "order_state": AMBIGUITY_UNKNOWN,
                 "ambiguity_recorded": True,
+                "rejection_class": refusal.rejection_class.value,
+                "client_order_id": client_id,
             }
+
+        self.consecutive_refusals = 0
+        self.consecutive_transients = 0
+        self._journal(oel.SUBMIT_ACK, ts_origin=market_event.get("ts"),
+                      decision_id=decision_id, tag=tag,
+                      client_order_id=client_id, symbol=symbol,
+                      venue_order_id=str(order_response.get("order_id")),
+                      status=str(order_response.get("status")))
 
         live_order = LiveOrder(
             order_id=str(order_response["order_id"]),
@@ -423,6 +592,8 @@ class LiveBot:
             }
 
         self.lifecycle.on_entry_submitted(live_order.order_id)
+        # CL-73: an entry now rests — the venue cancels it if we go dark.
+        self.venue_heartbeat()
 
         return {
             "status": "ORDER_SUBMITTED",
@@ -487,12 +658,31 @@ class LiveBot:
         for verdict in orders_to_cancel(self.order_book.open_orders(),
                                         instrument_id, reason):
             cancel = getattr(self.adapter, "cancel_order", None)
-            if cancel is not None:
-                try:
-                    cancel(verdict.order_id)
-                except Exception as exc:
+            self._journal(oel.CANCEL_REQUEST, venue_order_id=verdict.order_id,
+                          symbol=instrument_id, reason=reason)
+            if cancel is None:
+                # F23 (CL-71, 2026-10-07): this branch used to fall through
+                # and mark the order CANCELLED locally — on Kraken, which had
+                # no `cancel_order`, every time — while it stayed live at the
+                # venue: "the recorded-but-not-done shape" this docstring
+                # names. An adapter that cannot cancel leaves the order as
+                # the venue holds it.
+                self._journal(oel.CANCEL_RESULT, venue_order_id=verdict.order_id,
+                              outcome="NOT_ATTEMPTED",
+                              reason="adapter has no cancel_order")
+                continue
+            try:
+                cancel(verdict.order_id)
+            except Exception as exc:
+                # A refused cancel (e.g. the order filled first — the cross
+                # 447 measured CLEAN) leaves the order to the next poll.
+                self._journal(oel.CANCEL_RESULT, venue_order_id=verdict.order_id,
+                              outcome="REFUSED", reason=str(exc)[:160])
+                if refusal_of(exc).rejection_class is not RejectionClass.PERMANENT:
                     self._mark_adapter_unhealthy(str(exc))
-                    continue
+                continue
+            self._journal(oel.CANCEL_RESULT, venue_order_id=verdict.order_id,
+                          outcome="CANCELLED")
             order = self.order_book.get(verdict.order_id)
             if isinstance(order, dict):
                 order["status"] = "CANCELLED"
@@ -612,12 +802,29 @@ class LiveBot:
                 "reason": self._adapter_last_error(),
             }
 
+        # F23 (CL-67): a reconcile asks about unknown orders BY ID first —
+        # the precise answer — before comparing whole pictures.
+        if self.pending_unknown:
+            self._resolve_pending_unknown()
+
         try:
             venue_positions = self.adapter.get_open_positions()
             venue_orders = self.adapter.list_open_orders()
         except Exception as exc:
             self._mark_adapter_unhealthy(str(exc))
             return {"status": "RECONCILE_FAILED", "reason": str(exc)}
+
+        # F23 (CL-67): a venue open order carrying the client id of one of OUR
+        # unknown submits is that submit — adopted here, never quarantined as
+        # foreign. A venue that does not echo client ids leaves it foreign:
+        # fail-closed, and named in the report.
+        for vo in venue_orders or []:
+            cid = vo.get("client_order_id")
+            if cid and cid in self.pending_unknown:
+                self._adopt_unknown(cid, self.pending_unknown[cid],
+                                    {"order_id": vo.get("order_id"),
+                                     "status": vo.get("status", "OPEN"),
+                                     "broker": getattr(self.adapter, "venue", "")})
 
         # OPEN orders on both sides (2026-09-30, same harness run): the venue
         # answers `list_open_orders`, and this passed `all_orders()` — so the
@@ -661,12 +868,373 @@ class LiveBot:
                 local_orders=local_orders,
             )
 
-        # A completed reconciliation pass is what clears the restart-time
+        # ~~A completed reconciliation pass is what clears the restart-time
         # UNKNOWN gate — the venue has now been consulted, so it's no longer
-        # a guess.
-        self.reconciliation_required = False
-
+        # a guess.~~
+        # STRUCK 2026-10-07 (F23, CL-71; addendum 447 F3): "Consulted is not
+        # agreed." The gate was cleared on ANY completed pass, reading
+        # nothing the reconciler said, and the next tick sent a second order
+        # over the one the venue kept. The gate now clears only when the
+        # PICTURE agrees (`account_sync`), no order's existence is still
+        # unknown, and nothing is quarantined; a disagreement repeated
+        # K_MISSES times repairs the PICTURE toward the venue — never an
+        # order toward the picture.
+        if getattr(self.reconciler, "resolves_individual_orders", False) \
+                and isinstance(result, dict) and "verdicts" in result:
+            self._last_venue_positions = list(venue_positions or [])
+            sync = self.account_sync.assess(
+                result, venue_positions=venue_positions,
+                local_positions=local_positions, venue_orders=venue_orders,
+                local_order_ids={str(o.get("order_id")) for o in local_orders})
+            repaired = self._apply_repairs(sync.repairs)
+            picture_agrees = sync.agrees
+            if repaired:
+                # The repair moved the picture to the venue's: compare again
+                # against the SAME venue answer (no second request), so a
+                # repaired book is not held for one more cycle for nothing.
+                local_positions = [vars(p) for p in self.position_book.all_positions()]
+                pos = self.lifecycle.position
+                if pos.state == "OPEN" and float(pos.quantity or 0.0) != 0.0:
+                    local_positions.append({"symbol": pos.symbol,
+                                            "quantity": float(pos.quantity),
+                                            "price": pos.entry_price})
+                again = self.reconciler.reconcile(
+                    venue_positions=venue_positions, local_positions=local_positions,
+                    venue_orders=venue_orders,
+                    local_orders=[vars(o) if not isinstance(o, dict) else o
+                                  for o in self.order_book.open_orders()])
+                picture_agrees = not any(v.get("kind") in DISAGREE
+                                         for v in again.get("verdicts", []))
+                if picture_agrees:
+                    self.account_sync.runs.clear()
+            self.quarantined = [] if picture_agrees else [
+                q for q in sync.quarantined
+                if q not in {r.identity for r in repaired}]
+            book_error = self._book_error()
+            agrees = picture_agrees and book_error is None
+            if agrees and self.pending_unknown and getattr(
+                    self.adapter, "find_order_by_client_id", None) is None:
+                # A venue that cannot be asked BY ID is answered by its whole
+                # picture: every position and every open order it holds now
+                # agrees with ours, so an unknown order either filled into a
+                # position we have adopted or does not exist. Named as such.
+                adopted = any(r.action == ADOPT_POSITION for r in repaired)
+                for cid in list(self.pending_unknown):
+                    self._close_pending(
+                        cid, self.pending_unknown[cid],
+                        oel.RESOLVED_ADOPTED if adopted else oel.RESOLVED_ABSENT,
+                        "answered by reconcile: the venue's full picture agrees "
+                        "with ours" + (" after adopting its position" if adopted else ""))
+            if agrees and not self.pending_unknown:
+                self._resolve_open_ambiguities("venue consulted and the picture agrees")
+            self.reconciliation_required = not (
+                agrees and not self.pending_unknown and not self.ambiguity.blocking)
+            result = dict(result)
+            result.update({"picture_agrees": sync.agrees,
+                           "quarantined": list(self.quarantined),
+                           "repairs": [vars(r) for r in repaired],
+                           "book_error": book_error,
+                           "cash_observed": sync.cash_observed,
+                           "gate_held": self.reconciliation_required})
+        else:
+            # The count-only reconciler is LEFT AS IT WAS, deliberately: it
+            # cannot say WHICH order disagrees, so it can neither repair nor
+            # prove agreement, and its own flag already confines it to one
+            # open order (open item #12). Production wires the per-identity
+            # reconciler at both entry points (H01 CP-RECON); this branch is
+            # the default-construction path and the harness's
+            # `count_reconciler` plant, whose blindness must stay visible.
+            self.reconciliation_required = False
+        self._journal(oel.RECONCILE, agrees=not self.reconciliation_required,
+                      detail=str({k: result.get(k) for k in ("counts", "quarantined",
+                                                               "repairs", "book_error")}
+                                 if isinstance(result, dict) else result)[:400])
         return result
+
+    # ------------------------------------------------------- F23, 2026-10-07
+
+    def _journal(self, kind: str, **fields) -> bool:
+        """One row on the order-event journal (CL-70). False when no journal
+        is wired or the write failed; the caller decides whether a missing
+        row may proceed — a SUBMIT_INTENT may not."""
+        if self.event_log is None:
+            return False
+        try:
+            self.event_log.append(kind, durable=(kind == oel.SUBMIT_INTENT),
+                                  **fields)
+            return True
+        except Exception as exc:  # noqa: BLE001 — recorded, never silent
+            self.journal_error = f"{kind}: {type(exc).__name__}: {str(exc)[:120]}"
+            return False
+
+    @staticmethod
+    def _compact(ts) -> str:
+        """The signal time as the tag carries it (UTC, YYYYMMDDTHHMMSS),
+        from the market event's OWN clock — never the wall clock."""
+        try:
+            dt = datetime.fromtimestamp(float(ts), tz=timezone.utc)
+        except (TypeError, ValueError, OverflowError, OSError):
+            try:
+                dt = datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+            except ValueError:
+                dt = datetime(1970, 1, 1, tzinfo=timezone.utc)
+        return dt.strftime("%Y%m%dT%H%M%S")
+
+    def _order_identity(self, market_event: dict) -> tuple:
+        """(AMOS1 tag, venue client id). The venue id digests the tag AND the
+        event's full timestamp, so two decisions inside one second cannot
+        share an id; the journal carries the pair, so a fill joins back."""
+        ts = market_event.get("ts")
+        try:
+            tag = make_client_order_id(strategy_id=self.strategy_id or "APEX",
+                                       signal_at_compact=self._compact(ts))
+        except OrderTagMisuse:
+            tag = f"AMOS1-APEX-{self._compact(ts)}-1"
+        return tag, venue_client_order_id(f"{tag}|{ts}")
+
+    def _refused(self, symbol, venue, decision_id, tag, client_id, refusal,
+                 market_event) -> dict:
+        """A submit the venue refused, PERMANENT or TRANSIENT: nothing exists
+        at the venue, so nothing is latched (CL-67)."""
+        verdict = self.rejections.observe_rejection(client_id, refusal.codes[0])
+        permanent = refusal.rejection_class is RejectionClass.PERMANENT
+        if permanent:
+            self.consecutive_refusals += 1
+            self.consecutive_transients = 0
+            if self.consecutive_refusals >= REFUSAL_HALT_AFTER:
+                self.refusal_halt = (
+                    f"{self.consecutive_refusals} consecutive permanent refusals "
+                    f"(last {list(refusal.codes)}); submitting stops until an "
+                    "authorised person re-enables it (reset_refusal_halt)")
+        else:
+            self.consecutive_transients += 1
+            if self.consecutive_transients >= BREAKER_AFTER:
+                self._mark_adapter_unhealthy(
+                    f"breaker open: {self.consecutive_transients} consecutive "
+                    f"transient refusals (last {list(refusal.codes)})")
+                self._unhealthy_ticks = 0
+                self.consecutive_transients = 0
+        self._journal(oel.SUBMIT_REFUSED, ts_origin=market_event.get("ts"),
+                      decision_id=decision_id, tag=tag,
+                      client_order_id=client_id, symbol=symbol,
+                      rejection_class=refusal.rejection_class.value,
+                      codes=list(refusal.codes), reason=refusal.detail,
+                      retry_count=verdict.retry_count)
+        return {
+            "status": "ORDER_REJECTED" if permanent else "ORDER_REFUSED_TRANSIENT",
+            "symbol": symbol, "venue": venue,
+            "reason": refusal.detail,
+            "rejection_class": refusal.rejection_class.value,
+            "codes": list(refusal.codes),
+            "client_order_id": client_id,
+            "lifecycle_state": self.lifecycle.position.state,
+            "halted": bool(self.refusal_halt),
+        }
+
+    def reset_refusal_halt(self, *, authorised_by: str) -> None:
+        """The re-enable an authorised person performs. Named, journaled."""
+        if not str(authorised_by or "").strip():
+            raise ValueError("a re-enable must name who authorised it")
+        self._journal(oel.VENUE_GUARD, event="refusal_halt_reset",
+                      reason=self.refusal_halt, authorised_by=authorised_by)
+        self.refusal_halt = None
+        self.consecutive_refusals = 0
+
+    def _now(self):
+        return float(self.clock()) if self.clock is not None else None
+
+    def _resolve_pending_unknown(self) -> None:
+        """Ask the venue, by client id, for every order whose existence is
+        unknown; adopt what it holds, clear what it proves absent."""
+        finder = getattr(self.adapter, "find_order_by_client_id", None)
+        if finder is None:
+            return                      # only a reconcile can answer, as before
+        for cid in list(self.pending_unknown):
+            p = self.pending_unknown[cid]
+            found, failed = None, False
+            try:
+                found = finder(cid)
+            except Exception:  # noqa: BLE001 — could not ask is not absent
+                failed = True
+            if found is None and not failed:
+                p["empty"] += 1
+            res = sr.resolve(found=found, lookup_failed=failed,
+                             empty_lookups=p["empty"], now=self._now(),
+                             deadline=p.get("deadline"),
+                             clock_verified=self.clock_check.verified)
+            if res.verdict == sr.ADOPT:
+                self._adopt_unknown(cid, p, found)
+            elif res.verdict == sr.ABSENT:
+                self._close_pending(cid, p, oel.RESOLVED_ABSENT,
+                                    f"confirmed absent at venue — {res.basis}")
+        self._release_gate_if_answered()
+
+    def _adopt_unknown(self, cid: str, p: dict, found: dict) -> None:
+        oid = str(found.get("order_id"))
+        status = str(found.get("status") or "UNKNOWN")
+        if status in TERMINAL_UNFILLED and not float(found.get("filled_quantity") or 0.0):
+            # The venue accepted it and has already ENDED it unfilled: there
+            # is nothing to hold and nothing to enter into the lifecycle.
+            self._close_pending(cid, p, oel.RESOLVED_ABSENT,
+                                f"venue order {oid} found by client id, ended "
+                                f"{status} with no fill", venue_order_id=oid)
+            return
+        if self.order_book.get(oid) is None:
+            self.order_book.upsert(LiveOrder(
+                order_id=oid, symbol=p["symbol"], venue=str(found.get("broker") or ""),
+                side="BUY", quantity=self.quantity,
+                status=str(found.get("status") or "UNKNOWN"),
+                submitted_ts=str(found.get("open_time") or "")))
+        if self.lifecycle.position.is_flat:
+            self.lifecycle.on_entry_submitted(oid)
+        sync = getattr(self.adapter, "sync_order", None)
+        if sync is not None:
+            try:
+                self.sync_order_into_lifecycle(sync(oid))
+            except Exception as exc:  # noqa: BLE001 — the next poll retries
+                self.journal_error = f"adopt sync {oid}: {str(exc)[:120]}"
+        self._close_pending(cid, p, oel.RESOLVED_ADOPTED,
+                            f"adopted venue order {oid} found by client id",
+                            venue_order_id=oid)
+
+    def _close_pending(self, cid, p, kind, resolution, **extra) -> None:
+        self._journal(kind, client_order_id=cid, tag=p.get("tag"),
+                      decision_id=p.get("decision_id"), symbol=p.get("symbol"),
+                      reason=resolution, **extra)
+        aid = p.get("action_id")
+        if aid and any(a.action_id == aid for a in self.ambiguity.open_actions):
+            self.ambiguity.resolve(aid, resolution=resolution,
+                                   resolved_at=str(self._now() or "lookup"))
+        self.pending_unknown.pop(cid, None)
+
+    def _release_gate_if_answered(self) -> None:
+        if (not self.pending_unknown and not self.ambiguity.blocking
+                and not self.quarantined
+                and not getattr(self, "_restart_reconcile_due", False)):
+            self.reconciliation_required = False
+
+    def _resolve_open_ambiguities(self, reason: str) -> None:
+        for a in list(self.ambiguity.open_actions):
+            self.ambiguity.resolve(a.action_id, resolution=reason,
+                                   resolved_at=str(self._now() or "reconcile"))
+        self._restart_reconcile_due = False
+
+    def _apply_repairs(self, repairs) -> list:
+        """Move the PICTURE toward the venue (CL-71). Never sends an order."""
+        applied = []
+        pos = self.lifecycle.position
+        venue_qty = {str(p.get("symbol")): float(p.get("quantity", 0.0))
+                     for p in getattr(self, "_last_venue_positions", [])}
+        for r in repairs:
+            done = False
+            if r.action == ADOPT_POSITION and pos.is_flat:
+                pos.symbol = r.identity
+                pos.set_state("OPEN")
+                pos.quantity = venue_qty.get(r.identity, 0.0)
+                pos.entry_price = None
+                pos.metadata["adopted_from_venue"] = r.detail
+                done = True
+            elif r.action == TAKE_VENUE_QTY and pos.state == "OPEN":
+                pos.metadata["qty_repaired_from"] = pos.quantity
+                pos.quantity = venue_qty.get(r.identity, pos.quantity)
+                pos.metadata["adopted_from_venue"] = r.detail
+                done = True
+            elif r.action == DROP_LOCAL_POSITION and pos.state == "OPEN":
+                pos.metadata["dropped_local_qty"] = pos.quantity
+                pos.set_state("FLAT")
+                pos.quantity = 0.0
+                pos.entry_order_id = None
+                done = True
+            elif r.action == LOOK_UP_ORDER:
+                sync = getattr(self.adapter, "sync_order", None)
+                if sync is not None:
+                    try:
+                        self.sync_order_into_lifecycle(sync(r.identity))
+                        done = True
+                    except Exception:  # noqa: BLE001 — stays quarantined
+                        done = False
+            self._journal(oel.QUARANTINE, action=r.action, identity=r.identity,
+                          reason=r.detail, applied=done)
+            if done:
+                applied.append(r)
+        return applied
+
+    def _book_error(self):
+        pos = self.lifecycle.position
+        if pos.metadata.get("adopted_from_venue"):
+            return None                 # its entry is the venue's, not ours
+        o = self.order_book.get(pos.entry_order_id) if pos.entry_order_id else None
+        if o is not None and not isinstance(o, dict):
+            o = vars(o)
+        return book_invariant(lifecycle_state=pos.state, lifecycle_qty=pos.quantity,
+                              entry_order=o)
+
+    def _probe_adapter(self) -> bool:
+        """The breaker's half-open probe: one public call. Success closes it."""
+        try:
+            self.adapter.connect()
+        except Exception as exc:  # noqa: BLE001
+            self._unhealthy_ticks = 0
+            self._journal(oel.VENUE_GUARD, event="probe_failed", reason=str(exc)[:160])
+            return False
+        if hasattr(self.adapter, "is_healthy"):
+            setattr(self.adapter, "is_healthy", True)
+        if hasattr(self.adapter, "last_error"):
+            setattr(self.adapter, "last_error", None)
+        self._unhealthy_ticks = 0
+        self._journal(oel.VENUE_GUARD, event="probe_ok")
+        return True
+
+    def _venue_mode_blocks(self, order_request: dict):
+        """None when the venue's mode permits this order; else the reason.
+        Also measures our clock against the venue's where both exist."""
+        if self.clock is not None and hasattr(self.adapter, "server_time"):
+            try:
+                self.clock_check.observe(self.adapter.server_time(), self._now())
+            except Exception:  # noqa: BLE001 — unmeasured, so unverified
+                self.clock_check.observe(None, None)
+        status_of = getattr(self.adapter, "system_status", None)
+        if status_of is None:
+            return None
+        try:
+            status = (status_of() or {}).get("status")
+        except Exception as exc:  # noqa: BLE001
+            status = None
+            self._journal(oel.VENUE_GUARD, event="mode_unreadable", reason=str(exc)[:160])
+        permitted, reason = mode_permits(status, order_request.get("order_type", "MKT"))
+        if status != self.last_venue_mode:
+            self._journal(oel.VENUE_GUARD, event="mode", mode=status, reason=reason)
+            self.last_venue_mode = status
+        return None if permitted else reason
+
+    def venue_heartbeat(self) -> None:
+        """The dead-man's switch (CL-73): re-armed every answered tick while
+        an entry rests, disarmed once when none does. Never in validate-only
+        mode (no order rests there), and a failed call latches nothing."""
+        send = getattr(self.adapter, "cancel_all_orders_after", None)
+        if send is None or self.validate_only:
+            return
+        resting = bool(self.order_book.open_orders()) or bool(self.pending_unknown)
+        timeout = self.dead_man.plan(entry_resting=resting)
+        if timeout is None:
+            return
+        try:
+            send(timeout)
+            self.dead_man.sent(timeout)
+            self._journal(oel.VENUE_GUARD, event="deadman", timeout_s=timeout)
+        except Exception as exc:  # noqa: BLE001
+            self._journal(oel.VENUE_GUARD, event="deadman_failed",
+                          reason=str(exc)[:160])
+
+    def halt_and_cancel(self, reason: str) -> list:
+        """The kill switch's other half (triangle candidate, CL-64): stopping
+        new orders leaves a WORKING order working. Cancel every one, through
+        the same honest path the tradeability response uses."""
+        done = []
+        for sym in sorted({(o["symbol"] if isinstance(o, dict) else o.symbol)
+                           for o in self.order_book.open_orders()}):
+            done.extend(self.cancel_orders_for_suspended(sym, f"halt:{reason}"))
+        return done
 
     def _realised_daily_pnl_quote(self) -> float:
         """Realised P&L for the day, in quote currency.
@@ -701,6 +1269,20 @@ class LiveBot:
             setattr(self.adapter, "is_healthy", False)
         if hasattr(self.adapter, "last_error"):
             setattr(self.adapter, "last_error", reason)
+    def _dust_floor(self, status: dict) -> float | None:
+        """The venue's minimum order size for this order's symbol (L23,
+        CL-121), or None when the adapter cannot say — recorded by the
+        lifecycle as UNKNOWN, never read as zero."""
+        fn = getattr(self.adapter, "dust_floor", None)
+        if not callable(fn):
+            return None
+        symbol = status.get("symbol") or self.lifecycle.position.symbol
+        try:
+            v = fn(symbol)
+        except Exception:  # noqa: BLE001 - an unanswered read is UNKNOWN
+            return None
+        return float(v) if v is not None else None
+
     def sync_order_into_lifecycle(self, synced_order: dict) -> dict:
         order_id = synced_order["order_id"]
         status = synced_order["status"]
@@ -723,12 +1305,44 @@ class LiveBot:
         if (broker_status in TERMINAL_UNFILLED
                 and position.state == "ENTRY_SUBMITTED"
                 and position.entry_order_id == order_id):
+            # L23 (CL-121, 2026-10-07): a cancel WITH executions carries its
+            # average price and the venue's minimum, so the lifecycle can
+            # adopt what filled (`on_entry_short`) instead of latching ERROR.
+            short = filled_quantity > 0
             ended = self.lifecycle.on_entry_ended(
-                order_id, broker_status, filled_quantity)
+                order_id, broker_status, filled_quantity,
+                avg_fill_price if short else None,
+                dust_floor=self._dust_floor(status) if short else None,
+                entry_ts=status.get("close_time") or status.get("open_time"))
             return {
                 "status": f"ENTRY_ENDED_{ended}",
                 "reason": f"broker_status={broker_status}, "
                           f"filled_quantity={filled_quantity}",
+                "lifecycle_state": position.state,
+            }
+
+        # L23 (CL-121, 2026-10-07): a terminal read of the order this OPEN
+        # position was entered from, DISAGREEING with what is held. Executed
+        # volume only grows, so lower is a lagged read and higher is the
+        # newer truth (`live_lifecycle.on_entry_reread`). Before this, a
+        # stale read reporting an applied full fill short latched ERROR over
+        # a correct position (found by the F28 gate's STALE_POLL worlds).
+        if (position.state == "OPEN" and position.entry_order_id == order_id
+                and (broker_status == "FILLED"
+                     or broker_status in TERMINAL_UNFILLED)
+                and filled_quantity > 0
+                and (abs(filled_quantity - float(position.quantity or 0.0)) > 1e-12
+                     # an EQUAL re-read of an adopted short entry is still
+                     # short of its request, and would fall to the refusal
+                     or (requested_quantity > 0 and filled_quantity
+                         < requested_quantity * (1 - _FILL_TOLERANCE)))):
+            reread = self.lifecycle.on_entry_reread(
+                order_id, filled_quantity, avg_fill_price)
+            return {
+                "status": ("ENTRY_REREAD_RAISED"
+                           if reread == "REREAD_RAISED" else "NO_LIFECYCLE_CHANGE"),
+                "reason": (f"entry_reread: venue reports {filled_quantity}, "
+                           f"held {position.quantity} ({reread})"),
                 "lifecycle_state": position.state,
             }
 
@@ -747,7 +1361,43 @@ class LiveBot:
                 "lifecycle_state": self.lifecycle.position.state,
             }
 
-        if filled_quantity < requested_quantity:
+        # L23 (CL-121): "short" is `partial_position.assess_fill`'s PARTIAL —
+        # the ONE judgement of a partial fill (B3-3), whose FILL_TOLERANCE
+        # makes a rounding shortfall COMPLETE rather than a latch. Before this
+        # the bare `filled < requested` here disagreed with it.
+        if assess_fill(order_id, requested_quantity, filled_quantity).is_partial:
+            # L23 CR-LIVE-PATH-RESIDUE (CL-121, 2026-10-07). A FILLED report
+            # below the request is the venue's SHORT end (Kraken: a market
+            # buy past its spend limit "will be partially filled, and any
+            # remaining quantity will be canceled"; whether it reads closed
+            # or canceled is undocumented), so the entry in flight goes to
+            # the SAME transition a cancel-with-executions does. A re-read of
+            # the order an OPEN position came from was answered above. Any
+            # other short report keeps the original refusal, unchanged: it
+            # cannot arise while LiveBot submits no exit (447's OCO).
+            if (position.state == "ENTRY_SUBMITTED"
+                    and position.entry_order_id == order_id
+                    and filled_quantity > 0):
+                ended = self.lifecycle.on_entry_short(
+                    order_id, "FILLED", filled_quantity, avg_fill_price,
+                    requested_quantity=requested_quantity,
+                    dust_floor=self._dust_floor(status),
+                    entry_ts=status.get("close_time") or status.get("open_time"))
+                return {
+                    "status": f"ENTRY_SHORT_{ended}",
+                    "reason": f"FILLED {filled_quantity} of {requested_quantity}",
+                    "lifecycle_state": position.state,
+                }
+            # [Dated note, 2026-10-07, L23: reached now only by a short report
+            # for an order that is not the entry in flight. An ERROR already
+            # standing keeps ITS reason — before this, a re-read overwrote a
+            # named DUST with this generic one (found by the F28 gate).]
+            if position.state == "ERROR":
+                return {
+                    "status": "NO_LIFECYCLE_CHANGE",
+                    "reason": f"state=ERROR ({position.last_error})",
+                    "lifecycle_state": position.state,
+                }
             self.lifecycle.mark_error("partial_fill_not_supported_yet")
             return {
                 "status": "LIFECYCLE_ERROR",
@@ -834,6 +1484,10 @@ class LiveBot:
             # Family C6. A pause held only in memory is lifted by a crash.
             "capital_state": self.capital_state.snapshot(),
             "pause_ledger": self.pause_ledger.snapshot(),
+            # F23 (CL-67): an order whose existence is unknown survives the
+            # restart as unknown, with its lookup state.
+            "pending_unknown": {k: dict(v) for k, v in self.pending_unknown.items()},
+            "refusal_halt": self.refusal_halt,
         }
 
 
@@ -890,12 +1544,42 @@ class LiveBot:
         if self.ambiguity.blocking:
             self.reconciliation_required = True
 
+        # F23 (CL-67, CL-70): unknown orders carried in the snapshot, and —
+        # the case the snapshot cannot carry — intents on the journal that
+        # the process died before answering. Each is looked up by client id
+        # before anything else is sent.
+        self.pending_unknown = {k: dict(v) for k, v in
+                                (state.get("pending_unknown") or {}).items()}
+        self.refusal_halt = state.get("refusal_halt")
+        if self.event_log is not None:
+            for row in oel.unanswered_intents(oel.read(self.event_log.path).rows):
+                cid = row.get("client_order_id")
+                if not cid or cid in self.pending_unknown:
+                    continue
+                aid = f"{row.get('decision_id')}:intent-unanswered-at-restart"
+                if not any(a.action_id == aid for a in self.ambiguity.all_actions):
+                    self.ambiguity.record(
+                        action_id=aid, instrument=str(row.get("symbol")),
+                        kind=ActionKind.ORDER_SUBMIT, reason=AmbiguityReason.RESTART,
+                        opened_at=str(row.get("ts_origin")),
+                        detail="journaled intent with no answer: the process died "
+                               "between writing the intent and recording the reply")
+                self.pending_unknown[cid] = {
+                    "tag": row.get("tag"), "deadline": row.get("deadline"),
+                    "empty": 0, "action_id": aid,
+                    "decision_id": row.get("decision_id"),
+                    "symbol": row.get("symbol"), "class": "RESTART"}
+            self._journal(oel.RESTART, unknown=sorted(self.pending_unknown))
+        if self.pending_unknown:
+            self.reconciliation_required = True
+
         # §30 restart discipline: an order in flight at restart is UNKNOWN,
         # never assumed unfilled and resent. Reconciliation against the venue
         # is required before any further order is sent, for any symbol.
         marked_unknown = self._mark_non_terminal_orders_unknown()
         if marked_unknown:
             self.reconciliation_required = True
+            self._restart_reconcile_due = True
 
         return {
             "status": "RESTORED",

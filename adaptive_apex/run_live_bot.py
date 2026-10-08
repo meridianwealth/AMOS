@@ -8,6 +8,7 @@ from adaptive_apex.runtime.reconciler import (
 )
 from adaptive_apex.runtime.live_risk import LiveRiskManager
 from adaptive_apex.runtime import reconcile_ledger
+from adaptive_apex.runtime import account_lock
 from adaptive_apex.compliance.universe import InstrumentSpec
 
 
@@ -32,6 +33,23 @@ def main() -> None:
     broker_name = cfg["broker"]["name"]
     broker_cfg = cfg[broker_name]
 
+    # L23 CR-LIVE-PATH-RESIDUE (CL-122, 2026-10-07). This runner builds an
+    # order-sending LiveBot on the same account as `run_live_loop.py` and
+    # was not named by the fault row. One runner per venue account, taken
+    # before the adapter exists (`runtime/account_lock.py`).
+    import time as _time
+    lock = account_lock.AccountLock(
+        broker_name, account=broker_cfg.get("account_label"))
+    print({"account_lock": lock.acquire(
+        started=_time.strftime("%Y-%m-%dT%H:%M:%SZ", _time.gmtime()),
+        entry_point="run_live_bot")})
+    try:
+        _run(cfg, broker_name, broker_cfg)
+    finally:
+        lock.release()
+
+
+def _run(cfg, broker_name, broker_cfg) -> None:
     adapter = build_live_adapter(broker_name, config=broker_cfg)
 
     live_cfg = cfg["live"]

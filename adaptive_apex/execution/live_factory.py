@@ -23,6 +23,28 @@ from adaptive_apex.execution.live_kraken_adapter import (
 
 
 def build_live_adapter(name: str, config: dict | None = None):
+    """Build the named broker adapter and REFUSE one that is not a full venue
+    contract (F23, CL-71, 2026-10-07).
+
+    The venue surface was not a contract: `LiveKrakenAdapter` did not inherit
+    `LiveAdapterBase`, so the broker the config names had no
+    `get_open_positions`, `list_open_orders`, `cancel_order` or
+    `get_account_snapshot`, and the gap surfaced only at its first reconcile
+    (as RECONCILE_FAILED, every time). Inheritance makes an omitted method a
+    TypeError at construction; this check makes a non-inheriting adapter one
+    too. Adding a broker is one adapter class and one branch below."""
+    from adaptive_apex.execution.live_adapter_base import LiveAdapterBase
+
+    adapter = _build_live_adapter(name, config)
+    if not isinstance(adapter, LiveAdapterBase):
+        raise TypeError(
+            f"{type(adapter).__name__} does not implement LiveAdapterBase; a "
+            "broker without the venue contract (positions, open orders, "
+            "cancel, account snapshot) cannot be reconciled and is refused")
+    return adapter
+
+
+def _build_live_adapter(name: str, config: dict | None = None):
     config = config or {}
     name = (name or "").lower()
 

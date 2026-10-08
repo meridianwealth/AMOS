@@ -4,21 +4,30 @@
   {
    "consumed_by": [],
    "implementation_refs": [
+    "adaptive_apex/alerts/outbox.py",
+    "adaptive_apex/execution/impact_estimate.py",
+    "adaptive_apex/governance/ledger_stage.py",
     "adaptive_apex/health/authority.py",
     "adaptive_apex/health/backfill.py",
+    "adaptive_apex/health/harmony_nightly.py",
     "adaptive_apex/health/honesty.py",
     "adaptive_apex/health/ledger.py",
+    "adaptive_apex/health/loop_stages.py",
     "adaptive_apex/health/temporal.py",
     "adaptive_apex/prospecting/emission.py",
     "adaptive_apex/prospecting/fabric_ledger.py",
     "adaptive_apex/prospecting/frontier.py",
     "adaptive_apex/prospecting/ledger_folds.py",
     "adaptive_apex/research/forward_feedback.py",
+    "adaptive_apex/research/look_ledger.py",
+    "adaptive_apex/research/mechanism_proposer.py",
     "adaptive_apex/runtime/ambiguity.py",
     "adaptive_apex/runtime/approval_ledger.py",
     "adaptive_apex/runtime/evidence_ledger.py",
     "adaptive_apex/runtime/lesson_ledger.py",
-    "adaptive_apex/runtime/prediction_ledger.py"
+    "adaptive_apex/runtime/prediction_ledger.py",
+    "adaptive_apex/runtime/reconcile_ledger.py",
+    "adaptive_apex/testing/exchange_rate_wire.py"
    ],
    "name": "health.ledger",
    "owners": [
@@ -33,7 +42,13 @@
   {
    "consumed_by": [],
    "implementation_refs": [
-    "adaptive_apex/health/finding.py"
+    "adaptive_apex/health/finding.py",
+    "adaptive_apex/health/finding_persistence.py",
+    "adaptive_apex/health/gap_escalation.py",
+    "adaptive_apex/health/milestone_relevance.py",
+    "adaptive_apex/health/receipt_findings.py",
+    "adaptive_apex/health/register_rows.py",
+    "adaptive_apex/health/struck_ratchet.py"
    ],
    "name": "health.finding",
    "owners": [],
@@ -75,6 +90,7 @@
    "consumed_by": [],
    "implementation_refs": [
     "adaptive_apex/health/__init__.py",
+    "adaptive_apex/health/benchmark.py",
     "adaptive_apex/health/capability.py",
     "adaptive_apex/health/checkers/__init__.py",
     "adaptive_apex/health/checkers/alive.py",
@@ -85,6 +101,12 @@
     "adaptive_apex/health/checkers/harmony.py",
     "adaptive_apex/health/checkers/productive.py",
     "adaptive_apex/health/crew_page.py",
+    "adaptive_apex/health/daemon_code.py",
+    "adaptive_apex/health/detector_changes.py",
+    "adaptive_apex/health/fix_loop.py",
+    "adaptive_apex/health/freeze_board.py",
+    "adaptive_apex/health/question_proof.py",
+    "adaptive_apex/health/receipt_findings.py",
     "adaptive_apex/health/self_test.py",
     "adaptive_apex/research/design_sims/checker_v10_vs_v9_sim.py",
     "adaptive_apex/research/design_sims/checker_v6_ext.py",
@@ -123,7 +145,8 @@
     "adaptive_apex/runtime/kill_conditions.py",
     "adaptive_apex/runtime/latency_monitor.py",
     "adaptive_apex/runtime/regime_exit.py",
-    "adaptive_apex/runtime/spread_monitor.py"
+    "adaptive_apex/runtime/spread_monitor.py",
+    "adaptive_apex/testing/forward_intake.py"
    ],
    "name": "health.monitors",
    "owners": [],
@@ -151,6 +174,7 @@
    "implementation_refs": [
     "adaptive_apex/governance/authority.py",
     "adaptive_apex/health/authority.py",
+    "adaptive_apex/health/authority_gate.py",
     "adaptive_apex/research/design_sims/remediation_authority_sim.py",
     "adaptive_apex/scenarios/family_f.py"
    ],
@@ -179,7 +203,8 @@
   {
    "consumed_by": [],
    "implementation_refs": [
-    "adaptive_apex/health/crew_page.py"
+    "adaptive_apex/health/crew_page.py",
+    "adaptive_apex/reporting/crew_activity.py"
    ],
    "name": "health.crew_page",
    "owners": [],
@@ -258,6 +283,7 @@
   {
    "consumed_by": [],
    "implementation_refs": [
+    "adaptive_apex/health/runtime_reach.py",
     "adaptive_apex/health/watcher.py"
    ],
    "name": "health.watcher",
@@ -312,6 +338,7 @@
    "consumed_by": [],
    "implementation_refs": [
     "adaptive_apex/health/coverage_closure.py",
+    "adaptive_apex/health/opportunity_disposition.py",
     "adaptive_apex/health/opportunity_replay.py",
     "adaptive_apex/health/stage_probers.py"
    ],
@@ -342,6 +369,9 @@
    "consumed_by": [],
    "implementation_refs": [
     "adaptive_apex/health/interface_questions.py",
+    "adaptive_apex/prospecting/boundary_learning.py",
+    "adaptive_apex/prospecting/phase_calendar.py",
+    "adaptive_apex/research/holdout_reservation.py",
     "adaptive_apex/runtime/exposure_ladder.py",
     "adaptive_apex/testing/composition.py"
    ],
@@ -806,6 +836,7 @@
   {
    "consumed_by": [],
    "implementation_refs": [
+    "adaptive_apex/health/activity_stamps.py",
     "adaptive_apex/prospecting/condition_stamps.py",
     "adaptive_apex/research/spawn_priors.py"
    ],
@@ -915,6 +946,7 @@
   {
    "consumed_by": [],
    "implementation_refs": [
+    "adaptive_apex/data_vendors/response_taxonomy.py",
     "adaptive_apex/health/coverage_closure.py",
     "adaptive_apex/prospecting/taxonomy.py"
    ],
@@ -923,6 +955,446 @@
    "requirement_refs": [
     "prospecting.taxonomy"
    ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/allocator_learning.py"
+   ],
+   "name": "adaptive_apex/health/allocator_learning.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/baseline_integrity.py"
+   ],
+   "name": "adaptive_apex/health/baseline_integrity.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/blank_fields.py"
+   ],
+   "name": "adaptive_apex/health/blank_fields.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/cited_values.py"
+   ],
+   "name": "adaptive_apex/health/cited_values.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/closure_chain.py"
+   ],
+   "name": "adaptive_apex/health/closure_chain.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/component_implementation.py"
+   ],
+   "name": "adaptive_apex/health/component_implementation.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/component_vetting.py"
+   ],
+   "name": "adaptive_apex/health/component_vetting.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/creation_funnel.py"
+   ],
+   "name": "adaptive_apex/health/creation_funnel.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/data_need.py"
+   ],
+   "name": "adaptive_apex/health/data_need.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/deferral.py"
+   ],
+   "name": "adaptive_apex/health/deferral.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/door_records.py"
+   ],
+   "name": "adaptive_apex/health/door_records.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/drill_real.py"
+   ],
+   "name": "adaptive_apex/health/drill_real.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/false_alarms.py"
+   ],
+   "name": "adaptive_apex/health/false_alarms.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/field_reach.py"
+   ],
+   "name": "adaptive_apex/health/field_reach.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/fix_judgement.py"
+   ],
+   "name": "adaptive_apex/health/fix_judgement.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/freshness_wire.py"
+   ],
+   "name": "adaptive_apex/health/freshness_wire.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/funnel_constraint.py"
+   ],
+   "name": "adaptive_apex/health/funnel_constraint.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/governance_interval.py"
+   ],
+   "name": "adaptive_apex/health/governance_interval.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/grounded_live.py"
+   ],
+   "name": "adaptive_apex/health/grounded_live.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/order_freshness.py"
+   ],
+   "name": "adaptive_apex/health/order_freshness.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/plant_weekly.py"
+   ],
+   "name": "adaptive_apex/health/plant_weekly.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/protocol_lens.py"
+   ],
+   "name": "adaptive_apex/health/protocol_lens.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/reach.py"
+   ],
+   "name": "adaptive_apex/health/reach.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/read_attest.py"
+   ],
+   "name": "adaptive_apex/health/read_attest.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/repeat_failure.py"
+   ],
+   "name": "adaptive_apex/health/repeat_failure.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/row_integrity.py"
+   ],
+   "name": "adaptive_apex/health/row_integrity.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/spec_requirements.py"
+   ],
+   "name": "adaptive_apex/health/spec_requirements.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/stage_plants.py"
+   ],
+   "name": "adaptive_apex/health/stage_plants.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/stale_inputs.py"
+   ],
+   "name": "adaptive_apex/health/stale_inputs.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/store_invariants.py"
+   ],
+   "name": "adaptive_apex/health/store_invariants.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/store_liveness.py"
+   ],
+   "name": "adaptive_apex/health/store_liveness.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/struck_list.py"
+   ],
+   "name": "adaptive_apex/health/struck_list.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/structure.py"
+   ],
+   "name": "adaptive_apex/health/structure.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/unverified_figures.py"
+   ],
+   "name": "adaptive_apex/health/unverified_figures.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/availability_verdict.py"
+   ],
+   "name": "adaptive_apex/prospecting/availability_verdict.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/certified_holdings.py"
+   ],
+   "name": "adaptive_apex/prospecting/certified_holdings.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/cost_coverage.py"
+   ],
+   "name": "adaptive_apex/prospecting/cost_coverage.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/data_profile.py"
+   ],
+   "name": "adaptive_apex/prospecting/data_profile.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/departures.py"
+   ],
+   "name": "adaptive_apex/prospecting/departures.py",
+   "owners": [],
+   "requirement_refs": [],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/handoff.py"
+   ],
+   "name": "adaptive_apex/prospecting/handoff.py",
+   "owners": [],
+   "requirement_refs": [],
    "status": "current",
    "truth_level": "IMPLEMENTED"
   }

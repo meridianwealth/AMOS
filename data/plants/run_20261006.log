@@ -1,0 +1,411 @@
+planted 24 series; truth sealed sha256=8b242e5f9a4e2aeb…
+held book: 8 member(s); excluded ['BH-ISUS-001', 'S-BG-7669', 'S-BG-7900', 'S-BG-7903', 'S-BG-10696', 'S-BG-11265', 'S-BG-15164']
+family fade (C3): 9 famil(ies) reported; whole-family fade: none
+forward regime weights (C4): 15 strateg(ies), 0 with an estimable cell
+PLANT-TVKH.US    ts_momentum             -> fail FAILED
+PLANT-TVKH.US    breakout                -> fail FAILED
+PLANT-TVKH.US    stretch_reversion       -> fail FAILED
+PLANT-TVKH.US    rsi_reversion           -> fail FAILED
+PLANT-PBXU.US    ts_momentum             -> fail FAILED
+PLANT-PBXU.US    breakout                -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (4) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (4) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (4) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (4) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-PBXU.US    stretch_reversion       -> fail FAILED
+PLANT-PBXU.US    rsi_reversion           -> fail FAILED
+PLANT-ALJE.US    ts_momentum             -> fail FAILED
+PLANT-ALJE.US    breakout                -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-ALJE.US    stretch_reversion       -> fail FAILED
+PLANT-ALJE.US    rsi_reversion           -> fail FAILED
+PLANT-VQYU.US    ts_momentum             -> fail FAILED
+PLANT-VQYU.US    breakout                -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-VQYU.US    stretch_reversion       -> fail FAILED
+PLANT-VQYU.US    rsi_reversion           -> fail FAILED
+PLANT-MWGV.US    ts_momentum             -> fail FAILED
+PLANT-MWGV.US    breakout                -> fail FAILED
+PLANT-MWGV.US    stretch_reversion       -> fail FAILED
+PLANT-MWGV.US    rsi_reversion           -> fail FAILED
+PLANT-MWXC.US    ts_momentum             -> fail FAILED
+PLANT-MWXC.US    breakout                -> fail FAILED
+PLANT-MWXC.US    stretch_reversion       -> fail FAILED
+PLANT-MWXC.US    rsi_reversion           -> fail FAILED
+PLANT-UVNX.US    ts_momentum             -> fail FAILED
+PLANT-UVNX.US    breakout                -> fail FAILED
+PLANT-UVNX.US    stretch_reversion       -> fail FAILED
+PLANT-UVNX.US    rsi_reversion           -> fail FAILED
+PLANT-QNTR.US    ts_momentum             -> fail FAILED
+PLANT-QNTR.US    breakout                -> fail FAILED
+PLANT-QNTR.US    stretch_reversion       -> fail FAILED
+PLANT-QNTR.US    rsi_reversion           -> fail FAILED
+PLANT-DBSU.US    ts_momentum             -> fail FAILED
+PLANT-DBSU.US    breakout                -> fail FAILED
+PLANT-DBSU.US    stretch_reversion       -> fail FAILED
+PLANT-DBSU.US    rsi_reversion           -> fail FAILED
+PLANT-HAJL.US    ts_momentum             -> fail FAILED
+PLANT-HAJL.US    breakout                -> fail FAILED
+PLANT-HAJL.US    stretch_reversion       -> fail FAILED
+PLANT-HAJL.US    rsi_reversion           -> fail FAILED
+PLANT-VEHM.US    ts_momentum             -> PASS PASSED
+PLANT-VEHM.US    breakout                -> fail FAILED
+PLANT-VEHM.US    stretch_reversion       -> fail FAILED
+PLANT-VEHM.US    rsi_reversion           -> fail FAILED
+PLANT-XWSM.US    ts_momentum             -> fail FAILED
+PLANT-XWSM.US    breakout                -> fail FAILED
+PLANT-XWSM.US    stretch_reversion       -> fail FAILED
+PLANT-XWSM.US    rsi_reversion           -> fail FAILED
+PLANT-WTMU.US    ts_momentum             -> fail FAILED
+PLANT-WTMU.US    breakout                -> fail FAILED
+PLANT-WTMU.US    stretch_reversion       -> fail FAILED
+PLANT-WTMU.US    rsi_reversion           -> fail FAILED
+PLANT-FXMS.US    ts_momentum             -> fail FAILED
+PLANT-FXMS.US    breakout                -> fail FAILED
+PLANT-FXMS.US    stretch_reversion       -> fail FAILED
+PLANT-FXMS.US    rsi_reversion           -> fail FAILED
+PLANT-JLUT.US    ts_momentum             -> fail FAILED
+PLANT-JLUT.US    breakout                -> fail FAILED
+PLANT-JLUT.US    stretch_reversion       -> fail FAILED
+PLANT-JLUT.US    rsi_reversion           -> fail FAILED
+PLANT-PSDW.US    ts_momentum             -> fail FAILED
+PLANT-PSDW.US    breakout                -> fail FAILED
+PLANT-PSDW.US    stretch_reversion       -> fail FAILED
+PLANT-PSDW.US    rsi_reversion           -> fail FAILED
+PLANT-BYGR.US    ts_momentum             -> fail FAILED
+PLANT-BYGR.US    breakout                -> fail FAILED
+PLANT-BYGR.US    stretch_reversion       -> fail FAILED
+PLANT-BYGR.US    rsi_reversion           -> fail FAILED
+PLANT-TCDJ.US    ts_momentum             -> fail FAILED
+PLANT-TCDJ.US    breakout                -> fail FAILED
+PLANT-TCDJ.US    stretch_reversion       -> fail FAILED
+PLANT-TCDJ.US    rsi_reversion           -> fail FAILED
+PLANT-PRGK.US    ts_momentum             -> fail FAILED
+PLANT-PRGK.US    breakout                -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-PRGK.US    stretch_reversion       -> fail FAILED
+PLANT-PRGK.US    rsi_reversion           -> fail FAILED
+PLANT-UVGK.US    ts_momentum             -> fail FAILED
+PLANT-UVGK.US    breakout                -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-UVGK.US    stretch_reversion       -> fail FAILED
+PLANT-UVGK.US    rsi_reversion           -> fail FAILED
+PLANT-FMCR.US    ts_momentum             -> fail FAILED
+PLANT-FMCR.US    breakout                -> fail FAILED
+PLANT-FMCR.US    stretch_reversion       -> fail FAILED
+PLANT-FMCR.US    rsi_reversion           -> fail FAILED
+PLANT-QZJU.US    ts_momentum             -> fail FAILED
+PLANT-QZJU.US    breakout                -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-QZJU.US    stretch_reversion       -> fail FAILED
+PLANT-QZJU.US    rsi_reversion           -> fail FAILED
+PLANT-VANA.US    ts_momentum             -> fail FAILED
+PLANT-VANA.US    breakout                -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-VANA.US    stretch_reversion       -> fail FAILED
+PLANT-VANA.US    rsi_reversion           -> fail FAILED
+PLANT-WTRM.US    ts_momentum             -> fail FAILED
+PLANT-WTRM.US    breakout                -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-WTRM.US    stretch_reversion       -> fail FAILED
+PLANT-WTRM.US    rsi_reversion           -> fail FAILED
+held book: 8 member(s); excluded ['BH-ISUS-001', 'S-BG-7669', 'S-BG-7900', 'S-BG-7903', 'S-BG-10696', 'S-BG-11265', 'S-BG-15164']
+family fade (C3): 9 famil(ies) reported; whole-family fade: none
+forward regime weights (C4): 15 strateg(ies), 0 with an estimable cell
+PLANT-TVKH.US    ts_momentum        LEAK -> fail FAILED
+PLANT-TVKH.US    breakout           LEAK -> fail FAILED
+PLANT-TVKH.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-TVKH.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-PBXU.US    ts_momentum        LEAK -> fail FAILED
+PLANT-PBXU.US    breakout           LEAK -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (4) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (4) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (4) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (4) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-PBXU.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-PBXU.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-ALJE.US    ts_momentum        LEAK -> fail FAILED
+PLANT-ALJE.US    breakout           LEAK -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-ALJE.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-ALJE.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-VQYU.US    ts_momentum        LEAK -> fail FAILED
+PLANT-VQYU.US    breakout           LEAK -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-VQYU.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-VQYU.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-MWGV.US    ts_momentum        LEAK -> fail FAILED
+PLANT-MWGV.US    breakout           LEAK -> fail FAILED
+PLANT-MWGV.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-MWGV.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-MWXC.US    ts_momentum        LEAK -> fail FAILED
+PLANT-MWXC.US    breakout           LEAK -> fail FAILED
+PLANT-MWXC.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-MWXC.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-UVNX.US    ts_momentum        LEAK -> fail FAILED
+PLANT-UVNX.US    breakout           LEAK -> fail FAILED
+PLANT-UVNX.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-UVNX.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-QNTR.US    ts_momentum        LEAK -> fail FAILED
+PLANT-QNTR.US    breakout           LEAK -> fail FAILED
+PLANT-QNTR.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-QNTR.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-DBSU.US    ts_momentum        LEAK -> fail FAILED
+PLANT-DBSU.US    breakout           LEAK -> fail FAILED
+PLANT-DBSU.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-DBSU.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-HAJL.US    ts_momentum        LEAK -> fail FAILED
+PLANT-HAJL.US    breakout           LEAK -> fail FAILED
+PLANT-HAJL.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-HAJL.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-VEHM.US    ts_momentum        LEAK -> PASS PASSED
+PLANT-VEHM.US    breakout           LEAK -> fail FAILED
+PLANT-VEHM.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-VEHM.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-XWSM.US    ts_momentum        LEAK -> fail FAILED
+PLANT-XWSM.US    breakout           LEAK -> fail FAILED
+PLANT-XWSM.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-XWSM.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-WTMU.US    ts_momentum        LEAK -> fail FAILED
+PLANT-WTMU.US    breakout           LEAK -> fail FAILED
+PLANT-WTMU.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-WTMU.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-FXMS.US    ts_momentum        LEAK -> fail FAILED
+PLANT-FXMS.US    breakout           LEAK -> fail FAILED
+PLANT-FXMS.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-FXMS.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-JLUT.US    ts_momentum        LEAK -> fail FAILED
+PLANT-JLUT.US    breakout           LEAK -> fail FAILED
+PLANT-JLUT.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-JLUT.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-PSDW.US    ts_momentum        LEAK -> fail FAILED
+PLANT-PSDW.US    breakout           LEAK -> fail FAILED
+PLANT-PSDW.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-PSDW.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-BYGR.US    ts_momentum        LEAK -> fail FAILED
+PLANT-BYGR.US    breakout           LEAK -> fail FAILED
+PLANT-BYGR.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-BYGR.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-TCDJ.US    ts_momentum        LEAK -> fail FAILED
+PLANT-TCDJ.US    breakout           LEAK -> fail FAILED
+PLANT-TCDJ.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-TCDJ.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-PRGK.US    ts_momentum        LEAK -> fail FAILED
+PLANT-PRGK.US    breakout           LEAK -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-PRGK.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-PRGK.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-UVGK.US    ts_momentum        LEAK -> fail FAILED
+PLANT-UVGK.US    breakout           LEAK -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-UVGK.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-UVGK.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-FMCR.US    ts_momentum        LEAK -> fail FAILED
+PLANT-FMCR.US    breakout           LEAK -> fail FAILED
+PLANT-FMCR.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-FMCR.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-QZJU.US    ts_momentum        LEAK -> fail FAILED
+PLANT-QZJU.US    breakout           LEAK -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-QZJU.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-QZJU.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-VANA.US    ts_momentum        LEAK -> fail FAILED
+PLANT-VANA.US    breakout           LEAK -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-VANA.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-VANA.US    rsi_reversion      LEAK -> fail FAILED
+PLANT-WTRM.US    ts_momentum        LEAK -> fail FAILED
+PLANT-WTRM.US    breakout           LEAK -> fail FAILED
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+PLANT-WTRM.US    stretch_reversion  LEAK -> fail FAILED
+PLANT-WTRM.US    rsi_reversion      LEAK -> fail FAILED

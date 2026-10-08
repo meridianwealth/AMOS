@@ -266,6 +266,18 @@ def test_working_orders_for_a_suspended_instrument_are_pulled():
                           side="BUY", quantity=0.001, status="SUBMITTED",
                           submitted_ts="1000"))
     bot = _bot(order_book=book)
+    # ~~(no cancel on the fake adapter)~~ RE-SCORED 2026-10-07 (F23, CL-71):
+    # the fixture's adapter had NO `cancel_order`, and this test asserted the
+    # order was marked CANCELLED regardless — the exact defect CL-71 records
+    # ("`cancel_orders_for_suspended` marks an order CANCELLED locally while
+    # it stays live") and the opposite of the method's own docstring ("the
+    # local status is only updated when it succeeds"). Two owners
+    # contradicting is the finding (R4 a). "Pulled" means pulled AT THE
+    # VENUE, so the fixture now gives the venue a cancel that succeeds; the
+    # criterion — the order ends CANCELLED and off the open list — is
+    # unchanged. The no-cancel case is pinned below by its own test.
+    bot.adapter.cancel_order = lambda order_id: {"order_id": order_id,
+                                                 "status": "CANCELLED"}
 
     cancelled = bot.cancel_orders_for_suspended(
         SYMBOL, "feed went stale after approval")
@@ -273,6 +285,19 @@ def test_working_orders_for_a_suspended_instrument_are_pulled():
     assert [c.order_id for c in cancelled] == ["APPROVED1"]
     assert book.get("APPROVED1").status == "CANCELLED"
     assert book.open_orders() == []
+
+
+def test_an_adapter_that_cannot_cancel_leaves_the_order_live_locally():
+    """F23 (CL-71): no `cancel_order` means nothing was cancelled at the
+    venue, so nothing may be recorded as cancelled here."""
+    book = LiveOrderBook()
+    book.upsert(LiveOrder(order_id="LIVE1", symbol=SYMBOL, venue="kraken",
+                          side="BUY", quantity=0.001, status="SUBMITTED",
+                          submitted_ts="1000"))
+    bot = _bot(order_book=book)
+    assert not hasattr(bot.adapter, "cancel_order")
+    assert bot.cancel_orders_for_suspended(SYMBOL, "stale") == []
+    assert book.get("LIVE1").status == "SUBMITTED"
 
 
 def test_a_filled_order_is_not_cancelled_because_it_already_happened():

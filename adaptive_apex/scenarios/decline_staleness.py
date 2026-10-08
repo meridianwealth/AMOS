@@ -1009,7 +1009,44 @@ def surface() -> tuple:
 #: `scenarios/` imports this module. Its single import edge is
 #: `execution/venue_fee_factory.py`, which `execution/cost_registry.py`
 #: consumes.
-VERIFIED_ON = "2026-10-05"
+#: **Re-verification, 2026-10-07 — F23's live order path (addendum 615).**
+#: `execution/venue_errors.py`, `runtime/account_sync.py`,
+#: `runtime/order_event_log.py`, `runtime/submit_resolution.py`,
+#: `runtime/venue_guard.py`. **HARVEST: NIL — and the declines were RE-READ,
+#: not waved through.** Every remaining decline was read against them:
+#:
+#:   * **A5-3, B3-1, G2-4, A1-2/A1-3 and J1-1 all stand on open item #54**:
+#:     their oracles read `order_size_gbp > 0`, and no scenario in this suite
+#:     reaches an order — the economics gate refuses every candidate. The five
+#:     modules act AFTER an order exists (classifying a venue refusal, looking
+#:     an unknown order up by client id, repairing the picture, reading the
+#:     venue's mode, journaling the event), so none of them can make a
+#:     decision appear for these oracles to observe. B3-1 (connection
+#:     flapping) and A5-3 (a duplicate producing a SECOND order) are the
+#:     nearest in subject and still count a quantity that never moves.
+#:   * **C1, C3 and C4** are regime and liquidity declines; nothing here
+#:     touches either.
+#:   * **D3-1..D3-4 and G1-1..G1-4 were ALREADY scored** on the real
+#:     `RejectionLedger` and `DecisionJournal`. `order_event_log` is a durable
+#:     LIVE-PATH record beside the journal, not a replacement for it, so G1's
+#:     verdicts stand on the object they always read.
+#:   * **What DID change, so nobody reads "nil" as "nothing moved":** the live
+#:     bot now CALLS `order_rejection` (CL-67), which until today only this
+#:     harness did — D3's scored behaviour is now production behaviour, not a
+#:     harness-only claim.
+#: **Re-verification, 2026-10-07 — L23 `CR-LIVE-PATH-RESIDUE` (CL-121,
+#: CL-122).** `runtime/account_lock.py` arrived; `runtime/live_bot.py` and
+#: `runtime/live_lifecycle.py` (already on the surface) changed. **HARVEST:
+#: NIL, re-read:** the lock acts at PROCESS START, before any bot exists, and
+#: no scenario starts a runner; A5-3 (a duplicate producing a SECOND order) is
+#: nearest in subject and its oracle still reads `order_size_gbp > 0`, which
+#: no scenario reaches (open item #54). The short-entry adoption acts after a
+#: fill exists; B3-3 (`partial_position`) and the D2 family were RE-SCORED
+#: through `tests/test_scenario_results_m11.py` and the partial-position
+#: tests, unchanged — B3-3's two limbs hold (the filled quantity is recorded,
+#: never the intended one, and nothing completes it), and `assess_fill` is
+#: now the live bot's own judgement of "short" too.
+VERIFIED_ON = "2026-10-07"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1155,6 +1192,7 @@ VERIFIED_SURFACE = (
     "execution/quote_coverage.py",   # arrived 2026-09-26, harvest NIL
     "execution/quote_windows.py",    # arrived 2026-09-30, harvest NIL
     "execution/spread_estimate.py",
+    "execution/venue_errors.py",         # arrived 2026-10-07 (F23), harvest NIL
     "execution/venue_fee_adapter_base.py",   # arrived 2026-09-26, harvest NIL
     "execution/venue_fee_factory.py",        # arrived 2026-09-26, harvest NIL
     "execution/venue_fee_measure.py",
@@ -1164,6 +1202,8 @@ VERIFIED_SURFACE = (
                                             # gate did not tip, orders
                                             # placed still ['G1-3']
     "execution/venue_fee_per_share.py",      # arrived 2026-09-26, harvest NIL
+    "runtime/account_lock.py",           # arrived 2026-10-07 (L23), harvest NIL
+    "runtime/account_sync.py",           # arrived 2026-10-07 (F23), harvest NIL
     "runtime/adaptive_proposal.py",
     "runtime/ambiguity.py",
     "runtime/approval_ledger.py",
@@ -1205,6 +1245,7 @@ VERIFIED_SURFACE = (
     "runtime/live_state_store.py",
     "runtime/numeric_integrity.py",
     "runtime/open_positions.py",
+    "runtime/order_event_log.py",        # arrived 2026-10-07 (F23), harvest NIL
     "runtime/order_race_harness.py",   # arrived 2026-09-30, harvest NIL (a measurement, not a capability)
     "runtime/order_rejection.py",
     "runtime/paper_bot.py",
@@ -1237,6 +1278,7 @@ VERIFIED_SURFACE = (
     "runtime/slippage_model.py",
     "runtime/source_health.py",
     "runtime/spread_monitor.py",
+    "runtime/submit_resolution.py",      # arrived 2026-10-07 (F23), harvest NIL
     "runtime/trade_lifecycle.py",
     "runtime/trade_recorder.py",
     "runtime/tradeability.py",
@@ -1245,6 +1287,7 @@ VERIFIED_SURFACE = (
     "runtime/universe_applicability.py",
     "runtime/universe_state.py",
     "runtime/venue_availability.py",
+    "runtime/venue_guard.py",            # arrived 2026-10-07 (F23), harvest NIL
     "runtime/window_continuity.py",
 )
 

@@ -95,9 +95,19 @@ def test_partial_fill_does_not_open_position():
 
     result = bot.sync_order_into_lifecycle(synced)
 
-    assert result["status"] == "LIFECYCLE_ERROR"
-    assert result["reason"] == "partial_fill_not_supported_yet"
-    assert bot.lifecycle.position.state == "ERROR"
+    # [Struck 2026-10-07, L23 CR-LIVE-PATH-RESIDUE (CL-121): this test pinned
+    # the DEFECT, asserting
+    #     result["status"] == "LIFECYCLE_ERROR"
+    #     result["reason"] == "partial_fill_not_supported_yet"
+    #     bot.lifecycle.position.state == "ERROR"
+    # - a short fill latched the bot for good, holding the venue's quantity
+    # as zero. Re-scored, not regressed: its name's claim, that ONE read of a
+    # short fill does not open a position, still holds (the confirmation
+    # gate); the latch it pinned is what the cluster removes. The adoption on
+    # the SECOND read is pinned in tests/test_f28_live_path_residue.py.]
+    assert result["status"] == "ENTRY_SHORT_PENDING_CONFIRM"
+    assert bot.lifecycle.position.state == "ENTRY_SUBMITTED"
+    assert not bot.lifecycle.position.state == "OPEN"
 
 
 def test_duplicate_filled_entry_sync_does_not_reopen_position():

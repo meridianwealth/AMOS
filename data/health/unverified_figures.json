@@ -1,0 +1,49 @@
+{
+ "by_state": {
+  "TESTED": [],
+  "THIN": [
+   "BH-ISUS-001",
+   "S-BG-0238",
+   "S-BG-0239",
+   "S-BG-10924",
+   "S-BG-7669",
+   "S-BG-7685",
+   "S-BG-7900",
+   "S-BG-7903"
+  ],
+  "UNCOUNTED": [
+   "S-BG-10385",
+   "S-BG-12567",
+   "S-BG-14325",
+   "S-BG-15164",
+   "S-BG-8878"
+  ],
+  "UNFALSIFIABLE": [],
+  "UNVERIFIED": [
+   "S-BG-10696",
+   "S-BG-11265"
+  ]
+ },
+ "metrics_measured_on": "2026-10-03",
+ "outcome": "GREEN",
+ "published": 15,
+ "reasons": {
+  "BH-ISUS-001": "THIN: 20 of the ruled 30 informative forward observations \u2014 falsifiable, thinly tested",
+  "S-BG-0238": "THIN: 20 of the ruled 30 informative forward observations \u2014 falsifiable, thinly tested",
+  "S-BG-0239": "THIN: 20 of the ruled 30 informative forward observations \u2014 falsifiable, thinly tested",
+  "S-BG-10385": "UNCOUNTED: a T2 row exists (REFUSED) and carries no evidence block \u2014 the forward record was never counted: cost dial ABSENT: no cost schedule for '009150.KO' on any venue; the registry applies no default and substitutes no nearest match",
+  "S-BG-10696": "UNVERIFIED: 0 informative forward observations: the replay figures have been tested by nothing",
+  "S-BG-10924": "THIN: 10 of the ruled 30 informative forward observations \u2014 falsifiable, thinly tested",
+  "S-BG-11265": "UNVERIFIED: 0 informative forward observations: the replay figures have been tested by nothing",
+  "S-BG-12567": "UNCOUNTED: a T2 row exists (REFUSED) and carries no evidence block \u2014 the forward record was never counted: cost dial ABSENT: no cost schedule for 'DPLM.LSE' on any venue; the registry applies no default and substitutes no nearest match",
+  "S-BG-14325": "UNCOUNTED: a T2 row exists (REFUSED) and carries no evidence block \u2014 the forward record was never counted: cost dial ABSENT: no cost schedule for 'MCK.US' on any venue; the registry applies no default and substitutes no nearest match",
+  "S-BG-15164": "UNCOUNTED: a T2 row exists (REFUSED) and carries no evidence block \u2014 the forward record was never counted: cost dial ABSENT: no cost schedule for 'PSO.US' on any venue; the registry applies no default and substitutes no nearest match",
+  "S-BG-7669": "THIN: 19 of the ruled 30 informative forward observations \u2014 falsifiable, thinly tested",
+  "S-BG-7685": "THIN: 5 of the ruled 30 informative forward observations \u2014 falsifiable, thinly tested",
+  "S-BG-7900": "THIN: 12 of the ruled 30 informative forward observations \u2014 falsifiable, thinly tested",
+  "S-BG-7903": "THIN: 14 of the ruled 30 informative forward observations \u2014 falsifiable, thinly tested",
+  "S-BG-8878": "UNCOUNTED: a T2 row exists (REFUSED) and carries no evidence block \u2014 the forward record was never counted: cost dial ABSENT: no cost schedule for 'ABBN.SW' on any venue; the registry applies no default and substitutes no nearest match"
+ },
+ "run_on": "2026-10-08",
+ "t2_present": true
+}

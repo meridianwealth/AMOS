@@ -230,6 +230,35 @@ def signal_permutation(*, positions: Sequence[float],
     IID shuffle would produce a signal that flips daily, which no rule in this
     estate could generate. The permuted signal must be a plausible signal, or
     the comparison is against a strategy nobody could run.
+
+    **AND IT IS A BLOCK BOOTSTRAP, NOT A PERMUTATION — THE EXPOSURE CLAIM
+    ABOVE IS TRUE IN EXPECTATION ONLY** (corrected 2026-10-08, F01; no fault
+    id — the sentence is fixed in the same act and the ledger addendum of that
+    date is its record). `_stationary_bootstrap_indices` samples WITH
+    REPLACEMENT, so a
+    resampled signal uses some positions twice and others not at all and its
+    exposure varies. Measured (`scripts/measure_f01_validators.py`, M3) on a
+    persistent long/flat signal at a realised exposure of 0.50: resampled
+    exposure has **sd 0.063 and range [0.295, 0.702]**. The sentence above
+    should be read as *"will be long 60% of the time ON AVERAGE after
+    resampling"*; a true block permutation — a reordering, every element used
+    once — holds it at sd 0.0.
+
+    **THE CODE IS NOT CHANGED, AND THAT IS A MEASURED DECISION RATHER THAN A
+    DEFERRAL.** A true block permutation was built as a candidate and
+    REFUTED: `scripts/measure_f01_permutation_null.py` measured size and
+    power at a controlled level over 60 seeded worlds × 300 resamples, at two
+    exposures (0.50, 0.20) and four skill levels. Size is **identical** on
+    every arm (0.067 mid, 0.050 low, gap 0.000) and the power gain from the
+    true permutation is **+0.033 / +0.067 / +0.033** at mid exposure and
+    **-0.017 / +0.067 / -0.017** at low — every gap inside one standard error
+    of zero (~0.056 at 60 worlds on a rate near 0.25), with the signs
+    flipping. **THE HONEST LIMIT, carried here rather than in a summary:**
+    this measurement cannot distinguish a gain of a few points from none, and
+    the first run of it measured skill=1.0 and got power 1.000 against 1.000
+    — a saturated arm that discriminates nothing. What would re-open it is a
+    run at more worlds showing a consistent one-sided gap, or a strategy
+    class whose exposure is far from 0.5 and whose timing is weak.
     """
     if len(positions) != len(asset_returns):
         raise MonteCarloMisuse(

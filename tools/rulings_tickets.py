@@ -6,6 +6,8 @@ turned into a ledger entry yet, and the act of writing the addendum number back 
     py -3.14 tools/rulings_tickets.py --reversed RT-7 --reason "he reversed it in session on ..."
     py -3.14 tools/rulings_tickets.py --all                 # every ticket with its state
 
+Every listing ends with the CONDITIONAL rulings the sitting watches but does not ask (CL-132).
+
 A ticket is the owner's word on the record (`data/alerts/rulings.jsonl`, written by the bot and nothing
 else); the SESSION writes the ledger entry by the record's own route — an addendum, or a dated note under
 the item's own addendum — quoting the ticket's formulation verbatim, then marks the ticket applied with
@@ -60,7 +62,9 @@ def main(argv=None) -> int:
                                                               (a.all or (r["ticket"] not in am and r["ticket"] not in sup
                                                                          and r.get("disposition") in ("ACCEPT_DEFAULT", "OTHER", "ALREADY_RULED"))))]
     if not shown:
-        print("no open tickets"); return 0
+        print("no open tickets")
+        _print_watch()
+        return 0
     for r in shown:
         if r["ticket"] in sup:
             state = f"SUPERSEDED by {sup[r['ticket']]}" + (f" (had been applied as addendum {am[r['ticket']]}: append a dated note under it)" if r["ticket"] in am else "")
@@ -76,7 +80,21 @@ def main(argv=None) -> int:
             print(f"    his words: {r['his_words'][:200]}")
     rung, why = RL.authority_rung(ROOT)
     print(f"\nauthority ratchet: {rung} — {why}")
+    _print_watch()
     return 0
+
+
+def _print_watch() -> None:
+    """CL-132: the OPEN fault rows whose ruling is owed only when a trigger holds. The sitting does not ask
+    them, so this listing — the first thing a resuming session runs — is where they stay visible."""
+    try:
+        rows = RL.conditional_watch()
+    except Exception as exc:                       # a fault log that cannot be read is said, never silent
+        print(f"\nconditional rulings: the fault log could not be read ({exc})")
+        return
+    print(f"\nconditional rulings WATCHED, not asked ({len(rows)}) — owed the moment the trigger holds:")
+    for r in rows:
+        print(f"  {r['id']}: {r['clause'][:150]}")
 
 
 if __name__ == "__main__":

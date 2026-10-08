@@ -41,7 +41,7 @@
   "K18": true
  },
  "faults": 89,
- "newest_nightly": "2026-10-04",
+ "newest_nightly": "2026-10-05",
  "on": "2026-10-04",
  "rows": [
   {
@@ -53,18 +53,10 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "5 receipt(s) name it",
+    "live": "3 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
-    {
-     "checker": "GROUNDED",
-     "named": [
-      "judge"
-     ],
-     "outcome": "AMBER",
-     "question_id": "HC.read_attest"
-    },
     {
      "checker": "ALIVE",
      "named": [
@@ -88,14 +80,6 @@
      ],
      "outcome": "AMBER",
      "question_id": "HC.freshness"
-    },
-    {
-     "checker": "CORRECT",
-     "named": [
-      "judge"
-     ],
-     "outcome": "AMBER",
-     "question_id": "HC.plants.leak"
     }
    ],
    "register_row": "—",
@@ -359,7 +343,7 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "2 receipt(s) name it",
+    "live": "3 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -378,6 +362,14 @@
      ],
      "outcome": "AMBER",
      "question_id": "HC.reach"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "governance"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.protocol.P1.1"
     }
    ],
    "register_row": "—",
@@ -418,7 +410,7 @@
    "fresh_run": "2026-10-04 seed 20261004",
    "legs": {
     "class": "CAUGHT",
-    "live": "3 receipt(s) name it",
+    "live": "10 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -440,13 +432,36 @@
      "question_id": "H35a.scope"
     },
     {
-     "checker": "DOUBLE_LOOP",
+     "checker": "CAPABILITY",
      "named": [
-      "config",
-      "hunt_config"
+      "config"
      ],
-     "outcome": "RED",
-     "question_id": "H32.creation.forgets_correctly"
+     "outcome": "AMBER",
+     "question_id": "HC.protocol.summary"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "config"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.protocol.P1.1"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "config"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.protocol.P3.3"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "config"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.protocol.P3.4"
     }
    ],
    "register_row": "—",
@@ -469,19 +484,10 @@
    "fresh_run": null,
    "legs": {
     "class": "unmeasured",
-    "live": "1 receipt(s) name it",
+    "live": "no live receipt names it",
     "twin": "no twin on the record"
    },
-   "live_hits": [
-    {
-     "checker": "CORRECT",
-     "named": [
-      "sample_sufficiency"
-     ],
-     "outcome": "AMBER",
-     "question_id": "HC.plants.doors"
-    }
-   ],
+   "live_hits": [],
    "register_row": "—",
    "status": "OPEN",
    "tokens": [
@@ -749,7 +755,7 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "58 receipt(s) name it",
+    "live": "87 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -759,7 +765,7 @@
       "0"
      ],
      "outcome": "AMBER",
-     "question_id": "REPLAY.OPP-2026-09-02-1"
+     "question_id": "CAP.G8.adaptive_apex/health/allocator_learning."
     },
     {
      "checker": "CAPABILITY",
@@ -767,7 +773,7 @@
       "0"
      ],
      "outcome": "AMBER",
-     "question_id": "REPLAY.OPP-2026-09-02-2"
+     "question_id": "CAP.G8.adaptive_apex/health/baseline_integrity."
     },
     {
      "checker": "CAPABILITY",
@@ -775,7 +781,7 @@
       "0"
      ],
      "outcome": "AMBER",
-     "question_id": "REPLAY.OPP-2026-09-02-3"
+     "question_id": "CAP.G8.adaptive_apex/health/blank_fields.py"
     },
     {
      "checker": "CAPABILITY",
@@ -783,7 +789,7 @@
       "0"
      ],
      "outcome": "AMBER",
-     "question_id": "REPLAY.OPP-2026-09-03-1"
+     "question_id": "CAP.G8.adaptive_apex/health/closure_chain.py"
     },
     {
      "checker": "CAPABILITY",
@@ -791,7 +797,7 @@
       "0"
      ],
      "outcome": "AMBER",
-     "question_id": "REPLAY.OPP-2026-09-03-2"
+     "question_id": "CAP.G8.adaptive_apex/health/component_implement"
     },
     {
      "checker": "CAPABILITY",
@@ -799,7 +805,7 @@
       "0"
      ],
      "outcome": "AMBER",
-     "question_id": "REPLAY.OPP-2026-09-03-3"
+     "question_id": "CAP.G8.adaptive_apex/health/creation_funnel.py"
     }
    ],
    "register_row": "—",
@@ -1016,7 +1022,7 @@
    "fresh_run": "2026-10-04 seed 20261004",
    "legs": {
     "class": "CAUGHT",
-    "live": "3 receipt(s) name it",
+    "live": "4 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -1043,6 +1049,17 @@
      ],
      "outcome": "AMBER",
      "question_id": "HC.reach"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "governance",
+      "hypothesis",
+      "hypothesis_registry",
+      "hypothesis_registry.py"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.protocol.P1.1"
     }
    ],
    "register_row": "—",
@@ -1383,7 +1400,7 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "50 receipt(s) name it",
+    "live": "41 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -1459,7 +1476,7 @@
    "fresh_run": null,
    "legs": {
     "class": "unmeasured",
-    "live": "30 receipt(s) name it",
+    "live": "32 receipt(s) name it",
     "twin": "no twin on the record"
    },
    "live_hits": [
@@ -1543,7 +1560,7 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "6 receipt(s) name it",
+    "live": "7 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -1577,14 +1594,6 @@
       "event"
      ],
      "outcome": "AMBER",
-     "question_id": "REPLAY.OPP-2026-09-06-2"
-    },
-    {
-     "checker": "CAPABILITY",
-     "named": [
-      "event"
-     ],
-     "outcome": "AMBER",
      "question_id": "REPLAY.OPP-2026-09-07-1"
     },
     {
@@ -1594,6 +1603,16 @@
      ],
      "outcome": "AMBER",
      "question_id": "H32.tester.stage3_filling"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "family_mechanism",
+      "family_mechanism.py",
+      "hypothesis"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.protocol.P1.1"
     }
    ],
    "register_row": "—",
@@ -1682,7 +1701,7 @@
    "verdict": "CAUGHT"
   },
   {
-   "agreement": "class and twin agree; the live leg is silent tonight",
+   "agreement": "all three legs agree",
    "class": "K06",
    "class_name": "RECORD-CANNOT-REPLAY",
    "fault": "CL-49",
@@ -1690,10 +1709,19 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "no live receipt names it",
+    "live": "1 receipt(s) name it",
     "twin": "quiet"
    },
-   "live_hits": [],
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "stab"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.protocol.P1.1"
+    }
+   ],
    "register_row": "—",
    "status": "OPEN",
    "tokens": [
@@ -1718,7 +1746,7 @@
     "trades"
    ],
    "twinned": true,
-   "verdict": "CLASS-CAUGHT"
+   "verdict": "CAUGHT"
   },
   {
    "agreement": "all three legs agree",
@@ -1729,7 +1757,7 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "50 receipt(s) name it",
+    "live": "41 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -1808,7 +1836,7 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "43 receipt(s) name it",
+    "live": "46 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -1891,18 +1919,10 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "6 receipt(s) name it",
+    "live": "4 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
-    {
-     "checker": "GROUNDED",
-     "named": [
-      "judge"
-     ],
-     "outcome": "AMBER",
-     "question_id": "HC.read_attest"
-    },
     {
      "checker": "ALIVE",
      "named": [
@@ -1934,14 +1954,6 @@
      ],
      "outcome": "AMBER",
      "question_id": "ARCH.orphans"
-    },
-    {
-     "checker": "CORRECT",
-     "named": [
-      "judge"
-     ],
-     "outcome": "AMBER",
-     "question_id": "HC.plants.leak"
     }
    ],
    "register_row": "—",
@@ -2123,7 +2135,7 @@
    "fresh_run": "2026-10-04 seed 20261004",
    "legs": {
     "class": "CAUGHT",
-    "live": "7 receipt(s) name it",
+    "live": "6 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -2257,10 +2269,26 @@
    "fresh_run": "2026-10-04 seed 20261004",
    "legs": {
     "class": "CAUGHT",
-    "live": "2 receipt(s) name it",
+    "live": "4 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
+    {
+     "checker": "CORRECT",
+     "named": [
+      "holdout"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.stage.screen"
+    },
+    {
+     "checker": "CORRECT",
+     "named": [
+      "holdout"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.stage.pilot"
+    },
     {
      "checker": "ARCHITECTURE",
      "named": [
@@ -2331,7 +2359,7 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "39 receipt(s) name it",
+    "live": "41 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -2419,7 +2447,7 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "4 receipt(s) name it",
+    "live": "3 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -2446,14 +2474,6 @@
      ],
      "outcome": "AMBER",
      "question_id": "HC.freshness"
-    },
-    {
-     "checker": "CORRECT",
-     "named": [
-      "date"
-     ],
-     "outcome": "AMBER",
-     "question_id": "HC.plants.leak"
     }
    ],
    "register_row": "CL-57, CL-58",
@@ -2511,7 +2531,7 @@
    "verdict": "CAUGHT"
   },
   {
-   "agreement": "class and twin agree; the live leg is silent tonight",
+   "agreement": "all three legs agree",
    "class": "K10",
    "class_name": "TORN-RECORD",
    "fault": "CL-64",
@@ -2519,10 +2539,19 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "no live receipt names it",
+    "live": "1 receipt(s) name it",
     "twin": "quiet"
    },
-   "live_hits": [],
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "data_vendors"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.protocol.P4.1"
+    }
+   ],
    "register_row": "CL-61, CL-62, CL-63; addendum 447",
    "status": "OPEN",
    "tokens": [
@@ -2540,7 +2569,7 @@
     "trial_registry.py"
    ],
    "twinned": true,
-   "verdict": "CLASS-CAUGHT"
+   "verdict": "CAUGHT"
   },
   {
    "agreement": "outside a store's reach",
@@ -2569,7 +2598,7 @@
    "verdict": "NOT-A-STORE"
   },
   {
-   "agreement": "class and twin agree; the live leg is silent tonight",
+   "agreement": "all three legs agree",
    "class": "K12",
    "class_name": "REPEAT-FAILURE-NO-MEMORY",
    "fault": "CL-66",
@@ -2577,10 +2606,19 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "no live receipt names it",
+    "live": "1 receipt(s) name it",
     "twin": "quiet"
    },
-   "live_hits": [],
+   "live_hits": [
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "data_vendors"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.protocol.P4.1"
+    }
+   ],
    "register_row": "—",
    "status": "OPEN",
    "tokens": [
@@ -2596,7 +2634,7 @@
     "urllib"
    ],
    "twinned": true,
-   "verdict": "CLASS-CAUGHT"
+   "verdict": "CAUGHT"
   },
   {
    "agreement": "class and twin agree; the live leg is silent tonight",
@@ -2693,7 +2731,7 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "5 receipt(s) name it",
+    "live": "10 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -2748,6 +2786,14 @@
      ],
      "outcome": "AMBER",
      "question_id": "HC.door.replay"
+    },
+    {
+     "checker": "CORRECT",
+     "named": [
+      "print"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.daemon_code"
     }
    ],
    "register_row": "—",
@@ -2783,7 +2829,7 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "7 receipt(s) name it",
+    "live": "8 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -2812,28 +2858,28 @@
      "question_id": "item5.cell_predictions"
     },
     {
-     "checker": "CORRECT",
-     "named": [
-      "live"
-     ],
-     "outcome": "AMBER",
-     "question_id": "HC.false_alarms"
-    },
-    {
-     "checker": "CAPABILITY",
-     "named": [
-      "live"
-     ],
-     "outcome": "AMBER",
-     "question_id": "HC.reach"
-    },
-    {
      "checker": "CAPABILITY",
      "named": [
       "open"
      ],
      "outcome": "AMBER",
-     "question_id": "H41.L3.component:50"
+     "question_id": "HC.reach"
+    },
+    {
+     "checker": "CORRECT",
+     "named": [
+      "live"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.stage.screen"
+    },
+    {
+     "checker": "CORRECT",
+     "named": [
+      "live"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.stage.pilot"
     }
    ],
    "register_row": "referred: testing engine fault log; addendum 450; open item #30",
@@ -2952,12 +2998,12 @@
      "question_id": "HC.freshness"
     },
     {
-     "checker": "CORRECT",
+     "checker": "CAPABILITY",
      "named": [
-      "date"
+      "data_vendors"
      ],
      "outcome": "AMBER",
-     "question_id": "HC.plants.leak"
+     "question_id": "HC.protocol.P4.1"
     }
    ],
    "register_row": "CL-62, CL-61, CL-69, addenda 448, 452; R-TB-3",
@@ -3396,7 +3442,7 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "MISSED",
-    "live": "5 receipt(s) name it",
+    "live": "4 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -3431,14 +3477,6 @@
      ],
      "outcome": "AMBER",
      "question_id": "ARCH.orphans"
-    },
-    {
-     "checker": "ARCHITECTURE",
-     "named": [
-      "citation"
-     ],
-     "outcome": "AMBER",
-     "question_id": "ARCH.gaps"
     }
    ],
    "register_row": "—",
@@ -3479,12 +3517,12 @@
      "question_id": "Q17.C1.drill"
     },
     {
-     "checker": "GROUNDED",
+     "checker": "CORRECT",
      "named": [
       "head"
      ],
-     "outcome": "AMBER",
-     "question_id": "HC.read_attest"
+     "outcome": "RED",
+     "question_id": "Q17.C1"
     },
     {
      "checker": "CORRECT",
@@ -3526,18 +3564,10 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "4 receipt(s) name it",
+    "live": "7 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
-    {
-     "checker": "CAPABILITY",
-     "named": [
-      "series"
-     ],
-     "outcome": "AMBER",
-     "question_id": "H42.unverified_components"
-    },
     {
      "checker": "CORRECT",
      "named": [
@@ -3545,6 +3575,14 @@
      ],
      "outcome": "RED",
      "question_id": "Q17.C1.drill"
+    },
+    {
+     "checker": "CORRECT",
+     "named": [
+      "series"
+     ],
+     "outcome": "RED",
+     "question_id": "Q17.C1"
     },
     {
      "checker": "CAPABILITY",
@@ -3561,6 +3599,22 @@
      ],
      "outcome": "AMBER",
      "question_id": "HC.freshness"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "series"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.protocol.P3.3"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "data_vendors"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.protocol.P4.1"
     }
    ],
    "register_row": "I22 HC-FRESHNESS-WIRE",
@@ -3689,7 +3743,7 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "CAUGHT",
-    "live": "4 receipt(s) name it",
+    "live": "9 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -3711,6 +3765,14 @@
      "question_id": "H35a.requirements"
     },
     {
+     "checker": "CORRECT",
+     "named": [
+      "scripts"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.daemon_code"
+    },
+    {
      "checker": "CAPABILITY",
      "named": [
       "governance",
@@ -3726,6 +3788,15 @@
      ],
      "outcome": "AMBER",
      "question_id": "HC.field_reach"
+    },
+    {
+     "checker": "CAPABILITY",
+     "named": [
+      "governance",
+      "import"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.protocol.P1.1"
     }
    ],
    "register_row": "I05 HC-CLOSURE-SCRIPTS",
@@ -3752,7 +3823,7 @@
    "fresh_run": "2026-10-03 seed 20261003",
    "legs": {
     "class": "MISSED",
-    "live": "9 receipt(s) name it",
+    "live": "8 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -3794,16 +3865,6 @@
       "trials"
      ],
      "outcome": "AMBER",
-     "question_id": "REPLAY.OPP-2026-09-06-2"
-    },
-    {
-     "checker": "CAPABILITY",
-     "named": [
-      "kc4_pool",
-      "kc4_pool.jsonl",
-      "trials"
-     ],
-     "outcome": "AMBER",
      "question_id": "REPLAY.OPP-2026-09-07-1"
     },
     {
@@ -3813,6 +3874,18 @@
      ],
      "outcome": "AMBER",
      "question_id": "item5.cell_predictions"
+    },
+    {
+     "checker": "CORRECT",
+     "named": [
+      "bg_failures",
+      "bg_failures.jsonl",
+      "bg_passes",
+      "bg_passes.jsonl",
+      "loop_state"
+     ],
+     "outcome": "AMBER",
+     "question_id": "HC.door.tally"
     }
    ],
    "register_row": "—",
@@ -3870,7 +3943,7 @@
    "fresh_run": "2026-10-04 seed 20261004",
    "legs": {
     "class": "CAUGHT",
-    "live": "7 receipt(s) name it",
+    "live": "11 receipt(s) name it",
     "twin": "quiet"
    },
    "live_hits": [
@@ -3902,10 +3975,13 @@
     {
      "checker": "CORRECT",
      "named": [
-      "runs"
+      "daemon_manager",
+      "daemon_manager.py",
+      "runs",
+      "telegram"
      ],
      "outcome": "AMBER",
-     "question_id": "HC.false_alarms"
+     "question_id": "HC.daemon_code"
     },
     {
      "checker": "GROUNDED",
@@ -3916,13 +3992,12 @@
      "question_id": "HC.freshness"
     },
     {
-     "checker": "ARCHITECTURE",
+     "checker": "CAPABILITY",
      "named": [
-      "MILESTONE_LEDGER",
-      "MILESTONE_LEDGER.md"
+      "runs"
      ],
-     "outcome": "RED",
-     "question_id": "ARCH.append_only.MILESTONE_LEDGER.md"
+     "outcome": "AMBER",
+     "question_id": "HC.protocol.P1.1"
     }
    ],
    "register_row": "CL-20, CL-63, CL-64, CL-72, CL-73, CL-86; addendum 536; the register row for the build order is to be issued by the register process (none yet)",
@@ -3975,8 +4050,8 @@
   }
  ],
  "tally": {
-  "CAUGHT": 32,
-  "CLASS-CAUGHT": 28,
+  "CAUGHT": 35,
+  "CLASS-CAUGHT": 25,
   "MISSED": 6,
   "NOT-A-STORE": 18,
   "SYMPTOM": 5

@@ -1,0 +1,751 @@
+REFUSED (kraken fees): Kraken TradeVolume needs the account's API key and secret (KRAKEN_API_KEY / KRAKEN_API_SECRET in the environment); values are never printed
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+kraken: EQUAL=1; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-22 rc=0
+REFUSED (kraken fees): Kraken TradeVolume needs the account's API key and secret (KRAKEN_API_KEY / KRAKEN_API_SECRET in the environment); values are never printed
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+kraken: EQUAL=1; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-22 rc=0
+REFUSED (kraken fees): Kraken TradeVolume needs the account's API key and secret (KRAKEN_API_KEY / KRAKEN_API_SECRET in the environment); values are never printed
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+kraken: EQUAL=1; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-22 rc=0
+REFUSED (kraken fees): Kraken TradeVolume needs the account's API key and secret (KRAKEN_API_KEY / KRAKEN_API_SECRET in the environment); values are never printed
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+kraken: EQUAL=1; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-22 rc=0
+REFUSED (kraken fees): Kraken TradeVolume needs the account's API key and secret (KRAKEN_API_KEY / KRAKEN_API_SECRET in the environment); values are never printed
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+kraken: EQUAL=1; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-22 rc=0
+REFUSED (kraken fees): Kraken TradeVolume needs the account's API key and secret (KRAKEN_API_KEY / KRAKEN_API_SECRET in the environment); values are never printed
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+kraken: EQUAL=1; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-23 rc=0
+REFUSED (kraken fees): Kraken TradeVolume needs the account's API key and secret (KRAKEN_API_KEY / KRAKEN_API_SECRET in the environment); values are never printed
+kraken BTC-USD  spread median 0.012 bps, p90 0.095, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+kraken: EQUAL=1; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-23 rc=0
+REFUSED (kraken fees): Kraken TradeVolume needs the account's API key and secret (KRAKEN_API_KEY / KRAKEN_API_SECRET in the environment); values are never printed
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+kraken: EQUAL=1; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-23 rc=0
+REFUSED (kraken fees): Kraken TradeVolume needs the account's API key and secret (KRAKEN_API_KEY / KRAKEN_API_SECRET in the environment); values are never printed
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+kraken: EQUAL=1; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-24 rc=0
+REFUSED (kraken fees): Kraken TradeVolume needs the account's API key and secret (KRAKEN_API_KEY / KRAKEN_API_SECRET in the environment); values are never printed
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+kraken: EQUAL=1; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-25 rc=0
+REFUSED (kraken fees): Kraken TradeVolume needs the account's API key and secret (KRAKEN_API_KEY / KRAKEN_API_SECRET in the environment); values are never printed
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+kraken: EQUAL=1; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-26 rc=0
+REFUSED (kraken fees): Kraken TradeVolume needs the account's API key and secret (KRAKEN_API_KEY / KRAKEN_API_SECRET in the environment); values are never printed
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+kraken: EQUAL=1; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-26 rc=0
+REFUSED (kraken fees): Kraken TradeVolume needs the account's API key and secret (KRAKEN_API_KEY / KRAKEN_API_SECRET in the environment); values are never printed
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+kraken: EQUAL=1; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-26 rc=0
+REFUSED (kraken fees): Kraken TradeVolume needs the account's API key and secret (KRAKEN_API_KEY / KRAKEN_API_SECRET in the environment); values are never printed
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+kraken: EQUAL=1; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-26 rc=0
+REFUSED (kraken fees): Kraken TradeVolume needs the account's API key and secret (KRAKEN_API_KEY / KRAKEN_API_SECRET in the environment); values are never printed
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+kraken: EQUAL=1; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-26 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-26 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-26 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-26 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-26 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-26 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-27 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-28 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-28 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-29 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-29 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.152 bps vs registered 20.37 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@1 — the act: a new dated version with the measured spre
+ibkr: DRIFT=1; kraken: EQUAL=3; DRIFT: ibkr/CHFZAR.FOREX spread 1.152 vs 20.37; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-30 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+ibkr: EQUAL=1, UNMEASURED=5; kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-30 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+ibkr: EQUAL=1, UNMEASURED=5; kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-30 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+ibkr: EQUAL=1, UNMEASURED=5; kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-30 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+ibkr: EQUAL=1, UNMEASURED=5; kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-09-30 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+ibkr: EQUAL=1, UNMEASURED=5; kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-01 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+ibkr: EQUAL=1, UNMEASURED=5; kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-01 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+ibkr: EQUAL=1, UNMEASURED=5; kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-01 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+ibkr: EQUAL=1, UNMEASURED=5; kraken: EQUAL=3; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-01 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-01 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-01 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-02 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-02 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-02 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-02 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-02 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-02 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-03 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-03 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-03 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-03 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-03 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-03 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-03 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 0 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-04 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 0 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-05 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 0 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-05 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 0 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-05 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 0 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 1.187 bps, p90 2.525, two-sided 10/10
+  DRIFT      kraken/BTC-USD: quote-sampled median spread 1.187 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2 — the act: a new dated version with the measured spread (spread
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: DRIFT=1, EQUAL=2; DRIFT: kraken/BTC-USD spread 1.187 vs 0.0; ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-05 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 0 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-05 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 0 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-05 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 0 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-05 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 0 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-06 rc=0
+kraken fees: credentials resolved KRAKEN_API_KEY (56 chars), KRAKEN_API_SECRET (88 chars)
+kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 0 ZUSD, next 60.0 bps at 2500.0
+kraken BTC-USD  spread median 0.012 bps, p90 0.012, two-sided 10/10
+  EQUAL      kraken/BTC-USD: quote-sampled median spread 0.012 bps vs registered 0.0 on KRAKEN_BTC_USD_SPOT_TAKER@2
+  EQUAL      kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2 (BUY, USD 1,000)
+  EQUAL      kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission 80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) — the act: a new dated version of 
+  DRIFT      ibkr/ISUS: what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) — the act: a new dated version of 
+  EQUAL      ibkr/AMD.US: what-if preview 3.6000 bps vs registered commission 3.5520 bps on USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED@1 (BUY, USD 1,000)
+  DRIFT      ibkr/ISUS: what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) — the act: a new dated version of 
+  EQUAL      ibkr/CHFZAR.FOREX: quote-sampled median spread 1.383 bps vs registered 1.309 on FX_CHFZAR_IBKR_INTERIM_UNMEASURED@2
+  UNMEASURED ibkr/AMD.US: no figure in the measurement
+  UNMEASURED ibkr/CHRW.US: no figure in the measurement
+  UNMEASURED ibkr/AIQUY.US: no figure in the measurement
+  UNMEASURED ibkr/ATEYY.US: no figure in the measurement
+  UNMEASURED ibkr/ISUS: no figure in the measurement
+  ABSENT     ibkr/CHFZAR: no ibkr schedule for 'CHFZAR': the act is a dated registration in execution/cost_registry.build_default_registry (addendum 266/267 route)
+ibkr: ABSENT=1, DRIFT=3, EQUAL=2, UNMEASURED=5; kraken: EQUAL=3; DRIFT: ibkr/ISUS fee 10.6 vs 18.0; ibkr/ISUS fee 106.0 vs 135.0; ibkr/ISUS fee 0.106 vs 5.13; ABSENT: ibkr/CHFZAR; the registry changes by a dated commit, never here
+[venue_fees] cycle 2026-10-07 rc=0

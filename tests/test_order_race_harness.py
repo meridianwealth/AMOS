@@ -169,24 +169,53 @@ def test_an_unsolicited_venue_cancel_returns_the_lifecycle_to_flat_once_confirme
     assert one.lifecycle_state == "ENTRY_SUBMITTED"
 
 
-def test_FINDING_a_lagged_lookup_rewinds_an_applied_fill_until_fixed():
+# RETIRED 2026-10-07 (F23 / addendum 447 F2) — fixed, as its name said it
+# would be: `LiveOrderBook.apply_order_status` now refuses to move a terminal
+# status back to a non-terminal one or shrink a filled quantity.
+#
+# def test_FINDING_a_lagged_lookup_rewinds_an_applied_fill_until_fixed():
+#     r = h.run_schedule((h.TICK, h.FILL, h.POLL, h.LAG_POLL))
+#     assert r.outcome == h.REWOUND, r
+
+
+def test_a_lagged_lookup_after_an_applied_fill_is_refused_not_applied():
     r = h.run_schedule((h.TICK, h.FILL, h.POLL, h.LAG_POLL))
-    assert r.outcome == h.REWOUND, r
+    assert r.outcome == h.CLEAN, r
+    assert r.local_qty == r.venue_qty > 0
 
 
-def test_FINDING_reconcile_clears_the_gate_on_an_unclean_report_until_fixed():
+# RETIRED 2026-10-07 (F23, CL-71 / addendum 447 F3) — fixed, as its name said
+# it would be. It asserted DOUBLE_SEND on (LOST_SUBMIT TICK FILL POLL RECONCILE
+# TICK): `LiveBot.reconcile` cleared the gate on any completed pass. The gate
+# now holds on a disagreeing picture and a repeated disagreement repairs the
+# PICTURE toward the venue (`runtime/account_sync.py`); the replacement below
+# pins the fixed behaviour on the same schedule.
+#
+# def test_FINDING_reconcile_clears_the_gate_on_an_unclean_report_until_fixed():
+#     r = h.run_schedule((h.LOST_SUBMIT, h.TICK, h.FILL, h.POLL, h.RECONCILE, h.TICK))
+#     assert r.outcome == h.DOUBLE_SEND, r
+#     first = r.reconcile_reports[0]
+#     assert first["clean"] is False
+#     assert any(v["kind"] == "MISSING_LOCALLY" for v in first["verdicts"])
+
+
+def test_an_unclean_reconcile_holds_the_gate_and_a_repeated_one_repairs_the_picture():
     r = h.run_schedule((h.LOST_SUBMIT, h.TICK, h.FILL, h.POLL, h.RECONCILE, h.TICK))
-    assert r.outcome == h.DOUBLE_SEND, r
-    # the report before the second tick said the venue held what we did not
+    assert r.venue_accepted == 1, r          # no second order went out
     first = r.reconcile_reports[0]
-    assert first["clean"] is False
     assert any(v["kind"] == "MISSING_LOCALLY" for v in first["verdicts"])
+    assert first["gate_held"] is True
+    # the settle's second reconcile is the K-th disagreement: the venue's
+    # position is ADOPTED into the picture, and the gate opens on agreement
+    assert r.outcome == h.CLEAN, r
+    assert r.local_qty == r.venue_qty > 0
 
 
 def test_FINDING_a_lost_submit_that_fills_is_a_position_the_bot_thinks_it_does_not_hold():
     r = h.run_schedule((h.LOST_SUBMIT, h.TICK, h.FILL))
     assert r.outcome == h.DIVERGED, r
     assert r.venue_qty > 0 and r.local_qty == 0
+
 
 # --------------------------------------------- CL-116: what DOUBLE_SEND means
 # The classifier read `accepted_count >= 2`. Once F1 was fixed, a cancelled-

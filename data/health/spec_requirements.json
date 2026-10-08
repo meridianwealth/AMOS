@@ -1,0 +1,3903 @@
+{
+ "meta": {
+  "absent": [
+   "creation.node.not_ready_remedy",
+   "prospecting.node.family_conditional_presence_screen",
+   "prospecting.node.resource_governor",
+   "prospecting.ruling.P-R12",
+   "prospecting.ruling.P-R2",
+   "prospecting.ruling.P-R21",
+   "prospecting.ruling.P-R31",
+   "prospecting.ruling.P-R32",
+   "testing.node.deployment_scheduler",
+   "testing.ruling.T-R17"
+  ],
+  "by_grade": {
+   "ABSENT": 10,
+   "MEASURED": 115,
+   "PRESENT": 8,
+   "TESTED": 5,
+   "WITHDRAWN": 3
+  },
+  "by_loop": {
+   "creation": {
+    "node": 16,
+    "ruling": 28,
+    "station": 12
+   },
+   "prospecting": {
+    "node": 15,
+    "ruling": 42
+   },
+   "testing": {
+    "node": 7,
+    "ruling": 21
+   }
+  },
+  "closure_modules": 204,
+  "edges": 31,
+  "grade_basis": {
+   "ABSENT": "no citation in adaptive_apex/scripts/tools",
+   "MEASURED": "WIRED by reach AND the reaching loop's ledger has rows (weaker than the audit's per-store grade)",
+   "PRESENT": "cited (docstrings and comments count)",
+   "TESTED": "pinned by a test; cited in nothing a standing loop reaches",
+   "WIRED": "cited in a module or script a standing loop reaches",
+   "WITHDRAWN": "status read from the spec; never a gap"
+  },
+  "head": "af3bcbb",
+  "ledger_rows": {
+   "creation": 223254,
+   "prospecting": 882,
+   "testing": 929
+  },
+  "line": "requirements derived 141 ({'creation': {'node': 16, 'ruling': 28, 'station': 12}, 'prospecting': {'node': 15, 'ruling': 42}, 'testing': {'node': 7, 'ruling': 21}}) from 6 of 6 loop specs; grades {'ABSENT': 10, 'MEASURED': 115, 'PRESENT': 8, 'TESTED': 5, 'WITHDRAWN': 3}; ABSENT 10; unpinned 27; unreached 13; register missing []",
+  "provisional": "first pass: ABSENT and the register gap are filed; unpinned/unreached are reported, not filed",
+  "register_missing_rcl": [],
+  "run_on": "2026-10-08",
+  "scan": {
+   "code_files": 888,
+   "mirror_guard_fired": [
+    1,
+    1
+   ],
+   "test_files": 529
+  },
+  "specs_in_force": 6,
+  "specs_read": 6,
+  "unpinned": [
+   "creation.node.forward_results",
+   "creation.node.known_knowns_inventory",
+   "creation.ruling.R-CL-01",
+   "creation.ruling.R-CL-02",
+   "creation.ruling.R-CL-04",
+   "creation.ruling.R-CL-06",
+   "creation.ruling.R-CL-07",
+   "creation.ruling.R-CL-08",
+   "creation.ruling.R-CL-10",
+   "creation.ruling.R-CL-11",
+   "creation.ruling.R-CL-13",
+   "creation.ruling.R-CL-20",
+   "prospecting.node.attention_ladder",
+   "prospecting.node.edge_search_frontier",
+   "prospecting.node.evidence_density_floor",
+   "prospecting.node.universe_layer",
+   "prospecting.ruling.P-R1",
+   "prospecting.ruling.P-R17",
+   "prospecting.ruling.P-R20",
+   "prospecting.ruling.P-R22",
+   "prospecting.ruling.P-R23",
+   "prospecting.ruling.P-R26",
+   "prospecting.ruling.P-R28",
+   "testing.ruling.T-R13",
+   "testing.ruling.T-R16",
+   "testing.ruling.T-R18",
+   "testing.ruling.T-R20"
+  ],
+  "unreached": [
+   "creation.node.regime_weight_test",
+   "creation.node.spec_ensemble",
+   "creation.ruling.R-CL-01",
+   "creation.ruling.R-CL-02",
+   "creation.ruling.R-CL-06",
+   "creation.ruling.R-CL-07",
+   "creation.ruling.R-CL-08",
+   "creation.ruling.R-CL-10",
+   "creation.ruling.R-CL-11",
+   "creation.station.regime_weight_test",
+   "creation.station.spec_ensemble",
+   "prospecting.node.attention_ladder",
+   "testing.ruling.T-R21"
+  ],
+  "unregistrable": [
+   "P-R1",
+   "P-R10",
+   "P-R11",
+   "P-R12",
+   "P-R13",
+   "P-R14",
+   "P-R15",
+   "P-R16",
+   "P-R17",
+   "P-R18",
+   "P-R19",
+   "P-R2",
+   "P-R20",
+   "P-R21",
+   "P-R22",
+   "P-R23",
+   "P-R24",
+   "P-R25",
+   "P-R26",
+   "P-R27",
+   "P-R28",
+   "P-R29",
+   "P-R3",
+   "P-R30",
+   "P-R31",
+   "P-R32",
+   "P-R33",
+   "P-R34",
+   "P-R36",
+   "P-R37",
+   "P-R38",
+   "P-R39",
+   "P-R4",
+   "P-R40",
+   "P-R41",
+   "P-R5",
+   "P-R6",
+   "P-R7",
+   "P-R8",
+   "P-R9",
+   "T-R1",
+   "T-R10",
+   "T-R11",
+   "T-R12",
+   "T-R13",
+   "T-R14",
+   "T-R15",
+   "T-R16",
+   "T-R17",
+   "T-R18",
+   "T-R19",
+   "T-R2",
+   "T-R20",
+   "T-R21",
+   "T-R3",
+   "T-R4",
+   "T-R5",
+   "T-R6",
+   "T-R7",
+   "T-R8",
+   "T-R9"
+  ]
+ },
+ "requirements": [
+  {
+   "code_refs": [
+    "adaptive_apex/health/benchmark.py:338",
+    "adaptive_apex/health/data_need.py:59",
+    "adaptive_apex/health/detector_changes.py:441",
+    "adaptive_apex/health/drill_real.py:9",
+    "adaptive_apex/prospecting/handoff.py:22",
+    "adaptive_apex/prospecting/ledger_folds.py:2",
+    "adaptive_apex/reporting/failure_learning.py:197",
+    "adaptive_apex/reporting/l_emitter.py:358",
+    "adaptive_apex/research/creation_feedback.py:38",
+    "adaptive_apex/research/data_gate.py:4",
+    "adaptive_apex/research/regime_weight_test.py:21",
+    "scripts/loop_background.py:76"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Point-in-time data integrity & sample-size gate",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.node.data_gate",
+   "spec_anchor": "nodes.data_gate",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 64,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_data_gate.py:20",
+    "tests/test_data_gate_estimate_mode.py:15",
+    "tests/test_data_need.py:36",
+    "tests/test_health_diagnostics.py:35",
+    "tests/test_health_drill_real.py:17",
+    "tests/test_health_mechanical_checkers.py:159",
+    "tests/test_health_work_orders.py:30",
+    "tests/test_regime_wiring_stage_one.py:408"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/monitors.py:1358",
+    "adaptive_apex/research/creation_feedback.py:39",
+    "adaptive_apex/research/decay_monitor.py:23",
+    "adaptive_apex/research/edge_map.py:3",
+    "adaptive_apex/research/forward_feedback.py:28",
+    "scripts/mc_learning_wire_audit.py:87",
+    "tools/fold_clusters.py:174"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "A",
+   "kind": "node",
+   "label": "Regime-conditional edge probability map (Edge analysis)",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.node.edge_map",
+   "spec_anchor": "nodes.edge_map",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 125,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_edge_map.py:20",
+    "tests/test_forward_feedback.py:70"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/id_registry.py:885",
+    "adaptive_apex/health/benchmark.py:338",
+    "adaptive_apex/health/stage_plants.py:105",
+    "adaptive_apex/research/edge_screen.py:3",
+    "adaptive_apex/research/known_knowns.py:30",
+    "adaptive_apex/research/mechanism_proposer.py:5",
+    "adaptive_apex/research/screen_core.py:149",
+    "adaptive_apex/research/shape_family_map.py:23",
+    "adaptive_apex/research/shape_hunt.py:27",
+    "adaptive_apex/research/uu_finder.py:20",
+    "scripts/loop_background.py:64",
+    "scripts/loop_first_pass.py:75"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Conditional return predictability screening",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.node.edge_screen",
+   "spec_anchor": "nodes.edge_screen",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 92,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_alerts_rulings.py:220",
+    "tests/test_edge_screen.py:20",
+    "tests/test_screen_trial_identity.py:4",
+    "tests/test_shape_hunt.py:14",
+    "tests/test_stage_contracts_i45_47.py:19"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:2478",
+    "adaptive_apex/research/decay_monitor.py:22",
+    "adaptive_apex/research/family_fade.py:3",
+    "adaptive_apex/research/fit_arms.py:16",
+    "adaptive_apex/research/forward_feedback.py:26",
+    "scripts/mc_learning_wire_audit.py:82"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "E",
+   "kind": "node",
+   "label": "Strategy-class conventions (pre-cutoff validation)",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.node.family_conventions",
+   "spec_anchor": "nodes.family_conventions",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 134,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_creation_loop_spec_conformance.py:81",
+    "tests/test_forward_feedback.py:36"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/research/cell_prediction.py:4",
+    "scripts/mc_learning_wire_audit.py:76"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Forward-results feedback with failure attribution (paper, then live) \u2014 separate spec",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.node.forward_results",
+   "spec_anchor": "nodes.forward_results",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 272,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/compliance/crypto_screening.py:189",
+    "adaptive_apex/governance/id_registry.py:716",
+    "adaptive_apex/governance/ruling_register.py:1532",
+    "adaptive_apex/health/adversarial_judge.py:1",
+    "adaptive_apex/health/benchmark.py:23",
+    "adaptive_apex/health/detector_changes.py:178",
+    "adaptive_apex/health/field_reach.py:5",
+    "adaptive_apex/health/freeze_board.py:7",
+    "adaptive_apex/health/full_assurance.py:288",
+    "adaptive_apex/health/grounded_live.py:100",
+    "adaptive_apex/health/learning_health.py:591",
+    "adaptive_apex/health/materiality.py:10"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Judge \u2014 five gates in fixed order, one score",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.node.judge",
+   "spec_anchor": "nodes.judge",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 205,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_asset_class_authority.py:199",
+    "tests/test_c3_1_anti_vacuity_probe.py:395",
+    "tests/test_capability_inventory.py:145",
+    "tests/test_cell_prediction.py:225",
+    "tests/test_cl115_cited_rulings.py:381",
+    "tests/test_cl118_rejudge_spawn_ids.py:1",
+    "tests/test_containment.py:3",
+    "tests/test_cost_block_publication.py:13",
+    "tests/test_cost_sensitivity.py:6",
+    "tests/test_creation_cost_block_as_of.py:13",
+    "tests/test_creation_loop_spec_conformance.py:104",
+    "tests/test_creation_reads_cost_block.py:131"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/monitors.py:1071",
+    "adaptive_apex/prospecting/presence_seeding.py:114",
+    "adaptive_apex/research/known_knowns.py:4",
+    "adaptive_apex/research/strategy_library.py:72",
+    "tools/scorecard_rank.py:65"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "A",
+   "kind": "node",
+   "label": "Published-effect inventory (known-knowns queue)",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.node.known_knowns_inventory",
+   "spec_anchor": "nodes.known_knowns_inventory",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 103,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [],
+   "grade": "ABSENT",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Data-shortfall remedy branch",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "creation.node.not_ready_remedy",
+   "spec_anchor": "nodes.not_ready_remedy",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 75,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/component_vetting.py:19",
+    "adaptive_apex/health/stage_plants.py:144",
+    "adaptive_apex/research/pit_replay.py:43",
+    "scripts/loop_background.py:247",
+    "scripts/loop_extended_pilots.py:38",
+    "scripts/loop_first_pass.py:77",
+    "scripts/loop_kk_queue.py:77",
+    "scripts/loop_ku_continue.py:42",
+    "scripts/loop_ku_pass.py:55",
+    "scripts/loop_open_universe.py:52",
+    "scripts/mc_learning_wire_audit.py:107",
+    "scripts/mc_pilot_trade_unit.py:23"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "E",
+   "kind": "node",
+   "label": "Limited-sample pilot test",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.node.pilot_test",
+   "spec_anchor": "nodes.pilot_test",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 168,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_component_vetting.py:49",
+    "tests/test_done_index.py:406",
+    "tests/test_pilot_test.py:7",
+    "tests/test_pilot_trade_unit.py:13",
+    "tests/test_stage_contracts_i45_47.py:20"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/research/forward_feedback.py:27",
+    "scripts/mc_learning_wire_audit.py:120"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "A",
+   "kind": "node",
+   "label": "Real-time regime detection (filtered probabilities)",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.node.regime_detect",
+   "spec_anchor": "nodes.regime_detect",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 85,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_forward_feedback.py:38",
+    "tests/test_health_mechanical_checkers.py:165"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:2636",
+    "adaptive_apex/health/monitors.py:1411",
+    "tools/fold_clusters.py:272"
+   ],
+   "grade": "TESTED",
+   "grade_hint": "A",
+   "kind": "node",
+   "label": "Nested regime-conditioning test",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": false,
+   "req_id": "creation.node.regime_weight_test",
+   "spec_anchor": "nodes.regime_weight_test",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 187,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_f11_regime_modules.py:19",
+    "tests/test_health_wired_reach.py:60",
+    "tests/test_regime_weight_test.py:10"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/alpha/base.py:9",
+    "adaptive_apex/alpha/breadth_thrust_v1.py:6",
+    "adaptive_apex/alpha/ema_regime_v3.py:36",
+    "adaptive_apex/alpha/empirical_bucket_forecast.py:22",
+    "adaptive_apex/alpha/mean_reversion_v2.py:67",
+    "adaptive_apex/alpha/trend_breakout_v1.py:170",
+    "adaptive_apex/compliance/eligibility_registry.py:927",
+    "adaptive_apex/data_vendors/fred_adapter.py:85",
+    "adaptive_apex/governance/id_registry.py:22",
+    "adaptive_apex/health/backfill.py:90",
+    "adaptive_apex/health/lineage_probe.py:45",
+    "adaptive_apex/health/monitors.py:1473"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Strategy registry with provenance (Strategy Scorecard)",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.node.scorecard",
+   "spec_anchor": "nodes.scorecard",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 263,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_component_vetting.py:44",
+    "tests/test_counterparty_column_excluded.py:18",
+    "tests/test_dissent_shadow_excluded.py:19",
+    "tests/test_fabric_ledger.py:148",
+    "tests/test_grey_writer.py:9",
+    "tests/test_health_full_assurance.py:1",
+    "tests/test_health_graphs.py:54",
+    "tests/test_health_mechanical_checkers.py:39",
+    "tests/test_health_second_sweep.py:104",
+    "tests/test_health_stage_probers.py:100",
+    "tests/test_health_watcher.py:84",
+    "tests/test_health_watcher_data_freshness.py:166"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/contracts/order_tagging.py:19",
+    "adaptive_apex/governance/id_registry.py:748",
+    "adaptive_apex/governance/ruling_register.py:1864",
+    "adaptive_apex/governance/salted_hash_scan.py:11",
+    "adaptive_apex/health/blank_fields.py:37",
+    "adaptive_apex/health/detector_changes.py:404",
+    "adaptive_apex/health/freeze_board.py:7",
+    "adaptive_apex/health/grounded_live.py:103",
+    "adaptive_apex/health/harmony_nightly.py:24",
+    "adaptive_apex/health/monitors.py:1367",
+    "adaptive_apex/health/stage_plants.py:161",
+    "adaptive_apex/health/stage_probers.py:25"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Pre-registered strategy specification",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.node.spawn",
+   "spec_anchor": "nodes.spawn",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 159,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_cl118_rejudge_spawn_ids.py:1",
+    "tests/test_edge_screen.py:11",
+    "tests/test_f11_regime_modules.py:21",
+    "tests/test_health_freeze_board.py:32",
+    "tests/test_health_graphs.py:62",
+    "tests/test_health_harmony_nightly.py:42",
+    "tests/test_health_remediation_v9.py:114",
+    "tests/test_health_work_orders.py:29",
+    "tests/test_hunt_allocation_planted_arm.py:8",
+    "tests/test_intake_settled_parks.py:46",
+    "tests/test_one_register.py:441",
+    "tests/test_overlay_adoption_2026_09_03.py:33"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/benchmark.py:341",
+    "adaptive_apex/health/monitors.py:1405",
+    "adaptive_apex/research/fit_arms.py:23",
+    "tools/fold_clusters.py:286",
+    "tools/fold_pending/L29_apply_fold.py:90"
+   ],
+   "grade": "TESTED",
+   "grade_hint": "A",
+   "kind": "node",
+   "label": "Specification ensemble with volatility-scaled barriers",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": false,
+   "req_id": "creation.node.spec_ensemble",
+   "spec_anchor": "nodes.spec_ensemble",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 180,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_fit_arms.py:17",
+    "tests/test_health_wired_reach.py:61",
+    "tests/test_volatility_and_ensemble.py:10"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/monitors.py:1307",
+    "adaptive_apex/prospecting/focus_allocator.py:24",
+    "adaptive_apex/prospecting/light_scan.py:13",
+    "adaptive_apex/reporting/failure_learning.py:284",
+    "adaptive_apex/research/creation_feedback.py:47",
+    "adaptive_apex/research/edge_screen.py:62",
+    "adaptive_apex/research/mechanism_proposer.py:57",
+    "adaptive_apex/research/tier_budget.py:3",
+    "scripts/loop_background.py:1843",
+    "scripts/loop_first_pass.py:79",
+    "scripts/mc_failure_learning.py:81",
+    "scripts/mc_learning_wire_audit.py:98"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "B",
+   "kind": "node",
+   "label": "Research budget allocation by prior strength",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.node.tier_budget",
+   "spec_anchor": "nodes.tier_budget",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 109,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_failure_learning.py:69",
+    "tests/test_spawn_provenance.py:43",
+    "tests/test_tier_budget_and_known_knowns.py:20"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/stage_plants.py:218",
+    "adaptive_apex/prospecting/fabric_ledger.py:15",
+    "adaptive_apex/prospecting/fresh_screen.py:20",
+    "adaptive_apex/reporting/scorecard_writer.py:101",
+    "adaptive_apex/research/cost_abstain.py:13",
+    "adaptive_apex/research/edge_screen.py:5",
+    "adaptive_apex/research/holdout_reservation.py:20",
+    "adaptive_apex/research/look_ledger.py:117",
+    "adaptive_apex/research/pilot_test.py:108",
+    "adaptive_apex/research/regime_weight_test.py:133",
+    "adaptive_apex/research/shape_hunt.py:254",
+    "adaptive_apex/research/simplicity_gate.py:46"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "A",
+   "kind": "node",
+   "label": "Multiple-testing trial registry (Edge lab)",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.node.trial_registry",
+   "spec_anchor": "nodes.trial_registry",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 117,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_cost_abstain.py:291",
+    "tests/test_edge_screen.py:23",
+    "tests/test_f11_regime_modules.py:22",
+    "tests/test_grid_floor_and_fresh_screen.py:29",
+    "tests/test_health_monitors.py:52",
+    "tests/test_intake_settled_parks.py:20",
+    "tests/test_look_ledger.py:14",
+    "tests/test_overlay_adoption_2026_09_03.py:44",
+    "tests/test_pilot_test.py:10",
+    "tests/test_regime_weight_test.py:13",
+    "tests/test_scorecard_writer.py:10",
+    "tests/test_screen_trial_identity.py:23"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1485"
+   ],
+   "grade": "PRESENT",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-01 (alias R-EST-3):  three approaches to regime use (originally arms A/B/C); comparison pre-registered; B/C filtered labels only",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "creation.ruling.R-CL-01",
+   "spec_anchor": "R-CL-01 (alias R-EST-3)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 326,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1505"
+   ],
+   "grade": "PRESENT",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-02 (alias R-EST-3a): comparison table \u2014 deflated KC1, same sample/windows, ties \u2192 default, blend if none dominant, locked before held-out",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "creation.ruling.R-CL-02",
+   "spec_anchor": "R-CL-02 (alias R-EST-3a)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 327,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1526",
+    "adaptive_apex/research/judge.py:6"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-03 (alias R-EST-3b): one verdict judge; arm-specific health checks disqualify, never rank",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-03",
+   "spec_anchor": "R-CL-03 (alias R-EST-3b)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 328,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_judge.py:51"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1546",
+    "adaptive_apex/research/spawn.py:127"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-04 (alias R-EST-3c): two doors collapsed into one Spawn with origin field; lab output is hypothesis only; strategies judged on lab-unseen data",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-04",
+   "spec_anchor": "R-CL-04 (alias R-EST-3c)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 329,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1566",
+    "adaptive_apex/research/spawn.py:33",
+    "scripts/loop_background.py:1832",
+    "scripts/mc_spawn_provenance.py:27",
+    "tools/fold_pending/L07_apply_fold.py:80"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-05 (alias R-EST-3d): three tiers (KK/KU/UU) with sizer weights from tier + regime weight; rule pre-registered; caps later",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-05",
+   "spec_anchor": "R-CL-05 (alias R-EST-3d)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 330,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_spawn_provenance.py:13",
+    "tests/test_sweep_stages.py:223"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1586",
+    "adaptive_apex/research/fit_arms.py:25",
+    "adaptive_apex/research/spec_ensemble.py:14"
+   ],
+   "grade": "PRESENT",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-06 (alias R-EST-3e): exit sweep at detection consumed as ensemble, never a pick",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "creation.ruling.R-CL-06",
+   "spec_anchor": "R-CL-06 (alias R-EST-3e)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 331,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1605"
+   ],
+   "grade": "PRESENT",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-07 (alias R-EST-3f): arm labels = Meta-labelled unconditional signal / Regime-switching rule selection / Conditional forecast combination",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "creation.ruling.R-CL-07",
+   "spec_anchor": "R-CL-07 (alias R-EST-3f)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 332,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1625"
+   ],
+   "grade": "PRESENT",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-08 (alias R-EST-3g): research-keyword labels for all boxes (applied v10)",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "creation.ruling.R-CL-08",
+   "spec_anchor": "R-CL-08 (alias R-EST-3g)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 333,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1645",
+    "adaptive_apex/research/regime_weight_test.py:64",
+    "adaptive_apex/research/spawn.py:53",
+    "scripts/loop_first_pass.py:286",
+    "scripts/loop_kk_queue.py:140",
+    "scripts/loop_ku_pass.py:85",
+    "tools/fold_clusters.py:274"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-09 (alias R-EST-3h): \"arms collapsed into one nested test: position = signal \u00d7 w(regime)\"",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-09",
+   "spec_anchor": "R-CL-09 (alias R-EST-3h)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 334,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_regime_weight_test.py:126"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1665"
+   ],
+   "grade": "PRESENT",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-10 (alias R-EST-3i): Section F (F17\u2013F26, F27) ratified; E10/E13 amended",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "creation.ruling.R-CL-10",
+   "spec_anchor": "R-CL-10 (alias R-EST-3i)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 335,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1686"
+   ],
+   "grade": "PRESENT",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-11 (alias R-EST-3j): Monte Carlo placed \u2014 stationary-bootstrap null as placebo beside regime-weight test; trade-resampling drawdown as g1 door and at siz",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "creation.ruling.R-CL-11",
+   "spec_anchor": "R-CL-11 (alias R-EST-3j)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 336,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1707",
+    "adaptive_apex/research/forward_feedback.py:19",
+    "adaptive_apex/research/parameter_plateau.py:5",
+    "adaptive_apex/research/regime_lag.py:5",
+    "adaptive_apex/testing/forward_intake.py:6",
+    "scripts/loop_tester.py:77",
+    "scripts/mc_learning_wire_audit.py:211"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-12 (alias R-EST-3k): five-dial break-point profile at g1, recorded as F28; decay monitor attributes failures to the first dial crossed and routes the les",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-12",
+   "spec_anchor": "R-CL-12 (alias R-EST-3k)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 337,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_parameter_plateau.py:101"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1728",
+    "adaptive_apex/research/cell_prediction.py:5",
+    "adaptive_apex/research/judge.py:22",
+    "adaptive_apex/research/pilot_test.py:26",
+    "adaptive_apex/testing/g3_resolution.py:10"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-13 (alias R-EST-3l): walk-forward predicted retention recorded at g3 and compared to live retention; shortfall feeds g3 threshold and pilot-test sizing p",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-13",
+   "spec_anchor": "R-CL-13 (alias R-EST-3l)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 338,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1748",
+    "adaptive_apex/health/benchmark.py:348",
+    "adaptive_apex/health/learning_health.py:28",
+    "adaptive_apex/prospecting/focus_allocator.py:22",
+    "adaptive_apex/reporting/failure_learning.py:299",
+    "adaptive_apex/reporting/learner_projection.py:52",
+    "adaptive_apex/research/creation_feedback.py:221",
+    "adaptive_apex/research/hunt_allocation.py:87",
+    "adaptive_apex/research/tier_budget.py:5",
+    "scripts/loop_background.py:814",
+    "scripts/mc_learning_wire_audit.py:97",
+    "scripts/mc_prior_update.py:58"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-14 (alias R-EST-3m): opening trial-budget split 50/35/15 (KK/KU/UU), re-ruled each phase from realised survival per tier",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-14",
+   "spec_anchor": "R-CL-14 (alias R-EST-3m)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 339,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_hunt_allocation_planted_arm.py:7",
+    "tests/test_prospecting_allocation.py:7",
+    "tests/test_tier_budget_and_known_knowns.py:10"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1768",
+    "adaptive_apex/prospecting/return_router.py:23",
+    "adaptive_apex/reporting/l_emitter.py:1632",
+    "adaptive_apex/research/deflated_sharpe.py:229",
+    "adaptive_apex/research/drawdown_limit.py:56",
+    "adaptive_apex/research/parameter_plateau.py:3",
+    "adaptive_apex/research/regime_lag.py:3",
+    "adaptive_apex/research/robustness_gate.py:12",
+    "adaptive_apex/research/sufficiency_attribution.py:5",
+    "scripts/loop_first_pass.py:30"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- \"R-CL-15 (alias R-EST-3n): gate 1 doors = MinTRL, plateau, regime lag, drawdown envelope, cost speed limit; pass/fail; values to F28. R-CL-23 ADDS KC1, KC2 an",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-15",
+   "spec_anchor": "R-CL-15 (alias R-EST-3n)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 340,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_parameter_plateau.py:93",
+    "tests/test_robustness_gate.py:138"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1789",
+    "adaptive_apex/health/authority.py:18",
+    "adaptive_apex/health/detector_changes.py:782",
+    "adaptive_apex/prospecting/return_router.py:23",
+    "adaptive_apex/reporting/l_emitter.py:109",
+    "adaptive_apex/research/deflated_sharpe.py:216",
+    "adaptive_apex/research/drawdown_limit.py:4",
+    "adaptive_apex/research/robustness_gate.py:387",
+    "adaptive_apex/testing/dynamic_envelope.py:10",
+    "adaptive_apex/testing/promotion_judge.py:224",
+    "adaptive_apex/testing/risk_switches.py:17",
+    "adaptive_apex/testing/stopout_distance.py:1"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-16 (alias R-EST-3o): drawdown limit calculated from the strategy's own loss quantile + triple-penance time quantile, recomputed with running score; margi",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-16",
+   "spec_anchor": "R-CL-16 (alias R-EST-3o)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 341,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_cited_values.py:6",
+    "tests/test_dynamic_envelope.py:145",
+    "tests/test_minimum_track_record_length.py:148"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1810",
+    "adaptive_apex/health/benchmark.py:348",
+    "adaptive_apex/prospecting/budget_governor.py:52",
+    "adaptive_apex/prospecting/focus_allocator.py:55",
+    "adaptive_apex/prospecting/return_router.py:31",
+    "adaptive_apex/prospecting/taxonomy.py:15",
+    "adaptive_apex/research/creation_score.py:14",
+    "adaptive_apex/research/deflated_sharpe.py:437",
+    "adaptive_apex/research/judge.py:29",
+    "adaptive_apex/research/selection_overfit.py:49",
+    "adaptive_apex/research/tail_correlation.py:4",
+    "adaptive_apex/research/trial_clustering.py:20"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-17 (alias R-EST-3p): break-test fixes 1\u20137 applied (rolling held-out; re-rulings logged as trials; downside correlation for g4 and clusters; embargo betwe",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-17",
+   "spec_anchor": "R-CL-17 (alias R-EST-3p)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 342,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_f01_selection_overfit.py:231",
+    "tests/test_grey_writer.py:3",
+    "tests/test_one_register.py:697",
+    "tests/test_trial_clustering.py:131",
+    "tests/test_trial_registry.py:212"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1834",
+    "adaptive_apex/health/benchmark.py:348",
+    "adaptive_apex/prospecting/return_router.py:26",
+    "adaptive_apex/research/forward_feedback.py:68",
+    "adaptive_apex/research/judge.py:149",
+    "adaptive_apex/research/regime_weight_test.py:80",
+    "adaptive_apex/research/selection_overfit.py:87",
+    "adaptive_apex/research/shape_family_map.py:110",
+    "adaptive_apex/research/tail_correlation.py:4",
+    "adaptive_apex/research/tier_budget.py:34",
+    "adaptive_apex/research/trial_clustering.py:27",
+    "adaptive_apex/research/trial_registry.py:49"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-18 (alias R-EST-3q): 2nd break-test fixes \u2014 batched judging with MinTRL-sized rolling held-out; conventions validated pre-cutoff; downside-\u03c1 minimum tail",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-18",
+   "spec_anchor": "R-CL-18 (alias R-EST-3q)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 343,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_forward_feedback.py:102",
+    "tests/test_return_router.py:5",
+    "tests/test_shape_map_and_spawn.py:73",
+    "tests/test_tail_correlation.py:74",
+    "tests/test_trial_clustering.py:71",
+    "tests/test_trial_registry.py:212"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1858",
+    "adaptive_apex/health/cited_values.py:291",
+    "adaptive_apex/reporting/l_emitter.py:2602",
+    "adaptive_apex/research/drawdown_limit.py:8",
+    "adaptive_apex/research/trial_registry.py:48",
+    "adaptive_apex/testing/stopout_distance.py:12",
+    "adaptive_apex/testing/t0_parity.py:24",
+    "adaptive_apex/testing/t1_paper.py:42",
+    "scripts/loop_background.py:32",
+    "scripts/t0_parity_run.py:2"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-19 (alias R-EST-3r): 3rd break-test \u2014 `shadow` status (paper from spawn, no capital, no learning weight, judged next batch); closed-form quantiles cross-",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-19",
+   "spec_anchor": "R-CL-19 (alias R-EST-3r)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 344,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_pool_witness.py:30",
+    "tests/test_regime_lag_and_drawdown_limit.py:153",
+    "tests/test_stopout_distance.py:62",
+    "tests/test_trial_registry.py:212"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1882",
+    "adaptive_apex/health/cited_values.py:291",
+    "adaptive_apex/prospecting/presence.py:33",
+    "adaptive_apex/reporting/scorecard_writer.py:39",
+    "adaptive_apex/research/known_knowns.py:8",
+    "adaptive_apex/research/spawn.py:16",
+    "adaptive_apex/testing/promotion_judge.py:172",
+    "scripts/calibration_run.py:5",
+    "scripts/loop_extended_pilots.py:6",
+    "scripts/regenerate_scorecard.py:10"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-20 (alias R-EST-3s): 4th break-test \u2014 shadow trades in the held-out count once; data-gate N is in-sample only; retired strategies return only as new spaw",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-20",
+   "spec_anchor": "R-CL-20 (alias R-EST-3s)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 345,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/compliance/admission.py:74",
+    "adaptive_apex/governance/ruling_register.py:1905",
+    "adaptive_apex/prospecting/budget_governor.py:29",
+    "adaptive_apex/prospecting/screening_gate.py:293",
+    "adaptive_apex/testing/dynamic_envelope.py:204",
+    "adaptive_apex/testing/t2_live_gate.py:2",
+    "scripts/build_authority_dossiers.py:5"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-21 (alias R-EST-3t): futures eligible for the Apex model \u2014 fully funded (no borrowed exposure), deliverable or council-listed compliant on halal underlyi",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-21",
+   "spec_anchor": "R-CL-21 (alias R-EST-3t)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 346,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_budget_governor.py:5",
+    "tests/test_futures_screener_and_parallel_tick.py:3"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1930",
+    "adaptive_apex/health/learning_health.py:275",
+    "adaptive_apex/research/data_gate.py:31",
+    "adaptive_apex/research/known_knowns.py:3",
+    "adaptive_apex/research/pilot_test.py:7",
+    "adaptive_apex/research/spawn.py:13",
+    "scripts/fetch_extended_panel.py:12",
+    "scripts/loop_extended_pilots.py:7",
+    "scripts/loop_first_pass.py:27",
+    "scripts/phase1_measurements.py:22"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-22 (alias R-EST-3u): comprehension-check fixes \u2014 data gate estimates trades from bars \u00d7 turnover; pilot permits no parameter change (continue/kill only);",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-22",
+   "spec_anchor": "R-CL-22 (alias R-EST-3u)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 347,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_data_gate_estimate_mode.py:5",
+    "tests/test_pilot_test.py:95"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1776",
+    "adaptive_apex/research/creation_score.py:1",
+    "adaptive_apex/research/deflated_sharpe.py:435",
+    "adaptive_apex/research/robustness_gate.py:12",
+    "adaptive_apex/research/selection_overfit.py:7",
+    "scripts/calibration_run.py:39",
+    "scripts/loop_background.py:1170"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "R-CL-23 (alias R-EST-3v): creation score = Deflated Sharpe Ratio of the per-period return",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-23",
+   "spec_anchor": "R-CL-23 (alias R-EST-3v)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 350,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_creation_score.py:40",
+    "tests/test_f01_selection_overfit.py:59",
+    "tests/test_one_register.py:699"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1979",
+    "adaptive_apex/reporting/scorecard_writer.py:26",
+    "adaptive_apex/research/spawn.py:19"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- R-CL-24 (alias R-EST-3w): checklist enforcement \u2014 a strategy cannot leave a station until that station's checklist fields are written (value with provenance, ",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-24",
+   "spec_anchor": "R-CL-24 (alias R-EST-3w)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 348,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_scorecard_writer.py:1",
+    "tests/test_shape_map_and_spawn.py:120",
+    "tests/test_spawn_provenance.py:145"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:2453",
+    "adaptive_apex/health/benchmark.py:348",
+    "adaptive_apex/research/creation_feedback.py:276",
+    "adaptive_apex/research/cs_momentum.py:4",
+    "adaptive_apex/research/family_mechanism.py:3",
+    "adaptive_apex/research/judge.py:253",
+    "adaptive_apex/research/simplicity_gate.py:4",
+    "scripts/mc_edge_screen_shapes3.py:44",
+    "scripts/mc_learning_wire_audit.py:434",
+    "scripts/spawn_cs_momentum.py:5",
+    "tools/id_namespace.py:70"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- \"R-CL-27 single-first spawn; frozen versioned membership\"",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-27",
+   "spec_anchor": "R-CL-27 single-first spawn; frozen versioned membership",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 412,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_f21_governance_tooling.py:27",
+    "tests/test_overlay_adoption_2026_09_03.py:2"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:2423",
+    "adaptive_apex/health/monitors.py:1465",
+    "adaptive_apex/research/creation_feedback.py:6",
+    "adaptive_apex/research/cs_momentum.py:6",
+    "adaptive_apex/research/family_mechanism.py:47",
+    "adaptive_apex/research/sharpe_difference.py:2",
+    "adaptive_apex/research/simplicity_gate.py:1",
+    "adaptive_apex/testing/composition.py:4",
+    "scripts/mc_learning_wire_audit.py:139",
+    "scripts/reemit_cs_momentum_record.py:26",
+    "scripts/run_health_checker.py:184",
+    "scripts/spawn_cs_momentum.py:2"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- \"R-CL-28 simplicity gate via Ledoit-Wolf vs BH(B) and S(B)\"",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-28",
+   "spec_anchor": "R-CL-28 simplicity gate via Ledoit-Wolf vs BH(B) and S(B)",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 413,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_closure_chain.py:340",
+    "tests/test_f21_governance_tooling.py:37",
+    "tests/test_overlay_adoption_2026_09_03.py:91"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:2454",
+    "adaptive_apex/health/benchmark.py:348",
+    "adaptive_apex/research/creation_feedback.py:278",
+    "adaptive_apex/research/simplicity_gate.py:1",
+    "scripts/mc_learning_wire_audit.py:142"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- \"R-CL-29 net-exposure decomposition recorded\"",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-29",
+   "spec_anchor": "R-CL-29 net-exposure decomposition recorded",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 414,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_f21_governance_tooling.py:27",
+    "tests/test_overlay_adoption_2026_09_03.py:109"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:2454",
+    "adaptive_apex/health/benchmark.py:348",
+    "adaptive_apex/prospecting/condition_stamps.py:7",
+    "adaptive_apex/prospecting/targeting_table.py:82",
+    "adaptive_apex/prospecting/timeframe_labels.py:3",
+    "adaptive_apex/research/creation_feedback.py:327",
+    "adaptive_apex/research/shape_prior.py:9",
+    "adaptive_apex/research/spawn_priors.py:1",
+    "scripts/loop_background.py:1375",
+    "scripts/mc_learning_wire_audit.py:148"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "- \"R-CL-30 stamps and labels set what is tried, never what passes\"",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.ruling.R-CL-30",
+   "spec_anchor": "R-CL-30 stamps and labels set what is tried, never what passes",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 415,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_f21_governance_tooling.py:27",
+    "tests/test_overlay_adoption_2026_09_03.py:210"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/benchmark.py:338",
+    "adaptive_apex/health/data_need.py:59",
+    "adaptive_apex/health/detector_changes.py:441",
+    "adaptive_apex/health/drill_real.py:9",
+    "adaptive_apex/prospecting/handoff.py:22",
+    "adaptive_apex/prospecting/ledger_folds.py:2",
+    "adaptive_apex/reporting/failure_learning.py:197",
+    "adaptive_apex/reporting/l_emitter.py:358",
+    "adaptive_apex/research/creation_feedback.py:38",
+    "adaptive_apex/research/data_gate.py:4",
+    "adaptive_apex/research/regime_weight_test.py:21",
+    "scripts/loop_background.py:76"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "station",
+   "label": "data_gate: \"[A1\u2013A4 mandate & instrument, B5\u2013B8 data feasibility, D-level and reasoning, Feasibility 0a\u20138, check date]   ",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.station.data_gate",
+   "spec_anchor": "checklist_fields_by_station.data_gate",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 50,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_data_gate.py:20",
+    "tests/test_data_gate_estimate_mode.py:15",
+    "tests/test_data_need.py:36",
+    "tests/test_health_diagnostics.py:35",
+    "tests/test_health_drill_real.py:17",
+    "tests/test_health_mechanical_checkers.py:159",
+    "tests/test_health_work_orders.py:30",
+    "tests/test_regime_wiring_stage_one.py:408"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/monitors.py:1358",
+    "adaptive_apex/research/creation_feedback.py:39",
+    "adaptive_apex/research/decay_monitor.py:23",
+    "adaptive_apex/research/edge_map.py:3",
+    "adaptive_apex/research/forward_feedback.py:28",
+    "scripts/mc_learning_wire_audit.py:87",
+    "tools/fold_clusters.py:174"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "station",
+   "label": "edge_map:         [F20.regime_weight_values (recorded, not acted on), novelty score]",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.station.edge_map",
+   "spec_anchor": "checklist_fields_by_station.edge_map",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 54,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_edge_map.py:20",
+    "tests/test_forward_feedback.py:70"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/id_registry.py:885",
+    "adaptive_apex/health/benchmark.py:338",
+    "adaptive_apex/health/stage_plants.py:105",
+    "adaptive_apex/research/edge_screen.py:3",
+    "adaptive_apex/research/known_knowns.py:30",
+    "adaptive_apex/research/mechanism_proposer.py:5",
+    "adaptive_apex/research/screen_core.py:149",
+    "adaptive_apex/research/shape_family_map.py:23",
+    "adaptive_apex/research/shape_hunt.py:27",
+    "adaptive_apex/research/uu_finder.py:20",
+    "scripts/loop_background.py:64",
+    "scripts/loop_first_pass.py:75"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "station",
+   "label": "edge_screen: \"[shape, position, window, direction, tier candidate]   # into trial_registry, not the row yet\"",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.station.edge_screen",
+   "spec_anchor": "checklist_fields_by_station.edge_screen",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 52,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_alerts_rulings.py:220",
+    "tests/test_edge_screen.py:20",
+    "tests/test_screen_trial_identity.py:4",
+    "tests/test_shape_hunt.py:14",
+    "tests/test_stage_contracts_i45_47.py:19"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/compliance/crypto_screening.py:189",
+    "adaptive_apex/governance/id_registry.py:716",
+    "adaptive_apex/governance/ruling_register.py:1532",
+    "adaptive_apex/health/adversarial_judge.py:1",
+    "adaptive_apex/health/benchmark.py:23",
+    "adaptive_apex/health/detector_changes.py:178",
+    "adaptive_apex/health/field_reach.py:5",
+    "adaptive_apex/health/freeze_board.py:7",
+    "adaptive_apex/health/full_assurance.py:288",
+    "adaptive_apex/health/grounded_live.py:100",
+    "adaptive_apex/health/learning_health.py:591",
+    "adaptive_apex/health/materiality.py:10"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "station",
+   "label": "judge:            [F23 judge record incl. held-out batch id, F21 final cluster id and effective N, F24 creation score, F",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.station.judge",
+   "spec_anchor": "checklist_fields_by_station.judge",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 59,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_asset_class_authority.py:199",
+    "tests/test_c3_1_anti_vacuity_probe.py:395",
+    "tests/test_capability_inventory.py:145",
+    "tests/test_cell_prediction.py:225",
+    "tests/test_cl115_cited_rulings.py:381",
+    "tests/test_cl118_rejudge_spawn_ids.py:1",
+    "tests/test_containment.py:3",
+    "tests/test_cost_block_publication.py:13",
+    "tests/test_cost_sensitivity.py:6",
+    "tests/test_creation_cost_block_as_of.py:13",
+    "tests/test_creation_loop_spec_conformance.py:104",
+    "tests/test_creation_reads_cost_block.py:131"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/component_vetting.py:19",
+    "adaptive_apex/health/stage_plants.py:144",
+    "adaptive_apex/research/pit_replay.py:43",
+    "scripts/loop_background.py:247",
+    "scripts/loop_extended_pilots.py:38",
+    "scripts/loop_first_pass.py:77",
+    "scripts/loop_kk_queue.py:77",
+    "scripts/loop_ku_continue.py:42",
+    "scripts/loop_ku_pass.py:55",
+    "scripts/loop_open_universe.py:52",
+    "scripts/mc_learning_wire_audit.py:107",
+    "scripts/mc_pilot_trade_unit.py:23"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "station",
+   "label": "pilot_test:       [F22 pilot record: window, min trade count, regimes spanned, embargo, outcome]",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.station.pilot_test",
+   "spec_anchor": "checklist_fields_by_station.pilot_test",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 56,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_component_vetting.py:49",
+    "tests/test_done_index.py:406",
+    "tests/test_pilot_test.py:7",
+    "tests/test_pilot_trade_unit.py:13",
+    "tests/test_stage_contracts_i45_47.py:20"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/research/forward_feedback.py:27",
+    "scripts/mc_learning_wire_audit.py:120"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "station",
+   "label": "regime_detect:    [F20.label_source_and_version, F20.filtered_confirmation]",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.station.regime_detect",
+   "spec_anchor": "checklist_fields_by_station.regime_detect",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 51,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_forward_feedback.py:38",
+    "tests/test_health_mechanical_checkers.py:165"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:2636",
+    "adaptive_apex/health/monitors.py:1411",
+    "tools/fold_clusters.py:272"
+   ],
+   "grade": "TESTED",
+   "grade_hint": "",
+   "kind": "station",
+   "label": "regime_weight_test: [controls used, w cases run, net-of-cost results per case]",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": false,
+   "req_id": "creation.station.regime_weight_test",
+   "spec_anchor": "checklist_fields_by_station.regime_weight_test",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 58,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_f11_regime_modules.py:19",
+    "tests/test_health_wired_reach.py:60",
+    "tests/test_regime_weight_test.py:10"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/config.py:21",
+    "adaptive_apex/secret_env.py:29",
+    "adaptive_apex/alerts/rulings.py:210",
+    "adaptive_apex/alerts/telegram.py:26",
+    "adaptive_apex/alpha/breadth_thrust_sizing.py:81",
+    "adaptive_apex/alpha/ema_regime_v3.py:19",
+    "adaptive_apex/alpha/mean_reversion_v2.py:70",
+    "adaptive_apex/compliance/crypto_category_screen.py:46",
+    "adaptive_apex/compliance/crypto_screening.py:118",
+    "adaptive_apex/compliance/eligibility_registry.py:103",
+    "adaptive_apex/compliance/g1_cert.py:174",
+    "adaptive_apex/compliance/instrument_catalogue.py:48"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "station",
+   "label": "rule: blank = refuse to advance; `SPEC SILENT` = allowed to advance but recorded as silent and cannot reach status passe",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.station.rule",
+   "spec_anchor": "checklist_fields_by_station.rule",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 61,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/synthetic_regime_harness.py:258",
+    "tests/test_46_7_not_satisfiable.py:9",
+    "tests/test_adaptive_proposal.py:68",
+    "tests/test_alerts_ask.py:182",
+    "tests/test_alerts_ask_shape.py:34",
+    "tests/test_alerts_rulings.py:104",
+    "tests/test_aligned_series_replay.py:163",
+    "tests/test_authority_model.py:73",
+    "tests/test_backtest_measures.py:143",
+    "tests/test_band_bound_is_declared.py:321",
+    "tests/test_bar_completeness.py:139",
+    "tests/test_boundary_owner.py:60"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/alpha/base.py:9",
+    "adaptive_apex/alpha/breadth_thrust_v1.py:6",
+    "adaptive_apex/alpha/ema_regime_v3.py:36",
+    "adaptive_apex/alpha/empirical_bucket_forecast.py:22",
+    "adaptive_apex/alpha/mean_reversion_v2.py:67",
+    "adaptive_apex/alpha/trend_breakout_v1.py:170",
+    "adaptive_apex/compliance/eligibility_registry.py:927",
+    "adaptive_apex/data_vendors/fred_adapter.py:85",
+    "adaptive_apex/governance/id_registry.py:22",
+    "adaptive_apex/health/backfill.py:90",
+    "adaptive_apex/health/lineage_probe.py:45",
+    "adaptive_apex/health/monitors.py:1473"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "station",
+   "label": "scorecard:        [F25 running score initialised = F24, F26 status + reason, F27 duplicate-bet check]",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.station.scorecard",
+   "spec_anchor": "checklist_fields_by_station.scorecard",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 60,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_component_vetting.py:44",
+    "tests/test_counterparty_column_excluded.py:18",
+    "tests/test_dissent_shadow_excluded.py:19",
+    "tests/test_fabric_ledger.py:148",
+    "tests/test_grey_writer.py:9",
+    "tests/test_health_full_assurance.py:1",
+    "tests/test_health_graphs.py:54",
+    "tests/test_health_mechanical_checkers.py:39",
+    "tests/test_health_second_sweep.py:104",
+    "tests/test_health_stage_probers.py:100",
+    "tests/test_health_watcher.py:84",
+    "tests/test_health_watcher_data_freshness.py:166"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/contracts/order_tagging.py:19",
+    "adaptive_apex/governance/id_registry.py:748",
+    "adaptive_apex/governance/ruling_register.py:1864",
+    "adaptive_apex/governance/salted_hash_scan.py:11",
+    "adaptive_apex/health/blank_fields.py:37",
+    "adaptive_apex/health/detector_changes.py:404",
+    "adaptive_apex/health/freeze_board.py:7",
+    "adaptive_apex/health/grounded_live.py:103",
+    "adaptive_apex/health/harmony_nightly.py:24",
+    "adaptive_apex/health/monitors.py:1367",
+    "adaptive_apex/health/stage_plants.py:161",
+    "adaptive_apex/health/stage_probers.py:25"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "station",
+   "label": "spawn: \"[E9\u2013E16 complete, E15a convention cited, F17 origin, F18 tier, F19 shape\u2192family + map version + convention cutof",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.station.spawn",
+   "spec_anchor": "checklist_fields_by_station.spawn",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 55,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_cl118_rejudge_spawn_ids.py:1",
+    "tests/test_edge_screen.py:11",
+    "tests/test_f11_regime_modules.py:21",
+    "tests/test_health_freeze_board.py:32",
+    "tests/test_health_graphs.py:62",
+    "tests/test_health_harmony_nightly.py:42",
+    "tests/test_health_remediation_v9.py:114",
+    "tests/test_health_work_orders.py:29",
+    "tests/test_hunt_allocation_planted_arm.py:8",
+    "tests/test_intake_settled_parks.py:46",
+    "tests/test_one_register.py:441",
+    "tests/test_overlay_adoption_2026_09_03.py:33"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/benchmark.py:341",
+    "adaptive_apex/health/monitors.py:1405",
+    "adaptive_apex/research/fit_arms.py:23",
+    "tools/fold_clusters.py:286",
+    "tools/fold_pending/L29_apply_fold.py:90"
+   ],
+   "grade": "TESTED",
+   "grade_hint": "",
+   "kind": "station",
+   "label": "spec_ensemble:    [E10 exit with volatility estimator and window named, variant set and averaged rule]",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": false,
+   "req_id": "creation.station.spec_ensemble",
+   "spec_anchor": "checklist_fields_by_station.spec_ensemble",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 57,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_fit_arms.py:17",
+    "tests/test_health_wired_reach.py:61",
+    "tests/test_volatility_and_ensemble.py:10"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/stage_plants.py:218",
+    "adaptive_apex/prospecting/fabric_ledger.py:15",
+    "adaptive_apex/prospecting/fresh_screen.py:20",
+    "adaptive_apex/reporting/scorecard_writer.py:101",
+    "adaptive_apex/research/cost_abstain.py:13",
+    "adaptive_apex/research/edge_screen.py:5",
+    "adaptive_apex/research/holdout_reservation.py:20",
+    "adaptive_apex/research/look_ledger.py:117",
+    "adaptive_apex/research/pilot_test.py:108",
+    "adaptive_apex/research/regime_weight_test.py:133",
+    "adaptive_apex/research/shape_hunt.py:254",
+    "adaptive_apex/research/simplicity_gate.py:46"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "station",
+   "label": "trial_registry:   [F21.cluster_id (provisional), trial ids consumed so far]",
+   "loop": "creation",
+   "loop_ledger_rows": 223254,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "creation.station.trial_registry",
+   "spec_anchor": "checklist_fields_by_station.trial_registry",
+   "spec_file": "amos_creation_loop_v21.yaml",
+   "spec_line": 53,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_cost_abstain.py:291",
+    "tests/test_edge_screen.py:23",
+    "tests/test_f11_regime_modules.py:22",
+    "tests/test_grid_floor_and_fresh_screen.py:29",
+    "tests/test_health_monitors.py:52",
+    "tests/test_intake_settled_parks.py:20",
+    "tests/test_look_ledger.py:14",
+    "tests/test_overlay_adoption_2026_09_03.py:44",
+    "tests/test_pilot_test.py:10",
+    "tests/test_regime_weight_test.py:13",
+    "tests/test_scorecard_writer.py:10",
+    "tests/test_screen_trial_identity.py:23"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/full_assurance.py:323"
+   ],
+   "grade": "PRESENT",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Multi-resolution attention ladder \u2014 cost rises ~10x per level",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "prospecting.node.attention_ladder",
+   "spec_anchor": "attention_ladder",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 96,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/boundary_learning.py:59",
+    "adaptive_apex/prospecting/phase_calendar.py:4",
+    "adaptive_apex/prospecting/return_router.py:171",
+    "adaptive_apex/research/creation_feedback.py:279",
+    "scripts/mc_learning_wire_audit.py:166"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "fabric.bucket_vindication (P-R39) -> return_router",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.node.bucket_learning_loop",
+   "spec_anchor": "bucket_learning_loop",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 394,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_overlay_adoption_2026_09_03.py:19"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:2508",
+    "adaptive_apex/health/full_assurance.py:337",
+    "adaptive_apex/prospecting/condition_stamps.py:1",
+    "adaptive_apex/prospecting/emission.py:506",
+    "adaptive_apex/prospecting/targeting_table.py:81",
+    "adaptive_apex/research/creation_feedback.py:327",
+    "adaptive_apex/research/spawn_priors.py:13",
+    "scripts/loop_background.py:1375",
+    "scripts/mc_learning_wire_audit.py:149"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "fabric.condition_stamps (P-R38) -> targeting table",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.node.condition_stamps",
+   "spec_anchor": "condition_stamps",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 390,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_health_monitors.py:59",
+    "tests/test_overlay_adoption_2026_09_03.py:209"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/learning_health.py:27",
+    "adaptive_apex/prospecting/boundary_learning.py:13",
+    "adaptive_apex/prospecting/bucket_admission.py:2",
+    "adaptive_apex/prospecting/family_coverage.py:13",
+    "adaptive_apex/prospecting/fresh_screen.py:2",
+    "adaptive_apex/prospecting/presence.py:41",
+    "adaptive_apex/prospecting/return_router.py:193",
+    "adaptive_apex/prospecting/targeting_table.py:71",
+    "adaptive_apex/reporting/learner_projection.py:56",
+    "adaptive_apex/testing/intake.py:109",
+    "scripts/loop_fabric.py:21",
+    "scripts/mc_edge_screen.py:13"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Edge-family buckets (presence-profile clustering) \u2014 P-R33, RATIFIED 2026-09-02",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.node.edge_family_buckets",
+   "spec_anchor": "edge_family_buckets",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 238,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_bucket_admission.py:1",
+    "tests/test_grid_floor_and_fresh_screen.py:4",
+    "tests/test_presence_records.py:7",
+    "tests/test_targeting_table.py:111"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/frontier.py:8"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Prospecting frontier ledger",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.node.edge_search_frontier",
+   "spec_anchor": "edge_search_frontier",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 200,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/budget_governor.py:56"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Evidence-density floor (grid expansion gate) \u2014 added 2026-09-02, operator-ratified (this node closes the glossary-first gap the outstanding-order review flagged",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.node.evidence_density_floor",
+   "spec_anchor": "evidence_density_floor",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 260,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [],
+   "grade": "ABSENT",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Family-conditional predictability-presence screen",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "prospecting.node.family_conditional_presence_screen",
+   "spec_anchor": "family_conditional_presence_screen",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 223,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/full_assurance.py:344",
+    "adaptive_apex/research/hunt_allocation.py:51",
+    "scripts/mc_learning_wire_audit.py:173"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "fabric.family_coverage -> universe_layer",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.node.family_coverage_matrix",
+   "spec_anchor": "family_coverage_matrix",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 386,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_hunt_allocation_planted_arm.py:108",
+    "tests/test_overlay_adoption_2026_09_03.py:13"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/research/hunt_allocation.py:8",
+    "scripts/run_prospecting.py:225"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Restless-bandit index policy with budget knapsacks and MVT leaving",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.node.focus_allocator",
+   "spec_anchor": "focus_allocator",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 115,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_prospecting_allocation.py:24"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/boundary_learning.py:60",
+    "adaptive_apex/prospecting/phase_calendar.py:4",
+    "adaptive_apex/prospecting/return_router.py:198",
+    "scripts/mc_learning_wire_audit.py:169"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "fabric.passing_vindication (P-R40) -> return_router",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.node.passing_learning_loop",
+   "spec_anchor": "passing_learning_loop",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 398,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_learning_wires_fabric.py:13",
+    "tests/test_overlay_adoption_2026_09_03.py:20"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/bucket_admission.py:28",
+    "adaptive_apex/prospecting/fresh_screen.py:22",
+    "adaptive_apex/prospecting/presence.py:2",
+    "adaptive_apex/prospecting/presence_seeding.py:20",
+    "scripts/mc_edge_screen.py:28",
+    "scripts/run_prospecting.py:283"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Performance-metric ranking prohibition (P-R35)",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.node.performance_ranking_prohibition",
+   "spec_anchor": "performance_ranking_prohibition",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 235,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_presence_records.py:1",
+    "tests/test_presence_seeding.py:53"
+   ]
+  },
+  {
+   "code_refs": [],
+   "grade": "ABSENT",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Budget-vector governor (bandits-with-knapsacks)",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "prospecting.node.resource_governor",
+   "spec_anchor": "resource_governor",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 181,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:2044",
+    "adaptive_apex/prospecting/boundary_learning.py:58",
+    "adaptive_apex/prospecting/return_router.py:17",
+    "scripts/mc_learning_wire_audit.py:161"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Matured attribution router",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.node.return_router",
+   "spec_anchor": "return_router",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 207,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_health_v10b.py:86",
+    "tests/test_overlay_adoption_2026_09_03.py:17",
+    "tests/test_return_router.py:18"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/emission.py:58",
+    "adaptive_apex/prospecting/pre_screener.py:49",
+    "scripts/run_prospecting.py:36"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Screen-on-touch compliance gate \u2014 IN the loop, not before it",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.node.screening_gate",
+   "spec_anchor": "screening_gate",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 72,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_commodity_forex_universe.py:12",
+    "tests/test_futures_screener_and_parallel_tick.py:16",
+    "tests/test_gold_aaoifi57_screen.py:10",
+    "tests/test_lookthrough_admissions.py:18",
+    "tests/test_pre_screener.py:26",
+    "tests/test_prospecting_sentinel_and_emission.py:26",
+    "tests/test_prospecting_universe_and_gate.py:15"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/catalogue_discovery.py:5"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Hierarchical universe graph with compliance baskets",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.node.universe_layer",
+   "spec_anchor": "universe_layer",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 42,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "scripts/run_prospecting.py:275"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R1_objective:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R1",
+   "spec_anchor": "P-R1_objective",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 274,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/fabric_ledger.py:7",
+    "adaptive_apex/prospecting/focus_allocator.py:13",
+    "scripts/loop_background.py:100"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R10_documentation:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R10",
+   "spec_anchor": "P-R10_documentation",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 373,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_fabric_ledger.py:3",
+    "tests/test_prospecting_allocation.py:6"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/budget_governor.py:18",
+    "adaptive_apex/research/design_sims/harmonysim_repro.py:151"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R11_reserve_price:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R11",
+   "spec_anchor": "P-R11_reserve_price",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 301,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_budget_governor.py:4"
+   ]
+  },
+  {
+   "code_refs": [],
+   "grade": "ABSENT",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R12_simulation_record:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "prospecting.ruling.P-R12",
+   "spec_anchor": "P-R12_simulation_record",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 304,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/attention_index.py:40",
+    "adaptive_apex/prospecting/crowding.py:29"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R13_crowding:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R13",
+   "spec_anchor": "P-R13_crowding",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 307,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_attention_index.py:3"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/learning_health.py:564",
+    "adaptive_apex/prospecting/attention_index.py:17",
+    "adaptive_apex/prospecting/change_detector.py:1",
+    "adaptive_apex/research/hunt_allocation.py:26"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R14_forgetting_rate:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R14",
+   "spec_anchor": "P-R14_forgetting_rate",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 310,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_attention_index.py:4",
+    "tests/test_hunt_allocation_planted_arm.py:7"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/attention_index.py:30",
+    "adaptive_apex/prospecting/taxonomy.py:2",
+    "adaptive_apex/research/hunt_allocation.py:25"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R15_shrinkage:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R15",
+   "spec_anchor": "P-R15_shrinkage",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 313,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_attention_index.py:4",
+    "tests/test_hunt_allocation_planted_arm.py:7"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/bucket_admission.py:22",
+    "adaptive_apex/prospecting/presence.py:187",
+    "adaptive_apex/prospecting/return_router.py:33",
+    "adaptive_apex/prospecting/targeting_table.py:142"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R16_membership:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R16",
+   "spec_anchor": "P-R16_membership",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 316,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_return_router.py:4",
+    "tests/test_targeting_table.py:76"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/attention_index.py:12"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R17_index_honesty:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R17",
+   "spec_anchor": "P-R17_index_honesty",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 319,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/budget_governor.py:23"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R18_dual_smoothing:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R18",
+   "spec_anchor": "P-R18_dual_smoothing",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 322,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_budget_governor.py:4"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/universe_graph.py:20"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R19_survivorship:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R19",
+   "spec_anchor": "P-R19_survivorship",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 325,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_prospecting_universe_and_gate.py:4"
+   ]
+  },
+  {
+   "code_refs": [],
+   "grade": "ABSENT",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R2_index_policy:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "prospecting.ruling.P-R2",
+   "spec_anchor": "P-R2_index_policy",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 277,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/taxonomy.py:1",
+    "adaptive_apex/prospecting/universe_graph.py:24"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R20_taxonomy:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R20",
+   "spec_anchor": "P-R20_taxonomy",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 328,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [],
+   "grade": "ABSENT",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R21_semantic_priors:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "prospecting.ruling.P-R21",
+   "spec_anchor": "P-R21_semantic_priors",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 331,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/attention_index.py:33"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R22_long_leg_share:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R22",
+   "spec_anchor": "P-R22_long_leg_share",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 334,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/attention_index.py:34",
+    "adaptive_apex/prospecting/fabric_ledger.py:31",
+    "adaptive_apex/prospecting/handoff.py:10",
+    "adaptive_apex/prospecting/ledger_folds.py:1",
+    "scripts/run_prospecting.py:417"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R23_life_remaining:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R23",
+   "spec_anchor": "P-R23_life_remaining",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 337,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/attention_index.py:45",
+    "adaptive_apex/prospecting/timeframe_labels.py:15",
+    "scripts/run_prospecting.py:281"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R24_depletion_and_hysteresis:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R24",
+   "spec_anchor": "P-R24_depletion_and_hysteresis",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 340,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_attention_index.py:6"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/light_scan.py:16",
+    "adaptive_apex/prospecting/sentinel.py:81"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R25_sentinel_features:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R25",
+   "spec_anchor": "P-R25_sentinel_features",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 343,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_prospecting_allocation.py:3"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/attention_index.py:36"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R26_diversification_term:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R26",
+   "spec_anchor": "P-R26_diversification_term",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 346,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/attention_index.py:36",
+    "adaptive_apex/testing/budget_estimator.py:24"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R27_capacity_term:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R27",
+   "spec_anchor": "P-R27_capacity_term",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 349,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_budget_estimator.py:8"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/cold_start.py:1",
+    "adaptive_apex/prospecting/return_router.py:7"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R28_cold_start:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R28",
+   "spec_anchor": "P-R28_cold_start",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 352,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/emission.py:25",
+    "adaptive_apex/prospecting/fabric_ledger.py:28",
+    "adaptive_apex/prospecting/targeting_table.py:106"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R29_manual_lane:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R29",
+   "spec_anchor": "P-R29_manual_lane",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 355,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_fabric_ledger.py:3",
+    "tests/test_prospecting_sentinel_and_emission.py:5",
+    "tests/test_targeting_table.py:60"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/attention_index.py:58",
+    "adaptive_apex/research/hunt_allocation.py:86"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R3_leaving_rule:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R3",
+   "spec_anchor": "P-R3_leaving_rule",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 280,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_attention_index.py:5",
+    "tests/test_hunt_allocation_planted_arm.py:6"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/emission.py:484",
+    "adaptive_apex/prospecting/sentinel.py:8"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R30_data_quality_first:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R30",
+   "spec_anchor": "P-R30_data_quality_first",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 358,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_prospecting_sentinel_and_emission.py:3"
+   ]
+  },
+  {
+   "code_refs": [],
+   "grade": "ABSENT",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R31_measured_level_costs:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "prospecting.ruling.P-R31",
+   "spec_anchor": "P-R31_measured_level_costs",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 361,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [],
+   "grade": "ABSENT",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R32_compliance_breach_dependency:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "prospecting.ruling.P-R32",
+   "spec_anchor": "P-R32_compliance_breach_dependency",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 364,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/learning_health.py:27",
+    "adaptive_apex/prospecting/boundary_learning.py:13",
+    "adaptive_apex/prospecting/bucket_admission.py:1",
+    "adaptive_apex/prospecting/family_coverage.py:13",
+    "adaptive_apex/prospecting/fresh_screen.py:2",
+    "adaptive_apex/prospecting/presence.py:41",
+    "adaptive_apex/prospecting/return_router.py:193",
+    "adaptive_apex/prospecting/targeting_table.py:71",
+    "adaptive_apex/reporting/learner_projection.py:56",
+    "adaptive_apex/testing/intake.py:109",
+    "scripts/loop_fabric.py:21",
+    "scripts/mc_edge_screen.py:13"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R33_edge_family_buckets:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R33",
+   "spec_anchor": "P-R33_edge_family_buckets",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 367,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_bucket_admission.py:1",
+    "tests/test_grid_floor_and_fresh_screen.py:4",
+    "tests/test_presence_records.py:7",
+    "tests/test_targeting_table.py:111"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:2508",
+    "adaptive_apex/prospecting/condition_stamps.py:23",
+    "adaptive_apex/prospecting/timeframe_labels.py:1",
+    "adaptive_apex/research/spawn_priors.py:1"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R34_timeframe_labels_SELF_RESOLVED:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R34",
+   "spec_anchor": "P-R34_timeframe_labels_SELF_RESOLVED",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 408,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_overlay_adoption_2026_09_03.py:2"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/pre_screener.py:1",
+    "scripts/loop_fabric.py:12",
+    "scripts/run_prospecting.py:378"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R36 (ratified 2026-09-02): a standing pre-screener runs as the LOWEST-priority budget consumer \u2014",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R36",
+   "spec_anchor": "P-R36 (ratified 2026-09-02)",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 88,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_pre_screener.py:1"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/family_coverage.py:1",
+    "adaptive_apex/research/hunt_allocation.py:1",
+    "adaptive_apex/research/spawn_priors.py:16",
+    "scripts/loop_background.py:97",
+    "scripts/mc_learning_wire_audit.py:171"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R37: {value: \"family-coverage quota per phase\", basis: \"UCB initialisation; coverage defect invisible to the index\"}",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R37",
+   "spec_anchor": "P-R37",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 403,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_hunt_allocation_planted_arm.py:1",
+    "tests/test_overlay_adoption_2026_09_03.py:234"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:2508",
+    "adaptive_apex/prospecting/condition_stamps.py:1",
+    "adaptive_apex/prospecting/emission.py:502",
+    "adaptive_apex/prospecting/targeting_table.py:81",
+    "adaptive_apex/research/creation_feedback.py:327",
+    "adaptive_apex/research/spawn_priors.py:1",
+    "scripts/loop_background.py:1375",
+    "scripts/mc_learning_wire_audit.py:149"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R38: {value: \"condition stamps on every targeting row; priors never gates\", basis: \"limits-to-arbitrage location of edge (A); filtered-labels rule\"}",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R38",
+   "spec_anchor": "P-R38",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 404,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_overlay_adoption_2026_09_03.py:197"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/phase_calendar.py:4",
+    "adaptive_apex/prospecting/return_router.py:158",
+    "adaptive_apex/research/creation_feedback.py:279",
+    "scripts/mc_learning_wire_audit.py:164"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R39: {value: \"bucket vindication with hierarchical shrinkage; parameters re-ruled at boundaries\", basis: \"hierarchical EB (A); anti-chasing cadence\"}",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R39",
+   "spec_anchor": "P-R39",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 405,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_overlay_adoption_2026_09_03.py:258"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/budget_governor.py:12",
+    "adaptive_apex/prospecting/focus_allocator.py:29"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R4_budgets:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R4",
+   "spec_anchor": "P-R4_budgets",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 283,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_budget_governor.py:3"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/boundary_learning.py:195",
+    "adaptive_apex/prospecting/phase_calendar.py:4",
+    "adaptive_apex/prospecting/return_router.py:158",
+    "scripts/mc_learning_wire_audit.py:167"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R40: {value: \"passing vindication vs shadow slice; one-step-shrunk weight moves\", basis: \"shadow slice as counterfactual (P-R5); M-R3\"}",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R40",
+   "spec_anchor": "P-R40",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 406,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_learning_wires_fabric.py:13",
+    "tests/test_overlay_adoption_2026_09_03.py:258"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/research/design_sims/harmony3.py:23"
+   ],
+   "grade": "WITHDRAWN",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R41: \"WITHDRAWN \u2014 see credit_timing_note\"",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": false,
+   "req_id": "prospecting.ruling.P-R41",
+   "spec_anchor": "P-R41",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 407,
+   "status": "WITHDRAWN",
+   "test_refs": [
+    "tests/test_health_benchmark.py:185"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/learning_health.py:238",
+    "adaptive_apex/prospecting/focus_allocator.py:17",
+    "adaptive_apex/reporting/failure_learning.py:107",
+    "adaptive_apex/research/hunt_allocation.py:82"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R5_shadow_slice:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R5",
+   "spec_anchor": "P-R5_shadow_slice",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 286,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_hunt_allocation_planted_arm.py:5",
+    "tests/test_prospecting_allocation.py:5"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/screening_gate.py:11"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R6_screen_baskets:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R6",
+   "spec_anchor": "P-R6_screen_baskets",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 289,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_prospecting_universe_and_gate.py:4"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/light_scan.py:8",
+    "adaptive_apex/prospecting/sentinel.py:11"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R7_kc4_boundary:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R7",
+   "spec_anchor": "P-R7_kc4_boundary",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 292,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_prospecting_allocation.py:3"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/pre_screener.py:21",
+    "adaptive_apex/prospecting/universe_graph.py:4"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R8_segment_resolution:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R8",
+   "spec_anchor": "P-R8_segment_resolution",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 295,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_prospecting_universe_and_gate.py:4"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/emission.py:19",
+    "adaptive_apex/prospecting/fabric_ledger.py:70",
+    "adaptive_apex/prospecting/fresh_screen.py:136",
+    "adaptive_apex/prospecting/ledger_folds.py:67",
+    "adaptive_apex/prospecting/light_scan.py:115",
+    "adaptive_apex/prospecting/sentinel.py:56",
+    "scripts/mc_learning_wire_audit.py:177",
+    "scripts/run_prospecting.py:7"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "P-R9_data_gaps:",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.P-R9",
+   "spec_anchor": "P-R9_data_gaps",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 298,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_grid_floor_and_fresh_screen.py:7",
+    "tests/test_prospecting_allocation.py:73",
+    "tests/test_prospecting_sentinel_and_emission.py:4"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:2001",
+    "adaptive_apex/prospecting/bucket_admission.py:21",
+    "adaptive_apex/prospecting/exploration_slice.py:26",
+    "adaptive_apex/prospecting/taxonomy.py:17",
+    "adaptive_apex/reporting/scorecard_writer.py:159",
+    "adaptive_apex/research/judge.py:97",
+    "adaptive_apex/research/tail_correlation.py:179",
+    "adaptive_apex/research/trial_clustering.py:269"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "R-CL-25 posture). At overlap k >= 2, membership weight = k / (k + 2), so thin evidence",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.R-CL-25",
+   "spec_anchor": "R-CL-25 posture). At overlap k >= 2, membership weight = k / (k + 2), so thin evidence",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 252,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_judge.py:129",
+    "tests/test_prospecting_enrichment.py:135",
+    "tests/test_tail_correlation.py:73"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:2026",
+    "adaptive_apex/health/question_bank.py:61",
+    "adaptive_apex/prospecting/boundary_learning.py:9",
+    "adaptive_apex/prospecting/bucket_admission.py:23",
+    "adaptive_apex/prospecting/presence.py:199",
+    "adaptive_apex/prospecting/targeting_table.py:75",
+    "adaptive_apex/testing/asset_access.py:236",
+    "adaptive_apex/testing/composition_wire.py:8",
+    "adaptive_apex/testing/forward_exposure.py:149",
+    "adaptive_apex/testing/g3_resolution.py:79",
+    "adaptive_apex/testing/intake.py:104",
+    "adaptive_apex/testing/t1_paper.py:307"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "R-CL-26: when the testing loop marks an instrument's edge decayed inside a multi-instrument",
+   "loop": "prospecting",
+   "loop_ledger_rows": 882,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "prospecting.ruling.R-CL-26",
+   "spec_anchor": "R-CL-26",
+   "spec_file": "amos_edge_prospecting_v4.yaml",
+   "spec_line": 214,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_bucket_admission.py:5",
+    "tests/test_learning_wires_fabric.py:11",
+    "tests/test_tester_asset_access.py:8"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:1858",
+    "adaptive_apex/health/cited_values.py:291",
+    "adaptive_apex/health/monitors.py:1543",
+    "adaptive_apex/health/question_bank.py:53",
+    "adaptive_apex/health/watcher.py:18",
+    "adaptive_apex/replay/aligned_series_replay.py:26",
+    "adaptive_apex/reporting/crew_activity.py:237",
+    "adaptive_apex/reporting/crew_projection.py:285",
+    "adaptive_apex/reporting/l_emitter.py:1396",
+    "adaptive_apex/research/drawdown_limit.py:8",
+    "adaptive_apex/research/trial_registry.py:48",
+    "adaptive_apex/scenarios/apex_harness_m11.py:3957"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Incubation status (signal parity check, no trades)   # exists, R-CL-19",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.node.T0_shadow",
+   "spec_anchor": "T0_shadow",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 28,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_aligned_series_replay.py:8",
+    "tests/test_calibration_admission_rule.py:36",
+    "tests/test_closure_chain.py:53",
+    "tests/test_command_executor.py:26",
+    "tests/test_command_executor_args.py:19",
+    "tests/test_component_check_scripts.py:31",
+    "tests/test_config_resolution.py:51",
+    "tests/test_crew_projection.py:39",
+    "tests/test_f28_live_path_residue.py:253",
+    "tests/test_health_alive_spacing.py:23",
+    "tests/test_health_mechanical_checkers.py:85",
+    "tests/test_health_receipt_findings.py:23"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/run_strategy_tester.py:57",
+    "adaptive_apex/alerts/rules.py:20",
+    "adaptive_apex/execution/cost_registry.py:1536",
+    "adaptive_apex/health/monitors.py:493",
+    "adaptive_apex/health/watcher.py:13",
+    "adaptive_apex/reporting/crew_activity.py:238",
+    "adaptive_apex/reporting/crew_projection.py:286",
+    "adaptive_apex/reporting/l_emitter.py:1393",
+    "adaptive_apex/research/family_fade.py:88",
+    "adaptive_apex/research/pit_replay.py:114",
+    "adaptive_apex/scenarios/apex_harness.py:959",
+    "adaptive_apex/scenarios/apex_harness_m11.py:3961"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Pessimistic-fill paper trading   # first stage that EARNS evidence",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.node.T1_paper",
+   "spec_anchor": "T1_paper",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 34,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_alerts.py:46",
+    "tests/test_allocator_counterfactual.py:66",
+    "tests/test_allocator_learning.py:31",
+    "tests/test_breaktest_record.py:35",
+    "tests/test_call_store.py:147",
+    "tests/test_component_vetting.py:88",
+    "tests/test_config_resolution.py:76",
+    "tests/test_containment.py:179",
+    "tests/test_cost_abstain.py:296",
+    "tests/test_cost_dial.py:245",
+    "tests/test_cost_registry_conformance.py:1",
+    "tests/test_dissent_shadow_excluded.py:108"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/alerts/rules.py:6",
+    "adaptive_apex/alerts/__init__.py:29",
+    "adaptive_apex/execution/cost_registry.py:322",
+    "adaptive_apex/execution/fees.py:6",
+    "adaptive_apex/execution/venue_fee_per_share.py:52",
+    "adaptive_apex/health/allocator_learning.py:46",
+    "adaptive_apex/health/detector_changes.py:610",
+    "adaptive_apex/health/full_assurance.py:745",
+    "adaptive_apex/health/harmony_nightly.py:18",
+    "adaptive_apex/health/monitors.py:493",
+    "adaptive_apex/health/unverified_figures.py:10",
+    "adaptive_apex/health/watcher.py:19"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Live pilot at measurement size",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.node.T2_live_pilot",
+   "spec_anchor": "T2_live_pilot",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 43,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_alerts.py:35",
+    "tests/test_allocator_learning.py:24",
+    "tests/test_call_store.py:148",
+    "tests/test_config_resolution.py:275",
+    "tests/test_containment.py:1",
+    "tests/test_cost_abstain.py:305",
+    "tests/test_cost_dial.py:1",
+    "tests/test_cost_registry_conformance.py:4",
+    "tests/test_cost_registry_us_equity.py:10",
+    "tests/test_crew_activity.py:110",
+    "tests/test_crew_projection.py:94",
+    "tests/test_evidence_sizing.py:12"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/scenarios/apex_harness_m11.py:4025",
+    "adaptive_apex/testing/composition_wire.py:2",
+    "adaptive_apex/testing/promotion_judge.py:44",
+    "adaptive_apex/testing/t2_live_gate.py:1",
+    "adaptive_apex/testing/telemetry_store.py:51",
+    "adaptive_apex/research/design_sims/testsim2.py:22",
+    "scripts/backtest_s054_crisis.py:10",
+    "scripts/mc_learning_wire_audit.py:123"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Sized live deployment",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.node.T3_live_sized",
+   "spec_anchor": "T3_live_sized",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 51,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_cost_registry_conformance.py:314",
+    "tests/test_grid_floor_and_fresh_screen.py:84",
+    "tests/test_promotion_judge.py:62",
+    "tests/test_regime_assess_seam.py:31",
+    "tests/test_regime_wiring_stage_one.py:245",
+    "tests/test_trial_registry.py:197"
+   ]
+  },
+  {
+   "code_refs": [],
+   "grade": "ABSENT",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Deployment scheduler (slot allocation) \u2014 \"no idle strategies\"",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "testing.node.deployment_scheduler",
+   "spec_anchor": "deployment_scheduler",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 123,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/testing/telemetry_store.py:2",
+    "scripts/mc_learning_wire_audit.py:189"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Execution telemetry store (post-trade TCA)",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.node.post_test_outcomes",
+   "spec_anchor": "post_test_outcomes",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 58,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_counterparty_column_excluded.py:102",
+    "tests/test_telemetry_store.py:4"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/governance/ruling_register.py:2637",
+    "adaptive_apex/testing/containment.py:6",
+    "adaptive_apex/testing/cost_dial.py:33",
+    "adaptive_apex/testing/exchange_rate_wire.py:5",
+    "scripts/mc_anytime_valid_gate.py:11",
+    "scripts/mc_f23_testing_engine.py:26",
+    "scripts/mc_pooled_floor.py:3",
+    "scripts/t2_live_run.py:59",
+    "tools/capability_inventory.py:60",
+    "tools/fold_clusters.py:511",
+    "tools/fold_pending/L19_apply_fold.py:56"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "node",
+   "label": "Promotion judge (testing-side)",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.node.promotion_judge",
+   "spec_anchor": "promotion_judge",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 73,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_capability_inventory.py:145",
+    "tests/test_containment.py:3",
+    "tests/test_f23_testing_engine.py:32",
+    "tests/test_live_route_research_only.py:33",
+    "tests/test_overlay_adoption_2026_09_03.py:207",
+    "tests/test_promotion_judge.py:10",
+    "tests/test_shortfall_pool.py:15",
+    "tests/test_t2_promotion.py:17"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/research/pit_replay.py:20",
+    "adaptive_apex/testing/t1_paper.py:3",
+    "scripts/mc_pit_replay.py:40",
+    "scripts/measure_pit_replay.py:28",
+    "tools/fold_pending/L02_apply_fold.py:67"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R1_pessimistic_fills:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R1",
+   "spec_anchor": "T-R1_pessimistic_fills",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 86,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_t1_paper.py:4"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/testing/grey_writer.py:3"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R10_concurrency:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R10",
+   "spec_anchor": "T-R10_concurrency",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 113,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_grey_writer.py:3"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/testing/promotion_judge.py:4"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R11_edge_not_reproven_forward:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R11",
+   "spec_anchor": "T-R11_edge_not_reproven_forward",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 169,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_t2_promotion.py:6"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/testing/promotion_judge.py:17",
+    "adaptive_apex/testing/shortfall_pool.py:1",
+    "scripts/mc_build_order.py:85",
+    "scripts/mc_learning_wire_audit.py:413",
+    "scripts/mc_pooled_floor.py:1",
+    "scripts/t2_live_run.py:295"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R12_pooled_shortfall_precision:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R12",
+   "spec_anchor": "T-R12_pooled_shortfall_precision",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 172,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_shortfall_pool.py:1"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/reporting/l_emitter.py:1989",
+    "scripts/sim_envelope_1000.py:3",
+    "scripts/sim_envelope_campaign.py:6",
+    "scripts/sim_envelope_campaign2.py:22"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R13_simulation_record:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R13",
+   "spec_anchor": "T-R13_simulation_record",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 190,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/testing/promotion_judge.py:5"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R14_edge_capture_discriminator:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R14",
+   "spec_anchor": "T-R14_edge_capture_discriminator",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 175,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_promotion_judge.py:2"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/testing/scheduler.py:33",
+    "scripts/loop_tester.py:20"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R15_no_idle:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R15",
+   "spec_anchor": "T-R15_no_idle",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 178,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_scheduler.py:84"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/allocator_learning.py:5",
+    "adaptive_apex/reporting/l_emitter.py:328",
+    "adaptive_apex/testing/scheduler.py:21"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R16_slot_score:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R16",
+   "spec_anchor": "T-R16_slot_score",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 181,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [],
+   "grade": "ABSENT",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R17_hysteresis:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": false,
+   "req_id": "testing.ruling.T-R17",
+   "spec_anchor": "T-R17_hysteresis",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 184,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/allocator_learning.py:8",
+    "adaptive_apex/testing/dynamic_envelope.py:2",
+    "adaptive_apex/testing/scheduler.py:31",
+    "scripts/loop_tester.py:20"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R18_envelope_and_pins:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R18",
+   "spec_anchor": "T-R18_envelope_and_pins",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 187,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/prospecting/phase_calendar.py:5",
+    "adaptive_apex/research/sharpe_difference.py:2",
+    "adaptive_apex/testing/composition.py:1",
+    "adaptive_apex/testing/composition_wire.py:1",
+    "adaptive_apex/testing/telemetry_store.py:141",
+    "scripts/mc_learning_wire_audit.py:196",
+    "scripts/t1_paper_run.py:74"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R19: {value: \"singles twin + boundary Ledoit-Wolf composition test (paper vs paper)\", basis: \"same test as R-CL-28 applied forward; two-lane rule; gap-check A",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R19",
+   "spec_anchor": "T-R19",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 226,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_health_benchmark.py:184",
+    "tests/test_health_coverage_closure.py:211",
+    "tests/test_overlay_adoption_2026_09_03.py:2"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/testing/composition.py:14",
+    "adaptive_apex/testing/t2_live_gate.py:26",
+    "scripts/t2_live_run.py:19"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R2_permanent_twin:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R2",
+   "spec_anchor": "T-R2_permanent_twin",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 89,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_t2_live_gate.py:14"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/testing/shortfall_pool.py:31",
+    "adaptive_apex/testing/telemetry_store.py:34",
+    "scripts/mc_learning_wire_audit.py:204",
+    "scripts/t1_paper_run.py:64"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R20: {value: \"bucket fields and events on telemetry\", basis: \"documentation contract\"}",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": false,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R20",
+   "spec_anchor": "T-R20",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 227,
+   "status": "IN_FORCE",
+   "test_refs": []
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/testing/multi_slots.py:1"
+   ],
+   "grade": "TESTED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R21: {value: \"multi footprint, basket D, netting, exclusivity\", basis: \"T-R9; no double exposure\"}",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": false,
+   "req_id": "testing.ruling.T-R21",
+   "spec_anchor": "T-R21",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 228,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_overlay_adoption_2026_09_03.py:286"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/health/monitors.py:1646",
+    "adaptive_apex/health/question_bank.py:58",
+    "adaptive_apex/health/watcher.py:19",
+    "adaptive_apex/prospecting/boundary_learning.py:24",
+    "adaptive_apex/reporting/l_emitter.py:1400",
+    "adaptive_apex/testing/containment.py:22",
+    "adaptive_apex/testing/evidence_sizing.py:55",
+    "adaptive_apex/testing/exchange_rate_wire.py:16",
+    "adaptive_apex/testing/promotion_judge.py:17",
+    "adaptive_apex/testing/t2_live_gate.py:18",
+    "adaptive_apex/research/design_sims/harmony3.py:52",
+    "scripts/mc_anytime_valid_gate.py:4"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R3_measurement_precision:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R3",
+   "spec_anchor": "T-R3_measurement_precision",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 92,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_health_watcher.py:141",
+    "tests/test_learning_wires_tester.py:13",
+    "tests/test_promotion_judge.py:49",
+    "tests/test_t2_promotion.py:7"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/testing/t2_live_gate.py:13"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R4_pilot_size:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R4",
+   "spec_anchor": "T-R4_pilot_size",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 95,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_t2_live_gate.py:8"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/testing/promotion_judge.py:4",
+    "adaptive_apex/testing/risk_switches.py:4",
+    "adaptive_apex/testing/telemetry_store.py:279"
+   ],
+   "grade": "WITHDRAWN",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R5_cusum_parameters:   # REVISED after the Monte Carlo \u2014 v1 wording is withdrawn",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R5",
+   "spec_anchor": "T-R5_cusum_parameters",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 98,
+   "status": "WITHDRAWN",
+   "test_refs": [
+    "tests/test_dynamic_envelope.py:122"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/testing/t2_live_gate.py:17",
+    "adaptive_apex/research/design_sims/rampsim.py:30",
+    "scripts/sim_envelope_1000.py:83"
+   ],
+   "grade": "WITHDRAWN",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R6_capital_steps:   # REVISED after the capital-ramp Monte Carlo (seed 11) \u2014 v1 wording withdrawn",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R6",
+   "spec_anchor": "T-R6_capital_steps",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 101,
+   "status": "WITHDRAWN",
+   "test_refs": [
+    "tests/test_t2_live_gate.py:10"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/testing/promotion_judge.py:4",
+    "adaptive_apex/testing/telemetry_store.py:279"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R7_asymmetry:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R7",
+   "spec_anchor": "T-R7_asymmetry",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 104,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_telemetry_store.py:150"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/testing/dynamic_envelope.py:34",
+    "adaptive_apex/testing/exchange_rate_wire.py:1",
+    "adaptive_apex/testing/grey_writer.py:15",
+    "adaptive_apex/testing/promotion_judge.py:340",
+    "adaptive_apex/testing/t1_paper.py:30",
+    "adaptive_apex/testing/telemetry_store.py:140",
+    "scripts/mc_learning_wire_audit.py:208",
+    "scripts/t1_paper_run.py:73",
+    "scripts/t2_live_run.py:319"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R8_exchange_rates:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R8",
+   "spec_anchor": "T-R8_exchange_rates",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 107,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_learning_wires_tester.py:208",
+    "tests/test_t1_paper.py:4",
+    "tests/test_t2_promotion.py:1"
+   ]
+  },
+  {
+   "code_refs": [
+    "adaptive_apex/testing/multi_slots.py:9",
+    "adaptive_apex/testing/t2_live_gate.py:21",
+    "scripts/build_authority_dossiers.py:99"
+   ],
+   "grade": "MEASURED",
+   "grade_hint": "",
+   "kind": "ruling",
+   "label": "T-R9_netting:",
+   "loop": "testing",
+   "loop_ledger_rows": 929,
+   "pinned_by_test": true,
+   "reached_by_standing_loop": true,
+   "req_id": "testing.ruling.T-R9",
+   "spec_anchor": "T-R9_netting",
+   "spec_file": "amos_testing_loop_v3.yaml",
+   "spec_line": 110,
+   "status": "IN_FORCE",
+   "test_refs": [
+    "tests/test_t2_live_gate.py:12"
+   ]
+  }
+ ]
+}

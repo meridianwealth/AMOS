@@ -52,12 +52,58 @@ def test_an_escaped_pipe_is_one_cell():
 
 def test_the_row_that_was_correctly_escaped_now_reads(index):
     """CL-28 was right all along; the parser was wrong. 5 of its 10 columns
-    read from the wrong place before this."""
+    read from the wrong place before this.
+
+    ~~`assert cl28.cell("Status") == "OPEN"`~~ — struck 2026-10-08 by the
+    F01 / L28 fold (ledger addendum 639 and the dated note under it; the
+    failure was found by the `-86` session and reported across before this
+    session's own final suite reached it). The CLAIM here is *"CL-28's columns
+    are read from the right place"* and that claim is untouched; `"OPEN"` was
+    a fixture value, and `Status` is the one cell in this table that **every
+    fold of this row is supposed to rewrite** — so pinning it to a constant
+    made this test break on the register's own lifecycle rather than on the
+    parser. Not R3's forbidden act of moving a check to suit a build: the
+    criterion is preserved and the replacement asserts it more directly. The
+    two cells a fold does not touch stay pinned to their literals.
+
+    **THE REPLACEMENT WAS PLANTED AGAINST, because a stricter-LOOKING
+    assertion that cannot fail is the trap** (`-86`'s ask, and the right one).
+    Planting the struck `_cells` — `line.strip().strip("|").split("|")`,
+    honouring no escape — makes `shape_ok` read **False** and makes
+    `cell("Status")` RAISE `RowShapeUnknown` (*"the row has 11 cells and its
+    header declares 10"*), so both replacement assertions go red. And the
+    symptom `_cells`' own docstring records — *"its `Status` read `—` where
+    the row says `OPEN`"* — is caught by the first assertion directly: the
+    `Register row` cell reads `—`, which starts with neither `OPEN` nor
+    `~~OPEN~~`.
+
+    **THE HONEST LIMIT, carried here rather than in a summary.** The plant
+    catches these assertions through the PARSER'S REFUSAL, not through the
+    inequality, because CL-107's fix made a torn row raise rather than
+    mis-map. So what the inequality actually guards — a SILENT shift, where
+    `shape_ok` is True and the column mapping is off by one — is not reachable
+    by that plant and is unproven by it. It is checked at the value level
+    instead: all five neighbouring cells are DISTINCT from `Status` today, so
+    an off-by-one would be visible. **The case it would miss:** a neighbour
+    whose own cell came to read `OPEN…`, which would let a shifted read pass
+    the inequality. None does today (`Owner` 'eng', `Needs a ruling` 'no',
+    `Register row` '—'), and if one ever did, the first assertion is what
+    still holds.
+    """
     cl28 = next(i for i in index.issuances if i.qualified == "CL-28")
     assert cl28.shape_ok, "CL-28 is correctly escaped and must read as shaped"
-    assert cl28.cell("Status") == "OPEN"
     assert cl28.cell("Owner") == "eng"
     assert cl28.cell("Needs a ruling") == "no"
+
+    status = cl28.cell("Status")
+    # it reads as a STATUS — either open, or struck and folded
+    assert status.startswith("OPEN") or status.startswith("~~OPEN~~"), status
+    # and it is NOT any neighbouring column's value, which is exactly what the
+    # pre-CL-107 shifted read produced
+    for other in ("Owner", "Needs a ruling", "Register row", "Why it matters",
+                  "Evidence (measured / quoted)"):
+        assert status != cl28.cell(other), (
+            f"Status is reading {other}'s value — the columns are shifted")
     assert "CL-28" not in MISSHAPED_ROWS, "it needs no excuse"
 
 

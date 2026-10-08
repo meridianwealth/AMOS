@@ -803,6 +803,13 @@ ledger addenda 583–587):* one pointer, per this file's rules.
 | **What does a forward score stand on, and did the engine even SEE the market that period?** | `adaptive_apex/testing/forward_exposure.py` — the paper store reduced to ONE point per BAR per leg (a T1 cycle snapshot is not an observation: ~46 a data day), the score annualised on the series' own calendar with n, se and lag-1 autocorrelation beside it, and every period classified ACTIVE / QUIET / WAITING / STALE / BLOCKED / STUCK, where only ACTIVE and QUIET are exposure; the period row's `exposure` and `running_score_basis` keys carry it. A strategy with "no trades" under a STALE, BLOCKED or STUCK period has not been QUIET, and no forward reader may learn that it was. The MC gate is `scripts/mc_forward_exposure.py` |
 
 *Dated addition, 2026-10-07 (append, not a table edit; ledger addendum
+615):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **What does the live bot do when the venue refuses, loses an answer, disagrees with our book, or goes dark?** | `adaptive_apex/execution/venue_errors.py` classes the venue's refusal by OPERATION (a lost SUBMIT is ambiguous, a lost read is not); `adaptive_apex/runtime/submit_resolution.py` turns an unknown order into ADOPT or ABSENT by looking it up BY CLIENT ID, never by re-sending — Kraken dedupes `cl_ord_id` over OPEN orders only; `adaptive_apex/runtime/account_sync.py` holds the gate until the PICTURE agrees and repairs the picture toward the venue after two disagreements, never by order; `adaptive_apex/runtime/venue_guard.py` reads the venue's mode, our clock against the venue's, and arms the dead-man's switch only while an entry rests; every order event is on `adaptive_apex/runtime/order_event_log.py`'s journal, the intent written BEFORE the send. The MC gate is `scripts/mc_f23_testing_engine.py` |
+
+*Dated addition, 2026-10-07 (append, not a table edit; ledger addendum
 616, the F11 fold):* one pointer, and a warning against an older row.
 
 | Question | Where the answer lives |
@@ -840,6 +847,14 @@ its record rather than inferred.*
 | **Is a standing loop actually RUNNING, and what notices when it stops?** | `scripts/daemon_manager.py`'s `LOOPS` — **the one table, and registration in it IS the alarm**: `scripts/loop_alerts.py` `daemon_liveness` iterates it and nothing else, so `adaptive_apex/alerts/rules.py` `daemons_down` raises a P0 `DAEMON NOT RUNNING` for any member whose pid is gone, and `HC.daemon_code` asks whether each is on current code. A loop ABSENT from that table is watched by nothing whatever — which is how both regime loops ran under no lifecycle and alarmed nothing for over a month. A loop's script must also be in the `_unmanaged` ghost pattern or a stale copy runs invisibly beside the managed one. **A store under `artifacts/` is outside the liveness census entirely** (`adaptive_apex/health/store_liveness.py` walks `data/` only), so a loop whose only output lands there cannot be watched by store freshness — its process liveness is the whole of its liveness. The gate is `scripts/mc_cl123_regime_loops.py`; read `research/R-CL123-regime-loop-lifecycle.md` §6 before trusting any of it, because three of this fix's own defects were found by RUNNING the loops and none by reading them |
 
 *Dated addition, 2026-10-07 (append, not a table edit; ledger addendum
+628):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **What does the live bot do with a SHORT fill, and what stops two live runners on one account?** | a short entry goes to ONE transition, `adaptive_apex/runtime/live_lifecycle.py` `on_entry_short`: held at what FILLED on two identical reads, DUST (a person's) below the venue's minimum, never completed (`partial_position.assess_fill` says what is short); a later read of the applied entry only ever raises it (`on_entry_reread`). The adoption is `R-F28-1`, PROVISIONAL — `PARTIAL_ENTRY_POLICY` reverts it in one word. One runner per venue account is `adaptive_apex/runtime/account_lock.py`, taken first by both order-sending runners. The MC gate is `scripts/mc_f28_live_path.py` |
+
+
+*Dated addition, 2026-10-07 (append, not a table edit; ledger addendum
 630):* one pointer, per this file's rules.
 
 | Question | Where the answer lives |
@@ -861,3 +876,26 @@ neither deleted nor rewritten — and their content was moved across
 byte-identical, so the forward record is continuous. `research/R-CL123-regime-loop-lifecycle.md`
 §7 carries the measurements. What re-opens it: another live store found under
 `artifacts/`.
+
+*Dated correction, 2026-10-08 (append; F33 / CL-130, ledger addendum 638):*
+the struck note above says the joint view *"is NOT fixed"* because the
+cross-asset loop's input had no producer. **That half is now fixed and the
+rest of the note stands as history.** The loop reads ONE panel, `PANEL-I1` —
+the cross-asset estimator's own definition — produced each poll by
+`adaptive_apex/runtime/cross_asset_panel.py` under `data/`, contract-checked
+before it is read, with its fit pinned so a growing panel cannot reuse its
+holdout; the retired proxy CSV stays frozen in `artifacts/` because
+`scripts/mc_f11_regime_modules.py` measured on it. Read `--score` per
+definition: the two records are two models.
+
+| Question | Where the answer lives |
+|---|---|
+| **What does the cross-asset panel MEAN, who produces it, and what refuses a panel of another meaning?** | `adaptive_apex/runtime/cross_asset_panel.py` — `DEFINITION` and `COLUMNS` (source, units, stress direction, physical range), `validate`, and `refresh` (frozen history plus a live extension accepted only when the last 60 frozen days reproduce); the gate is `scripts/mc_f33_cross_asset_panel.py`. The estimator's own scales are a separate open fault, CL-137 |
+
+*Dated addition, 2026-10-08 (append, not a table edit; F24 / CL-60 + CL-99,
+ledger addendum 640):* two pointers, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **Can I RECOMPUTE the figure this row cites, and is it structure or sampling?** | `adaptive_apex/research/family_collinearity.py` (effective breadth: the eigenspectrum participation ratio AND Meucci's ENB, which differ by about three bets on real spectra and are never interchangeable) and `adaptive_apex/research/fit_arms.py` (the five fitting arms on one reserved holdout, the ensemble arm calling the shipped `spec_ensemble.ensemble`), gated by `scripts/mc_family_collinearity.py` and `scripts/mc_fit_arms.py`. **A breadth figure means nothing without the NOISE CEILING measured at the same (N, T)** — assuming it is N is worth 6.6 spurious bets at T=24 and is invisible at T=3,300 — and **a holdout pass rate means nothing without the window**: the unselected rate is 19.4% at 750 bars and 38% at 100. A cost comparison runs at each instrument's REGISTERED charge or not at all: the registry spans 1.73 bps to 160 bps round trip across two instruments and raises `CostScheduleAbsent` on three of CL-18's five |
+| **Is the series this loop is about to fit the series its own record describes?** | `adaptive_apex/series/cache_provenance.py` — one verdict per instrument from the sidecar beside the file the loader would actually open, folded into the nightly receipt `HC.data.series_provenance` (shadow). It RECORDS and never refuses, by `adaptive_apex/governance/hypothesis_registry.py`'s own principle. **A sidecar lives under two spellings in this estate** and `adaptive_apex/series/provenance.py` `resolve_sidecar` reads both and refuses a torn pair — before that, the verifier could see 6 records of 3,373 and would have read ABSENT on every traded series. R-TB-4's exclusion of bars past `trusted_bars` is ratified and enforced nowhere the loop reaches: that is its own fault, not this reader's job |

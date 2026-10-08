@@ -99,5 +99,24 @@
     "carries_waiting": 0.052
    }
   }
+ },
+ {
+  "seed": 20261005,
+  "worlds": 300,
+  "plants": {},
+  "results": {
+   "RULE": {
+    "hidden": 0.0,
+    "false_waiting": 0.0,
+    "lists_waiting": 1.0
+   },
+   "SENTENCE": {
+    "hidden": 0.588,
+    "false_waiting": 0.0
+   },
+   "SITTING": {
+    "carries_waiting": 0.052
+   }
+  }
  }
 ]

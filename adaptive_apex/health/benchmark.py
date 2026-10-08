@@ -243,6 +243,17 @@ FAULT_CLASS: Dict[str, str] = {
     # loop passes inf and the door reads FAILED (893 recorded rows). K05:
     # two owners of one value disagree, and the store carries the instance.
     "CL-128": "K05",
+    # CL-120..122 (F23 / L19, addendum 615 — CL-64's triangular check).
+    # CL-120: a judged trial carries no fingerprint of the bytes it was scored
+    # on while the `.US` caches it read are restated on refresh (25 of 62
+    # measured). K06: the stored verdict cannot be reproduced from what is
+    # stored, and the cache pair carries the instance.
+    "CL-120": "K06",
+    # CL-121 (a partial fill latches ERROR) and CL-122 (two live runners on
+    # one account): both live on the live order path and cannot exist in a
+    # copy of the stores — K00:venue, as CL-71 and CL-73.
+    "CL-121": "K00:venue",
+    "CL-122": "K00:venue",
     # CL-117 (F27-FAULT-INTAKE): the fault log has no intake door — nine
     # near-duplicate appliers, no conformance check on a row at write time,
     # unaided cluster assignment. K00 because there is NO INSTANCE TO PLANT:
@@ -295,9 +306,29 @@ FAULT_CLASS: Dict[str, str] = {
     # a scheduling race in a harness - no store to plant in while every dial
     # reads 0.0
     "CL-135": "K00:design",
+    # a gate plant's bar judged on one shuffle - a check rule with no store to
+    # plant in
+    "CL-136": "K00:design",
+    # the _soft docstring and the vix scale constant disagree on whether the
+    # term is soft
+    "CL-137": "K05",
     # the duplicate-number gate cannot reject a collision made by a heading
     # corrected in place
     "CL-138": "K01",
+    # a gate's calibration constant disagrees with the estate's own
+    # measurement of the quantity it claims to reproduce
+    "CL-139": "K05",
+    # a cell's holdout read count, held by the row's own note and by the
+    # store, no longer the same thing
+    "CL-140": "K05",
+    # a statistic's definition held by its primary source and by the code, no
+    # longer the same thing
+    "CL-141": "K05",
+    # a ratified exclusion whose only implementation sits behind an unreached
+    # caller
+    "CL-142": "K09",
+    # a ruled table that does not cover the population its consumer iterates
+    "CL-143": "K16",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -118,9 +118,35 @@ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
     m = sum(shortfalls_bps) / n
     var = sum((x - m) ** 2 for x in shortfalls_bps) / (n - 1)
     hw = 1.96 * math.sqrt(var / n)
-    return PrecisionResult(hw <= limit, n, hw, limit,
+    # F23 (CL-68, 2026-10-07): the gate is MET on the stopping half-width,
+    # REPORTED at 95%. See `STOP_Z` for why the two differ.
+    stop_hw = STOP_Z * math.sqrt(var / n)
+    return PrecisionResult(stop_hw <= limit, n, hw, limit,
                            f"half-width {hw:.3f}bps vs limit "
-                           f"{limit:.3f}bps at n={n}")
+                           f"{limit:.3f}bps at n={n} (stopping half-width "
+                           f"{stop_hw:.3f}bps at z={STOP_Z:.3f}, re-read "
+                           f"every cycle)")
+
+
+#: THE STOPPING COEFFICIENT (F23, CL-68; self-resolved ruling `R-F23-1`,
+#: provisional until Hussain's confirm). The tester re-reads this gate every
+#: hourly cycle and acts the FIRST time it passes — a stopping rule on the
+#: half-width, not a one-off interval. Such a rule "will lead to a bias in
+#: coverage even if all of the assumptions supporting the procedure are
+#: true ... it is optimal to increase the confidence coefficient used in the
+#: stopping rule" (Singham & Schruben, INFORMS J. Computing 2012, grade A;
+#: same finding WSC 2009). MEASURED on this rule (`scripts/mc_f23_testing_
+#: engine.py`, arena CL-68): stopping at z = 1.96 certified the 95% claim
+#: before the data supported it in 52–77% of worlds, and the certified
+#: claim held 90.9% of the time under skewed slippage; stopping at
+#: z = 2.576 (the 99% coefficient) brought the claim to >= 0.97 on normal,
+#: t3 and skewed shortfalls at 1.45–1.72x the fills, where the anytime-valid
+#: width (`testing/containment.py`) needed 2.1–2.4x. The 95% CLAIM (T-R3's
+#: wording) is unchanged and is what is reported; only the coefficient the
+#: gate STOPS on moved. 22.8% (CL-68's own figure) does NOT transfer to
+#: this gate — that measured significance-stopping (addendum 496's
+#: correction holds; Johari et al. 2022 is about stopping on p < alpha).
+STOP_Z = 2.5758293035489004
 
 
 # ------------------------------------------------------- T-R14 capture

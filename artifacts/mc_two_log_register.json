@@ -1,13 +1,17 @@
 {
- "seed": 3,
+ "seed": 15,
  "a1": {
   "naive_shared_split_writes": [
-   865,
-   527
+   855,
+   537
   ],
   "hardened_shared_single_write": [
-   1292,
-   59
+   1514,
+   43
+  ],
+  "locked_shared": [
+   1600,
+   0
   ],
   "hardened_own_files": [
    1600,
@@ -15,21 +19,21 @@
   ]
  },
  "a2": {
-  "reads": 683,
+  "reads": 649,
   "naive_render_crashed": 0,
   "hardened_skipped_tail": 0,
   "hardened_torn_mid": 0
  },
  "a3": {
   "naive_max_plus_one": {
-   "minted": 293,
-   "duplicates": 135,
+   "minted": 292,
+   "duplicates": 136,
    "corrupt_lines": 0
   },
   "hardened_keyed": {
-   "minted": 281,
+   "minted": 274,
    "duplicates": 0,
-   "corrupt_lines": 9
+   "corrupt_lines": 10
   }
  },
  "a4_a6": {
@@ -78,7 +82,5 @@
    ]
   }
  },
- "fails": [
-  "A1 hardened appends tore lines"
- ]
+ "fails": []
 }

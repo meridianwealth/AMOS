@@ -1,0 +1,122 @@
+{
+ "session": {
+  "class": "session",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ },
+ "24-7@4h": {
+  "class": "24-7@4h",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ },
+ "24-7@1h": {
+  "class": "24-7@1h",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ },
+ "24-7": {
+  "class": "24-7",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ },
+ "24-7@8h": {
+  "class": "24-7@8h",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ },
+ "24-7@15m": {
+  "class": "24-7@15m",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ },
+ "session@8h": {
+  "class": "session@8h",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ },
+ "24-5@8h": {
+  "class": "24-5@8h",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ },
+ "session@4h": {
+  "class": "session@4h",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ },
+ "24-5@4h": {
+  "class": "24-5@4h",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ },
+ "session@1h": {
+  "class": "session@1h",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ },
+ "session@15m": {
+  "class": "session@15m",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ },
+ "24-5@1h": {
+  "class": "24-5@1h",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ },
+ "24-5@15m": {
+  "class": "24-5@15m",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ },
+ "24-5": {
+  "class": "24-5",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ }
+}

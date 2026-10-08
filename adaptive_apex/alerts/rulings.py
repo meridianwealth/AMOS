@@ -111,31 +111,153 @@ def _register_items(vault: str) -> Tuple[List[Item], Dict[str, int]]:
     return out, dict(unblocks)
 
 
-def _fault_log_items(vault: str, unblocks: Dict[str, int]) -> List[Item]:
+# ------------------------------------------- the Needs-a-ruling cell (CL-132) --
+#
+# The fault log's `Needs a ruling` cell is read by its STRUCTURE, never by a substring. Until 2026-10-08
+# the sitting asked `"YES" in needs.upper()`, which queued a ruling the row says is not owed (CL-43, "no for
+# the record; **YES** later, if ..."), queued five rows whose own cell carries Hussain's dated ruling
+# (CL-18, 32, 35, 42, 44 — an R2 re-ask), and could never surface a conditional phrased without the word
+# (CL-128, "only if the repair moves a verdict"). research/R-CL132-sitting-ruling-route.md is the reasoning.
+#
+# THE CONVENTION is the F27 intake door's (`governance/fault_intake.py`): the LEAD word governs — `no` or
+# `**YES**`. Struck text (~~...~~) is not the claim. Beyond the lead, four legacy shapes the door now refuses
+# on new rows but the log still holds:
+#   no ...; YES <clause>      the YES clause decides: with a condition word it is CONDITIONAL, else OWED
+#                             (a scoped ruling still owed — recall first, Berry 2021)
+#   if / only if / when ...   CONDITIONAL: not owed until its trigger holds; WATCHED, never asked
+#   YES ... *Dated ...:* RULED / RATIFIED / CONFIRMED   the newest such disposition governs: RULED retires
+#                             the item (R2), unless that disposition says rulings are still open
+#   YES ... SELF-RESOLVED     PROVISIONAL: stays in the sitting exactly as before — whether provisionals
+#                             enter it is CL-105's ruling, Hussain's, and this reader does not take it
+#   anything else             UNREADABLE: QUEUED, saying so — a blank bracket means HALT, and a cell the
+#                             reader cannot read must not silently leave his queue
+OWED, CONDITIONAL, RULED, PROVISIONAL, NOT_OWED, UNREADABLE = (
+    "OWED", "CONDITIONAL", "RULED", "PROVISIONAL", "NOT_OWED", "UNREADABLE")
+QUEUED_CLASSES = frozenset({OWED, PROVISIONAL, UNREADABLE})
+_STRUCK = re.compile(r"~~.*?~~", re.S)
+_DISPOSITION = re.compile(r"\bDated (?:disposition|note|correction)\b", re.I)
+_CONDITION = re.compile(r"\b(only if|if|when|whenever|unless|once|later|until)\b", re.I)
+_LEAD_CONDITION = re.compile(r"(?:only\s+)?(?:if|when|whenever|unless|once|after)\b", re.I)
+_RULED_WORD = re.compile(r"\b(RULED|RATIFIED|CONFIRMED|rulings? given)\b", re.I)
+_PROVISIONAL_WORD = re.compile(r"self-resolved|\bprovisional\b|until his confirm", re.I)
+_STILL_OPEN = re.compile(r"(?:\b(?:rulings?|still|remains?)|\([a-z]\)\s*[–-]\s*\([a-z]\))\s+(?:\S+\s+){0,2}?open\b|\bowed\b", re.I)
+
+
+def ruling_cell(cell: str) -> Tuple[str, str]:
+    """(class, the clause that decided it) for one `Needs a ruling` cell — see the block above."""
+    live = re.sub(r"[*`_]+", "", _STRUCK.sub(" ", cell or "")).strip()
+    parts = _DISPOSITION.split(live)
+    head, dispositions = parts[0], parts[1:]
+    lead = re.sub(r"^\W+", "", head).strip()
+    if re.match(r"yes\b", lead, re.I):
+        for seg in reversed(dispositions):                  # the NEWEST disposition that speaks governs
+            if _PROVISIONAL_WORD.search(seg):
+                return PROVISIONAL, clean(seg, 200)
+            if _RULED_WORD.search(seg):
+                return (OWED if _STILL_OPEN.search(seg) else RULED), clean(seg, 200)
+        return OWED, clean(lead, 200)
+    if re.match(r"no\b", lead, re.I):
+        for clause in re.split(r"[;.]", head):
+            if re.search(r"\byes\b", clause, re.I):
+                return (CONDITIONAL if _CONDITION.search(clause) else OWED), clean(clause, 200)
+        return NOT_OWED, clean(lead, 200)
+    if _LEAD_CONDITION.match(lead):
+        return CONDITIONAL, clean(lead, 200)
+    return UNREADABLE, clean(lead, 200)
+
+
+def _fault_rows(vault: str):
+    """(cells) for every readable fault-log row; one owner of the split, shared by the queue and the watch."""
     path = os.path.join(vault, OPEN_ITEMS_REL)
     if not os.path.exists(path):
-        return []
-    out: List[Item] = []
+        return
     for line in open(path, encoding="utf-8"):
         if not line.startswith("| **CL-"):
             continue
         c = [x.strip() for x in line.split(" | ")]
-        if len(c) < 10:
-            continue
+        if len(c) >= 10:
+            yield c
+
+
+def routing(vault: Optional[str] = None) -> List[dict]:
+    """Every fault row's routing, OPEN or not: what a session (or a gate) reads to see where each went."""
+    out = []
+    for c in _fault_rows(vault or DEFAULT_VAULT):
+        cls, why = ruling_cell(c[7])
+        status = c[9].strip(" |")
+        out.append({"id": c[0].strip("| *"), "class": cls, "clause": why, "status": clean(status, 60),
+                    "open": status.upper().startswith("OPEN"), "title": clean(c[1], 160)})
+    return out
+
+
+def conditional_watch(vault: Optional[str] = None) -> List[dict]:
+    """The OPEN rows whose ruling is owed only when a trigger holds. The sitting does not ask them; this
+    list is where they stay visible (a HALT trigger nobody watches is CL-132's second half)."""
+    return [r for r in routing(vault) if r["open"] and r["class"] == CONDITIONAL]
+
+
+def _ledger_addenda(repo: Optional[str]) -> Optional[set]:
+    """The addendum numbers the ledger holds, or None when there is no ledger to check against."""
+    path = os.path.join(repo, "MILESTONE_LEDGER.md") if repo else ""
+    if not path or not os.path.exists(path):
+        return None
+    text = open(path, encoding="utf-8", errors="replace").read()
+    return {int(n) for n in re.findall(r"^## Addendum (\d+)", text, re.M)}
+
+
+_EVIDENCE_RULED = re.compile(r"\b(RULED|RATIFIED|RESOLVED|CONFIRMED)\b")        # the log's dispositions shout
+_EVIDENCE_ALL = re.compile(r"\b(all|every|both|taken)\b|\bR\d\s*[–-]\s*R\d\b|\([a-z]\)\s*[–-]\s*\([a-z]\)", re.I)
+_STILL_HIS = re.compile(r"remains? Hussain's|remains? his|is Hussain's|his to rule", re.I)
+
+
+def _retired_in_evidence(cell: str, held: Optional[set]) -> bool:
+    """R2 from the evidence or why column: the NEWEST dated disposition in the cell that speaks decides. It
+    retires the item when it says RULED / RATIFIED / RESOLVED / CONFIRMED for all of the row's rulings and
+    nothing in it is provisional or still his; when it cites addenda, one must be in the ledger. Until
+    2026-10-08 one regex read `ruled` in lower-case prose and ran on into the next column, which retired
+    CL-59 — whose own text says ruling 2 "remains Hussain's" (CL-132)."""
+    segs = _DISPOSITION.split(_STRUCK.sub(" ", cell or ""))[1:]
+    for seg in reversed(segs):
+        if _PROVISIONAL_WORD.search(seg) or _STILL_HIS.search(seg) or _STILL_OPEN.search(seg):
+            return False
+        if _EVIDENCE_RULED.search(seg):
+            if not _EVIDENCE_ALL.search(seg):
+                return False
+            cited = {int(n) for n in re.findall(r"\baddend(?:um|a)\s+(\d+)", seg, re.I)}
+            return not (cited and held is not None and not (cited & held))
+    return False
+
+
+def _fault_log_items(vault: str, unblocks: Dict[str, int], repo: Optional[str] = None) -> List[Item]:
+    out: List[Item] = []
+    held = _ledger_addenda(repo)
+    for c in _fault_rows(vault):
         cid = c[0].strip("| *")
         needs, status, reg = c[7], c[9].strip(" |"), c[8]
-        if "YES" not in needs.upper() or not status.upper().startswith("OPEN"):
+        cls, clause = ruling_cell(needs)
+        if cls == RULED and held is not None:
+            # the vault is narrative; the dated ledger entry is the record (CLAUDE.md). A RULED read retires
+            # the item only when the disposition cites an addendum the ledger holds — else it is still asked
+            cited = {int(n) for n in re.findall(r"\baddend(?:um|a)\s+(\d+)", clause, re.I)}
+            if not (cited & held):
+                cls = OWED
+                clause = "the row says RULED but cites no addendum the ledger holds: " + clause
+        if cls not in QUEUED_CLASSES or not status.upper().startswith("OPEN"):
             continue
-        # a dated disposition inside the row (R2) retires it from the queue: a dated note that says the
-        # rulings were RESOLVED / RATIFIED / RULED for all of them ("all", "every", "(b)–(e)", "R1–R5", "taken")
-        notes = c[4] + " " + c[5]
-        if re.search(r"\b20\d\d-\d\d-\d\d\b", notes) and re.search(
-                r"(RESOLVED|RATIFIED|RULED|DISPOSITION)[^|]{0,120}\b(all|every|taken|–|R1-R5|R1–R5|\(a\)[–-]\(\w\))", notes, re.I):
+        # a dated disposition inside the row (R2) retires it from the queue — read per column, never across one
+        if _retired_in_evidence(c[4], held) or _retired_in_evidence(c[5], held):
             continue
         links = re.findall(r"\b[A-Z]{1,3}\d{2,3}[a-z]?\b", reg)
         frees = sum(unblocks.get(s, 0) for s in links)
-        proposal = re.sub(r"^\W*YES\W*\s*[—-]?\s*", "", needs).strip(" *-—")
-        waits = proposal or clean(c[5], 220) or "needs a ruling"
+        if cls == UNREADABLE:
+            waits = f"the record's ruling cell cannot be read as owed or not, so it is asked: {clause}"
+        elif re.match(r"\W*no\b", _STRUCK.sub(" ", needs), re.I):
+            waits = re.sub(r"^\W*YES\W*\s*[—-]?\s*", "", clause, flags=re.I).strip(" *-—") or clause
+        else:
+            proposal = re.sub(r"^\W*YES\W*\s*[—-]?\s*", "", needs).strip(" *-—")
+            waits = proposal or clean(c[5], 220) or "needs a ruling"
+        if cls == PROVISIONAL:
+            waits = "self-resolved under delegation, awaiting his confirm: " + waits
         out.append(Item(id=cid, source="fault_log", title=c[1][:200], waits_on=waits[:300],
                         proposed=_proposal_from(c[5])[:300], frees=frees, tier=9,
                         one_way=bool(ONE_WAY.search(c[1] + needs)), links=links))
@@ -219,7 +341,7 @@ def _input_items(repo: str) -> List[Item]:
 def queue(repo: str = ".", vault: Optional[str] = None, *, exclude_ticketed: bool = True) -> List[Item]:
     vault = vault or DEFAULT_VAULT            # resolved at call time, so a test or a daemon can point it elsewhere
     reg, unblocks = _register_items(vault)
-    items = reg + _fault_log_items(vault, unblocks) + _ledger_items(repo) + _input_items(repo)
+    items = reg + _fault_log_items(vault, unblocks, repo) + _ledger_items(repo) + _input_items(repo)
     seen = set(); out = []
     for it in items:
         if it.id in seen:

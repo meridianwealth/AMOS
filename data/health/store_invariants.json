@@ -1,90 +1,78 @@
 {
  "candidates": {
-  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/forward/lessons.jsonl\", \"field\": \"lesson_id\", \"kind\": \"subset\"}": {
-   "last": "2026-10-02",
-   "nights": 1
+  "{\"a\": \"data/prospecting/loop_progress.jsonl\", \"kind\": \"implies\", \"then\": \"tick_rc\", \"when\": \"full_tick\"}": {
+   "last": "2026-10-08",
+   "nights": 5
   },
-  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/forward/lessons.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/forward/telemetry.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/loop_state/bg_passes.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/tester/registry.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/tester/t0_frozen.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/tester/t0_parity.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/tester/t1_state.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/tester/telemetry.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/forward/processed.jsonl\", \"b\": \"data/forward/telemetry.jsonl\", \"field\": \"telemetry_id\", \"kind\": \"subset\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/forward/telemetry.jsonl\", \"b\": \"data/forward/processed.jsonl\", \"field\": \"telemetry_id\", \"kind\": \"subset\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/forward/telemetry.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/loop_state/bg_failures.jsonl\", \"edge_false\": 0.0501, \"edge_true\": 0.0499, \"flag\": \"kc4_pass\", \"kind\": \"divides\", \"number\": \"kc4_spa_p\", \"true_is\": \"low\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/loop_state/bg_failures.jsonl\", \"edge_false\": 1.2488298749115723, \"edge_true\": 1.250940348680119, \"flag\": \"kc1_benchmark_met\", \"kind\": \"divides\", \"number\": \"kc1_ratio\", \"true_is\": \"high\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/loop_state/bg_failures.jsonl\", \"kind\": \"implies\", \"then\": \"g2_creation_score\", \"when\": \"kc1_benchmark_met\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/plants/bucket_verdicts_20261001_A.jsonl\", \"edge_false\": 0.0531, \"edge_true\": 0.0425, \"flag\": \"kc4_pass\", \"kind\": \"divides\", \"number\": \"kc4_spa_p\", \"true_is\": \"low\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/plants/verdicts_20260930.jsonl\", \"edge_false\": 0.0636, \"edge_true\": 0.0463, \"flag\": \"kc4_pass\", \"kind\": \"divides\", \"number\": \"kc4_spa_p\", \"true_is\": \"low\"}": {
-   "last": "2026-10-02",
-   "nights": 1
-  },
-  "{\"a\": \"data/prospecting/fabric_ledger.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
-   "last": "2026-10-02",
-   "nights": 1
+  "{\"a\": \"data/prospecting/loop_progress.jsonl\", \"kind\": \"implies\", \"then\": \"tick_tail\", \"when\": \"full_tick\"}": {
+   "last": "2026-10-08",
+   "nights": 5
   }
  },
  "established": {
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/forward/lessons.jsonl\", \"field\": \"lesson_id\", \"kind\": \"subset\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/forward/lessons.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/forward/telemetry.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/loop_state/bg_passes.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/tester/registry.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/tester/t0_frozen.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/tester/t0_parity.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/tester/t1_state.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/tester/telemetry.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
+  },
+  "{\"a\": \"data/forward/lesson_resolutions.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
+  },
   "{\"a\": \"data/forward/lessons.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
    "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
    "on": "2026-10-02"
   },
+  "{\"a\": \"data/forward/processed.jsonl\", \"b\": \"data/forward/telemetry.jsonl\", \"field\": \"telemetry_id\", \"kind\": \"subset\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
+  },
+  "{\"a\": \"data/forward/telemetry.jsonl\", \"b\": \"data/forward/processed.jsonl\", \"field\": \"telemetry_id\", \"kind\": \"subset\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
+  },
+  "{\"a\": \"data/forward/telemetry.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
+  },
   "{\"a\": \"data/loop_state/bg_failures.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
    "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
    "on": "2026-10-02"
+  },
+  "{\"a\": \"data/loop_state/bg_failures.jsonl\", \"edge_false\": 0.0501, \"edge_true\": 0.0499, \"flag\": \"kc4_pass\", \"kind\": \"divides\", \"number\": \"kc4_spa_p\", \"true_is\": \"low\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
   },
   "{\"a\": \"data/loop_state/bg_failures.jsonl\", \"edge_false\": 0.0504, \"edge_true\": 0.0499, \"flag\": \"kc4_pass\", \"kind\": \"divides\", \"number\": \"kc4_spa_p\", \"true_is\": \"low\"}": {
    "basis": "divides form: held on the stores as committed 2026-09-17 (b7ff7f9) and on 2026-10-02 (addendum 509)",
@@ -93,6 +81,14 @@
   "{\"a\": \"data/loop_state/bg_failures.jsonl\", \"edge_false\": 1.246743259646778, \"edge_true\": 1.2688332193221048, \"flag\": \"kc1_benchmark_met\", \"kind\": \"divides\", \"number\": \"kc1_ratio\", \"true_is\": \"high\"}": {
    "basis": "divides form: held on the stores as committed 2026-09-17 (b7ff7f9) and on 2026-10-02 (addendum 509)",
    "on": "2026-10-02"
+  },
+  "{\"a\": \"data/loop_state/bg_failures.jsonl\", \"edge_false\": 1.2488298749115723, \"edge_true\": 1.250940348680119, \"flag\": \"kc1_benchmark_met\", \"kind\": \"divides\", \"number\": \"kc1_ratio\", \"true_is\": \"high\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
+  },
+  "{\"a\": \"data/loop_state/bg_failures.jsonl\", \"kind\": \"implies\", \"then\": \"g2_creation_score\", \"when\": \"kc1_benchmark_met\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
   },
   "{\"a\": \"data/loop_state/bg_failures.jsonl\", \"kind\": \"implies\", \"then\": \"g2_creation_score\", \"when\": \"kc4_pass\"}": {
    "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
@@ -125,6 +121,10 @@
   "{\"a\": \"data/prospecting/bucket_odds_v1.json\", \"field\": \"cell_count\", \"kind\": \"count\", \"of\": \"odds\"}": {
    "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",
    "on": "2026-10-02"
+  },
+  "{\"a\": \"data/prospecting/fabric_ledger.jsonl\", \"b\": \"data/trials/kc4_pool.jsonl\", \"field\": \"strategy_id\", \"kind\": \"subset\"}": {
+   "basis": "held on 6 nights running",
+   "on": "2026-10-08"
   },
   "{\"a\": \"data/prospecting/frontier.json\", \"field\": \"entry_count\", \"kind\": \"count\", \"of\": \"entries\"}": {
    "basis": "held on the stores as committed 2026-09-17 (b7ff7f9) and again on 2026-10-02",

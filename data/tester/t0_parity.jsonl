@@ -40,3 +40,228 @@
 {"strategy_id": "S-BG-7900", "data_date": "2026-09-16", "signal": 0, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": []}
 {"strategy_id": "S-BG-7903", "data_date": "2026-09-16", "signal": 0, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": []}
 {"strategy_id": "S-BG-8878", "data_date": "2026-09-15", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-8878", "data_date": "2026-09-16", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-09-16", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0238", "data_date": "2026-09-16", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0239", "data_date": "2026-09-16", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7669", "data_date": "2026-09-17", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7685", "data_date": "2026-09-17", "signal": 0, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-09-11", "recorded": 1, "recomputed": 0}]}
+{"strategy_id": "S-BG-7900", "data_date": "2026-09-17", "signal": 0, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7903", "data_date": "2026-09-17", "signal": 0, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0238", "data_date": "2026-09-17", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0239", "data_date": "2026-09-17", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-09-17", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7669", "data_date": "2026-09-18", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7685", "data_date": "2026-09-18", "signal": 0, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-09-11", "recorded": 1, "recomputed": 0}]}
+{"strategy_id": "S-BG-8878", "data_date": "2026-09-17", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7900", "data_date": "2026-09-18", "signal": 0, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7903", "data_date": "2026-09-18", "signal": 0, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10385", "data_date": "2026-09-18", "signal": 0, "spec_hash": "6ba4a69d33652727", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-8878", "data_date": "2026-09-18", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10696", "data_date": "2026-09-17", "signal": 0, "spec_hash": "fcafe70101794071", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10924", "data_date": "2026-09-17", "signal": 0, "spec_hash": "9b537a6673c3bda5", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0238", "data_date": "2026-09-18", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0239", "data_date": "2026-09-18", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-09-18", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10696", "data_date": "2026-09-18", "signal": 0, "spec_hash": "fcafe70101794071", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10924", "data_date": "2026-09-18", "signal": 0, "spec_hash": "9b537a6673c3bda5", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-11265", "data_date": "2026-09-18", "signal": 0, "spec_hash": "b1e1fee0aad076a8", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7669", "data_date": "2026-09-20", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7685", "data_date": "2026-09-20", "signal": 0, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-09-11", "recorded": 1, "recomputed": 0}]}
+{"strategy_id": "S-BG-12567", "data_date": "2026-09-18", "signal": 1, "spec_hash": "40a41602175cfcce", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7900", "data_date": "2026-09-20", "signal": 0, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7903", "data_date": "2026-09-20", "signal": 0, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10385", "data_date": "2026-09-21", "signal": 0, "spec_hash": "6ba4a69d33652727", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7669", "data_date": "2026-09-21", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7685", "data_date": "2026-09-21", "signal": 0, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-09-11", "recorded": 1, "recomputed": 0}]}
+{"strategy_id": "S-BG-12567", "data_date": "2026-09-21", "signal": 1, "spec_hash": "40a41602175cfcce", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7900", "data_date": "2026-09-21", "signal": 0, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7903", "data_date": "2026-09-21", "signal": 1, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-09-21", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0238", "data_date": "2026-09-21", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0239", "data_date": "2026-09-21", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-8878", "data_date": "2026-09-21", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10696", "data_date": "2026-09-21", "signal": 0, "spec_hash": "fcafe70101794071", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10924", "data_date": "2026-09-21", "signal": 0, "spec_hash": "9b537a6673c3bda5", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-11265", "data_date": "2026-09-21", "signal": 0, "spec_hash": "b1e1fee0aad076a8", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10385", "data_date": "2026-09-22", "signal": 1, "spec_hash": "6ba4a69d33652727", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-8878", "data_date": "2026-09-22", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7669", "data_date": "2026-09-22", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7685", "data_date": "2026-09-22", "signal": 0, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-09-11", "recorded": 1, "recomputed": 0}]}
+{"strategy_id": "S-BG-12567", "data_date": "2026-09-22", "signal": 1, "spec_hash": "40a41602175cfcce", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7900", "data_date": "2026-09-22", "signal": 0, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7903", "data_date": "2026-09-22", "signal": 1, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-09-22", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0238", "data_date": "2026-09-22", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0239", "data_date": "2026-09-22", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10696", "data_date": "2026-09-22", "signal": 0, "spec_hash": "fcafe70101794071", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10924", "data_date": "2026-09-22", "signal": 1, "spec_hash": "9b537a6673c3bda5", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7669", "data_date": "2026-09-23", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7685", "data_date": "2026-09-23", "signal": 0, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-09-11", "recorded": 1, "recomputed": 0}]}
+{"strategy_id": "S-BG-11265", "data_date": "2026-09-22", "signal": 0, "spec_hash": "b1e1fee0aad076a8", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-14325", "data_date": "2026-09-22", "signal": 1, "spec_hash": "0a818c55222b9219", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7900", "data_date": "2026-09-23", "signal": 1, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7903", "data_date": "2026-09-23", "signal": 1, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0238", "data_date": "2026-09-23", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0239", "data_date": "2026-09-23", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10385", "data_date": "2026-09-23", "signal": 1, "spec_hash": "6ba4a69d33652727", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-8878", "data_date": "2026-09-23", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10696", "data_date": "2026-09-23", "signal": 0, "spec_hash": "fcafe70101794071", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10924", "data_date": "2026-09-23", "signal": 1, "spec_hash": "9b537a6673c3bda5", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-11265", "data_date": "2026-09-23", "signal": 0, "spec_hash": "b1e1fee0aad076a8", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-12567", "data_date": "2026-09-23", "signal": 1, "spec_hash": "40a41602175cfcce", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-09-23", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7669", "data_date": "2026-09-24", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7685", "data_date": "2026-09-24", "signal": 0, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-09-11", "recorded": 1, "recomputed": 0}]}
+{"strategy_id": "S-BG-7900", "data_date": "2026-09-24", "signal": 1, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7903", "data_date": "2026-09-24", "signal": 1, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-14325", "data_date": "2026-09-23", "signal": 1, "spec_hash": "0a818c55222b9219", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-8878", "data_date": "2026-09-24", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-11265", "data_date": "2026-09-24", "signal": 0, "spec_hash": "b1e1fee0aad076a8", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-12567", "data_date": "2026-09-24", "signal": 1, "spec_hash": "40a41602175cfcce", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-14325", "data_date": "2026-09-24", "signal": 1, "spec_hash": "0a818c55222b9219", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-15164", "data_date": "2026-09-24", "signal": 1, "spec_hash": "f8409e8ae37d9450", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-09-24", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0238", "data_date": "2026-09-24", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0239", "data_date": "2026-09-24", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10696", "data_date": "2026-09-24", "signal": 0, "spec_hash": "fcafe70101794071", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10924", "data_date": "2026-09-24", "signal": 1, "spec_hash": "9b537a6673c3bda5", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7669", "data_date": "2026-09-25", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7685", "data_date": "2026-09-25", "signal": 0, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-09-11", "recorded": 1, "recomputed": 0}]}
+{"strategy_id": "S-BG-7900", "data_date": "2026-09-25", "signal": 1, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7903", "data_date": "2026-09-25", "signal": 1, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-8878", "data_date": "2026-09-25", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-11265", "data_date": "2026-09-25", "signal": 0, "spec_hash": "b1e1fee0aad076a8", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-12567", "data_date": "2026-09-25", "signal": 1, "spec_hash": "40a41602175cfcce", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-09-25", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0238", "data_date": "2026-09-25", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0239", "data_date": "2026-09-25", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10696", "data_date": "2026-09-25", "signal": 0, "spec_hash": "fcafe70101794071", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10924", "data_date": "2026-09-25", "signal": 1, "spec_hash": "9b537a6673c3bda5", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7900", "data_date": "2026-09-26", "signal": 1, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7903", "data_date": "2026-09-26", "signal": 1, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-14325", "data_date": "2026-09-25", "signal": 1, "spec_hash": "0a818c55222b9219", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-15164", "data_date": "2026-09-25", "signal": 0, "spec_hash": "f8409e8ae37d9450", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7900", "data_date": "2026-09-27", "signal": 1, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7903", "data_date": "2026-09-27", "signal": 1, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10385", "data_date": "2026-09-28", "signal": 1, "spec_hash": "6ba4a69d33652727", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7669", "data_date": "2026-09-28", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7685", "data_date": "2026-09-28", "signal": 1, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-09-11", "recorded": 1, "recomputed": 0}]}
+{"strategy_id": "S-BG-7900", "data_date": "2026-09-28", "signal": 1, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7903", "data_date": "2026-09-28", "signal": 1, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0238", "data_date": "2026-09-28", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0239", "data_date": "2026-09-28", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-8878", "data_date": "2026-09-28", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10696", "data_date": "2026-09-28", "signal": 0, "spec_hash": "fcafe70101794071", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10924", "data_date": "2026-09-28", "signal": 1, "spec_hash": "9b537a6673c3bda5", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-11265", "data_date": "2026-09-28", "signal": 0, "spec_hash": "b1e1fee0aad076a8", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-12567", "data_date": "2026-09-28", "signal": 1, "spec_hash": "40a41602175cfcce", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-14325", "data_date": "2026-09-28", "signal": 1, "spec_hash": "0a818c55222b9219", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-15164", "data_date": "2026-09-28", "signal": 0, "spec_hash": "f8409e8ae37d9450", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-09-28", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10385", "data_date": "2026-09-29", "signal": 1, "spec_hash": "6ba4a69d33652727", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7669", "data_date": "2026-09-29", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7685", "data_date": "2026-09-29", "signal": 1, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-09-11", "recorded": 1, "recomputed": 0}]}
+{"strategy_id": "S-BG-7900", "data_date": "2026-09-29", "signal": 1, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7903", "data_date": "2026-09-29", "signal": 1, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0238", "data_date": "2026-09-29", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0239", "data_date": "2026-09-29", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-8878", "data_date": "2026-09-29", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10696", "data_date": "2026-09-29", "signal": 0, "spec_hash": "fcafe70101794071", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10924", "data_date": "2026-09-29", "signal": 1, "spec_hash": "9b537a6673c3bda5", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-11265", "data_date": "2026-09-29", "signal": 0, "spec_hash": "b1e1fee0aad076a8", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-12567", "data_date": "2026-09-29", "signal": 1, "spec_hash": "40a41602175cfcce", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-14325", "data_date": "2026-09-29", "signal": 1, "spec_hash": "0a818c55222b9219", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-15164", "data_date": "2026-09-29", "signal": 0, "spec_hash": "f8409e8ae37d9450", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-09-29", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7669", "data_date": "2026-09-30", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7685", "data_date": "2026-09-30", "signal": 1, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-09-11", "recorded": 1, "recomputed": 0}]}
+{"strategy_id": "S-BG-7900", "data_date": "2026-09-30", "signal": 1, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7903", "data_date": "2026-09-30", "signal": 1, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-8878", "data_date": "2026-09-30", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10385", "data_date": "2026-09-30", "signal": 1, "spec_hash": "6ba4a69d33652727", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10696", "data_date": "2026-09-30", "signal": 0, "spec_hash": "fcafe70101794071", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10924", "data_date": "2026-09-30", "signal": 1, "spec_hash": "9b537a6673c3bda5", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-11265", "data_date": "2026-09-30", "signal": 0, "spec_hash": "b1e1fee0aad076a8", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-12567", "data_date": "2026-09-30", "signal": 1, "spec_hash": "40a41602175cfcce", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-14325", "data_date": "2026-09-30", "signal": 1, "spec_hash": "0a818c55222b9219", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-15164", "data_date": "2026-09-30", "signal": 0, "spec_hash": "f8409e8ae37d9450", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-09-30", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0238", "data_date": "2026-09-30", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0239", "data_date": "2026-09-30", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10385", "data_date": "2026-10-01", "signal": 1, "spec_hash": "6ba4a69d33652727", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-8878", "data_date": "2026-10-01", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7669", "data_date": "2026-10-01", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7685", "data_date": "2026-10-01", "signal": 0, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-09-11", "recorded": 1, "recomputed": 0}]}
+{"strategy_id": "S-BG-12567", "data_date": "2026-10-01", "signal": 1, "spec_hash": "40a41602175cfcce", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7900", "data_date": "2026-10-01", "signal": 1, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-7903", "data_date": "2026-10-01", "signal": 1, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-14325", "data_date": "2026-10-01", "signal": 1, "spec_hash": "0a818c55222b9219", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-15164", "data_date": "2026-10-01", "signal": 0, "spec_hash": "f8409e8ae37d9450", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-10-01", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0238", "data_date": "2026-10-01", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0239", "data_date": "2026-10-01", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10696", "data_date": "2026-10-01", "signal": 0, "spec_hash": "fcafe70101794071", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-10924", "data_date": "2026-10-01", "signal": 1, "spec_hash": "9b537a6673c3bda5", "verdict": "PARITY_OK", "flips": []}
+{"data_date": "2026-09-11", "flips": [], "rebased": {"by": "Hussain", "defect_rows_seen": 16, "from_recorded": 1, "on": "2026-10-02", "reason": "Vendor restated the 2026-09-11 bar; recipe frozen and spec hash unmoved. Operator accepts the revision as the new basis.", "route": "owner_page_D (H38a)", "to": 0}, "signal": 0, "spec_hash": "6238037913865163", "strategy_id": "S-BG-7685", "verdict": "PARITY_OK"}
+{"strategy_id": "S-BG-7685", "data_date": "2026-10-01", "signal": 0, "spec_hash": "6238037913865163", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-02", "supersedes": {"previous_verdict": "DEFECT_DATA_REVISION", "previous_checked_on": null, "signal_carried_over": 0, "why": "a later parity run on the same data date reached a different verdict; the signal is the point-in-time record and is never rewritten here — only scripts/t0_rebase.py changes a recorded signal, and that is an operator act"}}
+{"strategy_id": "S-BG-10385", "data_date": "2026-10-02", "signal": 1, "spec_hash": "6ba4a69d33652727", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-02"}
+{"strategy_id": "S-BG-8878", "data_date": "2026-10-02", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-02"}
+{"strategy_id": "S-BG-7669", "data_date": "2026-10-02", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-02"}
+{"strategy_id": "S-BG-7685", "data_date": "2026-10-02", "signal": 0, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-10-01", "recorded": 0, "recomputed": 1}], "checked_on": "2026-10-02"}
+{"strategy_id": "S-BG-11265", "data_date": "2026-10-02", "signal": 0, "spec_hash": "b1e1fee0aad076a8", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-02"}
+{"strategy_id": "S-BG-12567", "data_date": "2026-10-02", "signal": 1, "spec_hash": "40a41602175cfcce", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-02"}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-10-02", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-02"}
+{"strategy_id": "S-BG-0238", "data_date": "2026-10-02", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-03"}
+{"strategy_id": "S-BG-0239", "data_date": "2026-10-02", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-03"}
+{"strategy_id": "S-BG-10696", "data_date": "2026-10-02", "signal": 0, "spec_hash": "fcafe70101794071", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-03"}
+{"strategy_id": "S-BG-10924", "data_date": "2026-10-02", "signal": 1, "spec_hash": "9b537a6673c3bda5", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-03"}
+{"strategy_id": "S-BG-14325", "data_date": "2026-10-02", "signal": 1, "spec_hash": "0a818c55222b9219", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-03"}
+{"strategy_id": "S-BG-7900", "data_date": "2026-10-02", "signal": 1, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-03"}
+{"strategy_id": "S-BG-7903", "data_date": "2026-10-02", "signal": 1, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-03"}
+{"strategy_id": "S-BG-15164", "data_date": "2026-10-02", "signal": 0, "spec_hash": "f8409e8ae37d9450", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-03"}
+{"strategy_id": "S-BG-7900", "data_date": "2026-10-04", "signal": 1, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-04"}
+{"strategy_id": "S-BG-7903", "data_date": "2026-10-04", "signal": 1, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-04"}
+{"strategy_id": "S-BG-7669", "data_date": "2026-10-05", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-05"}
+{"strategy_id": "S-BG-7685", "data_date": "2026-10-05", "signal": 0, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-10-01", "recorded": 0, "recomputed": 1}], "checked_on": "2026-10-05"}
+{"strategy_id": "S-BG-8878", "data_date": "2026-10-05", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-05"}
+{"strategy_id": "S-BG-12567", "data_date": "2026-10-05", "signal": 1, "spec_hash": "40a41602175cfcce", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-05"}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-10-05", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-05"}
+{"strategy_id": "S-BG-0238", "data_date": "2026-10-05", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-05"}
+{"strategy_id": "S-BG-0239", "data_date": "2026-10-05", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-05"}
+{"strategy_id": "S-BG-10696", "data_date": "2026-10-05", "signal": 0, "spec_hash": "fcafe70101794071", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-06"}
+{"strategy_id": "S-BG-10924", "data_date": "2026-10-05", "signal": 1, "spec_hash": "9b537a6673c3bda5", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-06"}
+{"strategy_id": "S-BG-7669", "data_date": "2026-10-06", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-06"}
+{"strategy_id": "S-BG-7685", "data_date": "2026-10-06", "signal": 0, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-10-01", "recorded": 0, "recomputed": 1}], "checked_on": "2026-10-06"}
+{"strategy_id": "S-BG-11265", "data_date": "2026-10-05", "signal": 0, "spec_hash": "b1e1fee0aad076a8", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-06"}
+{"strategy_id": "S-BG-7900", "data_date": "2026-10-06", "signal": 1, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-06"}
+{"strategy_id": "S-BG-7903", "data_date": "2026-10-06", "signal": 1, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-06"}
+{"strategy_id": "S-BG-14325", "data_date": "2026-10-05", "signal": 0, "spec_hash": "0a818c55222b9219", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-06"}
+{"strategy_id": "S-BG-15164", "data_date": "2026-10-05", "signal": 0, "spec_hash": "f8409e8ae37d9450", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-06"}
+{"strategy_id": "S-BG-10385", "data_date": "2026-10-06", "signal": 1, "spec_hash": "6ba4a69d33652727", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-06"}
+{"strategy_id": "S-BG-12567", "data_date": "2026-10-06", "signal": 1, "spec_hash": "40a41602175cfcce", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-06"}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-10-06", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-06"}
+{"strategy_id": "S-BG-0238", "data_date": "2026-10-06", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-0239", "data_date": "2026-10-06", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-8878", "data_date": "2026-10-06", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-10696", "data_date": "2026-10-06", "signal": 0, "spec_hash": "fcafe70101794071", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-10924", "data_date": "2026-10-06", "signal": 1, "spec_hash": "9b537a6673c3bda5", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-11265", "data_date": "2026-10-06", "signal": 1, "spec_hash": "b1e1fee0aad076a8", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-14325", "data_date": "2026-10-06", "signal": 0, "spec_hash": "0a818c55222b9219", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-15164", "data_date": "2026-10-06", "signal": 0, "spec_hash": "f8409e8ae37d9450", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-10385", "data_date": "2026-10-07", "signal": 1, "spec_hash": "6ba4a69d33652727", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-7669", "data_date": "2026-10-07", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-7685", "data_date": "2026-10-07", "signal": 0, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-10-01", "recorded": 0, "recomputed": 1}], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-12567", "data_date": "2026-10-07", "signal": 1, "spec_hash": "40a41602175cfcce", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-7900", "data_date": "2026-10-07", "signal": 1, "spec_hash": "e2edcd2ab08f43c7", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-7903", "data_date": "2026-10-07", "signal": 0, "spec_hash": "d3461924fae51ac7", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-0238", "data_date": "2026-10-07", "signal": 1, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-0239", "data_date": "2026-10-07", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-10-07", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-07"}
+{"strategy_id": "S-BG-11265", "data_date": "2026-10-07", "signal": 1, "spec_hash": "b1e1fee0aad076a8", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-08"}
+{"strategy_id": "S-BG-14325", "data_date": "2026-10-07", "signal": 0, "spec_hash": "0a818c55222b9219", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-08"}
+{"strategy_id": "S-BG-8878", "data_date": "2026-10-07", "signal": 1, "spec_hash": "ff15b08706c2d843", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-08"}
+{"strategy_id": "S-BG-10696", "data_date": "2026-10-07", "signal": 0, "spec_hash": "fcafe70101794071", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-08"}
+{"strategy_id": "S-BG-10924", "data_date": "2026-10-07", "signal": 1, "spec_hash": "9b537a6673c3bda5", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-08"}
+{"strategy_id": "S-BG-7669", "data_date": "2026-10-08", "signal": 1, "spec_hash": "9f43eb784bcdee54", "verdict": "PARITY_OK", "flips": [], "checked_on": "2026-10-08"}
+{"strategy_id": "S-BG-7685", "data_date": "2026-10-08", "signal": 0, "spec_hash": "6238037913865163", "verdict": "DEFECT_DATA_REVISION", "flips": [{"date": "2026-10-01", "recorded": 0, "recomputed": 1}], "checked_on": "2026-10-08"}

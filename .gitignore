@@ -56,3 +56,7 @@ test-results/
 # locked_append.py sidecars (I53, 2026-10-05): one per locked store, never committed
 *.jsonl.lock
 *.md.lock
+
+# account_lock.py (L23 CR-LIVE-PATH-RESIDUE, CL-122, 2026-10-07): the live
+# runner lock and its holder record are runtime state, never committed
+data/live/locks/

@@ -1,0 +1,22 @@
+{
+ "opening_split": {
+  "known_known": 0.5,
+  "known_unknown": 0.35,
+  "unknown_unknown": 0.15
+ },
+ "spawned": {
+  "known_known": 1979,
+  "known_unknown": 2971,
+  "unknown_unknown": 0
+ },
+ "survived": {
+  "known_known": 5,
+  "known_unknown": 6,
+  "unknown_unknown": 0
+ },
+ "rows_without_tier": 5996,
+ "floor": 30,
+ "floor_basis": "30 forward strategies per tier before re-ruling, chosen a priori, UNRULED (v21: 'unmeasured, ruling'); the re-ruling is RECORDED, never applied by this loop",
+ "refused": "unknown_unknown: 0 forward strategies against a minimum of 30 (30 forward strategies per tier before re-ruling, chosen a priori, UNRULED (v21: 'unmeasured, ruling'); the re-ruling is RECORDED, never applied by this loop). The WHOLE re-ruling refuses \u2014 re-ruling two tiers on evidence and one on its p",
+ "run_on": "2026-10-07"
+}

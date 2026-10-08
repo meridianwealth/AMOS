@@ -710,6 +710,20 @@ CPB_DISPOSITION: dict = {
 #: FOLDED_DONE here means built and verified with no register row owed —
 #: CL-89's alerts layer, closed from the outbox's first delivered digest.
 CL_DISPOSITION: dict = {
+    # L28 — F01: the four built-and-never-called overfitting validators, wired
+    # onto every judged row in SHADOW (addendum 639). Two of the five rows'
+    # absence claims were FALSE (CL-28 has one caller, itself unwired; CL-29's
+    # planted-leak gate exists and has been reporting weekly that the judge is
+    # blind to the leak), and **CL-29 is NOT CLOSED by this fold** — PBO is
+    # structurally blind to a holdout leak and the reading that is not
+    # (the timing permutation, +1.326 sd) is measured on synthetic worlds
+    # only. CL-29 stays here because the cluster is its record; its row says
+    # NOT CLOSED in its own words and names what remains.
+    "25": "CR-SELECTION-SHADOW",
+    "26": "CR-SELECTION-SHADOW",
+    "27": "CR-SELECTION-SHADOW",
+    "28": "CR-SELECTION-SHADOW",
+    "29": "CR-SELECTION-SHADOW",
     # L13 — the creation sweep's two stages, extracted and proved a
     # no-op in both modes (addendum 618)
     "19": "CR-SWEEP-STAGES",
@@ -828,6 +842,13 @@ CL_DISPOSITION: dict = {
     # hash and a pid, and hands its rows back in order - fixed as its own act
     # 2026-10-07 (F31; research/R-CL118-rejudge-spawn-ids.md).
     "118": "CR-CHECK-CAN-ANSWER",
+    # CL-134, CL-118's sibling found by its grep, attaches to L14 the same way:
+    # the decay gate and the remediation-authority sim seeded from the salted
+    # builtin hash(); both now draw the same streams in every interpreter, and
+    # `adaptive_apex/governance/salted_hash_scan.py` makes every builtin hash()
+    # call carry a reason - fixed as its own act 2026-10-08 (F37;
+    # research/R-CL134-salted-hash-seeds.md).
+    "134": "CR-CHECK-CAN-ANSWER",
     "84": "HC-STALE-INPUT",
     "90": "HC-HARNESS-REPAIR",
     "91": "HC-HARNESS-REPAIR",
@@ -885,12 +906,41 @@ CL_DISPOSITION: dict = {
     # WITHDRAWN there (`WITHDRAWN_FAULT_IDS`), never issued. CL-130..132 were
     # the first faults logged through it and are OPEN, in their own clusters.
     "117": "CR-FAULT-INTAKE",
+    # F35 — the rulings sitting reads a fault row's `Needs a ruling` cell by its
+    # STRUCTURE, not by `"YES" in needs.upper()` (CL-132): the lead word governs
+    # (the door's convention), struck text is not the claim, a conditional is
+    # WATCHED and never asked, an in-cell RULED retires only when the ledger
+    # holds its addendum, and the evidence columns retire per column. Built on
+    # CL-89's sitting, which is DONE, so no register row is owed
+    # (research/R-CL132-sitting-ruling-route.md).
+    "132": FOLDED_DONE,
     # F36 — the ledger stager names text that travels INSIDE an existing
     # addendum (a peer's dated note or struck correction), per block, beside
     # the new headings it already named (CL-133). Attaches to L10, the row
     # that built the stager; the proof is unchanged
     # (research/R-F36-stage-report-notes.md). CL-138 is LOGGED by this fold.
     "133": "CR-GOV-READINGS",
+    # F33 — ONE cross-asset panel (CL-130). The loop read a producer-less proxy
+    # CSV whose units broke the estimator's own contract (DISLOCATION on 33.1%
+    # of held-out days; `together` dead at 0.487..0.501). `PANEL-I1`, the
+    # estimator's definition, is now contract-checked and produced under
+    # `data/loop_state/`, its fit pinned; the CSV is retired and frozen
+    # (`runtime/cross_asset_panel.py`, research/R-F33-cross-asset-panel.md).
+    # CL-137 (the estimator's scales, F40) is LOGGED by this fold, not folded.
+    "130": "CR-CROSS-ASSET-PANEL",
+    # L29 - F24 `EVIDENCE-NOT-IN-THE-TREE` (addendum 640, and the dated note
+    # under it: the Seq row is L29, not the L28 the block was composed with).
+    # CL-60: three of the four cited measurements are now re-runnable with a
+    # seed, an artifact and planted controls; the FOURTH was already done
+    # (CL-57, `scripts/mc_pit_replay.py`), which is station 1's correction to
+    # the row. CL-99: ONE of the three modules is wired - `series/provenance.py`
+    # is reached through `series/cache_provenance.py` and the nightly receipt,
+    # and the judge now reads the ruled family mechanism. The row stays here as
+    # its own record: `hypothesis_registry.py` is an EXCLUSIVE file of F05 by
+    # `tools/fold_clusters.py`'s own list, so wiring it would have taken
+    # another cluster's ground, and the Seq row says so in its own words.
+    "60": "CR-EVIDENCE-IN-TREE",
+    "99": "CR-EVIDENCE-IN-TREE",
 }
 
 

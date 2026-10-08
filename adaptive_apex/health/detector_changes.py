@@ -83,6 +83,43 @@ _SILENT = "0 alarms on the live estate of 2026-10-02 from this question"
 
 CHANGES: Tuple[Registered, ...] = (
     Registered(
+        _c("F24", "series provenance against the series",
+           "CL-99: `series/provenance.py` was unreached, and the reason was a "
+           "path disagreement - the module resolved `foo.csv` to "
+           "`foo.csv.provenance.json` while `data_vendors/market_data.py:149` "
+           "writes `foo.provenance.json`, so the verifier could see 6 of 3,373 "
+           "records in `data/` and would have read ABSENT on every traded "
+           "series",
+           "HC.data.series_provenance: a cached series whose provenance record "
+           "nothing can read, or one loaded PAST the prefix its own record "
+           "trusts (R-TB-4)"),
+        ("HC.data.series_provenance",), (), 38,
+        (True, "on the live cache the night it was built: 143 of 1,340 series "
+               "MALFORMED (the legacy minimal `_ohlcv` shape, which omits every "
+               "R-TB-1 required field and sits on the files the loader prefers) "
+               "and 315 loaded past `trusted_bars`, every one by exactly +1 - "
+               "the newest bar, declared not closed"),
+        (True, "tests/test_cache_provenance.py: a readable record at either "
+               "live spelling, a count at or below the trusted prefix, a symbol "
+               "compared on the cache's safe form, an identical pair written "
+               "twice and a check that could not run all stay quiet; an unknown "
+               "bar count reads None and never 0"),
+        (True, "one receipt a night over the whole cache, measured at 0.9s; the "
+               "counts are the alarm and the per-series rows are the record"),
+        adjacent_by_hand=(True, "the adjacent event is the same module's OTHER "
+                                "dead half: the 6 canonical-spelling sidecars "
+                                "under `data/` and `data/backtests/s023/` were "
+                                "readable all along and nothing read them "
+                                "either, so the path was not the whole cause - "
+                                "no caller was"),
+        prospective_by_hand=(False, "the rule was shaped on the live cache's "
+                                    "own counts; no unseen instance has been "
+                                    "caught, and the bar count is an UPPER "
+                                    "BOUND from `rows_in` rather than the "
+                                    "loader's own parse - shadow until the "
+                                    "benchmark plants one"),
+        can_shadow=True),
+    Registered(
         _c("I03", "stale dated input", "CL-84: three monitors read a September "
            "universe snapshot", "name a dated path literal with a newer sibling"),
         ("HC.stale_input",), (), 0,

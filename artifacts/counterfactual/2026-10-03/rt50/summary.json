@@ -1,0 +1,26 @@
+{
+ "tag": "2026-10-03/rt50",
+ "cost_rt_bps": 50.0,
+ "run_on": "2026-10-03",
+ "workers": 8,
+ "tally": {
+  "cells": 20,
+  "no_data": 0,
+  "short": 0,
+  "infeasible": 0,
+  "toll": 1,
+  "screen_absent": 0,
+  "pilot_refused": 3,
+  "pilot_killed": 7,
+  "judged_fail": 0,
+  "final_pass": 0,
+  "errors": 9,
+  "judged": 0
+ },
+ "passes": [],
+ "elapsed_s": 201.0,
+ "candidate_population": 1705,
+ "limit": 20,
+ "sample_seed": 20260916,
+ "sampling": "seeded random sample"
+}

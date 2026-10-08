@@ -1,0 +1,50 @@
+{
+ "basis": "the question bank's monitors for this component, evaluated on demand; one receipt each on the harness ledger, marked manual check (CMD-007)",
+ "component": 34,
+ "failing_lens": "CORRECT",
+ "label": "T0 parity runner",
+ "loop": "TESTING LOOP",
+ "monitors": 4,
+ "per_lens": {
+  "ALIVE": 4,
+  "ARCHITECTURE": null,
+  "CAPABILITY": null,
+  "CORRECT": 0,
+  "DOUBLE_LOOP": null,
+  "GROUNDED": 4,
+  "HARMONY": null,
+  "PRODUCTIVE": 2
+ },
+ "results": [
+  {
+   "detail": "age 0.40d vs measured deadline 6.19d [PROVISIONAL deadline]",
+   "inputs_note": "artifact=data/tester/t0_parity.jsonl",
+   "lens": "ALIVE",
+   "outcome": "GREEN",
+   "qid": "Q34.A1"
+  },
+  {
+   "detail": "6/68 parity rows not PARITY_OK (e.g. S-BG-7685)",
+   "inputs_note": "rows=68",
+   "lens": "CORRECT",
+   "outcome": "RED",
+   "qid": "Q34.C1"
+  },
+  {
+   "detail": "all 68 rows carry ['strategy_id', 'data_date', 'verdict', 'spec_hash']",
+   "inputs_note": "store=t0_parity",
+   "lens": "GROUNDED",
+   "outcome": "GREEN",
+   "qid": "Q34.G1"
+  },
+  {
+   "detail": "c34.parity_rows: 68 outside 3-sigma [10.77, 36.92]",
+   "inputs_note": "metric=parity_rows",
+   "lens": "PRODUCTIVE",
+   "outcome": "AMBER",
+   "qid": "Q34.P1"
+  }
+ ],
+ "run_on": "2026-09-19",
+ "word": "failing"
+}

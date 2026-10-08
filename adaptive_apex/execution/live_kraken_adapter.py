@@ -1,3 +1,39 @@
+"""The Kraken spot adapter — REST, and since 2026-10-07 a FULL venue contract.
+
+F23 (CL-67, CL-71, CL-73; research `research/R-F23-testing-engine-log.md`):
+until this date the class was a plain object with no base, so the four methods
+`LiveAdapterBase` already declared — `get_open_positions`, `list_open_orders`,
+`cancel_order`, `get_account_snapshot` — did not exist on the one venue the
+config names. `LiveBot.reconcile()` raised AttributeError inside its `try` and
+returned RECONCILE_FAILED on EVERY call, so a submit exception on Kraken
+latched the bot until restart (CL-67's latch was permanent here, not "until
+the next reconcile" as its row reads). `cancel_orders_for_suspended` found no
+`cancel_order` and marked orders CANCELLED locally while they stayed live
+(CL-71).
+
+What changed, each against Kraken's own documentation (grade A for claims
+about Kraken's behaviour, docs.kraken.com read 2026-10-07):
+* inherits `LiveAdapterBase`; a broker adapter that omits a method now fails
+  at CONSTRUCTION (`live_factory`), never at its first reconcile;
+* every venue answer is a typed `VenueError` (`execution/venue_errors.py`)
+  classed by operation, and transport failures are named, not bare;
+* nonces come from one process-wide locked counter (Kraken: "use a counter
+  with a mutex, not the system clock");
+* AddOrder sends `cl_ord_id` (a 32-hex short UUID — an AMOS1 tag is longer
+  than the 18-character free-text limit) and, when the caller supplies one, a
+  `deadline` ("after which the matching engine should reject the new order
+  request", min now+2 s, max now+60 s) — so an order whose answer was lost is
+  PROVABLY dead once the deadline passes and a lookup finds nothing;
+* `find_order_by_client_id` asks OpenOrders and ClosedOrders filtered by
+  `cl_ord_id` ("Restrict results to given client order id");
+* balances (`BalanceEx` with `hold_trade`, `Balance` as fallback), open
+  orders, cancel by txid, `SystemStatus`, server `Time`, `CancelAllOrdersAfter`
+  and the pair's own `ordermin` as the dust floor.
+
+Spot holds ASSETS, not positions: a "position" here is the base-asset balance
+of a configured symbol, reported once per base asset (two pairs on one base
+share one balance — stated, not split).
+"""
 from __future__ import annotations
 
 import time
@@ -6,8 +42,23 @@ import hashlib
 import base64
 import urllib.parse
 from dataclasses import dataclass
+from datetime import datetime, timezone
 
 import requests
+
+from adaptive_apex.execution.live_adapter_base import LiveAdapterBase
+from adaptive_apex.execution.venue_errors import (
+    CANCEL, READ, SUBMIT, TRANSPORT_CONNECTION, TRANSPORT_HTTP_429,
+    TRANSPORT_HTTP_5XX, TRANSPORT_TIMEOUT, kraken_error, shared_nonce,
+)
+
+#: Kraken asset codes for the bases and quotes of the allowlisted symbols, as
+#: the `Balance` endpoint names them.
+_ASSETS = {"BTC-USD": ("XXBT", "ZUSD"), "BTC-GBP": ("XXBT", "ZGBP")}
+
+#: Which operation a private path is, for classing its failures.
+_OPERATION = {"AddOrder": SUBMIT, "CancelOrder": CANCEL,
+              "CancelAllOrdersAfter": CANCEL}
 
 
 # =========================
@@ -21,9 +72,6 @@ class KrakenLiveConfig:
     timeout_s: float = 10.0              # expected by factory
     timeout_seconds: float = 10.0        # backward compatibility
     verify_tls: bool = True
-
-
-from dataclasses import dataclass
 
 
 @dataclass
@@ -41,7 +89,7 @@ class OHLCBar:
 # =========================
 # ADAPTER
 # =========================
-class LiveKrakenAdapter:
+class LiveKrakenAdapter(LiveAdapterBase):
     def __init__(self, config):
         if isinstance(config, dict):
             self.api_key = config["api_key"]
@@ -56,6 +104,7 @@ class LiveKrakenAdapter:
             )
 
             self.verify_tls = bool(config.get("verify_tls", True))
+            symbols = config.get("symbols")
 
         else:
             self.api_key = config.api_key
@@ -68,8 +117,16 @@ class LiveKrakenAdapter:
             )
 
             self.verify_tls = bool(getattr(config, "verify_tls", True))
+            symbols = getattr(config, "symbols", None)
 
         self.session = requests.Session()
+        # Health, as the bot reads it (`LiveBot._adapter_is_unhealthy`). The
+        # adapter carried neither attribute before F23, so the bot's breaker
+        # set nothing on the real venue (CL-67); the bot's probe restores it.
+        self.is_healthy = True
+        self.last_error = None
+        self.symbols = tuple(symbols or ("BTC-USD",))
+        self._nonce = shared_nonce()
 
     # =========================
     # CONNECT
@@ -78,23 +135,38 @@ class LiveKrakenAdapter:
         self._public_request("Time")
 
     # =========================
+    # TRANSPORT
+    # =========================
+    def _send(self, method: str, url: str, operation: str, **kw) -> dict:
+        """One HTTP round trip, its failures NAMED. A timeout or a dropped
+        connection on a SUBMIT is an unknown outcome, never a refusal."""
+        try:
+            if method == "GET":
+                resp = self.session.get(url, timeout=self.timeout_seconds,
+                                        verify=self.verify_tls, **kw)
+            else:
+                resp = self.session.post(url, timeout=self.timeout_seconds,
+                                         verify=self.verify_tls, **kw)
+        except requests.Timeout as exc:
+            raise kraken_error((TRANSPORT_TIMEOUT,), operation, str(exc)[:120])
+        except requests.ConnectionError as exc:
+            raise kraken_error((TRANSPORT_CONNECTION,), operation, str(exc)[:120])
+        status = getattr(resp, "status_code", 200)
+        if status == 429:
+            raise kraken_error((TRANSPORT_HTTP_429,), operation)
+        if isinstance(status, int) and status >= 500:
+            raise kraken_error((TRANSPORT_HTTP_5XX,), operation, f"HTTP {status}")
+        resp.raise_for_status()
+        return resp.json()
+
+    # =========================
     # PUBLIC REQUEST
     # =========================
     def _public_request(self, path: str) -> dict:
         url = f"{self.base_url}/0/public/{path}"
-
-        resp = self.session.get(
-            url,
-            timeout=self.timeout_seconds,
-            verify=self.verify_tls,
-        )
-        resp.raise_for_status()
-
-        data = resp.json()
-
+        data = self._send("GET", url, READ)
         if data.get("error"):
-            raise RuntimeError(f"Kraken public error: {data['error']}")
-
+            raise kraken_error(data["error"], READ, f"public {path}")
         return data.get("result", {})
 
     # =========================
@@ -106,8 +178,9 @@ class LiveKrakenAdapter:
 
         url_path = f"/0/private/{path}"
         url = f"{self.base_url}{url_path}"
+        operation = _OPERATION.get(path, READ)
 
-        nonce = str(int(time.time() * 1000))
+        nonce = str(self._nonce.next())
         data["nonce"] = nonce
 
         postdata = urllib.parse.urlencode(data)
@@ -125,21 +198,12 @@ class LiveKrakenAdapter:
             "API-Sign": signature,
         }
 
-        resp = self.session.post(
-            url,
-            headers=headers,
-            data=data,
-            timeout=self.timeout_seconds,
-            verify=self.verify_tls,
-        )
-        resp.raise_for_status()
+        body = self._send("POST", url, operation, headers=headers, data=data)
 
-        data = resp.json()
+        if body.get("error"):
+            raise kraken_error(body["error"], operation, path)
 
-        if data.get("error"):
-            raise RuntimeError(f"Kraken API error: {data['error']}")
-
-        return data.get("result", {})
+        return body.get("result", {})
 
     # =========================
     # SYMBOL / TYPE MAPPING
@@ -163,7 +227,7 @@ class LiveKrakenAdapter:
         if symbol == "BTC-GBP":
             return "XBTGBP"
         return symbol.replace("-", "")
-    
+
     def verify_credentials(self) -> dict:
         """
         Verifies that the configured API key/secret can actually authenticate
@@ -225,6 +289,15 @@ class LiveKrakenAdapter:
         if validate_only:
             payload["validate"] = "true"
 
+        # F23: the venue client id and the engine deadline (module docstring).
+        # Both optional, so every older caller is unchanged.
+        if order_request.get("client_order_id"):
+            payload["cl_ord_id"] = str(order_request["client_order_id"])
+        if order_request.get("deadline_epoch") is not None:
+            payload["deadline"] = datetime.fromtimestamp(
+                float(order_request["deadline_epoch"]), tz=timezone.utc
+            ).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+
         raw = self._private_request("AddOrder", payload)
 
         if validate_only:
@@ -245,6 +318,7 @@ class LiveKrakenAdapter:
             "order_id": str(txids[0]),
             "status": "SUBMITTED",
             "submitted_ts": str(time.time()),
+            "client_order_id": payload.get("cl_ord_id"),
             "raw": raw,
         }
 
@@ -308,6 +382,7 @@ class LiveKrakenAdapter:
             "symbol": order_data.get("descr", {}).get("pair"),
             "side": order_data.get("descr", {}).get("type"),
             "order_type": order_data.get("descr", {}).get("ordertype"),
+            "client_order_id": order_data.get("cl_ord_id"),
             "raw": order_data,
         }
 
@@ -345,7 +420,7 @@ class LiveKrakenAdapter:
             "status": self.get_order_status(order_id),
             "fills": self.get_order_fills(order_id),
         }
-    
+
     def get_latest_market_event(self, symbol: str) -> dict:
         pair = self._to_kraken_pair(symbol)
 
@@ -377,7 +452,7 @@ class LiveKrakenAdapter:
             "ts": time.time(),
             "raw": ticker,
         }
-    
+
     def get_ohlc_bars(
         self,
         symbol: str,
@@ -412,6 +487,119 @@ class LiveKrakenAdapter:
                     count=int(row[7]),
                 )
             )
-        
 
         return bars
+
+    # =========================
+    # F23 — THE VENUE CONTRACT (CL-71, CL-67, CL-73)
+    # =========================
+    def _symbol_of_pair(self, pair: str | None) -> str | None:
+        p = str(pair or "").upper()
+        for sym in sorted(self._ALLOWED_SYMBOLS):
+            if p in {self._to_kraken_pair(sym), sym.replace("-", "")}:
+                return sym
+        return None
+
+    def get_account_snapshot(self) -> dict:
+        """Balances as the venue holds them. `BalanceEx` carries `hold_trade`
+        ("available balance = balance + credit - credit_used - hold_trade");
+        `Balance` is the fallback ("net of pending withdrawals")."""
+        try:
+            ex = self._private_request("BalanceEx")
+            balances = {k: float((v or {}).get("balance", 0.0)) for k, v in ex.items()}
+            held = {k: float((v or {}).get("hold_trade", 0.0)) for k, v in ex.items()}
+            basis = "BalanceEx"
+        except RuntimeError:
+            raw = self._private_request("Balance")
+            balances = {k: float(v) for k, v in raw.items()}
+            held, basis = {}, "Balance"
+        return {"venue": "kraken", "balances": balances, "held": held,
+                "basis": basis}
+
+    def get_open_positions(self) -> list[dict]:
+        """The base-asset balance of each configured symbol, once per base
+        asset. A zero balance is no position."""
+        snap = self.get_account_snapshot()["balances"]
+        out, seen = [], set()
+        for sym in self.symbols:
+            base, _quote = _ASSETS.get(sym, (None, None))
+            if base is None or base in seen:
+                continue
+            seen.add(base)
+            qty = float(snap.get(base, 0.0))
+            if qty != 0.0:
+                out.append({"symbol": sym, "quantity": qty, "price": None,
+                            "asset": base})
+        return out
+
+    def get_cash(self) -> dict:
+        """The quote balances of the configured symbols — the cash leg the
+        reconciler read as CASH_UNOBSERVED by construction (addendum 451)."""
+        snap = self.get_account_snapshot()["balances"]
+        out = {}
+        for sym in self.symbols:
+            _base, quote = _ASSETS.get(sym, (None, None))
+            if quote:
+                out[quote] = float(snap.get(quote, 0.0))
+        return out
+
+    def list_open_orders(self, symbol: str | None = None) -> list[dict]:
+        raw = self._private_request("OpenOrders", {})
+        out = []
+        for txid, o in (raw.get("open") or {}).items():
+            sym = self._symbol_of_pair((o.get("descr") or {}).get("pair"))
+            if symbol is not None and sym != symbol:
+                continue
+            out.append({"order_id": txid, "symbol": sym,
+                        "quantity": float(o.get("vol", 0.0)),
+                        "filled_quantity": float(o.get("vol_exec", 0.0)),
+                        "status": "OPEN", "client_order_id": o.get("cl_ord_id")})
+        return out
+
+    def cancel_order(self, order_id: str) -> dict:
+        raw = self._private_request("CancelOrder", {"txid": order_id})
+        return {"order_id": order_id, "status": "CANCELLED",
+                "count": int(raw.get("count", 0) or 0),
+                "pending": bool(raw.get("pending", False))}
+
+    def find_order_by_client_id(self, client_order_id: str) -> dict | None:
+        """The venue's own answer to "does an order with this id exist?" —
+        OpenOrders, then ClosedOrders, each filtered by `cl_ord_id`. None
+        means BOTH lists answered and neither holds it; a failed lookup
+        RAISES, because "could not ask" is not "absent"."""
+        for path, key in (("OpenOrders", "open"), ("ClosedOrders", "closed")):
+            raw = self._private_request(path, {"cl_ord_id": client_order_id})
+            for txid, o in (raw.get(key) or {}).items():
+                if str(o.get("cl_ord_id", client_order_id)) == client_order_id:
+                    st = self.get_order_status(txid)
+                    st.setdefault("client_order_id", client_order_id)
+                    return st
+        return None
+
+    def system_status(self) -> dict:
+        """`SystemStatus`: online / maintenance / cancel_only / post_only
+        (and limit_only on the WS channel), with the venue's own timestamp."""
+        raw = self._public_request("SystemStatus")
+        return {"status": str(raw.get("status", "")).lower(),
+                "timestamp": raw.get("timestamp")}
+
+    def server_time(self) -> float:
+        """Kraken's clock, unix seconds — the reference for clock skew."""
+        return float(self._public_request("Time").get("unixtime"))
+
+    def cancel_all_orders_after(self, timeout_seconds: int) -> dict:
+        """The dead-man's switch: "a countdown timer which will cancel *all*
+        client orders when the timer expires". 0 disarms it."""
+        raw = self._private_request("CancelAllOrdersAfter",
+                                    {"timeout": int(timeout_seconds)})
+        return {"current_time": raw.get("currentTime"),
+                "trigger_time": raw.get("triggerTime")}
+
+    def dust_floor(self, symbol: str) -> float:
+        """The venue's own minimum order volume for the pair (`AssetPairs`
+        `ordermin`) — a residue below it cannot be traded away and is not a
+        mismatch worth acting on."""
+        pair = self._to_kraken_pair(symbol)
+        raw = self._public_request(f"AssetPairs?pair={pair}")
+        info = next(iter(raw.values()), {}) if raw else {}
+        return float(info.get("ordermin", 0.0) or 0.0)

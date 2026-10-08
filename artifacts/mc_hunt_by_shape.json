@@ -1,0 +1,456 @@
+{
+ "seed": 20261007,
+ "R24": {
+  "red": [
+   "--plant-shape-keyed-probe: the old SCREEN id without the rule serves the first effect's verdict to every effect of its shape -> I1 disagreement > 0 (plant seen)",
+   "--plant-fixed-999-draws: screen_core's default draws at the estate's m cannot reach a lone BHY discovery -> I2 RED (plant seen)",
+   "--plant-per-look-control: per-look 5% in place of phase-end BHY breaches the FDR level on the null-heavy world -> I3 RED (plant seen)",
+   "--plant-drop-refusals: a planner that drops refused cells leaves cells unaccounted -> I4 RED (plant seen)"
+  ],
+  "green": [
+   "the unplanted run: rule-keyed ids disagree 0 times with each rule's own verdict; sized draws discover the lone edge; BHY at sized draws holds FDR <= q in every dependence world; every refused cell is named; exit 0"
+  ],
+  "same_path": "each plant changes ONE line of the same path its twin runs: the id key, the draw count, the control, the refusal accounting",
+  "seeds": {
+   "fixed": [
+    20261007
+   ],
+   "fresh": "--seed <run day> on demand"
+  }
+ },
+ "I1": {
+  "rule_keyed": {
+   "series_used": 85,
+   "series_sampled": 89,
+   "every_k": 12,
+   "cells": 1360,
+   "inherited": 0,
+   "disagree": 0,
+   "disagree_share_of_inherited": 0.0,
+   "per_shape_disagree": {},
+   "per_shape_inherited": {},
+   "plant_shape_keyed": false
+  },
+  "shape_keyed_PLANT": {
+   "series_used": 85,
+   "series_sampled": 89,
+   "every_k": 12,
+   "cells": 1360,
+   "inherited": 850,
+   "disagree": 324,
+   "disagree_share_of_inherited": 0.3811764705882353,
+   "per_shape_disagree": {
+    "ma_cross": 85,
+    "oscillator_extreme": 30,
+    "stretch": 150,
+    "breakout": 59
+   },
+   "per_shape_inherited": {
+    "ma_cross": 255,
+    "oscillator_extreme": 85,
+    "breakout": 170,
+    "stretch": 340
+   },
+   "plant_shape_keyed": true
+  },
+  "green": true,
+  "plant_red": true
+ },
+ "I2": {
+  "sized": {
+   "m": 330,
+   "draws": 42093,
+   "edge_discovered": true,
+   "threshold_for_one": 2.375656372211945e-05,
+   "p_floor": 2.3756354824915666e-05
+  },
+  "fixed_999_PLANT": {
+   "m": 330,
+   "draws": 999,
+   "edge_discovered": false,
+   "threshold_for_one": 2.375656372211945e-05,
+   "p_floor": 0.001
+  },
+  "green": true,
+  "plant_red": true
+ },
+ "I3": {
+  "pi1_0.05_mu4": {
+   "m": 330,
+   "reps": 400,
+   "pi1": 0.05,
+   "mu": 4.0,
+   "sized_draws": 42093,
+   "worlds": {
+    "independent": {
+     "per_look_5pct": {
+      "fdr": 0.48841003657537224,
+      "fdr_se": 0.0033142613972341,
+      "power": 0.9896875
+     },
+     "bhy_999": {
+      "fdr": 0.0,
+      "fdr_se": 0.0,
+      "power": 0.0
+     },
+     "bh_sized": {
+      "fdr": 0.05500552124603982,
+      "fdr_se": 0.0030232466539376864,
+      "power": 0.87671875
+     },
+     "bhy_sized": {
+      "fdr": 0.0063073905261405265,
+      "fdr_se": 0.001117736650837188,
+      "power": 0.70671875
+     }
+    },
+    "positive_common_factor": {
+     "per_look_5pct": {
+      "fdr": 0.27667199720154545,
+      "fdr_se": 0.0143380268276007,
+      "power": 0.98765625
+     },
+     "bhy_999": {
+      "fdr": 0.0,
+      "fdr_se": 0.0,
+      "power": 0.0
+     },
+     "bh_sized": {
+      "fdr": 0.02778180909528414,
+      "fdr_se": 0.004805120063663719,
+      "power": 0.83234375
+     },
+     "bhy_sized": {
+      "fdr": 0.0035182318541451666,
+      "fdr_se": 0.0009095167448962717,
+      "power": 0.65171875
+     }
+    },
+    "negative_pairs": {
+     "per_look_5pct": {
+      "fdr": 0.49069583723495086,
+      "fdr_se": 0.003315303837400284,
+      "power": 0.9909375
+     },
+     "bhy_999": {
+      "fdr": 0.0,
+      "fdr_se": 0.0,
+      "power": 0.0
+     },
+     "bh_sized": {
+      "fdr": 0.05036349557305439,
+      "fdr_se": 0.002914595100909585,
+      "power": 0.87453125
+     },
+     "bhy_sized": {
+      "fdr": 0.007540057165057166,
+      "fdr_se": 0.0012871169747877419,
+      "power": 0.70171875
+     }
+    }
+   },
+   "plant_per_look": false
+  },
+  "pi1_0.01_mu3": {
+   "m": 330,
+   "reps": 400,
+   "pi1": 0.01,
+   "mu": 3.0,
+   "sized_draws": 42093,
+   "worlds": {
+    "independent": {
+     "per_look_5pct": {
+      "fdr": 0.8531787279785249,
+      "fdr_se": 0.0021030279822394273,
+      "power": 0.905
+     },
+     "bhy_999": {
+      "fdr": 0.0,
+      "fdr_se": 0.0,
+      "power": 0.0
+     },
+     "bh_sized": {
+      "fdr": 0.04625,
+      "fdr_se": 0.008283156227147554,
+      "power": 0.27416666666666667
+     },
+     "bhy_sized": {
+      "fdr": 0.0025,
+      "fdr_se": 0.0017633419974582357,
+      "power": 0.115
+     }
+    },
+    "positive_common_factor": {
+     "per_look_5pct": {
+      "fdr": 0.46074111951321506,
+      "fdr_se": 0.01871583561478456,
+      "power": 0.9116666666666667
+     },
+     "bhy_999": {
+      "fdr": 0.0,
+      "fdr_se": 0.0,
+      "power": 0.0
+     },
+     "bh_sized": {
+      "fdr": 0.030035771403191185,
+      "fdr_se": 0.0074859677114826354,
+      "power": 0.30749999999999994
+     },
+     "bhy_sized": {
+      "fdr": 0.007875,
+      "fdr_se": 0.003259835857071797,
+      "power": 0.15583333333333332
+     }
+    },
+    "negative_pairs": {
+     "per_look_5pct": {
+      "fdr": 0.8495250263536184,
+      "fdr_se": 0.0020718900140699707,
+      "power": 0.91
+     },
+     "bhy_999": {
+      "fdr": 0.0,
+      "fdr_se": 0.0,
+      "power": 0.0
+     },
+     "bh_sized": {
+      "fdr": 0.046708333333333324,
+      "fdr_se": 0.007974503369681122,
+      "power": 0.28583333333333333
+     },
+     "bhy_sized": {
+      "fdr": 0.005,
+      "fdr_se": 0.00248746859276655,
+      "power": 0.13249999999999998
+     }
+    }
+   },
+   "plant_per_look": false
+  },
+  "per_look_PLANT": {
+   "m": 330,
+   "reps": 400,
+   "pi1": 0.01,
+   "mu": 3.0,
+   "sized_draws": 42093,
+   "worlds": {
+    "independent": {
+     "per_look_5pct": {
+      "fdr": 0.8531787279785249,
+      "fdr_se": 0.0021030279822394273,
+      "power": 0.905
+     },
+     "bhy_999": {
+      "fdr": 0.0,
+      "fdr_se": 0.0,
+      "power": 0.0
+     },
+     "bh_sized": {
+      "fdr": 0.04625,
+      "fdr_se": 0.008283156227147554,
+      "power": 0.27416666666666667
+     },
+     "bhy_sized": {
+      "fdr": 0.8541471216556189,
+      "fdr_se": 0.0021415095195576003,
+      "power": 0.8991666666666666
+     }
+    },
+    "positive_common_factor": {
+     "per_look_5pct": {
+      "fdr": 0.46074111951321506,
+      "fdr_se": 0.01871583561478456,
+      "power": 0.9116666666666667
+     },
+     "bhy_999": {
+      "fdr": 0.0,
+      "fdr_se": 0.0,
+      "power": 0.0
+     },
+     "bh_sized": {
+      "fdr": 0.030035771403191185,
+      "fdr_se": 0.0074859677114826354,
+      "power": 0.30749999999999994
+     },
+     "bhy_sized": {
+      "fdr": 0.4567358059141176,
+      "fdr_se": 0.018776893005964555,
+      "power": 0.9141666666666667
+     }
+    },
+    "negative_pairs": {
+     "per_look_5pct": {
+      "fdr": 0.8495250263536184,
+      "fdr_se": 0.0020718900140699707,
+      "power": 0.91
+     },
+     "bhy_999": {
+      "fdr": 0.0,
+      "fdr_se": 0.0,
+      "power": 0.0
+     },
+     "bh_sized": {
+      "fdr": 0.046708333333333324,
+      "fdr_se": 0.007974503369681122,
+      "power": 0.28583333333333333
+     },
+     "bhy_sized": {
+      "fdr": 0.8498304850420962,
+      "fdr_se": 0.0020646251391717783,
+      "power": 0.9108333333333332
+     }
+    }
+   },
+   "plant_per_look": true
+  },
+  "green": true,
+  "plant_red": true
+ },
+ "I4": {
+  "run": {
+   "registry_keys": 10,
+   "bar_sizes": [
+    "1d",
+    "1h",
+    "15m",
+    "1wk",
+    "4h"
+   ],
+   "clips": {
+    "1000": {
+     "m": 165,
+     "draws": 18764,
+     "compute_bound": false,
+     "refusals": {
+      "REFUSED: no measured break-even for this shape": 150,
+      "REFUSED: cost over the shape's break-even": 105
+     },
+     "summary": "phase registry-1000 (2026-10-07, clip $1,000): 165 looks; refused \u2014 cost over the shape's break-even 105; no measured break-even for this shape 150; draws/look 18764; BHY can discover a lone edge at these draws",
+     "reversal": {
+      "m": 165,
+      "lone_discovery_p_bar": 5.329234325871224e-05,
+      "draws": 18764,
+      "p_floor": 5.329070077271516e-05,
+      "reachable": true,
+      "compute_bound": false,
+      "verdict": "BHY can discover a lone edge at these draws"
+     },
+     "cell_shapes_expected": 300,
+     "cell_shapes_accounted": 300,
+     "looks_by_shape": {
+      "ma_cross": 60,
+      "oscillator_extreme": 30,
+      "stretch": 75
+     }
+    },
+    "10000": {
+     "m": 330,
+     "draws": 42093,
+     "compute_bound": false,
+     "refusals": {
+      "REFUSED: no measured break-even for this shape": 150,
+      "REFUSED: cost over the shape's break-even": 60
+     },
+     "summary": "phase registry-10000 (2026-10-07, clip $10,000): 330 looks; refused \u2014 cost over the shape's break-even 60; no measured break-even for this shape 150; draws/look 42093; BHY can discover a lone edge at these draws",
+     "reversal": {
+      "m": 330,
+      "lone_discovery_p_bar": 2.375656372211945e-05,
+      "draws": 42093,
+      "p_floor": 2.3756354824915666e-05,
+      "reachable": true,
+      "compute_bound": false,
+      "verdict": "BHY can discover a lone edge at these draws"
+     },
+     "cell_shapes_expected": 300,
+     "cell_shapes_accounted": 300,
+     "looks_by_shape": {
+      "ma_cross": 120,
+      "oscillator_extreme": 60,
+      "stretch": 150
+     }
+    }
+   },
+   "plant_drop": false
+  },
+  "drop_refusals_PLANT": {
+   "registry_keys": 10,
+   "bar_sizes": [
+    "1d",
+    "1h",
+    "15m",
+    "1wk",
+    "4h"
+   ],
+   "clips": {
+    "1000": {
+     "m": 165,
+     "draws": 18764,
+     "compute_bound": false,
+     "refusals": {
+      "REFUSED: no measured break-even for this shape": 150,
+      "REFUSED: cost over the shape's break-even": 105
+     },
+     "summary": "phase registry-1000 (2026-10-07, clip $1,000): 165 looks; refused \u2014 cost over the shape's break-even 105; no measured break-even for this shape 150; draws/look 18764; BHY can discover a lone edge at these draws",
+     "reversal": {
+      "m": 165,
+      "lone_discovery_p_bar": 5.329234325871224e-05,
+      "draws": 18764,
+      "p_floor": 5.329070077271516e-05,
+      "reachable": true,
+      "compute_bound": false,
+      "verdict": "BHY can discover a lone edge at these draws"
+     },
+     "cell_shapes_expected": 300,
+     "cell_shapes_accounted": 295,
+     "looks_by_shape": {
+      "ma_cross": 60,
+      "oscillator_extreme": 30,
+      "stretch": 75
+     }
+    },
+    "10000": {
+     "m": 330,
+     "draws": 42093,
+     "compute_bound": false,
+     "refusals": {
+      "REFUSED: no measured break-even for this shape": 150,
+      "REFUSED: cost over the shape's break-even": 60
+     },
+     "summary": "phase registry-10000 (2026-10-07, clip $10,000): 330 looks; refused \u2014 cost over the shape's break-even 60; no measured break-even for this shape 150; draws/look 42093; BHY can discover a lone edge at these draws",
+     "reversal": {
+      "m": 330,
+      "lone_discovery_p_bar": 2.375656372211945e-05,
+      "draws": 42093,
+      "p_floor": 2.3756354824915666e-05,
+      "reachable": true,
+      "compute_bound": false,
+      "verdict": "BHY can discover a lone edge at these draws"
+     },
+     "cell_shapes_expected": 300,
+     "cell_shapes_accounted": 295,
+     "looks_by_shape": {
+      "ma_cross": 120,
+      "oscillator_extreme": 60,
+      "stretch": 150
+     }
+    }
+   },
+   "plant_drop": true
+  },
+  "green": true,
+  "plant_red": true
+ },
+ "I5": {
+  "fabric_blocks": 110,
+  "fabric_blocks_with_round_trip": 92,
+  "fabric_round_trip_bps_min": 1.1506125677457153,
+  "fabric_round_trip_bps_median": 186.4591392090478,
+  "fabric_admitted_by_shape": {
+   "ma_cross": 1,
+   "oscillator_extreme": 1,
+   "stretch": 1
+  },
+  "note": "round_trip read as a fraction when < 1 and converted to bps \u2014 the loop compares `capture_per_trip < toll_multiple * cost` with cost a fraction"
+ },
+ "verdict": "GREEN: 4 of 4 invariants GREEN; 4 of 4 plants RAN and went RED"
+}

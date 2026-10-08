@@ -11,6 +11,8 @@ from adaptive_apex.runtime.reconciler import (
 from adaptive_apex.runtime.live_state_store import LiveStateStore
 from adaptive_apex.runtime.kill_switch import KillSwitch
 from adaptive_apex.runtime import reconcile_ledger
+from adaptive_apex.runtime import order_event_log
+from adaptive_apex.runtime import account_lock
 from adaptive_apex.compliance.universe import InstrumentSpec
 
 #: The loop polls every 5 s and Kraken's private counter decays at 0.33/s on
@@ -24,6 +26,24 @@ RECONCILE_EVERY_CYCLES = 12
 def main():
     cfg = load_config()
 
+    # L23 CR-LIVE-PATH-RESIDUE (CL-122, 2026-10-07). One live runner per
+    # venue account: taken FIRST — before the adapter, the saved state and
+    # the journal — and held by the OS for the life of this process
+    # (`runtime/account_lock.py`). A second runner, of this script or of
+    # `run_live_bot.py`, is refused naming the holder.
+    lock = account_lock.AccountLock(
+        cfg["broker"]["name"],
+        account=cfg[cfg["broker"]["name"]].get("account_label"))
+    print({"account_lock": lock.acquire(
+        started=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        entry_point="run_live_loop")})
+    try:
+        _run(cfg)
+    finally:
+        lock.release()
+
+
+def _run(cfg):
     adapter = build_live_adapter(
         cfg["broker"]["name"],
         config=cfg[cfg["broker"]["name"]],
@@ -45,6 +65,15 @@ def main():
         reconciler=PerIdentityReconciler(),
         quantity=cfg["live"]["quantity"],
         validate_only=True,  # hard safety
+        # F23 (2026-10-07; CL-70, CL-67, CL-73). The order-event journal —
+        # every order event, write-ahead for intents — and the clock, threaded
+        # (the bot never reads one unasked): it stamps a row's observed time
+        # and an order's engine deadline. In validate-only mode no deadline
+        # is sent and the dead-man's switch is never armed.
+        event_log=order_event_log.OrderEventLog(
+            order_event_log.DEFAULT_PATH, clock=time.time,
+            run_id=time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())),
+        clock=time.time,
     )
 
     state_store = LiveStateStore("data/live_state.json")
@@ -82,6 +111,13 @@ def main():
         while True:
             ks = kill_switch.check()
             print({"kill_switch": ks})
+
+            if not ks["enabled"] or ks["fail_closed"]:
+                # F23 (CL-64's triangle: kill switch vs an in-flight order).
+                # Stopping NEW orders leaves a WORKING order working; the
+                # halt cancels every one through the bot's honest cancel path.
+                print({"halt_cancelled": [v.order_id for v in
+                                          bot.halt_and_cancel(str(ks)[:120])]})
 
             if not ks["enabled"]:
                 print({"status": "KILL_SWITCH_DISABLED"})

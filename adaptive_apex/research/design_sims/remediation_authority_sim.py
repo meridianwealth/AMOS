@@ -61,6 +61,20 @@ REV 4 (2026-09-08, on ruling): arm B_COMBINED = H38a + H38b as one policy.
   SHADOW COUNTERFACTUAL vindication — every auto-eligible finding scores the
   would-be auto outcome while the human still applies; H39 re-probe forced on;
   first live auto failure demotes the entry back to shadow re-earn at 2x.
+
+CL-134 (2026-10-08, cluster F37-SALTED-HASH-SEEDS): "Reproduce on Hussain's
+  machine" was not possible to the figure until this date. The per-type
+  multiplier stream was seeded random.Random(hash(("types", seed)) & ...);
+  hashing a tuple holding a str is salted per interpreter, so every fresh run
+  drew a different set of rotten types. Measured over 32 interpreters: every
+  VERDICT and DIRECTION held (B_FULL fails the constraint, B_FENCED and
+  B_DYNAMIC pass it and beat A everywhere, 32 of 32), while the figures moved
+  -- governance incidents 12,756-15,192 (addendum 219 recorded 14,940), and
+  B_DYNAMIC's worst margin over A +0.26% to +0.40% (recorded +0.3%), a band
+  about half the margin itself. The stream is now types_seed(seed). The
+  decision rule above is unchanged; the D2/fault-localisation lesson "never
+  hash()" is now enforced estate-wide by
+  adaptive_apex/governance/salted_hash_scan.py.
 """
 
 import random
@@ -112,6 +126,16 @@ class Result:
     auto_share: float
     auto_wrong: int         # rev3b: wrong fixes that were AUTO-applied       # diagnostic: fraction of D/R fixes auto-applied
 
+def types_seed(seed):
+    """The seed of a world's per-type multiplier stream: the string
+    'types|{seed}'. random.seed's version-2 scheme converts a str to an int
+    with every bit used (CPython: the UTF-8 bytes plus their SHA-512), the
+    same in every interpreter; the builtin hash() it replaces is salted per
+    process. A str, not an int, so the stream stays distinct from the
+    world's own random.Random(seed) (CL-134)."""
+    return f"types|{int(seed)}"
+
+
 def build_world(seed):
     """CRN (D2): one world = finding stream + per-finding draw vectors,
     identical for every arm."""
@@ -142,7 +166,9 @@ def build_world(seed):
         }
         findings.append((t, cls, draws))
     # rev 3: per-(class,type) wrong-rate multiplier, fixed per world
-    trng = random.Random(hash(("types", seed)) & 0xffffffff)
+    # CL-134 (2026-10-08): was random.Random(hash(("types", seed)) & 0xffffffff),
+    # salted per interpreter (see the CL-134 note in the module docstring).
+    trng = random.Random(types_seed(seed))
     tmult = {}
     for cls in CLASS_MIX:
         for ty in range(TYPES_PER_CLASS):

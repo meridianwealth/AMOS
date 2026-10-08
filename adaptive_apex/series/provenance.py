@@ -49,7 +49,7 @@ import json
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable, Optional, Sequence
+from typing import Iterable, Optional, Sequence, Tuple
 
 from adaptive_apex.contracts.resolution import field_suffix, resolution_name
 
@@ -126,6 +126,15 @@ class ResolutionMismatch(ValueError):
     """The declaration and the measured spacing disagree. THE REFUSAL."""
 
 
+class ProvenanceAmbiguous(ValueError):
+    """Two sidecars travel with one data file and they do not agree.
+
+    Resolving this by preferring one would be the nearest-match this module
+    refuses everywhere else: two records about one series that differ are a
+    torn record, and which one is right is not a loader's question.
+    """
+
+
 @dataclass(frozen=True)
 class SeriesProvenance:
     """What a data file declares about itself."""
@@ -199,8 +208,79 @@ class SpacingVerification:
 # ───────────────────────────────────────────────────── sidecar location/loading
 
 def sidecar_path_for(data_path) -> Path:
+    """The CANONICAL sidecar path: the data file's whole name plus the suffix.
+
+    Unchanged, and deliberately so — three test files pin this spelling, and
+    it is the form a reader should WRITE. What changed is only where a reader
+    LOOKS; see `sidecar_candidates`.
+    """
     p = Path(data_path)
     return p.with_name(p.name + SIDECAR_SUFFIX)
+
+
+def sidecar_candidates(data_path) -> Tuple[Path, Path]:
+    """Both spellings a sidecar is written under in this estate, canonical first.
+
+    **THE GAP, NAMED BEFORE THE BUILD (R3), and it is the reason CL-99's
+    `provenance.py` is unreached rather than a symptom of it.** The writer and
+    the reader disagreed about where the record lives:
+
+    * this module resolved `foo.csv` -> `foo.csv.provenance.json` (APPEND);
+    * `data_vendors/market_data.py:149` writes
+      `path.with_suffix(".provenance.json")` -> `foo.provenance.json`
+      (REPLACE), and that writer is REACHED — it is how every cached series
+      gets its sidecar.
+
+    **Measured 2026-10-08 over `data/`: 6 sidecars in the APPEND form (two in
+    `data/`, four under `data/backtests/s023/`) against 3,367 in the REPLACE
+    form, of which 3,364 are in `data/cache/`. None has both.** So the
+    verifier could see 6 of 3,373 records — 0.18% — and wiring it at the
+    creation loop's loader "for reach" would have raised `ProvenanceAbsent`
+    on every series the estate trades. That is why the wiring had to start
+    here and not at the call site.
+
+    **This is not the nearest match this module refuses.** The posture — no
+    default, no nearest match, raise rather than guess — is about the VALUE a
+    lookup returns. This resolves WHERE the record is, and a file found at
+    either spelling is an exact record, not an approximation of one. Where
+    both exist and differ, `resolve_sidecar` raises rather than preferring
+    one, which is the same posture applied to a torn record.
+    """
+    p = Path(data_path)
+    append = p.with_name(p.name + SIDECAR_SUFFIX)
+    replace = p.with_suffix(SIDECAR_SUFFIX)
+    return append, replace
+
+
+def resolve_sidecar(data_path) -> Tuple[Path, str]:
+    """(the sidecar that travels with this file, which spelling answered).
+
+    Raises `ProvenanceAbsent` when neither spelling exists — absence stays a
+    refusal. Raises `ProvenanceAmbiguous` when both exist and their bytes
+    differ; identical bytes at both spellings are one record written twice and
+    the canonical path is returned.
+    """
+    append, replace = sidecar_candidates(data_path)
+    have = [(p, name) for p, name in ((append, "canonical"), (replace, "suffix-replaced"))
+            if p.exists()]
+    if not have:
+        raise ProvenanceAbsent(
+            f"no provenance sidecar at {append} or {replace}. Every dataset "
+            "declares its bar interval in a sidecar travelling alongside it "
+            "(R-TB-1); a file without one cannot state its resolution, and a "
+            "path that cannot state a resolution honestly gets no observation "
+            "rather than a default (ARCH-06 §35). Write the sidecar, or do "
+            "not load the file.")
+    if len(have) == 2:
+        first = have[0][0].read_bytes()
+        second = have[1][0].read_bytes()
+        if first != second:
+            raise ProvenanceAmbiguous(
+                f"two sidecars travel with {Path(data_path).name} and they "
+                f"differ: {have[0][0].name} and {have[1][0].name}. Which one "
+                "describes the series is not a loader's question — delete the "
+                "wrong one or reconcile them.")
+    return have[0][0], have[0][1]
 
 
 _REQUIRED = ("schema_version", "series_id", "bar_interval_seconds",
@@ -283,15 +363,7 @@ def load_provenance(data_path) -> SeriesProvenance:
     Absence is a refusal and not a fallback: the alternative is an assumed
     interval, and an assumed interval is exactly what R-TB-1 exists to stop.
     """
-    path = sidecar_path_for(data_path)
-    if not path.exists():
-        raise ProvenanceAbsent(
-            f"no provenance sidecar at {path}. Every dataset declares its bar "
-            "interval in a sidecar travelling alongside it (R-TB-1); a file "
-            "without one cannot state its resolution, and a path that cannot "
-            "state a resolution honestly gets no observation rather than a "
-            "default (ARCH-06 §35). Write the sidecar, or do not load the "
-            "file.")
+    path, _spelling = resolve_sidecar(data_path)
 
     try:
         raw = json.loads(path.read_text(encoding="utf-8-sig"))

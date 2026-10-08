@@ -331,7 +331,40 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: seeds at two harness sites, cluster F37) and CL-135 (the re-judge sandbox's
 #: dial race, latent, cluster F38). MEASURED with `build_index()` after both
 #: rows landed: 131 active CL issuances, 66 without a disposition.
-UNFOLDED_CL_BASELINE = 65   # LOWERED 2026-10-07 by CL-131, built under L24
+UNFOLDED_CL_BASELINE = 62   # RE-MEASURED 2026-10-08 by the L29 / F24 fold (CL-60, CL-99; addendum 640)
+#: MEASURED with `build_index()` and this file's own `_cl` filter, with
+#: the "60" and "99" dispositions in place and every other session's
+#: rows as they stood on disk: **139 active CL issuances, 77 carrying a
+#: disposition and 62 without.** Not derived from the previous value, which
+#: read 64 at this moment and had been 65 and 66 within the hour.
+#: **THIS FOLD'S OWN CONTRIBUTION IS +1, AND THAT IS ARITHMETIC:** it
+#: folded CL-60 and CL-99 (-2) and LOGGED THREE faults through the door
+#: (+3) - CL-139 (new cluster F42), CL-142 (new cluster F43) and CL-143
+#: (into F05). Any further movement is other sessions' rows landing
+#: between that literal being written and this measurement. A count read
+#: at the START of a session is already stale; this one was taken
+#: immediately before the final suite.
+#: ~~UNFOLDED_CL_BASELINE = 64~~   # the figure this act replaced, with its own note above it
+#: MEASURED by this file's own planted test with "130" in place and every
+#: session's dispositions as they stood on disk (-29's "134" landed): the plant
+#: reads 65 = 64 + 1. Session -f2 logged CL-137 (F40) through the door before
+#: this, so the F33 act is NET ZERO across its logging and its fold; the
+#: literal moves from 65 because -29's 65 already counted CL-137.
+#: ~~UNFOLDED_CL_BASELINE = 65~~   # RE-MEASURED 2026-10-08 by the F37 fold (CL-134, attached to L14)
+#: MEASURED with `build_index()` and this file's own `_cl` filter at the write
+#: moment, with "134" in place and every session's dispositions as they stood on
+#: disk: 134 active CL issuances, 69 carrying a disposition and 65 without. The
+#: F37 act is NET ZERO on this set - it logged CL-136 (F39) and folded CL-134 -
+#: and the literal moves from 64 because CL-137 and CL-138 were logged by peers
+#: while CL-133 (F36) and CL-134 left it. `test_a_planted_unfolded_fault_is_caught`
+#: asserts EQUALITY, so the literal is the exact count, never a bound.
+#: ~~UNFOLDED_CL_BASELINE = 64~~   # LOWERED 2026-10-08 by CL-132's fix (F35, the rulings sitting's route)
+#: MEASURED with `build_index()` and this file's own `_cl` filter, with the
+#: "132" disposition in place and every other session's dispositions as they
+#: stood on disk (CL-134 not yet landed): 131 active CL issuances, 67 carrying
+#: a disposition and 64 without; CL-132 is the one id that left it. No fault
+#: was logged by this act.
+#: ~~UNFOLDED_CL_BASELINE = 65~~   # LOWERED 2026-10-07 by CL-131, built under L24
 #: CL-131 (ruled by Hussain in session, "adopt it" - addendum 633) built as
 #: addendum 634: the two regime loops' live call stores moved under `data/`
 #: where the store-liveness census already looks, and the census was NOT
@@ -648,7 +681,26 @@ FOLDED_CL_IDS = frozenset({
     #: (as -eb measured and composed under the literal) and is left alone.
     "118",    # L14 CR-CHECK-CAN-ANSWER — the re-judge names each spawn by its cell (F31)
     "129",    # L17 CR-STAT-POLICY — the census is read verified, never by absence (F30)
+    "132",    # DONE — the rulings sitting reads the ruling cell by its structure (F35)
     "133",    # L10 CR-GOV-READINGS — the stager names text travelling inside blocks (F36)
+    "134",    # L14 CR-CHECK-CAN-ANSWER — two harness seeds no longer taken from the salted hash() (F37)
+    "130",    # L27 CR-CROSS-ASSET-PANEL — one panel, produced, contract-checked, fit pinned (F33)
+    #: L28 MEASURED, not reasoned, after the L28 row and the five dispositions
+    #: landed: `build_index()` reads **139 active CL issuances, 75 disposed,
+    #: 64 not**. So `UNFOLDED_CL_BASELINE = 64` ALREADY HOLDS with CL-25..29
+    #: folded and is LEFT ALONE — this fold's -5 is cancelled by the ids other
+    #: sessions logged through the F27 door since that literal was last
+    #: written (CL-135..139, 142, 143) plus this session's own CL-140 and
+    #: CL-141. The literal is the `-f2` session's line and its value is
+    #: correct; adding a struck history entry for a number that did not move
+    #: would be a false record of a change.
+    "25",     # L28 CR-SELECTION-SHADOW — the judge's holdout split against R-CL-17/18 (F01)
+    "26",     # L28 CR-SELECTION-SHADOW — per-fold signs recorded on every judged row (F01, addendum 620)
+    "27",     # L28 CR-SELECTION-SHADOW — PBO computed and recorded, R-CL-23 (F01)
+    "28",     # L28 CR-SELECTION-SHADOW — Masters' timing permutation called (F01)
+    "29",     # L28 CR-SELECTION-SHADOW — the cluster is CL-29's record; its row says NOT CLOSED (F01)
+    "60",     # L29 CR-EVIDENCE-IN-TREE — three cited measurements made re-runnable (F24, addendum 640)
+    "99",     # L29 CR-EVIDENCE-IN-TREE — provenance.py wired, the judge reads the mechanism (F24)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
