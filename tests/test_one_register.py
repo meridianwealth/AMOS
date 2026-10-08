@@ -331,7 +331,39 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: seeds at two harness sites, cluster F37) and CL-135 (the re-judge sandbox's
 #: dial race, latent, cluster F38). MEASURED with `build_index()` after both
 #: rows landed: 131 active CL issuances, 66 without a disposition.
-UNFOLDED_CL_BASELINE = 63   # RAISED 2026-10-08 by CL-145, logged through the door (F45)
+UNFOLDED_CL_BASELINE = 73   # RAISED 2026-10-08 by CL-152..CL-159, logged through the door by the rulings sitting
+#: MEASURED by this file's own `test_the_unfolded_fault_set_may_only_shrink`
+#: right after the door issued CL-159: *"73 fault ids have no disposition
+#: against a baseline of 65"* — exactly the eight this act logged (CL-152 cost
+#: drift F10, CL-153 executor F52, CL-154 milestone unscored F53, CL-155
+#: addendum 535 twice F21, CL-156 fx test F22, CL-157 opportunity stage F54,
+#: CL-158 work-order duplicates F55, CL-159 fold status F27), folding none.
+#: ~~UNFOLDED_CL_BASELINE = 65~~   # RAISED 2026-10-08 by CL-151, logged through the door by the F40 fold (cluster F51)
+#: MEASURED with `build_index()` and this file's own `_cl` filter right after
+#: the door issued CL-151, every session's dispositions on disk: 147 active CL
+#: issuances, 82 disposed, 65 undeclared, max 151. F40's own CL-149 and its
+#: "137" fold cancel (see the comment under "137" below); CL-151 — the register
+#: order tool rewriting every line ending — is the +1, and it is this fold's.
+#: ~~UNFOLDED_CL_BASELINE = 64~~   # RAISED 2026-10-08 by CL-146 and CL-147, logged through the door (F43)
+#: MEASURED with `build_index()` and this file's own `_cl` filter, every
+#: session's dispositions as they stood on disk, right after the door issued
+#: both ids in one sitting: **143 active CL issuances, 79 carrying a
+#: disposition and 64 without**, max id 147. The F43 session logged TWO
+#: faults and folded none of them YET — CL-146 (an external markdown table
+#: formatter re-rendered the whole register at 14:11:03, content intact and
+#: shape destroyed; new cluster F46) and CL-147 (the held book's loader keyed
+#: on the registry instrument while `t0_parity.SERIES_SPEC` declares another
+#: symbol, so g4's book is 3 members of 15 admitted; new cluster F47). Its
+#: net contribution is therefore **+2 at this moment and will be +1** once
+#: CL-142's disposition lands in the same session.
+#: **THE ARITHMETIC IS +2 AND THE LITERAL MOVED BY ONLY +1, DELIBERATELY:**
+#: session -29's "139" disposition landed on disk between the 63 being
+#: written and this measurement, which is -1, and 63 + 2 - 1 = 64. Not
+#: derived — -29 measured 143/79/64 independently and the two agree. Taken
+#: by this session rather than by -29 because the RED was this act's to
+#: cause and so is its to clear; -29 holds the literal untouched by
+#: agreement in session.
+#: ~~UNFOLDED_CL_BASELINE = 63~~   # RAISED 2026-10-08 by CL-145, logged through the door (F45)
 #: MEASURED with `build_index()` and this file's own `_cl` filter, every
 #: session's dispositions as they stood on disk, right after the door issued
 #: CL-145 (the citation gate reading a tracked `artifacts/` script as missing;
@@ -706,8 +738,23 @@ FOLDED_CL_IDS = frozenset({
     "132",    # DONE — the rulings sitting reads the ruling cell by its structure (F35)
     "133",    # L10 CR-GOV-READINGS — the stager names text travelling inside blocks (F36)
     "138",    # L10 CR-GOV-READINGS — a heading number struck in place is read (F41)
+    "145",    # L10 CR-GOV-READINGS — a cited file resolves if a clone can carry it (F45)
+    #: F45 MEASURED, not reasoned, with "145" disposed and CL-148 (logged by
+    #: the same act through the door, cluster F48) on disk: `build_index()`
+    #: reads **144 active, 80 disposed, 64 not**, max id 148. The fold's -1
+    #: and the new row's +1 cancel, so `UNFOLDED_CL_BASELINE = 64` already
+    #: holds and is LEFT ALONE (the L28 precedent above).
     "134",    # L14 CR-CHECK-CAN-ANSWER — two harness seeds no longer taken from the salted hash() (F37)
     "130",    # L27 CR-CROSS-ASSET-PANEL — one panel, produced, contract-checked, fit pinned (F33)
+    "137",    # L30 CR-CROSS-ASSET-SCALES — the estimator's scales fitted in each input's Qn (F40)
+    #: F40 MEASURED, not reasoned, with "137" disposed and CL-149 (its sibling,
+    #: logged through the door) on disk: `build_index()` reads 145 active CL
+    #: issuances, 81 disposed, 64 undeclared, max 149. The fold's -1 and the
+    #: new row's +1 cancel, so `UNFOLDED_CL_BASELINE = 64` already holds and
+    #: is LEFT ALONE. RE-MEASURED the same afternoon after CL-150 (another
+    #: session's, logged through the door) and another session's "136"
+    #: disposition landed: 146 active, 82 disposed, 64 undeclared, max 150 —
+    #: still 64, and neither of those two is this fold's to bank.
     #: L28 MEASURED, not reasoned, after the L28 row and the five dispositions
     #: landed: `build_index()` reads **139 active CL issuances, 75 disposed,
     #: 64 not**. So `UNFOLDED_CL_BASELINE = 64` ALREADY HOLDS with CL-25..29
@@ -724,6 +771,12 @@ FOLDED_CL_IDS = frozenset({
     "29",     # L28 CR-SELECTION-SHADOW — the cluster is CL-29's record; its row says NOT CLOSED (F01)
     "60",     # L29 CR-EVIDENCE-IN-TREE — three cited measurements made re-runnable (F24, addendum 640)
     "99",     # L29 CR-EVIDENCE-IN-TREE — provenance.py wired, the judge reads the mechanism (F24)
+    #: F42 MEASURED, not reasoned, after the "139" disposition landed (2026-10-08
+    #: 14:23): `build_index()` reads **142 active CL issuances, 79 disposed, 63
+    #: not**, so `UNFOLDED_CL_BASELINE = 63` ALREADY HOLDS and is LEFT ALONE —
+    #: this fold's -1 is cancelled by CL-146, issued through the door since.
+    "139",    # L29 CR-EVIDENCE-IN-TREE — the monitor's rho measured on the live book, never asserted (F42)
+    "136",    # L14 CR-CHECK-CAN-ANSWER — the shuffle plant judged against the closed-form null, not one draw (F39)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

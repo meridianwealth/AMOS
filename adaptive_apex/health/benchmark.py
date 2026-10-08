@@ -335,6 +335,42 @@ FAULT_CLASS: Dict[str, str] = {
     # a check's docstring and its behaviour disagree on whether an existing
     # artifacts/ script is missing
     "CL-145": "K05",
+    # a governance record re-rendered whole: content intact, SHAPE destroyed,
+    # every lost-line monitor passing
+    "CL-146": "K10",
+    # a loader keyed on the registry instrument while the declared research
+    # series is another symbol: the join finds nothing and reports it as an
+    # absence
+    "CL-147": "K14",
+    # the ledger's commit path cannot reject an addendum whose cited evidence
+    # is not in the commit
+    "CL-148": "K01",
+    # the estimator reads rho_proxy as names moving together; the panel
+    # defines it as one day's variance ratio
+    "CL-149": "K05",
+    # promotion_judge's demote/retire routes: built, tested, no standing loop
+    # calls them
+    "CL-150": "K03",
+    # the register's committed byte form (LF) and the tool that regenerates it
+    # (platform newline) disagree
+    "CL-151": "K05",
+    # ISUS registry fee and measured fee hold one fact and disagree
+    "CL-152": "K05",
+    # the same executor access error recorded cycle after cycle and escalated
+    # by nothing
+    "CL-153": "K12",
+    # the ratified Stage-1 done-measures exist and nothing scores them
+    "CL-154": "K09",
+    # the ledger's natural key (addendum number 535) repeats
+    "CL-155": "K08",
+    # the fx test's pinned count and the live universe disagree
+    "CL-156": "K05",
+    # the opportunity replay and G03's figure hold one count and disagree
+    "CL-157": "K05",
+    # a condition's natural key repeats across open work orders
+    "CL-158": "K08",
+    # the status row count and the dispositions hold one fact and disagree
+    "CL-159": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -256,7 +256,7 @@ CLUSTERS = (
                   "wrong in BOTH directions, the toll gate's bar is "
                   "break-even rather than edge, and `r_volume_spike` charges "
                   "cost on every bar of its hold rather than per trip",
-        rows=("06", "09", "14", "17"),
+        rows=("06", "09", "14", "17", "152"),
         files=("config/hunt_config.yaml",
                "adaptive_apex/execution/cost_registry.py",
                "scripts/run_specifications.py"),
@@ -452,7 +452,7 @@ CLUSTERS = (
                   "provisional self-resolutions age with nothing reporting "
                   "it, and there is no independent validator of the agent's "
                   "own work",
-        rows=("12", "93", "94", "101", "103", "111"),
+        rows=("12", "93", "94", "101", "103", "111", "155"),
         files=("adaptive_apex/governance/done_index.py",
                "adaptive_apex/governance/ruling_register.py",
                "tools/fold_pending/stage_slice.py"),
@@ -475,7 +475,7 @@ CLUSTERS = (
                   "through a YAML dumper and destroys every comment, and a "
                   "determinism test asserts exclusive ownership of a SHARED "
                   "global counter",
-        rows=("85", "86", "102", "112"),
+        rows=("85", "86", "102", "112", "156"),
         files=("adaptive_apex/governance/import_closure.py",
                "scripts/ibkr_probe_prepare.py",
                "adaptive_apex/reporting/l_emitter.py",
@@ -590,7 +590,7 @@ CLUSTERS = (
                   "conforms to `FAULT_LOG_HEADER` before it lands, and "
                   "assigning it to a cluster is unaided manual judgement — so "
                   "the path from a found fault to buildable work has no owner",
-        rows=("117",),
+        rows=("117", "159"),
         files=("tools/fold_pending/L02_apply_fold.py",
                "tools/fold_pending/CL111_log_fault.py",
                "tools/fold_pending/CL112_log_fault.py",
@@ -811,6 +811,86 @@ CLUSTERS = (
         files=("adaptive_apex/governance/citation_check.py",),
         tier=3,
         note="Diagnosed by -10, verified and logged by the F41 session (whose file it is). A CHECK repair under R3, its own act. Narrowest fix: `unresolvable_paths` asks whether the file EXISTS (tracked), leaving `resolve_code_path`'s code-root scope for `_code_paths` and `done_index.py` untouched.",
+    ),
+    Cluster(
+        key="F46-REGISTER-SHAPE-UNWATCHED",
+        mechanism="the one register's SHAPE is watched by nothing on its own account: an external writer can re-render `05-build/open-items.md` wholesale and every append-only monitor passes because no content is lost, while every register reader fails at once and the obvious repair, a git checkout of the file, destroys uncommitted rows",
+        rows=("146",),
+        files=("adaptive_apex/governance/id_registry.py",),
+        tier=2,
+        note="Found 2026-10-08 by the F43 session from a peer's warning, and DELIBERATELY NOT folded into F44 (CL-144, the ledger line-merge): f2, which owns F44, states its guard is base-relative and per run, refusing an ADDED line that nearly duplicates the HEAD line beside it inside `ledger_stage`, so a whole-file table re-pad over a different file aligns as REPLACE runs with no kept twin and its guard cannot and should not claim the catch. What the two share is only the class. The writer is NOT located (R4 clause (b))",
+    ),
+    Cluster(
+        key="F47-HELD-BOOK-SERIES-KEY",
+        mechanism="the held book's loader resolves a cache path from the registry instrument and never reads `t0_parity.SERIES_SPEC`, the declaration its own sibling module carries for the instruments whose research series differs - so a declared, present series is reported as an absent one and g4 loses its market leg",
+        rows=("147",),
+        files=("adaptive_apex/research/held_book.py",),
+        tier=2,
+        note="Reported 2026-10-08 by a peer session consuming `held_book` read-only for another cluster, re-verified and sharpened by the F43 session. Not folded into F43 (CL-142): F43 is R-TB-4's trusted-prefix exclusion at the SWEEP's loader and this is a join key at the HELD BOOK's loader; the two share only the file. Both halves are measurable before any build - the book is 3 of 15 members today",
+    ),
+    Cluster(
+        key="F48-CITED-EVIDENCE-UNSTAGED",
+        mechanism="the citation test must accept an UNTRACKED evidence file before the commit, and the ledger stager never checks the newest addendum's cited files are in the commit",
+        rows=("148",),
+        files=("adaptive_apex/governance/ledger_stage.py",),
+        tier=3,
+        note="Logged by the F45 session, not built: a staging check in another act's module (R3). Measure false refusals on the 616-commit history first; the 80 split-commit citations are the population it must not refuse when the code lands in the same push.",
+    ),
+    Cluster(
+        key="F49-SAME-DAY-RHO-PROXY",
+        mechanism="the cross-asset panel's co-movement input is a one-day statistic, so a call built on it flickers",
+        rows=("149",),
+        files=("adaptive_apex/runtime/cross_asset_panel.py",),
+        tier=3,
+        note="Found by the F40 fold (CL-137) once the together term stopped being flat. A new definition needs a new panel identity, a seam check and a before-and-after on the recorded calls.",
+    ),
+    Cluster(
+        key="F50-PASS-CANNOT-BE-REVOKED",
+        mechanism="the forward stage that addendum 643 hands a passed cell's later life to has no standing judge: `promotion_judge` is built and tested, its only first-party caller is a script absent from `daemon_manager.LOOPS`, and the decay monitor the tester loop does run files lessons that no consumer turns into a state change",
+        rows=("150",),
+        files=("adaptive_apex/testing/promotion_judge.py", "scripts/t2_live_run.py", "adaptive_apex/research/decay_monitor.py"),
+        tier=2,
+        note="Found by BUILDING CL-140's gate, not by reading: the gate's replay on the real stores named the one revocation it prevents and the question followed. Needs Hussain's ruling before any build — what a forward flag DOES to a passed strategy is a governance call (the session that wrote addenda 642/643 said so in this tree). Do not fold this with F01: F01 builds the ruled refusal, this asks what replaces what the refusal removed.",
+    ),
+    Cluster(
+        key="F51-REGISTER-ORDER-EOL",
+        mechanism="the generated-column writer rewrites every line ending of the shared register",
+        rows=("151",),
+        files=("tools/register_order.py",),
+        tier=3,
+        note="Found by the F40 fold while writing L30. The fix is one argument; the proof is a byte-identity test on a Windows write.",
+    ),
+    Cluster(
+        key="F52-EXECUTOR-ACCESS-DENIED",
+        mechanism="`scripts/loop_executor.py` + `runtime/command_executor.py` — the executor cycle raises an access error it records and nobody escalates",
+        rows=("153",),
+        files=("scripts/loop_executor.py", "adaptive_apex/runtime/command_executor.py"),
+        tier=2,
+        note="Find WHICH path is denied before fixing; the daemon runs in the Services session, so the denied path may be a user-profile path.",
+    ),
+    Cluster(
+        key="F53-MILESTONE-UNSCORED",
+        mechanism="`data/health/goal_contract.json` + `health/checkers/double_loop.py` — the milestone's done-measures are validated as a template and never scored",
+        rows=("154",),
+        files=("adaptive_apex/health/checkers/double_loop.py", "data/health/goal_contract.json"),
+        tier=2,
+        note="Score each measure from its own record with its date; the negative clause forbids simulation-only evidence, so UNMEASURED is a lawful reading.",
+    ),
+    Cluster(
+        key="F54-OPPORTUNITY-STAGE-MOVED",
+        mechanism="`data/health/opportunity_traces.jsonl` vs register G03 — the replay's lost-at stages moved and the tripwire was filed as noise",
+        rows=("157",),
+        files=("tests/test_opportunity_disposition.py", "adaptive_apex/health/stage_probers.py"),
+        tier=2,
+        note="Diff the two opportunities that moved from regime to detection before touching the test.",
+    ),
+    Cluster(
+        key="F55-WORK-ORDER-DUPLICATES-REGROW",
+        mechanism="`data/health/work_orders.jsonl` — supersede-by-condition ran once as an act and is not applied at filing",
+        rows=("158",),
+        files=("data/health/work_orders.jsonl", "tests/test_supersede_duplicate_orders.py"),
+        tier=2,
+        note="Make the one-per-condition rule a property of filing, not a periodic act.",
     ),
 )
 
