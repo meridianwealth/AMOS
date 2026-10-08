@@ -952,6 +952,14 @@ CL_DISPOSITION: dict = {
     # records the same reading in SHADOW. Attaches to L10 beside CL-133 and
     # CL-138, the stager's other two (research/R-F44-ledger-correction-merged.md).
     "144": "CR-GOV-READINGS",
+    # F51 — the generated `Order` column's writer changes the bytes of ONLY
+    # the cells that move (CL-151): each line keeps its OWN ending, padding is
+    # kept, nothing is written when nothing moves, and the write is proved,
+    # taken under the fault door's lock and validated by a re-read. The row's
+    # own remedy (`newline=""`) was REFUTED: `git checkout` writes the register
+    # CRLF here, so it flipped every line the other way. Attaches to L10 with
+    # the other register-tool repairs (research/R-CL151-register-order-eol.md).
+    "151": "CR-GOV-READINGS",
     # F33 — ONE cross-asset panel (CL-130). The loop read a producer-less proxy
     # CSV whose units broke the estimator's own contract (DISLOCATION on 33.1%
     # of held-out days; `together` dead at 0.487..0.501). `PANEL-I1`, the

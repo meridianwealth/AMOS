@@ -334,7 +334,14 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 72~~   # LOWERED 2026-10-08 by the L31 / F43 fold (CL-142, addendum 648)
 #: ~~UNFOLDED_CL_BASELINE = 70~~   # LOWERED 2026-10-08 by the F44 fold (CL-144, attached to L10)
 #: ~~UNFOLDED_CL_BASELINE = 71~~   # RAISED 2026-10-08 by CL-161, logged through the door by the L32 / F01-remainder fold
-UNFOLDED_CL_BASELINE = 73   # RAISED 2026-10-08 by CL-162 and CL-163, logged
+UNFOLDED_CL_BASELINE = 72   # LOWERED 2026-10-08 by the F51 fold (CL-151, attached to L10, addendum 652).
+#: MEASURED with `build_index()` and this file's own `_cl` filter twice in
+#: succession after the "151" disposition landed, runs identical: **160 active
+#: CL issuances, 88 carrying a disposition and 72 without**, max id 164, "151"
+#: absent from the undeclared set. The -1 is exactly this fold's own row: since
+#: the 73 below was measured, CL-164 was logged (+1) and one other session's
+#: disposition landed (-1), which cancel, and neither is banked here.
+#: ~~UNFOLDED_CL_BASELINE = 73~~   # RAISED 2026-10-08 by CL-162 and CL-163, logged
 #: through the door by the CL-150 diagnosis session (addendum 651's wiring).
 #: MEASURED with `build_index()` and this file's own `_cl` filter twice in
 #: succession immediately after the door issued both, runs identical: **159
@@ -876,6 +883,7 @@ FOLDED_CL_IDS = frozenset({
     "13",     # L39 CR-GATES-CAN-FAIL — discrimination asked of the REAL judge on one population (mc_f02_gates leg J)
     "128",    # L39 CR-GATES-CAN-FAIL — the "never" branch declared, no verdict moved
     "165",    # L39 CR-GATES-CAN-FAIL — haircut_sharpe no longer raises past z ~ 8.3 (logged and fixed by F02)
+    "151",    # L10 CR-GOV-READINGS — the Order writer moves only the cells that change (F51)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
