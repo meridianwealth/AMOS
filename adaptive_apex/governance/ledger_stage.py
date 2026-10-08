@@ -75,10 +75,12 @@ recovery `05a29b9` re-ordered blocks: a histogram diff reads 242 lines added,
 the multiset reads none, and none were) — and splits out the struck
 corrections, which keep a gone line's words under the estate's own sanction
 mark. What it does that the check does not require: the preamble counts as a
-block; a heading corrected IN PLACE (`## Addendum ~~315~~ 316`, which the
-shared heading pattern cannot see) is split back out and paired with the
-heading it corrects, so a renumbering reads as one correction and not as 200
-lines under a neighbour; a block the caller names as carrying its OWN note
+block; a heading corrected IN PLACE (`## Addendum ~~315~~ 316`) is paired
+with the heading it corrects, so a renumbering reads as one correction and
+not as 200 lines under a neighbour (*2026-10-08, F41 / CL-138: this module
+first split such a heading with a private pattern because the shared one
+could not see it; the shared one now reads it and the private copy is
+struck*); a block the caller names as carrying its OWN note
 (`notes_under`) must show added text or the proof refuses, like `--mine`.
 
 **What it cannot do, deliberately:** say WHOSE a line is. The text carries
@@ -106,11 +108,12 @@ FILES_SEAM = re.compile(r"^FILES[.:]", re.M | re.I)
 #: from `tests/test_done_index.py` MANDATORY_FROM — the seams are mandatory
 #: from here, so only an addendum at or above it can be judged incomplete
 SEAMS_MANDATORY_FROM = 402
-#: a heading corrected in place — `## Addendum ~~315~~ 316` — which the
-#: shared `citation_check.ADDENDUM_HEAD` (`^## Addendum (\d+)\b`) does not
-#: match; the number read is the one AFTER the strike. Used only to split a
-#: block for this report; every other reader still sees what that pattern sees
-STRUCK_HEAD = re.compile(r"^## Addendum ~~\d+~~\s*(\d+)\b")
+#: ~~STRUCK_HEAD = re.compile(r"^## Addendum ~~\d+~~\s*(\d+)\b")~~ — struck
+#: 2026-10-08 (F41 / CL-138): this was a SECOND grammar for one thing, written
+#: by F36 because the shared `citation_check.ADDENDUM_HEAD` could not read a
+#: heading corrected in place. That pattern now reads it, so this module reads
+#: blocks through `split_addenda` alone — two copies of a grammar are the
+#: parser differential (Momot et al. 2016) the fault was made of.
 #: the number a BlockNote carries for the text before the first heading
 PREAMBLE = 0
 
@@ -151,22 +154,12 @@ def _norm(text: str) -> str:
 
 def _blocks(text: str) -> List[Tuple[int, str, str]]:
     """(number, heading, text) for the preamble and every addendum, in file
-    order — `split_addenda`'s blocks, each split again at a STRUCK heading."""
-    lines = text.split("\n")
+    order — exactly `split_addenda`'s blocks, indexed the way it indexes."""
+    lines = text.splitlines()
     adds = split_addenda(text)
     first = adds[0].start_line - 1 if adds else len(lines)
-    segments = [(PREAMBLE, "(before the first addendum)", "\n".join(lines[:first]))]
-    segments += [(a.number, a.title, a.text) for a in adds]
-    out = []
-    for number, title, body in segments:
-        part, cur = [], (number, title)
-        for ln in body.split("\n"):
-            m = STRUCK_HEAD.match(ln)
-            if m and part:
-                out.append((cur[0], cur[1], "\n".join(part)))
-                part, cur = [], (int(m.group(1)), ln.strip())
-            part.append(ln)
-        out.append((cur[0], cur[1], "\n".join(part)))
+    out = [(PREAMBLE, "(before the first addendum)", "\n".join(lines[:first]))]
+    out += [(a.number, a.title, a.text) for a in adds]
     return out
 
 
@@ -286,6 +279,17 @@ def prove_stageable(head_text: str, wt_text: str, mine: Iterable[int] = (),
             head_sections[key] -= 1
         else:
             new.append(a)
+    # F41: a heading corrected IN PLACE is not a new addendum — it keeps a
+    # vanished HEAD heading's words under the sanction mark, and is reported
+    # inside its block as a correction. Its NUMBER still counts below, so a
+    # renumbering that collides is a new duplicate, which is the point.
+    vanished = [t for (n, t), k in head_sections.items() for _ in range(k)]
+    for a in list(new):
+        hit = next((t for t in vanished
+                    if _SANCTION.search(a.title) and kept_in(t, a.title)), None)
+        if hit is not None:
+            vanished.remove(hit)
+            new.remove(a)
 
     head_nums = [a.number for a in split_addenda(head)]
     wt_nums = [a.number for a in split_addenda(wt)]

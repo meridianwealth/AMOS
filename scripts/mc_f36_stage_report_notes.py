@@ -41,6 +41,7 @@ from collections import Counter
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
+from adaptive_apex.governance import citation_check as cc          # noqa: E402
 from adaptive_apex.governance import ledger_stage as ls            # noqa: E402
 from adaptive_apex.governance.citation_check import split_addenda  # noqa: E402
 
@@ -188,13 +189,14 @@ def read_alignment(head, wt, under=()):
 
 
 def read_no_struck_split(head, wt, under):
-    """PLANT: the struck-heading split removed."""
-    saved = ls.STRUCK_HEAD
-    ls.STRUCK_HEAD = re.compile(r"(?!x)x")
+    """PLANT: the struck-heading split removed — since F41 (CL-138) that split
+    is the SHARED grammar's, so the plant restores the pre-F41 pattern there."""
+    saved = cc.ADDENDUM_HEAD
+    cc.ADDENDUM_HEAD = re.compile(r"^## Addendum (\d+)\b")
     try:
         return _by_number(ls.notes_in_existing_blocks(head, wt))
     finally:
-        ls.STRUCK_HEAD = saved
+        cc.ADDENDUM_HEAD = saved
 
 
 PLANTS = {"headings_only": lambda h, w, u: {},

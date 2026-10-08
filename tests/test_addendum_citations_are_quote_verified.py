@@ -213,7 +213,16 @@ DUPLICATED_ADDENDUM_NUMBERS = frozenset(
      # diagnosis session's planted-strategies addendum were both committed as 454
      # on 2026-09-30 (the race this ratchet exists for, lost after the check and
      # before the commit). Both are cited elsewhere; ratcheted, not renumbered.
-     454})
+     454,
+     # 316 — added 2026-10-08 (F41 / CL-138): NOT a new collision but an old
+     # one this test could not see. On 2026-09-18 `70ccc83` corrected a 315
+     # heading in place to `## Addendum ~~315~~ 316`, colliding with the
+     # charter session's own 316 (TIER B CLOSED); the heading pattern then
+     # matched neither number, so the block read as 315's body and 316
+     # counted once. The parser now reads the struck form, which is what
+     # surfaced it. Both 316s are cited (the struck one in CLAUDE.md's
+     # 2026-09-18 pointer); ratcheted, not renumbered.
+     316})
 
 
 def test_the_addendum_parser_still_parses(ledger):

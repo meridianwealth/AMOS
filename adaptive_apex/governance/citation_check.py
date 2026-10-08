@@ -100,8 +100,30 @@ from typing import Optional
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-#: The same shape `spec_scope.py` matches, deliberately.
-ADDENDUM_HEAD = re.compile(r"^## Addendum (\d+)\b")
+#: ~~The same shape `spec_scope.py` matches, deliberately.~~ — struck
+#: 2026-10-08 (F41 / CL-138): no longer the same shape. The ledger's own
+#: correction rule is to strike in place, and on 2026-09-18 a heading NUMBER
+#: was corrected that way (`70ccc83`: `## Addendum ~~315~~ 316`). The old
+#: pattern matched neither number, so that block read as the previous
+#: addendum's body and its collision with the charter session's own 316 was
+#: invisible to every duplicate check. This reads that ONE specified form —
+#: a struck number, one space, the number that replaces it — as the
+#: replacement; nothing looser. A liberal "first number after the word"
+#: reads the STRUCK number (315) in all 356 ledger commits that carry the
+#: line, which is the misreading itself (research/R-F41-struck-heading-parse.md).
+#: Replayed over all 610 ledger commits it parses every `## Addendum` line
+#: ever written. `spec_scope.py` still uses the old shape and reads only the
+#: NEWEST heading, which a legacy struck line can never be; the gate below
+#: (`malformed_headings`, and the no-growth ratchet on `struck_headings` in
+#: `tests/test_f41_struck_heading_parse.py`) is what keeps the two from
+#: meeting a form one of them cannot read.
+ADDENDUM_HEAD = re.compile(r"^## Addendum (?:~~\d+~~ )?(\d+)\b")
+
+#: Any line that LOOKS like an addendum heading, parseable or not.
+HEADING_LIKE = re.compile(r"^## Addendum\b")
+
+#: The struck-number form, both numbers captured.
+STRUCK_NUMBER = re.compile(r"^## Addendum ~~(\d+)~~ (\d+)\b")
 
 #: A backticked span naming a Python file inside this repo's code.
 CODE_PATH = re.compile(r"`([A-Za-z0-9_./-]+\.py)(?::\d+)?`")
@@ -172,6 +194,25 @@ def split_addenda(text: str) -> tuple:
         end = heads[i + 1][0] if i + 1 < len(heads) else len(lines)
         out.append(Addendum(num, title, "\n".join(lines[n:end]), n + 1))
     return tuple(out)
+
+
+def malformed_headings(text: str) -> tuple:
+    """(line number, line) for every line that LOOKS like an addendum heading
+    and that `ADDENDUM_HEAD` does not parse. Every reader skips such a line
+    silently — its block becomes the previous addendum's body — so the only
+    honest place for it to fail is a gate (RFC 9413 §5.1, "virtuous
+    intolerance"); readers keep tolerating it (RFC 1122 §1.2.2)."""
+    return tuple((n + 1, line) for n, line in enumerate(text.splitlines())
+                 if HEADING_LIKE.match(line) and not ADDENDUM_HEAD.match(line))
+
+
+def struck_headings(text: str) -> tuple:
+    """(line number, struck number, replacing number) for every heading whose
+    NUMBER was corrected in place. The other ledger parsers in this estate
+    still read the old shape, so each of these is a line they misattribute."""
+    return tuple((n + 1, int(m.group(1)), int(m.group(2)))
+                 for n, line in enumerate(text.splitlines())
+                 for m in [STRUCK_NUMBER.match(line)] if m)
 
 
 _BASENAMES: Optional[dict] = None

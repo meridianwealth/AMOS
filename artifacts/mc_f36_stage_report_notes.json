@@ -56,9 +56,7 @@
     "f36": {
      "316": 9
     },
-    "histogram": {
-     "315": 9
-    }
+    "histogram": {}
    },
    {
     "commit": "ee49e77",
@@ -70,8 +68,8 @@
     }
    }
   ],
-  "pairs": 607,
-  "pairs_with_in_block_text_and_no_new_heading": 205
+  "pairs": 610,
+  "pairs_with_in_block_text_and_no_new_heading": 206
  },
  "seed": 20261008,
  "verdict": "GREEN"
