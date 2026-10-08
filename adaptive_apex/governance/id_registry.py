@@ -935,6 +935,13 @@ CL_DISPOSITION: dict = {
     # CL-133, whose real-history leg found it
     # (research/R-F41-struck-heading-parse.md).
     "138": "CR-GOV-READINGS",
+    # F45 — the citation path test asks whether a cited file is one a clone
+    # of the tree can carry (`citation_check.path_states`), not whether it
+    # sits under a code root, so a tracked rulings-sitting script under
+    # `artifacts/` resolves (CL-145); `resolve_code_path`, which the done
+    # index credits by, is unchanged. Attaches to L10 beside CL-138, in the
+    # same file (research/R-F45-citation-artifacts-path.md).
+    "145": "CR-GOV-READINGS",
     # F33 — ONE cross-asset panel (CL-130). The loop read a producer-less proxy
     # CSV whose units broke the estimator's own contract (DISLOCATION on 33.1%
     # of held-out days; `together` dead at 0.487..0.501). `PANEL-I1`, the

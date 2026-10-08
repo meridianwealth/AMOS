@@ -50,8 +50,25 @@ if str(REPO_ROOT) not in sys.path:                             # pragma: no cove
     sys.path.insert(0, str(REPO_ROOT))
 
 from adaptive_apex.governance.citation_check import (           # noqa: E402
-    audit_all, ledger_text, newest, split_addenda, unresolvable_paths, verify,
+    audit_all, ledger_text, newest, path_states, split_addenda,
+    unresolvable_paths, verify,
 )
+
+
+def _show_states(addendum) -> None:
+    """F45 / CL-145: say WHY each non-code span resolves or does not."""
+    for ps in path_states(addendum.text):
+        if ps.state == "CODE":
+            continue
+        why = {
+            "EVIDENCE": "tracked, outside the code roots",
+            "UNTRACKED": "on disk, NOT YET IN GIT - commit it with the addendum",
+            "IGNORED": "git-ignored - it can never enter the tree",
+            "AMBIGUOUS": "names " + ", ".join(ps.candidates),
+            "MISSING": "no such file in this repo",
+            "UNJUDGED": "on disk, but git could not judge it",
+        }.get(ps.state, ps.state)
+        print(f"      {ps.state:9s} {ps.token}  ({why})")
 
 
 def _show(addendum, verdict) -> None:
@@ -60,13 +77,15 @@ def _show(addendum, verdict) -> None:
     if verdict.state == "EXEMPT":
         print("  names no code file, so it asserts nothing about the code.")
         print("  Exemption is by content, never by a list.")
+        _show_states(addendum)
         return
     print(f"  code files named ({len(verdict.paths_named)}):")
     for rel in verdict.paths_named:
         print(f"      {rel}")
     bad = unresolvable_paths(addendum.text)
     if bad:
-        print(f"  CITES FILES THAT DO NOT EXIST: {', '.join(bad)}")
+        print(f"  CITES FILES A CLONE CANNOT CARRY: {', '.join(bad)}")
+    _show_states(addendum)
     print(f"  quoted spans considered: {verdict.quotes_considered}")
     if verdict.verified:
         print(f"  VERIFIED ({len(verdict.verified)}):")

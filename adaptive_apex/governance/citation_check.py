@@ -232,9 +232,21 @@ def _basename_map(repo_root: Path) -> dict:
     Being stricter than the estate's own convention makes the check wrong
     about correct behaviour, and a check that is wrong in that direction
     gets muted.
+
+    *Corrected 2026-10-08 (F45 / CL-145):* the cache is now keyed by the
+    root it was built from. It was one global, so a call with any other
+    `repo_root` was answered from whichever tree was scanned first — the
+    parameter was accepted and ignored for every bare basename. No caller
+    in the estate passes another root today (searched: `done_index.py` and
+    this module only), so nothing it returned for `REPO_ROOT` changes; the
+    F45 gate builds its worlds in temporary trees and would have read the
+    wrong one.
     """
     global _BASENAMES
+    key = Path(repo_root).resolve()
     if _BASENAMES is None:
+        _BASENAMES = {}
+    if key not in _BASENAMES:
         out: dict = {}
         for root in CODE_ROOTS:
             for f in (repo_root / root).rglob("*.py"):
@@ -242,8 +254,8 @@ def _basename_map(repo_root: Path) -> dict:
                     continue
                 out.setdefault(f.name, []).append(
                     f.relative_to(repo_root).as_posix())
-        _BASENAMES = out
-    return _BASENAMES
+        _BASENAMES[key] = out
+    return _BASENAMES[key]
 
 
 def resolve_code_path(tok: str, repo_root: Optional[Path] = None):
@@ -285,16 +297,153 @@ def _code_paths(text: str, repo_root: Path) -> tuple:
     return tuple(dict.fromkeys(out))
 
 
+#: What a cited `.py` span resolves to (F45 / CL-145). The first three name a
+#: file a clone of this tree can carry; the rest are why a span names none.
+CODE = "CODE"              # a file under a code root (`resolve_code_path`)
+EVIDENCE = "EVIDENCE"      # a repo-relative file outside the code roots, in git
+UNTRACKED = "UNTRACKED"    # on disk, not ignored, not yet in git: commit it WITH the addendum
+IGNORED = "IGNORED"        # on disk and git-ignored: it can never enter the tree
+AMBIGUOUS = "AMBIGUOUS"    # a bare basename matching two or more code files
+MISSING = "MISSING"        # no such file under this repo
+UNJUDGED = "UNJUDGED"      # on disk, but git could not say whether it is ignored
+
+#: The states that RESOLVE. UNTRACKED is among them on purpose: the check runs
+#: before the commit, while a new file is untracked by construction, and the
+#: estate's code-root files have always resolved on disk (see `path_states`).
+RESOLVING = frozenset({CODE, EVIDENCE, UNTRACKED})
+
+
+@dataclass(frozen=True)
+class PathState:
+    token: str
+    state: str
+    rel: Optional[str]         # the repo-relative file, where one was found
+    candidates: tuple = ()     # AMBIGUOUS: every code file with the name
+
+    @property
+    def resolves(self) -> bool:
+        return self.state in RESOLVING
+
+
+def _git_lines(root: Path, *args: str, stdin: str = "") -> Optional[list]:
+    """stdout lines of one git call in `root`, or None when git cannot answer.
+
+    `check-ignore` exits 1 when NOTHING is ignored — an answer, not a failure;
+    only 128 (or no git) is a failure.
+
+    **BYTES, NOT TEXT, ON PURPOSE.** In text mode on Windows every `\n`
+    written to stdin becomes `\r\n`, so git read each path but the last
+    with a trailing `\r`, matched no ignore rule, and the check passed
+    every ignored file it was given in a batch. Found by this module's own
+    test on its first run (F45), not by reading.
+    """
+    import subprocess
+    try:
+        p = subprocess.run(["git", "-C", str(root), *args],
+                           input=stdin.encode("utf-8"), capture_output=True)
+    except OSError:                                            # pragma: no cover
+        return None
+    if p.returncode not in (0, 1):
+        return None
+    out = p.stdout.decode("utf-8", errors="replace")
+    return [ln.rstrip("\r") for ln in out.split("\n") if ln.rstrip("\r")]
+
+
+def _evidence_rel(tok: str, root: Path) -> Optional[str]:
+    """`tok` as a repo-relative file on disk, never one outside the repo."""
+    if "/" not in tok:
+        return None
+    f = (root / tok)
+    try:
+        rel = f.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return None                    # `../` escapes the repo: not ours
+    return rel if f.is_file() else None
+
+
+def path_states(text: str, repo_root: Optional[Path] = None) -> tuple:
+    """One `PathState` per distinct backticked `.py` span, in text order.
+
+    **THE QUESTION, AND WHY IT IS NOT `resolve_code_path`'s.** That resolver
+    answers *"which CODE file is this?"* — its scope is the code roots, and
+    `done_index.py` credits a row by it, so it stays exactly as it is. This
+    answers *"does this citation name a file a clone of the tree can carry?"*,
+    which is what the newest-addendum path test asks. Before F45 the second
+    question was answered with the first function, so a tracked break-test
+    under `artifacts/` read as MISSING (CL-145: addenda 620, 642 and 643, six
+    ledger commits in all, replayed against each commit's own tree).
+
+    **THE CRITERION, RECONCILED (research/R-F45-citation-artifacts-path.md).**
+    The reference-rot literature (Klein et al. 2014; Zittrain, Albert &
+    Lessig 2014, A) says a citation survives only if the cited material is
+    PRESERVED where every reader can reach it — here, in git. Sadowski et al.
+    2018 (B+, the opposing source) says a check that BLOCKS must refuse no
+    correct work, and a newly written file is untracked until its commit. So
+    the blocking line is *a file git would carry* — on disk and not ignored —
+    and UNTRACKED is named, not refused: `tools/verify_citations.py` prints it
+    as "commit it with the addendum". An IGNORED file is refused: it is on
+    this machine's disk and in no clone, ever (Collberg et al.'s lost-laptop
+    case). Measured 2026-10-08 on the live ledger: of 944 cited code files,
+    0 ignored and 0 untracked, so the IGNORED rule refuses no citation that
+    passed before.
+
+    A bare basename resolves only among the code roots, as before: an
+    evidence file is cited by its repo-relative path, which is how every
+    rulings sitting already cites its script.
+    """
+    root = repo_root or REPO_ROOT
+    out = []
+    pending = []                       # (index, rel) awaiting the ignore check
+    for tok in dict.fromkeys(CODE_PATH.findall(text)):
+        rel = resolve_code_path(tok, root)
+        if rel is not None:
+            out.append(PathState(tok, CODE, rel))
+            pending.append((len(out) - 1, rel))
+            continue
+        if "/" not in tok:
+            hits = tuple(_basename_map(root).get(tok, []))
+            state = AMBIGUOUS if len(hits) > 1 else MISSING
+            out.append(PathState(tok, state, None, hits if len(hits) > 1 else ()))
+            continue
+        rel = _evidence_rel(tok, root)
+        if rel is None:
+            out.append(PathState(tok, MISSING, None))
+            continue
+        out.append(PathState(tok, EVIDENCE, rel))
+        pending.append((len(out) - 1, rel))
+    if pending:
+        rels = sorted({rel for _, rel in pending})
+        ignored = _git_lines(root, "check-ignore", "--stdin", stdin="\n".join(rels))
+        tracked = _git_lines(root, "ls-files", "--", *rels)
+        for i, rel in pending:
+            ps = out[i]
+            if ignored is None or tracked is None:
+                # A code-root file keeps the on-disk answer it always had;
+                # an evidence file is not vouched for without git.
+                if ps.state != CODE:
+                    out[i] = PathState(ps.token, UNJUDGED, rel)
+            elif rel in ignored:
+                out[i] = PathState(ps.token, IGNORED, rel)
+            elif rel not in tracked and ps.state == EVIDENCE:
+                out[i] = PathState(ps.token, UNTRACKED, rel)
+    return tuple(out)
+
+
 def unresolvable_paths(text: str, repo_root: Optional[Path] = None) -> tuple:
-    """Backticked `.py` spans naming no file that exists.
+    """Backticked `.py` spans naming no file a clone of this tree can carry.
 
     Kept separate from `_code_paths` deliberately: a citation to a file that
     does not exist is a defect of its own, and it must not be able to make an
     addendum read as EXEMPT.
+
+    ~~"naming no file that exists"~~ — the old first line, struck 2026-10-08
+    (F45 / CL-145): it said that and returned every span `resolve_code_path`
+    could not place among the CODE ROOTS, so a tracked script under
+    `artifacts/` read as missing, and so did a basename naming two code
+    files. `path_states` says which of those each span is.
     """
-    root = repo_root or REPO_ROOT
-    return tuple(tok for tok in dict.fromkeys(CODE_PATH.findall(text))
-                 if resolve_code_path(tok, root) is None)
+    return tuple(ps.token for ps in path_states(text, repo_root)
+                 if not ps.resolves)
 
 
 def _quotes(text: str) -> tuple:
