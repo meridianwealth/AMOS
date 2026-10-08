@@ -79288,3 +79288,58 @@ way this rule does not close (e.g. the grid or the rule changed between reads).
 
 RULINGS: one ruled by Hussain in session — CL-140 (a): first read is the verdict of record; a retake cannot turn a fail into a pass; re-reads not added to effective_trials; the holdout note shows the real count ("adopt"). CL-140 (b), the embargo between successive reads, still owed. None self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum); `artifacts/rulings_sitting_2026-10-08/cl140_reread_sim.py` (the break-test); vault `05-build/open-items.md` (CL-140's row, its own line only).
+
+## Addendum 643 — CL-140 (b): a PASSED cell is never re-judged on held-out data — its later life is forward monitoring; a FAILED cell may be retried only on a MinTRL-sized block of genuinely new data behind one maximum holding period of embargo, and each retry counts as a trial — ruled by Hussain in session after a break-test (2026-10-08)
+
+**Rulings sitting, 2026-10-08, in session; no ticket — this addendum is the record.** CL-140 (b) asked whether
+R-CL-17's embargo applies between a cell's successive judgements. (a) was ruled in addendum 642: the first
+read is the verdict of record and a retake cannot turn a fail into a pass on the same held-out data.
+
+**Measured (2026-10-08, `data/loop_state/bg_passes.jsonl` + `bg_failures.jsonl`):** 2,255 re-reads; median gap
+between a cell's successive reads **2 days**; 1,296 within 3 days, 1,765 within 7, 13 over 30. The re-reads see
+almost no new data.
+
+**How the recommendation was reached, and reversed.** The session first recommended applying R-CL-17/18
+between reads (re-judge only after a MinTRL-sized block plus an embargo). Asked whether it was inspired or
+researched, it answered *"partly researched"*; Hussain directed: *"do proper research and breaktesting and then
+provide a final recommendation"*. The break-test overturned the first form.
+
+**Break-test** (`artifacts/rulings_sitting_2026-10-08/cl140b_reread_policy_sim.py`, seed 20261008, grade D):
+1,500 worlds per kind, positions held 5 bars (overlapping, MA(4) returns), 750 bars after the verdict read.
+Share of edges KEPT / lucky passes CAUGHT:
+
+    policy after a pass              true Sharpe 1.0   weak 0.5   lucky null caught   decayed caught after death
+    A re-judge daily (today)              0.01            0.00          1.00               0.40
+    B re-judge on fresh block+embargo     0.14            0.08          0.94               0.89
+    C never re-judge                      1.00            1.00          0.00               0.00
+    D anytime-valid CS vs SESOI 0.25      0.99            0.99          0.02               0.01
+    E Wald SPRT (s1 0.5 / 1.0)            1.00            1.00          0.00 / 0.01        0.00 / 0.01
+    PLANT: SPRT ignoring the hold overlap -> true edges kept 0.89 (RED: the overlap, the embargo's reason, matters)
+
+Re-judging a pass at the full pass bar destroys real edges (a 250-bar window cannot re-confirm a Sharpe-1
+edge), and no policy separates a lucky pass from a real one inside three years at these effect sizes — that
+is the forward stage's long job, not the judge's. From addendum 642's simulation: a FAILED cell retried on
+fresh windows inflates a null's false pass 0.05 → 0.155 at three tries, so a retry is a counted trial.
+
+**Sources.** Wald's SPRT (introduced by Abraham Wald, *"later proven to be optimal by Wald and Jacob
+Wolfowitz"*; boundaries a ≈ log(β/(1−α)), b ≈ log((1−β)/α); grade A, read at a reference summary, the
+forward e-process of addendum 510 being of this family). Bergmeir, Hyndman & Koo 2018, *A Note on the Validity
+of Cross-Validation for Evaluating Autoregressive Time Series Prediction* (grade A, read in full text — the
+OPPOSING source): K-fold CV without gaps *"is possible as long as the models considered have uncorrelated
+errors"*, and *"In the case of correlated errors, the CV procedure will be biased"* — strategy returns from
+overlapping holds are serially correlated, so the embargo stands for this estate. Lopez de Prado's purging and
+embargo chapter (B) CITED AND NOT QUOTED. Limit: the session's own simulation, one hold length, Gaussian MA.
+
+**Put to him** (high level, as the session's): *"Once a strategy passes, the live track record decides its
+fate, not re-sitting the exam. A failed strategy can only resit when there's genuinely new material, and each
+resit counts."* His answer, verbatim: **"adopt"**.
+
+**What it asks of engineering:** (1) a cell whose verdict of record is PASSED is not re-judged on held-out data;
+its later life is the forward stage's monitoring; (2) a FAILED cell is re-judged only once its held-out window
+has rolled forward by a MinTRL-sized block of new bars, with one maximum holding period of embargo at the seam
+(R-CL-18 and R-CL-17 applied between reads); (3) each such retry is registered and counted as a trial. With
+addendum 642, CL-140's two rulings are given. What re-opens it: forward monitoring found unable to act on a
+pass the judge would have revoked.
+
+RULINGS: one ruled by Hussain in session — CL-140 (b): passes are not re-judged on held-out data (forward monitoring owns them); failed cells retry only on a MinTRL-sized new block behind a one-maximum-holding-period embargo, each retry a counted trial ("adopt"). CL-140's rulings are complete. None self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum); `artifacts/rulings_sitting_2026-10-08/cl140b_reread_policy_sim.py` (the break-test); vault `05-build/open-items.md` (CL-140's row, its own line only).
