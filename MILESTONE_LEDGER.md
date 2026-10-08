@@ -63874,6 +63874,8 @@ and "the finder's NONE lead (512, finding 4)" read the finder's addendum as 512 
 (renumbered at commit because the charter session had advanced the ledger meanwhile); the table row
 "CL-21 (529)" in the same addendum is right. Nothing else changes.
 
+*Dated note 2026-10-08 under addendum 530 — the live-edge monitor's correlation, RETRACTED by the F42 fold (CL-139, addendum 644).* This block's ~~"ρ 0.3, which reproduces CL-18's four effective bets of sixteen"~~ is wrong three ways, each measured: ρ 0.3 at N 16 gives PR 6.81, not ~4 (addendum 640); CL-18 is one instrument's 16 families, not the live book (scope); and a pooled series depends on the matrix only through its MEAN PAIRWISE correlation (statistic). The live book — the nine HOLDING_AT_T1 strategies `held_book` replays — reads **ρ̄ 0.051, band 0.038–0.070**. Re-scored there: at the book's N (9) a weak book flags 8.8% (7.0% at the old 0.3); at N 60, 15.2% where this block reads 4–9%, against 39.2% independent. **This block's conclusion stands** — no pooled live monitor has power yet, and breadth binds evidence — but at today's N it is N itself that binds, and the N=60 figure understated the real book's power by about 2×. The text above is left as written; this note is the correction. `scripts/mc_live_edge_monitor.py`, `artifacts/mc_live_edge_monitor_f42.json`.
+
 ## Addendum 531 — **`X16 M14-38`'s deferred choice is SETTLED, and the answer is that the CHEAP ROUTE CANNOT WORK**: the obvious derivation was built, and the suite proved it would make **A4 and A5 unreachable in every environment** — Stages 3 and 4 add no environments, so the highest environment ceiling anywhere is A3. Reverted; the refutation is pinned so nobody builds it again. **And `X15 GOV-37b` is ruled on evidence the row already contained** (2026-10-03)
 
 Continues the session of addenda 471 through 528.
@@ -79371,3 +79373,425 @@ pass the judge would have revoked.
 
 RULINGS: one ruled by Hussain in session — CL-140 (b): passes are not re-judged on held-out data (forward monitoring owns them); failed cells retry only on a MinTRL-sized new block behind a one-maximum-holding-period embargo, each retry a counted trial ("adopt"). CL-140's rulings are complete. None self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum); `artifacts/rulings_sitting_2026-10-08/cl140b_reread_policy_sim.py` (the break-test); vault `05-build/open-items.md` (CL-140's row, its own line only).
+
+## Addendum 644 — F42 `SIM-CALIBRATION-UNCHECKED` (CL-139) folded, attached to `L29 CR-EVIDENCE-IN-TREE`: the live-edge monitor's correlation is now MEASURED on the live book every run, never asserted — and the row's own remedy was refuted twice, by SCOPE and by STATISTIC: **the live book reads rho_bar 0.051 (band 0.038–0.070), a sixth of the asserted 0.3 and on the opposite side of the row's 0.386–0.445**. The verdict the old figure carried does not move (2026-10-08)
+
+**The gap (R3), named before the build.** `scripts/mc_live_edge_monitor.py` ran its pooled book at rho 0.3 on the stated ground that rho 0.3 reproduces CL-18's four effective bets of sixteen, and nothing in the tree checked a simulation's calibration constant against the measurement it cites. CL-139 (logged by the F24 fold, addendum 640) found the number wrong — it gives PR 6.81 — and proposed 0.386–0.445, the equicorrelation that reproduces CL-18's PRs.
+
+**Station 1 — the row's remedy refuted, measured.** CL-18 measures 16 effect families on ONE instrument; the monitor pools the LIVE book — the 9 strategies T2 reports HOLDING_AT_T1 that `adaptive_apex/research/held_book.py` can replay, 7 instruments in two asset classes. And the pooled series is the equal-weight mean, whose variance depends on the correlation matrix only through its MEAN PAIRWISE correlation, (1+(N−1)rho_bar)/N — an identity, verified on the live book to 5.6e-17. So a PR-matched rho is the wrong statistic however well it matches PR (on `scripts/mc_breadth_rulings.py`'s clustered book: 0.445 PR-matched against 0.4125 mean). Measured through `held_book`'s own frozen-param, net-of-cost replay: **rho_bar 0.0506, 95% block-bootstrap band [0.0377, 0.0697]**, robust at blocks 5/21/63; PR 7.78 and ENB 8.30 of 9 reported beside it (R-F24-1 not re-opened: mean rho is the pool-variance statistic, not a breadth statistic); the same statistic on CL-18's scope (AMD's 16 families) reads 0.361. The row's stated direction — the old figure an OPTIMISTIC bound — is the reverse of the truth for the live book.
+
+**The opposing source, tested on our data.** Longin & Solnik 2001 (A): *"Correlation increases in bear markets, but not in bull markets."* Split by an EXOGENOUS regime (SPY below its own 200-day mean, past prices only — never the book's own volatility, which Forbes & Rigobon 2002, A, show biases correlation upward): **0.037 in the bear regime against 0.066 outside** — absent in this book. Sargent 2005 (A) supplies the scope rule: validity holds *"over the domain of the model's intended applicability"*.
+
+**What was built.** `adaptive_apex/research/sim_calibration.py`: alignment by DATE across calendars, the pool statistic and its identity, a seeded circular block-bootstrap band, an exogenous regime split, and `check_claim`, which reads a calibration AGREE only when it is stated in the pool statistic, about the book simulated, inside the measured band — otherwise DISAGREE or OUT_OF_SCOPE, named. It reuses `family_collinearity` for the matrix, PR, ENB and the PR restatement and `held_book` for the replay; it duplicates neither. The gate now calibrates on every run; the old claim survives in its docstring only struck — *"which rho 0.3 at N 16 reproduces"* — and the pre-F42 artifact is left frozen; the new run writes `artifacts/mc_live_edge_monitor_f42.json`. **What it does that the check does not require:** the calibration is re-taken from the book as it stands, so it goes stale visibly with the book; and the generator's OWN output is checked against the band (I2, Sargent's operational validity).
+
+**Break test.** Gate (R24, conforms; it had no declaration before): **GREEN — 6 invariants hold; 4 of 4 plants ran and read RED** on seed 20261003 and on a fresh seed 20261008; two runs byte-identical (`--twice`). The plants: the retracted claim as stated; the PR-matched rho relabelled as the pool statistic; CL-18's scope offered for this book; a generator loading its factor on rho instead of sqrt(rho) (realises 0.0035). My own first plants passed on a LABEL comparison alone — the error originally travelled under a false label — so each value-carrying plant now must ALSO go RED with the wrong value relabelled as the book's, and a test pins that a right value under a wrong label alone reads AGREE. I2's own false-RED rate: 0 of 300 seeds. A test also caught an unstruck quote of the old claim in my own docstring.
+
+**The verdict, re-scored.** At the book's N (9) and the measured rho, WEAK / MIXED flag 8.8% / 8.0% in two years; at the retracted 0.3, 7.0% / 5.2%; independent, 8.5% / 11.2%. At N=60: measured 15.2% / 12.8%, retracted 7.5% / 6.2%, independent 39.2% / 30.2%. **Addendum 530's conclusion stands — no pooled live monitor has power yet — but for a different reason at today's N: N itself binds (effective pool 6.4 of 9); correlation binds only past N ≈ 1/rho_bar ≈ 20.** Its N=60 figure understated the real book's power by about 2×. Measured and left alone, verdict-neutral: the DEAD-world decay leg reads 1–3% at every rho (starting at the true change point lifts it only to 6–8%), and the pooled sigma is read from bars it then bets on (NULL 4.8% vs 3.5% oracle at N=60, ~1.6 se). Research note `research/R-F42-sim-calibration.md` (three legs, an Agreement line).
+
+**Found and handed off.** BH-ISUS-001 is HOLDING_AT_T1 but `held_book` excludes it — *"no cached series for 'ISUS'"* — while `t0_parity` declares SPY.US as its series; -10 reproduced it and logged it through the door as **CL-147** (cluster F47-HELD-BOOK-SERIES-KEY). Not fixed here; the gate carries it as a labelled sensitivity (rho_bar 0.072, band 0.060–0.087) and sweeps the larger reading.
+
+**Fold.** `"139": "CR-EVIDENCE-IN-TREE"` and `"139"` in `FOLDED_CL_IDS`. `UNFOLDED_CL_BASELINE` NOT written by this act. Measured with `build_index()` after the disposition landed: 142 active, 79 disposed, 63 undeclared (= the literal then) — this fold's −1 cancelled by CL-146. Then CL-147 landed (143 / 79 / 64), and -10, whose logging act caused that RED, raised the literal 63 → 64 with its own measurement in the comment (63 + 2 − 1, counting this fold's −1); the two measurements agree, and this session held the literal untouched by agreement. A dated note under addendum 530 retracts its "ρ 0.3, which reproduces CL-18's four effective bets of sixteen".
+
+RULINGS: three SELF-RESOLVED under the delegation of 2026-10-01 (addendum 477), each reversible in one line — R-F42-1 a pooled-P&L simulation's correlation is calibrated in MEAN PAIRWISE CORRELATION, never a PR-matched equicorrelation, PR and ENB beside it; R-F42-2 the calibration's scope is the book the simulation models, measured every run, any other scope a labelled counterfactual only; R-F42-3 "agrees" means inside the 95% circular block-bootstrap band (block 21, 400 draws, seeded), robust at 5 and 63. None ruled by Hussain; none re-opened.
+FILES: `adaptive_apex/research/sim_calibration.py` (new), `scripts/mc_live_edge_monitor.py`, `tests/test_f42_sim_calibration.py` (new, 19), `research/R-F42-sim-calibration.md` (new), `artifacts/mc_live_edge_monitor_f42.json` (new; `artifacts/mc_live_edge_monitor.json` left frozen), `adaptive_apex/governance/id_registry.py` (the "139" key only), `tests/test_one_register.py` (the "139" line and its measurement comment only), vault `05-build/open-items.md` (CL-139's own row only), `MILESTONE_LEDGER.md` (this addendum and one dated note under addendum 530).
+
+*Dated note 2026-10-08, same day, under addendum 644 — THE SUITE, and what each red is.* **Baseline (started before any F42 file existed): 7,632 collected — 7,599 passed, 8 skipped, 19 failed, 6 errors.** It overlapped the 14:11 re-render of the vault register logged as CL-146, which is consistent with its fault-intake, id-namespace and done-index reds; none of those recurs in the final run. **Final (run after this addendum was appended): 7,695 collected — 7,676 passed, 8 skipped, 11 failed, 0 errors.** Of the +63 collected, 19 are this act's (`tests/test_f42_sim_calibration.py`); the rest are peers' landings in the window (addenda 645–648). Every final red attributed by standalone re-run — **none is this act's**: the four long-standing reds the L10 handover names (the duplicate test names only 535; the fx cost block; the opportunity replay; the duplicate-orders store); the two unfolded-ratchet tests and the benchmark class map, which read CL-148 mid-landing and PASS standalone once its literal and class landed; R-COV-18's ruling-register conformance, another session's (it read red in addendum 641's run too); and three `register_order` tests naming row L31 (CL-142, addendum 648, -10's), whose generated Order cell had not yet been rewritten — reported to -10, not touched. This act's 19 tests, `tests/test_family_collinearity.py`'s 26, the R24 two-way and note-legs checks, and the register's 18 pass standalone. Also written by this act and missing from the FILES line above: `CLAUDE.md` (one dated pointer, appended; its stale-claims test passes). NOTHING IS COMMITTED: the user did not ask for a commit, so every F42 file is on disk and uncommitted.
+
+## Addendum 645 — F45 `CITATION-ARTIFACTS-PATH` (CL-145) fixed as its own CHECK-repair act, attached to L10 `CR-GOV-READINGS`: the citation path test now asks whether a cited file is one **a clone of the tree can carry**, not whether it sits under a code root — so a rulings sitting's tracked break-test resolves, a git-ignored file is refused, and a basename naming two files says so. Both obvious fixes were refuted in simulation, each in its own direction, and the commit-time half is logged as CL-148, not built (2026-10-08)
+
+**The gap (R3), named before the build.** `adaptive_apex/governance/citation_check.py` `unresolvable_paths` documented itself as returning spans naming no file that exists, and returned every span `resolve_code_path` could not place among the CODE ROOTS. That resolver's scope is right for its other consumer, `adaptive_apex/governance/done_index.py`, which credits register rows by it; borrowing it for "does this file exist?" was the defect. So the newest-addendum path test refused `artifacts/rulings_sitting_2026-10-08/cl140b_reread_policy_sim.py`, which is tracked. CL-145 was diagnosed by -10 and logged by the F41 session (dated addition under addendum 641).
+
+**Station 1 — re-measured, and wider than the row.** Replayed over all 616 ledger commits, with existence judged against EACH COMMIT'S OWN TREE: the instance turned the newest-addendum test RED in **6 commits** (620 ×1, 642 ×1, 643 ×4) and nowhere else. The same false docstring also covered a bare basename naming TWO code files — base dot py in addendum 43 names four — read as missing in 18 commits. And `_basename_map` cached one global, so a call with any other root was answered from the first tree scanned: latent (no caller passes another root), fixed, behaviour for the repo unchanged. The cluster note's remedy, "asks whether the file EXISTS (tracked)", is two readings in one parenthesis, and the break test refutes each one alone.
+
+**Research** (`research/R-F45-citation-artifacts-path.md`, three legs and an Agreement line): Klein et al. 2014 (PLOS ONE, A) and Zittrain, Albert & Lessig 2014 (A) — a citation survives only if the cited material is preserved in a shared archive, at the act of citation; Collberg, Proebsting & Warren 2015 (B, the authors' own report) — code "on one machine's disk" is how it was lost; Sandve et al. 2013 (A) — version-control every script. **The opposing source,** Sadowski et al. 2018 (CACM, B: Google's own data on Google's own tools): a blocking check must *"never stop the build for correct code"*, and the newest-addendum test runs BEFORE the commit, when a new file is untracked by construction.
+
+**What was built — the reconciled rule.** `path_states` reads each cited `.py` span as CODE, EVIDENCE (tracked, outside the code roots), UNTRACKED, IGNORED, AMBIGUOUS (with every candidate), MISSING (including a `../` escape) or UNJUDGED (git could not answer), and answers *"does this citation name a file a clone of the tree can carry?"*. The test BLOCKS on a file git would carry — in the repo, on disk, not ignored, exactly one — and UNTRACKED resolves and is NAMED: `tools/verify_citations.py` now prints every non-code span's state and says "commit it with the addendum". `unresolvable_paths` is now the refusing states of `path_states`; its old first line is struck in its own docstring. `resolve_code_path`, `_code_paths` and the done index are untouched. **What it does that the check does not require:** it refuses an IGNORED file, which no commit can fix (the narrow fix would have passed it); it names an ambiguous basename's candidates instead of calling them missing; and it says, per span, why.
+
+**Blast radius, derived from data:** of 944 distinct code files cited across the live ledger, **0 git-ignored and 0 untracked**, so the new refusal refuses nothing that resolved before; the replay turns exactly 6 commits RED → GREEN and none the other way.
+
+**Break test.** Gate `scripts/mc_f45_citation_paths.py` (R24, conforms): 300 fresh git repositories per run, nine kinds of citation, truth from construction. **GREEN — 0 errors in 2,426 citations** on the fixed seed and 0 in 2,457 on a fresh one; two runs byte-identical. Plants RED: the pre-F45 rule **538** false refusals (all tracked evidence and untracked files); "the file exists" **262** false passes (every ignored file); "tracked or refused" **274** false refusals (every not-yet-added file). The history replay is `scripts/measure_f45_citation_history.py`, output `artifacts/measure_f45_citation_history.txt`. Tests `tests/test_f45_citation_artifacts_path.py`: 8.
+
+**Defects in my own work, found by running it.** (1) The first ignore check wrote git's stdin in TEXT mode; on Windows each newline became CRLF, git read every path but the last with a trailing carriage return, and **every ignored file in a batch passed**. Found by the new tests' first run; `_git_lines` writes bytes. My first blast-radius figure (0 of 944 ignored) used the same call and read zero for the wrong reason — re-measured on bytes, still 0. (2) A docstring edit left `citation_check.py` with a SyntaxError for about a minute around 14:00; the F44 session's replay read HEAD through a shim and was unaffected, but this act's own baseline suite was running and may have collected through it (dated note below).
+
+**What it does NOT close — logged, not built.** A commit can still carry an addendum whose UNTRACKED evidence it leaves behind: the suite cannot refuse that without refusing correct work, and the ledger's commit path, `adaptive_apex/governance/ledger_stage.py`, never reads citations. On history, 102 cited spans named a file absent from their commit; 80 landed later, 22 never. Logged through the door as **CL-148** (class K01, new cluster `F48-CITED-EVIDENCE-UNSTAGED`, OPEN). It is another act's module, so R3 keeps it out of this one.
+
+**Fold.** `"145": "CR-GOV-READINGS"` in `adaptive_apex/governance/id_registry.py` and `"145"` in `FOLDED_CL_IDS` in `tests/test_one_register.py`. **`UNFOLDED_CL_BASELINE` is NOT moved:** measured with `build_index()` and the test's own filter, with every session's dispositions on disk, **144 active, 80 disposed, 64 undeclared, max id 148** — this act's fold (−1) and its own CL-148 (+1) cancel, and the literal already reads 64. Recorded in a comment, the L28 precedent. CL-145's vault row: its own line only. Coordinated with -10, -29, -a1, -f2 and -86 before writing; -86 has been told the measured literal.
+
+**Concurrency, recorded.** At 14:11:03 an external table formatter re-rendered the vault register (logged by its own session as CL-146); -10 restored it cell by cell from the HEAD blob before this act wrote the vault. Not this act's, and it touched none of this act's cells.
+
+RULINGS: none taken. One engineering reading surfaced, not a ruling: the blocking line is "a file git would carry" and UNTRACKED is advisory, reconciling the reference-rot sources (A) with the opposing false-refusal source (B); revert by making `RESOLVING` exclude UNTRACKED.
+FILES: `adaptive_apex/governance/citation_check.py`, `tools/verify_citations.py`, `tests/test_f45_citation_artifacts_path.py`, `scripts/mc_f45_citation_paths.py`, `scripts/measure_f45_citation_history.py`, `research/R-F45-citation-artifacts-path.md`, `artifacts/mc_f45_citation_paths.json`, `artifacts/measure_f45_citation_history.txt`, `adaptive_apex/governance/id_registry.py` (the "145" key only), `tests/test_one_register.py` (the "145" line and its comment only); from the intake door for CL-148: vault `05-build/open-items.md` (CL-148's row; CL-145's own line), `adaptive_apex/health/benchmark.py` (the CL-148 class only), `tools/fold_clusters.py` (the F48 cluster only).
+
+## Addendum 646 — F39 `SHUFFLE-PLANT-BAR` (CL-136) fixed as its own CHECK-repair act, attached to L14 `CR-CHECK-CAN-ANSWER` beside CL-118 and CL-134: the decay gate's `shuffle-truth` plant is now judged against the CLOSED-FORM permutation null over 2,000 shuffles, not one shuffle against a bar a correct harness clears **30.3%** of the time — and **the row's own first remedy was break-tested and REFUTED: a calibrated one-shuffle bar is blind to a skipped shuffle**. Re-read under the right null, addendum 510's "0.05 beyond what a shuffle produces" does not survive: **no decay predictor separates at 5%, raw or family-wise** (2026-10-08)
+
+**The gap (R3), named before the build.** `scripts/mc_decay_predictors.py`'s plant shuffled the truth labels ONCE (`score_plants`' `np.random.default_rng(3)`) and called the harness broken when the largest |AUC − 0.5| of seven predictors reached 0.12. A correct harness clears that bar a third of the time, so neither verdict was evidence; and addendum 510 also read that one draw INFERENTIALLY. What the system does today in its absence: it reports a harness verdict that is a property of one random draw, and a published inferential bound taken off the same draw. What the build does that the check does not require: an inferential reading under the right exchangeability, and a joint test no row asked for.
+
+**Station 1 — re-measured; the row's figures hold, two of its premises do not, and one finding it did not state.** 10,000 shuffles per store, replicating `score_plants` exactly: the legacy rule fails a correct harness **30.4%** (2026-10-02 store) / **30.7%** (CL-134 store) against the row's 31.9% at 1,000; median largest deviation 0.100 / 0.101 against 0.103. (i) The row reasons at a FIXED 58/22, but the plant shuffles all 204 labels before the dev-Sharpe filter, so the shuffled bad count among the 80 is 18–46 (mean 33.8) and the null sd per AUC is 0.066, not 0.073. (ii) Dev Sharpe and its t give IDENTICAL AUCs on the plants (n_dev is constant), so the family is **six** predictors, not seven. (iii) **The 80 good cells come from 42 symbols** (21 carry two cells, five carry four) and the truth label is per symbol, so a cell-level permutation is the wrong unit for any inferential reading. Nothing in code consumes the plant's verdict or 510's AUC reading (searched `adaptive_apex/`, `scripts/`, `tools/`), so CL-128's conditional trigger does not hold.
+
+**Research** (`research/R-CL136-shuffle-plant-bar.md`, three legs and an Agreement line; every source read from source except Westfall & Young 1993 and Lehmann, CITED AND NOT QUOTED): Phipson & Smyth 2010, Hemerik & Goeman 2018, Ojala & Garriga 2010, Dudoit, Shaffer & Boldrick 2003, Gandy 2009, Lipsitch et al. 2010, Morris et al. 2019, and the tie-corrected null variance via Scholz eq. (1) (all A). **Against, read:** Kapoor & Narayanan 2023 (A) — leakage frozen into predictors passes a label shuffle, and non-exchangeable cells make the inferential null anti-conservative while the control still passes; Ge, Dudoit & Speed 2003 (A) — max-T needs identically distributed statistics; Westfall & Troendle 2008 (A). Two of the three against-sources CHANGED the design (symbol-level permutation; standardised max-T) rather than being recorded as limits.
+
+**The row's remedy, refuted.** A single shuffle against the null's 99% quantile of the largest deviation keeps its false-alarm rate and reads **0%** on a skipped shuffle — the true log_span's 0.134 sits below the calibrated bar 0.205 — and 0% on 10% and 30% label leaks and on a tie bug (prototype, 200 seeds; the gate's I4). Calibrated from the harness's own shuffles it is worse in kind: a broken AUC builds a broken null and passes itself.
+
+**What was built — the two jobs split.** `adaptive_apex/research/shuffle_control.py` (new): `null_conformance` judges a harness's K shuffled-label AUCs against the statistic's own algebra — per distinct predictor mean 1/2 and the tie-corrected variance (standardised at each shuffle's own positive count), per pair a correlation equal to the Pearson correlation of the two predictors' midranks, and the positive count the harness reports against the one the plant drew; Bonferroni at `ALPHA_FW = 0.001` across all 27 tests (chosen a priori, measured below). `max_t_pvalues` gives Phipson–Smyth p-values, raw and standardised single-step max-T. In the gate, `score_plants` takes a `perm` drawn by the caller (without one it draws the legacy rng(3) shuffle, so the records of 510 and 636 still reproduce, and that reading is printed as a reading); `shuffle_truth_control` runs 2,000 permutations through the real score path, and ONLY if the harness passes reports the true AUCs' p-values under a permutation by SYMBOL within plant level among symbols with a good cell — a product of symmetric groups, Hemerik & Goeman's condition by construction.
+
+**Break test.** Gate `scripts/mc_cl136_shuffle_plant.py` (R24, conforms): **GREEN, 7 of 7 invariants, 23 plants ran** (seeds 7, 11, 739897). I0 the fast path equals the real harness (1.1e-16); I1 the defect reproduces (30.3%); I2 calibration 5 of 2,000 seeds against a binomial 99.9% bound of 8 — an independent 3,000-seed stream read 2, both on the mean test, the joint test never: pooled 7 of 5,000 = 0.14%; **I3 21 of 21 planted harness faults caught through the real `score_plants`, the healthy twin RED on 3 of 3** — skipped shuffle, stale permutation, own shuffle (the count check), 10% leak, tie bug, half-sample AUC, and a misaligned labelling caught by the JOINT test alone with every marginal clean; I4 the row's remedy blind; I5 determinism; I6 on 400 symbol-clustered worlds with NO association the cell-level permutation rejects at 5% on **17.3%**, the symbol-level on 6.75% (se 1.1%). Power, stated: a 10% label leak is caught on every seed from K 1,000, a 5% leak on about half at K 2,000, a 2% leak not at all.
+
+**Defects in my own work, found by running it.** (1) The gate's first calibration bound, 0.3% at 1,000 seeds, was ad hoc and was met EXACTLY (3 of 1,000); 3,000 further seeds showed the control calibrated, and the bound was replaced by the binomial quantile, which has a basis. (2) The library's cost note said 23 s a pass at 12 ms a harness call; that was read under a concurrent suite — measured idle, 1,001 calls take 2.47 s. (3) The first inferential reading permuted CELLS (log_span raw p 0.042, max-T 0.197); the research's exchangeability argument and I6 showed that unit anti-conservative, and it was replaced before anything recorded it.
+
+**The re-read — addendum 510's sentence, under the null it should have been read against.** Both stores, 2,000 draws, the harness having passed its own control first (`artifacts/mc_decay_predictors_plant_shuffle_cl136_cl134_20261008.json`, `artifacts/mc_decay_predictors_plant_shuffle_cl136_20261002.json`): log_span 0.634, raw p **0.067**, max-T **0.345 / 0.349**; drop_top 0.611 raw 0.188; dev_best 0.595 raw 0.190; dev Sharpe 0.409 raw 0.310. 510's heading called the separation "marginal against a shuffle"; it is inside the family-wise null. **510's conclusion stands and is strengthened** — decay is not readable per strategy from these predictors and is a pooled quantity; only its intermediate claim falls. Addendum 510's text is not edited; this is the dated re-read.
+
+**What it does NOT close — stated, not built.** A label shuffle cannot see truth frozen into the predictors (Kapoor & Narayanan L2): guarded structurally, because `run_plants` computes every predictor without opening the truth, not by this control. A fault that keeps the first two moments and the pairwise correlations and distorts only the null's shape is unplanted and unseen. `scripts/mc_edge_hunt.py`'s own `shuffle-truth` plant (bar 0.25, averaged over reps) was READ and not measured; it is not the single-draw shape of CL-136, and no defect is claimed for it.
+
+**Fold.** `"136": "CR-CHECK-CAN-ANSWER"` in `adaptive_apex/governance/id_registry.py` and `"136"` in `FOLDED_CL_IDS` in `tests/test_one_register.py`; vault row CL-136 FIXED, register row L14, with a dated folded note. **`UNFOLDED_CL_BASELINE` is NOT moved:** measured with `build_index()` and the test's own `_cl` filter with every session's dispositions as they stood on disk — **146 active CL issuances, 82 disposed, 64 not** — so the literal 64 already holds; this act's −1 is cancelled by CL-148..150, logged by other sessions since. No fault logged by this act. The register's `Order` column is untouched: no Seq row changed.
+
+**Concurrency, recorded.** This act's baseline suite started 14:02, before any edit of mine, and overlapped both the 14:11:03 external re-render of the vault register (CL-146, restored by -10 at 14:27) and my own edits to `scripts/mc_decay_predictors.py`; its per-test outcomes after 14:11 are not a clean baseline and are compared test by test, not by count. The `id_registry.py` and `test_one_register.py` working copies carried another session's uncommitted lines when I edited them; only this act's hunks are staged.
+
+RULINGS: none taken and none needed (CL-136's row: "Needs a ruling" no). Engineering readings, chosen a priori with provenance in the module: `ALPHA_FW` 0.001, `DEFAULT_SHUFFLES` 2,000, `MIN_SHUFFLES` 500. Revert by restoring the single-shuffle verdict in `main()`; the legacy reading is still computed.
+FILES: `adaptive_apex/research/shuffle_control.py` (new); `scripts/mc_decay_predictors.py` (`score_plants` `perm`, `shuffle_truth_control`, the `--shuffles` flag, the plant's verdict in `main`, a dated docstring note); `scripts/mc_cl136_shuffle_plant.py` (new); `tests/test_cl136_shuffle_plant.py` (new, 16 tests); `research/R-CL136-shuffle-plant-bar.md` (new); `artifacts/mc_cl136_shuffle_plant.json`, `artifacts/mc_decay_predictors_plant_shuffle_cl136_cl134_20261008.json`, `artifacts/mc_decay_predictors_plant_shuffle_cl136_20261002.json` (new); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "136"); `tests/test_one_register.py` (`FOLDED_CL_IDS` "136"); vault `05-build/open-items.md` (row CL-136); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-10-08, same act — the two suites. Both ran while peers wrote this tree.*
+
+**Baseline:** 14:02 to 14:38, started before any edit of mine. **7,632 collected, 7,599 passed, 8 skipped, 19 failed, 6 errors.** Not a clean baseline: it overlapped the 14:11:03 external re-render of the vault register (CL-146, restored at 14:27), which accounts for the six `test_done_index` errors and the register, intake, id-namespace and stager failures, and it overlapped my own edits to the decay gate. Read test by test, never as a count.
+
+**Final:** 14:38 to 15:20, after this addendum was appended. **7,716 collected, 7,699 passed, 8 skipped, 9 failed, 0 errors.** The 16 new tests in `tests/test_cl136_shuffle_plant.py` all pass. None of the nine is in a file this act wrote:
+* the handover's four (`535` duplicated, the fx per-pair cost, the opportunity replay, the supersede store);
+* CL-112's `test_l_metamorphic`;
+* `R-COV-18`'s pending-record conformance, as in addendum 636;
+* three that PASS STANDALONE re-run at 15:22 — the two unfolded-ratchet tests and the benchmark's class test — moved by faults logged by other sessions during the run (CL-148..150), the pattern the protocol names.
+
+## Addendum 647 — F40 `CROSS-ASSET-SCALES` folded as `L30 CR-CROSS-ASSET-SCALES` (CL-137): the cross-asset estimator's four logistic scales are FITTED in each input's own Qn dispersion (CROSS-2) instead of absolute constants with no stated basis — **the call's margin goes from barely above a coin (AUC 0.562) to 0.698 at discriminating a call that ends within five bars, 0 of 1,000 block-bootstrap reps against** — and the loop keys its record on the estimator version so the two models are never skipped or pooled (2026-10-08)
+
+**Cluster F40, fault CL-137, session `-86`.** One cluster; this is its record. Reasoning and sources: `research/R-F40-cross-asset-scales.md`.
+
+**The gap (R3), named before the build.** `runtime/cross_asset_regime.py` `_distribute` scaled its four logistics by 0.25 VIX points, 0.06, 0.30 and 0.25, introduced by `79444a6` with an R1 basis for its other constants and **none for these**. What the system did in their absence: the confidence was set by whether VIX crossed 19.3; the correlation and breadth terms could barely move it.
+
+**Station 1 — every figure in the row HELD** on the live `PANEL-I1` panel (fit pinned to 2020-05-13, 1,602 held-out rows): in-band 10.3 / 85.4 / 100 / 100%. Not stated by the row, measured: the scales are **0.035, 0.74, 1.44 and 1.38** of their own column's fit-span standard deviation — a 41x spread in sharpness. Consumer (R4 step 4): the margin is a pre-registered covariate of the decay monitor (`runtime/regime_exit.py`), which predicts whether the declared state ends within five bars — so that is the criterion the confidence was measured on. Nothing acts on a call (R-EST-9 pending). No ruling governs the scales, so none is re-opened.
+
+**Research, graded.** A: the smooth-transition survey (van Dijk, Teräsvirta & Franses, §5.2) — dividing by the transition variable's dispersion makes the slope "approximately scale-free", and a transition "almost constant in the whole sample" makes estimation fail; Rousseeuw & Croux 1993 — Qn keeps the MAD's 50% breakdown at 82% Gaussian efficiency against 37%, with no symmetry assumption. B: the ECB's CISS paper (against the SD for variances; proposes the empirical CDF) and, **the opposing source**, Whaley on VIX's absolute economic meaning — answered by scope: the threshold's location may carry units (`term_inversion` 1.0 does, and unit invariance is not claimed for it); the width is a statement about variability. Against a shared a-priori width: STAR estimates the slope per transition; this unsupervised model has nothing to estimate it against.
+
+**Measured, then broken.** Five candidates on the real panel. CROSS-1 is worst on both spans (fit 0.658, held-out **0.562**). Block bootstrap (20-day blocks, 1,000 reps): every CROSS-2 width beats CROSS-1 on held-out by +0.13 to +0.21; on the fit span the gain's 90% interval straddles zero for widths up to 1.5. **The SD was dropped** — 2% planted spikes move it +43% to +220%, Qn +4% to +6%. **The empirical CDF was not adopted** (best on the fit span only; ordinal; moves the threshold coordinate too) and is pre-registered. **The width was not tuned**: the AUC rises monotonically with width, so a selection picks the grid's edge, and at width 3 every term sits in its band on 95–99% of held-out days — CL-137's never-saturating half returns for all four. Width 1 was set in the module before the bootstrap ran; it is an a-priori engineering choice stated on every CROSS-2 set as a gap. **The held-out span was read 22 times** across candidates; none chose anything, and that is recorded rather than hidden.
+
+**What was built.** `cross_asset_regime.py`: `MODEL_VERSION` CROSS-2; `qn_scale` (exact, deterministic, no materialised pairs — 0 mismatches against a naive Qn on 400 samples); `fit` records the four scales on the set from the SAME selected fit rows (so a growing panel cannot move them) and refuses a column with no dispersion; `_distribute` reads the set's scales and REFUSES a set carrying none, never defaulting; `fit(..., model_version=CROSS_1)` rebuilds the retired model exactly; the estimator labels itself with the resolved set's version. `scripts/cross_asset_loop.py`: every row carries `estimator_version`; the restart guard and `--score` key on (definition, version). **Beyond the check (R3):** without that keying the CROSS-2 sweep would have read every CROSS-1 bar on `PANEL-I1` as recorded and written nothing — F33's §4b trap one level down — and `--score` would have pooled two models.
+
+**Gate and tests.** `scripts/mc_f40_cross_asset_scales.py` (R24 conforms): **GREEN — 18 worlds, 108 of 108 plant runs RED, 0 healthy-invariant failures, byte-identical on re-run**; six plants (CROSS-1, SD scale, whole-panel scale, definition-only guard, pooled score, defaulting `_distribute`). **My own first I2 was FALSE** — "in band on 10–90% of days" failed the shipped path in 5 of 18 worlds because it measures the data's shape, not the scale; restated as one width in dispersion units plus no step, and the width evidence kept as the real-data record. `tests/test_f40_cross_asset_scales.py`: 20; against the pre-F40 arithmetic with names shimmed, **19 of 20 fail** (several at the API rather than the property; the one that passes checks the new loop constants). The estimator's own 18 tests pass UNCHANGED — the conjunction and calm/scared/dislocated semantics survive on a fixture the build was not tuned to.
+
+**Another fold's evidence kept reproducible.** `scripts/mc_f33_cross_asset_panel.py`'s real-data table is what addendum 638 cites (33.1% vs 1.0%), measured on CROSS-1; its fit is now pinned `model_version=C.CROSS_1` — F33's own move for `mc_f11` — and its artifact re-runs with **0 lines changed**, gate GREEN 30 of 30. Unpinned, it stayed GREEN but its table moved; and the retired CSV under CROSS-2 reads ~0.001 DISLOCATION on every named event — the anti-signal F33 predicted.
+
+**Sibling found by the build, LOGGED through the door, not fixed: CL-149** (K05, cluster F49). `rho_proxy` is a same-day variance ratio — lag-1 autocorrelation 0.12 against 0.90–0.99 for the other inputs — and with its term no longer flat the dislocation conjunction follows its noise (2025-04-04..09: 1.00 / 0.00 / 0.84 / 0.99). Flips into or out of DISLOCATION 20 → 42, total 156 → 168, one-day blips 56 → 57. Smoothing it is a new panel identity, its own act.
+
+**Fold.** `"137": "CR-CROSS-ASSET-SCALES"` in `CL_DISPOSITION`, `"137"` in `FOLDED_CL_IDS`; `UNFOLDED_CL_BASELINE` stays **64**, MEASURED twice with `build_index()`: 145 active / 81 disposed / 64 undeclared with CL-149 on disk, then 146 / 82 / 64 after CL-150 and another session's "136" landed. Coordinated with -eb (F45, addendum 645), -f2 (no reply by the time of writing), and test-creation-loop-mechanism, which recorded my in-flight disposition correctly.
+
+**NOT done, stated.** The width is weakly identified and pre-registered for the forward record, which now scores CROSS-1 and CROSS-2 apart; a per-input width and the CDF coordinate are pre-registered E, not built; CL-149 is open.
+
+RULINGS: none owed and none taken. The width (1 robust dispersion, shared) and the estimator (Qn) are engineering choices with their basis stated in the module, not governance; no ruling governs the scales.
+FILES: `adaptive_apex/runtime/cross_asset_regime.py`, `scripts/cross_asset_loop.py`, `scripts/mc_f33_cross_asset_panel.py` (the real-data fit pinned to CROSS-1 only), `scripts/mc_f40_cross_asset_scales.py` (new), `artifacts/mc_f40_cross_asset_scales.json` (new), `tests/test_f40_cross_asset_scales.py` (new), `research/R-F40-cross-asset-scales.md` (new), `adaptive_apex/governance/id_registry.py` (the "137" key only), `tests/test_one_register.py` (the "137" line and its measured comment), and through the F27 door CL-149's three places (vault row, `FAULT_CLASS`, `tools/fold_clusters.py` F49); vault `05-build/open-items.md` (CL-137's row, new L30 row).
+
+## Addendum 648 — F43 CR-TRUSTED-PREFIX (fault CL-142): R-TB-4 reaches the loader the sweep actually uses
+
+*2026-10-08. Cluster `F43-TRUSTED-PREFIX-UNENFORCED`, one row, folded as Seq
+`L31`. Research: `research/R-CL142-trusted-prefix-at-the-sweep.md`.*
+
+**THE GAP (R3).** `R-TB-4` has been ratified since 2026-08-14 and reached no
+loop. Its operative half, from `adaptive_apex/governance/ruling_register.py`:
+*"Bars beyond it are declared incomplete and must not be consumed: excluded
+from replay windows and from fitting, with the exclusion visible rather than
+silent. The series still loads; only the incomplete tail is refused. A
+consumer that ignores the marker is the defect."* The declaration is written
+by reached code and the reader exists; the CONSUMER'S RULE was missing.
+`adaptive_apex/research/bar_io.py` `load_trusted_bars` has no non-test caller
+anywhere, and `adaptive_apex/series/provenance.py` `trusted_prefix`'s only
+non-test callers are that dead function and the plant harness
+`scripts/mc_barclose.py`. **What the system did in its absence:** the sweep's
+per-instrument prologue in `scripts/loop_background.py` took the whole file
+from `get_bars` and keyed the bar floor, the staleness gate, the identity
+check, `data_date` (which in `--continuous` IS `cell_run_on`) and the per-cell
+fit on `series[-1]`.
+
+**STATION 1 MOVED FOUR OF THE ROW'S OWN CLAIMS, AND ONE OF THEM WAS THE FIX
+SITE.** Tenth consecutive cluster in which station 1 moved a row's figure.
+
+* The row says *"315 of 1,340"*; the census reads **316**, and
+  `adaptive_apex/series/cache_provenance.py`'s own docstring already said 316.
+  A contradiction between two owners is the finding (R4 clause (a)); the
+  module is right.
+* The row names the fix site as `adaptive_apex/research/held_book.py`
+  `load_adjusted_series`, *"the creation loop's own loader"*. **IT IS NOT THE
+  SWEEP'S LOADER.** That function appears twice in `scripts/loop_background.py`
+  — its import and the forward-regime `series_fn` — and the sweep loads
+  through `adaptive_apex/data_vendors/market_data.py` `get_bars`.
+  `load_adjusted_series` feeds the held book (g4) and the forward-regime
+  weights only. Building at the row's named site would have closed nothing.
+* **The exposure is larger than the row's count because the census cannot see
+  the intraday cache.** It reads only the two files the HELD BOOK prefers, so
+  over every cache CSV: **786 files past their trusted prefix — daily 323,
+  1h 232, 15m 231** — and 949 stems carry an intraday file, 32 of them absent
+  from the census's stem set entirely.
+* The row's *"143 carry a record too incomplete to answer"* is **146 across
+  the whole cache** (134 `_ohlcv.csv`, 12 `_daily.csv`). Every one of the 134
+  `_ohlcv` files is unreadable, so the file the held book reaches for FIRST
+  cannot answer at all.
+
+**AND THE FIGURE IS NOT A CONSTANT, WHICH IS WHAT THE ROW'S "315" WAS NOT.**
+Re-running the identical whole-cache code twenty minutes apart gave **790 then
+786** (1h: 236 then 232). The fetch daemons rewrite the cache continuously —
+the newest `_1h.csv` mtimes are seconds apart — and a refetch taken after the
+bar closed moves a file from past=1 to past=0. Two of this session's own
+measurements disagreed by 4 and the disagreement was chased rather than
+rounded (R4 clause (a)).
+
+**THE MONEY-PATH BEFORE-AND-AFTER the row required.** Over every
+(instrument, interval) cell the sweep can load — 5,105 across all five hunted
+intervals — with the sweep's own four gates re-run on the whole series and on
+the trusted prefix, every constant read from the module that owns it:
+**870 cells lose exactly one bar** (1d 323, 1h 232, 15m 231, 4h 59, 8h 25);
+**3 cells newly fail the interval-aware bar floor** of 2,840 that pass it
+today; **0 newly read STALE** of 3,013 fresh (the threshold is 30 days);
+**0 identity/reference-price flips** against 665 venue reference prices; and
+**`data_date` moves on all 870**, which is the intended effect and the whole
+of it.
+
+**THE RESAMPLE TRANSLATION, derived and then broken.** 4h and 8h have no
+cache file: `get_bars` returns `hourly[k-1::k]` from the 1h series, so a
+trusted count applied untranslated is wrong by a factor of `k`. The j-th
+resampled bar closes at source index `(j+1)*k - 1`, giving `trusted // k`
+against `n // k`. Verified on 10 resample cases over five symbols and both
+factors, each checked twice over — the last trusted resampled bar's closing
+hour must fall INSIDE the source prefix and the first excluded one's outside;
+0 failures, and `len(get_bars(...))` equalled the file's row count on 9 direct
+cases. **The non-obvious consequence, found by running it:** a resampled
+series loses a bar only when the untrusted source bar is a group-CLOSING one,
+about one time in `k` — 59 of 948 at 4h against 6.1% predicted and 25 at 8h
+against 3.1%. A naive slice would have dropped roughly `k` times too many
+bars with nothing downstream to say so.
+
+**THE BASIS OF EVERY EXCLUSION, which the row does not carry, and it is R4
+clause (c) in a new dress.** `VENDOR_CLOSE_TIME` 450 files (the vendor stated
+the bar was open — the exclusion is a MEASUREMENT), `UTC_GRID` 96, and
+**`UNDETERMINED` 244 — venue `unregistered`, every one** (`.FOREX` 157,
+`.TO` 24, `.HK` 21, `.SW` 12, `.KO` 11, `.AU` 10 and a few EU listings),
+carrying no `origin_close` at all because
+`adaptive_apex/runtime/session_calendar.py` registers only `ibkr`, `kraken`
+and `lse`. For those 244 the exclusion is the ABSENCE of a measurement turned
+into a value. **R-TB-4's own implementation already ruled that**, quoted from
+`adaptive_apex/data_vendors/bar_completeness.py`: *"declining to consume a bar
+whose completeness cannot be established is R-TB-1's posture expressed as the
+only value this field can carry."* So the ruling covers them and this build
+honours it; the durable repair is to register those venues' calendars on the
+INGEST path, which is a different act with a different owner and is named as
+not done.
+
+**BUILT.** `adaptive_apex/series/trusted_series.py` — `resolve_cache_read`
+(which file `get_bars` reads, and the resample factor, routed from
+`market_data`'s own tables) and `trusted_reading` (the prefix, the
+`provenance.TailExclusion` record, and a named state where the record cannot
+answer). Wired at four points in `scripts/loop_background.py`: the import
+beside `market_data`'s, the `_TRUSTED_READINGS` store beside `_GATE_RECORDS`,
+the slice in the per-instrument prologue, and a guarded sweep-end fold that
+logs one line and writes its own store. **The slice sits ABOVE the `TRUNCATE`
+front-trim and that is part of the fix, not an implementation detail:**
+`trusted_bars` counts from the START, so a front-trim invalidates it.
+
+**WHAT IT DOES THAT NO CHECK REQUIRES (R3).** It covers the intraday
+intervals the census cannot see; it translates the count through the resample;
+it reports the BASIS so a vendor-stated open bar is distinguishable from one
+nobody could establish; it refuses to slice on a length disagreement; and it
+is a stated NO-OP where the record cannot answer, recorded as a named state
+rather than a silent pass or a refusal that would stop the loop on 146 series.
+
+**TWO DESIGNS WERE REFUTED BY BUILDING THEM, and both are recorded in the
+research note §6 because a later session will reach for them.** (a) Slicing
+inside `get_bars` — refuted by that module's own docstring, which states the
+no-drop contract as a deliberate L04 decision: *"The returned series is
+UNCHANGED"*. It would silently change every caller and reverse a documented
+division of labour in an act that is not about it. (b) Re-establishing
+completeness at read time, asking whether the untrusted bar has closed BY NOW
+(463 of 471 have) — refuted twice over: it reads the wall clock inside a
+decision path, and it re-derives completeness at the consumer, which is
+exactly what *"Completeness is declared, not inferred"* forbids.
+
+**THE GATE'S OWN FIRST DRAFT WAS FALSE AND THAT IS THE NINETEENTH SUCH CHECK
+IN THIS PROGRAMME.** `scripts/mc_f43_trusted_prefix.py`'s six arms were first
+written as worlds in which each defect WOULD manifest, then asserted the
+shipped reader handled them — a conformance check, not a plant. Run against a
+correct reader every arm stayed quiet and the gate reported `RED: 3 of 18
+plants alarmed` on an implementation with nothing wrong with it, and a later
+session reading that RED would have "fixed" the reader to satisfy it. **A
+plant must inject the DEFECT, not the conditions under which the defect would
+show.** Each arm now carries a deliberately broken reader and the twin is the
+shipped one on the identical world: **GREEN, 18 of 18 plants alarmed across 3
+seeds (6 arms), 0 of 18 healthy twins** — and two runs are byte-identical,
+because the seed jitters prices only and no verdict can depend on it.
+
+**THE CHECK THAT IS VACUOUS TODAY, SAID RATHER THAN DISCOVERED.** The length
+cross-check found **0 disagreements on 3,215 cells**, so it has never fired on
+real data. It is planted (`LENGTH-BLIND`) rather than trusted.
+
+**THE INTERACTION WITH CL-140, raised by that session and answered.** Its
+holdout-discipline gate compares holdout lengths against what a cell's last
+judged row recorded. Within a run my slice can only shrink a series; ACROSS
+runs it can make a holdout grow by the new bars PLUS one previously withheld,
+and since no earlier judgement consumed the withheld bar that growth is new
+data rather than a second look. The transition is the part to expect: on the
+first sweep after this lands, 870 cells read one bar shorter than their own
+last row recorded, so the roll-forward goes negative ONCE per cell. That
+session has given it its own named state rather than the shortfall reason it
+previously fell through to, and has bounded it: `RETRY_ALLOWED` is 0 of 5,461
+rows, with a median roll-forward of 7 observations against a median MinTRL
+requirement of 12,547 bars, so the effect is three orders of magnitude from
+flipping any verdict.
+
+**ALSO FOUND AND LOGGED THROUGH THE DOOR, NOT FIXED (R3).** **CL-146** — an
+external markdown table formatter re-rendered the whole register at 14:11:03,
+padding every cell and wrapping every row, 623,419 to 3,627,890 chars, so
+`adaptive_apex/governance/id_registry.py` `build_index` raised and every
+register reader failed at once while every append-only monitor passed, because
+a re-render loses nothing; restored by taking the HEAD blob and re-applying
+the only two cells the working copy carried beyond it (CL-140's, confirmed by
+their owner), with the other 4,441 proved byte-identical and the script
+refusing on any other differing set. The writer is NOT located and is recorded
+as surviving (R4 clause (b)). **CL-147** — `load_adjusted_series` keys the
+cache on the registry instrument and never reads
+`adaptive_apex/testing/t0_parity.py`'s `SERIES_SPEC`, which declares ISUS's
+research series as SPY.US, so g4's held book is **3 members of 15 admitted**
+and loses its market leg; reported by a peer session, re-verified and
+sharpened here.
+
+**NOT DONE, NAMED.** The 244 `UNDETERMINED` series will lose their newest
+daily bar on every run until their venues' calendars are registered, because
+`UNDETERMINED` is a property of the venue mapping and not of the moment. The
+134 unreadable `_ohlcv` sidecars predate the schema and are a write-site
+repair. `held_book.load_adjusted_series` is unchanged, deliberately: it is not
+the sweep's loader, and its own defect is CL-147. **The register's `Order`
+column is left UNREGENERATED:** `tools/register_order.py --write` flips the
+whole register to CRLF on Windows, which is the F48 session's CL-151, and
+running it last behind four concurrent sessions would corrupt their rows.
+
+**SUITE.** Baseline 7,632 collected / 7,599 passed / 19 failed / 8 skipped /
+6 errors, and **it is not a baseline** — it ran across the register's mangling
+and repair. Re-running the suspects standalone after the repair cleared all 6
+errors and 7 of the failures. **The handover names FOUR long-standing
+failures; there are FIVE:** the fifth is
+`test_a_pending_ruling_that_is_already_recorded_is_a_failure` on `R-COV-18`,
+already routed in the ledger by addendum 625 and named in the F08 session's
+own note — not re-hunted here.
+
+RULINGS: none owed and none taken. `R-TB-4` is ratified and this closes it at
+one consumer; CL-142's row reads `Needs a ruling: no`; `tools/rulings_tickets.py`
+reported no open tickets at the start of this session. The 244 `UNDETERMINED`
+venues' calendars are an ingest-path act for whoever owns the data layer, not
+a ruling.
+
+FILES: `adaptive_apex/series/trusted_series.py` (new),
+`scripts/loop_background.py` (four points),
+`scripts/mc_f43_trusted_prefix.py` (new),
+`tests/test_f43_trusted_prefix.py` (new, 16),
+`research/R-CL142-trusted-prefix-at-the-sweep.md` (new),
+`adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "142" only),
+`tests/test_one_register.py` (the unfolded literal, measured), vault
+`05-build/open-items.md` (the `L31` Seq row, CL-142's two cells, and the
+CL-146 / CL-147 rows the door wrote),
+`adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the door's
+own writes for CL-146 and CL-147).
+
+*Dated note 2026-10-08, same session — TWO DEFECTS IN THIS FOLD'S OWN WORK, BOTH FOUND BY RUNNING THE REAL `prepare_instrument` AND NEITHER BY READING IT.* The wiring above was written, compiled, imported and covered by 16 passing tests before this was run, and the suite would not have caught either.
+
+**(1) THE EXCLUSION WAS NOT VISIBLE, WHICH IS THE ONE THING R-TB-4 EXPLICITLY REQUIRES.** The first wiring appended the note to `adaptive_apex/research/creation_feedback.py` `data_gate_record`'s `provenance=` argument, on the belief — stated in that edit's own comment — that the record carried its own provenance string onto the fabric's hand-off rows. It does not: that function CONSUMES the argument into `evaluate()` and returns a dict of `ready`, `hard_fails`, `waivers`, `untestable_cells`, `cells`, `remedy_routes` and `use`, with no provenance in it. So the note reached a reader nowhere, and the one edit that claimed to satisfy *"with the exclusion visible rather than silent"* silently did not. **This is the general shape the fold protocol already names — verifying one dimension of a claim and asserting the other.** The note was in the source and the source was read; where the argument GOES was not. Repaired by putting it on its own key of the record the loop already writes (`_GATE_RECORDS[iv_key]["trusted_prefix"]`), which also cannot perturb the data gate's verdict, and pinned in BOTH directions by `tests/test_f43_trusted_prefix.py` — one test asserts the key is written, and `test_the_gate_records_provenance_argument_is_not_a_place_to_record` reads `data_gate_record`'s own return statement and fails if it ever starts returning a provenance, so the next session re-reads the reasoning rather than quietly moving the key.
+
+**(2) THE FIRST RUN HARNESS RAN EVERY CASE AT 1d AND LOOKED CORRECT.** `prepare_instrument` takes its interval from the SPEC (`hunt_iv = spec.get("_iv", "1d")`), not from the `hunt_ivs` argument the harness was passing, so BTC-USD.CC read 5,931 bars at 1h, 4h and 8h — the daily file, four times — while every assertion passed. It was caught only because 5,931 is visibly not 80,007; a less obvious instrument would have reported a green intraday run that never happened, which is this estate's "GREEN with zero plants run" shape wearing different clothes. Not a defect in the loop. **The corrected run is the record:** BTC-USD.CC 1d 5,931 of 5,932 (basis `UTC_GRID`), 1h 80,007 of 80,008 and 4h 20,001 of 20,002 and 8h 10,000 of 10,001 (`VENDOR_CLOSE_TIME`, the resample translation working on the live cache), XRP-USD.CC 1d and AMD.US 1d fully trusted and untouched, EURUSD.FOREX 1d 9,688 of 9,689 (`UNDETERMINED`), and ISUS.LSE 1d `RECORD_MALFORMED` — 3,707 bars handed on unchanged with the state named, which is the deliberate no-op. `data_date` moved on all five affected cells, including to `2026-10-07 23:00` at 4h and `2026-10-07 19:00` at 8h, so the resampled intervals are dated by their own last closed bar rather than the 1h file's.
+
+*Both are on the record because the fold's own rule is that a measurement nobody can check is an assertion, and because the second one is the reason the first was found at all: the harness existed only to run the thing rather than reason about it. The final tally for this fold's own checks is therefore TWO found false by running them — the gate's six arms (above) and the visibility wiring (here) — against zero found by reading.*
+
+*Dated note 2026-10-08, same session — A THIRD FAULT LOGGED, found by this fold checking whether its own row had landed, AND the Order column corrected after all.* The block above names CL-146 and CL-147; **CL-160** was found afterwards and is logged through the door as its own cluster `F56-DONE-CREDITED-TO-ANY-COMMIT`, class `K06`.
+
+`tools/done_index.py` reported this fold's own row as **BUILT-AND-VERIFIED CR-TRUSTED-PREFIX — commit `346b10c` touches `scripts/loop_background.py` on or after 2026-10-08 and still has a line in it at HEAD** at a moment when the ENTIRE F43 build was uncommitted: `git log -- adaptive_apex/series/trusted_series.py` returned nothing and the file was untracked. `346b10c` is *"WIP: epitaxy pre-switch from m14/kc4-spa-and-library-backtesting"* at 11:08 that day, hours before this build existed, and `git show 346b10c --name-only` does not contain that file. The same run printed `CLAIMED-UNCOMMITTED 0`, so the state that should have fired read zero. `adaptive_apex/governance/done_index.py`'s own docstring states the rule as *"does a commit touch the file it names? (the verification)"* — and nothing asks whether the commit contains the claimed work, so **the more shared the file a row names, the weaker the check**, which is the opposite of the intended direction. It is DISTINCT from CL-111 (the claim read as a bare substring) and CL-101 (a claim checked against content HEAD no longer has): both of those are about the CLAIM, and this is about the VERIFICATION. Logged and NOT fixed — tightening it changes what the done index credits on every row, and a CHECK repair is never taken in the same act as a build (R3).
+
+**THE `Order` COLUMN IS REGENERATED AFTER ALL, and the block above saying it is left unregenerated is superseded by this note.** Leaving it blank was not neutral: session -29 found `tests/test_register_order_is_derived.py` RED on three tests naming this row — *"L31: Status says settled=True but Order says done=False"* — which is a regression this fold introduced, and "never regress a passing test" outranks avoiding a tool's bug. **CL-151 was REPRODUCED rather than taken on trust** (`tools/register_order.py` line 242 writes with `encoding="utf-8"` and no `newline=""`): run against a COPY of the register it flipped all 919 lines to CRLF where the live file holds 0. So the tool was run against that copy and its result carried onto the live register with LF endings by a script that proves only `Order` cells moved and refuses otherwise. **It proved exactly ONE cell changes — L31's, blank to `DONE` — and nothing else across 920 lines**, so the generated column is generated by its own tool rather than hand-edited, no other session's row was touched, and the file still holds 0 CRLF. CL-151 itself is untouched and remains -86's.
+
+*So this fold logged THREE faults and folded one, and its net contribution to the unfolded ratchet is +2 rather than the +1 the block above states. `tests/test_one_register.py` carries every move with its own measurement: 72 when CL-142's disposition landed, then 71 after CL-160. The ratchet moved under five sessions through one afternoon — 63, 64, 65, 73, 72, 70, 71, 70 — which is why each figure is measured with `build_index()` at its own commit moment and none is derived from the one before it.*
+
+## Addendum 649 — F01's REMAINDER folded as `L31 CR-HOLDOUT-DISCIPLINE` (CL-140, CL-141): both of CL-140's rulings are now ENFORCED and not recorded — the gate refuses **2,261 of 5,461** judgements on the record while the set of passed CELLS is **identical at 15**, measuring the roll-forward from the record instead of the ADJACENT read was this build's own permissive defect, and CSCV's fourth statistic is the paper's criterion at last — **power 0.40–0.53 at size 0.00–0.02**, and STRICTLY STRONGER than PBO rather than collinear (2026-10-08)
+
+**THE SCOPE, and it is narrower than the cluster.** `F01-JUDGE-VALIDATION-SET` holds seven rows. `CL-25`–`CL-29` were folded as `L28 CR-SELECTION-SHADOW` (addendum 639) and are NOT re-done here; that fold named `CL-140` and `CL-141` as its own open work, and this is them. Research note `research/R-CL140-141-holdout-and-dominance.md`. Register row `L31`.
+
+---
+
+### 1. STATION 1 — the row's figures reproduce, and that is the unusual outcome
+
+Station 1 has corrected a row's own figure in nine of nine clusters. Here it does not. Measured by this session on `data/loop_state/bg_passes.jsonl` + `data/loop_state/bg_failures.jsonl`:
+
+| what | addendum 642 said | this session | 
+|---|---|---|
+| rows on the two stores | 5,454 | **5,461** |
+| distinct cells | 3,199 | **3,200** |
+| cells judged more than once | 899 | **902** |
+| most reads of one cell | 19 | **20** |
+| final-pass rows from re-read cells | 14 | **15** |
+| verdicts that ever flipped from the first read | 1 | **1** |
+| flips that were fail → pass | 0 | **0** |
+
+The drift is upward because the loop is running. The one flip is `CHFSGD.FOREX stretch_reversion 1d` — PASSED 2026-09-09, re-read 2026-10-02 reading FAILED — so **no pass on the record was won by a retake**, which is what makes this build a no-op on the existing book rather than a re-judgement of it.
+
+**THE FIGURE THE ROW DOES NOT STATE, AND IT DECIDES THE DESIGN.** How much NEW data a re-read sees. Over the 2,261 successive-read pairs, 537 carry an observation count on both rows (the rest predate `g1_door_values`, 2026-09-19): the holdout rolls forward by a **median of 7 observations** between adjacent reads, min 5, max 122, never zero. Against that, the later row's own MinTRL requirement is a **median of 12,547 bars** over the 1,217 rows where it is finite, and **923 rows carry an infinite MinTRL** (holdout Sharpe at or below zero). Derived from data, the stores named above.
+
+### 2. WHAT WAS BUILT — `adaptive_apex/research/holdout_discipline.py`
+
+Both of CL-140's rulings, as ruled, with nothing adjusted to make the build look reasonable (R3). The first read is the verdict of record; a PASSED cell is never re-judged on held-out data (643 (1), unconditional — there is no block size at which it is sound, because 643's own break-test keeps 1% of true Sharpe-1 edges at the daily bar and 14% behind an embargo); a FAILED cell retries only past a MinTRL-sized block plus R-CL-17's one maximum holding period; each allowed retry is a counted trial in `effective_trials` (643 (3)); and a read that happens anyway can never raise a fail of record to a pass (642), while it may still take a pass away, which the ruling permits in as many words.
+
+**It is a SEPARATE module from `selection_overfit.py` deliberately.** That one is SHADOW by R-CL-23 and its `gates` is the literal `False`; this one refuses. Keeping them apart is what stops a later reader taking the refusal for one more recorded reading, and it is pinned in both directions.
+
+**Wired BEFORE the judge**, at the sweep's call site beside the freeze board, because 643 (1) forbids the READ and not the verdict — a gate consulted afterwards would already have read the holdout. **FAIL-CLOSED where the freeze board is fail-OPEN**, and the asymmetry has a reason rather than a preference: under 642 a re-read of a FAILED cell has exactly one admissible outcome, confirm the fail, so refusing it loses nothing the estate was allowed to act on. The refusal is *correct*, not merely conservative.
+
+**Replayed over every judgement on the record:** `FIRST_READ` **3,200** (exactly one per cell), `UNDECIDABLE` **1,715**, `FAIL_OF_RECORD_STANDS` **537**, `PASS_STANDS` **9**, `RETRY_ALLOWED` **0**, and the clamp changes **0** recorded verdicts. **2,261 of 5,461 judgements (41.4%) would not have been made; the set of passed CELLS is identical, 15 either way.** What disappears is 8 duplicate pass ROWS and one revocation (section 5).
+
+**`RETRY_ALLOWED` is 0 and that is the ruling's arithmetic.** At 7 new observations a read against a MinTRL in the thousands, a failed cell waits years for a legitimate retry; a cell with an infinite MinTRL waits forever, correctly, having no edge to establish. The figure that would move it is the HOLDOUT'S SIZE — R-CL-18's MinTRL-sized rolling window is still unbuilt and the holdout is 25% by count, which addendum 639's note already records as a separate open item.
+
+**`effective_trials` gains the counted retries and that is a provable no-op today**: `retry_trials` is 0 for a first read, 0 for a refused read and 0 where no gate was consulted, and no pair on the record clears the retry bar, so every recorded `effective_trials` is unmoved and the mechanism is live for the first cell that ever earns one.
+
+### 3. THREE DEFECTS IN THIS BUILD, EVERY ONE FOUND BEFORE WIRING
+
+**(a) THE LOAD-BEARING ONE: the roll-forward was measured from the VERDICT OF RECORD, not from the most recent read, and that is wrong in the PERMISSIVE direction.** Once a cell takes one legitimate retry its distance from the first read only grows, so every later sweep would clear the bar and the cell would be re-judged forever on a block of new data it had already spent — CL-140's own fault, reintroduced one level up. Addendum 643's text is *"applied between reads"*; R-CL-17's is *"an embargo of one maximum holding period separates **adjacent** windows"*. Now `prior[-1]` for the distance, the requirement and the embargo; `prior[0]` for the verdict alone.
+
+**It was found by a test whose own arithmetic was wrong.** The test asserted a refusal where the clauses give a retry; chasing which of the two was wrong found the module. The lesson is not "write more tests" — it is that a test disagreeing with the build is a question about BOTH, and the cheaper answer is the one to distrust.
+
+**(b) A cell's pass and its fail live in two different append-only files.** Each is in order; the CONCATENATION is not. Reading `bg_passes.jsonl` first makes a cell that failed in September and passed in October read as a PASS of record — sending it down 643 (1)'s unconditional refusal where the ruling puts it on 643 (2)'s retry path — and the inverse makes a passed cell retryable, which 643 (1) forbids outright. **The one case the whole cluster turns on, inverted by a file-read order.** `read_prior` now sorts by `run_on`, and a hand-assembled out-of-order list RAISES rather than answering.
+
+**(c) The byte-identity proof in the register apply script was itself wrong.** It consumed the pre-existing list only on a match, so the two deliberately modified CL rows desynchronised it and every later line cascaded into "changed" — a proof that would have refused a correct write and could have passed an incorrect one by accident. Replaced with an exact index-offset comparison. Recorded because the fold protocol requires that script to be the thing that catches mistakes, and an unsound proof there is worse than none.
+
+### 4. CL-141 — three statistics were shipped as four, and the paper contradicts itself
+
+The row holds. The shipped `stochastic_dominance` is `median(winner_oos) > median(median_oos)` and `performance_degradation` is the difference of those same two medians.
+
+**The paper's definition, quoted from source** (Bailey, Borwein, López de Prado & Zhu, §3.3; grade A, fetched and extracted this session): *"first-order stochastic dominance occurs if Prob [Rn* >= x] >= Prob [Mean(R) >= x] for all x, and for some x, Prob [Rn* >= x] > Prob[Mean(R)>= x]"*, with SD2 as *"SD2[x] = integral(-inf,x] (Prob [Mean(R)<=x] - Prob [Rn*<=x])dx >= 0 for all x, and that SD2[x] > 0 at some x"*.
+
+**IT CONTRADICTS ITSELF ABOUT THE COMPARISON DISTRIBUTION, AND BOTH READINGS ARE SHIPPED RATHER THAN ONE CHOSEN.** Its §3.3 prose asks about *"the distribution of all R"*; its Figure 4 plots *"the cumulative distribution function of Rn* across all c∈CS (red line) and R (blue line)"*; its §3.4 names the alternative as *"randomly choosing one model configuration among the N alternatives"*. Three places say **R pooled**; the formula says **Mean(R)**. Both are defensible — pooled R is what a random pick faces, Mean(R) is what it is worth in expectation per split — so `first_order_dominance` takes the three-against-one reading and `first_order_dominance_vs_mean` takes the formula's. Same precedent as `pbo.py`'s header, which corrects the paper's stated 12,780 combinations to the enumerated 12,870.
+
+**THE OPPOSING SOURCE CHANGED THE DESIGN AND IS NOT MERELY CITED.** Linton, Maasoumi & Whang, *Consistent Testing for Stochastic Dominance under General Sampling Schemes* (grade A, read in full text): McFadden's and Barrett & Donald's tests hold *"in the case where the prospects are mutually independent, and the data are i.i.d."*, and of Klecan-McFadden *"the proof that their critical values were consistent is only valid in the i.i.d. over time case"*; their own statement of why it matters is *"Accommodating generic dependence between the variables which are to be ranked is especially necessary in many substantive empirical settings where ... returns on different funds are compared in the same or interconnected markets."* CSCV's splits SHARE blocks of one return series. So **no p-value and no critical value is attached**: the fields report what the paper itself says can be *"verified visually"*, and `dominance_violation` carries the MARGIN, because a bare boolean over dependent empirical CDFs carries no size.
+
+**MEASURED (grade D, this estate's own simulation, seed 20261008).** `_ecdf_suprema` agrees with brute force exactly — 0.0 maximum disagreement over 300 deliberately tie-heavy worlds, and ties are the difficulty here because shared blocks make equal OOS scores common. The paper's own implication, *"First-order stochastic dominance is a sufficient condition for second-order"*, holds **0 violations** in 400 worlds and across every world the gate computes. **It discriminates: SD1 power 0.40–0.53 at size 0.00–0.02** across three seeds (S=8, 16 trials, 512 bars, 60 worlds each); at the judge's own shape (S=16, 16 trials, 4,500 bars) a noise world reads `False` at violation 0.3774 and a planted world reads `True` at 0.0000. SD2, the *"less demanding"* criterion, reads `True` on 27 of 100 noise worlds against 92 of 100 planted — real power, and a size a reader must be told about, which is why both are reported and neither is called the answer.
+
+**AND THE FINDING THAT EARNS THE CORRECTION ITS PLACE**, which is the test CL-141 applies to the field it accuses. Over 240 mixed worlds the new field is **strictly stronger than PBO, not collinear with it**: PBO reads OVERFIT while SD1 reads dominance in **0 of 240**; PBO clears while SD1 refuses in **112 of 240 (47%)**, one example at `pbo = 0.057` with a violation of 0.0018; and it agrees with the mislabelled field on **124 of 240**, a coin toss.
+
+**The shipped `stochastic_dominance` is LEFT EXACTLY AS IT IS** and `test_stochastic_dominance_is_the_sign_of_degradation_and_this_is_pinned` still pins the defect — R3 forbids moving a check to suit a build, and `tests/test_backtest_measures.py` asserts the shipped field. Retiring it is a third act with its own before-and-after.
+
+### 5. ONE FAULT LOGGED THROUGH THE DOOR, AND IT IS 643's OWN RE-OPEN CONDITION
+
+**`CL-150`** (class K03, new cluster `F50-PASS-CANNOT-BE-REVOKED`), logged via `tools/log_fault.py`. Addendum 643 states its own re-open condition: *"forward monitoring found unable to act on a pass the judge would have revoked."* This gate refuses the one revocation on the record, and 643 assigns a pass's later life to forward monitoring — but `adaptive_apex/testing/promotion_judge.py`, which carries *"promote · hold · demote · retire"* and a `retire_dead_edge` route, has its only first-party caller in `scripts/t2_live_run.py`, which is **not** in `scripts/daemon_manager.py`'s `LOOPS`. What the tester loop does run is `decay_monitor.run_monitor`, and every consumer of the lessons it files is a reader or an instrument-level odds input; none changes a strategy's state. The revoked cell reached that stage: `data/tester/registry.jsonl` carries `S-BG-7669` with `scorecard_status: passed`, `verified_on: 2026-09-11`. **Hussain's** — what a forward decay flag DOES to a passed strategy is a governance call, and 643's break-test found no policy separates a lucky pass from a real one inside three years at these effect sizes, so a default would be a fiat. **Not built, deliberately.**
+
+### 6. CONCURRENCY — four other sessions were live in this tree
+
+The baseline suite ran 14:05–14:41 and **spans the 14:11 wholesale re-pad of vault `05-build/open-items.md`** (every CL row padded to the widest cell AND four empty columns appended, 636KB → 3.6MB), restored by 14:31. That accounts for the `test_done_index`, `test_fault_intake` and `test_one_register` families in it, none of them mine; the diagnostic that identified it as a COLUMN-COUNT change rather than cosmetic padding — 143 insertions raw against 141 ignoring all whitespace — went to the session that reported it.
+
+`UNFOLDED_CL_BASELINE` is **not edited by this session**: measured twice at the moment of logging `CL-150`, the unfolded set read **64**, equal to the literal, because this session's +1 was offset by a concurrent fold. Session `-86` has since raised it to 65 for its own `CL-151`, and that lowering is not this session's to bank. `tools/register_order.py --write` was NOT run — `CL-151` is that it flips the whole register to CRLF on Windows — so the `Order` column is left unregenerated, deliberately, with the Seq row's own `Order` cell reading `DONE`.
+
+RULINGS: none asked and none resolved by this session. CL-140's two rulings were given by Hussain in session on 2026-10-08 and are recorded in addenda 642 and 643; this addendum BUILDS them and rules nothing. CL-141 needed none. One ruling is newly OWED and logged rather than defaulted: CL-150 — what a forward decay flag does to a passed strategy, and whether `promotion_judge` is the route. None self-resolved.
+FILES: `adaptive_apex/research/holdout_discipline.py` (new); `adaptive_apex/research/pbo.py`; `adaptive_apex/research/selection_overfit.py`; `scripts/loop_background.py`; `scripts/mc_cl140_holdout_discipline.py` (new); `tests/test_cl140_holdout_discipline.py` (new); `research/R-CL140-141-holdout-and-dominance.md` (new); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION`, keys "140" and "141" only); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (both written by the fault door for CL-150, its own lines only); vault `05-build/open-items.md` (the new `L31` row and CL-140 / CL-141's Status cells, those three lines only); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note under addendum 649, 2026-10-08, same day — the Seq row is **L32**, not the `L31` this block's heading and section 1 name.* While 649 was being written, session `-10` took `L31` for `CR-TRUSTED-PREFIX` (CL-142, addendum 648). The apply script's own guard REFUSED rather than overwrote it — *"REFUSED: L31 already exists — another session took it"* — and the row was re-targeted to `L32`, inserted after `L31`, with 916 pre-existing lines proved byte-identical. Nothing in the heading is struck, because the number in question is a Seq id inside the heading TEXT and not the addendum's own number, and fault CL-138 (F41, addendum 641) is precisely that the shared heading grammar reads a number struck in place. This is the same shape as addendum 640, whose own `CL_DISPOSITION` comment records *"the Seq row is L29, not the L28 the block was composed with"*; `adaptive_apex/governance/id_registry.py` carries the same note for this one.
+
+*Second dated note, same day: the register apply script REFUSED twice more before it wrote, and both refusals were correct.* (a) The `Item` cell was 140 characters against `ITEM_MAX_CHARS` 120 (`REG-37c`) and was shortened to 109 — the handover names that check as one of the four an estate-wide check costs a full suite to discover. (b) CL-140's Status cell no longer ended with `OPEN`: the rulings-sitting session had written *"OPEN — eng: build addenda 642 and 643 in judge_survivor"*, which is the instruction this fold satisfies. That text is **STRUCK and left struck** rather than discarded, and the script now proves the struck tail survives verbatim — a fold that silently replaces another session's words loses the record of what was asked.
+
+*Third dated note under addendum 649, 2026-10-08, same day — **this fold's own register row reads BUILT-AND-VERIFIED while every line of the build is UNCOMMITTED, and that is not evidence about this build.*** Session `-10` logged **CL-160** through the door (class K06, new cluster `F56-DONE-CREDITED-TO-ANY-COMMIT`) after `tools/done_index.py` credited its own `L31` row to commit `346b10c` — a "WIP: epitaxy pre-switch" commit from 11:08 that day, hours before that session's work existed and containing none of it. The rule asks whether a commit TOUCHED a file the claim names, never whether it CONTAINS the claim, so on a file several sessions commit daily the verification is close to automatic. **Checked against this fold's own row rather than taken on report:** `tools/done_index.py` prints `BUILT-AND-VERIFIED CR-HOLDOUT-DISCIPLINE open-items.md:290` right now, with `adaptive_apex/research/holdout_discipline.py` untracked and every other file of this fold uncommitted. The row names `scripts/loop_background.py`, which four sessions have touched today, so the index's verification of `L32` is worth nothing either way until a commit exists.
+
+**What the verification of this row actually rests on, stated here because the index cannot carry it:** `tests/test_cl140_holdout_discipline.py` (29 passing), `scripts/mc_cl140_holdout_discipline.py` GREEN with 36 of 36 plants RED across three seeds and 9 of 9 twins GREEN and byte-identical on a repeat run, and the replay over all 5,461 judged rows through the loop's OWN reducer — `FIRST_READ` 3,200, `RETRY_ALLOWED` 0, the clamp changing 0 verdicts, passed CELLS 15 before and 15 after, and 0 decision mismatches between the reduced and full rows. **CL-160 is a CHECK repair and R3 keeps it out of this build**; it is distinct from CL-111 (a BUILT claim read as a bare substring) and from CL-101 (content HEAD no longer has), both of which are about the CLAIM where this is about the VERIFICATION.
+
+*Fourth dated note, same day — `UNFOLDED_CL_BASELINE` is at **71** and the measurement reads **70**, and the gap is not this session's to close.* This fold banked its own −2 at 70 with its own measurement, struck in place and left struck. Session `-10` then raised 70 → 71 for CL-160, correctly and strictly +1. Re-measured twice at this session's own moment, both runs identical: **156 active CL issuances, 86 disposed, 70 undisposed, max id 160** — so one previously undisposed id was disposed by a third session after `-10` measured. `test_the_unfolded_fault_set_may_only_shrink` passes at 70 ≤ 71; `test_a_planted_unfolded_fault_is_caught` asserts the baseline exactly and is RED while the literal sits one high, which means the ratchet is stale-HIGH and would not presently notice one newly unfolded fault. **Not corrected here on purpose:** lowering it would bank another session's fold, which is the error the set form of `FOLDED_CL_IDS` exists to prevent, and the literal is the single most collision-prone line in the estate. The measurement is recorded so the next session to bank can use it rather than re-derive it.

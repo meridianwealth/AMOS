@@ -45,6 +45,16 @@ Sharpe 1.0 and 0.5. This is the number of forward bars the estate needs before "
 PLANT (leg A): --plant shuffle-truth — labels shuffled at score: every AUC must fall to ~0.5.
 DETERMINISM: one seed; nothing reads the clock. Resumable per-cell store.
 
+CL-136 (2026-10-08, cluster F39-SHUFFLE-PLANT-BAR): the PLANT line above was judged on ONE shuffle against a
+fixed 0.12 bar on the largest of seven AUCs, which a CORRECT harness clears 30.4-30.7% of the time (10,000
+shuffles, both stores) — so neither verdict was evidence, and addendum 510's "0.05 beyond what a shuffle
+produces" was read off that one draw. The verdict is now `shuffle_truth_control`: 2,000 permutations drawn
+by the plant, each scored by the real `score_plants`, the AUCs tested against the closed-form Mann-Whitney
+null (`adaptive_apex/research/shuffle_control.py`); the true AUCs' p-values are reported only when the
+harness passes. The legacy single shuffle (rng 3) is still printed, as a reading. Dev Sharpe and its t give
+IDENTICAL AUCs on the plants (n_dev is constant), so the family is six predictors, not seven. Gate:
+`scripts/mc_cl136_shuffle_plant.py`; note: research/R-CL136-shuffle-plant-bar.md.
+
 CL-134 (2026-10-08, cluster F37-SALTED-HASH-SEEDS): the DETERMINISM line above was FALSE for leg A
 until this date. Each cell's generator was seeded `[seed, hash(sym) % 10**6, len(fam)]`; Python salts
 `hash()` of a str per interpreter, so `subset_std` (the only predictor that draws) changed on every
@@ -201,11 +211,18 @@ def auc(score, label):
     return float((pos[:, None] > neg[None, :]).mean() + 0.5 * (pos[:, None] == neg[None, :]).mean())
 
 
-def score_plants(rows, plant):
+def score_plants(rows, plant, perm=None):
+    """`perm` (CL-136): a permutation of the rows' indices drawn by the CALLER; row i is scored with the
+    label of row perm[i]. Without one, `shuffle-truth` draws the single legacy shuffle (rng 3), kept so
+    the recorded artifacts of addenda 510 and 636 reproduce; it is a reading, never a verdict."""
     from scipy.stats import spearmanr
     lab = truth_labels(); rng = np.random.default_rng(3)
     R = [dict(x, label=lab.get(x["symbol"], "?")) for x in rows]
-    if plant == "shuffle-truth":
+    if perm is not None:
+        labels0 = [x["label"] for x in R]
+        for x, j in zip(R, perm):
+            x["label"] = labels0[int(j)]
+    elif plant == "shuffle-truth":
         labels = [x["label"] for x in R]; rng.shuffle(labels)
         for x, l in zip(R, labels):
             x["label"] = l
@@ -232,6 +249,65 @@ def score_plants(rows, plant):
         y = np.array([x["shortfall"] for x in good])
         b, *_ = np.linalg.lstsq(X, y, rcond=None); yhat = X @ b
         out["ols_r2_shortfall_on_predictors"] = float(1 - ((y - yhat) ** 2).sum() / ((y - y.mean()) ** 2).sum())
+    return out
+
+
+def shuffle_truth_control(rows, seed, shuffles=None):
+    """THE PLANT (CL-136): `shuffles` label permutations drawn HERE, each scored by the real `score_plants`,
+    the harness's AUCs judged against the closed-form permutation null (`shuffle_control.null_conformance`).
+    Then, only if the harness passes, the TRUE AUCs' permutation p-values — symbols permuted within plant
+    level among symbols with a good cell, raw and standardised max-T — the reading addendum 510 took from
+    one shuffle."""
+    from adaptive_apex.research import shuffle_control as sc
+    k = sc.DEFAULT_SHUFFLES if shuffles is None else int(shuffles)
+    lab = truth_labels()
+    bad0 = np.array([lab.get(x["symbol"], "?") != "genuine" for x in rows])
+    good = np.array([x["sr_is"] > 0.3 for x in rows]); gidx = np.where(good)[0]
+    values = {pr: [rows[i][pr] for i in gidx] for pr in PREDICTORS}
+    rng = np.random.default_rng([int(seed), 136])
+
+    def through_harness(perms):
+        aucs = {pr: [] for pr in PREDICTORS}; reported = []
+        for perm in perms:
+            res = score_plants(rows, "shuffle-truth", perm=perm)
+            for pr in PREDICTORS:
+                aucs[pr].append(res["auc_spurious_or_decay_vs_genuine"].get(pr))
+            g = res["by_label_good"]; reported.append(g["spurious"]["n"] + g["decay"]["n"])
+        return aucs, reported
+
+    perms = [rng.permutation(len(rows)) for _ in range(k)]
+    n_pos = [int(bad0[p][gidx].sum()) for p in perms]
+    aucs, reported = through_harness(perms)
+    control = sc.null_conformance(aucs, n_pos, values, expected_n_pos=reported)
+    out = {"control": control, "plant_result": control["verdict"]}
+    if control["verdict"] != "RED":
+        out["true_auc_pvalues"] = "WITHHELD: the harness failed its own control, so its null is not evidence"
+        return out
+    # The inferential null. A truth label belongs to a SYMBOL and a symbol carries up to four good cells, so
+    # the exchangeable unit is the symbol (Hemerik & Goeman 2018: the permutations must form a group that
+    # respects the null's exchangeability); and the two plant levels have different base rates, so symbols
+    # are permuted WITHIN level. Only symbols with a good cell take part: the question is about the cells
+    # that look good, and whether a cell looks good depends on its truth.
+    by_level = {}
+    for i in gidx:
+        by_level.setdefault(rows[i]["level"], {}).setdefault(rows[i]["symbol"], []).append(int(i))
+    within, w_pos = [], []
+    for _ in range(k):
+        p = np.arange(len(rows))
+        for lvl in sorted(by_level):
+            syms = sorted(by_level[lvl]); tgt = [syms[j] for j in rng.permutation(len(syms))]
+            for s, t in zip(syms, tgt):
+                p[by_level[lvl][s]] = by_level[lvl][t][0]      # any row of the target symbol carries its label
+        within.append(p); w_pos.append(int(bad0[p][gidx].sum()))
+    null_w, _ = through_harness(within)
+    true = score_plants(rows, None)["auc_spurious_or_decay_vs_genuine"]
+    n_true = int(bad0[gidx].sum())
+    sd_true = {pr: sc.mw_null_sd(values[pr], n_true) for pr in PREDICTORS}
+    sd_null = {pr: [sc.mw_null_sd(values[pr], n) for n in w_pos] for pr in PREDICTORS}
+    pv = sc.max_t_pvalues({pr: true[pr] for pr in PREDICTORS}, null_w, true_sd=sd_true, null_sd=sd_null)
+    pv["unit"] = "symbol, within plant level, among symbols with a good cell"
+    pv["symbols"] = {lvl: len(v) for lvl, v in sorted(by_level.items())}
+    out["true_auc_pvalues"] = pv
     return out
 
 
@@ -299,6 +375,7 @@ def main(argv=None) -> int:
     # the default is the re-run under `cell_seed_entropy`, which `read_store` will not mix with it.
     ap.add_argument("--store", default="data/plants/decay_predictors_cl134_20261008.jsonl")
     ap.add_argument("--plant", choices=["shuffle-truth"], default=None)
+    ap.add_argument("--shuffles", type=int, default=None, help="CL-136: label permutations for the plant's control")
     ap.add_argument("--artifact", default=None)
     a = ap.parse_args(argv)
     try:
@@ -322,10 +399,33 @@ def main(argv=None) -> int:
     res = score_plants(rows, a.plant)
     print(json.dumps(res, indent=2))
     if a.plant == "shuffle-truth":
+        # CL-136: the one legacy shuffle above is printed as a READING. Its old verdict (largest |AUC - 0.5|
+        # against 0.12) failed a correct harness 30.4-30.7% of the time; the verdict is now the control's.
         aucs = [v for v in res["auc_spurious_or_decay_vs_genuine"].values() if v is not None]
         worst = max(abs(v - 0.5) for v in aucs) if aucs else 0.0
-        print(f"\nPLANT shuffle-truth: largest |AUC - 0.5| {worst:.2f} -> " + ("RED" if worst < 0.12 else "GREEN: FIX THE HARNESS"))
-        res["plant_result"] = "RED" if worst < 0.12 else "GREEN"
+        res["legacy_single_shuffle_largest_dev"] = worst
+        ctl = shuffle_truth_control(rows, a.seed, a.shuffles)
+        c = ctl["control"]
+        print(f"\nlegacy single shuffle (a reading, not a verdict): largest |AUC - 0.5| {worst:.3f}")
+        for g, v in c["groups"].items():
+            print(f"  {g:22s} mean AUC {v['mean_auc']:.4f}  mean z {v['mean_z']:+.3f} (|t| {v['t_mean']:.2f})  "
+                  f"var z {v['var_z']:.3f} (|t| {v['t_var']:.2f})" + ("  <- FLAG" if v["flag"] else ""))
+        for pr_, v in c["pairs"].items():
+            if v["flag"]:
+                print(f"  JOINT {pr_}: r {v['r']:+.3f} vs midrank r {v['expected_r']:+.3f}  <- FLAG")
+        print(f"PLANT shuffle-truth: {c['shuffles']} shuffles through the real score path, {c['tests']} tests at "
+              f"family-wise {c['alpha_fw']} (|t| > {c['critical_z']:.2f}), count mismatches {c['count_mismatch']} -> "
+              + ("RED (the harness scores a shuffle as the null requires)" if c["verdict"] == "RED" else "GREEN: FIX THE HARNESS"))
+        pv = ctl["true_auc_pvalues"]
+        if isinstance(pv, dict):
+            print(f"TRUE AUCs, permuted by {pv['unit']} {pv['symbols']} ({pv['draws']} draws; standardised max-T, "
+                  f"95% of the null max {pv['null_q95_of_max']:.2f}):")
+            for pr, v in pv["predictors"].items():
+                print(f"  {pr:11s} AUC {v['auc']:.3f}  p raw {v['p_raw']:.3f}  p max-T {v['p_max_t']:.3f}")
+        else:
+            print(pv)
+        res["shuffle_control"] = c; res["true_auc_pvalues"] = pv
+        res["plant_result"] = ctl["plant_result"]
     if a.artifact:
         Path(a.artifact).parent.mkdir(parents=True, exist_ok=True)
         Path(a.artifact).write_text(json.dumps({"seed": a.seed, "plant": a.plant, "plants": res}, indent=2, sort_keys=True), encoding="utf-8")

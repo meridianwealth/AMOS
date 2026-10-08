@@ -849,6 +849,14 @@ CL_DISPOSITION: dict = {
     # call carry a reason - fixed as its own act 2026-10-08 (F37;
     # research/R-CL134-salted-hash-seeds.md).
     "134": "CR-CHECK-CAN-ANSWER",
+    # CL-136, found by CL-134's fix, attaches to L14 the same way: the decay
+    # gate's shuffle-truth plant judged ONE shuffle against a 0.12 bar a correct
+    # harness clears ~30% of the time; it is now K shuffles judged against the
+    # closed-form Mann-Whitney null (`adaptive_apex/research/shuffle_control.py`),
+    # and the row's own remedy, a calibrated one-shuffle bar, was refuted as blind
+    # to a skipped shuffle - fixed as its own act 2026-10-08 (F39;
+    # research/R-CL136-shuffle-plant-bar.md).
+    "136": "CR-CHECK-CAN-ANSWER",
     "84": "HC-STALE-INPUT",
     "90": "HC-HARNESS-REPAIR",
     "91": "HC-HARNESS-REPAIR",
