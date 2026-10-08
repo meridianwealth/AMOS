@@ -2400,7 +2400,16 @@ def _strategy_exam(root: str, sid: str) -> Optional[dict]:
                 "f28": []}
     d = rec.get("g1_doors") or {}
 
+    # F02 / CL-02 (addendum 622, 2026-10-08): a door RETIRED by ruling is not
+    # required. A row judged after the retirement carries no
+    # `drawdown_envelope` in `g1_doors`, and requiring it PASSED would have
+    # drawn ROBUST red on every new pass for a door that no longer exists; a
+    # row judged before it still carries the door and is read as it was.
+    from adaptive_apex.research.robustness_gate import RETIRED_DOORS
+
     def ok(*keys):
+        keys = tuple(k for k in keys
+                     if not (k in RETIRED_DOORS and k not in d))
         return 1 if all(d.get(k) == "PASSED" for k in keys) and keys \
             else 0
     gates = [

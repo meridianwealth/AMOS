@@ -143,7 +143,11 @@ def test_door_records_serialise_values_thresholds_and_none():
     assert "MinTRL" in ss["reason"]
     # a reason on a PASS, on every door, is the whole of the change
     assert all(r["reason"].strip() for r in rec.values()), rec
-    assert rec["drawdown_envelope"]["value"] is None and rec["drawdown_envelope"]["state"] == "CANNOT_EVALUATE"
+    # AMENDED 2026-10-08 (addendum 622, CL-02): drawdown_envelope is a
+    # RETIRED record, serialised by the same function from `retired_doors`.
+    ret = door_records(v.retired_doors)
+    assert ret["drawdown_envelope"]["value"] is None and ret["drawdown_envelope"]["state"] == "CANNOT_EVALUATE"
+    assert "drawdown_envelope" not in rec
     assert rec["parameter_plateau"]["value"] is None and rec["parameter_plateau"]["state"] == "PASSED"
     # no pair by construction reads `replays: None`, never False: "cannot be
     # replayed" and "replayed and disagreed" are different facts.
@@ -152,7 +156,8 @@ def test_door_records_serialise_values_thresholds_and_none():
     # a caller that supplies no KC record is MARKED, never read as verified
     assert rec["kc1_risk_gate"]["branch"] == "undeclared"
     assert rec["kc1_risk_gate"]["comparison"] is None
-    assert set(rec) == {d.name for d in v.doors} and len(rec) == 8
+    # ~~len(rec) == 8~~ — seven doors since addendum 622 (CL-02)
+    assert set(rec) == {d.name for d in v.doors} and len(rec) == 7
 
 
 def test_door_records_keep_no_non_finite_figure():

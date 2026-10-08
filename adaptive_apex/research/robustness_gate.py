@@ -70,6 +70,45 @@ accounting where it belongs, with the callers that produce the inputs.
 reports CANNOT_EVALUATE with the reason threaded through. It never means "skip
 this door silently".
 
+AMENDED 2026-10-08 — GATE 1 HAS SEVEN DOORS (F02, fault CL-02, addendum 622)
+=============================================================================
+Hussain, in session 2026-10-07, a §51 amendment to R-CL-15: *"remove it as a
+check but make sure it gets bought up when we set the real limit"*.
+`drawdown_envelope` tested `resampled_p95 <= max(closed_form, resampled_p95)`
+— `x <= max(a, x)`, true by construction — and on the record it FAILED 0 of
+5,462 judged rows (2,362 PASSED, 3,100 CANNOT_EVALUATE, measured 2026-10-08).
+It is therefore no longer a door: it cannot move `state`. **It is not
+deleted.** It is still computed and returned in `GateVerdict.retired_doors`,
+because R-CL-11's *"used again at sizing"* half and R-CL-12's F28 bad-luck
+dial both read its value, and because the re-raise the ruling requires needs
+the evidence this door would have read against a real limit. The re-raise is
+`R-CL-31` in `governance/ruling_register.py` (PENDING_TRIGGER), evaluated by
+that module's `drawdown_reraise_due` — there and not here, because this
+module imports nothing from the estate.
+
+~~THE GATE'S VERDICT ... only eight evaluated passes pass it~~ — read "seven"
+from 2026-10-08; the three-state rule itself is unchanged.
+
+AMENDED 2026-10-08 — DOOR 1's "NEVER" BRANCH (F02, fault CL-128)
+================================================================
+Door 1's comment said a MinTRL of "never" is converted by the caller into
+None and reported CANNOT_EVALUATE, *"the EDGE, and g2 is where the edge is
+judged"*. The loop did the opposite (it passes `inf`, and the door FAILED),
+which is CL-128's contradiction between two owners. **The code is right and
+the comment is the stale owner**: since addendum 621 (CL-01) g2 RANKS and
+gates nothing, so this door's FAILED is the only place gate 1 refuses a
+holdout whose Sharpe is at or below zero. Bailey & López de Prado (2012)
+define MinTRL only for an observed Sharpe ABOVE the threshold; below it no
+length of record rejects the null, so "fail" is the true verdict and "not
+evaluable" would have waved a negative holdout through gate 1. What was wrong
+was the RECORD: it read as a length shortfall ("MinTRL of inf") and CL-15
+counted it as one. The branch is now `never` and the reason names the edge.
+The persisted pair (observations, threshold None) is deliberately UNCHANGED:
+`holdout_discipline._required_from` reads the threshold to size a retry, and
+a numeric threshold here (the obvious "Sharpe > 0" pair) would have handed it
+a requirement of ZERO and opened an immediate retry for every such failed
+cell — refuted before it was written.
+
 DETERMINISM
 ===========
 Pure assembly over supplied values. No clock, no randomness, no I/O.
@@ -77,6 +116,7 @@ Pure assembly over supplied values. No clock, no randomness, no I/O.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from enum import Enum
 from typing import Mapping, Optional
@@ -96,6 +136,22 @@ from typing import Mapping, Optional
 #: `research.bar_data` and `research.detectability`); nothing in `research`
 #: imports `strategy_testing`, so the recorder stays free of the gate.
 COMPARISONS: tuple = (">", ">=", "<", "<=")
+
+#: THE SEVEN DOORS, in record order (R-CL-15 as amended by addendum 622).
+#: Named once so a consumer asking "is every door PASSED?" can ask it of the
+#: doors that exist rather than of a list it wrote down when there were eight.
+GATE_ONE_DOORS: tuple = (
+    "sample_sufficiency", "parameter_plateau", "regime_lag",
+    "cost_speed_limit", "kc1_risk_gate", "kc2_return_floor", "kc3_fragility")
+
+#: Doors retired by ruling: still COMPUTED and recorded, never gating. The
+#: value is the ruling that retired it and the register entry that re-raises
+#: it, so a reader of a retired record can follow it to both.
+RETIRED_DOORS: Mapping = {
+    "drawdown_envelope": ("retired by addendum 622 (CL-02, a §51 amendment "
+                          "to R-CL-15); re-raised by R-CL-31 when a real loss "
+                          "limit for this book is ruled"),
+}
 
 
 def apply_comparison(comparison: str, value: float, threshold: float) -> bool:
@@ -172,6 +228,11 @@ class GateVerdict:
     state: DoorState
     doors: tuple
     reason: str
+    #: Doors RETIRED by ruling (`RETIRED_DOORS`), computed exactly as before
+    #: and recorded here — never in `doors`, never read by `state`. Their
+    #: own `state` is what the door WOULD have read; it decides nothing.
+    #: F28's bad-luck dial and the R-CL-31 re-raise both read them.
+    retired_doors: tuple = ()
 
     @property
     def failed_doors(self) -> tuple:
@@ -333,11 +394,32 @@ def assemble(*,
     # rather than deciding that "never" means "failed" here. The distinction
     # matters: "never significant against this threshold" is a property of
     # the EDGE, and g2 is where the edge is judged.
+    #
+    # ~~"the caller converts that refusal into None + reason, and the door
+    # reports it as unevaluable"~~ — struck 2026-10-08 (CL-128, see the
+    # module docstring): no caller ever did, and since addendum 621 g2 gates
+    # nothing, so the door's FAILED is correct. The "never" case is now its
+    # OWN BRANCH, so no reader counts it as a sample-length shortfall.
     if observations is None or min_track_record is None:
         doors.append(_door("sample_sufficiency", passed=None, value=None,
                            threshold=min_track_record,
                            reason=mintrl_reason or "MinTRL or observation count unavailable",
                            branch="unavailable", scale="observations"))
+    elif math.isinf(min_track_record) and min_track_record > 0:
+        # The pair stays (observations, inf) — persisted as (n, None) — and
+        # "MinTRL of inf" stays in the reason, because two decision-path
+        # readers parse exactly that (`holdout_discipline._required_from`,
+        # and the loop's own prior-read slimmer). What changes is the branch
+        # and the words: this is the EDGE failing, not the sample's length.
+        why = f" ({mintrl_reason})" if mintrl_reason else ""
+        doors.append(_door(
+            "sample_sufficiency", passed=False,
+            value=float(observations), threshold=min_track_record,
+            reason=(f"{observations} observations against a MinTRL of inf: "
+                    f"NEVER — no record length establishes an edge whose "
+                    f"holdout Sharpe is at or below zero{why}; an edge "
+                    f"failure, not a sample-length one (CL-128)"),
+            comparison=">=", branch="never", scale="observations"))
     else:
         doors.append(_door(
             "sample_sufficiency", passed=observations >= min_track_record,
@@ -385,19 +467,28 @@ def assemble(*,
                            scale="bars"))
 
     # 4 — drawdown envelope, against R-CL-16's calculated limit.
+    # RETIRED 2026-10-08 (addendum 622, CL-02): computed exactly as before and
+    # recorded in `retired`, NEVER appended to `doors` — so it cannot reach
+    # `state`. ~~`doors.append(_door("drawdown_envelope", ...))`~~ struck.
+    retired = []
+    _retired_note = RETIRED_DOORS["drawdown_envelope"]
     if resampled_p95_drawdown is None or drawdown_limit is None:
-        doors.append(_door("drawdown_envelope", passed=None,
-                           value=resampled_p95_drawdown, threshold=drawdown_limit,
-                           reason=drawdown_reason or "resampled p95 or limit unavailable",
-                           branch="unavailable", scale="fraction of equity"))
+        retired.append(_door("drawdown_envelope", passed=None,
+                             value=resampled_p95_drawdown,
+                             threshold=drawdown_limit,
+                             reason=(drawdown_reason or
+                                     "resampled p95 or limit unavailable")
+                             + f" [{_retired_note}]",
+                             branch="retired_unavailable",
+                             scale="fraction of equity"))
     else:
-        doors.append(_door(
+        retired.append(_door(
             "drawdown_envelope",
             passed=resampled_p95_drawdown <= drawdown_limit,
             value=resampled_p95_drawdown, threshold=drawdown_limit,
             reason=f"p95 drawdown {resampled_p95_drawdown:.3f} vs limit "
-                   f"{drawdown_limit:.3f}",
-            comparison="<=", branch="p95_vs_limit",
+                   f"{drawdown_limit:.3f} [{_retired_note}]",
+            comparison="<=", branch="retired_p95_vs_limit",
             scale="fraction of equity"))
 
     # 5 — cost speed limit. Today this is CANNOT_EVALUATE for every instrument
@@ -490,5 +581,9 @@ def assemble(*,
                   + "; ".join(f"{d.name} ({d.reason})" for d in unknown))
     else:
         state = DoorState.PASSED
-        reason = "all eight doors evaluated and passed"
-    return GateVerdict(state=state, doors=tuple(doors), reason=reason)
+        # ~~"all eight doors evaluated and passed"~~ — seven since addendum 622
+        reason = "all seven doors evaluated and passed"
+    assert tuple(d.name for d in doors) == GATE_ONE_DOORS, (
+        "the door list drifted from GATE_ONE_DOORS")
+    return GateVerdict(state=state, doors=tuple(doors), reason=reason,
+                       retired_doors=tuple(retired))

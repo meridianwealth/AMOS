@@ -1054,6 +1054,21 @@ CL_DISPOSITION: dict = {
     # moved fell OUT of the targeting table at K 120 -> 82: detection got
     # worse (CL-157; research/R-F54-opportunity-stage-moved.md).
     "157": "CR-OPPORTUNITY-STAGE",
+    # F02 `GATES-THAT-CANNOT-FAIL`, Seq L39 (2026-10-08). The four rulings of
+    # addenda 621-623 BUILT exactly — g2 stamped a ranking score (CL-01);
+    # seven doors with `drawdown_envelope` RETIRED, still computed, its
+    # re-raise `R-CL-31` PENDING_TRIGGER (CL-02); the stale share in SHADOW on
+    # every judged row (CL-03). CL-128's "never" branch declared with no
+    # verdict moved; CL-165, found by the cluster's own gate, fixed; CL-13
+    # asked of the REAL judge (`scripts/mc_f02_gates.py` leg J). CL-65 is NOT
+    # disposed: its figures are derived, wired nowhere, and owed back to
+    # Hussain (research/R-F02-gates-that-cannot-fail.md).
+    "01": "CR-GATES-CAN-FAIL",
+    "02": "CR-GATES-CAN-FAIL",
+    "03": "CR-GATES-CAN-FAIL",
+    "13": "CR-GATES-CAN-FAIL",
+    "128": "CR-GATES-CAN-FAIL",
+    "165": "CR-GATES-CAN-FAIL",
 }
 
 

@@ -6,6 +6,14 @@ proposed build folded in. Seed 20260930.
     python scripts/mc_discrimination.py --plant-leak    # must go RED
     python scripts/mc_discrimination.py --artifact artifacts/mc_discrimination.json
 
+*Dated note, 2026-10-08 (F02, CL-13): this script is a MODEL of the judge —
+arm T is MinTRL AND KC4 only — and addendum 454 measured the real judge at 0%
+where T predicted 80% at Sharpe 1.0. Its figures stand as upper bounds for the
+statistical doors alone. The same question asked of the REAL judge (the
+seven doors after addendum 622, KC4, g2 as a ranking score), sandboxed, with
+per-door discrimination, is leg J of `scripts/mc_f02_gates.py`. Left
+unchanged otherwise, so its artifact stays reproducible.*
+
 THE QUESTION, STATED BEFORE THE ARMS
 ====================================
 Discrimination is two numbers on ONE population: the pass rate on worlds with

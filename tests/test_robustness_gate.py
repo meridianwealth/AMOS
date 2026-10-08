@@ -67,9 +67,11 @@ def test_the_cost_door_cannot_pass_against_the_empty_registry():
 
 
 def test_all_eight_evaluated_and_passing_passes():
+    # AMENDED 2026-10-08 (addendum 622, CL-02): SEVEN doors; the name is kept
+    # so this test's identity survives the amendment. ~~len == 8~~.
     verdict = _all_passing()
     assert verdict.state is DoorState.PASSED
-    assert len(verdict.doors) == 8
+    assert len(verdict.doors) == 7
     assert all(d.state is DoorState.PASSED for d in verdict.doors)
 
 
@@ -83,11 +85,15 @@ def test_the_verdict_exposes_no_boolean_shortcut():
 # ---------------------------------------------------------------- the doors
 
 def test_the_eight_doors_are_present_and_named():
-    names = {d.name for d in _all_passing().doors}
+    # AMENDED 2026-10-08 (addendum 622, CL-02): `drawdown_envelope` is no
+    # longer a door — it is a RETIRED record, computed and never gating.
+    verdict = _all_passing()
+    names = {d.name for d in verdict.doors}
     assert names == {
         "sample_sufficiency", "parameter_plateau", "regime_lag",
-        "drawdown_envelope", "cost_speed_limit",
+        "cost_speed_limit",
         "kc1_risk_gate", "kc2_return_floor", "kc3_fragility"}
+    assert [d.name for d in verdict.retired_doors] == ["drawdown_envelope"]
 
 
 def test_mintrl_door_fails_on_too_few_observations():
@@ -120,9 +126,14 @@ def test_the_lag_door_defers_to_the_measurements_own_rule():
 
 
 def test_the_drawdown_door_compares_against_the_supplied_limit():
+    # AMENDED 2026-10-08 (addendum 622, CL-02): the comparison is still made
+    # and recorded — what it would have read — and it no longer moves the
+    # gate. ~~`assert door.state is FAILED` on `verdict.doors`~~.
     verdict = _all_passing(resampled_p95_drawdown=0.30, drawdown_limit=0.25)
-    (door,) = [d for d in verdict.doors if d.name == "drawdown_envelope"]
+    (door,) = [d for d in verdict.retired_doors
+               if d.name == "drawdown_envelope"]
     assert door.state is DoorState.FAILED
+    assert verdict.state is DoorState.PASSED
 
 
 def test_every_unknown_door_carries_a_reason():
@@ -140,7 +151,10 @@ def test_f28_values_ride_on_the_doors():
     verdict = _all_passing()
     by_name = {d.name: d for d in verdict.doors}
     assert by_name["sample_sufficiency"].value == 1000.0
-    assert by_name["drawdown_envelope"].value == 0.10
+    # AMENDED 2026-10-08 (addendum 622): the bad-luck dial now rides on the
+    # RETIRED record, which is why that record is kept and not deleted.
+    retired = {d.name: d for d in verdict.retired_doors}
+    assert retired["drawdown_envelope"].value == 0.10
     assert by_name["kc1_risk_gate"].value == 1.5
     # AMENDED 2026-08-28 (operator ruling, addendum 130): the door's bar is
     # "any better than buy-and-hold"; §6's 1.25x lives on as the RECORDED

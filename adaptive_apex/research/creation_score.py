@@ -74,6 +74,24 @@ class CreationScoreMisuse(Exception):
     """The score was asked for on inputs that cannot honestly produce one."""
 
 
+#: **WHAT THE SCORE IS FOR — ruled, and stamped on every record (F02, CL-01).**
+#: Hussain, in session 2026-10-07 (addendum 621), adopting: *"use the score to
+#: rank strategies, label it clearly as a ranking, and don't let it pass or
+#: fail anything."* g3 and g4 carried their `unruled` stamp; g2 carried none,
+#: so a reader took a ranking score for a gate. This is g2's stamp, in its own
+#: words. The paper's 0.95 (`DeflatedSharpeResult.significant`) is the
+#: authors' convention for ONE investor judging ONE strategy; in this estate
+#: the many-tries question is KC4's (R-CL-23), and asking it twice would have
+#: failed 10 of the 23 passes on record (addendum 621's count, 2026-10-07)
+#: with no evidence they are worse.
+RANKING_ROLE = ("RANKING score — gates nothing (addendum 621, CL-01); KC4 "
+                "is the one many-tries door (R-CL-23)")
+#: What re-opens CL-01, carried with the stamp so the reader of a row finds
+#: it without the ledger: addendum 621's own condition.
+RANKING_REOPENS = ("the forward record, at N >= 30 distinct strategies, "
+                   "showing low-score passes doing worse than high-score ones")
+
+
 @dataclass(frozen=True)
 class CreationScore:
     """R-CL-23's record: the score, its companions, and what they rest on."""
@@ -99,6 +117,14 @@ class CreationScore:
     #: The expected maximum Sharpe among `effective_trials` tries — the
     #: threshold the DSR deflated against.
     expected_max_sharpe: float
+    #: THE STAMP (CL-01, addendum 621): what this number may be used for.
+    #: A field and not a docstring, so it travels onto every judged row.
+    role: str = RANKING_ROLE
+
+    def stamp(self) -> dict:
+        """The persisted form of the stamp, beside `g2_creation_score`."""
+        return {"role": self.role, "gates": False,
+                "reopens_when": RANKING_REOPENS}
 
 
 def haircut_sharpe(*, sharpe: float, observations: int,
@@ -123,8 +149,24 @@ def haircut_sharpe(*, sharpe: float, observations: int,
     p_adj = min(p * trials, 1.0)
     if p_adj >= 1.0:
         adjusted = 0.0
-    else:
+    elif 1.0 - p_adj / 2.0 < 1.0:
         adjusted = _norm_ppf(1.0 - p_adj / 2.0) / scale
+    else:
+        # F02 (2026-10-08), found by `scripts/mc_f02_gates.py`'s first run:
+        # beyond z = |SR| sqrt(T-1) of about 8.3, `1 - Phi(z)` rounds to 0,
+        # so `1 - p_adj/2` is exactly 1.0 and `_norm_ppf` raised
+        # DeflatedSharpeMisuse — which `compute`'s caller does not catch
+        # (it catches CreationScoreMisuse), so a very strong or very long
+        # holdout raised out of the judge. The tail is taken from `erfc`,
+        # which does not underflow until z is near 38, and inverted on the
+        # LOWER tail, which Acklam's approximation gives exactly by symmetry.
+        # Every input the old line answered still takes the old line, so
+        # this branch changes only inputs that used to raise. Past erfc's own
+        # underflow the Bonferroni haircut is below float resolution and the
+        # Sharpe is returned unhaircut, which is the limit.
+        p_tail = math.erfc(abs(sharpe) * scale / math.sqrt(2.0)) * trials
+        adjusted = (abs(sharpe) if p_tail <= 0.0
+                    else -_norm_ppf(min(p_tail, 1.0) / 2.0) / scale)
     hsr = math.copysign(adjusted, sharpe) if sharpe != 0 else 0.0
     fraction = 0.0 if sharpe == 0 else (abs(sharpe) - abs(hsr)) / abs(sharpe)
     return hsr, fraction

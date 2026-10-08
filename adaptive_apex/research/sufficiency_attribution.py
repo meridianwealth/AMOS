@@ -166,7 +166,11 @@ def read_row(row: Mapping) -> DoorReading:
     obs, thr, state = rec.get("value"), rec.get("threshold"), rec.get("state")
     if state == "CANNOT_EVALUATE":
         return DoorReading(sid, interval, UNAVAILABLE, obs, None, sole)
-    if thr is None and "MinTRL of inf" in reason:
+    # F02 / CL-128 (2026-10-08): the gate now DECLARES the case — branch
+    # `never` — so the record says what this reader used to infer from a
+    # substring. The substring stays for the 893+ rows written before it.
+    if rec.get("branch") == "never" or (thr is None
+                                        and "MinTRL of inf" in reason):
         # `door_records` persists a non-finite threshold as None and keeps
         # the fact in the reason; the loop writes inf for a holdout Sharpe
         # at or below zero.

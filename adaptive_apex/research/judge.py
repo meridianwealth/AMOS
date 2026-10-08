@@ -314,10 +314,18 @@ def judge(*, g1: GateVerdict,
             "unmeasurable — an absent record is indistinguishable from a "
             "question never asked, and F23 reserves their columns.")
 
+    # F02 / CL-01 (addendum 621, 2026-10-08): the reason says what decided.
+    # ~~"passed: creation score X against N effective trials"~~ read as if the
+    # score had been compared to something; it never was, and since 621 it is
+    # ruled a RANKING score. `decided_by` keeps "G2" — it names the last gate
+    # the judgement reached, which the scorecard's "failed: G<n>" column
+    # reads, and changing it would re-label every historical pass.
     return Judgement(state=DoorState.PASSED, g1=g1, g2=g2, g3=g3, g4=g4,
                      g5=g5, decided_by="G2",
-                     reason=(f"passed: creation score {g2.deflated_sharpe:.4f} "
-                             f"against {g2.effective_trials} effective trials; "
+                     reason=(f"passed: G1's seven doors; creation score "
+                             f"{g2.deflated_sharpe:.4f} against "
+                             f"{g2.effective_trials} effective trials is a "
+                             "RANKING score and gated nothing (addendum 621); "
                              "g3/g4 recorded (thresholds unruled); g5 annotated"),
                      mechanism=mech, mechanism_version=mech_version,
                      mechanism_note=mech_note)

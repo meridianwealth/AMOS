@@ -1764,6 +1764,13 @@ RULINGS: tuple = (
                "family was taken rather than widening the register pattern to "
                "admit suffixed ids."),
     ),
+    # AMENDED BY ADDENDUM 622 (2026-10-07, a §51 amendment ruled by Hussain
+    # in session, CL-02): `drawdown_envelope` is RETIRED as a door — gate 1
+    # has SEVEN, built 2026-10-08 in `research/robustness_gate.py`
+    # (`GATE_ONE_DOORS`, `RETIRED_DOORS`). The text below is left exactly as
+    # ratified, because this entry's text is the 2026-08-27 formulation and
+    # rewriting it would erase what was ratified then; the amendment's
+    # re-raise is the PENDING_TRIGGER `R-CL-31` at the end of this register.
     Ruling(
         ruling_id="R-CL-15",
         ratified_on="2026-08-27",
@@ -2657,7 +2664,70 @@ RULINGS: tuple = (
         ),
     ),
 
+    # ══════════ F02 / CL-02 (2026-10-08): the RE-RAISE that addendum 622's
+    # ruling made part of itself — "remove it as a check but make sure it
+    # gets bought up when we set the real limit". The retirement is the
+    # ruling; THIS is the question it left open, which is why it is a
+    # PENDING_TRIGGER and not an IN_FORCE entry. Until this entry existed the
+    # trigger was on the record and nothing surfaced it (addendum 622's own
+    # words: "stated so a reader does not assume a mechanism that is not
+    # built").
+    #
+    # **THE CONDITION IS A RULED LIMIT, NOT A CONFIGURED ONE**, and the
+    # distinction was checked before it was written: `config/system.yaml`
+    # already carries `risk.max_daily_loss_quote: 25.0`, the live bot's daily
+    # order refusal (`runtime/kill_conditions.py`'s ledger entry: "that is
+    # **not** a kill switch firing"), and R-I50 §3
+    # found no ruled capital-at-risk fraction. A trigger keyed on "any loss
+    # number in config" would have fired the day it was written on a value
+    # nobody ruled as this book's limit. So the family `R-LOSS-` is RESERVED
+    # for it: the act of ruling the book's loss limit is registering an
+    # `R-LOSS-n`, and `drawdown_reraise_due` reads exactly that.
+    Ruling(
+        ruling_id="R-CL-31",
+        ratified_on="2026-10-07",
+        ratified_by="Hussain (in session, addendum 622)",
+        status=RulingStatus.PENDING_TRIGGER,
+        text_provenance="LEDGER_FORMULATION",
+        trigger_condition=(
+            "this register holds a BINDING ruling in the reserved `R-LOSS-` "
+            "family — the ruled loss limit (capital-at-risk or maximum-loss "
+            "fraction) for this book. MECHANICAL: `drawdown_reraise_due()` "
+            "in this module, evaluated by tests/test_f02_gates.py. A loss "
+            "figure in config is not a ruling and does not fire it."),
+        text=("OPEN QUESTION, NOT YET RULED. When a real loss limit for this "
+              "book is ruled, does `drawdown_envelope` return as a gate-1 "
+              "door, tested against THAT limit rather than against "
+              "max(closed_form, bootstrap_p95)? Hussain's words when he "
+              "retired it: \"remove it as a check but make sure it gets "
+              "bought up when we set the real limit\"."),
+        basis=("Addendum 622 (CL-02): the door tested resampled_p95 <= "
+               "max(closed_form, resampled_p95), true by construction; 0 "
+               "FAILED in 5,428 judged rows when ruled, 0 in 5,462 when "
+               "built. R-I50 §3 option (b): a floor that is a fact for this "
+               "book would give the door something to reject. The door's "
+               "reading is still computed on every judged row (the retired "
+               "record, `g1_retired_door_values`), so the evidence the "
+               "re-raise needs exists when the trigger fires."),
+    ),
+
 )
+
+
+#: The reserved family for the ruled loss limit of this book (R-CL-31).
+LOSS_LIMIT_FAMILY = "R-LOSS-"
+
+
+def drawdown_reraise_due(rulings: Optional[tuple] = None) -> tuple:
+    """R-CL-31's trigger, evaluated: the BINDING `R-LOSS-` rulings, if any.
+
+    Empty means the retired drawdown door stays retired and nothing is owed.
+    Non-empty means the question R-CL-31 holds is LIVE and must be brought to
+    Hussain — the re-raise he asked for. It decides nothing itself.
+    """
+    pool = RULINGS if rulings is None else rulings
+    return tuple(r.ruling_id for r in pool
+                 if r.ruling_id.startswith(LOSS_LIMIT_FAMILY) and r.binds)
 
 
 def by_id(ruling_id: str) -> Optional[Ruling]:

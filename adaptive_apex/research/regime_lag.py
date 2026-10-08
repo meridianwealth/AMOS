@@ -72,7 +72,9 @@ class LagMeasurement:
     #: missed — and the bars those regimes spanned. Their ratio is the
     #: STALE SHARE: the quantity that carries the harm of lag (the simulation
     #: found no lag quantile against the hold discriminates; this does). The
-    #: door does NOT read it: its bound is a number and the ruling is open.
+    #: door does NOT read it: ~~its bound is a number and the ruling is
+    #: open~~ — RULED 2026-10-07 (addendum 623): bound 0.25, in SHADOW first;
+    #: `stale_share_shadow` below is that shadow, and it still gates nothing.
     stale_bars: int = 0
     regime_bars: int = 0
 
@@ -101,6 +103,58 @@ class LagMeasurement:
             # longer describes the filter. Fail on the evidence of the misses.
             return False
         return self.median_lag < median_holding_period_bars
+
+
+#: THE RULED BOUND (Hussain, in session 2026-10-07, addendum 623, a §51
+#: amendment to the gate-1 door: *"I'd set the limit at 25% of the time, but
+#: first run it on the side for a while, recording what it would reject
+#: without rejecting anything"* — "adopt it."). Provenance of the figure
+#: itself: R-I50 §4's oracle threshold, grade E, a priori, pre-registered.
+STALE_SHARE_BOUND = 0.25
+
+#: Shadow until a LATER ruling makes it binding on the shadow record. A
+#: literal, not a flag a caller could flip — the same posture as
+#: `selection_overfit.SelectionOverfit.gates`.
+STALE_SHARE_GATES = False
+
+
+def stale_share_shadow(m: Optional[LagMeasurement], *,
+                       basis: str = "") -> dict:
+    """What the ruled stale-share door WOULD say about one judged cell.
+
+    **SHADOW (addendum 623).** It is persisted on every judged row and decides
+    nothing: `gates` is the literal False, and the median-lag door the gate
+    still reads is untouched. `would_reject` is True when the share EXCEEDS
+    the bound — "25% of the time" is the most the label may be wrong and
+    still pass, so equality passes. None, with the reason, where no regime
+    was observed or nothing was measured: a share over zero bars is not zero,
+    and an unmeasured cell must not read as one the door would pass.
+
+    The ruling's own re-open condition is a property of the WHOLE record —
+    *"the shadow record showing the bound rejects nearly everything or
+    nothing"* — so this function says only what one cell would read, and the
+    tally is the shadow record's (`scripts/mc_f02_gates.py`).
+    """
+    rec = {"statistic": "stale_share", "bound": STALE_SHARE_BOUND,
+           "comparison": "<=", "gates": STALE_SHARE_GATES,
+           "ruling": "addendum 623 (CL-03): shadow first, then a later "
+                     "ruling on the shadow record",
+           "basis": basis}
+    if m is None:
+        return {**rec, "value": None, "would_reject": None,
+                "reason": "no lag measurement for this cell"}
+    share = m.stale_share
+    rec.update({"stale_bars": m.stale_bars, "regime_bars": m.regime_bars,
+                "transitions": m.transitions, "unresolved": m.unresolved,
+                "median_lag": m.median_lag})
+    if share is None:
+        return {**rec, "value": None, "would_reject": None,
+                "reason": "no regime observed: a share over zero bars is "
+                          "undefined, not zero"}
+    return {**rec, "value": share, "would_reject": share > STALE_SHARE_BOUND,
+            "reason": (f"label stale {m.stale_bars} of {m.regime_bars} "
+                       f"regime bars ({share:.3f}) vs bound "
+                       f"{STALE_SHARE_BOUND}")}
 
 
 def _sequence(labels: Mapping, *, expected_marking: str, forbid: str,

@@ -868,6 +868,14 @@ FOLDED_CL_IDS = frozenset({
     #: one other session's disposition, none of it banked here.
     "158",    # I25 HC-DUPLICATE-ORDERS — one live work order per condition, held at admission (F55)
     "157",    # L37 CR-OPPORTUNITY-STAGE — a blank slot convicts no stage; the stage counts are re-read nightly by name (F54)
+    #: F02 GATES-THAT-CANNOT-FAIL, L39 CR-GATES-CAN-FAIL (2026-10-08). The
+    #: literal above moved 66 -> 60 by exactly these six, measured.
+    "01",     # L39 CR-GATES-CAN-FAIL — g2 stamped a ranking score that gates nothing (addendum 621)
+    "02",     # L39 CR-GATES-CAN-FAIL — seven doors; drawdown_envelope retired, R-CL-31 re-raise (addendum 622)
+    "03",     # L39 CR-GATES-CAN-FAIL — the stale share in shadow on every judged row (addendum 623)
+    "13",     # L39 CR-GATES-CAN-FAIL — discrimination asked of the REAL judge on one population (mc_f02_gates leg J)
+    "128",    # L39 CR-GATES-CAN-FAIL — the "never" branch declared, no verdict moved
+    "165",    # L39 CR-GATES-CAN-FAIL — haircut_sharpe no longer raises past z ~ 8.3 (logged and fixed by F02)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

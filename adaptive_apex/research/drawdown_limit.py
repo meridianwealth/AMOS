@@ -59,6 +59,16 @@ resampling must sit INSIDE the calculated limit. The limit itself is
 DEEPER loss, so the strategy is judged against the more pessimistic of the two
 estimates and a thin-tailed model cannot loosen what the data already showed.
 
+*Dated note, 2026-10-08 (F02, CL-02, addendum 622):* ~~Gate 1's fourth door~~ —
+RETIRED as a door. With no `hard_floor` supplied the comparison above is
+`p95 <= max(closed_form, p95)`, true by construction: 0 FAILED in 5,462
+judged rows. This module is UNCHANGED and still runs on every judged row —
+the limit is the live stop-out (`testing/stopout_distance.py`,
+`testing/risk_switches.py`), the reading feeds F28's bad-luck dial, and it is
+recorded as `robustness_gate`'s retired record so that `R-CL-31` (the re-raise
+Hussain ruled, on a real loss limit for this book) has its evidence. A real
+limit enters as `hard_floor`, which is the slot `door_passes` already has.
+
 DETERMINISM
 ===========
 No clock, no randomness here; the bootstrap half arrives as a number from

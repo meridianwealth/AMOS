@@ -256,7 +256,8 @@ from adaptive_apex.research.parameter_plateau import (        # noqa: E402
 from adaptive_apex.research.parameter_plateau import evaluate as plateau_eval  # noqa: E402
 from adaptive_apex.research.pilot_test import (               # noqa: E402
     PilotRefused, run_pilot, window_bars_for)
-from adaptive_apex.research.regime_lag import measure_lag     # noqa: E402
+from adaptive_apex.research.regime_lag import (               # noqa: E402
+    measure_lag, stale_share_shadow)
 from adaptive_apex.research.robustness_gate import assemble, door_records   # noqa: E402
 from adaptive_apex.research.spawn import respawn, spawn       # noqa: E402
 from adaptive_apex.research.trial_clustering import cluster_trials  # noqa: E402
@@ -856,6 +857,45 @@ def mark(cell, outcome, *, tier=None, family=None, judged=None,
 
 LIVE_LAG = STATE / "bg_regime_lag_live.json"
 
+#: F02 / CL-03 (addendum 623): one stale-share shadow reading per
+#: (instrument, interval, last dev bar). Keyed on the dev window's END so a
+#: `--continuous` sweep that has rolled forward measures again, and a second
+#: family on the same window reads the same figure instead of re-measuring.
+_STALE_SHADOW = {}
+
+
+def stale_share_shadow_for(inst_key, interval, dev_series):
+    """The ruled stale-share door, in SHADOW, on THIS cell's own series.
+
+    **The candidate's own instrument, not the class dial, and that was
+    measured, not assumed** (`scripts/mc_f02_gates.py`): within one class the
+    stale share runs 0.010 to 0.185 across real instruments, so a per-class
+    figure would pass or fail a whole class on its first instrument's
+    reading. It is the SAME registered estimator config R-CL-19 counts per
+    class (`filtered_labels` / `smoothed_labels` at their defaults) — a new
+    measurement, not a new config, so no trial is registered for it.
+
+    **The DEV window only.** Smoothed labels are hindsight by construction —
+    that is what makes them the truth the lag is measured against — and a
+    reading of them over the holdout would put held-out prices into a
+    gate-1 record. Never raises: a shadow reading may not take the judge
+    down (the F01 rule), and a failure is RECORDED as one.
+    """
+    key = (inst_key, interval, dev_series[-1][0] if dev_series else None)
+    if key in _STALE_SHADOW:
+        return _STALE_SHADOW[key]
+    basis = (f"{inst_key} {interval}, dev window, {len(dev_series)} bars, "
+             "filtered vs smoothed labels at the registered defaults")
+    try:
+        window = [{"ts": d, "close": p} for d, p in dev_series]
+        m = measure_lag(filtered_labels(window), smoothed_labels(window))
+        out = stale_share_shadow(m, basis=basis)
+    except Exception as exc:                        # noqa: BLE001
+        out = stale_share_shadow(None, basis=basis)
+        out["reason"] = f"RAISED {type(exc).__name__}: {str(exc)[:200]}"
+    _STALE_SHADOW[key] = out
+    return out
+
 
 def class_dial(cls, series, run_on, pool_ids):
     """The dial, then the C9 comparison: the live regime lag (the tester's
@@ -1281,6 +1321,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
           "24-5" if inst_key.endswith(".FOREX") else "session"
     dial = class_dial(cls if interval == "1d" else
                       f"{cls}@{interval}", series, run_on, pool_ids)
+    lag_shadow = stale_share_shadow_for(inst_key, interval,
+                                        series[:dev_end_i])
 
     g1 = assemble(
         observations=len(held), min_track_record=mintrl,
@@ -1390,8 +1432,11 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         final, _clamp_note = hdx.clamp(discipline, final)
     # Learning edges on the judged row (item 14 S2). Each is a RECORD;
     # none reaches `final`. The judge has already spoken above.
+    # F02 / CL-02 (addendum 622): the bad-luck dial reads the RETIRED
+    # drawdown record — still computed, never gating — so F28 keeps R-CL-12's
+    # fifth dial. ~~`g1_doors=g1.doors`~~ alone would have dropped it.
     f28 = cf.f28_block(capture_per_trip_bps=capture_per_trip_bps,
-                       g1_doors=g1.doors)
+                       g1_doors=tuple(g1.doors) + tuple(g1.retired_doors))
     regime_is = cf.regime_weights(
         cf.regime_returns_from(labels, dated[:dev_n]), window_kind="in_sample")
     fade = (_fade_report() or {}).get(family)
@@ -1411,10 +1456,20 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # C8b (2026-09-19): what each door FACED — value, threshold, reason
         # — so the ±1-step replay is computable from the row (C8 ruling).
         "g1_door_values": door_records(g1.doors),
+        # F02 / CL-02 (addendum 622): the RETIRED drawdown door's reading —
+        # what it would have said, never gating; R-CL-31's evidence.
+        "g1_retired_door_values": door_records(g1.retired_doors),
+        # F02 / CL-03 (addendum 623): the stale-share door in SHADOW — what
+        # it WOULD reject; `gates` is False and nothing below reads it.
+        "regime_lag_shadow": lag_shadow,
         "kc1_ratio": kc.kc1_ratio,
         "kc1_benchmark_met": kc.kc1_benchmark_met,
         "kc4_spa_p": spa.p_consistent, "kc4_pass": kc4,
         "g2_creation_score": g2.deflated_sharpe if g2 else None,
+        # F02 / CL-01 (addendum 621): the score RANKS and gates nothing.
+        "g2_role": (g2.stamp() if g2 else
+                    {"role": None, "gates": False,
+                     "reason": "no creation score computed for this cell"}),
         **g3_persisted_fields(g3), "judgement": state,
         "final_pass": final, "effective_trials": eff_n,
         # CL-140 (a), addendum 642: the REAL read count, never "once"

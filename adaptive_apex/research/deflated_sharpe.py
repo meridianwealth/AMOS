@@ -144,7 +144,13 @@ class DeflatedSharpeResult:
     @property
     def significant(self) -> bool:
         """**At 95%, the paper's own convention.** Below this the observed
-        Sharpe is indistinguishable from the best of `trials` lucky draws."""
+        Sharpe is indistinguishable from the best of `trials` lucky draws.
+
+        **A READING, NOT AN ESTATE VERDICT (F02, CL-01, addendum 621).** In
+        the paper one investor judges one strategy on it. In this estate the
+        DSR is the creation score, ruled a RANKING score that gates nothing;
+        the many-tries door is KC4. Nothing in the estate may decide on this
+        property — `summary()` below was its only reader and now says so."""
         return self.deflated_sharpe > 0.95
 
     @property
@@ -157,9 +163,13 @@ class DeflatedSharpeResult:
         return self.expected_max_sr
 
     def summary(self) -> str:
+        # ~~'SIGNIFICANT' / 'not significant'~~ — struck 2026-10-08 (CL-01):
+        # the word read as a verdict, and addendum 621 rules the DSR a
+        # ranking score. The paper's 0.95 is still SHOWN, as a reading.
         return (f"SR={self.sharpe:.3f} · PSR={self.probabilistic_sharpe:.3f} · "
                 f"DSR={self.deflated_sharpe:.3f} "
-                f"({'SIGNIFICANT' if self.significant else 'not significant'}) "
+                f"({'above' if self.significant else 'at or below'} the "
+                f"paper's 0.95 — a ranking reading, not a verdict) "
                 f"· deflated against E[max SR]={self.expected_max_sr:.3f} "
                 f"over N={self.trials} trials, T={self.observations}")
 
