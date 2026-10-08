@@ -846,6 +846,7 @@ FOLDED_CL_IDS = frozenset({
     #: UNFOLDED baseline's move to 70; nothing else travels with it.
     "140",    # L32 CR-HOLDOUT-DISCIPLINE (addendum 649)
     "141",    # L32 CR-HOLDOUT-DISCIPLINE (addendum 649)
+    "147",    # L33 CR-HELD-BOOK-SERIES — the held book reads the DECLARED research series (F47)
     "159",    # L34 CR-CLUSTER-STATUS — the cluster tool counts OPEN rows; known failures verified (F27)
     #: F55 MEASURED, not reasoned, after the "158" disposition landed (2026-10-08
     #: ~17:20, twice, identical): `build_index()` reads **162 active CL

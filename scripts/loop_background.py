@@ -74,7 +74,7 @@ from adaptive_apex.research import selection_overfit as so    # noqa: E402
 # more recorded reading, or the readings for a door.
 from adaptive_apex.research import holdout_discipline as hdx  # noqa: E402
 from adaptive_apex.research.held_book import (  # noqa: E402
-    fade_rate_for, load_held_book, load_adjusted_series)
+    fade_rate_for, load_held_book, load_adjusted_series, load_research_series)
 from adaptive_apex.research import creation_feedback as cf   # noqa: E402
 from adaptive_apex.research import hunt_allocation as ha     # noqa: E402
 from adaptive_apex.research.forward_feedback import RunningScoreLedger  # noqa: E402
@@ -179,8 +179,12 @@ def _forward_regime():
                 REPO,
                 label_fn=lambda series: filtered_labels(
                     [{"ts": d, "close": px} for d, px in series]),
-                series_fn=lambda inst: load_adjusted_series(
-                    inst, REPO / "data" / "cache"))
+                # F47 (CL-147): REGISTRY instruments, so the DECLARED research
+                # series — the one the paper returns these labels join were
+                # earned on. `load_adjusted_series` keyed ISUS on itself and
+                # read nothing.
+                series_fn=lambda inst: load_research_series(
+                    inst, REPO / "data" / "cache").rows)
         except Exception as exc:
             _FORWARD_REGIME = {"error": f"{type(exc).__name__}: {exc}"[:200]}
         est = sum(1 for v in _FORWARD_REGIME.values()

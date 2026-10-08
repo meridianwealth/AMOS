@@ -1019,6 +1019,16 @@ CL_DISPOSITION: dict = {
     # cache at all (`adaptive_apex/series/trusted_series.py`,
     # research/R-CL142-trusted-prefix-at-the-sweep.md).
     "142": "CR-TRUSTED-PREFIX",
+    # F47 — the held book reads the research series `t0_parity.SERIES_SPEC`
+    # DECLARES for a registry instrument, through one resolver beside the
+    # declaration (`t0_parity.research_symbol`, `held_book.
+    # load_research_series`), and says per member which series it stands on
+    # (CL-147). BH-ISUS-001 re-enters (3 -> 4 of 15); the forward-regime labels
+    # had the same key defect and take the same resolver. The row's direction
+    # claim was refuted: g4 RECORDS, and its change is candidate-dependent,
+    # mean -0.016. The proxy's own fidelity is CL-164, logged, not folded
+    # (research/R-CL147-held-book-series-key.md).
+    "147": "CR-HELD-BOOK-SERIES",
     # F27 — the cluster tool reports OPEN work: every display derives a
     # cluster's open rows from the live register (`open_in`, `rows_label`),
     # `waves()` stops counting folded rows' modules and DONE clusters, and

@@ -44,6 +44,23 @@ strategy, so the two cannot drift silently. Series preference (adjusted
 `ohlcv` over raw `daily`) follows R-A1 as `measure_strategy_metrics.
 _series` does.
 
+WHICH SERIES — `F47 HELD-BOOK-SERIES-KEY` (fault CL-147, 2026-10-08).
+A member is replayed on the series `t0_parity.SERIES_SPEC` DECLARES for its
+registry instrument, read through `t0_parity.research_symbol` — the same
+series T0 checks, T1's paper twin trades and `measure_strategy_metrics`
+measures, so a member's returns and the running score that weights it stand
+on ONE series. Before this the loader keyed the cache on the registry
+instrument, so BH-ISUS-001 (declared SPY.US, 8,480 cached bars) was excluded
+as "no cached series for 'ISUS'" — a lookup under the wrong key reported as
+an absence of data, and the book was 3 members of 15 admitted. The report
+now says, per member, which series it stands on and whether that is a
+declared proxy (`report["series"]`), and an exclusion names the key it
+looked up. WHAT THIS DOES NOT SETTLE: whether the declared proxy is FAITHFUL
+to the traded instrument — measured 2026-10-08, SPY.US in GBP tracks the
+cached ISUS.LSE at weekly correlation 0.82 with 9.3% annualised tracking
+error since 2016 — is the declaration's question, logged as its own fault and
+never answered by a lookup.
+
 DETERMINISM: pure over the rows and series given; no clock; no randomness.
 """
 
@@ -52,10 +69,10 @@ from __future__ import annotations
 import csv
 import json
 import pathlib
-from typing import Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import Callable, Dict, List, Mapping, NamedTuple, Optional, Sequence, Tuple
 
 from adaptive_apex.testing.asset_access import SIDE_COST_BY_CLASS, asset_class_of
-from adaptive_apex.testing.t0_parity import _rule_signals
+from adaptive_apex.testing.t0_parity import _rule_signals, research_symbol
 
 
 def load_adjusted_series(instrument: str, cache_dir) -> List[Tuple[str, float]]:
@@ -84,6 +101,29 @@ def load_adjusted_series(instrument: str, cache_dir) -> List[Tuple[str, float]]:
                 except (KeyError, TypeError, ValueError):
                     continue
     return sorted(out)
+
+
+class ResearchSeries(NamedTuple):
+    """The series a registry instrument is replayed on, and how it was found."""
+    instrument: str
+    symbol: str
+    declared: bool          # True where t0_parity.SERIES_SPEC substituted it
+    rows: List[Tuple[str, float]]
+
+
+def load_research_series(instrument: str, cache_dir) -> ResearchSeries:
+    """`load_adjusted_series` under the key the declaration names (CL-147).
+
+    For an undeclared instrument this is `load_adjusted_series(instrument)`
+    exactly; for a declared one it reads the declared symbol's cache file and
+    says so. `load_adjusted_series` itself stays a pure cache-stem reader:
+    `scripts/measure_pit_replay.py` and `scripts/measure_pilot_trade_unit.py`
+    pass it SWEEP symbols, which are never registry keys, and
+    `scripts/mc_live_edge_monitor.py`'s proxy flag relies on it NOT
+    substituting (callers measured 2026-10-08)."""
+    symbol, declared = research_symbol(instrument)
+    return ResearchSeries(instrument, symbol, declared,
+                          load_adjusted_series(symbol, cache_dir))
 
 
 def replay_daily_returns(family: str, params: Mapping,
@@ -150,10 +190,18 @@ def latest_declared_scores(period_rows: Sequence[Mapping]) -> Dict[str, Tuple[Op
 def held_book_members(registry_rows: Sequence[Mapping],
                       frozen_rows: Sequence[Mapping],
                       scores: Mapping[str, Tuple[Optional[float], str]],
-                      series_of, cost_of) -> Tuple[list, dict]:
+                      series_of, cost_of,
+                      symbol_of: Optional[Callable[[str], tuple]] = None
+                      ) -> Tuple[list, dict]:
     """The book: [(strategy_id, {date: ret}, weight)] for every admitted
     strategy with a declared positive score, frozen params and a series;
-    plus the excluded with reasons."""
+    plus the excluded with reasons.
+
+    `symbol_of(instrument) -> (symbol, declared)` is used ONLY to word an
+    exclusion: where the series looked up was a declared substitute, the
+    reason names both keys and the declaration, so an absence under a
+    declared key can never again read as the registry instrument's own
+    (CL-147). Omitted, the reason is the one it always was."""
     frozen = {r["strategy_id"]: r for r in frozen_rows}
     book, excluded = [], {}
     for row in registry_rows:
@@ -169,7 +217,11 @@ def held_book_members(registry_rows: Sequence[Mapping],
         inst = row.get("instrument") or (row.get("instruments") or [None])[0]
         series = series_of(inst) if inst else []
         if not series:
-            excluded[sid] = f"no cached series for {inst!r}"
+            sym, declared = symbol_of(inst) if (symbol_of and inst) else (inst, False)
+            excluded[sid] = (f"no cached series for {inst!r}" if not declared else
+                             f"no cached series for {inst!r} (looked up {sym!r}, "
+                             "its research series declared by "
+                             "t0_parity.SERIES_SPEC)")
             continue
         cost = cost_of(inst)
         if cost is None:
@@ -206,16 +258,36 @@ def load_held_book(repo) -> Tuple[list, dict]:
     periods = rows("data/tester/telemetry.jsonl")
     scores = latest_declared_scores(periods)
     cache = repo / "data" / "cache"
+    loaded: Dict[str, ResearchSeries] = {}
+
+    def series_of(inst):
+        if inst not in loaded:
+            loaded[inst] = load_research_series(inst, cache)
+        return loaded[inst].rows
+
     book, excluded = held_book_members(
         registry, frozen, scores,
-        series_of=lambda inst: load_adjusted_series(inst, cache),
-        cost_of=lambda inst: SIDE_COST_BY_CLASS.get(asset_class_of(inst) or ""))
+        series_of=series_of,
+        cost_of=lambda inst: SIDE_COST_BY_CLASS.get(asset_class_of(inst) or ""),
+        symbol_of=research_symbol)
+    inst_of = {r["strategy_id"]: (r.get("instrument")
+                                  or (r.get("instruments") or [None])[0])
+               for r in registry}
+    series = {}
+    for sid, _r, _w in book:
+        rs_ = loaded[inst_of[sid]]
+        series[sid] = {"instrument": rs_.instrument,
+                       "series_symbol": rs_.symbol,
+                       "declared": rs_.declared, "bars": len(rs_.rows)}
     report = {"members": [(sid, len(r), w) for sid, r, w in book],
               "excluded": excluded, "admitted": len(registry),
+              "series": series,
               "basis": "full-history replay via t0_parity._rule_signals "
-                       "over cached adjusted closes; weight = latest "
-                       "declared running score (13A); absences, ambiguous "
-                       "zeros and negatives excluded (held_book.py)"}
+                       "over cached adjusted closes of each instrument's "
+                       "DECLARED research series (t0_parity.research_symbol, "
+                       "CL-147); weight = latest declared running score "
+                       "(13A); absences, ambiguous zeros and negatives "
+                       "excluded (held_book.py)"}
     return book, report
 
 

@@ -47,6 +47,26 @@ REVISION_WINDOW = 30
 SERIES_SPEC = {"ISUS": {"symbol": "SPY.US", "field": "adjusted_close"}}
 
 
+def research_symbol(instrument: str) -> tuple:
+    """(symbol, declared) — the series a registry instrument is REPLAYED on.
+
+    `F47 HELD-BOOK-SERIES-KEY` (fault CL-147, 2026-10-08). The ONE reader of
+    the declaration above for a caller that only needs the symbol. Five
+    consumers re-derive `SERIES_SPEC.get(inst, {}).get("symbol", inst)` by
+    hand; `research/held_book.py` did not, so the held book looked ISUS up
+    under its registry key, found nothing, and excluded an admitted member as
+    an absence of data. `declared` is True exactly where the declaration
+    substitutes another series, so a caller can SAY it stands on a proxy.
+
+    It resolves the key and nothing else: whether SPY.US is a faithful
+    stand-in for ISUS is the declaration's own question, and a lookup that
+    quietly answered it would be a second owner of it."""
+    spec = SERIES_SPEC.get(instrument)
+    if spec:
+        return spec["symbol"], True
+    return instrument, False
+
+
 class ParityDefect(Exception):
     """The live computation and the frozen record disagree."""
 

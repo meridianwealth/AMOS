@@ -900,6 +900,14 @@ CLUSTERS = (
         tier=2,
         note="Found 2026-10-08 by the F43 session on its own row while checking its fold had landed, and measured rather than reasoned: the crediting commit is named, dated three hours before the build, and shown not to contain it. DISTINCT from CL-111 (the claim read as a substring) and CL-101 (a claim checked against content HEAD no longer has), which are both about the CLAIM; this is about the VERIFICATION. Not folded into F21-GOVERNANCE-TOOLING, which already holds CL-111 and is PARTLY FOLDED, because adding a row to a partly-folded cluster is what `tools/fold_clusters.py --check` reports as handing a window closed rows",
     ),
+    Cluster(
+        key="F57-ISUS-RESEARCH-PROXY",
+        mechanism="t0_parity.SERIES_SPEC substitutes SPY.US (USD, S&P 500) for ISUS (GBX, MSCI USA Islamic) with no stated basis or measured fit, and every tester stage scores the holding on the substitute",
+        rows=("164",),
+        files=("adaptive_apex/testing/t0_parity.py",),
+        tier=2,
+        note="Found 2026-10-08 by the F47 session while folding CL-147, which made the held book READ the declaration and deliberately did not judge it. Measured fit is on the row; the research note is research/R-CL147-held-book-series-key.md",
+    ),
 )
 
 

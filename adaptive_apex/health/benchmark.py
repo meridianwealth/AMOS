@@ -377,6 +377,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a register row whose own cells cannot be split by any reader but one,
     # and the unsafe-row list misses two of five
     "CL-161": "K06",
+    # the ratified traded instrument (ISUS, GBP share class) and SERIES_SPEC's
+    # research series (SPY.US, USD) are one holding described two ways
+    "CL-164": "K05",
     # fold_clusters --check vs the intake door: partly-folded is NOT OK to one
     # and written by the other
     "CL-166": "K05",
