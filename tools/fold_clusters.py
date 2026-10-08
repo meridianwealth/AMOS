@@ -804,6 +804,14 @@ CLUSTERS = (
         tier=2,
         note="Found by the F24 fold (addendum 640) correcting its own block, and found by a human-readable grep rather than by any check — which is the point. The re-spell script is EXONERATED BY REPLAY on the pre-correction blob, so this is not 'a session got it wrong'. Two halves: a guard against near-duplicate neighbours inside one block (engineering, cheap), and locating the writer (open, and deliberately not attributed to concurrency without evidence).",
     ),
+    Cluster(
+        key="F45-CITATION-ARTIFACTS-PATH",
+        mechanism="`citation_check.unresolvable_paths` reports a span as naming no file whenever `resolve_code_path` (code roots only) returns None, so a tracked `.py` under `artifacts/` reads as missing",
+        rows=("145",),
+        files=("adaptive_apex/governance/citation_check.py",),
+        tier=3,
+        note="Diagnosed by -10, verified and logged by the F41 session (whose file it is). A CHECK repair under R3, its own act. Narrowest fix: `unresolvable_paths` asks whether the file EXISTS (tracked), leaving `resolve_code_path`'s code-root scope for `_code_paths` and `done_index.py` untouched.",
+    ),
 )
 
 

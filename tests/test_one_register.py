@@ -331,7 +331,14 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: seeds at two harness sites, cluster F37) and CL-135 (the re-judge sandbox's
 #: dial race, latent, cluster F38). MEASURED with `build_index()` after both
 #: rows landed: 131 active CL issuances, 66 without a disposition.
-UNFOLDED_CL_BASELINE = 62   # LOWERED 2026-10-08 by CL-138's fix (F41, attached to L10)
+UNFOLDED_CL_BASELINE = 63   # RAISED 2026-10-08 by CL-145, logged through the door (F45)
+#: MEASURED with `build_index()` and this file's own `_cl` filter, every
+#: session's dispositions as they stood on disk, right after the door issued
+#: CL-145 (the citation gate reading a tracked `artifacts/` script as missing;
+#: diagnosed by -10, logged by the F41 session): **141 active CL issuances,
+#: 78 carrying a disposition and 63 without.** CL-145 is the one id that
+#: entered; nothing was folded by this act.
+#: ~~UNFOLDED_CL_BASELINE = 62~~   # LOWERED 2026-10-08 by CL-138's fix (F41, attached to L10)
 #: MEASURED with `build_index()` and this file's own `_cl` filter, with the
 #: "138" disposition in place and every other session's dispositions as they
 #: stood on disk (the F24 fold's CL-144 logged): **140 active CL issuances,

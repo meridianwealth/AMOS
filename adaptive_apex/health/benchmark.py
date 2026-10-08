@@ -332,6 +332,9 @@ FAULT_CLASS: Dict[str, str] = {
     # an in-place ledger correction came back line-merged; append-only checks
     # see no loss and pass
     "CL-144": "K10",
+    # a check's docstring and its behaviour disagree on whether an existing
+    # artifacts/ script is missing
+    "CL-145": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
