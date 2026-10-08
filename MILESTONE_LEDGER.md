@@ -79843,3 +79843,37 @@ RULINGS: none taken and none owed. The engineering defaults are stated with thei
 FILES: `adaptive_apex/governance/merged_correction.py` (new), `adaptive_apex/governance/ledger_stage.py`, `tools/stage_ledger.py`, `adaptive_apex/health/checkers/architecture.py` (the shadow reading only), `scripts/mc_f44_merged_correction.py` (new), `tests/test_f44_merged_correction.py` (new, 22), `research/R-F44-ledger-correction-merged.md` (new), `artifacts/mc_f44_merged_correction.json` (new), `adaptive_apex/governance/id_registry.py` (the "144" key only), `tests/test_one_register.py` (the "144" line and the literal), vault `05-build/open-items.md` (CL-144's own line only).
 
 *Dated note 2026-10-08, same day, under addendum 650 — THE FINAL SUITE, and what each red is.* **Baseline: 7,632 collected, 7,601 passed, 8 skipped, 19 failed, 4 errors. Final (15:45:45–16:16:40, run after this addendum was appended): 7,763 collected, 7,733 passed, 8 skipped, 16 failed, 6 errors.** Of the +131 collected, 22 are this act's (the F44 test file); the rest are peers' landings in the window. Every final red, attributed by standalone re-run on the repaired register — **none is this act's**: the four long-standing reds the L10 handover names (the duplicate test names ONLY 535 — 650 appears once; the fx cost block; the opportunity replay; the duplicate-orders store); R-COV-18's ruling-register conformance, another session's, red in the baseline too; and seventeen reds from ONE window — the vault register was re-rendered by a table formatter at 15:48:53, mid-run, after this act's own 15:43:03 write to CL-144's line, and repaired by -10 at about 16:0x with the CL-144 cell kept (verified here independently): the six `done_index` errors, six `fault_intake`, two `id_namespace`, the two register ratchets and the benchmark class map. Re-run standalone after the repair, those families and this act's pass: **340 passed, 1 failed (R-COV-18)**. The re-render is CL-146's recurrence and -10's to record; it is not this cluster's mechanism.
+
+## Addendum 651 — CL-150: what a forward decay flag does to a passed strategy is ALREADY RULED — T-R7, T-R11 and T-R14 of the ratified testing-loop spec v3; wiring the dial-based demote and the T-R14 retire is engineering's (2026-10-08)
+
+**Rulings sitting, 2026-10-08, in session; no ticket — this addendum is the record.** CL-150 (logged 2026-10-08
+by the CL-140 build session) asked *"what a forward decay flag does to a passed strategy (nothing / park /
+demote / retire), and whether the promotion judge is the route"* — addendum 643's own re-open condition.
+
+**The record already answers it (R2).** The testing-loop spec `amos_testing_loop_v3.yaml` was ratified with
+*"Unchanged and ratified as stated: T-R1/2/3/4/5rev/6rev/7/8/9/11/12/14/15/16/17/18"* (`MILESTONE_LEDGER.md`,
+the passage closing addendum 137). Its three governing rules, quoted from the spec:
+*"T-R11_edge_not_reproven_forward … the testing loop verifies costs, mechanics and survival — it does NOT
+re-verify edge; forward samples are MinTRL-scale too small"*; *"T-R7_asymmetry … demote on one alarm, promote
+only on the full gate"*, where the alarm channels are the F28 dials and a returns-CUSUM is, in
+`adaptive_apex/testing/promotion_judge.py`'s words, *"an AMBER INVESTIGATOR: this module can flag a returns
+drift and structurally CANNOT demote or retire on it"* (its design MC: *"false-killing 35% of genuine
+strategies"*); and *"T-R14_edge_capture_discriminator … when the running score falls with NO F28 dial crossed,
+the edge lab re-checks fresh data for the edge itself … edge absent -> genuine decay -> retire"*. The live
+instance CL-150 names — CHFSGD.FOREX stretch_reversion, PASSED 2026-09-09, a re-read reading FAILED — is a
+returns-only reading that T-R11 says is not to be acted on; addendum 643's break-test agrees (re-judging a pass
+at the full bar keeps 1%–14% of true edges).
+
+**Put to him** as the session's recommendation: record CL-150 as ALREADY RULED under T-R7, T-R11 and T-R14; no
+new ruling; wiring the dial-based demote and the T-R14 retire route is engineering's. Limit stated with it: the
+promotion judge's demote route belongs to T2, which places real orders and is gated behind the Sharia
+authority; whether T1 (paper) needs its own demote route was not checked. His answer, verbatim:
+**"taking your recommendation"**.
+
+**What it asks of engineering:** wire the forward stage per the ratified rules — demotion on an F28 dial alarm
+(T-R7), the T-R14 discriminator to retire a dead edge — on the stages that run; establish whether T1 needs the
+route while T2 is gated. No returns-only signal demotes (T-R11). What re-opens it: a wish to let returns-based
+decay demote, which would re-open T-R7 against its measured false-kill rate.
+
+RULINGS: one disposition by Hussain in session — CL-150 ALREADY RULED under T-R7, T-R11 and T-R14 of the ratified testing-loop spec v3 ("taking your recommendation"); no new ruling. None self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-150's row, its own line only).
