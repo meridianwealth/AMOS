@@ -333,7 +333,19 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: rows landed: 131 active CL issuances, 66 without a disposition.
 #: ~~UNFOLDED_CL_BASELINE = 72~~   # LOWERED 2026-10-08 by the L31 / F43 fold (CL-142, addendum 648)
 #: ~~UNFOLDED_CL_BASELINE = 70~~   # LOWERED 2026-10-08 by the F44 fold (CL-144, attached to L10)
-UNFOLDED_CL_BASELINE = 71   # RAISED 2026-10-08 by CL-161, logged through the door by the L32 / F01-remainder fold
+#: ~~UNFOLDED_CL_BASELINE = 71~~   # RAISED 2026-10-08 by CL-161, logged through the door by the L32 / F01-remainder fold
+UNFOLDED_CL_BASELINE = 73   # RAISED 2026-10-08 by CL-162 and CL-163, logged
+#: through the door by the CL-150 diagnosis session (addendum 651's wiring).
+#: MEASURED with `build_index()` and this file's own `_cl` filter twice in
+#: succession immediately after the door issued both, runs identical: **159
+#: active CL issuances, 86 carrying a disposition and 73 without**, and both
+#: "162" and "163" present in the undeclared set. The +2 is exactly this
+#: session's own two rows and banks no other session's work: the 71 above was
+#: set by CL-161 and the count read 71 when this session's first draft ran,
+#: before either of its own ids existed. Neither row is folded — CL-162 (the
+#: pre-T-R14 retire route in `forward_feedback.attribute`, cluster F50) and
+#: CL-163 (component 41's check, GREEN on all 46 runs, cluster F20) are both
+#: OPEN with no disposition, which is why they RAISE rather than cancel.
 #: MEASURED with `build_index()` and this file's own `_cl` filter twice
 #: immediately after the door issued CL-161, both runs identical: **157 active
 #: CL issuances, 86 carrying a disposition and 71 without**, max id 161.

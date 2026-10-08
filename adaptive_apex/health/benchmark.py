@@ -380,6 +380,12 @@ FAULT_CLASS: Dict[str, str] = {
     # the ratified traded instrument (ISUS, GBP share class) and SERIES_SPEC's
     # research series (SPY.US, USD) are one holding described two ways
     "CL-164": "K05",
+    # the spec's verdicts table and T-R14 give different final routes for a
+    # score fall with no dial crossed; the code implements the table
+    "CL-162": "K05",
+    # a check named for the promotion judge, GREEN on all 46 runs, whose input
+    # cannot carry two of the five states it grades
+    "CL-163": "K01",
     # fold_clusters --check vs the intake door: partly-folded is NOT OK to one
     # and written by the other
     "CL-166": "K05",
