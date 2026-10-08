@@ -39,6 +39,16 @@ module got wrong, corrected here:
      dominance**. Reporting only PBO discards three-quarters of what the
      procedure produces — and degradation is the one that says HOW MUCH the
      in-sample winner falls off, which a probability cannot.
+     *Dated line, 2026-10-08 (fault **CL-141**): for two years this item was
+     true of the module's INTENT and false of its output.* The fourth
+     statistic, `stochastic_dominance`, compared two medians — algebraically
+     the sign of the degradation — so three were shipped as four.
+     `first_order_dominance` / `second_order_dominance` and the `*_vs_mean`
+     pair are the paper's actual criteria, over the two DISTRIBUTIONS; the
+     mislabelled field is untouched and still pinned. The new fields are
+     DESCRIPTIVE and never a test — `PBOResult.first_order_dominance`
+     carries the source quotes, the opposing source on dependent samples,
+     and the measured power-at-size.
   4. The splits are **enumerated, never sampled** — `itertools.combinations`
      over C(S, S/2). That is what makes the result reproducible without a
      seed, which matters to an estate that forbids unseeded randomness.
@@ -160,6 +170,68 @@ def _sharpe_from_moments(moments, group_ids) -> float:
     return mean / math.sqrt(var) if var > 0 else 0.0
 
 
+def _ecdf_suprema(a: Sequence[float], b: Sequence[float]) -> tuple:
+    """`(sup(F_a - F_b), sup(F_b - F_a))` over the two empirical CDFs.
+
+    Exact, over the merged support: an empirical CDF is a right-continuous
+    step function, so both suprema are attained AT a support point and no
+    grid is needed. One merge pass, `O((n+m) log(n+m))` for the sorts.
+
+    **TIES ARE THE WHOLE DIFFICULTY and they are not hypothetical here** —
+    CSCV's splits share blocks, so equal OOS scores are common. Both CDFs are
+    therefore advanced to the end of a tied value BEFORE the difference is
+    read; reading mid-tie compares `F_a(x)` with `F_b(x-)` and manufactures a
+    violation out of a tie.
+    """
+    xs = sorted(set(a) | set(b))
+    sa, sb = sorted(a), sorted(b)
+    na, nb = len(sa), len(sb)
+    i = j = 0
+    d_ab = d_ba = 0.0
+    for x in xs:
+        while i < na and sa[i] <= x:
+            i += 1
+        while j < nb and sb[j] <= x:
+            j += 1
+        fa, fb = i / na, j / nb
+        d_ab = max(d_ab, fa - fb)
+        d_ba = max(d_ba, fb - fa)
+    return d_ab, d_ba
+
+
+def _ssd_min(winner: Sequence[float], other: Sequence[float]) -> tuple:
+    """`(min SD2[x], max SD2[x])` for the paper's `SD2` of `winner` over `other`.
+
+    The paper's own expression (§3.3), quoted in `PBOResult`:
+    `SD2[x] = ∫(-inf, x] (Prob[other <= u] - Prob[winner <= u]) du`.
+    The integrand is piecewise constant between support points, so `SD2` is
+    piecewise LINEAR and its extrema over all `x` are attained at a support
+    point — or beyond the largest one, where the integrand is identically
+    zero and `SD2` is flat. Evaluating at every support point is therefore
+    exact, not a discretisation.
+
+    `SD2[x] -> 0` as `x -> -inf`, so the minimum is never positive and the
+    test is `min >= 0` with `max > 0` somewhere — never `min > 0`.
+    """
+    xs = sorted(set(winner) | set(other))
+    sw, so_ = sorted(winner), sorted(other)
+    nw, no = len(sw), len(so_)
+    i = j = 0
+    acc = 0.0
+    lo = hi = 0.0
+    prev = xs[0]
+    for x in xs:
+        # The integrand over (prev, x] is the CDF difference AT prev.
+        acc += (j / no - i / nw) * (x - prev)
+        lo, hi = min(lo, acc), max(hi, acc)
+        while i < nw and sw[i] <= x:
+            i += 1
+        while j < no and so_[j] <= x:
+            j += 1
+        prev = x
+    return lo, hi
+
+
 @dataclass(frozen=True)
 class PBOResult:
     """All four CSCV outputs. **PBO alone is a quarter of the answer.**"""
@@ -200,7 +272,117 @@ class PBOResult:
     #: `test_a_clean_sweep_is_not_flagged_as_overfit` pins it, and R3 forbids
     #: moving a check to suit a build — and this is the second reading beside
     #: it. None, deliberately, when the splits could not be formed.
+    #:
+    #: *Dated line, 2026-10-08, same day:* "its own act" has HAPPENED — the
+    #: fields below are it, and the shipped field is still left exactly as it
+    #: is. `dominance_fraction` is no longer the only second reading, but it
+    #: remains the only one asked PER SPLIT rather than between two
+    #: distributions, so it is not replaced by them.
     dominance_fraction: Optional[float] = None
+
+    # ---------------- CL-141: the paper's dominance, as the paper states it
+    #: **FIRST-ORDER stochastic dominance of the selected configuration's OOS
+    #: distribution over the distribution a RANDOM pick would face.** Added
+    #: 2026-10-08 under fault **CL-141**, which is the correction the
+    #: `stochastic_dominance` note above says is "its own act".
+    #:
+    #: The paper's definition, quoted from source (Bailey, Borwein, Lopez de
+    #: Prado & Zhu, section 3.3; grade A, read in full text):
+    #:
+    #:   *"In the context of our framework, first-order stochastic dominance
+    #:   occurs if Prob [Rn* >= x] >= Prob [Mean(R) >= x] for all x, and for
+    #:   some x, Prob [Rn* >= x] > Prob[Mean(R)>= x]. It can be verified
+    #:   visually by checking that the cumulative distribution function of
+    #:   Rn* is not above the cumulative distribution function of R for all
+    #:   possible outcomes, and at least for one outcome the former is
+    #:   strictly below the latter."*
+    #:
+    #: **THE PAPER CONTRADICTS ITSELF ABOUT THE COMPARISON DISTRIBUTION, AND
+    #: BOTH READINGS ARE SHIPPED RATHER THAN ONE CHOSEN.** Its section 3.3
+    #: prose asks *"whether the distribution of Rn* across all c in CS
+    #: stochastically dominates over the distribution of all R"*; its Figure
+    #: 4 plots *"the cumulative distribution function of Rn* across all c in
+    #: CS (red line) and R (blue line)"*; its section 3.4 names the
+    #: alternative as *"randomly choosing one model configuration among the N
+    #: alternatives"*. Three places say the comparison is **R pooled**. The
+    #: FORMULA says **Mean(R)**. Both are defensible — pooled R is the
+    #: distribution a random pick actually faces, Mean(R) is the distribution
+    #: of a random pick's EXPECTED score split by split, and Mean(R) is the
+    #: less dispersed of the two — so this field takes the three-against-one
+    #: reading (pooled R) and the `*_vs_mean` pair below takes the formula's.
+    #: Same precedent as this module's header, which corrects the paper's
+    #: 12,780 to the enumerated 12,870 rather than carrying it.
+    #:
+    #: **IT IS A DESCRIPTION, NOT AN INFERENCE, and that is a decision with a
+    #: source.** No p-value and no critical value is attached, because the
+    #: winner scores come from splits that SHARE blocks of one return series
+    #: and the configurations are re-scorings of one grid. Linton, Maasoumi &
+    #: Whang, *Consistent Testing for Stochastic Dominance under General
+    #: Sampling Schemes* (grade A, read in full text — the OPPOSING source,
+    #: because it argues the naive route is not an inference at all):
+    #: McFadden's and Barrett & Donald's tests hold *"in the case where the
+    #: prospects are mutually independent, and the data are i.i.d."*, and of
+    #: Klecan-McFadden, *"although they derived the asymptotic distribution
+    #: of the test statistics allowing for time series dependence, the proof
+    #: that their critical values were consistent is only valid in the i.i.d.
+    #: over time case."* Why it matters, in their words: *"Accommodating
+    #: generic dependence between the variables which are to be ranked is
+    #: especially necessary in many substantive empirical settings where ...
+    #: returns on different funds are compared in the same or interconnected
+    #: markets. We are not aware of any evidence suggesting either that such
+    #: prospects are independent or exchangeable."* Their remedy is
+    #: subsampling critical values, a build this field does not make and does
+    #: not pretend to: it reports what the paper itself says can be
+    #: *"verified visually"*, and `dominance_violation` reports HOW FAR from
+    #: dominance, because a bare boolean over dependent empirical CDFs is
+    #: almost always False and says nothing about the margin.
+    #:
+    #: **MEASURED, 2026-10-08, seed 20261008, grade D (this estate's own
+    #: simulation), `research/R-CL140-141-holdout-and-dominance.md` I8/I9 —
+    #: and it DISCRIMINATES, which is two conditions and not one.** At the
+    #: judge's own shape (S=16, 16 trials, 4,500 bars) a pure-noise world
+    #: reads SD1 `False` at violation 0.3774 and a world with one planted
+    #: edge reads `True` at 0.0000. At S=8 with 16 trials over 512 bars, 100
+    #: worlds each: SD1 is `True` on **0 of 100** noise worlds and **52 of
+    #: 100** planted ones — power 52% at size 0%. SD2, the paper's *"less
+    #: demanding"* criterion, is `True` on **27 of 100** noise worlds against
+    #: 92 of 100 planted: real power, but a size a reader must be told
+    #: about, which is why both are reported and neither is called the
+    #: answer.
+    #:
+    #: **AND IT IS STRICTLY STRONGER THAN PBO RATHER THAN COLLINEAR WITH
+    #: IT** — the thing CL-141 accuses the shipped field of not being. Over
+    #: 240 mixed worlds (I9): PBO reads OVERFIT while SD1 reads dominance in
+    #: **0 of 240**, so dominance implies PBO clears; but PBO clears while
+    #: SD1 refuses in **112 of 240 (47%)**, one example at `pbo=0.057` with
+    #: a violation of 0.0018. It agrees with the mislabelled
+    #: `stochastic_dominance` on 124 of 240 — a coin toss — so the
+    #: correction carries information, which is the test CL-141 sets.
+    #:
+    #: `None` where the splits could not be formed. **Gates nothing** —
+    #: R-CL-23 rules PBO *"recorded, not gated"*.
+    first_order_dominance: Optional[bool] = None
+    #: SECOND-order dominance of the same pair, the paper's *"less demanding
+    #: criterion"*: *"SD2[x] = integral(-inf, x] (Prob [Mean(R)<=x] - Prob
+    #: [Rn*<=x])dx >= 0 for all x, and that SD2[x] > 0 at some x"*. The paper
+    #: states the implication this module's own test pins: *"First-order
+    #: stochastic dominance is a sufficient condition for second-order
+    #: stochastic dominance"*.
+    second_order_dominance: Optional[bool] = None
+    #: The FORMULA's reading of the same two questions: Rn* against the
+    #: PER-SPLIT MEAN of R rather than against pooled R. Reported beside the
+    #: pooled pair, never instead of it, because the paper's three other
+    #: statements of the question disagree with its formula and this estate
+    #: does not get to pick which of a source's sentences counts.
+    first_order_dominance_vs_mean: Optional[bool] = None
+    second_order_dominance_vs_mean: Optional[bool] = None
+    #: `sup_x (F_winner(x) - F_pooled(x))`: the largest amount by which the
+    #: selected configuration's CDF sits ABOVE a random pick's. **Zero is
+    #: exactly the boundary of first-order dominance**, so this is the margin
+    #: `first_order_dominance` thresholds and the number a reader needs when
+    #: that boolean is False — which, per the opposing source above, it
+    #: usually will be. Never negative.
+    dominance_violation: Optional[float] = None
 
     @property
     def overfit(self) -> bool:
@@ -215,9 +397,19 @@ class PBOResult:
         frac = ("" if self.dominance_fraction is None
                 else f" (beats the split median on "
                      f"{self.dominance_fraction:.1%} of splits)")
+        # CL-141: the paper's own dominance, said as the paper says it, and
+        # with the MARGIN beside the boolean — a bare False over dependent
+        # empirical CDFs is the usual case and carries no size.
+        if self.first_order_dominance is None:
+            sd = ""
+        else:
+            sd = (" · SD1 " + ("yes" if self.first_order_dominance else "no")
+                  + "/SD2 " + ("yes" if self.second_order_dominance else "no")
+                  + f" vs a random pick (violation {self.dominance_violation:.4f}"
+                  + "; descriptive, not a test)")
         return (f"PBO={self.pbo:.1%} ({verdict}) · "
                 f"degradation={self.performance_degradation:+.4f} · "
-                f"P(loss)={self.probability_of_loss:.1%} · {dom}{frac} · "
+                f"P(loss)={self.probability_of_loss:.1%} · {dom}{frac}{sd} · "
                 f"{self.splits} splits over {self.trials} trials (S={self.groups})")
 
 
@@ -272,6 +464,12 @@ def compute(trial_returns: Sequence[Sequence[float]], *,
     moments = [_block_moments(t, blocks) for t in trials] if fast else None
 
     logits, winner_oos, median_oos = [], [], []
+    # CL-141: the two comparison distributions the paper's section 3.3 names.
+    # `pooled_oos` is EVERY configuration's OOS score on every split — what a
+    # random pick faces; `mean_oos` is each split's mean — what a random pick
+    # is worth in expectation on that split. Collected in the same walk the
+    # logits are, so no split is re-scored to answer a second question.
+    pooled_oos, mean_oos = [], []
     beats_split_median = 0
     for train_idx in itertools.combinations(range(groups), groups // 2):
         test_idx = [g for g in range(groups) if g not in train_idx]
@@ -299,6 +497,8 @@ def compute(trial_returns: Sequence[Sequence[float]], *,
         split_median = (ordered[mid] if len(ordered) % 2
                         else (ordered[mid - 1] + ordered[mid]) / 2)
         median_oos.append(split_median)
+        pooled_oos.extend(out_sample)
+        mean_oos.append(sum(out_sample) / len(out_sample))
         # The paper's question, asked PER SPLIT rather than between two
         # medians: did selecting IS beat picking at random on THIS split?
         if out_sample[best] > split_median:
@@ -327,6 +527,15 @@ def compute(trial_returns: Sequence[Sequence[float]], *,
             "probability from this few splits is close to a coin toss and "
             "should be read as indicative, not measured.")
 
+    # CL-141. `d_up` is how far the winner's CDF rises ABOVE the comparison's
+    # — dominance fails the moment it is positive; `d_dn` is how far it falls
+    # below, and the paper's "at least for one outcome ... strictly below"
+    # requires it positive, so two EQUAL distributions do not dominate.
+    d_up, d_dn = _ecdf_suprema(winner_oos, pooled_oos)
+    sd2_lo, sd2_hi = _ssd_min(winner_oos, pooled_oos)
+    m_up, m_dn = _ecdf_suprema(winner_oos, mean_oos)
+    msd2_lo, msd2_hi = _ssd_min(winner_oos, mean_oos)
+
     return PBOResult(
         pbo=sum(1 for lg in logits if lg <= 0) / len(logits),
         performance_degradation=_median(winner_oos) - _median(median_oos),
@@ -334,4 +543,9 @@ def compute(trial_returns: Sequence[Sequence[float]], *,
         stochastic_dominance=_median(winner_oos) > _median(median_oos),
         splits=len(logits), trials=len(trials), groups=groups,
         logits=tuple(logits), notes=tuple(notes),
-        dominance_fraction=beats_split_median / len(logits))
+        dominance_fraction=beats_split_median / len(logits),
+        first_order_dominance=(d_up <= 0.0 and d_dn > 0.0),
+        second_order_dominance=(sd2_lo >= 0.0 and sd2_hi > 0.0),
+        first_order_dominance_vs_mean=(m_up <= 0.0 and m_dn > 0.0),
+        second_order_dominance_vs_mean=(msd2_lo >= 0.0 and msd2_hi > 0.0),
+        dominance_violation=d_up)

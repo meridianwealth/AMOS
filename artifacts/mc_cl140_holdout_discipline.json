@@ -1,0 +1,186 @@
+{
+ "faults": [
+  "CL-140",
+  "CL-141"
+ ],
+ "gate": "mc_cl140_holdout_discipline",
+ "greens": {
+  "11:leg1-twin": true,
+  "11:leg1b-anti-vacuity": true,
+  "11:leg2-discriminates": true,
+  "61008:leg1-twin": true,
+  "61008:leg1b-anti-vacuity": true,
+  "61008:leg2-discriminates": true,
+  "7:leg1-twin": true,
+  "7:leg1b-anti-vacuity": true,
+  "7:leg2-discriminates": true
+ },
+ "notes": [],
+ "reds": {
+  "11:--plant-clamp-freezes-a-pass": true,
+  "11:--plant-clamp-is-symmetric": true,
+  "11:--plant-dominance-is-degradation-sign": true,
+  "11:--plant-embargo-dropped": true,
+  "11:--plant-first-read-clamped": true,
+  "11:--plant-fsd-implies-nothing": true,
+  "11:--plant-fsd-without-strictness": true,
+  "11:--plant-pass-is-retryable": true,
+  "11:--plant-reread-is-counted": true,
+  "11:--plant-roll-from-the-record": true,
+  "11:--plant-store-order-unsorted": true,
+  "11:--plant-unknown-is-zero": true,
+  "61008:--plant-clamp-freezes-a-pass": true,
+  "61008:--plant-clamp-is-symmetric": true,
+  "61008:--plant-dominance-is-degradation-sign": true,
+  "61008:--plant-embargo-dropped": true,
+  "61008:--plant-first-read-clamped": true,
+  "61008:--plant-fsd-implies-nothing": true,
+  "61008:--plant-fsd-without-strictness": true,
+  "61008:--plant-pass-is-retryable": true,
+  "61008:--plant-reread-is-counted": true,
+  "61008:--plant-roll-from-the-record": true,
+  "61008:--plant-store-order-unsorted": true,
+  "61008:--plant-unknown-is-zero": true,
+  "7:--plant-clamp-freezes-a-pass": true,
+  "7:--plant-clamp-is-symmetric": true,
+  "7:--plant-dominance-is-degradation-sign": true,
+  "7:--plant-embargo-dropped": true,
+  "7:--plant-first-read-clamped": true,
+  "7:--plant-fsd-implies-nothing": true,
+  "7:--plant-fsd-without-strictness": true,
+  "7:--plant-pass-is-retryable": true,
+  "7:--plant-reread-is-counted": true,
+  "7:--plant-roll-from-the-record": true,
+  "7:--plant-store-order-unsorted": true,
+  "7:--plant-unknown-is-zero": true
+ },
+ "rulings": [
+  "ledger addendum 642",
+  "ledger addendum 643"
+ ],
+ "runs": {
+  "11": {
+   "leg1": {
+    "anti_vacuity": {
+     "counted_retries": 1,
+     "decision": "RETRY_ALLOWED",
+     "ok": true,
+     "retry_trials": 1
+    },
+    "plants": {
+     "--plant-clamp-freezes-a-pass": 17,
+     "--plant-clamp-is-symmetric": 17,
+     "--plant-embargo-dropped": 6,
+     "--plant-first-read-clamped": 1,
+     "--plant-pass-is-retryable": 8,
+     "--plant-reread-is-counted": 44,
+     "--plant-roll-from-the-record": 6,
+     "--plant-store-order-unsorted": 1,
+     "--plant-unknown-is-zero": 4
+    },
+    "twin_findings": [],
+    "worlds": 64
+   },
+   "leg2": {
+    "discriminates": true,
+    "fsd_implies_ssd_violations": 0,
+    "judge_shape_noise_sd1": false,
+    "judge_shape_noise_violation": 0.0649524087024087,
+    "judge_shape_planted_sd1": true,
+    "judge_shape_planted_violation": 0.0,
+    "plants": {
+     "--plant-dominance-is-degradation-sign": 58,
+     "--plant-fsd-implies-nothing": 1,
+     "--plant-fsd-without-strictness": 1
+    },
+    "power_sd1_on_planted": 0.5333333333333333,
+    "size_sd1_on_noise": 0.0,
+    "worlds_each": 60
+   }
+  },
+  "61008": {
+   "leg1": {
+    "anti_vacuity": {
+     "counted_retries": 1,
+     "decision": "RETRY_ALLOWED",
+     "ok": true,
+     "retry_trials": 1
+    },
+    "plants": {
+     "--plant-clamp-freezes-a-pass": 18,
+     "--plant-clamp-is-symmetric": 18,
+     "--plant-embargo-dropped": 5,
+     "--plant-first-read-clamped": 1,
+     "--plant-pass-is-retryable": 9,
+     "--plant-reread-is-counted": 44,
+     "--plant-roll-from-the-record": 4,
+     "--plant-store-order-unsorted": 1,
+     "--plant-unknown-is-zero": 4
+    },
+    "twin_findings": [],
+    "worlds": 64
+   },
+   "leg2": {
+    "discriminates": true,
+    "fsd_implies_ssd_violations": 0,
+    "judge_shape_noise_sd1": false,
+    "judge_shape_noise_violation": 0.17623834498834495,
+    "judge_shape_planted_sd1": true,
+    "judge_shape_planted_violation": 0.0,
+    "plants": {
+     "--plant-dominance-is-degradation-sign": 62,
+     "--plant-fsd-implies-nothing": 1,
+     "--plant-fsd-without-strictness": 1
+    },
+    "power_sd1_on_planted": 0.4,
+    "size_sd1_on_noise": 0.016666666666666666,
+    "worlds_each": 60
+   }
+  },
+  "7": {
+   "leg1": {
+    "anti_vacuity": {
+     "counted_retries": 1,
+     "decision": "RETRY_ALLOWED",
+     "ok": true,
+     "retry_trials": 1
+    },
+    "plants": {
+     "--plant-clamp-freezes-a-pass": 14,
+     "--plant-clamp-is-symmetric": 14,
+     "--plant-embargo-dropped": 7,
+     "--plant-first-read-clamped": 1,
+     "--plant-pass-is-retryable": 9,
+     "--plant-reread-is-counted": 47,
+     "--plant-roll-from-the-record": 5,
+     "--plant-store-order-unsorted": 1,
+     "--plant-unknown-is-zero": 4
+    },
+    "twin_findings": [],
+    "worlds": 64
+   },
+   "leg2": {
+    "discriminates": true,
+    "fsd_implies_ssd_violations": 0,
+    "judge_shape_noise_sd1": false,
+    "judge_shape_noise_violation": 0.48395007770007775,
+    "judge_shape_planted_sd1": true,
+    "judge_shape_planted_violation": 0.0,
+    "plants": {
+     "--plant-dominance-is-degradation-sign": 50,
+     "--plant-fsd-implies-nothing": 1,
+     "--plant-fsd-without-strictness": 1
+    },
+    "power_sd1_on_planted": 0.5333333333333333,
+    "size_sd1_on_noise": 0.016666666666666666,
+    "worlds_each": 60
+   }
+  }
+ },
+ "seeds": [
+  7,
+  11,
+  61008
+ ],
+ "verdict": "GREEN: 36 of 36 plants RED across 3 seeds, 9 of 9 twins GREEN"
+}

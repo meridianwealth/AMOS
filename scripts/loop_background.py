@@ -67,6 +67,12 @@ from adaptive_apex.research.judge import (                    # noqa: E402
     G5Annotation, g3_persisted_fields, g3_predicted_retention,
     g4_correlation_to_book, judge)
 from adaptive_apex.research import selection_overfit as so    # noqa: E402
+# CL-140, addenda 642 and 643. NOT a sibling of `so` above despite the
+# adjacency: `selection_overfit` is SHADOW by R-CL-23 and its `gates` is the
+# literal False, while this module's whole job is to refuse. Keeping them in
+# separate modules is what stops a later reader taking the refusal for one
+# more recorded reading, or the readings for a door.
+from adaptive_apex.research import holdout_discipline as hdx  # noqa: E402
 from adaptive_apex.research.held_book import (  # noqa: E402
     fade_rate_for, load_held_book, load_adjusted_series)
 from adaptive_apex.research import creation_feedback as cf   # noqa: E402
@@ -951,6 +957,83 @@ def _prior_cell_reads():
     return counts
 
 
+#: (instrument, family, interval) -> the MINIMAL prior rows CL-140's gate
+#: needs, and the byte sizes they were read at. Same cache key as
+#: `_PRIOR_READS` and for the same reason.
+_PRIOR_ROWS: "dict" = {}
+_PRIOR_ROWS_AT: "tuple" = ()
+
+#: The only fields `holdout_discipline.read_prior` reads. Kept to a literal
+#: because `--continuous` holds this process for days and the two stores are
+#: 5,461 rows of deep JSON at 2026-10-08: caching the whole rows would carry
+#: tens of megabytes to answer a question about five fields, and the cache is
+#: rebuilt on every append.
+_DISCIPLINE_FIELDS = ("run_on", "final_pass")
+
+
+def _prior_cell_rows():
+    """Every earlier judgement of each cell, reduced to the gate's fields.
+
+    **CL-140, addenda 642 and 643.** Both stores, because a cell's verdict of
+    record may be a pass (`bg_passes.jsonl`) or a fail (`bg_failures.jsonl`)
+    and which one it is IS the decision — 643 (1) refuses a re-read of a
+    pass outright while 643 (2) permits a retry of a fail. The two files are
+    separately append-only, so their concatenation is not chronological;
+    `holdout_discipline.read_prior` sorts by `run_on` and this function
+    deliberately does not duplicate that.
+
+    A row that cannot be parsed is SKIPPED rather than defaulted, which the
+    gate then reads as `UNDECIDABLE` through the missing field rather than as
+    a licence to re-read.
+    """
+    global _PRIOR_ROWS, _PRIOR_ROWS_AT
+    try:
+        sizes = tuple(f.stat().st_size if f.exists() else -1
+                      for f in (PASSES, FAILURES))
+    except OSError:
+        return _PRIOR_ROWS
+    if sizes == _PRIOR_ROWS_AT and _PRIOR_ROWS_AT:
+        return _PRIOR_ROWS
+    rows: "dict" = {}
+    for f in (PASSES, FAILURES):
+        if not f.exists():
+            continue
+        try:
+            with f.open(encoding="utf-8") as fh:
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    try:
+                        r = json.loads(line)
+                    except ValueError:
+                        continue
+                    key = (r.get("instrument"), r.get("family"),
+                           r.get("interval"))
+                    slim = {k: r.get(k) for k in _DISCIPLINE_FIELDS
+                            if k in r}
+                    door = ((r.get("g1_door_values") or {})
+                            .get("sample_sufficiency"))
+                    if door:
+                        slim["g1_door_values"] = {
+                            "sample_sufficiency": {
+                                "value": door.get("value"),
+                                "threshold": door.get("threshold"),
+                                "reason": door.get("reason")}}
+                    sel = r.get("selection_overfit") or {}
+                    if sel.get("max_hold_bars_raw") is not None:
+                        slim["selection_overfit"] = {
+                            "max_hold_bars_raw": sel["max_hold_bars_raw"]}
+                    disc = r.get("holdout_discipline") or {}
+                    if disc.get("decision") is not None:
+                        slim["holdout_discipline"] = {
+                            "decision": disc["decision"]}
+                    rows.setdefault(key, []).append(slim)
+        except OSError:
+            return _PRIOR_ROWS
+    _PRIOR_ROWS, _PRIOR_ROWS_AT = rows, sizes
+    return rows
+
+
 def holdout_note_for(sel_record) -> str:
     """The judged row's holdout note, reporting the cell's REAL read count.
 
@@ -996,13 +1079,32 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    candidate, run_on, pool_ids, screening_note,
                    interval="1d", bars_per_year=252,
                    capture_per_trip_bps=None, cost_basis=None,
-                   prior_judgements=None):
+                   prior_judgements=None, discipline=None):
     """One-candidate held-out batch: sweeps, eight doors, SPA, g2.
 
     `prior_judgements` is how many times this cell has been judged BEFORE
     this call, for the SHADOW selection-overfit block only. `None` is reported
     as unknown and never as zero — the two are different facts and the
     difference is the field's whole purpose. Nothing it feeds reaches `final`.
+
+    `discipline` is CL-140's `holdout_discipline.HoldoutDecision` for this
+    cell (addenda 642 and 643), and unlike `prior_judgements` it DOES reach
+    `final` — in one direction only, and from a ruled input rather than a
+    recorded reading. Two things it does here:
+
+    * **642's floor.** A read of a cell whose verdict of record is a FAIL
+      cannot be recorded as a pass. The caller's gate normally refuses such a
+      read outright, so this is defence in depth at the point the verdict is
+      formed — see `holdout_discipline.clamp` for why that is worth having.
+    * **643 (3)'s counted trial.** A retry the gate ALLOWED, because the
+      holdout rolled forward by a MinTRL-sized block behind an embargo, is a
+      genuinely new look at the data, so this cell's earlier allowed retries
+      enter `effective_trials`. An overlapping re-read contributes zero, by
+      642: *"re-reads are not added to effective_trials"*.
+
+    `None` means no gate was consulted, which is how the tests and any
+    direct caller see it: nothing is clamped and nothing is added, and the
+    row says so rather than implying a first read.
     """
     batch_id = f"BG-{sid}"
     if batch_id not in pool_ids:
@@ -1050,7 +1152,16 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         cl_in[key] = dev_map
         dev_sh.append(sharpe(list(dev_map.values())))
     clustered = cluster_trials(cl_in)
-    eff_n = max(clustered.effective_trials, 2)
+    # CL-140 (b) (3), addendum 643: *"each such retry is registered and
+    # counted as a trial"*. `retry_trials` is 0 for a first read, 0 for a
+    # refused read and 0 when no gate was consulted, so on the estate's
+    # present book this adds nothing to any hurdle — measured 2026-10-08: no
+    # pair on the stores clears the retry bar, so `counted_retries` is 0 on
+    # every cell and every recorded `effective_trials` is unmoved. The wiring
+    # is therefore a provable no-op today and live for the first cell that
+    # ever earns a legitimate retry.
+    _retries = hdx.retry_trials(discipline) if discipline is not None else 0
+    eff_n = max(clustered.effective_trials, 2) + _retries
     ms = sum(dev_sh) / len(dev_sh)
     var_sh = (sum((s - ms) ** 2 for s in dev_sh) / (len(dev_sh) - 1)
               if len(dev_sh) > 1 else 0.0)
@@ -1262,6 +1373,17 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                                         note=_fade_why))
     state = verdict.state.value if verdict else "CANNOT_EVALUATE"
     final = state == "PASSED" and kc4
+    # CL-140 (a), addendum 642: the verdict of record is a floor the judge
+    # may lower and never raise. Deliberately a SEPARATE statement from the
+    # line above, which is the one `test_final_in_the_judge_does_not_read_
+    # the_shadow_block` reads: that guard exists because R-CL-23 rules the
+    # selection-overfit readings RECORDED, and nothing here reads them. What
+    # it reads is a prior row's own `final_pass`, which addendum 642 rules.
+    # `test_the_clamp_reads_the_gate_and_not_the_shadow_block` holds that
+    # distinction so the two cannot be confused later.
+    _clamp_note = ""
+    if discipline is not None:
+        final, _clamp_note = hdx.clamp(discipline, final)
     # Learning edges on the judged row (item 14 S2). Each is a RECORD;
     # none reaches `final`. The judge has already spoken above.
     f28 = cf.f28_block(capture_per_trip_bps=capture_per_trip_bps,
@@ -1293,6 +1415,20 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         "final_pass": final, "effective_trials": eff_n,
         # CL-140 (a), addendum 642: the REAL read count, never "once"
         "holdout_note": holdout_note_for(_sel_rec),
+        # CL-140, addenda 642 and 643: why this read was ALLOWED to happen,
+        # what the verdict of record is, and whether the verdict above was
+        # clamped to it. Unlike `selection_overfit` beside it, this one
+        # GATES — the key says so and the record carries `may_judge`.
+        "holdout_discipline": (
+            {**discipline.as_record(), "clamped": bool(_clamp_note),
+             "clamp_note": _clamp_note}
+            if discipline is not None else
+            {"decision": "NOT_CONSULTED",
+             "may_judge": True, "clamped": False,
+             "reason": "no holdout-discipline gate was supplied to this "
+                       "call, so no verdict of record was read. This is NOT "
+                       "a first read and must not be read as one (CL-140, "
+                       "addenda 642 and 643)"}),
         "screening_note": screening_note,
         "f28": f28,
         "regime_weights_in_sample": regime_is,
@@ -1979,6 +2115,31 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             mark(cell, "frozen: judge skipped (health freeze board)",
                  tier=tier, family=family)
             continue
+        # CL-140 HOLDOUT DISCIPLINE (2026-10-08, addenda 642 and 643). Asked
+        # BEFORE the judge, because 643 (1) is a refusal to re-judge and not
+        # a correction applied afterwards: *"a cell whose verdict of record
+        # is PASSED is not re-judged on held-out data"*.
+        #
+        # **FAIL-CLOSED, and the freeze board two blocks above is fail-OPEN
+        # — the difference is deliberate.** A freeze board that cannot be
+        # read says nothing about this cell, so proceeding is the safe
+        # reading. A missing prior-read figure is different: under 642 a
+        # re-read of a FAILED cell can never grant a pass, so the only
+        # outcome it can produce is one the record already has, and refusing
+        # loses nothing the estate may act on. Where the stores cannot be
+        # read at all the dict is empty, the gate sees no prior rows, and the
+        # cell is judged as a FIRST READ — which is the correct reading of
+        # "no record exists to contradict".
+        _hd_obs = len(dated) - dev_n
+        _hd = hdx.decide(
+            hdx.read_prior(_prior_cell_rows().get((sym, family, hunt_iv), [])),
+            new_observations=_hd_obs)
+        if not _hd.may_judge:
+            log(f"  [{sym}|{eff_name}] holdout discipline: "
+                f"{_hd.decision} — {_hd.reason[:160]}")
+            mark(cell, f"holdout discipline: {_hd.decision}",
+                 tier=tier, family=family)
+            continue
         log(f"  [{sym}|{eff_name}] pilot survivor "
             f"{strategy.strategy_id} — judging")
         final, row = judge_survivor(
@@ -1992,7 +2153,11 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             # shadow block's holdout re-read count. Read before this row is
             # appended, so it is the count BEFORE this judgement.
             prior_judgements=_prior_cell_reads().get(
-                (sym, family, hunt_iv), 0))
+                (sym, family, hunt_iv), 0),
+            # CL-140: the gate's own decision, read above. It reaches
+            # `final` in one direction (642's floor) and `effective_trials`
+            # for an allowed retry (643 (3)); nothing else.
+            discipline=_hd)
         mark(cell, f"judged: {row['judgement']}"
                    + (" FINAL PASS" if final else ""),
              tier=tier, family=family, judged=row)

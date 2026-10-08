@@ -197,6 +197,22 @@ def pbo_block(trial_returns: Sequence[Sequence[float]], *,
         "stochastic_dominance": r.stochastic_dominance,
         # The paper's question asked per split, which does add one.
         "dominance_fraction": r.dominance_fraction,
+        # CL-141 (2026-10-08): the paper's section 3.3 criteria, over the two
+        # DISTRIBUTIONS rather than between two medians — the correction the
+        # field above was pinned to await. Both comparison distributions are
+        # carried because the paper's prose, figure and section 3.4 say
+        # pooled R while its formula says Mean(R); `pbo.py` quotes all four.
+        # Measured to discriminate (power 52% at size 0%, S=8/16 trials) and
+        # to be STRICTLY STRONGER than PBO, not collinear with it: PBO clears
+        # while dominance refuses on 112 of 240 worlds, the reverse on 0.
+        # DESCRIPTIVE, never a test — the splits share blocks, so no critical
+        # value is honest here. Gates nothing, like everything in this file.
+        "first_order_dominance": r.first_order_dominance,
+        "second_order_dominance": r.second_order_dominance,
+        "first_order_dominance_vs_mean": r.first_order_dominance_vs_mean,
+        "second_order_dominance_vs_mean": r.second_order_dominance_vs_mean,
+        # The MARGIN, which is what to read when the boolean is False.
+        "dominance_violation": r.dominance_violation,
         "splits": r.splits, "trials": r.trials, "groups": r.groups,
         # The module's OWN reading of its own number, labelled as the module's.
         # Nothing in this estate has ruled a PBO line, so this is not a door

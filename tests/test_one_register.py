@@ -331,7 +331,44 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: seeds at two harness sites, cluster F37) and CL-135 (the re-judge sandbox's
 #: dial race, latent, cluster F38). MEASURED with `build_index()` after both
 #: rows landed: 131 active CL issuances, 66 without a disposition.
-UNFOLDED_CL_BASELINE = 73   # RAISED 2026-10-08 by CL-152..CL-159, logged through the door by the rulings sitting
+#: ~~UNFOLDED_CL_BASELINE = 72~~   # LOWERED 2026-10-08 by the L31 / F43 fold (CL-142, addendum 648)
+UNFOLDED_CL_BASELINE = 70   # LOWERED 2026-10-08 by the F44 fold (CL-144, attached to L10)
+#: MEASURED with `build_index()` and this file's own `_cl` filter with the
+#: "144" disposition in place and every other session's rows as they stood on
+#: disk: **156 active CL issuances, 86 carrying a disposition and 70
+#: without**, max id 160. CL-144 is the one id that left; F44 logged no fault.
+#: ~~UNFOLDED_CL_BASELINE = 71~~   # RAISED 2026-10-08 by CL-160, logged through the door by the L31 / F43 fold
+#: MEASURED with `build_index()` and this file's own `_cl` filter immediately
+#: after the door issued CL-160, with every other session's rows as they stood
+#: on disk: **156 active CL issuances, 85 carrying a disposition and 71
+#: without**, max id 160. CL-160 is the ONE id that entered and nothing was
+#: folded or un-folded by that act, so this is strictly +1 on the L32
+#: session's 70 and banks none of its work: its own -2 for CL-140 and CL-141
+#: stands below, measured and untouched.
+#: **WHAT CL-160 IS, because it bears on this file.** `done_index` verified
+#: F43's own BUILT claim against commit `346b10c` — another session's
+#: three-hour-old WIP commit which contains none of the work — because the
+#: rule asks whether a commit TOUCHED a file the claim names, never whether
+#: it contains the claim. Found by this fold checking its own row had landed,
+#: and its own act to log rather than to fix (R3: a CHECK repair is never
+#: taken with a build).
+#: ~~UNFOLDED_CL_BASELINE = 70~~   # LOWERED 2026-10-08 by the L32 / F01-remainder fold (CL-140 and CL-141, addendum 649). MEASURED with `build_index()` twice after the two dispositions landed, both runs identical: 155 active CL issuances, 85 with a disposition, 70 without. The -2 is exactly this fold's own two rows and banks no other session's work: the 72 above was set by F43 and the count had been 64 when this session logged CL-150 at ~14:40, before CL-151..CL-159 were logged by three other sessions.
+#: MEASURED with `build_index()` and this file's own `_cl` filter with the
+#: "142" disposition in place and every other session's rows as they stood on
+#: disk: **155 active CL issuances, 83 carrying a disposition and 72 without**,
+#: max id 159. CL-142 is the one id that left.
+#: **THIS SESSION'S NET IS +1 AND THE LITERAL MOVED BY MORE THAN THAT,
+#: BECAUSE IT WAS NOT ITS ONLY MOVER.** F43 logged two faults through the door
+#: (CL-146, the register re-rendered by a markdown table formatter; CL-147,
+#: the held book's loader keyed on the registry instrument) and folded one
+#: (CL-142), so +2 -1. Everything else between this figure and the struck 73
+#: is other sessions' rows landing: the literal read 63 when this session
+#: started, and 64, 65 and 73 within the same afternoon as four other
+#: sessions logged through the door. Measured at THIS commit moment rather
+#: than derived, which is the only way this literal survives four concurrent
+#: folds — a count read before another session's write is a lost update, and
+#: that broke these two literals twice on 2026-10-06.
+#: ~~UNFOLDED_CL_BASELINE = 73~~   # RAISED 2026-10-08 by CL-152..CL-159, logged through the door by the rulings sitting
 #: MEASURED by this file's own `test_the_unfolded_fault_set_may_only_shrink`
 #: right after the door issued CL-159: *"73 fault ids have no disposition
 #: against a baseline of 65"* — exactly the eight this act logged (CL-152 cost
@@ -710,6 +747,7 @@ FOLDED_CL_IDS = frozenset({
     "73",     # L19 CR-LIVE-ORDER-PATH (addendum 615)
     "15",     # L17 CR-STAT-POLICY (addendum 614)
     "97",     # L17 CR-STAT-POLICY (addendum 614)
+    "142",    # L31 CR-TRUSTED-PREFIX (addendum 648)
     "20",     # L14 CR-CHECK-CAN-ANSWER (addendum of 2026-10-07)
     "88",     # L14 CR-CHECK-CAN-ANSWER
     "119",    # L14 CR-CHECK-CAN-ANSWER (logged and folded in the same act)
@@ -739,6 +777,7 @@ FOLDED_CL_IDS = frozenset({
     "133",    # L10 CR-GOV-READINGS — the stager names text travelling inside blocks (F36)
     "138",    # L10 CR-GOV-READINGS — a heading number struck in place is read (F41)
     "145",    # L10 CR-GOV-READINGS — a cited file resolves if a clone can carry it (F45)
+    "144",    # L10 CR-GOV-READINGS — a correction in both forms is refused, a replacement named (F44)
     #: F45 MEASURED, not reasoned, with "145" disposed and CL-148 (logged by
     #: the same act through the door, cluster F48) on disk: `build_index()`
     #: reads **144 active, 80 disposed, 64 not**, max id 148. The fold's -1
@@ -777,6 +816,15 @@ FOLDED_CL_IDS = frozenset({
     #: this fold's -1 is cancelled by CL-146, issued through the door since.
     "139",    # L29 CR-EVIDENCE-IN-TREE — the monitor's rho measured on the live book, never asserted (F42)
     "136",    # L14 CR-CHECK-CAN-ANSWER — the shuffle plant judged against the closed-form null, not one draw (F39)
+    #: F01's REMAINDER, L32 CR-HOLDOUT-DISCIPLINE (addendum 649, and the dated
+    #: note under it: the Seq row is L32, not the L31 the block was composed
+    #: with). CL-25..CL-29 were folded as L28; these two were named OPEN there.
+    #: Both of CL-140's rulings are now ENFORCED and not recorded, and CL-141
+    #: adds the paper's own section 3.3 dominance beside the mislabelled field,
+    #: which is untouched and still pinned. This fold's -2 is the whole of the
+    #: UNFOLDED baseline's move to 70; nothing else travels with it.
+    "140",    # L32 CR-HOLDOUT-DISCIPLINE (addendum 649)
+    "141",    # L32 CR-HOLDOUT-DISCIPLINE (addendum 649)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

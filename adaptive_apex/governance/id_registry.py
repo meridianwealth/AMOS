@@ -942,6 +942,16 @@ CL_DISPOSITION: dict = {
     # index credits by, is unchanged. Attaches to L10 beside CL-138, in the
     # same file (research/R-F45-citation-artifacts-path.md).
     "145": "CR-GOV-READINGS",
+    # F44 — a correction carried in BOTH its forms (CL-144). The cause is
+    # located by git, not by argument: a HEAD line re-spelled in place with no
+    # strike read LOST to the stager, which was true, and was put back beside
+    # its replacement (`bd78883`). The stager now REFUSES a merged correction,
+    # read per block against HEAD and per run
+    # (`adaptive_apex/governance/merged_correction.py`), and names a lost line
+    # that was REPLACED so its refusal says strike, not restore; the nightly
+    # records the same reading in SHADOW. Attaches to L10 beside CL-133 and
+    # CL-138, the stager's other two (research/R-F44-ledger-correction-merged.md).
+    "144": "CR-GOV-READINGS",
     # F33 — ONE cross-asset panel (CL-130). The loop read a producer-less proxy
     # CSV whose units broke the estimator's own contract (DISLOCATION on 33.1%
     # of held-out days; `together` dead at 0.487..0.501). `PANEL-I1`, the
@@ -950,6 +960,11 @@ CL_DISPOSITION: dict = {
     # (`runtime/cross_asset_panel.py`, research/R-F33-cross-asset-panel.md).
     # CL-137 (the estimator's scales, F40) is LOGGED by this fold, not folded.
     "130": "CR-CROSS-ASSET-PANEL",
+    # L30 - F40 `CROSS-ASSET-SCALES` (2026-10-08, session -86): CROSS-2 fits
+    # the four logistic scales in each input's own Qn dispersion; the loop
+    # keys its record on the estimator version. Its sibling, the same-day
+    # rho_proxy, is LOGGED as CL-149 (F49), not folded.
+    "137": "CR-CROSS-ASSET-SCALES",
     # L29 - F24 `EVIDENCE-NOT-IN-THE-TREE` (addendum 640, and the dated note
     # under it: the Seq row is L29, not the L28 the block was composed with).
     # CL-60: three of the four cited measurements are now re-runnable with a
@@ -963,6 +978,47 @@ CL_DISPOSITION: dict = {
     # another cluster's ground, and the Seq row says so in its own words.
     "60": "CR-EVIDENCE-IN-TREE",
     "99": "CR-EVIDENCE-IN-TREE",
+    # L32 - F01's REMAINDER (addendum 649, and the dated note under it: the
+    # Seq row is L32, not the L31 the block was composed with — session -10
+    # took L31 for `CR-TRUSTED-PREFIX` while 649 was being written, and the
+    # apply script's own guard refused rather than overwrote it). The same
+    # shape as addendum 640's L29/L28. CL-25..CL-29 were folded as L28
+    # `CR-SELECTION-SHADOW`; these two were named OPEN there and are the
+    # rest of the cluster. CL-140's two rulings were given by Hussain in
+    # session on 2026-10-08 (addenda 642 and 643) and are now ENFORCED
+    # rather than recorded: `research/holdout_discipline.py` makes the first
+    # read the verdict of record, refuses to re-judge a pass at all, lets a
+    # failed cell retry only past a MinTRL-sized block plus R-CL-17's
+    # embargo measured between ADJACENT reads, counts an allowed retry as a
+    # trial, and clamps a verdict to the record in one direction only.
+    # Measured on the record: 2,261 of 5,461 judgements refused, the set of
+    # passed CELLS unchanged at 15, the clamp moving nothing. CL-141 adds
+    # the paper's own section 3.3 dominance over both comparison
+    # distributions it names, leaving the mislabelled field and its pin
+    # untouched. Logged, not fixed: CL-150 (F50) - nothing standing can act
+    # on a pass the judge would have revoked, which is 643's own re-open
+    # condition and Hussain's to rule.
+    "140": "CR-HOLDOUT-DISCIPLINE",
+    "141": "CR-HOLDOUT-DISCIPLINE",
+    # F42 — a simulation's calibration constant is DERIVED from the measurement
+    # of the book it simulates, in the statistic it consumes, and checked
+    # (CL-139). The row's own remedy (rho 0.386-0.445, PR-matched to CL-18)
+    # was refuted twice: CL-18 is one instrument's families, not the live book
+    # (SCOPE), and a pooled series depends on the matrix only through its mean
+    # pairwise rho (STATISTIC). The live book measures 0.051. Attaches to L29,
+    # whose F24 measurement found it (`adaptive_apex/research/sim_calibration.py`,
+    # research/R-F42-sim-calibration.md).
+    "139": "CR-EVIDENCE-IN-TREE",
+    # F43 — R-TB-4's trusted-prefix exclusion, ratified 2026-08-14, given its
+    # CONSUMER at the loader the sweep actually uses (CL-142). Station 1 moved
+    # the fix site: the row names `held_book.load_adjusted_series`, which
+    # feeds g4's held book and the forward-regime weights and is NOT the
+    # sweep's loader — that is `market_data.get_bars`. The exposure is 786
+    # cache files rather than the row's 315, because the nightly census reads
+    # only the two files the held book prefers and cannot see the intraday
+    # cache at all (`adaptive_apex/series/trusted_series.py`,
+    # research/R-CL142-trusted-prefix-at-the-sweep.md).
+    "142": "CR-TRUSTED-PREFIX",
 }
 
 
