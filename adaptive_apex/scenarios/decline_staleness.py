@@ -1046,7 +1046,21 @@ def surface() -> tuple:
 #: tests, unchanged — B3-3's two limbs hold (the filled quantity is recorded,
 #: never the intended one, and nothing completes it), and `assess_fill` is
 #: now the live bot's own judgement of "short" too.
-VERIFIED_ON = "2026-10-07"
+#:
+#: **2026-10-08 — `runtime/cross_asset_panel.py` arrived (F33 / CL-130,
+#: addendum 638). HARVEST NIL, re-read:** the module produces and
+#: contract-checks the cross-asset estimator's INPUT; it adds no emitter, no
+#: sizing rule and no liquidity input. C1 stays declined on its VACUOUS
+#: EXPOSURE limb (Apex opens no position, #54), which an input cannot move.
+#: C1-1 and C1-3 wait on `_C1_SCORED_DETECTOR`, whose activation is the
+#: 2026-08-19 ruling's SIZING half — bands and multipliers nobody has ruled —
+#: so a better-fed detector does not clear it. C3-3's unblocker
+#: (`parameter_store.cross_asset_estimator_inputs_unblocker`) needs a
+#: registered set naming a non-crypto series under its input-series key AND
+#: two effective instruments; the cross-asset set declares no such key, and
+#: C3-3's state is LIQUIDITY_STRESS, which `cross_asset_regime.NOT_EMITTABLE`
+#: refuses for want of cross-market depth. No decline changes.
+VERIFIED_ON = "2026-10-08"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1217,6 +1231,7 @@ VERIFIED_SURFACE = (
     "runtime/config_resolution.py",
     "runtime/corporate_actions.py",
     "runtime/cost_divergence.py",
+    "runtime/cross_asset_panel.py",    # arrived 2026-10-08, harvest NIL (F33)
     "runtime/cross_asset_regime.py",   # arrived 2026-08-24, harvest NIL
     "runtime/cross_class.py",
     "runtime/cross_sectional.py",
