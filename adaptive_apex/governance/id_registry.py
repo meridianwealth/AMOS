@@ -920,6 +920,13 @@ CL_DISPOSITION: dict = {
     # that built the stager; the proof is unchanged
     # (research/R-F36-stage-report-notes.md). CL-138 is LOGGED by this fold.
     "133": "CR-GOV-READINGS",
+    # F41 — the shared heading grammar reads a heading whose NUMBER was
+    # corrected in place (`## Addendum ~~315~~ 316`) as the replacing number,
+    # so the ledger's second 316 is seen and ratcheted, not renumbered; any
+    # other unreadable heading fails a gate (CL-138). Attaches to L10 beside
+    # CL-133, whose real-history leg found it
+    # (research/R-F41-struck-heading-parse.md).
+    "138": "CR-GOV-READINGS",
     # F33 — ONE cross-asset panel (CL-130). The loop read a producer-less proxy
     # CSV whose units broke the estimator's own contract (DISLOCATION on 33.1%
     # of held-out days; `together` dead at 0.487..0.501). `PANEL-I1`, the

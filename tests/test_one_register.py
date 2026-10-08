@@ -331,7 +331,22 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: seeds at two harness sites, cluster F37) and CL-135 (the re-judge sandbox's
 #: dial race, latent, cluster F38). MEASURED with `build_index()` after both
 #: rows landed: 131 active CL issuances, 66 without a disposition.
-UNFOLDED_CL_BASELINE = 62   # RE-MEASURED 2026-10-08 by the L29 / F24 fold (CL-60, CL-99; addendum 640)
+UNFOLDED_CL_BASELINE = 62   # LOWERED 2026-10-08 by CL-138's fix (F41, attached to L10)
+#: MEASURED with `build_index()` and this file's own `_cl` filter, with the
+#: "138" disposition in place and every other session's dispositions as they
+#: stood on disk (the F24 fold's CL-144 logged): **140 active CL issuances,
+#: 78 carrying a disposition and 62 without.** CL-138 is the one id that
+#: left; F41 logged no fault.
+#: ~~UNFOLDED_CL_BASELINE = 63~~   # RE-MEASURED 2026-10-08, same act, after CL-144 was logged through the door
+#: The F24 fold logged a FOURTH fault after the figure below was set:
+#: CL-144 (new cluster F44-LEDGER-CORRECTION-MERGED), found by this
+#: act correcting its OWN addendum block and getting it back
+#: line-merged. MEASURED with `build_index()` and this file's own
+#: `_cl` filter: **140 active CL issuances, 77 carrying a
+#: disposition and 63 without.** This fold's net contribution is now +2:
+#: two folded (CL-60, CL-99), four logged (CL-139, CL-142, CL-143,
+#: CL-144).
+#: ~~UNFOLDED_CL_BASELINE = 62~~   # set earlier in the same act, before CL-144
 #: MEASURED with `build_index()` and this file's own `_cl` filter, with
 #: the "60" and "99" dispositions in place and every other session's
 #: rows as they stood on disk: **139 active CL issuances, 77 carrying a
@@ -683,6 +698,7 @@ FOLDED_CL_IDS = frozenset({
     "129",    # L17 CR-STAT-POLICY — the census is read verified, never by absence (F30)
     "132",    # DONE — the rulings sitting reads the ruling cell by its structure (F35)
     "133",    # L10 CR-GOV-READINGS — the stager names text travelling inside blocks (F36)
+    "138",    # L10 CR-GOV-READINGS — a heading number struck in place is read (F41)
     "134",    # L14 CR-CHECK-CAN-ANSWER — two harness seeds no longer taken from the salted hash() (F37)
     "130",    # L27 CR-CROSS-ASSET-PANEL — one panel, produced, contract-checked, fit pinned (F33)
     #: L28 MEASURED, not reasoned, after the L28 row and the five dispositions

@@ -329,6 +329,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-142": "K09",
     # a ruled table that does not cover the population its consumer iterates
     "CL-143": "K16",
+    # an in-place ledger correction came back line-merged; append-only checks
+    # see no loss and pass
+    "CL-144": "K10",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -8,6 +8,7 @@ estate when this was written is in `research/R-F24-evidence-in-the-tree.md`
 
 from __future__ import annotations
 
+import ast
 import inspect
 import json
 
@@ -241,10 +242,50 @@ def test_an_empty_report_is_a_state_and_not_a_crash():
     assert "0 instrument(s)" in rep.line()
 
 
-def test_nothing_here_refuses_a_series():
+def test_nothing_here_refuses_a_series(tmp_path):
     """The design, pinned: a gate refuses, a record records. Applying
-    R-TB-4's exclusion changes what 316 instruments fit on and is its own
-    act — `SeriesVerdict` deliberately has no `ok`."""
+    R-TB-4's exclusion changes what 315 instruments fit on and is its own
+    act (CL-142) — `SeriesVerdict` deliberately has no `ok`.
+
+    **THIS TEST'S FIRST VERSION WAS WRONG AND THE SUITE CAUGHT IT.** It read
+    `inspect.getsource(cp)`, split on the string "DETERMINISM:" and asserted
+    the word "raise" did not appear after it — which greps PROSE. The module's
+    own docstrings contain "raises nothing", so the test failed on a module
+    that satisfies the property perfectly. A check that reads documentation
+    for a claim about control flow is the wrong instrument; this reads the
+    AST for actual `Raise` statements, and then reads the BEHAVIOUR on every
+    pathological input.
+    """
     assert not hasattr(cp.SeriesVerdict, "ok")
-    source = inspect.getsource(cp)
-    assert "raise" not in source.split("DETERMINISM:")[-1]
+
+    # (a) the property, read from the syntax tree rather than from prose
+    tree = ast.parse(inspect.getsource(cp))
+    raises = [n for n in ast.walk(tree) if isinstance(n, ast.Raise)]
+    assert raises == [], [getattr(n, "lineno", None) for n in raises]
+
+    # (b) the property, read from behaviour: every pathological input returns
+    # a verdict. A module that merely CATCHES everything and then crashed on
+    # an unforeseen shape would pass (a) and fail here. The stems are the
+    # loader's safe form (`BROKEN.US` -> `BROKEN_US`), which the first draft
+    # of this block got wrong and read ABSENT for the wrong reason.
+    _write_series(tmp_path, stem="NOSIDE_US")
+    (tmp_path / ("NOSIDE_US_daily" + pv.SIDECAR_SUFFIX)).unlink()
+    broken = _write_series(tmp_path, stem="BROKEN_US")[0]
+    broken.with_suffix(pv.SIDECAR_SUFFIX).write_text("{not json",
+                                                     encoding="utf-8")
+    torn = _write_series(tmp_path, stem="TORN_US")[0]
+    other = dict(_SIDECAR)
+    other["trusted_bars"] = 99
+    torn.with_name(torn.name + pv.SIDECAR_SUFFIX).write_text(
+        json.dumps(other), encoding="utf-8")
+
+    cases = {"GONE.US": ("ABSENT", None),
+             "NOSIDE.US": ("ABSENT", "NOSIDE_US_daily.csv"),
+             "BROKEN.US": ("MALFORMED", "BROKEN_US_daily.csv"),
+             "TORN.US": ("AMBIGUOUS", "TORN_US_daily.csv")}
+    for instrument, (expect, data_file) in cases.items():
+        v = cp.verdict_for(instrument, loaded_bars=1, cache_dir=tmp_path)
+        assert v.record_state == expect, (instrument, v.record_state)
+        # the two ABSENTs are different facts and must not read alike
+        assert v.data_file == data_file, (instrument, v.data_file)
+        assert v.reason, instrument

@@ -796,6 +796,14 @@ CLUSTERS = (
         tier=2,
         note="Found by the F24 fold (CL-99), which built the reader that measures it (`adaptive_apex/series/cache_provenance.py`, nightly receipt HC.data.series_provenance in shadow). The fix is a money-path change: excluding the newest bar moves the most recent signal on 315 instruments, so it needs a before-and-after on what the sweep spawns. The 143 series whose record cannot be read at all are the SAME cluster's second half: they cannot answer the question either way.",
     ),
+    Cluster(
+        key="F44-LEDGER-CORRECTION-MERGED",
+        mechanism="an in-place correction inside a `MILESTONE_LEDGER.md` block survived as BOTH forms — superseded original and correction on adjacent lines — and every append-only monitor passed, because they ask whether a HEAD line was lost and a duplicated line loses nothing; the cause is unlocated and the before/after states are both proven",
+        rows=("144",),
+        files=("tools/fold_pending/note_under_addendum.py",),
+        tier=2,
+        note="Found by the F24 fold (addendum 640) correcting its own block, and found by a human-readable grep rather than by any check — which is the point. The re-spell script is EXONERATED BY REPLAY on the pre-correction blob, so this is not 'a session got it wrong'. Two halves: a guard against near-duplicate neighbours inside one block (engineering, cheap), and locating the writer (open, and deliberately not attributed to concurrency without evidence).",
+    ),
 )
 
 
