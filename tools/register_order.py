@@ -57,6 +57,34 @@ row id is invisible to this tool, and `--freed` reports how many live rows are
 blocked by something they never name — 20 of 61 when this was written. Those
 are undeclared dependencies, and the honest position is that the order cannot
 see them.
+
+HOW `--write` TOUCHES THE SHARED REGISTER (CL-151, addendum of 2026-10-08)
+==========================================================================
+The register is written by several sessions at once, so `--write` changes the
+BYTES of exactly the `Order` cells whose value moved, and nothing else:
+
+  * **Each line keeps its OWN ending.** The first writer here used
+    `write_text`, which translates every `\n` to `os.linesep`, so on Windows one
+    run turned all 920 lines CRLF while 0 content lines changed — and under this
+    machine's `core.autocrlf=true` `git diff` then shows NOTHING, so the
+    rewrite was invisible to the very audit the fold protocol requires. Forcing
+    LF (`newline=""`, the row's one-argument remedy) is wrong the other way:
+    `git checkout` writes this file CRLF here (measured, 920 of 920), and the
+    door's own comment records the working copy CRLF on 2026-10-07. The file's
+    ending is a fact about the file, not about the tool.
+  * **Only the changed cell's text moves**, padding kept; header and rule are
+    untouched when the column exists; a run with nothing to change writes
+    nothing at all.
+  * **Proved before it is written**: every other line byte-identical, every
+    changed line re-parsing to the same cells but `Order`. A failed proof
+    REFUSES.
+  * **Under the fault door's lock, then validated**: the bytes are re-read
+    just before the write and a register that moved is REFUSED, never
+    overwritten — the lock orders this tool against the door, the re-read
+    catches a writer that takes no lock (Kung & Robinson 1981's validation
+    phase). Stated limit: the write itself is in place, not rename-based,
+    because `os.replace` fails here while a reader holds the file (CL-61,
+    1,302 of 1,315 writes); a crash mid-write can tear it.
 """
 from __future__ import annotations
 
@@ -108,22 +136,57 @@ class Row(dict):
         return _is_startable(self.get("Blocked on", ""))
 
 
-def parse(path: pathlib.Path = DEFAULT_REGISTER):
-    """`(lines, header, rows, table_start)` for the register's `Seq` table."""
-    lines = path.read_text(encoding="utf-8").splitlines()
+class WriteRefused(Exception):
+    """`--write` declined to touch the register; nothing was written."""
+
+
+_LINE_RE = re.compile(r"[^\n]*\n|[^\n]+\Z")
+
+
+def split_lines(text: str):
+    """`[(body, ending)]` split on `\\n` ONLY, each line keeping its own ending.
+
+    Not `str.splitlines`: that also breaks on U+2028, `\\x0c`, `\\x85` and five
+    others, so a cell carrying one would shift every later index between the
+    read and the write. `"".join(b + e for b, e in ...)` is the text, exactly.
+    """
+    out = []
+    for line in _LINE_RE.findall(text):
+        if line.endswith("\r\n"):
+            out.append((line[:-2], "\r\n"))
+        elif line.endswith("\n"):
+            out.append((line[:-1], "\n"))
+        else:
+            out.append((line, ""))
+    return out
+
+
+def _cells(body: str):
+    return [c.strip() for c in body.strip().strip("|").split(" | ")]
+
+
+def _parse_lines(lines, where="the register"):
     start = next((i for i, l in enumerate(lines) if l.startswith("| Seq ")),
                  None)
     if start is None:
-        raise SystemExit(f"no `| Seq ` table in {path}")
-    header = [c.strip() for c in lines[start].strip().strip("|").split(" | ")]
+        raise SystemExit(f"no `| Seq ` table in {where}")
+    header = _cells(lines[start])
     rows, idx = [], []
     for i in range(start + 2, len(lines)):
         if not lines[i].startswith("|"):
             break
-        cells = [c.strip() for c in lines[i].strip().strip("|").split(" | ")]
+        cells = _cells(lines[i])
         cells += [""] * (len(header) - len(cells))
         rows.append(Row(zip(header, cells)))
         idx.append(i)
+    return start, header, rows, idx
+
+
+def parse(path: pathlib.Path = DEFAULT_REGISTER):
+    """`(lines, header, rows, table_start)` for the register's `Seq` table."""
+    text = path.read_bytes().decode("utf-8")
+    lines = [b for b, _e in split_lines(text)]
+    _start, header, rows, idx = _parse_lines(lines, path)
     return lines, header, rows, idx
 
 
@@ -213,36 +276,147 @@ def _orders(rows):
     return out
 
 
-def write_column(path: pathlib.Path = DEFAULT_REGISTER) -> int:
-    """Insert or refresh the `Order` column, immediately after `Seq`."""
-    lines, header, rows, idx = parse(path)
+def _separators(body: str):
+    """Start offsets of every ` | ` cell separator, in the same sense `_cells`
+    splits on, so a span found here is the cell `_cells` returns."""
+    first = body.index("|") + 1
+    out, pos = [], first
+    while True:
+        j = body.find(" | ", pos)
+        if j < 0:
+            return first, out
+        out.append(j)
+        pos = j + 3
+
+
+def _replace_cell(body: str, k: int, value: str) -> str:
+    """`body` with cell `k`'s text set to `value`, its padding kept."""
+    first, seps = _separators(body)
+    if k < 1 or k > len(seps) - 1:
+        raise WriteRefused(f"no closed cell {k} in {body[:40]!r}")
+    lo, hi = seps[k - 1] + 3, seps[k]
+    content = body[lo:hi]
+    lead = len(content) - len(content.lstrip())
+    trail = len(content) - len(content.rstrip())
+    return (body[:lo] + content[:lead] + value
+            + content[len(content) - trail:] + body[hi:])
+
+
+def _insert_cell(body: str, value: str) -> str:
+    """`body` with a new cell holding `value` inserted after cell 0."""
+    _first, seps = _separators(body)
+    if not seps:
+        raise WriteRefused(f"no cell boundary in {body[:40]!r}")
+    return body[:seps[0]] + " | " + value + body[seps[0]:]
+
+
+def _insert_rule_cell(body: str) -> str:
+    """The delimiter row with a rule cell inserted after cell 0. A rule row
+    cannot carry a literal pipe, so the compact `|---|---|` form is split on
+    the bare pipe rather than refused."""
+    if " | " in body:
+        return _insert_cell(body, "-" * 5)
+    first = body.index("|")
+    second = body.index("|", first + 1)
+    return body[:second] + "|-----" + body[second:]
+
+
+def plan_write(text: str):
+    """`(new_text, changed_seqs)` — the register with only the `Order` cells
+    that MOVE rewritten, every line keeping its own ending. Raises
+    `WriteRefused` unless the result is PROVED to differ from `text` only in
+    those cells; when nothing moves, `new_text` is `text` itself."""
+    pairs = split_lines(text)
+    lines = [b for b, _e in pairs]
+    start, header, rows, idx = _parse_lines(lines)
     values = _orders(rows)
-    at = 1 if ORDER_COL not in header else header.index(ORDER_COL)
-    start = next(i for i, l in enumerate(lines) if l.startswith("| Seq "))
+    new = list(lines)
+    touched = set()
+    if ORDER_COL in header:
+        at = header.index(ORDER_COL)
+        changed = []
+        for i, row in zip(idx, rows):
+            if row.get(ORDER_COL, "") == values[row.seq]:
+                continue
+            new[i] = _replace_cell(lines[i], at, values[row.seq])
+            touched.add(i)
+            changed.append(row.seq)
+    else:
+        at = 1
+        new[start] = _insert_cell(lines[start], ORDER_COL)
+        new[start + 1] = _insert_rule_cell(lines[start + 1])
+        touched |= {start, start + 1}
+        for i, row in zip(idx, rows):
+            new[i] = _insert_cell(lines[i], values[row.seq])
+            touched.add(i)
+        changed = [r.seq for r in rows]
 
-    def rebuild(cells, value):
-        cells = list(cells)
+    # THE PROOF, before anything is written.
+    for i, (old, cur) in enumerate(zip(lines, new)):
+        if i not in touched:
+            if cur != old:
+                raise WriteRefused(f"line {i + 1} would change and is not an "
+                                   f"Order cell")
+            continue
+        want = _cells(old)
         if ORDER_COL in header:
-            cells[at] = value
+            want[at] = values.get(rows[idx.index(i)].seq, want[at])
+        elif i == start:
+            want.insert(at, ORDER_COL)
+        elif i == start + 1:
+            want = [c.strip() for c in old.strip().strip("|").split("|")]
+            want.insert(at, "-" * 5)
+            if [c.strip() for c in cur.strip().strip("|").split("|")] != want:
+                raise WriteRefused(f"line {i + 1}: the rule row did not take "
+                                   f"exactly one rule cell")
+            continue
         else:
-            cells.insert(at, value)
-        return "| " + " | ".join(cells) + " |"
+            want.insert(at, values[rows[idx.index(i)].seq])
+        if _cells(cur) != want:
+            raise WriteRefused(f"line {i + 1}: the rewritten row does not "
+                               f"re-parse to its own cells with only "
+                               f"{ORDER_COL} moved")
+    out = "".join(b + e for b, (_o, e) in zip(new, pairs))
+    if not changed:
+        return text, []
+    return out, changed
 
-    # header and its rule
-    hcells = [c.strip() for c in lines[start].strip().strip("|").split(" | ")]
-    lines[start] = rebuild(hcells, ORDER_COL)
-    rcells = [c.strip() for c in lines[start + 1].strip().strip("|").split(" | ")]
-    lines[start + 1] = rebuild(rcells, "-" * max(len(ORDER_COL), 5))
 
-    for i, row in zip(idx, rows):
-        cells = [c.strip() for c in lines[i].strip().strip("|").split(" | ")]
-        cells += [""] * (len(header) - len(cells))
-        lines[i] = rebuild(cells, values[row.seq])
+def write_column(path: pathlib.Path = DEFAULT_REGISTER, *,
+                 lock: pathlib.Path = None, _between=None) -> int:
+    """Insert or refresh the `Order` column, immediately after `Seq`.
 
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    live = sum(1 for v in values.values() if v != DONE)
-    print(f"Order column written: {live} live rows ordered, "
-          f"{len(values) - live} marked {DONE}")
+    0 written or already current; 2 REFUSED with nothing written. `_between`
+    is a test seam called after the plan and before the validation re-read.
+    """
+    from adaptive_apex.governance.fault_intake import DOOR_LOCK, door_lock
+    from adaptive_apex.governance.locked_append import AppendLockTimeout
+    try:
+        with door_lock(lock or DOOR_LOCK):
+            raw = path.read_bytes()
+            text = raw.decode("utf-8")
+            new_text, changed = plan_write(text)
+            if not changed:
+                print("Order column current: nothing written")
+                return 0
+            body = new_text.encode("utf-8")
+            if _between is not None:
+                _between()
+            if path.read_bytes() != raw:
+                raise WriteRefused("the register changed between the read and "
+                                   "the write — a writer outside the lock; "
+                                   "re-run")
+            path.write_bytes(body)
+    except (WriteRefused, AppendLockTimeout) as exc:
+        print(f"REFUSED: {exc}; nothing written")
+        return 2
+    eols = collections.Counter(e for _b, e in split_lines(new_text))
+    same = sum(1 for a, b in zip(split_lines(text), split_lines(new_text))
+               if a == b)
+    print(f"Order column written: {len(changed)} cell(s) changed "
+          f"({', '.join(changed[:12])}{' ...' if len(changed) > 12 else ''}); "
+          f"{same} of {len(split_lines(text))} lines byte-identical; endings "
+          f"kept (CRLF {eols['\r\n']}, LF {eols['\n']})")
     return 0
 
 

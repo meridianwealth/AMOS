@@ -1,0 +1,469 @@
+{
+ "new_green": "16 of 16",
+ "plants_red": {
+  "old_flips_crlf": true,
+  "old_loses_peer_edit": true,
+  "old_unicode_sep_moves_lines": true,
+  "remedy_flips_crlf_world": true
+ },
+ "register_lines": 929,
+ "seeds": [
+  7,
+  11
+ ],
+ "verdict": "GREEN: NEW green on 16 of 16 worlds; 4 of 4 plants RED as required, over 2 seed(s) x 8 shapes",
+ "worlds": {
+  "11/absent_column/new": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false,
+   "second_run_wrote": false
+  },
+  "11/absent_column/old": {
+   "column_current_after": true,
+   "endings_changed": 929,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "11/absent_column/remedy": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "11/crlf/new": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false,
+   "second_run_wrote": false
+  },
+  "11/crlf/old": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "11/crlf/remedy": {
+   "column_current_after": true,
+   "endings_changed": 929,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "11/formatter_pad/new": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false,
+   "second_run_wrote": false
+  },
+  "11/formatter_pad/old": {
+   "column_current_after": true,
+   "endings_changed": 929,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 12,
+   "refused": false
+  },
+  "11/formatter_pad/remedy": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 12,
+   "refused": false
+  },
+  "11/lf/new": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false,
+   "second_run_wrote": false
+  },
+  "11/lf/old": {
+   "column_current_after": true,
+   "endings_changed": 929,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "11/lf/remedy": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "11/mixed/new": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false,
+   "second_run_wrote": false
+  },
+  "11/mixed/old": {
+   "column_current_after": true,
+   "endings_changed": 636,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "11/mixed/remedy": {
+   "column_current_after": true,
+   "endings_changed": 293,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "11/no_final_eol/new": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false,
+   "second_run_wrote": false
+  },
+  "11/no_final_eol/old": {
+   "column_current_after": true,
+   "endings_changed": 929,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "11/no_final_eol/remedy": {
+   "column_current_after": true,
+   "endings_changed": 1,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "11/race/new": {
+   "column_current_after": false,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "peer_edit_survived": true,
+   "refused": true
+  },
+  "11/race/old": {
+   "column_current_after": true,
+   "endings_changed": 929,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "peer_edit_survived": false,
+   "refused": false
+  },
+  "11/race/remedy": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "peer_edit_survived": false,
+   "refused": false
+  },
+  "11/unicode_sep/new": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false,
+   "second_run_wrote": false
+  },
+  "11/unicode_sep/old": {
+   "column_current_after": true,
+   "endings_changed": 929,
+   "green": false,
+   "line_count_changed": true,
+   "lines": 929,
+   "lines_changed_outside_order": 864,
+   "refused": false
+  },
+  "11/unicode_sep/remedy": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": false,
+   "line_count_changed": true,
+   "lines": 929,
+   "lines_changed_outside_order": 864,
+   "refused": false
+  },
+  "7/absent_column/new": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false,
+   "second_run_wrote": false
+  },
+  "7/absent_column/old": {
+   "column_current_after": true,
+   "endings_changed": 929,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "7/absent_column/remedy": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "7/crlf/new": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false,
+   "second_run_wrote": false
+  },
+  "7/crlf/old": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "7/crlf/remedy": {
+   "column_current_after": true,
+   "endings_changed": 929,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "7/formatter_pad/new": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false,
+   "second_run_wrote": false
+  },
+  "7/formatter_pad/old": {
+   "column_current_after": true,
+   "endings_changed": 929,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 12,
+   "refused": false
+  },
+  "7/formatter_pad/remedy": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 12,
+   "refused": false
+  },
+  "7/lf/new": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false,
+   "second_run_wrote": false
+  },
+  "7/lf/old": {
+   "column_current_after": true,
+   "endings_changed": 929,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "7/lf/remedy": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "7/mixed/new": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false,
+   "second_run_wrote": false
+  },
+  "7/mixed/old": {
+   "column_current_after": true,
+   "endings_changed": 634,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "7/mixed/remedy": {
+   "column_current_after": true,
+   "endings_changed": 295,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "7/no_final_eol/new": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false,
+   "second_run_wrote": false
+  },
+  "7/no_final_eol/old": {
+   "column_current_after": true,
+   "endings_changed": 929,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "7/no_final_eol/remedy": {
+   "column_current_after": true,
+   "endings_changed": 1,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false
+  },
+  "7/race/new": {
+   "column_current_after": false,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "peer_edit_survived": true,
+   "refused": true
+  },
+  "7/race/old": {
+   "column_current_after": true,
+   "endings_changed": 929,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "peer_edit_survived": false,
+   "refused": false
+  },
+  "7/race/remedy": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": false,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "peer_edit_survived": false,
+   "refused": false
+  },
+  "7/unicode_sep/new": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": true,
+   "line_count_changed": false,
+   "lines": 929,
+   "lines_changed_outside_order": 0,
+   "refused": false,
+   "second_run_wrote": false
+  },
+  "7/unicode_sep/old": {
+   "column_current_after": true,
+   "endings_changed": 929,
+   "green": false,
+   "line_count_changed": true,
+   "lines": 929,
+   "lines_changed_outside_order": 857,
+   "refused": false
+  },
+  "7/unicode_sep/remedy": {
+   "column_current_after": true,
+   "endings_changed": 0,
+   "green": false,
+   "line_count_changed": true,
+   "lines": 929,
+   "lines_changed_outside_order": 857,
+   "refused": false
+  }
+ }
+}
