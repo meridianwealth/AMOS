@@ -410,6 +410,8 @@ FAULT_CLASS: Dict[str, str] = {
     # the per-strategy risk ladder steps against a stop-out it never reaches;
     # 0 of 57 real cells engage
     "CL-172": "K01",
+    # the cited-evidence check reads the stale shared index instead of HEAD
+    "CL-173": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

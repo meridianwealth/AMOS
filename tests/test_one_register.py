@@ -383,7 +383,19 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: MEASURED twice, identical, with this file's own `_cl` filter: 168 active
 #: CL issuances, 56 without a disposition, max id 172 — exactly the 55 above
 #: plus CL-172, nobody else's row counted.
-UNFOLDED_CL_BASELINE = 56   # RAISED 2026-10-09 by CL-172 (F02), measured
+#: ~~UNFOLDED_CL_BASELINE = 56~~   # RAISED 2026-10-09 by CL-172 (F02), measured
+#: RAISED 2026-10-09 by CL-173, logged through the intake door by the F59
+#: fold (joining cluster F48-CITED-EVIDENCE-UNSTAGED, class K04): the ledger
+#: stager's cited-evidence check asks the SHARED INDEX whether a cited file is
+#: held by a commit and never HEAD, so a file already committed refuses the
+#: whole ledger commit when the index lacks its entry. MEASURED twice,
+#: identical, with this file's own `_cl` filter: **169 active CL issuances,
+#: 112 disposed, 57 without a disposition**, max id 173 — exactly the 56 above
+#: plus CL-173, nobody else's row counted. This fold's own -1 (CL-168, folded
+#: as L42 CR-REGIME-PROPOSALS) was already banked against the 59 that stood
+#: when it landed and is NOT re-counted here; the two faults this fold logged
+#: through the door, CL-171 and CL-173, are the whole of its upward moves.
+UNFOLDED_CL_BASELINE = 57   # RAISED 2026-10-09 by CL-173 (F59, the stager's index read), measured
 #: F20 MEASURED, not reasoned (2026-10-09, twice, identical, after the "163"
 #: and "170" dispositions landed): `build_index()` reads **166 active CL
 #: issuances, 107 disposed, 59 not**, max id 170. F20's -2 ("163", L14

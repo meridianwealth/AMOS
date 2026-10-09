@@ -831,7 +831,7 @@ CLUSTERS = (
     Cluster(
         key="F48-CITED-EVIDENCE-UNSTAGED",
         mechanism="the citation test must accept an UNTRACKED evidence file before the commit, and the ledger stager never checks the newest addendum's cited files are in the commit",
-        rows=("148",),
+        rows=("148", "173"),
         files=("adaptive_apex/governance/ledger_stage.py",),
         tier=3,
         note="Logged by the F45 session, not built: a staging check in another act's module (R3). Measure false refusals on the 616-commit history first; the 80 split-commit citations are the population it must not refuse when the code lands in the same push.",
