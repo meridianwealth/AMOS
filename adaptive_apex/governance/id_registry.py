@@ -1101,6 +1101,12 @@ CL_DISPOSITION: dict = {
     # research/R-F48-cited-evidence-unstaged.md).
     "148": "CR-GOV-READINGS",
     "162": "CR-FORWARD-JUDGE",
+    # CL-169 (2026-10-09, logged into F50 by session -a1): an act decided after
+    # the day's first hourly cycle never reached the verdict ledger. The
+    # writer now appends a row SUPERSEDING the day's earlier row for a
+    # strategy that acted; a hold never supersedes (testing/forward_judge.py
+    # `write_verdicts`, research/R-F50-forward-judge.md §5c).
+    "169": "CR-FORWARD-JUDGE",
 }
 
 

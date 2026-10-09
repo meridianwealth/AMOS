@@ -386,3 +386,97 @@ def test_a_t_r14_retirement_files_one_decay_lesson(tmp_path):
     assert fj.fold_stages([json.loads(l) for l in (
         tmp_path / "data" / "tester" / "stage_events.jsonl").read_text(
         encoding="utf-8").splitlines()])["S-X"].retired
+
+
+# ------------------------------------------- CL-169: the verdict writer
+
+def _late_world(tmp_path):
+    """S-X profiled; S-Y not. Day ON's first cycle holds both; a dial
+    lesson is filed before the second cycle (CL-169's case)."""
+    d = tmp_path / "data"
+    for sub in ("tester", "forward", "loop_state"):
+        (d / sub).mkdir(parents=True, exist_ok=True)
+    (d / "tester" / "registry.jsonl").write_text(
+        "\n".join(json.dumps({"strategy_id": s, "instrument": "I"})
+                  for s in ("S-X", "S-Y")) + "\n", encoding="utf-8")
+    (d / "loop_state" / "bg_passes.jsonl").write_text(
+        json.dumps({"strategy_id": "S-X", "f28": {"cost_dial_bps": 10.0}})
+        + "\n", encoding="utf-8")
+    fj.run_cycle(tmp_path, on=ON)
+    (d / "forward" / "lessons.jsonl").write_text(json.dumps(DIAL) + "\n",
+                                                 encoding="utf-8")
+    return d / "tester" / "telemetry.jsonl"
+
+
+def _verdicts(path):
+    from adaptive_apex.testing.telemetry_store import read_shape
+    return list(read_shape(path, "verdict"))
+
+
+def test_cl169_an_act_after_the_days_first_cycle_supersedes_that_days_row(
+        tmp_path):
+    """CL-169: the demote decided in the day's second cycle reaches the
+    ledger as a NEW row naming the hold it supersedes; the hold stays."""
+    led = _late_world(tmp_path)
+    fj.run_cycle(tmp_path, on=ON)
+    v = [r for r in _verdicts(led) if r["strategy_id"] == "S-X"]
+    assert [r["verdict"] for r in v] == ["hold", "demote"]
+    assert v[1]["supersedes"]["previous_verdict"] == "hold"
+    assert v[1]["supersedes"]["previous_batch_id"] == f"FJ-{ON}"
+    assert v[1]["batch_id"] == f"FJ-{ON}-demote|S-X|L-DIAL"
+    assert "supersedes" not in v[0]
+
+
+def test_cl169_a_hold_never_supersedes_an_act(tmp_path):
+    """The break test's case: the cycle after the demote reads hold (at T0)
+    and must not overwrite it — the day's last row stays the act."""
+    led = _late_world(tmp_path)
+    fj.run_cycle(tmp_path, on=ON)
+    fj.run_cycle(tmp_path, on=ON)
+    fj.run_cycle(tmp_path, on=ON)
+    v = [r for r in _verdicts(led) if r["strategy_id"] == "S-X"]
+    assert [r["verdict"] for r in v] == ["hold", "demote"]
+
+
+def test_cl169_a_strategy_that_did_not_act_never_gets_a_second_row(tmp_path):
+    led = _late_world(tmp_path)
+    for _ in range(3):
+        fj.run_cycle(tmp_path, on=ON)
+    assert [r["verdict"] for r in _verdicts(led)
+            if r["strategy_id"] == "S-Y"] == ["hold"]
+
+
+def test_cl169_the_store_refuses_a_supersession_it_cannot_audit(tmp_path):
+    from adaptive_apex.testing.telemetry_store import (StoreRefused,
+                                                       write_verdict)
+    base = dict(strategy_id="S-X", decided_on=ON, stage="T1",
+                verdict="demote", channels_fired=["dial:cost"],
+                evidence={"asked": "x"}, thresholds_in_force={"judge": "x"},
+                batch_id="B", reason="r")
+    for bad in ({"previous_verdict": "hold", "previous_batch_id": "A"},
+                {"previous_verdict": "hold", "previous_batch_id": "",
+                 "why": "w"},
+                {"previous_verdict": "demote", "previous_batch_id": "A",
+                 "why": "w"},
+                "hold"):
+        with pytest.raises(StoreRefused):
+            write_verdict(tmp_path / "t.jsonl", **base, supersedes=bad)
+    row = write_verdict(tmp_path / "t.jsonl", **base, supersedes={
+        "previous_verdict": "hold", "previous_batch_id": "A", "why": "w"})
+    assert row["supersedes"]["previous_batch_id"] == "A"
+    assert "supersedes" not in write_verdict(tmp_path / "u.jsonl", **base)
+
+
+def test_cl169_the_gate_runs_the_writer_leg_and_its_three_plants():
+    spec = importlib.util.spec_from_file_location(
+        "mc_f50", REPO / "scripts" / "mc_f50_forward_judge.py")
+    g = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(g)
+    reds = " ".join(g.R24["red"])
+    for p in ("--plant-first-cycle-only", "--plant-hold-supersedes",
+              "--plant-every-cycle"):
+        assert p in reds
+    caught = g.writer_plants(7)
+    assert set(caught) == {"--plant-first-cycle-only",
+                           "--plant-hold-supersedes", "--plant-every-cycle"}
+    assert all(caught.values()), caught

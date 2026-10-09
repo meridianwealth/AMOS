@@ -169,3 +169,74 @@ lesson on `ROUTE_DECAY` is a PLACEHOLDER (measured, `data/forward/lessons.jsonl`
 4. **The dial-CUSUM leg** waits on an in-control run length — the sitting's.
 5. **BH-ISUS-001** reads UNDECIDED (buy-and-hold completes no trade) on the SPY proxy that fault
    CL-164 says has no basis.
+
+## 5c. CL-169 — an act decided after the day's first cycle never reached the verdict ledger (2026-10-09)
+
+Logged through the door by session -a1 (F20, addendum 666) into this cluster, reproduced on the
+real `run_cycle` and pinned by its check `Q41.C1` clause X1. **The defect was this build's own
+contract**, written in `write_verdicts`' docstring: *"one row per strategy per DATA DAY … the
+hourly cycle writes once a day"*. The tester re-asks every hour; a dial lesson filed after the
+day's first cycle demotes on the stage record, the day's row stays `hold`, and the next day's row
+is a `hold` at T0. No `demote` verdict is ever written — the calibration loop (M-R1–M-R7) the
+ledger feeds would never see the act. Latent on 2026-10-09 (0 stage events on the record).
+
+**Station 1, our own record first (R4 step 1).** The estate already answers this shape once:
+`adaptive_apex/testing/t0_parity.py` — a later run reaching a DIFFERENT verdict for a date
+already on the ledger appends a row carrying `supersedes`, and an IDENTICAL verdict appends
+nothing, *"so re-running inside a day never stacks duplicates"*. The verdict store's own
+contract (`telemetry_store`, correction 2) says the ledger carries *"every promote / hold /
+demote / retire"* and has *"no update path"*. The one-row-a-day rule was this build's
+compression for HOLDS (the denominator, adopted from the CL-150 diagnosis note) and was wrongly
+applied to acts too.
+
+**Leg 1 — graded sources.**
+
+| Source | Grade | What it says | Used for |
+|---|---|---|---|
+| Snodgrass, Böhlen, Jensen & Steiner, *Adding Transaction Time to SQL/Temporal* (SQL3 change proposal ANSI-96-502r2, reprinted in Jensen's thesis ch. 27) | A (the bitemporal model; standardised in SQL:2011 system-versioned tables) | *"Changes are not allowed on the past states; that would prevent secure auditing. Instead, compensating transactions are used to correct errors."* and tables with transaction time *"are append-only: they grow monotonically"* | the correction is a NEW row; the first row is never edited |
+| 21 CFR 11.10(e) (US FDA electronic records rule) | A as a standard of record-keeping, not as research | audit trails must record changes, and *"record changes shall not obscure previously recorded information"* (paraphrased: the fetch tool limited the quote) | the morning `hold` stays readable beside the afternoon `demote` |
+| Fowler, *Retroactive Event* (martinfowler.com, 2005) | B — practitioner, self-published; sells consulting and books | a correction is an event that *"has both the old and new event"*; the original *"stay[s] in the event log to maintain history, but [is] otherwise ignored"* | the superseding row NAMES its predecessor (`previous_verdict`, `previous_batch_id`) |
+| Hamill 2001, *Interpretation of rank histograms for verifying ensemble forecasts*, MWR 129 — **the opposing direction** | A | verification statistics assume samples far enough apart to be independent; extra forecasts of one case distort the count | why a raw two-rows-a-day ledger must NOT be counted as two decisions — the case for one-row-a-day, which is exactly what CL-169's writer did |
+
+**Reconciled, not ranked.** The code (t0_parity) and the sources agree on APPEND A NAMED
+CORRECTION; the opposing source is right about COUNTING and wrong only if it is read as a rule
+for the RECORD. The two are reconciled by separating them: the raw ledger keeps every decision
+(Snodgrass, CFR), and every reader counts the FOLDED view — the last row per strategy-day in
+file order, which X1 already reads and which -a1 repaired T6 to read (a row counts as a
+supersession only when `supersedes.previous_verdict` equals the previous row's verdict for that
+strategy-day and its own verdict differs). One case per strategy-day survives for Hamill's
+denominator.
+
+**Two designs refused, each for a measured or ruled reason.** (i) *Defer the act to the next data
+day* keeps one row a day by construction, but delays a T-R7 demotion up to a day and makes the
+stage record and the ledger disagree on WHEN — an act dated by convenience. (ii) *Write every
+hourly decision* is honest and drowns the denominator: ~24 rows a strategy a day, T6's inflation
+exactly.
+
+**Break test — what the chosen rule must NOT do.** A plain `hold` must never supersede an act:
+after an afternoon demote, the evening cycle reads `hold` (already at T0) and differs from the
+day's last row. The rule is therefore **an act supersedes; a hold never does** — a later row is
+written only for a strategy that wrote a NEW stage event in this cycle. Planted in the gate
+(`--plant-hold-supersedes`) and measured RED.
+
+**A residual found by the break test and closed by the check's owner:** two acts on ONE strategy
+in ONE day (demote then retire, or demote then reinstate) leave both on the stage record and only
+the last on the folded day, so an X1 reading the folded verdict alone would read RED on a correct
+record. Messaged to -a1; their X1 and X2 now read each strategy-day's whole verdict chain in
+ledger order (an act passes when its verdict is anywhere in the chain; a superseded demote that
+never acted is still X2), pinned by three tests of theirs. The writer was not changed for it.
+
+**And one the gate found in the check, also closed by its owner.** The gate's
+`--plant-hold-supersedes` (a hold allowed to supersede the day's act) read RED on this gate's
+folded-day invariant and CLEAN on the chain-reading X1: the demote was in the chain, and the hold
+was a well-formed supersession. Sent to -a1, who added a folded-day leg to X1 (the chain's last
+row must be the verdict of the day's last act, in stage-record order) with its own plant, caught
+116 of 116 with 0 false alarms on 116 same-day twins. The independent oracle and this gate now
+agree on all three writer plants.
+
+**Agreement:** the code's own precedent (`t0_parity`), the record sources (Snodgrass et al.,
+21 CFR 11.10(e), Fowler) and the simulation agree: append a named correction, never edit, and
+count the folded day. The opposing source (Hamill) is honoured, not overruled — one case per
+strategy-day survives in the folded view, and the gate's stacking plant proves the writer
+cannot inflate it. Nothing in the fix re-opens a ruling: T-R7, T-R14 and addendum 651 are
+untouched; no number was chosen (the gate's world sizes are a priori and stated).

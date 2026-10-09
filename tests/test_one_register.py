@@ -902,6 +902,7 @@ FOLDED_CL_IDS = frozenset({
     "151",    # L10 CR-GOV-READINGS — the Order writer moves only the cells that change (F51)
     "150",    # L40 CR-FORWARD-JUDGE — the forward stage's standing judge: T-R7 dial demote, R-CL-16 stop-out, T-R14 retire on an ABSENT edge check; CUSUM leg unwired (F50)
     "162",    # L40 CR-FORWARD-JUDGE — a falling score's lesson names T-R14's re-check; decay filed only on a confirmed retirement (F50)
+    "169",    # L40 CR-FORWARD-JUDGE — an act after the day's first cycle reaches the verdict ledger as a superseding row; a hold never supersedes (F50, logged by F20)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

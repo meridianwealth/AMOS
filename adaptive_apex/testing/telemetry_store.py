@@ -261,13 +261,34 @@ def write_batch(path, *, batch_id: str, decided_on: str,
 def write_verdict(path, *, strategy_id: str, decided_on: str, stage: str,
                   verdict: str, channels_fired: Sequence[str],
                   evidence: Mapping, thresholds_in_force: Mapping,
-                  batch_id: str, reason: str) -> dict:
+                  batch_id: str, reason: str,
+                  supersedes: Optional[Mapping] = None) -> dict:
     """Correction 2's verdict ledger: the calibration loop's food.
 
     Every promote/hold/demote/retire, with what fired, what the evidence
     was AT the decision, and which thresholds were in force — so a later
     reader can re-run the decision and disagree with it precisely.
+
+    `supersedes` (CL-169, 2026-10-09): a LATER decision on a strategy-day
+    already on the ledger is a new row naming the row it supersedes —
+    `previous_verdict`, `previous_batch_id` and `why` — never an edit
+    (*"compensating transactions are used to correct errors"*, Snodgrass
+    et al.; the pattern `t0_parity` already uses). Readers count the last
+    row per strategy-day. Refused when a key is missing or empty, or when
+    it names the verdict it carries (a supersession that changes nothing
+    is a duplicate).
     """
+    if supersedes is not None:
+        need = ("previous_verdict", "previous_batch_id", "why")
+        if not isinstance(supersedes, Mapping) or \
+                any(not str(supersedes.get(k) or "").strip() for k in need):
+            raise StoreRefused(
+                f"supersedes must name {need}, each non-empty: a correction "
+                "that cannot say what it corrects cannot be audited")
+        if supersedes["previous_verdict"] == verdict:
+            raise StoreRefused(
+                f"supersedes names {verdict!r}, the verdict this row "
+                "carries: an identical re-verdict appends nothing")
     if verdict not in VERDICTS:
         raise StoreRefused(f"verdict {verdict!r} is not in {VERDICTS}")
     if stage not in STAGES:
@@ -292,6 +313,8 @@ def write_verdict(path, *, strategy_id: str, decided_on: str, stage: str,
            "evidence": dict(evidence),
            "thresholds_in_force": dict(thresholds_in_force),
            "batch_id": batch_id, "reason": reason}
+    if supersedes is not None:
+        row["supersedes"] = dict(supersedes)
     _require(row, ("strategy_id", "decided_on", "batch_id", "reason"),
              "verdict-ledger")
     _append(path, row)

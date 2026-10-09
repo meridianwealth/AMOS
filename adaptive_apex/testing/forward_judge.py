@@ -476,7 +476,9 @@ def run_cycle(repo, *, on: str,
                     "response_route": ROUTE_DECAY, "resolved": False})
     out["verdicts_written"] = (write_verdicts(
         verdicts_path or repo / "data" / "tester" / "telemetry.jsonl",
-        out["strategies"], states, on=on) if write else 0)
+        out["strategies"], states, on=on,
+        acted={e["strategy_id"]: e["event_id"] for e in new_events})
+        if write else 0)
     tally: Dict[str, int] = {}
     for r in out["strategies"].values():
         tally[r["verdict"]] = tally.get(r["verdict"], 0) + 1
@@ -500,23 +502,54 @@ THRESHOLDS_IN_FORCE = {
 
 
 def write_verdicts(path, records: Mapping[str, Mapping],
-                   states: Mapping[str, StageState], *, on: str) -> int:
-    """Correction 2's verdict ledger (`telemetry_store.write_verdict`), one
-    row per strategy per DATA DAY — `hold` included, because a calibration
-    loop that sees only the verdicts that fired has no denominator (the
-    CL-150 diagnosis note's R3 test, adopted). Idempotent: a strategy that
-    already holds a verdict row for `on` is skipped, so the hourly cycle
-    writes once a day. `states` are the PRE-CYCLE stages, so a row carries
-    the stage the decision was taken AT; a strategy already retired before
-    this cycle writes nothing further (terminal)."""
+                   states: Mapping[str, StageState], *, on: str,
+                   acted: Optional[Mapping[str, str]] = None) -> int:
+    """Correction 2's verdict ledger (`telemetry_store.write_verdict`): the
+    day's FIRST cycle writes one row per strategy — `hold` included, because
+    a calibration loop that sees only the verdicts that fired has no
+    denominator (the CL-150 diagnosis note's R3 test, adopted) — and a later
+    cycle of the same day writes again ONLY for a strategy that ACTED in it.
+
+    `acted` maps a strategy to the id of the NEW stage event this cycle
+    wrote for it. ~~one row per strategy per DATA DAY; a strategy that
+    already holds a verdict row for `on` is skipped~~ — struck 2026-10-09,
+    CL-169: that rule lost every demotion or retirement decided after the
+    day's first hourly cycle (the act moved the stage record and never
+    reached the ledger). Now an act whose verdict differs from the day's
+    last row appends a row carrying `supersedes` (its predecessor's verdict
+    and batch id, and why), batch id `FJ-<day>-<event id>`, so the raw
+    ledger keeps both decisions and the last row per strategy-day is the
+    day's verdict. **A hold never supersedes**: the cycle after an act reads
+    `hold` (already demoted) and must not overwrite the act — the break
+    test's case, planted in `scripts/mc_f50_forward_judge.py`. An identical
+    re-verdict appends nothing, so the hourly cycle never stacks rows.
+
+    `states` are the PRE-CYCLE stages, so a row carries the stage the
+    decision was taken AT; a strategy already retired before this cycle
+    writes nothing further (terminal)."""
     from adaptive_apex.testing.telemetry_store import read_shape, write_verdict
-    have = {(r.get("strategy_id"), r.get("decided_on"))
-            for r in read_shape(path, "verdict")}
+    acted = dict(acted or {})
+    last: Dict[Tuple[str, str], Mapping] = {}
+    for r in read_shape(path, "verdict"):
+        last[(str(r.get("strategy_id")), str(r.get("decided_on")))] = r
     n = 0
     for sid, rec in records.items():
         st = states.get(sid, StageState())
-        if st.retired or (sid, on) in have:
+        if st.retired:
             continue
+        prev = last.get((sid, on))
+        supersedes = None
+        batch_id = f"FJ-{on}"
+        if prev is not None:
+            if sid not in acted or prev.get("verdict") == rec["verdict"]:
+                continue
+            supersedes = {
+                "previous_verdict": prev.get("verdict"),
+                "previous_batch_id": prev.get("batch_id"),
+                "why": (f"stage event {acted[sid]} was decided after this "
+                        f"day's {prev.get('verdict')} row was written; the "
+                        f"act is the day's verdict (CL-169)")}
+            batch_id = f"FJ-{on}-{acted[sid]}"
         stage = st.stage if st.stage in ("T0", "T1", "T2", "T3") else "T1"
         write_verdict(path, strategy_id=sid, decided_on=on, stage=stage,
                       verdict=rec["verdict"],
@@ -524,7 +557,8 @@ def write_verdicts(path, records: Mapping[str, Mapping],
                       evidence={"asked": rec["asked"],
                                 "edge_check": rec.get("edge_check")},
                       thresholds_in_force=THRESHOLDS_IN_FORCE,
-                      batch_id=f"FJ-{on}", reason=rec["reason"])
+                      batch_id=batch_id, reason=rec["reason"],
+                      supersedes=supersedes)
         n += 1
     return n
 

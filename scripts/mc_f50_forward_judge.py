@@ -40,6 +40,18 @@ fresh-data edge check.
      dials were never recorded — the station-1 measurement, reproduced by the
      shipped code rather than restated.
 
+  3. **THE VERDICT WRITER IS A RECORD CLAIM (CL-169, added 2026-10-09).** An
+     act decided after the day's first hourly cycle must reach the verdict
+     ledger as a row superseding that day's earlier row, a hold must never
+     supersede an act, and nothing may stack. Seeded random worlds through
+     the real `run_cycle` (I7), with the late acts and the cycles after an
+     act counted so the leg cannot pass vacuously (I8); three plants, each
+     `write_verdicts` replaced. **The hold-supersedes plant is read RED by
+     this gate's folded-day invariant and CLEAN by the health check's X1 as
+     first repaired** — measured, and sent to that check's owner, who added
+     a folded-day leg to X1 the same day (session -a1: the chain's last row
+     must be the day's last act's verdict), so both now read it RED.
+
 R1 — BASES. Sharpe worlds, H = 10, horizon 2,000, alpha 0.05, phi 0.3 and
 400 replications: chosen a priori, stated here and unchanged by any result.
 The SESOI at S=0.25 is a priori for the GATE only (the shipped module
@@ -88,6 +100,13 @@ R24 = {
         "--plant-reinstate-while-open: a demoted strategy is reinstated on "
         "the first cycle with no new alarm while its lesson is still open — "
         "promote-fast, against T-R7",
+        "--plant-first-cycle-only: the CL-169 writer — one verdict row a "
+        "strategy a day, on the day's first cycle; an act decided later "
+        "never reaches the ledger (added 2026-10-09)",
+        "--plant-hold-supersedes: any later differing verdict supersedes, so "
+        "the hold after an act overwrites the act on the folded day",
+        "--plant-every-cycle: a row on every hourly cycle — the denominator "
+        "stacks (T6's inflation)",
     ],
     "green": [
         "I1 genuine edges at or above the SESOI (S 1.0, 0.5, 0.25) retired at "
@@ -98,10 +117,18 @@ R24 = {
         "I5 eight judge unit worlds read exactly as ruled",
         "I6 the real-store replay writes zero events and names the eight "
         "unprofiled strategies",
+        "I7 CL-169 writer, 40 random worlds of 6 days x 4 hourly cycles "
+        "through the real run_cycle: the day's last row is its last act's "
+        "verdict, rows a strategy-day at most 1 + its acts, every strategy "
+        "covered every day, the raw ledger only ever extended, and session "
+        "-a1's check finds no X1/X2/T6",
+        "I8 anti-vacuity: acts after a day's first cycle, and cycles after an "
+        "act on the same day, both occurred",
     ],
     "same_path": "the shipped edge_state over the identical simulated paths, "
-                 "and the shipped judge_one over the identical unit worlds; "
-                 "each plant swaps exactly one function",
+                 "the shipped judge_one over the identical unit worlds, and "
+                 "the shipped run_cycle over the identical seeded writer "
+                 "worlds; each plant swaps exactly one function",
     "seeds": {"fixed": [7, 11], "fresh": "the run day"},
 }
 
@@ -324,6 +351,147 @@ def judge_plants() -> dict:
             "plants_red": caught}
 
 
+#: CL-169 writer leg (2026-10-09). Worlds: 4 strategies (2 profiled), 6
+#: data days of 4 hourly cycles, each cycle filing a dial lesson on a
+#: profiled T1 strategy with probability 0.25 and closing an open one with
+#: probability 0.2 — chosen a priori so that late (after-first-cycle) acts
+#: AND cycles after an act on the same day both occur; the leg reports how
+#: many did (anti-vacuity, I8) and is gated on their being non-zero.
+W_STRATS = ("S-A", "S-B", "S-C", "S-D")
+W_PROFILED = ("S-A", "S-B")
+W_DAYS = tuple(f"2026-11-{d:02d}" for d in range(2, 8))
+W_CYCLES = 4
+W_WORLDS = 40
+P_FILE, P_CLOSE = 0.25, 0.2
+
+
+def _wj(path, rows, mode="a"):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, mode, encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps(r) + "\n")
+
+
+def _ledger(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        return [json.loads(l) for l in fh if l.strip()]
+
+
+def writer_world(seed: int, w: int) -> dict:
+    """One world through the REAL run_cycle; returns its invariant facts."""
+    import tempfile
+    from adaptive_apex.health import promotion_judge_check as P
+    rng = random.Random(seed * 1000 + w)
+    root = tempfile.mkdtemp(prefix="mc_cl169_")
+    led = os.path.join(root, "data", "tester", "telemetry.jsonl")
+    les = os.path.join(root, "data", "forward", "lessons.jsonl")
+    res = os.path.join(root, "data", "forward", "lesson_resolutions.jsonl")
+    _wj(os.path.join(root, "data", "tester", "registry.jsonl"),
+        [{"strategy_id": s, "instrument": "I", "verified_on": W_DAYS[0]}
+         for s in W_STRATS], "w")
+    _wj(os.path.join(root, "data", "loop_state", "bg_passes.jsonl"),
+        [{"strategy_id": s, "f28": {"cost_dial_bps": 10.0}}
+         for s in W_PROFILED], "w")
+    open_l, n = {}, 0
+    prefix_ok, late_acts, after_act_cycles = True, 0, 0
+    for day in W_DAYS:
+        acted_today = set()
+        for c in range(W_CYCLES):
+            for sid in W_PROFILED:
+                if sid in open_l and rng.random() < P_CLOSE:
+                    _wj(res, [{"lesson_id": open_l.pop(sid)}])
+                elif sid not in open_l and rng.random() < P_FILE:
+                    n += 1
+                    lid = f"L{n}"
+                    open_l[sid] = lid
+                    _wj(les, [{"lesson_id": lid, "kind": "REAL",
+                               "strategy_id": sid, "date": day,
+                               "cause": "cost crossed"}])
+            before = _ledger(led)
+            after_act_cycles += len(acted_today)
+            out = fj.run_cycle(root, on=day)
+            after = _ledger(led)
+            prefix_ok &= after[:len(before)] == before
+            for eid in out["events_written"]:
+                sid = eid.split("|")[1]
+                acted_today.add(sid)
+                late_acts += c > 0
+    rows = _ledger(led)
+    events = _ledger(os.path.join(root, "data", "tester",
+                                  "stage_events.jsonl"))
+    by_day, acts = {}, {}
+    for r in rows:
+        by_day.setdefault((r["strategy_id"], r["decided_on"]), []).append(r)
+    for e in events:
+        acts.setdefault((e["strategy_id"], e["on"]), []).append(e["event"])
+    want = {"demote": "demote", "retire": "retire", "reinstate": "hold"}
+    # I7a: the day's LAST row is the day's last act's verdict.
+    folded_ok = all(by_day.get(k, [{}])[-1].get("verdict") == want[v[-1]]
+                    for k, v in acts.items())
+    # I7b: no stacking — rows per strategy-day at most 1 + that day's acts;
+    # every registered strategy has a row every day (none retires here).
+    stack_ok = all(len(v) <= 1 + len(acts.get(k, ())) for k, v in
+                   by_day.items())
+    covered = all((s, d) in by_day for s in W_STRATS for d in W_DAYS)
+    # I7c: the independent check (session -a1's) finds no X1/X2/T6.
+    fx = P.cross_record_findings(rows, events, None) + P.trace_findings(rows)
+    check_ok = not [f for f in fx if f.clause in ("X1", "X2", "T6")]
+    import shutil
+    shutil.rmtree(root, ignore_errors=True)
+    return {"folded": folded_ok, "stack": stack_ok, "covered": covered,
+            "prefix": prefix_ok, "check": check_ok, "acts": len(events),
+            "late_acts": late_acts, "after_act_cycles": after_act_cycles}
+
+
+def writer_leg(seed: int) -> dict:
+    worlds = [writer_world(seed, w) for w in range(W_WORLDS)]
+    keys = ("folded", "stack", "covered", "prefix", "check")
+    healthy = {k: all(x[k] for x in worlds) for k in keys}
+    facts = {k: sum(x[k] for x in worlds)
+             for k in ("acts", "late_acts", "after_act_cycles")}
+    return {"healthy": healthy, "facts": facts,
+            "I7": all(healthy.values()),
+            "I8": facts["late_acts"] > 0 and facts["after_act_cycles"] > 0}
+
+
+def writer_plants(seed: int) -> dict:
+    """Each plant replaces `write_verdicts` alone; True = caught (RED)."""
+    from adaptive_apex.testing.telemetry_store import write_verdict
+    orig = fj.write_verdicts
+
+    def first_cycle_only(path, records, states, *, on, acted=None):
+        return orig(path, records, states, on=on, acted={})
+
+    def hold_supersedes(path, records, states, *, on, acted=None):
+        return orig(path, records, states, on=on,
+                    acted={s: (acted or {}).get(s, "PLANT") for s in records})
+
+    def every_cycle(path, records, states, *, on, acted=None):
+        k = 0
+        for sid, rec in records.items():
+            st = states.get(sid, fj.StageState())
+            if st.retired:
+                continue
+            write_verdict(path, strategy_id=sid, decided_on=on,
+                          stage=st.stage, verdict=rec["verdict"],
+                          channels_fired=rec["channels_fired"],
+                          evidence={"asked": rec["asked"]},
+                          thresholds_in_force=fj.THRESHOLDS_IN_FORCE,
+                          batch_id=f"FJ-{on}", reason=rec["reason"])
+            k += 1
+        return k
+
+    caught = {}
+    for name, fn in (("--plant-first-cycle-only", first_cycle_only),
+                     ("--plant-hold-supersedes", hold_supersedes),
+                     ("--plant-every-cycle", every_cycle)):
+        leg = _with_patch(fj, "write_verdicts", fn, lambda: writer_leg(seed))
+        caught[name] = not leg["I7"]
+    return caught
+
+
 def replay_leg() -> dict:
     o = fj.run_cycle(REPO, on="2026-10-08",
                      edge_check=fe.edge_check_from_stores(REPO, on="2026-10-08"),
@@ -337,13 +505,18 @@ def run(seed: int) -> dict:
     e = edge_leg(seed)
     j = judge_plants()
     r = replay_leg()
-    plants = {**e["plants_red"], **j["plants_red"]}
-    ok = e["I1"] and e["I2"] and j["I5"] and r["I6"] and all(plants.values())
+    w = writer_leg(seed)
+    wp = writer_plants(seed)
+    plants = {**e["plants_red"], **j["plants_red"], **wp}
+    ok = e["I1"] and e["I2"] and j["I5"] and r["I6"] and w["I7"] and \
+        w["I8"] and all(plants.values())
     return {"seed": seed, "edge": e, "judge": j, "replay": r,
+            "writer": {**w, "plants_red": wp},
             "plants_ran": len(plants), "plants_red": sum(plants.values()),
             "verdict": ("GREEN" if ok else "RED") +
                        f" — {sum(plants.values())} of {len(plants)} plants RED; "
-                       f"I1 {e['I1']} I2 {e['I2']} I5 {j['I5']} I6 {r['I6']}"}
+                       f"I1 {e['I1']} I2 {e['I2']} I5 {j['I5']} I6 {r['I6']} "
+                       f"I7 {w['I7']} I8 {w['I8']}"}
 
 
 def main(argv=None) -> int:
@@ -368,6 +541,8 @@ def main(argv=None) -> int:
         print("   judge:", r["judge"]["healthy"], r["judge"]["plants_red"])
         print("   replay:", r["replay"]["counts"], r["replay"]["events"],
               len(r["replay"]["not_askable"]))
+        print("   writer:", r["writer"]["healthy"], r["writer"]["facts"],
+              r["writer"]["plants_red"])
     if args.twice:
         print("twice identical:", payload["twice_identical"])
     good = all(r["verdict"].startswith("GREEN") for r in payload["runs"])

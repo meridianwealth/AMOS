@@ -52,8 +52,8 @@
           "--plant-unprofiled-asked": true
         }
       },
-      "plants_ran": 6,
-      "plants_red": 6,
+      "plants_ran": 9,
+      "plants_red": 9,
       "replay": {
         "I6": true,
         "counts": {
@@ -72,7 +72,28 @@
         ]
       },
       "seed": 7,
-      "verdict": "GREEN \u2014 6 of 6 plants RED; I1 True I2 True I5 True I6 True"
+      "verdict": "GREEN \u2014 9 of 9 plants RED; I1 True I2 True I5 True I6 True I7 True I8 True",
+      "writer": {
+        "I7": true,
+        "I8": true,
+        "facts": {
+          "acts": 419,
+          "after_act_cycles": 540,
+          "late_acts": 308
+        },
+        "healthy": {
+          "check": true,
+          "covered": true,
+          "folded": true,
+          "prefix": true,
+          "stack": true
+        },
+        "plants_red": {
+          "--plant-every-cycle": true,
+          "--plant-first-cycle-only": true,
+          "--plant-hold-supersedes": true
+        }
+      }
     },
     {
       "edge": {
@@ -125,8 +146,8 @@
           "--plant-unprofiled-asked": true
         }
       },
-      "plants_ran": 6,
-      "plants_red": 6,
+      "plants_ran": 9,
+      "plants_red": 9,
       "replay": {
         "I6": true,
         "counts": {
@@ -145,7 +166,28 @@
         ]
       },
       "seed": 11,
-      "verdict": "GREEN \u2014 6 of 6 plants RED; I1 True I2 True I5 True I6 True"
+      "verdict": "GREEN \u2014 9 of 9 plants RED; I1 True I2 True I5 True I6 True I7 True I8 True",
+      "writer": {
+        "I7": true,
+        "I8": true,
+        "facts": {
+          "acts": 388,
+          "after_act_cycles": 519,
+          "late_acts": 284
+        },
+        "healthy": {
+          "check": true,
+          "covered": true,
+          "folded": true,
+          "prefix": true,
+          "stack": true
+        },
+        "plants_red": {
+          "--plant-every-cycle": true,
+          "--plant-first-cycle-only": true,
+          "--plant-hold-supersedes": true
+        }
+      }
     }
   ],
   "twice_identical": true
