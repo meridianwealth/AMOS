@@ -19,7 +19,9 @@ Tiers (addendum 536, rulings resolved 2026-10-03):
   P1 ATTEND  an OPEN money-path work order; a fix-class-I task (input from
              Hussain); a T2 verdict (any state other than holding at T1); a cost
              DRIFT or ABSENT line; a stale series in the traded universe; a ruling
-             raised by the newest addendum.
+             raised by the newest addendum; a vault register RE-RENDERED by an
+             editor or no longer parsing (F46 / CL-146, added 2026-10-09 —
+             self-resolved, the tier marked provisional in its addendum).
   P2 DIGEST  `digest()` — one message a day, from the nightly report's own words.
   P3 RECORD  everything else: never a candidate.
 
@@ -263,6 +265,37 @@ def ruling_raised(root: str) -> Tuple[List[Candidate], List[str]]:
                       "MILESTONE_LEDGER.md", 50)], []
 
 
+def register_shape(root: str, *, vault=None) -> Tuple[List[Candidate], List[str]]:
+    """F46 (CL-146): a vault register an editor RE-RENDERED, or one whose
+    declared sites no longer parse. The verdict is
+    `governance/register_shape.diagnose`'s; this attaches a tier and a key.
+
+    P1 because the writer is the operator's own editor — on 2026-10-08 an
+    Obsidian tab — and the cheapest repair is his Ctrl+Z while the tab is
+    still open; a nightly receipt would arrive hours after every session's
+    register tooling had failed. Keyed on the register and the damaged
+    content's hash, so one re-render is one alert, however long it stands
+    (an alarm that repeats on a condition already seen is the desensitising
+    kind — Cvach 2012). A register that is SOUND is never a candidate."""
+    try:
+        from adaptive_apex.governance import register_shape as RS
+        reps, diags = RS.watch(vault)
+    except Exception as e:
+        return [], [f"register shape unreadable: {e!r}"]
+    out = []
+    for r in reps:
+        if r.verdict == RS.SOUND:
+            continue
+        out.append(Candidate(
+            P1, f"register_shape:{r.register}:{r.sha256[:12]}", r.register,
+            f"REGISTER {r.verdict}",
+            (r.cause[:400], r.route[:400],
+             f"{r.register} is {r.chars:,} chars; `py -3.14 tools/register_shape.py "
+             f"--repair` shows what it would restore before anything is written"),
+            f"vault 05-build/{r.register}", 50))
+    return out, diags
+
+
 # ------------------------------------------------------------- evaluate -----
 
 def evaluate(root: str = ".", *, now: float, day: str,
@@ -274,7 +307,8 @@ def evaluate(root: str = ".", *, now: float, day: str,
                         "(risk_switches.evaluate_circuit_breaker writes nothing) — unobservable here"]
     for c, d in (kill_switch(root), stuck_entry(root, now=now), daemons_down(daemon_alive),
                  money_path_orders(root), input_tasks(root), t2_verdicts(root),
-                 cost_drift(root, day=day), stale_traded_series(root), ruling_raised(root)):
+                 cost_drift(root, day=day), stale_traded_series(root), ruling_raised(root),
+                 register_shape(root)):
         cands.extend(c); diags.extend(d)
     seen = set(); out = []
     for c in cands:                      # one candidate per key, first wins

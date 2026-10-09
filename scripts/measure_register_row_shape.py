@@ -124,8 +124,12 @@ def measure(root: str = ".") -> dict:
         row["cause"] = ("the ROW: a bare `|` inside a cell"
                         if bare_extra > 0 else
                         "the PARSER: the pipe IS escaped and is not honoured")
-        for col in site.header:
-            row["reads"][str(col)] = (i.cell(col) or "")[:90]
+        # what a POSITIONAL read returns — the shifted read this script exists
+        # to measure. ~~`i.cell(col)`~~: since L08 `cell()` refuses a
+        # mis-shaped row (`RowShapeUnknown`), so this script raised on the
+        # first row it was written to measure (found by F46, 2026-10-09).
+        for n, col in enumerate(site.header):
+            row["reads"][str(col)] = (i.cells[n] if n < len(i.cells) else "")[:90]
         if row["correct_parse_knowable"]:
             for n, col in enumerate(site.header):
                 row["correct"][str(col)] = honoured[n][:90]

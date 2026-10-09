@@ -173,10 +173,15 @@ def test_a_planted_new_bare_id_grows_the_census(planted_vault):
     """The ratchet fires on a genuinely new bare id, not only on a move."""
     reg = planted_vault / "05-build" / "retired-items.md"
     text = reg.read_text(encoding="utf-8")
-    text = text.replace(
-        "| 1   | **Sharia authority named**",
-        "| 59  | A planted retirement that never happened |  |  |  |\n"
-        "| 1   | **Sharia authority named**", 1)
+    # The anchor is whitespace-tolerant since F46 (2026-10-09, addendum 669):
+    # ~~`"| 1   | **Sharia authority named**"`~~ matched the padding an editor's
+    # table re-render left on that row, which F46 removed — and a `replace`
+    # that matches nothing plants nothing, so the test failed for a reason
+    # unrelated to its claim. The assertion below is unchanged.
+    anchor = re.compile(r"^\| 1 +\| \*\*Sharia authority named\*\*", re.M)
+    assert anchor.search(text), "the row this test plants beside is gone"
+    text = anchor.sub(lambda m: "| 59  | A planted retirement that never happened |  |  |  |\n"
+                      + m.group(0), text, count=1)
     reg.write_text(text, encoding="utf-8")
 
     union = set()

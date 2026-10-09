@@ -165,6 +165,16 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
     first_run = not rows
     alive = daemon_liveness(root) if liveness is None else liveness
     cands, diags = rules.evaluate(root, now=now, day=day, daemon_alive=alive)
+    # F46 (CL-146): a last-known-good copy of each SOUND vault register, so the
+    # rows written since the vault's last commit have a second source when an
+    # editor re-renders it (a git checkout loses them). A damaged register is
+    # never copied. A failure is a diagnostic of this cycle, never fatal to it.
+    try:
+        from adaptive_apex.governance import register_shape as _rs
+        snap = _rs.snapshot(root, stamp=time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(now)))
+    except Exception as e:
+        snap = {"error": repr(e)[:200]}
+        diags.append(f"register snapshot failed: {e!r}")
     by_key = {c.key: c for c in cands}
     decs = queue.plan(cands, states, now=now, hour=hour, day=day, first_run=first_run)
 
@@ -181,7 +191,8 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
     summary = {"candidates": len(cands), "decisions": {k: sum(1 for d in decs if d.kind == k)
                                                        for k in sorted({d.kind for d in decs})},
                "sent": sum(1 for r in results if r["ok"]), "failed": sum(1 for r in results if not r["ok"]),
-               "diagnostics": len(diags), "digest": None, "commands": 0, "pipe_red": False}
+               "diagnostics": len(diags), "digest": None, "commands": 0, "pipe_red": False,
+               "register_snapshot": snap}
 
     # the digest, once a day after the digest hour
     rows = ob.read(root)

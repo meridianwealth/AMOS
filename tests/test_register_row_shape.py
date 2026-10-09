@@ -177,14 +177,35 @@ def test_the_count_only_falls():
 def test_the_fold_cannot_read_a_ruling_off_a_misshaped_row(index):
     """The demonstrated harm, held as a test.
 
-    CL-76 and CL-77 each read `**YES**` in Needs-a-ruling. Station 4's rule is
-    that no cluster is researched around an un-ruled premise; a tool that
-    returned a value here would make that rule unenforceable. It must raise.
+    ~~CL-76 and CL-77 each read `**YES**` in Needs-a-ruling.~~ Station 4's rule
+    is that no cluster is researched around an un-ruled premise; a tool that
+    returned a SHIFTED value off a mis-shaped row would make that rule
+    unenforceable. It must raise.
+
+    *Re-pointed 2026-10-09 by F46 (CL-161, addendum 669), by function
+    identity, and stated in that addendum because this is a check.* Its premise
+    was that CL-76 and CL-77 are mis-shaped; their content pipes are now
+    escaped (R-F46-2), and `test_the_declared_set_equals_what_the_registers_hold`
+    below says in its own words *"remove them from MISSHAPED_ROWS; the set may
+    only shrink"*. The refusal is kept, on a PLANTED bare-pipe row read through
+    the real parser; and the two rows are asserted to read their TRUE ruling
+    cells — CL-77's `no — BOTH RULED`, the value its bare pipes hid from every
+    tool (the struck sentence above was itself a misreading of it).
     """
-    for q in ("CL-76", "CL-77"):
-        row = next(i for i in index.issuances if i.qualified == q)
-        with pytest.raises(RowShapeUnknown):
-            row.cell("Needs a ruling")
+    site = next(s for s in SITE_BY_KEY.values() if "the fault log" in s.what)
+    header = "| " + " | ".join(site.header) + " |"
+    rule = "|" + "---|" * len(site.header)
+    planted = ("| **CL-900** | a fault | `x.py` | today, |ρ₁| > 0.2 | measured | why | eng "
+               "| **YES** | — | OPEN |")
+    from adaptive_apex.governance.id_registry import _parse_table_site
+    row = _parse_table_site("\n".join([header, rule, planted]), site)[0]
+    assert not row.shape_ok
+    with pytest.raises(RowShapeUnknown):
+        row.cell("Needs a ruling")
+    got = {q: next(i for i in index.issuances if i.qualified == q).cell("Needs a ruling")
+           for q in ("CL-76", "CL-77")}
+    assert got["CL-76"].startswith("**YES**"), got["CL-76"][:60]
+    assert got["CL-77"].startswith("no — BOTH RULED"), got["CL-77"][:60]
 
 
 def test_the_raw_rows_really_do_say_yes():

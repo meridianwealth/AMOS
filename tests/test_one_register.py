@@ -334,71 +334,50 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 72~~   # LOWERED 2026-10-08 by the L31 / F43 fold (CL-142, addendum 648)
 #: ~~UNFOLDED_CL_BASELINE = 70~~   # LOWERED 2026-10-08 by the F44 fold (CL-144, attached to L10)
 #: ~~UNFOLDED_CL_BASELINE = 71~~   # RAISED 2026-10-08 by CL-161, logged through the door by the L32 / F01-remainder fold
-#: ~~UNFOLDED_CL_BASELINE = 72~~   # LOWERED 2026-10-08 by the F51 fold (CL-151, attached to L10, addendum 652).
-#: F49 MEASURED, not reasoned (2026-10-08, session -29, twice, identical):
-#: `build_index()` reads **162 active CL issuances, 92 disposed, 70 not**, max
-#: id 166, with "149" disposed. Of the move from 72: -1 is F49's ("149", L38
-#: CR-CROSS-ASSET-COMOVEMENT) and -1 is F54's "157" (L37), which landed in
-#: `FOLDED_CL_IDS` without the literal being lowered — named, not claimed.
-#: The planted test asserts EQUALITY, so the literal must read the measurement.
-#: ~~UNFOLDED_CL_BASELINE = 70~~   # LOWERED 2026-10-08 by the F49 fold (CL-149, L38) — and F54's "157", see above.
-#: F48 MEASURED, not reasoned (2026-10-08, session -86, twice, identical):
-#: `build_index()` reads **162 active CL issuances, 95 disposed, 67 not**,
-#: max id 166, "148" disposed. Of the move from 70: -1 is F48's ("148", L10
-#: CR-GOV-READINGS) and -2 are F50's "150" and "162" (CR-FORWARD-JUDGE,
-#: session -1d), on disk and uncommitted when measured — named, not claimed.
-#: ~~UNFOLDED_CL_BASELINE = 66~~   # LOWERED 2026-10-08 by CL-166 (attached to L34, the clustering correction)
-#: F02 MEASURED, not reasoned (2026-10-08, session -f2, twice, identical, with
-#: this file's own `_cl` filter): **163 active CL issuances, 103 disposed, 60
-#: not**, max id 167. Without this fold's six dispositions ("01", "02", "03",
-#: "13", "128", "165" — L39 CR-GATES-CAN-FAIL) the count is exactly 66, the
-#: literal it replaces, so the -6 banks this fold's own rows and nobody
-#: else's. CL-165 was logged through the door by this same fold (+1 already
-#: inside the 66) and is folded by it; CL-65 is NOT disposed (owed to Hussain).
-#: ~~UNFOLDED_CL_BASELINE = 60~~   # LOWERED 2026-10-08 by the F02 fold (L39 CR-GATES-CAN-FAIL)
-#: F57 MEASURED, not reasoned (2026-10-09, twice, identical, after the "164"
-#: disposition landed): `build_index()` reads **164 active CL issuances, 105
-#: disposed, 59 not**, max id 168. The -1 is CL-164's alone (L41
-#: CR-ISUS-PROXY-FIDELITY); no fault was logged by this fold.
-#: ~~UNFOLDED_CL_BASELINE = 59~~   # LOWERED 2026-10-09 by the F57 fold (CL-164, L41 CR-ISUS-PROXY-FIDELITY)
-#: F56 MEASURED, not reasoned (2026-10-09, session -eb, twice, identical, after
-#: the "160" disposition landed): `build_index()` reads **167 active CL
-#: issuances, 109 disposed, 58 not**, max id 171; with "160" popped from a copy
-#: of CL_DISPOSITION the same reading is 59, so the -1 is CL-160's alone (L43
-#: CR-DONE-CREDIT). No fault was logged by this fold.
-#: ~~UNFOLDED_CL_BASELINE = 58~~   # LOWERED 2026-10-09 by the F56 fold (CL-160, L43 CR-DONE-CREDIT)
+#: ~~UNFOLDED_CL_BASELINE = 66~~   # LOWERED 2026-10-08 by CL-166 (attached to L34, the clustering correction, addendum 659).
+#: F48 MEASURED, not reasoned (2026-10-08 ~18:25, session -86, against THIS
+#: commit's own content — HEAD's `CL_DISPOSITION` plus "148" — and the live
+#: register): **164 active CL issuances, 63 undeclared**. HEAD alone reads 64
+#: against its own literal of 66: the -2 are F50's "150" and "162", committed
+#: in 35e0f1c without the literal by agreement with this session — named, not
+#: claimed. -1 is F48's ("148", L10 CR-GOV-READINGS). The planted test
+#: asserts EQUALITY, so the literal reads the measurement. Peers' uncommitted
+#: folds (F02 -6, F52 and F53 net 0) move it again when they land.
+#: ~~UNFOLDED_CL_BASELINE = 63~~   # LOWERED 2026-10-08 by the F48 fold (CL-148, L10) — and F50's committed "150" and "162", see above.
+#: CL-172 (F02, session -f2, 2026-10-09) — MEASURED against THIS commit's own
+#: content (HEAD's `CL_DISPOSITION`) and the live register, twice,
+#: identical: **168 active CL issuances, 66 undeclared**, max id 172. +1 is
+#: CL-172, logged through the door by this commit. +2 are other sessions'
+#: faults logged on the live register whose folds have not reached HEAD —
+#: named, not claimed; their folds move it again when they land. The
+#: working tree carries the full chain of those sessions' notes.
+#: ~~UNFOLDED_CL_BASELINE = 66~~   # RAISED 2026-10-09 by CL-172 (F02), measured on this commit's content
+#: F20 (CL-163, CL-170; session -a1, 2026-10-09) - MEASURED against THIS
+#: commit's own content (HEAD 2bf40be's `CL_DISPOSITION` plus "163" and "170")
+#: and the live register, in an exported copy of the commit's tree:
+#: test_a_planted_unfolded_fault_is_caught read 65 = 64 + 1 planted. The -2
+#: is F20's two dispositions alone, both faults already counted in the 66.
+#: ~~UNFOLDED_CL_BASELINE = 64~~   # LOWERED 2026-10-09 by the F20 fold (CL-163, CL-170), measured on this commit's content
 #: F46 MEASURED, not reasoned (2026-10-09, session -29, twice, identical):
-#: `build_index()` read **167 active CL issuances, 109 disposed, 58 not**, max
-#: id 171, BEFORE the "146" and "161" dispositions, and **111 disposed, 56
-#: not** after. The -2 is F46's alone (CL-146, CL-161, L44); no fault logged.
-#: ~~UNFOLDED_CL_BASELINE = 56~~   # LOWERED 2026-10-09 by the F46 fold (CL-146, CL-161, L44 CR-REGISTER-SHAPE, addendum 669)
-#: F50 / CL-169 MEASURED, not reasoned (2026-10-09, session -1d, twice,
-#: identical, after the "169" disposition landed): `build_index()` reads **167
-#: active CL issuances, 112 disposed, 55 not**, max id 171. The -1 is
-#: CL-169's alone (attached to L40 CR-FORWARD-JUDGE, addendum 670); no fault
-#: logged by this act.
-#: ~~UNFOLDED_CL_BASELINE = 55~~   # LOWERED 2026-10-09 by CL-169's fix (F50, L40 CR-FORWARD-JUDGE, addendum 670)
-#: RAISED 2026-10-09 by CL-172, logged through the intake door by session -f2
-#: (cluster F02, class K01: each strategy's own risk ladder never engages).
-#: MEASURED twice, identical, with this file's own `_cl` filter: 168 active
-#: CL issuances, 56 without a disposition, max id 172 — exactly the 55 above
-#: plus CL-172, nobody else's row counted.
-UNFOLDED_CL_BASELINE = 56   # RAISED 2026-10-09 by CL-172 (F02), measured
+#: in the working tree, `build_index()` read **167 active CL issuances, 109
+#: disposed, 58 not**, max id 171, BEFORE the "146" and "161" dispositions,
+#: and **111 disposed, 56 not** after. The -2 is F46's alone (CL-146, CL-161,
+#: L44); no fault logged. COMMITTED as HEAD-plus-mine, so this literal is
+#: measured on THIS commit's content against the live register: 64
+#: undeclared with the parent commit's dispositions, 62 with F46's two
+#: added. Peers' folds on disk move it again when they land with their own.
+UNFOLDED_CL_BASELINE = 62   # LOWERED 2026-10-09 by the F46 fold (CL-146, CL-161, L44 CR-REGISTER-SHAPE, addendum 669), measured on this commit's content
 #: F20 MEASURED, not reasoned (2026-10-09, twice, identical, after the "163"
 #: and "170" dispositions landed): `build_index()` reads **166 active CL
 #: issuances, 107 disposed, 59 not**, max id 170. F20's -2 ("163", L14
 #: CR-CHECK-CAN-ANSWER; "170", I09 HC-READ-ATTEST) and its +2 (CL-169, logged
 #: into F50, OPEN; CL-170, logged and fixed here) CANCEL, so 59 HOLDS and is
 #: LEFT ALONE; nothing banked.
-#: F52 MEASURED, not reasoned (2026-10-08, session -40, twice, identical):
-#: `build_index()` reads **163 active CL issuances, 103 disposed, 60 not**,
-#: max id 167, with "153" disposed and CL-167 undeclared. F52's -1 ("153",
-#: L35 CR-EXECUTOR-WRITES) and its +1 (CL-167, logged through the door,
-#: OPEN, ruling YES) CANCEL, so 60 HOLDS and is LEFT ALONE; nothing banked.
-#: MEASURED, not reasoned (2026-10-08, the rulings-sitting session): with "166"
-#: in CL_DISPOSITION, test_a_planted_undone_fold_is_caught read 67 after
-#: un-folding one row, so the unplanted count is 66. -1 is CL-166's alone.
-#: ~~UNFOLDED_CL_BASELINE = 67~~   # LOWERED 2026-10-08 by the F48 fold (CL-148, L10) — and F50's "150" and "162", see above.
+#: MEASURED against the LIVE register, not reasoned from the committed 72: in a clean
+#: worktree at HEAD plus this act, test_a_planted_undone_fold_is_caught read 67 after
+#: un-folding one row, so the unplanted count is 66. The gap from 72 is other sessions'
+#: folds that reached the register before their literals reached HEAD; -1 is CL-166's.
+#: ~~UNFOLDED_CL_BASELINE = 72~~   # LOWERED 2026-10-08 by the F51 fold (CL-151, attached to L10, addendum 652).
 #: MEASURED with `build_index()` and this file's own `_cl` filter twice in
 #: succession after the "151" disposition landed, runs identical: **160 active
 #: CL issuances, 88 carrying a disposition and 72 without**, max id 164, "151"
@@ -891,7 +870,6 @@ FOLDED_CL_IDS = frozenset({
     "134",    # L14 CR-CHECK-CAN-ANSWER — two harness seeds no longer taken from the salted hash() (F37)
     "130",    # L27 CR-CROSS-ASSET-PANEL — one panel, produced, contract-checked, fit pinned (F33)
     "137",    # L30 CR-CROSS-ASSET-SCALES — the estimator's scales fitted in each input's Qn (F40)
-    "149",    # L38 CR-CROSS-ASSET-COMOVEMENT — the co-movement input is a five-row mean (F49, PANEL-I2)
     #: F40 MEASURED, not reasoned, with "137" disposed and CL-149 (its sibling,
     #: logged through the door) on disk: `build_index()` reads 145 active CL
     #: issuances, 81 disposed, 64 undeclared, max 149. The fold's -1 and the
@@ -932,7 +910,6 @@ FOLDED_CL_IDS = frozenset({
     "140",    # L32 CR-HOLDOUT-DISCIPLINE (addendum 649)
     "141",    # L32 CR-HOLDOUT-DISCIPLINE (addendum 649)
     "147",    # L33 CR-HELD-BOOK-SERIES — the held book reads the DECLARED research series (F47)
-    "151",    # L10 CR-GOV-READINGS — the Order writer moves only the cells that change (F51)
     "159",    # L34 CR-CLUSTER-STATUS — the cluster tool counts OPEN rows; known failures verified (F27)
     "166",    # L34 CR-CLUSTER-STATUS — partly folded is open work, not a failure; the intake rule (2026-10-08)
     #: F55 MEASURED, not reasoned, after the "158" disposition landed (2026-10-08
@@ -951,32 +928,14 @@ FOLDED_CL_IDS = frozenset({
     "13",     # L39 CR-GATES-CAN-FAIL — discrimination asked of the REAL judge on one population (mc_f02_gates leg J)
     "128",    # L39 CR-GATES-CAN-FAIL — the "never" branch declared, no verdict moved
     "165",    # L39 CR-GATES-CAN-FAIL — haircut_sharpe no longer raises past z ~ 8.3 (logged and fixed by F02)
-    "153",    # L35 CR-EXECUTOR-WRITES — the executor's writes survive readers; a rewound store never re-runs a command (F52, addendum 660)
+    "151",    # L10 CR-GOV-READINGS — the Order writer moves only the cells that change (F51)
     "150",    # L40 CR-FORWARD-JUDGE — the forward stage's standing judge: T-R7 dial demote, R-CL-16 stop-out, T-R14 retire on an ABSENT edge check; CUSUM leg unwired (F50)
     "162",    # L40 CR-FORWARD-JUDGE — a falling score's lesson names T-R14's re-check; decay filed only on a confirmed retirement (F50)
     "169",    # L40 CR-FORWARD-JUDGE — an act after the day's first cycle reaches the verdict ledger as a superseding row; a hold never supersedes (F50, logged by F20)
-    #: F53 MEASURED, not reasoned (2026-10-08 ~17:35, session -5b, twice,
-    #: identical, before the "154" disposition): `build_index()` reads **164
-    #: active CL issuances, 103 disposed, 61 not**, max id 168. The +1 over the
-    #: literal is CL-168, logged through the door by this fold; disposing "154"
-    #: cancels it, so `UNFOLDED_CL_BASELINE = 60` HOLDS and is LEFT ALONE —
-    #: nothing banked, nobody else's row counted.
-    "154",    # L36 CR-MILESTONE-SCORE — each Stage-1 exit measure read nightly from its own record; UNMEASURED never a fail (F53)
-    "164",    # L41 CR-ISUS-PROXY-FIDELITY — the research proxy states its basis and is measured against its trade route in shadow; the scoring series is R-F57-1 (F57)
-    "160",    # L43 CR-DONE-CREDIT — a done-claim naming a file no commit holds is never verified; a same-day commit naming the claim is preferred; every credit states its basis (F56)
-    "163",    # L14 CR-CHECK-CAN-ANSWER — component 41 reads the judge's own record, not the T2 gate's; 20 plants fire, 0 false alarms (F20)
-    "170",    # I09 HC-READ-ATTEST — the telemetry periods and the harness ledger's grounding stream past the 20,000-row cap (logged and fixed by F20)
-    #: F59 MEASURED, not reasoned (2026-10-09, twice, identical, before the
-    #: "168" disposition): `build_index()` reads **167 active CL issuances,
-    #: 107 disposed, 60 not**, max id 171, and **59 not** after. The +1 over
-    #: the literal is CL-171, logged through the door by this same fold (the
-    #: expanding regime-estimation window, cluster F60); disposing "168"
-    #: cancels it, so `UNFOLDED_CL_BASELINE = 59` HOLDS and is LEFT ALONE —
-    #: nothing banked, nobody else's row counted. Seq coordinated with -29,
-    #: which took L43.
-    "168",    # L42 CR-REGIME-PROPOSALS — D7's first Stage-1 class gets a generator; both heads score from market data (F59)
     "146",    # L44 CR-REGISTER-SHAPE — the registers' shape read, snapshotted and repaired row by row; the writer located in Obsidian's own code (F46)
     "161",    # L44 CR-REGISTER-SHAPE — the CL-28/CL-107 claim refuted; the three bare-pipe rows escaped under R-F46-2 (F46)
+    "163",    # L14 CR-CHECK-CAN-ANSWER — component 41 reads the judge's own record, not the T2 gate's; 20 plants fire, 0 false alarms (F20)
+    "170",    # I09 HC-READ-ATTEST — the telemetry periods and the harness ledger's grounding stream past the 20,000-row cap (logged and fixed by F20)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
