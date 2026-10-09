@@ -1,0 +1,402 @@
+"""Build CLAIMS — which session may edit which file, or which FUNCTION of the hub, now.
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** Concurrent fold sessions in this one
+working tree had no record of who was editing what. `tools/fold_clusters.py`
+packed WAVES by file, so sixteen clusters that name `scripts/loop_background.py`
+queued behind each other for a whole file most of whose 2,587 lines none of
+them touch, and nothing stopped two sessions that DID edit the same function:
+the break test (`scripts/mc_wave_claims.py`, research note
+`research/R-WAVE-CLAIMS.md`) reproduced a same-function, disjoint-lines edit
+that git merges cleanly and detects not at all (case 4), and measured the
+honour system at 3.0 conflicting concurrent hub edits per programme (P3h).
+`scripts/fix_loop.py take` records that a session took a ROW; it has no
+surface, so it could not say any of this.
+
+**WHAT THIS DOES.** An append-only ledger (one JSON row per act, through
+`locked_append.append_line`, read-decide-append under `locked_append.pair_lock`
+so two claimants cannot both win) whose fold says, at any moment, which
+session holds which UNITS:
+
+  * a unit is a repo-relative path (the whole file), or ``path::name`` — a
+    top-level function or class, or ``path::module::NAME`` for a module-level
+    constant, claimed BY NAME;
+  * the IMPORT BLOCK is never claimable: it is a shared append region, every
+    session may add to it (`<imports>`), and anchored appends keep it safe
+    (break test case 3: a hunk lifted with a peer's line as context refuses);
+  * a NEW top-level name (absent at HEAD) is the session's own helper and is
+    not "outside" its claim.
+
+THE DEADLOCK RULE, from the break test (unmodified incremental extension hung
+on seed 3): **wait only on a holder that is not itself waiting.** A request
+that overlaps a holder which is itself waiting does not wait: the requester
+YIELDS — its own holdings for that cluster are released and the row records
+the union to re-claim with. Measured cost 0.28 aborts and 0.9h per programme.
+
+`touched_symbols` maps a diff to the top-level names it edits (by `ast`, on
+the two whole texts); `check_commit` is what `tools/safe_commit.py` asks at
+commit time, and it REFUSES an edit outside the session's claim or inside
+another session's.
+
+**WHAT IT DOES NOT DO.** It does not see semantic coupling between two
+different functions (`run_cell_pipeline` calls `judge_survivor`) — that is
+suite attribution cost, stated in the note. It does not stop a session that
+commits without `tools/safe_commit.py`. A lock is advisory: it governs the
+sessions that ask it. No wall clock is read here: ordering is ledger order and
+the date on a row is passed in from the CLI edge.
+"""
+from __future__ import annotations
+
+import ast
+import difflib
+import json
+import os
+from dataclasses import dataclass, field
+from typing import Dict, Iterable, List, Optional, Set, Tuple
+
+from adaptive_apex.governance.locked_append import append_line, pair_lock
+
+#: The ledger, under `data/` in a SUBFOLDER: `health/store_liveness.py` walks
+#: only the top level of each `data/<folder>`, and a claims ledger is written
+#: on no cadence, so a liveness deadline learned from it would be noise.
+#: Git-ignored: a stash or reset must never rewind who holds what.
+LEDGER_REL = os.path.join("data", "governance", "fold_claims", "claims.jsonl")
+
+IMPORTS = "<imports>"
+DOCSTRING = "<docstring>"
+SEP = "::"
+
+VERBS = ("claim", "wait", "yield", "release")
+
+
+# --------------------------------------------------------------------------
+# units
+# --------------------------------------------------------------------------
+
+def norm_path(p: str) -> str:
+    if not p:
+        return p
+    p = p.replace("\\", "/")
+    while p.startswith("./"):
+        p = p[2:]
+    return p
+
+
+def split_unit(u: str) -> Tuple[str, Optional[str]]:
+    """'a/b.py::fn' -> ('a/b.py', 'fn'); 'a/b.py' -> ('a/b.py', None)."""
+    if SEP in u:
+        path, name = u.split(SEP, 1)
+        return norm_path(path), name
+    return norm_path(u), None
+
+
+def unit(path: str, name: Optional[str] = None) -> str:
+    return norm_path(path) if name is None else f"{norm_path(path)}{SEP}{name}"
+
+
+def validate_units(units: Iterable[str]) -> List[str]:
+    """Reasons a requested unit set is malformed (the import block, a blank)."""
+    out = []
+    for u in units:
+        path, name = split_unit(u)
+        if not path:
+            out.append(f"{u!r}: no path")
+        elif name in (IMPORTS, DOCSTRING):
+            out.append(f"{u!r}: the {name} region is shared, never claimed")
+    return out
+
+
+def overlap(a: Iterable[str], b: Iterable[str]) -> Set[str]:
+    """The units of `a` that collide with `b`: the same unit, or a whole file
+    against any part of it."""
+    bs = {split_unit(x) for x in b}
+    whole_b = {p for p, n in bs if n is None}
+    parts_b = {p for p, n in bs}
+    hit = set()
+    for x in a:
+        p, n = split_unit(x)
+        if (p, n) in bs or p in whole_b or (n is None and p in parts_b):
+            hit.add(x)
+    return hit
+
+
+# --------------------------------------------------------------------------
+# the ledger and its fold
+# --------------------------------------------------------------------------
+
+@dataclass
+class Holding:
+    session: str
+    cluster: str
+    units: Set[str]
+    alone: bool = False
+    head: str = ""
+    researched_at: str = ""
+    seq: int = 0              # ledger row index of the FIRST claim: who started first
+
+
+@dataclass
+class State:
+    active: Dict[Tuple[str, str], Holding] = field(default_factory=dict)
+    #: (session, cluster) -> {"want": [...], "holders": [[s, c], ...]}
+    waiting: Dict[Tuple[str, str], dict] = field(default_factory=dict)
+
+    def holdings_on(self, path: str) -> List[Tuple[Holding, Optional[str]]]:
+        path = norm_path(path)
+        out = []
+        for h in self.active.values():
+            for u in h.units:
+                p, n = split_unit(u)
+                if p == path:
+                    out.append((h, n))
+        return out
+
+
+def load(path: str) -> List[dict]:
+    if not os.path.exists(path):
+        return []
+    rows = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if line:
+                rows.append(json.loads(line))
+    return rows
+
+
+def fold(rows: List[dict]) -> State:
+    st = State()
+    for i, r in enumerate(rows):
+        k = (r["session"], r["cluster"])
+        v = r["verb"]
+        if v == "claim":
+            prev = st.active.get(k)
+            st.active[k] = Holding(
+                session=k[0], cluster=k[1], units=set(r.get("units", [])),
+                alone=bool(r.get("alone")), head=r.get("head", ""),
+                researched_at=r.get("researched_at", ""),
+                seq=prev.seq if prev else i)
+            st.waiting.pop(k, None)
+        elif v == "wait":
+            st.waiting[k] = {"want": r.get("units", []),
+                             "holders": r.get("holders", [])}
+        elif v in ("release", "yield"):
+            st.active.pop(k, None)
+            st.waiting.pop(k, None)
+        else:
+            raise ValueError(f"row {i}: unknown verb {v!r}")
+    return st
+
+
+@dataclass
+class Decision:
+    verb: str                 # claim | wait | yield
+    units: List[str]          # what the claim holds after it (or wants)
+    holders: List[List[str]]  # [[session, cluster], ...] in the way
+    reason: str = ""
+
+
+def decide(st: State, session: str, cluster: str, want: Iterable[str],
+           alone: bool = False) -> Decision:
+    """Pure. The union of what the session holds for `cluster` and `want` is
+    granted when nothing else holds an overlapping unit; otherwise it WAITS on
+    the holders — unless one of them is itself waiting, when it YIELDS."""
+    k = (session, cluster)
+    mine = st.active.get(k)
+    union = sorted(set(mine.units if mine else ()) | set(want))
+    holders = []
+    for hk, h in st.active.items():
+        if hk == k:
+            continue
+        if alone or h.alone or overlap(union, h.units):
+            holders.append(list(hk))
+    if not holders:
+        return Decision("claim", union, [], "granted")
+    stuck = [h for h in holders if tuple(h) in st.waiting]
+    if stuck:
+        return Decision(
+            "yield", union, holders,
+            "a holder in the way is itself waiting "
+            f"({', '.join('/'.join(h) for h in stuck)}): waiting would close a "
+            "cycle, so this request YIELDS — its holdings for the cluster are "
+            "released; re-claim with the union declared once the holders finish")
+    return Decision("wait", union, holders,
+                    "held by " + ", ".join("/".join(h) for h in holders))
+
+
+def claim(ledger: str, session: str, cluster: str, want: Iterable[str], *,
+          on: str, head: str = "", researched_at: str = "",
+          alone: bool = False) -> Decision:
+    """Read-decide-append under one lock. Returns what was recorded."""
+    want = sorted({norm_unit(u) for u in want})
+    bad = validate_units(want)
+    if bad:
+        raise ValueError("; ".join(bad))
+    with pair_lock(ledger):
+        st = fold(load(ledger))
+        d = decide(st, session, cluster, want, alone=alone)
+        k = (session, cluster)
+        row = {"verb": d.verb, "session": session, "cluster": cluster,
+               "units": d.units, "on": on}
+        if d.verb == "claim":
+            row.update(head=head, researched_at=researched_at, alone=alone)
+        else:
+            row["holders"] = d.holders
+        if d.verb == "wait" and st.waiting.get(k, {}).get("holders") == d.holders \
+                and st.waiting[k].get("want") == d.units:
+            return d          # already recorded as waiting on exactly these
+        if d.verb == "yield" and k not in st.active and k not in st.waiting:
+            row["note"] = "held nothing; recorded so the yield is on the record"
+        append_line(ledger, json.dumps(row, sort_keys=True))
+        return d
+
+
+def release(ledger: str, session: str, cluster: str, *, on: str) -> bool:
+    with pair_lock(ledger):
+        st = fold(load(ledger))
+        k = (session, cluster)
+        if k not in st.active and k not in st.waiting:
+            return False
+        append_line(ledger, json.dumps(
+            {"verb": "release", "session": session, "cluster": cluster,
+             "units": sorted(st.active[k].units) if k in st.active else [],
+             "on": on}, sort_keys=True))
+        return True
+
+
+def norm_unit(u: str) -> str:
+    p, n = split_unit(u)
+    return unit(p, n)
+
+
+# --------------------------------------------------------------------------
+# what a diff touches — top-level names, by ast
+# --------------------------------------------------------------------------
+
+def _names(node: ast.stmt, first: bool) -> Tuple[str, ...]:
+    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+        return (node.name,)
+    if isinstance(node, (ast.Import, ast.ImportFrom)):
+        return (IMPORTS,)
+    if isinstance(node, ast.Expr):
+        if first and isinstance(node.value, ast.Constant) \
+                and isinstance(node.value.value, str):
+            return (DOCSTRING,)
+        src = ast.unparse(node.value)
+        if src.startswith("sys.path."):      # path setup lives in the import block
+            return (IMPORTS,)
+        return ("module::<expr>",)
+    if isinstance(node, ast.Assign):
+        ns = tuple(f"module::{t.id}" for t in node.targets if isinstance(t, ast.Name))
+        return ns or ("module::<assign>",)
+    if isinstance(node, (ast.AnnAssign, ast.AugAssign)):
+        t = node.target
+        return (f"module::{t.id}",) if isinstance(t, ast.Name) else ("module::<assign>",)
+    if isinstance(node, ast.If) and "__name__" in ast.unparse(node.test):
+        return ("module::__main__",)
+    if isinstance(node, ast.Try) and all(
+            isinstance(s, (ast.Import, ast.ImportFrom)) for s in node.body):
+        return (IMPORTS,)
+    return (f"module::<{type(node).__name__.lower()}>",)
+
+
+def owners(source: str) -> List[Tuple[str, ...]]:
+    """Per line (0-based), the top-level names that own it. A line between two
+    nodes belongs to the NEXT node (a comment above a def is the def's); lines
+    after the last node belong to the last. Raises SyntaxError."""
+    lines = source.splitlines()
+    tree = ast.parse(source)
+    own: List[Tuple[str, ...]] = [()] * len(lines)
+    prev_end = 0                                   # 1-based last line owned
+    last: Tuple[str, ...] = ()
+    for i, node in enumerate(tree.body):
+        end = node.end_lineno or node.lineno
+        names = _names(node, i == 0)
+        # the gap since the previous node (comments, decorators, blanks) and
+        # the node itself
+        for ln in range(prev_end + 1, end + 1):
+            if ln - 1 < len(own):
+                own[ln - 1] = names
+        prev_end, last = max(prev_end, end), names
+    for ln in range(prev_end + 1, len(lines) + 1):
+        own[ln - 1] = last
+    return own
+
+
+def toplevel_names(source: str) -> Set[str]:
+    return {n for t in owners(source) for n in t}
+
+
+def touched_symbols(old: str, new: str) -> Tuple[Set[str], Set[str]]:
+    """(names the edit touches, of which NEW at this commit). Raises
+    SyntaxError when either side does not parse — the caller treats the file
+    as touched WHOLE."""
+    a, b = old.splitlines(), new.splitlines()
+    oa, ob = owners(old) if old else [], owners(new) if new else []
+    touched: Set[str] = set()
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            continue
+        # A blank line carries no meaning and, in a gap, would be charged to
+        # the NEXT node — a false touch on a name the edit never came near.
+        for i in range(i1, i2):
+            if a[i].strip():
+                touched.update(oa[i])
+        for j in range(j1, j2):
+            if b[j].strip():
+                touched.update(ob[j])
+    before = toplevel_names(old) if old else set()
+    return touched, {t for t in touched if t not in before}
+
+
+# --------------------------------------------------------------------------
+# the commit-time check
+# --------------------------------------------------------------------------
+
+def check_commit(st: State, session: Optional[str], path: str,
+                 touched: Optional[Set[str]], new: Set[str] = frozenset()
+                 ) -> List[str]:
+    """Reasons to REFUSE committing `path` with these touched names.
+
+    `touched=None` means the file is touched WHOLE (not Python, or unparseable).
+    The import block is always allowed; a NEW name is the session's own helper
+    unless another session has claimed that very name.
+    """
+    path = norm_path(path)
+    held = st.holdings_on(path)
+    if not held:
+        return []
+    if session is None:
+        who = sorted({f"{h.session}/{h.cluster}" for h, _ in held})
+        return [f"{path} is claimed ({', '.join(who)}); pass --session to "
+                "commit it under your own claim"]
+    out = []
+    mine_whole, mine = False, set()
+    for h, n in held:
+        if h.session == session:
+            if n is None:
+                mine_whole = True
+            else:
+                mine.add(n)
+            continue
+        if n is None:
+            out.append(f"{path} is claimed WHOLE by {h.session}/{h.cluster}")
+        elif touched is None:
+            out.append(f"{path}: {h.session}/{h.cluster} holds {n} and this "
+                       "edit could not be mapped to functions (touched whole)")
+        elif n in touched:
+            out.append(f"{path}::{n} is claimed by {h.session}/{h.cluster}")
+    if mine_whole:
+        return out
+    # A file someone holds is a CLAIMED file: every editor of it must hold
+    # what it touches, or a third session could claim the same name meanwhile.
+    if touched is None:
+        out.append(f"{path}: this edit could not be mapped to functions — "
+                   "claim the file whole to commit it")
+        return out
+    outside = sorted(t for t in touched
+                     if t not in mine and t != IMPORTS and t not in new)
+    if outside:
+        out.append(f"{path}: edit OUTSIDE your claim — {', '.join(outside)}; "
+                   "extend it with `tools/fold_claim.py claim` first")
+    return out

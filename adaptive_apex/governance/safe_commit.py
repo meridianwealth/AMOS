@@ -1,0 +1,340 @@
+"""Commit EXPLICIT paths as HEAD-plus-mine, landed only if HEAD has not moved.
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** Every session in this tree commits
+through ONE shared index. The break test (`scripts/mc_wave_claims.py
+--git-proof`, case 2, in a throwaway repo) reproduced the failure exactly: a
+session builds its HEAD-plus-mine blob from the OLD HEAD (say before a
+25-minute suite), a peer commits the same file meanwhile, and the stale blob
+goes in through `update-index --cacheinfo` + `git commit` — **ACCEPTED, and
+the peer's committed edit is silently reverted.** Nothing in the estate stops
+it: `tools/stage_ledger.py` proves the LEDGER only, and stages into the same
+shared index.
+
+**WHAT THIS DOES.**
+  1. Reads the branch's current commit ONCE (`expected`).
+  2. For each path, the content to commit is the WORKING-TREE file, or an
+     explicit HEAD-plus-mine blob file (`blobs`), hashed with
+     `git hash-object -w --path=` so it gets the same filters `git add` would.
+  3. STALE-BASE REFUSALS, both directions of case 2:
+       * an explicit blob REQUIRES the `base` it was built on; if the path
+         changed between `base` and `expected`, it is refused — rebuild it;
+       * an explicit blob that drops a line BOTH HEAD and the working tree
+         carry is refused whatever `base` says — a base is the committer's
+         word, and was once wrong in the session that built this;
+       * any source, given a `base`: a line ADDED to the path by a commit
+         since `base` that the new content no longer has is refused — that is
+         the silent revert, caught by content.
+  4. THE CLAIM CHECK: each `.py` path's change against `expected` is mapped to
+     top-level names (`fold_claims.touched_symbols`) and
+     `fold_claims.check_commit` refuses an edit outside the session's claim or
+     inside another session's; a non-Python claimed file counts as touched
+     whole.
+  5. Lands it through a PRIVATE index (`GIT_INDEX_FILE` in a temp dir):
+     `read-tree expected`, the blobs, `write-tree`, `commit-tree -p expected`,
+     then `update-ref refs/heads/<branch> <new> <expected>` — a compare-and-
+     swap, so **a HEAD that moved in the meantime REFUSES rather than
+     reverts.**
+  6. Re-syncs the SHARED index for the committed paths only
+     (`git reset -q -- <paths>`), so they read clean against the new HEAD and
+     no other session's staged or unstaged work is touched.
+
+**HOOKS.** `update-ref` and `commit-tree` run no hooks. This repo has none
+(checked 2026-10-09: `.git/hooks` holds only samples and `core.hooksPath` is
+unset), but rather than skip silently the tool finds any `pre-commit`,
+`commit-msg` or `post-commit` hook and RUNS it: pre-commit against the private
+index, commit-msg on the message file (a non-zero exit refuses), post-commit
+after landing. `commit.gpgsign` is honoured with `-S`.
+
+**WHAT IT DOES NOT DO.** It cannot tell a peer's uncommitted LINE inside a
+working-tree file from yours — pass an explicit blob (`blobs`) for a shared
+file, and read the diff it prints. It never stages anything else, never
+stashes, never touches the working tree.
+"""
+from __future__ import annotations
+
+import collections
+import difflib
+import os
+import shutil
+import subprocess
+import tempfile
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional
+
+from adaptive_apex.governance import fold_claims as FCL
+
+HOOKS = ("pre-commit", "commit-msg", "post-commit")
+
+
+class Refused(Exception):
+    """Nothing was committed; the message says why."""
+
+
+def git(repo: str, *args: str, env: Optional[dict] = None, check: bool = True,
+        text: bool = True) -> subprocess.CompletedProcess:
+    e = dict(os.environ)
+    e.update(env or {})
+    r = subprocess.run(["git", *args], cwd=repo, capture_output=True,
+                       text=text, encoding="utf-8" if text else None,
+                       errors="replace" if text else None, env=e)
+    if check and r.returncode != 0:
+        raise Refused(f"git {' '.join(args)}: {(r.stderr or '').strip()}")
+    return r
+
+
+def branch_ref(repo: str) -> str:
+    r = git(repo, "symbolic-ref", "-q", "HEAD", check=False)
+    if r.returncode != 0 or not r.stdout.strip():
+        raise Refused("HEAD is detached; this tool lands on a branch only")
+    return r.stdout.strip()
+
+
+def rev(repo: str, ref: str) -> str:
+    return git(repo, "rev-parse", "--verify", ref + "^{commit}").stdout.strip()
+
+
+def show(repo: str, commit: str, path: str) -> Optional[str]:
+    r = git(repo, "show", f"{commit}:{path}", check=False)
+    return r.stdout.replace("\r\n", "\n") if r.returncode == 0 else None
+
+
+def blob_text(repo: str, sha: str) -> str:
+    return git(repo, "cat-file", "blob", sha).stdout.replace("\r\n", "\n")
+
+
+def mode_at(repo: str, commit: str, path: str) -> Optional[str]:
+    out = git(repo, "ls-tree", commit, "--", path).stdout.strip()
+    return out.split()[0] if out else None
+
+
+def hooks_present(repo: str) -> Dict[str, str]:
+    d = git(repo, "rev-parse", "--git-path", "hooks").stdout.strip()
+    d = d if os.path.isabs(d) else os.path.join(repo, d)
+    return {h: os.path.join(d, h) for h in HOOKS
+            if os.path.isfile(os.path.join(d, h))}
+
+
+def lost_lines(base: Optional[str], head: Optional[str], new: Optional[str]) -> List[str]:
+    """Lines ADDED to a path between `base` and `head` that `new` no longer
+    carries (by multiset): the silent revert, caught by content."""
+    if head is None or base == head:
+        return []
+    b = (base or "").splitlines()
+    h = head.splitlines()
+    added = collections.Counter()
+    for tag, _i1, _i2, j1, j2 in difflib.SequenceMatcher(
+            None, b, h, autojunk=False).get_opcodes():
+        if tag in ("insert", "replace"):
+            added.update(ln for ln in h[j1:j2] if ln.strip())
+    have = collections.Counter((new or "").splitlines())
+    return [ln for ln, n in added.items() if have[ln] < n]
+
+
+@dataclass
+class PathPlan:
+    path: str
+    source: str               # "worktree" | "blob:<file>" | "delete"
+    blob: Optional[str]       # None for a deletion
+    mode: str
+    added: int = 0
+    removed: int = 0
+    touched: Optional[List[str]] = None
+    new: List[str] = field(default_factory=list)
+
+
+@dataclass
+class Plan:
+    branch: str
+    expected: str
+    paths: List[PathPlan]
+    reasons: List[str]
+
+
+def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
+         base: Optional[str] = None, session: Optional[str] = None,
+         claims_ledger: Optional[str] = None) -> Plan:
+    """Everything decided BEFORE anything is written. `reasons` empty = ok."""
+    blobs = {FCL.norm_path(k): v for k, v in (blobs or {}).items()}
+    branch = branch_ref(repo)
+    expected = rev(repo, branch)
+    base_sha = rev(repo, base) if base else None
+    reasons: List[str] = []
+    st = FCL.fold(FCL.load(claims_ledger)) if claims_ledger else FCL.State()
+    out: List[PathPlan] = []
+    paths = [FCL.norm_path(p) for p in paths]
+    for p in sorted(set(paths) | set(blobs)):
+        full = os.path.join(repo, p)
+        if os.path.isdir(full):
+            reasons.append(f"{p}: a directory — name files explicitly")
+            continue
+        head_txt = show(repo, expected, p)
+        if p in blobs:
+            if base_sha is None:
+                reasons.append(f"{p}: an explicit blob needs --base, the "
+                               "commit it was built on")
+                continue
+            if show(repo, base_sha, p) != head_txt:
+                reasons.append(f"{p}: changed since your base {base_sha[:9]} "
+                               f"(HEAD is {expected[:9]}) — your blob was built "
+                               "on the old file; rebuild it on the current HEAD")
+                continue
+            sha = git(repo, "hash-object", "-w", f"--path={p}",
+                      blobs[p]).stdout.strip()
+            source = f"blob:{blobs[p]}"
+            # A `--base` is the committer's word and can be wrong (it was,
+            # once, in the session that built this: the current HEAD passed
+            # for a blob built two hours earlier). A line BOTH HEAD and the
+            # working tree carry that the blob drops is a revert nobody in
+            # the tree intends — refuse it whatever the base says.
+            if head_txt is not None and os.path.isfile(full):
+                with open(full, encoding="utf-8", errors="replace") as fh:
+                    tree_lines = collections.Counter(
+                        fh.read().replace("\r\n", "\n").splitlines())
+                have = collections.Counter(blob_text(repo, sha).splitlines())
+                kept = collections.Counter(head_txt.splitlines()) & tree_lines
+                dropped = [ln for ln, n in kept.items()
+                           if ln.strip() and have[ln] < n]
+                if dropped:
+                    reasons.append(
+                        f"{p}: the blob drops {len(dropped)} line(s) that HEAD "
+                        f"AND the working tree both carry, e.g. "
+                        f"{dropped[0][:70]!r} — it was built on an older HEAD; "
+                        "rebuild it on the current one")
+                    continue
+        elif os.path.isfile(full):
+            sha = git(repo, "hash-object", "-w", f"--path={p}", full).stdout.strip()
+            source = "worktree"
+        elif head_txt is not None:
+            sha, source = None, "delete"
+        else:
+            reasons.append(f"{p}: neither on disk nor at HEAD")
+            continue
+        new_txt = blob_text(repo, sha) if sha else None
+        if new_txt is not None and head_txt is not None and new_txt == head_txt:
+            continue                                  # nothing to commit here
+        if base_sha is not None and base_sha != expected:
+            lost = lost_lines(show(repo, base_sha, p), head_txt, new_txt)
+            if lost:
+                reasons.append(f"{p}: would REVERT {len(lost)} line(s) a commit "
+                               f"since your base added, e.g. {lost[0][:70]!r}")
+        a = r_ = 0
+        for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(
+                None, (head_txt or "").splitlines(), (new_txt or "").splitlines(),
+                autojunk=False).get_opcodes():
+            if tag != "equal":
+                r_ += i2 - i1
+                a += j2 - j1
+        touched, new = None, set()
+        if p.endswith(".py") and new_txt is not None:
+            try:
+                touched, new = FCL.touched_symbols(head_txt or "", new_txt)
+            except SyntaxError:
+                touched = None
+        reasons += FCL.check_commit(st, session, p, touched, new)
+        out.append(PathPlan(p, source, sha, mode_at(repo, expected, p) or "100644",
+                            a, r_, sorted(touched) if touched is not None else None,
+                            sorted(new)))
+    if not out and not reasons:
+        reasons.append("nothing to commit: every path equals HEAD")
+    return Plan(branch, expected, out, reasons)
+
+
+def land(repo: str, p: Plan, message: str) -> str:
+    """Commit the plan and CAS the branch. Returns the new commit sha."""
+    if p.reasons:
+        raise Refused("; ".join(p.reasons))
+    hooks = hooks_present(repo)
+    tmp = tempfile.mkdtemp(prefix="safe_commit_")
+    try:
+        env = {"GIT_INDEX_FILE": os.path.join(tmp, "index")}
+        git(repo, "read-tree", p.expected, env=env)
+        for pp in p.paths:
+            if pp.blob is None:
+                git(repo, "update-index", "--force-remove", "--", pp.path, env=env)
+            else:
+                git(repo, "update-index", "--add", "--cacheinfo",
+                    f"{pp.mode},{pp.blob},{pp.path}", env=env)
+        msg = os.path.join(tmp, "MSG")
+        with open(msg, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(message if message.endswith("\n") else message + "\n")
+        # `git hook run` executes a hook the way `git commit` would (on
+        # Windows, through git's own shell), with the PRIVATE index in env.
+        if "pre-commit" in hooks:
+            r = git(repo, "hook", "run", "pre-commit", env=env, check=False)
+            if r.returncode != 0:
+                raise Refused(f"the pre-commit hook refused: {r.stderr.strip()}")
+        if "commit-msg" in hooks:
+            r = git(repo, "hook", "run", "commit-msg", "--", msg, env=env,
+                    check=False)
+            if r.returncode != 0:
+                raise Refused(f"the commit-msg hook refused: {r.stderr.strip()}")
+        tree = git(repo, "write-tree", env=env).stdout.strip()
+        if tree == git(repo, "rev-parse", p.expected + "^{tree}").stdout.strip():
+            raise Refused("nothing to commit: the tree equals HEAD's")
+        sign = []
+        if git(repo, "config", "--bool", "commit.gpgsign",
+               check=False).stdout.strip() == "true":
+            sign = ["-S"]
+        new = git(repo, "commit-tree", tree, "-p", p.expected, *sign,
+                  "-F", msg).stdout.strip()
+        subject = message.splitlines()[0][:72] if message else ""
+        r = git(repo, "update-ref", "-m", f"safe_commit: {subject}", p.branch,
+                new, p.expected, check=False)
+        if r.returncode != 0:
+            raise Refused(f"{p.branch} MOVED since {p.expected[:9]} — nothing "
+                          f"landed (commit {new[:9]} is unreferenced); re-run "
+                          "on the new HEAD")
+        if "post-commit" in hooks:
+            git(repo, "hook", "run", "post-commit", check=False)
+        return new
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def sync_index(repo: str, paths: List[str]) -> Optional[str]:
+    """Point the SHARED index at the new HEAD for these paths only. Returns an
+    error string when it could not (the commit has landed regardless)."""
+    r = git(repo, "reset", "-q", "--", *paths, check=False)
+    if r.returncode not in (0, 1):
+        return (r.stderr or "").strip() or f"git reset exited {r.returncode}"
+    return None
+
+
+def changes_since(repo: str, path: str, since: Optional[str]) -> dict:
+    """BUILD-START RE-VERIFY for one surface file, WHOLE — never scoped to the
+    declared functions (the break test's I3 plant: a scoped re-verify lets
+    stale research reach a build uncaught). What committed changes landed on
+    `path` since `since` (the HEAD the research measured), which top-level
+    names they touched, and which names the working tree touches beyond HEAD
+    (a peer's uncommitted edit, or your own)."""
+    head = rev(repo, "HEAD")
+    head_txt = show(repo, head, path)
+    out = {"path": path, "commits": [], "committed": None, "uncommitted": None}
+    if since:
+        log = git(repo, "log", "--format=%h %s", f"{since}..{head}", "--",
+                  path).stdout.strip()
+        out["commits"] = [ln for ln in log.splitlines() if ln]
+        old = show(repo, rev(repo, since), path)
+        if old != head_txt:
+            try:
+                out["committed"] = sorted(FCL.touched_symbols(old or "",
+                                                              head_txt or "")[0]) \
+                    if path.endswith(".py") else ["(whole file)"]
+            except SyntaxError:
+                out["committed"] = ["(unparseable)"]
+        else:
+            out["committed"] = []
+    full = os.path.join(repo, path)
+    if os.path.isfile(full):
+        with open(full, encoding="utf-8", errors="replace") as fh:
+            wt = fh.read().replace("\r\n", "\n")
+        if wt != (head_txt or ""):
+            try:
+                out["uncommitted"] = sorted(FCL.touched_symbols(
+                    head_txt or "", wt)[0]) if path.endswith(".py") \
+                    else ["(whole file)"]
+            except SyntaxError:
+                out["uncommitted"] = ["(unparseable)"]
+        else:
+            out["uncommitted"] = []
+    return out

@@ -65,3 +65,8 @@ data/live/locks/
 # registers, taken each alerts cycle while a register reads SOUND, and the
 # damaged copy a repair keeps as evidence. Runtime state, never committed.
 data/governance/register_snapshots/
+
+# Wave claims (addendum of 2026-10-09, research/R-WAVE-CLAIMS.md): who holds
+# which file or hub function for a BUILD. Coordination state, never committed:
+# a stash or reset must never rewind who holds what.
+data/governance/fold_claims/

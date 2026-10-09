@@ -1,0 +1,205 @@
+r"""CLAIM what a build edits, at function level on the hub — and release it.
+
+    py -3.14 tools/fold_claim.py claim   CLUSTER --session ID [--file PATH ...]
+                                         [--fn PATH::NAME ...] [--from-forecast]
+                                         [--researched-at SHA] [--no-ruling-check]
+    py -3.14 tools/fold_claim.py release CLUSTER --session ID
+    py -3.14 tools/fold_claim.py reverify CLUSTER --session ID
+    py -3.14 tools/fold_claim.py status
+
+The sibling of `scripts/fix_loop.py take`: `take` records that a session took
+a ROW and has no surface; this records which FILES — and which functions of
+`scripts/loop_background.py`, and which module constants BY NAME — a BUILD
+holds. The ledger, the fold, the deadlock rule and the commit-time check are
+`adaptive_apex/governance/fold_claims.py`; read its docstring.
+
+THE RULES, from the break test (`research/R-WAVE-CLAIMS.md`):
+  * RESEARCH claims nothing. Take a claim at BUILD start, for a READY cluster
+    only — a cluster with an open row in the rulings queue holds no claim
+    (`--no-ruling-check` skips the queue read; say why in your addendum).
+  * `--researched-at` is the HEAD your research measured. On a granted claim
+    every surface file is diffed WHOLE since then and printed: read it before
+    you build.
+  * The import block is a shared append region and is never claimed.
+  * Extending a claim is another `claim` with the extra `--fn`. If a holder in
+    the way is itself WAITING, you YIELD (your holdings are released): finish
+    nothing, re-claim with the union once they release. Exit 2 = wait,
+    3 = yield.
+  * `--from-forecast` fills the units from `tools/fold_clusters.py`'s
+    `claim_units` (the HUB_CLAIMS forecast), resolving basenames with
+    `git ls-files`; anything it cannot resolve to exactly one file is printed
+    and NOT claimed.
+  * Commit through `tools/safe_commit.py --session ID`: it refuses an edit
+    outside your claim. Release when the fold has landed.
+
+`--session` defaults to the env var AMOS_SESSION. The date is read once,
+here at the edge; nothing downstream reads a clock.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
+from adaptive_apex.governance import fold_claims as FCL  # noqa: E402
+from adaptive_apex.governance import safe_commit as SC  # noqa: E402
+
+
+def _cluster(key: str):
+    from tools import fold_clusters as FC
+    hits = [c for c in FC.CLUSTERS if c.key == key or c.key.startswith(key + "-")]
+    return hits[0] if len(hits) == 1 else None
+
+
+def _forecast_units(c, repo: str):
+    from tools import fold_clusters as FC
+    files = subprocess.run(["git", "ls-files"], cwd=repo, capture_output=True,
+                           text=True, encoding="utf-8").stdout.splitlines()
+    by_base = {}
+    for f in files:
+        by_base.setdefault(f.rsplit("/", 1)[-1], []).append(f)
+    units, unresolved = [], []
+    for u in sorted(FC.claim_units(c)):
+        base, _, name = u.partition("::")
+        hits = by_base.get(base.strip(), [])
+        if len(hits) != 1:
+            unresolved.append(f"{u} ({len(hits)} match{'' if len(hits) == 1 else 'es'})")
+            continue
+        units.append(FCL.unit(hits[0], name or None))
+    return units, unresolved
+
+
+def _print_reverify(repo: str, units, since: str) -> None:
+    paths = sorted({FCL.split_unit(u)[0] for u in units})
+    mine = {FCL.split_unit(u) for u in units}
+    print(f"BUILD-START RE-VERIFY — every surface file WHOLE since "
+          f"{since[:9] if since else '(no research commit recorded)'}:")
+    for p in paths:
+        ch = SC.changes_since(repo, p, since)
+        names = {n for (pp, n) in mine if pp == p}
+        def mark(xs):
+            return ", ".join(f"{x}{' <- YOURS' if x in names else ''}" for x in xs)
+        if ch["commits"]:
+            print(f"  {p}: {len(ch['commits'])} commit(s) since research")
+            for c in ch["commits"][:8]:
+                print(f"      {c[:96]}")
+            print(f"      touched: {mark(ch['committed'] or [])}")
+        elif since:
+            print(f"  {p}: unchanged since research")
+        if ch["uncommitted"]:
+            print(f"      UNCOMMITTED in the tree: {mark(ch['uncommitted'])}")
+
+
+def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None) -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):                       # pragma: no cover
+        pass
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for v in ("claim", "release", "reverify"):
+        s = sub.add_parser(v)
+        s.add_argument("cluster")
+        s.add_argument("--session", default=os.environ.get("AMOS_SESSION"))
+        if v == "claim":
+            s.add_argument("--file", action="append", default=[])
+            s.add_argument("--fn", action="append", default=[])
+            s.add_argument("--from-forecast", action="store_true")
+            s.add_argument("--researched-at")
+            s.add_argument("--no-ruling-check", action="store_true")
+            s.add_argument("--alone", action="store_true",
+                           help="(set automatically for a cluster marked alone)")
+    sub.add_parser("status")
+    a = ap.parse_args(argv)
+    repo = str(repo or REPO)
+    ledger = ledger or os.path.join(repo, FCL.LEDGER_REL)
+    today = _dt.date.today().isoformat()          # THE ONE CLOCK READ
+
+    if a.cmd == "status":
+        st = FCL.fold(FCL.load(ledger))
+        print(f"CLAIMS — {len(st.active)} held, {len(st.waiting)} waiting "
+              f"({ledger})")
+        for (s, c), h in sorted(st.active.items(), key=lambda kv: kv[1].seq):
+            print(f"  HELD     {s:16s} {c:32s}{' [ALONE]' if h.alone else ''}")
+            for u in sorted(h.units):
+                print(f"      {u}")
+        for (s, c), w in st.waiting.items():
+            print(f"  WAITING  {s:16s} {c:32s} on "
+                  + ", ".join("/".join(x) for x in w["holders"]))
+        return 0
+
+    if not a.session:
+        print("REFUSED: --session (or AMOS_SESSION) is required")
+        return 1
+
+    if a.cmd == "release":
+        ok = FCL.release(ledger, a.session, a.cluster, on=today)
+        print("RELEASED" if ok else f"nothing held or waiting for "
+              f"{a.session}/{a.cluster}")
+        return 0 if ok else 1
+
+    if a.cmd == "reverify":
+        st = FCL.fold(FCL.load(ledger))
+        h = st.active.get((a.session, a.cluster))
+        if h is None:
+            print(f"no claim held by {a.session}/{a.cluster}")
+            return 1
+        _print_reverify(repo, h.units, h.researched_at)
+        return 0
+
+    # claim
+    c = _cluster(a.cluster)
+    alone = a.alone or bool(c and c.alone)
+    if not a.no_ruling_check and c is not None:
+        from tools import fold_clusters as FC
+        try:
+            qids = FC.ruling_queue_ids() if queue_ids is None else set(queue_ids)
+        except Exception as exc:                       # pragma: no cover
+            print(f"REFUSED: the rulings sitting is unreadable ({exc}); "
+                  "readiness cannot be shown")
+            return 1
+        hits = FC.ruling_blocked(qids).get(c.key)
+        if hits:
+            print(f"REFUSED: {c.key} is ruling-blocked by {', '.join(hits)} — "
+                  "a blocked cluster holds no claim; research it to station 3")
+            return 1
+    want = [FCL.norm_unit(u) for u in a.file + a.fn]
+    if a.from_forecast:
+        if c is None:
+            print(f"REFUSED: no single cluster matches {a.cluster!r}")
+            return 1
+        fu, unresolved = _forecast_units(c, repo)
+        want += fu
+        for u in unresolved:
+            print(f"  not claimed (resolve it with --file/--fn): {u}")
+    if not want:
+        print("REFUSED: nothing to claim — pass --file / --fn or --from-forecast")
+        return 1
+    key = c.key if c else a.cluster
+    head = SC.rev(repo, "HEAD")
+    try:
+        d = FCL.claim(ledger, a.session, key, want, on=today, head=head,
+                      researched_at=a.researched_at or "", alone=alone)
+    except ValueError as exc:
+        print(f"REFUSED: {exc}")
+        return 1
+    if d.verb == "claim":
+        print(f"CLAIMED {a.session}/{key} at {head[:9]}:")
+        for u in d.units:
+            print(f"    {u}")
+        _print_reverify(repo, d.units, a.researched_at or "")
+        return 0
+    print(f"{d.verb.upper()}: {d.reason}")
+    return 2 if d.verb == "wait" else 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())
