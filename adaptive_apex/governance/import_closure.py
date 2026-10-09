@@ -128,26 +128,61 @@ def module_path(module: str, repo: pathlib.Path) -> pathlib.Path | None:
     return None
 
 
+#: Folders a `.py` named by a string constant is looked for in, in order.
+#: CL-86's second miss (F22, 2026-10-09): `l_emitter` loads
+#: `tools/sectiongraph.py` BY PATH (`spec_from_file_location`), which no
+#: import statement names and which the scripts-only lookup could not see.
+PATH_LOADED_ROOTS = ("scripts", "tools")
+
+
 def subprocessed_scripts(path: pathlib.Path, repo: pathlib.Path
                          ) -> List[pathlib.Path]:
-    """Scripts this script hands to `subprocess`, found as string constants
-    naming a `.py` that exists under `<repo>/scripts/`. A bare name
-    (`"t1_paper_run.py"`) and a path (`"scripts/run_prospecting.py"`) both
-    resolve; anything that does not exist on disk is ignored."""
+    """First-party `.py` files this file names as a string constant — the
+    scripts it hands to `subprocess`, and the files it loads BY PATH. A bare
+    name (`"t1_paper_run.py"`) and a path (`"scripts/run_prospecting.py"`)
+    both resolve, under each of `PATH_LOADED_ROOTS`; anything that does not
+    exist on disk is ignored.
+
+    An OVER-approximation by construction — a constant that only MENTIONS a
+    file is followed too. That direction is deliberate: a watch set that
+    holds an extra file costs a restart when it changes; one that misses a
+    file runs stale code (Mokhov, Mitchell & Peyton Jones, "Build systems à
+    la carte", JFP 2020, A: an over-approximation of dependencies is safe
+    "but not vice versa")."""
     try:
         tree = ast.parse(path.read_text(encoding="utf-8", errors="replace"))
     except (OSError, SyntaxError, ValueError):
         return []
     out: List[pathlib.Path] = []
-    scripts = repo / "scripts"
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant) and isinstance(node.value, str) \
                 and node.value.endswith(".py"):
             name = node.value.replace("\\", "/").split("/")[-1]
-            cand = scripts / name
-            if cand.is_file() and cand.resolve() != path.resolve():
-                out.append(cand)
+            for folder in PATH_LOADED_ROOTS:
+                cand = repo / folder / name
+                if cand.is_file() and cand.resolve() != path.resolve():
+                    out.append(cand)
     return sorted(set(out))
+
+
+def package_inits(module: str, repo: pathlib.Path) -> List[pathlib.Path]:
+    """The `__init__.py` of every package ABOVE `module`, outermost first.
+
+    CL-86's first miss (F22, 2026-10-09), found by importing each registered
+    loop in a fresh process and comparing what LOADED with this closure:
+    importing `a.b.c` runs `a/__init__.py` and `a/b/__init__.py` first (the
+    Python Language Reference, "The import system", §5.4.2), and the walker
+    read neither. Seven package `__init__` files import code, so the
+    creation loop ran `compliance/sharia.py`, `compliance/purification.py`
+    and `compliance/universe.py` — through `compliance/__init__.py` — with
+    none of the three in its watch set."""
+    parts = module.split(".")
+    out = []
+    for i in range(1, len(parts)):
+        init = repo.joinpath(*parts[:i]) / "__init__.py"
+        if init.is_file():
+            out.append(init)
+    return out
 
 
 def closure(entries: Iterable[pathlib.Path], repo: pathlib.Path,
@@ -177,6 +212,7 @@ def closure(entries: Iterable[pathlib.Path], repo: pathlib.Path,
                 continue
             modules.add(base)
             queue.append(p)
+            queue.extend(package_inits(base, repo))
         if follow_subprocesses:
             queue.extend(subprocessed_scripts(cur, repo))
     return files, modules

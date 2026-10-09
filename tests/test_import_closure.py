@@ -98,3 +98,95 @@ def test_relative_imports_are_followed(tmp_path):
     assert "adaptive_apex/pkg/leaf.py" in rel       # transitive through mid
     # without a repo, relative imports are skipped, never mis-resolved
     assert imports_of(repo / "adaptive_apex" / "pkg" / "rel.py") == set()
+
+
+# ------------------------------------------- CL-86 (F22, 2026-10-09)
+
+def test_a_package_init_and_what_it_imports_are_followed(tmp_path):
+    """Importing `adaptive_apex.comp.gate` RUNS `adaptive_apex/__init__.py`
+    and `adaptive_apex/comp/__init__.py` first, and whatever those import.
+    The planted shape is the real one: `compliance/__init__.py` imports
+    `sharia.py`, which no loop names."""
+    (tmp_path / "adaptive_apex" / "comp").mkdir(parents=True)
+    (tmp_path / "adaptive_apex" / "__init__.py").write_text("")
+    (tmp_path / "adaptive_apex" / "comp" / "__init__.py").write_text(
+        "from adaptive_apex.comp.screen import Gate\n")
+    (tmp_path / "adaptive_apex" / "comp" / "screen.py").write_text("class Gate: pass\n")
+    (tmp_path / "adaptive_apex" / "comp" / "gate.py").write_text("X = 1\n")
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts" / "loop.py").write_text("from adaptive_apex.comp.gate import X\n")
+    rel = set(closure_relpaths(["scripts/loop.py"], tmp_path))
+    assert {"adaptive_apex/__init__.py", "adaptive_apex/comp/__init__.py",
+            "adaptive_apex/comp/screen.py", "adaptive_apex/comp/gate.py"} <= rel
+
+
+def test_a_file_loaded_by_path_under_tools_is_followed(tmp_path):
+    """`l_emitter` loads `tools/sectiongraph.py` with `spec_from_file_location`
+    — no import statement names it."""
+    (tmp_path / "tools").mkdir()
+    (tmp_path / "tools" / "graph.py").write_text("from adaptive_apex.deep import Y\n")
+    (tmp_path / "adaptive_apex").mkdir()
+    (tmp_path / "adaptive_apex" / "deep.py").write_text("Y = 1\n")
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts" / "loop.py").write_text(
+        "import os, importlib.util\n"
+        "spec = importlib.util.spec_from_file_location('g', os.path.join('tools', 'graph.py'))\n")
+    rel = set(closure_relpaths(["scripts/loop.py"], tmp_path))
+    assert {"tools/graph.py", "adaptive_apex/deep.py"} <= rel
+
+
+_LOADED = r"""
+import importlib, json, os, pathlib, sys
+repo = pathlib.Path(sys.argv[1]).resolve()
+sys.path.insert(0, str(repo)); os.chdir(repo)
+seen = set()
+def hook(event, args):
+    if event == "open" and isinstance(args[0], str) and args[0].endswith(".py"):
+        seen.add(os.path.abspath(args[0]))
+sys.addaudithook(hook)
+importlib.import_module(sys.argv[2])
+for m in list(sys.modules.values()):
+    f = getattr(m, "__file__", None)
+    if f:
+        seen.add(os.path.abspath(f))
+out = []
+for f in seen:
+    p = pathlib.Path(f).resolve()
+    if p.suffix == ".py" and p.is_relative_to(repo):
+        r = p.relative_to(repo).as_posix()
+        if not r.startswith("tests/"):
+            out.append(r)
+print(json.dumps(sorted(out)))
+"""
+
+
+def test_every_registered_loop_watches_every_file_it_loads():
+    """The INDEPENDENT oracle the nightly `HC.daemon_code` cannot be: that
+    question recomputes the manager's own fingerprint over the manager's own
+    watch set, so a file the walker misses is invisible to both. Here each
+    loop the daemon manager registers is imported in a fresh process and
+    every first-party file that actually LOADED (the module table plus every
+    `.py` opened, which catches a load by path) must be in its closure.
+    Before CL-86's fix, seven of nine loops failed this. A loop's import is
+    a LOWER bound on what it runs — lazy imports inside functions load
+    later — which is why the walker over-approximates and this only checks
+    containment."""
+    import json
+    import subprocess
+    import sys
+
+    from scripts import daemon_manager as dm
+    missed = {}
+    for name, (argv, _log) in sorted(dm.LOOPS.items()):
+        entry = argv[0]
+        if not entry.endswith(".py") or not (REPO / entry).is_file():
+            continue
+        mod = entry[:-3].replace("/", ".")
+        p = subprocess.run([sys.executable, "-c", _LOADED, str(REPO), mod],
+                           capture_output=True, text=True, timeout=600)
+        assert p.returncode == 0, f"{name}: import failed: {p.stderr[-400:]}"
+        loaded = set(json.loads(p.stdout.strip().splitlines()[-1]))
+        gap = sorted(loaded - set(closure_relpaths([entry], REPO)))
+        if gap:
+            missed[name] = gap
+    assert missed == {}, f"loaded but not watched: {missed}"

@@ -33,7 +33,15 @@ def test_a_first_party_script_import_is_followed(tmp_path):
         "tools/helper.py": "X = 1\n",
         "json.py": "",                       # a stdlib name at the repo root is not ours
     })
+    # CL-86 (F22, 2026-10-09): ~~`["adaptive_apex/rules.py",
+    # "scripts/engine.py", "scripts/loop.py", "tools/helper.py"]`~~ — the
+    # list omitted `adaptive_apex/__init__.py`, which importing
+    # `adaptive_apex.rules` RUNS (Language Reference §5.4.2); importing each
+    # registered loop in a fresh process showed the omission missing real
+    # code (`compliance/__init__.py` pulls in `sharia.py`). The file is ADDED
+    # to what is required; nothing this test required before is removed.
     assert closure_relpaths(["scripts/loop.py"], tmp_path) == [
+        "adaptive_apex/__init__.py",
         "adaptive_apex/rules.py", "scripts/engine.py", "scripts/loop.py",
         "tools/helper.py"]
 
