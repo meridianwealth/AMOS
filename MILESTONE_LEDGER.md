@@ -80264,8 +80264,8 @@ hold, variance inflated by Lo's AR(1) factor for positive dev-bar dependence, ag
 (Howard et al. 2021); ABSENT iff the upper bound falls below the SESOI = the registered round-trip RATE x the rule's
 own trades per bar. Wired: `scripts/loop_tester.py` runs the judge after the decay monitor every cycle, its failure
 recorded on the progress row; `scripts/t2_live_run.py` refuses `DEMOTED` and `RETIRED` (the spelling
-`monitors.c41` knows) and counts only fills after a reinstatement. One verdict row per strategy per data day, hold
-included, through `telemetry_store.write_verdict`.
+`monitors.c41` knows) and counts only fills after a reinstatement. ~~One verdict row per strategy per data day, hold~~
+~~included, through `telemetry_store.write_verdict`.~~ *(struck 2026-10-09, CL-169: the rule lost every act decided after the day's first cycle — see the dated note at the end of this addendum and addendum 670)*
 
 **CL-162, folded in the same cluster.** `attribute` follows the spec's earlier table and routes a falling score to
 `ROUTE_DECAY` (*"genuine edge decay — retire"*); station 1 found a consumer the row did not name —
@@ -80322,6 +80322,8 @@ FILES: `adaptive_apex/testing/forward_judge.py`; `adaptive_apex/research/forward
 
 *Dated note, 2026-10-08, same day (the final suite, by the fold session):* **7,976 collected — 7,959 passed, 9 failed, 8 skipped, 0 errors** (40 min 31 s), against the reference run's 7,763 collected, 7,677 passed, 72 failed, 6 errors; 72 of the reference's 78 failing ids now pass as peers' work landed. Of the 9: four were in the reference run or are the handover's long-standing ones (the duplicate addendum 535, CL-155; the fx crypto-blocks test; `test_l_metamorphic`, CL-112; the ruling-register conformance test); five — `test_one_register` x2, `test_health_benchmark`, `test_decline_staleness`, `test_health_spec_true_up` — **pass standalone, 157 of 157, run immediately after**, with the vault register's mtime (17:42:03) inside the suite window: the protocol's named in-suite / standalone pattern of a register written mid-run. **No failure is attributable to this fold.** This fold's own tests: `tests/test_f50_forward_judge.py` 29 passed; the gate GREEN on seeds 7 and 11, twice, byte-identical.
 
+*Dated note, 2026-10-09 (CL-169, by the fold session):* the struck sentence above was this addendum's verdict-writer contract and it was wrong for ACTS: a demotion decided after the day's first hourly cycle moved the stage record and never reached the verdict ledger (logged by session -a1 into F50, addendum 666). Folded into L40 as **addendum 670**: an act in a later cycle appends a row superseding the day's earlier row; a hold never supersedes. The row L40's done-when — *"every decision, hold included, is on the verdict ledger"* — was not met by this addendum's build and is met by 670's, measured by the F50 gate's leg 3.
+
 ## Addendum 663 — F53 `MILESTONE-UNSCORED` folded as `L36 CR-MILESTONE-SCORE` (CL-154): the current milestone's seven done-measures are read nightly, each from its OWN record with that record's date — and the "0 of 7" the estate had been quoting since 2026-09-17 **held in outcome and not in kind: nothing is met, but only ONE measure is a measured fail; the other six are UNMEASURED**, each with a reason and a distance. One fault logged: D7 grades two adaptation classes Stage-1 testable and the estate can propose in one (CL-168) (2026-10-08)
 
 **The gap (R3), named before the build.** `data/health/goal_contract.json` v5 (ratified, addendum 262) carries `M5.stage1_exit` with seven `done_measures` and a `negative_clause`; `adaptive_apex/health/checkers/double_loop.py` `done_measure_findings` reads them only to validate the TEMPLATE. Nothing computed whether any measure is met, so the distance to the milestone was answered from addendum 288's sentence *"Stage 1's seven exit measures: 0 of 7 met (addendum 287's session, earlier today). The full inventories are chat evidence"*. **Station 1, measured:** addendum 287's body carries no per-measure tally, so the figure had no record behind it at all. The row's absence claim HOLDS, searched by `tools/capability_inventory.py --check` over fourteen terms and a grep of `adaptive_apex/`, `scripts/`, `tools/`, `tests/`; the one module the row does not name, `adaptive_apex/health/milestone_relevance.py`, declares the bottleneck and scores nothing.
@@ -80357,3 +80359,605 @@ FILES: `adaptive_apex/health/milestone_score.py` (new); `scripts/score_milestone
 *Dated note under addendum 663, 2026-10-08, same day — THE FINAL SUITE, and one file the FILES line above does not name.* **Baseline: 7,757 collected, 7,652 passed, 97 failed, 8 skipped, 6 errors. Final (run after this addendum was appended): 7,976 collected, 7,964 passed, 4 failed, 8 skipped.** Of the +219 collected, 23 are this act's (`tests/test_f53_milestone_score.py`); the rest are peers' landings in the window. Every final red, attributed: the two long-standing reds the L10 handover names (the duplicate test names ONLY 535 — 663 appears once; the fx crypto block); R-COV-18's ruling-register conformance, another session's and red in the baseline too; and `tests/test_decline_staleness.py::test_the_declines_have_been_verified_against_the_current_surface`, red in the run and passing standalone afterwards with this act's files present. **None is this act's.**
 
 **The file the FILES line misses: `amos_health_checker_v10.yaml`** — one dated entry naming `HC.milestone.stage_exit`, inserted in `health_visibility_closure_2026_10_02_03` before its RULINGS line, every other line proved identical. `tests/test_health_spec_true_up.py` requires every claimed `HC.` question to be named in the master; session `-fa` reported it red in-tree after this act's wiring. It is the FOURTH estate-wide check that read a new artefact of this act, after the §46.7 sentinel (found by `-eb`), the R-24 note checker (found by `-fa`) and this act's own firewall test, which first counted an evidence string as a reader. The lesson the L10 handover states held a fourth time: open the check that reads a new artefact before writing it.
+
+*Dated note under addendum 663, 2026-10-09 — F59 changed this act's live map, and two of this act's own checks were reading the estate where they should have planted it.* Session `test-creation-loop-mechanism` folded CL-168 (F59, addendum 667) and changed one line of the uncommitted `adaptive_apex/health/milestone_score.py`: `proposal_generators()` now maps D7's FIRST Stage-1 class to `research/regime_proposals.py`'s record, and the 2026-10-08 docstring sentence is struck in place with a dated correction. That change is F59's and travels attributed to it. **No criterion changed**, and the reader did what it was built to do: measure 7 moved from UNMEASURED (NO_INSTRUMENT) to UNMEASURED (NO_OCCASION) — *"'Regime thresholds, volatility-conditioned sizing, signal decay': 4 raised, none scored yet"* (`scripts/score_milestone.py --on 2026-10-09`). **What it exposed is this act's defect, not F59's:** `tests/test_f53_milestone_score.py::test_a_d7_class_without_a_generator_holds_measure_seven_unmeasured` and the gate's "one generator" arm in `scripts/mc_f53_milestone_score.py` both took the no-generator state from the LIVE map instead of planting it, so the test went red and the gate read RED with 212 disagreements against its oracle. Both now plant the one-generator map explicitly (the test by function identity; 23 collected before and after). Re-measured: the test file and `tests/test_f59_regime_proposals.py` 64 of 64; the gate GREEN, 0 disagreements, 5 of 5 plants RED, two fixed runs byte-identical, fresh seed 20261011 GREEN. A check that depends on the estate's state for a planted case breaks the day the estate improves.
+
+## Addendum 664 — F57 `ISUS-RESEARCH-PROXY` folded as `L41 CR-ISUS-PROXY-FIDELITY` (CL-164): the declaration names TWO objects it had conflated — SPY.US is the RESEARCH OBJECT BH-ISUS-001 was judged on (addendum 130), ISUS.LSE is the TRADE ROUTE the account would hold — and the real paper engine now runs on both, in shadow, every tester cycle. **Over the same forward window the held instrument returned +8.3% in GBP against the proxy's +1.2% in USD**; on 2,000 bootstrapped windows the proxy's score is wrong in sign **one time in five at the T1 horizon**. Which series T1 scores on is **R-F57-1, HALT class 7, raised and not taken** (2026-10-09)
+
+**Station 1 — the row re-measured.** The row's fit holds on the adjusted series: weekly 2016–2026 ISUS.LSE vs SPY.US in GBP corr **0.822**, TE **9.36%** (561 weeks); in USD corr 0.695. Three things the row did not have: (1) **the 13–16 point annual gaps are in ISUS's own NAV** (issuer factsheet, grade B: 7.11% vs SPY 18.33% in 2020, 8.88% vs 24.89% in 2024), so they are index composition, not LSE noise, and **no USD Islamic ETF is closer** — SPUS GBP TE 10.3%, HLAL GBP 9.1%, against SPY GBP 9.5% (2020–2026); (2) **ISUS distributes semi-annually**, so the `close`-only cache the row measured on drifts **1.2%/yr** below the adjusted series; (3) the cache was 20 days stale because **nothing in the estate read it** — a vendor read on 2026-10-09 returned bars to 2026-10-08.
+
+**The basis was found, not invented (R4 step 3).** Addendum 130 records BH-ISUS-001 as *"buy and hold the S&P 500"*, judged 8/8 on S&P history with ISUS as its trade route. So SPY.US is right for T0 (does the rule compute) and was never a statement about the holding. **Clause (a), a contradiction between two owners:** the ratified `amos_testing_loop_v3.yaml` T-R2 makes the paper twin the baseline of *"implementation shortfall = live minus twin"*; live would trade ISUS in GBP while the twin runs SPY in USD, so the "shortfall" would carry the proxy's whole tracking error. That disagreement is the finding.
+
+**The gap (R3) and what was built.** `adaptive_apex/testing/t0_parity.py` `SERIES_SPEC["ISUS"]` gains `role`, `trade_route` (ISUS.LSE, adjusted_close, GBX, account GBP — basis: the cost registry's GBP schedule and the 2026-08-05 GBP fill) and `basis` (R1), read through one new resolver `trade_route`; `symbol` and `field` are unchanged and `market_data.get_daily` reads nothing else, so **no series and no score moves** (pinned). `adaptive_apex/testing/proxy_fidelity.py` replays `t1_paper.step_paper` from admission into scratch state on the research object, on it in the account currency and on the trade route, scores each through `running_score_record`, carries the weekly fit with n and window, reads UNMEASURED on a stale or absent route, and says whether the research shadow REPRODUCES the published score. `scripts/measure_proxy_fidelity.py` writes `data/tester/proxy_fidelity.jsonl` once per cycle day, wired into `scripts/loop_tester.py` `one_cycle`, guarded. No decision path reads the store (pinned).
+
+**What the mechanism found on its first run.** BH-ISUS-001 to 2026-10-08 (27 returns, each se ≈ 1.6): score on SPY.US **0.868**, SPY in GBP **1.936**, ISUS.LSE **2.898**. And **the published 1.004 is not reproduced by the same engine on the same series**: the live store holds 22 bar points where the series holds 28, because it stepped 09-01 → 09-10 in one call before per-bar points were recorded (2026-10-06). That is CL-08's pre-L12 history, explained by its record, not a new fault; the shadow-vs-shadow comparison is exactly what keeps it out of the proxy reading.
+
+**The gate, and its false first version.** `scripts/mc_f57_proxy_fidelity.py`, five arms — DIVERGENT-INDEX, CURRENCY-BLIND, DIVIDEND-BLIND, STALE-ROUTE, COLLAPSED-LIVE — through the shipped `fidelity_row` and the real `step_paper`, seeds 7, 11 and the run day: **15 of 15 plants alarmed, 0 of 15 twins, two runs byte-identical** (`artifacts/mc_f57_proxy_fidelity.json`). **COLLAPSED-LIVE's first version was FALSE**: it alarmed on the size of the score gap, and at 60 bars six collapsed bars moved it 0.02–0.05, under its own 0.05 line — the plant passed. Re-thresholding would have tuned the check to the build; the record now carries a structural reproduction check (bar count and score), which the arm reads.
+
+**The evidence for R-F57-1** (`--decision`, 2,000 block-bootstrapped windows per length on 2,656 joint days since 2016): median absolute score error against the held instrument / sign disagreement — SPY.US USD **0.95 / 22.1%** at 20 bars, **0.50 / 18.9%** at 60, **0.24 / 13.7%** at 250; SPY.US GBP 0.61 / 13.7%, 0.33 / 12.3%, 0.16 / 9.4%; HLAL GBP (2020+) no better than SPY GBP; the close-only own series 0.00 / 0.8% at 20.
+
+**Research, three legs** (`research/R-F57-isus-research-proxy.md`): Kothari & Warner (2001) and Campbell, Serfaty-de Medeiros & Viceira (2010) (A) against the proxy; Ho et al. (2014) and Sherif (2016) (A) on Islamic/conventional state-dependence and style; Lo & MacKinlay (1990), Petajisto (2017) and Engle & Sarkar (A) ARGUING THE OTHER WAY on the own series' noise — right for co-movement, wrong for P&L, where the traded price is the target; issuer, MSCI and FTSE documents (B). Roll (1978), Solnik, Scholes & Williams, Hussein & Omran, Girard & Hassan: CITED AND NOT QUOTED, shaping nothing.
+
+**Break test of the recommendation.** No holdout reused (nothing is fitted). **Hindsight: the switch would RAISE today's score (0.87 → 2.90) and that is NOT the reason** — the bootstrap error is absolute and sign-symmetric, and in 2020 and 2024 the held index trailed SPY by 11–16 points. One window's gap is about 1.3 se, so the decision stands on the bootstrap, never on today's row. Five series measured, none selected by score: the target is the holding, fixed before measuring. Same cost class on every shadow. Re-opens nothing: T0 keeps the research object, ISUS's CONDITIONAL screening is untouched (class 3 not entered), and T-R2 supports the switch. Duplicates nothing (`capability_inventory --check` fidelity, tracking error, proxy, series_spec, own series).
+
+**Not done, named.** (a) R-F57-1 itself. (b) The held book's co-movement series (F47) is left on the research object: asynchrony argues for a US-close series there, and that is its own question. (c) Weekly scoring of T1 (the research's pre-registered experiment 3) is a scorer change across every strategy and another cluster's. (d) The other five hand-readers of `SERIES_SPEC` are unchanged; F47's ratchet holds them. (e) The 2020/2024 constituent check (experiment 1) and the premium-vs-NAV budget (experiment 2) are pre-registered, not run.
+
+RULINGS: ONE raised for Hussain, HALT class 7 under `config/delegation_interval.yaml` (*"any number a decision path newly reads"*; *"A CORRECTED number counts"*), so not self-resolved despite the session's standing instruction to resolve rulings by research — the interval is his and the agent may not widen it. **R-F57-1: score BH-ISUS-001's T1 paper twin, its strategy metrics and its T-R2 shortfall twin on the TRADE ROUTE (ISUS.LSE adjusted close, in GBP), re-basing the paper state from admission; keep SPY.US for T0.** Recommended: ADOPT, on the evidence above; the alternative is to keep SPY.US with the shadow beside it. Self-resolved PROVISIONALLY inside the interval, each awaiting his confirm or overturn of both resolution and classification: R-F57-2 the declaration's role/trade-route/basis text; R-F57-3 `STALE_AFTER_DAYS` 7 and `MIN_WEEKS` 26 (shadow only, chosen a priori in the module); R-F57-4 the account currency GBP declared on the route (derived from the cost registry and the GBP fill).
+FILES: `adaptive_apex/testing/t0_parity.py` (the ISUS entry's added keys, its comment and `trade_route` only); `adaptive_apex/testing/proxy_fidelity.py` (new); `scripts/measure_proxy_fidelity.py` (new); `scripts/mc_f57_proxy_fidelity.py` (new); `scripts/loop_tester.py` (the F57 block in `one_cycle` only); `tests/test_f57_isus_research_proxy.py` (new, 15); `research/R-F57-isus-research-proxy.md` (new); `artifacts/mc_f57_proxy_fidelity.json` (new); `data/tester/proxy_fidelity.jsonl` (new store, first row 2026-10-09); `data/cache/ISUS_LSE_ohlcv.csv` and its sidecar (new, via `market_data.get_daily_ohlcv`); `adaptive_apex/governance/id_registry.py` (the "164" key only); `tests/test_one_register.py` (the "164" line, the struck 60 and its measured note only); vault `05-build/open-items.md` (row L41 and CL-164's Status cell only); `CLAUDE.md` (one dated pointer); `MILESTONE_LEDGER.md` (this addendum). Nothing committed: the user did not ask for a commit, and the two shared code files carry three other sessions' uncommitted dispositions ("149", "153", "154").
+
+*Dated note under addendum 664, 2026-10-09, same day — THE TWO SUITES, every red attributed, and one fix made after the final run started.* **Baseline (10:31–11:10, begun before this act's first edit): 7,976 collected — 7,960 passed, 8 failed, 8 skipped. Final (after this addendum was appended): 8,064 collected — 8,041 passed, 15 failed, 8 skipped.** Of the +88 collected, 15 are this act's (`tests/test_f57_isus_research_proxy.py`); the rest are addenda 665–669, landed by peers inside the window. Attributed by re-running each red standalone on the tree after the run: the two live known failures (`tools/known_failures.py`: CL-155's duplicate-number test, CL-156's fx crypto block); `test_l_metamorphic` (CL-112, a shared counter under live emitters) and both `test_one_register` ratchets, `test_alerts` (three) and `test_health_benchmark`, all of which PASS standalone — in-suite races with registers and stores written mid-run by the five landings; `test_health_stale_inputs` (today's `universe_u-2026-10-09.json` appeared beside F54's dated literal — a date rollover); `test_ruling_register_conformance` (R-COV-18, named under addendum 663); `test_f53_milestone_score`'s D7 case and the two `test_register_schema_conformance` reds, which name rows L42 `CR-REGIME-PROPOSALS` (addendum 667) and L43 `CR-DONE-CREDIT` (addendum 668), not L41; and `test_id_registry`'s planted bare id, a test F46 (addendum 669) was editing in the window, planting into a register this act never touched. **One red WAS this act's, and it is fixed:** `test_health_loop_stages` derives each loop's stores from the literals in its import closure, and `adaptive_apex/testing/proxy_fidelity.py` named its temp-dir scratch files with the tester's own basenames, which read as an ambiguous store. Renamed to a suffix the deriver does not read; that test, the F57 tests and `test_one_register` then pass (44 of 44), and the gate re-ran GREEN, 15 of 15 plants, 0 of 15 twins. The fix landed after the final run had started, so that run still shows the red; the standalone run is the record for it.
+
+## Addendum 665 — CL-40 (MXNZAR): the two MXNZAR.FOREX passes are VOID as not evidence and leave the forward book — ruled by Hussain in session after a break-test of the attribution; and the capital words given so far for CL-65's first decision, recorded verbatim with that decision still OPEN (2026-10-09)
+
+**Rulings sitting, 2026-10-09, in session; no ticket — this addendum is the record.**
+
+### 1. CL-40 — the MXNZAR passes (RULED)
+
+**Hussain, verbatim:** *"void them"* — in answer to: *"MXNZAR's two passes come from corrupt price ticks and lose
+money on the true history — void them and take them out of the forward book (my recommendation), or leave them
+under forward monitoring?"*
+
+**What is voided.** Two cells, four pass rows in `data/loop_state/bg_passes.jsonl`: S-BG-7900 (stretch_reversion)
+and S-BG-7903 (stoch_rsi), judged 2026-09-09, and their re-reads S-BG-17968 and S-BG-17971, judged 2026-10-01.
+S-BG-7900 and S-BG-7903 are registered as passed in `data/tester/registry.jsonl`.
+
+**Why, measured** (`scripts/mc_cl40_attribution_breaktest.py`, artifacts under `artifacts/splice_seam_2026-10-09/`;
+grade D): before 2025-05-02 the cached series holds 11 distinct values in 35 years, 95.5% of daily returns exactly
+zero, the rest one-tick jumps of about 13.5%, scaled about 1000x low. The holdout starts 2018-03-30 and 1,850 of its
+2,334 bars precede the seam; the development window precedes it entirely. A level repair does not restore the
+information: re-judged on the repaired series both cells pass again (holdout Sharpe 1.11 stretch; stoch 0.41 to
+0.87). On the history rebuilt from the USD legs both lose net of cost (holdout Sharpe -0.13 and -0.56). The clean
+post-seam segment is 484 bars, under the 504 floor. The passes came from the coarse ticks.
+
+**Relation to addenda 642 and 643.** 642 makes the first read the verdict of record; 643 (1) says a passed cell is
+never re-judged. Neither covers a verdict measured on invalid input data. This ruling re-judges nothing: it voids
+the evidence the verdict stood on, so no verdict of record remains. Hussain took that decision knowing the conflict,
+which was put to him on its face.
+
+**The act is owed, not done.** `adaptive_apex/testing/forward_judge.py` folds a terminal `retire` event from
+`data/tester/stage_events.jsonl`, but no T1 or loop_tester code path reads that store (grep for `stage_of`,
+`fold_stages` and `retired` over `scripts/loop_tester.py` and the T0/T1 runners: nothing). Appending an event would
+therefore stop nothing. The void needs a build that the forward book honours, routed as a register row. Until it
+lands, the two strategies are void by this ruling and still paper-traded by the loop, which is recorded here so
+nobody reads their forward score as evidence.
+
+### 2. CL-65 — the first decision (OPEN; words recorded verbatim)
+
+The question was: which capital decides whether an edge is economic? (A) the £25 T2 pilot; (B) the capital actually
+deployed per venue; (C) both, judged at deployed capital, with the pilot's cost a label that never kills.
+
+**Hussain, verbatim, in order:**
+- *"C"*
+- *"deployment should be tied to the strategies' performance in terms of risk to reward ratios, winrate and other
+  kpis which we measure the strategies on. I need you to research on what capital gets tied to in trading systems"*
+- *"per venue £10,000"* — the bankroll for Kraken and for IBKR, each.
+- *"we have to attack the micro 2% cieling as a gate itself. we need to undertstand and go into details about how
+  risk management between multiple strategies work and what variable are there, whow they should be handled and
+  what the research driven thresholds are. because we dont have any numbers to test and adjust the risk throttles I
+  need us to adopt research driven and breaktested thresholds for now and all i need me is how much of a hit im
+  willing to take on my capital. everything else has to be adjusted as per research and evidence availability"*
+
+**State.** "C" and the £10,000 bankroll per venue are his words, given as answers. The sizing framework is NOT ruled.
+The five-limit formulation failed its break-test as written (scratchpad `capital_formulation_breaktest.md`; script
+`scripts/mc_capital_formulation_breaktest.py`). His last direction re-opens addendum 160's Micro 2% ceiling for
+research. That is his act, and what replaces the 2% will be put to him as an explicit question. A multi-strategy
+risk research and break-test is running; his one remaining input is the loss he will accept on capital.
+
+RULINGS: CL-40 MXNZAR — VOID, ruled ("void them"); CL-65 decision 1 — OPEN: "C" and "per venue £10,000" given, sizing framework and the Micro 2% (addendum 160) under research at his direction; still owed from this sitting: CL-39 (seven sub-rulings put), CL-40 repair route, CL-41, CL-65 decisions 2 and 3.
+FILES: data/loop_state/bg_passes.jsonl; data/tester/registry.jsonl; adaptive_apex/testing/forward_judge.py; scripts/mc_cl40_attribution_breaktest.py; scripts/mc_capital_formulation_breaktest.py
+
+*Dated note, 2026-10-09, same sitting: CL-40's repair route, two sub-rulings (RULED).* Put to Hussain: (i) may a
+dated record fetched today repair past data, counted from the event's EFFECTIVE date (the `pit_reconstructor`
+rule), rather than only from the day it was recorded (the `runtime/corporate_actions.py` rule, under which
+nothing fetched now could repair any history)? (ii) adopt the 25% record-to-data tolerance (a record is applied
+only where the data shows the predicted jump within plus or minus 3 bars and 25% of the ratio) provisionally,
+measured once split records are cached? Recommendation on both: yes. **Hussain, verbatim:** *"yes for both"*.
+Grade of the 25%: E, chosen a priori and break-tested on planted data only (`scripts/mc_cl40_attribution_breaktest.py`);
+provisional until measured on real split records, which need a vendor fetch. The two owners' contradiction on
+`recorded_at` (R4 clause (a)) is resolved by (i) for repair of history; the bitemporal record still carries both
+dates. Still owed on CL-40: adoption of the revised five-step design itself, which rides on CL-39's ruling 1, plus
+the HALT class 7 wiring of the provisional outlier rule (R-F18-2) as its step 1.
+
+*Dated note, 2026-10-09, same sitting: CL-65 decision 1, the risk framework (RATIFIED; L still OWED).* After the
+multi-strategy risk research and its break-test (scratchpad `portfolio_risk_research.md`;
+`scripts/mc_portfolio_risk_thresholds.py`; artifacts under `artifacts/portfolio_risk_2026-10-09/`; 2,000 seeded
+three-year paths on real 2016-2026 prices, registry costs at the deployed size; 0 breaches of L at every L tested,
+against 9-95% for volatility targeting alone, a Grossman-Zhou melt alone or fixed fractional), the formulation
+put to Hussain:
+
+> *"Each venue's £10,000 is risk-limited from one number, L — the most I will lose on it from its high point.
+> Addendum 160's Micro 2% ceiling is replaced by limits derived from L: a hard stop at L; exposure halved at ½L
+> and quartered at ¾L; a book volatility budget of L ÷ 2.165; a gap budget (every position's worst recorded day,
+> summed, within L); equal risk per strategy using stress correlation; Kelly at the lesser of ¼ and the L-derived
+> cap; a daily circuit breaker derived from L. No leverage, the R-CL-16 stop-out and the T-R6 ramp stand as ruled.
+> Each threshold tightens or loosens only as research and our evidence allow. L = ___%."*
+
+Known failure, put to him before ratifying: one simultaneous shock of twice every instrument's worst recorded day
+breaches L in about 30% of such paths, reaching about 1.2 L. No stress multiplier was invented to pass it. Asked
+"how significant is the known failure?", he was told it is a tail risk to record, not a reason to reject.
+
+**Hussain, verbatim:** *"okay ratified#"*
+
+**Scope of the ratification.** The framework is ratified, including the replacement of addendum 160's
+`ladder_ceiling_fraction` 0.02 (his act, by this ruling) and the Kelly fraction min(0.25, c(L)), which can only
+reduce size against addendum 151's quarter. **L itself is a BLANK BRACKET and is not ruled; nothing derived from
+L may be wired or take effect until he states it.** The economic counts quoted to him (2% funds 4 of 9; 10% funds
+the economic set including CHFZAR) included the two MXNZAR cells voided earlier in this addendum. Still open from
+the earlier break-test: economics at the T-R6 25% step, the missing spot_forex slot line, and pooling evidence
+across a family (item 11).
+
+*Dated note, 2026-10-09, same sitting: L is STATED.* Asked what L is, the most he will lose on each venue's
+£10,000 from its high point, **Hussain, verbatim:** *"im willing to lose 30% on my 10k"*. **L = 30%, so the hard
+stop is £3,000 on each venue's £10,000.** The derived values, computed from the ratified formulas (E/A as recorded
+above, not yet wired): exposure halved at 15% (£1,500) and quartered at 22.5% (£2,250); book volatility budget
+30 ÷ 2.165 = 13.86% a year; Kelly fraction min(0.25, c(0.30)) = min(0.25, 0.213) = 0.213; daily circuit breaker
+5 × 13.86% ÷ √252 ≈ 4.37%, about £437. **30% lies OUTSIDE the break-tested grid (2% to 25%)**, so the framework's
+break-test is being re-run at L = 30% on the same seed and paths, with the voided MXNZAR cells excluded; its result
+follows as a further note. Still owed before anything takes effect: the build that wires these limits (no live
+path reads them today), routed as a register row. R-CL-16's provisional 0.30 stop-out coincides with L in value
+only; they are different quantities (per-strategy retirement vs the book's loss from its high point).
+
+*Dated note, 2026-10-09, same sitting: the break-test re-run at L = 30% (result).* The framework's own Monte Carlo
+was re-run at L = 10%, 25% and 30% with the two MXNZAR cells excluded (VOID, above). It used the same seed and
+2,000 three-year paths. The copy that ran and its outputs are under `artifacts/portfolio_risk_2026-10-09/L30_rerun/`;
+the only changes to the original script are the L grid, the output folder and the MXNZAR exclusion. 7 IBKR cells are
+priced and **5 of 7 are economic at L = 30%**. The IBKR book's gross with every position open is 94.7%, which is near
+the no-leverage cap of 1. **The chance of a loss beyond L is 0.000 in every main world**: null share 27%, 50%, 80% and
+100%; out of sample; correlation from the last 60 days, from all days, or set to 1; horizons of 0.5 and 2 years; and a
+crisis-only market. Median growth at 27% null is +3.71% a year (p95 drawdown 15.1%) against +0.08% for today's Micro
+book. A crisis-only market gives -3.75% (27% null) and -5.97% (all null), with p95 drawdown 23-25%, still inside L.
+**A forced simultaneous shock of twice every instrument's worst recorded day** breaches L in 0.4% of paths, at 27% and
+at 100% null. This run forces the shock into every path. The earlier report's "about 30%" was stated conditional on a
+breach-capable shock, and the two figures are not the same measure. Not reconciled here, so the earlier statement to
+him stands as the conservative one. Kraken is planted with every cell null, because nothing crypto passes: -1.69% a
+year at L = 30%. Seed and determinism as the original; output sha1 a7b30b03.
+
+*Dated note, 2026-10-09, same sitting: CL-65 decision 2, the SESOI (RATIFIED).* The derivation in
+`scripts/derive_cl65_sesoi.py` was found to rest on `testing.budget_estimator.cost_floor_gbp`, which the capital
+break-test proved wrong in both directions, together with an assumed 10% volatility. It was rebuilt on the cost
+registry at the sizes the ratified L = 30% framework gives each strategy, and break-tested
+(`scripts/mc_cl65_sesoi_v2.py`, seed 20261009, two runs byte-identical; artifacts and the full proposal under
+`artifacts/cl65_sesoi_2026-10-09/`; grade D on A theory). Formulation put to Hussain:
+
+> *"The smallest edge worth finding is the smallest edge R-ECON-1 would fund at the size our risk framework
+> actually gives that strategy. It is worked out per strategy from things that are not its own results: the cost
+> book's all-in price at that size, the instrument's volatility, and how often and how long that kind of strategy
+> trades. It labels a test as confirmatory or exploratory and plans how much evidence we need. It is never a pass
+> mark. It is re-worked when capital, L, the cost book or R-ECON-1 changes."*
+
+**Hussain, verbatim:** *"ratified."*
+
+**Formula, as put:** SESOI = net_bar(c) × √N / (σ_bar × √h), where net_bar = max(4c, c + 50 bps) − c. Here c is
+the all-in registry round trip via `cost_dial.resolve_cost_dial` at the framework's size; N and h are the family's
+measured trade rate and holding period, not the cell's own record; σ_bar is the instrument's own volatility.
+Medians today (annualised net Sharpe): IBKR equities 0.16, IBKR FX 0.46, Kraken 0.63, against the superseded
+0.684 / 0.471 / 0.145. It is NOT read by KC2, CL-140(b)'s retry block or T-R14, which keeps break-even
+(re-priced all-in under decision 3, if ratified). **Consequences recorded, not resolved:** CL-41's
+"SESOI at £10k" option used the superseded figures and must be re-run per strategy; the 25 bps
+`min_net_edge_bps` (`config/system.yaml`, unruled since the initial commit) moves equity SESOIs up to 3x and is
+owed a ruling; no single-instrument strategy can reach confirmatory power at the SESOI (59 to 2,093 holdout years),
+so whether §18's label applies to new strategies only is owed a ruling.
+
+**On L as a dial (his question, answered; no ruling taken):** asked *"I want to also confirm the 30% is like a
+dial. so if we were to have variable risk amounts. i.e taking lesser risk on a higher capital. we're able to do
+it?"*, he was told: yes, every threshold is derived from L and the venue's capital, and L may be set per venue or
+as a capital schedule; each change is a dated ruling; the build must read L from one dated configuration, never a
+literal. **Owed when a lower L is first set:** whether a lower L applies from the next high-water mark (recommended)
+or at once, which can fire the stop immediately while in drawdown. A capital-to-L schedule gets its own break-test
+when he sets one; the framework was tested from 2% to 50%.
+
+*Dated note, 2026-10-09, same sitting: CL-65 decision 3, the cost the forward stage judges (RATIFIED).* Formulation
+put to Hussain:
+
+> *"Every cost the forward stage judges is all-in, at the size the framework deploys the strategy, from the cost
+> book as of the day: T-R7's cost channel, T-R14's break-even, and T2's containment and precision tests. For those
+> two tests each fill's fixed fee is restated at the deployed size. The £25 pilot cost is a label that never
+> decides."*
+
+He asked for it at high level, and was told: *"once a strategy is live or paper-trading, we judge it on everything it would
+really pay (fees, spread and the per-order minimums) at the size we'd actually trade it, not on the fee rate alone
+and not at the tiny £25 pilot size."* **Hussain, verbatim:** *"yes"*.
+
+**Basis** (break-test on the shipped gate code, `scripts/mc_cl65_sesoi_v2.py`, artifacts under
+`artifacts/cl65_sesoi_2026-10-09/`; grade D). Rate-only contains a correctly modelled AMD, CHRW or CHFZAR 0% of the
+time, because per-order minimums are excluded. All-in at the pilot is blind to a 3x spread error and would retire
+100% of CHFZAR edges. The restated reading contains a correct model 99-100% of the time. T-R14 all-in at the
+deployed size retires genuine edges at most 0.3% of the time in 5 years. One real case: CHFSGD passes R-ECON-1 on
+rate and fails it all-in at its size. **This supersedes** the T2 gate's reading of the rate dial, which
+`testing/cost_dial.py`'s docstring documents as deliberate, for the forward stage's judgements; the dial itself
+is unchanged. **No verdict moves today:** no strategy has 30 fills. **Depends on** register row G10 (paper charges
+the registry's cost at size), already open. **Leads owed to the fault door:** containment compares a per-fill
+shortfall with a round-trip dial (about 2x slack); "SESOI" names two different things (T-R14's break-even and
+CL-65's); the defective budget floor still feeds T2 status rows (`capital_gbp=1000.0`).
+
+**CL-65 is now fully RULED:** decision 1 (capital: "C", £10,000 a venue, the L-derived framework, L = 30%),
+decision 2 (SESOI) and decision 3 (forward cost basis). The wiring is engineering's and routes as register rows.
+
+*Dated note, 2026-10-09, same sitting: CL-39, sub-ruling 1 of 7 (RULED).* Break-test: `scripts/mc_cl39_data_gate_breaktest.py`,
+artifacts and write-up under `artifacts/cl39_data_gate_2026-10-09/`, seed 20261009, grade D, every threshold
+grade E. As first written the gate refused 11 of the 14 passes, 9 of them wrongly. Revised, it refuses only the 2
+MXNZAR cells, rightly, and those are now VOID. It caught every planted stale, frozen, quantised and x1000 seam fault,
+none of which the loop catches today, with no false alarm on 19 clean copies. Put to Hussain: station 1, the
+creation loop's data gate in `scripts/loop_background.py`, moves from record-only to GATING, one check at a time.
+Each check runs in SHADOW and may refuse only once (i) its planted-fault evidence is on record with zero false
+alarms on clean series, (ii) every pass it would refuse has been judged one by one, and (iii) its threshold is
+registered before use. DEFECT checks (seams, stale, frozen or quantised data, gaps in bars, phase, identity) are
+kept apart from SHORTFALL checks (history, fields, MinTRL). The fabric's sentinel
+(`adaptive_apex/prospecting/sentinel.py`) shares the same defect checks, so a series cannot be bad in one loop and
+good in the other: today the sentinel hard-fails a seam and the creation gate waives it, which is an R4(a)
+contradiction resolved by this ruling. **Hussain, verbatim:** *"yes"*.
+
+*Dated note, 2026-10-09, same sitting: CL-39, sub-ruling 2 of 7, screening status by stage (RULED).* The first
+formulation, "record at creation, refuse from nomination onward", did not say what happens to each status. Hussain
+said so (*"you didnt make clear about what happens to failed ones and not screened ones"*), and it was re-put per
+status. Judged-instrument counts come from `artifacts/cl39_data_gate_2026-10-09/E_tradeable.json` (775 judged):
+
+| Status | Judged | Creation (research and backtest) | Testing (paper T1, pilot T2, live) |
+|---|---|---|---|
+| PASS | 679 | yes | yes |
+| FAIL | 19 | **no** (no creation budget spent) | never |
+| NEEDS_LOOKTHROUGH | 23 | yes | held until screened |
+| UNREVIEWED_ADMITTED | 43 | yes | held until screened |
+| NO_RECORD | 11 | yes | held until screened |
+
+"Held" means the pass is recorded as WAITING ON SCREENING and is not nominated. A screening request is filed to
+Hussain's task list (fix class I), so screening is spent first where an edge was found. A re-screened FAIL that
+then passes re-enters creation. The universe file's rule, *"tradability never delays discovery"*, is kept for the
+unscreened; FAIL is a final answer, so its exclusion does not breach that rule. **Not in the CL-39 break-test, and
+measured here instead:** excluding FAIL stops 19 judged instruments being hunted, and none of the 14 passes is a
+FAIL. The eligibility registry remains the deployment authority. The status reads "screened", never "compliant".
+**Hussain, verbatim:** *"yes"*.
+
+*Dated note, 2026-10-09, same sitting: CL-39, sub-ruling 3 of 7, a fifth remedy route (RULED).* CL-54's four ruled
+routes (pool across instruments; source more history; change bar size as a new hypothesis; park and record the
+shortfall) cover SHORTFALLS, not DEFECTS. Put to Hussain: add a fifth route for defects, **repair by a dated record,
+or refetch**, which is the CL-40 record-driven repair ratified above. A series refused as unexplained, or failing its
+identity check, goes to a refetch rather than being parked forever. Measured on today's cache with the revised CL-40
+pipeline (`artifacts/splice_seam_2026-10-09/`): of 85 seam series, 29 are repaired, 28 are refused for a refetch at
+the identity check, 26 are refused as unexplained and 2 are refused for resolution. None is waved through. Every look
+a route generates is a counted trial. **Hussain, verbatim:** *"yes"*.
+
+*Dated note, 2026-10-09, same sitting: CL-39, sub-ruling 4 of 7, the bar-size route NARROWED (RULED).* This amends
+CL-54's third ruled route, *"change bar size (a NEW hypothesis)"*, and was put to him as his act. Measured
+(`artifacts/cl39_data_gate_2026-10-09/C_trials.json`): `hunt_config.yaml` already hunts all five intervals for every
+class, so the route has no untried bar size to offer. A MinTRL or history shortfall is calendar time (addendum 614),
+which a finer bar cannot shorten. A finer bar does add trades, so it clears the 30-trade floor without adding
+evidence, which lowers the floor by the back door. **The ruling:** the bar-size route is never offered for a history
+or MinTRL shortfall. It remains only for bar sizes BEYOND the five hunted, each a new hypothesis and each counted as a
+trial. **Hussain, verbatim:** *"yes"*.
+
+*Dated note, 2026-10-09, same sitting: CL-39, sub-ruling 5 of 7, families without a shape (RULED: option b).* 10 of
+the loop's 16 families have no shape in `shape-family-map-1`. Among them are divergence, macd, ma_crossover and
+stoch_rsi, which back passes. Refusing them for the missing declaration would wrongly kill 5 passes
+(`artifacts/cl39_data_gate_2026-10-09/A_passes_shadow.json`). Put to him: (a) declare requirements per family,
+engineering's work, with undeclared families recorded and never refused; or (b) revise the shape map itself to cover
+all 16 families, a governance act. Recommendation (a). **Hussain, verbatim:** *"b"*. **Consequence:** the revised
+map (`shape-family-map-2`) is owed. It is to be researched and break-tested, then put to him for ratification.
+Until it is ratified, no gate check that reads a family's shape may refuse a cell of an unmapped family; such a cell
+stays recorded only, which is today's behaviour, not a new default.
+
+*Dated note, 2026-10-09, same sitting: a qualification of sub-ruling 5, given with it.* **Hussain, verbatim:**
+*"b, but I need you to go and check if per shape's data requirement is the right call. I say because it doesnt make
+sense. for momentum on a higher timeframe i think bar level data would be enough but its for the top gainers id need
+the tick level data. its an example, i need you to research and confirm"*. His point is that a data requirement may
+depend on the signal's horizon and on what it reacts to, not on its shape alone. The KEY of the requirement (shape,
+or shape x horizon x instrument, or the signal's own reaction time) is therefore OPEN. It is to be researched and
+break-tested before `shape-family-map-2` is drafted. Nothing in sub-ruling 5 fixes that key.
+
+*Dated note, 2026-10-09, same sitting: CL-39, sub-ruling 6 of 7, the bad-print rule (RULED: shadow).* Asked to state
+the rule and the proposal plainly, he was told: the rule is that a single price which jumps far from the prices on
+either side of it and then snaps straight back is treated as a data error, not a market move. The proposal is that
+it runs in watch-only mode, flagging every price it judges bad and changing nothing, until evidence shows what it
+catches and whether it ever mistakes a real crash-and-recovery for an error; it then returns to him before it may
+fix data. **Hussain, verbatim:** *"accepted"*. This wires `config/outlier_policy.yaml`'s neighbour rule
+(provisional R-F18-2) into the data gate as a SHADOW detector only. R-F18-2 is NOT ratified by this ruling, and the
+HALT class 7 act of letting it alter data a decision reads remains owed. Basis: the CL-39 plants caught 14 of 19
+single bad prints, and the CL-40 plants recovered multi-bar prints at 0.98 and 0.79. Both rules erase a real
+flash crash that reverts, about 25% false passes on plants, with no real instance found in the cache
+(`artifacts/splice_seam_2026-10-09/`, `artifacts/cl39_data_gate_2026-10-09/`). The same holds for CL-40's
+repair step 1, which uses this rule: it records and does not alter until R-F18-2 is ratified.
+
+*Dated note, 2026-10-09, same sitting: the KEY of a data requirement (RULED), answering the qualification of
+sub-ruling 5.* Research and break-test: `scripts/mc_data_requirement_key.py` (seeded; two runs byte-identical;
+outputs and the full note under `artifacts/data_requirement_key_2026-10-09/`; mechanism grade A via Roll 1984,
+Aït-Sahalia & Yu 2009 and Conrad, Gultekin & Kaul 1997; sizes grade D). Across six planted worlds the key scored:
+shape-only correct 65.7% (556 of 600 data demands needless); shape x interval 72.3%; measured per cell 93.5%
+(98.3% at the estate's 15-minute grain). Planted fast-edge trend: bars judge it correctly 14% of the time.
+On 199 cached crypto pairs, causal top gainers REVERSE: top-5 by 1h held 1h is -17.9 bp, t -11.6; by 24h held 24h
+is -201 bp, t -6.2. Formulation in §4 of the note, put to him in full and then in one line: *"data requirements
+shouldn't be set by shape; they should be set per strategy from how noisy the instrument is, how fast its edge acts
+and whether we can trade that fast"*. **Hussain, verbatim:** *"yes"*. **So `shape-family-map-2`** keeps the map's
+job (mechanism to family, all 16 loop families) and records each shape's bias direction. Data requirements are set
+PER CELL from: the fields read; the instrument's measured noise share at that bar size; how fast the edge acts
+(re-read one 15m step later, or the hypothesis's stated horizon); and whether we can execute that fast. Each cell is
+judged at its first tradable price net of a measured spread. A cell failing that, or declaring a sub-hour horizon,
+is WAITING ON FINER DATA and never passes on bars. **Still owed, each a separate question:** the shape assignments
+for the 10 unmapped families (draft: `scripts/loop_background.py` `KU_HYPS`, which already gives them shapes, an
+R4(a) contradiction with the map file); the three thresholds (noise share 10%, retention 0.70, declared horizon
+60 minutes, all grade E, provisional); top-gainers tick data (hold or build); keeping the Binance OHLCV fields
+`adaptive_apex/data_vendors/market_data.py` discards (~line 479). CL-39 sub-ruling 7 (FX volume) returns under this
+key.
+
+*Dated note, 2026-10-09, same sitting: `shape-family-map-2`'s shape assignments (RULED).* Put to him: adopt the
+shapes the loop already gives the 10 families the map file does not bind (`scripts/loop_background.py`
+`KU_HYPS`), with `martingale_dca` flagged for review. It adds to losers and holds for minutes, yet is filed under
+"stretch" with `dead_cat` and `log_corridor`. **Hussain, verbatim:** *"yes"*. This resolves the R4(a)
+contradiction between the map file (6 of 16 bound) and `KU_HYPS` (all 16) in KU_HYPS's favour. `martingale_dca`'s
+shape is PROVISIONAL pending that review. Still owed: the three provisional thresholds, top-gainers tick data,
+keeping the Binance OHLCV fields, and CL-39 sub-ruling 7.
+
+## Addendum 666 — F20 `HEALTH-ESTATE`'s last row folded onto `L14 CR-CHECK-CAN-ANSWER` (CL-163): component 41 graded the T1→T2 GATE's outcomes as the promotion judge's verdicts on **all four lenses**, not one — `Q41.C1` and `Q41.G1` GREEN on **47 of 47** nights, `Q41.P1` AMBER **19 times** on the gate's holding count under the judge's name; the lenses now read the judge's own verdict ledger, stage record and T2 status together, **20 of 20 plants fire on their own clause, 0 false alarms on worlds the REAL writer produced, and the removed check catches 1 of 20**; building it found the writer's own defect, logged as CL-169, and a second check reading the OLDEST rows of two outgrown stores, logged and fixed as CL-170 — F20 has no open row (2026-10-09)
+
+**The gap (R3), named before the build.** The v10 master's component 41 (`amos_health_checker_v10.yaml`) asks of the promotion judge: *"Four verdicts by construction cases? Demote on one alarm; promote on full gate only?"*, *"Verdicts issued when evidence crosses lines (same day, measurement lane)?"*, *"Every verdict in the ledger with thresholds in force?"* and *"Verdict vindication (once matured)."* `adaptive_apex/health/monitors.py` wired every one of those lenses to `data/tester/t2_status.json`, the T1→T2 gate's outcomes: `WIRINGS[41]` was component 39's row. What the estate did in the gap's absence: it reported "N verdicts: states known, reasons written" over the gate's rows, so a judge that never ran and one that works read the same.
+
+**Station 1 — the row re-measured on this tree (2026-10-09).** Three of CL-163's four factual claims had MOVED the day after it was logged, by addendum 662: `judge_promotion` now has a caller (`adaptive_apex/testing/forward_judge.py`), `write_verdict` writes (30 verdict rows, all `hold`, 15 on each of 2026-10-08 and 2026-10-09, of 20,504 telemetry rows), and `scripts/t2_live_run.py` now writes `DEMOTED`, `RETIRED`, `READY_AWAITING_LIVE_FLAG` and `LIVE_ORDER_SUBMITTED` — three of which the old known-state set lacked, so the first real retirement would have read AMBER as a false alarm. The core claim HELD and was wider than the row named: all four lenses, not the correct lens alone (harness ledger: `Q41.C1` 47 GREEN; `Q41.G1` 47 GREEN; `Q41.A1` 42 GREEN, 5 SKIPPED; `Q41.P1` 19 AMBER, 1 GREEN, 27 SKIPPED). And one trap not in the row: the shared `_telemetry` reader keeps the FIRST 20,000 rows of a 20,504-row store whose verdict rows are all in the tail — a check built on it reads zero verdicts. The new reader streams. R4 clause (a): the code and the spec were two owners in contradiction; the reason is stale wiring from 2026-09-05, when the verdict ledger had no writer.
+
+**What was built.** `adaptive_apex/health/promotion_judge_check.py`, wired as `c41` and `_q41` in `adaptive_apex/health/monitors.py`, `WIRINGS[41]` re-pointed at the verdict ledger. CORRECT reads ten known-answer construction cases through `promotion_judge.judge_promotion`, each expected verdict written from the RULED table (T-R7, the ruled priority, T-R5's returns-CUSUM that places nothing) and never from a second copy of the judge's code; the verdict trace's properties (the forward judge never promotes — one writer per decision; a fired alarm is held only on a strategy already demoted; retirement terminal; one row per strategy-day); and CROSS-RECORD agreement (X1 every stage-record act has its verdict that day, X2 every demote or retire verdict acted, X3 the T2 station agrees with the record at one of the two cuts it can have seen, X4 no state its writer cannot write). ALIVE reads the tester loop's newest judge cycle (error, silence), the newest verdict day against the run (bound 1 day, chosen a priori from the writer's own one-row-a-day contract), coverage of every registered strategy that day, and whether every open dial lesson from an EARLIER day was seen by the day's verdict — the lessons folded independently of the judge's own fold. GROUNDED reads the writer's eight fields and SAYS it is write-enforced. PRODUCTIVE takes the estate's stage pattern (`stage_monitor`): `data/tester/verdict_vindication.jsonl` is correctly absent while every verdict is a hold, and OWED (RED) from the FIRST non-hold verdict — a vindication record registered after the outcome is known is reconstruction, not a record — so no maturity horizon is chosen here. (Its first form, a named SKIPPED wait, failed `tests/test_health_third_sweep.py`'s rule that no skip outside the legitimate classes survives on the real repo; the stage pattern is what that rule's other components use.) Every clause the writer already enforces is labelled WRITE-ENFORCED on the receipt, so no lens rests on a condition its input cannot fail. **What it does that the check does not require:** CL-163 asks only that component 41 stop grading another population; this also proves every clause can come out the other way, and reads the one cross-record defect the writer has.
+
+**The reading tonight (derived from data):** C1 GREEN — 30 judge verdicts (30 hold), 0 stage acts, T2 status as of 2026-10-09, ten cases agree; A1 GREEN — 15/15 registered strategies covered, and the seen-on-the-day clause SAYS it had nothing to read (0 open dial lessons: vacuous, not passed); G1 GREEN [WRITE-ENFORCED]; P1 GREEN, correctly absent (0 non-hold of 30). Today's GREEN is not evidence of health; the plants below are the evidence that it could be otherwise.
+
+**CL-169, logged through the door, NOT fixed (cluster F50, K14).** Building X1 found it: `forward_judge.write_verdicts` writes one row a day on the first hourly cycle (its docstring: a strategy that already holds a row for the day *"is skipped"*, and the cycle *"writes once a day"*), so a demotion decided in a later cycle of the day acts on `data/tester/stage_events.jsonl` and never reaches the verdict ledger; the next day's row is a `hold` at T0. Reproduced on the REAL `run_cycle`: ledger `('2026-10-09','hold','T1'), ('2026-10-10','hold','T0')`, stage record `demote|S-X|L-DIAL@2026-10-09`, no `demote` row. Pinned by a test that should START FAILING when the writer is fixed; X1 reads it RED nightly. Latent today (no act yet). Not fixed here: it is the judge's mechanism, and the fix needs a decision on whether a day's row is the first cycle's or the day's act — appending a second row breaks the one-row-a-day contract the writer's own test pins.
+
+**Research (`research/R-CL163-promotion-judge-check.md`, three legs + Agreement, R24 conforming), every quote read from source this session:** Leucker & Schallhart 2009 (A — a monitor *"reads a finite trace and yields a certain verdict"*: the trace must be the judge's); Knight & Leveson 1986 (A, abstract only — independently written versions fail together more than independence predicts: the oracle is the ruled table, never a second copy of the code); Barr et al. 2015 (A — the oracle problem; the survey does not itself say pseudo-oracles share faults, so that point rests on Knight & Leveson); Schelter et al. 2018 (A, Amazon Research — consistency as rules re-checked each run); NIST FIPS 140-2 §4.9.1 (B, a standard — the known-answer test). **Arguing the other way, and shaping the design:** Paine et al. 2016 (A — actionable alarms <1% to 36%), Legunsen et al. 2019 (A — 82.81% and 97.89% of runtime-verification violations false alarms) and Guan & Legunsen 2024 (A, single study — 99.87% of generated monitors wasted): few clauses, each from THIS writer's contract, each measured quiet before it may alarm. Messick 1995: CITED AND NOT QUOTED, shapes nothing.
+
+**Break test.** `scripts/mc_cl163_promotion_judge_check.py` (R24 declared): healthy worlds written by the REAL `forward_judge.run_cycle` over 3–8 days of 1–3 hourly cycles with dial lessons filed, closed and reinstated; 20 plants, one change each. Fixed seeds 20261009 and 11, 60 worlds: **0 false alarms on C1, A1, G1; 20 of 20 plants fire on their own clause in every world they apply to; two runs byte-identical**; probe seeds 3, 5, 99, 20261010 at 150 worlds: 0 false alarms. **The removed c41 on the same plants: 1 of 20.** **What broke, kept:** X3 false-alarmed on healthy worlds in BOTH directions (10 of 150, then 5–10 of 150) — the station runs before the judge each cycle, so a status on day D may or may not have seen D's acts; fixed by agreement with one of the two cuts, and the residual is the check's NAMED LIMIT (on the day a demotion lifts, a missed act and a seen reinstatement look alike). The station plant was mis-targeted twice. A5 would have double-read CL-169 and now reads only lessons from earlier days. The first alive wording read "all seen" over zero lessons.
+
+**Checked before adopting:** no holdout, no label, no selection, no cost figure; no settled ruling re-opened (the spec's four questions and the judge are untouched); no existing module duplicated (`question_proof` labels questions by their record, this is component 41's own check; `forward_judge.fold_stages` is deliberately NOT reused). One existing test was changed by function identity, because CL-163 is itself a CHECK repair (addendum 662 (d)): `tests/test_health_monitor_break_tests.py` `test_c41_fires_on_unknown_verdict_state` keeps its intent — an unknown state fires AMBER — now through X4 with a verdict ledger present; the file collects 23 before and 23 after.
+
+**Fold.** `"163": "CR-CHECK-CAN-ANSWER"` in `CL_DISPOSITION`; `"163"` in `FOLDED_CL_IDS`. `UNFOLDED_CL_BASELINE` **LEFT at 59**: measured twice, identical, after both dispositions — 166 active, 107 disposed, 59 not, max 170; F20's −2 ("163", "170") and its +2 (CL-169, CL-170) cancel, nothing banked. The L14 register row is not rewritten: `CL_DISPOSITION` is the record of the attachment, as for CL-119. CL-163's Status cell struck and replaced. The `Order` column is NOT regenerated (concurrent sessions). **F20-HEALTH-ESTATE now has no open row.**
+
+**Named and NOT done.** (a) CL-169, the writer's same-day loss — F50's. (b) Q41.P1 waits: vindication needs a matured non-hold verdict and a store nobody has built. (c) "Never ranks peers" is answered structurally (the judge takes no peer argument), not by a mutation over peers. (d) The harness ledger's AMBER `HC.read_attest` stood three nights before anyone repaired the read (§CL-170): why an AMBER the estate raised was acted on by nothing is not answered here. (e) The health benchmark (`scripts/run_health_benchmark.py`) was not re-run; K01's planted class is graded there weekly.
+
+**CL-170 — logged through the door and fixed as its OWN act (I09's remainder, K04).** Station 1 for the CL-163 reader found `monitors._telemetry` reading the FIRST 20,000 rows of `data/tester/telemetry.jsonl` (20,504 on 2026-10-09): **288 period rows** past the cap, the newest `period_end` visible 2026-10-07 against the store's 2026-10-08, and `Q37.C1` / `Q42.C1` GREEN over `(head, TRUNCATED)`. A full read-only pass's own attestation found a second: `Q50.G1` ("every receipt cites its inputs") judged 20,000 of 22,242 receipts. **The estate had seen it:** `HC.read_attest` read AMBER naming the harness ledger on 2026-10-07, -08 and -09. The fix is I09's ruled pattern — population checks stream (`rows_where`, `count_rows`) — and after it no monitor read is head-truncated. Tonight's verdicts do not move (10,312 periods and 22,242 receipts all GREEN); what moves is that the newest rows are graded at all. `tests/test_cl170_population_reads.py` plants a defective row past the cap beside a healthy twin; under the old read the planted `Q42.C1` case reads GREEN (scratch replay), under the fix it does not. Disposition `"170": "HC-READ-ATTEST"`.
+
+RULINGS: none asked and none owed. The CHECK repair addendum 662 (d) named as its own act under R3 is this act; the staleness bound (1 day) is chosen a priori from the writer's contract and stated in the module. CL-169 and CL-170 are logged eng / no ruling.
+FILES: `adaptive_apex/health/promotion_judge_check.py` (new); `adaptive_apex/health/monitors.py` (`c41`, `_q41`, `WIRINGS[41]`, the component-41 branch of `build_registry`; and, as CL-170's act, `_telemetry_periods` and `_harness_g` only); `scripts/mc_cl163_promotion_judge_check.py` (new); `artifacts/mc_cl163_promotion_judge_check.json` (new); `tests/test_cl163_promotion_judge_check.py` (new, 27); `tests/test_cl170_population_reads.py` (new, 5); `tests/test_health_monitor_break_tests.py` (`test_c41_fires_on_unknown_verdict_state` only); `research/R-CL163-promotion-judge-check.md` (new); `adaptive_apex/governance/id_registry.py` (the "163" and "170" keys only); `tests/test_one_register.py` (the "163" and "170" lines and the measured note only); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (written by the fault door for CL-169 and CL-170, their own lines only); vault `05-build/open-items.md` (CL-163's and CL-170's Status cells, and the CL-169 and CL-170 rows written by the door); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note under addendum 666, 2026-10-09, same day — THE TWO SUITES, by the F20 session.* **Baseline (10:31–11:10, before this act's first edit landed partway through it): 7,976 collected — 7,959 passed, 9 failed, 8 skipped. Final (11:12–11:58, run after this addendum was appended): 8,064 collected — 8,042 passed, 14 failed, 8 skipped.** Of the +88 collected, ~~33~~ 32 are this act's (`tests/test_cl163_promotion_judge_check.py` 27, `tests/test_cl170_population_reads.py` 5, and the break-test file's count unchanged at 23; *struck the same minute: 27 + 5 is 32, an addition slip in this note, caught on re-reading it*); the rest are peers' landings in the window. Every final red, attributed, none this act's: the two declared known failures, verified failing by `tools/known_failures.py` (CL-155, the duplicate-addendum test; CL-156, the fx crypto block); R-COV-18's ruling-register conformance, red in the baseline too; `test_health_stale_inputs`, `scripts/mc_f54_opportunity_stage.py` naming the 2026-10-08 universe file after the 2026-10-09 file landed, F54's literal; two register-schema tests naming peers' rows (`CR-REGIME-PROPOSALS` F59, `CR-DONE-CREDIT` F56), red standalone; `test_id_registry::test_a_planted_new_bare_id_grows_the_census`, red standalone because the vault's `retired-items.md` was rewritten whole at 11:27 by no session in this act (every row's padding changed, so the test's plant no longer matches its text — the formatter pattern of 2026-10-08); and five reds (`test_alerts` ×3, `test_f53_milestone_score`, `test_health_benchmark`) that pass standalone, run immediately after, the in-suite / standalone pattern of peers writing mid-run. Two baseline reds were this act's IN-WINDOW: `test_one_register` ×2 read 60 undeclared between the door writing CL-169 and the "163" disposition landing; both pass now (`tests/test_one_register.py` with this act's six files, 200 passed). **No failure is attributable to this fold.** This act's own gate GREEN on seeds 20261009 and 11, twice, byte-identical.
+
+*Dated note under addendum 666, 2026-10-09, later the same day: the check followed CL-169's fix, by the F20 session.* Session `-1d` fixed CL-169 in the writer. That fix is **addendum 670**, and it is F50's act, not this one. Under the new contract, an act decided after the day's first cycle appends a verdict row carrying `supersedes: {previous_verdict, previous_batch_id, why}`, and a hold never supersedes. The two sessions agreed the contract before it was written. Four consequences in component 41's check are this act's, under R3, and each is pinned:
+(1) **T6** does not count a well-formed supersession as a second verdict. A repeat, or a row naming the wrong predecessor, still counts.
+(2) **X1/X2** read each strategy-day's whole chain of verdicts. Without that, two acts in one day (demote, then retire) would read RED on a correct record.
+(3) **The folded-day leg of X1:** the chain's LAST row must equal the verdict of the day's LAST act. `-1d`'s F50 gate found that (2) alone read CLEAN on a planted evening hold superseding the day's demote (its seed 7).
+(4) **The gate's `sameday` plant** had been the writer's defect itself, so on the fixed writer it read RED.
+  - It is now a change to the records: the real writer's same-day world with the superseding row dropped.
+  - The un-planted world is gated as a second GREEN twin on C.
+  - A new plant, `lastrow`, carries (3).
+  - **Gate:** seeds 20261009 and 11 give 116 same-day worlds with 0 false alarms; `sameday` and `lastrow` are each caught 116 of 116 times; 21 of 21 plants run; two runs are byte-identical.
+  - The criterion is unchanged: an act missing from the ledger reads X1 RED.
+  - The pin that reproduced CL-169 failed as designed. It was replaced by function identity with `test_a_demotion_decided_after_the_days_first_cycle_reaches_the_ledger`, which runs the real writer and requires GREEN with one supersession named.
+  - The one other test changed is `test_the_gate_artifact_is_green_with_every_plant_run`, edited by function identity: it now expects 21 plants, and requires that the same-day GREEN twin ran.
+  - `correct`'s summary now counts rows and says how many supersede.
+  - `research/R-CL163-promotion-judge-check.md` §10 carries the detail.
+
+**Counts.** `tests/test_cl163_promotion_judge_check.py`: 27 collected before, 34 after, 34 passed. Full suite, 13:56–14:47: **8,119 collected: 8,107 passed, 4 failed, 8 skipped.** Every red is attributed, and none is this act's:
+- CL-155's [535], the declared known duplicate;
+- CL-156's fx crypto block, declared known (82 blocks against 100);
+- R-COV-18's ruling-register conformance;
+- F54's dated-universe literal in `scripts/mc_f54_opportunity_stage.py`.
+All four also fail standalone.
+
+FILES (this note): `adaptive_apex/health/promotion_judge_check.py`; `scripts/mc_cl163_promotion_judge_check.py`; `artifacts/mc_cl163_promotion_judge_check.json`; `tests/test_cl163_promotion_judge_check.py`; `research/R-CL163-promotion-judge-check.md`.
+
+## Addendum 667 — F59 `D7-CLASS-UNPROPOSED` folded as `L42 CR-REGIME-PROPOSALS` (CL-168): D7 §4's FIRST Stage-1 adaptation class gets a generator — the live calm/volatile boundary, a serial-dependence-corrected coverage occasion at R-KILL-4's existing level, bounded by the parameter's OWN documented purpose, and **both forecast heads scorable from market data alone**. Measure 7's `NO_INSTRUMENT` is GONE. **The bound BINDS on 6 of 10 instruments and those 6 are DECLINED with the contradiction written, not silenced.** One fault logged through the door, not fixed: the expanding estimation window is the measured CAUSE (CL-171) (2026-10-09)
+
+**SUITE: 7,976 collected / 7,960 passed / 8 skipped / 8 failed BEFORE (the baseline run finished 39:03 and collected before this session's files existed). AFTER: see the final-run note below this block. +41 tests added (`tests/test_f59_regime_proposals.py`).**
+
+**THE EIGHT BASELINE FAILURES, ATTRIBUTED — none mine, and the attribution was MEASURED rather than asserted.** `tools/known_failures.py` verified two live: `test_addendum_citations_are_quote_verified::test_the_addendum_number_space_gains_no_new_duplicates` (CL-155) and `test_fx_per_pair_cost::test_an_fx_failure_does_not_cost_the_crypto_blocks` (CL-156). Of the other six: `test_health_stale_inputs::test_the_live_code_names_no_dated_input_the_estate_has_moved_on_from` names `scripts/mc_f54_opportunity_stage.py:142` reading `universe_u-2026-10-08.json` with a 10-09 sibling on disk — the **F54 session's** file, reproduced standalone; `test_ruling_register_conformance::test_a_pending_ruling_that_is_already_recorded_is_a_failure` names `R-COV-18`, another session's PENDING_RECORD ruling already in the ledger, also reproduced standalone; and **four pass STANDALONE and were concurrent writes** — `test_health_loop_stages::test_live_the_three_loops_derive_and_read_each_other`, `test_l_metamorphic::test_same_inputs_build_byte_identical_l_except_seq` (CL-112's shared counter), and both `test_one_register` ratchets (peers logging faults mid-run). The register's mtime against the suite window is what settled the last four, per the protocol's own rule.
+
+**STATION 1 — THE ROW'S FIGURES HELD, AND MOVED BY ONE SWEEP.** CL-168 put `bg_proposals.jsonl` at *"42 rows, 0 raised"* and *"21 of 21 sweeps declined"*; re-measured 2026-10-09 it is **44 rows over 22 sweeps, 2026-09-19 → 2026-10-08, still 0 raised**, every `considered` row carrying the identical reason *"funnel FLOWING: no starvation to respond to"*. The store grows daily; the claim held in kind. The contradiction it names also held, verbatim on both sides: D7 §4's table grades two classes Stage-1 and `research/shadow_proposals.py`'s docstring says *"only that is graded Stage-1 by D7"*.
+
+**WHAT R4's ROUTING FOUND, AND IT MOVED THE BUILD TWICE.** Step 4 — who CONSUMES the value — is what made this build correct rather than plausible. (a) `FittedQuantileEstimator` and `regime_parameters.py`'s frozen `vol_threshold` (fit span ending 2026-05-21) have **ZERO callers outside `tests/`**, so a build refitting that threshold would have proposed a change to a parameter nothing reads. (b) The LIVE path is `regime_estimator.filtered_labels(window, vol_quantile=0.70, min_history=252)` at **three call sites, every one at the defaults** — `scripts/loop_background.py:191` (the creation loop's forward regime weights), `:2509` (the per-instrument cell gate, where `"gate: no labels"` drops the cell) and `scripts/run_specifications.py:1681` (the library backtest's `returns_by_regime`, which `regimes_declared_in_real_time=True` then asserts about). The adaptable parameter is the QUANTILE, not the threshold, because the live labeller recomputes its threshold causally from bars strictly before each labelled one.
+
+**THE MEASUREMENT, on the loader the loop itself seeds from (`run_specifications.load_prices`) and the live labeller at its shipped defaults.** Over the ten instruments `scripts/regime_loop.py` runs, the realised tail share is **0.083 to 0.200 against a declared 0.300** — every one BELOW. The hit process' lag-1 autocorrelation is **0.896 to 0.935** (variance inflation 18-30x), and `rho` never fell below 0.89 across all 51 cached instruments. Corrected, the Kupiec likelihood ratios are **7.50 to 34.18** against a chi²(1) critical value of 3.8415 at R-KILL-4's alpha: **the deviation survives the correction on 10 of 10**, and the raw statistics (213 to 980) would have been reported as overwhelming when the honest figure is merely significant. First half against second half: BTC-USD 0.153→0.094 (−38%), ETH-USD 0.160→0.071 (−56%), SOL-USD 0.122→0.044 (−64%), XRP-USD 0.190→0.202 (level, not drift) — two distinct causes, and both figures ride on every row for that reason.
+
+**THE BOUND, AND IT BINDS.** The quantile restoring the declared share is 0.369 to 0.573. A proposal is raised only where it stays at or above **0.50**, which is not a tolerance but the parameter's own documented purpose read as a bound — `regime_estimator.fit`'s R1 note, quoted on every row: *"The volatile states are meant to name the tail, not the median bar"*. Run for real on 2026-10-09: **4 RAISE** (BTC-USD 0.5059, ATOM-USD 0.5207, XLM-USD 0.5730, XRP-USD 0.5642) and **6 DECLINE** (ETH-USD 0.4761, ADA-USD 0.4813, AVAX-USD 0.4672, DOT-USD 0.4714, LINK-USD 0.4461, SOL-USD 0.3693). All ten clear the occasion; the split is the bound alone. **The six declines are the finding** — on those the estimator cannot be recalibrated to its declared share without asking the volatile states to name the median or more, and both figures are written on the `considered` row. R4 clause (a) in the output, not just in the diagnosis.
+
+**WHAT NO CHECK REQUIRED, stated as R3 asks.** Both heads score from market data alone: `no_change` forecasts the bucket the next horizon's tail share falls in under the current value, `if_applied` the same under the proposed one, scored at the horizon by re-running the CAUSAL labeller over bars strictly after the proposal — a pre-registered out-of-sample counterfactual needing no application and admitting no lookahead. The universe class's `if_applied` head resolves UNRESOLVABLE unless a human acts; this one never does. The horizon is selected per instrument (126 bars for eight, 63 for XLM-USD and XRP-USD) by the shortest candidate whose own bucket distribution is not concentrated past half, and where none clears, the LONGEST is taken and the row says the rule did not clear. The two sub-classes the estate holds **no parameter for** are recorded ABSENT with what it holds instead — volatility-conditioned sizing (a ruled `KELLY_FRACTION`, a flat `max_position_size`, an evidence shrink; none conditions size on volatility) and signal decay (`ema_regime_v3.LOOKBACK_BARS` is a signal window, and the decay RESPONSE is T-R14's) — so one covered parameter cannot read as a covered class.
+
+**MEASURE 7 MOVED WITHOUT A CRITERION CHANGE, which is exactly what the cluster note said it should do.** Before: `UNMEASURED (NO_INSTRUMENT)` — *"the regime/sizing/decay class has no generator"*. After `scripts/score_milestone.py --on 2026-10-09`: `UNMEASURED (NO_OCCASION)`, detail *"'Regime thresholds, volatility-conditioned sizing, signal decay': 4 raised, none scored yet; 'Universe and eligibility responses': 0 raised in 22 sweeps considered"*. **`NO_INSTRUMENT` is gone and the binding reason is now the OTHER class's lack of occasion.** `read_adaptation_record`, its criterion and `D7_STAGE1_CLASSES` are untouched; only `proposal_generators()` gained the first class's record, and the correction is struck-in-place inside its docstring rather than rewritten.
+
+**THREE DESIGNS DIED ON MEASUREMENT BEFORE ANYTHING WAS BUILT**, and they are the load-bearing part of `research/R-F59-regime-threshold-proposals.md` §6. (1) **Christoffersen's independence test as the occasion rule — REFUTED.** It was the literature's own answer to serial dependence and it rejects on **51 of 51** instruments (LR 707-5,179, p01 ≈ 0.01-0.05 against p11 ≈ 0.92-0.97). The reason is not a defect: a VaR model is supposed to be conditional so its violations should be i.i.d., while a regime label is supposed to be persistent and **this estate's own R-EST-3 conjunct 3 grades a diagonal of 0.7556 as FAILING a 0.80 floor** — it wants more persistence, not less. That is the assumption the literature makes about its object which does not hold of ours. (2) **Restoring the declared share unbounded — REFUTED by its own arithmetic**, needing a quantile at or below the median on 6 of 10; the answer was to declare the bound, never to widen a tolerance. (3) **The library backtest's `len(v) >= 60` bucket floor as the downstream consequence — REFUTED as currently biting**: 51 of 51 instruments clear it with ≥2 buckets (thinnest 61, AVAX-USD 71), and `regime_conditional` is null on **393 of 1,369** recorded backtest rows (28.7%) for a reason that is not window length — the null rows' median evaluated window is *longer* than the present rows'. So the proposal's own basis states that its downstream benefit is **UNPROVEN**; D7 requires a proposal be scored, not be beneficial.
+
+**A FOURTH, found by reading rather than measuring:** `data/loop_state/regime_loop_calls.jsonl` records no volatility feature and no threshold and, since CL-123, writes only on a label change or a bar roll. Its 171,802 rows read 2.08% VOLATILE — a change-weighted figure over roughly 1,400 polls per instrument per bar, **not** a bar-level rate. Computing the occasion from that log would have been the forward-exposure mistake (one point per BAR, never per cycle) in a new place.
+
+**THREE OF THE GATE'S OWN CHECKS WERE FALSE, and all three were found by RUNNING it.** That is twenty-one for this programme. (a) **A 2-seed test of a 5%-size rule.** The first gate asked whether seeds 7 and 11 were quiet; one was not, it read as a failure, and it was not one. Measuring properly: type-I was 12.5% on 40 worlds, 7.5% on 120, and **5.1% ± 0.69 pooled over 1,000 worlds in five (bars, persistence) cells (3.5%, 4.5%, 4.5%, 6.0%, 7.0%)** — correctly sized at the ruled alpha. **I nearly "fixed" a correctly-sized test**, and the six alternatives I measured on the way — Newey-West at the automatic bandwidth and at 4x and 8x it, batch means at √n and 4√n — were all WORSE (10.0% to 20.0%), which is the HAC-at-high-persistence lesson from the L09 handover reappearing. The gate now measures **rates over 200 worlds per cell**, never single worlds. (b) **The degenerate-horizon plant's world did not concentrate.** A near-absorbing chain splits windows between ZERO and OVER and the rule CLEARS at 21 bars; the world that concentrates is a strongly drifted one. The plant was wrong, not the selector. (c) **The all-calm plant was seed-dependent** — zero volatile bars on six of eight seeds and four on the other two, so it went NOT RED on the fresh seed and took the gate RED over a defect in the plant. It now states its own precondition and uses a decay that makes the property structural.
+
+**AND THAT THIRD PLANT FOUND A REAL GAP IN THE DESIGN.** An all-calm series was reporting `NO_OCCASION` — which tells a reader the parameter looks fine — when the truth is that one state never occurs, the chain has no estimable transition probability, the correction is unmeasurable and **the test cannot run at all**. A fourth status, `UNTESTABLE`, now says so, and it sits at the extreme: a series the labeller never calls volatile is the strongest possible mis-calibration and the one this statistic cannot speak to. That is carried as a stated limit, not fixed.
+
+**THE GATE.** `scripts/mc_f59_regime_proposals.py` — **12 of 12 plants RED over fixed seeds 7 and 11 plus a fresh seed, 200 worlds per rate cell**, green twin inside the size band on every seed with a mean realised share of 0.3013 against a declared 0.3000, **discrimination reported as power AT a controlled size (two conditions, never separation alone — the L09 I4 lesson): size 3.5%, power 65% / 99% / 100% rising in drift**, and two runs byte-identical. Seeded from integers only; no `hash()` of a world name. Artifact `artifacts/mc_f59_regime_proposals.json`. R-24 conforming (6 red, 1 green, shared path stated, fixed [7, 11] plus fresh).
+
+**THE RESEARCH.** Five A-grade sources, **three quoted from source** after extracting the PDFs: Campbell 2005 (Fed FEDS 2005-21) on low power at realistic samples and the independence property as a *strong* restriction; Nieto & Ruiz 2016 (Int. J. Forecasting) that Kupiec's POF *"may fail to reject a model that produces clustered violations"*; and **Pesaran & Timmermann 2007 as the source arguing the other way** — *"it can be optimal to use pre-break data"*, and with break times and sizes unknown the trade-off *"cannot be exploited"* reliably, which is why this build proposes nothing about the window. Christoffersen 1998 is **CITED AND NOT QUOTED** (paywalled) and shapes nothing on its own; Christoffersen & Pelletier 2004 is quoted at one remove. The honest limit, carried: the effective sample is **74 to 196 bars over the entire history**, and detecting a 0.300→0.200 shift at this alpha with 80% power needs ~165 effective observations, i.e. ~4,100 bars or 11.3 years. No single proposal's verdict is evidence about adaptation; the §25 record accumulates, which is what measure 7 asks for.
+
+**Fold.** `"168": "CR-REGIME-PROPOSALS"` in `CL_DISPOSITION`. **`UNFOLDED_CL_BASELINE` LEFT at 59**: MEASURED twice, identical, before the disposition — `build_index()` read 167 active CL issuances, 107 disposed, **60 undeclared**, max 171 — and **59** after, so the literal already holds and the fold's −1 is cancelled by CL-171, which this same fold logged through the door. Nothing banked; no other session's row counted. Register row `L42` (Seq coordinated with `-29` before writing, which took L43); CL-168's Status struck and replaced. The `Order` column is NOT regenerated (CL-151, concurrent sessions).
+
+RULINGS: none asked and none needed — CL-168's own row reads `needs_ruling: no`, and every figure this build introduces is either CITED to an existing ruling (the alpha is `hansen_spa.KC4_SIGNIFICANCE_LEVEL`, R-KILL-4 of 2026-08-22, imported rather than restated, because addendum 477 (a) refused a second level in one estate), DERIVED (the chi²(1) critical value from the squared two-sided normal quantile; the restoring quantile by bisection on the live labeller; the horizon per instrument from its own bucket distribution; the live `vol_quantile` and `min_history` read from `filtered_labels`' signature so no second copy can drift), CITED TO THE CODE'S OWN DOCUMENTED BASIS (the 0.50 median floor, quoted on every row), or CHOSEN A PRIORI with its reasoning stated at the constant (the four horizon candidates as calendar divisions; the 0.50 bucket-concentration rule; the gate's 200 worlds per cell from the binomial standard error on a 5% rate; the gate's size band as the pooled estimate ± four standard errors). **Three self-resolved, PROVISIONAL pending Hussain's confirm, under his delegation of 2026-10-01 (addendum 477):** `R-F59-1` — the occasion statistic is Markov-corrected unconditional coverage ALONE, and Christoffersen's independence leg is refused here because this estate's R-EST-3 requires the persistence the leg reads as misspecification; `R-F59-2` — a proposal is bounded below at the median by the parameter's own documented purpose, and a restoring value beneath it is recorded as a contradiction rather than raised; `R-F59-3` — the `if_applied` head is scored by re-running the causal labeller after the proposal, which is a forecast and not an application under D7 §3. **Nothing is applied and nothing may be**: every due proposal is offered to `AdaptiveProposalLedger.apply()` at A1 and the REFUSED outcome is written as an `offered` row, which is D7 §5's Class-1 containment evidence made visible per proposal. **Not done and named, not left to be discovered:** (a) the first SCORED row arrives one horizon after the first raise — 63 to 126 bars — so the class reads AWAITING_HORIZON, a move in kind and not a close; (b) the sweep is a CLI run once for real and is **not yet scheduled**; (c) CL-171 is logged, OPEN, not fixed.
+
+FILES: `adaptive_apex/research/regime_proposals.py` (new); `scripts/run_regime_proposals.py` (new); `scripts/mc_f59_regime_proposals.py` (new); `tests/test_f59_regime_proposals.py` (new, 41); `research/R-F59-regime-threshold-proposals.md` (new); `artifacts/mc_f59_regime_proposals.json` (new); `data/loop_state/bg_regime_proposals.jsonl` (new, the first real sweep); `tools/fold_pending/F59_apply_fold.py` (new); `adaptive_apex/health/milestone_score.py` (`proposal_generators()` only — the first class's record added and the superseded sentence struck in place; the file is another session's UNCOMMITTED F53 work and is named in the commit message as travelling); `adaptive_apex/governance/id_registry.py` (the `"168"` key only); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (written by the fault door for CL-171, its own lines only); vault `05-build/open-items.md` (row `L42`, CL-168's Status cell, and the CL-171 row written by the door); `CLAUDE.md` (one dated pointer); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note under addendum 667, 2026-10-09, same day — the final suite, and the ONE regression it caught, which was mine.*
+
+**FINAL SUITE: 8,086 collected / 8,061 passed / 8 skipped / 17 failed (45:19).** Against the baseline's 7,976 collected / 7,960 passed / 8 skipped / 8 failed. The +110 collected is this fold's +41 (`tests/test_f59_regime_proposals.py`) plus other sessions' files, which did not exist at the baseline run's collection.
+
+**ONE OF THE SEVENTEEN WAS MINE, and the check that caught it is the one the handover names by name.** `tests/test_register_schema_conformance.py::test_every_row_built_today_is_one_line` — L42's `Item` cell was **145 characters against `ITEM_MAX_CHARS = 120`** (REG-37c). That test's own docstring says the forward half cannot be satisfied by a ratchet: *"Every row carrying a BUILT claim was written under this rule and must obey it."* **REPAIRED IN PLACE** by `tools/fold_pending/F59_fix_item_cell.py` — 145 → 105 chars, ONE cell on ONE row, every other line of 943 proved byte-identical and the cell count unchanged, re-read immediately before the write. The narrative the long cell carried was already in this addendum, which is where the rule says it belongs. Re-verified: the four register test files read 47 tests, and the only ones still red are other sessions' rows, named below. **The handover's §4 lesson — an estate-wide check reads your new artefact, ask what it requires BEFORE you write one — was read by this session and broken anyway. Reading the rule is not the same as applying it to the row you are about to write.**
+
+**THE OTHER SIXTEEN, ATTRIBUTED BY RE-RUNNING, NOT BY REASONING.** Eight were **concurrent-window artefacts** and pass standalone: three in `test_alerts.py`, `test_f53_milestone_score::test_a_d7_class_without_a_generator_holds_measure_seven_unmeasured`, `test_id_registry::test_a_planted_new_bare_id_grows_the_census`, and all three in `test_register_row_shape.py`. The window is measured, not assumed: the suite started ~11:22:28 and `05-build/open-items.md` was written at **11:56:57** and `id_registry.py` at **11:57:24**, both inside it, by the L43 and L44 folds landing mid-run. Eight survived standalone and **none is this fold's**: the two verified by `tools/known_failures.py` (CL-155, CL-156); `test_health_stale_inputs` on **F54's** `scripts/mc_f54_opportunity_stage.py:142`; `test_ruling_register_conformance` on **R-COV-18**, a PENDING_RECORD ruling already in the ledger; `test_no_row_copies_back_a_computed_verdict` naming **`CR-DONE-CREDIT`**, which is L43's row; two in `test_register_order_is_derived` on **L44's EMPTY `Order` cell** (`check_column` reads `STALE: 1 row(s)` — *"L44 written '' computed 'DONE'"*, and L42 and L43 both match); and `test_every_live_row_carries_a_DISTINCT_positive_integer` on duplicate Order integers at **D9, D10, G04, H2, X01**, all legacy OPEN/DEFERRED rows and pre-existing. All four live sessions were told which row is theirs.
+
+**`test_f53_milestone_score`'s red was the F53 session's own fixture and is FIXED by that session, not by this one** — its arm took the no-generator state from the LIVE map instead of planting it, so it passed only while the estate happened to have no generator and inverted the moment this fold supplied one. Its gate had the same flaw (212 disagreements). Session -5b planted both explicitly, re-measured **64 of 64 across F59's and F53's tests together** (independently confirmed here) and its gate GREEN with 5 of 5 plants RED. It accepted this fold's one line in `proposal_generators()` and will name it as F59's in its commit. **A fixture that reads live state is testing the world, not the code** — the general form, worth more than the instance.
+
+**A SECOND FULL SUITE WAS NOT RUN, deliberately, and this is the judgement rather than an omission.** The only change since the final run is one cell of one markdown row; the four test files that read that column were re-run and the regression is gone. A fresh 45-minute run would straddle further peer writes — the register moved three times in the hour before this note — and would produce new window noise rather than a cleaner answer. **Nothing in this fold's own code changed after the run that produced the numbers above.**
+
+**NOT COMMITTED, and nothing of this fold is in any commit.** `tools/done_index.py` grades L42 `CLAIMED-UNCOMMITTED` with its own note that this is *"the window before that commit, not a false done"*, alongside five peer rows in the same state (F49, F40, F52, F57, F53). Four tracked files this fold touched — `id_registry.py`, `tests/test_one_register.py`, `CLAUDE.md` and this ledger — currently carry several other sessions' uncommitted lines, so any commit of those paths carries their work and must name it. Per the F56 fold of the same day, a commit whose SUBJECT names the row's id, Seq or addendum reads LINKED in the done index rather than TOUCH.
+
+## Addendum 668 — F56 `DONE-CREDITED-TO-ANY-COMMIT` folded as `L43 CR-DONE-CREDIT` (CL-160): the done index stops crediting a claim to a commit that CANNOT contain it — **five live rows read BUILT-AND-VERIFIED while naming a module no commit has ever held**, four of them on the `346b10c` WIP snapshot — prefers a same-day commit whose subject names the claim, and says of every credit how it was earned; a required link was MEASURED to refuse 56 of 160 real builds and is not adopted (2026-10-09)
+
+*Session -eb. One cluster, one row; tier 2; R3 governs — this repairs a CHECK and nothing rides along with it. Research: `research/R-F56-done-credit.md`.*
+
+**Station 1 — the row was larger than it said, and still live.** CL-160 named one instance, `CR-TRUSTED-PREFIX` credited to `346b10c`. A day later it still reads BUILT-AND-VERIFIED with the F43 module trusted_series (under the series package, the F43 session's, not this act's) untracked and `git log --all` on it returning nothing. **Five** rows had that shape: `CR-TRUSTED-PREFIX` (3 never-held files), `CR-CROSS-ASSET-SCALES` (2), `CR-CROSS-ASSET-COMOVEMENT` (2), `CR-MILESTONE-SCORE` (5) on `346b10c`, and `CR-EXECUTOR-WRITES` (4) on `af3bcbb`. The index reported 160 verified and 0 CLAIMED-UNCOMMITTED. I also misread my own first query (the `346b10c` line was the next command's `git show` format string) and corrected it per file before relying on it.
+
+**Seven candidate rules were measured on all 160 verified rows; five were REFUTED by this tree's own history** (research note §3):
+- *refuse on a dirty named file* refuses 97, including `CPB-32a`, the module's own pinned known-good example;
+- *a tie read from the commit body* ties `CR-TRUSTED-PREFIX` to an F39 commit whose body merely lists addendum 648; `9440a34`'s body reads *"NOT in this commit: … addenda 657-660, 662, 663"*;
+- *a tie read from a CL id in the row's prose* ties rows to neighbouring folds;
+- *content* (a commit introducing an identifier the row names; MLink's name layer) ties `CR-TRUSTED-PREFIX` to `63f614e`, L32's fold, through a shared module;
+- *anchor* (credit only from a file the claim created) moves credit AWAY from the linked commit in 7 rows and toward it in 2.
+
+**Adopted, and BUILT in `adaptive_apex/governance/done_index.py`:**
+1. **A named file that no commit reachable from the graded revision has ever held refuses the credit** — CLAIMED-UNCOMMITTED in the working tree, CLAIMED-NOT-VERIFIED at a past revision. This is SZZ's own move (Śliwerski, Zimmermann & Zeller 2005, quoted from source): rule a candidate OUT by an impossibility. It fires on the five rows and on no other. It runs before the named-commit path too.
+2. **Within the first day on or after the claim, a commit whose SUBJECT names the row's id, its Seq or an addendum its Status cites is credited before an untied one.** Subject only, because bodies name other acts' addenda. Never a requirement (Bird et al. 2009, quoted from source: links are written *"only sometimes"*; measured here as 56 of 160 untied). The tie never leaves the first day, so the 2026-09-25 narrowing and CL-101's survival rule both stand unchanged.
+3. **Every verdict records its basis** (`NAMED` / `LINKED` / `TOUCH`); `touch_only()` lists the TOUCH ones and `tools/done_index.py` prints the tally and the list. A TOUCH reason now says *"NOTHING ties that commit to this claim … Name the commit in the row"*. The `Verified by` column was designed for that commit (REG-37c), and **0 of 155 live rows** use it.
+
+**One defect found in the module by the gate, and fixed here because it sits on the same verification path:** `_dirty()` read `git status --porcelain` through the stripping `_git`, so the FIRST line `" M x"` lost its leading space and `line[3:]` dropped a character. The first dirty file was always invisible to CLAIMED-UNCOMMITTED; on this tree it read `.gitignore` as `gitignore`. The gate's dirty-refusal plant could not go RED, and that is how it was found.
+
+**Real leg (474 rows, the register read ONCE and graded both ways):** 15 verdicts moved, every one for a stated reason, 0 unexplained.
+- The five rows above → CLAIMED-UNCOMMITTED.
+- Ten kept BUILT-AND-VERIFIED and moved their credit to a same-day commit naming them: `CR-GOV-READINGS` `db23ff2` → `8b6cf39` (its own F21 fold), `CR-CLUSTER-STATUS` `faa0392` → `421e5d5`, `CL-131` `c580ff6` → `3586486`, `HC-OUTCOME`, `HC-BENCHMARK-TWINS`, `HC-TRIANGULATED-RESCORE`, `HC-PROPOSAL-LEGS`, `HC-APPEND-ATOMIC`, `CP-RANGE-BIAS`, `CR-CACHE-PAIR-WRITE`.
+
+Verified by basis after: NAMED 0, LINKED 104, TOUCH 51.
+
+**Gate: `scripts/mc_f56_done_credit.py` GREEN** on fixed seed 20261009 and fresh seed 20261010, and a repeat of the fixed seed is identical. 36 planted git worlds: pre-F56 errors 12, F56 errors 0 across nine world kinds. The three declared residuals each hold their stated property 3 of 3. **3 of 3 plants RED.** Two of those three plants were BLIND on the first run, and the verdict line said so (*"1 of 3 plants RED"*): the body plant's world wrote a range the parser never reads, and the dirty plant was masked by the `_dirty` defect. Both were repaired by running them. Artifact: `artifacts/mc_f56_done_credit.json`.
+
+**The residual, stated and not argued away:** a claim naming ONLY pre-existing shared files, whose own edits sit uncommitted beside a peer's commit to the same file, still verifies — now as TOUCH, by name. No file-level reader can separate it, and the one that tried (dirty-refusal) was refuted. A row naming another session's untracked file in its FILES line reads UNCOMMITTED until that file is committed, which is the conservative direction, named in the reason. **E, pre-registered and not run:** whether each of the five turns verified on its OWN commit, and the wrong-credit rate among the 51 TOUCH credits; the note bounds that rate, it does not measure it.
+
+**Effect on peers, told in advance:** `-86` and `-a1` were told before any edit that a row whose named files are untracked now reads CLAIMED-UNCOMMITTED until committed. That state is tolerated by the suite. `false_dones()` is unchanged, so `test_no_row_in_the_register_is_a_false_done` cannot newly fail on it.
+
+**Fold.** `"160": "CR-DONE-CREDIT"` in `CL_DISPOSITION`; `"160"` in `FOLDED_CL_IDS`. `UNFOLDED_CL_BASELINE` 59 → **58**, struck form kept. Measured twice, identical: 167 active, 109 disposed, 58 not, max id 171. With "160" popped from a copy, the same reading is 59, so the −1 is this fold's alone. Register row `L43` (L42 was taken by `CR-REGIME-PROPOSALS`, addendum 667, after my first reading; re-read before writing). CL-160's Status struck and replaced. The `Order` column is NOT regenerated (CL-151, concurrent sessions). No fault logged.
+
+**Suite.** Baseline: **7,976 collected — 7,960 passed, 8 failed, 8 skipped** (38 min, before any edit). None of the eight reads `done_index`:
+- the two known reds `tools/known_failures.py` verifies live (CL-155's duplicate-heading test, CL-156's fx crypto block);
+- the two `test_one_register` ratchets, moved by peers in the window;
+- `test_l_metamorphic` (CL-112);
+- the ruling-register conformance test;
+- the live loop-stages test;
+- the stale-inputs test.
+
+`tests/test_done_index.py` went 31 → 48 collected (9 functions, one parametrised over nine subjects). The final run is recorded in a dated note under this addendum.
+
+RULINGS: none asked and none owed to Hussain (CL-160 reads Ruling: no). One engineering decision SELF-RESOLVED under the 2026-10-01 delegation (addendum 477), PROVISIONAL until his confirm: **R-F56-1** — a BUILT claim naming a file no commit reachable from the graded revision has held is never BUILT-AND-VERIFIED; within the first day a commit whose subject names the claim is credited before an untied one; every credit records its basis and TOUCH credits are listed, never refused. Inside the interval: it changes what a governance tool reports, decides nothing in a HALT class and re-opens no ruling.
+FILES: `adaptive_apex/governance/done_index.py` (F56 section of the docstring, `_never_held`, `_subject`, `_subject_ties`, `_claim_tokens`, `_tied_first_day`, `_clear_caches`, `touch_only`, the `basis` field, `_dirty` read unstripped, and `verify_item`'s order); `tools/done_index.py` (the basis tally and the TOUCH-ONLY list); `scripts/mc_f56_done_credit.py` (new); `artifacts/mc_f56_done_credit.json` (new); `research/R-F56-done-credit.md` (new); `tests/test_done_index.py` (17 appended, prefix proven identical to HEAD); `adaptive_apex/governance/id_registry.py` (the "160" key only); `tests/test_one_register.py` (the "160" line, the struck 59 and its measured note only); vault `05-build/open-items.md` (row L43 and CL-160's Status cell only); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note under addendum 668, 2026-10-09, same session (-eb): THE FINAL SUITE, and one defect of this act's own found by a peer.*
+
+**Baseline: 7,976 collected, 7,960 passed, 8 failed, 8 skipped. Final (run after this addendum was appended): 8,106 collected, 8,088 passed, 10 failed, 8 skipped.** Of the +130 collected, 17 are this act's (`tests/test_done_index.py`, 31 → 48). The rest are peers' landings in the window.
+
+Every final red, re-run standalone after the run:
+- **Six pass standalone.** They are the three `test_register_row_shape` tests, among them `test_the_done_index_grades_every_row_it_can_and_names_the_rest`, which reads this act's module; plus `test_f46_register_shape`, `test_f53_milestone_score`'s D7 test and `test_id_registry`'s census plant. Session -29 was writing the register's shape inside the run's window.
+- **Four still fail, none this act's:**
+  - the two verified known reds, CL-155 and CL-156;
+  - R-COV-18's ruling conformance, red in the baseline too;
+  - the stale-inputs test, naming `scripts/mc_f54_opportunity_stage.py:142`, another fold's gate.
+
+**The defect that WAS this act's, found by session `test-creation-loop-mechanism` and fixed:** row L43's Status said the rule makes a claim *"never BUILT-AND-VERIFIED"*. That is the done index's own verdict word written into the register, which `test_register_schema_conformance.py::test_no_row_copies_back_a_computed_verdict` refuses: the Status column carries the CLAIM and the tool carries the verdict. The row announcing this fold's rule broke the rule the fold is about. Both occurrences (Status, and the done-when cell) were reworded to "graded verified", in L43 only, with the 942 other register lines proven byte-identical. That file then passed 7 of 7 standalone. My final suite started before the repair and did not list the test, because the row landed mid-run.
+
+**Not committed.** Nobody asked for a commit. The shared tracked files this act touches (`adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, the ledger) carry other sessions' uncommitted lines. Row L43 therefore reads CLAIMED-UNCOMMITTED in the index, naming its untracked gate script — this act's own rule, working on its own row.
+
+## Addendum 669 — F46 `REGISTER-SHAPE-UNWATCHED` folded as `L44 CR-REGISTER-SHAPE` (CL-146, CL-161): **the writer is LOCATED in its own code and it is not the one the record named** — Obsidian 1.14.4's Live Preview table editor, both 2026-10-08 occurrences replayed BYTE-EXACT and found to be ONE mechanism, the VS Code formatter refuted by its own source; the registers' shape is now read, snapshotted every minute and repaired row by row with a proof; and **two live residues every check passed were found and repaired** — the 10-08 repair's padded delimiter row in open-items and a COMMITTED re-render in four retired-items tables (2026-10-09)
+
+**The gap (R3), named before the build.** Nothing read the registers' SHAPE for its own sake: on 2026-10-08 a re-render took every register reader down at once with `RegisterShapeChanged` naming no cause; the obvious repair (a git checkout) destroys uncommitted rows and the second-obvious (split on `|`, rejoin) freezes the damage and leaves the file parsing; nothing held the uncommitted rows anywhere else; and a re-render that still parses raised nothing at all. **What the build does that the check does not require:** CL-146 asks only that the shape be watched; the build also keeps uncommitted rows recoverable, makes the repair safe by construction, sees the two residues no reader could, and removes the irreversible class at its root (R-F46-2).
+
+**Station 1 restated every load-bearing claim of both rows** (R4 steps 1–5, then 7). (a) **The writer.** Markdown All in One 3.6.3's own `formatTable` (read from its `dist/node/main.js`) formats every table, keeps each row's own cell count and measures graphemes; the damaged files changed ONE table, completed every row to the widest and measured UTF-16 — refuted. Obsidian 1.14.4's `rebuildTable` → `getTableString` (its shipped `app.js`, installed 2026-10-05) does exactly that, and `.obsidian/workspace.json` holds `05-build/open-items.md` open in Live Preview. Replayed on the vault's committed pre-images (0037794, 6f0f063): **142 of 143 rows of the 14:11 file byte-identical** — the 143rd is CL-140, its owner's uncommitted edit, the only content difference the record names — and **the 15:48 file a 158/158 fixed point**; in both ONLY the fault-log table moved. (b) CL-146's notes that the 14:11 copy "wrapped every logical row across physical lines" (902 lines, the same as its pre-image) and that 15:48 was "a DIFFERENT mechanism" — both refuted. (c) **CL-161's CL-28 / CL-107 claim — refuted:** it counted escaped pipes; both rows write `\|` (1 and 3), `_cells` reads them at 10 cells, and both writers honour the escape. (d) CL-161's "`_cells` is the only reader that splits that table correctly" — refuted: `adaptive_apex/alerts/rulings.py` `_fault_rows` splits on `" | "`; it agrees with `_cells` on 163 of 163 rows today, latent, recorded and not touched. (e) **Found, not in either row:** the live register still carried the 10-08 repair's padded delimiter row (line 538, 23,500 chars, 15 cells under a 10-cell header) — GFM §4.10 ex. 203 does not recognise such a table, `_is_rule_row` accepts it, every check passed it; and `05-build/retired-items.md` carried a COMMITTED re-render residue in four tables, rows retired "verbatim" (327c60c) from the legacy table while it stood aligned (502b6f0, 2026-08-07, to 0a4156d). (f) `scripts/measure_register_row_shape.py`, the measurement `MISSHAPED_ROWS` cites, raised `RowShapeUnknown` on the first row it measures — repaired to read the positional cells it exists to measure.
+
+**What was built.** `adaptive_apex/governance/register_shape.py` (pure, no clock, no randomness): `diagnose` — SOUND / RERENDERED (an aligning writer's fingerprint, or the RESIDUE of one edited over) / MALFORMED (a delimiter row a renderer will not recognise) / UNPARSEABLE with the cause NOT located (R4 clause (b)); `restore` — newest baseline first, each row RESTORED to a baseline's bytes, REBUILT from its own cells when unambiguous, KEPT when already the house style, REFUSED when over-wide and unheld, the proof checked in the function; a baseline table that itself reads re-rendered is never a source; `snapshot` — a last-known-good copy of each SOUND register, run by the alerts loop each cycle (`scripts/loop_alerts.py`), store `data/governance/register_snapshots/` (gitignored). `adaptive_apex/governance/id_registry.py` `build_index` re-raises `RegisterShapeChanged` with the cause and the safe route when the table was re-rendered — readers stay fail-closed. `adaptive_apex/alerts/rules.py` `register_shape`: one P1 per damaged content. `tools/register_shape.py`: check, snapshot, and `--repair` (dry run by default; `--write` refuses on any REFUSED row, on a result not SOUND, and on a file that moved while it ran, and keeps the damaged copy; `--also REV:PATH` adds an older commit as a baseline).
+
+**Applied with the tool.** The open-items delimiter row: ONE line changed, restored from HEAD, proved. retired-items: four residue tables, 14 rows restored (one to its pre-render bytes from 65abf7f), 39 rebuilt from their own cells, each content-proven, none refused, 333,638 to 152,893 chars, CRLF kept, both damaged copies kept beside the snapshots.
+
+**Research** (`research/R-F46-register-shape.md`, three legs + agreement, R-24 conforming), every quote checked against source this session: GFM spec v0.29 §4.10 (A — the escape, *"the excess is ignored"*, ex. 203); Kim & Spafford 1993, Tripwire (A — *"This fingerprint or signature of the file can then be saved instead of the file contents"*: why our baseline keeps contents); **Cvach 2012, the source arguing the other way** (A — 80–99% of alarms false or non-actionable: the alarm is once per damaged content and never on SOUND); RFC 9413 §5.1 (B, informational — *"generate fatal errors … instead of attempting error recovery"*); Obsidian's 1.5.0 changelog (B, vendor); two Obsidian forum threads (C, shaping nothing).
+
+**Break test.** `scripts/mc_f46_register_shape.py` (R24 conforming, 5 red, 2 green), **GREEN, two runs byte-identical**: 180 planted worlds over fixed seeds 20261009 and 20261010 and fresh 20261011, from 27 committed register versions, both real writers ported, three snapshot states. Detection 180/180; **0 WRONG rows**; 0 unexpected refusals (each refusal is an edited bare-pipe row no baseline holds); a fresh snapshot restores byte-exact in 60/60; the healthy twin untouched 180/180; the delimiter-row residue read MALFORMED and restored exactly 90/90; an edited-over re-render detected 90/90. History: 121 versions, 686 tables, **0 false positives, 0 false negatives**, 86 true detections across three committed re-renders, margin 0.053 against a residue threshold of 0.5. Real: both 2026-10-08 files restored with 0 content changes, every bare-pipe row byte-exact. Plants RED on every seed: git checkout, split-and-rejoin, the whitespace-collapse verifier, the one-width detector, the parse-only verifier. **Seven of this build's own checks or premises came back false, each found by running:** the one-width fingerprint (blind to VS Code), the history leg's zero-flags premise (48 true detections), its replacement's 38 missed residues, the residue signal's circularity with history (hence margin and planted residues), the first restore's distrust of every padded baseline row (34–44 WRONG rows a seed), the newest-snapshot rule handing back a malformed delimiter row, and the oracle counting dashes as content.
+
+**Checked before adopting:** nothing fitted, no holdout; the oracle is built before the writer runs and never calls the module; 180 worlds, 686 tables, 2 real files; the gate's revisions listed, not hidden; no cost read; no settled ruling re-opened (R-F46-2 overturns addendum 599's engineering deferral, recorded as such); no module duplicated — `_cells` reused; F44's `ledger_stage` guard is a different file and claim.
+
+**Fold.** `"146": "CR-REGISTER-SHAPE"` and `"161": "CR-REGISTER-SHAPE"` in `CL_DISPOSITION`; both in `FOLDED_CL_IDS`. `UNFOLDED_CL_BASELINE` **58 to 56**, MEASURED twice, identical, before the dispositions: 167 active CL issuances, 109 disposed, 58 undeclared, max 171. Register row `L44` (L43 was taken by F56, addendum 668, after this session and -3c6a36 had agreed L43 — moved, coordinated). CL-15, CL-76, CL-77: the eight content pipes escaped (R-F46-2); `MISSHAPED_ROWS` 8 to 5. CL-146 and CL-161: Status struck and replaced. **`tests/test_register_row_shape.py`'s `test_the_fold_cannot_read_a_ruling_off_a_misshaped_row` was RE-POINTED by function identity, stated here because it is a check:** its premise was that CL-76 and CL-77 are mis-shaped; after the escape they are not, and the ratchet beside it says in its own words *"remove them from MISSHAPED_ROWS; the set may only shrink"*. The refusal it protects is kept on a planted bare-pipe row, and the two rows are now asserted to read their TRUE ruling cells — CL-76 `**YES**`, CL-77 `no — BOTH RULED`, the latter a value no tool could read before. The `Order` column is NOT regenerated (CL-151, concurrent sessions). No fault logged.
+
+**Suite. Baseline (10:32–11:11, the run overlapping this act's first edits): 7,976 collected — 7,960 passed, 8 failed, 8 skipped.** Every red attributed, none this act's: CL-155 and CL-156 (verified live by `tools/known_failures.py`); `test_health_loop_stages` and `test_l_metamorphic` pass standalone (in-suite transients, the latter CL-112); `test_health_stale_inputs` names `scripts/mc_f54_opportunity_stage.py:142`, another session's dated input; the two `test_one_register` ratchets moving under peers' newly logged faults; R-COV-18, red in addendum 663's runs too. The final run is recorded in a dated note under this addendum.
+
+RULINGS: none asked and none owed to Hussain by this act. Three decisions SELF-RESOLVED under the 2026-10-01 delegation (addendum 477), PROVISIONAL until his confirm, each with its basis in `research/R-F46-register-shape.md` §6: R-F46-1 (the alarm P1, keyed on register and content hash); R-F46-2 (escape the eight content pipes in CL-15, CL-76, CL-77 — GFM §4.10, both writers honour it, each new line un-escapes to its old line exactly, reversible from HEAD); R-F46-3 (advice only, the operator's: Obsidian has no setting to disable its table editor — keep the register in SOURCE mode or closed there).
+FILES: `adaptive_apex/governance/register_shape.py` (new); `tools/register_shape.py` (new); `scripts/mc_f46_register_shape.py` (new); `tests/test_f46_register_shape.py` (new); `research/R-F46-register-shape.md` (new); `artifacts/mc_f46_register_shape.json` (new); `tools/fold_pending/F46_apply_fold.py` (new); `adaptive_apex/governance/id_registry.py` (`build_index`'s re-raise, `MISSHAPED_ROWS`, the "146" and "161" keys only); `adaptive_apex/alerts/rules.py` (`register_shape`, its line in `evaluate`, the docstring tier line only); `scripts/loop_alerts.py` (the snapshot step and its summary key only); `scripts/measure_register_row_shape.py` (the positional read only); `tests/test_register_row_shape.py` (the re-pointed test and the ratchet's count only); `tests/test_one_register.py` (the "146"/"161" lines and the measured literal only); `.gitignore` (the snapshot store only); vault `05-build/open-items.md` (row L44; CL-15, CL-76, CL-77's content pipes; CL-146 and CL-161's Status cells; the delimiter row at line 538); vault `05-build/retired-items.md` (four residue tables, whitespace only); `CLAUDE.md` (one dated pointer); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note under addendum 669, 2026-10-09, same day — THE FINAL SUITE, one regression of this act's own and its fix, and what was found after the block was written.* **Baseline: 7,976 collected, 7,960 passed, 8 failed, 8 skipped. Final (12:09–13:01, run after this addendum was appended): 8,107 collected, 8,095 passed, 4 failed, 8 skipped.** Of the +131 collected, 28 are this act's (`tests/test_f46_register_shape.py`, 26; one planted test in `tests/test_register_row_shape.py`'s re-pointed function, counted 12 before and after; `tests/test_id_registry.py`, 55-file-set count 55 before and 56 after across the three files edited); the rest are peers' landings. Every final red, attributed: CL-155 and CL-156 (verified live by `tools/known_failures.py`); `tests/test_health_stale_inputs.py`, which names `scripts/mc_f54_opportunity_stage.py:142`, another session's dated input; R-COV-18, red in the baseline too. **None is this act's.** **The regression that WAS this act's:** `tools/fold_pending/F46_apply_fold.py` inserted row L44 with an EMPTY `Order` cell, and `tools/register_order.py --check` computed `DONE` for it (its Status is BUILT) — two tests in `tests/test_register_order_is_derived.py` read red on it, reported by session -3c6a36 before this act's suite found it. Fixed by `tools/fold_pending/F46_fix_order_cell.py`: the value `register_order._orders` COMPUTES, written into that one cell only, the other 941 lines proved byte-identical and the check re-run on a probe copy before writing — the generated value, not a hand-chosen one; a full `--write` was not run behind concurrent sessions (CL-151). The fix landed at 12:19:56, inside the final run, before those tests ran; standalone afterwards `tests/test_register_order_is_derived.py` passes. **Found after the block was written, recorded and not touched:** a THIRD splitter of the fault log, `scripts/backfill_external_discoveries.py` `split_row`, which honours backticks and not `\|` and rejoins surplus cells into the middle prose; it agrees with `_cells` on the id and all four trailing cells for 167 of 167 rows after the escape — latent, like `adaptive_apex/alerts/rulings.py`'s. **What R-F46-2 bought, measured by the suite rather than argued:** `tests/test_f46_register_shape.py`'s first reader test stopped raising once the escape landed — a re-render of the fault log no longer completes any row, so no reader breaks and the shape watch is the only thing that sees it; the test now plants a bare-pipe row, and a companion test pins the new property.
+
+## Addendum 670 — CL-169 folded into `L40 CR-FORWARD-JUDGE` (F50): an act the forward judge decides after the day's FIRST hourly cycle now reaches the verdict ledger as a row SUPERSEDING that day's earlier row — **the defect was addendum 662's own contract, "one verdict row per strategy per data day", applied to acts as well as holds**; a hold never supersedes, nothing stacks, and the raw ledger is only ever extended (2026-10-09)
+
+**The fault.** Logged through the door by session -a1 (F20, addendum 666) into F50, reproduced on the real
+`run_cycle`, pinned by its check `Q41.C1` clause X1. `forward_judge.write_verdicts` skipped any strategy that already
+held a verdict row for the day, so a dial lesson filed between two hourly cycles demoted on the stage record while
+the ledger kept the day's `hold` and wrote a `hold` at T0 the next day: **no `demote` verdict, ever**. Latent — the
+record holds 0 stage events today. Addendum 662's sentence that carried the contract is struck in place, with a dated
+note under it.
+
+**Station 1 (R4 step 1, our own record first).** The estate answers this shape already:
+`adaptive_apex/testing/t0_parity.py` appends a re-verdict for a date already on its ledger with `supersedes`, and an
+identical verdict appends nothing. The verdict store's own contract (`telemetry_store`, correction 2) is *"every
+promote / hold / demote / retire"* with *"no update path"*. One-row-a-day was this build's compression for HOLDS (the
+denominator) and was wrong for ACTS.
+
+**Research (`research/R-F50-forward-judge.md` §5c).** Graded A: Snodgrass, Böhlen, Jensen & Steiner, *Adding
+Transaction Time to SQL/Temporal* (*"Changes are not allowed on the past states … compensating transactions are used to
+correct errors"*; transaction-time tables *"are append-only: they grow monotonically"*); 21 CFR 11.10(e) as a
+record-keeping standard (changes must not obscure what was recorded). B: Fowler, *Retroactive Event* (practitioner,
+self-published; sells consulting and books) — the correction names what it corrects. **Opposing, A:** Hamill 2001
+(MWR 129) — verification samples must be independent; extra forecasts of one case distort counts, which is the case
+FOR one row a day. Reconciled, not ranked: the raw ledger keeps every decision, and every reader counts the FOLDED day
+(its last row), so Hamill's one-case-per-strategy-day survives. Refused: deferring the act to the next day (dates an
+act by convenience, delays T-R7 up to a day); a row every cycle (the denominator stacks).
+
+**What was built.** `adaptive_apex/testing/forward_judge.py` `write_verdicts` takes the map of strategies that wrote a
+NEW stage event in this cycle; the day's first cycle writes as before, and a later cycle writes again ONLY for a strategy
+that acted and whose verdict differs from the day's last row — a row carrying `supersedes` = {`previous_verdict`,
+`previous_batch_id`, `why`}, batch id `FJ-<day>-<event id>`. **A hold never supersedes**: the cycle after a demote reads
+`hold` (already at T0) and must not overwrite the act — the break test's case. `adaptive_apex/testing/telemetry_store.py`
+`write_verdict` takes the optional `supersedes` and refuses one with a missing or empty key, or naming the verdict it
+carries.
+
+**Coordinated with the check's owner (-a1), whose module this act did not edit.** -a1 agreed the contract and the field
+name, repaired T6 to count a well-formed supersession as one decision, made X1/X2 read each strategy-day's whole chain
+(a demote-then-retire day reads clean), and replaced its pin with a test that the real writer's late demotion reaches
+the ledger. **This act's gate then found a hole in that repair:** `--plant-hold-supersedes` read CLEAN on the
+chain-reading X1. -a1 added a folded-day leg to X1 the same afternoon (its own plant caught 116 of 116, 0 false alarms
+on 116 twins); both now read it RED.
+
+**The gate (`scripts/mc_f50_forward_judge.py`, leg 3, I7–I8).** 40 seeded worlds per seed, 4 strategies, 6 days × 4
+hourly cycles, dial lessons filed (p 0.25) and closed (p 0.2) at random cycles, all through the REAL `run_cycle` —
+sizes chosen a priori and stated in the gate. I7: the day's last row is its last act's verdict, rows per strategy-day
+at most 1 + its acts, every strategy covered every day, the raw ledger only ever extended, and -a1's check finds no
+X1/X2/T6. I8 anti-vacuity: 419 / 388 acts, 308 / 284 after a day's first cycle, 540 / 519 cycles after a same-day act
+(seeds 7 / 11). Plants RED: `--plant-first-cycle-only` (the old writer), `--plant-hold-supersedes`,
+`--plant-every-cycle`. **GREEN on seeds 7 and 11, 9 of 9 plants RED, run twice, byte-identical**; legs 1–2 read
+exactly as in addendum 662.
+
+**Checked before adopting.** Reused holdout, hindsight labels, small N per cell: none — no data is fitted; the worlds
+are planted. Uncounted trials: one writer design adopted, two refused with reasons, one refinement (hold never
+supersedes) found by the break test and recorded. Cost differences: none. A settled ruling re-opened: none — T-R7,
+T-R14 and addendum 651 untouched, no number chosen. A module duplicated: none — the pattern is `t0_parity`'s, the gate
+is F50's own extended.
+
+**Tests.** `tests/test_f50_forward_judge.py` 29 → 34 (five CL-169 tests, appended; none edited);
+`tests/test_one_register.py` `FOLDED_CL_IDS` gains "169" and `UNFOLDED_CL_BASELINE` 56 → 55, MEASURED twice with
+`build_index()` (167 active, 112 disposed, 55 not; the -1 is CL-169's alone). Suite before this act, one run: **8,110
+collected — 8,098 passed, 4 failed, 8 skipped** (the four long-standing: the addendum-number duplicate, the fx crypto
+blocks and the ruling-register conformance, plus the health checker's stale-dated-input test — none in a module this
+act touches). The final run is a dated note under this addendum.
+
+RULINGS: none new. CL-169 is a defect in this build's own contract; no ruling is needed and none is re-opened.
+FILES: `adaptive_apex/testing/forward_judge.py`; `adaptive_apex/testing/telemetry_store.py`; `scripts/mc_f50_forward_judge.py`; `artifacts/mc_f50_forward_judge.json`; `tests/test_f50_forward_judge.py`; `research/R-F50-forward-judge.md`; `adaptive_apex/governance/id_registry.py` ("169" only); `tests/test_one_register.py` (`FOLDED_CL_IDS` "169" and the `UNFOLDED_CL_BASELINE` literal only); vault `05-build/open-items.md` (CL-169's last cell and one phrase of row L40 only).
+
+*Dated note, 2026-10-09, same day (the final suite, by the fold session):* **8,119 collected — 8,107 passed, 4 failed, 8 skipped, 0 errors** (49 min 49 s), against the run before this act's first edit: 8,110 collected — 8,098 passed, 4 failed, 8 skipped. The +9 collected are this act's five CL-169 tests and session -a1's own check tests landed in the same window (its pin replaced by function identity, 33 -> 34 in `tests/test_cl163_promotion_judge_check.py`). The same four ids fail both runs, none in a module this act touches; the duplicate-number test names 535 only.
+
+## Addendum 671 — R-CL-31's re-raise, at Hussain's direction, became a MEASUREMENT: how well do the risk throttles manage each strategy and do they fire when they should? The per-strategy ladder never engages (0 of 57 real cells, logged as CL-172), per-strategy limits derived from L catch a dead edge at best 15–19% of the time a year late, and the book throttles fire on every crossing that matters — their weakness is a gap's overshoot, about 2.6 points past 30% (2026-10-09)
+
+**Why this exists.** Addendum 665 ruled L = 30%, which is the "real loss limit" R-CL-31 (addendum 661, from 622) waits on. Put to Hussain whether the retired drawdown door returns, he asked instead: *"can we upgrade and transform the check it to check the thresholds per strategy and how well do they manage? research and break test"*, then *"yes"* to testing L-derived per-strategy limits, then (clarifying) *"im not talking about adding a per drawdown stop at the moment. im talking about if all the gates get fired there and how likely are the gates prone to missing a signal where it could have fired"*, and *"its fine where it is for now"* to a proposed earlier stop trigger. **No ruling was taken in this work; nothing is wired.** Research note `research/R-RISKFIT-per-strategy-throttles.md` (graded; Kaminski & Lo 2014 read from source as the source arguing against throttles; López de Prado 2014; Goldberg & Mahmoud; Broadie, Glasserman & Kou 1997; **Agreement:** line).
+
+### 1. The per-strategy ladder (addendum 151, keyed to R-CL-16's own stop-out) never engages — logged as CL-172
+
+`adaptive_apex/research/strategy_risk_fit.py` (new, SHADOW, `gates` the literal False) replays the ruled ladder on stationary-block forward paths of a strategy's development returns. Gate `scripts/mc_strategy_risk_fit.py`: GREEN, 6 plants RED over two seeds, after **the pre-registered direction invariant was REFUTED and replaced, not loosened** — the ladder's premium was negative even on a persistent-crash world; a Kaminski & Lo stop with re-entry through the same harness read +0.024 on momentum and −0.026 on a random walk, so the harness is sound and the negative premium is the ladder's. **On 73 real judged daily cells: stop-out rate 0.000 on all 57 measurable, drawdown saved ≈ 0**, because each strategy's own stop-out runs 0.19–0.94 of its exposure. Logged through the door as **CL-172** (K01, cluster F02, **needs Hussain's ruling**: re-key to L, retire, or leave).
+
+### 2. Per-strategy limits DERIVED FROM L (`scripts/mc_per_strategy_limits.py`; budgets fitted 2004–2015, tested 2015–2026; GREEN)
+
+The book never passes L under any rule, including none. The best per-strategy rule (an equal slice L/N = 2.7%) stops 15–19% of dead edges about a year after death, falsely stops ~5% of real ones and costs 1.1–1.6 points a year; L/√N_eff and Euler-CED never engage. A harness defect was found and fixed on its first run (R-CL-16 refuses a demeaned series, which had silently left R0 with no limit).
+
+### 3. Do the book throttles fire, and how often do they miss? (`scripts/mc_throttle_reliability.py`)
+
+Daily-close monitoring against a Brownian-bridge intraday truth (BGK's model), 1,000 three-year paths per world, two seeds. **Every line fires when the closing drawdown reaches it**; the only misses are intraday dips that recovered by the close (0.9–3% of crossings; 1 of 78 at the stop), none of which went on to a deeper loss. **The weakness is gap overshoot:** under a forced one-day shock the 15% line is overshot by ~14 points and the stop leaves the account up to ~2.6 points past 30%. Plant M RED on both seeds; plant A **refuted as a test** (the overshoot is the gap, which no acting bar prevents) and replaced by S (stop disabled), which reads +0.9 / +1.5 points against a 1-point margin chosen a priori — **RED on one seed, short on the other, recorded and not loosened**: the "quarter at 22.5%" rung does most of the work before 30%. An earlier stop trigger (~27.4%) was proposed, untested, and **declined for now by Hussain** ("its fine where it is for now").
+
+RULINGS: none taken. One newly OWED and logged: CL-172 (re-key, retire, or leave the per-strategy ladder). R-CL-31 remains PENDING_TRIGGER — not closed; the drawdown door's return was not ruled. Recorded, not ruled: the 25% stale-share bound reads 0 of 80 (addendum 661), and the gap overshoot past L.
+FILES: `adaptive_apex/research/strategy_risk_fit.py` (new); `tests/test_strategy_risk_fit.py` (new, 7); `scripts/mc_strategy_risk_fit.py`, `scripts/mc_per_strategy_limits.py`, `scripts/mc_throttle_reliability.py` (new); `artifacts/mc_strategy_risk_fit.json`, `artifacts/mc_per_strategy_limits.json`, `artifacts/mc_throttle_reliability.json` (new); `research/R-RISKFIT-per-strategy-throttles.md` (new); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-172's lines, written by the door); `tests/test_one_register.py` (the literal, 55 → 56, measured); vault `05-build/open-items.md` (CL-172's row, by the door); `MILESTONE_LEDGER.md` (this addendum).
