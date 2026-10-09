@@ -947,3 +947,11 @@ addendum 667):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **Is a vault register's SHAPE sound, and how is a re-rendered one repaired without losing a row?** | `tools/register_shape.py` over `adaptive_apex/governance/register_shape.py` — SOUND, RERENDERED (an aligning writer's fingerprint, or its residue edited over), MALFORMED (a delimiter row a renderer will not recognise) or UNPARSEABLE with the cause not located; every reader's `RegisterShapeChanged` names the cause, and `adaptive_apex/alerts/rules.py` raises one P1 per damaged content. **Never repair a register with a git checkout** (it loses every uncommitted row) **or by splitting rows on the pipe and rejoining them** (it freezes the damage and leaves the file parsing): run the tool with `--repair`, which restores row by row from the newest last-known-good snapshot and the vault's last commit with a proof per row, and refuses what it cannot prove. **The writer on 2026-10-08 was Obsidian's Live Preview table editor**, located in its own code; it has no setting to disable it, so keep a register in source mode or closed there. The gate is `scripts/mc_f46_register_shape.py`; `research/R-F46-register-shape.md` carries the evidence |
+
+*Dated note, 2026-10-09 (append; ledger addendum 665's dated correction):* the 2026-09-11 addition above gives the
+fx-cross spreads as 11.51 / 20.37 / 29.25 bps. **Those are the v1 schedules, which are superseded.** Since 2026-09-29
+`build_default_registry()` resolves CHFZAR.FOREX v2 (quote-measured, 1.309 bps), CHFSGD.FOREX v2 (0.5522 bps) and
+MXNZAR.FOREX v2 (Roll on 15-minute closes, 6.00 bps). The v1 rows are retained for their own period, rows G16 to G18
+of the register record the measurements, and `adaptive_apex/execution/cost_registry.py` is the owner. Read the
+registry, never this file's figures: that same day a break-test copied the v1 numbers from here and raised a false
+"15x overstated" alarm.
