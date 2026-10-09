@@ -148,19 +148,40 @@ def test_an_fx_failure_does_not_cost_the_crypto_blocks(lb):
 
     Both properties are pinned: crypto survives, AND the fx failure is still
     reported rather than reading as success.
+
+    CL-156 (F22, 2026-10-09): ~~`assert len(crypto) >= 100`~~ is struck. It
+    pinned a COUNT of a live store, which fell to 82 as the targeting table
+    changed while the isolation still held, and its filter (`not .FOREX`)
+    also admits equities (ASML.AS, GMAB.CO). The property is a RELATION: the
+    non-fx blocks with the fx loader failing EQUAL the non-fx blocks with it
+    healthy, key for key and value for value. On planted worlds the count
+    caught 1 of 3 regressions and failed the healthy one; the relation
+    caught 3 of 3 and passed it (`scripts/mc_f22_harness_hygiene.py`, arm
+    FX). It must not pass vacuously, so the healthy map must hold a non-fx
+    block.
     """
     lb._COST_BLOCKS.clear()
     real = lb._fx_targeting_rows
     try:
+        healthy = lb.cost_blocks_for(ON)
+        non_fx_healthy = {k: v for k, v in healthy.items()
+                          if not k.startswith("__") and not k.endswith(".FOREX")}
+        assert non_fx_healthy, "no non-fx block to protect: the relation is vacuous"
+        lb._COST_BLOCKS.clear()
+
         def boom():
             raise ValueError("planted: malformed universe")
         lb._fx_targeting_rows = boom
         blocks = lb.cost_blocks_for(ON)
-        crypto = [k for k in blocks
-                  if not k.startswith("__") and not k.endswith(".FOREX")]
+        non_fx = {k: v for k, v in blocks.items()
+                  if not k.startswith("__") and not k.endswith(".FOREX")}
         fx = [k for k in blocks if k.endswith(".FOREX")]
-        assert len(crypto) >= 100, (
-            f"an fx failure cost the crypto path: {len(crypto)} blocks left")
+        assert sorted(non_fx) == sorted(non_fx_healthy), (
+            "an fx failure changed the non-fx blocks: lost "
+            f"{sorted(set(non_fx_healthy) - set(non_fx))[:5]}, gained "
+            f"{sorted(set(non_fx) - set(non_fx_healthy))[:5]}")
+        changed = [k for k in non_fx_healthy if non_fx[k] != non_fx_healthy[k]]
+        assert changed == [], f"an fx failure altered non-fx blocks: {changed[:5]}"
         assert fx == []
         err = lb.cost_blocks_error(ON)
         assert err is not None, "a partial failure read as success"

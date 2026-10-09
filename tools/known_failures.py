@@ -131,12 +131,6 @@ KNOWN_FAILURES = (
         "2026-10-06", "handover L10 section 1 (test from addendum 453)",
         "addendum number 535 issued twice in the ledger", "CL-155",
         "[535] issued twice"),
-    KnownFailure(
-        "tests/test_fx_per_pair_cost.py::"
-        "test_an_fx_failure_does_not_cost_the_crypto_blocks",
-        "2026-10-06", "handover L10 section 1 (test from addendum 574)",
-        "an fx failure cost the crypto path: 82 blocks left, needs >= 100",
-        "CL-156", "an fx failure cost the crypto path"),
 )
 
 RETIRED = (
@@ -164,6 +158,14 @@ RETIRED = (
         "repaired 2026-10-07 16:56 in commit 323739e (addendum 630), five "
         "hours after it was listed in commit 8ef2016; measured passing "
         "2026-10-08 (fault CL-159)"),
+    Retired(
+        "tests/test_fx_per_pair_cost.py::"
+        "test_an_fx_failure_does_not_cost_the_crypto_blocks",
+        "2026-10-09",
+        "repaired by F22 (CL-156): the pinned count `>= 100` of a live store "
+        "(82 today) became the relation it protected — the non-fx blocks with "
+        "the fx loader failing equal them with it healthy, key and value; "
+        "right on 4 of 4 planted worlds where the count was right on 1"),
 )
 
 
