@@ -80686,6 +80686,121 @@ contradiction between the map file (6 of 16 bound) and `KU_HYPS` (all 16) in KU_
 shape is PROVISIONAL pending that review. Still owed: the three provisional thresholds, top-gainers tick data,
 keeping the Binance OHLCV fields, and CL-39 sub-ruling 7.
 
+*Dated note, 2026-10-09, same sitting: the noise-share threshold (RULED: the 10% cut-off DROPPED).* Asked whether the
+three proposed data thresholds (noise share 10%, retention 0.70, horizon 60 minutes) were researched, he was told
+they were grade E. They were then derived. The loss and the choice rule were fixed before any sweep, and their hash
+was recorded: `artifacts/data_thresholds_2026-10-09/preregistration.md` and `prereg_sha1.txt`. The script is
+`scripts/mc_data_thresholds.py`. Simulated rows were byte-identical across runs and across worker counts. **Noise
+share:** the 10% has an A-grade source, Hansen & Lunde 2006's optimal sampling (Alcoa, λ 0.0727%, gives 10.2%), but
+that source is for estimating a day's variance, not for judging a trade. With every cell judged at its first
+tradable price (ruled above), no line from 1% to 40% beats "never demand" (cost 376 against 695 at 10%; 11 of 12
+weight pairs; every leave-one-world-out fold). Measuring the spread changes about 7% of verdicts in every noise
+band. **Formulation put to him:** *"Drop the 10% cut-off. Any instrument with a strategy that passes or nearly
+passes needs a measured spread before promotion; until then it waits. The noise share is recorded but decides
+nothing."* **Hussain, verbatim:** *"proposal 1 is ratified"*. This agrees with the earlier ratified wording,
+*"judged at its first tradable price net of a measured spread"*. Effect: all 11 non-void pass instruments owe a
+measured spread before promotion, and the IBKR names wait on the gateway login. **Still owed:** the retention rule
+(proposal 2: drop 0.70 for the pass-at-decision-but-fail-at-+15m flip; its sign-aware refinement is post hoc and owes
+its own break-test) and the horizon rule (proposal 3: 60 minutes provisional, conditional on a MEASURED bar-close-to-
+fill delay, which Apex does not measure).
+
+*Dated note, 2026-10-09, same sitting: the declared-horizon threshold (RULED, provisional).* Put to him at high level:
+a strategy claiming to profit within an hour needs finer data only if we can trade fast enough to catch it; we do not
+measure how fast we trade, so the real delay from signal to fill is measured first; if it is slow, the strategy waits
+on faster execution, not data; the one-hour line is a placeholder until then. Full wording: keep 60 minutes
+provisionally, applied only at bar sizes of an hour or less and only once the measured bar-close-to-fill delay is under
+about 5 minutes; at 15 minutes or more such a cell waits on faster execution; the 60 is reset from the measured delay
+(`artifacts/data_thresholds_2026-10-09/`; no source gives a value). **Hussain, verbatim:** *"okay the proposal is
+ratified but how can we measure how fast we trade? have we added that as a fault log?"* **Answered by measurement:**
+no fault-log row or register row names execution latency. `adaptive_apex/runtime/latency_monitor.py` states *"Apex
+measures no latency of any kind"*: it judges latencies handed to it, and no code path writes `latency_ms`. Meanwhile
+`adaptive_apex/runtime/order_event_log.py` already stamps every order event in UTC epoch milliseconds. The gap is
+therefore owed to the fault door.
+
+*Dated note, 2026-10-09, same sitting: the delay-retention threshold (RULED: the 0.70 cut-off DROPPED, plain flip).*
+The derivation (`artifacts/data_thresholds_2026-10-09/`) found that no primary source gives a value, the data cannot
+pin one (supported band 0.40 to 0.95), and a rule with no number wins: the pass-at-decision, fail-at-first-tradable
+flip, at cost 155 against 187 for the line. A post-hoc sign-aware refinement, which refuses reversion-type flips, was
+break-tested on its own pre-registered criterion (`scripts/mc_sign_aware_flip.py`; artifacts and the
+pre-registration under `artifacts/sign_aware_flip_2026-10-09/`; byte-identical across worker counts). **It FAILED:**
+on held-out worlds 90.0 against the plain flip's 43.75, 59% of its refusals wrong, real fast reversion refused six
+times in ten, and its earlier gain was seed luck. Both pre-registered fixes failed too. Put to him: a strategy that
+passes at the decision price but fails at the first price we could really have traded is never passed on bars and
+never refused for it. It WAITS on finer data whatever its shape, if we can execute faster than 15 minutes; otherwise
+it is judged at our measured delay. Retention is recorded and decides nothing. **Hussain, verbatim:** *"yes"*. This
+confirms, and does not amend, the earlier ratified text that such a cell *"is WAITING ON FINER DATA and never passes on
+bars"*. **Side finding, owed to the fault door:** IBKR's measured realtime median spread for CHFZAR is 1.38 bp
+(`data/health/ibkr_quote_spreads.jsonl`), against the registry's Corwin-Schultz 20.37 bp. A guessed spread cannot
+bound a bounce, and FX costs may be overstated about 15x. That is for the cost track to verify and re-register.
+
+*Dated note, 2026-10-09, same sitting: two register conventions (RULED).* The source is the register audit and the
+verification of its residue (`artifacts/register_audit_2026-10-09/`). Of 158 residue lines in 60 settled rows, 43 were
+real untracked work (38 distinct), and the fold rows carry their unfinished parts as prose inside BUILT rows.
+
+**(1) Leftover work in a finished row.** Put to him: may a row be marked finished while part of it is not done, with
+the leftover given its own new row (recommended)? **Hussain, verbatim:** *"no, if a session has been given the
+responsibility to finish the job it should strictly be scoped to get the job done"* (given twice, the second time with
+the next ruling). **Recorded reading, his words governing:** a session that takes a row owns its whole scope and
+finishes it, and leftovers are not split off into new rows. The logging of the residue items as separate faults was
+therefore STOPPED before any was written, or halted at once if some were. **Not yet ruled:** what happens to the 60
+existing settled rows that carry residue (reopen them, or otherwise). That is put to him separately.
+
+**(2) Who marks a row finished.** Put to him: the building session marks its row finished with its evidence; the
+nightly checker verifies afterwards and reopens anything that does not hold; the rulebook (the register banner and
+`FIX_DRILL.md`) is corrected to match; the checker's 87 fix items fold into the one register. **Hussain, verbatim:**
+*"2 is ratified"*. The banner and FIX_DRILL step 22 are corrected by dated strike, as an engineering act.
+
+RULINGS line unchanged: these are rulings recorded within addendum 665's sitting.
+
+*Dated note, 2026-10-09, same sitting: four answers given together.* **Hussain, verbatim:** *"1. keep it open on a stated
+absence with addendum mentioned where ruling is present(if there is). 2. yes. 3. whichever approach is
+cleanest,safest and smoothest, is ratified so if you wanna triangulate again on this please do but im trusting you
+with this one. 7. taking your recommendation here"*. Each is mapped to the question it answered:
+- **1, Y03 (M14-E23).** It stays OPEN on a STATED ABSENCE: no matched-venue intraday equity quote exists, by his ruling
+  not to buy IBKR equity market data (X23, addendum 562; the equity half of Y02 was measured impossible in addendum 573
+  §5). The row cites 562 and 573. It is not re-scoped onto EODHD, which its own matched-venue requirement contradicts.
+- **2, the sitting's batch size.** The ratified capacity K = 4 (`config/delegation_interval.yaml`) is applied to the
+  live sitting (`adaptive_apex/alerts/rulings.py`, today `BATCH_START, BATCH_MIN, BATCH_MAX = 5, 3, 10`). The
+  sitting reads K from the ratified file, and the ratchet to 10 is removed. This is an engineering build.
+- **3, adopting the waves tools (addendum 673).** The means by which every session claims and commits through
+  `tools/fold_claim.py` and `tools/safe_commit.py` are delegated to engineering: the cleanest, safest and smoothest
+  route, triangulated and break-tested before it is adopted. The choice goes on record in its own addendum.
+- **7, the existing settled rows carrying residue.** The recommendation is taken: the rows carrying the verified real
+  unfinished work (bucket 1 of `artifacts/register_audit_2026-10-09/residue_verified.md`; 38 distinct items, about 31
+  rows' worth) are REOPENED, each with a dated note naming its unfinished scope, so that a session finishes it in full
+  under (1) above. Done-since items get dated notes; deliberate non-actions and owed rulings stay as recorded.
+**Still owed:** CL-39 sub-ruling 7 (FX strategies that need volume), CL-41's two rulings, and CL-65's two
+follow-ups (the 25 bps minimum net edge; the scope of the exploratory label).
+
+*Dated correction, 2026-10-09, same sitting: the "side finding" in the delay-retention note above is WRONG and is
+retracted.* That note said the registry carries CHFZAR at 20.37 bp, so FX costs may be overstated about 15x, and it
+was put to Hussain that way. **R4 step 5 refutes it.** `adaptive_apex/execution/cost_registry.py` has registered
+CHFZAR.FOREX v2 at `FX_CHFZAR_QUOTE_BPS = 1.309` since 2026-09-29 (row G17, addenda 452/454). v1's 20.37 is closed
+and retained. CHFSGD v2 (0.5522, G18) and MXNZAR v2 (6.00, G16) are likewise current. The 20.37 came from the
+break-test script, which never reads the registry, and that script took the figure from CLAUDE.md's 2026-09-11
+dated addition, which has no later pointer to the v2 schedules. **Step skipped:** R4 step 5 (the store of what
+happened) was not read before the claim was relayed. Two real findings came out of the routing: the venue-fee
+measurement's `_instrument_key` maps only `.CC`, so CHFZAR reads ABSENT on the COST DRIFT line (logged through the
+door); and a measurement correction is registered like a fee change, so as-ofs before 2026-09-29 resolve the refuted
+20.37, which is raised for Hussain as a design question. A CLAUDE.md pointer to the v2 schedules is appended the same
+day.
+
+*Dated note, 2026-10-09, same sitting: corrections against changes in the cost registry (DELEGATED).* Put to him: a
+measurement correction is registered like a fee change, so trades judged before 2026-09-29 still pay CHFZAR's
+refuted v1 20.37 bp; should a corrected measurement apply back through history? **Hussain, verbatim:** *"whichever is
+most optimal and best for the estate"*. The choice is delegated to engineering. It is to be researched (bitemporal
+practice: valid time against recorded time) and break-tested against the registry's rules (bitemporal, no nearest
+match, no silent zero; R-002 closed), then built and recorded with its basis. It is not to be resolved by assertion.
+
+*Dated correction, 2026-10-09, same sitting: the register-conventions note above says logging of the residue items
+was "STOPPED before any was written, or halted at once if some were". **Twenty-two were written before the stop
+arrived: CL-174 to CL-195.** None was withdrawn. Each is dispositioned in `CL_DISPOSITION` to the REOPENED row that
+owns its scope, with a "folded as" note (addendum 672 and repo commit cc0a522), so the reopened row owns the work as
+ruled. Twenty-two rows were reopened, with L18 and L25 left settled because their only open item duplicates a
+reopened row's. Three faults were logged in their own right: CL-196 (the sitting drops RULINGS lines beginning
+"none ..."), CL-197 (signal-to-fill latency is computed nowhere) and CL-198 (CHFZAR reads ABSENT on COST DRIFT, a
+symbol-key mismatch).
+
 ## Addendum 666 — F20 `HEALTH-ESTATE`'s last row folded onto `L14 CR-CHECK-CAN-ANSWER` (CL-163): component 41 graded the T1→T2 GATE's outcomes as the promotion judge's verdicts on **all four lenses**, not one — `Q41.C1` and `Q41.G1` GREEN on **47 of 47** nights, `Q41.P1` AMBER **19 times** on the gate's holding count under the judge's name; the lenses now read the judge's own verdict ledger, stage record and T2 status together, **20 of 20 plants fire on their own clause, 0 false alarms on worlds the REAL writer produced, and the removed check catches 1 of 20**; building it found the writer's own defect, logged as CL-169, and a second check reading the OLDEST rows of two outgrown stores, logged and fixed as CL-170 — F20 has no open row (2026-10-09)
 
 **The gap (R3), named before the build.** The v10 master's component 41 (`amos_health_checker_v10.yaml`) asks of the promotion judge: *"Four verdicts by construction cases? Demote on one alarm; promote on full gate only?"*, *"Verdicts issued when evidence crosses lines (same day, measurement lane)?"*, *"Every verdict in the ledger with thresholds in force?"* and *"Verdict vindication (once matured)."* `adaptive_apex/health/monitors.py` wired every one of those lenses to `data/tester/t2_status.json`, the T1→T2 gate's outcomes: `WIRINGS[41]` was component 39's row. What the estate did in the gap's absence: it reported "N verdicts: states known, reasons written" over the gate's rows, so a judge that never ran and one that works read the same.
@@ -81016,3 +81131,32 @@ FILES: ~~artifacts/register_residue_2026-10-09/residue_verified.csv~~ `artifacts
 * **Ratchets, measured with `build_index()` twice, identical:** 194 active CL issuances, 134 disposed, 60 without a disposition, max id 198. `UNFOLDED_CL_BASELINE` 57 → 60 (CL-196..198), and `FOLDED_CL_IDS` gains the 22. `tools/fold_clusters.py --check` reads OK. The four named test files read 198 collected, 198 passed, before and after.
 * **Files this note adds to the FILES line above:** `adaptive_apex/governance/id_registry.py` (22 `CL_DISPOSITION` entries only) and `tests/test_one_register.py` (22 `FOLDED_CL_IDS` lines and the measured `UNFOLDED_CL_BASELINE` only). The evidence cited above is the committed `artifacts/register_audit_2026-10-09/` copy.
 
+## Addendum 673 — WAVE CLAIMS: research waves for every cluster, build waves for the READY ones at function level on the hub, a claims ledger, and a commit route that refuses rather than reverts (2026-10-09)
+
+**Asked (Hussain, verbatim):** "wave 1 is good as it gives me multiple cluster to build. all the waves after that are single clusters. what i need is waves 2,3,4..etc to have proper waves created as well which can then maybe change once wave 1 is finished. i dont want the session to sit idle while im solving rulings. So if let's say my ruling is blocking the whole wave 1, i should be able to put wave 2 in motion and we can then start doing wave 1 once our backlog is covered."
+**Approved (Hussain, verbatim):** "yes" — to "Shall I build it?" after the break-test summary.
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** `tools/fold_clusters.py` `waves()` packed by FILE and ignored rulings: a ruling-blocked cluster held a wave slot, and the hub `scripts/loop_background.py` (named by 16 of 20 live clusters) was one unit, so after wave 1 every wave was one cluster (20 clusters, 17 waves, measured). Nothing recorded which session edits what, so two sessions editing one function at disjoint lines commit cleanly and git sees nothing (break test case 4). And the shared index let a stale HEAD-plus-mine blob silently revert another session's COMMITTED edit (case 2, reproduced in a throwaway repo).
+
+**WHAT WAS BUILT** — exactly the design that survived the break test (`scripts/mc_wave_claims.py`, artefacts under `artifacts/wave_claims_2026-10-09/`), with its five fixes:
+1. `tools/fold_clusters.py` — `--waves` now prints TWO LAYERS: a RESEARCH layer (every live cluster, claim-free; ruling-blocked clusters stop after stations 1-3) and BUILD waves (`build_waves`: READY clusters only, greedy-packed on `claim_units` — function level on the hub from the declared FORECAST map `HUB_CLAIMS`, file level elsewhere; `TIER_GATE` gates builds only, `alone` kept). `ruling_queue_ids` / `ruling_blocked` read the sitting exactly as `--blockers` does. `waves()` is UNCHANGED and is `--waves --legacy`, because `scripts/mc_orchestration.py`, `scripts/mc_cluster_status.py` and `scripts/mc_wave_claims.py` measured on it. `tools/gen_build_orders.py` `order()` orders but does not pack, so it needed no shared logic. `HUB_CLAIMS` is a separate map, not inside `CLUSTERS`, so the fault door cannot collide with it.
+2. `adaptive_apex/governance/fold_claims.py` + `tools/fold_claim.py` (`claim` / `release` / `reverify` / `status`, the sibling of `scripts/fix_loop.py take`) — an append-only claims ledger through `locked_append.append_line`, read-decide-append under `pair_lock`, at `data/governance/fold_claims/claims.jsonl` (git-ignored; a subfolder, so the store-liveness census does not learn a deadline from a store written on no cadence). Units are files, `path::function`, and `path::module::NAME`; the import block is never claimable (a shared append region). A ruling-blocked cluster is refused a claim. DEADLOCK RULE: wait only on a holder that is not itself waiting, otherwise YIELD with the union recorded. A claim records the HEAD it was taken at and `researched_at`; a granted claim prints every surface file diffed WHOLE since the research commit (fix 2).
+3. Commit-time check — `fold_claims.touched_symbols` maps a change to top-level names by `ast` (a comment above a def is the def's; a blank line is charged to nothing); `fold_claims.check_commit` refuses an edit outside the session's claim or inside another's; a NEW helper is the session's own.
+4. THE SAFE COMMIT ROUTE — `adaptive_apex/governance/safe_commit.py` + `tools/safe_commit.py`: HEAD-plus-mine built at commit time through a PRIVATE index, `commit-tree`, then `update-ref refs/heads/<branch> <new> <old>` so a moved HEAD REFUSES; an explicit blob (`--blob PATH=FILE`) requires `--base` and is refused if the path moved since; given a base, a line a commit added since is refused if the new content drops it; only the committed paths are re-synced in the shared index (`git reset -q -- <paths>`). HOOKS: the repo has none (`.git/hooks` samples only, `core.hooksPath` unset, checked 2026-10-09); `update-ref` runs none, so the route runs any `pre-commit` / `commit-msg` / `post-commit` itself through `git hook run`; `commit.gpgsign` honoured.
+5. `tests/test_wave_claims.py` — 28 tests, every rule both ways on planted worlds; the git cases in throwaway repos removed even with read-only objects. `research/R-WAVE-CLAIMS.md` — the note (legs conform: graded sources, measured, simulation, Agreement; all six drill sections).
+
+**LIVE `--waves`, 2026-10-09:** research layer 19 clusters, 10 ruling-blocked (F03 F04 F10 F05 F07 F12 F14 F15 F17 F58) to station 3. Build waves: [F02 F06 F22 F60], [F09 F29], [F13], [F21 alone], [F38 tier 3]. The break test predicted [F02 F50 F06 F22 F60] for wave 1; the one difference is F50, folded by 35e0f1c in between.
+
+**DOGFOODED, and the defect seen live:** this build was committed through `tools/safe_commit.py` as b35997a, `.gitignore` landed as an explicit HEAD-plus-mine blob (the uncommitted F52 ignore block in the tree stays uncommitted). The `tools/fold_clusters.py` half was ALREADY in HEAD: d9a2c82 (F59) carried this session's uncommitted edits in from the shared tree under its own message, 8482b47 reverted them by accident, 1cbeee9 restored them — measured by `git show <commit>:tools/fold_clusters.py` on each. And this session's own first dry run passed the CURRENT head as `--base` for a blob built twelve commits earlier: the plan accepted it and would have reverted those commits. Fixed in the same build: an explicit blob that drops a line BOTH HEAD and the working tree carry is refused whatever the base says (`test_a_stale_blob_is_refused_even_under_a_wrong_base`).
+
+**SUITE:** before 8,119 collected (6 failed / 8,105 passed / 8 skipped; started 14:38, before the first edit). After 8,153 collected (8 failed / 8,137 passed / 8 skipped; 1h00m; twelve peer commits landed during it). My file contributed 27 at that collection; the 28th test (the wrong-base plant) was added after it and passes, with the file at 28/28 and `tests/test_fold_clusters_open_work.py` 9/9. The other +7 collected are peers' tests landed in the window. Failures: the six baseline ones unchanged (addendum duplicate CL-155, fx crypto-block CL-156, R-COV-18, the two register ratchets, and `test_health_stale_inputs` on `scripts/mc_f54_opportunity_stage.py` reading yesterday's dated universe file); two new and NOT this build's: `test_cl134_salted_hash_seeds` on a peer's new `scripts/mc_throttle_reliability.py:189 hash(kind)`, and `test_health_benchmark` (fault class), which passes standalone after the run — a fault logged mid-suite. Estate scanners on the new modules (capability, import closure, determinism, vetting, R24, write boundary, intake): 164/164.
+
+**PROVISIONAL / HUSSAIN'S:**
+- Q2 tier-gate scope: built as gating BUILDS only (research of a tier-3 cluster proceeds); gating research too costs ~2h, on F38. PROVISIONAL, self-resolved pending his word.
+- Q1 row split (build a blocked cluster's ruling-free rows before the ruling): NOT built; measured -2% makespan, -11% idle, doubled attribution, sign flips across the sweep.
+- The biggest lever is ruling cadence (a sitting every 6h: 93h; every 72h: 343h). The rows blocking hub-chain clusters: `fold_clusters.py --blockers`.
+
+**LIMITS, STATED:** the claim lock governs sessions that use it — a plain `git commit` bypasses it; `HUB_CLAIMS` is a hand reading (n = 4 under-declaration) and only packs the forecast; semantic coupling between two different hub functions is not seen; durations and ruling cadence in the MC are a priori and swept.
+
+RULINGS: none asked; Q2 (tier gate scope over research) self-resolved PROVISIONAL as builds-only; Q1 (row split) left to Hussain, not built.
+FILES: `tools/fold_clusters.py` (in HEAD via d9a2c82/1cbeee9), `adaptive_apex/governance/fold_claims.py`, `adaptive_apex/governance/safe_commit.py`, `tools/fold_claim.py`, `tools/safe_commit.py`, `tests/test_wave_claims.py`, `research/R-WAVE-CLAIMS.md`, `.gitignore`
