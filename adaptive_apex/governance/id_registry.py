@@ -1175,6 +1175,23 @@ CL_DISPOSITION: dict = {
     # NO_INSTRUMENT is gone. The expanding estimation window is the measured
     # CAUSE and is logged as CL-171, not proposed.
     "168": "CR-REGIME-PROPOSALS",
+    # F22 `CR-HARNESS-HYGIENE` (2026-10-09, session -f2, addendum 681):
+    # harnesses, tests and daemons that changed or missed what they measured.
+    # A planted judge run is fenced (research/write_fence.py); every loop's
+    # watch set holds package __init__ files and path-loaded tools/ files,
+    # proved by an import oracle; build_l is pure of the emit counter and
+    # _next_seq can no longer reset it (CL-201, found by station 1: the live
+    # seq had fallen 27,759 -> ~9,920); the broker probe keeps every config
+    # comment; the fx test asserts its relation; a gate run cannot replace the
+    # record it is cited by (CL-204). The artifacts/ class is CL-205 (F66), OPEN
+    # (research/R-F22-harness-hygiene.md).
+    "85": "CR-HARNESS-HYGIENE",
+    "86": "CR-HARNESS-HYGIENE",
+    "102": "CR-HARNESS-HYGIENE",
+    "112": "CR-HARNESS-HYGIENE",
+    "156": "CR-HARNESS-HYGIENE",
+    "201": "CR-HARNESS-HYGIENE",
+    "204": "CR-HARNESS-HYGIENE",
     # F46 REGISTER-SHAPE-UNWATCHED (2026-10-09, session -29, addendum 669):
     # nothing read the registers' shape. `governance/register_shape.py`
     # diagnoses it (re-rendered, residue, malformed), snapshots each SOUND

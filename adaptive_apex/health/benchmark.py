@@ -485,9 +485,14 @@ FAULT_CLASS: Dict[str, str] = {
     # the judge drops ClusteredTrials.method: R-CL-18 rules the clustering
     # choice logged and no judged row carries it
     "CL-200": "K09",
+    # emit_seq.txt torn read resets the monotone counter (l_emitter._next_seq)
+    "CL-201": "K10",
     # a gate rewrites its committed artifact on every run, so the record a
     # ledger addendum cites and the file on disk stop agreeing
     "CL-204": "K05",
+    # artifacts/ append-only rule enforced nowhere; gates rewrite cited
+    # records
+    "CL-205": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

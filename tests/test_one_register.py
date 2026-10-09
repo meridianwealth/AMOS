@@ -433,7 +433,14 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: CL-204 (+2) and folds CL-55, CL-78 and CL-200 (-3). Other sessions' logs
 #: (CL-201, CL-203, CL-205) and folds not yet banked in this literal are
 #: theirs to bank; until they are, this test reads above the literal.
-UNFOLDED_CL_BASELINE = 59   # LOWERED 2026-10-09 by the F06 fold (CL-55, 78, 200), measured
+#: ~~UNFOLDED_CL_BASELINE = 59~~   # struck by the F22 fold below
+#: LOWERED 2026-10-09 by the F22 fold (L48 CR-HARNESS-HYGIENE, session -f2,
+#: addendum 681) by exactly its own -5: it LOGGED CL-201 and CL-205 (+2) and
+#: folds CL-85, 86, 102, 112, 156, 201 and 204 (-7; CL-204 was logged by F06,
+#: which banked its +1). MEASURED with build_index() and this file's own
+#: filter, in the working tree: before the seven dispositions 201 active, 141 disposed, 60 without (max id 205),
+#: after them 201 active, 148 disposed, 53 without (max id 205). Applied as a DELTA to whatever this line read.
+UNFOLDED_CL_BASELINE = 54   # LOWERED 2026-10-09 by the F22 fold (-5), measured
 #: F20 MEASURED, not reasoned (2026-10-09, twice, identical, after the "163"
 #: and "170" dispositions landed): `build_index()` reads **166 active CL
 #: issuances, 107 disposed, 59 not**, max id 170. F20's -2 ("163", L14
@@ -1053,6 +1060,13 @@ FOLDED_CL_IDS = frozenset({
     "55",     # L47 CR-TRIAL-SLOTS — a trial's regime label is the FILTERED composition of its window, naming its labeller (F06, addendum 680)
     "78",     # L47 CR-TRIAL-SLOTS — a trial's cluster is the measured, batch-scoped ONC id, written at resolution (F06, addendum 680)
     "200",    # L47 CR-TRIAL-SLOTS — the judged row logs the clustering method that RAN (F06, logged and folded by the same act, addendum 680)
+    "85",     # L48 CR-HARNESS-HYGIENE — the planted judge's writes are fenced to its scratch, refused and recorded (F22, addendum 681)
+    "86",     # L48 CR-HARNESS-HYGIENE — every loop watches every file it loads, incl. package __init__ and path loads (F22, addendum 681)
+    "102",    # L48 CR-HARNESS-HYGIENE — the broker probe sets two values in place and keeps every comment (F22, addendum 681)
+    "112",    # L48 CR-HARNESS-HYGIENE — the determinism test no longer asserts exclusive use of the shared counter (F22, addendum 681)
+    "156",    # L48 CR-HARNESS-HYGIENE — the fx-isolation test asserts the relation, not a live count (F22, addendum 681)
+    "201",    # L48 CR-HARNESS-HYGIENE — the emit counter cannot reset; only render_l mints it, after the gate (F22, logged and folded by the same act)
+    "204",    # L48 CR-HARNESS-HYGIENE — a gate run writes scratch; a record is created exclusively, never replaced (F22, logged by F06)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
