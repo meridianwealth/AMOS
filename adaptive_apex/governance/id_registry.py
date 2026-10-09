@@ -973,6 +973,13 @@ CL_DISPOSITION: dict = {
     # keys its record on the estimator version. Its sibling, the same-day
     # rho_proxy, is LOGGED as CL-149 (F49), not folded.
     "137": "CR-CROSS-ASSET-SCALES",
+    # L38 - F49 `SAME-DAY-RHO-PROXY` (2026-10-08, session -29): the loop reads
+    # `PANEL-I2`, I1 with `rho_proxy` the MEAN of the same-day ratio over five
+    # rows — chosen by a pre-registered rule on the fit span, the mean of
+    # ratios over the ratio of sums MEASURED (8 of 8 worlds), DISLOCATION
+    # flips 42 -> 18 held out. I2 is DERIVED from I1, which F33's and F40's
+    # evidence still reads (research/R-F49-windowed-rho.md).
+    "149": "CR-CROSS-ASSET-COMOVEMENT",
     # L29 - F24 `EVIDENCE-NOT-IN-THE-TREE` (addendum 640, and the dated note
     # under it: the Seq row is L29, not the L28 the block was composed with).
     # CL-60: three of the four cited measurements are now re-runnable with a
@@ -1037,6 +1044,37 @@ CL_DISPOSITION: dict = {
     # mean -0.016. The proxy's own fidelity is CL-164, logged, not folded
     # (research/R-CL147-held-book-series-key.md).
     "147": "CR-HELD-BOOK-SERIES",
+    # F57 `ISUS-RESEARCH-PROXY` (2026-10-09, CL-164): `t0_parity.SERIES_SPEC`
+    # now states its basis, its ROLE (SPY.US is the research object
+    # BH-ISUS-001 was judged on, addendum 130) and the TRADE ROUTE it stands
+    # in for (ISUS.LSE adjusted, GBX, account GBP); `testing/proxy_fidelity.py`
+    # replays the real paper engine on both, in shadow, every tester cycle.
+    # WHICH series T1 scores on is R-F57-1, HALT class 7, raised and not
+    # taken (research/R-F57-isus-research-proxy.md).
+    "164": "CR-ISUS-PROXY-FIDELITY",
+    # F56 `DONE-CREDITED-TO-ANY-COMMIT` (2026-10-09, session -eb, CL-160):
+    # `done_index` refuses credit for a claim naming a file NO commit has held
+    # (five live rows read BUILT-AND-VERIFIED that way, four on the `346b10c`
+    # WIP snapshot), prefers a same-day commit whose SUBJECT names the claim,
+    # and records every credit's basis; TOUCH credits are listed, never
+    # refused — a required link would refuse 56 of 160 real builds
+    # (research/R-F56-done-credit.md).
+    "160": "CR-DONE-CREDIT",
+    # F02 `GATES-THAT-CANNOT-FAIL`, Seq L39 (2026-10-08). The four rulings of
+    # addenda 621-623 BUILT exactly — g2 stamped a ranking score (CL-01);
+    # seven doors with `drawdown_envelope` RETIRED, still computed, its
+    # re-raise `R-CL-31` PENDING_TRIGGER (CL-02); the stale share in SHADOW on
+    # every judged row (CL-03). CL-128's "never" branch declared with no
+    # verdict moved; CL-165, found by the cluster's own gate, fixed; CL-13
+    # asked of the REAL judge (`scripts/mc_f02_gates.py` leg J). CL-65 is NOT
+    # disposed: its figures are derived, wired nowhere, and owed back to
+    # Hussain (research/R-F02-gates-that-cannot-fail.md).
+    "01": "CR-GATES-CAN-FAIL",
+    "02": "CR-GATES-CAN-FAIL",
+    "03": "CR-GATES-CAN-FAIL",
+    "13": "CR-GATES-CAN-FAIL",
+    "128": "CR-GATES-CAN-FAIL",
+    "165": "CR-GATES-CAN-FAIL",
     # F27 — the cluster tool reports OPEN work: every display derives a
     # cluster's open rows from the live register (`open_in`, `rows_label`),
     # `waves()` stops counting folded rows' modules and DONE clusters, and
@@ -1069,21 +1107,6 @@ CL_DISPOSITION: dict = {
     # moved fell OUT of the targeting table at K 120 -> 82: detection got
     # worse (CL-157; research/R-F54-opportunity-stage-moved.md).
     "157": "CR-OPPORTUNITY-STAGE",
-    # F02 `GATES-THAT-CANNOT-FAIL`, Seq L39 (2026-10-08). The four rulings of
-    # addenda 621-623 BUILT exactly — g2 stamped a ranking score (CL-01);
-    # seven doors with `drawdown_envelope` RETIRED, still computed, its
-    # re-raise `R-CL-31` PENDING_TRIGGER (CL-02); the stale share in SHADOW on
-    # every judged row (CL-03). CL-128's "never" branch declared with no
-    # verdict moved; CL-165, found by the cluster's own gate, fixed; CL-13
-    # asked of the REAL judge (`scripts/mc_f02_gates.py` leg J). CL-65 is NOT
-    # disposed: its figures are derived, wired nowhere, and owed back to
-    # Hussain (research/R-F02-gates-that-cannot-fail.md).
-    "01": "CR-GATES-CAN-FAIL",
-    "02": "CR-GATES-CAN-FAIL",
-    "03": "CR-GATES-CAN-FAIL",
-    "13": "CR-GATES-CAN-FAIL",
-    "128": "CR-GATES-CAN-FAIL",
-    "165": "CR-GATES-CAN-FAIL",
     # F50 — the forward stage gets its STANDING JUDGE (CL-150): T-R7's
     # dial-crossed demote, R-CL-16's stop-out and T-R14's retire, wired into
     # the tester loop per addendum 651 and its dated note; the CUSUM leg left
@@ -1107,6 +1130,61 @@ CL_DISPOSITION: dict = {
     # strategy that acted; a hold never supersedes (testing/forward_judge.py
     # `write_verdicts`, research/R-F50-forward-judge.md §5c).
     "169": "CR-FORWARD-JUDGE",
+    # F52 — the run-room executor's access errors were Windows sharing
+    # violations on `os.replace` of two git-TRACKED files (a `git hash-object`
+    # loop fails 0.5% of replaces with the exact logged repr), logged by
+    # `repr` without the path. Fixed by a POSIX rename + bounded retry
+    # (`runtime/durable_replace.py`), readers that share DELETE, a guarded
+    # lifecycle that never strands a run, and P1 escalation from the
+    # executor's own fault log. Station 1 found the worse half the row did
+    # not name: the tracked runs store was REWOUND by the 2026-10-03 stash
+    # and a VERIFIED command was walked again; a write-ahead nonce journal
+    # outside git closes it (`runtime/executor_record.py`). The general
+    # class is CL-167, logged, not folded
+    # (research/R-F52-executor-access-denied.md).
+    "153": "CR-EXECUTOR-WRITES",
+    # F53 MILESTONE-UNSCORED (2026-10-08, session -5b): nothing scored the
+    # current milestone's seven done-measures. `health/milestone_score.py`
+    # reads each from its own record as of run_on — MET, NOT_MET, or
+    # UNMEASURED with the reason and the distance — nightly in shadow. The
+    # row's "0 of 7" held in outcome and not in kind: one measured fail, six
+    # unmeasured. D7's unproposed class is CL-168, logged, not folded
+    # (research/R-F53-milestone-score.md).
+    "154": "CR-MILESTONE-SCORE",
+    # F20's last row (2026-10-09): component 41 graded the T1->T2 GATE's
+    # outcomes as the promotion judge's verdicts on all four lenses (GREEN
+    # 47/47). Its lenses now read the judge's own verdict ledger, stage record
+    # and T2 status together, every clause plant-tested quiet and firing
+    # (`health/promotion_judge_check.py`, research/R-CL163-promotion-judge-
+    # check.md). The writer's same-day loss it reads is CL-169, logged into
+    # F50, not folded.
+    "163": "CR-CHECK-CAN-ANSWER",
+    # CL-170, logged and fixed by the same F20 session: I09's remainder. The
+    # telemetry periods (components 37/38/40/42) and the harness ledger's own
+    # grounding (Q50.G1) were whole-population checks over a HEAD-capped read
+    # of stores that outgrew it; HC.read_attest had named the ledger AMBER
+    # since 2026-10-07. Both now stream (`rows_where` / `count_rows`).
+    "170": "HC-READ-ATTEST",
+    # F59 `CR-REGIME-PROPOSALS` (2026-10-09). D7 §4 grades TWO adaptation
+    # classes Stage-1 shadow-testable and `research/shadow_proposals.py`'s own
+    # docstring said D7 graded one — R4 clause (a) in pure form. The first
+    # class now has a generator (`research/regime_proposals.py`): the live
+    # calm/volatile boundary, a Markov-corrected unconditional-coverage
+    # occasion at R-KILL-4's level, bounded by the parameter's own documented
+    # purpose, with both forecast heads scorable from market data. Measure 7's
+    # NO_INSTRUMENT is gone. The expanding estimation window is the measured
+    # CAUSE and is logged as CL-171, not proposed.
+    "168": "CR-REGIME-PROPOSALS",
+    # F46 REGISTER-SHAPE-UNWATCHED (2026-10-09, session -29, addendum 669):
+    # nothing read the registers' shape. `governance/register_shape.py`
+    # diagnoses it (re-rendered, residue, malformed), snapshots each SOUND
+    # register every alerts cycle and restores row by row with a proof. The
+    # writer is LOCATED: Obsidian 1.14.4's Live Preview table editor, both
+    # 10-08 occurrences replayed byte-exact; CL-161's CL-28/CL-107 claim
+    # refuted, its three bare-pipe rows escaped (R-F46-2)
+    # (research/R-F46-register-shape.md).
+    "146": "CR-REGISTER-SHAPE",
+    "161": "CR-REGISTER-SHAPE",
 }
 
 
@@ -1125,8 +1203,15 @@ CL_DISPOSITION: dict = {
 #: mis-shaped row fails, and so does an excuse for a row that is no longer
 #: mis-shaped. **CL-28 is deliberately absent:** it was correctly escaped all
 #: along and the escape-aware `_cells` reads it, so it needs no excuse.
+#:
+#: SHRUNK 2026-10-09 by F46 (CL-161, addendum 669): ~~"CL-15", "CL-76",
+#: "CL-77"~~ — their eight content pipes are escaped (ruling R-F46-2,
+#: self-resolved, provisional), each new line un-escaping to its old line
+#: exactly. Declaring them protected them from this parser and NOT from the
+#: writer that damaged them: Obsidian's table editor splits on a bare pipe and
+#: pads inside the cell, and honours `\|`. The retired-items rows are a
+#: closed register and stay declared.
 MISSHAPED_ROWS: tuple = (
-    "CL-15", "CL-76", "CL-77",                      # the fault log
     "CP-G1", "CP-G2", "CP-Q3", "CP-Q4", "REG-42",   # retired-items.md
 )
 
@@ -1504,10 +1589,21 @@ def build_index(vault: Optional[Path] = None,
                 f"environments — callers that tolerate that must check "
                 f"`vault_present()` first rather than catching this.")
         text = path.read_text(encoding="utf-8", errors="replace")
-        if site.kind == "table":
-            out.extend(_parse_table_site(text, site))
-        else:
-            out.extend(_parse_heading_site(text, site))
+        try:
+            if site.kind == "table":
+                out.extend(_parse_table_site(text, site))
+            else:
+                out.extend(_parse_heading_site(text, site))
+        except RegisterShapeChanged as e:
+            # F46 (CL-146): every reader failed at once on 2026-10-08 and none
+            # said why. The raise stands — readers stay fail-closed — and now
+            # carries the cause and the safe route when an editor re-rendered
+            # the table. Imported here: the module imports this one.
+            from adaptive_apex.governance.register_shape import explain
+            hint = explain(text, site.register)
+            if not hint:
+                raise
+            raise RegisterShapeChanged(f"{e} {hint}") from e
     return Index(tuple(out))
 
 

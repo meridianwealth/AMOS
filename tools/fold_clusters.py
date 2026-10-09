@@ -427,7 +427,7 @@ CLUSTERS = (
                   "nothing, the cost-sensitivity pool check cannot tell its "
                   "own writes from the loop's, and the checker reads "
                   "architecture-to-code gaps and never the reverse",
-        rows=("20", "84", "88", "90", "91", "92", "163"),
+        rows=("20", "84", "88", "90", "91", "92", "163", "170"),
         files=("adaptive_apex/health/monitors.py",
                "adaptive_apex/health/plant_weekly.py",
                "adaptive_apex/health/spec_requirements.py",
@@ -847,7 +847,7 @@ CLUSTERS = (
     Cluster(
         key="F50-PASS-CANNOT-BE-REVOKED",
         mechanism="the forward stage that addendum 643 hands a passed cell's later life to has no standing judge: `promotion_judge` is built and tested, its only first-party caller is a script absent from `daemon_manager.LOOPS`, and the decay monitor the tester loop does run files lessons that no consumer turns into a state change",
-        rows=("150", "162"),
+        rows=("150", "162", "169"),
         files=("adaptive_apex/testing/promotion_judge.py", "scripts/t2_live_run.py", "adaptive_apex/research/decay_monitor.py"),
         tier=2,
         note="Found by BUILDING CL-140's gate, not by reading: the gate's replay on the real stores named the one revocation it prevents and the question followed. Needs Hussain's ruling before any build — what a forward flag DOES to a passed strategy is a governance call (the session that wrote addenda 642/643 said so in this tree). Do not fold this with F01: F01 builds the ruled refusal, this asks what replaces what the refusal removed.",
@@ -907,6 +907,30 @@ CLUSTERS = (
         files=("adaptive_apex/testing/t0_parity.py",),
         tier=2,
         note="Found 2026-10-08 by the F47 session while folding CL-147, which made the held book READ the declaration and deliberately did not judge it. Measured fit is on the row; the research note is research/R-CL147-held-book-series-key.md",
+    ),
+    Cluster(
+        key="F58-TRACKED-LIVE-STORES",
+        mechanism="live daemon stores tracked by git are rewound by whole-tree git operations in a shared tree",
+        rows=("167",),
+        files=("scripts/daemon_manager.py", ".gitignore"),
+        tier=2,
+        note="Untracking a store that is EVIDENCE is a ruling (runs.jsonl is the record per CLAUDE.md's C1 pointer); CL-131 / addendum 633 is the precedent for live stores out of git. Measure which stores are dedup memories first. DECLINED PROPOSALS at intake — F28-LIVE-PATH-RESIDUE: F28 is the live order path's residue (locks, partial fills); this is git rewinding tracked store files, not the order path; F32-REGIME-LOOPS-NOT-RUNNING: F32 is two loops that were not registered or running; here every loop runs and its store is rewound underneath it; F50-PASS-CANNOT-BE-REVOKED: F50 is a pass verdict that cannot be revoked; this is a version-control operation rewinding live append-only files.",
+    ),
+    Cluster(
+        key="F59-D7-CLASS-UNPROPOSED",
+        mechanism="`research/shadow_proposals.py` — D7's first Stage-1 class (regime thresholds, volatility-conditioned sizing, signal decay) has no shadow-proposal generator",
+        rows=("168",),
+        files=("adaptive_apex/research/shadow_proposals.py",),
+        tier=2,
+        note="Build a generator for the class, on market data, registered and scored under section 25 like the universe response; milestone_score.proposal_generators gains its record and measure 7 moves without a criterion change.",
+    ),
+    Cluster(
+        key="F60-REGIME-WINDOW-UNBOUNDED",
+        mechanism="`adaptive_apex/runtime/regime_estimator.py` `filtered_labels` sets its threshold from an unbounded expanding window, so a falling volatility level shrinks the volatile states toward nothing and no parameter proposal can reach the cause",
+        rows=("171",),
+        files=("adaptive_apex/runtime/regime_estimator.py",),
+        tier=2,
+        note="Research the estimation window against Pesaran and Timmermann's bias-variance trade-off with the break times unknown, then build what the research supports: a bounded or weighted sample, a declared domain, or a stated refusal. The F59 generator's record is the measurement; the window is the cause and it is a code change, not a D7 parameter adaptation. DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: that cluster's mechanism is the JUDGE's validation-set handling — which rows reach a verdict and on what held-back data. This fault is in the regime LABELLER's estimation window, upstream of any judge, and its fix changes regime_estimator.py rather than anything the judge reads. The shared files are the two loops that call both, which is file overlap and not mechanism.; F10-LOOP-COST-INPUT: that cluster's mechanism is the COST input the loop resolves per cell — schedules, routes and size-dependence. This fault touches no cost figure at all: the labeller takes closes and returns a state, and the fix bounds a quantile's sample. The overlap is again the two calling loops, not the mechanism.; F15-PREMIUM-AND-BUCKET-ROUTE: that cluster's mechanism is how a candidate is ROUTED to a premium family and a bucket — the admission path. This fault is the drift of a label those routes may later condition on; it changes no routing rule and no bucket definition, and its fix is in the estimator. Overlap is the callers only..",
     ),
 )
 
@@ -1146,6 +1170,174 @@ def waves(gate_tiers: bool = True) -> list:
     return out
 
 
+# --------------------------------------------------------------------------
+# TWO LAYERS — research for every cluster, builds for the READY ones
+# (break test 2026-10-09, `scripts/mc_wave_claims.py`, research note
+# `research/R-WAVE-CLAIMS.md`; approved by Hussain: "yes").
+#
+# `waves()` above is KEPT AS IT IS and is the `--waves --legacy` view:
+# `scripts/mc_orchestration.py`, `scripts/mc_cluster_status.py` and
+# `scripts/mc_wave_claims.py` measured on it and their recorded figures must
+# not move. What follows is the view the measurement favoured: ready-first
+# plus the phase split (-42% makespan against the barrier waves), with
+# function-level claims on the hub (a further ~7%).
+# --------------------------------------------------------------------------
+
+#: The one file most clusters must edit. Contention on it is read at FUNCTION
+#: granularity; every other file stays at file level.
+HUB = "loop_background.py"
+
+#: A FORECAST, NOT THE TRUTH. The hub functions (and `module::NAME` constants)
+#: each cluster's OPEN rows name, read BY HAND against the `loop_background.py`
+#: AST on 2026-10-09 (the break test's reading, `scripts/mc_wave_claims.py`
+#: `HUB_FUNCTIONS`). A mechanical derivation from the Where cells was tried
+#: and REFUTED: it produced spurious and missing functions, and ten Where
+#: cells cite pre-refactor line numbers. Under-declaration measured ~0.5 on
+#: n = 4 commits. So this map only PACKS the build waves; **the claim taken at
+#: build start (`tools/fold_claim.py claim`) is the truth**, and the commit-time
+#: check (`tools/safe_commit.py`) enforces it. A hub cluster with no entry here
+#: claims the WHOLE hub file. Kept apart from `CLUSTERS` on purpose: the fault
+#: door (`tools/log_fault.py`) writes `Cluster(...)` entries, and a separate
+#: map cannot collide with it.
+HUB_CLAIMS = {
+    "F03-DATA-GATE-GATES-NOTHING": ("prepare_instrument", "needs_reask",
+                                    "module::MIN_HISTORY"),
+    "F04-SHAPE-MAP-COVERAGE": ("hunt_plan", "run_cell_pipeline",
+                               "module::EFFECTS", "module::KU_HYPS"),
+    "F05-SPAWN-ROUTE-AND-EDGE-MAP": ("run_cell_pipeline", "module::EFFECTS"),
+    "F06-TRIAL-REGISTRY-BLANK-SLOTS": ("judge_survivor", "_class_dial_measure"),
+    "F07-HUNT-ALLOCATOR-LEARNER": ("prepare_instrument",),
+    "F09-LOOP-RECORD-UNTIMED": ("judge_survivor", "log"),
+    "F10-LOOP-COST-INPUT": ("cost_blocks_for", "prepare_instrument",
+                            "run_cell_pipeline", "module::CLASS_COST"),
+    "F12-ENSEMBLE-STATION": ("judge_survivor", "run_cell_pipeline"),
+    "F13-BREADTH-AND-THEME": ("judge_survivor", "run_cell_pipeline"),
+    "F14-VENDOR-FETCH-AND-TIME": ("prepare_instrument",),
+    "F15-PREMIUM-AND-BUCKET-ROUTE": ("hunt_plan", "main", "judge_survivor",
+                                     "module::EFFECTS"),
+    "F17-CREATION-FEEDBACK-CIRCUIT": ("judge_survivor",),
+    "F22-HARNESS-HYGIENE": ("class_dial", "cost_blocks_for",
+                            "module::LIVE_LAG"),
+    "F29-RESTATED-CACHES": ("prepare_instrument", "run_cell_pipeline", "main"),
+    "F38-REJUDGE-DIAL-RACE": ("_class_dial_measure", "class_dial"),
+    "F60-REGIME-WINDOW-UNBOUNDED": ("_forward_regime",),
+}
+
+#: Stations a ruling-blocked cluster may work: re-verify, cluster, rank.
+#: Station 4's refusal ("no cluster is researched around an un-ruled premise")
+#: STAYS — lifting it measured +0.5h to +3.6h WORSE at every sweep point.
+BLOCKED_STATIONS = "1-3 (re-verify, cluster, rank)"
+READY_STATIONS = "1-6 (to the break test), then BUILD when its wave comes"
+
+
+def claim_units(c: "Cluster") -> set:
+    """What a cluster's BUILD claims: files, and `HUB::fn` on the hub.
+
+    The OPEN rows' surface (`surfaces(c, open_only=True)`), with the hub
+    replaced by its declared functions from `HUB_CLAIMS`. With no declared
+    functions the hub is claimed WHOLE — conservative, never optimistic.
+    """
+    s = surfaces(c, open_only=True)
+    if HUB not in s:
+        return s
+    fns = HUB_CLAIMS.get(c.key)
+    if not fns:
+        return s
+    return (s - {HUB}) | {f"{HUB}::{f}" for f in fns}
+
+
+def units_overlap(a: set, b: set) -> bool:
+    """Two claims collide on a shared unit, or when either holds the WHOLE hub
+    and the other holds any part of it."""
+    if a & b:
+        return True
+    ha = HUB in a or any(x.startswith(HUB + "::") for x in a)
+    hb = HUB in b or any(x.startswith(HUB + "::") for x in b)
+    return ha and hb and (HUB in a or HUB in b)
+
+
+def ruling_queue_ids() -> set:
+    """The ids the rulings sitting holds, read exactly as `--blockers` reads
+    them. Raises if the sitting is unreadable — the caller says so."""
+    import os
+    from adaptive_apex.alerts import rulings as RL
+    vault = os.environ.get("AMOS_VAULT") or os.path.expanduser(
+        "~/Documents/AMOS-vault")
+    return {str(getattr(i, "item_id", None) or getattr(i, "id", "?"))
+            for i in RL.queue(str(REPO), vault)}
+
+
+def ruling_blocked(qids: set, live: set = None) -> dict:
+    """cluster key -> its OPEN rows the sitting holds. A cluster in here is
+    NOT READY: it holds no build claim and is researched to station 3 only."""
+    live = open_rows() if live is None else live
+    finished = done_keys()
+    out = {}
+    for c in CLUSTERS:
+        if c.key in finished:
+            continue
+        hits = [f"CL-{r}" for r in open_in(c, live) if f"CL-{r}" in qids]
+        if hits:
+            out[c.key] = hits
+    return out
+
+
+def build_waves(blocked: set, gate_tiers: bool = True) -> list:
+    """The BUILD layer: READY clusters only, greedy-packed on `claim_units`.
+
+    Same order, tier gate and `alone` placement as `waves()`; what differs is
+    (1) a ruling-blocked cluster is not packed at all — it holds no claim, and
+    re-packs in the moment its ruling lands — and (2) the hub collides at
+    FUNCTION level. Re-computed on every run, so a fold or a ruling re-packs it.
+    The tier gate gates BUILDS only (provisional reading of Hussain's
+    2026-10-06 ruling; gating research too costs ~2h, on F38 alone).
+    """
+    finished = done_keys()
+    todo = [c for c in CLUSTERS
+            if c.key not in finished and c.key not in blocked]
+    unit = {c.key: claim_units(c) for c in todo}
+    frees = {c.key: sum(1 for b in todo if b.key != c.key
+                        and units_overlap(unit[c.key], unit[b.key]))
+             for c in todo}
+
+    def pack(group: list) -> list:
+        group = sorted(group, key=lambda c: (c.tier, -frees[c.key], c.key))
+        packed = []
+        while group:
+            wave, taken = [], []
+            for c in list(group):
+                if any(units_overlap(unit[c.key], t) for t in taken):
+                    continue
+                wave.append(c)
+                taken.append(unit[c.key])
+                group.remove(c)
+            packed.append(wave)
+        return packed
+
+    gated = set(TIER_GATE) if gate_tiers else set()
+    out = []
+    for phase in ([t for t in (1, 2, 3) if t not in gated], sorted(gated)):
+        if not phase:
+            continue
+        out += pack([c for c in todo if not c.alone and c.tier in phase])
+        out += [[c] for c in todo if c.alone and c.tier in phase]
+    return out
+
+
+def research_layer(blocked: dict) -> list:
+    """The RESEARCH layer: every live cluster, claim-free, with the stations
+    it may work now. Research claims no EXISTING code file: its writes are new
+    files (a measurement script, an mc_ gate, plant tests in a NEW test file)
+    and register rows, row by row, under the shared write set."""
+    finished = done_keys()
+    out = []
+    for c in sorted((c for c in CLUSTERS if c.key not in finished),
+                    key=lambda c: (c.key in blocked, c.tier, c.key)):
+        out.append((c, BLOCKED_STATIONS if c.key in blocked
+                    else READY_STATIONS, blocked.get(c.key, [])))
+    return out
+
+
 PROTOCOL = """\
 THE SHARED WRITE SET — the four places every fold touches, and the rules that
 make concurrent folds survivable. Each rule was paid for on 2026-10-06, when
@@ -1243,7 +1435,11 @@ def main(argv=None) -> int:
                     help="fail unless every open fault is in exactly one "
                          "cluster (the ratchet)")
     ap.add_argument("--waves", action="store_true",
-                    help="parallel-safe waves of clusters")
+                    help="two layers: RESEARCH (every cluster) and BUILD "
+                         "waves (ready clusters, function-level on the hub)")
+    ap.add_argument("--legacy", action="store_true",
+                    help="with --waves: the old single-layer file-level "
+                         "waves, which the mc_ gates measured on")
     ap.add_argument("--conflicts", action="store_true")
     ap.add_argument("--declared-only", action="store_true",
                     help="the BLIND graph, from the hand-written file "
@@ -1539,6 +1735,66 @@ def main(argv=None) -> int:
             print(f"  {pair}")
             for w in why:
                 print(f"      {w}")
+        return 0
+
+    if args.waves and not args.legacy:
+        try:
+            qids, sitting_err = ruling_queue_ids(), None
+        except Exception as exc:                       # pragma: no cover
+            qids, sitting_err = set(), exc
+        blocked = ruling_blocked(qids, live_now)
+        print("TWO LAYERS — research runs on EVERY cluster now; a build takes "
+              "a claim only\nwhen its cluster is READY (no open row in the "
+              "rulings queue). Re-run after\nany ruling or fold: both layers "
+              "re-pack. The SHARED WRITE SET is excluded by\nconstruction; "
+              "see --protocol. The old view is --waves --legacy.\n")
+        if sitting_err is not None:
+            print(f"!! THE RULINGS SITTING IS UNREADABLE ({sitting_err}) — "
+                  "readiness is UNVERIFIED;\n!! every cluster is shown as "
+                  "ready. Do not take a claim on this reading.\n")
+        R = research_layer(blocked)
+        rrows = sum(len(open_in(c, live_now)) for c, _, _ in R)
+        print(f"RESEARCH LAYER  —  {len(R)} cluster(s), {rrows} open fault "
+              f"row(s), no claims")
+        for c, stations, hits in R:
+            flag = "  [ALONE]" if c.alone else ""
+            print(f"    {c.key:32s} tier {c.tier}  "
+                  f"{rows_label(c, live_now)}{flag}  stations {stations}")
+            if hits:
+                print(f"        ruling-blocked by {', '.join(hits)} — stops "
+                      "after station 3")
+        print()
+        B = build_waves(set(blocked))
+        for n, w in enumerate(B, 1):
+            rows = sum(len(open_in(c, live_now)) for c in w)
+            print(f"BUILD WAVE {n}  —  {len(w)} cluster(s), {rows} open fault "
+                  f"row(s), {len(w)} session(s) in parallel")
+            for c in w:
+                flag = "  [ALONE]" if c.alone else ""
+                gate = "  [tier gate: after tiers 1-2]" if c.tier in TIER_GATE \
+                    else ""
+                print(f"    {c.key:32s} tier {c.tier}  "
+                      f"{rows_label(c, live_now)}{flag}{gate}")
+                hub = sorted(u.split("::", 1)[1] for u in claim_units(c)
+                             if u.startswith(HUB + "::"))
+                if hub:
+                    print(f"        hub forecast: {', '.join(hub)}")
+                elif HUB in claim_units(c):
+                    print("        hub forecast: WHOLE FILE (no declared "
+                          "functions)")
+            print()
+        if not B:
+            print("BUILD LAYER — empty: no cluster is ready.\n")
+        print(f"{len(B)} build wave(s) over {sum(len(w) for w in B)} ready "
+              f"cluster(s); {len(blocked)} ruling-blocked cluster(s) research "
+              "to station 3.")
+        print("""
+THE HUB COLUMN IS A FORECAST (`HUB_CLAIMS`). The truth is the claim taken at
+build start — `py -3.14 tools/fold_claim.py claim CLUSTER --session ID ...` —
+and the commit-time check in `tools/safe_commit.py` refuses an edit outside
+it. Run about 3-4 sessions: makespan did not move with more (S=2/4/8 ->
+160/152/152h); more sessions only added idle. The biggest lever is how fast
+rulings land: `--blockers` names them.""")
         return 0
 
     if args.waves:

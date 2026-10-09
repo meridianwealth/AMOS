@@ -377,24 +377,39 @@ FAULT_CLASS: Dict[str, str] = {
     # a register row whose own cells cannot be split by any reader but one,
     # and the unsafe-row list misses two of five
     "CL-161": "K06",
-    # the ratified traded instrument (ISUS, GBP share class) and SERIES_SPEC's
-    # research series (SPY.US, USD) are one holding described two ways
-    "CL-164": "K05",
     # the spec's verdicts table and T-R14 give different final routes for a
     # score fall with no dial crossed; the code implements the table
     "CL-162": "K05",
-    # composer refusal type and the haircut's raise disagree; the loop catches
-    # only the composer's
-    "CL-165": "K05",
-    # the per-strategy risk ladder steps against a stop-out it never reaches;
-    # 0 of 57 real cells engage
-    "CL-172": "K01",
     # a check named for the promotion judge, GREEN on all 46 runs, whose input
     # cannot carry two of the five states it grades
     "CL-163": "K01",
+    # the ratified traded instrument (ISUS, GBP share class) and SERIES_SPEC's
+    # research series (SPY.US, USD) are one holding described two ways
+    "CL-164": "K05",
+    # composer refusal type and the haircut's raise disagree; the loop catches
+    # only the composer's
+    "CL-165": "K05",
     # fold_clusters --check vs the intake door: partly-folded is NOT OK to one
     # and written by the other
     "CL-166": "K05",
+    # tracked live stores rewound by a whole-tree git op: a store left wrong
+    # by a non-atomic write (F52, addendum of 2026-10-08)
+    "CL-167": "K10",
+    # D7 section 4 rules regime/sizing/decay adaptation Stage-1 testable; no
+    # generator proposes in it
+    "CL-168": "K09",
+    # a stage-record act whose (strategy, day) key matches no act on the
+    # verdict ledger
+    "CL-169": "K14",
+    # a monitor reading the oldest rows of a store that outgrew its read cap:
+    # the newest rows are never read
+    "CL-170": "K04",
+    # the expanding-window regime threshold drifts and no mechanism can act on
+    # the cause
+    "CL-171": "K09",
+    # the per-strategy risk ladder steps against a stop-out it never reaches;
+    # 0 of 57 real cells engage
+    "CL-172": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
