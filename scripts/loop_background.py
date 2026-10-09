@@ -55,6 +55,11 @@ import yaml                                                   # noqa: E402
 import scripts.run_specifications as rs                       # noqa: E402
 from adaptive_apex.data_vendors.market_data import (          # noqa: E402
     IntradayUnavailable, get_bars, get_daily)
+# `F43 CR-TRUSTED-PREFIX` (fault `CL-142`). Imported HERE, beside `get_bars`,
+# because the two are one act: that module's own docstring states it returns
+# the series UNCHANGED and leaves the tail to *"the consumer's own rule"*,
+# and this is the rule. A reader who finds one should find the other.
+from adaptive_apex.series import trusted_series as tsx        # noqa: E402
 from adaptive_apex.research import known_knowns               # noqa: E402
 from adaptive_apex.research.creation_score import (           # noqa: E402
     CreationScoreMisuse, compute)
@@ -90,6 +95,12 @@ _G3_RECORD = None            # C8: g3 resolutions (retention shortfalls)
 _PERIOD_ROWS = None          # C9: the tester's period rows (live dials)
 _F25_LEDGER = RunningScoreLedger()   # C1: F25 initialised at the pass
 _GATE_RECORDS = {}           # C10: data-gate verdicts by (instrument@iv)
+#: `F43 CR-TRUSTED-PREFIX` (fault `CL-142`, benchmark class `K09`): one
+#: R-TB-4 reading per (instrument@iv) the sweep LOADED — the state, the basis
+#: and how many bars the series' own record refused. A REPORT the loop
+#: carries, like the four above; the slice itself happens at the loader and
+#: this is only its record, folded at sweep end into one line.
+_TRUSTED_READINGS = {}       # F43: R-TB-4 readings by (instrument@iv)
 #: Build order line 8 (item 5, 2026-09-18): the sweep's prediction seam —
 #: fitted ONCE per sweep pass from the record as it stood at sweep start,
 #: registers an expectation for every cell BEFORE it runs, resolves it in
@@ -1718,6 +1729,26 @@ def main() -> None:
             f"resolved now {_sc['resolved_now']}, totals {_sc['totals']}")
     except Exception as exc:
         log(f"shadow proposals sweep-end record failed: {type(exc).__name__}: {exc}")
+    # `F43 CR-TRUSTED-PREFIX` (fault `CL-142`): what R-TB-4 actually did this
+    # sweep, folded. The line says what the rule could not REACH as a count
+    # per state, never as a silence — a sweep in which the rule reached
+    # nothing and one in which it reached everything and excluded nothing are
+    # different runs, and this tells them apart. Guarded: a record never
+    # breaks the sweep.
+    try:
+        if _TRUSTED_READINGS:
+            # The store holds the RECORDED form, not the readings: a reading
+            # carries `kept`, and retaining those across a `--continuous`
+            # sweep would hold every bar the loop had loaded.
+            _tf = tsx.fold(_TRUSTED_READINGS.values())
+            log(tsx.line(_tf, run_on))
+            STATE.mkdir(parents=True, exist_ok=True)
+            (STATE / "bg_trusted_prefix.json").write_text(
+                json.dumps({"run_on": run_on, "fold": _tf,
+                            "readings": _TRUSTED_READINGS},
+                           indent=1, sort_keys=True), encoding="utf-8")
+    except Exception as exc:
+        log(f"trusted-prefix sweep-end record failed: {type(exc).__name__}: {exc}")
     try:
         STATE.mkdir(parents=True, exist_ok=True)
         (STATE / "bg_data_gate.json").write_text(
@@ -2416,6 +2447,26 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
         mark(iv_key, f"no data: {type(exc).__name__}: {str(exc)[:90]}",
              refusal=_refusal_row(exc, sym, hunt_iv))
         return None
+    # `F43 CR-TRUSTED-PREFIX` (fault `CL-142`, addendum of 2026-10-08).
+    # R-TB-4: *"Bars beyond it are declared incomplete and must not be
+    # consumed: excluded from replay windows and from fitting, with the
+    # exclusion visible rather than silent... A consumer that ignores the
+    # marker is the defect."* THIS IS THAT CONSUMER. Ratified 2026-08-14 and
+    # reaching no loop until now: 870 of 5,105 loadable cells were fitted one
+    # bar past their own declared prefix, and the newest bar is the one a live
+    # decision keys on. Research: `research/R-CL142-trusted-prefix-at-the-sweep.md`.
+    #
+    # **IT SITS ABOVE `TRUNCATE` AND THAT IS NOT INCIDENTAL:** `trusted_bars`
+    # counts FROM THE START, so the front-trim below invalidates it. Moving
+    # these lines after it would drop the wrong bars silently.
+    #
+    # Where the series' own record cannot answer (146 cache files today, 134
+    # of them the legacy `_ohlcv` shape) NOTHING is excluded and the state is
+    # recorded by name — an exclusion needs a declaration, and refusing here
+    # would stop the sweep on a sidecar that predates the schema.
+    _tr = tsx.trusted_reading(series, spec.get("symbol") or sym, hunt_iv)
+    _TRUSTED_READINGS[iv_key] = _tr.as_dict()
+    series = _tr.kept
     if sym in TRUNCATE:
         series = [(d, p) for d, p in series
                   if d >= TRUNCATE[sym]]
@@ -2483,6 +2534,20 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
     _GATE_RECORDS[iv_key]["turnover_basis"] = (
         "the most demanding family turnover prior, so can_test is "
         "the conservative reading across families")
+    # F43 (CL-142): R-TB-4 requires the exclusion be *"visible rather than
+    # silent"*, so it goes on its OWN key of the record the loop already
+    # writes, and from there onto the fabric's hand-off rows. It says NOT
+    # APPLIED with its state where the record could not answer, so a reader
+    # can tell "nothing excluded" from "nothing asked".
+    #
+    # **IT IS NOT APPENDED TO `provenance=` ABOVE, AND THAT WAS FOUND BY
+    # RUNNING IT.** This first did exactly that, on the belief the gate
+    # record carried its own provenance string. `creation_feedback.
+    # data_gate_record` CONSUMES that argument into `evaluate()` and returns
+    # a dict without it, so the note reached a reader nowhere — R-TB-4's
+    # visibility requirement silently unmet by the one edit that claimed to
+    # meet it. An own key also cannot perturb the data gate's verdict.
+    _GATE_RECORDS[iv_key]["trusted_prefix"] = _tr.note()
     try:      # written per instrument: the fabric's hand_off rows
         STATE.mkdir(parents=True, exist_ok=True)   # read it mid-sweep
         (STATE / "bg_data_gate.json").write_text(

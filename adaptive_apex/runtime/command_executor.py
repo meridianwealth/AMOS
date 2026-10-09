@@ -51,6 +51,10 @@ from dataclasses import dataclass
 from typing import Callable, Optional
 
 from adaptive_apex.reporting import receipts
+# F52 / CL-153: a replace that survives a concurrent reader, and the record
+# kept OUTSIDE git (the write-ahead nonce journal, the fault log).
+from adaptive_apex.runtime import durable_replace as dr
+from adaptive_apex.runtime import executor_record as xr
 # The READ side lives under reporting/ (an observer prefix to the loop-stage
 # derivation) so the emitter never imports THIS module — its runner table
 # names scripts, which the closure walker follows as subprocess reach.
@@ -216,27 +220,30 @@ def seen_nonces(rows: list) -> set:
 
 
 def write_heartbeat(root: str, *, now: float, pid: int, state: str,
-                    run_id: Optional[str], interval_s: int) -> None:
-    path = heartbeat_path(root)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump({"pid": pid, "t": _iso(now), "epoch": now,
-                   "state": state, "run_id": run_id,
-                   "interval_s": interval_s}, fh)
-    os.replace(tmp, path)
+                    run_id: Optional[str], interval_s: int) -> int:
+    """Whole-file write through `durable_replace` (F52): a concurrent
+    reader costs a retry, not the poll. Returns the retries it took."""
+    return dr.write_json(heartbeat_path(root), {
+        "pid": pid, "t": _iso(now), "epoch": now, "state": state,
+        "run_id": run_id, "interval_s": interval_s})
 
 
-def write_command_map(root: str, runner_map: Optional[dict] = None) -> None:
+def write_command_map(root: str, runner_map: Optional[dict] = None) -> int:
     """The declared map, WRITTEN as a store the emitter reads (never
     imported): per command, what would run, what it witnesses, its
-    budget, or why it is refused. Atomic; refreshed at every poll."""
+    budget, or why it is refused. Atomic; checked at every poll and
+    REWRITTEN ONLY WHEN IT CHANGED (F52: the map is fixed per code version,
+    so rewriting it every 5 s only doubled the replaces a reader can
+    collide with). Returns the retries it took (0 when unchanged)."""
     path = map_path(root)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump(map_rows(runner_map), fh, ensure_ascii=False, indent=1)
-    os.replace(tmp, path)
+    rows = map_rows(runner_map)
+    try:
+        with open(path, encoding="utf-8") as fh:
+            if json.load(fh) == rows:
+                return 0
+    except (OSError, ValueError):
+        pass
+    return dr.write_json(path, rows, ensure_ascii=False, indent=1)
 
 
 # -------------------------------------------------------------- envelope
@@ -483,8 +490,8 @@ def execute(root: str, charter_root: str, env: dict, *, now: float,
         if state in TERMINAL:
             # the heartbeat goes idle BEFORE the terminal emit, so the page
             # never shows "executing" beside a finished run (live proof)
-            write_heartbeat(root, now=clock(), pid=pid, state="idle",
-                            run_id=None, interval_s=interval_s)
+            heartbeat_best_effort(root, now=clock(), pid=pid, state="idle",
+                                  run_id=None, interval_s=interval_s)
         if emit:
             try:
                 emit()
@@ -503,7 +510,10 @@ def execute(root: str, charter_root: str, env: dict, *, now: float,
         return _row("expired", detail=f"expired at {env['valid_until']} "
                                       f"— fail closed (design: validity)")
     rows, _ = read_rows(path)
-    if env["nonce"] in seen_nonces(rows):
+    # F52: the journal's rows go THROUGH seen_nonces, so a nonce the runs
+    # store lost to a git rewind is still known (and the trust plant, which
+    # blanks seen_nonces, still blanks every memory and still goes RED).
+    if env["nonce"] in seen_nonces(rows + list(xr.journalled(root).values())):
         return _row("failed", detail=f"REFUSED — duplicate nonce "
                                      f"{env['nonce'][:12]}… (idempotency)")
     if runner.argv is None:
@@ -518,13 +528,70 @@ def execute(root: str, charter_root: str, env: dict, *, now: float,
             and not os.path.exists(os.path.join(root, script))):
         return _row("failed", detail=f"REFUSED — runner script absent on "
                                      f"disk: {script}")
+    # F52: WRITE-AHEAD — the nonce is remembered OUTSIDE git before anything
+    # can run (at-most-once; executor_record's docstring). No journal, no run.
+    try:
+        xr.journal_nonce(root, input_id=env["input_id"], nonce=env["nonce"],
+                         cmd=env["cmd"], t=_iso(clock()), pid=pid)
+    except Exception as exc:
+        why = dr.describe(exc)
+        xr.record_fault(root, kind="journal_unwritable", t=_iso(clock()),
+                        detail=why, path=xr.journal_path(root), run_id=rid,
+                        pid=pid)
+        return _row("failed", detail=f"REFUSED — the nonce journal could not "
+                                     f"be written ({why[:160]}); a command is "
+                                     f"never run unjournalled (at-most-once)")
+    spawned = [False]
+    try:
+        return _execute_journalled(root, charter_root, env, runner, values,
+                                   today, rid, base, _row, spawned,
+                                   clock=clock, pid=pid,
+                                   interval_s=interval_s, child_env=child_env)
+    except Exception as exc:
+        # F52: a store write that failed AFTER the run was queued used to
+        # escape to poll_once and strand the run QUEUED (never re-polled:
+        # it has a row) or EXECUTING under the live pid (reconcile reads
+        # other pids only). Close it here, saying which side of the spawn
+        # the failure fell on; if even that row cannot be written, the
+        # next poll's sweep closes it.
+        why = dr.describe(exc)
+        phase = ("after the runner started — outcome unknown"
+                 if spawned[0] else
+                 "before the runner started — it never ran")
+        xr.record_fault(root, kind="stranded_run", t=_iso(clock()),
+                        detail=f"{phase}: {why}",
+                        path=getattr(exc, "filename", None), run_id=rid,
+                        pid=pid)
+        return _row("failed", detail=f"executor fault {phase}: {why[:200]}")
+
+
+def heartbeat_best_effort(root: str, **kw) -> int:
+    """The heartbeat is a PROJECTION of the run store, never the record, so
+    a refused heartbeat write must not abort a run (F52: it used to, and
+    left the run stranded). An exhausted budget is a fault row; returns
+    retries, or -1 when the write was refused."""
+    try:
+        return write_heartbeat(root, **kw)
+    except Exception as exc:
+        xr.record_fault(root, kind="write_refused", t=_iso(kw.get("now") or 0),
+                        detail=dr.describe(exc),
+                        path=heartbeat_path(root), run_id=kw.get("run_id"),
+                        pid=kw.get("pid"))
+        return -1
+
+
+def _execute_journalled(root, charter_root, env, runner, values, today, rid,
+                        base, _row, spawned, *, clock, pid, interval_s,
+                        child_env):
+    """The journalled half of `execute`: queued -> executing -> terminal.
+    Split out (F52) so ONE handler can close the run on any failure."""
     _row("queued", detail=f"accepted: {runner.title} · {runner.note[:120]}")
     argv = _child_argv(runner, today, values)
     started_at = clock()
     _row("executing", detail=f"argv: {' '.join(os.path.basename(a) if i == 0 else a for i, a in enumerate(argv))}",
          started_at=started_at, timeout_s=runner.timeout_s)
-    write_heartbeat(root, now=started_at, pid=pid, state="executing",
-                    run_id=rid, interval_s=interval_s)
+    heartbeat_best_effort(root, now=started_at, pid=pid, state="executing",
+                          run_id=rid, interval_s=interval_s)
     cenv = dict(os.environ)
     cenv["APEX_CHARTER_ROOT"] = charter_root
     cenv.setdefault("PYTHONIOENCODING", "utf-8")
@@ -534,6 +601,7 @@ def execute(root: str, charter_root: str, env: dict, *, now: float,
                                  if cenv.get("PYTHONPATH") else "")
     if child_env:
         cenv.update(child_env)
+    spawned[0] = True                    # from here the effect may exist
     res = run_child(argv, cwd=root, env=cenv, timeout_s=runner.timeout_s,
                     clock=clock,
                     on_tick=lambda t: write_heartbeat(
@@ -599,7 +667,22 @@ def reconcile_after_restart(root: str, *, pid: int, now: float,
     rows, _ = read_rows(path)
     closed = []
     for rid, r in fold(rows).items():
-        if r.get("state") != "executing" or r.get("pid") == pid:
+        if r.get("pid") == pid:
+            continue
+        if r.get("state") == "queued":
+            # F52: QUEUED is written before the spawn, so a run a dead
+            # executor left queued never ran — said so, not "unknown".
+            row = {"id": rid, "cmd": r.get("cmd"),
+                   "input_id": r.get("input_id"), "nonce": r.get("nonce"),
+                   "sim": r.get("sim"), "pid": pid, "state": "failed",
+                   "t": _iso(clock()),
+                   "detail": f"executor restarted with the run still queued "
+                             f"(pid {r.get('pid')} gone) — the runner never "
+                             f"started"}
+            append_row(path, row)
+            closed.append(row)
+            continue
+        if r.get("state") != "executing":
             continue
         wd = "artefact not checked"
         if charter_root:
@@ -636,16 +719,54 @@ def poll_once(root: str, charter_root: str, *, now: float,
     failure to read the ledger is reported in the summary and the
     heartbeat, not thrown."""
     summary = {"pending": 0, "executed": [], "torn_ledger": False,
-               "error": None}
+               "error": None, "retries": 0}
     try:
-        write_command_map(root, runner_map)
-        write_heartbeat(root, now=now, pid=pid, state="idle", run_id=None,
-                        interval_s=interval_s)
+        # F52: the map and the heartbeat are PROJECTIONS — a refused write
+        # is a fault row and a counted retry, never a lost poll
+        try:
+            summary["retries"] += write_command_map(root, runner_map)
+        except Exception as exc:
+            xr.record_fault(root, kind="write_refused", t=_iso(now),
+                            detail=dr.describe(exc), path=map_path(root),
+                            pid=pid)
+        hb = heartbeat_best_effort(root, now=now, pid=pid, state="idle",
+                                   run_id=None, interval_s=interval_s)
+        summary["retries"] += max(hb, 0)
+        summary["executed"].extend(
+            sweep_stranded(root, pid=pid, clock=clock))
         rows, _ = read_rows(runs_path(root))
         pend, torn = pending_inputs(charter_root, rows)
         summary["torn_ledger"] = torn
         summary["pending"] = len(pend)
+        journal = xr.journalled(root)
         for inp in pend:
+            iid = str(inp.get("id"))
+            if iid in journal:
+                # F52: journalled BEFORE it ran, yet the runs store holds no
+                # row for it — the store was rewound (a git stash / checkout
+                # of the tracked file) or a row was lost. NEVER re-run it:
+                # close it in the store, name the journal, file the fault.
+                j = journal[iid]
+                why = (f"REFUSED — the nonce journal (outside git) recorded "
+                       f"this input at {j.get('t')} (pid {j.get('pid')}), "
+                       f"but the runs store holds no row for it: the store "
+                       f"was rewound or a row was lost; not re-run "
+                       f"(at-most-once)")
+                r = {"id": "run-" + iid, "cmd": _cmd_of(inp),
+                     "input_id": iid, "nonce": j.get("nonce"),
+                     "sim": bool(inp.get("sim")), "pid": pid,
+                     "state": "failed", "t": _iso(clock()), "detail": why}
+                append_row(runs_path(root), r)
+                xr.record_fault(root, kind="store_rewound", t=_iso(clock()),
+                                detail=why, path=runs_path(root),
+                                run_id=r["id"], pid=pid)
+                if emit:
+                    try:
+                        emit()
+                    except Exception:
+                        pass
+                summary["executed"].append(r)
+                continue
             env, why = parse_envelope(inp, now)
             if env is None:
                 r = {"id": "run-" + str(inp.get("id")),
@@ -664,11 +785,48 @@ def poll_once(root: str, charter_root: str, *, now: float,
                         pid=pid, runner_map=runner_map, emit=emit,
                         interval_s=interval_s, child_env=child_env)
             summary["executed"].append(r)
-        write_heartbeat(root, now=clock(), pid=pid, state="idle",
-                        run_id=None, interval_s=interval_s)
+        if summary["executed"]:
+            hb = heartbeat_best_effort(root, now=clock(), pid=pid,
+                                       state="idle", run_id=None,
+                                       interval_s=interval_s)
+            summary["retries"] += max(hb, 0)
     except Exception as exc:          # never into the loop
-        summary["error"] = _redact(repr(exc))[:300]
+        # F52: describe(), not repr() — repr dropped the path and the
+        # WinError, so the log could never say WHICH file was refused
+        summary["error"] = _redact(dr.describe(exc))[:300]
+        xr.record_fault(root, kind="poll_error", t=_iso(now),
+                        detail=summary["error"],
+                        path=getattr(exc, "filename", None), pid=pid)
     return summary
+
+
+def sweep_stranded(root: str, *, pid: int,
+                   clock: Callable[[], float]) -> list:
+    """F52: close every run THIS pid left QUEUED or EXECUTING. Execution is
+    serial and `execute` returns before the next poll, so at a poll's start
+    no run of this pid can be in flight: one that reads non-terminal was
+    stranded by a store write that failed mid-walk (the case
+    `reconcile_after_restart`, which reads OTHER pids, never reached).
+    QUEUED precedes the spawn, so it never ran; EXECUTING's outcome is
+    unknown. Each closure is a fault row."""
+    path = runs_path(root)
+    rows, _ = read_rows(path)
+    closed = []
+    for rid, r in fold(rows).items():
+        if r.get("pid") != pid or r.get("state") not in ("queued", "executing"):
+            continue
+        phase = ("the runner never started" if r.get("state") == "queued"
+                 else "outcome unknown")
+        row = {"id": rid, "cmd": r.get("cmd"), "input_id": r.get("input_id"),
+               "nonce": r.get("nonce"), "sim": r.get("sim"), "pid": pid,
+               "state": "failed", "t": _iso(clock()),
+               "detail": f"stranded {r.get('state')} under the live executor "
+                         f"(a store write failed mid-run) — {phase}"}
+        append_row(path, row)
+        xr.record_fault(root, kind="stranded_run", t=row["t"],
+                        detail=row["detail"], path=path, run_id=rid, pid=pid)
+        closed.append(row)
+    return closed
 
 
 # ------------------------------------------------------------ projection

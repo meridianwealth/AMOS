@@ -815,6 +815,33 @@ CHANGES: Tuple[Registered, ...] = (
                                     "question (pre-registered, grade E) — shadow "
                                     "until one moves a question out of the list"),
         can_shadow=True),
+    Registered(
+        _c("F53", "the current milestone's done-measures, scored",
+           "CL-154: nothing scored the seven Stage-1 exit measures; the newest "
+           "tally was addendum 288's '0 of 7 met' of 2026-09-17, cited to chat "
+           "evidence with no per-measure record, and every reader quoted it",
+           "HC.milestone.stage_exit: per measure MET / NOT_MET / UNMEASURED "
+           "(with the reason and the distance) from its own record as of run_on; "
+           "AMBER only when the scorer is out of step with the contract"),
+        ("HC.milestone.stage_exit",), (), 25,
+        (True, "on the live estate of 2026-10-08: measure 4 NOT_MET on the "
+               "2026-08-08 gate run; the other six UNMEASURED, each with its "
+               "reason — the '0 of 7' read six absent measurements as fails"),
+        (True, "tests/test_f53_milestone_score.py: below-floor, awaiting-horizon, "
+               "a post-dated snapshot and a passed gate without its ground truth "
+               "each stay UNMEASURED; the live contract reads no integrity finding"),
+        (True, "one receipt a night; its colour is the scorer's soundness, never "
+               "the distance, so a long stage cannot become a nightly alarm"),
+        adjacent_by_hand=(True, "scripts/mc_f53_milestone_score.py: the real "
+                                "scorer agrees with an independent oracle on 600 "
+                                "planted estates over three seeds; five plants "
+                                "RED on every seed"),
+        prospective_by_hand=(False, "the audit caught its own author's measure-7 "
+                                    "key on the first live run, but inside the "
+                                    "build that wrote it — not an instance it "
+                                    "could not have been shaped by; shadow until "
+                                    "a contract amendment after adoption is read"),
+        can_shadow=True),
 )
 
 

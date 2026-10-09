@@ -95,16 +95,20 @@ def fold(rows: list) -> dict:
 
 
 def read_heartbeat(root: str) -> Optional[dict]:
+    # F52 / CL-153: opened SHARING DELETE so the executor's replace never
+    # collides with this read (a plain open() blocked it; measured)
+    from adaptive_apex.runtime.durable_replace import open_shared
     try:
-        with open(heartbeat_path(root), encoding="utf-8") as fh:
+        with open_shared(heartbeat_path(root)) as fh:
             return json.load(fh)
     except (OSError, json.JSONDecodeError):
         return None
 
 
 def read_map(root: str) -> Optional[dict]:
+    from adaptive_apex.runtime.durable_replace import open_shared
     try:
-        with open(map_path(root), encoding="utf-8") as fh:
+        with open_shared(map_path(root)) as fh:
             m = json.load(fh)
         return m if isinstance(m, dict) else None
     except (OSError, json.JSONDecodeError):

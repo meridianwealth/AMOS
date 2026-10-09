@@ -488,6 +488,15 @@ def main() -> int:
     receipts.append(question_proof_receipt(
         run_on, ".", shadow="HC.discrimination.questions" in in_shadow)[0])
 
+    # 6w. F53 / CL-154 (2026-10-08): the CURRENT milestone's done-measures,
+    # each read from its own record with its date - MET, NOT_MET, or
+    # UNMEASURED with the reason and the distance; rows, never a tally. The
+    # receipt's colour is the SCORER's soundness against the contract, never
+    # the distance. Born in shadow (H68). Appends data/health/milestone_scores.jsonl.
+    from adaptive_apex.health.milestone_score import milestone_receipt
+    receipts.append(milestone_receipt(
+        run_on, ".", shadow="HC.milestone.stage_exit" in in_shadow)[0])
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

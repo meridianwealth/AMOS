@@ -61,6 +61,18 @@ test-results/
 # runner lock and its holder record are runtime state, never committed
 data/live/locks/
 
+# F52 / CL-153 (addendum of 2026-10-08): the executor's memory OUTSIDE git.
+# The write-ahead nonce journal is what stops a signed command running twice
+# after a stash / checkout / reset rewinds the TRACKED runs store (it did, on
+# 2026-10-03), so it must never itself be rewindable. The fault log is the
+# record alerts/rules.executor_faults reads. Per-pid temp files are the
+# durable_replace scratch half of a whole-file write.
+data/runs/nonce_journal.jsonl
+data/runs/nonce_journal.jsonl.lock
+data/runs/executor_faults.jsonl
+data/runs/executor_faults.jsonl.lock
+data/runs/*.tmp
+
 # F46 / CL-146 (addendum of 2026-10-09): last-known-good copies of the vault
 # registers, taken each alerts cycle while a register reads SOUND, and the
 # damaged copy a repair keeps as evidence. Runtime state, never committed.

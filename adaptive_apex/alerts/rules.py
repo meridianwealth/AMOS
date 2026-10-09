@@ -19,9 +19,11 @@ Tiers (addendum 536, rulings resolved 2026-10-03):
   P1 ATTEND  an OPEN money-path work order; a fix-class-I task (input from
              Hussain); a T2 verdict (any state other than holding at T1); a cost
              DRIFT or ABSENT line; a stale series in the traded universe; a ruling
-             raised by the newest addendum; a vault register RE-RENDERED by an
-             editor or no longer parsing (F46 / CL-146, added 2026-10-09 —
-             self-resolved, the tier marked provisional in its addendum).
+             raised by the newest addendum; a run-room EXECUTOR FAULT from the
+             executor's own fault log (F52 / CL-153, added 2026-10-08 —
+             self-resolved, the tier marked provisional in its addendum); a vault
+             register RE-RENDERED by an editor or no longer parsing (F46 /
+             CL-146, added 2026-10-09 — self-resolved, provisional likewise).
   P2 DIGEST  `digest()` — one message a day, from the nightly report's own words.
   P3 RECORD  everything else: never a candidate.
 
@@ -265,6 +267,55 @@ def ruling_raised(root: str) -> Tuple[List[Candidate], List[str]]:
                       "MILESTONE_LEDGER.md", 50)], []
 
 
+#: F52 / CL-153 — chosen a priori. A day matches the digest's cadence (an
+#: older fault was already in a sent message); one poll_error is a single
+#: 5 s poll re-run at once and its writes now retry, so only THREE in a day
+#: says it is not a race. Every other executor fault kind is real on its
+#: first row: a write refused for the whole ~311 ms budget, a run stranded,
+#: a store found rewound, a journal that could not be written.
+EXECUTOR_FAULT_WINDOW_S = 24 * 3600
+EXECUTOR_POLL_ERROR_MIN = 3
+
+
+def executor_faults(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
+    """The run-room executor's own fault log (F52). Before it, a refused
+    write went to stdout only and the heartbeat read idle, so nothing
+    escalated (CL-153). One candidate per fault KIND per day, keyed on the
+    kind and the newest row's day so a standing fault is one alert a day."""
+    import time as _t
+    from adaptive_apex.runtime.executor_record import read_faults
+    p = os.path.join("data", "runs", "executor_faults.jsonl")
+    try:
+        rows = read_faults(root)
+    except Exception as e:
+        return [], [f"executor fault log unreadable: {p} ({e!r})"]
+    if not rows:
+        return [], []
+    recent: Dict[str, List[dict]] = {}
+    for r in rows:
+        try:
+            age = now - _t.mktime(_t.strptime(str(r.get("t"))[:19], "%Y-%m-%dT%H:%M:%S"))
+        except (ValueError, OverflowError):
+            continue
+        if 0 <= age <= EXECUTOR_FAULT_WINDOW_S:
+            recent.setdefault(str(r.get("kind")), []).append(r)
+    out = []
+    for kind in sorted(recent):
+        rs = recent[kind]
+        if kind == "poll_error" and len(rs) < EXECUTOR_POLL_ERROR_MIN:
+            continue
+        newest = rs[-1]
+        out.append(Candidate(
+            P1, f"executor_fault:{kind}:{str(newest.get('t'))[:10]}", kind,
+            "RUN-ROOM EXECUTOR FAULT",
+            (f"{kind}: {len(rs)} in the last 24 h; newest {newest.get('t')}",
+             f"{str(newest.get('detail') or '')[:240]}",
+             f"path: {newest.get('path') or 'not named'}"
+             + (f"; run {newest.get('run_id')}" if newest.get("run_id") else "")),
+            p, 49))
+    return out, []
+
+
 def register_shape(root: str, *, vault=None) -> Tuple[List[Candidate], List[str]]:
     """F46 (CL-146): a vault register an editor RE-RENDERED, or one whose
     declared sites no longer parse. The verdict is
@@ -308,7 +359,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
     for c, d in (kill_switch(root), stuck_entry(root, now=now), daemons_down(daemon_alive),
                  money_path_orders(root), input_tasks(root), t2_verdicts(root),
                  cost_drift(root, day=day), stale_traded_series(root), ruling_raised(root),
-                 register_shape(root)):
+                 executor_faults(root, now=now), register_shape(root)):
         cands.extend(c); diags.extend(d)
     seen = set(); out = []
     for c in cands:                      # one candidate per key, first wins

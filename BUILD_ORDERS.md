@@ -4,7 +4,7 @@
 exact and every DONE marking is derived from the live register rather than
 remembered.*
 
-**26 clusters to do, 31 already
+**20 clusters to do, 40 already
 done.** Re-generate this file if it has been a while: the first version of it
 was stale within the hour because a session folded a whole cluster while it was
 being written.
@@ -101,7 +101,9 @@ before every build check the context as I don't want you to be in a position whe
 ---
 
 ## 2. F02-GATES-THAT-CANNOT-FAIL
-**tier 1 · 7 rows · can share a wave**
+**tier 1 · 1 of 7 rows open · can share a wave**
+
+**Already folded, not this window's work:** CL-01, CL-02, CL-03, CL-13, CL-128, CL-165. **Open:** CL-65.
 
 `research/robustness_gate.py` + `drawdown_limit.py` — doors whose own record shows they have never come out the other way, and a creation score that is recorded and never compared to anything
 
@@ -308,61 +310,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 6. F27-FAULT-INTAKE
-**tier 1 · 1 of 3 rows open · can share a wave**
-
-**Already folded, not this window's work:** CL-117, CL-159. **Open:** CL-166.
-
-`tools/fold_pending/` + `tools/fold_clusters.py` — the fault log has no INTAKE DOOR: a new fault is appended by whatever one-off script its session writes (NINE near-duplicate appliers now), nothing checks the row conforms to `FAULT_LOG_HEADER` before it lands, and assigning it to a cluster is unaid…
-
-<details><summary>paste this whole block into a fresh window</summary>
-
-```text
-Take cluster F27-FAULT-INTAKE.
-
-Before writing anything, run these in order:
-  py -3.14 tools/fold_clusters.py --cluster F27-FAULT-INTAKE
-  py -3.14 tools/fold_clusters.py --protocol
-  py -3.14 tools/rulings_tickets.py
-  git -C ~/Documents/AMOS-vault status --short 05-build/
-  py -3.14 -m pytest tests/ -q
-
-Then read, in full:
-  HANDOVER_2026-10-06_fault_fold_L10.md   (the seven stations, the standing
-                                           rules R1-R4 verbatim, and the
-                                           cross-session protocol)
-  MILESTONE_LEDGER.md, bottom-up          (start at the newest addendum;
-                                           the number moves hourly)
-
-THE SUITE IS NOT GREEN AND IT MAY NOT BE YOUR FAULT. The failures that are
-nobody's regression, and whether each one STILL fails, are verified live by
-  py -3.14 tools/known_failures.py
-— compare against that, never against a list written in a document. Record
-tests COLLECTED alongside tests PASSED, before and after your own changes.
-Never report a pass count alone — a pass count cannot detect a deleted test.
-
-OTHER SESSIONS ARE LIVE IN THIS TREE. Use ListAgents and SendMessage.
-Coordinate ids and shared files BEFORE you write. Never git stash. Never
-blanket-replace a shared file. Read `git diff` on every TRACKED file before
-you stage it — staging a path is not auditing what is in it.
-
-ONE CLUSTER ONLY. Stop and report when it is done. Report tests collected and
-passed, the addendum number you wrote, and anything you did NOT finish.
-
-okay let's do it in the following manner: make sure we do proper graded research before implementation. Primary sources first: journal papers, the practitioner's own book or blog, interview transcripts. Read at least one source that argues the other way. Grade every finding — **A** peer-reviewed and replicated · **B** practitioner-measured but self-published by someone selling something (say what) · **C** marketing or anecdote · **E** worth pre-registering as an experiment. Decide on A; let B shape; never lean on C. Reconcile the three sources rather than rank them: the code shows what actually runs, the vault shows what was intended and ruled, the research shows what is known to work each can be missing something the others supply. Where they disagree, work out *why* (stale document, unbuilt intent, an assumption the literature has since overturned) and decide on the reconciled picture not only that we should be break testing the research and see if we can double down and improvise on what's out there. if we do have a solution proposal which we think would be more superior we should put the solution into monte carlo to test it and then also double check if it misses scenarios that the research covered. before adopting it: reused holdout, hindsight labels, small N per cell, uncounted trials, cost differences, a settled ruling it re-opens, an existing module it duplicates. Fix what breaks; drop the fix if it can't be made honest. Only after that we implement.
-
-We will keep everything modular and will use a step by step approach. you need to work professionally and responsibly here. do as much as you can in one shot
-
-and solve any rulings you may need to solve on your own with proper research.
-
-before every build check the context as I don't want you to be in a position where your context is full mid build. once the context is full report back but till then you keep building. this is a very important mission and I don't want any loose ends
-```
-
-</details>
-
----
-
-## 7. F05-SPAWN-ROUTE-AND-EDGE-MAP
+## 6. F05-SPAWN-ROUTE-AND-EDGE-MAP
 **tier 2 · 5 rows · can share a wave**
 
 `research/spawn.py` — nine of ten designed creation routes cannot reach `spawn()`, a strategy carries no route id so nothing can fold performance by how it was born, `edge_map` arrives as the constant `"flat"`, and "mechanism" means two different things across the estate with the glossary defining n…
@@ -414,7 +362,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 8. F06-TRIAL-REGISTRY-BLANK-SLOTS
+## 7. F06-TRIAL-REGISTRY-BLANK-SLOTS
 **tier 2 · 2 rows · can share a wave**
 
 `research/trial_registry.py` — two declared slots that no writer has ever filled: `Trial.regime_label` (the spec's own join point, left blank) and `Trial.cluster_id`
@@ -466,7 +414,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 9. F07-HUNT-ALLOCATOR-LEARNER
+## 8. F07-HUNT-ALLOCATOR-LEARNER
 **tier 2 · 4 rows · can share a wave**
 
 `research/hunt_allocation.py` — the learner's return path is unplugged and the one plugged-in learner is fed a zero, `tier_budget` allocates nothing (the ruled 50/35/15 is reported per arm and never applied), the arm key keeps a vendor suffix so some arms can never be queued, and the only instrument…
@@ -518,7 +466,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 10. F09-LOOP-RECORD-UNTIMED
+## 9. F09-LOOP-RECORD-UNTIMED
 **tier 2 · 3 rows · can share a wave**
 
 `scripts/loop_background.py` + `data/loop_state/` — the loop's own logs are untimed prose, so the record cannot say WHEN, WHICH or WHY; the judged row persists no performance profile, so the moments and durations the gates need are recomputed or absent; and the judged-row files are not the full judg…
@@ -570,7 +518,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 11. F12-ENSEMBLE-STATION
+## 10. F12-ENSEMBLE-STATION
 **tier 2 · 2 rows · can share a wave**
 
 `research/spec_ensemble.py` — the ensemble station is skipped, so the judge sees the book's single point rather than the family's average; and experiment E1 was never run, where the pooled fit wins and today's cited defaults come LAST
@@ -622,7 +570,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 12. F13-BREADTH-AND-THEME
+## 11. F13-BREADTH-AND-THEME
 **tier 2 · 5 rows · can share a wave**
 
 `research/trial_clustering.py` + the mandate — nominal breadth is 3.6x effective, no theme taxonomy exists so the estate cannot say which return sources it captures, theme reachability is not derived from the mandate, breadth admission is never measured, and the ruled two-variants-per-theme bound is…
@@ -674,7 +622,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 13. F14-VENDOR-FETCH-AND-TIME
+## 12. F14-VENDOR-FETCH-AND-TIME
 **tier 2 · 4 rows · can share a wave**
 
 `data_vendors/market_data.py` + the fetch path — every exception is caught as one exception and re-asked next sweep with no memory, aux series are stale with three of four having no refresh path, intraday cells are produced in volume and have never reached a gate, and a timestamp the estate minted i…
@@ -726,7 +674,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 14. F15-PREMIUM-AND-BUCKET-ROUTE
+## 13. F15-PREMIUM-AND-BUCKET-ROUTE
 **tier 2 · 3 rows · can share a wave**
 
 the fabric-to-creation handover — the fabric holds presence at family x instrument and hands creation only family x bucket, no bucket VERDICT exists so creation judges bucket members individually, and creation has no hold/premium route at all (a premium its sweep finds is refused by KC1 on every tim…
@@ -778,7 +726,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 15. F17-CREATION-FEEDBACK-CIRCUIT
+## 14. F17-CREATION-FEEDBACK-CIRCUIT
 **tier 2 · 2 rows · can share a wave**
 
 `research/creation_score.py` + the checklist — deflation scope contradicts `creation_score`'s own stated contract, and there is no closed circuit from a failed strategy to the next spawn's convention (the pieces exist and nothing joins them)
@@ -830,61 +778,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 16. F20-HEALTH-ESTATE
-**tier 2 · 1 of 7 rows open · can share a wave**
-
-**Already folded, not this window's work:** CL-20, CL-84, CL-88, CL-90, CL-91, CL-92. **Open:** CL-163.
-
-`adaptive_apex/health/` — the checker has no discrimination question so it raised neither CL-02 nor CL-03, three monitors grade a month-old universe snapshot, the weekly sealed-plant harness crashed on every cell and the checker would have reported a pass, the power receipt reports a class at a leng…
-
-<details><summary>paste this whole block into a fresh window</summary>
-
-```text
-Take cluster F20-HEALTH-ESTATE.
-
-Before writing anything, run these in order:
-  py -3.14 tools/fold_clusters.py --cluster F20-HEALTH-ESTATE
-  py -3.14 tools/fold_clusters.py --protocol
-  py -3.14 tools/rulings_tickets.py
-  git -C ~/Documents/AMOS-vault status --short 05-build/
-  py -3.14 -m pytest tests/ -q
-
-Then read, in full:
-  HANDOVER_2026-10-06_fault_fold_L10.md   (the seven stations, the standing
-                                           rules R1-R4 verbatim, and the
-                                           cross-session protocol)
-  MILESTONE_LEDGER.md, bottom-up          (start at the newest addendum;
-                                           the number moves hourly)
-
-THE SUITE IS NOT GREEN AND IT MAY NOT BE YOUR FAULT. The failures that are
-nobody's regression, and whether each one STILL fails, are verified live by
-  py -3.14 tools/known_failures.py
-— compare against that, never against a list written in a document. Record
-tests COLLECTED alongside tests PASSED, before and after your own changes.
-Never report a pass count alone — a pass count cannot detect a deleted test.
-
-OTHER SESSIONS ARE LIVE IN THIS TREE. Use ListAgents and SendMessage.
-Coordinate ids and shared files BEFORE you write. Never git stash. Never
-blanket-replace a shared file. Read `git diff` on every TRACKED file before
-you stage it — staging a path is not auditing what is in it.
-
-ONE CLUSTER ONLY. Stop and report when it is done. Report tests collected and
-passed, the addendum number you wrote, and anything you did NOT finish.
-
-okay let's do it in the following manner: make sure we do proper graded research before implementation. Primary sources first: journal papers, the practitioner's own book or blog, interview transcripts. Read at least one source that argues the other way. Grade every finding — **A** peer-reviewed and replicated · **B** practitioner-measured but self-published by someone selling something (say what) · **C** marketing or anecdote · **E** worth pre-registering as an experiment. Decide on A; let B shape; never lean on C. Reconcile the three sources rather than rank them: the code shows what actually runs, the vault shows what was intended and ruled, the research shows what is known to work each can be missing something the others supply. Where they disagree, work out *why* (stale document, unbuilt intent, an assumption the literature has since overturned) and decide on the reconciled picture not only that we should be break testing the research and see if we can double down and improvise on what's out there. if we do have a solution proposal which we think would be more superior we should put the solution into monte carlo to test it and then also double check if it misses scenarios that the research covered. before adopting it: reused holdout, hindsight labels, small N per cell, uncounted trials, cost differences, a settled ruling it re-opens, an existing module it duplicates. Fix what breaks; drop the fix if it can't be made honest. Only after that we implement.
-
-We will keep everything modular and will use a step by step approach. you need to work professionally and responsibly here. do as much as you can in one shot
-
-and solve any rulings you may need to solve on your own with proper research.
-
-before every build check the context as I don't want you to be in a position where your context is full mid build. once the context is full report back but till then you keep building. this is a very important mission and I don't want any loose ends
-```
-
-</details>
-
----
-
-## 17. F22-HARNESS-HYGIENE
+## 15. F22-HARNESS-HYGIENE
 **tier 2 · 5 rows · can share a wave**
 
 harnesses and daemons that contaminate what they measure — the planted judge harness writes into LIVE loop state, the creation daemon is not restarted when the rule engine changes, the broker probe rewrites `config/system.yaml` through a YAML dumper and destroys every comment, and a determinism test…
@@ -936,7 +830,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 18. F29-RESTATED-CACHES
+## 16. F29-RESTATED-CACHES
 **tier 2 · 1 rows · can share a wave**
 
 `research/trial_registry.py` and the `.US` caches — a judged trial carries no fingerprint of the bytes it was scored on, while `market_data.get_daily` re-fetches back-adjusted closes that restate on every dividend
@@ -988,60 +882,10 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 19. F46-REGISTER-SHAPE-UNWATCHED
-**tier 2 · 2 rows · can share a wave**
+## 17. F50-PASS-CANNOT-BE-REVOKED
+**tier 2 · 1 of 3 rows open · can share a wave**
 
-the one register's SHAPE is watched by nothing on its own account: an external writer can re-render `05-build/open-items.md` wholesale and every append-only monitor passes because no content is lost, while every register reader fails at once and the obvious repair, a git checkout of the file, destro…
-
-<details><summary>paste this whole block into a fresh window</summary>
-
-```text
-Take cluster F46-REGISTER-SHAPE-UNWATCHED.
-
-Before writing anything, run these in order:
-  py -3.14 tools/fold_clusters.py --cluster F46-REGISTER-SHAPE-UNWATCHED
-  py -3.14 tools/fold_clusters.py --protocol
-  py -3.14 tools/rulings_tickets.py
-  git -C ~/Documents/AMOS-vault status --short 05-build/
-  py -3.14 -m pytest tests/ -q
-
-Then read, in full:
-  HANDOVER_2026-10-06_fault_fold_L10.md   (the seven stations, the standing
-                                           rules R1-R4 verbatim, and the
-                                           cross-session protocol)
-  MILESTONE_LEDGER.md, bottom-up          (start at the newest addendum;
-                                           the number moves hourly)
-
-THE SUITE IS NOT GREEN AND IT MAY NOT BE YOUR FAULT. The failures that are
-nobody's regression, and whether each one STILL fails, are verified live by
-  py -3.14 tools/known_failures.py
-— compare against that, never against a list written in a document. Record
-tests COLLECTED alongside tests PASSED, before and after your own changes.
-Never report a pass count alone — a pass count cannot detect a deleted test.
-
-OTHER SESSIONS ARE LIVE IN THIS TREE. Use ListAgents and SendMessage.
-Coordinate ids and shared files BEFORE you write. Never git stash. Never
-blanket-replace a shared file. Read `git diff` on every TRACKED file before
-you stage it — staging a path is not auditing what is in it.
-
-ONE CLUSTER ONLY. Stop and report when it is done. Report tests collected and
-passed, the addendum number you wrote, and anything you did NOT finish.
-
-okay let's do it in the following manner: make sure we do proper graded research before implementation. Primary sources first: journal papers, the practitioner's own book or blog, interview transcripts. Read at least one source that argues the other way. Grade every finding — **A** peer-reviewed and replicated · **B** practitioner-measured but self-published by someone selling something (say what) · **C** marketing or anecdote · **E** worth pre-registering as an experiment. Decide on A; let B shape; never lean on C. Reconcile the three sources rather than rank them: the code shows what actually runs, the vault shows what was intended and ruled, the research shows what is known to work each can be missing something the others supply. Where they disagree, work out *why* (stale document, unbuilt intent, an assumption the literature has since overturned) and decide on the reconciled picture not only that we should be break testing the research and see if we can double down and improvise on what's out there. if we do have a solution proposal which we think would be more superior we should put the solution into monte carlo to test it and then also double check if it misses scenarios that the research covered. before adopting it: reused holdout, hindsight labels, small N per cell, uncounted trials, cost differences, a settled ruling it re-opens, an existing module it duplicates. Fix what breaks; drop the fix if it can't be made honest. Only after that we implement.
-
-We will keep everything modular and will use a step by step approach. you need to work professionally and responsibly here. do as much as you can in one shot
-
-and solve any rulings you may need to solve on your own with proper research.
-
-before every build check the context as I don't want you to be in a position where your context is full mid build. once the context is full report back but till then you keep building. this is a very important mission and I don't want any loose ends
-```
-
-</details>
-
----
-
-## 20. F50-PASS-CANNOT-BE-REVOKED
-**tier 2 · 2 rows · can share a wave**
+**Already folded, not this window's work:** CL-150, CL-162. **Open:** CL-169.
 
 the forward stage that addendum 643 hands a passed cell's later life to has no standing judge: `promotion_judge` is built and tested, its only first-party caller is a script absent from `daemon_manager.LOOPS`, and the decay monitor the tester loop does run files lessons that no consumer turns into a…
 
@@ -1092,18 +936,18 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 21. F52-EXECUTOR-ACCESS-DENIED
+## 18. F58-TRACKED-LIVE-STORES
 **tier 2 · 1 rows · can share a wave**
 
-`scripts/loop_executor.py` + `runtime/command_executor.py` — the executor cycle raises an access error it records and nobody escalates
+live daemon stores tracked by git are rewound by whole-tree git operations in a shared tree
 
 <details><summary>paste this whole block into a fresh window</summary>
 
 ```text
-Take cluster F52-EXECUTOR-ACCESS-DENIED.
+Take cluster F58-TRACKED-LIVE-STORES.
 
 Before writing anything, run these in order:
-  py -3.14 tools/fold_clusters.py --cluster F52-EXECUTOR-ACCESS-DENIED
+  py -3.14 tools/fold_clusters.py --cluster F58-TRACKED-LIVE-STORES
   py -3.14 tools/fold_clusters.py --protocol
   py -3.14 tools/rulings_tickets.py
   git -C ~/Documents/AMOS-vault status --short 05-build/
@@ -1144,18 +988,18 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 22. F53-MILESTONE-UNSCORED
+## 19. F60-REGIME-WINDOW-UNBOUNDED
 **tier 2 · 1 rows · can share a wave**
 
-`data/health/goal_contract.json` + `health/checkers/double_loop.py` — the milestone's done-measures are validated as a template and never scored
+`adaptive_apex/runtime/regime_estimator.py` `filtered_labels` sets its threshold from an unbounded expanding window, so a falling volatility level shrinks the volatile states toward nothing and no parameter proposal can reach the cause
 
 <details><summary>paste this whole block into a fresh window</summary>
 
 ```text
-Take cluster F53-MILESTONE-UNSCORED.
+Take cluster F60-REGIME-WINDOW-UNBOUNDED.
 
 Before writing anything, run these in order:
-  py -3.14 tools/fold_clusters.py --cluster F53-MILESTONE-UNSCORED
+  py -3.14 tools/fold_clusters.py --cluster F60-REGIME-WINDOW-UNBOUNDED
   py -3.14 tools/fold_clusters.py --protocol
   py -3.14 tools/rulings_tickets.py
   git -C ~/Documents/AMOS-vault status --short 05-build/
@@ -1196,111 +1040,7 @@ before every build check the context as I don't want you to be in a position whe
 
 ---
 
-## 23. F56-DONE-CREDITED-TO-ANY-COMMIT
-**tier 2 · 1 rows · can share a wave**
-
-`done_index` verifies a BUILT claim by asking whether a commit touched a file the claim names on or after the claim's date, never whether that commit contains the claimed work - so a shared file committed by other sessions verifies claims that are still entirely uncommitted
-
-<details><summary>paste this whole block into a fresh window</summary>
-
-```text
-Take cluster F56-DONE-CREDITED-TO-ANY-COMMIT.
-
-Before writing anything, run these in order:
-  py -3.14 tools/fold_clusters.py --cluster F56-DONE-CREDITED-TO-ANY-COMMIT
-  py -3.14 tools/fold_clusters.py --protocol
-  py -3.14 tools/rulings_tickets.py
-  git -C ~/Documents/AMOS-vault status --short 05-build/
-  py -3.14 -m pytest tests/ -q
-
-Then read, in full:
-  HANDOVER_2026-10-06_fault_fold_L10.md   (the seven stations, the standing
-                                           rules R1-R4 verbatim, and the
-                                           cross-session protocol)
-  MILESTONE_LEDGER.md, bottom-up          (start at the newest addendum;
-                                           the number moves hourly)
-
-THE SUITE IS NOT GREEN AND IT MAY NOT BE YOUR FAULT. The failures that are
-nobody's regression, and whether each one STILL fails, are verified live by
-  py -3.14 tools/known_failures.py
-— compare against that, never against a list written in a document. Record
-tests COLLECTED alongside tests PASSED, before and after your own changes.
-Never report a pass count alone — a pass count cannot detect a deleted test.
-
-OTHER SESSIONS ARE LIVE IN THIS TREE. Use ListAgents and SendMessage.
-Coordinate ids and shared files BEFORE you write. Never git stash. Never
-blanket-replace a shared file. Read `git diff` on every TRACKED file before
-you stage it — staging a path is not auditing what is in it.
-
-ONE CLUSTER ONLY. Stop and report when it is done. Report tests collected and
-passed, the addendum number you wrote, and anything you did NOT finish.
-
-okay let's do it in the following manner: make sure we do proper graded research before implementation. Primary sources first: journal papers, the practitioner's own book or blog, interview transcripts. Read at least one source that argues the other way. Grade every finding — **A** peer-reviewed and replicated · **B** practitioner-measured but self-published by someone selling something (say what) · **C** marketing or anecdote · **E** worth pre-registering as an experiment. Decide on A; let B shape; never lean on C. Reconcile the three sources rather than rank them: the code shows what actually runs, the vault shows what was intended and ruled, the research shows what is known to work each can be missing something the others supply. Where they disagree, work out *why* (stale document, unbuilt intent, an assumption the literature has since overturned) and decide on the reconciled picture not only that we should be break testing the research and see if we can double down and improvise on what's out there. if we do have a solution proposal which we think would be more superior we should put the solution into monte carlo to test it and then also double check if it misses scenarios that the research covered. before adopting it: reused holdout, hindsight labels, small N per cell, uncounted trials, cost differences, a settled ruling it re-opens, an existing module it duplicates. Fix what breaks; drop the fix if it can't be made honest. Only after that we implement.
-
-We will keep everything modular and will use a step by step approach. you need to work professionally and responsibly here. do as much as you can in one shot
-
-and solve any rulings you may need to solve on your own with proper research.
-
-before every build check the context as I don't want you to be in a position where your context is full mid build. once the context is full report back but till then you keep building. this is a very important mission and I don't want any loose ends
-```
-
-</details>
-
----
-
-## 24. F57-ISUS-RESEARCH-PROXY
-**tier 2 · 1 rows · can share a wave**
-
-t0_parity.SERIES_SPEC substitutes SPY.US (USD, S&P 500) for ISUS (GBX, MSCI USA Islamic) with no stated basis or measured fit, and every tester stage scores the holding on the substitute
-
-<details><summary>paste this whole block into a fresh window</summary>
-
-```text
-Take cluster F57-ISUS-RESEARCH-PROXY.
-
-Before writing anything, run these in order:
-  py -3.14 tools/fold_clusters.py --cluster F57-ISUS-RESEARCH-PROXY
-  py -3.14 tools/fold_clusters.py --protocol
-  py -3.14 tools/rulings_tickets.py
-  git -C ~/Documents/AMOS-vault status --short 05-build/
-  py -3.14 -m pytest tests/ -q
-
-Then read, in full:
-  HANDOVER_2026-10-06_fault_fold_L10.md   (the seven stations, the standing
-                                           rules R1-R4 verbatim, and the
-                                           cross-session protocol)
-  MILESTONE_LEDGER.md, bottom-up          (start at the newest addendum;
-                                           the number moves hourly)
-
-THE SUITE IS NOT GREEN AND IT MAY NOT BE YOUR FAULT. The failures that are
-nobody's regression, and whether each one STILL fails, are verified live by
-  py -3.14 tools/known_failures.py
-— compare against that, never against a list written in a document. Record
-tests COLLECTED alongside tests PASSED, before and after your own changes.
-Never report a pass count alone — a pass count cannot detect a deleted test.
-
-OTHER SESSIONS ARE LIVE IN THIS TREE. Use ListAgents and SendMessage.
-Coordinate ids and shared files BEFORE you write. Never git stash. Never
-blanket-replace a shared file. Read `git diff` on every TRACKED file before
-you stage it — staging a path is not auditing what is in it.
-
-ONE CLUSTER ONLY. Stop and report when it is done. Report tests collected and
-passed, the addendum number you wrote, and anything you did NOT finish.
-
-okay let's do it in the following manner: make sure we do proper graded research before implementation. Primary sources first: journal papers, the practitioner's own book or blog, interview transcripts. Read at least one source that argues the other way. Grade every finding — **A** peer-reviewed and replicated · **B** practitioner-measured but self-published by someone selling something (say what) · **C** marketing or anecdote · **E** worth pre-registering as an experiment. Decide on A; let B shape; never lean on C. Reconcile the three sources rather than rank them: the code shows what actually runs, the vault shows what was intended and ruled, the research shows what is known to work each can be missing something the others supply. Where they disagree, work out *why* (stale document, unbuilt intent, an assumption the literature has since overturned) and decide on the reconciled picture not only that we should be break testing the research and see if we can double down and improvise on what's out there. if we do have a solution proposal which we think would be more superior we should put the solution into monte carlo to test it and then also double check if it misses scenarios that the research covered. before adopting it: reused holdout, hindsight labels, small N per cell, uncounted trials, cost differences, a settled ruling it re-opens, an existing module it duplicates. Fix what breaks; drop the fix if it can't be made honest. Only after that we implement.
-
-We will keep everything modular and will use a step by step approach. you need to work professionally and responsibly here. do as much as you can in one shot
-
-and solve any rulings you may need to solve on your own with proper research.
-
-before every build check the context as I don't want you to be in a position where your context is full mid build. once the context is full report back but till then you keep building. this is a very important mission and I don't want any loose ends
-```
-
-</details>
-
----
-
-## 25. F38-REJUDGE-DIAL-RACE
+## 20. F38-REJUDGE-DIAL-RACE
 **tier 3 · 1 rows · can share a wave**
 
 `scripts/counterfactual_cost_rejudge.py`: the parallel workers share one learned dial store, so a class's dial is measured on the first instrument to arrive; the harness-side repair is to measure each class's dial in the parent, in sorted order, before the pool starts (the loop is not edited)
@@ -1312,58 +1052,6 @@ Take cluster F38-REJUDGE-DIAL-RACE.
 
 Before writing anything, run these in order:
   py -3.14 tools/fold_clusters.py --cluster F38-REJUDGE-DIAL-RACE
-  py -3.14 tools/fold_clusters.py --protocol
-  py -3.14 tools/rulings_tickets.py
-  git -C ~/Documents/AMOS-vault status --short 05-build/
-  py -3.14 -m pytest tests/ -q
-
-Then read, in full:
-  HANDOVER_2026-10-06_fault_fold_L10.md   (the seven stations, the standing
-                                           rules R1-R4 verbatim, and the
-                                           cross-session protocol)
-  MILESTONE_LEDGER.md, bottom-up          (start at the newest addendum;
-                                           the number moves hourly)
-
-THE SUITE IS NOT GREEN AND IT MAY NOT BE YOUR FAULT. The failures that are
-nobody's regression, and whether each one STILL fails, are verified live by
-  py -3.14 tools/known_failures.py
-— compare against that, never against a list written in a document. Record
-tests COLLECTED alongside tests PASSED, before and after your own changes.
-Never report a pass count alone — a pass count cannot detect a deleted test.
-
-OTHER SESSIONS ARE LIVE IN THIS TREE. Use ListAgents and SendMessage.
-Coordinate ids and shared files BEFORE you write. Never git stash. Never
-blanket-replace a shared file. Read `git diff` on every TRACKED file before
-you stage it — staging a path is not auditing what is in it.
-
-ONE CLUSTER ONLY. Stop and report when it is done. Report tests collected and
-passed, the addendum number you wrote, and anything you did NOT finish.
-
-okay let's do it in the following manner: make sure we do proper graded research before implementation. Primary sources first: journal papers, the practitioner's own book or blog, interview transcripts. Read at least one source that argues the other way. Grade every finding — **A** peer-reviewed and replicated · **B** practitioner-measured but self-published by someone selling something (say what) · **C** marketing or anecdote · **E** worth pre-registering as an experiment. Decide on A; let B shape; never lean on C. Reconcile the three sources rather than rank them: the code shows what actually runs, the vault shows what was intended and ruled, the research shows what is known to work each can be missing something the others supply. Where they disagree, work out *why* (stale document, unbuilt intent, an assumption the literature has since overturned) and decide on the reconciled picture not only that we should be break testing the research and see if we can double down and improvise on what's out there. if we do have a solution proposal which we think would be more superior we should put the solution into monte carlo to test it and then also double check if it misses scenarios that the research covered. before adopting it: reused holdout, hindsight labels, small N per cell, uncounted trials, cost differences, a settled ruling it re-opens, an existing module it duplicates. Fix what breaks; drop the fix if it can't be made honest. Only after that we implement.
-
-We will keep everything modular and will use a step by step approach. you need to work professionally and responsibly here. do as much as you can in one shot
-
-and solve any rulings you may need to solve on your own with proper research.
-
-before every build check the context as I don't want you to be in a position where your context is full mid build. once the context is full report back but till then you keep building. this is a very important mission and I don't want any loose ends
-```
-
-</details>
-
----
-
-## 26. F48-CITED-EVIDENCE-UNSTAGED
-**tier 3 · 1 rows · can share a wave**
-
-the citation test must accept an UNTRACKED evidence file before the commit, and the ledger stager never checks the newest addendum's cited files are in the commit
-
-<details><summary>paste this whole block into a fresh window</summary>
-
-```text
-Take cluster F48-CITED-EVIDENCE-UNSTAGED.
-
-Before writing anything, run these in order:
-  py -3.14 tools/fold_clusters.py --cluster F48-CITED-EVIDENCE-UNSTAGED
   py -3.14 tools/fold_clusters.py --protocol
   py -3.14 tools/rulings_tickets.py
   git -C ~/Documents/AMOS-vault status --short 05-build/
@@ -1454,6 +1142,26 @@ under you.
 
 ---
 
+## ~~F27-FAULT-INTAKE~~ — DONE, every row folded
+**tier 1 · 3 fault rows · CLOSED**
+
+Do NOT start a window on this. Its rows (CL-117, CL-159, CL-166) all carry
+a disposition, so the work is finished and the record holds it. Kept here
+struck rather than deleted so the numbering of what remains does not shift
+under you.
+
+---
+
+## ~~F20-HEALTH-ESTATE~~ — DONE, every row folded
+**tier 2 · 8 fault rows · CLOSED**
+
+Do NOT start a window on this. Its rows (CL-20, CL-84, CL-88, CL-90, CL-91, CL-92, CL-163, CL-170) all carry
+a disposition, so the work is finished and the record holds it. Kept here
+struck rather than deleted so the numbering of what remains does not shift
+under you.
+
+---
+
 ## ~~F23-TESTING-ENGINE-LOG~~ — DONE, every row folded
 **tier 2 · 6 fault rows · CLOSED**
 
@@ -1534,10 +1242,40 @@ under you.
 
 ---
 
+## ~~F46-REGISTER-SHAPE-UNWATCHED~~ — DONE, every row folded
+**tier 2 · 2 fault rows · CLOSED**
+
+Do NOT start a window on this. Its rows (CL-146, CL-161) all carry
+a disposition, so the work is finished and the record holds it. Kept here
+struck rather than deleted so the numbering of what remains does not shift
+under you.
+
+---
+
 ## ~~F47-HELD-BOOK-SERIES-KEY~~ — DONE, every row folded
 **tier 2 · 1 fault rows · CLOSED**
 
 Do NOT start a window on this. Its rows (CL-147) all carry
+a disposition, so the work is finished and the record holds it. Kept here
+struck rather than deleted so the numbering of what remains does not shift
+under you.
+
+---
+
+## ~~F52-EXECUTOR-ACCESS-DENIED~~ — DONE, every row folded
+**tier 2 · 1 fault rows · CLOSED**
+
+Do NOT start a window on this. Its rows (CL-153) all carry
+a disposition, so the work is finished and the record holds it. Kept here
+struck rather than deleted so the numbering of what remains does not shift
+under you.
+
+---
+
+## ~~F53-MILESTONE-UNSCORED~~ — DONE, every row folded
+**tier 2 · 1 fault rows · CLOSED**
+
+Do NOT start a window on this. Its rows (CL-154) all carry
 a disposition, so the work is finished and the record holds it. Kept here
 struck rather than deleted so the numbering of what remains does not shift
 under you.
@@ -1558,6 +1296,36 @@ under you.
 **tier 2 · 1 fault rows · CLOSED**
 
 Do NOT start a window on this. Its rows (CL-158) all carry
+a disposition, so the work is finished and the record holds it. Kept here
+struck rather than deleted so the numbering of what remains does not shift
+under you.
+
+---
+
+## ~~F56-DONE-CREDITED-TO-ANY-COMMIT~~ — DONE, every row folded
+**tier 2 · 1 fault rows · CLOSED**
+
+Do NOT start a window on this. Its rows (CL-160) all carry
+a disposition, so the work is finished and the record holds it. Kept here
+struck rather than deleted so the numbering of what remains does not shift
+under you.
+
+---
+
+## ~~F57-ISUS-RESEARCH-PROXY~~ — DONE, every row folded
+**tier 2 · 1 fault rows · CLOSED**
+
+Do NOT start a window on this. Its rows (CL-164) all carry
+a disposition, so the work is finished and the record holds it. Kept here
+struck rather than deleted so the numbering of what remains does not shift
+under you.
+
+---
+
+## ~~F59-D7-CLASS-UNPROPOSED~~ — DONE, every row folded
+**tier 2 · 1 fault rows · CLOSED**
+
+Do NOT start a window on this. Its rows (CL-168) all carry
 a disposition, so the work is finished and the record holds it. Kept here
 struck rather than deleted so the numbering of what remains does not shift
 under you.
@@ -1688,6 +1456,16 @@ under you.
 **tier 3 · 1 fault rows · CLOSED**
 
 Do NOT start a window on this. Its rows (CL-145) all carry
+a disposition, so the work is finished and the record holds it. Kept here
+struck rather than deleted so the numbering of what remains does not shift
+under you.
+
+---
+
+## ~~F48-CITED-EVIDENCE-UNSTAGED~~ — DONE, every row folded
+**tier 3 · 1 fault rows · CLOSED**
+
+Do NOT start a window on this. Its rows (CL-148) all carry
 a disposition, so the work is finished and the record holds it. Kept here
 struck rather than deleted so the numbering of what remains does not shift
 under you.

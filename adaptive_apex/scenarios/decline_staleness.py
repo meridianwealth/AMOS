@@ -1236,11 +1236,13 @@ VERIFIED_SURFACE = (
     "runtime/cross_class.py",
     "runtime/cross_sectional.py",
     "runtime/data_integrity.py",
+    "runtime/durable_replace.py",      # arrived 2026-10-08 (F52), harvest NIL
     "runtime/economics.py",
     "runtime/evidence_ledger.py",
     "runtime/execution_probe.py",
     "runtime/execution_quality.py",
     "runtime/execution_token.py",
+    "runtime/executor_record.py",      # arrived 2026-10-08 (F52), harvest NIL: A5-3 needs a trading ORDER, not a command nonce
     "runtime/exposure_ladder.py",
     "runtime/fee_change.py",
     "runtime/kernel.py",
