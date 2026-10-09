@@ -1,0 +1,2787 @@
+{
+ "A_cl14_record": {
+  "approximation": "toll cost per judged row is the loop's class constant by symbol suffix; rows whose cost came from a published venue block (300 toll rows in the 2026-10-08 audit) are read at the constant",
+  "constants": {
+   "CLASS_COST_line": "CLASS_COST = {\"crypto\": 2 * 80.0 / 1e4, \"forex\": 2 * 2.0 / 1e4}",
+   "DEFAULT_COST_line": "DEFAULT_COST = 2 * 5.51 / 1e4",
+   "judge_cost_door_line": "ceiling = sr_g / 3.0 if sr_g > 0 else 0.0",
+   "min_capture_toll_multiple": 1.0
+  },
+  "distinct_passes_dev_multiple_vs_toll_const": [
+   {
+    "capture_bps": 103.2,
+    "cell": "MCK.US stoch_rsi 1d",
+    "multiple": 9.4
+   },
+   {
+    "capture_bps": 150.4,
+    "cell": "ATEYY.US macd 1d",
+    "multiple": 13.7
+   },
+   {
+    "capture_bps": 157.5,
+    "cell": "PSO.US stretch_reversion 1d",
+    "multiple": 14.3
+   },
+   {
+    "capture_bps": 222.8,
+    "cell": "AIQUY.US divergence 1d",
+    "multiple": 20.2
+   },
+   {
+    "capture_bps": 294.5,
+    "cell": "009150.KO breakout 1d",
+    "multiple": 26.7
+   },
+   {
+    "capture_bps": 311.7,
+    "cell": "ABBN.SW ma_cross 1d",
+    "multiple": 28.3
+   },
+   {
+    "capture_bps": 129.4,
+    "cell": "CHFZAR.FOREX stretch_reversion 1d",
+    "multiple": 32.3
+   },
+   {
+    "capture_bps": 545.6,
+    "cell": "CHRW.US rsi_reversion 1d",
+    "multiple": 49.5
+   },
+   {
+    "capture_bps": 371.2,
+    "cell": "MXNZAR.FOREX stoch_rsi 1d",
+    "multiple": 92.8
+   },
+   {
+    "capture_bps": 2252.7,
+    "cell": "DPLM.LSE ma_crossover 1d",
+    "multiple": 204.4
+   },
+   {
+    "capture_bps": 883.7,
+    "cell": "MXNZAR.FOREX stretch_reversion 1d",
+    "multiple": 220.9
+   }
+  ],
+  "judge_cost_door_outcomes": {
+   "FAILED": 3482,
+   "PASSED": 1981,
+   "other": 0
+  },
+  "judged_multiple_quantiles": {
+   "0.05": 0.25,
+   "0.25": 2.16,
+   "0.5": 6.08,
+   "0.75": 14.78
+  },
+  "judged_rows_with_dev_capture": 2603,
+  "priced_passes_at_deployed_size": [
+   {
+    "all_in_rt_at_size": 19.32,
+    "capture_bps_dev": 222.8,
+    "cell": "AIQUY.US divergence",
+    "killed_by_toll_at": [],
+    "multiple_at_size": 11.53,
+    "r_econ_1_at_size": true
+   },
+   {
+    "all_in_rt_at_size": 8.32,
+    "capture_bps_dev": 313.9,
+    "cell": "AMD.US breakout",
+    "killed_by_toll_at": [],
+    "multiple_at_size": 37.71,
+    "r_econ_1_at_size": true
+   },
+   {
+    "all_in_rt_at_size": 8.32,
+    "capture_bps_dev": 430.0,
+    "cell": "AMD.US ma_cross",
+    "killed_by_toll_at": [],
+    "multiple_at_size": 51.66,
+    "r_econ_1_at_size": true
+   },
+   {
+    "all_in_rt_at_size": 4.44,
+    "capture_bps_dev": 545.6,
+    "cell": "CHRW.US rsi_reversion",
+    "killed_by_toll_at": [],
+    "multiple_at_size": 122.76,
+    "r_econ_1_at_size": true
+   },
+   {
+    "all_in_rt_at_size": 8.77,
+    "capture_bps_dev": 129.4,
+    "cell": "CHFZAR.FOREX stretch_reversion",
+    "killed_by_toll_at": [],
+    "multiple_at_size": 14.75,
+    "r_econ_1_at_size": true
+   },
+   {
+    "all_in_rt_at_size": 63.07,
+    "capture_bps_dev": 153.0,
+    "cell": "ATEYY.US macd",
+    "killed_by_toll_at": [
+     3.0,
+     4.0
+    ],
+    "multiple_at_size": 2.43,
+    "r_econ_1_at_size": false
+   },
+   {
+    "all_in_rt_at_size": 13.57,
+    "capture_bps_dev": 54.2,
+    "cell": "CHFSGD.FOREX stretch_reversion",
+    "killed_by_toll_at": [
+     4.0
+    ],
+    "multiple_at_size": 3.99,
+    "r_econ_1_at_size": false
+   },
+   {
+    "cell": "ABBN.SW ma_cross",
+    "note": "no all-in cost at size or no recorded capture in the CL-65 v2 rejudge",
+    "unpriced": true
+   },
+   {
+    "cell": "009150.KO breakout",
+    "note": "no all-in cost at size or no recorded capture in the CL-65 v2 rejudge",
+    "unpriced": true
+   },
+   {
+    "cell": "DPLM.LSE ma_crossover",
+    "note": "no all-in cost at size or no recorded capture in the CL-65 v2 rejudge",
+    "unpriced": true
+   },
+   {
+    "cell": "MCK.US stoch_rsi",
+    "note": "no all-in cost at size or no recorded capture in the CL-65 v2 rejudge",
+    "unpriced": true
+   },
+   {
+    "cell": "PSO.US stretch_reversion",
+    "note": "no all-in cost at size or no recorded capture in the CL-65 v2 rejudge",
+    "unpriced": true
+   }
+  ],
+  "raise_effect_on_judged_rows": {
+   "1.0": {
+    "final_passes_removed": 0,
+    "g1_passed_removed": 0,
+    "judged_rows_removed": 231,
+    "share_of_judged_with_f28": 0.0887
+   },
+   "1.5": {
+    "final_passes_removed": 0,
+    "g1_passed_removed": 0,
+    "judged_rows_removed": 470,
+    "share_of_judged_with_f28": 0.1806
+   },
+   "2.0": {
+    "final_passes_removed": 0,
+    "g1_passed_removed": 0,
+    "judged_rows_removed": 606,
+    "share_of_judged_with_f28": 0.2328
+   },
+   "3.0": {
+    "final_passes_removed": 0,
+    "g1_passed_removed": 0,
+    "judged_rows_removed": 843,
+    "share_of_judged_with_f28": 0.3239
+   },
+   "4.0": {
+    "final_passes_removed": 0,
+    "g1_passed_removed": 0,
+    "judged_rows_removed": 1048,
+    "share_of_judged_with_f28": 0.4026
+   }
+  },
+  "toll_refusals": 83734,
+  "toll_refusals_capture_le_0": 55910,
+  "toll_refusals_capture_le_0_share": 0.6677
+ },
+ "B_cl14_mc": {
+  "configs": 128,
+  "n_worlds": 1382400,
+  "pipelines": {
+   "PLANT_bare": {
+    "-1000000000.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0362,
+        "0.5": 0.0418,
+        "0.9": 0.0451,
+        "1.5": 0.0574,
+        "10.0": 0.3006,
+        "2.0": 0.0762,
+        "3.0": 0.1076,
+        "4.0": 0.1365,
+        "6.0": 0.1935
+       },
+       "funded_economic": 0.1629,
+       "funded_marginal": 0.0574,
+       "funded_uneconomic": 0.0411,
+       "stopped_at_toll_all": 0.0,
+       "toll_kill_of_economic": 0.0
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0271,
+        "0.5": 0.0319,
+        "0.9": 0.0443,
+        "1.5": 0.0827,
+        "10.0": 0.5706,
+        "2.0": 0.1259,
+        "3.0": 0.2064,
+        "4.0": 0.2805,
+        "6.0": 0.4003
+       },
+       "funded_economic": 0.3167,
+       "funded_marginal": 0.0827,
+       "funded_uneconomic": 0.0345,
+       "stopped_at_toll_all": 0.0,
+       "toll_kill_of_economic": 0.0
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0216,
+        "0.5": 0.0292,
+        "0.9": 0.0411,
+        "1.5": 0.1102,
+        "10.0": 0.7221,
+        "2.0": 0.1767,
+        "3.0": 0.2914,
+        "4.0": 0.3949,
+        "6.0": 0.5476
+       },
+       "funded_economic": 0.4266,
+       "funded_marginal": 0.1102,
+       "funded_uneconomic": 0.0306,
+       "stopped_at_toll_all": 0.0,
+       "toll_kill_of_economic": 0.0
+      }
+     },
+     "economic_lost_vs_k1": -0.0654,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0303,
+      "0.5": 0.0362,
+      "0.9": 0.0439,
+      "1.5": 0.0769,
+      "10.0": 0.4735,
+      "2.0": 0.1138,
+      "3.0": 0.1782,
+      "4.0": 0.2371,
+      "6.0": 0.3337
+     },
+     "funded_economic": 0.2673,
+     "funded_marginal": 0.0769,
+     "funded_uneconomic": 0.0368,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 66.81,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": -4.08,
+       "false_discovery_share": 0.2389,
+       "marginal_funded": 3.84,
+       "uneconomic_funded": 22.18,
+       "uneconomic_stopped_vs_k1": -12.97
+      },
+      "uniform": {
+       "economic_funded": 148.48,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": -9.08,
+       "false_discovery_share": 0.0725,
+       "marginal_funded": 8.54,
+       "uneconomic_funded": 12.27,
+       "uneconomic_stopped_vs_k1": -6.85
+      }
+     },
+     "stopped_at_toll_all": 0.0,
+     "toll_kill_of_economic": 0.0,
+     "uneconomic_stopped_vs_k1": -1.2577
+    },
+    "1.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0157,
+        "0.5": 0.0194,
+        "0.9": 0.0218,
+        "1.5": 0.0334,
+        "10.0": 0.2852,
+        "2.0": 0.0524,
+        "3.0": 0.0853,
+        "4.0": 0.1154,
+        "6.0": 0.1755
+       },
+       "funded_economic": 0.1428,
+       "funded_marginal": 0.0334,
+       "funded_uneconomic": 0.019,
+       "stopped_at_toll_all": 0.4046,
+       "toll_kill_of_economic": 0.3091
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0102,
+        "0.5": 0.0129,
+        "0.9": 0.0207,
+        "1.5": 0.06,
+        "10.0": 0.5648,
+        "2.0": 0.1052,
+        "3.0": 0.1882,
+        "4.0": 0.2649,
+        "6.0": 0.3902
+       },
+       "funded_economic": 0.3027,
+       "funded_marginal": 0.06,
+       "funded_uneconomic": 0.0146,
+       "stopped_at_toll_all": 0.3472,
+       "toll_kill_of_economic": 0.1834
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0076,
+        "0.5": 0.0115,
+        "0.9": 0.0185,
+        "1.5": 0.0878,
+        "10.0": 0.7193,
+        "2.0": 0.156,
+        "3.0": 0.2768,
+        "4.0": 0.3846,
+        "6.0": 0.5411
+       },
+       "funded_economic": 0.4156,
+       "funded_marginal": 0.0878,
+       "funded_uneconomic": 0.0126,
+       "stopped_at_toll_all": 0.3251,
+       "toll_kill_of_economic": 0.1285
+      }
+     },
+     "economic_lost_vs_k1": 0.0,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0123,
+      "0.5": 0.0158,
+      "0.9": 0.0207,
+      "1.5": 0.0536,
+      "10.0": 0.4636,
+      "2.0": 0.0915,
+      "3.0": 0.1589,
+      "4.0": 0.22,
+      "6.0": 0.3206
+     },
+     "funded_economic": 0.2509,
+     "funded_marginal": 0.0536,
+     "funded_uneconomic": 0.0163,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 62.73,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": 0.0,
+       "false_discovery_share": 0.1234,
+       "marginal_funded": 2.68,
+       "uneconomic_funded": 9.21,
+       "uneconomic_stopped_vs_k1": 0.0
+      },
+      "uniform": {
+       "economic_funded": 139.4,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": 0.0,
+       "false_discovery_share": 0.036,
+       "marginal_funded": 5.96,
+       "uneconomic_funded": 5.42,
+       "uneconomic_stopped_vs_k1": 0.0
+      }
+     },
+     "stopped_at_toll_all": 0.3704,
+     "toll_kill_of_economic": 0.2325,
+     "uneconomic_stopped_vs_k1": 0.0
+    },
+    "1.5": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0147,
+        "0.5": 0.0179,
+        "0.9": 0.0201,
+        "1.5": 0.028,
+        "10.0": 0.2842,
+        "2.0": 0.0484,
+        "3.0": 0.0825,
+        "4.0": 0.113,
+        "6.0": 0.174
+       },
+       "funded_economic": 0.1404,
+       "funded_marginal": 0.028,
+       "funded_uneconomic": 0.0176,
+       "stopped_at_toll_all": 0.4336,
+       "toll_kill_of_economic": 0.3288
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0085,
+        "0.5": 0.0107,
+        "0.9": 0.0164,
+        "1.5": 0.0419,
+        "10.0": 0.5641,
+        "2.0": 0.0956,
+        "3.0": 0.1828,
+        "4.0": 0.2606,
+        "6.0": 0.3883
+       },
+       "funded_economic": 0.2983,
+       "funded_marginal": 0.0419,
+       "funded_uneconomic": 0.0119,
+       "stopped_at_toll_all": 0.4005,
+       "toll_kill_of_economic": 0.213
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.006,
+        "0.5": 0.0091,
+        "0.9": 0.0133,
+        "1.5": 0.0549,
+        "10.0": 0.7188,
+        "2.0": 0.1431,
+        "3.0": 0.2698,
+        "4.0": 0.3804,
+        "6.0": 0.5395
+       },
+       "funded_economic": 0.4103,
+       "funded_marginal": 0.0549,
+       "funded_uneconomic": 0.0095,
+       "stopped_at_toll_all": 0.3914,
+       "toll_kill_of_economic": 0.16
+      }
+     },
+     "economic_lost_vs_k1": 0.0139,
+     "funded_by_truth_multiple": {
+      "0.0": 0.011,
+      "0.5": 0.0139,
+      "0.9": 0.0175,
+      "1.5": 0.0382,
+      "10.0": 0.4628,
+      "2.0": 0.0839,
+      "3.0": 0.1544,
+      "4.0": 0.2167,
+      "6.0": 0.3189
+     },
+     "funded_economic": 0.2474,
+     "funded_marginal": 0.0382,
+     "funded_uneconomic": 0.0141,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 61.84,
+       "economic_lost_per_uneconomic_stopped": 0.86,
+       "economic_lost_vs_k1": 0.89,
+       "false_discovery_share": 0.1136,
+       "marginal_funded": 1.91,
+       "uneconomic_funded": 8.17,
+       "uneconomic_stopped_vs_k1": 1.04
+      },
+      "uniform": {
+       "economic_funded": 137.41,
+       "economic_lost_per_uneconomic_stopped": 2.8,
+       "economic_lost_vs_k1": 1.99,
+       "false_discovery_share": 0.0322,
+       "marginal_funded": 4.24,
+       "uneconomic_funded": 4.71,
+       "uneconomic_stopped_vs_k1": 0.71
+      }
+     },
+     "stopped_at_toll_all": 0.4148,
+     "toll_kill_of_economic": 0.2577,
+     "uneconomic_stopped_vs_k1": 0.135
+    },
+    "2.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0139,
+        "0.5": 0.0167,
+        "0.9": 0.0185,
+        "1.5": 0.0228,
+        "10.0": 0.2831,
+        "2.0": 0.0387,
+        "3.0": 0.0792,
+        "4.0": 0.1101,
+        "6.0": 0.1721
+       },
+       "funded_economic": 0.1366,
+       "funded_marginal": 0.0228,
+       "funded_uneconomic": 0.0164,
+       "stopped_at_toll_all": 0.4629,
+       "toll_kill_of_economic": 0.3528
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0071,
+        "0.5": 0.0091,
+        "0.9": 0.0136,
+        "1.5": 0.0239,
+        "10.0": 0.5632,
+        "2.0": 0.0627,
+        "3.0": 0.1734,
+        "4.0": 0.2551,
+        "6.0": 0.3853
+       },
+       "funded_economic": 0.2879,
+       "funded_marginal": 0.0239,
+       "funded_uneconomic": 0.0099,
+       "stopped_at_toll_all": 0.4537,
+       "toll_kill_of_economic": 0.2553
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0049,
+        "0.5": 0.007,
+        "0.9": 0.0103,
+        "1.5": 0.0233,
+        "10.0": 0.7181,
+        "2.0": 0.0871,
+        "3.0": 0.2567,
+        "4.0": 0.3742,
+        "6.0": 0.5376
+       },
+       "funded_economic": 0.3947,
+       "funded_marginal": 0.0233,
+       "funded_uneconomic": 0.0074,
+       "stopped_at_toll_all": 0.4567,
+       "toll_kill_of_economic": 0.2108
+      }
+     },
+     "economic_lost_vs_k1": 0.0474,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0099,
+      "0.5": 0.0124,
+      "0.9": 0.0152,
+      "1.5": 0.0232,
+      "10.0": 0.4619,
+      "2.0": 0.0568,
+      "3.0": 0.1471,
+      "4.0": 0.2124,
+      "6.0": 0.3168
+     },
+     "funded_economic": 0.239,
+     "funded_marginal": 0.0232,
+     "funded_uneconomic": 0.0125,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 59.75,
+       "economic_lost_per_uneconomic_stopped": 1.58,
+       "economic_lost_vs_k1": 2.98,
+       "false_discovery_share": 0.1073,
+       "marginal_funded": 1.16,
+       "uneconomic_funded": 7.32,
+       "uneconomic_stopped_vs_k1": 1.89
+      },
+      "uniform": {
+       "economic_funded": 132.78,
+       "economic_lost_per_uneconomic_stopped": 5.3,
+       "economic_lost_vs_k1": 6.62,
+       "false_discovery_share": 0.0299,
+       "marginal_funded": 2.58,
+       "uneconomic_funded": 4.17,
+       "uneconomic_stopped_vs_k1": 1.25
+      }
+     },
+     "stopped_at_toll_all": 0.459,
+     "toll_kill_of_economic": 0.2929,
+     "uneconomic_stopped_vs_k1": 0.2331
+    },
+    "3.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0124,
+        "0.5": 0.0148,
+        "0.9": 0.016,
+        "1.5": 0.0188,
+        "10.0": 0.2808,
+        "2.0": 0.0242,
+        "3.0": 0.0546,
+        "4.0": 0.0997,
+        "6.0": 0.1662
+       },
+       "funded_economic": 0.1251,
+       "funded_marginal": 0.0188,
+       "funded_uneconomic": 0.0144,
+       "stopped_at_toll_all": 0.5165,
+       "toll_kill_of_economic": 0.4076
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0053,
+        "0.5": 0.007,
+        "0.9": 0.0097,
+        "1.5": 0.0145,
+        "10.0": 0.5608,
+        "2.0": 0.0216,
+        "3.0": 0.1019,
+        "4.0": 0.2322,
+        "6.0": 0.3771
+       },
+       "funded_economic": 0.2587,
+       "funded_marginal": 0.0145,
+       "funded_uneconomic": 0.0073,
+       "stopped_at_toll_all": 0.5448,
+       "toll_kill_of_economic": 0.3542
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0034,
+        "0.5": 0.0051,
+        "0.9": 0.0063,
+        "1.5": 0.0121,
+        "10.0": 0.7165,
+        "2.0": 0.0203,
+        "3.0": 0.1434,
+        "4.0": 0.3432,
+        "6.0": 0.5296
+       },
+       "funded_economic": 0.3506,
+       "funded_marginal": 0.0121,
+       "funded_uneconomic": 0.0049,
+       "stopped_at_toll_all": 0.5638,
+       "toll_kill_of_economic": 0.335
+      }
+     },
+     "economic_lost_vs_k1": 0.1435,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0084,
+      "0.5": 0.0104,
+      "0.9": 0.012,
+      "1.5": 0.016,
+      "10.0": 0.4597,
+      "2.0": 0.0226,
+      "3.0": 0.0886,
+      "4.0": 0.1937,
+      "6.0": 0.3098
+     },
+     "funded_economic": 0.2149,
+     "funded_marginal": 0.016,
+     "funded_uneconomic": 0.0103,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 53.72,
+       "economic_lost_per_uneconomic_stopped": 2.95,
+       "economic_lost_vs_k1": 9.01,
+       "false_discovery_share": 0.1015,
+       "marginal_funded": 0.8,
+       "uneconomic_funded": 6.16,
+       "uneconomic_stopped_vs_k1": 3.05
+      },
+      "uniform": {
+       "economic_funded": 119.38,
+       "economic_lost_per_uneconomic_stopped": 10.01,
+       "economic_lost_vs_k1": 20.02,
+       "false_discovery_share": 0.0275,
+       "marginal_funded": 1.78,
+       "uneconomic_funded": 3.42,
+       "uneconomic_stopped_vs_k1": 2.0
+      }
+     },
+     "stopped_at_toll_all": 0.5354,
+     "toll_kill_of_economic": 0.3761,
+     "uneconomic_stopped_vs_k1": 0.3681
+    },
+    "4.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0114,
+        "0.5": 0.0134,
+        "0.9": 0.0143,
+        "1.5": 0.0159,
+        "10.0": 0.2778,
+        "2.0": 0.0198,
+        "3.0": 0.0299,
+        "4.0": 0.0681,
+        "6.0": 0.1568
+       },
+       "funded_economic": 0.1105,
+       "funded_marginal": 0.0159,
+       "funded_uneconomic": 0.013,
+       "stopped_at_toll_all": 0.5658,
+       "toll_kill_of_economic": 0.465
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0043,
+        "0.5": 0.0055,
+        "0.9": 0.0072,
+        "1.5": 0.0102,
+        "10.0": 0.5577,
+        "2.0": 0.0128,
+        "3.0": 0.0334,
+        "4.0": 0.1408,
+        "6.0": 0.3604
+       },
+       "funded_economic": 0.221,
+       "funded_marginal": 0.0102,
+       "funded_uneconomic": 0.0057,
+       "stopped_at_toll_all": 0.6239,
+       "toll_kill_of_economic": 0.4576
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0027,
+        "0.5": 0.0035,
+        "0.9": 0.0046,
+        "1.5": 0.0072,
+        "10.0": 0.7145,
+        "2.0": 0.0097,
+        "3.0": 0.0321,
+        "4.0": 0.1994,
+        "6.0": 0.5124
+       },
+       "funded_economic": 0.2936,
+       "funded_marginal": 0.0072,
+       "funded_uneconomic": 0.0036,
+       "stopped_at_toll_all": 0.6532,
+       "toll_kill_of_economic": 0.461
+      }
+     },
+     "economic_lost_vs_k1": 0.267,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0074,
+      "0.5": 0.009,
+      "0.9": 0.0101,
+      "1.5": 0.0123,
+      "10.0": 0.4569,
+      "2.0": 0.0155,
+      "3.0": 0.0313,
+      "4.0": 0.1191,
+      "6.0": 0.2966
+     },
+     "funded_economic": 0.1839,
+     "funded_marginal": 0.0123,
+     "funded_uneconomic": 0.0088,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 45.97,
+       "economic_lost_per_uneconomic_stopped": 4.4,
+       "economic_lost_vs_k1": 16.76,
+       "false_discovery_share": 0.1038,
+       "marginal_funded": 0.62,
+       "uneconomic_funded": 5.4,
+       "uneconomic_stopped_vs_k1": 3.81
+      },
+      "uniform": {
+       "economic_funded": 102.16,
+       "economic_lost_per_uneconomic_stopped": 15.02,
+       "economic_lost_vs_k1": 37.24,
+       "false_discovery_share": 0.0277,
+       "marginal_funded": 1.37,
+       "uneconomic_funded": 2.94,
+       "uneconomic_stopped_vs_k1": 2.48
+      }
+     },
+     "stopped_at_toll_all": 0.6022,
+     "toll_kill_of_economic": 0.4622,
+     "uneconomic_stopped_vs_k1": 0.4601
+    }
+   },
+   "cost_fixed_no_recon": {
+    "-1000000000.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0331,
+        "0.5": 0.0386,
+        "0.9": 0.0411,
+        "1.5": 0.0479,
+        "10.0": 0.3006,
+        "2.0": 0.0596,
+        "3.0": 0.1075,
+        "4.0": 0.1365,
+        "6.0": 0.1935
+       },
+       "funded_economic": 0.1595,
+       "funded_marginal": 0.0479,
+       "funded_uneconomic": 0.0376,
+       "stopped_at_toll_all": 0.0,
+       "toll_kill_of_economic": 0.0
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0207,
+        "0.5": 0.0244,
+        "0.9": 0.033,
+        "1.5": 0.0455,
+        "10.0": 0.5706,
+        "2.0": 0.0687,
+        "3.0": 0.2062,
+        "4.0": 0.2805,
+        "6.0": 0.4003
+       },
+       "funded_economic": 0.3052,
+       "funded_marginal": 0.0455,
+       "funded_uneconomic": 0.026,
+       "stopped_at_toll_all": 0.0,
+       "toll_kill_of_economic": 0.0
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0139,
+        "0.5": 0.0183,
+        "0.9": 0.0241,
+        "1.5": 0.0429,
+        "10.0": 0.7221,
+        "2.0": 0.0754,
+        "3.0": 0.2911,
+        "4.0": 0.3949,
+        "6.0": 0.5476
+       },
+       "funded_economic": 0.4062,
+       "funded_marginal": 0.0429,
+       "funded_uneconomic": 0.0187,
+       "stopped_at_toll_all": 0.0,
+       "toll_kill_of_economic": 0.0
+      }
+     },
+     "economic_lost_vs_k1": -0.0667,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0252,
+      "0.5": 0.0299,
+      "0.9": 0.0348,
+      "1.5": 0.046,
+      "10.0": 0.4735,
+      "2.0": 0.0658,
+      "3.0": 0.1781,
+      "4.0": 0.2371,
+      "6.0": 0.3337
+     },
+     "funded_economic": 0.2576,
+     "funded_marginal": 0.046,
+     "funded_uneconomic": 0.03,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 64.41,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": -4.03,
+       "false_discovery_share": 0.2158,
+       "marginal_funded": 2.3,
+       "uneconomic_funded": 18.36,
+       "uneconomic_stopped_vs_k1": -10.26
+      },
+      "uniform": {
+       "economic_funded": 143.13,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": -8.95,
+       "false_discovery_share": 0.0631,
+       "marginal_funded": 5.11,
+       "uneconomic_funded": 9.99,
+       "uneconomic_stopped_vs_k1": -5.31
+      }
+     },
+     "stopped_at_toll_all": 0.0,
+     "toll_kill_of_economic": 0.0,
+     "uneconomic_stopped_vs_k1": -1.1429
+    },
+    "1.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0148,
+        "0.5": 0.0184,
+        "0.9": 0.0204,
+        "1.5": 0.0258,
+        "10.0": 0.2852,
+        "2.0": 0.0364,
+        "3.0": 0.0853,
+        "4.0": 0.1153,
+        "6.0": 0.1755
+       },
+       "funded_economic": 0.1395,
+       "funded_marginal": 0.0258,
+       "funded_uneconomic": 0.0179,
+       "stopped_at_toll_all": 0.4046,
+       "toll_kill_of_economic": 0.3091
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0085,
+        "0.5": 0.0108,
+        "0.9": 0.0163,
+        "1.5": 0.0274,
+        "10.0": 0.5648,
+        "2.0": 0.049,
+        "3.0": 0.188,
+        "4.0": 0.2649,
+        "6.0": 0.3902
+       },
+       "funded_economic": 0.2914,
+       "funded_marginal": 0.0274,
+       "funded_uneconomic": 0.0119,
+       "stopped_at_toll_all": 0.3472,
+       "toll_kill_of_economic": 0.1834
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0057,
+        "0.5": 0.0084,
+        "0.9": 0.0117,
+        "1.5": 0.0267,
+        "10.0": 0.7193,
+        "2.0": 0.0566,
+        "3.0": 0.2765,
+        "4.0": 0.3846,
+        "6.0": 0.5411
+       },
+       "funded_economic": 0.3956,
+       "funded_marginal": 0.0267,
+       "funded_uneconomic": 0.0086,
+       "stopped_at_toll_all": 0.3251,
+       "toll_kill_of_economic": 0.1285
+      }
+     },
+     "economic_lost_vs_k1": 0.0,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0109,
+      "0.5": 0.014,
+      "0.9": 0.0172,
+      "1.5": 0.0264,
+      "10.0": 0.4636,
+      "2.0": 0.0446,
+      "3.0": 0.1588,
+      "4.0": 0.22,
+      "6.0": 0.3206
+     },
+     "funded_economic": 0.2415,
+     "funded_marginal": 0.0264,
+     "funded_uneconomic": 0.014,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 60.38,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": 0.0,
+       "false_discovery_share": 0.116,
+       "marginal_funded": 1.32,
+       "uneconomic_funded": 8.1,
+       "uneconomic_stopped_vs_k1": 0.0
+      },
+      "uniform": {
+       "economic_funded": 134.18,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": 0.0,
+       "false_discovery_share": 0.033,
+       "marginal_funded": 2.93,
+       "uneconomic_funded": 4.68,
+       "uneconomic_stopped_vs_k1": 0.0
+      }
+     },
+     "stopped_at_toll_all": 0.3704,
+     "toll_kill_of_economic": 0.2325,
+     "uneconomic_stopped_vs_k1": 0.0
+    },
+    "1.5": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0141,
+        "0.5": 0.0174,
+        "0.9": 0.0194,
+        "1.5": 0.0239,
+        "10.0": 0.2842,
+        "2.0": 0.0335,
+        "3.0": 0.0825,
+        "4.0": 0.113,
+        "6.0": 0.174
+       },
+       "funded_economic": 0.1374,
+       "funded_marginal": 0.0239,
+       "funded_uneconomic": 0.017,
+       "stopped_at_toll_all": 0.4336,
+       "toll_kill_of_economic": 0.3288
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0076,
+        "0.5": 0.0098,
+        "0.9": 0.0144,
+        "1.5": 0.0241,
+        "10.0": 0.5641,
+        "2.0": 0.0432,
+        "3.0": 0.1827,
+        "4.0": 0.2606,
+        "6.0": 0.3883
+       },
+       "funded_economic": 0.2878,
+       "funded_marginal": 0.0241,
+       "funded_uneconomic": 0.0106,
+       "stopped_at_toll_all": 0.4005,
+       "toll_kill_of_economic": 0.213
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.005,
+        "0.5": 0.0074,
+        "0.9": 0.0101,
+        "1.5": 0.0223,
+        "10.0": 0.7188,
+        "2.0": 0.0487,
+        "3.0": 0.2695,
+        "4.0": 0.3804,
+        "6.0": 0.5395
+       },
+       "funded_economic": 0.3914,
+       "funded_marginal": 0.0223,
+       "funded_uneconomic": 0.0075,
+       "stopped_at_toll_all": 0.3914,
+       "toll_kill_of_economic": 0.16
+      }
+     },
+     "economic_lost_vs_k1": 0.0124,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0102,
+      "0.5": 0.013,
+      "0.9": 0.0158,
+      "1.5": 0.0236,
+      "10.0": 0.4628,
+      "2.0": 0.0397,
+      "3.0": 0.1543,
+      "4.0": 0.2167,
+      "6.0": 0.3189
+     },
+     "funded_economic": 0.2385,
+     "funded_marginal": 0.0236,
+     "funded_uneconomic": 0.013,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 59.62,
+       "economic_lost_per_uneconomic_stopped": 1.41,
+       "economic_lost_vs_k1": 0.76,
+       "false_discovery_share": 0.1106,
+       "marginal_funded": 1.18,
+       "uneconomic_funded": 7.56,
+       "uneconomic_stopped_vs_k1": 0.54
+      },
+      "uniform": {
+       "economic_funded": 132.49,
+       "economic_lost_per_uneconomic_stopped": 4.83,
+       "economic_lost_vs_k1": 1.69,
+       "false_discovery_share": 0.0311,
+       "marginal_funded": 2.62,
+       "uneconomic_funded": 4.33,
+       "uneconomic_stopped_vs_k1": 0.35
+      }
+     },
+     "stopped_at_toll_all": 0.4148,
+     "toll_kill_of_economic": 0.2577,
+     "uneconomic_stopped_vs_k1": 0.0714
+    },
+    "2.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0135,
+        "0.5": 0.0164,
+        "0.9": 0.0181,
+        "1.5": 0.022,
+        "10.0": 0.2831,
+        "2.0": 0.0303,
+        "3.0": 0.0792,
+        "4.0": 0.1101,
+        "6.0": 0.1721
+       },
+       "funded_economic": 0.135,
+       "funded_marginal": 0.022,
+       "funded_uneconomic": 0.016,
+       "stopped_at_toll_all": 0.4629,
+       "toll_kill_of_economic": 0.3528
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0066,
+        "0.5": 0.0086,
+        "0.9": 0.0125,
+        "1.5": 0.0205,
+        "10.0": 0.5632,
+        "2.0": 0.036,
+        "3.0": 0.1734,
+        "4.0": 0.2551,
+        "6.0": 0.3853
+       },
+       "funded_economic": 0.2826,
+       "funded_marginal": 0.0205,
+       "funded_uneconomic": 0.0093,
+       "stopped_at_toll_all": 0.4537,
+       "toll_kill_of_economic": 0.2553
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0043,
+        "0.5": 0.0064,
+        "0.9": 0.009,
+        "1.5": 0.0182,
+        "10.0": 0.7181,
+        "2.0": 0.0378,
+        "3.0": 0.2564,
+        "4.0": 0.3742,
+        "6.0": 0.5376
+       },
+       "funded_economic": 0.3848,
+       "funded_marginal": 0.0182,
+       "funded_uneconomic": 0.0065,
+       "stopped_at_toll_all": 0.4567,
+       "toll_kill_of_economic": 0.2108
+      }
+     },
+     "economic_lost_vs_k1": 0.0298,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0095,
+      "0.5": 0.012,
+      "0.9": 0.0144,
+      "1.5": 0.0207,
+      "10.0": 0.4619,
+      "2.0": 0.0336,
+      "3.0": 0.147,
+      "4.0": 0.2124,
+      "6.0": 0.3168
+     },
+     "funded_economic": 0.2343,
+     "funded_marginal": 0.0207,
+     "funded_uneconomic": 0.012,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 58.59,
+       "economic_lost_per_uneconomic_stopped": 1.66,
+       "economic_lost_vs_k1": 1.79,
+       "false_discovery_share": 0.1053,
+       "marginal_funded": 1.04,
+       "uneconomic_funded": 7.02,
+       "uneconomic_stopped_vs_k1": 1.08
+      },
+      "uniform": {
+       "economic_funded": 130.19,
+       "economic_lost_per_uneconomic_stopped": 5.78,
+       "economic_lost_vs_k1": 3.99,
+       "false_discovery_share": 0.0292,
+       "marginal_funded": 2.3,
+       "uneconomic_funded": 3.99,
+       "uneconomic_stopped_vs_k1": 0.69
+      }
+     },
+     "stopped_at_toll_all": 0.459,
+     "toll_kill_of_economic": 0.2929,
+     "uneconomic_stopped_vs_k1": 0.1429
+    },
+    "3.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0124,
+        "0.5": 0.0148,
+        "0.9": 0.016,
+        "1.5": 0.0188,
+        "10.0": 0.2808,
+        "2.0": 0.0242,
+        "3.0": 0.0546,
+        "4.0": 0.0997,
+        "6.0": 0.1662
+       },
+       "funded_economic": 0.1251,
+       "funded_marginal": 0.0188,
+       "funded_uneconomic": 0.0144,
+       "stopped_at_toll_all": 0.5165,
+       "toll_kill_of_economic": 0.4076
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0053,
+        "0.5": 0.007,
+        "0.9": 0.0097,
+        "1.5": 0.0145,
+        "10.0": 0.5608,
+        "2.0": 0.0216,
+        "3.0": 0.1019,
+        "4.0": 0.2322,
+        "6.0": 0.3771
+       },
+       "funded_economic": 0.2587,
+       "funded_marginal": 0.0145,
+       "funded_uneconomic": 0.0073,
+       "stopped_at_toll_all": 0.5448,
+       "toll_kill_of_economic": 0.3542
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0034,
+        "0.5": 0.0051,
+        "0.9": 0.0063,
+        "1.5": 0.0121,
+        "10.0": 0.7165,
+        "2.0": 0.0203,
+        "3.0": 0.1434,
+        "4.0": 0.3432,
+        "6.0": 0.5296
+       },
+       "funded_economic": 0.3506,
+       "funded_marginal": 0.0121,
+       "funded_uneconomic": 0.0049,
+       "stopped_at_toll_all": 0.5638,
+       "toll_kill_of_economic": 0.335
+      }
+     },
+     "economic_lost_vs_k1": 0.1101,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0084,
+      "0.5": 0.0104,
+      "0.9": 0.012,
+      "1.5": 0.016,
+      "10.0": 0.4597,
+      "2.0": 0.0226,
+      "3.0": 0.0886,
+      "4.0": 0.1937,
+      "6.0": 0.3098
+     },
+     "funded_economic": 0.2149,
+     "funded_marginal": 0.016,
+     "funded_uneconomic": 0.0103,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 53.72,
+       "economic_lost_per_uneconomic_stopped": 3.43,
+       "economic_lost_vs_k1": 6.66,
+       "false_discovery_share": 0.1015,
+       "marginal_funded": 0.8,
+       "uneconomic_funded": 6.16,
+       "uneconomic_stopped_vs_k1": 1.94
+      },
+      "uniform": {
+       "economic_funded": 119.38,
+       "economic_lost_per_uneconomic_stopped": 11.75,
+       "economic_lost_vs_k1": 14.8,
+       "false_discovery_share": 0.0275,
+       "marginal_funded": 1.78,
+       "uneconomic_funded": 3.42,
+       "uneconomic_stopped_vs_k1": 1.26
+      }
+     },
+     "stopped_at_toll_all": 0.5354,
+     "toll_kill_of_economic": 0.3761,
+     "uneconomic_stopped_vs_k1": 0.2643
+    },
+    "4.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0114,
+        "0.5": 0.0134,
+        "0.9": 0.0143,
+        "1.5": 0.0159,
+        "10.0": 0.2778,
+        "2.0": 0.0198,
+        "3.0": 0.0299,
+        "4.0": 0.0681,
+        "6.0": 0.1568
+       },
+       "funded_economic": 0.1105,
+       "funded_marginal": 0.0159,
+       "funded_uneconomic": 0.013,
+       "stopped_at_toll_all": 0.5658,
+       "toll_kill_of_economic": 0.465
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0043,
+        "0.5": 0.0055,
+        "0.9": 0.0072,
+        "1.5": 0.0102,
+        "10.0": 0.5577,
+        "2.0": 0.0128,
+        "3.0": 0.0334,
+        "4.0": 0.1408,
+        "6.0": 0.3604
+       },
+       "funded_economic": 0.221,
+       "funded_marginal": 0.0102,
+       "funded_uneconomic": 0.0057,
+       "stopped_at_toll_all": 0.6239,
+       "toll_kill_of_economic": 0.4576
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0027,
+        "0.5": 0.0035,
+        "0.9": 0.0046,
+        "1.5": 0.0072,
+        "10.0": 0.7145,
+        "2.0": 0.0097,
+        "3.0": 0.0321,
+        "4.0": 0.1994,
+        "6.0": 0.5124
+       },
+       "funded_economic": 0.2936,
+       "funded_marginal": 0.0072,
+       "funded_uneconomic": 0.0036,
+       "stopped_at_toll_all": 0.6532,
+       "toll_kill_of_economic": 0.461
+      }
+     },
+     "economic_lost_vs_k1": 0.2385,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0074,
+      "0.5": 0.009,
+      "0.9": 0.0101,
+      "1.5": 0.0123,
+      "10.0": 0.4569,
+      "2.0": 0.0155,
+      "3.0": 0.0313,
+      "4.0": 0.1191,
+      "6.0": 0.2966
+     },
+     "funded_economic": 0.1839,
+     "funded_marginal": 0.0123,
+     "funded_uneconomic": 0.0088,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 45.97,
+       "economic_lost_per_uneconomic_stopped": 5.34,
+       "economic_lost_vs_k1": 14.41,
+       "false_discovery_share": 0.1038,
+       "marginal_funded": 0.62,
+       "uneconomic_funded": 5.4,
+       "uneconomic_stopped_vs_k1": 2.7
+      },
+      "uniform": {
+       "economic_funded": 102.16,
+       "economic_lost_per_uneconomic_stopped": 18.4,
+       "economic_lost_vs_k1": 32.02,
+       "false_discovery_share": 0.0277,
+       "marginal_funded": 1.37,
+       "uneconomic_funded": 2.94,
+       "uneconomic_stopped_vs_k1": 1.74
+      }
+     },
+     "stopped_at_toll_all": 0.6022,
+     "toll_kill_of_economic": 0.4622,
+     "uneconomic_stopped_vs_k1": 0.3714
+    }
+   },
+   "ruled": {
+    "-1000000000.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0327,
+        "0.5": 0.0375,
+        "0.9": 0.0399,
+        "1.5": 0.0457,
+        "10.0": 0.3006,
+        "2.0": 0.0546,
+        "3.0": 0.0759,
+        "4.0": 0.1322,
+        "6.0": 0.189
+       },
+       "funded_economic": 0.1505,
+       "funded_marginal": 0.0457,
+       "funded_uneconomic": 0.0367,
+       "stopped_at_toll_all": 0.0,
+       "toll_kill_of_economic": 0.0
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0196,
+        "0.5": 0.0222,
+        "0.9": 0.029,
+        "1.5": 0.0355,
+        "10.0": 0.5706,
+        "2.0": 0.047,
+        "3.0": 0.0892,
+        "4.0": 0.1896,
+        "6.0": 0.4003
+       },
+       "funded_economic": 0.2593,
+       "funded_marginal": 0.0355,
+       "funded_uneconomic": 0.0236,
+       "stopped_at_toll_all": 0.0,
+       "toll_kill_of_economic": 0.0
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0135,
+        "0.5": 0.0174,
+        "0.9": 0.0225,
+        "1.5": 0.0352,
+        "10.0": 0.7221,
+        "2.0": 0.0526,
+        "3.0": 0.1371,
+        "4.0": 0.391,
+        "6.0": 0.5476
+       },
+       "funded_economic": 0.3701,
+       "funded_marginal": 0.0352,
+       "funded_uneconomic": 0.0178,
+       "stopped_at_toll_all": 0.0,
+       "toll_kill_of_economic": 0.0
+      }
+     },
+     "economic_lost_vs_k1": -0.0724,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0246,
+      "0.5": 0.0286,
+      "0.9": 0.0329,
+      "1.5": 0.0405,
+      "10.0": 0.4735,
+      "2.0": 0.0522,
+      "3.0": 0.0946,
+      "4.0": 0.2113,
+      "6.0": 0.3315
+     },
+     "funded_economic": 0.2326,
+     "funded_marginal": 0.0405,
+     "funded_uneconomic": 0.0287,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 58.16,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": -3.93,
+       "false_discovery_share": 0.2286,
+       "marginal_funded": 2.03,
+       "uneconomic_funded": 17.84,
+       "uneconomic_stopped_vs_k1": -9.93
+      },
+      "uniform": {
+       "economic_funded": 129.23,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": -8.72,
+       "false_discovery_share": 0.0668,
+       "marginal_funded": 4.5,
+       "uneconomic_funded": 9.57,
+       "uneconomic_stopped_vs_k1": -5.07
+      }
+     },
+     "stopped_at_toll_all": 0.0,
+     "toll_kill_of_economic": 0.0,
+     "uneconomic_stopped_vs_k1": -1.1259
+    },
+    "1.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0146,
+        "0.5": 0.0179,
+        "0.9": 0.0199,
+        "1.5": 0.0244,
+        "10.0": 0.2852,
+        "2.0": 0.0321,
+        "3.0": 0.054,
+        "4.0": 0.1113,
+        "6.0": 0.1711
+       },
+       "funded_economic": 0.1307,
+       "funded_marginal": 0.0244,
+       "funded_uneconomic": 0.0175,
+       "stopped_at_toll_all": 0.4046,
+       "toll_kill_of_economic": 0.3091
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0082,
+        "0.5": 0.0099,
+        "0.9": 0.0145,
+        "1.5": 0.0208,
+        "10.0": 0.5648,
+        "2.0": 0.0302,
+        "3.0": 0.0717,
+        "4.0": 0.174,
+        "6.0": 0.3902
+       },
+       "funded_economic": 0.2462,
+       "funded_marginal": 0.0208,
+       "funded_uneconomic": 0.0108,
+       "stopped_at_toll_all": 0.3472,
+       "toll_kill_of_economic": 0.1834
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0056,
+        "0.5": 0.0082,
+        "0.9": 0.0109,
+        "1.5": 0.0213,
+        "10.0": 0.7193,
+        "2.0": 0.0364,
+        "3.0": 0.1227,
+        "4.0": 0.3807,
+        "6.0": 0.5411
+       },
+       "funded_economic": 0.36,
+       "funded_marginal": 0.0213,
+       "funded_uneconomic": 0.0082,
+       "stopped_at_toll_all": 0.3251,
+       "toll_kill_of_economic": 0.1285
+      }
+     },
+     "economic_lost_vs_k1": 0.0,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0107,
+      "0.5": 0.0135,
+      "0.9": 0.0163,
+      "1.5": 0.0227,
+      "10.0": 0.4636,
+      "2.0": 0.0327,
+      "3.0": 0.0756,
+      "4.0": 0.1943,
+      "6.0": 0.3184
+     },
+     "funded_economic": 0.2169,
+     "funded_marginal": 0.0227,
+     "funded_uneconomic": 0.0135,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 54.23,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": 0.0,
+       "false_discovery_share": 0.125,
+       "marginal_funded": 1.14,
+       "uneconomic_funded": 7.91,
+       "uneconomic_stopped_vs_k1": 0.0
+      },
+      "uniform": {
+       "economic_funded": 120.51,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": 0.0,
+       "false_discovery_share": 0.0353,
+       "marginal_funded": 2.52,
+       "uneconomic_funded": 4.5,
+       "uneconomic_stopped_vs_k1": 0.0
+      }
+     },
+     "stopped_at_toll_all": 0.3704,
+     "toll_kill_of_economic": 0.2325,
+     "uneconomic_stopped_vs_k1": 0.0
+    },
+    "1.5": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.014,
+        "0.5": 0.0171,
+        "0.9": 0.019,
+        "1.5": 0.0228,
+        "10.0": 0.2842,
+        "2.0": 0.0299,
+        "3.0": 0.0515,
+        "4.0": 0.109,
+        "6.0": 0.1695
+       },
+       "funded_economic": 0.1288,
+       "funded_marginal": 0.0228,
+       "funded_uneconomic": 0.0167,
+       "stopped_at_toll_all": 0.4336,
+       "toll_kill_of_economic": 0.3288
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0073,
+        "0.5": 0.0091,
+        "0.9": 0.0131,
+        "1.5": 0.0189,
+        "10.0": 0.5641,
+        "2.0": 0.0275,
+        "3.0": 0.0674,
+        "4.0": 0.1698,
+        "6.0": 0.3883
+       },
+       "funded_economic": 0.2434,
+       "funded_marginal": 0.0189,
+       "funded_uneconomic": 0.0098,
+       "stopped_at_toll_all": 0.4005,
+       "toll_kill_of_economic": 0.213
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0049,
+        "0.5": 0.0072,
+        "0.9": 0.0095,
+        "1.5": 0.0182,
+        "10.0": 0.7188,
+        "2.0": 0.0316,
+        "3.0": 0.116,
+        "4.0": 0.3765,
+        "6.0": 0.5395
+       },
+       "funded_economic": 0.3565,
+       "funded_marginal": 0.0182,
+       "funded_uneconomic": 0.0072,
+       "stopped_at_toll_all": 0.3914,
+       "toll_kill_of_economic": 0.16
+      }
+     },
+     "economic_lost_vs_k1": 0.0115,
+     "funded_by_truth_multiple": {
+      "0.0": 0.01,
+      "0.5": 0.0126,
+      "0.9": 0.0152,
+      "1.5": 0.0207,
+      "10.0": 0.4628,
+      "2.0": 0.0297,
+      "3.0": 0.0716,
+      "4.0": 0.1911,
+      "6.0": 0.3167
+     },
+     "funded_economic": 0.2144,
+     "funded_marginal": 0.0207,
+     "funded_uneconomic": 0.0126,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 53.6,
+       "economic_lost_per_uneconomic_stopped": 1.21,
+       "economic_lost_vs_k1": 0.63,
+       "false_discovery_share": 0.1192,
+       "marginal_funded": 1.04,
+       "uneconomic_funded": 7.39,
+       "uneconomic_stopped_vs_k1": 0.52
+      },
+      "uniform": {
+       "economic_funded": 119.1,
+       "economic_lost_per_uneconomic_stopped": 4.7,
+       "economic_lost_vs_k1": 1.41,
+       "false_discovery_share": 0.0334,
+       "marginal_funded": 2.3,
+       "uneconomic_funded": 4.2,
+       "uneconomic_stopped_vs_k1": 0.3
+      }
+     },
+     "stopped_at_toll_all": 0.4148,
+     "toll_kill_of_economic": 0.2577,
+     "uneconomic_stopped_vs_k1": 0.0667
+    },
+    "2.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0134,
+        "0.5": 0.0161,
+        "0.9": 0.0178,
+        "1.5": 0.0211,
+        "10.0": 0.2831,
+        "2.0": 0.0276,
+        "3.0": 0.0488,
+        "4.0": 0.1062,
+        "6.0": 0.1677
+       },
+       "funded_economic": 0.1267,
+       "funded_marginal": 0.0211,
+       "funded_uneconomic": 0.0158,
+       "stopped_at_toll_all": 0.4629,
+       "toll_kill_of_economic": 0.3528
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0064,
+        "0.5": 0.0082,
+        "0.9": 0.0115,
+        "1.5": 0.0167,
+        "10.0": 0.5632,
+        "2.0": 0.0242,
+        "3.0": 0.0614,
+        "4.0": 0.1643,
+        "6.0": 0.3853
+       },
+       "funded_economic": 0.2397,
+       "funded_marginal": 0.0167,
+       "funded_uneconomic": 0.0087,
+       "stopped_at_toll_all": 0.4537,
+       "toll_kill_of_economic": 0.2553
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0042,
+        "0.5": 0.0062,
+        "0.9": 0.0086,
+        "1.5": 0.0154,
+        "10.0": 0.7181,
+        "2.0": 0.0258,
+        "3.0": 0.1054,
+        "4.0": 0.3703,
+        "6.0": 0.5376
+       },
+       "funded_economic": 0.3514,
+       "funded_marginal": 0.0154,
+       "funded_uneconomic": 0.0063,
+       "stopped_at_toll_all": 0.4567,
+       "toll_kill_of_economic": 0.2108
+      }
+     },
+     "economic_lost_vs_k1": 0.0267,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0093,
+      "0.5": 0.0117,
+      "0.9": 0.0139,
+      "1.5": 0.0186,
+      "10.0": 0.4619,
+      "2.0": 0.0263,
+      "3.0": 0.0661,
+      "4.0": 0.1868,
+      "6.0": 0.3146
+     },
+     "funded_economic": 0.2111,
+     "funded_marginal": 0.0186,
+     "funded_uneconomic": 0.0116,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 52.78,
+       "economic_lost_per_uneconomic_stopped": 1.38,
+       "economic_lost_vs_k1": 1.45,
+       "false_discovery_share": 0.1132,
+       "marginal_funded": 0.93,
+       "uneconomic_funded": 6.86,
+       "uneconomic_stopped_vs_k1": 1.05
+      },
+      "uniform": {
+       "economic_funded": 117.3,
+       "economic_lost_per_uneconomic_stopped": 5.18,
+       "economic_lost_vs_k1": 3.21,
+       "false_discovery_share": 0.0315,
+       "marginal_funded": 2.07,
+       "uneconomic_funded": 3.88,
+       "uneconomic_stopped_vs_k1": 0.62
+      }
+     },
+     "stopped_at_toll_all": 0.459,
+     "toll_kill_of_economic": 0.2929,
+     "uneconomic_stopped_vs_k1": 0.1407
+    },
+    "3.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0124,
+        "0.5": 0.0147,
+        "0.9": 0.0159,
+        "1.5": 0.0183,
+        "10.0": 0.2808,
+        "2.0": 0.0231,
+        "3.0": 0.0391,
+        "4.0": 0.0963,
+        "6.0": 0.162
+       },
+       "funded_economic": 0.1202,
+       "funded_marginal": 0.0183,
+       "funded_uneconomic": 0.0143,
+       "stopped_at_toll_all": 0.5165,
+       "toll_kill_of_economic": 0.4076
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0052,
+        "0.5": 0.0068,
+        "0.9": 0.0091,
+        "1.5": 0.013,
+        "10.0": 0.5608,
+        "2.0": 0.0177,
+        "3.0": 0.0447,
+        "4.0": 0.1436,
+        "6.0": 0.3771
+       },
+       "funded_economic": 0.2288,
+       "funded_marginal": 0.013,
+       "funded_uneconomic": 0.007,
+       "stopped_at_toll_all": 0.5448,
+       "toll_kill_of_economic": 0.3542
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0034,
+        "0.5": 0.005,
+        "0.9": 0.0062,
+        "1.5": 0.0109,
+        "10.0": 0.7165,
+        "2.0": 0.0168,
+        "3.0": 0.0677,
+        "4.0": 0.3394,
+        "6.0": 0.5296
+       },
+       "funded_economic": 0.334,
+       "funded_marginal": 0.0109,
+       "funded_uneconomic": 0.0049,
+       "stopped_at_toll_all": 0.5638,
+       "toll_kill_of_economic": 0.335
+      }
+     },
+     "economic_lost_vs_k1": 0.0742,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0083,
+      "0.5": 0.0103,
+      "0.9": 0.0118,
+      "1.5": 0.0151,
+      "10.0": 0.4597,
+      "2.0": 0.0202,
+      "3.0": 0.0476,
+      "4.0": 0.1689,
+      "6.0": 0.3076
+     },
+     "funded_economic": 0.2008,
+     "funded_marginal": 0.0151,
+     "funded_uneconomic": 0.0101,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 50.2,
+       "economic_lost_per_uneconomic_stopped": 2.2,
+       "economic_lost_vs_k1": 4.03,
+       "false_discovery_share": 0.1067,
+       "marginal_funded": 0.76,
+       "uneconomic_funded": 6.08,
+       "uneconomic_stopped_vs_k1": 1.83
+      },
+      "uniform": {
+       "economic_funded": 111.56,
+       "economic_lost_per_uneconomic_stopped": 7.99,
+       "economic_lost_vs_k1": 8.95,
+       "false_discovery_share": 0.029,
+       "marginal_funded": 1.68,
+       "uneconomic_funded": 3.38,
+       "uneconomic_stopped_vs_k1": 1.12
+      }
+     },
+     "stopped_at_toll_all": 0.5354,
+     "toll_kill_of_economic": 0.3761,
+     "uneconomic_stopped_vs_k1": 0.2519
+    },
+    "4.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0114,
+        "0.5": 0.0133,
+        "0.9": 0.0142,
+        "1.5": 0.0158,
+        "10.0": 0.2778,
+        "2.0": 0.0195,
+        "3.0": 0.029,
+        "4.0": 0.0659,
+        "6.0": 0.1529
+       },
+       "funded_economic": 0.109,
+       "funded_marginal": 0.0158,
+       "funded_uneconomic": 0.013,
+       "stopped_at_toll_all": 0.5658,
+       "toll_kill_of_economic": 0.465
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0042,
+        "0.5": 0.0055,
+        "0.9": 0.0072,
+        "1.5": 0.01,
+        "10.0": 0.5577,
+        "2.0": 0.0124,
+        "3.0": 0.0293,
+        "4.0": 0.0961,
+        "6.0": 0.3604
+       },
+       "funded_economic": 0.2112,
+       "funded_marginal": 0.01,
+       "funded_uneconomic": 0.0056,
+       "stopped_at_toll_all": 0.6239,
+       "toll_kill_of_economic": 0.4576
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0027,
+        "0.5": 0.0035,
+        "0.9": 0.0046,
+        "1.5": 0.0072,
+        "10.0": 0.7145,
+        "2.0": 0.0097,
+        "3.0": 0.0311,
+        "4.0": 0.1981,
+        "6.0": 0.5124
+       },
+       "funded_economic": 0.2932,
+       "funded_marginal": 0.0072,
+       "funded_uneconomic": 0.0036,
+       "stopped_at_toll_all": 0.6532,
+       "toll_kill_of_economic": 0.461
+      }
+     },
+     "economic_lost_vs_k1": 0.1674,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0074,
+      "0.5": 0.0089,
+      "0.9": 0.0101,
+      "1.5": 0.0122,
+      "10.0": 0.4569,
+      "2.0": 0.0153,
+      "3.0": 0.0296,
+      "4.0": 0.1065,
+      "6.0": 0.2947
+     },
+     "funded_economic": 0.1806,
+     "funded_marginal": 0.0122,
+     "funded_uneconomic": 0.0088,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 45.15,
+       "economic_lost_per_uneconomic_stopped": 3.6,
+       "economic_lost_vs_k1": 9.08,
+       "false_discovery_share": 0.1054,
+       "marginal_funded": 0.61,
+       "uneconomic_funded": 5.39,
+       "uneconomic_stopped_vs_k1": 2.52
+      },
+      "uniform": {
+       "economic_funded": 100.33,
+       "economic_lost_per_uneconomic_stopped": 12.85,
+       "economic_lost_vs_k1": 20.18,
+       "false_discovery_share": 0.028,
+       "marginal_funded": 1.36,
+       "uneconomic_funded": 2.93,
+       "uneconomic_stopped_vs_k1": 1.57
+      }
+     },
+     "stopped_at_toll_all": 0.6022,
+     "toll_kill_of_economic": 0.4622,
+     "uneconomic_stopped_vs_k1": 0.3481
+    }
+   },
+   "today": {
+    "-1000000000.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0387,
+        "0.5": 0.0476,
+        "0.9": 0.056,
+        "1.5": 0.0764,
+        "10.0": 0.3094,
+        "2.0": 0.0933,
+        "3.0": 0.1217,
+        "4.0": 0.151,
+        "6.0": 0.207
+       },
+       "funded_economic": 0.1765,
+       "funded_marginal": 0.0764,
+       "funded_uneconomic": 0.0475,
+       "stopped_at_toll_all": 0.0,
+       "toll_kill_of_economic": 0.0
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0364,
+        "0.5": 0.0496,
+        "0.9": 0.0939,
+        "1.5": 0.1412,
+        "10.0": 0.5915,
+        "2.0": 0.1829,
+        "3.0": 0.2573,
+        "4.0": 0.327,
+        "6.0": 0.4348
+       },
+       "funded_economic": 0.3587,
+       "funded_marginal": 0.1412,
+       "funded_uneconomic": 0.06,
+       "stopped_at_toll_all": 0.0,
+       "toll_kill_of_economic": 0.0
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0139,
+        "0.5": 0.0183,
+        "0.9": 0.0241,
+        "1.5": 0.0429,
+        "10.0": 0.7221,
+        "2.0": 0.0754,
+        "3.0": 0.2911,
+        "4.0": 0.3949,
+        "6.0": 0.5476
+       },
+       "funded_economic": 0.4062,
+       "funded_marginal": 0.0429,
+       "funded_uneconomic": 0.0187,
+       "stopped_at_toll_all": 0.0,
+       "toll_kill_of_economic": 0.0
+      }
+     },
+     "economic_lost_vs_k1": -0.0591,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0319,
+      "0.5": 0.0408,
+      "0.9": 0.0575,
+      "1.5": 0.0842,
+      "10.0": 0.4831,
+      "2.0": 0.1112,
+      "3.0": 0.198,
+      "4.0": 0.256,
+      "6.0": 0.3491
+     },
+     "funded_economic": 0.2795,
+     "funded_marginal": 0.0842,
+     "funded_uneconomic": 0.0434,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 69.87,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": -3.89,
+       "false_discovery_share": 0.2451,
+       "marginal_funded": 4.21,
+       "uneconomic_funded": 24.05,
+       "uneconomic_stopped_vs_k1": -12.42
+      },
+      "uniform": {
+       "economic_funded": 155.27,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": -8.65,
+       "false_discovery_share": 0.0808,
+       "marginal_funded": 9.36,
+       "uneconomic_funded": 14.47,
+       "uneconomic_stopped_vs_k1": -6.35
+      }
+     },
+     "stopped_at_toll_all": 0.0,
+     "toll_kill_of_economic": 0.0,
+     "uneconomic_stopped_vs_k1": -0.7787
+    },
+    "1.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.018,
+        "0.5": 0.0251,
+        "0.9": 0.0335,
+        "1.5": 0.0536,
+        "10.0": 0.2941,
+        "2.0": 0.0707,
+        "3.0": 0.1003,
+        "4.0": 0.1307,
+        "6.0": 0.1895
+       },
+       "funded_economic": 0.1571,
+       "funded_marginal": 0.0536,
+       "funded_uneconomic": 0.0255,
+       "stopped_at_toll_all": 0.382,
+       "toll_kill_of_economic": 0.3003
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0162,
+        "0.5": 0.0271,
+        "0.9": 0.0701,
+        "1.5": 0.1209,
+        "10.0": 0.5862,
+        "2.0": 0.1636,
+        "3.0": 0.2412,
+        "4.0": 0.3132,
+        "6.0": 0.4257
+       },
+       "funded_economic": 0.346,
+       "funded_marginal": 0.1209,
+       "funded_uneconomic": 0.0378,
+       "stopped_at_toll_all": 0.2735,
+       "toll_kill_of_economic": 0.1538
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0057,
+        "0.5": 0.0084,
+        "0.9": 0.0117,
+        "1.5": 0.0267,
+        "10.0": 0.7193,
+        "2.0": 0.0566,
+        "3.0": 0.2765,
+        "4.0": 0.3846,
+        "6.0": 0.5411
+       },
+       "funded_economic": 0.3956,
+       "funded_marginal": 0.0267,
+       "funded_uneconomic": 0.0086,
+       "stopped_at_toll_all": 0.3251,
+       "toll_kill_of_economic": 0.1285
+      }
+     },
+     "economic_lost_vs_k1": 0.0,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0145,
+      "0.5": 0.0214,
+      "0.9": 0.0372,
+      "1.5": 0.0637,
+      "10.0": 0.4734,
+      "2.0": 0.0904,
+      "3.0": 0.1796,
+      "4.0": 0.2398,
+      "6.0": 0.3364
+     },
+     "funded_economic": 0.2639,
+     "funded_marginal": 0.0637,
+     "funded_uneconomic": 0.0244,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 65.98,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": 0.0,
+       "false_discovery_share": 0.1439,
+       "marginal_funded": 3.19,
+       "uneconomic_funded": 11.63,
+       "uneconomic_stopped_vs_k1": 0.0
+      },
+      "uniform": {
+       "economic_funded": 146.62,
+       "economic_lost_per_uneconomic_stopped": null,
+       "economic_lost_vs_k1": 0.0,
+       "false_discovery_share": 0.0502,
+       "marginal_funded": 7.08,
+       "uneconomic_funded": 8.12,
+       "uneconomic_stopped_vs_k1": 0.0
+      }
+     },
+     "stopped_at_toll_all": 0.3407,
+     "toll_kill_of_economic": 0.2207,
+     "uneconomic_stopped_vs_k1": 0.0
+    },
+    "1.5": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0175,
+        "0.5": 0.0242,
+        "0.9": 0.0321,
+        "1.5": 0.0523,
+        "10.0": 0.2934,
+        "2.0": 0.0695,
+        "3.0": 0.099,
+        "4.0": 0.1294,
+        "6.0": 0.1883
+       },
+       "funded_economic": 0.1559,
+       "funded_marginal": 0.0523,
+       "funded_uneconomic": 0.0246,
+       "stopped_at_toll_all": 0.3992,
+       "toll_kill_of_economic": 0.313
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0153,
+        "0.5": 0.0255,
+        "0.9": 0.067,
+        "1.5": 0.1191,
+        "10.0": 0.586,
+        "2.0": 0.1625,
+        "3.0": 0.24,
+        "4.0": 0.3126,
+        "6.0": 0.4254
+       },
+       "funded_economic": 0.3453,
+       "funded_marginal": 0.1191,
+       "funded_uneconomic": 0.0359,
+       "stopped_at_toll_all": 0.2884,
+       "toll_kill_of_economic": 0.1593
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.005,
+        "0.5": 0.0074,
+        "0.9": 0.0101,
+        "1.5": 0.0223,
+        "10.0": 0.7188,
+        "2.0": 0.0487,
+        "3.0": 0.2695,
+        "4.0": 0.3804,
+        "6.0": 0.5395
+       },
+       "funded_economic": 0.3914,
+       "funded_marginal": 0.0223,
+       "funded_uneconomic": 0.0075,
+       "stopped_at_toll_all": 0.3914,
+       "toll_kill_of_economic": 0.16
+      }
+     },
+     "economic_lost_vs_k1": 0.0068,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0138,
+      "0.5": 0.0203,
+      "0.9": 0.0353,
+      "1.5": 0.0615,
+      "10.0": 0.4729,
+      "2.0": 0.0875,
+      "3.0": 0.1769,
+      "4.0": 0.2379,
+      "6.0": 0.3354
+     },
+     "funded_economic": 0.2621,
+     "funded_marginal": 0.0615,
+     "funded_uneconomic": 0.0231,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 65.53,
+       "economic_lost_per_uneconomic_stopped": 0.79,
+       "economic_lost_vs_k1": 0.45,
+       "false_discovery_share": 0.1388,
+       "marginal_funded": 3.08,
+       "uneconomic_funded": 11.06,
+       "uneconomic_stopped_vs_k1": 0.57
+      },
+      "uniform": {
+       "economic_funded": 145.62,
+       "economic_lost_per_uneconomic_stopped": 2.44,
+       "economic_lost_vs_k1": 1.0,
+       "false_discovery_share": 0.0481,
+       "marginal_funded": 6.83,
+       "uneconomic_funded": 7.71,
+       "uneconomic_stopped_vs_k1": 0.41
+      }
+     },
+     "stopped_at_toll_all": 0.3696,
+     "toll_kill_of_economic": 0.2363,
+     "uneconomic_stopped_vs_k1": 0.0533
+    },
+    "2.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0168,
+        "0.5": 0.0232,
+        "0.9": 0.0308,
+        "1.5": 0.0503,
+        "10.0": 0.2926,
+        "2.0": 0.0679,
+        "3.0": 0.0975,
+        "4.0": 0.1276,
+        "6.0": 0.1869
+       },
+       "funded_economic": 0.1545,
+       "funded_marginal": 0.0503,
+       "funded_uneconomic": 0.0236,
+       "stopped_at_toll_all": 0.4166,
+       "toll_kill_of_economic": 0.3269
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0147,
+        "0.5": 0.0238,
+        "0.9": 0.0634,
+        "1.5": 0.1168,
+        "10.0": 0.5858,
+        "2.0": 0.161,
+        "3.0": 0.2388,
+        "4.0": 0.3118,
+        "6.0": 0.4251
+       },
+       "funded_economic": 0.3445,
+       "funded_marginal": 0.1168,
+       "funded_uneconomic": 0.0339,
+       "stopped_at_toll_all": 0.3043,
+       "toll_kill_of_economic": 0.1653
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0043,
+        "0.5": 0.0064,
+        "0.9": 0.009,
+        "1.5": 0.0182,
+        "10.0": 0.7181,
+        "2.0": 0.0378,
+        "3.0": 0.2564,
+        "4.0": 0.3742,
+        "6.0": 0.5376
+       },
+       "funded_economic": 0.3848,
+       "funded_marginal": 0.0182,
+       "funded_uneconomic": 0.0065,
+       "stopped_at_toll_all": 0.4567,
+       "toll_kill_of_economic": 0.2108
+      }
+     },
+     "economic_lost_vs_k1": 0.0163,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0132,
+      "0.5": 0.0191,
+      "0.9": 0.0335,
+      "1.5": 0.0589,
+      "10.0": 0.4723,
+      "2.0": 0.0837,
+      "3.0": 0.1725,
+      "4.0": 0.2353,
+      "6.0": 0.3341
+     },
+     "funded_economic": 0.2596,
+     "funded_marginal": 0.0589,
+     "funded_uneconomic": 0.0219,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 64.9,
+       "economic_lost_per_uneconomic_stopped": 1.0,
+       "economic_lost_vs_k1": 1.08,
+       "false_discovery_share": 0.1346,
+       "marginal_funded": 2.95,
+       "uneconomic_funded": 10.55,
+       "uneconomic_stopped_vs_k1": 1.08
+      },
+      "uniform": {
+       "economic_funded": 144.21,
+       "economic_lost_per_uneconomic_stopped": 2.98,
+       "economic_lost_vs_k1": 2.41,
+       "false_discovery_share": 0.0463,
+       "marginal_funded": 6.54,
+       "uneconomic_funded": 7.31,
+       "uneconomic_stopped_vs_k1": 0.81
+      }
+     },
+     "stopped_at_toll_all": 0.3985,
+     "toll_kill_of_economic": 0.2574,
+     "uneconomic_stopped_vs_k1": 0.1025
+    },
+    "3.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0157,
+        "0.5": 0.021,
+        "0.9": 0.0284,
+        "1.5": 0.0449,
+        "10.0": 0.2904,
+        "2.0": 0.0633,
+        "3.0": 0.0945,
+        "4.0": 0.124,
+        "6.0": 0.1831
+       },
+       "funded_economic": 0.1511,
+       "funded_marginal": 0.0449,
+       "funded_uneconomic": 0.0217,
+       "stopped_at_toll_all": 0.4497,
+       "toll_kill_of_economic": 0.3557
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0135,
+        "0.5": 0.02,
+        "0.9": 0.0473,
+        "1.5": 0.1107,
+        "10.0": 0.5854,
+        "2.0": 0.1565,
+        "3.0": 0.236,
+        "4.0": 0.3099,
+        "6.0": 0.4239
+       },
+       "funded_economic": 0.3423,
+       "funded_marginal": 0.1107,
+       "funded_uneconomic": 0.027,
+       "stopped_at_toll_all": 0.3362,
+       "toll_kill_of_economic": 0.1784
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0034,
+        "0.5": 0.0051,
+        "0.9": 0.0063,
+        "1.5": 0.0121,
+        "10.0": 0.7165,
+        "2.0": 0.0203,
+        "3.0": 0.1434,
+        "4.0": 0.3432,
+        "6.0": 0.5296
+       },
+       "funded_economic": 0.3506,
+       "funded_marginal": 0.0121,
+       "funded_uneconomic": 0.0049,
+       "stopped_at_toll_all": 0.5638,
+       "toll_kill_of_economic": 0.335
+      }
+     },
+     "economic_lost_vs_k1": 0.0572,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0121,
+      "0.5": 0.0168,
+      "0.9": 0.0276,
+      "1.5": 0.0532,
+      "10.0": 0.4707,
+      "2.0": 0.0758,
+      "3.0": 0.1421,
+      "4.0": 0.2253,
+      "6.0": 0.33
+     },
+     "funded_economic": 0.2488,
+     "funded_marginal": 0.0532,
+     "funded_uneconomic": 0.0188,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 62.2,
+       "economic_lost_per_uneconomic_stopped": 1.76,
+       "economic_lost_vs_k1": 3.78,
+       "false_discovery_share": 0.1275,
+       "marginal_funded": 2.66,
+       "uneconomic_funded": 9.48,
+       "uneconomic_stopped_vs_k1": 2.15
+      },
+      "uniform": {
+       "economic_funded": 138.21,
+       "economic_lost_per_uneconomic_stopped": 4.57,
+       "economic_lost_vs_k1": 8.41,
+       "false_discovery_share": 0.0417,
+       "marginal_funded": 5.91,
+       "uneconomic_funded": 6.28,
+       "uneconomic_stopped_vs_k1": 1.84
+      }
+     },
+     "stopped_at_toll_all": 0.4498,
+     "toll_kill_of_economic": 0.3062,
+     "uneconomic_stopped_vs_k1": 0.2295
+    },
+    "4.0": {
+     "by_class": {
+      "ibkr_equity": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0145,
+        "0.5": 0.019,
+        "0.9": 0.0254,
+        "1.5": 0.0405,
+        "10.0": 0.2875,
+        "2.0": 0.0559,
+        "3.0": 0.0909,
+        "4.0": 0.1202,
+        "6.0": 0.1786
+       },
+       "funded_economic": 0.1466,
+       "funded_marginal": 0.0405,
+       "funded_uneconomic": 0.0196,
+       "stopped_at_toll_all": 0.4815,
+       "toll_kill_of_economic": 0.3856
+      },
+      "ibkr_fx": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0121,
+        "0.5": 0.017,
+        "0.9": 0.0293,
+        "1.5": 0.0992,
+        "10.0": 0.5849,
+        "2.0": 0.1493,
+        "3.0": 0.2321,
+        "4.0": 0.3069,
+        "6.0": 0.4224
+       },
+       "funded_economic": 0.3391,
+       "funded_marginal": 0.0992,
+       "funded_uneconomic": 0.0195,
+       "stopped_at_toll_all": 0.3684,
+       "toll_kill_of_economic": 0.1948
+      },
+      "kraken": {
+       "funded_by_truth_multiple": {
+        "0.0": 0.0027,
+        "0.5": 0.0035,
+        "0.9": 0.0046,
+        "1.5": 0.0072,
+        "10.0": 0.7145,
+        "2.0": 0.0097,
+        "3.0": 0.0321,
+        "4.0": 0.1994,
+        "6.0": 0.5124
+       },
+       "funded_economic": 0.2936,
+       "funded_marginal": 0.0072,
+       "funded_uneconomic": 0.0036,
+       "stopped_at_toll_all": 0.6532,
+       "toll_kill_of_economic": 0.461
+      }
+     },
+     "economic_lost_vs_k1": 0.1228,
+     "funded_by_truth_multiple": {
+      "0.0": 0.0109,
+      "0.5": 0.0146,
+      "0.9": 0.0212,
+      "1.5": 0.0468,
+      "10.0": 0.4686,
+      "2.0": 0.0677,
+      "3.0": 0.1115,
+      "4.0": 0.1867,
+      "6.0": 0.323
+     },
+     "funded_economic": 0.2315,
+     "funded_marginal": 0.0468,
+     "funded_uneconomic": 0.0156,
+     "per_1000_cells": {
+      "null60": {
+       "economic_funded": 57.88,
+       "economic_lost_per_uneconomic_stopped": 2.45,
+       "economic_lost_vs_k1": 8.1,
+       "false_discovery_share": 0.1215,
+       "marginal_funded": 2.34,
+       "uneconomic_funded": 8.33,
+       "uneconomic_stopped_vs_k1": 3.3
+      },
+      "uniform": {
+       "economic_funded": 128.61,
+       "economic_lost_per_uneconomic_stopped": 6.15,
+       "economic_lost_vs_k1": 18.01,
+       "false_discovery_share": 0.0373,
+       "marginal_funded": 5.2,
+       "uneconomic_funded": 5.19,
+       "uneconomic_stopped_vs_k1": 2.93
+      }
+     },
+     "stopped_at_toll_all": 0.4962,
+     "toll_kill_of_economic": 0.3567,
+     "uneconomic_stopped_vs_k1": 0.3607
+    }
+   }
+  },
+  "plants": {
+   "bare_pipeline_benefit_SEEN": true,
+   "bare_pipeline_raise_to_2_stops_uneconomic": 0.2331,
+   "kill_all_toll_kills_every_economic_edge": true,
+   "shuffled_truth_RED": true,
+   "shuffled_truth_discrimination": 0.0009
+  },
+  "reps": 400
+ },
+ "C_cl152": {
+  "drift_as_the_nightly_reads_it": [
+   {
+    "detail": "what-if preview 10.6000 bps vs registered commission 18.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 1,000) \u2014 the act: a new dated version of the schedule with the measured fee, the old one closed on the measurement day (the Kraken v1->v2 pattern)",
+    "instrument": "ISUS",
+    "kind": "fee",
+    "measured": true,
+    "measured_bps": 10.6,
+    "notional_usd": 1000.0,
+    "registered_bps": 18.0,
+    "run_on": "2026-10-01",
+    "schedule": "ISUS_IBKR_INTERIM_UNMEASURED@2",
+    "side": "BUY",
+    "source": "what-if preview",
+    "status": "DRIFT",
+    "venue": "ibkr"
+   },
+   {
+    "detail": "what-if preview 106.0000 bps vs registered commission 135.0000 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100) \u2014 the act: a new dated version of the schedule with the measured fee, the old one closed on the measurement day (the Kraken v1->v2 pattern)",
+    "instrument": "ISUS",
+    "kind": "fee",
+    "measured": true,
+    "measured_bps": 106.0,
+    "notional_usd": 100.0,
+    "registered_bps": 135.0,
+    "run_on": "2026-10-01",
+    "schedule": "ISUS_IBKR_INTERIM_UNMEASURED@2",
+    "side": "BUY",
+    "source": "what-if preview",
+    "status": "DRIFT",
+    "venue": "ibkr"
+   },
+   {
+    "detail": "what-if preview 0.1060 bps vs registered commission 5.1300 bps on ISUS_IBKR_INTERIM_UNMEASURED@2 (BUY, USD 100,000) \u2014 the act: a new dated version of the schedule with the measured fee, the old one closed on the measurement day (the Kraken v1->v2 pattern)",
+    "instrument": "ISUS",
+    "kind": "fee",
+    "measured": true,
+    "measured_bps": 0.106,
+    "notional_usd": 100000.0,
+    "registered_bps": 5.13,
+    "run_on": "2026-10-01",
+    "schedule": "ISUS_IBKR_INTERIM_UNMEASURED@2",
+    "side": "BUY",
+    "source": "what-if preview",
+    "status": "DRIFT",
+    "venue": "ibkr"
+   }
+  ],
+  "isus_round_trip_bps_by_size": {
+   "1000": {
+    "restated_(as_of_2026-10-01,known_2026-10-09)": 40.0,
+    "v2_(as_of_2026-10-01,known_then)": 56.0,
+    "v3_(as_of_2026-10-09)": 40.0
+   },
+   "10000": {
+    "restated_(as_of_2026-10-01,known_2026-10-09)": 30.57,
+    "v2_(as_of_2026-10-01,known_then)": 32.6,
+    "v3_(as_of_2026-10-09)": 30.57
+   },
+   "2000": {
+    "restated_(as_of_2026-10-01,known_2026-10-09)": 30.57,
+    "v2_(as_of_2026-10-01,known_then)": 43.0,
+    "v3_(as_of_2026-10-09)": 30.57
+   },
+   "500": {
+    "restated_(as_of_2026-10-01,known_2026-10-09)": 60.0,
+    "v2_(as_of_2026-10-01,known_then)": 82.0,
+    "v3_(as_of_2026-10-09)": 60.0
+   },
+   "5000": {
+    "restated_(as_of_2026-10-01,known_2026-10-09)": 30.57,
+    "v2_(as_of_2026-10-01,known_then)": 35.2,
+    "v3_(as_of_2026-10-09)": 30.57
+   }
+  },
+  "ladder_574_against_registry_today": [
+   {
+    "band": [
+     1.09,
+     1.15
+    ],
+    "gbp": 2077.0,
+    "inside": true,
+    "schedule": "ISUS_IBKR_MEASURED@3",
+    "v3_gbp": 1.0977
+   },
+   {
+    "band": [
+     1.35,
+     1.41
+    ],
+    "gbp": 2575.48,
+    "inside": true,
+    "schedule": "ISUS_IBKR_MEASURED@3",
+    "v3_gbp": 1.3611
+   },
+   {
+    "band": [
+     1.57,
+     1.63
+    ],
+    "gbp": 2990.88,
+    "inside": true,
+    "schedule": "ISUS_IBKR_MEASURED@3",
+    "v3_gbp": 1.5807
+   },
+   {
+    "band": [
+     1.84,
+     1.9
+    ],
+    "gbp": 3489.36,
+    "inside": true,
+    "schedule": "ISUS_IBKR_MEASURED@3",
+    "v3_gbp": 1.8441
+   },
+   {
+    "band": [
+     2.1,
+     2.16
+    ],
+    "gbp": 3987.84,
+    "inside": true,
+    "schedule": "ISUS_IBKR_MEASURED@3",
+    "v3_gbp": 2.1076
+   },
+   {
+    "band": [
+     2.36,
+     2.42
+    ],
+    "gbp": 4486.32,
+    "inside": true,
+    "schedule": "ISUS_IBKR_MEASURED@3",
+    "v3_gbp": 2.371
+   }
+  ],
+  "ladder_all_inside": true,
+  "preview_rows": [
+   {
+    "has_Y08_ordered_amount_field": false,
+    "ratio_recorded_vs_true_lo": 0.0106,
+    "recorded_commission_bps": 10.6,
+    "registry_as_drift_reads_it": {
+     "at_size": 1000.0,
+     "bps": 18.0,
+     "known_by": "2026-10-01",
+     "schedule": "ISUS_IBKR_INTERIM_UNMEASURED@2"
+    },
+    "registry_v3_at_what_was_priced": {
+     "bps": 997.01,
+     "gbp": 1.0,
+     "inside_venue_band": true,
+     "schedule": "ISUS_IBKR_MEASURED@2c"
+    },
+    "requested_notional": 1000.0,
+    "run_on": "2026-10-01",
+    "true_commission_bps_vs_what_was_priced": {
+     "hi": 1056.83,
+     "lo": 997.01
+    },
+    "venue_commission_band": [
+     1.0,
+     1.06,
+     "GBP"
+    ],
+    "venue_priced": "10.03 GBP"
+   },
+   {
+    "has_Y08_ordered_amount_field": false,
+    "ratio_recorded_vs_true_lo": 0.0106,
+    "recorded_commission_bps": 106.0,
+    "registry_as_drift_reads_it": {
+     "at_size": 100.0,
+     "bps": 135.0,
+     "known_by": "2026-10-01",
+     "schedule": "ISUS_IBKR_INTERIM_UNMEASURED@2"
+    },
+    "registry_v3_at_what_was_priced": {
+     "bps": 10000.0,
+     "gbp": 1.0,
+     "inside_venue_band": true,
+     "schedule": "ISUS_IBKR_MEASURED@2c"
+    },
+    "requested_notional": 100.0,
+    "run_on": "2026-10-01",
+    "true_commission_bps_vs_what_was_priced": {
+     "hi": 10600.0,
+     "lo": 10000.0
+    },
+    "venue_commission_band": [
+     1.0,
+     1.06,
+     "GBP"
+    ],
+    "venue_priced": "1.0 GBP"
+   },
+   {
+    "has_Y08_ordered_amount_field": false,
+    "ratio_recorded_vs_true_lo": 0.0106,
+    "recorded_commission_bps": 0.106,
+    "registry_as_drift_reads_it": {
+     "at_size": 100000.0,
+     "bps": 5.13,
+     "known_by": "2026-10-01",
+     "schedule": "ISUS_IBKR_INTERIM_UNMEASURED@2"
+    },
+    "registry_v3_at_what_was_priced": {
+     "bps": 9.98,
+     "gbp": 1.0,
+     "inside_venue_band": true,
+     "schedule": "ISUS_IBKR_MEASURED@2c"
+    },
+    "requested_notional": 100000.0,
+    "run_on": "2026-10-01",
+    "true_commission_bps_vs_what_was_priced": {
+     "hi": 10.58,
+     "lo": 9.98
+    },
+    "venue_commission_band": [
+     1.0,
+     1.06,
+     "GBP"
+    ],
+    "venue_priced": "1002.2 GBP"
+   }
+  ],
+  "version_steps": [
+   {
+    "from_version": "1",
+    "instrument_id": "ISUS",
+    "kind": "CHANGE",
+    "provenance": "The account moved from IBKR's FIXED plan to TIERED (Hussain, 2026-09-21, in session); IBKR applies a plan change from the next trading day. Ledger addendum 324, ratified the next day.",
+    "restated_on": "None",
+    "to_version": "2",
+    "venue": "ibkr"
+   },
+   {
+    "from_version": "2",
+    "instrument_id": "ISUS",
+    "kind": "CORRECTION",
+    "provenance": "Same tiered plan throughout; v2 MODELLED it wrong. IBKR's own what-if arithmetic at eight sizes measured max(GBP 1.00, 5.285 bps x notional), where v2 charged 5.0 bps PLUS a 1.30 add \u2014 the published tier's minimum is a floor by definition. G37 CP-FEE-FLOOR, ledger addenda 573/574, ratified 2026-10-05.",
+    "restated_on": "2026-10-09",
+    "to_version": "3",
+    "venue": "ibkr"
+   }
+  ]
+ },
+ "inputs_sha1": {
+  "adaptive_apex/execution/cost_registry.py": "3801414e7477",
+  "adaptive_apex/execution/venue_fee_measure.py": "a1ebfe706315",
+  "artifacts/cl65_sesoi_2026-10-09/result.json": "580c644d7076",
+  "artifacts/ibkr_tier_2026-10-05/isus_ladder_buy.jsonl": "8de10febdeaa",
+  "config/hunt_config.yaml": "8bd9209e6906",
+  "data/health/ibkr_cost_previews.jsonl": "834b0cd61947",
+  "scripts/loop_background.py": "c4dc21550df8"
+ },
+ "seed": 20261009
+}
