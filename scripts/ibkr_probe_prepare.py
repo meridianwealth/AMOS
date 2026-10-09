@@ -25,6 +25,26 @@ import yaml                                                   # noqa: E402
 CFG = REPO / "config" / "system.yaml"
 
 
+def record_probe_values(cfg_path, account_id: str, symbol: str,
+                        conid: str) -> str:
+    """Write the two values the probe read from the live session into the
+    config's `ibkr` block, and NOTHING else in the file.
+
+    CL-102 (F22, 2026-10-09): this was `cfg_path.write_text(yaml.safe_dump(
+    cfg))`, which kept every value and deleted every comment — 262 lines to
+    77 and 170 comment lines to 0 on 2026-10-05, the governance block that
+    says editing this file cannot grant authority among them. YAML 1.2.2
+    §3.2.3.3 makes any load-then-dump round trip lossy by design, so the
+    write is now an in-place scalar edit that proves the parse and every
+    untouched line and refuses rather than writes
+    (`adaptive_apex/governance/yaml_scalar_edit.py`)."""
+    from adaptive_apex.governance.yaml_scalar_edit import write_scalars
+    return write_scalars(cfg_path, {
+        ("ibkr", "account_id"): str(account_id),
+        ("ibkr", "symbol_to_conid", str(symbol)): str(conid),
+    })
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--symbol", default="SGLN")
@@ -97,12 +117,14 @@ def main() -> int:
     print(f"contract      : {args.symbol} conid {conid} — {name} [{desc}] "
           f"currency {ccy or 'unconfirmed'}")
 
-    # 4. Write, and say so.
-    ib["account_id"] = account_id
-    ib.setdefault("symbol_to_conid", {})[args.symbol] = conid
-    cfg["ibkr"] = ib
-    CFG.write_text(yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True),
-                   encoding="utf-8")
+    # 4. Write, and say so — the two values only; every comment stays (CL-102).
+    from adaptive_apex.governance.yaml_scalar_edit import EditRefused
+    try:
+        record_probe_values(CFG, account_id, args.symbol, conid)
+    except EditRefused as exc:
+        print(f"config/system.yaml could not be edited provably ({exc}); "
+              "set the two values by hand. Nothing written.")
+        return 1
     print(f"written       : config/system.yaml ibkr.account_id and "
           f"ibkr.symbol_to_conid[{args.symbol}]={conid}")
     return 0
