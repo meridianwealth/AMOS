@@ -447,6 +447,16 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: **201 active CL issuances, 148 disposed, 53 without** (max id 205) with
 #: the "196" disposition, 54 without it — this literal now equals the count.
 UNFOLDED_CL_BASELINE = 53   # LOWERED 2026-10-09 by the F35 fold (CL-196), measured
+#: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
+#: the shared tree before the "199" disposition: **197 active, 136 disposed,
+#: 61 without** (max id 201); after it and after CL-202 was logged through the
+#: door by the same fold (cluster F64-RCL16-RETURN-UNITS): **198 active, 137
+#: disposed, 61 without** (max id 202) — this fold's -1 and its own +1 cancel.
+#: Re-measured on 6e4fb02 plus this fold, twice, identical: **201 active, 148
+#: disposed, 53 without** (max id 205) — EQUAL to the literal above; without
+#: the "199" disposition 54. The literal's 53 (F35, b7a2952) was measured on the
+#: shared tree while this fold's "199" sat there uncommitted, so it already
+#: banks this fold's -1, and the literal is LEFT ALONE.
 #: F20 MEASURED, not reasoned (2026-10-09, twice, identical, after the "163"
 #: and "170" dispositions landed): `build_index()` reads **166 active CL
 #: issuances, 107 disposed, 59 not**, max id 170. F20's -2 ("163", L14
@@ -1018,6 +1028,7 @@ FOLDED_CL_IDS = frozenset({
     "150",    # L40 CR-FORWARD-JUDGE — the forward stage's standing judge: T-R7 dial demote, R-CL-16 stop-out, T-R14 retire on an ABSENT edge check; CUSUM leg unwired (F50)
     "162",    # L40 CR-FORWARD-JUDGE — a falling score's lesson names T-R14's re-check; decay filed only on a confirmed retirement (F50)
     "169",    # L40 CR-FORWARD-JUDGE — an act after the day's first cycle reaches the verdict ledger as a superseding row; a hold never supersedes (F50, logged by F20)
+    "199",    # L40 CR-FORWARD-JUDGE — the forward stop-out reads R-CL-16's limit recorded at creation; a non-positive-mean refusal asks the edge check (F50, R-F50-4, ruled with CL-172)
     #: F53 MEASURED, not reasoned (2026-10-08 ~17:35, session -5b, twice,
     #: identical, before the "154" disposition): `build_index()` reads **164
     #: active CL issuances, 103 disposed, 61 not**, max id 168. The +1 over the

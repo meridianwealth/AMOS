@@ -949,6 +949,14 @@ CLUSTERS = (
         note="Raised by Hussain in the addendum 665 sitting ('how can we measure how fast we trade? have we added that as a fault log?'); logged 2026-10-09 with the register residue verification. DECLINED PROPOSALS at intake — F23-TESTING-ENGINE-LOG: F23 is the live path's refusal, sync and outage handling, folded as L19; this is a delay measurement no module computes, which none of F23's mechanisms covers; F26-ORDER-RACE-CLASSIFIER: F26 is the order-race harness classifying event orderings (DOUBLE_SEND, DIVERGED); this is a timing measurement of signal-to-fill delay, which no classifier computes; F28-LIVE-PATH-RESIDUE: F28 is how fill states transition after L19 (short fills, exits, two runners); this is how LONG the path takes, a timing measurement, not a state transition.",
     ),
     Cluster(
+        key="F64-RCL16-RETURN-UNITS",
+        mechanism="the R-CL-16 limit's callers pass simple per-bar returns to monte_carlo.path_risk, whose drawdown compounds them as log returns",
+        rows=("202",),
+        files=("scripts/loop_background.py", "adaptive_apex/research/monte_carlo.py", "adaptive_apex/testing/stopout_distance.py"),
+        tier=2,
+        note="Found by aligning the CL-172/CL-199 ruling's owed units (addendum 678). Fix the CALLERS' input (log1p) or give path_risk an explicit returns kind; a changed creation limit changes what the ruled forward stop-out retires, so re-measure FROZEN_LOSS (scripts/mc_cl199_forward_stopout.py) after the fix. DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: its mechanism is which data a judge validates on; this is the unit of one input to the risk limit; F02-GATES-THAT-CANNOT-FAIL: its mechanism is a gate that cannot come out the other way; this limit can fail, it is computed in the wrong unit; F03-DATA-GATE-GATES-NOTHING: its mechanism is a data gate that refuses nothing; this is a correct gate fed the wrong return unit; F09-LOOP-RECORD-UNTIMED: its mechanism is records without timing; this record is timed and wrong in unit.",
+    ),
+    Cluster(
         key="F65-OCCASION-SIZE-LONG-MEMORY",
         mechanism="`adaptive_apex/research/regime_proposals.py` `coverage_test` corrects serial dependence with a first-order Markov inflation, so the occasion's size depends on the volatility process's memory: over-sized on the unbounded labeller and under-sized on the bounded one under persistent stochastic volatility, and its gate sampled only Markov worlds",
         rows=("203",),

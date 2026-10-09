@@ -487,6 +487,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-200": "K09",
     # emit_seq.txt torn read resets the monotone counter (l_emitter._next_seq)
     "CL-201": "K10",
+    # R-CL-16's limit: simple returns fed to path_risk, which reads log
+    # returns (two owners disagree on the input's unit)
+    "CL-202": "K05",
     # a gate rewrites its committed artifact on every run, so the record a
     # ledger addendum cites and the file on disk stop agreeing
     "CL-204": "K05",

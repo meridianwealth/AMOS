@@ -1137,6 +1137,16 @@ CL_DISPOSITION: dict = {
     # strategy that acted; a hold never supersedes (testing/forward_judge.py
     # `write_verdicts`, research/R-F50-forward-judge.md §5c).
     "169": "CR-FORWARD-JUDGE",
+    # CL-199 (2026-10-09, logged into F50 by the CL-172 break-test session,
+    # folded by session -a1): the forward stop-out re-fitted R-CL-16 on the
+    # path it judged and read the calculator's non-positive-mean refusal as
+    # safe, so it could not retire a dead edge. It now reads the limit
+    # RECORDED AT CREATION, and routes a refusal to the edge check where none is
+    # recorded (R-F50-4, RULED with CL-172 — Hussain "yes", addendum 665's
+    # dated note; compared as a compounded fraction, addendum 678;
+    # testing/forward_judge.py `forward_stopout`,
+    # research/R-CL199-forward-stopout.md).
+    "199": "CR-FORWARD-JUDGE",
     # F52 — the run-room executor's access errors were Windows sharing
     # violations on `os.replace` of two git-TRACKED files (a `git hash-object`
     # loop fails 0.5% of replaces with the exact logged repr), logged by
