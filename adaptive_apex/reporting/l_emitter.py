@@ -203,23 +203,78 @@ def _paper_book(root: str) -> Optional[list]:
     return list(latest.values())
 
 
+class SeqUnreadable(RuntimeError):
+    """The emit counter exists and could not be read: the emit is SKIPPED,
+    never minted from zero (CL-201)."""
+
+
+#: Read retries for a counter that exists but cannot be read — a writer's
+#: rename racing a reader that lacks FILE_SHARE_DELETE. The first four steps
+#: of `durable_replace.RETRY_DELAYS_S` (Git's own schedule, B), a priori: the
+#: race window measured in that module is 33 ms.
+_SEQ_READ_DELAYS_S = (0.0, 0.001, 0.010, 0.020, 0.040)
+
+
+def _emit_seq_path() -> str:
+    """The ONE place the counter file is named."""
+    return os.path.join(CHARTER_ROOT, "state", "emit_seq.txt")
+
+
 def _next_seq() -> int:
     """CR-023: a monotonic emit sequence, persisted beside the state it
     orders. A page that ever sees this number go BACKWARDS is looking at a
-    replayed or torn emit and must say INTEGRITY, never LIVE."""
-    path = os.path.join(CHARTER_ROOT, "state", "emit_seq.txt")
-    seq = 0
-    try:
-        seq = int(open(path, encoding="utf-8").read().strip())
-    except (OSError, ValueError):
-        pass
+    replayed or torn emit and must say INTEGRITY, never LIVE.
+
+    CL-201 (F22, 2026-10-09). The first version wrote with `open(path, "w")`,
+    which TRUNCATES before it writes, and read with `except (OSError,
+    ValueError): pass` leaving the counter at 0. A reader landing between the
+    truncate and the write read `""`, and the counter was rewritten as 1. The
+    live counter fell from at least 27,759 (the charter checker's own memo,
+    2026-10-05) to ~9,900; three concurrent callers left a temp counter at 9
+    after 9,000 calls (`scripts/mc_f22_harness_hygiene.py`, arm SEQ).
+    Now: the new value is written to a private temp file and RENAMED over the
+    counter (`durable_replace`), so a reader sees the old value or the new one
+    and never an empty file; and a counter that EXISTS but cannot be read
+    raises `SeqUnreadable` — the emit is skipped, which is honest, rather
+    than minted from zero, which reads as a replayed emitter. Only an ABSENT
+    file starts at 0.
+    What this does NOT do: make two unlocked callers exact. A read-modify-
+    write without the emit lock can still mint the same value twice (a lost
+    update, never a fall of more than the number of racing callers); the
+    lock is what serialises, and `render_l` is the only caller."""
+    from adaptive_apex.runtime import durable_replace as _dr
+    path = _emit_seq_path()
+    seq = None
+    last: Optional[BaseException] = None
+    for delay in _SEQ_READ_DELAYS_S:
+        if delay:
+            time.sleep(delay)
+        try:
+            with _dr.open_shared(path) as fh:
+                seq = int(fh.read().strip())
+            break
+        except FileNotFoundError:
+            seq = 0
+            break
+        except (OSError, ValueError) as exc:
+            last = exc
+    if seq is None:
+        raise SeqUnreadable(f"{path} unreadable after "
+                            f"{len(_SEQ_READ_DELAYS_S)} reads, not reset: "
+                            f"{last!r}")
     seq += 1
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = f"{path}.{os.getpid()}.tmp"
     try:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8") as fh:
+        with open(tmp, "w", encoding="utf-8") as fh:
             fh.write(str(seq))
-    except OSError:
-        pass
+        _dr.replace(tmp, path)
+    except BaseException:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
     return seq
 
 
@@ -3019,7 +3074,17 @@ def _vault_walk(repo_root: str, sections) -> dict:
 
 # ---------------------------------------------------------------------- emit
 
-def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
+def build_l(root: str = REPO, now: Optional[float] = None,
+            seq: Optional[int] = None) -> Optional[dict]:
+    """Build L. Pure of the emit counter (CL-112, F22, 2026-10-09): `seq` is
+    MINTED by `render_l`, under the emit lock, and passed in. A build that is
+    never emitted carries `seq: None` and writes nothing — before this, every
+    caller of `build_l` advanced the LIVE counter outside the lock, which made
+    each test that called it an unlocked writer of production's sequence
+    (CL-201) and made `test_l_metamorphic` assert an exact +1 on a counter
+    the running loops also advance. The schema requires only
+    `contract_version`, and the charter's P1 identity reads a non-integer
+    seq as inapplicable, so a built-not-emitted L says so honestly."""
     now = time.time() if now is None else now
     version = _contract_version()
     if not version:
@@ -3030,7 +3095,7 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
         # additive meta the page derives its LIVE/STALE/DEAD/INTEGRITY
         # posture from (law 4: emitted fields only).
         "meta": {"contract_version": version,
-                 "seq": _next_seq(),
+                 "seq": seq,
                  "emitted_at": time.strftime("%Y-%m-%dT%H:%M:%S",
                                              time.localtime(now)),
                  "cadence_s": 3600,
@@ -3224,7 +3289,8 @@ def render_l(root: str = REPO, now: Optional[float] = None) -> bool:
         state_dir = os.path.join(CHARTER_ROOT, "state")
         os.makedirs(state_dir, exist_ok=True)
         lock = _emit_lock_acquire(state_dir)
-        obj = build_l(root, now)
+        # CL-112 / CL-201: the ONE place a seq is minted, under the lock.
+        obj = build_l(root, now, seq=_next_seq())
         if obj is None:
             return False
         violations = _identity_gate(obj, root)
