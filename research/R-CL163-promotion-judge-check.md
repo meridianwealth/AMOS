@@ -1,0 +1,223 @@
+# R-CL163 — component 41 graded another component's population under the judge's name
+
+*2026-10-09, cluster F20-HEALTH-ESTATE, the cluster's last open row (CL-163).
+Build: `adaptive_apex/health/promotion_judge_check.py`, wired in
+`adaptive_apex/health/monitors.py` (`c41`, `_q41`, `WIRINGS[41]`). Gate:
+`scripts/mc_cl163_promotion_judge_check.py`. Tests:
+`tests/test_cl163_promotion_judge_check.py`.*
+
+## 1. Station 1 — the row's claims, re-measured on this tree
+
+| CL-163 says (logged 2026-10-08) | Measured 2026-10-09 | Disposition |
+|---|---|---|
+| `judge_promotion` has no caller | **False since addendum 662.** `adaptive_apex/testing/forward_judge.py:286` calls it every tester cycle (`scripts/loop_tester.py:119`) | moved |
+| `write_verdict` has no caller; 0 rows of shape `verdict` | **False since 662.** `forward_judge.write_verdicts` writes one row per strategy per data day: 30 rows (15 `hold` on 2026-10-08, 15 on 2026-10-09) of 20,504 in `data/tester/telemetry.jsonl` | moved |
+| `t2_live_run.py` can write only `REFUSED` and `HOLDING_AT_T1` | **False since 662.** It also writes `DEMOTED`, `RETIRED`, `READY_AWAITING_LIVE_FLAG`, `LIVE_ORDER_SUBMITTED` — three of which c41's known set lacked, so the first real retirement would have read AMBER as a false alarm | moved, and worse |
+| c41 reads `t2_status.json`, the gate's outcomes, and calls them "verdicts" | **Held.** `Q41.C1` GREEN on **47 of 47** nights on `data/health/harness_ledger.jsonl`, detail "15 verdicts: states known, reasons written" | the fault |
+| (not in the row) | **All four lenses** were wired to the gate: `WIRINGS[41]` was a copy of component 39's row. `Q41.G1` GREEN 47/47 checking `state`/`why`; `Q41.A1` timed the gate's file; `Q41.P1` went **AMBER 19 times** on an XmR chart of the GATE's holding count, raised under the judge's name | the fault is four lenses wide |
+| (not in the row) | The shared reader `_telemetry` keeps the FIRST 20,000 rows; the store holds 20,504 and every verdict row is in the tail. A check built on it would have read 0 verdicts | trap avoided; the reader streams |
+
+Station 1 restated the row's own claims in this cluster too: three of its four
+factual claims had moved the day after it was logged, and the defect was
+wider than the row named.
+
+## Gap (R3, named before the build)
+
+**Missing:** any check of the promotion judge. **What the estate does in its
+absence:** reports the T1→T2 gate's outcomes as the judge's verdicts on all
+four lenses, so a judge that never ran and one that works read the same.
+**What the build does that the check does not require:** CL-163 asks only that
+component 41 stop grading another population. The build also proves each of
+its clauses can come out the other way on worlds the real writer produced
+(20 plants, 0 false alarms), it separates clauses the writer already enforces
+from clauses that can fail through it, and it reads the one cross-record
+defect the writer does have (CL-169, below).
+
+## 2. Route (R4)
+
+1. Own data: the harness ledger tally above; the verdict ledger; `data/tester/
+   loop_progress.jsonl` (the judge ran 11 cycles on each of 2026-10-08/09, no
+   error); `data/tester/stage_events.jsonl` absent (no act yet); 0 open REAL
+   dial lessons in `data/forward/lessons.jsonl`.
+2. Docstrings: `forward_judge.py` names the stage record, one writer per
+   decision, R-F50-1/2; `telemetry_store.write_verdict` refuses an unknown
+   verdict, an unnamed trigger and a row without evidence or thresholds.
+3. Provenance and scope: the v10 master, components.41 — *"Four verdicts by
+   construction cases? Demote on one alarm; promote on full gate only? ...
+   Never ranks peers (mutation)?"*, *"Verdicts issued when evidence crosses
+   lines (same day, measurement lane)?"*, *"Every verdict in the ledger with
+   thresholds in force?"*, *"Verdict vindication (once matured)"*; runbook 13,
+   *"Verdict ledger empty at boundary"* → Q41.
+4. Consumers: the harness ledger, `question_proof`, the freeze board (Q41.A1),
+   `component_implementation` (`WIRINGS[41].artifact` as the component's
+   record).
+5. Store: as 1.
+6. Ledger: addendum 662 (d) — *"`monitors.c41` does not know `RETIRED` — a
+   CHECK repair, its own act under R3"*. This is that act.
+
+**Clause (a) holds:** the code (wired to the gate) and the spec (the judge's
+ledger) are two owners in contradiction, and that IS the finding. Why they
+disagree: c41 was written on 2026-09-05, when the verdict ledger had no writer;
+its author graded the nearest population. Stale wiring, not a spec error.
+
+## 3. Sources
+
+| Grade | Source | What it says, verbatim | Bears on |
+|---|---|---|---|
+| A | Leucker & Schallhart 2009, J. Logic & Algebraic Programming 78(5), §2 and §2.1 (authors' preprint) | *"checking whether a run of a system under scrutiny satisfies or violates a given correctness property"*; *"A monitor is a device that reads a finite trace and yields a certain verdict."*; *"Runtime verification deals only with observed executions as they are generated by the real system."* | The check is a monitor over the JUDGE'S trace: its own ledger and acts, not another component's |
+| A | Knight & Leveson 1986, IEEE TSE 12(1) — ABSTRACT ONLY | *"programs that have been developed independently will fail independently"* is the assumption; *"the number of tests in which more than one program failed was substantially more than expected"* | The construction cases' expected answers come from the RULED text, never from a second copy of the judge's logic; the lesson fold in the alive lens is written independently of the judge's |
+| A | Barr, Harman, McMinn, Shahbaz & Yoo 2015, IEEE TSE 41(5), abstract, §5.1 | the *"test oracle problem"* is *"distinguishing the corresponding desired, correct behaviour from potentially incorrect behavior"*; *"A pseudo-oracle is an alternative version of the program produced independently"* | Specified oracles (the ruled table) for the cases; implicit/property oracles for the trace. The survey does NOT say pseudo-oracles share faults — that is Knight & Leveson's |
+| A | Schelter et al. 2018, PVLDB 11(12) — five of six authors Amazon Research | *"enables 'unit tests' for data"*; *"Consistency is defined as the degree to which a set of semantic rules are violated."* | Cross-record agreement (X1–X3) as declarative consistency rules re-checked on every run |
+| B | NIST FIPS 140-2 §4.9.1 (standard, nobody selling) | *"A known-answer test involves operating the cryptographic algorithm on data for which the correct output is already known ... If the calculated output does not equal the known answer, the known-answer test shall fail."* | The spec's "construction cases" are a known-answer self-test, run where the code runs |
+| A | Paine et al. 2016, J Hosp Med 11(2), systematic review (COUNTER) | *"Actionable alarm proportion ranged from <1% to 36%"*; *"Two studies showed relationships between high alarm exposure and longer nurse response time."* | Every clause must be shown quiet on healthy worlds before it may alarm |
+| A | Legunsen et al. 2019, Automated Software Engineering (COUNTER; author manuscript) | *"most violations, 82.81% of 652 and 97.89% of 200, were false alarms."* | Runtime checks written from generic specifications mostly false-alarm: write each clause from THIS writer's contract, and plant-test its size |
+| A | Guan & Legunsen 2024, ISSTA (COUNTER; single study) | *"99.87% of monitors that RV generates to dynamically check program traces are wasted; they can only find bugs that the other 0.13% find."* | Few clauses, each with its own plant; a clause the writer already enforces is labelled, not counted as discrimination |
+
+Messick 1995 (construct under-representation / construct-irrelevant
+variance): **CITED AND NOT QUOTED** — not readable from source. It shapes
+nothing; the population argument stands on our own measurement.
+
+## 4. Differential
+
+| Candidate | Verdict |
+|---|---|
+| Keep c41 on `t2_status`, add the three missing states | refuted: it would still grade the gate under the judge's name (the fault), and its pass condition would still be its writer's vocabulary |
+| Re-derive each verdict by calling `judge_one` on the stored evidence | refuted: a second run of the same code shares its faults (Knight & Leveson); and the stored evidence is partial by design |
+| Check the writer-enforced fields only (unknown verdict, unnamed trigger, missing thresholds) | refuted as the WHOLE check: GREEN by construction through this writer, CL-163's own defect again. Kept as labelled WRITE-ENFORCED clauses because the spec asks the grounded question |
+| **Known-answer cases from the ruled table + trace properties + cross-record agreement + coverage/seen-on-the-day liveness; P1 waits named** | adopted |
+
+## 5. Break test
+
+`scripts/mc_cl163_promotion_judge_check.py` (R24 declared): healthy worlds are
+written by the REAL `forward_judge.run_cycle` over 3–8 days of 1–3 hourly
+cycles, with dial lessons filed, closed and reinstated; 20 plants each change
+one thing. Fixed seeds 20261009 and 11, 60 worlds each: **0 false alarms on
+C1, A1 and G1; 20 of 20 plants fire on their own clause in every world they
+apply to; two runs byte-identical.** Probe seeds 3, 5, 99 and 20261010 at 150
+worlds: 0 false alarms, every plant fired. **The removed c41, run on the same
+plants, catches 1 of 20** (the unknown-state plant).
+
+**What broke on the way, kept rather than hidden:**
+1. **X3 false-alarmed in both directions on healthy worlds** (10 of 150, then
+   5–10 of 150): the station runs BEFORE the judge in each hourly cycle, so a
+   status written on day D may or may not have seen D's acts. A demotion
+   reinstated in D's first cycle reads HOLDING truthfully; one demoted the day
+   before reads DEMOTED truthfully. Fixed by requiring agreement with ONE of
+   the two cuts the station can have seen (before D, through D).
+2. **The station plant was mis-targeted twice** — at a same-day act, then at a
+   demotion lifted on the status day. That second case is the check's NAMED
+   LIMIT: on the day a demotion lifts, a missed station act and a seen
+   reinstatement look alike.
+3. **A5 would have double-read CL-169**: a lesson filed after the day's first
+   cycle is both an act missing from the ledger (X1) and an open lesson the
+   day's row says nothing about. A5 now reads lessons dated strictly before
+   the newest verdict day.
+4. **The first alive wording read "all seen" over zero lessons** — a vacuous
+   GREEN. It now says the clause had nothing to read.
+
+## 6. The writer's own defect, logged not fixed — CL-169
+
+A demotion decided after the day's first hourly cycle acts on the stage
+record and never reaches the verdict ledger (`write_verdicts` writes one row a
+day, on the first cycle). Reproduced on the real writer; pinned by a test that
+should START FAILING when the writer is fixed; read nightly by X1. Logged
+through the door into F50 (the judge's mechanism), class K14. Latent today: no
+act has happened.
+
+## 7. Reconciliation
+
+- **Code**: the judge, its ledger and its stage record exist since 662; the
+  check never moved to them.
+- **Vault**: the v10 master asks the four lens questions of the judge; runbook
+  13 routes an empty verdict ledger to Q41.
+- **Research**: a monitor reads the trace of the thing it is named for; its
+  oracle must be independent of the code under test; and generic runtime
+  checks mostly false-alarm unless written from the component's own contract.
+- **Why they disagreed**: stale wiring from before the ledger had a writer.
+  Nothing in the spec is re-opened; nothing in the judge is changed.
+
+## 8. Classification and limits
+
+CL-163: K01 (GATE-CANNOT-REJECT) — folded here. **Limits, named:** (a) the
+productive lens waits: no vindication store exists and no non-hold verdict has
+matured; (b) the "never ranks peers" case is structural (the judge takes no
+peer argument), not a mutation proof over peers; (c) the station-cut limit of
+§5.2; (d) the writer-enforced clauses cannot fail through this writer and are
+labelled so on every receipt.
+
+**Agreement:** the runtime-verification source (A) and the oracle survey (A)
+agree that a check is only as good as the trace it reads and the oracle it
+compares against; Knight & Leveson (A) say that oracle must not be a second
+copy of the code; and the two counter-sources (A, alarm fatigue and RV false
+alarms) agree with our simulation that a clause must be measured quiet on
+healthy worlds before it may alarm — which is exactly where the simulation
+found two false-alarming versions of X3. Our own measurement agrees with all
+of them: 47 of 47 GREEN on the wrong trace, and 1 of 20 plants caught by the
+check that read it.
+
+## 9. CL-170, found on the way and fixed as its own act
+
+**Station 1 (measured 2026-10-09).** `monitors._telemetry` read the FIRST
+20,000 rows of `data/tester/telemetry.jsonl` (20,504): 288 period rows past
+the cap, the newest `period_end` visible 2026-10-07 against the store's
+2026-10-08, and `Q37.C1` / `Q42.C1` GREEN over `(head, TRUNCATED)`. A full
+read-only pass's own attestation found a SECOND: `Q50.G1` judged 20,000 of
+22,242 harness receipts. **The estate had detected it:** `HC.read_attest` read
+AMBER naming the harness ledger on 2026-10-07, 2026-10-08 and 2026-10-09
+(adding telemetry on the 9th). Detection existed; the repair did not.
+
+**The fix is I09's own ruled pattern, not a new design:** I09's tests read
+*"population checks stream; latest-row readers read the tail"*, and
+`MonitorContext.rows_where` / `count_rows` exist for exactly this. Both checks
+now stream; after the fix no monitor read is head-truncated, and on tonight's
+stores the full population (10,312 periods, 22,242 receipts) still reads GREEN
+— the fix moves what is graded, not tonight's verdict.
+`tests/test_cl170_population_reads.py` plants a defective row PAST the cap with
+a healthy twin; under the old head read the planted `Q42.C1` case reads GREEN
+(measured in a scratch replay), under the fix it does not.
+
+## 10. Dated note, 2026-10-09, same day — CL-169 fixed by its owner; three changes here
+
+§6 says CL-169 is logged and not fixed. That was true when written, and §6
+stays as it is. Session `-1d`, which owns F50, has since fixed the writer.
+Under its contract a later cycle on the same day that writes a NEW stage
+event also appends a verdict row carrying
+`supersedes: {previous_verdict, previous_batch_id, why}`. A hold appends
+nothing after the day's first row. Three things changed in this check as a
+consequence, each pinned by a test:
+
+1. **T6** no longer counts a supersession as a second verdict. A
+   supersession is a row whose `previous_verdict` equals the previous
+   same-day row's verdict, and whose own verdict differs from it. A repeat,
+   or a row naming the wrong predecessor, still counts.
+2. **X1/X2** read each strategy-day's whole chain of verdicts, not only the
+   last row. Two acts in one day (demote, then retire) would otherwise read
+   RED on a correct record. `-1d` raised that case, and no store has
+   reached it yet.
+3. **The gate's `sameday` plant** was the writer's defect itself. On the
+   fixed writer it is no longer a fault, so the gate read RED.
+   - **The plant now** takes the same world, written by the real writer,
+     and drops the day's superseding row. That is what the old writer did.
+   - **The un-planted world** is gated as a second GREEN twin on C.
+   - **On seeds 20261009 and 11:** 116 same-day worlds, 0 false alarms,
+     and the plant was caught 116 of 116 times. The other 19 plants are
+     unchanged, and two runs are byte-identical.
+   - **Why this does not break R3:** the plant changed because the thing it
+     simulated stopped being produced by the code. The criterion is
+     unchanged: an act missing from the ledger reads X1 RED.
+
+The pin that reproduced CL-169 now fails as designed. It is replaced by
+`test_a_demotion_decided_after_the_days_first_cycle_reaches_the_ledger`,
+which runs the real writer and requires GREEN with one supersession named.
+
+4. **X1, the folded-day leg.** This was added later the same day. It was
+   found by `-1d`'s F50 gate, which planted a hold superseding the day's
+   demote. Item 2's reading of the whole chain accepted a later `hold`
+   superseding the day's `demote`. The folded view, last row wins, then
+   read hold on a demote day, and no clause fired.
+   - **The fix:** the chain's LAST row must equal the verdict of the
+     day's LAST act, in stage-record order. Earlier acts still match
+     anywhere in the chain.
+   - **New gate plant `lastrow`:** on the same seeds it was caught 116 of
+     116 times, with 0 false alarms.
+   - **Totals:** the gate now declares 21 plants and runs 21.

@@ -770,10 +770,12 @@ def _telemetry_periods(ctx):
     """telemetry rows come in shapes (period / bucket_fields / trade);
     the cusum/dial/stage contract binds PERIOD rows only (inspected
     2026-09-05)."""
-    rows = _telemetry(ctx)
-    if rows is None:
-        return None
-    return [r for r in rows if r.get("shape") == "period"]
+    # CL-170 (2026-10-09): STREAMED, I09's pattern for a whole-population
+    # check. It read `_telemetry`'s first 20,000 rows; the store crossed that
+    # on 2026-10-09 (20,504) and 288 period rows, every one after 2026-10-07,
+    # fell outside components 37, 38, 40 and 42 while they read GREEN.
+    return ctx.rows_where("data/tester/telemetry.jsonl",
+                          lambda r: r.get("shape") == "period", "period")
 
 def _telemetry(ctx):
     return ctx.jsonl("data/tester/telemetry.jsonl")
@@ -1665,18 +1667,25 @@ def c40(ctx):  # dial-CUSUM: the telemetry itself declares the channels
     return res.outcome, detail, res.inputs_note
 
 
-def c41(ctx):  # promotion judge: states known, reasons present
-    rows = _t2(ctx)
-    if rows is None:
-        return _c(SKIPPED, "UNMEASURED — waiting on: t2_status", "")
-    known = {"HOLDING_AT_T1", "REFUSED", "PROMOTED", "DEMOTED", "HOLDING"}
-    bad = [r for r in rows if r.get("state") not in known
-           or not r.get("why")]
-    return _c(GREEN if not bad else AMBER,
-              f"{len(bad)} verdicts with unknown state or no reason"
-              if bad else
-              f"{len(rows)} verdicts: states known, reasons written",
-              f"rows={len(rows)}")
+def c41(ctx):  # promotion judge: its OWN record, not the T2 gate's (CL-163)
+    # Until 2026-10-09 this read t2_status.json — the T1 -> T2 GATE's
+    # outcomes — and called them "verdicts": GREEN on 47 of 47 nights, by
+    # construction. The four lenses now read the judge's verdict ledger,
+    # stage record and T2 status together; see promotion_judge_check.py.
+    from .promotion_judge_check import correct, load
+    return correct(load(ctx.root))
+
+
+def _q41(lens: str) -> Monitor:
+    """Component 41's A, G and P lenses (CL-163) — the judge's own record."""
+    def m(ctx: MonitorContext) -> MonitorResult:
+        from . import promotion_judge_check as pjc
+        rec = pjc.load(ctx.root)
+        out = {"A1": lambda: pjc.alive(rec, str(ctx.run_on)),
+               "G1": lambda: pjc.grounded(rec),
+               "P1": lambda: pjc.productive(rec, root=ctx.root)}[lens]()
+        return MonitorResult(f"Q41.{lens}", *out)
+    return m
 
 
 def c42(ctx):  # per-instrument decay: dials per PERIOD row (aggregate
@@ -2052,8 +2061,11 @@ WIRINGS: Dict[int, Wiring] = {
     40: Wiring(_TE, _telemetry_periods, ("cusum_state",),
                "telemetry periods", _m_telemetry_rows,
                "CUSUM run-length record"),
-    41: Wiring(_T2, _t2, ("state", "why"), "t2_status", _m_t2_holding,
-               "t2_status"),
+    # CL-163 (2026-10-09): this row was component 39's, the T2 gate's
+    # t2_status, under the judge's name. The record is now the judge's own
+    # verdict ledger; its four lenses are `_q41` / `c41` (build_registry).
+    41: Wiring(_TE, None, (), "verdict ledger", None,
+               "verdict ledger (telemetry shape=verdict)"),
     42: Wiring(_TE, _telemetry_periods, ("dials_vs_f28",),
                "telemetry periods", _m_telemetry_rows, "telemetry"),
     43: Wiring(None, None, (), "candidate tables", None,
@@ -2156,18 +2168,22 @@ def _harness_g(ctx: MonitorContext) -> MonitorResult:
     """The harness grounds ITSELF: every receipt cites its inputs (the
     schema refuses empty inputs_note, and this verifies the ledger on
     disk agrees with the schema's promise)."""
-    rows = ctx.jsonl(ctx.health_root.replace("\\", "/")
-                     + "/harness_ledger.jsonl")
-    if rows is None:
+    # CL-170 (2026-10-09): COUNTED, streamed and uncapped. It judged the
+    # ledger's first 20,000 receipts, so every newer one (2,242 on
+    # 2026-10-09) was never checked; HC.read_attest had named this store
+    # AMBER since 2026-10-07 and nothing repaired the read.
+    rel = ctx.health_root.replace("\\", "/") + "/harness_ledger.jsonl"
+    n = ctx.count_rows(rel)
+    if n is None:
         return _waiting("Q50.G1", "tonight's harness ledger")
-    bare = [r for r in rows if not r.get("inputs_note")
-            or not r.get("run_on")]
+    bare = ctx.count_rows(rel, lambda r: not r.get("inputs_note")
+                          or not r.get("run_on"), "bare_receipt")
     return MonitorResult(
         "Q50.G1", GREEN if not bare else RED,
-        (f"{len(bare)}/{len(rows)} receipts without cited inputs — the "
+        (f"{bare}/{n} receipts without cited inputs — the "
          "harness hallucinating its own evidence" if bare else
-         f"all {len(rows)} receipts cite their inputs and run date"),
-        "store=harness_ledger.jsonl")
+         f"all {n} receipts cite their inputs and run date"),
+        "store=harness_ledger.jsonl (streamed, uncapped)")
 
 
 def _lineage_alive(ctx: MonitorContext) -> MonitorResult:
@@ -2208,6 +2224,11 @@ def build_registry() -> Dict[str, Monitor]:
     for no in sorted(COMPONENTS):
         w = WIRINGS[no]
         reg[f"Q{no}.C1"] = correct_monitor(no, _CORRECT[no])
+        if no == 41:
+            # CL-163: the judge's own record, all three remaining lenses.
+            for lens in ("A1", "G1", "P1"):
+                reg[f"Q{no}.{lens}"] = _q41(lens)
+            continue
         # ---- A ----
         if no == 48:
             reg[f"Q{no}.A1"] = _lineage_alive

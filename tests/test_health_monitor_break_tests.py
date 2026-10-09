@@ -179,10 +179,19 @@ def test_c37_fires_on_period_row_without_channels(tmp_path):
 
 
 def test_c41_fires_on_unknown_verdict_state(tmp_path):
+    # CL-163 (2026-10-09): Q41.C1 reads the JUDGE's verdict ledger with the
+    # stage record and the T2 status. An unknown T2 state still fires AMBER
+    # (clause X4: the records cannot be reconciled) — now with a ledger.
+    _write_jsonl(tmp_path, "data/tester/telemetry.jsonl", [
+        {"shape": "verdict", "strategy_id": "S1", "decided_on": "2026-09-05",
+         "stage": "T1", "verdict": "hold", "channels_fired": [],
+         "reason": "r", "evidence": {"asked": {}}, "batch_id": "FJ",
+         "thresholds_in_force": {"judge": "forward_judge v1"}}])
     _write_json(tmp_path, "data/tester/t2_status.json", {
         "as_of": "2026-09-05",
         "status": {"S1": {"state": "VIBING", "why": "?"}}})
-    assert REG["Q41.C1"](_ctx(tmp_path)).outcome == AMBER
+    res = REG["Q41.C1"](_ctx(tmp_path))
+    assert res.outcome == AMBER and "[X4]" in res.detail
 
 
 def test_c47_fires_on_signoff_missing_its_signature(tmp_path):
