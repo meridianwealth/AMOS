@@ -343,7 +343,15 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: claimed. -1 is F48's ("148", L10 CR-GOV-READINGS). The planted test
 #: asserts EQUALITY, so the literal reads the measurement. Peers' uncommitted
 #: folds (F02 -6, F52 and F53 net 0) move it again when they land.
-UNFOLDED_CL_BASELINE = 63   # LOWERED 2026-10-08 by the F48 fold (CL-148, L10) — and F50's committed "150" and "162", see above.
+#: ~~UNFOLDED_CL_BASELINE = 63~~   # LOWERED 2026-10-08 by the F48 fold (CL-148, L10) — and F50's committed "150" and "162", see above.
+#: CL-172 (F02, session -f2, 2026-10-09) — MEASURED against THIS commit's own
+#: content (HEAD's `CL_DISPOSITION`) and the live register, twice,
+#: identical: **168 active CL issuances, 66 undeclared**, max id 172. +1 is
+#: CL-172, logged through the door by this commit. +2 are other sessions'
+#: faults logged on the live register whose folds have not reached HEAD —
+#: named, not claimed; their folds move it again when they land. The
+#: working tree carries the full chain of those sessions' notes.
+UNFOLDED_CL_BASELINE = 66   # RAISED 2026-10-09 by CL-172 (F02), measured on this commit's content
 #: MEASURED against the LIVE register, not reasoned from the committed 72: in a clean
 #: worktree at HEAD plus this act, test_a_planted_undone_fold_is_caught read 67 after
 #: un-folding one row, so the unplanted count is 66. The gap from 72 is other sessions'

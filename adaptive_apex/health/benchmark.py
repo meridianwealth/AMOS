@@ -386,6 +386,9 @@ FAULT_CLASS: Dict[str, str] = {
     # composer refusal type and the haircut's raise disagree; the loop catches
     # only the composer's
     "CL-165": "K05",
+    # the per-strategy risk ladder steps against a stop-out it never reaches;
+    # 0 of 57 real cells engage
+    "CL-172": "K01",
     # a check named for the promotion judge, GREEN on all 46 runs, whose input
     # cannot carry two of the five states it grades
     "CL-163": "K01",
