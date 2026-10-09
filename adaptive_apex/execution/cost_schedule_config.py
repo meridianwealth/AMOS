@@ -85,6 +85,13 @@ expressed as a new NON-OVERLAPPING effective range, and a genuine
 That is a resolution-semantics change and therefore a cost act, not a config
 refactor. **Recorded, not fixed**, and the overlap check below is written to
 match the registry's actual semantics rather than the ones it might prefer.
+
+*Dated note, 2026-10-09 (R-COST-CORRECTIONS; the text above is left as it was
+written):* the limitation is now closed IN CODE. A row declaring
+`CostSchedule.corrects` restates a closed past range with a later
+`recorded_at`, and `resolve` takes it only once `known_by` has reached it —
+Fowler's rule, kept fail-closed: an UNDECLARED overlap still raises. It stays
+unavailable FROM CONFIG, deliberately — see `schedule_from_row`.
 """
 from __future__ import annotations
 
@@ -172,6 +179,18 @@ def schedule_from_row(row: dict, *, index: int = 0):
             f"{where}: unknown key(s) {unknown}. Not ignored, because a "
             "misspelled fee field would load as a schedule that does not "
             "charge it. Check the spelling against CostSchedule's fields.")
+
+    # `R-COST-CORRECTIONS` (2026-10-09): `CostSchedule.corrects` lets a row set
+    # an earlier one aside. From a config row that would be config OVERRIDING a
+    # measured schedule, which `registry_with_config` exists to refuse (R-002:
+    # two entry points, one number). A correction is a dated code act with its
+    # step classified in `cost_registry.VERSION_STEPS`; config may not make one.
+    if "corrects" in row:
+        raise CostConfigInvalid(
+            f"{where}: 'corrects' is not accepted from config. A correction sets "
+            "a registered row aside, which is an override; config extends the "
+            "registry and may never override it. Register a correction in code "
+            "with its step in VERSION_STEPS.")
 
     missing = [k for k in REQUIRED_KEYS if k not in row]
     if missing:

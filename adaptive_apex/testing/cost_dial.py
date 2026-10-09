@@ -268,9 +268,9 @@ def resolve_cost_dial(*, instrument: str, on, notional_usd: float,
             f"{matched_as!r} on {day} ({[p[0] for p in priced]}); the "
             "execution venue is a ruling, not a tie to break here")
     venue, acct, buy, sell = priced[0]
-    schedule = next(s for s in cands
-                    if s.schedule_id == buy.schedule_id
-                    and s.version == buy.schedule_version)
+    # `R-COST-CORRECTIONS` (2026-10-09): the row may be a CORRECTION, which
+    # `schedules` (and so `cands`) does not list; `row_for` reads both.
+    schedule = reg.row_for(buy)
     b_rate, b_flat, b_imp = _rate_and_size_terms(buy, schedule, share_price_usd)
     s_rate, s_flat, s_imp = _rate_and_size_terms(sell, schedule, share_price_usd)
     dial = b_rate + s_rate

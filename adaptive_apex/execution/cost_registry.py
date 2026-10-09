@@ -122,6 +122,10 @@ class RegistryCostEstimate:
     #: ladder is committed for this account. The commission Amount already carries
     #: its point and its exposure; this is the basis, the staleness and the bound.
     tier: object = None
+    #: `R-COST-CORRECTIONS`: the `(schedule_id, version)` rows the resolved row
+    #: corrects, empty where it corrects nothing. Carried so a recorded lookup
+    #: says it priced a RESTATED past and not a fee that was in force.
+    corrects: tuple = ()
 
     # NOTE: there are deliberately no borrow_cost or financing_cost fields.
     # Adding one requires editing this class, which requires a review.
@@ -311,6 +315,28 @@ class CostSchedule:
     #: so the ladder is never extended by assumption.
     impact_threshold_usd: float = 0.0
     impact_profile: tuple = ()
+
+    #: WHICH EARLIER ROWS THIS ONE CORRECTS — `R-COST-CORRECTIONS` (2026-10-09,
+    #: delegated by Hussain under addendum 665: *"whichever is most optimal and
+    #: best for the estate"*). A tuple of `(schedule_id, version)` on the same
+    #: (instrument, venue, account_class).
+    #:
+    #: **A CORRECTION IS NOT A CHANGE, and before this field the registry could
+    #: only say CHANGE.** A fee that changed in the world (Kraken BTC 40 -> 80 on
+    #: 2026-07-31, verified on fills) is a new VALID-time range. A measurement
+    #: found wrong (CHFZAR's Corwin-Schultz 20.37 inside its own estimator's
+    #: noise floor, against 1.309 from the venue's own quotes) says nothing
+    #: changed on 2026-09-29: the spread was never 20.37. Registered as a change,
+    #: every as-of before that date resolved the refuted figure whatever was known.
+    #:
+    #: A row carrying `corrects` RESTATES the named rows over a PAST valid range
+    #: with a LATER `recorded_at` — Snodgrass's transaction time against valid
+    #: time; SQL:2011's system-versioned + application-time ("bitemporal")
+    #: tables. A lookup whose `known_by` has reached the correction resolves it;
+    #: one whose `known_by` has not still resolves the original, so "what did we
+    #: believe on the day" stays answerable. Empty on every row that is not a
+    #: correction, so every such row is byte-identical in behaviour.
+    corrects: tuple = ()
 
     @property
     def needs_share_price(self) -> bool:
@@ -538,6 +564,17 @@ PURIFICATION_UNRESOLVED = UnresolvedComponent(
 )
 
 
+def _key(s) -> tuple:
+    return (s.instrument_id, s.venue, s.account_class, s.schedule_id, s.version)
+
+
+def _corrected_keys(s) -> set:
+    """The full keys of the rows `s` declares it corrects (same instrument,
+    venue and account class by construction — `correction_defects` checks it)."""
+    return {(s.instrument_id, s.venue, s.account_class, sid, ver)
+            for sid, ver in s.corrects}
+
+
 def _ranges_overlap(a_from: date, a_to: Optional[date],
                     b_from: date, b_to: Optional[date]) -> bool:
     """Do two half-open `[from, to)` ranges share a date? `None` is open-ended.
@@ -556,6 +593,12 @@ def _ranges_overlap(a_from: date, a_to: Optional[date],
 class CostRegistry:
     def __init__(self):
         self._schedules: list = []
+        #: `R-COST-CORRECTIONS`: rows that RESTATE a past range (`corrects` set).
+        #: Kept apart from `schedules` because they are not fee versions — each is
+        #: a later version's terms re-dated — and every reader of `schedules`
+        #: counts, classifies or samples VERSIONS. `resolve`, `upcoming`,
+        #: `overlaps` and `correction_defects` read both lists.
+        self._corrections: list = []
         self._lookups: list = []          # provenance trail, used by T2
 
     def register(self, s: CostSchedule) -> None:
@@ -570,7 +613,26 @@ class CostRegistry:
         arises when a FILE is loaded, not on every append — so the refusal lives
         in `assert_no_overlaps()`, which the config path calls explicitly.
         """
-        self._schedules.append(s)
+        (self._corrections if s.corrects else self._schedules).append(s)
+
+    def _rows(self) -> list:
+        return self._schedules + self._corrections
+
+    @property
+    def corrections(self) -> list:
+        """The rows restating a past range (`R-COST-CORRECTIONS`)."""
+        return list(self._corrections)
+
+    def row_for(self, est: "RegistryCostEstimate") -> Optional[CostSchedule]:
+        """The registered row an estimate was resolved from — a version OR a
+        correction. A reader matching `est` against `schedules` alone would miss
+        a correction row and read its declarations as absent."""
+        return next((s for s in self._rows()
+                     if s.schedule_id == est.schedule_id
+                     and s.version == est.schedule_version
+                     and s.instrument_id == est.instrument_id
+                     and s.venue == est.venue
+                     and s.account_class == est.account_class), None)
 
     def overlaps(self) -> list:
         """Every pair of schedules sharing a date for one instrument/venue/class.
@@ -582,14 +644,64 @@ class CostRegistry:
         expressed in this registry at all.
         """
         out = []
-        for i, a in enumerate(self._schedules):
-            for b in self._schedules[i + 1:]:
+        rows = self._rows()
+        for i, a in enumerate(rows):
+            for b in rows[i + 1:]:
                 if (a.instrument_id != b.instrument_id or a.venue != b.venue
                         or a.account_class != b.account_class):
+                    continue
+                # `R-COST-CORRECTIONS`: a DECLARED correction overlaps the row it
+                # corrects by construction — that is what restating a past range
+                # is. Only the declaration exempts it; whether the declaration is
+                # well-formed is `correction_defects()`'s, which
+                # `assert_no_overlaps()` and `resolve()` both enforce.
+                if _key(b) in _corrected_keys(a) or _key(a) in _corrected_keys(b):
                     continue
                 if _ranges_overlap(a.effective_from, a.effective_to,
                                    b.effective_from, b.effective_to):
                     out.append((a, b))
+        return out
+
+    def correction_defects(self, rows: Optional[list] = None) -> list:
+        """Every declared correction that is not a well-formed one, as text.
+
+        `R-COST-CORRECTIONS`. A correction must name a row that EXISTS on its own
+        (instrument, venue, account_class); must be RECORDED AFTER it; must lie
+        WITHIN the corrected row's valid range; and must restate a CLOSED past —
+        `effective_to` set and `recorded_at >= effective_to`. The last clause is
+        what keeps every point-in-time lookup (`known_by == as_of`, which is every
+        caller that passes no `known_by`) byte-identical: such a lookup can never
+        reach a row recorded after the range it covers. The current period gets a
+        new version the ordinary way.
+        """
+        rows = self._corrections if rows is None else rows
+        out = []
+        for s in rows:
+            for sid, ver in s.corrects:
+                target = next((t for t in self._rows()
+                               if (t.schedule_id, t.version) == (sid, ver)
+                               and t.instrument_id == s.instrument_id
+                               and t.venue == s.venue
+                               and t.account_class == s.account_class), None)
+                me = f"{s.schedule_id}@{s.version}"
+                if target is None:
+                    out.append(f"{me} corrects {sid}@{ver}, which is not registered "
+                               f"for {s.instrument_id}/{s.venue}/{s.account_class}")
+                    continue
+                if not s.recorded_at > target.recorded_at:
+                    out.append(f"{me} is recorded {s.recorded_at}, not after "
+                               f"{sid}@{ver}'s {target.recorded_at}")
+                if (s.effective_to is None or target.effective_to is None
+                        or s.effective_from < target.effective_from
+                        or s.effective_to > target.effective_to):
+                    out.append(f"{me} [{s.effective_from} -> {s.effective_to}) does "
+                               f"not lie within the closed range of {sid}@{ver} "
+                               f"[{target.effective_from} -> {target.effective_to})")
+                elif s.recorded_at < s.effective_to:
+                    out.append(f"{me} is recorded {s.recorded_at}, inside the range "
+                               f"it restates (to {s.effective_to}): a correction "
+                               "restates a CLOSED past; the current period takes a "
+                               "new version")
         return out
 
     def assert_no_overlaps(self) -> None:
@@ -604,6 +716,10 @@ class CostRegistry:
         row, a row colliding with a measured one is R-002 exactly** — two
         sources for one number — and it must fail when the file is loaded.
         """
+        defects = self.correction_defects()
+        if defects:
+            raise CostRegistryMisuse(
+                f"{len(defects)} malformed correction(s): {'; '.join(defects)}")
         bad = self.overlaps()
         if bad:
             detail = "; ".join(
@@ -614,10 +730,11 @@ class CostRegistry:
                 for a, b in bad)
             raise CostRegistryMisuse(
                 f"{len(bad)} overlapping schedule pair(s): {detail}. A lookup "
-                "inside the overlap would raise. If this is a corrected "
-                "figure, close the old range on the date the new one opens: "
-                "the registry cannot express a retroactive correction to the "
-                "same range.")
+                "inside the overlap would raise. If a fee CHANGED, close the old "
+                "range on the date the new one opens. If a past figure was "
+                "MIS-MEASURED, the row restating it must declare `corrects` "
+                "(R-COST-CORRECTIONS, 2026-10-09; before that date this message "
+                "said a retroactive correction could not be expressed).")
 
     @property
     def schedules(self) -> list:
@@ -638,10 +755,26 @@ class CostRegistry:
         as_of = as_of_timestamp
         known_by = known_by or as_of
 
-        matches = [s for s in self._schedules
-                   if s.instrument_id == instrument_id
-                   and s.venue == venue_id
-                   and s.account_class == account_class
+        mine = [s for s in self._rows()
+                if s.instrument_id == instrument_id
+                and s.venue == venue_id
+                and s.account_class == account_class]
+        # `R-COST-CORRECTIONS`: a malformed correction is a registry defect, raised
+        # rather than resolved around — the same footing as an overlap.
+        defects = self.correction_defects([s for s in mine if s.corrects])
+        if defects:
+            raise CostRegistryMisuse(
+                f"malformed correction for {instrument_id}/{venue_id}: "
+                f"{'; '.join(defects)}")
+        # A row is SET ASIDE only by a correction already KNOWN by `known_by`.
+        # Before it was recorded the original is what was believed, and it still
+        # answers; there is no nearest match and no tie-break either way.
+        gone = set()
+        for s in mine:
+            if s.corrects and s.recorded_at <= known_by:
+                gone.update(s.corrects)
+        matches = [s for s in mine
+                   if (s.schedule_id, s.version) not in gone
                    and s.covers(as_of, known_by)]
 
         if not matches:
@@ -684,6 +817,29 @@ class CostRegistry:
             tier = fee_ladder.resolve_rung(
                 ladder, venue=sch.venue, instrument=sch.instrument_id,
                 known_by=known_by, declared_taker_bps=sch.commission_bps)
+            # `R-COST-CORRECTIONS`, found by break-testing it: **a rung MEASURED on
+            # one day is evidence about the schedule in force THAT day, not about
+            # an earlier one.** `resolve_rung` keys on `known_by` alone, so a June
+            # lookup known by October took October's measured 80 bps rung and
+            # re-priced BTC v1 — a GENUINE change (40 -> 80, 2026-07-31) applied
+            # backwards, the defect Kraken's two versions exist to prevent. No
+            # caller reached it while every lookup had `known_by == as_of`; the
+            # correction design is what makes a late `known_by` a normal call.
+            m = tier.measured_on
+            if m is not None and not (sch.effective_from <= m and (
+                    sch.effective_to is None or m < sch.effective_to)):
+                tier = fee_ladder.RungResolution(
+                    taker_bps=sch.commission_bps, point_bps=sch.commission_bps,
+                    low_bps=sch.commission_bps, high_bps=sch.commission_bps,
+                    basis=fee_ladder.BASIS_DECLARED, measured_on=None,
+                    staleness_days=None, volume_30d=None,
+                    ladder_span_bps=ladder.span_bps,
+                    note=(f"the rung was measured on {m}, outside "
+                          f"{sch.schedule_id}@{sch.version}'s own range "
+                          f"[{sch.effective_from} -> {sch.effective_to}); a "
+                          "measurement of a later schedule is not applied to "
+                          f"this one, so the registered {sch.commission_bps} bps "
+                          "stands"))
             if tier.point_bps == sch.commission_bps:
                 # **BIT-IDENTICAL BY CONSTRUCTION where the rung did not move.**
                 # `a - b + b` is not guaranteed to return `a` in IEEE-754, and a
@@ -703,11 +859,13 @@ class CostRegistry:
             account_class=sch.account_class, liquidity_role=sch.liquidity_role,
             effective_from=sch.effective_from, recorded_at=sch.recorded_at,
             as_of=as_of, resolved_at=known_by, side=side, size_usd=size_usd,
-            stated_gaps=tuple(sch.stated_gaps),
+            stated_gaps=tuple(sch.stated_gaps), corrects=tuple(sch.corrects),
         )
         self._lookups.append({
             "schedule": f"{sch.schedule_id}@{sch.version}", "as_of": as_of,
             "known_by": known_by, "total_bps": est.total_bps,
+            **({"corrects": [f"{i}@{v}" for i, v in sch.corrects]}
+               if sch.corrects else {}),
         })
         return est
 
@@ -735,10 +893,18 @@ class CostRegistry:
         is E1-1's hazard as a fact about the register rather than a scenario.
         """
         known_by = known_by or as_of
-        ahead = [s for s in self._schedules
-                 if s.instrument_id == instrument_id
-                 and s.venue == venue_id
-                 and s.account_class == account_class
+        mine = [s for s in self._rows()
+                if s.instrument_id == instrument_id
+                and s.venue == venue_id
+                and s.account_class == account_class]
+        # `R-COST-CORRECTIONS`: a row a known correction set aside is not "ahead"
+        # either, and the correction itself restates a past, so neither is listed
+        # as an announced change.
+        gone = {k for s in mine if s.corrects and s.recorded_at <= known_by
+                for k in s.corrects}
+        ahead = [s for s in mine
+                 if not s.corrects
+                 and (s.schedule_id, s.version) not in gone
                  and s.effective_from > as_of
                  and s.recorded_at <= known_by]
         return sorted(ahead, key=lambda s: (s.effective_from, s.version))
@@ -1564,6 +1730,13 @@ FX_CROSS_SCHEDULES_RECORDED = date(2026, 9, 11)
 #: recorded by `G06`, addendum 432). Rewriting v1 in place was the alternative
 #: and it would destroy the record of what past decisions were actually charged,
 #: which is worse.
+#:
+#: *Dated note, 2026-10-09 (R-COST-CORRECTIONS):* the registry CAN now express
+#: it, and this step is classified a CORRECTION in `VERSION_STEPS`. v1 and v2
+#: stay exactly as registered; a third row restates v2's terms over v1's range,
+#: recorded 2026-10-09 (the day the registry carried the restatement), so a
+#: lookup known by that date or later resolves 6.00 for v1's period and one
+#: known earlier still resolves 29.25, as the registry answered then.
 FX_ROLL15M_EFFECTIVE = date(2026, 9, 24)     # addendum 385 measured it
 FX_ROLL15M_RECORDED = date(2026, 9, 26)      # the registry carried it
 
@@ -1887,6 +2060,134 @@ MEASUREMENT_FEE_TOLERANCE_BPS = 0.5
 MEASUREMENT_SPREAD_TOLERANCE_REL = 0.25
 
 
+# ------------------------------------------------- corrections against changes
+
+#: `R-COST-CORRECTIONS` (2026-10-09; research note
+#: `research/R-COST-CORRECTIONS.md`, break-test `scripts/mc_cost_corrections.py`).
+#: The two kinds of version step, and they are NEVER inferred from the figures:
+#: the break-test measured a genuine change misread as a correction falsely
+#: killing 58% of true passes, and a correction read as a change falsely killing
+#: 88%. Each step is classified here, once, with its record.
+CHANGE = "CHANGE"            # the fee changed in the world on `effective_from`
+CORRECTION = "CORRECTION"    # the earlier figure was mis-measured; nothing changed
+
+
+@dataclass(frozen=True)
+class VersionStep:
+    """One version step on one (instrument, venue), classified with its record."""
+    instrument_id: str
+    venue: str
+    from_version: str
+    to_version: str
+    kind: str
+    provenance: str
+    #: For a CORRECTION: the day the REGISTRY carried the restatement, which is
+    #: its `recorded_at` — the registry's own convention (`FX_CHFZAR_QUOTE_
+    #: RECORDED` is "the registry carried it", a day after the measurement).
+    #: The measurement itself was known earlier, but until this date the
+    #: registry answered the old figure for the old range, and a lookup known
+    #: by an earlier date must keep reading what the registry said THEN.
+    restated_on: Optional[date] = None
+
+
+#: The day `R-COST-CORRECTIONS` restated the five correction steps below.
+CORRECTIONS_RESTATED_2026_10_09 = date(2026, 10, 9)
+
+#: EVERY version step the default registry holds. A new version without a row
+#: here fails `tests/test_cost_registry_corrections.py`, deliberately: the
+#: classification is a statement someone makes, not a default.
+VERSION_STEPS = (
+    VersionStep("BTC-USD", "kraken", "1", "2", CHANGE,
+                "Kraken's taker fee DOUBLED for this account: fills 40.01/40.00 "
+                "bps on 2026-06-01 and 80.00/80.00 on 2026-07-31, the venue's own "
+                "TradesHistory/TradeVolume (STRATEGY_HISTORY.md §29/§30). Both "
+                "true of their own period."),
+    VersionStep("ISUS", "ibkr", "1", "2", CHANGE,
+                "The account moved from IBKR's FIXED plan to TIERED (Hussain, "
+                "2026-09-21, in session); IBKR applies a plan change from the next "
+                "trading day. Ledger addendum 324, ratified the next day."),
+    VersionStep("ISUS", "ibkr", "2", "3", CORRECTION,
+                "Same tiered plan throughout; v2 MODELLED it wrong. IBKR's own "
+                "what-if arithmetic at eight sizes measured max(GBP 1.00, 5.285 "
+                "bps x notional), where v2 charged 5.0 bps PLUS a 1.30 add — the "
+                "published tier's minimum is a floor by definition. G37 "
+                "CP-FEE-FLOOR, ledger addenda 573/574, ratified 2026-10-05.",
+                restated_on=CORRECTIONS_RESTATED_2026_10_09),
+    VersionStep("MXNZAR.FOREX", "ibkr", "1", "2", CORRECTION,
+                "The spread did not change on 2026-09-24: Corwin-Schultz on daily "
+                "bars (29.25) was replaced by Roll-15m (6.00), five one-year "
+                "windows reading ~6.0 throughout; the registry's own comment calls "
+                "the date 'A KNOWLEDGE BOUNDARY PRESENTED AS AN EFFECTIVE ONE'. "
+                "G16 CP-FX-MXNZAR, ledger addendum 441. VOID as evidence (addendum "
+                "665); research-only.",
+                restated_on=CORRECTIONS_RESTATED_2026_10_09),
+    VersionStep("CHFZAR.FOREX", "ibkr", "1", "2", CORRECTION,
+                "v1's 20.37 'was never a spread' — inside the Corwin-Schultz "
+                "family's ~20 bps noise floor (addendum 326); measured for the "
+                "first time at 1.309 from IBKR IDEALPRO realtime quotes. G17 "
+                "CP-FX-CHFZAR, ledger addenda 452/454; X22 (addendum 534).",
+                restated_on=CORRECTIONS_RESTATED_2026_10_09),
+    VersionStep("CHFSGD.FOREX", "ibkr", "1", "2", CORRECTION,
+                "v1's 11.51 was the same daily-bar artefact (20.84x too wide), and "
+                "CHF.SGD never existed at IBKR in any ordering (addendum 471), so "
+                "the route was ALWAYS synthetic: the 0.5522 leg sum and the doubled "
+                "commission are what the pair cost all along. G18 CP-FX-CHFSGD, "
+                "ledger addendum 490; G26's signed disposition (research-only).",
+                restated_on=CORRECTIONS_RESTATED_2026_10_09),
+)
+
+
+def restated(old: CostSchedule, new: CostSchedule, *, step: VersionStep) -> CostSchedule:
+    """`new`'s terms over `old`'s CLOSED valid range, recorded on `step.restated_on`.
+
+    The figures are not re-typed: every field is `new`'s, so the correction and
+    the version it restates cannot drift apart (one source, R-002). Only the
+    valid range, the version label and the declaration change, and one stated
+    gap is added saying exactly that.
+    """
+    import dataclasses
+    if step.kind != CORRECTION:
+        raise CostRegistryMisuse(
+            f"{step.instrument_id} {step.from_version}->{step.to_version} is a "
+            f"{step.kind}: only a CORRECTION is restated over the past")
+    if step.restated_on is None:
+        raise CostRegistryMisuse(
+            f"{step.instrument_id} {step.from_version}->{step.to_version}: a "
+            "CORRECTION needs the date the registry carried it (restated_on)")
+    gap = (f"RESTATED PAST (R-COST-CORRECTIONS): version {new.version}'s terms "
+           f"(recorded {new.recorded_at}), restated over version {old.version}'s "
+           f"valid range [{old.effective_from} -> {old.effective_to}) and carried "
+           f"by the registry on {step.restated_on}, because {old.version} was "
+           f"MIS-MEASURED, not a fee that applied: {step.provenance} A lookup "
+           f"KNOWN BY a date before {step.restated_on} still resolves version "
+           f"{old.version}, which is what the registry answered then. The restated figure is a later measurement applied to an "
+           "earlier period; how the spread varied over time is NOT modelled — a "
+           "per-year Roll-15m index was measured and not adopted (research note).")
+    return dataclasses.replace(
+        new, version=f"{old.version}c", effective_from=old.effective_from,
+        effective_to=old.effective_to, recorded_at=step.restated_on,
+        corrects=((old.schedule_id, old.version),),
+        stated_gaps=tuple(new.stated_gaps) + (gap,))
+
+
+def _register_corrections(reg: CostRegistry) -> None:
+    """Restate every CORRECTION step in `VERSION_STEPS` over its old range."""
+    rows = reg.schedules
+    for step in VERSION_STEPS:
+        if step.kind != CORRECTION:
+            continue
+        def one(v):
+            got = [s for s in rows if s.instrument_id == step.instrument_id
+                   and s.venue == step.venue and s.version == v and not s.corrects]
+            if len(got) != 1:
+                raise CostRegistryMisuse(
+                    f"VERSION_STEPS names {step.instrument_id}@{v} on "
+                    f"{step.venue}, which resolves to {len(got)} rows")
+            return got[0]
+        reg.register(restated(one(step.from_version), one(step.to_version),
+                              step=step))
+
+
 def build_default_registry() -> CostRegistry:
     """The production registry.
 
@@ -2077,6 +2378,10 @@ def build_default_registry() -> CostRegistry:
             reg.register(fx_cross_ibkr_interim(inst, spread))
     for inst, spread, band, _basis in US_EQUITY_TIERED_SPREADS:   # 2026-09-22
         reg.register(us_equity_ibkr_tiered(inst, spread, band))
+    # `R-COST-CORRECTIONS` (2026-10-09): each CORRECTION step restated over its
+    # old range, recorded when the correction was. Point-in-time lookups
+    # (`known_by == as_of`) are unchanged by construction.
+    _register_corrections(reg)
     return reg
 
 

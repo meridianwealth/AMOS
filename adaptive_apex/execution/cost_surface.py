@@ -444,9 +444,10 @@ def surface(*, instrument_id: str, venue_id: str, account_class: str, side: str,
                       as_of_timestamp=as_of, known_by=known_by,
                       share_price_usd=share_price_usd)
 
-    schedule = next((s for s in reg.schedules
-                     if s.schedule_id == est.schedule_id
-                     and s.version == est.schedule_version), None)
+    # `R-COST-CORRECTIONS` (2026-10-09): `row_for` also finds a CORRECTION row,
+    # which `schedules` does not list; matching on `schedules` alone would read a
+    # restated row's declared unmeasured set as empty, i.e. as measured.
+    schedule = reg.row_for(est)
     declared = tuple(getattr(schedule, "unmeasured_uncertainty", ()) or ())
     width = _width_for(est, declared)
 
