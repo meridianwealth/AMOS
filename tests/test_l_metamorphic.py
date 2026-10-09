@@ -39,7 +39,16 @@ def test_same_inputs_build_byte_identical_l_except_seq():
     assert a is not None and b is not None
     assert json.dumps(_strip_seq(a), sort_keys=True) == \
         json.dumps(_strip_seq(b), sort_keys=True)
-    assert b["meta"]["seq"] == a["meta"]["seq"] + 1   # the ONLY difference
+    # CL-112 (F22, 2026-10-09): ~~`assert b["meta"]["seq"] == a["meta"]["seq"]
+    # + 1   # the ONLY difference`~~ is struck. It asserted EXCLUSIVE use of a
+    # counter the running loops share — the emit lock deliberately gives no
+    # caller that (`_emit_lock_acquire`: "on timeout the emit proceeds WITHOUT
+    # the lock") — so it failed whenever an emitter ran between the builds:
+    # three consecutive runs at 30004 against 30003 on 2026-10-06, with the
+    # live counter advancing about every three seconds. Determinism is the
+    # byte-identity above. The counter's own contract (one per emit, never
+    # backwards) is asserted where the counter can be owned exclusively:
+    # `tests/test_emit_seq.py`, on a temporary path.
 
 
 def test_one_extra_fill_moves_exactly_fills_and_recon(monkeypatch):
