@@ -1,0 +1,2357 @@
+{
+ "mc": {
+  "fresh_originals": {
+   "by_world": {
+    "A_slow_trend": {
+     "B": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 1,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 1,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 1
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 1,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 1,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 1
+     },
+     "S": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 1
+     },
+     "flips": 1,
+     "flips_true": 1,
+     "n": 120,
+     "truth1_rate": 0.225
+    },
+    "B2_fast_gainers": {
+     "B": {
+      "FP": 2,
+      "ME": 2,
+      "ND": 0,
+      "WR": 0,
+      "cost": 4.0,
+      "missed_tick": 0,
+      "refuse": 1,
+      "wait": 40
+     },
+     "BS": {
+      "FP": 2,
+      "ME": 2,
+      "ND": 0,
+      "WR": 0,
+      "cost": 4.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 41
+     },
+     "Bn": {
+      "FP": 2,
+      "ME": 2,
+      "ND": 0,
+      "WR": 0,
+      "cost": 5.0,
+      "missed_tick": 1,
+      "refuse": 2,
+      "wait": 39
+     },
+     "F": {
+      "FP": 2,
+      "ME": 2,
+      "ND": 0,
+      "WR": 0,
+      "cost": 4.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 41
+     },
+     "S": {
+      "FP": 2,
+      "ME": 2,
+      "ND": 0,
+      "WR": 0,
+      "cost": 4.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 41
+     },
+     "flips": 41,
+     "flips_true": 27,
+     "n": 160,
+     "truth1_rate": 0.20625
+    },
+    "B_top_gainers": {
+     "B": {
+      "FP": 1,
+      "ME": 0,
+      "ND": 0,
+      "WR": 8,
+      "cost": 9.0,
+      "missed_tick": 0,
+      "refuse": 8,
+      "wait": 32
+     },
+     "BS": {
+      "FP": 1,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 40
+     },
+     "Bn": {
+      "FP": 1,
+      "ME": 0,
+      "ND": 0,
+      "WR": 15,
+      "cost": 16.0,
+      "missed_tick": 0,
+      "refuse": 15,
+      "wait": 25
+     },
+     "F": {
+      "FP": 1,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 40
+     },
+     "S": {
+      "FP": 1,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 40
+     },
+     "flips": 40,
+     "flips_true": 40,
+     "n": 160,
+     "truth1_rate": 0.5
+    },
+    "C_bounce_reversion": {
+     "B": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 1,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 1,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 1,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 1,
+      "wait": 0
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 1,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 1,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 1
+     },
+     "S": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 1,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 1,
+      "wait": 0
+     },
+     "flips": 1,
+     "flips_true": 1,
+     "n": 160,
+     "truth1_rate": 0.00625
+    },
+    "D_fast_trend": {
+     "B": {
+      "FP": 0,
+      "ME": 33,
+      "ND": 0,
+      "WR": 3,
+      "cost": 36.0,
+      "missed_tick": 0,
+      "refuse": 3,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 33,
+      "ND": 0,
+      "WR": 0,
+      "cost": 33.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 3
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 33,
+      "ND": 0,
+      "WR": 3,
+      "cost": 36.0,
+      "missed_tick": 0,
+      "refuse": 3,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 33,
+      "ND": 0,
+      "WR": 0,
+      "cost": 33.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 3
+     },
+     "S": {
+      "FP": 0,
+      "ME": 33,
+      "ND": 0,
+      "WR": 0,
+      "cost": 33.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 3
+     },
+     "flips": 3,
+     "flips_true": 3,
+     "n": 120,
+     "truth1_rate": 0.31666666666666665
+    },
+    "E_true_daily_reversion": {
+     "B": {
+      "FP": 1,
+      "ME": 4,
+      "ND": 0,
+      "WR": 9,
+      "cost": 14.0,
+      "missed_tick": 0,
+      "refuse": 24,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 1,
+      "ME": 4,
+      "ND": 0,
+      "WR": 9,
+      "cost": 14.0,
+      "missed_tick": 0,
+      "refuse": 24,
+      "wait": 0
+     },
+     "Bn": {
+      "FP": 1,
+      "ME": 4,
+      "ND": 0,
+      "WR": 9,
+      "cost": 14.0,
+      "missed_tick": 0,
+      "refuse": 24,
+      "wait": 0
+     },
+     "F": {
+      "FP": 1,
+      "ME": 4,
+      "ND": 15,
+      "WR": 0,
+      "cost": 8.75,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 24
+     },
+     "S": {
+      "FP": 1,
+      "ME": 4,
+      "ND": 0,
+      "WR": 9,
+      "cost": 14.0,
+      "missed_tick": 0,
+      "refuse": 24,
+      "wait": 0
+     },
+     "flips": 24,
+     "flips_true": 9,
+     "n": 80,
+     "truth1_rate": 0.475
+    },
+    "HL_10": {
+     "B": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "S": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "flips": 0,
+     "flips_true": 0,
+     "n": 78,
+     "truth1_rate": 0.0
+    },
+    "HL_120": {
+     "B": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 5,
+      "cost": 5.0,
+      "missed_tick": 0,
+      "refuse": 5,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 5
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 5,
+      "cost": 5.0,
+      "missed_tick": 0,
+      "refuse": 5,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 5
+     },
+     "S": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 5
+     },
+     "flips": 5,
+     "flips_true": 5,
+     "n": 78,
+     "truth1_rate": 0.5769230769230769
+    },
+    "HL_1440": {
+     "B": {
+      "FP": 0,
+      "ME": 2,
+      "ND": 0,
+      "WR": 0,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 2,
+      "ND": 0,
+      "WR": 0,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 2,
+      "ND": 0,
+      "WR": 0,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 2,
+      "ND": 0,
+      "WR": 0,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "S": {
+      "FP": 0,
+      "ME": 2,
+      "ND": 0,
+      "WR": 0,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "flips": 0,
+     "flips_true": 0,
+     "n": 78,
+     "truth1_rate": 0.2692307692307692
+    },
+    "HL_20": {
+     "B": {
+      "FP": 0,
+      "ME": 21,
+      "ND": 0,
+      "WR": 1,
+      "cost": 22.0,
+      "missed_tick": 0,
+      "refuse": 1,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 21,
+      "ND": 0,
+      "WR": 0,
+      "cost": 21.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 1
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 21,
+      "ND": 0,
+      "WR": 1,
+      "cost": 22.0,
+      "missed_tick": 0,
+      "refuse": 1,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 21,
+      "ND": 0,
+      "WR": 0,
+      "cost": 21.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 1
+     },
+     "S": {
+      "FP": 0,
+      "ME": 21,
+      "ND": 0,
+      "WR": 0,
+      "cost": 21.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 1
+     },
+     "flips": 1,
+     "flips_true": 1,
+     "n": 78,
+     "truth1_rate": 0.2948717948717949
+    },
+    "HL_240": {
+     "B": {
+      "FP": 0,
+      "ME": 1,
+      "ND": 0,
+      "WR": 0,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 1,
+      "ND": 0,
+      "WR": 0,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 1,
+      "ND": 0,
+      "WR": 0,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 1,
+      "ND": 0,
+      "WR": 0,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "S": {
+      "FP": 0,
+      "ME": 1,
+      "ND": 0,
+      "WR": 0,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "flips": 0,
+     "flips_true": 0,
+     "n": 78,
+     "truth1_rate": 0.6410256410256411
+    },
+    "HL_40": {
+     "B": {
+      "FP": 0,
+      "ME": 24,
+      "ND": 0,
+      "WR": 7,
+      "cost": 31.0,
+      "missed_tick": 0,
+      "refuse": 7,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 24,
+      "ND": 0,
+      "WR": 0,
+      "cost": 24.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 7
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 24,
+      "ND": 0,
+      "WR": 7,
+      "cost": 31.0,
+      "missed_tick": 0,
+      "refuse": 7,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 24,
+      "ND": 0,
+      "WR": 0,
+      "cost": 24.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 7
+     },
+     "S": {
+      "FP": 0,
+      "ME": 24,
+      "ND": 0,
+      "WR": 0,
+      "cost": 24.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 7
+     },
+     "flips": 7,
+     "flips_true": 7,
+     "n": 78,
+     "truth1_rate": 0.5641025641025641
+    },
+    "HL_480": {
+     "B": {
+      "FP": 0,
+      "ME": 5,
+      "ND": 0,
+      "WR": 0,
+      "cost": 5.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 5,
+      "ND": 0,
+      "WR": 0,
+      "cost": 5.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 5,
+      "ND": 0,
+      "WR": 0,
+      "cost": 5.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 5,
+      "ND": 0,
+      "WR": 0,
+      "cost": 5.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "S": {
+      "FP": 0,
+      "ME": 5,
+      "ND": 0,
+      "WR": 0,
+      "cost": 5.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "flips": 0,
+     "flips_true": 0,
+     "n": 78,
+     "truth1_rate": 0.44871794871794873
+    },
+    "HL_5": {
+     "B": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "S": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "flips": 0,
+     "flips_true": 0,
+     "n": 78,
+     "truth1_rate": 0.0
+    },
+    "HL_60": {
+     "B": {
+      "FP": 0,
+      "ME": 1,
+      "ND": 0,
+      "WR": 1,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 1,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 1,
+      "ND": 0,
+      "WR": 0,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 1
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 1,
+      "ND": 0,
+      "WR": 1,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 1,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 1,
+      "ND": 0,
+      "WR": 0,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 1
+     },
+     "S": {
+      "FP": 0,
+      "ME": 1,
+      "ND": 0,
+      "WR": 0,
+      "cost": 1.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 1
+     },
+     "flips": 1,
+     "flips_true": 1,
+     "n": 78,
+     "truth1_rate": 0.41025641025641024
+    }
+   },
+   "irreversibility": {
+    "1.0": {
+     "B": 133.0,
+     "BS": 107.0,
+     "Bn": 141.0,
+     "F": 100.75,
+     "S": 107.0
+    },
+    "2.0": {
+     "B": 169.0,
+     "BS": 117.0,
+     "Bn": 184.0,
+     "F": 100.75,
+     "S": 117.0
+    },
+    "3.0": {
+     "B": 205.0,
+     "BS": 127.0,
+     "Bn": 227.0,
+     "F": 100.75,
+     "S": 127.0
+    }
+   },
+   "swap_momentum_labels": {
+    "BS": {
+     "FP": 4,
+     "ME": 93,
+     "ND": 0,
+     "WR": 36,
+     "cost": 133.0,
+     "missed_tick": 0,
+     "refuse": 52,
+     "wait": 72
+    },
+    "S": {
+     "FP": 4,
+     "ME": 93,
+     "ND": 0,
+     "WR": 95,
+     "cost": 228.0,
+     "missed_tick": 36,
+     "refuse": 124,
+     "wait": 0
+    }
+   },
+   "swap_reversion_labels": {
+    "BS": {
+     "FP": 4,
+     "ME": 93,
+     "ND": 15,
+     "WR": 0,
+     "cost": 100.75,
+     "missed_tick": 0,
+     "refuse": 0,
+     "wait": 124
+    },
+    "S": {
+     "FP": 4,
+     "ME": 93,
+     "ND": 15,
+     "WR": 0,
+     "cost": 100.75,
+     "missed_tick": 0,
+     "refuse": 0,
+     "wait": 124
+    }
+   },
+   "truth1": {
+    "B": {
+     "FP": 4,
+     "ME": 93,
+     "ND": 0,
+     "WR": 36,
+     "cost": 133.0,
+     "missed_tick": 0,
+     "refuse": 52,
+     "wait": 72
+    },
+    "BS": {
+     "FP": 4,
+     "ME": 93,
+     "ND": 0,
+     "WR": 10,
+     "cost": 107.0,
+     "missed_tick": 0,
+     "refuse": 25,
+     "wait": 99
+    },
+    "Bn": {
+     "FP": 4,
+     "ME": 93,
+     "ND": 0,
+     "WR": 43,
+     "cost": 141.0,
+     "missed_tick": 1,
+     "refuse": 60,
+     "wait": 64
+    },
+    "F": {
+     "FP": 4,
+     "ME": 93,
+     "ND": 15,
+     "WR": 0,
+     "cost": 100.75,
+     "missed_tick": 0,
+     "refuse": 0,
+     "wait": 124
+    },
+    "S": {
+     "FP": 4,
+     "ME": 93,
+     "ND": 0,
+     "WR": 10,
+     "cost": 107.0,
+     "missed_tick": 0,
+     "refuse": 25,
+     "wait": 99
+    }
+   },
+   "truth15": {
+    "B": {
+     "FP": 4,
+     "ME": 9,
+     "ND": 0,
+     "WR": 16,
+     "cost": 29.0,
+     "missed_tick": 0,
+     "refuse": 52,
+     "wait": 72
+    },
+    "BS": {
+     "FP": 4,
+     "ME": 9,
+     "ND": 11,
+     "WR": 9,
+     "cost": 24.75,
+     "missed_tick": 0,
+     "refuse": 25,
+     "wait": 99
+    },
+    "Bn": {
+     "FP": 4,
+     "ME": 9,
+     "ND": 0,
+     "WR": 16,
+     "cost": 30.0,
+     "missed_tick": 1,
+     "refuse": 60,
+     "wait": 64
+    },
+    "F": {
+     "FP": 4,
+     "ME": 9,
+     "ND": 27,
+     "WR": 0,
+     "cost": 19.75,
+     "missed_tick": 0,
+     "refuse": 0,
+     "wait": 124
+    },
+    "S": {
+     "FP": 4,
+     "ME": 9,
+     "ND": 11,
+     "WR": 9,
+     "cost": 24.75,
+     "missed_tick": 0,
+     "refuse": 25,
+     "wait": 99
+    }
+   },
+   "truth5": {
+    "B": {
+     "FP": 1,
+     "ME": 35,
+     "ND": 0,
+     "WR": 28,
+     "cost": 64.0,
+     "missed_tick": 0,
+     "refuse": 43,
+     "wait": 0
+    },
+    "BS": {
+     "FP": 1,
+     "ME": 35,
+     "ND": 1,
+     "WR": 11,
+     "cost": 47.25,
+     "missed_tick": 0,
+     "refuse": 25,
+     "wait": 18
+    },
+    "Bn": {
+     "FP": 1,
+     "ME": 35,
+     "ND": 0,
+     "WR": 28,
+     "cost": 64.0,
+     "missed_tick": 0,
+     "refuse": 43,
+     "wait": 0
+    },
+    "F": {
+     "FP": 1,
+     "ME": 35,
+     "ND": 15,
+     "WR": 0,
+     "cost": 39.75,
+     "missed_tick": 0,
+     "refuse": 0,
+     "wait": 43
+    },
+    "S": {
+     "FP": 1,
+     "ME": 35,
+     "ND": 1,
+     "WR": 11,
+     "cost": 47.25,
+     "missed_tick": 0,
+     "refuse": 25,
+     "wait": 18
+    }
+   },
+   "weights": {
+    "w_nd=0.03,w_me=0.3": {
+     "B": 42.7,
+     "BS": 34.9,
+     "Bn": 45.1,
+     "F": 32.35,
+     "S": 34.9
+    },
+    "w_nd=0.03,w_me=1.0": {
+     "B": 133.0,
+     "BS": 107.0,
+     "Bn": 141.0,
+     "F": 97.45,
+     "S": 107.0
+    },
+    "w_nd=0.03,w_me=3.0": {
+     "B": 391.0,
+     "BS": 313.0,
+     "Bn": 415.0,
+     "F": 283.45,
+     "S": 313.0
+    },
+    "w_nd=0.1,w_me=0.3": {
+     "B": 42.7,
+     "BS": 34.9,
+     "Bn": 45.1,
+     "F": 33.4,
+     "S": 34.9
+    },
+    "w_nd=0.1,w_me=1.0": {
+     "B": 133.0,
+     "BS": 107.0,
+     "Bn": 141.0,
+     "F": 98.5,
+     "S": 107.0
+    },
+    "w_nd=0.1,w_me=3.0": {
+     "B": 391.0,
+     "BS": 313.0,
+     "Bn": 415.0,
+     "F": 284.5,
+     "S": 313.0
+    },
+    "w_nd=0.25,w_me=0.3": {
+     "B": 42.7,
+     "BS": 34.9,
+     "Bn": 45.1,
+     "F": 35.65,
+     "S": 34.9
+    },
+    "w_nd=0.25,w_me=1.0": {
+     "B": 133.0,
+     "BS": 107.0,
+     "Bn": 141.0,
+     "F": 100.75,
+     "S": 107.0
+    },
+    "w_nd=0.25,w_me=3.0": {
+     "B": 391.0,
+     "BS": 313.0,
+     "Bn": 415.0,
+     "F": 286.75,
+     "S": 313.0
+    },
+    "w_nd=1.0,w_me=0.3": {
+     "B": 42.7,
+     "BS": 34.9,
+     "Bn": 45.1,
+     "F": 46.9,
+     "S": 34.9
+    },
+    "w_nd=1.0,w_me=1.0": {
+     "B": 133.0,
+     "BS": 107.0,
+     "Bn": 141.0,
+     "F": 112.0,
+     "S": 107.0
+    },
+    "w_nd=1.0,w_me=3.0": {
+     "B": 391.0,
+     "BS": 313.0,
+     "Bn": 415.0,
+     "F": 298.0,
+     "S": 313.0
+    }
+   }
+  },
+  "held_out": {
+   "by_world": {
+    "HM_trend_wide_fast": {
+     "B": {
+      "FP": 0,
+      "ME": 2,
+      "ND": 0,
+      "WR": 0,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 2,
+      "ND": 0,
+      "WR": 0,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 2,
+      "ND": 0,
+      "WR": 0,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 2,
+      "ND": 0,
+      "WR": 0,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "S": {
+      "FP": 0,
+      "ME": 2,
+      "ND": 0,
+      "WR": 0,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "flips": 0,
+     "flips_true": 0,
+     "n": 80,
+     "truth1_rate": 0.525
+    },
+    "HM_trend_wide_slow": {
+     "B": {
+      "FP": 0,
+      "ME": 6,
+      "ND": 0,
+      "WR": 0,
+      "cost": 6.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 6,
+      "ND": 0,
+      "WR": 0,
+      "cost": 6.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 6,
+      "ND": 0,
+      "WR": 0,
+      "cost": 6.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 6,
+      "ND": 0,
+      "WR": 0,
+      "cost": 6.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "S": {
+      "FP": 0,
+      "ME": 6,
+      "ND": 0,
+      "WR": 0,
+      "cost": 6.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "flips": 0,
+     "flips_true": 0,
+     "n": 80,
+     "truth1_rate": 0.625
+    },
+    "HN_alt_bounce": {
+     "B": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "S": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "flips": 0,
+     "flips_true": 0,
+     "n": 80,
+     "truth1_rate": 0.0
+    },
+    "HR_2day_rev_lo": {
+     "B": {
+      "FP": 3,
+      "ME": 1,
+      "ND": 0,
+      "WR": 1,
+      "cost": 5.0,
+      "missed_tick": 0,
+      "refuse": 1,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 3,
+      "ME": 1,
+      "ND": 0,
+      "WR": 1,
+      "cost": 5.0,
+      "missed_tick": 0,
+      "refuse": 1,
+      "wait": 0
+     },
+     "Bn": {
+      "FP": 3,
+      "ME": 1,
+      "ND": 0,
+      "WR": 1,
+      "cost": 5.0,
+      "missed_tick": 0,
+      "refuse": 1,
+      "wait": 0
+     },
+     "F": {
+      "FP": 3,
+      "ME": 1,
+      "ND": 0,
+      "WR": 0,
+      "cost": 4.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 1
+     },
+     "S": {
+      "FP": 3,
+      "ME": 1,
+      "ND": 0,
+      "WR": 1,
+      "cost": 5.0,
+      "missed_tick": 0,
+      "refuse": 1,
+      "wait": 0
+     },
+     "flips": 1,
+     "flips_true": 1,
+     "n": 120,
+     "truth1_rate": 0.8916666666666667
+    },
+    "HR_fast_rev_120": {
+     "B": {
+      "FP": 3,
+      "ME": 0,
+      "ND": 0,
+      "WR": 6,
+      "cost": 9.0,
+      "missed_tick": 0,
+      "refuse": 17,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 3,
+      "ME": 0,
+      "ND": 0,
+      "WR": 6,
+      "cost": 9.0,
+      "missed_tick": 0,
+      "refuse": 17,
+      "wait": 0
+     },
+     "Bn": {
+      "FP": 3,
+      "ME": 0,
+      "ND": 0,
+      "WR": 6,
+      "cost": 9.0,
+      "missed_tick": 0,
+      "refuse": 17,
+      "wait": 0
+     },
+     "F": {
+      "FP": 3,
+      "ME": 0,
+      "ND": 11,
+      "WR": 0,
+      "cost": 5.75,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 17
+     },
+     "S": {
+      "FP": 3,
+      "ME": 0,
+      "ND": 0,
+      "WR": 6,
+      "cost": 9.0,
+      "missed_tick": 0,
+      "refuse": 17,
+      "wait": 0
+     },
+     "flips": 17,
+     "flips_true": 6,
+     "n": 80,
+     "truth1_rate": 0.3625
+    },
+    "HR_fast_rev_15": {
+     "B": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 8,
+      "WR": 5,
+      "cost": 7.0,
+      "missed_tick": 0,
+      "refuse": 6,
+      "wait": 16
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 8,
+      "WR": 5,
+      "cost": 7.0,
+      "missed_tick": 0,
+      "refuse": 6,
+      "wait": 16
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 13,
+      "cost": 13.0,
+      "missed_tick": 0,
+      "refuse": 22,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 9,
+      "WR": 0,
+      "cost": 2.25,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 22
+     },
+     "S": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 13,
+      "cost": 13.0,
+      "missed_tick": 0,
+      "refuse": 22,
+      "wait": 0
+     },
+     "flips": 22,
+     "flips_true": 13,
+     "n": 80,
+     "truth1_rate": 0.175
+    },
+    "HR_fast_rev_30": {
+     "B": {
+      "FP": 0,
+      "ME": 2,
+      "ND": 4,
+      "WR": 14,
+      "cost": 17.0,
+      "missed_tick": 0,
+      "refuse": 15,
+      "wait": 14
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 2,
+      "ND": 4,
+      "WR": 14,
+      "cost": 17.0,
+      "missed_tick": 0,
+      "refuse": 15,
+      "wait": 14
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 2,
+      "ND": 0,
+      "WR": 24,
+      "cost": 26.0,
+      "missed_tick": 0,
+      "refuse": 29,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 2,
+      "ND": 5,
+      "WR": 0,
+      "cost": 3.25,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 29
+     },
+     "S": {
+      "FP": 0,
+      "ME": 2,
+      "ND": 0,
+      "WR": 24,
+      "cost": 26.0,
+      "missed_tick": 0,
+      "refuse": 29,
+      "wait": 0
+     },
+     "flips": 29,
+     "flips_true": 24,
+     "n": 80,
+     "truth1_rate": 0.4375
+    },
+    "HR_fast_rev_60": {
+     "B": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 2,
+      "WR": 11,
+      "cost": 11.5,
+      "missed_tick": 0,
+      "refuse": 18,
+      "wait": 3
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 2,
+      "WR": 11,
+      "cost": 11.5,
+      "missed_tick": 0,
+      "refuse": 18,
+      "wait": 3
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 12,
+      "cost": 12.0,
+      "missed_tick": 0,
+      "refuse": 21,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 9,
+      "WR": 0,
+      "cost": 2.25,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 21
+     },
+     "S": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 12,
+      "cost": 12.0,
+      "missed_tick": 0,
+      "refuse": 21,
+      "wait": 0
+     },
+     "flips": 21,
+     "flips_true": 12,
+     "n": 80,
+     "truth1_rate": 0.55
+    },
+    "HR_slow_fx_wide": {
+     "B": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 5,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 5,
+      "wait": 0
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 5,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 5,
+      "WR": 0,
+      "cost": 1.25,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 5
+     },
+     "S": {
+      "FP": 0,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 0.0,
+      "missed_tick": 0,
+      "refuse": 5,
+      "wait": 0
+     },
+     "flips": 5,
+     "flips_true": 0,
+     "n": 120,
+     "truth1_rate": 0.3333333333333333
+    },
+    "HX_mixed_stretch": {
+     "B": {
+      "FP": 2,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 2,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "Bn": {
+      "FP": 2,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "F": {
+      "FP": 2,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "S": {
+      "FP": 2,
+      "ME": 0,
+      "ND": 0,
+      "WR": 0,
+      "cost": 2.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 0
+     },
+     "flips": 0,
+     "flips_true": 0,
+     "n": 120,
+     "truth1_rate": 0.041666666666666664
+    },
+    "HX_mixed_trend": {
+     "B": {
+      "FP": 0,
+      "ME": 15,
+      "ND": 0,
+      "WR": 47,
+      "cost": 62.0,
+      "missed_tick": 0,
+      "refuse": 47,
+      "wait": 0
+     },
+     "BS": {
+      "FP": 0,
+      "ME": 15,
+      "ND": 0,
+      "WR": 0,
+      "cost": 15.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 47
+     },
+     "Bn": {
+      "FP": 0,
+      "ME": 15,
+      "ND": 0,
+      "WR": 47,
+      "cost": 62.0,
+      "missed_tick": 0,
+      "refuse": 47,
+      "wait": 0
+     },
+     "F": {
+      "FP": 0,
+      "ME": 15,
+      "ND": 0,
+      "WR": 0,
+      "cost": 15.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 47
+     },
+     "S": {
+      "FP": 0,
+      "ME": 15,
+      "ND": 0,
+      "WR": 0,
+      "cost": 15.0,
+      "missed_tick": 0,
+      "refuse": 0,
+      "wait": 47
+     },
+     "flips": 47,
+     "flips_true": 47,
+     "n": 120,
+     "truth1_rate": 0.525
+    }
+   },
+   "irreversibility": {
+    "1.0": {
+     "B": 121.5,
+     "BS": 74.5,
+     "Bn": 137.0,
+     "F": 43.75,
+     "S": 90.0
+    },
+    "2.0": {
+     "B": 205.5,
+     "BS": 111.5,
+     "Bn": 240.0,
+     "F": 43.75,
+     "S": 146.0
+    },
+    "3.0": {
+     "B": 289.5,
+     "BS": 148.5,
+     "Bn": 343.0,
+     "F": 43.75,
+     "S": 202.0
+    }
+   },
+   "swap_momentum_labels": {
+    "BS": {
+     "FP": 8,
+     "ME": 26,
+     "ND": 14,
+     "WR": 84,
+     "cost": 121.5,
+     "missed_tick": 0,
+     "refuse": 109,
+     "wait": 33
+    },
+    "S": {
+     "FP": 8,
+     "ME": 26,
+     "ND": 0,
+     "WR": 103,
+     "cost": 137.0,
+     "missed_tick": 0,
+     "refuse": 142,
+     "wait": 0
+    }
+   },
+   "swap_reversion_labels": {
+    "BS": {
+     "FP": 8,
+     "ME": 26,
+     "ND": 39,
+     "WR": 0,
+     "cost": 43.75,
+     "missed_tick": 0,
+     "refuse": 0,
+     "wait": 142
+    },
+    "S": {
+     "FP": 8,
+     "ME": 26,
+     "ND": 39,
+     "WR": 0,
+     "cost": 43.75,
+     "missed_tick": 0,
+     "refuse": 0,
+     "wait": 142
+    }
+   },
+   "truth1": {
+    "B": {
+     "FP": 8,
+     "ME": 26,
+     "ND": 14,
+     "WR": 84,
+     "cost": 121.5,
+     "missed_tick": 0,
+     "refuse": 109,
+     "wait": 33
+    },
+    "BS": {
+     "FP": 8,
+     "ME": 26,
+     "ND": 14,
+     "WR": 37,
+     "cost": 74.5,
+     "missed_tick": 0,
+     "refuse": 62,
+     "wait": 80
+    },
+    "Bn": {
+     "FP": 8,
+     "ME": 26,
+     "ND": 0,
+     "WR": 103,
+     "cost": 137.0,
+     "missed_tick": 0,
+     "refuse": 142,
+     "wait": 0
+    },
+    "F": {
+     "FP": 8,
+     "ME": 26,
+     "ND": 39,
+     "WR": 0,
+     "cost": 43.75,
+     "missed_tick": 0,
+     "refuse": 0,
+     "wait": 142
+    },
+    "S": {
+     "FP": 8,
+     "ME": 26,
+     "ND": 0,
+     "WR": 56,
+     "cost": 90.0,
+     "missed_tick": 0,
+     "refuse": 95,
+     "wait": 47
+    }
+   },
+   "truth15": {
+    "B": {
+     "FP": 11,
+     "ME": 6,
+     "ND": 33,
+     "WR": 8,
+     "cost": 33.25,
+     "missed_tick": 0,
+     "refuse": 109,
+     "wait": 33
+    },
+    "BS": {
+     "FP": 11,
+     "ME": 6,
+     "ND": 80,
+     "WR": 8,
+     "cost": 45.0,
+     "missed_tick": 0,
+     "refuse": 62,
+     "wait": 80
+    },
+    "Bn": {
+     "FP": 11,
+     "ME": 6,
+     "ND": 0,
+     "WR": 8,
+     "cost": 25.0,
+     "missed_tick": 0,
+     "refuse": 142,
+     "wait": 0
+    },
+    "F": {
+     "FP": 11,
+     "ME": 6,
+     "ND": 134,
+     "WR": 0,
+     "cost": 50.5,
+     "missed_tick": 0,
+     "refuse": 0,
+     "wait": 142
+    },
+    "S": {
+     "FP": 11,
+     "ME": 6,
+     "ND": 47,
+     "WR": 8,
+     "cost": 36.75,
+     "missed_tick": 0,
+     "refuse": 95,
+     "wait": 47
+    }
+   },
+   "truth5": {
+    "B": {
+     "FP": 7,
+     "ME": 14,
+     "ND": 22,
+     "WR": 66,
+     "cost": 92.5,
+     "missed_tick": 0,
+     "refuse": 109,
+     "wait": 33
+    },
+    "BS": {
+     "FP": 7,
+     "ME": 14,
+     "ND": 31,
+     "WR": 28,
+     "cost": 56.75,
+     "missed_tick": 0,
+     "refuse": 62,
+     "wait": 80
+    },
+    "Bn": {
+     "FP": 7,
+     "ME": 14,
+     "ND": 0,
+     "WR": 77,
+     "cost": 98.0,
+     "missed_tick": 0,
+     "refuse": 142,
+     "wait": 0
+    },
+    "F": {
+     "FP": 7,
+     "ME": 14,
+     "ND": 65,
+     "WR": 0,
+     "cost": 37.25,
+     "missed_tick": 0,
+     "refuse": 0,
+     "wait": 142
+    },
+    "S": {
+     "FP": 7,
+     "ME": 14,
+     "ND": 9,
+     "WR": 39,
+     "cost": 62.25,
+     "missed_tick": 0,
+     "refuse": 95,
+     "wait": 47
+    }
+   },
+   "weights": {
+    "w_nd=0.03,w_me=0.3": {
+     "B": 41.42,
+     "BS": 27.32,
+     "Bn": 46.7,
+     "F": 16.97,
+     "S": 32.6
+    },
+    "w_nd=0.03,w_me=1.0": {
+     "B": 118.42,
+     "BS": 71.42,
+     "Bn": 137.0,
+     "F": 35.17,
+     "S": 90.0
+    },
+    "w_nd=0.03,w_me=3.0": {
+     "B": 338.42,
+     "BS": 197.42,
+     "Bn": 395.0,
+     "F": 87.17,
+     "S": 254.0
+    },
+    "w_nd=0.1,w_me=0.3": {
+     "B": 42.4,
+     "BS": 28.3,
+     "Bn": 46.7,
+     "F": 19.7,
+     "S": 32.6
+    },
+    "w_nd=0.1,w_me=1.0": {
+     "B": 119.4,
+     "BS": 72.4,
+     "Bn": 137.0,
+     "F": 37.9,
+     "S": 90.0
+    },
+    "w_nd=0.1,w_me=3.0": {
+     "B": 339.4,
+     "BS": 198.4,
+     "Bn": 395.0,
+     "F": 89.9,
+     "S": 254.0
+    },
+    "w_nd=0.25,w_me=0.3": {
+     "B": 44.5,
+     "BS": 30.4,
+     "Bn": 46.7,
+     "F": 25.55,
+     "S": 32.6
+    },
+    "w_nd=0.25,w_me=1.0": {
+     "B": 121.5,
+     "BS": 74.5,
+     "Bn": 137.0,
+     "F": 43.75,
+     "S": 90.0
+    },
+    "w_nd=0.25,w_me=3.0": {
+     "B": 341.5,
+     "BS": 200.5,
+     "Bn": 395.0,
+     "F": 95.75,
+     "S": 254.0
+    },
+    "w_nd=1.0,w_me=0.3": {
+     "B": 55.0,
+     "BS": 40.9,
+     "Bn": 46.7,
+     "F": 54.8,
+     "S": 32.6
+    },
+    "w_nd=1.0,w_me=1.0": {
+     "B": 132.0,
+     "BS": 85.0,
+     "Bn": 137.0,
+     "F": 73.0,
+     "S": 90.0
+    },
+    "w_nd=1.0,w_me=3.0": {
+     "B": 352.0,
+     "BS": 211.0,
+     "Bn": 395.0,
+     "F": 125.0,
+     "S": 254.0
+    }
+   }
+  },
+  "n": {
+   "fresh_originals": 1502,
+   "held_out": 1040
+  },
+  "verdict": {
+   "B": {
+    "HOLDS": false,
+    "c1_heldout_primary": false,
+    "c2_fresh_primary": false,
+    "c3": false,
+    "c3_weight_pairs_won": 0,
+    "c4": false,
+    "c4_wrong_refusal_share": 0.7706422018348624
+   },
+   "BS": {
+    "HOLDS": false,
+    "c1_heldout_primary": false,
+    "c2_fresh_primary": false,
+    "c3": false,
+    "c3_weight_pairs_won": 1,
+    "c4": false,
+    "c4_wrong_refusal_share": 0.5967741935483871
+   },
+   "S": {
+    "HOLDS": false,
+    "c1_heldout_primary": false,
+    "c2_fresh_primary": false,
+    "c3": false,
+    "c3_weight_pairs_won": 1,
+    "c4": false,
+    "c4_wrong_refusal_share": 0.5894736842105263
+   }
+  }
+ },
+ "meta": {
+  "prereg_sha1": "e7b42e69eeb9c07e084b214de8c48b552d72ae4f",
+  "recorded_on": "2026-10-09",
+  "seed": 20261009
+ },
+ "real": {
+  "L_over_bmax_cost_median_rev": 2.112493220731504,
+  "L_over_bmax_roll_median_rev": 0.7604558405688474,
+  "by_interval": {
+   "15m": {
+    "BS_cost_refuse": 14,
+    "BS_roll_refuse": 35,
+    "B_cost_refuse": 15,
+    "B_roll_refuse": 36,
+    "S_refuse": 42,
+    "S_wait": 1,
+    "flips": 43,
+    "rev_class_roll": {
+     "BETWEEN": 4,
+     "BOUNCE_SIZED": 35,
+     "EXCESS": 2,
+     "NOISE": 1
+    },
+    "rev_flip_in_both_halves": 14,
+    "rev_flip_in_no_half": 6,
+    "rev_flip_in_one_half": 22,
+    "rev_noise_compatible": 5,
+    "reversion_flips": 42
+   },
+   "1d": {
+    "BS_cost_refuse": 0,
+    "BS_roll_refuse": 0,
+    "B_cost_refuse": 0,
+    "B_roll_refuse": 0,
+    "S_refuse": 7,
+    "S_wait": 3,
+    "flips": 10,
+    "rev_class_roll": {
+     "BETWEEN": 0,
+     "BOUNCE_SIZED": 0,
+     "EXCESS": 1,
+     "NOISE": 6
+    },
+    "rev_flip_in_both_halves": 0,
+    "rev_flip_in_no_half": 4,
+    "rev_flip_in_one_half": 3,
+    "rev_noise_compatible": 6,
+    "reversion_flips": 7
+   },
+   "1h": {
+    "BS_cost_refuse": 1,
+    "BS_roll_refuse": 1,
+    "B_cost_refuse": 3,
+    "B_roll_refuse": 4,
+    "S_refuse": 9,
+    "S_wait": 7,
+    "flips": 16,
+    "rev_class_roll": {
+     "BETWEEN": 3,
+     "BOUNCE_SIZED": 1,
+     "EXCESS": 3,
+     "NOISE": 2
+    },
+    "rev_flip_in_both_halves": 0,
+    "rev_flip_in_no_half": 3,
+    "rev_flip_in_one_half": 6,
+    "rev_noise_compatible": 2,
+    "reversion_flips": 9
+   },
+   "4h": {
+    "BS_cost_refuse": 2,
+    "BS_roll_refuse": 2,
+    "B_cost_refuse": 3,
+    "B_roll_refuse": 3,
+    "S_refuse": 6,
+    "S_wait": 4,
+    "flips": 10,
+    "rev_class_roll": {
+     "BETWEEN": 0,
+     "BOUNCE_SIZED": 2,
+     "EXCESS": 1,
+     "NOISE": 3
+    },
+    "rev_flip_in_both_halves": 0,
+    "rev_flip_in_no_half": 5,
+    "rev_flip_in_one_half": 1,
+    "rev_noise_compatible": 4,
+    "reversion_flips": 6
+   },
+   "8h": {
+    "BS_cost_refuse": 1,
+    "BS_roll_refuse": 2,
+    "B_cost_refuse": 1,
+    "B_roll_refuse": 2,
+    "S_refuse": 6,
+    "S_wait": 4,
+    "flips": 10,
+    "rev_class_roll": {
+     "BETWEEN": 1,
+     "BOUNCE_SIZED": 2,
+     "EXCESS": 1,
+     "NOISE": 2
+    },
+    "rev_flip_in_both_halves": 0,
+    "rev_flip_in_no_half": 4,
+    "rev_flip_in_one_half": 2,
+    "rev_noise_compatible": 4,
+    "reversion_flips": 6
+   }
+  },
+  "martingale_dca": [
+   {
+    "L": 1.9130958158532758,
+    "L_se": 0.5980829836981798,
+    "bmax_cost": 0.33996699999999996,
+    "bmax_roll": 0.4536485462107921,
+    "flip_halves": 0,
+    "interval": "4h",
+    "symbol": "AMD.US"
+   },
+   {
+    "L": 0.6307789835562998,
+    "L_se": 0.7236748443540475,
+    "bmax_cost": 0.343273,
+    "bmax_roll": 1.3749133857161357,
+    "flip_halves": 0,
+    "interval": "8h",
+    "symbol": "ATEYY.US"
+   },
+   {
+    "L": 0.3085398621837303,
+    "L_se": 0.16277168904931696,
+    "bmax_cost": 0.092568,
+    "bmax_roll": 0.044171929969697626,
+    "flip_halves": 0,
+    "interval": "1d",
+    "symbol": "DE.US"
+   },
+   {
+    "L": 36.84342105988721,
+    "L_se": 13.02503374081974,
+    "bmax_cost": 0.0032,
+    "bmax_roll": 0.9526981623021814,
+    "flip_halves": 1,
+    "interval": "15m",
+    "symbol": "JPYCAD.FOREX"
+   },
+   {
+    "L": 1.0224775096908663,
+    "L_se": 0.6299886402346878,
+    "bmax_cost": 0.13389299999999998,
+    "bmax_roll": 0.2476831893698433,
+    "flip_halves": 1,
+    "interval": "1d",
+    "symbol": "MRAAY.US"
+   },
+   {
+    "L": 41.44379878394725,
+    "L_se": 13.814114807730272,
+    "bmax_cost": 0.0036000000000000003,
+    "bmax_roll": 1.1381537572279279,
+    "flip_halves": 1,
+    "interval": "15m",
+    "symbol": "SEKCHF.FOREX"
+   }
+  ],
+  "n": 89,
+  "reproduced_flips": 89,
+  "reversion_bounce_sized_cost": 18,
+  "reversion_bounce_sized_roll": 40,
+  "reversion_excess_roll": [
+   "AMD.US|martingale_dca|4h",
+   "GEV.US|rsi_reversion|1d",
+   "JPYCAD.FOREX|martingale_dca|15m",
+   "NOKSEK.FOREX|stretch_reversion|1h",
+   "NZDSEK.FOREX|stretch_reversion|1h",
+   "NZDSEK.FOREX|divergence|1h",
+   "QQQ.US|rsi_reversion|8h",
+   "SEKCHF.FOREX|martingale_dca|15m"
+  ],
+  "reversion_flip_both_halves": 14,
+  "reversion_noise_compatible": 21,
+  "reversion_not_bounce_cost": [
+   "1093.HK|log_corridor|15m",
+   "ADM.US|rsi_reversion|4h",
+   "AMD.US|martingale_dca|4h",
+   "ATEYY.US|martingale_dca|8h",
+   "AUDSGD.FOREX|stretch_reversion|1h",
+   "AUDSGD.FOREX|divergence|1h",
+   "CHRW.US|rsi_reversion|1d",
+   "CLS.TO|stretch_reversion|4h",
+   "CSU.TO|stoch_rsi|8h",
+   "DE.US|stoch_rsi|4h",
+   "DE.US|stretch_reversion|1d",
+   "DE.US|martingale_dca|1d",
+   "EURZAR.FOREX|stretch_reversion|15m",
+   "EURZAR.FOREX|divergence|15m",
+   "FSLR.US|rsi_reversion|15m",
+   "GEV.US|divergence|1h",
+   "GEV.US|rsi_reversion|1d",
+   "GMAB.CO|stretch_reversion|15m",
+   "GMAB.CO|stoch_rsi|15m",
+   "GMAB.CO|divergence|15m",
+   "ISDE.LSE|stretch_reversion|15m",
+   "ISDE.LSE|log_corridor|15m",
+   "ISDE.LSE|divergence|15m",
+   "ISDE.LSE|stoch_rsi|8h",
+   "ISDE.LSE|rsi_reversion|1d",
+   "JPYCAD.FOREX|rsi_reversion|15m",
+   "JPYCAD.FOREX|stoch_rsi|15m",
+   "JPYCAD.FOREX|divergence|15m",
+   "JPYCAD.FOREX|martingale_dca|15m",
+   "KO.US|divergence|1d",
+   "MRAAY.US|martingale_dca|1d",
+   "MXNZAR.FOREX|stretch_reversion|15m",
+   "NOKSEK.FOREX|log_corridor|15m",
+   "NOKSEK.FOREX|stretch_reversion|1h",
+   "NOKSEK.FOREX|divergence|1h",
+   "NOVO-B.CO|stretch_reversion|15m",
+   "NOVO-B.CO|stoch_rsi|15m",
+   "NOVO-B.CO|divergence|15m",
+   "NZDSEK.FOREX|stretch_reversion|1h",
+   "NZDSEK.FOREX|divergence|1h",
+   "QQQ.US|rsi_reversion|8h",
+   "RIO.AU|log_corridor|1h",
+   "SDVKY.US|stoch_rsi|8h",
+   "SEKCHF.FOREX|stretch_reversion|15m",
+   "SEKCHF.FOREX|rsi_reversion|15m",
+   "SEKCHF.FOREX|stoch_rsi|15m",
+   "SEKCHF.FOREX|divergence|15m",
+   "SEKCHF.FOREX|martingale_dca|15m",
+   "ZAREUR.FOREX|stretch_reversion|15m",
+   "ZAREUR.FOREX|rsi_reversion|15m",
+   "ZAREUR.FOREX|stoch_rsi|15m",
+   "ZAREUR.FOREX|divergence|15m"
+  ],
+  "reversion_total": 70
+ }
+}
