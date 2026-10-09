@@ -44,7 +44,39 @@ REPO = pathlib.Path(__file__).resolve().parents[2]
 REVISION_WINDOW = 30
 
 #: research series per registry instrument, where they differ.
-SERIES_SPEC = {"ISUS": {"symbol": "SPY.US", "field": "adjusted_close"}}
+#:
+#: `F57 ISUS-RESEARCH-PROXY` (fault CL-164, 2026-10-09). The entry was
+#: R1-blank from commit `f5b446f` (2026-08-30) to this date. Its keys now say
+#: what it is and what it is not; only `symbol` and `field` are read by a
+#: fetch (`market_data.get_daily` reads `symbol`, `source`, `field`), so the
+#: added keys move no series and no score.
+#:
+#: * `role` — "research_object": SPY.US is the series BH-ISUS-001 was JUDGED
+#:   on ("buy and hold the S&P 500", S&P 1993-2026, addendum 130), so T0's
+#:   question (does the rule compute) is asked of the object that passed.
+#: * `trade_route` — the series of the instrument the account would HOLD:
+#:   ISUS.LSE, priced in GBX, distributing twice a year (so adjusted_close,
+#:   measured: the close-only cache drifts 1.2%/yr below it since 2016).
+#:   `account_currency` GBP — basis: the cost registry's ISUS/ibkr v2
+#:   schedule (a GBP 1.00 per-order minimum) and the GBP fill of 2026-08-05.
+#: * `basis` — R1, in the same breath as the symbol.
+#:
+#: How far the research object and the trade route differ is MEASURED by
+#: `adaptive_apex/testing/proxy_fidelity.py` (shadow, every tester cycle);
+#: which one T1 scores on is ruling R-F57-1, HALT class 7, not decided here.
+SERIES_SPEC = {"ISUS": {
+    "symbol": "SPY.US", "field": "adjusted_close", "currency": "USD",
+    "role": "research_object",
+    "trade_route": {"symbol": "ISUS.LSE", "field": "adjusted_close",
+                    "currency": "GBX", "account_currency": "GBP"},
+    "basis": ("chosen 2026-08-30 with no stated basis (commit f5b446f, "
+              "addendum 145); the basis it can have is that BH-ISUS-001 was "
+              "judged on SPY.US (addendum 130). Not a faithful stand-in for "
+              "the held instrument: weekly 2016-2026, ISUS.LSE adjusted vs "
+              "SPY.US in GBP corr 0.82, beta 0.78, tracking error 9.4%/yr; "
+              "in USD corr 0.70 - derived from data, research/"
+              "R-F57-isus-research-proxy.md"),
+}}
 
 
 def research_symbol(instrument: str) -> tuple:
@@ -65,6 +97,26 @@ def research_symbol(instrument: str) -> tuple:
     if spec:
         return spec["symbol"], True
     return instrument, False
+
+
+def trade_route(instrument: str) -> Optional[dict]:
+    """The series of the instrument the account would HOLD, where the
+    declaration substitutes a research object for it; None otherwise.
+
+    `F57` (fault CL-164, 2026-10-09). The one reader of `trade_route` beside
+    the declaration, as `research_symbol` is for `symbol`. Returns a copy
+    carrying the research object's symbol and currency too, so a caller
+    comparing the two holds both from one read. An undeclared instrument IS
+    its own trade route and needs no comparison, so it returns None rather
+    than an identity pair that would read as a measured perfect fit."""
+    spec = SERIES_SPEC.get(instrument)
+    if not spec or not spec.get("trade_route"):
+        return None
+    out = dict(spec["trade_route"])
+    out["research_symbol"] = spec["symbol"]
+    out["research_field"] = spec.get("field")
+    out["research_currency"] = spec.get("currency")
+    return out
 
 
 class ParityDefect(Exception):

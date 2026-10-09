@@ -319,6 +319,18 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
         row["lesson_resolution"] = append_resolutions(str(REPO), on)
     except Exception as exc:                                   # noqa: BLE001
         row["lesson_resolution"] = {"error": str(exc)[:200]}
+    # F57 (2026-10-09, fault CL-164): proxy fidelity, SHADOW. Each declared
+    # research proxy is replayed through the real paper engine beside its
+    # trade route and written to `data/tester/proxy_fidelity.jsonl`; nothing
+    # reads that store to decide (ruling R-F57-1 holds the scoring series).
+    # The trade route is fetched at most once per cycle day. Guarded: the
+    # shadow never breaks the cycle, and a failure rides on the row.
+    try:
+        from scripts.measure_proxy_fidelity import measure_registry
+        row["proxy_fidelity"] = measure_registry(on)
+    except Exception as exc:                                   # noqa: BLE001
+        row["proxy_fidelity"] = {"error": f"{type(exc).__name__}: "
+                                          f"{str(exc)[:200]}"}
     # F14: stamped before the row is written, so a stamp failure can be
     # carried ON the row rather than discovered nowhere.
     if recorded_at:
