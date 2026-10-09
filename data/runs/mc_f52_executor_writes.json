@@ -1,0 +1,86 @@
+{
+ "seed": 20261008,
+ "plants": {
+  "plant_single_shot": false,
+  "plant_no_journal": false,
+  "plant_no_sweep": false,
+  "plant_cry_wolf": false
+ },
+ "A_head_git": {
+  "writes": 1861,
+  "lost": 6,
+  "retries": 0
+ },
+ "B_durable_git": {
+  "writes": 1843,
+  "lost": 0,
+  "retries": 0
+ },
+ "B2_durable_brief_pyopen": {
+  "writes": 1409,
+  "lost": 0,
+  "retries": 562
+ },
+ "C_durable_real_reader": {
+  "writes": 1826,
+  "lost": 0,
+  "retries": 0
+ },
+ "H_foreign_full_duty": {
+  "polls": 19,
+  "poll_errors": 0,
+  "write_refused": 19,
+  "named": true
+ },
+ "D_held_forever": {
+  "wall_s": 0.316,
+  "error": "replace refused after 7 attempt(s): PermissionError [WinError 32] The process cannot access the file because it is being used by another process.: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\mcf52h-ecan5swf\\\\hb.json.tmp' -> 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\mcf52h-ecan5swf\\\\hb.json'"
+ },
+ "E_rewind": {
+  "first": "verified",
+  "executions": 1,
+  "second_poll": [
+   [
+    "run-inp-f52-1",
+    "failed"
+   ]
+  ],
+  "faults": [
+   "store_rewound"
+  ],
+  "errors": [
+   null,
+   null
+  ]
+ },
+ "F_strand_before_spawn": {
+  "state": "failed",
+  "detail": "executor fault before the runner started \u2014 it never ran: PermissionError [WinError 5] Access is denied: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\mcf52x-g19hyia_\\\\data\\\\runs\\\\runs.jsonl'",
+  "executions": 0
+ },
+ "F_strand_after_result": {
+  "state": "failed",
+  "detail": "executor fault after the runner started \u2014 outcome unknown: PermissionError [WinError 5] Access is denied: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\mcf52x-_o9dzfgs\\\\data\\\\runs\\\\runs.jsonl'",
+  "executions": 1
+ },
+ "G_escalation": {
+  "exhausted": 1,
+  "recovered": 0,
+  "poll_error_x1": 0,
+  "poll_error_x3": 1
+ },
+ "invariants": {
+  "I1": true,
+  "I2": true,
+  "I2b": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true,
+  "I7": true,
+  "I8": true
+ },
+ "verdict": "GREEN",
+ "plants_run": 0,
+ "elapsed_s": 62.1
+}

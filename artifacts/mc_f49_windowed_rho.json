@@ -1,0 +1,1230 @@
+{
+ "gate": "mc_f49_windowed_rho",
+ "green_failures": [],
+ "per_seed_form": [
+  {
+   "I2": {
+    "fire": 32,
+    "ok": true,
+    "ratio_of_sums_fire": 57,
+    "shock_days": 58
+   },
+   "P2": {
+    "fire": 57,
+    "ok": false,
+    "ratio_of_sums_fire": 57,
+    "shock_days": 58
+   },
+   "seed": 7
+  },
+  {
+   "I2": {
+    "fire": 50,
+    "ok": true,
+    "ratio_of_sums_fire": 72,
+    "shock_days": 78
+   },
+   "P2": {
+    "fire": 72,
+    "ok": false,
+    "ratio_of_sums_fire": 72,
+    "shock_days": 78
+   },
+   "seed": 11
+  },
+  {
+   "I2": {
+    "fire": 28,
+    "ok": true,
+    "ratio_of_sums_fire": 50,
+    "shock_days": 57
+   },
+   "P2": {
+    "fire": 50,
+    "ok": false,
+    "ratio_of_sums_fire": 50,
+    "shock_days": 57
+   },
+   "seed": 3233728240
+  }
+ ],
+ "per_world": [
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.333,
+     "same_day": 0.204
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 7000,
+   "variant": "base"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.327,
+     "same_day": 0.21
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 7001,
+   "variant": "idio_const"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.391,
+     "same_day": 0.245
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 7002,
+   "variant": "shock6"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.137,
+     "same_day": 0.079
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 7003,
+   "variant": "narrow_gap"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.411,
+     "same_day": 0.27
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 7004,
+   "variant": "short_states"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.38,
+     "same_day": 0.211
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 7005,
+   "variant": "thin"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.448,
+     "same_day": 0.268
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 7006,
+   "variant": "dispersion_days"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.531,
+     "same_day": 0.229
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 7007,
+   "variant": "no_shocks"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.496,
+     "same_day": 0.268
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 11000,
+   "variant": "base"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.306,
+     "same_day": 0.169
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 11001,
+   "variant": "idio_const"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.353,
+     "same_day": 0.232
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 11002,
+   "variant": "shock6"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.132,
+     "same_day": 0.088
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 11003,
+   "variant": "narrow_gap"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.475,
+     "same_day": 0.214
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 11004,
+   "variant": "short_states"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.443,
+     "same_day": 0.274
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 11005,
+   "variant": "thin"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.466,
+     "same_day": 0.242
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 11006,
+   "variant": "dispersion_days"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.533,
+     "same_day": 0.278
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 11007,
+   "variant": "no_shocks"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.424,
+     "same_day": 0.246
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 3233728240000,
+   "variant": "base"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.255,
+     "same_day": 0.18
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 3233728240001,
+   "variant": "idio_const"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.531,
+     "same_day": 0.275
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 3233728240002,
+   "variant": "shock6"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.134,
+     "same_day": 0.107
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 3233728240003,
+   "variant": "narrow_gap"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.271,
+     "same_day": 0.214
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 3233728240004,
+   "variant": "short_states"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.475,
+     "same_day": 0.283
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 3233728240005,
+   "variant": "thin"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.476,
+     "same_day": 0.223
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 3233728240006,
+   "variant": "dispersion_days"
+  },
+  {
+   "healthy": {
+    "I1": {
+     "ok": true,
+     "power": 0.54,
+     "same_day": 0.214
+    },
+    "I3": {
+     "ok": true,
+     "refused": false
+    },
+    "I4": {
+     "ok": true,
+     "rows": 2996
+    },
+    "I5": {
+     "moved": 0,
+     "newest_day_emittable": true,
+     "ok": true
+    },
+    "I6": {
+     "i1_refused": true,
+     "ok": true,
+     "skipped": 0
+    },
+    "I7": {
+     "ok": true,
+     "target": "<tmp>/redirect/panel_i2.json"
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 3233728240007,
+   "variant": "no_shocks"
+  }
+ ],
+ "plants_not_red": [],
+ "plants_red": 147,
+ "plants_run": 147,
+ "real_data_record": {
+  "PANEL-I1": {
+   "flips_held_out": {
+    "blips": 58,
+    "dislocation": 42,
+    "dislocation_share": 0.0175,
+    "total": 169
+   },
+   "held_out_rows": 1603,
+   "named_events": {
+    "2011-08-08": {
+     "first_four_days": [
+      1.0,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "lag_to_half": 0
+    },
+    "2015-08-24": {
+     "first_four_days": [
+      1.0,
+      0.7,
+      1.0,
+      0.88
+     ],
+     "lag_to_half": 0
+    },
+    "2018-02-05": {
+     "first_four_days": [
+      1.0,
+      0.39,
+      0.0,
+      1.0
+     ],
+     "lag_to_half": 0
+    },
+    "2018-12-24": {
+     "first_four_days": [
+      1.0,
+      1.0,
+      0.57,
+      0.0
+     ],
+     "lag_to_half": 0
+    },
+    "2020-03-09": {
+     "first_four_days": [
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "lag_to_half": 0
+    },
+    "2024-08-05": {
+     "first_four_days": [
+      1.0,
+      0.09,
+      0.0,
+      0.52
+     ],
+     "lag_to_half": 0
+    },
+    "2025-04-04": {
+     "first_four_days": [
+      1.0,
+      0.0,
+      0.84,
+      0.99
+     ],
+     "lag_to_half": 0
+    }
+   },
+   "rho_proxy_lag1_held_out": 0.122
+  },
+  "PANEL-I2": {
+   "flips_held_out": {
+    "blips": 44,
+    "dislocation": 18,
+    "dislocation_share": 0.0175,
+    "total": 146
+   },
+   "held_out_rows": 1603,
+   "named_events": {
+    "2011-08-08": {
+     "first_four_days": [
+      1.0,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "lag_to_half": 0
+    },
+    "2015-08-24": {
+     "first_four_days": [
+      1.0,
+      1.0,
+      1.0,
+      0.89
+     ],
+     "lag_to_half": 0
+    },
+    "2018-02-05": {
+     "first_four_days": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "lag_to_half": 0
+    },
+    "2018-12-24": {
+     "first_four_days": [
+      0.97,
+      1.0,
+      1.0,
+      0.99
+     ],
+     "lag_to_half": 0
+    },
+    "2020-03-09": {
+     "first_four_days": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "lag_to_half": 0
+    },
+    "2024-08-05": {
+     "first_four_days": [
+      0.28,
+      0.57,
+      0.59,
+      0.54
+     ],
+     "lag_to_half": 1
+    },
+    "2025-04-04": {
+     "first_four_days": [
+      0.92,
+      0.81,
+      0.98,
+      0.99
+     ],
+     "lag_to_half": 0
+    }
+   },
+   "rho_proxy_lag1_held_out": 0.893
+  },
+  "built_through": "2026-10-07",
+  "fit_span_end": "2020-05-13",
+  "i1_rows": 3958,
+  "i2_rows": 3954,
+  "recorded_calls": {
+   "bars_compared": 1303,
+   "declared_regime_changed_under_i2": 18,
+   "i2_flips_same_bars": {
+    "blips": 37,
+    "dislocation": 14,
+    "dislocation_share": 0.0169,
+    "total": 124
+   },
+   "log_rows_i1_cross2": 1303,
+   "recompute_reproduces_record": "1303 of 1303",
+   "recorded_flips": {
+    "blips": 44,
+    "dislocation": 28,
+    "dislocation_share": 0.0153,
+    "total": 137
+   },
+   "transitions": {
+    "HIGH_VOLATILITY_DISLOCATION -> RISK_OFF_TREND": 7,
+    "RISK_OFF_TREND -> HIGH_VOLATILITY_DISLOCATION": 9,
+    "RISK_OFF_TREND -> RISK_ON_TREND": 1,
+    "RISK_ON_TREND -> RISK_OFF_TREND": 1
+   }
+  },
+  "rho_window": 5
+ },
+ "seeds": {
+  "fixed": [
+   7,
+   11
+  ],
+  "fresh_from": "2026-10-08"
+ },
+ "verdict": "GREEN",
+ "worlds": 24
+}
