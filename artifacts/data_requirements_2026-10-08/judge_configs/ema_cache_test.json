@@ -1,0 +1,23 @@
+{
+ "symbols": 30,
+ "families": [
+  "macd {'fast': 12, 'slow': 26, 'signal': 9}",
+  "macd {'fast': 12, 'slow': 26, 'signal': 5}",
+  "macd {'fast': 5, 'slow': 35, 'signal': 9}",
+  "macd {'fast': 5, 'slow': 35, 'signal': 5}",
+  "ma_crossover {'fast': 10, 'slow': 30, 'mode': 'ema'}",
+  "ma_crossover {'fast': 20, 'slow': 50, 'mode': 'ema'}",
+  "ma_crossover {'fast': 50, 'slow': 200, 'mode': 'ema'}",
+  "ma_crossover {'fast': 9, 'slow': 21, 'mode': 'ema'}"
+ ],
+ "calls": 45044064,
+ "stale": 0,
+ "stale_by_interval": {
+  "1d": 0,
+  "4h": 0,
+  "1h": 0
+ },
+ "examples": [],
+ "cache_entries_end": 3698,
+ "cache_source": "key = (id(s), n)\n    got = cache.get(key)\n    if got is None or len(got) <= i:\n        vals = [None] * len(s)\n        if len(s) >= n:\n            sma = sum(v for _, v in s[:n]) / n\n            vals[n - 1] = sma\n            a = 2.0 / (n + 1.0)\n            for j in range(n, len(s)):\n                vals[j] = a * s[j][1] + (1 - a) * vals[j - 1]\n        cache[key] = vals\n        got = vals\n    return got[i] if i < len(got) else None"
+}

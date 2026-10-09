@@ -1,0 +1,632 @@
+{
+ "as_of": "2026-10-09",
+ "seed": 20261009,
+ "paths": 5000,
+ "fetched_on": "2026-10-08",
+ "cells": {
+  "AMD.US breakout": {
+   "first_read_batch": "BG-S-BG-0835",
+   "first_read_run_on": "2026-08-28",
+   "candidate": {
+    "N": 20,
+    "M": 10
+   },
+   "dev_n": 6720,
+   "holdout_start": "2017-09-29",
+   "dated_rows_at_first_read": 8960,
+   "bars_at_first_read": 9232,
+   "split_reproduction": {
+    "recorded_dev_n": 6720,
+    "ours": 6720,
+    "recorded_bars": 9233,
+    "ours_bars": 9233,
+    "match": true
+   },
+   "fill_fallback_legs_after_ohlcv_end": 1,
+   "overnight_gaps_guarded": 0,
+   "ohlcv_last_date": "2026-09-01"
+  },
+  "AMD.US ma_cross": {
+   "first_read_batch": "BG-S-BG-0836",
+   "first_read_run_on": "2026-08-28",
+   "candidate": {
+    "N": 200
+   },
+   "dev_n": 6720,
+   "holdout_start": "2017-09-29",
+   "dated_rows_at_first_read": 8960,
+   "bars_at_first_read": 9232,
+   "split_reproduction": {
+    "recorded_dev_n": 6721,
+    "ours": 6721,
+    "recorded_bars": 9234,
+    "ours_bars": 9234,
+    "match": true
+   },
+   "fill_fallback_legs_after_ohlcv_end": 0,
+   "overnight_gaps_guarded": 0,
+   "ohlcv_last_date": "2026-09-01"
+  },
+  "CHRW.US rsi_reversion": {
+   "first_read_batch": "BG-S-BG-11265",
+   "first_read_run_on": "2026-09-18",
+   "candidate": {
+    "n": 14,
+    "lower": 30,
+    "upper": 70
+   },
+   "dev_n": 5253,
+   "holdout_start": "2019-10-01",
+   "dated_rows_at_first_read": 7004,
+   "bars_at_first_read": 7276,
+   "split_reproduction": {
+    "recorded_dev_n": 5253,
+    "ours": 5253,
+    "recorded_bars": 7276,
+    "ours_bars": 7276,
+    "match": true
+   },
+   "fill_fallback_legs_after_ohlcv_end": 1,
+   "overnight_gaps_guarded": 0,
+   "ohlcv_last_date": "2026-09-21"
+  },
+  "AIQUY.US divergence": {
+   "first_read_batch": "BG-S-BG-10696",
+   "first_read_run_on": "2026-09-17",
+   "candidate": {
+    "N": 20,
+    "vol_window": 21
+   },
+   "dev_n": 4545,
+   "holdout_start": "2020-09-03",
+   "dated_rows_at_first_read": 6060,
+   "bars_at_first_read": 6332,
+   "split_reproduction": {
+    "recorded_dev_n": 4545,
+    "ours": 4545,
+    "recorded_bars": 6332,
+    "ours_bars": 6332,
+    "match": true
+   },
+   "fill_fallback_legs_after_ohlcv_end": 0,
+   "overnight_gaps_guarded": 0,
+   "ohlcv_last_date": "2026-09-21"
+  },
+  "CHFZAR.FOREX stretch_reversion": {
+   "first_read_batch": "BG-S-BG-7685",
+   "first_read_run_on": "2026-09-09",
+   "candidate": {
+    "N": 20,
+    "k": 2.0
+   },
+   "dev_n": 4524,
+   "holdout_start": "2021-03-26",
+   "dated_rows_at_first_read": 6032,
+   "bars_at_first_read": 6304,
+   "split_reproduction": {
+    "recorded_dev_n": 4539,
+    "ours": 4539,
+    "recorded_bars": 6325,
+    "ours_bars": 6325,
+    "match": true
+   },
+   "fill_fallback_legs_after_ohlcv_end": 3,
+   "overnight_gaps_guarded": 0,
+   "ohlcv_last_date": "2026-09-11"
+  },
+  "CHFSGD.FOREX stretch_reversion": {
+   "first_read_batch": "BG-S-BG-7669",
+   "first_read_run_on": "2026-09-09",
+   "candidate": {
+    "N": 20,
+    "k": 2.0
+   },
+   "dev_n": 5287,
+   "holdout_start": "2020-04-03",
+   "dated_rows_at_first_read": 7050,
+   "bars_at_first_read": 7322,
+   "split_reproduction": {
+    "recorded_dev_n": 5287,
+    "ours": 5287,
+    "recorded_bars": 7322,
+    "ours_bars": 7322,
+    "match": true
+   },
+   "fill_fallback_legs_after_ohlcv_end": 0,
+   "overnight_gaps_guarded": 0,
+   "ohlcv_last_date": "2026-09-11"
+  },
+  "ATEYY.US macd": {
+   "first_read_batch": "BG-S-BG-10924",
+   "first_read_run_on": "2026-09-17",
+   "candidate": {
+    "fast": 12,
+    "slow": 26,
+    "signal": 9
+   },
+   "dev_n": 4513,
+   "holdout_start": "2020-09-21",
+   "dated_rows_at_first_read": 6018,
+   "bars_at_first_read": 6290,
+   "split_reproduction": {
+    "recorded_dev_n": 4513,
+    "ours": 4513,
+    "recorded_bars": 6290,
+    "ours_bars": 6290,
+    "match": true
+   },
+   "fill_fallback_legs_after_ohlcv_end": 1,
+   "overnight_gaps_guarded": 0,
+   "ohlcv_last_date": "2026-09-21"
+  }
+ },
+ "fx_dating_check": {
+  "CHFZAR.FOREX": {
+   "compared_days": 1612,
+   "match_same_date": 220,
+   "match_previous_date": 907
+  },
+  "CHFSGD.FOREX": {
+   "compared_days": 1615,
+   "match_same_date": 436,
+   "match_previous_date": 1511
+  }
+ },
+ "vol_ann": {
+  "AIQUY.US": 0.22205624915841393,
+  "AMD.US": 0.5703383633135283,
+  "ATEYY.US": 0.49966166637397796,
+  "CHFSGD.FOREX": 0.05814031142854991,
+  "CHFZAR.FOREX": 0.14308493336659836,
+  "CHRW.US": 0.3005205519290773
+ },
+ "worst_day": {
+  "AIQUY.US": 0.1473010064043916,
+  "AMD.US": 0.37930463576158946,
+  "ATEYY.US": 0.1371126873233427,
+  "CHFSGD.FOREX": 0.0866822733775523,
+  "CHFZAR.FOREX": 0.07986832221289386,
+  "CHRW.US": 0.1564250932132598
+ },
+ "stress_days": 126,
+ "bm_mdd_q95_1y": 2.164682065199864,
+ "kelly_fstar_dev_deflated": {
+  "AMD.US breakout": 1.11351456709642,
+  "AMD.US ma_cross": 0.819068244168434,
+  "CHRW.US rsi_reversion": 2.705368901838316,
+  "AIQUY.US divergence": 2.788943767705536,
+  "CHFZAR.FOREX stretch_reversion": 5.77570235899208,
+  "CHFSGD.FOREX stretch_reversion": 4.3611290252921,
+  "ATEYY.US macd": 1.0995942514236732
+ },
+ "sizing": {
+  "0.1": {
+   "weights_gbp": {
+    "AMD.US breakout": 225.0,
+    "AMD.US ma_cross": 225.0,
+    "CHRW.US rsi_reversion": 565.0,
+    "AIQUY.US divergence": 716.0,
+    "CHFZAR.FOREX stretch_reversion": 1427.0,
+    "CHFSGD.FOREX stretch_reversion": 0.0,
+    "ATEYY.US macd": 0.0
+   },
+   "gross_if_all_open": 0.31568087937527073,
+   "binding": "vol budget",
+   "kelly_cap_fraction": 0.06795057279444064,
+   "kelly_capped": []
+  },
+  "0.15": {
+   "weights_gbp": {
+    "AMD.US breakout": 337.0,
+    "AMD.US ma_cross": 337.0,
+    "CHRW.US rsi_reversion": 847.0,
+    "AIQUY.US divergence": 1074.0,
+    "CHFZAR.FOREX stretch_reversion": 2140.0,
+    "CHFSGD.FOREX stretch_reversion": 0.0,
+    "ATEYY.US macd": 0.0
+   },
+   "gross_if_all_open": 0.47352131906290607,
+   "binding": "vol budget",
+   "kelly_cap_fraction": 0.10291703797388604,
+   "kelly_capped": []
+  },
+  "0.2": {
+   "weights_gbp": {
+    "AMD.US breakout": 449.0,
+    "AMD.US ma_cross": 449.0,
+    "CHRW.US rsi_reversion": 1130.0,
+    "AIQUY.US divergence": 1432.0,
+    "CHFZAR.FOREX stretch_reversion": 2853.0,
+    "CHFSGD.FOREX stretch_reversion": 0.0,
+    "ATEYY.US macd": 0.0
+   },
+   "gross_if_all_open": 0.6313617587505415,
+   "binding": "vol budget",
+   "kelly_cap_fraction": 0.1386468838532139,
+   "kelly_capped": []
+  },
+  "0.25": {
+   "weights_gbp": {
+    "AMD.US breakout": 562.0,
+    "AMD.US ma_cross": 562.0,
+    "CHRW.US rsi_reversion": 1412.0,
+    "AIQUY.US divergence": 1790.0,
+    "CHFZAR.FOREX stretch_reversion": 3566.0,
+    "CHFSGD.FOREX stretch_reversion": 0.0,
+    "ATEYY.US macd": 0.0
+   },
+   "gross_if_all_open": 0.7892021984381768,
+   "binding": "vol budget",
+   "kelly_cap_fraction": 0.17523348693517293,
+   "kelly_capped": []
+  },
+  "0.3": {
+   "weights_gbp": {
+    "AMD.US breakout": 674.0,
+    "AMD.US ma_cross": 674.0,
+    "CHRW.US rsi_reversion": 1695.0,
+    "AIQUY.US divergence": 2148.0,
+    "CHFZAR.FOREX stretch_reversion": 4280.0,
+    "CHFSGD.FOREX stretch_reversion": 0.0,
+    "ATEYY.US macd": 0.0
+   },
+   "gross_if_all_open": 0.9470426381258121,
+   "binding": "vol budget",
+   "kelly_cap_fraction": 0.21278736191571074,
+   "kelly_capped": []
+  },
+  "0.4": {
+   "weights_gbp": {
+    "AMD.US breakout": 712.0,
+    "AMD.US ma_cross": 712.0,
+    "CHRW.US rsi_reversion": 1790.0,
+    "AIQUY.US divergence": 2268.0,
+    "CHFZAR.FOREX stretch_reversion": 4519.0,
+    "CHFSGD.FOREX stretch_reversion": 0.0,
+    "ATEYY.US macd": 0.0
+   },
+   "gross_if_all_open": 1.0,
+   "binding": "gross <= 1 (no leverage)",
+   "kelly_cap_fraction": 0.25,
+   "kelly_capped": []
+  },
+  "0.5": {
+   "weights_gbp": {
+    "AMD.US breakout": 712.0,
+    "AMD.US ma_cross": 712.0,
+    "CHRW.US rsi_reversion": 1790.0,
+    "AIQUY.US divergence": 2268.0,
+    "CHFZAR.FOREX stretch_reversion": 4519.0,
+    "CHFSGD.FOREX stretch_reversion": 0.0,
+    "ATEYY.US macd": 0.0
+   },
+   "gross_if_all_open": 0.9999999999999999,
+   "binding": "gross <= 1 (no leverage)",
+   "kelly_cap_fraction": 0.25,
+   "kelly_capped": []
+  }
+ },
+ "strategy_stats": {
+  "AMD.US breakout": {
+   "holdout": {
+    "window": [
+     "2017-09-29",
+     "2026-10-08"
+    ],
+    "bars": 2268,
+    "closed_trades": 45,
+    "open_trade_at_end": true,
+    "win_rate": 0.5777777777777777,
+    "avg_win": 0.20237062179306384,
+    "avg_loss": -0.07998488795895091,
+    "best_trade": 0.9877907852541296,
+    "worst_trade": -0.18104828692970407,
+    "net_sharpe_ann": 1.0327647183968074,
+    "net_mean_ann": 0.38636701165272713,
+    "time_in_market": 0.43562610229276894,
+    "cost_rt_bps_at_size": 9.231264649621114,
+    "notional_gbp_for_cost": 674.1042011601954,
+    "instrument_buy_hold_ann": 0.5382404057373433
+   },
+   "full_history": {
+    "window": [
+     "1991-01-03",
+     "2026-10-08"
+    ],
+    "bars": 9006,
+    "closed_trades": 186,
+    "open_trade_at_end": true,
+    "win_rate": 0.45161290322580644,
+    "avg_win": 0.2251596546891149,
+    "avg_loss": -0.08398217058365154,
+    "best_trade": 0.9877907852541296,
+    "worst_trade": -0.2878160469032085,
+    "net_sharpe_ann": 0.6953881735197813,
+    "net_mean_ann": 0.2619437291385436,
+    "time_in_market": 0.41461248056850986,
+    "cost_rt_bps_at_size": 11.000857614666607,
+    "notional_gbp_for_cost": 674.1042011601954,
+    "instrument_buy_hold_ann": 0.16673511554898668
+   }
+  },
+  "AMD.US ma_cross": {
+   "holdout": {
+    "window": [
+     "2017-09-29",
+     "2026-10-08"
+    ],
+    "bars": 2268,
+    "closed_trades": 31,
+    "open_trade_at_end": true,
+    "win_rate": 0.2903225806451613,
+    "avg_win": 0.4185989374356868,
+    "avg_loss": -0.04197471883301769,
+    "best_trade": 2.4308059093563257,
+    "worst_trade": -0.12236722733017809,
+    "net_sharpe_ann": 0.9292522914156237,
+    "net_mean_ann": 0.44832670054549006,
+    "time_in_market": 0.7208994708994709,
+    "cost_rt_bps_at_size": 9.231264649621114,
+    "notional_gbp_for_cost": 674.1042011601954,
+    "instrument_buy_hold_ann": 0.5382404057373433
+   },
+   "full_history": {
+    "window": [
+     "1991-01-03",
+     "2026-10-08"
+    ],
+    "bars": 9006,
+    "closed_trades": 112,
+    "open_trade_at_end": true,
+    "win_rate": 0.23214285714285715,
+    "avg_win": 0.6150307768604336,
+    "avg_loss": -0.05320407139770581,
+    "best_trade": 4.764700149265331,
+    "worst_trade": -0.27787502731634606,
+    "net_sharpe_ann": 0.6043023324638912,
+    "net_mean_ann": 0.2615905678150721,
+    "time_in_market": 0.5574061736620031,
+    "cost_rt_bps_at_size": 11.000857614666607,
+    "notional_gbp_for_cost": 674.1042011601954,
+    "instrument_buy_hold_ann": 0.16673511554898668
+   }
+  },
+  "CHRW.US rsi_reversion": {
+   "holdout": {
+    "window": [
+     "2019-10-01",
+     "2026-10-08"
+    ],
+    "bars": 1765,
+    "closed_trades": 22,
+    "open_trade_at_end": true,
+    "win_rate": 0.8636363636363636,
+    "avg_win": 0.07621214344193948,
+    "avg_loss": -0.06785299259488653,
+    "best_trade": 0.19335556365211712,
+    "worst_trade": -0.08291950071757664,
+    "net_sharpe_ann": 0.9215525529984736,
+    "net_mean_ann": 0.19456014590966206,
+    "time_in_market": 0.4424929178470255,
+    "cost_rt_bps_at_size": 4.730789139046934,
+    "notional_gbp_for_cost": 1694.906847986623,
+    "instrument_buy_hold_ann": 0.10037233908646259
+   },
+   "full_history": {
+    "window": [
+     "1998-10-19",
+     "2026-10-08"
+    ],
+    "bars": 7036,
+    "closed_trades": 86,
+    "open_trade_at_end": true,
+    "win_rate": 0.8372093023255814,
+    "avg_win": 0.07880805253849582,
+    "avg_loss": -0.05926426122268941,
+    "best_trade": 0.24035105523604136,
+    "worst_trade": -0.1638748804506352,
+    "net_sharpe_ann": 0.8645313262493494,
+    "net_mean_ann": 0.18664169245684573,
+    "time_in_market": 0.4161455372370665,
+    "cost_rt_bps_at_size": 4.704676922121913,
+    "notional_gbp_for_cost": 1694.906847986623,
+    "instrument_buy_hold_ann": 0.14954868272298105
+   }
+  },
+  "AIQUY.US divergence": {
+   "holdout": {
+    "window": [
+     "2020-09-03",
+     "2026-10-08"
+    ],
+    "bars": 1530,
+    "closed_trades": 25,
+    "open_trade_at_end": false,
+    "win_rate": 0.72,
+    "avg_win": 0.03124224094260945,
+    "avg_loss": -0.01739287893013856,
+    "best_trade": 0.09110556328615045,
+    "worst_trade": -0.046053939052693005,
+    "net_sharpe_ann": 0.8347544541226061,
+    "net_mean_ann": 0.07339829390279289,
+    "time_in_market": 0.15816993464052287,
+    "cost_rt_bps_at_size": 19.47966483938205,
+    "notional_gbp_for_cost": 2147.5960577816513,
+    "instrument_buy_hold_ann": 0.07011483928928008
+   },
+   "full_history": {
+    "window": [
+     "2002-07-22",
+     "2026-10-08"
+    ],
+    "bars": 6093,
+    "closed_trades": 108,
+    "open_trade_at_end": false,
+    "win_rate": 0.7037037037037037,
+    "avg_win": 0.02928737585870635,
+    "avg_loss": -0.024389585289660037,
+    "best_trade": 0.10542662890528956,
+    "worst_trade": -0.14947848503332398,
+    "net_sharpe_ann": 0.522526814780066,
+    "net_mean_ann": 0.06387172867476969,
+    "time_in_market": 0.15657311669128507,
+    "cost_rt_bps_at_size": 20.168722546088123,
+    "notional_gbp_for_cost": 2147.5960577816513,
+    "instrument_buy_hold_ann": 0.0908857338871889
+   }
+  },
+  "CHFZAR.FOREX stretch_reversion": {
+   "holdout": {
+    "window": [
+     "2021-03-26",
+     "2026-10-08"
+    ],
+    "bars": 1534,
+    "closed_trades": 37,
+    "open_trade_at_end": false,
+    "win_rate": 0.6756756756756757,
+    "avg_win": 0.01565882937472366,
+    "avg_loss": -0.012220061517487632,
+    "best_trade": 0.03591532885191479,
+    "worst_trade": -0.033129355436745236,
+    "net_sharpe_ann": 0.6771245800566322,
+    "net_mean_ann": 0.040846238833451724,
+    "time_in_market": 0.2907431551499348,
+    "cost_rt_bps_at_size": 27.926884997897776,
+    "notional_gbp_for_cost": 4279.715073169456,
+    "instrument_buy_hold_ann": 0.04113403768463053
+   },
+   "full_history": {
+    "window": [
+     "2004-10-11",
+     "2026-10-08"
+    ],
+    "bars": 6076,
+    "closed_trades": 136,
+    "open_trade_at_end": false,
+    "win_rate": 0.7352941176470589,
+    "avg_win": 0.018288190059646717,
+    "avg_loss": -0.0183098189227708,
+    "best_trade": 0.18196727270535668,
+    "worst_trade": -0.06481068231403596,
+    "net_sharpe_ann": 0.62243656278273,
+    "net_mean_ann": 0.05443131575135089,
+    "time_in_market": 0.25510204081632654,
+    "cost_rt_bps_at_size": 27.107152254932323,
+    "notional_gbp_for_cost": 4279.715073169456,
+    "instrument_buy_hold_ann": 0.06288368220150597
+   }
+  },
+  "CHFSGD.FOREX stretch_reversion": {
+   "holdout": {
+    "window": [
+     "2020-04-03",
+     "2026-10-08"
+    ],
+    "bars": 1789,
+    "closed_trades": 42,
+    "open_trade_at_end": true,
+    "win_rate": 0.38095238095238093,
+    "avg_win": 0.007687718648511593,
+    "avg_loss": -0.00758266040690511,
+    "best_trade": 0.022374003158490995,
+    "worst_trade": -0.034748141528900996,
+    "net_sharpe_ann": -0.43980754808683287,
+    "net_mean_ann": -0.014758309478520255,
+    "time_in_market": 0.2956959195081051,
+    "cost_rt_bps_at_size": 42.65111371004619,
+    "notional_gbp_for_cost": 1000.0,
+    "instrument_buy_hold_ann": 0.0052372837011331885
+   },
+   "full_history": {
+    "window": [
+     "2000-12-21",
+     "2026-10-08"
+    ],
+    "bars": 7094,
+    "closed_trades": 146,
+    "open_trade_at_end": true,
+    "win_rate": 0.5068493150684932,
+    "avg_win": 0.011106973958284208,
+    "avg_loss": -0.010994006432449199,
+    "best_trade": 0.14899591832544382,
+    "worst_trade": -0.06591109467660351,
+    "net_sharpe_ann": 0.016181009145437124,
+    "net_mean_ann": 0.0009492050640263947,
+    "time_in_market": 0.2839018889202143,
+    "cost_rt_bps_at_size": 38.49674810070122,
+    "notional_gbp_for_cost": 1000.0,
+    "instrument_buy_hold_ann": 0.015322349676892388
+   }
+  },
+  "ATEYY.US macd": {
+   "holdout": {
+    "window": [
+     "2020-09-21",
+     "2026-10-08"
+    ],
+    "bars": 1520,
+    "closed_trades": 60,
+    "open_trade_at_end": true,
+    "win_rate": 0.5666666666666667,
+    "avg_win": 0.128298491133232,
+    "avg_loss": -0.06865199181833971,
+    "best_trade": 0.5335974576686536,
+    "worst_trade": -0.18404921152451048,
+    "net_sharpe_ann": 1.201027225491019,
+    "net_mean_ann": 0.43995541341749017,
+    "time_in_market": 0.5151315789473684,
+    "cost_rt_bps_at_size": 62.50487916938501,
+    "notional_gbp_for_cost": 1000.0,
+    "instrument_buy_hold_ann": 0.6636723544230778
+   },
+   "full_history": {
+    "window": [
+     "2002-09-20",
+     "2026-10-08"
+    ],
+    "bars": 6051,
+    "closed_trades": 235,
+    "open_trade_at_end": true,
+    "win_rate": 0.4595744680851064,
+    "avg_win": 0.10394808834833115,
+    "avg_loss": -0.056155486840866256,
+    "best_trade": 0.5335974576686536,
+    "worst_trade": -0.18404921152451048,
+    "net_sharpe_ann": 0.5405991342505735,
+    "net_mean_ann": 0.17380291938954132,
+    "time_in_market": 0.5119814906627004,
+    "cost_rt_bps_at_size": 63.76670511036948,
+    "notional_gbp_for_cost": 1000.0,
+    "instrument_buy_hold_ann": 0.2107740043165689
+   }
+  },
+  "CHFZAR.FOREX stretch_reversion SHIFTED 1 bar": {
+   "holdout": {
+    "window": [
+     "2021-03-26",
+     "2026-10-07"
+    ],
+    "bars": 1533,
+    "closed_trades": 37,
+    "open_trade_at_end": false,
+    "win_rate": 0.6756756756756757,
+    "avg_win": 0.015658215141498167,
+    "avg_loss": -0.01221994517351419,
+    "best_trade": 0.03591586098762694,
+    "worst_trade": -0.03312869165871063,
+    "net_sharpe_ann": 0.6789244436385911,
+    "net_mean_ann": 0.0409646655613474,
+    "time_in_market": 0.2902804957599478,
+    "cost_rt_bps_at_size": 27.927061913199555,
+    "notional_gbp_for_cost": 4279.715073169456,
+    "instrument_buy_hold_ann": 0.04125968839194738
+   }
+  }
+ },
+ "common_holdout": [
+  "2021-03-26",
+  "2026-10-08"
+ ],
+ "full_history_from": "2004-10-11"
+}

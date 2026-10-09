@@ -1,0 +1,495 @@
+{
+ "clusters": [
+  {
+   "key": "F02-GATES-THAT-CANNOT-FAIL",
+   "short": "F02",
+   "tier": 1,
+   "alone": false,
+   "open": [
+    "65"
+   ],
+   "blocked": [],
+   "surface": [
+    "creation_score.py",
+    "drawdown_limit.py",
+    "mc_discrimination.json",
+    "mc_discrimination.py",
+    "robustness_gate.py"
+   ]
+  },
+  {
+   "key": "F03-DATA-GATE-GATES-NOTHING",
+   "short": "F03",
+   "tier": 1,
+   "alone": false,
+   "open": [
+    "39",
+    "40",
+    "41",
+    "54"
+   ],
+   "blocked": [
+    "39",
+    "40",
+    "41"
+   ],
+   "surface": [
+    "bg_data_gate.json",
+    "data_gate.py",
+    "loop_background.py",
+    "shortlist.py"
+   ]
+  },
+  {
+   "key": "F04-SHAPE-MAP-COVERAGE",
+   "short": "F04",
+   "tier": 1,
+   "alone": false,
+   "open": [
+    "11",
+    "23",
+    "30",
+    "31",
+    "44"
+   ],
+   "blocked": [
+    "11",
+    "23",
+    "30"
+   ],
+   "surface": [
+    "known_knowns.py",
+    "loop_background.py",
+    "shape_family_map.py"
+   ]
+  },
+  {
+   "key": "F05-SPAWN-ROUTE-AND-EDGE-MAP",
+   "short": "F05",
+   "tier": 2,
+   "alone": false,
+   "open": [
+    "42",
+    "43",
+    "47",
+    "56",
+    "143"
+   ],
+   "blocked": [
+    "143"
+   ],
+   "surface": [
+    "edge_screen.py",
+    "family_mechanism.py",
+    "hypothesis_registry.py",
+    "loop_background.py",
+    "spawn.py"
+   ]
+  },
+  {
+   "key": "F06-TRIAL-REGISTRY-BLANK-SLOTS",
+   "short": "F06",
+   "tier": 2,
+   "alone": false,
+   "open": [
+    "55",
+    "78"
+   ],
+   "blocked": [],
+   "surface": [
+    "edge_screen.py",
+    "loop_background.py",
+    "pilot_test.py",
+    "scorecard_writer.py",
+    "spawn.py",
+    "trial_registry.py"
+   ]
+  },
+  {
+   "key": "F07-HUNT-ALLOCATOR-LEARNER",
+   "short": "F07",
+   "tier": 2,
+   "alone": false,
+   "open": [
+    "24",
+    "48",
+    "53",
+    "82"
+   ],
+   "blocked": [
+    "48"
+   ],
+   "surface": [
+    "hunt_allocation.py",
+    "hunt_arm_rates_measured.json",
+    "loop_background.py",
+    "proposal_decide.py",
+    "spawn_priors.py",
+    "targeting_table.json",
+    "tier_budget.py"
+   ]
+  },
+  {
+   "key": "F09-LOOP-RECORD-UNTIMED",
+   "short": "F09",
+   "tier": 2,
+   "alone": false,
+   "open": [
+    "49",
+    "69",
+    "87"
+   ],
+   "blocked": [],
+   "surface": [
+    "bg_failures.json",
+    "bg_failures.jsonl",
+    "bg_passes.json",
+    "bg_passes.jsonl",
+    "bg_progress.json",
+    "bg_progress.jsonl",
+    "creation_score.py",
+    "drawdown_limit.py",
+    "kc4_pool.json",
+    "loop_background.py",
+    "measure_strategy_metrics.py"
+   ]
+  },
+  {
+   "key": "F10-LOOP-COST-INPUT",
+   "short": "F10",
+   "tier": 1,
+   "alone": false,
+   "open": [
+    "06",
+    "09",
+    "14",
+    "17",
+    "152"
+   ],
+   "blocked": [
+    "14",
+    "152"
+   ],
+   "surface": [
+    "cost_registry.py",
+    "hunt_config.yaml",
+    "loop_background.py",
+    "run_specifications.py",
+    "venue_fee_measure.py"
+   ]
+  },
+  {
+   "key": "F12-ENSEMBLE-STATION",
+   "short": "F12",
+   "tier": 2,
+   "alone": false,
+   "open": [
+    "45",
+    "51"
+   ],
+   "blocked": [
+    "45",
+    "51"
+   ],
+   "surface": [
+    "amos_creation_loop_v21.yaml",
+    "loop_background.py",
+    "spec_ensemble.py"
+   ]
+  },
+  {
+   "key": "F13-BREADTH-AND-THEME",
+   "short": "F13",
+   "tier": 2,
+   "alone": false,
+   "open": [
+    "18",
+    "32",
+    "33",
+    "35",
+    "98"
+   ],
+   "blocked": [],
+   "surface": [
+    "admission.py",
+    "authority_signoff.json",
+    "loop_background.py",
+    "sharia.py",
+    "tier_budget.py",
+    "trial_clustering.py"
+   ]
+  },
+  {
+   "key": "F14-VENDOR-FETCH-AND-TIME",
+   "short": "F14",
+   "tier": 2,
+   "alone": false,
+   "open": [
+    "10",
+    "16",
+    "66",
+    "72"
+   ],
+   "blocked": [
+    "72"
+   ],
+   "surface": [
+    "aligned_series_replay.py",
+    "breadth_series_raw.csv",
+    "data_integrity.py",
+    "etf_volume_raw.csv",
+    "http_client.py",
+    "leader_prices_raw.csv",
+    "live_kraken_adapter.py",
+    "loop_background.py",
+    "market_data.py",
+    "onchain_series_raw.csv",
+    "response_taxonomy.py"
+   ]
+  },
+  {
+   "key": "F15-PREMIUM-AND-BUCKET-ROUTE",
+   "short": "F15",
+   "tier": 2,
+   "alone": false,
+   "open": [
+    "46",
+    "74",
+    "75"
+   ],
+   "blocked": [
+    "74",
+    "75"
+   ],
+   "surface": [
+    "bucket_admission.py",
+    "bucket_odds_v1.json",
+    "known_knowns.py",
+    "loop_background.py",
+    "presence.py",
+    "run_specifications.py",
+    "trial_clustering.py"
+   ]
+  },
+  {
+   "key": "F17-CREATION-FEEDBACK-CIRCUIT",
+   "short": "F17",
+   "tier": 2,
+   "alone": false,
+   "open": [
+    "07",
+    "50"
+   ],
+   "blocked": [
+    "50"
+   ],
+   "surface": [
+    "Strategy-Intake-Feasibility-Checklist.md",
+    "amos_creation_loop_v21.yaml",
+    "creation_score.py",
+    "loop_background.py"
+   ]
+  },
+  {
+   "key": "F21-GOVERNANCE-TOOLING",
+   "short": "F21",
+   "tier": 1,
+   "alone": true,
+   "open": [
+    "155"
+   ],
+   "blocked": [],
+   "surface": [
+    "done_index.py",
+    "ruling_register.py",
+    "stage_slice.py",
+    "test_addendum_citations_are_quote_verified.py"
+   ]
+  },
+  {
+   "key": "F22-HARNESS-HYGIENE",
+   "short": "F22",
+   "tier": 2,
+   "alone": false,
+   "open": [
+    "85",
+    "86",
+    "102",
+    "112",
+    "156"
+   ],
+   "blocked": [],
+   "surface": [
+    " \"bg_regime_lag_live.json",
+    "ibkr_probe_prepare.py",
+    "import_closure.py",
+    "l_emitter.py",
+    "loop_background.py",
+    "plant_strategies.py",
+    "system.yaml",
+    "test_fx_per_pair_cost.py",
+    "test_l_metamorphic.py"
+   ]
+  },
+  {
+   "key": "F29-RESTATED-CACHES",
+   "short": "F29",
+   "tier": 2,
+   "alone": false,
+   "open": [
+    "120"
+   ],
+   "blocked": [],
+   "surface": [
+    "loop_background.py",
+    "market_data.py",
+    "post_test_record.py",
+    "trial_registry.py"
+   ]
+  },
+  {
+   "key": "F38-REJUDGE-DIAL-RACE",
+   "short": "F38",
+   "tier": 3,
+   "alone": false,
+   "open": [
+    "135"
+   ],
+   "blocked": [],
+   "surface": [
+    "bg_regime_dials.json",
+    "counterfactual_cost_rejudge.py",
+    "loop_background.py"
+   ]
+  },
+  {
+   "key": "F50-PASS-CANNOT-BE-REVOKED",
+   "short": "F50",
+   "tier": 2,
+   "alone": false,
+   "open": [
+    "169"
+   ],
+   "blocked": [],
+   "surface": [
+    "decay_monitor.py",
+    "forward_judge.py",
+    "promotion_judge.py",
+    "stage_events.json",
+    "t2_live_run.py",
+    "telemetry_store.py"
+   ]
+  },
+  {
+   "key": "F58-TRACKED-LIVE-STORES",
+   "short": "F58",
+   "tier": 2,
+   "alone": false,
+   "open": [
+    "167"
+   ],
+   "blocked": [
+    "167"
+   ],
+   "surface": [
+    ".gitignore",
+    "daemon_manager.py"
+   ]
+  },
+  {
+   "key": "F60-REGIME-WINDOW-UNBOUNDED",
+   "short": "F60",
+   "tier": 2,
+   "alone": false,
+   "open": [
+    "171"
+   ],
+   "blocked": [],
+   "surface": [
+    "loop_background.py",
+    "regime_estimator.py",
+    "regime_proposals.py",
+    "run_specifications.py"
+   ]
+  }
+ ],
+ "waves": [
+  [
+   "F03-DATA-GATE-GATES-NOTHING",
+   "F02-GATES-THAT-CANNOT-FAIL",
+   "F50-PASS-CANNOT-BE-REVOKED",
+   "F58-TRACKED-LIVE-STORES"
+  ],
+  [
+   "F04-SHAPE-MAP-COVERAGE"
+  ],
+  [
+   "F10-LOOP-COST-INPUT"
+  ],
+  [
+   "F09-LOOP-RECORD-UNTIMED"
+  ],
+  [
+   "F17-CREATION-FEEDBACK-CIRCUIT"
+  ],
+  [
+   "F05-SPAWN-ROUTE-AND-EDGE-MAP"
+  ],
+  [
+   "F06-TRIAL-REGISTRY-BLANK-SLOTS"
+  ],
+  [
+   "F07-HUNT-ALLOCATOR-LEARNER"
+  ],
+  [
+   "F12-ENSEMBLE-STATION"
+  ],
+  [
+   "F13-BREADTH-AND-THEME"
+  ],
+  [
+   "F14-VENDOR-FETCH-AND-TIME"
+  ],
+  [
+   "F15-PREMIUM-AND-BUCKET-ROUTE"
+  ],
+  [
+   "F22-HARNESS-HYGIENE"
+  ],
+  [
+   "F29-RESTATED-CACHES"
+  ],
+  [
+   "F60-REGIME-WINDOW-UNBOUNDED"
+  ],
+  [
+   "F21-GOVERNANCE-TOOLING"
+  ],
+  [
+   "F38-REJUDGE-DIAL-RACE"
+  ]
+ ],
+ "order": [
+  "F03-DATA-GATE-GATES-NOTHING",
+  "F02-GATES-THAT-CANNOT-FAIL",
+  "F50-PASS-CANNOT-BE-REVOKED",
+  "F58-TRACKED-LIVE-STORES",
+  "F04-SHAPE-MAP-COVERAGE",
+  "F10-LOOP-COST-INPUT",
+  "F09-LOOP-RECORD-UNTIMED",
+  "F17-CREATION-FEEDBACK-CIRCUIT",
+  "F05-SPAWN-ROUTE-AND-EDGE-MAP",
+  "F06-TRIAL-REGISTRY-BLANK-SLOTS",
+  "F07-HUNT-ALLOCATOR-LEARNER",
+  "F12-ENSEMBLE-STATION",
+  "F13-BREADTH-AND-THEME",
+  "F14-VENDOR-FETCH-AND-TIME",
+  "F15-PREMIUM-AND-BUCKET-ROUTE",
+  "F22-HARNESS-HYGIENE",
+  "F29-RESTATED-CACHES",
+  "F60-REGIME-WINDOW-UNBOUNDED",
+  "F21-GOVERNANCE-TOOLING",
+  "F38-REJUDGE-DIAL-RACE"
+ ],
+ "queue_size": 57
+}

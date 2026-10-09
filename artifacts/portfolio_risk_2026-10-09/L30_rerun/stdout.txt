@@ -1,0 +1,239 @@
+aligned weekdays 2016-10-04..2026-10-08: 2516
+stress days (worst 5% of IBKR equal-weight): 126
+pass rows 23; IBKR cells priced 7; excluded 7
+zero-drift BM maxDD 95% quantile (sigma units): H=0.5: 1.511 (mean 0.816), H=1.0: 2.165 (mean 1.178), H=2.0: 3.106 (mean 1.699)
+L=10%: stop £1,000; vol budget 4.62%; Kelly cap 0.068; IBKR gross 31.6% (vol budget), viable 5/7; Kraken gross 6.6% (vol budget)
+L=25%: stop £2,500; vol budget 11.55%; Kelly cap 0.175; IBKR gross 78.9% (vol budget), viable 5/7; Kraken gross 16.6% (vol budget)
+L=30%: stop £3,000; vol budget 13.86%; Kelly cap 0.213; IBKR gross 94.7% (vol budget), viable 5/7; Kraken gross 19.9% (vol budget)
+
+=== null share of passes q=0.27
+  today_micro_book+TR6               L=10% q=0.27: P(DD>L) 0.000  p95DD 0.013  stop 0.000  CAGRmed +0.08%  gross 0.8%  falsekill 0.0  nullexp 0.26  cost£ 9
+  today_micro_per_strategy+TR6       L=10% q=0.27: P(DD>L) 0.000  p95DD 0.039  stop 0.000  CAGRmed +0.32%  gross 2.6%  falsekill 0.0  nullexp 0.26  cost£ 25
+  proposed                           L=10% q=0.27: P(DD>L) 0.000  p95DD 0.054  stop 0.000  CAGRmed +1.07%  gross 11.0%  falsekill 0.0  nullexp 0.27  cost£ 97
+  proposed continuous-cut (defect)   L=10% q=0.27: P(DD>L) 0.000  p95DD 0.056  stop 0.000  CAGRmed +0.58%  gross 10.1%  falsekill 0.0  nullexp 0.27  cost£ 205
+  proposed+evidence_cut              L=10% q=0.27: P(DD>L) 0.000  p95DD 0.049  stop 0.000  CAGRmed +0.86%  gross 9.1%  falsekill 0.0  nullexp 0.27  cost£ 92
+  proposed+strat_stop_1x             L=10% q=0.27: P(DD>L) 0.000  p95DD 0.049  stop 0.000  CAGRmed +0.97%  gross 10.3%  falsekill 0.13776512175962294  nullexp 0.25  cost£ 93
+  proposed+strat_stop_2x             L=10% q=0.27: P(DD>L) 0.000  p95DD 0.053  stop 0.000  CAGRmed +1.04%  gross 10.8%  falsekill 0.043794186959937156  nullexp 0.26  cost£ 96
+  proposed+TR6                       L=10% q=0.27: P(DD>L) 0.000  p95DD 0.049  stop 0.000  CAGRmed +0.78%  gross 8.7%  falsekill 0.0  nullexp 0.27  cost£ 93
+  vol_target_only                    L=10% q=0.27: P(DD>L) 0.003  p95DD 0.066  stop 0.000  CAGRmed +1.30%  gross 12.5%  falsekill 0.0  nullexp 0.27  cost£ 100
+  grossman_zhou_only(gross 1)        L=10% q=0.27: P(DD>L) 0.255  p95DD 0.100  stop 0.255  CAGRmed -0.10%  gross 18.4%  falsekill 0.0  nullexp 0.27  cost£ 407
+  fixed_fractional(1/N each)         L=10% q=0.27: P(DD>L) 0.938  p95DD 0.332  stop 0.000  CAGRmed +3.48%  gross 47.6%  falsekill 0.0  nullexp 0.27  cost£ 497
+  today_micro_book+TR6               L=25% q=0.27: P(DD>L) 0.000  p95DD 0.013  stop 0.000  CAGRmed +0.08%  gross 0.8%  falsekill 0.0  nullexp 0.26  cost£ 9
+  today_micro_per_strategy+TR6       L=25% q=0.27: P(DD>L) 0.000  p95DD 0.039  stop 0.000  CAGRmed +0.32%  gross 2.6%  falsekill 0.0  nullexp 0.26  cost£ 25
+  proposed                           L=25% q=0.27: P(DD>L) 0.000  p95DD 0.127  stop 0.000  CAGRmed +3.05%  gross 27.6%  falsekill 0.0  nullexp 0.27  cost£ 128
+  proposed continuous-cut (defect)   L=25% q=0.27: P(DD>L) 0.000  p95DD 0.124  stop 0.000  CAGRmed +2.36%  gross 25.9%  falsekill 0.0  nullexp 0.27  cost£ 254
+  proposed+evidence_cut              L=25% q=0.27: P(DD>L) 0.000  p95DD 0.115  stop 0.000  CAGRmed +2.63%  gross 23.8%  falsekill 0.0  nullexp 0.27  cost£ 120
+  proposed+strat_stop_1x             L=25% q=0.27: P(DD>L) 0.000  p95DD 0.116  stop 0.000  CAGRmed +2.79%  gross 25.9%  falsekill 0.13884524744697566  nullexp 0.25  cost£ 123
+  proposed+strat_stop_2x             L=25% q=0.27: P(DD>L) 0.000  p95DD 0.126  stop 0.000  CAGRmed +2.97%  gross 27.3%  falsekill 0.04487431264728987  nullexp 0.26  cost£ 127
+  proposed+TR6                       L=25% q=0.27: P(DD>L) 0.000  p95DD 0.116  stop 0.000  CAGRmed +2.34%  gross 22.0%  falsekill 0.0  nullexp 0.27  cost£ 118
+  vol_target_only                    L=25% q=0.27: P(DD>L) 0.001  p95DD 0.155  stop 0.000  CAGRmed +3.59%  gross 31.3%  falsekill 0.0  nullexp 0.27  cost£ 135
+  grossman_zhou_only(gross 1)        L=25% q=0.27: P(DD>L) 0.000  p95DD 0.200  stop 0.000  CAGRmed +1.62%  gross 33.0%  falsekill 0.0  nullexp 0.27  cost£ 469
+  fixed_fractional(1/N each)         L=25% q=0.27: P(DD>L) 0.196  p95DD 0.332  stop 0.000  CAGRmed +3.48%  gross 47.6%  falsekill 0.0  nullexp 0.27  cost£ 497
+  today_micro_book+TR6               L=30% q=0.27: P(DD>L) 0.000  p95DD 0.013  stop 0.000  CAGRmed +0.08%  gross 0.8%  falsekill 0.0  nullexp 0.26  cost£ 9
+  today_micro_per_strategy+TR6       L=30% q=0.27: P(DD>L) 0.000  p95DD 0.039  stop 0.000  CAGRmed +0.32%  gross 2.6%  falsekill 0.0  nullexp 0.26  cost£ 25
+  proposed                           L=30% q=0.27: P(DD>L) 0.000  p95DD 0.151  stop 0.000  CAGRmed +3.71%  gross 33.2%  falsekill 0.0  nullexp 0.27  cost£ 139
+  proposed continuous-cut (defect)   L=30% q=0.27: P(DD>L) 0.000  p95DD 0.146  stop 0.000  CAGRmed +2.95%  gross 31.1%  falsekill 0.0  nullexp 0.27  cost£ 269
+  proposed+evidence_cut              L=30% q=0.27: P(DD>L) 0.000  p95DD 0.137  stop 0.000  CAGRmed +3.16%  gross 28.6%  falsekill 0.0  nullexp 0.27  cost£ 130
+  proposed+strat_stop_1x             L=30% q=0.27: P(DD>L) 0.000  p95DD 0.138  stop 0.000  CAGRmed +3.39%  gross 31.1%  falsekill 0.14012175962293794  nullexp 0.25  cost£ 134
+  proposed+strat_stop_2x             L=30% q=0.27: P(DD>L) 0.000  p95DD 0.149  stop 0.000  CAGRmed +3.60%  gross 32.7%  falsekill 0.045463472113118616  nullexp 0.26  cost£ 138
+  proposed+TR6                       L=30% q=0.27: P(DD>L) 0.000  p95DD 0.138  stop 0.000  CAGRmed +2.84%  gross 26.4%  falsekill 0.0  nullexp 0.27  cost£ 126
+  vol_target_only                    L=30% q=0.27: P(DD>L) 0.001  p95DD 0.184  stop 0.000  CAGRmed +4.35%  gross 37.5%  falsekill 0.0  nullexp 0.27  cost£ 147
+  grossman_zhou_only(gross 1)        L=30% q=0.27: P(DD>L) 0.000  p95DD 0.217  stop 0.000  CAGRmed +1.92%  gross 35.2%  falsekill 0.0  nullexp 0.27  cost£ 472
+  fixed_fractional(1/N each)         L=30% q=0.27: P(DD>L) 0.090  p95DD 0.332  stop 0.000  CAGRmed +3.48%  gross 47.6%  falsekill 0.0  nullexp 0.27  cost£ 497
+
+=== null share of passes q=0.5
+  today_micro_book+TR6               L=10% q=0.50: P(DD>L) 0.000  p95DD 0.013  stop 0.000  CAGRmed +0.04%  gross 0.8%  falsekill 0.0  nullexp 0.50  cost£ 9
+  today_micro_per_strategy+TR6       L=10% q=0.50: P(DD>L) 0.000  p95DD 0.041  stop 0.000  CAGRmed +0.18%  gross 2.6%  falsekill 0.0  nullexp 0.50  cost£ 25
+  proposed                           L=10% q=0.50: P(DD>L) 0.000  p95DD 0.058  stop 0.000  CAGRmed +0.52%  gross 10.7%  falsekill 0.0  nullexp 0.50  cost£ 97
+  proposed continuous-cut (defect)   L=10% q=0.50: P(DD>L) 0.000  p95DD 0.062  stop 0.000  CAGRmed +0.05%  gross 9.8%  falsekill 0.0  nullexp 0.50  cost£ 207
+  proposed+evidence_cut              L=10% q=0.50: P(DD>L) 0.000  p95DD 0.051  stop 0.000  CAGRmed +0.38%  gross 8.6%  falsekill 0.0  nullexp 0.50  cost£ 90
+  proposed+strat_stop_1x             L=10% q=0.50: P(DD>L) 0.000  p95DD 0.053  stop 0.000  CAGRmed +0.49%  gross 10.0%  falsekill 0.13118279569892474  nullexp 0.48  cost£ 92
+  proposed+strat_stop_2x             L=10% q=0.50: P(DD>L) 0.000  p95DD 0.056  stop 0.000  CAGRmed +0.51%  gross 10.5%  falsekill 0.04057347670250896  nullexp 0.49  cost£ 96
+  proposed+TR6                       L=10% q=0.50: P(DD>L) 0.000  p95DD 0.053  stop 0.000  CAGRmed +0.37%  gross 8.6%  falsekill 0.0  nullexp 0.50  cost£ 93
+  vol_target_only                    L=10% q=0.50: P(DD>L) 0.011  p95DD 0.075  stop 0.000  CAGRmed +0.75%  gross 12.5%  falsekill 0.0  nullexp 0.50  cost£ 100
+  grossman_zhou_only(gross 1)        L=10% q=0.50: P(DD>L) 0.326  p95DD 0.101  stop 0.326  CAGRmed -0.88%  gross 16.9%  falsekill 0.0  nullexp 0.50  cost£ 381
+  fixed_fractional(1/N each)         L=10% q=0.50: P(DD>L) 0.954  p95DD 0.355  stop 0.000  CAGRmed +1.69%  gross 47.7%  falsekill 0.0  nullexp 0.50  cost£ 489
+  today_micro_book+TR6               L=25% q=0.50: P(DD>L) 0.000  p95DD 0.013  stop 0.000  CAGRmed +0.04%  gross 0.8%  falsekill 0.0  nullexp 0.50  cost£ 9
+  today_micro_per_strategy+TR6       L=25% q=0.50: P(DD>L) 0.000  p95DD 0.041  stop 0.000  CAGRmed +0.18%  gross 2.6%  falsekill 0.0  nullexp 0.50  cost£ 25
+  proposed                           L=25% q=0.50: P(DD>L) 0.000  p95DD 0.137  stop 0.000  CAGRmed +1.67%  gross 26.9%  falsekill 0.0  nullexp 0.50  cost£ 126
+  proposed continuous-cut (defect)   L=25% q=0.50: P(DD>L) 0.000  p95DD 0.136  stop 0.000  CAGRmed +1.06%  gross 25.2%  falsekill 0.0  nullexp 0.50  cost£ 255
+  proposed+evidence_cut              L=25% q=0.50: P(DD>L) 0.000  p95DD 0.122  stop 0.000  CAGRmed +1.37%  gross 22.5%  falsekill 0.0  nullexp 0.50  cost£ 116
+  proposed+strat_stop_1x             L=25% q=0.50: P(DD>L) 0.000  p95DD 0.125  stop 0.000  CAGRmed +1.55%  gross 25.2%  falsekill 0.13304659498207885  nullexp 0.48  cost£ 121
+  proposed+strat_stop_2x             L=25% q=0.50: P(DD>L) 0.000  p95DD 0.134  stop 0.000  CAGRmed +1.62%  gross 26.6%  falsekill 0.04157706093189964  nullexp 0.49  cost£ 125
+  proposed+TR6                       L=25% q=0.50: P(DD>L) 0.000  p95DD 0.124  stop 0.000  CAGRmed +1.31%  gross 21.6%  falsekill 0.0  nullexp 0.50  cost£ 117
+  vol_target_only                    L=25% q=0.50: P(DD>L) 0.004  p95DD 0.176  stop 0.000  CAGRmed +2.19%  gross 31.3%  falsekill 0.0  nullexp 0.50  cost£ 134
+  grossman_zhou_only(gross 1)        L=25% q=0.50: P(DD>L) 0.000  p95DD 0.208  stop 0.000  CAGRmed +0.05%  gross 31.8%  falsekill 0.0  nullexp 0.50  cost£ 454
+  fixed_fractional(1/N each)         L=25% q=0.50: P(DD>L) 0.260  p95DD 0.355  stop 0.000  CAGRmed +1.69%  gross 47.7%  falsekill 0.0  nullexp 0.50  cost£ 489
+  today_micro_book+TR6               L=30% q=0.50: P(DD>L) 0.000  p95DD 0.013  stop 0.000  CAGRmed +0.04%  gross 0.8%  falsekill 0.0  nullexp 0.50  cost£ 9
+  today_micro_per_strategy+TR6       L=30% q=0.50: P(DD>L) 0.000  p95DD 0.041  stop 0.000  CAGRmed +0.18%  gross 2.6%  falsekill 0.0  nullexp 0.50  cost£ 25
+  proposed                           L=30% q=0.50: P(DD>L) 0.000  p95DD 0.163  stop 0.000  CAGRmed +2.01%  gross 32.4%  falsekill 0.0  nullexp 0.50  cost£ 136
+  proposed continuous-cut (defect)   L=30% q=0.50: P(DD>L) 0.000  p95DD 0.159  stop 0.000  CAGRmed +1.37%  gross 30.4%  falsekill 0.0  nullexp 0.50  cost£ 269
+  proposed+evidence_cut              L=30% q=0.50: P(DD>L) 0.000  p95DD 0.145  stop 0.000  CAGRmed +1.70%  gross 27.1%  falsekill 0.0  nullexp 0.50  cost£ 126
+  proposed+strat_stop_1x             L=30% q=0.50: P(DD>L) 0.000  p95DD 0.148  stop 0.000  CAGRmed +1.89%  gross 30.3%  falsekill 0.13376344086021505  nullexp 0.48  cost£ 131
+  proposed+strat_stop_2x             L=30% q=0.50: P(DD>L) 0.000  p95DD 0.159  stop 0.000  CAGRmed +1.96%  gross 31.9%  falsekill 0.04129032258064516  nullexp 0.49  cost£ 135
+  proposed+TR6                       L=30% q=0.50: P(DD>L) 0.000  p95DD 0.148  stop 0.000  CAGRmed +1.61%  gross 26.0%  falsekill 0.0  nullexp 0.50  cost£ 125
+  vol_target_only                    L=30% q=0.50: P(DD>L) 0.004  p95DD 0.207  stop 0.000  CAGRmed +2.64%  gross 37.5%  falsekill 0.0  nullexp 0.50  cost£ 145
+  grossman_zhou_only(gross 1)        L=30% q=0.50: P(DD>L) 0.000  p95DD 0.227  stop 0.000  CAGRmed +0.29%  gross 34.2%  falsekill 0.0  nullexp 0.50  cost£ 460
+  fixed_fractional(1/N each)         L=30% q=0.50: P(DD>L) 0.130  p95DD 0.355  stop 0.000  CAGRmed +1.69%  gross 47.7%  falsekill 0.0  nullexp 0.50  cost£ 489
+
+=== null share of passes q=0.8
+  today_micro_book+TR6               L=10% q=0.80: P(DD>L) 0.000  p95DD 0.014  stop 0.000  CAGRmed -0.01%  gross 0.8%  falsekill 0.0  nullexp 0.81  cost£ 9
+  today_micro_per_strategy+TR6       L=10% q=0.80: P(DD>L) 0.000  p95DD 0.044  stop 0.000  CAGRmed +0.01%  gross 2.6%  falsekill 0.0  nullexp 0.81  cost£ 25
+  proposed                           L=10% q=0.80: P(DD>L) 0.000  p95DD 0.063  stop 0.000  CAGRmed -0.13%  gross 10.2%  falsekill 0.0  nullexp 0.81  cost£ 96
+  proposed continuous-cut (defect)   L=10% q=0.80: P(DD>L) 0.000  p95DD 0.068  stop 0.000  CAGRmed -0.56%  gross 9.3%  falsekill 0.0  nullexp 0.81  cost£ 210
+  proposed+evidence_cut              L=10% q=0.80: P(DD>L) 0.000  p95DD 0.054  stop 0.000  CAGRmed -0.19%  gross 7.8%  falsekill 0.0  nullexp 0.81  cost£ 88
+  proposed+strat_stop_1x             L=10% q=0.80: P(DD>L) 0.000  p95DD 0.058  stop 0.000  CAGRmed -0.17%  gross 9.5%  falsekill 0.12388392857142858  nullexp 0.79  cost£ 91
+  proposed+strat_stop_2x             L=10% q=0.80: P(DD>L) 0.000  p95DD 0.062  stop 0.000  CAGRmed -0.14%  gross 10.1%  falsekill 0.034970238095238096  nullexp 0.80  cost£ 95
+  proposed+TR6                       L=10% q=0.80: P(DD>L) 0.000  p95DD 0.056  stop 0.000  CAGRmed -0.13%  gross 8.3%  falsekill 0.0  nullexp 0.81  cost£ 93
+  vol_target_only                    L=10% q=0.80: P(DD>L) 0.021  p95DD 0.087  stop 0.000  CAGRmed +0.03%  gross 12.6%  falsekill 0.0  nullexp 0.81  cost£ 99
+  grossman_zhou_only(gross 1)        L=10% q=0.80: P(DD>L) 0.435  p95DD 0.101  stop 0.435  CAGRmed -1.62%  gross 15.0%  falsekill 0.0  nullexp 0.81  cost£ 344
+  fixed_fractional(1/N each)         L=10% q=0.80: P(DD>L) 0.972  p95DD 0.393  stop 0.000  CAGRmed -0.92%  gross 47.8%  falsekill 0.0  nullexp 0.81  cost£ 478
+  today_micro_book+TR6               L=25% q=0.80: P(DD>L) 0.000  p95DD 0.014  stop 0.000  CAGRmed -0.01%  gross 0.8%  falsekill 0.0  nullexp 0.81  cost£ 9
+  today_micro_per_strategy+TR6       L=25% q=0.80: P(DD>L) 0.000  p95DD 0.044  stop 0.000  CAGRmed +0.01%  gross 2.6%  falsekill 0.0  nullexp 0.81  cost£ 25
+  proposed                           L=25% q=0.80: P(DD>L) 0.000  p95DD 0.149  stop 0.000  CAGRmed +0.02%  gross 25.9%  falsekill 0.0  nullexp 0.81  cost£ 124
+  proposed continuous-cut (defect)   L=25% q=0.80: P(DD>L) 0.000  p95DD 0.149  stop 0.000  CAGRmed -0.48%  gross 24.2%  falsekill 0.0  nullexp 0.81  cost£ 256
+  proposed+evidence_cut              L=25% q=0.80: P(DD>L) 0.000  p95DD 0.129  stop 0.000  CAGRmed -0.13%  gross 20.7%  falsekill 0.0  nullexp 0.81  cost£ 112
+  proposed+strat_stop_1x             L=25% q=0.80: P(DD>L) 0.000  p95DD 0.136  stop 0.000  CAGRmed -0.07%  gross 24.1%  falsekill 0.12462797619047619  nullexp 0.79  cost£ 118
+  proposed+strat_stop_2x             L=25% q=0.80: P(DD>L) 0.000  p95DD 0.144  stop 0.000  CAGRmed -0.01%  gross 25.6%  falsekill 0.03571428571428571  nullexp 0.80  cost£ 122
+  proposed+TR6                       L=25% q=0.80: P(DD>L) 0.000  p95DD 0.134  stop 0.000  CAGRmed +0.04%  gross 21.1%  falsekill 0.0  nullexp 0.81  cost£ 115
+  vol_target_only                    L=25% q=0.80: P(DD>L) 0.010  p95DD 0.201  stop 0.000  CAGRmed +0.35%  gross 31.4%  falsekill 0.0  nullexp 0.81  cost£ 132
+  grossman_zhou_only(gross 1)        L=25% q=0.80: P(DD>L) 0.000  p95DD 0.215  stop 0.000  CAGRmed -1.67%  gross 30.1%  falsekill 0.0  nullexp 0.81  cost£ 434
+  fixed_fractional(1/N each)         L=25% q=0.80: P(DD>L) 0.348  p95DD 0.393  stop 0.000  CAGRmed -0.92%  gross 47.8%  falsekill 0.0  nullexp 0.81  cost£ 478
+  today_micro_book+TR6               L=30% q=0.80: P(DD>L) 0.000  p95DD 0.014  stop 0.000  CAGRmed -0.01%  gross 0.8%  falsekill 0.0  nullexp 0.81  cost£ 9
+  today_micro_per_strategy+TR6       L=30% q=0.80: P(DD>L) 0.000  p95DD 0.044  stop 0.000  CAGRmed +0.01%  gross 2.6%  falsekill 0.0  nullexp 0.81  cost£ 25
+  proposed                           L=30% q=0.80: P(DD>L) 0.000  p95DD 0.176  stop 0.000  CAGRmed +0.06%  gross 31.2%  falsekill 0.0  nullexp 0.81  cost£ 133
+  proposed continuous-cut (defect)   L=30% q=0.80: P(DD>L) 0.000  p95DD 0.174  stop 0.000  CAGRmed -0.46%  gross 29.2%  falsekill 0.0  nullexp 0.81  cost£ 269
+  proposed+evidence_cut              L=30% q=0.80: P(DD>L) 0.000  p95DD 0.154  stop 0.000  CAGRmed -0.12%  gross 25.0%  falsekill 0.0  nullexp 0.81  cost£ 120
+  proposed+strat_stop_1x             L=30% q=0.80: P(DD>L) 0.000  p95DD 0.161  stop 0.000  CAGRmed -0.05%  gross 29.0%  falsekill 0.1253720238095238  nullexp 0.79  cost£ 127
+  proposed+strat_stop_2x             L=30% q=0.80: P(DD>L) 0.000  p95DD 0.171  stop 0.000  CAGRmed +0.01%  gross 30.8%  falsekill 0.03571428571428571  nullexp 0.80  cost£ 131
+  proposed+TR6                       L=30% q=0.80: P(DD>L) 0.000  p95DD 0.158  stop 0.000  CAGRmed +0.08%  gross 25.3%  falsekill 0.0  nullexp 0.81  cost£ 123
+  vol_target_only                    L=30% q=0.80: P(DD>L) 0.009  p95DD 0.235  stop 0.000  CAGRmed +0.45%  gross 37.7%  falsekill 0.0  nullexp 0.81  cost£ 143
+  grossman_zhou_only(gross 1)        L=30% q=0.80: P(DD>L) 0.000  p95DD 0.238  stop 0.000  CAGRmed -1.58%  gross 32.6%  falsekill 0.0  nullexp 0.81  cost£ 441
+  fixed_fractional(1/N each)         L=30% q=0.80: P(DD>L) 0.200  p95DD 0.393  stop 0.000  CAGRmed -0.92%  gross 47.8%  falsekill 0.0  nullexp 0.81  cost£ 478
+
+=== null share of passes q=1.0
+  today_micro_book+TR6               L=10% q=1.00: P(DD>L) 0.000  p95DD 0.015  stop 0.000  CAGRmed -0.04%  gross 0.8%  falsekill None  nullexp 1.00  cost£ 9
+  today_micro_per_strategy+TR6       L=10% q=1.00: P(DD>L) 0.000  p95DD 0.046  stop 0.000  CAGRmed -0.10%  gross 2.6%  falsekill None  nullexp 1.00  cost£ 25
+  proposed                           L=10% q=1.00: P(DD>L) 0.000  p95DD 0.067  stop 0.000  CAGRmed -0.52%  gross 9.9%  falsekill None  nullexp 1.00  cost£ 96
+  proposed continuous-cut (defect)   L=10% q=1.00: P(DD>L) 0.000  p95DD 0.073  stop 0.000  CAGRmed -0.91%  gross 8.9%  falsekill None  nullexp 1.00  cost£ 212
+  proposed+evidence_cut              L=10% q=1.00: P(DD>L) 0.000  p95DD 0.056  stop 0.000  CAGRmed -0.51%  gross 7.3%  falsekill None  nullexp 1.00  cost£ 86
+  proposed+strat_stop_1x             L=10% q=1.00: P(DD>L) 0.000  p95DD 0.060  stop 0.000  CAGRmed -0.50%  gross 9.2%  falsekill None  nullexp 1.00  cost£ 90
+  proposed+strat_stop_2x             L=10% q=1.00: P(DD>L) 0.000  p95DD 0.065  stop 0.000  CAGRmed -0.52%  gross 9.7%  falsekill None  nullexp 1.00  cost£ 95
+  proposed+TR6                       L=10% q=1.00: P(DD>L) 0.000  p95DD 0.059  stop 0.000  CAGRmed -0.44%  gross 8.1%  falsekill None  nullexp 1.00  cost£ 92
+  vol_target_only                    L=10% q=1.00: P(DD>L) 0.035  p95DD 0.095  stop 0.000  CAGRmed -0.39%  gross 12.6%  falsekill None  nullexp 1.00  cost£ 99
+  grossman_zhou_only(gross 1)        L=10% q=1.00: P(DD>L) 0.507  p95DD 0.101  stop 0.507  CAGRmed -1.97%  gross 13.8%  falsekill None  nullexp 1.00  cost£ 327
+  fixed_fractional(1/N each)         L=10% q=1.00: P(DD>L) 0.979  p95DD 0.412  stop 0.000  CAGRmed -2.48%  gross 47.9%  falsekill None  nullexp 1.00  cost£ 472
+  today_micro_book+TR6               L=25% q=1.00: P(DD>L) 0.000  p95DD 0.015  stop 0.000  CAGRmed -0.04%  gross 0.8%  falsekill None  nullexp 1.00  cost£ 9
+  today_micro_per_strategy+TR6       L=25% q=1.00: P(DD>L) 0.000  p95DD 0.046  stop 0.000  CAGRmed -0.10%  gross 2.6%  falsekill None  nullexp 1.00  cost£ 25
+  proposed                           L=25% q=1.00: P(DD>L) 0.000  p95DD 0.155  stop 0.000  CAGRmed -0.94%  gross 25.2%  falsekill None  nullexp 1.00  cost£ 122
+  proposed continuous-cut (defect)   L=25% q=1.00: P(DD>L) 0.000  p95DD 0.158  stop 0.000  CAGRmed -1.37%  gross 23.5%  falsekill None  nullexp 1.00  cost£ 258
+  proposed+evidence_cut              L=25% q=1.00: P(DD>L) 0.000  p95DD 0.134  stop 0.000  CAGRmed -0.96%  gross 19.5%  falsekill None  nullexp 1.00  cost£ 109
+  proposed+strat_stop_1x             L=25% q=1.00: P(DD>L) 0.000  p95DD 0.141  stop 0.000  CAGRmed -0.94%  gross 23.4%  falsekill None  nullexp 1.00  cost£ 116
+  proposed+strat_stop_2x             L=25% q=1.00: P(DD>L) 0.000  p95DD 0.153  stop 0.000  CAGRmed -0.93%  gross 24.9%  falsekill None  nullexp 1.00  cost£ 121
+  proposed+TR6                       L=25% q=1.00: P(DD>L) 0.000  p95DD 0.139  stop 0.000  CAGRmed -0.75%  gross 20.6%  falsekill None  nullexp 1.00  cost£ 114
+  vol_target_only                    L=25% q=1.00: P(DD>L) 0.018  p95DD 0.218  stop 0.000  CAGRmed -0.71%  gross 31.4%  falsekill None  nullexp 1.00  cost£ 131
+  grossman_zhou_only(gross 1)        L=25% q=1.00: P(DD>L) 0.000  p95DD 0.220  stop 0.000  CAGRmed -2.59%  gross 29.0%  falsekill None  nullexp 1.00  cost£ 422
+  fixed_fractional(1/N each)         L=25% q=1.00: P(DD>L) 0.420  p95DD 0.412  stop 0.000  CAGRmed -2.48%  gross 47.9%  falsekill None  nullexp 1.00  cost£ 472
+  today_micro_book+TR6               L=30% q=1.00: P(DD>L) 0.000  p95DD 0.015  stop 0.000  CAGRmed -0.04%  gross 0.8%  falsekill None  nullexp 1.00  cost£ 9
+  today_micro_per_strategy+TR6       L=30% q=1.00: P(DD>L) 0.000  p95DD 0.046  stop 0.000  CAGRmed -0.10%  gross 2.6%  falsekill None  nullexp 1.00  cost£ 25
+  proposed                           L=30% q=1.00: P(DD>L) 0.000  p95DD 0.184  stop 0.000  CAGRmed -1.08%  gross 30.3%  falsekill None  nullexp 1.00  cost£ 131
+  proposed continuous-cut (defect)   L=30% q=1.00: P(DD>L) 0.000  p95DD 0.186  stop 0.000  CAGRmed -1.54%  gross 28.4%  falsekill None  nullexp 1.00  cost£ 270
+  proposed+evidence_cut              L=30% q=1.00: P(DD>L) 0.000  p95DD 0.159  stop 0.000  CAGRmed -1.11%  gross 23.6%  falsekill None  nullexp 1.00  cost£ 116
+  proposed+strat_stop_1x             L=30% q=1.00: P(DD>L) 0.000  p95DD 0.168  stop 0.000  CAGRmed -1.07%  gross 28.2%  falsekill None  nullexp 1.00  cost£ 125
+  proposed+strat_stop_2x             L=30% q=1.00: P(DD>L) 0.000  p95DD 0.181  stop 0.000  CAGRmed -1.09%  gross 29.9%  falsekill None  nullexp 1.00  cost£ 130
+  proposed+TR6                       L=30% q=1.00: P(DD>L) 0.000  p95DD 0.164  stop 0.000  CAGRmed -0.85%  gross 24.8%  falsekill None  nullexp 1.00  cost£ 121
+  vol_target_only                    L=30% q=1.00: P(DD>L) 0.015  p95DD 0.256  stop 0.000  CAGRmed -0.85%  gross 37.7%  falsekill None  nullexp 1.00  cost£ 142
+  grossman_zhou_only(gross 1)        L=30% q=1.00: P(DD>L) 0.000  p95DD 0.244  stop 0.000  CAGRmed -2.66%  gross 31.6%  falsekill None  nullexp 1.00  cost£ 431
+  fixed_fractional(1/N each)         L=30% q=1.00: P(DD>L) 0.250  p95DD 0.412  stop 0.000  CAGRmed -2.48%  gross 47.9%  falsekill None  nullexp 1.00  cost£ 472
+
+=== attacks (q=0.27 and q=1.0)
+  proposed OOS (thresholds 2016-21, test 2021-26) L=2% q=0.27 OOS: P(DD>L) 0.000  p95DD 0.013  stop 0.000  CAGRmed +0.14%  gross 1.6%  falsekill 0.0  nullexp 0.26  cost£ 21
+  proposed corr=last60days           L=2% q=0.27: P(DD>L) 0.000  p95DD 0.014  stop 0.000  CAGRmed +0.17%  gross 1.7%  falsekill 0.0  nullexp 0.26  cost£ 22
+  proposed corr=all-days (no stress) L=2% q=0.27: P(DD>L) 0.000  p95DD 0.012  stop 0.000  CAGRmed +0.15%  gross 1.5%  falsekill 0.0  nullexp 0.26  cost£ 21
+  proposed corr=stress-conditioned (biased low) L=2% q=0.27: P(DD>L) 0.000  p95DD 0.013  stop 0.000  CAGRmed +0.16%  gross 1.7%  falsekill 0.0  nullexp 0.26  cost£ 22
+  proposed rho=1 (no diversification) L=2% q=0.27: P(DD>L) 0.000  p95DD 0.010  stop 0.000  CAGRmed +0.09%  gross 1.1%  falsekill 0.0  nullexp 0.26  cost£ 20
+  proposed occupancy-scaled          L=2% q=0.27: P(DD>L) 0.000  p95DD 0.015  stop 0.000  CAGRmed +0.16%  gross 1.9%  falsekill 0.0  nullexp 0.26  cost£ 32
+  proposed H=0.5y                    L=2% q=0.27: P(DD>L) 0.000  p95DD 0.015  stop 0.000  CAGRmed +0.15%  gross 1.9%  falsekill 0.0  nullexp 0.26  cost£ 31
+  proposed H=2.0y                    L=2% q=0.27: P(DD>L) 0.000  p95DD 0.011  stop 0.000  CAGRmed +0.10%  gross 1.0%  falsekill 0.0  nullexp 0.26  cost£ 10
+  proposed OOS (thresholds 2016-21, test 2021-26) L=10% q=0.27 OOS: P(DD>L) 0.000  p95DD 0.057  stop 0.000  CAGRmed +1.03%  gross 10.6%  falsekill 0.0  nullexp 0.27  cost£ 96
+  proposed corr=last60days           L=10% q=0.27: P(DD>L) 0.000  p95DD 0.057  stop 0.000  CAGRmed +1.08%  gross 10.9%  falsekill 0.0  nullexp 0.27  cost£ 98
+  proposed corr=all-days (no stress) L=10% q=0.27: P(DD>L) 0.000  p95DD 0.054  stop 0.000  CAGRmed +1.07%  gross 11.0%  falsekill 0.0  nullexp 0.27  cost£ 97
+  proposed corr=stress-conditioned (biased low) L=10% q=0.27: P(DD>L) 0.000  p95DD 0.058  stop 0.000  CAGRmed +1.17%  gross 11.9%  falsekill 0.0  nullexp 0.27  cost£ 100
+  proposed rho=1 (no diversification) L=10% q=0.27: P(DD>L) 0.000  p95DD 0.045  stop 0.000  CAGRmed +0.63%  gross 5.1%  falsekill 0.0  nullexp 0.26  cost£ 37
+  proposed occupancy-scaled          L=10% q=0.27: P(DD>L) 0.000  p95DD 0.068  stop 0.000  CAGRmed +1.60%  gross 16.0%  falsekill 0.0  nullexp 0.27  cost£ 110
+  proposed H=0.5y                    L=10% q=0.27: P(DD>L) 0.000  p95DD 0.067  stop 0.000  CAGRmed +1.45%  gross 14.7%  falsekill 0.0  nullexp 0.27  cost£ 105
+  proposed H=2.0y                    L=10% q=0.27: P(DD>L) 0.000  p95DD 0.041  stop 0.000  CAGRmed +0.71%  gross 7.9%  falsekill 0.0  nullexp 0.27  cost£ 92
+  proposed OOS (thresholds 2016-21, test 2021-26) L=20% q=0.27 OOS: P(DD>L) 0.000  p95DD 0.110  stop 0.000  CAGRmed +2.32%  gross 21.4%  falsekill 0.0  nullexp 0.27  cost£ 115
+  proposed corr=last60days           L=20% q=0.27: P(DD>L) 0.000  p95DD 0.110  stop 0.000  CAGRmed +2.43%  gross 22.0%  falsekill 0.0  nullexp 0.27  cost£ 120
+  proposed corr=all-days (no stress) L=20% q=0.27: P(DD>L) 0.000  p95DD 0.103  stop 0.000  CAGRmed +2.40%  gross 22.1%  falsekill 0.0  nullexp 0.27  cost£ 118
+  proposed corr=stress-conditioned (biased low) L=20% q=0.27: P(DD>L) 0.000  p95DD 0.112  stop 0.000  CAGRmed +2.62%  gross 23.9%  falsekill 0.0  nullexp 0.27  cost£ 124
+  proposed rho=1 (no diversification) L=20% q=0.27: P(DD>L) 0.000  p95DD 0.073  stop 0.000  CAGRmed +1.31%  gross 12.6%  falsekill 0.0  nullexp 0.27  cost£ 101
+  proposed occupancy-scaled          L=20% q=0.27: P(DD>L) 0.000  p95DD 0.131  stop 0.000  CAGRmed +3.48%  gross 32.0%  falsekill 0.0  nullexp 0.27  cost£ 142
+  proposed H=0.5y                    L=20% q=0.27: P(DD>L) 0.000  p95DD 0.128  stop 0.000  CAGRmed +3.15%  gross 29.6%  falsekill 0.0  nullexp 0.27  cost£ 133
+  proposed H=2.0y                    L=20% q=0.27: P(DD>L) 0.000  p95DD 0.079  stop 0.000  CAGRmed +1.69%  gross 16.0%  falsekill 0.0  nullexp 0.27  cost£ 106
+  proposed OOS (thresholds 2016-21, test 2021-26) L=2% q=1.00 OOS: P(DD>L) 0.000  p95DD 0.015  stop 0.000  CAGRmed -0.11%  gross 1.4%  falsekill None  nullexp 1.00  cost£ 21
+  proposed corr=last60days           L=2% q=1.00: P(DD>L) 0.000  p95DD 0.016  stop 0.000  CAGRmed -0.13%  gross 1.6%  falsekill None  nullexp 1.00  cost£ 22
+  proposed corr=all-days (no stress) L=2% q=1.00: P(DD>L) 0.000  p95DD 0.014  stop 0.000  CAGRmed -0.11%  gross 1.4%  falsekill None  nullexp 1.00  cost£ 21
+  proposed corr=stress-conditioned (biased low) L=2% q=1.00: P(DD>L) 0.000  p95DD 0.016  stop 0.000  CAGRmed -0.13%  gross 1.5%  falsekill None  nullexp 1.00  cost£ 22
+  proposed rho=1 (no diversification) L=2% q=1.00: P(DD>L) 0.000  p95DD 0.012  stop 0.000  CAGRmed -0.09%  gross 1.1%  falsekill None  nullexp 1.00  cost£ 20
+  proposed occupancy-scaled          L=2% q=1.00: P(DD>L) 0.000  p95DD 0.017  stop 0.000  CAGRmed -0.17%  gross 1.7%  falsekill None  nullexp 1.00  cost£ 31
+  proposed H=0.5y                    L=2% q=1.00: P(DD>L) 0.000  p95DD 0.017  stop 0.000  CAGRmed -0.17%  gross 1.6%  falsekill None  nullexp 1.00  cost£ 30
+  proposed H=2.0y                    L=2% q=1.00: P(DD>L) 0.000  p95DD 0.012  stop 0.000  CAGRmed -0.06%  gross 0.9%  falsekill None  nullexp 1.00  cost£ 10
+  proposed OOS (thresholds 2016-21, test 2021-26) L=10% q=1.00 OOS: P(DD>L) 0.000  p95DD 0.068  stop 0.000  CAGRmed -0.51%  gross 9.6%  falsekill None  nullexp 1.00  cost£ 95
+  proposed corr=last60days           L=10% q=1.00: P(DD>L) 0.000  p95DD 0.069  stop 0.000  CAGRmed -0.55%  gross 9.8%  falsekill None  nullexp 1.00  cost£ 97
+  proposed corr=all-days (no stress) L=10% q=1.00: P(DD>L) 0.000  p95DD 0.067  stop 0.000  CAGRmed -0.52%  gross 9.9%  falsekill None  nullexp 1.00  cost£ 96
+  proposed corr=stress-conditioned (biased low) L=10% q=1.00: P(DD>L) 0.000  p95DD 0.071  stop 0.000  CAGRmed -0.57%  gross 10.5%  falsekill None  nullexp 1.00  cost£ 99
+  proposed rho=1 (no diversification) L=10% q=1.00: P(DD>L) 0.000  p95DD 0.053  stop 0.000  CAGRmed -0.21%  gross 4.8%  falsekill None  nullexp 1.00  cost£ 37
+  proposed occupancy-scaled          L=10% q=1.00: P(DD>L) 0.000  p95DD 0.082  stop 0.000  CAGRmed -0.74%  gross 13.6%  falsekill None  nullexp 1.00  cost£ 107
+  proposed H=0.5y                    L=10% q=1.00: P(DD>L) 0.000  p95DD 0.080  stop 0.000  CAGRmed -0.71%  gross 12.6%  falsekill None  nullexp 1.00  cost£ 102
+  proposed H=2.0y                    L=10% q=1.00: P(DD>L) 0.000  p95DD 0.054  stop 0.000  CAGRmed -0.41%  gross 7.4%  falsekill None  nullexp 1.00  cost£ 91
+  proposed OOS (thresholds 2016-21, test 2021-26) L=20% q=1.00 OOS: P(DD>L) 0.000  p95DD 0.131  stop 0.000  CAGRmed -0.78%  gross 19.4%  falsekill None  nullexp 1.00  cost£ 111
+  proposed corr=last60days           L=20% q=1.00: P(DD>L) 0.000  p95DD 0.132  stop 0.000  CAGRmed -0.89%  gross 19.9%  falsekill None  nullexp 1.00  cost£ 115
+  proposed corr=all-days (no stress) L=20% q=1.00: P(DD>L) 0.000  p95DD 0.126  stop 0.000  CAGRmed -0.79%  gross 20.1%  falsekill None  nullexp 1.00  cost£ 113
+  proposed corr=stress-conditioned (biased low) L=20% q=1.00: P(DD>L) 0.000  p95DD 0.136  stop 0.000  CAGRmed -0.90%  gross 21.4%  falsekill None  nullexp 1.00  cost£ 119
+  proposed rho=1 (no diversification) L=20% q=1.00: P(DD>L) 0.000  p95DD 0.094  stop 0.000  CAGRmed -0.52%  gross 11.9%  falsekill None  nullexp 1.00  cost£ 99
+  proposed occupancy-scaled          L=20% q=1.00: P(DD>L) 0.000  p95DD 0.156  stop 0.000  CAGRmed -1.26%  gross 27.6%  falsekill None  nullexp 1.00  cost£ 133
+  proposed H=0.5y                    L=20% q=1.00: P(DD>L) 0.000  p95DD 0.153  stop 0.000  CAGRmed -1.21%  gross 25.8%  falsekill None  nullexp 1.00  cost£ 125
+  proposed H=2.0y                    L=20% q=1.00: P(DD>L) 0.000  p95DD 0.102  stop 0.000  CAGRmed -0.58%  gross 15.0%  falsekill None  nullexp 1.00  cost£ 104
+
+=== gap and crisis attacks
+crisis bootstrap pool: 272 days (2020-02-15..05-15, 2022-01..10)
+  proposed + joint worst-day x1 on day 378 L=10% q=0.27: P(DD>L) 0.000  p95DD 0.065  stop 0.000  CAGRmed +0.36%  gross 10.2%  falsekill 0.0  nullexp 0.27  cost£ 97
+  proposed + joint worst-day x2 on day 378 L=10% q=0.27: P(DD>L) 0.006  p95DD 0.085  stop 0.006  CAGRmed -0.48%  gross 9.0%  falsekill 0.0  nullexp 0.27  cost£ 95
+  today_micro_per_strategy + joint worst-day x2 L=10% q=0.27: P(DD>L) 0.000  p95DD 0.063  stop 0.000  CAGRmed -0.33%  gross 2.6%  falsekill 0.0  nullexp 0.26  cost£ 25
+  proposed, crisis-only bootstrap (3y) L=10% q=0.27: P(DD>L) 0.000  p95DD 0.083  stop 0.000  CAGRmed -1.36%  gross 8.2%  falsekill 0.0  nullexp 0.27  cost£ 95
+  vol_target_only, crisis-only bootstrap (3y) L=10% q=0.27: P(DD>L) 0.324  p95DD 0.148  stop 0.000  CAGRmed -1.50%  gross 12.6%  falsekill 0.0  nullexp 0.27  cost£ 99
+  proposed + joint worst-day x1 on day 378 L=25% q=0.27: P(DD>L) 0.000  p95DD 0.153  stop 0.000  CAGRmed +1.25%  gross 25.8%  falsekill 0.0  nullexp 0.27  cost£ 125
+  proposed + joint worst-day x2 on day 378 L=25% q=0.27: P(DD>L) 0.006  p95DD 0.205  stop 0.006  CAGRmed -0.92%  gross 22.9%  falsekill 0.0  nullexp 0.27  cost£ 120
+  today_micro_per_strategy + joint worst-day x2 L=25% q=0.27: P(DD>L) 0.000  p95DD 0.063  stop 0.000  CAGRmed -0.33%  gross 2.6%  falsekill 0.0  nullexp 0.26  cost£ 25
+  proposed, crisis-only bootstrap (3y) L=25% q=0.27: P(DD>L) 0.000  p95DD 0.196  stop 0.000  CAGRmed -3.16%  gross 21.2%  falsekill 0.0  nullexp 0.27  cost£ 117
+  vol_target_only, crisis-only bootstrap (3y) L=25% q=0.27: P(DD>L) 0.237  p95DD 0.329  stop 0.000  CAGRmed -3.52%  gross 31.5%  falsekill 0.0  nullexp 0.27  cost£ 129
+  proposed + joint worst-day x1 on day 378 L=30% q=0.27: P(DD>L) 0.000  p95DD 0.182  stop 0.000  CAGRmed +1.51%  gross 31.0%  falsekill 0.0  nullexp 0.27  cost£ 134
+  proposed + joint worst-day x2 on day 378 L=30% q=0.27: P(DD>L) 0.004  p95DD 0.244  stop 0.004  CAGRmed -1.09%  gross 27.6%  falsekill 0.0  nullexp 0.27  cost£ 129
+  today_micro_per_strategy + joint worst-day x2 L=30% q=0.27: P(DD>L) 0.000  p95DD 0.063  stop 0.000  CAGRmed -0.33%  gross 2.6%  falsekill 0.0  nullexp 0.26  cost£ 25
+  proposed, crisis-only bootstrap (3y) L=30% q=0.27: P(DD>L) 0.000  p95DD 0.233  stop 0.000  CAGRmed -3.75%  gross 25.6%  falsekill 0.0  nullexp 0.27  cost£ 124
+  vol_target_only, crisis-only bootstrap (3y) L=30% q=0.27: P(DD>L) 0.215  p95DD 0.383  stop 0.000  CAGRmed -4.25%  gross 37.8%  falsekill 0.0  nullexp 0.27  cost£ 139
+  proposed + joint worst-day x1 on day 378 L=10% q=1.00: P(DD>L) 0.000  p95DD 0.076  stop 0.000  CAGRmed -1.05%  gross 9.0%  falsekill None  nullexp 1.00  cost£ 96
+  proposed + joint worst-day x2 on day 378 L=10% q=1.00: P(DD>L) 0.007  p95DD 0.090  stop 0.007  CAGRmed -1.57%  gross 8.0%  falsekill None  nullexp 1.00  cost£ 94
+  today_micro_per_strategy + joint worst-day x2 L=10% q=1.00: P(DD>L) 0.001  p95DD 0.071  stop 0.000  CAGRmed -0.75%  gross 2.7%  falsekill None  nullexp 1.00  cost£ 25
+  proposed, crisis-only bootstrap (3y) L=10% q=1.00: P(DD>L) 0.000  p95DD 0.090  stop 0.000  CAGRmed -2.11%  gross 7.0%  falsekill None  nullexp 1.00  cost£ 94
+  vol_target_only, crisis-only bootstrap (3y) L=10% q=1.00: P(DD>L) 0.646  p95DD 0.184  stop 0.000  CAGRmed -3.17%  gross 12.6%  falsekill None  nullexp 1.00  cost£ 98
+  proposed + joint worst-day x1 on day 378 L=25% q=1.00: P(DD>L) 0.000  p95DD 0.177  stop 0.000  CAGRmed -2.31%  gross 23.1%  falsekill None  nullexp 1.00  cost£ 119
+  proposed + joint worst-day x2 on day 378 L=25% q=1.00: P(DD>L) 0.005  p95DD 0.217  stop 0.005  CAGRmed -3.64%  gross 20.7%  falsekill None  nullexp 1.00  cost£ 115
+  today_micro_per_strategy + joint worst-day x2 L=25% q=1.00: P(DD>L) 0.000  p95DD 0.071  stop 0.000  CAGRmed -0.75%  gross 2.7%  falsekill None  nullexp 1.00  cost£ 25
+  proposed, crisis-only bootstrap (3y) L=25% q=1.00: P(DD>L) 0.000  p95DD 0.213  stop 0.000  CAGRmed -4.98%  gross 18.3%  falsekill None  nullexp 1.00  cost£ 112
+  vol_target_only, crisis-only bootstrap (3y) L=25% q=1.00: P(DD>L) 0.557  p95DD 0.399  stop 0.000  CAGRmed -7.62%  gross 31.7%  falsekill None  nullexp 1.00  cost£ 126
+  proposed + joint worst-day x1 on day 378 L=30% q=1.00: P(DD>L) 0.000  p95DD 0.210  stop 0.000  CAGRmed -2.73%  gross 27.9%  falsekill None  nullexp 1.00  cost£ 127
+  proposed + joint worst-day x2 on day 378 L=30% q=1.00: P(DD>L) 0.004  p95DD 0.257  stop 0.004  CAGRmed -4.37%  gross 25.0%  falsekill None  nullexp 1.00  cost£ 122
+  today_micro_per_strategy + joint worst-day x2 L=30% q=1.00: P(DD>L) 0.000  p95DD 0.071  stop 0.000  CAGRmed -0.75%  gross 2.7%  falsekill None  nullexp 1.00  cost£ 25
+  proposed, crisis-only bootstrap (3y) L=30% q=1.00: P(DD>L) 0.000  p95DD 0.252  stop 0.000  CAGRmed -5.97%  gross 22.2%  falsekill None  nullexp 1.00  cost£ 118
+  vol_target_only, crisis-only bootstrap (3y) L=30% q=1.00: P(DD>L) 0.533  p95DD 0.459  stop 0.000  CAGRmed -9.13%  gross 38.1%  falsekill None  nullexp 1.00  cost£ 134
+
+=== Kraken (planted, every cell null: nothing crypto passed)
+  kraken proposed                    L=10% q=1.00: P(DD>L) 0.000  p95DD 0.059  stop 0.000  CAGRmed -0.54%  gross 1.1%  falsekill None  nullexp 1.00  cost£ 130
+  kraken micro_book+TR6              L=10% q=1.00: P(DD>L) 0.000  p95DD 0.023  stop 0.000  CAGRmed -0.16%  gross 0.3%  falsekill None  nullexp 1.00  cost£ 38
+  kraken proposed                    L=25% q=1.00: P(DD>L) 0.000  p95DD 0.142  stop 0.000  CAGRmed -1.40%  gross 2.7%  falsekill None  nullexp 1.00  cost£ 325
+  kraken micro_book+TR6              L=25% q=1.00: P(DD>L) 0.000  p95DD 0.023  stop 0.000  CAGRmed -0.16%  gross 0.3%  falsekill None  nullexp 1.00  cost£ 38
+  kraken proposed                    L=30% q=1.00: P(DD>L) 0.000  p95DD 0.169  stop 0.000  CAGRmed -1.69%  gross 3.3%  falsekill None  nullexp 1.00  cost£ 389
+  kraken micro_book+TR6              L=30% q=1.00: P(DD>L) 0.000  p95DD 0.023  stop 0.000  CAGRmed -0.16%  gross 0.3%  falsekill None  nullexp 1.00  cost£ 38
+sha1 a7b30b03ec0aef257346fe1b1723dc57121fddd4

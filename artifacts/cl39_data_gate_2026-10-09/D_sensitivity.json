@@ -1,0 +1,92 @@
+{
+ "as_of": "2026-10-08",
+ "sensitivity": {
+  "N_daily_series": 1336,
+  "flat_run": {
+   "10": 121,
+   "20": 86,
+   "3": 596,
+   "5": 287
+  },
+  "flat_run_last504": {
+   "10": 35,
+   "3": 108,
+   "5": 75
+  },
+  "granularity_p5": {
+   "0.001": 897,
+   "0.005": 33,
+   "0.01": 8,
+   "0.05": 4
+  },
+  "history_floor": {
+   "1008": 113,
+   "252": 13,
+   "2520": 361,
+   "504": 45,
+   "756": 86
+  },
+  "intraday_clock_alignment_last5000": {
+   "15m": {
+    "age_vs_2026-10-08": {
+     "<=1d": 191,
+     ">30d": 9
+    },
+    "aligned_ge_0.99": 64,
+    "aligned_lt_0.5": 133,
+    "median_share": 0.35,
+    "phase_consistent_ge_0.95": 64,
+    "phase_lt_0.8": 136,
+    "sampled": 200
+   },
+   "1h": {
+    "age_vs_2026-10-08": {
+     "<=1d": 188,
+     ">30d": 12
+    },
+    "aligned_ge_0.99": 92,
+    "aligned_lt_0.5": 104,
+    "median_share": 0.124,
+    "phase_consistent_ge_0.95": 132,
+    "phase_lt_0.8": 1,
+    "sampled": 200
+   },
+   "4h_from_1h_stride": {
+    "median": 0.31,
+    "phase_consistent_ge_0.95": 22,
+    "phase_lt_0.5": 146,
+    "sampled": 199
+   }
+  },
+  "neighbour_any_flag_sample": {
+   "flagged": 3,
+   "sampled": 150
+  },
+  "seam_bound": {
+   "1.0": 171,
+   "1.5": 121,
+   "2.0": 101,
+   "3.0": 62,
+   "4.0": 51
+  },
+  "stale_days": {
+   "14": 117,
+   "3": 117,
+   "30": 114,
+   "365": 98,
+   "60": 107,
+   "7": 117
+  },
+  "zero_return_share": {
+   "0.05": 213,
+   "0.1": 69,
+   "0.2": 39,
+   "0.4": 19
+  },
+  "zero_share_last504": {
+   "0.05": 100,
+   "0.1": 71,
+   "0.2": 38
+  }
+ }
+}
