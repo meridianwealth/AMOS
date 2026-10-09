@@ -103,7 +103,8 @@ from adaptive_apex.runtime.adaptive_proposal import (
     ADAPTIVE_PROPOSAL_REFUSED, AdaptiveProposalLedger, AdaptiveProposalMisuse)
 from adaptive_apex.runtime.candidate_values import CandidateLedger
 from adaptive_apex.runtime.prediction_ledger import PredictionLedger
-from adaptive_apex.runtime.regime_estimator import filtered_labels
+from adaptive_apex.runtime.regime_estimator import (
+    LABELLER_VERSION, filtered_labels, labeller_depth)
 
 RECORD_REL = "data/loop_state/bg_regime_proposals.jsonl"
 
@@ -264,13 +265,24 @@ def proposal_id(run_on: str, instrument: str, parameter: str) -> str:
 
 # ------------------------------------------------------- the hit sequence
 
-def hit_sequence(series: Sequence[Mapping], q: float) -> Tuple[List[str], List[int]]:
+def hit_sequence(series: Sequence[Mapping], q: float, *,
+                 labeller: Optional[str] = None) -> Tuple[List[str], List[int]]:
     """(timestamps, hits) from the LIVE causal labeller. A hit is a bar
     the labeller did not call calm — the exceedance of the volatility
     threshold, read off `filtered_labels`' own output rather than
     recomputed. Re-implementing the threshold here would be a second
-    estimator, which is the defect this estate is named for."""
-    labels = filtered_labels(series, vol_quantile=float(q))
+    estimator, which is the defect this estate is named for.
+
+    `labeller` (F60 / CL-171, 2026-10-09): None is the live labeller at its
+    own defaults; a NAMED version re-derives with that version's threshold
+    depth, so a forecast is scored under the labeller it was made with.
+    The depth is never restated here — `regime_estimator.labeller_depth`
+    owns the map and refuses a version it cannot reproduce."""
+    if labeller is None:
+        labels = filtered_labels(series, vol_quantile=float(q))
+    else:
+        labels = filtered_labels(series, vol_quantile=float(q),
+                                 depth=labeller_depth(labeller))
     ks = sorted(labels)
     return ks, [0 if labels[k][0] == CALM else 1 for k in ks]
 
@@ -596,6 +608,9 @@ def probe_vol_quantile(instrument: str, series: Sequence[Mapping], *,
     ts, hits = hit_sequence(series, q)
     seen = {"instrument": instrument, "parameter": LIVE_PARAMETER,
             "current_value": q, "declared_share": declared,
+            # F60: the labeller every figure on this row was made with;
+            # `_score` re-derives under the same one.
+            "labeller_version": LABELLER_VERSION,
             "labelled_bars": len(hits),
             "first_labelled": (ts[0] if ts else None),
             "last_labelled": (ts[-1] if ts else None)}
@@ -687,10 +702,13 @@ def probe_vol_quantile(instrument: str, series: Sequence[Mapping], *,
                "60-bar regime-bucket floor is clear on every cached "
                "instrument (measured 2026-10-09) — so the benefit is "
                "UNPROVEN and the if-applied head is how it gets settled. "
-               "The measured CAUSE is the expanding estimation window, and "
-               "shortening it is NOT proposed: Pesaran & Timmermann (2007) "
-               "show pre-break data can be optimal to keep, and a window "
-               "change is a code change, outside D7's parameter class"),
+               "The estimation window is NOT this proposal's parameter: it "
+               "was bounded by F60 (CL-171) as a code change outside D7's "
+               "parameter class, at the depth R-EST-5's out-of-sample "
+               "selection chose rather than a blanket shortening, which "
+               "Pesaran & Timmermann (2007) refuse because pre-break data "
+               "can be optimal to keep; every figure here is under "
+               f"labeller {LABELLER_VERSION}"),
     )
     return draft
 
@@ -842,9 +860,14 @@ class RegimeProposalSeam:
                            "why": "the instrument's series is absent at the horizon"}
                     for head in ("no_change", "if_applied")}
         scores = {}
+        # F60: re-derive under the labeller the row was MADE with. A row
+        # without the field predates it, and every such row was written
+        # under the unbounded labeller — FILTERED-1 — which is DERIVED from
+        # the record: the field was added in the same act as the bound.
+        made_with = str(r.get("labeller_version") or "FILTERED-1")
         for head, q in (("no_change", float(r["current_value"])),
                         ("if_applied", float(r["proposed_value"]))):
-            ts, hits = hit_sequence(series, q)
+            ts, hits = hit_sequence(series, q, labeller=made_with)
             fresh = [h for t, h in zip(ts, hits) if str(t) > after]
             fc = r["forecasts"][head]
             if len(fresh) < horizon:
@@ -866,9 +889,11 @@ class RegimeProposalSeam:
                 "log_score": round(log_score(fc["probs"], actual), 6),
                 "class": cls, "why": why,
                 "bars_after_proposal": len(fresh),
+                "labeller_version": made_with,
                 "basis": (f"the first {horizon} labelled bar(s) strictly after "
-                          f"{after}, relabelled causally at q={q:g}; no bar "
-                          "the forecast was fitted on is scored")}
+                          f"{after}, relabelled causally at q={q:g} under "
+                          f"{made_with}; no bar the forecast was fitted on "
+                          "is scored")}
         return scores
 
     def raise_from(self, *, series_by_instrument: Mapping[str, Sequence[Mapping]]

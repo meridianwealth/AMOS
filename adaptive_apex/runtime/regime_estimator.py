@@ -30,6 +30,12 @@ the whole history and labelling backwards is the ordinary way this is done and
 it makes every label know the future — the same shape as the survivorship
 defect, in the time dimension.
 
+*(Dated note, 2026-10-09, F60 / CL-171: the paragraph above is about `fit`,
+whose window is the caller's. The CAUSAL LABELLER `filtered_labels` — the
+path every live caller uses — no longer takes an expanding sample: its
+threshold reads the last `THRESHOLD_DEPTH_BARS` bars, per R-EST-5, and the
+unbounded labeller survives as FILTERED-1 for reproduction only.)*
+
 **IT EMITS ONLY WHAT R-VOC-4 PERMITS IT TO.** Ruled by Hussain 2026-08-14: a
 model reading one instrument's returns, realised volatility and drawdown may
 place mass on `LOW_VOLATILITY_RANGE`, `VOLATILE_DRAWDOWN` and
@@ -111,6 +117,81 @@ FLOOR = 1e-3
 
 class RegimeEstimatorError(ValueError):
     """The estimator was asked for something it cannot honestly answer."""
+
+
+#: **THE DEPTH OF THE CAUSAL LABELLER'S THRESHOLD SAMPLE, IN BARS** (F60 /
+#: CL-171, 2026-10-09). `filtered_labels` takes its calm/volatile threshold
+#: as a quantile of the volatilities observed strictly before each bar; this
+#: is how many of them. Before this date the sample was every past bar —
+#: unbounded — so a falling volatility level carried a high-volatility past
+#: into today's boundary and the volatile share drifted to 0.083-0.200 against
+#: a declared 0.300 on all ten regime-loop instruments.
+#:
+#: R1 — BASIS: **primary source cited, then derived from simulation, then
+#: confirmed on data the selection never read.** R-EST-5 (Hussain,
+#: 2026-08-14) rules that window depth is *"derived, not set"*: a floor of
+#: 250 bars, and *"above the floor, depth selected by out-of-sample score
+#: with evidence recorded ... fixed to the model version ... never a runtime
+#: setting"*. 1,008 is the candidate (of 252, 504, 756, 1,008, 1,512 and
+#: unbounded) with the smallest WORST-CASE accuracy regret against a known
+#: oracle over six planted worlds (stationary, secular decline, break down,
+#: break up, small break, secular rise; 200 seeds each) under a rule written
+#: before the run, `scripts/mc_f60_regime_window.py`. Its cost is stated, not
+#: hidden: on a STATIONARY world the unbounded window is more accurate (0.929
+#: against 0.901, Clark & McCracken's "in the absence of a break, the
+#: recursive scheme is always best"), and 1,512 sits within one standard
+#: error of 1,008. On each instrument's LAST THIRD — never read by the
+#: selection — the corrected coverage occasion fell from 9 of 10 instruments
+#: to 1 and from 18 of 40 other cached series to 6, while the label's
+#: forward-volatility separation ROSE (1.115 to 1.146; 1.171 to 1.200).
+#: `research/R-F60-regime-estimation-window.md` carries all of it.
+THRESHOLD_DEPTH_BARS = 1008
+
+#: R-EST-5's floor, quoted: *"Floor = the greater of the longest indicator
+#: warm-up and 250 bars"*. The warm-up (`LOOKBACK`) is spent before the first
+#: feature exists, so the floor on the threshold SAMPLE is the 250.
+MIN_THRESHOLD_DEPTH_BARS = 250
+
+#: **WHICH LABELLER MADE A LABEL.** Two depths are two labellers, exactly as
+#: CROSS-1 and CROSS-2 are two models: a record that stores labels, or
+#: re-derives them later to score a forecast, must say which one, or a
+#: forecast made under one is scored under the other. FILTERED-1 is the
+#: unbounded labeller every record before 2026-10-09 was made with; it is
+#: kept REPRODUCIBLE (`depth=None`), never deleted.
+LABELLER_VERSION = "FILTERED-2"
+LABELLER_DEPTHS = {"FILTERED-1": None, "FILTERED-2": THRESHOLD_DEPTH_BARS}
+
+
+def labeller_depth(version: str) -> Optional[int]:
+    """The threshold depth a labeller version used. **Refuses an unknown
+    version** rather than defaulting to the current one: a record naming a
+    labeller this module does not know is a record nothing here can
+    reproduce, and scoring it with today's labeller would be the mix this
+    map exists to prevent."""
+    try:
+        return LABELLER_DEPTHS[version]
+    except KeyError:
+        raise RegimeEstimatorError(
+            f"labeller version {version!r} is not one this module can "
+            f"reproduce; known: {sorted(LABELLER_DEPTHS)}") from None
+
+
+def _check_depth(depth) -> Optional[int]:
+    if depth is None:
+        return None
+    if isinstance(depth, bool) or not isinstance(depth, int):
+        raise RegimeEstimatorError(
+            f"depth {depth!r} is not a whole number of bars; R-EST-5 "
+            "expresses window depth in bars")
+    if depth < MIN_THRESHOLD_DEPTH_BARS:
+        raise RegimeEstimatorError(
+            f"depth {depth} is below R-EST-5's floor of "
+            f"{MIN_THRESHOLD_DEPTH_BARS} bars. A quantile over fewer is "
+            "an order statistic of noise, and the floor is a ruling, not a "
+            "default to be tuned past")
+    return depth
+
+
 
 
 @dataclass(frozen=True)
@@ -373,7 +454,8 @@ def smoothed_labels(window: Sequence[Mapping], *,
 
 def filtered_labels(window: Sequence[Mapping], *,
                     vol_quantile: float = 0.70,
-                    min_history: int = 252) -> dict:
+                    min_history: int = 252,
+                    depth: Optional[int] = THRESHOLD_DEPTH_BARS) -> dict:
     """Causal labels. **THE SIGNAL, and the only kind a backtest may condition
     on.**
 
@@ -404,7 +486,24 @@ def filtered_labels(window: Sequence[Mapping], *,
     Returns {ts: (state, "FILTERED")} — the `information_set` §35 reserves for
     calls made in real time, which is what lets `score_agreement` tell the two
     apart.
+
+    **THE SAMPLE IS BOUNDED, AND THAT IS A RULING APPLIED, NOT A TUNING**
+    (F60 / CL-171, 2026-10-09). The threshold is the quantile of the last
+    `depth` volatilities strictly before the bar — `THRESHOLD_DEPTH_BARS`,
+    whose R1 note carries the selection and its evidence. Until this date the
+    sample was every past bar, which R-EST-5 does not permit (*"depth
+    selected by out-of-sample score with evidence recorded"*): `fit` had the
+    ruling's floor and this, the path every live caller uses, had nothing.
+    WHICH bars are labelled is unchanged — that is `min_history`'s alone —
+    so no caller's alignment moves; only states can.
+
+    `depth=None` is the retired unbounded labeller, FILTERED-1, kept so a
+    record made under it can be reproduced. A depth below R-EST-5's floor is
+    REFUSED. Callers take the default; a caller that passes a depth is a
+    research or reproduction path and must say which labeller it made
+    (`labeller_depth`).
     """
+    depth = _check_depth(depth)
     closes = _closes(window)
     usable = [(i, f) for i, f in
               ((i, features_at(closes, i)) for i in range(len(closes)))
@@ -414,10 +513,11 @@ def filtered_labels(window: Sequence[Mapping], *,
     seen, out = [], {}
     for n, (i, f) in enumerate(usable):
         if n >= min_history:
-            # Threshold from the PAST only. `seen` holds every volatility
-            # observed strictly before this bar, kept sorted so the quantile
-            # is the same order statistic `smoothed_labels` takes — the two
-            # differ in their SAMPLE, deliberately, and in nothing else.
+            # Threshold from the PAST only. `seen` holds the last `depth`
+            # volatilities observed strictly before this bar (every one,
+            # under FILTERED-1), kept sorted so the quantile is the same
+            # order statistic `smoothed_labels` takes — the two differ in
+            # their SAMPLE, deliberately, and in nothing else.
             threshold = _quantile(seen, vol_quantile)
             if f.volatility <= threshold:
                 state = "LOW_VOLATILITY_RANGE"
@@ -426,6 +526,11 @@ def filtered_labels(window: Sequence[Mapping], *,
                          else "VOLATILE_ADVANCE")
             out[closes[i][0]] = (state, "FILTERED")
         bisect.insort(seen, f.volatility)
+        if depth is not None and n >= depth:
+            # The bar leaving the window is the one `depth` places back.
+            # Any element equal to its value is the same value, so removing
+            # the leftmost match is exact.
+            seen.pop(bisect.bisect_left(seen, usable[n - depth][1].volatility))
     return out
 
 

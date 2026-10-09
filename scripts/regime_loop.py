@@ -279,6 +279,11 @@ def main() -> int:
                 "instrument": sym,
                 "declared_regime": state,
                 "information_set": info_set,
+                # F60 / CL-171: WHICH labeller made this call. The
+                # threshold's sample was bounded on 2026-10-09, so rows
+                # before and after are two labellers; without this field
+                # the change would read as the market turning volatile.
+                "labeller_version": re_.LABELLER_VERSION,
                 "as_of_bar": last_ts,
                 "live_price": px,
                 "ticks_since_bar_close": len(ticks),
