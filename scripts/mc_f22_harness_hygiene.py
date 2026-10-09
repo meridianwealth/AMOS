@@ -3,6 +3,11 @@ CL-156, CL-201): harnesses, tests and daemons that contaminate what they
 measure, or measure the wrong thing.
 
     py -3.14 scripts/mc_f22_harness_hygiene.py [--arms FENCE,SEQ,FX,YAML,CLOSURE]
+    py -3.14 scripts/mc_f22_harness_hygiene.py --record artifacts/mc_f22_harness_hygiene_<date>.json
+
+A run writes a SCRATCH report; `artifacts/mc_f22_harness_hygiene.json` (the
+record addendum F22 cites) is never rewritten, and `--record` refuses a path
+that exists (CL-204).
 
 FIVE ARMS. Each runs the REAL code on a healthy twin that must stay GREEN and
 on plants that must go RED, on the same path; the verdict names how many
@@ -405,7 +410,10 @@ ARMS = {"FENCE": arm_fence, "SEQ": arm_seq, "FX": arm_fx, "YAML": arm_yaml,
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arms", default=",".join(ARMS))
-    ap.add_argument("--no-write", action="store_true")
+    ap.add_argument("--record", default=None,
+                    help="write the report as a NEW record under artifacts/ "
+                         "(refused if the path exists); without it a run "
+                         "writes a scratch file (CL-204)")
     a = ap.parse_args(argv)
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -422,9 +430,10 @@ def main(argv=None) -> int:
     verdict = "GREEN" if states == {"GREEN"} and ran and red == ran else "RED"
     summary = f"{verdict}: {len(out)} arm(s), {red} of {ran} plants RED"
     print(summary)
-    if not a.no_write:
-        ARTIFACT.write_text(json.dumps({"verdict": summary, "seed": SEED, "arms": out},
-                                       indent=1, sort_keys=True, default=str), encoding="utf-8")
+    from adaptive_apex.governance.gate_report import write_report
+    path = write_report({"verdict": summary, "seed": SEED, "arms": out},
+                        ARTIFACT.name, record=a.record)
+    print(f"wrote {path}")
     return 0 if verdict == "GREEN" else 1
 
 

@@ -8,6 +8,11 @@ creation sweep's stages a PROVABLE NO-OP, and can this gate tell if it is not?
     py -3.14 scripts/mc_loop_stage_noop.py --plant-reorder-cells
     py -3.14 scripts/mc_loop_stage_noop.py --plant-mutate-context
     py -3.14 scripts/mc_loop_stage_noop.py --twice           # B3 determinism
+    py -3.14 scripts/mc_loop_stage_noop.py --all-plants --record artifacts/mc_loop_stage_noop_<date>.json
+
+Every run writes a SCRATCH report and leaves `artifacts/mc_loop_stage_noop.json`
+— the record addendum 618 cites — untouched; `--record` writes a NEW record
+and refuses a path that exists (CL-204, F22, 2026-10-09).
 
 THE DEFECT THIS GATE STANDS OVER
 =================================
@@ -871,6 +876,12 @@ def main() -> int:
                          "the digests")
     for name in PLANTS:
         ap.add_argument(f"--plant-{name}", action="store_true")
+    ap.add_argument("--record", default=None,
+                    help="write the report as a NEW record under artifacts/ "
+                         "(refused if the path exists); without it the run "
+                         "writes a scratch file and the committed "
+                         f"{ARTIFACT.relative_to(REPO).as_posix()} — addendum "
+                         "618's evidence — is never touched (CL-204)")
     args = ap.parse_args()
 
     chosen = [n for n in PLANTS
@@ -942,10 +953,13 @@ def main() -> int:
             f"{report['plants_caught']} of {n_ran} plants RAN and were caught")
     report["verdict"] = line
     print("\n" + line)
-    ARTIFACT.parent.mkdir(parents=True, exist_ok=True)
-    ARTIFACT.write_text(json.dumps(report, indent=1, sort_keys=True),
-                        encoding="utf-8")
-    print(f"wrote {ARTIFACT.relative_to(REPO).as_posix()}")
+    # CL-204 (F22, 2026-10-09): ~~`ARTIFACT.write_text(...)` on every run~~ —
+    # a run against another session's hub change replaced the record addendum
+    # 618 cites. A run now writes a scratch file; only `--record PATH` writes
+    # a record, and only to a path that does not exist yet.
+    from adaptive_apex.governance.gate_report import write_report
+    out = write_report(report, ARTIFACT.name, record=args.record)
+    print(f"wrote {out}")
     return rc
 
 
