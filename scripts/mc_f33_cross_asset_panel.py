@@ -274,9 +274,15 @@ def real_data() -> dict:
     for name, panel in (("retired_csv", csvp), (P.DEFINITION, P.frozen_history())):
         ds = sorted(panel)
         cut = int(len(ds) * 0.6)
+        # PINNED to CROSS-1 by F40 (CL-137, 2026-10-08): this table is the
+        # evidence addendum 638 cites (DISLOCATION 33.1% vs 1.0%), measured on
+        # CROSS-1's absolute scales, and it stays reproducible as such — the
+        # same reason this fold kept `mc_f11_regime_modules.py` on the retired
+        # record. The CROSS-2 table is `mc_f40_cross_asset_scales.py`'s.
         p = C.fit(panel, fit_input_span_end=ds[cut - 1], recorded_at=ds[cut - 1],
                   effective_from=ds[cut], decided_by="gate",
-                  decision_basis="the loop's own 60% rule").parameters
+                  decision_basis="the loop's own 60% rule",
+                  model_version=C.CROSS_1).parameters
         held, top, together = ds[cut:], {}, []
         for d in held:
             dist, _ = C._distribute(panel[d], p)

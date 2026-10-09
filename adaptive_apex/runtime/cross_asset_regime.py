@@ -73,7 +73,15 @@ from adaptive_apex.runtime.regime_estimator import (
 )
 
 FAMILY = "regime.cross_asset.panel"
-MODEL_VERSION = "CROSS-1"
+#: CROSS-2 (F40 / CL-137, 2026-10-08): the four logistic scales are FITTED on
+#: the fit span in each input's own dispersion; CROSS-1 had absolute
+#: constants. Two versions are two models — the loop keys its record on this.
+MODEL_VERSION = "CROSS-2"
+#: The retired model, kept REPRODUCIBLE rather than deleted: `fit(...,
+#: model_version=CROSS_1)` records these constants as its scales, so every
+#: call written under CROSS-1 can still be recomputed from its own set.
+CROSS_1 = "CROSS-1"
+MODEL_VERSIONS = (CROSS_1, MODEL_VERSION)
 
 #: R-EST-5's floor, same as the single-asset model. Panel rows, not bars —
 #: the panel is already one row per trading day with its own warm-up spent.
@@ -98,15 +106,147 @@ NOT_EMITTABLE = {
 #: Columns every panel row must carry before the estimator will use it.
 REQUIRED = ("vix", "term_ratio", "participation", "rho_proxy")
 
+#: column -> the parameter holding its threshold.
+THRESHOLD_OF = {"vix": "vix_high", "term_ratio": "term_inversion",
+                "rho_proxy": "rho_high", "participation": "participation_weak"}
+
+
+def scale_key(column: str) -> str:
+    """The parameter name a fitted set records `column`'s logistic scale under."""
+    return f"scale_{column}"
+
+
+#: CROSS-1's four scales, in each input's own units. **R1 — BASIS: none was
+#: ever stated** (commit `79444a6` gives a basis for its other constants and
+#: none for these). On `PANEL-I1`'s fit span they are 0.035 of VIX's standard
+#: deviation and 1.4 of `rho_proxy`'s — a step and a near-constant in one
+#: model (CL-137). Kept ONLY so a CROSS-1 set can be rebuilt; nothing new is
+#: fitted on them.
+CROSS_1_SCALES = {"vix": 0.25, "term_ratio": 0.06, "rho_proxy": 0.30,
+                  "participation": 0.25}
+
+#: The logistic is 0.95 at z = ln 19 (and 0.05 at -ln 19). Dividing by it makes
+#: a scale read as "the 5%-95% band spans the threshold +/- WIDTH dispersions".
+SOFT_BAND_Z = math.log(19.0)
+
+#: How many robust standard deviations either side of a threshold the 5%-95%
+#: band spans, ONE value shared by all four inputs. R1 — BASIS: chosen a
+#: priori — one dispersion is the conventional "clearly past it" distance, and
+#: sharing it is what makes the four terms comparable: CL-137's defect was
+#: that the effective width ran from 0.035 to 1.4 standard deviations with no
+#: stated reason. **This is a choice of SHARPNESS, not of weight**, and not an
+#: estimate: the smooth-transition literature estimates sharpness per
+#: transition against a dependent variable (van Dijk, Terasvirta & Franses
+#: 2002, s.5.2), and this unsupervised model has none to estimate against.
+#: The F40 measurement (`research/R-F40-cross-asset-scales.md`) is the record
+#: of what was tried and why this was not tuned to it.
+SOFT_BAND_WIDTH = 1.0
+
+#: Qn's consistency constant for the Gaussian (Rousseeuw & Croux 1993, JASA
+#: 88:1273). Primary source cited.
+QN_GAUSSIAN = 2.2219
+
+
+def qn_scale(values: Sequence[float]) -> float:
+    """Rousseeuw & Croux's Qn: 2.2219 x the k-th smallest |x_i - x_j|, i < j,
+    k = C(h, 2), h = n // 2 + 1. Exact, deterministic, O(n log n) per probe.
+
+    **Qn, not the standard deviation and not the MAD.** Measured on
+    `PANEL-I1`'s fit span (F40): 2% of rows planted as spikes move the SD by
+    +43% to +220% and Qn by +4% to +6%, so an SD-scaled model would soften
+    VIX threefold the first time a crash entered its fit. Qn keeps the MAD's
+    50% breakdown point at 82% Gaussian efficiency against the MAD's 37%, and
+    needs no location estimate — VIX and the variance ratio are skewed, which
+    the MAD's symmetric construction assumes away (Rousseeuw & Croux 1993).
+
+    The k-th order statistic of the n(n-1)/2 differences is found without
+    materialising them: bisection on the value, counting pairs at or below a
+    probe with two pointers over the sorted sample, then the largest
+    difference not above the bracket. No randomness; the result is one of
+    the sample's own differences, exactly.
+    """
+    xs = sorted(float(v) for v in values)
+    n = len(xs)
+    if n < 2:
+        raise RegimeEstimatorError("Qn needs at least two values")
+    h = n // 2 + 1
+    k = h * (h - 1) // 2
+
+    def count_le(t: float) -> int:
+        c, j = 0, 0
+        for i in range(n):
+            if j < i + 1:
+                j = i + 1
+            while j < n and xs[j] - xs[i] <= t:
+                j += 1
+            c += j - i - 1
+        return c
+
+    if count_le(0.0) >= k:
+        return 0.0            # the k-th difference is a tie; the caller refuses
+    lo, hi = 0.0, xs[-1] - xs[0]
+    for _ in range(2000):
+        if hi - lo <= 0.0:
+            break
+        mid = lo + (hi - lo) / 2.0
+        if mid <= lo or mid >= hi:
+            break
+        if count_le(mid) >= k:
+            hi = mid
+        else:
+            lo = mid
+    # `hi` now brackets the k-th difference from above; return the sample's
+    # own largest difference not exceeding it.
+    best, j = 0.0, 0
+    for i in range(n):
+        if j < i:
+            j = i
+        while j + 1 < n and xs[j + 1] - xs[i] <= hi:
+            j += 1
+        if j > i:
+            best = max(best, xs[j] - xs[i])
+    return QN_GAUSSIAN * best
+
+
+def fitted_scales(rows: Mapping[str, Mapping], *, model_version: str) -> dict:
+    """The four logistic scales a set of `model_version` records.
+
+    CROSS-2: SOFT_BAND_WIDTH x Qn of the column over the FIT rows / ln 19. A
+    column with no dispersion over its fit span is REFUSED, not given a
+    default: a transition "almost constant in the whole sample" is the case
+    the smooth-transition literature names as one where estimation fails
+    (van Dijk, Terasvirta & Franses 2002, s.5.2), and a zero scale is a step.
+    """
+    if model_version == CROSS_1:
+        return {scale_key(c): v for c, v in CROSS_1_SCALES.items()}
+    if model_version != MODEL_VERSION:
+        raise RegimeEstimatorError(
+            f"unknown model version {model_version!r}; known: {MODEL_VERSIONS}")
+    out = {}
+    for c in REQUIRED:
+        q = qn_scale([r[c] for r in rows.values()])
+        if not q > 0.0:
+            raise RegimeEstimatorError(
+                f"{c} has no dispersion over the fit span (Qn = 0); a logistic "
+                "scaled by it would be a step. Refused rather than defaulted.")
+        out[scale_key(c)] = SOFT_BAND_WIDTH * q / SOFT_BAND_Z
+    return out
+
 
 def fit(panel: Mapping, *, fit_input_span_end: str, recorded_at: str,
         effective_from: str, decided_by: str = "",
-        decision_basis: str = "") -> ParameterSet:
-    """Fit thresholds on panel rows at or before `fit_input_span_end`.
+        decision_basis: str = "",
+        model_version: str = MODEL_VERSION) -> ParameterSet:
+    """Fit thresholds AND logistic scales on rows at or before `fit_input_span_end`.
 
     **The span is enforced by SELECTION, not by trust.** The caller may hand
     the whole panel; only rows up to the declared span end are read, and the
-    count of what was used is recorded on the set.
+    count of what was used is recorded on the set. The scales are measured on
+    the SAME selected rows, so a panel that grows cannot move them — the
+    pinned-fit guarantee F33 gave the thresholds now covers the scales too.
+
+    `model_version=CROSS_1` rebuilds the retired model, its absolute scales
+    recorded on the set, so a CROSS-1 call stays recomputable.
     """
     rows = {d: r for d, r in panel.items()
             if d <= fit_input_span_end and all(c in r for c in REQUIRED)}
@@ -119,9 +259,10 @@ def fit(panel: Mapping, *, fit_input_span_end: str, recorded_at: str,
     vix = sorted(r["vix"] for r in rows.values())
     rho = sorted(r["rho_proxy"] for r in rows.values())
     part = sorted(r["participation"] for r in rows.values())
+    scales = fitted_scales(rows, model_version=model_version)
     return ParameterSet(
         family=FAMILY, instance_id=f"{FAMILY}@{fit_input_span_end}",
-        model_version=MODEL_VERSION, recorded_at=recorded_at,
+        model_version=model_version, recorded_at=recorded_at,
         fit_input_span_end=fit_input_span_end, effective_from=effective_from,
         effective_from_decided_by=decided_by,
         effective_from_decision_basis=decision_basis,
@@ -136,6 +277,7 @@ def fit(panel: Mapping, *, fit_input_span_end: str, recorded_at: str,
             # backwardation to wherever this sample happened to sit.
             "term_inversion": 1.0,
             "fit_rows": len(rows),
+            **scales,
         },
         stated_gaps=(
             "Credit spreads absent: BAMLH0A0HYM2 is licence-restricted on "
@@ -145,7 +287,12 @@ def fit(panel: Mapping, *, fit_input_span_end: str, recorded_at: str,
             "Thresholds are empirical quantiles, not a fitted mixture; the "
             "state count is taken from R-VOC-4's vocabulary rather than "
             "selected by an information criterion.",
-        ))
+        ) + (() if model_version == CROSS_1 else (
+            f"Logistic scales are {SOFT_BAND_WIDTH:g} Qn robust standard "
+            "deviation(s) of each input over the fit span, ONE width chosen a "
+            "priori for all four: sharpness is not estimated per input, "
+            "because no labelled target exists to estimate it against.",
+        )))
 
 
 class CrossAssetEstimator:
@@ -164,7 +311,9 @@ class CrossAssetEstimator:
     def model_version(self) -> str:
         if self._resolved is None:
             return MODEL_VERSION
-        return (f"{MODEL_VERSION}@{self._resolved.instance_id}"
+        # The RESOLVED set's version, not the module's: a CROSS-1 set rebuilt
+        # for a reproduction must never be labelled with the newer model.
+        return (f"{self._resolved.model_version}@{self._resolved.instance_id}"
                 f"/known={self._resolved.recorded_at}"
                 f"/span={self._resolved.fit_input_span_end}")
 
@@ -194,11 +343,25 @@ def _distribute(row: Mapping, p: Mapping) -> tuple:
     the market cannot lay off: the term structure inverted AND names moving
     together. Either alone is common; both at once is not, and that is what
     makes the state worth a name.
+
+    **The scales come from the SET, never from here** (F40 / CL-137). Each is
+    in its own input's units and was fitted with the thresholds; a set that
+    carries none is refused rather than given CROSS-1's constants, because a
+    default here would silently re-introduce the model the set does not say
+    it is.
     """
-    vix_hot = _soft(row["vix"], p["vix_high"], scale=0.25)
-    inverted = _soft(row["term_ratio"], p["term_inversion"], scale=0.06)
-    together = _soft(row["rho_proxy"], p["rho_high"], scale=0.30)
-    weak = _soft(row["participation"], p["participation_weak"], scale=0.25)
+    missing = [c for c in REQUIRED if scale_key(c) not in p]
+    if missing:
+        raise RegimeEstimatorError(
+            f"parameter set carries no logistic scale for {missing}; refit it "
+            f"(CROSS-2) or rebuild it as {CROSS_1} — no default is applied")
+    vix_hot = _soft(row["vix"], p["vix_high"], scale=p[scale_key("vix")])
+    inverted = _soft(row["term_ratio"], p["term_inversion"],
+                     scale=p[scale_key("term_ratio")])
+    together = _soft(row["rho_proxy"], p["rho_high"],
+                     scale=p[scale_key("rho_proxy")])
+    weak = _soft(row["participation"], p["participation_weak"],
+                 scale=p[scale_key("participation")])
 
     dislocation = inverted * together
     risk_off = max(0.0, (vix_hot + weak) / 2.0 - dislocation)

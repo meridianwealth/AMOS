@@ -226,7 +226,16 @@ def test_the_live_panel_lives_under_data_and_is_json():
 
 def test_the_loop_reads_the_produced_panel_not_the_retired_csv(tmp_path):
     L = _loop()
-    assert L.PANEL == P.LIVE != P.RETIRED_PROXY_CSV
+    # F49 / CL-149 (2026-10-08): the loop reads PANEL-I2, derived from the
+    # produced I1 beside it — still never the retired CSV — and refuses I1
+    # itself, because its fit and its record are keyed on what it read.
+    assert L.PANEL == P.LIVE_I2 != P.RETIRED_PROXY_CSV
+    assert L.DEFINITION == P.DEFINITION_I2
+    i1 = tmp_path / "i1.json"
+    hist = P.frozen_history()
+    P.write_document(P.document(hist, built_through=max(hist)), i1)
+    with pytest.raises(P.PanelContractBroken, match="PANEL-I1"):
+        L.load_panel(i1)
     out = tmp_path / "csv_as_json.json"
     rows = {r["ts"]: {k: float(v) for k, v in r.items() if k != "ts"}
             for r in csv.DictReader(P.RETIRED_PROXY_CSV.open(encoding="utf-8"))}

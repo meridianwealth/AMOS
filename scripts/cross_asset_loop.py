@@ -115,6 +115,30 @@ which fires on every named stress episode in its span. So:
 `scripts/mc_f11_regime_modules.py` still reads the retired CSV and the frozen
 `artifacts/` call log, deliberately: its measurement is of THAT record.
 
+THE ESTIMATOR'S SCALES ARE FITTED, AND ITS VERSION KEYS THE RECORD (F40 / CL-137, 2026-10-08)
+==========================================================================================
+`runtime/cross_asset_regime.py` CROSS-2 fits its four logistic scales on the
+same pinned span as its thresholds, in each input's own robust dispersion;
+CROSS-1's absolute constants made VIX a near-step and two inputs near-flat.
+Every row now carries `estimator_version`, and the restart guard and
+`--score` key on it beside `panel_definition`: the CROSS-1 rows already on the
+log stay untouched and are scored as their own model, and the CROSS-2 sweep is
+written in full rather than skipped as "already recorded".
+
+THE CO-MOVEMENT INPUT IS A WINDOW, AND THE PANEL IS PANEL-I2 (F49 / CL-149, 2026-10-08)
+=====================================================================================
+`PANEL-I1`'s `rho_proxy` was one day's cross-section, so the DISLOCATION
+conjunction followed single days once CROSS-2 made its term live. The loop now
+reads `runtime/cross_asset_panel.py`'s `PANEL-I2`: I1 exactly, with
+`rho_proxy` the mean of the same-day ratio over the trailing `RHO_WINDOW`
+rows, and the same-day value kept as `rho_day`. I2 is DERIVED from I1 on every
+refresh and, with no network, at start-up (`sync_i2_from`), so a vendor
+failure cannot leave the loop without a panel. Rows carry `panel_definition`
+`PANEL-I2`; the guard and `--score` already key on (definition, version), so
+the I1 / CROSS-2 record stays on the log untouched and is scored apart. The
+decay monitor's `rho_proxy` covariate is the windowed value too — it reads the
+same row — which is why the monitor is refitted on the I2 sweep, not reused.
+
 DETERMINISM
 ===========
 The clock is read at the edge and threaded into the record, never inside a
@@ -141,11 +165,22 @@ from adaptive_apex.runtime.parameter_store import ParameterStore  # noqa: E402
 #: F33 / CL-130: the ONE panel, produced and contract-checked
 #: (`runtime/cross_asset_panel.py`). The retired proxy CSV is
 #: `CP.RETIRED_PROXY_CSV`, frozen, read by nothing live.
-PANEL = CP.LIVE
+#: F49 / CL-149: the loop reads `PANEL-I2`, I1 with `rho_proxy` averaged over
+#: `CP.RHO_WINDOW` rows. `CP.LIVE` still holds I1, produced and seam-checked;
+#: `CP.refresh` derives I2 from it on every call.
+PANEL = CP.LIVE_I2
 #: The definition the rows this loop writes are keyed on. A row carrying no
 #: `panel_definition` was written on the retired proxy CSV.
-DEFINITION = CP.DEFINITION
+DEFINITION = CP.DEFINITION_I2
 LEGACY_DEFINITION = "PANEL-R0 (retired proxy CSV)"
+#: F40 / CL-137: the ESTIMATOR version the rows this loop writes are keyed on,
+#: beside the panel definition. A row carrying no `estimator_version` was
+#: written by CROSS-1 (absolute logistic scales). Same panel, two models: a
+#: guard keyed on the definition alone would read every CROSS-1 bar as already
+#: recorded and the recalibrated sweep would write NOTHING — F33's §4b trap,
+#: one level down — and a score keyed on it alone would pool two models.
+ESTIMATOR_VERSION = C.MODEL_VERSION
+LEGACY_VERSION = C.CROSS_1
 #: CL-131 (ruled by Hussain in session, 2026-10-07; ledger addendum 633,
 #: "adopt it"): under `data/`, where the store-liveness census already looks.
 #: See `scripts/regime_loop.py`'s own note for the reasoning and the
@@ -240,7 +275,13 @@ def row_definition(row) -> str:
         if isinstance(row, dict) else LEGACY_DEFINITION
 
 
-def score_recorded_calls(rows, definition=None) -> dict:
+def row_version(row) -> str:
+    """The estimator version a recorded row was computed by (F40)."""
+    return row.get("estimator_version", LEGACY_VERSION) \
+        if isinstance(row, dict) else LEGACY_VERSION
+
+
+def score_recorded_calls(rows, definition=None, version=None) -> dict:
     """Forward score of every recorded call whose outcome has arrived.
 
     Reads only rows that CARRY the fields, so a call recorded before the
@@ -251,6 +292,9 @@ def score_recorded_calls(rows, definition=None) -> dict:
     `definition` (F33) scores the calls of ONE panel definition only. Without
     it a bar recorded under two definitions collapses to whichever came last,
     and a score would silently average two models' calls as if they were one.
+
+    `version` (F40) does the same for the ESTIMATOR: CROSS-1 and CROSS-2 calls
+    on one panel are two models and are scored apart.
     """
     by_bar = {}
     for r in rows:
@@ -260,6 +304,8 @@ def score_recorded_calls(rows, definition=None) -> dict:
         if "as_of_bar" not in r:
             continue
         if definition is not None and row_definition(r) != definition:
+            continue
+        if version is not None and row_version(r) != version:
             continue
         by_bar[r["as_of_bar"]] = r
     bars = sorted(by_bar)
@@ -288,16 +334,19 @@ def score_recorded_calls(rows, definition=None) -> dict:
 
 
 def load_panel(path=None):
-    """The validated `PANEL-I1` panel, oldest first, one dict per row with `ts`.
+    """The validated panel of `DEFINITION`, oldest first, one dict per row with `ts`.
 
     Raises `CP.PanelContractBroken` on a panel with no identity, another
     identity or values outside the declared units — the retired CSV is all
-    three, and reading it here is what CL-130 was.
+    three, and reading it here is what CL-130 was. Since F49 that identity is
+    `PANEL-I2`, so the I1 document is refused here too: the loop's fit and its
+    record are keyed on the definition it actually read.
     """
-    return CP.load(path or PANEL)
+    return CP.load(path or PANEL, DEFINITION)
 
 
-def recorded_bars(log=None, *, requiring=(), definition=None) -> set:
+def recorded_bars(log=None, *, requiring=(), definition=None,
+                  version=None) -> set:
     """The `as_of_bar` values already on the log — CL-123's restart guard.
 
     With `requiring`, only the bars whose NEWEST row carries every named
@@ -325,6 +374,10 @@ def recorded_bars(log=None, *, requiring=(), definition=None) -> set:
     the guard would skip every bar the retired CSV had already called** — the
     whole 2021-2026 span — so a sweep on the produced panel would write
     nothing and the change of definition would be invisible on the log.
+
+    `version` (F40) reads only rows of that ESTIMATOR version, for the same
+    reason one level down: without it every CROSS-1 bar on `PANEL-I1` reads
+    as recorded and a CROSS-2 sweep writes nothing.
     """
     p = log or LOG
     if not p.exists():
@@ -339,6 +392,8 @@ def recorded_bars(log=None, *, requiring=(), definition=None) -> set:
             bar = row.get("as_of_bar") if isinstance(row, dict) else None
             if bar and definition is not None \
                     and row_definition(row) != definition:
+                continue
+            if bar and version is not None and row_version(row) != version:
                 continue
             if bar:
                 newest[bar] = row          # last row per bar wins, as scored
@@ -460,14 +515,27 @@ def main(argv=None) -> int:
     if "--score" in argv:
         rows = [json.loads(l) for l in LOG.open(encoding="utf-8")] \
             if LOG.exists() else []
-        # F33: scored PER DEFINITION, never pooled across two panels.
-        print(json.dumps({d: score_recorded_calls(rows, definition=d)
-                          for d in (DEFINITION, LEGACY_DEFINITION)},
-                         indent=1, sort_keys=True))
+        # F33: scored PER DEFINITION, never pooled across two panels; F40:
+        # and per ESTIMATOR VERSION within a definition, never pooled across
+        # two models. Every pair present on the log is scored, plus the
+        # current pair, so an empty current record reads n 0, not absent.
+        pairs = {(row_definition(r), row_version(r)) for r in rows
+                 if isinstance(r, dict) and "as_of_bar" in r}
+        pairs |= {(DEFINITION, ESTIMATOR_VERSION),
+                  (LEGACY_DEFINITION, LEGACY_VERSION)}
+        out = {}
+        for d, v in sorted(pairs):
+            out.setdefault(d, {})[v] = score_recorded_calls(
+                rows, definition=d, version=v)
+        print(json.dumps(out, indent=1, sort_keys=True))
         return 0
     # F33 / CL-130: produce before reading. The clock is read HERE, at the
     # edge, and threaded as the fetch day; nothing inside decides on it.
     refreshed = run_refresh(datetime.now(timezone.utc).date().isoformat())
+    # F49: I2 is derived from the I1 on disk even when the refresh raised, so
+    # a vendor failure on the first start after F49 cannot leave the loop
+    # without a panel to read.
+    CP.sync_i2_from(CP.LIVE)
     panel = load_panel()
     pos_of = {r["ts"]: i for i, r in enumerate(panel)}
     cut = pos_of[CP.EFFECTIVE_FROM]
@@ -478,12 +546,13 @@ def main(argv=None) -> int:
                decision_basis=("fit span PINNED to the 60% rule applied once "
                                f"to the frozen {CP.DEFINITION} history; the "
                                "remainder, and every day the producer adds, "
-                               "is held out and emitted on"))
+                               "is held out and emitted on"),
+               model_version=ESTIMATOR_VERSION)
     store = ParameterStore()
     store.register(ps)
     est = C.CrossAssetEstimator(store)
     print(f"  panel {len(panel)} rows, fitted to {end}, emitting from "
-          f"{panel[cut]['ts']}")
+          f"{panel[cut]['ts']}; estimator {ESTIMATOR_VERSION}")
 
     # **THE HISTORICAL SWEEP IS THE SIMULATION RECORD.** One call per held-out
     # bar, written before the loop starts polling, so "how the market ran" is
@@ -505,6 +574,7 @@ def main(argv=None) -> int:
                             - sorted(dist.values())[-2], 4),
             "note": note, "phase": "historical-sweep",
             "panel_definition": DEFINITION,
+            "estimator_version": ESTIMATOR_VERSION,
         })
     panel_by_ts = {r["ts"]: r for r in panel}
     pos = {r["ts"]: i for i, r in enumerate(panel)}
@@ -519,8 +589,9 @@ def main(argv=None) -> int:
     # row — it is the run length of the declared regime and a model input —
     # so the skip happens at the WRITE, never in the walk.
     already = sweep_bars_to_skip(
-        recorded_bars(definition=DEFINITION),
-        recorded_bars(requiring=("fragility",), definition=DEFINITION),
+        recorded_bars(definition=DEFINITION, version=ESTIMATOR_VERSION),
+        recorded_bars(requiring=("fragility",), definition=DEFINITION,
+                      version=ESTIMATOR_VERSION),
         effective_from=models["effective_from"] if models else None)
     age, prev, written = 0, None, 0
     with LOG.open("a", encoding="utf-8") as fh:
@@ -558,6 +629,7 @@ def main(argv=None) -> int:
                   "(runtime/cross_asset_panel.refresh) reported: "
                   + refresh_outcome(refreshed)))
         stall["panel_definition"] = DEFINITION
+        stall["estimator_version"] = ESTIMATOR_VERSION
         with LOG.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(stall) + "\n")
         print(f"  PANEL STALLED — panel ends {stall['panel_newest_bar']}, "
@@ -609,6 +681,7 @@ def main(argv=None) -> int:
             "as_of_bar": w[-1]["ts"], "declared_regime": top,
             "distribution": dist, "margin": margin, "note": note,
             "phase": "live", "panel_definition": DEFINITION,
+            "estimator_version": ESTIMATOR_VERSION,
         }
         rec.update(fragility_fields(
             models, ts=w[-1]["ts"], state=top, margin=margin, age=age,

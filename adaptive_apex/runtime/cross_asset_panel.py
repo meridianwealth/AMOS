@@ -76,6 +76,53 @@ DETERMINISM
 No clock. `fetched_on` is threaded by the caller; the newest day a panel may
 carry is DERIVED from the data (a day both FRED series publish, before the
 fetch day, with the cross-section above its coverage floor).
+
+PANEL-I2 — CO-MOVEMENT OVER A WINDOW, NOT ONE DAY (F49 / CL-149, 2026-10-08)
+==========================================================================
+*Added by the F49 fold. Everything above still describes `PANEL-I1`, which is
+unchanged, still produced, and still what the F33 and F40 gates measure.*
+
+**THE GAP (R3), named before the build.** `PANEL-I1`'s `rho_proxy` is ONE
+day's cross-section: (mean r)^2 / mean(r^2). Under a one-factor world
+r_i = f + e_i that is about f^2 / (f^2 + s_e^2) — the size of THAT DAY's
+market move against that day's dispersion, a single chi-square(1) draw of the
+factor, not a measure of whether names have stopped moving independently. On
+held-out days its lag-1 autocorrelation is 0.12 against 0.90-0.99 for the
+other three inputs, and once CROSS-2 (F40) made its term live, the
+DISLOCATION conjunction followed its noise: 2025-04-04..09 read 1.00 / 0.00 /
+0.84 / 0.99. **What the system did in its absence:** a dislocation call — a
+claim about a STATE — was made and unmade by single days.
+
+**`PANEL-I2` is `PANEL-I1` with ONE column redefined:** `rho_proxy` is the
+MEAN of the same-day ratio over the trailing `RHO_WINDOW` panel rows, the day
+itself included; the same-day value is kept beside it as `rho_day`. It is a
+DERIVATION, computed by `derive_i2` from the I1 rows and nothing else, so I1
+stays the one measured panel (produced, seam-checked) and I2 cannot drift
+from it. Measured on the real panel and in a known-state simulation
+(`research/R-F49-windowed-rho.md`, `scripts/mc_f49_windowed_rho.py`):
+
+  * **mean of ratios, not ratio of sums.** The ratio of sums weights each day
+    by its variance, so one large day dominates the window: in the
+    break-test simulation (scratch, before the gate) the 5-row ratio of sums
+    fired on 76-100% of single-day factor shocks inside a calm state, against
+    49-86% for the 5-row mean of ratios, and had the lower AUC in 8 of 8
+    worlds. The gate's own figures are in its artifact. The pre-registration had guessed the opposite; it was refuted.
+  * **five rows.** The shortest window that forecasts the next month's
+    co-movement within the bootstrap band of the best on the FIT span, loses
+    no named stress event on real data, and detects a state change within
+    three days of the fastest — the pre-registered rule, applied once.
+    The held-out span was read once per candidate (14), counted.
+
+**THE CONTRACT NOW SEES THE DERIVATION.** F33's stated limit was that a column
+redefined inside its own range under the same identity passes the range
+check. For `rho_proxy` under I2 that is no longer true: `validate` recomputes
+the trailing mean from `rho_day` and refuses a row that disagrees. Identity
+is still the guard for the other columns.
+
+LIMIT, STATED. The window runs over PANEL rows — days both FRED series
+publish — not over every equity trading day. On the frozen history the two
+coincide (3,926 of 3,926); an extension day FRED skips is not in either panel
+and so not in the window.
 """
 
 from __future__ import annotations
@@ -97,6 +144,27 @@ DEFINITION = "PANEL-I1"
 #: from the point-in-time price cache) and the live document.
 FROZEN_HISTORY = REPO / "artifacts" / "cross_asset_panel.json"
 LIVE = REPO / "data" / "loop_state" / "cross_asset_panel.json"
+
+#: F49 / CL-149: the panel the cross-asset loop reads. A DERIVATION of
+#: `DEFINITION` (see the module docstring), written beside it by `refresh`.
+#: `DEFINITION` keeps naming the measured panel, so every reader that was
+#: fitted on I1 still reads I1.
+DEFINITION_I2 = "PANEL-I2"
+LIVE_I2 = REPO / "data" / "loop_state" / "cross_asset_panel_i2.json"
+
+#: Panel rows the I2 `rho_proxy` averages over, the day itself included.
+#: R1 — DERIVED FROM DATA by a rule fixed before measuring
+#: (`research/R-F49-windowed-rho.md` §3): the shortest window in
+#: {5, 10, 21, 42, 63} whose forecast of the next 21 days' co-movement is
+#: within the block-bootstrap 90% band of the best on the FIT span
+#: (2011..2020-05-13), that loses no named stress event, and whose detection
+#: delay in a known-state simulation is within three days of the fastest.
+RHO_WINDOW = 5
+
+#: Two floats that must agree for an I2 row's `rho_proxy` to be the trailing
+#: mean of its `rho_day`s. R1 — chosen a priori: a summation-order difference
+#: is ~1e-16; anything above 1e-9 is a different number, not rounding.
+DERIVATION_TOL = 1e-9
 
 #: The retired proxy panel. Kept, frozen, because
 #: `scripts/mc_f11_regime_modules.py` measured on it and freezing it keeps that
@@ -134,6 +202,24 @@ COLUMNS: Dict[str, dict] = {
                   "units": "ratio", "stress": "higher", "range": (0.0, 1.0)},
 }
 REQUIRED = tuple(COLUMNS)
+
+#: `PANEL-I2`'s columns: I1's, with `rho_proxy` redefined and the same-day
+#: value carried as `rho_day`. Both ratios are in [0, 1] (Cauchy-Schwarz, and a
+#: mean of values in [0, 1]); the range is the units back-stop and the
+#: derivation check in `validate` is the guard on the meaning.
+COLUMNS_I2: Dict[str, dict] = {
+    **{c: s for c, s in COLUMNS.items() if c != "rho_proxy"},
+    "rho_proxy": {"source": f"mean of `rho_day` over the trailing {RHO_WINDOW} "
+                            "panel rows, the day itself included",
+                  "units": "ratio", "stress": "higher", "range": (0.0, 1.0)},
+    "rho_day": {"source": COLUMNS["rho_proxy"]["source"]
+                          + " (PANEL-I1's rho_proxy, unchanged)",
+                "units": "ratio", "stress": "higher", "range": (0.0, 1.0)},
+}
+
+#: definition -> its columns. A document of any other identity is refused.
+COLUMNS_OF: Dict[str, Dict[str, dict]] = {DEFINITION: COLUMNS,
+                                          DEFINITION_I2: COLUMNS_I2}
 
 #: Names needed on a date before a cross-sectional statistic is computed.
 #: R1 — chosen a priori, matching `rebuild_breadth_pit`'s floor (unchanged from
@@ -229,10 +315,11 @@ def compute_rows(prices: Mapping[str, Mapping[str, float]],
 
 # ------------------------------------------------------------- the contract
 
-def row_violations(ts: str, row: Mapping) -> List[str]:
+def row_violations(ts: str, row: Mapping,
+                   columns: Mapping[str, dict] = COLUMNS) -> List[str]:
     """Every way one row breaks the contract; empty when it conforms."""
     out = []
-    for col, spec in COLUMNS.items():
+    for col, spec in columns.items():
         if col not in row:
             out.append(f"{ts}: {col} absent")
             continue
@@ -245,28 +332,61 @@ def row_violations(ts: str, row: Mapping) -> List[str]:
     return out
 
 
-def validate(doc) -> List[dict]:
+def derivation_violations(rows: Mapping[str, Mapping],
+                          window: int = RHO_WINDOW) -> List[str]:
+    """I2 rows whose `rho_proxy` is not the trailing mean of `rho_day`.
+
+    The trailing window is the document's OWN rows, so a document must carry
+    `window - 1` rows before its first checked day; `derive_i2` drops exactly
+    those, and a row whose window is short here is reported, not skipped.
+    """
+    days = sorted(rows)
+    out = []
+    for i, d in enumerate(days):
+        if i < window - 1:
+            continue
+        want = math.fsum(rows[days[k]]["rho_day"]
+                         for k in range(i - window + 1, i + 1)) / window
+        if abs(rows[d]["rho_proxy"] - want) > DERIVATION_TOL:
+            out.append(f"{d}: rho_proxy={rows[d]['rho_proxy']!r} is not the "
+                       f"mean of the trailing {window} rho_day ({want!r})")
+    return out
+
+
+def validate(doc, definition: str = DEFINITION) -> List[dict]:
     """The rows of a conforming document, oldest first, each with `ts`.
 
     Raises `PanelContractBroken` naming every violation (up to ten) — never
     returns a partial panel, because a regime call on a panel that is half one
-    definition and half another means neither.
+    definition and half another means neither. `definition` is the identity
+    the READER expects; a document of any other identity is refused.
+
+    For `PANEL-I2` the derivation itself is checked (F49): each `rho_proxy`
+    must be the trailing mean of `rho_day` over the document's own rows. The
+    document's first `RHO_WINDOW - 1` rows are the window's warm-up and are
+    the one place the check cannot reach; their `rho_proxy` is still
+    range-checked.
     """
+    if definition not in COLUMNS_OF:
+        raise PanelContractBroken(f"no reader exists for {definition!r}")
     if not isinstance(doc, Mapping) or "definition" not in doc:
         raise PanelContractBroken(
             "panel carries no definition: refused. The retired proxy CSV and "
             "the frozen history file both lack one; only `write_document` "
-            f"produces a {DEFINITION} panel")
-    if doc["definition"] != DEFINITION:
+            f"produces a {definition} panel")
+    if doc["definition"] != definition:
         raise PanelContractBroken(
-            f"panel definition {doc['definition']!r} is not {DEFINITION!r}: a "
+            f"panel definition {doc['definition']!r} is not {definition!r}: a "
             "reader fitted on one definition does not read another")
     rows = doc.get("rows")
     if not isinstance(rows, Mapping) or not rows:
         raise PanelContractBroken("panel has no rows")
+    columns = COLUMNS_OF[definition]
     bad = []
     for ts in sorted(rows):
-        bad.extend(row_violations(ts, rows[ts]))
+        bad.extend(row_violations(ts, rows[ts], columns))
+    if not bad and definition == DEFINITION_I2:
+        bad.extend(derivation_violations(rows))
     if bad:
         raise PanelContractBroken(
             f"{len(bad)} contract violation(s): " + "; ".join(bad[:10]))
@@ -279,10 +399,12 @@ def complete_rows(rows: Mapping[str, Mapping]) -> Dict[str, dict]:
 
 
 def document(rows: Mapping[str, Mapping], *, built_through: str,
-             history_through: str = HISTORY_THROUGH, sources: Mapping = ()) -> dict:
-    return {"definition": DEFINITION,
+             history_through: str = HISTORY_THROUGH, sources: Mapping = (),
+             definition: str = DEFINITION) -> dict:
+    return {"definition": definition,
             "columns": {c: {k: (list(v) if k == "range" else v)
-                            for k, v in s.items()} for c, s in COLUMNS.items()},
+                            for k, v in s.items()}
+                        for c, s in COLUMNS_OF[definition].items()},
             "history_through": history_through,
             "built_through": built_through,
             "fit_span_end": FIT_SPAN_END,
@@ -291,18 +413,60 @@ def document(rows: Mapping[str, Mapping], *, built_through: str,
             "rows": {d: rows[d] for d in sorted(rows)}}
 
 
-def write_document(doc: Mapping, path: pathlib.Path = LIVE) -> None:
+def write_document(doc: Mapping, path: pathlib.Path = LIVE,
+                   definition: str = DEFINITION) -> None:
     """Validate, then write atomically: a reader never sees half a panel."""
-    validate(doc)
+    validate(doc, definition)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(doc, sort_keys=True), encoding="utf-8")
     os.replace(tmp, path)
 
 
-def load(path: pathlib.Path = LIVE) -> List[dict]:
+def load(path: pathlib.Path = LIVE, definition: str = DEFINITION) -> List[dict]:
     """The validated live panel, oldest first. Raises on any contract break."""
-    return validate(json.loads(path.read_text(encoding="utf-8")))
+    return validate(json.loads(path.read_text(encoding="utf-8")), definition)
+
+
+def derive_i2(rows: Mapping[str, Mapping], window: int = RHO_WINDOW) -> Dict[str, dict]:
+    """`PANEL-I2`'s rows from `PANEL-I1`'s: `rho_day` is I1's `rho_proxy`,
+    and `rho_proxy` is the mean of it over the trailing `window` rows, the day
+    itself included. The first `window - 1` days have no full window and are
+    DROPPED rather than averaged over fewer days — a shorter mean is a
+    noisier statistic under the same name.
+
+    A mean of RATIOS, not a ratio of sums, and that is measured, not assumed
+    (module docstring; `research/R-F49-windowed-rho.md`): a ratio of sums
+    weights each day by its own variance, so one large day dominates.
+
+    Pure: no I/O, no clock. The order of days is the only input besides the
+    rows, so the same I1 rows always give the same I2 rows.
+    """
+    if window < 1:
+        raise ValueError("window must be at least one row")
+    days = sorted(rows)
+    out: Dict[str, dict] = {}
+    for i in range(window - 1, len(days)):
+        d = days[i]
+        day_ratio = rows[d]["rho_proxy"]
+        mean = math.fsum(rows[days[k]]["rho_proxy"]
+                         for k in range(i - window + 1, i + 1)) / window
+        out[d] = dict(rows[d], rho_day=day_ratio, rho_proxy=mean)
+    return out
+
+
+def i2_document(i1_rows: Mapping[str, Mapping], *, built_through: str,
+                sources: Mapping = ()) -> dict:
+    """The I2 document for a set of I1 rows. Validated when written."""
+    return document(derive_i2(i1_rows), built_through=built_through,
+                    sources=dict(sources, derived_from=DEFINITION,
+                                 rho_window=RHO_WINDOW),
+                    definition=DEFINITION_I2)
+
+
+def load_i2(path: pathlib.Path = LIVE_I2) -> List[dict]:
+    """The validated `PANEL-I2` panel the cross-asset loop reads."""
+    return load(path, DEFINITION_I2)
 
 
 def frozen_history(path: pathlib.Path = FROZEN_HISTORY) -> Dict[str, dict]:
@@ -469,7 +633,9 @@ def refresh(*, fetched_on: str, live: pathlib.Path = LIVE,
         if current and max(current) >= newest:
             return {"rows": current, "built_through": max(current), "added": 0,
                     "seam": None, "failed": [], "written": False,
-                    "refused": None, "unchanged": True}
+                    "refused": None, "unchanged": True,
+                    "written_i2": sync_i2(current, built_through=max(current),
+                                          live_i2=i2_path_for(live), log=log)}
         # Every name that was a member on ANY seam day or on the newest day:
         # the seam reproduces the frozen cross-section only if it prices the
         # names that cross-section held.
@@ -498,4 +664,57 @@ def refresh(*, fetched_on: str, live: pathlib.Path = LIVE,
         write_document(document(res["rows"], built_through=res["built_through"],
                                 sources=res.get("sources", {})), live)
         res["written"] = True
+    # F49: I2 follows whatever I1 now HOLDS — the rows just written, or the
+    # valid panel a refusal left in place — never a refused extension.
+    held = res["rows"] if res["written"] else current
+    res["written_i2"] = sync_i2(held, built_through=max(held),
+                                sources=res.get("sources", {}),
+                                live_i2=i2_path_for(live), log=log)
     return res
+
+
+def sync_i2_from(live: pathlib.Path = LIVE,
+                 log: Callable[[str], None] = print) -> bool:
+    """Bring the I2 document beside `live` in line with the I1 there. No network.
+
+    For the reader's start-up: `refresh` already keeps I2 in step, but a
+    refresh that RAISES (a vendor timeout) writes nothing, and on the first
+    start after F49 there is no I2 document yet — a loop that then could not
+    read its panel would emit nothing, the silence CL-123 was about. I1 on
+    disk is enough to derive I2 exactly.
+    """
+    rows = {r["ts"]: {k: v for k, v in r.items() if k != "ts"} for r in load(live)}
+    return sync_i2(rows, built_through=max(rows), live_i2=i2_path_for(live),
+                   log=log)
+
+
+def i2_path_for(live: pathlib.Path) -> pathlib.Path:
+    """Where the I2 document lives beside an I1 document at `live`.
+
+    Derived from `live`, never the module default, so a caller that redirects
+    I1 (a test, the gate) can never write I2 into the real data folder.
+    """
+    return live.with_name(live.stem + "_i2" + live.suffix)
+
+
+def sync_i2(i1_rows: Mapping[str, Mapping], *, built_through: str,
+            live_i2: pathlib.Path, sources: Mapping = (),
+            log: Callable[[str], None] = print) -> bool:
+    """Write the I2 document for `i1_rows` unless an identical one is there.
+
+    Returns whether it wrote. An I2 document that fails its own contract
+    (another identity, a broken derivation) is REWRITTEN from I1 and said —
+    it is a derivation, so I1 is always the authority on what it should be.
+    """
+    want = derive_i2(i1_rows)
+    if live_i2.exists():
+        try:
+            have = {r["ts"]: {k: v for k, v in r.items() if k != "ts"}
+                    for r in load(live_i2, DEFINITION_I2)}
+            if have == want:
+                return False
+        except PanelContractBroken as exc:
+            log(f"  {DEFINITION_I2} panel refused ({exc}); it will be rebuilt")
+    write_document(i2_document(i1_rows, built_through=built_through,
+                               sources=sources), live_i2, DEFINITION_I2)
+    return True
