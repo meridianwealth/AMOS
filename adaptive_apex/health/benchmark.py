@@ -482,6 +482,12 @@ FAULT_CLASS: Dict[str, str] = {
     # calculator refuses a non-positive mean, so it cannot retire a dead edge
     # (0.000-0.003 caught)
     "CL-199": "K01",
+    # the judge drops ClusteredTrials.method: R-CL-18 rules the clustering
+    # choice logged and no judged row carries it
+    "CL-200": "K09",
+    # a gate rewrites its committed artifact on every run, so the record a
+    # ledger addendum cites and the file on disk stop agreeing
+    "CL-204": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

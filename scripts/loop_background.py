@@ -1162,6 +1162,24 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     row says so rather than implying a first read.
     """
     batch_id = f"BG-{sid}"
+    # F06 (CL-55, CL-78, CL-200; addendum of 2026-10-09). The regime label
+    # JOINS here, as the FILTERED composition of the window each trial's
+    # statistic reads: the development window for a sweep variant, the
+    # held-out window for the batch. Both windows are fixed by the dates
+    # alone — the same `rs.WARMUP` offset and `d in labels` filter as the
+    # `dated` below, and the same `boundary_for_dated` — so they are known
+    # BEFORE any return is scored and the label rides the registration. A
+    # window the boundary cannot cut leaves the label blank, and the loop
+    # below raises exactly where it always did.
+    from adaptive_apex.research import trial_registry as _tr
+    _win = [series[i][0] for i in range(rs.WARMUP, len(series))
+            if series[i][0] in labels]
+    try:
+        _wn = boundary_for_dated([(d, 0.0) for d in _win]).index
+        dev_label = _tr.join_regime_label(labels, _win[:_wn])
+        held_label = _tr.join_regime_label(labels, _win[_wn:])
+    except Exception:                                   # noqa: BLE001
+        dev_label = held_label = None
     if batch_id not in pool_ids:
         register(POOL, Trial(
             trial_id=batch_id, date=run_on,
@@ -1169,12 +1187,17 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
             basis=(f"background sweep: {sid} ({family} on {inst_key}) "
                    "faces the full judge; registered before any holdout "
                    "statistic was computed"),
-            held_out_batch_id=batch_id))
+            held_out_batch_id=batch_id, regime_label=held_label))
         pool_ids.add(batch_id)
 
     grid, _ = rs.GRIDS[family]
     resolved = {t.trial_id for t in read(POOL) if t.is_resolved}
     variants = []
+    # F06: a variant's cluster is a property of its development RETURNS, so
+    # it is measured below and arrives with the variant's answer — the
+    # resolution is deferred until the partition exists. The answer itself
+    # is unchanged: the same dev Sharpe over the same bars.
+    pending = []
     for params in grid:
         vid = (f"SWEEP-{family}-{inst_key}-"
                + "-".join(f"{k}{v}" for k, v in sorted(params.items()))
@@ -1186,18 +1209,19 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                 trial_type=TrialType.SWEEP_VARIANT, family=family,
                 instrument_bar_size=f"{inst_key} {interval}",
                 basis=(f"pre-registered sweep member {params}, dev window "
-                       f"only, for {batch_id}; registered before scoring")))
+                       f"only, for {batch_id}; registered before scoring"),
+                regime_label=dev_label))
             pool_ids.add(vid)
         net = rs.single_returns({inst_key: series}, family, params, cost)
         dated = [(series[i][0], net[i - rs.WARMUP])
                  for i in range(rs.WARMUP, len(series))]
         dated = [(d, r) for d, r in dated if d in labels]
         dev_n = boundary_for_dated(dated).index
+        key = ",".join(f"{k}={v}" for k, v in sorted(params.items()))
         if not is_cand and vid not in resolved:
             vals = [r for _, r in dated[:dev_n]]
-            resolve(POOL, vid, date=run_on,
-                    result_summary=(f"dev Sharpe {sharpe(vals):.4f} over "
-                                    f"{len(vals)} bars"))
+            pending.append((key, vid, f"dev Sharpe {sharpe(vals):.4f} over "
+                                      f"{len(vals)} bars"))
         variants.append((params, dated, dev_n))
 
     cl_in, dev_sh = {}, []
@@ -1207,6 +1231,16 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         cl_in[key] = dev_map
         dev_sh.append(sharpe(list(dev_map.values())))
     clustered = cluster_trials(cl_in)
+    # F06: the MEASURED cluster of every grid member, scoped to this batch
+    # so a cell-local partition can never read as a pool-wide one; the
+    # candidate's id rides the batch trial (the look it consumed) and the
+    # judged row. The method is what RAN (`NOMINAL` on a fallback), which is
+    # what R-CL-18 asks logged (CL-200).
+    cluster_of = _tr.assign_cluster_ids(clustered, scope=batch_id)
+    cand_key = ",".join(f"{k}={v}" for k, v in sorted(candidate.items()))
+    for key, vid, summary in pending:
+        resolve(POOL, vid, date=run_on, result_summary=summary,
+                cluster_id=cluster_of.get(key))
     # CL-140 (b) (3), addendum 643: *"each such retry is registered and
     # counted as a trial"*. `retry_trials` is 0 for a first read, 0 for a
     # refused read and 0 when no gate was consulted, so on the estate's
@@ -1483,6 +1517,12 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                      "reason": "no creation score computed for this cell"}),
         **g3_persisted_fields(g3), "judgement": state,
         "final_pass": final, "effective_trials": eff_n,
+        # F06 / CL-200: WHICH estimator produced `effective_trials` (R-CL-18
+        # requires the choice logged) — `NOMINAL` where the clusterer fell
+        # back to the nominal count — and the candidate's own measured
+        # cluster, the judge's "F21 final cluster id" (v21 line 59).
+        "clustering_method": _tr.cluster_method(clustered),
+        "cluster_id": cluster_of.get(cand_key),
         # CL-140 (a), addendum 642: the REAL read count, never "once"
         "holdout_note": holdout_note_for(_sel_rec),
         # CL-140, addenda 642 and 643: why this read was ALLOWED to happen,
@@ -1518,7 +1558,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
             result_summary=(f"{state}; SPA p={spa.p_consistent:.4f} "
                             f"({'p' if kc4 else 'f'}); "
                             f"g2={row['g2_creation_score']}; "
-                            f"final {'PASS' if final else 'no'}")[:600])
+                            f"final {'PASS' if final else 'no'}")[:600],
+            cluster_id=cluster_of.get(cand_key))
     return final, row
 
 
@@ -2046,12 +2087,24 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         # now this same rule's own earlier screen (same positions, same
         # date), never another rule of the same shape.
         probe = screen_trial_id(srec, date=use_run_on)
+        # F06 (CL-55): the regime label JOINS the trial here — the FILTERED
+        # composition of `dated[:dev_n]`, the window the screen reads and
+        # the in-sample window the spawn is piloted on. Never an input to
+        # the screen itself (v21). A window that cannot be joined leaves
+        # the slot blank rather than stopping the cell.
+        from adaptive_apex.research import trial_registry as _tr
+        try:
+            _dev_label = _tr.join_regime_label(
+                labels, [d for d, _ in dated[:dev_n]])
+        except Exception:                               # noqa: BLE001
+            _dev_label = None
         if probe in pool_ids:
             row = next(t for t in read(POOL)
                        if t.trial_id == probe)
             present = "edge present" in (row.result_summary or "")
         else:
-            trial = open_screen(POOL, srec, date=use_run_on)
+            trial = open_screen(POOL, srec, date=use_run_on,
+                                regime_label=_dev_label)
             pool_ids.add(trial.trial_id)
             on_r, off_r = [], []
             # posmap and iidx already computed for this cell's
@@ -2126,7 +2179,8 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             origin_reference=(f"background sweep; screen {probe}; "
                               + basis),
             mechanism_stated=True,
-            e_fields={**E_COMMON, **E_FIELDS[family]})
+            e_fields={**E_COMMON, **E_FIELDS[family]},
+            regime_label=_dev_label)
         pool_ids.add(sid)
 
         in_sample = dated[:dev_n]
@@ -2180,7 +2234,8 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                 spawned_on=run_on,
                 origin_reference=(strategy.origin_reference
                                   + f"; measured respawn "
-                                    f"{measured:.5f}"))
+                                    f"{measured:.5f}"),
+                regime_label=_dev_label)
             pool_ids.add(sid2)
             trips = measured
         if outcome != "continue":

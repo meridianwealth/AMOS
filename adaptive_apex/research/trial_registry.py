@@ -68,15 +68,69 @@ DETERMINISM
 No clock. `date` is threaded in by the caller on the standing rule — a record
 that stamped itself would differ between two replays of the same run. Trial
 ids are supplied, not generated, for the same reason.
+
+THE TWO SLOTS NO WRITER FILLED, AND WHAT EACH NOW MEANS (F06, 2026-10-09)
+=========================================================================
+**THE GAP, NAMED BEFORE THE BUILD (R3).** `regime_label` and `cluster_id`
+were declared here, carried on every row, and written by nothing — blank on
+all 168,075 rows of `kc4_pool.jsonl` (faults CL-55, CL-78). The spec puts both
+joins HERE: *"every episode written as one trial; regime label joined to
+episode here; cluster id assigned"* (`amos_creation_loop_v21.yaml`,
+`trial_registry`). In their absence the registry could not say which regimes'
+data a trial looked at, nor which independent bet it was part of, so the
+clustered count the deflation rests on (R-CL-23) had no per-trial record to be
+checked against, and the opportunity replay could never establish a pass at
+its regime stage.
+
+**`regime_label` is the FILTERED COMPOSITION of the window the trial's
+statistic is computed on** — the bar count of each causal state, never one
+state — and it names the labeller that made it (`FILTERED-2 640 bars: ...`),
+because two threshold depths are two labellers (F60, CL-171). R1 — BASIS:
+**derived from data** — on 34 judged cells' own cached series and the hub's
+own `filtered_labels` (then FILTERED-1), EVERY development window held all
+three states on 30 bars or more, regimes ran a median ~20 bars, and the state
+in force on the window's last bar was a median 72% of it (minimum 13%). A
+single as-of label would book each trial as a look at one regime when it
+looked at three, and undercount the looks at the minority regimes several-fold
+— which is the uncounted-trials error the registry exists to prevent
+(`scripts/mc_f06_trial_slots.py` measures the false-discovery consequence;
+`research/R-F06-trial-registry-slots.md` carries the sources). Counts, not
+shares: a count is exact, needs no rounding rule, and lets a reader apply a
+minimum slice size (`regime_performance.MIN_SLICE_ROWS`) directly.
+**FILTERED is enforced, not described:** `join_regime_label` refuses any label
+not marked `(state, "FILTERED")`, and `register` refuses a `regime_label` that
+does not parse in the canonical form, so a hindsight label cannot enter the
+slot by any route.
+
+**`cluster_id` is the MEASURED cluster, scoped and self-describing** —
+`"<method>:<scope>:<k>/<K>"`, e.g. `"ONC:BG-S-BG-0123:2/3"`. It is written at
+RESOLUTION, never at registration, because a cluster is a property of the
+trial's returns and a registration precedes them. The spec's *"F21.cluster_id
+(provisional)"* at registration was read as an a-priori family bucket (its own
+*"one family ≈ one cluster"*, 2nd-test fix 6) and REJECTED on the estate's own
+measurements: within one family-cell the judge's ONC finds 2 clusters on 4,013
+of 5,463 judged rows and 3-8 on 1,450 (`data/loop_state/bg_*.jsonl`), and
+across families 16 behave as ~4.4 bets (CL-18) — the approximation is wrong in
+both directions, and writing it into a field named for a measurement would
+make a refuted prior read as evidence. The scope (`BG-<sid>`, the judged
+cell's held-out batch) is IN the id because the partition is over one cell's
+sweep grid: a reader cannot mistake it for a pool-wide cluster (CL-07's scope
+question, not settled here). `<K>` lets any single row state the cluster
+count it belongs to; the distinct ids of one scope reproduce that cell's
+`effective_trials` before its floor and retries. `<method>` is `ONC`,
+`hierarchical`, or `NOMINAL` where clustering fell back to the nominal count
+(R-CL-18 requires the choice logged — CL-200).
 """
 
 from __future__ import annotations
 
 import json
+import re
+from collections import Counter
 from dataclasses import dataclass, replace
 from enum import Enum
 from pathlib import Path
-from typing import Optional
+from typing import Iterable, Mapping, Optional
 
 
 class TrialRegistryMisuse(Exception):
@@ -138,6 +192,192 @@ RECORD_FIELDS = (
 #: name a source or a reason rather than gesture at one. It is a floor on
 #: EFFORT, not a check on truthfulness — nothing mechanical reaches that.
 MIN_BASIS_LENGTH = 20
+
+#: The one mark a regime label may carry. Every causal labeller in the estate
+#: returns `(state, "FILTERED")` (`runtime.regime_estimator.filtered_labels`)
+#: and the data gate, the pilot and the edge map refuse anything else by name.
+FILTERED = "FILTERED"
+
+#: A state is one token — no space, comma or colon, which the label form uses
+#: as separators. Case is the labeller's: the estate's own labeller writes
+#: upper case, the planted stage controls write ``bull`` and ``bear``.
+#: *(First written upper-case only, an a-priori restriction nothing rested
+#: on; it refused `stage_plants`' twin and `test_stage_contracts_i45_47`'s
+#: pilot in the final suite, 2026-10-09, and was widened in the code — the
+#: tests were not touched.)*
+_STATE = r"[A-Za-z][A-Za-z0-9_]*"
+#: A label's first word is the LABELLER that made it — `FILTERED-1`,
+#: `FILTERED-2`, ... — never the bare mark. `runtime.regime_estimator`'s own
+#: rule (F60, CL-171): *"a record that stores labels ... must say which one"*;
+#: two threshold depths are two labellers and the same window composes
+#: differently under each.
+_LABELLER = rf"{FILTERED}-\d+"
+_LABEL_RE = re.compile(
+    rf"^({_LABELLER}) (\d+) bars: ({_STATE} \d+(?:, {_STATE} \d+)*)$")
+_CLUSTER_METHODS = ("ONC", "hierarchical", "NOMINAL")
+_CLUSTER_RE = re.compile(
+    r"^(ONC|hierarchical|NOMINAL):([^:\s]+):(\d+)/(\d+)$")
+
+
+def current_labeller() -> str:
+    """The version of the estate's default causal labeller.
+
+    `regime_estimator.LABELLER_VERSION` where it is declared; where it is not,
+    the one labeller that module has ever run without a declared version — the
+    unbounded threshold, which F60 names `FILTERED-1`."""
+    from adaptive_apex.runtime import regime_estimator as _re
+    return str(getattr(_re, "LABELLER_VERSION", f"{FILTERED}-1"))
+
+
+def join_regime_label(labels: Mapping, dates: Iterable[str], *,
+                      labeller: Optional[str] = None) -> str:
+    """The spec's join: the FILTERED composition of a trial's window.
+
+    `labels` is `{date: (state, "FILTERED")}` — the causal labeller's own
+    output — and `dates` the bars the trial's statistic is computed on.
+    `labeller` names the labeller that produced `labels`; omitted, it is the
+    estate's default (`current_labeller`), which is what every live writer
+    uses. Returns the canonical label, e.g. ``"FILTERED-2 640 bars:
+    LOW_VOLATILITY_RANGE 461, VOLATILE_ADVANCE 96, VOLATILE_DRAWDOWN 83"``,
+    states in name order so two runs write identical bytes.
+
+    **Refuses rather than describes.** A label not marked FILTERED is a
+    hindsight label, and a trial booked to regimes nobody could have declared
+    at the time claims a detectability the live loop will not have. A window
+    bar with no label at all would make the composition misdescribe the
+    window, so it is refused too: the writers pass windows of labelled bars by
+    construction, and a caller that does not is the defect. An empty window
+    has no composition.
+    """
+    counts: Counter = Counter()
+    for d in dates:
+        if d not in labels:
+            raise TrialRegistryMisuse(
+                f"window bar {d} carries no regime label; a composition that "
+                "skipped it would misdescribe the window the trial looked at")
+        value = labels[d]
+        if not (isinstance(value, tuple) and len(value) == 2
+                and value[1] == FILTERED):
+            raise TrialRegistryMisuse(
+                f"label at {d} is {value!r}, not marked {FILTERED}. A trial "
+                "booked to hindsight regimes claims a detectability the live "
+                "loop will not have — the refusal the data gate and the pilot "
+                "already make.")
+        state = str(value[0])
+        if not re.fullmatch(_STATE, state):
+            raise TrialRegistryMisuse(
+                f"regime state {state!r} is not one identifier token; the "
+                "label form must stay parseable")
+        counts[state] += 1
+    if not counts:
+        raise TrialRegistryMisuse(
+            "an empty window has no regime composition; there is nothing to "
+            "join")
+    labeller = labeller or current_labeller()
+    if not re.fullmatch(_LABELLER, labeller):
+        raise TrialRegistryMisuse(
+            f"labeller {labeller!r} is not a FILTERED-<n> version; a label "
+            "must name the causal labeller that made it")
+    n = sum(counts.values())
+    body = ", ".join(f"{s} {counts[s]}" for s in sorted(counts))
+    return f"{labeller} {n} bars: {body}"
+
+
+def parse_regime_label(label: str) -> dict:
+    """``{state: bars}`` from a canonical label; refuses any other form."""
+    m = _LABEL_RE.match(label or "")
+    if not m:
+        raise TrialRegistryMisuse(
+            f"regime_label {label!r} is not the canonical FILTERED-<n> "
+            "composition (`join_regime_label`). A free-text label is a regime "
+            "nothing can count, a bare state cannot say it was causal, and a "
+            "label without its labeller cannot say which threshold made it.")
+    out = {}
+    for part in m.group(3).split(", "):
+        state, bars = part.rsplit(" ", 1)
+        if state in out:
+            raise TrialRegistryMisuse(f"regime_label repeats {state}")
+        out[state] = int(bars)
+    if sum(out.values()) != int(m.group(2)) or min(out.values()) < 1:
+        raise TrialRegistryMisuse(
+            f"regime_label {label!r}: the state counts do not sum to its bar "
+            "count")
+    if list(out) != sorted(out):
+        raise TrialRegistryMisuse(
+            f"regime_label {label!r}: states out of name order — two writers "
+            "of one window must write identical bytes")
+    return out
+
+
+def labeller_of(label: str) -> str:
+    """Which labeller made a canonical label (`FILTERED-2`, ...)."""
+    parse_regime_label(label)
+    return label.split(" ", 1)[0]
+
+
+def regimes_examined(label: Optional[str], *, minimum_bars: int) -> tuple:
+    """The regimes a trial looked at with at least `minimum_bars` bars.
+
+    The question CL-55 says the registry could not answer — *"how many looks
+    did we take in THIS regime"* — is a count of trials for which this
+    returns the regime. `minimum_bars` is the caller's, with its basis: a
+    slice below it is thin (`regime_performance.MIN_SLICE_ROWS`), and whether
+    a thin slice counts as a look is the reader's declaration, never a
+    default here. A blank label returns ``()`` — no measurement, not "none".
+    """
+    if label is None:
+        return ()
+    return tuple(s for s, n in parse_regime_label(label).items()
+                 if n >= minimum_bars)
+
+
+def cluster_method(clustered) -> str:
+    """The method a `trial_clustering.ClusteredTrials` partition ACTUALLY used.
+
+    `NOMINAL` where the clusterer reported the nominal count with a reason
+    instead of partitioning (fewer than four trials, or no measurable pair) —
+    the result still says ``method="ONC"`` there, which is the request, not
+    what ran. R-CL-18 requires the choice logged (CL-200), and logging the
+    request would log the wrong estimator.
+    """
+    return "NOMINAL" if getattr(clustered, "reason", "") else clustered.method
+
+
+def assign_cluster_ids(clustered, *, scope: str) -> dict:
+    """``{member: cluster_id}`` for one partition, scoped and numbered.
+
+    Clusters are numbered 1..K in the partition's own order, which
+    `trial_clustering` makes deterministic (sorted tuples of sorted members),
+    so the same partition always yields the same ids.
+    """
+    if not scope or re.search(r"[:\s]", scope):
+        raise TrialRegistryMisuse(
+            f"cluster scope {scope!r} must be non-empty with no colon or "
+            "space; the scope is what stops a cell-local cluster reading as a "
+            "pool-wide one")
+    method = cluster_method(clustered)
+    blocs = tuple(clustered.clusters)
+    total = len(blocs)
+    out = {}
+    for k, bloc in enumerate(blocs, start=1):
+        for member in bloc:
+            if member in out:
+                raise TrialRegistryMisuse(
+                    f"{member} sits in two clusters; a partition places each "
+                    "trial once")
+            out[member] = f"{method}:{scope}:{k}/{total}"
+    return out
+
+
+def parse_cluster_id(cluster_id: str) -> tuple:
+    """``(method, scope, k, K)`` from a canonical id; refuses any other form."""
+    m = _CLUSTER_RE.match(cluster_id or "")
+    if not m or not 1 <= int(m.group(3)) <= int(m.group(4)):
+        raise TrialRegistryMisuse(
+            f"cluster_id {cluster_id!r} is not `<method>:<scope>:<k>/<K>` with "
+            f"method in {_CLUSTER_METHODS}. An unscoped or unnumbered cluster "
+            "cannot be checked against the count it claims to belong to.")
+    return m.group(1), m.group(2), int(m.group(3)), int(m.group(4))
 
 
 @dataclass(frozen=True)
@@ -204,6 +444,10 @@ def _validate(trial: Trial) -> None:
             "characters. R1 requires the grounds in the same breath as the "
             "act, and a registry that accepts 'test' as provenance has the "
             "field without the guarantee.")
+    if trial.regime_label is not None:
+        parse_regime_label(trial.regime_label)
+    if trial.cluster_id is not None:
+        parse_cluster_id(trial.cluster_id)
 
 
 def register(path, trial: Trial) -> Trial:
@@ -220,6 +464,12 @@ def register(path, trial: Trial) -> Trial:
             "trial is registered BEFORE its answer is known — that ordering is "
             "what the deflation is counting. Register it, run it, then call "
             "`resolve`.")
+    if trial.cluster_id is not None:
+        raise TrialRegistryMisuse(
+            f"{trial.trial_id}: registered with a cluster_id. A cluster is a "
+            "property of the trial's RETURNS, which a registration precedes; "
+            "an id written now could only be an a-priori bucket in a field "
+            "read as a measurement. Pass it to `resolve` once it is measured.")
     _validate(trial)
     existing = {t.trial_id for t in read(path)}
     if trial.trial_id in existing:
@@ -261,12 +511,19 @@ def register_retrospectively(path, trial: Trial) -> Trial:
     return branded
 
 
-def resolve(path, trial_id: str, *, result_summary: str, date: str) -> Trial:
+def resolve(path, trial_id: str, *, result_summary: str, date: str,
+            cluster_id: Optional[str] = None) -> Trial:
     """Append the answer to a trial that was registered earlier.
 
     Appends rather than mutates: the registration row stays, so the file
     remains a record of what was asked and when, not only of what was found.
+
+    `cluster_id` is the MEASURED cluster (`assign_cluster_ids`), which arrives
+    with the answer because it is computed from the trial's returns. None
+    leaves the slot as registered — blank, never a guess.
     """
+    if cluster_id is not None:
+        parse_cluster_id(cluster_id)
     if not (result_summary or "").strip():
         raise TrialRegistryMisuse(
             f"{trial_id}: an empty result is not a resolution. A trial that "
@@ -284,6 +541,8 @@ def resolve(path, trial_id: str, *, result_summary: str, date: str) -> Trial:
             "The first answer stands; a second run of the same question is a "
             "NEW trial with its own id, and it costs one.")
     resolved = replace(folded[trial_id], result_summary=result_summary, date=date)
+    if cluster_id is not None:
+        resolved = replace(resolved, cluster_id=cluster_id)
     _append(path, resolved.as_row(TrialEvent.RESOLVED))
     return resolved
 

@@ -187,7 +187,7 @@ CLUSTERS = (
         mechanism="`research/trial_registry.py` — two declared slots that no "
                   "writer has ever filled: `Trial.regime_label` (the spec's "
                   "own join point, left blank) and `Trial.cluster_id`",
-        rows=("55", "78"),
+        rows=("55", "78", "200"),
         files=("adaptive_apex/research/trial_registry.py",
                "adaptive_apex/reporting/scorecard_writer.py"),
         tier=2,
@@ -475,7 +475,7 @@ CLUSTERS = (
                   "through a YAML dumper and destroys every comment, and a "
                   "determinism test asserts exclusive ownership of a SHARED "
                   "global counter",
-        rows=("85", "86", "102", "112", "156"),
+        rows=("85", "86", "102", "112", "156", "204"),
         files=("adaptive_apex/governance/import_closure.py",
                "scripts/ibkr_probe_prepare.py",
                "adaptive_apex/reporting/l_emitter.py",

@@ -424,7 +424,16 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: `tools/fold_clusters.py`) and have not raised it. Banking them here would
 #: hide their +2 inside this fold's -1, so this test reads 62 > 60 until the
 #: logging session raises it by its own measured +2.
-UNFOLDED_CL_BASELINE = 60   # LOWERED 2026-10-09 by the F63 fold (CL-197), measured
+#: ~~UNFOLDED_CL_BASELINE = 60~~   # LOWERED 2026-10-09 by the F63 fold (CL-197), measured
+#: LOWERED 2026-10-09 by the F06 fold (L47 CR-TRIAL-SLOTS, session eb33a9,
+#: addendum 680) by exactly its own -1. MEASURED twice, identical, with
+#: build_index() and this file's own filter: before the "55", "78" and "200"
+#: dispositions **201 active, 138 disposed, 63 without** (max id 205), after
+#: them **201 active, 141 disposed, 60 without**. This fold logged CL-200 and
+#: CL-204 (+2) and folds CL-55, CL-78 and CL-200 (-3). Other sessions' logs
+#: (CL-201, CL-203, CL-205) and folds not yet banked in this literal are
+#: theirs to bank; until they are, this test reads above the literal.
+UNFOLDED_CL_BASELINE = 59   # LOWERED 2026-10-09 by the F06 fold (CL-55, 78, 200), measured
 #: F20 MEASURED, not reasoned (2026-10-09, twice, identical, after the "163"
 #: and "170" dispositions landed): `build_index()` reads **166 active CL
 #: issuances, 107 disposed, 59 not**, max id 170. F20's -2 ("163", L14
@@ -1041,6 +1050,9 @@ FOLDED_CL_IDS = frozenset({
     "194",    # L24 CR-REGIME-LIFECYCLE — regime input staleness ungraded (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
     "195",    # L42 CR-REGIME-PROPOSALS — the proposal sweep unscheduled (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
     "197",    # L45 CR-EXECUTION-DELAY — how fast we trade, computed from the journal (F63, addendum 674)
+    "55",     # L47 CR-TRIAL-SLOTS — a trial's regime label is the FILTERED composition of its window, naming its labeller (F06, addendum 680)
+    "78",     # L47 CR-TRIAL-SLOTS — a trial's cluster is the measured, batch-scoped ONC id, written at resolution (F06, addendum 680)
+    "200",    # L47 CR-TRIAL-SLOTS — the judged row logs the clustering method that RAN (F06, logged and folded by the same act, addendum 680)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

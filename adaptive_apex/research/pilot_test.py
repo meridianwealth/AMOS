@@ -106,7 +106,7 @@ from typing import Mapping, Optional, Sequence
 
 from adaptive_apex.research.spawn import SpawnedStrategy
 from adaptive_apex.research.trial_registry import (
-    Trial, TrialType, register, resolve)
+    Trial, TrialType, join_regime_label, register, resolve)
 
 
 class PilotRefused(Exception):
@@ -325,6 +325,12 @@ def run_pilot(pool_path, *, strategy: SpawnedStrategy,
         trial_type=TrialType.PILOT_ADJUSTMENT,
         strategy_id=strategy.strategy_id, family=strategy.binding.family,
         instrument_bar_size=f"{strategy.instrument} {strategy.bar_size}",
+        # F06 (CL-55): the FILTERED composition of exactly the window the
+        # pilot counts its regimes over — already checked bar for bar above.
+        # An empty window has no composition and the slot stays blank.
+        regime_label=(join_regime_label(
+            regime_labels, ordered[start:holdout_start_index])
+            if ordered[start:holdout_start_index] else None),
         basis=(f"pilot window of {bars} bars immediately before the holdout "
                f"(position by rule); minimum {minimum_trades} trades "
                f"({minimum_trades_provenance}); turnover {trips_per_bar:.5f} "

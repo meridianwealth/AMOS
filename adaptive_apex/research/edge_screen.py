@@ -198,7 +198,7 @@ def screen_trial_id(record: ScreenRecord, *, date: str,
 
 
 def open_screen(pool_path, record: ScreenRecord, *, date: str,
-                sequence: int = 1) -> Trial:
+                sequence: int = 1, regime_label: Optional[str] = None) -> Trial:
     """Register the screen as a prospective EPISODE trial — then look.
 
     The construction is the guarantee: there is no path to a counted screen
@@ -220,6 +220,11 @@ def open_screen(pool_path, record: ScreenRecord, *, date: str,
              + (f"Hypothesis: {record.hypothesis}" if record.hypothesis
                 else "Hypothesis-free search; output is a lead, never a "
                      "strategy."))
+    # F06 (CL-55): the regime label JOINS here, never as an input to the
+    # screen (v21: "regime label is NOT an input here (joins later at
+    # trial_registry)"). `regime_label` is `trial_registry.join_regime_label`
+    # over the window the screen reads; None leaves the slot blank.
     return register(pool_path, Trial(
         trial_id=trial_id, date=date, trial_type=TrialType.EPISODE,
-        basis=basis, instrument_bar_size=record.instrument))
+        basis=basis, instrument_bar_size=record.instrument,
+        regime_label=regime_label))

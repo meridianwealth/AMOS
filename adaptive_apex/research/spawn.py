@@ -119,7 +119,8 @@ def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
           convention_cutoff: str, instrument: str, bar_size: str,
           origin: str, origin_reference: str, mechanism_stated: bool,
           e_fields: Mapping, w_form: str = "flat",
-          respawn_of: Optional[str] = None) -> SpawnedStrategy:
+          respawn_of: Optional[str] = None,
+          regime_label: Optional[str] = None) -> SpawnedStrategy:
     """Bind, stamp, freeze, and register the one trial. R-CL-24 enforced."""
     if origin not in ("mechanism-cited", "lab-found"):
         raise SpawnRefused(
@@ -164,10 +165,15 @@ def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
     # The one trial — PROSPECTIVE by construction: the registry refuses a
     # registration carrying a result, so the ordering is enforced here rather
     # than promised.
+    # F06 (CL-55): `regime_label` is `trial_registry.join_regime_label` over
+    # the in-sample window the strategy will be piloted and judged on — the
+    # regimes this trial looks at. It is not frozen on the strategy: a
+    # respawn passes its own, because a respawn is a new look.
     register(pool_path, Trial(
         trial_id=strategy_id, date=spawned_on, trial_type=TrialType.EPISODE,
         strategy_id=strategy_id, family=binding.family,
         instrument_bar_size=f"{instrument} {bar_size}",
+        regime_label=regime_label,
         basis=(f"spawned from shape {binding.shape!r} via "
                f"{binding.map_version} (cutoff {binding.convention_cutoff}); "
                f"origin {origin}: {origin_reference}; tier {tier}"

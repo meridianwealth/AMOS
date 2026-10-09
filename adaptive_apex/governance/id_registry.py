@@ -1213,6 +1213,14 @@ CL_DISPOSITION: dict = {
     "195": "CR-REGIME-PROPOSALS",
     # F63 (addendum 674): the bar-close-to-fill delay computed from the journal
     "197": "CR-EXECUTION-DELAY",
+    # F06 `CR-TRIAL-SLOTS` (2026-10-09, session eb33a9, addendum 680). The
+    # trial registry's regime label is the FILTERED composition of the window
+    # a trial reads, naming its labeller; its cluster is the measured,
+    # batch-scoped ONC id written at resolution; the judged row logs the
+    # clustering method that ran. CL-200 was logged by this fold.
+    "55": "CR-TRIAL-SLOTS",
+    "78": "CR-TRIAL-SLOTS",
+    "200": "CR-TRIAL-SLOTS",
 }
 
 

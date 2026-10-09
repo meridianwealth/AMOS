@@ -221,16 +221,22 @@ def test_the_four_non_backtest_types_are_countable(log):
 
 
 def test_the_registry_is_deterministic_and_reads_back_what_was_written(log):
+    """*Dated note 2026-10-09 (F06, CL-55):* the fixture's label was the bare
+    state ``"VOLATILE_ADVANCE"``, which `register` now refuses — a label must
+    be the canonical FILTERED-<n> composition, naming its labeller, so a
+    hindsight label cannot enter the slot. The claim tested here (what is written reads back, twice
+    identically) is unchanged; only the fixture takes the enforced form."""
+    label = "FILTERED-1 30 bars: VOLATILE_ADVANCE 30"
     register(log, _trial("T1", strategy_id="S023", family="breakout",
                          instrument_bar_size="SPY 1d",
-                         regime_label="VOLATILE_ADVANCE"))
+                         regime_label=label))
     resolve(log, "T1", result_summary="SR 0.31", date="2026-08-28")
 
     (t,) = read(log)
     assert t.strategy_id == "S023"
     assert t.family == "breakout"
     assert t.instrument_bar_size == "SPY 1d"
-    assert t.regime_label == "VOLATILE_ADVANCE"
+    assert t.regime_label == label
     assert t.result_summary == "SR 0.31"
     assert t.is_resolved
     assert read(log) == read(log)
