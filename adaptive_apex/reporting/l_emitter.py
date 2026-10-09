@@ -3077,7 +3077,8 @@ def _vault_walk(repo_root: str, sections) -> dict:
 def build_l(root: str = REPO, now: Optional[float] = None,
             seq: Optional[int] = None) -> Optional[dict]:
     """Build L. Pure of the emit counter (CL-112, F22, 2026-10-09): `seq` is
-    MINTED by `render_l`, under the emit lock, and passed in. A build that is
+    MINTED by `render_l`, under the emit lock, after the build and the
+    identity gate, and set on the object it writes. A build that is
     never emitted carries `seq: None` and writes nothing — before this, every
     caller of `build_l` advanced the LIVE counter outside the lock, which made
     each test that called it an unlocked writer of production's sequence
@@ -3289,8 +3290,13 @@ def render_l(root: str = REPO, now: Optional[float] = None) -> bool:
         state_dir = os.path.join(CHARTER_ROOT, "state")
         os.makedirs(state_dir, exist_ok=True)
         lock = _emit_lock_acquire(state_dir)
-        # CL-112 / CL-201: the ONE place a seq is minted, under the lock.
-        obj = build_l(root, now, seq=_next_seq())
+        # CL-112 / CL-201: the ONE place a seq is minted, under the lock —
+        # and only once the emit is certain to be attempted (below, after
+        # the build and the identity gate). Minting first, as the first
+        # build of this fix did, burned a seq on every emit that was then
+        # not built or was blocked: measured 2026-10-09, the live counter
+        # rose ~0.5 a second while L.json was not rewritten.
+        obj = build_l(root, now)
         if obj is None:
             return False
         violations = _identity_gate(obj, root)
@@ -3306,11 +3312,23 @@ def render_l(root: str = REPO, now: Optional[float] = None) -> bool:
             except OSError:
                 pass
             return False                # the emit is BLOCKED, not repaired
-        tmp = os.path.join(state_dir, "L.json.tmp")
-        with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
-            json.dump(obj, fh, ensure_ascii=False, indent=1)
-            fh.write("\n")
-        os.replace(tmp, os.path.join(state_dir, "L.json"))
+        obj["meta"]["seq"] = _next_seq()
+        # A temp file PRIVATE to this process, renamed with the estate's
+        # Windows-safe replace (F52 / CL-153: two writers sharing one `.tmp`,
+        # and a plain `os.replace` refused while a reader holds the target).
+        from adaptive_apex.runtime import durable_replace as _dr
+        tmp = os.path.join(state_dir, f"L.json.{os.getpid()}.tmp")
+        try:
+            with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+                json.dump(obj, fh, ensure_ascii=False, indent=1)
+                fh.write("\n")
+            _dr.replace(tmp, os.path.join(state_dir, "L.json"))
+        except BaseException:
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+            raise
         return True
     except Exception:
         return False

@@ -87,6 +87,19 @@ def test_render_l_mints_exactly_one_per_emit(charter, monkeypatch):
     assert _seq_file(charter).read_text(encoding="utf-8") == "2"
 
 
+def test_an_emit_that_is_not_built_or_is_blocked_mints_nothing(charter, monkeypatch):
+    """A seq is minted only once the emit is certain to be attempted: the
+    first build of this fix minted before building, and the live counter
+    then rose ~0.5 a second while L.json was not rewritten."""
+    monkeypatch.setattr(l_emitter, "_identity_gate", lambda obj, root: ["planted violation"])
+    monkeypatch.setattr(l_emitter, "REPO", str(charter))     # violations land in the temp root
+    assert l_emitter.render_l(root=str(charter), now=1.789e9) is False
+    monkeypatch.setattr(l_emitter, "build_l", lambda root, now: None)
+    assert l_emitter.render_l(root=str(charter), now=1.789e9) is False
+    assert not _seq_file(charter).exists()
+    assert not (charter / "state" / "L.json").exists()
+
+
 _WORKER = r"""
 import json, sys
 sys.path.insert(0, sys.argv[1])
