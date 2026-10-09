@@ -1,6 +1,7 @@
 """The rulings SITTING (2026-10-05; research/R-ASK-telegram-delegate.md section 11): the queue of what waits
 on the owner, drawn from four records; the order; the brief built from the record; the one-at-a-time
-flow with tickets recorded verbatim; the formulation guard; the two ratchets. No model is called.
+flow with tickets recorded verbatim; the formulation guard; the authority ratchet and the ratified
+batch K (the batch ratchet was removed 2026-10-09, ruling 2 under addendum 665). No model is called.
 """
 from __future__ import annotations
 
@@ -155,10 +156,22 @@ def test_sitting_flow_one_at_a_time_with_verbatim_tickets(tmp_path, monkeypatch)
 
 
 def test_defer_skip_done_and_the_batch_ratchet(tmp_path, monkeypatch):
+    """Skip, defer and /done; and the batch after an early /done.
+
+    CHANGED 2026-10-09 by function identity (name kept so the test's history stays traceable): this test
+    pinned the RETIRED ratchet - the batch started at 5 and fell by one after a /done before half the batch.
+    Hussain's ruling 2 under ledger addendum 665 removed the ratchet and made the batch X24's ratified
+    capacity K (`config/delegation_interval.yaml`, ratified in addendum 602). The old assertions checked the
+    old ruling, so they now check the new one: the batch is K before the sitting and is STILL K after an
+    early /done, and the /done reply names K as the next batch. K is read from the ratified file, never
+    re-typed here.
+    """
     repo, vault = _estate(tmp_path)
     monkeypatch.setattr(RL, "DEFAULT_VAULT", vault)
-    assert RL.batch_size(repo) == RL.BATCH_START
+    k = RL.capacity_k()
+    assert RL.batch_size(repo) == k
     tg.handle(_msg("/rulings"), **_kw(repo))
+    assert RL.sitting(repo)["batch"] == k and len(RL.sitting(repo)["items"]) <= k
     cur = RL.current_item(RL.sitting(repo))
     r = tg.handle(_msg("/skip"), **_kw(repo))
     assert f"skipped {cur.id}" in r.text and RL.sitting(repo)["skipped"] == [cur.id]
@@ -166,26 +179,38 @@ def test_defer_skip_done_and_the_batch_ratchet(tmp_path, monkeypatch):
     r = tg.handle(_cb(f"rl:{cur.id}:defer"), **_kw(repo))
     assert "deferred" in r.text
     r = tg.handle(_msg("/done"), **_kw(repo))
-    assert "sitting closed" in r.text
-    assert RL.batch_size(repo) == RL.BATCH_START - 1              # ended before half the batch: down one
+    assert "sitting closed" in r.text and r.text.endswith(f"next batch {k}")
+    assert RL.batch_size(repo) == k                                # no ratchet: an early /done moves nothing
+    assert not os.path.exists(os.path.join(repo, "data", "alerts", "sitting_batch.json"))
     assert RL.sitting(repo) is None
     assert cur.id not in [it.id for it in RL.queue(repo, vault)]   # deferred leaves the queue
 
 
 def test_abandoned_sitting_is_detected_and_a_completed_one_ratchets_up(tmp_path, monkeypatch):
+    """Abandonment is detected; a completed sitting, and one after a reversal, leave the batch at K.
+
+    CHANGED 2026-10-09 by function identity (name kept for traceability; it no longer ratchets up): this
+    test pinned the RETIRED ratchet's +1 after a clean completed sitting (5 -> 6, cap 10) and its -1 after a
+    reversal. Hussain's ruling 2 under ledger addendum 665 removed the ratchet: the batch is X24's ratified
+    K. So the old ruling's assertions are replaced by the new ruling's: after a clean sitting AND after a
+    reversal the next sitting starts with K items, and the sitting record keeps what happened (decided
+    count, end reason) without moving the batch.
+    """
     repo, vault = _estate(tmp_path)
     monkeypatch.setattr(RL, "DEFAULT_VAULT", vault)
+    k = RL.capacity_k()
     items = RL.queue(repo, vault)
     s = RL.start_sitting(repo, items[:2], now=NOW)
     s["awaiting"] = {"mode": "other", "item": items[0].id}; RL.save_sitting(repo, s)
     assert not RL.abandoned(s, now=NOW + 100) and RL.abandoned(s, now=NOW + RL.ABANDON_S + 1)
     s["done"] = ["RT-1", "RT-2"]; s["pos"] = 2; s["awaiting"] = None; RL.save_sitting(repo, s)
     ended = RL.end_sitting(repo, now=NOW + 500, reason="completed")
-    assert RL.ratchet_batch(repo, ended, now=NOW + 500, reason="completed") == RL.BATCH_START + 1
+    assert ended["end_reason"] == "completed" and RL.next_batch(repo) == str(k) and RL.batch_size(repo) == k
     RL.mark_reversed(repo, "RT-1", reason="he reversed it", now=NOW + 600, day=DAY)
-    s2 = RL.start_sitting(repo, items[:2], now=NOW + 700); s2["done"] = ["RT-3", "RT-4"]; s2["pos"] = 2; RL.save_sitting(repo, s2)
-    ended2 = RL.end_sitting(repo, now=NOW + 800, reason="completed")
-    assert RL.ratchet_batch(repo, ended2, now=NOW + 800, reason="completed") == RL.BATCH_START   # a reversal since: down
+    s2 = RL.start_sitting(repo, items, now=NOW + 700)
+    assert s2["batch"] == k and len(s2["items"]) == min(k, len(items))     # a reversal no longer shrinks it
+    rows = [json.loads(x) for x in open(os.path.join(repo, RL.RULINGS_REL), encoding="utf-8") if x.strip()]
+    assert [r["decided"] for r in rows if r.get("kind") == "sitting"] == [2]
 
 
 def test_authority_ratchet_and_the_session_side(tmp_path):
@@ -280,3 +305,68 @@ def test_more_hands_the_item_to_the_ask_tier(tmp_path, monkeypatch):
     assert "the record's own words" in r.text and r.ask_text is None and r.buttons[0] == ("ask the estate", f"rl:{cur.id}:ask")
     r = tg.handle(_cb(f"rl:{cur.id}:ask"), **_kw(repo))
     assert r.ask_text and cur.id in r.ask_text and "ask which he wants" in r.ask_text
+
+
+# ---------------------------------------------------------------- K, the ratified capacity (2026-10-09) --
+# Added 2026-10-09: ruling 2 under ledger addendum 665 - the sitting reads K from X24's ratified file.
+
+def _yaml(tmp_path, body):
+    p = tmp_path / "delegation_interval.yaml"; p.write_text(body, encoding="utf-8")
+    return str(p)
+
+
+def test_capacity_k_is_read_from_the_ratified_file_and_nowhere_else(tmp_path, monkeypatch):
+    """K comes from `config/delegation_interval.yaml` alone: a planted file with another K moves the batch,
+    and the module carries no copy of the number (no BATCH_* constants survive)."""
+    assert RL.DELEGATION_PATH.replace(os.sep, "/").endswith("config/delegation_interval.yaml")
+    import yaml
+    with open(RL.DELEGATION_PATH, encoding="utf-8") as fh:
+        assert RL.capacity_k() == yaml.safe_load(fh)["sitting"]["capacity_K"]
+    for gone in ("BATCH_START", "BATCH_MIN", "BATCH_MAX", "BATCH_REL", "set_batch", "ratchet_batch"):
+        assert not hasattr(RL, gone), gone
+    monkeypatch.setattr(RL, "DELEGATION_PATH", _yaml(tmp_path, "sitting:\n  capacity_K: 3\n"))
+    assert RL.capacity_k() == 3 and RL.batch_size("unused") == 3
+
+
+@pytest.mark.parametrize("body", [None, "sitting: [unclosed\n", "version: 1\n", "sitting:\n  capacity_K: AWAITING_RATIFICATION\n",
+                                  "sitting:\n  capacity_K: 0\n", "sitting:\n  capacity_K: true\n", "sitting:\n  capacity_K: 4.5\n"])
+def test_a_missing_or_malformed_capacity_refuses_and_never_defaults(tmp_path, monkeypatch, body):
+    """Missing, unparseable, absent key, the draft's AWAITING_RATIFICATION, zero, a bool and a float all
+    REFUSE: a fallback number would be a second, unratified constant."""
+    path = str(tmp_path / "absent.yaml") if body is None else _yaml(tmp_path, body)
+    monkeypatch.setattr(RL, "DELEGATION_PATH", path)
+    with pytest.raises(RL.CapacityUnavailable):
+        RL.capacity_k()
+    assert RL.next_batch("unused").startswith("none: ")
+
+
+def test_rulings_refuses_to_start_a_sitting_without_the_ratified_capacity(tmp_path, monkeypatch):
+    repo, vault = _estate(tmp_path)
+    monkeypatch.setattr(RL, "DEFAULT_VAULT", vault)
+    monkeypatch.setattr(RL, "DELEGATION_PATH", str(tmp_path / "absent.yaml"))
+    r = tg.handle(_msg("/rulings"), **_kw(repo))
+    assert r.text.startswith("no sitting started: the ratified capacity cannot be read") and RL.sitting(repo) is None
+
+
+def test_an_open_sitting_from_the_retired_ratchet_is_cut_to_k_at_its_next_brief(tmp_path, monkeypatch):
+    """The live `data/alerts/sitting.json` on 2026-10-09 held batch 5, five items, pos 0 - opened under the
+    retired rule. Its next brief cuts it to K through the module's own API; the item in front of him is never
+    pulled away; the cut items carry no ticket and stay in the queue."""
+    repo, vault = _estate(tmp_path)
+    monkeypatch.setattr(RL, "DEFAULT_VAULT", vault)
+    monkeypatch.setattr(RL, "DELEGATION_PATH", _yaml(tmp_path, "sitting:\n  capacity_K: 2\n"))
+    items = RL.queue(repo, vault)
+    assert len(items) >= 4
+    s = {"started": NOW, "last_at": NOW, "batch": 5, "items": [it.to_row() for it in items[:4]],
+         "total_waiting": len(items), "pos": 0, "awaiting": None, "done": [], "skipped": []}
+    RL.save_sitting(repo, s)
+    r = tg.handle(_msg("/rulings"), **_kw(repo))
+    s = RL.sitting(repo)
+    assert s["batch"] == 2 and len(s["items"]) == 2 and s["conformed"]["from"] == 4 and s["conformed"]["to"] == 2
+    assert "[1/2]" in r.text
+    assert {it.id for it in items[2:4]} <= {it.id for it in RL.queue(repo, vault)}
+    # already past K: the presented item is kept, nothing ahead of it is cut
+    s2 = {**s, "batch": 5, "items": [it.to_row() for it in items[:4]], "pos": 2}
+    s2.pop("conformed", None)
+    out = RL.conform_sitting(repo, s2)
+    assert len(out["items"]) == 3 and out["batch"] == 2

@@ -43,6 +43,11 @@ from adaptive_apex.alerts import rulings as RL  # noqa: E402
 
 N_ITEMS, N_ROWS = 108, 60
 SHARE_ONE_WAY = 8 / 108
+#: The batch ratchet this gate measured in addendum 569 (start 5, floor 3, cap 10). RETIRED 2026-10-09 by
+#: Hussain's ruling 2 under addendum 665: the live sitting's batch is X24's ratified K
+#: (`config/delegation_interval.yaml`, read by `rulings.capacity_k`). The three numbers are kept HERE, as the
+#: measured alternative's own definition, so this measurement still reproduces; nothing live reads them.
+RETIRED_RATCHET_START, RETIRED_RATCHET_MIN, RETIRED_RATCHET_MAX = 5, 3, 10
 SITTINGS = 40          # enough for every batch rule to clear 108 items (12 capped every rule at the horizon on the first run)
 
 
@@ -67,7 +72,8 @@ def ordering(items, rule, rng):
 
 def run(items, rule, rng, *, batch_rule, sittings=SITTINGS):
     order = ordering(items, rule, rng)
-    batch = RL.BATCH_START if batch_rule == "ratchet" else int(batch_rule)
+    batch = (RETIRED_RATCHET_START if batch_rule == "ratchet"
+             else RL.capacity_k() if batch_rule == "K" else int(batch_rule))
     pos = 0; unblocked = []; decisions = 0; reversals = 0; per_sitting = []
     for s in range(sittings):
         decided = 0; rev_this = 0; budget = 0.0
@@ -85,9 +91,9 @@ def run(items, rule, rng, *, batch_rule, sittings=SITTINGS):
         per_sitting.append(sum(unblocked))
         if batch_rule == "ratchet":
             if rev_this:
-                batch = max(RL.BATCH_MIN, batch - 1)
+                batch = max(RETIRED_RATCHET_MIN, batch - 1)
             elif decided >= batch:
-                batch = min(RL.BATCH_MAX, batch + 1)
+                batch = min(RETIRED_RATCHET_MAX, batch + 1)
         if pos >= len(order):
             break
     return {"unblocked_after_1": per_sitting[0] if per_sitting else 0, "unblocked_after_3": per_sitting[min(2, len(per_sitting) - 1)] if per_sitting else 0,
@@ -116,7 +122,7 @@ def main(argv=None) -> int:
         out["orderings"][rule] = s
         print(f"{rule:9s}{s['after_1']:17.2f}{s['after_3']:9.2f}{s['sittings']:19.2f}{s['rev_per_100']:15.2f}")
     print(f"\n{'batch':9s}{'decisions/sitting':>19s}{'reversals/100':>15s}{'sittings to clear':>19s}")
-    for b in ("ratchet", "3", "10"):
+    for b in ("ratchet", "K", "3", "10"):      # "K": the live rule since 2026-10-09 (reported, not a plant)
         rs = [run(world(rng), "frees", rng, batch_rule=b) for _ in range(a.reps)]
         s = {"dec_per_sitting": float(np.mean([r["decisions"] / max(1, (r["sittings_to_clear"] or SITTINGS)) for r in rs])),
              "rev_per_100": float(100 * np.sum([r["reversals"] for r in rs]) / max(1, np.sum([r["decisions"] for r in rs]))),

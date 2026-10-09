@@ -319,10 +319,14 @@ def draft_buttons(draft_ids: Sequence[str]) -> List[Tuple[str, str]]:
 
 def _brief_reply(root: str, s: dict, lead: str = "") -> Reply:
     from . import rulings as RL
+    try:
+        s = RL.conform_sitting(root, s)        # a sitting opened under the retired ratchet is cut to K
+    except RL.CapacityUnavailable as e:
+        return Reply(f"the sitting is paused: the ratified capacity cannot be read ({e}). "
+                     "Nothing was recorded; a session must restore config/delegation_interval.yaml.")
     it = RL.current_item(s)
     if it is None:
-        ended = RL.end_sitting(root, now=float(s.get("last_at") or 0), reason="completed")
-        RL.ratchet_batch(root, ended or s, now=float(s.get("last_at") or 0), reason="completed")
+        RL.end_sitting(root, now=float(s.get("last_at") or 0), reason="completed")
         n_open = len(RL.open_tickets(root))
         return Reply((lead + "\n" if lead else "") + f"sitting complete — {len(s.get('done') or [])} decided, "
                      f"{len(s.get('skipped') or [])} skipped; {n_open} ticket(s) await a session. /rulings starts the next batch.")
@@ -341,7 +345,7 @@ def _sitting_command(root: str, cmd: str, *, now: float, day: str) -> Reply:
         if s is None:
             return Reply("no sitting is open")
         ended = RL.end_sitting(root, now=now, reason="done")
-        b = RL.ratchet_batch(root, ended, now=now, reason="done")
+        b = RL.next_batch(root)
         return Reply(f"sitting closed — {len(ended.get('done') or [])} decided of {len(ended.get('items') or [])}; next batch {b}")
     if cmd == "/skip":
         if s is None:
@@ -359,12 +363,15 @@ def _sitting_command(root: str, cmd: str, *, now: float, day: str) -> Reply:
     if s is not None and RL.current_item(s) is not None and not RL.abandoned(s, now=now):
         return _brief_reply(root, s, lead="continuing the open sitting")
     if s is not None:
-        ended = RL.end_sitting(root, now=now, reason="abandoned" if RL.abandoned(s, now=now) else "completed")
-        RL.ratchet_batch(root, ended, now=now, reason="abandoned" if RL.abandoned(s, now=now) else "completed")
+        RL.end_sitting(root, now=now, reason="abandoned" if RL.abandoned(s, now=now) else "completed")
     items = RL.queue(root)
     if not items:
         return Reply("nothing waits on you — every ruling on the record is taken, ticketed or deferred")
-    s = RL.start_sitting(root, items, now=now)
+    try:
+        s = RL.start_sitting(root, items, now=now)
+    except RL.CapacityUnavailable as e:
+        return Reply(f"no sitting started: the ratified capacity cannot be read ({e}). "
+                     f"{len(items)} item(s) still wait; a session must restore config/delegation_interval.yaml.")
     lead = (f"{len(items)} item(s) wait on you; this sitting takes {len(s['items'])}, what frees the most first. "
             "Tap, or type after 'rule (type)'. /skip, /done, /tickets any time.")
     return _brief_reply(root, s, lead=lead)

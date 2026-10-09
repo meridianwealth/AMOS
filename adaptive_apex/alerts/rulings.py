@@ -26,16 +26,26 @@ ROUTING (Bezos 2015: one-way doors deserve the slow process, two-way doors shoul
 an item whose text names an architecture amendment, §51, Sharia or the register's Seq is flagged ONE-WAY
 and the brief says so; the default offer on a one-way item is "decide in session" rather than "accept".
 
-TWO RATCHETS, pre-committed, measured from this ledger:
+TWO RATCHETS (now one ratchet and one ratified cap), pre-committed, measured from this ledger:
   authority  TICKET (now) -> NOTE (the bot appends a dated ruling note to the ledger itself) opens only
              after 20 tickets APPLIED by sessions with zero reversals (a later ticket on the same item with
              a different disposition, or a session marking one reversed); any reversal returns it to TICKET.
              NOTE is computed and reported here; its writing is a further build when earned, not before.
-  batch      items per sitting: starts at 5; +1 (cap 10) after a sitting completed with no reversal
+  batch      ~~items per sitting: starts at 5; +1 (cap 10) after a sitting completed with no reversal
              since; -1 (floor 3) after an abandoned sitting (no answer for 30 minutes mid-sitting, or
-             /done before half the batch) or a reversal. Task-switching and decision-fatigue literature
-             (Rubinstein, Meyer & Evans 2001; Danziger et al. 2011 — contested, grade B) says shorter
-             sittings err less; the ratchet measures it rather than assuming it.
+             /done before half the batch) or a reversal.~~ *Struck 2026-10-09 (Hussain, ruling 2 of the
+             "four answers" note under ledger addendum 665): the batch ratchet is REMOVED.* The batch is
+             the ratified capacity K, read from its ONE source, `config/delegation_interval.yaml`
+             `sitting.capacity_K` (X24, ratified 2026-10-06, addendum 602; K = 4 measured grade D by
+             `scripts/mc_sitting_capacity.py` as the last cap that clears the real queue with zero
+             rubber-stamping). No copy of K lives in this module. A missing, unreadable or malformed
+             file REFUSES a sitting with the reason (`CapacityUnavailable`) — it never falls back to a
+             number of this module's own, because a fallback IS a second constant and would let the
+             sitting run at a capacity nobody ratified. An open sitting started under the old rule with
+             more than K items is trimmed to K at its next brief (`conform_sitting`): the undecided items
+             past K return to the queue untouched. Task-switching and decision-fatigue literature
+             (Rubinstein, Meyer & Evans 2001; Danziger et al. 2011 — contested, grade B) is why a cap
+             exists at all; the cap's VALUE is X24's measurement, not this module's.
 
 Clock threaded; files injectable; the model is never called here.
 """
@@ -49,11 +59,13 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 RULINGS_REL = os.path.join("data", "alerts", "rulings.jsonl")
 SITTING_REL = os.path.join("data", "alerts", "sitting.json")
-BATCH_REL = os.path.join("data", "alerts", "sitting_batch.json")
+#: X24's file (ratified 2026-10-06, addendum 602). The CODE root's copy — the
+#: file is the operator's and lives beside this code, not under a data root.
+DELEGATION_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                               "config", "delegation_interval.yaml")
 DEFAULT_VAULT = os.path.join(os.path.expanduser("~"), "Documents", "AMOS-vault")
 OPEN_ITEMS_REL = os.path.join("05-build", "open-items.md")
 LEDGER_FROM = 500                      # addenda before this are history; their rulings were taken in session
-BATCH_START, BATCH_MIN, BATCH_MAX = 5, 3, 10
 ABANDON_S = 30 * 60
 NOTE_RUNG_TICKETS = 20
 ONE_WAY = re.compile(r"§\s?51|amendment|sharia|architecture ruling|seq table|one-way", re.I)
@@ -589,15 +601,65 @@ def _write_json(p: str, payload: dict) -> None:
     os.replace(tmp, p)
 
 
+class CapacityUnavailable(RuntimeError):
+    """The ratified sitting capacity could not be read: no sitting is started, and the reason is said."""
+
+
+def capacity_k(path: Optional[str] = None) -> int:
+    """`sitting.capacity_K` from X24's ratified file — the ONE source of the batch size.
+
+    Refuses (raises `CapacityUnavailable`) on a missing or unparseable file, a missing key, or a value
+    that is not a positive integer (the draft form `AWAITING_RATIFICATION` included). Never a default.
+    """
+    p = path or DELEGATION_PATH
+    try:
+        import yaml
+        with open(p, encoding="utf-8") as fh:
+            doc = yaml.safe_load(fh)
+    except OSError as e:
+        raise CapacityUnavailable(f"{p} unreadable ({type(e).__name__})") from e
+    except Exception as e:                                   # a YAML error of any kind
+        raise CapacityUnavailable(f"{p} does not parse ({type(e).__name__})") from e
+    k = ((doc or {}).get("sitting") or {}).get("capacity_K") if isinstance(doc, dict) else None
+    if isinstance(k, bool) or not isinstance(k, int) or k < 1:
+        raise CapacityUnavailable(f"{p}: sitting.capacity_K is {k!r}, not a ratified positive integer")
+    return k
+
+
 def batch_size(repo: str) -> int:
-    d = _read_json(os.path.join(repo, BATCH_REL)) or {}
-    return int(d.get("batch") or BATCH_START)
+    """Items per sitting: the ratified K. `repo` is kept for the callers' signature; K does not vary by it."""
+    return capacity_k()
 
 
-def set_batch(repo: str, n: int, reason: str, *, now: float) -> int:
-    n = max(BATCH_MIN, min(BATCH_MAX, n))
-    _write_json(os.path.join(repo, BATCH_REL), {"batch": n, "reason": reason, "at": now})
-    return n
+def next_batch(repo: str) -> str:
+    """The next sitting's size as a line for the owner — K, or why there is none. Never raises."""
+    try:
+        return str(capacity_k())
+    except CapacityUnavailable as e:
+        return f"none: {e}"
+
+
+def conform_sitting(repo: str, s: dict) -> dict:
+    """Trim an OPEN sitting that holds more than K items (one started under the retired ratchet) to K.
+
+    Items already decided, skipped or presented are kept: the sitting is cut at max(K, pos + 1), so the
+    item in front of him is never pulled away. The undecided items past the cut carry no ticket and so
+    return to the queue by themselves. The trim is recorded on the sitting (`conformed`) and saved.
+    Raises `CapacityUnavailable` like `capacity_k`.
+    """
+    k = capacity_k()
+    items = list(s.get("items") or [])
+    pos = int(s.get("pos") or 0)
+    cut = max(k, min(pos + 1, len(items)))
+    if len(items) <= cut and int(s.get("batch") or k) == k:
+        return s
+    if len(items) > cut:
+        s["conformed"] = {"from": len(items), "to": cut, "k": k,
+                          "why": "X24 capacity_K (ruling 2, addendum 665): the batch ratchet is removed"}
+        s["items"] = items[:cut]
+    s["batch"] = k
+    save_sitting(repo, s)
+    return s
 
 
 def sitting(repo: str) -> Optional[dict]:
@@ -690,20 +752,6 @@ def authority_rung(repo: str) -> Tuple[str, str]:
     if applied >= NOTE_RUNG_TICKETS:
         return "NOTE", f"{applied} tickets applied by sessions with no reversal — the bot may write a dated ruling note (a further build)"
     return "TICKET", f"{applied} of {NOTE_RUNG_TICKETS} applied tickets toward NOTE, no reversal"
-
-
-def ratchet_batch(repo: str, s: dict, *, now: float, reason: str) -> int:
-    """Apply the batch ratchet at the end of a sitting."""
-    b = int(s.get("batch") or BATCH_START)
-    decided = len(s.get("done") or [])
-    # a reversal counts once: any reversal recorded since the ratchet last moved (the batch file's own stamp)
-    last_move = float((_read_json(os.path.join(repo, BATCH_REL)) or {}).get("at") or 0)
-    rev_since = any(r.get("kind") == "reversed" and float(r.get("at") or 0) > last_move for r in tickets(repo))
-    if reason == "abandoned" or decided * 2 < len(s.get("items") or []) or rev_since:
-        return set_batch(repo, b - 1, f"down: {reason}; decided {decided} of {len(s.get('items') or [])}; reversal since {rev_since}", now=now)
-    if decided >= len(s.get("items") or []) and not rev_since:
-        return set_batch(repo, b + 1, f"up: sitting completed, {decided} decided, no reversal", now=now)
-    return set_batch(repo, b, f"held: decided {decided} of {len(s.get('items') or [])}", now=now)
 
 
 def tickets_text(repo: str) -> str:
