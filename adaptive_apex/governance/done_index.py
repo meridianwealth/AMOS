@@ -110,6 +110,36 @@ F21 (2026-10-06) — TWO READINGS THE ABOVE PROMISED AND THE CODE DID NOT DO
 Both are pinned two ways in `tests/test_done_index.py` and gated by
 `scripts/mc_f21_governance_tooling.py`; the record is the F21 addendum.
 
+F56 (2026-10-09) — A COMMIT VERIFIES A CLAIM IT CAN CONTAIN, AND SAYS HOW
+==========================================================================
+CL-160: the verification asked whether a commit TOUCHED a file the claim
+names, never whether it could CONTAIN the claim, so on a file several
+sessions commit daily it was close to automatic. Measured 2026-10-09: five
+rows read BUILT-AND-VERIFIED while naming a module NO commit had ever held —
+four credited to `346b10c`, a WIP snapshot hours older than the builds.
+
+* **A named file no commit has held refuses the credit** (`_never_held`).
+  Work in a file no commit holds is in no commit, whatever commit touched the
+  claim's other files — an impossibility, the kind SZZ uses to rule a
+  candidate out. On disk it is CLAIMED-UNCOMMITTED; at a past revision, or
+  gone, CLAIMED-NOT-VERIFIED.
+* **Among a day's commits, one that NAMES the claim is preferred**
+  (`_subject_ties`): its SUBJECT carries the row's id, its Seq or an addendum
+  its Status cites. Never the body — bodies here name addenda that are
+  expressly NOT in the commit. This narrows the day-grained limit above; it
+  never requires a link, because links are incomplete and biased (Bird et al.
+  2009) and a required one would refuse 56 of 160 real builds here.
+* **Every credit says how it was earned** (`basis`): NAMED, LINKED or TOUCH.
+  A TOUCH credit is listed by `touch_only()` — the residual, stated: a claim
+  naming only shared files, whose own edits sit uncommitted beside a peer's
+  commit to the same file, still verifies by touch. No file-level reader can
+  separate those; refusing on a dirty file was MEASURED to refuse 97 of 160
+  real builds and was dropped. The exact repair is the one above: name the
+  commit in the row.
+
+Pinned in `tests/test_done_index.py`, gated by `scripts/mc_f56_done_credit.py`;
+the research is `research/R-F56-done-credit.md`.
+
 DETERMINISM
 -------------
 Git is read; the wall clock is not. Every date in a verdict comes from the
@@ -235,6 +265,16 @@ class DoneVerdict:
     #: and still carries a BUILT token in its prose — a row that says a PART
     #: of it is built. Not graded as done; reported by `part_built()`.
     built_in_prose: bool = False
+    #: F56 / CL-160: how the credited commit was tied to the claim — NAMED (the
+    #: row names it), LINKED (its subject names the row) or TOUCH (it touched a
+    #: named file and nothing else ties it). '' when nothing was credited.
+    basis: str = ""
+
+
+#: F56 / CL-160 — the three ways a credit is earned, strongest first.
+BASIS_NAMED = "NAMED"
+BASIS_LINKED = "LINKED"
+BASIS_TOUCH = "TOUCH"
 
 
 def _git(*args: str) -> str:
@@ -383,9 +423,139 @@ def _touched_since_detail(rel: str, date: str, rev: str = "HEAD") -> tuple:
     return None, tuple(gone), later
 
 
+#: **F56 / CL-160: A COMMIT CANNOT CONTAIN WORK IN A FILE NO COMMIT HAS HELD.**
+#: The verification credited the earliest surviving commit touching ANY named
+#: file, so a claim naming a shared file and a new module was verified by a
+#: peer's commit to the shared file while the module was untracked. Measured
+#: 2026-10-09 on five rows (research/R-F56-done-credit.md §1); `346b10c`, a WIP
+#: snapshot hours older than four of the builds, verified four of them.
+#:
+#: The test is an IMPOSSIBILITY, not a likelihood — the kind Śliwerski,
+#: Zimmermann & Zeller (2005) use to rule a candidate out: a file absent from
+#: the graded revision's tree with no commit reachable from it ever touching
+#: the path has never been in any commit, so nothing a commit holds is the
+#: work done in it. A file once held and later deleted is NOT never-held;
+#: that is CL-101's survival question, answered above.
+_TREE_CACHE: dict = {}
+_SUBJECT_CACHE: dict = {}
+
+
+def _held_at(rev: str) -> frozenset:
+    if rev not in _TREE_CACHE:
+        out = _git("ls-tree", "-r", "--name-only", rev)
+        _TREE_CACHE[rev] = frozenset(ln.strip() for ln in out.splitlines()
+                                     if ln.strip())
+    return _TREE_CACHE[rev]
+
+
+def _never_held(rel: str, rev: str) -> bool:
+    """True when no commit reachable from `rev` has ever touched `rel`."""
+    if rel in _held_at(rev):
+        return False
+    return not _git("log", "-1", "--format=%h", rev, "--", rel)
+
+
+def _subject(commit: str) -> str:
+    """A commit's SUBJECT line — never its body.
+
+    Measured 2026-10-09: bodies in this repo name addenda that are expressly
+    NOT in the commit (`9440a34`: *"NOT in this commit: … addenda 657-660,
+    662, 663"*), so a body match ties a claim to the commit that says it does
+    not hold it. The subject is where the estate's convention names the act.
+    """
+    if commit not in _SUBJECT_CACHE:
+        _SUBJECT_CACHE[commit] = _git("log", "-1", "--format=%s", commit)
+    return _SUBJECT_CACHE[commit]
+
+
+def _subject_ties(commit: str, tokens: tuple, addenda: tuple) -> bool:
+    """Does `commit`'s subject name the claim — its id or Seq as a whole
+    token, or an addendum its Status cites as a whole number?"""
+    subject = _subject(commit)
+    for tok in tokens:
+        if tok and re.search(r"(?<![\w-])" + re.escape(tok) + r"(?![\w-])",
+                             subject):
+            return True
+    cited = set()
+    for m in _SUBJECT_ADDENDA.finditer(subject):
+        cited.update(int(n) for n in re.findall(r"\d{2,4}", m.group(1)))
+    return bool(cited & set(addenda))
+
+
+#: `addendum 658`, `Addendum 383:`, `addenda 599+601`, `addenda 405, 406` — the
+#: numbers in the run that FOLLOWS the word, and only those: a bare number in
+#: a subject is usually a count (`648 of 1,340`), never a citation.
+_SUBJECT_ADDENDA = re.compile(
+    r"addend(?:um|a)\s+((?:\d{2,4}(?:\s*(?:[,+&]|and)\s*(?=\d))?)+)", re.I)
+
+
+#: A Seq as the live register writes it (`L31`, `I13`, `G01`, `X07`).
+_SEQ = re.compile(r"^[A-Z]{1,3}\d{1,3}[a-z]?$")
+
+
+def _claim_tokens(issuance) -> tuple:
+    """The ids a commit subject may name this claim by: the qualified id and,
+    where the register has one, its Seq. CL ids in the row's prose are NOT
+    tokens — rows cite neighbouring faults, and that tied `CR-TRUSTED-PREFIX`
+    to two other sessions' folds when measured."""
+    seq = (issuance.cell("Seq") or "").strip("*` ")
+    return tuple(t for t in (issuance.qualified,
+                             seq if _SEQ.match(seq) else "") if t)
+
+
+def _tied_first_day(files: tuple, date: str, rev: str, tokens: tuple,
+                    addenda: tuple) -> Optional[tuple]:
+    """(commit, file) for the earliest commit, among each named file's FIRST
+    DAY of commits on or after `date`, whose subject names the claim and whose
+    content survives at `rev`; None when no first-day commit is tied.
+
+    The first day is the grain `_touched_since_detail` already declares
+    indistinguishable, so this only ever chooses WITHIN it — a later day's
+    commit is never reached, which keeps the 2026-09-25 narrowing.
+    """
+    best = None
+    for rel in files:
+        out = _git("log", rev, f"--since={date}T00:00:00", "--reverse",
+                   "--format=%h %cs %ct", "--", rel)
+        rows = [ln.split() for ln in out.splitlines() if ln.strip()]
+        if not rows:
+            continue
+        first_day = rows[0][1]
+        for short, day, stamp in rows:
+            if day != first_day:
+                break
+            if _subject_ties(short, tokens, addenda) \
+                    and _survives(short, rel, rev):
+                if best is None or int(stamp) < best[2]:
+                    best = (short, rel, int(stamp))
+                break
+    return (best[0], best[1]) if best else None
+
+
+def _clear_caches() -> None:
+    """One reading of git per index, never a stale one."""
+    _BLAME_CACHE.clear()
+    _TREE_CACHE.clear()
+    _SUBJECT_CACHE.clear()
+
+
 def _dirty() -> set:
-    """Files git reports as changed or untracked in the working tree."""
-    out = _git("status", "--porcelain")
+    """Files git reports as changed or untracked in the working tree.
+
+    F56 (2026-10-09): read UNSTRIPPED. `_git` strips its output, and a
+    porcelain line's status is two columns whose first is often a space, so
+    the FIRST line `" M scripts/x.py"` arrived as `"M scripts/x.py"` and
+    `line[3:]` read `"cripts/x.py"` — the first dirty file was always
+    invisible. Found by `scripts/mc_f56_done_credit.py`'s dirty-refusal plant,
+    which could not go RED; on this tree it was reading `.gitignore` as
+    `gitignore`.
+    """
+    try:
+        out = subprocess.run(["git", "status", "--porcelain"], cwd=REPO_ROOT,
+                             text=True, encoding="utf-8", errors="replace",
+                             capture_output=True, timeout=30).stdout
+    except Exception:                                          # pragma: no cover
+        out = ""
     paths = set()
     for line in out.splitlines():
         rel = line[3:].strip().strip('"')
@@ -429,10 +599,10 @@ def verify_item(issuance, ledger: str, rev: str = "HEAD") -> DoneVerdict:
     row = " ".join(issuance.cells) if issuance.cells else issuance.text
     declared = declared_state(status)
 
-    def verdict(state, claimed_on, addenda, files, commit, why):
+    def verdict(state, claimed_on, addenda, files, commit, why, basis=""):
         return DoneVerdict(issuance.qualified, state, claimed_on, addenda,
                            files, commit, why, issuance.register,
-                           issuance.line, declared=declared)
+                           issuance.line, declared=declared, basis=basis)
 
     # F21 / CL-111: the CLAIM is the declared word, never a token in prose.
     if declared != BUILT:
@@ -461,15 +631,45 @@ def verify_item(issuance, ledger: str, rev: str = "HEAD") -> DoneVerdict:
             "claims BUILT and names no file, in the row or in any addendum "
             "it cites. A claim with nothing to check is not a verified one")
 
+    # F56 / CL-160: FIRST, and before the named-commit path too — a commit the
+    # row names cannot hold a file no commit has ever held either.
+    never = [rel for rel in files if _never_held(rel, rev)]
+    if never:
+        listed = ", ".join(never[:4]) + (" …" if len(never) > 4 else "")
+        whose = (f"credit from a commit touching its other "
+                 f"{len(files) - len(never)} file(s) would be credit for "
+                 f"work that commit does not contain (CL-160)")
+        on_disk = [rel for rel in never if (REPO_ROOT / rel).is_file()]
+        if rev == "HEAD" and on_disk:
+            return verdict(
+                CLAIMED_UNCOMMITTED, claimed_on, addenda, files, None,
+                f"{listed} is held by NO commit — it is in the working tree "
+                f"only, so the work this claim names in it is in no commit "
+                f"and {whose}. The row and its code go in ONE commit; this "
+                f"is the window before that commit, not a false done")
+        return verdict(
+            CLAIMED_NOT_VERIFIED, claimed_on, addenda, files, None,
+            f"{listed} is held by NO commit reachable from {rev}, so the "
+            f"work this claim names in it is in no commit and {whose}")
+
     for commit in COMMIT_REF.findall(row):
         hit = _commit_touches(commit, files, rev)
         if hit:
             return verdict(
                 BUILT_AND_VERIFIED, claimed_on, addenda, files, commit,
                 f"named commit {commit} touches {hit} and still has a line "
-                f"in it at {rev}")
+                f"in it at {rev}", BASIS_NAMED)
 
     if claimed_on:
+        tokens = _claim_tokens(issuance)
+        tied = _tied_first_day(files, claimed_on, rev, tokens, addenda)
+        if tied:
+            commit, rel = tied
+            return verdict(
+                BUILT_AND_VERIFIED, claimed_on, addenda, files, commit,
+                f"commit {commit} touches {rel} on or after {claimed_on} "
+                f"and still has a line in it at {rev}; its subject names "
+                f"this claim", BASIS_LINKED)
         gone_all, later_all = [], []
         for rel in files:
             commit, gone, later = _touched_since_detail(rel, claimed_on, rev)
@@ -480,7 +680,12 @@ def verify_item(issuance, ledger: str, rev: str = "HEAD") -> DoneVerdict:
                 return verdict(
                     BUILT_AND_VERIFIED, claimed_on, addenda, files, commit,
                     f"commit {commit} touches {rel} on or after {claimed_on} "
-                    f"and still has a line in it at {rev}")
+                    f"and still has a line in it at {rev}; NOTHING ties that "
+                    f"commit to this claim — its subject names neither "
+                    f"{' nor '.join(tokens) or 'the row'} nor an addendum "
+                    f"the claim cites, so a peer's commit to a shared file "
+                    f"would read the same (CL-160). Name the commit in the "
+                    f"row for the exact check", BASIS_TOUCH)
         dirty = (_dirty() & set(files)) if rev == "HEAD" else set()
         if dirty:
             return verdict(
@@ -521,7 +726,7 @@ def build_done_index(vault: Optional[Path] = None,
                      rev: str = "HEAD") -> tuple:
     """Every issuance with a row, verified. Generated — never hand-written."""
     from .citation_check import ledger_text
-    _BLAME_CACHE.clear()        # one reading of git per index, never a stale one
+    _clear_caches()             # one reading of git per index, never a stale one
     text = ledger if ledger is not None else ledger_text()
     index = build_index(vault or DEFAULT_VAULT)
     return tuple(verify_item(i, text, rev) for i in index.issuances if i.cells)
@@ -559,3 +764,13 @@ def part_built(verdicts) -> tuple:
     finding. Not done, and not silent either: this is how they stay visible
     after the grader stopped (wrongly) counting them as finished."""
     return tuple(v for v in verdicts if v.built_in_prose)
+
+
+def touch_only(verdicts) -> tuple:
+    """F56 / CL-160: rows verified by TOUCH alone — a surviving commit touched
+    a named file and nothing ties it to the claim. Not a false done and not a
+    refusal (a required link would refuse real builds — Bird et al. 2009,
+    and 56 of 160 measured here); listed so the weakest verifications are
+    visible by name. The exact repair is to name the commit in the row."""
+    return tuple(v for v in verdicts
+                 if v.state == BUILT_AND_VERIFIED and v.basis == BASIS_TOUCH)

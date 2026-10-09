@@ -510,3 +510,191 @@ def test_a_misdated_claim_is_refused_with_the_surviving_commit_named(ledger):
     v = verify_item(_plant("BUILT 2026-10-03", _CL101_FILE, "992"), ledger)
     assert v.state == CLAIMED_NOT_VERIFIED, v.why
     assert "948fce9" in v.why and "mis-dated" in v.why
+
+
+# --------------------------------------------------------------------------
+# F56 / CL-160 — A COMMIT VERIFIES A CLAIM IT CAN CONTAIN, AND SAYS HOW
+# --------------------------------------------------------------------------
+#
+# The verification asked whether a commit TOUCHED a file the claim names,
+# never whether it could CONTAIN the claim. Measured 2026-10-09: five rows
+# read BUILT-AND-VERIFIED while naming a module NO commit had ever held, four
+# credited to `346b10c`, a WIP snapshot of 11:08 on 2026-10-08. The real-
+# history pins below grade at `b457bcc`, the HEAD on which it was measured,
+# so they cannot move when the builds are later committed.
+
+_F56_REV = "b457bcc"
+_F43_MODULE = "`adaptive_apex/series/trusted_series.py`"
+_SHARED = "`scripts/loop_background.py`"
+
+
+def test_a_claim_naming_a_file_no_commit_holds_is_not_verified_by_a_peer(
+        ledger):
+    """RED plant, CL-160's logged instance replayed: `trusted_series.py` is
+    held by no commit reachable from `b457bcc`, and `loop_background.py` was
+    touched that day by `346b10c`. Before F56 that commit verified the claim.
+    """
+    from adaptive_apex.governance.done_index import _resolve as resolve
+    if resolve("adaptive_apex/series/trusted_series.py") is None:
+        pytest.skip("the F43 module is no longer on disk; the replay needs it")
+    v = verify_item(_plant("BUILT 2026-10-08", f"{_F43_MODULE} {_SHARED}",
+                           "990"), ledger, rev=_F56_REV)
+    assert v.state == CLAIMED_NOT_VERIFIED, v.why
+    assert "held by NO commit" in v.why and "CL-160" in v.why
+    assert v.commit is None
+
+
+def test_its_twin_naming_only_the_shared_file_still_verifies_by_TOUCH(ledger):
+    """GREEN twin, and the residual pinned in its own name: the same claim
+    naming ONLY the shared file is credited to `346b10c` — no file-level
+    reader can separate it from a peer's commit — and it says so: the basis
+    is TOUCH, and the reason tells the reader to name the commit."""
+    from adaptive_apex.governance.done_index import BASIS_TOUCH
+    v = verify_item(_plant("BUILT 2026-10-08", _SHARED, "989"), ledger,
+                    rev=_F56_REV)
+    assert v.state == BUILT_AND_VERIFIED, v.why
+    assert v.commit == "346b10c", v.why
+    assert v.basis == BASIS_TOUCH
+    assert "NOTHING ties" in v.why and "Name the commit" in v.why
+
+
+def _f56_repo(tmp_path, monkeypatch):
+    """A throwaway repository the module grades instead of this one."""
+    import subprocess
+    from pathlib import Path
+
+    from adaptive_apex.governance import done_index as di
+
+    def g(*args, date=None):
+        import os
+        env = dict(os.environ)
+        if date:
+            env["GIT_AUTHOR_DATE"] = env["GIT_COMMITTER_DATE"] = date
+        return subprocess.run(["git", *args], cwd=tmp_path, env=env,
+                              text=True, capture_output=True,
+                              check=True).stdout.strip()
+
+    (tmp_path / "scripts").mkdir()
+    g("init", "-q")
+    g("config", "user.email", "t@f56")
+    g("config", "user.name", "t")
+    shared = tmp_path / "scripts" / "shared_mod.py"
+    shared.write_text("def shared_base():\n    return 1\n")
+    g("add", "scripts/shared_mod.py")
+    g("commit", "-qm", "base", date="2026-01-09T12:00:00")
+    monkeypatch.setattr(di, "REPO_ROOT", Path(tmp_path))
+    monkeypatch.setattr(di, "_resolve", lambda t: t if (tmp_path / t).is_file()
+                        else None)
+    di._clear_caches()
+    return g, shared, tmp_path / "scripts" / "new_mod.py"
+
+
+def _f56_row(files, status="BUILT 2026-01-10 (addendum 900)"):
+    return _plant(status, " ".join(f"`{f}`" for f in files), "988")
+
+
+def test_an_untracked_named_module_reads_UNCOMMITTED_at_HEAD(
+        tmp_path, monkeypatch):
+    """At HEAD a never-held file on disk is the window before the build's
+    commit — CLAIMED-UNCOMMITTED, which the suite tolerates — never a
+    verification by a peer's commit to the shared file."""
+    from adaptive_apex.governance import done_index as di
+    g, shared, new = _f56_repo(tmp_path, monkeypatch)
+    shared.write_text(shared.read_text() + "def peer():\n    return 2\n")
+    g("commit", "-qam", "F99 PEER (CL-999, addendum 901)",
+      date="2026-01-10T09:00:00")
+    new.write_text("def new_entry():\n    return 3\n")       # never committed
+    v = di.verify_item(_f56_row(["scripts/shared_mod.py",
+                                 "scripts/new_mod.py"]), "")
+    assert v.state == CLAIMED_UNCOMMITTED, v.why
+    assert "working tree" in v.why and "scripts/new_mod.py" in v.why
+
+
+def test_a_same_day_commit_naming_the_claim_is_credited_over_a_peers(
+        tmp_path, monkeypatch):
+    """Two commits on ONE day were indistinguishable; one whose SUBJECT names
+    the row is now preferred. Before F56 the peer's earlier commit took it."""
+    from adaptive_apex.governance import done_index as di
+    g, shared, new = _f56_repo(tmp_path, monkeypatch)
+    shared.write_text(shared.read_text() + "def peer():\n    return 2\n")
+    g("commit", "-qam", "F99 PEER (CL-999, addendum 901)",
+      date="2026-01-10T09:00:00")
+    shared.write_text(shared.read_text() + "def built():\n    return 4\n")
+    new.write_text("def new_entry():\n    return 3\n")
+    g("add", "scripts/new_mod.py")
+    g("commit", "-qam", "Z95 REG-988 built (addendum 900)",
+      date="2026-01-10T15:00:00")
+    build = g("rev-parse", "--short=7", "HEAD")
+    v = di.verify_item(_f56_row(["scripts/shared_mod.py",
+                                 "scripts/new_mod.py"]), "")
+    assert v.state == BUILT_AND_VERIFIED, v.why
+    assert v.commit == build and v.basis == di.BASIS_LINKED, v.why
+
+
+def test_a_commit_BODY_naming_the_addendum_is_not_a_tie(
+        tmp_path, monkeypatch):
+    """Measured on `9440a34`: *"NOT in this commit: … addenda 657-660, 662,
+    663"*. A body names addenda a commit does NOT hold, so only the subject
+    is read — the peer's commit stays TOUCH."""
+    from adaptive_apex.governance import done_index as di
+    g, shared, _ = _f56_repo(tmp_path, monkeypatch)
+    shared.write_text(shared.read_text() + "def peer():\n    return 2\n")
+    g("add", "scripts/shared_mod.py")
+    g("commit", "-qm", "F99 PEER (CL-999, addendum 901)", "-m",
+      "NOT in this commit: addenda 898, 899, 900 travel without evidence.",
+      date="2026-01-10T09:00:00")
+    v = di.verify_item(_f56_row(["scripts/shared_mod.py"]), "")
+    assert v.state == BUILT_AND_VERIFIED and v.basis == di.BASIS_TOUCH, v.why
+
+
+@pytest.mark.parametrize("subject,tied", [
+    ("F48 CITED-EVIDENCE (CL-148, addendum 900): the stager refuses", True),
+    ("Addendum 900: item 32's loophole closed", True),
+    ("I53 + I54 built (addenda 899+900)", True),
+    ("Z95 built: the reader", True),
+    ("REG-988 built", True),
+    ("900 of 1,340 series fitted past their prefix", False),
+    ("addendum 9001 is unrelated", False),
+    ("CL-Z95 is not the Seq", False),
+    ("REG-9881 is a different row", False),
+])
+def test_the_subject_tie_reads_ids_and_the_numbers_after_addendum_only(
+        monkeypatch, subject, tied):
+    """A bare number in a subject is a count, never a citation; an id ties
+    only as a whole token."""
+    from adaptive_apex.governance import done_index as di
+    monkeypatch.setattr(di, "_subject", lambda c: subject)
+    assert di._subject_ties("x", ("REG-988", "Z95"), (900,)) is tied
+
+
+def test_the_first_porcelain_line_is_read_whole(tmp_path, monkeypatch):
+    """F56 found `_dirty` reading the FIRST status line stripped: `" M
+    scripts/x.py"` became `"cripts/x.py"`, so the first dirty file was never
+    seen. On this tree that line was `.gitignore`, read as `gitignore`."""
+    from adaptive_apex.governance import done_index as di
+    g, shared, _ = _f56_repo(tmp_path, monkeypatch)
+    shared.write_text(shared.read_text() + "# dirty\n")
+    assert "scripts/shared_mod.py" in di._dirty()
+
+
+def test_every_live_verification_says_how_it_was_earned(verdicts):
+    """A tick whose basis is unstated reads as the strongest kind. Every
+    BUILT-AND-VERIFIED carries NAMED, LINKED or TOUCH, and `touch_only` is
+    exactly the TOUCH ones — the weakest verifications, listed by name."""
+    from adaptive_apex.governance.done_index import (
+        BASIS_LINKED, BASIS_NAMED, BASIS_TOUCH, touch_only)
+    verified = [v for v in verdicts if v.state == BUILT_AND_VERIFIED]
+    assert verified
+    assert all(v.basis in (BASIS_NAMED, BASIS_LINKED, BASIS_TOUCH)
+               for v in verified), [v.item for v in verified if not v.basis]
+    assert set(touch_only(verdicts)) == {v for v in verified
+                                         if v.basis == BASIS_TOUCH}
+
+
+def test_no_live_verification_rests_on_a_file_no_commit_holds(verdicts):
+    """The estate-wide form of CL-160: no row reads BUILT-AND-VERIFIED while
+    one of its files is held by no commit. Before F56, five did."""
+    from adaptive_apex.governance.done_index import _never_held
+    bad = [(v.item, f) for v in verdicts if v.state == BUILT_AND_VERIFIED
+           for f in v.files if _never_held(f, "HEAD")]
+    assert not bad, bad

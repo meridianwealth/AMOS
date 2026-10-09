@@ -36,9 +36,9 @@ if str(REPO_ROOT) not in sys.path:                             # pragma: no cove
     sys.path.insert(0, str(REPO_ROOT))
 
 from adaptive_apex.governance.done_index import (               # noqa: E402
-    BUILT_AND_VERIFIED, CLAIMED_NOT_VERIFIED, CLAIMED_UNCOMMITTED,
-    NOT_CLAIMED, ROW_UNREADABLE, build_done_index, claimed, false_dones,
-    part_built,
+    BASIS_LINKED, BASIS_NAMED, BASIS_TOUCH, BUILT_AND_VERIFIED,
+    CLAIMED_NOT_VERIFIED, CLAIMED_UNCOMMITTED, NOT_CLAIMED, ROW_UNREADABLE,
+    build_done_index, claimed, false_dones, part_built, touch_only,
 )
 
 
@@ -89,6 +89,15 @@ def main(argv=None) -> int:
     for state in (BUILT_AND_VERIFIED, CLAIMED_UNCOMMITTED,
                   CLAIMED_NOT_VERIFIED, NOT_CLAIMED, ROW_UNREADABLE):
         print(f"  {state:22s} {tally.get(state, 0)}")
+    # F56 / CL-160: how each verification was earned. TOUCH is the weakest —
+    # a commit touched a named file and nothing ties it to the claim.
+    basis = {}
+    for v in verdicts:
+        if v.state == BUILT_AND_VERIFIED:
+            basis[v.basis] = basis.get(v.basis, 0) + 1
+    print("  verified by            " + ", ".join(
+        f"{b} {basis.get(b, 0)}" for b in (BASIS_NAMED, BASIS_LINKED,
+                                            BASIS_TOUCH)))
     print("\nCLAIMED:")
     for v in sorted(claimed(verdicts), key=lambda v: v.item):
         print(f"  {v.state:22s} {v.item:12s} {v.register}:{v.line}")
@@ -102,6 +111,13 @@ def main(argv=None) -> int:
     for v in sorted(parts, key=lambda v: v.item):
         print(f"  declares {v.declared or '—':12s} {v.item:20s} "
               f"{v.register}:{v.line}")
+    # F56 / CL-160: verified by touch alone, listed by name — the residual a
+    # file-level reader cannot separate from a peer's commit to a shared file.
+    touched = touch_only(verdicts)
+    print(f"\nTOUCH-ONLY — verified, and nothing ties the commit to the "
+          f"claim ({len(touched)}); name the commit in the row:")
+    for v in sorted(touched, key=lambda v: v.item):
+        print(f"  {v.item:28s} {v.commit}  {v.register}:{v.line}")
     print("\n" + "=" * 72)
     print("NOT-CLAIMED is a statement about this tool's reach, not about the")
     print("row: the structured seams it reads are recent, so it works")
