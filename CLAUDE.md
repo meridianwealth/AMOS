@@ -979,3 +979,10 @@ addendum 674):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **How fast do we trade — bar close to fill, per venue and leg — and may a sub-hour cell use the declared-horizon rule yet?** | `adaptive_apex/runtime/execution_delay.py` over the order-event journal (`adaptive_apex/runtime/order_event_log.py`, whose FILL rows carry the VENUE's fill time), read by `scripts/measure_execution_delay.py` with `--as-of`. A claim is FAST only when the distribution-free 95% upper bound on the p90 is under 300 s, and SLOW when the lower bound on the median reaches 900 s; an order that never filled counts as slow, never as missing, and an unmeasured leg WAITS ON EXECUTION. **Fewer than 29 fills can never read fast.** R-F63-1..3 are self-resolved readings of the ruled words, provisional. The gate is `scripts/mc_f63_execution_delay.py`; read `research/R-F63-execution-delay.md` §5 before trusting a point median here: it called a not-fast world fast every time |
+
+*Dated note, 2026-10-09 (append; ledger addendum 677):* a measurement CORRECTION is now registered as a restated
+past (`CostSchedule.corrects`, each version step classified by hand in `VERSION_STEPS` in
+`adaptive_apex/execution/cost_registry.py`), never as a fee change. A lookup whose `known_by` falls on or after the
+restatement resolves the corrected figure for the old range. One known earlier, and every lookup with `known_by` equal
+to `as_of`, is unchanged, so "what did we believe then" stays answerable. Kraken's 40 to 80 bps step stays a CHANGE.
+The fx crosses' v1 to v2 steps and ISUS v2 to v3 are CORRECTIONS.
