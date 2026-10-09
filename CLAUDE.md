@@ -972,3 +972,10 @@ afterwards and reopens anything that does not hold** (Hussain, "2 is ratified").
 `FIX_DRILL.md` steps 20 and 22 carry the same correction by strike. The
 builder's verb and the checker's reopen are not yet built in the fix loop, and
 the drill's dated note says what a session does until they are.
+
+*Dated addition, 2026-10-09 (append, not a table edit; F63 / CL-197, ledger
+addendum 674):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **How fast do we trade — bar close to fill, per venue and leg — and may a sub-hour cell use the declared-horizon rule yet?** | `adaptive_apex/runtime/execution_delay.py` over the order-event journal (`adaptive_apex/runtime/order_event_log.py`, whose FILL rows carry the VENUE's fill time), read by `scripts/measure_execution_delay.py` with `--as-of`. A claim is FAST only when the distribution-free 95% upper bound on the p90 is under 300 s, and SLOW when the lower bound on the median reaches 900 s; an order that never filled counts as slow, never as missing, and an unmeasured leg WAITS ON EXECUTION. **Fewer than 29 fills can never read fast.** R-F63-1..3 are self-resolved readings of the ruled words, provisional. The gate is `scripts/mc_f63_execution_delay.py`; read `research/R-F63-execution-delay.md` §5 before trusting a point median here: it called a not-fast world fast every time |

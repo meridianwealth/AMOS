@@ -1211,6 +1211,8 @@ CL_DISPOSITION: dict = {
     "193": "CR-HOLDOUT-DISCIPLINE",
     "194": "CR-REGIME-LIFECYCLE",
     "195": "CR-REGIME-PROPOSALS",
+    # F63 (addendum 674): the bar-close-to-fill delay computed from the journal
+    "197": "CR-EXECUTION-DELAY",
 }
 
 

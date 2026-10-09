@@ -46,6 +46,9 @@ from adaptive_apex.runtime import submit_resolution as sr
 from adaptive_apex.runtime.partial_position import (
     FILL_TOLERANCE as _FILL_TOLERANCE, assess_fill)
 from adaptive_apex.runtime.venue_guard import ClockCheck, DeadMan, mode_permits
+# F63 (CL-197, 2026-10-09): the venue round trip HANDED to the latency
+# monitor, which judged latencies nothing handed it. SHADOW: it gates nothing.
+from adaptive_apex.runtime.latency_monitor import LatencyMonitor, LatencyPath
 
 #: Consecutive PERMANENT refusals before the bot stops submitting until an
 #: authorised person re-enables it. Chosen a priori to equal
@@ -209,6 +212,18 @@ class LiveBot:
         self.clock_check = ClockCheck()
         self.dead_man = DeadMan()
         self.last_venue_mode: str | None = None
+        # ---- F63, 2026-10-09 (CL-197) ----------------------------------
+        # How long the estate takes to trade, put on the journal so that
+        # `runtime/execution_delay.py` can read it: the intent names the bar
+        # its decision acted on and the skew measured before the send; the
+        # acknowledgement carries the round trip; the fill carries the VENUE'S
+        # fill time. The round trip is judged by the monitor in SHADOW — its
+        # verdict is journaled and gates nothing. D4-2's "no order while a
+        # spike stands" is NOT wired: the 250 ms alarm was derived from
+        # Kraken's own co-located figures and no retail link has been
+        # measured against it.
+        self.latency = LatencyMonitor()
+        self._fills_journaled: set = set()
 
     def connect(self) -> dict:
         try:
@@ -472,7 +487,14 @@ class LiveBot:
         written = self._journal(oel.SUBMIT_INTENT, ts_origin=market_event.get("ts"),
                                 decision_id=decision_id, tag=tag,
                                 client_order_id=client_id, symbol=symbol,
-                                quantity=self.quantity, deadline=deadline)
+                                quantity=self.quantity, deadline=deadline,
+                                # F63: the bar the decision acted on, where the
+                                # caller's event names one (the tick path today
+                                # names none, and None is recorded as none)
+                                venue=venue, path="ENTRY", side="BUY",
+                                bar_close=self._epoch(market_event.get("bar_close")),
+                                decision_price=market_event.get("price"),
+                                clock_skew_s=self.clock_check.last_skew_s)
         if self.event_log is not None and not written:
             # Write-ahead or not at all: an order sent with no intent on disk
             # is the half-decision a crash loses without a trace (CL-70).
@@ -480,6 +502,7 @@ class LiveBot:
                     "reason": "order intent could not be journaled: "
                               f"{getattr(self, 'journal_error', '')}"}
 
+        sent_at = self._now()
         try:
             order_response = self.adapter.submit_order(order_request)
         except Exception as exc:
@@ -558,7 +581,8 @@ class LiveBot:
                       decision_id=decision_id, tag=tag,
                       client_order_id=client_id, symbol=symbol,
                       venue_order_id=str(order_response.get("order_id")),
-                      status=str(order_response.get("status")))
+                      status=str(order_response.get("status")),
+                      **self._observe_round_trip(sent_at, LatencyPath.ENTRY))
 
         live_order = LiveOrder(
             order_id=str(order_response["order_id"]),
@@ -1043,6 +1067,63 @@ class LiveBot:
     def _now(self):
         return float(self.clock()) if self.clock is not None else None
 
+    # ------------------------------------------------- F63, 2026-10-09 (CL-197)
+
+    @staticmethod
+    def _epoch(value):
+        """A venue or bar time as epoch SECONDS, or None. Kraken sends float
+        seconds; IBKR's `_r` fields are epoch MILLISECONDS; an ISO string is
+        read as UTC. Anything else is None, recorded as unknown — never a
+        guess."""
+        if value is None or value == "":
+            return None
+        try:
+            v = float(value)
+            return v / 1000.0 if v > 1e11 else v
+        except (TypeError, ValueError):
+            pass
+        try:
+            dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt.timestamp()
+        except ValueError:
+            return None
+
+    def _observe_round_trip(self, sent_at, path) -> dict:
+        """The submit's round trip on OUR clock, judged by the monitor in
+        shadow. {} with no clock: an unmeasured trip is not a zero one."""
+        now = self._now()
+        if sent_at is None or now is None or now < sent_at:
+            return {}
+        ms = 1000.0 * (now - sent_at)
+        verdict = self.latency.observe(ms, path)
+        return {"round_trip_ms": round(ms, 3),
+                "latency_events": list(verdict.events)}
+
+    def _journal_fill(self, order_id, path, status: dict, filled_quantity,
+                      avg_fill_price) -> None:
+        """One FILL row per (order, leg), the venue's own fill time as its
+        origin; an order that ended with nothing filled is an ORDER_STATUS
+        row instead, which `execution_delay` reads as right-censored."""
+        key = (str(order_id), path)
+        if key in self._fills_journaled:
+            return
+        self._fills_journaled.add(key)
+        order = self.order_book.get(str(order_id))
+        venue = getattr(order, "venue", None) if order is not None else None
+        when = self._epoch(status.get("close_time") or status.get("fill_ts")
+                           or status.get("open_time"))
+        if float(filled_quantity or 0.0) > 0:
+            self._journal(oel.FILL, ts_origin=when, venue_order_id=str(order_id),
+                          venue=venue, path=path, quantity=filled_quantity,
+                          price=avg_fill_price, fill_clock="venue",
+                          status=str(status.get("status")))
+        else:
+            self._journal(oel.ORDER_STATUS, ts_origin=when,
+                          venue_order_id=str(order_id), venue=venue, path=path,
+                          status=str(status.get("status")), filled_quantity=0.0)
+
     def _resolve_pending_unknown(self) -> None:
         """Ask the venue, by client id, for every order whose existence is
         unknown; adopt what it holds, clear what it proves absent."""
@@ -1314,6 +1395,8 @@ class LiveBot:
                 avg_fill_price if short else None,
                 dust_floor=self._dust_floor(status) if short else None,
                 entry_ts=status.get("close_time") or status.get("open_time"))
+            self._journal_fill(order_id, "ENTRY", status, filled_quantity,
+                               avg_fill_price if short else None)
             return {
                 "status": f"ENTRY_ENDED_{ended}",
                 "reason": f"broker_status={broker_status}, "
@@ -1383,6 +1466,8 @@ class LiveBot:
                     requested_quantity=requested_quantity,
                     dust_floor=self._dust_floor(status),
                     entry_ts=status.get("close_time") or status.get("open_time"))
+                self._journal_fill(order_id, "ENTRY", status, filled_quantity,
+                                   avg_fill_price)
                 return {
                     "status": f"ENTRY_SHORT_{ended}",
                     "reason": f"FILLED {filled_quantity} of {requested_quantity}",
@@ -1426,6 +1511,8 @@ class LiveBot:
                 entry_price=avg_fill_price,
                 entry_ts=status.get("close_time") or status.get("open_time"),
             )
+            self._journal_fill(order_id, "ENTRY", status, filled_quantity,
+                               avg_fill_price)
 
             return {
                 "status": "ENTRY_FILL_APPLIED",
@@ -1442,6 +1529,8 @@ class LiveBot:
                 }
 
             self.lifecycle.on_exit_filled()
+            self._journal_fill(order_id, "EXIT", status, filled_quantity,
+                               avg_fill_price)
 
             return {
                 "status": "EXIT_FILL_APPLIED",

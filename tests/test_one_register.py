@@ -414,7 +414,17 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: own filter, before and after the door's write: **194 active, 134 disposed,
 #: 60 without** before (max id 198), **195 active, 134 disposed, 61 without**
 #: after (max id 199) — exactly the 60 above plus CL-199, nobody else's row.
-UNFOLDED_CL_BASELINE = 61   # RAISED 2026-10-09 by CL-199 (F50), measured
+#: ~~UNFOLDED_CL_BASELINE = 61~~   # RAISED 2026-10-09 by CL-199 (F50), measured
+#: LOWERED 2026-10-09 by the F63 fold (CL-197, L45 CR-EXECUTION-DELAY, addendum
+#: 674) by exactly its own one row. MEASURED twice, identical, with
+#: build_index() and this file's own filter after the "197" disposition landed:
+#: **197 active CL issuances, 135 disposed, 62 without**, max id 201. The 62 is
+#: NOT this literal: CL-200 and CL-201 were logged through the door by other
+#: sessions during this fold (their lines sit uncommitted in
+#: `tools/fold_clusters.py`) and have not raised it. Banking them here would
+#: hide their +2 inside this fold's -1, so this test reads 62 > 60 until the
+#: logging session raises it by its own measured +2.
+UNFOLDED_CL_BASELINE = 60   # LOWERED 2026-10-09 by the F63 fold (CL-197), measured
 #: F20 MEASURED, not reasoned (2026-10-09, twice, identical, after the "163"
 #: and "170" dispositions landed): `build_index()` reads **166 active CL
 #: issuances, 107 disposed, 59 not**, max id 170. F20's -2 ("163", L14
@@ -1030,6 +1040,7 @@ FOLDED_CL_IDS = frozenset({
     "193",    # L32 CR-HOLDOUT-DISCIPLINE — retire stochastic_dominance (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
     "194",    # L24 CR-REGIME-LIFECYCLE — regime input staleness ungraded (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
     "195",    # L42 CR-REGIME-PROPOSALS — the proposal sweep unscheduled (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "197",    # L45 CR-EXECUTION-DELAY — how fast we trade, computed from the journal (F63, addendum 674)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

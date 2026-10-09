@@ -72,6 +72,13 @@ SUBMIT_UNKNOWN = "SUBMIT_UNKNOWN"        # the order may exist
 RESOLVED_ADOPTED = "RESOLVED_ADOPTED"    # an unknown order found at the venue, adopted
 RESOLVED_ABSENT = "RESOLVED_ABSENT"      # an unknown order proven absent
 ORDER_STATUS = "ORDER_STATUS"            # a status change the bot applied
+#: F63 (CL-197, 2026-10-09). A fill the bot APPLIED, once per order and leg,
+#: with the VENUE'S own fill time as `ts_origin` (Kraken `closetm`). Before
+#: this there was no fill kind and `ORDER_STATUS` was written by no code, so a
+#: fill never reached the journal and the bar-close-to-fill delay the
+#: declared-horizon rule turns on (addendum 665) had no second end. Read by
+#: `runtime/execution_delay.py`.
+FILL = "FILL"
 CANCEL_REQUEST = "CANCEL_REQUEST"
 CANCEL_RESULT = "CANCEL_RESULT"
 RECONCILE = "RECONCILE"
@@ -82,7 +89,7 @@ RESTART = "RESTART"
 KINDS = frozenset({DECISION, SUBMIT_INTENT, SUBMIT_ACK, SUBMIT_REFUSED,
                    SUBMIT_UNKNOWN, RESOLVED_ADOPTED, RESOLVED_ABSENT,
                    ORDER_STATUS, CANCEL_REQUEST, CANCEL_RESULT, RECONCILE,
-                   QUARANTINE, VENUE_GUARD, RESTART})
+                   QUARANTINE, VENUE_GUARD, RESTART, FILL})
 
 #: An intent is ANSWERED by any of these carrying the same client id.
 ANSWERS = frozenset({SUBMIT_ACK, SUBMIT_REFUSED, RESOLVED_ADOPTED, RESOLVED_ABSENT})
