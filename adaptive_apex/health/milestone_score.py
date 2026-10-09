@@ -1,0 +1,660 @@
+r"""How far is the CURRENT milestone? Each done-measure read from its own record, with its date.
+
+F53 / CL-154. Research note `research/R-F53-milestone-score.md`.
+
+THE GAP, NAMED BEFORE THE BUILD (R3)
+====================================
+The goal contract (`data/health/goal_contract.json`, version 5, ratified by
+Hussain 2026-09-11, addendum 262) names the current milestone — Stage-1 exit,
+`M5.stage1_exit` — with seven done-measures and a negative clause.
+`checkers/double_loop.py` `done_measure_findings` reads them only to check the
+TEMPLATE (plural, negative clause, firewalled). **Nothing computed whether any
+measure is met.** In that absence the distance to the milestone was answered
+from a ledger sentence — addendum 288's *"0 of 7 met"*, itself cited to *"chat
+evidence"* with no per-measure record behind it.
+
+WHAT THIS DOES
+==============
+For each measure the contract carries, a READER keyed on the measure's own
+text reads the record that holds its evidence, AS OF `run_on` (rows dated
+after it are not seen), and returns one of three states:
+
+  MET         a declared criterion is satisfied on admissible evidence
+  NOT_MET     a criterion was EVALUATED on admissible evidence and failed
+  UNMEASURED  anything else — always with a reason class and the distance:
+              NO_INSTRUMENT, NO_RECORD, BELOW_FLOOR, AWAITING_HORIZON,
+              NO_OCCASION, STALE, POSTDATES_RUN, READER_ERROR
+
+**UNMEASURED never converts to NOT_MET and never counts.** R4 clause (c): a
+declared gap explains the ABSENCE of a measurement, never the value of one.
+The assurance-case literature calls the same state UNDEVELOPED (Denney, Pai &
+Whiteside 2015, grade A); the DoD readiness guidebook names it a rating that
+*"cannot be assigned"* (2025, grade B).
+
+WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE
+============================================
+- It separates a measured failure from an absent measurement. CL-154 asks only
+  that the measures be scored; a scorer that read every absence as a fail
+  would have reproduced "0 of 7" and hidden that six of the seven are not
+  failing but UNMEASURED.
+- It carries a SHELF LIFE: a reading whose record is older than
+  `SHELF_LIFE_DAYS` is not carried as current (DoD: *"TRAs are snapshots"*).
+- It refuses lookahead: a historical `run_on` sees only rows dated on or
+  before it, and a snapshot store dated after it reads `POSTDATES_RUN`.
+- It is NON-COMPENSATORY and prints no tally. The milestone line is words —
+  exit evidence COMPLETE or INCOMPLETE — never "N of 7" (Kujawski 2010:
+  *"multiplying ordinal scale is not an 'admissible transformation'"*; the
+  v10 master's posture ruling: *"no overall single number exists"*).
+- It audits ITSELF against the contract: a measure with no reader, a reader
+  with no measure, or a negative-clause fragment nothing enforces makes the
+  receipt AMBER — the scorer drifting from the contract is the defect it can
+  raise. The distance itself never colours the receipt (Sethi & Iqbal 2008:
+  repeated strict gate criteria cause learning failure; this reports, it does
+  not gate).
+
+WHAT IT DOES NOT DO
+===================
+Declare the stage exited — that is Hussain's (§41's evidence, his act). Gate,
+refuse, freeze or feed anything: the readout is a VERIFICATION reading behind
+the claim/measurement firewall (Campbell 1979, grade A), and
+`tests/test_f53_milestone_score.py` derives every reader of this module and
+its store and refuses any outside the declared set.
+
+THE MET CRITERIA ARE FIXED BEFORE THE FIRST SCORING (Nosek et al. 2018, A).
+Measure 4's is M14's own (vault `05-build/milestone-plan.md`). Those for
+measures 2, 3 and 7 are R-F53-3, derived from ratified text and SELF-RESOLVED,
+PROVISIONAL until Hussain confirms. Measures 1, 5 and 6 have none: §42 makes
+their success criteria the owner's pre-registration, and no §42 instrument
+exists. `CRITERIA_VERSION` rides on every history row so a change of criterion
+is visible rather than silent.
+
+DETERMINISM: no clock; `run_on` is threaded. No randomness.
+"""
+
+from __future__ import annotations
+
+import glob
+import json
+import os
+import re
+from dataclasses import asdict, dataclass, field
+from datetime import date
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
+
+from . import HEALTH_DATA_DIR
+from .ledger import CheckReceipt
+
+QUESTION = "HC.milestone.stage_exit"
+CONTRACT_REL = os.path.join("data", "health", "goal_contract.json")
+HISTORY_REL = os.path.join("data", "health", "milestone_scores.jsonl")
+
+#: Bumped whenever a reader's criterion changes. Every history row carries it,
+#: so a reading under a new criterion is never pooled with one under the old.
+CRITERIA_VERSION = 1
+
+#: R-F53-2, CHOSEN A PRIORI: one quarter. The DoD guidebook's experts put a
+#: readiness rating's shelf life at 1 to 6 months; a quarter is the same
+#: cadence as `testing/g3_resolution.py`'s 63-period horizon. Self-resolved,
+#: provisional until Hussain confirms.
+SHELF_LIFE_DAYS = 90
+
+MET, NOT_MET, UNMEASURED = "MET", "NOT_MET", "UNMEASURED"
+STATES = (MET, NOT_MET, UNMEASURED)
+REASONS = ("NO_INSTRUMENT", "NO_RECORD", "BELOW_FLOOR", "AWAITING_HORIZON",
+           "NO_OCCASION", "STALE", "POSTDATES_RUN", "READER_ERROR")
+
+#: §27's evidence modes, weakest first, plus SHADOW (D7: computed, never
+#: applied) placed below PAPER. "not on simulation/replay evidence alone"
+#: binds at the milestone: at least one MET must rest on PAPER or better.
+MODES = ("SIMULATION", "REPLAY", "SHADOW", "PAPER", "MICRO_LIVE",
+         "CONTROLLED", "SCALED")
+PAPER_OR_BETTER = frozenset(MODES[MODES.index("PAPER"):])
+
+# Stores each reader consults. Constants owned by the writers are imported
+# inside the readers, so a moved store moves here with it.
+PREDICTIONS_REL = os.path.join("data", "loop_state", "bg_predictions.jsonl")
+TELEMETRY_REL = os.path.join("data", "tester", "telemetry.jsonl")
+PASSES_REL = os.path.join("data", "loop_state", "bg_passes.jsonl")
+G3_RECORD_REL = os.path.join("data", "forward", "g3_resolutions.jsonl")
+T2_STATUS_REL = os.path.join("data", "tester", "t2_status.json")
+GATE_RUN_GLOB = os.path.join("artifacts", "gate", "m14_gate_run_*.json")
+
+#: T-R7: *"promote only on the full gate"*. The T2 states a strategy reaches
+#: only after the paper gate passed (`scripts/t2_live_run.py`).
+PROMOTED_STATES = frozenset({"READY_AWAITING_LIVE_FLAG", "PARITY_OK",
+                             "LIVE_ORDER_SUBMITTED"})
+
+#: D7 §4's two Stage-1 adaptation classes, verbatim (vault
+#: `03-decisions/D7-shadow-adaptation.md`), and the record that generates
+#: proposals in each. A class with no generator reads NO_INSTRUMENT.
+D7_STAGE1_CLASSES = (
+    "Regime thresholds, volatility-conditioned sizing, signal decay",
+    "Universe and eligibility responses",
+)
+
+def proposal_generators() -> Dict[str, str]:
+    """D7 Stage-1 class -> the record its live proposal generator writes.
+
+    ~~Measured 2026-10-08: outside the scenario harness the only emitter is
+    `research/shadow_proposals.py`, which raises the UNIVERSE response alone
+    (its docstring: *"Only the universe response (which arms to hunt) is
+    raised, because only that is graded Stage-1 by D7"*). The first class has
+    no generator. Add the record here when one is built.~~
+
+    *Dated correction, 2026-10-09 (F59, fault CL-168):* the first class now
+    HAS a generator — `research/regime_proposals.py`, the live
+    calm/volatile boundary `filtered_labels`' `vol_quantile`, with a
+    Markov-corrected unconditional-coverage occasion and both forecast heads
+    scorable from market data. The 2026-10-08 measurement above was accurate
+    on its own date; what changed is the estate, not the reading. Each class
+    keeps its OWN record: sharing one would make a universe sweep read as
+    regime evidence.
+    """
+    from adaptive_apex.research.regime_proposals import (
+        RECORD_REL as REGIME_REL)
+    from adaptive_apex.research.shadow_proposals import RECORD_REL
+    return {D7_STAGE1_CLASSES[0]: REGIME_REL,
+            D7_STAGE1_CLASSES[1]: RECORD_REL}
+
+
+#: The §42 instrument (a pre-registered comparison against the current
+#: process, no-action and a simple baseline). None: it does not exist —
+#: `data/health/findings.jsonl` F-VAULT-ARCH-S42, *"cited by no code, no test
+#: and no register package"*. Set when it is built, and its reader with it.
+S42_INSTRUMENT: Optional[str] = None
+
+#: M14's ground-truth set (>= 300 labelled positives). None: not built
+#: (ledger, M14 status: *"Ground-truth set, ≥300 labelled positives. NOT DONE."*).
+GROUND_TRUTH_INSTRUMENT: Optional[str] = None
+
+
+@dataclass(frozen=True)
+class Reading:
+    measure: str                 #: the contract's text, verbatim
+    state: str                   #: one of STATES
+    reason: str                  #: a REASONS entry, "FAILED", or "MET"
+    mode: Optional[str]          #: evidence mode, one of MODES, or None
+    as_of: Optional[str]         #: the RECORD's own date, never run_on
+    sources: Tuple[str, ...]
+    criterion: str               #: what MET requires, with its basis
+    detail: str                  #: one plain sentence, the distance in it
+    last: Optional[str] = None   #: the reading a STALE row would have carried
+
+    def __post_init__(self) -> None:
+        if self.state not in STATES:
+            raise ValueError(f"state {self.state!r} is not one of {STATES}")
+        if self.state == UNMEASURED and self.reason not in REASONS:
+            raise ValueError(f"UNMEASURED needs a reason class, got {self.reason!r}")
+        if self.mode is not None and self.mode not in MODES:
+            raise ValueError(f"mode {self.mode!r} is not one of {MODES}")
+
+
+@dataclass(frozen=True)
+class MilestoneScore:
+    run_on: str
+    milestone: str
+    contract_version: int
+    readings: Tuple[Reading, ...]
+    integrity: Tuple[str, ...]   #: scorer-vs-contract defects; empty when sound
+    criteria_version: int = CRITERIA_VERSION
+
+    @property
+    def exit_evidence_complete(self) -> bool:
+        """Non-compensatory: every measure MET, and at least one MET resting
+        on paper-or-better evidence (the negative clause's mode rule)."""
+        return (bool(self.readings)
+                and all(r.state == MET for r in self.readings)
+                and any(r.mode in PAPER_OR_BETTER for r in self.readings))
+
+    def verdict_words(self) -> str:
+        if self.exit_evidence_complete:
+            return (f"{self.milestone}: exit evidence COMPLETE on the record — "
+                    "declaring the exit is Hussain's")
+        return f"{self.milestone}: exit evidence INCOMPLETE"
+
+
+# --------------------------------------------------------------------------
+# Small readers of the records. Dates are ISO strings; comparison is lexical.
+# --------------------------------------------------------------------------
+
+def _jsonl(path: str) -> List[dict]:
+    if not os.path.exists(path):
+        return []
+    out = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if line:
+                try:
+                    out.append(json.loads(line))
+                except ValueError:
+                    continue
+    return out
+
+
+def _age_days(as_of: str, run_on: str) -> int:
+    return (date.fromisoformat(run_on[:10]) - date.fromisoformat(as_of[:10])).days
+
+
+def _stale(reading: Reading, run_on: str) -> Reading:
+    """A reading whose record is past its shelf life is carried as STALE,
+    with the reading it would have been beside it."""
+    if reading.as_of is None or reading.state == UNMEASURED:
+        return reading
+    age = _age_days(reading.as_of, run_on)
+    if age <= SHELF_LIFE_DAYS:
+        return reading
+    return Reading(reading.measure, UNMEASURED, "STALE", reading.mode,
+                   reading.as_of, reading.sources, reading.criterion,
+                   f"record dated {reading.as_of} is {age} days old, past the "
+                   f"{SHELF_LIFE_DAYS}-day shelf life",
+                   last=f"{reading.state}: {reading.detail}")
+
+
+def _no_instrument(measure: str, what: str, criterion: str) -> Reading:
+    return Reading(measure, UNMEASURED, "NO_INSTRUMENT", None, None, (),
+                   criterion, what)
+
+
+# --------------------------------------------------------------------------
+# The readers — one per measure, keyed on the measure's own text.
+# --------------------------------------------------------------------------
+
+_S42 = ("§42: \"Pre-register the user problem, decision, baseline, expected "
+        "value and success/failure criteria\" — the criterion is the owner's "
+        "pre-registration, none exists")
+
+
+def read_value_proposition(root: str, run_on: str, measure: str) -> Reading:
+    return _no_instrument(
+        measure, "no §42 comparison record exists: nothing compares "
+        "estate-assisted decisions with the current process, no-action and "
+        "a simple baseline (findings F-VAULT-ARCH-S42)", _S42)
+
+
+def read_reliance(root: str, run_on: str, measure: str) -> Reading:
+    return _no_instrument(
+        measure, "no §42 reliance record exists; §42 orders it tested "
+        "\"only after evidence is available\"", _S42)
+
+
+def read_continuation(root: str, run_on: str, measure: str) -> Reading:
+    return _no_instrument(
+        measure, "no programme-level record compares improvement with "
+        "\"implementation, complexity and governance cost\" (§42); "
+        "per-trade economics are not it", _S42)
+
+
+def read_prl_trail(root: str, run_on: str, measure: str) -> Reading:
+    """§25: a run without a prediction registered before it is NOT
+    ADMISSIBLE. R-F53-3 (provisional): MET when no resolved creation
+    prediction lacks a prior registration AND every paper strategy past the
+    g3 horizon carries a resolution row, at least one."""
+    from adaptive_apex.testing.g3_resolution import HORIZON_PERIODS
+    crit = ("R-F53-3 (provisional): 0 resolved creation predictions without a "
+            "prior registration (§25), and every paper strategy past the "
+            f"{HORIZON_PERIODS}-period g3 horizon resolved, at least one")
+    preds = [r for r in _jsonl(os.path.join(root, PREDICTIONS_REL))
+             if str(r.get("run_on", "")) <= run_on]
+    resolved = [r for r in preds if r.get("kind") == "resolved"]
+    sources = (PREDICTIONS_REL, TELEMETRY_REL, G3_RECORD_REL)
+    if not resolved:
+        return Reading(measure, UNMEASURED, "NO_RECORD", None, None, sources,
+                       crit, "no resolved creation prediction on or before "
+                       f"{run_on}")
+    as_of = max(str(r.get("run_on")) for r in preds)
+    inadmissible = [r for r in resolved if r.get("registered_before_run") is not True]
+    if inadmissible:
+        return Reading(measure, NOT_MET, "FAILED", "REPLAY", as_of, sources,
+                       crit, f"{len(inadmissible)} of {len(resolved)} resolved "
+                       "creation predictions carry no prior registration — "
+                       "inadmissible under §25")
+    # The paper half: `g3_resolution.step`'s own reduction — DISTINCT
+    # period_end dates per strategy, never a row count.
+    ends: Dict[str, set] = {}
+    for r in _jsonl(os.path.join(root, TELEMETRY_REL)):
+        if r.get("shape") == "period" and str(r.get("period_end", "")) <= run_on:
+            ends.setdefault(str(r.get("strategy_id")), set()).add(str(r.get("period_end")))
+    # Only a strategy with a creation pass row carries a g3 prediction
+    # (`g3_resolution.build_ledger` registers pass rows); a hand-admitted
+    # strategy such as a buy-and-hold baseline never will, and counting it
+    # as due would manufacture a permanent NOT_MET.
+    predicted = {str(r.get("strategy_id")) for r in
+                 _jsonl(os.path.join(root, PASSES_REL))
+                 if r.get("strategy_id") and str(r.get("run_on", "")) <= run_on}
+    counts = {k: len(v) for k, v in ends.items() if k in predicted}
+    due = sorted(k for k, n in counts.items() if n >= HORIZON_PERIODS)
+    replay_note = (f"replay half admissible: {len(resolved)} resolved, every one "
+                   "registered before its run")
+    if not due:
+        lead = max(counts.items(), key=lambda kv: (kv[1], kv[0])) if counts else None
+        dist = (f"furthest paper strategy {lead[0]} at {lead[1]} of "
+                f"{HORIZON_PERIODS} periods") if lead else "no paper periods yet"
+        return Reading(measure, UNMEASURED, "AWAITING_HORIZON", "REPLAY", as_of,
+                       sources, crit, f"{replay_note}; paper half awaits its "
+                       f"first g3 horizon — {dist}")
+    resolved_ids = {str(r.get("prediction_id")) for r in
+                    _jsonl(os.path.join(root, G3_RECORD_REL))
+                    if str(r.get("resolved_at", "")) <= run_on}
+    missing = [s for s in due if s not in resolved_ids]
+    if missing:
+        return Reading(measure, NOT_MET, "FAILED", "PAPER", as_of, sources, crit,
+                       f"{replay_note}; {len(missing)} of {len(due)} paper "
+                       f"strategies past the horizon carry no resolution: "
+                       f"{', '.join(missing[:6])}")
+    return Reading(measure, MET, "MET", "PAPER", as_of, sources, crit,
+                   f"{replay_note}; all {len(due)} paper strategies past the "
+                   "horizon resolved")
+
+
+def tr3_floor() -> int:
+    """T-R3's fill floor, the one `promotion_judge.shortfall_ci_gate`
+    applies (*"n < 30"*). Pinned by a test that runs the gate either side of
+    it, so this cannot drift from the gate."""
+    return 30
+
+
+def read_repeatable_paper(root: str, run_on: str, measure: str) -> Reading:
+    """R-F53-3 (provisional): a family+venue pool at or above T-R3's floor
+    (pooled per T-R12) holding a strategy promoted past T1 by the full gate
+    (T-R7). Below the floor the gate cannot evaluate — UNMEASURED."""
+    floor = tr3_floor()
+    crit = (f"R-F53-3 (provisional): a family+venue pool with pooled paper n >= "
+            f"{floor} (T-R3, pooled per T-R12) holding a strategy promoted past "
+            "T1 by the full gate (T-R7)")
+    path = os.path.join(root, T2_STATUS_REL)
+    if not os.path.exists(path):
+        return Reading(measure, UNMEASURED, "NO_RECORD", None, None,
+                       (T2_STATUS_REL,), crit, "no T2 status record")
+    with open(path, encoding="utf-8") as fh:
+        t2 = json.load(fh)
+    as_of = str(t2.get("as_of", ""))
+    if not as_of or as_of > run_on:
+        return Reading(measure, UNMEASURED, "POSTDATES_RUN", None, as_of or None,
+                       (T2_STATUS_REL,), crit, f"the T2 status is a snapshot "
+                       f"dated {as_of or 'undated'}; it cannot say what was true "
+                       f"on {run_on}")
+    pools: Dict[str, int] = {}
+    promoted: Dict[str, List[str]] = {}
+    for sid, s in (t2.get("status") or {}).items():
+        pool = s.get("pool") or {}
+        key = "|".join(map(str, pool.get("pool_key") or [])) or f"(own) {sid}"
+        n = int(pool.get("pooled_n") or s.get("n_fills") or 0)
+        pools[key] = max(pools.get(key, 0), n)
+        if s.get("state") in PROMOTED_STATES:
+            promoted.setdefault(key, []).append(sid)
+    if not pools:
+        return Reading(measure, UNMEASURED, "NO_RECORD", "PAPER", as_of,
+                       (T2_STATUS_REL,), crit, "no strategy in the paper book")
+    at_floor = sorted(k for k, n in pools.items() if n >= floor)
+    lead = max(pools.items(), key=lambda kv: (kv[1], kv[0]))
+    if not at_floor:
+        return Reading(measure, UNMEASURED, "BELOW_FLOOR", "PAPER", as_of,
+                       (T2_STATUS_REL,), crit, f"largest pooled paper n is "
+                       f"{lead[1]} of {floor} ({lead[0]}); below the floor the "
+                       "gate cannot evaluate")
+    won = sorted(k for k in at_floor if promoted.get(k))
+    if won:
+        return Reading(measure, MET, "MET", "PAPER", as_of, (T2_STATUS_REL,),
+                       crit, f"pool {won[0]} at n {pools[won[0]]} holds "
+                       f"{', '.join(promoted[won[0]])} past T1")
+    return Reading(measure, NOT_MET, "FAILED", "PAPER", as_of, (T2_STATUS_REL,),
+                   crit, f"{len(at_floor)} pool(s) at the floor "
+                   f"({', '.join(at_floor[:4])}) and no strategy in them passed "
+                   "the full gate")
+
+
+_GATE_DATE = re.compile(r"m14_gate_run_(\d{4}-\d{2}-\d{2})\.json$")
+
+
+def read_stage1_gate(root: str, run_on: str, measure: str) -> Reading:
+    """M14's definition of done IS the §46 gate verdict, on a ground-truth
+    set of >= 300 labelled positives. Ratified plan, not this build's.
+
+    Reads the gate's VERDICT and its stated reasons, and computes and cites
+    no figure of its own: §46.7 forbids any point estimate being cited as
+    partial evidence (addendum 41), and `tests/test_46_7_not_satisfiable.py`
+    refuses any callable named for one. This was first named for the measure
+    and that sentinel read it — correctly by its rule — as such a callable."""
+    crit = ("M14 (vault 05-build/milestone-plan.md): the §46 gate scorer's "
+            "verdict passed, against a >= 300-labelled-positive ground truth")
+    runs = []
+    for p in glob.glob(os.path.join(root, GATE_RUN_GLOB)):
+        m = _GATE_DATE.search(p.replace("\\", "/"))
+        if m and m.group(1) <= run_on:
+            runs.append((m.group(1), p))
+    if not runs:
+        return Reading(measure, UNMEASURED, "NO_RECORD", None, None,
+                       (GATE_RUN_GLOB,), crit, f"no gate run on or before {run_on}")
+    as_of, path = max(runs)
+    rel = os.path.relpath(path, root).replace("\\", "/")
+    with open(path, encoding="utf-8") as fh:
+        gate = (json.load(fh).get("gate") or {})
+    if gate.get("passed") is not True:
+        reasons = "; ".join(str(x) for x in (gate.get("reasons") or [])) or "no reason recorded"
+        return Reading(measure, NOT_MET, "FAILED", "SIMULATION", as_of, (rel,),
+                       crit, f"gate run {as_of} did not pass: {reasons}")
+    if GROUND_TRUTH_INSTRUMENT is None:
+        return Reading(measure, UNMEASURED, "NO_INSTRUMENT", "SIMULATION",
+                       as_of, (rel,), crit, f"gate run {as_of} passed; M14's "
+                       "ground-truth set has no store, so recall is not yet "
+                       "measured against it")
+    return Reading(measure, MET, "MET", "SIMULATION", as_of, (rel,), crit,
+                   f"gate run {as_of} passed")
+
+
+def read_adaptation_record(root: str, run_on: str, measure: str) -> Reading:
+    """R-F53-3 (provisional): at least one SCORED proposal in each of D7 §4's
+    two Stage-1 classes. Today one class has a generator, the universe
+    response (`research/shadow_proposals.py`), raised only on starvation."""
+    crit = ("R-F53-3 (provisional): at least one scored proposal in each of "
+            "D7 §4's Stage-1 classes: " + "; ".join(D7_STAGE1_CLASSES))
+    parts: List[str] = []
+    reasons: List[str] = []
+    dates: List[str] = []
+    sources: List[str] = []
+    for cls in D7_STAGE1_CLASSES:
+        rel = proposal_generators().get(cls)
+        if rel is None:
+            parts.append(f"'{cls}': no proposal generator")
+            reasons.append("NO_INSTRUMENT")
+            continue
+        sources.append(rel)
+        rows = [r for r in _jsonl(os.path.join(root, rel))
+                if str(r.get("run_on", "")) <= run_on]
+        dates.extend(str(r.get("run_on")) for r in rows)
+        camps = [r for r in rows if r.get("kind") == "campaign"]
+        if not camps:
+            parts.append(f"'{cls}': no record on or before {run_on}")
+            reasons.append("NO_RECORD")
+            continue
+        last = camps[-1]
+        scored = int(((last.get("skill") or {}).get("n_scored")) or 0)
+        raised = int((last.get("totals") or {}).get("raised") or 0)
+        considered = sum(1 for r in rows if r.get("kind") == "considered")
+        if scored:
+            parts.append(f"'{cls}': {scored} scored")
+        elif raised:
+            parts.append(f"'{cls}': {raised} raised, none scored yet")
+            reasons.append("AWAITING_HORIZON")
+        else:
+            why = sorted({d.get("why", "") for r in rows if r.get("kind") == "considered"
+                          for d in (r.get("declined") or [])} - {""})
+            parts.append(f"'{cls}': 0 raised in {considered} sweeps considered "
+                         f"({'; '.join(why[:2]) or 'no reason recorded'})")
+            reasons.append("NO_OCCASION")
+    as_of = max(dates, default=None)
+    sources = tuple(dict.fromkeys(sources))
+    if not reasons:
+        return Reading(measure, MET, "MET", "SHADOW", as_of, sources, crit,
+                       "; ".join(parts))
+    order = ("NO_INSTRUMENT", "NO_RECORD", "NO_OCCASION", "AWAITING_HORIZON")
+    reason = min(reasons, key=order.index)
+    return Reading(measure, UNMEASURED, reason, "SHADOW", as_of, sources, crit,
+                   "; ".join(parts))
+
+
+Reader = Callable[[str, str, str], Reading]
+
+#: Measure key (its text up to the first " (", lower-cased) -> reader. The key
+#: is the contract's own words: a measure re-worded by the governance route
+#: reads NO_INSTRUMENT and the receipt goes AMBER until a reader is mapped.
+READERS: Dict[str, Reader] = {
+    "principal value proposition supported": read_value_proposition,
+    "complete evidence and prl trail": read_prl_trail,
+    "repeatable paper outcome": read_repeatable_paper,
+    "precision and value-weighted recall gates passed": read_stage1_gate,
+    "user reliance or adoption signal": read_reliance,
+    "continuation economics credible": read_continuation,
+    # First keyed as "scored adaptation-proposal record" — this scorer's own
+    # integrity audit read it AMBER on the first live run (no reader for the
+    # contract's wording, an orphan reader beside it). Kept as a note: it is
+    # the drift the audit exists to catch, caught on its author.
+    "scored adaptation-proposal record for the testable classes": read_adaptation_record,
+}
+
+#: Each fragment of the negative clause -> where it is enforced. A fragment
+#: the contract carries that no entry matches is an integrity finding.
+CLAUSE_ENFORCEMENT: Dict[str, str] = {
+    "simulation/replay evidence alone": "milestone mode rule: COMPLETE needs a MET on PAPER or better",
+    "recall gates waived": "measure 4's reader admits only a gate run whose verdict passed; no waiver path exists",
+    "baseline comparison": "measures 1, 5 and 6 read NO_INSTRUMENT until the §42 instrument exists",
+    "adaptation record missing": "measure 7 requires a scored proposal in each D7 Stage-1 class",
+}
+
+
+def measure_key(text: str) -> str:
+    return text.split(" (", 1)[0].strip().lower()
+
+
+def current_milestone(versions: Sequence[dict]) -> Tuple[int, Optional[dict]]:
+    """The newest RATIFIED contract version and its current milestone: the
+    stage-scoped milestone line not marked completed."""
+    for v in reversed(list(versions)):
+        if not v.get("ratified_by") or v.get("provisional") is True:
+            continue
+        for line in v.get("lines", []):
+            if (str(line.get("line_id", "")).startswith("M")
+                    and line.get("scope") == "stage"
+                    and line.get("completed") is not True):
+                return int(v.get("version", 0)), line
+        return int(v.get("version", 0)), None
+    return 0, None
+
+
+def score(root: str, run_on: str,
+          readers: Optional[Dict[str, Reader]] = None) -> MilestoneScore:
+    readers = READERS if readers is None else readers
+    path = os.path.join(root, CONTRACT_REL)
+    with open(path, encoding="utf-8") as fh:
+        versions = json.load(fh)
+    version, line = current_milestone(versions)
+    if line is None:
+        return MilestoneScore(run_on, "(none)", version, (),
+                              ("no ratified contract version names a current "
+                               "stage milestone",))
+    integrity: List[str] = []
+    readings: List[Reading] = []
+    seen = set()
+    for text in line.get("done_measures") or []:
+        key = measure_key(text)
+        seen.add(key)
+        fn = readers.get(key)
+        if fn is None:
+            integrity.append(f"no reader for measure '{text}'")
+            readings.append(_no_instrument(text, "this scorer has no reader for "
+                                           "the measure's current wording", "—"))
+            continue
+        try:
+            r = fn(root, run_on, text)
+        except Exception as exc:  # a broken reader is a reading, not a crash
+            integrity.append(f"reader for '{key}' raised {type(exc).__name__}")
+            r = Reading(text, UNMEASURED, "READER_ERROR", None, None, (), "—",
+                        f"reader raised {type(exc).__name__}: {exc}")
+        readings.append(_stale(r, run_on))
+    for key in sorted(set(readers) - seen):
+        integrity.append(f"reader '{key}' has no measure in contract v{version}")
+    clause = str(line.get("negative_clause", ""))
+    frags = [f.strip() for f in re.split(r",\s*not\s+|:\s*not\s+", clause)[1:] if f.strip()]
+    for frag in frags:
+        if not any(k in frag for k in CLAUSE_ENFORCEMENT):
+            integrity.append(f"negative-clause fragment not enforced: '{frag}'")
+    return MilestoneScore(run_on, str(line.get("line_id")), version,
+                          tuple(readings), tuple(integrity))
+
+
+# --------------------------------------------------------------------------
+# The record, the receipt, the plain-words rows.
+# --------------------------------------------------------------------------
+
+def rows(ms: MilestoneScore) -> List[str]:
+    """One line per measure; never a count of them."""
+    out = []
+    for i, r in enumerate(ms.readings, 1):
+        tag = r.state if r.state != UNMEASURED else f"UNMEASURED ({r.reason})"
+        when = (f" [record {r.as_of}" + (f", {r.mode}" if r.mode else "") + "]"
+                if r.as_of else "")
+        out.append(f"{i} {measure_key(r.measure)}: {tag}{when} — {r.detail}")
+    return out
+
+
+def history_row(ms: MilestoneScore) -> dict:
+    return {"run_on": ms.run_on, "milestone": ms.milestone,
+            "contract_version": ms.contract_version,
+            "criteria_version": ms.criteria_version,
+            "exit_evidence_complete": ms.exit_evidence_complete,
+            "integrity": list(ms.integrity),
+            "readings": [asdict(r) for r in ms.readings]}
+
+
+def append_history(root: str, ms: MilestoneScore) -> bool:
+    """Append-only, idempotent per (run_on, criteria_version). Returns True
+    when a row was written."""
+    path = os.path.join(root, HISTORY_REL)
+    for r in _jsonl(path):
+        if r.get("run_on") == ms.run_on and r.get("criteria_version") == ms.criteria_version:
+            return False
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(history_row(ms), ensure_ascii=False, sort_keys=True) + "\n")
+    return True
+
+
+def receipt_from(ms: MilestoneScore, shadow: bool = False) -> CheckReceipt:
+    """GREEN when every measure has a reader and every clause fragment is
+    enforced — the SCORER is sound. The distance never colours it."""
+    outcome = "AMBER" if ms.integrity else "GREEN"
+    head = ms.verdict_words()
+    if ms.integrity:
+        head = "scorer out of step with the contract: " + "; ".join(ms.integrity) + " || " + head
+    detail = head + " || " + " | ".join(rows(ms))
+    if shadow and outcome == "AMBER":
+        outcome, detail = "SKIPPED", ("SHADOW — not adopted by the detector gate, "
+                                      "so not raised; it would read AMBER: " + detail)
+    return CheckReceipt(
+        run_on=ms.run_on, checker="DOUBLE_LOOP", component_no=49,
+        component_label="Two-lane cadence", question_id=QUESTION,
+        outcome=outcome, seed=None,
+        inputs_note=(f"{CONTRACT_REL} v{ms.contract_version} {ms.milestone}; "
+                     "each measure's own record as of run_on; criteria "
+                     f"v{ms.criteria_version}"),
+        detail=detail)
+
+
+def milestone_receipt(run_on: str, root: str = ".", shadow: bool = False,
+                      write: bool = True) -> Tuple[CheckReceipt, MilestoneScore]:
+    try:
+        ms = score(root, run_on)
+    except (OSError, ValueError) as exc:
+        # The contract itself unreadable: an ERROR receipt, never a crash that
+        # takes the rest of the nightly with it, and never a distance.
+        ms = MilestoneScore(run_on, "(unreadable)", 0, (),
+                            (f"goal contract unreadable: {type(exc).__name__}: {exc}",))
+        return CheckReceipt(
+            run_on=run_on, checker="DOUBLE_LOOP", component_no=49,
+            component_label="Two-lane cadence", question_id=QUESTION,
+            outcome="ERROR", seed=None, inputs_note=CONTRACT_REL,
+            detail=ms.integrity[0]), ms
+    if write:
+        append_history(root, ms)
+    return receipt_from(ms, shadow), ms
