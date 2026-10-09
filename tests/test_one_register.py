@@ -406,7 +406,15 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: MEASURED twice, identical, with build_index() and this file's own filter:
 #: **194 active CL issuances, 134 disposed, 60 without a disposition**, max id
 #: 198 — the 57 above plus CL-196..198, nobody else's row counted.
-UNFOLDED_CL_BASELINE = 60   # RAISED 2026-10-09 by CL-196..198 (addendum 672), measured
+#: ~~UNFOLDED_CL_BASELINE = 60~~   # RAISED 2026-10-09 by CL-196..198 (addendum 672), measured
+#: RAISED 2026-10-09 by CL-199, logged through the intake door by the CL-172
+#: break-test session (cluster F50-PASS-CANNOT-BE-REVOKED, class K01: the
+#: forward stop-out re-fits R-CL-16 on the forward path and cannot retire a
+#: dead edge). MEASURED twice, identical, with build_index() and this file's
+#: own filter, before and after the door's write: **194 active, 134 disposed,
+#: 60 without** before (max id 198), **195 active, 134 disposed, 61 without**
+#: after (max id 199) — exactly the 60 above plus CL-199, nobody else's row.
+UNFOLDED_CL_BASELINE = 61   # RAISED 2026-10-09 by CL-199 (F50), measured
 #: F20 MEASURED, not reasoned (2026-10-09, twice, identical, after the "163"
 #: and "170" dispositions landed): `build_index()` reads **166 active CL
 #: issuances, 107 disposed, 59 not**, max id 170. F20's -2 ("163", L14

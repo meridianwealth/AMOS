@@ -847,7 +847,7 @@ CLUSTERS = (
     Cluster(
         key="F50-PASS-CANNOT-BE-REVOKED",
         mechanism="the forward stage that addendum 643 hands a passed cell's later life to has no standing judge: `promotion_judge` is built and tested, its only first-party caller is a script absent from `daemon_manager.LOOPS`, and the decay monitor the tester loop does run files lessons that no consumer turns into a state change",
-        rows=("150", "162", "169"),
+        rows=("150", "162", "169", "199"),
         files=("adaptive_apex/testing/promotion_judge.py", "scripts/t2_live_run.py", "adaptive_apex/research/decay_monitor.py"),
         tier=2,
         note="Found by BUILDING CL-140's gate, not by reading: the gate's replay on the real stores named the one revocation it prevents and the question followed. Needs Hussain's ruling before any build — what a forward flag DOES to a passed strategy is a governance call (the session that wrote addenda 642/643 said so in this tree). Do not fold this with F01: F01 builds the ruled refusal, this asks what replaces what the refusal removed.",

@@ -478,6 +478,10 @@ FAULT_CLASS: Dict[str, str] = {
     # COST DRIFT joins measured rows to the registry on a suffix-normalised
     # key that misses bare fx symbols
     "CL-198": "K14",
+    # the forward stop-out re-fits R-CL-16 on the forward path and the
+    # calculator refuses a non-positive mean, so it cannot retire a dead edge
+    # (0.000-0.003 caught)
+    "CL-199": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
