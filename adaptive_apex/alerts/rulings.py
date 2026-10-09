@@ -301,42 +301,240 @@ def _proposal_from(cell: str) -> str:
     return ""
 
 
-def _ledger_items(repo: str) -> List[Item]:
+# ------------------------------------------ the ledger's RULINGS paragraph (CL-196) --
+#
+# Until 2026-10-09 the reader took the FIRST PHYSICAL LINE of a RULINGS paragraph, asked for the word
+# "raised" anywhere in it, and dropped it when it LED with "none". Three defects in one mechanism — a
+# negation cue read as scoping over the whole paragraph rather than its own clause:
+#   * "none taken and none self-resolved. ONE RAISED for Hussain: R-ECON-2 ..." (629) and 584, 589, 591
+#     were DROPPED — the leading count of what was NOT done hid the raise that followed;
+#   * "resolved by research, not raised" (528), "neither raised" (531, 534) and "None raised" (574) were
+#     ASKED — the word was present, negated;
+#   * a wrapped paragraph's raise on its third line was never read (589, 591), and a paragraph that
+#     enumerates nine rulings (672) was ONE item, so one ticket would have settled all nine.
+# research/R-CL196-ledger-raises.md is the reasoning. The rule is ConText's (Harkema et al. 2009, J Biomed
+# Inform 42:839): a negation cue scopes FORWARD to a termination term or the end of its sentence, never
+# further. Read the WHOLE paragraph, sentence by sentence; a sentence is OWED when a raise survives once
+# every negated raise is removed; the items are the record's OWN enumeration — `(a)`, `L03.b` — and never
+# a split this reader invents.
+#
+# PROVISIONALS ARE FROZEN. Whether a self-resolved ruling enters the sitting is CL-105's ruling, Hussain's.
+# A provisional sentence is routed exactly as the pre-CL-196 reader routed its addendum (`_legacy_routes`,
+# kept verbatim for that purpose alone), so this act moves no provisional in either direction.
+_PARAGRAPH = re.compile(r"^RULINGS[.:]\s*(.*?)(?:\n\s*\n|\Z)", re.M | re.I | re.S)
+#: a sentence ends at . ! ? and a space WHATEVER follows — the ledger starts sentences in lower case ("... own
+#: words. none resolved and two decisions surfaced"), and a split that waited for a capital merged that raise
+#: into its neighbour's cue (found by the gate's L1 leg, 478 of 3,000 worlds) — or at "; ". A piece that ends
+#: in an abbreviation is rejoined (`_sentences`).
+_SENTENCE = re.compile(r"(?<=[.!?])\s+|;\s+")
+_ABBREV = re.compile(r"(?:\b(?:e\.g|i\.e|cf|vs|al|etc|No|no|approx|incl|resp|fig|Fig|p|pp|§)\.|\b[A-Z]\.)$")
+_RAISE = r"(?:raised|surfaced|owed|asked)"
+#: a cue's scope ends at a termination: punctuation that opens a new clause, or "and" / "but" (ConText's
+#: And and But groups); 60 characters bounds a scope that runs on with no terminator at all
+_TERMINATION = r"[,:;—–(]|\b(?:and|but)\b"
+_NEGATED_RAISE = re.compile(
+    rf"\b(?:none|neither|nor|no|not|never|nothing|without|rather than|instead of)\b(?:(?!{_TERMINATION}).){{0,60}}?\b{_RAISE}\b",
+    re.I)
+_POST_NEGATED = re.compile(r"\b(?:raised|raises)\s+(?:none|nothing)\b", re.I)    # "599 raised none"
+_AFFIRM = re.compile(rf"\b{_RAISE}\b|\bremains? (?:Hussain's|his)\b|\bis Hussain's\b|\bopen and (?:Hussain's|his)\b"
+                     r"|\b(?:left|prepared|put) (?:to|for|with) (?:Hussain|him)\b|\bhis to (?:rule|give|ratify|decide)\b"
+                     r"|\b(?:appended|put|left) and (?:deliberately )?not taken\b"
+                     # a decision marked open by a dash suffix in capitals: "(a) which lenses are P1 — OPEN" (pinned by
+                     # tests/test_alerts.py since the P1 alert was built), "CL-65 decision 1 — OPEN:". Only the dash form:
+                     # a bare OPEN is a row's STATUS ("`HC-DQ-6` is OPEN", 428; "returns to OPEN", 491) and read as a cue
+                     # it cost 3 false asks on the labelled ledger and found nothing
+                     r"|(?-i:[—–-]\s*OPEN\b)", re.I)
+#: not put to him: an engineering reading, a finding, another author's; a debt OWED BY someone ("the figures are
+#: owed by a dedicated session", 624); and a RESTATEMENT of an earlier act's item ("as 599 §8 records", 601)
+_NOT_HIS = re.compile(r"\bnot a ruling\b|\bengineering reading\b|\bas findings\b|\btheir authors'|\bowed by\b"
+                      r"|\bas \d{3}\b[^.;]{0,24}\brecords\b", re.I)
+#: a raise of a SELF-resolution is a provisional, however it is phrased: "self-ruled ... marked for Hussain's
+#: confirm" (592) and "it is raised for his confirm" (613) both read OWED to a cue that knew only "self-resolved"
+_LEDGER_PROVISIONAL_CUE = re.compile(r"self[- ](?:resolved|ruled)|\bprovisional(?:ly)?\b|RESOLVED-PROVISIONAL"
+                                     r"|\b(?:for|until|awaiting|awaits|pending) (?:his|Hussain's) confirm", re.I)
+_MARKER = re.compile(r"^\W{0,4}(?:(?:and|or)\s+)?(?:\(([a-z]|[ivx]{1,4}|\d{1,2})\)|([A-Z]{1,3}\d{2,3}\.[a-z]))(?=\W)")
+_CL_REF = re.compile(r"\bCL-(\d{1,3})\b")
+_LEDGER_OWED, _LEDGER_PROVISIONAL, _LEDGER_NEGATED, _LEDGER_NOT_HIS, _LEDGER_SILENT = (
+    "OWED", "PROVISIONAL", "NEGATED", "NOT_HIS", "SILENT")
+
+
+@dataclass
+class Raise:
+    """One decision a RULINGS paragraph puts to the owner: OWED, or PROVISIONAL (self-resolved, awaiting
+    his confirm). `label` is the record's own enumeration marker ("a", "L03.b"), or "" for the paragraph's
+    unenumerated raise."""
+    kind: str
+    text: str
+    label: str = ""
+
+
+def rulings_paragraph(body: str) -> str:
+    """The WHOLE RULINGS paragraph of one addendum body, struck text removed, one line, cut at FILES."""
+    m = _PARAGRAPH.search(body or "")
+    if not m:
+        return ""
+    live = " ".join(_STRUCK.sub(" ", m.group(1)).split())
+    return re.split(r"\s(?=FILES[.:])", live)[0].strip()
+
+
+def ruling_sentence(sentence: str) -> str:
+    """OWED / PROVISIONAL / NEGATED / NOT_HIS / SILENT for one sentence of a RULINGS paragraph."""
+    flat = re.sub(r"[*`_]+", "", sentence)
+    rest = _POST_NEGATED.sub(" ", _NEGATED_RAISE.sub(" ", flat))
+    if not _AFFIRM.search(rest):
+        return _LEDGER_NEGATED if (_NEGATED_RAISE.search(flat) or _POST_NEGATED.search(flat)) else _LEDGER_SILENT
+    if _LEDGER_PROVISIONAL_CUE.search(flat):
+        return _LEDGER_PROVISIONAL
+    if _NOT_HIS.search(flat):
+        return _LEDGER_NOT_HIS
+    return _LEDGER_OWED
+
+
+def _sentences(paragraph: str) -> List[str]:
+    out: List[str] = []
+    for piece in _SENTENCE.split(paragraph or ""):
+        piece = piece.strip()
+        if not piece:
+            continue
+        if out and _ABBREV.search(out[-1]):
+            out[-1] = f"{out[-1]} {piece}"
+        else:
+            out.append(piece)
+    return out
+
+
+def _marker(text: str) -> str:
+    m = _MARKER.match(text)
+    return (m.group(1) or m.group(2)) if m else ""
+
+
+def ledger_raises(paragraph: str) -> List[Raise]:
+    """The decisions one RULINGS paragraph puts to the owner, in the record's order.
+
+    A sentence that opens an enumeration (`...: (a) ...` or `...: L03.b ...`) yields one Raise per element,
+    and a following sentence that begins with a marker is the next element of the same raise. Every OWED
+    sentence that is not an element joins ONE unlabelled Raise (a raise and its elaboration are one
+    decision); every PROVISIONAL sentence likewise joins one. A NEGATED, NOT_HIS or unmarked SILENT
+    sentence ends an enumeration."""
+    loose: Dict[str, List[str]] = {_LEDGER_OWED: [], _LEDGER_PROVISIONAL: []}
+    elements: List[Raise] = []
+    open_kind = ""
+    for s in _sentences(paragraph):
+        kind = ruling_sentence(s)
+        if kind in (_LEDGER_OWED, _LEDGER_PROVISIONAL):
+            head, _, tail = s.partition(": ")
+            label = _marker(tail) if tail else ""
+            if label:
+                elements.append(Raise(kind, f"{clean(head, 120)}: {tail}", label))
+                open_kind = kind
+            else:
+                loose[kind].append(s)
+                open_kind = ""
+        elif kind == _LEDGER_SILENT and open_kind and _marker(s):
+            elements.append(Raise(open_kind, s, _marker(s)))
+        else:
+            open_kind = ""
+    out = [Raise(k, " ".join(v)) for k, v in loose.items() if v]
+    return out + elements
+
+
+def _legacy_routes(paragraph_first_line: str) -> bool:
+    """The pre-CL-196 test, VERBATIM, kept for ONE purpose: provisionals are routed exactly as before
+    (CL-105 is Hussain's). It reads only the first physical line, as it always did."""
+    line = paragraph_first_line
+    if not re.search(r"\braised\b", line, re.I):
+        return False
+    if re.match(r"\s*\W*(none|no ruling|nothing)\b", line, re.I):
+        return False
+    if re.search(r"\b(all|every|both|the (?:two|three|four|five|six))\b[^.]{0,80}\b(resolved|ratified|taken|confirmed)\b", line, re.I):
+        return False
+    return not re.search(r"resolved above|carried as resolved|applied as formulated|taken by hussain", line, re.I)
+
+
+def _taken_in_place(text: str) -> bool:
+    """A raise whose own words say it was taken: "the five of 540 were carried as resolved"."""
+    return bool(re.search(r"\b(all|every|both|the (?:two|three|four|five|six))\b[^.]{0,80}\b(resolved|ratified|taken|confirmed)\b", text, re.I)
+                or re.search(r"resolved above|carried as resolved|applied as formulated|taken by hussain", text, re.I))
+
+
+def _retired_by_note(text: str, n: int) -> bool:
+    """A later note naming this addendum as resolved retires every raise in it ("Dated note ... addendum N
+    ... RESOLVED", "Ledger note under addendum N: ... RATIFIED", "the five of N were carried as resolved")."""
+    return bool(re.search(rf"\bnote\b[^\n]{{0,200}}\baddendum {n}\b[^\n]{{0,600}}\b(RESOLVED|ratif\w*|confirm\w*|taken)\b", text, re.I)
+                or re.search(rf"\bnote\b[^\n]{{0,60}}\b(RATIFICATION|RESOLUTION)\b[^\n]{{0,60}}\baddendum {n}\b", text, re.I)
+                or re.search(rf"\bof {n}\b[^\n]{{0,80}}\b(carried as resolved|resolved|ratified)\b", text, re.I))
+
+
+def _item_retired(text: str, n: int, label: str) -> bool:
+    """A dated note that names ONE item retires that item: `ADD-N.label` (or bare `ADD-N`, the whole
+    addendum, as the id has always meant) followed on the same line by a disposition in capitals —
+    RESOLVED / RULED / RATIFIED / CONFIRMED, quoting the ruling — or `CARRIED BY ADD-M...`, where a later
+    raise asks the same decision — or NOT OWED, a session's dated reading that quotes the record's own words
+    showing no decision is put to him (listed for his sitting with its classification, X24's `requires`).
+    Capitals only: "awaiting his confirm" is the waiting noun, never a disposition. This is how a session
+    that READ both records retires an item; nothing is inferred."""
+    ident = rf"\bADD-{n}(?:\.{re.escape(label)})?(?![.\w])" if label else rf"\bADD-{n}(?![.\w])"
+    return bool(re.search(rf"\b(?i:note)\b[^\n]{{0,200}}{ident}[^\n]{{0,600}}"
+                          rf"(?:\b(?:RESOLVED|RULED|RATIFIED|CONFIRMED|NOT OWED)\b|\bCARRIED BY ADD-\d+)", text))
+
+
+def _carried_by_fault_log(text: str, carried: Optional[set]) -> bool:
+    """An owed raise that names ONLY fault rows the fault-log reader ALREADY asks or watches is those rows'
+    question: asking it twice spends two of his decisions on one. Measured against the reader's own routing,
+    never inferred from a word like "logged". A raise naming any other row stays asked — an OPEN row that
+    says no ruling is owed while the ledger says one is (R4 clause (a)), and a CLOSED row too: a fault FIXED
+    is not a ruling GIVEN (CL-115 was fixed by addendum 629, the act that raised R-ECON-2's consequent)."""
+    ids = {f"CL-{int(x)}" for x in _CL_REF.findall(text)}
+    return bool(ids) and carried is not None and ids <= carried
+
+
+def _fault_log_carries(vault: Optional[str]) -> Optional[set]:
+    """The fault rows a ledger raise may defer to: OPEN, and asked or watched by the fault-log reader."""
+    try:
+        return {r["id"] for r in routing(vault) if r["open"] and (r["class"] in QUEUED_CLASSES or r["class"] == CONDITIONAL)}
+    except Exception:
+        return None
+
+
+def _ledger_items(repo: str, vault: Optional[str] = None) -> List[Item]:
     path = os.path.join(repo, "MILESTONE_LEDGER.md")
     if not os.path.exists(path):
         return []
     text = open(path, encoding="utf-8", errors="replace").read()
     parts = re.split(r"^## Addendum (\d+)", text, flags=re.M)
+    carried = _fault_log_carries(vault)
     out: List[Item] = []
+    seen: set = set()
     for i in range(1, len(parts) - 1, 2):
         n = int(parts[i]); body = parts[i + 1]
-        if n < LEDGER_FROM:
+        if n < LEDGER_FROM or n in seen:            # a duplicated heading is the FIRST block's (as before)
             continue
-        m = RULINGS_LINE.search(body)
-        if not m:
+        seen.add(n)
+        para = rulings_paragraph(body)
+        if not para or _retired_by_note(text, n):
             continue
-        line = m.group(1).strip()
-        # OPEN iff the line RAISES something and does not itself say it was taken: "none raised"
-        # and "None raised; the five of 540 were carried as resolved" are closed; "Raised, none
-        # resolved: (a) ..." is open (the "none" there is the count of resolutions)
-        if not re.search(r"\braised\b", line, re.I):
-            continue
-        if re.match(r"\s*\W*(none|no ruling|nothing)\b", line, re.I):
-            continue
-        if re.search(r"\b(all|every|both|the (?:two|three|four|five|six))\b[^.]{0,80}\b(resolved|ratified|taken|confirmed)\b", line, re.I):
-            continue
-        if re.search(r"resolved above|carried as resolved|applied as formulated|taken by hussain", line, re.I):
-            continue
-        # a later note naming this addendum as resolved retires it ("Dated note ... addendum N ...
-        # RESOLVED", "Ledger note under addendum N: ... RATIFIED", "the five of N were carried as resolved")
-        if re.search(rf"\bnote\b[^\n]{{0,200}}\baddendum {n}\b[^\n]{{0,600}}\b(RESOLVED|ratif\w*|confirm\w*|taken)\b", text, re.I) \
-                or re.search(rf"\bnote\b[^\n]{{0,60}}\b(RATIFICATION|RESOLUTION)\b[^\n]{{0,60}}\baddendum {n}\b", text, re.I) \
-                or re.search(rf"\bof {n}\b[^\n]{{0,80}}\b(carried as resolved|resolved|ratified)\b", text, re.I):
-            continue
-        head = body.strip().splitlines()[0][:200] if body.strip() else f"addendum {n}"
-        out.append(Item(id=f"ADD-{n}", source="ledger", title=head.strip(" —*"), waits_on=line[:400],
-                        proposed=_proposal_from(line)[:300], frees=0, tier=5, age_key=10_000 - n,
-                        one_way=bool(ONE_WAY.search(line))))
+        first = RULINGS_LINE.search(body)
+        legacy = _legacy_routes(first.group(1).strip() if first else "")
+        raises = [r for r in ledger_raises(para)
+                  if (r.kind == _LEDGER_OWED or legacy)                # CL-105: provisionals exactly as before
+                  and not _taken_in_place(r.text)
+                  and not _item_retired(text, n, r.label)
+                  and not (r.kind == _LEDGER_OWED and _carried_by_fault_log(r.text, carried))]
+        head = body.strip().splitlines()[0][:200].strip(" —*") if body.strip() else f"addendum {n}"
+        unlabelled = [r for r in raises if not r.label]
+        for r in raises:
+            if not r.label:
+                if r is not unlabelled[0]:
+                    continue
+                words = " ".join(x.text for x in unlabelled)          # owed and frozen provisional: one item
+                rid, title = f"ADD-{n}", head
+            else:
+                words, rid, title = r.text, f"ADD-{n}.{r.label}", f"{head} — ({r.label})"
+            if r.kind == _LEDGER_PROVISIONAL and not r.label and all(x.kind == _LEDGER_PROVISIONAL for x in unlabelled):
+                words = "self-resolved under delegation, awaiting his confirm: " + words
+            out.append(Item(id=rid, source="ledger", title=title, waits_on=words[:400],
+                            proposed=_proposal_from(words)[:300], frees=0, tier=5, age_key=10_000 - n,
+                            one_way=bool(ONE_WAY.search(words))))
     return out
 
 
@@ -353,7 +551,7 @@ def _input_items(repo: str) -> List[Item]:
 def queue(repo: str = ".", vault: Optional[str] = None, *, exclude_ticketed: bool = True) -> List[Item]:
     vault = vault or DEFAULT_VAULT            # resolved at call time, so a test or a daemon can point it elsewhere
     reg, unblocks = _register_items(vault)
-    items = reg + _fault_log_items(vault, unblocks, repo) + _ledger_items(repo) + _input_items(repo)
+    items = reg + _fault_log_items(vault, unblocks, repo) + _ledger_items(repo, vault) + _input_items(repo)
     seen = set(); out = []
     for it in items:
         if it.id in seen:

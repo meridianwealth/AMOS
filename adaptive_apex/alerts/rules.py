@@ -255,12 +255,15 @@ def ruling_raised(root: str) -> Tuple[List[Candidate], List[str]]:
     if not adds:
         return [], []
     newest = max(adds, key=lambda a: a.number)
-    m = RULINGS_LINE.search(newest.text)
-    if not m:
+    # CL-196: the WHOLE paragraph, read clause by clause by the sitting's own reader — a leading "none"
+    # scopes over its own clause only, so "none taken ... ONE RAISED for Hussain: ..." alerts, and "two
+    # resolved, neither raised" does not. Provisionals do not alert, as before ("self-resolved" read as
+    # resolved); whether they reach him is CL-105's ruling.
+    from .rulings import ledger_raises, rulings_paragraph
+    owed = [r.text for r in ledger_raises(rulings_paragraph(newest.text)) if r.kind == "OWED"]
+    if not owed:
         return [], []
-    line = m.group(1).strip()
-    if not line or RULINGS_NONE.search(line):
-        return [], []
+    line = " ".join(owed)
     return [Candidate(P1, f"addendum:{newest.number}:rulings", str(newest.number), "RULING RAISED",
                       (f"addendum {newest.number}: {line[:300]}",
                        "a blank ruling bracket means HALT; the ledger entry is the record"),
