@@ -213,3 +213,14 @@ register); (3) `scripts/fix_loop.py` given the builder's "finished" verb with it
 sitting's queue and `tools/register.py` taught the folded rows. It touches the fix loop's ledger, the nightly, the
 register and the id registry — four shared surfaces — so it is its own act with its own addendum, and the 87 figure
 should be re-measured from the fix loop's own store at its start, not taken from this note.
+
+---
+
+*Dated note, 2026-10-09, same session — the first live reading, after commit 5ddcc9b.* `HC.governance.commit_route`
+on the live branch read (shadow-capped in the nightly; raw outcome AMBER): **adoption at cc0a522**, a PEER's commit made
+through the route at 16:57 — before this act's commit landed — because every session runs `tools/safe_commit.py` from
+the one shared working tree, so the trailer code was live for everyone the moment it was saved. **The first BYPASS is
+814f5df (17:01), the addendum-673 ledger commit "staged whole through the F48 stager" by a plain `git commit`** — exactly
+the shape the break test predicted for today's ledger route, and the reason the ledger now has a place on the route.
+It was made after the design and did not shape it; the question stays in shadow all the same (H68's adoption is the
+detector gate's, not this session's), and this reading is recorded for whoever moves it.
