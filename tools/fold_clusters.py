@@ -100,7 +100,7 @@ CLUSTERS = (
                   "overfitting validators are BUILT, TESTED and called by "
                   "nothing, and the judge's own split is a fixed 75/25 where "
                   "a rolling held-out window is ruled",
-        rows=("25", "26", "27", "28", "29", "140", "141"),
+        rows=("25", "26", "27", "28", "29", "140", "141", "191", "192", "193"),
         files=("adaptive_apex/research/pbo.py",
                "adaptive_apex/research/monte_carlo.py",
                "adaptive_apex/research/walk_forward.py",
@@ -219,7 +219,7 @@ CLUSTERS = (
                   "mechanism proposer exists so a UU lead has no path to a "
                   "stated mechanism; and a screen's trial id is keyed on the "
                   "SHAPE so 10 of 16 effects inherit another rule's verdict",
-        rows=("21", "34", "77", "113"),
+        rows=("21", "34", "77", "113", "189", "190"),
         files=("adaptive_apex/research/edge_screen.py",
                "adaptive_apex/research/screen_core.py"),
         tier=1,
@@ -256,7 +256,7 @@ CLUSTERS = (
                   "wrong in BOTH directions, the toll gate's bar is "
                   "break-even rather than edge, and `r_volume_spike` charges "
                   "cost on every bar of its hold rather than per trip",
-        rows=("06", "09", "14", "17", "152"),
+        rows=("06", "09", "14", "17", "152", "198"),
         files=("config/hunt_config.yaml",
                "adaptive_apex/execution/cost_registry.py",
                "scripts/run_specifications.py"),
@@ -568,7 +568,7 @@ CLUSTERS = (
                   "reachable only since L12 fixed F1 (73 exhaustive schedules "
                   "moved STUCK->DOUBLE_SEND, every one at venue quantity <= one "
                   "order)",
-        rows=("116",),
+        rows=("116", "181"),
         files=("adaptive_apex/runtime/order_race_harness.py",
                "scripts/mc_order_races.py"),
         tier=2,
@@ -630,7 +630,7 @@ CLUSTERS = (
                   "lifecycle in ERROR and blocks the bot for good (two call "
                   "sites, both `mark_error`), and nothing stops two live "
                   "runners trading one account",
-        rows=("121", "122"),
+        rows=("121", "122", "174", "175", "176", "177", "178", "179", "180"),
         files=("adaptive_apex/run_live_loop.py",),
         tier=2,
         after=("F23-TESTING-ENGINE-LOG — the venue contract, the journal and "
@@ -699,7 +699,7 @@ CLUSTERS = (
                   "the daemon manager, so the estate's current-regime answer "
                   "is a month old and the decay monitor's recorder (CL-04) "
                   "records nothing",
-        rows=("123",),
+        rows=("123", "195"),
         files=("scripts/regime_loop.py", "scripts/cross_asset_loop.py"),
         tier=3,
         note="Logged by the F11 fold (L18, addendum 616). Operations, not a "
@@ -719,7 +719,7 @@ CLUSTERS = (
     Cluster(
         key="F34-LIVENESS-SCOPE",
         mechanism="`adaptive_apex/health/store_liveness.py` `stores()` walks `data/` only, so every store under `artifacts/` (both regime loops' call stores among them) is outside the liveness census",
-        rows=("131",),
+        rows=("131", "194"),
         files=("adaptive_apex/health/store_liveness.py",),
         tier=2,
         note="Logged through the F27 intake door for the F32 fold (L24, addendum 626). Rule the remedy first: which of the two moves where the estate's evidence lives is the owner's call. CL-20's grading-shape class (addendum 617) is related and is NOT this.",
@@ -727,7 +727,7 @@ CLUSTERS = (
     Cluster(
         key="F35-SITTING-RULING-ROUTE",
         mechanism="`adaptive_apex/alerts/rulings.py` routes a fault row to the rulings sitting on `\"YES\" in needs.upper()`, a substring, so conditional rulings are mis-routed in both directions",
-        rows=("132",),
+        rows=("132", "196"),
         files=("adaptive_apex/alerts/rulings.py",),
         tier=2,
         note="Logged by the F27 fold, which found it while measuring what the intake door must enforce. The door refuses the ambiguous shapes on new rows; the two existing rows (CL-43, CL-128) and the reader are this cluster's. It is Hussain's queue: read the sitting's own tests before changing what it routes.",
@@ -791,7 +791,7 @@ CLUSTERS = (
     Cluster(
         key="F43-TRUSTED-PREFIX-UNENFORCED",
         mechanism="R-TB-4's trusted-prefix exclusion is ruled and reaches no loop: `series/provenance.py` `trusted_prefix` has one first-party caller, `research/bar_io.py`, which is unreached, while the creation loop's own loader `held_book.load_adjusted_series` reads the CSV whole — 315 of 1,340 cached series fitted one bar past their declared prefix",
-        rows=("142",),
+        rows=("142", "182", "183"),
         files=("adaptive_apex/research/held_book.py",),
         tier=2,
         note="Found by the F24 fold (CL-99), which built the reader that measures it (`adaptive_apex/series/cache_provenance.py`, nightly receipt HC.data.series_provenance in shadow). The fix is a money-path change: excluding the newest bar moves the most recent signal on 315 instruments, so it needs a before-and-after on what the sweep spawns. The 143 series whose record cannot be read at all are the SAME cluster's second half: they cannot answer the question either way.",
@@ -823,7 +823,7 @@ CLUSTERS = (
     Cluster(
         key="F47-HELD-BOOK-SERIES-KEY",
         mechanism="the held book's loader resolves a cache path from the registry instrument and never reads `t0_parity.SERIES_SPEC`, the declaration its own sibling module carries for the instruments whose research series differs - so a declared, present series is reported as an absent one and g4 loses its market leg",
-        rows=("147",),
+        rows=("147", "186"),
         files=("adaptive_apex/research/held_book.py",),
         tier=2,
         note="Reported 2026-10-08 by a peer session consuming `held_book` read-only for another cluster, re-verified and sharpened by the F43 session. Not folded into F43 (CL-142): F43 is R-TB-4's trusted-prefix exclusion at the SWEEP's loader and this is a join key at the HELD BOOK's loader; the two share only the file. Both halves are measurable before any build - the book is 3 of 15 members today",
@@ -903,7 +903,7 @@ CLUSTERS = (
     Cluster(
         key="F57-ISUS-RESEARCH-PROXY",
         mechanism="t0_parity.SERIES_SPEC substitutes SPY.US (USD, S&P 500) for ISUS (GBX, MSCI USA Islamic) with no stated basis or measured fit, and every tester stage scores the holding on the substitute",
-        rows=("164",),
+        rows=("164", "187", "188"),
         files=("adaptive_apex/testing/t0_parity.py",),
         tier=2,
         note="Found 2026-10-08 by the F47 session while folding CL-147, which made the held book READ the declaration and deliberately did not judge it. Measured fit is on the row; the research note is research/R-CL147-held-book-series-key.md",
@@ -931,6 +931,22 @@ CLUSTERS = (
         files=("adaptive_apex/runtime/regime_estimator.py",),
         tier=2,
         note="Research the estimation window against Pesaran and Timmermann's bias-variance trade-off with the break times unknown, then build what the research supports: a bounded or weighted sample, a declared domain, or a stated refusal. The F59 generator's record is the measurement; the window is the cause and it is a code change, not a D7 parameter adaptation. DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: that cluster's mechanism is the JUDGE's validation-set handling — which rows reach a verdict and on what held-back data. This fault is in the regime LABELLER's estimation window, upstream of any judge, and its fix changes regime_estimator.py rather than anything the judge reads. The shared files are the two loops that call both, which is file overlap and not mechanism.; F10-LOOP-COST-INPUT: that cluster's mechanism is the COST input the loop resolves per cell — schedules, routes and size-dependence. This fault touches no cost figure at all: the labeller takes closes and returns a state, and the fix bounds a quantile's sample. The overlap is again the two calling loops, not the mechanism.; F15-PREMIUM-AND-BUCKET-ROUTE: that cluster's mechanism is how a candidate is ROUTED to a premium family and a bucket — the admission path. This fault is the drift of a label those routes may later condition on; it changes no routing rule and no bucket definition, and its fix is in the estimator. Overlap is the callers only..",
+    ),
+    Cluster(
+        key="F62-BOUNDARY-OWNER-CALLERS",
+        mechanism="callers of the boundary owner (holdout.py: boundary_for_dated, reserve_dated) that do not use it as the owner defines: the creation loop never passes the screen's development span, and loop_kk_queue splits raw bars where every other caller splits label-filtered returns",
+        rows=("184", "185"),
+        files=("scripts/loop_background.py", "scripts/loop_kk_queue.py", "adaptive_apex/research/edge_screen.py", "adaptive_apex/research/holdout.py"),
+        tier=2,
+        note="CL-95/CL-96's residue after L03 CR-BOUNDARY-OWNER (addendum 584), found by the 2026-10-09 register residue verification. DECLINED PROPOSALS at intake — F05-SPAWN-ROUTE-AND-EDGE-MAP: F05 is spawn routes and the edge map; this is a caller not passing the boundary owner's reserved span, which F05's fix does not touch; F06-TRIAL-REGISTRY-BLANK-SLOTS: F06 is trial-registry slots no writer fills; this is the screen's span left unbounded by the boundary owner; F08-HUNT-BY-SHAPE: F08 is the per-shape hunt and screen statistic; this is WHICH bars the screen may read, the boundary owner's mechanism (CL-95/96, folded as CR-BOUNDARY-OWNER).",
+    ),
+    Cluster(
+        key="F63-EXECUTION-LATENCY-UNMEASURED",
+        mechanism="the delay from signal (bar close) to fill is never computed, per venue, for entries or exits: latency_monitor judges latencies handed to it and nothing hands it one, so the ratified declared-horizon rule (addendum 665) and the judge's realistic-fill delay cannot be set from evidence",
+        rows=("197",),
+        files=("adaptive_apex/runtime/latency_monitor.py", "adaptive_apex/runtime/order_event_log.py", "adaptive_apex/runtime/live_bot.py"),
+        tier=2,
+        note="Raised by Hussain in the addendum 665 sitting ('how can we measure how fast we trade? have we added that as a fault log?'); logged 2026-10-09 with the register residue verification. DECLINED PROPOSALS at intake — F23-TESTING-ENGINE-LOG: F23 is the live path's refusal, sync and outage handling, folded as L19; this is a delay measurement no module computes, which none of F23's mechanisms covers; F26-ORDER-RACE-CLASSIFIER: F26 is the order-race harness classifying event orderings (DOUBLE_SEND, DIVERGED); this is a timing measurement of signal-to-fill delay, which no classifier computes; F28-LIVE-PATH-RESIDUE: F28 is how fill states transition after L19 (short fills, exits, two runners); this is how LONG the path takes, a timing measurement, not a state transition.",
     ),
 )
 

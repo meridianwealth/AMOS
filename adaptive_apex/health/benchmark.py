@@ -412,6 +412,72 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-172": "K01",
     # the cited-evidence check reads the stale shared index instead of HEAD
     "CL-173": "K04",
+    # live bot submits no exit; venue-held stop absent (residue of L19.c /
+    # L23.b)
+    "CL-174": "K00:venue",
+    # venue_guard.classify_outage has no caller; no neutral probe (L19.d)
+    "CL-175": "K03",
+    # reconcile_cash never given a ledger_cash; no local cash ledger (L19.b)
+    "CL-176": "K03",
+    # zero fill confirmed FLAT on the order's own field only, no fill-record
+    # corroboration (L12.b)
+    "CL-177": "K00:venue",
+    # alerts read no lifecycle ERROR/HALT state (L12.c)
+    "CL-178": "K07",
+    # IBKR client-id echo not modelled; lost-submit adoption fail-closed
+    # (L19.e)
+    "CL-179": "K00:venue",
+    # OVERFILLED fills have no owner; pass to the full-fill path (L23.f)
+    "CL-180": "K00:venue",
+    # race harness classes WORKING partial as DIVERGED; triangle greps stale
+    # literals (L23.d/e)
+    "CL-181": "K05",
+    # venues without registered session calendars read UNDETERMINED and lose
+    # the newest bar (L04.b/L31.a)
+    "CL-182": "K09",
+    # 134 legacy _ohlcv sidecars raise ProvenanceMalformed and are never
+    # refetched (L31.b)
+    "CL-183": "K04",
+    # no loop passes development_bars to ScreenRecord; reserve_dated has no
+    # production caller (L03.c)
+    "CL-184": "K03",
+    # loop_kk_queue splits raw bars where the boundary owner splits
+    # label-filtered returns (L03.a)
+    "CL-185": "K05",
+    # five modules read t0_parity.SERIES_SPEC by hand (L33.b)
+    "CL-186": "K05",
+    # held book's ISUS co-movement series undecided (research object vs trade
+    # route) (L41.b)
+    "CL-187": "K00:design",
+    # R-F57's three pre-registered experiments not run (L41.c)
+    "CL-188": "K09",
+    # SHAPE_STATISTIC declares 7 of 11 shapes; 4 SPEC SILENT (L09.b)
+    "CL-189": "K09",
+    # shape_hunt / look_ledger reached by no loop (L22.a)
+    "CL-190": "K03",
+    # timing-permutation leak reading not run on the sealed plant store's real
+    # pairs; CL-29 named not closed (L28.a)
+    "CL-191": "K17",
+    # R-CL-18's MinTRL-sized rolling holdout unbuilt (L28.d/L32.c)
+    "CL-192": "K09",
+    # PBOResult.stochastic_dominance kept beside first_order_dominance;
+    # retirement not taken (L32.b)
+    "CL-193": "K05",
+    # regime loops record input staleness (panel-stalled, seed_gap_days) that
+    # nothing grades (L24.b/c)
+    "CL-194": "K04",
+    # run_regime_proposals sweep not scheduled; measure 7 will go STALE
+    # (L42.b)
+    "CL-195": "K03",
+    # sitting drops a ledger RULINGS line that leads 'none ...' even when it
+    # raises one (629)
+    "CL-196": "K07",
+    # signal-to-fill latency never computed per venue; ratified horizon rule
+    # waits on it (addendum 665)
+    "CL-197": "K09",
+    # COST DRIFT joins measured rows to the registry on a suffix-normalised
+    # key that misses bare fx symbols
+    "CL-198": "K14",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

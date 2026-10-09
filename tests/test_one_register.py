@@ -395,7 +395,18 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: as L42 CR-REGIME-PROPOSALS) was already banked against the 59 that stood
 #: when it landed and is NOT re-counted here; the two faults this fold logged
 #: through the door, CL-171 and CL-173, are the whole of its upward moves.
-UNFOLDED_CL_BASELINE = 57   # RAISED 2026-10-09 by CL-173 (F59, the stager's index read), measured
+#: ~~UNFOLDED_CL_BASELINE = 57~~   # RAISED 2026-10-09 by CL-173 (F59, the stager's index read), measured
+#: RAISED 2026-10-09 by the register residue verification (addendum 672): CL-196
+#: (the sitting drops a ledger RULINGS line that leads "none ...", F35), CL-197
+#: (signal-to-fill latency never computed, new cluster F63) and CL-198 (COST
+#: DRIFT reads CHFZAR as ABSENT on a bare symbol, F10), logged through the door
+#: and OPEN. CL-174..CL-195 were logged by the same act before Hussain ruled
+#: (addendum 665) that leftovers are not split into new rows, and are
+#: dispositioned to their reopened rows in the same act, so they cancel.
+#: MEASURED twice, identical, with build_index() and this file's own filter:
+#: **194 active CL issuances, 134 disposed, 60 without a disposition**, max id
+#: 198 — the 57 above plus CL-196..198, nobody else's row counted.
+UNFOLDED_CL_BASELINE = 60   # RAISED 2026-10-09 by CL-196..198 (addendum 672), measured
 #: F20 MEASURED, not reasoned (2026-10-09, twice, identical, after the "163"
 #: and "170" dispositions landed): `build_index()` reads **166 active CL
 #: issuances, 107 disposed, 59 not**, max id 170. F20's -2 ("163", L14
@@ -989,6 +1000,28 @@ FOLDED_CL_IDS = frozenset({
     "168",    # L42 CR-REGIME-PROPOSALS — D7's first Stage-1 class gets a generator; both heads score from market data (F59)
     "146",    # L44 CR-REGISTER-SHAPE — the registers' shape read, snapshotted and repaired row by row; the writer located in Obsidian's own code (F46)
     "161",    # L44 CR-REGISTER-SHAPE — the CL-28/CL-107 claim refuted; the three bare-pipe rows escaped under R-F46-2 (F46)
+    "174",    # L19 CR-LIVE-ORDER-PATH — the venue-held stop / exit; the exit-design ruling owed (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "175",    # L19 CR-LIVE-ORDER-PATH — classify_outage uncalled, no neutral probe (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "176",    # L19 CR-LIVE-ORDER-PATH — the cash ledger leg (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "179",    # L19 CR-LIVE-ORDER-PATH — IBKR's client-id echo (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "177",    # L12 CR-FORWARD-EXPOSURE — zero-fill corroboration (CL-71's part) (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "178",    # L12 CR-FORWARD-EXPOSURE — no alert reads lifecycle ERROR/HALT (CL-89's part) (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "180",    # L23 CR-LIVE-PATH-RESIDUE — OVERFILLED has no owner (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "181",    # L23 CR-LIVE-PATH-RESIDUE — the race harness and triangle CHECK repairs (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "182",    # L04 CR-BARCLOSE-OWNER — venue session calendars (= L31 (a)) (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "183",    # L31 CR-TRUSTED-PREFIX — 134 legacy _ohlcv sidecars (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "184",    # L03 CR-BOUNDARY-OWNER — the screen's span, development_bars (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "185",    # L03 CR-BOUNDARY-OWNER — loop_kk_queue's raw-bar boundary (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "186",    # L33 CR-HELD-BOOK-SERIES — five SERIES_SPEC hand readers (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "187",    # L41 CR-ISUS-PROXY-FIDELITY — the held book's ISUS co-movement series (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "188",    # L41 CR-ISUS-PROXY-FIDELITY — R-F57's pre-registered experiments (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "189",    # L09 CR-SCREEN-CORE — four undeclared shape statistics; its YES ruling stays owed (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "190",    # L22 CR-HUNT-BY-SHAPE — the shape hunt reached by no loop (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "191",    # L28 CR-SELECTION-SHADOW — CL-29's leak reading on real pairs (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "192",    # L28 CR-SELECTION-SHADOW — R-CL-18's rolling holdout (= L32 (c)) (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "193",    # L32 CR-HOLDOUT-DISCIPLINE — retire stochastic_dominance (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "194",    # L24 CR-REGIME-LIFECYCLE — regime input staleness ungraded (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
+    "195",    # L42 CR-REGIME-PROPOSALS — the proposal sweep unscheduled (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

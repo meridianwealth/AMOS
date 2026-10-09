@@ -1185,6 +1185,32 @@ CL_DISPOSITION: dict = {
     # (research/R-F46-register-shape.md).
     "146": "CR-REGISTER-SHAPE",
     "161": "CR-REGISTER-SHAPE",
+    # The register residue verification (2026-10-09, addendum 672). CL-174..CL-195
+    # were logged through the door before Hussain ruled (addendum 665) that a session
+    # finishes its row's full scope and leftovers are not split into new rows; they
+    # are dispositioned to the REOPENED rows that own each item, never withdrawn.
+    "174": "CR-LIVE-ORDER-PATH",
+    "175": "CR-LIVE-ORDER-PATH",
+    "176": "CR-LIVE-ORDER-PATH",
+    "179": "CR-LIVE-ORDER-PATH",
+    "177": "CR-FORWARD-EXPOSURE",
+    "178": "CR-FORWARD-EXPOSURE",
+    "180": "CR-LIVE-PATH-RESIDUE",
+    "181": "CR-LIVE-PATH-RESIDUE",
+    "182": "CR-BARCLOSE-OWNER",
+    "183": "CR-TRUSTED-PREFIX",
+    "184": "CR-BOUNDARY-OWNER",
+    "185": "CR-BOUNDARY-OWNER",
+    "186": "CR-HELD-BOOK-SERIES",
+    "187": "CR-ISUS-PROXY-FIDELITY",
+    "188": "CR-ISUS-PROXY-FIDELITY",
+    "189": "CR-SCREEN-CORE",
+    "190": "CR-HUNT-BY-SHAPE",
+    "191": "CR-SELECTION-SHADOW",
+    "192": "CR-SELECTION-SHADOW",
+    "193": "CR-HOLDOUT-DISCIPLINE",
+    "194": "CR-REGIME-LIFECYCLE",
+    "195": "CR-REGIME-PROPOSALS",
 }
 
 
