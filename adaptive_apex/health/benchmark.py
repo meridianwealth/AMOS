@@ -493,6 +493,9 @@ FAULT_CLASS: Dict[str, str] = {
     # artifacts/ append-only rule enforced nowhere; gates rewrite cited
     # records
     "CL-205": "K09",
+    # the size of a statistical test on a world class its gate never sampled;
+    # a research result, no record instance to plant
+    "CL-203": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

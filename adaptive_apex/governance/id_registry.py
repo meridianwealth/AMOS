@@ -1182,6 +1182,13 @@ CL_DISPOSITION: dict = {
     # NO_INSTRUMENT is gone. The expanding estimation window is the measured
     # CAUSE and is logged as CL-171, not proposed.
     "168": "CR-REGIME-PROPOSALS",
+    # F60 `CR-REGIME-WINDOW` (2026-10-09, session -86, addendum 679). The
+    # live labeller's threshold sample was unbounded, against R-EST-5's
+    # ratified window depth; it is now 1,008 bars, chosen by a pre-registered
+    # minimax rule in simulation and confirmed on each series' last third,
+    # and the labeller's version travels with every record that re-derives
+    # it. The occasion test's size under long memory is CL-203 (F65), OPEN.
+    "171": "CR-REGIME-WINDOW",
     # F22 `CR-HARNESS-HYGIENE` (2026-10-09, session -f2, addendum 681):
     # harnesses, tests and daemons that changed or missed what they measured.
     # A planted judge run is fenced (research/write_fence.py); every loop's

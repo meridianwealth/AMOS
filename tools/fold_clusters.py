@@ -949,6 +949,14 @@ CLUSTERS = (
         note="Raised by Hussain in the addendum 665 sitting ('how can we measure how fast we trade? have we added that as a fault log?'); logged 2026-10-09 with the register residue verification. DECLINED PROPOSALS at intake — F23-TESTING-ENGINE-LOG: F23 is the live path's refusal, sync and outage handling, folded as L19; this is a delay measurement no module computes, which none of F23's mechanisms covers; F26-ORDER-RACE-CLASSIFIER: F26 is the order-race harness classifying event orderings (DOUBLE_SEND, DIVERGED); this is a timing measurement of signal-to-fill delay, which no classifier computes; F28-LIVE-PATH-RESIDUE: F28 is how fill states transition after L19 (short fills, exits, two runners); this is how LONG the path takes, a timing measurement, not a state transition.",
     ),
     Cluster(
+        key="F65-OCCASION-SIZE-LONG-MEMORY",
+        mechanism="`adaptive_apex/research/regime_proposals.py` `coverage_test` corrects serial dependence with a first-order Markov inflation, so the occasion's size depends on the volatility process's memory: over-sized on the unbounded labeller and under-sized on the bounded one under persistent stochastic volatility, and its gate sampled only Markov worlds",
+        rows=("203",),
+        files=("adaptive_apex/research/regime_proposals.py", "scripts/mc_f59_regime_proposals.py"),
+        tier=3,
+        note="Measure the occasion's size and power on long-memory stochastic-volatility worlds at the bounded labeller's depth before choosing any remedy (block bootstrap, long-memory inflation): addendum 667 section 6a measured six HAC and batch-means variants WORSE than the simple correction on Markov worlds, so the replacement must be measured, not argued. DECLINED PROPOSALS at intake — F60-REGIME-WINDOW-UNBOUNDED: F60's mechanism is the LABELLER's estimation window, upstream of the test; this is the coverage TEST's size under long memory, which holds for any labeller and is fixed in the statistic, not the window. The overlap is the file regime_proposals.py only..",
+    ),
+    Cluster(
         key="F66-ARTIFACT-RECORDS-UNGUARDED",
         mechanism="the standing rule that `artifacts/` is append-only is enforced by no writer and watched by no nightly question, so a gate run replaces the record an addendum cites",
         rows=("205",),

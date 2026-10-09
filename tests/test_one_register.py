@@ -1063,6 +1063,7 @@ FOLDED_CL_IDS = frozenset({
     "194",    # L24 CR-REGIME-LIFECYCLE — regime input staleness ungraded (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
     "195",    # L42 CR-REGIME-PROPOSALS — the proposal sweep unscheduled (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
     "197",    # L45 CR-EXECUTION-DELAY — how fast we trade, computed from the journal (F63, addendum 674)
+    "171",    # L46 CR-REGIME-WINDOW — the live labeller's threshold sample bounded at R-EST-5's selected depth; the labeller's version travels with its records (F60, addendum 679)
     "55",     # L47 CR-TRIAL-SLOTS — a trial's regime label is the FILTERED composition of its window, naming its labeller (F06, addendum 680)
     "78",     # L47 CR-TRIAL-SLOTS — a trial's cluster is the measured, batch-scoped ONC id, written at resolution (F06, addendum 680)
     "200",    # L47 CR-TRIAL-SLOTS — the judged row logs the clustering method that RAN (F06, logged and folded by the same act, addendum 680)
