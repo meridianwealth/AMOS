@@ -1411,6 +1411,16 @@ THAT READS IT. Four estate-wide checks caught the L09 session this way, each
 costing a 25-minute suite to discover.
 
 CROSS-SESSION HYGIENE
+  * SINCE 2026-10-09 (ruling 3 under ledger addendum 665): CLAIM at build
+    start with `tools/fold_claim.py claim` and COMMIT ONLY through
+    `tools/safe_commit.py --session ID -F MSG <explicit paths>` -- a moved
+    HEAD refuses rather than reverts; a file a peer also has uncommitted
+    lines in goes as `--blob PATH=FILE --base SHA`; the ledger goes with
+    `--mine N` and the stager's proof runs on the exact bytes. A plain
+    `git commit` is SEEN by the nightly (HC.governance.commit_route), not
+    blocked: the route stamps `Commit-Route: safe_commit` and a commit
+    without it is named. The staging rules below still hold for what you
+    pass it.
   * Never `git stash`. Never blanket-replace a shared file.
   * Stage EXPLICIT paths. Other sessions hold untracked files in the same
     directories, so `git add adaptive_apex/research/` sweeps their work into

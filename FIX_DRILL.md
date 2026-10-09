@@ -6,9 +6,15 @@ handover (`HANDOVER_2026-10-05_fix_loop_agent.md`), the register's banner and
 ⛔ — `scripts/fix_loop.py` refuses the act when its artefact is missing — and
 the checker audits the record nightly (`HC.fixloop.drill`), never your account.
 
-The roles: **the checker opens and closes rows** (nightly, from its own
-detectors); **you build**; **a blind reader** — a different session — checks
-your diagnosis. You have no close verb.
+The roles: ~~**the checker opens and closes rows** (nightly, from its own
+detectors);~~ **the checker opens rows** (nightly, from its own detectors);
+**you build, and you mark your row finished with its evidence**; **the checker
+verifies afterwards and reopens** anything that does not hold; **a blind
+reader** — a different session — checks your diagnosis. ~~You have no close
+verb.~~ *(Struck 2026-10-09 — Hussain's ruling 2 in the "two register
+conventions" note under ledger addendum 665, verbatim "2 is ratified": the
+building session marks its row finished with its evidence; the nightly checker
+verifies afterwards and reopens anything that does not hold. See step 22.)*
 
 | # | Step | The artefact (⛔ = the tool refuses without it) |
 |---|---|---|
@@ -31,9 +37,9 @@ your diagnosis. You have no close verb.
 | 17 | **BUILD THE GAP, NOT THE CHECK** (R3) — state what the mechanism does that the check does not require | the change |
 | 18 | **PROVE** — `fix_loop.py prove ROW --plant N --twin N --note research/R-…md` RUNS both tests; `scripts/fix_blast.py` (nothing else moved); the FULL suite, collected and passed recorded before and after | ⛔ refuses without 4, 11, a conforming note (2,4,5,6,7,9,10,13,15) and — where required — an agreeing blind read |
 | 19 | **RECORD** — an addendum with `RULINGS:` and `FILES.` seams, `tools/verify_citations.py` PASS, the register row's cells, `tools/register_order.py --write` | the addendum |
-| 20 | **COMMIT** — explicit paths; the ledger staged WHOLE after proving the disk is a line superset of HEAD (CL-103); every check INSIDE the `&&` before `git commit` (a `grep -c` cannot be a gate: it exits 1 on zero) | the commit |
+| 20 | **COMMIT** — ~~explicit paths; the ledger staged WHOLE after proving the disk is a line superset of HEAD (CL-103); every check INSIDE the `&&` before `git commit` (a `grep -c` cannot be a gate: it exits 1 on zero)~~ *(struck 2026-10-09, ruling 3 under addendum 665:)* ONLY through `tools/safe_commit.py --session ID -F MSG <explicit paths>`, having claimed at build start with `tools/fold_claim.py claim`; a HEAD-plus-mine `--blob PATH=FILE --base SHA` for a file a peer also has uncommitted lines in; the ledger by naming `MILESTONE_LEDGER.md` with `--mine N` (the stager's CL-103 proof runs on the exact bytes committed). Never a plain `git commit`: `HC.governance.commit_route` names every commit without the route's trailer | the commit, carrying `Commit-Route: safe_commit` |
 | 21 | **LINK** | `fix_loop.py record ROW --commit SHA --addendum N` ⛔ (git must know the commit) |
-| 22 | **WATCH, DON'T CLOSE** — the checker closes after 3 GREEN run days and scores your contract; `HC.fixloop.claimed` or `HC.fixloop.contract` AMBER on your row means your judgement was wrong: go back to step 2 | — |
+| 22 | ~~**WATCH, DON'T CLOSE** — the checker closes after 3 GREEN run days and scores your contract;~~ *(struck 2026-10-09, ruling 2 under addendum 665, "2 is ratified":)* **MARK IT FINISHED, WITH ITS EVIDENCE** — you mark your row finished, citing the commit, the addendum and the proof; the nightly checker verifies afterwards, REOPENS anything that does not hold, and still scores your contract; `HC.fixloop.claimed` or `HC.fixloop.contract` AMBER on your row means your judgement was wrong: go back to step 2 | the row marked finished, its evidence cited |
 | 23 | **LEARN** — a fault a HUMAN found becomes a benchmark planter class; a correction of your own names the step of this drill, or of R4, that was skipped | the addendum |
 
 A row parked at step 6, sent to the sitting at step 16, or dropped at step 14
@@ -45,3 +51,14 @@ govern every step. **What this drill cannot do, stated:** it checks that the
 judgement was written, that a second reader agreed, and that the prediction
 came true; it cannot make a judgement right. The floor under a wrong judgement
 is a reader (research/R-DRILL-default.md §3 B5, research/R-JUDGE-audit.md).
+
+*Dated note, 2026-10-09 (rulings 2 and 3 of the "four answers" note under
+ledger addendum 665; `research/R-SITTING-K4-AND-COMMIT-ROUTE.md`).* Steps 20 and
+22 and the roles paragraph were corrected by strike, the old text kept. **What
+is NOT yet built, stated:** `scripts/fix_loop.py` still has no "finished" verb
+and the nightly closes a fix-loop row on its own three GREEN days; until a
+session builds the builder's verb and the checker's verify-and-reopen, a
+session marks its register row finished through the register's own route (an
+apply script that proves every other line byte-identical — no tool edits the
+register, HC-39d). Folding the checker's fix items into the one register is a
+separate act, scoped in that research note and not done here.

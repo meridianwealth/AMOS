@@ -126,6 +126,20 @@ Coordinate ids and shared files BEFORE you write. Never git stash. Never
 blanket-replace a shared file. Read `git diff` on every TRACKED file before
 you stage it — staging a path is not auditing what is in it.
 
+CLAIM, AND COMMIT ONLY THROUGH THE ROUTE (ruling 3 under ledger addendum
+665, 2026-10-09). Research claims nothing. At BUILD start claim what you edit:
+  py -3.14 tools/fold_claim.py claim {c.key} --session <you> --from-forecast
+                                  (or --file PATH / --fn PATH::NAME instead)
+Commit ONLY through
+  py -3.14 tools/safe_commit.py --session <you> -F <msgfile> <explicit files>
+A moved HEAD refuses, never reverts. For a file a peer also has uncommitted
+lines in, build a HEAD-plus-mine copy and pass --blob PATH=FILE --base SHA.
+The ledger goes the same way: name MILESTONE_LEDGER.md with --mine N and the
+stager's proof runs on the exact bytes committed. Never a plain git commit:
+the nightly names every commit without the route's trailer
+(HC.governance.commit_route). Release when the fold has landed:
+  py -3.14 tools/fold_claim.py release {c.key} --session <you>
+
 ONE CLUSTER ONLY. Stop and report when it is done. Report tests collected and
 passed, the addendum number you wrote, and anything you did NOT finish.
 

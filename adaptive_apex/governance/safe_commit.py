@@ -45,6 +45,16 @@ unset), but rather than skip silently the tool finds any `pre-commit`,
 index, commit-msg on the message file (a non-zero exit refuses), post-commit
 after landing. `commit.gpgsign` is honoured with `-S`.
 
+**THE ROUTE TRAILER (2026-10-09, ruling 3 under ledger addendum 665).** Every
+commit this route lands carries the trailer `ROUTE_TRAILER` (`with_route_trailer`),
+placed at the START of the message's trailer block so a closing
+`Co-Authored-By:` stays last. It is how a commit that did NOT come through this
+route is SEEN afterwards (`adaptive_apex/health/commit_route.py`, nightly, in
+shadow): a plain `git commit`, or a hand-built `commit-tree` + `update-ref`,
+carries no trailer. It is a label, not a lock — anyone can type it — so it
+makes a bypass visible and never makes one impossible; a hook was measured and
+rejected for this (`research/R-SITTING-K4-AND-COMMIT-ROUTE.md`).
+
 **WHAT IT DOES NOT DO.** It cannot tell a peer's uncommitted LINE inside a
 working-tree file from yours — pass an explicit blob (`blobs`) for a shared
 file, and read the diff it prints. It never stages anything else, never
@@ -55,6 +65,7 @@ from __future__ import annotations
 import collections
 import difflib
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -64,6 +75,27 @@ from typing import Dict, List, Optional
 from adaptive_apex.governance import fold_claims as FCL
 
 HOOKS = ("pre-commit", "commit-msg", "post-commit")
+
+#: The route label every commit landed here carries (see the module docstring).
+ROUTE_TRAILER_KEY = "Commit-Route"
+ROUTE_TRAILER_VALUE = "safe_commit"
+ROUTE_TRAILER = f"{ROUTE_TRAILER_KEY}: {ROUTE_TRAILER_VALUE}"
+_TRAILER_LINE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*:\s")
+
+
+def with_route_trailer(message: str) -> str:
+    """`message` carrying `ROUTE_TRAILER` exactly once, at the start of its
+    trailer block (the last paragraph, when every line of it is `Key: value`),
+    or as a new last paragraph when it has none. Idempotent."""
+    text = (message or "").replace("\r\n", "\n").rstrip("\n")
+    if any(ln.strip() == ROUTE_TRAILER for ln in text.splitlines()):
+        return text + "\n"
+    paras = text.split("\n\n")
+    last = paras[-1].splitlines() if paras else []
+    if len(paras) > 1 and last and all(_TRAILER_LINE.match(ln) for ln in last):
+        paras[-1] = "\n".join([ROUTE_TRAILER] + last)
+        return "\n\n".join(paras) + "\n"
+    return (text + "\n\n" if text else "") + ROUTE_TRAILER + "\n"
 
 
 class Refused(Exception):
@@ -256,7 +288,7 @@ def land(repo: str, p: Plan, message: str) -> str:
                     f"{pp.mode},{pp.blob},{pp.path}", env=env)
         msg = os.path.join(tmp, "MSG")
         with open(msg, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(message if message.endswith("\n") else message + "\n")
+            fh.write(with_route_trailer(message))
         # `git hook run` executes a hook the way `git commit` would (on
         # Windows, through git's own shell), with the PRIVATE index in env.
         if "pre-commit" in hooks:

@@ -772,7 +772,7 @@ ledger addenda 583–587):* one pointer, per this file's rules.
 
 | Question | Where the answer lives |
 |---|---|
-| **I am taking a register row — how is it built, and who closes it?** | `FIX_DRILL.md` at the repo root — the one copy of the drill, every step leaving an artefact; `scripts/fix_loop.py` is the builder's only writer and REFUSES a proof without the diagnosis (with an alternative), the fix contract, a conforming research note and, where required, an agreeing blind read by another session; the nightly checker (`adaptive_apex/health/fix_loop.py`, `adaptive_apex/health/fix_judgement.py`) opens rows, closes them after three GREEN run days, scores the contract, and audits the record. The builder never closes a row |
+| **I am taking a register row — how is it built, and who closes it?** | `FIX_DRILL.md` at the repo root — the one copy of the drill, every step leaving an artefact; `scripts/fix_loop.py` is the builder's only writer and REFUSES a proof without the diagnosis (with an alternative), the fix contract, a conforming research note and, where required, an agreeing blind read by another session; the nightly checker (`adaptive_apex/health/fix_loop.py`, `adaptive_apex/health/fix_judgement.py`) opens rows, closes them after three GREEN run days, scores the contract, and audits the record. ~~The builder never closes a row~~ *(struck 2026-10-09, ruling 2 under addendum 665 — see the dated note at the end of this file)* |
 
 *Dated addition, 2026-10-05 (append, not a table edit; ledger addendum
 593):* one pointer, per this file's rules.
@@ -955,3 +955,20 @@ MXNZAR.FOREX v2 (Roll on 15-minute closes, 6.00 bps). The v1 rows are retained f
 of the register record the measurements, and `adaptive_apex/execution/cost_registry.py` is the owner. Read the
 registry, never this file's figures: that same day a break-test copied the v1 numbers from here and raised a false
 "15x overstated" alarm.
+
+*Dated addition, 2026-10-09 (append, not a table edit; rulings 2 and 3 of the
+"four answers" note under ledger addendum 665; research note
+`research/R-SITTING-K4-AND-COMMIT-ROUTE.md`):* one pointer, per this file's
+rules, and one correction.
+
+| Question | Where the answer lives |
+|---|---|
+| **How do I claim what I edit and commit it, so no other session's work is reverted?** | claim at BUILD start with `tools/fold_claim.py` (`claim`, `release`, `status`), then commit ONLY through `tools/safe_commit.py` with `--session` and explicit paths: it lands through a private index and refuses on a moved HEAD rather than reverting; a file a peer also has uncommitted lines in goes as a HEAD-plus-mine blob with its base; the ledger goes the same way, named with your addendum number, and the ledger stager's proof runs on the exact bytes committed. A plain `git commit` is SEEN, not blocked: the route stamps a `Commit-Route` trailer and `adaptive_apex/health/commit_route.py` names every commit without it (the nightly question `HC.governance.commit_route`, in shadow). A git hook was measured and rejected (`scripts/mc_commit_route.py`) |
+
+*Correction, same date:* the 2026-10-05 drill pointer above said the builder
+never closes a row; that sentence is struck in place. **The building session
+marks its row finished with its evidence; the nightly checker verifies
+afterwards and reopens anything that does not hold** (Hussain, "2 is ratified").
+`FIX_DRILL.md` steps 20 and 22 carry the same correction by strike. The
+builder's verb and the checker's reopen are not yet built in the fix loop, and
+the drill's dated note says what a session does until they are.

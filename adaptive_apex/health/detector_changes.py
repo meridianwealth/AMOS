@@ -842,6 +842,33 @@ CHANGES: Tuple[Registered, ...] = (
                                     "could not have been shaped by; shadow until "
                                     "a contract amendment after adoption is read"),
         can_shadow=True),
+    Registered(
+        _c("K4-ROUTE", "commits that did not come through the safe route",
+           "addendum 673's stated limit: a plain `git commit` bypasses the "
+           "claims and the refuse-not-revert landing, and nothing could tell "
+           "such a commit from a routed one - 8482b47 reverted d9a2c82 on "
+           "2026-10-09 by exactly that route and was found by reading",
+           "HC.governance.commit_route: per commit dated run_on, SAFE (carries "
+           "the route trailer), BYPASS (after the route's adoption, without "
+           "it), MERGE or PRE_ADOPTION; AMBER on any BYPASS that day"),
+        ("HC.governance.commit_route",), (), 25,
+        (True, "scripts/mc_commit_route.py: in real throwaway repos a plain "
+               "git commit and a commit-tree + update-ref commit both read "
+               "BYPASS, the routed commits SAFE, on every world and seed"),
+        (True, "tests/test_commit_route.py: a route-only day reads GREEN, a "
+               "day with no graded commit SKIPPED, commits before the first "
+               "trailer are never graded, a merge is named and not graded"),
+        (True, "one receipt a night naming commits; it files nothing in shadow, "
+               "and the live reflog shows 11 of 23 branch updates on "
+               "2026-10-09 already through the route"),
+        adjacent_by_hand=(True, "scripts/mc_commit_route.py: four routes drawn "
+                                "per world (route, plain, hand-built, the "
+                                "ledger stager's) on two fixed seeds and a "
+                                "fresh one; every non-routed commit SEEN"),
+        prospective_by_hand=(False, "no bypass made AFTER adoption has yet been "
+                                    "read live - shadow until the first real "
+                                    "one is named on its night"),
+        can_shadow=True),
 )
 
 

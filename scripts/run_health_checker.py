@@ -497,6 +497,16 @@ def main() -> int:
     receipts.append(milestone_receipt(
         run_on, ".", shadow="HC.milestone.stage_exit" in in_shadow)[0])
 
+    # 6x. Ruling 3 under ledger addendum 665 (2026-10-09): did every commit
+    # dated run_on come through tools/safe_commit.py? The route stamps the
+    # trailer `Commit-Route: safe_commit`; a commit without it after the
+    # route's adoption is a BYPASS - SEEN, never blocked (a git hook was
+    # measured and rejected: research/R-SITTING-K4-AND-COMMIT-ROUTE.md).
+    # Born in shadow (H68).
+    from adaptive_apex.health.commit_route import commit_route_receipt
+    receipts.append(commit_route_receipt(
+        run_on, ".", shadow="HC.governance.commit_route" in in_shadow)[0])
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (
