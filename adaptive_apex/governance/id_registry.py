@@ -922,6 +922,13 @@ CL_DISPOSITION: dict = {
     # CL-89's sitting, which is DONE, so no register row is owed
     # (research/R-CL132-sitting-ruling-route.md).
     "132": FOLDED_DONE,
+    # F35 again — the sitting reads the LEDGER's RULINGS paragraph clause by
+    # clause (CL-196): a leading "none" scopes over its own clause only
+    # (ConText's rule), the whole paragraph is read, an enumerated raise is one
+    # item per element, and the P1 RULING RAISED alert reads the same way.
+    # Same done sitting, so no register row is owed (addendum 676,
+    # research/R-CL196-ledger-raises.md).
+    "196": FOLDED_DONE,
     # F36 — the ledger stager names text that travels INSIDE an existing
     # addendum (a peer's dated note or struck correction), per block, beside
     # the new headings it already named (CL-133). Attaches to L10, the row

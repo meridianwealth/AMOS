@@ -440,7 +440,13 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: which banked its +1). MEASURED with build_index() and this file's own
 #: filter, in the working tree: before the seven dispositions 201 active, 141 disposed, 60 without (max id 205),
 #: after them 201 active, 148 disposed, 53 without (max id 205). Applied as a DELTA to whatever this line read.
-UNFOLDED_CL_BASELINE = 54   # LOWERED 2026-10-09 by the F22 fold (-5), measured
+#: ~~UNFOLDED_CL_BASELINE = 54~~   # LOWERED 2026-10-09 by the F22 fold (-5), measured
+#: LOWERED 2026-10-09 by the F35 fold (CL-196, the sitting's ledger reader,
+#: addendum 676) by exactly its own one row, on top of F22's 54 (94c67cd).
+#: MEASURED twice, identical, with build_index() and this file's own filter:
+#: **201 active CL issuances, 148 disposed, 53 without** (max id 205) with
+#: the "196" disposition, 54 without it — this literal now equals the count.
+UNFOLDED_CL_BASELINE = 53   # LOWERED 2026-10-09 by the F35 fold (CL-196), measured
 #: F20 MEASURED, not reasoned (2026-10-09, twice, identical, after the "163"
 #: and "170" dispositions landed): `build_index()` reads **166 active CL
 #: issuances, 107 disposed, 59 not**, max id 170. F20's -2 ("163", L14
@@ -1067,6 +1073,7 @@ FOLDED_CL_IDS = frozenset({
     "156",    # L48 CR-HARNESS-HYGIENE — the fx-isolation test asserts the relation, not a live count (F22, addendum 681)
     "201",    # L48 CR-HARNESS-HYGIENE — the emit counter cannot reset; only render_l mints it, after the gate (F22, logged and folded by the same act)
     "204",    # L48 CR-HARNESS-HYGIENE — a gate run writes scratch; a record is created exclusively, never replaced (F22, logged by F06)
+    "196",    # DONE — the rulings sitting reads a ledger RULINGS paragraph clause by clause (F35, addendum 676)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
