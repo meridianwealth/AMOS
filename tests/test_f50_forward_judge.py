@@ -480,3 +480,199 @@ def test_cl169_the_gate_runs_the_writer_leg_and_its_three_plants():
     assert set(caught) == {"--plant-first-cycle-only",
                            "--plant-hold-supersedes", "--plant-every-cycle"}
     assert all(caught.values()), caught
+
+
+# ------------------------------------------------- CL-199, R-F50-4 (2026-10-09)
+
+def _bleeding_path(n=220, seed=3, drift=-0.004):
+    """A leg that bled from its first bar: the forward mean is negative, so
+    the R-CL-16 calculator REFUSES a re-fit on it (CL-199's case)."""
+    rng = random.Random(seed)
+    eq, out = 1.0, [1.0]
+    for _ in range(n):
+        eq *= 1.0 + drift + rng.gauss(0.0, 0.01)
+        out.append(eq)
+    return out
+
+
+def test_cl199_creation_limits_read_the_newest_writer_first_and_never_rebuild():
+    rows = [
+        {"strategy_id": "S-A", "run_on": "2026-10-03",
+         "g1_retired_door_values": {"drawdown_envelope": {"threshold": 0.31}},
+         "g1_door_values": {"drawdown_envelope": {"threshold": 0.99}}},
+        {"strategy_id": "S-B", "run_on": "2026-09-22",
+         "g1_door_values": {"drawdown_envelope": {"threshold": 0.42}},
+         "f28": {"bad_luck_dial_drawdown": 0.99}},
+        {"strategy_id": "S-C", "run_on": "2026-09-19",
+         "f28": {"bad_luck_dial_drawdown": 0.45}},
+        {"strategy_id": "S-D", "run_on": "2026-09-11",
+         "g1_doors": {"drawdown_envelope": "PASSED"}},
+        {"strategy_id": "S-B", "run_on": "2026-09-30",      # a later re-read
+         "g1_door_values": {"drawdown_envelope": {"threshold": 0.11}}},
+    ]
+    got = fj.creation_limits(rows)
+    assert got["S-A"]["limit"] == 0.31
+    assert got["S-A"]["field"] == "g1_retired_door_values.threshold"
+    assert got["S-B"]["limit"] == 0.42          # the verdict of record, not the re-read
+    assert got["S-C"]["field"] == "f28.bad_luck_dial_drawdown"
+    assert "p95 half" in got["S-C"]["basis"]
+    assert "S-D" not in got                     # a string door is no record
+
+
+def test_cl199_the_refit_refuses_on_a_bleeding_leg_and_the_frozen_limit_retires_it():
+    """THE DEFECT, planted on the real calculator: the re-fit refuses on the
+    leg's non-positive mean and could never retire; the creation-time limit
+    does."""
+    from adaptive_apex.testing.stopout_distance import stopout_for_leg
+    path = _bleeding_path()
+    refit = stopout_for_leg(path)
+    assert refit["status"] == "refused"
+    assert fj._NONPOSITIVE_MEAN in refit["basis"]
+    assert refit["dd_now"] > 0.30
+    created = {"limit": 0.30, "field": "g1_door_values.threshold",
+               "basis": "b", "judged_on": "2026-09-22"}
+    so = fj.forward_stopout(refit, created, basis="frozen")
+    assert so["status"] == "measured" and so["room"] < 0
+    assert so["refit"]["status"] == "refused"            # the shadow is kept
+    j = fj.judge_one(_ev(has_profile=False, stopout=so), fj.StageState(), on=ON)
+    assert j.verdict.verdict == "retire"
+    assert j.events[0]["cause_ref"] == "stopout|g1_door_values.threshold|0.3"
+    # the as-built reading of the same leg holds, which is CL-199
+    old = fj.forward_stopout(refit, created, basis="refit")
+    assert not fj.stopout_breached(old) and old["needs_edge"]
+
+
+def test_cl199_the_ruled_floors_govern_every_basis():
+    refit = {"status": "unmeasured", "dd_now": 0.9, "n_informative": 12,
+             "n_steps": 40, "basis": "below floor"}
+    created = {"limit": 0.1, "field": "f", "basis": "b", "judged_on": None}
+    so = fj.forward_stopout(refit, created, basis="frozen")
+    assert so["status"] == "unmeasured" and not fj.stopout_breached(so)
+
+
+def test_cl199_a_refusal_with_no_creation_limit_asks_the_edge_check_and_only_absent_retires():
+    refit = {"status": "refused", "dd_now": 0.5, "basis":
+             "R-CL-16 calculator refused: DrawdownLimitMisuse: mean -0.000400 "
+             "is not positive: the quantile path never recovers"}
+    so = fj.forward_stopout(refit, None, basis="frozen")
+    assert so["needs_edge"] and so["limit_source"] == "forward_refit"
+    for state, verdict in ((fj.EDGE_UNDECIDED, "hold"), (fj.EDGE_PRESENT, "hold"),
+                           (fj.EDGE_ABSENT, "retire")):
+        s = dict(so, refusal_edge={"state": state, "basis": "planted"})
+        j = fj.judge_one(_ev(has_profile=False, stopout=s), fj.StageState(), on=ON)
+        assert j.verdict.verdict == verdict, state
+        assert "refusal routed to the edge check" in j.asked["stopout"]
+    s = dict(so, refusal_edge={"state": fj.EDGE_ABSENT, "basis": "planted"})
+    j = fj.judge_one(_ev(has_profile=False, stopout=s), fj.StageState(), on=ON)
+    assert j.events[0]["cause_ref"] == "stopout|refused-mean|edge-ABSENT"
+    # no answer supplied is UNDECIDED, never absent
+    assert not fj.stopout_breached(so)
+
+
+def test_cl199_a_refusal_for_another_reason_is_never_routed_as_a_dead_mean():
+    refit = {"status": "refused", "dd_now": 0.5,
+             "basis": "R-CL-16 calculator refused: DrawdownLimitMisuse: zero variance"}
+    so = fj.forward_stopout(refit, None, basis="frozen")
+    assert not so.get("needs_edge")
+    assert not fj.stopout_breached(dict(so, refusal_edge={"state": fj.EDGE_ABSENT}))
+
+
+def test_cl199_an_unknown_basis_is_misuse_and_the_default_is_the_measured_one():
+    with pytest.raises(fj.ForwardJudgeMisuse):
+        fj.forward_stopout({"status": "measured"}, None, basis="loose")
+    assert fj.STOPOUT_BASIS == "frozen"
+    assert "frozen" in fj.THRESHOLDS_IN_FORCE["stopout"]
+
+
+def test_cl199_run_cycle_retires_a_profileless_bleeding_leg_and_records_both_readings(
+        tmp_path, monkeypatch):
+    """End to end on the stores: a profile-less strategy (no F28 block, so
+    T-R7 and T-R14 are not askable) whose creation limit IS recorded, on a
+    path that bled — the re-fit refuses, the frozen limit retires, and the
+    verdict row carries both readings."""
+    from adaptive_apex.testing import forward_exposure
+    from adaptive_apex.testing.telemetry_store import read_shape
+    for d in ("tester", "forward", "loop_state"):
+        (tmp_path / "data" / d).mkdir(parents=True)
+    (tmp_path / "data" / "tester" / "registry.jsonl").write_text(
+        "\n".join(json.dumps({"strategy_id": s, "instrument": "I"})
+                  for s in ("S-X", "S-Y")) + "\n", encoding="utf-8")
+    (tmp_path / "data" / "loop_state" / "bg_passes.jsonl").write_text(
+        json.dumps({"strategy_id": "S-X", "run_on": "2026-09-22",
+                    "g1_door_values": {"drawdown_envelope": {"threshold": 0.30}}})
+        + "\n", encoding="utf-8")
+    path = _bleeding_path()
+    pts = [(f"2026-{1 + i // 28:02d}-{1 + i % 28:02d}", e) for i, e in enumerate(path)]
+    monkeypatch.setattr(forward_exposure, "bar_path", lambda rows, sid: pts)
+    asked = []
+    out = fj.run_cycle(tmp_path, on=ON,
+                       edge_check=lambda row: asked.append(row["strategy_id"])
+                       or {"state": fj.EDGE_UNDECIDED, "basis": "planted"})
+    assert out["events_written"] == ["retire|S-X|stopout|g1_door_values.threshold|0.3"]
+    # S-Y: same path, no creation limit -> the refusal asks the edge check, which holds
+    assert out["strategies"]["S-Y"]["verdict"] == "hold"
+    assert asked == ["S-Y"]
+    assert out["strategies"]["S-Y"]["stopout"]["needs_edge"] is True
+    v = {r["strategy_id"]: r for r in
+         read_shape(tmp_path / "data" / "tester" / "telemetry.jsonl", "verdict")}
+    sx = v["S-X"]["evidence"]["stopout"]
+    assert sx["limit_source"] == "g1_door_values.threshold"
+    assert sx["refit"]["status"] == "refused"
+    assert v["S-X"]["thresholds_in_force"]["judge"] == fj.JUDGE_VERSION
+
+
+# ----------------------- CL-199 units, aligned per the CL-172/CL-199 ruling
+
+def test_cl199_the_limit_is_compared_as_a_compounded_fraction():
+    """The closed form is a SUM of returns (a log loss): 1 - exp(-x) puts it
+    in the judge's unit; the bootstrap p95 is already a fraction."""
+    assert fj.compounded_limit(0.5, None) == pytest.approx(1 - math.exp(-0.5))
+    assert fj.compounded_limit(0.5, 0.45) == pytest.approx(0.45)   # 0.3935 < 0.45
+    assert fj.compounded_limit(0.9, 0.45) == pytest.approx(1 - math.exp(-0.9))
+    assert fj.compounded_limit(None, None) is None
+
+
+def test_cl199_a_closed_form_binding_door_is_converted_and_a_bootstrap_one_is_not():
+    rows = [
+        {"strategy_id": "S-CF", "run_on": "2026-10-03", "g1_retired_door_values":
+         {"drawdown_envelope": {"threshold": 0.60, "value": 0.40}}},
+        {"strategy_id": "S-BS", "run_on": "2026-09-22", "g1_door_values":
+         {"drawdown_envelope": {"threshold": 0.567, "value": 0.567}}},
+    ]
+    got = fj.creation_limits(rows)
+    assert got["S-CF"]["limit"] == pytest.approx(max(1 - math.exp(-0.60), 0.40))
+    assert "converted" in got["S-CF"]["units"]
+    assert got["S-BS"]["limit"] == 0.567
+    assert "bootstrap half binds" in got["S-BS"]["units"]
+
+
+def test_cl199_a_refit_whose_closed_form_binds_is_read_in_the_same_unit():
+    refit = {"status": "measured", "limit": 0.80, "room": 0.30, "dd_now": 0.50,
+             "binding_source": "closed_form", "closed_form_loss": 0.80,
+             "bootstrap_loss": 0.30, "basis": "b"}
+    so = fj.forward_stopout(refit, None, basis="refit")
+    assert so["limit"] == pytest.approx(round(1 - math.exp(-0.80), 6))   # 0.5507
+    assert so["room"] == pytest.approx(round(1 - math.exp(-0.80) - 0.50, 6))
+    assert so["refit"]["limit"] == 0.80          # the shadow keeps the raw figure
+
+
+def test_cl199_the_stopout_record_carries_both_halves_it_chose_between():
+    from adaptive_apex.testing.stopout_distance import stopout_for_leg
+    rng = random.Random(5)
+    eq, path = 1.0, [1.0]
+    for _ in range(220):
+        eq *= 1.0 + 0.002 + rng.gauss(0.0, 0.01)
+        path.append(eq)
+    so = stopout_for_leg(path)
+    assert so["status"] == "measured"
+    worse = max(so["closed_form_loss"], so["bootstrap_loss"])
+    assert so["limit"] == pytest.approx(worse, abs=1e-6)
+
+
+def test_cl199_the_stopout_basis_is_ruled_not_provisional():
+    """Hussain, "yes" — ledger addendum 665's dated note "CL-172 with CL-199,
+    per-strategy risk (RULED)": the frozen creation-time limit."""
+    import inspect
+    doc = inspect.getsource(fj)
+    assert fj.STOPOUT_BASIS == "frozen"
+    assert "CL-172 with" in doc and "RULED" in doc

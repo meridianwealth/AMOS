@@ -32,10 +32,23 @@ read as "judged and healthy" when it means "could not be asked":
   own words), execution delay is the simulator's constant, and no live
   regime-lag telemetry exists (`testing/forward_intake.py`). Empty is
   "unmeasured", never "in control".
-* **R-CL-16, the stop-out.** `testing/stopout_distance.stopout_for_leg` over
+* **R-CL-16, the stop-out.** ~~`testing/stopout_distance.stopout_for_leg` over
   the strategy's paper equity path, ONE point per bar
   (`testing/forward_exposure.bar_path`). Only a `measured` limit with
-  negative room is a breach; `unmeasured` and `refused` never are.
+  negative room is a breach; `unmeasured` and `refused` never are.~~
+  *(struck 2026-10-09, CL-199: the limit was re-fitted on the forward path it
+  judged, and the calculator refuses once that path's mean is not positive —
+  so the channel could not retire the dead edge it exists for; 0.000-0.003
+  of bleeding dead edges caught, `scripts/mc_cl172_retire_option.py`.)*
+  Now `forward_stopout`, under `STOPOUT_BASIS` (R-F50-4, below): the leg's
+  drawdown on its paper path, one point per bar, against the R-CL-16 limit
+  RECORDED AT CREATION on its pass row — the null Bailey & López de Prado
+  test, *"the expectations which granted him a capital allocation"*; where
+  no creation limit is recorded, the forward re-fit as before, and its
+  non-positive-mean refusal is routed to the edge check, never read as safe
+  (R4 clause (c)). The ruled floors (30 informative, 100 steps) gate every
+  reading. The re-fit is still computed and recorded on every row as a
+  shadow, so the two readings can be compared on live stores.
 * **T-R14, the discriminator.** Asked only when the router routed the
   strategy to decay with no dial crossed (`ROUTE_DECAY`) AND the strategy has
   an F28 profile. The edge check is INJECTED (`edge_check`), and its
@@ -79,6 +92,52 @@ Hussain's confirm), each stated where it acts:
   years"* — the observation is what would ever show a retirement wrong, and
   at T1 it costs no capital. A retired strategy is never reinstated: it may
   return *"only as a new spawn (R-CL-20)"*.
+* `R-F50-4` THE STOP-OUT'S LIMIT (2026-10-09, CL-199). ~~CL-172's open ruling
+  can flip it — `STOPOUT_BASIS` reverts it in one word.~~ *(struck 2026-10-09:
+  RULED by Hussain with CL-172, verbatim "yes" — the dated note "CL-172 with
+  CL-199, per-strategy risk (RULED)" under ledger addendum 665: the forward
+  stop-out reads each strategy's R-CL-16 limit FROZEN at creation, no longer
+  provisional; addendum 151's per-strategy rungs are retired by the same
+  ruling, which is CL-172's fold, not this module's.)* R-CL-16 rules the
+  limit *"recomputed with every running-score update"*; recomputing its
+  MOMENTS from the forward path removes the null the stop-out tests (Bailey &
+  López de Prado 2015, p.3: limits are generated from *"the statistics that
+  characterize his track record"* when capital is allocated, and a breach is
+  evidence *"the PM is not living up to the expectations which granted him a
+  capital allocation"*). Read here as: the LIMIT is the creation-time one; the
+  COMPARISON is recomputed at every update. Measured per leg
+  (`scripts/mc_cl199_forward_stopout.py`, 12 parts, two fresh seeds): the
+  frozen loss limit falsely retires 3.4-4.4% of real legs over five years
+  (inside the ruled 95%) and catches 0.398 of bleeding dead edges, against
+  0.000-0.003 as built. Its time leg (4 t*) and the two legs together exceed
+  the 5% size and are NOT adopted. Where no creation limit is recorded (every
+  pass before 2026-09-18 stored its doors as strings), the re-fit stands and
+  a refusal on a non-positive forward mean asks the edge check: ABSENT
+  retires under R-CL-16 (the calculator's own reason — *"the quantile path
+  never recovers"* — holds once a non-positive mean is ESTABLISHED, which the
+  edge check's anytime-valid bound does at alpha 0.05); UNDECIDED holds.
+  Measured: 0.000-0.0002 false, 0.034 caught — size-safe and weak, stated.
+  The judge's existing precedence (`judge_promotion`: the stop-out is *"the
+  one returns-side event that retires"*) is unchanged, so on a profiled
+  strategy a frozen breach retires before T-R14's edge question is asked at
+  the same drawdown; that precedence is named here, not newly chosen.
+  ~~RAISED, NOT SETTLED (R4 clause (a)): `dd_now` is a COMPOUNDED loss
+  fraction (`stopout_distance.current_drawdown`) and the limit is built
+  from a SUM of returns (`drawdown_limit.quantile_loss_path`) — two owners
+  reading one limit in different units. The measurement above is in these
+  units, i.e. of what the judge does; which units R-CL-16 means is its
+  owner's call (`research/R-CL199-forward-stopout.md` §5a).~~ *(struck
+  2026-10-09: the ruling above made the alignment engineering's, "owed ...
+  before it is relied on".)* THE UNITS, ALIGNED: the limit is compared as a
+  COMPOUNDED FRACTION OF EQUITY — the unit `dd_now` is in, the unit the
+  binding bootstrap half already reports (`monte_carlo._max_drawdown`: "Log
+  returns in, fraction out"), the book's L and the door record's own scale
+  ("fraction of equity"). The closed-form half is a SUM of the same inputs,
+  i.e. a LOG loss under `path_risk`'s own reading of them, so it is
+  converted by 1 - exp(-x) BEFORE the worse-of (`compounded_limit`).
+  Measured 2026-10-09: the bootstrap half binds on every development and
+  full-history cell and on 7 of 7 live pass rows, so the conversion moves
+  no limit in force today and the simulation's figures stand unchanged.
 
 DETERMINISM: no clock (the cycle day is a parameter), no randomness; the
 stop-out resampler is seeded by its own module.
@@ -87,6 +146,7 @@ stop-out resampler is seeded by its own module.
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -96,7 +156,7 @@ from adaptive_apex.research.forward_feedback import ROUTE_DECAY
 from adaptive_apex.testing.promotion_judge import (
     PrecisionResult, Verdict, discriminate_decay, judge_promotion)
 
-JUDGE_VERSION = "forward_judge v1 (F50, 2026-10-08)"
+JUDGE_VERSION = "forward_judge v2 (F50 CL-199, 2026-10-09)"
 
 #: The stage every admitted strategy holds until an event moves it (T-R15).
 DEFAULT_STAGE = "T1"
@@ -135,8 +195,147 @@ CUSUM_NOT_COMPUTABLE_AT_T1 = (
     "first real fills")
 
 
+#: R-F50-4 ~~(self-resolved, PROVISIONAL; CL-172's ruling can flip it)~~
+#: (RULED 2026-10-09 with CL-172, Hussain "yes", addendum 665's dated note):
+#: which R-CL-16 limit the forward stop-out reads. "frozen" — the creation-time
+#: limit on the pass row, the forward re-fit (with its refusal routed to the
+#: edge check) only where none is recorded; "refit" — the as-built reading,
+#: re-fitted on the forward path, its refusal routed to the edge check.
+#: R1 — BASIS: derived from data, `scripts/mc_cl199_forward_stopout.py`
+#: (criterion pre-registered, sha1 in its artefact folder): the pre-registered
+#: decision rule 2 names FROZEN_LOSS — size-safe, the highest catch.
+STOPOUT_BASIS = "frozen"
+STOPOUT_BASES = ("frozen", "refit")
+
+#: The calculator's refusal that means "no limit because the mean is not
+#: positive" — `drawdown_limit.quantile_loss_path`'s own words, matched so a
+#: refusal for another reason (zero variance, too few periods) is never
+#: routed as if the mean were the cause.
+_NONPOSITIVE_MEAN = "is not positive: the quantile path never"
+
+#: The fields a pass row records R-CL-16's creation-time limit in, newest
+#: writer first. `g1_retired_door_values` since the door's retirement
+#: (addendum 622; `scripts/loop_background.py` writes it); `g1_door_values`
+#: from 2026-09-21; the F28 dial records the bootstrap p95 HALF only
+#: (`creation_feedback.f28_block`: "the drawdown door's value"). Measured
+#: 2026-10-09 on `data/loop_state/bg_passes.jsonl`: on 7 of 7 rows recording
+#: both, the binding limit EQUALS the p95 (the bootstrap half binds), so the
+#: dial is read as the limit and labelled as the half it is.
+_LIMIT_FIELDS = (("g1_retired_door_values", "threshold",
+                  "the retired drawdown door's threshold: R-CL-16's binding limit"),
+                 ("g1_door_values", "threshold",
+                  "the drawdown door's threshold: R-CL-16's binding limit"),
+                 ("f28", "bad_luck_dial_drawdown",
+                  "the F28 bad-luck dial: R-CL-16's bootstrap p95 half, equal to "
+                  "the binding limit on 7 of 7 rows recording both"))
+
+
 class ForwardJudgeMisuse(Exception):
     """The judge was handed something it must not act on."""
+
+
+def compounded_limit(closed_form: Optional[float],
+                     bootstrap: Optional[float]) -> Optional[float]:
+    """R-CL-16's worse-of in ONE unit, a compounded fraction of equity: the
+    closed form (a sum of returns, a log loss) converted by 1 - exp(-x), the
+    bootstrap p95 (already a fraction) as it is, the deeper of the two."""
+    halves = []
+    if isinstance(closed_form, (int, float)) and closed_form > 0:
+        halves.append(1.0 - math.exp(-float(closed_form)))
+    if isinstance(bootstrap, (int, float)) and bootstrap > 0:
+        halves.append(float(bootstrap))
+    return max(halves) if halves else None
+
+
+def creation_limits(pass_rows: Sequence[Mapping]) -> Dict[str, dict]:
+    """Each strategy's R-CL-16 limit AS RECORDED AT CREATION, from its
+    EARLIEST pass row (the verdict of record, addendum 642). A strategy whose
+    row records none is ABSENT here — never rebuilt (the spec's documentation
+    contract: reconstruction after the fact is not a record)."""
+    out: Dict[str, dict] = {}
+    for r in pass_rows:
+        sid = r.get("strategy_id")
+        if not sid or sid in out:
+            continue
+        for block, key, basis in _LIMIT_FIELDS:
+            src = r.get(block) or {}
+            door = src.get("drawdown_envelope") or {}
+            val = door.get(key) if block != "f28" else src.get(key)
+            if isinstance(val, (int, float)) and 0.0 < float(val):
+                lim, units = float(val), "compounded fraction (bootstrap half binds)"
+                p95 = door.get("value") if block != "f28" else val
+                if (block != "f28" and isinstance(p95, (int, float))
+                        and float(val) > float(p95) + 1e-12):
+                    # the door's threshold exceeds its p95 value: the closed
+                    # form bound, recorded as a SUM — put it in the judge's unit
+                    lim = compounded_limit(float(val), float(p95))
+                    units = (f"compounded fraction (closed form {float(val):.4f} "
+                             f"converted by 1-exp(-x), worse-of with p95 "
+                             f"{float(p95):.4f})")
+                out[str(sid)] = {"limit": lim, "field": f"{block}.{key}",
+                                 "basis": basis, "units": units,
+                                 "judged_on": r.get("run_on")}
+                break
+    return out
+
+
+def forward_stopout(refit: Optional[Mapping], creation: Optional[Mapping], *,
+                    basis: str = None) -> dict:
+    """The stop-out reading the judge acts on, from the forward re-fit record
+    (`stopout_distance.stopout_for_leg`, which carries dd_now, the floors'
+    counts and the re-fit) and the creation-time limit. Pure.
+
+    Returns the re-fit's own shape (`status`, `limit`, `room`, `basis`) plus
+    `policy`, `limit_source`, `refit` (the re-fit, kept as a shadow) and,
+    for a non-positive-mean refusal, `needs_edge` — the caller asks the edge
+    check and puts its answer in `refusal_edge`."""
+    basis = basis or STOPOUT_BASIS
+    if basis not in STOPOUT_BASES:
+        raise ForwardJudgeMisuse(f"stop-out basis {basis!r}; only {STOPOUT_BASES}")
+    if not refit:
+        return {"status": "absent", "basis": "no equity path", "policy": basis,
+                "limit_source": None, "refit": None}
+    shadow = {k: refit.get(k) for k in ("status", "limit", "room", "basis")}
+    out = dict(refit)
+    out.update(policy=basis, refit=shadow, limit_source="forward_refit")
+    if refit.get("status") == "measured" and refit.get("binding_source") == "closed_form":
+        aligned = compounded_limit(refit.get("closed_form_loss"),
+                                   refit.get("bootstrap_loss"))
+        if aligned is not None:
+            dd = float(refit.get("dd_now") or 0.0)
+            out.update(limit=round(aligned, 6), room=round(aligned - dd, 6),
+                       units="compounded fraction (closed form converted)")
+    if refit.get("status") == "unmeasured":
+        return out                                  # the ruled floors govern every basis
+    if basis == "frozen" and creation:
+        lim = float(creation["limit"])
+        dd = float(refit.get("dd_now") or 0.0)
+        out.update(status="measured", limit=round(lim, 6), room=round(lim - dd, 6),
+                   limit_source=creation["field"],
+                   basis=(f"R-CL-16 limit {lim:.2%} recorded at creation "
+                          f"({creation['field']}, judged {creation.get('judged_on')}; "
+                          f"{creation['basis']}) against drawdown {dd:.2%} on "
+                          f"{refit.get('n_informative')} informative of "
+                          f"{refit.get('n_steps')} steps (R-F50-4, frozen)"))
+        return out
+    if refit.get("status") == "refused" and _NONPOSITIVE_MEAN in str(refit.get("basis", "")):
+        out["needs_edge"] = True
+        out["basis"] = (f"{refit.get('basis')} — R4 clause (c): a refusal is the "
+                        "ABSENCE of a limit, never safety; routed to the edge check "
+                        "(R-F50-4)" + ("" if creation else
+                                        "; no creation-time limit is recorded"))
+    return out
+
+
+def stopout_breached(so: Optional[Mapping]) -> bool:
+    """R-CL-16's breach: a measured limit with negative room, or a
+    non-positive-mean refusal whose edge check reads ABSENT (R-F50-4)."""
+    so = so or {}
+    if (so.get("status") == "measured" and isinstance(so.get("room"), (int, float))
+            and so["room"] < 0):
+        return True
+    return bool(so.get("needs_edge")
+                and (so.get("refusal_edge") or {}).get("state") == EDGE_ABSENT)
 
 
 # ------------------------------------------------------------ the record
@@ -237,11 +436,14 @@ def judge_one(ev: StrategyEvidence, state: StageState, *, on: str,
 
     # R-CL-16 — needs no profile.
     so = ev.stopout or {}
-    breached = (so.get("status") == "measured"
-                and isinstance(so.get("room"), (int, float))
-                and so["room"] < 0)
+    breached = stopout_breached(so)
     asked["stopout"] = (f"{so.get('status', 'absent')}: "
                         f"{str(so.get('basis', 'no equity path'))[:160]}")
+    if so.get("needs_edge"):
+        re_ = so.get("refusal_edge") or {"state": EDGE_UNDECIDED,
+                                         "basis": "no edge check supplied"}
+        asked["stopout"] += (f"; refusal routed to the edge check: "
+                             f"{re_.get('state')}: {str(re_.get('basis'))[:160]}")
 
     dials_crossed: List[str] = []
     decay_route = None
@@ -291,8 +493,13 @@ def judge_one(ev: StrategyEvidence, state: StageState, *, on: str,
 
     events: List[Mapping] = []
     if v.verdict == "retire":
-        cause = ("stopout|" + str(so.get("limit"))) if breached else \
-            str((decay_route or {}).get("cause_ref"))
+        if breached and so.get("needs_edge"):
+            cause = "stopout|refused-mean|edge-ABSENT"
+        elif breached:
+            cause = (f"stopout|{so.get('limit_source') or 'forward_refit'}|"
+                     f"{so.get('limit')}")
+        else:
+            cause = str((decay_route or {}).get("cause_ref"))
         events.append(_event("retire", sid, on, stage, "retired", cause, v))
     elif v.verdict == "demote":
         first = dial_lessons[0]["lesson_id"]
@@ -408,6 +615,7 @@ def run_cycle(repo, *, on: str,
     registry = _jsonl(repo / "data" / "tester" / "registry.jsonl")
     passes = _jsonl(repo / "data" / "loop_state" / "bg_passes.jsonl")
     profiles, _ = profiles_from_passes(passes)
+    created = creation_limits(passes)
     lessons, closed = _lessons_by_strategy(
         _jsonl(repo / "data" / "forward" / "lessons.jsonl"),
         _jsonl(repo / "data" / "forward" / "lesson_resolutions.jsonl"))
@@ -424,28 +632,34 @@ def run_cycle(repo, *, on: str,
         path = tuple(e for _, e in bar_path(t1_rows, sid))
         own = tuple(lessons.get(sid, ()))
         triggered = any(str(l.get("cause")) in DECAY_CAUSES for l in own)
-        edge = None
-        if triggered and sid in profiles:
+
+        def _ask_edge(row=row):
             if edge_check is None:
-                edge = {"state": EDGE_UNDECIDED,
-                        "basis": "T-R14's edge check is not wired"}
-            else:
-                try:
-                    edge = dict(edge_check(row))
-                except Exception as exc:          # noqa: BLE001
-                    edge = {"state": EDGE_UNDECIDED,
-                            "basis": f"edge check raised "
-                                     f"{type(exc).__name__}: {exc}"[:200]}
+                return {"state": EDGE_UNDECIDED,
+                        "basis": "the edge check is not wired"}
+            try:
+                return dict(edge_check(row))
+            except Exception as exc:              # noqa: BLE001
+                return {"state": EDGE_UNDECIDED,
+                        "basis": f"edge check raised "
+                                 f"{type(exc).__name__}: {exc}"[:200]}
+
+        edge = _ask_edge() if (triggered and sid in profiles) else None
+        so = forward_stopout(stopout_memo(sid, list(path)) if path else None,
+                             created.get(sid))
+        if so.get("needs_edge"):
+            so["refusal_edge"] = edge if edge is not None else _ask_edge()
         ev = StrategyEvidence(
             strategy_id=sid, has_profile=sid in profiles, open_lessons=own,
-            equity_path=path,
-            stopout=stopout_memo(sid, list(path)) if path else None,
-            edge=edge)
+            equity_path=path, stopout=so, edge=edge)
         j = judge_one(ev, states.get(sid, StageState()), on=on,
                       closed_lessons=closed)
         rec = j.as_record()
         if edge is not None:
             rec["edge_check"] = edge
+        rec["stopout"] = {k: so.get(k) for k in (
+            "status", "limit", "room", "dd_now", "limit_source", "policy",
+            "refit", "needs_edge", "refusal_edge") if so.get(k) is not None}
         out["strategies"][sid] = rec
         for e in j.events:
             if e["event_id"] not in seen:
@@ -493,8 +707,11 @@ THRESHOLDS_IN_FORCE = {
     "t_r7_dials": "each strategy's own F28 dials, recorded at creation "
                   "(router R-CL-12: first dial crossed names the cause)",
     "t_r7_cusum": CUSUM_UNRULED,
-    "stopout": "R-CL-16 limit via stopout_distance (measured only above the "
-               "ruled 30-informative-observation floor)",
+    "stopout": (f"R-F50-4 basis {STOPOUT_BASIS!r}: R-CL-16's limit recorded at "
+                "creation where the pass row carries one, else re-fitted on the "
+                "forward path with a non-positive-mean refusal routed to the edge "
+                "check (ABSENT retires); measured only above the ruled "
+                "30-informative / 100-step floors"),
     "t_r14": "forward_edge_check: anytime-valid upper bound below the "
              "registered-cost SESOI -> ABSENT; alpha 0.05 one-sided",
     "judge": JUDGE_VERSION,
@@ -555,7 +772,8 @@ def write_verdicts(path, records: Mapping[str, Mapping],
                       verdict=rec["verdict"],
                       channels_fired=rec["channels_fired"],
                       evidence={"asked": rec["asked"],
-                                "edge_check": rec.get("edge_check")},
+                                "edge_check": rec.get("edge_check"),
+                                "stopout": rec.get("stopout")},
                       thresholds_in_force=THRESHOLDS_IN_FORCE,
                       batch_id=batch_id, reason=rec["reason"],
                       supersedes=supersedes)

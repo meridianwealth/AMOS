@@ -73,7 +73,12 @@ def stopout_for_leg(equity: Sequence[float], *, seed: int = SEED,
     base = {"n_steps": len(rets), "n_informative": n_inf,
             "dd_now": round(dd, 6), "limit": None, "room": None,
             "binding_source": None, "bars_to_loss": None,
-            "tuw_limit_bars": None}
+            "tuw_limit_bars": None,
+            # the two halves the worse-of chose between, so a reader can put
+            # them in one unit (CL-199: the closed form is a SUM of returns,
+            # the bootstrap a compounded fraction) — reported, never acted on
+            # here
+            "closed_form_loss": None, "bootstrap_loss": None}
     if n_inf < min_informative:
         base.update({"status": "unmeasured",
                      "basis": (f"{n_inf} informative of {len(rets)} steps — "
@@ -103,6 +108,9 @@ def stopout_for_leg(equity: Sequence[float], *, seed: int = SEED,
                  "binding_source": lim.binding_source,
                  "bars_to_loss": int(lim.bars_to_loss),
                  "tuw_limit_bars": float(lim.time_under_water_limit_bars),
+                 "closed_form_loss": round(float(lim.closed_form_loss), 6),
+                 "bootstrap_loss": (None if lim.bootstrap_loss is None
+                                    else round(float(lim.bootstrap_loss), 6)),
                  "basis": (f"R-CL-16 limit {limit:.2%} ({lim.binding_source}, "
                            f"worse-of per R-CL-19; closed-form "
                            f"{lim.closed_form_loss:.2%}, bootstrap p95 "
