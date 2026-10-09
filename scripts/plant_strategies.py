@@ -185,7 +185,10 @@ def judge(seed, families, trap_leak):
     redirect_loop_paths(lb, scratch)
     lb.POOL = scratch / "kc4_pool.jsonl"      # never the estate's registry
     lb.STATE = scratch                          # never the estate's verdict stores
+    import tempfile
+    from adaptive_apex.research import write_fence
     out = PLANTS / f"verdicts_{seed}.jsonl"
+    leaks = 0
     done = set()
     if out.exists():
         for l in out.read_text(encoding="utf-8").splitlines():
@@ -217,6 +220,10 @@ def judge(seed, families, trap_leak):
                 nxt = fn(series, i, cand, pos); flips += (nxt != pos); pos = nxt; n += 1
             trips = (flips / n) if n else 0.0
             sid = f"S-PLANT-{code}-{fam[:6].upper()}{'-LEAK' if trap_leak else ''}"
+            # CL-85 (F22, 2026-10-09): the redirect above is a denylist BY
+            # NAME; the fence refuses and records ANY write outside the
+            # scratch, from any module, for the duration of the judge call.
+            write_fence.arm([scratch, tempfile.gettempdir()])
             try:
                 final, row = lb.judge_survivor(sid, fam, sym, series, labels, lb.DEFAULT_COST, trips, cand,
                                                END.isoformat(), set(), "planted control", interval="1d",
@@ -229,9 +236,23 @@ def judge(seed, families, trap_leak):
             except Exception as exc:   # noqa: BLE001 — a raise IS a verdict here
                 rec = {"symbol": sym, "family": fam, "trap": "leak" if trap_leak else "none",
                        "candidate": cand, "final": False, "judgement": f"RAISED {type(exc).__name__}: {str(exc)[:160]}"}
+            finally:
+                fence = write_fence.disarm()
+            rec["hermetic"] = fence["hermetic"]
+            if not fence["hermetic"]:
+                leaks += 1
+                rec["fence_refused"] = fence["refused"][:20]
+                rec["fence_unmediated"] = fence["unmediated"][:20]
+                print(f"  NOT HERMETIC: {len(fence['refused'])} write(s) refused, "
+                      f"{len(fence['unmediated'])} unmediated child(ren): "
+                      f"{(fence['refused'] or fence['unmediated'])[:2]}", flush=True)
             with out.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(rec, sort_keys=True) + "\n")
             print(f"{sym:16s} {fam:18s} {'LEAK ' if trap_leak else '     '}-> {'PASS' if rec['final'] else 'fail'} {rec['judgement']}", flush=True)
+    if leaks:
+        print(f"WRITE FENCE: {leaks} cell(s) NOT hermetic — their verdicts are marked "
+              "`hermetic: false` and this run exits 3 (CL-85)", flush=True)
+    return leaks
 
 
 def score(seed, artifact):
@@ -296,7 +317,8 @@ def main(argv=None) -> int:
     if a.phase == "generate":
         generate(a.seed)
     elif a.phase == "judge":
-        judge(a.seed, [f.strip() for f in a.families.split(",") if f.strip()], a.trap_leak)
+        if judge(a.seed, [f.strip() for f in a.families.split(",") if f.strip()], a.trap_leak):
+            return 3
     else:
         score(a.seed, a.artifact)
     return 0

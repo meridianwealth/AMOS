@@ -259,7 +259,10 @@ def judge(seed, level, families):
     redirect_loop_paths(lb, scratch)
     lb.POOL = scratch / "kc4_pool.jsonl"      # never the estate's registry
     lb.STATE = scratch                          # never the estate's verdict stores
+    import tempfile
+    from adaptive_apex.research import write_fence
     out = PLANTS / f"bucket_verdicts_{seed}_{level}.jsonl"
+    leaks = 0
     done = set()
     if out.exists():
         for l in out.read_text(encoding="utf-8").splitlines():
@@ -280,6 +283,9 @@ def judge(seed, level, families):
                 nxt = fn(series, i, cand, pos); flips += (nxt != pos); pos = nxt; n += 1
             trips = (flips / n) if n else 0.0
             sid = f"S-PLANT{level}-{code}-{fam[:6].upper()}"
+            # CL-85 (F22, 2026-10-09): refuse and record any write outside
+            # the scratch, from any module, for the duration of the judge call.
+            write_fence.arm([scratch, tempfile.gettempdir()])
             try:
                 final, row = lb.judge_survivor(sid, fam, sym, series, labels, lb.DEFAULT_COST, trips, cand,
                                                END.isoformat(), set(), "planted control (bucket replant)",
@@ -292,10 +298,21 @@ def judge(seed, level, families):
             except Exception as exc:   # noqa: BLE001 — a raise IS a verdict here
                 rec = {"symbol": sym, "family": fam, "level": level, "candidate": cand, "final": False,
                        "judgement": f"RAISED {type(exc).__name__}: {str(exc)[:160]}"}
+            finally:
+                fence = write_fence.disarm()
+            rec["hermetic"] = fence["hermetic"]
+            if not fence["hermetic"]:
+                leaks += 1
+                rec["fence_refused"] = fence["refused"][:20]
+                rec["fence_unmediated"] = fence["unmediated"][:20]
+                print(f"  NOT HERMETIC: {(fence['refused'] or fence['unmediated'])[:2]}", flush=True)
             with out.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(rec, sort_keys=True) + "\n")
             print(f"[{level}] {sym:16s} {fam:14s} -> {'PASS' if rec['final'] else 'fail'} {rec['judgement']}", flush=True)
     print(f"[{level}] judge phase complete: {len(symbols) * len(families)} cells on record", flush=True)
+    if leaks:
+        print(f"[{level}] WRITE FENCE: {leaks} cell(s) NOT hermetic (CL-85)", flush=True)
+    return leaks
 
 
 # ---------------------------------------------------------------- evaluate
@@ -663,7 +680,8 @@ def main(argv=None) -> int:
         generate(a.seed)
     elif a.phase == "judge":
         fams = [f.strip() for f in a.families.split(",") if f.strip()] if a.families else FAMILIES[a.level]
-        judge(a.seed, a.level, fams)
+        if judge(a.seed, a.level, fams):
+            return 3                    # CL-85: a non-hermetic cell is on record
     elif a.phase == "evaluate":
         evaluate(a.seed, a.plant_bucket_leak)
     else:
