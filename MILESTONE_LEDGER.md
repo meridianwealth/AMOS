@@ -80944,6 +80944,27 @@ verbatim:** *"yes"*. **So:** CL-11 is ruled; engineering owes the scoped `EFFECT
 scoping and the CL-41 route for stale feeds. Separate and not decided: the checklist's §E15a family list names 11
 while the hunt runs 16.
 
+*Dated note, 2026-10-12 (rulings sitting): CL-23 RULED - VRP and low volatility enter the known-knowns tier, carry is
+excluded with its reason.* Evidence: `scripts/mc_f04_rulings.py`, `artifacts/f04_rulings_2026-10-09/` (pre-registered
+before any fetch, committed 8ff2bdb; grade D). Put to him: of the eight published effects the KK tier lists, three
+can never spawn (VRP to a family with no convention, SPEC SILENT forever; low volatility only as a basket; carry only
+as a refused two-leg ratio), so the tier holding 50% of the budget is effectively five. Proposal: (1) VRP enters as a
+spot timing rule on an index, long only when the implied-minus-realised gap is wide, its first test a counted trial;
+(2) low volatility enters as a long-only ranking over Sharia-PASS instruments, no shorting; (3) carry is excluded and
+the reason recorded; (4) the 50% budget, the gates and the five running effects unchanged. Break test: P5, the
+Bollerslev-Tauchen-Zhou replication on SPY 1993-2026, h63 full sample t 3.86 (n 134), first half t 3.90, second half
+(from 2009-12-03) beta positive at t 0.095 - it passes D-P5 as pre-registered (beta > 0 in both halves) and the
+effect after 2009 is near zero, disclosed in the presentation; low volatility deliberately not re-measured (S098 and
+S154 already measured it); P6, carry on 11 USD pairs 1990-2026, spot leg -0.59% a year (t -0.61) time-series and
+-2.73% (t -1.57) cross-sectional, the interest leg 2.69% (t 22.4) carrying the whole premium, which addendum 137
+forbids monetising. Known gap: VRP's signal reads the VIX, an options-derived index, and whether a Sharia-screened
+system may read one as a signal is unruled, so VRP is admitted and HELD until that ruling. Presented first in full,
+then at his "one line" as: *"Let in VRP (held until the Sharia question is answered) and low-volatility (long-only,
+Sharia-passed), and keep carry out because its whole return is interest - yes?"* **Hussain, verbatim:** *"yes"*.
+**So:** CL-23 is ruled; engineering owes VRP's threshold convention (spawn held on the Sharia ruling) and a
+single-route or basket entry for low volatility; carry's exclusion stands with this note as its reason. Separate and
+not decided: whether an options-derived index (VIX, BTC DVOL) may be a signal - its own ruling.
+
 ## Addendum 666 — F20 `HEALTH-ESTATE`'s last row folded onto `L14 CR-CHECK-CAN-ANSWER` (CL-163): component 41 graded the T1→T2 GATE's outcomes as the promotion judge's verdicts on **all four lenses**, not one — `Q41.C1` and `Q41.G1` GREEN on **47 of 47** nights, `Q41.P1` AMBER **19 times** on the gate's holding count under the judge's name; the lenses now read the judge's own verdict ledger, stage record and T2 status together, **20 of 20 plants fire on their own clause, 0 false alarms on worlds the REAL writer produced, and the removed check catches 1 of 20**; building it found the writer's own defect, logged as CL-169, and a second check reading the OLDEST rows of two outgrown stores, logged and fixed as CL-170 — F20 has no open row (2026-10-09)
 
 **The gap (R3), named before the build.** The v10 master's component 41 (`amos_health_checker_v10.yaml`) asks of the promotion judge: *"Four verdicts by construction cases? Demote on one alarm; promote on full gate only?"*, *"Verdicts issued when evidence crosses lines (same day, measurement lane)?"*, *"Every verdict in the ledger with thresholds in force?"* and *"Verdict vindication (once matured)."* `adaptive_apex/health/monitors.py` wired every one of those lenses to `data/tester/t2_status.json`, the T1→T2 gate's outcomes: `WIRINGS[41]` was component 39's row. What the estate did in the gap's absence: it reported "N verdicts: states known, reasons written" over the gate's rows, so a judge that never ran and one that works read the same.
