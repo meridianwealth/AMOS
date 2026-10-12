@@ -969,6 +969,8 @@ CLUSTERS = (
         mechanism="the standing rule that `artifacts/` is append-only is enforced by no writer and watched by no nightly question, so a gate run replaces the record an addendum cites",
         rows=("205",),
         files=("adaptive_apex/governance/gate_report.py", "scripts/run_health_checker.py", "adaptive_apex/health/checkers/architecture.py"),
+        tier=2,
+        note="Two halves: a DETECTOR (a committed `artifacts/` file whose committed prefix changed, by the AppendOnlyMonitor's own classifier) and MIGRATION of the gates to `gate_report.write_report`. Measure the detector's false alarms on the counterfactual and health-benchmark folders, which write by design (`benchmark.py` EXTRA_DIRS), before arming it."),
     Cluster(
         key="F67-LIBRARY-RULE-FIDELITY",
         mechanism="a library rule whose coded behaviour is not the strategy its name and hypothesis state, or whose grid crosses a parameter the rule never reads",
@@ -977,8 +979,6 @@ CLUSTERS = (
         tier=3,
         note="opened by the CL-30 shape review 2026-10-12; no ruling needed (the rule's fidelity is engineering's, the family's admission stays ruled) DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: that cluster is the judge's validation set; this is the rule being judged, not the judge; F10-LOOP-COST-INPUT: that cluster is the cost input the loop charges; this fault involves no cost; F15-PREMIUM-AND-BUCKET-ROUTE: that cluster routes premium and bucket families; this is one rule's implementation and grid.",
     ),
-        tier=2,
-        note="Two halves: a DETECTOR (a committed `artifacts/` file whose committed prefix changed, by the AppendOnlyMonitor's own classifier) and MIGRATION of the gates to `gate_report.write_report`. Measure the detector's false alarms on the counterfactual and health-benchmark folders, which write by design (`benchmark.py` EXTRA_DIRS), before arming it."),
 )
 
 
