@@ -102,9 +102,16 @@ the counts and every other byte unchanged. The variants' resolution moves after 
   than convicting it; `regimes_examined` returns `()` for a blank, never "none".
 - **A reader treats a cell-local cluster as pool-wide.** The scope is IN the id for that
   reason. Whether effective N should be pool-wide is CL-07's question and is untouched here.
-- **ONC can never return one cluster** (`trial_clustering._base_clustering` tries k = 2 … n−1,
-  as published — López de Prado & Lewis 2019 §8.1). A grid that is truly one bet reads 2. This
-  is the estimator's property, recorded, not changed (E row below).
+- ~~**ONC can never return one cluster** (`trial_clustering._base_clustering` tries k = 2 … n−1,
+  as published — López de Prado & Lewis 2019 §8.1). A grid that is truly one bet reads 2.~~
+  *Struck 2026-10-12 (addendum 682): FALSE as written — the live judge wrote
+  `ONC:BG-S-BG-19619:1/1` on its first run under this code. Measured in the pre-registered
+  experiment below: exactly identical members read K = 1 (60 of 60 worlds — k-means finds one
+  distinct point, and one cluster is the right answer); a single bet with any noise reads
+  K = 2-6 and never 1 (105 of 120 at noise 0.05 and 0.3 read 2); at ρ ≈ 0.5 over 1,000 bars the
+  joint tail exceedances fall under R-CL-25's 60 and the clusterer reports the NOMINAL count.
+  Every departure is toward MORE effective trials — the harsher hurdle — and the judge floors K
+  at 2.* This is the estimator's property, recorded, not changed.
 - **The labeller's parameters were fitted on later data** and "FILTERED" leaks anyway (the
   literature's warning, Hamilton 1989). Checked: `runtime/regime_estimator.filtered_labels`
   fits nothing — its threshold is a quantile of volatilities observed strictly BEFORE each
@@ -156,7 +163,7 @@ Every quote below was read in the source's own text by this session's research a
 | A | WHO Trial Registration Data Set v1.3.1; ICMJE registration policy | registration records the condition studied and inclusion criteria; registrations whose fields *"contain uninformative information"* are inadequate | A trial row records the CONDITIONS ITS SAMPLE COVERED — the composition — and an a-priori bucket in a measurement field is uninformative |
 | B | López de Prado (2019), *J. Financial Data Science* 1(1) — AQR-hosted copy; author's firm (True Positive Technologies) sells research | p.4: for each cluster *"Strat Count … StartDt … EndDt … sqrt(V[SR_k]) … DSR"*; the selected trial's cluster highlighted for every k | Shapes: record membership per trial, not only the count |
 | B | Gençay (2026), arXiv 2608.27734 — unreviewed preprint | a look-ahead oracle passes the DSR | Shapes: the hindsight refusal must be structural; deflation will not catch it |
-| E | inference from ONC's search set k = 2 … N−1 | — | Pre-register: plant a single-factor grid through the estate's ONC; does it read K ≥ 2, and does that move any g2? |
+| E | ~~inference from ONC's search set k = 2 … N−1~~ RUN 2026-10-12 (addendum 682) | — | ~~Pre-register: plant a single-factor grid through the estate's ONC; does it read K ≥ 2, and does that move any g2?~~ Run: identical members K = 1 (60/60); noisy single bet K = 2-6, never 1; ρ ≈ 0.5 at 1,000 bars falls back to nominal. g2 cannot move: the judge deflates against max(K, 2) |
 | E | lower-tail vs Pearson correlation (no source read uses tail dependence for ONC) | — | Pre-register: K and V[SR_k] on both, same grids |
 | E | grid-local vs pool-wide scope (JFDS 2019 clustered *"every backtest … for this or similar investment mandates"*) | — | Belongs to CL-07, not here |
 
