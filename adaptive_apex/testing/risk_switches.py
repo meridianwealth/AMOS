@@ -27,6 +27,19 @@ strategies; Subrahmanyam 1994 (A) on halts amplifying panic; Carver
 Every trip writes the telemetry verdict ledger via the caller with the
 channel, the evidence and the thresholds in force — auditable per
 correction 2.
+
+*Dated note, 2026-10-12 (F02, CL-172 and CL-65 decision 1; ruled by Hussain
+2026-10-09, ledger addendum 665):* Tier 2's limit is NO LONGER "the R-CL-16
+ruled stop-out". ~~steps down as book drawdown crosses ½ (→ 0.5×) and ¾
+(→ 0.25×) of the R-CL-16 ruled stop-out~~ — the per-strategy half and quarter
+rungs are RETIRED (*"yes"*), and the rungs now step against the BOOK's loss
+limit L from the venue's high point, read from `config/capital_framework.yaml`
+by `testing/capital_framework.book_tier`, which calls `evaluate_risk_tier`
+below with `ruled_dd_limit=L`. Tier 3's target daily vol is likewise the
+framework's L / 2.165 / sqrt(252) (`book_circuit_breaker`), not a free input.
+The functions here are unchanged arithmetic; what changed is which limit a
+live caller passes. R-CL-16's stop-out retires a STRATEGY at the forward stage
+(`testing/forward_judge.py`, frozen at creation) and is not a de-risking rung.
 """
 
 from __future__ import annotations

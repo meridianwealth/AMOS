@@ -499,6 +499,12 @@ FAULT_CLASS: Dict[str, str] = {
     # a grid whose unused parameter repeats each distinct config, so the
     # family's trial count is doubled
     "CL-206": "K08",
+    # per-fill vs round-trip pairing in forward cost tests
+    "CL-208": "K05",
+    # budget floor from a constant beside the registry
+    "CL-209": "K05",
+    # one word, two quantities: T-R14 break-even vs ruled SESOI
+    "CL-210": "K05",
     # a cost block's round trip (one BUY leg) and T2's dial (both legs)
     # disagree by exactly 2x for one instrument
     "CL-207": "K05",

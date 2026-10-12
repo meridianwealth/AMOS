@@ -466,7 +466,12 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: read: it LOGGED CL-207 through the door and leaves it OPEN (+1), and
 #: disposes CL-06, 09, 14, 17, 152 and 198 (-6). MEASURED with build_index()
 #: and this file's own filter; the figures are in addendum 685.
-UNFOLDED_CL_BASELINE = 48   # LOWERED 2026-10-12 by the F10 fold (-5), measured
+#: ~~UNFOLDED_CL_BASELINE = 48~~   # LOWERED 2026-10-12 by the F10 fold (-5), measured
+#: RAISED 2026-10-12 by the F02 fold (L50 CR-CAPITAL-FRAMEWORK, addendum 686): -2
+#: folded (CL-65, CL-172), +3 logged through the door by the same fold (CL-208,
+#: CL-209, CL-210, cluster F68-FORWARD-COST-BASIS): net +1 on the value above,
+#: MEASURED by build_index() over the register this commit lands on.
+UNFOLDED_CL_BASELINE = 49   # RAISED 2026-10-12 by the F02 fold (net +1), measured
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
@@ -1106,6 +1111,8 @@ FOLDED_CL_IDS = frozenset({
     "201",    # L48 CR-HARNESS-HYGIENE — the emit counter cannot reset; only render_l mints it, after the gate (F22, logged and folded by the same act)
     "204",    # L48 CR-HARNESS-HYGIENE — a gate run writes scratch; a record is created exclusively, never replaced (F22, logged by F06)
     "205",    # L49 CR-ARTIFACT-RECORDS — every commit and the working tree read for a committed record losing a word; a gate re-run never replaces its record (F66)
+    "65",     # L50 CR-CAPITAL-FRAMEWORK — addendum 665's CL-65 decisions wired: L from one dated config, the SESOI a label, forward costs all-in at the deployed size (F02)
+    "172",    # L50 CR-CAPITAL-FRAMEWORK — the per-strategy rungs retired; the BOOK ladder steps against L from each venue's high point (F02)
     "196",    # DONE — the rulings sitting reads a ledger RULINGS paragraph clause by clause (F35, addendum 676)
     "06",     # L51 CR-COST-INPUT — a pass T2 cannot price records its registration need at creation (F10)
     "09",     # L51 CR-COST-INPUT — volume_spike's position is an exposure; cost per trip, not per bar (F10)

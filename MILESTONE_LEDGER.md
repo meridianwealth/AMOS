@@ -81944,3 +81944,73 @@ RULINGS: none asked. Three SELF-RESOLVED, provisional until Hussain's confirm (d
 FILES: `adaptive_apex/research/cell_cost.py` (new), `scripts/loop_background.py`, `scripts/run_specifications.py`, `adaptive_apex/execution/venue_fee_measure.py`, `adaptive_apex/alerts/rules.py`, `scripts/mc_f10_cost_input.py` (new), `artifacts/f10_cost_input_2026-10-12/result.json` (new), `research/R-F10-loop-cost-input.md` (new), `research/F10-literature-leg.md` (new), `tests/test_cell_cost.py`, `tests/test_volume_spike_exposure.py`, `tests/test_venue_fee_drift_join.py` (new), `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-207 via the door), `CLAUDE.md` (one pointer), vault `05-build/open-items.md` (row L51; CL-06, -09, -17, -198 Status; the CL-207 row the door wrote), `MILESTONE_LEDGER.md` (this addendum)
 
 *Dated note 2026-10-12, same session (eb33a9) — evidence, the suite and the ratchet, before commit.* **Evidence:** `evidence@4b0b5af7b80d` (F58 / CL-167's snapshot, taken at this addendum). The store this addendum names for registration needs, `bg_cost_registration_needs.jsonl` under `data/loop_state/`, does **not exist yet**: it is written on the first creation pass T2 cannot price, so the snapshot holds no copy of it, and that is an absence, never a zero. **Suite:** before any edit of mine, **8,354 collected (+1 deselected), 8,332 passed, 8 skipped, 14 failed**; final, with this addendum appended, **8,454 collected (+1 deselected, run serially: 3 passed), 8,432 passed, 8 skipped, 14 failed**. The +100 collected are this fold's 37 tests and peers' commits. Of the 14: none is this fold's. Two baseline reds cleared (the newest-addendum citation, now 685 and verified; `test_emit_seq`). One new red is `a1`'s in-flight F58 act (`test_f58_live_stores`). Three are `test_one_register` reading a disk copy of that file that is BEHIND HEAD while peers' HEAD-plus-mine blobs land. **Proved, not argued:** in a throwaway worktree of HEAD 3e5d59b plus exactly this commit's content, with the register read from the vault blob, the register and fault tests fail on exactly the same tests as pure HEAD plus pure vault HEAD, less one — `test_the_fault_log_parses_as_an_issuance_site`, which reads a gap at CL-207 on pure HEAD and passes with this commit. **Ratchet, MEASURED** with `build_index()` and `tests/test_one_register.py`'s own filter, twice, identical, on disk and on the vault blob: **206 active CL issuances, 157 disposed, 49 without** (max id 210), CL-207 among the 49. The literal moves by this fold's own -5 as a delta to what HEAD read (53 -> 48); the remaining +1 is the F02 fold's (CL-208/209/210 logged, CL-65/172 folded), banked by that session, which reads 49.
+
+## Addendum 686 — F02 `GATES-THAT-CANNOT-FAIL`'s last two rows folded as `L50 CR-CAPITAL-FRAMEWORK` (CL-65, CL-172): addendum 665's three CL-65 decisions and the CL-172 retirement were ruled and **read by nothing** — L now comes from one dated configuration, the book ladder steps against it from each venue's high point, the SESOI is a per-strategy label read by no gate, and every forward cost is all-in at the deployed size; **0 of 15 T2 states moved**, and the break-test found the ruled rungs ALONE breach L in 0.7-4.7% of simulated paths where the tested melt holds (2026-10-12)
+
+**Asked:** Hussain, verbatim in session: "Take cluster F02-GATES-THAT-CANNOT-FAIL." — with the method: graded research first, primary sources and one source arguing the other way, reconcile code / vault / research, break-test and simulate a better proposal before adopting, solve any rulings needed with research, one cluster only.
+
+**The record:** research note `research/R-F02-gates-wiring.md` (gaps, graded sources with the Agreement line, measurements, the simulation table, the six readings, contradictions); gate `scripts/mc_f02_wiring.py`, record `artifacts/mc_f02_wiring.json`; tests `tests/test_f02_wiring.py` (18).
+
+### 1. STATION 1 — what the rows said, and what was true
+
+- **Both open rows were already RULED** (addendum 665): CL-65's three decisions ("C", £10,000 a venue, L = 30%; the SESOI; the forward cost basis) and CL-172's ("yes": the per-strategy rungs retired, the forward stop frozen at creation). No ruling was owed. What was owed was the wiring, and the ledger said so: *"the build that wires these limits (no live path reads them today), routed as a register row"* — no register row had been opened.
+- **Measured, before the build:** the one live sizing path, `scripts/t2_live_run.py`, read "capital_gbp=1000.0" and "ruled_dd_limit=0.30"; no book-level drawdown existed on any live path; `scripts/mc_cl65_sesoi_v2.py` says it is "read by nothing"; `adaptive_apex/governance/hypothesis_registry.py` says "every result carries confirmatory weight by omission"; T2 (c)/(d) and T-R14 read the RATE dial at the £25 pilot.
+- **The retired rungs have no live caller** (`evaluate_risk_tier` is reached only from research and sims). The retirement's stated protection, the book ladder, did not exist at all.
+- **A second per-strategy mechanism exists that the ruling did not name:** addendum 151's layer-2 Grossman-Zhou melt, live in `adaptive_apex/testing/budget_estimator.py`. CL-172's evidence never measured it — `research/R-RISKFIT-per-strategy-throttles.md` says "not re-read". Kept; see R-F02-2.
+- **CL-202's units contradiction** (drawdown limit as a sum vs a compounded fraction), which addendum 665 owed "before it is relied on", is F64's own cluster and was not touched.
+
+### 2. RULINGS — station 4
+
+No open ticket (`tools/rulings_tickets.py`: none). No ruling asked. Six readings self-resolved under the delegation of 2026-10-01 (addendum 477), each PROVISIONAL until Hussain's word and each revertible in one constant:
+1. **R-F02-1** — the book ladder is the BANDED Grossman-Zhou melt (`BOOK_LADDER_FORM` "banded", `BOOK_BAND` 0.10), never above a ruled rung. The break-test that earned the ratification ran "m = np.minimum(gz, tier2(frac))" (`scripts/mc_portfolio_risk_thresholds.py`), which is the melt; the band keeps its breach rate and changes exposure 5-8 times a year instead of about 249.
+2. **R-F02-2** — addendum 151's per-strategy melt is KEPT, its experiment pre-registered (E).
+3. **R-F02-3** — the SESOI carries R-ECON-1 as ratified, the 25 bps floor included, with the 4x-only figure beside it as a sensitivity; the floor's own ruling stays owed (addendum 665).
+4. **R-F02-4** — the label is two fields (`pre_registered`, `power_at_sesoi`) and §18's merge of them; it applies to existing strategies, a demotion in the open.
+5. **R-F02-5** — the evidence-shrunk Kelly (capped at c(L)) and the framework's deployed size times the book multiplier combine by MIN.
+6. **R-F02-6** — the deployed size is the RISK-ONLY framework size (the ratified SESOI's own non-circular rule); the economic size rides beside it.
+And one bitemporal rule, not a reading: before the framework's first `effective_from` the pre-framework basis is in force; a version in force that leaves a venue blank HALTS (`CapitalFrameworkBlank`).
+
+### 3. RESEARCH — graded (the note's §2)
+
+A: Grossman & Zhou 1993 (the constraint is on total wealth against its running maximum); Kaminski & Lo 2014 (AGAINST per-strategy stops: "the stopping premium is always negative" under a random walk); Goldberg & Mahmoud 2017; Clare et al. 2013; Thorp 2006 and Busseti, Ryu & Boyd 2016 (c(L) = 0.2128 reproduced; AGAINST reading it as a high-water-mark bound); MacLean, Thorp & Ziemba 2010; Magdon-Ismail et al. 2004 with Broadie, Glasserman & Kou 1997 (2.165 is the right DAILY quantile: 1.2533 − 2×0.5826/√252 = 1.180 vs 1.178 simulated); Rej, Seager & Bouchaud 2018 (AGAINST trusting it under fat tails); Lakens 2014/2017/2018; Wagenmakers et al. 2012; Nosek et al. 2018; Szollosi et al. 2020 and Rubin 2020 (AGAINST labels as quality); Harvey, Liu & Zhu 2016; Harvey & Liu 2015; Almgren & Chriss 2001; Novy-Marx & Velikov 2016; Korajczyk & Sadka 2004. B: Carver 2015 (sells books); Frazzini, Israel & Moskowitz 2018 (AQR sells the funds measured). C: an ITG vendor note, leaning on nothing. CITED AND NOT QUOTED, shaping nothing: Cvitanić & Karatzas 1995, Baker & McHale 2013, Kerr 1998, Kyle & Obizhaeva 2016.
+
+### 4. WHAT WAS BUILT
+
+| file | what |
+|---|---|
+| `config/capital_framework.yaml` | the ONE dated configuration: versions append-only, L and C per venue, the ruling cited; supersedes `config/slot_envelope.yaml`'s 0.02 (that file, Hussain's T-R18 input, is untouched) |
+| `adaptive_apex/testing/capital_framework.py` | `limits_for` (every threshold from L, blank halts), `book_tier` (the banded book ladder on `risk_switches.evaluate_risk_tier`'s rungs), `book_circuit_breaker`, `size_book` (ERC, vol budget, gap budget, gross ≤ 1, R-ECON-1 at the deployed size, read from its owner), `instrument_risk` (with a stated seam guard) |
+| `adaptive_apex/testing/venue_book.py` | the venue's drawdown from its high point through `runtime/capital_state.py`; four refusals, each UNMEASURED and named |
+| `adaptive_apex/testing/framework_deployment.py` | `deploy` (risk-only and economic sizes, the dial AT the deployed size) and `restate` |
+| `adaptive_apex/research/sesoi.py` | the ratified formula, power at the SESOI with Bonferroni, the two-field label; `gates` the literal False |
+| `scripts/t2_live_run.py` | framework capital and Kelly cap into the budget; T2 (c)/(d) on the all-in deployed dial with restated fills; `framework`, `deployment` and `sesoi` on the status |
+| `adaptive_apex/research/forward_edge_check.py` | T-R14's break-even all-in at the deployed size, read from this cycle's T2 status |
+| `adaptive_apex/testing/forward_intake.py` | T-R7's observed cost restated at the deployed size on rows dated after the framework took effect |
+| `adaptive_apex/testing/budget_estimator.py` | `kelly_cap`, `framework_notional_gbp`, `book_multiplier`: additive, None keeps every caller as it was |
+| `adaptive_apex/testing/risk_switches.py` | a dated note: Tier 2's limit is L, struck "of the R-CL-16 ruled stop-out" |
+
+### 5. WHAT EACH DOES THAT ITS CHECK DOES NOT REQUIRE (R3)
+
+The framework SIZES each venue's book (no check asked for a size), so every ruled throttle has its input; the venue book reads both baselines (grant and inception) so a re-grant cannot launder a drawdown; the SESOI record PLANS the evidence each strategy needs (years to 80% power), which is the second half of the ruling and gates nothing.
+
+### 6. MEASURED AND SIMULATED
+
+- **Gate** `scripts/mc_f02_wiring.py`: GREEN, 21 plants RED, every twin GREEN, two runs one digest. Book Monte Carlo at the framework's own vol budget, 2,000 three-year paths a world: P(maxDD > L) none / rungs / melt / banded — dead 0.593 / 0.047 / 0.000 / 0.000; null 0.293 / 0.007 / 0 / 0; t(3) tails 0.265 / 0.012 / 0.002 / 0.002; realised vol 1.25× 0.477 / 0.044 / 0 / 0.
+- **Three of the gate's own claims were false and found by running it:** P(maxDD > L) = 0 (a daily mark lets a t(3) day overshoot; the framework's claim is ≤ δ); a fixed seed equal to the fresh one; and an intake test that could pass with no rows.
+- **Live**: both venue books UNMEASURED (the fill capture's newest row is 2026-08-28, IBKR has none, the capture runs in no loop); 7 IBKR strategies sized risk-only, 5 registry-ABSENT, MXNZAR's two refused by the seam guard (the cache's x1000 break; CL-40 VOID); every SESOI label EXPLORATORY (power 0.7-12.9%); the shipped SESOI reproduces 128 of 128 ratified rows exactly; **0 of 15 T2 states moved**.
+- **Defects of this build found by running it:** a missing F28 capture read as gross 0 (now UNMEASURED); unpriceable strategies absorbing book capital (now excluded, as the ratified run did); attributed fills carry their economics only in a sentence (now a refusal, never parsed); weights rounded up past the gap budget (now rounded down).
+
+### 7. LIMITS, STATED
+
+The book ladder acts on nothing until a venue's fills are captured daily — today it reads UNMEASURED and no order is sized by it (the pilot path and the T-R6 ramp stand as ruled). The seam guard refuses 67 of 1,332 cached series (5.0%), mostly small crypto with genuine tenfold days: it fails closed. Decision 3's restated fee cancels inside containment, so T2 never tests the fee itself, and containment compares a per-fill shortfall with a round-trip dial (CL-208). c(L) bounds the fall from the start, not from the high: the ladder is what bounds the high-water-mark loss. §18's "cannot promote an edge through section 19" contradicts "never a pass mark" (R4 clause (a)): nothing reads the label, and the contradiction is §51's to resolve. Opportunity cost of unfilled orders and top-of-book depth are outside "all-in".
+
+### 8. FAULTS LOGGED THROUGH THE DOOR (the three leads addendum 665 owed it)
+
+CL-208 (per-fill vs round-trip pairing in T2 containment and T-R7), CL-209 (`cost_floor_gbp` beside the registry), CL-210 ("SESOI" names T-R14's break-even and the ruled label) — all K05, new cluster F68-FORWARD-COST-BASIS. A unit fix changes a CHECK, so each is its own act under R3.
+
+### 9. CROSS-SESSION
+
+Two of this fold's lines travelled early in -eb's `b57b2ce` (the `CL_DISPOSITION` entries "65" and "172"); -eb records it under addendum 684. Vault rows: `4b691ab`, HEAD-plus-mine (the F10 session's CL-207 and L51 do not travel). The ratchet goes 53 → 54 as a HEAD-plus-mine blob (net +1: two folded, three logged).
+
+RULINGS: none asked. Six self-resolved PROVISIONAL (§2: R-F02-1 the banded book ladder; R-F02-2 the per-strategy melt kept, experiment pre-registered; R-F02-3 the SESOI's 25 bps floor as ratified; R-F02-4 the two-field label; R-F02-5 sizing by MIN; R-F02-6 the risk-only deployed size). Owner contradiction raised, not resolved: §18's promotion clause vs "never a pass mark".
+FILES: `config/capital_framework.yaml`, `adaptive_apex/testing/capital_framework.py`, `adaptive_apex/testing/venue_book.py`, `adaptive_apex/testing/framework_deployment.py`, `adaptive_apex/research/sesoi.py`, `adaptive_apex/testing/budget_estimator.py`, `adaptive_apex/testing/risk_switches.py`, `adaptive_apex/testing/forward_intake.py`, `adaptive_apex/research/forward_edge_check.py`, `scripts/t2_live_run.py`, `scripts/mc_f02_wiring.py`, `artifacts/mc_f02_wiring.json`, `tests/test_f02_wiring.py`, `research/R-F02-gates-wiring.md`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `tests/test_one_register.py`

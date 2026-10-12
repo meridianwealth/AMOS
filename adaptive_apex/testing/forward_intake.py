@@ -116,7 +116,10 @@ def _cost_and_delay(trades: Sequence[Mapping]) -> Tuple[Optional[float],
 def derive_intake_rows(*, period_rows: Sequence[Mapping],
                        trade_rows: Sequence[Mapping],
                        state_rows: Sequence[Mapping],
-                       existing_ids: set) -> Tuple[List[dict], dict]:
+                       existing_ids: set,
+                       restatement_bps: Optional[Mapping[str, float]] = None,
+                       framework_from: Optional[str] = None
+                       ) -> Tuple[List[dict], dict]:
     """The rows to append, and the report of what was not emitted and why."""
     trends = member_trends(period_rows)
     scores = latest_declared_scores(period_rows)
@@ -146,6 +149,27 @@ def derive_intake_rows(*, period_rows: Sequence[Mapping],
         trades = [t for t in trade_rows if t.get("strategy_id") == sid
                   and str(t.get("decided_on", "")) <= end]
         cost, delay, n_fills = _cost_and_delay(trades)
+        # F02 (2026-10-12, CL-65 decision 3, addendum 665): T-R7's cost
+        # channel is judged ALL-IN at the deployed size — each fill restated
+        # by the deployed size's per-side flat and impact terms
+        # (`testing/framework_deployment.restate`'s rule). Applied to a row
+        # dated on or after the framework took effect; an earlier row keeps
+        # the basis in force then. No deployment for the strategy = the cost
+        # is UNMEASURED for this row, never the unrestated paper rate.
+        restated_basis = None
+        if (cost is not None and framework_from is not None
+                and end >= framework_from):
+            add = (restatement_bps or {}).get(sid)
+            if add is None:
+                cost = None
+                restated_basis = ("UNMEASURED: no deployed-size cost for this "
+                                  "strategy (decision 3 judges all-in at the "
+                                  "deployed size)")
+            else:
+                cost = cost + float(add)
+                restated_basis = (f"paper rate + {float(add):.4f}bps per fill, "
+                                  "the deployed size's flat and impact share "
+                                  "(addendum 665, decision 3)")
         eq = [r["equity"] for r in state_rows
               if (r.get("strategy_id") == sid
                   or str(r.get("strategy_id", "")).startswith(sid + "|"))
@@ -163,10 +187,11 @@ def derive_intake_rows(*, period_rows: Sequence[Mapping],
             "running_score_fell": bool(tr.fell),
             "source": SOURCE,
             "basis": {
-                "cost": (f"mean explicit + implicit shortfall over {n_fills} "
+                "cost": (restated_basis or (
+                         f"mean explicit + implicit shortfall over {n_fills} "
                          "filled paper trade(s), the sum "
                          "t2_live_run._paper_fills_bps uses"
-                         if cost is not None else "no filled paper trades"),
+                         if cost is not None else "no filled paper trades")),
                 "parameter_drift": ("0.0 by construction: T0 froze the "
                                     "params; the paper twin never re-fits"),
                 "regime_lag": "no live regime-lag telemetry exists",
@@ -198,6 +223,29 @@ def _jsonl(path) -> List[dict]:
     return rows
 
 
+def _deployed_restatement(repo: Path) -> Tuple[Dict[str, float], Optional[str]]:
+    """Per strategy, the per-fill restatement the T2 station wrote this cycle
+    (data/tester/t2_status.json `deployment.dial_at_deployed`), and the first
+    day any capital-framework version took effect (None if none ever has)."""
+    from adaptive_apex.testing.capital_framework import (
+        CapitalFrameworkMisuse, _load_versions)
+    try:
+        first = min(str(v["effective_from"]) for v in _load_versions())
+    except CapitalFrameworkMisuse:     # a blank framework restates nothing
+        first = None
+    p = repo / "data" / "tester" / "t2_status.json"
+    out: Dict[str, float] = {}
+    try:
+        st = json.loads(p.read_text(encoding="utf-8")).get("status") or {}
+    except (OSError, ValueError):
+        st = {}
+    for sid, row in st.items():
+        d = ((row or {}).get("deployment") or {}).get("dial_at_deployed") or {}
+        if d.get("per_fill_restatement_bps") is not None:
+            out[sid] = float(d["per_fill_restatement_bps"])
+    return out, first
+
+
 def sync(repo, *, intake_path=None) -> dict:
     """Append this cycle's rows to the intake file. Returns the report."""
     repo = Path(repo)
@@ -207,8 +255,11 @@ def sync(repo, *, intake_path=None) -> dict:
     trades = [r for r in tel if r.get("shape") == "trade"]
     state = _jsonl(repo / "data" / "tester" / "t1_state.jsonl")
     existing = {r.get("telemetry_id") for r in _jsonl(intake)}
+    restate, framework_from = _deployed_restatement(repo)
     rows, report = derive_intake_rows(period_rows=periods, trade_rows=trades,
-                                      state_rows=state, existing_ids=existing)
+                                      state_rows=state, existing_ids=existing,
+                                      restatement_bps=restate,
+                                      framework_from=framework_from)
     if rows:
         intake.parent.mkdir(parents=True, exist_ok=True)
         with intake.open("a", encoding="utf-8") as fh:

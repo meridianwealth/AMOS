@@ -324,16 +324,26 @@ def verdict_dates(pass_rows: Sequence[Mapping],
 def edge_check_from_stores(repo, *, on: str) -> Callable[[Mapping], dict]:
     """The injected T-R14 check for `testing/forward_judge.run_cycle`."""
     from adaptive_apex.research.held_book import load_research_series
-    from adaptive_apex.testing.cost_dial import CostDial, resolve_cost_dial
     repo = Path(repo)
     frozen = {r["strategy_id"]: r for r in
               _jsonl(repo / "data" / "tester" / "t0_frozen.jsonl")}
     vdates = verdict_dates(
         _jsonl(repo / "data" / "loop_state" / "bg_passes.jsonl"),
         _jsonl(repo / "data" / "loop_state" / "bg_failures.jsonl"))
-    env_path = repo / "data" / "tester" / "t2_envelope_v1.json"
-    notional = (float(json.loads(env_path.read_text(encoding="utf-8"))
-                      ["pilot_notional_gbp"]) if env_path.exists() else None)
+    # F02 (2026-10-12, CL-65 decision 3, addendum 665 — *"yes"*): T-R14's
+    # break-even is the ALL-IN round trip at the size the framework deploys
+    # the strategy, read from the deployment the T2 station wrote this cycle
+    # (`testing/framework_deployment.py` via scripts/t2_live_run.py, which
+    # `scripts/loop_tester.py` runs before the forward judge). It was the
+    # RATE at the GBP 25 pilot, read as USD; "the £25 pilot cost is a label
+    # that never decides". No deployment for a strategy = no cost = no SESOI,
+    # so the check cannot read ABSENT on it — never the pilot rate instead.
+    st_path = repo / "data" / "tester" / "t2_status.json"
+    try:
+        _status = (json.loads(st_path.read_text(encoding="utf-8")).get("status")
+                   or {}) if st_path.exists() else {}
+    except (json.JSONDecodeError, OSError):
+        _status = {}
     cache = repo / "data" / "cache"
 
     def _check(row: Mapping) -> dict:
@@ -347,16 +357,17 @@ def edge_check_from_stores(repo, *, on: str) -> Callable[[Mapping], dict]:
         if not vd:
             return {"state": UNDECIDED, "basis": "no verdict-of-record day"}
         rs = load_research_series(str(inst), cache)
-        rt = None
-        if notional:
-            px = rs.rows[-1][1] if rs.rows else None
-            dial = resolve_cost_dial(instrument=str(inst), on=on,
-                                     notional_usd=notional, strategy_id=sid,
-                                     share_price_usd=px)
-            if isinstance(dial, CostDial):
-                rt = dial.dial_bps
+        dep = (_status.get(sid) or {}).get("deployment") or {}
+        rt = (dep.get("dial_at_deployed") or {}).get("all_in_round_trip_bps")
         out = check(family=fz["family"], params=fz.get("params", {}),
                     series=rs.rows, verdict_on=vd, round_trip_bps=rt)
+        out["cost_basis"] = (
+            f"all-in round trip {rt:.2f}bps at the deployed GBP "
+            f"{dep.get('deployed_gbp')} (addendum 665, decision 3)"
+            if rt is not None else
+            "no deployed-size cost for this strategy ("
+            + str(dep.get("why") or "no deployment row") [:120]
+            + "): no SESOI, so ABSENT cannot be read")
         out["series_symbol"] = rs.symbol
         out["series_declared"] = rs.declared
         return out

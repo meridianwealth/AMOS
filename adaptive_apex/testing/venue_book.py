@@ -1,0 +1,207 @@
+"""The venue book — how far below its high point each venue's capital is.
+
+THE GAP THIS CLOSES (F02, CL-172 with CL-65 decision 1; 2026-10-12)
+--------------------------------------------------------------------
+CL-172's ruling retired the per-strategy rungs because *"the book ladder from
+L = 30% ... protects capital"* (addendum 665). A book ladder needs a BOOK
+drawdown, and measured 2026-10-12 none was computed on any live path:
+`runtime/capital_state.py` holds the right structure (two peaks, the
+laundering defence) and is fed only by a scenario harness; the one book-wide
+figure, `reporting/l_emitter._paper_dd_now`, is an equal-weight mean of PAPER
+twins across all venues, a display string.
+
+WHAT THE BOOK IS (R1, chosen a priori and stated)
+--------------------------------------------------
+The ruling bounds the loss *"on each venue's £10,000 from its high point"*.
+So the book is the RULED BANKROLL plus the P&L of every fill on that venue
+executed on or after the framework's `effective_from` (the grant): before the
+grant there was no framework to bound. Unattributed fills count — they are
+the account's money whoever placed them, and the ruling bounds the account,
+not a strategy. Fills are read from the venue capture's HOLDING file
+(`scripts/capture_venue_telemetry.py` -> data/forward/fills_unattributed.jsonl),
+the one store that carries a fill's economics as fields. An ATTRIBUTED fill
+goes to data/forward/telemetry.jsonl as a `kind: REAL` row whose venue, side,
+quantity and price live only in a `source` SENTENCE
+(`connectors/venue_telemetry.fill_to_telemetry_row`) — and the paper intake
+writes `kind: REAL` rows to the same file — so an attributed fill on the
+venue is a FOURTH refusal below, never parsed out of prose. None exists today.
+
+THE CURVE: equity is re-marked at every fill, each open position at the last
+fill price of its own symbol, then once at `as_of` at the caller's marks. The
+peak is the max over that curve, fed through `CapitalState` so both baselines
+(grant, inception) travel on the reading.
+
+THE THREE REFUSALS — each a different fact, none ever read as zero
+-------------------------------------------------------------------
+* the capture does not COVER `as_of` (its newest `captured_on` is earlier):
+  fills may exist that no store holds, so no drawdown can be stated;
+* a position is open at `as_of` and no mark is supplied for it;
+* the framework itself is blank for the venue (`CapitalFrameworkBlank`).
+
+Clause (c) of R4, applied: a stale capture explains why there is NO reading;
+it never bounds what the reading would have been.
+
+DETERMINISM: no clock; `as_of` is threaded; rows are ordered by their own
+`executed_at`, ties by `fill_id`.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+from dataclasses import dataclass, asdict
+from datetime import datetime, timezone
+from typing import Mapping, Optional, Sequence
+
+from adaptive_apex.runtime.capital_state import CapitalState
+from adaptive_apex.testing.capital_framework import (
+    CapitalFrameworkBlank, limits_for)
+
+REPO = pathlib.Path(__file__).resolve().parents[2]
+HELD = REPO / "data" / "forward" / "fills_unattributed.jsonl"
+REAL = REPO / "data" / "forward" / "telemetry.jsonl"
+
+MEASURED, UNMEASURED = "MEASURED", "UNMEASURED"
+
+
+@dataclass(frozen=True)
+class BookReading:
+    venue: str
+    as_of: str
+    state: str                       # MEASURED | UNMEASURED
+    why: str
+    drawdown: Optional[float]        # since the grant: THE TRIGGER
+    drawdown_since_inception: Optional[float]
+    equity_gbp: Optional[float]
+    peak_gbp: Optional[float]
+    n_fills: int
+    capture_covers_to: Optional[str]
+
+    def as_record(self) -> dict:
+        return asdict(self)
+
+
+def _rows(path: pathlib.Path) -> list:
+    if not path.exists():
+        return []
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            try:
+                out.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    return out
+
+
+def _day(executed_at) -> Optional[str]:
+    """`executed_at` is the venue's own epoch seconds (the capture's form)."""
+    try:
+        return datetime.fromtimestamp(float(executed_at), tz=timezone.utc
+                                      ).date().isoformat()
+    except (TypeError, ValueError, OverflowError, OSError):
+        s = str(executed_at or "")
+        return s[:10] if len(s) >= 10 else None
+
+
+_QUOTES = ("GBP", "USD", "EUR", "CHF", "JPY", "USDT", "USDC")
+
+
+def _quote(row: Mapping) -> str:
+    """The quote currency, from the row's own field if it carries one, else
+    the symbol's suffix (Kraken's XXBTZUSD form). Unknown reads as itself and
+    is refused for want of a rate rather than guessed."""
+    if row.get("quote_ccy"):
+        return str(row["quote_ccy"]).upper()
+    sym = str(row.get("symbol", "")).upper()
+    for q in sorted(_QUOTES, key=len, reverse=True):
+        if sym.endswith(q):
+            return q
+    return sym or "UNKNOWN"
+
+
+def venue_fills(venue: str, *, held: Optional[Sequence[dict]] = None) -> list:
+    """Every HELD fill on `venue` with a `fill_id`, de-duplicated on it."""
+    held = _rows(HELD) if held is None else held
+    seen, out = set(), []
+    for r in held:
+        fid = r.get("fill_id")
+        if str(r.get("venue", "")).lower() != venue or not fid or fid in seen:
+            continue
+        seen.add(fid)
+        out.append(r)
+    return out
+
+
+def attributed_fill_rows(venue: str, *, real: Optional[Sequence[dict]] = None) -> int:
+    """How many ATTRIBUTED capture rows name `venue` — economics in prose only."""
+    real = _rows(REAL) if real is None else real
+    return sum(1 for r in real
+               if str(r.get("source", "")).lower().startswith(f"{venue} fill "))
+
+
+def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
+              marks: Optional[Mapping[str, float]] = None,
+              fx_to_gbp: Optional[Mapping[str, float]] = None,
+              framework_path=None) -> BookReading:
+    """The venue's book drawdown on `as_of`, or the reason there is none."""
+    def none(why: str, n: int = 0, cover: Optional[str] = None) -> BookReading:
+        return BookReading(venue, as_of, UNMEASURED, why, None, None, None,
+                           None, n, cover)
+    try:
+        lim = limits_for(venue, as_of, path=framework_path)
+    except CapitalFrameworkBlank as exc:
+        return none(f"framework blank: {exc}")
+    if fills is None:
+        n_attr = attributed_fill_rows(venue)
+        if n_attr:
+            return none(f"{n_attr} ATTRIBUTED {venue} fill row(s) carry their "
+                        "economics only in a source sentence: the book cannot "
+                        "be priced without parsing prose")
+    allf = venue_fills(venue) if fills is None else list(fills)
+    cover = max((str(r.get("captured_on", "")) for r in allf), default=None) or None
+    if cover is None or cover < as_of:
+        return none(f"the {venue} fill capture covers to {cover or 'nothing'}, "
+                    f"before {as_of}: fills may exist that no store holds "
+                    "(scripts/capture_venue_telemetry.py runs in no standing "
+                    "loop)", len(allf), cover)
+    grant = lim.effective_from
+    post = [r for r in allf if (_day(r.get("executed_at")) or "") >= grant
+            and (_day(r.get("executed_at")) or "") <= as_of]
+    post.sort(key=lambda r: (float(r.get("executed_at") or 0),
+                             str(r.get("fill_id"))))
+    fx = {"GBP": 1.0, **dict(fx_to_gbp or {})}
+    unrated = sorted({_quote(r) for r in post} - set(fx))
+    if unrated:
+        return none(f"fills quoted in {unrated} and no GBP rate supplied: "
+                    "the bankroll is GBP and currencies are never mixed",
+                    len(post), cover)
+    cs = CapitalState()
+    cash, pos, last_px = 0.0, {}, {}
+    cs.observe(equity=lim.capital_gbp, computed_at=grant)
+    for r in post:
+        sym = str(r.get("symbol"))
+        rate = fx[_quote(r)]
+        q = float(r.get("quantity") or 0.0)
+        px = float(r.get("price") or 0.0) * rate
+        fee = float(r.get("fee") or 0.0) * rate
+        sign = 1.0 if str(r.get("side", "")).lower() == "buy" else -1.0
+        pos[sym] = pos.get(sym, 0.0) + sign * q
+        cash += -sign * q * px - fee
+        last_px[sym] = px
+        eq = lim.capital_gbp + cash + sum(pos[s] * last_px[s] for s in pos)
+        cs.observe(equity=max(eq, 0.0), computed_at=_day(r.get("executed_at")) or as_of)
+    open_syms = [s for s, q in pos.items() if abs(q) > 1e-12]
+    missing = [s for s in open_syms if not (marks or {}).get(s)]
+    if missing:
+        return none(f"open at {as_of} with no mark supplied: {sorted(missing)}",
+                    len(post), cover)
+    eq = lim.capital_gbp + cash + sum(
+        pos[s] * float(marks[s]) * fx[_quote({"symbol": s})] for s in open_syms)
+    cs.observe(equity=max(eq, 0.0), computed_at=as_of)
+    dd = cs.drawdown()
+    return BookReading(
+        venue, as_of, MEASURED,
+        (f"bankroll {lim.capital_gbp:,.0f} + P&L of {len(post)} fills since "
+         f"the grant {grant}; {dd.baselines}"),
+        round(dd.since_grant, 6), round(dd.since_inception, 6),
+        round(dd.current, 2), round(dd.grant_peak, 2), len(post), cover)

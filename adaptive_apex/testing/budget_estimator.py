@@ -122,7 +122,11 @@ def estimate_budget(*, strategy_id: str, venue: str,
                     forward_returns: Sequence[float],
                     current_drawdown: float,
                     ruled_dd_limit: float,
-                    exposure_now: Optional[str] = None) -> BudgetEstimate:
+                    exposure_now: Optional[str] = None,
+                    kelly_cap: Optional[float] = None,
+                    framework_notional_gbp: Optional[float] = None,
+                    book_multiplier: Optional[float] = None
+                    ) -> BudgetEstimate:
     # `exposure_now` (L12, 2026-10-07, CL-63): passed to `evidence_sizing`
     # so the evidence block says whether evidence is accruing at all.
     if capital_gbp <= 0:
@@ -181,7 +185,32 @@ def estimate_budget(*, strategy_id: str, venue: str,
 
     fraction = es.sized_fraction * drawdown_multiplier(
         current_drawdown=current_drawdown, ruled_limit=ruled_dd_limit)
+    # F02 (2026-10-12, CL-65 decision 1, addendum 665): the framework's
+    # Kelly is min(1/4, c(L)) — "which can only reduce size against addendum
+    # 151's quarter". `evidence_sizing` is linear in its ruled quarter, so
+    # the cap applies as the ratio. The framework's own deployed size, times
+    # the BOOK ladder's multiplier, is an upper bound on the point: the two
+    # sizing routes are combined by MIN, the conservative direction
+    # (R-F02-5, self-resolved). None leaves each step as it was.
+    framework = []
+    if kelly_cap is not None:
+        from adaptive_apex.testing.dynamic_envelope import KELLY_FRACTION
+        fraction *= min(1.0, float(kelly_cap) / KELLY_FRACTION)
+        framework.append(f"Kelly capped at min(1/4, c(L)) = {kelly_cap:.3f}")
     point = fraction * capital_gbp
+    if framework_notional_gbp is not None:
+        bound_gbp = float(framework_notional_gbp) * (
+            1.0 if book_multiplier is None else float(book_multiplier))
+        if bound_gbp < point:
+            point = bound_gbp
+            fraction = point / capital_gbp
+        framework.append(
+            f"framework deployed size GBP{float(framework_notional_gbp):,.0f}"
+            + ("" if book_multiplier is None else
+               f" x book ladder {float(book_multiplier):.3f}")
+            + " bounds the point")
+    if framework:
+        gaps.append("capital framework (addendum 665): " + "; ".join(framework))
     lo = max(floor, 0.5 * point)
     hi = min(ceiling, max(1.5 * point, floor))
     if lo > hi:

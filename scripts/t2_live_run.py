@@ -232,7 +232,8 @@ def _price_of(instrument: str, on) -> "float | None":
     return last if last and last > 0 else None
 
 
-def _budget_for(s: dict, cls: str, dial_bps: float) -> dict:
+def _budget_for(s: dict, cls: str, dial_bps: float,
+                framework: "dict | None" = None) -> dict:
     """The per-strategy recommended budget range, from what is measured
     today: forward returns from the T1 equity path, ADV from the OHLCV
     cache, sizing via the ruled machinery. Every gap declared."""
@@ -279,14 +280,30 @@ def _budget_for(s: dict, cls: str, dial_bps: float) -> dict:
     est = estimate_budget(
         strategy_id=sid, venue=VENUE_BY_CLASS.get(cls, "ibkr"),
         declared_side_cost_bps=dial_bps / 2,  # dial is round-trip
-        median_dollar_volume=adv, capital_gbp=1000.0,
+        # F02 (2026-10-12, CL-65 decision 1): the capital is the VENUE'S
+        # ruled bankroll from config/capital_framework.yaml, not the literal
+        # 1000.0 that stood here. Where no framework reading exists the
+        # record SAYS so (below) rather than passing the literal off as one.
+        median_dollar_volume=adv,
+        capital_gbp=(framework or {}).get("capital_gbp") or 1000.0,
         forward_returns=rets, current_drawdown=dd,
         exposure_now=exposure_now,
         # R-CL-16's calculated limit needs forward history this book
         # does not have yet; path_risk's stated 30% ruin floor stands
-        # in, declared provisional.
-        ruled_dd_limit=0.30)
-    return asdict(est)
+        # in, declared provisional. This is addendum 151's LAYER-2 melt,
+        # per strategy — NOT the retired layer-3 rungs: CL-172's ruling
+        # named the rungs and its evidence never measured this melt, so it
+        # is kept (research/R-F02-gates-wiring.md).
+        ruled_dd_limit=0.30,
+        kelly_cap=(framework or {}).get("kelly_cap"),
+        framework_notional_gbp=(framework or {}).get("deployed_gbp"),
+        book_multiplier=(framework or {}).get("book_multiplier"))
+    rec = asdict(est)
+    if framework is None:
+        rec["framework"] = ("BLANK or unsized: capital fell back to the "
+                            "pre-framework GBP 1,000 and no framework bound "
+                            "applies; read this row's deployment for why")
+    return rec
 
 
 def main() -> int:
@@ -366,20 +383,125 @@ def main() -> int:
     exchange_rates = measure_exchange_rates(
         pools=pools, key_of=key_of, live_by_sid=_live_by_sid,
         dial_by_key=_dial_by_key, on=args.as_of)
+    # F02 (2026-10-12, CL-65 decisions 1-3 and CL-172; addendum 665): the
+    # framework's deployed size per strategy and the venue BOOK ladder.
+    # `testing/framework_deployment.py` sizes each venue's book risk-only and
+    # resolves the dial AT that size; `testing/venue_book.py` reads the book's
+    # drawdown from its high point, UNMEASURED while the fill capture does
+    # not cover the day. Nothing here places an order: the pilot path below
+    # is unchanged and the T-R6 ramp stands as ruled.
+    from adaptive_apex.testing.capital_framework import (
+        book_tier, econ_rule, framework_in_force, limits_for)
+    #: Before the first framework version the forward stage judged on the
+    #: RATE dial at the pilot with raw fills — the basis in force then.
+    _in_force = framework_in_force(args.as_of)
+    from adaptive_apex.testing.framework_deployment import (
+        BARS_PER_YEAR, deploy, restate)
+    from adaptive_apex.testing.venue_book import read_book
+    from adaptive_apex.research.sesoi import label, power_at, sesoi_record
+    deployment = deploy(
+        priceable, as_of=args.as_of,
+        venue_of=lambda s: VENUE_BY_CLASS.get(class_of[s["strategy_id"]]),
+        instrument_of=lambda s: legs_of(s)[0], f28_of=_f28_breakeven_bps,
+        price_of=_price_of, gbp_usd=GBP_USD_A_PRIORI)
+    book = {}
+    # R-F02-1's band needs the multiplier in force: last cycle's, from the
+    # status this run is about to replace (None on a first run).
+    try:
+        _prev_book = (json.loads(OUT.read_text(encoding="utf-8"))
+                      .get("framework") or {}).get("book") or {}
+    except (OSError, ValueError):
+        _prev_book = {}
+    for venue, vrec in deployment["venues"].items():
+        if vrec.get("state") != "SIZED":
+            book[venue] = {"reading": None, "why": vrec.get("why")}
+            continue
+        reading = read_book(venue, args.as_of)
+        book[venue] = {"reading": reading.as_record(),
+                       "tier": book_tier(
+                           limits_for(venue, args.as_of), reading.drawdown,
+                           previous_multiplier=((_prev_book.get(venue) or {})
+                                                .get("tier") or {}).get("multiplier"))}
+    deployed_by_sid = deployment["strategies"]
+    restated_by_sid = {sid: restate(fills_by_sid[sid], deployed_by_sid.get(sid))
+                       for sid in fills_by_sid}
+    # The pools the GATE reads are built from the restated fills (decision
+    # 3); T-R8's exchange rates above keep the rate pools, which decision 3
+    # does not name.
+    pools_allin, key_allin, _ = pool_shortfalls(
+        [s for s in priceable
+         if restated_by_sid.get(s["strategy_id"]) is not None],
+        {k: v for k, v in restated_by_sid.items() if v is not None},
+        class_of=class_of, venue_by_class=VENUE_BY_CLASS)
+    _rule = econ_rule()
+    #: hypotheses tested together at T2 — every priceable strategy, a
+    #: priori: each is its own forward test (Bonferroni, sesoi.power_at).
+    _k = len(priceable)
+    sesoi_by_sid = {}
     for s in priceable:
         sid = s["strategy_id"]
         cls = class_of[sid] or "unknown"
         dial_rec = dials[sid]
         dial = dial_rec.dial_bps
+        dep = deployed_by_sid.get(sid) or {"why": "not in the deployment"}
+        allin = (dep.get("dial_at_deployed") or {}).get("all_in_round_trip_bps")
+        if not _in_force:
+            allin = dial
+            restated_by_sid[sid] = list(fills_by_sid[sid])
+        _venue = VENUE_BY_CLASS.get(cls)
+        _vlim = (deployment["venues"].get(_venue) or {}).get("limits") or {}
+        _tier = (book.get(_venue) or {}).get("tier") or {}
+        framework = ({"capital_gbp": _vlim["capital_gbp"],
+                      "kelly_cap": _vlim["kelly_cap"],
+                      "deployed_gbp": dep.get("deployed_gbp"),
+                      "book_multiplier": _tier.get("multiplier")}
+                     if _vlim and dep.get("state") == "SIZED" else None)
+        sesoi = sesoi_record(
+            family=str(s.get("family")), instrument=legs_of(s)[0],
+            c_all_in_bps=allin, deployed_gbp=dep.get("deployed_gbp"),
+            sigma_bar=dep.get("vol_bar"),
+            bars_per_year=BARS_PER_YEAR.get(cls, 252),
+            planned_years=None, pre_registered=True, hypotheses=_k,
+            rule=_rule)
+        if sesoi.get("N"):
+            # The evidence the T2 gate PLANS: its 30-fill floor, one fill a
+            # side, is 15 round trips at the family's measured N. The block is
+            # judged by a gate fixed in code before it began: pre-registered.
+            yrs = 15.0 / float(sesoi["N"])
+            pw = power_at(float(sesoi["sesoi_annual_sharpe"]), yrs, _k)
+            sesoi.update({"planned_years": round(yrs, 3),
+                          "planned_basis": ("T2's 30-fill floor = 15 round "
+                                            "trips at the family's N"),
+                          "power_at_sesoi": round(pw, 4),
+                          "label": label(True, pw)})
+        sesoi_by_sid[sid] = sesoi
         cost_report = {
             "dial": dial_rec.as_record(),
             "pool_dial": _pool_dial_by_key.get(tuple(key_of[sid]))
             if sid in key_of else None,
             "margin": margin_bps(_f28_breakeven_bps(sid), dial_rec),
+            "pilot_label": (("the dial above is the RATE at the GBP 25 "
+                             "pilot: a LABEL that never decides (addendum "
+                             "665, decision 3)") if _in_force else
+                            ("PRE-FRAMEWORK day: the rate dial at the pilot "
+                             "decides, the basis in force before 2026-10-09")),
+            "deployed": dep,
         }
-        fills = fills_by_sid[sid]
-        budget = _budget_for(s, cls, dial)
-        pool = pools.get(key_of.get(sid))
+        budget = _budget_for(s, cls, dial, framework)
+        if allin is None:
+            status[sid] = {
+                "state": "HOLDING_AT_T1",
+                "why": ("cost at the DEPLOYED size is UNMEASURED ("
+                        + str(dep.get("why", ""))[:160] + "): the forward "
+                        "stage judges all-in at the deployed size and the "
+                        "GBP 25 pilot cost never decides (addendum 665, "
+                        "decision 3)"),
+                "n_fills": len(fills_by_sid[sid]), "budget": budget,
+                "cost": cost_report, "sesoi": sesoi}
+            continue
+        fills = restated_by_sid[sid]
+        _pools, _keys = (pools_allin, key_allin) if _in_force else (pools, key_of)
+        pool = _pools.get(_keys.get(sid))
         pooled = list(pool.values) if pool is not None else fills
         het = pool.heterogeneity if pool is not None else None
         gate = t2_promotion_gate(
@@ -388,7 +510,7 @@ def main() -> int:
             expected_trade_range=(1, 10 ** 6),
             paper_shortfall_mean_bps=(sum(fills) / len(fills)
                                       if fills else None),
-            cost_dial_bps=dial,
+            cost_dial_bps=allin,
             pooled_shortfalls_bps=pooled,
             # Item 12 (line 14): the strategy's OWN fills, so condition
             # (c) is containment with the anytime-valid width; the record
@@ -402,7 +524,10 @@ def main() -> int:
             live_route_absent_reason=live_route_absent_reason(
                 str(s.get("instrument") or "")))
         pool_report = {
-            "pool_key": list(key_of[sid]) if sid in key_of else None,
+            "pool_key": list(_keys[sid]) if sid in _keys else None,
+            "cost_basis": (("ALL-IN at the deployed size, each fill restated "
+                            "(addendum 665, decision 3)") if _in_force else
+                           "PRE-FRAMEWORK: the rate dial at the pilot"),
             "pooled_n": len(pooled),
             "pool_members": dict(pool.members) if pool is not None else {},
             "heterogeneity": (
@@ -416,7 +541,8 @@ def main() -> int:
         if not gate.passed:
             status[sid] = {"state": "HOLDING_AT_T1", "why": gate.reason,
                            "n_fills": len(fills), "budget": budget,
-                           "pool": pool_report, "cost": cost_report}
+                           "pool": pool_report, "cost": cost_report,
+                           "sesoi": sesoi}
             continue
         try:
             require_authority(SIGNOFF_CLASS.get(cls, cls))
@@ -440,7 +566,14 @@ def main() -> int:
                            "note": "transport wired (live_factory -> "
                                    "submit_order); --live is the "
                                    "operator's act, never the loop's"}
+    for sid, st in status.items():
+        if sid in deployed_by_sid:
+            st.setdefault("deployment", deployed_by_sid[sid])
+        if sid in sesoi_by_sid:
+            st.setdefault("sesoi", sesoi_by_sid[sid])
     OUT.write_text(json.dumps({"as_of": args.as_of, "status": status,
+                               "framework": {"venues": deployment["venues"],
+                                             "book": book},
                                "exchange_rates": exchange_rates,
                                "live_rows_without_shortfall": _live_without},
                               indent=2, sort_keys=True), encoding="utf-8")

@@ -1282,7 +1282,7 @@ CL_DISPOSITION: dict = {
     "78": "CR-TRIAL-SLOTS",
     "200": "CR-TRIAL-SLOTS",
     # F02 GATES-THAT-CANNOT-FAIL, its last two rows (2026-10-12, session -f2,
-    # addendum 685): addendum 665's rulings WIRED. L is read from one dated
+    # addendum ~~685~~ 686): addendum 665's rulings WIRED. L is read from one dated
     # configuration (`config/capital_framework.yaml`), the book ladder steps
     # against it from the venue's high point in place of the retired
     # per-strategy rungs, the SESOI is a per-strategy label read by no gate,
