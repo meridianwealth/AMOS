@@ -181,6 +181,11 @@ research):
   (1,252 of 1,265 today); it records the fact on the judged row and, on a pass,
   the registration need, one entry per instrument.
 
+*Dated note, 2026-10-12, same session (eb33a9):* **R-F10-1, R-F10-2 and R-F10-3
+are RATIFIED** (Hussain, in session, verbatim: *"provisional rulings are
+ratified"*; ledger addendum 689). The heading above is left as history. No
+behaviour changed: the build already applied all three.
+
 ## 8. Limits, stated
 
 * The notional is one size, not each cell's deployed size: that needs the live

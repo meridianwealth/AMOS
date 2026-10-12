@@ -82066,3 +82066,14 @@ Addendum 684 §2's readings are RATIFIED as written there: **R-F66-1** a finding
 
 RULINGS: none asked; none self-resolved. This entry records a ruling given.
 FILES: `research/R-F66-artifact-records.md` (a dated note in §5); vault `05-build/open-items.md` (row L49's clause (d)); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 689 — F10's three self-resolved rulings R-F10-1, R-F10-2 and R-F10-3 RATIFIED by Hussain; nothing in the code changes, because the build already applied them (2026-10-12)
+
+**Ruled (Hussain, in session, verbatim):** *"provisional rulings are ratified"*, said in answer to the F10 report (addendum 685), whose provisional rulings were exactly R-F10-1..3.
+
+Addendum 685's RULINGS line is RATIFIED as written there: **R-F10-1** creation prices every cell at ONE notional, USD 5,000, chosen by the gate's pre-registered rule against the ruled deployed-size route (`CREATION_NOTIONAL_USD = 5_000.0` in `adaptive_apex/research/cell_cost.py`); **R-F10-2** an instrument with neither a registry schedule nor a venue measurement is charged the matched interim — the median of at least five same-day measured peers of its kind, floored at the published fee — keyed on its asset class and never its universe bucket; **R-F10-3** creation does not refuse to judge an instrument T2 cannot price; it records the fact on the judged row and, on a pass, the registration need, one entry per instrument.
+
+**What this does and does not change.** `adaptive_apex/research/cell_cost.py`, `scripts/loop_background.py` and `scripts/mc_f10_cost_input.py` already implement all three, so no behaviour moves and no test changes. The research note `research/R-F10-loop-cost-input.md` §7 carries a dated note, and its "SELF-RESOLVED, provisional" heading is left as history; register row L51's clause (g) is struck and dated. Still not done, as addendum 685 states: CL-207 (OPEN); each cell's own deployed size (the forward stage's, F02); the five T2-refused instruments' registration acts, which wait on an IBKR measurement behind the gateway login; and the matched interim's match on kind, venue and notional only.
+
+RULINGS: none asked; none self-resolved. This entry records a ruling given.
+FILES: `research/R-F10-loop-cost-input.md` (a dated note in §7); vault `05-build/open-items.md` (row L51's clause (g)); `MILESTONE_LEDGER.md` (this addendum).
