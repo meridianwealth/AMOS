@@ -80926,6 +80926,24 @@ no ruling: the drift reader honours Y08 (skips rows without `ordered_amount`, co
 contract currency) and resolves with `known_by` at the check day; CL-198 (the bare CHFZAR key); a fresh authenticated
 preview after G38 `CP-PREVIEW-PENCE`, which waits on the gateway login.
 
+*Dated note, 2026-10-12 (rulings sitting): CL-11 RULED - the four implemented non-price families enter the hunt,
+scoped by mechanism and data.* Evidence: `scripts/mc_f04_rulings.py`, `artifacts/f04_rulings_2026-10-09/`
+(pre-registered, committed 8ff2bdb; grade D). Put to him: `aux_extreme`, `aux_trend`, `volume_spike` and `lead_lag`
+are in the library and absent from the hunt's family list, an omission nobody ruled (addendum 158 scoped the widening
+to close-only families; §51.7 makes an absence a gap to raise). Proposal: (1) add the four to the hunt's list; (2) each
+is tried only where its mechanism applies and its data exists - a leader paired only with what it can plausibly lead,
+volume only where volume is reported - never universe-wide; (3) admission on mechanism, never on library yield (P3: a
+yield line then re-looking at the same history passes a false re-look 0.18-0.77 of the time against 0.05); (4) every
+earlier look counts toward the multiple-testing bar (P2: 20 library looks, 128 configurations, sitting in the pool as
+family=null rows); (5) a stale feed waits by CL-41's data-requirement route with the data it needs written down; (6)
+gates, thresholds and the existing families unchanged. Break test (P4, look-ledger BHY, delta 3): universe-wide cuts
+the existing families' discoveries 0.358 to 0.304 (about 15%), the scoped form to 0.343 (about 4%), with new-edge yield
+0.055 against 0.060; mean FDP under 1% in every row. Known gap: `volume_spike` has 34 round trips across the universe
+and history and will likely never reach the evidence bar; it gets its tries and the bar decides. **Hussain,
+verbatim:** *"yes"*. **So:** CL-11 is ruled; engineering owes the scoped `EFFECTS` entries with their instrument
+scoping and the CL-41 route for stale feeds. Separate and not decided: the checklist's §E15a family list names 11
+while the hunt runs 16.
+
 ## Addendum 666 — F20 `HEALTH-ESTATE`'s last row folded onto `L14 CR-CHECK-CAN-ANSWER` (CL-163): component 41 graded the T1→T2 GATE's outcomes as the promotion judge's verdicts on **all four lenses**, not one — `Q41.C1` and `Q41.G1` GREEN on **47 of 47** nights, `Q41.P1` AMBER **19 times** on the gate's holding count under the judge's name; the lenses now read the judge's own verdict ledger, stage record and T2 status together, **20 of 20 plants fire on their own clause, 0 false alarms on worlds the REAL writer produced, and the removed check catches 1 of 20**; building it found the writer's own defect, logged as CL-169, and a second check reading the OLDEST rows of two outgrown stores, logged and fixed as CL-170 — F20 has no open row (2026-10-09)
 
 **The gap (R3), named before the build.** The v10 master's component 41 (`amos_health_checker_v10.yaml`) asks of the promotion judge: *"Four verdicts by construction cases? Demote on one alarm; promote on full gate only?"*, *"Verdicts issued when evidence crosses lines (same day, measurement lane)?"*, *"Every verdict in the ledger with thresholds in force?"* and *"Verdict vindication (once matured)."* `adaptive_apex/health/monitors.py` wired every one of those lenses to `data/tester/t2_status.json`, the T1→T2 gate's outcomes: `WIRINGS[41]` was component 39's row. What the estate did in the gap's absence: it reported "N verdicts: states known, reasons written" over the gate's rows, so a judge that never ran and one that works read the same.
