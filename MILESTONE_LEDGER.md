@@ -80980,6 +80980,21 @@ gap: Binance closes, not Kraken, and only the plain ranking was tested. **Hussai
 tick route is held; it lifts when a sub-hour hypothesis is queued. Still owed under CL-39: keeping the discarded
 Binance OHLCV fields (question 5), and `martingale_dca`'s shape review.
 
+*Dated note, 2026-10-12 (rulings sitting): CL-39, the discarded Binance OHLCV fields (RULED: KEEP).* Question 5 of
+`artifacts/data_requirement_key_2026-10-09/data_requirement_key.md` §8 (committed a02915f). Measured today: 538 of
+the 944 `.CC` cache files are Binance-sourced (their provenance sidecars), holding 1.2 GB of closes;
+`adaptive_apex/data_vendors/market_data.py`'s Binance fetch keeps index 4 (close) and index 6 (close time) and
+discards open, high, low and volume; 16 modules or scripts read the two-column close files; 3.5 TB disk free. Put to
+him (first in full, then, at *"didnt get it"*, plainly): keep open, high, low and volume in a COMPANION file beside
+each series, the existing close files and their readers untouched; filled at each series' next refresh, since every
+fetch already pages the full history; research data only, costs and trading stay on Kraken's registry. Break test:
+about 4-5 GB against 3.5 TB free; no reader changes under the companion route (writing into the existing files would
+touch all 16, so it was not proposed); gains the volume mark (oscillator screen 89% power / 2% false with it against
+76% / 22% close-only, addendum 492) and the high/low the OHLC spread estimators need. Known gap: Binance volume is not
+Kraken's. Put in one line as: *"Start saving the four extra numbers we currently throw away?"* **Hussain, verbatim:**
+*"yes"*. **So:** engineering keeps the four fields in a companion file per Binance series, as part of F03. Still owed
+under CL-39: `martingale_dca`'s shape review (CL-30).
+
 ## Addendum 666 — F20 `HEALTH-ESTATE`'s last row folded onto `L14 CR-CHECK-CAN-ANSWER` (CL-163): component 41 graded the T1→T2 GATE's outcomes as the promotion judge's verdicts on **all four lenses**, not one — `Q41.C1` and `Q41.G1` GREEN on **47 of 47** nights, `Q41.P1` AMBER **19 times** on the gate's holding count under the judge's name; the lenses now read the judge's own verdict ledger, stage record and T2 status together, **20 of 20 plants fire on their own clause, 0 false alarms on worlds the REAL writer produced, and the removed check catches 1 of 20**; building it found the writer's own defect, logged as CL-169, and a second check reading the OLDEST rows of two outgrown stores, logged and fixed as CL-170 — F20 has no open row (2026-10-09)
 
 **The gap (R3), named before the build.** The v10 master's component 41 (`amos_health_checker_v10.yaml`) asks of the promotion judge: *"Four verdicts by construction cases? Demote on one alarm; promote on full gate only?"*, *"Verdicts issued when evidence crosses lines (same day, measurement lane)?"*, *"Every verdict in the ledger with thresholds in force?"* and *"Verdict vindication (once matured)."* `adaptive_apex/health/monitors.py` wired every one of those lenses to `data/tester/t2_status.json`, the T1→T2 gate's outcomes: `WIRINGS[41]` was component 39's row. What the estate did in the gap's absence: it reported "N verdicts: states known, reasons written" over the gate's rows, so a judge that never ran and one that works read the same.
