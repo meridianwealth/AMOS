@@ -993,3 +993,8 @@ addendum 679):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **How far back does the causal regime labeller look, and which labeller made a stored label?** | `adaptive_apex/runtime/regime_estimator.py` — `THRESHOLD_DEPTH_BARS` (its R1 note carries the selection: R-EST-5's window depth, applied to the live path; chosen in simulation by a rule fixed before the run and confirmed on data the selection never read) and `LABELLER_VERSION` with `labeller_depth`, which reproduces the retired unbounded labeller by name and refuses one it does not know. A record that re-derives labels later must name its labeller: F59's rows and the regime loop's call rows do; backtest rows are attributable through their `code_hash` only. The gate is `scripts/mc_f60_regime_window.py`; `research/R-F60-regime-estimation-window.md` carries the evidence, including the price the bound pays when nothing breaks |
+
+
+*Dated note, 2026-10-12 (append; ledger addendum 683):* the F63 pointer above says R-F63-1..3 are
+self-resolved readings of the ruled words, provisional. **They are RATIFIED** (Hussain, in session,
+"prvsional rulings are ratified"). No behaviour changed; the rest of that pointer stands.

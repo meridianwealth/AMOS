@@ -50,6 +50,8 @@ that reading is on record to show it.
 
 ## 4. What was decided, and why — three self-resolved readings, PROVISIONAL
 
+*Dated note, 2026-10-12:* all three readings below are RATIFIED by Hussain in session (*"prvsional rulings are ratified"*, verbatim; ledger addendum 683). The heading's PROVISIONAL is left as written, as history.
+
 **R-F63-1 — which statistic "measured under about 5 minutes" means.** Adopted: the distribution-free 95% UPPER bound
 on the 90th percentile is under 300 s. "15 minutes or more" means the 95% LOWER bound on the median is at or over
 900 s. Censored orders count as infinitely slow for the upper bound and at their censoring time for the lower. Both

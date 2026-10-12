@@ -117,7 +117,8 @@ SLOW = "SLOW"
 BETWEEN = "BETWEEN"
 HORIZON_RULE_APPLIES = "HORIZON_RULE_APPLIES"
 WAITS_ON_EXECUTION = "WAITS_ON_EXECUTION"
-#: Self-resolved PROVISIONAL (R-F63-1): between 5 and 15 minutes the ruled text
+#: Self-resolved (R-F63-2), RATIFIED 2026-10-12 (addendum 683): between 5 and
+#: 15 minutes the ruled text
 #: is silent. The threshold derivation's pre-registered sweep found finer data
 #: helps no cell once the delay is 5 minutes or more ("λ >= 5: never", §3.2),
 #: so such a cell neither waits on finer data nor on execution: it is judged at
@@ -439,7 +440,8 @@ def horizon_rule_state(summaries: Mapping[Tuple[str, str], DelaySummary],
     time — the derivation's d/H cost applies to each execution (§3.1) — so the
     slower leg decides, and an unmeasured leg is not a fast one.
 
-    Self-resolved PROVISIONAL (R-F63-2): both legs are required. Today the
+    Self-resolved (R-F63-3), RATIFIED 2026-10-12 (addendum 683): both legs
+    are required. Today the
     live path sends no exit (`live_bot.sync_order_into_lifecycle`: *"it cannot
     arise while LiveBot submits no exit"*), so EXIT is UNMEASURED by
     construction and the rule reads WAITS_ON_EXECUTION until an exit path
