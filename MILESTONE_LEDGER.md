@@ -80965,6 +80965,21 @@ Sharia-passed), and keep carry out because its whole return is interest - yes?"*
 single-route or basket entry for low volatility; carry's exclusion stands with this note as its reason. Separate and
 not decided: whether an options-derived index (VIX, BTC DVOL) may be a signal - its own ruling.
 
+*Dated note, 2026-10-12 (rulings sitting): CL-39, the top-gainers tick route (RULED: HOLD).* Question 4 of
+`artifacts/data_requirement_key_2026-10-09/data_requirement_key.md` §8, owed since the key ruling above. Evidence:
+that note and its `r2_top_gainers_real.json` (committed a02915f; grade D), and today's execution-delay reading,
+`scripts/measure_execution_delay.py --as-of 2026-10-12`: journal ABSENT, 0 fills, both venues WAITS_ON_EXECUTION.
+Put to him: hold the tick feed and build it only when a hypothesis that must act inside the hour is in the queue;
+until then such a cell is WAITING ON FINER DATA, never passed on bars, and surfaces as an open item with its
+opportunity cost under sub-ruling 7; bar-based work unchanged. Break test: on 199 Binance pairs over the last year a
+causal top-5 ranking loses before costs at every horizon (1h -17.9 bp t -11.6, 4h -36.3 bp, 24h -201 bp t -6.2);
+an eventual top-3 gainer has a median 84% of its day's move still ahead at first causal sighting (82% fifteen minutes
+later), so timing is not the binding loss and tick data does not solve selection; tick data pays only with execution
+inside minutes, which the estate cannot yet show (0 fills; under R-F63 fewer than 29 can never read fast). Known
+gap: Binance closes, not Kraken, and only the plain ranking was tested. **Hussain, verbatim:** *"yes"*. **So:** the
+tick route is held; it lifts when a sub-hour hypothesis is queued. Still owed under CL-39: keeping the discarded
+Binance OHLCV fields (question 5), and `martingale_dca`'s shape review.
+
 ## Addendum 666 — F20 `HEALTH-ESTATE`'s last row folded onto `L14 CR-CHECK-CAN-ANSWER` (CL-163): component 41 graded the T1→T2 GATE's outcomes as the promotion judge's verdicts on **all four lenses**, not one — `Q41.C1` and `Q41.G1` GREEN on **47 of 47** nights, `Q41.P1` AMBER **19 times** on the gate's holding count under the judge's name; the lenses now read the judge's own verdict ledger, stage record and T2 status together, **20 of 20 plants fire on their own clause, 0 false alarms on worlds the REAL writer produced, and the removed check catches 1 of 20**; building it found the writer's own defect, logged as CL-169, and a second check reading the OLDEST rows of two outgrown stores, logged and fixed as CL-170 — F20 has no open row (2026-10-09)
 
 **The gap (R3), named before the build.** The v10 master's component 41 (`amos_health_checker_v10.yaml`) asks of the promotion judge: *"Four verdicts by construction cases? Demote on one alarm; promote on full gate only?"*, *"Verdicts issued when evidence crosses lines (same day, measurement lane)?"*, *"Every verdict in the ledger with thresholds in force?"* and *"Verdict vindication (once matured)."* `adaptive_apex/health/monitors.py` wired every one of those lenses to `data/tester/t2_status.json`, the T1→T2 gate's outcomes: `WIRINGS[41]` was component 39's row. What the estate did in the gap's absence: it reported "N verdicts: states known, reasons written" over the gate's rows, so a judge that never ran and one that works read the same.
