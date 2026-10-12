@@ -1105,8 +1105,10 @@ FOLDED_CL_IDS = frozenset({
     "200",    # L47 CR-TRIAL-SLOTS — the judged row logs the clustering method that RAN (F06, logged and folded by the same act, addendum 680)
     #: F58 MEASURED (2026-10-12, twice, identical, build_index() with HEAD's
     #: dispositions): 207 active, max id 211; 50 without a disposition before
-    #: "167", 49 after. Of those, CL-208..210 are another session's logs not
-    #: yet banked, and CL-211 is this fold's own log: +1 logged, -1 disposed,
+    #: "167", 49 after. Of those, CL-208..210 ~~are another session's logs not
+    #: yet banked~~ were logged by the F02 fold, which banked them (net +1) in
+    #: b11f212 — struck 2026-10-12, same day, by addendum 687's dated note —
+    #: and CL-211 is this fold's own log: +1 logged, -1 disposed,
     #: so UNFOLDED_CL_BASELINE is LEFT ALONE, nothing banked for anyone.
     "167",    # L52 CR-LIVE-STORES — 151 live stores out of git at their paths; D/E history on evidence/live-stores; the residual guard (F58, addendum 687)
     "85",     # L48 CR-HARNESS-HYGIENE — the planted judge's writes are fenced to its scratch, refused and recorded (F22, addendum 681)
