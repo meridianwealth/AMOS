@@ -80880,6 +80880,26 @@ kill switch reading enabled when its file is missing (`adaptive_apex/runtime/kil
 runtime owner. Evidence (grade D for the break test, A/B for the sources): `research/R-CL167-live-stores.md`,
 `scripts/mc_cl167_live_stores.py`, `artifacts/cl167_2026-10-09/simulation_summary.txt`, committed f9e8783.
 
+*Dated note, 2026-10-12 (rulings sitting): CL-41 (i), the park line, tiered (RULED, with a routing condition).*
+Evidence: the tiered-park break-test (`scripts/mc_cl41_tiered_park.py`, `artifacts/cl41_tiered_park_2026-10-09/`,
+pre-registration sha1 28fb0f63, committed bb37152; grade D, thresholds E), which HELD WITH FIXES. Put to him: tier
+the park line by a cell's OWN near-miss only, a near-miss being a cell that passed every door and KC4 except sample
+sufficiency (lift 5.7 over chance); the sibling clause (the family passed elsewhere) is dropped as a tier because it
+chases noise (lift 1.00 to 1.35, and it flags 66% of candidates in a world with no edges); FAIL-screened instruments
+are never tier 1; the re-judgement runs the whole judge, only on data that did not select the cell (a new-calendar
+block at a registered Sharpe, or a frozen pre-sample block), with every look counted; and the milestone order counts
+no void evidence and does not read the milestone readout. Asked what a miss meant, he was told, in one line: *"A
+strategy that passed every test except one: there wasn't enough data yet to prove its edge."* **Hussain, verbatim:**
+*"yes. but what we need to do is so when a strategy fails the data suitability test. I need it to come via a proper
+route in open-items where we clearly state what kind of data is required"*. Put back to him as the formulation:
+a data-sufficiency failure enters open-items through the existing door as ONE item per distinct missing input (never
+one per strategy), stating (1) what data is missing, by kind: more history and how much, a finer bar, a volume
+source, a measured spread, faster execution; (2) where it would come from, a deeper vendor history or the calendar
+passing; (3) what it unblocks: which strategies and instruments and how close each came, ranked by milestone value;
+(4) how the re-judgement runs once the data arrives (fresh data only, every look counted). **Hussain, verbatim:**
+*"yes"*. **So:** this extends sub-ruling 7's wiring condition (above) to the sufficiency door, and the CL-41 build
+under F03 owes it. CL-41 is now fully ruled: (ii) the variant cap and (i) the tiered park line.
+
 ## Addendum 666 — F20 `HEALTH-ESTATE`'s last row folded onto `L14 CR-CHECK-CAN-ANSWER` (CL-163): component 41 graded the T1→T2 GATE's outcomes as the promotion judge's verdicts on **all four lenses**, not one — `Q41.C1` and `Q41.G1` GREEN on **47 of 47** nights, `Q41.P1` AMBER **19 times** on the gate's holding count under the judge's name; the lenses now read the judge's own verdict ledger, stage record and T2 status together, **20 of 20 plants fire on their own clause, 0 false alarms on worlds the REAL writer produced, and the removed check catches 1 of 20**; building it found the writer's own defect, logged as CL-169, and a second check reading the OLDEST rows of two outgrown stores, logged and fixed as CL-170 — F20 has no open row (2026-10-09)
 
 **The gap (R3), named before the build.** The v10 master's component 41 (`amos_health_checker_v10.yaml`) asks of the promotion judge: *"Four verdicts by construction cases? Demote on one alarm; promote on full gate only?"*, *"Verdicts issued when evidence crosses lines (same day, measurement lane)?"*, *"Every verdict in the ledger with thresholds in force?"* and *"Verdict vindication (once matured)."* `adaptive_apex/health/monitors.py` wired every one of those lenses to `data/tester/t2_status.json`, the T1→T2 gate's outcomes: `WIRINGS[41]` was component 39's row. What the estate did in the gap's absence: it reported "N verdicts: states known, reasons written" over the gate's rows, so a judge that never ran and one that works read the same.
