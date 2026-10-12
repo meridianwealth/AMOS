@@ -460,7 +460,13 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: build_index() and this file's own filter: **202 active CL issuances, 149
 #: disposed, 53 without** (max id 206) with the "205" disposition, 54 without
 #: it. No fault was logged by this fold.
-UNFOLDED_CL_BASELINE = 53   # LOWERED 2026-10-12 by the F66 fold (CL-205), measured
+#: ~~UNFOLDED_CL_BASELINE = 53~~   # LOWERED 2026-10-12 by the F66 fold (CL-205), measured
+#: LOWERED 2026-10-12 by the F10 fold (L51 CR-COST-INPUT, session eb33a9,
+#: addendum 685) by exactly its own -5 applied as a DELTA to the literal it
+#: read: it LOGGED CL-207 through the door and leaves it OPEN (+1), and
+#: disposes CL-06, 09, 14, 17, 152 and 198 (-6). MEASURED with build_index()
+#: and this file's own filter; the figures are in addendum 685.
+UNFOLDED_CL_BASELINE = 48   # LOWERED 2026-10-12 by the F10 fold (-5), measured
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
@@ -1101,6 +1107,12 @@ FOLDED_CL_IDS = frozenset({
     "204",    # L48 CR-HARNESS-HYGIENE — a gate run writes scratch; a record is created exclusively, never replaced (F22, logged by F06)
     "205",    # L49 CR-ARTIFACT-RECORDS — every commit and the working tree read for a committed record losing a word; a gate re-run never replaces its record (F66)
     "196",    # DONE — the rulings sitting reads a ledger RULINGS paragraph clause by clause (F35, addendum 676)
+    "06",     # L51 CR-COST-INPUT — a pass T2 cannot price records its registration need at creation (F10)
+    "09",     # L51 CR-COST-INPUT — volume_spike's position is an exposure; cost per trip, not per bar (F10)
+    "14",     # L51 CR-COST-INPUT — RULED: the toll stays 1.0; its defect was the cost input (F10, 665)
+    "17",     # L51 CR-COST-INPUT — registry first via T2's oracle; fallback by asset class, not bucket (F10)
+    "152",    # G37 CP-FEE-FLOOR — RULED a duplicate; the drift reader half built in L51 (F10, 665)
+    "198",    # L51 CR-COST-INPUT — the drift reader joins by registry identity (F10)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

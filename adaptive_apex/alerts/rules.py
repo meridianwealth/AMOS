@@ -224,6 +224,36 @@ def cost_drift(root: str, *, day: str) -> Tuple[List[Candidate], List[str]]:
     return out, []
 
 
+def cost_registration_needs(root: str, *, day: str) -> Tuple[List[Candidate], List[str]]:
+    """F10 / CL-06 (ledger addendum of 2026-10-12): a creation PASS on an
+    instrument the order edge cannot price — one candidate per INSTRUMENT,
+    naming the registration it needs and the strategies it unblocks.
+
+    Only needs a creation pass raised: an instrument T2 has already refused is
+    `t2_verdicts`' condition, and a second alarm on one condition is refused
+    by design. The reader re-checks the registry as of `day`, so a need closes
+    itself the day the schedule is registered.
+    """
+    try:
+        from adaptive_apex.research.cell_cost import (
+            REGISTRATION_NEEDS_BASENAME, open_registration_needs)
+        needs = open_registration_needs(on=day, root=root)
+    except Exception as e:                                  # noqa: BLE001
+        return [], [f"cost registration needs unreadable: {e!r}"]
+    out = []
+    for n in needs:
+        if "creation pass" not in n.get("origins", ()):
+            continue
+        inst = str(n.get("instrument") or "?")
+        out.append(Candidate(P1, f"cost:REGISTER:{inst}", inst,
+                             "COST REGISTRATION NEEDED",
+                             (f"{inst}: a creation pass the order edge cannot price",
+                              str(n.get("act") or "")[:300],
+                              "strategies: " + ", ".join(n.get("strategies", ())[:8])),
+                             f"data/loop_state/{REGISTRATION_NEEDS_BASENAME}", 45))
+    return out, []
+
+
 def stale_traded_series(root: str) -> Tuple[List[Candidate], List[str]]:
     try:
         from adaptive_apex.config import load_yaml, get_traded_universe
@@ -361,7 +391,8 @@ def evaluate(root: str = ".", *, now: float, day: str,
                         "(risk_switches.evaluate_circuit_breaker writes nothing) — unobservable here"]
     for c, d in (kill_switch(root), stuck_entry(root, now=now), daemons_down(daemon_alive),
                  money_path_orders(root), input_tasks(root), t2_verdicts(root),
-                 cost_drift(root, day=day), stale_traded_series(root), ruling_raised(root),
+                 cost_drift(root, day=day), cost_registration_needs(root, day=day),
+                 stale_traded_series(root), ruling_raised(root),
                  executor_faults(root, now=now), register_shape(root)):
         cands.extend(c); diags.extend(d)
     seen = set(); out = []

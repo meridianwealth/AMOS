@@ -1222,6 +1222,19 @@ CL_DISPOSITION: dict = {
     # nightly HC.arch.artifact_records reads every commit and the working
     # tree; gate_report.write_record stops a re-run replacing a record.
     "205": "CR-ARTIFACT-RECORDS",
+    # F10 LOOP-COST-INPUT (2026-10-12, session eb33a9, addendum 685): the
+    # creation loop never asked the registry about an instrument the fabric
+    # did not target and keyed its fallback on the universe bucket's name;
+    # `research/cell_cost.py` prices registry-first through T2's own oracle.
+    # CL-14 (RULED, the toll stays 1.0: its defect was this cost input) and
+    # CL-152 (RULED a duplicate of G37) were closed by the sitting (665).
+    # CL-207, logged by this fold, is left OPEN deliberately.
+    "06": "CR-COST-INPUT",
+    "09": "CR-COST-INPUT",
+    "14": "CR-COST-INPUT",
+    "17": "CR-COST-INPUT",
+    "152": "CP-FEE-FLOOR",
+    "198": "CR-COST-INPUT",
     # F46 REGISTER-SHAPE-UNWATCHED (2026-10-09, session -29, addendum 669):
     # nothing read the registers' shape. `governance/register_shape.py`
     # diagnoses it (re-rendered, residue, malformed), snapshots each SOUND

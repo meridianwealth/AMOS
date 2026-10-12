@@ -269,6 +269,46 @@ def r_aux_trend(s, i, p, pos):
     return 1 if now > past else 0
 
 
+class _Held(int):
+    """An EXPOSURE of exactly 1 that also remembers how many bars of a fixed
+    hold are left. F10 / CL-09 (ledger addendum of 2026-10-12).
+
+    THE DEFECT. `r_volume_spike` returned the countdown ITSELF as the position
+    (`hold`, `hold - 1`, ... `1`). Every consumer reads a position as EXPOSURE:
+    `single_returns` charges `cost / 2` whenever `positions[i] != held`, so a
+    10-bar hold paid ten half-costs; the loop's turnover count (`nxt != pos`)
+    counted every step as a flip; the timing test's `float(pos)` handed
+    Masters' permutation a magnitude of 10, 9, ...; while `trades_for`, which
+    reads truthiness, counted one round trip. Measured on SPY, BTC-USD and QQQ
+    over the whole grid: 3,264 of the rule's 3,884 value changes (84%) changed
+    no exposure, so cost and turnover were overstated about 6.3x. It is the
+    only one of the 20 rules in `SINGLE` whose position left {0, 1}.
+
+    THE FIX, AT THE SOURCE AND NOT AT ELEVEN CALL SITES. The rule API has one
+    state channel — the position it is handed back — so the countdown rides on
+    the position as an ATTRIBUTE while its integer VALUE is the exposure. `==`,
+    `!=`, `bool()`, `float()`, `int()` and JSON all see 1, so every consumer is
+    right with no change, and the exposure path is bit-for-bit the old
+    `bool(pos)` path (the gate `scripts/mc_f10_cost_input.py` replays it).
+
+    A caller that NORMALISES the position before handing it back (passes a
+    plain `1`) has dropped the countdown; the rule then exits on the next bar
+    rather than guessing a length. No caller in this tree does that, and
+    `tests/test_volume_spike_exposure.py` walks them.
+    """
+
+    def __new__(cls, left: int):
+        obj = int.__new__(cls, 1)
+        obj.left = int(left)
+        return obj
+
+    def __reduce__(self):
+        return (_Held, (self.left,))
+
+    def __repr__(self):
+        return f"_Held(left={self.left})"
+
+
 def r_volume_spike(s, i, p, pos):
     """Enter on a volume spike confirming a move. **THE THRESHOLD IS THE
     STRATEGY.**
@@ -301,9 +341,11 @@ def r_volume_spike(s, i, p, pos):
     # either would test volume alone, which is a different strategy.
     up = s[i][1] > s[i - 1][1]
     if not pos and up and avg > 0 and v >= mult * avg:
-        return hold
+        # F10 / CL-09: exposure 1, the hold length carried beside it (`_Held`)
+        return _Held(hold)
     if pos:
-        return pos - 1 if pos > 1 else 0
+        left = getattr(pos, "left", 1)
+        return _Held(left - 1) if left > 1 else 0
     return 0
 
 

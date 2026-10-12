@@ -499,6 +499,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a grid whose unused parameter repeats each distinct config, so the
     # family's trial count is doubled
     "CL-206": "K08",
+    # a cost block's round trip (one BUY leg) and T2's dial (both legs)
+    # disagree by exactly 2x for one instrument
+    "CL-207": "K05",
     # the size of a statistical test on a world class its gate never sampled;
     # a research result, no record instance to plant
     "CL-203": "K00:measured",

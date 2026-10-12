@@ -998,3 +998,10 @@ addendum 679):* one pointer, per this file's rules.
 *Dated note, 2026-10-12 (append; ledger addendum 683):* the F63 pointer above says R-F63-1..3 are
 self-resolved readings of the ruled words, provisional. **They are RATIFIED** (Hussain, in session,
 "prvsional rulings are ratified"). No behaviour changed; the rest of that pointer stands.
+
+*Dated addition, 2026-10-12 (append, not a table edit; F10, ledger addendum
+685):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **What is a creation cell CHARGED, and can the order edge price it?** | `adaptive_apex/research/cell_cost.py` — the registry first, asked through T2's own oracle (`adaptive_apex/testing/cost_dial.py`), so a cell whose cost source reads registry is one T2 can price and any other is not; a venue-measured block second; a declared interim third, keyed on the instrument's asset class and never its universe bucket; all at one creation notional DERIVED by the gate `scripts/mc_f10_cost_input.py` by a rule fixed before measuring. Every judged row carries its charged cost; a pass T2 cannot price writes its registration need, listed one per instrument by `open_registration_needs` and alerted. Read `research/R-F10-loop-cost-input.md` before changing the notional or the interim rule — the first notional tried FAILED the gate |

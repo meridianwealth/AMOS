@@ -231,13 +231,22 @@ def latest_measurements(root: str = HEALTH_DATA_DIR) -> List[dict]:
         kind = "spread" if r.get("source") == "public Ticker" else "fee"
         keep((r["venue"], r["instrument"], kind), r)
     for r in _rows(os.path.join(root, IBKR_PREVIEWS_BASENAME)):
-        if r.get("commission_bps") is None:
+        # F10 / CL-152 (2026-10-12): a row is a MEASUREMENT when the venue
+        # quoted a commission at all. Y08 withholds `commission_bps` where the
+        # contract's currency differs from the request (`commission_bps_absent`
+        # says why) — that row still carries a commission in MONEY, which is
+        # what `_fee_verdict` compares, against the venue's own band.
+        if r.get("commission_bps") is None and r.get("commission_usd") is None:
             continue
         keep(("ibkr", r["symbol"], f"fee@{r['notional_usd']}@{r['side']}"), {
             "run_on": r["run_on"], "venue": "ibkr", "instrument": r["symbol"],
             "source": "what-if preview", "measured": True, "side": r["side"],
             "notional_usd": r["notional_usd"], "share_price_usd": r.get("last_price"),
-            "fee_bps": r["commission_bps"], "raw": r.get("raw_response")})
+            "fee_bps": r.get("commission_bps"),
+            "ordered_amount": r.get("ordered_amount"),
+            "ordered_currency": r.get("ordered_currency"),
+            "commission_bps_absent": r.get("commission_bps_absent"),
+            "raw": r.get("raw_response")})
     for r in _rows(os.path.join(root, IBKR_SPREADS_BASENAME)):
         keep(("ibkr", r["symbol"], "spread"), {
             "run_on": r["run_on"], "venue": "ibkr", "instrument": r["symbol"],
@@ -248,19 +257,212 @@ def latest_measurements(root: str = HEALTH_DATA_DIR) -> List[dict]:
 
 
 # ------------------------------------------------------------------ drift
+#
+# F10 (fault rows CL-198 and the engineering half of CL-152; ledger addendum of
+# 2026-10-12). THREE defects in the drift reader, each re-measured on the live
+# stores before this was written:
+#
+#   1. THE JOIN. `_instrument_key` normalised only `.CC`, so the quote sampler's
+#      bare `CHFZAR` (2026-10-01, 12 realtime samples, median 1.226 bps) never
+#      met the registry's `CHFZAR.FOREX` and the nightly read a registered
+#      instrument as ABSENT — an AMBER naming a registration nobody needs, which
+#      trains its reader to ignore ABSENT, the one verdict meant to stop an
+#      unpriced instrument trading. Now a bare symbol is resolved against the
+#      registry's own ids AT THAT VENUE by the part before the venue suffix;
+#      one match is the instrument, two or more are AMBIGUOUS and refused —
+#      never a guess (IBKR itself needs symbol, type, currency and exchange to
+#      name a contract; research note §3).
+#   2. THE UNITS. The three ISUS "drifts" (10.6 vs 18.0, 106 vs 135, 0.106 vs
+#      5.13) were 2026-10-01 preview rows written before Y08 `CP-PREVIEW-UNITS`:
+#      their `commission_bps` divides by the notional REQUESTED while the venue
+#      priced one hundredth of it, in pence. Y08's own row forbids reading such
+#      a figure. A fee is now compared IN MONEY, in the contract's currency, at
+#      the amount the VENUE says it priced (Y08's `parse_ordered_amount`, read
+#      back from the raw response where the row predates Y08), against the
+#      venue's returned BAND (`1.00 ... 1.06 GBP`) — as G37's eight measured
+#      points are pinned. A row whose priced amount or band cannot be read is
+#      UNMEASURED: an absence, never a disagreement (R4 (b)).
+#   3. THE DATE OF KNOWLEDGE. The registry was resolved with `known_by` equal
+#      to the MEASUREMENT day, so a correction registered since (ISUS v2 -> v3,
+#      addendum 677, confirmed as a CORRECTION by Hussain under 665) was
+#      invisible and every check compared against the superseded v2. Every
+#      lookup now resolves as of the measurement day KNOWN BY THE CHECK DAY,
+#      and the spread path asks `resolve()` — which reads correction rows —
+#      instead of scanning `schedules`, which lists versions only.
+
+#: The band's ends carry the rounding of the venue's own display: half a unit in
+#: the last decimal place it printed (`1.00 ... 1.06` -> 0.005). R1 — DERIVED from
+#: the response itself, so no tolerance figure is written down here.
+#:
+#: A pre-Y08 row whose priced amount cannot be read is still a measurement where
+#: the contract's currency is provably the request's: Y08's own rule forbids
+#: reading `commission_bps` only where the quote currency or unit DIFFERS from
+#: the request. A `.US` listing is USD-quoted on IBKR and the preview requests in
+#: USD, so its requested notional IS what the venue priced; an LSE line (ISUS,
+#: quoted in pence) is not, and stays UNMEASURED.
+USD_QUOTED_SUFFIXES = (".US",)
+
 
 def _instrument_key(inst: str) -> str:
     return inst[:-3] if inst.upper().endswith(".CC") else inst
 
 
+def _registry_identity(inst: str, venue: str, reg: CostRegistry):
+    """`(registry instrument id, None)` or `(None, reason)` for a measured row.
+
+    Exact id first; then the crypto vendor alias (`.CC`); then, for a symbol
+    with NO venue suffix, the registry's own ids at THIS venue whose part
+    before the suffix equals it. Two such ids are refused by name.
+    """
+    key = _instrument_key(str(inst))
+    ids = sorted({s.instrument_id for s in reg.schedules if s.venue == venue})
+    if key in ids:
+        return key, None
+    if "." not in key:
+        hits = [i for i in ids if i.split(".")[0] == key]
+        if len(hits) == 1:
+            return hits[0], None
+        if len(hits) > 1:
+            return None, (f"AMBIGUOUS: bare {key!r} names {hits} at {venue}; the "
+                          "join is refused rather than guessed — the sampler must "
+                          "write the venue-suffixed symbol")
+    return None, (f"no {venue} schedule for {key!r}: the act is a dated registration "
+                  "in execution/cost_registry.build_default_registry (addendum "
+                  "266/267 route)")
+
+
+def _venue_amount(r: dict):
+    """`(amount, currency, shares)` the VENUE says it priced, or Nones.
+
+    The row's own Y08 fields where present; otherwise Y08's parser over the
+    raw response the row kept. Shares are read from the same statement
+    (`"10.03 GBP (0.1222 Shares)"`)."""
+    import re
+    amount, ccy = r.get("ordered_amount"), r.get("ordered_currency")
+    text = str(((r.get("raw") or {}).get("amount") or {}).get("amount") or "")
+    if amount is None:
+        try:
+            from scripts.ibkr_cost_preview import parse_ordered_amount
+            amount, ccy = parse_ordered_amount(r.get("raw") or {})
+        except Exception:                                  # noqa: BLE001
+            amount, ccy = None, None
+    m = re.search(r"\(([0-9][0-9,]*\.?[0-9]*)\s+Shares?\)", text)
+    shares = float(m.group(1).replace(",", "")) if m else None
+    return (float(amount) if amount is not None else None), ccy, shares
+
+
+def _venue_band(r: dict):
+    """`(lo, hi, currency, tolerance)` of the venue's quoted commission, or
+    Nones. The tolerance is half a unit in the last decimal place printed."""
+    import re
+    text = str(((r.get("raw") or {}).get("amount") or {}).get("commission") or "")
+    raw_nums = re.findall(r"[0-9][0-9,]*\.?[0-9]*", text)
+    nums = [float(x.replace(",", "")) for x in raw_nums]
+    m = re.search(r"\b([A-Z]{3})\b", text)
+    if not nums:
+        return None, None, None, None
+    places = max(len(x.split(".")[1]) if "." in x else 0 for x in raw_nums)
+    return min(nums), max(nums), (m.group(1) if m else None), 0.5 * 10.0 ** (-places)
+
+
+def _fee_verdict(r: dict, verdict: dict, *, reg: CostRegistry, inst: str,
+                 venue: str, acct: str, day: date, known: date) -> dict:
+    side = r.get("side", "BUY")
+    if side not in ("BUY", "SELL_TO_CLOSE"):
+        side = "SELL_TO_CLOSE" if str(side).upper().startswith("S") else "BUY"
+    if r.get("source") == "what-if preview":
+        amount, ccy, shares = _venue_amount(r)
+        lo, hi, band_ccy, tol = _venue_band(r)
+        usd_quoted = str(r.get("instrument") or "").upper().endswith(USD_QUOTED_SUFFIXES)
+        if (amount is None or lo is None) and usd_quoted and r.get("fee_bps") is not None:
+            # the contract's currency is the request's: the row's own bps is
+            # read, exactly as before F10, at the requested notional
+            return _bps_verdict(r, verdict, reg=reg, inst=inst, venue=venue,
+                                acct=acct, day=day, known=known, side=side)
+        if amount is None or lo is None:
+            verdict.update(status="UNMEASURED", kind="fee", detail=(
+                "the venue's priced amount or its commission band cannot be read "
+                "from this row (a pre-Y08 preview); an absence, never a "
+                "disagreement"))
+            return verdict
+        if band_ccy and ccy and band_ccy != ccy:
+            verdict.update(status="UNMEASURED", kind="fee", detail=(
+                f"the band is in {band_ccy} and the priced amount in {ccy}; no "
+                "rate is assumed to convert them"))
+            return verdict
+        price = (amount / shares) if shares else r.get("share_price_usd")
+        try:
+            est = reg.resolve(instrument_id=inst, venue_id=venue, account_class=acct,
+                              side=side, size_usd=amount, as_of_timestamp=day,
+                              known_by=known, share_price_usd=price)
+        except CostScheduleAbsent as exc:
+            verdict.update(status="ABSENT", detail=" ".join(str(exc).split())[:200])
+            return verdict
+        except Exception as exc:                       # noqa: BLE001
+            verdict.update(status="UNRESOLVED", detail=f"{type(exc).__name__}: {str(exc)[:160]}")
+            return verdict
+        money = est.commission.bps / 1e4 * amount
+        equal = (lo - tol) <= money <= (hi + tol)
+        sched = f"{est.schedule_id}@{est.schedule_version}"
+        verdict.update(
+            kind="fee", status="EQUAL" if equal else "DRIFT", schedule=sched,
+            side=side, priced_amount=amount, priced_currency=ccy,
+            measured_band=[lo, hi], registered_money=round(money, 4),
+            measured_bps=round((hi + lo) / 2 / amount * 1e4, 4),
+            registered_bps=round(est.commission.bps, 4),
+            detail=(f"venue band {lo:.2f}-{hi:.2f} {ccy} vs registered commission "
+                    f"{money:.4f} {ccy} on {sched} ({side}, {amount:,.2f} {ccy} as "
+                    f"the venue priced it; registry known by {known})"
+                    + ("" if equal else " — the act: a new dated version of the "
+                       "schedule, or a CORRECTION if the old figure was never true "
+                       "(R-COST-CORRECTIONS)")))
+        return verdict
+    return _bps_verdict(r, verdict, reg=reg, inst=inst, venue=venue, acct=acct,
+                        day=day, known=known, side=side)
+
+
+def _bps_verdict(r: dict, verdict: dict, *, reg: CostRegistry, inst: str, venue: str,
+                 acct: str, day: date, known: date, side: str) -> dict:
+    """A fee measured in bps at the notional the row requested (Kraken's
+    TradeVolume; a USD-quoted IBKR preview) against the registry's commission."""
+    size = float(r.get("notional_usd") or 1000.0)
+    try:
+        est = reg.resolve(instrument_id=inst, venue_id=venue, account_class=acct,
+                          side=side, size_usd=size, as_of_timestamp=day,
+                          known_by=known, share_price_usd=r.get("share_price_usd"))
+    except CostScheduleAbsent as exc:
+        verdict.update(status="ABSENT", detail=" ".join(str(exc).split())[:200])
+        return verdict
+    except Exception as exc:                           # noqa: BLE001 — a per-share row without a price
+        verdict.update(status="UNRESOLVED", detail=f"{type(exc).__name__}: {str(exc)[:160]}")
+        return verdict
+    sched = f"{est.schedule_id}@{est.schedule_version}"
+    measured = float(r["fee_bps"])
+    registered = est.commission.bps
+    equal = abs(measured - registered) <= FEE_TOLERANCE_BPS
+    verdict.update(kind="fee", measured_bps=round(measured, 4),
+                   registered_bps=round(registered, 4), schedule=sched,
+                   side=side, notional_usd=size,
+                   status="EQUAL" if equal else "DRIFT",
+                   detail=(f"{r.get('source')} {measured:.4f} bps vs registered commission "
+                           f"{registered:.4f} bps on {sched} ({side}, USD {size:,.0f})"
+                           + ("" if equal else " — the act: a new dated version of the "
+                              "schedule with the measured fee, the old one closed on the "
+                              "measurement day (the Kraken v1->v2 pattern)")))
+    if r.get("next_fee_bps") is not None:
+        verdict["tier_headroom"] = (f"next tier {r['next_fee_bps']:.2f} bps at 30-day "
+                                    f"volume {r.get('next_volume')} (now {r.get('volume_30d')})")
+    return verdict
+
+
 def drift_vs_registry(rows: Sequence[dict], *, on: str,
                       registry: Optional[CostRegistry] = None) -> List[dict]:
-    """Every measured row against the registry AS OF the measurement day.
-    Never applies anything; names the act."""
+    """Every measured row against the registry AS OF the measurement day,
+    KNOWN BY the check day `on`. Never applies anything; names the act."""
     reg = registry or build_default_registry()
+    known = date.fromisoformat(str(on)[:10])
     out = []
     for r in rows:
-        inst = _instrument_key(str(r["instrument"]))
         venue = r["venue"]
         day = date.fromisoformat(str(r.get("run_on") or on)[:10])
         verdict = {"venue": venue, "instrument": r["instrument"], "run_on": str(day),
@@ -269,26 +471,30 @@ def drift_vs_registry(rows: Sequence[dict], *, on: str,
             verdict.update(status="UNMEASURED", detail=r.get("note") or "no figure in the measurement")
             out.append(verdict)
             continue
-        cands = [s for s in reg.schedules if s.instrument_id == inst and s.venue == venue]
-        if not cands:
-            verdict.update(status="ABSENT", detail=(
-                f"no {venue} schedule for {inst!r}: the act is a dated registration in "
-                "execution/cost_registry.build_default_registry (addendum 266/267 route)"))
+        inst, why = _registry_identity(str(r["instrument"]), venue, reg)
+        if inst is None:
+            verdict.update(status="AMBIGUOUS" if why.startswith("AMBIGUOUS") else "ABSENT",
+                           detail=why)
             out.append(verdict)
             continue
+        if inst != str(r["instrument"]):
+            verdict["registry_instrument"] = inst
+        cands = [s for s in reg.schedules if s.instrument_id == inst and s.venue == venue]
         acct = cands[0].account_class
-        is_spread = "median_spread_bps" in r
-        side = r.get("side", "BUY")
-        size = float(r.get("notional_usd") or 1000.0)
-        if is_spread:
-            # a spread needs neither size nor share price: read the schedule
-            # that covers the day directly
-            live = [s for s in cands if s.covers(day, day)]
-            if not live:
+        if "median_spread_bps" in r:
+            # a spread needs neither size nor share price, but the ROW that
+            # answers is resolve()'s — which reads correction rows — never a
+            # scan of `schedules`. A per-share schedule wants a price to
+            # resolve at all; 100 locates the row and moves no spread.
+            try:
+                est = reg.resolve(instrument_id=inst, venue_id=venue, account_class=acct,
+                                  side="BUY", size_usd=1000.0, as_of_timestamp=day,
+                                  known_by=known, share_price_usd=100.0)
+            except CostScheduleAbsent:
                 verdict.update(status="ABSENT", detail=f"no {venue} schedule for {inst!r} covers {day}")
                 out.append(verdict)
                 continue
-            sched_obj = live[0]
+            sched_obj = reg.row_for(est)
             measured = float(r["median_spread_bps"])
             registered = sched_obj.spread_bps
             tol = SPREAD_TOLERANCE_REL * max(registered, 1e-9)
@@ -298,41 +504,13 @@ def drift_vs_registry(rows: Sequence[dict], *, on: str,
                            registered_bps=registered, schedule=sched,
                            status="EQUAL" if equal else "DRIFT",
                            detail=(f"quote-sampled median spread {measured:.3f} bps vs registered "
-                                   f"{registered} on {sched}" + ("" if equal else
+                                   f"{registered} on {sched} (known by {known})" + ("" if equal else
                                    " — the act: a new dated version with the measured spread "
                                    "(spread_spread from the sample's p90-min)")))
             out.append(verdict)
             continue
-        try:
-            est = reg.resolve(instrument_id=inst, venue_id=venue, account_class=acct,
-                              side=side, size_usd=size, as_of_timestamp=day,
-                              share_price_usd=r.get("share_price_usd"))
-        except CostScheduleAbsent as exc:
-            verdict.update(status="ABSENT", detail=" ".join(str(exc).split())[:200])
-            out.append(verdict)
-            continue
-        except Exception as exc:                       # noqa: BLE001 — a per-share row without a price
-            verdict.update(status="UNRESOLVED", detail=f"{type(exc).__name__}: {str(exc)[:160]}")
-            out.append(verdict)
-            continue
-        sched = f"{est.schedule_id}@{est.schedule_version}"
-        if True:
-            measured = float(r["fee_bps"])
-            registered = est.commission.bps
-            equal = abs(measured - registered) <= FEE_TOLERANCE_BPS
-            verdict.update(kind="fee", measured_bps=round(measured, 4),
-                           registered_bps=round(registered, 4), schedule=sched,
-                           side=side, notional_usd=size,
-                           status="EQUAL" if equal else "DRIFT",
-                           detail=(f"{r.get('source')} {measured:.4f} bps vs registered commission "
-                                   f"{registered:.4f} bps on {sched} ({side}, USD {size:,.0f})"
-                                   + ("" if equal else " — the act: a new dated version of the "
-                                      "schedule with the measured fee, the old one closed on the "
-                                      "measurement day (the Kraken v1->v2 pattern)")))
-            if r.get("next_fee_bps") is not None:
-                verdict["tier_headroom"] = (f"next tier {r['next_fee_bps']:.2f} bps at 30-day "
-                                            f"volume {r.get('next_volume')} (now {r.get('volume_30d')})")
-        out.append(verdict)
+        out.append(_fee_verdict(r, verdict, reg=reg, inst=inst, venue=venue, acct=acct,
+                                day=day, known=known))
     return out
 
 

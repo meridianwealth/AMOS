@@ -2303,6 +2303,14 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             # `final` in one direction (642's floor) and `effective_trials`
             # for an allowed retry (643 (3)); nothing else.
             discipline=_hd)
+        # F10 (CL-06, and the health estate's ask item 1, *"the charged cost
+        # per judged cell, bps and basis, as the judge used them"*): the cost
+        # the doors were judged at, its source, and whether the ORDER EDGE can
+        # price this instrument — `cost_source == "registry"` IS that, because
+        # the registry was asked through T2's own oracle (`cell_cost`).
+        from adaptive_apex.research import cell_cost as _ccm
+        row["cost"] = _ccm.cost_record(cost=cost, source=cost_source,
+                                       basis=cost_basis)
         mark(cell, f"judged: {row['judgement']}"
                    + (" FINAL PASS" if final else ""),
              tier=tier, family=family, judged=row)
@@ -2316,6 +2324,22 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             with PASSES.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(row, ensure_ascii=False)
                          + "\n")
+            # F10 / CL-06: a pass the order edge cannot price names its own
+            # unblock NOW — a dated registration for this instrument — rather
+            # than being refused weeks later at T2 with no record asking for
+            # the act (5 of 15 T2 rows on 2026-10-12). One row per pass; the
+            # reader `cell_cost.open_registration_needs` folds them per
+            # INSTRUMENT and drops any the registry has priced since.
+            _need = _ccm.registration_need(
+                run_on=use_run_on, instrument=sym, interval=hunt_iv,
+                strategy_id=strategy.strategy_id, family=family,
+                source=cost_source, basis=cost_basis)
+            if _need is not None:
+                with (STATE / _ccm.REGISTRATION_NEEDS_BASENAME).open(
+                        "a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(_need, ensure_ascii=False) + "\n")
+                log(f"  [{sym}] PASS IS NOT PRICEABLE AT T2 — registration "
+                    f"need recorded ({_ccm.REGISTRATION_NEEDS_BASENAME})")
             # NEVER STOP THE LOOP (operator, 2026-08-30): the
             # pass is on the file for the monitor; continue.
             log(f"\n*** FINAL PASS: {strategy.strategy_id} "
@@ -2389,81 +2413,6 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
         # names the gap rather than silently dropping the vendor
         # dimension, so the row is still distinguishable.
         iv_key = f"{sym}@{hunt_iv}@UNROUTED"
-    # `G09 CP-FABRIC-COST` (2026-10-02): the fabric publishes a
-    # per-instrument cost block and creation reads it. The flat
-    # per-class constant was never laziness — it was *"the only thing
-    # that can price a 120-row universe against a 10-row registry"*
-    # (`prospecting/cost_coverage.py`). Coverage is now 105 of 120, so
-    # the constant becomes the declared FALLBACK rather than the answer.
-    #
-    # Measured over those 105: the all-in round trip runs 160.24 to
-    # 13,373.70 bps and **every one is DEARER than the 160 bps
-    # constant**, because `CLASS_COST["crypto"]` is `2 x 80` — fee only,
-    # with no spread term at all.
-    # `G34 CP-SYMBOL-NS` (2026-10-03): the block is resolved across
-    # TWO namespaces. This loop hunts the DATA-VENDOR spelling
-    # (`ACA-USD.CC`) and every published block keys on the VENUE's own
-    # symbol (`ACA-USD`), so a direct `.get(sym)` found 38 of the 148
-    # published blocks and missed 110. **No suffix is stripped**: the
-    # translation is READ from this entry's own operator-ruled
-    # `trade_via`, and the venue it names is CHECKED against the
-    # block's. See `cost_coverage.resolve_block_for_symbol`.
-    from adaptive_apex.prospecting.cost_coverage import (
-        resolve_block_for_symbol)
-    _route = resolve_block_for_symbol(
-        cost_blocks_for(run_on), symbol=sym,
-        trade_via=spec.get("trade_via"))
-    _blk = _route.block
-    # **THE LOADER'S OWN FAILURE, READ RATHER THAN INFERRED
-    # (addendum 549).** `cost_blocks_error` was written so a caller
-    # could not read the sentinel as an instrument, and until this
-    # date NOTHING CALLED IT. So when the loader died the fallback
-    # basis said *"no cost block published for <sym>"* — true of the
-    # map in hand and false about the world, since 148 blocks were
-    # published and the loader had crashed before reading them. **A
-    # per-class fallback that cannot say WHY is indistinguishable
-    # from the feature being absent**, which is the exact sentence
-    # the `except` in `cost_blocks_for` carries about the last time
-    # this happened. Named here so the next loader failure is one
-    # grep away instead of one build away.
-    _loader_error = cost_blocks_error(run_on)
-    if _blk is not None and _blk.get("round_trip") is not None:
-        cost = float(_blk["round_trip"])
-        cost_source = _blk["source"]
-        cost_basis = _blk["basis"]
-    else:
-        cost = CLASS_COST.get(cls, DEFAULT_COST)
-        cost_source = "class_interim"
-        if _loader_error:
-            # A DISTINCT source, because "no block for this symbol"
-            # and "no blocks for anything" are different facts and
-            # only one of them is about this instrument. Kept as a
-            # REFINEMENT of the declared fallback rather than a
-            # ternary, so `test_the_FALLBACK_is_declared_and_names_
-            # itself_as_not_a_measurement`'s pin on the literal
-            # assignment still holds — the check is right and does
-            # not move for this build (R3).
-            cost_source = "class_interim_loader_failed"
-            _why = (f"THE COST BLOCK LOADER FAILED and no block could "
-                    f"be read for ANY instrument: {_loader_error}")
-        elif _blk is not None:
-            _why = (_blk.get("reason")
-                    or f"no cost block published for {sym}")
-        else:
-            # `G34`: the ROUTE's own reason, which names what was
-            # tried — the symbol, the declared trade route, or the
-            # venue contradiction that was refused. The old sentence
-            # said only "no cost block published for <sym>" and could
-            # not tell a missing block from a refused one.
-            _why = _route.reason
-        cost_basis = (
-            f"declared per-class interim {cost*1e4:.0f}bps for class "
-            f"{cls!r} — NOT a measurement of this instrument. " + _why)
-    _cost_band = None
-    if _blk is not None:
-        from adaptive_apex.prospecting.cost_coverage import (
-            band_from_block)
-        _cost_band = band_from_block(_blk)
     screening_note = str(spec.get("screening", "")) + \
         ("; trade route: " + str(spec.get("trade_via", ""))
          if spec.get("trade_via") else "") + \
@@ -2610,6 +2559,131 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
                        indent=1, sort_keys=True), encoding="utf-8")
     except Exception:
         pass
+
+    # F10 `LOOP-COST-INPUT` (fault rows CL-17 and CL-06, ledger addendum of
+    # 2026-10-12; `adaptive_apex/research/cell_cost.py` carries the rules and
+    # `research/R-F10-loop-cost-input.md` the evidence). MOVED here from above
+    # the series fetch, unchanged in what it reads, because a per-share
+    # schedule (the four registered US equities) is not a number without the
+    # share price, and the series' last close is the price this cell has.
+    # Nothing between the old site and this one read `cost`.
+    #
+    # THREE SOURCES, SENIOR FIRST, priced at the ONE notional every published
+    # block already uses (`cost_coverage.BLOCK_NOTIONAL_USD`):
+    #   1. the REGISTRY, asked through T2's own oracle (`resolve_cost_dial`), so
+    #      `cost_source == "registry"` IS "the order edge can price this" —
+    #      before F10 the registry was never asked about an instrument the
+    #      fabric did not target, and all nine it can price were charged the
+    #      class interim (ATEYY 11.02 bps against 66.5; CHFSGD 11.02 against
+    #      81.4);
+    #   2. a venue-measured fabric block (strictly junior, as `G09` rules);
+    #   3. the declared interim, keyed on WHAT THE INSTRUMENT IS and not on the
+    #      universe bucket: 125 fx pairs sit in `equities_singles` and four
+    #      crypto pairs in `research_only`, and both were charged the EQUITY
+    #      figure.
+    from adaptive_apex.research import cell_cost as _ccm
+    _px = series[-1][1] if series and series[-1][1] else None
+    _reg = _ccm.registry_cost(sym, as_of=run_on, share_price_usd=_px)
+    # `G09 CP-FABRIC-COST` (2026-10-02): the fabric publishes a
+    # per-instrument cost block and creation reads it. The flat
+    # per-class constant was never laziness — it was *"the only thing
+    # that can price a 120-row universe against a 10-row registry"*
+    # (`prospecting/cost_coverage.py`). Coverage is now 105 of 120, so
+    # the constant becomes the declared FALLBACK rather than the answer.
+    #
+    # Measured over those 105: the all-in round trip runs 160.24 to
+    # 13,373.70 bps and **every one is DEARER than the 160 bps
+    # constant**, because `CLASS_COST["crypto"]` is `2 x 80` — fee only,
+    # with no spread term at all.
+    # `G34 CP-SYMBOL-NS` (2026-10-03): the block is resolved across
+    # TWO namespaces. This loop hunts the DATA-VENDOR spelling
+    # (`ACA-USD.CC`) and every published block keys on the VENUE's own
+    # symbol (`ACA-USD`), so a direct `.get(sym)` found 38 of the 148
+    # published blocks and missed 110. **No suffix is stripped**: the
+    # translation is READ from this entry's own operator-ruled
+    # `trade_via`, and the venue it names is CHECKED against the
+    # block's. See `cost_coverage.resolve_block_for_symbol`.
+    from adaptive_apex.prospecting.cost_coverage import (
+        resolve_block_for_symbol)
+    _blocks = cost_blocks_for(run_on)
+    _route = resolve_block_for_symbol(
+        _blocks, symbol=sym,
+        trade_via=spec.get("trade_via"))
+    _blk = _route.block
+    # **THE LOADER'S OWN FAILURE, READ RATHER THAN INFERRED
+    # (addendum 549).** `cost_blocks_error` was written so a caller
+    # could not read the sentinel as an instrument, and until this
+    # date NOTHING CALLED IT. So when the loader died the fallback
+    # basis said *"no cost block published for <sym>"* — true of the
+    # map in hand and false about the world, since 148 blocks were
+    # published and the loader had crashed before reading them. **A
+    # per-class fallback that cannot say WHY is indistinguishable
+    # from the feature being absent**, which is the exact sentence
+    # the `except` in `cost_blocks_for` carries about the last time
+    # this happened. Named here so the next loader failure is one
+    # grep away instead of one build away.
+    _loader_error = cost_blocks_error(run_on)
+    if _reg.priced:
+        cost = _reg.round_trip
+        cost_source = _ccm.REGISTRY
+        cost_basis = _reg.basis
+    elif (_blk is not None and _blk.get("round_trip") is not None
+          and _blk.get("source") != _ccm.REGISTRY):
+        # A REGISTRY block is never read here: the registry was asked
+        # directly above and refused, and a published registry block's
+        # `round_trip` is ONE leg (`cost_block` prices `side="BUY"` only),
+        # half the round trip — measured 2026-10-12 on CHFZAR, BTC and AMD.
+        # The block is published at USD 1,000; an fx block is carried to the
+        # creation notional (`cell_cost.block_round_trip` says how).
+        cost, _carry = _ccm.block_round_trip(
+            _blk, _ccm.cost_kind(sym, trade_via=spec.get("trade_via")),
+            as_of=run_on)
+        cost_source = _blk["source"]
+        cost_basis = (_blk["basis"] + ("; " + _carry if _carry else "")
+                      + "; " + _reg.absence_note)
+    else:
+        _kind = _ccm.cost_kind(sym, trade_via=spec.get("trade_via"))
+        cost = _ccm.kind_interim(
+            _kind, symbol=sym, as_of=run_on, crypto_rt=CLASS_COST["crypto"],
+            equity_rt=DEFAULT_COST,
+            peers=_ccm.peer_round_trips(_blocks, _kind, as_of=run_on)).round_trip
+        _kind_basis = _ccm.kind_interim(
+            _kind, symbol=sym, as_of=run_on, crypto_rt=CLASS_COST["crypto"],
+            equity_rt=DEFAULT_COST,
+            peers=_ccm.peer_round_trips(_blocks, _kind, as_of=run_on)).basis
+        cost_source = "class_interim"
+        if _loader_error:
+            # A DISTINCT source, because "no block for this symbol"
+            # and "no blocks for anything" are different facts and
+            # only one of them is about this instrument. Kept as a
+            # REFINEMENT of the declared fallback rather than a
+            # ternary, so `test_the_FALLBACK_is_declared_and_names_
+            # itself_as_not_a_measurement`'s pin on the literal
+            # assignment still holds — the check is right and does
+            # not move for this build (R3).
+            cost_source = "class_interim_loader_failed"
+            _why = (f"THE COST BLOCK LOADER FAILED and no block could "
+                    f"be read for ANY instrument: {_loader_error}")
+        elif _blk is not None:
+            _why = (_blk.get("reason")
+                    or f"no cost block published for {sym}")
+        else:
+            # `G34`: the ROUTE's own reason, which names what was
+            # tried — the symbol, the declared trade route, or the
+            # venue contradiction that was refused. The old sentence
+            # said only "no cost block published for <sym>" and could
+            # not tell a missing block from a refused one.
+            _why = _route.reason
+        cost_basis = (
+            f"declared per-class interim {cost*1e4:.0f}bps for class "
+            f"{_kind!r} (universe bucket {cls!r}) — "
+            "NOT a measurement of this instrument. "
+            f"{_kind_basis}. " + _why + "; " + _reg.absence_note)
+    _cost_band = None
+    if _blk is not None and cost_source != _ccm.REGISTRY:
+        from adaptive_apex.prospecting.cost_coverage import (
+            band_from_block)
+        _cost_band = band_from_block(_blk)
 
     data_date = series[-1][0]
     cell_run_on = data_date if args.continuous else run_on
