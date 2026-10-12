@@ -1,0 +1,23 @@
+{
+ "15m": {
+  "files": 29,
+  "median_corr_with_buy_and_hold": 0.9988707534590837,
+  "median_entries_per_1000_bars": 9.333333333333334,
+  "median_in_market": 0.9906666666666667,
+  "min_in_market": 0.8813333333333333
+ },
+ "1h": {
+  "files": 30,
+  "median_corr_with_buy_and_hold": 0.964849680739825,
+  "median_entries_per_1000_bars": 59.0,
+  "median_in_market": 0.9410000000000001,
+  "min_in_market": 0.827
+ },
+ "daily": {
+  "files": 30,
+  "median_corr_with_buy_and_hold": 0.8576663405594114,
+  "median_entries_per_1000_bars": 264.33333333333337,
+  "median_in_market": 0.7356666666666667,
+  "min_in_market": 0.5946969696969697
+ }
+}
