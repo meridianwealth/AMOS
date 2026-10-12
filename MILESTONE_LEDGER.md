@@ -80900,6 +80900,18 @@ passing; (3) what it unblocks: which strategies and instruments and how close ea
 *"yes"*. **So:** this extends sub-ruling 7's wiring condition (above) to the sufficiency door, and the CL-41 build
 under F03 owes it. CL-41 is now fully ruled: (ii) the variant cap and (i) the tiered park line.
 
+*Dated note, 2026-10-12 (rulings sitting): CL-14 CLOSED as answered (RULED).* Evidence: `scripts/mc_f10_rulings.py`,
+`artifacts/f10_rulings_2026-10-09/` (committed 514e396; grade D, the 60%-null prior E). Put to him: the toll
+(`config/hunt_config.yaml` `min_capture_toll_multiple: 1.0`) stays at break-even, screening out only cells that
+cannot pay their own trading cost; the edge bar stays where it is ruled, R-ECON-1 at four times cost at the deployed
+size (addenda 619 and 665) with the judge's existing three-times cost door before it; raising the toll loses more
+than one real edge per bad strategy stopped at every step above 1x (1.2 to 3.6 under the 60%-null prior, 4.7 to 12.9
+uniform; 46% of economic Kraken edges killed at 4x against 13% at 1x), which addendum 624 ruled against; no funded
+strategy changes on today's record; and the toll's real defect is the cost INPUT it multiplies (fixing it cuts
+uneconomic passes 30 to 42% at 1x), which is engineering, CL-17. **Hussain, verbatim:** *"yes"*. **So:** CL-14 is
+closed with this dated disposition; the toll multiple stays 1.0; no figure changes; the cost-input fix stays with
+CL-17 / CL-06 in F10.
+
 ## Addendum 666 — F20 `HEALTH-ESTATE`'s last row folded onto `L14 CR-CHECK-CAN-ANSWER` (CL-163): component 41 graded the T1→T2 GATE's outcomes as the promotion judge's verdicts on **all four lenses**, not one — `Q41.C1` and `Q41.G1` GREEN on **47 of 47** nights, `Q41.P1` AMBER **19 times** on the gate's holding count under the judge's name; the lenses now read the judge's own verdict ledger, stage record and T2 status together, **20 of 20 plants fire on their own clause, 0 false alarms on worlds the REAL writer produced, and the removed check catches 1 of 20**; building it found the writer's own defect, logged as CL-169, and a second check reading the OLDEST rows of two outgrown stores, logged and fixed as CL-170 — F20 has no open row (2026-10-09)
 
 **The gap (R3), named before the build.** The v10 master's component 41 (`amos_health_checker_v10.yaml`) asks of the promotion judge: *"Four verdicts by construction cases? Demote on one alarm; promote on full gate only?"*, *"Verdicts issued when evidence crosses lines (same day, measurement lane)?"*, *"Every verdict in the ledger with thresholds in force?"* and *"Verdict vindication (once matured)."* `adaptive_apex/health/monitors.py` wired every one of those lenses to `data/tester/t2_status.json`, the T1→T2 gate's outcomes: `WIRINGS[41]` was component 39's row. What the estate did in the gap's absence: it reported "N verdicts: states known, reasons written" over the gate's rows, so a judge that never ran and one that works read the same.
