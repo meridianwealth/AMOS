@@ -496,6 +496,9 @@ FAULT_CLASS: Dict[str, str] = {
     # artifacts/ append-only rule enforced nowhere; gates rewrite cited
     # records
     "CL-205": "K09",
+    # a grid whose unused parameter repeats each distinct config, so the
+    # family's trial count is doubled
+    "CL-206": "K08",
     # the size of a statistical test on a world class its gate never sampled;
     # a research result, no record instance to plant
     "CL-203": "K00:measured",
