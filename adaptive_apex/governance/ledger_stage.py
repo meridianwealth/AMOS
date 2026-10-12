@@ -674,3 +674,39 @@ def evidence_not_in_commit(head_text: str, wt_text: str, root,
     return EvidenceVerdict(ok=not reasons, refused=tuple(refused),
                            allowed=tuple(allowed), head_debt=debt,
                            reasons=tuple(reasons), recited=tuple(reread))
+
+
+def snapshot_citations(head_text: str, wt_text: str, root,
+                       mine: Iterable[int] = (),
+                       notes_under: Iterable[int] = ()) -> Tuple[Tuple[str, ...], tuple]:
+    """F58 / CL-167: does every live store the carried text cites point at
+    an evidence snapshot? Returns (reasons, citations).
+
+    The ruling (ledger addendum 665, note of 2026-10-12): *"ledger citations
+    point at the snapshot"*. Once a D or E store has left git it is in no
+    clone, so a bare path to it is the reference-rot case the F45 note
+    graded A (Klein et al. 2014; Zittrain et al. 2014): `evidence_not_in_commit`
+    above skips an ignored file by design and would pass it SILENTLY. Here
+    the caller's OWN addendum or note citing such a store is refused unless
+    it carries an `evidence@<commit>` token naming a snapshot on
+    `evidence/live-stores` that holds the store
+    (`adaptive_apex/governance/evidence_snapshot.py` `citations`). Another
+    session's travelling block is NAMED, never refused — this commit does not
+    create that gap. Only the CARRIED text is read, so no existing addendum is
+    held hostage."""
+    from adaptive_apex.governance import evidence_snapshot as ES
+    own = set(mine) | set(notes_under)
+    cites = ES.citations(_carried(head_text, wt_text), str(root), own,
+                         cited_tokens=_cited_tokens)
+    bad = [c for c in cites if c.mine and c.state in ("NO_TOKEN", "UNHELD")]
+    reasons = []
+    if bad:
+        nums = sorted({c.number for c in bad})
+        files = sorted({c.rel for c in bad})
+        reasons.append(
+            f"your addend{'um' if len(nums) == 1 else 'a'} {nums} cite "
+            f"{len(files)} live store(s) the CL-167 ruling takes out of git "
+            f"without an evidence snapshot that holds them ({' '.join(files)}) "
+            f"— run `py -3.14 tools/evidence_snapshot.py take --addendum {nums[0]}` "
+            f"and put the evidence@<commit> token it prints in the addendum")
+    return tuple(reasons), tuple(cites)

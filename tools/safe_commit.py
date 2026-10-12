@@ -60,7 +60,15 @@ def ledger_reasons(repo: str, p, a) -> list:
                                a.allow_unstaged_evidence,
                                also_staged=[x.path for x in p.paths],
                                index=in_head)
-    out = [f"{LEDGER}: {r}" for r in (*v.reasons, *e.reasons)]
+    # F58 / CL-167: a carried citation of a live store must name an evidence
+    # snapshot holding it (`ledger_stage.snapshot_citations`).
+    from adaptive_apex.governance.ledger_stage import snapshot_citations
+    snap_reasons, cites = snapshot_citations(head, new, repo, a.mine, a.note_under)
+    for c in cites:
+        if not c.mine and c.state in ("NO_TOKEN", "UNHELD"):
+            print(f"  travelling addendum {c.number} cites live store {c.rel} "
+                  f"with no evidence snapshot (named, not refused): {c.detail}")
+    out = [f"{LEDGER}: {r}" for r in (*v.reasons, *e.reasons, *snap_reasons)]
     if not v.ok and not v.reasons:
         out.append(f"{LEDGER}: the ledger proof refused it")
     if not e.ok and not e.reasons:
@@ -98,6 +106,12 @@ def main(argv=None, repo: str = None) -> int:
     ap.add_argument("--allow-unstaged-evidence", type=int, action="append",
                     default=[], help="ledger: ANOTHER session's addendum that may "
                     "travel without the files it cites, once its owner says so")
+    # F58 / CL-167: take a tracked live store out of the tree, file kept on disk
+    ap.add_argument("--untrack", action="append", default=[],
+                    help="PATH: a tracked live store to remove from the tree "
+                    "(the file stays on disk); only a class the CL-167 ruling "
+                    "takes out of git")
+    ap.add_argument("--untrack-file", help="a file listing --untrack paths, one per line")
     ap.add_argument("paths", nargs="*")
     a = ap.parse_args(argv)
     repo = str(repo or REPO)
@@ -124,8 +138,12 @@ def main(argv=None, repo: str = None) -> int:
             base = heads[0]
             print(f"base: {base[:9]} (the HEAD your claim recorded)")
     try:
+        untrack = list(a.untrack)
+        if a.untrack_file:
+            untrack += [ln.strip() for ln in Path(a.untrack_file).read_text(
+                encoding="utf-8").splitlines() if ln.strip()]
         p = SC.plan(repo, a.paths, blobs=blobs, base=base, session=a.session,
-                    claims_ledger=ledger)
+                    claims_ledger=ledger, untrack=untrack)
     except SC.Refused as exc:
         print(f"REFUSED: {exc}")
         return 1

@@ -148,23 +148,59 @@ def run_arch_light(run_on: str, receipts: list) -> None:
         AppendOnlyMonitor, estate_orphan_citations, orphan_citations,
         stale_exemptions)
     from adaptive_apex.governance.ruling_register import RULINGS
+    import collections
     import glob as _glob
     mon = AppendOnlyMonitor()
-    for ledger_path in ("MILESTONE_LEDGER.md", "data/trials/kc4_pool.jsonl",
-                        "data/prospecting/fabric_ledger.jsonl",
-                        "data/tester/telemetry.jsonl",
-                        "data/health/harness_ledger.jsonl"):
+    # F58 / CL-167 (2026-10-12): every D and E store the ruling takes out of
+    # git, not four. Read from the classes ON DISK, so a store born later is
+    # watched without a list to edit; whole-file `.json` members are
+    # snapshotted but not prefix-checked (they are rewritten whole by
+    # design). Measured before widening: 57 of 57 D/E `.jsonl` stores were
+    # strict prefix-extensions across every committed version, and the one
+    # apparent shrink in the history (bg_regime_proposals, 8482b47) was a
+    # commit deleting the tracked store by accident — the hazard itself.
+    from adaptive_apex.governance import live_stores as _LS
+    live = [p for p in _LS.on_disk(".", _LS.SNAPSHOT) if p.endswith(".jsonl")]
+    for p in ("data/trials/kc4_pool.jsonl", "data/prospecting/fabric_ledger.jsonl",
+              "data/tester/telemetry.jsonl", "data/health/harness_ledger.jsonl"):
+        if p not in live:          # the four it always watched: a missing one is RED
+            live.append(p)
+    _names = collections.Counter(os.path.basename(p) for p in live)
+    for ledger_path in ["MILESTONE_LEDGER.md"] + sorted(live):
         verdict = mon.check_and_update(ledger_path)
+        base = os.path.basename(ledger_path)
+        qname = base if _names[base] <= 1 else ledger_path[len("data/"):]
         receipts.append(CheckReceipt(
             run_on=run_on, checker="ARCHITECTURE", component_no=48,
             component_label="Shared truth layer",
-            question_id=f"ARCH.append_only.{os.path.basename(ledger_path)}",
+            question_id=f"ARCH.append_only.{qname}",
             outcome=verdict, seed=None, inputs_note=f"ledger={ledger_path}",
             detail=(("append-only holds" if verdict == "GREEN" else
                      "first sight — snapshot taken" if verdict == "SKIPPED"
                      else f"MUTATION: {ledger_path} history rewritten")
                     # I58 / CL-110: what changed, when anything did
                     + (f" — {mon.last[ledger_path]}" if mon.last.get(ledger_path) else ""))))
+    # F58 / CL-167: the WEEKLY snapshot the ruling owes ("weekly and at each
+    # addendum"), due from the nightly's own date, never the clock. Git
+    # plumbing onto evidence/live-stores only: no working tree, no shared
+    # index, no HEAD. A refusal is a receipt, never a crash of the nightly.
+    try:
+        from adaptive_apex.governance import evidence_snapshot as _ES
+        if _ES.weekly_due(".", run_on):
+            snap = _ES.take(".", run_on, reason="weekly (nightly)")
+            outcome = "GREEN" if not snap.not_captured else "AMBER"
+            detail = (f"snapshot {snap.commit[:12] if snap.commit else 'unchanged'}: "
+                      f"{len(snap.captured)} captured, {len(snap.carried)} carried"
+                      + (f"; NOT captured {snap.not_captured}" if snap.not_captured else ""))
+        else:
+            outcome, detail = "GREEN", f"not due: newest snapshot {(_ES.newest('.') or '')[:12]}"
+    except Exception as exc:                                  # said, never silent
+        outcome, detail = "ERROR", f"could not run: {type(exc).__name__}: {exc}"
+    receipts.append(CheckReceipt(
+        run_on=run_on, checker="ARCHITECTURE", component_no=48,
+        component_label="Shared truth layer", question_id="ARCH.evidence_snapshot",
+        outcome=outcome, seed=None, inputs_note=f"ref={'refs/heads/evidence/live-stores'}",
+        detail=detail))
     ids = {r.ruling_id for r in RULINGS}
     # CL-115 (2026-10-07): the scope was the HEALTH PACKAGE, 102 files, so a
     # ruling cited anywhere else was invisible to this receipt -- which is why

@@ -1,0 +1,264 @@
+"""Which files under `data/` are LIVE stores, and what the CL-167 ruling does
+with each class — the one table every other part of F58 reads.
+
+THE RULING (Hussain, 2026-10-12, "yes"; dated note under ledger addendum
+665): *"the live record files stop being tracked by git and stay where they
+are (no code change); their history is kept as dated, hashed snapshots on a
+separate evidence branch, weekly and at each addendum, and ledger citations
+point at the snapshot; the kill switch and live-order state leave git
+entirely; write-once files and fixtures stay in git."* Scope ruled: the D
+and E classes leave git under the snapshot route; R, M, L, S and K leave
+git; W and F stay tracked; `tester/strategy_metrics.json` and
+`tester/t2_status.json` are treated as E.
+
+THE CLASSES ARE PORTED, NOT RE-DERIVED. `CLASS_RULES` and `classify` are
+`scripts/mc_cl167_live_stores.py`'s, the rules the ruling was given on
+(`artifacts/cl167_2026-10-09/dispositions.json`), copied so library code
+never imports a script. `tests/test_f58_live_stores.py` holds the two in
+agreement on every tracked path, so a rule edited in one place fails.
+Re-measured 2026-10-12 on HEAD 8fee97b: 604 tracked files under `data/`,
+the same classes file for file, none unclassified.
+
+A file NO rule claims is `U-UNCLASSIFIED` and is never defaulted into a
+class: `safe_commit` refuses to commit one until a rule claims it, so a new
+store is classified by a person reading its writer, once.
+
+What this module does NOT decide: the kill switch reading ENABLED when its
+file is missing (`adaptive_apex/runtime/kill_switch.py`
+`MISSING_FILE_DEFAULT_ENABLED`) — the ruling names it as the runtime
+owner's question. Leaving git makes a missing file MORE likely (a
+`clean -x`), and `store_floor` reports it; it does not change the default.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+import subprocess
+from typing import Dict, List, Optional, Tuple
+
+F, W, R, L, K, M, D, E, S, U = ("F-FIXTURE", "W-WRITE-ONCE", "R-RUNTIME",
+                                "L-LOG", "K-CONTROL", "M-MEMORY",
+                                "D-DEDUP+EVIDENCE", "E-EVIDENCE-LEDGER",
+                                "S-DERIVED", "U-UNCLASSIFIED")
+
+#: the ruled disposition of each class
+STAYS = frozenset({F, W})                  # tracked in git
+SNAPSHOT = frozenset({D, E})               # leave git; history kept as snapshots
+LEAVES = frozenset({R, L, K, M, D, E, S})  # leave git (SNAPSHOT is a subset)
+
+#: Ruled: "Per the research note's §6, `tester/strategy_metrics.json` and
+#: `tester/t2_status.json` are treated as E" (the 665 note). Both are
+#: "the record" by a CLAUDE.md pointer while being rewritten whole.
+PROMOTED_TO_E = frozenset({"data/tester/strategy_metrics.json",
+                           "data/tester/t2_status.json"})
+
+# ------------------------------------------------------------ the ported rules
+FIXTURE_DIRS = {"plants", "backtests", "specifications", "infra_validation",
+                "markets", "batches", "calibration", "receipts", "research"}
+CLASS_RULES = [
+    (K, lambda p: p in {"data/kill_switch.json", "data/live_state.json",
+                        "data/loop_state/sim_kill_switch.json"}),
+    (R, lambda p: p.startswith("data/daemon/") or "heartbeat" in p
+        or p.endswith(("updates_offset.json", "watcher_state.json", "ask_pending.json.last",
+                       "alerts/sitting.json"))),
+    (L, lambda p: p.endswith(".log")),
+    (D, lambda p: p in {
+        "data/loop_state/bg_progress.jsonl", "data/trials/kc4_pool.jsonl",
+        "data/trials/holdout_reservations.jsonl", "data/forward/processed.jsonl",
+        "data/tester/loop_progress.jsonl", "data/prospecting/loop_progress.jsonl",
+        "data/tester/t1_state.jsonl", "data/runs/runs.jsonl", "data/alerts/outbox.jsonl",
+        "data/health/work_orders.jsonl", "data/loop_state/bg_passes.jsonl",
+        "data/loop_state/bg_failures.jsonl", "data/compliance/screening_register.jsonl",
+        "data/compliance/review_queue.jsonl", "data/compliance/kraken_listing_queue.jsonl",
+        "data/forward/lesson_resolutions.jsonl", "data/tester/settled_parks.jsonl",
+        "data/tester/t0_frozen.jsonl", "data/tester/registry.jsonl",
+        "data/health/closure_chain.jsonl", "data/health/findings.jsonl",
+        "data/health/backfill_done.json"}),
+    (M, lambda p: any(k in p for k in (
+        "alive_baselines", "alive_last_", "_state.json", "store_invariants.json",
+        "append_only_snapshots.json", "append_only_prev/", "authority_ladder.json",
+        "productive_baselines.json", "predictive_signals.json", "fix_queue.json",
+        "targeting_table.json", "table_k.json", "frontier.json", "bucket_odds_v1.json",
+        "screen_buckets.json", "presence_records.json", "decay_flags.json",
+        "gate_feedback.json", "bg_data_gate.json", "bg_tier_rerule.json",
+        "bg_regime_dials.json", "bg_regime_lag_live.json", "stamp_weights.json",
+        "router_credits.jsonl", "cross_asset_panel"))),
+    (W, lambda p: p.endswith("preregistration.md") or "/dossiers/" in p
+        or re.search(r"\d{4}-\d{2}-\d{2}", p) is not None or "/mc_" in p
+        or "/probe" in p or "sim_envelope" in p or p.endswith((
+            "authority_signoff.json", "goal_contract.json", "opportunity_list.json",
+            "t2_envelope_v1.json", "envelope_phase1.json", "cs_momentum_first_spawn.json",
+            "bucket_cut_v1.json", "crowding_gate.json", "exploration_slice.json",
+            "ratio_screen_report.json", "ask_plants.jsonl", "regime_estimator_accuracy.json",
+            "hunt_arm_rates_measured.json", "regime_lag_dial.json",
+            "conviction_register.json"))
+        or "/forward/loop_" in p),
+    (S, lambda p: p.endswith((
+        "full_assurance_report.json", "full_assurance_report.txt", "reach.json",
+        "layer_map.json", "capability_matrix.json", "spec_requirements.json",
+        "structure.json", "crew_page.html", "loop_stages.json", "t2_status.json",
+        "strategy_metrics.json", "blocked_snapshot.json", "blocked_snapshot_t1.json",
+        "data_need.json", "effective_outcomes.json", "protocol_lens.json",
+        "unverified_figures.json", "stage_plants.json", "field_reach.json",
+        "blank_fields.json", "cost_sensitivity_latest.json", "freeze_board.json",
+        "harmony_joints.json", "command_map.json", "fix_queue_register_rows.md",
+        "runbook_vindication.json"))),
+    (E, lambda p: p.endswith(".jsonl")),
+]
+
+
+def census_class(p: str) -> str:
+    """The class the ruling was GIVEN on — the census script's own function,
+    without the ruled promotions. Kept separate so the agreement test
+    compares like with like."""
+    parts = p.split("/")
+    if len(parts) >= 3 and parts[1] in FIXTURE_DIRS:
+        return F
+    if len(parts) == 2 and p.endswith((".csv", ".provenance.json")):
+        return F
+    for cls, pred in CLASS_RULES:
+        if pred(p):
+            return cls
+    return U
+
+
+def classify(p: str) -> str:
+    """The RULED class of a repo-relative path under `data/` (forward
+    slashes). Outside `data/` nothing is a live store: F, by construction."""
+    p = p.replace("\\", "/")
+    if p.startswith("./"):
+        p = p[2:]
+    if not p.startswith("data/"):
+        return F
+    if p in PROMOTED_TO_E:
+        return E
+    return census_class(p)
+
+
+def leaves_git(p: str) -> bool:
+    return classify(p) in LEAVES
+
+
+def snapshotted(p: str) -> bool:
+    return classify(p) in SNAPSHOT
+
+
+# ------------------------------------------------------------ the restart guard
+#: The DEDUP memories a loop re-runs work from, by loop name in
+#: `scripts/daemon_manager.py` `LOOPS`. ONLY stores whose writer was read in
+#: code for the CL-167 research (its §1 table, "writer" column) — a guessed
+#: attribution refuses the wrong loop. NOT guarded, deliberately:
+#: `alerts/outbox.jsonl` (refusing the notifier would silence the P0 that
+#: tells a person the other loops are down — a re-sent alert is the lesser
+#: harm); `runs/runs.jsonl` (F52's nonce journal outside git already makes
+#: the executor at-most-once); `trials/holdout_reservations.jsonl` (its
+#: writer was not attributed to one loop). All three are still watched by
+#: the append-only monitor and snapshotted.
+GUARDED: Dict[str, Tuple[str, ...]] = {
+    "creation": ("data/loop_state/bg_progress.jsonl", "data/trials/kc4_pool.jsonl",
+                 "data/loop_state/bg_failures.jsonl", "data/loop_state/bg_passes.jsonl"),
+    "tester": ("data/tester/t1_state.jsonl", "data/tester/loop_progress.jsonl",
+               "data/forward/processed.jsonl"),
+    "fabric": ("data/prospecting/loop_progress.jsonl",),
+}
+
+
+# ------------------------------------------------------------ git-facing helpers
+def _git(repo: str, *args: str) -> Optional[str]:
+    try:
+        p = subprocess.run(["git", "-C", repo, *args], capture_output=True)
+    except OSError:                                            # pragma: no cover
+        return None
+    if p.returncode != 0:
+        return None
+    return p.stdout.decode("utf-8", errors="replace")
+
+
+def tracked(repo: str) -> List[str]:
+    out = _git(repo, "ls-files", "-z", "--", "data")
+    return [x for x in (out or "").split("\0") if x]
+
+
+def tracked_leaving(repo: str) -> List[str]:
+    """Tracked files the ruling takes out of git — the untrack act's worklist
+    before it lands, and a regression after it (a live store re-committed)."""
+    return sorted(p for p in tracked(repo) if leaves_git(p))
+
+
+def on_disk(repo: str, classes=SNAPSHOT) -> List[str]:
+    """Files under `data/` ON DISK in `classes`, tracked or not — so a store
+    born after the untrack act is snapshotted and watched without anyone
+    adding it to a list. Fixture directories are not walked."""
+    root = os.path.join(repo, "data")
+    out = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        rel_dir = os.path.relpath(dirpath, repo).replace("\\", "/")
+        parts = rel_dir.split("/")
+        if len(parts) == 2 and parts[1] in FIXTURE_DIRS:
+            dirnames[:] = []
+            continue
+        dirnames[:] = [d for d in dirnames if d != "cache"]
+        for fn in filenames:
+            rel = f"{rel_dir}/{fn}"
+            if fn.endswith((".tmp", ".lock")) or ".tmp." in fn:
+                continue
+            if classify(rel) in classes:
+                out.append(rel)
+    return sorted(out)
+
+
+def home(repo: str) -> str:
+    """Where F58's OUT-OF-TREE records live: under git's common directory,
+    which no working-tree operation touches — `stash --all` and `clean -x`
+    included, the two that delete an ignored store (git-stash and git-clean
+    documentation; the CL-167 break test reproduced both). One subdirectory
+    per working tree, so a worktree's copies never share a floor with the
+    live tree's."""
+    common = _git(repo, "rev-parse", "--git-common-dir")
+    top = _git(repo, "rev-parse", "--show-toplevel")
+    if common is None or top is None:
+        raise RuntimeError(f"{repo}: not a git working tree")
+    common = common.strip()
+    if not os.path.isabs(common):
+        common = os.path.join(repo, common)
+    key = hashlib.sha1(os.path.normcase(os.path.abspath(top.strip())).encode()).hexdigest()[:12]
+    return os.path.join(os.path.abspath(common), "amos-live-stores", key)
+
+
+# ------------------------------------------------------------ .gitignore block
+GITIGNORE_BEGIN = "# >>> CL-167 live stores (F58) — generated by tools/evidence_snapshot.py gitignore; do not hand-edit"
+GITIGNORE_END = "# <<< CL-167 live stores (F58)"
+
+
+def gitignore_block(paths) -> str:
+    lines = [GITIGNORE_BEGIN,
+             "# Ruled 2026-10-12 (ledger addendum 665): these live stores leave git and",
+             "# stay at their paths; D and E keep their history as snapshots on the",
+             "# evidence/live-stores branch. A leading slash anchors each to the root."]
+    lines += ["/" + p for p in sorted(set(paths))]
+    lines.append(GITIGNORE_END)
+    return "\n".join(lines) + "\n"
+
+
+def splice_gitignore(text: str, paths) -> str:
+    """`text` with the generated block replaced (or appended). Every line
+    outside the block is kept byte for byte."""
+    block = gitignore_block(paths)
+    if GITIGNORE_BEGIN in text:
+        head, rest = text.split(GITIGNORE_BEGIN, 1)
+        if GITIGNORE_END not in rest:
+            raise ValueError(".gitignore carries the CL-167 begin marker without its end")
+        tail = rest.split(GITIGNORE_END, 1)[1]
+        tail = tail[1:] if tail.startswith("\n") else tail
+        return head + block + tail
+    sep = "" if text.endswith("\n") or not text else "\n"
+    return text + sep + "\n" + block
+
+
+def ignored_block_paths(text: str) -> List[str]:
+    if GITIGNORE_BEGIN not in text:
+        return []
+    body = text.split(GITIGNORE_BEGIN, 1)[1].split(GITIGNORE_END, 1)[0]
+    return [ln[1:] for ln in body.splitlines() if ln.startswith("/")]

@@ -184,9 +184,21 @@ class Plan:
 
 def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
          base: Optional[str] = None, session: Optional[str] = None,
-         claims_ledger: Optional[str] = None) -> Plan:
-    """Everything decided BEFORE anything is written. `reasons` empty = ok."""
+         claims_ledger: Optional[str] = None,
+         untrack: Optional[List[str]] = None) -> Plan:
+    """Everything decided BEFORE anything is written. `reasons` empty = ok.
+
+    F58 / CL-167 (2026-10-12). `untrack`: tracked paths to take OUT of the
+    tree while the file stays on disk (`git rm --cached`'s effect, on the
+    private index) — the ruled act for the live stores, and only for a path
+    `live_stores` puts in a class that leaves git. And the converse: a
+    worktree or blob path in such a class is REFUSED, so no commit carries a
+    live store back in after the act; a path no class rule claims under
+    `data/` is refused until one does (`live_stores.classify` never
+    defaults one)."""
+    from adaptive_apex.governance import live_stores as LS
     blobs = {FCL.norm_path(k): v for k, v in (blobs or {}).items()}
+    untrack = [FCL.norm_path(u) for u in (untrack or [])]
     branch = branch_ref(repo)
     expected = rev(repo, branch)
     base_sha = rev(repo, base) if base else None
@@ -194,7 +206,27 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
     st = FCL.fold(FCL.load(claims_ledger)) if claims_ledger else FCL.State()
     out: List[PathPlan] = []
     paths = [FCL.norm_path(p) for p in paths]
+    for u in sorted(set(untrack)):
+        if not LS.leaves_git(u):
+            reasons.append(f"{u}: --untrack is for a live store the CL-167 ruling "
+                           f"takes out of git; its class is {LS.classify(u)}")
+        elif mode_at(repo, expected, u) is None:
+            reasons.append(f"{u}: not tracked at HEAD — nothing to untrack")
+        elif u in paths or u in blobs:
+            reasons.append(f"{u}: named both to commit and to untrack")
+        else:
+            out.append(PathPlan(u, "untrack", None, mode_at(repo, expected, u)))
     for p in sorted(set(paths) | set(blobs)):
+        cls = LS.classify(p)
+        if cls in LS.LEAVES and (p in blobs or os.path.isfile(os.path.join(repo, p))):
+            reasons.append(f"{p}: a live store ({cls}) the CL-167 ruling takes out of git "
+                           "— never commit it; D/E history is kept by "
+                           "tools/evidence_snapshot.py, and --untrack removes a tracked one")
+            continue
+        if cls == LS.U:
+            reasons.append(f"{p}: no live_stores class rule claims it — read its writer "
+                           "and add the rule before committing it")
+            continue
         full = os.path.join(repo, p)
         if os.path.isdir(full):
             reasons.append(f"{p}: a directory — name files explicitly")

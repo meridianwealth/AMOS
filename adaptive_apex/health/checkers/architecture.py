@@ -348,16 +348,51 @@ class AppendOnlyMonitor:
     and a sanctioned, struck correction reads GREEN with the count named,
     while a line whose words are gone reads RED, named; every change is
     recorded in `append_only_changes.jsonl`. A machine store (`.jsonl`)
-    allows no correction: any prefix change is RED."""
+    allows no correction: any prefix change is RED.
 
-    def __init__(self, root: str = HEALTH_DATA_DIR) -> None:
+    F58 / CL-167 (2026-10-12): THE BASELINE LEAVES THE TREE. It was a
+    tracked file under `data/health/`, so a whole-tree rewind took it back
+    WITH the stores and the next nightly read GREEN — measured on HEAD's own
+    blobs for all four machine stores (research/R-CL167-live-stores.md §2),
+    and 0 of 12 clean rewinds caught in the break test. The estate's default
+    instance now keeps it under git's common directory
+    (`live_stores.home`), which no working-tree operation reaches,
+    `stash --all` and `clean -x` included; it is seeded once from the old
+    in-tree copy so no store restarts at first sight. An explicit `root`
+    keeps everything under that root, as every test and gate passes one.
+    And a store that is GONE while its baseline stands is RED — it read
+    SKIPPED, which is how a `clean -x` deletion would have passed."""
+
+    def __init__(self, root: str = HEALTH_DATA_DIR,
+                 baseline_root: Optional[str] = None) -> None:
         self.root = root
-        self.path = os.path.join(root, SNAPSHOT_BASENAME)
+        if baseline_root is None and root == HEALTH_DATA_DIR:
+            baseline_root = self._out_of_tree_baseline()
+        self.base = baseline_root or root
+        self.path = os.path.join(self.base, SNAPSHOT_BASENAME)
         self.snaps: Dict[str, Dict[str, object]] = {}
         self.last: Dict[str, str] = {}
+        seed = os.path.join(root, SNAPSHOT_BASENAME)
         if os.path.exists(self.path):
             with open(self.path, encoding="utf-8") as fh:
                 self.snaps = json.load(fh)
+        elif self.base != root and os.path.exists(seed):
+            with open(seed, encoding="utf-8") as fh:      # one-time migration
+                self.snaps = json.load(fh)
+            old_prev = os.path.join(root, PREV_DIR)
+            if os.path.isdir(old_prev) and not os.path.isdir(os.path.join(self.base, PREV_DIR)):
+                import shutil
+                shutil.copytree(old_prev, os.path.join(self.base, PREV_DIR))
+
+    @staticmethod
+    def _out_of_tree_baseline() -> Optional[str]:
+        """`<git common dir>/amos-live-stores/<tree>/append_only`, or None
+        (in-tree, as before) when this is not a git working tree."""
+        try:
+            from adaptive_apex.governance.live_stores import home
+            return os.path.join(home("."), "append_only")
+        except Exception:
+            return None
 
     @staticmethod
     def _prefix_hash(path: str, length: int) -> str:
@@ -367,7 +402,7 @@ class AppendOnlyMonitor:
         return h.hexdigest()
 
     def _prev_path(self, ledger_path: str) -> str:
-        return os.path.join(self.root, PREV_DIR, os.path.basename(ledger_path) + ".gz")
+        return os.path.join(self.base, PREV_DIR, os.path.basename(ledger_path) + ".gz")
 
     def check_and_update(self, ledger_path: str) -> str:
         """GREEN on append or unchanged (or a sanctioned text correction);
@@ -375,7 +410,15 @@ class AppendOnlyMonitor:
         format (a snapshot must exist before mutation is checkable)."""
         import gzip
         if not os.path.exists(ledger_path):
-            return "SKIPPED"
+            snap = self.snaps.get(ledger_path)
+            if snap is None:
+                return "SKIPPED"
+            # F58: gone while its baseline stands — deleted, never "not yet seen".
+            # The baseline is kept, so the store stays RED until it is back.
+            self.last[ledger_path] = (f"the store is GONE; its baseline holds "
+                                      f"{snap['length']} byte(s)")
+            self._record(ledger_path, "RED", 0, [])
+            return "RED"
         with open(ledger_path, "rb") as fh:
             data = _norm(fh.read())
         size = len(data)
@@ -410,7 +453,7 @@ class AppendOnlyMonitor:
                 self._record(ledger_path, verdict, 0, [])
         self.snaps[ledger_path] = {"length": size, "sha256": hashlib.sha256(data).hexdigest(),
                                    "format": SNAPSHOT_FORMAT}
-        os.makedirs(self.root, exist_ok=True)
+        os.makedirs(self.base, exist_ok=True)
         if text_ledger:
             os.makedirs(os.path.dirname(self._prev_path(ledger_path)), exist_ok=True)
             with gzip.open(self._prev_path(ledger_path), "wb") as fh:

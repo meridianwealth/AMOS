@@ -258,12 +258,48 @@ def _kill(pid: int) -> None:
             pass
 
 
+def _store_guard(name: str, action: str):
+    """F58 / CL-167: None when `name` may run, else the refusal line.
+
+    Once the live stores leave git, `stash --all` and `clean -x` delete them
+    and any checkout, reset, restore or revert onto a pre-untrack tree
+    rewinds them silently (F58 break test; git-checkout documentation:
+    ignored files are overwritten "silently ... This is the default
+    behavior"). The same operations delete or rewind the pid files, so the
+    next `ensure` kills the running loop as a ghost and starts it fresh —
+    into the redo of everything its dedup memory forgot. The guard
+    (`adaptive_apex/governance/store_floor.py` `restart_guard`) refuses a
+    loop whose dedup store went backwards against its out-of-tree floor or
+    the newest evidence snapshot. A refused loop is simply not running, so
+    the P0 "DAEMON NOT RUNNING" alert already raised for any `LOOPS` member
+    tells a person. FAIL-OPEN: a guard that cannot read its records lets the
+    loop run and the line says so."""
+    try:
+        from adaptive_apex.governance import store_floor as _SF
+        v = _SF.restart_guard(ROOT, name)
+    except Exception as exc:                       # pragma: no cover - fail-open
+        print(f"{name}: live-store guard not judged ({type(exc).__name__}: {exc}) — fail-open")
+        return None
+    if v.ok:
+        return None
+    import datetime as _dt
+    try:
+        _SF.record_refusal(ROOT, v, _dt.date.today().isoformat(), action)
+    except Exception:                              # pragma: no cover
+        pass
+    return (f"{name}: REFUSED by the live-store guard ({action}) — {v.reason()}; "
+            f"see `py -3.14 tools/evidence_snapshot.py status`")
+
+
 def start(name: str, quiet: bool = False) -> str:
     if name not in LOOPS:
         return f"{name}: unknown loop"
     rec = _read_pid(name)
     if rec and _alive(rec):
         return f"{name}: already running (pid {rec['pid']}) — skipped"
+    refused = _store_guard(name, "start")
+    if refused:
+        return refused
     argv, log = LOOPS[name]
     import datetime as _dt
     argv = launch_argv(argv, _dt.date.today().isoformat())
@@ -394,6 +430,14 @@ def ensure() -> int:
     for n in LOOPS:
         rec = _read_pid(n)
         if rec and _alive(rec):
+            # F58: a RUNNING loop whose dedup store went backwards is redoing
+            # work right now — stop it; `start` will refuse it until a person
+            # restores or accepts the store.
+            refused = _store_guard(n, "stop-running")
+            if refused:
+                print(refused)
+                print("  " + stop(n))
+                continue
             if rec.get("source_fp") != _source_fingerprint(n):
                 print(f"{n}: source changed since launch — auto-restart")
                 print("  " + restart(n))
