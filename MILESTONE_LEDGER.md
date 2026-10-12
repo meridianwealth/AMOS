@@ -80912,6 +80912,20 @@ uneconomic passes 30 to 42% at 1x), which is engineering, CL-17. **Hussain, verb
 closed with this dated disposition; the toll multiple stays 1.0; no figure changes; the cost-input fix stays with
 CL-17 / CL-06 in F10.
 
+*Dated note, 2026-10-12 (rulings sitting): CL-152 CLOSED as a duplicate of G37, and addendum 677's ISUS
+classification CONFIRMED (RULED).* Evidence: `scripts/mc_f10_rulings.py`, `artifacts/f10_rulings_2026-10-09/`
+(committed 514e396; grade D). Put to him: the ISUS schedule CL-152 asks for already exists, ISUS v3
+`ISUS_IBKR_MEASURED`, confirmed 2026-10-05 (addendum 574, register row G37), and lands inside the venue's quoted band
+on all three preview rows and all six ladder points read; the three drift readings are 2026-10-01 preview rows
+written before Y08 `CP-PREVIEW-UNITS`, priced in pence (about 1.06% of the true bps on each, every one on the GBP 1.00
+floor) and compared against the superseded v2; and the one part that was his, addendum 677's classification of ISUS
+v2 to v3 as a CORRECTION (the restatement that admits: cheaper for 2026-09-22 to 10-05 when known late), was put for
+his confirm. **Hussain, verbatim:** *"yes"*. **So:** CL-152 is closed with this dated disposition as a duplicate of
+G37; ISUS v2 to v3 is a CORRECTION by his act, no longer a delegated reading open to veto. Engineering left in F10,
+no ruling: the drift reader honours Y08 (skips rows without `ordered_amount`, compares against the venue's band in the
+contract currency) and resolves with `known_by` at the check day; CL-198 (the bare CHFZAR key); a fresh authenticated
+preview after G38 `CP-PREVIEW-PENCE`, which waits on the gateway login.
+
 ## Addendum 666 — F20 `HEALTH-ESTATE`'s last row folded onto `L14 CR-CHECK-CAN-ANSWER` (CL-163): component 41 graded the T1→T2 GATE's outcomes as the promotion judge's verdicts on **all four lenses**, not one — `Q41.C1` and `Q41.G1` GREEN on **47 of 47** nights, `Q41.P1` AMBER **19 times** on the gate's holding count under the judge's name; the lenses now read the judge's own verdict ledger, stage record and T2 status together, **20 of 20 plants fire on their own clause, 0 false alarms on worlds the REAL writer produced, and the removed check catches 1 of 20**; building it found the writer's own defect, logged as CL-169, and a second check reading the OLDEST rows of two outgrown stores, logged and fixed as CL-170 — F20 has no open row (2026-10-09)
 
 **The gap (R3), named before the build.** The v10 master's component 41 (`amos_health_checker_v10.yaml`) asks of the promotion judge: *"Four verdicts by construction cases? Demote on one alarm; promote on full gate only?"*, *"Verdicts issued when evidence crosses lines (same day, measurement lane)?"*, *"Every verdict in the ledger with thresholds in force?"* and *"Verdict vindication (once matured)."* `adaptive_apex/health/monitors.py` wired every one of those lenses to `data/tester/t2_status.json`, the T1→T2 gate's outcomes: `WIRINGS[41]` was component 39's row. What the estate did in the gap's absence: it reported "N verdicts: states known, reasons written" over the gate's rows, so a judge that never ran and one that works read the same.
