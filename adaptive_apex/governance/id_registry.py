@@ -1216,6 +1216,12 @@ CL_DISPOSITION: dict = {
     "156": "CR-HARNESS-HYGIENE",
     "201": "CR-HARNESS-HYGIENE",
     "204": "CR-HARNESS-HYGIENE",
+    # F66 ARTIFACT-RECORDS-UNGUARDED (2026-10-12, session -eb): the artifacts
+    # folder is append-only by standing rule and nothing watched it -- 27
+    # committed records lost a word or were deleted in its history. The
+    # nightly HC.arch.artifact_records reads every commit and the working
+    # tree; gate_report.write_record stops a re-run replacing a record.
+    "205": "CR-ARTIFACT-RECORDS",
     # F46 REGISTER-SHAPE-UNWATCHED (2026-10-09, session -29, addendum 669):
     # nothing read the registers' shape. `governance/register_shape.py`
     # diagnoses it (re-rendered, residue, malformed), snapshots each SOUND
@@ -1262,6 +1268,14 @@ CL_DISPOSITION: dict = {
     "55": "CR-TRIAL-SLOTS",
     "78": "CR-TRIAL-SLOTS",
     "200": "CR-TRIAL-SLOTS",
+    # F02 GATES-THAT-CANNOT-FAIL, its last two rows (2026-10-12, session -f2,
+    # addendum 685): addendum 665's rulings WIRED. L is read from one dated
+    # configuration (`config/capital_framework.yaml`), the book ladder steps
+    # against it from the venue's high point in place of the retired
+    # per-strategy rungs, the SESOI is a per-strategy label read by no gate,
+    # and the forward stage's costs are all-in at the deployed size.
+    "65": "CR-CAPITAL-FRAMEWORK",
+    "172": "CR-CAPITAL-FRAMEWORK",
 }
 
 

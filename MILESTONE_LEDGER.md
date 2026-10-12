@@ -81844,3 +81844,58 @@ Addendum 674's readings R-F63-1, R-F63-2 and R-F63-3 are RATIFIED as written the
 
 RULINGS: none asked; none self-resolved. This entry records a ruling given.
 FILES: `adaptive_apex/runtime/execution_delay.py` (two comments); `research/R-F63-execution-delay.md` (a dated note in §4); `CLAUDE.md` (one dated note, appended); vault `05-build/open-items.md` (row L45's clause (d)); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 684 — F66 `ARTIFACT-RECORDS-UNGUARDED` folded as `L49 CR-ARTIFACT-RECORDS` (CL-205): the artifacts folder is append-only by standing rule and nothing enforced or watched it — **27 committed records lost a word or were deleted in its history (26 rewrites, 1 deletion of 46 changes), 12 of them in one plain WIP commit**, every one found by reading. A nightly question now reads every commit and the working tree by the ledger monitor's own rule, and a gate's re-run can no longer replace its record (2026-10-12)
+
+**Asked:** Hussain, verbatim in session: "Take cluster F66-ARTIFACT-RECORDS-UNGUARDED." — with the method: graded research first, primary sources and one source arguing the other way, reconcile code / vault / research, break-test and simulate before adopting, then implement; solve rulings with research; one cluster only.
+
+**The record:** research note `research/R-F66-artifact-records.md` (station 1 measurements, the R4 route, graded sources with the Agreement line, the design comparison, decisions, limits); gate `scripts/mc_f66_artifact_records.py`, record `artifacts/mc_f66_artifact_records_2026-10-12.json` (created exclusively through `gate_report.write_report`). Session `-eb`; claims through `tools/fold_claim.py`, commits through `tools/safe_commit.py`.
+
+### 1. STATION 1 — what the row said, and what was true
+
+- **The row's mechanism held; its scale was a source heuristic.** The history measures it directly: `git log --no-merges --no-renames --diff-filter=MD` over the folder found **46** changes to committed records — **26 REWRITE, 1 DELETED, 19 kept** (15 byte appends, 4 JSON lists that only grew). Two independent implementations agree: a scratch classifier, and the gate's REPLAY arm against the shipped reader (46 / 27 both).
+- **Where the 27 came from:** 12 in ONE plain commit, `346b10c` "WIP: epitaxy pre-switch" (2026-10-08), which swept every gate re-run lying on disk into a commit; 9 re-runs committed by the writer's own later act (seven gates and the health re-score's same-day re-runs, whose docstring claims "append-only directory"); `artifacts/r24_ratchet.json` three times, BY DESIGN of its own tool ("a re-baseline is a dated commit") — two owners contradicting each other, R4 (a); two August records; the F59 record deleted by 8482b47.
+- **"109 of 206 gates"**: 207 gates today, 143 name the folder, **137 write a file in place** by this act's wider heuristic (it counts `json.dump`, `write_text`, `write_bytes`), 124 after the migration below. A lead, never a per-gate proof.
+- **The L13 record reads modified again — stat-only again** (empty diff; `record_change` reads SAME). A detector without line-ending normalisation would alarm on it every checkout.
+- **A live instance:** `artifacts/counterfactual/2026-10-08/` holds 91 committed records that differ on disk (80 deleted, 11 rewritten). 346b10c committed the folder mid-run; the weekly re-judge then deleted its own `scratch_pool_*` / `isolation_*` working files, which it keeps INSIDE the artifacts folder (`scripts/counterfactual_cost_rejudge.py:144`, exclusive to two other clusters — named, not changed).
+- **What this session nearly did, stated:** it ran `scripts/mc_size_verdict.py --help` to inspect it; the gate has no argument parser and ran. `head` closed the pipe before the write; `git status` and the new detector both read the record unchanged.
+
+### 2. RULINGS — station 4
+
+No open ticket (`tools/rulings_tickets.py`: none); CL-205 reads "Needs a ruling: no"; no prior disposition. Four decisions self-resolved under the delegation of 2026-10-01 (addendum 477), each PROVISIONAL until Hussain's word:
+1. **R-F66-1** — a finding is a COMMITTED record under the folder losing a word (rewrite or deletion); an append, a line-ending change, a JSON list that only grows and a struck or dated markdown correction keep it. Untracked files have no commitment and are not read (201 today).
+2. **R-F66-2** — NO sanctioned-rewrite route. A commit trailer declaring a rewrite was designed and DROPPED: it would loosen a standing rule by engineering act. A superseding run takes a NEW record (`python -m adaptive_apex.governance.gate_report keep`).
+3. **R-F66-3** — the r24 ratchet is reconciled IN PLACE, not moved: each re-baseline is a new dated record under `artifacts/r24_ratchet/`, the newest governs, the old file stays frozen. CL-131's move-to-data route was ruled for live stores a liveness census must see, and is not invoked.
+4. **R-F66-4** — `CENSUS_CUT = 8fee97b` (HEAD when the rule was first checked), chosen a priori: earlier re-raises what is recorded here; later hides a loss.
+
+### 3. RESEARCH — graded (the note's §3)
+
+A: Crosby & Wallach, USENIX Security 2009 (quoted from the PDF: evidence exists only while "some auditor audits every commitment"; a fork is caught by the "inability to generate an incremental proof between commitments" → walk EVERY commit); RFC 9162 §2.1.4 (a consistency proof shows "the first m inputs D[0:m] are equal in both trees" → the prefix rule); Sandve et al. 2013 Rule 9 (a statement connected to "a simple file path" → the path must not move under it); **against**, and shaping: 17 CFR §240.17a-4(f)(2)(i) (non-rewriteable format OR "a complete time-stamped audit trail" that permits "re-creation of the original record" → git already recreates; the gap was that nobody read the trail — the detector is that route); Wilson et al. 2017 (results need not be kept "if you can regenerate them" — the precondition FAILS here: a gate run reads the live tree, as CL-204 proved). B, shaping only: DVC's `repro` deletes outputs before each run and keeps versions by hash (Iterative sells DVC Studio) — honest there because citations are by hash; ours are by path.
+
+### 4. WHAT WAS BUILT
+
+| file | what |
+|---|---|
+| `adaptive_apex/health/checkers/architecture.py` | `record_change(old, new, path)`: SAME / APPEND / CORRECTED / REWRITE / DELETED, composed from the monitor's own `_norm` and `classify_text_change` plus the list-prefix case; `AppendOnlyMonitor` untouched (held by `-a1`, F58) |
+| `adaptive_apex/health/artifact_records.py` | `HC.arch.artifact_records`: `committed_changes` (every non-merge commit), `working_changes` (disk against HEAD), the census, one line per writer's folder; ~7 s a night |
+| `scripts/run_health_checker.py` | step 6y in `main()`, in shadow (`run_arch_light` untouched, held by `-a1`) |
+| `adaptive_apex/health/detector_changes.py`, `amos_health_checker_v10.yaml` | the F66 registration (prospective check False → shadow) and the master's dated entry |
+| `adaptive_apex/governance/gate_report.py` | `write_record(text, path)`: first run creates exclusively; same text writes nothing; differing text LEAVES the record and goes to scratch with the `keep` command printed; a path outside the folder is written as before. `keep`; `in_place_writers` (tracked gates only); `LEGACY_IN_PLACE` (124, may only shrink); `MIGRATED_F66` |
+| 13 gates, `scripts/rescore_fault_log.py`, `scripts/break_creation_relook.py` | every writer history caught rewriting a dict record now writes through `write_record`, with byte-identical text. The four list-accumulating gates are appends and were left |
+| `tools/r24_conformance.py` | R-F66-3: `ratchet_path`, dated records named `<day>-NN.json` |
+| `tests/test_artifact_records.py` | 23 tests, every state planted (real throwaway git repositories for the detector) |
+
+### 5. WHAT EACH DOES THAT ITS CHECK DOES NOT REQUIRE (R3)
+
+The detector names the COMMIT and the writer's folder, so a loss can be restored from git the night it happens, and it reads every record under the folder rather than the one CL-204 named. `write_record` serves any writer, not only gates, and keeps each gate's own path and bytes, so no consumer and no CLI changed. The backlog test stops a NEW in-place gate the day it is committed, which no row asked for.
+
+### 6. MEASURED AND SIMULATED
+
+`scripts/mc_f66_artifact_records.py`, every world a real git repository, ground truth from the operations applied: **D3 (built) 0 missed / 0 false over 153 losses and 147 kept changes on two fixed seeds**; the naive byte form raised **139** false alarms, working-tree-only missed **138**, a nightly snapshot missed **13** (a commit-then-restore inside one day — Crosby & Wallach's fork). **5 of 5 plants AMBER, every twin GREEN; eight racing writers: one record, whole, seven to scratch, a re-run leaves its bytes; replay agrees.** Fresh seed 1012: GREEN. **Three of the gate's own checks were false on its first runs and were fixed by running it:** the simulator's markdown drop removed nothing after a strike (D3 was right); the simulator never produced D2's blind spot (the operation was added, the invariant kept); the r24 dated name `…-02` sorted before the undated first record. Two identical runs differed only in commit shas — git dates are now pinned in the gate.
+
+### 7. LIMITS, STATED
+
+The detector refuses nothing; 124 tracked gates still write in place, and the scanner exempts any gate whose source names `gate_report` (a fallback path in such a gate is unseen — raised with the F10 session, who dropped theirs). A merge commit's own resolution is not graded. The counterfactual writer's scratch-in-artifacts design is the cause of today's 91 working-tree losses and is not fixed here; which state of the 2026-10-08 folder stands is its owner's disposition. A plain `git commit -a` can still sweep a working-tree loss into history: the receipt names it the night before and the commit the night after.
+
+RULINGS: none asked. Four self-resolved PROVISIONAL (§2: R-F66-1 the rule's unit; R-F66-2 no sanctioned-rewrite route; R-F66-3 the r24 ratchet as dated records; R-F66-4 the census cut).
+FILES: `adaptive_apex/health/artifact_records.py`, `adaptive_apex/health/checkers/architecture.py`, `adaptive_apex/governance/gate_report.py`, `adaptive_apex/health/detector_changes.py`, `adaptive_apex/governance/id_registry.py`, `scripts/run_health_checker.py`, `scripts/mc_f66_artifact_records.py`, `scripts/rescore_fault_log.py`, `scripts/break_creation_relook.py`, `scripts/mc_f50_forward_judge.py`, `scripts/mc_f36_stage_report_notes.py`, `scripts/mc_f01_selection_overfit.py`, `scripts/mc_cl132_sitting_route.py`, `scripts/mc_cost_model_false_negatives.py`, `scripts/mc_cost_sensitivity.py`, `scripts/mc_design_absence.py`, `scripts/mc_shadow_proposals.py`, `scripts/mc_tiered_cost_pass_rate.py`, `scripts/mc_two_log_register.py`, `scripts/mc_fault_intake.py`, `scripts/mc_orchestration.py`, `scripts/mc_size_verdict.py`, `tools/r24_conformance.py`, `tests/test_artifact_records.py`, `tests/test_one_register.py`, `amos_health_checker_v10.yaml`, `research/R-F66-artifact-records.md`, `artifacts/mc_f66_artifact_records_2026-10-12.json`, vault `05-build/open-items.md` (rows L49 and CL-205)

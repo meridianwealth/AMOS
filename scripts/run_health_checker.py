@@ -507,6 +507,17 @@ def main() -> int:
     receipts.append(commit_route_receipt(
         run_on, ".", shadow="HC.governance.commit_route" in in_shadow)[0])
 
+    # 6y. F66 / CL-205 (2026-10-12): the artifacts folder is append-only by
+    # standing rule and nothing watched it - 27 committed records lost a word
+    # or were deleted in its history, 12 in one plain commit, each found by
+    # reading. Every commit that changed a committed record, and the working
+    # tree against HEAD, judged by the ledger monitor's own rule
+    # (architecture.record_change); losses before the census cut are counted,
+    # not raised. Born in shadow (H68).
+    from adaptive_apex.health.artifact_records import artifact_records_receipt
+    receipts.append(artifact_records_receipt(
+        run_on, ".", shadow="HC.arch.artifact_records" in in_shadow)[0])
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

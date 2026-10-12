@@ -114,8 +114,8 @@ def main() -> int:
     rep["verdict"] = "GREEN" if all(rep[k]["ok"] for k in ("A", "BD", "C")) else "RED"
     print(json.dumps(rep, indent=1))
     out = os.path.join(ROOT, "artifacts", "mc_cost_sensitivity.json")
-    with open(out, "w", encoding="utf-8") as fh:
-        json.dump(rep, fh, indent=1)
+    from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
+    gate_report.write_record(json.dumps(rep, indent=1), out)
     return 0 if rep["verdict"] == "GREEN" else 1
 
 

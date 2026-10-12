@@ -450,6 +450,52 @@ def merged_text_lines(old_text: str, new_text: str) -> List[str]:
     return [m.added for m in merged_corrections(old_text, new_text)]
 
 
+#: The verdicts of `record_change`, in the order a reader should worry about them.
+RECORD_KEPT = ("SAME", "APPEND", "CORRECTED")
+RECORD_LOST = ("REWRITE", "DELETED")
+
+
+def record_change(old: bytes, new: Optional[bytes], path: str) -> Tuple[str, str]:
+    """F66 / CL-205: what one change did to a COMMITTED record, judged by the
+    rule `AppendOnlyMonitor` applies to a ledger — never a second copy of it.
+    Returns (verdict, detail):
+
+      SAME       the bytes differ only in line endings (`_norm`), or not at all
+      APPEND     the old record is a prefix of the new one (`_norm`); or, for a
+                 `.json` whose old and new values are both LISTS, the new list
+                 begins with every element of the old one — a gate that
+                 accumulates its runs as `prev + [run]` changes the closing
+                 bracket's byte offset and nothing else (measured 2026-10-12:
+                 4 of 30 historic byte rewrites under the artifacts folder)
+      CORRECTED  a `.md` record whose vanished lines survive in a struck or
+                 dated-correction line (`classify_text_change`, the ledger's rule)
+      REWRITE    anything else: a word of the record is gone
+      DELETED    `new` is None
+
+    Pure: no I/O, no clock."""
+    if new is None:
+        return "DELETED", "the committed record no longer exists at its path"
+    o, n = _norm(old), _norm(new)
+    if o == n:
+        return "SAME", "line endings only" if old != new else "unchanged"
+    if n.startswith(o):
+        return "APPEND", f"+{len(n) - len(o)} bytes after the committed {len(o)}"
+    if path.endswith(".json"):
+        try:
+            ov, nv = json.loads(o.decode("utf-8")), json.loads(n.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            ov = nv = None
+        if isinstance(ov, list) and isinstance(nv, list) and nv[:len(ov)] == ov:
+            return "APPEND", f"list {len(ov)} -> {len(nv)} elements, the first {len(ov)} unchanged"
+    if path.endswith(".md"):
+        verdict, lost, corrected = classify_text_change(o.decode("utf-8", errors="replace"),
+                                                        n.decode("utf-8", errors="replace"))
+        if verdict == "GREEN":
+            return "CORRECTED", f"{corrected} struck/dated correction(s), no line lost"
+        return "REWRITE", f"{len(lost)} line(s) lost: " + " | ".join(l[:80] for l in lost[:2])
+    return "REWRITE", f"the committed {len(o)} bytes are not a prefix of the new {len(n)}"
+
+
 def single_writer_receipt(run_on: str, graph: MeasuredDependencyGraph,
                           ) -> CheckReceipt:
     breaches = graph.single_writer_breaches()

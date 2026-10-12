@@ -224,11 +224,13 @@ def main() -> int:
     args = ap.parse_args()
     res = rescore(os.path.expanduser(args.vault), args.on)
     out = os.path.join(REPO, "artifacts", f"health_rescore_{args.on}")
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "rescore.json"), "w", encoding="utf-8") as fh:
-        json.dump(res, fh, indent=1, sort_keys=True, ensure_ascii=False)
-    with open(os.path.join(out, "rescore.md"), "w", encoding="utf-8") as fh:
-        fh.write(render_md(res))
+    # F66 / CL-205: a SAME-DAY re-run rewrote this directory (history:
+    # 2026-10-03 and 2026-10-04); now it leaves the day's record and goes to
+    # scratch, so the docstring's "append-only directory" holds within a day too.
+    from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
+    gate_report.write_record(json.dumps(res, indent=1, sort_keys=True, ensure_ascii=False),
+                             os.path.join(out, "rescore.json"))
+    gate_report.write_record(render_md(res), os.path.join(out, "rescore.md"))
     print(f"{res['faults']} faults re-scored against nightly {res['newest_nightly']}: "
           f"{json.dumps(res['tally'], sort_keys=True)} -> {out}")
     return 0

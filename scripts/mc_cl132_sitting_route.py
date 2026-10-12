@@ -289,8 +289,8 @@ def main(argv=None) -> int:
     verdict = ("GREEN" if green_ok and reds == ran else "RED") + f" — {reds} of {ran} plants RED; shipped reader " + \
               ("clean on both legs" if green_ok else "MISROUTES")
     out["verdict"] = verdict
-    Path(a.artifact).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.artifact).write_text(json.dumps(out, indent=1, sort_keys=True), encoding="utf-8")
+    from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
+    gate_report.write_record(json.dumps(out, indent=1, sort_keys=True), Path(a.artifact).resolve())
     g2 = out["green"]["L2"]
     print(f"L2 real, shipped: n={g2['n']} asked-wrongly={g2['wrongly_asked']} hidden={g2['wrongly_hidden']} "
           f"watch-missed={g2['watch_missed']} drifted={g2['drifted']}")

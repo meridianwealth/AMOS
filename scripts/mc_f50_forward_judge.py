@@ -531,9 +531,8 @@ def main(argv=None) -> int:
                  "runs": [run(s) for s in seeds]}
         payload["twice_identical"] = (json.dumps(payload["runs"], sort_keys=True)
                                       == json.dumps(again["runs"], sort_keys=True))
-    os.makedirs(os.path.dirname(ARTIFACT), exist_ok=True)
-    with open(ARTIFACT, "w", encoding="utf-8") as fh:
-        json.dump(payload, fh, indent=2, sort_keys=True)
+    from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
+    gate_report.write_record(json.dumps(payload, indent=2, sort_keys=True), ARTIFACT)
     for r in payload["runs"]:
         print(f"seed {r['seed']}: {r['verdict']}")
         print("   edge table:", json.dumps(r["edge"]["table"]))

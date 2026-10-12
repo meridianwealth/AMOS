@@ -312,9 +312,9 @@ def main(argv=None) -> int:
                                                  "disagreements_with_histogram", [])]},
                      indent=1, default=str))
     if not plant:
-        os.makedirs(os.path.join(REPO, "artifacts"), exist_ok=True)
-        with open(os.path.join(REPO, OUT), "w", encoding="utf-8") as fh:
-            json.dump(record, fh, indent=1, sort_keys=True, default=str)
+        from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
+        gate_report.write_record(json.dumps(record, indent=1, sort_keys=True, default=str),
+                                 os.path.join(REPO, OUT))
     return 0 if verdict == "GREEN" else 1
 
 

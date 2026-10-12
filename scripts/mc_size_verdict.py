@@ -215,8 +215,10 @@ def main() -> int:
                    "the break-even one")
     rep["why"] = why
 
-    with open(os.path.join(ROOT, "artifacts", "mc_size_verdict.json"), "w", encoding="utf-8") as fh:
-        json.dump(rep, fh, indent=1, default=float)
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
+    gate_report.write_record(json.dumps(rep, indent=1, default=float),
+                             os.path.join(ROOT, "artifacts", "mc_size_verdict.json"))
     print(json.dumps({k: v for k, v in rep.items() if k != "arm2_disagreement_shape"}, indent=1, default=float))
     print(json.dumps(rep["arm2_disagreement_shape"], indent=1))
     print()

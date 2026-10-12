@@ -268,9 +268,8 @@ def main() -> int:
         report["gate"]["names_winner"] = winner
     print(json.dumps(report, indent=1, default=str))
     out = os.path.join(root, "artifacts", "mc_shadow_proposals.json")
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "w", encoding="utf-8") as fh:
-        json.dump(report, fh, indent=1, default=str)
+    from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
+    gate_report.write_record(json.dumps(report, indent=1, default=str), os.path.abspath(out))
     return 0 if green else 1
 
 

@@ -869,6 +869,32 @@ CHANGES: Tuple[Registered, ...] = (
                                     "read live - shadow until the first real "
                                     "one is named on its night"),
         can_shadow=True),
+    Registered(
+        _c("F66", "committed records under the artifacts folder",
+           "CL-205: the folder is append-only by standing rule and nothing "
+           "watched it - 26 committed records were rewritten and 1 deleted in "
+           "its history, 12 of them in one plain WIP commit (346b10c), each "
+           "found by reading",
+           "HC.arch.artifact_records: every commit that modified or deleted a "
+           "committed record and the working tree against HEAD, judged by the "
+           "ledger monitor's rule; AMBER on a loss after the census cut"),
+        ("HC.arch.artifact_records",), (), 25,
+        (True, "replayed on the live history: 46 committed changes, 27 losses, "
+               "agreeing with an independent git-show re-derivation; the live "
+               "working tree's 91 counterfactual losses named in 6 lines"),
+        (True, "tests/test_artifact_records.py: an append, a line-ending flip, a "
+               "growing JSON list, a struck markdown correction, an untracked "
+               "file and a file outside the folder all stay quiet"),
+        (True, "one receipt a night; a writer's folder lost at once is one line"),
+        adjacent_by_hand=(True, "scripts/mc_f66_artifact_records.py: 0 missed and "
+                                "0 false over 153 losses and 147 kept changes on "
+                                "two fixed seeds; the naive byte form raised 139 "
+                                "false alarms, working-tree-only missed 138, a "
+                                "nightly snapshot missed 13; 5 of 5 plants AMBER"),
+        prospective_by_hand=(False, "every loss it has read is in the census or "
+                                    "the working tree it was shaped on - shadow "
+                                    "until a loss after the cut is named"),
+        can_shadow=True),
 )
 
 

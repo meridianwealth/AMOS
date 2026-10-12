@@ -20,7 +20,9 @@ under another name is non-conforming by the rule's text and is what review
 reads for — the scanner cannot judge "same path", it can only require it to
 be stated.
 
-THE RATCHET: `--write` records per-gate counts to artifacts/r24_ratchet.json;
+THE RATCHET: `--write` records per-gate counts as a NEW dated record under
+artifacts/r24_ratchet/ (F66 / CL-205; before 2026-10-12 it rewrote
+artifacts/r24_ratchet.json, which stays frozen as the first record);
 `tests/test_r24_two_way.py` refuses a run in which any recorded gate lost a
 red plant, a green twin or a fixed seed, and refuses the count of
 non-conforming gates rising. A re-baseline is a dated commit, never a silent
@@ -44,6 +46,12 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
 RATCHET = os.path.join("artifacts", "r24_ratchet.json")
+#: F66 / CL-205 (2026-10-12): a re-baseline is a NEW dated record in this
+#: folder, never a rewrite of the one before it -- the artifacts folder is
+#: append-only, and this file's own rule already said "a dated commit". The
+#: newest by name governs; `RATCHET` above is the frozen record until the
+#: first dated one exists, and stays as history after.
+RATCHET_DIR = os.path.join("artifacts", "r24_ratchet")
 
 #: The health track's gates (the rows of the health-visibility workstream and
 #: the checker's own). Every other mc gate is its track's: counted, named,
@@ -179,8 +187,15 @@ def survey_notes(repo: str = REPO) -> Dict[str, dict]:
     return out
 
 
+def ratchet_path(repo: str = REPO) -> str:
+    """The governing ratchet: the newest dated record, else the frozen one."""
+    d = os.path.join(repo, RATCHET_DIR)
+    dated = sorted(n for n in os.listdir(d) if n.endswith(".json")) if os.path.isdir(d) else []
+    return os.path.join(d, dated[-1]) if dated else os.path.join(repo, RATCHET)
+
+
 def load_ratchet(repo: str = REPO) -> Optional[dict]:
-    p = os.path.join(repo, RATCHET)
+    p = ratchet_path(repo)
     if not os.path.exists(p):
         return None
     with open(p, encoding="utf-8") as fh:
@@ -226,6 +241,7 @@ def regressions(recorded: Optional[dict], current: dict) -> List[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--on", default=None, help="the dated record's name (default: today)")
     args = ap.parse_args()
     cur = survey()
     t = cur["tally"]
@@ -243,10 +259,19 @@ def main() -> int:
     for r in regs:
         print("  REGRESSION:", r)
     if args.write:
-        os.makedirs(os.path.join(REPO, "artifacts"), exist_ok=True)
-        with open(os.path.join(REPO, RATCHET), "w", encoding="utf-8") as fh:
-            json.dump(cur, fh, indent=1, sort_keys=True)
-        print("ratchet recorded:", RATCHET)
+        # THE ONE CLOCK READ, at the edge: the record's NAME, never a verdict.
+        import datetime as _dt
+        sys.path.insert(0, REPO)
+        from adaptive_apex.governance import gate_report
+        on = args.on or _dt.date.today().isoformat()
+        for k in range(1, 100):
+            rel = os.path.join(RATCHET_DIR, f"{on}-{k:02d}.json")    # sorts by day, then by order
+            try:
+                gate_report.write_report(cur, "r24_ratchet.json", record=os.path.join(REPO, rel))
+                break
+            except gate_report.RecordExists:
+                continue
+        print("ratchet recorded:", rel)
     return 1 if regs else 0
 
 

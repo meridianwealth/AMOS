@@ -454,7 +454,13 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: this file's own filter: **202 active, 148 disposed, 54 without** after
 #: (max id 206), the same at vault HEAD and on disk; 53 before, so exactly
 #: the 53 above plus CL-206, nobody else's row.
-UNFOLDED_CL_BASELINE = 54   # RAISED 2026-10-12 by CL-206 (F67), measured
+#: ~~UNFOLDED_CL_BASELINE = 54~~   # RAISED 2026-10-12 by CL-206 (F67), measured
+#: LOWERED 2026-10-12 by the F66 fold (CL-205, L49 CR-ARTIFACT-RECORDS, session
+#: -eb) by exactly its own one row. MEASURED twice, identical, with
+#: build_index() and this file's own filter: **202 active CL issuances, 149
+#: disposed, 53 without** (max id 206) with the "205" disposition, 54 without
+#: it. No fault was logged by this fold.
+UNFOLDED_CL_BASELINE = 53   # LOWERED 2026-10-12 by the F66 fold (CL-205), measured
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
@@ -1093,6 +1099,7 @@ FOLDED_CL_IDS = frozenset({
     "156",    # L48 CR-HARNESS-HYGIENE — the fx-isolation test asserts the relation, not a live count (F22, addendum 681)
     "201",    # L48 CR-HARNESS-HYGIENE — the emit counter cannot reset; only render_l mints it, after the gate (F22, logged and folded by the same act)
     "204",    # L48 CR-HARNESS-HYGIENE — a gate run writes scratch; a record is created exclusively, never replaced (F22, logged by F06)
+    "205",    # L49 CR-ARTIFACT-RECORDS — every commit and the working tree read for a committed record losing a word; a gate re-run never replaces its record (F66)
     "196",    # DONE — the rulings sitting reads a ledger RULINGS paragraph clause by clause (F35, addendum 676)
 })
 

@@ -314,9 +314,10 @@ def main() -> int:
         got = json.loads(v["hardened_outcome"][0])
         if list(got.values())[0] != want[k]:
             fails.append(f"{k}: hardened fold reads {got} not {want[k]}")
-    json.dump({"seed": seed, "a1": r1, "a2": r2, "a3": r3, "a4_a6": r4, "fails": fails},
-              open(os.path.join("artifacts", "mc_two_log_register.json"), "w", encoding="utf-8"),
-              indent=1, default=str)
+    from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
+    gate_report.write_record(json.dumps({"seed": seed, "a1": r1, "a2": r2, "a3": r3, "a4_a6": r4,
+                                         "fails": fails}, indent=1, default=str),
+                             os.path.abspath(os.path.join("artifacts", "mc_two_log_register.json")))
     print("HARDENED:", "ALL HELD" if not fails else fails)
     return 1 if fails else 0
 

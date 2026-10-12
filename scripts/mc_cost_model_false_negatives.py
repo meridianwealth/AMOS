@@ -277,8 +277,8 @@ def main() -> int:
         "sensitivity_truth_at_taker": sens,
         "strategies": strategies,
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(out, indent=1))
+    from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
+    gate_report.write_record(json.dumps(out, indent=1), OUT)
 
     # ------------------------------------------------------------- words
     print("100 STRATEGIES THAT ARE ALL PASS-WORTHY BY CONSTRUCTION")

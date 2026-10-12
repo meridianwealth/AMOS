@@ -366,7 +366,8 @@ def main(argv=None) -> int:
     for k, v in sorted(report["replay"]["refused"].items(), key=lambda kv: int(kv[0][3:])):
         print(f"  replay {k}: {', '.join(v)}")
     if not args.no_write:
-        ARTIFACT.write_text(json.dumps(report, indent=1, sort_keys=True), encoding="utf-8")
+        from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
+        gate_report.write_record(json.dumps(report, indent=1, sort_keys=True), ARTIFACT)
     return 0 if ok else 1
 
 

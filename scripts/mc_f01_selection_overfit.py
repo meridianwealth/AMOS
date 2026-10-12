@@ -788,9 +788,8 @@ def main():
         doc["verdict"] = res["verdict"]
         print(f"\n{res['verdict']}: {res['held']}/{res['ran']} invariants held")
 
-    Path(a.artifact).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.artifact).write_text(json.dumps(doc, indent=2, default=str),
-                                encoding="utf-8")
+    from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
+    gate_report.write_record(json.dumps(doc, indent=2, default=str), Path(a.artifact).resolve())
     print(f"wrote {a.artifact}")
     return 0 if doc.get("verdict") == "GREEN" else 1
 

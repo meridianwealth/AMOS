@@ -675,8 +675,8 @@ def main(argv=None) -> int:
     }
 
     out = REPO / args.out
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
+    gate_report.write_record(json.dumps(report, indent=2), out)
 
     print(report["verdict"]["string"])
     print(f"wrote {args.out}\n")

@@ -232,8 +232,8 @@ def main() -> int:
                       "checked for a bare row count before it ships.",
     }
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(out, indent=1, default=str))
+    from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
+    gate_report.write_record(json.dumps(out, indent=1, default=str), OUT)
 
     # ------------------------------------------------------------- words
     print("BREAK-TESTING A RELOOK OPTION IN THE CREATION LOOP")

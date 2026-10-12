@@ -204,9 +204,10 @@ def main() -> int:
                                                            "RED_as_expected": off == 0}
     results["human_only_rows"] = sorted(f"CL-{cl + 1}" for cl in DESIGN_ROWS
                                         if cl not in (ON_REFERENCE | PLANTABLE | FALSIFIABLE | STRUCTURAL))
-    os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(results, fh, indent=1, sort_keys=True)
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
+    gate_report.write_record(json.dumps(results, indent=1, sort_keys=True), os.path.abspath(args.out))
     for k, v in results["arms"].items():
         print(f"{k:44} p7={v['p_detected_by_7']:.2f} p30={v['p_detected_by_30']:.2f} "
               f"p90={v['p_detected_by_90']:.2f} never={v['never_detected_share']:.2f} "
