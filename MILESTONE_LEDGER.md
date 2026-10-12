@@ -81010,6 +81010,28 @@ F04. Separate and not decided, owed to the fault door: the rule does not test wh
 daily churn) and its unused `step` makes its 4-config grid two distinct configs counted as four trials. With this,
 every CL-39 question is ruled.
 
+*Dated note, 2026-10-12 (rulings sitting): SHARIA - an options-derived index may be READ as information (RULED).*
+Evidence: `research/R-SHARIA-options-derived-signals.md` (committed 6bb110b). Raised by CL-23, whose VRP admission
+reads the VIX. Put to him: the VIX and BTC DVOL are computed from option prices; options trading is impermissible on
+the majority view (AAOIFI; IIFA 1992) and the estate never trades them; DR02 and the screened/compliant amendment
+govern what is bought and held and are silent on reading data; the cross-asset panel already reads VIXCLS and
+VIXCLS / VXVCLS live (`adaptive_apex/runtime/cross_asset_panel.py`, addendum 638) with no Sharia question raised; and
+addendum 137 already rules the principle for futures-form commodity series (study, never trade; route an edge via a
+halal exposure). Formulation: (1) data derived from a forbidden market may be read as information - a signal, a
+regime input, a research series; (2) what is bought and held must always pass screening - spot only, swap-free, no
+leverage, no options or futures positions - unchanged; (3) this states addendum 137's principle once, covering the
+VIX, BTC DVOL and any similar index; (4) AMOS stays Sharia-SCREENED, not compliant, and the Advisory Board pack is
+where a scholar confirms or overturns it. Break test: "yes" lets VRP proceed and makes the panel's VIX inputs ruled
+rather than assumed, nothing else moving; "no" drops VRP, removes two panel inputs, and leaves addendum 137's
+research-only series inconsistent. Outside precedent, grade C: conventional interest benchmarks tolerated as a
+pricing reference in Islamic contracts while the interest itself is forbidden. Known gap: no direct scholarly ruling
+on options-derived data as a signal was found; this is the estate's own reading, not a fatwa. Put in one question
+as: *"May the system read options-derived indices such as the VIX as information, while everything it buys and holds
+still passes screening?"* **Hussain, verbatim:** *"yes"*. **So:** the principle is RULED, as a screened position
+under G1-CERT's claim split; CL-23's VRP hold lifts, and VRP's build proceeds with its threshold convention; the
+panel's VIX inputs stand on this ruling. Separate and not decided: adding the question to the Advisory Board
+approval pack.
+
 ## Addendum 666 — F20 `HEALTH-ESTATE`'s last row folded onto `L14 CR-CHECK-CAN-ANSWER` (CL-163): component 41 graded the T1→T2 GATE's outcomes as the promotion judge's verdicts on **all four lenses**, not one — `Q41.C1` and `Q41.G1` GREEN on **47 of 47** nights, `Q41.P1` AMBER **19 times** on the gate's holding count under the judge's name; the lenses now read the judge's own verdict ledger, stage record and T2 status together, **20 of 20 plants fire on their own clause, 0 false alarms on worlds the REAL writer produced, and the removed check catches 1 of 20**; building it found the writer's own defect, logged as CL-169, and a second check reading the OLDEST rows of two outgrown stores, logged and fixed as CL-170 — F20 has no open row (2026-10-09)
 
 **The gap (R3), named before the build.** The v10 master's component 41 (`amos_health_checker_v10.yaml`) asks of the promotion judge: *"Four verdicts by construction cases? Demote on one alarm; promote on full gate only?"*, *"Verdicts issued when evidence crosses lines (same day, measurement lane)?"*, *"Every verdict in the ledger with thresholds in force?"* and *"Verdict vindication (once matured)."* `adaptive_apex/health/monitors.py` wired every one of those lenses to `data/tester/t2_status.json`, the T1→T2 gate's outcomes: `WIRINGS[41]` was component 39's row. What the estate did in the gap's absence: it reported "N verdicts: states known, reasons written" over the gate's rows, so a judge that never ran and one that works read the same.
