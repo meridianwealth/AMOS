@@ -84,6 +84,7 @@ from adaptive_apex.research import creation_feedback as cf   # noqa: E402
 from adaptive_apex.research import hunt_allocation as ha     # noqa: E402
 from adaptive_apex.research.forward_feedback import RunningScoreLedger  # noqa: E402
 from adaptive_apex.research import cell_prediction as cp     # noqa: E402
+from adaptive_apex.research import creation_gate as _cg      # noqa: E402
 from adaptive_apex.research.data_gate import (        # noqa: E402
     MIN_HISTORY_BARS as _MIN_HISTORY_BARS)
 
@@ -1874,6 +1875,9 @@ class InstrumentCell(NamedTuple):
     cost_basis: str
     cost_band: Any
     screening_note: str
+    #: F03: station 1's instrument-level answer, read by the per-cell
+    #: shortfalls (fields, park line, variant cap). None = not gated by F03.
+    f03: Any = None
 
 
 def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
@@ -1950,6 +1954,17 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                 # moved by >= reask_min_new_bars (hunt config)
         if cell in done:
             continue
+        # F03 (CL-41 (i) and (ii); CL-39 sub-ruling 7): the cell's OWN
+        # shortfalls — the fields its rule reads, the park line at Sharpe 1.5
+        # and the MinBTL variant cap. A parked cell is recorded in the park
+        # store with its route and is NOT marked done, so the gate asks again
+        # on every sweep: that is the knock-again. It spends no budget.
+        if cell_ctx.f03 is not None:
+            _park = _cg.gate_cell(run_on=run_on, gate=cell_ctx.f03, cell=cell,
+                                  symbol=sym, effect=eff_name, family=family,
+                                  interval=hunt_iv)
+            if _park:
+                continue
         _arm = ha.arm_of(sym, hunt_iv)
         _qkey = (eff_name, _bucket_of.get(sym, "unbucketed"))
         _is_quota = _qkey in _quota_pending
@@ -2344,6 +2359,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             # pass is on the file for the monitor; continue.
             log(f"\n*** FINAL PASS: {strategy.strategy_id} "
                 f"({family} on {sym}) — recorded, continuing ***")
+    _cg.refresh_gaps(run_on)      # F03: one item per missing input, refreshed
     return n_next, cells_run
 
 
@@ -2483,6 +2499,10 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
     if len(series) < floor:
         mark(iv_key, f"gate: {len(series)} bars < {floor} "
                      f"({hunt_iv} floor, same duration as 504 daily)")
+        # F03 (CL-54): the shortfall is RECORDED with its route, so the
+        # remedy branch is walked rather than quoted.
+        _cg.park_history(run_on=run_on, iv_key=iv_key, symbol=sym,
+                         interval=hunt_iv, have=len(series), need=floor)
         return None
     # Series-quality gate (addendum 226): the sentinel's stale /
     # identity checks, applied where the HUNT reads the same
@@ -2494,22 +2514,48 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
     from adaptive_apex.prospecting.sentinel import (
         IDENTITY_MAX_RATIO, STALE_MAX_AGE_DAYS, _age_days)
     _age = _age_days(series[-1][0], run_on)
-    if _age is not None and _age > STALE_MAX_AGE_DAYS:
-        mark(iv_key, f"gate: stale series — last bar "
-                     f"{series[-1][0]} is {_age}d old "
-                     f"(dead/wrong-entity vendor data)")
-        return None
     _ref = _reference_prices().get(f"{sym.split('.')[0]}")
-    if _ref and series[-1][1] and series[-1][1] > 0:
-        import math as _math
-        _ratio = abs(_math.log(series[-1][1] / _ref))
-        if _ratio > _math.log(IDENTITY_MAX_RATIO):
-            mark(iv_key, f"gate: identity mismatch — cached "
-                         f"{series[-1][1]:.6g} vs venue "
-                         f"{_ref:.6g} "
-                         f"({_math.exp(_ratio):.0f}x apart): "
-                         "probable ticker collision")
+    # F03 `DATA-GATE-GATES-NOTHING` (CL-39, CL-40; addendum 665 sub-ruling
+    # 1): station 1 DECIDES, through the checks whose authority carries the
+    # ruling's three pieces of evidence (`config/data_gate_checks.yaml`). The
+    # stale and identity refusals above were this loop's own literals; they
+    # are now two of those checks, same lines, same progress-row prefixes. A
+    # seamed series goes through CL-40's repair first, and is judged on its
+    # repaired closes or refused for a refetch. A FAIL-screened instrument
+    # spends no creation budget (sub-ruling 2). Every shadow check's verdict
+    # lands on the gate record as `would_refuse`, never acted on.
+    from adaptive_apex.data_vendors.freshness import INTERVAL_SECONDS
+    _f03 = _cg.gate_instrument(
+        run_on=run_on, iv_key=iv_key, symbol=sym, spec=spec,
+        research_only=(cls == "research_only"), interval=hunt_iv,
+        series=series, window_bars=floor,
+        interval_seconds=INTERVAL_SECONDS.get(hunt_iv, 86400),
+        reference_price=_ref, age_days=_age,
+        data_file=_tr.data_file, launch_date=TRUNCATE.get(sym))
+    if _f03.error:
+        # The gate could not build its context: the pre-F03 inline
+        # refusals run exactly as before, so the loop is never less strict.
+        if _age is not None and _age > STALE_MAX_AGE_DAYS:
+            mark(iv_key, f"gate: stale series — last bar "
+                         f"{series[-1][0]} is {_age}d old "
+                         f"(dead/wrong-entity vendor data)")
             return None
+        if _ref and series[-1][1] and series[-1][1] > 0:
+            import math as _math
+            _ratio = abs(_math.log(series[-1][1] / _ref))
+            if _ratio > _math.log(IDENTITY_MAX_RATIO):
+                mark(iv_key, f"gate: identity mismatch — cached "
+                             f"{series[-1][1]:.6g} vs venue "
+                             f"{_ref:.6g} "
+                             f"({_math.exp(_ratio):.0f}x apart): "
+                             "probable ticker collision")
+                return None
+    elif _f03.refusal:
+        _GATE_RECORDS[iv_key] = {"ready": False, **_f03.record()}
+        mark(iv_key, _f03.refusal)
+        _cg.refresh_gaps(run_on)
+        return None
+    series = _f03.series
     labels = filtered_labels(
         [{"ts": d, "close": p} for d, p in series])
     if not labels:
@@ -2527,14 +2573,22 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
                     f"fetched_on={run_on}); adjusted closes"
                     + (f"; truncated at {TRUNCATE[sym]}"
                        if sym in TRUNCATE else "")),
-        tradeable=(False if cls == "research_only" else True),
+        tradeable=({"PASS": True, "FAIL": False}.get(
+            _f03.screening.status) if _f03.screening is not None
+            else (False if cls == "research_only" else True)),
         regime_labels=labels,
         family_trips_per_bar=min(TURNOVER.values()),
         minimum_trades_per_cell=MIN_TRADES,
         minimum_trades_provenance=MIN_TRADES_BASIS)
     _GATE_RECORDS[iv_key]["tradeable_basis"] = (
+        "the instrument's SCREENED status (F03, CL-39 sub-ruling 2: "
+        "PASS -> True, FAIL -> False, unscreened -> None, which is not "
+        "eligibility); creation is refused for FAIL only"
+        if _f03.screening is not None else
         "membership under a tradeable class of the operator's "
-        "hand-ruled universe file (research_only -> False)")
+        "hand-ruled universe file (research_only -> False); the F03 gate "
+        "context failed: " + str(_f03.error))
+    _GATE_RECORDS[iv_key].update(_f03.record())
     _GATE_RECORDS[iv_key]["turnover_basis"] = (
         "the most demanding family turnover prior, so can_test is "
         "the conservative reading across families")
@@ -2691,7 +2745,7 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
         sym=sym, hunt_iv=hunt_iv, series=series, labels=labels,
         data_date=data_date, cell_run_on=cell_run_on, cost=cost,
         cost_source=cost_source, cost_basis=cost_basis,
-        cost_band=_cost_band, screening_note=screening_note)
+        cost_band=_cost_band, screening_note=screening_note, f03=_f03)
 
 
 if __name__ == "__main__":

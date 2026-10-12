@@ -1023,3 +1023,10 @@ overwrite[s] ignored files when switching branches. This is the default
 behavior"* (git-checkout documentation). Compare with an older commit
 through `git show <commit>:<path>` into the scratchpad, or a throwaway
 worktree, exactly as before.
+
+*Dated addition, 2026-10-12 (append, not a table edit; F03 / CL-39, CL-40,
+CL-41, CL-54, ledger addendum 690):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **May a data-gate check REFUSE a series, why did the creation loop park a cell, and what does each missing input cost?** | `config/data_gate_checks.yaml` read by `adaptive_apex/research/gate_authority.py` — a check gates only when its entry carries sub-ruling 1's evidence (planted faults with zero clean false alarms, every live pass it would refuse adjudicated, the line registered), else it records; `adaptive_apex/research/data_gate.py` `decide` and `cell_findings` are station 1, called through `adaptive_apex/research/creation_gate.py`, whose entry points never raise. A seamed series takes CL-40's five steps (`adaptive_apex/series/seam_repair.py`, step 1 watch-only) or a refetch. Every parked cell is one row in `data/loop_state/bg_parked.jsonl` with its route (`adaptive_apex/research/remedy_routes.py`), folded into ONE open item per missing input with its opportunity cost in `data/loop_state/bg_data_gap_state.json` (print it with `tools/data_gaps.py`). The forward stage's void list is `config/void_evidence.yaml`; an unscreened pass WAITS ON SCREENING at intake (`adaptive_apex/testing/forward_holds.py`). The gate is `scripts/mc_f03_data_gate.py`; read `research/R-F03-data-gate.md` §1 before quoting the ruled repair's "29 of 85" |

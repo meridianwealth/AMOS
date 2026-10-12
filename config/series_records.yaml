@@ -1,0 +1,62 @@
+# DATED SERIES RECORDS — the events that may repair a seam (CL-40 step 2).
+#
+# Read by `adaptive_apex/series/seam_repair.py` `load_records`, and by nothing
+# else. A record is APPLIED only where the cached data show the predicted jump
+# within +-3 bars and 25% of the ratio (sub-ruling (ii), provisional); where
+# they do not, it is refused with a note, never applied at its stated date.
+#
+# `factor` is the price factor applied to every bar BEFORE the event (CRSP
+# form, the newest bar is the base): a 1:100 token swap is 0.01.
+# `effective_date` governs a repair of history (sub-ruling (i), Hussain "yes
+# for both", 2026-10-09: the pit_reconstructor rule); `recorded_at` is the day
+# the estate learned of it, kept on the record as the bitemporal half.
+#
+# PROVENANCE. These four are the CL-40 break-test's own records
+# (`scripts/mc_cl40_attribution_breaktest.py` `HAND`), carried unchanged so the
+# production repair reproduces the ruled measurement. Their dates for the
+# three tokens are the VENDOR'S seam dates in the cache, not world dates — a
+# record dated by the world would miss the vendor's bar and be refused, which
+# is the guard working, not a defect. No split or corporate-action record is
+# cached on disk today (`EodhdAdapter.fetch_corporate_actions` exists and has
+# never been run into a store); every equity split therefore reads as "no
+# record" and is refused for a refetch, never repaired by assumption.
+#
+# Launch records (CL-40 step 4) are NOT here: the creation loop's one source is
+# `scripts/loop_background.py` `TRUNCATE`, passed to the repair as
+# `launch_date`, so there is no second copy to drift.
+#
+# APPEND-ONLY: a record is added with its source and grade; a wrong one is
+# struck by a dated comment and a corrected row appended.
+
+records:
+  - symbol: VET-USD.CC
+    effective_date: "2018-08-04"
+    recorded_at: "2026-10-09"
+    factor: 0.01
+    kind: token_swap
+    source: "VEN to VET swap at 1:100 (VeChain mainnet); read at origin by the CL-40 break-test"
+    grade: B
+
+  - symbol: BTT-USD.CC
+    effective_date: "2022-01-11"
+    recorded_at: "2026-10-09"
+    factor: 0.001
+    kind: redenomination
+    source: "BTT redenomination 1:1000 (BitTorrent, January 2022); CL-40 break-test HAND"
+    grade: C
+
+  - symbol: SUN-USD.CC
+    effective_date: "2021-06-18"
+    recorded_at: "2026-10-09"
+    factor: 0.001
+    kind: redenomination
+    source: "SUN redenomination 1:1000 (June 2021); CL-40 break-test HAND"
+    grade: C
+
+  - symbol: USDMXN.FOREX
+    effective_date: "1993-01-01"
+    recorded_at: "2026-10-09"
+    factor: 0.001
+    kind: redenomination
+    source: "Mexican peso redenomination 1000:1 (1 January 1993); the cache's seams are 1990-01-02 and 1990-05-30, so the data do not show it and it is REFUSED (break-test: NOT applied)"
+    grade: A

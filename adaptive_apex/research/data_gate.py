@@ -345,3 +345,201 @@ def estimate(*, instrument: str,
         estimated_trades=round(n * family_trips_per_bar, 1),
         fetch_cost=float(fetch_cost),
         checks=verdict.checks)
+
+
+# ---------------------------------------------------------------------------
+# F03 `DATA-GATE-GATES-NOTHING` (CL-39, CL-40, CL-41, CL-54; ledger addendum
+# 665's rulings, built 2026-10-12). Station 1 now DECIDES. Everything above is
+# unchanged: `evaluate` stays the record the fabric's hand-off rows and the
+# feasibility feedback read; `decide` below is the gate the creation loop
+# obeys, and it refuses only through a check whose authority
+# (`research/gate_authority.py`, `config/data_gate_checks.yaml`) carries the
+# three pieces of evidence sub-ruling 1 requires. A SHADOW check's verdict is
+# written as `would_refuse` beside the decision, never acted on.
+# ---------------------------------------------------------------------------
+
+#: The fields each family's OWN rule reads. A family absent here reads close
+#: only — read from `scripts/run_specifications.py`: of the hunt's 16
+#: families none reads anything else today; `volume_spike` (S257's 3x volume
+#: rule) does, and enters the hunt under CL-11's ruling. Per-cell, never per
+#: shape (the data-requirement key, addendum 665: requirements are set PER
+#: CELL from "the fields read").
+FAMILY_FIELDS = {"volume_spike": ("close", "volume")}
+
+
+def fields_for(family: str) -> tuple:
+    return FAMILY_FIELDS.get(family, ("close",))
+
+
+@dataclass(frozen=True)
+class Finding:
+    """One check's reading under its authority."""
+
+    check: str
+    kind: str
+    state: str            # GATING | SHADOW
+    breach: Optional[bool]
+    measured: str
+    gap: str
+    why_state: str = ""
+
+    def as_dict(self) -> dict:
+        return {"check": self.check, "kind": self.kind, "state": self.state,
+                "breach": self.breach, "measured": self.measured[:200],
+                "gap": self.gap,
+                **({"why_state": self.why_state} if self.why_state else {})}
+
+
+@dataclass(frozen=True)
+class Decision:
+    """The gate's answer for one series at one interval."""
+
+    instrument: str
+    interval: str
+    refused_by: Optional[Finding]
+    findings: tuple
+    screening: Optional[dict]
+    repair: Optional[dict]
+    registry_sha1: str
+
+    @property
+    def refused(self) -> bool:
+        return self.refused_by is not None
+
+    @property
+    def would_refuse(self) -> tuple:
+        return tuple(f for f in self.findings
+                     if f.breach and f.state != "GATING")
+
+    def as_dict(self) -> dict:
+        return {"refused_by": self.refused_by.as_dict() if self.refused_by else None,
+                "would_refuse": [f.as_dict() for f in self.would_refuse],
+                "findings": [f.as_dict() for f in self.findings],
+                "screening": self.screening, "repair": self.repair,
+                "registry_sha1": self.registry_sha1,
+                "use": "F03: station 1 GATES through its GATING checks; "
+                       "SHADOW checks record (addendum 665 sub-ruling 1)"}
+
+
+def finding(registry, name: str, value: Optional[float], measured: str,
+            interval: str) -> Finding:
+    spec = registry.spec(name)
+    state, why = spec.state_at(interval)
+    return Finding(name, spec.kind, state, spec.breaches(value), measured,
+                   spec.gap, why if state != "GATING" else "")
+
+
+def decide(*, instrument: str, symbol: str, interval: str,
+           dated_closes, window_bars: int, interval_seconds: int,
+           registry, sidecar=None, reference_price=None,
+           age_days: Optional[int] = None,
+           screening=None, repair_result=None,
+           policy=None) -> Decision:
+    """The instrument-level gate, in a fixed order. The FIRST gating breach
+    refuses; every reading, gating or shadow, is on the record either way.
+
+    `repair_result` is CL-40's (`series/seam_repair.repair`) for a series that
+    carried a seam: a REPAIRED series is judged on its repaired closes, so the
+    caller passes those closes here and the seam check reads them; a REFUSED
+    one carries its verdict into the seam finding."""
+    from adaptive_apex.research import data_defects as dd
+    found = []
+    if screening is not None and screening.status == "FAIL":
+        # Sub-ruling 2: FAIL is final at creation — not a data gap.
+        found.append(Finding("screening", "SCREENING", "GATING", True,
+                             f"screened FAIL ({screening.source}: "
+                             f"{screening.detail[:120]})", "SCREENING"))
+    closes = [float(p) for _, p in dated_closes]
+    jump = dd.worst_jump(closes)
+    seam_txt = jump.detail
+    if repair_result is not None:
+        seam_txt += (f"; repair {repair_result.verdict}"
+                     + (f" ({', '.join(repair_result.used)})" if repair_result.used else "")
+                     + (f": {'; '.join(repair_result.notes[:2])}"
+                        if repair_result.notes else ""))
+    found.append(finding(registry, "splice_seam", jump.value, seam_txt or jump.why,
+                         interval))
+    if age_days is not None:
+        found.append(finding(registry, "stale_age_days", float(age_days),
+                             f"last bar {dated_closes[-1][0]} is {age_days}d old "
+                             "(dead/wrong-entity vendor data)", interval))
+    ident = dd.identity(closes[-1] if closes else None, reference_price)
+    found.append(finding(registry, "identity", ident.value,
+                         ident.detail or ident.why, interval))
+    st = dd.staleness(sidecar)
+    found.append(finding(registry, "stale_missing_bars", st.value,
+                         st.detail or st.why, interval))
+    fr = dd.frozen(closes, window_bars)
+    found.append(finding(registry, "frozen_feed", fr.value, fr.detail or fr.why,
+                         interval))
+    q = dd.quantised(closes, window_bars)
+    found.append(finding(registry, "quantised", q.value, q.detail or q.why,
+                         interval))
+    dates = [d for d, _ in dated_closes]
+    gp = dd.interior_gap(dates)
+    found.append(finding(registry, "interior_gap", gp.value, gp.detail or gp.why,
+                         interval))
+    ph = dd.phase_consistency(dates, interval_seconds)
+    found.append(finding(registry, "phase", ph.value, ph.detail or ph.why,
+                         interval))
+    if policy:
+        if repair_result is not None:
+            flags = repair_result.watch_flags
+        else:
+            from adaptive_apex.research.outlier_policy import scan_with_policy
+            flags = [e.as_record() for e in scan_with_policy(closes, policy).exclusions]
+        found.append(finding(registry, "bad_print", float(len(flags)),
+                             f"{len(flags)} bar(s) the neighbour rule flags "
+                             "(watch-only, sub-ruling 6)", interval))
+    refused = next((f for f in found if f.breach and f.state == "GATING"), None)
+    return Decision(instrument, interval, refused, tuple(found),
+                    screening.as_dict() if screening is not None else None,
+                    repair_result.as_dict() if repair_result is not None else None,
+                    registry.sha1)
+
+
+def cell_findings(*, registry, interval: str, family: str,
+                  fields_available: Sequence[str], depth=None,
+                  already_tried: bool = False) -> tuple:
+    """The per-CELL shortfalls: the fields this family's rule reads, the
+    park line, and the variant cap (a re-ask of a cell already tried is not
+    a new variant — addendum 643 counts its retries separately)."""
+    from adaptive_apex.research.required_depth import PARK_SPAN_YEARS
+    out = []
+    need = fields_for(family)
+    have = {f.lower() for f in fields_available}
+    missing = [f for f in need if f not in have]
+    out.append(finding(registry, "fields_required", float(len(missing)),
+                       (f"{family} reads {list(need)}; missing {missing}"
+                        if missing else f"{family} reads {list(need)}; all held"),
+                       interval))
+    if depth is not None:
+        out.append(finding(registry, "depth_park", depth.power,
+                           f"door power {depth.power:.3f} at Sharpe 1.5 over "
+                           f"{depth.holdout_years:.2f} holdout years (span "
+                           f"{depth.span_years:.2f}y; the line parks under "
+                           f"{PARK_SPAN_YEARS:.2f}y)", interval))
+        over = (0.0 if already_tried else
+                float(max(0, depth.spent + 1 - depth.cap)))
+        out.append(finding(registry, "variant_cap", over,
+                           f"{depth.spent} variants spent on this instrument; "
+                           f"MinBTL cap {depth.cap} on {depth.holdout_years:.2f} "
+                           "holdout years" + ("; a re-ask, not a new variant"
+                                              if already_tried else ""),
+                           interval))
+    return tuple(out)
+
+
+def record_key(instrument: str, bar: str, records) -> Optional[str]:
+    """The `bg_data_gate.json` key for an (instrument, bar), whatever the
+    vendor: the store keys `SYM@interval@vendor` (CP-VENDOR-4), and the
+    fabric's hand-off reader asked for `SYM` / `SYM@bar`, which matches
+    nothing written since that change (1,289 of 2,980 hand-off rows read
+    "gate: unmeasured", measured 2026-10-12). Exact legacy keys win; else the
+    one vendor key for the pair; two vendors is ambiguous and returns None."""
+    legacy = instrument if bar == "1d" else f"{instrument}@{bar}"
+    if legacy in records:
+        return legacy
+    pref = f"{instrument}@{bar}@"
+    hits = [k for k in records if k.startswith(pref)]
+    return hits[0] if len(hits) == 1 else None

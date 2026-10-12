@@ -134,6 +134,46 @@ def _read_cached(path, parse):
     return parse(rows)
 
 
+#: F03 (CL-39; the discarded Binance OHLCV fields, RULED KEEP, Hussain "yes",
+#: ledger addendum 665's note of 2026-10-12): open, high, low and volume are
+#: kept in a COMPANION file beside each Binance series, in its own folder, so
+#: the existing two-column close files and their 16 readers are untouched and
+#: no `*_{interval}.csv` glob can pick a companion up as a series. RESEARCH
+#: data only (Binance volume is not Kraken's); filled at each series' next
+#: refresh, since every fetch already pages the full history.
+COMPANION_DIR = CACHE / "binance_ohlcv"
+
+
+def companion_path(symbol: str, interval: str):
+    """Where the OHLCV companion of a Binance series lives."""
+    safe = symbol.replace("/", "-").replace(".", "_")
+    return COMPANION_DIR / f"{safe}_{interval}.csv"
+
+
+def _write_companion(symbol: str, interval: str, rows, *,
+                     fetched_on: str) -> None:
+    """Publish the companion THROUGH `_publish`, so it is a CSV and its own
+    sidecar written as one unit under the pair lock like every cache file
+    (the one-write-pair rule, `tests/test_cache_pair_write.py`). A failure is
+    swallowed and leaves the close file, the series of record, as it was."""
+    if not rows:
+        return
+    try:
+        path = companion_path(symbol, interval)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        body = "\n".join(",".join(str(x) for x in r) for r in rows)
+        _publish(path, "date,open,high,low,close,volume\n" + body, {
+            "symbol": symbol, "vendor": "binance-public-klines",
+            "interval": interval, "fetched_on": fetched_on, "bars": len(rows),
+            "first": rows[0][0], "last": rows[-1][0],
+            "fields": "open,high,low,close,volume",
+            "companion_of": f"{symbol.replace('/', '-').replace('.', '_')}_{interval}.csv",
+            "note": "F03 companion (CL-39, ruled KEEP 2026-10-12); RESEARCH "
+                    "data only, Binance volume is not Kraken's"})
+    except Exception:
+        pass
+
+
 def _publish(path, text: str, sidecar: dict, *, indent: int = 2) -> None:
     """Write a cache CSV and its sidecar as ONE unit, under the pair lock.
 
@@ -463,6 +503,7 @@ def get_bars(spec: dict, *, interval: str, fetched_on: str,
     # closed and the estate threw it away, which is why 452 of 538 cached
     # Binance files held a bar that had not closed when written.
     series, closes, start = [], [], 0
+    ohlcv: list = []
     while True:
         url = ("https://api.binance.com/api/v3/klines?symbol="
                f"{base}&interval={_BINANCE_NATIVE[interval]}"
@@ -478,6 +519,9 @@ def get_bars(spec: dict, *, interval: str, fetched_on: str,
                 b[0] / 1000, timezone.utc).strftime("%Y-%m-%d %H:%M")
             series.append((ts, float(b[4])))
             closes.append(float(b[6]) / 1000.0 if len(b) > 6 else None)
+            # F03 (CL-39, ruled 2026-10-12, "yes": keep the four fields we
+            # threw away). Indices 1-3 and 5 are open, high, low and volume.
+            ohlcv.append((ts, b[1], b[2], b[3], b[4], b[5]))
         if len(batch) < 1000:
             break
         start = batch[-1][0] + 1
@@ -498,6 +542,7 @@ def get_bars(spec: dict, *, interval: str, fetched_on: str,
     sidecar.update(_completeness_sidecar(
         series, symbol=symbol, interval=interval, observed_at=observed_at,
         source="binance-public-klines", vendor_close_times=closes))
+    _write_companion(symbol, interval, ohlcv, fetched_on=fetched_on)
     _publish(path, "date,value\n" + "\n".join(f"{d},{v}" for d, v in series),
              sidecar)
     return series

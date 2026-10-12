@@ -81,8 +81,13 @@ def spawned_strategies(pool_path) -> List[dict]:
 def gate_finding(gate_records: Mapping, instrument: str, bar: str) -> str:
     """'gate: ready' / 'gate: not-ready (...)' / 'gate: unmeasured ...' from
     the creation loop's data-gate record for this instrument."""
-    key = instrument if bar == "1d" else f"{instrument}@{bar}"
-    rec = gate_records.get(key)
+    # F03 (2026-10-12): the store keys `SYM@interval@vendor` since CP-VENDOR-4
+    # and this lookup asked for `SYM` / `SYM@bar`, so every record written
+    # since read "unmeasured" here (1,289 of 2,980 hand-off rows, measured).
+    # The ONE resolver is the gate's own (`research/data_gate.record_key`).
+    from adaptive_apex.research.data_gate import record_key
+    key = record_key(instrument, bar, gate_records)
+    rec = gate_records.get(key) if key is not None else None
     if not isinstance(rec, Mapping) or rec.get("ready") is None:
         return "gate: unmeasured (no data-gate record for this instrument yet)"
     if rec["ready"]:

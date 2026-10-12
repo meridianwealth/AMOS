@@ -508,6 +508,12 @@ FAULT_CLASS: Dict[str, str] = {
     # the pid file is the ruled identity of a loop, the ghost walker
     # identifies by an unanchored command-line match: two owners of one fact
     "CL-211": "K05",
+    # a missing data input, its cost measured by the gap fold; no code defect
+    # to plant
+    "CL-212": "K00:measured",
+    # a missing clean data input, its cost measured by the gap fold; no code
+    # defect to plant
+    "CL-213": "K00:measured",
     # a cost block's round trip (one BUY leg) and T2's dial (both legs)
     # disagree by exactly 2x for one instrument
     "CL-207": "K05",

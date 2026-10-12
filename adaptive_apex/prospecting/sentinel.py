@@ -54,7 +54,12 @@ ANOMALY_SIGMA = 6.0
 #: Arbitrum (ticker collision), and the probe could not see the seam. The
 #: distinction this constant draws: an anomaly is worth attention, a splice
 #: is worth a P-R9 data complaint.
-SPLICE_LOG_RETURN = 3.0
+#: F03 (CL-39 sub-ruling 1, addendum 665: the sentinel and the creation gate
+#: "share the same defect checks"): the bound is now OWNED by
+#: `research/data_defects.py` and read here, so the two loops cannot drift;
+#: the value is unchanged, 3.0.
+from adaptive_apex.research.data_defects import (       # noqa: E402
+    IDENTITY_MAX_RATIO as _SHARED_IDENTITY, SEAM_LOG_RETURN as SPLICE_LOG_RETURN)
 
 
 @dataclass(frozen=True)
@@ -113,7 +118,8 @@ STALE_MAX_AGE_DAYS = 30
 #: generous to real drift and an order of magnitude under every measured
 #: collision. Ince-Porter 2006 (grade A) is the screen precedent;
 #: Alexander-Dakos 2020 (grade A) the crypto-vendor-identity precedent.
-IDENTITY_MAX_RATIO = 3.0
+#: Owned by `research/data_defects.py` since F03 (read, value unchanged).
+IDENTITY_MAX_RATIO = _SHARED_IDENTITY
 
 
 def _age_days(last_date: str, as_of: str) -> Optional[int]:

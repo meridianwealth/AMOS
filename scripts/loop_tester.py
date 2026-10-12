@@ -175,6 +175,7 @@ def _settle_park(sid: str, on: str, why: str) -> None:
 
 def intake_sweep(on: str) -> dict:
     admitted, halted, duplicates, parked_new = [], [], [], []
+    waiting: list = []
     known = _registry_ids()
     keys = _registry_keys()
     settled = _settled_park_ids()
@@ -210,6 +211,22 @@ def intake_sweep(on: str) -> dict:
                 except IntakeHalted as exc:
                     halted.append(f"{sid}: {exc}")
                     continue
+            # F03 (CL-39 sub-ruling 2; CL-40's MXNZAR void; addendum 665):
+            # a ruled-void id is never admitted, and a pass on an UNSCREENED
+            # instrument WAITS ON SCREENING — not admitted, not settled, so it
+            # is re-asked every sweep — with one screening request filed per
+            # instrument to the owner's task list (fix class I).
+            from adaptive_apex.testing import forward_holds as _fh
+            _hold = _fh.hold_reason(row, root=str(REPO))
+            if _hold:
+                waiting.append(_hold)
+                if "WAITING ON SCREENING" in _hold:
+                    _st = _fh.screening_of(str(row.get("instrument") or ""),
+                                           str(REPO))
+                    _fh.file_request(instrument=str(row.get("instrument")),
+                                     status=_st.status, strategy_id=sid,
+                                     on=on, root=str(REPO))
+                continue
             key = (strategy.family, strategy.instrument)
             if key in keys:
                 duplicates.append(
@@ -221,7 +238,7 @@ def intake_sweep(on: str) -> dict:
                 keys.add(key)
     return {"admitted": admitted, "halted": halted,
             "duplicates_surfaced": duplicates,
-            "parked_settled": parked_new}
+            "parked_settled": parked_new, "waiting": waiting}
 
 
 def run_stations(fetched_on: str) -> dict:

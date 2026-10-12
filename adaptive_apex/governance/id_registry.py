@@ -1294,6 +1294,16 @@ CL_DISPOSITION: dict = {
     # and the forward stage's costs are all-in at the deployed size.
     "65": "CR-CAPITAL-FRAMEWORK",
     "172": "CR-CAPITAL-FRAMEWORK",
+    # F03 DATA-GATE-GATES-NOTHING (2026-10-12, session -86, addendum 690):
+    # station 1 GATES through checks whose authority carries the ruled
+    # evidence (`config/data_gate_checks.yaml`), a seamed series takes CL-40's
+    # five-step repair or a refetch, CL-41's variant cap and park line park a
+    # cell before spawn, and the remedy routes are walked into one open item
+    # per missing input (CL-212, CL-213).
+    "39": "CR-DATA-GATE",
+    "40": "CR-DATA-GATE",
+    "41": "CR-DATA-GATE",
+    "54": "CR-DATA-GATE",
 }
 
 

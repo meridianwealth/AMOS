@@ -970,7 +970,8 @@ CLUSTERS = (
         rows=("205",),
         files=("adaptive_apex/governance/gate_report.py", "scripts/run_health_checker.py", "adaptive_apex/health/checkers/architecture.py"),
         tier=2,
-        note="Two halves: a DETECTOR (a committed `artifacts/` file whose committed prefix changed, by the AppendOnlyMonitor's own classifier) and MIGRATION of the gates to `gate_report.write_report`. Measure the detector's false alarms on the counterfactual and health-benchmark folders, which write by design (`benchmark.py` EXTRA_DIRS), before arming it."),
+        note="Two halves: a DETECTOR (a committed `artifacts/` file whose committed prefix changed, by the AppendOnlyMonitor's own classifier) and MIGRATION of the gates to `gate_report.write_report`. Measure the detector's false alarms on the counterfactual and health-benchmark folders, which write by design (`benchmark.py` EXTRA_DIRS), before arming it.",
+    ),
     Cluster(
         key="F67-LIBRARY-RULE-FIDELITY",
         mechanism="a library rule whose coded behaviour is not the strategy its name and hypothesis state, or whose grid crosses a parameter the rule never reads",
@@ -994,6 +995,14 @@ CLUSTERS = (
         files=("scripts/daemon_manager.py",),
         tier=2,
         note="Anchor the match to python's SCRIPT argument (the first non-option argv) under this repo's scripts/ directory; prove it on the measured case (a pytest argv naming a loop file) and on a real ghost (a stale loop script with no pid file) before arming. DECLINED PROPOSALS at intake — F08-HUNT-BY-SHAPE: F08 is the creation loop's hunt allocator; this is the daemon manager's process identity; F28-LIVE-PATH-RESIDUE: F28 is the live order path's residue (locks, partial fills); this kills non-loop processes by a command-line match; F32-REGIME-LOOPS-NOT-RUNNING: F32 was two loops never registered; here a registered manager kills processes that are not loops at all.",
+    ),
+    Cluster(
+        key="F70-DATA-GAP-OPEN-ITEMS",
+        mechanism="`adaptive_apex/research/data_gaps.py` holds one open item per distinct missing data input the creation gate parks cells on (more history, a clean series, a field the rule reads); each item's opportunity cost is the refreshed gap fold, and the item closes when its kind has no parked cell and no SHORT near-miss",
+        rows=("212", "213"),
+        files=("adaptive_apex/research/data_gaps.py", "data/loop_state/bg_data_gap_state.json"),
+        tier=2,
+        note="These are DATA acts, not code fixes: sourcing deeper history (development-only extensions, the holdout boundary fixed by date), refetching or recording what repairs a defective series, adding a field source. Rank by the fold's tier-1 count first. A kind with parked cells and no item reads OPEN ITEM OWED in the fold and `tools/data_gaps.py --draft` writes its door draft.",
     ),
 )
 

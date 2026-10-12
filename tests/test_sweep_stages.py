@@ -164,7 +164,11 @@ def test_the_carrier_declares_every_local_that_crosses_the_seam():
     mod = _loop_unregistered()
     assert set(mod.InstrumentCell._fields) == {
         "sym", "hunt_iv", "series", "labels", "data_date", "cell_run_on",
-        "cost", "cost_source", "cost_basis", "cost_band", "screening_note"}
+        "cost", "cost_source", "cost_basis", "cost_band", "screening_note",
+        # F03 (CL-39/41, addendum of 2026-10-12): station 1's instrument-level
+        # answer, READ by the cell stage (`creation_gate.gate_cell`) — a real
+        # crossing, so declared here; the criterion above is unchanged.
+        "f03"}
     for leaked in ("_route", "_blk", "_loader_error", "floor"):
         assert leaked not in mod.InstrumentCell._fields
 

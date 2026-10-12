@@ -471,7 +471,13 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: folded (CL-65, CL-172), +3 logged through the door by the same fold (CL-208,
 #: CL-209, CL-210, cluster F68-FORWARD-COST-BASIS): net +1 on the value above,
 #: MEASURED by build_index() over the register this commit lands on.
-UNFOLDED_CL_BASELINE = 49   # RAISED 2026-10-12 by the F02 fold (net +1), measured
+#: ~~UNFOLDED_CL_BASELINE = 49~~   # RAISED 2026-10-12 by the F02 fold (net +1), measured
+#: LOWERED 2026-10-12 by the F03 fold (L53 CR-DATA-GATE, session -86, addendum
+#: 690): +2 logged through the door (CL-212, CL-213, cluster
+#: F70-DATA-GAP-OPEN-ITEMS, both OPEN) and -4 folded (CL-39, 40, 41, 54): net
+#: -2. MEASURED with this file's own planted-fault test over the register the
+#: commit lands on: the unfolded set reads 47 after, the folded set 161.
+UNFOLDED_CL_BASELINE = 47   # LOWERED 2026-10-12 by the F03 fold (net -2), measured
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
@@ -1128,6 +1134,10 @@ FOLDED_CL_IDS = frozenset({
     "17",     # L51 CR-COST-INPUT — registry first via T2's oracle; fallback by asset class, not bucket (F10)
     "152",    # G37 CP-FEE-FLOOR — RULED a duplicate; the drift reader half built in L51 (F10, 665)
     "198",    # L51 CR-COST-INPUT — the drift reader joins by registry identity (F10)
+    "39",     # L53 CR-DATA-GATE — station 1 GATES through checks carrying sub-ruling 1's evidence; tradeable is the screened status (F03)
+    "40",     # L53 CR-DATA-GATE — CL-40's five-step repair, step 1 watch-only; the MXNZAR void honoured by intake, T0 and T1 (F03)
+    "41",     # L53 CR-DATA-GATE — the MinBTL variant cap on the holdout span and the tiered park line (F03)
+    "54",     # L53 CR-DATA-GATE — the remedy routes walked; every park recorded with its route (F03)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

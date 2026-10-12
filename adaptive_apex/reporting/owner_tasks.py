@@ -78,6 +78,27 @@ def input_tasks(chain: Optional[list], orders: Optional[list]) -> List[dict]:
     return out
 
 
+def screening_tasks(rows: Optional[list]) -> List[dict]:
+    """F03 (CL-39 sub-ruling 2, addendum 665): a creation pass on an
+    unscreened instrument WAITS ON SCREENING, and its request is fix class I
+    — input from Hussain. One task per instrument, read from the tester's own
+    request store (`testing/forward_holds.py`); an absent store is no task."""
+    out = []
+    for r in rows or []:
+        if r.get("fix_class") != INPUT_CLASS or not r.get("instrument"):
+            continue
+        out.append({
+            "do": str(r.get("ask") or f"Screen {r['instrument']}")[:EVIDENCE_CHARS + 80],
+            "wy": ("runbook fix class I — a screening is input from Hussain; "
+                   f"requested {r.get('requested_on')}, status {r.get('status')}. "
+                   "Source: data/tester/screening_requests.jsonl"),
+            "t": "a screening",
+        })
+    return out
+
+
 def project(root: str = ".") -> List[dict]:
-    return input_tasks(_read_rows(os.path.join(root, CLOSURE_CHAIN)),
-                       _read_rows(os.path.join(root, WORK_ORDERS)))
+    from adaptive_apex.testing.forward_holds import SCREENING_REQUESTS
+    return (input_tasks(_read_rows(os.path.join(root, CLOSURE_CHAIN)),
+                        _read_rows(os.path.join(root, WORK_ORDERS)))
+            + screening_tasks(_read_rows(os.path.join(root, SCREENING_REQUESTS))))

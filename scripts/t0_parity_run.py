@@ -48,6 +48,12 @@ def main() -> None:
     strategies = [json.loads(l) for l in
                   REG.read_text(encoding="utf-8").splitlines()
                   if l.strip()]
+    # F03 (CL-40's MXNZAR ruling, addendum 665, "void them"): a ruled-void
+    # strategy is out of the forward book — `config/void_evidence.yaml`.
+    from adaptive_apex.testing.forward_holds import voided as _voided
+    _void = _voided(str(REPO))
+    strategies = [s for s in strategies
+                  if s.get("strategy_id") not in _void]
     blocked: dict = {}
     for s in strategies:
         sid, family = s["strategy_id"], s["family"]
