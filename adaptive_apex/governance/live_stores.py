@@ -209,6 +209,32 @@ def on_disk(repo: str, classes=SNAPSHOT) -> List[str]:
     return sorted(out)
 
 
+def is_live_tree(repo: str) -> bool:
+    """Is `repo` the working tree that OWNS its git directory — the one
+    whose `data/` holds the live stores?
+
+    FOUND BY RUNNING, 2026-10-12, the same day the route was built: the
+    nightly smoke test and the health benchmark run the real nightly in an
+    ESTATE COPY with `GIT_DIR` pointed at the REAL `.git`
+    (`tests/test_health_nightly_smoke.py`, `health/benchmark.py`
+    `make_estate_copy`). The first build let that copy write a snapshot onto
+    the real evidence branch — dated by the test's fixed run day, holding
+    the copy's stores, which in the benchmark are PLANTED — and leave a
+    baseline directory under the real git dir per copy. A copy, a worktree
+    or a planted estate is never the live tree: its toplevel is not the
+    directory that holds the common git dir."""
+    common = _git(repo, "rev-parse", "--git-common-dir")
+    top = _git(repo, "rev-parse", "--show-toplevel")
+    if common is None or top is None:
+        return False
+    common = common.strip()
+    if not os.path.isabs(common):
+        common = os.path.join(repo, common)
+    common = os.path.normcase(os.path.abspath(common))
+    top = os.path.normcase(os.path.abspath(top.strip()))
+    return os.path.basename(common) == ".git" and os.path.dirname(common) == top
+
+
 def home(repo: str) -> str:
     """Where F58's OUT-OF-TREE records live: under git's common directory,
     which no working-tree operation touches — `stash --all` and `clean -x`

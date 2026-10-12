@@ -33,6 +33,9 @@ INVARIANTS (each must hold on every seed):
   I7 one branch     concurrent snapshot takers leave ONE linear evidence
                     history; every landed snapshot is on it, every loser said,
                     and the tip holds every racer's row unless it was refused
+  I8 copies inert   an estate copy run under the real git dir (the smoke
+                    test, the benchmark) is refused and the evidence branch
+                    is unchanged
 
 PLANTS (each re-breaks one design decision and MUST turn the gate RED):
   --plant-tracked-baseline  the monitor's baseline back in the tree, tracked
@@ -43,6 +46,7 @@ PLANTS (each re-breaks one design decision and MUST turn the gate RED):
   --plant-lower-floor       a shrunk store lowers its floor -> I2
   --plant-whole-read        the snapshot reads the whole file, torn row and
                             all -> I4
+  --plant-copy-snapshots    an estate copy counts as the live tree -> I8
 
 Usage: py -3.14 scripts/mc_f58_live_stores.py [--seeds 167,58] [--fresh]
        [--plant-...] [--record artifacts/<new name>.json]
@@ -80,7 +84,8 @@ R24 = {
             "--plant-same-path-layout: snapshots at the live paths -> I3 RED",
             "--plant-no-guard: the restart guard always allows -> I2 RED",
             "--plant-lower-floor: a shrunk store lowers its floor -> I2 RED",
-            "--plant-whole-read: the snapshot keeps a torn last row -> I4 RED"],
+            "--plant-whole-read: the snapshot keeps a torn last row -> I4 RED",
+            "--plant-copy-snapshots: an estate copy under the real git dir counts as live -> I8 RED"],
     "green": ["the unplanted run: I1-I7 hold on every seed; a growing store under a "
               "concurrent appender is never refused (I4)"],
     "same_path": "the same throwaway repo, the same real modules and the same seeded "
@@ -154,6 +159,8 @@ def planted(name):
             self._save()
             return out
         patch(SF.Floors, "observe", obs)
+    elif name == "copy-snapshots":
+        patch(LS, "is_live_tree", lambda repo: True)
     elif name == "whole-read":
         def whole(path):
             try:
@@ -419,6 +426,40 @@ def i7(seed, plant, racers=6):
         shutil.rmtree(d, ignore_errors=True)
 
 
+def i8(seed, plant):
+    """An estate COPY run under the real git dir (the smoke test's and the
+    benchmark's shape) takes no snapshot and leaves the evidence branch
+    exactly as it was — found by running the build, 2026-10-12."""
+    d, pre, rng, base, mon_base = make_world(seed, plant)
+    work = tempfile.mkdtemp(prefix="f58_copy_")
+    saved = {k: os.environ.get(k) for k in ("GIT_DIR", "GIT_WORK_TREE")}
+    try:
+        snap = baseline(d, base, mon_base, plant)
+        os.makedirs(os.path.join(work, "data", "trials"))
+        with open(os.path.join(work, STORE), "w", newline="\n") as fh:
+            fh.write('{"planted": 1}\n' * 50)
+        os.environ["GIT_DIR"] = os.path.join(d, ".git")
+        os.environ["GIT_WORK_TREE"] = work
+        try:
+            ES.take(work, "2026-10-13", paths=[STORE], reason="copy run")
+            refused = False
+        except ES.SnapshotError:
+            refused = True
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    try:
+        tip = ES.newest(d)
+        ok = refused and tip == snap.commit
+        return ok, {"copy_refused": refused, "branch_unchanged": tip == snap.commit}
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def run(seeds, plant):
     per_seed = {}
     with planted(plant):
@@ -430,6 +471,7 @@ def run(seeds, plant):
             r["I5"] = i5(seed, plant)
             r["I6"] = i6(seed, plant)
             r["I7"] = i7(seed, plant)
+            r["I8"] = i8(seed, plant)
             per_seed[seed] = {k: {"holds": v[0], "detail": v[1]} for k, v in r.items()}
     failed = sorted({k for s in per_seed.values() for k, v in s.items() if not v["holds"]})
     return {"plant": plant or None, "seeds": seeds, "failed": failed,
@@ -437,9 +479,9 @@ def run(seeds, plant):
 
 
 PLANTS = ["tracked-baseline", "skip-missing", "same-path-layout", "no-guard",
-          "lower-floor", "whole-read"]
+          "lower-floor", "whole-read", "copy-snapshots"]
 EXPECT = {"tracked-baseline": "I2", "skip-missing": "I2", "same-path-layout": "I3",
-          "no-guard": "I2", "lower-floor": "I2", "whole-read": "I4"}
+          "no-guard": "I2", "lower-floor": "I2", "whole-read": "I4", "copy-snapshots": "I8"}
 
 
 def main(argv=None):

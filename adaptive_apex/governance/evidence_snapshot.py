@@ -182,6 +182,10 @@ def take(repo: str, taken_on: str, *, paths: Optional[Iterable[str]] = None,
     branch, carrying the rest from the parent. `taken_on` is the caller's
     date — threaded, never read here (determinism rule)."""
     _dt.date.fromisoformat(taken_on)
+    if not LS.is_live_tree(repo):
+        raise SnapshotError(f"{repo} is not the live tree (a copy, a worktree or a "
+                            "planted estate under another tree's git dir): its stores "
+                            "are not evidence and no snapshot is taken")
     want = sorted(set(paths) if paths is not None else LS.on_disk(repo, LS.SNAPSHOT))
     bad = [p for p in want if not LS.snapshotted(p)]
     if bad:
@@ -202,6 +206,12 @@ class _Moved(Exception):
 def _take_once(repo: str, taken_on: str, want: List[str], reason: str) -> Snapshot:
     parent = newest(repo)
     prev = manifest(repo, parent) if parent else {}
+    last_on = manifest_meta(repo, parent).get("taken_on") if parent else None
+    if last_on and taken_on < last_on:
+        # a snapshot dated before its parent is a record that lies about when
+        # its content was seen (the copy-run defect, 2026-10-12): refused
+        raise SnapshotError(f"taken_on {taken_on} is earlier than the newest snapshot's "
+                            f"{last_on}: a snapshot's date never goes backwards")
     snap = Snapshot(None, taken_on, parent=parent)
     stores = dict(prev)
     blobs: Dict[str, str] = {}

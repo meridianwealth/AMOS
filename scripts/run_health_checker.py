@@ -186,7 +186,11 @@ def run_arch_light(run_on: str, receipts: list) -> None:
     # index, no HEAD. A refusal is a receipt, never a crash of the nightly.
     try:
         from adaptive_apex.governance import evidence_snapshot as _ES
-        if _ES.weekly_due(".", run_on):
+        if not _LS.is_live_tree("."):
+            # an estate copy or planted run under the real git dir: never a
+            # snapshot of its stores (found by running, 2026-10-12)
+            outcome, detail = "SKIPPED", "not the live tree: no snapshot is taken here"
+        elif _ES.weekly_due(".", run_on):
             snap = _ES.take(".", run_on, reason="weekly (nightly)")
             outcome = "GREEN" if not snap.not_captured else "AMBER"
             detail = (f"snapshot {snap.commit[:12] if snap.commit else 'unchanged'}: "

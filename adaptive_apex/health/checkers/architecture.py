@@ -389,7 +389,12 @@ class AppendOnlyMonitor:
         """`<git common dir>/amos-live-stores/<tree>/append_only`, or None
         (in-tree, as before) when this is not a git working tree."""
         try:
-            from adaptive_apex.governance.live_stores import home
+            from adaptive_apex.governance.live_stores import home, is_live_tree
+            # an estate COPY run under the real git dir (the smoke test, the
+            # benchmark) keeps its baseline in its own tree, as before — it
+            # must neither read nor write the live tree's
+            if not is_live_tree("."):
+                return None
             return os.path.join(home("."), "append_only")
         except Exception:
             return None

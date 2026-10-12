@@ -150,6 +150,36 @@ def test_the_token_is_never_read_as_a_working_tree_path():
                                       ("0123456789ab", "")]
 
 
+def _copy_env(repo, work):
+    """The smoke test's and the benchmark's shape: an estate copy run with
+    GIT_DIR pointed at the REAL git dir."""
+    return {"GIT_DIR": str(repo / ".git"), "GIT_WORK_TREE": str(work)}
+
+
+def test_an_estate_copy_under_the_real_git_dir_is_not_the_live_tree(repo, tmp_path, monkeypatch):
+    work = tmp_path / "copy"
+    (work / "data" / "trials").mkdir(parents=True)
+    (work / STORE).write_bytes(b'{"planted":1}\n')
+    assert LS.is_live_tree(str(repo))
+    for k, v in _copy_env(repo, work).items():
+        monkeypatch.setenv(k, v)
+    assert not LS.is_live_tree(str(work))
+    with pytest.raises(ES.SnapshotError, match="not the live tree"):
+        ES.take(str(work), "2026-10-03", paths=[STORE])
+    monkeypatch.chdir(work)
+    assert AppendOnlyMonitor._out_of_tree_baseline() is None
+    for k in ("GIT_DIR", "GIT_WORK_TREE"):
+        monkeypatch.delenv(k)
+    assert ES.newest(str(repo)) is None          # the real branch was never written
+
+
+def test_a_snapshot_date_never_goes_backwards(repo):
+    ES.take(str(repo), "2026-10-12", paths=[STORE])
+    grow(repo)
+    with pytest.raises(ES.SnapshotError, match="earlier than"):
+        ES.take(str(repo), "2026-10-03", paths=[STORE])
+
+
 # ------------------------------------------------------------------ the stager
 def test_the_stager_refuses_an_own_citation_without_a_holding_snapshot(repo):
     s = ES.take(str(repo), "2026-10-12", paths=[STORE])
