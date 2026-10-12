@@ -80995,6 +80995,21 @@ Kraken's. Put in one line as: *"Start saving the four extra numbers we currently
 *"yes"*. **So:** engineering keeps the four fields in a companion file per Binance series, as part of F03. Still owed
 under CL-39: `martingale_dca`'s shape review (CL-30).
 
+*Dated note, 2026-10-12 (rulings sitting): CL-30, `martingale_dca`'s shape CONFIRMED as "stretch" (RULED); the
+provisional flag set by the `shape-family-map-2` note above is lifted.* Evidence: `scripts/mc_cl30_martingale_shape.py`,
+`artifacts/cl30_martingale_shape_2026-10-12/result.json` (committed b18db9b; seeded, two runs byte-identical; grade
+D). The coded rule (`scripts/run_specifications.py` `r_martingale_dca`) never scales and never reads `step`: flat, it
+buys the next bar; long, it exits once the close is `take` above the 63-bar trough. On 30 sampled series per interval
+(last 3,000 bars, default config): 15m in market median 99.1%, return correlation with holding 0.999; 1h 94.1%, 0.965;
+daily 73.6%, 0.858, with a median 264 entries per 1,000 bars (sell-and-rebuy churn during rallies). Judged record: 0
+passes, 63 failures (`data/loop_state/bg_failures.jsonl`). Put to him: the shape's remaining job is the bias sign;
+the coded rule sells into strength, which is reversion-signed, as a true martingale (adding into weakness) would be,
+so "stretch" is right; the label changes no past verdict. **Hussain, verbatim:** *"yes"*. **So:** `martingale_dca`
+binds to "stretch" in `shape-family-map-2` without the provisional flag; the map bump stays engineering's build under
+F04. Separate and not decided, owed to the fault door: the rule does not test what its name says (near buy-and-hold,
+daily churn) and its unused `step` makes its 4-config grid two distinct configs counted as four trials. With this,
+every CL-39 question is ruled.
+
 ## Addendum 666 — F20 `HEALTH-ESTATE`'s last row folded onto `L14 CR-CHECK-CAN-ANSWER` (CL-163): component 41 graded the T1→T2 GATE's outcomes as the promotion judge's verdicts on **all four lenses**, not one — `Q41.C1` and `Q41.G1` GREEN on **47 of 47** nights, `Q41.P1` AMBER **19 times** on the gate's holding count under the judge's name; the lenses now read the judge's own verdict ledger, stage record and T2 status together, **20 of 20 plants fire on their own clause, 0 false alarms on worlds the REAL writer produced, and the removed check catches 1 of 20**; building it found the writer's own defect, logged as CL-169, and a second check reading the OLDEST rows of two outgrown stores, logged and fixed as CL-170 — F20 has no open row (2026-10-09)
 
 **The gap (R3), named before the build.** The v10 master's component 41 (`amos_health_checker_v10.yaml`) asks of the promotion judge: *"Four verdicts by construction cases? Demote on one alarm; promote on full gate only?"*, *"Verdicts issued when evidence crosses lines (same day, measurement lane)?"*, *"Every verdict in the ledger with thresholds in force?"* and *"Verdict vindication (once matured)."* `adaptive_apex/health/monitors.py` wired every one of those lenses to `data/tester/t2_status.json`, the T1→T2 gate's outcomes: `WIRINGS[41]` was component 39's row. What the estate did in the gap's absence: it reported "N verdicts: states known, reasons written" over the gate's rows, so a judge that never ran and one that works read the same.
