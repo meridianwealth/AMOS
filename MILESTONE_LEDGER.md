@@ -80864,6 +80864,22 @@ verbatim:** *"yes"*. **CL-41 (i), the park line, remains owed.** He asked for it
 whose family has passed or nearly passed elsewhere, or which failed only on depth, is flagged as a fix needed now,
 ranked by milestone value. His words: *"research and break test this approach"*. That break-test is running.
 
+*Dated note, 2026-10-12 (rulings sitting): CL-167 RULED.* **Hussain, verbatim:** *"yes"*, in answer to: "Agree:
+the live record files stop being tracked by git and stay where they are (no code change); their history is kept as
+dated, hashed snapshots on a separate evidence branch, weekly and at each addendum, and ledger citations point at the
+snapshot; the kill switch and live-order state leave git entirely; write-once files and fixtures stay in git."
+**Scope ruled:** the D (dedup memory that is also evidence) and E (append-only evidence ledger) classes leave git
+under the snapshot route; the R runtime, M memory, L log, S derived and K control classes leave git, a cited log
+travelling as an excerpt under `artifacts/`; W write-once and F fixtures stay tracked. Per the research note's §6,
+`tester/strategy_metrics.json` and `tester/t2_status.json` are treated as E. **Owed, as one build row:** the
+snapshot committer (git plumbing onto a dedicated evidence ref, never the working tree or the shared index); the
+stager and citation route accepting a snapshot reference; the untrack act; `AppendOnlyMonitor`'s baseline moved out
+of git and extended to the D and E classes; and the standing rule extended to forbid `stash --all`, `clean -x` and
+branch switches in this tree, which under this ruling DELETE a store rather than rewind it. **Not ruled here:** the
+kill switch reading enabled when its file is missing (`adaptive_apex/runtime/kill_switch.py`), a question for the
+runtime owner. Evidence (grade D for the break test, A/B for the sources): `research/R-CL167-live-stores.md`,
+`scripts/mc_cl167_live_stores.py`, `artifacts/cl167_2026-10-09/simulation_summary.txt`, committed f9e8783.
+
 ## Addendum 666 — F20 `HEALTH-ESTATE`'s last row folded onto `L14 CR-CHECK-CAN-ANSWER` (CL-163): component 41 graded the T1→T2 GATE's outcomes as the promotion judge's verdicts on **all four lenses**, not one — `Q41.C1` and `Q41.G1` GREEN on **47 of 47** nights, `Q41.P1` AMBER **19 times** on the gate's holding count under the judge's name; the lenses now read the judge's own verdict ledger, stage record and T2 status together, **20 of 20 plants fire on their own clause, 0 false alarms on worlds the REAL writer produced, and the removed check catches 1 of 20**; building it found the writer's own defect, logged as CL-169, and a second check reading the OLDEST rows of two outgrown stores, logged and fixed as CL-170 — F20 has no open row (2026-10-09)
 
 **The gap (R3), named before the build.** The v10 master's component 41 (`amos_health_checker_v10.yaml`) asks of the promotion judge: *"Four verdicts by construction cases? Demote on one alarm; promote on full gate only?"*, *"Verdicts issued when evidence crosses lines (same day, measurement lane)?"*, *"Every verdict in the ledger with thresholds in force?"* and *"Verdict vindication (once matured)."* `adaptive_apex/health/monitors.py` wired every one of those lenses to `data/tester/t2_status.json`, the T1→T2 gate's outcomes: `WIRINGS[41]` was component 39's row. What the estate did in the gap's absence: it reported "N verdicts: states known, reasons written" over the gate's rows, so a judge that never ran and one that works read the same.
