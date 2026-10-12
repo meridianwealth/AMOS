@@ -1103,6 +1103,12 @@ FOLDED_CL_IDS = frozenset({
     "55",     # L47 CR-TRIAL-SLOTS — a trial's regime label is the FILTERED composition of its window, naming its labeller (F06, addendum 680)
     "78",     # L47 CR-TRIAL-SLOTS — a trial's cluster is the measured, batch-scoped ONC id, written at resolution (F06, addendum 680)
     "200",    # L47 CR-TRIAL-SLOTS — the judged row logs the clustering method that RAN (F06, logged and folded by the same act, addendum 680)
+    #: F58 MEASURED (2026-10-12, twice, identical, build_index() with HEAD's
+    #: dispositions): 207 active, max id 211; 50 without a disposition before
+    #: "167", 49 after. Of those, CL-208..210 are another session's logs not
+    #: yet banked, and CL-211 is this fold's own log: +1 logged, -1 disposed,
+    #: so UNFOLDED_CL_BASELINE is LEFT ALONE, nothing banked for anyone.
+    "167",    # L52 CR-LIVE-STORES — 151 live stores out of git at their paths; D/E history on evidence/live-stores; the residual guard (F58, addendum 687)
     "85",     # L48 CR-HARNESS-HYGIENE — the planted judge's writes are fenced to its scratch, refused and recorded (F22, addendum 681)
     "86",     # L48 CR-HARNESS-HYGIENE — every loop watches every file it loads, incl. package __init__ and path loads (F22, addendum 681)
     "102",    # L48 CR-HARNESS-HYGIENE — the broker probe sets two values in place and keeps every comment (F22, addendum 681)

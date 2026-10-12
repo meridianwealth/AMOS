@@ -987,6 +987,14 @@ CLUSTERS = (
         tier=2,
         note="found while wiring addendum 665's decision 3 (F02, addendum of 2026-10-12); a unit fix changes a CHECK, so it is its own act under R3 DECLINED PROPOSALS at intake — F20-HEALTH-ESTATE: a health checker's reach, not a forward cost comparison; F50-PASS-CANNOT-BE-REVOKED: revocation of a pass, not the units a cost test compares.",
     ),
+    Cluster(
+        key="F69-GHOST-MATCH-UNANCHORED",
+        mechanism="the ghost walker identifies a loop process by an unanchored command-line substring, not by the loop script being what python runs, so non-loop processes are killed",
+        rows=("211",),
+        files=("scripts/daemon_manager.py",),
+        tier=2,
+        note="Anchor the match to python's SCRIPT argument (the first non-option argv) under this repo's scripts/ directory; prove it on the measured case (a pytest argv naming a loop file) and on a real ghost (a stale loop script with no pid file) before arming. DECLINED PROPOSALS at intake — F08-HUNT-BY-SHAPE: F08 is the creation loop's hunt allocator; this is the daemon manager's process identity; F28-LIVE-PATH-RESIDUE: F28 is the live order path's residue (locks, partial fills); this kills non-loop processes by a command-line match; F32-REGIME-LOOPS-NOT-RUNNING: F32 was two loops never registered; here a registered manager kills processes that are not loops at all.",
+    ),
 )
 
 

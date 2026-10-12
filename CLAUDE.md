@@ -1005,3 +1005,21 @@ self-resolved readings of the ruled words, provisional. **They are RATIFIED** (H
 | Question | Where the answer lives |
 |---|---|
 | **What is a creation cell CHARGED, and can the order edge price it?** | `adaptive_apex/research/cell_cost.py` — the registry first, asked through T2's own oracle (`adaptive_apex/testing/cost_dial.py`), so a cell whose cost source reads registry is one T2 can price and any other is not; a venue-measured block second; a declared interim third, keyed on the instrument's asset class and never its universe bucket; all at one creation notional DERIVED by the gate `scripts/mc_f10_cost_input.py` by a rule fixed before measuring. Every judged row carries its charged cost; a pass T2 cannot price writes its registration need, listed one per instrument by `open_registration_needs` and alerted. Read `research/R-F10-loop-cost-input.md` before changing the notional or the interim rule — the first notional tried FAILED the gate |
+
+*Dated addition, 2026-10-12 (append, not a table edit; F58 / CL-167, ledger
+addendum 687):* one pointer, and the standing-rule extension the CL-167 ruling
+owes (Hussain, "yes", note under addendum 665).
+
+| Question | Where the answer lives |
+|---|---|
+| **Is a file under `data/` tracked by git, and where is a live store's history now?** | `adaptive_apex/governance/live_stores.py` — the ruled classes: fixtures and write-once files stay tracked; every live store (runtime, memory, log, derived, control, and the dedup and evidence ledgers) left git at its own path, so no reader changed. The dedup and evidence ledgers keep their history as dated, hashed snapshots on the branch evidence/live-stores (`adaptive_apex/governance/evidence_snapshot.py`; each store under a live-stores prefix, never at its live path), taken weekly by the nightly and at each addendum by `tools/evidence_snapshot.py` with `take --addendum N`. **An addendum citing a dedup or evidence store must carry the `evidence@<commit>` token that command prints**, or `tools/safe_commit.py` refuses it; `safe_commit` also refuses committing any live store or any `data/` path no class rule claims. A loop whose dedup store went backwards is not started and is stopped (`adaptive_apex/governance/store_floor.py`, `scripts/daemon_manager.py`); its status command says why, and `restore` writes a snapshot's copy BESIDE the store, never onto it. The gate is `scripts/mc_f58_live_stores.py`; read `research/R-F58-live-stores-build.md` §4 before trusting any git operation in this tree |
+
+**Standing rule, extended (CL-167, ruled 2026-10-12):** in this tree, never
+run `git stash --all`, `git clean -x` (or `-X`), or ANY checkout, switch,
+reset, restore or revert that brings in a tree from before the live stores
+left git. They are not refused by git and cannot be: the first two DELETE an
+ignored store, and the rest REWIND it silently, because git *"Silently
+overwrite[s] ignored files when switching branches. This is the default
+behavior"* (git-checkout documentation). Compare with an older commit
+through `git show <commit>:<path>` into the scratchpad, or a throwaway
+worktree, exactly as before.

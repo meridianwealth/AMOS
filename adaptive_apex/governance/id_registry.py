@@ -1222,6 +1222,11 @@ CL_DISPOSITION: dict = {
     # nightly HC.arch.artifact_records reads every commit and the working
     # tree; gate_report.write_record stops a re-run replacing a record.
     "205": "CR-ARTIFACT-RECORDS",
+    # F58 TRACKED-LIVE-STORES (2026-10-12, session a1, addendum 687): the
+    # ruled act — 151 live stores under data/ left git at their paths, D/E
+    # history on evidence/live-stores; the residual guard refuses a loop
+    # whose dedup store went backwards. CL-211, logged by this fold, OPEN.
+    "167": "CR-LIVE-STORES",
     # F10 LOOP-COST-INPUT (2026-10-12, session eb33a9, addendum 685): the
     # creation loop never asked the registry about an instrument the fabric
     # did not target and keyed its fallback on the universe bucket's name;

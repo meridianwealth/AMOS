@@ -505,6 +505,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-209": "K05",
     # one word, two quantities: T-R14 break-even vs ruled SESOI
     "CL-210": "K05",
+    # the pid file is the ruled identity of a loop, the ghost walker
+    # identifies by an unanchored command-line match: two owners of one fact
+    "CL-211": "K05",
     # a cost block's round trip (one BUY leg) and T2's dial (both legs)
     # disagree by exactly 2x for one instrument
     "CL-207": "K05",
