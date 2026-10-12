@@ -446,7 +446,15 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: MEASURED twice, identical, with build_index() and this file's own filter:
 #: **201 active CL issuances, 148 disposed, 53 without** (max id 205) with
 #: the "196" disposition, 54 without it — this literal now equals the count.
-UNFOLDED_CL_BASELINE = 53   # LOWERED 2026-10-09 by the F35 fold (CL-196), measured
+#: ~~UNFOLDED_CL_BASELINE = 53~~   # LOWERED 2026-10-09 by the F35 fold (CL-196), measured
+#: RAISED 2026-10-12 by CL-206, logged through the intake door by the rulings
+#: sitting's CL-30 shape review (cluster F67-LIBRARY-RULE-FIDELITY, class K08:
+#: `martingale_dca` does not test the strategy it names, and its unused step
+#: doubles its trial count). MEASURED twice, identical, with build_index() and
+#: this file's own filter: **202 active, 148 disposed, 54 without** after
+#: (max id 206), the same at vault HEAD and on disk; 53 before, so exactly
+#: the 53 above plus CL-206, nobody else's row.
+UNFOLDED_CL_BASELINE = 54   # RAISED 2026-10-12 by CL-206 (F67), measured
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
