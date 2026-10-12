@@ -5,8 +5,12 @@ F66 / CL-205 (2026-10-12).
 **THE GAP, NAMED BEFORE THE BUILD (R3).** CLAUDE.md's standing rule makes the
 artifacts folder append-only: *"Correct in place, never rewrite wholesale"*.
 Nothing enforced it and nothing watched it. The nightly `AppendOnlyMonitor`
-(`run_arch_light`) snapshots five ledgers and no file under the artifacts
-folder; a gate wrote its committed record with mode "w" on every run. What the
+(`run_arch_light`) snapshotted five ledgers and no file under the artifacts
+folder; a gate wrote its committed record with mode "w" on every run.
+*(Dated note, 2026-10-12, same day: since F58's 5e30303 the monitor watches
+`MILESTONE_LEDGER.md` and every live `data/` store, about 58 — still no file
+under the artifacts folder, which is the half this module rests on. The
+"five ledgers" was true at 8fee97b, when this was written.)* What the
 estate did in the gap's absence, MEASURED on the branch's own history on
 2026-10-12 (`research/R-F66-artifact-records.md` §1): of 46 commits that
 changed or removed a committed record under the artifacts folder, 26 lost a
