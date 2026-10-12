@@ -1,8 +1,0 @@
-2026-09-10: watcher cycle — 1 alarm(s)
-  AMBER WATCH.funnel_stall: FUNNEL STALLED: no station moved across ['2026-09-08', '2026-09-09', '2026-09-10'] — registry 3, intake admitted 0 / halted 4, T1 n toward t
-2026-09-11: watcher cycle — 1 alarm(s)
-  AMBER WATCH.funnel_stall: FUNNEL STALLED: no station moved across ['2026-09-09', '2026-09-10', '2026-09-11'] — registry 3, intake admitted 0 / halted 4, T1 n toward t
-2026-09-17: watcher cycle — 1 alarm(s)
-  AMBER WATCH.funnel_creation: CREATION STARVING: creation funnel STARVING: 0 passes in 7d / 454 judged (last pass 2026-09-09, 8d ago); toll gate killed 77% of the last 30
-2026-09-18: watcher cycle — 1 alarm(s)
-  AMBER WATCH.funnel_creation: CREATION STARVING: creation funnel STARVING: 0 passes in 7d / 504 judged (last pass 2026-09-09, 8d ago); toll gate killed 71% of the last 30

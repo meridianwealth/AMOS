@@ -136,17 +136,22 @@ def main(argv=None, repo: str = None) -> int:
         return 0
     if a_.cmd == "gitignore":
         gi = os.path.join(repo, ".gitignore")
-        text = open(gi, encoding="utf-8").read() if os.path.exists(gi) else ""
+        # newline="" both ways: the file carries mixed line endings (62 CRLF of
+        # 84 lines on 2026-10-12) and every byte outside the block must survive
+        text = open(gi, encoding="utf-8", newline="").read() if os.path.exists(gi) else ""
         paths = sorted(set(LS.ignored_block_paths(text)) | set(LS.tracked_leaving(repo)))
         if not a_.write:
             print(LS.gitignore_block(paths), end="")
             return 0
         new = LS.splice_gitignore(text, paths)
+        if LS.GITIGNORE_BEGIN not in text and not new.startswith(text):
+            print("REFUSED: appending the block would change bytes outside it")
+            return 1
         old_lines = [ln for ln in text.splitlines() if ln not in new.splitlines()]
         if old_lines:
             print(f"REFUSED: the splice would drop {len(old_lines)} line(s) outside the block")
             return 1
-        with open(gi, "w", encoding="utf-8", newline="\n") as fh:
+        with open(gi, "w", encoding="utf-8", newline="") as fh:
             fh.write(new)
         print(f".gitignore: block of {len(paths)} path(s) written")
         return 0
