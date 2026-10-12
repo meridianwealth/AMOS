@@ -145,6 +145,8 @@ size). *A settled ruling it re-opens:* none; see R-F66-3 for why CL-131's route 
 - **R-F66-4 (the census cut).** `CENSUS_CUT = 8fee97b`, HEAD when the rule was first checked, was chosen
   a priori. Earlier would re-raise what is already recorded here; later would hide a loss.
 
+*Dated note, 2026-10-12: R-F66-1..4 above are RATIFIED by Hussain ("provisional rulings are ratified", ledger addendum 688). The PROVISIONAL heading is left as history; nothing in the code changed.*
+
 ## 6. Limits, stated
 
 The detector does not refuse. Only the 13 migrated gates and the two migrated writers refuse; the other
