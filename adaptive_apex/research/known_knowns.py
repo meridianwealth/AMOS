@@ -35,6 +35,25 @@ asserted by test instead of discovered at the first spawn.
 DETERMINISM
 ===========
 A frozen tuple. Amending it is an edit with a citation, reviewed like one.
+
+F04 (2026-10-13): THE TIER WAS NOMINALLY EIGHT AND EFFECTIVELY FIVE (CL-23)
+==========================================================================
+Three entries could never spawn: carry onto a refused two-leg ratio,
+low volatility onto a basket family reachable only through the library, and
+the volatility risk premium onto a family with no convention. Hussain ruled
+all three 2026-10-12 (ledger addendum 665, "yes"): **VRP enters as a spot
+timing rule on an index**, long only while the implied-minus-realised gap is
+wide (its Sharia hold lifted the same day by the options-derived-signal
+ruling); **low volatility enters as a long-only ranking over Sharia-PASS
+instruments**; **carry is EXCLUDED**, its whole premium being the interest
+leg addendum 137 forbids monetising (measured: spot leg -0.59% a year, t
+-0.61; interest leg 2.69%, t 22.4 — `artifacts/f04_rulings_2026-10-09/`). Each
+entry now names the FAMILY that carries it under `shape-family-map-2`, and an
+excluded entry names why, so the tier's real width is read from the list
+rather than from a count of its rows. Low volatility's shape moves from
+`inverse_volatility` (vol-TARGETING, a different mechanism — the weighting
+of one position) to `cross_sectional` (a RANKING), which is what the ruling
+and its literature describe.
 """
 
 from __future__ import annotations
@@ -51,13 +70,18 @@ class PublishedEffect:
     citation: str
     grade: str
     note: str = ""
+    #: F04: the family (rule) that carries the effect under
+    #: `shape-family-map-2`, or None where the effect is excluded.
+    family: str = None
+    #: F04: why the effect cannot be hunted, by ruling; "" where it can.
+    excluded: str = ""
 
 
 #: The queue, in the spec's own order. Grades per the protocol: A =
 #: peer-reviewed and replicated; B = practitioner-measured, self-published.
 INVENTORY = (
     PublishedEffect(
-        name="trend", shape="trend",
+        name="trend", shape="trend", family="ts_momentum",
         citation="Moskowitz, Ooi & Pedersen (2012), 'Time Series Momentum', "
                  "JFE; replicated across 58 instruments and later out-of-sample",
         grade="A"),
@@ -69,9 +93,13 @@ INVENTORY = (
         note="screens as a two-leg relative-value shape on this estate: the "
              "long-only mandate forbids the classic short leg, so what is "
              "testable is a rotation — the same limitation addendum 95 "
-             "records for the ratio family"),
+             "records for the ratio family",
+        excluded="EXCLUDED by ruling 2026-10-12 (CL-23, ledger addendum "
+                 "665): the premium is the interest leg addendum 137 forbids "
+                 "monetising; the swap-free spot leg measured -0.59% a year "
+                 "(t -0.61) on 11 USD pairs 1990-2026"),
     PublishedEffect(
-        name="value", shape="stretch",
+        name="value", shape="stretch", family="stretch_reversion",
         citation="Fama & French (1992), 'The Cross-Section of Expected Stock "
                  "Returns', JF; Asness, Moskowitz & Pedersen (2013) across "
                  "classes",
@@ -79,32 +107,44 @@ INVENTORY = (
         note="screens as long-horizon overextension-fade at instrument level; "
              "the cross-sectional factor form needs shorting"),
     PublishedEffect(
-        name="low_volatility", shape="inverse_volatility",
+        name="low_volatility", shape="cross_sectional", family="low_vol_rank",
         citation="Ang, Hodrick, Xing & Zhang (2006), JF; Frazzini & Pedersen "
-                 "(2014), 'Betting Against Beta', JFE",
-        grade="A"),
+                 "(2014), 'Betting Against Beta', JFE; long-only form: Blitz & "
+                 "van Vliet (2007), JPM; Baker, Bradley & Wurgler (2011), FAJ",
+        grade="A",
+        note="a long-only RANKING over Sharia-PASS instruments of one class "
+             "(CL-23, ruled 2026-10-12); ~~shape inverse_volatility~~ until "
+             "2026-10-13, which is vol-targeting, not the anomaly. Against: "
+             "Novy-Marx (2014) and Fama-French (2016) read it as profitability "
+             "and value exposure; in crypto Liu, Tsyvinski & Wu (2022) find 1 "
+             "of 10 volatility sorts significant — the bar decides"),
     PublishedEffect(
-        name="seasonality", shape="calendar",
+        name="seasonality", shape="calendar", family="seasonality",
         citation="Lakonishok & Smidt (1988), 'Are Seasonal Anomalies Real?', "
                  "RFS — ninety years of turn-of-month evidence",
         grade="A"),
     PublishedEffect(
         name="short_term_reversal", shape="oscillator_extreme",
+        family="rsi_reversion",
         citation="Jegadeesh (1990), 'Evidence of Predictable Behavior of "
                  "Security Returns', JF",
         grade="A"),
     PublishedEffect(
-        name="volatility_risk_premium", shape="threshold",
+        name="volatility_risk_premium", shape="threshold", family="vrp_timing",
         citation="Bakshi & Kapadia (2003), 'Delta-Hedged Gains and the "
                  "Negative Market Volatility Risk Premium', RFS",
         grade="A",
         note="screens as a macro-level threshold shape, which maps to "
-             "threshold_macro — a family with NO convention, so this entry "
-             "feeds SPEC SILENT until that convention is authored. Listed "
-             "anyway: the queue records what is KNOWN, and the re-route of "
-             "its budget share is fix 5's business, not this list's"),
+             "threshold_macro — a family with NO convention, so a SHAPE-only "
+             "binding still feeds SPEC SILENT. Since 2026-10-13 (F04, CL-23 "
+             "ruled 2026-10-12) the effect is carried by the RULE vrp_timing, "
+             "which declares its own convention and binds through "
+             "shape_family_map.bind_rule: a spot timing rule on a US index, "
+             "long while VIX^2/12 minus realised variance sits above its own "
+             "trailing median. Against: Pyun (2019, JFE) — out-of-sample R2 "
+             "-0.8% to 5.2%, not significant unless variance-beta scaled"),
     PublishedEffect(
-        name="breakout", shape="breakout",
+        name="breakout", shape="breakout", family="breakout",
         citation="Dennis & Eckhardt (1983), the Turtle trading rules — "
                  "practitioner-published; the 20/10 and 55/20 pairs are "
                  "consistently reported across secondary sources, the "
@@ -126,3 +166,10 @@ def by_name(name: str) -> PublishedEffect:
         "confirms KNOWN effects; an effect not on the list enters as "
         "known_unknown with its own stated mechanism, not by editing the "
         "list mid-screen.")
+
+
+def huntable() -> tuple:
+    """The effects the known-knowns tier can actually spawn: those carried
+    by a family and not excluded by ruling. CL-23's finding was that this
+    differed from the list's length and nobody had written it down."""
+    return tuple(e for e in INVENTORY if e.family and not e.excluded)

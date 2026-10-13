@@ -17,3 +17,8 @@ items:
     open_item: CL-212
   CLEAN_SERIES:
     open_item: CL-213
+  # F04 (2026-10-13): the open item for AUX_FEED, logged through the door into
+  # cluster F14-VENDOR-FETCH-AND-TIME (a producer is a fetch problem; agreed
+  # with the F70 session).
+  AUX_FEED:
+    open_item: CL-214

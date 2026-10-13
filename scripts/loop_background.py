@@ -316,7 +316,18 @@ EFFECTS = (("trend", "ts_momentum"), ("value", "stretch_reversion"),
            ("bollinger_squeeze", "bollinger_squeeze"), ("macd", "macd"),
            ("hull_ma", "hull_ma"), ("log_corridor", "log_corridor"),
            ("vcp", "vcp"), ("divergence", "divergence"),
-           ("dead_cat", "dead_cat"), ("martingale_dca", "martingale_dca"))
+           ("dead_cat", "dead_cat"), ("martingale_dca", "martingale_dca"),
+           # F04 (2026-10-13). CL-11 (ruled 2026-10-12, addendum 665): the
+           # four implemented non-price families, "each tried only where its
+           # mechanism applies and its data exists" (`research/family_scope`).
+           # CL-23 (same sitting): the volatility risk premium and low
+           # volatility, the two known-knowns that could never spawn. Which of
+           # ALL these run on a cell is the closed set per theme, addendum 533
+           # R3 (`research/theme_variants`, `config/theme_variants.yaml`).
+           ("aux_trend", "aux_trend"), ("lead_lag", "lead_lag"),
+           ("aux_extreme", "aux_extreme"), ("volume_spike", "volume_spike"),
+           ("volatility_risk_premium", "vrp_timing"),
+           ("low_volatility", "low_vol_rank"))
 # R1 — BASIS for every figure: derived from data. Trips/bar measured
 # 2026-09-01 as position flips per bar of each family's GRID candidate
 # over six cached series (AMD, AAPL, MSFT, XOM, BTC, ETH), the same
@@ -665,6 +676,29 @@ KU_HYPS = {
                        "(grade C); the sizing ladder is unexpressible "
                        "under E13 full-or-flat — a severe approximation, "
                        "stated in the rule itself"),
+    # F04 (CL-11, ruled 2026-10-12). Shapes per `shape-family-map-2`
+    # (R-F04-2, provisional); every grade is the literature's, read for F04
+    # (research/R-F04-shape-map-coverage.md), and each says so.
+    "aux_trend": ("trend", 126,
+                  "Bitcoin hash-rate expansion as network security (S276's "
+                  "timing half; Capriole's Hash Ribbons, grade B/C, sells a "
+                  "fund). Against: Fantazzini-Kolodin 2020 and Kristoufek 2020 "
+                  "find causality runs price -> hash rate"),
+    "lead_lag": ("trend", 10,
+                 "Bitcoin leads altcoins (S147; Guo et al. 2024 JEDC, grade "
+                 "A-1, out of sample after costs but long-short). Against: "
+                 "Chordia-Roll-Subrahmanyam 2005, daily dependence arbitraged "
+                 "within minutes"),
+    "aux_extreme": ("oscillator_extreme", 756,
+                    "NYSE TRIN at its own 95th percentile as breadth panic, "
+                    "faded (S012; Simon-Wiggins 2001, grade A-1). Against: "
+                    "Brown-Cliff 2004, sentiment does not predict at short "
+                    "horizons"),
+    "volume_spike": ("threshold", 63,
+                     "High-volume return premium on the instrument's OWN "
+                     "volume (Gervais-Kaniel-Mingelgrin 2001, Kaniel-Ozoguz-"
+                     "Starks 2012, grade A). Against: the same 2012 paper — "
+                     "not significant after institutional costs in the G-7"),
 }
 
 E_FIELDS = {
@@ -732,6 +766,37 @@ E_FIELDS = {
                                    "trough (entry-price proxy, stated)",
                        "E12_lookback": "step=0.05 take=0.10 look=63 "
                                        "candidate"},
+    # F04 (2026-10-13) — transcribed from each rule's own implementation in
+    # run_specifications.py, its stated gaps included.
+    "aux_trend": {"E9_entry": "Bitcoin hash rate above its value 126 bars "
+                              "earlier (revised series, stated)",
+                  "E10_exit": "hash rate at or below its value 126 bars "
+                              "earlier",
+                  "E12_lookback": "N=126 candidate"},
+    "lead_lag": {"E9_entry": "leader BTC-USD.CC up >= 5% over 10 bars",
+                 "E10_exit": "leader's 10-bar move <= 0",
+                 "E12_lookback": "N=10 threshold=0.05 candidate"},
+    "aux_extreme": {"E9_entry": "TRIN >= its own trailing 95th percentile "
+                                "(756 bars, strictly prior)",
+                    "E10_exit": "TRIN <= its trailing median",
+                    "E12_lookback": "look=756 pct=0.95 candidate"},
+    "volume_spike": {"E9_entry": "own daily volume >= 3x its 63-bar mean on "
+                                 "an up close",
+                     "E10_exit": "fixed 10-bar hold (convention: a spike has "
+                                 "no natural end)",
+                     "E12_lookback": "mult=3 look=63 hold=10 candidate"},
+    "vrp_timing": {"E9_entry": "VIX(t-1)^2/12 - RV21(t) above its trailing "
+                               "252-bar median (BTZ 2009 units; threshold "
+                               "grade E)",
+                   "E10_exit": "fixed 63-bar hold (BTZ's quarterly horizon), "
+                               "then re-read",
+                   "E12_lookback": "look=252 hold=63 candidate"},
+    "low_vol_rank": {"E9_entry": "in the lowest quintile of 252-bar "
+                                 "volatility among Sharia-PASS equities "
+                                 "(>= 10 ranked), at the month's first bar",
+                     "E10_exit": "out of that quintile at a month's first "
+                                 "bar",
+                     "E12_lookback": "N=252 q=0.2 candidate"},
 }
 E_COMMON = {"E11_holding": "while entry holds, re-evaluated each bar",
             "E13_sizing": "full notional long/flat (w_form flat)",
@@ -1289,7 +1354,10 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     # is therefore a provable no-op today and live for the first cell that
     # ever earns a legitimate retry.
     _retries = hdx.retry_trials(discipline) if discipline is not None else 0
-    eff_n = max(clustered.effective_trials, 2) + _retries
+    # F04 / CL-11 (4): the library's earlier looks at this (family,
+    # instrument) count toward the bar; zero wherever it never looked.
+    eff_n = (max(clustered.effective_trials, 2) + _retries
+             + f04_prior_looks(family, inst_key))
     ms = sum(dev_sh) / len(dev_sh)
     var_sh = (sum((s - ms) ** 2 for s in dev_sh) / (len(dev_sh) - 1)
               if len(dev_sh) > 1 else 0.0)
@@ -1735,6 +1803,9 @@ def main() -> None:
             discovered_path.read_text(encoding="utf-8"))
         if discovered:
             universe = _mu(universe, discovered)
+    # F04: the merged universe, for the low-volatility ranking's PASS peers.
+    global _F04_UNIVERSE
+    _F04_UNIVERSE = universe
     done = progress_done()
     pool_ids = {t.trial_id for t in read(POOL)}
     n_next = 1 + sum(1 for t in pool_ids
@@ -1992,6 +2063,139 @@ class InstrumentCell(NamedTuple):
     #: shortfalls (fields, park line, variant cap). None = not gated by F03.
     f03: Any = None
 
+# ---------------------------------------------------------------- F04 gate
+#: F04 (2026-10-13): the merged universe `main()` built this sweep, for the
+#: low-volatility ranking's Sharia-PASS peers. None outside `main()` (a test
+#: driving `run_cell_pipeline` directly): the ranking then has no peers and
+#: reads out of scope, never a guessed peer set.
+_F04_UNIVERSE = None
+_F04_STATE: dict = {}
+
+
+def _f04_state(run_on: str):
+    """Once per sweep date: the theme plan and the scope context, with the
+    sweep's series registered into the library's auxiliary store."""
+    st = _F04_STATE.get(run_on)
+    if st is not None:
+        return st
+    try:
+        st = _F04_STATE[run_on] = _f04_build(run_on)
+    except Exception as exc:                            # noqa: BLE001
+        # NEVER RAISES (the creation gate's rule, F03): an estate copy or a
+        # seeded world without `config/theme_variants.yaml` must not stop the
+        # sweep. It degrades to the behaviour BEFORE F04 -- every pre-F04
+        # family runs uncapped, and the six F04 families do NOT run, because
+        # they never ran before and running them unscoped is the measured
+        # harm (CL-11's break test) -- with the error on the record.
+        log(f"F04 UNAVAILABLE ({type(exc).__name__}: {exc}); theme cap OFF, "
+            "F04 families withheld -- the pre-F04 behaviour")
+        st = _F04_STATE[run_on] = {"plan": None, "ctx": None,
+                                   "error": f"{type(exc).__name__}: {exc}",
+                                   "withheld": 0, "out_of_scope": 0,
+                                   "parked": 0}
+    return st
+
+
+def _f04_build(run_on: str) -> dict:
+    from adaptive_apex.research import family_scope as fs
+    from adaptive_apex.research import screening_stage as ss
+    from adaptive_apex.research import theme_variants as tv
+    plan = tv.load(str(REPO))
+    try:
+        register = ss.read_register(str(REPO / ss.REGISTER))
+    except Exception:                                   # noqa: BLE001
+        register = {}
+    peers = fs.pass_equities(_F04_UNIVERSE or {}, register)
+    ctx = fs.ScopeContext(root=str(REPO), pass_equities=peers,
+                          aux=rs.load_aux(), vix=fs.live_vix(str(REPO)))
+    reg = fs.register_sweep_series(rs, ctx)
+    census = plan.census([f for _, f in EFFECTS])
+    log(f"F04 theme cap ({plan.vocabulary}, cap {plan.cap}): "
+        + "; ".join(f"{th} runs {v['run']} withholds {v['withheld']}"
+                    for th, v in sorted(census.items()))
+        + f" | scope: {len(peers)} PASS equities, feeds last "
+        + ", ".join(f"{k} {v or 'absent'}" for k, v in
+                    sorted(ctx.feed_last.items()))
+        + f" | registered {reg}")
+    return {"plan": plan, "ctx": ctx, "error": None,
+            "withheld": 0, "out_of_scope": 0, "parked": 0}
+
+
+_F04_PRIOR: dict = {}
+
+
+def f04_prior_looks(family: str, inst_key: str) -> int:
+    """CL-11 (4), ruled 2026-10-12: configurations the LIBRARY already
+    compared on this (family, instrument) before the hunt admitted the
+    family, added to the cell's deflation count. Zero for every cell the
+    library never looked at — measured 2026-10-13: lead_lag on ETH-USD (6),
+    aux_trend on BTC-USD (3), aux_extreme on GLD (6) among hunted cells. An
+    unreadable record counts nothing here and is logged, never guessed."""
+    if "table" not in _F04_PRIOR:
+        from adaptive_apex.research import family_scope as fs
+        try:
+            _F04_PRIOR["table"] = fs.prior_library_looks(str(REPO))
+        except Exception as exc:                        # noqa: BLE001
+            log(f"F04 prior library looks UNREADABLE ({exc}); not counted")
+            _F04_PRIOR["table"] = {}
+    from adaptive_apex.research import family_scope as fs
+    return fs.prior_looks_for(_F04_PRIOR["table"], family, inst_key)
+
+
+def f04_gate(*, run_on: str, eff_name: str, family: str, sym: str,
+             interval: str, data_date: str, cell: str):
+    """None = the cell may proceed (its grid scoped to it where the family
+    is F04's); otherwise why it does not run. CL-44's closed set per theme
+    first, then CL-11 / CL-23's scope, then a stale feed PARKS.
+
+    A withheld or out-of-scope cell is NOT marked: the decision is a pure
+    function of `config/theme_variants.yaml`, the map and the cell, logged
+    once per sweep with its census, so a progress row per withheld cell
+    would add volume and no information -- and a marked row would be counted
+    as a TRIED cell by the hunt allocator and the MinBTL spend, which it is
+    not. A stale feed is a data gap and IS recorded, in the park store.
+    """
+    from adaptive_apex.research import family_scope as fs
+    try:
+        return _f04_gate(run_on=run_on, family=family, sym=sym,
+                         interval=interval, data_date=data_date, cell=cell)
+    except Exception as exc:                            # noqa: BLE001
+        if family in fs.F04_FAMILIES:
+            return f"F04 gate error ({type(exc).__name__}): withheld"
+        return None                     # the pre-F04 behaviour
+
+
+def _f04_gate(*, run_on: str, family: str, sym: str, interval: str,
+              data_date: str, cell: str):
+    from adaptive_apex.research import creation_gate as _cg
+    from adaptive_apex.research import family_scope as fs
+    st = _f04_state(run_on)
+    if st.get("error"):
+        return ("F04 unavailable: withheld" if family in fs.F04_FAMILIES
+                else None)
+    verdict = st["plan"].allowed(family)
+    if not verdict.allowed:
+        st["withheld"] += 1
+        return verdict.reason
+    scope = st["ctx"].decide(family, sym, interval, data_date)
+    if family in fs.F04_FAMILIES:
+        fs.apply_grid(rs, family, None)          # never inherit a scope
+    if not scope.applies:
+        if scope.stale_feed is not None:
+            feed, last, path, producer = scope.stale_feed
+            st["parked"] += 1
+            return _cg.park_aux(run_on=run_on, cell=cell, symbol=sym,
+                                interval=interval, family=family, feed=feed,
+                                last=last, path=path, producer=producer,
+                                root=str(REPO)) or "parked: aux feed stale"
+        st["out_of_scope"] += 1
+        return scope.reason
+    if family in fs.F04_FAMILIES:
+        if family == "volume_spike":
+            rs.register_aux(f"vol.{sym}", st["ctx"].volume(sym))
+        fs.apply_grid(rs, family, scope.params)
+    return None
+
 
 def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                       done: set, pool_ids: set, n_next: int, cells_run: int,
@@ -2041,6 +2245,13 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                 else f"{sym}|{eff_name}|@{hunt_iv}")
         cell = (f"{base}|{data_date}" if args.continuous
                 else base)
+        # F04 (CL-44, CL-11, CL-23): the closed set per theme, then where
+        # the family's mechanism and data apply; a stale feed parks. Before
+        # the re-ask logic, so a withheld cell is never seeded or marked.
+        if f04_gate(run_on=run_on, eff_name=eff_name, family=family,
+                    sym=sym, interval=hunt_iv, data_date=data_date,
+                    cell=cell) is not None:
+            continue
         if args.continuous:
             # A cell re-runs ONLY when its data has genuinely
             # advanced past every date already asked — including
@@ -2207,7 +2418,8 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                 position=E_FIELDS[family]["E9_entry"],
                 window_bars=int(candidate.get("N")
                                 or candidate.get("n")
-                                or candidate.get("d") or 1),
+                                or candidate.get("d")
+                                or candidate.get("look") or 1),
                 direction="positive", shape=effect.shape,
                 tier="known_known", effect=effect.name, rule=eff_name)
         # CL-113 (2026-10-07): the id carries the RULE, spelled once by
@@ -2308,7 +2520,10 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                               + basis),
             mechanism_stated=True,
             e_fields={**E_COMMON, **E_FIELDS[family]},
-            regime_label=_dev_label)
+            regime_label=_dev_label,
+            # F04 / CL-30 (`shape-family-map-2`): the RULE's family, so the
+            # KC4 trial row files `macd` as `macd`, never as `ma_cross`.
+            family=family)
         pool_ids.add(sid)
 
         in_sample = dated[:dev_n]

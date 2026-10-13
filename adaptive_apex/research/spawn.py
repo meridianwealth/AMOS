@@ -66,7 +66,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Mapping, Optional
 
-from adaptive_apex.research.shape_family_map import FamilyBinding, bind
+from adaptive_apex.research.shape_family_map import (FamilyBinding, bind,
+                                                     bind_rule)
 from adaptive_apex.research.trial_registry import Trial, TrialType, register
 
 #: R-CL-09's admissible w-forms, closed.
@@ -120,8 +121,16 @@ def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
           origin: str, origin_reference: str, mechanism_stated: bool,
           e_fields: Mapping, w_form: str = "flat",
           respawn_of: Optional[str] = None,
-          regime_label: Optional[str] = None) -> SpawnedStrategy:
-    """Bind, stamp, freeze, and register the one trial. R-CL-24 enforced."""
+          regime_label: Optional[str] = None,
+          family: Optional[str] = None) -> SpawnedStrategy:
+    """Bind, stamp, freeze, and register the one trial. R-CL-24 enforced.
+
+    `family` (F04 / CL-30, `shape-family-map-2`): the RULE being spawned. When
+    given, the binding — and so the KC4 trial row — files that rule's family,
+    checked against its declared shape; omitted, the shape's canonical family
+    is filed exactly as before. Before this, ten of the sixteen hunted
+    families were registered under another rule's family.
+    """
     if origin not in ("mechanism-cited", "lab-found"):
         raise SpawnRefused(
             f"origin {origin!r} is neither mechanism-cited nor lab-found "
@@ -150,7 +159,10 @@ def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
             "advance on a blank. A field a convention cannot fill is written "
             f"as {SPEC_SILENT!r}, which is a value, not an absence.")
 
-    binding = bind(shape, convention_cutoff=convention_cutoff)
+    binding = (bind(shape, convention_cutoff=convention_cutoff)
+               if family is None else
+               bind_rule(shape, family=family,
+                         convention_cutoff=convention_cutoff))
     tier = _derive_tier(origin, mechanism_stated)
     silent = any(str(e_fields[f]).strip() == SPEC_SILENT
                  for f in REQUIRED_E_FIELDS)
@@ -201,6 +213,11 @@ def respawn(pool_path, *, predecessor: SpawnedStrategy, new_strategy_id: str,
         origin_reference=predecessor.origin_reference,
         mechanism_stated=predecessor.tier != "unknown_unknown",
         e_fields=dict(predecessor.e_fields), w_form=predecessor.w_form)
+    # F04: a respawn is the same RULE under a new id. A predecessor bound
+    # under version 2 carries its rule's family forward; one bound under
+    # version 1 keeps version 1's shape-only filing (F19 pins it).
+    if predecessor.binding.map_version != "shape-family-map-1":
+        merged["family"] = predecessor.binding.family
     merged.update(changes)
     return spawn(pool_path, strategy_id=new_strategy_id,
                  spawned_on=spawned_on,

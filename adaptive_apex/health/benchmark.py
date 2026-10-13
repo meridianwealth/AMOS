@@ -520,6 +520,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the size of a statistical test on a world class its gate never sampled;
     # a research result, no record instance to plant
     "CL-203": "K00:measured",
+    # open item for the AUX_FEED kind (F04): a missing input, no instance to
+    # plant
+    "CL-214": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -1,0 +1,56 @@
+# THE CLOSED SET PER THEME — which variants the creation loop runs per
+# (instrument, interval, theme). Read by `adaptive_apex/research/theme_variants.py`.
+#
+# RULED: addendum 533 R3 (CL-44), RATIFIED by Hussain 2026-10-03 ("taking your
+# recommendation on all"): "two variants per theme per instrument on the first
+# pass (one speed and one exit, or two speeds), each a counted trial; a third
+# variant is admitted only by a dated ruling naming what it tests; the present
+# grids of 9-12 points are retired as search space."
+#
+# WHICH two is NOT ruled. `first_pass` below is F04's self-resolved reading
+# R-F04-4, PROVISIONAL until Hussain's confirm: each theme's grade-A
+# known-known anchor plus the next known-known, chosen A PRIORI on prior
+# strength and on the ruling's own axes (momentum: a 252-bar state and a
+# 20/10 channel = two speeds and one exit structure; reversal: a band exit at
+# the mean and an oscillator exit at 70). The alternative — the partner least
+# correlated with the anchor — was PRE-REGISTERED and REFUTED
+# (artifacts/f04_shape_map_2026-10-13/: diversity 0.17 / 0.06 against 0.55 /
+# 0.69, but power 0.127 / 0.097 against 0.154 / 0.147 when the edge is in one
+# variant: the least-correlated partners are seldom in the market).
+#
+# A FAMILY NOT LISTED for its theme is WITHHELD on every instrument, unless an
+# `admissions` entry carries a dated ruling naming what it tests. Editing this
+# file is a governance act with a ledger record, never a tuning knob.
+
+cap: 2
+basis: "addendum 533 R3 (CL-44), ratified 2026-10-03"
+
+first_pass:
+  momentum: [ts_momentum, breakout]
+  short_term_reversal: [stretch_reversion, rsi_reversion]
+  seasonality: [seasonality]
+  low_risk: [low_vol_rank]
+  liquidity: [volume_spike]
+  regime_fragility: [vrp_timing]
+
+# A variant BEYOND the cap, each by its own dated ruling naming what it tests.
+# CL-11 (ruled 2026-10-12, ledger addendum 665, "yes") admitted the four
+# non-price families "each tried only where its mechanism applies and its data
+# exists"; its break test (P4) counted these looks. That ruling is dated and
+# names what each tests, which is what R3 asks of a third variant.
+admissions:
+  - family: aux_trend
+    theme: momentum
+    ruled: "2026-10-12"
+    ruling: "CL-11, ledger addendum 665 dated note (rulings sitting)"
+    tests: "Bitcoin held while its own hash rate expands (S276's timing half)"
+  - family: lead_lag
+    theme: momentum
+    ruled: "2026-10-12"
+    ruling: "CL-11, ledger addendum 665 dated note (rulings sitting)"
+    tests: "a crypto follower entered after Bitcoin, its plausible leader, has moved (S147)"
+  - family: aux_extreme
+    theme: short_term_reversal
+    ruled: "2026-10-12"
+    ruling: "CL-11, ledger addendum 665 dated note (rulings sitting)"
+    tests: "a US-listed equity bought at a NYSE breadth (TRIN) panic extreme (S012)"

@@ -259,6 +259,27 @@ def park_history(*, run_on: str, iv_key: str, symbol: str, interval: str,
         return                    # recording a park never stops the sweep
 
 
+def park_aux(*, run_on: str, cell: str, symbol: str, interval: str,
+             family: str, feed: str, last: str, path: str, producer: str,
+             root: str = ".") -> Optional[str]:
+    """F04 (CL-11): a family whose NON-PRICE feed is stale waits, recorded
+    under `AUX_FEED` with the feed named — never run on a frozen series,
+    never marked done. Route 5 (refetch); the producer is in `measured`."""
+    try:
+        ctx = context(run_on, root)
+        walk = rr.walk(rr.DEFECT_REFETCH, interval=interval)
+        ctx.changed |= ctx.ledger.park(gaps.Park(
+            cell=_cell_base(cell), instrument=symbol, interval=interval,
+            family=family, check="aux_feed_stale", gap=rr.DEFECT_REFETCH,
+            kind=gaps.AUX_FEED,
+            measured=f"{feed} last {last} ({path}); producer: {producer}"[:160],
+            shortfall=None, shortfall_unit="", route=walk.as_dict(),
+            run_on=run_on))
+        return f"parked: aux feed {feed} stale (last {last})"
+    except Exception:
+        return None               # recording a park never stops the sweep
+
+
 def _gate_cell(*, run_on: str, gate: InstrumentGate, cell: str, symbol: str,
               effect: str, family: str, interval: str,
               root: str = ".") -> Optional[str]:

@@ -1330,6 +1330,18 @@ CL_DISPOSITION: dict = {
     "49": "CR-LOOP-RECORD",
     "69": "CR-LOOP-RECORD",
     "87": "CR-LOOP-RECORD",
+    # F04 SHAPE-MAP-COVERAGE (2026-10-13, session -f2): `shape-family-map-2`
+    # files the RULE's family (`shape_family_map.bind_rule`, `spawn(family=)`);
+    # the closed set per theme (`research/theme_variants.py`,
+    # `config/theme_variants.yaml`) runs two variants per theme plus dated
+    # admissions; CL-11's four families and CL-23's VRP and low volatility
+    # run only where their mechanism and data apply
+    # (`research/family_scope.py`); carry excluded with its reason.
+    "11": "CR-SHAPE-MAP",
+    "23": "CR-SHAPE-MAP",
+    "30": "CR-SHAPE-MAP",
+    "31": "CR-SHAPE-MAP",
+    "44": "CR-SHAPE-MAP",
 }
 
 

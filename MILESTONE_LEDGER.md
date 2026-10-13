@@ -82365,3 +82365,84 @@ RULINGS: none owed — CL-49, CL-69 and CL-87 each say none; nothing asked, noth
 FILES: `adaptive_apex/research/loop_record.py` (new), `adaptive_apex/research/performance_profile.py` (new), `adaptive_apex/research/judgement_record.py` (new), `tools/judgement_record.py` (new), `scripts/loop_background.py` (`log`, `mark`, `judge_survivor`, `main`, `prepare_instrument`), `scripts/mc_f09_loop_record.py` (new), `scripts/mc_loop_stage_noop.py` (the clock pin in `drive`), `tests/test_f09_loop_record.py` (new), `research/R-F09-loop-record.md` (new), `.gitignore` (one stanza), `adaptive_apex/governance/id_registry.py` ("49", "69", "87"), `tests/test_one_register.py` (the ratchet, MEASURED), `CLAUDE.md` (one pointer), vault `05-build/open-items.md` (row L56; CL-49, CL-69, CL-87 Status)
 
 *Dated note 2026-10-13, same session (-a1) — the suites, the worktree proof, the two commits, and one line of another session's that travelled.* **Suite:** before any file of mine existed, **8,501 collected, 8,479 passed, 8 skipped, 14 failed** (sixteen workers); final, with this addendum appended, **8,608 collected, 8,585 passed, 8 skipped, 15 failed**. The +107 collected are this fold's 19 tests in `tests/test_f09_loop_record.py` plus peers' tests landed in the window; no test file was removed, and `tests/test_one_register.py` was edited by declared lines only. **None of the fifteen is this fold's.** Twelve carry over from the baseline (CL-155's duplicate addendum number, the declared known failure verified failing by `tools/known_failures.py`; `test_protocol_lens` K17; `test_one_register` planted-undone; `test_r24_proposal_legs`; `test_register_order_is_derived`; `test_cost_block_symbol_namespace`; `test_availability_verdict`; `test_health_stale_inputs`; `test_decline_staleness`; `test_cl134_salted_hash_seeds`; `test_artifact_records`; `test_ruling_register_conformance`); the baseline's two `test_fault_intake` reds turned GREEN by a peer's fix. Three are new and each is another session's, read from the failure: `test_single_history_channel` names *"adaptive_apex/series/presample.py: https://eodhd.com/api/eod/"*, an untracked file of the F70 session's; `test_cache_pair_write` reads *"assert 6 == 5"* on `_read_cached(` in `adaptive_apex/data_vendors/market_data.py`, which this fold never edited (a peer's uncommitted change); `test_one_register::test_a_planted_unfolded_fault_is_caught` reads the shared tree's copy of that test over three sessions' uncommitted dispositions. **Proved, not argued:** in a throwaway worktree of 6f9461d plus exactly this fold's content, the ratchet, this fold's tests and every check that reads what it wrote passed (349 passed), except CL-214 — a `[DATA GAP]` fault logged through the door by another session with its class in its uncommitted `benchmark.py` — which is the whole of the one-over on the unfolded count (42 against 41: the 41 is this fold's -3, measured); and the `CLAUDE.md` existence check, which reads `data/` live stores a fresh worktree does not hold. **The gate's record:** `artifacts/f09_loop_record_2026-10-13/mc_f09_loop_record.json` (GREEN, written once after a correction of my own: I3's `ok` was serialised as the string "True" through the report's `default=str`; it is now a bool, the verdict was never affected). **Commits:** repo `9aea634` through `tools/safe_commit.py` on 7b6291e — `scripts/loop_background.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py` and this ledger as HEAD-plus-mine blobs, so the F04 session's working-tree lines in the loop, and its and other sessions' uncommitted dispositions, did NOT travel; the ratchet went 43 to 40 as this fold's -3 on the F69 fold's literal. Vault `1bcdd5b` (HEAD-plus-mine: row L56 and the three Status cells; CL-214 and peers' working-copy edits did not travel). **Correction — one other session's content DID travel, in `CLAUDE.md`:** the F04 session's seven-line pointer (citing its addendum 694) was appended to the shared `CLAUDE.md` after my dry run, and I committed that file from the worktree without re-reading its diff at commit time — the protocol's "STAGING A PATH IS NOT AUDITING WHAT IS IN IT", paid for again. Its text is byte-identical to what that session wrote, it is legitimate, and the file is append-only, so it is neither struck nor reverted; the F04 session was told at once and will not append it again. 9aea634's message says no other session's addendum travels; that is true of addenda and false of this pointer, and this note is the correction. My claim on `F09-LOOP-RECORD-UNTIMED` is released with this note.
+
+## Addendum 694 — F04 `SHAPE-MAP-COVERAGE` folded as `L57 CR-SHAPE-MAP` (CL-11, CL-23, CL-30, CL-31, CL-44; CL-214 logged through the door into F14): **`shape-family-map-2` files the RULE's family** — under version 1, 6 of the 23 live passes were registered in the KC4 pool as another rule; **the closed set per theme is read** — the pre-F04 hunt drops from 35,680 cells a sweep to 11,150, two variants per theme where it ran eight and seven; **the six ruled families run only where their mechanism and data apply**, and the obvious improvement on the ruled pair, the least-correlated partner, was pre-registered and REFUTED (2026-10-13)
+
+**Asked:** Hussain, verbatim in session: "Take cluster F04-SHAPE-MAP-COVERAGE." — with the method: graded research first (primary sources and one source arguing the other way); reconcile code, vault and research; break-test and simulate a better proposal before adopting it; solve any rulings needed with research; one cluster only.
+
+**Rulings: none owed, none re-opened.** CL-30's shape assignments (`shape-family-map-2`, 2026-10-09; `martingale_dca` "stretch", 2026-10-12), CL-11 and CL-23 (2026-10-12) and the options-derived-signal ruling are all under addendum 665's dated notes. CL-44 is addendum 533 R3, ratified 2026-10-03. CL-31 asks for none. `tools/rulings_tickets.py`: no open tickets.
+
+### 1. Station 1 — what the rows said, and what was true
+
+- **CL-30 CONFIRMED and NARROWER than it reads.** `spawn()` bound the family from the SHAPE (`shape_family_map.bind`), so the KC4 spawn and pilot rows of 10 of 16 hunted families carried another rule's family. Under version 1, **6 of the 23 live passes** re-bind wrong: the row's four (S-BG-10924, -7903, -12567, -10696) plus S-BG-14325 and S-BG-17971. **No judged number reads the pool's `family`.** A code reconciliation found that k_eff, the SPA, deflation, g5, the family fade, the hunt allocator and the MinBTL spend all key on the loop's own family. What reads it: learning health's `new_cells_last4d`, the scorecard's Trials sheet, the tester's spec hash, and `pit_replay.first_look`, which has no production caller. SWEEP_VARIANT rows were always right; screen rows carry no family.
+- **CL-44 CONFIRMED.** The loop ran **8 momentum and 7 reversal variants** on every (instrument, interval). Nothing read 533 R3.
+- **CL-11 CONFIRMED, and the stale feeds are WORSE than the row says.** The four families were in `SINGLE` and absent from `EFFECTS`. Hash rate and TRIN are last dated 2026-08-24. The ETF-volume and leader CSVs were written once (2026-08-25, `b0bfc7f`) and are refreshed by nothing. The OHLCV volume companions are last dated 2026-09-01 (equity) and 2026-09-02 (crypto), while the closes are current.
+- **CL-23 CONFIRMED.** Low volatility's inventory shape (`inverse_volatility`) named vol-TARGETING, a different mechanism from the ranking the ruling and the literature describe.
+- **CL-31:** the within-theme correlation was re-measured on 51 cached series (§4).
+
+### 2. What was built
+
+| file | what |
+|---|---|
+| `adaptive_apex/research/shape_family_map.py` | `MAP_VERSION = "shape-family-map-2"` (version 1 struck, kept as `PREVIOUS_MAP_VERSIONS`). `FAMILY_SHAPE` covers every family the estate runs. `bind_rule(shape, family=)` files the RULE's family and refuses a contradiction or an unmapped rule as SPEC SILENT. `bind()` is UNCHANGED: a test pins its signature to shape-only, so the rule-keyed lookup is a separate function. Also carries `THEMES` (533 R1, consumed — CL-32 stays F13's), `FAMILY_THEME`, `SHAPE_BIAS`, `FAMILY_BIAS`, `bias_of` |
+| `adaptive_apex/research/spawn.py` | `spawn(family=)` binds through `bind_rule`; `respawn` carries a version-2 predecessor's family forward |
+| `adaptive_apex/research/theme_variants.py` (new), `config/theme_variants.yaml` (new) | the closed set per theme: `cap` pinned to the ruled 2; a first-pass pair per theme; further variants only by a DATED admission naming what it tests. The loader REFUSES a declaration that breaks the ruling |
+| `adaptive_apex/research/family_scope.py` (new) | where each F04 family may run. Every one runs at 1d only: `aux_trend` on Bitcoin; `lead_lag` on crypto followers, with the leader read from the estate's own BTC-USD.CC cache; `aux_extreme` on US-listed equities; `volume_spike` on own volume; `vrp_timing` on SPUS / HLAL / ISUS; `low_vol_rank` over Sharia-PASS SINGLE companies. Also: the causal low-volatility panel, `apply_grid` (scopes the WHOLE grid the judge reads, from a pristine copy), `live_vix` (through `cross_asset_panel.load`), and `prior_library_looks` |
+| `adaptive_apex/research/known_knowns.py` | each effect names its family; carry EXCLUDED with its reason; low volatility re-shaped to `cross_sectional`; `huntable()` reads seven |
+| `scripts/run_specifications.py` | additive only: `register_aux`, `_aux_before`, `r_vrp_timing` (VIX(t-1)^2/12 − RV21 above its trailing median, a 63-bar hold), `r_low_vol_rank` (monthly membership, keyed by window), their `SINGLE` and `GRIDS` entries |
+| `adaptive_apex/research/data_gaps.py`, `adaptive_apex/research/creation_gate.py`, `config/data_gap_items.yaml` | the `AUX_FEED` kind; `park_aux`, recorded with the feed, file, last date and producer named; `AUX_FEED`'s item is CL-214 |
+| `scripts/loop_background.py` | six `EFFECTS` entries; `KU_HYPS` and `E_FIELDS` for them; `f04_gate` (the cap, then the scope, then a stale feed parks) before the re-ask logic, NEVER RAISING — a missing config degrades to the pre-F04 behaviour, found by session -a1; `spawn(..., family=family)`; `f04_prior_looks` added to the judge's `effective_trials`, one line agreed with session -a1 |
+
+### 3. What each does that its check does not require (R3)
+
+- Binding by rule refuses a contradiction instead of picking a side, so the next widening cannot mis-file silently.
+- The cap's loader refuses an undated or over-cap declaration, so the ruling cannot be widened by an edit that does not carry it.
+- The scope keeps each family to its mechanism. It also scopes the JUDGE's model set, not only the spawned candidate, and reads the leader and the VIX from series the estate keeps current, instead of the frozen CSVs.
+- The prior-looks count carries the library's earlier reads of these exact holdouts into the bar.
+
+### 4. Measured and simulated
+
+**Gate** `scripts/mc_f04_shape_map.py`: GREEN, **8 of 8 invariants**, fixed seeds 20261013 and 41, two runs one digest (`4d3f9953a95c`; the seeds give one digest because no invariant depends on a random draw except the bootstrap, which is seeded from the pre-registration). **5 of 5 plants RED, each on the one invariant it re-breaks** (I1 shape_only, I3 cap_off, I4 universe_wide, I5 leak, I7 no_prior). R24-conforming. Artifacts: `artifacts/f04_shape_map_2026-10-13/`.
+
+- **The cap:** over 2,230 (instrument, interval) cells, the pre-F04 hunt goes from **35,680 cells a sweep to 11,150**. The F04 families add lead_lag 49, low_vol_rank 58 and vrp_timing 2 (1d). aux_trend, aux_extreme and volume_spike PARK on their feeds.
+- **The pair (I6, pre-registered, sha1 `f162bcd2…`):** the least-correlated partner (P2) halves the pair's correlation (0.17 / 0.06 against 0.55 / 0.69). But it LOSES power when the edge sits in one variant (0.127 / 0.097 against P1's 0.154 / 0.147), because low-correlation partners are seldom in the market. The exposure-floored variant (P3) fails the reversal theme. **D-I6 as written: the a priori pair stands.**
+- **The cap's price, for Hussain's reading, not a change:** when the edge sits in one variant, the pair finds it 0.15 of the time against 0.27 for all eight, because that variant is spawned only 25–29% of the time. Addendum 533 priced this trade-off.
+- **Prior looks (I7):** lead_lag on ETH-USD 6 configurations (S147), aux_trend on BTC-USD 3 (S276), aux_extreme on GLD 6 (S114). Zero everywhere else. **Consequence carried by session -a1's F09 row: `performance.g2_detail.effective_trials` records g2's own count and so reflects these looks — correct and self-consistent.**
+- **Three of my own checks or designs were wrong, each found by running it:**
+  - The pair harness demeaned each resample, giving a vacuous FWER 0.
+  - The low-volatility peers included gold funds, so "hold gold" would have been the rule.
+  - Two drafts of I5 read GREEN against the leak plant. The shipped check audits all 207 decisions from flat (165 of 206 move under the leak; 0 of 207 move under the rule).
+- **The live loop is NOT restarted by this session.** The scheduled `ensure` picks the change up. The first sweep's log line `F04 theme cap` prints the census, the feeds' last dates and what was registered.
+- **Evidence:** `evidence@ce8317afbaf6` (snapshot taken at this addendum) for `data/loop_state/bg_progress.jsonl`, `data/loop_state/bg_passes.jsonl`, `data/trials/kc4_pool.jsonl` and `data/tester/registry.jsonl`.
+
+### 5. Research (`research/R-F04-shape-map-coverage.md`)
+
+**For** (A): Bollerslev-Tauchen-Zhou 2009 and Bollerslev-Marrone-Xu-Zhou 2014 (VRP); Baker-Bradley-Wurgler 2011 and Blitz-van Vliet 2007 (low volatility, long-only); Gervais-Kaniel-Mingelgrin 2001 and Kaniel-Ozoguz-Starks 2012 (own-volume premium); Jensen-Kelly-Pedersen 2023 (themes by correlation clustering).
+
+**Arguing the other way:** Pyun 2019 (VRP out of sample is not significant); Novy-Marx 2014 and Hou-Xue-Zhang 2020; the same Kaniel 2012 after costs; Chordia-Roll-Subrahmanyam 2005; Fantazzini-Kolodin 2020 (price leads hash rate).
+
+**Agreement:** no source supports admitting a route on its observed yield; the rulings admit on mechanism, and the code now does too.
+
+### 6. Logged through the door
+
+**CL-214**, K00:measured, cluster `F14-VENDOR-FETCH-AND-TIME`, `not_joined` F70 (agreed with session -29: a producer is a fetch problem). It is the open item for `AUX_FEED`. The unfolded ratchet moves by +1 − 5 = **−4**, measured at commit.
+
+### 7. Limits, stated
+
+1. The pair MC judges with a Šidák proxy, not the eight doors.
+2. The VRP's realised variance is daily, not five-minute.
+3. The low-volatility panel is 58 names.
+4. Four of six new families park until a producer exists (CL-214).
+5. R-F04-1..7 are SELF-RESOLVED (§6 of the note).
+6. Rows filed under version 1 are not re-filed: F19 pins their version.
+
+RULINGS: none owed — CL-11, CL-23 and CL-30 ruled under addendum 665 (2026-10-09 and 2026-10-12), CL-44 under addendum 533 R3 (2026-10-03), CL-31 needs none. Seven self-resolved and PROVISIONAL until Hussain's confirm (research note §6):
+- R-F04-1: bind by the rule, through a separate function.
+- R-F04-2: the six new families' shapes.
+- R-F04-3: their themes.
+- R-F04-4: the first-pass pair, a priori.
+- R-F04-5: the cap governs re-asks too.
+- R-F04-6: the scopes and the VRP index list.
+- R-F04-7: 533 R3's grid clause met by construction.
+
+FILES: `adaptive_apex/research/shape_family_map.py`, `adaptive_apex/research/spawn.py`, `adaptive_apex/research/known_knowns.py`, `adaptive_apex/research/theme_variants.py` (new), `adaptive_apex/research/family_scope.py` (new), `adaptive_apex/research/data_gaps.py`, `adaptive_apex/research/creation_gate.py`, `scripts/run_specifications.py`, `scripts/loop_background.py`, `config/theme_variants.yaml` (new), `config/data_gap_items.yaml`, `scripts/mc_f04_shape_map.py` (new), `artifacts/f04_shape_map_2026-10-13/` (new), `tests/test_f04_shape_map.py` (new), `research/R-F04-shape-map-coverage.md` (new), `tools/fold_pending/F04_apply_fold.py` (new), `adaptive_apex/governance/id_registry.py` ("11", "23", "30", "31", "44"), `tests/test_one_register.py` (the ratchet, MEASURED), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-214 through the door), `CLAUDE.md` (one pointer — it LANDED in session -a1's commit 9aea634, byte-identical, recorded in their note under 693; not re-appended), vault `05-build/open-items.md` (row L57; CL-11, -23, -30, -31, -44 Status; the CL-214 row the door wrote)

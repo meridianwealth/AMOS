@@ -1,0 +1,431 @@
+"""Where each F04 family may be tried — mechanism and data, per cell (CL-11, CL-23).
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** CL-11 (RULED 2026-10-12, ledger
+addendum 665): the four implemented non-price families enter the hunt, *"each
+tried only where its mechanism applies and its data exists — a leader paired
+only with what it can plausibly lead, volume only where volume is reported —
+never universe-wide"*, and *"a stale feed waits by CL-41's data-requirement
+route with the data it needs written down"*. CL-23 (same sitting): the
+volatility risk premium enters *"as a spot timing rule on an index"* and low
+volatility *"as a long-only ranking over Sharia-PASS instruments"*. Nothing
+scoped a family by instrument: every family ran on every cell
+(`scripts/loop_background.py` `run_cell_pipeline`), and the library's
+candidates bake one instrument in — `volume_spike` reads SPY's volume for any
+instrument, `lead_lag` reads Bitcoin's price for USDSEK. Its break test
+measured the cost: universe-wide admission cuts the existing families'
+discoveries 0.358 -> 0.304, the scoped form to 0.343 (`artifacts/f04_rulings_2026-10-09/`).
+
+WHAT IT DECIDES, PER (family, instrument, interval)
+====================================================
+* every F04 family runs at 1d ONLY — each reads a DAILY non-price series
+  (hash rate, NYSE TRIN, the VIX, daily volume, a monthly-rebalanced
+  ranking); on an intraday bar the rule's date lookup would read nothing and
+  hold flat, a silent non-test.
+* `aux_trend`     — Bitcoin only (blockchain.info serves BITCOIN hash rate).
+* `lead_lag`      — a crypto follower, never Bitcoin itself; the leader is
+  Bitcoin read from the ESTATE'S OWN maintained daily cache, not the frozen
+  `artifacts/leader_prices_raw.csv`.
+* `aux_extreme`   — a US-listed equity (TRIN is NYSE breadth).
+* `volume_spike`  — the instrument's OWN volume (Gervais, Kaniel & Mingelgrin
+  2001; Kaniel, Ozoguz & Starks 2012 define "high volume" against the stock's
+  own history), read from its daily OHLCV companion; never another ticker's.
+* `vrp_timing`    — a US equity index the screen PASSES (SPUS.US, HLAL.US,
+  ISUS.LSE): the VIX is S&P 500 implied volatility. The rule reads the
+  PREVIOUS day's VIX: the VIX closes 16:15 ET, after the US close, and after
+  London's.
+* `low_vol_rank`  — a single-company equity the screen PASSES, ranked against
+  its PASS single-company peers with daily history; at least `MIN_PEERS`.
+
+WHAT A STALE FEED DOES. A feed older than `STALE_DAYS` calendar days at the
+cell's data date PARKS the cell under `data_gaps.AUX_FEED` with the feed and
+its producer named (`creation_gate.park_aux`) — it is never run on a frozen
+series, and never marked done, so it is asked again when the feed moves.
+
+R1 PROVENANCE. `STALE_DAYS` 7: CHOSEN A PRIORI — a daily series misses at
+most a weekend plus a holiday; a week is the first gap that cannot be a
+calendar. `MIN_PEERS` 10: CHOSEN A PRIORI — a quintile of fewer than ten names
+is one or two instruments, a coin toss rather than a ranking. The VRP index
+list and the scopes are R-F04-6, self-resolved and PROVISIONAL.
+
+DETERMINISM: the cell's data date is threaded in; no clock, no randomness.
+"""
+
+from __future__ import annotations
+
+import csv
+import math
+import os
+from dataclasses import dataclass
+from datetime import date
+from typing import Dict, List, Mapping, Optional, Tuple
+
+from adaptive_apex.data_vendors.routing import CRYPTO, EQUITY, asset_class_of
+
+F04_FAMILIES = ("aux_trend", "lead_lag", "aux_extreme", "volume_spike",
+                "vrp_timing", "low_vol_rank")
+STALE_DAYS = 7
+MIN_PEERS = 10
+VRP_INDEX = ("SPUS.US", "HLAL.US", "ISUS.LSE")
+LEADER = "BTC-USD.CC"
+
+#: The feed each family reads, and who produces it. "none" is a finding:
+#: the CSV was written once and nothing in the tree refreshes it.
+FEEDS = {
+    "aux_trend": ("hash-rate", "artifacts/onchain_series_raw.csv",
+                  "no producer in the tree (data_vendors/onchain_adapter.py "
+                  "fetches, nothing writes the CSV)"),
+    "aux_extreme": ("trin", "artifacts/breadth_series_raw.csv",
+                    "scripts/build_breadth_series.py, unscheduled"),
+    "vrp_timing": ("vix", "data/loop_state/cross_asset_panel.json",
+                   "the cross-asset loop (scripts/cross_asset_loop.py), "
+                   "under the daemon manager"),
+}
+
+
+@dataclass(frozen=True)
+class Scope:
+    applies: bool
+    reason: str
+    params: Mapping = None            # overrides of the candidate's params
+    stale_feed: Optional[Tuple[str, str, str, str]] = None   # name, last, path, producer
+
+
+def _days(a: str, b: str) -> int:
+    return (date.fromisoformat(b[:10]) - date.fromisoformat(a[:10])).days
+
+
+def _stem(sym: str) -> str:
+    return sym.replace("/", "-").replace(".", "_")
+
+
+def read_closes(path: str) -> List[Tuple[str, float]]:
+    out = []
+    if not os.path.exists(path):
+        return out
+    with open(path, encoding="utf-8") as fh:
+        for row in csv.reader(fh):
+            if len(row) < 2:
+                continue
+            try:
+                v = float(row[1])
+            except ValueError:
+                continue
+            if v > 0:
+                out.append((row[0][:10], v))
+    return out
+
+
+def read_volume(path: str) -> Dict[str, float]:
+    out: Dict[str, float] = {}
+    if not os.path.exists(path):
+        return out
+    with open(path, encoding="utf-8") as fh:
+        rd = csv.DictReader(fh)
+        for row in rd:
+            try:
+                v = float(row.get("volume") or 0)
+            except ValueError:
+                continue
+            if v > 0:
+                out[(row.get("date") or "")[:10]] = v
+    return out
+
+
+def low_vol_membership(series: Mapping[str, List[Tuple[str, float]]], *,
+                       n: int, q: float) -> Dict[str, Dict[str, int]]:
+    """CAUSAL bottom-quantile membership by trailing volatility.
+
+    On each date, every instrument with at least `n` returns ending AT that
+    date is ranked by the standard deviation of those `n` log returns; the
+    lowest `max(1, floor(q * count))` read 1. A date with fewer than
+    `MIN_PEERS` ranked instruments reads nothing (the rule holds). Uses only
+    returns up to and including the date, and the rule ACTS at that close,
+    earning from the next bar — the loop's own timing.
+    """
+    vols: Dict[str, Dict[str, float]] = {}
+    for sym, s in series.items():
+        r = [math.log(s[i][1] / s[i - 1][1]) for i in range(1, len(s))]
+        if len(r) < n:
+            continue
+        c1 = c2 = 0.0
+        out: Dict[str, float] = {}
+        for i, x in enumerate(r):
+            c1 += x
+            c2 += x * x
+            if i >= n:
+                y = r[i - n]
+                c1 -= y
+                c2 -= y * y
+            if i >= n - 1:
+                var = max(c2 / n - (c1 / n) ** 2, 0.0)
+                out[s[i + 1][0]] = math.sqrt(var)
+        vols[sym] = out
+    by_date: Dict[str, List[Tuple[float, str]]] = {}
+    for sym, dv in vols.items():
+        for d, v in dv.items():
+            by_date.setdefault(d, []).append((v, sym))
+    member: Dict[str, Dict[str, int]] = {s: {} for s in vols}
+    for d, rows in by_date.items():
+        if len(rows) < MIN_PEERS:
+            continue
+        rows.sort()
+        k = max(1, int(q * len(rows)))
+        low = {sym for _, sym in rows[:k]}
+        for _, sym in rows:
+            member[sym][d] = 1 if sym in low else 0
+    return member
+
+
+class ScopeContext:
+    """Built once per sweep: the PASS peers, the feeds' last dates, and the
+    series the rules read, registered into the library's auxiliary store."""
+
+    def __init__(self, *, root: str, pass_equities: Tuple[str, ...],
+                 aux: Mapping[str, Mapping[str, float]],
+                 vix: Mapping[str, float]):
+        self.root = root
+        self.pass_equities = tuple(sorted(pass_equities))
+        self.aux = aux
+        self.vix = dict(vix)
+        self.feed_last = {
+            "hash-rate": max(aux.get("hash-rate", {}) or [""]),
+            "trin": max(aux.get("trin", {}) or [""]),
+            "vix": max(self.vix or [""]),
+        }
+        self._volume: Dict[str, Dict[str, float]] = {}
+        self._leader: Optional[List[Tuple[str, float]]] = None
+        self._lowvol: Dict[tuple, Dict[str, Dict[str, int]]] = {}
+
+    # -- data the rules read -------------------------------------------------
+    def leader_series(self) -> List[Tuple[str, float]]:
+        if self._leader is None:
+            self._leader = read_closes(os.path.join(
+                self.root, "data", "cache", f"{_stem(LEADER)}_daily.csv"))
+        return self._leader
+
+    def volume(self, sym: str) -> Dict[str, float]:
+        if sym not in self._volume:
+            self._volume[sym] = read_volume(os.path.join(
+                self.root, "data", "cache", f"{_stem(sym)}_ohlcv.csv"))
+        return self._volume[sym]
+
+    def low_vol_n(self, n: int, q: float) -> Dict[str, Dict[str, int]]:
+        if (n, q) not in self._lowvol:
+            series = {s: read_closes(os.path.join(
+                self.root, "data", "cache", f"{_stem(s)}_daily.csv"))
+                for s in self.pass_equities}
+            self._lowvol[(n, q)] = low_vol_membership(
+                {s: v for s, v in series.items() if v}, n=n, q=q)
+        return self._lowvol[(n, q)]
+
+    # -- the decision ----------------------------------------------------------
+    def decide(self, family: str, sym: str, interval: str,
+               data_date: str) -> Scope:
+        if family not in F04_FAMILIES:
+            return Scope(True, "not an F04 family: unscoped, as before")
+        if interval != "1d":
+            return Scope(False, f"{family} reads a daily non-price series; "
+                                f"not applicable at {interval}")
+        cls = asset_class_of(sym)
+        if family == "aux_trend":
+            if not sym.upper().startswith("BTC-USD"):
+                return Scope(False, "aux_trend reads BITCOIN hash rate: "
+                                    "Bitcoin only")
+            return self._fresh(family, data_date, {"series": "hash-rate"})
+        if family == "lead_lag":
+            if cls != CRYPTO or sym.upper().startswith("BTC-USD"):
+                return Scope(False, "lead_lag: a crypto follower of Bitcoin "
+                                    "only, never Bitcoin itself")
+            lead = self.leader_series()
+            last = lead[-1][0] if lead else ""
+            if not last or _days(last, data_date) > STALE_DAYS:
+                return Scope(False, "lead_lag leader stale", stale_feed=(
+                    f"px.{LEADER}", last or "absent",
+                    f"data/cache/{_stem(LEADER)}_daily.csv",
+                    "the market-data cache (eodhd daily)"))
+            return Scope(True, f"leader {LEADER} from the estate's cache",
+                         {"leader": LEADER})
+        if family == "aux_extreme":
+            if cls != EQUITY or not sym.upper().endswith(".US"):
+                return Scope(False, "aux_extreme reads NYSE breadth (TRIN): "
+                                    "US-listed equities only")
+            return self._fresh(family, data_date, {"series": "trin"})
+        if family == "volume_spike":
+            vol = self.volume(sym)
+            if not vol:
+                return Scope(False, "volume_spike: no own daily volume "
+                                    "reported for this instrument")
+            last = max(vol)
+            if _days(last, data_date) > STALE_DAYS:
+                return Scope(False, "volume stale", stale_feed=(
+                    f"vol.{sym}", last, f"data/cache/{_stem(sym)}_ohlcv.csv",
+                    "the market-data cache (eodhd OHLCV / Binance companion)"))
+            return Scope(True, "own daily volume", {"ticker": sym})
+        if family == "vrp_timing":
+            if sym.upper() not in VRP_INDEX:
+                return Scope(False, f"vrp_timing: a US equity index that "
+                                    f"passes the screen only {VRP_INDEX}")
+            return self._fresh(family, data_date, {})
+        if family == "low_vol_rank":
+            if sym not in self.pass_equities:
+                return Scope(False, "low_vol_rank: a Sharia-PASS equity only")
+            if len(self.pass_equities) < MIN_PEERS:
+                return Scope(False, f"low_vol_rank: {len(self.pass_equities)} "
+                                    f"PASS peers < {MIN_PEERS}")
+            return Scope(True, f"ranked among {len(self.pass_equities)} PASS "
+                               "equities", {"ticker": sym})
+        raise AssertionError(family)
+
+    def _fresh(self, family: str, data_date: str, params) -> Scope:
+        name, path, producer = FEEDS[family]
+        last = self.feed_last.get(name) or ""
+        if not last or _days(last, data_date) > STALE_DAYS:
+            return Scope(False, f"{name} feed stale", stale_feed=(
+                name, last or "absent", path, producer))
+        return Scope(True, f"{name} current to {last}", params)
+
+
+def pass_equities(universe: Mapping[str, list], register: Mapping) -> Tuple[str, ...]:
+    """Every SINGLE-COMPANY equity in the merged universe the screen PASSES
+    (screened, never 'compliant'), by `screening_stage.resolve` — the
+    creation gate's own reading, so the two cannot disagree.
+
+    A row is a single company when it carries a `sector`: the universe tags
+    companies so and no fund. FUNDS ARE EXCLUDED because the anomaly is a
+    cross-section of STOCKS (Ang et al. 2006; Baker-Bradley-Wurgler 2011):
+    found by running it, a peer set with GLD, BAR and CEF in it ranks gold
+    lowest on most dates and turns the rule into "hold gold"."""
+    from adaptive_apex.research import screening_stage as ss
+    out = []
+    for specs in universe.values():
+        for spec in specs or ():
+            sym = str(spec.get("symbol") or "").strip()
+            if not sym or asset_class_of(sym) != EQUITY or "sector" not in spec:
+                continue
+            if ss.resolve(sym, spec, register=register).status == ss.PASS:
+                out.append(sym)
+    return tuple(sorted(set(out)))
+
+
+def live_vix(root: str = None) -> Dict[str, float]:
+    """VIX closes from the cross-asset panel the loop keeps current, read
+    through the panel's OWN contract-checked reader
+    (`runtime/cross_asset_panel.load`), never a second parse. A panel that
+    fails its contract reads empty, and vrp_timing then parks as stale."""
+    from adaptive_apex.runtime import cross_asset_panel as cap
+    try:
+        rows = cap.load() if root is None else cap.load(
+            cap.pathlib.Path(root) / "data" / "loop_state"
+            / "cross_asset_panel.json")
+    except Exception:                                   # noqa: BLE001
+        return {}
+    out = {}
+    for r in rows:
+        try:
+            out[str(r["ts"])[:10]] = float(r["vix"])
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out
+
+
+_PRISTINE: Dict[str, tuple] = {}
+
+
+def apply_grid(rs, family: str, params: Optional[Mapping]) -> None:
+    """Scope a family's WHOLE grid to this cell, from a pristine copy.
+
+    The judge reads `rs.GRIDS[family]` as the SPA model set and the deflation
+    basis, so scoping only the candidate would leave its neighbours reading
+    the library's baked instrument (SPY's volume, a frozen leader column) —
+    a model set about another instrument. Every point gets the cell's
+    overrides; `params` None restores the library's own grid. Always rebuilt
+    from the pristine copy, so no cell can inherit another cell's scope.
+    """
+    if family not in _PRISTINE:
+        grid, cand = rs.GRIDS[family]
+        _PRISTINE[family] = ([dict(g) for g in grid], dict(cand))
+    grid, cand = _PRISTINE[family]
+    if not params:
+        rs.GRIDS[family] = ([dict(g) for g in grid], dict(cand))
+        return
+    rs.GRIDS[family] = ([{**g, **params} for g in grid], {**cand, **params})
+
+
+def register_sweep_series(rs, ctx: "ScopeContext") -> Dict[str, int]:
+    """Once per sweep: the live VIX, the cached leader, and the low-volatility
+    panels for every grid window, into the rules' auxiliary store. Returns
+    what was registered, for the sweep log."""
+    out = {}
+    if ctx.vix:
+        rs.register_aux("vix", ctx.vix)
+        out["vix"] = len(ctx.vix)
+    lead = ctx.leader_series()
+    if lead:
+        rs.register_aux(f"px.{LEADER}", dict(lead))
+        out[f"px.{LEADER}"] = len(lead)
+    grid, _ = rs.GRIDS["low_vol_rank"] if "low_vol_rank" not in _PRISTINE         else _PRISTINE["low_vol_rank"]
+    for n, q in sorted({(g["N"], g["q"]) for g in grid}):
+        member = ctx.low_vol_n(n, q)
+        for sym, m in member.items():
+            rs.register_aux(f"lvrank.{sym}.{n}", m)
+        out[f"lvrank.*.{n}"] = len(member)
+    return out
+
+
+#: The library's specification file and its measured records — the two
+#: owners of what the library LOOKED AT (instrument, family) and how many
+#: configurations each look compared.
+LIBRARY_SPECS = os.path.join("data", "specifications",
+                             "section_e_library_2026-08-25.json")
+
+
+def prior_library_looks(root: str = ".") -> Dict[Tuple[str, str], List[Tuple[str, int]]]:
+    """CL-11's ruled clause (4): *"every earlier look counts toward the
+    multiple-testing bar"*. The library looked at some (family, instrument)
+    pairs before the hunt admitted the family; those looks sit in the KC4
+    pool as rows with NO family and NO instrument, so no family-keyed count
+    can see them (`artifacts/f04_rulings_2026-10-09/` P2).
+
+    Returned per (family, instrument stem): (strategy id, configurations
+    compared), the count read from that strategy's own LAST post-test row
+    (`measured.n_trials`, "counted from the trial series this run supplied,
+    not declared"). A strategy with no record is counted as ONE look, never
+    zero — an absence of the count is not a count of none.
+    """
+    import json
+    import re
+    path = os.path.join(root, LIBRARY_SPECS)
+    try:
+        with open(path, encoding="utf-8") as fh:
+            specs = json.load(fh)["specifications"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    out: Dict[Tuple[str, str], List[Tuple[str, int]]] = {}
+    for spec in specs:
+        fam = spec.get("family")
+        if fam not in F04_FAMILIES:
+            continue
+        sid = str(spec.get("strategy_id") or spec.get("id") or "")
+        inst = spec.get("E_INSTRUMENT") or {}
+        names = inst.get("value") if isinstance(inst, dict) else inst
+        n = 1
+        rec = os.path.join(root, "data", "backtests", sid.lower(),
+                           "post_test.jsonl")
+        try:
+            with open(rec, encoding="utf-8") as fh:
+                rows = [ln for ln in fh if ln.strip()]
+            m = re.match(r"\s*(\d+)", str(json.loads(rows[-1])
+                                          ["measured"]["n_trials"]))
+            n = int(m.group(1)) if m else 1
+        except (OSError, ValueError, KeyError, IndexError):
+            pass
+        for name in names or ():
+            out.setdefault((fam, str(name).upper()), []).append((sid, n))
+    return out
+
+
+def prior_looks_for(table, family: str, sym: str) -> int:
+    """Configurations the library already compared on this (family,
+    instrument): what the cell's deflation count must carry."""
+    stem = sym.upper().rsplit(".", 1)[0]
+    return sum(n for _, n in table.get((family, stem), ()))

@@ -244,6 +244,28 @@ def _aux_at(name, d, aux):
     return ser[keys[-1]] if keys else None
 
 
+def register_aux(name: str, series) -> None:
+    """Put a daily non-price series the estate keeps CURRENT into the store
+    the rules read (F04, 2026-10-13). `load_aux()` reads four CSVs written
+    once under `artifacts/` and refreshed by nothing; a series registered
+    here — the live VIX panel, a cached leader's closes, an instrument's own
+    volume, a ranking panel — replaces a stale column of the same name and
+    leaves every other column as it was. Keys are ISO dates."""
+    aux = load_aux()
+    aux[name] = dict(series)
+    _VRP_CACHE.clear()
+
+
+def _aux_before(name, d, aux):
+    """Most recent value STRICTLY BEFORE `d`: for a series published after
+    the bar's own close (the VIX closes 16:15 ET, after the US close)."""
+    ser = aux.get(name)
+    if not ser:
+        return None
+    keys = sorted(k for k in ser if k < d)
+    return ser[keys[-1]] if keys else None
+
+
 def r_aux_trend(s, i, p, pos):
     """Hold while an AUXILIARY series is expanding. **The signal is not the
     price.**
@@ -516,6 +538,100 @@ def r_aux_extreme(s, i, p, pos):
     if pos and now <= med:
         return 0
     return pos
+
+
+_VRP_CACHE: dict = {}
+
+
+def _vrp_path(s, p):
+    """VRP_t = VIX_{t-1}^2 / 12 - RV_t, both in monthly %^2 (Bollerslev,
+    Tauchen & Zhou 2009, eq. 2's units). RV_t is the sum of the last 21
+    squared daily log returns x 100^2 of THIS instrument — coarser than BTZ's
+    five-minute realised variance, and stated. The VIX is the PREVIOUS day's:
+    it closes after the instrument's own close."""
+    key = (s[0][0], s[-1][0], len(s), p.get("vix", "vix"))
+    hit = _VRP_CACHE.get(key)
+    if hit is not None:
+        return hit
+    aux = load_aux()
+    name = p.get("vix", "vix")
+    sq = [0.0] + [(100.0 * math.log(s[j][1] / s[j - 1][1])) ** 2
+                  for j in range(1, len(s))]
+    out = [None] * len(s)
+    acc = 0.0
+    for j in range(len(s)):
+        acc += sq[j]
+        if j >= 21:
+            acc -= sq[j - 21]
+        if j < 21:
+            continue
+        vix = _aux_before(name, s[j][0], aux)
+        if vix is not None and vix > 0:
+            out[j] = vix * vix / 12.0 - acc
+    _VRP_CACHE[key] = out
+    return out
+
+
+def r_vrp_timing(s, i, p, pos):
+    """Long an equity INDEX while the variance risk premium is WIDE.
+
+    THE GAP THIS CLOSES (F04, CL-23 ruled 2026-10-12, ledger addendum 665).
+    The volatility risk premium sat in the known-knowns inventory on a family
+    with no convention, so it fed SPEC SILENT forever. Ruled: *"a spot timing
+    rule on an index, long only when the implied-minus-realised gap is
+    wide"*; reading the VIX as information is ruled the same day (an
+    options-derived index read, never traded).
+
+    R1 — BASIS. The premium's definition and its quarterly horizon are
+    PRIMARY-SOURCED: BTZ 2009 (quarterly t 2.86); Bollerslev, Marrone, Xu &
+    Zhou 2014 (seven countries, peak near four months). "Wide" is CHOSEN A
+    PRIORI as above its own trailing median over `look` bars: no primary
+    source uses a threshold (they regress on the level), so this is grade E
+    and the bar decides. AGAINST: Pyun 2019 (JFE) — out-of-sample R2 -0.8% to
+    5.2%, not significant unless scaled by a variance beta. The hold is the
+    horizon: a fixed `hold` bars, then re-read.
+    """
+    if pos:
+        left = getattr(pos, "left", 1)
+        return _Held(left - 1) if left > 1 else 0
+    look, hold = p["look"], p["hold"]
+    path = _vrp_path(s, p)
+    now = path[i]
+    if now is None or i < look + 21:
+        return 0
+    hist = sorted(v for v in path[i - look:i] if v is not None)
+    if len(hist) < look // 2:
+        return 0
+    med = hist[len(hist) // 2]
+    return _Held(hold) if now > med else 0
+
+
+def r_low_vol_rank(s, i, p, pos):
+    """Hold the instrument while it ranks among the LEAST volatile of its
+    Sharia-PASS peers; re-ranked at each month's first bar.
+
+    THE GAP THIS CLOSES (F04, CL-23 ruled 2026-10-12). Low volatility sat in
+    the known-knowns inventory on a basket-weighting family no single route
+    reaches. Ruled: *"a long-only ranking over Sharia-PASS instruments"*.
+    The ranking is a panel built ONCE per sweep from the PASS peers' own
+    daily closes (`research/family_scope.low_vol_membership`, causal: a
+    date's rank uses returns up to that date) and registered under
+    `lvrank.<ticker>.<N>`.
+
+    R1 — BASIS. Trailing volatility, bottom quintile, monthly rebalance:
+    PRIMARY-SOURCED, Baker, Bradley & Wurgler 2011 (quintiles, monthly) and
+    Blitz & van Vliet 2007 (deciles). The 252-day window is CHOSEN A PRIORI
+    (theirs are 36-60 months on monthly data; the estate's shortest PASS
+    histories are a few years). AGAINST: Novy-Marx 2014 and Fama-French 2016
+    (profitability and value exposure); Liu, Tsyvinski & Wu 2022 in crypto.
+    """
+    d = s[i][0]
+    if i > 0 and s[i - 1][0][:7] == d[:7]:
+        return pos                              # rebalance at month turn only
+    member = load_aux().get(f"lvrank.{p['ticker']}.{p['N']}")
+    if not member:
+        return 0
+    return 1 if member.get(d) == 1 else 0
 
 
 _EVENT_CHANGES = None
@@ -1160,7 +1276,10 @@ SINGLE = {"breakout": r_breakout, "ma_cross": r_ma_cross,
           "aux_trend": r_aux_trend, "aux_extreme": r_aux_extreme,
           "volume_spike": r_volume_spike, "lead_lag": r_lead_lag,
           "divergence": r_divergence, "dead_cat": r_dead_cat,
-          "martingale_dca": r_martingale_dca}
+          "martingale_dca": r_martingale_dca,
+          # F04 (CL-23, ruled 2026-10-12): the two known-knowns that could
+          # never spawn as single routes.
+          "vrp_timing": r_vrp_timing, "low_vol_rank": r_low_vol_rank}
 
 #: Grids, keyed to E15a's sweep. Each entry is a list of param dicts and the
 #: PRE-REGISTERED candidate index.
@@ -1225,6 +1344,14 @@ GRIDS = {
     "volume_spike": ([{"mult": m, "look": 63, "hold": h, "ticker": "SPY"}
                       for m in (2.0, 3.0) for h in (5, 10, 21)],
                      {"mult": 3.0, "look": 63, "hold": 10, "ticker": "SPY"}),
+    # F04 (CL-23). `look` one and two years, `hold` one month and BTZ's
+    # quarter; candidate a year and a quarter. CHOSEN A PRIORI.
+    "vrp_timing": ([{"look": lk, "hold": h} for lk in (252, 504)
+                    for h in (21, 63)], {"look": 252, "hold": 63}),
+    # F04 (CL-23). Window and quintile per Baker-Bradley-Wurgler's form; the
+    # ticker is filled per cell (`family_scope`), the panel per sweep.
+    "low_vol_rank": ([{"ticker": "", "N": n, "q": 0.2} for n in (126, 252)],
+                     {"ticker": "", "N": 252, "q": 0.2}),
     "lead_lag": ([{"leader": "BTC-USD", "N": n, "threshold": t}
                   for n in (5, 10, 21) for t in (0.05, 0.10)],
                  {"leader": "BTC-USD", "N": 10, "threshold": 0.05}),

@@ -493,7 +493,14 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: addendum 693) by exactly its own -3, applied as a DELTA to the literal
 #: it read: CL-49, CL-69 and CL-87 folded, nothing logged. MEASURED with
 #: this file's own planted-fault test over the register the commit lands on.
-UNFOLDED_CL_BASELINE = 40   # LOWERED 2026-10-13 by the F09 fold (-3), measured
+#: ~~UNFOLDED_CL_BASELINE = 40~~   # LOWERED 2026-10-13 by the F09 fold (-3), measured
+#: LOWERED 2026-10-13 by the F04 fold (L57 CR-SHAPE-MAP, session -f2,
+#: addendum 694) by exactly its own net -4, applied as a DELTA to the literal
+#: it read: CL-11, CL-23, CL-30, CL-31 and CL-44 folded (-5), CL-214 logged
+#: through the door into F14 (+1). MEASURED twice, identical, with this
+#: file's own `_cl` filter over the register the commit lands on: **210
+#: active, 174 disposed, 36 without** (max id 214).
+UNFOLDED_CL_BASELINE = 36   # LOWERED 2026-10-13 by the F04 fold (net -4), measured
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
@@ -1161,6 +1168,11 @@ FOLDED_CL_IDS = frozenset({
     "49",     # L56 CR-LOOP-RECORD — the judged row carries its performance profile, recorded and selecting nothing (F09)
     "69",     # L56 CR-LOOP-RECORD — every progress row and log line says WHEN and WHICH; the judge is journaled write-ahead (F09)
     "87",     # L56 CR-LOOP-RECORD — one reader gives the full judgement record; a dead run's open judge is recovered (F09)
+    "11",     # L57 CR-SHAPE-MAP — the four non-price families hunted only where their mechanism and data apply (F04)
+    "23",     # L57 CR-SHAPE-MAP — VRP and low volatility hunted as rules; carry excluded with its reason (F04)
+    "30",     # L57 CR-SHAPE-MAP — shape-family-map-2 files the RULE's family in the KC4 pool (F04)
+    "31",     # L57 CR-SHAPE-MAP — a further variant of a theme runs only by a dated admission (F04)
+    "44",     # L57 CR-SHAPE-MAP — the closed set per theme, two variants per instrument (F04)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

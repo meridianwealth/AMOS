@@ -60,6 +60,11 @@ MORE_HISTORY = "MORE_HISTORY"
 CLEAN_SERIES = "CLEAN_SERIES"
 FIELD_VOLUME = "FIELD_VOLUME"
 FIELD_OHLC = "FIELD_OHLC"
+#: F04 (CL-11, ruled 2026-10-12): "a stale feed waits by CL-41's
+#: data-requirement route with the data it needs written down". A new kind,
+#: by this module's own rule (a code change), because the missing input is
+#: not the instrument's series but a NON-PRICE series its rule reads.
+AUX_FEED = "AUX_FEED"
 KINDS = {
     MORE_HISTORY: ("more calendar history for the instrument (or a deeper "
                    "vendor history that extends DEVELOPMENT only)"),
@@ -67,6 +72,8 @@ KINDS = {
                    "repairs the defect the gate found"),
     FIELD_VOLUME: "a volume field the family's rule reads",
     FIELD_OHLC: "open/high/low fields the family's rule reads",
+    AUX_FEED: ("a current non-price series the family's rule reads (hash "
+               "rate, NYSE TRIN, the VIX, a leader's price, own volume)"),
 }
 WHERE_FROM = {
     MORE_HISTORY: ("the calendar passing (the knock-again is new bars), or a "
@@ -78,6 +85,9 @@ WHERE_FROM = {
     FIELD_VOLUME: ("a vendor that reports volume for the instrument (spot FX "
                    "has no central volume: no source exists today)"),
     FIELD_OHLC: "a vendor series carrying the field (the Binance companion file)",
+    AUX_FEED: ("a producer that refreshes the feed on a schedule (each park "
+               "names the feed, its file, its last date and its producer, "
+               "or that it has none)"),
 }
 REJUDGEMENT = (
     "the WHOLE judge re-runs only on data that did not select the cell: a "
