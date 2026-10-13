@@ -1378,6 +1378,17 @@ CL_DISPOSITION: dict = {
     # edit (the run_start source digest); it normalises exactly that digest.
     "215": "CR-HARNESS-HYGIENE",
     "218": "CR-HARNESS-HYGIENE",
+    # F10 `LOOP-COST-INPUT`, its last two rows (session cost-rows-eb33a9,
+    # 2026-10-13): CL-216 - a venue-MEASURED cost block declared the size it
+    # answered for as if its figure were measured there, never read the
+    # row's own by-notional map, and the fx carry re-priced from that
+    # declared size. The block now publishes where its figure is true
+    # (`figure_notional_usd`, `notional_basis`), reads the map, declares a
+    # touch figure a LOWER BOUND, and the carry starts from the figure's own
+    # size. CL-217 - the measurement grid CONTAINS the coverage grid and both
+    # decision notionals, a checked relation where a false comment stood.
+    "216": "CR-COST-NOTIONAL-BASIS",
+    "217": "CR-COST-NOTIONAL-BASIS",
 }
 
 

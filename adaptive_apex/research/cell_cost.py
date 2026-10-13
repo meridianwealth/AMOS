@@ -287,6 +287,24 @@ _BLOCK_CLASS_TO_KIND = {"crypto": "crypto", "forex": "fx", "fx": "fx",
                         "equity": "equity", "commodity": "commodity"}
 
 
+def _map_at(mp, notional_usd: float, *, raw: bool = False):
+    """`mp[notional_usd]` from a by-notional map whose keys may be floats
+    (`cost_coverage` coerces them) or the store's own strings (`"5000"`).
+    A finite float, or None — or, with `raw`, the entry itself."""
+    if not isinstance(mp, dict):
+        return None
+    for k, v in mp.items():
+        try:
+            if abs(float(k) - float(notional_usd)) < 1e-9:
+                if raw:
+                    return v
+                f = float(v)
+                return f if f == f else None
+        except (TypeError, ValueError):
+            continue
+    return None
+
+
 def block_round_trip(block: dict, kind: str, *, as_of,
                      notional_usd: float = CREATION_NOTIONAL_USD):
     """A venue-measured block's round trip (fraction) AT `notional_usd`, and
@@ -302,12 +320,55 @@ def block_round_trip(block: dict, kind: str, *, as_of,
     1,000). **Crypto** is charged a rate with no minimum, so it is carried
     unchanged; only the walk beyond the touch grows with size, a stated
     under-charge. A block not at the publication notional is carried as is.
+
+    **`CL-216` (2026-10-13): the carry starts from where the figure WAS
+    measured, never from a notional nobody stated.** Before this fold the fx
+    re-pricing read `block.get("notional_usd") or BLOCK_NOTIONAL_USD` — the
+    size the block answers FOR, defaulted when absent — and so would have
+    removed the commission of a size the figure was never measured at. Now:
+    an fx row's own by-notional map is READ where it holds `notional_usd`
+    (on the 63 live (row, size) cells the re-pricing reproduces that map to
+    1e-14 bps, so the map is the same arithmetic stated by the store); else
+    the re-pricing starts from `figure_notional_usd`; and where the figure
+    states no notional the fx figure is carried UNREBASED and says so (an fx
+    commission share falls with size, so that over-charges — the conservative
+    direction). A TOUCH figure is carried unchanged as before, and the note now
+    says what it is: a LOWER BOUND at the creation notional (`R-CL216-2`), with
+    what the one recorded book read showed there (`R-CL216-3`, never charged).
     """
     rt = float(block["round_trip"])
-    at = float(block.get("notional_usd") or BLOCK_NOTIONAL_USD)
-    if kind != "fx" or abs(at - float(notional_usd)) < 1e-9:
-        return rt, (f"carried at its published notional (USD {at:,.0f})"
-                    if kind != "fx" else "")
+    n = float(notional_usd)
+    if kind == "fx":
+        hit = _map_at(block.get("round_trip_bps_by_notional"), n)
+        if hit is not None:
+            return hit / 1e4, (
+                f"read at USD {n:,.0f} from the measurement's own "
+                f"round-trip-by-notional map ({hit:.2f} bps): the row's figure "
+                "at this size, not a carry")
+        at_raw = (block["figure_notional_usd"] if "figure_notional_usd" in block
+                  else block.get("notional_usd"))
+        if at_raw is None:
+            return rt, ("UNREBASED: the measurement states no notional, so its "
+                        "commission share cannot be removed; carried as "
+                        "published (an fx commission share falls with size, so "
+                        "this over-charges)")
+        at = float(at_raw)
+        if abs(at - n) < 1e-9:
+            return rt, ""
+    else:
+        if block.get("round_trip_is_lower_bound"):
+            from adaptive_apex.prospecting.cost_coverage import (
+                touch_snapshot_note,
+            )
+            snap = _map_at(block.get("touch_profile"), n, raw=True)
+            return rt, (
+                f"carried unchanged: the TOUCH round trip, a LOWER BOUND at "
+                f"USD {n:,.0f} (R-CL216-2) — "
+                + touch_snapshot_note(snap, n))
+        at = block.get("figure_notional_usd", block.get("notional_usd"))
+        return rt, (f"carried at its published notional (USD {float(at):,.0f})"
+                    if at is not None else
+                    "carried as published: the figure states no notional")
     sym = str(block.get("instrument") or "FX.FOREX")
     day = _day(as_of)
     spread = rt * 1e4 - _fx_commission_floor_bps(sym, day, at)

@@ -552,7 +552,13 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: break tests, note under addendum 694; cluster F08), +1 applied as a DELTA to
 #: the literal HEAD carried. MEASURED twice, identical, with this file's own
 #: `_cl` filter: **215 active, 180 disposed, 35 without** (max id 219).
-UNFOLDED_CL_BASELINE = 35   # RAISED 2026-10-13 by CL-219 (+1), measured
+#: ~~UNFOLDED_CL_BASELINE = 35~~   # RAISED 2026-10-13 by CL-219 (+1), measured
+#: LOWERED 2026-10-13 by the F10 fold of its last two rows (L61
+#: CR-COST-NOTIONAL-BASIS, session cost-rows-eb33a9): CL-216 and CL-217
+#: folded, -2, nothing logged. MEASURED on HEAD PLUS THIS FOLD'S OWN LINES
+#: (the "216" and "217" dispositions, nothing else) with `build_index()` and
+#: this file's `_cl` filter, twice, identical: **215 active, 182 disposed, 33 without** (max id 219); HEAD alone reads 35, its own literal.
+UNFOLDED_CL_BASELINE = 33   # LOWERED 2026-10-13 by the F10 last-two-rows fold (-2: CL-216, CL-217), measured on HEAD+mine
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
@@ -1230,6 +1236,8 @@ FOLDED_CL_IDS = frozenset({
     "218",    # L48 CR-HARNESS-HYGIENE — the no-op gate normalises exactly each version's own source digest, so a comment-only edit reads GREEN (F22)
     "212",    # L58 CR-DATA-ACTS — the pre-sample block store and CL-41 (i)'s counted re-judgement; route 2 takeable where vendor history exists (F70, addendum 695)
     "213",    # L58 CR-DATA-ACTS — vendor split records applied on read where the data confirm them; the refetch act run (F70, addendum 695)
+    "216",    # L61 CR-COST-NOTIONAL-BASIS — a measured block says where its figure is true, reads the row's map, declares a touch figure a lower bound; the carry starts from the figure's size (F10)
+    "217",    # L61 CR-COST-NOTIONAL-BASIS — the measurement grid contains the coverage grid and both decision notionals, checked (F10)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

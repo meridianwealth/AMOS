@@ -43,9 +43,35 @@ import statistics
 from dataclasses import dataclass
 from typing import Optional, Sequence, Tuple
 
-#: The sizes a cost is quoted at. Matches `prospecting/cost_coverage.SIZE_GRID_USD`
-#: so a measurement can be read against the coverage report that demanded it.
-SIZE_GRID_USD = (33.0, 1_000.0, 5_000.0, 25_000.0, 100_000.0)
+#: The sizes a cost is quoted at. ~~Matches `prospecting/cost_coverage.SIZE_GRID_USD`~~
+#: ~~so a measurement can be read against the coverage report that demanded it.~~
+#:
+#: *Struck 2026-10-13 by the `CL-217` fold.* The struck claim was FALSE: this
+#: grid was (33, 1,000, 5,000, 25,000, 100,000) and the coverage grid is
+#: (100, 1,000, 10,000, 100,000), sharing 2 of their sizes, with nothing but
+#: this comment joining them. **The join is now a checked relation, not a
+#: sentence:** this grid CONTAINS the coverage grid and both decision
+#: notionals, refused otherwise by `tests/test_cost_size_grids.py` and the gate
+#: `scripts/mc_cl216_cost_notional_basis.py`. The coverage grid is unchanged
+#: (pinned a priori by `tests/test_cost_coverage.py`). The two are not made
+#: ONE tuple, because they answer different questions: the coverage grid is
+#: four registry resolutions per row, one per decade the estate's evidence sits
+#: in; this one walks a fetched book, which costs nothing per size.
+#:
+#: R1 — chosen a priori, by a rule fixed before any size was measured: the
+#: UNION of (a) every coverage size (100, 1,000, 10,000, 100,000), so each
+#: coverage figure has a measurement beside it; (b) the two notionals a cost is
+#: DECIDED at — `cost_coverage.BLOCK_NOTIONAL_USD` (1,000) and
+#: `research/cell_cost.CREATION_NOTIONAL_USD` (5,000, R-F10-1); and (c) this
+#: grid's own original sizes, kept so every row already in the store stays
+#: comparable with the next (33, 25,000). The literature prescribes no dollar
+#: grid (`research/R-CL216-CL217-cost-notional-and-grids.md` §3: XLM grids by
+#: each stock's liquidity, Brauneis et al. by each pair's trade-size quantile),
+#: so the union of the sizes this estate decides at is the honest default.
+#: A row measured BEFORE this date carries the five old sizes; a reader asks
+#: for a size and gets an absence where the row has none, never a neighbour.
+SIZE_GRID_USD = (33.0, 100.0, 1_000.0, 5_000.0, 10_000.0, 25_000.0,
+                 100_000.0)
 
 
 class PerInstrumentMisuse(ValueError):

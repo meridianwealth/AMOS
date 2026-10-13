@@ -202,6 +202,28 @@ class RowCoverage:
     #: every US equity schedule (measured 2026-10-13).
     round_trip_floors_bps: Dict[float, float] = None      # type: ignore[assignment]
 
+    #: Present only when MEASURED, added 2026-10-13 by the `CL-216` fold. What
+    #: the measured row says about the SIZE its figure is true at — read from
+    #: the store, never supplied by the caller. Appended so no positional
+    #: construction moves.
+    #:
+    #: `measured_notional_usd` — the notional the row STATES, or None where it
+    #: states none. Measured 2026-10-13 over the newest row per (instrument,
+    #: venue): **105 of 133 state none** (every Kraken row: its figure is the
+    #: TOUCH round trip, `2 x taker + quoted spread`, which carries no size)
+    #: and 28 state USD 1,000 (every IBKR fx row).
+    measured_notional_usd: Optional[float] = None
+    #: The row's own `round_trip_bps_by_notional` map, float keys, finite
+    #: values only. 21 of 28 fx rows carry one (USD 1,000 / 10,000 / 100,000 /
+    #: 1,000,000) and before this fold nothing read it.
+    measured_round_trip_by_notional: Dict[float, float] = None  # type: ignore[assignment]
+    #: notional -> {"filled", "fits_at_touch", "walk_bps"} from the row's
+    #: `profile`: the BUY side of ONE book read walked at each size, beyond
+    #: the touch. **Evidence, never a charge** (`R-CL216-3`): a single read is
+    #: a snapshot by this estate's own finding (`execution/impact_estimate.py`:
+    #: *"ONE BOOK READ IS NOT A MEASUREMENT"*), and the sell side is unwalked.
+    measured_touch_profile: Dict[float, dict] = None       # type: ignore[assignment]
+
     @property
     def priceable(self) -> bool:
         """REGISTRY-priceable. Deliberately unchanged: a caller that gates on
@@ -345,7 +367,10 @@ def coverage_for(rows: Sequence[dict], *, as_of: date,
                         if tier.get("taker_bps") is not None else ""),
                     reason=(
                         "no registry schedule; venue-MEASURED cost on record "
-                        f"({m.get('run_on')}). Registry said: {exc}")))
+                        f"({m.get('run_on')}). Registry said: {exc}"),
+                    # `CL-216`: the size the figure is TRUE at, as the row
+                    # itself records it — never the block's own argument.
+                    **_measured_size_basis(m)))
                 continue
             out.append(RowCoverage(inst, venue, cls, ABSENT, reason=str(exc)))
             continue
@@ -393,6 +418,62 @@ def _leg_union(buy, sell) -> Tuple[str, ...]:
             if name not in out:
                 out.append(name)
     return tuple(out)
+
+
+def _finite(v) -> Optional[float]:
+    """`v` as a finite float, or None. A wrong type is an absence, never a
+    raise: one malformed measured row must not lose the other rows (the
+    `fee_tier` precedent in `coverage_for`)."""
+    if isinstance(v, bool):
+        return None
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if f == f and f not in (float("inf"), float("-inf")) else None
+
+
+def _measured_size_basis(m: dict) -> dict:
+    """The three `CL-216` fields of a MEASURED `RowCoverage`, read from the
+    store row `m` exactly as it records them.
+
+    * the notional the row STATES (`notional_usd`), None where it states none
+      — it is NOT defaulted: a defaulted notional is the defect;
+    * its `round_trip_bps_by_notional` map, keys coerced to float (the store
+      writes them as strings, `"1000"`), non-finite entries dropped;
+    * its `profile` — ONE book read walked on the BUY side — reduced to what
+      each size showed. Recorded, never charged (`R-CL216-3`).
+    """
+    out: dict = {"measured_notional_usd": None,
+                 "measured_round_trip_by_notional": None,
+                 "measured_touch_profile": None}
+    out["measured_notional_usd"] = _finite(m.get("notional_usd"))
+    raw = m.get("round_trip_bps_by_notional")
+    if isinstance(raw, dict):
+        mp = {}
+        for k, v in raw.items():
+            kk, vv = _finite(k), _finite(v)
+            if kk is not None and kk > 0 and vv is not None:
+                mp[kk] = vv
+        out["measured_round_trip_by_notional"] = mp or None
+    prof = m.get("profile")
+    if isinstance(prof, list):
+        tp = {}
+        for p in prof:
+            if not isinstance(p, dict):
+                continue
+            n = _finite(p.get("notional_usd"))
+            if n is None or n <= 0:
+                continue
+            filled = bool(p.get("filled"))
+            fits = p.get("fits_at_touch")
+            tp[n] = {"filled": filled,
+                     "fits_at_touch": (bool(fits) if filled and fits is not None
+                                       else None),
+                     "walk_bps": (_finite(p.get("impact_beyond_touch_bps"))
+                                  if filled else None)}
+        out["measured_touch_profile"] = tp or None
+    return out
 
 
 def tally(coverages: Sequence[RowCoverage]) -> Dict[str, int]:
@@ -463,9 +544,40 @@ def unpriceable_by_class(coverages: Sequence[RowCoverage]) -> Dict[str, int]:
 #: cited:** `config/system.yaml`'s own `placeholder_notional_usd`, which is what
 #: the creation loop already assumes everywhere else it needs a size. A
 #: per-share or flat-fee schedule's cost is a FUNCTION of notional, so a block
-#: published without one would be a number with no meaning; this names the one
-#: it was resolved at so a reader can tell.
+#: published without one would be a number with no meaning; ~~this names the one
+#: it was resolved at so a reader can tell.~~
+#:
+#: *Struck 2026-10-13 by the `CL-216` fold:* the struck clause was true of a
+#: REGISTRY block and false of a venue-MEASURED one, which states the
+#: publication notional on every block while 105 of 133 measured rows state no
+#: notional at all. **A block's `notional_usd` is the notional it answers FOR**
+#: (`R-CL216-1` — kept, as `R-CL207-2` kept `points_bps`, because
+#: `tests/test_cost_block_publication.py` reads it). **Where its figure was
+#: actually measured or resolved is `figure_notional_usd`**, how it got there
+#: is `notional_basis`, and whether the figure only bounds the cost at the
+#: answered notional from below is `round_trip_is_lower_bound`.
 BLOCK_NOTIONAL_USD = 1_000.0
+
+#: `notional_basis` — how a block's figure relates to the notional it answers
+#: for (`CL-216`). Every block carries exactly one.
+#:
+#: RESOLVED_AT_NOTIONAL   a registry schedule priced AT the answered notional.
+#: MEASURED_AT_NOTIONAL   a venue measurement stated at the answered notional —
+#:                        the row's own notional, or its own by-notional map.
+#: MEASURED_ELSEWHERE     the row states a DIFFERENT notional and its map has no
+#:                        entry here: no figure is published at this one; the
+#:                        figure and its own notional are carried beside it for
+#:                        a reader that can carry it (`cell_cost`).
+#: TOUCH_NO_NOTIONAL      the row states no notional because its figure is the
+#:                        TOUCH round trip (2 x fee + quoted spread), which
+#:                        carries no size. At any notional the order may walk
+#:                        the book, so it is a LOWER BOUND there (`R-CL216-2`).
+#: NO_FIGURE              ABSENT / NEEDS_SHARE_PRICE, or a row with no figure.
+RESOLVED_AT_NOTIONAL = "resolved_at_notional"
+MEASURED_AT_NOTIONAL = "measured_at_notional"
+MEASURED_ELSEWHERE = "measured_at_another_notional"
+TOUCH_NO_NOTIONAL = "touch_figure_no_notional"
+NO_FIGURE = "no_figure"
 
 #: The round-trip fraction creation uses when no block exists. **It is NOT a
 #: cost**: it is the declared per-class interim that stands in for one, and the
@@ -473,6 +585,40 @@ BLOCK_NOTIONAL_USD = 1_000.0
 FALLBACK = "class_interim"
 REGISTRY = "registry"
 VENUE_MEASUREMENT = "venue_measurement"
+
+
+def touch_snapshot_note(snap: Optional[dict], notional_usd: float) -> str:
+    """What the ONE recorded book read showed at `notional_usd`, as evidence
+    and never as a charge (`R-CL216-3`). Shared by the block and by
+    `research/cell_cost.block_round_trip`, so the sentence lives once.
+
+    **Why the walk is not charged**, decided by a pre-registered Monte Carlo
+    (`scripts/mc_cl216_cost_notional_basis.py`; `research/R-CL216-CL217-cost-
+    notional-and-grids.md`): adding the one-read buy-side walk passed the rule
+    R-F10-1 was chosen by in all 54 calibrated worlds and FAILED it once the
+    true cost is half the visible walk or less (resilience, iceberg size —
+    Obizhaeva & Wang 2013; Kraken documents icebergs) — a fraction no store
+    measures. Half the walk failed 4 of 27. So the walk is published here and
+    the figure is DECLARED a lower bound, which is what the literature supports
+    from one one-sided read (Gomber et al. 2015, Brauneis et al. 2021: a round
+    trip at size walks BOTH sides, averaged over many reads).
+    """
+    n = float(notional_usd)
+    if not snap:
+        return (f"no book read was recorded at USD {n:,.0f}, so nothing says "
+                f"whether the order fits at the touch")
+    if not snap.get("filled"):
+        return (f"the one recorded book read could NOT absorb USD {n:,.0f} at "
+                f"any price it showed")
+    walk = snap.get("walk_bps")
+    if snap.get("fits_at_touch"):
+        return (f"the one recorded book read held USD {n:,.0f} at the touch — "
+                f"one read cannot prove it always does (G32)")
+    return (f"the one recorded book read WALKED the book at USD {n:,.0f}: "
+            f"{walk:.2f} bps beyond the touch on the BUY side alone (the sell "
+            f"side unwalked), from ONE read — published as evidence, NOT "
+            f"charged (R-CL216-3)" if walk is not None else
+            f"the one recorded book read walked the book at USD {n:,.0f}")
 
 
 def cost_block(c: RowCoverage, *, notional_usd: float = BLOCK_NOTIONAL_USD
@@ -495,6 +641,15 @@ def cost_block(c: RowCoverage, *, notional_usd: float = BLOCK_NOTIONAL_USD
     edge inside its own cost band*, because that needs a WIDTH. Collapsing the
     two would make a point estimate look like a band, which is the error
     `execution/cost_surface.py` was built to refuse.
+
+    **A cost is a number only AT a notional, and the block says which**
+    (`CL-216`, 2026-10-13). `notional_usd` is the size the block answers FOR;
+    `figure_notional_usd` is where its figure was measured or resolved (None
+    for a touch figure, which no size enters); `notional_basis` names the
+    relation; `round_trip_is_lower_bound` says the figure only bounds the cost
+    at the answered size from below. A measured row's own by-notional map is
+    READ where it has the answered size, and a figure true only at another
+    size is not published under this one.
 
     Pure and deterministic: a `RowCoverage` in, a dict out, no clock and no
     store.
@@ -531,6 +686,14 @@ def cost_block(c: RowCoverage, *, notional_usd: float = BLOCK_NOTIONAL_USD
         "schedule": c.schedule or "",
         "basis": "",
         "reason": "",
+        # `CL-216` (2026-10-13). Present on every block so the shape does not
+        # depend on the status. Set by each branch below.
+        "figure_notional_usd": None,
+        "notional_basis": NO_FIGURE,
+        "round_trip_is_lower_bound": False,
+        "round_trip_bps_by_notional": None,
+        "touch_profile": None,
+        "measured_round_trip_bps": None,
     }
 
     if c.status == PRICED:
@@ -569,6 +732,8 @@ def cost_block(c: RowCoverage, *, notional_usd: float = BLOCK_NOTIONAL_USD
         block["buy_bps"] = float(buy) if buy is not None else None
         block["sell_bps"] = float(sell) if sell is not None else None
         block["source"] = REGISTRY
+        block["figure_notional_usd"] = float(notional_usd)
+        block["notional_basis"] = RESOLVED_AT_NOTIONAL
         block["basis"] = (
             f"registry schedule {c.schedule!r}, resolved bitemporally at "
             f"{notional_usd:.0f} USD; a dated, ratified governance act. ROUND "
@@ -600,21 +765,80 @@ def cost_block(c: RowCoverage, *, notional_usd: float = BLOCK_NOTIONAL_USD
         return block
 
     if c.status == MEASURED:
+        n = float(notional_usd)
+        rt_map = dict(c.measured_round_trip_by_notional or {})
+        block["round_trip_bps_by_notional"] = rt_map or None
+        block["touch_profile"] = (dict(c.measured_touch_profile)
+                                  if c.measured_touch_profile else None)
         if c.measured_round_trip_bps is None:
             block["reason"] = (
                 "the measured row carries no all-in round trip — MEASURED "
                 "without a figure is an absence, not a zero")
             block["basis"] = "venue measurement, round trip absent"
             return block
-        block["round_trip_bps"] = float(c.measured_round_trip_bps)
-        block["round_trip"] = float(c.measured_round_trip_bps) / 1e4
+        # `CL-216` (2026-10-13): WHICH figure, and at WHAT size. Before this
+        # fold the branch always published the row's default figure under the
+        # block's own notional — whether or not the row stated one, and
+        # without consulting the by-notional map the row carries.
+        stated = c.measured_notional_usd
+        figure, size_note = None, ""
+        if n in rt_map:
+            figure = rt_map[n]
+            block["figure_notional_usd"] = n
+            block["notional_basis"] = MEASURED_AT_NOTIONAL
+            size_note = (f"read from the row's own round-trip-by-notional map "
+                         f"at USD {n:,.0f}")
+        elif stated is not None and abs(stated - n) < 1e-9:
+            figure = float(c.measured_round_trip_bps)
+            block["figure_notional_usd"] = n
+            block["notional_basis"] = MEASURED_AT_NOTIONAL
+            size_note = f"measured at the row's own stated USD {n:,.0f}"
+        elif stated is not None:
+            # A figure true at ANOTHER size. Publishing it under this one is
+            # the defect; carrying it here would re-implement `cell_cost`'s
+            # registry-built carry. So: no figure at THIS notional, and the
+            # figure with its own notional beside it for a reader that carries.
+            block["figure_notional_usd"] = stated
+            block["notional_basis"] = MEASURED_ELSEWHERE
+            block["source"] = VENUE_MEASUREMENT
+            block["measured_round_trip_bps"] = float(c.measured_round_trip_bps)
+            block["basis"] = (
+                f"venue measurement at USD {stated:,.0f}, NOT at the answered "
+                f"USD {n:,.0f}")
+            block["reason"] = (
+                f"the measured row states USD {stated:,.0f} and its "
+                f"by-notional map has no USD {n:,.0f} entry, so no figure is "
+                f"published at USD {n:,.0f}: a cost is a number only AT a "
+                f"notional (CL-216). `measured_round_trip_bps` and "
+                f"`figure_notional_usd` carry the measured figure for a reader "
+                f"that can carry it to a size")
+            return block
+        else:
+            # The TOUCH round trip: 2 x taker + the quoted spread, which no
+            # size enters — so the row states no notional, truthfully. It is
+            # the cost only of an order that FITS at the touch; beyond that the
+            # order walks the book and pays more (Keim & Madhavan 1998;
+            # Brauneis et al. 2021: the quoted spread is "a special case of
+            # CRT ... for trades not exceeding the quoted inside depth").
+            # 0.0 beyond the touch is PROVABLE only below the worst of several
+            # reads (`G32`, `impact_estimate.zero_impact_holds`), and this row
+            # is one read, so at every notional it is a LOWER BOUND (`R-CL216-2`).
+            figure = float(c.measured_round_trip_bps)
+            block["figure_notional_usd"] = None
+            block["notional_basis"] = TOUCH_NO_NOTIONAL
+            block["round_trip_is_lower_bound"] = True
+            snap = (c.measured_touch_profile or {}).get(n)
+            size_note = ("the TOUCH round trip (no size enters it); a LOWER "
+                         f"BOUND at USD {n:,.0f}: " + touch_snapshot_note(snap, n))
+        block["round_trip_bps"] = float(figure)
+        block["round_trip"] = float(figure) / 1e4
         block["source"] = VENUE_MEASUREMENT
         block["basis"] = (
             f"derived from data: the venue's own public book on "
             f"{c.measured_on or 'an undated day'}, fee tier "
             f"{c.measured_tier or 'unstated'}. **One day's observation, "
             f"STRICTLY JUNIOR to a registry schedule** — it is consulted only "
-            f"because the registry refused this identity")
+            f"because the registry refused this identity. SIZE: {size_note}")
         if c.measured_width_bps is None:
             block["reason"] = (
                 "the round trip is measured but its WIDTH is not: the samples "
