@@ -129,3 +129,9 @@ events are evidence; the bandit literature allocates from the first
 observation with shrinkage instead of a fixed minimum; and the simulation
 measured that a survivor floor keeps a dead tier funded and forfeits a better
 one's upside, while 30 tries is at or near the best everywhere.
+
+*Dated note, 2026-10-13, same day:* §6's formulation is RULED by Hussain
+(*"yes"*, ledger addendum 702) as R-CL14-FLOOR. The code already counted tries;
+only its stated basis changed (`adaptive_apex/research/creation_feedback.py`
+`TIER_MIN_BASIS`). The two separate questions in §3 and §6 remain open and
+undecided.

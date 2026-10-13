@@ -21,7 +21,8 @@ re-ruling is logged as a trial), which this module does not take.
 Thresholds introduced here are a priori, labelled UNRULED on the record
 they appear on, and gate nothing:
   MIN_OBS_REGIME_CELL = 30   (C4: the CLT rule of thumb, MIN_TRADES' basis)
-  TIER_MIN_FORWARD    = 30   (C5: v21 names it "unmeasured, ruling")
+  TIER_MIN_FORWARD    = 30   (C5: v21 names it "unmeasured, ruling";
+                              RULED 2026-10-13, addendum 702: 30 TRIES per tier)
   TIER_SHRINKAGE      = 0.5  (C5: "shrunk toward the opening prior")
 
 DETERMINISM: no clock anywhere; dates are threaded. No randomness except
@@ -54,9 +55,15 @@ MIN_OBS_BASIS = ("30 per regime cell, chosen a priori (the CLT rule of thumb, "
                  "the same basis as MIN_TRADES), UNRULED; v21 lists the "
                  "floor among its unmeasured numbers")
 TIER_MIN_FORWARD = 30
-TIER_MIN_BASIS = ("30 forward strategies per tier before re-ruling, chosen "
-                  "a priori, UNRULED (v21: 'unmeasured, ruling'); the "
-                  "re-ruling is RECORDED, never applied by this loop")
+#: R-CL14-FLOOR, RULED by Hussain 2026-10-13 (ledger addendum 702, "yes";
+#: research/R-CL14-TIER-FLOOR.md): the floor counts TRIES per tier, never
+#: survivors - a tier with tries and no survivors has measured a low rate.
+#: The old basis read "30 forward strategies ... chosen a priori, UNRULED",
+#: which named the wrong unit: `tier_counts` always counted attempts.
+TIER_MIN_BASIS = ("30 TRIES (pilot or judged attempts) per tier before "
+                  "re-ruling, RULED by Hussain 2026-10-13 as R-CL14-FLOOR "
+                  "(ledger addendum 702); the re-ruling is RECORDED, never "
+                  "applied by this loop")
 TIER_SHRINKAGE = 0.5
 TIER_SHRINK_BASIS = ("0.5 toward the opening prior, chosen a priori, UNRULED "
                      "(v21: 'SHRUNK toward the opening prior')")
