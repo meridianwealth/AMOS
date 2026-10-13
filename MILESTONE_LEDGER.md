@@ -82565,3 +82565,16 @@ The unit is recorded on every resampled result and every leg record. A simple-re
 
 RULINGS: none owed — CL-202's row reads "no". Two self-resolved and PROVISIONAL until Hussain's confirm (research note §7): R-F64-1 `path_risk`'s default kind stays "log" (the documented contract every audited caller meets); R-F64-2 for the forward re-fit R-CL-16's mean is the LOG mean (the paper equity compounds; I4 measures that no retirement on CL-199's worlds moves).
 FILES: `adaptive_apex/research/monte_carlo.py`, `adaptive_apex/testing/stopout_distance.py`, `scripts/mc_f64_return_units.py` (new), `tests/test_stopout_distance.py` (one oracle line re-pointed by function identity, three tests added), `tests/test_monte_carlo.py` (two tests added), `research/R-F64-return-units.md` (new), `artifacts/f64_return_units_2026-10-13/` (new), `adaptive_apex/governance/id_registry.py` ("202"), `tests/test_one_register.py` (the ratchet, MEASURED), `CLAUDE.md` (one pointer), vault `05-build/open-items.md` (row L60; the CL-202 Status cell)
+
+*Dated note 2026-10-13, same session (f64) — the suite, the attribution, the commits, and what travelled that should not have.*
+
+- **Suite before any edit: 8,627 collected, 8,594 passed, 8 skipped, 25 failed.**
+- **Final, with this addendum appended: 8,658 collected, 8,632 passed, 8 skipped, 18 failed.**
+- **Test files:** the two edited went from 23 to 28 collected, +5 added and none removed; one oracle line was re-pointed by function identity.
+- **Every red attributed.** Thirteen are baseline failures that still fail. Five are new against the baseline, and none is this fold's:
+  - `test_register_order_is_derived` (three): two pass standalone, so the register was written by a peer at 09:31 inside the suite window. The third (L31/L33/L41 ordered against their declared blockers) reads identically at vault HEAD, in the live register, and with this fold's two vault lines removed.
+  - `test_f70_data_acts` presample: passes standalone.
+  - `test_sweep_stages` counts six plants against four in a peer's gate.
+  - Twelve baseline failures cleared during the run (peers' alerts, cost-block, fault-intake and register-shape work).
+- **Commits:** repo `f47efb8` and vault `ad05389`. The vault commit is HEAD-plus-mine through a private index read from HEAD; the F10 session's uncommitted L59, CL-207, CL-216, CL-217 and the older CL-196 cell did not travel.
+- **What travelled that should not have:** `f47efb8`'s message says no other session's work travels. That is wrong for `CLAUDE.md`. The F10 session (fix-cost-block-round-trip) appended its CL-207 pointer, citing addendum 697, between this fold's dry run (+7) and its commit (+14). `CLAUDE.md` was taken from the worktree rather than as a blob, so that pointer is at HEAD byte-identical to its author's copy. The author was told at once. Nothing else of theirs travelled: the ledger, `id_registry` and the ratchet all went as HEAD-plus-mine blobs.
