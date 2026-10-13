@@ -48,14 +48,16 @@ ORDER, ENFORCED
 * An outcome may be recorded only for a registered prediction, once, on a
   date AFTER registration.
 
-PROVISIONAL — CL-34's budget, before Hussain as of 2026-10-07
-==============================================================
-Session 7d's formulation (`research/R-CL34-uu-new-shapes.md` §7): no new
+RULED — CL-34's budget (Hussain, 2026-10-13, "yes"; note under addendum 665)
+==============================================================================
+*(Before 2026-10-13 this heading read PROVISIONAL, before Hussain as of
+2026-10-07.)* Session 7d's formulation (`research/R-CL34-uu-new-shapes.md` §7): no new
 budget share; the proposer's registrations draw on UU's ruled 15% and are
 charged and credited to UU **by origin** (the lead id in the origin
 reference). `origin_reference_for` writes that marker; `uu_origin_credit`
-reads it back. NEITHER changes how `tier_budget.re_rule` counts today — that
-re-count is the ruling's to authorise.
+reads it back. NEITHER changes how `tier_budget.re_rule` counts today: the
+ruling authorises the re-count by origin, and wiring it into
+`creation_feedback.tier_counts` is register row L22's open work, not built.
 
 DETERMINISM
 ===========
@@ -75,7 +77,7 @@ from adaptive_apex.research.shape_family_map import SHAPE_TO_FAMILY
 MIN_MECHANISM_CHARS = 20
 #: The Brier score of an uninformed 0.5 forecast — the skill reference.
 REFERENCE_BRIER = 0.25
-#: Marker carried in a spawned strategy's origin reference (PROVISIONAL).
+#: Marker carried in a spawned strategy's origin reference (CL-34, RULED 2026-10-13).
 UU_ORIGIN_MARKER = "UU-LEAD:"
 #: A NONE lead's shape: not a shape — a candidate for a map version bump.
 NEW_SHAPE = "NEW-SHAPE"
@@ -236,7 +238,7 @@ def to_screen_record(proposal: Proposal, *, instrument: str, position: str,
 
 
 def origin_reference_for(proposal: Proposal, *, screen_trial_id: str) -> str:
-    """PROVISIONAL: the origin text that charges and credits UU by origin."""
+    """CL-34 (RULED 2026-10-13): the origin text that charges and credits UU by origin."""
     return (f"{UU_ORIGIN_MARKER}{proposal.lead_id}; proposal {proposal.proposal_id} "
             f"by {proposal.proposer}; screen {screen_trial_id}; {proposal.mechanism}")
 
@@ -245,7 +247,8 @@ def uu_origin_credit(origin_references: Iterable[str]) -> int:
     """How many strategies trace to a UU lead by ORIGIN — a reading only.
 
     `tier_budget.re_rule` counts by spawn tier, under which UU is zero by
-    construction (7d's correction 3). Whether re-ruling counts by origin is
-    CL-34's ruling; this function does not apply it.
+    construction (7d's correction 3). CL-34's ruling (2026-10-13) says the
+    re-ruling counts by origin; this function only reads, and the re-count
+    is L22's wiring, not yet built.
     """
     return sum(1 for o in origin_references if UU_ORIGIN_MARKER in (o or ""))

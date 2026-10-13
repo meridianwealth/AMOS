@@ -46,8 +46,8 @@ vocabulary. Measured: A alone files 29% of known-shape detections as new, B
 8%, **A AND B 1%** at 17% recall. Hence the lanes: **NONE-STRONG = A and B;
 NONE-WEAK = exactly one**, held for a second look on a later window, never a
 map bump on one look. *That a NONE lead needs two independent looks before it
-reaches the sitting is part of CL-34's proposed formulation, before Hussain
-as of 2026-10-07 — implemented as PROVISIONAL.*
+reaches the sitting is part of CL-34's formulation, RULED by Hussain on
+2026-10-13 ("yes"; note under addendum 665) — before that, PROVISIONAL.*
 
 THE MICROSTRUCTURE FLAG (from 7d's real-data leg, grade D)
 ==========================================================
@@ -452,8 +452,9 @@ class Lead:
 
     @property
     def proposer_eligible(self) -> bool:
-        """PROVISIONAL (CL-34 formulation before Hussain): a PARTNER-led lead
-        waits for a stale-price check; a NONE-WEAK lead waits for a second look."""
+        """A NONE-WEAK lead waits for a second look (CL-34, RULED 2026-10-13); a
+        PARTNER-led lead waits for a stale-price check (still PROVISIONAL: the
+        ruling's text does not name it)."""
         return (self.fired and not self.microstructure_suspect
                 and self.lane in (SHAPE_LEAD, NONE_STRONG))
 
