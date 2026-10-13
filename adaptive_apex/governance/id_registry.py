@@ -1319,6 +1319,17 @@ CL_DISPOSITION: dict = {
     # mode, re-checked at the kill and recorded
     # (`adaptive_apex/runtime/process_identity.py`).
     "211": "CR-GHOST-IDENTITY",
+    # F09 LOOP-RECORD-UNTIMED (2026-10-13, session -a1, addendum 693): the
+    # creation loop's record says WHEN, WHICH and WHY — every progress row
+    # stamped with its run, sequence and the data's own time, the judge
+    # journaled write-ahead and recovered after a kill
+    # (`adaptive_apex/research/loop_record.py`), the full judgement record
+    # from one reader (`adaptive_apex/research/judgement_record.py`), and the
+    # judged row's performance profile, recorded and selecting nothing
+    # (`adaptive_apex/research/performance_profile.py`).
+    "49": "CR-LOOP-RECORD",
+    "69": "CR-LOOP-RECORD",
+    "87": "CR-LOOP-RECORD",
 }
 
 

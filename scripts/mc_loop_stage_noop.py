@@ -543,6 +543,17 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
     # takes each instrument's own `data_date`, which `series_for` deliberately
     # puts BEFORE `RUN_ON` for three instruments in four.
     mod.effective_run_on = lambda flag, continuous=False: RUN_ON
+    # F09 (CL-69, 2026-10-13): the loop now STAMPS its records with the time
+    # it wrote them (`loop_record.clock`), a record of WHEN and never a
+    # decision input. Pinned for the same reason and in the same way as the
+    # read above — identically for both versions, so it cannot mask a
+    # difference between them; a version that ignored the pin would differ
+    # in every stamp and read RED, which is the gate doing its job. Without
+    # the pin two runs a millisecond apart differ in every row forever.
+    import datetime as _f09_dt
+    from adaptive_apex.research import loop_record as _f09_lr
+    _f09_lr.clock = lambda: _f09_dt.datetime(2026, 9, 30, 12, 0,
+                                             tzinfo=_f09_dt.timezone.utc)
 
     argv = sys.argv
     sys.argv = ["loop_background", "--run-on", RUN_ON] \

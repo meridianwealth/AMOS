@@ -85,6 +85,10 @@ from adaptive_apex.research import hunt_allocation as ha     # noqa: E402
 from adaptive_apex.research.forward_feedback import RunningScoreLedger  # noqa: E402
 from adaptive_apex.research import cell_prediction as cp     # noqa: E402
 from adaptive_apex.research import creation_gate as _cg      # noqa: E402
+# F09 (CL-49, CL-69, CL-87): the record says WHEN, WHICH and WHY, and the
+# judged row carries its performance profile — recorded, never selecting.
+from adaptive_apex.research import loop_record as _lr         # noqa: E402
+from adaptive_apex.research import performance_profile as _pp  # noqa: E402
 from adaptive_apex.research.data_gate import (        # noqa: E402
     MIN_HISTORY_BARS as _MIN_HISTORY_BARS)
 
@@ -734,8 +738,30 @@ E_COMMON = {"E11_holding": "while entry holds, re-evaluated each bar",
             "E14_benchmark": "holding the instrument, never cash"}
 
 
+#: F09 / CL-69: the run's record — one `run_id` per process and one `seq`
+#: across every row it writes. Created on first use so a test or a script
+#: that imports this module gets stamps without a journal; the journal is
+#: written only once `main()` ARMS the run (`loop_record.RunRecord.arm`).
+#: The path is read from `STATE` at write time, so a caller that redirects
+#: `STATE` redirects the journal with it.
+_RECORD = None
+
+
+def _record():
+    global _RECORD
+    if _RECORD is None:
+        _RECORD = _lr.RunRecord(lambda: STATE / _lr.EVENTS_BASENAME)
+    return _RECORD
+
+
 def log(msg):
-    print(msg, flush=True)
+    """F09 / CL-69: every line carries WHEN (`t`, UTC) and WHICH process
+    (`run_id`) — the prose log was untimed, so an incident in it could be
+    placed only by adjacency. Leading blank lines stay leading."""
+    text = str(msg)
+    body = text.lstrip(chr(10))
+    print(f"{text[:len(text) - len(body)]}{_lr.iso(_lr.clock())} "
+          f"{_record().run_id} {body}", flush=True)
 
 
 def sharpe(xs):
@@ -856,6 +882,17 @@ def mark(cell, outcome, *, tier=None, family=None, judged=None,
         # vendor, so no gate was computable over either. The sentence stays
         # for a reader; these are what a gate reads.
         row["refusal"] = refusal
+    # F09 / CL-69: WHEN (`t`, minted by this run), WHICH (`run_id`, `seq`;
+    # on a judged cell the `strategy_id` and `batch_id` that join it to the
+    # judged row and the trial pool) and the DATA's own time (`data_as_of`,
+    # the newest bar the cell read) — two different times, never one.
+    _rec = _record()
+    row.update(_rec.stamp())
+    if "data_as_of" in _rec.context:
+        row["data_as_of"] = _rec.context["data_as_of"]
+    if judged:
+        row["strategy_id"] = judged.get("strategy_id")
+        row["batch_id"] = judged.get("batch_id")
     with PROGRESS.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     if _PRED_SEAM is not None and _PRED_SEAM.is_open(cell):
@@ -1131,6 +1168,7 @@ def holdout_note_for(sel_record) -> str:
             "(CL-140 (a), addendum 642)")
 
 
+@_lr.journaled_judge(lambda: _record())
 def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    candidate, run_on, pool_ids, screening_note,
                    interval="1d", bars_per_year=252,
@@ -1339,9 +1377,17 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         _hold_rows.append(_hr)
 
     p95, dd_lim, dd_why = None, None, ""
+    _dd_detail = None
     try:
         p95 = path_risk(dev, seed=SEED).maxdd_p95
-        dd_lim = calculate(dev, bootstrap_p95=p95).binding_loss
+        _dd = calculate(dev, bootstrap_p95=p95)
+        dd_lim = _dd.binding_loss
+        # F09 / CL-49: computed and dropped until now — time under water and
+        # the exact recovery are the limit's own fields.
+        _dd_detail = {k: getattr(_dd, k) for k in (
+            "closed_form_loss", "bars_to_loss", "time_under_water_limit_bars",
+            "exact_recovery_bars", "bootstrap_loss", "binding_loss",
+            "binding_source", "mean", "innovation_sd", "autocorrelation")}
     except Exception as exc:
         dd_why = f"{type(exc).__name__}: {exc}"
 
@@ -1489,6 +1535,39 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     simplicity = cf.simplicity_for_row(
         strategy_id=sid, instrument=inst_key, pool_path=POOL, on=run_on,
         seed=SEED, verdict_store=STATE / "simplicity_verdicts.jsonl")
+    # F09 / CL-49: the performance profile, RECORDED and never read by any
+    # verdict above — `final` is already formed. Both windows, each with its
+    # n beside its drawdown; trades are the closed round trips ENTERED in the
+    # window. Never raises: a record may not take the judge down.
+    try:
+        _all_trades, _ = rs.trades_for({inst_key: series}, inst_key, family,
+                                       candidate, cost)
+        _dates = [d for d, _ in series]
+        _dv = _pp.trades_in_window(trades, _dates[:dev_end_i],
+                                   first=dated[0][0], last=dev_end)
+        _hv = _pp.trades_in_window(_all_trades, _dates,
+                                   first=dated[dev_n][0] if len(dated) > dev_n
+                                   else "~", last=dated[-1][0])
+        _performance = _pp.record(
+            development=_pp.profile(dev, bars_per_year=bars_per_year,
+                                    interval=interval, trade_returns=_dv[0],
+                                    holding_bars=_dv[1], window="development"),
+            holdout=_pp.profile(held, bars_per_year=bars_per_year,
+                                interval=interval, trade_returns=_hv[0],
+                                holding_bars=_hv[1], window="holdout"))
+        _performance["drawdown_limit"] = _dd_detail
+        _performance["g2_detail"] = ({
+            "sharpe": g2.sharpe, "probabilistic_sharpe": g2.probabilistic_sharpe,
+            "haircut_sharpe": g2.haircut_sharpe,
+            "haircut_fraction": g2.haircut_fraction,
+            "observations": g2.observations, "skewness": g2.skewness,
+            "kurtosis": g2.kurtosis, "kurtosis_convention": "raw",
+            "skewness_convention": "g1-corrected (return_shape.measure)",
+            "expected_max_sharpe": g2.expected_max_sharpe,
+            "effective_trials": g2.effective_trials} if g2 else None)
+    except Exception as exc:                        # noqa: BLE001
+        _performance = {"state": "RAISED", "gates": False,
+                        "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
     f25 = (cf.initialise_f25(_F25_LEDGER, strategy_id=sid,
                              creation_score=g2.deflated_sharpe if g2 else None,
                              judged_on=run_on)
@@ -1554,6 +1633,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # per-fold signs, and how many times this cell's holdout has been
         # read. Recorded, never gating; `gates` inside it is False.
         "selection_overfit": _sel_rec,
+        # F09 / CL-49: what the window DID — recorded; `gates` is False.
+        "performance": _performance,
     }
     resolve(POOL, batch_id, date=run_on,
             result_summary=(f"{state}; SPA p={spa.p_consistent:.4f} "
@@ -1597,6 +1678,38 @@ def main() -> None:
                          "same-day relaunch re-asks nothing")
     args = ap.parse_args()
     run_on = effective_run_on(args.run_on, args.continuous)
+    # F09 / CL-69 and CL-87: ARM the run's journal. Recovery first — any judge
+    # an earlier, now-dead run started and never ended is recorded as
+    # abandoned (the trial pool's batch stays unresolved, by its own rule) —
+    # then `run_start` naming the run before this one. Guarded: the record
+    # never stops the loop.
+    try:
+        _rec = _record()
+        if _rec.armed:
+            # `--continuous` calls `main()` once per sweep in ONE process:
+            # the run is armed once; each later pass is a sweep of that run.
+            _rec.event("sweep_start", run_on=run_on)
+            raise _lr.AlreadyArmed()
+        _rec.install_run_end()
+        _ct = None
+        try:
+            import os as _os
+            import psutil as _ps
+            _ct = _ps.Process(_os.getpid()).create_time()
+        except Exception:                               # noqa: BLE001
+            _ct = None
+        import hashlib as _hl
+        _arm = _rec.arm(argv=sys.argv[1:], create_time=_ct,
+                        code=_hl.sha256(pathlib.Path(__file__).read_bytes())
+                        .hexdigest()[:16])
+        log(f"run record (F09): run {_rec.run_id}; prior run "
+            f"{_arm['prior_run_id']}; {_arm['abandoned']} abandoned judge(s) "
+            f"recovered into {_lr.EVENTS_BASENAME}")
+    except _lr.AlreadyArmed:
+        pass
+    except Exception as exc:                            # noqa: BLE001
+        log(f"run record UNAVAILABLE ({type(exc).__name__}: {exc}); this "
+            "run's journal is not written, its progress rows are still stamped")
     universe = yaml.safe_load(
         (REPO / "config" / "instrument_universe.yaml").read_text(
             encoding="utf-8"))
@@ -2401,6 +2514,9 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
     """
     sym = spec["symbol"]
     hunt_iv = spec.get("_iv", "1d")
+    _record().set_context(data_as_of=None)   # F09: no carry-over between
+    # instruments — a refusal below is written with no data time, never
+    # with the previous instrument's.
     # CP-VENDOR-4: the key carries the VENDOR.
     #
     # It was `sym` at 1d and `sym@interval` otherwise, and the
@@ -2741,6 +2857,9 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
 
     data_date = series[-1][0]
     cell_run_on = data_date if args.continuous else run_on
+    # F09 / CL-69: every progress row this instrument's cells write carries
+    # the DATA's own time beside the stamp this run minted.
+    _record().set_context(data_as_of=data_date)
     return InstrumentCell(
         sym=sym, hunt_iv=hunt_iv, series=series, labels=labels,
         data_date=data_date, cell_run_on=cell_run_on, cost=cost,

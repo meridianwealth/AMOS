@@ -488,7 +488,12 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: read: CL-211 folded, nothing logged. MEASURED twice, identical, with
 #: build_index() over the shared register with F68's and this fold's
 #: dispositions: **209 active, 166 disposed, 43 without** (max id 213).
-UNFOLDED_CL_BASELINE = 43   # LOWERED 2026-10-13 by the F69 fold (-1), measured
+#: ~~UNFOLDED_CL_BASELINE = 43~~   # LOWERED 2026-10-13 by the F69 fold (-1), measured
+#: LOWERED 2026-10-13 by the F09 fold (L56 CR-LOOP-RECORD, session -a1,
+#: addendum 693) by exactly its own -3, applied as a DELTA to the literal
+#: it read: CL-49, CL-69 and CL-87 folded, nothing logged. MEASURED with
+#: this file's own planted-fault test over the register the commit lands on.
+UNFOLDED_CL_BASELINE = 40   # LOWERED 2026-10-13 by the F09 fold (-3), measured
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
@@ -1153,6 +1158,9 @@ FOLDED_CL_IDS = frozenset({
     "209",    # L54 CR-FORWARD-COST-BASIS — the budget floor from the registry at each size, not a flat-fee table (F68)
     "210",    # L54 CR-FORWARD-COST-BASIS — T-R14's threshold named break-even, never SESOI (F68)
     "211",    # L55 CR-GHOST-IDENTITY — a process is a loop only when the file the interpreter executes is that loop's script under ROOT, re-checked at the kill (F69)
+    "49",     # L56 CR-LOOP-RECORD — the judged row carries its performance profile, recorded and selecting nothing (F09)
+    "69",     # L56 CR-LOOP-RECORD — every progress row and log line says WHEN and WHICH; the judge is journaled write-ahead (F09)
+    "87",     # L56 CR-LOOP-RECORD — one reader gives the full judgement record; a dead run's open judge is recovered (F09)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
