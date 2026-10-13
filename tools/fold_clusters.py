@@ -256,7 +256,7 @@ CLUSTERS = (
                   "wrong in BOTH directions, the toll gate's bar is "
                   "break-even rather than edge, and `r_volume_spike` charges "
                   "cost on every bar of its hold rather than per trip",
-        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217"),
+        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229"),
         files=("config/hunt_config.yaml",
                "adaptive_apex/execution/cost_registry.py",
                "scripts/run_specifications.py"),
@@ -452,7 +452,7 @@ CLUSTERS = (
                   "provisional self-resolutions age with nothing reporting "
                   "it, and there is no independent validator of the agent's "
                   "own work",
-        rows=("12", "93", "94", "101", "103", "111", "155"),
+        rows=("12", "93", "94", "101", "103", "111", "155", "238", "241"),
         files=("adaptive_apex/governance/done_index.py",
                "adaptive_apex/governance/ruling_register.py",
                "tools/fold_pending/stage_slice.py"),
@@ -475,7 +475,7 @@ CLUSTERS = (
                   "through a YAML dumper and destroys every comment, and a "
                   "determinism test asserts exclusive ownership of a SHARED "
                   "global counter",
-        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218"),
+        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244"),
         files=("adaptive_apex/governance/import_closure.py",
                "scripts/ibkr_probe_prepare.py",
                "adaptive_apex/reporting/l_emitter.py",
@@ -541,7 +541,7 @@ CLUSTERS = (
                   "attributed to `R-ECON-1` and `R-ECON-2`, and "
                   "`ruling_register.by_id` returns NOTHING for either: no "
                   "ledger entry, no register entry, no verbatim text",
-        rows=("115",),
+        rows=("115", "242"),
         files=("config/system.yaml",
                "adaptive_apex/runtime/economics.py",
                "adaptive_apex/runtime/config_resolution.py"),
@@ -630,7 +630,7 @@ CLUSTERS = (
                   "lifecycle in ERROR and blocks the bot for good (two call "
                   "sites, both `mark_error`), and nothing stops two live "
                   "runners trading one account",
-        rows=("121", "122", "174", "175", "176", "177", "178", "179", "180"),
+        rows=("121", "122", "174", "175", "176", "177", "178", "179", "180", "226"),
         files=("adaptive_apex/run_live_loop.py",),
         tier=2,
         after=("F23-TESTING-ENGINE-LOG — the venue contract, the journal and "
@@ -727,7 +727,7 @@ CLUSTERS = (
     Cluster(
         key="F35-SITTING-RULING-ROUTE",
         mechanism="`adaptive_apex/alerts/rulings.py` routes a fault row to the rulings sitting on `\"YES\" in needs.upper()`, a substring, so conditional rulings are mis-routed in both directions",
-        rows=("132", "196"),
+        rows=("132", "196", "231"),
         files=("adaptive_apex/alerts/rulings.py",),
         tier=2,
         note="Logged by the F27 fold, which found it while measuring what the intake door must enforce. The door refuses the ambiguous shapes on new rows; the two existing rows (CL-43, CL-128) and the reader are this cluster's. It is Hussain's queue: read the sitting's own tests before changing what it routes.",
@@ -911,7 +911,7 @@ CLUSTERS = (
     Cluster(
         key="F58-TRACKED-LIVE-STORES",
         mechanism="live daemon stores tracked by git are rewound by whole-tree git operations in a shared tree",
-        rows=("167",),
+        rows=("167", "237", "240"),
         files=("scripts/daemon_manager.py", ".gitignore"),
         tier=2,
         note="Untracking a store that is EVIDENCE is a ruling (runs.jsonl is the record per CLAUDE.md's C1 pointer); CL-131 / addendum 633 is the precedent for live stores out of git. Measure which stores are dedup memories first. DECLINED PROPOSALS at intake — F28-LIVE-PATH-RESIDUE: F28 is the live order path's residue (locks, partial fills); this is git rewinding tracked store files, not the order path; F32-REGIME-LOOPS-NOT-RUNNING: F32 is two loops that were not registered or running; here every loop runs and its store is rewound underneath it; F50-PASS-CANNOT-BE-REVOKED: F50 is a pass verdict that cannot be revoked; this is a version-control operation rewinding live append-only files.",
@@ -943,7 +943,7 @@ CLUSTERS = (
     Cluster(
         key="F63-EXECUTION-LATENCY-UNMEASURED",
         mechanism="the delay from signal (bar close) to fill is never computed, per venue, for entries or exits: latency_monitor judges latencies handed to it and nothing hands it one, so the ratified declared-horizon rule (addendum 665) and the judge's realistic-fill delay cannot be set from evidence",
-        rows=("197",),
+        rows=("197", "228"),
         files=("adaptive_apex/runtime/latency_monitor.py", "adaptive_apex/runtime/order_event_log.py", "adaptive_apex/runtime/live_bot.py"),
         tier=2,
         note="Raised by Hussain in the addendum 665 sitting ('how can we measure how fast we trade? have we added that as a fault log?'); logged 2026-10-09 with the register residue verification. DECLINED PROPOSALS at intake — F23-TESTING-ENGINE-LOG: F23 is the live path's refusal, sync and outage handling, folded as L19; this is a delay measurement no module computes, which none of F23's mechanisms covers; F26-ORDER-RACE-CLASSIFIER: F26 is the order-race harness classifying event orderings (DOUBLE_SEND, DIVERGED); this is a timing measurement of signal-to-fill delay, which no classifier computes; F28-LIVE-PATH-RESIDUE: F28 is how fill states transition after L19 (short fills, exits, two runners); this is how LONG the path takes, a timing measurement, not a state transition.",
@@ -967,7 +967,7 @@ CLUSTERS = (
     Cluster(
         key="F66-ARTIFACT-RECORDS-UNGUARDED",
         mechanism="the standing rule that `artifacts/` is append-only is enforced by no writer and watched by no nightly question, so a gate run replaces the record an addendum cites",
-        rows=("205",),
+        rows=("205", "232", "235"),
         files=("adaptive_apex/governance/gate_report.py", "scripts/run_health_checker.py", "adaptive_apex/health/checkers/architecture.py"),
         tier=2,
         note="Two halves: a DETECTOR (a committed `artifacts/` file whose committed prefix changed, by the AppendOnlyMonitor's own classifier) and MIGRATION of the gates to `gate_report.write_report`. Measure the detector's false alarms on the counterfactual and health-benchmark folders, which write by design (`benchmark.py` EXTRA_DIRS), before arming it.",
@@ -983,7 +983,7 @@ CLUSTERS = (
     Cluster(
         key="F68-FORWARD-COST-BASIS",
         mechanism="the forward stage's cost comparisons pair figures in different units or name different quantities with one word, so a test reads stricter than it is",
-        rows=("208", "209", "210"),
+        rows=("208", "209", "210", "225"),
         files=("adaptive_apex/testing/containment.py", "adaptive_apex/research/forward_feedback.py", "adaptive_apex/research/forward_edge_check.py", "adaptive_apex/testing/budget_estimator.py"),
         tier=2,
         note="found while wiring addendum 665's decision 3 (F02, addendum of 2026-10-12); a unit fix changes a CHECK, so it is its own act under R3 DECLINED PROPOSALS at intake — F20-HEALTH-ESTATE: a health checker's reach, not a forward cost comparison; F50-PASS-CANNOT-BE-REVOKED: revocation of a pass, not the units a cost test compares.",
@@ -999,10 +999,42 @@ CLUSTERS = (
     Cluster(
         key="F70-DATA-GAP-OPEN-ITEMS",
         mechanism="`adaptive_apex/research/data_gaps.py` holds one open item per distinct missing data input the creation gate parks cells on (more history, a clean series, a field the rule reads); each item's opportunity cost is the refreshed gap fold, and the item closes when its kind has no parked cell and no SHORT near-miss",
-        rows=("212", "213"),
+        rows=("212", "213", "243"),
         files=("adaptive_apex/research/data_gaps.py", "data/loop_state/bg_data_gap_state.json"),
         tier=2,
         note="These are DATA acts, not code fixes: sourcing deeper history (development-only extensions, the holdout boundary fixed by date), refetching or recording what repairs a defective series, adding a field source. Rank by the fold's tier-1 count first. A kind with parked cells and no item reads OPEN ITEM OWED in the fold and `tools/data_gaps.py --draft` writes its door draft.",
+    ),
+    Cluster(
+        key="F72-FILL-CAPTURE-UNSCHEDULED",
+        mechanism="the venue fill capture (`scripts/capture_venue_telemetry.py`) has no scheduled runner, so every reader of the captured fills (the book ladder in `adaptive_apex/testing/venue_book.py`) reads UNMEASURED",
+        rows=("227",),
+        files=("scripts/capture_venue_telemetry.py", "adaptive_apex/testing/venue_book.py"),
+        tier=2,
+        note="Logged from addendum 686's stated limit. Scheduling a venue-reading script needs the read-only keys in the daemon environment and the gateway login for IBKR; the Kraken half can run alone. DECLINED PROPOSALS at intake — F08-HUNT-BY-SHAPE: the hunt's shape allocation in the creation loop; shares only daemon_manager.py, no producer scheduling in its mechanism; F28-LIVE-PATH-RESIDUE: the live order path's lifecycle and account lock; this is an unscheduled fill-capture producer feeding the forward book, not order handling; F32-REGIME-LOOPS-NOT-RUNNING: names the two regime loops specifically and is folded (L24, CL-123); this producer is a forward-evidence capture, not a regime loop.",
+    ),
+    Cluster(
+        key="F73-KILL-SWITCH-MISSING-DEFAULT",
+        mechanism="`adaptive_apex/runtime/kill_switch.py` reads a missing switch file as trading enabled while a corrupted one fails closed",
+        rows=("230",),
+        files=("adaptive_apex/runtime/kill_switch.py",),
+        tier=1,
+        note="Needs Hussain's ruling on the default before code moves. Raised by addendum 687 honest limit (7) and the CL-167 ruling note under addendum 665.",
+    ),
+    Cluster(
+        key="F74-STANDING-REDS-UNOWNED",
+        mechanism="tripwire tests that fire on a real change are recorded in each suite note as baseline reds and routed to no owner, so the trip is never acted on",
+        rows=("239",),
+        files=("tools/known_failures.py",),
+        tier=3,
+        note="Logged 2026-10-13 from the suite notes of addenda 681-698; one row per pin may be split out when folded.",
+    ),
+    Cluster(
+        key="F75-WEEKLY-JOB-RERUNS-ON-RESTART",
+        mechanism="a standing loop with a boundary cadence runs its job on process start and then sleeps its interval, keeping no record of the last run, so every restart of the daemon re-runs a weekly job",
+        rows=("245",),
+        files=("scripts/cost_sensitivity_weekly.py", "scripts/daemon_manager.py"),
+        tier=3,
+        note="Read the last summary's date (it is already written) and sleep the remainder. The restart churn that triggers it is F22's (the uncommitted-restart row); fixing either one alone reduces the waste but does not remove it. DECLINED PROPOSALS at intake — F08-HUNT-BY-SHAPE: F08 is the creation loop's hunt allocator; this is a weekly health job's cadence; F22-HARNESS-HYGIENE: F22 holds harness and daemon-manager behaviour (what a restart picks up, CL-244); this fault is the weekly job's own schedule: it keys its run on process start and keeps no record of its last run, so it re-runs on ANY start, whatever caused it - the fix is in the job, not the manager; F28-LIVE-PATH-RESIDUE: F28 is the live order path's residue (locks, partial fills); this is no order path; F32-REGIME-LOOPS-NOT-RUNNING: F32 was two loops never registered; this loop is registered and runs too often.",
     ),
 )
 

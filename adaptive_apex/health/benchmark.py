@@ -538,6 +538,67 @@ FAULT_CLASS: Dict[str, str] = {
     # cross-rule trial counting reaches no gate: a missing control, measured
     # by simulation, no record instance to plant
     "CL-219": "K00:measured",
+    # price_window resolves without known_by, so corrections never reach a
+    # backtest
+    "CL-222": "K05",
+    # crypto cell cost is the touch round trip, a lower bound at USD 5,000
+    "CL-223": "K00:measured",
+    # equity interim cost has no peers and no floor
+    "CL-224": "K00:design",
+    # contain_cost has no lower side and a margin that scales with the flat
+    # fee
+    "CL-225": "K00:measured",
+    # entry fill reaches the lifecycle only via reconcile repair, ~2 min late
+    "CL-226": "K00:venue",
+    # capture_venue_telemetry is built and run by no standing loop
+    "CL-227": "K03",
+    # IBKR fill time not carried from the adapter's sync status into the
+    # journal
+    "CL-228": "K00:venue",
+    # ISUS v2 comment says true of its period; VERSION_STEPS rules it a
+    # correction
+    "CL-229": "K05",
+    # kill switch missing file defaults to trading enabled; unruled
+    "CL-230": "K00:design",
+    # a semicolon-joined ledger raise is read SILENT and never queued
+    "CL-231": "K05",
+    # scratch kept inside append-only artifacts; committed record and working
+    # tree disagree
+    "CL-232": "K05",
+    # the re-judge arms no write fence; a missing guard, no store holds an
+    # instance yet
+    "CL-233": "K00:design",
+    # the test fence covers one of two open bindings; no current reader
+    # reaches the gap
+    "CL-234": "K00:design",
+    # whole-file substring exemption in the in-place census; no live instance
+    # to plant
+    "CL-235": "K00:design",
+    # the (task, fact, tick) key repeats ~320 times on the harness day
+    "CL-236": "K08",
+    # the ruled class says write-once; the writer appends
+    "CL-237": "K05",
+    # working tree and HEAD disagree after a blob commit; the tree holds a
+    # revert
+    "CL-238": "K05",
+    # the same nine reds recorded suite after suite and escalated by nothing
+    "CL-239": "K12",
+    # whole-file read-modify-write of the floor book; last writer wins
+    "CL-240": "K10",
+    # no commit route for the second repository; process, not a store
+    "CL-241": "K00:design",
+    # a decision-path number never ruled; the owed ruling is invisible to the
+    # sitting
+    "CL-242": "K00:design",
+    # the vendor's split record and the served series disagree inside the
+    # witness's blind window
+    "CL-243": "K05",
+    # restart policy never designed to tell a committed change from a
+    # half-written one; inverse face of K13
+    "CL-244": "K00:design",
+    # a boundary-cadence job keyed on process start, with no memory of its
+    # last run
+    "CL-245": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -558,7 +558,16 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: folded, -2, nothing logged. MEASURED on HEAD PLUS THIS FOLD'S OWN LINES
 #: (the "216" and "217" dispositions, nothing else) with `build_index()` and
 #: this file's `_cl` filter, twice, identical: **215 active, 182 disposed, 33 without** (max id 219); HEAD alone reads 35, its own literal.
-UNFOLDED_CL_BASELINE = 33   # LOWERED 2026-10-13 by the F10 last-two-rows fold (-2: CL-216, CL-217), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 33~~   # LOWERED 2026-10-13 by the F10 last-two-rows fold (-2: CL-216, CL-217), measured on HEAD+mine
+#: RAISED 2026-10-13 by addendum 701 (session leftover-route): CL-222..CL-245,
+#: the untracked leftovers of addenda 674-699, logged through the door on
+#: Hussain's authorisation (note under addendum 700), all OPEN, +24, nothing
+#: folded. MEASURED on HEAD PLUS THESE ROWS ONLY (the vault at 594168f, the
+#: dispositions HEAD's id_registry carries) with `build_index()` and this
+#: file's `_cl` filter, twice, identical: **239 active, 182 disposed, 57
+#: without** (max id 245). Peers' CL-220 and CL-221, on disk and unbanked
+#: as this was written, are NOT counted; their sessions bank them.
+UNFOLDED_CL_BASELINE = 57   # RAISED 2026-10-13 by addendum 701 (+24: CL-222..CL-245), measured on HEAD+mine
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
