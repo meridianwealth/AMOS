@@ -92,5 +92,7 @@ assert len(diff) == len(STATUS) and all(
     any(old[i].startswith(f"| **{c}** |") for c in STATUS) for i in diff), diff
 print(f"PROVED: {len(old)} pre-existing lines, 6 Status cells changed, 1 row inserted after L61 (line {l61 + 1})")
 if WRITE:
-    VAULT.write_text("\n".join(out), encoding="utf-8")
+    # bytes, never write_text: on Windows it rewrites every line ending to CRLF
+    # (it did, 2026-10-13; corrected the same hour - addendum 703's dated note)
+    VAULT.write_bytes("\n".join(out).encode("utf-8"))
     print("WRITTEN")
