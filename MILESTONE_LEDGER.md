@@ -82785,3 +82785,25 @@ FILES: `adaptive_apex/prospecting/cost_coverage.py`, `adaptive_apex/research/cel
 
 RULINGS: none asked in this note.
 FILES: `scripts/mc_cl216_cost_notional_basis.py`, `artifacts/cl216_cost_notional_basis_2026-10-13/result.json`
+
+*Dated note, 2026-10-13, same session (cost-rows-eb33a9): the suite before and after, every red attributed, the commits.*
+
+**SUITE, collected alongside passed** (`-n 16 --dist worksteal`, `tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq` deselected):
+
+| | collected | passed | failed | skipped |
+|---|---|---|---|---|
+| before any edit of mine | 8,661 (1 deselected) | 8,638 | **13** | 8 |
+| after, with this addendum appended | 8,685 (1 deselected) | 8,663 | **13** | 8 |
+
+**+24 collected = this fold's 24 new tests exactly** (`tests/test_cost_block_notional_basis.py` 17, `tests/test_cost_size_grids.py` 7). None was removed, and no existing test file was edited in the shared tree; `tests/test_one_register.py` went as a HEAD-plus-mine blob. **The 13 reds after are the 13 reds before, by name**, and none reads a line this fold changed. `tools/known_failures.py` declares one of them (CL-155's duplicate 535) and it still fails. The two `test_one_register` reds in the shared tree read a peer's stale copy of that file, which deletes strike history and carries an old literal. **Proved, not argued:** in a throwaway worktree of the committed tree, `tests/test_one_register.py` plus this fold's and its neighbours' cost tests read **94 passed, 1 failed**. `test_a_planted_unfolded_fault_is_caught` PASSES, so the literal 33 is exact. The one red, `test_a_planted_undone_fold_is_caught`, is red on the parent commit with the same one-row gap (179 against 178 there, 181 against 180 here), because this fold added its two ids to both sides. It is HEAD's own grow-only gap, named in addendum 697, and not widened.
+
+**COMMITS.**
+- Repo `7712531` over `a22c44f`, 12 paths. `tests/test_one_register.py` went as a HEAD-plus-mine blob; `id_registry.py` and `CLAUDE.md` were byte-equal to HEAD before this fold's lines.
+- Vault `5781e1c` over `c110711`, landed through a private index seeded with `git read-tree HEAD`. The peers' uncommitted CL-196 cell and CL-204/205 reorder stay on disk, and the shared index entry is re-synced.
+
+**The CL-207 session independently re-verified this fold on the working tree:** its pins pass (105 passed, 1 skipped across seven files), `mc_cl207`'s record is byte-identical (sha1 `1562069ceade`), and the BTC-USD PRICED block still reads 160.0 / 80.0 / 80.0 with `can_answer_r6` False. No other session's addendum travels.
+
+**Still open on this cluster: nothing.** `F10-LOOP-COST-INPUT` reads 0 of 9 open. What is named and NOT done is in this addendum's §6. The largest is limit (1): crypto at the creation notional is still charged a lower bound, declared rather than removed, until the note's pre-registered experiment measures both sides and kappa.
+
+RULINGS: none asked in this note.
+FILES: `MILESTONE_LEDGER.md`
