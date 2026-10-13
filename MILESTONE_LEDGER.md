@@ -82446,3 +82446,19 @@ RULINGS: none owed — CL-11, CL-23 and CL-30 ruled under addendum 665 (2026-10-
 - R-F04-7: 533 R3's grid clause met by construction.
 
 FILES: `adaptive_apex/research/shape_family_map.py`, `adaptive_apex/research/spawn.py`, `adaptive_apex/research/known_knowns.py`, `adaptive_apex/research/theme_variants.py` (new), `adaptive_apex/research/family_scope.py` (new), `adaptive_apex/research/data_gaps.py`, `adaptive_apex/research/creation_gate.py`, `scripts/run_specifications.py`, `scripts/loop_background.py`, `config/theme_variants.yaml` (new), `config/data_gap_items.yaml`, `scripts/mc_f04_shape_map.py` (new), `artifacts/f04_shape_map_2026-10-13/` (new), `tests/test_f04_shape_map.py` (new), `research/R-F04-shape-map-coverage.md` (new), `tools/fold_pending/F04_apply_fold.py` (new), `adaptive_apex/governance/id_registry.py` ("11", "23", "30", "31", "44"), `tests/test_one_register.py` (the ratchet, MEASURED), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-214 through the door), `CLAUDE.md` (one pointer — it LANDED in session -a1's commit 9aea634, byte-identical, recorded in their note under 693; not re-appended), vault `05-build/open-items.md` (row L57; CL-11, -23, -30, -31, -44 Status; the CL-214 row the door wrote)
+
+*Dated note 2026-10-13, same session (-f2) — the suite, the commits, and what did not travel.*
+
+**Suite.** Before any edit of mine: **8,501 collected, 8,478 passed, 8 skipped, 15 failed**. Final, with this addendum appended: **8,627 collected, 8,606 passed, 8 skipped, 13 failed**. Of the +126 collected, **27 are this fold's** `tests/test_f04_shape_map.py`; the rest landed from other sessions' folds (F68, F69, F09) inside the window. No test of mine was deleted. The two edits to an existing test file are both to module literals in `tests/test_one_register.py` (the ratchet and `FOLDED_CL_IDS`), not to any test function.
+
+**Reds.** 12 of the 13 are in the baseline. Three baseline reds cleared on their own, none by this fold. The one new red is `tests/test_one_register.py::test_a_planted_unfolded_fault_is_caught`, and it is **not this fold's**. The shared tree's copy of that file is a stale peer-written copy, flagged by session -eb (literal 41, four HEAD entries deleted). It is not what this fold committed.
+
+**Proved, not argued:** HEAD's committed `tests/test_one_register.py` (literal 36), run against the current tree together with `tests/test_f04_shape_map.py` and `tests/test_health_benchmark.py`, reads **173 passed, 0 failed**. The stale copy is not mine and was not overwritten.
+
+**Commits.** Repo `8c9cd13`, through `tools/safe_commit.py` on base 7dee03f:
+- `tests/test_one_register.py` and `adaptive_apex/health/benchmark.py` went as HEAD-plus-mine blobs; a peer's uncommitted CL-203 / CL-207 reorder does not travel.
+- The claim was extended to `judge_survivor`, `main` and the three module tables before commit. The route refused until it was.
+
+Vault `a848d30`, HEAD-plus-mine on 1bcdd5b: a peer's uncommitted CL-196 cell and CL-204/205 reorder do not travel.
+
+The CLAUDE.md pointer travelled earlier, in session -a1's `9aea634`, byte-identical (their note under 693). No other session's addendum travels.
