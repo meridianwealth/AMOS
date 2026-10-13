@@ -253,3 +253,15 @@ def test_the_gate_fails_open_to_the_pre_f04_behaviour(monkeypatch):
               data_date="2026-10-12", cell="c")
     assert lb.f04_gate(eff_name="macd", family="macd", **kw) is None
     assert lb.f04_gate(eff_name="lead_lag", family="lead_lag", **kw)
+
+
+def test_aux_extreme_is_a_market_state_read_not_a_reversal_variant():
+    """The pre-registered break test (`scripts/mc_f04_provisional.py` B1):
+    it enters after rises 361 vs 277 (p 0.001) and its positions correlate
+    with no reversal anchor, so R-F04-2/3's first reading was CONTRADICTED."""
+    assert sfm.FAMILY_SHAPE["aux_extreme"] == "threshold"
+    assert sfm.theme_of("aux_extreme") == "regime_fragility"
+    plan = tv.load(REPO)
+    v = plan.allowed("aux_extreme")
+    assert v.allowed and v.admission is None
+    assert "aux_extreme" in plan.first_pass["regime_fragility"]

@@ -144,9 +144,13 @@ SHAPE_TO_FAMILY = {
 #:   aux_trend   -> trend: the sign of a series' own past change (the series
 #:                  is hash rate, not the price; continuation-signed)
 #:   lead_lag    -> trend: the sign of the LEADER's past move (continuation)
-#:   aux_extreme -> oscillator_extreme: a bounded percentile at an extreme,
-#:                  exit at the median (reversion-signed)
-#:   volume_spike, vrp_timing -> threshold: a non-price series crossing a
+#:   ~~aux_extreme -> oscillator_extreme (reversion-signed)~~ -- CONTRADICTED
+#:                  2026-10-13 by the pre-registered break test
+#:                  (`scripts/mc_f04_provisional.py` B1): on 15 US equities it
+#:                  enters after the instrument's own 20-bar RISE 361 times
+#:                  against 277 (p 0.001) and its positions correlate with no
+#:                  reversal anchor (phi 0.007). It is a MARKET-STATE signal:
+#:   aux_extreme, volume_spike, vrp_timing -> threshold: a non-price series crossing a
 #:                  stated level (volume x its 63-bar mean; VIX^2/12 minus
 #:                  realised variance above its own trailing median)
 #:   low_vol_rank -> cross_sectional: a ranking across a universe (CL-23's
@@ -159,7 +163,7 @@ FAMILY_SHAPE = {
     "log_corridor": "stretch", "divergence": "stretch",
     "dead_cat": "stretch", "martingale_dca": "stretch",
     "aux_trend": "trend", "lead_lag": "trend",
-    "aux_extreme": "oscillator_extreme",
+    "aux_extreme": "threshold",
     "volume_spike": "threshold", "vrp_timing": "threshold",
     "low_vol_rank": "cross_sectional",
 }
@@ -185,6 +189,7 @@ FAMILY_BIAS = {
     "low_vol_rank": "defensive",          # holds the LEAST volatile
     "volume_spike": CONTINUATION,         # enters WITH an up-day spike
     "vrp_timing": "risk_premium",         # long while compensation is high
+    "aux_extreme": "breadth_contrarian",  # buys a MARKET breadth panic
     "threshold_macro": BY_RULE,
 }
 
@@ -219,7 +224,11 @@ FAMILY_THEME = {
         "lead_lag")},
     **{f: "short_term_reversal" for f in (
         "stretch_reversion", "rsi_reversion", "stoch_rsi", "log_corridor",
-        "divergence", "dead_cat", "martingale_dca", "aux_extreme")},
+        "divergence", "dead_cat", "martingale_dca")},
+    # ~~aux_extreme: short_term_reversal~~ -- moved 2026-10-13 by the B1
+    # break test (see FAMILY_SHAPE): distinct from every capped theme's
+    # positions, a market-state read like the VRP.
+    "aux_extreme": "regime_fragility",
     "seasonality": "seasonality",
     "low_vol_rank": "low_risk", "vol_target": "low_risk",
     "volume_spike": "liquidity",
@@ -305,7 +314,7 @@ def bind(shape: str, *, convention_cutoff: str) -> FamilyBinding:
 #: Rules that carry their OWN declared convention on a shape whose canonical
 #: family has none (`threshold` -> `threshold_macro`). Their E-fields and grid
 #: are the convention; the generic shape stays SPEC SILENT.
-RULE_CONVENTIONS = frozenset({"vrp_timing", "volume_spike"})
+RULE_CONVENTIONS = frozenset({"vrp_timing", "volume_spike", "aux_extreme"})
 
 
 def bind_rule(shape: str, *, family: str,

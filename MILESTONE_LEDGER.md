@@ -82463,6 +82463,17 @@ Vault `a848d30`, HEAD-plus-mine on 1bcdd5b: a peer's uncommitted CL-196 cell and
 
 The CLAUDE.md pointer travelled earlier, in session -a1's `9aea634`, byte-identical (their note under 693). No other session's addendum travels.
 
+*Dated note 2026-10-13, same session (-f2) — the provisional readings BREAK-TESTED, one CONTRADICTED, and a correction to this addendum.* Asked by Hussain whether R-F04-1..7 were researched AND break-tested before they were applied. **Four were not**: R-F04-2, -3, -5, -7, and the VRP threshold inside R-F04-6. They were pre-registered (`artifacts/f04_provisional_2026-10-13/preregistration.md`) and run as `scripts/mc_f04_provisional.py`: GREEN 5 of 5 on fixed seeds 20261013 and 43, 4 of 4 plants RED.
+
+- **R-F04-2 / -3:** lead_lag and aux_trend CONFIRMED as momentum by their positions. volume_spike, vrp_timing and low_vol_rank are DISTINCT from every capped theme, so none escapes the cap. **aux_extreme was CONTRADICTED**: no reversal correlation (phi 0.007) and entries after rises (361 against 277, p 0.001). It is now `threshold` / regime-fragility, that theme's second first-pass variant, no longer an admission (`adaptive_apex/research/shape_family_map.py`, `config/theme_variants.yaml`, KU_HYPS). `scripts/mc_f04_shape_map.py` re-reads GREEN 8 of 8 after the move.
+- **R-F04-5 holds, for a reason the first reading did not state.** The pre-registered world assumed a bar rising with the variants spawned, and no live gate has one. Under the live judge, letting eight variants keep re-asking takes the family-wise false pass from 0.096 to 0.303. In the pre-registered world the same rule would choose the ruling's literal first-pass reading (power 0.45 against 0.155). **The difference is a missing gate, logged through the door as CL-219, cluster F08.**
+- **VRP threshold:** the median stays. At BTZ's effect size the loop's screen detects it 9% of the time.
+- **R-F04-7 holds:** no production path selects over a grid (a structural audit; two research scripts listed).
+
+**CORRECTION to §4 and §2 of this addendum:** "the library's earlier looks counted into the deflation" is true of `effective_trials`. But that count feeds g2, which gates nothing since addendum 621. **The earlier looks reach no gate** (CL-219). The code comment at the `eff_n` line now says so.
+
+The unfolded ratchet moves +1 for CL-219. Research note §8 has the measurements.
+
 ## Addendum 695 — F70 `DATA-GAP-OPEN-ITEMS` folded as `L58 CR-DATA-ACTS` (CL-212, CL-213; CL-215 found, logged through the door into F22, left OPEN): the two data-gap open items were costed and never acted on — **no split record was in any store and the vendor's intraday bars are UNADJUSTED, so 97 raw split jumps on 87 of 431 US intraday series passed the e^3 seam line and were hunted**; the split records are now cached and applied on read where the data confirm them (**0 of 104 adjusted series touched where the ruled provisional match alone corrupts 26**), the history before the loop's series is fetched into its own store and CL-41 (i)'s counted re-judgement runs on it — **all four eligible tier-1 near-misses FAIL**, and the CLEAN_SERIES refetch cured 0 of 119, every defect the vendor's (2026-10-13)
 
 **Asked:** Hussain, verbatim in session: "Take cluster F70-DATA-GAP-OPEN-ITEMS." — with the method: graded research first, primary sources and one source arguing the other way, reconcile code / vault / research, break-test and simulate a better proposal before adopting, solve any rulings needed with research, one cluster only.

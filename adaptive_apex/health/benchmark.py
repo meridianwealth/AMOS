@@ -535,6 +535,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the L13 no-op gate reads RED on any edit: the run_start code digest
     # differs by construction
     "CL-218": "K01",
+    # cross-rule trial counting reaches no gate: a missing control, measured
+    # by simulation, no record instance to plant
+    "CL-219": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

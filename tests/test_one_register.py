@@ -547,7 +547,12 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: bank), so it is not counted again. MEASURED on HEAD PLUS THIS FOLD'S
 #: OWN LINES with `build_index()` and this file's `_cl` filter, twice,
 #: identical: 34 active CL ids without a disposition.
-UNFOLDED_CL_BASELINE = 34   # LOWERED 2026-10-13 by the F22 second fold (-2: CL-215, CL-218), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 34~~   # LOWERED 2026-10-13 by the F22 second fold (-2: CL-215, CL-218), measured on HEAD+mine
+#: RAISED 2026-10-13 by CL-219, logged through the door by session -f2 (F04's
+#: break tests, note under addendum 694; cluster F08), +1 applied as a DELTA to
+#: the literal HEAD carried. MEASURED twice, identical, with this file's own
+#: `_cl` filter: **215 active, 180 disposed, 35 without** (max id 219).
+UNFOLDED_CL_BASELINE = 35   # RAISED 2026-10-13 by CL-219 (+1), measured
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the

@@ -689,7 +689,7 @@ KU_HYPS = {
                  "A-1, out of sample after costs but long-short). Against: "
                  "Chordia-Roll-Subrahmanyam 2005, daily dependence arbitraged "
                  "within minutes"),
-    "aux_extreme": ("oscillator_extreme", 756,
+    "aux_extreme": ("threshold", 756,
                     "NYSE TRIN at its own 95th percentile as breadth panic, "
                     "faded (S012; Simon-Wiggins 2001, grade A-1). Against: "
                     "Brown-Cliff 2004, sentiment does not predict at short "
@@ -1355,7 +1355,10 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     # ever earns a legitimate retry.
     _retries = hdx.retry_trials(discipline) if discipline is not None else 0
     # F04 / CL-11 (4): the library's earlier looks at this (family,
-    # instrument) count toward the bar; zero wherever it never looked.
+    # instrument), zero wherever it never looked. CORRECTED 2026-10-13: this
+    # moves g2's count, and g2 is a RANKING score that gates nothing since
+    # addendum 621 -- so the earlier looks reach no gate yet. Which gate
+    # must count them is logged through the door (CL-219).
     eff_n = (max(clustered.effective_trials, 2) + _retries
              + f04_prior_looks(family, inst_key))
     ms = sum(dev_sh) / len(dev_sh)

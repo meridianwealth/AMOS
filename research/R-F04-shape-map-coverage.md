@@ -157,3 +157,47 @@ priced exactly this.
 * Volume for ETFs held in the frozen CSV is never read, because own volume comes from OHLCV companions.
 * 4 of the 6 new families wait on feeds with no producer, logged through the door. Until a producer exists they
   are admitted and park.
+
+## 8. The provisional readings, break-tested after the fold (2026-10-13, same day)
+
+Hussain asked whether R-F04-1..7 had been researched and break-tested before they were applied. Four had not:
+R-F04-2, R-F04-3, R-F04-5 and R-F04-7, plus the VRP threshold inside R-F04-6. They were then pre-registered
+(`artifacts/f04_provisional_2026-10-13/preregistration.md`, sha1 `416d9f8b…`) and run as
+`scripts/mc_f04_provisional.py`: GREEN 5 of 5 on seeds 20261013 and 43, 4 of 4 plants RED. Measured on our own
+cached series:
+
+* **B1 (R-F04-2, -3), on real positions:**
+  - lead_lag CONFIRMED momentum: phi 0.177 against reversal −0.279, 15 instruments.
+  - aux_trend CONFIRMED momentum: phi 0.172, one instrument.
+  - volume_spike, vrp_timing and low_vol_rank read DISTINCT from every capped theme (phi ≤ 0.15), so none is a
+    disguised variant escaping the cap.
+  - **aux_extreme was CONTRADICTED.** Its positions correlate with no reversal anchor (0.007), and it enters
+    after the instrument's own 20-bar rise 361 times against 277 (p 0.001). It is a market-state read like the
+    VRP. It moved to `threshold` / regime-fragility, as that theme's second first-pass variant. A disguised
+    momentum family planted under its own theme reads ESCAPES THE CAP.
+* **B2 (R-F04-5), simulated:**
+  - **The pre-registered world was wrong about the live judge.** It assumed a bar that rises with the variants
+    spawned. No live gate does that: g2 gates nothing since addendum 621, and KC4's model set is the family's own
+    grid. That is a fact about the code, recorded independently of the result.
+  - In that pre-registered world, letting all eight variants keep re-asking dominates: power 0.45 against
+    0.155, FWER 0.040 against 0.045.
+  - In the live judge's world, the same rule keeps the shipped cap. Eight variants raise the family-wise false
+    pass from 0.096 to 0.303.
+  - **So the cap is the only cross-rule control the estate has.** The better policy waits on a gate that counts
+    looks across rules. Logged as CL-219, cluster F08 (CL-77's phase BHY, built and unwired).
+* **B3 (the VRP threshold), on the real regressor with synthetic outcomes:**
+  - The median stays. Above-zero and the top tercile beat it nowhere.
+  - At BTZ's effect size the loop's screen detects VRP 9% of the time, a measured weakness of the screen and
+    not of the threshold.
+  - The re-implementation matches the shipped rule on 100% of bars.
+* **B4 (R-F04-7), a static audit:** no production path selects over a grid. The only selections are in two
+  research scripts, `scripts/plant_buckets.py` (a pooled fit) and `scripts/plant_strategies.py` (a planted
+  leak). A first draft of the classifier matched words, read `best_case_bps` as an argmax, and was replaced by
+  a structural check.
+* **A correction to §5 and to addendum 694:** the library's earlier looks enter `effective_trials`, and that
+  count feeds g2 alone. **They reach no gate**, CL-219.
+
+**Agreement:** the data agree with five of the six shapes and themes. They disagree with aux_extreme's, and the
+data win. The simulation agrees with the shipped cap under the judge that runs, and with the ruling's literal
+"first pass" under a judge that counts. The difference is a missing gate, now on the record, not a choice
+between readings.

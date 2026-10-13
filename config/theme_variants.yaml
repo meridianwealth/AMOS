@@ -31,13 +31,18 @@ first_pass:
   seasonality: [seasonality]
   low_risk: [low_vol_rank]
   liquidity: [volume_spike]
-  regime_fragility: [vrp_timing]
+  regime_fragility: [vrp_timing, aux_extreme]
 
 # A variant BEYOND the cap, each by its own dated ruling naming what it tests.
 # CL-11 (ruled 2026-10-12, ledger addendum 665, "yes") admitted the four
 # non-price families "each tried only where its mechanism applies and its data
 # exists"; its break test (P4) counted these looks. That ruling is dated and
 # names what each tests, which is what R3 asks of a third variant.
+# aux_extreme LEFT the admissions 2026-10-13: the pre-registered break test
+# (scripts/mc_f04_provisional.py B1) found it is not a reversal variant -- it
+# enters after rises (361 vs 277, p 0.001) and its positions correlate with no
+# reversal anchor -- so it is regime_fragility's second first-pass variant,
+# still CL-11's admitted family and still scoped by family_scope.
 admissions:
   - family: aux_trend
     theme: momentum
@@ -49,8 +54,3 @@ admissions:
     ruled: "2026-10-12"
     ruling: "CL-11, ledger addendum 665 dated note (rulings sitting)"
     tests: "a crypto follower entered after Bitcoin, its plausible leader, has moved (S147)"
-  - family: aux_extreme
-    theme: short_term_reversal
-    ruled: "2026-10-12"
-    ruling: "CL-11, ledger addendum 665 dated note (rulings sitting)"
-    tests: "a US-listed equity bought at a NYSE breadth (TRIN) panic extreme (S012)"
