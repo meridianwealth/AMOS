@@ -1,0 +1,2910 @@
+{
+ "series": 1877,
+ "records_absent": 0,
+ "record_verdicts": {
+  "ALREADY_ADJUSTED": 47,
+  "APPLIED": 200,
+  "DISAGREES": 87,
+  "NOT_CONSULTED (.US daily: the vendor's adjusted close)": 1081,
+  "NOT_THE_RATIO": 8,
+  "OUTSIDE_SPAN": 2029,
+  "UNDISCRIMINATED": 66
+ },
+ "by_interval": {
+  "15m": {
+   "series": 524,
+   "adjusted": 88
+  },
+  "1d": {
+   "series": 826,
+   "adjusted": 2
+  },
+  "1h": {
+   "series": 527,
+   "adjusted": 89
+  }
+ },
+ "adjusted_series": 179,
+ "adjusted": [
+  {
+   "symbol": "1177.HK",
+   "interval": "1d",
+   "applied": [
+    {
+     "date": "2005-05-06",
+     "ratio": 1.500002,
+     "verdict": "APPLIED",
+     "bar": "2005-05-06",
+     "by": "noise",
+     "residual": 0.0355,
+     "z": 11.38
+    },
+    {
+     "date": "2015-11-13",
+     "ratio": 1.500002,
+     "verdict": "APPLIED",
+     "bar": "2015-11-13",
+     "by": "noise",
+     "residual": 0.0039,
+     "z": 19.5
+    },
+    {
+     "date": "2018-06-04",
+     "ratio": 1.500002,
+     "verdict": "APPLIED",
+     "bar": "2018-06-04",
+     "by": "noise",
+     "residual": 0.016,
+     "z": 16.3
+    },
+    {
+     "date": "2020-07-20",
+     "ratio": 1.500002,
+     "verdict": "APPLIED",
+     "bar": "2020-07-20",
+     "by": "noise",
+     "residual": 0.0033,
+     "z": 22.87
+    }
+   ]
+  },
+  {
+   "symbol": "ANET.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2021-11-18",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2021-11-18 14:30",
+     "by": "witness",
+     "residual": 0.0147,
+     "z": null
+    },
+    {
+     "date": "2024-12-04",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2024-12-04 14:40",
+     "by": "witness",
+     "residual": 0.0307,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ANET.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2021-11-18",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2021-11-18 14:30",
+     "by": "witness",
+     "residual": 0.01,
+     "z": null
+    },
+    {
+     "date": "2024-12-04",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2024-12-04 14:30",
+     "by": "witness",
+     "residual": 0.0321,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ASCCY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-07-09",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2024-07-09 17:05",
+     "by": "witness",
+     "residual": 0.0061,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ASCCY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-07-09",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2024-07-09 13:30",
+     "by": "witness",
+     "residual": 0.0199,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ATEYY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2023-10-11",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2023-10-11 13:30",
+     "by": "witness",
+     "residual": 0.0394,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ATEYY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2023-10-11",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2023-10-11 13:30",
+     "by": "witness",
+     "residual": 0.0294,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ATLCY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2022-05-23",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2022-05-23 14:35",
+     "by": "witness",
+     "residual": 0.0541,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ATLCY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2022-05-23",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2022-05-23 13:30",
+     "by": "witness",
+     "residual": 0.0885,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ATLKY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2022-05-23",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2022-05-23 13:35",
+     "by": "witness",
+     "residual": 0.0385,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ATLKY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2022-05-23",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2022-05-23 13:30",
+     "by": "witness",
+     "residual": 0.0301,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "AVGO.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-07-15",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2024-07-15 13:30",
+     "by": "witness",
+     "residual": 0.0119,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "AVGO.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-07-15",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2024-07-15 13:30",
+     "by": "witness",
+     "residual": 0.0053,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "AZN.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2026-02-02",
+     "ratio": 0.5,
+     "verdict": "APPLIED",
+     "bar": "2026-02-02 18:55",
+     "by": "witness",
+     "residual": 0.0223,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "AZN.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2026-02-02",
+     "ratio": 0.5,
+     "verdict": "APPLIED",
+     "bar": "2026-02-02 14:30",
+     "by": "witness",
+     "residual": 0.0269,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "BDX.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2026-02-10",
+     "ratio": 1.272,
+     "verdict": "APPLIED",
+     "bar": "2026-02-10 14:35",
+     "by": "witness",
+     "residual": 0.0308,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "BDX.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2026-02-10",
+     "ratio": 1.272,
+     "verdict": "APPLIED",
+     "bar": "2026-02-10 14:30",
+     "by": "witness",
+     "residual": 0.04,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "BKNG.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2026-04-06",
+     "ratio": 25.0,
+     "verdict": "APPLIED",
+     "bar": "2026-04-06 13:30",
+     "by": "witness",
+     "residual": 0.0099,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "BKNG.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2026-04-06",
+     "ratio": 25.0,
+     "verdict": "APPLIED",
+     "bar": "2026-04-06 13:30",
+     "by": "witness",
+     "residual": 0.0233,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "BRDCY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2026-01-08",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2026-01-08 14:45",
+     "by": "witness",
+     "residual": 0.0188,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "BRDCY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2026-01-08",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2026-01-08 14:30",
+     "by": "witness",
+     "residual": 0.0179,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "BYDDY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2025-07-30",
+     "ratio": 6.0,
+     "verdict": "APPLIED",
+     "bar": "2025-07-30 13:40",
+     "by": "witness",
+     "residual": 0.0437,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "BYDDY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2025-07-30",
+     "ratio": 6.0,
+     "verdict": "APPLIED",
+     "bar": "2025-07-30 13:30",
+     "by": "witness",
+     "residual": 0.0404,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "CNQ.TO",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-06-11",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-06-11 13:30",
+     "by": "noise",
+     "residual": 0.0061,
+     "z": 95.72
+    }
+   ]
+  },
+  {
+   "symbol": "COO.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-02-20",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2024-02-20 14:40",
+     "by": "witness",
+     "residual": 0.0107,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "COO.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-02-20",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2024-02-20 14:30",
+     "by": "witness",
+     "residual": 0.0124,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "CPRT.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2022-11-04",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2022-11-04 13:30",
+     "by": "witness",
+     "residual": 0.0072,
+     "z": null
+    },
+    {
+     "date": "2023-08-22",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2023-08-22 13:35",
+     "by": "witness",
+     "residual": 0.0042,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "CPRT.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2022-11-04",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2022-11-04 13:30",
+     "by": "witness",
+     "residual": 0.0209,
+     "z": null
+    },
+    {
+     "date": "2023-08-22",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2023-08-22 13:30",
+     "by": "witness",
+     "residual": 0.0064,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "CP.TO",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2021-05-14",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2021-05-14 13:30",
+     "by": "noise",
+     "residual": 0.0004,
+     "z": 238.83
+    }
+   ]
+  },
+  {
+   "symbol": "CP.TO",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2021-05-14",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2021-05-14 13:30",
+     "by": "noise",
+     "residual": 0.0041,
+     "z": 215.9
+    }
+   ]
+  },
+  {
+   "symbol": "CRWD.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2026-07-02",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2026-07-02 13:40",
+     "by": "witness",
+     "residual": 0.0054,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "CRWD.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2026-07-02",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2026-07-02 13:30",
+     "by": "witness",
+     "residual": 0.0216,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "CSGP.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2021-06-28",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2021-06-28 13:40",
+     "by": "witness",
+     "residual": 0.0134,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "CSGP.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2021-06-28",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2021-06-28 13:30",
+     "by": "witness",
+     "residual": 0.0227,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "CSLLY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2026-03-02",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2026-03-02 16:40",
+     "by": "witness",
+     "residual": 0.0131,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "CSLLY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2026-03-02",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2026-03-02 14:30",
+     "by": "witness",
+     "residual": 0.0057,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "CSX.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2021-06-29",
+     "ratio": 3.000003,
+     "verdict": "APPLIED",
+     "bar": "2021-06-29 13:40",
+     "by": "witness",
+     "residual": 0.0029,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "CSX.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2021-06-29",
+     "ratio": 3.000003,
+     "verdict": "APPLIED",
+     "bar": "2021-06-29 13:30",
+     "by": "witness",
+     "residual": 0.0008,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "CTAS.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-09-12",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2024-09-12 13:35",
+     "by": "witness",
+     "residual": 0.0012,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "CTAS.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-09-12",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2024-09-12 13:30",
+     "by": "witness",
+     "residual": 0.008,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "CTVA.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2026-10-01",
+     "ratio": 6.665,
+     "verdict": "APPLIED",
+     "bar": "2026-10-01 13:35",
+     "by": "witness",
+     "residual": 0.1565,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "CTVA.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2026-10-01",
+     "ratio": 6.665,
+     "verdict": "APPLIED",
+     "bar": "2026-10-01 13:30",
+     "by": "witness",
+     "residual": 0.0515,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DASTY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2021-07-15",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2021-07-15 13:30",
+     "by": "witness",
+     "residual": 0.0302,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DASTY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2021-07-15",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2021-07-15 13:30",
+     "by": "witness",
+     "residual": 0.0172,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DD.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2025-11-03",
+     "ratio": 2.39,
+     "verdict": "APPLIED",
+     "bar": "2025-11-03 14:35",
+     "by": "witness",
+     "residual": 0.0044,
+     "z": null
+    },
+    {
+     "date": "2026-06-24",
+     "ratio": 0.333333,
+     "verdict": "APPLIED",
+     "bar": "2026-06-24 13:40",
+     "by": "witness",
+     "residual": 0.0219,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DD.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2025-11-03",
+     "ratio": 2.39,
+     "verdict": "APPLIED",
+     "bar": "2025-11-03 14:30",
+     "by": "witness",
+     "residual": 0.0074,
+     "z": null
+    },
+    {
+     "date": "2026-06-24",
+     "ratio": 0.333333,
+     "verdict": "APPLIED",
+     "bar": "2026-06-24 13:30",
+     "by": "witness",
+     "residual": 0.0024,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DECK.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-09-17",
+     "ratio": 6.0,
+     "verdict": "APPLIED",
+     "bar": "2024-09-17 13:35",
+     "by": "witness",
+     "residual": 0.0106,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DECK.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-09-17",
+     "ratio": 6.0,
+     "verdict": "APPLIED",
+     "bar": "2024-09-17 13:30",
+     "by": "witness",
+     "residual": 0.0024,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DHR.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2023-10-02",
+     "ratio": 1.128,
+     "verdict": "APPLIED",
+     "bar": "2023-10-02 13:35",
+     "by": "witness",
+     "residual": 0.0094,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DHR.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2023-10-02",
+     "ratio": 1.128,
+     "verdict": "APPLIED",
+     "bar": "2023-10-02 13:30",
+     "by": "witness",
+     "residual": 0.0379,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DIFTY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2025-10-02",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2025-10-02 13:30",
+     "by": "witness",
+     "residual": 0.1563,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DIFTY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2025-10-02",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2025-10-02 13:30",
+     "by": "witness",
+     "residual": 0.1055,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DNPLY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-10-02",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-10-02 16:00",
+     "by": "witness",
+     "residual": 0.0139,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DNPLY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-10-02",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-10-02 13:30",
+     "by": "witness",
+     "residual": 0.0145,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DNZOY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2023-10-03",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2023-10-03 13:30",
+     "by": "witness",
+     "residual": 0.0059,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DNZOY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2023-10-03",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2023-10-03 13:30",
+     "by": "witness",
+     "residual": 0.0259,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DQJCY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2025-10-02",
+     "ratio": 2.499,
+     "verdict": "APPLIED",
+     "bar": "2025-10-02 18:00",
+     "by": "witness",
+     "residual": 0.0261,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DQJCY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2025-10-02",
+     "ratio": 2.499,
+     "verdict": "APPLIED",
+     "bar": "2025-10-02 13:30",
+     "by": "witness",
+     "residual": 0.0285,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DSCSY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2023-04-04",
+     "ratio": 6.0,
+     "verdict": "APPLIED",
+     "bar": "2023-04-04 13:45",
+     "by": "witness",
+     "residual": 0.008,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DSCSY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2023-04-04",
+     "ratio": 6.0,
+     "verdict": "APPLIED",
+     "bar": "2023-04-04 13:30",
+     "by": "witness",
+     "residual": 0.008,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DXCM.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2022-06-13",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2022-06-13 13:35",
+     "by": "witness",
+     "residual": 0.0368,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "DXCM.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2022-06-13",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2022-06-13 13:30",
+     "by": "witness",
+     "residual": 0.0485,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "EDU.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2021-03-12",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2021-03-12 14:30",
+     "by": "witness",
+     "residual": 0.0396,
+     "z": null
+    },
+    {
+     "date": "2022-04-08",
+     "ratio": 0.1,
+     "verdict": "APPLIED",
+     "bar": "2022-04-08 13:40",
+     "by": "witness",
+     "residual": 0.0535,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "EDU.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2021-03-12",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2021-03-12 14:30",
+     "by": "witness",
+     "residual": 0.0599,
+     "z": null
+    },
+    {
+     "date": "2022-04-08",
+     "ratio": 0.1,
+     "verdict": "APPLIED",
+     "bar": "2022-04-08 13:30",
+     "by": "witness",
+     "residual": 0.0473,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "FAST.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2025-05-22",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2025-05-22 13:30",
+     "by": "witness",
+     "residual": 0.0022,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "FAST.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2025-05-22",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2025-05-22 13:30",
+     "by": "witness",
+     "residual": 0.0047,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "FJTSY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-04-02",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-04-02 13:30",
+     "by": "witness",
+     "residual": 0.0037,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "FJTSY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-04-02",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-04-02 13:30",
+     "by": "witness",
+     "residual": 0.0114,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "FLEX.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-01-03",
+     "ratio": 1.327,
+     "verdict": "APPLIED",
+     "bar": "2024-01-03 14:30",
+     "by": "witness",
+     "residual": 0.0055,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "FLEX.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-01-03",
+     "ratio": 1.327,
+     "verdict": "APPLIED",
+     "bar": "2024-01-03 14:30",
+     "by": "witness",
+     "residual": 0.0377,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "FRCOY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2023-03-09",
+     "ratio": 3.0,
+     "verdict": "APPLIED",
+     "bar": "2023-03-09 15:20",
+     "by": "witness",
+     "residual": 0.0239,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "FRCOY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2023-03-09",
+     "ratio": 3.0,
+     "verdict": "APPLIED",
+     "bar": "2023-03-09 14:30",
+     "by": "witness",
+     "residual": 0.0088,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "FTNT.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2022-06-23",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2022-06-23 13:35",
+     "by": "witness",
+     "residual": 0.0059,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "FTNT.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2022-06-23",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2022-06-23 13:30",
+     "by": "witness",
+     "residual": 0.0171,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "FUJIY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-04-02",
+     "ratio": 6.0,
+     "verdict": "APPLIED",
+     "bar": "2024-04-02 13:40",
+     "by": "witness",
+     "residual": 0.026,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "FUJIY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-04-02",
+     "ratio": 6.0,
+     "verdict": "APPLIED",
+     "bar": "2024-04-02 13:30",
+     "by": "witness",
+     "residual": 0.0021,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "GOOGL.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2022-07-18",
+     "ratio": 20.0,
+     "verdict": "APPLIED",
+     "bar": "2022-07-18 13:30",
+     "by": "witness",
+     "residual": 0.0082,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "GOOGL.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2022-07-18",
+     "ratio": 20.0,
+     "verdict": "APPLIED",
+     "bar": "2022-07-18 13:30",
+     "by": "witness",
+     "residual": 0.0018,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "GOOG.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2022-07-18",
+     "ratio": 20.0,
+     "verdict": "APPLIED",
+     "bar": "2022-07-18 13:35",
+     "by": "witness",
+     "residual": 0.0007,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "GOOG.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2022-07-18",
+     "ratio": 20.0,
+     "verdict": "APPLIED",
+     "bar": "2022-07-18 13:30",
+     "by": "witness",
+     "residual": 0.0011,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "HSBA.LSE",
+   "interval": "1d",
+   "applied": [
+    {
+     "date": "1999-07-05",
+     "ratio": 3.0,
+     "verdict": "APPLIED",
+     "bar": "1999-07-05",
+     "by": "noise",
+     "residual": 0.0197,
+     "z": 62.59
+    }
+   ]
+  },
+  {
+   "symbol": "HTHIY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-07-10",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2024-07-10 13:35",
+     "by": "witness",
+     "residual": 0.005,
+     "z": null
+    },
+    {
+     "date": "2025-02-19",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2025-02-19 14:40",
+     "by": "witness",
+     "residual": 0.0047,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "HTHIY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-07-10",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2024-07-10 13:30",
+     "by": "witness",
+     "residual": 0.0108,
+     "z": null
+    },
+    {
+     "date": "2025-02-19",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2025-02-19 14:30",
+     "by": "witness",
+     "residual": 0.0026,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "HXGBY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2021-05-28",
+     "ratio": 7.0,
+     "verdict": "APPLIED",
+     "bar": "2021-05-28 13:50",
+     "by": "witness",
+     "residual": 0.001,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "HXGBY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2021-05-28",
+     "ratio": 7.0,
+     "verdict": "APPLIED",
+     "bar": "2021-05-28 13:30",
+     "by": "witness",
+     "residual": 0.0016,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "IAU.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2021-05-24",
+     "ratio": 0.5,
+     "verdict": "APPLIED",
+     "bar": "2021-05-24 13:35",
+     "by": "witness",
+     "residual": 0.0028,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "IAU.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2021-05-24",
+     "ratio": 0.5,
+     "verdict": "APPLIED",
+     "bar": "2021-05-24 13:30",
+     "by": "witness",
+     "residual": 0.0011,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "IDEXY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2025-06-25",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2025-06-25 13:30",
+     "by": "witness",
+     "residual": 0.0148,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "IDEXY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2025-06-25",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2025-06-25 13:30",
+     "by": "witness",
+     "residual": 0.0148,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ISRG.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2021-10-05",
+     "ratio": 3.0,
+     "verdict": "APPLIED",
+     "bar": "2021-10-05 13:40",
+     "by": "witness",
+     "residual": 0.0042,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ISRG.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2021-10-05",
+     "ratio": 3.0,
+     "verdict": "APPLIED",
+     "bar": "2021-10-05 13:30",
+     "by": "witness",
+     "residual": 0.024,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "KLAC.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2026-06-12",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2026-06-12 13:40",
+     "by": "witness",
+     "residual": 0.0019,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "KLAC.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2026-06-12",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2026-06-12 13:30",
+     "by": "witness",
+     "residual": 0.0234,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "LH.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2023-07-03",
+     "ratio": 1.164,
+     "verdict": "APPLIED",
+     "bar": "2023-07-03 13:30",
+     "by": "witness",
+     "residual": 0.0,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "LH.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2023-07-03",
+     "ratio": 1.164,
+     "verdict": "APPLIED",
+     "bar": "2023-07-03 13:30",
+     "by": "witness",
+     "residual": 0.0115,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "LRCX.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-10-03",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2024-10-03 13:30",
+     "by": "witness",
+     "residual": 0.0026,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "LRCX.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-10-03",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2024-10-03 13:30",
+     "by": "witness",
+     "residual": 0.0022,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "MCHP.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2021-10-13",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2021-10-13 13:30",
+     "by": "witness",
+     "residual": 0.0107,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "MCHP.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2021-10-13",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2021-10-13 13:30",
+     "by": "witness",
+     "residual": 0.0102,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "MKC.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2020-12-01",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2020-12-01 14:30",
+     "by": "witness",
+     "residual": 0.0173,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "MKC.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2020-12-01",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2020-12-01 14:30",
+     "by": "witness",
+     "residual": 0.0027,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "MMM.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-04-01",
+     "ratio": 1.196,
+     "verdict": "APPLIED",
+     "bar": "2024-04-01 13:40",
+     "by": "witness",
+     "residual": 0.0024,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "MMM.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-04-01",
+     "ratio": 1.196,
+     "verdict": "APPLIED",
+     "bar": "2024-04-01 13:30",
+     "by": "witness",
+     "residual": 0.0243,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "MNST.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2023-03-28",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2023-03-28 13:30",
+     "by": "witness",
+     "residual": 0.0027,
+     "z": null
+    },
+    {
+     "date": "2026-08-11",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2026-08-11 13:40",
+     "by": "witness",
+     "residual": 0.0014,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "MNST.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2023-03-28",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2023-03-28 13:30",
+     "by": "witness",
+     "residual": 0.0001,
+     "z": null
+    },
+    {
+     "date": "2026-08-11",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2026-08-11 13:30",
+     "by": "witness",
+     "residual": 0.0018,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "MRAAY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2023-10-03",
+     "ratio": 1.5,
+     "verdict": "APPLIED",
+     "bar": "2023-10-03 13:50",
+     "by": "witness",
+     "residual": 0.0137,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "MRAAY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2023-10-03",
+     "ratio": 1.5,
+     "verdict": "APPLIED",
+     "bar": "2023-10-03 13:30",
+     "by": "witness",
+     "residual": 0.0154,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "NDEKY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-10-02",
+     "ratio": 2.499,
+     "verdict": "APPLIED",
+     "bar": "2024-10-02 13:40",
+     "by": "witness",
+     "residual": 0.0332,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "NDEKY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-10-02",
+     "ratio": 2.499,
+     "verdict": "APPLIED",
+     "bar": "2024-10-02 13:30",
+     "by": "witness",
+     "residual": 0.016,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "NJDCY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-10-09",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-10-09 13:45",
+     "by": "witness",
+     "residual": 0.0238,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "NJDCY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-10-09",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-10-09 13:30",
+     "by": "witness",
+     "residual": 0.0238,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "NOVO-B.CO",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2023-09-13",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2023-09-13 07:00",
+     "by": "noise",
+     "residual": 0.0038,
+     "z": 65.13
+    }
+   ]
+  },
+  {
+   "symbol": "NOVO-B.CO",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2023-09-13",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2023-09-13 07:00",
+     "by": "noise",
+     "residual": 0.0016,
+     "z": 57.66
+    }
+   ]
+  },
+  {
+   "symbol": "NOW.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2025-12-18",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2025-12-18 14:30",
+     "by": "witness",
+     "residual": 0.0084,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "NOW.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2025-12-18",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2025-12-18 14:30",
+     "by": "witness",
+     "residual": 0.0206,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "NTDOY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2022-10-04",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2022-10-04 13:40",
+     "by": "witness",
+     "residual": 0.0353,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "NTDOY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2022-10-04",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2022-10-04 13:30",
+     "by": "witness",
+     "residual": 0.0391,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "NVDA.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2021-07-20",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2021-07-20 13:40",
+     "by": "witness",
+     "residual": 0.0202,
+     "z": null
+    },
+    {
+     "date": "2024-06-10",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2024-06-10 13:40",
+     "by": "witness",
+     "residual": 0.013,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "NVDA.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2021-07-20",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2021-07-20 13:30",
+     "by": "witness",
+     "residual": 0.0181,
+     "z": null
+    },
+    {
+     "date": "2024-06-10",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2024-06-10 13:30",
+     "by": "witness",
+     "residual": 0.008,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "NVO.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2023-09-20",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2023-09-20 13:40",
+     "by": "witness",
+     "residual": 0.0171,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "NVO.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2023-09-20",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2023-09-20 13:30",
+     "by": "witness",
+     "residual": 0.0275,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ODFL.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-03-28",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-03-28 13:40",
+     "by": "witness",
+     "residual": 0.0044,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ODFL.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-03-28",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-03-28 13:30",
+     "by": "witness",
+     "residual": 0.0039,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ORLY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2025-06-10",
+     "ratio": 15.0,
+     "verdict": "APPLIED",
+     "bar": "2025-06-10 13:40",
+     "by": "witness",
+     "residual": 0.0073,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ORLY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2025-06-10",
+     "ratio": 15.0,
+     "verdict": "APPLIED",
+     "bar": "2025-06-10 13:30",
+     "by": "witness",
+     "residual": 0.0021,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "PALL.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2026-05-18",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2026-05-18 13:30",
+     "by": "witness",
+     "residual": 0.0069,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "PALL.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2026-05-18",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2026-05-18 13:30",
+     "by": "witness",
+     "residual": 0.008,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "PANW.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2022-09-14",
+     "ratio": 3.0,
+     "verdict": "APPLIED",
+     "bar": "2022-09-14 13:30",
+     "by": "witness",
+     "residual": 0.0176,
+     "z": null
+    },
+    {
+     "date": "2024-12-16",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-12-16 14:40",
+     "by": "witness",
+     "residual": 0.0049,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "PANW.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2022-09-14",
+     "ratio": 3.0,
+     "verdict": "APPLIED",
+     "bar": "2022-09-14 13:30",
+     "by": "witness",
+     "residual": 0.0136,
+     "z": null
+    },
+    {
+     "date": "2024-12-16",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-12-16 14:30",
+     "by": "witness",
+     "residual": 0.0072,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "PPLT.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2026-05-18",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2026-05-18 13:35",
+     "by": "witness",
+     "residual": 0.0007,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "PPLT.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2026-05-18",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2026-05-18 13:30",
+     "by": "witness",
+     "residual": 0.003,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "RDY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-11-05",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2024-11-05 14:30",
+     "by": "witness",
+     "residual": 0.0256,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "RDY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-11-05",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2024-11-05 14:30",
+     "by": "witness",
+     "residual": 0.0086,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ROL.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2020-12-11",
+     "ratio": 1.5,
+     "verdict": "APPLIED",
+     "bar": "2020-12-11 14:40",
+     "by": "witness",
+     "residual": 0.012,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "ROL.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2020-12-11",
+     "ratio": 1.5,
+     "verdict": "APPLIED",
+     "bar": "2020-12-11 14:30",
+     "by": "witness",
+     "residual": 0.0243,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "RYAAY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-09-30",
+     "ratio": 2.5,
+     "verdict": "APPLIED",
+     "bar": "2024-09-30 13:30",
+     "by": "witness",
+     "residual": 0.0064,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "RYAAY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-09-30",
+     "ratio": 2.5,
+     "verdict": "APPLIED",
+     "bar": "2024-09-30 13:30",
+     "by": "witness",
+     "residual": 0.0034,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SGIOY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-10-02",
+     "ratio": 1.5,
+     "verdict": "APPLIED",
+     "bar": "2024-10-02 18:35",
+     "by": "witness",
+     "residual": 0.0112,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SGIOY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-10-02",
+     "ratio": 1.5,
+     "verdict": "APPLIED",
+     "bar": "2024-10-02 15:30",
+     "by": "witness",
+     "residual": 0.0097,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SGSOY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2023-04-19",
+     "ratio": 2.499,
+     "verdict": "APPLIED",
+     "bar": "2023-04-19 13:45",
+     "by": "witness",
+     "residual": 0.0188,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SGSOY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2023-04-19",
+     "ratio": 2.499,
+     "verdict": "APPLIED",
+     "bar": "2023-04-19 13:30",
+     "by": "witness",
+     "residual": 0.0158,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SHECY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2023-04-05",
+     "ratio": 2.499,
+     "verdict": "APPLIED",
+     "bar": "2023-04-05 13:45",
+     "by": "witness",
+     "residual": 0.0236,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SHECY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2023-04-05",
+     "ratio": 2.499,
+     "verdict": "APPLIED",
+     "bar": "2023-04-05 13:30",
+     "by": "witness",
+     "residual": 0.0171,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SHW.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2021-04-01",
+     "ratio": 3.000003,
+     "verdict": "APPLIED",
+     "bar": "2021-04-01 13:40",
+     "by": "witness",
+     "residual": 0.0004,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SHW.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2021-04-01",
+     "ratio": 3.000003,
+     "verdict": "APPLIED",
+     "bar": "2021-04-01 13:30",
+     "by": "witness",
+     "residual": 0.0032,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SMERY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2026-06-23",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2026-06-23 13:35",
+     "by": "witness",
+     "residual": 0.0692,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SMERY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2026-06-23",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2026-06-22 20:00",
+     "by": "witness",
+     "residual": 0.0023,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SONY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-10-09",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2024-10-09 13:35",
+     "by": "witness",
+     "residual": 0.006,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SONY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-10-09",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2024-10-09 13:30",
+     "by": "witness",
+     "residual": 0.0062,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SSMXY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-04-02",
+     "ratio": 1.5,
+     "verdict": "APPLIED",
+     "bar": "2024-04-02 13:45",
+     "by": "witness",
+     "residual": 0.0239,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SSMXY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-04-02",
+     "ratio": 1.5,
+     "verdict": "APPLIED",
+     "bar": "2024-04-02 13:30",
+     "by": "witness",
+     "residual": 0.0067,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SZKMY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-04-02",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2024-04-02 13:30",
+     "by": "witness",
+     "residual": 0.0332,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "SZKMY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-04-02",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2024-04-02 13:30",
+     "by": "witness",
+     "residual": 0.0313,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "TECH.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2022-11-30",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2022-11-30 14:30",
+     "by": "witness",
+     "residual": 0.0139,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "TECH.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2022-11-30",
+     "ratio": 4.0,
+     "verdict": "APPLIED",
+     "bar": "2022-11-30 14:30",
+     "by": "witness",
+     "residual": 0.0039,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "TPL.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-03-27",
+     "ratio": 3.0,
+     "verdict": "APPLIED",
+     "bar": "2024-03-27 13:40",
+     "by": "witness",
+     "residual": 0.0005,
+     "z": null
+    },
+    {
+     "date": "2025-12-23",
+     "ratio": 3.0,
+     "verdict": "APPLIED",
+     "bar": "2025-12-23 14:30",
+     "by": "witness",
+     "residual": 0.019,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "TPL.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-03-27",
+     "ratio": 3.0,
+     "verdict": "APPLIED",
+     "bar": "2024-03-27 13:30",
+     "by": "witness",
+     "residual": 0.0359,
+     "z": null
+    },
+    {
+     "date": "2025-12-23",
+     "ratio": 3.0,
+     "verdict": "APPLIED",
+     "bar": "2025-12-23 14:30",
+     "by": "witness",
+     "residual": 0.0024,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "TRUMY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-04-09",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-04-09 14:50",
+     "by": "witness",
+     "residual": 0.0117,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "TRUMY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-04-09",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-04-09 13:30",
+     "by": "witness",
+     "residual": 0.0361,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "TSCO.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-12-20",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2024-12-20 14:30",
+     "by": "witness",
+     "residual": 0.0137,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "TSCO.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-12-20",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2024-12-20 14:30",
+     "by": "witness",
+     "residual": 0.0099,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "TSLA.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2022-08-25",
+     "ratio": 3.0,
+     "verdict": "APPLIED",
+     "bar": "2022-08-25 13:40",
+     "by": "witness",
+     "residual": 0.0105,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "TSLA.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2022-08-25",
+     "ratio": 3.0,
+     "verdict": "APPLIED",
+     "bar": "2022-08-25 13:30",
+     "by": "witness",
+     "residual": 0.0013,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "TTD.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2021-06-17",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2021-06-17 13:35",
+     "by": "witness",
+     "residual": 0.0158,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "TTD.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2021-06-17",
+     "ratio": 10.0,
+     "verdict": "APPLIED",
+     "bar": "2021-06-17 13:30",
+     "by": "witness",
+     "residual": 0.046,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "UL.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2025-12-09",
+     "ratio": 0.888889,
+     "verdict": "APPLIED",
+     "bar": "2025-12-09 14:30",
+     "by": "witness",
+     "residual": 0.0206,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "UL.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2025-12-09",
+     "ratio": 0.888889,
+     "verdict": "APPLIED",
+     "bar": "2025-12-09 14:30",
+     "by": "witness",
+     "residual": 0.0375,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "UNG.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-01-24",
+     "ratio": 0.25,
+     "verdict": "APPLIED",
+     "bar": "2024-01-24 14:30",
+     "by": "witness",
+     "residual": 0.0262,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "UNG.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-01-24",
+     "ratio": 0.25,
+     "verdict": "APPLIED",
+     "bar": "2024-01-24 14:30",
+     "by": "witness",
+     "residual": 0.025,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "UNICY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-12-31",
+     "ratio": 1.2,
+     "verdict": "APPLIED",
+     "bar": "2024-12-31 15:20",
+     "by": "witness",
+     "residual": 0.0029,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "UNICY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-12-31",
+     "ratio": 1.2,
+     "verdict": "APPLIED",
+     "bar": "2024-12-31 14:30",
+     "by": "witness",
+     "residual": 0.0029,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "VWDRY.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2021-05-07",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2021-05-07 13:40",
+     "by": "witness",
+     "residual": 0.0287,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "VWDRY.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2021-05-07",
+     "ratio": 5.0,
+     "verdict": "APPLIED",
+     "bar": "2021-05-07 13:30",
+     "by": "witness",
+     "residual": 0.0493,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "WEAT.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2025-11-25",
+     "ratio": 0.2,
+     "verdict": "APPLIED",
+     "bar": "2025-11-25 14:40",
+     "by": "witness",
+     "residual": 0.0029,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "WEAT.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2025-11-25",
+     "ratio": 0.2,
+     "verdict": "APPLIED",
+     "bar": "2025-11-25 14:30",
+     "by": "witness",
+     "residual": 0.0014,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "WIT.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-12-11",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-12-11 14:30",
+     "by": "witness",
+     "residual": 0.0239,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "WIT.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-12-11",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-12-11 14:30",
+     "by": "witness",
+     "residual": 0.0164,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "WSM.US",
+   "interval": "15m",
+   "applied": [
+    {
+     "date": "2024-07-09",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-07-09 13:30",
+     "by": "witness",
+     "residual": 0.0038,
+     "z": null
+    }
+   ]
+  },
+  {
+   "symbol": "WSM.US",
+   "interval": "1h",
+   "applied": [
+    {
+     "date": "2024-07-09",
+     "ratio": 2.0,
+     "verdict": "APPLIED",
+     "bar": "2024-07-09 13:30",
+     "by": "witness",
+     "residual": 0.0032,
+     "z": null
+    }
+   ]
+  }
+ ],
+ "basis": "F70 split adjustment: the ruled CL-40 match (+-3 bars, 25%), the likeliest bar in its own noise, then the adjusted-daily witness (dominant bar, >= 8 sd) or the noise rule (>= 8 sd, >= log 1.5, residual <= 2 sd); .US daily never adjusted (R-F70-1, provisional)",
+ "as_of": "2026-10-13",
+ "act": "splits",
+ "symbols": 826,
+ "fetched": 0,
+ "fetch_errors": {}
+}

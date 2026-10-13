@@ -199,7 +199,9 @@ def variants_spent(progress_rows: Iterable[Mapping],
                 hd = ast.literal_eval(hd)
             except (ValueError, SyntaxError):
                 hd = None
-        if isinstance(hd, Mapping) and hd.get("decision") == "RETRY_ALLOWED":
+        # F70: a CL-41 (i) pre-sample retry is a counted look too.
+        if isinstance(hd, Mapping) and hd.get("decision") in (
+                "RETRY_ALLOWED", "PRESAMPLE_RETRY"):
             c[str(r.get("instrument") or "")] += 1
     return c
 

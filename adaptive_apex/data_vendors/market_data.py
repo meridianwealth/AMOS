@@ -52,7 +52,13 @@ from adaptive_apex.governance.locked_append import pair_lock
 REPO = pathlib.Path(__file__).resolve().parents[2]
 CACHE = REPO / "data" / "cache"
 
-#: Earlier than anything the estate trades has existed.
+#: Where the series the loop reads begins. ~~Earlier than anything the estate
+#: trades has existed.~~ *(Struck 2026-10-13, F70 / CL-212: false — the vendor
+#: serves CTAS from 1983, FUJIY from 1980, SKFRY from 1985, AAPL from 1980.)*
+#: It stays 1990 deliberately: the judge's holdout is a fraction of the
+#: dated series, so an earlier start would move every holdout boundary into
+#: bars that selected cells. History before it is the PRE-SAMPLE block, kept
+#: apart in `series/presample.py`.
 DEFAULT_START = date(1990, 1, 1)
 
 
@@ -190,6 +196,74 @@ def _publish(path, text: str, sidecar: dict, *, indent: int = 2) -> None:
             json.dumps(sidecar, indent=indent), encoding="utf-8")
 
 
+def eod_rows(symbol: str, start: str, end: str) -> list:
+    """The vendor's raw daily rows for `symbol` from `start` to `end` — the
+    pre-sample block's fetch (`series/presample.py`, F70 CL-212), kept in
+    THIS module because it is the single history channel (`tests/
+    test_single_history_channel.py`, CP-VENDOR-1). Not through
+    `EodhdAdapter.fetch_ohlcv`: its truncation guard reads a request from
+    1900 that returns ten years as a silent truncation and raises, which is
+    exactly the answer a pre-sample request expects. Writes nothing; the
+    caller publishes what it keeps."""
+    import urllib.request
+    url = (f"https://eodhd.com/api/eod/{symbol}?from={start}&to={end}"
+           f"&fmt=json&api_token={_api_key()}")
+    req = urllib.request.Request(url, headers={"User-Agent": "apex-data-layer"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        out = json.loads(r.read())
+    return out if isinstance(out, list) else []
+
+
+def default_field(symbol: str) -> str:
+    """The daily price field read when a universe entry names none — ONE
+    declaration, read by `get_daily` and by the pre-sample block
+    (`series/presample.py`), so a block is the same quantity as the series it
+    precedes. Behaviour unchanged: `adjusted_close` for `.US`, else `close`."""
+    return "adjusted_close" if symbol.upper().endswith(".US") else "close"
+
+
+def _split_adjusted(symbol: str, series: list) -> list:
+    """F70 (CL-213): the series adjusted for the vendor's split records,
+    applied only where the data confirm each record (`series/split_adjust`).
+
+    The CACHE keeps the vendor's bars as served; the adjustment is a pure
+    function of those bars and the cached records, applied on every read, so
+    deleting either file returns the other to the vendor's state. Records are
+    read from the cache only (`split_records.records_for` never calls the
+    vendor) — fetching them is the explicit data act `tools/data_acts.py`.
+    Never raises: a fetch must not fail because a record could not be read,
+    and the raw series is what every caller received before this existed.
+    """
+    try:
+        a = split_adjustment(symbol, series)
+        return a.series if a is not None else series
+    except Exception:                                  # noqa: BLE001
+        return series
+
+
+def split_adjustment(symbol: str, series: list):
+    """The ONE decision `_split_adjusted` applies, with its per-record
+    readings — or None where nothing is consulted (not an equity; a `.US`
+    daily series; no record file). `tools/data_acts.py` reports through this
+    same function, so the report is what the read does. May raise; the read
+    path catches."""
+    from adaptive_apex.data_vendors import split_records as _sr
+    if not _sr.applies_to(symbol):
+        return None
+    if (series and len(str(series[0][0])) <= 10
+            and default_field(symbol) == "adjusted_close"):
+        # A daily series read on the vendor's ADJUSTED close is adjusted
+        # by definition: a record applied to it can only write a false
+        # jump (planted, seed 739539). Never touched.
+        return None
+    _state, recs = _sr.records_for(symbol)
+    if not recs:
+        return None
+    from adaptive_apex.series.split_adjust import adjust
+    return adjust(symbol, series, recs,
+                  witness=_sr.adjusted_daily_witness(symbol, series))
+
+
 def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
               refresh: bool = False,
               observed_at: Optional[str] = None) -> list:
@@ -201,9 +275,7 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     """
     symbol = (spec.get("symbol") or "").strip()
     source = (spec.get("source") or "eodhd").strip().lower()
-    field = (spec.get("field") or
-             ("adjusted_close" if symbol.upper().endswith(".US")
-              else "close"))
+    field = spec.get("field") or default_field(symbol)
     if not symbol:
         raise MarketDataMisuse("a universe entry needs a symbol")
     if source == "kraken":
@@ -217,8 +289,8 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     safe = symbol.replace("/", "-").replace(".", "_")
     path = CACHE / f"{safe}_daily.csv"
     if path.exists() and not refresh:
-        return _read_cached(
-            path, lambda rows: [(r["date"], float(r["value"])) for r in rows])
+        return _split_adjusted(symbol, _read_cached(
+            path, lambda rows: [(r["date"], float(r["value"])) for r in rows]))
 
     from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter
     adapter = EodhdAdapter(api_key=_api_key(),
@@ -246,7 +318,7 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
         source="eodhd"))
     _publish(path, "date,value\n" + "\n".join(f"{d},{v}" for d, v in series),
              sidecar)
-    return series
+    return _split_adjusted(symbol, series)
 
 
 def get_daily_ohlcv(spec: dict, *, fetched_on: str, end: Optional[date] = None,
@@ -354,8 +426,10 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
     safe = symbol.replace("/", "-").replace(".", "_")
     path = CACHE / f"{safe}_{interval}.csv"
     if path.exists() and not refresh:
-        return _read_cached(
-            path, lambda rows: [(r["date"], float(r["value"])) for r in rows])
+        # F70 (CL-213): the vendor's intraday bars are UNADJUSTED; 98 of 107
+        # recorded splits sat in the cached US 1h series as raw jumps.
+        return _split_adjusted(symbol, _read_cached(
+            path, lambda rows: [(r["date"], float(r["value"])) for r in rows]))
     import time as _time
     import urllib.error
     import urllib.request
@@ -416,7 +490,7 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
         source="eodhd-intraday"))
     _publish(path, "date,value\n" + "\n".join(f"{d},{v}" for d, v in series),
              sidecar, indent=1)
-    return series
+    return _split_adjusted(symbol, series)
 
 #: WHICH VENDOR SERVES THIS REQUEST — ONE DECLARATION, TWO READERS.
 #:

@@ -523,6 +523,9 @@ FAULT_CLASS: Dict[str, str] = {
     # open item for the AUX_FEED kind (F04): a missing input, no instance to
     # plant
     "CL-214": "K00:measured",
+    # a planted harness writes a live store it should have redirected (CL-85's
+    # class)
+    "CL-215": "K10",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

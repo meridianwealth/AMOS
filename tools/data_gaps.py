@@ -28,8 +28,38 @@ def build(as_of: str) -> dict:
     parks = gaps.current(os.path.join(REPO, gaps.PARK_STORE))
     fails = list(rdp.read_jsonl(os.path.join(REPO, "data", "loop_state",
                                              "bg_failures.jsonl")))
-    return gaps.fold(parks=parks, failure_rows=fails,
-                     items=gaps.load_items(REPO), as_of=as_of)
+    st = gaps.fold(parks=parks, failure_rows=fails,
+                   items=gaps.load_items(REPO), as_of=as_of)
+    return with_data_acts(st)
+
+
+def with_data_acts(st: dict) -> dict:
+    """F70 (CL-212): beside each ranked SHORT cell, the DATA ACT that can
+    serve it — its pre-sample block's state (`series/presample.py`) — and
+    the verdict of its counted pre-sample re-judgement, if one ran (a row in
+    either store whose discipline is PRESAMPLE_RETRY). Without this a cell
+    the re-judgement already FAILED still read as an untried tier-1 unblock.
+    Read-only; the fold itself (`research/data_gaps.py`) is unchanged."""
+    from adaptive_apex.research import presample_rejudge as pr
+    from adaptive_apex.series import presample as ps
+    rows = (list(rdp.read_jsonl(os.path.join(REPO, pr.PASSES)))
+            + list(rdp.read_jsonl(os.path.join(REPO, pr.FAILURES))))
+    pre = {}
+    for r in rows:
+        d = r.get("holdout_discipline")
+        if isinstance(d, dict) and d.get("decision") == "PRESAMPLE_RETRY":
+            pre[(r.get("instrument"), r.get("family"))] = (
+                "PASS" if r.get("final_pass") else "FAIL", r.get("strategy_id"))
+    for kind, e in st.get("kinds", {}).items():
+        for f in e.get("unblocks_ranked", []):
+            blk = ps.read_block(f["instrument"]) if f.get("interval") == "1d" else None
+            f["presample_block"] = (blk.state if blk is not None else
+                                    ("NOT_FETCHED" if f.get("interval") == "1d"
+                                     else "INTRADAY_NOT_BUILT"))
+            res = pre.get((f["instrument"], f["family"]))
+            f["presample_rejudge"] = res[0] if res else None
+            f["presample_rejudge_id"] = res[1] if res else None
+    return st
 
 
 def draft_for(kind: str, entry: dict) -> dict:
@@ -60,9 +90,12 @@ def main(argv=None) -> int:
         print(f"{kind:14} item {e['open_item']:16} parked {e['cells_parked']:5} "
               f"on {e['instruments_parked']:4} instrument(s); judged SHORT "
               f"{e['judged_short']} (tier 1: {e['tier_1']})")
-        for f in e["unblocks_ranked"][:5]:
+        for f in e["unblocks_ranked"][:10]:
             print(f"    unblocks {f['strategy_id']} {f['family']} on {f['instrument']} "
-                  f"— {f['tier']}, calendar x{f['calendar_multiple']}")
+                  f"- {f['tier']}, calendar x{f['calendar_multiple']:.2f}; "
+                  f"pre-sample block {f.get('presample_block')}"
+                  + (f", re-judged {f['presample_rejudge']} as {f['presample_rejudge_id']}"
+                     if f.get('presample_rejudge') else ""))
     print(f"OWED (parked cells, no open item): {st['owed'] or 'none'}")
     if a.draft:
         os.makedirs(a.draft, exist_ok=True)

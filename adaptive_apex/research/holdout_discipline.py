@@ -144,6 +144,17 @@ PASS_STANDS = "PASS_STANDS"
 FAIL_OF_RECORD_STANDS = "FAIL_OF_RECORD_STANDS"
 #: 643 (2) and (3) are both satisfied: judge, and count it.
 RETRY_ALLOWED = "RETRY_ALLOWED"
+#: CL-41 (i) (ledger addendum 665, Hussain "yes", 2026-10-12 — LATER than
+#: 642 and 643): *"the re-judgement runs the whole judge, only on data that
+#: did not select the cell: a new-calendar block ... or a FROZEN PRE-SAMPLE
+#: BLOCK with the configuration fixed and the boundary fixed by date; every
+#: look is a counted trial."* The forward block is 643 (2)'s RETRY_ALLOWED;
+#: this is the second, and it was not built until F70. Its data lie strictly
+#: before every bar the cell's series held (`series/presample.py`), so they
+#: are disjoint from every earlier read — development AND holdout — and
+#: 642's floor, which is about *"a later read of the SAME held-out data"*,
+#: does not reach it: `clamp` lets its verdict stand in both directions.
+PRESAMPLE_RETRY = "PRESAMPLE_RETRY"
 #: Something the decision needs is missing. **Unknown is not zero and it is
 #: not "fine"** — the same rule `selection_overfit.holdout_reads` follows for
 #: the prior count, and the rule whose absence let the "read once" note sit
@@ -151,10 +162,12 @@ RETRY_ALLOWED = "RETRY_ALLOWED"
 UNDECIDABLE = "UNDECIDABLE"
 
 DECISIONS = (FIRST_READ, PASS_STANDS, FAIL_OF_RECORD_STANDS,
-             RETRY_ALLOWED, UNDECIDABLE)
+             RETRY_ALLOWED, UNDECIDABLE, PRESAMPLE_RETRY)
 
 #: Decisions on which the caller may run the judge.
-MAY_JUDGE = (FIRST_READ, RETRY_ALLOWED)
+MAY_JUDGE = (FIRST_READ, RETRY_ALLOWED, PRESAMPLE_RETRY)
+#: Decisions whose look is a COUNTED trial beyond the first (643 (3), CL-41 (i)).
+COUNTED_RETRIES = (RETRY_ALLOWED, PRESAMPLE_RETRY)
 
 
 class HoldoutDisciplineMisuse(Exception):
@@ -284,7 +297,7 @@ def read_prior(rows: Sequence[dict]) -> list:
             required=_required_from(door),
             max_hold_bars=(float(hold) if isinstance(hold, (int, float))
                            and not isinstance(hold, bool) else None),
-            counted_retry=(disc.get("decision") == RETRY_ALLOWED),
+            counted_retry=(disc.get("decision") in COUNTED_RETRIES),
         ))
     return out
 
@@ -500,6 +513,14 @@ def clamp(decision: HoldoutDecision, final: bool) -> tuple:
     is not one of those readings: it is a prior row's own `final_pass`, and
     addendum 642 rules it. The distinction is tested, not asserted.
     """
+    if decision.decision == PRESAMPLE_RETRY:
+        # NOT clamped, in either direction: a frozen PRE-SAMPLE block (CL-41
+        # (i), addendum 665) holds only bars before every bar this cell's
+        # series held, so it is not "the same held-out data" 642's floor
+        # speaks of. The note is EMPTY because the judge records
+        # `clamped = bool(note)`; the reason travels in `decision.reason`,
+        # which `as_record` writes on the row.
+        return final, ""
     if final and decision.verdict_of_record is False:
         return False, (
             "CLAMPED to the verdict of record: this cell FAILED its first "
@@ -526,4 +547,37 @@ def retry_trials(decision: HoldoutDecision) -> int:
     wiring a provable no-op today and live for the first cell that ever
     earns a legitimate retry.
     """
-    return decision.counted_retries if decision.decision == RETRY_ALLOWED else 0
+    return decision.counted_retries if decision.decision in COUNTED_RETRIES else 0
+
+
+def presample_decision(prior: Sequence[PriorRead], *, block_first: str,
+                       block_last: str, boundary: str) -> HoldoutDecision:
+    """CL-41 (i)'s frozen pre-sample retry, decided from the cell's own record.
+
+    Refused (UNDECIDABLE) unless every bar of the block lies strictly before
+    the boundary — the date the cell's series began — since only then is it
+    data that did not select the cell. A PASS of record is never re-judged
+    (643 (1) holds for this route too: its later life is forward
+    monitoring). Earlier counted retries of this cell are carried, as 643
+    (3) carries them, so the deflation sees every look."""
+    if not (block_first and block_last and boundary) or not block_last < boundary:
+        return HoldoutDecision(
+            UNDECIDABLE, "a pre-sample block must end strictly before the date "
+            f"the cell's series began (block {block_first}..{block_last}, "
+            f"boundary {boundary})")
+    rec = prior[0] if prior else None
+    if rec is not None and rec.passed is True:
+        return HoldoutDecision(
+            PASS_STANDS, "643 (1): a cell whose verdict of record is PASSED is "
+            "not re-judged; its later life is forward monitoring",
+            verdict_of_record=True, verdict_of_record_on=rec.run_on,
+            reads_before=len(prior))
+    return HoldoutDecision(
+        PRESAMPLE_RETRY,
+        f"CL-41 (i) frozen pre-sample block {block_first}..{block_last}, "
+        f"strictly before the series' first bar {boundary}: disjoint from "
+        "every earlier read; judged once and counted",
+        verdict_of_record=None if rec is None else rec.passed,
+        verdict_of_record_on=None if rec is None else rec.run_on,
+        reads_before=len(prior),
+        counted_retries=sum(1 for p in prior if p.counted_retry))

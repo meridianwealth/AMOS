@@ -500,7 +500,14 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: through the door into F14 (+1). MEASURED twice, identical, with this
 #: file's own `_cl` filter over the register the commit lands on: **210
 #: active, 174 disposed, 36 without** (max id 214).
-UNFOLDED_CL_BASELINE = 36   # LOWERED 2026-10-13 by the F04 fold (net -4), measured
+#: ~~UNFOLDED_CL_BASELINE = 36~~   # LOWERED 2026-10-13 by the F04 fold (net -4), measured
+#: LOWERED 2026-10-13 by the F70 fold (L58 CR-DATA-ACTS, session prod-29,
+#: addendum 695) by exactly its own net -1, applied as a DELTA to the literal
+#: it read: CL-212 and CL-213 folded (-2), CL-215 logged through the door into
+#: F22-HARNESS-HYGIENE and left OPEN (+1). MEASURED with this file's own `_cl`
+#: filter over the register the commit lands on: **211 active, 176
+#: disposed, 35 without** (max id 215).
+UNFOLDED_CL_BASELINE = 35   # LOWERED 2026-10-13 by the F70 fold (net -1), measured
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the

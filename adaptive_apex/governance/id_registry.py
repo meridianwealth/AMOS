@@ -1342,6 +1342,16 @@ CL_DISPOSITION: dict = {
     "30": "CR-SHAPE-MAP",
     "31": "CR-SHAPE-MAP",
     "44": "CR-SHAPE-MAP",
+    # F70 DATA-GAP-OPEN-ITEMS (2026-10-13, session prod-29, addendum 695): the
+    # data acts the two open items name, run and measured — the vendor's split
+    # records cached and applied on read where the data confirm them
+    # (`data_vendors/split_records.py`, `series/split_adjust.py`), the
+    # pre-sample block kept apart from the loop's series
+    # (`series/presample.py`) and CL-41 (i)'s counted re-judgement on it
+    # (`research/presample_rejudge.py`, `holdout_discipline.PRESAMPLE_RETRY`);
+    # both items still own their opportunity cost (`tools/data_gaps.py`).
+    "212": "CR-DATA-ACTS",
+    "213": "CR-DATA-ACTS",
 }
 
 
