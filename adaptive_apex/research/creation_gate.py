@@ -68,12 +68,25 @@ class SweepContext:
             self.spent[sym] = self.spent.get(sym, 0) + 1
 
 
-_CTX: Dict[str, SweepContext] = {}
+_CTX: Dict[Tuple[str, str], SweepContext] = {}
+
+
+def _key(run_on: str, root: str) -> Tuple[str, str]:
+    """The context's identity: the run date AND the estate it reads and
+    writes. CL-215 (F22, 2026-10-13): keyed by the date alone, a hit
+    returned a context built for ANOTHER root and ignored the `root`
+    argument, so two copies of the loop in one process — the no-op gate's
+    before and after — shared one park ledger and one `tried` set, and the
+    second read `variants_spent` 16 where the first read 0 on an unchanged
+    source. Normalised so '.' and the same folder spelled absolutely are
+    one estate; a different folder is another."""
+    return (run_on, os.path.normcase(os.path.realpath(os.path.abspath(root))))
 
 
 def context(run_on: str, root: str = ".") -> SweepContext:
-    """The sweep's context, built once per run date."""
-    ctx = _CTX.get(run_on)
+    """The sweep's context, built once per (run date, root)."""
+    key = _key(run_on, root)
+    ctx = _CTX.get(key)
     if ctx is not None:
         return ctx
     _CTX.clear()
@@ -105,7 +118,7 @@ def context(run_on: str, root: str = ".") -> SweepContext:
         spent=spent, tried=tried,
         ledger=gaps.Ledger(os.path.join(root, gaps.PARK_STORE)),
         failures=failures)
-    _CTX[run_on] = ctx
+    _CTX[key] = ctx
     return ctx
 
 
@@ -329,7 +342,7 @@ def _cell_base(cell: str) -> str:
 
 def _refresh_gaps(run_on: str, *, root: str = ".", force: bool = False) -> Optional[dict]:
     """Rebuild the gap fold when a park changed (or on demand)."""
-    ctx = _CTX.get(run_on)
+    ctx = _CTX.get(_key(run_on, root))
     if ctx is None or not (ctx.changed or force):
         return None
     state = gaps.fold(parks=ctx.ledger.state, failure_rows=ctx.failures,

@@ -7,6 +7,8 @@ creation sweep's stages a PROVABLE NO-OP, and can this gate tell if it is not?
     py -3.14 scripts/mc_loop_stage_noop.py --plant-drop-an-exit
     py -3.14 scripts/mc_loop_stage_noop.py --plant-reorder-cells
     py -3.14 scripts/mc_loop_stage_noop.py --plant-mutate-context
+    py -3.14 scripts/mc_loop_stage_noop.py --plant-live-write    # I5, CL-215
+    py -3.14 scripts/mc_loop_stage_noop.py --plant-live-read     # I5, CL-215
     py -3.14 scripts/mc_loop_stage_noop.py --twice           # B3 determinism
     py -3.14 scripts/mc_loop_stage_noop.py --all-plants --record artifacts/mc_loop_stage_noop_<date>.json
 
@@ -163,7 +165,8 @@ RUN_ON = "2026-09-30"
 #: R24 — the plant/twin declaration `tools/r24_conformance.py` reads.
 R24 = {
     "red": ["--plant-run-on-for-cell-run-on", "--plant-drop-an-exit",
-            "--plant-reorder-cells", "--plant-mutate-context"],
+            "--plant-reorder-cells", "--plant-mutate-context",
+            "--plant-live-write", "--plant-live-read"],
     "green": ["the unplanted working tree against HEAD: identical state, "
               "calls and outputs on every world"],
     "same_path": "both the plant and its twin drive scripts/loop_background.py"
@@ -279,7 +282,31 @@ PLANTS: Dict[str, Tuple[str, str, str]] = {
         "the cell stage mutates the series list the prologue built",
         "    series = cell_ctx.series\n",
         "    series = cell_ctx.series\n    series.pop()\n"),
+    # CL-215 (F22, 2026-10-13): the two ways a version can still reach the
+    # live estate once the drive runs inside its own world — an ABSOLUTE
+    # path, which neither the moved names nor the moved working directory
+    # can contain (`os.path.join` discards every earlier segment before an
+    # absolute one, Python docs). Both sit inside the loop's own swallowing
+    # `except Exception: pass` around the lineage probe, so the plant also
+    # proves a SWALLOWED refusal still reads RED. The write targets a file
+    # that is no store, so a fence that failed would leave junk, never a
+    # fabricated row.
+    "live-write": (
+        "the loop appends to a file under the LIVE data folder by absolute path",
+        '        record_cycle("creation.loop", run_on, CREATION_READS,',
+        '        open(LIVE_PLANT_TARGET, "a").close()\n'
+        '        record_cycle("creation.loop", run_on, CREATION_READS,'),
+    "live-read": (
+        "the loop reads the LIVE progress ledger by absolute path",
+        '        record_cycle("creation.loop", run_on, CREATION_READS,',
+        '        open(LIVE_PLANT_SOURCE).read(1)\n'
+        '        record_cycle("creation.loop", run_on, CREATION_READS,'),
 }
+
+#: The absolute live paths the two I5 plants name, injected into each loaded
+#: module's namespace rather than spelled into its source.
+LIVE_PLANT_TARGET = str(REPO / "data" / "loop_state" / "_mc_noop_plant_leak.jsonl")
+LIVE_PLANT_SOURCE = str(REPO / "data" / "loop_state" / "bg_progress.jsonl")
 
 
 def apply_plant(source: str, plant: str) -> str:
@@ -306,6 +333,102 @@ def apply_plant(source: str, plant: str) -> str:
             "longer matches the site it is applied to. Re-point the plant; "
             "do not weaken it.") from exc
     return out
+
+
+# ------------------------------------------------- the world's own inputs
+#: CL-215 (F22, 2026-10-13). The drive runs with the working directory set
+#: to its world, so a store any module resolves against '.' lands in the
+#: world BY CONSTRUCTION — station 1's park ledger and gap fold, the lineage
+#: probe, and whatever is bound that way tomorrow — rather than by a list of
+#: names. The price is that '.'-relative READS move too. These are the
+#: committed inputs the sweep reads that way, measured by tracing every open
+#: of the 2026-10-13 run: they are COPIED FROM HEAD (`git show`, the object
+#: store), so the world is declared, both versions read the same bytes, and
+#: an uncommitted peer edit cannot move the proof. A live STORE is never
+#: copied (I49's rule: mirror the layout, never the contents).
+COMMITTED_INPUTS = ("config/data_gate_checks.yaml",
+                    "config/outlier_policy.yaml",
+                    "config/series_records.yaml",
+                    "config/theme_variants.yaml")
+_INPUT_CACHE: Dict[str, str] = {}
+
+
+def committed_input(rel: str) -> str:
+    if rel not in _INPUT_CACHE:
+        out = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=str(REPO),
+                             capture_output=True, text=True, encoding="utf-8")
+        if out.returncode != 0:
+            raise RuntimeError(f"git show HEAD:{rel} failed: {out.stderr[:200]}")
+        _INPUT_CACHE[rel] = out.stdout
+    return _INPUT_CACHE[rel]
+
+
+#: I5's read half. The write fence (`research/write_fence.py`) refuses
+#: WRITES; a drive that READS a live store is non-hermetic the other way —
+#: its verdict then depends on the estate's state that day (van Deursen et
+#: al.'s Mystery Guest; Winters et al.: a test "should contain all of the
+#: information necessary to set up, execute, and tear down its
+#: environment"). On 2026-10-13 the drive read four live stores
+#: (`bg_progress`, `bg_failures`, `bg_parked`, the screening register).
+#: Recorded, never refused, so the first such read is named rather than
+#: crashing the sweep at an unrelated site. PEP 578 hooks cannot be removed,
+#: so it is installed once and armed by state.
+#:
+#: WHAT IS RED, MEASURED BEFORE IT WAS DECIDED. The first draft of I5 read
+#: every open under `data/`, `config/` and `artifacts/` as non-hermetic; on
+#: the first fenced run it named four GIT-TRACKED `artifacts/` feeds the rule
+#: engine's own aux loader reads by an absolute path (`run_specifications`
+#: `load_aux`, through `family_scope`). A tracked file is a VERSIONED input —
+#: the same bytes for both versions, named by HEAD — not estate state that
+#: moves under a run, which is what the Mystery Guest is. So a read of an
+#: UNTRACKED file (a live store) is RED; a read of a tracked one is NAMED in
+#: the report and is not. The aux loader caches per process, so only the
+#: first version to run reads them: harmless while the bytes are identical,
+#: and recorded as a limit rather than relied on.
+_ESTATE_ROOTS = tuple(os.path.normcase(os.path.realpath(str(REPO / d))) + os.sep
+                      for d in ("data", "config", "artifacts"))
+_TRACE: Dict[str, Any] = {"installed": False, "armed": False, "reads": []}
+
+
+def _estate_hook(event: str, args) -> None:
+    if not _TRACE["armed"] or event != "open":
+        return
+    path = args[0] if args else None
+    if path is None or isinstance(path, int):
+        return
+    try:
+        p = os.path.normcase(os.path.realpath(os.path.abspath(os.fsdecode(path))))
+    except (TypeError, ValueError, OSError):
+        return
+    if p.startswith(_ESTATE_ROOTS):
+        _TRACE["reads"].append(p)
+
+
+def _trace_arm() -> None:
+    if not _TRACE["installed"]:
+        sys.addaudithook(_estate_hook)
+        _TRACE["installed"] = True
+    _TRACE.update(armed=True, reads=[])
+
+
+def _trace_disarm() -> List[str]:
+    _TRACE["armed"] = False
+    return sorted(set(_TRACE["reads"]))
+
+
+_TRACKED: Dict[str, Any] = {}
+
+
+def tracked_paths() -> set:
+    """The estate files git tracks under the traced roots, normalised, read
+    once per process from the index (`git ls-files`, a read)."""
+    if "set" not in _TRACKED:
+        out = subprocess.run(["git", "ls-files", "-z", "--", "data", "config",
+                              "artifacts"], cwd=str(REPO), capture_output=True)
+        names = out.stdout.decode("utf-8", "replace").split("\0")
+        _TRACKED["set"] = {os.path.normcase(os.path.realpath(str(REPO / n)))
+                           for n in names if n}
+    return _TRACKED["set"]
 
 
 def load_module(source: str, name: str, root: pathlib.Path) -> Any:
@@ -361,6 +484,8 @@ def build_world(root: pathlib.Path, seed: int) -> Dict[str, Any]:
     }
     (root / "config" / "instrument_universe.yaml").write_text(
         json.dumps(universe), encoding="utf-8")       # YAML reads JSON
+    for rel in COMMITTED_INPUTS:                       # CL-215: declared
+        (root / rel).write_text(committed_input(rel), encoding="utf-8")
     (root / "config" / "hunt_config.yaml").write_text(
         json.dumps({"intervals": {"crypto": ["1d"]},
                     "min_capture_toll_multiple": 1.0,
@@ -558,6 +683,23 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
     argv = sys.argv
     sys.argv = ["loop_background", "--run-on", RUN_ON] \
         + (["--continuous"] if continuous else [])
+    # CL-215 (F22, 2026-10-13): the drive is HERMETIC by construction and
+    # PROVED hermetic. Construction: the working directory is the world, so
+    # every '.'-relative store lands in it. Proof: the write fence refuses
+    # every write outside the world (a refusal the loop swallows is still on
+    # its record) and the estate trace records every live read. Before this,
+    # station 1 resolved its park ledger against the LIVE tree and eight
+    # synthetic cells sat in two open items' opportunity cost.
+    from adaptive_apex.research import write_fence
+    tracked = tracked_paths()                 # before the fence: a git child
+    mod.LIVE_PLANT_TARGET = LIVE_PLANT_TARGET
+    mod.LIVE_PLANT_SOURCE = LIVE_PLANT_SOURCE
+    cwd = os.getcwd()
+    os.chdir(root)
+    write_fence.arm([root])
+    _trace_arm()
+    fence: Dict[str, Any] = {}
+    reads: List[str] = []
     try:
         mod.main()
     except SystemExit:
@@ -574,6 +716,9 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
         # would be the opposite: it would let a changed failure path pass.
         calls.append(f"RAISED {type(exc).__name__}: {str(exc)[:160]}")
     finally:
+        reads = _trace_disarm()
+        fence = write_fence.disarm()
+        os.chdir(cwd)
         sys.argv = argv
 
     # STATE: the accumulators are main()'s locals, so they are read from the
@@ -599,8 +744,12 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
             # BERT reports the difference; a hash reports only that there is
             # one, and a gate nobody can diagnose gets its tolerance widened.
             bodies[rel] = blob.decode("utf-8", "replace").splitlines()
+    hermetic = {"refused": sorted({p for _, p in fence.get("refused", [])}),
+                "unmediated": list(fence.get("unmediated", [])),
+                "estate_reads": [r for r in reads if r not in tracked],
+                "tracked_reads": [r for r in reads if r in tracked]}
     return {"state": state, "calls": calls, "outputs": outputs,
-            "bodies": bodies}
+            "bodies": bodies, "hermetic": hermetic}
 
 
 def _normalise(blob: bytes, root: pathlib.Path) -> bytes:
@@ -838,6 +987,8 @@ def run_one(plant: Optional[str], seed: int) -> Dict[str, Any]:
         # TWO MODES, each in its own world so one mode's ledgers cannot
         # seed the other's `done` set. The traces are concatenated, so a
         # difference in EITHER mode fails the gate.
+        leaks: List[str] = []
+        tracked_in: set = set()
         tb: Dict[str, Any] = {"state": {}, "calls": [], "outputs": {},
                               "bodies": {}}
         ta: Dict[str, Any] = {"state": {}, "calls": [], "outputs": {},
@@ -855,11 +1006,25 @@ def run_one(plant: Optional[str], seed: int) -> Dict[str, Any]:
                     trace["outputs"][f"{mode}:{k}"] = v
                 for k, v in got["bodies"].items():
                     trace["bodies"][f"{mode}:{k}"] = v
+                tag = "before" if trace is tb else "after"
+                h = got["hermetic"]
+                for path in h["refused"]:
+                    leaks.append(f"I5 HERMETIC: [{mode}] {tag} wrote outside "
+                                 f"its world (refused): {path}")
+                for argv_ in h["unmediated"]:
+                    leaks.append(f"I5 HERMETIC: [{mode}] {tag} ran an "
+                                 f"unmediated child: {argv_}")
+                for path in h["estate_reads"]:
+                    leaks.append(f"I5 HERMETIC: [{mode}] {tag} read the "
+                                 f"live estate: {path}")
+                for path in h["tracked_reads"]:
+                    tracked_in.add(os.path.relpath(path, os.path.normcase(
+                        os.path.realpath(str(REPO)))).replace(os.sep, "/"))
     finally:
         for name in ("lb_before_under_test", "lb_after_under_test"):
             sys.modules.pop(name, None)
         shutil.rmtree(tmp, ignore_errors=True)
-    why = compare(tb, ta)
+    why = compare(tb, ta) + leaks
     shape = shape_why(shape_b, shape_a)
     return {"plant": plant, "seed": seed,
             "calls_compared": len(tb["calls"]),
@@ -872,6 +1037,8 @@ def run_one(plant: Optional[str], seed: int) -> Dict[str, Any]:
             # the artifact, so a reader can see what the proof covers.
             "paths_reached": paths_reached(tb["calls"]),
             "why": why + shape,
+            "hermetic": not leaks,
+            "tracked_inputs_read": sorted(tracked_in),
             "identical": not (why or shape),
             "digest": hashlib.sha256(
                 json.dumps(tb["calls"], sort_keys=True).encode()
@@ -906,6 +1073,11 @@ def main() -> int:
     report["invariants"]["I1_I2_I3_no_op"] = base["identical"]
     report["invariants"]["I4_shape_preserved"] = not [
         w for w in base["why"] if w.startswith("I4")]
+    report["invariants"]["I5_hermetic"] = base["hermetic"]
+    print(f"I5 HERMETIC: {'HOLDS' if base['hermetic'] else 'BROKEN'} — no write "
+          f"outside the world, no unmediated child, no untracked estate read; "
+          f"tracked inputs read from the tree (named, versioned): "
+          + (", ".join(base["tracked_inputs_read"]) or "none"))
     print(f"BASELINE  HEAD vs working tree: "
           f"{'IDENTICAL' if base['identical'] else 'DIFFERS'}  "
           f"({base['calls_compared']} calls, "

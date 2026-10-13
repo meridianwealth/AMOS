@@ -276,5 +276,14 @@ def test_the_no_op_gate_exists_and_declares_its_plants():
     r24 = next(ast.literal_eval(n.value) for n in tree.body
                if isinstance(n, ast.Assign)
                and getattr(n.targets[0], "id", None) == "R24")
-    assert len(r24["red"]) == 4 and r24["green"]
+    # ~~assert len(r24["red"]) == 4 and r24["green"]~~ — struck 2026-10-13 by
+    # the F22 / CL-215 fold, which ADDED two plants (I5 HERMETIC: an absolute
+    # live write and an absolute live read). The count is replaced by the
+    # NAMES: the four this test was written for must all still be declared,
+    # and the set is exact, so a plant can neither be dropped nor added
+    # silently. One requirement added, none removed (addendum 681's rule 1).
+    assert set(r24["red"]) == {
+        "--plant-run-on-for-cell-run-on", "--plant-drop-an-exit",
+        "--plant-reorder-cells", "--plant-mutate-context",
+        "--plant-live-write", "--plant-live-read"} and r24["green"]
     assert r24["seeds"]["fixed"] and r24["seeds"]["fresh"]

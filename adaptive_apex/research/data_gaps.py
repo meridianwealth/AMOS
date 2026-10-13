@@ -55,6 +55,10 @@ ITEMS = os.path.join("config", "data_gap_items.yaml")
 
 PARKED = "PARKED"
 UNPARKED = "UNPARKED"
+#: CL-215 (F22, 2026-10-13): a row that was never an observation — a planted
+#: harness's synthetic cell that reached the live store. Appended, never a
+#: rewrite; the fold reads PARKED only, so a VOID cell leaves its open item.
+VOID = "VOID"
 
 MORE_HISTORY = "MORE_HISTORY"
 CLEAN_SERIES = "CLEAN_SERIES"
@@ -182,6 +186,22 @@ class Ledger:
         if not prev or prev.get("state") != PARKED:
             return False
         row = dict(prev, state=UNPARKED, run_on=run_on)
+        self._append(row)
+        return True
+
+    def void(self, *, cell: str, check: str, run_on: str, reason: str) -> bool:
+        """CL-215: retract a row that was never observed (a planted harness
+        wrote it). One VOID row through the store's own lock, carrying the
+        reason; the PARKED row it retracts stays where it is. A key that is
+        absent or already VOID writes nothing. The reason is required: a
+        retraction nobody can read the grounds of is a silent delete."""
+        if not str(reason or "").strip():
+            raise ValueError("a VOID row must carry its reason")
+        key = (cell, check)
+        prev = self.state.get(key)
+        if not prev or prev.get("state") == VOID:
+            return False
+        row = dict(prev, state=VOID, run_on=run_on, void_reason=reason)
         self._append(row)
         return True
 
