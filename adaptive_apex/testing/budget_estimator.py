@@ -44,10 +44,30 @@ not, sized or not — carries its `evidence` record and the 2x-Kelly
 `bound` statement, so the T2 status row shows evidence ACCUMULATING
 before a size exists. PROVISIONAL until the ruling on the growth trade
 the MC gate measured (addendum 322).
+
+Dated note, 2026-10-13 (F68 / CL-209): THE FLOOR FROM THE REGISTRY
+==================================================================
+`cost_floor_gbp` priced the floor from `FLAT_FEE_PER_SIDE_GBP` and
+`VENUE_MINIMUM_GBP` — two undated constants beside the cost registry, R-002's
+shape — and the T2 station wrote it into every status row. One flat fee per
+venue cannot express the registry's schedules: US equities are priced PER
+SHARE (USD 0.35 minimum a ORDER, so the minimum stops binding at 100 shares,
+a notional that moves with the share price), the fx crosses carry a USD 2
+minimum, ISUS a GBP 1 minimum. On 2026-10-13 it floored AMD at GBP 33,626 and
+read NOT VIABLE from GBP 1 over a 0.297 bps rate. `registry_cost_floor_gbp`
+is the same rule — the notional where the flat fee stops exceeding the rate,
+i.e. effective cost <= 2x the rate model (the a-priori 1x tolerance, grade E,
+unchanged) — with BOTH sides read from `testing/cost_dial.resolve_cost_dial`
+at each size, round trip, as of the cycle day. The fixed-cost literature
+says why the fee function and not a constant: "a fixed cost corresponds to a
+larger proportional cost if rebalancing trades are small" (Altarovici,
+Muhle-Karbe & Soner 2015). `estimate_budget` takes the result as `floor`;
+`cost_floor_gbp` stays for its legacy callers and is read by no live path.
 """
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Optional, Sequence, Tuple
 
@@ -115,6 +135,79 @@ def cost_floor_gbp(*, venue: str, declared_side_cost_bps: float) -> float:
     return max(minimum, flat / (declared_side_cost_bps / 1e4))
 
 
+#: Grid for the registry floor search: multiplicative step, then refined by
+#: bisection to GBP 1. A priori: the answer is a notional to the pound.
+_FLOOR_STEP = 1.25
+_FLOOR_TOP_GBP = 10_000_000.0
+
+
+def registry_cost_floor_gbp(*, instrument: str, on, venue: str,
+                            gbp_usd: float,
+                            share_price_usd: Optional[float] = None,
+                            registry=None) -> dict:
+    """The smallest notional (GBP) at which the registry's flat round trip at
+    that size is no more than its rate round trip, never below the venue
+    minimum. Returns {"floor_gbp", "basis"} or {"floor_gbp": None, "why"} —
+    never a constant in the registry's place."""
+    from adaptive_apex.execution.cost_registry import build_default_registry
+    from adaptive_apex.testing.cost_dial import CostDial, resolve_cost_dial
+    reg = registry or build_default_registry()
+    minimum = VENUE_MINIMUM_GBP.get(venue)
+    if minimum is None:
+        return {"floor_gbp": None, "why": f"venue {venue!r}: no minimum order on record"}
+
+    def flat_over_rate(gbp: float):
+        d = resolve_cost_dial(instrument=instrument, on=on,
+                              notional_usd=gbp * gbp_usd, registry=reg,
+                              share_price_usd=share_price_usd)
+        if not isinstance(d, CostDial):
+            return None, d.reason
+        return d.at_notional["flat_round_trip_bps"] - d.dial_bps, d
+
+    grid = [minimum]
+    while grid[-1] < _FLOOR_TOP_GBP:
+        grid.append(grid[-1] * _FLOOR_STEP)
+    vals = []
+    for g in grid:
+        v, d = flat_over_rate(g)
+        if v is None:
+            return {"floor_gbp": None, "why": f"cost dial ABSENT: {str(d)[:160]}"}
+        vals.append((g, v, d))
+    # the first grid point from which flat <= rate holds at every larger one
+    first = None
+    for i in range(len(vals)):
+        if all(v <= 1e-9 for _, v, _ in vals[i:]):
+            first = i
+            break
+    if first is None:
+        return {"floor_gbp": None,
+                "why": f"flat fee exceeds the rate at every size to GBP {_FLOOR_TOP_GBP:,.0f}"}
+    if first == 0:
+        floor = minimum
+    else:
+        # integer bisection: `hi` always passes and `lo` always fails, so the
+        # floor is tight to the pound (a float tolerance then a ceiling left it
+        # up to GBP 1 high — found by the F68 gate's leg B, 2026-10-13)
+        lo, hi = int(math.floor(vals[first - 1][0])), int(math.ceil(vals[first][0]))
+        if flat_over_rate(float(lo))[0] <= 1e-9:      # the grid point rounded down
+            lo = lo - 1
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            if flat_over_rate(float(mid))[0] <= 1e-9:
+                hi = mid
+            else:
+                lo = mid
+        floor = float(hi)
+    d = flat_over_rate(floor)[1]
+    return {"floor_gbp": floor,
+            "basis": (f"registry {d.schedule_id}@{d.schedule_version} as of "
+                      f"{d.as_of}: at GBP {floor:,.0f} the flat round trip "
+                      f"{d.at_notional['flat_round_trip_bps']:.2f} bps <= the rate "
+                      f"round trip {d.dial_bps:.2f} bps (effective <= 2x model, "
+                      f"a priori); venue minimum GBP {minimum:,.0f} "
+                      "(VENUE_MINIMUM_GBP, grade E, an order-size bound, not a cost)")}
+
+
 def estimate_budget(*, strategy_id: str, venue: str,
                     declared_side_cost_bps: float,
                     median_dollar_volume: Optional[float],
@@ -125,14 +218,25 @@ def estimate_budget(*, strategy_id: str, venue: str,
                     exposure_now: Optional[str] = None,
                     kelly_cap: Optional[float] = None,
                     framework_notional_gbp: Optional[float] = None,
-                    book_multiplier: Optional[float] = None
+                    book_multiplier: Optional[float] = None,
+                    floor: Optional[dict] = None
                     ) -> BudgetEstimate:
     # `exposure_now` (L12, 2026-10-07, CL-63): passed to `evidence_sizing`
     # so the evidence block says whether evidence is accruing at all.
     if capital_gbp <= 0:
         raise BudgetMisuse("no capital, no budget question")
-    floor = cost_floor_gbp(venue=venue,
-                           declared_side_cost_bps=declared_side_cost_bps)
+    # F68 / CL-209: a caller holding the registry's floor passes it; the
+    # flat-fee table is the legacy route for callers that do not.
+    if floor is not None:
+        if floor.get("floor_gbp") is None:
+            raise BudgetMisuse(f"registry floor UNMEASURED: {floor.get('why')}")
+        floor_basis = floor["basis"]
+        floor = float(floor["floor_gbp"])
+    else:
+        floor = cost_floor_gbp(venue=venue,
+                               declared_side_cost_bps=declared_side_cost_bps)
+        floor_basis = (f"flat fee vs {declared_side_cost_bps}bps model at "
+                       f"{venue} (FLAT_FEE_PER_SIDE_GBP, undated)")
     caps = [capital_gbp]
     gaps = []
     if median_dollar_volume and median_dollar_volume > 0:
@@ -152,8 +256,7 @@ def estimate_budget(*, strategy_id: str, venue: str,
             strategy_id=strategy_id, viable=False,
             floor_gbp=round(floor, 2), ceiling_gbp=round(ceiling, 2),
             recommended_gbp=None, sizing_fraction=None,
-            basis=(f"NOT VIABLE: cost floor GBP{floor:,.0f} (flat fee vs "
-                   f"{declared_side_cost_bps}bps model at {venue}) exceeds "
+            basis=(f"NOT VIABLE: cost floor GBP{floor:,.0f} ({floor_basis}) exceeds "
                    f"the ceiling GBP{ceiling:,.0f} "
                    f"(min of capital and {CAPACITY_PARTICIPATION:.0%} ADV)"
                    + ("; " + "; ".join(gaps) if gaps else "")),

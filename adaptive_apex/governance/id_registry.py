@@ -1304,6 +1304,15 @@ CL_DISPOSITION: dict = {
     "40": "CR-DATA-GATE",
     "41": "CR-DATA-GATE",
     "54": "CR-DATA-GATE",
+    # F68 FORWARD-COST-BASIS (2026-10-13, session -eb): the forward stage's
+    # cost comparisons each in one unit — T2 (c) per fill against the round
+    # trip / 2 within the explicit margin R-F68-1 (`testing/containment.
+    # contain_cost`), T-R7 in round trips (`research/forward_feedback`), the
+    # budget floor from the registry at each size (`testing/budget_estimator.
+    # registry_cost_floor_gbp`), and T-R14's threshold named break-even.
+    "208": "CR-FORWARD-COST-BASIS",
+    "209": "CR-FORWARD-COST-BASIS",
+    "210": "CR-FORWARD-COST-BASIS",
 }
 
 

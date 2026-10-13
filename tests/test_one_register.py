@@ -477,7 +477,12 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: F70-DATA-GAP-OPEN-ITEMS, both OPEN) and -4 folded (CL-39, 40, 41, 54): net
 #: -2. MEASURED with this file's own planted-fault test over the register the
 #: commit lands on: the unfolded set reads 47 after, the folded set 161.
-UNFOLDED_CL_BASELINE = 47   # LOWERED 2026-10-12 by the F03 fold (net -2), measured
+#: ~~UNFOLDED_CL_BASELINE = 47~~   # LOWERED 2026-10-12 by the F03 fold (net -2), measured
+#: LOWERED 2026-10-13 by the F68 fold (L54 CR-FORWARD-COST-BASIS, session -eb):
+#: folds CL-208, CL-209 and CL-210 (-3), logs nothing. MEASURED with this
+#: file's own `_cl` filter over the working-tree register: 47 active ids
+#: without a disposition before the three entries, 44 after (209 active).
+UNFOLDED_CL_BASELINE = 44   # LOWERED 2026-10-13 by the F68 fold (-3), measured
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
@@ -1138,6 +1143,9 @@ FOLDED_CL_IDS = frozenset({
     "40",     # L53 CR-DATA-GATE — CL-40's five-step repair, step 1 watch-only; the MXNZAR void honoured by intake, T0 and T1 (F03)
     "41",     # L53 CR-DATA-GATE — the MinBTL variant cap on the holdout span and the tiered park line (F03)
     "54",     # L53 CR-DATA-GATE — the remedy routes walked; every park recorded with its route (F03)
+    "208",    # L54 CR-FORWARD-COST-BASIS — T2 (c) per fill vs round trip / 2 within R-F68-1; T-R7 in round trips (F68)
+    "209",    # L54 CR-FORWARD-COST-BASIS — the budget floor from the registry at each size, not a flat-fee table (F68)
+    "210",    # L54 CR-FORWARD-COST-BASIS — T-R14's threshold named break-even, never SESOI (F68)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

@@ -36,6 +36,11 @@ to both sides of a containment test cancels, so containment still tests the
 paper's RATE against the registry's, never the fee; and containment compares
 a per-FILL shortfall with a ROUND-TRIP dial, about 2x slack — that is the
 check's own defect, logged through the fault door and not changed here (R3).
+*Fixed 2026-10-13 (F68 / CL-208): `containment.contain_cost` compares per fill
+with the round-trip dial / 2 within the explicit margin R-F68-1. Under a
+MULTIPLICATIVE margin the fee restated on both sides no longer cancels: it
+adds margin x the per-side flat term of slack, stated in
+research/R-F68-forward-cost-basis.md.*
 
 DETERMINISM: no clock; `as_of` threaded; the registry is resolved as of it.
 """

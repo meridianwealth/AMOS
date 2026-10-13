@@ -233,7 +233,8 @@ def _price_of(instrument: str, on) -> "float | None":
 
 
 def _budget_for(s: dict, cls: str, dial_bps: float,
-                framework: "dict | None" = None) -> dict:
+                framework: "dict | None" = None,
+                as_of: "str | None" = None) -> dict:
     """The per-strategy recommended budget range, from what is measured
     today: forward returns from the T1 equity path, ADV from the OHLCV
     cache, sizing via the ruled machinery. Every gap declared."""
@@ -277,8 +278,22 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
                      _csv.DictReader(ohlcv.open(encoding="utf-8")))
         if dvs:
             adv = dvs[len(dvs) // 2]
+    # F68 / CL-209 (2026-10-13): the floor from the REGISTRY at each size, as
+    # of the cycle day (`budget_estimator.registry_cost_floor_gbp`), never the
+    # undated flat-fee table, which floored AMD at GBP 33,626 that morning.
+    venue = VENUE_BY_CLASS.get(cls, "ibkr")
+    from adaptive_apex.testing.budget_estimator import registry_cost_floor_gbp
+    floor = (registry_cost_floor_gbp(instrument=inst, on=as_of, venue=venue,
+                                     gbp_usd=GBP_USD_A_PRIORI,
+                                     share_price_usd=_price_of(inst, as_of))
+             if as_of is not None else None)
+    if floor is not None and floor.get("floor_gbp") is None:
+        return {"floor_gbp": None, "viable": None,
+                "basis": ("cost floor UNMEASURED from the registry: "
+                          + str(floor.get("why"))[:200]
+                          + " — no flat-fee constant stands in (CL-209)")}
     est = estimate_budget(
-        strategy_id=sid, venue=VENUE_BY_CLASS.get(cls, "ibkr"),
+        strategy_id=sid, venue=venue, floor=floor,
         declared_side_cost_bps=dial_bps / 2,  # dial is round-trip
         # F02 (2026-10-12, CL-65 decision 1): the capital is the VENUE'S
         # ruled bankroll from config/capital_framework.yaml, not the literal
@@ -487,7 +502,7 @@ def main() -> int:
                              "decides, the basis in force before 2026-10-09")),
             "deployed": dep,
         }
-        budget = _budget_for(s, cls, dial, framework)
+        budget = _budget_for(s, cls, dial, framework, as_of=args.as_of)
         if allin is None:
             status[sid] = {
                 "state": "HOLDING_AT_T1",

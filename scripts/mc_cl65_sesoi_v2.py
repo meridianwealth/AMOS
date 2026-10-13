@@ -704,8 +704,12 @@ def main() -> int:
     cr, ca = cost(s, fsz)
     capture = (cr + ca) / 2
     prof = F28Profile(cost_dial_bps=capture, delay_dial_bars=99.0)
-    t_paper = attribute(Telemetry("PLANT", observed_cost_bps=cr, observed_delay_bars=0.0), prof)
-    t_allin = attribute(Telemetry("PLANT", observed_cost_bps=ca, observed_delay_bars=0.0), prof)
+    # F68 / CL-208 (2026-10-13): cr and ca are ROUND TRIPS; the router now asks
+    # each cost's unit, so this break-test declares the one it always passed.
+    t_paper = attribute(Telemetry("PLANT", observed_cost_bps=cr, observed_delay_bars=0.0,
+                                  observed_cost_unit="round_trip"), prof)
+    t_allin = attribute(Telemetry("PLANT", observed_cost_bps=ca, observed_delay_bars=0.0,
+                                  observed_cost_unit="round_trip"), prof)
     d3["t_r7_cost_channel_plant"] = {"sym": s, "size_gbp": fsz, "rate_rt": cr, "all_in_rt": ca,
                                      "f28_capture_bps": capture,
                                      "paper_rate_reading": t_paper.cause,

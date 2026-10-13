@@ -712,8 +712,11 @@ THRESHOLDS_IN_FORCE = {
                 "forward path with a non-positive-mean refusal routed to the edge "
                 "check (ABSENT retires); measured only above the ruled "
                 "30-informative / 100-step floors"),
+    # F68 / CL-210 (2026-10-13): this read "registered-cost SESOI" — the
+    # threshold is T-R14's break-even, not the ruled SESOI (research/sesoi.py).
     "t_r14": "forward_edge_check: anytime-valid upper bound below the "
-             "registered-cost SESOI -> ABSENT; alpha 0.05 one-sided",
+             "registered-cost BREAK-EVEN (not the CL-65 SESOI) -> ABSENT; "
+             "alpha 0.05 one-sided",
     "judge": JUDGE_VERSION,
 }
 

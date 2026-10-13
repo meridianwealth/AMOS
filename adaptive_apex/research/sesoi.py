@@ -63,6 +63,9 @@ It gates nothing. It is NOT read by KC2, CL-140(b)'s retry block or T-R14,
 which keeps its own break-even (addendum 665). **Name collision, recorded:**
 `research/forward_edge_check.sesoi_per_bar` is T-R14's BREAK-EVEN threshold
 and is used there to retire; it is a different quantity under the same word.
+*Resolved 2026-10-13 (F68 / CL-210): it is named `breakeven_per_bar`, its
+record key `breakeven`, its verdict text "break-even"; "SESOI" in this estate
+now means this module's label only.*
 
 **Owner contradiction, recorded and NOT resolved here (R4 clause (a)):** §18
 also says an exploratory result *"cannot promote an edge through section

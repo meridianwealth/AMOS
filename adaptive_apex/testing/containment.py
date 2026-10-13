@@ -46,6 +46,29 @@ WHAT THIS DOES THAT THE CHECK DOES NOT REQUIRE
   is graded by exactly the arithmetic the break-test measured.
 
 DETERMINISM: pure arithmetic; no clock, no randomness.
+
+Dated note, 2026-10-13 (F68 / CL-208, R-F68-1): ONE UNIT EACH SIDE
+=================================================================
+`contain` is unit-agnostic arithmetic: the sample and the dial must already
+be in the same unit, and nothing here can tell. The T2 gate gave it PER-FILL
+(one-way) shortfalls and a ROUND-TRIP dial, so a cost up to twice the model
+read CONTAINED (`scripts/mc_f68_forward_cost_basis.py` leg M: 10.35% of
+worlds whose true per-fill cost is 2x the model, at the dispersions decision
+3's own break-test covered). `contain_cost` is the unit-declared entry point
+and the only one the gate calls: it takes the per-fill sample and the
+round-trip dial BY NAME, halves the dial (the mean of the BUY and SELL legs;
+a strategy's fills alternate entry and exit, so the mean over its fills
+weights each leg equally to within one open fill — the per-leg asymmetry,
+SEC/FINRA on sells, is under 0.1 bps on the registry's US rows), and
+contains within an EXPLICIT margin:
+
+    CONTAINED  iff  n >= floor  and  |mean_fill| + hw  <=  (1 + COST_MARGIN) x d_fill
+
+A zero margin cannot be used: a correctly modelled cost sits ON a
+zero-margin boundary and is never contained (EMA/CPMP 2005 §V.5.1; leg M,
+P = 0.01). The margin is R-F68-1, self-resolved and PROVISIONAL —
+research/R-F68-forward-cost-basis.md carries the rule, its departure and the
+literature's objection to how it was chosen.
 """
 
 from __future__ import annotations
@@ -67,6 +90,22 @@ PROVISIONAL = ("item 12 (build order line 14) built and wired 2026-09-19 "
                "under the never-blocked ruling; the ruling that makes "
                "containment THE gate is requested when real paper dispersion "
                "exists (addendum 295) — until then this result is provisional")
+
+
+#: R-F68-1 (self-resolved 2026-10-13, PROVISIONAL until Hussain's word): the
+#: realised all-in per-fill cost may exceed the registry's all-in per-fill
+#: model at the deployed size by at most this fraction and read contained.
+#: BASIS: chosen by a rule pre-registered before the simulation ran
+#: (research/R-F68-forward-cost-basis.md §0): the smallest of {0.25, 0.5,
+#: 0.75, 1.0} containing a correctly modelled cost >= 95% and a 2x cost <= 5%
+#: within 480 fills, over the planted worlds AND decision 3's own scenarios
+#: (scripts/mc_f68_forward_cost_basis.py legs M and R, grade E/D). 1.0 is the
+#: margin the unit slip had applied silently, and it fails the 2x test.
+COST_MARGIN = 0.5
+
+R_F68_1 = ("R-F68-1 (2026-10-13, self-resolved, PROVISIONAL): per-fill cost "
+           "contained within (1 + %.2f) x the per-fill all-in model; "
+           "research/R-F68-forward-cost-basis.md" % COST_MARGIN)
 
 
 class ContainmentMisuse(Exception):
@@ -106,8 +145,17 @@ class Containment:
     point_inside: Optional[bool]
     reason: str
     provisional: str = PROVISIONAL
+    #: F68: the units and margin when asked through `contain_cost`; None for a
+    #: bare `contain` call, whose record is unchanged.
+    units: Optional[dict] = None
 
     def as_record(self) -> dict:
+        rec = self._base_record()
+        if self.units is not None:
+            rec["units"] = dict(self.units)
+        return rec
+
+    def _base_record(self) -> dict:
         return {"n": self.n, "mean_bps": self.mean_bps, "var_bps2": self.var_bps2,
                 "hw_uniform_bps": self.hw_uniform_bps, "hw_fixed_bps": self.hw_fixed_bps,
                 "dial_bps": self.dial_bps, "contained": self.contained,
@@ -151,3 +199,42 @@ def contain(shortfalls_bps: Sequence[float], *, cost_dial_bps: float,
                   f"({'contained' if c_u else 'NOT contained'}; fixed-n ruler would say "
                   f"{'contained' if c_f else 'not contained'})")
     return Containment(n, m, var, hw_u, hw_f, float(cost_dial_bps), c_u, c_f, point, reason)
+
+
+def contain_cost(per_fill_shortfalls_bps: Sequence[float], *,
+                 round_trip_dial_bps: float,
+                 margin: float = COST_MARGIN,
+                 floor_n: int = FLOOR_N) -> Containment:
+    """Condition (c) in one unit: per-fill (one-way) shortfalls against the
+    per-fill model, the round-trip dial / 2, within the explicit margin
+    (R-F68-1). Refuses a zero or negative margin rather than read a
+    correctly modelled cost as uncontainable."""
+    if round_trip_dial_bps is None or round_trip_dial_bps <= 0:
+        raise ContainmentMisuse("a non-positive cost dial cannot contain anything")
+    if margin is None or margin <= 0:
+        raise ContainmentMisuse(
+            "a zero margin puts a correctly modelled cost ON the boundary, where "
+            "it is never contained (EMA/CPMP 2005 §V.5.1) — name a margin")
+    d_fill = float(round_trip_dial_bps) / 2.0
+    limit = (1.0 + float(margin)) * d_fill
+    c = contain(per_fill_shortfalls_bps, cost_dial_bps=limit, floor_n=floor_n)
+    units = {
+        "sample": "per fill (one-way): explicit + implicit shortfall, bps",
+        "round_trip_dial_bps": float(round_trip_dial_bps),
+        "per_fill_dial_bps": d_fill,
+        "margin": float(margin),
+        "contain_limit_bps": limit,
+        "ruling": R_F68_1 if margin == COST_MARGIN else
+                  f"margin {margin} supplied by the caller (not R-F68-1)",
+        # precision is a FEASIBILITY check on the design, never a reason to
+        # widen the margin (EMA/CPMP 2005 §II.2; Lakens 2017): (d)'s ruled
+        # limit, 25% of the round-trip dial, is this many per-fill dials
+        "precision_limit_in_per_fill_dials": 0.5,
+        "basis": ("CL-208: the sample and the dial in one unit; the margin "
+                  "explicit, never a unit slip"),
+    }
+    reason = (f"per fill vs (1 + {margin:g}) x per-fill model "
+              f"{d_fill:.2f} = {limit:.2f} bps: {c.reason}")
+    return Containment(c.n, c.mean_bps, c.var_bps2, c.hw_uniform_bps, c.hw_fixed_bps,
+                       float(round_trip_dial_bps), c.contained, c.contained_fixed,
+                       c.point_inside, reason, c.provisional, units)

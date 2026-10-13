@@ -64,6 +64,23 @@ property T-R11's measurement says a returns test lacks.
   UNDECIDED with the registry's reason.
 
 DETERMINISM: no clock (the cycle day is a parameter), no randomness.
+
+Dated note, 2026-10-13 (F68 / CL-210): THIS THRESHOLD IS A BREAK-EVEN, NOT THE SESOI
+===================================================================================
+The bullet above calls the threshold "THE SESOI". Since 2026-10-12 the estate
+has a RULED SESOI (`research/sesoi.py`, CL-65 decision 2: max(4c, c + 50 bps)
+- c over volatility, "a LABEL ... never a pass mark", read by no gate), and the
+two quantities shared one word on the same day's records — a reader of a
+verdict row (`registered-cost SESOI -> ABSENT`) could take the ruled label
+for what retires a strategy, the opposite of the ruling. The threshold here
+is the registered round-trip cost spread over the rule's own round trips per
+bar: the edge's BREAK-EVEN COST, the literature's name for "the cost at which
+net capture is zero" (Grundy & Martin 2001; Frazzini, Israel & Moskowitz),
+stated per round trip. It is now named `breakeven` on the reading and its
+record, `breakeven_per_bar` computes it, and the verdict text says
+break-even. The arithmetic is unchanged, and `edge_state` still accepts the
+legacy keyword `sesoi=` (the F50 gate and its tests call it) — as an alias for
+`breakeven=`, never as a second quantity.
 """
 
 from __future__ import annotations
@@ -105,6 +122,11 @@ BLOCK_MULT = 3
 RHO_CAP = 0.5
 
 PRESENT, ABSENT, UNDECIDED = "PRESENT", "ABSENT", "UNDECIDED"
+
+#: F68 / CL-210: what the threshold IS, on every record.
+THRESHOLD_NAME = ("T-R14 break-even: the registered round-trip cost x the "
+                  "rule's own round trips per bar — NOT the CL-65 SESOI label "
+                  "(research/sesoi.py), which gates nothing")
 
 
 class EdgeCheckMisuse(Exception):
@@ -173,13 +195,16 @@ class EdgeReading:
     block: int
     mean: Optional[float]           # per-bar gross, fraction
     half_width: Optional[float]
-    sesoi: Optional[float]          # per-bar, fraction
+    #: F68 / CL-210: T-R14's break-even cost per bar, fraction — NOT the
+    #: ruled SESOI (research/sesoi.py), which no gate reads.
+    breakeven: Optional[float]
     basis: str
 
     def as_record(self) -> dict:
         return {"state": self.state, "n_blocks": self.n_blocks,
                 "block": self.block, "mean": self.mean,
-                "half_width": self.half_width, "sesoi": self.sesoi,
+                "half_width": self.half_width, "breakeven": self.breakeven,
+                "threshold": THRESHOLD_NAME,
                 "basis": self.basis}
 
 
@@ -194,9 +219,12 @@ def lag1(xs: Sequence[float]) -> Optional[float]:
     return sum((xs[i] - m) * (xs[i - 1] - m) for i in range(1, len(xs))) / v
 
 
+_UNSET = object()
+
+
 def edge_state(fresh: Sequence[float], *, block: int,
-               sesoi: Optional[float], alpha: float = ALPHA,
-               dev_rho: Optional[float] = None) -> EdgeReading:
+               breakeven=_UNSET, alpha: float = ALPHA,
+               dev_rho: Optional[float] = None, sesoi=_UNSET) -> EdgeReading:
     """THE RULE. Block means m_1..m_n, their mean and sample variance, the
     uniform half-width hw. ABSENT iff mean + hw < SESOI; PRESENT iff
     mean - hw > 0; else UNDECIDED. Both bounds are per bar.
@@ -207,18 +235,26 @@ def edge_state(fresh: Sequence[float], *, block: int,
     inflated by (1+rho)/(1-rho) (Lo 2002's AR(1) correction for the Sharpe
     ratio's standard error, grade A); negative dependence is NOT deflated,
     because narrowing a bound on a dev estimate is the anti-conservative
-    direction. Above `RHO_CAP` the reading can never be ABSENT."""
+    direction. Above `RHO_CAP` the reading can never be ABSENT.
+
+    `sesoi=` is the legacy keyword for `breakeven=` (F68 / CL-210); passing
+    both is refused, and passing neither is refused."""
+    if breakeven is _UNSET and sesoi is _UNSET:
+        raise EdgeCheckMisuse("edge_state needs its break-even threshold")
+    if breakeven is not _UNSET and sesoi is not _UNSET:
+        raise EdgeCheckMisuse("breakeven= and its legacy alias sesoi= both given")
+    breakeven = sesoi if breakeven is _UNSET else breakeven
     bm = block_means(list(fresh), block)
     n = len(bm)
-    if sesoi is None:
+    if breakeven is None:
         return EdgeReading(UNDECIDED, n, block, None, None, None,
-                           "no SESOI: the registry cannot price this "
+                           "no break-even: the registry cannot price this "
                            "instrument, so no edge can be called too small")
-    if sesoi <= 0:
-        raise EdgeCheckMisuse("a non-positive SESOI calls every dead edge "
+    if breakeven <= 0:
+        raise EdgeCheckMisuse("a non-positive break-even calls every dead edge "
                               "present-or-undecided and can never retire")
     if n < MIN_BLOCKS:
-        return EdgeReading(UNDECIDED, n, block, None, None, sesoi,
+        return EdgeReading(UNDECIDED, n, block, None, None, breakeven,
                            f"{n} fresh block(s) of {block} bar(s) — below the "
                            f"{MIN_BLOCKS}-block floor for a variance")
     m = sum(bm) / n
@@ -227,29 +263,35 @@ def edge_state(fresh: Sequence[float], *, block: int,
     infl = (1 + min(rho, RHO_CAP)) / (1 - min(rho, RHO_CAP))
     var = statistics.variance(bm) * infl
     hw = uniform_half_width(var, n, rho=1.0 / RHO_TUNE_N, alpha=alpha)
-    if m + hw < sesoi and not too_dependent:
+    if m + hw < breakeven and not too_dependent:
         st = ABSENT
     elif m - hw > 0:
         st = PRESENT
     else:
         st = UNDECIDED
     return EdgeReading(
-        st, n, block, m, hw, sesoi,
+        st, n, block, m, hw, breakeven,
         f"{n} blocks of {block} bar(s): gross mean {m * 1e4:.2f}bps/bar, "
         f"anytime-valid half-width {hw * 1e4:.2f}bps (alpha {alpha} one-sided, "
         f"variance x{infl:.2f} for dev lag-1 rho {rho:.2f}"
         f"{'; ABOVE THE CAP, ABSENT withheld' if too_dependent else ''}), "
-        f"SESOI {sesoi * 1e4:.2f}bps/bar (registered round trip x the rule's "
-        f"own trades per bar) -> {st}")
+        f"break-even {breakeven * 1e4:.2f}bps/bar (registered round trip x the "
+        f"rule's own round trips per bar; not the CL-65 SESOI) -> {st}")
 
 
-def sesoi_per_bar(round_trip_bps: Optional[float],
-                  trades: int, bars: int) -> Optional[float]:
+def breakeven_per_bar(round_trip_bps: Optional[float],
+                      trades: int, bars: int) -> Optional[float]:
     """The registered round-trip cost, spread over the bars the rule's own
-    dev history took per round trip. None where either is unknown."""
+    dev history took per round trip — the edge's break-even cost per bar.
+    None where either is unknown. (Named `sesoi_per_bar` until F68 /
+    CL-210; that name is kept below as an alias for any importer.)"""
     if round_trip_bps is None or bars <= 0 or trades <= 0:
         return None
     return (float(round_trip_bps) / 1e4) * (trades / bars)
+
+
+#: Legacy name (F68 / CL-210): the same function, never a second quantity.
+sesoi_per_bar = breakeven_per_bar
 
 
 def check(*, family: str, params: Mapping, series: Sequence[Tuple[str, float]],
@@ -274,7 +316,7 @@ def check(*, family: str, params: Mapping, series: Sequence[Tuple[str, float]],
     block = max(1, BLOCK_MULT * int(round(statistics.median(runs))))
     fresh, win = fresh_window(rets, held, dates, verdict_on=verdict_on)
     dev_rho = lag1(block_means([rets[d] for d in dev if d in rets], block))
-    reading = edge_state(fresh, block=block, sesoi=sesoi_per_bar(
+    reading = edge_state(fresh, block=block, breakeven=breakeven_per_bar(
         round_trip_bps, len(runs), len(dev)), alpha=alpha, dev_rho=dev_rho)
     out = reading.as_record()
     out.update(win)
@@ -367,7 +409,7 @@ def edge_check_from_stores(repo, *, on: str) -> Callable[[Mapping], dict]:
             if rt is not None else
             "no deployed-size cost for this strategy ("
             + str(dep.get("why") or "no deployment row") [:120]
-            + "): no SESOI, so ABSENT cannot be read")
+            + "): no break-even, so ABSENT cannot be read")
         out["series_symbol"] = rs.symbol
         out["series_declared"] = rs.declared
         return out

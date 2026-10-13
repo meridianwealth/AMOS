@@ -155,7 +155,13 @@ def test_planted_runner_pass_a_strategy_on_the_dial_holds_and_one_inside_clears_
                                      notional_usd=25.0).dial_bps
     _in_dial = _cd.resolve_cost_dial(instrument="CHFZAR.FOREX", on=ON,
                                      notional_usd=25.0).dial_bps
-    rows = [_trade("P-ON", x, ON) for x in _series(0.92 * _on_dial, 15.0, 60, seed=5)]
+    # F68 / CL-208 (2026-10-13): the gate now contains PER FILL within
+    # (1 + COST_MARGIN) x dial / 2 (`containment.contain_cost`), so "just
+    # inside the dial" is 0.92 x THAT limit. Re-derived as G22 was: the plant
+    # input reads the quantity the condition compares against; no assertion
+    # below changes.
+    _on_limit = (1.0 + ct.COST_MARGIN) * _on_dial / 2.0
+    rows = [_trade("P-ON", x, ON) for x in _series(0.92 * _on_limit, 15.0, 60, seed=5)]
     rows += [_trade("P-IN", x, ON) for x in _series(0.3 * _in_dial, 0.5, 60, seed=6)]
     (tmp_path / "telemetry.jsonl").write_text(
         "\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")

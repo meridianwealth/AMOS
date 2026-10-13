@@ -305,8 +305,14 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
     }
     containment = None
     if own_shortfalls_bps is not None:
-        from adaptive_apex.testing.containment import contain
-        c = contain(list(own_shortfalls_bps), cost_dial_bps=cost_dial_bps)
+        # F68 / CL-208 (2026-10-13, R-F68-1 PROVISIONAL): the fills are PER
+        # FILL (one-way) and `cost_dial_bps` is the ROUND TRIP; `contain` was
+        # called with the two as if one unit, so a cost up to 2x the model
+        # read contained. `contain_cost` names both units and the margin.
+        # (d) below is unchanged: its "25% of the dial" with n counted in
+        # fills is the testing spec's own words (T1_exit_up).
+        from adaptive_apex.testing.containment import contain_cost
+        c = contain_cost(list(own_shortfalls_bps), round_trip_dial_bps=cost_dial_bps)
         containment = c.as_record()
         conditions["c_shortfall_contained_in_dial"] = bool(c.contained)
         c_note = c.reason

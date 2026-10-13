@@ -72,6 +72,24 @@ readable at its own knowledge time.
 DETERMINISM
 ===========
 Pure routing and ledger appends; no clock, no randomness, no I/O of its own.
+
+Dated note, 2026-10-13 (F68 / CL-208): THE COST DIAL IS COMPARED IN ONE UNIT
+===========================================================================
+F28's cost dial is the strategy's gross capture PER ROUND TRIP — its
+break-even round-trip cost (`creation_feedback.f28_block`: "the cost at which
+net capture is zero"; the term and its round-trip unit are Grundy & Martin
+2001's and Frazzini, Israel & Moskowitz's). Both writers of
+`observed_cost_bps` record a mean PER FILL, one-way (`testing/forward_intake`
+explicit + implicit over filled trades; `connectors/venue_telemetry` a fill's
+fee), and the router compared the two as one unit, so a cost channel read
+uncrossed until the per-fill cost reached the whole round-trip capture.
+Each side now carries its unit — `Telemetry.observed_cost_unit` (default
+"per_fill", what both writers produce) and `F28Profile.cost_dial_unit`
+(default "round_trip", what F28 records) — and the comparison is made in
+round trips: a per-fill mean x 2 (one entry fill and one exit fill; the
+legs' asymmetry is the registry's sell-side regulatory fee, under 0.1 bps).
+A caller holding a round-trip observation declares it
+(`scripts/mc_cl65_sesoi_v2.py`, decision 3's break-test, always did pass one).
 """
 
 from __future__ import annotations
@@ -101,6 +119,10 @@ ROUTE_DECAY = ("genuine edge decay — retire; fade rate written back to g5 "
                "priors for the edge class")
 
 
+#: F68: the units a cost may be stated in, and the factor to a round trip.
+COST_UNITS = {"per_fill": 2.0, "round_trip": 1.0}
+
+
 class ForwardFeedbackRefused(Exception):
     """The receiving half was asked to act on evidence it does not have."""
 
@@ -117,6 +139,8 @@ class Telemetry:
     observed_drawdown: Optional[float] = None
     regime_edge_faded: bool = False
     running_score_fell: bool = False
+    #: F68 / CL-208: both writers record a per-fill (one-way) mean.
+    observed_cost_unit: str = "per_fill"
 
 
 @dataclass(frozen=True)
@@ -128,6 +152,8 @@ class F28Profile:
     parameter_dial_steps: Optional[float] = None
     regime_lag_dial_bars: Optional[float] = None
     bad_luck_dial_drawdown: Optional[float] = None
+    #: F68 / CL-208: F28 records gross capture per round trip.
+    cost_dial_unit: str = "round_trip"
 
 
 @dataclass(frozen=True)
@@ -144,8 +170,17 @@ class Attribution:
 
 def attribute(telemetry: Telemetry, profile: F28Profile) -> Attribution:
     """R-CL-12: the first dial crossed names the cause and routes the lesson."""
+    for u in (telemetry.observed_cost_unit, profile.cost_dial_unit):
+        if u not in COST_UNITS:
+            raise ForwardFeedbackRefused(
+                f"{telemetry.strategy_id}: cost unit {u!r} is not one of "
+                f"{sorted(COST_UNITS)} — a cost with no unit cannot be compared")
+
+    def _rt(v, unit):
+        return None if v is None else float(v) * COST_UNITS[unit]
     pairs = {
-        "cost": (telemetry.observed_cost_bps, profile.cost_dial_bps),
+        "cost": (_rt(telemetry.observed_cost_bps, telemetry.observed_cost_unit),
+                 _rt(profile.cost_dial_bps, profile.cost_dial_unit)),
         "delay": (telemetry.observed_delay_bars, profile.delay_dial_bars),
         "parameter": (telemetry.observed_parameter_drift_steps,
                       profile.parameter_dial_steps),
@@ -167,8 +202,9 @@ def attribute(telemetry: Telemetry, profile: F28Profile) -> Attribution:
             return Attribution(
                 strategy_id=telemetry.strategy_id, cause=f"{dial} crossed",
                 route=ROUTES[dial], skipped_dials=tuple(skipped),
-                note=(f"observed {observed} against dial {limit}; the lesson "
-                      "routes, the recipe is never edited"))
+                note=(f"observed {observed} against dial {limit}"
+                      + (" (both per round trip)" if dial == "cost" else "")
+                      + "; the lesson routes, the recipe is never edited"))
     # The envelope three-way (monte_carlo_learning): inside -> luck, no
     # action; outside with a causal dial crossed -> attributed above; outside
     # with nothing crossed -> genuine decay.
