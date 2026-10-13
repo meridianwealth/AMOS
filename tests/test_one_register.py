@@ -1223,6 +1223,8 @@ FOLDED_CL_IDS = frozenset({
     "207",    # L59 CR-COST-BLOCK-UNIT — a PRICED block's round trip was the BUY leg; both legs resolved and published, the 2 x BUY fix refuted at up to 17.9477% (F10)
     "215",    # L48 CR-HARNESS-HYGIENE — station 1 keyed by (date, root); each no-op drive in its own world, fenced, I5 HERMETIC; eight planted park rows VOID (F22)
     "218",    # L48 CR-HARNESS-HYGIENE — the no-op gate normalises exactly each version's own source digest, so a comment-only edit reads GREEN (F22)
+    "212",    # L58 CR-DATA-ACTS — the pre-sample block store and CL-41 (i)'s counted re-judgement; route 2 takeable where vendor history exists (F70, addendum 695)
+    "213",    # L58 CR-DATA-ACTS — vendor split records applied on read where the data confirm them; the refetch act run (F70, addendum 695)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
