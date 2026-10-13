@@ -1072,3 +1072,10 @@ CL-216, CL-217, ledger addendum 699):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **At what SIZE is a published cost figure true, and is it the cost or only a floor?** | `adaptive_apex/prospecting/cost_coverage.py` — every block carries `notional_usd` (the size it answers FOR), `figure_notional_usd` (where its figure was measured or resolved; None for a venue TOUCH figure, which no size enters), `notional_basis` and `round_trip_is_lower_bound`. A measured row's own by-notional map is READ at the answered size; a figure true only at another size is not published under this one. **A Kraken venue-measured figure is the touch round trip and a LOWER BOUND at the creation notional**: the one recorded book read is published as evidence and never charged (R-CL216-3), because charging it failed its break test once the true cost is half the visible walk. The fx carry to the creation notional is `adaptive_apex/research/cell_cost.py` `block_round_trip`, from the figure's own size. The measurement size grid CONTAINS the coverage grid and both decision notionals (`adaptive_apex/execution/per_instrument_cost.py`). The gate is `scripts/mc_cl216_cost_notional_basis.py`; read `research/R-CL216-CL217-cost-notional-and-grids.md` §5 before changing the charge |
+
+*Dated addition, 2026-10-13 (append, not a table edit; ledger addendum
+700):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **I found something my build will not finish — fix it, log it, or leave it?** | `FIX_DRILL.md`'s 2026-10-13 LEFTOVERS addition, ruled by Hussain: fix it in this session only inside your build's own diff, outside every HALT class, with no check changed and its own plant and twin, and log it FIXED through the fault door; otherwise it is a fault row now (one needing Hussain says so in its own cell). Your addendum and row carry a LEFTOVERS block with every line tagged — a row never closes with an untagged leftover. The closing gate and the nightly read are register rows I60 and I61, not yet built; `research/R-LEFTOVER-ROUTE.md` carries the measurement and the break-test |

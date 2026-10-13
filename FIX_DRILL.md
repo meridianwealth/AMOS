@@ -62,3 +62,38 @@ session marks its register row finished through the register's own route (an
 apply script that proves every other line byte-identical — no tool edits the
 register, HC-39d). Folding the checker's fix items into the one register is a
 separate act, scoped in that research note and not done here.
+
+*Dated addition, 2026-10-13 (ruled by Hussain in session, verbatim "yes";
+ledger addendum 700; `research/R-LEFTOVER-ROUTE.md`).* **LEFTOVERS — what a
+build does with what it finds and does not finish.** Applies at steps 19 and
+22 to every item a build would otherwise write as "not done", "not finished",
+"honest limits" or "named and NOT done".
+
+1. **Fix it in this session only when ALL five hold:** (a) the fix lands only
+   in files this build already changes for its own row — its own diff, never
+   its claim (claims are routinely widened) and never a file only the gap
+   needs; (b) the act is in none of the eight HALT classes of step 6, and an
+   act you cannot classify is a HALT; (c) it changes no scenario, threshold,
+   criterion or gate (R3); (d) it carries its own RED plant and GREEN twin and
+   runs in this build's `prove` and full suite; (e) it is still logged through
+   the fault door and marked FIXED in the same commit.
+2. **Everything else is a fault row, now,** through `tools/log_fault.py`. A
+   leftover that needs Hussain is a row whose "Needs a ruling" cell says so —
+   never only a sentence in the ledger, which the sitting can miss.
+3. **The addendum and the row carry a LEFTOVERS block,** one line per item,
+   each tagged exactly one of: `FIXED CL-n`, `CL-n`, `RULING CL-n`, or
+   `LIMIT — <reason>` (by design, a ruled id, or a measured price). A row is
+   not marked finished while any line is untagged or names an id that does
+   not resolve. *(R-LEFTOVER-1, self-resolved and PROVISIONAL until
+   Hussain's confirm, addendum 700: a fifth tag, `ROW <Seq>`, for an item an
+   OPEN register row other than this build's own already carries — a fault
+   row for it would only duplicate that row.)*
+4. **The nightly reads the block** and reopens a finished row holding an
+   untagged line or a dead id.
+
+**What is NOT yet built, stated:** the gate in 3 waits on the builder's
+"finished" verb (the 2026-10-09 note above) and the nightly read in 4 is not
+written; register rows I60 and I61 carry them. Until then a session applies
+1–3 by hand, and the addendum's LEFTOVERS block is the record. **The known
+gap:** a `LIMIT` tag is checked for a reason, never for its truth; the line
+stays in the report Hussain reads.
