@@ -567,7 +567,16 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: file's `_cl` filter, twice, identical: **239 active, 182 disposed, 57
 #: without** (max id 245). Peers' CL-220 and CL-221, on disk and unbanked
 #: as this was written, are NOT counted; their sessions bank them.
-UNFOLDED_CL_BASELINE = 57   # RAISED 2026-10-13 by addendum 701 (+24: CL-222..CL-245), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 57~~   # RAISED 2026-10-13 by addendum 701 (+24: CL-222..CL-245), measured on HEAD+mine
+#: LOWERED 2026-10-13 by the F13 fold (L62 CR-BREADTH-AND-THEME, session
+#: prod-40, addendum 703): CL-18, CL-32, CL-33, CL-35, CL-98 and CL-220
+#: folded (-6); CL-220 and CL-221 (the two rows 701's note left to their
+#: session) and CL-246..CL-248 (this fold's leftovers, logged through the
+#: door, all OPEN) banked (+5). MEASURED on HEAD PLUS THIS FOLD'S OWN LINES
+#: (the vault at cd98c4f plus these five rows, HEAD's dispositions plus the
+#: six above) with `build_index()` and this file's `_cl` filter, twice,
+#: identical: **244 active, 188 disposed, 56 without** (max id 248).
+UNFOLDED_CL_BASELINE = 56   # LOWERED 2026-10-13 by the F13 fold (-6 folded, +5 banked), measured on HEAD+mine
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
@@ -1247,6 +1256,12 @@ FOLDED_CL_IDS = frozenset({
     "213",    # L58 CR-DATA-ACTS — vendor split records applied on read where the data confirm them; the refetch act run (F70, addendum 695)
     "216",    # L61 CR-COST-NOTIONAL-BASIS — a measured block says where its figure is true, reads the row's map, declares a touch figure a lower bound; the carry starts from the figure's size (F10)
     "217",    # L61 CR-COST-NOTIONAL-BASIS — the measurement grid contains the coverage grid and both decision notionals, checked (F10)
+    "18",     # L62 CR-BREADTH-AND-THEME — the ruled effective rank recorded yearly with its sd; never-fall read on cluster representatives (F13)
+    "32",     # L62 CR-BREADTH-AND-THEME — the theme coverage map: which return sources the estate captures, and why not the rest (F13)
+    "33",     # L62 CR-BREADTH-AND-THEME — reachability derived from per-theme routes and the permission owners, never asserted (F13)
+    "35",     # L62 CR-BREADTH-AND-THEME — R2's two conjuncts measured; every hunted family dated in the admission register (F13)
+    "98",     # L62 CR-BREADTH-AND-THEME — F04's variant cap named to the protocol lens, P6.2 reached (F13)
+    "220",    # L62 CR-BREADTH-AND-THEME — a constant stream is excluded from every breadth figure and named (F13)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

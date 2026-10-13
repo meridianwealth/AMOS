@@ -1,0 +1,352 @@
+{
+ "seed": 20261013,
+ "plant": "zero_as_independent",
+ "preregistration_sha1": "833ef7daee298c16678a8d3fc96831d282775a3c",
+ "preregistration_addendum_sha1": "61279c4ed0d90d0bca453957e3a001f808a7564f",
+ "preregistration_addendum2_sha1": "428646f66951e02a9257db74fc29df52771a5390",
+ "preregistration_addendum3_sha1": "b57ee12d8f5263a67d800febb1f07b6658eaf1ae",
+ "I1": {
+  "green": false,
+  "literal_exceeds": true,
+  "bhy_controls": true,
+  "bhy_power_f010_k60": 0.485,
+  "table": {
+   "null_iid": {
+    "1": {
+     "literal": 0.065,
+     "bhy": 0.065
+    },
+    "5": {
+     "literal": 0.2375,
+     "bhy": 0.0225
+    },
+    "20": {
+     "literal": 0.65,
+     "bhy": 0.02
+    },
+    "60": {
+     "literal": 0.9525,
+     "bhy": 0.015
+    },
+    "200": {
+     "literal": 1.0,
+     "bhy": 0.015
+    }
+   },
+   "null_rho05": {
+    "1": {
+     "literal": 0.0375,
+     "bhy": 0.0375
+    },
+    "5": {
+     "literal": 0.1675,
+     "bhy": 0.025
+    },
+    "20": {
+     "literal": 0.36,
+     "bhy": 0.0125
+    },
+    "60": {
+     "literal": 0.4975,
+     "bhy": 0.015
+    },
+    "200": {
+     "literal": 0.635,
+     "bhy": 0.0125
+    }
+   },
+   "edge": {
+    "f0.05_k20": {
+     "literal": 0.8275,
+     "bhy": 0.18
+    },
+    "f0.05_k60": {
+     "literal": 1.0,
+     "bhy": 0.31
+    },
+    "f0.05_k200": {
+     "literal": 1.0,
+     "bhy": 0.4225
+    },
+    "f0.1_k20": {
+     "literal": 0.9275,
+     "bhy": 0.3275
+    },
+    "f0.1_k60": {
+     "literal": 1.0,
+     "bhy": 0.485
+    },
+    "f0.1_k200": {
+     "literal": 1.0,
+     "bhy": 0.705
+    },
+    "f0.25_k20": {
+     "literal": 0.99,
+     "bhy": 0.645
+    },
+    "f0.25_k60": {
+     "literal": 1.0,
+     "bhy": 0.8375
+    },
+    "f0.25_k200": {
+     "literal": 1.0,
+     "bhy": 0.935
+    }
+   }
+  },
+  "reps": 400,
+  "reported_only": "D1 decided by its pre-registered lines: BHY DROPPED (power at f 0.10, k 60 under 0.50); the shipped screen leg is the ruling's literal words and the finding is carried as breadth_admission.SCREEN_LEG_FINDING"
+ },
+ "I2": {
+  "actA_raw_fall": 0.0,
+  "actB_raw_fall": 1.0,
+  "actC_raw_fall": 1.0,
+  "actD_raw_fall": 1.0,
+  "actA_raw_delta_mean": 0.1324,
+  "actB_raw_delta_mean": -0.5079,
+  "actC_raw_delta_mean": -0.0543,
+  "actD_raw_delta_mean": -1.7733,
+  "green": true
+ },
+ "I7": {
+  "actA_rep_fall": 0.475,
+  "actB_rep_fall": 1.0,
+  "actC_rep_fall": 0.0,
+  "actD_rep_fall": 0.0,
+  "actA_rep_delta_mean": -0.0023,
+  "actB_rep_delta_mean": -0.613,
+  "actC_rep_delta_mean": 0.0052,
+  "actD_rep_delta_mean": 0.2054,
+  "green": false,
+  "reported_only": "D7 as pre-registered FAILED on act A in the development run; superseded by D8 (addendum 2)"
+ },
+ "I8": {
+  "actA_rep_fall": 0.0,
+  "actB_rep_fall": 1.0,
+  "actC_rep_fall": 0.0,
+  "actD_rep_fall": 0.0,
+  "actA_rep_delta_mean": -0.0023,
+  "actB_rep_delta_mean": -0.613,
+  "actC_rep_delta_mean": 0.0052,
+  "actD_rep_delta_mean": 0.2054,
+  "green_d8": true,
+  "green_d9": true,
+  "green": true
+ },
+ "I3": {
+  "reported_only": true,
+  "true_sources": "K",
+  "table": {
+   "K3_clean": {
+    "effective_rank": [
+     4.272,
+     0.223
+    ],
+    "participation_ratio": [
+     3.445,
+     0.193
+    ],
+    "mp_signal": [
+     2.833,
+     0.373
+    ],
+    "clusters": [
+     3,
+     0.0
+    ]
+   },
+   "K3_duplicates": {
+    "effective_rank": [
+     4.129,
+     0.594
+    ],
+    "participation_ratio": [
+     3.073,
+     0.575
+    ],
+    "mp_signal": [
+     2.5,
+     0.764
+    ],
+    "clusters": [
+     3,
+     0.0
+    ]
+   },
+   "K3_low_exposure": {
+    "effective_rank": [
+     6.583,
+     0.346
+    ],
+    "participation_ratio": [
+     5.283,
+     0.399
+    ],
+    "mp_signal": [
+     2.333,
+     0.745
+    ],
+    "clusters": [
+     6,
+     0.0
+    ]
+   },
+   "K3_noise": {
+    "effective_rank": [
+     6.771,
+     0.283
+    ],
+    "participation_ratio": [
+     5.478,
+     0.109
+    ],
+    "mp_signal": [
+     2.667,
+     0.471
+    ],
+    "clusters": [
+     6,
+     0.0
+    ]
+   },
+   "K6_clean": {
+    "effective_rank": [
+     7.75,
+     0.508
+    ],
+    "participation_ratio": [
+     6.175,
+     0.332
+    ],
+    "mp_signal": [
+     4.333,
+     0.745
+    ],
+    "clusters": [
+     6,
+     0.0
+    ]
+   },
+   "K6_duplicates": {
+    "effective_rank": [
+     7.506,
+     0.833
+    ],
+    "participation_ratio": [
+     5.6,
+     0.793
+    ],
+    "mp_signal": [
+     4.667,
+     1.106
+    ],
+    "clusters": [
+     6,
+     0.0
+    ]
+   },
+   "K6_low_exposure": {
+    "effective_rank": [
+     10.362,
+     0.451
+    ],
+    "participation_ratio": [
+     8.361,
+     0.472
+    ],
+    "mp_signal": [
+     4.667,
+     0.943
+    ],
+    "clusters": [
+     9,
+     0.0
+    ]
+   },
+   "K6_noise": {
+    "effective_rank": [
+     10.518,
+     0.458
+    ],
+    "participation_ratio": [
+     8.322,
+     0.474
+    ],
+    "mp_signal": [
+     4.667,
+     0.943
+    ],
+    "clusters": [
+     9,
+     0.0
+    ]
+   }
+  },
+  "reps": 6
+ },
+ "I4": {
+  "green": true,
+  "rates": {
+   "new_5of5": 1.0,
+   "variant_5of5": 1.0,
+   "new_1of5": 1.0
+  },
+  "reps": 40
+ },
+ "I5": {
+  "green": false,
+  "without": 6.543038449177685,
+  "with_zero_stream": 7.327434931197608,
+  "excluded": {}
+ },
+ "I6": {
+  "green": true,
+  "a_today": true,
+  "b_futures": true,
+  "c_rates_carry_closed": true,
+  "d_no_volume": true,
+  "today": {
+   "momentum": "LIVE",
+   "short_term_reversal": "LIVE",
+   "seasonality": "LIVE",
+   "low_risk": "LIVE",
+   "skewness": "REACHABLE_NO_FAMILY",
+   "liquidity": "LIVE",
+   "regime_fragility": "LIVE",
+   "value": "OUT_OF_MANDATE",
+   "quality": "OUT_OF_MANDATE",
+   "profitability": "OUT_OF_MANDATE",
+   "investment": "OUT_OF_MANDATE",
+   "accruals": "OUT_OF_MANDATE",
+   "debt_issuance": "OUT_OF_MANDATE",
+   "leverage": "OUT_OF_MANDATE",
+   "profit_growth": "OUT_OF_MANDATE",
+   "size": "OUT_OF_MANDATE",
+   "carry": "OUT_OF_MANDATE"
+  },
+  "futures": {
+   "momentum": "LIVE",
+   "short_term_reversal": "LIVE",
+   "seasonality": "LIVE",
+   "low_risk": "LIVE",
+   "skewness": "REACHABLE_NO_FAMILY",
+   "liquidity": "LIVE",
+   "regime_fragility": "LIVE",
+   "value": "OUT_OF_MANDATE",
+   "quality": "OUT_OF_MANDATE",
+   "profitability": "OUT_OF_MANDATE",
+   "investment": "OUT_OF_MANDATE",
+   "accruals": "OUT_OF_MANDATE",
+   "debt_issuance": "OUT_OF_MANDATE",
+   "leverage": "OUT_OF_MANDATE",
+   "profit_growth": "OUT_OF_MANDATE",
+   "size": "OUT_OF_MANDATE",
+   "carry": "OUT_OF_MANDATE"
+  }
+ },
+ "failed": [
+  "I5"
+ ],
+ "verdict": "RED \u2014 4 of 5 asserted invariants hold (I1, I3 and I7 reported only), plant zero_as_independent",
+ "digest": "860c4292a933"
+}

@@ -1389,6 +1389,20 @@ CL_DISPOSITION: dict = {
     # decision notionals, a checked relation where a false comment stood.
     "216": "CR-COST-NOTIONAL-BASIS",
     "217": "CR-COST-NOTIONAL-BASIS",
+    # L62 CR-BREADTH-AND-THEME (F13, 2026-10-13). CL-18 - the ruled effective
+    # rank is RECORDED with its sd and never-fall is read on cluster
+    # representatives (the cap's act recorded as R3's price). CL-32 - the
+    # coverage map says which return sources the estate captures. CL-33 -
+    # reachability derived from per-theme routes and the permission owners.
+    # CL-35 - admission measured (R2's two conjuncts) and every hunted family
+    # dated in `config/family_admissions.yaml`. CL-98 - F04's cap named to the
+    # protocol lens (P6.2 reached). CL-220 - a constant stream is not a bet.
+    "18": "CR-BREADTH-AND-THEME",
+    "32": "CR-BREADTH-AND-THEME",
+    "33": "CR-BREADTH-AND-THEME",
+    "35": "CR-BREADTH-AND-THEME",
+    "98": "CR-BREADTH-AND-THEME",
+    "220": "CR-BREADTH-AND-THEME",
 }
 
 

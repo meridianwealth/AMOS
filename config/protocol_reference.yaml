@@ -405,13 +405,22 @@ items:
       the search space per theme is bounded in code — addendum 534 R3 rules
       TWO variants per theme per instrument, a third only by a dated ruling
       — and a module refuses the third.
-    modules: []
+    modules:
+      - adaptive_apex/research/theme_variants.py
     exercise: null
-    faults: [CL-44]
+    faults: [CL-44, CL-98]
     note: >-
       ruled 2026-10-03 (addendum 534, R3) and nothing enforces it yet: the
       present grids of 9-12 points are retired by ruling, not by code. ABSENT
       until the bound is a module a loop calls.
+      DATED NOTE 2026-10-13 (F13, CL-98's fold): the sentence above was true
+      when written and is no longer — F04 (addendum 694) built
+      theme_variants.py, whose loader refuses a third variant without a dated
+      ruling naming what it tests, and the creation loop calls it at every
+      cell (scripts/loop_background.py f04_gate). The module is named here so
+      the lens grades reach; the item stays UNEXERCISED until a planted third
+      variant is refused on the harness ledger. The grid clause is met by
+      construction (R-F04-7: no production path selects over a grid).
 
   - id: P6.3
     category: "6 Model Complexity"

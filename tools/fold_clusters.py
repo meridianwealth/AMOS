@@ -301,7 +301,7 @@ CLUSTERS = (
                   "reachability is not derived from the mandate, breadth "
                   "admission is never measured, and the ruled "
                   "two-variants-per-theme bound is enforced by no module",
-        rows=("18", "32", "33", "35", "98"),
+        rows=("18", "32", "33", "35", "98", "220"),
         files=("adaptive_apex/research/trial_clustering.py",
                "adaptive_apex/compliance/sharia.py",
                "adaptive_apex/compliance/admission.py"),
@@ -1005,6 +1005,14 @@ CLUSTERS = (
         note="These are DATA acts, not code fixes: sourcing deeper history (development-only extensions, the holdout boundary fixed by date), refetching or recording what repairs a defective series, adding a field source. Rank by the fold's tier-1 count first. A kind with parked cells and no item reads OPEN ITEM OWED in the fold and `tools/data_gaps.py --draft` writes its door draft.",
     ),
     Cluster(
+        key="F71-PERMISSION-OWNERS-DISAGREE",
+        mechanism="the compliance permission records (ruling, pre-trade gate, class sign-off, external standard) disagree about what is permitted",
+        rows=("221",),
+        files=("adaptive_apex/compliance/sharia.py", "data/compliance/authority_signoff.json"),
+        tier=3,
+        note="TOUCHES COMPLIANCE and needs a Sharia-authority ruling before any code moves. AMOS is Sharia-SCREENED, never compliant. DECLINED PROPOSALS at intake — F13-BREADTH-AND-THEME: F13 READS the permissions to derive theme reachability; this fault is a disagreement among the permission OWNERS themselves, and its resolution is a Sharia ruling, not a breadth or theme mechanism.",
+    ),
+    Cluster(
         key="F72-FILL-CAPTURE-UNSCHEDULED",
         mechanism="the venue fill capture (`scripts/capture_venue_telemetry.py`) has no scheduled runner, so every reader of the captured fills (the book ladder in `adaptive_apex/testing/venue_book.py`) reads UNMEASURED",
         rows=("227",),
@@ -1035,6 +1043,22 @@ CLUSTERS = (
         files=("scripts/cost_sensitivity_weekly.py", "scripts/daemon_manager.py"),
         tier=3,
         note="Read the last summary's date (it is already written) and sleep the remainder. The restart churn that triggers it is F22's (the uncommitted-restart row); fixing either one alone reduces the waste but does not remove it. DECLINED PROPOSALS at intake — F08-HUNT-BY-SHAPE: F08 is the creation loop's hunt allocator; this is a weekly health job's cadence; F22-HARNESS-HYGIENE: F22 holds harness and daemon-manager behaviour (what a restart picks up, CL-244); this fault is the weekly job's own schedule: it keys its run on process start and keeps no record of its last run, so it re-runs on ANY start, whatever caused it - the fix is in the job, not the manager; F28-LIVE-PATH-RESIDUE: F28 is the live order path's residue (locks, partial fills); this is no order path; F32-REGIME-LOOPS-NOT-RUNNING: F32 was two loops never registered; this loop is registered and runs too often.",
+    ),
+    Cluster(
+        key="F76-BREADTH-RULING-WORDS",
+        mechanism="a ruled breadth or theme rule (addendum 533) whose words, built as written, cannot do what the rule is for",
+        rows=("246", "247"),
+        files=("adaptive_apex/research/breadth_admission.py", "adaptive_apex/research/theme_coverage.py"),
+        tier=3,
+        note="Rulings first: each row needs Hussain's ruling before any code moves; F13 (L62) built the rules as worded and measured the gap. DECLINED PROPOSALS at intake — F13-BREADTH-AND-THEME: F13 is folded in the same act as L62 and builds the rules as worded; this row is the ruling the words owe, which the fold cannot take.",
+    ),
+    Cluster(
+        key="F77-BREADTH-RECORD-UNSCHEDULED",
+        mechanism="a ruled periodic breadth measurement with no scheduler and no due alarm",
+        rows=("248",),
+        files=("tools/breadth.py", "adaptive_apex/health/scheduler.py"),
+        tier=2,
+        note="Wire the yearly record to the heavy tier with a due receipt; never read the clock inside the record.",
     ),
 )
 

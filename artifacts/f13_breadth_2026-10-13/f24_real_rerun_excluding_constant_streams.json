@@ -1,0 +1,914 @@
+{
+ "R24": {
+  "green": [
+   "the same worlds, the same seed, no flag: I1-I6 OK and exit 0."
+  ],
+  "red": [
+   "--plant-covariance: the spectrum is taken from the COVARIANCE matrix instead of the correlation matrix. I4 RED exactly (scale invariance is lost), and I1/I3 RED by magnitude \u2014 the independent world reads 3.38 of 16 because the high-variance streams become the whole book.",
+   "--plant-pad-short-streams: ragged streams are zero-padded to the longest length instead of truncated to the overlap. I5 RED on every ragged world (the reported bar count becomes the longest).",
+   "--plant-ceiling-at-n: the noise ceiling is asserted to be N rather than measured at the same (N, T). I6 RED on the short-window world, which then reads COLLINEAR."
+  ],
+  "same_path": "`family_collinearity.correlation_matrix` / `noise_ceiling` / `verdict` are the shipped functions; a plant rebinds exactly one of them at the module and restores it in a finally block, and plant and twin consume the identical planted worlds at the identical seed.",
+  "seeds": {
+   "fixed": [
+    20261008
+   ],
+   "fresh": "--seed, run on the day"
+  }
+ },
+ "deterministic_on_a_repeat": null,
+ "invariants": {
+  "analytic_clustered_pr": 4.0379,
+  "failed": [],
+  "notes": {
+   "I1": "independent, T=3300: PR=15.944 of 16",
+   "I2": "one factor, T=3300: PR=1.004",
+   "I3": "clustered (4, 3, 3, 2, 2, 2) within 0.85 across 0.35: sample PR=4.175 against the closed form 4.038, gap 0.137",
+   "I4": "rescaling one stream by 1000x moves PR by at most 1.78e-15 across the three worlds",
+   "I5": "ragged world: streams span 2888..3300 bars; the figure reports 2888",
+   "I6": "independent at T=24: PR=9.383, measured noise ceiling 9.730 +/- 0.519 (min 8.709) -> INDISTINGUISHABLE",
+   "I6b": "the same ceiling still calls the clustered world COLLINEAR at T=24 (PR=3.018) \u2014 I6 is not met by a ceiling that calls everything quiet",
+   "bounds": "PR and ENB inside (0, 16] on all six worlds"
+  },
+  "ok": true,
+  "scale_breaches": {
+   "clustered": "1.776e-15",
+   "independent": "0.000e+00",
+   "one_factor": "4.441e-16"
+  },
+  "short_window_verdicts": [
+   {
+    "ceiling_mean": 9.7299,
+    "ceiling_min": 8.7087,
+    "ceiling_sd": 0.519396,
+    "label": "independent/short",
+    "n_bars": 24,
+    "participation_ratio": 9.3828,
+    "sd_below_ceiling": 0.7,
+    "state": "INDISTINGUISHABLE"
+   },
+   {
+    "ceiling_mean": 9.7299,
+    "ceiling_min": 8.7087,
+    "ceiling_sd": 0.519396,
+    "label": "clustered/short",
+    "n_bars": 24,
+    "participation_ratio": 3.0185,
+    "sd_below_ceiling": 12.9,
+    "state": "COLLINEAR"
+   }
+  ],
+  "worlds": {
+   "clustered": {
+    "cost": 0.0,
+    "effective_number_of_bets": 6.6753,
+    "equicorrelated_rho": 0.4346,
+    "label": "clustered",
+    "n_bars": 3300,
+    "n_streams": 16,
+    "names": [
+     "f00",
+     "f01",
+     "f02",
+     "f03",
+     "f04",
+     "f05",
+     "f06",
+     "f07",
+     "f08",
+     "f09",
+     "f10",
+     "f11",
+     "f12",
+     "f13",
+     "f14",
+     "f15"
+    ],
+    "participation_ratio": 4.1748,
+    "spectrum": [
+     7.035542,
+     2.023529,
+     1.675508,
+     1.360823,
+     1.216746,
+     1.163639,
+     0.165703,
+     0.163044,
+     0.162363,
+     0.155496,
+     0.15142,
+     0.149956,
+     0.148126,
+     0.147028,
+     0.144238,
+     0.136837
+    ],
+    "strongest_pairs": [
+     [
+      "f14",
+      "f15",
+      0.8552
+     ],
+     [
+      "f00",
+      "f02",
+      0.8531
+     ],
+     [
+      "f02",
+      "f03",
+      0.8515
+     ]
+    ],
+    "top_eigenvalue_share": 0.43972
+   },
+   "clustered_ragged": {
+    "cost": 0.0,
+    "effective_number_of_bets": 6.5399,
+    "equicorrelated_rho": 0.4442,
+    "label": "clustered/ragged",
+    "n_bars": 2888,
+    "n_streams": 16,
+    "names": [
+     "f00",
+     "f01",
+     "f02",
+     "f03",
+     "f04",
+     "f05",
+     "f06",
+     "f07",
+     "f08",
+     "f09",
+     "f10",
+     "f11",
+     "f12",
+     "f13",
+     "f14",
+     "f15"
+    ],
+    "participation_ratio": 4.0411,
+    "spectrum": [
+     7.209161,
+     1.980218,
+     1.670593,
+     1.349668,
+     1.188476,
+     1.096797,
+     0.164602,
+     0.162757,
+     0.156177,
+     0.153645,
+     0.153032,
+     0.151061,
+     0.146395,
+     0.144619,
+     0.138586,
+     0.134214
+    ],
+    "strongest_pairs": [
+     [
+      "f04",
+      "f05",
+      0.8545
+     ],
+     [
+      "f12",
+      "f13",
+      0.8523
+     ],
+     [
+      "f10",
+      "f11",
+      0.8522
+     ]
+    ],
+    "top_eigenvalue_share": 0.45057
+   },
+   "clustered_short": {
+    "cost": 0.0,
+    "effective_number_of_bets": 4.9912,
+    "equicorrelated_rho": 0.5355,
+    "label": "clustered/short",
+    "n_bars": 24,
+    "n_streams": 16,
+    "names": [
+     "f00",
+     "f01",
+     "f02",
+     "f03",
+     "f04",
+     "f05",
+     "f06",
+     "f07",
+     "f08",
+     "f09",
+     "f10",
+     "f11",
+     "f12",
+     "f13",
+     "f14",
+     "f15"
+    ],
+    "participation_ratio": 3.0185,
+    "spectrum": [
+     8.67874,
+     2.158992,
+     1.550283,
+     1.091423,
+     0.858447,
+     0.524462,
+     0.331455,
+     0.220758,
+     0.157882,
+     0.144519,
+     0.091987,
+     0.074766,
+     0.041605,
+     0.034503,
+     0.031527,
+     0.00865
+    ],
+    "strongest_pairs": [
+     [
+      "f00",
+      "f03",
+      0.9343
+     ],
+     [
+      "f00",
+      "f01",
+      0.9136
+     ],
+     [
+      "f02",
+      "f03",
+      0.9045
+     ]
+    ],
+    "top_eigenvalue_share": 0.54242
+   },
+   "independent": {
+    "cost": 0.0,
+    "effective_number_of_bets": 15.9717,
+    "equicorrelated_rho": 0.0154,
+    "label": "independent",
+    "n_bars": 3300,
+    "n_streams": 16,
+    "names": [
+     "f00",
+     "f01",
+     "f02",
+     "f03",
+     "f04",
+     "f05",
+     "f06",
+     "f07",
+     "f08",
+     "f09",
+     "f10",
+     "f11",
+     "f12",
+     "f13",
+     "f14",
+     "f15"
+    ],
+    "participation_ratio": 15.9435,
+    "spectrum": [
+     1.104248,
+     1.085904,
+     1.066169,
+     1.057169,
+     1.042675,
+     1.035398,
+     1.017337,
+     1.006491,
+     0.979197,
+     0.97589,
+     0.97163,
+     0.959918,
+     0.948527,
+     0.930915,
+     0.914962,
+     0.903568
+    ],
+    "strongest_pairs": [
+     [
+      "f05",
+      "f08",
+      0.0438
+     ],
+     [
+      "f05",
+      "f14",
+      0.0365
+     ],
+     [
+      "f00",
+      "f03",
+      0.0357
+     ]
+    ],
+    "top_eigenvalue_share": 0.06902
+   },
+   "independent_short": {
+    "cost": 0.0,
+    "effective_number_of_bets": 11.3206,
+    "equicorrelated_rho": 0.2168,
+    "label": "independent/short",
+    "n_bars": 24,
+    "n_streams": 16,
+    "names": [
+     "f00",
+     "f01",
+     "f02",
+     "f03",
+     "f04",
+     "f05",
+     "f06",
+     "f07",
+     "f08",
+     "f09",
+     "f10",
+     "f11",
+     "f12",
+     "f13",
+     "f14",
+     "f15"
+    ],
+    "participation_ratio": 9.3828,
+    "spectrum": [
+     3.12251,
+     2.341992,
+     1.76706,
+     1.578996,
+     1.358136,
+     1.146737,
+     1.055482,
+     0.896288,
+     0.724146,
+     0.578173,
+     0.521038,
+     0.365217,
+     0.220354,
+     0.184932,
+     0.081445,
+     0.057493
+    ],
+    "strongest_pairs": [
+     [
+      "f07",
+      "f14",
+      0.5979
+     ],
+     [
+      "f02",
+      "f12",
+      0.5025
+     ],
+     [
+      "f00",
+      "f02",
+      0.4956
+     ]
+    ],
+    "top_eigenvalue_share": 0.19516
+   },
+   "one_factor": {
+    "cost": 0.0,
+    "effective_number_of_bets": 1.0194,
+    "equicorrelated_rho": 0.9979,
+    "label": "one_factor",
+    "n_bars": 3300,
+    "n_streams": 16,
+    "names": [
+     "f00",
+     "f01",
+     "f02",
+     "f03",
+     "f04",
+     "f05",
+     "f06",
+     "f07",
+     "f08",
+     "f09",
+     "f10",
+     "f11",
+     "f12",
+     "f13",
+     "f14",
+     "f15"
+    ],
+    "participation_ratio": 1.0039,
+    "spectrum": [
+     15.969062,
+     0.002298,
+     0.002258,
+     0.002216,
+     0.002189,
+     0.002168,
+     0.002164,
+     0.002081,
+     0.002042,
+     0.002021,
+     0.002009,
+     0.001981,
+     0.001916,
+     0.001894,
+     0.001881,
+     0.00182
+    ],
+    "strongest_pairs": [
+     [
+      "f01",
+      "f10",
+      0.9981
+     ],
+     [
+      "f10",
+      "f13",
+      0.9981
+     ],
+     [
+      "f01",
+      "f04",
+      0.9981
+     ]
+    ],
+    "top_eigenvalue_share": 0.99807
+   }
+  }
+ },
+ "planted": [],
+ "real": {
+  "cache_dir": "data/cache",
+  "rows": [
+   {
+    "breadth": {
+     "cost": 0.0,
+     "effective_number_of_bets": 9.9707,
+     "equicorrelated_rho": 0.3625,
+     "label": "AMD",
+     "n_bars": 8982,
+     "n_streams": 20,
+     "names": [
+      "aux_extreme",
+      "aux_trend",
+      "bollinger_squeeze",
+      "breakout",
+      "dead_cat",
+      "divergence",
+      "hull_ma",
+      "lead_lag",
+      "log_corridor",
+      "ma_cross",
+      "ma_crossover",
+      "macd",
+      "martingale_dca",
+      "rsi_reversion",
+      "seasonality",
+      "stoch_rsi",
+      "stretch_reversion",
+      "ts_momentum",
+      "vcp",
+      "volume_spike"
+     ],
+     "participation_ratio": 5.7198,
+     "spectrum": [
+      7.411037,
+      2.593482,
+      1.458301,
+      1.025715,
+      0.9942,
+      0.932044,
+      0.882659,
+      0.843583,
+      0.773357,
+      0.659968,
+      0.503192,
+      0.345505,
+      0.310658,
+      0.277334,
+      0.2305,
+      0.206025,
+      0.179635,
+      0.148631,
+      0.136721,
+      0.087454
+     ],
+     "strongest_pairs": [
+      [
+       "ma_cross",
+       "ma_crossover",
+       0.8839
+      ],
+      [
+       "hull_ma",
+       "macd",
+       0.8482
+      ],
+      [
+       "divergence",
+       "stretch_reversion",
+       0.8303
+      ]
+     ],
+     "top_eigenvalue_share": 0.37055
+    },
+    "cl18_cited_pr": 4.48,
+    "drift_vs_cl18": 1.2398,
+    "excluded_no_exposure": [
+     "low_vol_rank",
+     "vrp_timing"
+    ],
+    "label": "AMD",
+    "refused": {},
+    "state": "MEASURED",
+    "stem": "AMD_US",
+    "verdict": {
+     "ceiling_mean": 19.9579,
+     "ceiling_min": 19.9497,
+     "ceiling_sd": 0.004082,
+     "label": "AMD",
+     "n_bars": 8982,
+     "participation_ratio": 5.7198,
+     "sd_below_ceiling": 3488.1,
+     "state": "COLLINEAR"
+    }
+   },
+   {
+    "breadth": {
+     "cost": 0.0,
+     "effective_number_of_bets": 7.7686,
+     "equicorrelated_rho": 0.4309,
+     "label": "BTC",
+     "n_bars": 5644,
+     "n_streams": 20,
+     "names": [
+      "aux_extreme",
+      "aux_trend",
+      "bollinger_squeeze",
+      "breakout",
+      "dead_cat",
+      "divergence",
+      "hull_ma",
+      "lead_lag",
+      "log_corridor",
+      "ma_cross",
+      "ma_crossover",
+      "macd",
+      "martingale_dca",
+      "rsi_reversion",
+      "seasonality",
+      "stoch_rsi",
+      "stretch_reversion",
+      "ts_momentum",
+      "vcp",
+      "volume_spike"
+     ],
+     "participation_ratio": 4.417,
+     "spectrum": [
+      8.572192,
+      3.241044,
+      1.305575,
+      1.019515,
+      0.958001,
+      0.94785,
+      0.860065,
+      0.719474,
+      0.590991,
+      0.374271,
+      0.330107,
+      0.228551,
+      0.190222,
+      0.143896,
+      0.125566,
+      0.099168,
+      0.094689,
+      0.084643,
+      0.059226,
+      0.054952
+     ],
+     "strongest_pairs": [
+      [
+       "divergence",
+       "stretch_reversion",
+       0.9419
+      ],
+      [
+       "ma_cross",
+       "ma_crossover",
+       0.9195
+      ],
+      [
+       "breakout",
+       "lead_lag",
+       0.8968
+      ]
+     ],
+     "top_eigenvalue_share": 0.42861
+    },
+    "cl18_cited_pr": 4.04,
+    "drift_vs_cl18": 0.377,
+    "excluded_no_exposure": [
+     "low_vol_rank",
+     "vrp_timing"
+    ],
+    "label": "BTC",
+    "refused": {},
+    "state": "MEASURED",
+    "stem": "BTC-USD_CC",
+    "verdict": {
+     "ceiling_mean": 19.9348,
+     "ceiling_min": 19.923,
+     "ceiling_sd": 0.005343,
+     "label": "BTC",
+     "n_bars": 5644,
+     "participation_ratio": 4.417,
+     "sd_below_ceiling": 2904.3,
+     "state": "COLLINEAR"
+    }
+   },
+   {
+    "breadth": {
+     "cost": 0.0,
+     "effective_number_of_bets": 9.9241,
+     "equicorrelated_rho": 0.3502,
+     "label": "EURUSD",
+     "n_bars": 9442,
+     "n_streams": 19,
+     "names": [
+      "aux_extreme",
+      "aux_trend",
+      "bollinger_squeeze",
+      "breakout",
+      "divergence",
+      "hull_ma",
+      "lead_lag",
+      "log_corridor",
+      "ma_cross",
+      "ma_crossover",
+      "macd",
+      "martingale_dca",
+      "rsi_reversion",
+      "seasonality",
+      "stoch_rsi",
+      "stretch_reversion",
+      "ts_momentum",
+      "vcp",
+      "volume_spike"
+     ],
+     "participation_ratio": 5.9236,
+     "spectrum": [
+      6.854198,
+      2.339052,
+      1.36444,
+      1.219684,
+      1.008519,
+      0.973511,
+      0.933945,
+      0.858893,
+      0.818108,
+      0.574284,
+      0.404807,
+      0.341238,
+      0.323582,
+      0.247864,
+      0.218757,
+      0.188871,
+      0.133648,
+      0.117507,
+      0.079095
+     ],
+     "strongest_pairs": [
+      [
+       "hull_ma",
+       "macd",
+       0.8201
+      ],
+      [
+       "ma_cross",
+       "ma_crossover",
+       0.8108
+      ],
+      [
+       "ma_cross",
+       "ts_momentum",
+       0.7929
+      ]
+     ],
+     "top_eigenvalue_share": 0.36075
+    },
+    "cl18_cited_pr": 4.74,
+    "drift_vs_cl18": 1.1836,
+    "excluded_no_exposure": [
+     "dead_cat",
+     "low_vol_rank",
+     "vrp_timing"
+    ],
+    "label": "EURUSD",
+    "refused": {},
+    "state": "MEASURED",
+    "stem": "EURUSD_FOREX",
+    "verdict": {
+     "ceiling_mean": 18.9646,
+     "ceiling_min": 18.9571,
+     "ceiling_sd": 0.003801,
+     "label": "EURUSD",
+     "n_bars": 9442,
+     "participation_ratio": 5.9236,
+     "sd_below_ceiling": 3431.3,
+     "state": "COLLINEAR"
+    }
+   },
+   {
+    "breadth": {
+     "cost": 0.0,
+     "effective_number_of_bets": 8.8113,
+     "equicorrelated_rho": 0.3887,
+     "label": "SPY",
+     "n_bars": 8231,
+     "n_streams": 19,
+     "names": [
+      "aux_extreme",
+      "aux_trend",
+      "bollinger_squeeze",
+      "breakout",
+      "divergence",
+      "hull_ma",
+      "lead_lag",
+      "log_corridor",
+      "ma_cross",
+      "ma_crossover",
+      "macd",
+      "martingale_dca",
+      "rsi_reversion",
+      "seasonality",
+      "stoch_rsi",
+      "stretch_reversion",
+      "ts_momentum",
+      "vcp",
+      "volume_spike"
+     ],
+     "participation_ratio": 5.1085,
+     "spectrum": [
+      7.529144,
+      2.533756,
+      1.375019,
+      1.061297,
+      1.024539,
+      0.973198,
+      0.854886,
+      0.822605,
+      0.761894,
+      0.424681,
+      0.350911,
+      0.308072,
+      0.262565,
+      0.149599,
+      0.146155,
+      0.130535,
+      0.107316,
+      0.102542,
+      0.081286
+     ],
+     "strongest_pairs": [
+      [
+       "hull_ma",
+       "macd",
+       0.8716
+      ],
+      [
+       "ma_crossover",
+       "ts_momentum",
+       0.8653
+      ],
+      [
+       "divergence",
+       "stretch_reversion",
+       0.8389
+      ]
+     ],
+     "top_eigenvalue_share": 0.39627
+    },
+    "cl18_cited_pr": 4.4,
+    "drift_vs_cl18": 0.7085,
+    "excluded_no_exposure": [
+     "dead_cat",
+     "low_vol_rank",
+     "vrp_timing"
+    ],
+    "label": "SPY",
+    "refused": {},
+    "state": "MEASURED",
+    "stem": "SPY_US",
+    "verdict": {
+     "ceiling_mean": 18.9587,
+     "ceiling_min": 18.943,
+     "ceiling_sd": 0.004503,
+     "label": "SPY",
+     "n_bars": 8231,
+     "participation_ratio": 5.1085,
+     "sd_below_ceiling": 3076.1,
+     "state": "COLLINEAR"
+    }
+   },
+   {
+    "breadth": {
+     "cost": 0.0,
+     "effective_number_of_bets": 9.8402,
+     "equicorrelated_rho": 0.3652,
+     "label": "XAUUSD",
+     "n_bars": 9746,
+     "n_streams": 20,
+     "names": [
+      "aux_extreme",
+      "aux_trend",
+      "bollinger_squeeze",
+      "breakout",
+      "dead_cat",
+      "divergence",
+      "hull_ma",
+      "lead_lag",
+      "log_corridor",
+      "ma_cross",
+      "ma_crossover",
+      "macd",
+      "martingale_dca",
+      "rsi_reversion",
+      "seasonality",
+      "stoch_rsi",
+      "stretch_reversion",
+      "ts_momentum",
+      "vcp",
+      "volume_spike"
+     ],
+     "participation_ratio": 5.6583,
+     "spectrum": [
+      7.47085,
+      2.605813,
+      1.151007,
+      1.099786,
+      1.034064,
+      0.995748,
+      0.894307,
+      0.859045,
+      0.826613,
+      0.76083,
+      0.475013,
+      0.393849,
+      0.353528,
+      0.246079,
+      0.197338,
+      0.173849,
+      0.162182,
+      0.127276,
+      0.101444,
+      0.071378
+     ],
+     "strongest_pairs": [
+      [
+       "ma_cross",
+       "ma_crossover",
+       0.9117
+      ],
+      [
+       "hull_ma",
+       "macd",
+       0.8776
+      ],
+      [
+       "ma_crossover",
+       "ts_momentum",
+       0.8727
+      ]
+     ],
+     "top_eigenvalue_share": 0.37354
+    },
+    "cl18_cited_pr": 4.45,
+    "drift_vs_cl18": 1.2083,
+    "excluded_no_exposure": [
+     "low_vol_rank",
+     "vrp_timing"
+    ],
+    "label": "XAUUSD",
+    "refused": {},
+    "state": "MEASURED",
+    "stem": "XAUUSD_FOREX",
+    "verdict": {
+     "ceiling_mean": 19.9618,
+     "ceiling_min": 19.9506,
+     "ceiling_sd": 0.004708,
+     "label": "XAUUSD",
+     "n_bars": 9746,
+     "participation_ratio": 5.6583,
+     "sd_below_ceiling": 3037.9,
+     "state": "COLLINEAR"
+    }
+   }
+  ],
+  "run": "real",
+  "seed": 20261008
+ },
+ "seed": 20261008
+}

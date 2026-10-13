@@ -314,9 +314,19 @@ def real_measurement(seed: int, cache_dir: str = "data/cache") -> dict:
                                                   candidate, 0.0)
             except Exception as exc:                      # noqa: BLE001
                 refused[rule] = f"{type(exc).__name__}: {exc}"
+        # F13 (2026-10-13, CL-220): a stream with NO EXPOSURE is not a
+        # bet. `_pearson` reads a constant stream as correlation 0 — right for
+        # a mean pairwise correlation (`sim_calibration`), wrong for a count of
+        # independent directions: `dead_cat` is flat on EURUSD, SPY and XAUUSD
+        # and added ~0.8 to the rank as a "perfectly independent" family. It
+        # is excluded and named here, as `breadth_admission.prepare` does.
+        length = min(len(v) for v in streams.values()) if streams else 0
+        excluded = sorted(k for k, v in streams.items()
+                          if len(set(list(v)[:length])) <= 1)
+        streams = {k: v for k, v in streams.items() if k not in excluded}
         if len(streams) < 2:
             rows.append({"label": label, "stem": stem, "state": "NO STREAMS",
-                         "refused": refused})
+                         "refused": refused, "excluded_no_exposure": excluded})
             continue
         b = fc.measure(label, streams, cost=0.0)
         ceiling = fc.noise_ceiling(b.n_streams, b.n_bars, seed=seed,
@@ -325,7 +335,7 @@ def real_measurement(seed: int, cache_dir: str = "data/cache") -> dict:
         cited = CL18_CITED.get(label)
         rows.append({
             "label": label, "stem": stem, "state": "MEASURED",
-            "refused": refused,
+            "refused": refused, "excluded_no_exposure": excluded,
             "breadth": b.as_dict(),
             "verdict": v.as_dict(),
             "cl18_cited_pr": cited,

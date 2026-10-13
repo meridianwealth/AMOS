@@ -1079,3 +1079,11 @@ CL-216, CL-217, ledger addendum 699):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **I found something my build will not finish — fix it, log it, or leave it?** | `FIX_DRILL.md`'s 2026-10-13 LEFTOVERS addition, ruled by Hussain: fix it in this session only inside your build's own diff, outside every HALT class, with no check changed and its own plant and twin, and log it FIXED through the fault door; otherwise it is a fault row now (one needing Hussain says so in its own cell). Your addendum and row carry a LEFTOVERS block with every line tagged — a row never closes with an untagged leftover. The closing gate and the nightly read are register rows I60 and I61, not yet built; `research/R-LEFTOVER-ROUTE.md` carries the measurement and the break-test |
+
+
+*Dated addition, 2026-10-13 (append, not a table edit; F13 / CL-18, CL-32,
+CL-33, CL-35, CL-98, CL-220, ledger addendum 703):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **Which return sources can the estate reach, may a new family enter the hunt, and has breadth fallen?** | `tools/breadth.py` — `coverage` reads each theme's routes against the permission OWNERS (the signed classes and the pre-trade gate's type list, both of which must agree) and the data the cache holds (`adaptive_apex/research/theme_coverage.py`); `admit` reads addendum 533 R2's two conjuncts (`adaptive_apex/research/breadth_admission.py`: the MEDIAN delta of the ruled effective rank at 3,300 bars, and the screen leg as ruled, which reads UNMEASURED while the live screen carries no p-value); `record` writes R5's yearly record write-once under the breadth folder in `artifacts/`, never-fall read on cluster REPRESENTATIVES with R5's own sd as the floor. Every hunted family carries a dated basis in `config/family_admissions.yaml` or the suite fails. **A constant stream is not a bet** — it is excluded and named from every breadth figure. The gate is `scripts/mc_f13_breadth.py`; read `research/R-F13-breadth-and-theme.md` §4 before trusting I8: its first form read GREEN on the raw-rank twin |

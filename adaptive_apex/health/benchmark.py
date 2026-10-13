@@ -490,6 +490,9 @@ FAULT_CLASS: Dict[str, str] = {
     # R-CL-16's limit: simple returns fed to path_risk, which reads log
     # returns (two owners disagree on the input's unit)
     "CL-202": "K05",
+    # the size of a statistical test on a world class its gate never sampled;
+    # a research result, no record instance to plant
+    "CL-203": "K00:measured",
     # a gate rewrites its committed artifact on every run, so the record a
     # ledger addendum cites and the file on disk stop agreeing
     "CL-204": "K05",
@@ -499,6 +502,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a grid whose unused parameter repeats each distinct config, so the
     # family's trial count is doubled
     "CL-206": "K08",
+    # a cost block's round trip (one BUY leg) and T2's dial (both legs)
+    # disagree by exactly 2x for one instrument
+    "CL-207": "K05",
     # per-fill vs round-trip pairing in forward cost tests
     "CL-208": "K05",
     # budget floor from a constant beside the registry
@@ -514,12 +520,6 @@ FAULT_CLASS: Dict[str, str] = {
     # a missing clean data input, its cost measured by the gap fold; no code
     # defect to plant
     "CL-213": "K00:measured",
-    # a cost block's round trip (one BUY leg) and T2's dial (both legs)
-    # disagree by exactly 2x for one instrument
-    "CL-207": "K05",
-    # the size of a statistical test on a world class its gate never sampled;
-    # a research result, no record instance to plant
-    "CL-203": "K00:measured",
     # open item for the AUX_FEED kind (F04): a missing input, no instance to
     # plant
     "CL-214": "K00:measured",
@@ -538,6 +538,10 @@ FAULT_CLASS: Dict[str, str] = {
     # cross-rule trial counting reaches no gate: a missing control, measured
     # by simulation, no record instance to plant
     "CL-219": "K00:measured",
+    # a constant stream counted as an independent bet in the breadth figure
+    "CL-220": "K08",
+    # a ruled futures permission the pre-trade gate refuses by type
+    "CL-221": "K05",
     # price_window resolves without known_by, so corrections never reach a
     # backtest
     "CL-222": "K05",
@@ -599,6 +603,12 @@ FAULT_CLASS: Dict[str, str] = {
     # a boundary-cadence job keyed on process start, with no memory of its
     # last run
     "CL-245": "K00:design",
+    # R2's any-cell screen pass admits null families
+    "CL-246": "K01",
+    # R1's premise vs the fundamentals cache
+    "CL-247": "K05",
+    # R5's yearly record has no scheduler
+    "CL-248": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -1,0 +1,346 @@
+{
+ "as_of": "2026-10-13",
+ "version": "breadth-record-1",
+ "statistic": "effective rank: exp-entropy of correlation eigenvalue shares (addendum 533 R2/R5)",
+ "window": 3300,
+ "cost": 0.0,
+ "membership": [
+  "ts_momentum",
+  "stretch_reversion",
+  "seasonality",
+  "rsi_reversion",
+  "breakout",
+  "aux_trend",
+  "lead_lag",
+  "aux_extreme",
+  "volume_spike",
+  "vrp_timing",
+  "low_vol_rank"
+ ],
+ "previous": null,
+ "baseline": "FIRST record: R5's baseline is this post-cap book; the cap's act is recorded per instrument as r3_cap_price (R-F13-7, PROVISIONAL)",
+ "never_fall": null,
+ "never_fall_rule": "per instrument: representative delta < -max(1.645 x paired sd, 0.1); the record FALLs when more than half the reference instruments do (chosen a priori: the estate-level reading, as the admission median)",
+ "rows": {
+  "AMD": {
+   "bars": 3300,
+   "families": [
+    "ts_momentum",
+    "stretch_reversion",
+    "seasonality",
+    "rsi_reversion",
+    "breakout"
+   ],
+   "effective_rank": 3.7218,
+   "effective_rank_sd": 0.0853,
+   "representative_rank": 2.7212,
+   "clusters": [
+    [
+     "breakout",
+     "ts_momentum"
+    ],
+    [
+     "rsi_reversion",
+     "stretch_reversion"
+    ],
+    [
+     "seasonality"
+    ]
+   ],
+   "excluded": {},
+   "unmeasured": {
+    "aux_extreme": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "aux_trend": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "lead_lag": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "low_vol_rank": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "volume_spike": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "vrp_timing": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for"
+   },
+   "r3_cap_price": {
+    "label": "AMD: R3's cap, recorded as R3's price (R-F13-7), never an R5 breach",
+    "state": "FALL",
+    "representative": {
+     "old": 4.7653,
+     "new": 2.7212,
+     "delta": -2.0442,
+     "sd": 0.4662
+    },
+    "raw_effective_rank": {
+     "old": 6.9423,
+     "new": 3.7218,
+     "delta": -3.2204,
+     "sd": 0.1673
+    },
+    "rule": "FALL iff representative delta < -max(1.645 x sd, 0.1)"
+   },
+   "r3_cap_clusters_lost": [
+    {
+     "bollinger_squeeze": 0.144
+    },
+    {
+     "log_corridor": 0.421
+    },
+    {
+     "vcp": 0.05
+    }
+   ]
+  },
+  "BTC": {
+   "bars": 3300,
+   "families": [
+    "ts_momentum",
+    "stretch_reversion",
+    "seasonality",
+    "rsi_reversion",
+    "breakout"
+   ],
+   "effective_rank": 3.6943,
+   "effective_rank_sd": 0.0775,
+   "representative_rank": 2.8419,
+   "clusters": [
+    [
+     "breakout",
+     "ts_momentum"
+    ],
+    [
+     "rsi_reversion",
+     "stretch_reversion"
+    ],
+    [
+     "seasonality"
+    ]
+   ],
+   "excluded": {},
+   "unmeasured": {
+    "aux_extreme": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "aux_trend": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "lead_lag": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "low_vol_rank": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "volume_spike": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "vrp_timing": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for"
+   },
+   "r3_cap_price": {
+    "label": "BTC: R3's cap, recorded as R3's price (R-F13-7), never an R5 breach",
+    "state": "FALL",
+    "representative": {
+     "old": 5.0932,
+     "new": 2.8419,
+     "delta": -2.2513,
+     "sd": 0.4178
+    },
+    "raw_effective_rank": {
+     "old": 7.0742,
+     "new": 3.6943,
+     "delta": -3.3799,
+     "sd": 0.1219
+    },
+    "rule": "FALL iff representative delta < -max(1.645 x sd, 0.1)"
+   },
+   "r3_cap_clusters_lost": [
+    {
+     "bollinger_squeeze": 0.106
+    },
+    {
+     "dead_cat": 0.231
+    },
+    {
+     "vcp": 0.05
+    }
+   ]
+  },
+  "EURUSD": {
+   "bars": 3300,
+   "families": [
+    "ts_momentum",
+    "stretch_reversion",
+    "seasonality",
+    "rsi_reversion",
+    "breakout"
+   ],
+   "effective_rank": 4.0588,
+   "effective_rank_sd": 0.0586,
+   "representative_rank": 3.577,
+   "clusters": [
+    [
+     "breakout"
+    ],
+    [
+     "rsi_reversion",
+     "stretch_reversion"
+    ],
+    [
+     "seasonality"
+    ],
+    [
+     "ts_momentum"
+    ]
+   ],
+   "excluded": {
+    "dead_cat": "no exposure in the window: a constant stream has no correlation and is not a bet"
+   },
+   "unmeasured": {
+    "aux_extreme": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "aux_trend": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "lead_lag": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "low_vol_rank": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "volume_spike": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "vrp_timing": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for"
+   },
+   "r3_cap_price": {
+    "label": "EURUSD: R3's cap, recorded as R3's price (R-F13-7), never an R5 breach",
+    "state": "FALL",
+    "representative": {
+     "old": 4.9264,
+     "new": 3.577,
+     "delta": -1.3494,
+     "sd": 0.2521
+    },
+    "raw_effective_rank": {
+     "old": 6.8952,
+     "new": 4.0588,
+     "delta": -2.8364,
+     "sd": 0.1226
+    },
+    "rule": "FALL iff representative delta < -max(1.645 x sd, 0.1)"
+   },
+   "r3_cap_clusters_lost": [
+    {
+     "bollinger_squeeze": 0.096
+    },
+    {
+     "vcp": 0.032
+    }
+   ]
+  },
+  "SPY": {
+   "bars": 3300,
+   "families": [
+    "ts_momentum",
+    "stretch_reversion",
+    "seasonality",
+    "rsi_reversion",
+    "breakout"
+   ],
+   "effective_rank": 3.6007,
+   "effective_rank_sd": 0.1014,
+   "representative_rank": 3.3501,
+   "clusters": [
+    [
+     "breakout"
+    ],
+    [
+     "rsi_reversion",
+     "stretch_reversion"
+    ],
+    [
+     "seasonality"
+    ],
+    [
+     "ts_momentum"
+    ]
+   ],
+   "excluded": {
+    "dead_cat": "no exposure in the window: a constant stream has no correlation and is not a bet"
+   },
+   "unmeasured": {
+    "aux_extreme": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "aux_trend": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "lead_lag": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "low_vol_rank": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "volume_spike": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "vrp_timing": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for"
+   },
+   "r3_cap_price": {
+    "label": "SPY: R3's cap, recorded as R3's price (R-F13-7), never an R5 breach",
+    "state": "FALL",
+    "representative": {
+     "old": 4.3554,
+     "new": 3.3501,
+     "delta": -1.0053,
+     "sd": 0.4574
+    },
+    "raw_effective_rank": {
+     "old": 6.2498,
+     "new": 3.6007,
+     "delta": -2.6492,
+     "sd": 0.2158
+    },
+    "rule": "FALL iff representative delta < -max(1.645 x sd, 0.1)"
+   },
+   "r3_cap_clusters_lost": [
+    {
+     "bollinger_squeeze": 0.179
+    },
+    {
+     "vcp": 0.099
+    }
+   ]
+  },
+  "XAUUSD": {
+   "bars": 3300,
+   "families": [
+    "ts_momentum",
+    "stretch_reversion",
+    "seasonality",
+    "rsi_reversion",
+    "breakout"
+   ],
+   "effective_rank": 3.8302,
+   "effective_rank_sd": 0.0793,
+   "representative_rank": 2.8229,
+   "clusters": [
+    [
+     "breakout",
+     "ts_momentum"
+    ],
+    [
+     "rsi_reversion",
+     "stretch_reversion"
+    ],
+    [
+     "seasonality"
+    ]
+   ],
+   "excluded": {
+    "dead_cat": "no exposure in the window: a constant stream has no correlation and is not a bet"
+   },
+   "unmeasured": {
+    "aux_extreme": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "aux_trend": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "lead_lag": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "low_vol_rank": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "volume_spike": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for",
+    "vrp_timing": "scope-bound (research/family_scope): run only where its mechanism and data apply, never on a reference series it is out of scope for"
+   },
+   "r3_cap_price": {
+    "label": "XAUUSD: R3's cap, recorded as R3's price (R-F13-7), never an R5 breach",
+    "state": "FALL",
+    "representative": {
+     "old": 4.9497,
+     "new": 2.8229,
+     "delta": -2.1268,
+     "sd": 0.4255
+    },
+    "raw_effective_rank": {
+     "old": 6.4849,
+     "new": 3.8302,
+     "delta": -2.6547,
+     "sd": 0.121
+    },
+    "rule": "FALL iff representative delta < -max(1.645 x sd, 0.1)"
+   },
+   "r3_cap_clusters_lost": [
+    {
+     "bollinger_squeeze": 0.127
+    },
+    {
+     "stoch_rsi": 0.499
+    },
+    {
+     "vcp": 0.037
+    }
+   ]
+  }
+ },
+ "due": true
+}
