@@ -1368,6 +1368,16 @@ CL_DISPOSITION: dict = {
     # permissive direction (SEC Section 31 and FINRA TAF are SELL-only).
     # CL-216 and CL-217 were logged into the same cluster and are OPEN.
     "207": "CR-COST-BLOCK-UNIT",
+    # F22 `HARNESS-HYGIENE`, second fold (session -63, 2026-10-13):
+    # CL-215 - station 1 resolved its park ledger against the working
+    # directory and cached one context per DATE, so a planted run wrote
+    # eight synthetic cells into the live park store and the no-op gate
+    # compared a cold context with a warm one. The context is keyed by
+    # (date, root); each drive runs in its own world, fenced, with I5
+    # HERMETIC; the eight rows are VOID. CL-218 - the gate read RED on any
+    # edit (the run_start source digest); it normalises exactly that digest.
+    "215": "CR-HARNESS-HYGIENE",
+    "218": "CR-HARNESS-HYGIENE",
 }
 
 

@@ -532,6 +532,9 @@ FAULT_CLASS: Dict[str, str] = {
     # two cost size grids, one of which claims in its comment to match the
     # other and shares 2 of 5 sizes
     "CL-217": "K05",
+    # the L13 no-op gate reads RED on any edit: the run_start code digest
+    # differs by construction
+    "CL-218": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

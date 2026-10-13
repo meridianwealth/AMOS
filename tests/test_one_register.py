@@ -540,7 +540,14 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: written. It is named rather than absorbed silently, and prod-63 banks it
 #: with its own delta. Compare the register's mtime to the suite window
 #: before attributing that row to either session.
-UNFOLDED_CL_BASELINE = 36   # RAISED 2026-10-13 by the F10 last-row fold (+1 mine, +1 prod-63's CL-218), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 36~~   # RAISED 2026-10-13 by the F10 last-row fold (+1 mine, +1 prod-63's CL-218), measured on HEAD+mine
+#: LOWERED 2026-10-13 by the F22 second fold (session -63): CL-215 and
+#: CL-218 folded onto L48 CR-HARNESS-HYGIENE, -2. CL-218 was already in
+#: the 36 above (the F10 fold named it and left it to this session to
+#: bank), so it is not counted again. MEASURED on HEAD PLUS THIS FOLD'S
+#: OWN LINES with `build_index()` and this file's `_cl` filter, twice,
+#: identical: 34 active CL ids without a disposition.
+UNFOLDED_CL_BASELINE = 34   # LOWERED 2026-10-13 by the F22 second fold (-2: CL-215, CL-218), measured on HEAD+mine
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
@@ -1214,6 +1221,8 @@ FOLDED_CL_IDS = frozenset({
     "31",     # L57 CR-SHAPE-MAP — a further variant of a theme runs only by a dated admission (F04)
     "44",     # L57 CR-SHAPE-MAP — the closed set per theme, two variants per instrument (F04)
     "207",    # L59 CR-COST-BLOCK-UNIT — a PRICED block's round trip was the BUY leg; both legs resolved and published, the 2 x BUY fix refuted at up to 17.9477% (F10)
+    "215",    # L48 CR-HARNESS-HYGIENE — station 1 keyed by (date, root); each no-op drive in its own world, fenced, I5 HERMETIC; eight planted park rows VOID (F22)
+    "218",    # L48 CR-HARNESS-HYGIENE — the no-op gate normalises exactly each version's own source digest, so a comment-only edit reads GREEN (F22)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
