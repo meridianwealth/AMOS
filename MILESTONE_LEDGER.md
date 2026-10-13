@@ -82206,3 +82206,109 @@ RULINGS: none asked. One self-resolved PROVISIONAL: R-F68-1 (T2 containment's ma
 FILES: `adaptive_apex/testing/containment.py`, `adaptive_apex/testing/promotion_judge.py`, `adaptive_apex/research/forward_feedback.py`, `adaptive_apex/testing/budget_estimator.py`, `scripts/t2_live_run.py`, `adaptive_apex/research/forward_edge_check.py`, `adaptive_apex/testing/forward_judge.py`, `adaptive_apex/research/sesoi.py`, `adaptive_apex/testing/framework_deployment.py`, `scripts/mc_cl65_sesoi_v2.py`, `scripts/mc_f68_forward_cost_basis.py`, `artifacts/mc_f68_forward_cost_basis.json`, `tests/test_f68_forward_cost_basis.py`, `tests/test_containment.py`, `research/R-F68-forward-cost-basis.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`
 
 *Dated note 2026-10-13, same session (-eb): the suites, every red attributed, and the commits.* **Before** (session start, 01:22-01:46; this session's first code edit landed at 01:41, so the run's last minutes overlapped it and it is NOT a clean baseline): 8,500 collected in the parallel run — 17 failed, 8,475 passed, 8 skipped — plus one test deselected and run serially in `tests/test_l_metamorphic.py` (3 collected: 2 passed, 1 failed). **After** (addendum 691 appended, before the commit): 8,561 collected — 15 failed, 8,538 passed, 8 skipped; serial 3 of 3 passed. The +61 collected are this fold's 14 tests plus other sessions' landed in the window. **None of the 15 is this fold's**, read one by one: `tools/known_failures.py` declares one (CL-155's duplicate addendum number) and verifies it still fails; two `tests/test_one_register.py` reds are -86's uncommitted "211" disposition sitting in the working tree (it names `CL-211 -> CR-GHOST-IDENTITY`, and the planted-unfolded count reads 43 against this fold's measured 44), and the third, `test_a_planted_undone_fold_is_caught`, is the stale working-tree copy of that test file (not this session's, not -f2's, -86's or -a1's) which drops "167" and "205"; `test_single_history_channel` and `test_decline_staleness` name peers' new untracked modules (the presample module under series, split_records under data_vendors, process_identity under runtime — other sessions' untracked files, named in prose so this note carries no claim on them); `test_health_stale_inputs` names `scripts/mc_f54_opportunity_stage.py`; `test_artifact_records` names `mc_f03_data_gate.py` only; `test_r24_proposal_legs` names four other notes (this fold's note reads OK); the rest (`test_protocol_lens`, `test_register_order_is_derived` on L31/L33, `test_cost_block_symbol_namespace`, `test_availability_verdict`, `test_cl134_salted_hash_seeds`, `test_ruling_register_conformance`) were red in the before-run and name no file of this fold. **Commits:** repo `d61e279` (safe_commit, HEAD-plus-mine blobs for `tests/test_one_register.py`, `adaptive_apex/governance/id_registry.py` and this ledger — -86's "211" and addendum 692 did not travel; the stale ratchet copy did not travel); vault `95cdd3d` (L54 and the three fold cells, HEAD-plus-mine; -86's L55 did not travel). **Found while committing:** a private-index vault commit leaves the vault's SHARED index holding the pre-commit blob, so `git diff --cached` there showed a revert of `95cdd3d` that any plain commit would have landed; the one entry was re-synced to the committed blob after checking nobody else had it staged, and -86 was told. The `Order` column was not regenerated (`tools/register_order.py --write` rewrites every row's cell; L54 carries `DONE`, which that tool derives for a BUILT row).
+
+## Addendum 692 — F69 `GHOST-MATCH-UNANCHORED` folded as `L55 CR-GHOST-IDENTITY` (CL-211): the daemon manager's ghost walker now names a process a loop only when **the file the interpreter executes IS that loop's script under ROOT**, read by CPython's own command-line grammar, in its standing mode, re-checked at the moment of the kill and recorded; judged against the interpreter itself on 360 worlds, **HEAD's substring rule falsely names 208 and misses 26 (the `-m` form), the cluster note's own "first non-option argv" wording misses 40, the real rule 0 and 0** (2026-10-13)
+
+*Session -86. Cluster F69-GHOST-MATCH-UNANCHORED, tier 2, one row. Research
+note `research/R-F69-ghost-identity.md`; gate `scripts/mc_f69_ghost_identity.py`,
+record `artifacts/mc_f69_ghost_identity_2026-10-13.json`.*
+
+**Station 1 — the row re-measured.** HOLDS, and wider than stated. Listing
+only (never a kill), four live processes that NAME a loop file without running
+one were each listed by `daemon_manager._unmanaged()` as a ghost: the row's
+own `-c ... tests/test_venue_fee_measure.py`, a `-c` string literal, a loop
+path passed as an argument after `-c`, and `-k regime_loop.py`. **A second
+vector the row does not name:** `tests/test_daemon_manager.py` calls
+`ensure` and `start` with ROOT redirected to a temp dir but the unchanged
+pattern, so a test run killed any same-user python naming a loop file. Two
+facts measured on the way: from an unelevated shell psutil reads AccessDenied
+for the command line and working directory of all nine managed daemons; and
+psutil's create time differs from the pid files' CIM create time by exactly
+3600 s on all nine (a local-time epoch) — consistent with itself, so `_alive`
+is right, and recorded in the new module as a trap never to mix the two.
+
+**The gap, named (R3).** No positive identity for a stray loop process. In
+its absence the walker kills any python whose command line contains a loop
+file name, from the scheduled `ensure` and from tests, without a record. The
+manager's own docstring already said the opposite: "INVISIBILITY — identity is the PID FILE, never a CommandLine match."
+
+**Built.**
+1. `adaptive_apex/runtime/process_identity.py` (new): `interpreter_target`
+   parses an argv by the interpreter's documented grammar (`-W`/`-X`/
+   `--check-hash-based-pycs` consume the next token; `-c`, `-m` and `-` end
+   options; everything after the script is data); `loop_of` says LOOP,
+   UNRESOLVED or NOT_LOOP — the executed file must equal `ROOT/<script>`
+   (normcase, realpath), a relative path is read against the process's OWN
+   working directory, `-m` resolves from it unless `-P`/`-I`, and a loop the
+   manager launches with `--continuous` must carry it; `same_process`
+   re-reads a pid's command line and create time; enumeration through psutil.
+2. `scripts/daemon_manager.py`: `_unmanaged` and `clear_unmanaged` call that
+   rule (a hook, `_identity_rule`, lets the gate plant the old rules into the
+   same path); each kill re-checks the pid first and every decision is a row
+   in `data/daemon/ghost_kills.jsonl` (class R, never committed); `status`
+   prints UNRESOLVED processes and never clears them. The CIM query stays as
+   the FALLBACK enumerator when psutil is absent, its substring now a
+   pre-filter only — so the three tests pinning that literal pass unchanged
+   and keep a real job.
+3. `requirements.txt`: psutil declared (it was ambient: 7.2.2 installed on
+   the interpreter the scheduled task runs, imported nowhere before).
+
+**What it does that the check does not require.** The row asks only that a
+pytest argv is not killed. The build also anchors to ROOT (a test's temp
+manager and an estate copy can no longer touch the live tree, and the reverse),
+catches `-m scripts.<loop>` ghosts the substring missed, refuses a reused pid,
+records every kill, and reports what it cannot decide instead of guessing.
+
+**Research (graded; note §2).** A: Saltzer & Schroeder 1975 — fail-safe
+defaults and complete mediation decide "kill only on positive identity" and
+"re-check at use". A (normative spec, replicated 360 times by the gate): the
+Python command-line documentation decides the parser. B: CommandLineToArgvW
+(shapes the CIM fallback); pgrep(1) and Monit argue the other way —
+full-command-line matching is the standard tool practice — and Monit itself
+ranks it below a PID file; daemon(7) shapes the time-of-use check. **Where
+they disagree:** the tools FIND processes for a person who decides; this
+walker decides, unattended, every five minutes. **Vault vs research:** the
+cluster note's literal wording ("the first non-option argv") is refuted by
+the interpreter's grammar on 40 of 360 worlds (`python -W ignore
+scripts/loop_x.py` reads "ignore" as the script); its intent is kept.
+
+**Simulation.** `scripts/mc_f69_ghost_identity.py` — the ORACLE IS THE
+INTERPRETER: every world is run against stub copies of every LOOPS script
+that print the file executed. Seeds 7, 11 and 20261013, 120 worlds each, 118
+true loops. Real rule: 0 false kills, 0 misses, 0 wrong LOOP verdicts when
+the working directory is hidden. Live leg: two ghosts (absolute, relative)
+listed, killed and recorded; the row's case, a loop path as an argument and
+a copy tree's loop left running; the live tree's walker names none of them.
+GREEN; six plants each RED on their own invariant.
+
+**Tests.** `tests/test_process_identity.py` (36) and
+`tests/test_f69_ghost_identity.py` (5, real processes); with
+`tests/test_daemon_manager.py`, `tests/test_cl123_regime_loop_lifecycle.py`
+and `tests/test_alerts.py`: 116 passed together.
+
+**Suite.** Baseline, started before any edit reached a test: **8,501
+collected, 8,477 passed, 8 skipped, 16 failed** — my `daemon_manager.py`
+edit landed while it was still running, so each red was re-run and read: one
+is declared known (CL-155, `tools/known_failures.py`); the rest name other
+sessions' files or the register's shared state; **`tests/test_decline_staleness.py`
+was red before on two other sessions' modules and now also lists
+`runtime/process_identity.py` as an arrival** — the scenario declines in
+`adaptive_apex/scenarios/apex_harness_m11.py` were re-read for process
+identity (only G1-1/G1-2, trading-state restart recovery, concern restart)
+and none is about it; the re-baseline is left to the session that reads all
+three. Final suite: in the dated note under this addendum.
+
+**Honest limits.** (1) Every proof ran UNELEVATED in temp trees; the
+scheduled `ensure` runs elevated. Same code, different visibility — the
+pre-registered measure is the count of UNRESOLVED lines `status` prints when
+run elevated. (2) A ghost started with a relative path where the working
+directory cannot be read is reported, not killed. (3) The enumeration is a
+snapshot; a process born during the scan waits for the next cycle. (4) The
+working-tree `tests/test_one_register.py` carries another session's
+uncommitted diff that deletes four grow-only `FOLDED_CL_IDS` entries and
+ratchet history; it is not mine, was not committed, and this fold's ratchet
+change went from HEAD.
+
+RULINGS: none owed by CL-211 (eng, no ruling). Three SELF-RESOLVED and PROVISIONAL until Hussain's confirm (research note §3): R-F69-1 a run of a loop script without the `--continuous` the manager launches it with is a one-shot, not a ghost; R-F69-2 a process whose identity cannot be read is reported and never killed; R-F69-3 psutil is a declared runtime dependency, with the CIM fallback kept.
+FILES: `adaptive_apex/runtime/process_identity.py` (new), `scripts/daemon_manager.py`, `requirements.txt`, `scripts/mc_f69_ghost_identity.py` (new), `tests/test_process_identity.py` (new), `tests/test_f69_ghost_identity.py` (new), `research/R-F69-ghost-identity.md` (new), `artifacts/mc_f69_ghost_identity_2026-10-13.json` (new), `adaptive_apex/governance/id_registry.py` (CL_DISPOSITION "211"), `tests/test_one_register.py` (the two ratchets), vault `05-build/open-items.md` (row L55; CL-211's status cell).
+

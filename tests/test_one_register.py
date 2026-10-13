@@ -482,7 +482,13 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: folds CL-208, CL-209 and CL-210 (-3), logs nothing. MEASURED with this
 #: file's own `_cl` filter over the working-tree register: 47 active ids
 #: without a disposition before the three entries, 44 after (209 active).
-UNFOLDED_CL_BASELINE = 44   # LOWERED 2026-10-13 by the F68 fold (-3), measured
+#: ~~UNFOLDED_CL_BASELINE = 44~~   # LOWERED 2026-10-13 by the F68 fold (-3), measured
+#: LOWERED 2026-10-13 by the F69 fold (L55 CR-GHOST-IDENTITY, session -86,
+#: addendum 692) by exactly its own -1 applied as a DELTA to the literal it
+#: read: CL-211 folded, nothing logged. MEASURED twice, identical, with
+#: build_index() over the shared register with F68's and this fold's
+#: dispositions: **209 active, 166 disposed, 43 without** (max id 213).
+UNFOLDED_CL_BASELINE = 43   # LOWERED 2026-10-13 by the F69 fold (-1), measured
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
@@ -1146,6 +1152,7 @@ FOLDED_CL_IDS = frozenset({
     "208",    # L54 CR-FORWARD-COST-BASIS — T2 (c) per fill vs round trip / 2 within R-F68-1; T-R7 in round trips (F68)
     "209",    # L54 CR-FORWARD-COST-BASIS — the budget floor from the registry at each size, not a flat-fee table (F68)
     "210",    # L54 CR-FORWARD-COST-BASIS — T-R14's threshold named break-even, never SESOI (F68)
+    "211",    # L55 CR-GHOST-IDENTITY — a process is a loop only when the file the interpreter executes is that loop's script under ROOT, re-checked at the kill (F69)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

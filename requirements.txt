@@ -17,3 +17,12 @@ reportlab
 # folklore.
 hmmlearn
 
+
+# ── Process identity (F69 / CL-211; added 2026-10-13) ────────────────────────
+# psutil reads a process's argv AND working directory, which the daemon
+# manager's ghost walker needs to know which FILE an interpreter is running
+# (adaptive_apex/runtime/process_identity.py). Derived from data: 7.2.2 is
+# installed on the interpreter the scheduled `ensure` runs. Without it the
+# walker falls back to CIM, which gives no working directory, so a relative
+# script reads UNRESOLVED and is never killed — weaker, never unsafe.
+psutil

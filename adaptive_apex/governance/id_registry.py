@@ -1313,6 +1313,12 @@ CL_DISPOSITION: dict = {
     "208": "CR-FORWARD-COST-BASIS",
     "209": "CR-FORWARD-COST-BASIS",
     "210": "CR-FORWARD-COST-BASIS",
+    # F69 GHOST-MATCH-UNANCHORED (2026-10-13, session -86): the daemon
+    # manager's ghost walker names a process a loop only when the file the
+    # interpreter executes IS that loop's script under ROOT, in its standing
+    # mode, re-checked at the kill and recorded
+    # (`adaptive_apex/runtime/process_identity.py`).
+    "211": "CR-GHOST-IDENTITY",
 }
 
 

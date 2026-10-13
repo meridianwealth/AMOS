@@ -346,11 +346,17 @@ def restart(name: str) -> str:
     return "restarted -> " + start(name)
 
 
-def _unmanaged() -> list:
-    """Live loop processes with no matching live PID file — the ghost the
-    old setup let run invisibly. Best-effort (CommandLine may be null)."""
+def _cim_python() -> list:
+    """FALLBACK enumeration, used only when psutil cannot be imported: the
+    interpreter processes whose command line names a loop file, read through
+    CIM. The substring below is a PRE-FILTER here and never the identity —
+    F69 / CL-211: it named a pytest run of `tests/test_venue_fee_measure.py`
+    a ghost and the 5-minute ensure killed it. Every candidate still goes
+    through `process_identity.loop_of`; CIM gives no working directory, so a
+    relative script reads UNRESOLVED and is never killed on this path."""
     if os.name != "nt":
         return []
+    from adaptive_apex.runtime import process_identity as PI
     try:
         # 2026-09-19 (C2 live proof): the executor joined the pattern — a
         # stale loop_executor.py (pid 52192, 09:20, old code) polled the
@@ -361,33 +367,147 @@ def _unmanaged() -> list:
         # made this report its own query process as a ghost, 2026-09-16).
         out = subprocess.run(
             ["powershell", "-NoProfile", "-Command",
-             "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" "
+             "Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" "
              "| Where-Object { $_.CommandLine -match "
              "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py' } "
-             "| ForEach-Object { $_.ProcessId }"],
+             "| ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }"],
             capture_output=True, text=True, timeout=15)
-        live = {int(x) for x in out.stdout.split() if x.strip().isdigit()}
     except Exception:
         return []
+    procs = []
+    for line in out.stdout.splitlines():
+        pid, _, cmd = line.partition("\t")
+        if pid.strip().isdigit():
+            procs.append(PI.Proc(int(pid), "python.exe",
+                                 PI.split_windows_cmdline(cmd.strip()),
+                                 None, None, source="cim"))
+    return procs
+
+
+#: F69 / CL-211: WHICH loop a process is — the anchored rule, a hook so the
+#: gate (`scripts/mc_f69_ghost_identity.py`) can plant the old rules into the
+#: same path. Called as (argv, cwd, root, loops) -> Identity.
+_identity_rule = None
+
+
+def _candidates() -> list:
+    """(Proc, Identity) for every interpreter process that IS one of this
+    ROOT's loops (LOOP) or names one without the evidence to decide
+    (UNRESOLVED). Identity is the file the interpreter executes, read by its
+    own grammar and anchored to ROOT (`adaptive_apex/runtime/
+    process_identity.py`), never a substring of the command line."""
+    from adaptive_apex.runtime import process_identity as PI
+    rule = _identity_rule or PI.loop_of
+    procs = PI.python_processes()
+    if procs is None:
+        procs = _cim_python()
+    loops = {n: argv for n, (argv, _log) in LOOPS.items()}
+    me = os.getpid()
+    out = []
+    for pr in procs:
+        if pr.pid == me:
+            continue
+        ident = rule(pr.argv, pr.cwd, ROOT, loops)
+        if ident.verdict == PI.LOOP or (ident.verdict == PI.UNRESOLVED and ident.loop):
+            out.append((pr, ident))
+    return out
+
+
+def _managed_pids() -> set:
     managed = set()
     for nm in LOOPS:
         r = _read_pid(nm)
         if r and _alive(r):
             managed.add(r["pid"])
-    return sorted(live - managed)
+    return managed
+
+
+def _ghosts() -> list:
+    """(Proc, Identity) for each positively identified loop process that no
+    live PID file owns. UNRESOLVED processes are never ghosts."""
+    from adaptive_apex.runtime import process_identity as PI
+    managed = _managed_pids()
+    return [(pr, i) for pr, i in _candidates()
+            if i.verdict == PI.LOOP and pr.pid not in managed]
+
+
+def _unmanaged() -> list:
+    """Live loop processes with no matching live PID file — the ghost the
+    old setup let run invisibly. Best-effort (a command line or working
+    directory this process may not read is UNRESOLVED, never a ghost)."""
+    try:
+        return sorted(pr.pid for pr, _i in _ghosts())
+    except Exception:
+        return []
+
+
+def _unresolved() -> list:
+    """Processes that NAME a loop script but whose identity cannot be read
+    from here (a relative path with no readable working directory) — shown
+    by `status`, never killed."""
+    from adaptive_apex.runtime import process_identity as PI
+    try:
+        managed = _managed_pids()
+        return [(pr.pid, i.loop, i.reason) for pr, i in _candidates()
+                if i.verdict == PI.UNRESOLVED and pr.pid not in managed]
+    except Exception:
+        return []
+
+
+GHOST_RECORD = "ghost_kills.jsonl"
+
+
+def _record_kill(row: dict) -> None:
+    """One append-only row per ghost decision under the PID directory — a
+    kill is never without a record (CL-211: *"A process that is not a loop
+    is killed without a record"*). The stamp is recorded, never compared."""
+    try:
+        os.makedirs(PID_DIR, exist_ok=True)
+        row = dict(row, at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                   root=ROOT)
+        with open(os.path.join(PID_DIR, GHOST_RECORD), "a", encoding="utf-8") as f:
+            f.write(json.dumps(row, sort_keys=True) + "\n")
+    except OSError:
+        pass
+
+
+def _recheck(pr):
+    """The process now at `pr.pid`, re-read the same way it was listed."""
+    from adaptive_apex.runtime import process_identity as PI
+    if pr.source == "cim":
+        return next((p for p in _cim_python() if p.pid == pr.pid), None)
+    return PI.snapshot(pr.pid)
 
 
 def clear_unmanaged() -> list:
     """Kill stray loop processes that no live PID file owns — the ghosts
     holding stale code and locked log handles. Returns the PIDs cleared.
     This is the recovery primitive: it makes a messy state clean so a
-    fresh start cannot be blocked by a ghost's held handle."""
-    strays = _unmanaged()
-    for pid in strays:
-        _kill(pid)
-    if strays:
+    fresh start cannot be blocked by a ghost's held handle.
+
+    F69 / CL-211: each pid is RE-READ immediately before the kill and killed
+    only if it is still the process identified (same command line, same
+    create time) — a pid is a number the OS reuses — and every decision is
+    recorded."""
+    from adaptive_apex.runtime import process_identity as PI
+    try:
+        ghosts = _ghosts()
+    except Exception:
+        return []
+    cleared = []
+    for pr, ident in ghosts:
+        ok, why = PI.same_process(pr, _recheck(pr))
+        row = {"pid": pr.pid, "loop": ident.loop, "argv": list(pr.argv or ()),
+               "cwd": pr.cwd, "identity": ident.reason, "recheck": why}
+        if not ok:
+            _record_kill(dict(row, action="skipped"))
+            continue
+        _kill(pr.pid)
+        cleared.append(pr.pid)
+        _record_kill(dict(row, action="killed"))
+    if cleared:
         time.sleep(1.5)                      # let the OS reap + release
-    return strays
+    return sorted(cleared)
 
 
 def status() -> int:
@@ -415,6 +535,9 @@ def status() -> int:
     if strays:
         print(f"  UNMANAGED loop processes (ghosts): {strays} "
               "-- `restart all` will clear them")
+    for pid, loop, why in _unresolved():
+        print(f"  UNRESOLVED pid {pid} names {loop}'s script ({why}) "
+              "-- never cleared; read it by hand")
     return 1 if (any_stale or strays) else 0
 
 
