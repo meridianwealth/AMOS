@@ -223,3 +223,36 @@ def test_every_harness_reaching_station_one_is_fenced_or_shimmed():
             if "write_fence.arm(" not in src and "._cg = " not in src
             and "lb._cg = shim" not in src]
     assert not bare, f"reaches station 1 unfenced and unshimmed: {bare}"
+
+
+# ------------------------------------------------- CL-218, the source digest
+def _gate_module():
+    import importlib.util
+    import sys
+    sys.path.insert(0, str(REPO / "scripts"))
+    spec = importlib.util.spec_from_file_location("mc_noop_for_test", GATE)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_the_gate_removes_exactly_this_versions_source_digest(tmp_path):
+    """CL-218: the two versions stamp two digests by definition; each is
+    replaced only where it is the value of a code key."""
+    g = _gate_module()
+    row_b = b'{"event": "run_start", "code": "07bbcad7d4efb959", "pid": 1}'
+    row_a = b'{"event": "run_start", "code": "5a01d82e32cca8ce", "pid": 1}'
+    assert g._normalise(row_b, tmp_path, code="07bbcad7d4efb959") ==         g._normalise(row_a, tmp_path, code="5a01d82e32cca8ce")
+
+
+def test_a_stamp_that_is_not_this_versions_digest_still_differs(tmp_path):
+    g = _gate_module()
+    honest = b'{"event": "run_start", "code": "07bbcad7d4efb959"}'
+    wrong = b'{"event": "run_start", "code": "ffffffffffffffff"}'
+    absent = b'{"event": "run_start"}'
+    n = g._normalise(honest, tmp_path, code="07bbcad7d4efb959")
+    assert g._normalise(wrong, tmp_path, code="5a01d82e32cca8ce") != n
+    assert g._normalise(absent, tmp_path, code="5a01d82e32cca8ce") != n
+    # the same digest elsewhere than a code value is NOT scaffolding
+    other = b'{"event": "run_start", "note": "07bbcad7d4efb959"}'
+    assert g._normalise(other, tmp_path, code="07bbcad7d4efb959") == other

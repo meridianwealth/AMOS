@@ -733,12 +733,18 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
                           if r.get("kind") == "sweep_end"]
     state["cells_run"] = sum(1 for c in calls if c.startswith("mark("))
 
+    # CL-218 (F22, 2026-10-13): the digest the loop stamps on its run_start
+    # row (`code`, the first 16 hex of the sha256 of the file it ran) is the
+    # identity of the SOURCE, which differs between the two versions by
+    # construction. Computed here exactly as the loop computes it, from the
+    # file the loop hashed, and handed to `_normalise` — never guessed.
+    code = hashlib.sha256(pathlib.Path(mod.__file__).read_bytes()).hexdigest()[:16]
     outputs, bodies = {}, {}
     for p in sorted(root.rglob("*")):
         if p.is_file() and p.suffix in (".jsonl", ".json") \
                 and "scripts" not in p.parts:
             rel = p.relative_to(root).as_posix()
-            blob = _normalise(p.read_bytes(), root)
+            blob = _normalise(p.read_bytes(), root, code=code)
             outputs[rel] = hashlib.sha256(blob).hexdigest()
             # Kept so a RED names the differing LINE and not only a digest.
             # BERT reports the difference; a hash reports only that there is
@@ -752,7 +758,8 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
             "bodies": bodies, "hermetic": hermetic}
 
 
-def _normalise(blob: bytes, root: pathlib.Path) -> bytes:
+def _normalise(blob: bytes, root: pathlib.Path,
+               code: Optional[str] = None) -> bytes:
     """The ONE tolerance in this gate, and why it is not a widened threshold.
 
     FOUND BY RUNNING THE GATE AGAINST ITS OWN TWIN, 2026-10-07. The first
@@ -772,8 +779,20 @@ def _normalise(blob: bytes, root: pathlib.Path) -> bytes:
     What this deliberately does NOT normalise: dates, figures, ids, orderings,
     reasons, counts. A message that differs for any reason other than its root
     still fails, and `--plant-drop-an-exit` proves that it does.
+
+    THE SECOND, AND THE SAME ARGUMENT (CL-218, F22, 2026-10-13). F09 (addendum
+    693) made the loop stamp `code` — the digest of its own source file — on
+    every `run_start` row. Two versions under comparison are two sources BY
+    DEFINITION, so that field differed on every real use and the baseline read
+    RED on a comment-only edit (measured: the ONLY difference in 223 calls
+    and 30 ledgers). It is scaffolding exactly as the root is. Only the exact
+    digest of the file THIS version ran is replaced, and only as the value of
+    a `"code"` key; a stamp that is wrong any other way — absent, a different
+    digest, a different field — still fails.
     """
     out = blob
+    if code:
+        out = out.replace(f'"code": "{code}"'.encode("utf-8"), b'"code": "<CODE>"')
     for form in (str(root), str(root).replace("\\", "/"),
                  str(root).replace("\\", "\\\\")):
         out = out.replace(form.encode("utf-8"), b"<ROOT>")
