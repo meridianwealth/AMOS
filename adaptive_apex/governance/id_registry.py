@@ -1359,6 +1359,15 @@ CL_DISPOSITION: dict = {
     # (`testing/stopout_distance.py`), and `research/monte_carlo.path_risk`
     # carries a declared, recorded `returns_kind`.
     "202": "CR-RETURN-UNITS",
+    # F10 LOOP-COST-INPUT's last row (2026-10-13, session
+    # fix-cost-block-round-trip, addendum 697): a published cost block's
+    # `round_trip_bps` / `round_trip` held the BUY LEG — half the round trip
+    # T2's own oracle prices for the same instrument at the same notional.
+    # Both legs are now resolved and published; the obvious `2 x BUY` fix was
+    # refuted before building at up to 17.9477% understatement, always in the
+    # permissive direction (SEC Section 31 and FINRA TAF are SELL-only).
+    # CL-216 and CL-217 were logged into the same cluster and are OPEN.
+    "207": "CR-COST-BLOCK-UNIT",
 }
 
 

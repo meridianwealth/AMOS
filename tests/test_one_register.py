@@ -515,7 +515,32 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: 36 without (max id 217) with the "202" disposition, 37 without it. The
 #: live 36 sits above this literal by other sessions' unbanked logs (CL-216
 #: and CL-217 among them); those are theirs to bank.
-UNFOLDED_CL_BASELINE = 34   # LOWERED 2026-10-13 by the F64 fold (-1), measured
+#: ~~UNFOLDED_CL_BASELINE = 34~~   # LOWERED 2026-10-13 by the F64 fold (-1), measured
+#: RAISED 2026-10-13 by the F10 fold of its LAST row (L59
+#: CR-COST-BLOCK-UNIT, session fix-cost-block-round-trip, addendum 697).
+#: This fold's own net effect is **+1** — it folds CL-207 (-1) and LOGGED
+#: CL-216 and CL-217 through the door into the same cluster, both OPEN
+#: (+2).
+#:
+#: **MEASURED on HEAD PLUS THIS FOLD'S OWN LINES, not on the shared tree,
+#: and not reasoned from the delta alone.** The delta convention is not
+#: sufficient here: `test_a_planted_unfolded_fault_is_caught` asserts
+#: `len(undeclared) == UNFOLDED_CL_BASELINE + 1`, an EQUALITY, so this
+#: literal is a COUNT and slack makes that probe red. With `build_index()`
+#: and this file's own `_cl` filter, twice, identical, over the register on
+#: disk:
+#:
+#:     HEAD (34 on the line above)                 37 without
+#:     HEAD + this fold's "207"                    36 without  <- this
+#:     214 active CL issuances, max id 218
+#:
+#: So the literal moves 34 -> 36, which is this fold's +1 PLUS one
+#: more row that is **not this fold's**: prod-63's `CL-218`, logged through
+#: the door into F22 and sitting in the vault register unbanked as this was
+#: written. It is named rather than absorbed silently, and prod-63 banks it
+#: with its own delta. Compare the register's mtime to the suite window
+#: before attributing that row to either session.
+UNFOLDED_CL_BASELINE = 36   # RAISED 2026-10-13 by the F10 last-row fold (+1 mine, +1 prod-63's CL-218), measured on HEAD+mine
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
@@ -1188,6 +1213,7 @@ FOLDED_CL_IDS = frozenset({
     "30",     # L57 CR-SHAPE-MAP — shape-family-map-2 files the RULE's family in the KC4 pool (F04)
     "31",     # L57 CR-SHAPE-MAP — a further variant of a theme runs only by a dated admission (F04)
     "44",     # L57 CR-SHAPE-MAP — the closed set per theme, two variants per instrument (F04)
+    "207",    # L59 CR-COST-BLOCK-UNIT — a PRICED block's round trip was the BUY leg; both legs resolved and published, the 2 x BUY fix refuted at up to 17.9477% (F10)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

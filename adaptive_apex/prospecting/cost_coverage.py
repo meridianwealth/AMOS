@@ -62,6 +62,39 @@ THE TWO WAYS FORWARD, NEITHER OF THEM ENGINEERING'S TO CHOOSE
      interim and its error bounded — which is what happens today, undeclared.
 
 Both are surfaced. Neither is taken here.
+
+*Dated note, 2026-10-13 — `CL-207`, the fold of F10's last open row.* Until
+this date `coverage_for` asked the registry for the **BUY LEG ONLY** and
+`cost_block`'s PRICED branch published that one leg as `round_trip_bps` and
+`round_trip`. A field named for the round trip held half of one. The MEASURED
+branch beside it published a genuine round trip (`all_in_round_trip_bps`), so
+one key carried two units depending on which branch wrote it — R-002's shape
+inside the module built to close R-002.
+
+It never reached a decision: no targeted row has ever been registry-priced (the
+comment under the R6 branch below says so in its own words), and
+`scripts/loop_background.py` refuses a REGISTRY block outright. What was wrong
+was the PUBLICATION, and that is what a block is.
+
+Fixed by resolving both legs. What the fix adds that merely doubling the buy leg
+would not:
+
+  * **both legs priced separately**, because they are not symmetric — measured
+    2026-10-13, doubling the buy leg understates the round trip by up to 17.9%
+    (AMD.US at USD 100,000), always permissively, since SEC Section 31 and
+    FINRA TAF are SELL-only;
+  * **the legs published beside the round trip** (`buy_bps`, `sell_bps`), so a
+    reader wanting Perold's one-way implementation-shortfall unit has it stated
+    rather than halving a figure to get it;
+  * **a round-trip floor that sums both legs' floors**, since the sell floor is
+    the higher one on every US equity schedule;
+  * **a round-trip band resolved only when both legs are**;
+  * **no fallback to a leg**: a coverage row carrying only a buy leg publishes a
+    declared reason, never a halved number.
+
+`points_bps` and `floors_bps` keep their per-leg meaning and their tests: a
+*point* is `cost_surface`'s word for one side, so the names were never wrong —
+only the field that read them was.
 """
 from __future__ import annotations
 
@@ -119,8 +152,18 @@ class RowCoverage:
     venue: str
     asset_class: str
     status: str
-    #: Present only when PRICED: notional -> point bps. A floor per size too,
-    #: because every registered schedule's band is UNRESOLVED today (`G08`).
+    #: Present only when PRICED: notional -> point bps **for the BUY LEG**. A
+    #: floor per size too, because every registered schedule's band is
+    #: UNRESOLVED today (`G08`).
+    #:
+    #: **ONE LEG, AND THE NAME SAYS SO.** `point_bps` is `cost_surface`'s word
+    #: for the registry's `total_bps` at one `side`, so a *point* is a leg and
+    #: these two dicts are per-leg by definition. They are NOT the round trip —
+    #: that is `round_trip_bps_by_size` below, and conflating the two was
+    #: `CL-207`. Kept per-leg deliberately (`R-CL207-2`): Perold's
+    #: implementation-shortfall unit is the one-way cost per execution, so a
+    #: reader that wants a leg must be able to have one without halving
+    #: anything.
     points_bps: Dict[float, float] = None                 # type: ignore[assignment]
     floors_bps: Dict[float, float] = None                 # type: ignore[assignment]
     band_resolved: Optional[bool] = None
@@ -134,6 +177,30 @@ class RowCoverage:
     measured_width_bps: Optional[float] = None
     measured_on: str = ""
     measured_tier: str = ""
+
+    #: Present only when PRICED, added 2026-10-13 by the `CL-207` fold. The
+    #: SELL_TO_CLOSE leg and the ROUND TRIP, per notional. Appended rather than
+    #: inserted so no positional construction moves.
+    #:
+    #: **THE ROUND TRIP IS THE TWO LEGS SUMMED, NEVER ONE LEG DOUBLED**
+    #: (`R-CL207-1`). The registry's own reason, carried verbatim from
+    #: `runtime/config_resolution.py`: *"The round trip is BUY plus
+    #: SELL_TO_CLOSE, resolved separately, because `RegistryCostEstimate.
+    #: total_bps` is one side and the two sides are not required to be
+    #: symmetric."* Measured 2026-10-13 over all ten registered schedules:
+    #: doubling the buy leg understates the round trip by up to **17.9%**
+    #: (AMD.US at USD 100,000) because SEC Section 31 and FINRA TAF are
+    #: SELL-only — always in the permissive direction.
+    sell_points_bps: Dict[float, float] = None            # type: ignore[assignment]
+    round_trip_bps_by_size: Dict[float, float] = None     # type: ignore[assignment]
+    #: The round-trip worst-case floor: the two legs' floors SUMMED. A sum of
+    #: lower bounds is a lower bound on the sum, so this keeps
+    #: `worst_case_floor_bps`'s own contract — *"a floor can justify a REJECT
+    #: and can never justify an ACCEPT"* (`execution/cost_surface.py`).
+    #: Doubling one leg's floor would be wrong in the same direction as
+    #: doubling one leg's point: the SELL floor is the higher of the two on
+    #: every US equity schedule (measured 2026-10-13).
+    round_trip_floors_bps: Dict[float, float] = None      # type: ignore[assignment]
 
     @property
     def priceable(self) -> bool:
@@ -199,6 +266,19 @@ def coverage_for(rows: Sequence[dict], *, as_of: date,
     (`data/health/per_instrument_cost.jsonl`). **They are consulted ONLY where
     the registry refuses**, so a ratified schedule always wins, and supplying
     none reproduces the pre-2026-10-01 behaviour exactly.
+
+    **BOTH LEGS ARE RESOLVED, as of the `CL-207` fold (2026-10-13).** Before it
+    this pass asked the registry for `side="BUY"` alone and the published block
+    called that single leg a round trip. Each size now costs two registry
+    resolutions instead of one; a refusal on EITHER leg lands in the same
+    ABSENT / NEEDS_SHARE_PRICE branch as before, because an instrument the
+    registry will not sell is not an instrument it can price.
+
+    The schedule is read from the BUY leg, as it always was: `CostRegistry.
+    resolve` selects the row by (instrument, venue, account class, `as_of`,
+    `known_by`) and the side only PRICES the row it selected, so the two legs
+    cannot land on different schedules. Stated rather than guarded, because a
+    guard on an unreachable branch is a claim that it is reachable.
     """
     measured = measured_index(measured_rows or (), as_of=as_of)
     from adaptive_apex.execution.cost_registry import (
@@ -213,7 +293,11 @@ def coverage_for(rows: Sequence[dict], *, as_of: date,
         cls = r.get("asset_class", "")
         points: Dict[float, float] = {}
         floors: Dict[float, float] = {}
+        sell_points: Dict[float, float] = {}
+        round_trips: Dict[float, float] = {}
+        rt_floors: Dict[float, float] = {}
         band = None
+        sell_band = None
         try:
             for size in SIZE_GRID_USD:
                 band = surface(instrument_id=inst, venue_id=venue,
@@ -222,8 +306,20 @@ def coverage_for(rows: Sequence[dict], *, as_of: date,
                                share_price_usd=prices.get(inst),
                                registry=registry,
                                fee_state_root=None)
+                sell_band = surface(instrument_id=inst, venue_id=venue,
+                                    account_class=account_class,
+                                    side="SELL_TO_CLOSE",
+                                    size_usd=size, as_of=as_of,
+                                    known_by=known_by,
+                                    share_price_usd=prices.get(inst),
+                                    registry=registry,
+                                    fee_state_root=None)
                 points[size] = band.point_bps
                 floors[size] = band.worst_case_floor_bps
+                sell_points[size] = sell_band.point_bps
+                round_trips[size] = band.point_bps + sell_band.point_bps
+                rt_floors[size] = (band.worst_case_floor_bps
+                                   + sell_band.worst_case_floor_bps)
         except CostScheduleAbsent as exc:
             m = measured.get((inst, venue))
             if m is not None:
@@ -261,11 +357,42 @@ def coverage_for(rows: Sequence[dict], *, as_of: date,
             continue
         out.append(RowCoverage(
             inst, venue, cls, PRICED, points_bps=points, floors_bps=floors,
-            band_resolved=bool(band and band.resolved),
-            unmeasured=tuple(band.unmeasured) if band else (),
+            # BOTH legs, as of `CL-207`. A round-trip band is resolved only
+            # when each leg's band is: the round trip is a SUM, and a sum whose
+            # second term has an unresolved width has an unresolved width. On
+            # all ten registered schedules at all four grid sizes the two legs
+            # agree on `resolved` and on `unmeasured` (measured 2026-10-13), so
+            # this tightening moves no live verdict — it closes the day a
+            # schedule's legs differ.
+            band_resolved=bool(band and sell_band
+                               and band.resolved and sell_band.resolved),
+            unmeasured=_leg_union(band, sell_band),
             schedule=(f"{band.estimate.schedule_id}@{band.estimate.schedule_version}"
-                      if band else "")))
+                      if band else ""),
+            sell_points_bps=sell_points,
+            round_trip_bps_by_size=round_trips,
+            round_trip_floors_bps=rt_floors))
     return out
+
+
+def _leg_union(buy, sell) -> Tuple[str, ...]:
+    """The unmeasured components of a ROUND TRIP: the union over both legs,
+    in BUY order then any the sell leg declares alone.
+
+    A union and not the buy leg's list, because a component the registry
+    declares unmeasured on the sell side is unmeasured in the round trip — the
+    rule `cost_surface._width_for` applies within a leg, applied across the
+    two. Order is deterministic (no set iteration) because this tuple is
+    reported.
+    """
+    out: List[str] = []
+    for leg in (buy, sell):
+        if leg is None:
+            continue
+        for name in leg.unmeasured:
+            if name not in out:
+                out.append(name)
+    return tuple(out)
 
 
 def tally(coverages: Sequence[RowCoverage]) -> Dict[str, int]:
@@ -380,6 +507,13 @@ def cost_block(c: RowCoverage, *, notional_usd: float = BLOCK_NOTIONAL_USD
         "notional_usd": float(notional_usd),
         "round_trip_bps": None,
         "round_trip": None,
+        # The two legs of a REGISTRY round trip, published beside it rather
+        # than left to be inferred (`CL-207`). None on every other source: a
+        # venue measurement records an all-in round trip and no leg split, and
+        # halving it to invent one would be the same error in reverse. Present
+        # on every block so the shape does not depend on the status.
+        "buy_bps": None,
+        "sell_bps": None,
         "width_bps": c.measured_width_bps,
         # **NOT `c.can_answer_r6`.** `RowCoverage.can_answer_r6` answers for a
         # PRICED row from `band_resolved`, but the registry band's WIDTH is not
@@ -400,21 +534,48 @@ def cost_block(c: RowCoverage, *, notional_usd: float = BLOCK_NOTIONAL_USD
     }
 
     if c.status == PRICED:
-        point = (c.points_bps or {}).get(float(notional_usd))
-        if point is None:
+        # **THE ROUND TRIP, NOT A LEG** (`CL-207`, fixed 2026-10-13). This
+        # branch read `points_bps` — the BUY leg — and published it under two
+        # fields both named for the round trip. Reproduced on HEAD before the
+        # fix, against `testing/cost_dial.resolve_cost_dial` at USD 1,000 as of
+        # 2026-10-12: CHFZAR.FOREX 20.85 against 41.71, BTC-USD and XRP-USD
+        # 80.0 against 160.0, ISUS 20.0 against 40.0, AMD.US 3.78 against
+        # 7.7782 — exactly one half on all five.
+        round_trip = (c.round_trip_bps_by_size or {}).get(float(notional_usd))
+        buy = (c.points_bps or {}).get(float(notional_usd))
+        sell = (c.sell_points_bps or {}).get(float(notional_usd))
+        if round_trip is None:
             # The schedule exists but was not resolved at THIS notional. That
             # is an absence of an input, not an absence of a cost, and the two
             # must not read the same.
+            #
+            # A `RowCoverage` carrying only the buy leg reaches here too, and
+            # that is deliberate: half a round trip is NOT a usable fallback
+            # for a round trip, and Chen & Velikov (2023) name the direction —
+            # a lower bound on cost is the PERMISSIVE direction, so the
+            # fallback would admit cells.
+            missing = ("the sell leg was not resolved, so no round trip exists"
+                       if buy is not None else
+                       "the block's notional is not one the coverage pass "
+                       "priced")
             block["reason"] = (
-                f"registry schedule {c.schedule!r} is not resolved at "
-                f"{notional_usd:.0f} USD — the block's notional is not one the "
-                f"coverage pass priced; ask coverage_for for this size")
-            block["basis"] = "registry schedule, notional not resolved"
+                f"registry schedule {c.schedule!r} has no ROUND TRIP at "
+                f"{notional_usd:.0f} USD — {missing}; ask coverage_for for "
+                f"this size. Half a round trip is not published as one")
+            block["basis"] = "registry schedule, round trip not resolved"
             return block
-        block["round_trip_bps"] = float(point)
-        block["round_trip"] = float(point) / 1e4
+        block["round_trip_bps"] = float(round_trip)
+        block["round_trip"] = float(round_trip) / 1e4
+        block["buy_bps"] = float(buy) if buy is not None else None
+        block["sell_bps"] = float(sell) if sell is not None else None
         block["source"] = REGISTRY
         block["basis"] = (
+            f"registry schedule {c.schedule!r}, resolved bitemporally at "
+            f"{notional_usd:.0f} USD; a dated, ratified governance act. ROUND "
+            f"TRIP = BUY {float(buy):.4f} + SELL_TO_CLOSE "
+            f"{float(sell):.4f} bps, each leg priced by the registry and "
+            f"never one side doubled (R-B, addendum 291)"
+            if buy is not None and sell is not None else
             f"registry schedule {c.schedule!r}, resolved bitemporally at "
             f"{notional_usd:.0f} USD; a dated, ratified governance act")
         if c.band_resolved:

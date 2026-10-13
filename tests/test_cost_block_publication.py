@@ -60,11 +60,29 @@ def _measured(instrument="FOO-USD", venue="kraken", *, round_trip=193.66,
 
 def _priced(instrument="BTC-USD", venue="kraken", *, bps=160.0,
             band_resolved=False, schedule="BTC-USD/kraken v2"):
+    """A registry-priced coverage row. `bps` is the ROUND TRIP, as its default
+    of 160.0 always said it was — that is Kraken's BTC-USD round trip, two
+    symmetric 80 bps legs.
+
+    **FIXTURE ONLY, changed 2026-10-13 by the `CL-207` fold; not one assertion
+    in this file moved.** Before the fold `cost_block` read the round trip out
+    of `points_bps`, which holds the BUY LEG, so this fixture could set one
+    dict and have 160.0 come back out. It now has to construct a WELL-FORMED
+    row — two legs and the round trip they sum to — because a row carrying only
+    a leg no longer publishes a round trip at all, by `R-CL207-1`. Legs are
+    symmetric here because BTC-USD's genuinely are (measured: 80.0 each at
+    every grid size); a schedule with asymmetric legs is exercised in
+    `tests/test_cost_block_round_trip_unit.py`.
+    """
+    leg = bps / 2.0
     return RowCoverage(
         instrument=instrument, venue=venue, asset_class="crypto",
-        status=PRICED, points_bps={BLOCK_NOTIONAL_USD: bps},
-        floors_bps={BLOCK_NOTIONAL_USD: bps}, band_resolved=band_resolved,
-        schedule=schedule)
+        status=PRICED, points_bps={BLOCK_NOTIONAL_USD: leg},
+        floors_bps={BLOCK_NOTIONAL_USD: leg}, band_resolved=band_resolved,
+        schedule=schedule,
+        sell_points_bps={BLOCK_NOTIONAL_USD: leg},
+        round_trip_bps_by_size={BLOCK_NOTIONAL_USD: bps},
+        round_trip_floors_bps={BLOCK_NOTIONAL_USD: bps})
 
 
 # ------------------------------------------------- never a zero, never blank

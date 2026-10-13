@@ -526,6 +526,12 @@ FAULT_CLASS: Dict[str, str] = {
     # a planted harness writes a live store it should have redirected (CL-85's
     # class)
     "CL-215": "K10",
+    # a measured cost block declares the publication notional for a figure
+    # whose own store row states none (two owners of one quantity)
+    "CL-216": "K05",
+    # two cost size grids, one of which claims in its comment to match the
+    # other and shares 2 of 5 sizes
+    "CL-217": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

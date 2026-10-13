@@ -3016,8 +3016,21 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
           and _blk.get("source") != _ccm.REGISTRY):
         # A REGISTRY block is never read here: the registry was asked
         # directly above and refused, and a published registry block's
-        # `round_trip` is ONE leg (`cost_block` prices `side="BUY"` only),
-        # half the round trip — measured 2026-10-12 on CHFZAR, BTC and AMD.
+        # ~~`round_trip` is ONE leg (`cost_block` prices `side="BUY"` only),~~
+        # ~~half the round trip — measured 2026-10-12 on CHFZAR, BTC and AMD.~~
+        #
+        # *Struck 2026-10-13 by the `CL-207` fold.* The halving is FIXED:
+        # `cost_coverage.coverage_for` resolves both legs and a PRICED block's
+        # round trip now equals T2's own dial exactly (40 of 40 cells, every
+        # registered schedule at every grid size). **The guard stays and this
+        # branch is unchanged**, on the reason that was always the other half
+        # of it: a block is resolved at `cost_coverage.BLOCK_NOTIONAL_USD`
+        # (USD 1,000) and creation prices at `cell_cost.CREATION_NOTIONAL_USD`
+        # (USD 5,000, `R-F10-1`), and only a venue-measured fx block has a
+        # declared carry to the second (`cell_cost.block_round_trip`). Reading
+        # a registry block here would charge a cell at the wrong notional —
+        # for AMD.US that is 7.78 bps against 2.18, 3.6x — so the registry is
+        # asked directly, at the creation notional, or not at all.
         # The block is published at USD 1,000; an fx block is carried to the
         # creation notional (`cell_cost.block_round_trip` says how).
         cost, _carry = _ccm.block_round_trip(
