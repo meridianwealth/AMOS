@@ -84,8 +84,9 @@ build does with what it finds and does not finish.** Applies at steps 19 and
    each tagged exactly one of: `FIXED CL-n`, `CL-n`, `RULING CL-n`, or
    `LIMIT — <reason>` (by design, a ruled id, or a measured price). A row is
    not marked finished while any line is untagged or names an id that does
-   not resolve. *(R-LEFTOVER-1, self-resolved and PROVISIONAL until
-   Hussain's confirm, addendum 700: a fifth tag, `ROW <Seq>`, for an item an
+   not resolve. *(R-LEFTOVER-1, ~~self-resolved and PROVISIONAL until
+   Hussain's confirm~~ RATIFIED 2026-10-13, Hussain "okay yes for both then",
+   dated note under addendum 700: a fifth tag, `ROW <Seq>`, for an item an
    OPEN register row other than this build's own already carries — a fault
    row for it would only duplicate that row.)*
 4. **The nightly reads the block** and reopens a finished row holding an

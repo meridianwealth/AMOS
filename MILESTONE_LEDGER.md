@@ -82829,3 +82829,8 @@ FILES: `MILESTONE_LEDGER.md`
 
 RULINGS: one taken, Hussain's "yes" on the leftovers rule, recorded above. One SELF-RESOLVED and PROVISIONAL until Hussain's confirm: R-LEFTOVER-1, a fifth tag `ROW <Seq>` for an item an OPEN register row other than the build's own already carries, found while tagging this addendum's own leftovers — the ruled four tags would have forced a fault row duplicating an open row. Raised for Hussain, separate from the rule: whether the ~25 untracked defects are now logged through the door.
 FILES: `FIX_DRILL.md` (dated addition); `research/R-LEFTOVER-ROUTE.md` (a51f2b3); `CLAUDE.md` (one dated pointer); vault `05-build/open-items.md` (rows I60, I61 and the generated Order column, vault 226c799); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note 2026-10-13, under addendum 700 — R-LEFTOVER-1 RATIFIED, and the untracked-fault backlog authorised.* Hussain asked, verbatim, *"for 1. what youre saying is a register row that says completed, one of the session found it unfinished? yes r no?"*; told no — the `ROW <Seq>` tag is for an item an OPEN row of a different build already carries, while a finished row found unfinished is reopened (I61) — he answered *"okay yes for both then"*. **(1)** R-LEFTOVER-1 is RATIFIED: `FIX_DRILL.md`'s provisional parenthesis is struck in place to say so, the text kept. **(2)** The ~25 untracked defects this addendum's audit found are to be logged through the fault door; that is its own act, recorded in its own addendum with every row verified against the code before it is written.
+
+RULINGS: one taken, R-LEFTOVER-1 ratified; the backlog logging authorised. None owed by this note.
+FILES: `FIX_DRILL.md` (the provisional parenthesis struck to RATIFIED); `MILESTONE_LEDGER.md` (this note).
