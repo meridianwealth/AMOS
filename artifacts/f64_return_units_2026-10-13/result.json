@@ -1,0 +1,321 @@
+{
+ "I1": {
+  "cases": 18,
+  "ok": true,
+  "overflow_refusals": 0,
+  "worst_identity_err": 0.0
+ },
+ "I1_rows": [
+  {
+   "identity_err": 0.0,
+   "jump": true,
+   "rho": 0.0,
+   "status": "measured",
+   "vol": 0.005
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.0,
+   "status": "measured",
+   "vol": 0.005
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.0,
+   "status": "measured",
+   "vol": 0.005
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.3,
+   "status": "measured",
+   "vol": 0.005
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.3,
+   "status": "measured",
+   "vol": 0.005
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.3,
+   "status": "measured",
+   "vol": 0.005
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.0,
+   "status": "refused",
+   "vol": 0.02
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.0,
+   "status": "measured",
+   "vol": 0.02
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.0,
+   "status": "measured",
+   "vol": 0.02
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.3,
+   "status": "measured",
+   "vol": 0.02
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.3,
+   "status": "measured",
+   "vol": 0.02
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.3,
+   "status": "measured",
+   "vol": 0.02
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.0,
+   "status": "refused",
+   "vol": 0.04
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.0,
+   "status": "measured",
+   "vol": 0.04
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.0,
+   "status": "measured",
+   "vol": 0.04
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.3,
+   "status": "measured",
+   "vol": 0.04
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.3,
+   "status": "refused",
+   "vol": 0.04
+  },
+  {
+   "identity_err": 0.0,
+   "jump": false,
+   "rho": 0.3,
+   "status": "measured",
+   "vol": 0.04
+  }
+ ],
+ "I2": {
+  "measured_legs": 15,
+  "ok": true,
+  "worst_oracle_err": 3.6922048803067486e-07
+ },
+ "I3": {
+  "drag_status": "refused",
+  "log_mean": -0.0019199173532600602,
+  "ok": true,
+  "simple_mean": 0.002173963369892944,
+  "terminal_equity": 0.463955358597273,
+  "twin_status": "measured"
+ },
+ "I4": {
+  "drag_leg_retired_on_every_path": true,
+  "drag_log_mean": -0.002059541636732059,
+  "drag_simple_mean": 0.0020008384648818344,
+  "ok": true,
+  "parts": [
+   {
+    "broken_caught_log": 15,
+    "broken_caught_simple": 15,
+    "broken_n": 406,
+    "dead0_caught_log": 1,
+    "dead0_caught_simple": 1,
+    "log_never_later": true,
+    "ok": true,
+    "real_false_5y_log": 0.0003,
+    "real_false_5y_simple": 0.0003,
+    "seed": 61009201,
+    "world": "W_ORIG_F"
+   },
+   {
+    "broken_caught_log": 13,
+    "broken_caught_simple": 13,
+    "broken_n": 423,
+    "dead0_caught_log": 1,
+    "dead0_caught_simple": 1,
+    "log_never_later": true,
+    "ok": true,
+    "real_false_5y_log": 0.0,
+    "real_false_5y_simple": 0.0,
+    "seed": 61009202,
+    "world": "W_ORIG_F"
+   },
+   {
+    "broken_caught_log": 38,
+    "broken_caught_simple": 38,
+    "broken_n": 417,
+    "dead0_caught_log": 4,
+    "dead0_caught_simple": 4,
+    "log_never_later": true,
+    "ok": true,
+    "real_false_5y_log": 0.0,
+    "real_false_5y_simple": 0.0,
+    "seed": 61009201,
+    "world": "W_6M"
+   },
+   {
+    "broken_caught_log": 27,
+    "broken_caught_simple": 27,
+    "broken_n": 413,
+    "dead0_caught_log": 9,
+    "dead0_caught_simple": 9,
+    "log_never_later": true,
+    "ok": true,
+    "real_false_5y_log": 0.0,
+    "real_false_5y_simple": 0.0,
+    "seed": 61009202,
+    "world": "W_6M"
+   },
+   {
+    "broken_caught_log": 8,
+    "broken_caught_simple": 8,
+    "broken_n": 385,
+    "dead0_caught_log": 1,
+    "dead0_caught_simple": 1,
+    "log_never_later": true,
+    "ok": true,
+    "real_false_5y_log": 0.0,
+    "real_false_5y_simple": 0.0,
+    "seed": 61009201,
+    "world": "W_GRAD"
+   },
+   {
+    "broken_caught_log": 6,
+    "broken_caught_simple": 6,
+    "broken_n": 425,
+    "dead0_caught_log": 0,
+    "dead0_caught_simple": 0,
+    "log_never_later": true,
+    "ok": true,
+    "real_false_5y_log": 0.0003,
+    "real_false_5y_simple": 0.0003,
+    "seed": 61009202,
+    "world": "W_GRAD"
+   },
+   {
+    "broken_caught_log": 9,
+    "broken_caught_simple": 9,
+    "broken_n": 355,
+    "dead0_caught_log": 8,
+    "dead0_caught_simple": 8,
+    "log_never_later": true,
+    "ok": true,
+    "real_false_5y_log": 0.0034,
+    "real_false_5y_simple": 0.0034,
+    "seed": 61009201,
+    "world": "W_WEAK"
+   },
+   {
+    "broken_caught_log": 8,
+    "broken_caught_simple": 8,
+    "broken_n": 391,
+    "dead0_caught_log": 5,
+    "dead0_caught_simple": 5,
+    "log_never_later": true,
+    "ok": true,
+    "real_false_5y_log": 0.0028,
+    "real_false_5y_simple": 0.0028,
+    "seed": 61009202,
+    "world": "W_WEAK"
+   },
+   {
+    "broken_caught_log": 19,
+    "broken_caught_simple": 19,
+    "broken_n": 392,
+    "dead0_caught_log": 4,
+    "dead0_caught_simple": 4,
+    "log_never_later": true,
+    "ok": true,
+    "real_false_5y_log": 0.0072,
+    "real_false_5y_simple": 0.0072,
+    "seed": 61009201,
+    "world": "W_REGIME"
+   },
+   {
+    "broken_caught_log": 16,
+    "broken_caught_simple": 16,
+    "broken_n": 401,
+    "dead0_caught_log": 5,
+    "dead0_caught_simple": 5,
+    "log_never_later": true,
+    "ok": true,
+    "real_false_5y_log": 0.0037,
+    "real_false_5y_simple": 0.0037,
+    "seed": 61009202,
+    "world": "W_REGIME"
+   },
+   {
+    "broken_caught_log": 16,
+    "broken_caught_simple": 16,
+    "broken_n": 372,
+    "dead0_caught_log": 1,
+    "dead0_caught_simple": 1,
+    "log_never_later": true,
+    "ok": true,
+    "real_false_5y_log": 0.0,
+    "real_false_5y_simple": 0.0,
+    "seed": 61009201,
+    "world": "W_FAT"
+   },
+   {
+    "broken_caught_log": 19,
+    "broken_caught_simple": 19,
+    "broken_n": 403,
+    "dead0_caught_log": 1,
+    "dead0_caught_simple": 1,
+    "log_never_later": true,
+    "ok": true,
+    "real_false_5y_log": 0.0,
+    "real_false_5y_simple": 0.0,
+    "seed": 61009202,
+    "world": "W_FAT"
+   }
+  ]
+ },
+ "I5": {
+  "kind_recorded": "simple",
+  "ok": true,
+  "same": true,
+  "total_loss_refused": true,
+  "unknown_kind_refused": true
+ },
+ "elapsed_s": 54.0
+}

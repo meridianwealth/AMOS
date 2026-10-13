@@ -1352,6 +1352,13 @@ CL_DISPOSITION: dict = {
     # both items still own their opportunity cost (`tools/data_gaps.py`).
     "212": "CR-DATA-ACTS",
     "213": "CR-DATA-ACTS",
+    # F64 RCL16-RETURN-UNITS (2026-10-13, session f64, addendum 696): the
+    # creation limit was always fed log returns (the row's figures were a
+    # double conversion); the forward re-fit handed SIMPLE returns to the
+    # log-reading resampler and calculator — now ln(b/a) to both
+    # (`testing/stopout_distance.py`), and `research/monte_carlo.path_risk`
+    # carries a declared, recorded `returns_kind`.
+    "202": "CR-RETURN-UNITS",
 }
 
 

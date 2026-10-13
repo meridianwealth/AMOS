@@ -182,3 +182,26 @@ def test_it_reuses_the_ratified_bootstrap():
     import inspect
     src = inspect.getsource(MC)
     assert "from adaptive_apex.research.hansen_spa import" in src
+
+
+# ------------------------------------------------- F64 / CL-202, the unit
+def test_f64_simple_returns_declared_compound_exactly_as_their_logs():
+    import math
+    import random
+    rng = random.Random(13)
+    r = [rng.gauss(0.0005, 0.03) for _ in range(300)]
+    a = MC.path_risk(r, seed=4, paths=200, returns_kind="simple")
+    b = MC.path_risk([math.log1p(x) for x in r], seed=4, paths=200)
+    assert (a.maxdd_p95, a.realised_max_drawdown, a.ret_p50) == (
+        b.maxdd_p95, b.realised_max_drawdown, b.ret_p50)
+    assert a.returns_kind == "simple" and b.returns_kind == "log"
+
+
+def test_f64_a_total_loss_step_and_an_unknown_kind_are_refused():
+    import pytest
+    r = [0.01, -0.01] * 75
+    with pytest.raises(MC.MonteCarloMisuse):
+        MC.path_risk(r[:100] + [-1.0] + r[100:], seed=1, paths=20,
+                     returns_kind="simple")
+    with pytest.raises(MC.MonteCarloMisuse):
+        MC.path_risk(r, seed=1, paths=20, returns_kind="pct")

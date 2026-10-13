@@ -19,10 +19,26 @@ the resampler's seed is fixed so the same history projects the same
 figure (the emitter builds twice for the metamorphic pin).
 
 DETERMINISM: no clock; `seed` is a constant threaded to the resampler.
+
+*Dated note, 2026-10-13 (F64 / CL-202, ledger addendum of that date):* the
+leg's returns were handed to the calculator and the resampler as SIMPLE
+returns (`returns_from_equity`, b/a - 1), and both read LOG returns — the
+resampler compounds `exp(r)` ("Log returns in, fraction out") and
+`forward_judge.compounded_limit` converts the closed form as a log loss by
+1 - exp(-x). So the resampled drawdowns were understated by about r^2/2 a
+step, a 1000x step (the voided MXNZAR re-scale, S-BG-7900) overflowed into a
+"refused", and the non-positive-mean refusal read the SIMPLE mean, which
+stays positive on a leg whose compounded equity decays (volatility drag).
+Both now take `log_returns_from_equity` — ln(b/a), which reproduces the
+equity's own drawdown exactly — declared to the resampler as
+`returns_kind="log"`. `returns_from_equity` is unchanged and still counts the
+informative steps (a zero is a zero in either unit). Evidence and sources:
+`research/R-F64-return-units.md`; gate `scripts/mc_f64_return_units.py`.
 """
 
 from __future__ import annotations
 
+import math
 from typing import Optional, Sequence
 
 from adaptive_apex.testing.dynamic_envelope import MIN_FORWARD_OBS
@@ -43,6 +59,20 @@ def returns_from_equity(equity: Sequence[float]) -> list:
         a, b = equity[i - 1], equity[i]
         if isinstance(a, (int, float)) and isinstance(b, (int, float)) and a > 0:
             out.append(float(b) / float(a) - 1.0)
+    return out
+
+
+def log_returns_from_equity(equity: Sequence[float]) -> list:
+    """ln(b/a) over the same steps `returns_from_equity` keeps — the unit
+    the R-CL-16 machinery reads (F64 / CL-202). Compounding these by exp
+    reproduces the equity path exactly, so the resampler's realised drawdown
+    IS the leg's. A step to a non-positive equity is skipped, as there."""
+    out = []
+    for i in range(1, len(equity)):
+        a, b = equity[i - 1], equity[i]
+        if (isinstance(a, (int, float)) and isinstance(b, (int, float))
+                and a > 0 and b > 0):
+            out.append(math.log(float(b) / float(a)))
     return out
 
 
@@ -78,7 +108,9 @@ def stopout_for_leg(equity: Sequence[float], *, seed: int = SEED,
             # them in one unit (CL-199: the closed form is a SUM of returns,
             # the bootstrap a compounded fraction) — reported, never acted on
             # here
-            "closed_form_loss": None, "bootstrap_loss": None}
+            "closed_form_loss": None, "bootstrap_loss": None,
+            # F64 / CL-202: the unit both halves were computed in
+            "returns_unit": "log"}
     if n_inf < min_informative:
         base.update({"status": "unmeasured",
                      "basis": (f"{n_inf} informative of {len(rets)} steps — "
@@ -95,8 +127,9 @@ def stopout_for_leg(equity: Sequence[float], *, seed: int = SEED,
     try:
         from adaptive_apex.research.monte_carlo import path_risk
         from adaptive_apex.research.drawdown_limit import calculate
-        risk = path_risk(list(rets), seed=seed)
-        lim = calculate(list(rets), bootstrap_p95=risk.maxdd_p95)
+        lrets = log_returns_from_equity(equity)
+        risk = path_risk(lrets, seed=seed, returns_kind="log")
+        lim = calculate(lrets, bootstrap_p95=risk.maxdd_p95)
     except Exception as exc:                 # the ruled machinery refusing
         base.update({"status": "refused",
                      "basis": f"R-CL-16 calculator refused: {type(exc).__name__}: "
@@ -115,7 +148,8 @@ def stopout_for_leg(equity: Sequence[float], *, seed: int = SEED,
                            f"worse-of per R-CL-19; closed-form "
                            f"{lim.closed_form_loss:.2%}, bootstrap p95 "
                            f"{(lim.bootstrap_loss or 0):.2%}) on {n_inf} "
-                           f"informative of {len(rets)} steps; seed {seed}")})
+                           f"informative of {len(rets)} steps, log returns; "
+                           f"seed {seed}")})
     return base
 
 

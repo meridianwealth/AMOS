@@ -52,7 +52,12 @@ def test_measured_leg_uses_the_ruled_calculator_worse_of():
     eq = _planted_equity()
     out = sd.stopout_for_leg(eq)
     assert out["status"] == "measured" and out["limit"] > 0
-    rets = sd.returns_from_equity(eq)
+    # *Dated 2026-10-13 (F64 / CL-202):* the oracle took
+    # `returns_from_equity` (SIMPLE) — the module's own defect restated, since
+    # both halves read LOG returns. The claim is unchanged: the limit is the
+    # ruled calculator's worse-of on the series the module hands it.
+    rets = sd.log_returns_from_equity(eq)
+    assert out["returns_unit"] == "log"
     risk = path_risk(rets, seed=sd.SEED)
     lim = calculate(rets, bootstrap_p95=risk.maxdd_p95)
     assert abs(out["limit"] - lim.binding_loss) < 1e-6        # the module rounds to 6 dp
@@ -159,3 +164,46 @@ def test_stopouts_in_the_slice_with_sources_and_on_the_live_emit():
         assert r["status"] in ("measured", "unmeasured", "refused")
         assert set(r) >= {"sid", "cls", "status", "n_steps", "n_informative",
                           "dd_now_pct", "limit_pct", "room_pct", "basis", "paper"}
+
+
+# ------------------------------------------------- F64 / CL-202, the unit
+def test_f64_the_resampler_reads_the_legs_own_drawdown_exactly():
+    """ln(b/a) compounded by exp IS the equity path, so the resampler's
+    realised drawdown equals the leg's; the simple returns HEAD fed it
+    understate it (exp(r) > 1 + r)."""
+    from adaptive_apex.research.monte_carlo import _max_drawdown
+    eq = _planted_equity(n_inf=150, seed=11)
+    eq = eq[:60] + [e * 0.8 for e in eq[60:]]           # one deep fall
+    peak, dd = eq[0], 0.0
+    for e in eq:
+        peak = max(peak, e)
+        dd = max(dd, (peak - e) / peak)
+    assert abs(_max_drawdown(sd.log_returns_from_equity(eq)) - dd) < 1e-12
+    assert _max_drawdown(sd.returns_from_equity(eq)) < dd - 1e-4
+
+
+def test_f64_a_thousandfold_step_is_measured_not_an_overflow_refusal():
+    """The voided MXNZAR re-scale (S-BG-7900's paper path, 0.958 -> 959.1):
+    as a simple return of 1000 it overflowed exp() into a 'refused'."""
+    eq = _planted_equity(n_inf=150, seed=3)
+    eq = eq[:80] + [e * 1000.0 for e in eq[80:]]
+    out = sd.stopout_for_leg(eq)
+    assert out["status"] == "measured", out["basis"]
+    assert "Overflow" not in out["basis"]
+
+
+def test_f64_a_volatility_drag_leg_is_refused_in_the_compounded_unit():
+    """Simple mean > 0, log mean < 0, equity decaying: in compounded wealth
+    the quantile path never recovers, so the calculator refuses (and the
+    judge routes the refusal to the edge check); HEAD measured a limit."""
+    import random as _r
+    from adaptive_apex.testing.forward_judge import _NONPOSITIVE_MEAN
+    rng = _r.Random(5)
+    eq = [1.0]
+    for t in range(400):
+        a = 0.09 + rng.uniform(-0.005, 0.005)
+        eq.append(eq[-1] * (1.0 + (a if t % 2 == 0 else -a) + 0.002))
+    rets = sd.returns_from_equity(eq)
+    assert sum(rets) > 0 > sum(sd.log_returns_from_equity(eq)) and eq[-1] < eq[0]
+    out = sd.stopout_for_leg(eq)
+    assert out["status"] == "refused" and _NONPOSITIVE_MEAN in out["basis"]

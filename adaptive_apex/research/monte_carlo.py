@@ -97,6 +97,11 @@ class PathRisk:
     ruin_threshold: float
     ret_p05: float
     ret_p50: float
+    #: The unit the caller DECLARED its returns in (F64 / CL-202). The
+    #: simulation always compounds log returns; "simple" was converted by
+    #: log1p before resampling, so every figure above is a fraction of the
+    #: compounded equity either way.
+    returns_kind: str = "log"
 
     def summary(self) -> str:
         return (
@@ -151,7 +156,8 @@ def _terminal(returns: Sequence[float]) -> float:
 def path_risk(returns: Sequence[float], *, paths: int = DEFAULT_PATHS,
               block_length: float = DEFAULT_BLOCK, seed: int,
               ruin_threshold: float = 0.30,
-              scheme: str = "stationary") -> PathRisk:
+              scheme: str = "stationary",
+              returns_kind: str = "log") -> PathRisk:
     """Distribution of drawdown and terminal wealth over resampled paths.
 
     **THIS ASSUMES THE EDGE AND ASKS ABOUT SEQUENCE.** It resamples the
@@ -162,6 +168,20 @@ def path_risk(returns: Sequence[float], *, paths: int = DEFAULT_PATHS,
     `scheme="iid"` is available and is the WRONG default: it destroys the
     clustering of bad days and compresses the drawdown distribution toward the
     centre, understating exactly the risk being measured.
+
+    **THE UNIT IS DECLARED, NOT ASSUMED** (F64 / CL-202, 2026-10-13). The
+    curve is compounded as `exp(r)`, so the input must be LOG returns; a
+    caller holding SIMPLE returns (an equity ratio minus one) declares
+    `returns_kind="simple"` and they are converted by log1p first — exactly
+    the compounding prod(1 + r) of the same resampled indices. Fed simple
+    returns undeclared, `exp(r) > 1 + r` lifts every step, so the drawdowns
+    are UNDERSTATED by about the sum of r^2/2 over a fall (3.7 points of p95
+    at 4% daily vol, `scripts/mc_f64_return_units.py` I2) and a large step
+    overflows. A step at or below -1 (equity wiped out) is refused: no
+    compounded curve continues from zero. The default stays "log" because
+    every other caller was audited and is log (`research/R-F64-return-units.md`
+    §1: the creation judge's `run_specifications.single_returns`, the
+    calibration run, and the CL-172/CL-199 gates' log matrices).
     """
     if len(returns) < 100:
         raise MonteCarloMisuse(
@@ -169,6 +189,16 @@ def path_risk(returns: Sequence[float], *, paths: int = DEFAULT_PATHS,
             "the tail would be an artefact of the sample length.")
     if scheme not in ("stationary", "iid"):
         raise MonteCarloMisuse(f"unknown scheme {scheme!r}")
+    if returns_kind not in ("log", "simple"):
+        raise MonteCarloMisuse(
+            f"unknown returns kind {returns_kind!r}; 'log' or 'simple'")
+    if returns_kind == "simple":
+        bad = next((r for r in returns if not r > -1.0), None)
+        if bad is not None:
+            raise MonteCarloMisuse(
+                f"a simple return of {bad} is a total loss or worse; no "
+                "compounded curve continues from it")
+        returns = [math.log1p(r) for r in returns]
 
     n = len(returns)
     rng = random.Random(seed)
@@ -206,7 +236,8 @@ def path_risk(returns: Sequence[float], *, paths: int = DEFAULT_PATHS,
         prob_loss=sum(1 for r in rets if r < 0) / len(rets),
         prob_ruin=sum(1 for d in dds if d >= ruin_threshold) / len(dds),
         ruin_threshold=ruin_threshold,
-        ret_p05=pct(rets_sorted, 0.05), ret_p50=pct(rets_sorted, 0.50))
+        ret_p05=pct(rets_sorted, 0.05), ret_p50=pct(rets_sorted, 0.50),
+        returns_kind=returns_kind)
 
 
 def signal_permutation(*, positions: Sequence[float],
