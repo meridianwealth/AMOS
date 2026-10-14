@@ -611,6 +611,17 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-248": "K09",
     # a ruled published-effect check on the UU finder, not built
     "CL-249": "K09",
+    # F4-1/F4-2's switch leg: refused LIVE_DISABLED before the switch is read,
+    # so it cannot come out the other way
+    "CL-250": "K01",
+    # the kill switch read by the bot, the watcher and the alert rule with
+    # three parsers that disagree on a non-boolean enabled
+    "CL-251": "K05",
+    # a switch file that parses but is not a switch: the reader raised or
+    # coerced instead of failing closed
+    "CL-252": "K10",
+    # the alert rule reads a key the switch's writer never writes
+    "CL-260": "K14",
     # CL-237's sibling: a class disposition the tree cannot meet; plant a
     # dated W file untracked
     "CL-253": "K05",

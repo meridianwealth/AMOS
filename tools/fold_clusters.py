@@ -1023,7 +1023,7 @@ CLUSTERS = (
     Cluster(
         key="F73-KILL-SWITCH-MISSING-DEFAULT",
         mechanism="`adaptive_apex/runtime/kill_switch.py` reads a missing switch file as trading enabled while a corrupted one fails closed",
-        rows=("230",),
+        rows=("230", "250", "251", "252", "260"),
         files=("adaptive_apex/runtime/kill_switch.py",),
         tier=1,
         note="Needs Hussain's ruling on the default before code moves. Raised by addendum 687 honest limit (7) and the CL-167 ruling note under addendum 665.",

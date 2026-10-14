@@ -601,7 +601,18 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: CL-254 row): 247 active CL issuances, 57 without a disposition
 #: under the base's CL_DISPOSITION and 55 with the "219" and "249"
 #: dispositions. Built on the committed file, never the shared working copy.
-UNFOLDED_CL_BASELINE = 55   # LOWERED 2026-10-14 by F08's fold (-2, +1 CL-254), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 55   # LOWERED 2026-10-14 by F08's fold (-2, +1 CL-254), measured on HEAD+mine~~
+#: LOWERED 2026-10-14 by F73 (session prod-e0, addendum 710): CL-250,
+#: CL-251, CL-252 and CL-260 are LOGGED (+4, their rows land in the same
+#: vault commit) and CL-230, CL-250, CL-251, CL-252 and CL-260 FOLDED
+#: (-5): net -1. MEASURED, not reasoned, with `build_index()` and this
+#: file's own filter on a copy of the vault's HEAD registers plus F73's
+#: rows only, with this blob's CL_DISPOSITION, twice, identical:
+#: 251 active CL issuances (max id 260), 59 without a disposition under
+#: HEAD 617d319's CL_DISPOSITION and 54 with F73's five (vault aa3a162).
+#: On disk the same read gives 65 and 60: faults other sessions logged
+#: and have not banked, theirs to bank.
+UNFOLDED_CL_BASELINE = 54   # LOWERED 2026-10-14 by F73 (+4 logged, -5 folded), measured on HEAD+mine
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
@@ -1289,6 +1300,11 @@ FOLDED_CL_IDS = frozenset({
     "220",    # L62 CR-BREADTH-AND-THEME — a constant stream is excluded from every breadth figure and named (F13)
     "219",    # L64 CR-CROSS-RULE-AND-PUBLISHED — KC4's bar counts every rule the plan admits on the instrument (F08)
     "249",    # L64 CR-CROSS-RULE-AND-PUBLISHED — the UU finder files a published effect PUBLISHED, dated (F08)
+    "230",    # L63 CR-KILL-SWITCH-READING — a missing GLOBAL switch file reads stopped, a missing scoped one never fired (F73, addenda 705/710)
+    "250",    # L63 CR-KILL-SWITCH-READING — F4-1 can fail when a monitor fires without writing the switch, a §46.3 repair (F73)
+    "251",    # L63 CR-KILL-SWITCH-READING — the watcher, the alert rule and c46 read the switch through the bot's reader (F73)
+    "252",    # L63 CR-KILL-SWITCH-READING — a non-object body or a non-boolean enabled reads CORRUPTED (F73)
+    "260",    # L63 CR-KILL-SWITCH-READING — a monitor fire pages by its condition, never "unnamed" (F73)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

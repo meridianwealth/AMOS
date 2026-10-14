@@ -1411,6 +1411,22 @@ CL_DISPOSITION: dict = {
     "35": "CR-BREADTH-AND-THEME",
     "98": "CR-BREADTH-AND-THEME",
     "220": "CR-BREADTH-AND-THEME",
+    # F73 (L63 CR-KILL-SWITCH-READING, 2026-10-14). CL-230 - a missing
+    # GLOBAL kill-switch file reads STOPPED, a missing scoped file never
+    # fired (ruled by Hussain, note under addendum 665). CL-252 - a
+    # non-object body or a non-boolean `enabled` reads CORRUPTED, never a
+    # raise or a coercion (R-CL230-2/3, provisional). Session prod-a1
+    # built both (addendum 705); the machine crashed before a commit and
+    # session prod-e0 re-verified and landed them (addendum 710), with:
+    # CL-250 - F4-1's switch leg made able to fail, a §46.3 repair;
+    # CL-251 - the watcher, the alert rule and c46 read
+    # `KillSwitch.observe` (R-CL251-1, provisional); CL-260 - a monitor
+    # fire named by its condition.
+    "230": "CR-KILL-SWITCH-READING",
+    "250": "CR-KILL-SWITCH-READING",
+    "251": "CR-KILL-SWITCH-READING",
+    "252": "CR-KILL-SWITCH-READING",
+    "260": "CR-KILL-SWITCH-READING",
     # F08 (L64 CR-CROSS-RULE-AND-PUBLISHED, session prod-49, 2026-10-14). CL-219 -
     # KC4's bar counts every rule the plan admits on the instrument (the
     # cross-rule door, R-F08-2 GATE, provisional). CL-249 - the UU finder's
