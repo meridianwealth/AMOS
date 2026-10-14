@@ -17,10 +17,20 @@ def test_default_scope_preserves_existing_single_scope_path():
 
 
 def test_kill_switch_missing_file_defaults_enabled_for_every_scope(tmp_path, monkeypatch):
+    # RE-POINTED 2026-10-14 for the GLOBAL scope only (F73 / CL-230, ruled by
+    # Hussain, dated note under ledger addendum 665): a missing GLOBAL file
+    # now reads STOPPED, like a corrupted one. The three scoped switches keep
+    # the missing-file default exactly as this test always pinned it — a
+    # scoped file is written only when its stop fires. The name is kept so
+    # the test's history stays one node.
     monkeypatch.chdir(tmp_path)
 
+    global_result = KillSwitch().check()
+    assert global_result["status"] == "MISSING_FILE_FAIL_CLOSED"
+    assert global_result["enabled"] is False
+    assert global_result["fail_closed"] is True
+
     for switch in (
-        KillSwitch(),
         KillSwitch(scope="INSTRUMENT", scope_id="BTC-USD"),
         KillSwitch(scope="VENUE", scope_id="kraken"),
         KillSwitch(scope="STRATEGY", scope_id="v1"),
@@ -53,9 +63,13 @@ def test_kill_switch_scopes_do_not_collapse_into_each_other(tmp_path, monkeypatc
 
     # Neither the global scope nor a different instrument's scope reads the
     # BTC-USD file — each scope's disabled state stays contained to itself.
+    # RE-POINTED 2026-10-14 (CL-230): containment is now asserted on the
+    # global switch's STATUS, which reads its own missing file
+    # (MISSING_FILE_FAIL_CLOSED, stopped by the ruling) and never the BTC-USD
+    # file's OK-and-disabled record.
     global_result = global_switch.check()
-    assert global_result["status"] == "MISSING_FILE_DEFAULT_ENABLED"
-    assert global_result["enabled"] is True
+    assert global_result["status"] == "MISSING_FILE_FAIL_CLOSED"
+    assert global_result["path"] == str(global_switch.path)
 
     eth_result = eth_switch.check()
     assert eth_result["status"] == "MISSING_FILE_DEFAULT_ENABLED"
