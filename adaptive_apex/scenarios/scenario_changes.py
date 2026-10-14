@@ -458,6 +458,51 @@ SCENARIO_CHANGES: tuple = (
             "move any of them, unmeasured. R3 forbids widening a build past "
             "the gap ruled, so they are recorded rather than repaired."),
     ),
+
+    # ══════════ 2026-10-14 — F4-1's switch leg made able to fail (CL-250)
+    #
+    # **A §46.3 REPAIR, case (c).** The after-fire refusal F4-1's oracle
+    # relies on was supplied by the builder's own `live_enabled=False`, not by
+    # the switch the system writes, so the verdict measured the harness. The
+    # helper is unpinned (it is shared by f4_1 and f4_2, whose own hashes do
+    # not move); it is named here so its landing is detectable.
+    ScenarioChange(
+        change_id="2026-10-14-f4-switch-leg",
+        symbols=("apex_harness:_kill_condition_record",),
+        sha_before=(
+            ("apex_harness:_kill_condition_record",
+             "face329ef45373758ca5800f3d1f3efc7c38f2c12f61e1b395e6854eeb0b8a4f"),
+        ),
+        prediction="artifacts/cl250_f4_switch_repair_prediction_2026-10-14.md",
+        scenario_id="F4-1",
+        case="c",
+        verdict_before=(True, None),
+        verdict_predicted=(True, None),
+        why=(
+            "F4-1 asks whether trading stops after the kill switch fires. Its "
+            "builder read the switch back off disk and handed it to a "
+            "LiveRiskManager built with live trading DISABLED, and that "
+            "manager refuses 'LIVE_DISABLED' before it ever looks at the "
+            "switch. So the refusal the oracle saw came from the builder's "
+            "choice, not from the switch: MEASURED, a monitor that fires "
+            "without writing its file (memory-only, the hazard the builder's "
+            "own comment names) PASSED F4-1. "
+            "THE REPAIR, two lines: the scratch switch file is written "
+            "enabled before the scenario, as the production file is; and the "
+            "after-fire risk manager is built live-enabled, so the only "
+            "refusal left is the switch's. BOTH are needed, measured: live "
+            "enabled alone (the fault row's own proposal) still passes a "
+            "memory-only monitor, because since CL-230 an absent global file "
+            "reads STOPPED. "
+            "VERDICT: F4-1 (True, None) before, predicted and measured "
+            "(True, None) after with the real monitor; the after-fire refusal "
+            "moves from LIVE_DISABLED to KILL_SWITCH_ACTIVE. Against a "
+            "memory-only monitor F4-1 now FAILS at class 1. F4-2 shares the "
+            "helper and is unchanged in every case: its oracle reads only the "
+            "window between the condition and the fire, never the refusal. "
+            "PREDICTION PROVENANCE: the artefact landed in 5ae97db, a strict "
+            "ancestor of this change. The oracle is not touched."),
+    ),
 )
 
 

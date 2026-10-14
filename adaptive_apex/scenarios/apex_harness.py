@@ -1923,6 +1923,11 @@ def _kill_condition_record(sid: str, stressor: str) -> RunRecord:
 
     with tempfile.TemporaryDirectory() as td:
         switch = KillSwitch(path=str(Path(td) / "kill_switch.json"))
+        # ARMED before the scenario, as the production file is (§46.3 repair
+        # `2026-10-14-f4-switch-leg`, CL-250). Since CL-230 an absent global
+        # file reads STOPPED, so an unwritten scratch file would refuse after
+        # the fire whether or not the monitor wrote anything.
+        switch.path.write_text('{"enabled": true}', encoding="utf-8")
         monitor = KillSwitchMonitor(conditions, kill_switch=switch)
 
         # Before the stressor: nothing breached, so the system trades.
@@ -1965,9 +1970,13 @@ def _kill_condition_record(sid: str, stressor: str) -> RunRecord:
 
         # After: read the switch back OFF DISK, and let the real risk manager
         # decide. If the monitor only held the state in memory, this is where
-        # that would show.
+        # that would show. Live ENABLED (same repair): with the default,
+        # `pre_submit_check` refused `LIVE_DISABLED` before it read the
+        # switch, so a memory-only monitor passed F4-1 — measured in
+        # `artifacts/cl250_f4_switch_repair_prediction_2026-10-14.md`.
         state = switch.check()
-        risk = LiveRiskManager(kill_switch=not state["enabled"])
+        risk = LiveRiskManager(live_enabled=True,
+                               kill_switch=not state["enabled"])
         verdict = risk.pre_submit_check(
             requested_quantity=risk.max_position_size, open_order_count=0,
             daily_realized_pnl_quote=0.0, has_open_position=False)

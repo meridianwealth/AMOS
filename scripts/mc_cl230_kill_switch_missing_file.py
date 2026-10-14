@@ -48,6 +48,16 @@ INVARIANTS (written before the first run):
      refuse leg, the new reader on its release-record leg (its refuse leg
      now reads the missing scratch file as stopped). The drill keeps its
      catch; one of its four legs no longer carries it alone.
+     *Re-pointed 2026-10-14 by the CL-250 §46.3 repair (scenario change
+     `2026-10-14-f4-switch-leg`, prediction in
+     `artifacts/cl250_f4_switch_repair_prediction_2026-10-14.md`):* the
+     builder now arms the scratch file and builds the risk manager
+     live-enabled, so (a) F4-1 FAILS a memory-only monitor under BOTH
+     readers — an order follows the fire, no refusal — and still PASSES the
+     real monitor. ~~F4-1 PASSES under both readers, refused
+     LIVE_DISABLED~~ was this pin's measurement of the defect; it fired on
+     the defect's own repair, which is what a pin of a measured defect is
+     for. (b) the drill is unchanged.
 
 DETERMINISM: seeds are arguments; no clock reaches a result.
 """
@@ -303,11 +313,14 @@ def memory_only_monitor() -> dict:
         ks_mod.KillSwitch.check = real_check
     out["f4_1_passes_healthy"] = bool(run_scenario("F4-1").passed)
     out["ok"] = (
-        # F4-1 is blind to the switch under BOTH readers: the refusal is the
-        # live-disabled gate, never the switch — the pre-existing defect.
-        out["f4_1_passes_head"] is True and out["f4_1_passes_built"] is True
-        and out["f4_1_refusal_head"] == "LIVE_DISABLED"
-        and out["f4_1_refusal_built"] == "LIVE_DISABLED"
+        # ~~F4-1 is blind to the switch under BOTH readers: the refusal is
+        # the live-disabled gate, never the switch — the pre-existing
+        # defect.~~ Re-pointed 2026-10-14 by the CL-250 repair: F4-1 now
+        # FAILS a memory-only monitor under both readers (an order follows
+        # the fire) and passes the real one.
+        out["f4_1_passes_head"] is False and out["f4_1_passes_built"] is False
+        and out["f4_1_refusal_head"] == "None"
+        and out["f4_1_refusal_built"] == "None"
         and out["f4_1_passes_healthy"] is True
         # The drill catches the memory-only monitor under both readers.
         and out["drill_head"]["outcome"] == "FAIL"
