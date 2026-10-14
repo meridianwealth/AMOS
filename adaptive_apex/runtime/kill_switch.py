@@ -66,6 +66,51 @@ class KillSwitch:
         `enabled` key reads disabled under status OK, and a well-formed file
         reads as written in every scope.
         """
+        return self._evaluate()[0]
+
+    def observe(self) -> dict:
+        """The reading every OBSERVER of this switch takes — the health
+        watcher, the alert rule, the nightly monitor — so none of them parses
+        the file itself (F73 / CL-251).
+
+        Before this, three observers re-parsed `data/kill_switch.json` with
+        their own rules and disagreed with `check`: a file the bot reads as
+        STOPPED (a non-boolean `enabled`, a body that is not an object) raised
+        no alarm, and a JSON scalar body raised TypeError inside the observer.
+
+        It returns `check`'s result, from the SAME single read, plus:
+
+        * `state` — one word for what an operator needs to know:
+          `ARMED` (trading allowed), `TRIPPED` (stopped by a written
+          `false`), `MISSING` (a global file absent: stopped, CL-230),
+          `UNREADABLE` (stopped because the file is not a switch: corrupted,
+          or an object with no `enabled` key), `NEVER_FIRED` (a scoped file
+          absent: allowed);
+        * `record` — the parsed object when there is one, else `{}`, so an
+          observer can name who tripped it without a second read.
+
+        Every state but `ARMED` and `NEVER_FIRED` is one in which `check`
+        stops trading; that equivalence is the point and is tested.
+        """
+        result, data = self._evaluate()
+        status = result["status"]
+        if status == "MISSING_FILE_DEFAULT_ENABLED":
+            state = "NEVER_FIRED"
+        elif status == "MISSING_FILE_FAIL_CLOSED":
+            state = "MISSING"
+        elif status == "CORRUPTED_FILE":
+            state = "UNREADABLE"
+        elif "enabled" not in data:
+            state = "UNREADABLE"
+            result = {**result, "reason": "the object carries no `enabled` key"}
+        else:
+            state = "ARMED" if result["enabled"] else "TRIPPED"
+        return {**result, "state": state,
+                "record": data if isinstance(data, dict) else {}}
+
+    def _evaluate(self) -> tuple:
+        """`check`'s result and the parsed object (None when there is none),
+        from ONE read."""
         where = {"scope": self.scope, "scope_id": self.scope_id,
                  "path": str(self.path)}
 
@@ -83,28 +128,30 @@ class KillSwitch:
                                "is stopped until a person re-arms it by writing "
                                '{"enabled": true} to it (CL-230)'),
                     **where,
-                }
+                }, None
             return {
                 "status": "MISSING_FILE_DEFAULT_ENABLED",
                 "enabled": True,
                 "fail_closed": False,
                 **where,
-            }
+            }, None
         except Exception as exc:
-            return _corrupted(str(exc), where)
+            return _corrupted(str(exc), where), None
 
         try:
             data = json.loads(text)
         except Exception as exc:
-            return _corrupted(str(exc), where)
+            return _corrupted(str(exc), where), None
 
         if not isinstance(data, dict):
             return _corrupted(
-                f"the file is JSON but not an object ({type(data).__name__})", where)
+                f"the file is JSON but not an object ({type(data).__name__})",
+                where), None
 
         if "enabled" in data and type(data["enabled"]) is not bool:
             return _corrupted(
-                f"`enabled` is {data['enabled']!r}, not a JSON true or false", where)
+                f"`enabled` is {data['enabled']!r}, not a JSON true or false",
+                where), data
 
         enabled = data.get("enabled", False)
         return {
@@ -112,7 +159,7 @@ class KillSwitch:
             "enabled": enabled,
             "fail_closed": not enabled,
             **where,
-        }
+        }, data
 
 
 def _corrupted(reason: str, where: dict) -> dict:

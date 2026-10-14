@@ -411,12 +411,18 @@ def run_cycle(day: str, now: float, root: str = ".",
             seed=None, inputs_note=inputs, detail=detail))
 
     # 1. Money-path invariants (absolute).
-    ks = _read_json(os.path.join(root, "data/kill_switch.json"))
-    if ks is None or "enabled" not in ks:
+    # Read through the BOT's reader (F73 / CL-251): re-parsing here missed a
+    # file the bot stops on (a non-boolean `enabled`, a non-object body) and
+    # raised TypeError on a JSON scalar.
+    from adaptive_apex.runtime.kill_switch import KillSwitch
+    ks = KillSwitch(path=os.path.join(root, "data/kill_switch.json")).observe()
+    if ks["state"] in ("MISSING", "UNREADABLE"):
         alarm("kill_switch", "RED", 46, "Kill switches & stop-outs",
               "WATCH.kill_switch",
-              "kill_switch.json absent or unparseable — the one-tap "
-              "flatten path has no state", "data/kill_switch.json")
+              f"kill_switch.json {ks['state']} ({ks['status']}: "
+              f"{str(ks.get('reason') or '')[:160]}) — trading is STOPPED "
+              "and the one-tap flatten path has no readable state",
+              "data/kill_switch.json")
     so = _read_json(os.path.join(root,
                                  "data/compliance/authority_signoff.json"))
     if so is None or not so.get("authority"):

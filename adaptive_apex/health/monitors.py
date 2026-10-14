@@ -1735,11 +1735,21 @@ def c45(ctx):
 
 
 def c46(ctx):  # kill switches: the switch is armed AND a drill fired it
-    sw = ctx.json("data/kill_switch.json")
+    # Read through the BOT's reader (F73 / CL-251): re-parsing here read a
+    # non-boolean `enabled` GREEN while the bot stops on it, and raised on a
+    # JSON scalar. Every grade the old parse gave is kept or raised, never
+    # lowered.
+    from adaptive_apex.runtime.kill_switch import KillSwitch
+    ks = KillSwitch(path=ctx.path("data/kill_switch.json")).observe()
     drill = ctx.json("data/loop_state/sim_kill_switch.json")
-    if sw is None:
+    if ks["state"] == "MISSING":
         return _c(RED, "kill_switch.json ABSENT — no switch state to "
                   "check", "")
+    if ks["status"] == "CORRUPTED_FILE":
+        return _c(RED, "kill_switch.json is not a switch ("
+                  f"{str(ks.get('reason') or '')[:120]}) — the bot reads it "
+                  "as STOPPED", "")
+    sw = ks["record"]
     problems = []
     if "enabled" not in sw:
         problems.append("switch state carries no enabled flag")

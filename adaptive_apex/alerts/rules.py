@@ -93,12 +93,27 @@ def _read_jsonl(p: str) -> Optional[List[dict]]:
 # ---------------------------------------------------------------- P0 -------
 
 def kill_switch(root: str) -> Tuple[List[Candidate], List[str]]:
+    # Read through the BOT's reader (F73 / CL-251), never re-parsed here.
+    # Since CL-230 a missing or unreadable global switch STOPS the live loop,
+    # so it is told at the same tier as a trip; before, it was only a note
+    # here and a watcher receipt nobody is sent (R-CL251-1, provisional).
+    from adaptive_apex.runtime.kill_switch import KillSwitch
     p = os.path.join(root, "data", "kill_switch.json")
-    ks = _read_json(p)
-    if ks is None or "enabled" not in ks:
-        return [], [f"kill switch unreadable: {p} (the watcher alarms on this)"]
-    if ks.get("enabled") is False:
-        fault = str(ks.get("tripped_by") or "unnamed")
+    ks = KillSwitch(path=p).observe()
+    if ks["state"] in ("MISSING", "UNREADABLE"):
+        why = str(ks.get("reason") or ks["status"])
+        return [Candidate(P0, f"kill_switch_unreadable:{ks['status']}", ks["status"],
+                          "KILL SWITCH UNREADABLE - TRADING STOPPED",
+                          (f"{ks['state']}: {why[:200]}",
+                           "the live loop halts and cancels on this reading",
+                           'a person re-arms by writing {"enabled": true}'),
+                          "data/kill_switch.json", 46)], []
+    if ks["state"] == "TRIPPED":
+        ks = ks["record"]
+        # `KillSwitchMonitor` writes `fired_by` and `condition`, never
+        # `tripped_by`, so every monitor fire alerted as "unnamed".
+        fault = str(ks.get("tripped_by") or ks.get("condition")
+                    or ks.get("fired_by") or "unnamed")
         return [Candidate(P0, f"kill_switch:{fault}", fault, "KILL SWITCH TRIPPED",
                           (f"fault: {fault}", f"detail: {str(ks.get('detail') or '')[:200]}",
                            "all new orders halted; re-arm is a signed run-room act"),

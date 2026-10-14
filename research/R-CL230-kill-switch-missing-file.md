@@ -250,3 +250,186 @@ says a trip-written signal needs its loss monitored, and the code has no such
 monitor for a fired scoped file — a LIMIT, not resolved here. The measurement
 also disagreed once with my own premise: I5's predicted price did not exist,
 because the scenario it assumed could see the switch never could.
+
+---
+
+*Dated addition, 2026-10-14 (append; session prod-e0, after the machine
+crashed with §6's build uncommitted). §§1–6 stand unedited. Hussain, in
+session, chose "re-verify, overwrite only failures" for prod-a1's residue:
+§6 was re-verified (its plants FAIL on a throwaway HEAD 4a86d82 worktree and
+PASS on this tree; the gate GREEN on a fresh seed of my choosing, 31415; the
+SEC order's ¶17 and ¶19 read from the order's own text) and nothing in it
+was overwritten — landed as 5ae97db. What follows is the rest of the
+cluster: CL-250 and CL-251.*
+
+## 7. CL-250 and CL-251 — the scenario that could not see the switch, and the observers that disagreed with it
+
+### 7.1 Route (R4), each claim with its file and quote
+
+**CL-250.** Step 2, the failing thing's own docstring, answered it — against
+itself: `adaptive_apex/scenarios/apex_harness.py` `_kill_condition_record`
+says *"If the monitor only held the state in memory, this is where that would
+show"*, then builds `LiveRiskManager(kill_switch=not state["enabled"])`,
+whose `pre_submit_check` in `adaptive_apex/runtime/live_risk.py` returns
+*"LIVE_DISABLED"* before it reads the switch. Measured (§7.6): a memory-only
+monitor PASSED F4-1. R4 clause (a): the comment and the code are two owners
+that disagree, and that IS the finding.
+
+**CL-251.** Step 4, who CONSUMES the value, answered it. One fact is read by
+the bot (`KillSwitch.check`) and was re-parsed by THREE observers, not the
+row's two: `adaptive_apex/health/watcher.py` (*"if ks is None or "enabled"
+not in ks"*), `adaptive_apex/alerts/rules.py` `kill_switch` (the same line,
+then *"if ks.get("enabled") is False"*), and — found by the inventory, not
+named by the row — `adaptive_apex/health/monitors.py` `c46` (*"if "enabled"
+not in sw"*). Step 5, the store of what happened: none of the three has ever
+alarmed on a non-boolean switch, because nothing on disk has ever held one;
+R4 clause (b) — that silence is the defect claim surviving, not an answer.
+
+### 7.2 Differential
+
+* **CL-250, candidate 1 (the row's): build the risk manager live-enabled.**
+  MEASURED and REFUTED as sufficient: since §6's build a never-written global
+  scratch file reads STOPPED, so with live enabled alone a memory-only
+  monitor is refused `KILL_SWITCH_ACTIVE` by the missing file and F4-1 still
+  PASSES (`artifacts/cl250_f4_switch_repair_prediction_2026-10-14.md`).
+* **CL-250, candidate 2: arm the file first AND build live-enabled.**
+  Measured: F4-1 FAILS a memory-only monitor at class 1 and PASSES the real
+  one. Adopted.
+* **CL-250, candidate 3: the oracle is wrong.** Rejected by §46.3 itself:
+  *"The oracle is never altered"*; the defect is in what the builder
+  supplies, case (c).
+* **CL-251, candidate 1: each observer should parse better** (copy the bot's
+  rules into each). Rejected: more copies of the rules is the
+  parser-differential shape itself (§7.5); they would drift again at the next
+  ruling — R-CL230-2/3 were self-resolved the same day.
+* **CL-251, candidate 2: one reader for every observer** (`KillSwitch.observe`,
+  the same single read as `check`). Adopted.
+* **CL-251, candidate 3: no alert, the watcher RED suffices.** Rejected by
+  reading the consumer: the alert layer reads only the watcher's HEARTBEAT,
+  never its receipts, so a watcher RED reaches no person — the Knight shape.
+
+### 7.3 Gap (R3), and what each mechanism does that the check does not require
+
+**CL-250 — missing:** a scenario leg that can fail when the switch does not
+stop trading. **Without it:** F4-1 read PASS against a monitor that never
+writes the switch, so a regression in the write path would be read as a
+passing kill-switch scenario. **Beyond the check:** the after-fire refusal in
+the record is now the system's (`KILL_SWITCH_ACTIVE`), not only a verdict.
+
+**CL-251 — missing:** one reading of the switch shared by everyone who
+reports on it. **Without it:** a file the bot stops on was GREEN to the
+nightly, silent to the watcher and unsent to the operator; a JSON scalar body
+raised inside all three. **Beyond the check:** `observe` names a STATE
+(ARMED, TRIPPED, MISSING, UNREADABLE, NEVER_FIRED) and returns the parsed
+record from the same read, so a P0 for a monitor fire now names its
+condition — before, every `KillSwitchMonitor` fire paged as *"unnamed"*,
+because the monitor writes `fired_by` and `condition` and the rule read only
+`tripped_by` (found while building, fixed inside this diff with its own
+plant).
+
+### 7.4 Classification (drill step 6)
+
+* **CL-250 is a §46.3 REPAIR, not an amendment**, and §46.3 gives it to
+  engineering: *"Repair is permitted only where the verdict is PREDICTED
+  BEFORE the change and is UNCHANGED after it"*; only a repair that MOVES the
+  verdict *"is not engineering's to make"* and goes to §51. The row's ruling
+  cell asked for a ruling; §46.3 is already the ruling for a
+  verdict-preserving repair. That disagreement is recorded (R4 (a)), and the
+  repair was taken under §46.3 with its prediction committed first (5ae97db,
+  strictly before the builder change), in a commit of its own, never in the
+  same act as the CL-251 build.
+* **CL-251 adds an external send** (a P0 delivery) and is **SELF-RESOLVED,
+  PROVISIONAL until Hussain's confirm**, on the operator's standing
+  instruction for this session: **R-CL251-1 — a missing or unreadable global
+  switch pages at P0, the tier of a trip**, because the bot's reading is the
+  same (stopped, working orders cancelled). The P0 names the re-arm act, so
+  it is an alarm with an operator action (§7.5, B). The watcher and c46
+  changes only ever raise a grade, never lower one (measured, J4).
+
+### 7.5 Graded sources
+
+| Grade | Source | What it says | Bears on |
+|---|---|---|---|
+| A | SEC Release 34-70694 (Knight Capital, 2013) ¶19, read from the order's text | *"Knight's system sent 97 of these e-mail messages to a group of Knight personnel before the 9:30 a.m. market open. Knight did not design these types of messages to be system alerts, and Knight personnel generally did not review them when they were received."* | CL-251: a signal recorded but not delivered as an alert is not a control — the watcher receipt nobody is sent |
+| A | Just, Jalali, Inozemtseva, Ernst, Holmes & Fraser, "Are mutants a valid substitute for real faults in software testing?", FSE 2014 (ACM SIGSOFT Distinguished Paper; 357 real faults, 5 programs) | mutant detection correlates significantly with real-fault detection, independent of coverage (paraphrased from the authors' abstract) | CL-250: a test a planted fault (the memory-only monitor) cannot fail says nothing about that fault |
+| A, **argues the other way** | Papadakis, Shin, Yoo & Bae, "Are mutation scores correlated with real fault detection?", ICSE 2018 — CITED, NOT QUOTED | once suite size is controlled, the correlation is weak | CL-250: one killed mutant does not measure F4-1's strength; it shows only that this ONE fault is now caught, which is all that is claimed |
+| A | parser differentials — Kaminsky, Patterson & Sassaman's X.509 work (FC 2010) as the usual origin; the LangSec literature — CITED, NOT QUOTED | components that parse one input under different rules disagree about what it means, and the disagreement is where the defect lives | CL-251: four parsers of one file |
+| B | ISA-18.2 / EEMUA 191 as summarised by exida (sells alarm-management services) — the standards themselves not read | an alarm is a condition that requires a timely operator response | **argues the other way**, against more paging: the new P0 must name an operator action (it does: re-arm) and must not fire while trading continues (J1 is two-sided) |
+| C | clinical alarm-fatigue percentages (Sendelbach & Funk 2013, via secondary sources quoting 72–99.4%) | — | not leaned on |
+
+**Reconciliation.** The code had four parsers; the vault (§46.4 class 1,
+*"kill-switch failure to fire"*; §29) treats the switch as one fact; the A
+sources say a differential between parsers, and an undelivered signal, are
+each a defect. Why they disagreed: the observers predate CL-230 — while a
+missing file read GO, *"(the watcher alarms on this)"* was a health concern,
+not a stop. CL-230 made absence a STOP and left three observers describing
+the old world: a stale assumption, not a ruling.
+
+### 7.6 Simulation
+
+**CL-250** — measured BEFORE the change (the prediction artefact, 5ae97db),
+in four cells (current/repaired builder × real/memory-only monitor) plus the
+row's own proposal on its own. F4-1 and F4-2 read `(True, None)` before and
+after with the real monitor; repaired + memory-only F4-1 FAILS class 1.
+F4-2 is unchanged in every cell: its oracle asks only about the window before
+the fire. `scripts/mc_cl230_kill_switch_missing_file.py` I5 was a pin of the
+defect and went RED on the repair, as a pin of a measured defect must;
+re-pointed with the old assertion struck in place.
+
+**CL-251** — `scripts/mc_cl251_switch_observers.py` (R24 literal): the CL-230
+gate's seeded file states written into a scratch estate, the three observers
+scored against the bot's own halt predicate. Five invariants written before
+the first run — J1 TOLD, J2 WATCHED, J3 NEVER RAISES, J4 c46 NEVER LOWERED,
+J5 c46 AGREES. Built: GREEN. Plants, each RED with exit 1, each on the
+invariant R24 names: `head` (J1, J2, J3, J5), `watcher-reparse` (J2, J3),
+`rule-note-only` (J1), `c46-lowers` (J4). **The gate's first run read J2 RED
+on the BUILT watcher** — the watcher alarms once per key per day and the gate
+shared one health root across states: a fault in the gate, fixed (a fresh
+health root per state), recorded because it is the shape that makes a gate
+read RED for the wrong reason.
+
+**Does the simulation miss a scenario the research covered?** Knight's
+undelivered signal: J1. Parser differential: J2, J5. The B source's "no alarm
+without an action, none while trading": J1 is two-sided and the P0 names the
+re-arm. NOT covered: repeat paging. The rule emits one candidate per reading
+with a stable key per status; the outbox's repeat and mute policy belongs to
+the alerts layer and was not re-measured — a LIMIT.
+
+### 7.7 Break test before adopting
+
+* **Reused holdout / hindsight labels / small N per cell / uncounted
+  trials:** not applicable — states are enumerated and fuzzed and every
+  reading is exact; the CL-250 prediction is deterministic scenario runs.
+* **Cost differences:** none enter.
+* **A settled ruling it re-opens:** none. CL-230's ruling is the premise of
+  both; R-CL230-2/3 are read, not changed; CL-89's tiers gain a condition at
+  an existing tier, provisional.
+* **An existing module it duplicates:** none — it REMOVES three duplicate
+  parsers. `scripts/crypto_probe_run.py` still parses the file itself
+  (*"assert ks.get("enabled") is True"*); it halts on anything but a JSON
+  true, by assertion or by a raise, so it agrees with the bot in every
+  direction that matters — a LIMIT, not this build.
+* **The live estate today:** `data/kill_switch.json` reads
+  `{"enabled": true}`, ARMED; the watcher, the rule and c46 read it
+  quiet/GREEN before and after.
+
+### 7.8 Leftovers
+
+* `scripts/crypto_probe_run.py` parses the file itself — LIMIT, it halts on
+  everything but a JSON true.
+* `_kill_switch_record` (F4-3's builder) also builds its risk manager live
+  disabled — LIMIT, `f4_3_oracle` reads only fire events, so the
+  construction cannot move F4-3.
+* repeat paging of the new P0 — LIMIT, the alerts layer owns delivery
+  policy.
+* the `[]` row of the watcher plant was already RED on HEAD — LIMIT, a twin
+  inside a plant's parametrisation, kept for coverage and stated.
+
+**Agreement:** the three legs agree — the A sources (an undelivered signal
+and a parser differential are defects; a test a planted fault cannot fail
+tests nothing about it), the vault (§46.3 gives a verdict-preserving repair to
+engineering; §46.4 class 1) and the simulations (CL-250's four cells; CL-251's
+five invariants GREEN, four plants RED). They DISAGREE twice, and both are
+kept: the fault row's own repair proposal was insufficient, which only
+running it showed; and the B source pulls against more paging, which is why
+J1 is two-sided rather than "page on anything odd".
