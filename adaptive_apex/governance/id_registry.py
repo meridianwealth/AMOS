@@ -1431,6 +1431,11 @@ CL_DISPOSITION: dict = {
     "35": "CR-BREADTH-AND-THEME",
     "98": "CR-BREADTH-AND-THEME",
     "220": "CR-BREADTH-AND-THEME",
+    # F28 (CL-226, addendum 714): the in-flight order poll within the
+    # venue call counter; CL-256 and CL-257 found and fixed in the same build
+    "226": "CR-LIVE-PATH-RESIDUE",
+    "256": "CR-LIVE-PATH-RESIDUE",
+    "257": "CR-LIVE-PATH-RESIDUE",
     # F73 (L63 CR-KILL-SWITCH-READING, 2026-10-14). CL-230 - a missing
     # GLOBAL kill-switch file reads STOPPED, a missing scoped file never
     # fired (ruled by Hussain, note under addendum 665). CL-252 - a

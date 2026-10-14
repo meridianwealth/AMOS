@@ -625,6 +625,11 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-237's sibling: a class disposition the tree cannot meet; plant a
     # dated W file untracked
     "CL-253": "K05",
+    # a venue-read defect; no instance in a copy of the estate to plant
+    "CL-256": "K00:venue",
+    # a venue-read defect on the lost-submit path; no instance in a copy of
+    # the estate to plant
+    "CL-257": "K00:venue",
     # the vendor's adjusted daily close and its raw intraday bars disagree on
     # whether a split has happened
     "CL-261": "K05",

@@ -630,7 +630,16 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: committed registers (0aa4384) in a throwaway worktree at 56a62ae: 255 active CL
 #: issuances, 53 without a disposition under HEAD's CL_DISPOSITION and 52 with the
 #: "242" disposition. Built on the committed file, never the shared working copy.
-UNFOLDED_CL_BASELINE = 52   # LOWERED 2026-10-14 by F25's fold (-1, CL-242), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 52~~   # LOWERED 2026-10-14 by F25's fold (-1, CL-242), measured on HEAD+mine
+#: LOWERED 2026-10-14 by the F28 fold (addendum 714, session prod-c5): CL-226
+#: folded onto L23 CR-LIVE-PATH-RESIDUE, and CL-256 and CL-257 logged through
+#: the door and FIXED in the same build (+2 logged, -3 disposed). MEASURED on
+#: HEAD PLUS THIS FOLD'S OWN LINES (the vault at its HEAD plus the CL-256 and
+#: CL-257 rows, HEAD's dispositions plus the three above) with `build_index()`
+#: and this file's `_cl` filter, twice, identical: **257 active, 206 disposed, 51 without**
+#: (max id 261); HEAD's dispositions alone read 54 on the same vault
+#: (52 plus the two new rows).
+UNFOLDED_CL_BASELINE = 51   # LOWERED 2026-10-14 by the F28 fold (-3 disposed, +2 logged), measured on HEAD+mine
 #: F77 / CL-248 (session prod-f77, addendum 712, L65 CR-BREADTH-RECORD-SCHEDULED)
 #: MEASURED, not reasoned: the vault at 3a92c34 plus this fold's L65, CL-248's
 #: Status cell and CL-259 (logged through the door by this fold, OPEN in F13),
@@ -1325,6 +1334,9 @@ FOLDED_CL_IDS = frozenset({
     "35",     # L62 CR-BREADTH-AND-THEME — R2's two conjuncts measured; every hunted family dated in the admission register (F13)
     "98",     # L62 CR-BREADTH-AND-THEME — F04's variant cap named to the protocol lens, P6.2 reached (F13)
     "220",    # L62 CR-BREADTH-AND-THEME — a constant stream is excluded from every breadth figure and named (F13)
+    "226",    # L23 CR-LIVE-PATH-RESIDUE — every order in flight asked for by id each cycle, within the venue call counter's headroom (F28)
+    "256",    # L23 CR-LIVE-PATH-RESIDUE — Kraken sync_order reads once; a non-answer is PENDING_LOOKUP, never KeyError (F28)
+    "257",    # L23 CR-LIVE-PATH-RESIDUE — the client-id lookup answers from the listing row; a non-answer is never booked (F28)
     "219",    # L64 CR-CROSS-RULE-AND-PUBLISHED — KC4's bar counts every rule the plan admits on the instrument (F08)
     "249",    # L64 CR-CROSS-RULE-AND-PUBLISHED — the UU finder files a published effect PUBLISHED, dated (F08)
     "230",    # L63 CR-KILL-SWITCH-READING — a missing GLOBAL switch file reads stopped, a missing scoped one never fired (F73, addenda 705/710)

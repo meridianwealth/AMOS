@@ -13,6 +13,8 @@ from adaptive_apex.runtime.kill_switch import KillSwitch
 from adaptive_apex.runtime import reconcile_ledger
 from adaptive_apex.runtime import order_event_log
 from adaptive_apex.runtime import account_lock
+from adaptive_apex.runtime import inflight_poll
+from adaptive_apex.execution import venue_call_counter
 from adaptive_apex.compliance.universe import InstrumentSpec
 
 #: The loop polls every 5 s and Kraken's private counter decays at 0.33/s on
@@ -48,6 +50,16 @@ def _run(cfg):
         cfg["broker"]["name"],
         config=cfg[cfg["broker"]["name"]],
     )
+    # CL-226 (2026-10-14; F28-LIVE-PATH-RESIDUE). The model of the venue's
+    # per-API-key call counter, charged by the adapter at every private call
+    # and read by the in-flight poll below. Only Kraken's counter is
+    # researched (`execution/venue_call_counter.py`, tightest documented
+    # tier); any other broker gets no counter and therefore no poll — the
+    # reconcile stays its only follow-up, a stated limit and never a guessed
+    # budget (R1).
+    if cfg["broker"]["name"] == "kraken" and hasattr(adapter, "call_counter"):
+        adapter.call_counter = venue_call_counter.kraken_counter(clock=time.time)
+    counter = getattr(adapter, "call_counter", None)
 
     bot = LiveBot(
         adapter=adapter,
@@ -74,6 +86,13 @@ def _run(cfg):
             order_event_log.DEFAULT_PATH, clock=time.time,
             run_id=time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())),
         clock=time.time,
+        # CL-226: every order of ours in flight is asked for BY ID each cycle
+        # within the counter's headroom, so a fill reaches the lifecycle in a
+        # cycle or two instead of after two disagreeing reconciles
+        # (`scripts/mc_cl226_inflight_poll.py`). Inert while `validate_only`
+        # holds: nothing is sent, so nothing rests to be asked about.
+        order_poll=(inflight_poll.InFlightPoller(counter=counter)
+                    if counter is not None else None),
     )
 
     state_store = LiveStateStore("data/live_state.json")

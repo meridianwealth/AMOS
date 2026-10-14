@@ -42,6 +42,7 @@ from adaptive_apex.runtime.account_sync import (
     TAKE_VENUE_QTY, AccountSync, book_invariant)
 from adaptive_apex.runtime.order_rejection import RejectionClass, RejectionLedger
 from adaptive_apex.runtime import submit_resolution as sr
+from adaptive_apex.runtime.inflight_poll import is_answer
 # L23 (CL-121): the one judgement of a partial fill (B3-3) and its tolerance
 from adaptive_apex.runtime.partial_position import (
     FILL_TOLERANCE as _FILL_TOLERANCE, assess_fill)
@@ -96,6 +97,7 @@ class LiveBot:
         clock=None,
         strategy_id: str = "APEX",
         account_sync=None,
+        order_poll=None,
     ):
         self.adapter = adapter
 
@@ -224,6 +226,15 @@ class LiveBot:
         # measured against it.
         self.latency = LatencyMonitor()
         self._fills_journaled: set = set()
+        # ---- CL-226, 2026-10-14 (F28-LIVE-PATH-RESIDUE) ----------------
+        # The in-flight poll (`runtime/inflight_poll.py`): each order of ours
+        # still in flight is asked for BY ID on every `process_symbol`,
+        # within the venue counter's headroom, and its answer goes to the one
+        # transition, `sync_order_into_lifecycle`. None by default, so every
+        # harness and test that drives its own poll is unchanged; the
+        # continuous runner wires it (`run_live_loop.py`).
+        self.order_poll = order_poll
+        self.last_poll = None
 
     def connect(self) -> dict:
         try:
@@ -244,6 +255,13 @@ class LiveBot:
         # whatever it read (447 F3) or, on Kraken, could not run (CL-71).
         if self.pending_unknown:
             self._resolve_pending_unknown()
+
+        # CL-226 (2026-10-14): follow every order of ours in flight BEFORE any
+        # gate — a blocked bot still learns what the venue did. Not while the
+        # adapter is latched unhealthy: the breaker owns that state, and its
+        # half-open probe is the one call allowed through a dead link.
+        if self.order_poll is not None and not self._adapter_is_unhealthy():
+            self._poll_in_flight()
 
         if self.reconciliation_required:
             return {
@@ -1150,6 +1168,20 @@ class LiveBot:
                                     f"confirmed absent at venue — {res.basis}")
         self._release_gate_if_answered()
 
+    def _poll_in_flight(self) -> None:
+        """CL-226: one in-flight poll. A failed read is journaled and left to
+        the next tick and the reconcile; it latches nothing."""
+        try:
+            self.last_poll = self.order_poll.poll(self)
+        except Exception as exc:  # noqa: BLE001 — the poll never stops a tick
+            self.last_poll = None
+            self._journal(oel.VENUE_GUARD, event="poll_crashed",
+                          reason=f"{type(exc).__name__}: {str(exc)[:160]}")
+            return
+        if self.last_poll.failed:
+            self._journal(oel.VENUE_GUARD, event="poll_failed",
+                          reason=self.last_poll.failed)
+
     def _adopt_unknown(self, cid: str, p: dict, found: dict) -> None:
         oid = str(found.get("order_id"))
         status = str(found.get("status") or "UNKNOWN")
@@ -1169,9 +1201,20 @@ class LiveBot:
         if self.lifecycle.position.is_flat:
             self.lifecycle.on_entry_submitted(oid)
         sync = getattr(self.adapter, "sync_order", None)
-        if sync is not None:
+        if is_answer(found):
+            # CL-226 (2026-10-14): the lookup's own answer IS the venue's
+            # state of this order; reading it again spent the call counter
+            # (measured: the refused call on the lost profile was this read)
+            # and, inside the consistency window, answered PENDING_LOOKUP.
+            self.sync_order_into_lifecycle(
+                {"order_id": oid, "status": found, "fills": []})
+        elif sync is not None:
             try:
-                self.sync_order_into_lifecycle(sync(oid))
+                synced = sync(oid)
+                # CL-226: a non-answer is not booked; the in-flight poll
+                # asks again next tick.
+                if is_answer((synced or {}).get("status")):
+                    self.sync_order_into_lifecycle(synced)
             except Exception as exc:  # noqa: BLE001 — the next poll retries
                 self.journal_error = f"adopt sync {oid}: {str(exc)[:120]}"
         self._close_pending(cid, p, oel.RESOLVED_ADOPTED,
@@ -1230,8 +1273,15 @@ class LiveBot:
                 sync = getattr(self.adapter, "sync_order", None)
                 if sync is not None:
                     try:
-                        self.sync_order_into_lifecycle(sync(r.identity))
-                        done = True
+                        synced = sync(r.identity)
+                        # CL-226 (2026-10-14): a non-answer (PENDING_LOOKUP,
+                        # the venue's consistency window) repairs nothing.
+                        # HEAD's Kraken sync raised KeyError on it; once that
+                        # is fixed it would be written into the book and
+                        # recorded APPLIED, so the guard lands with the fix.
+                        if is_answer((synced or {}).get("status")):
+                            self.sync_order_into_lifecycle(synced)
+                            done = True
                     except Exception:  # noqa: BLE001 — stays quarantined
                         done = False
             self._journal(oel.QUARANTINE, action=r.action, identity=r.identity,

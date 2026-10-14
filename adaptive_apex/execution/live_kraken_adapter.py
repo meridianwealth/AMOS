@@ -47,6 +47,7 @@ from datetime import datetime, timezone
 import requests
 
 from adaptive_apex.execution.live_adapter_base import LiveAdapterBase
+from adaptive_apex.execution.venue_call_counter import is_rate_limited
 from adaptive_apex.execution.venue_errors import (
     CANCEL, READ, SUBMIT, TRANSPORT_CONNECTION, TRANSPORT_HTTP_429,
     TRANSPORT_HTTP_5XX, TRANSPORT_TIMEOUT, kraken_error, shared_nonce,
@@ -127,6 +128,11 @@ class LiveKrakenAdapter(LiveAdapterBase):
         self.last_error = None
         self.symbols = tuple(symbols or ("BTC-USD",))
         self._nonce = shared_nonce()
+        # CL-226 (2026-10-14, F28-LIVE-PATH-RESIDUE): the model of Kraken's
+        # per-API-key call counter (`execution/venue_call_counter.py`),
+        # charged below at the ONE private-call choke point. None until the
+        # runner gives it one with its clock; a None counter meters nothing.
+        self.call_counter = None
 
     # =========================
     # CONNECT
@@ -198,10 +204,23 @@ class LiveKrakenAdapter(LiveAdapterBase):
             "API-Sign": signature,
         }
 
-        body = self._send("POST", url, operation, headers=headers, data=data)
+        # CL-226: every private call is charged BEFORE it is sent — a call
+        # the venue counts and we did not is the model under-charging, the
+        # one failure it exists to prevent. A refusal for rate saturates it.
+        if self.call_counter is not None:
+            self.call_counter.charge(path)
+        try:
+            body = self._send("POST", url, operation, headers=headers, data=data)
+        except Exception as exc:
+            if self.call_counter is not None and is_rate_limited(exc):
+                self.call_counter.saturate()
+            raise
 
         if body.get("error"):
-            raise kraken_error(body["error"], operation, path)
+            err = kraken_error(body["error"], operation, path)
+            if self.call_counter is not None and is_rate_limited(err):
+                self.call_counter.saturate()
+            raise err
 
         return body.get("result", {})
 
@@ -325,8 +344,17 @@ class LiveKrakenAdapter(LiveAdapterBase):
     # =========================
     # STATUS NORMALIZATION
     # =========================
-    def get_order_status(self, order_id: str) -> dict:
+    def get_order_status(self, order_id: str, *, closed_fallback: bool = True) -> dict:
         raw = self._private_request("QueryOrders", {"txid": order_id})
+        if not raw and not closed_fallback:
+            # CL-226 (2026-10-14): the in-flight poll's read. Its own next
+            # tick is the retry, so it skips the ClosedOrders fallback, which
+            # costs 4 on Kraken's counter (support centre; 2 by the developer
+            # docs — research note R-CL226 §1) and was silent in this same
+            # window on probe #2 below.
+            return {"order_id": order_id, "status": "PENDING_LOOKUP",
+                    "note": ("venue eventual-consistency window - QueryOrders "
+                             "does not list the txid yet; poll again")}
         if not raw:
             # DEFECT FOUND BY THE GBP10 PROBES (2026-09-03, twice): a
             # market order that fills instantly can return an EMPTY
@@ -349,7 +377,13 @@ class LiveKrakenAdapter(LiveAdapterBase):
         order_data = raw.get(order_id)
         if not order_data:
             raise RuntimeError(f"No order data: {raw}")
+        return self._normalize_order(order_id, order_data)
 
+    @staticmethod
+    def _normalize_order(order_id: str, order_data: dict) -> dict:
+        """One Kraken order-info object in the estate's shape. QueryOrders,
+        OpenOrders and ClosedOrders all return this object (CL-226: the
+        client-id lookup now normalizes the listing's own row)."""
         status_map = {
             "pending": "PENDING",
             "open": "OPEN",
@@ -390,9 +424,14 @@ class LiveKrakenAdapter(LiveAdapterBase):
     # FILL NORMALIZATION
     # =========================
     def get_order_fills(self, order_id: str) -> list[dict]:
-        status = self.get_order_status(order_id)
+        return self._fills_from_status(order_id, self.get_order_status(order_id))
 
-        if status["filled_quantity"] <= 0:
+    @staticmethod
+    def _fills_from_status(order_id: str, status: dict) -> list[dict]:
+        # CL-226 (2026-10-14): `.get`, not `[]`. The PENDING_LOOKUP answer
+        # carries no quantity fields, and `sync_order` raised KeyError here in
+        # exactly the window that answer exists for.
+        if float(status.get("filled_quantity", 0.0) or 0.0) <= 0:
             return []
 
         return [
@@ -413,13 +452,23 @@ class LiveKrakenAdapter(LiveAdapterBase):
     # =========================
     # SYNC
     # =========================
-    def sync_order(self, order_id: str) -> dict:
+    def sync_order(self, order_id: str, *, closed_fallback: bool = True) -> dict:
+        # CL-226 (2026-10-14): ONE read. `status` and `fills` each asked the
+        # venue, so a sync cost two QueryOrders (and two fallbacks inside the
+        # consistency window) and its halves could describe two moments.
+        status = self.get_order_status(order_id, closed_fallback=closed_fallback)
         return {
             "order_id": order_id,
             "broker": "kraken",
-            "status": self.get_order_status(order_id),
-            "fills": self.get_order_fills(order_id),
+            "status": status,
+            "fills": self._fills_from_status(order_id, status),
         }
+
+    def poll_order(self, order_id: str) -> dict:
+        """The in-flight poll's read (CL-226, `runtime/inflight_poll.py`):
+        one QueryOrders and no ClosedOrders fallback — an empty answer is
+        PENDING_LOOKUP and the poll's next tick asks again."""
+        return self.sync_order(order_id, closed_fallback=False)
 
     def get_latest_market_event(self, symbol: str) -> dict:
         pair = self._to_kraken_pair(symbol)
@@ -571,8 +620,15 @@ class LiveKrakenAdapter(LiveAdapterBase):
             raw = self._private_request(path, {"cl_ord_id": client_order_id})
             for txid, o in (raw.get(key) or {}).items():
                 if str(o.get("cl_ord_id", client_order_id)) == client_order_id:
-                    st = self.get_order_status(txid)
-                    st.setdefault("client_order_id", client_order_id)
+                    # CL-226 (2026-10-14): the listing's row IS the venue's
+                    # answer. A second QueryOrders here cost 1 (+4 fallback)
+                    # and, inside the consistency window, answered
+                    # PENDING_LOOKUP for an order the listing had just shown
+                    # — which `_adopt_unknown` then booked as its status
+                    # (measured: `scripts/mc_cl226_inflight_poll.py`, lost).
+                    st = self._normalize_order(txid, o)
+                    if st.get("client_order_id") is None:
+                        st["client_order_id"] = client_order_id
                     return st
         return None
 
