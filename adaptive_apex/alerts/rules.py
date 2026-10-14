@@ -304,15 +304,23 @@ def ruling_raised(root: str) -> Tuple[List[Candidate], List[str]]:
     # scopes over its own clause only, so "none taken ... ONE RAISED for Hussain: ..." alerts, and "two
     # resolved, neither raised" does not. Provisionals do not alert, as before ("self-resolved" read as
     # resolved); whether they reach him is CL-105's ruling.
-    from .rulings import ledger_raises, rulings_paragraph
-    owed = [r.text for r in ledger_raises(rulings_paragraph(newest.text)) if r.kind == "OWED"]
-    if not owed:
-        return [], []
-    line = " ".join(owed)
-    return [Candidate(P1, f"addendum:{newest.number}:rulings", str(newest.number), "RULING RAISED",
-                      (f"addendum {newest.number}: {line[:300]}",
-                       "a blank ruling bracket means HALT; the ledger entry is the record"),
-                      "MILESTONE_LEDGER.md", 50)], []
+    # CL-242: EVERY RULINGS paragraph of the newest block, a dated note's included — a note under the newest
+    # addendum that raises something was read by nothing. One candidate per paragraph that owes, so a later
+    # note's raise is not swallowed as a repeat of the first; the first paragraph keeps its original key.
+    from .rulings import ledger_raises, rulings_paragraphs
+    out: List[Candidate] = []
+    for k, para in enumerate(rulings_paragraphs(newest.text), start=1):
+        owed = [r.text for r in ledger_raises(para) if r.kind == "OWED"]
+        if not owed:
+            continue
+        line = " ".join(owed)
+        key = f"addendum:{newest.number}:rulings" + ("" if k == 1 else f":r{k}")
+        where = f"addendum {newest.number}" + ("" if k == 1 else f", note {k}")
+        out.append(Candidate(P1, key, str(newest.number), "RULING RAISED",
+                             (f"{where}: {line[:300]}",
+                              "a blank ruling bracket means HALT; the ledger entry is the record"),
+                             "MILESTONE_LEDGER.md", 50))
+    return out, []
 
 
 #: F52 / CL-153 — chosen a priori. A day matches the digest's cadence (an

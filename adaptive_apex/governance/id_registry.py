@@ -1454,6 +1454,11 @@ CL_DISPOSITION: dict = {
     # logged by the same fold, stays OPEN in F04 (a ruling).
     "219": "CR-CROSS-RULE-AND-PUBLISHED",
     "249": "CR-CROSS-RULE-AND-PUBLISHED",
+    # F25 (L26 CR-GOV-CITED-RULINGS, session prod-2f, 2026-10-14). CL-242 - its
+    # ruling was taken 2026-10-14; its engineering half (the sitting reads every
+    # RULINGS paragraph, a note filed under an addendum no longer retires its
+    # raises, prose-owed rulings listed for a session) folded onto L26.
+    "242": "CR-GOV-CITED-RULINGS",
     # F77 (L65 CR-BREADTH-RECORD-SCHEDULED, session prod-f77, addendum 712,
     # 2026-10-14). CL-248 - R5's yearly breadth record is taken by the
     # nightly on the first night a period is open, anchored to the first

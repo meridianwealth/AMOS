@@ -368,13 +368,25 @@ class Raise:
     label: str = ""
 
 
+def _live(raw: str) -> str:
+    """One RULINGS paragraph, struck text removed, one line, cut at FILES (a dated note also writes
+    "FILES (this note):")."""
+    live = " ".join(_STRUCK.sub(" ", raw).split())
+    return re.split(r"\s(?=FILES(?:\s*\([^)]{0,40}\))?[.:])", live)[0].strip()
+
+
 def rulings_paragraph(body: str) -> str:
     """The WHOLE RULINGS paragraph of one addendum body, struck text removed, one line, cut at FILES."""
     m = _PARAGRAPH.search(body or "")
-    if not m:
-        return ""
-    live = " ".join(_STRUCK.sub(" ", m.group(1)).split())
-    return re.split(r"\s(?=FILES[.:])", live)[0].strip()
+    return _live(m.group(1)) if m else ""
+
+
+def rulings_paragraphs(body: str) -> List[str]:
+    """EVERY RULINGS paragraph of one addendum block, in order: the addendum's own, then each dated note's
+    (CL-242). A note inserted under a closed addendum carries its own RULINGS line, and only the first was
+    ever read, so a raise made in a note reached no queue. Position K is counted on the RAW block, so
+    striking a paragraph never renumbers the ones after it."""
+    return [_live(m.group(1)) for m in _PARAGRAPH.finditer(body or "")]
 
 
 def ruling_sentence(sentence: str) -> str:
@@ -458,11 +470,34 @@ def _taken_in_place(text: str) -> bool:
 
 
 def _retired_by_note(text: str, n: int) -> bool:
-    """A later note naming this addendum as resolved retires every raise in it ("Dated note ... addendum N
-    ... RESOLVED", "Ledger note under addendum N: ... RATIFIED", "the five of N were carried as resolved")."""
-    return bool(re.search(rf"\bnote\b[^\n]{{0,200}}\baddendum {n}\b[^\n]{{0,600}}\b(RESOLVED|ratif\w*|confirm\w*|taken)\b", text, re.I)
-                or re.search(rf"\bnote\b[^\n]{{0,60}}\b(RATIFICATION|RESOLUTION)\b[^\n]{{0,60}}\baddendum {n}\b", text, re.I)
-                or re.search(rf"\bof {n}\b[^\n]{{0,80}}\b(carried as resolved|resolved|ratified)\b", text, re.I))
+    """A later note naming this addendum as resolved retires every raise in its FIRST RULINGS paragraph
+    ("Dated note ... rulings (a)-(b) of addendum N ... RESOLVED", "the five of N were carried as resolved").
+
+    ~~"Ledger note under addendum N: ... RATIFIED"~~ *(struck 2026-10-14, CL-242: "under addendum N" is
+    where a note is FILED, not what it settles. Addendum 665 is the rulings sitting's home, so every
+    "Dated note ..., under addendum 665 — CL-xx RULED" retired every raise 665 still owed, on a ruling
+    about something else. Measured over addenda 500+: the rule retired exactly three blocks, 580, 665 and
+    700; 580's and 700's notes did settle them and now carry the item-level form `_item_retired` reads,
+    which says WHICH raise a note settles.)*
+
+    All three patterns are line-local (`[^\\n]`) and each needs the number, so only lines containing it are
+    searched: the same answer as searching the ledger, measured identical over the live queue, without one
+    six-megabyte scan per addendum (that scan was 99% of the queue's time, 2026-10-14)."""
+    lines = "\n".join(ln for ln in _ledger_lines(text) if str(n) in ln)
+    return bool(re.search(rf"\bnote\b[^\n]{{0,200}}(?<!\bunder )\baddendum {n}\b[^\n]{{0,600}}\b(RESOLVED|ratif\w*|confirm\w*|taken)\b", lines, re.I)
+                or re.search(rf"\bnote\b[^\n]{{0,60}}\b(RATIFICATION|RESOLUTION)\b[^\n]{{0,60}}\baddendum {n}\b", lines, re.I)
+                or re.search(rf"\bof {n}\b[^\n]{{0,80}}\b(carried as resolved|resolved|ratified)\b", lines, re.I))
+
+
+_LINES_CACHE: Dict[int, List[str]] = {}
+
+
+def _ledger_lines(text: str) -> List[str]:
+    key = hash(text)
+    if key not in _LINES_CACHE:
+        _LINES_CACHE.clear()
+        _LINES_CACHE[key] = text.split("\n")
+    return _LINES_CACHE[key]
 
 
 def _item_retired(text: str, n: int, label: str) -> bool:
@@ -474,8 +509,54 @@ def _item_retired(text: str, n: int, label: str) -> bool:
     Capitals only: "awaiting his confirm" is the waiting noun, never a disposition. This is how a session
     that READ both records retires an item; nothing is inferred."""
     ident = rf"\bADD-{n}(?:\.{re.escape(label)})?(?![.\w])" if label else rf"\bADD-{n}(?![.\w])"
-    return bool(re.search(rf"\b(?i:note)\b[^\n]{{0,200}}{ident}[^\n]{{0,600}}"
-                          rf"(?:\b(?:RESOLVED|RULED|RATIFIED|CONFIRMED|NOT OWED)\b|\bCARRIED BY ADD-\d+)", text))
+    return _disposed(text, ident)
+
+
+_DISPOSED_INDEX: Dict[int, List[Tuple[int, str]]] = {}
+
+
+def _disposition_lines(text: str) -> List[Tuple[int, str]]:
+    """(offset, line) for every ledger line that could carry an item-level disposition: it names an
+    `ADD-` id and a disposition word. The disposition regex is per line (`[^\\n]`), so searching these
+    lines IS searching the ledger, without walking six megabytes once per raise (CL-242 adds the note
+    paragraphs, about 1.4x the raises). Keyed on the text's hash; one ledger is held at a time."""
+    key = hash(text)
+    if key not in _DISPOSED_INDEX:
+        _DISPOSED_INDEX.clear()
+        rows, off = [], 0
+        for line in text.split("\n"):
+            if "ADD-" in line and re.search(r"RESOLVED|RULED|RATIFIED|CONFIRMED|NOT OWED|CARRIED BY", line):
+                rows.append((off, line))
+            off += len(line) + 1
+        _DISPOSED_INDEX[key] = rows
+    return _DISPOSED_INDEX[key]
+
+
+def _disposed(text: str, ident: str, after: int = 0) -> bool:
+    """Is `ident` disposed of by a dated note at or after offset `after`?"""
+    rx = re.compile(rf"\b(?i:note)\b[^\n]{{0,200}}{ident}[^\n]{{0,600}}"
+                    rf"(?:\b(?:RESOLVED|RULED|RATIFIED|CONFIRMED|NOT OWED)\b|\bCARRIED BY ADD-\d+)")
+    return any(rx.search(line) for off, line in _disposition_lines(text) if off >= after)
+
+
+def _note_part_retired(text: str, n: int, part: str, label: str, located: int) -> bool:
+    """An item outside the first RULINGS paragraph (`part` = `rK`, the block's K-th RULINGS paragraph) is
+    retired by a note naming THAT part (`ADD-N.r2`, `ADD-N.r2.a`) anywhere, or by a bare `ADD-N`
+    disposition written AFTER the paragraph (`located`): a session that wrote `ADD-N RULED` had the earlier
+    note in front of it, while a note raising something new under N afterwards is exactly what a bare form
+    written before it cannot have settled."""
+    tail = rf"\.{re.escape(part)}(?:\.{re.escape(label)})?" if label else rf"\.{re.escape(part)}"
+    return _disposed(text, rf"\bADD-{n}{tail}(?![.\w])") or _disposed(text, rf"\bADD-{n}(?![.\w])", located)
+
+
+#: a note sentence that RESTATES its own addendum's raises rather than raising: "addendum 612's two raised
+#: items stand", "The two items addendum 609 surfaced as the operator's are unchanged and still his". The
+#: block's first paragraph already carries them as ADD-N, so reading them again asks one decision twice.
+_RESTATES = r"\b(?:stands?|unchanged|still (?:his|Hussain's|open|owed)|restated|as (?:raised|before))\b"
+
+
+def _restates_own(sentence: str, n: int) -> bool:
+    return bool(re.search(rf"\b(?:addendum {n}|{n}'s)\b", sentence) and re.search(_RESTATES, sentence, re.I))
 
 
 def _carried_by_fault_log(text: str, carried: Optional[set]) -> bool:
@@ -505,11 +586,16 @@ def _ledger_items(repo: str, vault: Optional[str] = None) -> List[Item]:
     carried = _fault_log_carries(vault)
     out: List[Item] = []
     seen: set = set()
+    pos = len(parts[0])
     for i in range(1, len(parts) - 1, 2):
         n = int(parts[i]); body = parts[i + 1]
+        start = pos + len("## Addendum ") + len(parts[i])
+        pos = start + len(body)
         if n < LEDGER_FROM or n in seen:            # a duplicated heading is the FIRST block's (as before)
             continue
         seen.add(n)
+        head = body.strip().splitlines()[0][:200].strip(" —*") if body.strip() else f"addendum {n}"
+        out.extend(_note_items(text, n, body, head, carried, start))
         para = rulings_paragraph(body)
         if not para or _retired_by_note(text, n):
             continue
@@ -520,7 +606,6 @@ def _ledger_items(repo: str, vault: Optional[str] = None) -> List[Item]:
                   and not _taken_in_place(r.text)
                   and not _item_retired(text, n, r.label)
                   and not (r.kind == _LEDGER_OWED and _carried_by_fault_log(r.text, carried))]
-        head = body.strip().splitlines()[0][:200].strip(" —*") if body.strip() else f"addendum {n}"
         unlabelled = [r for r in raises if not r.label]
         for r in raises:
             if not r.label:
@@ -536,6 +621,152 @@ def _ledger_items(repo: str, vault: Optional[str] = None) -> List[Item]:
                             proposed=_proposal_from(words)[:300], frees=0, tier=5, age_key=10_000 - n,
                             one_way=bool(ONE_WAY.search(words))))
     return out
+
+
+def _note_items(text: str, n: int, body: str, head: str, carried: Optional[set], start: int) -> List[Item]:
+    """The OWED raises of a block's 2nd, 3rd, ... RULINGS paragraph — a dated note's (CL-242). Ids are
+    `ADD-N.rK` and `ADD-N.rK.<label>`. OWED only: no note paragraph was ever read, so routing a note's
+    provisional now would decide CL-105 by this act. A sentence restating the block's own raises is
+    carried by ADD-N (`_restates_own`). Not gated by `_retired_by_note`, which speaks for the FIRST
+    paragraph's raises only."""
+    out: List[Item] = []
+    for k, m in enumerate(list(_PARAGRAPH.finditer(body or ""))[1:], start=2):
+        part = f"r{k}"
+        raises = [r for r in ledger_raises(_live(m.group(1)))
+                  if r.kind == _LEDGER_OWED and not _taken_in_place(r.text) and not _restates_own(r.text, n)
+                  and not _note_part_retired(text, n, part, r.label, start + m.end())
+                  and not _carried_by_fault_log(r.text, carried)]
+        loose = [r for r in raises if not r.label]
+        if loose:
+            words = " ".join(r.text for r in loose)
+            out.append(Item(id=f"ADD-{n}.{part}", source="ledger", title=f"{head} — note {k}",
+                            waits_on=words[:400], proposed=_proposal_from(words)[:300], frees=0, tier=5,
+                            age_key=10_000 - n, one_way=bool(ONE_WAY.search(words))))
+        for r in raises:
+            if r.label:
+                out.append(Item(id=f"ADD-{n}.{part}.{r.label}", source="ledger",
+                                title=f"{head} — note {k} ({r.label})", waits_on=r.text[:400],
+                                proposed=_proposal_from(r.text)[:300], frees=0, tier=5, age_key=10_000 - n,
+                                one_way=bool(ONE_WAY.search(r.text))))
+    return out
+
+
+# ------------------------------------------- owed in PROSE, on no RULINGS line (CL-242) --
+#
+# CL-242's second harm: addendum 665's body said the 25 bps floor "is owed a ruling" and 686's said "the
+# floor's own ruling stays owed", while neither RULINGS line raised it, so nothing named it to him. Reading
+# PROSE for a pending decision is a solved problem only to sentence-level F1 0.52-0.67 (Bennett & Carbonell,
+# SIGIR 2005, table 6; Cohen, Carvalho & Mitchell, EMNLP 2004: precision above 80% at recall above 50% for
+# the best classes), and an imprecise item in a decision-maker's queue is overridden 49-96% of the time (van
+# der Sijs et al., JAMIA 2006, a review of 17 studies), which costs the REAL items their attention too. So a
+# prose detection is never an item in `queue`: it is an AUDIT line for the next SESSION (printed by
+# `tools/rulings_tickets.py`), which raises it on a RULINGS line by a dated note — the structured field the
+# sitting reads — or disposes of it in the item form, `ADD-N.p<hash> RULED / NOT OWED / CARRIED BY ADD-M`.
+# The other side, carried: Rosenbloom et al. (JAMIA 2011) show structured fields alone lose what clinicians
+# write in prose and recommend post-hoc text processing BESIDE structure, never instead of it, which is
+# this design. research/R-CL242-sitting-reach.md §2 grades all four.
+#
+# The grammar reads the OWED STATE, never the narrative of asking ("put to him" opens every sitting note
+# before his answer is quoted). A quotation and a code span are another text's words; the block's heading is
+# its summary; a table row is not prose; struck text is withdrawn.
+_PROSE_OWED = re.compile(
+    r"\bowed (?:a|his|Hussain's) ruling\b"
+    r"|\bruling\b(?:(?![.;]).){0,60}?\b(?:stays?|remains?|is|are)\s+(?:still\s+)?owed\b|\bstill owed\b"
+    r"|\b(?:is|are|stays?|remains?)\s+not\s+ruled\b|\b(?:is|stays?|remains?) (?:a )?BLANK BRACKET\b"
+    r"|\bquestions? (?:for|to) (?:Hussain|him)\b|\bHussain's (?:call|to (?:rule|decide|give))\b"
+    r"|\bhis to (?:rule|give|ratify|decide)\b|\bneeds? (?:a |his |Hussain's )ruling\b(?!:)"
+    r"|\bBlocked on:? Hussain's ruling\b|\b(?:raised|left) (?:for|with) (?:Hussain|him)\b", re.I)
+_PROSE_CONDITIONAL = re.compile(r"\bOwed (?:only )?(?:when|if|once)\b", re.I)
+_PROSE_NEGATED = re.compile(
+    r"\b(?:no|not|none|neither|nor|never)\b(?:(?![,:;—–(]|\band\b|\bbut\b).){0,40}?\b(?:ruling|owed|blank bracket)\b",
+    re.I)
+_PROSE_GIVEN = re.compile(r"\b(?:RULED|RATIFIED|ruled by Hussain|already ruled|was ruled|were ruled)\b")
+_PROSE_NOT_HIS = re.compile(r"\bowed by\b|\bengineering\b|\bnot a ruling\b|\bregister row\b", re.I)
+_PROSE_QUOTE = re.compile(r'"[^"\n]{0,1500}"|“[^”\n]{0,1500}”')
+#: a backticked span is an identifier, except a LEFTOVERS tag (the leftovers rule, ledger addendum 700,
+#: writes `LIMIT — ...` as one)
+_PROSE_CODE = re.compile(r"`(?!(?:LIMIT|FAULT|FIXED)\b)[^`]*`")
+PROSE_OWED, PROSE_CONDITIONAL = "OWED", "CONDITIONAL"
+
+
+def prose_sentence(sentence: str) -> str:
+    """OWED / CONDITIONAL, or "" when the sentence states no decision owed to him."""
+    flat = _PROSE_QUOTE.sub(" ", re.sub(r"[*_]+", "", _PROSE_CODE.sub(" ", sentence)))
+    if _PROSE_CONDITIONAL.search(flat):
+        return PROSE_CONDITIONAL
+    rest = _PROSE_NEGATED.sub(" ", flat)
+    if not _PROSE_OWED.search(rest):
+        return ""
+    if _LEDGER_PROVISIONAL_CUE.search(flat) or _PROSE_NOT_HIS.search(flat) or _PROSE_GIVEN.search(flat):
+        return ""
+    return PROSE_OWED
+
+
+def _body_prose(body: str) -> List[str]:
+    """A block's sentences outside every RULINGS paragraph, its heading line and its tables."""
+    keep, last = [], 0
+    for m in _PARAGRAPH.finditer(body or ""):
+        keep.append(body[last:m.start()])
+        last = m.end()
+    keep.append((body or "")[last:])
+    keep[0] = keep[0].split("\n", 1)[1] if "\n" in keep[0] else ""
+    out: List[str] = []
+    for para in re.split(r"\n\s*\n", _STRUCK.sub(" ", "\n".join(keep))):
+        if not para.lstrip().startswith("|"):
+            # quotations go BEFORE the sentence split: a quoted RULINGS line ("ONE RAISED for Hussain:
+            # R-ECON-2 ...") spans sentence ends and survived a per-sentence strip (672, 676)
+            out.extend(_sentences(_PROSE_QUOTE.sub(" ", " ".join(para.split()))))
+    return out
+
+
+def prose_part(sentence: str) -> str:
+    """`p` + six hex of the sentence's words: stable under appends, which an ordinal is not; a reworded
+    sentence is a different claim and takes a different id."""
+    import hashlib
+    return "p" + hashlib.sha1(" ".join(sentence.split()).encode("utf-8")).hexdigest()[:6]
+
+
+def prose_audit(repo: str = ".", vault: Optional[str] = None) -> List[dict]:
+    """Every decision an addendum's PROSE (500 on) states is owed that no record disposes of, for a SESSION
+    to route. Never read by `queue`. A sentence naming only fault rows the sitting already asks or watches
+    is that row's question (`_carried_by_fault_log`)."""
+    path = os.path.join(repo, "MILESTONE_LEDGER.md")
+    if not os.path.exists(path):
+        return []
+    text = open(path, encoding="utf-8", errors="replace").read()
+    parts = re.split(r"^## Addendum (\d+)", text, flags=re.M)
+    carried = _fault_log_carries(vault)
+    out: List[dict] = []
+    seen: set = set()
+    for i in range(1, len(parts) - 1, 2):
+        n = int(parts[i])
+        if n < LEDGER_FROM or n in seen:
+            continue
+        seen.add(n)
+        for s in _body_prose(parts[i + 1]):
+            kind = prose_sentence(s)
+            if not kind:
+                continue
+            pid = prose_part(s)
+            if _disposed(text, rf"\bADD-{n}\.{pid}(?![.\w])") or _carried_by_fault_log(s, carried):
+                continue
+            out.append({"id": f"ADD-{n}.{pid}", "addendum": n, "kind": kind, "sentence": clean(s, 400)})
+    return out
+
+
+#: a status cell recording his answer: "answered (Hussain, ...)", "RULED", "(Hussain, "yes")"
+_STATUS_ANSWERED = re.compile(r"\banswered\b|\bRULED\b|\bRATIFIED\b|\(Hussain\b", re.I)
+
+
+def closed_row_audit(vault: Optional[str] = None) -> List[dict]:
+    """Fault rows no longer OPEN whose `Needs a ruling` cell still reads OWED or UNREADABLE and whose status
+    records no answer of his. The sitting asks OPEN rows only, so folding or fixing a row takes its ruling
+    out of every queue (CL-174's exit design and CL-189's spec answers went that way on 2026-10-09). The two
+    cells contradicting each other IS the finding (R4 (a)); a SESSION routes it."""
+    return [{"id": r["id"], "kind": "CLOSED_ROW", "class": r["class"], "status": r["status"],
+             "sentence": r["clause"], "title": r["title"]}
+            for r in routing(vault)
+            if not r["open"] and r["class"] in (OWED, UNREADABLE) and not _STATUS_ANSWERED.search(r["status"])]
 
 
 def _input_items(repo: str) -> List[Item]:

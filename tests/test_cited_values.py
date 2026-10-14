@@ -99,3 +99,57 @@ def test_the_receipt_names_both_kinds_and_shadow_withholds_it(tmp_path):
     s = C.receipt_from("2026-10-05", pairs, shadow=True, misnamed=mis)
     assert s.outcome == "SKIPPED" and s.detail.startswith("SHADOW")
     assert C.receipt_from("2026-10-05", []).outcome == "GREEN"
+
+
+# ---------------------------------------------------- CONFIG VALUES (L26 c) --
+# Added 2026-10-14 (F25's fold). The lens read `.py` constants only, so the two
+# money-path numbers in config/system.yaml had no pair at all.
+
+COND_REG = dict(REG, **{"R-TRG-1": "the haircut moves from 0.5 to 0.75 only when the trigger holds; until "
+                                   "then it stays at 0.5.",
+                        "R-ALT-1": "a haircut is applied to the backtest edge."})
+
+
+def _yaml(tmp_path, src, conditional=("R-TRG-1",)):
+    o = C.Owners(COND_REG, MASTER, str(tmp_path), "", conditional=conditional)
+    return C.yaml_pairs_in("config/x.yaml", src, o)
+
+
+def test_a_yaml_value_is_classified_by_the_same_rule_as_a_constant(tmp_path):
+    src = "gates:\n  # H2's power target, named not re-derived: 0.80.\n  h2_power: 0.80\n"
+    (y,) = _yaml(tmp_path, src)
+    (p,) = _pairs(tmp_path, "#: H2's power target, named not re-derived: 0.80.\nH2_POWER = 0.80\n")
+    assert (y.state, y.name, y.line) == ("AGREE", "h2_power", 3) and p.state == y.state
+    claim = "H19's threshold, reused: a goal whose ambiguity exceeds 0.10 is refused."
+    bad = _yaml(tmp_path, f"# {claim}\nfloor: 0.10\n")
+    (twin,) = _pairs(tmp_path, f"#: {claim}\nAMBIGUITY_FLOOR = 0.10\n")
+    assert [b.state for b in bad] == ["UNBACKED"] == [twin.state]
+
+
+def test_a_conditional_owner_never_agrees_and_backs_no_sibling(tmp_path):
+    src = "econ:\n  # 0.5, R-ALT-1 - and R-TRG-1 gates 0.75.\n  haircut: 0.5\n"
+    pairs = {p.owner: p.state for p in _yaml(tmp_path, src)}
+    assert pairs == {"R-ALT-1": "SILENT", "R-TRG-1": "CONDITIONAL"}
+    # the twin: the same text with the owner NOT conditional agrees, and backs its sibling
+    twin = {p.owner: p.state for p in _yaml(tmp_path, src, conditional=())}
+    assert twin == {"R-ALT-1": "AGREE", "R-TRG-1": "AGREE"}
+
+
+def test_shapes_the_yaml_reader_does_not_read_yield_no_pair(tmp_path):
+    for src in ("# H2's 0.80\nx: {h2_power: 0.80}\n", "# H2's 0.80\n- 0.80\n",
+                "# H2's 0.80\nh2_power: '0.80'\n", "# H2's 0.80\n# h2_power: 0.80\n"):
+        assert _yaml(tmp_path, src) == [], src
+    assert _yaml(tmp_path, "h2_power: 0.80\n") == []          # no citation, no pair
+
+
+def test_the_live_config_now_pairs_both_economics_rulings_and_the_haircut_is_conditional():
+    """L26 (c)'s done-test on the real tree: both ids have a pair (there were
+    none), and the haircut's conditional owner is never read as AGREE - its
+    trigger measured TRUE on 2026-10-07 (ledger addendum 629), so an AGREE
+    would certify the value that ruling now says should have moved."""
+    pairs = [p for p in C.scan(".", roots=()) if p.path == "config/system.yaml"]
+    owners = {p.owner for p in pairs}
+    assert {"R-ECON-1", "R-ECON-2"} <= owners, owners
+    hc = {p.owner: p.state for p in pairs if p.name == "edge_realization_haircut"}
+    assert hc.get("R-ECON-2") == "CONDITIONAL", hc
+    assert "AGREE" not in hc.values(), hc

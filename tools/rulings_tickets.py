@@ -95,6 +95,32 @@ def _print_watch() -> None:
     print(f"\nconditional rulings WATCHED, not asked ({len(rows)}) — owed the moment the trigger holds:")
     for r in rows:
         print(f"  {r['id']}: {r['clause'][:150]}")
+    _print_audit()
+
+
+def _print_audit() -> None:
+    """CL-242: decisions the record states are owed that NO queue carries — stated only in an addendum's
+    prose, or left in the ruling cell of a fault row that was folded or fixed. They are never put to
+    Hussain (a prose reading is too imprecise for his queue); a resuming SESSION routes each: raise it on a
+    RULINGS line by a dated note, or dispose of it in the item form, quoting the record."""
+    try:
+        prose, closed = RL.prose_audit(ROOT), RL.closed_row_audit()
+    except Exception as exc:                       # an unreadable record is said, never silent
+        print(f"\nunrouted owed rulings: the record could not be read ({exc})")
+        return
+    owed = [x for x in prose if x["kind"] == RL.PROSE_OWED]
+    cond = [x for x in prose if x["kind"] == RL.PROSE_CONDITIONAL]
+    print(f"\nOWED IN PROSE, ON NO RULINGS LINE ({len(owed)}) — route each: a dated note whose RULINGS line "
+          f"raises it, or *Dated note <date> (<who>) — <id> RULED / NOT OWED / CARRIED BY ADD-M: <quote>.*")
+    for x in owed:
+        print(f"  {x['id']}: {x['sentence'][:200]}")
+    print(f"\nconditional in prose, WATCHED ({len(cond)}):")
+    for x in cond:
+        print(f"  {x['id']}: {x['sentence'][:200]}")
+    print(f"\nFAULT ROWS CLOSED WITH THEIR RULING STILL OWED ({len(closed)}) — the sitting asks OPEN rows "
+          f"only: note the answer in the ruling cell, or raise it on a RULINGS line:")
+    for x in closed:
+        print(f"  {x['id']} [{x['status'][:50]}]: {x['sentence'][:160]}")
 
 
 if __name__ == "__main__":

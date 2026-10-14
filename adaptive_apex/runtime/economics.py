@@ -101,7 +101,11 @@ class EconomicsEngine:
     **gross_edge_bps >= 4 x round_trip_cost_bps** (the bar is
     min_edge_to_cost / haircut, because realistic_edge_to_cost is the raw
     ratio multiplied by the haircut). That sits ON S023's measurement rather
-    than below it.
+    than below it.~~ *(Strike closed 2026-10-14, L26 (b): it was opened when
+    the header paragraph above superseded these two paragraphs (commit
+    8eecb96) and never closed, so it read as striking the rest of this
+    docstring. It closes here because the header restates both - the retune
+    and the 14x-to-4x bar - and restates nothing below this point.)*
 
     **WHY 0.5 AND NOT 0.75.** 0.5 is the standard practitioner haircut for
     backtest-to-live, and published degradation for well-built systems is
@@ -111,14 +115,35 @@ class EconomicsEngine:
 
     But Harvey & Liu's finding is that a flat haircut is the wrong instrument
     for SELECTION bias, which needs a non-linear correction in the number of
-    trials. **That is KC4's job** (Hansen's SPA, R-KILL-1), and KC4 IS NOT
+    trials. **That is KC4's job** (Hansen's SPA, R-KILL-1), ~~and KC4 IS NOT
     BUILT: R-KILL-2 leaves its parameters unruled. So today this haircut is
     carrying both jobs whether or not it was designed to, and moving to 0.75
-    would drop selection protection that KC4 has not yet arrived to replace.
+    would drop selection protection that KC4 has not yet arrived to replace.~~
 
     **0.75 is RULED IN ADVANCE and gated on KC4 going live** - see R-ECON-2,
-    which is PENDING_TRIGGER rather than a suggestion, so the change happens
-    by decision rather than by drift.
+    ~~which is PENDING_TRIGGER rather than a suggestion,~~ so the change
+    happens by decision rather than by drift.
+
+    *Dated correction, 2026-10-14 (L26 (b), F25's fold; ledger addendum of
+    this date).* The two struck claims were false when read, and are struck
+    rather than rewritten. (1) KC4 is BUILT and DECIDES: R-KILL-2 is ruled,
+    `scripts/loop_background.py` sets `final = state == "PASSED" and kc4`,
+    and `adaptive_apex/testing/intake.py` halts on a feed row without
+    `final_pass`, so nothing reaches paper without KC4. (2) R-ECON-2 is
+    registered IN_FORCE with a mechanical `trigger_condition`
+    (`adaptive_apex/governance/ruling_register.py`); PENDING_TRIGGER would
+    mean not ratified. Its trigger measured TRUE on 2026-10-07 (ledger
+    addendum 629) and its consequent - this haircut to 0.75 - is UNAPPLIED:
+    a money-path value, raised to Hussain as ADD-672.L26.a and pinned by
+    `tests/test_cl115_cited_rulings.py` until the act that changes it. So
+    0.5 is today the value in force because the consequent is unapplied, not
+    because KC4 is absent. The grade-A evidence on realised versus backtested
+    Sharpe points BELOW 0.5, not up to 0.75: McLean & Pontiff (JF 2016)
+    measure 26% lower returns out of sample and 58% lower after publication
+    across 97 predictors; Suhonen, Lennkh & Perez (JPM 2017) measure a median
+    73% Sharpe deterioration from backtest to live over 215 bank strategies.
+    A selection correction such as KC4 addresses the first of those and not
+    the decay or the costs (`research/R-CL242-sitting-reach.md` §5).
 
     **A LIMITATION BOTH FIGURES SHARE.** Apex has ONE real fill in its
     history (STRATEGY_HISTORY.md SS32). Neither 0.5 nor 0.75 is measured

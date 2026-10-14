@@ -184,9 +184,14 @@ gates:
     require_long_direction: true
     # ~~0.25~~ -> 0.5, R-ECON-1. The standard practitioner backtest-to-live
     # haircut. **NOT 0.75**, which is defensible on implementation grounds
-    # alone but would drop selection protection that KC4 (R-KILL-1) has not
-    # yet arrived to replace - see R-ECON-2, which gates 0.75 on KC4 going
+    # alone ~~but would drop selection protection that KC4 (R-KILL-1) has not
+    # yet arrived to replace~~ - see R-ECON-2, which gates 0.75 on KC4 going
     # live so the change happens by decision rather than by drift.
+    # Dated correction 2026-10-14 (L26 (b), F25's fold): KC4 HAS arrived - it
+    # is a conjunct of final_pass, which paper intake requires, so R-ECON-2's
+    # trigger measured TRUE (ledger addendum 629). 0.5 is in force because the
+    # consequent is UNAPPLIED and Hussain's (ADD-672.L26.a), not because KC4
+    # is absent; adaptive_apex/runtime/economics.py carries the evidence.
     edge_realization_haircut: 0.5
     use_realistic_edge_gate: true
 

@@ -624,7 +624,13 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: dd190c9 plus the CL-255 row and two status cells, HEAD's dispositions plus
 #: "232"/"235") with `build_index()` and this file's `_cl` filter, twice,
 #: identical: **255 active, 202 disposed, 53 without** (max id 261).
-UNFOLDED_CL_BASELINE = 53   # LOWERED 2026-10-14 by the F66 second fold (net -1), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 53~~   # LOWERED 2026-10-14 by the F66 second fold (net -1), measured on HEAD+mine
+#: LOWERED 2026-10-14 by F25's fold (CL-242 onto L26; session prod-2f, addendum 713).
+#: MEASURED with `build_index()` and this file's own filter on a copy of the vault's
+#: committed registers (0aa4384) in a throwaway worktree at 56a62ae: 255 active CL
+#: issuances, 53 without a disposition under HEAD's CL_DISPOSITION and 52 with the
+#: "242" disposition. Built on the committed file, never the shared working copy.
+UNFOLDED_CL_BASELINE = 52   # LOWERED 2026-10-14 by F25's fold (-1, CL-242), measured on HEAD+mine
 #: F77 / CL-248 (session prod-f77, addendum 712, L65 CR-BREADTH-RECORD-SCHEDULED)
 #: MEASURED, not reasoned: the vault at 3a92c34 plus this fold's L65, CL-248's
 #: Status cell and CL-259 (logged through the door by this fold, OPEN in F13),
