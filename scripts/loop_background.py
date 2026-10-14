@@ -1238,8 +1238,14 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    candidate, run_on, pool_ids, screening_note,
                    interval="1d", bars_per_year=252,
                    capture_per_trip_bps=None, cost_basis=None,
-                   prior_judgements=None, discipline=None):
+                   prior_judgements=None, discipline=None, cross_rule=None):
     """One-candidate held-out batch: sweeps, eight doors, SPA, g2.
+
+    `cross_rule` is CL-219's `cross_rule_door.RulePool` — every other rule
+    the plan admits on this instrument, as dated returns. With it, KC4's bar
+    counts the rules tried here (`cross_rule_door`, R-F08-2 GATE: it can only
+    lower `final`). `None` — a direct caller, a test — records the door NOT
+    CONSULTED and moves nothing.
 
     `prior_judgements` is how many times this cell has been judged BEFORE
     this call, for the SHADOW selection-overfit block only. `None` is reported
@@ -1526,6 +1532,45 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                       block_length=rs.KC4_BLOCK_LENGTH,
                       resamples=rs.KC4_RESAMPLES, seed=rs.KC4_SEED)
     kc4 = rs.kc4_verdict(spa, alpha=rs.KC4_SIGNIFICANCE_LEVEL)
+    # ---- CL-219 (F08): KC4's bar, counted across the rules on this instrument.
+    # The candidate's own studentised mean against the bootstrapped maximum
+    # over its grid AND every other admitted rule (`cross_rule_door`), at
+    # R-KILL-4's level, block, resamples and seed. A rule whose dates do not
+    # match the development window is UNSEEN, named and counted, never padded.
+    from adaptive_apex.research import cross_rule_door as _xrd
+    if cross_rule is None:
+        _xr = _xrd.not_consulted("no cross-rule pool was passed (a direct "
+                                 "caller or a test)")
+    elif isinstance(cross_rule, _xrd.PoolUnavailable):
+        # the loop tried and could not build it: refused under GATE, never
+        # waved through (break test 2026-10-14)
+        _xr = _xrd.CrossRuleVerdict(
+            _xrd.CANNOT_EVALUATE, None, None, None,
+            rs.KC4_SIGNIFICANCE_LEVEL, 0, (), (), 0, None,
+            _xrd.CROSS_RULE_POLICY, "pool unavailable: " + cross_rule.reason)
+    else:
+        try:
+            _dev_dates = [d for d, _ in dated[:dev_n]]
+            _xser, _xuns = {}, list(cross_rule.unseen)
+            for _k, _dl in cross_rule.series.items():
+                if [d for d, _ in _dl[:dev_n]] == _dev_dates:
+                    _xser[_k] = [r for _, r in _dl[:dev_n]]
+                else:
+                    _xuns.append((_k, "dates do not align with the candidate's "
+                                      "development window"))
+            _xr = _xrd.evaluate(
+                candidate=sid, candidate_dev=dev, own_grid_dev=pool_rets,
+                rules=_xrd.RulePool(_xser, tuple(_xuns), cross_rule.prior_looks,
+                                    cross_rule.admitted),
+                alpha=rs.KC4_SIGNIFICANCE_LEVEL,
+                block_length=rs.KC4_BLOCK_LENGTH,
+                resamples=rs.KC4_RESAMPLES, seed=rs.KC4_SEED)
+        except Exception as exc:                        # noqa: BLE001
+            _xr = _xrd.CrossRuleVerdict(
+                _xrd.CANNOT_EVALUATE, None, None, None,
+                rs.KC4_SIGNIFICANCE_LEVEL, 0, (), (), 0, None,
+                _xrd.CROSS_RULE_POLICY,
+                f"{type(exc).__name__}: {str(exc)[:300]}")
 
     # ---- F01: the four selection-overfit validators, SHADOW -------------
     # R-CL-23 rules PBO *"recorded, not gated"*; addendum 620 rules the
@@ -1582,6 +1627,9 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                                         note=_fade_why))
     state = verdict.state.value if verdict else "CANNOT_EVALUATE"
     final = state == "PASSED" and kc4
+    # CL-219 (F08), R-F08-2 GATE: KC4's cross-rule bar lowers `final` only. It
+    # reads the door's own verdict and nothing from the shadow block.
+    final, _xr_note = _xrd.apply(_xr, final)
     # CL-140 (a), addendum 642: the verdict of record is a floor the judge
     # may lower and never raise. Deliberately a SEPARATE statement from the
     # line above, which is the one `test_final_in_the_judge_does_not_read_
@@ -1661,6 +1709,10 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         "kc1_ratio": kc.kc1_ratio,
         "kc1_benchmark_met": kc.kc1_benchmark_met,
         "kc4_spa_p": spa.p_consistent, "kc4_pass": kc4,
+        # CL-219 (F08): the cross-rule door — what it compared, at what
+        # level, which rules it could not see, and whether it decided.
+        "kc4_cross_rule": _xr.as_record(),
+        "kc4_cross_rule_note": _xr_note,
         "g2_creation_score": g2.deflated_sharpe if g2 else None,
         # F02 / CL-01 (addendum 621): the score RANKS and gates nothing.
         "g2_role": (g2.stamp() if g2 else
@@ -2200,6 +2252,66 @@ def _f04_gate(*, run_on: str, family: str, sym: str, interval: str,
     return None
 
 
+def cross_rule_pool(*, run_on: str, sym: str, interval: str, data_date: str,
+                    series, labels, cost, family: str):
+    """CL-219 (F08): every OTHER rule the plan admits on this cell, at the
+    configuration it is screened at, as dated returns — the rest of R-KILL-4's
+    pool, *"its own grid plus every other configuration the same act
+    evaluated"*.
+
+    **THE PLANNED SET, NEVER THE SURVIVORS.** A rule is in the pool when the
+    F04 plan and scope ADMIT it here — the same pure decisions `f04_gate` makes,
+    read without its counters or its parking — whether or not this pass has
+    reached it yet, re-asked it, or already marked it done. Pre-registered and
+    measured (`scripts/mc_cl219_design.py`, round 2): a pool of only the rules
+    that reached the judge breached KC4's rate; the planned set held it. An
+    admitted rule whose returns cannot be produced is NAMED as unseen and
+    counted by the door's level split, never dropped and never invented.
+    """
+    from adaptive_apex.research import cross_rule_door as _xrd
+    from adaptive_apex.research import family_scope as fs
+    st = _f04_state(run_on)
+    out, unseen, admitted, seen = {}, [], [], set()
+    prior = f04_prior_looks(family, sym)
+    for _eff, fam in EFFECTS:
+        if fam == family:
+            continue                    # its own grid is the judge's pool already
+        params = None
+        if st.get("error"):
+            if fam in fs.F04_FAMILIES:
+                continue                # withheld, as the gate withholds it
+        else:
+            if not st["plan"].allowed(fam).allowed:
+                continue
+            scope = st["ctx"].decide(fam, sym, interval, data_date)
+            if not scope.applies:
+                continue
+            params = scope.params if fam in fs.F04_FAMILIES else None
+        try:
+            cand = (fs.scoped_candidate(rs, fam, params) if fam in fs.F04_FAMILIES
+                    else dict(rs.GRIDS[fam][1]))
+        except Exception as exc:                        # noqa: BLE001
+            unseen.append((fam, f"no candidate: {type(exc).__name__}: {str(exc)[:120]}"))
+            continue
+        key = fam + "|" + ",".join(f"{k}={v}" for k, v in sorted(cand.items()))
+        if key in seen:
+            continue
+        seen.add(key)
+        admitted.append(key)
+        prior += f04_prior_looks(fam, sym)    # CL-11 (4): every earlier look
+        try:
+            if fam == "volume_spike" and not st.get("error"):
+                rs.register_aux(f"vol.{sym}", st["ctx"].volume(sym))
+            net = rs.single_returns({sym: series}, fam, cand, cost)
+            dated = [(series[i][0], net[i - rs.WARMUP])
+                     for i in range(rs.WARMUP, len(series))]
+            out[key] = [(d, r) for d, r in dated if d in labels]
+        except Exception as exc:                        # noqa: BLE001
+            unseen.append((key, f"{type(exc).__name__}: {str(exc)[:120]}"))
+    return _xrd.RulePool(series=out, unseen=tuple(unseen), prior_looks=prior,
+                         admitted=tuple(admitted))
+
+
 def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                       done: set, pool_ids: set, n_next: int, cells_run: int,
                       reask_floor: int, toll_multiple: float, max_trips_yr,
@@ -2633,10 +2745,23 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             continue
         log(f"  [{sym}|{eff_name}] pilot survivor "
             f"{strategy.strategy_id} — judging")
+        # CL-219 (F08): the other rules the plan admits here, for KC4's bar.
+        # Never raises: a pool that cannot be built is handed on as
+        # PoolUnavailable and the judge REFUSES under GATE with the reason.
+        try:
+            _xr_pool = cross_rule_pool(
+                run_on=run_on, sym=sym, interval=hunt_iv, data_date=data_date,
+                series=series, labels=labels, cost=cost, family=family)
+        except Exception as exc:                        # noqa: BLE001
+            log(f"  [{sym}|{eff_name}] cross-rule pool unavailable: "
+                f"{type(exc).__name__}: {exc}")
+            from adaptive_apex.research import cross_rule_door as _xrd0
+            _xr_pool = _xrd0.PoolUnavailable(
+                f"{type(exc).__name__}: {str(exc)[:300]}")
         final, row = judge_survivor(
             strategy.strategy_id, family, sym, series, labels,
             cost, trips, candidate, use_run_on, pool_ids,
-            screening_note, interval=hunt_iv,
+            screening_note, interval=hunt_iv, cross_rule=_xr_pool,
             bars_per_year=BARS_PER_YEAR[hunt_iv],
             capture_per_trip_bps=capture_per_trip * 1e4,
             cost_basis=cost_basis,

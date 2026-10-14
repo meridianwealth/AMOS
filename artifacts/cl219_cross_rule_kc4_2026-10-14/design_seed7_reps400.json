@@ -1,0 +1,326 @@
+{
+ "inputs": {
+  "seed": 7,
+  "reps": 400,
+  "draws": 499,
+  "draws_production": 10000,
+  "block": 5.0,
+  "alpha": 0.05,
+  "grid": 5,
+  "t_dev": 750,
+  "t_held": 375,
+  "rho_between": 0.45,
+  "rho_within": 0.85,
+  "sr_edge": 1.0,
+  "sr_poor": -0.75,
+  "plant": null,
+  "prereg_sha1": "32d62e83aa1d7067680e82969d643b4d4bf4eece"
+ },
+ "I0_parity": [
+  {
+   "M": 3,
+   "T": 120,
+   "spa_test": 0.0,
+   "vectorised": 0.0,
+   "equal": true
+  },
+  {
+   "M": 6,
+   "T": 200,
+   "spa_test": 0.0,
+   "vectorised": 0.0,
+   "equal": true
+  }
+ ],
+ "worlds": {
+  "W1": {
+   "D0": {
+    "kc4_fwer": 0.16,
+    "final_fwer": 0.0075,
+    "kc4_fwer_se": 0.0183
+   },
+   "D1": {
+    "kc4_fwer": 0.0925,
+    "final_fwer": 0.0,
+    "kc4_fwer_se": 0.0145
+   },
+   "D2": {
+    "kc4_fwer": 0.035,
+    "final_fwer": 0.0,
+    "kc4_fwer_se": 0.0092
+   },
+   "D3": {
+    "kc4_fwer": 0.0525,
+    "final_fwer": 0.0,
+    "kc4_fwer_se": 0.0112
+   }
+  },
+  "W2": {
+   "D0": {
+    "kc4_fwer": 0.2175,
+    "final_fwer": 0.0225,
+    "kc4_fwer_se": 0.0206
+   },
+   "D1": {
+    "kc4_fwer": 0.085,
+    "final_fwer": 0.0225,
+    "kc4_fwer_se": 0.0139
+   },
+   "D2": {
+    "kc4_fwer": 0.0375,
+    "final_fwer": 0.0,
+    "kc4_fwer_se": 0.0095
+   },
+   "D3": {
+    "kc4_fwer": 0.04,
+    "final_fwer": 0.005,
+    "kc4_fwer_se": 0.0098
+   }
+  },
+  "W3": {
+   "D0": {
+    "kc4_fwer": 0.355,
+    "final_fwer": 0.04,
+    "kc4_fwer_se": 0.0239
+   },
+   "D1": {
+    "kc4_fwer": 0.1275,
+    "final_fwer": 0.025,
+    "kc4_fwer_se": 0.0167
+   },
+   "D2": {
+    "kc4_fwer": 0.0525,
+    "final_fwer": 0.0025,
+    "kc4_fwer_se": 0.0112
+   },
+   "D3": {
+    "kc4_fwer": 0.05,
+    "final_fwer": 0.0,
+    "kc4_fwer_se": 0.0109
+   }
+  },
+  "W4": {
+   "D0": {
+    "kc4_fwer": 0.12,
+    "final_fwer": 0.0075,
+    "power": 0.1925,
+    "kc4_fwer_se": 0.0162
+   },
+   "D1": {
+    "kc4_fwer": 0.3375,
+    "final_fwer": 0.0625,
+    "power": 0.16,
+    "kc4_fwer_se": 0.0236
+   },
+   "D2": {
+    "kc4_fwer": 0.0225,
+    "final_fwer": 0.0025,
+    "power": 0.11,
+    "kc4_fwer_se": 0.0074
+   },
+   "D3": {
+    "kc4_fwer": 0.0225,
+    "final_fwer": 0.005,
+    "power": 0.115,
+    "kc4_fwer_se": 0.0074
+   }
+  },
+  "W5": {
+   "D0": {
+    "kc4_fwer": 0.2375,
+    "final_fwer": 0.0125,
+    "power": 0.165,
+    "kc4_fwer_se": 0.0213
+   },
+   "D1": {
+    "kc4_fwer": 0.2775,
+    "final_fwer": 0.045,
+    "power": 0.0925,
+    "kc4_fwer_se": 0.0224
+   },
+   "D2": {
+    "kc4_fwer": 0.0475,
+    "final_fwer": 0.0025,
+    "power": 0.055,
+    "kc4_fwer_se": 0.0106
+   },
+   "D3": {
+    "kc4_fwer": 0.0525,
+    "final_fwer": 0.0025,
+    "power": 0.08,
+    "kc4_fwer_se": 0.0112
+   }
+  },
+  "W6": {
+   "D0": {
+    "kc4_fwer": 0.2875,
+    "final_fwer": 0.05,
+    "power": 0.18,
+    "kc4_fwer_se": 0.0226
+   },
+   "D1": {
+    "kc4_fwer": 0.245,
+    "final_fwer": 0.08,
+    "power": 0.1,
+    "kc4_fwer_se": 0.0215
+   },
+   "D2": {
+    "kc4_fwer": 0.065,
+    "final_fwer": 0.0075,
+    "power": 0.06,
+    "kc4_fwer_se": 0.0123
+   },
+   "D3": {
+    "kc4_fwer": 0.055,
+    "final_fwer": 0.005,
+    "power": 0.05,
+    "kc4_fwer_se": 0.0114
+   }
+  },
+  "W7": {
+   "D0": {
+    "kc4_fwer": 0.2475,
+    "final_fwer": 0.0075,
+    "power": 0.1975,
+    "kc4_fwer_se": 0.0216
+   },
+   "D1": {
+    "kc4_fwer": 0.22,
+    "final_fwer": 0.04,
+    "power": 0.1275,
+    "kc4_fwer_se": 0.0207
+   },
+   "D2": {
+    "kc4_fwer": 0.0325,
+    "final_fwer": 0.0025,
+    "power": 0.0675,
+    "kc4_fwer_se": 0.0089
+   },
+   "D3": {
+    "kc4_fwer": 0.02,
+    "final_fwer": 0.0,
+    "power": 0.085,
+    "kc4_fwer_se": 0.007
+   }
+  },
+  "W8": {
+   "D0": {
+    "kc4_fwer": 0.2025,
+    "final_fwer": 0.0075,
+    "power": 0.21,
+    "kc4_fwer_se": 0.0201
+   },
+   "D1": {
+    "kc4_fwer": 0.285,
+    "final_fwer": 0.0425,
+    "power": 0.1625,
+    "kc4_fwer_se": 0.0226
+   },
+   "D2": {
+    "kc4_fwer": 0.0475,
+    "final_fwer": 0.0,
+    "power": 0.0825,
+    "kc4_fwer_se": 0.0106
+   },
+   "D3": {
+    "kc4_fwer": 0.0525,
+    "final_fwer": 0.0,
+    "power": 0.105,
+    "kc4_fwer_se": 0.0112
+   }
+  },
+  "W9": {
+   "D0": {
+    "kc4_fwer": 0.215,
+    "final_fwer": 0.01,
+    "kc4_fwer_se": 0.0205
+   },
+   "D1": {
+    "kc4_fwer": 0.1175,
+    "final_fwer": 0.005,
+    "kc4_fwer_se": 0.0161
+   },
+   "D2": {
+    "kc4_fwer": 0.0525,
+    "final_fwer": 0.0025,
+    "kc4_fwer_se": 0.0112
+   },
+   "D3": {
+    "kc4_fwer": 0.07,
+    "final_fwer": 0.0025,
+    "kc4_fwer_se": 0.0128
+   }
+  }
+ },
+ "decision": {
+  "holds": {
+   "D0": {
+    "W1": false,
+    "W2": false,
+    "W3": false,
+    "W4": false,
+    "W5": false,
+    "W6": false,
+    "W7": false,
+    "W8": false,
+    "W9": false
+   },
+   "D1": {
+    "W1": false,
+    "W2": false,
+    "W3": false,
+    "W4": false,
+    "W5": false,
+    "W6": false,
+    "W7": false,
+    "W8": false,
+    "W9": false
+   },
+   "D2": {
+    "W1": true,
+    "W2": true,
+    "W3": true,
+    "W4": true,
+    "W5": true,
+    "W6": true,
+    "W7": true,
+    "W8": true,
+    "W9": true
+   },
+   "D3": {
+    "W1": true,
+    "W2": true,
+    "W3": true,
+    "W4": true,
+    "W5": true,
+    "W6": true,
+    "W7": true,
+    "W8": true,
+    "W9": true
+   }
+  },
+  "eligible": [
+   "D2",
+   "D3"
+  ],
+  "mean_power_W4_W8": {
+   "D0": 0.189,
+   "D1": 0.1285,
+   "D2": 0.075,
+   "D3": 0.087
+  },
+  "se": {
+   "D0": 0.0087,
+   "D1": 0.0075,
+   "D2": 0.0059,
+   "D3": 0.0063
+  },
+  "tied_with_best": [
+   "D2",
+   "D3"
+  ],
+  "adopted": "D2",
+  "d2_power_drop_W6_to_W7": -0.0075,
+  "d2_recentring_buys_robustness": true
+ }
+}

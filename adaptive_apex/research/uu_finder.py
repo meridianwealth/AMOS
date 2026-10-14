@@ -53,9 +53,42 @@ THE MICROSTRUCTURE FLAG (from 7d's real-data leg, grade D)
 ==========================================================
 On 32 real daily series, 7 of the 10 battery discoveries had PARTNER as top
 cluster and 6 of those were foreign ADRs — the nonsynchronous-trading
-signature (Lo & MacKinlay 1990, A, CITED AND NOT QUOTED). A PARTNER-led lead
-is therefore flagged `microstructure_suspect` and is not proposer-eligible
-until a stale-price check clears it. PROVISIONAL, with the same status.
+signature (Lo & MacKinlay 1990). A PARTNER-led lead is still flagged
+`microstructure_suspect`; since CL-249 the hold is the published-effect
+catalogue's FIRST ENTRY (ruling (3), addendum 704), below.
+
+THE PUBLISHED-EFFECT CHECK (CL-249, RULED by Hussain 2026-10-14, addendum 704)
+=============================================================================
+**THE GAP (R3).** A lead driven by an effect the literature already names
+(lead-lag on a partner, volume with returns) was filed NONE — a NEW shape —
+and would reach the sitting as a candidate for the shape map: 8 of the 10
+real-data leads were exactly that. The ruling, as built:
+
+1. Before the residual test the finder strips, besides the five
+   in-vocabulary clusters, the clusters a replicated published effect names
+   (`PUBLISHED_EFFECTS`: PARTNER, VOLUME).
+2. A fired lead whose top cluster is one of them is filed `PUBLISHED`, with
+   its citations and publication date, ONLY when the residual with that
+   effect stripped no longer fires; otherwise it is `NONE-WEAK` and waits for
+   its second look. (`scripts/mc_uu_improvements.py`'s CONFIRMED arm: 81% ->
+   30% of published effects filed as new shapes, 82% -> 79% of novel
+   structure still filed new.)
+3. A `PUBLISHED` lead routes to the known tiers (`Lead.route`), never to the
+   sitting as a new shape and never on UU's proposer budget.
+4. VOL stays OFF the catalogue until a grade-A citation is found
+   (`EXCLUDED_EFFECTS` says so by name).
+5. When the finder is run on past data a paper counts only from its
+   publication date: `find(as_of=...)`, defaulting to the series' own last
+   date — dates are data, never the clock. The date is the journal's COVER
+   month (McLean & Pontiff 2016: *"The publication date is determined by the
+   year and month on the cover of the journal"*), taken at the month's LAST
+   day: a later date can only file a lead NONE that hindsight would have
+   called published, never the reverse.
+6. Unchanged: strongest-first proposer order (CL-34).
+
+With no catalogue entry known by `as_of`, or no partner and no volume input,
+every number is the pre-CL-249 finder's, which is what keeps the port-
+fidelity tests meaningful.
 
 DEPENDENCIES
 =============
@@ -74,7 +107,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -104,6 +137,80 @@ VOCABULARY = ("TREND", "MA", "OSC", "BRK", "CAL")
 CLUSTER_SHAPES = {"TREND": ("trend",), "MA": ("ma_cross", "stretch"),
                   "OSC": ("oscillator_extreme",), "BRK": ("breakout",),
                   "CAL": ("calendar",)}
+
+
+@dataclass(frozen=True)
+class Citation:
+    """One paper behind a published effect. `published_on` is the LAST day
+    of the journal's cover month (see the module note, ruling (5))."""
+
+    authors: str
+    year: int
+    venue: str
+    published_on: str
+    note: str = ""
+
+    def label(self) -> str:
+        return f"{self.authors} ({self.year}), {self.venue}, published {self.published_on}"
+
+
+@dataclass(frozen=True)
+class PublishedEffect:
+    """A cluster the literature names, with its papers in date order."""
+
+    cluster: str
+    effect: str
+    citations: Tuple[Citation, ...]
+    #: Families of the KNOWN tiers that hunt an effect of this cluster — where a
+    #: PUBLISHED lead points. R1 — chosen a priori from each family's own
+    #: declared mechanism (`family_scope`: lead_lag follows a leader's move;
+    #: volume_spike reads the instrument's own volume). A pointer, never a spawn.
+    known_families: Tuple[str, ...] = ()
+
+    def known_by(self, as_of: str) -> Tuple[Citation, ...]:
+        return tuple(c for c in self.citations if c.published_on <= as_of)
+
+
+#: CL-249 ruling (1): only effects with a replicated, peer-reviewed citation.
+#: R1 — BASIS: primary sources, dates verified 2026-10-14 against each journal
+#: record (Crossref / publisher; research/R-F08-cross-rule-and-published.md §2).
+PUBLISHED_EFFECTS: Dict[str, PublishedEffect] = {
+    "PARTNER": PublishedEffect(
+        "PARTNER", "cross-security lead-lag; nonsynchronous (stale) prices",
+        (Citation("Lo & MacKinlay", 1990, "Review of Financial Studies 3(2) 175-205",
+                  "1990-04-30", "cover April 1990; NBER w2977, May 1989"),
+         Citation("Hou", 2007, "Review of Financial Studies 20(4) 1113-1138",
+                  "2007-07-31", "cover July 2007; online 22 Jan 2007")),
+        ("lead_lag",)),
+    "VOLUME": PublishedEffect(
+        "VOLUME", "volume decides whether a return continues or reverses",
+        (Citation("Llorente, Michaely, Saar & Wang", 2002,
+                  "Review of Financial Studies 15(4) 1005-1047", "2002-11-30",
+                  "cover 'Autumn 2002' (JSTOR) vs July 2002 (Crossref): the later "
+                  "reading taken"),
+         Citation("Bianchi, Babiak & Dickerson", 2022,
+                  "Journal of Banking & Finance 142, 106547", "2022-09-30",
+                  "cover September 2022; a single study in crypto, not yet replicated")),
+        ("volume_spike",)),
+}
+#: CL-249 ruling (4): considered and kept OFF, by name.
+EXCLUDED_EFFECTS = {
+    "VOL": ("a volatility-conditioned mean: no grade-A citation found; on the "
+            "catalogue it cut novel recall from 79% to 61% (addendum 704)"),
+}
+PUBLISHED_ROUTE = "KNOWN TIERS"
+
+
+def catalogue_on(as_of: str, present: Sequence[str],
+                 catalogue: Optional[Mapping[str, PublishedEffect]] = None) -> Tuple[str, ...]:
+    """The catalogue clusters known by `as_of` AND carried by this cell."""
+    catalogue = PUBLISHED_EFFECTS if catalogue is None else catalogue
+    return tuple(c for c in catalogue
+                 if c in present and catalogue[c].known_by(as_of))
+
+
+def _iso(d) -> str:
+    return d.isoformat()[:10] if hasattr(d, "isoformat") else str(d)[:10]
 
 
 class FinderRefused(Exception):
@@ -418,6 +525,8 @@ NO_LEAD = "NO LEAD"
 SHAPE_LEAD = "SHAPE"
 NONE_STRONG = "NONE-STRONG"
 NONE_WEAK = "NONE-WEAK"
+#: CL-249: a fired lead a dated, replicated published effect explains.
+PUBLISHED = "PUBLISHED"
 
 
 @dataclass(frozen=True)
@@ -438,6 +547,14 @@ class Lead:
     clusters_dropped: Tuple[str, ...] = ()
     microstructure_suspect: bool = False
     p_each: Dict[str, float] = field(default_factory=dict)
+    #: CL-249 — set only on a PUBLISHED lead.
+    published_effect: Optional[str] = None
+    citations: Tuple[str, ...] = ()
+    published_on: Optional[str] = None
+    known_families: Tuple[str, ...] = ()
+    #: The date the catalogue was read at, and the clusters it stripped.
+    catalogue_as_of: Optional[str] = None
+    catalogue_stripped: Tuple[str, ...] = ()
 
     @property
     def spawnable(self) -> bool:
@@ -458,12 +575,30 @@ class Lead:
         return (self.fired and not self.microstructure_suspect
                 and self.lane in (SHAPE_LEAD, NONE_STRONG))
 
+    @property
+    def route(self) -> Optional[str]:
+        """Where the lead goes. A PUBLISHED lead goes to the known tiers and
+        never spends UU's proposer budget (CL-249 ruling (3))."""
+        if not self.fired:
+            return None
+        if self.lane == PUBLISHED:
+            return PUBLISHED_ROUTE
+        if self.proposer_eligible:
+            return "PROPOSER"
+        return "SECOND LOOK" if self.lane == NONE_WEAK else "HELD"
+
 
 def find(instrument: str, r, dates, rng, *, partner=None, vol=None,
          vocab: Sequence[str] = VOCABULARY,
          battery_draws: int = BATTERY_DRAWS,
-         residual_draws: int = RESIDUAL_DRAWS) -> Lead:
-    """Run the battery; where it fires, attribute and file the lane."""
+         residual_draws: int = RESIDUAL_DRAWS,
+         as_of=None,
+         catalogue: Optional[Mapping[str, PublishedEffect]] = None) -> Lead:
+    """Run the battery; where it fires, attribute and file the lane.
+
+    `as_of` is the date the literature is read at (ruling (5)); `None` means
+    the series' own last date. `catalogue={}` is the pre-CL-249 finder.
+    """
     r = np.asarray(r, dtype=float)
     partner = None if partner is None else np.asarray(partner, dtype=float)
     vol = None if vol is None else np.asarray(vol, dtype=float)
@@ -476,15 +611,40 @@ def find(instrument: str, r, dates, rng, *, partner=None, vol=None,
     if not fired:
         return Lead(instrument, pb, False, NO_LEAD, None, None, None, None, None, None,
                     clusters_dropped=dropped, p_each=p_each)
-    vocab = tuple(c for c in vocab if c in clusters_for(has_partner=partner is not None,
-                                                        has_volume=vol is not None))
-    e = project_residual(r, partner, vol, dates, vocab, seed=int(rng.integers(0, 2 ** 31)))
+    present = clusters_for(has_partner=partner is not None, has_volume=vol is not None)
+    vocab = tuple(c for c in vocab if c in present)
+    as_of = _iso(dates[-1] if as_of is None else as_of)
+    cat_map = PUBLISHED_EFFECTS if catalogue is None else catalogue
+    cat = catalogue_on(as_of, tuple(present), cat_map)
+    known = vocab + cat
+    # ruling (1): the residual strips the published clusters too.
+    e = project_residual(r, partner, vol, dates, known, seed=int(rng.integers(0, 2 ** 31)))
     pr = residual_battery_p(e, rng, draws=residual_draws)
     r2, imp, top, learner = attribute(r, partner, vol, dates, rng)
     top_vocab = max(vocab, key=lambda c: imp[c]) if vocab else None
+    return _file(instrument, pb, pr, imp, top, top_vocab, learner, vocab, cat, cat_map,
+                 as_of, dropped, p_each)
+
+
+def _file(instrument, pb, pr, imp, top, top_vocab, learner, vocab, cat, cat_map,
+          as_of, dropped, p_each) -> Lead:
+    """The FILING of a fired lead, separated from the computation so the
+    ruled decision table can be driven directly (tests, `scripts/
+    mc_cl249_published_check.py`) without a battery."""
+    known = tuple(vocab) + tuple(cat)
     a_none = pr <= LEVEL
-    b_none = top not in vocab
-    if a_none and b_none:
+    b_none = top not in known
+    pub = {}
+    if top in cat and not a_none:
+        # ruling (2): PUBLISHED only when the effect EXPLAINS the structure.
+        lane = PUBLISHED
+        cites = cat_map[top].known_by(as_of)
+        pub = dict(published_effect=top, citations=tuple(c.label() for c in cites),
+                   published_on=cites[0].published_on,
+                   known_families=cat_map[top].known_families)
+    elif top in cat:
+        lane = NONE_WEAK        # something beyond the published effect remains
+    elif a_none and b_none:
         lane = NONE_STRONG
     elif a_none or b_none:
         lane = NONE_WEAK
@@ -492,4 +652,5 @@ def find(instrument: str, r, dates, rng, *, partner=None, vol=None,
         lane = SHAPE_LEAD
     return Lead(instrument, pb, True, lane, top, top_vocab, a_none, b_none, pr, learner,
                 importances=imp, clusters_dropped=dropped,
-                microstructure_suspect=(top == "PARTNER"), p_each=p_each)
+                microstructure_suspect=(top == "PARTNER"), p_each=p_each,
+                catalogue_as_of=as_of, catalogue_stripped=tuple(cat), **pub)

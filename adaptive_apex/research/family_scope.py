@@ -351,6 +351,19 @@ def apply_grid(rs, family: str, params: Optional[Mapping]) -> None:
     rs.GRIDS[family] = ([{**g, **params} for g in grid], {**cand, **params})
 
 
+def scoped_candidate(rs, family: str, params: Optional[Mapping]) -> dict:
+    """The candidate `apply_grid` WOULD set for `family` on a cell, read
+    without setting it (CL-219: the judge's cross-rule pool asks for every
+    other admitted rule's candidate while the current cell's scope is the one
+    applied). Built from the pristine copy where one exists, because
+    `rs.GRIDS[family]` may still hold the last cell's scope."""
+    if family in _PRISTINE:
+        cand = dict(_PRISTINE[family][1])
+    else:
+        cand = dict(rs.GRIDS[family][1])
+    return {**cand, **dict(params)} if params else cand
+
+
 def register_sweep_series(rs, ctx: "ScopeContext") -> Dict[str, int]:
     """Once per sweep: the live VIX, the cached leader, and the low-volatility
     panels for every grid window, into the rules' auxiliary store. Returns

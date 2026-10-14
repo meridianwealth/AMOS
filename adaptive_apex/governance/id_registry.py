@@ -1411,6 +1411,13 @@ CL_DISPOSITION: dict = {
     "35": "CR-BREADTH-AND-THEME",
     "98": "CR-BREADTH-AND-THEME",
     "220": "CR-BREADTH-AND-THEME",
+    # F08 (L64 CR-CROSS-RULE-AND-PUBLISHED, session prod-49, 2026-10-14). CL-219 -
+    # KC4's bar counts every rule the plan admits on the instrument (the
+    # cross-rule door, R-F08-2 GATE, provisional). CL-249 - the UU finder's
+    # published-effect check, as Hussain ruled under addendum 704. CL-254,
+    # logged by the same fold, stays OPEN in F04 (a ruling).
+    "219": "CR-CROSS-RULE-AND-PUBLISHED",
+    "249": "CR-CROSS-RULE-AND-PUBLISHED",
 }
 
 

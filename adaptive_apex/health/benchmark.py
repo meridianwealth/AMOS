@@ -614,6 +614,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-237's sibling: a class disposition the tree cannot meet; plant a
     # dated W file untracked
     "CL-253": "K05",
+    # measured: the cap's price in power is a statistical property of a rule,
+    # not a defect in a record
+    "CL-254": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -394,3 +394,120 @@ def spa_decompose(*, candidate: str,
         candidate=candidate, studentised=studentised,
         argmax=max(names, key=lambda k: studentised[k]),
         statistic=statistic, critical_value_95=crit)
+
+
+# ─────────────────────── the CANDIDATE's own bar (CL-219) ───────────────────
+
+@dataclass(frozen=True)
+class CandidateSPAResult:
+    """Whether the CANDIDATE — not merely some model in the pool — clears
+    the bootstrapped maximum. **No `passed` field**, for `SPAResult`'s reason.
+
+    THE GAP, NAMED (R3; CL-219, F08). `spa_test`'s statistic is a maximum
+    over the whole model set, so its null is *"no model in this sweep beats
+    the benchmark"* (`SPADecomposition`'s finding, 2026-08-26). As a door for
+    ONE rule that is sound only while the pool holds that rule's own grid:
+    widen the pool to every rule tried on the instrument, as R-KILL-4's pool
+    definition requires, and a null rule passes on ANOTHER rule's edge.
+    Measured (`scripts/mc_cl219_design.py`, pre-registered): the widened
+    global p let a null rule through KC4 in 24-36% of the worlds with one
+    real edge among 4-16 rules.
+
+    THE METHOD. Hansen's consistent recentring (unchanged) and the
+    single-step maximum of Romano & Wolf (2005): the candidate's own
+    studentised mean is compared with the bootstrapped maximum over the
+    whole pool. This is the first step of the stepwise SPA of Hsu, Hsu &
+    Kuan (2010), so its rejections are a subset of the global test's on the
+    same pool and the same draws: `p_candidate >= p_global`, always.
+    """
+
+    candidate: str
+    n_periods: int
+    pool_size: int
+    candidate_statistic: float
+    global_statistic: float
+    argmax: str
+    p_candidate: float
+    p_global: float
+    block_length: float
+    resamples: int
+    seed: int
+
+    def summary(self) -> str:
+        return (f"candidate SPA {self.candidate}: t={self.candidate_statistic:.4f} "
+                f"p_candidate={self.p_candidate:.4f} (global p={self.p_global:.4f}, "
+                f"max t={self.global_statistic:.4f} by {self.argmax}) over a pool "
+                f"of {self.pool_size} across T={self.n_periods}, "
+                f"block={self.block_length}, B={self.resamples}, seed={self.seed}. "
+                "NO VERDICT FROM THIS OBJECT.")
+
+
+def spa_candidate_test(*, candidate: str,
+                       candidate_returns: Sequence[float],
+                       pool_returns: Mapping[str, Sequence[float]],
+                       benchmark_returns: Optional[Sequence[float]] = None,
+                       block_length: float, resamples: int,
+                       seed: int) -> CandidateSPAResult:
+    """The candidate's own p under Hansen's consistent rule, over `pool_returns`.
+
+    **ONE BOOTSTRAP, SHARED WITH `spa_test`.** The draws come from the same
+    `_stationary_bootstrap_indices` on the same `random.Random(seed)`, so the
+    resamples are identical to `spa_test`'s; the arithmetic is vectorised
+    (a pool of ~25 rules at 10,000 resamples is minutes in pure Python), and
+    `p_global` is pinned EQUAL to `spa_test`'s `p_consistent` by
+    `tests/test_cl219_cross_rule_kc4.py` — two implementations of one
+    computation held together by a test, `spa_decompose`'s precedent. If they
+    ever disagree, this function is wrong, not `spa_test`.
+    """
+    import numpy as np
+
+    if not candidate_returns:
+        raise SPAMisuse(f"{candidate}: no return series to test")
+    if not pool_returns:
+        raise SPAMisuse(f"{candidate}: an empty pool is not a search")
+    if block_length <= 0:
+        raise SPAMisuse("block_length must be positive")
+    if resamples < 100:
+        raise SPAMisuse(f"resamples={resamples} is too few for a bootstrap p-value")
+    n = len(candidate_returns)
+    for name, series in pool_returns.items():
+        if len(series) != n:
+            raise SPAMisuse(f"{name} spans {len(series)} periods against the "
+                            f"candidate's {n}")
+    if candidate in pool_returns:
+        raise SPAMisuse(f"{candidate} is in its own pool")
+    bench = list(benchmark_returns) if benchmark_returns is not None else [0.0] * n
+    if len(bench) != n:
+        raise SPAMisuse("benchmark spans a different number of periods")
+
+    models = {candidate: list(candidate_returns)}
+    models.update({k: list(v) for k, v in pool_returns.items()})
+    names = sorted(models)
+    D = np.array([[r - b for r, b in zip(models[k], bench)] for k in names]).T
+    mu = np.array([st.mean(D[:, j].tolist()) for j in range(len(names))])
+
+    rng = random.Random(seed)
+    # one resample at a time: a (resamples x n) count matrix is ~200 MB at
+    # R-KILL-4's 10,000 draws on a 2,500-bar window
+    B = np.empty((resamples, len(names)))
+    for b in range(resamples):
+        idx = np.fromiter(_stationary_bootstrap_indices(n, block_length, rng), dtype=np.intp,
+                          count=n)
+        B[b] = D[idx].sum(axis=0) / n
+    var = [st.pvariance((B[:, j] - mu[j]).tolist()) for j in range(len(names))]
+    omega = np.array([math.sqrt(n * v) if v > 0 else 0.0 for v in var])
+    safe = np.where(omega > 0, omega, np.inf)
+    t = math.sqrt(n) * mu / safe
+    thr = -(0.25 * n ** -0.25) * omega
+    g = np.where(mu >= thr, mu, 0.0)
+    null_max = np.maximum(0.0, (math.sqrt(n) * (B - g) / safe).max(axis=1))
+    stat = max(0.0, float(t.max()))
+    c = names.index(candidate)
+    t_c = float(t[c])
+    return CandidateSPAResult(
+        candidate=candidate, n_periods=n, pool_size=len(pool_returns),
+        candidate_statistic=t_c, global_statistic=stat,
+        argmax=names[int(np.argmax(t))],
+        p_candidate=float((null_max >= max(0.0, t_c)).mean()),
+        p_global=float((null_max >= stat).mean()),
+        block_length=block_length, resamples=resamples, seed=seed)

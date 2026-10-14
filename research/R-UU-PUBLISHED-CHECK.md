@@ -153,3 +153,27 @@ of §5 — *"The stricter published-effect check works: published effects wrongl
 30%, and genuinely new patterns flagged as new drop only from 82% to 79%. The queue-order changes made no measurable
 difference, so "strongest lead first" stays as ruled; the check needs your ruling before anything is logged or
 built."* The formulation and its fault row are in the addendum.
+
+## 9. Graded sources (appended 2026-10-14, session prod-49, at CL-249's build)
+
+*Appended, nothing above changed.* The grades were in the prose of section 2; the proposal-legs check
+(`tools/r24_conformance.py`) reads them only from a table, so the note read as having no graded source. Scale:
+**A** peer-reviewed and replicated; **B** practitioner-measured, self-published; **C** marketing or anecdote;
+**E** worth pre-registering as an experiment. Dates are the journal's cover month, re-verified this session against
+each publisher or repository record (Crossref, RePEc, the Warwick repository).
+
+| Grade | Source | What it carries here |
+|---|---|---|
+| A | Lo & MacKinlay 1990, *RFS* 3(2) 175-205 | PARTNER: cross-security lead-lag from nonsynchronous prices; the catalogue's first PARTNER date, 1990-04-30 |
+| A | Hou 2007, *RFS* 20(4) 1113-1138 | PARTNER: lead-lag runs from large to small within industries; replicates the effect |
+| A | Llorente, Michaely, Saar & Wang 2002, *RFS* 15(4) 1005-1047 | VOLUME: volume decides continuation or reversal; the catalogue's VOLUME date |
+| A | McLean & Pontiff 2016, *J. Finance* 71(1) | why the date matters: 58% lower returns post-publication |
+| A | Jensen, Kelly & Pedersen 2023, *J. Finance* 78(5) | **the other way**: most published factors DO replicate, so "published" is not "dead" — a PUBLISHED lead is routed to the known tiers, never discarded |
+| E | Bianchi, Babiak & Dickerson 2022, *J. Banking & Finance* 142, 106547 | VOLUME in crypto: peer-reviewed, a single study, not yet replicated; it dates the effect in crypto and the entry stands on Llorente et al. |
+| E | Guo, Sang, Tu & Wang 2024, *J. Economic Dynamics & Control* 163 | cross-coin lead-lag: single study; not on the catalogue |
+
+**Agreement:** the three legs agree. The graded literature (A) names both catalogue effects decades before our
+data; our own stores (`artifacts/mc_uu_none_path_real.json`, measured: 8 of 10 real leads filed as new shapes were
+these effects) show the finder rediscovering them; the simulation (`scripts/mc_uu_improvements.py`, 16 planted
+worlds) shows the confirmed check removing most of the rediscovery at a small cost in novel recall. Where they
+disagree is VOL: the literature for it reached only B, and the simulation showed it costing recall, so it stays off.

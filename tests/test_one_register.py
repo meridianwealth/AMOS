@@ -592,7 +592,16 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: HEAD's CL_DISPOSITION and 56 with the "237" and "240" dispositions. On
 #: disk the same read gives 61 and 59: three faults other sessions logged
 #: and have not banked, theirs to bank.
-UNFOLDED_CL_BASELINE = 56   # LOWERED 2026-10-14 by F58's second fold (-2, +1 CL-253), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 56~~   # LOWERED 2026-10-14 by F58's second fold (-2, +1 CL-253), measured on HEAD+mine
+#: LOWERED 2026-10-14 by F08's fold (CL-219, CL-249; session prod-49, addendum 708)
+#: by its own two folds, and RAISED by CL-254, which the same fold logged
+#: through the door (+1, OPEN in F04, a ruling): net -1. MEASURED with
+#: `build_index()` and this file's own filter on a copy of the vault's HEAD
+#: registers plus this fold's register lines (L64, two Status cells, the
+#: CL-254 row): 247 active CL issuances, 57 without a disposition
+#: under the base's CL_DISPOSITION and 55 with the "219" and "249"
+#: dispositions. Built on the committed file, never the shared working copy.
+UNFOLDED_CL_BASELINE = 55   # LOWERED 2026-10-14 by F08's fold (-2, +1 CL-254), measured on HEAD+mine
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
@@ -1278,6 +1287,8 @@ FOLDED_CL_IDS = frozenset({
     "35",     # L62 CR-BREADTH-AND-THEME — R2's two conjuncts measured; every hunted family dated in the admission register (F13)
     "98",     # L62 CR-BREADTH-AND-THEME — F04's variant cap named to the protocol lens, P6.2 reached (F13)
     "220",    # L62 CR-BREADTH-AND-THEME — a constant stream is excluded from every breadth figure and named (F13)
+    "219",    # L64 CR-CROSS-RULE-AND-PUBLISHED — KC4's bar counts every rule the plan admits on the instrument (F08)
+    "249",    # L64 CR-CROSS-RULE-AND-PUBLISHED — the UU finder files a published effect PUBLISHED, dated (F08)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
