@@ -618,6 +618,13 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: issuances, 55 without a disposition under HEAD 367b9c4's CL_DISPOSITION and
 #: 54 with "225" - the -1 and the +1 cancel.
 UNFOLDED_CL_BASELINE = 54   # LOWERED 2026-10-14 by F73 (+4 logged, -5 folded), measured on HEAD+mine
+#: F77 / CL-248 (session prod-f77, addendum 712, L65 CR-BREADTH-RECORD-SCHEDULED)
+#: MEASURED, not reasoned: the vault at 3a92c34 plus this fold's L65, CL-248's
+#: Status cell and CL-259 (logged through the door by this fold, OPEN in F13),
+#: HEAD c6f6fcb's dispositions plus "248", with `build_index()` and this file's
+#: `_cl` filter, twice, identical: **253 active, 199 disposed, 54 without**
+#: (max id 260); without the "248" disposition 55. This fold's -1 and CL-259's
+#: +1 cancel, so the literal above is LEFT ALONE.
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
@@ -1311,6 +1318,7 @@ FOLDED_CL_IDS = frozenset({
     "251",    # L63 CR-KILL-SWITCH-READING — the watcher, the alert rule and c46 read the switch through the bot's reader (F73)
     "252",    # L63 CR-KILL-SWITCH-READING — a non-object body or a non-boolean enabled reads CORRUPTED (F73)
     "260",    # L63 CR-KILL-SWITCH-READING — a monitor fire pages by its condition, never "unnamed" (F73)
+    "248",    # L65 CR-BREADTH-RECORD-SCHEDULED — R5's yearly record taken by the nightly on the first night due, anchored, write-once, point in time (F77, addendum 712)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

@@ -895,6 +895,32 @@ CHANGES: Tuple[Registered, ...] = (
                                     "the working tree it was shaped on - shadow "
                                     "until a loss after the cut is named"),
         can_shadow=True),
+    Registered(
+        _c("F77", "R5's yearly breadth record, taken and watched",
+           "CL-248: R5 (addendum 533, ratified 2026-10-03) rules the effective "
+           "rank 'measured yearly', and nothing ran the record, knew when it "
+           "was due, or would say when it was a year old",
+           "HC.breadth.record: the period open on run_on (anchored to the first "
+           "record), the take's outcome on the night it is due, and the newest "
+           "record's never-fall and commit state; RED one day past due"),
+        ("HC.breadth.record",), (), 25,
+        (True, "on the live estate of 2026-10-14: NOT_DUE, period 0 recorded "
+               "2026-10-13, next due 2027-10-13; the first record reproduces "
+               "exactly when cut before its date and not otherwise"),
+        (True, "tests/test_f77_breadth_schedule.py: an estate copy, a past run "
+               "day, a not-due night and a recorded period all stay quiet; a "
+               "taken record reads GREEN"),
+        (True, "one receipt a night; RED only when a period has stood unrecorded "
+               "past the grace, which the take itself closes on its first night"),
+        adjacent_by_hand=(True, "scripts/mc_f77_breadth_schedule.py: 1,740 periods "
+                                "per world model on seeds 11, 7 and 20261014 - no "
+                                "missed period, no double, every broken period RED "
+                                "inside its bound, zero false RED measured; seven "
+                                "plants RED on their invariant"),
+        prospective_by_hand=(False, "no period has opened since the build: the "
+                                    "first is 2027-10-13 - shadow until a real "
+                                    "due night is judged"),
+        can_shadow=True),
 )
 
 

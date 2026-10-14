@@ -628,6 +628,9 @@ FAULT_CLASS: Dict[str, str] = {
     # T2 fidelity reading written per status row, read by no nightly line,
     # alert or venue-fill caller
     "CL-258": "K07",
+    # STALE-INPUT: the breadth reference reader prefers a one-off adjusted
+    # file that stopped 2026-09-02 (AMD, BTC)
+    "CL-259": "K04",
     # measured: the cap's price in power is a statistical property of a rule,
     # not a defect in a record
     "CL-254": "K00:measured",

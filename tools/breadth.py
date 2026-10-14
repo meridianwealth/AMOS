@@ -5,6 +5,10 @@
     py -3.14 tools/breadth.py admit FAMILY             # R2's two conjuncts for one family
     py -3.14 tools/breadth.py record --as-of 2026-10-13 [--write]
                                                        # R5's yearly record + never-fall
+    py -3.14 tools/breadth.py record --as-of D --write --scheduled
+                                                       # the nightly's take (F77): only when due
+    py -3.14 tools/breadth.py record --as-of D --write --off-schedule
+                                                       # an extra record, never a baseline
 
 `record` measures the book the loop actually HUNTS — the `EFFECTS` families the
 theme plan lets run — on CL-18's five reference series at the ruled 3,300 bars,
@@ -19,6 +23,36 @@ never the clock.
 LIMITS, STATED: a family that is not price-computable on a reference series
 (the F04 families read auxiliary feeds or rank a cross-section) is listed as
 UNMEASURED there, never dropped silently.
+
+F77 / CL-248 (2026-10-14) — the record is now taken ON SCHEDULE by the nightly
+(`adaptive_apex/health/breadth_schedule.py`, the one definition of "due":
+yearly, anchored to the first record), and four things it lacked:
+
+  * POINT IN TIME. A record reads only bars dated BEFORE its `as_of`, and says
+    where each series ended (`data_through`). Measured 2026-10-14: the first
+    record, taken at 12:17 on 2026-10-13, did NOT reproduce a day later on
+    three of five series (EURUSD effective rank 4.0588 against 4.0587, XAUUSD
+    3.8302 against 3.8282), because a 2026-10-13 bar landed in the cache after
+    it was taken; cut strictly before its date, the re-run reproduces it
+    EXACTLY on all five. The record's own day is not yet a settled vintage
+    (Croushore & Stark, J. Econometrics 2001: a result depends on the data
+    vintage it was computed on).
+  * WRITE-ONCE, EXCLUSIVELY, NEVER BACKWARDS. Created with an exclusive open,
+    so a manual run and the nightly on one day make one record; refused when a
+    record dated after `as_of` exists.
+  * DUE OR SAID SO. `--write` refuses a record when none is due; `--off-schedule`
+    writes one anyway, marked `scheduled: false`. An off-schedule record is
+    NEVER the next record's `previous`: never-fall compares scheduled records
+    only, a year apart. Measured in `scripts/mc_f77_breadth_schedule.py`: with
+    a record a month as the baseline, a decline of 0.30 a year — three times
+    R5's 0.10 floor — reads FALL on a small share of comparisons, because each
+    step sits inside the floor.
+  * MISSED PERIODS. A record taken after a period passed with none names the
+    lapsed periods (`missed_periods`).
+  * STALE SERIES. Every record names the reference series that end more than
+    STALE_DAYS before it (`stale_series`), and a SCHEDULED take refuses to
+    write when any does — the nightly then reads ERROR, then RED, naming them.
+    Which file the reader prefers is R-A1's and F24's, not this tool's.
 """
 from __future__ import annotations
 
@@ -76,12 +110,19 @@ def _scope_bound():
     return frozenset(fs.F04_FAMILIES)
 
 
-def _reference_streams(families):
+def _reference_streams(families, before=None, through=None):
+    """Each reference series' streams. `before`: keep only bars dated strictly
+    before this ISO date (a record's point in time); `through`, when a dict,
+    receives each series' last kept bar date."""
     import scripts.run_specifications as rs
     from scripts.mc_family_collinearity import _cached_series, CL18_STEMS
     out = {}
     for label, stem in sorted(CL18_STEMS.items()):
         series = _cached_series(stem, os.path.join(REPO, "data", "cache"))
+        if before is not None:
+            series = [r for r in series if str(r[0])[:10] < before]
+        if through is not None:
+            through[label] = str(series[-1][0])[:10] if series else None
         st, unmeasured = {}, {}
         for f in families:
             if f in _scope_bound():
@@ -126,16 +167,22 @@ def cmd_admit(a) -> int:
 
 
 def _newest_before(as_of):
+    """The newest SCHEDULED record dated before `as_of` — the never-fall
+    baseline. An off-schedule record (`scheduled: false`) is never one: a
+    baseline a month old turns a yearly decline into steps inside the floor
+    (F77). A record without the field predates it and was scheduled (the
+    first record, 2026-10-13)."""
     try:
         names = sorted(n for n in os.listdir(RECORD_DIR)
                        if n.startswith("breadth_") and n.endswith(".json"))
     except OSError:
         return None
-    prior = [n for n in names if n[8:18] < as_of]
-    if not prior:
-        return None
-    with open(os.path.join(RECORD_DIR, prior[-1]), encoding="utf-8") as fh:
-        return json.load(fh)
+    for n in reversed([n for n in names if n[8:18] < as_of]):
+        with open(os.path.join(RECORD_DIR, n), encoding="utf-8") as fh:
+            rec = json.load(fh)
+        if rec.get("scheduled", True):
+            return rec
+    return None
 
 
 #: The families the loop hunted before R3's cap was read (F04, 2026-10-13):
@@ -152,8 +199,9 @@ def measure_record(as_of: str, previous=None, draws: int = ba.BOOT_DRAWS) -> dic
     hunted = _hunted_book()
     prev_members = list((previous or {}).get("membership") or [])
     base = prev_members or list(PRE_CAP)
-    rows, acts = {}, []
-    for label, (st, um) in _reference_streams(sorted(set(hunted) | set(base))).items():
+    rows, acts, through = {}, [], {}
+    for label, (st, um) in _reference_streams(sorted(set(hunted) | set(base)),
+                                              before=as_of, through=through).items():
         prep = ba.prepare(st)
         now = [f for f in hunted if f in prep.streams]
         boot = ba.paired(prep.streams, now, now, ba.effective_rank, seed=SEED, draws=draws)
@@ -193,10 +241,13 @@ def measure_record(as_of: str, previous=None, draws: int = ba.BOOT_DRAWS) -> dic
                 if not cap & set(c)]
         rows[label] = row
     falls = sum(1 for s in acts if s == ba.FALL)
-    return {"as_of": as_of, "version": "breadth-record-1",
+    return {"as_of": as_of, "version": "breadth-record-2",
             "statistic": "effective rank: exp-entropy of correlation eigenvalue "
                          "shares (addendum 533 R2/R5)",
             "window": ba.RULED_WINDOW, "cost": 0.0,
+            "point_in_time": "bars dated strictly before as_of (F77: the record's "
+                             "own day is a provisional vintage)",
+            "data_through": through,
             "membership": hunted,
             "previous": (previous or {}).get("as_of"),
             "baseline": (None if previous else
@@ -213,27 +264,73 @@ def measure_record(as_of: str, previous=None, draws: int = ba.BOOT_DRAWS) -> dic
             "rows": rows}
 
 
+#: A reference series whose last bar is more than this many days before the
+#: record's date is STALE (chosen a priori: covers weekends and holiday runs
+#: on the equity series; FX and crypto trade daily). Found 2026-10-14: the
+#: first record read AMD and BTC through 2026-09-01 / 09-02, because the
+#: reader prefers each series' one-off adjusted file, which stopped there.
+STALE_DAYS = 7
+
+
+def _stale(through, as_of):
+    day = _dt.date.fromisoformat(as_of)
+    return {k: v for k, v in through.items()
+            if v is None or (day - _dt.date.fromisoformat(v)).days > STALE_DAYS}
+
+
+def _schedule(as_of):
+    from adaptive_apex.health import breadth_schedule as bs
+    return bs, bs.status(bs.record_dates(REPO), as_of)
+
+
 def cmd_record(a) -> int:
+    bs, st = _schedule(a.as_of)
+    due = st.state in (bs.DUE, bs.NO_RECORD)
+    if a.scheduled and not due:
+        print(f"NOT DUE: {st.state} on {a.as_of}; next due {st.next_due}")
+        return 3
+    if a.write and st.state == bs.BACKDATED:
+        print(f"REFUSED: a record dated {st.newest} exists after {a.as_of}; a record's date "
+              f"never goes backwards")
+        return 1
+    if a.write and not due and not a.off_schedule:
+        print(f"REFUSED: no record is due on {a.as_of} (period {st.period} is recorded; next due "
+              f"{st.next_due}); pass --off-schedule for an extra record that is never a baseline")
+        return 1
     prev = _newest_before(a.as_of)
-    due = prev is None or (
-        _dt.date.fromisoformat(a.as_of) - _dt.date.fromisoformat(prev["as_of"])).days >= 365
     rec = measure_record(a.as_of, prev)
+    stale = _stale(rec.get("data_through") or {}, a.as_of)
+    rec["stale_series"] = stale
+    if a.scheduled and stale:
+        print("REFUSED STALE: a yearly record on a frozen series measures last year again - "
+              + "; ".join(f"{k} ends {v}" for k, v in sorted(stale.items()))
+              + f" (more than {STALE_DAYS} days before {a.as_of}); refresh the cache")
+        return 4
     rec["due"] = due
-    print(json.dumps({k: v for k, v in rec.items() if k != "rows"}, indent=1))
-    for label, row in rec["rows"].items():
-        nf = row.get("never_fall", {}).get("state", "-")
-        print(f"  {label:7s} ER {row['effective_rank']:.3f} (sd {row['effective_rank_sd']}) "
-              f"representative {row['representative_rank']:.3f} "
-              f"clusters {len(row['clusters'])} never-fall {nf}")
+    rec["scheduled"] = due
+    rec["schedule"] = {k: v for k, v in st.as_dict().items()
+                       if k in ("anchor", "period", "period_opens", "missed_periods")}
+    rec["schedule"]["version"] = bs.SCHEDULE_VERSION
+    rec["missed_periods"] = list(st.missed_periods)
+    rec["taken_by"] = "nightly (breadth_schedule)" if a.scheduled else "by hand"
+    if not a.scheduled:
+        print(json.dumps({k: v for k, v in rec.items() if k != "rows"}, indent=1))
+        for label, row in rec["rows"].items():
+            nf = row.get("never_fall", {}).get("state", "-")
+            print(f"  {label:7s} ER {row['effective_rank']:.3f} (sd {row['effective_rank_sd']}) "
+                  f"representative {row['representative_rank']:.3f} "
+                  f"clusters {len(row['clusters'])} never-fall {nf}")
     if a.write:
         os.makedirs(RECORD_DIR, exist_ok=True)
         path = os.path.join(RECORD_DIR, f"breadth_{a.as_of}.json")
-        if os.path.exists(path):
+        try:
+            with open(path, "x", encoding="utf-8") as fh:     # exclusive: write-once
+                json.dump(rec, fh, indent=1)
+        except FileExistsError:
             print(f"REFUSED: {path} exists; a record is write-once")
             return 1
-        with open(path, "w", encoding="utf-8") as fh:
-            json.dump(rec, fh, indent=1)
-        print(f"wrote {path}")
+        print(f"TAKEN {os.path.relpath(path, REPO)} period {st.period} never-fall "
+              f"{rec.get('never_fall') or 'first record'}")
     return 0
 
 
@@ -247,6 +344,10 @@ def main() -> int:
     p = sub.add_parser("record")
     p.add_argument("--as-of", required=True)
     p.add_argument("--write", action="store_true")
+    p.add_argument("--scheduled", action="store_true",
+                   help="the nightly's take: measure and write only when due")
+    p.add_argument("--off-schedule", action="store_true",
+                   help="write a record when none is due; it is never a baseline")
     a = ap.parse_args()
     return {"coverage": cmd_coverage, "check": cmd_check, "admit": cmd_admit,
             "record": cmd_record}[a.cmd](a)

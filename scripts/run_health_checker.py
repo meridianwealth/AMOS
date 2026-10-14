@@ -582,6 +582,19 @@ def main() -> int:
     receipts.append(artifact_records_receipt(
         run_on, ".", shadow="HC.arch.artifact_records" in in_shadow)[0])
 
+    # 6z. F77 / CL-248 (2026-10-14): R5's yearly breadth record (addendum 533,
+    # ratified 2026-10-03: "measured yearly ... may never fall") had no
+    # scheduler. Due ANCHORED to the first record; on the first night a period
+    # is open and unrecorded the record is TAKEN (the tool in a subprocess,
+    # ~22 s once a year), write-once and point in time; RED past the grace.
+    # The take runs in shadow too - only the colour is capped (H68). An estate
+    # copy never takes it.
+    from adaptive_apex.health.breadth_schedule import breadth_record_receipt
+    from adaptive_apex.governance import live_stores as _LS77
+    receipts.append(breadth_record_receipt(
+        run_on, ".", live=_LS77.is_live_tree("."),
+        shadow="HC.breadth.record" in in_shadow)[0])
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

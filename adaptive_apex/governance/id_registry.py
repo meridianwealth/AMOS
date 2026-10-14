@@ -1440,6 +1440,12 @@ CL_DISPOSITION: dict = {
     # logged by the same fold, stays OPEN in F04 (a ruling).
     "219": "CR-CROSS-RULE-AND-PUBLISHED",
     "249": "CR-CROSS-RULE-AND-PUBLISHED",
+    # F77 (L65 CR-BREADTH-RECORD-SCHEDULED, session prod-f77, addendum 712,
+    # 2026-10-14). CL-248 - R5's yearly breadth record is taken by the
+    # nightly on the first night a period is open, anchored to the first
+    # record, write-once and point in time (`health/breadth_schedule.py`).
+    # CL-259, logged by this fold, stays OPEN in F13.
+    "248": "CR-BREADTH-RECORD-SCHEDULED",
 }
 
 
