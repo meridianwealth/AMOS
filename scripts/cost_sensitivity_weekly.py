@@ -147,9 +147,15 @@ def run_once(*, run_on: str, budget_s: float, workers: int, dry_run: bool,
             s = rj(float(cost), f"{run_on}/rt{int(cost)}", per_point, run_on, workers,
                    sample_seed)
             isolations.append(s.get("isolation"))
+            # CL-232 (F66 second fold): the re-judge publishes its record
+            # whole or leaves an EARLIER run's whole. The judged leg below
+            # reads the record folder, so a point whose record was not this
+            # run's says so here, instead of this run's counts sitting beside
+            # an earlier run's rows.
             sample["points"].append({"cost_rt_bps": cost, "judged": s["tally"].get("judged"),
                                      "final_pass": s["tally"].get("final_pass"),
-                                     "elapsed_s": s.get("elapsed_s")})
+                                     "elapsed_s": s.get("elapsed_s"),
+                                     "record": (s.get("record") or {}).get("status")})
     judged = cs.read_judged_artifacts(REPO, run_on=run_on)
     sha_after = cs.sha256_of(POOL)
     if isolations:
@@ -171,9 +177,14 @@ def run_once(*, run_on: str, budget_s: float, workers: int, dry_run: bool,
                            reference_pass_rate=ref_rate, reference_basis=ref_basis,
                            pool_witness=witness)
     summary["registry_basis"] = reg["basis"]
-    out_dir = REPO / "artifacts" / "counterfactual" / run_on
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    # CL-232 (F66 second fold, 2026-10-14): the dated summary is a RECORD in
+    # the same append-only folder. It was written in place on every run, so
+    # a second run of one day (a restart, a retry) rewrote a committed one.
+    # A differing run now goes to scratch and the first record stands; the
+    # latest copy below is the live store and is still replaced.
+    from adaptive_apex.governance import gate_report
+    gate_report.write_record(json.dumps(summary, indent=1),
+                             REPO / "artifacts" / "counterfactual" / run_on / "summary.json")
     LATEST.parent.mkdir(parents=True, exist_ok=True)
     LATEST.write_text(json.dumps(summary, indent=1), encoding="utf-8")
     return summary

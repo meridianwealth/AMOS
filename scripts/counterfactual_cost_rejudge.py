@@ -23,7 +23,9 @@ Determinism: cached bars only (refresh=False), the loop's own seeds.
 Parallel: one process per worker, each with its OWN scratch pool (the
 trial registry is append-only per file); rows are gathered by the
 parent. Outputs: artifacts/counterfactual/<tag>/rows.jsonl and
-summary.json.
+summary.json, published TOGETHER at the end and never over an earlier run's
+(`gate_report.write_record_set`); the working files stay in the scratch run
+`counterfactual/<tag>` outside the repository (CL-232, F66 second fold).
 
 Usage:
   python scripts/counterfactual_cost_rejudge.py --cost-rt-bps 33 --tag rt33 --workers 32
@@ -298,14 +300,49 @@ def rejudge(cost_rt_bps: float, tag: str, limit, run_on: str, workers: int,
     its alphabetical head — a weekly budget that always re-judged the
     same first N instruments would measure those instruments, not the
     cost. The seed rides on the summary. Without a seed the head is
-    taken, as before (the recorded rt33_full run's behaviour)."""
+    taken, as before (the recorded rt33_full run's behaviour).
+
+    CL-232 (F66 second fold, 2026-10-14): the run's WORKING files - each
+    worker's scratch pool, its isolation proof, the loop paths the sandbox
+    redirects, the rows as they stream - live in a scratch directory outside
+    the repository (`gate_report.ScratchRun`), emptied on entry under an OS
+    lock, so a second live run of this tag refuses rather than clearing the
+    first one's proofs. They used to live in the record folder and the last
+    run's were unlinked at each start, so a committed folder read as record
+    deletions. The RECORD - rows and summary - is published once, at the
+    end, by `gate_report.write_record_set`; the summary's `record` key says
+    whether it was published, completed, or left to an earlier record."""
+    from adaptive_apex.governance import gate_report
+    with gate_report.ScratchRun(f"counterfactual/{tag}") as work:
+        return _rejudge_in(work, cost_rt_bps, tag, limit, run_on, workers, sample_seed)
+
+
+def scratch_commitment(work, name: str, rows_text: str) -> dict:
+    """What the record says about the working files it does not keep: the
+    scratch run's name, the proof count, the pools' lines hashed as a SORTED
+    multiset (so the figure depends on what the workers wrote, not on which
+    pid wrote it or in what order), and the record's own rows hashed, so
+    two runs whose rows differ can never write equal summaries. Sandve et
+    al. (A, PLoS Comput Biol 2013, Rule 5) would keep the intermediates; the
+    history here is that keeping them in the record folder destroyed them,
+    so they are kept in scratch and the record commits to them."""
+    import hashlib
+    work = pathlib.Path(work)
+    lines = []
+    for p in sorted(work.rglob("scratch_pool*.jsonl")):
+        lines.extend(l for l in p.read_bytes().splitlines() if l.strip())
+    return {"scratch_run": name, "pool_lines": len(lines),
+            "pool_lines_sorted_sha256": hashlib.sha256(b"\n".join(sorted(lines))).hexdigest(),
+            "proofs": len(list(work.rglob("isolation_*.json"))),
+            "rows_sha256": hashlib.sha256(rows_text.replace("\r\n", "\n").encode("utf-8")).hexdigest()}
+
+
+def _rejudge_in(out_dir, cost_rt_bps, tag, limit, run_on, workers, sample_seed) -> dict:
+    """`rejudge`'s body, working in the scratch directory `out_dir`."""
     import loop_background as lb
-    out_dir = REPO / "artifacts" / "counterfactual" / tag
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for old in out_dir.glob("scratch_pool*.jsonl"):
-        old.unlink()
-    for old in out_dir.glob("isolation_*.json"):          # CL-88: last run's proofs
-        old.unlink()
+    from adaptive_apex.governance import gate_report
+    out_dir = pathlib.Path(out_dir)
+    record_dir = REPO / "artifacts" / "counterfactual" / tag
     cells = candidate_cells(cost_rt_bps, lb.EFFECTS)
     population = len(cells)
     if limit:
@@ -348,7 +385,17 @@ def rejudge(cost_rt_bps: float, tag: str, limit, run_on: str, workers: int,
                             else "alphabetical head" if limit else "full population")}
     from adaptive_apex.research import pool_witness as pw
     summary["isolation"] = pw.combine_proofs(pw.read_proofs(out_dir))
-    (out_dir / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    rows_text = (out_dir / "rows.jsonl").read_text(encoding="utf-8")
+    summary["scratch"] = scratch_commitment(out_dir, f"counterfactual/{tag}", rows_text)
+    text = json.dumps(summary, indent=1)
+    (out_dir / "summary.json").write_text(text, encoding="utf-8")
+    # The rows and the summary are ONE record: published together, or left
+    # whole to an earlier run's record with this run in scratch. Never one
+    # run's rows beside another's summary, never rows without the summary
+    # that says they ended.
+    summary["record"] = {"dir": record_dir.relative_to(REPO).as_posix(),
+                         **gate_report.write_record_set(
+                             {"rows.jsonl": rows_text, "summary.json": text}, record_dir)}
     print(json.dumps(summary, indent=1))
     return summary
 

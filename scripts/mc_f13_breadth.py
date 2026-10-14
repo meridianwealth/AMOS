@@ -479,8 +479,8 @@ def main() -> int:
     res["digest"] = _digest(res)
     name = f"result_seed{seed}" + (f".planted-{a.plant}" if a.plant else "") + (
         ".quick" if a.quick else "") + ".json"
-    with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh:
-        json.dump(res, fh, indent=1, default=str)
+    from adaptive_apex.governance import gate_report  # F66 second fold (CL-232/CL-235): a re-run never replaces the record
+    gate_report.write_record(json.dumps(res, indent=1, default=str), os.path.join(OUT, name))
     for k in ("I1", "I2", "I4", "I5", "I6", "I7", "I8"):
         tag = " (reported)" if k in ("I1", "I7") else ""
         print(f"{k}: {'GREEN' if res[k]['green'] else 'RED'}{tag}")

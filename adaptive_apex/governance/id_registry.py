@@ -1222,6 +1222,13 @@ CL_DISPOSITION: dict = {
     # nightly HC.arch.artifact_records reads every commit and the working
     # tree; gate_report.write_record stops a re-run replacing a record.
     "205": "CR-ARTIFACT-RECORDS",
+    # F66 second fold (2026-10-14, session prod-8a, addendum 707). CL-232 -
+    # a writer's working files live in `gate_report.ScratchRun`, outside the
+    # repository, and a record set is published whole (`write_record_set`).
+    # CL-235 - the in-place census counts write sites (`write_sites`).
+    # CL-255, logged by this fold, stays OPEN in F66.
+    "232": "CR-ARTIFACT-RECORDS",
+    "235": "CR-ARTIFACT-RECORDS",
     # F58 TRACKED-LIVE-STORES (2026-10-12, session a1, addendum 687): the
     # ruled act — 151 live stores under data/ left git at their paths, D/E
     # history on evidence/live-stores; the residual guard refuses a loop

@@ -617,7 +617,14 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: the vault at HEAD d9fa6d9 plus this fold's rows reads 252 active CL
 #: issuances, 55 without a disposition under HEAD 367b9c4's CL_DISPOSITION and
 #: 54 with "225" - the -1 and the +1 cancel.
-UNFOLDED_CL_BASELINE = 54   # LOWERED 2026-10-14 by F73 (+4 logged, -5 folded), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 54~~   # LOWERED 2026-10-14 by F73 (+4 logged, -5 folded), measured on HEAD+mine
+#: LOWERED 2026-10-14 by the F66 second fold (net -1: CL-232 and CL-235 folded
+#: onto L49 CR-ARTIFACT-RECORDS, CL-255 logged through the door and OPEN in F66;
+#: addendum 707). MEASURED on HEAD 6868339 PLUS THIS FOLD'S OWN LINES (vault
+#: dd190c9 plus the CL-255 row and two status cells, HEAD's dispositions plus
+#: "232"/"235") with `build_index()` and this file's `_cl` filter, twice,
+#: identical: **255 active, 202 disposed, 53 without** (max id 261).
+UNFOLDED_CL_BASELINE = 53   # LOWERED 2026-10-14 by the F66 second fold (net -1), measured on HEAD+mine
 #: F77 / CL-248 (session prod-f77, addendum 712, L65 CR-BREADTH-RECORD-SCHEDULED)
 #: MEASURED, not reasoned: the vault at 3a92c34 plus this fold's L65, CL-248's
 #: Status cell and CL-259 (logged through the door by this fold, OPEN in F13),
@@ -1320,6 +1327,8 @@ FOLDED_CL_IDS = frozenset({
     "252",    # L63 CR-KILL-SWITCH-READING — a non-object body or a non-boolean enabled reads CORRUPTED (F73)
     "260",    # L63 CR-KILL-SWITCH-READING — a monitor fire pages by its condition, never "unnamed" (F73)
     "248",    # L65 CR-BREADTH-RECORD-SCHEDULED — R5's yearly record taken by the nightly on the first night due, anchored, write-once, point in time (F77, addendum 712)
+    "232",    # L49 CR-ARTIFACT-RECORDS - working files in a scratch run, a record set published whole (F66 second fold)
+    "235",    # L49 CR-ARTIFACT-RECORDS - the in-place census counts write sites (F66 second fold)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

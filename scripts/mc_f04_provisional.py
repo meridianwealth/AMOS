@@ -516,10 +516,10 @@ def main(argv=None):
     print(f"VERDICT {verdict} ({sum(ok.values())} of {len(ok)} invariants; "
           f"plant={a.plant}; seed={a.seed}; digest {digest})")
     if a.write and a.plant is None:
-        with open(os.path.join(OUT, f"result_seed{a.seed}.json"), "w",
-                  encoding="utf-8") as fh:
-            json.dump({"verdict": verdict, "ok": ok, "digest": digest,
-                       "result": res}, fh, indent=1, sort_keys=True, default=str)
+        from adaptive_apex.governance import gate_report  # F66 second fold (CL-232/CL-235): a re-run never replaces the record
+        gate_report.write_record(json.dumps({"verdict": verdict, "ok": ok, "digest": digest,
+                                             "result": res}, indent=1, sort_keys=True, default=str),
+                                 os.path.join(OUT, f"result_seed{a.seed}.json"))
     return 0 if verdict == "GREEN" else 1
 
 

@@ -380,8 +380,9 @@ def main(argv=None) -> int:
                          indent=1, default=str))
     if a.full and plant is None:
         OUT.mkdir(parents=True, exist_ok=True)
-        (OUT / "result.json").write_text(json.dumps(full_res, indent=1, sort_keys=True, default=str),
-                                         encoding="utf-8")
+        from adaptive_apex.governance import gate_report  # F66 second fold (CL-232/CL-235): a re-run never replaces the record
+        gate_report.write_record(json.dumps(full_res, indent=1, sort_keys=True, default=str),
+                                 OUT / "result.json")
     green = all(verdicts.values())
     ran = ", ".join(f"{k} {'ok' if v else 'FAIL'}" for k, v in sorted(verdicts.items()))
     tag = f"PLANTED {plant} " if plant else ""

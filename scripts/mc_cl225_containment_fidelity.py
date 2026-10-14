@@ -457,11 +457,12 @@ def main() -> int:
     for k, v in {**out["twins"], **out["plants"]}.items():
         print(f"  {k}: {v}")
     text = json.dumps(out, indent=1, sort_keys=True, default=str)
-    if a.out:
-        Path(a.out).write_text(text, encoding="utf-8")
-    else:
-        from adaptive_apex.governance.gate_report import write_record
-        write_record(text, ARTIFACT)
+    # F66 second fold (CL-235, with prod-7a's agreement): an explicit --out goes
+    # through write_record too, so one under artifacts/ can never replace a
+    # record; resolved from the cwd first, as Path(a.out) was, and written
+    # plainly anywhere outside the artifacts folder, exactly as before.
+    from adaptive_apex.governance.gate_report import write_record
+    write_record(text, Path(a.out).resolve() if a.out else ARTIFACT)
     return 0 if green else 1
 
 

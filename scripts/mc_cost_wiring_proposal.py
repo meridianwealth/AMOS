@@ -330,8 +330,11 @@ def part_rejudge(workers: int):
             if c is not None:
                 tasks.append({**base, "label": f"real_{int(W)}", "cost_rt_bps": c})
         meta.append(m)
-    scratch = OUT / "sandbox"
-    scratch.mkdir(parents=True, exist_ok=True)
+    # CL-232 (F66 second fold, 2026-10-14): the sandbox is WORKING files, so it lives
+    # outside the repository; under the record folder a commit swept it and the next
+    # run's unlink read as record deletions.
+    from adaptive_apex.governance import gate_report
+    scratch = gate_report.ScratchRun("cost_wiring_2026-10-08/sandbox").start()
     rows = []
     with Pool(workers, initializer=_init_worker, initargs=(str(scratch),)) as pool:
         for r in pool.imap(_task, tasks, chunksize=1):

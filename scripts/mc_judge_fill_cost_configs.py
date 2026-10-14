@@ -559,10 +559,11 @@ def tabulate(rows, forced=False):
 
 def run_judge(args):
     OUT.mkdir(parents=True, exist_ok=True)
-    scratch = OUT / "scratch"
-    scratch.mkdir(exist_ok=True)
-    for old in list(scratch.glob("scratch_pool*.jsonl")) + list(scratch.glob("isolation_*.json")):
-        old.unlink()
+    # CL-232 (F66 second fold, 2026-10-14): the sandbox is WORKING files, so it lives
+    # outside the repository; under the record folder a commit swept it and the next
+    # run's unlink read as record deletions.
+    from adaptive_apex.governance import gate_report
+    scratch = gate_report.ScratchRun("data_requirements_2026-10-08/judge_configs/scratch").start()
     cells, strata, passing = build_sample(args.per_stratum, args.seed)
     if args.limit:
         cells = cells[:args.limit]
@@ -701,10 +702,11 @@ def run_ema_judge(args):
     `_ema` cache is instrumented: an ID COLLISION is a call whose key is
     already cached from a list with a different first bar; a STALE return is
     a value that differs from a cache-free recomputation."""
-    scratch = OUT / "scratch_ema"
-    scratch.mkdir(parents=True, exist_ok=True)
-    for old in list(scratch.glob("scratch_pool*.jsonl")) + list(scratch.glob("isolation_*.json")):
-        old.unlink()
+    # CL-232 (F66 second fold, 2026-10-14): the sandbox is WORKING files, so it lives
+    # outside the repository; under the record folder a commit swept it and the next
+    # run's unlink read as record deletions.
+    from adaptive_apex.governance import gate_report
+    scratch = gate_report.ScratchRun("data_requirements_2026-10-08/judge_configs/scratch_ema").start()
     _init(str(scratch), args.recorded_on)
     rs = _W["rs"]
     real = rs._ema

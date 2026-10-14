@@ -426,11 +426,10 @@ def main() -> int:
     for m in MODELS:
         first[m].pop("nights", None)
     text = json.dumps(first, indent=1, default=str)
-    if a.out == OUT:
-        gate_report.write_record(text, a.out)
-    else:
-        with open(a.out, "w", encoding="utf-8") as fh:
-            fh.write(text)
+    # F66 second fold (CL-235, with prod-f77's agreement): every --out goes through
+    # write_record, so one under artifacts/ can never replace a record; resolved
+    # from the cwd as open() did, and written plainly outside the artifacts folder.
+    gate_report.write_record(text, os.path.abspath(a.out))
     print(first["verdict"])
     print(json.dumps({k: first[k] for k in ("grace_sweep", "grace_pick", "invariants", "plants_red")},
                      indent=1, default=str))

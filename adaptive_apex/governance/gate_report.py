@@ -69,10 +69,8 @@ def write_report(report: Any, name: str,
         out.resolve().relative_to(ARTIFACTS.resolve())
     except ValueError:
         raise ValueError(f"a record goes under artifacts/, not {record}") from None
-    out.parent.mkdir(parents=True, exist_ok=True)
     try:
-        with open(out, "x", encoding="utf-8") as fh:
-            fh.write(text)
+        _publish(text, out)                      # whole or absent (CL-232)
     except FileExistsError:
         raise RecordExists(f"{out} exists and is a record: a new run takes a "
                            "new name (CL-204)") from None
@@ -89,6 +87,125 @@ def write_report(report: Any, name: str,
 
 def _norm(b: bytes) -> bytes:
     return b.replace(b"\r\n", b"\n")
+
+
+# ---------------------------------------------------------------------------
+# F66 second fold / CL-232 (2026-10-14): a record appears WHOLE or not at all,
+# and a writer never deletes a path it did not create in the same call.
+# Research note `research/R-F66b-scratch-and-sites.md` §3-§4.
+# ---------------------------------------------------------------------------
+
+#: The rename retry for a record FOLDER. Renaming a directory that "contains
+#: open files ... MUST be failed with STATUS_ACCESS_DENIED" (A, MS-FSA
+#: 2.1.5.15.11), and on this machine a plain reader inside the folder made 7
+#: of 300 renames fail that way (D, research note §1). The first seven delays
+#: are `adaptive_apex/runtime/durable_replace.py`'s own (Git's schedule, B);
+#: the four further doublings, to about 5 s in all, are chosen a priori: the
+#: rename ends a run of minutes to hours, and an on-access scan of a large
+#: rows file holds its handle far longer than a 2 ms reader.
+FOLDER_RENAME_DELAYS_S = (0.0, 0.001, 0.010, 0.020, 0.040, 0.080, 0.160,
+                          0.320, 0.640, 1.280, 2.560)
+
+
+def _own_temp(parent: pathlib.Path, stem: str, directory: bool) -> pathlib.Path:
+    """Create, EXCLUSIVELY, a sibling temporary `.<stem>.<pid>-<k>.partial`
+    and return it. The counter is taken past any name that already exists,
+    so debris a killed run left (a real kill skips every `finally`) is never
+    reused and never deleted — before this, a later run that happened to
+    draw the same pid would clear it, and if a sweep had committed it that
+    was a record deletion."""
+    import itertools
+    parent.mkdir(parents=True, exist_ok=True)
+    for k in itertools.count():
+        p = parent / f".{stem}.{os.getpid()}-{k}.partial"
+        try:
+            if directory:
+                p.mkdir()
+            else:
+                os.close(os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+            return p
+        except FileExistsError:
+            continue
+    raise AssertionError("unreachable")
+
+
+def _remove_own(path: pathlib.Path) -> None:
+    """Remove a temporary THIS call created; a sharing refusal is retried on
+    `durable_replace`'s schedule and then left in place (named on stderr) —
+    debris is harmless, a deletion of something else is not."""
+    import shutil
+    import sys
+    import time
+    from adaptive_apex.runtime.durable_replace import RETRY_DELAYS_S, is_sharing_refusal
+    for d in RETRY_DELAYS_S:
+        time.sleep(d)
+        try:
+            if path.is_dir():
+                shutil.rmtree(path)
+            elif path.exists():
+                path.unlink()
+            return
+        except OSError as e:
+            if not is_sharing_refusal(e):
+                break
+    print(f"[gate_report] could not remove this run's temporary {path}; it is "
+          "debris, not a record (CL-232)", file=sys.stderr)
+
+
+def _write_whole(path: pathlib.Path, text: str) -> None:
+    with open(path, "w", encoding="utf-8") as fh:   # our own exclusive temp
+        fh.write(text)
+        fh.flush()
+        os.fsync(fh.fileno())
+
+
+def _publish(text: str, out: pathlib.Path) -> None:
+    """Create the record `out` holding `text` WHOLE or not at all, and never
+    over an existing file (raises FileExistsError).
+
+    `open(out, "x")` refused an existing record but then wrote in place, and
+    file writes are "split at block-granularity" (A, Pillai et al., OSDI 2014
+    §3.2): a run killed mid-write left a TORN record that exists, which every
+    later `write_record` keeps while sending the whole run to scratch. Here the
+    text goes to an exclusive sibling temporary, is flushed and synced, and is
+    LINKED to `out` — "rename() and link() are seemingly atomic on all file
+    systems that use techniques like journaling or copy-on-write" (same, §2.2.1)
+    — and link, unlike a POSIX rename, refuses an existing target, so the
+    no-replace rule holds on both platforms. Noble (A, PLoS Comput Biol 2009):
+    a temporary name "prevents partial results from being mistaken for full
+    results". Where the file system cannot link, the exclusive create it
+    replaced is the fallback, which is never worse than before."""
+    import time
+    from adaptive_apex.runtime.durable_replace import RETRY_DELAYS_S, is_sharing_refusal
+    tmp = _own_temp(out.parent, out.name, directory=False)
+    try:
+        _write_whole(tmp, text)
+        for i, d in enumerate(RETRY_DELAYS_S):
+            time.sleep(d)
+            try:
+                os.link(tmp, out)
+                return
+            except FileExistsError:
+                raise
+            except OSError as e:
+                if _link_unsupported(e):
+                    with open(out, "x", encoding="utf-8") as fh:   # the old route
+                        fh.write(text)
+                    return
+                if not is_sharing_refusal(e) or i == len(RETRY_DELAYS_S) - 1:
+                    raise
+    finally:
+        _remove_own(tmp)
+
+
+def _link_unsupported(e: OSError) -> bool:
+    """The file system has no hard links (FAT, some network shares): POSIX
+    EPERM / ENOSYS / EOPNOTSUPP, Windows ERROR_INVALID_FUNCTION (1) or
+    ERROR_NOT_SUPPORTED (50). A sharing refusal is NOT this — it is retried."""
+    import errno
+    if getattr(e, "winerror", None) is not None:
+        return e.winerror in (1, 50)
+    return e.errno in (errno.EPERM, errno.ENOSYS, errno.EOPNOTSUPP)
 
 
 def _under_artifacts(path: pathlib.Path) -> bool:
@@ -120,10 +237,8 @@ def write_record(text: str, path: Union[str, os.PathLike]) -> pathlib.Path:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(text, encoding="utf-8")
         return out
-    out.parent.mkdir(parents=True, exist_ok=True)
     try:
-        with open(out, "x", encoding="utf-8") as fh:
-            fh.write(text)
+        _publish(text, out)                      # whole or absent (CL-232)
         return out
     except FileExistsError:
         pass
@@ -151,13 +266,179 @@ def keep(name: str, record: Union[str, os.PathLike]) -> pathlib.Path:
         out = REPO / out
     if not _under_artifacts(out):
         raise ValueError(f"a record goes under artifacts/, not {record}")
-    out.parent.mkdir(parents=True, exist_ok=True)
     try:
-        with open(out, "x", encoding="utf-8") as fh:
-            fh.write(src.read_text(encoding="utf-8"))
+        _publish(src.read_text(encoding="utf-8"), out)
     except FileExistsError:
         raise RecordExists(f"{out} exists and is a record: choose a new name (CL-205)") from None
     return out
+
+
+def write_record_set(files: dict, directory: Union[str, os.PathLike]) -> dict:
+    """Publish the record FOLDER `directory` holding `files` ({name: text})
+    WHOLE, or leave the one already there WHOLE — never a mix (CL-232).
+
+    One file at a time could pair one run's rows with another run's summary,
+    or leave rows with no summary when a run dies between the two. So:
+
+      * the folder is absent: every file goes into an exclusive sibling
+        temporary folder, and that folder is RENAMED into place — one
+        directory operation, refused if the target exists, so a racing run
+        is never overwritten                                 -> "published";
+      * it exists and every file it holds equals this run's (line endings
+        aside): a file it lacks is added whole — a record finished, not
+        changed                                     -> "same" / "completed";
+      * any file differs: NOTHING is written there; the set goes to scratch
+        under `record_sets/<folder>` and stderr says how to keep it
+                                                         -> "kept_earlier";
+      * the rename is still refused after `FOLDER_RENAME_DELAYS_S` (another
+        process holds a file inside it open): the set goes to scratch, as
+        above, so a long run's result is never lost       -> "unpublished".
+
+    A folder outside the artifacts folder is written plainly. Returns
+    {"status", "scratch"}; `scratch` is None unless the set went there."""
+    import errno
+    import time
+    from adaptive_apex.runtime.durable_replace import is_sharing_refusal
+    d = pathlib.Path(directory)
+    if not d.is_absolute():
+        d = REPO / d
+    if not _under_artifacts(d):
+        d.mkdir(parents=True, exist_ok=True)
+        for n, t in files.items():
+            (d / n).write_text(t, encoding="utf-8")
+        return {"status": "published", "scratch": None}
+    if not d.exists():
+        tmp = _own_temp(d.parent, d.name, directory=True)
+        published = False
+        try:
+            for n, t in files.items():
+                _write_whole(tmp / n, t)
+            for delay in FOLDER_RENAME_DELAYS_S:
+                time.sleep(delay)
+                try:
+                    os.rename(tmp, d)
+                    published = True
+                    return {"status": "published", "scratch": None}
+                except OSError as e:
+                    if isinstance(e, FileExistsError) or e.errno in (errno.EEXIST, errno.ENOTEMPTY):
+                        break                    # another run won: compare below
+                    if not is_sharing_refusal(e):
+                        raise
+            else:
+                return _to_scratch(files, d, "unpublished", [])
+        finally:
+            if not published:
+                _remove_own(tmp)
+    differ = sorted(n for n in files if (d / n).exists()
+                    and _norm((d / n).read_bytes()) != _norm(files[n].encode("utf-8")))
+    if not differ:
+        missing = [n for n in files if not (d / n).exists()]
+        for n in missing:
+            try:
+                _publish(files[n], d / n)
+            except FileExistsError:              # a racer added it: re-read
+                return write_record_set(files, d)
+        return {"status": "completed" if missing else "same", "scratch": None}
+    return _to_scratch(files, d, "kept_earlier", differ)
+
+
+def _to_scratch(files: dict, d: pathlib.Path, status: str, differ: List[str]) -> dict:
+    import sys
+    rel = d.resolve().relative_to(ARTIFACTS.resolve()).as_posix()
+    sc = scratch_path("record_sets").joinpath(*rel.split("/"))
+    sc.mkdir(parents=True, exist_ok=True)
+    for n, t in files.items():
+        (sc / n).write_text(t, encoding="utf-8")
+    why = (f"is a record and this run differs from it ({', '.join(differ)}): the record is "
+           "kept whole" if status == "kept_earlier" else
+           "could not be published: another process held a file in it open past the retry "
+           "budget, and nothing was written there")
+    print(f"[gate_report] artifacts/{rel} {why}; this run is at {sc}. To keep a file as a "
+          f"NEW record: py -3.14 -m adaptive_apex.governance.gate_report keep "
+          f"record_sets/{rel}/<file> artifacts/<new name> (CL-232)", file=sys.stderr)
+    return {"status": status, "scratch": str(sc)}
+
+
+# ---------------------------------------------------------------------------
+# F66 second fold / CL-232: a writer's WORKING files never live in a record
+# folder. `scripts/counterfactual_cost_rejudge.py` kept each worker's scratch
+# pool, isolation proof and the loop paths its sandbox redirects inside
+# `artifacts/counterfactual/<tag>/` and unlinked the last run's at each start,
+# so a folder once committed read as record deletions (80 in the 2026-10-08
+# folder, ruled under addendum 665). A run's working files now live outside
+# the repository under one name, held by an OS lock while the run is live.
+# ---------------------------------------------------------------------------
+
+class ScratchBusy(RuntimeError):
+    """Another live process holds this scratch run; clearing it would destroy
+    that run's working files, so nothing was cleared."""
+
+
+def scratch_dir(name: str) -> pathlib.Path:
+    """The scratch DIRECTORY for the run named `name` (relative, may contain
+    `/`): outside the repository, derived from the name alone."""
+    rel = pathlib.PurePosixPath(name)
+    if rel.is_absolute() or ".." in rel.parts or not rel.parts:
+        raise ValueError(f"a scratch name is a relative name without '..': {name!r}")
+    return scratch_path("runs").joinpath(*rel.parts)
+
+
+class ScratchRun:
+    """A run's working directory, outside the repository:
+
+        with ScratchRun("counterfactual/2026-10-14/rt20") as d: ...
+
+    or `d = run.start()` ... `run.close()` where a block cannot be indented.
+    It is EMPTIED on entry — the previous run of this name is over — and KEPT
+    on exit, so the last run's intermediates can be inspected (Sandve et al.,
+    PLoS Comput Biol 2013, Rule 5: "archive any intermediate result files")
+    until that name runs again. The emptying is safe only because nobody else
+    is using it: an OS lock on the sibling `<name>.lock` (the estate's own
+    non-blocking primitive in `adaptive_apex/governance/locked_append.py`,
+    released by the OS if the process dies) is taken first, and a second live
+    run of one name raises `ScratchBusy` instead of clearing the first one's
+    files. A directory inside the repository is refused: this deletes."""
+
+    def __init__(self, name: str):
+        self.name = name
+        self.path = scratch_dir(name)
+        self.lock_path = self.path.with_name(self.path.name + ".lock")
+        self._fh = None
+
+    def start(self) -> pathlib.Path:
+        import shutil
+        from adaptive_apex.governance.locked_append import _lock
+        if self.path.resolve().is_relative_to(REPO.resolve()):
+            raise ValueError(f"scratch {self.path} lies inside the repository")
+        self.lock_path.parent.mkdir(parents=True, exist_ok=True)
+        fh = open(self.lock_path, "a+b")
+        try:
+            _lock(fh)
+        except OSError:
+            fh.close()
+            raise ScratchBusy(f"scratch run {self.path} is held by another live "
+                              "process; its working files were left alone") from None
+        self._fh = fh
+        if self.path.exists():
+            shutil.rmtree(self.path)
+        self.path.mkdir(parents=True)
+        return self.path
+
+    def close(self) -> None:
+        from adaptive_apex.governance.locked_append import _unlock
+        if self._fh is not None:
+            try:
+                _unlock(self._fh)
+            except OSError:
+                pass
+            self._fh.close()
+            self._fh = None
+
+    def __enter__(self) -> pathlib.Path:
+        return self.start()
+
+    def __exit__(self, *exc) -> None:
+        self.close()
 
 
 #: A gate source that names the artifacts folder and writes a file, by the
@@ -184,8 +465,66 @@ def in_place_writers(repo: Union[str, os.PathLike] = REPO) -> List[str]:
         if not p.exists():
             continue
         s = p.read_text(encoding="utf-8", errors="replace")
-        if "artifacts" in s and _WRITES.search(s) and "gate_report" not in s:
+        if "artifacts" not in s:
+            continue
+        # CL-235 (F66 second fold, 2026-10-14): the unit is the WRITE SITE,
+        # not the file. Naming this module used to exempt the whole gate, so
+        # one in-place write beside a migrated one was unseen. A gate is in
+        # the backlog while it has a site not READ and declared in
+        # `NON_RECORD_SITES`; its calls into this module are not sites
+        # (`_WRITES` does not match them).
+        declared = NON_RECORD_SITES.get(p.name, {})
+        if any(text not in declared for _, text in write_sites(s)):
             out.append(p.name)
+    return out
+
+
+def write_sites(source: str) -> List[tuple]:
+    """(line number, stripped line text) for each line where `_WRITES` finds
+    an in-place write — the census's unit since CL-235. Not a site: a match
+    inside a comment (a struck write quoted as history), and a `json.dump`
+    whose stream on that line is `sys.stdout` or `sys.stderr` (it writes no
+    file). Where the source does not tokenize, comments are not told apart
+    and every match counts: the census errs toward counting."""
+    import io
+    import tokenize
+    comment_at = {}
+    try:
+        for tok in tokenize.generate_tokens(io.StringIO(source).readline):
+            if tok.type == tokenize.COMMENT:
+                comment_at[tok.start[0]] = tok.start[1]
+    except (tokenize.TokenError, IndentationError, SyntaxError):
+        comment_at = {}
+    out = []
+    for n, line in enumerate(source.splitlines(), 1):
+        for m in _WRITES.finditer(line):
+            if n in comment_at and m.start() >= comment_at[n]:
+                continue
+            if m.group(0) == "json.dump(" and _STD_STREAM.search(line, m.end()):
+                continue
+            out.append((n, line.strip()))
+            break
+    return out
+
+
+_STD_STREAM = __import__("re").compile(r",\s*sys\.(?:stdout|stderr)\b")
+
+
+def stale_site_declarations(repo: Union[str, os.PathLike] = REPO) -> List[str]:
+    """`NON_RECORD_SITES` entries that match no write site in their gate — a
+    declaration that suppresses nothing. Hu, Wang, Rubin & Pradel (A, FSE
+    2025) found "50.8% of all suppressions do not affect any warning" and that
+    one covering "a line, block, or file ... may unintentionally hide warnings
+    introduced after the suppression itself"; a stale entry is refused so it
+    cannot wait for a new write that happens to have the same text."""
+    out = []
+    for gate, sites in sorted(NON_RECORD_SITES.items()):
+        p = pathlib.Path(repo, "scripts", gate)
+        if not p.exists():
+            out.append(f"{gate}: the gate is gone")
+            continue
+        have = {t for _, t in write_sites(p.read_text(encoding="utf-8", errors="replace"))}
+        out.extend(f"{gate}: {t}" for t in sorted(sites) if t not in have)
     return out
 
 
@@ -251,6 +590,143 @@ MIGRATED_F66 = (
     "mc_orchestration.py", "mc_shadow_proposals.py", "mc_size_verdict.py",
     "mc_tiered_cost_pass_rate.py", "mc_two_log_register.py",
 )
+
+
+#: Migrated by the F66 second fold (2026-10-14): the five gates committed after
+#: the first fold that JOINED the backlog rewriting a dated record in place
+#: (mode "w"); each now goes through `write_record` with byte-identical text.
+#: The four other joiners were census false positives: two `json.dump` to
+#: stdout (no longer sites at all) and two exclusive creates (declared below).
+MIGRATED_F66B = (
+    "mc_f03_data_gate.py", "mc_f04_provisional.py", "mc_f04_shape_map.py",
+    "mc_f13_breadth.py", "mc_f64_return_units.py",
+)
+
+#: CL-235 (F66 second fold, 2026-10-14): write sites READ one by one and found
+#: to target no record (research note section 1). Keyed by the site's stripped
+#: line text, so an EDITED site is a new, undeclared one and returns its gate
+#: to the backlog until it is read again; an entry that matches no site fails
+#: `stale_site_declarations`. Generated from `write_sites` itself, never typed.
+#: `mc_cl230_kill_switch_missing_file.py` and `mc_cl251_switch_observers.py`
+#: (F73, committed during this fold at b64b435 and f5b865d) and
+#: `mc_f70_data_acts.py`'s two fixture writes (F70, on prod-18's ask) and
+#: `mc_f77_breadth_schedule.py`'s temp-estate dumps (F77) were read and declared
+#: the same way. Two LIVE CL-235 instances this census found - an explicit --out
+#: written in place beside a migrated default, in `mc_cl225_containment_fidelity.py`
+#: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
+#: share one declaration - a stated limit of the text key (research note §7).
+NON_RECORD_SITES = {
+    'mc_f77_breadth_schedule.py': {
+        'json.dump({"as_of": d, "never_fall": "HOLDS"}, fh)':
+            'a breadth record planted in the mkdtemp estate (_estate, or a runner handed that estate)',
+        'json.dump({"as_of": day, "never_fall": "HOLDS"}, fh)':
+            'a breadth record planted in the mkdtemp estate (_estate, or a runner handed that estate) - an exclusive create (open mode x) there',
+    },
+    'mc_f70_data_acts.py': {
+        'loop_file.write_text("date,value\\n2000-01-03,1.0\\n2000-01-04,1.1\\n", encoding="utf-8")':
+            "the loop's series file planted in a tempfile.mkdtemp cache (part_p), removed after",
+        'srec.path_for(sym).write_text("date,split\\nnot-a-date,x/y\\n", encoding="utf-8")':
+            'a corrupt split-record file planted in a tempfile.mkdtemp cache (part_s5), removed after',
+    },
+    'mc_cl251_switch_observers.py': {
+        'json.dump(res, fh, indent=1, default=str)':
+            'the stream of an exclusive create (open mode x) under its dated folder: it cannot replace a record',
+        'json.dump({"authority": "planted"}, fh)':
+            'a planted file under the mkdtemp scratch root (_scratch_root / run_seed), never the artifacts folder',
+        'json.dump({"enabled": True, "tripped_by": "planted drill"}, fh)':
+            'a planted file under the mkdtemp scratch root (_scratch_root / run_seed), never the artifacts folder',
+        'path.write_bytes(body)':
+            'a planted file under the mkdtemp scratch root (_scratch_root / run_seed), never the artifacts folder',
+    },
+    'mc_cl230_kill_switch_missing_file.py': {
+        'json.dump(res, fh, indent=1, default=str)':
+            'the stream of an exclusive create (open mode x) under its dated folder: it cannot replace a record',
+        'path.write_bytes(body)':
+            'a kill-switch file inside a tempfile.TemporaryDirectory (compare_readers, the fixed-state check)',
+    },
+    'mc_cl132_sitting_route.py': {
+        '(d / "open-items.md").write_text(HEADER + "".join(lines), encoding="utf-8")':
+            "a planted vault and ledger under the run's temp directory (write_vault / write_ledger take tmp)",
+        '(repo / "MILESTONE_LEDGER.md").write_text("".join(f"## Addendum {n} — x\\n\\nbody\\n\\n" for n in sorted(held)),':
+            "a planted vault and ledger under the run's temp directory (write_vault / write_ledger take tmp)",
+    },
+    'mc_f02_wiring.py': {
+        'tmp.write_text("versions:\\n  - version: 1\\n    effective_from: \'2026-10-09\'\\n"':
+            'a plant yaml under data/plants (f02_blank_framework.yaml), never the artifacts folder',
+    },
+    'mc_f22_harness_hygiene.py': {
+        'live[kind].write_text("x")':
+            "the gate's planted leak under data/ (F22_PLANT_*), never the artifacts folder",
+        'with open(live[kind], "w") as fh:':
+            "the gate's planted leak under data/ (F22_PLANT_*), never the artifacts folder",
+        't.write_text("x")':
+            'a temp file under the system temp directory',
+        'with open(path, "w", encoding="utf-8") as fh:':
+            'emit_seq.txt under the mkdtemp charter root passed in argv (_seq_trial)',
+    },
+    'mc_f36_stage_report_notes.py': {
+        'with open(p, "w", encoding="utf-8", newline="\\n") as fh:':
+            'two files inside a tempfile.TemporaryDirectory for git diff --no-index',
+    },
+    'mc_f66_artifact_records.py': {
+        'f.write_bytes(data)':
+            "throwaway git repositories under the run's temp directory",
+        '(repo / p).write_bytes(b)':
+            "throwaway git repositories under the run's temp directory",
+        '(repo / p).write_bytes(first[p]); continue':
+            "throwaway git repositories under the run's temp directory",
+        '(repo / p).write_bytes(new)':
+            "throwaway git repositories under the run's temp directory",
+    },
+    'mc_f69_ghost_identity.py': {
+        '(t / "scripts" / "__init__.py").write_text("", encoding="utf-8")':
+            "stub trees under the run's temp base (build_trees)",
+        '(t / "tests" / "test_venue_fee_measure.py").write_text(STUB, encoding="utf-8")':
+            "stub trees under the run's temp base (build_trees)",
+        '(t / argv[0]).write_text(STUB, encoding="utf-8")':
+            "stub trees under the run's temp base (build_trees)",
+    },
+    'mc_fault_intake.py': {
+        'e["vault"].write_bytes(VAULT_LOG.read_bytes())':
+            'a copied estate and drafts inside a tempfile.TemporaryDirectory (_estate takes tmp)',
+        'e["benchmark"].write_bytes((REPO / "adaptive_apex/health/benchmark.py").read_bytes())':
+            'a copied estate and drafts inside a tempfile.TemporaryDirectory (_estate takes tmp)',
+        'e["clusters"].write_bytes((REPO / "tools/fold_clusters.py").read_bytes())':
+            'a copied estate and drafts inside a tempfile.TemporaryDirectory (_estate takes tmp)',
+        '"sys.exit(3) if v.stat().st_mtime_ns != m else v.write_bytes(out.encode(\'utf-8\'))")':
+            'a copied estate and drafts inside a tempfile.TemporaryDirectory (_estate takes tmp)',
+        'dp.write_text(json.dumps(dict(HEALTHY, fault=f"**[GOVERNANCE]** race {k}")),':
+            'a copied estate and drafts inside a tempfile.TemporaryDirectory (_estate takes tmp)',
+        'd.write_text(json.dumps(HEALTHY if twin else dict(HEALTHY, **over)),':
+            'a copied estate and drafts inside a tempfile.TemporaryDirectory (_estate takes tmp)',
+        'd.write_text(json.dumps(HEALTHY), encoding="utf-8")':
+            'a copied estate and drafts inside a tempfile.TemporaryDirectory (_estate takes tmp)',
+        'e["vault"].write_bytes(e["vault"].read_bytes() + b"\\r\\n")':
+            'a copied estate and drafts inside a tempfile.TemporaryDirectory (_estate takes tmp)',
+    },
+    'mc_loop_stage_noop.py': {
+        'path.write_text(source, encoding="utf-8")':
+            "the sandboxed world under root: the loop's source copy and its config inputs",
+        '(root / "config" / "instrument_universe.yaml").write_text(':
+            "the sandboxed world under root: the loop's source copy and its config inputs",
+        '(root / rel).write_text(committed_input(rel), encoding="utf-8")':
+            "the sandboxed world under root: the loop's source copy and its config inputs",
+        '(root / "config" / "hunt_config.yaml").write_text(':
+            "the sandboxed world under root: the loop's source copy and its config inputs",
+    },
+    'mc_tier_floor.py': {
+        'json.dump(out, fh, indent=1, sort_keys=True)':
+            'the stream of an exclusive create (open mode x) after an exists-refusal: it cannot replace a record',
+    },
+    'mc_two_log_register.py': {
+        'open(p, "w").close()':
+            "a jsonl under the arm's temp directory (a2 takes tmp)",
+    },
+    'mc_uu_improvements.py': {
+        'json.dump(out, fh, indent=1, sort_keys=True, default=str)':
+            'the stream of an exclusive create (open mode x) after an exists-refusal: it cannot replace a record',
+    },
+}
 
 
 def _main(argv: Optional[List[str]] = None) -> int:
