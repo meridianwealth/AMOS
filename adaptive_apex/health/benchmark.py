@@ -609,6 +609,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-247": "K05",
     # R5's yearly record has no scheduler
     "CL-248": "K09",
+    # a ruled published-effect check on the UU finder, not built
+    "CL-249": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

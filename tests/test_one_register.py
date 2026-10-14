@@ -576,7 +576,14 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: (the vault at cd98c4f plus these five rows, HEAD's dispositions plus the
 #: six above) with `build_index()` and this file's `_cl` filter, twice,
 #: identical: **244 active, 188 disposed, 56 without** (max id 248).
-UNFOLDED_CL_BASELINE = 56   # LOWERED 2026-10-13 by the F13 fold (-6 folded, +5 banked), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 56~~   # LOWERED 2026-10-13 by the F13 fold (-6 folded, +5 banked), measured on HEAD+mine
+#: RAISED 2026-10-14 by CL-249 (+1), logged through the door with Hussain's
+#: ruling on the UU finder's published-effect check (ledger addendum 704),
+#: OPEN in F08-HUNT-BY-SHAPE. MEASURED on HEAD PLUS THIS ROW ONLY (the vault
+#: at its HEAD plus the CL-249 row, HEAD's dispositions) with `build_index()`
+#: and this file's `_cl` filter, twice, identical: **245 active, 188
+#: disposed, 57 without** (max id 249).
+UNFOLDED_CL_BASELINE = 57   # RAISED 2026-10-14 by CL-249 (+1), measured on HEAD+mine
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the
