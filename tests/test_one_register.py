@@ -1303,6 +1303,7 @@ FOLDED_CL_IDS = frozenset({
     "218",    # L48 CR-HARNESS-HYGIENE — the no-op gate normalises exactly each version's own source digest, so a comment-only edit reads GREEN (F22)
     "212",    # L58 CR-DATA-ACTS — the pre-sample block store and CL-41 (i)'s counted re-judgement; route 2 takeable where vendor history exists (F70, addendum 695)
     "213",    # L58 CR-DATA-ACTS — vendor split records applied on read where the data confirm them; the refetch act run (F70, addendum 695)
+    "243",    # L58 CR-DATA-ACTS — a fresh .US intraday split read at its matched bar from the first session, or held, never served raw (F70 second fold, addendum 711)
     "216",    # L61 CR-COST-NOTIONAL-BASIS — a measured block says where its figure is true, reads the row's map, declares a touch figure a lower bound; the carry starts from the figure's size (F10)
     "217",    # L61 CR-COST-NOTIONAL-BASIS — the measurement grid contains the coverage grid and both decision notionals, checked (F10)
     "18",     # L62 CR-BREADTH-AND-THEME — the ruled effective rank recorded yearly with its sd; never-fall read on cluster representatives (F13)

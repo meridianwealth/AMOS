@@ -1,0 +1,51 @@
+{
+ "counts": {
+  "adj_touched": 0,
+  "adj_worlds": 1680,
+  "masked_verdicts": {
+   "DISAGREES": 40
+  },
+  "off5_applied": 0,
+  "raw_seen": 714,
+  "raw_seen_applied": 580,
+  "ruled_only_would_touch_adj": 480,
+  "s7_adj_rows": 864,
+  "s7_adj_touched": 0,
+  "s7_applied_by_reading": {
+   "noise": 162,
+   "witness": 214,
+   "witness_seam": 214
+  },
+  "s7_by_day": 3,
+  "s7_not_applied_at_or_after_full": 0,
+  "s7_raw_full_applied": 642,
+  "s7_raw_read_already_adjusted": 0,
+  "s7_rows": 1728,
+  "s7_shipped_witness_full": 3,
+  "s7_window_days_by_state": {
+   "ADJ": 0,
+   "RAW": 52
+  },
+  "small_raw": 150,
+  "witness_raw": 122,
+  "witness_raw_applied": 122
+ },
+ "digest": "30beca1b89c4cba4",
+ "ok": {
+  "P1": true,
+  "P2": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S4": true,
+  "S5": true,
+  "S6": true,
+  "S7": true
+ },
+ "presample": {
+  "P1": true,
+  "P2": true,
+  "_bars": 270
+ },
+ "verdict": "GREEN"
+}

@@ -1366,6 +1366,13 @@ CL_DISPOSITION: dict = {
     # both items still own their opportunity cost (`tools/data_gaps.py`).
     "212": "CR-DATA-ACTS",
     "213": "CR-DATA-ACTS",
+    # F70 second fold (2026-10-14, session prod-18). CL-243 - a fresh split on
+    # a `.US` intraday series is read at its matched bar from the first
+    # session (`split_adjust.witness_shift_at_seam`, a bar median), or HELD -
+    # the series cut before the bar - while the primary witness cannot read
+    # yet; never served raw (R-CL243-1/2 provisional). CL-261, logged by this
+    # fold, stays OPEN in F70.
+    "243": "CR-DATA-ACTS",
     # F64 RCL16-RETURN-UNITS (2026-10-13, session f64, addendum 696): the
     # creation limit was always fed log returns (the row's figures were a
     # double conversion); the forward re-fit handed SIMPLE returns to the

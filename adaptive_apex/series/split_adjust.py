@@ -64,6 +64,48 @@ corruption, then the most real raw splits applied, ties to the smaller K)
 over K in 4..8 and R in 1..3; K 6 failed its unseen confirmation seed and the
 pre-registered fallback took 8.
 
+THE WINDOW (CL-243, ledger addendum of 2026-10-14). The witness skips
+`WITNESS_GAP` days each side of the RECORDED date and needs three each side,
+so for the first four trading days after a split it cannot read, the record
+fell to the noise rule, and 45 of the 192 real records it eventually applies
+were served RAW (log jump 0.118 to 2.303) - longer wherever the daily witness
+lags the intraday cache, which it does (TELWY.US on 2026-10-14: 1h to 10-13,
+daily to 10-09). Two additions, both consulted ONLY where the primary witness
+returns None, so no record it decides can move:
+
+* **the seam reading** (`witness_shift_at_seam`): the same shift, split at the
+  MATCHED BAR rather than the recorded date, every bar measured against its
+  own day's witness close and pooled by MEDIAN. Splitting at the bar removes
+  the date drift the gap guarded against; pooling bars, not days, is what
+  lets one session read, because the characteristic bad print beside a split
+  is a STALE price from the other side of it (VWDRY.US 2021-05-07 19:30, bit-
+  identical to the day before), whose error is the whole |log factor|, and a
+  median of k bars survives floor((k-1)/2) of them (breakdown ~50%: Hubert,
+  Rousseeuw and Van Aelst 2008).
+* **the hold** (`PENDING`): where the primary witness cannot read YET (its
+  before side full, its after side short of `WITNESS_GAP` + 3 witnessed
+  sessions) and no seam reading decided - absent, thin, or inconclusive,
+  because one session's median carries that session's drift against its
+  close - and the noise rule does not apply the record, the series is served
+  CUT before the matched bar: no value rather than a raw jump or an
+  unconfirmed repair. It releases by itself once the primary reads. CRSP's
+  rule for a gap it cannot read (*"all adjusted values are set to missing"*)
+  and the high-frequency cleaning literature's (delete, never repair:
+  Barndorff-Nielsen, Hansen, Lunde and Shephard 2009; Brownlees and Gallo
+  2006). A first design held only where the witness LAGGED the series and
+  failed its pre-registered planted gate on that drift (`artifacts/
+  cl243_2026-10-14/preregistration_prod18.md` section 2); it was dropped.
+
+Measured on the real cache (`scripts/measure_cl243_split_window.py`: every
+1h and 15m `.US` series with records, each record read as of each of its
+first 12 trading days, the witness lagging by 0, 1 and 2 days): record-days
+served with the raw jump fall from 180 / 225 / 268 to 0 / 0 / 0, with no
+verdict, bar or reading changed on any full series and no corruption at any
+as-of day; the price is 0 / 45 / 90 held record-days on real splits, and
+8 / 12 / 16 on two records that never apply, both intervals counted
+(KAOOY.US 2026-06-30, a 1.2 the noise floor never decides; GSK.US
+2022-07-22), each released once the primary reads. `research/R-CL243-split-witness-window.md`.
+
 DETERMINISM. Pure functions of their arguments.
 """
 
@@ -106,6 +148,11 @@ WITNESS_PLACE_K = 8.0
 #: (planted, seed 739539: a -9.5% day beside a 1.1 record); log 1.5 needs a
 #: 50% one-bar move to fake.
 NOISE_MIN_LOG = math.log(1.5)
+#: CL-243: the fewest BARS either side of the seam the seam reading pools.
+#: R1 - chosen a priori: three is the smallest sample whose median one bad
+#: print cannot move (breakdown floor((k-1)/2) >= 1); one US session holds
+#: 7 1h bars and 26 15m bars, so a single session already clears it.
+SEAM_MIN_BARS = 3
 SIGMA_BARS = 60
 MIN_RETURNS = 10
 
@@ -115,8 +162,16 @@ ALREADY_ADJUSTED = "ALREADY_ADJUSTED"
 DISAGREES = "DISAGREES"
 UNDISCRIMINATED = "UNDISCRIMINATED"
 NOT_THE_RATIO = "NOT_THE_RATIO"
+#: CL-243: not yet readable - the series is served cut before the record's
+#: matched bar until the witness catches up (`adjust`).
+PENDING = "PENDING"
 RECORD_VERDICTS = (APPLIED, OUTSIDE, ALREADY_ADJUSTED, DISAGREES,
-                   UNDISCRIMINATED, NOT_THE_RATIO)
+                   UNDISCRIMINATED, NOT_THE_RATIO, PENDING)
+#: Which reading decided a record (`RecordReading.by`).
+BY_NOISE = "noise"
+BY_WITNESS = "witness"
+BY_WITNESS_SEAM = "witness_seam"
+DECIDED_BY = (BY_NOISE, BY_WITNESS, BY_WITNESS_SEAM)
 
 BASIS = ("F70 split adjustment: the ruled CL-40 match (+-3 bars, 25%), the "
          "likeliest bar in its own noise, then the adjusted-daily witness "
@@ -132,7 +187,7 @@ class RecordReading:
     bar: Optional[str]
     residual: Optional[float]
     z: Optional[float]
-    by: str = "noise"        # which rule decided: 'noise' or 'witness'
+    by: str = BY_NOISE       # which reading decided: `DECIDED_BY`
 
     def as_dict(self) -> dict:
         return {"date": self.effective_date, "ratio": round(self.ratio, 6),
@@ -151,8 +206,14 @@ class Adjustment:
     def applied(self) -> int:
         return sum(1 for r in self.readings if r.verdict == APPLIED)
 
+    @property
+    def held(self) -> int:
+        """Records read PENDING; the series is cut before the earliest."""
+        return sum(1 for r in self.readings if r.verdict == PENDING)
+
     def as_dict(self) -> dict:
         return {"symbol": self.symbol, "applied": self.applied,
+                "held": self.held,
                 "records": [r.as_dict() for r in self.readings], "basis": BASIS}
 
 
@@ -254,6 +315,75 @@ def witness_shift(dates: Sequence[str], px: Sequence[float],
     return qa - qb
 
 
+def witness_shift_at_seam(dates: Sequence[str], px: Sequence[float],
+                          witness: Mapping[str, float], seam: int
+                          ) -> Optional[Tuple[float, int, int]]:
+    """CL-243's reading: (shift, bars before, bars after), or None where a
+    side is empty. The caller requires `SEAM_MIN_BARS` each side.
+
+    q per BAR is log(bar / the witness close of that bar's day). AFTER: every
+    bar from the seam bar on, over at most `WITNESS_DAYS` witnessed days.
+    BEFORE: every bar of the last `WITNESS_DAYS` witnessed days strictly
+    before the seam bar's day - the seam day's own earlier bars sit on
+    neither side. The shift is median(after) - median(before).
+
+    * Split at the BAR, not the recorded date: the ruled match has already
+      said where the jump is, so a vendor date a day out (Ince and Porter
+      2006 report wrong-dated splits; SMERY.US's post-split price printed at
+      20:00 the day before) cannot put a contaminated day in a window - no
+      gap is needed to guard it.
+    * After the seam the adjusted close and the traded price are the same
+      quantity (the adjustment applies to prices BEFORE the ex-date - CRSP),
+      so a raw series reads log(factor) and an adjusted one ~0.
+    * A SHIFT, not a level: anything common to both windows cancels -
+      dividends since, and a LATER split this series is still raw for.
+    * Pooled over BARS: one session's bars are enough, and a stale print from
+      the other side of the split is one bar of many, which the median
+      absorbs; a per-day reading of the day's LAST bar reads exactly the bar
+      a stale print takes (VWDRY.US 2021-05-07)."""
+    if not 0 < seam < len(dates):
+        return None
+    seam_day = dates[seam][:10]
+    after: List[float] = []
+    after_days: List[str] = []
+    before: List[Tuple[str, float]] = []
+    for k, (d, p) in enumerate(zip(dates, px)):
+        day = d[:10]
+        w = witness.get(day) or 0
+        if w <= 0 or p <= 0:
+            continue
+        if k >= seam:
+            if day not in after_days:
+                if len(after_days) >= WITNESS_DAYS:
+                    break
+                after_days.append(day)
+            after.append(math.log(p / w))
+        elif day < seam_day:
+            before.append((day, math.log(p / w)))
+    keep = set(sorted({d for d, _ in before})[-WITNESS_DAYS:])
+    b = [q for d, q in before if d in keep]
+    if not b or not after:
+        return None
+    return statistics.median(after) - statistics.median(b), len(b), len(after)
+
+
+def _primary_waits(dates: Sequence[str], px: Sequence[float],
+                   witness: Mapping[str, float], effective_date: str) -> bool:
+    """Is `witness_shift` unable to read only because its AFTER side is not
+    yet full - its before side full, so it WILL read once `WITNESS_GAP` + 3
+    witnessed sessions at or after the record exist? The same day lists as
+    `witness_shift`. False where the before side is short (it may never
+    read) - a hold must end by itself."""
+    last: Dict[str, float] = {}
+    for d, p in zip(dates, px):
+        last[d[:10]] = p
+    days = [x for x in sorted(last) if (witness.get(x) or 0) > 0 and last[x] > 0]
+    before = sum(1 for x in days if x < effective_date)
+    after = sum(1 for x in days if x >= effective_date)
+    need = WITNESS_GAP + 3
+    return before >= need and after < need
+
+
 def read_record(px: Sequence[float], dates: Sequence[str], rec: Record,
                 witness: Optional[Mapping[str, float]] = None
                 ) -> Tuple[RecordReading, Optional[int]]:
@@ -269,8 +399,19 @@ def read_record(px: Sequence[float], dates: Sequence[str], rec: Record,
                              None if bj is None else resid, None), None
     bj, resid = _likeliest_bar(px, dates, i, rec.factor, bj, resid)
     e = math.log(rec.factor)
+    hold = False
     if witness and abs(e) >= WITNESS_MIN_LOG:     # condition W, first
         w = witness_shift(dates, px, witness, rec.effective_date)
+        by = BY_WITNESS
+        if w is None:
+            # CL-243: consulted ONLY where the primary cannot read, so no
+            # record the primary decides can move. If no reading decides
+            # below and the primary will read once its after side fills, the
+            # record is HELD rather than left to the noise rule.
+            hold = _primary_waits(dates, px, witness, rec.effective_date)
+            seam = witness_shift_at_seam(dates, px, witness, bj)
+            if seam is not None and min(seam[1], seam[2]) >= SEAM_MIN_BARS:
+                w, by = seam[0], BY_WITNESS_SEAM
         if w is not None:
             if abs(w - e) <= WITNESS_TOL * abs(e) and abs(w - e) < abs(w):
                 # The witness proves the DAY is raw; the BAR must also be the
@@ -282,12 +423,34 @@ def read_record(px: Sequence[float], dates: Sequence[str], rec: Record,
                 if (not _dominant(px, i, bj, e) or not sig_b
                         or abs(e) < WITNESS_PLACE_K * sig_b):
                     return RecordReading(rec.effective_date, ratio, NOT_THE_RATIO,
-                                         dates[bj], resid, None, "witness"), None
+                                         dates[bj], resid, None, by), None
                 return RecordReading(rec.effective_date, ratio, APPLIED,
-                                     dates[bj], resid, None, "witness"), bj
+                                     dates[bj], resid, None, by), bj
             if abs(w) <= WITNESS_TOL * abs(e):
                 return RecordReading(rec.effective_date, ratio, ALREADY_ADJUSTED,
-                                     dates[bj], resid, None, "witness"), None
+                                     dates[bj], resid, None, by), None
+    reading, k = _noise_reading(px, dates, rec, bj, resid)
+    if hold and reading.verdict != APPLIED:
+        # CL-243's hold: the primary witness cannot read YET and no seam
+        # reading decided (absent, thin, or inconclusive - one session's
+        # median carries that session's drift against its close; design C,
+        # which held only where the witness lagged, served a planted 1.25
+        # split raw on exactly that). The noise rule's verdict here would
+        # serve the raw jump (NOT_THE_RATIO on a clean split, UNDISCRIMINATED
+        # under log 1.5). Neither: the series is cut before this bar until the
+        # primary reads, at most `WITNESS_GAP` + 3 witnessed sessions. A record
+        # the noise rule APPLIES stays applied, as on HEAD.
+        return RecordReading(rec.effective_date, ratio, PENDING, dates[bj],
+                             resid, reading.z, BY_WITNESS), None
+    return reading, k
+
+
+def _noise_reading(px: Sequence[float], dates: Sequence[str], rec: Record,
+                   bj: int, resid: float) -> Tuple[RecordReading, Optional[int]]:
+    """The noise rule, conditions 2-4 - HEAD's code, moved here unchanged so
+    the hold can read its verdict."""
+    ratio = 1.0 / rec.factor
+    e = math.log(rec.factor)
     jump = abs(math.log(px[bj] / px[bj - 1]))
     if not resid < jump:                         # condition 2
         return RecordReading(rec.effective_date, ratio, ALREADY_ADJUSTED,
@@ -318,11 +481,17 @@ def adjust(symbol: str, dated: Sequence[Tuple[str, float]],
         out.readings.append(reading)
         if bj is not None:
             px = apply_at(px, bj, rec.factor)
-    if out.applied:
-        out.series = list(zip(dates, px))
+    cut = min((dates.index(r.bar) for r in out.readings if r.verdict == PENDING),
+              default=None)
+    if out.applied or cut is not None:
+        # CL-243: a held record serves the series cut BEFORE its matched bar
+        # - what is served is what is confirmed, and nothing after it.
+        out.series = list(zip(dates, px))[:cut]
     return out
 
 
 __all__ = ["adjust", "read_record", "robust_sigma", "Adjustment",
            "RecordReading", "RECORD_VERDICTS", "NOISE_K", "SIGMA_BARS",
-           "MATCH_WIN", "MATCH_TOL"]
+           "MATCH_WIN", "MATCH_TOL", "witness_shift", "witness_shift_at_seam",
+           "SEAM_MIN_BARS", "PENDING", "DECIDED_BY", "BY_NOISE", "BY_WITNESS",
+           "BY_WITNESS_SEAM"]

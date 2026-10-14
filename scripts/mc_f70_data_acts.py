@@ -38,6 +38,20 @@ INVARIANTS
   S5 the data layer: no record file -> the raw series, a corrupt record file
      -> the raw series and no exception, a confirmed record -> adjusted; and
      a .US DAILY series (the vendor's adjusted close) is never touched.
+  S7 THE WINDOW (CL-243). Intraday worlds read as of n = 1..6 sessions at or
+     after the event, the witness lagging L = 0, 1, 2 sessions, in three
+     variants - clean; a STALE pre-split last bar on the event day (VWDRY.US
+     2021-05-07); the post-split price printed EARLY on the previous
+     session's last bar (SMERY.US 2026-06-22). (a) an adjusted world is never
+     applied or changed, and is held only while the primary witness cannot
+     read (fewer than WITNESS_GAP + 3 witnessed sessions after it); (b) a raw
+     world the full series applies never serves the raw jump - applied
+     exactly at the full series' bar, or held with the series cut at or
+     before it; (c) it never reads ALREADY_ADJUSTED. How often a raw world
+     is applied from the first session with the witness current is REPORTED
+     (s7d_*), not barred: design C barred it and failed it, and design D
+     answers it by holding (`artifacts/cl243_2026-10-14/
+     preregistration_prod18.md` sections 2-3).
   P1 the pre-sample store never writes the loop's series file, and a block
      never overlaps the series it precedes (its last bar < the boundary).
   P2 the boundary is the date the loop's series began on when the block was
@@ -51,6 +65,17 @@ PLANTS (each must turn its own invariant RED):
   --plant raise_on_corrupt the data layer re-raises              -> S5
   --plant overlap_block    the block's end not cut at the boundary -> P1
   --plant raw_witness      the witness built from the raw series    -> S6
+  --plant no_hold          the CL-243 hold disabled                  -> S7
+  --plant seam_never       NOT a red plant - a LIVENESS probe. With the
+                           seam reading never admitted S7 stays GREEN by
+                           design (the hold covers the window, nothing is
+                           served raw); what falls is liveness: s7d_not_
+                           applied_at_lag0 rose from 1 to 268 of 1,386 on
+                           seed 20261013. Pre-registered as red for a design
+                           whose S7 barred liveness; recorded, not re-aimed.
+  --plant last_bar_seam    the seam read from each day's LAST bar, one
+                           day enough (the refuted first form)       -> S7
+  --plant cut_after        the hold's cut keeps the matched bar      -> S7
 
 Usage: py -3.14 scripts/mc_f70_data_acts.py [--seed N] [--plant NAME] [--out DIR]
 """
@@ -81,9 +106,12 @@ R24 = {
         "--plant raise_on_corrupt: the data layer re-raising on a corrupt record file breaks S5",
         "--plant overlap_block: a pre-sample block not cut at its boundary overlaps the loop's series (P1)",
         "--plant raw_witness: a witness built from the unadjusted series reads every raw split as adjusted (S6)",
+        "--plant no_hold: with the hold disabled a split the primary witness cannot read yet is served raw (S7)",
+        "--plant last_bar_seam: a seam read from each day's last bar reads a stale pre-split print as already adjusted (S7)",
+        "--plant cut_after: a cut that keeps the matched bar serves the raw jump while the record is held (S7)",
     ],
     "green": [
-        "S1-S5, P1-P2, D: the shipped modules on the same planted worlds and the same temp cache",
+        "S1-S7, P1-P2, D: the shipped modules on the same planted worlds and the same temp cache",
     ],
     "same_path": ("each plant is the same world through the same production "
                   "function with one guard removed; the twin is the guard intact"),
@@ -244,6 +272,125 @@ def judge_s(res: dict) -> dict:
                                             for v in sorted(set(res["masked"]))}}}
 
 
+#: S7's ratios: the witness path only (|log factor| >= WITNESS_MIN_LOG). R1 -
+#: derived from the real census: the windowed real records sit at ratios
+#: 0.5, 0.8889, 1.128..1.327, 2, 3, 4, 5, 6, 6.665 and 10.
+S7_RATIOS = (0.5, 1.128, 1.25, 2.0, 5.0, 10.0)
+S7_DAYS = (1, 2, 3, 4, 5, 6)
+S7_LAGS = (0, 1, 2)
+S7_VARIANTS = ("clean", "stale", "early")
+
+
+def part_s7(seed: int) -> dict:
+    """CL-243's window: each world read as of n sessions at or after the
+    event with the witness lagging L sessions, in three variants - `clean`;
+    `stale`, the event day's LAST bar carrying the day before's price
+    (VWDRY.US 2021-05-07 19:30); `early`, the post-split price printed on
+    the previous session's last bar (SMERY.US 2026-06-22 20:00)."""
+    rng = random.Random(seed ^ 0x5EA3)
+    rows = []
+    k = 900_000
+    for sigma in SIGMAS:
+        for ratio in S7_RATIOS:
+            for rep in range(REPS):
+                k += 1
+                dates, clean = _world(seed, k, sigma, "intraday")
+                e = BARS_PER_DAY * rng.randrange(300 // BARS_PER_DAY,
+                                                 (N_BARS - 300) // BARS_PER_DAY)
+                wit = WITNESS_FROM(dates, [p * ratio if i < e else p
+                                           for i, p in enumerate(clean)],
+                                   clean, e, rep)
+                rec = _record(dates, e, ratio)
+                days = sorted({d[:10] for d in dates})
+                d0 = days.index(dates[e][:10])
+                for variant in S7_VARIANTS:
+                    for state in ("RAW", "ADJ"):
+                        # RAW: every bar before the jump at the pre-split
+                        # level; `early` moves the jump one bar sooner (the
+                        # previous session's last bar already post-split).
+                        jump = e - 1 if variant == "early" else e
+                        px = ([p * ratio if i < jump else p
+                               for i, p in enumerate(clean)]
+                              if state == "RAW" else list(clean))
+                        stale_at = None
+                        if variant == "stale":
+                            stale_at = e + BARS_PER_DAY - 1
+                            px[stale_at] = px[e - 1]
+                        ref = sa.adjust("PLANT.US", list(zip(dates, px)), [rec],
+                                        witness=wit).readings[0]
+                        for n in S7_DAYS:
+                            cut = e + n * BARS_PER_DAY
+                            dd, pp = dates[:cut], px[:cut]
+                            for lag in S7_LAGS:
+                                wend = days[d0 + n - 1 - lag] if n - 1 - lag >= 0 \
+                                    else days[d0 - 1]
+                                w = {d: v for d, v in wit.items() if d <= wend}
+                                a = sa.adjust("PLANT.US", list(zip(dd, pp)), [rec],
+                                              witness=w)
+                                r = a.readings[0]
+                                served = [v for _, v in a.series]
+                                kept = len(served)
+                                exact = None
+                                if state == "RAW" and r.verdict == sa.APPLIED:
+                                    # the stale bar is the vendor's bad print
+                                    # and stays one; every other bar is exact
+                                    exact = max(abs(math.log(q / c)) for j, (q, c)
+                                                in enumerate(zip(served, clean))
+                                                if j != stale_at) < 1e-6
+                                rows.append({
+                                    "sigma": sigma, "ratio": ratio, "state": state,
+                                    "variant": variant, "n": n, "lag": lag,
+                                    "verdict": r.verdict, "by": r.by, "bar": r.bar,
+                                    "ref": ref.verdict, "ref_bar": ref.bar,
+                                    "exact": exact, "kept": kept, "len": len(pp),
+                                    "ref_index": (dates.index(ref.bar)
+                                                  if ref.bar else None),
+                                    "values_changed": served != pp[:kept]})
+    return {"rows": rows}
+
+
+def judge_s7(res: dict) -> dict:
+    rows = res["rows"]
+    adj = [r for r in rows if r["state"] == "ADJ"]
+    need = sa.WITNESS_GAP + 3
+    a_ok = (len(adj) > 0
+            and all(r["verdict"] != sa.APPLIED and not r["values_changed"] for r in adj)
+            and not any(r["verdict"] == sa.PENDING and r["n"] - r["lag"] >= need
+                        for r in adj))
+    seen = [r for r in rows if r["state"] == "RAW" and r["ref"] == sa.APPLIED]
+
+    def safe(r):
+        if r["verdict"] == sa.APPLIED:
+            return r["bar"] == r["ref_bar"] and r["exact"] is True
+        if r["verdict"] == sa.PENDING:
+            return r["kept"] <= r["ref_index"]
+        return False
+    jumps = [r for r in seen if not safe(r)]
+    b_ok = len(seen) > 0 and not jumps
+    wrong_adj = [r for r in seen if r["verdict"] == sa.ALREADY_ADJUSTED]
+    live = [r for r in seen if r["lag"] == 0 and r["variant"] in ("clean", "early")]
+    late = [r for r in live if r["verdict"] != sa.APPLIED]
+    return {"S7": bool(a_ok and b_ok and not wrong_adj),
+            "_counts": {
+                "s7_rows": len(rows),
+                "s7a_adj_rows": len(adj),
+                "s7a_adj_applied_or_changed": sum(
+                    r["verdict"] == sa.APPLIED or r["values_changed"] for r in adj),
+                "s7a_adj_held": sum(r["verdict"] == sa.PENDING for r in adj),
+                "s7a_adj_held_once_primary_reads": sum(
+                    r["verdict"] == sa.PENDING and r["n"] - r["lag"] >= need
+                    for r in adj),
+                "s7b_raw_ref_applied_rows": len(seen),
+                "s7b_raw_jump_served": len(jumps),
+                "s7c_raw_read_already_adjusted": len(wrong_adj),
+                "s7d_live_rows": len(live),
+                "s7d_not_applied_at_lag0": len(late),
+                "s7_raw_held": sum(r["verdict"] == sa.PENDING for r in seen),
+                "s7_applied_by": {b: sum(1 for r in seen if r["verdict"] == sa.APPLIED
+                                         and r["by"] == b)
+                                  for b in sorted({r["by"] for r in seen})}}}
+
+
 def part_s5() -> bool:
     """The data layer, on a temp cache: absent, corrupt, confirmed."""
     from adaptive_apex.data_vendors import market_data as md
@@ -310,10 +457,15 @@ def run(seed: int) -> dict:
     s = part_s(seed)
     ok = judge_s(s)
     counts = ok.pop("_counts")
+    s7 = part_s7(seed)
+    ok7 = judge_s7(s7)
+    counts.update(ok7.pop("_counts"))
+    ok.update(ok7)
     ok["S5"] = part_s5()
     p = part_p()
     ok["P1"], ok["P2"] = p["P1"], p["P2"]
-    digest = hashlib.sha256(json.dumps(s, sort_keys=True).encode()).hexdigest()[:16]
+    digest = hashlib.sha256(
+        json.dumps([s, s7], sort_keys=True).encode()).hexdigest()[:16]
     return {"ok": ok, "counts": counts, "presample": p, "digest": digest}
 
 
@@ -345,6 +497,38 @@ def _apply_plant(name: str) -> None:
     elif name == "raw_witness":
         global WITNESS_FROM
         WITNESS_FROM = lambda dates, raw, clean, e, rep: _witness(dates, raw, e, div=False)
+    elif name == "no_hold":
+        sa._primary_waits = lambda dates, px, witness, effective_date: False
+    elif name == "seam_never":
+        sa.SEAM_MIN_BARS = 10 ** 6
+    elif name == "last_bar_seam":
+        def last_bar(dates, px, witness, seam):
+            last = {}
+            for d, q in zip(dates, px):
+                last[d[:10]] = q
+            day = dates[seam][:10]
+            days = sorted(x for x in last if (witness.get(x) or 0) > 0 and last[x] > 0)
+            b = [x for x in days if x < day][-sa.WITNESS_DAYS:]
+            a = [x for x in days if x >= day][:sa.WITNESS_DAYS]
+            if not b or not a:
+                return None
+            med = lambda xs: sorted(xs)[len(xs) // 2]
+            return (med([math.log(last[x] / witness[x]) for x in a])
+                    - med([math.log(last[x] / witness[x]) for x in b]),
+                    sa.SEAM_MIN_BARS, sa.SEAM_MIN_BARS)
+        sa.witness_shift_at_seam = last_bar
+    elif name == "cut_after":
+        real_adjust = sa.adjust
+
+        def adjust_keeping_bar(symbol, dated, records, witness=None):
+            out = real_adjust(symbol, dated, records, witness)
+            held = [r for r in out.readings if r.verdict == sa.PENDING]
+            if held:
+                dates = [d for d, _ in dated]
+                cut = min(dates.index(r.bar) for r in held) + 1
+                out.series = [(d, float(v)) for d, v in dated][:cut]
+            return out
+        sa.adjust = adjust_keeping_bar
     elif name == "overlap_block":
         from adaptive_apex.series import presample as ps
         ps.CUT_AT_BOUNDARY = False
@@ -370,8 +554,11 @@ def main(argv=None) -> int:
     if a.out:
         os.makedirs(a.out, exist_ok=True)
         tag = f"seed{a.seed}" + (f"_plant_{a.plant}" if a.plant else "")
-        with open(os.path.join(a.out, f"{tag}.json"), "w", encoding="utf-8") as fh:
-            json.dump({"verdict": verdict, **res}, fh, indent=1, sort_keys=True)
+        # through the record guard (CL-176/F66): a rerun never overwrites a
+        # record that says something else
+        from adaptive_apex.governance.gate_report import write_record
+        write_record(json.dumps({"verdict": verdict, **res}, indent=1, sort_keys=True),
+                     os.path.join(a.out, f"{tag}.json"))
     return 0 if verdict == "GREEN" else 1
 
 

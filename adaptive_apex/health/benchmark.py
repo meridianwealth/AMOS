@@ -625,6 +625,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-237's sibling: a class disposition the tree cannot meet; plant a
     # dated W file untracked
     "CL-253": "K05",
+    # the vendor's adjusted daily close and its raw intraday bars disagree on
+    # whether a split has happened
+    "CL-261": "K05",
     # T2 fidelity reading written per status row, read by no nightly line,
     # alert or venue-fill caller
     "CL-258": "K07",
