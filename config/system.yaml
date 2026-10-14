@@ -169,6 +169,10 @@ gates:
 
   economics:
     enabled: true
+    # R-ECON-1's added sentence (CL-242, Hussain 2026-10-14, note under
+    # ledger addendum 665): "a quarter of a percent profit per trade after
+    # costs, however cheap the trade" - on the HAIRCUT net. Revisit at the
+    # first real fills measuring a cheap (equity or FX) instrument's cost.
     min_net_edge_bps: 25.0
     # ~~3.5~~ -> 2.0, R-ECON-1 (Hussain, 2026-08-21). With the haircut below
     # this gives an effective bar of gross >= 4x round-trip cost, sitting ON

@@ -2572,6 +2572,13 @@ RULINGS: tuple = (
               "bar on 2026-08-21 and kept it even though we knew it wouldn't "
               'unlock any new trades. It sits where our best-measured strateg'
               'y actually performs.'),
+        # AMENDED 2026-10-14 (CL-242, ruled by Hussain in the rulings sitting,
+        # "your recommendation is ratified"; note under ledger addendum 665):
+        # R-ECON-1 gains the sentence "...and the half that remains must also
+        # leave at least a quarter of a percent profit per trade after costs,
+        # however cheap the trade." The text above is left exactly as adopted
+        # 2026-10-07, as R-CL-15's amendment is, because it is pinned byte-equal
+        # to addendum 619's quote; the added sentence is quoted in the basis.
         basis=(
             "THE ECONOMICS GATE'S BAR. Maps to the code so a reader can "
             "check it: \"four times\" is min_edge_to_cost / "
@@ -2592,7 +2599,19 @@ RULINGS: tuple = (
             "Decision 2026-08-21 (retune 3.5 -> 2.0 and 0.25 -> 0.5, applied, "
             "measured, reverted, reported, reaffirmed); text supplied and "
             "adopted in the rulings sitting of 2026-10-07, ledger addendum "
-            "619. Registered 2026-10-07 by F25 / CL-115."
+            "619. Registered 2026-10-07 by F25 / CL-115. "
+            "AMENDED 2026-10-14 (CL-242), one sentence added: \"...and the "
+            "half that remains must also leave at least a quarter of a "
+            "percent profit per trade after costs, however cheap the "
+            "trade.\" \"A quarter of a percent profit per trade after "
+            "costs\" is gates.economics.min_net_edge_bps 25.0, "
+            "applied to the HAIRCUT net edge (so 50 bps raw); it binds only "
+            "where the round trip is below ~16.7 bps. Kept unchanged as a "
+            "margin chosen a priori against under-measured cheap costs, to "
+            "be revisited at the first real fills that measure a cheap "
+            "(equity or FX) instrument's cost. Ruled in the sitting under "
+            "ledger addendum 665; measurement research/R-CL242-net-edge-"
+            "floor.md."
         ),
     ),
     Ruling(
