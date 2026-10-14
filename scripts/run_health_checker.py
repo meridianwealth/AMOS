@@ -205,6 +205,30 @@ def run_arch_light(run_on: str, receipts: list) -> None:
         component_label="Shared truth layer", question_id="ARCH.evidence_snapshot",
         outcome=outcome, seed=None, inputs_note=f"ref={'refs/heads/evidence/live-stores'}",
         detail=detail))
+    # CL-237 (2026-10-14): has the class table come apart from the tree? The
+    # table and the ignore block were set once at the untrack act and nothing
+    # re-read them: a write-once store was being appended under git, stores
+    # no rule claimed sat unread, and stores born later were deletable by the
+    # `clean -fd` / `stash -u` the standing rule does not forbid. AMBER, never
+    # RED: each finding is a person's act (classify, ignore, untrack, commit),
+    # and an AMBER that persists becomes a work order (`receipt_findings`).
+    try:
+        if not _LS.is_live_tree("."):
+            d_out, d_detail = "SKIPPED", "not the live tree: its data/ is not the estate's"
+        else:
+            drift = _LS.drift(".")
+            hit = {k: v for k, v in drift.items() if v}
+            d_out = "AMBER" if hit else "GREEN"
+            d_detail = ("class table and tree agree" if not hit else "; ".join(
+                f"{k} {len(v)}: {', '.join(v[:3])}{' ...' if len(v) > 3 else ''}"
+                for k, v in hit.items()))
+    except Exception as exc:                                  # said, never silent
+        d_out, d_detail = "ERROR", f"could not run: {type(exc).__name__}: {exc}"
+    receipts.append(CheckReceipt(
+        run_on=run_on, checker="ARCHITECTURE", component_no=48,
+        component_label="Shared truth layer", question_id="ARCH.live_store_drift",
+        outcome=d_out, seed=None, inputs_note="live_stores.drift over data/ on disk",
+        detail=d_detail))
     ids = {r.ruling_id for r in RULINGS}
     # CL-115 (2026-10-07): the scope was the HEALTH PACKAGE, 102 files, so a
     # ruling cited anywhere else was invisible to this receipt -- which is why

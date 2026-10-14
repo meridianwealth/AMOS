@@ -1227,6 +1227,14 @@ CL_DISPOSITION: dict = {
     # history on evidence/live-stores; the residual guard refuses a loop
     # whose dedup store went backwards. CL-211, logged by this fold, OPEN.
     "167": "CR-LIVE-STORES",
+    # F58's second fold (2026-10-14, session prod-07). CL-237 - the class
+    # table drifted from the tree: `live_stores.drift` names it nightly
+    # (ARCH.live_store_drift), the ignore block now takes stores born after
+    # the act, and the four stores no rule claimed are classified from their
+    # writers (R-CL237-1/2). CL-240 - the floor file is read and written only
+    # under its lock, re-read inside the hold.
+    "237": "CR-LIVE-STORES",
+    "240": "CR-LIVE-STORES",
     # F10 LOOP-COST-INPUT (2026-10-12, session eb33a9, addendum 685): the
     # creation loop never asked the registry about an instrument the fabric
     # did not target and keyed its fallback on the universe bucket's name;

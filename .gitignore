@@ -89,6 +89,8 @@ data/governance/fold_claims/
 # evidence/live-stores branch. A leading slash anchors each to the root.
 /data/alerts/alerts_run.log
 /data/alerts/ask_pending.json.last
+/data/alerts/ask_plants.jsonl
+/data/alerts/ask_rung.json
 /data/alerts/asks.jsonl
 /data/alerts/heartbeat.json
 /data/alerts/outbox.jsonl
@@ -103,6 +105,7 @@ data/governance/fold_claims/
 /data/daemon/cross_asset.pid.json
 /data/daemon/executor.pid.json
 /data/daemon/fabric.pid.json
+/data/daemon/ghost_kills.jsonl
 /data/daemon/regime.pid.json
 /data/daemon/tester.pid.json
 /data/daemon/venue_fees.pid.json
@@ -185,10 +188,13 @@ data/governance/fold_claims/
 /data/health/watcher_state.json
 /data/health/work_orders.jsonl
 /data/kill_switch.json
+/data/live/execution_delay.json
 /data/live_state.json
+/data/loop_state/bg_data_gap_state.json
 /data/loop_state/bg_data_gate.json
 /data/loop_state/bg_failures.jsonl
 /data/loop_state/bg_hunt_allocation.jsonl
+/data/loop_state/bg_parked.jsonl
 /data/loop_state/bg_passes.jsonl
 /data/loop_state/bg_predictions.jsonl
 /data/loop_state/bg_progress.jsonl
@@ -198,6 +204,7 @@ data/governance/fold_claims/
 /data/loop_state/bg_regime_proposals.jsonl
 /data/loop_state/bg_run.log
 /data/loop_state/bg_tier_rerule.json
+/data/loop_state/bg_trusted_prefix.json
 /data/loop_state/cross_asset_panel.json
 /data/loop_state/cross_asset_panel_i2.json
 /data/loop_state/cross_asset_run.log

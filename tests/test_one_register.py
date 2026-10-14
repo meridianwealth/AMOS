@@ -583,7 +583,16 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: at its HEAD plus the CL-249 row, HEAD's dispositions) with `build_index()`
 #: and this file's `_cl` filter, twice, identical: **245 active, 188
 #: disposed, 57 without** (max id 249).
-UNFOLDED_CL_BASELINE = 57   # RAISED 2026-10-14 by CL-249 (+1), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 57~~   # RAISED 2026-10-14 by CL-249 (+1), measured on HEAD+mine
+#: LOWERED 2026-10-14 by F58's second fold (CL-237, CL-240; session prod-07, addendum 706)
+#: by its own two folds, and RAISED by CL-253, which the same fold logged
+#: through the door (+1): net -1. MEASURED with `build_index()` and this
+#: file's own filter on a copy of the vault's HEAD registers after vault
+#: commit b7cc92b: 246 active CL issuances, 58 without a disposition under
+#: HEAD's CL_DISPOSITION and 56 with the "237" and "240" dispositions. On
+#: disk the same read gives 61 and 59: three faults other sessions logged
+#: and have not banked, theirs to bank.
+UNFOLDED_CL_BASELINE = 56   # LOWERED 2026-10-14 by F58's second fold (-2, +1 CL-253), measured on HEAD+mine
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
 #: 61 without** (max id 201); after it and after CL-202 was logged through the

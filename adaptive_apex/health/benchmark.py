@@ -611,6 +611,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-248": "K09",
     # a ruled published-effect check on the UU finder, not built
     "CL-249": "K09",
+    # CL-237's sibling: a class disposition the tree cannot meet; plant a
+    # dated W file untracked
+    "CL-253": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

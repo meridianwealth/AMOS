@@ -17,8 +17,10 @@
               a person's act: take the store as it now is as its floor
     worklist  tracked files the ruling takes out of git (the untrack act's
               list before it lands; a regression after it)
-    gitignore print the generated .gitignore block; --write splices it into
-              .gitignore, every line outside the block kept byte for byte
+    gitignore print the generated .gitignore block — the stores already in
+              it, tracked ones leaving, and ones born after the act that no
+              rule ignores (CL-237); --write splices it into .gitignore,
+              every line outside the block kept byte for byte
 
 Library: `adaptive_apex/governance/evidence_snapshot.py`,
 `adaptive_apex/governance/store_floor.py`,
@@ -139,7 +141,13 @@ def main(argv=None, repo: str = None) -> int:
         # newline="" both ways: the file carries mixed line endings (62 CRLF of
         # 84 lines on 2026-10-12) and every byte outside the block must survive
         text = open(gi, encoding="utf-8", newline="").read() if os.path.exists(gi) else ""
-        paths = sorted(set(LS.ignored_block_paths(text)) | set(LS.tracked_leaving(repo)))
+        # CL-237: the block also takes stores born AFTER the act — a class
+        # that leaves git, untracked and not ignored (`drift`'s `exposed`).
+        # Before, only stores leaving the index entered it, so a store born
+        # later stayed deletable by `clean -fd` and `stash -u`.
+        d = LS.drift(repo)
+        paths = sorted(set(LS.ignored_block_paths(text)) | set(d["tracked_leaving"])
+                       | set(d["exposed"]))
         if not a_.write:
             print(LS.gitignore_block(paths), end="")
             return 0

@@ -124,6 +124,54 @@ def census_class(p: str) -> str:
     return U
 
 
+# ------------------------------------------- read after the census (CL-237)
+#: The census rules above are the ones the ruling was GIVEN on, and they stay
+#: equal to the census script. What a person later READ IN CODE — a census
+#: class the writer contradicts, or a store born after the census — is
+#: classified here, each entry with the writer and reader it was read from:
+#: the act the module docstring requires ("classified by a person reading its
+#: writer, once"). Every class here is a ruled class taking its ruled
+#: disposition; nothing here invents one. `classify` applies this layer
+#: first; `census_class` never does, so the agreement test is untouched.
+#:
+#: ask_plants is the one RECLASSIFIED path, and the reading is R-CL237-1
+#: (self-resolved, provisional — research note §5): the census named it
+#: write-once, and the ruling's own words keep "write-once files" in git;
+#: its writer APPENDS, so the ruling's words put it with the live records.
+AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
+    "data/alerts/ask_plants.jsonl": (E, (
+        "census W, contradicted by its writer: `alerts/ask.py` record_plant APPENDS one row "
+        "per plant result (called by `alerts/ask_plants.py` sweep from `scripts/loop_alerts.py`, "
+        "weekly); read by `ask.compute_rung` through plants_green, where a GREEN plant stands "
+        "the ask tier down - a ledger a decision is taken on")),
+    "data/alerts/ask_rung.json": (K, (
+        "written whole by `alerts/ask.py` write_rung; read by read_rung before an ask may "
+        "start a run - a control, like the kill switch")),
+    "data/live/execution_delay.json": (S, (
+        "written whole by `scripts/measure_execution_delay.py` ('the latest reading; the "
+        "journal is the record'), re-derived from the order-event journal each run")),
+    "data/loop_state/bg_trusted_prefix.json": (M, (
+        "written whole at sweep end by `scripts/loop_background.py`, in the block that writes "
+        "bg_data_gate.json (census M); read back by `scripts/mc_cl41_required_depth.py`")),
+}
+#: Prefixes read the same way (a directory one writer owns).
+AFTER_CENSUS_PREFIX: Tuple[Tuple[str, str, str], ...] = (
+    ("data/governance/register_snapshots/", M,
+     "written by `governance/register_shape.py` (DEFAULT_STORE): the last-known-good copies "
+     "`tools/register_shape.py --repair` restores from - a memory the repair reads"),
+)
+
+
+def after_census_class(p: str) -> Optional[str]:
+    """The class read after the census, or None where the census decides."""
+    if p in AFTER_CENSUS:
+        return AFTER_CENSUS[p][0]
+    for prefix, cls, _basis in AFTER_CENSUS_PREFIX:
+        if p.startswith(prefix):
+            return cls
+    return None
+
+
 def classify(p: str) -> str:
     """The RULED class of a repo-relative path under `data/` (forward
     slashes). Outside `data/` nothing is a live store: F, by construction."""
@@ -134,7 +182,7 @@ def classify(p: str) -> str:
         return F
     if p in PROMOTED_TO_E:
         return E
-    return census_class(p)
+    return after_census_class(p) or census_class(p)
 
 
 def leaves_git(p: str) -> bool:
@@ -187,6 +235,66 @@ def tracked_leaving(repo: str) -> List[str]:
     return sorted(p for p in tracked(repo) if leaves_git(p))
 
 
+def not_ignored(repo: str, paths: List[str]) -> List[str]:
+    """The members of `paths` git does NOT ignore, by `git check-ignore
+    --stdin`. Fed BYTES with LF: given text on Windows the newlines go in as
+    CRLF, every path carries a stray CR and nothing matches."""
+    if not paths:
+        return []
+    try:
+        p = subprocess.run(["git", "-C", repo, "check-ignore", "--stdin"],
+                           input=("\n".join(paths) + "\n").encode("utf-8"),
+                           capture_output=True)
+    except OSError:                                            # pragma: no cover
+        raise RuntimeError("git could not be run")
+    if p.returncode not in (0, 1):             # 0 some ignored, 1 none ignored
+        raise RuntimeError(f"git check-ignore failed: {p.stderr.decode(errors='replace')}")
+    ignored = set(p.stdout.decode("utf-8", errors="replace").splitlines())
+    return [x for x in paths if x not in ignored]
+
+
+def drift(repo: str) -> Dict[str, List[str]]:
+    """Where the class table and the tree have come apart (CL-237). READS only.
+
+    THE GAP. The class table and the ignore block were set once, at the
+    untrack act, and nothing re-read either against the tree. Measured
+    2026-10-14 on HEAD: a store the census called write-once was being
+    appended to under git; three stores and 57 register snapshots no rule
+    claimed; and stores born AFTER the act — an evidence ledger among them —
+    classified by rule but never ignored, so `git clean -fd` and `git stash
+    -u`, which the standing rule does NOT forbid, delete them ("only files
+    unknown to Git are removed"; "all untracked files are also stashed and
+    then cleaned up", git-clean and git-stash documentation, A).
+
+    Each key lists repo-relative paths; all empty is GREEN:
+      unclassified       on disk, no rule claims it: `safe_commit` refuses it
+                         and no snapshot, floor or monitor reads it
+      exposed            a class that LEAVES git, untracked and not ignored:
+                         `tools/evidence_snapshot.py gitignore --write` takes
+                         it into the block
+      tracked_leaving    a class that leaves git, still tracked: the untrack
+                         act's worklist (`safe_commit --untrack`)
+      tracked_written    a class that STAYS in git, tracked and changed in
+                         the tree: something writes a file the table calls
+                         write-once or a fixture — read its writer
+      stays_uncommitted  a class that stays in git, untracked and not
+                         ignored: ruled to be in git, and nobody committed it
+    Fixture directories are not walked (`on_disk`), as everywhere here."""
+    allc = frozenset({F, W, R, L, K, M, D, E, S, U})
+    disk = on_disk(repo, allc)
+    tracked_set = set(tracked(repo))
+    untracked = [p for p in disk if p not in tracked_set]
+    open_ = set(not_ignored(repo, untracked))
+    changed = (_git(repo, "diff", "--name-only", "-z", "--", "data") or "").split("\0")
+    return {
+        "unclassified": [p for p in disk if classify(p) == U],
+        "exposed": sorted(p for p in open_ if classify(p) in LEAVES),
+        "tracked_leaving": tracked_leaving(repo),
+        "tracked_written": sorted(p for p in changed if p and classify(p) in STAYS),
+        "stays_uncommitted": sorted(p for p in open_ if classify(p) in STAYS),
+    }
+
+
 def on_disk(repo: str, classes=SNAPSHOT) -> List[str]:
     """Files under `data/` ON DISK in `classes`, tracked or not — so a store
     born after the untrack act is snapshotted and watched without anyone
@@ -202,7 +310,9 @@ def on_disk(repo: str, classes=SNAPSHOT) -> List[str]:
         dirnames[:] = [d for d in dirnames if d != "cache"]
         for fn in filenames:
             rel = f"{rel_dir}/{fn}"
-            if fn.endswith((".tmp", ".lock")) or ".tmp." in fn:
+            # `.rwlock` (CL-237): `locked_append.pair_lock`'s sidecar, a
+            # runtime artefact like `.lock`, was walked and read UNCLASSIFIED
+            if fn.endswith((".tmp", ".lock", ".rwlock")) or ".tmp." in fn:
                 continue
             if classify(rel) in classes:
                 out.append(rel)

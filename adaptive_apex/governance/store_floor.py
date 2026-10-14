@@ -66,6 +66,8 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import time
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Tuple
 
@@ -76,6 +78,14 @@ FLOORS = "floors.json"
 ACCEPTS = "floor_accepts.jsonl"
 REFUSALS = "guard_refusals.jsonl"
 OK_STATES = frozenset({"GROWN", "SAME", "FIRST"})
+#: CL-240. R1 — chosen a priori: `locked_append.pair_lock`'s own default, so
+#: a floor writer waits exactly as long as every other serialised estate
+#: read-or-write. A hold is one or a few 64 KiB tail hashes plus a small JSON
+#: replace (measured in `scripts/mc_cl240_floor_lock.py`), so only a wedged
+#: or dying holder approaches it; a dead holder's lock is released by the OS
+#: "depend[ing] upon available system resources" (LockFileEx, A), which the
+#: gate measures rather than assumes.
+LOCK_TIMEOUT = 30.0
 
 
 def _tail_sha(path: str, length: int) -> str:
@@ -95,16 +105,91 @@ class Reading:
 
 
 class Floors:
+    """The floor file — every read and every write of it under ONE lock (CL-240).
+
+    THE GAP. The file has several writers: one guard per `LOOPS` member
+    (`daemon_manager._store_guard`, from the scheduled `ensure`, the nightly
+    and a session's `status`) and a person's `accept`
+    (`tools/evidence_snapshot.py`). Each used to read the whole file once at
+    construction and write it whole on save, with no lock and no re-read, so
+    a writer holding an older copy put back every floor another writer had
+    raised — or an old, higher floor a person had just ACCEPTED away, which
+    re-refuses the loop that person released. That is the LOST UPDATE,
+    Berenson, Bernstein, Gray, Melton, O'Neil & O'Neil 1995 phenomenon P4,
+    "r1[x]...w2[x]...w1[x]...c1" (A, SIGMOD '95). Measured on HEAD's own blob
+    by `scripts/mc_cl240_floor_lock.py`.
+
+    THE MECHANISM. `observe` and `accept` hold `locked_append.pair_lock` on
+    the floor file (the estate's serialised read-or-write primitive, CL-61:
+    an exclusive OS lock on byte 0 of a sidecar beside it, out of the tree),
+    RE-READ the file inside the hold, and save before releasing, so no writer
+    ever replaces the file with a view older than the one it replaces. A
+    reader takes the same lock, so no read can hold the file open across a
+    writer's replace either.
+
+    WHY NOT LOCK-FREE. Two opposing designs were weighed and measured.
+    (1) A max-merge on save is a state-based CRDT only when "state is
+    monotonically non-decreasing" (Shapiro, Preguica, Baquero & Zawirski
+    2011, A); `accept` LOWERS a floor by design, so a merge by maximum
+    resurrects the floor a person accepted away, every time. (2) Optimistic
+    validation (Kung & Robinson 1981, A) still puts "validate, and do write
+    phase all in [a] critical section"; for one whole-file replace that
+    critical section IS this lock, and it pays only when conflicts are rare,
+    while every guard rewrites the same file. Neither needs fencing tokens
+    (Kleppmann 2016, B): those answer a LEASE that expires under a paused
+    holder, and an OS file lock has no lease — a paused holder delays the
+    others and never overlaps them.
+
+    A lock not obtained within `LOCK_TIMEOUT` raises `AppendLockTimeout`
+    before anything is read or written; `restart_guard` reads every
+    exception as "not judged" and FAILS OPEN, said aloud, as it always has."""
+
     def __init__(self, repo: str, root: Optional[str] = None) -> None:
         self.repo = repo
         self.root = root or LS.home(repo)
         self.path = os.path.join(self.root, FLOORS)
         self.floors: Dict[str, dict] = {}
         if os.path.exists(self.path):
-            with open(self.path, encoding="utf-8") as fh:
-                self.floors = json.load(fh)
+            with self._held():
+                pass
+
+    @contextmanager
+    def _held(self):
+        """Hold the floor file's lock with `self.floors` re-read from disk."""
+        from adaptive_apex.governance.locked_append import pair_lock
+        os.makedirs(self.root, exist_ok=True)
+        with pair_lock(self.path, timeout=LOCK_TIMEOUT):
+            self.floors = self._read()
+            yield
+
+    def _read(self) -> Dict[str, dict]:
+        """The file as it is NOW. Only inside `_held`.
+
+        FOUND BY RUNNING the CL-240 gate: even with every reader and writer
+        serialised, a read can meet a transient Windows refusal (WinError 5 or
+        32: 25 raises in one trial of 60, against about 1,000 a seed on HEAD),
+        presumably a replaced file still pending delete or an outside reader.
+        Each raise is a guard that fails open, not judged. The read retries
+        exactly the refusals `durable_replace` retries, on its budget."""
+        from adaptive_apex.runtime.durable_replace import (RETRY_DELAYS_S,
+                                                           is_sharing_refusal)
+        last: Optional[BaseException] = None
+        for d in RETRY_DELAYS_S:
+            if d:
+                time.sleep(d)
+            if not os.path.exists(self.path):
+                return {}
+            try:
+                with open(self.path, encoding="utf-8") as fh:
+                    return json.load(fh)
+            except OSError as exc:
+                if not is_sharing_refusal(exc):
+                    raise
+                last = exc
+        raise last
 
     def _save(self) -> None:
+        """Replace the file with `self.floors`. Only inside `_held`."""
         os.makedirs(self.root, exist_ok=True)
         tmp = f"{self.path}.{os.getpid()}.tmp"
         with open(tmp, "w", encoding="utf-8") as fh:
@@ -113,6 +198,10 @@ class Floors:
         replace(tmp, self.path)
 
     def observe(self, rels: Iterable[str], save: bool = True) -> List[Reading]:
+        with self._held():
+            return self._observe(rels, save)
+
+    def _observe(self, rels: Iterable[str], save: bool) -> List[Reading]:
         out, changed = [], False
         for rel in rels:
             full = os.path.join(self.repo, rel)
@@ -151,17 +240,18 @@ class Floors:
         if not reason.strip():
             raise ValueError("an accept needs its reason")
         full = os.path.join(self.repo, rel)
-        old = self.floors.get(rel)
-        new = ({"bytes": os.path.getsize(full), "tail": _tail_sha(full, os.path.getsize(full))}
-               if os.path.exists(full) else None)
-        if new is None:
-            self.floors.pop(rel, None)
-        else:
-            self.floors[rel] = new
-        self._save()
-        row = {"on": on, "path": rel, "old": old, "new": new, "reason": reason}
-        with open(os.path.join(self.root, ACCEPTS), "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(row, sort_keys=True) + "\n")
+        with self._held():
+            old = self.floors.get(rel)
+            new = ({"bytes": os.path.getsize(full), "tail": _tail_sha(full, os.path.getsize(full))}
+                   if os.path.exists(full) else None)
+            if new is None:
+                self.floors.pop(rel, None)
+            else:
+                self.floors[rel] = new
+            self._save()
+            row = {"on": on, "path": rel, "old": old, "new": new, "reason": reason}
+            with open(os.path.join(self.root, ACCEPTS), "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(row, sort_keys=True) + "\n")
         return row
 
 
