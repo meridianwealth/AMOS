@@ -531,6 +531,14 @@ def main() -> int:
             # (c) is containment with the anytime-valid width; the record
             # (both widths, the point test beside) lands on `pool.own`.
             own_shortfalls_bps=fills,
+            # CL-225 (2026-10-14): the record's two-sided fidelity reading,
+            # never (c)'s verdict. These fills are the twin's telemetry rows
+            # (`_paper_fills_bps`), so the source is paper; the flat split is
+            # the deployed size's, and absent on a pre-framework day, whose
+            # rate dial carries no flat term to separate.
+            own_flat_round_trip_bps=((dep.get("dial_at_deployed") or {}).get(
+                "flat_round_trip_bps") if _in_force else None),
+            own_sample_source="paper",
             # (e) `G26 CP-FX-VENUE`, Hussain 2026-10-01: a RESEARCH-ONLY
             # instrument may never be promoted to live. CHFSGD and MXNZAR have
             # no IBKR contract in any ordering and a synthetic would cost ~USD

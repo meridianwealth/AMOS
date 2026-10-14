@@ -1321,6 +1321,12 @@ CL_DISPOSITION: dict = {
     "208": "CR-FORWARD-COST-BASIS",
     "209": "CR-FORWARD-COST-BASIS",
     "210": "CR-FORWARD-COST-BASIS",
+    # F68 second fold (2026-10-14, session prod-7a, addendum 709). CL-225 -
+    # (c)'s record carries a two-sided fidelity reading at the all-in and
+    # the uncertain level, never deciding (`testing/containment.
+    # fidelity_block`, R-CL225-1 provisional). CL-258, logged by this fold,
+    # stays OPEN in F68.
+    "225": "CR-FORWARD-COST-BASIS",
     # F69 GHOST-MATCH-UNANCHORED (2026-10-13, session -86): the daemon
     # manager's ghost walker names a process a loop only when the file the
     # interpreter executes IS that loop's script under ROOT, in its standing

@@ -186,6 +186,11 @@ def deploy(strategies: Sequence[Mapping], *, as_of: str,
                         "all_in_round_trip_bps": round(a["total_round_trip_bps"], 4),
                         "per_fill_restatement_bps": round(
                             (a["flat_round_trip_bps"] + a["impact_round_trip_bps"]) / 2.0, 4),
+                        # CL-225 (2026-10-14): the registry's own split, so
+                        # T2's fidelity reading can separate the contractual
+                        # flat from the modelled spread, slippage and impact
+                        "flat_round_trip_bps": round(a["flat_round_trip_bps"], 4),
+                        "impact_round_trip_bps": round(a["impact_round_trip_bps"], 4),
                         "notional_usd": a["notional_usd"], "basis": d.basis}
                 else:
                     rec.update({"state": "UNMEASURED",

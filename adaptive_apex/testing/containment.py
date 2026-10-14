@@ -69,6 +69,23 @@ zero-margin boundary and is never contained (EMA/CPMP 2005 §V.5.1; leg M,
 P = 0.01). The margin is R-F68-1, self-resolved and PROVISIONAL —
 research/R-F68-forward-cost-basis.md carries the rule, its departure and the
 literature's objection to how it was chosen.
+
+Dated note, 2026-10-14 (F68 / CL-225): THE LOWER SIDE, AND THE FLAT FEE
+=======================================================================
+THE GAP, NAMED (R3). (c) is a ceiling, so a registry that OVERSTATES cost
+always passes and nothing forward says so; and because the margin multiplies
+the ALL-IN figure, a flat fee lends its size to the spread: AMD at its
+deployed size (flat 97% of the per-fill model) hides a 3x spread error.
+`venue_fee_measure` already reads the registry's FEES and QUOTED spreads
+against the venue in both directions; nothing reads it against FILLS.
+
+THE MECHANISM. `contain_cost` keeps its verdict exactly (the spec's ceiling;
+CL-65 decision 3's all-in at the deployed size) and records `fidelity`
+beside it: two one-sided anytime-valid bounds on the SIGNED mean against a
+ratio band model / 1.5 .. model x 1.5, at the ALL-IN level and at the
+UNCERTAIN level (the contractual flat removed from both sides). It decides
+nothing; it says UNDERSTATED, OVERSTATED, CONSISTENT, UNRESOLVED or
+UNMEASURED, and on paper fills it says the comparison is model against model.
 """
 
 from __future__ import annotations
@@ -148,11 +165,16 @@ class Containment:
     #: F68: the units and margin when asked through `contain_cost`; None for a
     #: bare `contain` call, whose record is unchanged.
     units: Optional[dict] = None
+    #: CL-225: the two-sided fidelity reading beside the verdict, which it
+    #: never decides; None for a bare `contain` call.
+    fidelity: Optional[dict] = None
 
     def as_record(self) -> dict:
         rec = self._base_record()
         if self.units is not None:
             rec["units"] = dict(self.units)
+        if self.fidelity is not None:
+            rec["fidelity"] = dict(self.fidelity)
         return rec
 
     def _base_record(self) -> dict:
@@ -201,14 +223,150 @@ def contain(shortfalls_bps: Sequence[float], *, cost_dial_bps: float,
     return Containment(n, m, var, hw_u, hw_f, float(cost_dial_bps), c_u, c_f, point, reason)
 
 
+#: CL-225: what a fidelity reading can say. It is RECORDED beside (c)'s
+#: verdict and decides nothing (research/R-CL225-containment-fidelity.md §0).
+UNDERSTATED, OVERSTATED, CONSISTENT, UNRESOLVED, UNMEASURED = (
+    "UNDERSTATED", "OVERSTATED", "CONSISTENT", "UNRESOLVED", "UNMEASURED")
+
+#: The reading's domain: Cochran's rule, n > 25 G1^2 (Cochran 1977,
+#: Sampling Techniques §2.15, named by Sugden, Smith & Jones 2000), PRIMARY
+#: SOURCE CITED as quoted by Kott & Levine 2024, Survey Methodology 50(2)
+#: p.543; neither original was read from source. The rule is stated for the
+#: POPULATION skewness; this reads the SAMPLE's, and whether that is enough
+#: here was MEASURED, not assumed (scripts/mc_cl225_containment_fidelity.py
+#: leg U: worst false reading 0.95% with it, 36% without). The per-tail rule
+#: Kohavi et al. 2014 give for a t-interval, 355 s^2, is the argument the
+#: other way; leg U measures it as a sensitivity arm.
+DOMAIN_SKEW_COEF = 25.0
+DOMAIN_BASIS = ("n > 25 G1^2 (Cochran's rule), G1 read from the sample; "
+                "with the 30-fill floor")
+
+#: Where the sample came from. Paper fills charge the twin's declared class
+#: rate (`asset_access.SIDE_COST_BY_CLASS`, open row G10), so a reading on them
+#: compares two MODELS; only a venue fill tests the registry against the venue.
+SAMPLE_SOURCES = ("paper", "venue")
+_SOURCE_NOTE = {
+    "paper": ("paper fills charge the twin's declared class rate (open row G10): "
+              "this reading compares that rate with the registry, model against "
+              "model, and says nothing about the venue"),
+    "venue": "venue fills: this reading tests the registry against the venue",
+}
+
+
+def fidelity_reading(sample_bps: Sequence[float], *, model_bps: Optional[float],
+                     margin: float = COST_MARGIN, floor_n: int = FLOOR_N,
+                     level: str = "all_in") -> dict:
+    """CL-225: is the model proven too LOW, proven too HIGH, proven inside a
+    ratio band, or none yet? Two one-sided anytime-valid bounds on the SIGNED
+    mean (each at ALPHA, the shipped width), against a band symmetric on the
+    ratio scale, model / (1 + margin) to model x (1 + margin) — the
+    bioequivalence form (Schuirmann 1987; FDA 2001). Re-askable every cycle
+    because the width is valid at every n at once (Howard et al. 2021).
+
+    A RECORD, never a verdict: (c) is a ceiling, and a strategy cheaper than
+    its model is not held back for it. What reads this is the registry's own
+    correction route — a dated version, never an automatic one."""
+    out = {"level": level, "margin": float(margin)}
+    if model_bps is None or not math.isfinite(float(model_bps)) or float(model_bps) <= 0:
+        out.update(state=UNMEASURED, reason=f"no positive {level} model to read against "
+                                            f"({model_bps!r})")
+        return out
+    model = float(model_bps)
+    xs = [float(x) for x in sample_bps]
+    n = len(xs)
+    down, up = model / (1.0 + margin), model * (1.0 + margin)
+    out.update(n=n, model_bps=model, band_bps=[down, up])
+    if n < floor_n:
+        out.update(state=UNMEASURED, reason=f"n={n} below the {floor_n} floor (T-R3)")
+        return out
+    m = sum(xs) / n
+    var = sum((x - m) ** 2 for x in xs) / (n - 1)
+    hw = uniform_half_width(var, n)
+    lo, hi = m - hw, m + hw
+    # THE DOMAIN (CL-225, declared after leg U refuted validity there — the
+    # pre-registered remedy, §0 rule 4): a mean's interval built on the
+    # sample variance is only as good as the normal approximation, which
+    # heavy SKEW breaks — a right-skewed cost's early mean and variance are
+    # both usually low, so it reads OVERSTATED falsely. Cochran's rule,
+    # n > 25 x G1^2, G1 the skewness, read here from the sample. Outside it
+    # the reading claims nothing and says why.
+    m2 = sum((x - m) ** 2 for x in xs) / n
+    m3 = sum((x - m) ** 3 for x in xs) / n
+    g1 = (m3 / m2 ** 1.5) if m2 > 0 else 0.0
+    n_domain = DOMAIN_SKEW_COEF * g1 * g1
+    out["domain"] = {"g1": g1, "n_needed": n_domain, "in_domain": n > n_domain,
+                     "basis": DOMAIN_BASIS}
+    if not n > n_domain:
+        out.update(state=UNRESOLVED, mean_bps=m, hw_bps=hw, lo_bps=lo, hi_bps=hi,
+                   reason=(f"outside the reading's domain: skewness {g1:.2f} needs "
+                           f"n > {n_domain:.0f} for the mean's normal approximation "
+                           f"(Cochran's rule), n={n}: nothing is claimed"))
+        return out
+    if lo > up:
+        state = UNDERSTATED
+    elif hi < down:
+        state = OVERSTATED
+    elif lo >= down and hi <= up:
+        state = CONSISTENT
+    else:
+        state = UNRESOLVED
+    out.update(state=state, mean_bps=m, hw_bps=hw, lo_bps=lo, hi_bps=hi,
+               ratio_lo=lo / model, ratio_hi=hi / model,
+               reason=(f"mean {m:.3f} +/- {hw:.3f} bps (anytime-valid) against the "
+                       f"band {down:.3f}..{up:.3f} around the {level} model "
+                       f"{model:.3f}: {state}"))
+    return out
+
+
+def fidelity_block(per_fill_shortfalls_bps: Sequence[float], *, d_fill: float,
+                   flat_per_fill_bps: Optional[float], sample_source: Optional[str],
+                   margin: float = COST_MARGIN, floor_n: int = FLOOR_N) -> dict:
+    """Both levels of the reading. ALL-IN reads the sample against d_fill.
+    UNCERTAIN removes the CONTRACTUAL flat per fill from both sides — the
+    registry's own split (`cost_dial._rate_and_size_terms`) — so a flat fee
+    can no longer lend its size to an error in the spread, slippage or impact
+    model (CL-225's second half). The flat is a schedule fact at the size, not
+    an estimate; a fill whose real flat differs shows in the residual, so the
+    removal can only make the uncertain level stricter, never laxer."""
+    src = sample_source if sample_source in SAMPLE_SOURCES else None
+    xs = [float(x) for x in per_fill_shortfalls_bps]
+    blk = {
+        "decides": False,
+        "sample_source": src or "undeclared",
+        "source_note": _SOURCE_NOTE.get(src, "the caller did not say where the "
+                                              "fills came from"),
+        "all_in": fidelity_reading(xs, model_bps=d_fill, margin=margin,
+                                   floor_n=floor_n, level="all_in"),
+        "basis": ("CL-225 (2026-10-14): research/R-CL225-containment-fidelity.md; "
+                  "the band reuses R-F68-1's margin, no new parameter"),
+    }
+    if flat_per_fill_bps is None:
+        blk["uncertain"] = {"level": "uncertain", "state": UNMEASURED,
+                            "reason": "no contractual flat term supplied for the size, "
+                                      "so the uncertain component cannot be separated"}
+    else:
+        f = float(flat_per_fill_bps)
+        blk["flat_per_fill_bps"] = f
+        blk["uncertain"] = fidelity_reading([x - f for x in xs], model_bps=d_fill - f,
+                                            margin=margin, floor_n=floor_n,
+                                            level="uncertain")
+    return blk
+
+
 def contain_cost(per_fill_shortfalls_bps: Sequence[float], *,
                  round_trip_dial_bps: float,
                  margin: float = COST_MARGIN,
-                 floor_n: int = FLOOR_N) -> Containment:
+                 floor_n: int = FLOOR_N,
+                 flat_round_trip_bps: Optional[float] = None,
+                 sample_source: Optional[str] = None) -> Containment:
     """Condition (c) in one unit: per-fill (one-way) shortfalls against the
     per-fill model, the round-trip dial / 2, within the explicit margin
     (R-F68-1). Refuses a zero or negative margin rather than read a
-    correctly modelled cost as uncontainable."""
+    correctly modelled cost as uncontainable.
+
+    CL-225 (2026-10-14): the record also carries `fidelity`, two-sided and at
+    two levels (`fidelity_block`). The VERDICT is computed exactly as before
+    and never reads it."""
     if round_trip_dial_bps is None or round_trip_dial_bps <= 0:
         raise ContainmentMisuse("a non-positive cost dial cannot contain anything")
     if margin is None or margin <= 0:
@@ -235,6 +393,16 @@ def contain_cost(per_fill_shortfalls_bps: Sequence[float], *,
     }
     reason = (f"per fill vs (1 + {margin:g}) x per-fill model "
               f"{d_fill:.2f} = {limit:.2f} bps: {c.reason}")
+    if flat_round_trip_bps is not None and not (
+            0.0 <= float(flat_round_trip_bps) < float(round_trip_dial_bps)):
+        raise ContainmentMisuse(
+            f"a flat round trip of {flat_round_trip_bps!r} bps is not a part of the "
+            f"{round_trip_dial_bps!r} bps round trip it is meant to split")
+    fid = fidelity_block(
+        per_fill_shortfalls_bps, d_fill=d_fill,
+        flat_per_fill_bps=(None if flat_round_trip_bps is None
+                           else float(flat_round_trip_bps) / 2.0),
+        sample_source=sample_source, margin=margin, floor_n=floor_n)
     return Containment(c.n, c.mean_bps, c.var_bps2, c.hw_uniform_bps, c.hw_fixed_bps,
                        float(round_trip_dial_bps), c.contained, c.contained_fixed,
-                       c.point_inside, reason, c.provisional, units)
+                       c.point_inside, reason, c.provisional, units, fid)

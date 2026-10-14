@@ -612,6 +612,11 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: HEAD 617d319's CL_DISPOSITION and 54 with F73's five (vault aa3a162).
 #: On disk the same read gives 65 and 60: faults other sessions logged
 #: and have not banked, theirs to bank.
+#: RE-MEASURED 2026-10-14 by F68's second fold (CL-225 folded, CL-258 logged;
+#: session prod-7a, addendum 709) and LEFT at 54: `build_index()` on a copy of
+#: the vault at HEAD d9fa6d9 plus this fold's rows reads 252 active CL
+#: issuances, 55 without a disposition under HEAD 367b9c4's CL_DISPOSITION and
+#: 54 with "225" - the -1 and the +1 cancel.
 UNFOLDED_CL_BASELINE = 54   # LOWERED 2026-10-14 by F73 (+4 logged, -5 folded), measured on HEAD+mine
 #: F50 / CL-199 (session -a1, addendum 678) MEASURED, not reasoned. First, on
 #: the shared tree before the "199" disposition: **197 active, 136 disposed,
@@ -1276,6 +1281,7 @@ FOLDED_CL_IDS = frozenset({
     "208",    # L54 CR-FORWARD-COST-BASIS — T2 (c) per fill vs round trip / 2 within R-F68-1; T-R7 in round trips (F68)
     "209",    # L54 CR-FORWARD-COST-BASIS — the budget floor from the registry at each size, not a flat-fee table (F68)
     "210",    # L54 CR-FORWARD-COST-BASIS — T-R14's threshold named break-even, never SESOI (F68)
+    "225",    # L54 CR-FORWARD-COST-BASIS — (c) reads its lower side and the uncertain level beside the flat, never deciding (F68 second fold, addendum 709)
     "211",    # L55 CR-GHOST-IDENTITY — a process is a loop only when the file the interpreter executes is that loop's script under ROOT, re-checked at the kill (F69)
     "49",     # L56 CR-LOOP-RECORD — the judged row carries its performance profile, recorded and selecting nothing (F09)
     "69",     # L56 CR-LOOP-RECORD — every progress row and log line says WHEN and WHICH; the judge is journaled write-ahead (F09)

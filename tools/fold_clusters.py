@@ -983,7 +983,7 @@ CLUSTERS = (
     Cluster(
         key="F68-FORWARD-COST-BASIS",
         mechanism="the forward stage's cost comparisons pair figures in different units or name different quantities with one word, so a test reads stricter than it is",
-        rows=("208", "209", "210", "225"),
+        rows=("208", "209", "210", "225", "258"),
         files=("adaptive_apex/testing/containment.py", "adaptive_apex/research/forward_feedback.py", "adaptive_apex/research/forward_edge_check.py", "adaptive_apex/testing/budget_estimator.py"),
         tier=2,
         note="found while wiring addendum 665's decision 3 (F02, addendum of 2026-10-12); a unit fix changes a CHECK, so it is its own act under R3 DECLINED PROPOSALS at intake — F20-HEALTH-ESTATE: a health checker's reach, not a forward cost comparison; F50-PASS-CANNOT-BE-REVOKED: revocation of a pass, not the units a cost test compares.",

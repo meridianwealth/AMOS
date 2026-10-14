@@ -270,7 +270,9 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                       cost_dial_bps: float,
                       pooled_shortfalls_bps: Sequence,
                       own_shortfalls_bps: Optional[Sequence] = None,
-                      live_route_absent_reason: Optional[str] = None
+                      live_route_absent_reason: Optional[str] = None,
+                      own_flat_round_trip_bps: Optional[float] = None,
+                      own_sample_source: Optional[str] = None
                       ) -> T2GateResult:
     """(a) T0 parity streak unbroken through T1; (b) paper trade count
     within the spec's expected range; (c) the strategy's paper shortfall
@@ -312,7 +314,11 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
         # (d) below is unchanged: its "25% of the dial" with n counted in
         # fills is the testing spec's own words (T1_exit_up).
         from adaptive_apex.testing.containment import contain_cost
-        c = contain_cost(list(own_shortfalls_bps), round_trip_dial_bps=cost_dial_bps)
+        # CL-225 (2026-10-14): the flat split and the fills' source only
+        # feed the record's two-sided `fidelity` reading; (c) never reads it.
+        c = contain_cost(list(own_shortfalls_bps), round_trip_dial_bps=cost_dial_bps,
+                         flat_round_trip_bps=own_flat_round_trip_bps,
+                         sample_source=own_sample_source)
         containment = c.as_record()
         conditions["c_shortfall_contained_in_dial"] = bool(c.contained)
         c_note = c.reason
