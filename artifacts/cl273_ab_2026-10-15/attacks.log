@@ -1,0 +1,62 @@
+recur A 20261891 {"raw_rows": 8640, "raw_held": 1074, "raw_applied": 5895, "raw_read_adjusted": 3, "raw_other": 1668, "adj_wrong": 0, "adj_held": 889}
+recur A 20261892 {"raw_rows": 8640, "raw_held": 1088, "raw_applied": 6150, "raw_read_adjusted": 0, "raw_other": 1402, "adj_wrong": 0, "adj_held": 798}
+recur Bs 20261891 {"raw_rows": 8640, "raw_held": 1077, "raw_applied": 5895, "raw_read_adjusted": 0, "raw_other": 1668, "adj_wrong": 0, "adj_held": 1704}
+recur H2 20261891 {"raw_rows": 8640, "raw_held": 1074, "raw_applied": 5895, "raw_read_adjusted": 3, "raw_other": 1668, "adj_wrong": 0, "adj_held": 911}
+recur Bs 20261892 {"raw_rows": 8640, "raw_held": 1088, "raw_applied": 6150, "raw_read_adjusted": 0, "raw_other": 1402, "adj_wrong": 0, "adj_held": 1679}
+recur H2 20261892 {"raw_rows": 8640, "raw_held": 1088, "raw_applied": 6150, "raw_read_adjusted": 0, "raw_other": 1402, "adj_wrong": 0, "adj_held": 838}
+noread A 20261891 {"seam_decided": 13805}
+noread A 20261892 {"seam_decided": 14717}
+drift_A_20261881_1.0_1 {"seen": 6678, "applied": 6369, "adj_held": 1206, "held": 306, "raw_jump": 3, "wrong_AA": 3}
+drift_A_20261881_1.0_2 {"seen": 6678, "applied": 5664, "adj_held": 1539, "held": 1014}
+drift_A_20261881_1.0_4 {"seen": 6678, "applied": 4212, "adj_held": 2286, "held": 2466}
+jitter A 20261891 {"raw_rows": 24192, "raw_held": 2970, "raw_applied": 14742, "raw_read_adjusted": 445, "raw_other": 6035, "adj_wrong": 0, "adj_held": 2464}
+drift_A_20261881_1.0_5 {"seen": 6678, "applied": 4212, "adj_held": 2744, "held": 2466}
+drift_A_20261881_2.0_1 {"seen": 5631, "applied": 5550, "adj_held": 1464, "held": 78, "raw_jump": 3, "wrong_AA": 0}
+jitter A 20261892 {"raw_rows": 24192, "raw_held": 2926, "raw_applied": 15498, "raw_read_adjusted": 457, "raw_other": 5311, "adj_wrong": 0, "adj_held": 2251}
+drift_A_20261881_2.0_2 {"seen": 5631, "applied": 5028, "adj_held": 1874, "held": 600, "raw_jump": 3, "wrong_AA": 0}
+jitter Bs 20261891 {"raw_rows": 24192, "raw_held": 3415, "raw_applied": 14742, "raw_read_adjusted": 0, "raw_other": 6035, "adj_wrong": 0, "adj_held": 4687}
+jitter H2 20261891 {"raw_rows": 24192, "raw_held": 2970, "raw_applied": 14742, "raw_read_adjusted": 445, "raw_other": 6035, "adj_wrong": 0, "adj_held": 2464}
+jitter H2 20261892 {"raw_rows": 24192, "raw_held": 2926, "raw_applied": 15498, "raw_read_adjusted": 457, "raw_other": 5311, "adj_wrong": 0, "adj_held": 2251}
+jitter Bs 20261892 {"raw_rows": 24192, "raw_held": 3383, "raw_applied": 15498, "raw_read_adjusted": 0, "raw_other": 5311, "adj_wrong": 0, "adj_held": 4596}
+drift_A_20261881_2.0_4 {"seen": 5631, "applied": 3960, "adj_held": 2763, "held": 1668, "raw_jump": 3, "wrong_AA": 0}
+drift_A_20261881_2.0_5 {"seen": 5631, "applied": 3960, "adj_held": 2916, "held": 1668, "raw_jump": 3, "wrong_AA": 0}
+drift_A_20261882_1.0_2 {"seen": 6534, "held": 987, "adj_held": 1603, "applied": 5547}
+drift_A_20261882_1.0_1 {"seen": 6534, "applied": 6222, "adj_held": 1236, "held": 312}
+drift_A_20261882_2.0_4 {"seen": 5592, "held": 1638, "adj_held": 2748, "applied": 3954}
+drift_A_20261882_1.0_5 {"seen": 6534, "held": 2379, "adj_held": 2750, "applied": 4155}
+drift_A_20261882_1.0_4 {"seen": 6534, "held": 2379, "adj_held": 2336, "applied": 4155}
+drift_A_20261882_2.0_2 {"seen": 5592, "held": 570, "adj_held": 1892, "applied": 5022}
+drift_A_20261882_2.0_5 {"seen": 5592, "held": 1638, "adj_held": 2907, "applied": 3954}
+drift_A_20261882_2.0_1 {"seen": 5592, "applied": 5535, "adj_held": 1469, "held": 57}
+drift_A_20261883_1.0_2 {"seen": 6699, "applied": 5670, "adj_held": 1445, "held": 1027, "raw_jump": 2, "wrong_AA": 2}
+drift_A_20261883_1.0_1 {"seen": 6699, "applied": 6372, "adj_held": 1107, "held": 324, "raw_jump": 3, "wrong_AA": 3}
+drift_A_20261883_1.0_4 {"seen": 6699, "applied": 4254, "adj_held": 2182, "held": 2445}
+drift_A_20261883_1.0_5 {"seen": 6699, "applied": 4254, "adj_held": 2680, "held": 2445}
+drift_A_20261883_2.0_1 {"seen": 5628, "applied": 5592, "adj_held": 1391, "held": 36, "adj_wrong": 4}
+drift_A_20261883_2.0_2 {"seen": 5628, "applied": 5067, "adj_held": 1809, "held": 561, "adj_wrong": 4}
+drift_A_20261883_2.0_5 {"seen": 5628, "applied": 4011, "adj_held": 2877, "held": 1617, "adj_wrong": 4}
+drift_A_20261883_2.0_4 {"seen": 5628, "applied": 4011, "adj_held": 2716, "held": 1617, "adj_wrong": 4}
+drift_Bs_20261881_1.0_5 {"seen": 6678, "applied": 4209, "adj_held": 2989, "held": 2469}
+drift_Bs_20261881_1.0_4 {"seen": 6678, "applied": 4209, "adj_held": 2636, "held": 2469}
+drift_Bs_20261881_2.0_2 {"seen": 5631, "applied": 5019, "adj_held": 2554, "held": 612}
+drift_Bs_20261881_1.0_2 {"seen": 6678, "applied": 5655, "adj_held": 2040, "held": 1023}
+drift_Bs_20261881_2.0_1 {"seen": 5631, "applied": 5538, "adj_held": 2278, "held": 93}
+drift_Bs_20261881_1.0_1 {"seen": 6678, "applied": 6357, "adj_held": 1769, "held": 321}
+drift_Bs_20261881_2.0_4 {"seen": 5631, "applied": 3957, "adj_held": 3129, "held": 1674}
+drift_Bs_20261881_2.0_5 {"seen": 5631, "applied": 3957, "adj_held": 3242, "held": 1674}
+drift_Bs_20261882_1.0_2 {"seen": 6534, "held": 987, "adj_held": 2156, "applied": 5547}
+drift_Bs_20261882_1.0_1 {"seen": 6534, "applied": 6222, "adj_held": 1868, "held": 312}
+drift_Bs_20261882_1.0_4 {"seen": 6534, "held": 2379, "adj_held": 2739, "applied": 4155}
+drift_Bs_20261882_1.0_5 {"seen": 6534, "held": 2379, "adj_held": 3028, "applied": 4155}
+drift_Bs_20261882_2.0_2 {"seen": 5592, "held": 579, "adj_held": 2638, "applied": 5013}
+drift_Bs_20261882_2.0_4 {"seen": 5592, "held": 1641, "adj_held": 3187, "applied": 3951}
+drift_Bs_20261882_2.0_1 {"seen": 5592, "applied": 5523, "adj_held": 2366, "held": 69}
+drift_Bs_20261882_2.0_5 {"seen": 5592, "held": 1641, "adj_held": 3285, "applied": 3951}
+drift_Bs_20261883_1.0_5 {"seen": 6699, "applied": 4254, "adj_held": 2982, "held": 2445}
+drift_Bs_20261883_1.0_4 {"seen": 6699, "applied": 4254, "adj_held": 2619, "held": 2445}
+drift_Bs_20261883_1.0_2 {"seen": 6699, "applied": 5670, "adj_held": 2039, "held": 1029}
+drift_Bs_20261883_1.0_1 {"seen": 6699, "applied": 6372, "adj_held": 1747, "held": 327}
+drift_Bs_20261883_2.0_2 {"seen": 5628, "applied": 5058, "adj_held": 2587, "held": 570, "adj_wrong": 4}
+drift_Bs_20261883_2.0_1 {"seen": 5628, "applied": 5580, "adj_held": 2325, "held": 48, "adj_wrong": 4}
+drift_Bs_20261883_2.0_4 {"seen": 5628, "applied": 4008, "adj_held": 3138, "held": 1620, "adj_wrong": 4}
+drift_Bs_20261883_2.0_5 {"seen": 5628, "applied": 4008, "adj_held": 3258, "held": 1620, "adj_wrong": 4}

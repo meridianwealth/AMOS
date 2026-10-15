@@ -299,4 +299,10 @@ decides it; R-F70-5 - a stale repeat or a closed
 round trip of an applied split's size is DELETED, with `MISPLACED_SESSIONS`
 2 and `MISPLACED_TOL` 0.5 (R1 beside each in
 `adaptive_apex/series/split_adjust.py`). Each researched and break-tested
-above; IN FORCE, AWAITING PRESENTATION.
+above; ~~IN FORCE, AWAITING PRESENTATION~~ RATIFIED - both, by Hussain, ledger
+addendum 735 (dated 2026-10-15).
+
+*CL-273 (the seam reading's breakdown, a ruling): A against B against hybrids
+was designed and break-tested 2026-10-15, nothing built -
+`artifacts/cl273_ab_2026-10-15/preregistration.md` carries the hashed rule,
+the result, the attacks and the recommendation.*

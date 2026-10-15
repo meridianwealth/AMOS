@@ -84176,6 +84176,21 @@ FILES: `adaptive_apex/alerts/ask.py`; `scripts/loop_alerts.py` (`run_plant_sweep
 RULINGS: R-CL243-2 RATIFIED (addendum 715) and R-CL243-1 RATIFIED (addendum 722), restated, nothing new asked of them. Self-resolved here and IN FORCE, AWAITING PRESENTATION (addendum 718's route; sent to prod-35 with recommendation, verdict and evidence): R-CL261-1 (a witness moving with the series by the split's size holds a young record and never decides it) and R-F70-5 (a stale repeat or a closed round trip of an applied split's size is deleted; `MISPLACED_SESSIONS` 2, `MISPLACED_TOL` 0.5). CL-273 needs Hussain.
 FILES: `adaptive_apex/series/split_adjust.py`; `scripts/mc_f70_data_acts.py` (S7 by date, S8, S9, three plants); `tests/test_cl243_split_window.py`; `research/R-CL243-split-witness-window.md` (§5 struck and restated, §6, §7); `research/R-F70-data-gap-acts.md` (§5); `artifacts/f70_followup_2026-10-15/` (preregistration.md; gate, gate_design2, gate_design3; census, census_design2, census_design3); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "261", "271", the CL-243 comment), `adaptive_apex/health/benchmark.py` (`FAULT_CLASS` CL-271..274), `tools/fold_clusters.py` (F70's rows), `tests/test_one_register.py` (`FOLDED_CL_IDS`, `UNFOLDED_CL_BASELINE`) - all four HEAD-plus-mine blobs; vault `05-build/open-items.md` (CL-271..274, CL-243 and CL-261 Status cells, L58's note); `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note, 2026-10-15 (session prod-18), under this addendum:*
+- R-F70-5 and R-CL261-1 are RATIFIED (Hussain, addendum 735). The research note (`research/R-CL243-split-witness-window.md`, section 7) now says so.
+- CL-273's options were designed and break-tested at Hussain's request, relayed by prod-35: *"let's design and test B and then compare it with A to see if we need to choose 1 or use both as hybrid"*. This is NOT a ruling, and nothing is built.
+- The variants (A, B, Bs, H1, H2 and HB) were run as in-process wrappers around the shipped `read_record`. Fresh planted seeds 20261871..80 and drift seeds 20261881..83 were measured against a rule hashed before the run. The real cache was measured at witness lags 0, 1 and 2.
+- The rule's winner is Bs: hold any seam decision the series' own jump does not decisively confirm.
+  - Raw splits read as adjusted fall from 4,882 planted rows to 3.
+  - Served-raw in the drift worlds is 0 at every k from 1 to 5.
+  - No real-cache reading changes.
+  - The cost: correctly adjusted series are held 26% to 97% more often in planted worlds. Criterion 5 of the pre-registration did not cap that, which is stated as its limit.
+- No variant reliably fixes the adjusted-series-corrupted half. H2 does only for exact repeats, and a 1e-6 jitter defeats it.
+- Evidence: `artifacts/cl273_ab_2026-10-15/`.
+
+RULINGS: CL-273 stays with Hussain (recommendation Bs, or A as ratified); R-F70-5 and R-CL261-1 RATIFIED (735), recorded.
+FILES: `artifacts/cl273_ab_2026-10-15/` (new); `research/R-CL243-split-witness-window.md` (section 7's ratification mark).
+
 ## Addendum 733 — the HAND-OFF, ruled by Hussain: every build ends with ONE report to his assistant session naming every ruling, provisional and open row, and a build is not done until that report is sent and the cluster board shows it done; written into `FIX_DRILL.md` and `CLAUDE.md` (2026-10-15)
 
 **Ruled (Hussain, in session with his assistant session prod-35, verbatim):** *"i think the porblem here is not with you reporting. its the session not communicating to you about a open ruling or row. can we attack the root and make it a part of each build order that gets handed to each session to pass a message if there is a provisional ruling or a decision of any sort that needs hussains attention for it to get handed to amos-assistant."*
