@@ -1251,6 +1251,11 @@ CL_DISPOSITION: dict = {
     # deleted dedup or evidence store turned the drift receipt GREEN; logged
     # through the door and FIXED in the same build. CL-265 stays OPEN in F58.
     "264": "CR-LIVE-STORES",
+    # CL-265 and CL-270, BUILT as Hussain ruled them in addendum 728 (session prod-07, addendum 731):
+    # the ask rung rebuilt by replay under the ledgers' high-water mark, and a plant-caused
+    # stand-down lifting after a clean 28-day window. One act with L52's, so folded here.
+    "265": "CR-LIVE-STORES",
+    "270": "CR-LIVE-STORES",
     # F10 LOOP-COST-INPUT (2026-10-12, session eb33a9, addendum 685): the
     # creation loop never asked the registry about an instrument the fabric
     # did not target and keyed its fallback on the universe bucket's name;

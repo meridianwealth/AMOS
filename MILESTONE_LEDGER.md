@@ -84064,3 +84064,72 @@ Probed beforehand on five seeds at the tests' 800 bars: the bridging addition re
 RULINGS: none taken, asked or self-resolved. Applied: addendum 729 (CL-266), Hussain's "adopt".
 
 FILES: `adaptive_apex/research/breadth_admission.py` (`MembershipAct`, `never_fall`); `tests/test_f13_breadth_and_theme.py` (three new functions and one helper); `research/R-F13-breadth-and-theme.md` (a dated note); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 731 — CL-265 and CL-270 BUILT as Hussain ruled them in addendum 728: a lost or unreadable ask rung is rebuilt by replaying the ratchet under the ledgers' high-water mark and never reads open, and a plant-caused stand-down lifts after a clean 28-day window; both FIXED onto `L52 CR-LIVE-STORES` (2026-10-15)
+
+**Asked for.** Hussain ruled *"yes"* to the joint recommendation (addendum 728, verbatim there). prod-35 relayed the act: build both with plants and twins, keep the invariant that a deletion is never wrongly open, mark CL-265 and CL-270 FIXED, and build no route for rating-caused stand-downs. Session prod-07. The claim was taken with `--no-ruling-check`: both rulings are given, and the cluster's other open row (CL-253) is untouched.
+
+**The gaps (R3), named before the build.**
+- CL-265: `ask.read_rung` returned ASK on any missing or unreadable file. The tier stands at COMMANDS today, so a lost file opened it at once.
+- CL-270: at COMMANDS the gate refuses every ask, so the ratings that `compute_rung`'s re-earn needs could never arise, and every stand-down was permanent. The live tier has been down since 2026-10-12.
+
+**Built** (`adaptive_apex/alerts/ask.py`, `scripts/loop_alerts.py` `run_plant_sweep`):
+- **`step_rung`** is the ratchet as ruled: `compute_rung` (ruling e, unchanged), plus P2. A stand-down whose cause is `plants` lifts at a sweep when the last full window holds no GREEN plant and no rating stand-down condition. `cause` is recorded on the rung file. `cause_of` reads it from a record written before this build by `compute_rung`'s own wording, so the live record (written 2026-10-12, a GREEN of 2026-10-05) reads as plant-caused.
+- **`replay_rung`** runs `step_rung` at every recorded sweep time from the ruled initial ASK. It equals the live loop, the break test's R0 now as a property test.
+- **`read_rung`** returns the file when it holds a rung. Otherwise:
+  - it reads COMMANDS while either ledger is below its high-water mark (`floor_state`);
+  - else the ruled initial ASK when both ledgers are empty;
+  - else the replay.
+  
+  It names which as `derived`.
+- **The high-water mark** is `adaptive_apex/governance/store_floor.py`'s floor, the design the ruling names. It needs no new mechanism:
+  - it lives out of the tree and is raised on every read;
+  - it is lowered only by the owner's existing act, `tools/evidence_snapshot.py accept <path> --reason ...`, whose hint the COMMANDS reason carries.
+  
+  It is a BYTE floor with a tail hash, so it reads "fewer rows" strictly: a shorter file or rewritten bytes both trip it. A floor that cannot be read closes the gate, because a deletion must never read open. Where no floor can exist (not a git working tree, which covers every test root that is not one), the floor is absent and the replay decides.
+- **The sweep** steps nothing and writes nothing while the floor holds. When the floor holds, the ratchet's state is unknown; after an accept, the replay rebuilds it. A rebuilt rung is written back at the next sweep.
+- `adaptive_apex/governance/live_stores.py`: the `ask_rung.json` basis notes the rebuild. Its class stays K (R-CL237-2, ratified).
+
+**What it does that its check does not require.** The floor also catches a ledger REWRITTEN at the same length, and a floor file that cannot be read. The replay serves a torn rung file as well as a missing one.
+
+**Tests.** `tests/test_cl265_cl270_ask_rung.py`, 14 tests, a plant and a twin per mechanism, on real git trees:
+- **CL-270:**
+  - plant-only lift: plant, the as-built stays down; twin, a GREEN inside every window stays down;
+  - a rating stand-down never lifts, the limit;
+  - the legacy record reads as plant-caused.
+- **CL-265:**
+  - deleted during a stand-down, rebuilt closed; twin, deleted during ASK, rebuilt open;
+  - unreadable, four bodies;
+  - everything deleted reads closed until accepted; twin, a fresh install reads ASK;
+  - rewound with the rung lost reads closed; twin, the rung intact keeps the file;
+  - an unreadable floor reads closed;
+  - the sweep holds under the floor;
+  - the replay equals the live loop over 40 random weeks.
+- All 14 fail on HEAD's `ask.py` (most because the functions they call do not exist there; the gate's HEAD arm is the discriminating check). All pass on the build.
+- With `tests/test_alerts_ask.py`, `tests/test_alerts.py` and `tests/test_cl237_cl240_live_store_drift.py`: 75 passed.
+
+**Gate.** `scripts/mc_cl265_cl270_rung.py` is GREEN 6 of 6 (`artifacts/cl265_cl270_rung_2026-10-15/gate.json`). Setup: seed 728 plus a fresh seed, 40 worlds each, real git trees, each arm's intact loop as the oracle, and four losses (rung deleted, rung torn, everything deleted, ledger rewound with the rung lost).
+- **G1, never wrongly open:** HEAD read wrongly open after 46 of 80 losses, the candidate after 0.
+- **G2:** a rung lost while open is rebuilt open.
+- **G3:** the plant-only lift comes exactly at the first sweep with a full clean window (the sixth, since windows are [now − 28 d, now)), and a GREEN inside every window keeps the tier down.
+- **G4:** a fixed rating-caused stand-down never lifts in 12 sweeps, and no random world lifts one. The first run read G4 GREEN VACUOUSLY: its random worlds made no rating stand-down. That run was found, its uncommitted record was discarded, and the fixed history was added before the record kept.
+- **G5:** the replay equals the live loop at every sweep.
+- **G6:** HEAD never lifts a stand-down.
+
+**What the candidate pays.** It was wrongly closed after 24 of the 80 losses. All 24 are an everything-deleted or rewound history while the tier was open. That is the ruled price, closed until the owner acts. A rung-only loss is never wrongly closed.
+
+**Re-scored (R3, the stage):** no scenario under vault `02-scenarios/` bears on the ask tier's ratchet or its file. The set is empty.
+
+**Banked.** `CL_DISPOSITION` gains "265" and "270" onto `CR-LIVE-STORES`. CL-270's cluster is F78, but ruling 728 made one act of both under L52, so both fold there. `FOLDED_CL_IDS` gains both. `UNFOLDED_CL_BASELINE` goes 53 → 51, measured with `build_index()` on a copy of vault 0e0adcf's registers: 266 active, 53 without a disposition under HEAD's map, 51 with these two. Vault 0e0adcf: CL-265 and CL-270 FOLDED, with L52's dated note.
+
+**Suite.** Before (12:26Z to 12:36Z, before any edit to code; this build's test file was written during the run and not collected): **9,004 collected in the parallel run, 8,982 passed, 14 failed, 8 skipped**, plus `tests/test_l_metamorphic.py` serially, 3 of 3. After: the dated note below.
+
+**LEFTOVERS:**
+- a stand-down caused by RATINGS never lifts — `LIMIT — the ruling's stated limit (addendum 728); a route returns to Hussain, none built`
+- a history lost while the tier is open stays closed until the owner accepts (24 of 80 gate losses) — `LIMIT — the ruled price`
+- a torn last ledger line trips the floor until accepted — `LIMIT — the ruled price (about 17 h in the break test)`
+- the live tier, down since 2026-10-12 on the GREEN of 2026-10-05, lifts by itself at the first plant sweep after that GREEN leaves the 28-day window - the sweep of about 2026-11-02, 28.004 days after it, if no new GREEN — `LIMIT — stated so nobody reads the lift as a fault`
+- the 14 suite failures before this build — `LIMIT — not attributed here; none is in a file this build changes`
+
+RULINGS: none asked; none self-resolved. Built under CL-265 (candidate F) and CL-270 (P2) as RULED by Hussain 2026-10-15 (addendum 728, verbatim there).
+FILES: `adaptive_apex/alerts/ask.py`; `scripts/loop_alerts.py` (`run_plant_sweep`); `adaptive_apex/governance/live_stores.py` (`AFTER_CENSUS` basis); `tests/test_cl265_cl270_ask_rung.py` (new); `scripts/mc_cl265_cl270_rung.py` (new); `artifacts/cl265_cl270_rung_2026-10-15/gate.json` (new); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "265", "270"); `tests/test_one_register.py` (`FOLDED_CL_IDS`, `UNFOLDED_CL_BASELINE` 53 to 51); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-265, CL-270 FOLDED, L52 note; vault 0e0adcf)

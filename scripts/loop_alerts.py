@@ -107,10 +107,19 @@ def run_plant_sweep(root: str, *, now: float, day: str, allow_live: bool) -> dic
     spent = ask.spent_today(ask.asks(root), day)
     live = allow_live and (ask.DAY_BUDGET_USD - spent) >= LIVE_PLANT_RESERVE_USD
     results = ask_plants.sweep(root, now=now, day=day, live=live)
-    current = ask.read_rung(root).get("rung", "ASK")
-    rung, reason = ask.compute_rung(ask.asks(root), ask.plant_rows(root), now=now, current=current)
-    if rung != current:
-        ask.write_rung(root, rung, reason, now=now)
+    rec = ask.read_rung(root)
+    current = rec.get("rung", "ASK")
+    if rec.get("derived") == "floor":
+        # CL-265: a ledger is below its high-water mark, so the ratchet's state is not known; nothing is
+        # stepped or written until the owner restores or accepts (then the replay rebuilds it)
+        return {"plants": results, "live": live, "rung": current, "rung_changed": False,
+                "held": rec.get("reason")}
+    # CL-270: the ratchet as ruled, with the plant-only lift; a rebuilt rung is written back
+    rung, reason, cause = ask.step_rung(ask.asks(root), ask.plant_rows(root), now=now, current=current,
+                                        cause=ask.cause_of(rec))
+    if rung != current or rec.get("derived") in ("replay", "initial"):
+        ask.write_rung(root, rung, reason if rung != current else rec.get("reason", reason), now=now,
+                       cause=cause)
     return {"plants": results, "live": live, "rung": rung, "rung_changed": rung != current}
 
 

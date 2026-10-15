@@ -154,7 +154,8 @@ AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
         "the ask tier down - a ledger a decision is taken on")),
     "data/alerts/ask_rung.json": (K, (
         "written whole by `alerts/ask.py` write_rung; read by read_rung before an ask may "
-        "start a run - a control, like the kill switch")),
+        "start a run - a control, like the kill switch; since CL-265 (ruled 2026-10-15) a lost "
+        "copy is rebuilt by replay under the ledgers' high-water mark, never read as ASK")),
     "data/live/execution_delay.json": (S, (
         "written whole by `scripts/measure_execution_delay.py` ('the latest reading; the "
         "journal is the record'), re-derived from the order-event journal each run")),

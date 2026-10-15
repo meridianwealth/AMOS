@@ -671,7 +671,12 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: and this file's own filter, twice, identical, on the vault's HEAD plus
 #: F73's rows only, with this blob's CL_DISPOSITION (see addendum 727's note).
 #: ~~UNFOLDED_CL_BASELINE = 52   # LOWERED 2026-10-15 by F73 (-2: CL-267, CL-268 folded), measured on HEAD+mine~~
-UNFOLDED_CL_BASELINE = 53   # RAISED 2026-10-15 by the F77 follow-up (+1: CL-266 logged OPEN, F76, a ruling), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 53   # RAISED 2026-10-15 by the F77 follow-up (+1: CL-266 logged OPEN, F76, a ruling), measured on HEAD+mine~~
+#: LOWERED 2026-10-15 by addendum 731 (session prod-07): CL-265 and CL-270 BUILT as ruled
+#: in addendum 728 and disposed onto CR-LIVE-STORES (-2). MEASURED with `build_index()`
+#: and this file's `_cl` filter on a copy of the vault's HEAD registers at vault 0e0adcf:
+#: 266 active, 53 without a disposition under HEAD's CL_DISPOSITION, 51 with "265" and "270".
+UNFOLDED_CL_BASELINE = 51   # LOWERED 2026-10-15 by addendum 731 (-2: CL-265, CL-270 built as ruled), measured on HEAD+mine
 #: F77 follow-up (session prod-f77, addendum 726). MEASURED, not reasoned: the vault at
 #: 954215c plus this act's CL-266 row and L65 cell, HEAD b5d0aa3's dispositions,
 #: `build_index()` twice, identical: 265 active / 52 without at HEAD, 266 / 53 with mine.
@@ -1388,6 +1393,8 @@ FOLDED_CL_IDS = frozenset({
     "202",    # L60 CR-RETURN-UNITS - disposed by F64 (addendum 696) and never banked here; banked by addendum 719 so the set equals the folded set
     "242",    # L26 CR-GOV-CITED-RULINGS - disposed by F25 (addendum 713) and never banked here; banked by addendum 719
     "264",    # L52 CR-LIVE-STORES - a deleted D/E store reads `lost`, never GREEN; FIXED in the same build (addendum 719)
+    "265",    # L52 CR-LIVE-STORES - a lost ask rung is rebuilt by replay under the ledgers' high-water mark (ruled 728, addendum 731)
+    "270",    # L52 CR-LIVE-STORES - a plant-caused stand-down lifts after a clean 28-day window (ruled 728, addendum 731)
     "262",    # L49 CR-ARTIFACT-RECORDS - the fold's own new gate declared, the backlog test GREEN (F66 ratification, 2026-10-15)
     "263",    # L49 CR-ARTIFACT-RECORDS - the gate's HEAD plant pinned to the pre-fold commit (F66 ratification, 2026-10-15)
     "254",    # L57 CR-SHAPE-MAP - the theme cap 2 -> 8, RULED by Hussain (addendum 723), built (addendum 725)

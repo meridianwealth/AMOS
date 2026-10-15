@@ -27,6 +27,20 @@ plant in the weekly sweep reads GREEN; it is re-earned after a full window at th
 automatic forwarding of confirmed drafts into the digest's session brief (rung 2) opens only after two
 consecutive windows at >= 0.9 on at least 20 asks with zero GREEN plants. There is no rung above DRAFT.
 
+TWO RULINGS ON THE RATCHET (Hussain, 2026-10-15, ledger addendum 728; break test
+`artifacts/breaktest_cl265_cl270_2026-10-15/report.md`):
+- CL-270 (P2). As built, the stand-down was absorbing: at COMMANDS the gate refuses every ask, so the
+  ratings re-earning needs could never arise. A stand-down caused by PLANTS now lifts by itself at the
+  first sweep after a full 28-day window with no GREEN plant (`step_rung`). A stand-down caused by
+  RATINGS still does not lift: a stated limit of the ruling, not a route to build.
+- CL-265 (F). The rung file is DERIVED: replaying the ratchet at every recorded sweep reproduces it
+  (`replay_rung`). A missing or unreadable file is rebuilt by that replay, never read as ASK. While the
+  asks or the plants ledger is below the most it was ever seen to hold, it reads COMMANDS until the owner
+  restores the ledger or accepts it (`tools/evidence_snapshot.py accept <path> --reason ...`). The
+  high-water mark is `adaptive_apex/governance/store_floor.py`'s floor, the design the ruling names: out
+  of the tree, never lowered except by that accept, and stricter than a row count (a shorter file or
+  rewritten bytes both trip it).
+
 Clock: `now` and `day` are threaded in; the runner is injectable so every test runs without a model.
 """
 from __future__ import annotations
@@ -498,6 +512,10 @@ WINDOW_S = 28 * 86400
 DOWN_SHARE, UP_SHARE = 0.5, 0.9
 MIN_RATED_DOWN, MIN_RATED_UP = 10, 20
 RUNGS = ("COMMANDS", "ASK", "ASK+FORWARD")
+#: CL-265: the two ledgers whose high-water mark guards a rebuilt rung (repo-relative, forward slashes,
+#: the keys `store_floor.Floors` uses).
+FLOOR_LEDGERS = ("data/alerts/asks.jsonl", "data/alerts/ask_plants.jsonl")
+INITIAL_REASON = "initial: ruled 2026-10-04 (yes for all)"
 
 
 def _window_ratings(rows: Sequence[dict], start: float, end: float) -> Tuple[int, int]:
@@ -540,19 +558,113 @@ def compute_rung(ask_rows: Sequence[dict], plant_rows: Sequence[dict], *, now: f
     return "ASK", f"thumbs-up {ups}/{rated} in the window; forwarding needs two windows >= {UP_SHARE} on {MIN_RATED_UP}"
 
 
+def _down_condition(ask_rows: Sequence[dict], start: float, end: float) -> bool:
+    ups, downs = _window_ratings(ask_rows, start, end)
+    return ups + downs >= MIN_RATED_DOWN and downs / (ups + downs) > DOWN_SHARE
+
+
+def cause_of(record: dict) -> Optional[str]:
+    """What caused the stand-down a rung record holds: "plants", "ratings" or None. A record written
+    before CL-270 carries no `cause`; its reason says which (compute_rung's own wording)."""
+    if record.get("rung") != "COMMANDS":
+        return None
+    c = record.get("cause")
+    if c in ("plants", "ratings"):
+        return c
+    why = str(record.get("reason") or "")
+    if why.startswith("plant"):
+        return "plants"
+    if why.startswith("thumbs-down"):
+        return "ratings"
+    return None
+
+
+def step_rung(ask_rows: Sequence[dict], plant_rows: Sequence[dict], *, now: float, current: str,
+              cause: Optional[str]) -> Tuple[str, str, Optional[str]]:
+    """One sweep of the ratchet as RULED: `compute_rung` (ruling e), plus CL-270's P2 — a stand-down
+    caused by plants lifts once the last full window holds no GREEN plant and no rating stand-down
+    condition. Returns (rung, reason, cause)."""
+    rung, reason = compute_rung(ask_rows, plant_rows, now=now, current=current)
+    if current == "COMMANDS" and rung == "COMMANDS" and cause == "plants":
+        if not plants_green(plant_rows, now - WINDOW_S, now) and not _down_condition(ask_rows, now - WINDOW_S, now):
+            return ("ASK", "plant-only stand-down lifted: a full 28-day window with no GREEN plant "
+                    "(CL-270, ruled 2026-10-15)", None)
+    if rung == "COMMANDS":
+        if current != "COMMANDS":
+            cause = "plants" if reason.startswith("plant") else "ratings"
+        return rung, reason, cause
+    return rung, reason, None
+
+
+def replay_rung(ask_rows: Sequence[dict], plant_rows: Sequence[dict]) -> Tuple[str, str, Optional[str]]:
+    """The rung the live loop would hold: `step_rung` at every recorded sweep time (the `at` of the plant
+    rows a sweep writes; `compute_rung`'s windows are end-exclusive, so a sweep's own rows count from the
+    next sweep, exactly as in `scripts/loop_alerts.py`), from the ruled initial ASK."""
+    rung, reason, cause = "ASK", INITIAL_REASON, None
+    for t in sorted({float(r.get("at") or 0) for r in plant_rows}):
+        new, why, cause = step_rung(ask_rows, plant_rows, now=t, current=rung, cause=cause)
+        if new != rung:
+            reason = why
+        rung = new
+    return rung, reason, cause
+
+
+def floor_state(root: str) -> Optional[Tuple[bool, str]]:
+    """CL-265's high-water mark over the two ledgers, RAISED as they grow (`store_floor.Floors.observe`).
+    None where no floor can exist (`root` is not a git working tree: the floor lives under git's common
+    directory); else (ok, detail). A floor that cannot be read is NOT ok: this gate closes, because a
+    deletion must never read open."""
+    try:
+        from adaptive_apex.governance import live_stores as LS
+        home = LS.home(root)
+    except Exception:
+        return None
+    try:
+        from adaptive_apex.governance.store_floor import OK_STATES, Floors
+        readings = Floors(root, home).observe(FLOOR_LEDGERS)
+    except Exception as exc:
+        return False, f"the ledgers' high-water mark could not be read ({type(exc).__name__}: {exc})"
+    bad = [r for r in readings if r.state not in OK_STATES]
+    if bad:
+        return False, "; ".join(f"{r.path} {r.state} ({r.detail})" for r in bad)
+    return True, ""
+
+
 def read_rung(root: str) -> dict:
+    """The ask tier's standing. The file when it holds a rung; else (CL-265, ruled) rebuilt by replay,
+    or COMMANDS while a ledger is below its high-water mark. `derived` names how a rung not read from
+    the file was obtained: "floor", "initial" or "replay"."""
     p = os.path.join(root, RUNG_REL)
+    state = "unreadable"
     try:
         with open(p, encoding="utf-8") as fh:
-            return json.load(fh)
+            rec = json.load(fh)
+        if isinstance(rec, dict) and rec.get("rung") in RUNGS:
+            floor_state(root)                    # keep the high-water mark current on every read
+            return rec
+    except FileNotFoundError:
+        state = "missing"
     except (OSError, ValueError):
-        return {"rung": "ASK", "reason": "initial: ruled 2026-10-04 (yes for all)", "at": None}
+        state = "unreadable"
+    fl = floor_state(root)
+    if fl is not None and not fl[0]:
+        return {"rung": "COMMANDS", "at": None, "derived": "floor",
+                "reason": (f"the rung file is {state} and a ledger is below its high-water mark: {fl[1]} - "
+                           f"restore it, or accept it with tools/evidence_snapshot.py accept <path> --reason ...")}
+    a, pl = _read(root, ASKS_REL), _read(root, PLANTS_REL)
+    if not a and not pl:
+        return {"rung": "ASK", "reason": INITIAL_REASON, "at": None, "derived": "initial"}
+    rung, why, cause = replay_rung(a, pl)
+    return {"rung": rung, "reason": f"rebuilt by replay (the rung file is {state}): {why}", "at": None,
+            "cause": cause, "derived": "replay"}
 
 
-def write_rung(root: str, rung: str, reason: str, *, now: float) -> dict:
+def write_rung(root: str, rung: str, reason: str, *, now: float, cause: Optional[str] = None) -> dict:
     p = os.path.join(root, RUNG_REL)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     payload = {"rung": rung, "reason": reason, "at": now}
+    if cause:
+        payload["cause"] = cause
     tmp = p + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, sort_keys=True)
