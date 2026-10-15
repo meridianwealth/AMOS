@@ -676,7 +676,12 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: in addendum 728 and disposed onto CR-LIVE-STORES (-2). MEASURED with `build_index()`
 #: and this file's `_cl` filter on a copy of the vault's HEAD registers at vault 0e0adcf:
 #: 266 active, 53 without a disposition under HEAD's CL_DISPOSITION, 51 with "265" and "270".
-UNFOLDED_CL_BASELINE = 51   # LOWERED 2026-10-15 by addendum 731 (-2: CL-265, CL-270 built as ruled), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 51   # LOWERED 2026-10-15 by addendum 731 (-2: CL-265, CL-270 built as ruled), measured on HEAD+mine~~
+UNFOLDED_CL_BASELINE = 50   # LOWERED 2026-10-15 by CL-266's fix (-1, addendum 730, onto L62), measured on HEAD+mine
+#: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
+#: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
+#: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
+#: The -1 is CL-266 alone.
 #: F77 follow-up (session prod-f77, addendum 726). MEASURED, not reasoned: the vault at
 #: 954215c plus this act's CL-266 row and L65 cell, HEAD b5d0aa3's dispositions,
 #: `build_index()` twice, identical: 265 active / 52 without at HEAD, 266 / 53 with mine.
@@ -1401,6 +1406,7 @@ FOLDED_CL_IDS = frozenset({
     "269",    # L64 CR-CROSS-RULE-AND-PUBLISHED - earlier looks by effective breadth (built addendum 720; logged and FIXED, addendum 725)
     "267",    # L63 CR-KILL-SWITCH-READING — a UTF-8 BOM is decoded before parsing (F73, addendum 727)
     "268",    # L63 CR-KILL-SWITCH-READING — the live loop re-reads a bad switch once before halting (F73, addendum 727)
+    "266",    # L62 CR-BREADTH-AND-THEME — an addition-only act is never a never-fall FALL; the statistic unchanged (CL-266, ruled in addendum 729, built in 730)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

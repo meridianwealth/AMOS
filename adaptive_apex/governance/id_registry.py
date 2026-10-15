@@ -1495,6 +1495,11 @@ CL_DISPOSITION: dict = {
     # record, write-once and point in time (`health/breadth_schedule.py`).
     # CL-259, logged by this fold, stays OPEN in F13.
     "248": "CR-BREADTH-RECORD-SCHEDULED",
+    # CL-266 (session prod-f77, addendum 730, ruled "adopt" in addendum 729): R5's
+    # never-fall read a bridging ADDITION as a fall through the hard cluster cut;
+    # an addition-only act is now never a FALL (`breadth_admission.never_fall`),
+    # the ratified statistic unchanged. Folded onto F13's row, which owns it.
+    "266": "CR-BREADTH-AND-THEME",
 }
 
 
