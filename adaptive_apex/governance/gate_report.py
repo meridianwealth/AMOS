@@ -633,6 +633,21 @@ NON_RECORD_SITES = {
         'srec.path_for(sym).write_text("date,split\\nnot-a-date,x/y\\n", encoding="utf-8")':
             'a corrupt split-record file planted in a tempfile.mkdtemp cache (part_s5), removed after',
     },
+    # prod-07's two gates (CL-275's census, 2026-10-15): every site is inside a mkdtemp tree
+    'mc_cl265_cl270_rung.py': {
+        'open(p, "wb").write(src)':
+            "HEAD's ask.py loaded as a module from a tempfile.mkdtemp folder (head_module), never a record",
+        'rung_file.write_text(\'{"rung": "CO\', encoding="utf-8")':
+            "a torn rung file planted in a world's tempfile.mkdtemp git tree (world, loss torn_rung), removed after",
+        'p.write_text("".join(lines[:cut]), encoding="utf-8")':
+            "a plants ledger rewound inside a world's tempfile.mkdtemp git tree (world, loss rewind), removed after",
+    },
+    'mc_f58_ratified_followups.py': {
+        'open(ready, "w").close()':
+            "the holder process's ready marker in the trial's tempfile.mkdtemp folder (worker_holder)",
+        'with open(full, "w") as fh:':
+            "an evidence store planted in a trial's tempfile.mkdtemp git tree (worker_drift), removed after",
+    },
     'mc_cl251_switch_observers.py': {
         'json.dump(res, fh, indent=1, default=str)':
             'the stream of an exclusive create (open mode x) under its dated folder: it cannot replace a record',
