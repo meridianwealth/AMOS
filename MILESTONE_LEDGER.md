@@ -83511,3 +83511,29 @@ Said with it, and not ruled: this does not speed up the money question (19 paper
 
 RULINGS: four ruled by Hussain 2026-10-15, verbatim above (release model, conditional on the inventory; weekly cadence; window restart only on changed decisions; weekly GBP 10 probe); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 718 — CL-105 RULED by Hussain: provisional rulings reach him through ONE assistant session, which engineering sessions report them to and he relays through; a provisional that has been researched and break-tested stands as built, is presented to him in turn, and a rebuild is raised only when he rules against the recommendation (2026-10-15)
+
+**Ruled (Hussain, in session with prod-35, verbatim):** *"okay so provisional rulings since theyve gon through research and break testing.im happy to write it off as done as we need to move onto the other faults in the fault log as well. the way they should come to me is through a session which is my personal assistant, which is you. i should be using you to communicate with other engineering sessions and they should be using you to bring me any provisionla rulings. the way it should be is that the provisional rulings are presented and the build gets raised only when i rule against your recommendation. this way we have applied a fix and then whenever we get a chance to solve the rulings we can relook at what we fixed."*
+
+Said in answer to item 4 of the 2026-10-15 sitting, CL-105: "how provisional rulings reach you". prod-35 proposed one queue item per provisional, irreversible ones first, at most four a sitting (K = 4). **His ruling replaces that proposal.**
+
+**The rule, as recorded (the session's reading of the words above; each clause traces to them):**
+1. **The route.** Hussain has ONE assistant session (on this date, `adaptive-apex-oneclick-prod-35`). He communicates with engineering sessions through it. Engineering sessions bring every provisional ruling to it, not to him directly and not only to a ledger line.
+2. **The standing of a break-tested provisional.** A self-resolved provisional that has been researched AND break-tested stands as built. The work it belongs to is DONE, and the fault-log work moves on. Its status is IN FORCE, AWAITING PRESENTATION, not RATIFIED: it is still presented to him.
+3. **The presentation.** The assistant presents each provisional with its recommendation and break-test, when a sitting allows. Where he accepts, it becomes RATIFIED.
+4. **A rebuild only on a rule-against.** A build is raised only when he rules AGAINST the recommendation. The rebuild is then a register row (or a fault row through `tools/log_fault.py`) naming what to undo.
+
+**What it does not cover, stated so it is not read in.**
+- A provisional that has NOT been break-tested is not covered by clause 2: "since theyve gon through research and break testing" is the condition. Its building session break-tests it before reporting it (`FIX_DRILL.md`'s route, and the 2026-10-09 rule that every ruling is break-tested before it is presented).
+- The blank-bracket HALT and the HALT classes are not changed. A money-path value, an external send, or an act that places a real order is still not ACTED on before his word. Code may carry the default.
+
+**The standing backlog.** About 20 break-tested provisionals listed at ledger line 81407 and in the 2026-10-15 triage stand as built under clause 2 and enter the assistant's presentation list. Among them: R-F18-1/2, R-F23-1, R-F28-1, R-F46-1/2, R-F50-1..3, R-F53-1..3, R-F56-1, R-F02-1..6, R-F57-2..4, R-F68-1, addendum 616's three, CL-76 (a)–(e), R-CL225-1 and R-CL243-1. None is RATIFIED by this act.
+
+**LEFTOVERS:**
+- the rulings sitting's queue (`adaptive_apex/alerts/rulings.py`) and the nightly `HC.governance.interval` still model the pre-ruling route — `LIMIT — owed build: the queue should read the assistant's presentation list and IN FORCE AWAITING PRESENTATION as a status; CL-105's fold`
+- CL-105's fault row status and the queue's `I52` and `X24` — `LIMIT — updated by that fold, citing this addendum`
+- a durable pointer so a new session knows the route — `LIMIT — a dated addition to CLAUDE.md, made in this act`
+
+RULINGS: one ruled by Hussain 2026-10-15, verbatim above (CL-105: the route through his assistant session; break-tested provisionals stand as built; rebuild only on a rule-against); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum); `CLAUDE.md` (one dated addition, appended).

@@ -1095,3 +1095,10 @@ file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **What does the kill switch read when its file is missing or is not a switch, how is it re-armed, and how does anything else read it?** | `adaptive_apex/runtime/kill_switch.py` — `KillSwitch.check` is the bot's reading: a missing GLOBAL file reads STOPPED (`MISSING_FILE_FAIL_CLOSED`, ruled by Hussain), a missing scoped file still reads never fired, and a body that is not a JSON object or an `enabled` that is not a JSON boolean reads `CORRUPTED_FILE` (R-CL230-2/3, provisional), each of those naming its reason. **Re-arm is writing the file with `enabled` true — without a BOM**, which reads CORRUPTED. **Everything else reads `KillSwitch.observe`, the same single read, and never parses the file itself**: the watcher's WATCH.kill_switch, the alert rule's P0 (a missing or unreadable switch pages at P0, R-CL251-1, provisional) and the nightly Q46.C1. F4-1 fails a monitor that fires without writing the switch — a §46.3 repair, scenario change `2026-10-14-f4-switch-leg`. The gates are `scripts/mc_cl230_kill_switch_missing_file.py` and `scripts/mc_cl251_switch_observers.py` |
+
+*Dated addition, 2026-10-15 (append, not a table edit; CL-105 ruled by
+Hussain, ledger addendum 718):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **I self-resolved a provisional ruling — who do I tell, and do I keep building on it?** | ledger addendum 718, verbatim. Hussain has ONE assistant session (on 2026-10-15, adaptive-apex-oneclick-prod-35); send it every provisional with its recommendation and break-test, by SendMessage, never only as a ledger line. A provisional that has been researched AND break-tested stands as built and your row is DONE — it reads IN FORCE, AWAITING PRESENTATION, never RATIFIED, until he accepts it. A rebuild is raised only when he rules AGAINST the recommendation. An un-break-tested provisional is break-tested first; the blank-bracket HALT and the HALT classes are unchanged |
