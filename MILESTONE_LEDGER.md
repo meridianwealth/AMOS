@@ -84451,3 +84451,39 @@ FILES: `tools/fold_clusters.py` (`GAME_PLAN`, `PROTOCOL`, `main`); `MILESTONE_LE
 
 RULINGS: none asked. CL-255 reads "Needs a ruling: no". R-F66-1..4 (addendum 688) and R-F66b-1..5 (707, 715) are untouched; R-F66b-3's "a stdout dump is not a site" stands, which is why redirect gates are a list of their own. Six choices are SELF-RESOLVED under addendum 477 and break-tested by the gate against named alternatives. Under addendum 718 each is **IN FORCE, AWAITING PRESENTATION**, and all six go to Hussain's assistant session in the hand-off report: R-CL255-1 scope, R-CL255-2 unit and verbs, R-CL255-3 argv taint, R-CL255-4 elsewhere, R-CL255-5 redirect list, R-CL255-6 the frozen backlog (research note §2).
 FILES: `adaptive_apex/governance/gate_report.py`, `scripts/mc_cl255_census_reach.py`, `tests/test_cl255_census_reach.py`, `research/R-CL255-census-reach.md`, `artifacts/mc_cl255_census_reach_2026-10-15.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, vault `05-build/open-items.md` (rows L49, CL-255)
+
+## Addendum 741 — F70 `DATA-GAP-OPEN-ITEMS` CLOSED (session prod-18): CL-273 folded as RULED A (addendum 737), a stated limit; **CL-274 FIXED as a repair of the check alone - F70's S6 accepts a fail-closed refusal between 1x and 2x its placement line**; **CL-272 a stated LIMIT, its candidate fix refuted twice under pre-registered rules**; R-F70-5 and R-CL261-1 marked RATIFIED (735); every F70 row folded (2026-10-15)
+
+**Asked (prod-35, relaying Hussain, 2026-10-15):** fold CL-273 as RULED A (addendum 737: *"A for cl 273"*), then finish F70: CL-272 and CL-274 are engineering. R-F70-5 and R-CL261-1 RATIFIED, verbatim *"accepted"* (addendum 735).
+
+**1. CL-273 - folded as RULED A.** No code change. The seam reading stays as R-CL243-2 ratified it, and its two failure modes are a stated LIMIT that re-opens on any real-cache instance (`artifacts/cl273_ab_2026-10-15/`). This is now said in `adaptive_apex/series/split_adjust.py`'s docstring, the research note section 8, CL-273's Status cell and L58.
+
+**2. CL-274 - FIXED, the check alone (R3: never in the same act as a build; nothing in `split_adjust` behaves differently).**
+- The defect: S6 demanded an exact application at every NOMINAL z >= `WITNESS_PLACE_K`, but the code places on the ESTIMATED deviation. Near the line it refuses fail-closed, and S6 read that RED.
+- The repair: between 1x and 2x the line (S1's own "well above the noise") a refusal that leaves the series unchanged passes. ALREADY_ADJUSTED is RED at every z, and an inexact application is RED everywhere.
+- Pre-registered and hashed before the change (`artifacts/f70_close_2026-10-15/prereg_cl274.md`). Every criterion held:
+  - S6 is GREEN on 20261535 and 20261538, where it was RED on HEAD, both only through the band;
+  - S6 is GREEN on ten fresh seeds, 20261901..10;
+  - every plant's verdict is unchanged, and `raw_witness` is still RED on S6.
+- Fresh seed 20261903 reads S7 RED. That is CL-272's and CL-273's mechanisms (30 misplaced, 6 read adjusted, at 4% hourly noise and ratio 1.25), not this repair.
+
+**3. CL-272 - a stated LIMIT (R-CL272-1, self-resolved, IN FORCE, AWAITING PRESENTATION).** The candidate P1 gave the witness path the noise path's condition 2: refuse when the chosen bar's own move is nearer zero than the split. P2 (placing at the ex-date's opening bar instead) is not built: it's would breach R-F70-1's ratified placement standard, about 2 of that bar's deviations against 8. Two pre-registered tests (`prereg_cl272.md`, hashed twice) refuted P1:
+- On ten fresh seeds it changed nothing. The one misplacement there (1 in 2,400 full-series worlds) was a genuine 7.4 sd move of the split's size beside a true bar that an opposite move had cancelled.
+- On twenty more fresh seeds the shipped code misplaced nothing, and P1 refused 17 placements that were EXACT.
+- On the seen seed 20261903 it removed 16 misplacements. So the chosen bar's own move does not separate a misplaced split from a correctly placed one whose bar carries an opposite move.
+- Real cache: 0 changes at lags 0..2 for P1, and 0 instances of CL-272.
+
+**4. The ratifications marked.** R-F70-5 and R-CL261-1 are RATIFIED (735) in the `split_adjust` docstring and research note section 7. Section 8 records the close.
+
+**Tests.** `tests/test_cl243_split_window.py` goes 30 -> 31: `test_s6_accepts_a_fail_closed_refusal_only_between_one_and_two_times_the_line` is added by function and pins the band both ways. `tests/test_one_register.py`: `FOLDED_CL_IDS` gains "272", "273" and "274"; `UNFOLDED_CL_BASELINE` 52 -> 47, MEASURED on HEAD f5ffcb1 plus these blobs against vault HEAD c46d86b plus this act's vault blob: 47 unfolded, where plain HEAD reads 50 there (its literal, 51, one high; the live vault reads one more for a peer's uncommitted CL-276 row). With these blobs the register's fault tests pass; the three build-order tests that fail fail identically on plain HEAD (the cost-and-paper build order's uncommitted live edits).
+
+**Suite.** On the shared tree (xdist 16, the serial-only metamorphic test deselected), after this build on 65a9f23: 9,009 passed, 14 failed, 8 skipped. Against addendum 732's after-run (9,002 / 14 / 8) two failures cleared and two appeared, neither naming a file of this build: `test_l_metamorphic.py::test_a_loop_writing_between_the_two_builds_cannot_move_a_key` passes alone (a parallel-run flake) and `test_register_schema_conformance.py::test_a_built_claim_names_what_verified_it` reads row CP-PAPER-SIG (another session's addendum 737 edit). The F70 test files pass (31 + 19).
+
+**LEFTOVERS:**
+- CL-274 - `FIXED CL-274`
+- CL-273's two failure modes - `RULING CL-273` (ruled A, addendum 737; a stated limit, re-opened by a real-cache instance)
+- CL-272's two mechanisms - `LIMIT — no data-driven separator inside the ruled match and R-F70-1's placement standard; P1 refuted twice; re-opened by a real-cache instance`
+- the P1 harness and runs under `artifacts/f70_close_2026-10-15/` - `LIMIT — evidence of a refuted design, never this build's measurement`
+
+RULINGS: CL-273 RULED A by Hussain (addendum 737), folded here; R-F70-5 and R-CL261-1 RATIFIED (735), marked. Self-resolved here, IN FORCE, AWAITING PRESENTATION (addendum 718's route; reported to the assistant): R-CL272-1 - CL-272 is a stated limit, re-opened by any real-cache instance; and the CL-274 repair of S6's line (a check change, S1's margin).
+FILES: `scripts/mc_f70_data_acts.py` (S6's band); `adaptive_apex/series/split_adjust.py` (docstring only); `tests/test_cl243_split_window.py`; `research/R-CL243-split-witness-window.md` (section 8); `artifacts/f70_close_2026-10-15/` (prereg_cl274.md and its hash, cl274/ gate records, prereg_cl272.md with its two hashes, cl272_harness.py, cl272_runs/); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "272", "273", "274") and `tests/test_one_register.py` (`FOLDED_CL_IDS`, `UNFOLDED_CL_BASELINE`), HEAD-plus-mine blobs; vault `05-build/open-items.md` (CL-272, CL-273 and CL-274 Status cells, L58's note); `MILESTONE_LEDGER.md` (this addendum).

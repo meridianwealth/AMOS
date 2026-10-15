@@ -34,7 +34,10 @@ INVARIANTS
      |log factor| >= WITNESS_MIN_LOG on the right day that the ruled match
      finds, and that stands >= WITNESS_PLACE_K deviations of the event bar's
      noise, is applied exactly (below that it is refused: placement would be
-     a guess).
+     a guess). Between 1x and 2x the multiple (S1's "well above the noise")
+     a FAIL-CLOSED refusal with the series unchanged also passes - the code
+     places on the estimated deviation, the scope is nominal (CL-274,
+     2026-10-15); ALREADY_ADJUSTED is RED at every z.
   S5 the data layer: no record file -> the raw series, a corrupt record file
      -> the raw series and no exception, a confirmed record -> adjusted; and
      a .US DAILY series (the vendor's adjusted close) is never touched.
@@ -292,7 +295,17 @@ def judge_s(res: dict) -> dict:
     wit = [r for r in rows if r.get("shape") == "intraday" and r["state"] == "RAW"
            and r["off"] == 0 and abs(math.log(r["ratio"])) >= sa.WITNESS_MIN_LOG
            and r["ruled"] and r["z_nominal"] >= sa.WITNESS_PLACE_K]
-    s6 = len(wit) > 0 and all(r["verdict"] == sa.APPLIED and r["exact"] for r in wit)
+    # CL-274 (2026-10-15): the code places on the ESTIMATED deviation, the
+    # scope is NOMINAL; between 1x and 2x the multiple (S1's "well above the
+    # noise") a fail-closed refusal with the series unchanged is correct, and
+    # only ALREADY_ADJUSTED or an inexact application is RED there
+    # (`artifacts/f70_close_2026-10-15/prereg_cl274.md`)
+    def s6_ok(r):
+        if r["verdict"] == sa.APPLIED:
+            return bool(r["exact"])
+        return (r["z_nominal"] < 2 * sa.WITNESS_PLACE_K and not r["changed"]
+                and r["verdict"] in (sa.NOT_THE_RATIO, sa.UNDISCRIMINATED, sa.DISAGREES))
+    s6 = len(wit) > 0 and all(s6_ok(r) for r in wit)
     return {"S1": s1, "S2": s2, "S3": s3, "S4": s4, "S6": s6,
             "_counts": {"raw_seen": len(seen),
                         "raw_seen_applied": sum(r["verdict"] == sa.APPLIED for r in seen),

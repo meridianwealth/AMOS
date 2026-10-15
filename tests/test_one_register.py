@@ -683,7 +683,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: CR-ARTIFACT-RECORDS (-1). MEASURED with `build_index()` and this file's `_cl`
 #: filter, twice, identical, on a copy of the vault at HEAD c70e3f5: 271 active,
 #: 52 without a disposition under HEAD's CL_DISPOSITION, 51 with "255" (max id 275).
-UNFOLDED_CL_BASELINE = 51   # LOWERED 2026-10-15 by F66 (-1: CL-255 folded onto L49), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 51~~   # LOWERED 2026-10-15 by F66 (-1: CL-255 folded onto L49), measured on HEAD+mine
+UNFOLDED_CL_BASELINE = 47   # LOWERED 2026-10-15 by the F70 close (-3: CL-272, CL-273, CL-274 onto L58, addendum 741), measured on HEAD+mine
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1381,6 +1382,9 @@ FOLDED_CL_IDS = frozenset({
     "243",    # L58 CR-DATA-ACTS — a fresh .US intraday split read at its matched bar from the first session, or held, never served raw (F70 second fold, addendum 711)
     "261",    # L58 CR-DATA-ACTS — a witness carrying the split itself holds a young record and never decides it (F70 follow-up, CL-261)
     "271",    # L58 CR-DATA-ACTS — a print from the other side of an applied split is deleted, never served (F70 follow-up, logged and FIXED)
+    "272",    # L58 CR-DATA-ACTS — a split beside a move of its own size can be placed off: a stated LIMIT, P1 refuted (F70 close, R-CL272-1)
+    "273",    # L58 CR-DATA-ACTS — the seam reading's thin-session breakdown: RULED A, a stated LIMIT (addendum 737)
+    "274",    # L58 CR-DATA-ACTS — F70's S6 accepts a fail-closed refusal between 1x and 2x its line (F70 close, FIXED)
     "216",    # L61 CR-COST-NOTIONAL-BASIS — a measured block says where its figure is true, reads the row's map, declares a touch figure a lower bound; the carry starts from the figure's size (F10)
     "217",    # L61 CR-COST-NOTIONAL-BASIS — the measurement grid contains the coverage grid and both decision notionals, checked (F10)
     "18",     # L62 CR-BREADTH-AND-THEME — the ruled effective rank recorded yearly with its sd; never-fall read on cluster representatives (F13)

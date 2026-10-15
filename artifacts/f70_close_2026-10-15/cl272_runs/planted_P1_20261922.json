@@ -1,0 +1,23 @@
+{
+ "full_raw_rows": 288,
+ "full_exact": 231,
+ "asof_raw_rows": 5184,
+ "asof_exact": 3936,
+ "full_adj_applied": 0,
+ "asof_adj_applied": 0,
+ "asof_held": 462,
+ "full_served_raw": 57,
+ "full_served_raw_NOT_THE_RATIO": 56,
+ "asof_served_raw": 786,
+ "asof_served_raw_NOT_THE_RATIO": 768,
+ "full_served_raw_DISAGREES": 1,
+ "asof_served_raw_DISAGREES": 18,
+ "s_raw_rows": 240,
+ "s_served_raw": 102,
+ "s_served_raw_UNDISCRIMINATED": 61,
+ "s_adj_applied": 0,
+ "s_served_raw_ALREADY_ADJUSTED": 11,
+ "s_exact": 138,
+ "s_served_raw_NOT_THE_RATIO": 28,
+ "s_served_raw_DISAGREES": 2
+}

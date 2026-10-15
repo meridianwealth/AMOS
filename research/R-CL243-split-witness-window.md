@@ -306,3 +306,21 @@ addendum 735 (dated 2026-10-15).
 was designed and break-tested 2026-10-15, nothing built -
 `artifacts/cl273_ab_2026-10-15/preregistration.md` carries the hashed rule,
 the result, the attacks and the recommendation.*
+
+## 8. F70 closed (session prod-18, 2026-10-15)
+
+**CL-273 - RULED A (Hussain, addendum 737).** The seam reading stays as R-CL243-2 ratified it. Its two failure modes are a stated LIMIT and re-open on any real-cache instance. Section 7's comparison (`artifacts/cl273_ab_2026-10-15/`) is the evidence.
+
+**CL-274 - FIXED (a repair of the check, its own act).** F70's S6 now accepts a fail-closed refusal with the series unchanged between 1x and 2x `WITNESS_PLACE_K` nominal deviations, which is S1's own "well above the noise". ALREADY_ADJUSTED is RED at every z. The pre-registered rule held (`artifacts/f70_close_2026-10-15/prereg_cl274.md`, hashed before the change):
+- S6 is GREEN on the two seeds where it was RED on HEAD, both RED only through that band;
+- S6 is GREEN on ten fresh seeds;
+- every plant's verdict is unchanged, and `raw_witness` is still RED.
+
+**CL-272 - a stated LIMIT (self-resolved R-CL272-1, IN FORCE, AWAITING PRESENTATION).** Two pre-registered tests refuted P1, the witness path's missing condition 2 (refuse when the chosen bar's own move is nearer zero than the split; `artifacts/f70_close_2026-10-15/prereg_cl272.md`).
+- On ten fresh seeds it changed nothing: the one misplacement there was a genuine 7.4 sd move of the split's size next to the true bar, which agrees with the split.
+- On twenty more it refused 17 placements that were EXACT, while the shipped code misplaced none.
+- On the seen seed 20261903 it removed 16 misplacements. So the chosen bar's own move does not separate a misplaced split from a correctly placed one whose bar carries an opposite move.
+- Placing at the ex-date's opening bar instead would breach R-F70-1's ratified placement standard (about 2 of that bar's deviations against 8).
+- Measured at 1 in 2,400 fresh full-series worlds, and 0 of 214 real records.
+
+**Agreement:** the measurements agree that neither CL-272 nor CL-273 has a data-driven separator inside the ruled match. Both are recorded as limits with a re-open trigger rather than guarded by a rule that would err the other way.

@@ -1420,6 +1420,15 @@ CL_DISPOSITION: dict = {
     # deleted (`split_adjust.misplaced_prints`). CL-272..274 stay OPEN in F70.
     "261": "CR-DATA-ACTS",
     "271": "CR-DATA-ACTS",
+    # F70 closed (2026-10-15, session prod-18, addendum 741). CL-272 - a
+    # stated LIMIT (R-CL272-1, self-resolved): a split whose own bar carries an
+    # opposite move beside a move of the split's size can be placed off; no
+    # data-driven rule separated it (P1 refuted twice). CL-273 - RULED A
+    # (Hussain, addendum 737), a stated LIMIT. CL-274 - FIXED: F70's S6 takes
+    # a fail-closed refusal between 1x and 2x the placement line.
+    "272": "CR-DATA-ACTS",
+    "273": "CR-DATA-ACTS",
+    "274": "CR-DATA-ACTS",
     # F64 RCL16-RETURN-UNITS (2026-10-13, session f64, addendum 696): the
     # creation limit was always fed log returns (the row's figures were a
     # double conversion); the forward re-fit handed SIMPLE returns to the

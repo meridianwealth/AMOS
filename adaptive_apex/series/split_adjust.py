@@ -137,6 +137,22 @@ real move of the split's size" are the same data on the day - and after the
 hold the witness is read as before.
 `research/R-CL243-split-witness-window.md` §7.
 
+R-F70-5 (the deletion) and R-CL261-1 (the hold) are RATIFIED (Hussain, ledger
+addendum 735).
+
+TWO STATED LIMITS, each re-opened by any real-cache instance (F70 close,
+2026-10-15). CL-273 - RULED A (Hussain, addendum 737): the seam reading can
+misread a thin or drifting first session both ways (an adjusted series
+applied, a raw split read adjusted); a guard that holds what the series' own
+jump does not confirm removed the second half at a cost in held adjusted
+series and was not taken (`artifacts/cl273_ab_2026-10-15/`). CL-272 -
+self-resolved, IN FORCE, AWAITING PRESENTATION (R-CL272-1): a split whose own
+bar carries a market move against it, with a move of the split's size beside
+it in the ruled window, can be placed one to three bars off; refusing when
+the chosen bar's own move contradicts the split refused as many CORRECT
+placements as wrong ones (`artifacts/f70_close_2026-10-15/prereg_cl272.md`).
+Neither has been seen on the real cache.
+
 DETERMINISM. Pure functions of their arguments.
 """
 

@@ -428,6 +428,28 @@ def test_the_window_gate_is_green_and_its_twin_plant_red():
     assert red.returncode == 1 and "'S7': False" in red.stdout
 
 
+def test_s6_accepts_a_fail_closed_refusal_only_between_one_and_two_times_the_line():
+    """CL-274: the code places on the ESTIMATED deviation, S6's scope is
+    NOMINAL. Between K and 2K a refusal that leaves the series unchanged is
+    correct; at or above 2K, and for ALREADY_ADJUSTED at any z, it is RED.
+    Planted seeds 20261535 and 20261538 were RED on exactly such rows."""
+    sys.path.insert(0, str(REPO))
+    import scripts.mc_f70_data_acts as G
+    K = sa.WITNESS_PLACE_K
+
+    def judge(row):
+        base = {"shape": "intraday", "state": "RAW", "off": 0, "ratio": 3.0,
+                "ruled": True, "exact": None, "changed": False}
+        base.update(row)
+        return G.judge_s({"rows": [base], "masked": []})["S6"]
+    assert judge({"verdict": sa.NOT_THE_RATIO, "z_nominal": 1.2 * K})
+    assert not judge({"verdict": sa.NOT_THE_RATIO, "z_nominal": 2.0 * K})
+    assert not judge({"verdict": sa.ALREADY_ADJUSTED, "z_nominal": 1.2 * K})
+    assert not judge({"verdict": sa.NOT_THE_RATIO, "z_nominal": 1.2 * K, "changed": True})
+    assert judge({"verdict": sa.APPLIED, "exact": True, "z_nominal": 3 * K})
+    assert not judge({"verdict": sa.APPLIED, "exact": False, "z_nominal": 1.2 * K})
+
+
 def test_the_other_side_and_witness_parts_are_green_and_their_plants_red():
     ok = _gate()
     assert "'S8': True" in ok.stdout and "'S9': True" in ok.stdout
