@@ -83808,3 +83808,31 @@ Addendum 715 had already ratified the provisionals of addenda 705 to 712 by name
 
 RULINGS: one ruled by Hussain 2026-10-15, verbatim above (every self-resolved provisional on record ratified, the list as enumerated); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 723 — CL-254 RULED by Hussain: the theme cap rises from 2 to 8 variants per theme per instrument, on the bar that the family false-pass rate stays under its 0.05 limit, NOT the pre-registered "no measurable rise" rule, which read 3; prod-49 makes the dated admission in `config/theme_variants.yaml` (2026-10-15)
+
+**Ruled (Hussain, in session with his assistant session prod-35, verbatim):** *"cl 254 8"*
+
+It was said in answer to prod-35's presentation of CL-254 on 2026-10-15. That presentation put the cap of 3 as the recommendation, the reading of the pre-registered decision rule D-B2, and set out the alternative in these words: *"if your bar is the 0.05 limit itself rather than no measurable rise, a cap of 8 roughly quadruples power, from 0.11 to 0.39, and stays inside the limit at 0.025 to 0.030."* **He chose 8, against the recommendation.** The decision rule for this cap is therefore the family false-pass LIMIT (0.05), not D-B2's "no rise beyond 2 standard errors".
+
+**What it rests on (addendum 720, prod-49).** B2's world was re-run against the SHIPPED cross-rule door, in the door's realistic pool: the theme plus 6 other rules on the instrument, with one edge variant. Family false pass and power:
+
+| Cap | False pass | Power |
+|---|---|---|
+| 2 | 0.015 | 0.11 |
+| 3 | 0.018 | 0.17 |
+| 4 | 0.023 | 0.23 |
+| 8 | 0.025 | 0.39 |
+
+Seed 11 agrees within 0.01; its worst figure is 0.030 at cap 8. Evidence: `research/R-F08-cross-rule-and-published.md` §8 and `artifacts/f08_ratified_limits_2026-10-15/`.
+
+**What it costs, stated with the ruling.** The false-pass rate rises from 0.015 to about 0.025–0.030. That is measurably higher, which is why D-B2 refused it, but it is inside 0.05. It holds only while the cross-rule door counts every variant. If the door is reverted to RECORD (`CROSS_RULE_POLICY`), this measurement no longer applies and the cap returns to him.
+
+**The act.** `config/theme_variants.yaml` changes only by a DATED admission naming what it tests (addendum 694); editing it is a governance act, and this addendum is its authority. prod-49 makes that edit, citing this addendum, with its own suite run.
+
+**LEFTOVERS:**
+- the config edit and its dated admission — `LIMIT — prod-49's act under this ruling`
+- nothing reads the cap's measured false-pass rate nightly — `LIMIT — the same gap as the re-open rate addendum 720 names; a fault row if a session finds it worth building`
+
+RULINGS: one ruled by Hussain 2026-10-15, verbatim above (CL-254: cap 8, bar = the 0.05 limit, against the recommendation of 3); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
