@@ -84040,3 +84040,27 @@ So the statistic stays, and the rule is added. **The rule was designed after bot
 
 RULINGS: one ruled by Hussain 2026-10-15, verbatim above (CL-266: the addition-only rule over the ratified statistic); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 730 — CL-266 BUILT as Hussain ruled it in addendum 729: an act that only ADDS families is never a never-fall FALL, over the ratified statistic, with both deltas and what the statistic alone read still recorded; the fold (the disposition, the ratchet, the vault Status cell) follows in a dated note when another session's claim on those lines is released (2026-10-15)
+
+Session prod-f7 (fold claim prod-f77), asked by session prod-35. Claimed at `7c1368c` for `adaptive_apex/research/breadth_admission.py` `never_fall` and `MembershipAct`, the F13 tests and research note only, with `--no-ruling-check`. The claim tool reads F76 as ruling-blocked by CL-246, CL-247 and CL-266. CL-266 is ruled (addendum 729) and the row cells the tool reads have not caught up; CL-246 and CL-247 are unruled and nothing of theirs is touched. `adaptive_apex/governance/id_registry.py` `CL_DISPOSITION` and `tests/test_one_register.py`'s two ratchets are held by session prod-07 (F78), so the fold waits on that claim.
+
+**Built.** `never_fall` reads the statistic exactly as ratified (R-F13-2: cluster representatives at `REP_CUT_RHO` 0.50, paired, D8's FALL rule), then applies the ruled rule. An act whose old membership is a strict subset of its new one is `addition_only`, and its state is HOLDS. `MembershipAct` carries two new fields: `addition_only`, and `statistic_state`, which is what the statistic alone read. `as_dict` records both beside the two deltas, and its rule text names the addition rule. A record that holds a bridging addition therefore still shows that the statistic would have called it a FALL. An identical membership is not an addition and reads by the statistic.
+
+**Tests** (`tests/test_f13_breadth_and_theme.py`, three new functions by identity; 52 → 55 with `tests/test_f77_breadth_schedule.py`, all pass):
+- PLANT, `test_an_addition_only_act_is_never_a_fall_and_records_what_the_statistic_read`: a bridging addition, statistic FALL (representative delta below -0.5, raw delta positive), state HOLDS. Checked against HEAD's `never_fall`, which reads the same act FALL.
+- TWIN, `test_an_act_that_drops_anything_still_reads_by_the_statistic`: a pure drop, a MIXED act (bridge added AND a source dropped) and no change at all each read exactly by the statistic. This pins the stated gap.
+- The attack, `test_bridge_then_drop_reads_as_the_statistic_always_did`: once a bridge is in, dropping the source it merged reads HOLDS, while the same drop with no bridge reads FALL. This pins R-F13-2's own property.
+
+Probed beforehand on five seeds at the tests' 800 bars: the bridging addition read representative -0.77 to -0.82 against raw +0.36 to +0.43 on every seed.
+
+**Not moved.** `scripts/mc_f13_breadth.py` calls `never_fall` only for R3's cap act, which is a drop and is reported only, so its verdicts cannot change. The breadth records already written are write-once and are not re-read by this rule. `tools/breadth.py record` passes each comparison through `never_fall`, so the next scheduled record applies the rule as built.
+
+**LEFTOVERS.**
+- CL-266's disposition, `FOLDED_CL_IDS`, the ratchet -1 and its vault Status cell FIXED — `LIMIT — waits on session prod-07's claim on those lines; a dated note under this addendum lands them`
+- the mixed act and the bridged source's later drop — `LIMIT — the known gaps ruled with CL-266 (addendum 729), pinned by the twin and the attack test`
+- the rule is post-hoc and untested on the real reference streams — `LIMIT — stated with the ruling`
+
+RULINGS: none taken, asked or self-resolved. Applied: addendum 729 (CL-266), Hussain's "adopt".
+
+FILES: `adaptive_apex/research/breadth_admission.py` (`MembershipAct`, `never_fall`); `tests/test_f13_breadth_and_theme.py` (three new functions and one helper); `research/R-F13-breadth-and-theme.md` (a dated note); `MILESTONE_LEDGER.md` (this addendum).

@@ -125,6 +125,60 @@ def test_an_immaterial_but_significant_drop_is_not_a_fall():
     assert abs(act.representative.delta) < ba.FALL_FLOOR
 
 
+def _bridge_world(seed=1, w=0.9, n=T):
+    """CL-266's shape: three independent sources, A and B loading 0.67 on a
+    shared factor (two clusters at the 0.50 cut), and C loading `w` on it,
+    which bridges them (`artifacts/breaktest_rf77_2_2026-10-15/repcut/`)."""
+    rng = np.random.default_rng(seed)
+    f = rng.standard_normal(n)
+    mix = lambda a: (a * f + math.sqrt(1 - a * a) * rng.standard_normal(n)).tolist()
+    s = {f"I{i}": rng.standard_normal(n).tolist() for i in range(3)}
+    s.update(A=mix(0.67), B=mix(0.67), C=mix(w))
+    return s, ["I0", "I1", "I2", "A", "B"]
+
+
+def test_an_addition_only_act_is_never_a_fall_and_records_what_the_statistic_read():
+    """CL-266 PLANT (ruled "adopt", addendum 729): adding a bridging family
+    merges two clusters, so the statistic alone reads FALL while the raw rank
+    rises; the addition-only rule holds it, and both readings stay recorded."""
+    s, base = _bridge_world()
+    act = ba.never_fall(s, base, base + ["C"], label="bridge added", seed=1, draws=30)
+    assert act.statistic_state == ba.FALL, "the plant must be the statistic's false FALL"
+    assert act.representative.delta < -0.5 and act.raw.delta > 0
+    assert act.addition_only and act.state == ba.HOLDS
+    d = act.as_dict()
+    assert d["statistic_state"] == ba.FALL and d["state"] == ba.HOLDS and d["addition_only"]
+    assert d["raw_effective_rank"]["delta"] > 0
+
+
+def test_an_act_that_drops_anything_still_reads_by_the_statistic():
+    """CL-266 TWIN: a pure drop and a MIXED act (the bridge added AND a source
+    dropped) are not addition-only, so each reads exactly as the statistic does
+    — the stated gap: a mixed act can still carry the false alarm."""
+    s, base = _bridge_world()
+    drop = ba.never_fall(s, base, ["I0", "I1", "A", "B"], label="drop", seed=1, draws=30)
+    mixed = ba.never_fall(s, base, ["I0", "I1", "A", "B", "C"], label="mixed", seed=1, draws=30)
+    same = ba.never_fall(s, base, list(base), label="no change", seed=1, draws=30)
+    for act in (drop, mixed, same):
+        assert not act.addition_only and act.state == act.statistic_state
+    assert drop.state == ba.FALL and mixed.state == ba.FALL
+
+
+def test_bridge_then_drop_reads_as_the_statistic_always_did():
+    """CL-266's attack, kept as a test (addendum 729's known gap): once the
+    bridge is in, dropping the source it merged reads HOLDS, where with no
+    bridge the same drop is a FALL. The rule does not cause it — the act drops
+    a family, so the statistic decides — and this pins it as R-F13-2's own
+    property, so a change to it is seen."""
+    s, base = _bridge_world()
+    no_bridge = ba.never_fall(s, base, ["I0", "I1", "I2", "A"], label="drop B", seed=1, draws=30)
+    after = ba.never_fall(s, base + ["C"], ["I0", "I1", "I2", "A", "C"],
+                          label="drop B after the bridge", seed=1, draws=30)
+    assert no_bridge.state == ba.FALL
+    assert not after.addition_only and after.state == after.statistic_state == ba.HOLDS
+    assert abs(after.representative.delta) < ba.FALL_FLOOR
+
+
 def test_paired_is_seeded():
     w, _m, _r = _world()
     names = sorted(w)

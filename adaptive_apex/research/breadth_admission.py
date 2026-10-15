@@ -260,26 +260,53 @@ class MembershipAct:
     representative: Paired
     raw: Paired
     state: str
+    #: The act only ADDS families (old a strict subset of new): never a FALL
+    #: (CL-266, ruled by Hussain, addendum 729).
+    addition_only: bool = False
+    #: What the representative statistic alone reads, before the addition rule:
+    #: kept so a held addition the statistic would call a FALL stays visible.
+    statistic_state: str = ""
 
     def as_dict(self) -> dict:
         r, w = self.representative, self.raw
         return {"label": self.label, "state": self.state,
+                "addition_only": self.addition_only,
+                "statistic_state": self.statistic_state or self.state,
                 "representative": {"old": round(r.old, 4), "new": round(r.new, 4),
                                    "delta": round(r.delta, 4), "sd": round(r.sd, 4)},
                 "raw_effective_rank": {"old": round(w.old, 4), "new": round(w.new, 4),
                                        "delta": round(w.delta, 4), "sd": round(w.sd, 4)},
-                "rule": f"FALL iff representative delta < -max({FALL_Z} x sd, {FALL_FLOOR})"}
+                "rule": (f"FALL iff representative delta < -max({FALL_Z} x sd, {FALL_FLOOR}); "
+                         "an act that only ADDS families is never a FALL (CL-266, addendum 729)")}
 
 
 def never_fall(streams: Mapping[str, Sequence[float]], old: Sequence[str],
                new: Sequence[str], *, label: str, seed: int,
                draws: int = BOOT_DRAWS) -> MembershipAct:
     """R5 on a membership act, by reading R-F13-2: the representative rank,
-    paired; the raw ruled rank is reported beside it, never hidden."""
+    paired; the raw ruled rank is reported beside it, never hidden.
+
+    ADDITION-ONLY RULE (CL-266, ruled "adopt" by Hussain, addendum 729): an act
+    whose old membership is a strict subset of its new one is never a FALL. The
+    hard cut at REP_CUT_RHO lets a family that BRIDGES two clusters merge them,
+    so the statistic alone read a bridging addition as a fall (representative
+    delta about -0.80 while the raw rank rose 0.39 to 0.48;
+    `artifacts/breaktest_rf77_2_2026-10-15/cl266/`). No change to the
+    statistic passed its pre-registered bars, so the statistic stays and this
+    rule sits over it. The rule was designed after those rounds and was not
+    pre-registered; it was presented as such. Both deltas are still computed
+    and recorded, and `statistic_state` keeps what the statistic alone read.
+    KNOWN GAP, stated with the ruling: an act that adds a bridge AND drops
+    something reads by the statistic, so the false alarm can recur there; and
+    once a bridge is in, a later drop of the source it merged reads as the
+    statistic always read it (R-F13-2's own property, not this rule's)."""
     rep = paired(streams, old, new, representative_rank, seed=seed, draws=draws)
     raw = paired(streams, old, new, effective_rank, seed=seed, draws=draws)
-    state = FALL if rep.delta < -max(FALL_Z * rep.sd, FALL_FLOOR) else HOLDS
-    return MembershipAct(label=label, representative=rep, raw=raw, state=state)
+    statistic = FALL if rep.delta < -max(FALL_Z * rep.sd, FALL_FLOOR) else HOLDS
+    addition_only = set(old) < set(new)
+    state = HOLDS if addition_only else statistic
+    return MembershipAct(label=label, representative=rep, raw=raw, state=state,
+                         addition_only=addition_only, statistic_state=statistic)
 
 
 # ---- admission (R2) -------------------------------------------------------------
