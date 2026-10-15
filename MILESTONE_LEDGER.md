@@ -83861,3 +83861,5 @@ Break test: `artifacts/breaktest_provisionals_2026-10-14/killswitch/race_results
 
 RULINGS: two ruled by Hussain 2026-10-15, verbatim above (CL-267 BOM tolerance; CL-268 one re-read before halting); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note 2026-10-15 (prod-35) - the citation check read this addendum UNVERIFIED because its quoted spans name the change still to be built, not text already in the file. The readings it changes are the ones `adaptive_apex/runtime/kill_switch.py` returns today as `CORRUPTED_FILE` (a BOM-prefixed re-arm, CL-267) and as `CORRUPTED_FILE` or `MISSING_FILE_FAIL_CLOSED` on a transient read (CL-268); `KillSwitch.check` is the reader the live loop calls.*
