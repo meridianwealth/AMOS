@@ -84016,3 +84016,27 @@ RULINGS: two ruled by Hussain 2026-10-15, verbatim above (CL-265 candidate F; CL
 FILES: `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note 2026-10-15 (prod-35) - this addendum's code citations, read against the files: the ratchet is `def compute_rung` and the reader that fails open is `def read_rung` in `adaptive_apex/alerts/ask.py`; the floor design candidate F copies is `def restart_guard` in `adaptive_apex/governance/store_floor.py`.*
+
+## Addendum 729 — CL-266 RULED by Hussain: the never-fall statistic stays as ratified (cluster representatives at `REP_CUT_RHO` 0.50), with ONE added rule: an act that only ADDS families is never a never-fall FALL, and its raw delta is still recorded beside it; prod-f7 builds it (2026-10-15)
+
+**Ruled (Hussain, in session with his assistant session prod-35, verbatim):** *"adopt"*. He said it in answer to *"Do you adopt the addition-only rule, or keep the figure as it is with CL-266 recorded as a known limit?"*, after prod-35 presented CL-266 with prod-f7's recommendation.
+
+**The fault (CL-266, cluster F76, logged by prod-f7 under addendum 726).** R-F13-2's never-fall reads breadth on cluster representatives through a hard cut at correlation 0.50 (`REP_CUT_RHO` in `adaptive_apex/research/breadth_admission.py`; the reader is `def never_fall`). When a pair crosses the cut the reading jumps by about one bet. So ADDING a family that bridges two clusters can read as breadth falling: a representative delta of -0.800 while the raw rank rises 0.39 to 0.48, and a 0.02 move in correlation across the cut steps the rank by about 0.75.
+
+**What was measured** (`artifacts/breaktest_rf77_2_2026-10-15/cl266/RESULT.md`; planted F13 worlds only, the real reference streams not used). Five statistic changes were tried over two pre-registered rounds and two post-hoc attacks, and every one failed or was refuted:
+- raw rank only: pruning reads FALL 100%;
+- moving the cut: at 0.70 the step moves, at 0.30 real losses read 0%;
+- a soft cut averaged over 0.30 to 0.70: the step is 0.112, over the 0.10 bar;
+- FALL only if both readings fall: swapping a source for copies reads 0%;
+- one partition over both memberships: additions still FALL 12 to 25%.
+
+So the statistic stays, and the rule is added. **The rule was designed after both rounds and was not pre-registered**; it was presented to him as such.
+
+**Its break test.** It removes the false FALL on every pure addition and moves no other act. The attack (bridge first, then drop the merged source) reads FALL 0 to 25% on the second act, which is what the statistic already reads there, so the rule makes it no worse.
+
+**Known gap, stated with the ruling.** An act that adds a bridge AND drops something still reads by the statistic, so the false alarm can recur on such an act.
+
+**The act.** prod-f7 builds the addition-only rule in `def never_fall` with its own plant and twin, records the raw delta beside every reading, runs a suite, and marks CL-266 FIXED.
+
+RULINGS: one ruled by Hussain 2026-10-15, verbatim above (CL-266: the addition-only rule over the ratified statistic); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
