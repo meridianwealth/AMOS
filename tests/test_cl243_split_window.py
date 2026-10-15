@@ -230,7 +230,153 @@ def test_a_hold_must_end_by_itself():
 
 def test_the_verdict_and_reading_names_are_declared():
     assert sa.PENDING in sa.RECORD_VERDICTS
-    assert sa.DECIDED_BY == (sa.BY_NOISE, sa.BY_WITNESS, sa.BY_WITNESS_SEAM)
+    assert sa.DECIDED_BY == (sa.BY_NOISE, sa.BY_WITNESS, sa.BY_WITNESS_SEAM,
+                             sa.BY_WITNESS_UNRESCALED)
+
+
+# ------------------------------------- the print from the other side (F70)
+
+def _exact_except(a, clean_by_date, skip=()):
+    return all(abs(math.log(p / clean_by_date[d])) < 1e-9
+               for d, p in a.series if d not in skip)
+
+
+def test_a_stale_repeat_after_the_split_is_deleted_and_nothing_else_is():
+    """VWDRY.US's shape: the seam session's last bar repeats the day before's
+    last price. Applied at its own bar, that print stood a whole split off
+    both neighbours - two false returns. It is deleted; every other bar is
+    the clean walk."""
+    dates, clean, wit = _world()
+    raw = _raw(clean, E, 5.0)
+    raw[E + BPD - 1] = raw[E - 1]
+    a = sa.adjust("PLANT.US", list(zip(dates, raw)), [_rec(dates, E, 5.0)], witness=wit)
+    r = a.readings[0]
+    assert r.verdict == sa.APPLIED and r.dropped == (dates[E + BPD - 1],)
+    assert len(a.series) == len(dates) - 1
+    assert _exact_except(a, dict(zip(dates, clean)))
+    assert r.as_dict()["dropped"] == [dates[E + BPD - 1]]
+
+
+def test_a_stale_repeat_at_the_series_end_is_deleted():
+    """Read as of the seam session itself, the stale print is the LAST bar:
+    no step back exists yet, and the identity is the evidence."""
+    dates, clean, wit = _world()
+    raw = _raw(clean, E, 5.0)
+    raw[E + BPD - 1] = raw[E - 1]
+    s, w = _asof(dates, raw, wit, E, 1)
+    a = sa.adjust("PLANT.US", s, [_rec(dates, E, 5.0)], witness=w)
+    assert a.readings[0].dropped == (dates[E + BPD - 1],)
+    assert a.series[-1][0] == dates[E + BPD - 2]
+
+
+def test_a_real_move_at_the_series_end_is_never_deleted():
+    """Design 1's false deletion (planted seed 20261540): a real overnight
+    gap near the split's size at the live edge, with no repeated price, is
+    the market - an unclosed step is never deleted."""
+    dates, clean, wit = _world()
+    clean = list(clean)
+    nxt = E + BPD                       # the next session's opening bar
+    for i in range(nxt, len(clean)):
+        clean[i] *= 1.12                # +11% overnight, a 1.128 split's size
+    raw = _raw(clean, E, 1.128)
+    wit = {d[:10]: p for d, p in zip(dates, clean)}
+    s, w = _asof(dates, raw, wit, E, 2)
+    a = sa.adjust("PLANT.US", s, [_rec(dates, E, 1.128)], witness=w)
+    assert a.readings[0].dropped == ()
+    assert [d for d, _ in a.series] == [d for d, _ in s][:len(a.series)]
+
+
+def test_a_closed_round_trip_before_the_placed_bar_is_deleted():
+    """Rule 2 alone: placed one session late, the real post-split print the
+    scaling took down stands a split below both neighbours and steps back."""
+    dates = [f"2021-01-{4 + k // BPD:02d} {13 + k % BPD:02d}:30" for k in range(40 * BPD)]
+    rng = random.Random(3)
+    px = [100.0 * math.exp(rng.gauss(0, 0.002)) for _ in dates]
+    e = math.log(1 / 2.0)
+    bj = 30 * BPD
+    px[bj - 2] = px[bj - 3] * 0.5       # a post-split print, scaled with the bars before
+    assert sa.misplaced_prints(dates, px, bj, e) == [bj - 2]
+    px[bj - 1] = px[bj - 2]             # a two-bar run, closed by the placed bar
+    assert sa.misplaced_prints(dates, px, bj, e) == [bj - 2, bj - 1]
+    px[bj - 2] = px[bj - 1] = px[bj - 3] * 0.8   # not the split's size: kept
+    assert sa.misplaced_prints(dates, px, bj, e) == []
+
+
+# ------------------------------------------- the witness not yet rescaled (CL-261)
+
+def test_a_witness_carrying_the_split_holds_the_record_while_young():
+    """CL-261: the vendor has not recomputed its adjusted close yet, so the
+    witness IS the raw close and moves with this series. On HEAD both
+    readings read ~0 and the raw split read ALREADY_ADJUSTED, served raw
+    from its first session. Now it is HELD - cut before the bar - while the
+    primary could not read; after that the witness is read as before (the
+    stated limit: a vendor lagging past the hold is the same data as a real
+    move of the split's size)."""
+    dates, clean, _ = _world()
+    raw = _raw(clean, E, 5.0)
+    lagging = {d[:10]: p for d, p in zip(dates, raw)}       # not rescaled
+    for n in (1, 2, 3, 4):
+        s, w = _asof(dates, raw, lagging, E, n)
+        a = sa.adjust("PLANT.US", s, [_rec(dates, E, 5.0)], witness=w)
+        r = a.readings[0]
+        assert (r.verdict, r.by) == (sa.PENDING, sa.BY_WITNESS_UNRESCALED), n
+        assert a.series[-1][0] < dates[E], n
+    s, w = _asof(dates, raw, lagging, E, 8)
+    assert sa.adjust("PLANT.US", s, [_rec(dates, E, 5.0)],
+                     witness=w).readings[0].by != sa.BY_WITNESS_UNRESCALED
+
+
+def test_an_adjusted_series_with_a_real_split_sized_move_is_never_applied():
+    """Design 2's failure (planted seed 20261647): an ADJUSTED series moved
+    by the split's size on the record's own day, the rescaled witness moved
+    with it, and the noise rule applied a split to it once the witness was
+    refused. A refused witness now only holds."""
+    dates, clean, _ = _world()
+    moved = [p * (2.0 if i >= E else 1.0) for i, p in enumerate(clean)]   # +0.69 real
+    wit = {d[:10]: p for d, p in zip(dates, moved)}                       # rescaled
+    for n in (1, 2, 3, 4, 8, 20):
+        s, w = _asof(dates, moved, wit, E, n)
+        a = sa.adjust("PLANT.US", s, [_rec(dates, E, 0.5)], witness=w)
+        assert a.readings[0].verdict != sa.APPLIED, n
+        assert all(v == p for (_, v), (_, p) in zip(a.series, s)), n
+
+
+def test_a_rescaled_witness_is_never_refused():
+    dates, clean, wit = _world()
+    assert not sa.witness_unrescaled(wit, dates[E][:10], math.log(1 / 5.0))
+    s, w = _asof(dates, _raw(clean, E, 5.0), wit, E, 8)
+    assert sa.adjust("PLANT.US", s, [_rec(dates, E, 5.0)],
+                     witness=w).readings[0].by == sa.BY_WITNESS
+
+
+def test_a_witness_move_inside_its_own_noise_is_never_refused():
+    """A split under WITNESS_PLACE_K of the witness's daily deviations is an
+    ordinary day's move: the witness's move says nothing, so it is trusted
+    as before (design 1 held 36 rescaled worlds on that, seed 20261013)."""
+    dates, clean, _ = _world(sd=0.03)
+    noisy = {d[:10]: p for d, p in zip(dates, clean)}
+    days = sorted(noisy)
+    k = days.index(dates[E][:10])
+    e = math.log(noisy[days[k]] / noisy[days[k - 1]])       # the day's own move
+    assert not sa.witness_unrescaled(noisy, days[k], e)
+
+
+def test_vwdrys_real_stale_print_is_deleted():
+    """The real case: VWDRY.US 1h, 5:1 on 2021-05-07; the 19:30 bar repeats
+    2021-05-06 19:30 exactly and was served as +1.54 then -1.60."""
+    from adaptive_apex.data_vendors import market_data as md
+    from adaptive_apex.data_vendors import split_records as srec
+    p = md.CACHE / "VWDRY_US_1h.csv"
+    st, recs = srec.records_for("VWDRY.US")
+    if not p.exists() or not recs:
+        pytest.skip("VWDRY.US 1h or its split records are not cached")
+    s = md._read_cached(p, lambda rows: [(r["date"], float(r["value"]))
+                                         for r in rows if r.get("value")])
+    a = sa.adjust("VWDRY.US", s, recs, witness=srec.adjusted_daily_witness("VWDRY.US", s))
+    r = next(x for x in a.readings if x.effective_date == "2021-05-07")
+    assert r.verdict == sa.APPLIED and "2021-05-07 19:30" in r.dropped
+    served = [v for d, v in a.series if "2021-05-06" <= d[:10] <= "2021-05-10"]
+    assert max(abs(math.log(b / a_)) for a_, b in zip(served, served[1:])) < 1.0
 
 
 # ------------------------------------------------- the row's own real case
@@ -280,3 +426,12 @@ def test_the_window_gate_is_green_and_its_twin_plant_red():
     assert ok.returncode == 0 and "VERDICT GREEN" in ok.stdout and "'S7': True" in ok.stdout
     red = _gate("--plant", "no_hold")
     assert red.returncode == 1 and "'S7': False" in red.stdout
+
+
+def test_the_other_side_and_witness_parts_are_green_and_their_plants_red():
+    ok = _gate()
+    assert "'S8': True" in ok.stdout and "'S9': True" in ok.stdout
+    no_drop = _gate("--plant", "no_drop")
+    assert no_drop.returncode == 1 and "'S8': False" in no_drop.stdout
+    trust = _gate("--plant", "trust_witness")
+    assert trust.returncode == 1 and "'S9': False" in trust.stdout

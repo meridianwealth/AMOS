@@ -159,20 +159,144 @@ applies where the full series would not, at the same bar.
 
 ## 5. Rulings and limits
 
-* **R-CL243-1 (SELF-RESOLVED, PROVISIONAL until Hussain's confirm):** a
+* **R-CL243-1 (~~SELF-RESOLVED, PROVISIONAL until Hussain's confirm~~ RATIFIED -
+  Hussain, ledger addendum 722, which ratifies every self-resolved
+  provisional of addendum 711; dated 2026-10-15):** a
   recent split record no witness reading can decide yet is HELD - the `.US`
   intraday series is served cut before its matched bar - rather than served
   raw, until the primary witness reads (at most `WITNESS_GAP` + 3 witnessed
   sessions plus the witness lag). Grounds: section 2; reversible by setting
   `_primary_waits` to return False (the `no_hold` plant is that act).
-* **R-CL243-2 (SELF-RESOLVED, PROVISIONAL):** `SEAM_MIN_BARS = 3` - R1,
-  chosen a priori from the median's breakdown, not swept.
-* **LIMIT - hazard E1, measured and not guarded:** the reading trusts the
+* **R-CL243-2 (~~SELF-RESOLVED, PROVISIONAL~~ RATIFIED - Hussain, ledger
+  addendum 715, on a RESTATED reason; dated 2026-10-15):** `SEAM_MIN_BARS = 3`
+  ~~- R1, chosen a priori from the median's breakdown, not swept.~~ The
+  break test (`artifacts/breaktest_provisionals_2026-10-14/thresholds/`,
+  `prereg-seam.md` and `seam_*`) REFUTED that reason and kept the value: 3
+  is a trade against session drift - real-cache record-days served raw fall
+  28 / 22 / 13 / 3 / 0 for k = 1..5, and in the ruling's words "higher k
+  misreads more drifted sessions as splits"; 5 was offered and not taken.
+  The breakdown argument is true and does not decide k: a thin first session
+  with two stale prints of three still reads ALREADY_ADJUSTED at k = 3.
+* ~~**LIMIT - hazard E1, measured and not guarded:**~~ *Guarded since
+  2026-10-15 - section 7 (CL-261).* ~~the reading trusts the
   daily `adjusted_close` to be rescaled for a split on the first sessions
   after it. If the vendor lags, a raw split reads ALREADY_ADJUSTED and is
   served raw - as on HEAD, not worse. 5 of 1,277 historical records look
-  like it, none in the intraday span. Logged as its own fault (LEFTOVERS).
+  like it, none in the intraday span. Logged as its own fault (LEFTOVERS).~~
 * **LIMIT - a held series ends early:** station 1's staleness reads the
   cache's sidecar (`adaptive_apex/research/data_defects.py` `staleness`), so a held series
   opens no refetch item; a forward reader sees no new bar for the held days,
   which is true.
+
+## 6. The print from the other side (F70 follow-up, session prod-18, 2026-10-15)
+
+**The gap, named (R3).** A split applied at its bar can leave ONE print from
+the other side of it standing in the seam's first sessions. Whichever bar the
+adjustment lands on, that print sits a whole split factor off the bars beside
+it, and the series carries two false returns of the split's size. Until this
+build the system served them. The break test of R-CL243-2 counted about 440
+such planted errors per seed, independent of `SEAM_MIN_BARS`
+(`artifacts/breaktest_provisionals_2026-10-14/README.md`, fault candidate 5).
+
+**The legs.**
+* **Graded source (A):** CRSP's rule for an observation it cannot trust is
+  to set it missing, and the high-frequency cleaning literature deletes a
+  bad print rather than repairing it (Barndorff-Nielsen, Hansen, Lunde and
+  Shephard 2009; Brownlees and Gallo 2006) - section 2's sources, reused.
+  The other way, read: a repair keeps the bar count, but a repaired stale
+  print is an invented price, and the hold already serves a cut series.
+* **Measured on our own stores (D):** `scripts/measure_cl243_split_window.py`'s
+  census plus a round-trip census over every cached 1h and 15m `.US` series
+  with records: of 192 applied records, ONE carries the print - VWDRY.US
+  2021-05-07 1h, whose 19:30 bar repeats 2021-05-06 19:30 exactly (63.159999)
+  and was served as +1.54 then -1.60 on the full series and on every one of
+  its first 12 as-of days. After the build: 0 of 192, every reading on 214
+  records prefix-identical to addendum 711's census, 0 corruptions
+  (`artifacts/f70_followup_2026-10-15/census_design2/`).
+* **Simulated (D):** gate part S8 (`scripts/mc_f70_data_acts.py`) on the break
+  test's own grid of thin first sessions.
+
+**Two designs, counted.** Design 1 (a tolerance round trip, a run reaching the
+series' end needing no step back) FAILED its pre-registered confirmation on
+seeds 20261531..40: it deleted a real +6.7% overnight session at the live
+edge (S8b) and missed drifted stale prints (S8a). Design 2 keeps two rules:
+a STALE REPEAT after the bar (the price IS a pre-split raw price of the two
+sessions before, to 1e-9 - what a stale print is), which needs no step back;
+and a CLOSED round trip either side, never at the series' end.
+`artifacts/f70_followup_2026-10-15/preregistration.md` carries both designs,
+every counted change and the confirmation rule and result.
+
+**Agreement:** the legs agree on the mechanism - the bad print is the other
+side's price, the literature and CRSP delete such prints, and the one real
+case is an exact repeat that the stale-repeat rule deletes alone.
+
+**Limits.** Inside the noise (a split under `WITNESS_PLACE_K` of the
+displaced bar's own deviations) the round-trip rule refuses and the print
+stays - the fail-safe direction, reported by S8. A stale print that is not an
+exact repeat after the bar is caught only if its round trip closes. Where
+the adjustment lands on the next session's bar, the deletion takes the real
+post-split print rather than the stale one (counted by S8): either choice
+leaves one bar wrong, and a deleted bar is absent, not wrong.
+
+## 7. The witness not yet rescaled (CL-261, session prod-18, 2026-10-15)
+
+**The gap, named (R3).** Every witness reading trusts the vendor's adjusted
+close to be rescaled for the split already. Nothing checked it. Where the
+vendor had not yet recomputed it, the witness carried the split itself, both
+readings read ~0, and a raw split read ALREADY_ADJUSTED and was served raw.
+
+**The legs.**
+* **Graded source (B):** EODHD documents that adjusted closes are recomputed
+  from its corporate-action table, without stating the lag (section 2,
+  hazard E1).
+* **Graded source (A):** the midpoint is the equal-prior, equal-variance
+  decision boundary between two hypotheses (Hastie, Tibshirani and Friedman,
+  *The Elements of Statistical Learning*, section 4.3): the witness carries
+  the split when its own move is nearer the factor than zero, made safe by
+  requiring the split to stand `WITNESS_PLACE_K` of the witness's own daily
+  deviations. The other way, read: a tolerance on the match (design 1's 25%)
+  is the stricter reading, and it missed a lagging witness on any day the
+  market moved on top of the split (seeds 20261531 and 20261533).
+* **Measured on our own stores (D):** of 1,277 historical `.US` records with
+  a witness either side, 5 read like an un-rescaled witness, all before 2020
+  (fault CL-261's row); on the intraday span, 0 of 214 records are refused
+  by the check after the build (the census above).
+* **Simulated (D):** gate part S9 - the witness is the raw daily close for
+  u = 0, 1, 3, 99 sessions, then the rescaled one.
+
+**What it does.** Where the witness moves with this series by the split's
+size and the primary could not read yet, the record is HELD - the series
+cut before the bar - and decided on nothing: a refetch rewrites the witness
+whole, so a vendor's rescale arrives by itself. After the hold the witness
+is read exactly as before.
+
+**Why it only holds - three designs, counted.** On the day, "a raw series
+with a lagging witness" and "an adjusted series with a real move of the
+split's size" are the SAME data; only a later refetch separates them.
+Design 2 read a refused witness as absent and let the noise rule decide,
+and it applied a split to an ADJUSTED series that had moved +0.645 on the
+record's day (planted seed 20261647) - a corruption HEAD never makes.
+Design 3 holds and never decides on that witness, so the worst it does to
+a sound series is a hold. `artifacts/f70_followup_2026-10-15/preregistration.md`
+carries the designs and their confirmations.
+
+**Agreement:** the legs agree - the vendor's own description admits a lag,
+the decision rule is the standard two-hypothesis boundary, and the census
+shows the check is silent where the witness is sound.
+
+**Limits.** A vendor lagging PAST the hold reads as on HEAD (ALREADY_ADJUSTED,
+served raw): after the hold it is indistinguishable from a real move, and
+HEAD's reading is the one that never corrupts an adjusted series (S9
+reports the count). Where the split sits inside twice the witness's daily
+noise multiple, the midpoint rule can err on a day the market moves half
+the split against it, and a split under the multiple is not checked at all
+(S9 reports both; as on HEAD, not worse).
+
+**Self-resolved here (addendum 718's route):** R-CL261-1 - a witness whose
+own move is nearer the split than zero (the midpoint), the split standing
+`WITNESS_PLACE_K` of its daily deviations, HOLDS a young record and never
+decides it; R-F70-5 - a stale repeat or a closed
+round trip of an applied split's size is DELETED, with `MISPLACED_SESSIONS`
+2 and `MISPLACED_TOL` 0.5 (R1 beside each in
+`adaptive_apex/series/split_adjust.py`). Each researched and break-tested
+above; IN FORCE, AWAITING PRESENTATION.

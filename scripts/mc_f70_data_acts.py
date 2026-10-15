@@ -52,6 +52,33 @@ INVARIANTS
      (s7d_*), not barred: design C barred it and failed it, and design D
      answers it by holding (`artifacts/cl243_2026-10-14/
      preregistration_prod18.md` sections 2-3).
+  S8 THE PRINT FROM THE OTHER SIDE (F70 follow-up, 2026-10-15). The break
+     test's thin first sessions (m of 7 bars kept, the last c the stale
+     pre-split price), read as of n = 1..6 sessions, witness lag 0..2: (a) a
+     raw world with a stale print, its record APPLIED at its own bar or the
+     next session's first, its split at least WITNESS_PLACE_K of the nominal
+     overnight noise, serves no false split-size step within two sessions of
+     the seam - an application elsewhere is the bar placement's, reported (a
+     pre-existing fault, HEAD identical), and inside the noise the deletion
+     refuses, reported; (b) the twin - nothing stale (c = 0) - loses no bar
+     to a deletion. An adjusted world loses a bar only where the READING has
+     applied it, which HEAD does identically (a logged fault): reported, not
+     a separate invariant. Reported:
+     the real bars a deletion
+     takes where the adjustment landed on the next session (either bar
+     choice leaves one print wrong).
+  S9 THE WITNESS NOT YET RESCALED (CL-261). The witness is the RAW daily
+     close for u = 0, 1, 3, 99 sessions after the split, then the rescaled
+     one: (a) a raw world the rescaled witness would apply, its split at
+     least 2 x WITNESS_PLACE_K of the witness's daily deviations (S1's
+     "well above the noise"), read while its
+     witness carries the split and in its first WITNESS_GAP + 3 sessions, is
+     applied exactly or held, never served raw; (b) an adjusted world is
+     never applied or changed except by a hold's cut; (c) the twin (u = 0)
+     is never refused. Reported: rows after the hold (a vendor lagging past
+     it reads as on HEAD - the same data as a real move of the split's
+     size), and rows whose split sits inside the witness's daily noise
+     (indistinguishable from a market day - the stated limit, as on HEAD).
   P1 the pre-sample store never writes the loop's series file, and a block
      never overlaps the series it precedes (its last bar < the boundary).
   P2 the boundary is the date the loop's series began on when the block was
@@ -76,6 +103,9 @@ PLANTS (each must turn its own invariant RED):
   --plant last_bar_seam    the seam read from each day's LAST bar, one
                            day enough (the refuted first form)       -> S7
   --plant cut_after        the hold's cut keeps the matched bar      -> S7
+  --plant no_drop          no print from the other side deleted      -> S8
+  --plant drop_unclosed    a deletion that needs no step back        -> S8
+  --plant trust_witness    the witness's own split never checked     -> S9
 
 Usage: py -3.14 scripts/mc_f70_data_acts.py [--seed N] [--plant NAME] [--out DIR]
 """
@@ -89,6 +119,7 @@ import math
 import os
 import random
 import shutil
+import statistics
 import sys
 import tempfile
 
@@ -109,9 +140,12 @@ R24 = {
         "--plant no_hold: with the hold disabled a split the primary witness cannot read yet is served raw (S7)",
         "--plant last_bar_seam: a seam read from each day's last bar reads a stale pre-split print as already adjusted (S7)",
         "--plant cut_after: a cut that keeps the matched bar serves the raw jump while the record is held (S7)",
+        "--plant no_drop: with no deletion a print from the other side of an applied split serves two false split-size returns (S8)",
+        "--plant drop_unclosed: a deletion that needs no step back takes bars from worlds with nothing stale (S8)",
+        "--plant trust_witness: a witness the vendor has not rescaled reads a raw split ALREADY_ADJUSTED (S9)",
     ],
     "green": [
-        "S1-S7, P1-P2, D: the shipped modules on the same planted worlds and the same temp cache",
+        "S1-S9, P1-P2, D: the shipped modules on the same planted worlds and the same temp cache",
     ],
     "same_path": ("each plant is the same world through the same production "
                   "function with one guard removed; the twin is the guard intact"),
@@ -328,15 +362,24 @@ def part_s7(seed: int) -> dict:
                                 a = sa.adjust("PLANT.US", list(zip(dd, pp)), [rec],
                                               witness=w)
                                 r = a.readings[0]
+                                # compared BY DATE (2026-10-15): a print the
+                                # adjustment deletes is absent, never shifted.
+                                # Only the stale bar may be absent; every
+                                # other bar up to the last served is present.
+                                pos = {d: j for j, d in enumerate(dd)}
+                                sj = [pos[d] for d, _ in a.series]
                                 served = [v for _, v in a.series]
-                                kept = len(served)
+                                kept = (sj[-1] + 1) if sj else 0
+                                gaps = sorted(set(range(kept)) - set(sj))
                                 exact = None
                                 if state == "RAW" and r.verdict == sa.APPLIED:
                                     # the stale bar is the vendor's bad print
-                                    # and stays one; every other bar is exact
-                                    exact = max(abs(math.log(q / c)) for j, (q, c)
-                                                in enumerate(zip(served, clean))
-                                                if j != stale_at) < 1e-6
+                                    # (kept or deleted); every other bar is
+                                    # exact and none other is missing
+                                    exact = (gaps in ([], [stale_at]) and max(
+                                        abs(math.log(q / clean[j]))
+                                        for j, q in zip(sj, served)
+                                        if j != stale_at) < 1e-6)
                                 rows.append({
                                     "sigma": sigma, "ratio": ratio, "state": state,
                                     "variant": variant, "n": n, "lag": lag,
@@ -345,7 +388,8 @@ def part_s7(seed: int) -> dict:
                                     "exact": exact, "kept": kept, "len": len(pp),
                                     "ref_index": (dates.index(ref.bar)
                                                   if ref.bar else None),
-                                    "values_changed": served != pp[:kept]})
+                                    "values_changed": bool(gaps) or served != [
+                                        pp[j] for j in sj]})
     return {"rows": rows}
 
 
@@ -389,6 +433,298 @@ def judge_s7(res: dict) -> dict:
                 "s7_applied_by": {b: sum(1 for r in seen if r["verdict"] == sa.APPLIED
                                          and r["by"] == b)
                                   for b in sorted({r["by"] for r in seen})}}}
+
+
+#: S8's first sessions: (m bars of the 7 kept, c of them stale at its end).
+#: R1 - the break test's own grid (`artifacts/breaktest_provisionals_2026-10-14/
+#: thresholds/seam_planted.py`, `MC`), unchanged, so S8 reads the cells it
+#: counted; c = 0 rows are the twin (no stale print: nothing may be deleted).
+S8_MC = ((1, 0), (2, 0), (2, 1), (3, 0), (3, 1), (3, 2), (4, 0), (4, 1), (4, 2),
+         (4, 3), (7, 0), (7, 1), (7, 2), (7, 3))
+
+
+def _split_size_steps(dates, served, clean_by_date, e: float, around: str) -> int:
+    """Served one-bar returns within two sessions of `around` that are a
+    split's size (within WITNESS_TOL of |e|) where the CLEAN walk between the
+    same two dates is not - a false return the series carries."""
+    days = sorted({d[:10] for d in dates if d[:10] >= around[:10]})[:2]
+    n = 0
+    for (d0, p0), (d1, p1) in zip(served, served[1:]):
+        if d1[:10] not in days and d1 < around:
+            continue
+        if d1[:10] not in days:
+            continue
+        step = math.log(p1 / p0)
+        true = math.log(clean_by_date[d1] / clean_by_date[d0])
+        if (abs(abs(step) - abs(e)) <= sa.WITNESS_TOL * abs(e)
+                and abs(step - true) > sa.WITNESS_TOL * abs(e)):
+            n += 1
+    return n
+
+
+def part_s8(seed: int) -> dict:
+    """THE PRINT FROM THE OTHER SIDE. The break test's thin-first-session
+    worlds: the event session keeps m of its 7 bars, the last c of them the
+    stale PRE-split price (VWDRY.US 2021-05-07 19:30), read as of n = 1..6
+    sessions with the witness lagging L = 0..2. Measured per row: the served
+    series' false split-size steps, and which bars were deleted."""
+    rng = random.Random(seed ^ 0xB7EA)
+    rows = []
+    k = 700_000
+    for sigma in SIGMAS:
+        for ratio in S7_RATIOS:
+            for rep in range(4):
+                k += 1
+                dates, clean = _world(seed, k, sigma, "intraday")
+                e = BARS_PER_DAY * rng.randrange(300 // BARS_PER_DAY,
+                                                 (N_BARS - 300) // BARS_PER_DAY)
+                wit = _witness(dates, clean, e, div=(rep % 2 == 1))
+                lo, hi = max(0, e - 600), e + 8 * BARS_PER_DAY
+                D0, C0 = dates[lo:hi], clean[lo:hi]
+                ee = e - lo
+                rec = _record(D0, ee, ratio)
+                le = math.log(rec.factor)
+                for m, c in S8_MC:
+                    keep = [i for i in range(len(D0))
+                            if not (ee + m <= i < ee + BARS_PER_DAY)]
+                    for state in ("RAW", "ADJ"):
+                        px0 = [p * ratio if (state == "RAW" and i < ee) else p
+                               for i, p in enumerate(C0)]
+                        stale = set()
+                        if c:
+                            for j in range(ee + m - c, ee + m):
+                                px0[j] = px0[ee - 1]
+                                stale.add(D0[j])
+                        dk = [D0[i] for i in keep]
+                        pk = [px0[i] for i in keep]
+                        cl = {D0[i]: C0[i] for i in keep}
+                        days = sorted({d[:10] for d in dk})
+                        d0 = days.index(D0[ee][:10])
+                        # the two bars a stale first session places a split
+                        # at: its own, or the next session's first
+                        placed_at = (D0[ee], next(d for d in dk if d[:10] == days[d0 + 1]))
+                        for n in S7_DAYS:
+                            cut = max(i for i, d in enumerate(dk)
+                                      if d[:10] <= days[d0 + n - 1]) + 1
+                            for lag in S7_LAGS:
+                                wend = days[d0 + n - 1 - lag] if n - 1 - lag >= 0 \
+                                    else days[d0 - 1]
+                                w = {d: v for d, v in wit.items() if d <= wend}
+                                a = sa.adjust("PLANT.US", list(zip(dk[:cut], pk[:cut])),
+                                              [rec], witness=w)
+                                r = a.readings[0]
+                                gone = set(dk[:cut]) - {d for d, _ in a.series}
+                                held_cut = r.verdict == sa.PENDING
+                                rows.append({
+                                    "world": k,
+                                    "placed": r.bar in placed_at,
+                                    # the split against the NOMINAL overnight
+                                    # noise (S6's scope, in nominal units)
+                                    "above_noise": abs(le) >= sa.WITNESS_PLACE_K
+                                                   * sigma * OPEN_MULT,
+                                    "changed": (state == "ADJ" and (
+                                        r.verdict == sa.APPLIED
+                                        or (r.verdict != sa.PENDING and list(a.series)
+                                            != list(zip(dk[:cut], pk[:cut]))))),
+                                    "sigma": sigma, "ratio": ratio, "state": state,
+                                    "m": m, "c": c, "n": n, "lag": lag,
+                                    "verdict": r.verdict, "by": r.by,
+                                    "steps": (0 if state == "ADJ" and not c else
+                                              _split_size_steps(dk[:cut], a.series,
+                                                                cl, le, D0[ee])),
+                                    "dropped": len(r.dropped),
+                                    "dropped_real": (0 if held_cut else
+                                                     len(gone - stale)),
+                                    "dropped_stale": len(gone & stale)})
+    return {"rows": rows}
+
+
+def judge_s8(res: dict) -> dict:
+    """S8 (a) a RAW world with a stale print whose record is APPLIED at one
+    of the two bars a stale first session places it at (its own, the next
+    session's first), its split at least WITNESS_PLACE_K of the NOMINAL
+    overnight noise (S6's scope), serves no false split-size step within two
+    sessions of the seam; below that the deletion's guard refuses and the
+    print stays (reported - the fail-safe direction); an application
+    elsewhere is the bar PLACEMENT's, a fault HEAD shares, reported; (b) the
+    twin: where nothing is stale (c = 0), no bar of an applied or adjusted
+    world is deleted. (c) is not a separate invariant: a deletion follows
+    only an application, so an ADJUSTED world loses a bar only where the
+    READING has already applied it - which HEAD does identically (a fault of
+    the seam reading, logged; S7a's and S2's domain); both are reported.
+    Reported, not barred:
+    how many REAL bars a deletion took where the adjustment landed on the
+    next session's bar (either choice leaves one wrong; the deletion takes
+    the real print instead of the stale one there)."""
+    rows = res["rows"]
+    applied = [r for r in rows if r["state"] == "RAW" and r["verdict"] == sa.APPLIED]
+    # an application at neither bar a stale first session places a split at
+    # (its own, the next session's first) is the PLACEMENT's - a split whose
+    # own bar carries a large opposite move, applied at a quiet bar, which
+    # HEAD does identically: reported, and logged as its own fault
+    placement = [r for r in applied if not r["placed"]]
+    a_bad = [r for r in applied if r["placed"] and r["c"] and r["steps"]
+             and r["above_noise"]]
+    twin = [r for r in rows if r["c"] == 0]
+    b_bad = [r for r in twin if r["dropped"]]
+    adj = [r for r in rows if r["state"] == "ADJ"]
+    c_bad = [r for r in adj if r["dropped"]]
+    return {"S8": bool(applied and twin and not a_bad and not b_bad),
+            "_counts": {
+                "s8_rows": len(rows),
+                "s8a_raw_applied_rows": len(applied),
+                "s8a_false_split_steps_served": len(a_bad),
+                "s8_limit_inside_noise_false_steps": sum(
+                    1 for r in applied if r["placed"] and r["c"] and r["steps"]
+                    and not r["above_noise"]),
+                "s8_misplaced_applied_reported": len(placement),
+                "s8_misplaced_with_false_step": sum(1 for r in placement if r["steps"]),
+                "s8a_with_stale": sum(1 for r in applied if r["c"]),
+                "s8b_twin_rows": len(twin),
+                "s8b_twin_deleted": len(b_bad),
+                "s8c_adj_deleted_after_reading_applied": len(c_bad),
+                # the READING's own: HEAD applies the same adjusted worlds
+                # (a majority-stale thin first session at 4% hourly noise -
+                # the seam median reads the session's move as the split);
+                # S7a/S2's domain, logged as its own fault
+                "s8_adj_applied_by_reading_reported": sum(
+                    1 for r in adj if r["verdict"] == sa.APPLIED),
+                "s8_stale_bars_deleted": sum(r["dropped_stale"] for r in rows),
+                "s8_real_bars_deleted": sum(r["dropped_real"] for r in rows),
+                "s8_raw_applied_by": {b: sum(1 for r in applied if r["by"] == b)
+                                      for b in sorted({r["by"] for r in applied})}}}
+
+
+#: S9: how many sessions after the split the vendor's adjusted close stays
+#: un-rescaled (the witness built from the RAW series up to there).
+#: R1 - chosen a priori: EODHD documents no lag; 0 is the twin (rescaled at
+#: once), 99 never within the worlds' span.
+S9_LAGS = (0, 1, 3, 99)
+
+
+def part_s9(seed: int) -> dict:
+    """CL-261. Intraday worlds whose daily witness the vendor has NOT yet
+    rescaled for the split: up to `u` sessions after it, the witness is the
+    RAW daily close (it carries the split), from then on the rescaled one -
+    and, as a refetch rewrites the whole file, a read as of day n sees the
+    whole witness in the state it had on day n."""
+    rng = random.Random(seed ^ 0x2610)
+    rows = []
+    k = 800_000
+    for sigma in SIGMAS:
+        for ratio in S7_RATIOS:
+            for rep in range(3):
+                k += 1
+                dates, clean = _world(seed, k, sigma, "intraday")
+                e = BARS_PER_DAY * rng.randrange(300 // BARS_PER_DAY,
+                                                 (N_BARS - 300) // BARS_PER_DAY)
+                raw = [p * ratio if i < e else p for i, p in enumerate(clean)]
+                w_adj = _witness(dates, clean, e, div=(rep % 2 == 1))
+                w_raw = _witness(dates, raw, e, div=(rep % 2 == 1))
+                rec = _record(dates, e, ratio)
+                days = sorted({d[:10] for d in dates})
+                d0 = days.index(dates[e][:10])
+                # computed HERE, not by the function under test: does the
+                # split stand WITNESS_PLACE_K of the witness's own daily
+                # robust deviations? Below it a lagging witness's move is an
+                # ordinary day's, and S9a does not bar it (the stated limit)
+                wd = sorted(d for d in w_raw if d < dates[e][:10])[-(sa.SIGMA_BARS + 1):]
+                wr = [math.log(w_raw[b] / w_raw[a]) for a, b in zip(wd, wd[1:])]
+                # the textbook median (the mean of the middle two for an
+                # even count) - an upper-middle element here disagreed with
+                # the definition on a knife edge (seed 20261644)
+                wm = statistics.median(wr)
+                wsd = 1.4826 * statistics.median(abs(x - wm) for x in wr)
+                # "well above" the noise, S1's own scope: twice the multiple.
+                # At WITNESS_PLACE_K itself the midpoint rule errs on a day
+                # the market moves half the split against it - by design,
+                # and on fat tails it happens (seed 20261644, a 3.7 sd day)
+                discernible = abs(math.log(rec.factor)) >= 2 * sa.WITNESS_PLACE_K * wsd
+                for state in ("RAW", "ADJ"):
+                    px = raw if state == "RAW" else clean
+                    ref = sa.adjust("PLANT.US", list(zip(dates, px)), [rec],
+                                    witness=w_adj).readings[0]
+                    for u in S9_LAGS:
+                        for n in (1, 2, 3, 5, 8, 12):
+                            cut = e + n * BARS_PER_DAY
+                            wend = days[d0 + n - 1]
+                            src = w_raw if n <= u else w_adj
+                            w = {d: v for d, v in src.items() if d <= wend}
+                            a = sa.adjust("PLANT.US", list(zip(dates[:cut], px[:cut])),
+                                          [rec], witness=w)
+                            r = a.readings[0]
+                            served = [v for _, v in a.series]
+                            exact = None
+                            if r.verdict == sa.APPLIED:
+                                exact = max(abs(math.log(q / c0))
+                                            for q, c0 in zip(served, clean)) < 1e-6
+                            rows.append({
+                                "sigma": sigma, "ratio": ratio, "state": state,
+                                "u": u, "n": n, "verdict": r.verdict, "by": r.by,
+                                "ref": ref.verdict, "exact": exact,
+                                "unrescaled_now": n <= u,
+                                "discernible": discernible,
+                                "kept": len(served),
+                                "changed": served != px[:len(served)]})
+    return {"rows": rows}
+
+
+def judge_s9(res: dict) -> dict:
+    """S9 (a) a RAW world the rescaled witness would apply, whose split
+    stands 2 x WITNESS_PLACE_K of the witness's own daily deviations - well
+    above the noise, S1's scope; at the multiple itself the midpoint errs on
+    a day the market moves half the split against it (computed in
+    `part_s9`, never by the function under test), read while its witness is
+    un-rescaled and YOUNG (n < WITNESS_GAP + 3, the primary not yet able to
+    read) is never served with the raw jump: applied exactly, or held (cut
+    before the event); (b) an ADJUSTED world is never applied or changed, a
+    hold's cut excepted; (c) the twin (u = 0, a witness rescaled from the
+    start) reads by no refusal - no row says witness_unrescaled. Reported:
+    the rows after the hold (a vendor lagging past it reads as on HEAD -
+    indistinguishable from a real move of the split's size, design 2's
+    failure), and the LIMIT - rows whose split is within the witness's daily
+    noise, where nothing in the witness tells a lagging rescale from a
+    market day (as on HEAD, not worse)."""
+    rows = res["rows"]
+    raw_all = [r for r in rows if r["state"] == "RAW" and r["ref"] == sa.APPLIED
+               and r["unrescaled_now"]]
+    raw_un = [r for r in raw_all if r["discernible"]]
+    hidden = [r for r in raw_all if not r["discernible"]]
+    young = [r for r in raw_un if r["n"] < sa.WITNESS_GAP + 3]
+    wrong_adj = [r for r in young if r["verdict"] == sa.ALREADY_ADJUSTED]
+
+    def safe(r):
+        return ((r["verdict"] == sa.APPLIED and r["exact"])
+                or r["verdict"] == sa.PENDING)
+    jumps = [r for r in young if not safe(r)]
+    adj_bad = [r for r in rows if r["state"] == "ADJ"
+               and (r["verdict"] == sa.APPLIED or r["changed"]
+                    and r["verdict"] != sa.PENDING)]
+    twin = [r for r in rows if r["u"] == 0]
+    twin_bad = [r for r in twin if r["by"] == sa.BY_WITNESS_UNRESCALED]
+    return {"S9": bool(raw_un and twin and not wrong_adj and not jumps
+                       and not adj_bad and not twin_bad),
+            "_counts": {
+                "s9_rows": len(rows),
+                "s9a_raw_unrescaled_rows": len(raw_un),
+                "s9_limit_indiscernible_rows": len(hidden),
+                "s9_limit_indiscernible_read_already_adjusted": sum(
+                    1 for r in hidden if r["verdict"] == sa.ALREADY_ADJUSTED),
+                "s9a_young_rows": len(young),
+                "s9a_young_read_already_adjusted": len(wrong_adj),
+                "s9_after_hold_read_already_adjusted_reported": sum(
+                    1 for r in raw_un if r["n"] >= sa.WITNESS_GAP + 3
+                    and r["verdict"] == sa.ALREADY_ADJUSTED),
+                "s9a_young_raw_jump_served": len(jumps),
+                "s9a_applied_by_noise": sum(1 for r in raw_un
+                                            if r["verdict"] == sa.APPLIED),
+                "s9a_held": sum(1 for r in raw_un if r["verdict"] == sa.PENDING),
+                "s9a_left_raw_after_hold": sum(
+                    1 for r in raw_un if r["n"] >= sa.WITNESS_GAP + 3
+                    and r["verdict"] not in (sa.APPLIED, sa.PENDING)),
+                "s9b_adj_applied_or_changed": len(adj_bad),
+                "s9c_twin_rows": len(twin),
+                "s9c_twin_refused": len(twin_bad)}}
 
 
 def part_s5() -> bool:
@@ -461,11 +797,19 @@ def run(seed: int) -> dict:
     ok7 = judge_s7(s7)
     counts.update(ok7.pop("_counts"))
     ok.update(ok7)
+    s8 = part_s8(seed)
+    ok8 = judge_s8(s8)
+    counts.update(ok8.pop("_counts"))
+    ok.update(ok8)
+    s9 = part_s9(seed)
+    ok9 = judge_s9(s9)
+    counts.update(ok9.pop("_counts"))
+    ok.update(ok9)
     ok["S5"] = part_s5()
     p = part_p()
     ok["P1"], ok["P2"] = p["P1"], p["P2"]
     digest = hashlib.sha256(
-        json.dumps([s, s7], sort_keys=True).encode()).hexdigest()[:16]
+        json.dumps([s, s7, s8, s9], sort_keys=True).encode()).hexdigest()[:16]
     return {"ok": ok, "counts": counts, "presample": p, "digest": digest}
 
 
@@ -529,6 +873,20 @@ def _apply_plant(name: str) -> None:
                 out.series = [(d, float(v)) for d, v in dated][:cut]
             return out
         sa.adjust = adjust_keeping_bar
+    elif name == "no_drop":
+        sa.misplaced_prints = lambda dates, px, bj, e: []
+    elif name == "drop_unclosed":
+        # the run need not step back: any split-size step near the seam
+        # takes the bars after it (what the twin exists to refuse)
+        def unclosed(dates, px, bj, e):
+            out = []
+            for j in range(max(1, bj - sa.MATCH_WIN), min(len(px), bj + 2 * BARS_PER_DAY)):
+                if j != bj and abs(abs(math.log(px[j] / px[j - 1])) - abs(e)) <= 3 * abs(e):
+                    out.append(j)
+            return out
+        sa.misplaced_prints = unclosed
+    elif name == "trust_witness":
+        sa.witness_unrescaled = lambda witness, effective_date, e: False
     elif name == "overlap_block":
         from adaptive_apex.series import presample as ps
         ps.CUT_AT_BOUNDARY = False

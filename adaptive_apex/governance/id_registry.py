@@ -1397,6 +1397,16 @@ CL_DISPOSITION: dict = {
     # yet; never served raw (R-CL243-1/2 provisional). CL-261, logged by this
     # fold, stays OPEN in F70.
     "243": "CR-DATA-ACTS",
+    # Dated note, 2026-10-15 (addendum 732): R-CL243-1 is RATIFIED (addendum
+    # 722) and R-CL243-2 RATIFIED on a restated reason (addendum 715); the
+    # "provisional" and "stays OPEN" above are superseded by this note.
+    # F70 follow-up (2026-10-15, session prod-18). CL-261 - a witness that
+    # moves with the series by the split's size HOLDS a young record and never
+    # decides it (`split_adjust.witness_unrescaled`). CL-271, logged and FIXED
+    # in the same build - a print from the other side of an applied split is
+    # deleted (`split_adjust.misplaced_prints`). CL-272..274 stay OPEN in F70.
+    "261": "CR-DATA-ACTS",
+    "271": "CR-DATA-ACTS",
     # F64 RCL16-RETURN-UNITS (2026-10-13, session f64, addendum 696): the
     # creation limit was always fed log returns (the row's figures were a
     # double conversion); the forward re-fit handed SIMPLE returns to the

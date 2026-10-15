@@ -134,7 +134,11 @@ A sources agree it is an honest test and disagree on what a failure MEANS
 (overfitting versus a break); the build keeps the block apart for exactly that
 reason, and the four measured FAILs are recorded with both readings.
 
-## 5. Self-resolved, PROVISIONAL until Hussain's confirm
+## 5. Self-resolved, ~~PROVISIONAL until Hussain's confirm~~ RATIFIED
+
+*Dated note, 2026-10-15 (session prod-18): all four below are RATIFIED by
+Hussain in ledger addendum 722, which ratifies every self-resolved
+provisional ruling of addendum 695, each as worded here.*
 
 * **R-F70-1** — the split adjustment's added conditions (witness, dominance,
   placement 8 sd, noise 8 sd, residual 2 sd, floor log 1.5; `.US` daily never

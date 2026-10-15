@@ -672,6 +672,17 @@ FAULT_CLASS: Dict[str, str] = {
     # the ratchet's re-earn gate has never come out the other way and cannot;
     # plant a stood-down tier and run the sweep for two windows
     "CL-270": "K01",
+    # the served intraday print and the vendor's adjusted witness disagree on
+    # that bar
+    "CL-271": "K05",
+    # the witness's day and the applied bar disagree about where the split is
+    "CL-272": "K05",
+    # the seam reading and the series' own state disagree: adjusted read raw,
+    # raw read adjusted
+    "CL-273": "K05",
+    # the gate's nominal noise and the code's estimated noise disagree at the
+    # line
+    "CL-274": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

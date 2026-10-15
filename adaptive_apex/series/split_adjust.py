@@ -51,7 +51,8 @@ note: the residual line on all-bar noise lost 61 real splits (session-aware
 noise repaired it); a witness-path residual guard lost 18 real splits and was
 REVERTED; two confirmations failed as pre-registered and were recorded, not
 re-run. The ruled tolerance is unchanged and `seam_repair` is not edited:
-everything here only REFUSES more. R-F70-1, self-resolved and PROVISIONAL.
+everything here only REFUSES more. R-F70-1, RATIFIED (Hussain, ledger
+addendum 722: every self-resolved provisional of addendum 695).
 
 WHAT IT DOES THAT A CHECK DOES NOT REQUIRE. It returns the series USABLE
 rather than refusing it, says per record which reading decided and why, and
@@ -105,15 +106,46 @@ as-of day; the price is 0 / 45 / 90 held record-days on real splits, and
 8 / 12 / 16 on two records that never apply, both intervals counted
 (KAOOY.US 2026-06-30, a 1.2 the noise floor never decides; GSK.US
 2022-07-22), each released once the primary reads. `research/R-CL243-split-witness-window.md`.
+The hold is R-CL243-1, RATIFIED (Hussain, ledger addendum 722: every
+self-resolved provisional of addendum 711).
+
+THE PRINT FROM THE OTHER SIDE (F70 follow-up, 2026-10-15). A split applied
+at its bar can still leave ONE print from the other side of it standing in
+the seam's first sessions: a stale pre-split price after the seam (VWDRY.US
+2021-05-07 19:30, bit-identical to the day before), or a post-split price
+before the chosen bar. Whichever bar the adjustment lands on, that print
+sits a whole split factor off the bars beside it - two false returns of the
+split's size (VWDRY.US: +1.54 then -1.60, served on every read). No bar
+choice removes it, because either choice leaves one bar on the wrong side,
+so it is DELETED from the served series (`misplaced_prints`), never
+repaired: the same rule as the hold's cut, and the cleaning literature's
+cited above. Measured: 1 of 192 applied real records (VWDRY.US, full series
+and all 12 as-of days); planted, the round trips the break test counted
+independent of `SEAM_MIN_BARS` (`artifacts/breaktest_provisionals_2026-10-14/
+thresholds/seam_planted*`). `research/R-CL243-split-witness-window.md` §6.
+
+THE WITNESS NOT YET RESCALED (CL-261). Every reading above trusts the daily
+witness to be the vendor's ADJUSTED close already rescaled for the split.
+EODHD recomputes it from its corporate-action table at an undocumented lag;
+a witness fetched before then carries the split itself, both readings read
+~0 and a raw split read ALREADY_ADJUSTED was served raw.
+`witness_unrescaled` reads the witness's OWN move across the record; where
+it is the split, the record is HELD while the primary could not read yet
+(the vendor refetch is whole, so a rescale arrives by itself). It is never
+decided on that witness - "raw with a lagging witness" and "adjusted with a
+real move of the split's size" are the same data on the day - and after the
+hold the witness is read as before.
+`research/R-CL243-split-witness-window.md` §7.
 
 DETERMINISM. Pure functions of their arguments.
 """
 
 from __future__ import annotations
 
+import bisect
 import math
 import statistics
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from adaptive_apex.series.seam_repair import (MATCH_TOL, MATCH_WIN, Record,
@@ -149,10 +181,32 @@ WITNESS_PLACE_K = 8.0
 #: 50% one-bar move to fake.
 NOISE_MIN_LOG = math.log(1.5)
 #: CL-243: the fewest BARS either side of the seam the seam reading pools.
-#: R1 - chosen a priori: three is the smallest sample whose median one bad
-#: print cannot move (breakdown floor((k-1)/2) >= 1); one US session holds
-#: 7 1h bars and 26 15m bars, so a single session already clears it.
+#: R-CL243-2, RATIFIED (Hussain, ledger addendum 715) on a RESTATED reason:
+#: three is a TRADE against session drift, not a breakdown floor. Measured
+#: (`artifacts/breaktest_provisionals_2026-10-14/thresholds/`, `seam_*`):
+#: real-cache record-days served raw fall 28 / 22 / 13 / 3 / 0 for k = 1..5,
+#: and in the ruling's words "higher k misreads more drifted sessions as
+#: splits"; 5 was the alternative offered and not taken. The first reason
+#: given (a median of three survives one bad print) is true and does not
+#: decide k: a thin first session with two stale prints of three still reads
+#: ALREADY_ADJUSTED at k = 3 - the cost the ruling accepted.
 SEAM_MIN_BARS = 3
+#: How far after an applied split's bar a print from the other side of it is
+#: looked for, in sessions (the seam's own and the next). R1 - chosen a
+#: priori: VWDRY.US's stale print sat on the seam session's last bar (six
+#: hourly bars after the seam, outside the ruled +-3), and the bar the
+#: adjustment lands on can be the NEXT session's first (planted, seed
+#: 20261014), so one session would miss a print the choice put before it.
+MISPLACED_SESSIONS = 2
+#: How near the split's size each step into and out of such a print must be,
+#: as a share of |log factor|. R1 - derived from planted data: a stale print
+#: carries the split PLUS the market's move since it was printed, so its two
+#: steps differ (seed 20261013, ratio 1.25 at 1% hourly: +0.174 in, -0.150
+#: out on a split of 0.223 - outside `WITNESS_TOL`'s 25%). At one half both
+#: steps are still at least half the split, opposite in sign and adjacent,
+#: and the split must stand `WITNESS_PLACE_K` deviations, so each step is at
+#: least four: the twin with nothing stale lost no bar (gate S8b).
+MISPLACED_TOL = 0.5
 SIGMA_BARS = 60
 MIN_RETURNS = 10
 
@@ -171,12 +225,17 @@ RECORD_VERDICTS = (APPLIED, OUTSIDE, ALREADY_ADJUSTED, DISAGREES,
 BY_NOISE = "noise"
 BY_WITNESS = "witness"
 BY_WITNESS_SEAM = "witness_seam"
-DECIDED_BY = (BY_NOISE, BY_WITNESS, BY_WITNESS_SEAM)
+#: CL-261: the witness moved with this series by the split's size while the
+#: primary could not read yet; the record is HELD (never decided on it).
+BY_WITNESS_UNRESCALED = "witness_unrescaled"
+DECIDED_BY = (BY_NOISE, BY_WITNESS, BY_WITNESS_SEAM, BY_WITNESS_UNRESCALED)
 
 BASIS = ("F70 split adjustment: the ruled CL-40 match (+-3 bars, 25%), the "
          "likeliest bar in its own noise, then the adjusted-daily witness "
-         "(dominant bar, >= 8 sd) or the noise rule (>= 8 sd, >= log 1.5, "
-         "residual <= 2 sd); .US daily never adjusted (R-F70-1, provisional)")
+         "(dominant bar, >= 8 sd; refused where it carries the split itself) "
+         "or the noise rule (>= 8 sd, >= log 1.5, residual <= 2 sd); a print "
+         "from the other side of an applied split deleted; .US daily never "
+         "adjusted (R-F70-1, ratified)")
 
 
 @dataclass(frozen=True)
@@ -188,12 +247,16 @@ class RecordReading:
     residual: Optional[float]
     z: Optional[float]
     by: str = BY_NOISE       # which reading decided: `DECIDED_BY`
+    #: bars deleted from the served series as prints from the other side of
+    #: this applied split (`misplaced_prints`)
+    dropped: Tuple[str, ...] = ()
 
     def as_dict(self) -> dict:
         return {"date": self.effective_date, "ratio": round(self.ratio, 6),
                 "verdict": self.verdict, "bar": self.bar, "by": self.by,
                 "residual": None if self.residual is None else round(self.residual, 4),
-                "z": None if self.z is None else round(self.z, 2)}
+                "z": None if self.z is None else round(self.z, 2),
+                "dropped": list(self.dropped)}
 
 
 @dataclass
@@ -367,6 +430,130 @@ def witness_shift_at_seam(dates: Sequence[str], px: Sequence[float],
     return statistics.median(after) - statistics.median(b), len(b), len(after)
 
 
+def witness_unrescaled(witness: Mapping[str, float], effective_date: str,
+                       e: float) -> bool:
+    """CL-261: does the witness ITSELF carry the split? Its own log move from
+    the last witnessed session before the record to the first at or after it
+    is NEARER the record's log factor than zero - the midpoint, the boundary
+    between the two hypotheses, which is where the noise guard below makes
+    it safe. (Design 1 also required `WITNESS_TOL` of the factor; a day's
+    market move on top of the split put a lagging witness outside it -
+    planted seeds 20261531 and 20261533, 10 raw splits read ALREADY_ADJUSTED.)
+
+    An adjusted close rescaled for the split has no jump there; one the
+    vendor has not yet recomputed is the raw close and jumps by the factor,
+    and then the witness and this series move together: both readings read
+    ~0 and call a raw split ALREADY_ADJUSTED. A genuine one-session move of
+    the split's size on the split's own day is the false positive; measured
+    on every cached `.US` witness, 5 of 1,277 records read this way, all
+    before 2020 (fault CL-261's row) - and a refusal only HOLDS the record
+    while young, which serves nothing unconfirmed and corrupts nothing.
+    So the split must also stand `WITNESS_PLACE_K` of the witness's own
+    daily robust deviations (the `SIGMA_BARS` sessions before the record),
+    the bar this series' own jump must clear to be placed: below it a split
+    is an ordinary day's move and the witness's move says nothing (planted,
+    seed 20261013: without it, 36 adjusted worlds at ratio 1.128 and 4%
+    hourly noise were held on a witness that was rescaled)."""
+    days = sorted(d for d, v in witness.items() if (v or 0) > 0)
+    before = [d for d in days if d < effective_date]
+    after = [d for d in days if d >= effective_date]
+    if not before or not after:
+        return False
+    m = math.log(witness[after[0]] / witness[before[-1]])
+    if not abs(m - e) < abs(m):
+        return False
+    hist = before[-(SIGMA_BARS + 1):]
+    r = [math.log(witness[b] / witness[a]) for a, b in zip(hist, hist[1:])]
+    if len(r) < MIN_RETURNS:
+        return False
+    med = statistics.median(r)
+    sd = 1.4826 * statistics.median([abs(x - med) for x in r])
+    return sd > 0 and abs(e) >= WITNESS_PLACE_K * sd
+
+
+def misplaced_prints(dates: Sequence[str], px: Sequence[float], bj: int,
+                     e: float) -> List[int]:
+    """After a record is applied at bar `bj` (`px` ALREADY adjusted), the bars
+    holding a print from the OTHER side of the split, to be deleted. Looked
+    for from `MATCH_WIN` bars before `bj` to the end of the
+    `MISPLACED_SESSIONS`-th session from `bj`, by two rules:
+
+    * **a stale repeat** (after `bj`): a bar whose price IS a pre-split raw
+      price from the `MISPLACED_SESSIONS` sessions before `bj` (to 1e-9 -
+      what a stale print is: the last trade reported again; VWDRY.US 2021-05-07
+      19:30 is bit-identical to the day before), and which sits nearer the
+      median pre-split raw level than the median of the post-split bars kept
+      before it (a level, not the last bar: a session can drift a third -
+      planted seed 20261535 at 4% hourly noise). The
+      identity is the evidence, so it needs no step back and holds at the
+      series' end - where a tolerance alone deleted a real overnight gap
+      (design 1, planted seed 20261540).
+    * **a closed round trip** (either side): a run stepping off the bar
+      before it by the split's size (within `MISPLACED_TOL`) in the direction
+      its side implies - stale after `bj` (-e), a post-split print the
+      scaling took down before it (+e) - holding that level and stepping
+      BACK by the split's size, the split standing `WITNESS_PLACE_K` of the
+      run's first bar's own robust deviations - a round trip that size is
+      not a market move. (Guarding on the placement bar's deviation instead
+      deleted real round trips at 4% hourly noise - planted seed 20261013,
+      14 rows - and was reverted; where the guard refuses, the print stays.)
+      Never at the series' end: an unclosed step may be the market.
+
+    Deleted, never repaired (CRSP; Barndorff-Nielsen et al. 2009). Either bar
+    choice leaves such a print, so re-choosing the bar cannot fix it."""
+    if not 0 < bj < len(px) or e == 0:
+        return []
+    days: List[str] = []
+    hi = bj
+    for k in range(bj, len(dates)):
+        day = dates[k][:10]
+        if day not in days:
+            if len(days) >= MISPLACED_SESSIONS:
+                break
+            days.append(day)
+        hi = k
+    out: List[int] = []
+    # the stale repeat: pre-split RAW prices are the adjusted ones over the factor
+    pre_days = sorted({d[:10] for d in dates[:bj]})[-MISPLACED_SESSIONS:]
+    lo_pre = next((k for k in range(bj) if dates[k][:10] in pre_days), bj)
+    raw_pre = sorted(math.log(px[k]) - e for k in range(lo_pre, bj) if px[k] > 0)
+    level_pre = statistics.median(raw_pre) if raw_pre else None
+    kept_post = [math.log(px[bj])] if px[bj] > 0 else []
+    for j in range(bj + 1, hi + 1):
+        if not px[j] > 0:
+            continue
+        lj = math.log(px[j])
+        k = bisect.bisect_left(raw_pre, lj - 1e-9)
+        stale = k < len(raw_pre) and abs(raw_pre[k] - lj) <= 1e-9
+        if (stale and kept_post and abs(lj - level_pre)
+                < abs(lj - statistics.median(kept_post))):
+            out.append(j)
+        else:
+            kept_post.append(lj)
+    tol = MISPLACED_TOL * abs(e)
+    gone = set(out)
+    j = max(1, bj - MATCH_WIN)
+    while j <= hi:
+        s = e if j < bj else -e
+        if (j == bj or j in gone or not (px[j] > 0 and px[j - 1] > 0)
+                or abs(math.log(px[j] / px[j - 1]) - s) > tol):
+            j += 1
+            continue
+        t = j + 1                       # first bar after the run
+        while (t <= hi and t < len(px) and t != bj and t not in gone
+               and px[t] > 0 and abs(math.log(px[t] / px[j])) <= tol):
+            t += 1
+        closes = (t < len(px) and t not in gone and px[t] > 0
+                  and abs(math.log(px[t] / px[t - 1]) + s) <= tol)
+        sig = robust_sigma(px, j, dates=dates)
+        if closes and sig and abs(e) >= WITNESS_PLACE_K * sig:
+            out.extend(range(j, t))
+            j = t
+        else:
+            j += 1
+    return sorted(set(out))
+
+
 def _primary_waits(dates: Sequence[str], px: Sequence[float],
                    witness: Mapping[str, float], effective_date: str) -> bool:
     """Is `witness_shift` unable to read only because its AFTER side is not
@@ -400,6 +587,20 @@ def read_record(px: Sequence[float], dates: Sequence[str], rec: Record,
     bj, resid = _likeliest_bar(px, dates, i, rec.factor, bj, resid)
     e = math.log(rec.factor)
     hold = False
+    if (witness and abs(e) >= WITNESS_MIN_LOG
+            and witness_unrescaled(witness, rec.effective_date, e)
+            and _primary_waits(dates, px, witness, rec.effective_date)):
+        # CL-261: the witness moves with this series by the split's size, so
+        # no reading of it tells "raw, the vendor not yet rescaled" from
+        # "adjusted, a real move of that size" - the same data on the day.
+        # Only a later refetch separates them (the vendor's rescale arrives;
+        # a real move stays), so the record is HELD while the primary could
+        # not read yet, and the noise rule may NOT apply it on this witness:
+        # design 2 let it, and it applied a split to an ADJUSTED series
+        # (planted seed 20261647). After that the witness is read as before.
+        reading, _k = _noise_reading(px, dates, rec, bj, resid)
+        return RecordReading(rec.effective_date, ratio, PENDING, dates[bj],
+                             resid, reading.z, BY_WITNESS_UNRESCALED), None
     if witness and abs(e) >= WITNESS_MIN_LOG:     # condition W, first
         w = witness_shift(dates, px, witness, rec.effective_date)
         by = BY_WITNESS
@@ -478,9 +679,16 @@ def adjust(symbol: str, dated: Sequence[Tuple[str, float]],
     out = Adjustment(symbol, s)
     for rec in sorted(records, key=lambda r: r.effective_date):
         reading, bj = read_record(px, dates, rec, witness)
-        out.readings.append(reading)
         if bj is not None:
             px = apply_at(px, bj, rec.factor)
+            drop = set(misplaced_prints(dates, px, bj, math.log(rec.factor)))
+            if drop:
+                # a print from the other side of this split: deleted before
+                # the next record is read, so no later reading sees it
+                reading = replace(reading, dropped=tuple(dates[j] for j in sorted(drop)))
+                dates = [d for j, d in enumerate(dates) if j not in drop]
+                px = [p for j, p in enumerate(px) if j not in drop]
+        out.readings.append(reading)
     cut = min((dates.index(r.bar) for r in out.readings if r.verdict == PENDING),
               default=None)
     if out.applied or cut is not None:
@@ -494,4 +702,6 @@ __all__ = ["adjust", "read_record", "robust_sigma", "Adjustment",
            "RecordReading", "RECORD_VERDICTS", "NOISE_K", "SIGMA_BARS",
            "MATCH_WIN", "MATCH_TOL", "witness_shift", "witness_shift_at_seam",
            "SEAM_MIN_BARS", "PENDING", "DECIDED_BY", "BY_NOISE", "BY_WITNESS",
-           "BY_WITNESS_SEAM"]
+           "BY_WITNESS_SEAM", "BY_WITNESS_UNRESCALED", "MISPLACED_SESSIONS",
+           "MISPLACED_TOL",
+           "misplaced_prints", "witness_unrescaled"]
