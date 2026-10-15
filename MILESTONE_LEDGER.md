@@ -83836,3 +83836,28 @@ Seed 11 agrees within 0.01; its worst figure is 0.030 at cap 8. Evidence: `resea
 
 RULINGS: one ruled by Hussain 2026-10-15, verbatim above (CL-254: cap 8, bar = the 0.05 limit, against the recommendation of 3); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 724 — CL-267 and CL-268 RULED by Hussain: the kill-switch reader strips a UTF-8 BOM before parsing, and a CORRUPTED or MISSING reading is re-read once after about 0.3 s before the live loop halts; a written `false` still halts at once; prod-e0 builds both (2026-10-15)
+
+**Ruled (Hussain, in session with his assistant session prod-35, verbatim):** *"accept"*, said in answer to prod-35's presentation of the two kill-switch faults. Each was presented with its fix, its break test and the recommendation *"accept both"*.
+
+**CL-267 — a BOM-prefixed re-arm reads CORRUPTED.** 7 of 13 PowerShell 5.1 write methods emit a BOM.
+
+**Ruled:** the reader decodes a UTF-8 BOM before parsing. Every other rule is unchanged: R-CL230-2/3 still read a non-object body, or a non-boolean `enabled`, as CORRUPTED.
+
+Break test: `artifacts/breaktest_provisionals_2026-10-14/killswitch/census_results.json`. A BOM-tolerant strict reader keeps 0 STOP->GO transitions over 70 cases, and gives 20 GO->STOP against the ruled reader's 30.
+
+**CL-268 — one transient unreadable read latches the live loop.** The loop cancels its orders and exits. Under a concurrent writer, 28.7% of reads are bad with `write_text` and 16.1% with `os.replace`; none are bad when idle.
+
+**Ruled:** a CORRUPTED or MISSING reading is re-read once, after about 0.3 s, before halting. A file that reads `enabled` false still halts at once, with no retry.
+
+Break test: `artifacts/breaktest_provisionals_2026-10-14/killswitch/race_results.jsonl`. The retry removed the latch.
+
+**Price:** a genuinely unreadable or missing switch halts about 0.3 s later.
+
+**Why these were Hussain's.** Each moves a reading from STOP toward GO, which is HALT class under addendum 718. Neither can turn a deliberate stop into trading. No live loop reads the switch today (`program_stage` 0).
+
+**The act.** prod-e0 (F73's session) builds both in `adaptive_apex/runtime/kill_switch.py` and its live-loop reader. Each has its own plant and twin, and a suite run. The re-arm guidance in the research note and in CLAUDE.md's kill-switch pointer ("without a BOM") is corrected by that build.
+
+RULINGS: two ruled by Hussain 2026-10-15, verbatim above (CL-267 BOM tolerance; CL-268 one re-read before halting); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
