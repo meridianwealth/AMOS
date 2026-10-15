@@ -84327,3 +84327,40 @@ Each one writes inside a `tempfile.mkdtemp` tree, so routing them through `write
 
 RULINGS: none asked; none self-resolved. Built under CL-253 as RULED by Hussain 2026-10-15 (addendum 734, verbatim there).
 FILES: `adaptive_apex/governance/live_stores.py`; `.gitignore` (the generated block, +1 line); `tests/test_cl253_universe_family.py` (new); `tests/test_cl237_cl240_live_store_drift.py`; `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "253"); `tests/test_one_register.py` (`FOLDED_CL_IDS` "253"); the 44 tracked `data/prospecting/universe_u-*.json` (untracked, kept on disk); `MILESTONE_LEDGER.md` (this addendum); `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES`, commit 52b1c4d); vault `05-build/open-items.md` (CL-253 FOLDED, L52 note; vault cd9a71e)
+
+## Addendum 737 — G10's sequencing RULED by Hussain: G10 stays after Z01 (addendum 578) with three conditions — built when Z01's first sized row appears or by 2026-11-30, the twin charging the registry RATE at the fill's notional, and the instruments G10 cannot price registered or ruled first; and CL-273 RULED: option A, the seam reading left as ratified in R-CL243-2, its breakdown a stated limit (2026-10-15)
+
+**Ruled (Hussain, in session with his assistant session prod-35, verbatim):** *"taking your recommendation for g10 and A for cl 273"*
+
+### G10 — the paper twin's cost basis, against Z01
+
+**Put to him.** prod-7a's break test (`artifacts/breaktest_g10_2026-10-15/`, read `RESULT.md` first; `PREREG.md` hashed before the run, sha256 67e64a5e...203a39; `MANIFEST.sha256`).
+- **M1:** at 30 fills, condition (c) refuses five strategies on the twin's CLASS rate alone (AMD 0238 and 0239, CHRW, CHFSGD, CHFZAR). Each contains at 98.6% or more when charged at the registry.
+- **M2:** Z01's first sized row is due in a median of 10 days, about 2026-10-25. The first such refusal is at the earliest about 52 days away (p05, 2026-12-06). If G10 slips past that, first-ever T2 eligibility moves from about 2027-02 to about 2028-04.
+- **M3:** Z01 does depend on the twin's cost, but immaterially: -1.45% to +5.47% on the sized fraction, never a status or the sign of an edge.
+- **M5:** no decision already taken would flip.
+
+The pre-registered rule's literal winner was "G10 now", on M3's sub-6% shifts, because the rule had no materiality threshold. prod-7a stated that as its own defect and did not repair it. The attack after the run then reversed the result: G10 alone does not cure M1 (T2's restate still adds the flat and impact, so 0 of 600 contained), and "now" forces a ruling on 8 unpriceable strategies. The recommendation was to keep the order with the three conditions below, and **he took it**.
+
+**Ruled:** G10 stays after Z01, and:
+1. it is built when Z01's first sized row appears, or by **2026-11-30**, whichever is first (before the p05 of the first refusal);
+2. its specification is that the twin charges the registry **RATE** at the fill's notional, and T2 keeps adding the flat and impact; otherwise the same design must change T2's restate;
+3. the instruments G10 cannot price (5 ABSENT, plus ISUS and MXNZAR x2 unpriced at the deployed size) get registrations or a ruling **before** the build. A class-rate fallback would be a silent default.
+
+### CL-273 — the seam reading's breakdown on a thin or drifting first session
+
+**Put to him.** prod-18's comparison (`artifacts/cl273_ab_2026-10-15/`, `preregistration.md` hashed before the run; `result.json`) measured A, B, Bs and three hybrids on fresh planted seeds, drift worlds and the real cache.
+- **Bs** removes the raw-read-as-adjusted half (4,882 rows to 3), is robust to jitter, and changes nothing on the 214 real records.
+- Bs costs more holds on correctly adjusted series (+26% in drift worlds, +97% in thin first sessions; 0 on the real cache).
+- No variant fixes the adjusted-twice half inside the noise.
+
+The session recommended Bs, or A if the extra holds are unwanted. **He chose A.**
+
+**Ruled:** A. The seam reading stays as R-CL243-2 ratified it (`SEAM_MIN_BARS` 3). CL-273's two failure modes are a stated LIMIT, with the measured comparison on record, and are re-opened if a real-cache instance is ever seen. No code changes.
+
+**What follows.**
+- G10: no build now. Its row carries the deadline and conditions 2 and 3, and condition 3 is owed before the build.
+- CL-273: prod-18 folds it as RULED A, with the limit stated, and its board row closes.
+
+RULINGS: two ruled by Hussain 2026-10-15, verbatim above (G10 stays after Z01 with the three conditions; CL-273 option A); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
