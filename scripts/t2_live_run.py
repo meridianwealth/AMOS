@@ -61,6 +61,7 @@ from adaptive_apex.testing.promotion_judge import (     # noqa: E402
 from adaptive_apex.execution.live_route import live_route_absent_reason
 from adaptive_apex.testing.t2_live_gate import (        # noqa: E402
     LiveGateClosed, LiveGateMisuse, require_authority)
+from adaptive_apex.testing.containment import venue_fidelity_absent  # noqa: E402
 
 REG = REPO / "data" / "tester" / "registry.jsonl"
 LIVE_ORDERS = REPO / "data" / "tester" / "live_orders.jsonl"
@@ -501,6 +502,13 @@ def main() -> int:
                             ("PRE-FRAMEWORK day: the rate dial at the pilot "
                              "decides, the basis in force before 2026-10-09")),
             "deployed": dep,
+            # CL-258 (2026-10-15): the venue reading's seam. No live order row
+            # carries a realised cost a reading could take (CL-276), so it is
+            # UNMEASURED by declaration — the readers count it, never as zero.
+            "fidelity_venue": venue_fidelity_absent(
+                "no venue fill carries a realised cost: live order rows carry no "
+                "shortfall_bps and nothing defines one against a reference price "
+                "(CL-276); UNMEASURED by declaration, never zero"),
         }
         budget = _budget_for(s, cls, dial, framework, as_of=args.as_of)
         if allin is None:

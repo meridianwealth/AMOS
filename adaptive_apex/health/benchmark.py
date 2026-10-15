@@ -686,6 +686,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a commit-route defect: the census is not run on the committed tree; no
     # instance in a copy of the estate to plant
     "CL-275": "K00:design",
+    # live order rows never carry the shortfall_bps the T-R8 and
+    # venue-fidelity readers read
+    "CL-276": "K16",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

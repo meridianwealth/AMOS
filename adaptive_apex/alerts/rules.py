@@ -23,7 +23,10 @@ Tiers (addendum 536, rulings resolved 2026-10-03):
              executor's own fault log (F52 / CL-153, added 2026-10-08 —
              self-resolved, the tier marked provisional in its addendum); a vault
              register RE-RENDERED by an editor or no longer parsing (F46 /
-             CL-146, added 2026-10-09 — self-resolved, provisional likewise).
+             CL-146, added 2026-10-09 — self-resolved, provisional likewise);
+             a T2 cost-fidelity reading proving the registry wrong on VENUE
+             fills (CL-258, added 2026-10-15, R-CL258-1 provisional — paper
+             readings never page: the twin's own model charges them).
   P2 DIGEST  `digest()` — one message a day, from the nightly report's own words.
   P3 RECORD  everything else: never a candidate.
 
@@ -290,6 +293,34 @@ def cost_registration_needs(root: str, *, day: str) -> Tuple[List[Candidate], Li
     return out, []
 
 
+def cost_fidelity(root: str) -> Tuple[List[Candidate], List[str]]:
+    """CL-258 (2026-10-15, R-CL258-1 provisional): a T2 fidelity reading that
+    PROVES the registry wrong on VENUE fills — one candidate per strategy and
+    level. A paper reading is never a candidate: its fills are charged by the
+    twin's own model, so it cannot see the venue, and the act it would ask
+    for (G10) is ruled and dated already. A paper refusal by (c) pages through
+    `t2_verdicts`' state; a second page on the same fills is refused by design.
+    The reading is `containment.fidelity_digest`'s, never re-derived here."""
+    p = os.path.join(root, "data", "tester", "t2_status.json")
+    d = _read_json(p)
+    if d is None:
+        return [], [f"T2 status absent: {p}"]
+    try:
+        from adaptive_apex.testing.containment import fidelity_digest
+        dig = fidelity_digest(d.get("status") or {})
+    except Exception as e:                                  # noqa: BLE001
+        return [], [f"cost fidelity unreadable: {e!r}"]
+    out = []
+    for sid, level, state in dig["decisive"]["venue"]:
+        out.append(Candidate(P1, f"fidelity:{sid}:{level}:{state}", sid,
+                             f"COST FIDELITY {state}",
+                             (f"{sid}: venue fills read the registry {state} at the {level} level",
+                              "the registry changes only by a dated commit",
+                              f"status as of {d.get('as_of')}"),
+                             "data/tester/t2_status.json", 45))
+    return out, []
+
+
 def stale_traded_series(root: str) -> Tuple[List[Candidate], List[str]]:
     try:
         from adaptive_apex.config import load_yaml, get_traded_universe
@@ -448,6 +479,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
     for c, d in ((ks_cands, ks_diags), stuck_entry(root, now=now), daemons_down(daemon_alive),
                  money_path_orders(root), input_tasks(root), t2_verdicts(root),
                  cost_drift(root, day=day), cost_registration_needs(root, day=day),
+                 cost_fidelity(root),
                  stale_traded_series(root), ruling_raised(root),
                  executor_faults(root, now=now), register_shape(root)):
         cands.extend(c); diags.extend(d)

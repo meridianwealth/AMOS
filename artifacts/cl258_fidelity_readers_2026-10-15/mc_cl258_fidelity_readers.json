@@ -1,0 +1,190 @@
+{
+ "I5": {
+  "fidelity_candidates_live": 0,
+  "identical": true,
+  "n_other": 7
+ },
+ "digest": "bfa3a1f9848d6fc3",
+ "gate": "CL-258 fidelity readers",
+ "per_seed": {
+  "20261015": {
+   "I1_any_page": 0,
+   "I1_identical_across_truths": true,
+   "I2_fail": 0,
+   "I3_fail": 0,
+   "I4_empty_outcome": "SKIPPED",
+   "I4_fail": 0,
+   "paper_decisive_worlds": 345,
+   "plant_opportunities": {
+    "P1": 332,
+    "P2": 342,
+    "P3": 241,
+    "P4": 326
+   },
+   "plants": {
+    "P1": 332,
+    "P2": 342,
+    "P3": 241,
+    "P4": 326
+   },
+   "skipped_worlds": 0,
+   "venue_decisive_worlds": 342,
+   "worlds": 400
+  },
+  "2581017": {
+   "I1_any_page": 0,
+   "I1_identical_across_truths": true,
+   "I2_fail": 0,
+   "I3_fail": 0,
+   "I4_empty_outcome": "SKIPPED",
+   "I4_fail": 0,
+   "paper_decisive_worlds": 352,
+   "plant_opportunities": {
+    "P1": 336,
+    "P2": 344,
+    "P3": 253,
+    "P4": 320
+   },
+   "plants": {
+    "P1": 336,
+    "P2": 344,
+    "P3": 253,
+    "P4": 320
+   },
+   "skipped_worlds": 0,
+   "venue_decisive_worlds": 344,
+   "worlds": 400
+  },
+  "2581018": {
+   "I1_any_page": 0,
+   "I1_identical_across_truths": true,
+   "I2_fail": 0,
+   "I3_fail": 0,
+   "I4_empty_outcome": "SKIPPED",
+   "I4_fail": 0,
+   "paper_decisive_worlds": 343,
+   "plant_opportunities": {
+    "P1": 325,
+    "P2": 337,
+    "P3": 253,
+    "P4": 312
+   },
+   "plants": {
+    "P1": 325,
+    "P2": 337,
+    "P3": 253,
+    "P4": 312
+   },
+   "skipped_worlds": 0,
+   "venue_decisive_worlds": 337,
+   "worlds": 400
+  }
+ },
+ "plants": {
+  "P1": {
+   "RED": true,
+   "opportunities": 993,
+   "red_worlds": 993
+  },
+  "P2": {
+   "RED": true,
+   "opportunities": 1023,
+   "red_worlds": 1023
+  },
+  "P3": {
+   "RED": true,
+   "opportunities": 747,
+   "red_worlds": 747
+  },
+  "P4": {
+   "RED": true,
+   "opportunities": 958,
+   "red_worlds": 958
+  }
+ },
+ "prereg": "research/R-CL258-fidelity-readers.md section 0",
+ "seeds": [
+  2581017,
+  2581018,
+  20261015
+ ],
+ "twins": [
+  {
+   "leg": "I2/I3 alert exact",
+   "ok": true
+  },
+  {
+   "leg": "I3 outcome",
+   "ok": true
+  },
+  {
+   "leg": "I4 counted",
+   "ok": true
+  },
+  {
+   "leg": "I4 empty SKIPPED",
+   "ok": true
+  },
+  {
+   "leg": "I1 identical",
+   "ok": true
+  },
+  {
+   "leg": "worlds exercise venue AND paper decisive",
+   "ok": true
+  },
+  {
+   "leg": "I2/I3 alert exact",
+   "ok": true
+  },
+  {
+   "leg": "I3 outcome",
+   "ok": true
+  },
+  {
+   "leg": "I4 counted",
+   "ok": true
+  },
+  {
+   "leg": "I4 empty SKIPPED",
+   "ok": true
+  },
+  {
+   "leg": "I1 identical",
+   "ok": true
+  },
+  {
+   "leg": "worlds exercise venue AND paper decisive",
+   "ok": true
+  },
+  {
+   "leg": "I2/I3 alert exact",
+   "ok": true
+  },
+  {
+   "leg": "I3 outcome",
+   "ok": true
+  },
+  {
+   "leg": "I4 counted",
+   "ok": true
+  },
+  {
+   "leg": "I4 empty SKIPPED",
+   "ok": true
+  },
+  {
+   "leg": "I1 identical",
+   "ok": true
+  },
+  {
+   "leg": "worlds exercise venue AND paper decisive",
+   "ok": true
+  },
+  {
+   "leg": "I5 other alarms unmoved",
+   "ok": true
+  }
+ ],
+ "verdict": "GREEN"
+}

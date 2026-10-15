@@ -84463,6 +84463,109 @@ RULINGS: none asked; none self-resolved.
 FILES: none changed by this note.
 
 
+## Addendum 740 — F68's third fold, CL-258 folded onto `L54 CR-FORWARD-COST-BASIS`: **T2's cost-fidelity reading now has readers.** One digest feeds a nightly line, a receipt and a P1 rule. Only a VENUE reading that proves the registry wrong may page; a paper reading is printed by name and never pages, because the twin's own model charged its fills. The venue seam is declared on every priced row, and its missing producer is logged as CL-276 (2026-10-15)
+
+**Asked:** Hussain's assistant session (prod-35), relaying the game plan: *"finish F68 completely: CL-258 (the fidelity reading is read by nothing) is engineering and yours under the game plan."*
+
+**The record:**
+- Research note: `research/R-CL258-fidelity-readers.md`. §0 is the pre-registration, written before the gate ran. Then station 1, the graded sources, the measured and simulated results, the two departures, the known gaps and the Agreement line.
+- Gate: `scripts/mc_cl258_fidelity_readers.py`, record under the artifacts folder in `cl258_fidelity_readers_2026-10-15/`.
+- Tests: `tests/test_cl258_fidelity_readers.py` (13).
+
+### 1. STATION 1 — what the row said, and what was true (measured 2026-10-15, HEAD 65a9f23)
+
+- **"Read by nothing": true.** A grep finds only the key's writer, CL-225's gate and tests, and two comments. The live status carries `pool.own.fidelity` on 7 of 15 rows, all paper and all UNMEASURED at both levels. The other 8 carry none: 5 REFUSED with the cost dial ABSENT, and 3 holding because the cost at the deployed size is UNMEASURED.
+- **"No venue fill ever reaches it": true, for a reason deeper than the row says.** `exchange_rate_wire.live_shortfalls` reads a top-level `strategy_id` and `shortfall_bps` per live order row. The only writer, `_live_order` in `scripts/t2_live_run.py`, writes neither. And T-R2's `shortfall_vs_twin` has no caller, and measures live minus the TWIN, not cost against a reference price. That is a separate fault, logged through the door as **CL-276** (K16, cluster F68), and not built here: a reader of a quantity nothing defines would read the wrong one.
+
+### 2. RULINGS — station 4
+
+There are no open tickets (`tools/rulings_tickets.py`). R-CL225-1 is RATIFIED (addendum 722) and not re-opened. The alert tiers ruled in addendum 536 are not re-opened: a NEW P1 condition is added the way F52 and F46 added theirs. One reading is self-resolved and break-tested. Under addendum 718 it stands as built: **IN FORCE, AWAITING PRESENTATION.**
+1. **R-CL258-1.**
+   - A paper-sourced fidelity reading never pages and never ambers; it is printed by name nightly as "model vs model (G10)".
+   - A decisive VENUE reading, UNDERSTATED or OVERSTATED at either level, pages at P1 (one per strategy and level) and ambers `cost.fidelity`.
+   - The source is read from each block, never from where it sits.
+   - Grounds: paper fills cannot see the venue (gate leg I1, and the snapshot below), so paging them adds alarms and no detection.
+   - Revertible by one line in `rules.evaluate` and one in `containment.fidelity_outcome`.
+
+### 3. RESEARCH — graded (the note's §2)
+
+- **A — AGAINST suppressing:** Wickens & Colcombe 2007, *Human Factors* 49(5). *"There is justification for increased false alarm rates, as miss-prone systems appear to be costly"*; and the cry-wolf fall in compliance as false alarms rise.
+- **B:** The Joint Commission, Sentinel Event Alert 50, 2013. *"Of the 98 reported events, 80 resulted in death"*; clinicians *"may turn down the volume of the alarm, turn it off"*. A regulator's database: not refereed and not selling, so graded B, with the reason stated.
+- **B:** ISA-18.2 via the vendors who sell alarm management (the standard's own text was not read): an alarm *"requires a response"*.
+- CITED AND NOT QUOTED, shaping nothing beyond the cry-wolf mechanism: Dixon, Wickens & McCarley 2007.
+
+### 4. WHAT WAS BUILT
+
+| file | what |
+|---|---|
+| `adaptive_apex/testing/containment.py` | `fidelity_digest`: the one reader. It reads per row and block; the source comes from the block; decisive readings are split by source; rows without a reading are counted with their reason. `fidelity_outcome`: SKIPPED on no reading, AMBER only on a decisive venue reading, else GREEN. `venue_fidelity_absent`: the venue seam in the block's own shape. `DECISIVE_STATES` |
+| `adaptive_apex/health/full_assurance.py` | the nightly line `COST FIDELITY (T2 (c) record):` and the capability receipt `cost.fidelity`, beside `cost.drift` |
+| `adaptive_apex/alerts/rules.py` | `cost_fidelity`: one P1 per decisive venue (strategy, level), keyed `fidelity:<sid>:<level>:<state>`, component 45; wired into `evaluate`; the docstring's P1 list extended |
+| `scripts/t2_live_run.py` | every priced row's cost block carries `fidelity_venue`, UNMEASURED by declaration, naming CL-276 |
+| `scripts/mc_cl258_fidelity_readers.py` | legs I1–I5, 4 plants; seeds 2581017, 2581018 and the run day; a fresh seed equal to a fixed one is refused |
+
+### 5. WHAT IT DOES THAT ITS CHECK DOES NOT REQUIRE (R3)
+
+- It names, nightly, every row that carries no reading and why, so an empty record reads SKIPPED and never fine.
+- It reads the source from the block itself, so a misplaced block cannot page or hide.
+- It states the venue gap on the record of every priced row, rather than as a missing key, with the fault id that owns it.
+- It proves the other alarms unmoved against the real root.
+
+### 6. MEASURED AND SIMULATED
+
+- **Gate:** GREEN. 19 of 19 twins, 4 of 4 plants RED, 400 worlds per seed, two runs with one digest (`bfa3a1f9848d6fc3`).
+- **I2 and I3:** the alert equals the oracle's decisive-venue set on every world, and AMBER if and only if it is non-empty. Venue-decisive worlds were 337–344 per seed and paper-decisive 343–352, and no paper reading paged.
+- **I4:** rows without a reading are counted exactly, and an all-without status reads SKIPPED.
+- **I1:** paper-only worlds read the same at venue truths of 0.5x, 1x and 3x, with 0 pages. This is true by construction. Derived from data, the 19 paper fills in the snapshot of 2026-10-15 each charge only the class table's rate: 5.51 equity, 6.2 fx, 29.45 fx before the v2 schedules.
+- **I5:** `rules.evaluate` on the real root returns the same 7 other candidates.
+- **Plants:**
+  - paging paper: 993 of 993;
+  - all-in level only: 1,023 of 1,023;
+  - dropping rows: 747 of 747;
+  - keying on the state alone: 958 of 958.
+- **Live re-score (R3 gates the stage):** the real T2 station was re-run on today's stores into the scratchpad. The live status was byte-identical (md5 be7fc5a1), and 0 of 15 states moved. The readers read 17 readings on 10 rows, all UNMEASURED, and 5 rows without a reading, each with the cost dial ABSENT. Outcome GREEN, 0 alerts.
+- **Defects of this build found by running it:** the gate's opportunity worlds for P1 and P4 counted worlds where the planted defect was unobservable (47 of 1,040 and 4 of 576). They were corrected to the observable worlds, with the plants unchanged; the note's §4 records it.
+
+### 7. LEFTOVERS
+
+- `CL-276` — no live fill carries a realised cost, so the venue P1 cannot fire in production. Logged through the door, cluster F68, OPEN. It needs a producer that defines a venue fill's cost against a reference price at the fill's own notional. That is engineering, with no ruling needed.
+- `LIMIT — by design:` I1 is true by construction of both the generator and `step_paper`. Its estate fact is the snapshot measurement above, and it holds until G10 changes what the twin charges.
+- `LIMIT — by design (R-CL258-1):` a decisive paper reading is visible only in the nightly line until G10 lands (by 2026-11-30, addendum 737). After G10, a decisive paper reading is a twin defect, and that re-opens the rule.
+
+### 8. CROSS-SESSION
+
+Claimed through `tools/fold_claim.py` as prod-7a at build start (HEAD 65a9f23).
+- `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` carry prod-8a's uncommitted F66 lines (CL-255), so each goes as HEAD plus mine. "258" is added to `CL_DISPOSITION` and to `FOLDED_CL_IDS`, and the unfolded ratchet is re-measured with `build_index()`: this fold's -1 (CL-258) and +1 (CL-276) cancel.
+- `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` carry only the door's lines for CL-276.
+- Vault: the CL-258 cell, L54's third-fold note and the door's CL-276 row, as HEAD plus mine.
+
+RULINGS: none asked. One self-resolved and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718): R-CL258-1 (only a decisive venue reading pages; paper readings are printed and never page). Brought to Hussain's assistant session in the hand-off.
+FILES: `adaptive_apex/testing/containment.py`, `adaptive_apex/health/full_assurance.py`, `adaptive_apex/alerts/rules.py`, `scripts/t2_live_run.py`, `scripts/mc_cl258_fidelity_readers.py`, `artifacts/cl258_fidelity_readers_2026-10-15/mc_cl258_fidelity_readers.json`, `tests/test_cl258_fidelity_readers.py`, `research/R-CL258-fidelity-readers.md`, `adaptive_apex/governance/id_registry.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `tests/test_one_register.py`
+
+*Dated note 2026-10-15, same session (prod-7a): the suites, what moved under the fold, and one correction of my own.*
+
+**Before** (14:02–14:19 UTC, HEAD 5c9c232; this fold's first edits landed inside that window, so it is NOT a clean baseline): **9,030 collected**, run in parallel with one test deselected and run serially. 13 failed, 9,009 passed, 8 skipped; serial `tests/test_l_metamorphic.py` 3 of 3.
+- Two of the 13 were this fold's mid-edit state and pass once the edits landed: `test_f46_register_shape` read `rules.evaluate` while it was half-written, and `test_one_register`'s planted-fold test.
+
+**After** (14:27–14:44 UTC, HEAD f5ffcb1 at start, with this fold's tree and addendum 740 already appended): **9,084 collected — 11 failed, 9,065 passed, 8 skipped**; serial 3 of 3. The +54 collected are this fold's 13 tests plus other sessions' landed in the window. Of the 11:
+- **One was mine, and is fixed in this commit's vault rows.** `test_register_schema_conformance` read G10's Status as a BUILT claim. My vault commit c70e3f5 wrote the condition as *"is BUILT when `Z01`'s first sized row appears"*, and REG-37c's schema reads any "BUILT" in Status as a claim that needs "Verified by". G10 is not built, so the cell stays empty and the words change to *"is to be built when"*. Reported by prod-8a and prod-35.
+- **The other 10 are not this fold's.** Each was red in the before-run and names no file of this fold: `test_decline_staleness`, `test_protocol_lens` (K17), `test_addendum_citations_are_quote_verified` (the addendum number space), `test_r24_proposal_legs` (nine other notes, not R-CL258's), `test_register_order_is_derived`, `test_ruling_register_conformance`, `test_cl134_salted_hash_seeds`, `test_availability_verdict`, `test_cost_block_symbol_namespace` and `test_health_stale_inputs`.
+
+**Worktree proof** (at HEAD 65a9f23, before the move below). HEAD-plus-mine blobs were run in a throwaway worktree against the vault at HEAD plus this fold's rows. 13 test files, 306 tests.
+- The six that fail there fail identically on pure HEAD against pure vault HEAD: three in `test_one_register`, plus `test_r24_proposal_legs`, `test_f46_register_shape`'s writer test and the addendum number space.
+- `test_one_register::test_a_planted_unfolded_fault_is_caught` fails on pure HEAD and PASSES with this fold.
+
+**What moved under the fold.** HEAD went from 65a9f23 to 9874bb6 while this fold was built. prod-8a's f5ffcb1 (F66, addendum 739) carried two sets of this session's uncommitted lines from the working copy:
+- the `CL_DISPOSITION` entry "258", with the "R-CL225-1 RATIFIED 722" marking;
+- the "258" line in `FOLDED_CL_IDS`.
+
+They are byte-identical to this fold's, and prod-8a has recorded it under addendum 739 (002dbdd). So `adaptive_apex/governance/id_registry.py` does not travel in this commit. §8's "the -1 and the +1 cancel" is superseded:
+- HEAD's literal (47, prod-18's F70 close) already counted CL-258 as disposed.
+- This commit RAISES `UNFOLDED_CL_BASELINE` to 48, by strike, for CL-276 logged OPEN.
+- MEASURED with `build_index()` on a copy of the vault at HEAD 5b276d7 plus this fold's rows: 272 active, 48 without a disposition.
+
+The ledger blob is HEAD plus this block, inserted before addendum 741, which landed first.
+
 ## Addendum 741 — F70 `DATA-GAP-OPEN-ITEMS` CLOSED (session prod-18): CL-273 folded as RULED A (addendum 737), a stated limit; **CL-274 FIXED as a repair of the check alone - F70's S6 accepts a fail-closed refusal between 1x and 2x its placement line**; **CL-272 a stated LIMIT, its candidate fix refuted twice under pre-registered rules**; R-F70-5 and R-CL261-1 marked RATIFIED (735); every F70 row folded (2026-10-15)
 
 **Asked (prod-35, relaying Hussain, 2026-10-15):** fold CL-273 as RULED A (addendum 737: *"A for cl 273"*), then finish F70: CL-272 and CL-274 are engineering. R-F70-5 and R-CL261-1 RATIFIED, verbatim *"accepted"* (addendum 735).

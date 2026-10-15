@@ -833,6 +833,35 @@ def run_full_assurance(run_on: str, root: str = ".",
     guarded("cost drift, measured venue fees vs the registry (addendum 327)",
             _cost_drift)
 
+    def _cost_fidelity():
+        # CL-258 (2026-10-15, R-CL258-1 provisional): T2 (c)'s fidelity
+        # readings, read by `containment.fidelity_digest`. SKIPPED with no
+        # status or no reading on any row; AMBER only when a VENUE reading
+        # proves the registry wrong (a registry act is owed); otherwise
+        # GREEN, with every decisive PAPER reading named in the line as
+        # model vs model (G10) — no operator act answers it, so it never
+        # ambers. Rows without a reading are counted, never read as fine.
+        from adaptive_apex.testing.containment import fidelity_digest, fidelity_outcome
+        from .capability import capability_receipt
+        path = os.path.join(root, "data", "tester", "t2_status.json")
+        if not os.path.exists(path):
+            v9_lines["cost_fidelity"] = "no T2 status yet"
+            return [capability_receipt(
+                run_on=run_on, question_id="cost.fidelity", outcome="SKIPPED",
+                detail=v9_lines["cost_fidelity"], inputs_note=path)]
+        with open(path, encoding="utf-8") as fh:
+            st = json.load(fh)
+        dig = fidelity_digest(st.get("status") or {})
+        v9_lines["cost_fidelity"] = dig["line"]
+        outcome = fidelity_outcome(dig)
+        return [capability_receipt(
+            run_on=run_on, question_id="cost.fidelity", outcome=outcome,
+            detail=dig["line"],
+            inputs_note=(f"{path}; as_of {st.get('as_of')}; {len(dig['rows'])} reading(s), "
+                         f"{len(dig['decisive']['venue'])} decisive on venue fills"))]
+    guarded("cost fidelity, T2 (c)'s two-sided reading (CL-258)",
+            _cost_fidelity)
+
     def _loop_stages():
         # Build order line 10 (item 14 S3-S5, 2026-09-18): each standing
         # loop graded on FILLING its ledgers, SELF-learning and CROSS-
@@ -1104,6 +1133,8 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(f"CLOSURE CHAIN (item 4): {v9_lines['closure_chain']}")
     if "cost_drift" in v9_lines:
         lines.append(f"COST DRIFT (measured vs registry): {v9_lines['cost_drift']}")
+    if "cost_fidelity" in v9_lines:
+        lines.append(f"COST FIDELITY (T2 (c) record): {v9_lines['cost_fidelity']}")
     if "loop_stages" in v9_lines:
         lines.append(f"LOOP LEARNING STAGES (item 14 S3-S5): {v9_lines['loop_stages']}")
     if "protocol_lens" in v9_lines:

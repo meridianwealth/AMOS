@@ -406,3 +406,100 @@ def contain_cost(per_fill_shortfalls_bps: Sequence[float], *,
     return Containment(c.n, c.mean_bps, c.var_bps2, c.hw_uniform_bps, c.hw_fixed_bps,
                        float(round_trip_dial_bps), c.contained, c.contained_fixed,
                        c.point_inside, reason, c.provisional, units, fid)
+
+
+#: CL-258 (2026-10-15, R-CL258-1 provisional): the states a reader may act on.
+#: A decisive reading is one that PROVES the model wrong in a direction.
+DECISIVE_STATES = (UNDERSTATED, OVERSTATED)
+
+
+def venue_fidelity_absent(reason: str) -> dict:
+    """CL-258: the venue reading's declared absence, in `fidelity_block`'s own
+    shape, so every reader reads one shape. A row carries it until a producer
+    gives each venue fill a realised cost; it is UNMEASURED at both levels and
+    its reason names why, never a quiet missing key."""
+    def _lvl(level: str) -> dict:
+        return {"level": level, "state": UNMEASURED, "n": 0, "reason": reason}
+    return {"decides": False, "sample_source": "venue",
+            "source_note": _SOURCE_NOTE["venue"],
+            "all_in": _lvl("all_in"), "uncertain": _lvl("uncertain"),
+            "basis": "CL-258 (2026-10-15): research/R-CL258-fidelity-readers.md"}
+
+
+def _blocks_of(row) -> list:
+    """Every fidelity block a T2 status row carries: (c)'s record on the
+    strategy's own fills, and the cost block's venue reading. The SOURCE is
+    read from each block, never from where it sits."""
+    out = []
+    if not isinstance(row, dict):
+        return out
+    own = (row.get("pool") or {}).get("own") if isinstance(row.get("pool"), dict) else None
+    fid = own.get("fidelity") if isinstance(own, dict) else None
+    if isinstance(fid, dict):
+        out.append(fid)
+    cost = row.get("cost") if isinstance(row.get("cost"), dict) else {}
+    ven = cost.get("fidelity_venue")
+    if isinstance(ven, dict):
+        out.append(ven)
+    return out
+
+
+def fidelity_digest(status: dict) -> dict:
+    """CL-258: the ONE reader of T2's fidelity readings, over a status file's
+    `status` map. Per row and block: the source and both levels' states. Rows
+    with no reading are COUNTED with their reason, never read as consistent.
+    Decisive readings are split by SOURCE: a venue one is a registry finding
+    with a response (a dated registry commit); a paper one is the twin's
+    class rate against the registry, model against model (open row G10),
+    which no operator act answers today. What pages is the alert rule's
+    choice (R-CL258-1); this only says what the record holds."""
+    rows, without = [], []
+    decisive = {"paper": [], "venue": [], "undeclared": []}
+    for sid, row in sorted((status or {}).items()):
+        blks = _blocks_of(row)
+        if not blks:
+            why = str((row or {}).get("why") or (row or {}).get("state") or "no reason recorded")
+            without.append((sid, why[:120]))
+            continue
+        for b in blks:
+            src = str(b.get("sample_source") or "undeclared")
+            src = src if src in SAMPLE_SOURCES else "undeclared"
+            rec = {"strategy_id": sid, "source": src}
+            for level in ("all_in", "uncertain"):
+                lv = b.get(level) if isinstance(b.get(level), dict) else {}
+                st = str(lv.get("state") or UNMEASURED)
+                rec[level] = st
+                rec[f"{level}_n"] = lv.get("n")
+                if st in DECISIVE_STATES:
+                    decisive[src].append((sid, level, st))
+            rows.append(rec)
+    counts = {}
+    for r in rows:
+        k = (r["source"], r["all_in"], r["uncertain"])
+        counts[k] = counts.get(k, 0) + 1
+    parts = [f"{len(rows)} reading(s) on {len({r['strategy_id'] for r in rows})} row(s)"]
+    for (src, a, u), n in sorted(counts.items()):
+        parts.append(f"{src} all-in {a} / uncertain {u}: {n}")
+    for src, label in (("venue", "VENUE, registry against the venue"),
+                       ("paper", "paper, model vs model: the twin's class rate (G10)"),
+                       ("undeclared", "undeclared source, never acted on")):
+        if decisive[src]:
+            parts.append(f"decisive {label}: " + ", ".join(
+                f"{s} {lvl} {st}" for s, lvl, st in decisive[src]))
+    if without:
+        parts.append(f"{len(without)} row(s) without a reading: " + "; ".join(
+            f"{s} ({w[:60]})" for s, w in without[:6]) + ("; ..." if len(without) > 6 else ""))
+    return {"rows": rows, "without": without, "decisive": decisive,
+            "line": "; ".join(parts)}
+
+
+def fidelity_outcome(digest: dict) -> str:
+    """CL-258 (R-CL258-1 provisional): the nightly receipt's grade from a
+    `fidelity_digest`. SKIPPED with no reading on any row — never GREEN on an
+    empty record; AMBER only on a decisive VENUE reading, because only that
+    owes an act (a dated registry correction); otherwise GREEN. A decisive
+    PAPER reading is named in the line and never ambers: the twin's own model
+    charged those fills, so the reading cannot see the venue."""
+    if not digest.get("rows"):
+        return "SKIPPED"
+    return "AMBER" if digest["decisive"]["venue"] else "GREEN"

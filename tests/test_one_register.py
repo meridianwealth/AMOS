@@ -684,7 +684,13 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: filter, twice, identical, on a copy of the vault at HEAD c70e3f5: 271 active,
 #: 52 without a disposition under HEAD's CL_DISPOSITION, 51 with "255" (max id 275).
 #: ~~UNFOLDED_CL_BASELINE = 51~~   # LOWERED 2026-10-15 by F66 (-1: CL-255 folded onto L49), measured on HEAD+mine
-UNFOLDED_CL_BASELINE = 47   # LOWERED 2026-10-15 by the F70 close (-3: CL-272, CL-273, CL-274 onto L58, addendum 741), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 47   # LOWERED 2026-10-15 by the F70 close (-3: CL-272, CL-273, CL-274 onto L58, addendum 741), measured on HEAD+mine~~
+#: RAISED 2026-10-15 by F68's third fold (session prod-7a, addendum 740): CL-276
+#: logged OPEN into F68 (+1). CL-258's -1 is already in HEAD's literal: its
+#: disposition reached HEAD in f5ffcb1 from this session's working copy before
+#: the fold's vault rows. MEASURED with `build_index()` on a copy of the vault at
+#: HEAD f055702 plus this fold's rows: 272 active, 48 without a disposition.
+UNFOLDED_CL_BASELINE = 48   # RAISED 2026-10-15 by F68's third fold (+1: CL-276 logged OPEN, addendum 740), measured on HEAD+mine
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
