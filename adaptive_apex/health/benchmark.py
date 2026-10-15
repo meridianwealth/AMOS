@@ -125,12 +125,6 @@ CLASSES: Dict[str, Tuple[str, str]] = {
     "K18": ("STAGES-IN-ONE-FUNCTION",
             "a function longer than any ordinary function here, its stages "
             "sharing one frame of locals"),
-    # a census-and-baseline defect in the fold's own act; no instance in a
-    # copy of the estate to plant
-    "CL-262": "K00:design",
-    # a gate-plant defect: the plant read a moving HEAD; no instance in a copy
-    # of the estate to plant
-    "CL-263": "K00:design",
 }
 
 #: The class that is NOT plantable, and why a row sits in it.
@@ -639,6 +633,12 @@ FAULT_CLASS: Dict[str, str] = {
     # the vendor's adjusted daily close and its raw intraday bars disagree on
     # whether a split has happened
     "CL-261": "K05",
+    # a census-and-baseline defect in the fold's own act; no instance in a
+    # copy of the estate to plant
+    "CL-262": "K00:design",
+    # a gate-plant defect: the plant read a moving HEAD; no instance in a copy
+    # of the estate to plant
+    "CL-263": "K00:design",
     # the in-place census reaches only scripts/mc_*.py; a backlog accounting
     # gap, not a nightly question
     "CL-255": "K00:design",
