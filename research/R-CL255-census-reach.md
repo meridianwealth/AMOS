@@ -60,7 +60,8 @@ their own, not sites.
 
 These engineering choices are self-resolved under addendum 477. Each was
 break-tested by the gate's planted arm against named alternatives. Under
-addendum 718 they stand as built, **IN FORCE, AWAITING PRESENTATION**:
+addendum 718 they stood as built, ~~IN FORCE, AWAITING PRESENTATION~~ — *RATIFIED
+by Hussain 2026-10-15, verbatim "all accepted" (addendum 742), as worded below:*
 
 1. **R-CL255-1 (scope)** — every tracked non-test `.py` is read. Out of scope:
    `tests/`, `legend/`, `legacy/`, and sources committed under `artifacts/`.
