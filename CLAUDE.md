@@ -1113,3 +1113,12 @@ message the session that announced itself as the assistant. If none has,
 record the provisional in your addendum as usual and say so in it. A new
 assistant starts from ledger addendum 718 and
 `research/R-ASSISTANT-PRESENTATION-LIST.md`.
+
+*Dated note, 2026-10-15 (append; ledger addenda 715 and 721):* the F73 kill-switch
+pointer above marks R-CL230-2/3 and R-CL251-1 "provisional". All three were
+**RATIFIED** by Hussain on 2026-10-15 (addendum 715). R-CL230-3 and R-CL251-1
+carry the wording their break test forced, now built (addendum 721): a missing
+or unreadable switch pages at **P0 only while a live order runner holds the
+account lock, or on the second consecutive bad alert poll, otherwise P1**; every
+CORRUPTED reading names the value it found; a re-arm writes the JSON literal
+`true`. The rest of that pointer stands.

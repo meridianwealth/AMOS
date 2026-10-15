@@ -649,7 +649,14 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: rows on disk and not committed are their sessions' to bank. The same measurement
 #: found FOLDED_CL_IDS four short of the folded set (202, 237, 240, 242: two of
 #: them this fold's own earlier miss, addendum 706), banked above.
-UNFOLDED_CL_BASELINE = 52   # RAISED 2026-10-15 by the F58 follow-up (+2 logged, -1 disposed), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 52   # RAISED 2026-10-15 by the F58 follow-up (+2 logged, -1 disposed), measured on HEAD+mine~~
+#: RAISED 2026-10-15 by F73's follow-up (session prod-e0, addendum 721):
+#: CL-267 and CL-268, logged through the door OPEN, each a ruling for
+#: Hussain (+2), nothing folded. MEASURED with build_index() and this
+#: file's own filter, twice, identical, on vault f5296c9 plus F73's rows
+#: only: 263 active (max id 268), 54 without a disposition; vault HEAD
+#: alone reads 52, the literal it replaces.
+UNFOLDED_CL_BASELINE = 54   # RAISED 2026-10-15 by F73's follow-up (+2: CL-267, CL-268 logged OPEN, rulings), measured on HEAD+mine
 #: F77 / CL-248 (session prod-f77, addendum 712, L65 CR-BREADTH-RECORD-SCHEDULED)
 #: MEASURED, not reasoned: the vault at 3a92c34 plus this fold's L65, CL-248's
 #: Status cell and CL-259 (logged through the door by this fold, OPEN in F13),

@@ -32,6 +32,12 @@ GLOBAL file (the only file the observers read):
      state (RED > AMBER > GREEN; a HEAD raise is no grade).
   J5 c46 AGREES — wherever the bot halts on a file that is not a written
      stop, c46 is not GREEN.
+  J6 THE RATIFIED TIER (added 2026-10-15; R-CL251-1 as Hussain ratified it,
+     ledger addendum 715) — on a MISSING or UNREADABLE switch with no live
+     runner holding the account lock, a first bad poll pages at P1 ONLY and
+     a second consecutive bad poll adds a P0. J1 was "a P0 exactly when the
+     bot stops" while the provisional wording stood; it now reads "a page,
+     P0 or P1", the tier being J6's question.
 
 DETERMINISM: seeds are arguments; no clock reaches a result.
 """
@@ -58,7 +64,7 @@ from mc_cl230_kill_switch_missing_file import file_states, halts  # noqa: E402
 OUT = REPO / "artifacts" / "cl251_switch_observers_2026-10-14"
 FIXED_SEEDS = (20261014, 7)
 N_FUZZ = 250
-PLANTS = ("head", "watcher-reparse", "rule-note-only", "c46-lowers")
+PLANTS = ("head", "watcher-reparse", "rule-note-only", "c46-lowers", "always-p0")
 RANK = {"GREEN": 0, "AMBER": 1, "RED": 2}
 
 #: R-24 (addendum 549): each plant MUST alarm, each twin MUST stay quiet,
@@ -69,7 +75,9 @@ R24 = {
             "--plant-watcher-reparse: only the watcher re-parses — J2 must go RED",
             "--plant-rule-note-only: the rule reads through observe but keeps HEAD's "
             "note for an unreadable switch — J1 must go RED",
-            "--plant-c46-lowers: c46 grades an unparseable file AMBER — J4 must go RED"],
+            "--plant-c46-lowers: c46 grades an unparseable file AMBER — J4 must go RED",
+            "--plant-always-p0: the provisional wording (P0 on the first bad poll) — "
+            "J6 must go RED"],
     "green": ["the three observers as built, on the same file states and seeds"],
     "same_path": "plant and twin read the identical seeded file written to one scratch "
                  "root; only the observer differs",
@@ -122,8 +130,19 @@ def built_watcher_red(root) -> bool:
 
 
 def built_rule_p0(root) -> bool:
+    """J1's question: is the operator PAGED (P0 or P1)? The name is kept
+    from when the provisional wording made every page a P0."""
     cands, _ = rules.kill_switch(root)
-    return any(c.tier == rules.P0 for c in cands)
+    return any(c.tier in (rules.P0, rules.P1) for c in cands)
+
+
+def built_tiers(root, prior: int) -> list:
+    cands, _ = rules.kill_switch(root, prior_bad_polls=prior)
+    return sorted(c.tier for c in cands if c.key.startswith("kill_switch_unreadable:"))
+
+
+def _always_p0(root, prior: int) -> list:
+    return ["P0"] if built_tiers(root, prior) else []
 
 
 def built_c46(root) -> str:
@@ -195,7 +214,8 @@ def run_seed(seed: int, n_fuzz: int, plant=None) -> dict:
     w_fn, r_fn, c_fn = observers(plant)
     root = _scratch_root()
     path = Path(root) / "data" / "kill_switch.json"
-    bad = {k: [] for k in ("J1", "J2", "J3", "J4", "J5")}
+    bad = {k: [] for k in ("J1", "J2", "J3", "J4", "J5", "J6")}
+    tier_fn = _always_p0 if plant == "always-p0" else built_tiers
     n = 0
     try:
         for label, body in file_states(seed, n_fuzz):
@@ -221,6 +241,10 @@ def run_seed(seed: int, n_fuzz: int, plant=None) -> dict:
                 bad["J4"].append(f"{label}: c46 {cg} below HEAD's {hg}")
             if ce is None and stop and not written_stop and cg == "GREEN":
                 bad["J5"].append(f"{label}: bot stops ({seen['state']}), c46 GREEN")
+            if plant in (None, "always-p0") and stop and not written_stop:
+                first, second = tier_fn(root, 0), tier_fn(root, 1)
+                if first != ["P1"] or "P0" not in second:
+                    bad["J6"].append(f"{label}: tiers {first} then {second}")
     finally:
         shutil.rmtree(root, ignore_errors=True)
     return {"states": n,
@@ -231,7 +255,7 @@ def run_seed(seed: int, n_fuzz: int, plant=None) -> dict:
 def run(seeds, plant=None, n_fuzz: int = N_FUZZ) -> dict:
     per = {s: run_seed(s, n_fuzz, plant) for s in seeds}
     res = {"plant": plant, "seeds": list(seeds), "n_fuzz": n_fuzz, "per_seed": per}
-    for k in ("J1", "J2", "J3", "J4", "J5"):
+    for k in ("J1", "J2", "J3", "J4", "J5", "J6"):
         res[k] = {"ok": all(p[k]["ok"] for p in per.values()),
                   "n_wrong": sum(p[k]["n_wrong"] for p in per.values())}
     return res
@@ -249,7 +273,7 @@ def main(argv=None) -> int:
     seeds = list(FIXED_SEEDS) + ([args.seed] if args.seed is not None else [])
 
     res = run(seeds, plant, args.n_fuzz)
-    keys = ("J1", "J2", "J3", "J4", "J5")
+    keys = ("J1", "J2", "J3", "J4", "J5", "J6")
     green = all(res[k]["ok"] for k in keys)
     states = sum(p["states"] for p in res["per_seed"].values())
     print(json.dumps(res, indent=1, default=str)[:6000])

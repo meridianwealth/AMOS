@@ -92,22 +92,43 @@ def _read_jsonl(p: str) -> Optional[List[dict]]:
 
 # ---------------------------------------------------------------- P0 -------
 
-def kill_switch(root: str) -> Tuple[List[Candidate], List[str]]:
+def kill_switch(root: str, *, prior_bad_polls: int = 0,
+                lock_dir: Optional[str] = None) -> Tuple[List[Candidate], List[str]]:
     # Read through the BOT's reader (F73 / CL-251), never re-parsed here.
     # Since CL-230 a missing or unreadable global switch STOPS the live loop,
-    # so it is told at the same tier as a trip; before, it was only a note
-    # here and a watcher receipt nobody is sent (R-CL251-1, provisional).
+    # so it is told; before, it was only a note here and a watcher receipt
+    # nobody is sent. R-CL251-1, RATIFIED 2026-10-15 with the wording its
+    # break test forced (ledger addendum 715): P0 ONLY while a live order
+    # runner holds the account lock, or on two consecutive bad alert polls;
+    # otherwise P1. `prior_bad_polls` is how many polls in a row before this
+    # one read it bad (kept by `evaluate`). The escalation is its OWN key:
+    # under the P1 key the queue would hold a P0 for its 30-minute repeat
+    # interval, and the P1 key stays on the record beside it so it is never
+    # reported resolved while the switch is still broken.
     from adaptive_apex.runtime.kill_switch import KillSwitch
+    from adaptive_apex.runtime import account_lock
     p = os.path.join(root, "data", "kill_switch.json")
     ks = KillSwitch(path=p).observe()
     if ks["state"] in ("MISSING", "UNREADABLE"):
         why = str(ks.get("reason") or ks["status"])
-        return [Candidate(P0, f"kill_switch_unreadable:{ks['status']}", ks["status"],
-                          "KILL SWITCH UNREADABLE - TRADING STOPPED",
-                          (f"{ks['state']}: {why[:200]}",
-                           "the live loop halts and cancels on this reading",
-                           'a person re-arms by writing {"enabled": true}'),
-                          "data/kill_switch.json", 46)], []
+        runners = account_lock.holders_elsewhere(
+            lock_dir or os.path.join(root, account_lock.DEFAULT_DIR))
+        lines = (f"{ks['state']}: {why[:200]}",
+                 "the live loop halts and cancels on this reading",
+                 'a person re-arms by writing {"enabled": true}, `true` the JSON literal')
+        base = f"kill_switch_unreadable:{ks['status']}"
+        out = []
+        if runners or prior_bad_polls >= 1:
+            on = (f"a live order runner holds the account lock ({', '.join(runners)})"
+                  if runners else f"bad on {prior_bad_polls + 1} consecutive alert polls")
+            out.append(Candidate(P0, base + ":P0", ks["status"],
+                                 "KILL SWITCH UNREADABLE - TRADING STOPPED",
+                                 lines + (f"P0 because {on}",), "data/kill_switch.json", 46))
+        if not runners or prior_bad_polls >= 1:
+            out.append(Candidate(P1, base, ks["status"],
+                                 "KILL SWITCH UNREADABLE - TRADING STOPPED",
+                                 lines, "data/kill_switch.json", 46))
+        return out, []
     if ks["state"] == "TRIPPED":
         ks = ks["record"]
         # `KillSwitchMonitor` writes `fired_by` and `condition`, never
@@ -405,6 +426,11 @@ def register_shape(root: str, *, vault=None) -> Tuple[List[Candidate], List[str]
 
 # ------------------------------------------------------------- evaluate -----
 
+#: Consecutive alert polls that read the global kill switch MISSING or
+#: UNREADABLE, per root (R-CL251-1). In-process by design: see `evaluate`.
+_KS_BAD_POLLS: Dict[str, int] = {}
+
+
 def evaluate(root: str = ".", *, now: float, day: str,
              daemon_alive: Optional[Dict[str, bool]] = None) -> Tuple[List[Candidate], List[str]]:
     """Every P0/P1 candidate on the record right now, plus the diagnostics —
@@ -412,7 +438,14 @@ def evaluate(root: str = ".", *, now: float, day: str,
     cands: List[Candidate] = []
     diags: List[str] = ["Tier-3 circuit breaker: no persisted record exists "
                         "(risk_switches.evaluate_circuit_breaker writes nothing) — unobservable here"]
-    for c, d in (kill_switch(root), stuck_entry(root, now=now), daemons_down(daemon_alive),
+    # One evaluate is one alert poll: the kill switch's consecutive-bad count
+    # (R-CL251-1) is kept here, per root, in this process. A notifier restart
+    # resets it, which delays a P0 by one poll and never suppresses the P1.
+    key = os.path.abspath(root)
+    ks_cands, ks_diags = kill_switch(root, prior_bad_polls=_KS_BAD_POLLS.get(key, 0))
+    bad = any(c.key.startswith("kill_switch_unreadable:") for c in ks_cands)
+    _KS_BAD_POLLS[key] = (_KS_BAD_POLLS.get(key, 0) + 1) if bad else 0
+    for c, d in ((ks_cands, ks_diags), stuck_entry(root, now=now), daemons_down(daemon_alive),
                  money_path_orders(root), input_tasks(root), t2_verdicts(root),
                  cost_drift(root, day=day), cost_registration_needs(root, day=day),
                  stale_traded_series(root), ruling_raised(root),

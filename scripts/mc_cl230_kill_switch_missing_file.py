@@ -12,8 +12,11 @@ and creates its record exclusively (never replaces one).
 
 WHAT IT GATES. Hussain's ruling (2026-10-14, dated note under addendum 665):
 a missing GLOBAL file reads STOPPED, a missing SCOPED file reads never fired,
-re-arm is writing the file enabled. With it, self-resolved and PROVISIONAL
-(research/R-CL230-kill-switch-missing-file.md §6): R-CL230-2, a file that
+re-arm is writing the file enabled. With it, self-resolved and ~~PROVISIONAL~~
+RATIFIED by Hussain 2026-10-15 (ledger addendum 715; R-CL230-3 with the
+wording its break test forced — a re-arm writes the JSON literal `true`, the
+alert names the value found)
+(research/R-CL230-kill-switch-missing-file.md §6, §8): R-CL230-2, a file that
 parses but is not a JSON object is CORRUPTED, never a raise (a raise kills
 `run_live_loop.py` with its working orders still resting, because the loop
 catches only KeyboardInterrupt); R-CL230-3, a non-boolean `enabled` is

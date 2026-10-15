@@ -51,8 +51,11 @@ class KillSwitch:
           (`kill_conditions.KillSwitchMonitor._write_disabled`), so failing
           closed there would stop every never-fired instrument for good.
 
-        Self-resolved with it, PROVISIONAL until Hussain's confirm
-        (`research/R-CL230-kill-switch-missing-file.md` §6):
+        Self-resolved with it, and RATIFIED by Hussain 2026-10-15 (ledger
+        addendum 715; R-CL230-3 with the wording its break test forced:
+        "a re-arm writes the JSON literal `true`; the alert names the value
+        it found" — every CORRUPTED reason below quotes what was read)
+        (`research/R-CL230-kill-switch-missing-file.md` §6, §8):
 
         * R-CL230-2: a file that parses but is not a JSON object is
           CORRUPTED. Before, `data.get` raised AttributeError here, and
@@ -126,7 +129,8 @@ class KillSwitch:
                     "fail_closed": True,
                     "reason": ("the global kill-switch file is absent: trading "
                                "is stopped until a person re-arms it by writing "
-                               '{"enabled": true} to it (CL-230)'),
+                               '{"enabled": true} to it, `true` the JSON literal '
+                               '(CL-230)'),
                     **where,
                 }, None
             return {
@@ -141,17 +145,17 @@ class KillSwitch:
         try:
             data = json.loads(text)
         except Exception as exc:
-            return _corrupted(str(exc), where), None
+            return _corrupted(f"{exc}; found {_found(text)}", where), None
 
         if not isinstance(data, dict):
             return _corrupted(
-                f"the file is JSON but not an object ({type(data).__name__})",
-                where), None
+                f"the file is JSON but not an object ({type(data).__name__}); "
+                f"found {_found(text)}", where), None
 
         if "enabled" in data and type(data["enabled"]) is not bool:
             return _corrupted(
-                f"`enabled` is {data['enabled']!r}, not a JSON true or false",
-                where), data
+                f"`enabled` is {json.dumps(data['enabled'])}, not the JSON "
+                "literal true or false", where), data
 
         enabled = data.get("enabled", False)
         return {
@@ -160,6 +164,12 @@ class KillSwitch:
             "fail_closed": not enabled,
             **where,
         }, data
+
+
+def _found(text: str, limit: int = 60) -> str:
+    """What was read, quoted for an operator: the first `limit` characters,
+    `repr` so an empty file, a BOM or a control byte is visible."""
+    return repr(text[:limit]) + ("..." if len(text) > limit else "")
 
 
 def _corrupted(reason: str, where: dict) -> dict:

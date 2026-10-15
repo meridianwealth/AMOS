@@ -433,3 +433,75 @@ five invariants GREEN, four plants RED). They DISAGREE twice, and both are
 kept: the fault row's own repair proposal was insufficient, which only
 running it showed; and the B source pulls against more paging, which is why
 J1 is two-sided rather than "page on anything odd".
+
+---
+
+*Dated addition, 2026-10-15 (append; session prod-e0). §§1–7 stand unedited.*
+
+## 8. RATIFIED (ledger addendum 715) — and the two wordings the code did not yet meet
+
+Hussain ratified the three rulings on 2026-10-15 (*"for item 1 the
+recommendation is accepted"*, ledger addendum 715, commit d9063b7), after a
+separate pre-registered break test
+(`artifacts/breaktest_provisionals_2026-10-14/killswitch/`). **R-CL230-2** as
+worded. **R-CL230-3** and **R-CL251-1** with the wording that break test
+forced, which the code did not match; both are built here.
+
+### 8.1 R-CL230-3 — "a re-arm writes the JSON literal `true`; the alert names the value it found"
+
+Every CORRUPTED reason now quotes what was read: a non-boolean `enabled` as
+its JSON (`"false"`, `null`, `1`), a non-object or unparseable body as the
+`repr` of its first 60 characters (so an empty file, a BOM or a control byte
+is visible). The missing-file reason names the re-arm as
+`{"enabled": true}`, `true` the JSON literal, and so does the alert's re-arm
+line. Nothing the bot DECIDES changed: `check`'s status, `enabled` and
+`fail_closed` are byte-for-byte as before on every state (the CL-230 gate's
+I1–I3, re-run GREEN).
+
+### 8.2 R-CL251-1 — "P0 only while a live order runner holds the account lock, or on two consecutive bad alert polls; otherwise P1"
+
+* **The runner.** `adaptive_apex/runtime/account_lock.py` `holders_elsewhere`
+  probes each `live-*.lock` without waiting and releases at once — a runner
+  starting in that instant waits at most one 50 ms poll inside its own 5 s
+  bounded acquire. It creates no file and writes no holder record.
+* **The two polls.** `rules.evaluate` is one alert poll; it keeps the count of
+  consecutive bad polls per root, in process. **The price, stated:** a
+  notifier restart resets it, which delays a P0 by one poll and never
+  suppresses the P1. A persistent counter was rejected: a new file under
+  `data/` reads `U-UNCLASSIFIED` to `adaptive_apex/governance/live_stores.py`,
+  and the outbox cannot carry it, because a P1 deferred in quiet hours writes
+  no row, so the streak would be invisible overnight — when it matters.
+* **The key.** The escalation is its own key (`...:P0`). Under the P1 key,
+  `adaptive_apex/alerts/queue.py` `plan` would HOLD a P0 for its 30-minute
+  repeat interval (measured by reading `plan`: a P0 whose key has one send and
+  no resolution is held until `P0_REPEAT_S`). The P1 key stays on the record
+  beside it, so the queue never reports it resolved while the switch is still
+  broken.
+
+### 8.3 Measured
+
+`scripts/mc_cl251_switch_observers.py` gains **J6 THE RATIFIED TIER** (a first
+bad poll with no runner pages P1 only; a second adds P0) and a fifth plant,
+`always-p0` (the provisional wording). As built: GREEN on seeds 20261014, 7
+and 1015; every plant RED on exactly the invariant R24 names. J1 now reads "a
+page, P0 or P1, exactly when the bot stops". `tests/test_cl251_ratified_tier.py`:
+11 plant nodes FAILED on HEAD 8521ccf; its three twins (a good poll resets the
+streak, a trip never counts, no lock files means no runner) exercise the new
+probe and streak, so they could not run there; all 14 pass after.
+**A fault in the first draft of the test, found by running it:** the
+lock-holding subprocess acquired through a temporary object, which was
+collected, its handle closed and the lock released before the probe ran — the
+probe was right and the plant was wrong.
+
+### 8.4 Found by the same break test, LOGGED and NOT built
+
+Both move a reading from STOP toward GO, which addendum 718 keeps as a
+HALT-class choice for Hussain; each fault row carries its question.
+* a BOM-prefixed re-arm reads CORRUPTED — 7 of 13 PowerShell 5.1 write
+  methods emit a BOM (`killswitch/census*`);
+* one transient unreadable read latches the live loop — 28.7% of reads bad
+  under a concurrent `write_text`, 16.1% under `os.replace`; a ~0.3 s retry
+  removes it in that test (`killswitch/race*`).
+
+**Agreement:** the ratified wording, the code and the gate now agree. The one
+disagreement kept is the in-process streak's restart price, stated above.

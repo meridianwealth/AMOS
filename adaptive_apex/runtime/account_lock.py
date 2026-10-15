@@ -203,6 +203,42 @@ class AccountLock:
         return False
 
 
+def holders_elsewhere(lock_dir: str = DEFAULT_DIR) -> list:
+    """The account keys whose lock is held RIGHT NOW — a read-only question
+    for observers (F73: R-CL251-1, ratified with this wording in addendum
+    715, pages at P0 only "while a live order runner holds the account
+    lock").
+
+    Probes each `live-*.lock` in `lock_dir` without waiting: a lock that
+    cannot be taken is held. One that CAN be taken is released at once, so a
+    runner starting in that instant waits at most one `POLL_S` inside its own
+    bounded `acquire` (ACQUIRE_TIMEOUT_S is 100x that). It never creates a
+    lock file and never writes a holder record. A Windows byte lock is per
+    handle, so a lock held by THIS process also reads held — the alerts loop,
+    the caller, never holds one."""
+    try:
+        names = sorted(n for n in os.listdir(lock_dir)
+                       if n.startswith("live-") and n.endswith(".lock"))
+    except OSError:
+        return []
+    held = []
+    for name in names:
+        try:
+            fh = open(os.path.join(lock_dir, name), "r+b")
+        except OSError:
+            continue
+        try:
+            try:
+                _lock(fh)
+            except OSError:
+                held.append(name[len("live-"):-len(".lock")])
+            else:
+                _unlock(fh)
+        finally:
+            fh.close()
+    return held
+
+
 def _describe(h: dict | None) -> str:
     if not h:
         return "holder record absent"

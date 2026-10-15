@@ -73,10 +73,17 @@ def test_plant_the_watcher_raises_red_where_the_bot_stops_unreadable(tmp_path, b
 
 @pytest.mark.parametrize("body", STOPPED_UNREADABLE + [None])
 def test_plant_the_operator_is_sent_a_p0_where_the_bot_stops(tmp_path, body):
+    # RE-POINTED 2026-10-15 (name kept, one node): R-CL251-1 was RATIFIED with
+    # the wording its break test forced (ledger addendum 715) — P0 only while
+    # a live runner holds the account lock or on two consecutive bad polls,
+    # otherwise P1. A first bad poll with no runner is ONE page, at P1; the
+    # P0 cases are pinned in `tests/test_cl251_ratified_tier.py`.
     _estate(tmp_path, body)
-    p0 = _p0(tmp_path)
-    assert len(p0) == 1 and p0[0].title.startswith("KILL SWITCH UNREADABLE")
-    assert "re-arms" in " ".join(p0[0].lines)
+    cands, _ = rules.kill_switch(str(tmp_path))
+    pages = [c for c in cands if c.tier in (rules.P0, rules.P1)]
+    assert [c.tier for c in pages] == [rules.P1]
+    assert pages[0].title.startswith("KILL SWITCH UNREADABLE")
+    assert "re-arms" in " ".join(pages[0].lines)
 
 
 @pytest.mark.parametrize("body", ['{"enabled": "false"}', "true", "3", '"enabled"'])
@@ -141,4 +148,4 @@ def test_observe_stops_exactly_where_check_stops(tmp_path, monkeypatch):
 def test_the_gate_holds_on_a_small_fuzz():
     import scripts.mc_cl251_switch_observers as gate
     res = gate.run([20261014], n_fuzz=20)
-    assert all(res[k]["ok"] for k in ("J1", "J2", "J3", "J4", "J5")), res
+    assert all(res[k]["ok"] for k in ("J1", "J2", "J3", "J4", "J5", "J6")), res
