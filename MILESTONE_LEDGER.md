@@ -84498,3 +84498,20 @@ FILES: none changed by this note.
 
 RULINGS: CL-273 RULED A by Hussain (addendum 737), folded here; R-F70-5 and R-CL261-1 RATIFIED (735), marked. Self-resolved here, IN FORCE, AWAITING PRESENTATION (addendum 718's route; reported to the assistant): R-CL272-1 - CL-272 is a stated limit, re-opened by any real-cache instance; and the CL-274 repair of S6's line (a check change, S1's margin).
 FILES: `scripts/mc_f70_data_acts.py` (S6's band); `adaptive_apex/series/split_adjust.py` (docstring only); `tests/test_cl243_split_window.py`; `research/R-CL243-split-witness-window.md` (section 8); `artifacts/f70_close_2026-10-15/` (prereg_cl274.md and its hash, cl274/ gate records, prereg_cl272.md with its two hashes, cl272_harness.py, cl272_runs/); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "272", "273", "274") and `tests/test_one_register.py` (`FOLDED_CL_IDS`, `UNFOLDED_CL_BASELINE`), HEAD-plus-mine blobs; vault `05-build/open-items.md` (CL-272, CL-273 and CL-274 Status cells, L58's note); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 742 — R-CL255-1 to R-CL255-6 RATIFIED by Hussain: the in-place census reads every tracked non-test source, counts the replacing verbs and argv-tainted paths per site, quiets only provably-elsewhere paths, lists stdout-only gates apart, and keeps its own frozen backlog (2026-10-15)
+
+**Ruled (Hussain, in session with his assistant session prod-35, verbatim):** *"all accepted"*. He said it in answer to *"Do you accept all six?"*, after prod-35 presented F66's six provisionals from addendum 739 (prod-8a), each with its plain terms, its recommendation and its break test.
+
+The six, each RATIFIED as built (evidence: `research/R-CL255-census-reach.md` §2 to §4 and `artifacts/mc_cl255_census_reach_2026-10-15.json`):
+- **R-CL255-1, scope.** The census reads every tracked non-test `.py`; files under `artifacts/` are skipped. HOLDS: the `mc_*`-only rule missed every out-of-`mc` plant, and 67 real files outside `mc_*` write while naming the folder.
+- **R-CL255-2, verbs.** `Path.open`, copy, move, replace and rename destinations, and every replacing write call in the syntax tree count; append and exclusive create do not. HOLDS: the regex-only rule missed a nested-paren open, the shape of F70's real write.
+- **R-CL255-3, argv.** A site whose PATH comes from `sys.argv` or `parse_args` counts, judged per site. The file-level rule was REFUTED (false alarms on 85 of 120 twins); the site-level rule HOLDS (0 twin alarms). Known gap: a path through a function return or a namespace parameter is not followed (0 instances on the tree, pinned by a test).
+- **R-CL255-4, elsewhere.** A path that provably resolves to non-`artifacts` literals is not a site; anything unresolved still counts. HOLDS WITH LIMIT: precision 55% on a 25-member sample (12 of 12 true writers kept, 3 of 13 false ones quieted), labelled by the building session, not blind.
+- **R-CL255-5, redirect list.** A gate whose docstring names an `artifacts` record with an output verb, and which only prints JSON, is listed separately; R-F66b-3 stands. HOLDS: the docstring rule took 2 of 2, against the whole-source rule's 2 false gates of 5.
+- **R-CL255-6, backlog.** The new census keeps its own frozen, shrink-only backlog (220 writers, 2 redirect gates), and `LEGACY_IN_PLACE` and its test are unchanged (R3).
+
+**What this changes.** No code: all six were built under addendum 739. prod-8a marks them RATIFIED (742) where it next touches the files.
+
+RULINGS: six ratified by Hussain 2026-10-15, verbatim above (R-CL255-1..6); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
