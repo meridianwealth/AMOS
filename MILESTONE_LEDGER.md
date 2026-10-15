@@ -83693,3 +83693,92 @@ RULINGS: none asked; none self-resolved. Built under R-F08-2 as RATIFIED by Huss
 FILES: `adaptive_apex/research/cross_rule_door.py`; `adaptive_apex/research/family_scope.py`; `scripts/loop_background.py`; `scripts/mc_f08_ratified_limits.py`; `tests/test_cl219_cross_rule_kc4.py`; `tests/test_f08_ratified_limits.py`; `research/R-F08-cross-rule-and-published.md`; `tools/fold_pending/F08_ratified_limits_L64.py`; `artifacts/f08_ratified_limits_2026-10-15/` (new: preregistration.md, prereg_sha1.txt, five gate records); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (row L64, one cell).
 
 *Dated note 2026-10-15 (prod-49), the suite after addendum 720:* 8,976 collected, 8,938 passed, 30 failed, 8 skipped (1 deselected, parallel recipe; before: 8,944 / 8,922 / 14 / 8). This build added 17 tests (`tests/test_f08_ratified_limits.py`) and renamed one by function identity. All 34 F08 tests pass. Sixteen failures are new against the before-run: `tests/test_f70_data_acts.py` (one), `tests/test_emit_seq.py` (one), the CL-251 ratified-tier test file, which a peer session (addendum 721) had not yet committed (twelve), `tests/test_cl251_switch_observers.py` (one) and `tests/test_f46_register_shape.py` (one). Run standalone afterwards, all five files PASS (92 passed). A peer had uncommitted edits in `adaptive_apex/alerts/rules.py` during the run, and the other session-shared stores were being written concurrently. Two of the before-run failures (`tests/test_decline_staleness.py`, `tests/test_health_benchmark.py`) pass in this run. The remaining failures are the before-run's own, each naming files outside this build.
+
+## Addendum 722 — EVERY self-resolved provisional ruling on record RATIFIED by Hussain in one act: the 15 closure-build-order R-ids and the self-resolved rulings of 48 addenda from 581 to 712, as the governance-interval reader enumerated them on 2026-10-15; raised questions, blank brackets and anything made after this act are NOT covered (2026-10-15)
+
+**Ruled (Hussain, in session with his assistant session prod-35, verbatim):** *"okay and for now im accepting all the provisional rulings there are."*
+
+**What "all the provisional rulings there are" was taken to mean, stated so a reader can check it.** It means every ruling the record carries as SELF-RESOLVED and PROVISIONAL (or "provisionally applied") and waiting on his confirm as of this act. The enumeration is the estate's own reader, not a hand list: `adaptive_apex/health/governance_interval.py` `assess`, run 2026-10-15 over the vault build order and this ledger. It found 75 provisionals, 63 of them open. Each is ratified **as worded in its own record**. Where a later ratification already amended one (addendum 715's thirteen, 716, and the dated note under 707), the amended wording stands.
+
+**Not covered, so that nothing is read in:**
+- (a) questions RAISED for him that were not self-resolved, including CL-265 (addendum 719), CL-254, R-F57-1 where its record raises it rather than self-resolving it, the G10 against Z01 sequencing, and the release-model amendment;
+- (b) blank brackets, which stay HALT;
+- (c) any provisional made after this act, which goes through addendum 718's route.
+
+Ratifying a provisional authorises no HALT-class ACT that its own record or the program stage still gates. Live trading stays at `program_stage` 0, and no real order is placed on the strength of this act.
+
+**The ratified list:**
+- R-9 (the closure build order's provisional) is ratified.
+- R-10 (the closure build order's provisional) is ratified.
+- R-11 (the closure build order's provisional) is ratified.
+- R-12 (the closure build order's provisional) is ratified.
+- R-13 (the closure build order's provisional) is ratified.
+- R-14 (the closure build order's provisional) is ratified.
+- R-15 (the closure build order's provisional) is ratified.
+- R-16 (the closure build order's provisional) is ratified.
+- R-17 (the closure build order's provisional) is ratified.
+- R-18 (the closure build order's provisional) is ratified.
+- R-19 (the closure build order's provisional) is ratified.
+- R-20 (the closure build order's provisional) is ratified.
+- R-21 (the closure build order's provisional) is ratified.
+- R-22 (the closure build order's provisional) is ratified.
+- R-24 (the closure build order's provisional) is ratified.
+- The self-resolved provisional rulings made in addendum 581 are ratified.
+- The self-resolved provisional rulings made in addendum 592 are ratified.
+- The self-resolved provisional rulings made in addendum 609 are ratified.
+- The self-resolved provisional rulings made in addendum 612 are ratified.
+- The self-resolved provisional rulings made in addendum 613 are ratified.
+- The self-resolved provisional rulings made in addendum 614 are ratified.
+- The self-resolved provisional rulings made in addendum 615 are ratified.
+- The self-resolved provisional rulings made in addendum 616 are ratified.
+- The self-resolved provisional rulings made in addendum 628 are ratified.
+- The self-resolved provisional rulings made in addendum 630 are ratified.
+- The self-resolved provisional rulings made in addendum 631 are ratified.
+- The self-resolved provisional rulings made in addendum 639 are ratified.
+- The self-resolved provisional rulings made in addendum 640 are ratified.
+- The self-resolved provisional rulings made in addendum 644 are ratified.
+- The self-resolved provisional rulings made in addendum 654 are ratified.
+- The self-resolved provisional rulings made in addendum 659 are ratified.
+- The self-resolved provisional rulings made in addendum 660 are ratified.
+- The self-resolved provisional rulings made in addendum 662 are ratified.
+- The self-resolved provisional rulings made in addendum 663 are ratified.
+- The self-resolved provisional rulings made in addendum 664 are ratified.
+- The self-resolved provisional rulings made in addendum 667 are ratified.
+- The self-resolved provisional rulings made in addendum 668 are ratified.
+- The self-resolved provisional rulings made in addendum 669 are ratified.
+- The self-resolved provisional rulings made in addendum 673 are ratified.
+- The self-resolved provisional rulings made in addendum 676 are ratified.
+- The self-resolved provisional rulings made in addendum 679 are ratified.
+- The self-resolved provisional rulings made in addendum 681 are ratified.
+- The self-resolved provisional rulings made in addendum 686 are ratified.
+- The self-resolved provisional rulings made in addendum 687 are ratified.
+- The self-resolved provisional rulings made in addendum 690 are ratified.
+- The self-resolved provisional rulings made in addendum 691 are ratified.
+- The self-resolved provisional rulings made in addendum 692 are ratified.
+- The self-resolved provisional rulings made in addendum 693 are ratified.
+- The self-resolved provisional rulings made in addendum 694 are ratified.
+- The self-resolved provisional rulings made in addendum 695 are ratified.
+- The self-resolved provisional rulings made in addendum 696 are ratified.
+- The self-resolved provisional rulings made in addendum 697 are ratified.
+- The self-resolved provisional rulings made in addendum 699 are ratified.
+- The self-resolved provisional rulings made in addendum 700 are ratified.
+- The self-resolved provisional rulings made in addendum 703 are ratified.
+- The self-resolved provisional rulings made in addendum 705 are ratified.
+- The self-resolved provisional rulings made in addendum 706 are ratified.
+- The self-resolved provisional rulings made in addendum 707 are ratified.
+- The self-resolved provisional rulings made in addendum 708 are ratified.
+- The self-resolved provisional rulings made in addendum 709 are ratified.
+- The self-resolved provisional rulings made in addendum 710 are ratified.
+- The self-resolved provisional rulings made in addendum 711 are ratified.
+- The self-resolved provisional rulings made in addendum 712 are ratified.
+
+Addendum 715 had already ratified the provisionals of addenda 705 to 712 by name. The reader did not see that, because 715 cites ruling ids rather than addendum numbers. They are listed again so the reader settles them; their 715 wording does not change.
+
+**What this does and does not change.** No code changes, because every one of these is already built; that is what "provisionally applied" means. The rulings sitting's queue (`adaptive_apex/alerts/rulings.py`) and the nightly `HC.governance.interval` read these as settled from this act.
+
+**LEFTOVERS:**
+- "provisional" wording in code comments, research notes and register cells across the 63 — `LIMIT — corrected by the next build that touches each file; this addendum is the record`
+- R-23 is not listed: it was settled separately, as "RULING R-23 RESOLVED" (Hussain, 2026-10-04) — `LIMIT — already settled, not re-ratified here`
+
+RULINGS: one ruled by Hussain 2026-10-15, verbatim above (every self-resolved provisional on record ratified, the list as enumerated); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
