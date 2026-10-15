@@ -84630,3 +84630,22 @@ FILES: `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: two confirmed by Hussain 2026-10-15, verbatim above (R-CL272-1; the CL-274 check repair); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 745 — R-CL258-1 RATIFIED by Hussain: a decisive VENUE cost-fidelity reading pages at P1 once per strategy and level and ambers the receipt; a PAPER reading never pages and is printed by name as model against model (2026-10-15)
+
+**Ruled (Hussain, in session with his assistant session prod-35, verbatim):** *"recommendation accepted"*. He said it in answer to *"Do you confirm R-CL258-1 as built?"*, after prod-35 presented F68's provisional from addendum 740 (prod-7a) with its options (a) as built, (b) page paper readings too, (c) page nothing until venue fills exist, and the recommendation (a).
+
+**R-CL258-1, ratified as built (a).** T2's cost-fidelity reading feeds one digest: the nightly line "COST FIDELITY (T2 (c) record)", the receipt `cost.fidelity` and a P1 alert.
+- A decisive VENUE reading (the registry proven too high or too low on real fills) pages at P1, once per strategy and level, and ambers the receipt.
+- A PAPER reading never pages. It is printed by name as model against model (G10), because paper fills are charged at the twin's own class rate.
+
+**Break test** (`research/R-CL258-fidelity-readers.md` §0 is the pre-registration; `scripts/mc_cl258_fidelity_readers.py`; `artifacts/cl258_fidelity_readers_2026-10-15/mc_cl258_fidelity_readers.json`). GREEN: 19 of 19 twins and 4 of 4 plants RED over 3 seeds of 400 worlds.
+- Paper-only worlds read identically at venue truths of 0.5x, 1x and 3x, with 0 pages.
+- The alert equals the oracle's decisive-venue set on every world.
+- The other 7 live alarm candidates are unmoved.
+- Today every reading is UNMEASURED, so nothing pages yet.
+
+**What this changes.** No code: it was built under addendum 740. prod-7a marks it RATIFIED (745) where it next touches the files.
+
+RULINGS: one ratified by Hussain 2026-10-15, verbatim above (R-CL258-1, option (a)); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
