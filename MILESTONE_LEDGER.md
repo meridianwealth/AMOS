@@ -83429,3 +83429,41 @@ Each is a build with its own claim, tests and suite run, never part of a ratific
 
 RULINGS: thirteen RATIFIED by Hussain 2026-10-15, verbatim above; none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum); `artifacts/breaktest_provisionals_2026-10-14/` (new: README.md, MANIFEST.sha256, and the five test folders).
+
+## Addendum 716 — L26 (a) RULED: the backtest haircut STAYS at 0.5, and R-ECON-2 is AMENDED so KC4 going live no longer moves it to 0.75, because KC4 corrects selection only and not the loss of edge between backtest and live; the value re-opens only on the estate's own realised-against-backtested measurement (2026-10-15)
+
+**Ruled (Hussain, in session, verbatim):** *"recommendation accepted"*, said in answer to session prod-35's presentation of item 2, L26 (a) (ADD-672.L26.a), whose proposal read, verbatim:
+
+> 1. Keep 0.5. Nothing in the code changes.
+> 2. Amend R-ECON-2 so KC4 going live no longer moves the haircut. The reason is that KC4 covers lucky backtests only, not the loss of edge between backtest and live trading.
+> 3. Reopen the value only on the estate's own measurement: realised forward edge against backtested edge, once enough strategies reach the 30-fill T2 floor.
+
+**What was put to him.** R-ECON-2 (ratified text under addendum 619, 2026-10-07) moves the haircut from 0.5 to 0.75 *"only when KC4 decides promotions to paper or live"*. `tests/test_cl115_cited_rulings.py` measured that trigger TRUE. Addendum 713 §L26 (a) and `research/R-CL242-sitting-reach.md` §5 put the evidence beside it:
+- the haircut multiplies the edge, so 0.75 is the looser gate;
+- the ruling's stated reason ("the haircut is still doing KC4's job of guarding against lucky backtests") was refuted in addendum 629 from Harvey & Liu's own code;
+- the grade-A measurements of realised against backtested performance point below 0.5 (McLean & Pontiff, JF 2016: 26% out of sample, 58% after publication; Suhonen, Lennkh & Perez, JPM 2017: a median 73% live Sharpe loss);
+- KC4 corrects selection, not decay, crowding or execution cost;
+- Jensen, Kelly & Pedersen (JF 2023), arguing the other way, show that signs replicate, not that 75% of the magnitude does.
+
+The stated gap went with it: the evidence is published research and addendum 629, and was not simulated on the estate's own data, which holds at most 3 matured paper trades per strategy.
+
+**R-ECON-2 as amended** (the session's formulation of the accepted points 2 and 3, recorded here as the text in force):
+
+> **"R-ECON-2 (amended 2026-10-15): the haircut stays at 0.5. KC4 deciding promotions to paper or live does not move it, because KC4 guards against lucky backtests only and not against the loss of edge between backtest and live trading. The value re-opens only on the estate's own measurement of realised forward edge against backtested edge, once enough strategies reach the 30-fill T2 floor."**
+
+The 2026-10-07 text under addendum 619 stays where it is, as the history.
+
+**What this does and does not change.** The haircut was never moved, so no behaviour changes. `config/system.yaml` and `adaptive_apex/runtime/economics.py` already hold 0.5. Two records still carry the old text:
+- `adaptive_apex/governance/ruling_register.py`'s R-ECON-2 entry, which `tests/test_cl115_cited_rulings.py` holds byte-equal to addendum 619's block;
+- the test that pins 0.5 as the "raised finding", which now pins conformance.
+
+Updating both, and the comments in `config/system.yaml` and `adaptive_apex/runtime/economics.py`, is a build with its own suite run, not part of this act.
+
+*Dated note 2026-10-15 (prod-35) — ADD-672.L26.a RULED: "recommendation accepted"; the haircut stays 0.5 and R-ECON-2 is amended as above.*
+
+**LEFTOVERS:**
+- `adaptive_apex/governance/ruling_register.py`'s R-ECON-2 text, the pinning tests in `tests/test_cl115_cited_rulings.py`, and the comments in `config/system.yaml` and `adaptive_apex/runtime/economics.py` — `LIMIT — owed build: re-point the register entry to this addendum's amended block and retire the raised-finding pin deliberately; a ruling act changes no code`
+- the vault register row L26's clause (a) — `LIMIT — updated by the session that builds the line above, with this addendum as its disposition`
+
+RULINGS: one ruled by Hussain 2026-10-15, verbatim above (L26 (a), ADD-672.L26.a; R-ECON-2 amended); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
