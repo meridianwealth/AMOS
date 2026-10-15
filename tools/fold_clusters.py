@@ -1474,7 +1474,46 @@ def research_layer(blocked: dict) -> list:
     return out
 
 
-PROTOCOL = """\
+#: THE GAME PLAN every build order carries (Hussain, 2026-10-15, ledger
+#: addendum 733 and the dated addition after it: "make it a part of build
+#: orders. so each session knows exactly what to do. so when we generate a
+#: build order its mentioned there what the game plan is and what the
+#: structure is"). It is printed with every build order this tool generates
+#: (`--protocol`, `--cluster`, `--waves`), so it cannot be missed by a session
+#: handed one. `FIX_DRILL.md` (its 2026-10-15 HAND-OFF) is the full drill.
+GAME_PLAN = """\
+THE GAME PLAN — every cluster handed to a session (FIX_DRILL.md; addendum 733)
+
+  1. FINISH THE CLUSTER COMPLETELY. Every OPEN row of the cluster you were
+     handed is yours: research -> break test -> build -> fold, by the drill.
+     A fault you DISCOVER is logged to its OWN cluster (tools/log_fault.py),
+     never left holding this one open.
+  2. NEVER DECIDE FOR HUSSAIN. A self-resolved provisional is break-tested,
+     stands as built (IN FORCE, AWAITING PRESENTATION) and is reported. A
+     decision of any other sort that needs him (a "Needs a ruling" YES, a
+     raised question, a blank bracket, a HALT class) is reported, with its
+     options, a recommendation and its break test. An untested
+     recommendation is marked untested.
+  3. HAND OFF in the same turn as the commit: ONE SendMessage to Hussain's
+     assistant session (amos-assistant; if ListAgents shows none, the session
+     that announced itself as the assistant), in five sections, each "none"
+     when empty:
+       LANDED                        commits (repo + vault), addendum, claim released
+       FOR HUSSAIN — RULINGS         each: id, plain terms, options,
+                                     recommendation, break test, evidence path
+       FOR HUSSAIN — PROVISIONALS    the same form
+       STILL OPEN IN THIS CLUSTER    every unfolded row with its tag, and
+                                     every new fault row logged
+       SUITE                         before and after: collected / passed /
+                                     failed / skipped; any new failure named
+  4. DONE means ALL of: every row you were handed is folded; `--status` shows
+     the cluster DONE (or names only rows your report lists as
+     ruling-blocked or newly logged); the cluster's own tests pass at HEAD;
+     the report is sent. Not before.
+"""
+
+
+PROTOCOL = GAME_PLAN + "\n" + """\
 THE SHARED WRITE SET — the four places every fold touches, and the rules that
 make concurrent folds survivable. Each rule was paid for on 2026-10-06, when
 three sessions in this tree produced a false attribution, a baseline that was
@@ -1794,6 +1833,7 @@ def main(argv=None) -> int:
             if c.note:
                 print(f"  note: {c.note}")
             print()
+        print(GAME_PLAN)
         return 0
 
     if args.check:
@@ -1941,6 +1981,8 @@ and the commit-time check in `tools/safe_commit.py` refuses an edit outside
 it. Run about 3-4 sessions: makespan did not move with more (S=2/4/8 ->
 160/152/152h); more sessions only added idle. The biggest lever is how fast
 rulings land: `--blockers` names them.""")
+        print()
+        print(GAME_PLAN)
         return 0
 
     if args.waves:

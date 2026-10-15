@@ -84364,3 +84364,22 @@ The session recommended Bs, or A if the extra holds are unwanted. **He chose A.*
 
 RULINGS: two ruled by Hussain 2026-10-15, verbatim above (G10 stays after Z01 with the three conditions; CL-273 option A); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 738 — the GAME PLAN is now printed with every build order `tools/fold_clusters.py` generates (`--protocol`, `--cluster`, `--waves`): finish the cluster completely, never decide for Hussain, hand off to the assistant in the five sections, and the four-part definition of done (2026-10-15)
+
+**Asked (Hussain, in session with his assistant session prod-35, verbatim):** *"i said make it a part of build orders. so each session knows exactly what to do. so when we generate a build order its mentioned there what the game plan is and what the structure is"*. He said it after addendum 733 had written the hand-off into `FIX_DRILL.md` and `CLAUDE.md` only, and not into the tool that generates the build orders.
+
+**Built.** `tools/fold_clusters.py` gains the module constant `GAME_PLAN`, the text of addendum 733's rule in four steps:
+1. finish every open row of the cluster you were handed, and log a fault you discover to its own cluster;
+2. never decide for Hussain: break-tested provisionals stand as built and are reported, and any other decision is reported with options, a recommendation and its break test;
+3. hand off in the same turn as the commit, in one SendMessage to amos-assistant with the five sections, each `none` when empty;
+4. DONE means all four conditions hold.
+
+It is printed at the top of `--protocol` (`PROTOCOL` now begins with it), after the cluster detail of `--cluster`, and at the end of `--waves`, so every build order the tool generates carries it.
+
+**Verified.** The tool's own tests (`tests/test_fold_clusters_open_work.py`, `tests/test_wave_claims.py`, `tests/test_cluster_intake_rules.py`, `tests/test_fault_intake.py`, `tests/test_known_failures.py`): 98 passed before the edit and 98 passed after, with the same collected count. All three outputs were run and read. The claim was `prod-35/ASSISTANT-HANDOFF` on `main`, `PROTOCOL` and `GAME_PLAN` only.
+
+**Found on the way, and repaired by the ruled route.** At 14:56 Obsidian's Live Preview table editor re-rendered the register's main table (lines 82 to 325) while it was open. Every reader then raised `RegisterShapeChanged`, which failed the fault-intake tests. The re-render also lost the newline between rows L51 and L52, joining them. Each half equalled vault HEAD's row cell for cell, so the joined line was replaced with HEAD's two lines exactly. `tools/register_shape.py --repair --write` then restored all 245 rows with a proof, and the register reads SOUND. The damaged copy is kept under the register snapshots. Nothing uncommitted was lost: the working copy differs from vault HEAD by the same 7 lines as before.
+
+RULINGS: none asked; none self-resolved. This entry builds Hussain's instruction above, which carries addendum 733's ruling into the tool.
+FILES: `tools/fold_clusters.py` (`GAME_PLAN`, `PROTOCOL`, `main`); `MILESTONE_LEDGER.md` (this addendum).
