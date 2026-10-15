@@ -670,7 +670,12 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: CL-268 FOLDED (-2), ruled in addendum 724. MEASURED with build_index()
 #: and this file's own filter, twice, identical, on the vault's HEAD plus
 #: F73's rows only, with this blob's CL_DISPOSITION (see addendum 727's note).
-UNFOLDED_CL_BASELINE = 52   # LOWERED 2026-10-15 by F73 (-2: CL-267, CL-268 folded), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 52   # LOWERED 2026-10-15 by F73 (-2: CL-267, CL-268 folded), measured on HEAD+mine~~
+UNFOLDED_CL_BASELINE = 53   # RAISED 2026-10-15 by the F77 follow-up (+1: CL-266 logged OPEN, F76, a ruling), measured on HEAD+mine
+#: F77 follow-up (session prod-f77, addendum 726). MEASURED, not reasoned: the vault at
+#: 954215c plus this act's CL-266 row and L65 cell, HEAD b5d0aa3's dispositions,
+#: `build_index()` twice, identical: 265 active / 52 without at HEAD, 266 / 53 with mine.
+#: The +1 is CL-266 alone; no other session's row is counted.
 #: F77 / CL-248 (session prod-f77, addendum 712, L65 CR-BREADTH-RECORD-SCHEDULED)
 #: MEASURED, not reasoned: the vault at 3a92c34 plus this fold's L65, CL-248's
 #: Status cell and CL-259 (logged through the door by this fold, OPEN in F13),

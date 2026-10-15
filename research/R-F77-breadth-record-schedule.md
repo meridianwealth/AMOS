@@ -134,7 +134,7 @@ fixed before the recorded run; neither changed the module.
 
 K09 (RULED-NOT-BUILT) for the cadence, as logged. CL-259 (found here) is K04 (STALE-INPUT).
 
-## Readings — SELF-RESOLVED, PROVISIONAL until Hussain's confirm
+## Readings — ~~SELF-RESOLVED, PROVISIONAL until Hussain's confirm~~ (struck 2026-10-15: see the dated note after the four readings)
 
 * **R-F77-1** "yearly" is the first record's anniversaries (a 29 February anchor falls to
   28 February), never 365 days chained from the newest.
@@ -144,6 +144,36 @@ K09 (RULED-NOT-BUILT) for the cadence, as logged. CL-259 (found here) is K04 (ST
   is never a never-fall baseline; never-fall compares scheduled records.
 * **R-F77-4** a record reads bars dated strictly before its own date, and a scheduled take
   refuses a reference series that ends more than seven days before it.
+
+*Dated note, 2026-10-15 — what each reading's status now is.*
+
+* **R-F77-1 — RATIFIED as worded** (ledger addendum 715, Hussain, after session prod-35's
+  pre-registered break test, `artifacts/breaktest_provisionals_2026-10-14/f77/`): a rolling
+  schedule drifted up to 145 days and packed 31 records into 30 years.
+* **R-F77-3 — RATIFIED with the wording the break test forced** (addendum 715): an
+  off-schedule record is read against the newest SCHEDULED record, **and its AMBER is an
+  INTERIM reading**. Letting off-schedule records be baselines hid a staged slow decline in
+  15 of 15 years. The receipt's AMBER detail now says INTERIM for an off-schedule record
+  (`adaptive_apex/health/breadth_schedule.py` `judge`; test
+  `test_an_off_schedule_fall_is_amber_and_says_it_is_interim`).
+* **R-F77-4 — RATIFIED with the wording the break test forced** (addendum 715): the 7-day
+  limit **DETECTS A FROZEN FEED; it does not bound the record's error** (the admitted error
+  at 7 days' lag is at most 0.0041). It is re-read before any series from an exchange with
+  multi-day closures joins the reference set (KRX Chuseok gaps run 8 to 11 days). It catches
+  the AMD and BTC series frozen since 2026-09-02 (CL-259).
+* **R-F77-2 — RATIFIED as worded** (addendum 722, which ratified every self-resolved provisional
+  of addenda 581 to 712). It was not in addendum 715's break test, so it was break-tested
+  on 2026-10-15 against a refutation rule fixed before the run
+  (`artifacts/breaktest_rf77_2_2026-10-15/`): **HOLDS** on three seeds. The weekly heavy
+  tier meets the gate's false-RED bar at no grace up to 30 days (one missed Sunday costs a
+  week), is 9 to 10 days later at the stressed p99 and 29 days slower to read a broken take
+  as RED; the nightly attempt costs the same hang time per period (within 44 s). The 1/7
+  rotation is worse than both. The test is the ratified reading's evidence.
+
+The same 2026-10-14 break test found that the `REP_CUT_RHO` cluster cut makes the
+representative rank step by about one bet; reproduced here on the real functions (an ADDED
+family can read FALL) and logged as **CL-266** in F76 — it is R-F13-2's reading, not this
+fold's, and needs a ruling.
 
 None re-opens a settled ruling: R5's words are kept; each reading fills a silence in them.
 None duplicates a module: the evidence snapshot's `weekly_due` is a different store's

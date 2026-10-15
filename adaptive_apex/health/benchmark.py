@@ -657,6 +657,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the rung file and the ratchet's ledgers disagree once the file is lost;
     # plant a deleted rung under a GREEN plant
     "CL-265": "K05",
+    # MEASURED: a hard cluster cut makes the never-fall statistic step by
+    # about one bet
+    "CL-266": "K00:measured",
     # the operator's writer and the switch's reader disagree on the encoding
     # of one file
     "CL-267": "K05",

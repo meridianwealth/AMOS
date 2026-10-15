@@ -150,6 +150,18 @@ def test_a_fall_and_an_uncommitted_record_are_amber(tmp_path):
     assert r.outcome == "AMBER" and "NOT COMMITTED" in r.detail
 
 
+def test_an_off_schedule_fall_is_amber_and_says_it_is_interim():
+    """R-F77-3 as ratified (addendum 715): an off-schedule record's AMBER is an
+    INTERIM reading. Plant: the newest record is off-schedule; twin: scheduled."""
+    st = bs.status(["2026-10-13", "2027-01-05"], "2027-02-01")
+    out, det = bs.judge(st, live=True, newest_record={"never_fall": "FALL", "scheduled": False},
+                        tracked=True)
+    assert out == "AMBER" and "INTERIM" in det
+    for rec in ({"never_fall": "FALL", "scheduled": True}, {"never_fall": "FALL"}):
+        out, det = bs.judge(st, live=True, newest_record=rec, tracked=True)
+        assert out == "AMBER" and "INTERIM" not in det
+
+
 def test_the_nightly_wires_the_question_with_the_live_tree_guard():
     src = open(os.path.join(REPO, "scripts", "run_health_checker.py"), encoding="utf-8").read()
     assert "breadth_record_receipt(" in src and 'live=_LS77.is_live_tree(".")' in src

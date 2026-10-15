@@ -171,7 +171,10 @@ def _newest_before(as_of):
     baseline. An off-schedule record (`scheduled: false`) is never one: a
     baseline a month old turns a yearly decline into steps inside the floor
     (F77). A record without the field predates it and was scheduled (the
-    first record, 2026-10-13)."""
+    first record, 2026-10-13). R-F77-3, RATIFIED (addendum 715) with the
+    wording its break test forced: an off-schedule record is read against
+    the newest SCHEDULED record, and its AMBER is an INTERIM reading; the
+    year's reading is the next scheduled record's."""
     try:
         names = sorted(n for n in os.listdir(RECORD_DIR)
                        if n.startswith("breadth_") and n.endswith(".json"))
@@ -269,6 +272,12 @@ def measure_record(as_of: str, previous=None, draws: int = ba.BOOT_DRAWS) -> dic
 #: on the equity series; FX and crypto trade daily). Found 2026-10-14: the
 #: first record read AMD and BTC through 2026-09-01 / 09-02, because the
 #: reader prefers each series' one-off adjusted file, which stopped there.
+#: R-F77-4, RATIFIED (addendum 715) with the wording its break test forced:
+#: the limit DETECTS A FROZEN FEED and does NOT bound the record's error (the
+#: admitted error at 7 days' lag is at most 0.0041, measured in
+#: `artifacts/breaktest_provisionals_2026-10-14/f77/`). It is re-read before any
+#: series from an exchange with multi-day closures joins the reference set
+#: (KRX Chuseok gaps run 8 to 11 days, and 7 would refuse a healthy series).
 STALE_DAYS = 7
 
 

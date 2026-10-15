@@ -1047,7 +1047,7 @@ CLUSTERS = (
     Cluster(
         key="F76-BREADTH-RULING-WORDS",
         mechanism="a ruled breadth or theme rule (addendum 533) whose words, built as written, cannot do what the rule is for",
-        rows=("246", "247"),
+        rows=("246", "247", "266"),
         files=("adaptive_apex/research/breadth_admission.py", "adaptive_apex/research/theme_coverage.py"),
         tier=3,
         note="Rulings first: each row needs Hussain's ruling before any code moves; F13 (L62) built the rules as worded and measured the gap. DECLINED PROPOSALS at intake — F13-BREADTH-AND-THEME: F13 is folded in the same act as L62 and builds the rules as worded; this row is the ruling the words owe, which the fold cannot take.",

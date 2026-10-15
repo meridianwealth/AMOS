@@ -18,13 +18,19 @@ the next record would have been taken only if a session remembered, and R5's
     (DSN 2000; IEEE Trans. Computers 2002) show that a timer restarted at each
     arrival has no bound on detection time and that deadlines fixed to the
     SCHEDULED times do; chained, the record's date drifts later every year by
-    however late it was taken (measured in `scripts/mc_f77_breadth_schedule.py`);
+    however late it was taken (measured in `scripts/mc_f77_breadth_schedule.py`).
+    R-F77-1, RATIFIED as worded (addendum 715; a rolling schedule drifted up to
+    145 days in its break test);
   * on the FIRST NIGHT a period is open and unrecorded, in the live tree, the
     record is TAKEN by running the tool in a subprocess (so the loop's import
     tree never enters the nightly, and a hang is bounded by a timeout). It
     costs about 22 seconds once a year (measured 2026-10-14), so H11's
-    tier-by-cost puts it on the first night, not the next Sunday: waiting for
-    the weekly tier adds up to six days of lag and buys nothing;
+    tier-by-cost puts it on the first night, not the next Sunday (R-F77-2,
+    RATIFIED in addendum 722). Its break test
+    (`artifacts/breaktest_rf77_2_2026-10-15/`) HOLDS: the weekly tier is 12 to
+    13 days late at the p99 on the real miss rate, 29 days slower to read a
+    broken take as RED, meets the gate's false-RED bar at no grace up to 30
+    days, and saves no hang time;
   * the record is WRITE-ONCE and its date never goes backwards (the tool
     refuses both), so a manual run and the nightly on one day, or an estate
     copy's planted run day, can never make a second record for a period
@@ -35,7 +41,9 @@ The receipt:
 
   GREEN    not due, the newest record holds and is committed; or taken tonight
            and it holds
-  AMBER    the newest record reads FALL under R5's never-fall (R-F13-2); or it
+  AMBER    the newest record reads FALL under R5's never-fall (R-F13-2) — an
+           INTERIM reading when that record is off-schedule (R-F77-3, RATIFIED
+           in addendum 715 with that wording; the detail says so); or it
            has sat uncommitted more than COMMIT_GRACE_DAYS (an untracked file
            is one `git clean` from gone — CL-167's rule)
   ERROR    due, and tonight's take failed — the tool's own words — inside the
@@ -252,6 +260,9 @@ def judge(st: Status, *, live: bool, newest_record: Optional[dict] = None,
         out = "GREEN"
         if nf == "FALL":
             out, det = "AMBER", det + " — R5 says the effective rank may never fall"
+            if (newest_record or {}).get("scheduled") is False:
+                det += ("; INTERIM: the newest record is off-schedule, read against the newest "
+                        "scheduled one, and the year's reading is the next scheduled record's (R-F77-3)")
         if tracked is False and (days_untracked or 0) > COMMIT_GRACE_DAYS:
             out = "AMBER"
             det += (f"; the record {st.newest} is NOT COMMITTED after {days_untracked} days "
