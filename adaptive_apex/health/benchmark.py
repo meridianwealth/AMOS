@@ -683,6 +683,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the gate's nominal noise and the code's estimated noise disagree at the
     # line
     "CL-274": "K05",
+    # a commit-route defect: the census is not run on the committed tree; no
+    # instance in a copy of the estate to plant
+    "CL-275": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
