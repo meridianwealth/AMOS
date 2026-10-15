@@ -1,0 +1,5 @@
+p='r3_sim.py'; s=open(p).read()
+s=s.replace('for i in range(15)]','for i in range(5)]').replace('for i in range(60)]','for i in range(20)]').replace('for i in range(30)]','for i in range(10)]')
+s=s.replace('seed=seed, draws=40).sd','seed=seed, draws=25).sd')
+s=s.replace('            for k, rows in (("salami", sal)','            print(name, seed, "done", flush=True)\n            for k, rows in (("salami", sal)')
+open(p,'w').write(s)

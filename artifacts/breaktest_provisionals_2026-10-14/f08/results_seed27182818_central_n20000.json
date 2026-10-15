@@ -1,0 +1,76 @@
+{
+ "seed": 27182818,
+ "parity": [
+  {
+   "P": 3,
+   "kc4_estate": 0.085,
+   "kc4_vec": 0.085,
+   "door_estate": 0.095,
+   "door_vec": 0.095,
+   "level_estate": 0.05
+  },
+  {
+   "P": 6,
+   "kc4_estate": 0.04,
+   "kc4_vec": 0.04,
+   "door_estate": 0.555,
+   "door_vec": 0.555,
+   "level_estate": 0.05
+  },
+  {
+   "P": 8,
+   "kc4_estate": 0.265,
+   "kc4_vec": 0.265,
+   "door_estate": 1.0,
+   "door_vec": 1.0,
+   "level_estate": 0.05000000000000001
+  }
+ ],
+ "calibration": {
+  "0.0": 3.508,
+  "0.5": 2.285,
+  "1.0": 1.284,
+  "1.5": 0.659
+ },
+ "screen_s": 0.5,
+ "worlds": {
+  "central": {
+   "cells": 20000,
+   "mean_judged": 2.366,
+   "TP_RECORD": 1312,
+   "FP_RECORD": 352,
+   "TP_GATE": 567,
+   "FP_GATE": 56,
+   "drift_RECORD": 0,
+   "drift_GATE": 0,
+   "dTrue": 745,
+   "dFalse": 296,
+   "R": 2.516891891891892,
+   "R_ci95": [
+    2.1795550113211033,
+    2.932629406160686
+   ],
+   "dTrue_ci95": [
+    692.0,
+    801.0
+   ],
+   "dFalse_ci95": [
+    259.975,
+    335.0
+   ],
+   "PPV_RECORD": 0.7884615384615384,
+   "PPV_GATE": 0.9101123595505618,
+   "power_loss_rel": 0.5678353658536586,
+   "fp_removed_rel": 0.8409090909090909,
+   "params": {
+    "P": [
+     5,
+     9
+    ],
+    "rho_b": 0.45,
+    "pi": 0.05,
+    "sr": 1.0
+   }
+  }
+ }
+}
