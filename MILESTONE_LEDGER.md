@@ -84230,3 +84230,23 @@ FILES: `MILESTONE_LEDGER.md` (this addendum); `FIX_DRILL.md` (one dated addition
 
 RULINGS: one ruled by Hussain 2026-10-15, verbatim above (CL-253: class E with the family pattern, E3 re-measured after four weeks); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 735 — R-F70-5 and R-CL261-1 RATIFIED by Hussain: a print from the other side of an applied split is deleted, never repaired; a witness that moves with the series by the split's size holds a young record and never decides it (2026-10-15)
+
+**Ruled (Hussain, in session with his assistant session prod-35, verbatim):** *"accepted"*. He said it in answer to the two F70 provisionals, which prod-35 presented one line each as they stand in addendum 732 and prod-18's hand-off report.
+
+- **R-F70-5:** a stale repeat of a pre-split raw price after the bar, or a closed round trip of the split's size either side of an applied split, is DELETED from the served series and never repaired (`MISPLACED_SESSIONS` 2, `MISPLACED_TOL` 0.5). The real case was VWDRY.US, 2021-05-07 19:30, served +1.54 / -1.60 (the figures as addendum 732 records them).
+  - Break test: design 1 FAILED its pre-registered confirmation (it deleted a real +6.7% overnight session); design 3 is GREEN on 10 unseen seeds.
+  - Known cost: where the split landed on the next session's bar, the real print is taken instead of the stale one.
+- **R-CL261-1:** when the daily witness moves with the series by the split's size and the split stands 8 of the witness's daily deviations, the record is HELD for up to `WITNESS_GAP` + 3 sessions and never decided on that witness.
+  - Break test: design 2 FAILED (it applied a split to an adjusted series); design 3 (hold only) is GREEN on 10 unseen seeds.
+  - Known limit: a vendor lagging past the hold reads as on HEAD.
+
+Evidence: `artifacts/f70_followup_2026-10-15/` and `research/R-CL243-split-witness-window.md` §6 and §7.
+
+**A correction to the presentation, stated.** prod-35's one-line summary to him described the VWDRY.US case as "a fake +54% then -60% swing". That converted addendum 732's served figures (+1.54 / -1.60) into percentages without checking their unit. Addendum 732's figures are the record.
+
+**What this changes.** Nothing in the code: both were built under addendum 732. prod-18 marks them RATIFIED (735) where it next touches the files.
+
+RULINGS: two ratified by Hussain 2026-10-15, verbatim above (R-F70-5, R-CL261-1); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
