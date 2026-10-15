@@ -22,12 +22,31 @@
 # `admissions` entry carries a dated ruling naming what it tests. Editing this
 # file is a governance act with a ledger record, never a tuning knob.
 
-cap: 2
-basis: "addendum 533 R3 (CL-44), ratified 2026-10-03"
+# THE CAP RAISED 2 -> 8, 2026-10-15 — a dated admission under CL-254, RULED by
+# Hussain (ledger addendum 723, verbatim "cl 254 8"), on the bar that the family
+# false pass stays under its 0.05 limit (NOT the pre-registered D-B2, which
+# read 3). The pair above (R-F04-4's reading) stays FIRST in each list; the
+# rest are every HUNTED price variant of the theme (`scripts/loop_background.py`
+# EFFECTS), so momentum runs 8 and short-term reversal 7. xs_momentum and
+# vol_target are themed but never spawned, so they are not listed. The two
+# momentum admissions below stay beyond the cap by their own ruling (CL-11),
+# each scoped by `family_scope` to the instruments its mechanism needs.
+# Mirrored by `theme_variants.RULED_CAP`, which refuses a file that disagrees.
+cap: 8
+basis: "CL-254, ledger addendum 723 (Hussain, 2026-10-15), raising addendum 533 R3's 2 (CL-44, ratified 2026-10-03)"
+cap_admission:
+  ruled: "2026-10-15"
+  ruling: "CL-254, ledger addendum 723"
+  tests: >-
+    whether a theme's further price variants carry an edge its first-pass
+    pair misses, with every variant counted in KC4's bar by the cross-rule
+    door (CL-219) so the family false pass stays under 0.05 (measured
+    0.025 / 0.030 at 8 against 0.015 at 2; power 0.39 / 0.40 against 0.11,
+    addendum 720). Holds only while the door GATES (CROSS_RULE_POLICY).
 
 first_pass:
-  momentum: [ts_momentum, breakout]
-  short_term_reversal: [stretch_reversion, rsi_reversion]
+  momentum: [ts_momentum, breakout, ma_cross, ma_crossover, macd, hull_ma, bollinger_squeeze, vcp]
+  short_term_reversal: [stretch_reversion, rsi_reversion, stoch_rsi, log_corridor, divergence, dead_cat, martingale_dca]
   seasonality: [seasonality]
   low_risk: [low_vol_rank]
   liquidity: [volume_spike]

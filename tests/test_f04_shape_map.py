@@ -114,16 +114,38 @@ def test_a_respawn_carries_the_rules_family(tmp_path):
 
 
 # ---------------------------------------------------------------- the cap
-def test_the_shipped_plan_runs_at_most_two_per_theme_beyond_dated_admissions():
+def test_the_shipped_plan_runs_at_most_the_ruled_cap_per_theme_beyond_dated_admissions():
+    """Renamed 2026-10-15 from the two-per-theme pin: CL-254 RULED the cap 8
+    (ledger addendum 723). Every hunted price variant of momentum and
+    short-term reversal runs; a themed family the loop never spawns stays
+    withheld with the ruling's reason."""
     plan = tv.load(REPO)
-    assert plan.cap == tv.RULED_CAP == 2
+    assert plan.cap == tv.RULED_CAP == 8
     for theme, pair in plan.first_pass.items():
-        assert len(pair) <= 2
-    assert plan.allowed("macd").allowed is False
-    assert "533 R3" in plan.allowed("macd").reason
+        assert len(pair) <= 8
+    assert len(plan.first_pass["momentum"]) == 8
+    assert len(plan.first_pass["short_term_reversal"]) == 7
+    assert plan.first_pass["momentum"][:2] == ("ts_momentum", "breakout")
+    assert plan.allowed("macd").allowed
+    assert plan.allowed("xs_momentum").allowed is False
+    assert "533 R3" in plan.allowed("xs_momentum").reason
+    assert "723" in plan.allowed("xs_momentum").reason
     assert plan.allowed("ts_momentum").allowed
     adm = plan.allowed("lead_lag")
     assert adm.allowed and adm.admission.ruled == "2026-10-12"
+
+
+def test_the_cap_of_eight_holds_only_while_the_cross_rule_door_gates():
+    """Addendum 723: the cap's measurement assumes the cross-rule KC4 door
+    counts every variant. Reverting the door to RECORD must not leave the
+    widened cap standing silently; the cap returns to Hussain."""
+    from adaptive_apex.research import cross_rule_door as xrd
+    assert tv.RULED_CAP <= 2 or xrd.CROSS_RULE_POLICY == xrd.POLICY_GATE, (
+        "the theme cap of 8 (addendum 723) was measured with the cross-rule "
+        "door GATING; with RECORD it is unmeasured and the cap is Hussain's")
+    with open(os.path.join(REPO, "config", "theme_variants.yaml"), encoding="utf-8") as fh:
+        src = fh.read()
+    assert "addendum 723" in src and "cap_admission:" in src
 
 
 def test_the_cap_counts_the_theme_of_the_rule_not_its_shape():
@@ -133,13 +155,18 @@ def test_the_cap_counts_the_theme_of_the_rule_not_its_shape():
 
 
 @pytest.mark.parametrize("doc,why", [
+    # 2026-10-15: the ruled cap is 8 (CL-254, addendum 723); the retired 2 is
+    # now refused as not the ruled number, and the over-cap case is a ninth
     ({"cap": 3, "first_pass": {}}, "ruled"),
-    ({"cap": 2, "first_pass": {"momentum": ["ts_momentum", "breakout", "macd"]}},
+    ({"cap": 2, "first_pass": {}}, "ruled"),
+    ({"cap": 8, "first_pass": {"momentum": [
+        "ts_momentum", "breakout", "ma_cross", "ma_crossover", "macd",
+        "hull_ma", "bollinger_squeeze", "vcp", "xs_momentum"]}},
      "over the ruled cap"),
-    ({"cap": 2, "first_pass": {}, "admissions": [
+    ({"cap": 8, "first_pass": {}, "admissions": [
         {"family": "macd", "theme": "momentum", "ruling": "r", "tests": "t"}]},
      "DATED"),
-    ({"cap": 2, "first_pass": {"momentum": ["stretch_reversion"]}},
+    ({"cap": 8, "first_pass": {"momentum": ["stretch_reversion"]}},
      "its theme"),
 ])
 def test_the_loader_refuses_a_declaration_that_breaks_the_ruling(doc, why):

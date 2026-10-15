@@ -36,6 +36,12 @@ basis (`scripts/loop_background.py` `judge_survivor`). Whether that is a
 "search space" in the ruling's sense touches R-CL-23 (KC4 = SPA "on the same
 pool") and is named as open scope on F04's register row, not decided here.
 
+THE CAP WAS RAISED FROM 2 TO 8 on 2026-10-15 (CL-254, ledger addendum 723,
+Hussain: "cl 254 8"): every hunted price variant of momentum (8) and of
+short-term reversal (7) now runs on the first pass, each counted by the
+cross-rule KC4 door. The cap's measurement holds only while that door GATES;
+`RULED_CAP`'s comment carries it.
+
 DETERMINISM: a file read and pure lookups. No clock, no randomness.
 """
 
@@ -49,10 +55,18 @@ from adaptive_apex.research import shape_family_map as sfm
 
 PATH = os.path.join("config", "theme_variants.yaml")
 
-#: The ruled cap — addendum 533 R3. Read from the file AND pinned here: a
-#: file that declares another number is refused, because the number is a
-#: ruling and the file is not where it changes.
-RULED_CAP = 2
+#: The ruled cap. Read from the file AND pinned here: a file that declares
+#: another number is refused, because the number is a ruling and the file is
+#: not where it changes.
+#: ~~RULED_CAP = 2~~ — addendum 533 R3 (CL-44), RATIFIED 2026-10-03.
+#: RAISED to 8 by CL-254, RULED by Hussain 2026-10-15 (ledger addendum 723,
+#: "cl 254 8"), on the bar that the family false pass stays under its 0.05
+#: limit. Measured against the SHIPPED cross-rule door (addendum 720, B2's
+#: world, theme plus 6 rules): false pass 0.025 / 0.030, power 0.39 / 0.40
+#: (seeds 20261015 / 11), against 0.015 and 0.11 at 2. It HOLDS ONLY WHILE
+#: `cross_rule_door.CROSS_RULE_POLICY` is GATE: reverted to RECORD, the
+#: measurement no longer applies and the cap returns to Hussain (addendum 723).
+RULED_CAP = 8
 
 
 class ThemeCapMisuse(Exception):
@@ -101,7 +115,7 @@ class ThemePlan:
                            f"({adm.ruled}): {adm.tests}", adm)
         return Verdict(False, family, theme,
                        f"theme cap: {theme} runs {list(pair)} on the first "
-                       f"pass (addendum 533 R3, cap {self.cap}); {family} is "
+                       f"pass (addendum 533 R3, cap {self.cap} by addendum 723); {family} is "
                        "a further variant and runs only by a dated ruling "
                        "naming what it tests")
 
@@ -121,7 +135,7 @@ def from_mapping(doc: Mapping) -> ThemePlan:
     cap = doc.get("cap")
     if cap != RULED_CAP:
         raise ThemeCapMisuse(
-            f"cap {cap!r} is not the ruled {RULED_CAP} (addendum 533 R3); the "
+            f"cap {cap!r} is not the ruled {RULED_CAP} (addendum 723, CL-254); the "
             "number changes by ruling, not by editing this file")
     first = {}
     for theme, fams in (doc.get("first_pass") or {}).items():
@@ -133,7 +147,8 @@ def from_mapping(doc: Mapping) -> ThemePlan:
         if len(fams) > cap:
             raise ThemeCapMisuse(
                 f"{theme} declares {len(fams)} first-pass variants over the "
-                f"ruled cap {cap}: a third runs only by a dated admission")
+                f"ruled cap {cap}: a further variant runs only by a dated "
+                f"admission")
         if len(set(fams)) != len(fams):
             raise ThemeCapMisuse(f"{theme} names a variant twice: {fams}")
         for fam in fams:

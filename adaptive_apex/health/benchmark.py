@@ -662,6 +662,10 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-267": "K05",
     # a switch file read mid-rewrite is taken as the switch's state
     "CL-268": "K10",
+    # measured: a multiple-testing count that treats correlated looks as
+    # independent is a statistical property of the door, not a defect in a
+    # record
+    "CL-269": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -656,7 +656,16 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: file's own filter, twice, identical, on vault f5296c9 plus F73's rows
 #: only: 263 active (max id 268), 54 without a disposition; vault HEAD
 #: alone reads 52, the literal it replaces.
-UNFOLDED_CL_BASELINE = 54   # RAISED 2026-10-15 by F73's follow-up (+2: CL-267, CL-268 logged OPEN, rulings), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 54   # RAISED 2026-10-15 by F73's follow-up (+2: CL-267, CL-268 logged OPEN, rulings), measured on HEAD+mine~~
+#: RE-MEASURED 2026-10-15 by addendum 725 (session prod-49): CL-269 logged
+#: through the door and FIXED in the same act (+1 -1), CL-254 folded onto
+#: L57 CR-SHAPE-MAP after Hussain ruled it (addendum 723) (-1), and CL-270
+#: (prod-07, logged OPEN on vault f8572c5) already on vault HEAD (+1): net 0.
+#: MEASURED with build_index() and this file's own filter on a copy of the
+#: vault's HEAD registers plus this act's rows: 265 active CL
+#: issuances, 54 without a disposition (56 under the
+#: base's CL_DISPOSITION). Built on the committed file.
+UNFOLDED_CL_BASELINE = 54   # RE-MEASURED 2026-10-15 by addendum 725 (CL-269 +1 -1, CL-254 -1, CL-270 +1), measured on HEAD+mine
 #: F77 / CL-248 (session prod-f77, addendum 712, L65 CR-BREADTH-RECORD-SCHEDULED)
 #: MEASURED, not reasoned: the vault at 3a92c34 plus this fold's L65, CL-248's
 #: Status cell and CL-259 (logged through the door by this fold, OPEN in F13),
@@ -1371,6 +1380,8 @@ FOLDED_CL_IDS = frozenset({
     "264",    # L52 CR-LIVE-STORES - a deleted D/E store reads `lost`, never GREEN; FIXED in the same build (addendum 719)
     "262",    # L49 CR-ARTIFACT-RECORDS - the fold's own new gate declared, the backlog test GREEN (F66 ratification, 2026-10-15)
     "263",    # L49 CR-ARTIFACT-RECORDS - the gate's HEAD plant pinned to the pre-fold commit (F66 ratification, 2026-10-15)
+    "254",    # L57 CR-SHAPE-MAP - the theme cap 2 -> 8, RULED by Hussain (addendum 723), built (addendum 725)
+    "269",    # L64 CR-CROSS-RULE-AND-PUBLISHED - earlier looks by effective breadth (built addendum 720; logged and FIXED, addendum 725)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

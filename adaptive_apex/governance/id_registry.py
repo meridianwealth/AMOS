@@ -1372,6 +1372,9 @@ CL_DISPOSITION: dict = {
     "30": "CR-SHAPE-MAP",
     "31": "CR-SHAPE-MAP",
     "44": "CR-SHAPE-MAP",
+    # CL-254 (2026-10-15, RULED by Hussain in addendum 723, "cl 254 8"; built
+    # under addendum 725 by session prod-49): the theme cap 2 -> 8.
+    "254": "CR-SHAPE-MAP",
     # F70 DATA-GAP-OPEN-ITEMS (2026-10-13, session prod-29, addendum 695): the
     # data acts the two open items name, run and measured — the vendor's split
     # records cached and applied on read where the data confirm them
@@ -1468,6 +1471,10 @@ CL_DISPOSITION: dict = {
     # logged by the same fold, stays OPEN in F04 (a ruling).
     "219": "CR-CROSS-RULE-AND-PUBLISHED",
     "249": "CR-CROSS-RULE-AND-PUBLISHED",
+    # CL-269 (2026-10-15, session prod-49, logged and FIXED under addendum 725):
+    # the door counted correlated earlier looks as independent; built under
+    # addendum 720 (effective breadth at the level, R-F08-2 limit (i)).
+    "269": "CR-CROSS-RULE-AND-PUBLISHED",
     # F25 (L26 CR-GOV-CITED-RULINGS, session prod-2f, 2026-10-14). CL-242 - its
     # ruling was taken 2026-10-14; its engineering half (the sitting reads every
     # RULINGS paragraph, a note filed under an addendum no longer retires its

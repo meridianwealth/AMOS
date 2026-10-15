@@ -255,3 +255,30 @@ door, 8 variants would quadruple power (0.10 to 0.40) at a false pass of at most
 **Agreement:** the legs agree that looks of one rule must not count as independent. They disagree on the
 statistic: the estate's own breadth figure (PR) and the eigenvalue literature on one side, the tail-exact count on
 the other. The against-sources and the `pr_count` plant decide it for the tail.
+
+## 9. CL-254 RULED: the theme cap is 8 (2026-10-15, addendum 723; built under addendum 725)
+
+**Ruled (Hussain, verbatim):** *"cl 254 8"*, given in answer to §8's C1 measurement, against the recommendation of 3.
+The bar for this cap is the family false-pass LIMIT (0.05), not D-B2's "no rise beyond 2 se". At 8, the shipped
+door measured 0.025 / 0.030 against 0.015 at 2, and power 0.39 / 0.40 against 0.11.
+
+**What changed.**
+- `config/theme_variants.yaml`: `cap: 8`, a dated `cap_admission` naming what it tests, and the first-pass lists
+  widened to every HUNTED price variant (momentum 8, short-term reversal 7, R-F04-4's pair first in each).
+- `adaptive_apex/research/theme_variants.py` `RULED_CAP = 8`, with the old value struck in its comment.
+- The two momentum admissions (CL-11) stay beyond the cap by their own ruling.
+- xs_momentum and vol_target are themed but never spawned, and stay withheld.
+
+**What it moves in the creation loop, measured through the loader on HEAD's file and this one.**
+- The plan admits all 22 of `EFFECTS`' families, against 11.
+- The 11 added are unscoped price rules, so on a typical cell the unscoped price families run go from 5 to 16.
+- It is the set the loop ran before F04's cap landed on 2026-10-13. The difference is that every variant is now
+  counted in KC4's bar by the cross-rule door.
+
+**What the measurement does not cover.**
+- C1 measured one theme plus 6 other rules. With both themes widened, a cell's door pool now reaches about 20
+  other rules.
+- The door's false-pass control does not depend on the pool's size: the CL-219 gate's W22 world, 22 rules, held
+  KC4's rate. Each rule's power is lower than C1's figure, by an amount not measured here.
+- `tests/test_f04_shape_map.py` `test_the_cap_of_eight_holds_only_while_the_cross_rule_door_gates` fails if the
+  door is reverted to RECORD while the cap stands at 8, as addendum 723 requires.

@@ -83866,3 +83866,60 @@ RULINGS: two ruled by Hussain 2026-10-15, verbatim above (CL-267 BOM tolerance; 
 FILES: `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note 2026-10-15 (prod-35) - the citation check read this addendum UNVERIFIED because its quoted spans name the change still to be built, not text already in the file. The readings it changes are the ones `adaptive_apex/runtime/kill_switch.py` returns today as `CORRUPTED_FILE` (a BOM-prefixed re-arm, CL-267) and as `CORRUPTED_FILE` or `MISSING_FILE_FAIL_CLOSED` on a transient read (CL-268); `KillSwitch.check` is the reader the live loop calls.*
+
+## Addendum 725 — CL-254 BUILT as Hussain RULED it (addendum 723): **the theme cap is 8, so every hunted price variant of momentum (8) and short-term reversal (7) runs on the first pass, each counted by the cross-rule KC4 door**, and a test fails if that door is ever reverted to RECORD while the cap stands; CL-269 (the door counted correlated earlier looks as independent) logged through the fault door and FIXED by addendum 720's build (2026-10-15)
+
+**Asked for.** Session prod-35 (Hussain's assistant session, addendum 718) relayed two acts:
+- the dated admission raising the cap from 2 to 8 under addendum 723 (Hussain, verbatim *"cl 254 8"*), with CL-254's row updated, its LEFTOVERS, and how much it moves the creation loop's spawns;
+- addendum 715's fault candidate "the GATE treats correlated earlier looks as independent", logged FIXED.
+
+Built by session prod-49 under claim `F08-FAULT-LOG`.
+
+**The act under addendum 723.**
+- `config/theme_variants.yaml`: `cap: 8`. A dated `cap_admission` (ruled 2026-10-15, CL-254, addendum 723) names what the widening tests: *whether a theme's further price variants carry an edge its first-pass pair misses, with every variant counted in KC4's bar by the cross-rule door so the family false pass stays under 0.05; holds only while the door GATES.*
+- The first-pass lists are now every HUNTED price variant of the theme (`scripts/loop_background.py` `EFFECTS`), with R-F04-4's pair first in each:
+  - momentum: ts_momentum, breakout, ma_cross, ma_crossover, macd, hull_ma, bollinger_squeeze, vcp;
+  - short-term reversal: stretch_reversion, rsi_reversion, stoch_rsi, log_corridor, divergence, dead_cat, martingale_dca.
+- The two momentum admissions (aux_trend, lead_lag; CL-11) stay beyond the cap by their own ruling, each scoped to the instruments its mechanism needs.
+- xs_momentum and vol_target are themed but never spawned, and stay withheld with the ruling's reason.
+- `adaptive_apex/research/theme_variants.py` `RULED_CAP = 8`, its old value struck in the comment. The loader still refuses a file that disagrees with the code; that refusal was seen once in this act, while the file still read 2.
+
+**What it moves in the creation loop, measured** through the loader on HEAD's file and on this one:
+- The plan admits **22 of `EFFECTS`' 22 families, against 11**.
+- The 11 added (ma_cross, ma_crossover, macd, hull_ma, bollinger_squeeze, vcp; stoch_rsi, log_corridor, divergence, dead_cat, martingale_dca) are unscoped price rules. So on a typical instrument cell the unscoped price families run go **from 5 to 16, about 3.2x as many families spawned per cell**.
+- The F04-scoped families are unchanged.
+- This is the family set the loop ran before F04's cap of 2 landed on 2026-10-13. The difference is that the cross-rule door (CL-219, built 2026-10-14) now counts every variant in KC4's bar.
+- Wall time per sweep rises with it. Nothing here measured it.
+
+**CL-269**, logged through `tools/log_fault.py` (cluster F08-HUNT-BY-SHAPE, class K00:measured, owner `adaptive_apex/research/cross_rule_door.py`). It is FIXED by the build under addendum 720 (`effective_looks`, `rho_floor`) and folded here onto L64 `CR-CROSS-RULE-AND-PUBLISHED`.
+
+**Folds.**
+- `CL_DISPOSITION`: "254" -> `CR-SHAPE-MAP` (L57), "269" -> `CR-CROSS-RULE-AND-PUBLISHED` (L64).
+- `FOLDED_CL_IDS` + "254", "269".
+- `UNFOLDED_CL_BASELINE` stays **54**, re-measured: this act is net -1 (CL-269 +1 -1, CL-254 -1), and CL-270, logged OPEN by prod-07 on vault f8572c5, is already on vault HEAD (+1). Measured with `build_index()` and the test's own filter on vault HEAD plus this act's rows: 265 active (max 270), 54 without a disposition, 56 under the base's map. A later CL-270 commit needs no further +1.
+- Vault: CL-254 reads RULED (723) and FOLDED; CL-269 reads FIXED; L64's CL-254 leftover reads RULED; L57's last cell names this addendum.
+- Shared files go as HEAD-plus-mine blobs built on 1876721. Their working copies carry another session's stale residue, which does not travel.
+
+**Tests.**
+- `tests/test_f04_shape_map.py`, edited by function identity:
+  - `test_the_shipped_plan_runs_at_most_two_per_theme_beyond_dated_admissions` became `test_the_shipped_plan_runs_at_most_the_ruled_cap_per_theme_beyond_dated_admissions` (cap 8; momentum 8, reversal 7; macd admitted; xs_momentum withheld naming 533 R3 and 723);
+  - `test_the_loader_refuses_a_declaration_that_breaks_the_ruling` re-cut to cap 8 (cap 2 now refused as not the ruled number; the over-cap case is a ninth variant);
+  - new: `test_the_cap_of_eight_holds_only_while_the_cross_rule_door_gates`.
+- 28 collected before, 30 after; all pass.
+
+**One gate re-pointed by the ruling, not by the build.** `scripts/mc_f04_shape_map.py` I6 asserted the shipped plan equals D-I6's adopted PAIR, which is the retired cap of 2. Run on this act it read RED for that reason alone. Its shipped comparison now follows `RULED_CAP`: at 8 the shipped plan must be P0 (every hunted variant) with the adopted pair FIRST, and at 2 the original comparison applies unchanged. D-I6's own measurement and decision are untouched. Re-run: GREEN 8 of 8 (seed 20261013); its plants were not re-run. The committed records in `artifacts/f04_shape_map_2026-10-13/` stand.
+
+**Suite** (parallel recipe, live tree):
+- Before (the run after addendum 720): 8,976 collected, 8,938 passed, 30 failed, 8 skipped.
+- This act: 8,978 collected, 8,956 passed, 14 failed, 8 skipped.
+- The 14 failures are the earlier before-run's set, except `tests/test_artifact_records.py`, which names another session's uncommitted F58 follow-up gate.
+- The shared files' live working copies carry another session's stale residue, so their tests were proved on the blobs in a throwaway worktree. That worktree fails the same 8 tests as plain HEAD (F66's CL-262/263 classes; a peer's disk-only CL-266) and nothing new.
+
+**LEFTOVERS:**
+- C1 measured one widened theme plus 6 other rules. With both themes widened a cell's door pool reaches about 20 other rules. The door's false-pass control is independent of pool size (CL-219's gate, W22 world, 22 rules, held), but each rule's power is lower than C1's 0.39 by an amount not measured — `LIMIT — a re-measurement in the realistic pool, not a blocker to the ruling's bar`
+- the loop's wall time and cells per sweep rise with about 3.2x the families per cell; not measured here — `LIMIT — read off the loop's own progress record after its next sweeps`
+- nothing reads the cap's measured false-pass rate, or R-F08-2's re-open rate, nightly (addendum 723's own leftover) — `LIMIT — a health question, a separate build`
+- `scripts/mc_f13_breadth.py`'s real report compares "pre" with "capped" families and now reads them nearly equal; its committed records predate this act and stand — `LIMIT — a report, not a gate; re-run when breadth is next measured`
+
+RULINGS: none asked; none self-resolved. Built under CL-254 as RULED by Hussain 2026-10-15 (addendum 723, verbatim there).
+FILES: `config/theme_variants.yaml`; `adaptive_apex/research/theme_variants.py`; `tests/test_f04_shape_map.py`; `research/R-F08-cross-rule-and-published.md` (§9); `tools/fold_pending/F08_cl254_cl269_fold.py`; `scripts/mc_f04_shape_map.py` (I6's shipped comparison); `adaptive_apex/governance/id_registry.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `tests/test_one_register.py` (HEAD-plus-mine blobs); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (four cells and the CL-269 row).

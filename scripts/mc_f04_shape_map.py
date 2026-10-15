@@ -485,10 +485,21 @@ def i6_pairs():
     out = {"series": len(data), "result": res, "qualifies": decision,
            "adopted": adopted}
     # The shipped plan must equal the adopted policy's pair.
+    # 2026-10-15 (addendum 725): CL-254 RULED the cap 8 (Hussain, addendum 723),
+    # so the shipped plan is P0 — every hunted variant — with D-I6's adopted
+    # pair FIRST in each list. The pair question this invariant decided is
+    # now the ORDER of the first two, held as before; at the retired cap of 2
+    # the original comparison applies unchanged.
     plan = tv.load(REPO)
-    shipped_p1 = (list(plan.first_pass["momentum"]) == THEMES6["momentum"][:2]
-                  and list(plan.first_pass["short_term_reversal"]) == THEMES6["reversal"][:2])
-    out["shipped_is_adopted"] = shipped_p1 and adopted == "P1"
+    if tv.RULED_CAP >= len(THEMES6["momentum"]):
+        shipped_ok = (list(plan.first_pass["momentum"]) == THEMES6["momentum"]
+                      and list(plan.first_pass["short_term_reversal"]) == THEMES6["reversal"])
+        out["shipped_policy"] = "P0 (cap %d, addendum 723)" % tv.RULED_CAP
+    else:
+        shipped_ok = (list(plan.first_pass["momentum"]) == THEMES6["momentum"][:2]
+                      and list(plan.first_pass["short_term_reversal"]) == THEMES6["reversal"][:2])
+        out["shipped_policy"] = "P1"
+    out["shipped_is_adopted"] = shipped_ok and adopted == "P1"
     return out["shipped_is_adopted"], out
 
 
