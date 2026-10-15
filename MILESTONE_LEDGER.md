@@ -83925,3 +83925,40 @@ Built by session prod-49 under claim `F08-FAULT-LOG`.
 
 RULINGS: none asked; none self-resolved. Built under CL-254 as RULED by Hussain 2026-10-15 (addendum 723, verbatim there).
 FILES: `config/theme_variants.yaml`; `adaptive_apex/research/theme_variants.py`; `tests/test_f04_shape_map.py`; `research/R-F08-cross-rule-and-published.md` (§9); `tools/fold_pending/F08_cl254_cl269_fold.py`; `scripts/mc_f04_shape_map.py` (I6's shipped comparison); `adaptive_apex/governance/id_registry.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `tests/test_one_register.py` (HEAD-plus-mine blobs); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (four cells and the CL-269 row).
+
+## Addendum 727 — CL-267 and CL-268 BUILT as Hussain ruled them in addendum 724: the kill-switch reader decodes a UTF-8 BOM before parsing, and the live loop re-reads a CORRUPTED or MISSING switch once after 0.3 s before halting while a written false halts at once — measured, one person's mid-poll rewrite latched a bare reader in 60 of 60 trials and the settled reader in 0; still 0 STOP->GO on any deliberate stop; both folded onto L63 and FIXED (2026-10-15)
+
+**What was ruled.** Ledger addendum 724 (commits 1876721 and ada18e6): Hussain, verbatim *"accept"*, to prod-35's presentation of two faults this session logged in addendum 721. **CL-267**: the reader decodes a UTF-8 BOM before parsing, every other rule unchanged. **CL-268**: a CORRUPTED or MISSING reading is re-read once, after about 0.3 s, before the live loop halts; a written `enabled` false halts at once. Read in 724 itself before any edit; relayed by prod-35 under addendum 718's route.
+
+**Built.**
+- **CL-267.** `adaptive_apex/runtime/kill_switch.py` `KillSwitch._evaluate` strips a leading U+FEFF after the UTF-8 read and before `json.loads`. A UTF-16 file still fails to decode and reads CORRUPTED; R-CL230-2/3 apply to the bytes after the BOM.
+- **CL-268.** `KillSwitch.check_settled` reads `check`. On `CORRUPTED_FILE` or `MISSING_FILE_FAIL_CLOSED` only, it sleeps `REREAD_AFTER_S` (0.3, the ruling's figure; R1: ruled, with the break test's per-write window of ~0.2 ms three orders inside it) and reads once more; the second reading decides. A written false (status OK) is returned at once; a missing scoped file (never fired, GO) is never re-read. The sleep is injected for tests and is the real one in the loop: no clock reaches a decision. `adaptive_apex/run_live_loop.py` reads `check_settled()`.
+- **The stale guidance**, "re-arm ... without a BOM", is struck in place with a dated note in `CLAUDE.md`'s kill-switch pointer and in `research/R-CL230-kill-switch-missing-file.md` (§6's two sentences struck; §9 appended).
+
+**Measured.** `scripts/mc_cl267_cl268_bom_and_reread.py` (R24 literal) asserts three invariants:
+- B1: over the CL-230 gate's states written with and without a BOM, a BOM changes a reading ONLY into the reading of the same bytes without it.
+- B2: the eight-row re-read table.
+- B3: the race the ruling names, one person's rewrite landing while the loop polls, on real threads with the real sleep. A bare `check()` loop latched in **60 of 60** trials; `check_settled()` in **0 of 60**.
+
+GREEN on seeds 20261015, 7 and fresh 1016. Each plant is RED with exit 1 on its named invariant: `no-bom` (B1), `no-reread` (B2, B3), `reread-on-false` (B2).
+
+**The CL-230 gate keeps 0 STOP->GO on every seed** (20261014, 7, 1016). The 4 transitions per seed that the ruling opens — a BOM in front of `{"enabled": true}`, once per scope — are counted apart as `bom_rearm_to_go`. Nothing else is exempt: a BOM in front of anything HEAD's reader did not read GO stays a STOP-to-GO failure. The CL-251 gate's J4 exempts the same case alone (HEAD's `c46` could not decode a BOM). Both re-points are struck-and-dated in the gates' own docstrings: each is the check meeting a ruling it predates, not a check moved for a build.
+
+`tests/test_cl267_cl268_bom_and_reread.py` (22 nodes):
+- 6 plant nodes FAILED on HEAD 02734d0.
+- 5 twins passed there and still pass.
+- The twins that exercise `check_settled`, plus the gate node, could not run on HEAD (the method did not exist); all pass after.
+
+**The price, stated.** A genuinely unreadable or missing global switch halts the live loop about 0.3 s later. Not gated, and stated: under a CONTINUOUS writer (the break test's ~1,800 writes/s) the re-read is bad about as often as the first read, so the loop can still latch there. Nothing in the estate writes the switch continuously.
+
+**Tests, collected and passed.** Before, on HEAD 02734d0 with this build's claim taken and no edit made: 8,979 collected, 8,957 passed, 14 failed, 8 skipped. After: the dated note under this addendum.
+
+**LEFTOVERS:**
+- a continuous writer can still latch the live loop — `LIMIT — a measured price of the ruled single re-read; nothing in the estate writes the switch continuously`
+- `adaptive_apex/run_paper_live_loop.py` still reads `check()` — `LIMIT — it places no orders, and the ruling names the live loop`
+- the CL-230 gate's I1 and the CL-251 gate's J4 now exempt a BOM in front of a GO file — `LIMIT — the ruling's own change, counted apart and named, nothing wider`
+
+RULINGS: none taken this addendum. Built: CL-267 and CL-268 as ruled by Hussain in addendum 724 (verbatim "accept"). None raised; none self-resolved.
+FILES: `adaptive_apex/runtime/kill_switch.py` (`REREAD_AFTER_S`, `check_settled`, the BOM decode); `adaptive_apex/run_live_loop.py` (reads `check_settled`); `scripts/mc_cl267_cl268_bom_and_reread.py`; `tests/test_cl267_cl268_bom_and_reread.py`; `artifacts/cl267_cl268_2026-10-15/gate_seeds_20261015_7.json`; `scripts/mc_cl230_kill_switch_missing_file.py` (I1's ruled exemption); `scripts/mc_cl251_switch_observers.py` (J4's ruled exemption); `research/R-CL230-kill-switch-missing-file.md` (§6 struck in two places, §9 appended); `CLAUDE.md` (a strike and a dated note); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "267", "268"), `tests/test_one_register.py` (`FOLDED_CL_IDS` and the measured literal), as HEAD-plus-mine blobs; vault `05-build/open-items.md` (L63, CL-267, CL-268); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note 2026-10-15, under addendum 727 (session prod-e0) - the after-suite and the ratchet.* With every change of this addendum on the tree: **8,998 collected, 8,974 passed, 16 failed, 8 skipped** (before: 8,979 / 8,957 / 14 / 8). The two failures new to the after-run are both in tests/test_cl243_split_window.py (verdict names in the F70 split window, another session's in-flight work); none is in a file this build touched. The unfolded-fault literal goes 54 -> 52 (CL-267 and CL-268 folded), measured twice, identical, with build_index() on vault 4e3cce8 plus this build's rows: 265 active, 54 without a disposition under HEAD's map, 52 with this one's.

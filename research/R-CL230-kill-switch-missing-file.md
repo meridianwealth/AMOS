@@ -138,9 +138,11 @@ writer produces.
 
 1. *A person deleted the file to "reset" the bot and it would not trade.*
    That is the ruled behaviour; the result's `reason` names the re-arm.
-2. *A re-arm written by Windows PowerShell 5.1 with `-Encoding utf8` carries a
+2. ~~*A re-arm written by Windows PowerShell 5.1 with `-Encoding utf8` carries a
    BOM and reads CORRUPTED.* True, and true on HEAD as well (`read_text` with
-   `utf-8` refuses the BOM): stopped, never wrongly go. LIMIT (§6.9).
+   `utf-8` refuses the BOM): stopped, never wrongly go. LIMIT (§6.9).~~
+   *(Struck 2026-10-15: FIXED as CL-267, ruled by Hussain in ledger addendum
+   724 — a UTF-8 BOM is now decoded before parsing; §9.)*
 3. *The scenario harness read its fresh temp path as stopped and F4 lost its
    teeth.* Measured: F4 never had teeth on the switch (§6.7 I5) — logged.
 4. *The watcher or the alert disagreed with the bot.* Measured: they do, on a
@@ -236,8 +238,8 @@ scoped file deleted reads never fired), carried as a LIMIT.
 * a fired scoped file deleted reads never fired — LIMIT, §4's known gap,
   covered only by the CL-167 standing rule.
 * no run-room command re-arms the switch — LIMIT, ruled out of scope (§5).
-* a BOM-prefixed re-arm reads CORRUPTED (stopped) — LIMIT, the safe direction
-  and HEAD's behaviour too.
+* ~~a BOM-prefixed re-arm reads CORRUPTED (stopped) — LIMIT, the safe direction
+  and HEAD's behaviour too.~~ *(Struck 2026-10-15: FIXED as CL-267, §9.)*
 * CL-230's benchmark class is `K00:design`, assigned while it was an unruled
   design question; it is now plantable (`tests/test_cl230_kill_switch_missing_file.py`)
   — LIMIT, the class is the benchmark's calibration, not re-classed by a fold.
@@ -505,3 +507,41 @@ HALT-class choice for Hussain; each fault row carries its question.
 
 **Agreement:** the ratified wording, the code and the gate now agree. The one
 disagreement kept is the in-process streak's restart price, stated above.
+
+---
+
+*Dated addition, 2026-10-15 (append; session prod-e0). §§1–8 stand; two of
+their sentences are struck above, in place.*
+
+## 9. CL-267 and CL-268 — RULED by Hussain ("accept", ledger addendum 724) and BUILT
+
+* **CL-267.** `KillSwitch._evaluate` decodes a UTF-8 BOM before `json.loads`;
+  nothing else is loosened — a UTF-16 file still fails to decode and reads
+  CORRUPTED, and R-CL230-2/3 apply to the bytes after the BOM. **The re-arm
+  guidance is now simply: write `{"enabled": true}`; a BOM in front is read
+  through.**
+* **CL-268.** `KillSwitch.check_settled` is the live loop's reading
+  (`adaptive_apex/run_live_loop.py`): a CORRUPTED or MISSING-global reading is
+  read once more after `REREAD_AFTER_S` (0.3 s, the ruling's figure) before
+  the loop acts; a written `false` halts at once, with no sleep; a missing
+  scoped file (never fired, GO) is never re-read.
+
+**Measured** (`scripts/mc_cl267_cl268_bom_and_reread.py`, R24 literal): B1 —
+over the CL-230 gate's states with and without a BOM, a BOM changes a reading
+ONLY into the reading of the same bytes without it; B2 — the eight-row re-read
+table; B3 — the race the ruling names, ONE person's rewrite landing while the
+loop polls, real threads and the real sleep: a bare `check()` loop latched in
+**60 of 60** trials, `check_settled()` in **0 of 60**. GREEN on seeds
+20261015, 7 and fresh 1016; each plant (`no-bom`, `no-reread`,
+`reread-on-false`) RED on its named invariant. The CL-230 gate keeps **0
+STOP->GO** on every seed; the 4 transitions per seed that a BOM now opens
+(a BOM in front of `{"enabled": true}`, each scope) are counted apart as
+`bom_rearm_to_go`, and nothing else is exempt. The CL-251 gate's J4 exempts
+exactly the same case (HEAD's c46 could not decode a BOM).
+
+**The price, stated.** A genuinely unreadable or missing switch halts the live
+loop about 0.3 s later. **Not gated, and stated:** under a CONTINUOUS writer
+(the break test's ~1,800 writes/s) the re-read is bad about as often as the
+first read, so the loop can still latch there; nothing in the estate writes
+the switch continuously. The paper loop (`adaptive_apex/run_paper_live_loop.py`)
+still reads `check()`: it sends no orders, and the ruling names the live loop.

@@ -1464,6 +1464,10 @@ CL_DISPOSITION: dict = {
     "251": "CR-KILL-SWITCH-READING",
     "252": "CR-KILL-SWITCH-READING",
     "260": "CR-KILL-SWITCH-READING",
+    # CL-267 (a BOM-prefixed re-arm) and CL-268 (one transient read latched the
+    # live loop), ruled by Hussain in addendum 724, built in addendum 727.
+    "267": "CR-KILL-SWITCH-READING",
+    "268": "CR-KILL-SWITCH-READING",
     # F08 (L64 CR-CROSS-RULE-AND-PUBLISHED, session prod-49, 2026-10-14). CL-219 -
     # KC4's bar counts every rule the plan admits on the instrument (the
     # cross-rule door, R-F08-2 GATE, provisional). CL-249 - the UU finder's

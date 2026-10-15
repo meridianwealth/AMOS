@@ -28,7 +28,9 @@ GLOBAL file (the only file the observers read):
      is a trip, which J1 tells; the watcher's question is "no readable
      state".
   J3 NEVER RAISES — no observer raises on any state.
-  J4 NEVER LOWERED — c46's grade is never below HEAD's c46 on the same
+  J4 NEVER LOWERED — *dated 2026-10-15: a file with a UTF-8 BOM that now
+     reads as a well-formed switch is exempt, by CL-267's ruling (ledger
+     addendum 724); HEAD's c46 could not decode the BOM* — c46's grade is never below HEAD's c46 on the same
      state (RED > AMBER > GREEN; a HEAD raise is no grade).
   J5 c46 AGREES — wherever the bot halts on a file that is not a written
      stop, c46 is not GREEN.
@@ -237,7 +239,9 @@ def run_seed(seed: int, n_fuzz: int, plant=None) -> dict:
                 bad["J1"].append(f"{label}: bot {'STOP' if stop else 'GO'}, P0={rp}")
             if we is None and bool(wr) != (stop and not written_stop):
                 bad["J2"].append(f"{label}: state {seen['state']}, watcher RED={wr}")
-            if ce is None and hg is not None and RANK[cg] < RANK[hg]:
+            ruled_bom = (body is not None and body.startswith(b"\xef\xbb\xbf")
+                         and seen["state"] in ("ARMED", "TRIPPED"))
+            if ce is None and hg is not None and RANK[cg] < RANK[hg] and not ruled_bom:
                 bad["J4"].append(f"{label}: c46 {cg} below HEAD's {hg}")
             if ce is None and stop and not written_stop and cg == "GREEN":
                 bad["J5"].append(f"{label}: bot stops ({seen['state']}), c46 GREEN")

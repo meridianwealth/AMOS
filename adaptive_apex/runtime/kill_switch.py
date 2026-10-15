@@ -2,7 +2,20 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from pathlib import Path
+
+#: CL-268, ruled by Hussain 2026-10-15 (ledger addendum 724, verbatim
+#: "accept"): a CORRUPTED or MISSING reading is re-read once "after about
+#: 0.3 s" before the live loop halts. The figure is the ruling's; its break
+#: test (`artifacts/breaktest_provisionals_2026-10-14/killswitch/race*`) put
+#: one write's vulnerable window near 0.2 ms, three orders of magnitude
+#: inside it.
+REREAD_AFTER_S = 0.3
+
+#: The readings `check_settled` re-reads. A written `false` (status OK) is
+#: NOT here: a deliberate stop halts at once, never after a retry.
+_REREAD_STATUSES = ("CORRUPTED_FILE", "MISSING_FILE_FAIL_CLOSED")
 
 
 def _sanitize_scope_key(key: str) -> str:
@@ -70,6 +83,29 @@ class KillSwitch:
         reads as written in every scope.
         """
         return self._evaluate()[0]
+
+    def check_settled(self, *, sleep=None, reread_after_s: float = REREAD_AFTER_S) -> dict:
+        """The LIVE LOOP's reading (F73 / CL-268, ruled by Hussain 2026-10-15,
+        ledger addendum 724): `check`, except that a CORRUPTED or MISSING
+        reading is read ONCE more after `reread_after_s` before the loop acts
+        on it. One file rewrite caught mid-write (an empty or locked read) no
+        longer cancels every working order and ends the loop; a switch still
+        unreadable on the second read halts exactly as before, about 0.3 s
+        later — the ruled price.
+
+        A written `false` is never re-read: it halts at once. So no
+        DELIBERATE stop is ever turned into a go; only a reading that was not
+        a switch at all can become one, and only if a well-formed switch is
+        on disk 0.3 s later. `sleep` is injected for tests; the loop passes
+        none and the real one is used.
+        """
+        first = self.check()
+        if first["status"] not in _REREAD_STATUSES:
+            return first
+        (sleep or time.sleep)(reread_after_s)
+        second = self.check()
+        return {**second, "reread": True, "first_status": first["status"],
+                "first_reason": first.get("reason")}
 
     def observe(self) -> dict:
         """The reading every OBSERVER of this switch takes — the health
@@ -141,6 +177,14 @@ class KillSwitch:
             }, None
         except Exception as exc:
             return _corrupted(str(exc), where), None
+
+        # CL-267, ruled by Hussain 2026-10-15 (ledger addendum 724): a UTF-8
+        # BOM is decoded before parsing — 7 of 13 PowerShell 5.1 write methods
+        # emit one, so an operator's re-arm read CORRUPTED. Every other rule
+        # is unchanged; a UTF-16 file still fails to decode and reads
+        # CORRUPTED.
+        if text.startswith("\ufeff"):
+            text = text[1:]
 
         try:
             data = json.loads(text)

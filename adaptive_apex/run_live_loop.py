@@ -128,7 +128,10 @@ def _run(cfg):
     cycle = 0
     try:
         while True:
-            ks = kill_switch.check()
+            # CL-268 (ledger addendum 724): one re-read, ~0.3 s, before a
+            # CORRUPTED or MISSING switch halts the loop; a written false
+            # halts at once.
+            ks = kill_switch.check_settled()
             print({"kill_switch": ks})
 
             if not ks["enabled"] or ks["fail_closed"]:

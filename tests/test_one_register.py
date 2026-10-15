@@ -665,7 +665,12 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: vault's HEAD registers plus this act's rows: 265 active CL
 #: issuances, 54 without a disposition (56 under the
 #: base's CL_DISPOSITION). Built on the committed file.
-UNFOLDED_CL_BASELINE = 54   # RE-MEASURED 2026-10-15 by addendum 725 (CL-269 +1 -1, CL-254 -1, CL-270 +1), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 54   # RE-MEASURED 2026-10-15 by addendum 725 (CL-269 +1 -1, CL-254 -1, CL-270 +1), measured on HEAD+mine~~
+#: LOWERED 2026-10-15 by F73 (session prod-e0, addendum 727): CL-267 and
+#: CL-268 FOLDED (-2), ruled in addendum 724. MEASURED with build_index()
+#: and this file's own filter, twice, identical, on the vault's HEAD plus
+#: F73's rows only, with this blob's CL_DISPOSITION (see addendum 727's note).
+UNFOLDED_CL_BASELINE = 52   # LOWERED 2026-10-15 by F73 (-2: CL-267, CL-268 folded), measured on HEAD+mine
 #: F77 / CL-248 (session prod-f77, addendum 712, L65 CR-BREADTH-RECORD-SCHEDULED)
 #: MEASURED, not reasoned: the vault at 3a92c34 plus this fold's L65, CL-248's
 #: Status cell and CL-259 (logged through the door by this fold, OPEN in F13),
@@ -1382,6 +1387,8 @@ FOLDED_CL_IDS = frozenset({
     "263",    # L49 CR-ARTIFACT-RECORDS - the gate's HEAD plant pinned to the pre-fold commit (F66 ratification, 2026-10-15)
     "254",    # L57 CR-SHAPE-MAP - the theme cap 2 -> 8, RULED by Hussain (addendum 723), built (addendum 725)
     "269",    # L64 CR-CROSS-RULE-AND-PUBLISHED - earlier looks by effective breadth (built addendum 720; logged and FIXED, addendum 725)
+    "267",    # L63 CR-KILL-SWITCH-READING — a UTF-8 BOM is decoded before parsing (F73, addendum 727)
+    "268",    # L63 CR-KILL-SWITCH-READING — the live loop re-reads a bad switch once before halting (F73, addendum 727)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

@@ -27,6 +27,11 @@ INVARIANTS (written before the first run):
      reader halted the live loop, the new reader halts too. A HEAD raise
      counts as NOT halted (the process dies without `halt_and_cancel`).
      Only GO->STOP and RAISE->STOP may move; STOP->GO must be 0.
+     *Dated 2026-10-15 (CL-267, ruled by Hussain, ledger addendum 724): a
+     UTF-8 BOM is decoded before parsing, so a BOM in front of a file HEAD's
+     reader reads GO without it now reads GO. Those transitions are counted
+     apart, as `bom_rearm_to_go`, and nothing else is exempt: every other
+     STOP->GO still fails I1.*
   I2 THE RULED MAP — missing GLOBAL -> STOPPED; missing INSTRUMENT, VENUE,
      STRATEGY -> never fired (GO); `{"enabled": true}` -> GO and
      `{"enabled": false}` -> STOPPED in every scope; a non-boolean
@@ -210,7 +215,8 @@ def compare_readers(seed: int, n_fuzz: int = N_FUZZ, plant=None) -> dict:
     """I1 and I3: HEAD's reader against the reader in the slot."""
     reader = READERS[plant]
     counts = {"states": 0, "stop_to_go": 0, "go_to_stop": 0,
-              "raise_to_stop": 0, "unchanged": 0, "new_raises": 0}
+              "raise_to_stop": 0, "unchanged": 0, "new_raises": 0,
+              "bom_rearm_to_go": 0}
     examples = {"stop_to_go": [], "new_raises": []}
     with tempfile.TemporaryDirectory() as td:
         path = Path(td) / "kill_switch.json"
@@ -231,6 +237,8 @@ def compare_readers(seed: int, n_fuzz: int = N_FUZZ, plant=None) -> dict:
                 o, n = halts(old), halts(new)
                 if old is None and n:
                     counts["raise_to_stop"] += 1
+                elif o and not n and _ruled_bom_rearm(body, scope, sid, td):
+                    counts["bom_rearm_to_go"] += 1      # CL-267, addendum 724
                 elif o and not n:
                     counts["stop_to_go"] += 1
                     if len(examples["stop_to_go"]) < 3:
@@ -241,6 +249,19 @@ def compare_readers(seed: int, n_fuzz: int = N_FUZZ, plant=None) -> dict:
                     counts["unchanged"] += 1
     counts["examples"] = examples
     return counts
+
+
+def _ruled_bom_rearm(body, scope, sid, td) -> bool:
+    """True only for a UTF-8 BOM in front of bytes HEAD's reader reads GO."""
+    if body is None or not body.startswith(b"\xef\xbb\xbf"):
+        return False
+    stripped = Path(td) / "stripped.json"
+    stripped.write_bytes(body[3:])
+    try:
+        old, _ = _read(head_reader, stripped, scope, sid)
+    finally:
+        stripped.unlink()
+    return old is not None and not halts(old)
 
 
 def ruled_map(plant=None) -> dict:

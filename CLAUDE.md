@@ -1094,7 +1094,7 @@ file's rules.
 
 | Question | Where the answer lives |
 |---|---|
-| **What does the kill switch read when its file is missing or is not a switch, how is it re-armed, and how does anything else read it?** | `adaptive_apex/runtime/kill_switch.py` — `KillSwitch.check` is the bot's reading: a missing GLOBAL file reads STOPPED (`MISSING_FILE_FAIL_CLOSED`, ruled by Hussain), a missing scoped file still reads never fired, and a body that is not a JSON object or an `enabled` that is not a JSON boolean reads `CORRUPTED_FILE` (R-CL230-2/3, provisional), each of those naming its reason. **Re-arm is writing the file with `enabled` true — without a BOM**, which reads CORRUPTED. **Everything else reads `KillSwitch.observe`, the same single read, and never parses the file itself**: the watcher's WATCH.kill_switch, the alert rule's P0 (a missing or unreadable switch pages at P0, R-CL251-1, provisional) and the nightly Q46.C1. F4-1 fails a monitor that fires without writing the switch — a §46.3 repair, scenario change `2026-10-14-f4-switch-leg`. The gates are `scripts/mc_cl230_kill_switch_missing_file.py` and `scripts/mc_cl251_switch_observers.py` |
+| **What does the kill switch read when its file is missing or is not a switch, how is it re-armed, and how does anything else read it?** | `adaptive_apex/runtime/kill_switch.py` — `KillSwitch.check` is the bot's reading: a missing GLOBAL file reads STOPPED (`MISSING_FILE_FAIL_CLOSED`, ruled by Hussain), a missing scoped file still reads never fired, and a body that is not a JSON object or an `enabled` that is not a JSON boolean reads `CORRUPTED_FILE` (R-CL230-2/3, provisional), each of those naming its reason. **Re-arm is writing the file with `enabled` true** ~~— without a BOM, which reads CORRUPTED~~ *(struck 2026-10-15, see the dated note below)*. **Everything else reads `KillSwitch.observe`, the same single read, and never parses the file itself**: the watcher's WATCH.kill_switch, the alert rule's P0 (a missing or unreadable switch pages at P0, R-CL251-1, provisional) and the nightly Q46.C1. F4-1 fails a monitor that fires without writing the switch — a §46.3 repair, scenario change `2026-10-14-f4-switch-leg`. The gates are `scripts/mc_cl230_kill_switch_missing_file.py` and `scripts/mc_cl251_switch_observers.py` |
 
 *Dated addition, 2026-10-15 (append, not a table edit; CL-105 ruled by
 Hussain, ledger addendum 718):* one pointer, per this file's rules.
@@ -1122,3 +1122,11 @@ or unreadable switch pages at **P0 only while a live order runner holds the
 account lock, or on the second consecutive bad alert poll, otherwise P1**; every
 CORRUPTED reading names the value it found; a re-arm writes the JSON literal
 `true`. The rest of that pointer stands.
+
+*Dated note, 2026-10-15 (append; ledger addendum 724 and this session's
+addendum on CL-267/268):* the kill-switch pointer's re-arm advice above is
+struck in place. Since CL-267 a UTF-8 BOM in front of the file is read
+through, so a PowerShell re-arm works. Since CL-268 the LIVE loop reads
+`KillSwitch.check_settled`: a CORRUPTED or MISSING reading is re-read once
+after about 0.3 s before it halts, while a written `false` halts at once. Both
+were ruled by Hussain ("accept").
