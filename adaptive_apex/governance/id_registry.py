@@ -1358,9 +1358,15 @@ CL_DISPOSITION: dict = {
     # F68 third fold (2026-10-15, session prod-7a, addendum 740). CL-258 -
     # the fidelity reading has its readers: `containment.fidelity_digest`,
     # the nightly COST FIDELITY line and `rules.cost_fidelity`, which pages
-    # only a decisive VENUE reading (R-CL258-1, in force, awaiting
-    # presentation). CL-276, logged by this fold, stays OPEN in F68.
+    # only a decisive VENUE reading (R-CL258-1, RATIFIED 745). CL-276,
+    # logged by this fold, is FOLDED by the fourth (addendum 744).
     "258": "CR-FORWARD-COST-BASIS",
+    # F68 fourth fold (2026-10-15, session prod-7a, addendum 744). CL-276 -
+    # a venue fill's realised cost is defined (`testing/exchange_rate_wire.
+    # realised_fill_cost`), read once (`live_costs`) and written by the
+    # live order path; T2 reads it as the venue fidelity reading. CL-277
+    # (IBKR reports no commission) is logged to its own cluster, F79.
+    "276": "CR-FORWARD-COST-BASIS",
     # F69 GHOST-MATCH-UNANCHORED (2026-10-13, session -86): the daemon
     # manager's ghost walker names a process a loop only when the file the
     # interpreter executes IS that loop's script under ROOT, in its standing

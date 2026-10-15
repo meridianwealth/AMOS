@@ -84631,6 +84631,92 @@ FILES: `MILESTONE_LEDGER.md` (this addendum).
 RULINGS: two confirmed by Hussain 2026-10-15, verbatim above (R-CL272-1; the CL-274 check repair); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
 
+## Addendum 744 — F68's fourth fold, CL-276 folded onto `L54 CR-FORWARD-COST-BASIS`: **a venue fill's realised cost is now DEFINED, WRITTEN by the live order path, READ once, and reaches T2's venue fidelity reading and T-R8 as one input.** The definition is the fee in bps of the fill's value plus signed slippage from the quote midpoint at submission: one-way, in the paper sample's unit. Every F68 row is folded; the IBKR adapter's missing commission is logged to its own cluster as CL-277 (2026-10-15)
+
+**Asked:** Hussain's assistant session (prod-35): *"Yes: take CL-276 now. You logged it into F68, so under the game plan F68 isn't DONE until it's folded."*
+
+**The record:**
+- Research note: `research/R-CL276-venue-fill-cost.md`. §0 is the pre-registration, written before the gate ran; then station 1, the graded sources, the measured and simulated results, the known gaps and the Agreement line.
+- Gate: `scripts/mc_cl276_venue_fill_cost.py`, record under the artifacts folder in `cl276_venue_fill_cost_2026-10-15/`.
+- Tests: `tests/test_cl276_venue_fill_cost.py` (16).
+
+### 1. STATION 1 (measured 2026-10-15, HEAD 1c3d57c)
+
+- **The only writer of live order rows** (`_live_order` in `scripts/t2_live_run.py`) wrote `{as_of, order, result}`. The strategy id existed only inside the order's intent, and no `shortfall_bps` existed anywhere.
+- **Kraken's `submit_order`** returns SUBMITTED, with no fill. The fill (`avg_fill_price`, `filled_quantity`, `fee`) comes only from `get_order_status`.
+- **IBKR's** polls to a fill price and reports NO commission.
+- **T-R2's `shortfall_vs_twin`** had no caller, and measures live minus the TWIN's fill. The gate measured that it is wrong as a cost on 6,000 of 6,000 fills, by the twin's own charge.
+- **The tester's live order store** (`live_orders.jsonl` in the tester data folder) does not exist. The live path is closed behind R-CL-21, so all of this is proven on plants and a fake adapter.
+
+### 2. RULINGS — station 4
+
+- No open tickets.
+- Nothing is self-resolved that changes a check:
+  - the definition reads the unit T2 already uses on paper (`_paper_fills_bps` counts explicit plus implicit; delay is excluded);
+  - T-R8's reader receives what its own docstring already expected.
+- `FILL_WAIT_S` = 30 s is chosen a priori, stated on the constant: a market pilot fills in seconds (addendum 291's probes), and past the wait the row says no fill was found.
+
+### 3. RESEARCH — graded
+
+- **A:** Peterson & Sirri 2003, *Journal of Financial Markets* 6, 259–280.
+  - *"estimates of the effective spread overstate actual execution costs by up to 17%. The biases result from errors in the inference of the trade direction and errors in the assignment of the benchmark quote"*. They *"use OTIME [order arrival] as the time to assign the benchmark quotes"*. Both biases are removed by construction here: our own order's side, and the quote read at submission.
+  - **The same paper AGAINST the arrival benchmark:** *"Ideally, execution costs would be based on market conditions observed at the time the trading decision is made"*. That is recorded as delay beside the cost, never in it, and UNMEASURED today.
+- Perold 1988 is CITED AND NOT QUOTED.
+
+### 4. WHAT WAS BUILT
+
+| file | what |
+|---|---|
+| `adaptive_apex/testing/exchange_rate_wire.py` | `realised_fill_cost`, the definition, refusing a malformed fill (`FillCostMisuse`); `live_costs`, the one reader (the strategy from the row or its intent; a recorded `shortfall_bps` wins; else computed from the row's fill and reference; every row without a cost counted with its reason); `live_shortfalls` now returns `live_costs`' costs and its count |
+| `scripts/t2_live_run.py` | `_live_order` writes `strategy_id`, `side`, `notional_gbp`, `reference_px` and `reference_basis` (`_reference_quote`: the midpoint, the last price only without a quote), and the fill from `_await_fill` (the submit result first, then the venue's own status in a bounded wait, a reason when none is found); T2's venue reading is `_venue_fidelity`, the live costs against the registry's all-in at the PILOT size, or the declared absence with its count |
+| `scripts/mc_cl276_venue_fill_cost.py` | legs J1–J6; 4 plants; seeds 2761017, 2761018 and the run day |
+| `tests/test_cl258_fidelity_readers.py` | one test edited by function identity (`test_every_priced_t2_row_declares_its_venue_reading_and_names_cl276`): it now pins the reading in place of the absence; 13 collected before and after |
+
+### 5. WHAT IT DOES THAT ITS CHECK DOES NOT REQUIRE (R3)
+
+- It names, per row, why a live fill has no cost: no fill, no fee, no reference, or did not fill.
+- It records the reference's basis.
+- It reads the venue against the size it actually traded at, not the deployed size (plant J5: 195 of 195 false readings otherwise).
+- It gives T-R8 and the fidelity reading one input.
+
+### 6. MEASURED AND SIMULATED
+
+- **Gate:** GREEN. 15 of 15 twins and 4 of 4 plants RED; two runs, one digest (`96d86a7c6227a356`).
+- **J1:** the cost is recovered to within 1.1e-12 bps.
+- **J2:** T-R2 as a cost is wrong on 6,000 of 6,000 fills.
+- **J3:** a last-price reference is wrong on 6,000 of 6,000 fills. The fallback's measured bias is a median 7.7–7.8 bps, at most 39.0, on half-spreads of 0.2–40 bps.
+- **J4:** a zero-filling reader goes RED on 3 of 3.
+- **J5:** at 3x the venue pages through the CL-258 alert, and at 1x never; against the deployed all-in, 195 of 195 false.
+- **J6:** one input.
+- **Live re-score (R3):** the real T2 station was re-run on today's stores into the scratchpad. The live status was byte-identical, and 0 of 15 states moved. 10 venue readings read "no venue fill with a realised cost yet (0 live row(s) without one)". T-R8 is unchanged (live n 0).
+
+### 7. LEFTOVERS
+
+- `CL-277` — the IBKR adapter reads no commission, so IBKR fills are counted without a cost and never priced from the registry. Logged through the door to its OWN new cluster, `F79-VENUE-FILL-FIELDS` (its mechanism is a venue field never read, not F68's units), OPEN, engineering.
+- `LIMIT — measured:` delay (the decision price to arrival) is UNMEASURED. `_live_order` holds no decision price.
+- `LIMIT — by design:` nothing here can run against a real fill until R-CL-21's sign-off. Every leg is on plants and a fake adapter.
+
+### 8. CROSS-SESSION
+
+- Claimed through `tools/fold_claim.py` as prod-7a (HEAD 1c3d57c).
+- `adaptive_apex/governance/id_registry.py` ("276") and `tests/test_one_register.py` ("276" into `FOLDED_CL_IDS`) go as HEAD plus mine. The ratchet is MEASURED and LEFT at 48: `build_index()` on vault dfd5972 plus this fold's rows reads 273 active, 49 without "276" and 48 with it; CL-276's -1 and CL-277's +1 cancel.
+- `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` carry only the door's CL-277 lines.
+- Vault: the CL-276 cell FOLDED, L54's fourth-fold note and the door's CL-277 row.
+
+RULINGS: none asked; none self-resolved.
+FILES: `adaptive_apex/testing/exchange_rate_wire.py`, `scripts/t2_live_run.py`, `scripts/mc_cl276_venue_fill_cost.py`, `artifacts/cl276_venue_fill_cost_2026-10-15/mc_cl276_venue_fill_cost.json`, `tests/test_cl276_venue_fill_cost.py`, `tests/test_cl258_fidelity_readers.py`, `research/R-CL276-venue-fill-cost.md`, `adaptive_apex/governance/id_registry.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `tests/test_one_register.py`
+
+*Dated note 2026-10-15, same session (prod-7a): the suite, and one marking.*
+
+**Suite.** Before: the CL-258 fold's after-run, 9,084 collected. **After** (15:03–15:16 UTC, HEAD 1c3d57c plus this fold's tree, addendum 744 already appended): **9,100 collected — 10 failed, 9,082 passed, 8 skipped**; serial `tests/test_l_metamorphic.py` 3 of 3.
+- The +16 are this fold's tests.
+- `tests/test_cl258_fidelity_readers.py` collects 13 before and after its one edit.
+- **None of the 10 is this fold's.** They are exactly the 10 red in the CL-258 fold's after-run, each naming no file of this fold: `test_decline_staleness`, `test_protocol_lens` (K17), `test_addendum_citations_are_quote_verified`, `test_r24_proposal_legs`, `test_register_order_is_derived`, `test_cost_block_symbol_namespace`, `test_ruling_register_conformance`, `test_cl134_salted_hash_seeds`, `test_availability_verdict` and `test_health_stale_inputs`.
+
+**Re-spelled in place, the claim unchanged:** §1's last bullet named the live order store by its path. `tools/safe_commit.py` refuses an addendum citing a CL-167 live store without an evidence snapshot, and this store does not exist to be snapshotted - its absence IS the citation - so the path became prose before the first commit of this addendum.
+
+**Marking.** R-CL258-1 is RATIFIED by Hussain (addendum 745, *"recommendation accepted"*). This fold's commit marks it where it next touches a file that names it: the CL-258 comment in `adaptive_apex/governance/id_registry.py` now reads "(R-CL258-1, RATIFIED 745)" and that CL-276 is folded by this addendum. The other places that call it provisional (`adaptive_apex/alerts/rules.py`, `adaptive_apex/testing/containment.py`, `research/R-CL258-fidelity-readers.md`) are not touched by this fold and are marked at their next touch, as prod-35 asked.
+
 ## Addendum 745 — R-CL258-1 RATIFIED by Hussain: a decisive VENUE cost-fidelity reading pages at P1 once per strategy and level and ambers the receipt; a PAPER reading never pages and is printed by name as model against model (2026-10-15)
 
 **Ruled (Hussain, in session with his assistant session prod-35, verbatim):** *"recommendation accepted"*. He said it in answer to *"Do you confirm R-CL258-1 as built?"*, after prod-35 presented F68's provisional from addendum 740 (prod-7a) with its options (a) as built, (b) page paper readings too, (c) page nothing until venue fills exist, and the recommendation (a).

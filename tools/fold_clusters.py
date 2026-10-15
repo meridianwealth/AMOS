@@ -1068,6 +1068,14 @@ CLUSTERS = (
         tier=2,
         note="Needs Hussain's ruling on the re-earn path before any build; break-test the chosen path with the real compute_rung (artifacts/breaktest_cl265_2026-10-15/sim.py is a start). DECLINED PROPOSALS at intake — F22-HARNESS-HYGIENE: F22 is harnesses contaminating what they measure; this is a ruled recovery path that cannot fire; F58-TRACKED-LIVE-STORES: F58 is live stores out of git and what their loss does; this ratchet is absorbing with every file intact.",
     ),
+    Cluster(
+        key="F79-VENUE-FILL-FIELDS",
+        mechanism="a live venue adapter returns a fill without a field the forward stage's realised-cost reading needs, so that venue's fills are counted and never costed (IBKR: the commission)",
+        rows=("277",),
+        files=("adaptive_apex/execution/live_ibkr_adapter.py",),
+        tier=3,
+        note="logged by F68's CL-276 fold (2026-10-15), which defined a venue fill's cost and found IBKR's adapter reads no commission DECLINED PROPOSALS at intake — F28-LIVE-PATH-RESIDUE: F28 is the live lifecycle's short-fill latch and the two-runner account lock; this is a field the adapter never reads from the venue; F63-EXECUTION-LATENCY-UNMEASURED: F63 measures signal-to-fill delay; this is the fill's explicit cost, not its timing; F68-FORWARD-COST-BASIS: F68 pairs figures in different units or names two quantities with one word; this is a venue field never read, and the cost definition F68 needed is built (CL-276).",
+    ),
 )
 
 

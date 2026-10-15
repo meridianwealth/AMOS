@@ -690,6 +690,11 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: disposition reached HEAD in f5ffcb1 from this session's working copy before
 #: the fold's vault rows. MEASURED with `build_index()` on a copy of the vault at
 #: HEAD f055702 plus this fold's rows: 272 active, 48 without a disposition.
+#: RE-MEASURED 2026-10-15 by F68's fourth fold (CL-276 folded, CL-277 logged to F79;
+#: session prod-7a, addendum 744) and LEFT at 48: `build_index()` on a copy of
+#: the vault at HEAD dfd5972 plus this fold's rows reads 273 active CL
+#: issuances, 49 without a disposition under HEAD ea7914d's CL_DISPOSITION and
+#: 48 with "276" - the -1 and the +1 cancel.
 UNFOLDED_CL_BASELINE = 48   # RAISED 2026-10-15 by F68's third fold (+1: CL-276 logged OPEN, addendum 740), measured on HEAD+mine
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1371,6 +1376,7 @@ FOLDED_CL_IDS = frozenset({
     "210",    # L54 CR-FORWARD-COST-BASIS — T-R14's threshold named break-even, never SESOI (F68)
     "225",    # L54 CR-FORWARD-COST-BASIS — (c) reads its lower side and the uncertain level beside the flat, never deciding (F68 second fold, addendum 709)
     "258",    # L54 CR-FORWARD-COST-BASIS — the fidelity reading has readers; only a decisive venue reading pages (F68 third fold, addendum 740)
+    "276",    # L54 CR-FORWARD-COST-BASIS — a venue fill's realised cost defined, written and read by T2 at the pilot size (F68 fourth fold, addendum 744)
     "211",    # L55 CR-GHOST-IDENTITY — a process is a loop only when the file the interpreter executes is that loop's script under ROOT, re-checked at the kill (F69)
     "49",     # L56 CR-LOOP-RECORD — the judged row carries its performance profile, recorded and selecting nothing (F09)
     "69",     # L56 CR-LOOP-RECORD — every progress row and log line says WHEN and WHICH; the judge is journaled write-ahead (F09)

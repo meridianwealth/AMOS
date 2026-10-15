@@ -127,6 +127,9 @@ def test_the_nightly_carries_the_line_and_the_receipt():
 
 
 def test_every_priced_t2_row_declares_its_venue_reading_and_names_cl276():
+    # CL-276 (2026-10-15) replaced the declared absence with the reading itself:
+    # every priced row carries `fidelity_venue`, read from the live costs or
+    # absent with the count of live rows that carry none (tests/test_cl276_...)
     src = (REPO / "scripts" / "t2_live_run.py").read_text(encoding="utf-8")
-    assert '"fidelity_venue": venue_fidelity_absent(' in src
-    assert "CL-276" in src.split('"fidelity_venue": venue_fidelity_absent(', 1)[1][:400]
+    assert '"fidelity_venue": _venue_fidelity(' in src
+    assert "CL-276" in src.split('"fidelity_venue": _venue_fidelity(', 1)[0][-600:]

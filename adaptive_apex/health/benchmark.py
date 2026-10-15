@@ -689,6 +689,9 @@ FAULT_CLASS: Dict[str, str] = {
     # live order rows never carry the shortfall_bps the T-R8 and
     # venue-fidelity readers read
     "CL-276": "K16",
+    # IBKR live fills carry no commission, so the venue cost slot is never
+    # filled for IBKR
+    "CL-277": "K16",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

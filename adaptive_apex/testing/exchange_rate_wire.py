@@ -50,19 +50,107 @@ def _num(v) -> Optional[float]:
     return float(v)
 
 
-def live_shortfalls(live_rows: Sequence[Mapping]) -> Tuple[Dict[str, List[float]], int]:
-    """strategy_id -> live shortfall bps from rows that carry a number;
-    the count of rows that carry none (a gap, never a zero)."""
+class FillCostMisuse(ValueError):
+    """A fill whose cost cannot be computed as defined — never guessed."""
+
+
+#: CL-276 (2026-10-15): the reference a venue fill's cost is measured from.
+REFERENCE_MID, REFERENCE_LAST = "mid", "last"
+
+
+def realised_fill_cost(*, side: str, fill_px: float, filled_qty: float,
+                       fee: float, reference_px: float) -> dict:
+    """CL-276: one venue fill's realised cost, one-way, in bps of the fill's
+    value — the unit the paper sample, condition (c) and the registry share
+    (research/R-CL276-venue-fill-cost.md §0):
+
+        explicit = fee / (fill_px * filled_qty) * 1e4     (fee in the quote ccy)
+        implicit = sgn * (fill_px - reference_px) / reference_px * 1e4
+
+    `reference_px` is the venue's quote MIDPOINT at order submission
+    (Peterson & Sirri 2003 assign the benchmark quote at order arrival).
+    Delay and opportunity are NOT in it: T2 counts explicit + implicit on
+    paper too. T-R2's `shortfall_vs_twin` is a different quantity (live minus
+    the twin's fill) and is never this."""
+    if side not in ("buy", "sell"):
+        raise FillCostMisuse(f"side must be buy or sell, not {side!r}")
+    vals = {"fill_px": fill_px, "filled_qty": filled_qty, "fee": fee,
+            "reference_px": reference_px}
+    for k, v in vals.items():
+        if _num(v) is None:
+            raise FillCostMisuse(f"{k} is not a number: {v!r}")
+    if fill_px <= 0 or filled_qty <= 0 or reference_px <= 0 or fee < 0:
+        raise FillCostMisuse(f"a fill needs positive price, quantity and reference "
+                             f"and a non-negative fee: {vals}")
+    sgn = 1.0 if side == "buy" else -1.0
+    explicit = float(fee) / (float(fill_px) * float(filled_qty)) * 1e4
+    implicit = sgn * (float(fill_px) - float(reference_px)) / float(reference_px) * 1e4
+    return {"cost_bps": explicit + implicit, "explicit_bps": explicit,
+            "implicit_bps": implicit, "side": side}
+
+
+def _sid_of(r: Mapping) -> Optional[str]:
+    sid = r.get("strategy_id")
+    if not sid:
+        order = r.get("order") if isinstance(r.get("order"), Mapping) else {}
+        intent = order.get("intent") if isinstance(order.get("intent"), Mapping) else {}
+        sid = intent.get("strategy_id")
+    return str(sid) if sid else None
+
+
+def _row_cost(r: Mapping) -> Tuple[Optional[float], str]:
+    """(cost bps, reason). A recorded `shortfall_bps` wins; otherwise the
+    cost is computed from the row's own fill and reference, or the reason
+    it cannot be is returned — never a zero."""
+    v = _num(r.get("shortfall_bps"))
+    if v is not None:
+        return v, "recorded"
+    fill = r.get("fill") if isinstance(r.get("fill"), Mapping) else None
+    if not fill:
+        return None, str(r.get("fill_why") or "no fill recorded on the row")
+    if not fill.get("filled"):
+        return None, "the order did not fill"
+    if _num(fill.get("fee")) is None:
+        return None, "the venue reported no fee for the fill"
+    if _num(r.get("reference_px")) is None:
+        return None, "no reference quote was recorded at submission"
+    try:
+        c = realised_fill_cost(side=str(r.get("side") or "buy"),
+                               fill_px=fill.get("avg_fill_price"),
+                               filled_qty=fill.get("filled_quantity"),
+                               fee=fill.get("fee"),
+                               reference_px=r.get("reference_px"))
+    except FillCostMisuse as exc:
+        return None, f"malformed fill: {exc}"
+    return c["cost_bps"], "computed"
+
+
+def live_costs(live_rows: Sequence[Mapping]) -> Tuple[Dict[str, List[float]], List[Tuple[str, str]]]:
+    """CL-276: strategy_id -> realised per-fill costs (bps, one-way), and the
+    rows that carry none with their reasons. The one reader of
+    `live_orders.jsonl`'s costs; `live_shortfalls` and T2's venue fidelity
+    reading both take it."""
     out: Dict[str, List[float]] = {}
-    without = 0
+    without: List[Tuple[str, str]] = []
     for r in live_rows:
-        v = _num(r.get("shortfall_bps"))
-        sid = r.get("strategy_id")
-        if v is None or not sid:
-            without += 1
+        sid = _sid_of(r)
+        if not sid:
+            without.append(("?", "no strategy id on the row or its order intent"))
             continue
-        out.setdefault(str(sid), []).append(v)
+        v, why = _row_cost(r)
+        if v is None:
+            without.append((sid, why))
+            continue
+        out.setdefault(sid, []).append(v)
     return out, without
+
+
+def live_shortfalls(live_rows: Sequence[Mapping]) -> Tuple[Dict[str, List[float]], int]:
+    """strategy_id -> live shortfall bps from rows that carry a number or
+    a fill to compute one from (CL-276, `live_costs`); the count of rows
+    that carry none (a gap, never a zero)."""
+    out, without = live_costs(live_rows)
+    return out, len(without)
 
 
 def measure(*, pools: Mapping, key_of: Mapping[str, tuple],

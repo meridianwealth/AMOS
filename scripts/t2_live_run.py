@@ -61,7 +61,8 @@ from adaptive_apex.testing.promotion_judge import (     # noqa: E402
 from adaptive_apex.execution.live_route import live_route_absent_reason
 from adaptive_apex.testing.t2_live_gate import (        # noqa: E402
     LiveGateClosed, LiveGateMisuse, require_authority)
-from adaptive_apex.testing.containment import venue_fidelity_absent  # noqa: E402
+from adaptive_apex.testing.containment import (          # noqa: E402
+    fidelity_block, venue_fidelity_absent)
 
 REG = REPO / "data" / "tester" / "registry.jsonl"
 LIVE_ORDERS = REPO / "data" / "tester" / "live_orders.jsonl"
@@ -74,6 +75,84 @@ LIVE_ORDERS = REPO / "data" / "tester" / "live_orders.jsonl"
 #: for POOLING and the live-order transport; the cost DIAL takes its
 #: venue from the schedule that resolves (`testing/cost_dial.py`).
 VENUE_BY_CLASS = {"crypto": "kraken", "equity": "ibkr", "fx": "ibkr"}
+
+
+#: CL-276: how long the pilot waits for its fill through the venue's own
+#: status read. Chosen a priori: a market pilot fills in seconds (the GBP 10
+#: Kraken probes, addendum 291), and the IBKR adapter's own submit already
+#: polls; past this the row says no fill was found and the reader counts it.
+FILL_WAIT_S = 30.0
+FILL_POLL_S = 2.0
+
+
+def _venue_fidelity(costs: list, gaps: list, dial_rec) -> dict:
+    """CL-276: T2's venue fidelity reading for one strategy — its realised
+    live costs against the registry's all-in at the pilot size, or the
+    declared absence saying how many live rows carry no cost and why."""
+    a = getattr(dial_rec, "at_notional", None) or {}
+    total, flat = a.get("total_round_trip_bps"), a.get("flat_round_trip_bps")
+    if not costs:
+        why = (f"no venue fill with a realised cost yet ({len(gaps)} live row(s) "
+               f"without one" + (f": {gaps[0][:80]}" if gaps else "") + ")")
+        return venue_fidelity_absent(why)
+    if not total or total <= 0:
+        return venue_fidelity_absent("no registry all-in at the pilot size to read against")
+    return fidelity_block(costs, d_fill=float(total) / 2.0,
+                          flat_per_fill_bps=(float(flat) / 2.0 if flat is not None
+                                             and 0 <= flat < total else None),
+                          sample_source="venue")
+
+
+def _reference_quote(event: dict) -> tuple:
+    """CL-276: the quote MIDPOINT at submission when the venue gives a bid
+    and an ask; the last price otherwise, with the basis named."""
+    try:
+        bid, ask = float(event.get("bid") or 0), float(event.get("ask") or 0)
+    except (TypeError, ValueError):
+        bid = ask = 0.0
+    if bid > 0 and ask > 0 and ask >= bid:
+        return (bid + ask) / 2.0, "mid"
+    last = float(event.get("last") or event.get("price") or event.get("close") or 0)
+    return (last if last > 0 else None), ("last" if last > 0 else "none")
+
+
+def _await_fill(adapter, result: dict, *, wait_s: float = FILL_WAIT_S,
+                poll_s: float = FILL_POLL_S, sleep=None, clock=None) -> tuple:
+    """CL-276: (fill block or None, reason). Reads the fill from the submit
+    result when the adapter already polled (IBKR), else from the adapter's
+    own `get_order_status` for a bounded time (Kraken). Never raises: a
+    lookup failure is a reason on the row."""
+    import time as _t
+    sleep = sleep or _t.sleep
+    clock = clock or _t.monotonic
+
+    def _block(st: dict):
+        filled = bool(st.get("filled")) or float(st.get("filled_quantity") or 0) > 0
+        if not filled:
+            return None
+        return {"filled": True, "avg_fill_price": st.get("avg_fill_price"),
+                "filled_quantity": st.get("filled_quantity"),
+                "fee": st.get("fee"), "status": st.get("status")}
+    blk = _block(result or {})
+    if blk:
+        return blk, "from the submit result"
+    oid = (result or {}).get("order_id")
+    if not oid or not hasattr(adapter, "get_order_status"):
+        return None, "no order id or no status read to find the fill with"
+    deadline = clock() + wait_s
+    last = "not looked up"
+    while True:
+        try:
+            st = adapter.get_order_status(oid)
+            blk = _block(st)
+            if blk:
+                return blk, "from the venue's order status"
+            last = str(st.get("status") or "no status")
+        except Exception as exc:                            # noqa: BLE001
+            last = f"status read failed: {type(exc).__name__}"
+        if clock() >= deadline:
+            return None, f"no fill within {wait_s:.0f} s (last: {last})"
+        sleep(poll_s)
 
 
 def _live_order(instrument: str, cls: str, notional_gbp: float,
@@ -97,15 +176,28 @@ def _live_order(instrument: str, cls: str, notional_gbp: float,
         if price <= 0:
             return {"state": "REFUSED",
                     "why": f"{venue}: no live price for {instrument}"}
+        ref_px, ref_basis = _reference_quote(event)
         qty = notional_gbp / price  # GBP~USD 1:1 a priori, conservative
         order = LiveOrderRouter().build_entry_order(
             instrument, venue, qty,
             intent={"strategy_id": strategy_id, "stage": "T2-pilot",
                     "label": "IMPACT-FREE pilot (envelope v1)"})
         result = adapter.submit_order(order)
+        # CL-276 (2026-10-15): the row carries what its realised cost needs —
+        # the strategy, the side, the quote at submission and the fill, read
+        # from the venue's own status — so `exchange_rate_wire.live_costs`
+        # can compute it. A fill not found in the bounded wait is SAID, and
+        # is counted by the reader, never read as zero.
+        fill, fill_why = _await_fill(adapter, result)
         with LIVE_ORDERS.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps({"as_of": as_of, "order": order,
-                                 "result": result}) + "\n")
+                                 "result": result,
+                                 "strategy_id": strategy_id, "side": "buy",
+                                 "notional_gbp": notional_gbp,
+                                 "reference_px": ref_px,
+                                 "reference_basis": ref_basis,
+                                 "fill": fill, "fill_why": fill_why},
+                                default=str) + "\n")
         return {"state": "LIVE_ORDER_SUBMITTED", "order": order,
                 "result_ref": "data/tester/live_orders.jsonl"}
     except Exception as exc:  # credentials, connectivity, venue rejects
@@ -382,11 +474,14 @@ def main() -> int:
     # status so T1 reads the rate it weights by. Live rows without a
     # shortfall number are counted, never read as zero.
     from adaptive_apex.testing.exchange_rate_wire import (
-        live_shortfalls, measure as measure_exchange_rates)
+        live_costs, live_shortfalls, measure as measure_exchange_rates)
     _live_rows = ([json.loads(l) for l in
                    LIVE_ORDERS.read_text(encoding="utf-8").splitlines()
                    if l.strip()] if LIVE_ORDERS.exists() else [])
     _live_by_sid, _live_without = live_shortfalls(_live_rows)
+    # CL-276 (2026-10-15): the same costs with each missing one's reason, for
+    # T2's venue fidelity reading below — one input, never a second parse.
+    _live_costs_by_sid, _live_cost_gaps = live_costs(_live_rows)
     # ONE dial per pool for the pooled CI: the tightest member's (cost_dial.
     # pool_dial — min over members, a priori, UNRULED, conservative), with
     # every member's own dial recorded beside it.
@@ -502,13 +597,14 @@ def main() -> int:
                             ("PRE-FRAMEWORK day: the rate dial at the pilot "
                              "decides, the basis in force before 2026-10-09")),
             "deployed": dep,
-            # CL-258 (2026-10-15): the venue reading's seam. No live order row
-            # carries a realised cost a reading could take (CL-276), so it is
-            # UNMEASURED by declaration — the readers count it, never as zero.
-            "fidelity_venue": venue_fidelity_absent(
-                "no venue fill carries a realised cost: live order rows carry no "
-                "shortfall_bps and nothing defines one against a reference price "
-                "(CL-276); UNMEASURED by declaration, never zero"),
+            # CL-258 / CL-276 (2026-10-15): the venue reading. The live order is
+            # placed at the PILOT size, so its realised costs are read against
+            # the registry's all-in at the pilot (`dial_rec.at_notional`); a
+            # strategy with no live cost carries the declared absence, its
+            # rows without a cost counted with their reasons, never zero.
+            "fidelity_venue": _venue_fidelity(
+                _live_costs_by_sid.get(sid, []),
+                [w for s2, w in _live_cost_gaps if s2 == sid], dial_rec),
         }
         budget = _budget_for(s, cls, dial, framework, as_of=args.as_of)
         if allin is None:
