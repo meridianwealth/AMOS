@@ -1,0 +1,263 @@
+{
+ "checks": {
+  "I1_build_counts_every_plant": true,
+  "I2_build_counts_no_twin": true,
+  "I3_w0_misses_outside_its_reach": true,
+  "I4_file_level_argv_false_alarms": true,
+  "I5_history": true,
+  "I6_live": true
+ },
+ "history": {
+  "scripts/cost_sensitivity_weekly.py": {
+   "BUILD": true,
+   "W0": false,
+   "commit": "6868339"
+  },
+  "scripts/mc_f70_data_acts.py": {
+   "BUILD": true,
+   "W0": false,
+   "commit": "ad56d74"
+  }
+ },
+ "live": {
+  "frozen_writers": 220,
+  "grown": [],
+  "left": [],
+  "new": 220,
+  "old": 124,
+  "old_within_new": true,
+  "redirect": [
+   "scripts/mc_uu_regime_target.py",
+   "scripts/mc_uu_shuffle.py"
+  ],
+  "redirect_grown": [],
+  "redirect_left": [],
+  "stale": []
+ },
+ "measured_misses": {
+  "M_attr": 120,
+  "M_param": 0,
+  "M_return": 0
+ },
+ "planted": {
+  "counted": {
+   "M_attr": {
+    "A_FILE": 120,
+    "BUILD": 120,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "M_param": {
+    "A_FILE": 120,
+    "BUILD": 0,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "M_return": {
+    "A_FILE": 0,
+    "BUILD": 0,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "P_argv": {
+    "A_FILE": 120,
+    "BUILD": 120,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "P_argv_chain": {
+    "A_FILE": 120,
+    "BUILD": 120,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "P_argv_nested": {
+    "A_FILE": 120,
+    "BUILD": 120,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "P_const_chain": {
+    "A_FILE": 120,
+    "BUILD": 120,
+    "W0": 0,
+    "W1": 120,
+    "W2": 120
+   },
+   "P_copy": {
+    "A_FILE": 120,
+    "BUILD": 120,
+    "W0": 0,
+    "W1": 0,
+    "W2": 120
+   },
+   "P_dir": {
+    "A_FILE": 120,
+    "BUILD": 120,
+    "W0": 0,
+    "W1": 120,
+    "W2": 120
+   },
+   "P_mc_names": {
+    "A_FILE": 120,
+    "BUILD": 120,
+    "W0": 120,
+    "W1": 120,
+    "W2": 120
+   },
+   "P_nested_open": {
+    "A_FILE": 0,
+    "BUILD": 120,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "P_open": {
+    "A_FILE": 120,
+    "BUILD": 120,
+    "W0": 0,
+    "W1": 0,
+    "W2": 120
+   },
+   "P_redirect": {
+    "A_FILE": 120,
+    "BUILD": 120,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "P_replace": {
+    "A_FILE": 120,
+    "BUILD": 120,
+    "W0": 0,
+    "W1": 0,
+    "W2": 120
+   },
+   "P_sysargv": {
+    "A_FILE": 120,
+    "BUILD": 120,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "P_unresolved": {
+    "A_FILE": 120,
+    "BUILD": 120,
+    "W0": 0,
+    "W1": 120,
+    "W2": 120
+   },
+   "T_append": {
+    "A_FILE": 0,
+    "BUILD": 0,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "T_argv_data": {
+    "A_FILE": 0,
+    "BUILD": 0,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "T_comment": {
+    "A_FILE": 0,
+    "BUILD": 0,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "T_const_elsewhere": {
+    "A_FILE": 120,
+    "BUILD": 0,
+    "W0": 0,
+    "W1": 120,
+    "W2": 120
+   },
+   "T_declared": {
+    "A_FILE": 0,
+    "BUILD": 0,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "T_exclusive": {
+    "A_FILE": 0,
+    "BUILD": 0,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "T_outflag_data": {
+    "A_FILE": 85,
+    "BUILD": 0,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "T_routed": {
+    "A_FILE": 0,
+    "BUILD": 0,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "T_routed_argv": {
+    "A_FILE": 0,
+    "BUILD": 0,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "T_stdout_plain": {
+    "A_FILE": 0,
+    "BUILD": 0,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   },
+   "T_tests": {
+    "A_FILE": 0,
+    "BUILD": 0,
+    "W0": 0,
+    "W1": 0,
+    "W2": 0
+   }
+  },
+  "n_per_class": 120
+ },
+ "r24": {
+  "green": [
+   "every T_* twin under BUILD (I2)"
+  ],
+  "red": [
+   "every P_* plant under BUILD (I1)",
+   "W0 on the plants outside its reach (I3)",
+   "A_FILE on the twins (I4)",
+   "W0 on the two historical writers (I5)"
+  ],
+  "same_path": "plant and twin are generated from one world's random names into one sources map; only the write differs",
+  "seeds": {
+   "fixed": [
+    20261015,
+    7,
+    739539
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "seeds": [
+  20261015,
+  7,
+  739539
+ ],
+ "verdict": "GREEN",
+ "worlds": 40
+}

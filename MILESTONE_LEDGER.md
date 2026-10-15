@@ -84383,3 +84383,71 @@ It is printed at the top of `--protocol` (`PROTOCOL` now begins with it), after 
 
 RULINGS: none asked; none self-resolved. This entry builds Hussain's instruction above, which carries addendum 733's ruling into the tool.
 FILES: `tools/fold_clusters.py` (`GAME_PLAN`, `PROTOCOL`, `main`); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 739 — F66 `ARTIFACT-RECORDS-UNGUARDED`, its last row: CL-255 folded onto `L49 CR-ARTIFACT-RECORDS` (session prod-8a): **the in-place census now reaches every directory, the replacing write forms its line patterns miss, a record path handed in on the command line, and a gate whose record is its stdout redirected by hand** — 96 writers the old census never read, two of them proven by their own history, are now in a frozen, shrink-only backlog; a path that provably goes elsewhere is not a false alarm (2026-10-15)
+
+**The gap (R3).** The backlog the standing rule is tracked by, `gate_report.in_place_writers`, reads only `scripts/mc_*.py` sources that name the artifacts folder, and only by `_WRITES`'s four line patterns. A writer elsewhere, an argv record path, a `Path.open("w")`, a copy or replace onto a record, an `open(` whose path has its own parentheses, and a hand redirect of stdout all reached a committed record without entering it. The nightly `HC.arch.artifact_records` sees the loss after it happens. Until now the backlog never named the writer.
+
+**Station 1 (measured, `research/R-CL255-census-reach.md` §1).**
+- Outside `mc_*`: 67 files that name the folder, carrying 172 sites.
+- Missed replacing forms: 25 `Path.open`, 15 copy or move, 9 replace or rename.
+- Argv-path sites: 23 of them are in files that never name the folder.
+- Two real writers the old census missed, each replayed on its own commit:
+  - `scripts/cost_sensitivity_weekly.py` at 6868339, which rewrote the committed 2026-09-19 summary;
+  - `scripts/mc_f70_data_acts.py` at ad56d74, whose nested-paren `open(` the line pattern cannot read.
+- Live outside `mc_*`: `adaptive_apex/config.py` `write_lock` rewrites the tracked `artifacts/config.lock.json`. It has no caller today, so it is latent.
+
+**What was built** (`adaptive_apex/governance/gate_report.py`; the old census and its test are unchanged).
+- `record_sites`: line patterns, plus `_RECORD_VERBS`, plus every replacing write call in the syntax tree.
+- `_write_calls` / `argv_path_lines`: per call, `argv` (taint followed through module-wide assignments, attribute targets included), `elsewhere` (the path resolves to literals and path operations that never name the folder) or `maybe` (anything unresolved, which still counts).
+- `record_writers`: every tracked non-test source; all sites if it names the folder, its argv sites if it does not.
+- `redirect_records`: the module docstring names a record path with an output verb, the source dumps JSON to stdout, writes no file, and makes no routed call.
+- Declarations now take repo-relative keys, a bare name still covering its `scripts/mc_*` gate, and `stale_site_declarations` reads both.
+- Frozen at HEAD 65a9f23 plus this act's files: `LEGACY_RECORD_WRITERS` (220) and `LEGACY_REDIRECT_RECORDS` (2), both shrink-only.
+- The new gate's own 19 string-literal sites are declared.
+
+**What it does that its check does not require (R3).** It follows an argv path through assignments to the write call. It resolves a path that provably goes elsewhere, so a fold script citing evidence while writing the vault does not trip it. And it refuses a stale repo-relative declaration.
+
+**Measured and simulated.** `scripts/mc_cl255_census_reach.py`, record `artifacts/mc_cl255_census_reach_2026-10-15.json`: **GREEN**.
+- Seeds 20261015, 7 and 739539, plus 4242 fresh; 40 worlds per seed.
+- **The build:** 13 plant classes counted in every world (120 of 120; 160 of 160 with the fresh seed), and 0 of 11 twin classes counted.
+- **The old rule (W0)** catches only its own class and misses every other plant.
+- **The first, file-level argv rule** raised false alarms on 85 of 120 out-flag twins, and was refuted.
+- **History:** both real writers counted, W0 neither.
+- **Live:** the old census lies inside the new one, no declaration is stale, and both backlogs equal the tree.
+- **Real-code precision**, on a seeded sample of 25 new members labelled against a rule fixed before reading, by the rule's author (not blind):
+  - 12 of 12 true writers counted;
+  - 3 of 13 false ones quieted by the elsewhere rule, so 12 of 22 counted are true, 55%;
+  - the 10 false ones left reach their path through parameters, object attributes or calls.
+
+**Break test (each found by running).**
+1. The file-level argv rule failed its twin.
+2. The two legs named different lines as the site. Fixed by making the syntax tree authoritative.
+3. The whole-source redirect rule took two gates that READ the paths they name. Moved to the docstring before the gate ran.
+4. The first elsewhere pass resolved nothing.
+5. The second elsewhere pass read a `path` parameter as `os.path`. Caught by a test, and the backlog re-frozen 219 to 220.
+6. Attribute taint was dropped in a rewrite and restored (0 to 120 of 120).
+7. This act's own gate would have joined both backlogs (CL-262's mechanism). The old census's verdict was vacuous while the gate was untracked, so the rule was checked on the source directly.
+
+**Tests.** `tests/test_cl255_census_reach.py` (new, 40): every axis' plant and twin, both backlogs in both directions, the old census inside the new, the declaration keys, the measured limits pinned, and the history. `tests/test_artifact_records.py` and `tests/test_f66b_scratch_and_sites.py` are unchanged and pass.
+
+**Ratchet.** `UNFOLDED_CL_BASELINE` 52 to 51. Measured on a copy of the vault at HEAD c70e3f5: 271 active, 52 without a disposition, 51 with "255" (max id 275). The live vault reads 52 while another session's uncommitted CL-276 row is on disk.
+
+**LEFTOVERS:**
+- 96 sources the old census never read are now in the backlog, and on the sample 55% can write under the folder — `LIMIT — by design: a backlog of leads that may only shrink, the LEGACY_IN_PLACE contract; L49 names the migration`
+- precision is capped by paths through parameters, object attributes and calls — `LIMIT — measured (research note §3); intraprocedural by choice; a read false lead is silenced by a declaration`
+- a path returned from a function, or a namespace passed as a parameter, is not followed — `LIMIT — measured: 0 instances on the tree; pinned by a test so a change is deliberate`
+- a path spelled to dodge the literal reads elsewhere — `LIMIT — adversarial spelling; the nightly detector still sees the loss`
+- `mc_uu_regime_target.py` and `mc_uu_shuffle.py` keep their hand redirect — `LIMIT — another session's gates; listed and shrink-only, and the move to --record is their owner's`
+- `adaptive_apex/config.py` `write_lock` over the tracked `artifacts/config.lock.json` — `LIMIT — in the backlog; latent (no caller), and the detector reads it the day it runs`
+- write-call text inside string literals is counted (this act declared 19) — `LIMIT — by design: the old census counts them too, and R3 keeps that check unchanged`
+- the commit route does not run this census before a commit lands — `CL-275`
+- the runtime record fence (a PEP 578 hook) is not built — `LIMIT — an estate-wide behaviour change for 124 tolerated writers; owed only if the backlog does not shrink`
+- the precision sample was labelled by the rule's author — `LIMIT — not blind; stated as such`
+
+**Suite.**
+- **Before:** 2026-10-15, the run that ended this session's CL-262/263 hand-off (the shared tree at 6ab08d9 plus peers' working files, the same parallel command): 9,025 collected, 9,004 passed, 13 failed, 8 skipped.
+- **After:** recorded in a dated note under this addendum.
+
+RULINGS: none asked. CL-255 reads "Needs a ruling: no". R-F66-1..4 (addendum 688) and R-F66b-1..5 (707, 715) are untouched; R-F66b-3's "a stdout dump is not a site" stands, which is why redirect gates are a list of their own. Six choices are SELF-RESOLVED under addendum 477 and break-tested by the gate against named alternatives. Under addendum 718 each is **IN FORCE, AWAITING PRESENTATION**, and all six go to Hussain's assistant session in the hand-off report: R-CL255-1 scope, R-CL255-2 unit and verbs, R-CL255-3 argv taint, R-CL255-4 elsewhere, R-CL255-5 redirect list, R-CL255-6 the frozen backlog (research note §2).
+FILES: `adaptive_apex/governance/gate_report.py`, `scripts/mc_cl255_census_reach.py`, `tests/test_cl255_census_reach.py`, `research/R-CL255-census-reach.md`, `artifacts/mc_cl255_census_reach_2026-10-15.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, vault `05-build/open-items.md` (rows L49, CL-255)

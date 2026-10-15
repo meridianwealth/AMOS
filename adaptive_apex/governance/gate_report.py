@@ -524,13 +524,454 @@ def stale_site_declarations(repo: Union[str, os.PathLike] = REPO) -> List[str]:
     cannot wait for a new write that happens to have the same text."""
     out = []
     for gate, sites in sorted(NON_RECORD_SITES.items()):
-        p = pathlib.Path(repo, "scripts", gate)
+        # a bare name is a `scripts/` gate (the old key); a key with a slash is
+        # repo-relative (CL-255's census, which reads every directory)
+        p = pathlib.Path(repo, gate) if "/" in gate else pathlib.Path(repo, "scripts", gate)
         if not p.exists():
             out.append(f"{gate}: the gate is gone")
             continue
-        have = {t for _, t in write_sites(p.read_text(encoding="utf-8", errors="replace"))}
+        src = p.read_text(encoding="utf-8", errors="replace")
+        # CL-255: a declaration may name a site only the widened census sees.
+        have = {t for _, t in write_sites(src)} | {t for _, t in record_sites(src)}
         out.extend(f"{gate}: {t}" for t in sorted(sites) if t not in have)
     return out
+
+
+# ---------------------------------------------------------------------------
+# CL-255 (F66, 2026-10-15): the census's REACH. `in_place_writers` reads only
+# `scripts/mc_*.py` files that name the artifacts folder, by `_WRITES`'s four
+# verbs, so a writer anywhere else, a record path handed in by argv, a
+# `Path.open("w")` or a copy/replace onto a record, and a gate whose record is
+# its stdout redirected by hand all reach a committed record unseen. The old
+# census and its test are left exactly as they are; this one is wider on all
+# three axes and keeps its own backlog. Research note
+# `research/R-CL255-census-reach.md`; gate `scripts/mc_cl255_census_reach.py`.
+# ---------------------------------------------------------------------------
+
+#: Write forms `_WRITES` does not match that can REPLACE a file: a path's own
+#: `open` in a replacing mode, and the destination of a copy, move, replace or
+#: rename. Append mode is the sanctioned route for an append-only folder
+#: (`record_change` reads an append as kept) and exclusive create ("x") cannot
+#: replace, so neither is a site.
+_RECORD_VERBS = __import__("re").compile(
+    r"""\.open\(\s*["'](?:w|wb|w\+|r\+|rb\+)["']|shutil\.(?:copy\w*|move)\(|os\.(?:replace|rename)\(""")
+
+#: A record path written in a source: the artifacts folder followed by a file
+#: name with a record's extension.
+_RECORD_PATH = __import__("re").compile(r"""artifacts[/\\][\w./\\{}%-]*\.(?:json|jsonl|csv|md|txt)\b""")
+_STDOUT_JSON = __import__("re").compile(r"""json\.dump\([^\n]*sys\.stdout|print\(\s*json\.dumps\(""")
+#: An output verb on the docstring line that names the record (fixed before the
+#: gate ran: "record" is not one — "on the record" is prose, not an output).
+_OUTPUT_VERB = __import__("re").compile(r"""\b(?:output|outputs|writes|written|write)\b|>""", __import__("re").I)
+_ROUTED = __import__("re").compile(r"""\b(?:write_record|write_record_set|write_report)\(""")
+
+
+def record_sites(source: str) -> List[tuple]:
+    """(line, stripped text) per line holding a replacing write: `write_sites`,
+    the lines `_RECORD_VERBS` matches, and every replacing write CALL the
+    syntax tree holds (`_write_calls`) - the tree sees an `open(` whose path
+    has its own parentheses, which the line pattern cannot (measured: F70's
+    `--out` write at ad56d74). One per line; `write_sites`' exclusions hold (a
+    match inside a comment; a `json.dump` to a standard stream)."""
+    import io
+    import tokenize
+    comment_at = {}
+    try:
+        for tok in tokenize.generate_tokens(io.StringIO(source).readline):
+            if tok.type == tokenize.COMMENT:
+                comment_at[tok.start[0]] = tok.start[1]
+    except (tokenize.TokenError, IndentationError, SyntaxError):
+        comment_at = {}
+    lines = source.splitlines()
+    out = dict(write_sites(source))
+    for n, line in enumerate(lines, 1):
+        if n in out:
+            continue
+        for m in _RECORD_VERBS.finditer(line):
+            if n in comment_at and m.start() >= comment_at[n]:
+                continue
+            out[n] = line.strip()
+            break
+    calls, quiet = _write_calls(source)
+    for n, v in calls.items():
+        if v != "elsewhere" and n not in out and 0 < n <= len(lines):
+            out[n] = lines[n - 1].strip()
+    for n, v in calls.items():
+        if v == "elsewhere":
+            out.pop(n, None)
+    for n in quiet:
+        if calls.get(n) is None:
+            out.pop(n, None)
+    return sorted(out.items())
+
+
+def argv_path_lines(source: str) -> set:
+    """Lines holding a replacing write call whose PATH argument is built from
+    the command line: `sys.argv`, an attribute of a `parse_args()` result, or
+    a name assigned (anywhere in the module, to a fixpoint) from either. Only
+    the path is read - a namespace value written as DATA (`{"seed": a.seed}`)
+    is not a path. Scope-insensitive, so it over-reaches rather than misses.
+    NOT followed, measured by the gate: a path returned from a function, and a
+    namespace handed to a function as a parameter (research note section 1)."""
+    return {n for n, v in _write_calls(source)[0].items() if v == "argv"}
+
+
+#: Callables and attributes that only BUILD a path from their inputs: a path
+#: made of them and of literals that never name the folder is "elsewhere".
+_PATH_CALLS = frozenset(("Path", "PurePath", "join", "expanduser", "abspath", "dirname", "realpath",
+                         "normpath", "fspath", "str", "home", "resolve", "joinpath", "with_suffix",
+                         "with_name", "absolute", "expandvars", "cwd", "getcwd"))
+_PATH_ATTRS = frozenset(("parent", "parents", "name", "stem", "suffix"))
+
+
+def _write_calls(source: str):
+    """({line: verdict}, quiet) for every replacing write call in the syntax
+    tree - `open(p, mode)` and `p.open(mode)` in a mode with w or +,
+    `p.write_text` / `p.write_bytes`, and the destination of `shutil.copy`,
+    `copy2`, `copyfile`, `move`, `os.replace` and `os.rename`. A verdict is
+    "argv" (the path comes from the command line), "elsewhere" (it resolves,
+    through every assignment to every name in it, to literals and path
+    operations only, none naming the artifacts folder) or "maybe" (anything
+    else - an unresolved or imported name, a parameter, an attribute of an
+    object, any other call). `quiet` holds the lines of a `json.dump` whose
+    stream is a name bound to an `open` that is no site or is "elsewhere": the
+    `open` line speaks for it. Empty when the source does not parse."""
+    import ast
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return {}, set()
+    ns = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Assign) and isinstance(n.value, ast.Call) and \
+                isinstance(n.value.func, ast.Attribute) and \
+                n.value.func.attr in ("parse_args", "parse_known_args"):
+            for t in n.targets:
+                for e in (t.elts if isinstance(t, ast.Tuple) else [t]):
+                    if isinstance(e, ast.Name):
+                        ns.add(e.id)
+    assigned, params, taint_from, path_imports = {}, set(), {}, set()
+
+    def unresolved(target):
+        for e in ast.walk(target):
+            if isinstance(e, ast.Name):
+                assigned.setdefault(e.id, []).append(None)
+
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign)) and n.value is not None:
+            targets = n.targets if isinstance(n, ast.Assign) else [n.target]
+            for t in targets:
+                if isinstance(t, ast.Name):
+                    assigned.setdefault(t.id, []).append(n.value)
+                else:
+                    unresolved(t)
+                for e in ast.walk(t):
+                    # taint over-reaches: `cfg.p = a.out` taints `cfg`
+                    if isinstance(e, ast.Name):
+                        taint_from.setdefault(e.id, []).append(n.value)
+        elif isinstance(n, (ast.For, ast.AsyncFor, ast.comprehension)):
+            unresolved(n.target)
+        elif isinstance(n, ast.NamedExpr):
+            unresolved(n.target)
+        elif isinstance(n, ast.withitem) and n.optional_vars is not None:
+            unresolved(n.optional_vars)
+        elif isinstance(n, (ast.Import, ast.ImportFrom)):
+            for al in n.names:
+                bound = (al.asname or al.name).split(".")[0]
+                # the path modules themselves resolve; any other import does not
+                path_module = (isinstance(n, ast.Import) and al.name.split(".")[0] in ("os", "pathlib")
+                               and al.asname is None) or \
+                    (isinstance(n, ast.ImportFrom) and n.module in ("pathlib", "os", "os.path")
+                     and al.name in ("Path", "PurePath", "path", "join") and al.asname is None)
+                if path_module:
+                    path_imports.add(bound)
+                else:
+                    assigned.setdefault(bound, []).append(None)
+        elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+            for arg in ast.walk(n.args):
+                if isinstance(arg, ast.arg):
+                    params.add(arg.arg)
+        elif isinstance(n, ast.ExceptHandler) and n.name:
+            assigned.setdefault(n.name, []).append(None)
+    tainted = set()
+
+    def dirty(e) -> bool:
+        for x in ast.walk(e):
+            if isinstance(x, ast.Attribute) and isinstance(x.value, ast.Name) and (
+                    x.value.id in ns or (x.value.id == "sys" and x.attr == "argv")):
+                return True
+            if isinstance(x, ast.Name) and x.id in tainted:
+                return True
+        return False
+
+    grew = True
+    while grew:
+        grew = False
+        for name, values in taint_from.items():
+            if name not in tainted and any(dirty(v) for v in values):
+                tainted.add(name)
+                grew = True
+
+    def elsewhere(e, seen=frozenset()) -> bool:
+        if isinstance(e, ast.Constant):
+            return not (isinstance(e.value, str) and "artifacts" in e.value)
+        if isinstance(e, ast.Name):
+            if e.id == "__file__":
+                return True
+            # a path module resolves only where this source imports it as one
+            if e.id in path_imports and e.id not in assigned and e.id not in params:
+                return True
+            if e.id in seen or e.id in params or e.id in ns or e.id not in assigned:
+                return False
+            return all(v is not None and elsewhere(v, seen | {e.id}) for v in assigned[e.id])
+        if isinstance(e, ast.JoinedStr):
+            return all(elsewhere(v, seen) for v in e.values)
+        if isinstance(e, ast.FormattedValue):
+            return elsewhere(e.value, seen)
+        if isinstance(e, ast.BinOp) and isinstance(e.op, (ast.Div, ast.Add, ast.Mod)):
+            return elsewhere(e.left, seen) and elsewhere(e.right, seen)
+        if isinstance(e, ast.Attribute):
+            if e.attr in _PATH_ATTRS or e.attr in _PATH_CALLS or e.attr == "path":
+                return elsewhere(e.value, seen)
+            return False
+        if isinstance(e, ast.Subscript):
+            return elsewhere(e.value, seen) and elsewhere(e.slice, seen)
+        if isinstance(e, ast.Call):
+            f = e.func
+            name = f.attr if isinstance(f, ast.Attribute) else (f.id if isinstance(f, ast.Name) else None)
+            if name not in _PATH_CALLS:
+                return False
+            if isinstance(f, ast.Attribute) and not elsewhere(f.value, seen):
+                return False
+            return all(elsewhere(x, seen) for x in e.args) and \
+                all(elsewhere(k.value, seen) for k in e.keywords)
+        return False
+
+    def mode_of(call, pos):
+        if len(call.args) > pos and isinstance(call.args[pos], ast.Constant):
+            return call.args[pos].value
+        for k in call.keywords:
+            if k.arg == "mode" and isinstance(k.value, ast.Constant):
+                return k.value.value
+        return "r"
+
+    def replacing(mode) -> bool:
+        return isinstance(mode, str) and ("w" in mode or "+" in mode)
+
+    rank = {"elsewhere": 0, "maybe": 1, "argv": 2}
+    out = {}
+    for c in ast.walk(tree):
+        if not isinstance(c, ast.Call):
+            continue
+        f, path = c.func, None
+        if isinstance(f, ast.Name) and f.id == "open" and c.args:
+            if replacing(mode_of(c, 1)):
+                path = c.args[0]
+        elif isinstance(f, ast.Attribute):
+            if f.attr in ("write_text", "write_bytes"):
+                path = f.value
+            elif f.attr == "open" and replacing(mode_of(c, 0)):
+                path = f.value
+            elif f.attr in ("copy", "copy2", "copyfile", "move", "replace", "rename") \
+                    and isinstance(f.value, ast.Name) and f.value.id in ("shutil", "os") and len(c.args) > 1:
+                path = c.args[1]
+        if path is None:
+            continue
+        v = "argv" if dirty(path) else ("elsewhere" if elsewhere(path) else "maybe")
+        if rank[v] > rank.get(out.get(c.lineno), -1):
+            out[c.lineno] = v
+    quiet_streams = set()
+    for n in ast.walk(tree):
+        pairs = []
+        if isinstance(n, ast.withitem) and isinstance(n.optional_vars, ast.Name):
+            pairs.append((n.optional_vars.id, n.context_expr))
+        elif isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
+            pairs.append((n.targets[0].id, n.value))
+        for name, call in pairs:
+            if isinstance(call, ast.Call) and (getattr(call.func, "id", None) == "open"
+                                               or getattr(call.func, "attr", None) == "open"):
+                if out.get(call.lineno) in (None, "elsewhere"):
+                    quiet_streams.add(name)
+    quiet = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "dump" and \
+                len(n.args) > 1 and isinstance(n.args[1], ast.Name) and n.args[1].id in quiet_streams:
+            quiet.add(n.lineno)
+    return out, quiet
+
+
+def _tracked_py(repo) -> List[str]:
+    import subprocess
+    r = subprocess.run(["git", "ls-files", "*.py"], cwd=str(repo), capture_output=True, text=True)
+    if r.returncode != 0:
+        return []
+    return [f for f in r.stdout.split()
+            if not f.startswith(("tests/", "legend/", "legacy/", "artifacts/"))]
+
+
+def _sources(repo, sources):
+    """(repo-relative path, text) pairs: the tracked tree read from disk, or
+    a given mapping (a commit's blobs, a planted world) under the same
+    scope rule."""
+    if sources is not None:
+        for rel in sorted(sources):
+            if not rel.startswith(("tests/", "legend/", "legacy/", "artifacts/")) and rel.endswith(".py"):
+                yield rel, sources[rel]
+        return
+    for rel in _tracked_py(repo):
+        p = pathlib.Path(repo, rel)
+        if p.exists():
+            yield rel, p.read_text(encoding="utf-8", errors="replace")
+
+
+def _declared(rel: str) -> dict:
+    """A file's declarations: under its repo-relative path, and for a
+    `scripts/mc_*.py` gate also under its bare name (the old census's key)."""
+    d = dict(NON_RECORD_SITES.get(rel, {}))
+    name = rel.rsplit("/", 1)[-1]
+    if rel == f"scripts/{name}" and name.startswith("mc_"):
+        d.update(NON_RECORD_SITES.get(name, {}))
+    return d
+
+
+def record_writers(repo: Union[str, os.PathLike] = REPO, sources=None) -> List[str]:
+    """TRACKED non-test sources, anywhere in the repository, with a write site
+    no declaration covers and that can reach a record: every `record_sites`
+    site of a source that names the artifacts folder, and the
+    `argv_path_lines` sites of any other (a path from the command line can be
+    the folder whatever the source says). Repo-relative paths; tracked only,
+    for the reason `in_place_writers` gives (CL-156). Not read: `tests/`,
+    `legend/`, `legacy/`, and sources committed UNDER the artifacts folder,
+    which are records themselves and are never edited (research note §2)."""
+    out = []
+    for rel, s in _sources(repo, sources):
+        declared = _declared(rel)
+        if "artifacts" in s:
+            sites = record_sites(s)
+        else:
+            argv = argv_path_lines(s)
+            if not argv:
+                continue
+            lines = s.splitlines()
+            sites = [(n, lines[n - 1].strip()) for n in sorted(argv)]
+        if any(t not in declared for _, t in sites):
+            out.append(rel)
+    return out
+
+
+def redirect_records(repo: Union[str, os.PathLike] = REPO, sources=None) -> List[str]:
+    """TRACKED sources whose record exists only as their STDOUT redirected
+    into the artifacts folder by hand: a module DOCSTRING line that names a
+    record path under the folder beside an output verb, a JSON dump to
+    stdout, no file written at a site, and nothing called in this module. A shell `>` truncates the file it names
+    (POSIX Shell Command Language §2.7.2), so a re-run with the same redirect
+    replaces the record; no write site exists to declare, which is why this is
+    its own list (R-F66b-3 keeps a stdout dump from being a site)."""
+    out = []
+    for rel, s in _sources(repo, sources):
+        if not (_STDOUT_JSON.search(s) and not _ROUTED.search(s) and not record_sites(s)):
+            continue
+        if any(_RECORD_PATH.search(l) and _OUTPUT_VERB.search(l)
+               for l in _module_doc(s).splitlines()):
+            out.append(rel)
+    return out
+
+
+#: The writers the widened census counts, MEASURED 2026-10-15 on HEAD 65a9f23's
+#: blobs plus this act's own two files by `record_writers` (220 sources: every
+#: `LEGACY_IN_PLACE` gate under its repo path, and 96 the old census never read).
+#: A backlog of LEADS, not of proven rewriters (research note section 3 measured
+#: 12 of 22 sampled new members able to write under the folder). It may only
+#: SHRINK: `tests/test_cl255_census_reach.py` fails on a source that joins it and
+#: on one that has left it.
+LEGACY_RECORD_WRITERS = frozenset((
+    'adaptive_apex/alerts/ask.py', 'adaptive_apex/config.py', 'adaptive_apex/governance/evidence_snapshot.py',
+    'adaptive_apex/governance/gate_report.py', 'adaptive_apex/governance/live_stores.py', 'adaptive_apex/health/backfill.py',
+    'adaptive_apex/health/benchmark.py', 'adaptive_apex/health/checkers/architecture.py', 'adaptive_apex/research/pool_witness.py',
+    'adaptive_apex/run_strategy_tester.py', 'adaptive_apex/runtime/cross_asset_panel.py', 'adaptive_apex/runtime/reconcile.py',
+    'adaptive_apex/scenarios/apex_harness.py', 'adaptive_apex/scenarios/apex_harness_m11.py', 'adaptive_apex/scenarios/gate_artifact.py',
+    'scripts/break_broker_paper_twin.py', 'scripts/break_impact_answer.py', 'scripts/break_invariance_depth.py',
+    'scripts/break_paper_cost_fix.py', 'scripts/break_paper_defects_3_to_13.py', 'scripts/break_t1_paper.py',
+    'scripts/build_breadth_series.py', 'scripts/build_cross_asset_panel.py', 'scripts/counterfactual_cost_rejudge.py',
+    'scripts/daemon_manager.py', 'scripts/derive_cl65_sesoi.py', 'scripts/derive_intraday_spread_profile.py',
+    'scripts/emit_register_rows.py', 'scripts/extract_arch_sections.py', 'scripts/extract_milestone_dependencies.py',
+    'scripts/f23_race_triangle.py', 'scripts/fetch_and_screen_named_instruments.py', 'scripts/fetch_constituent_volume.py',
+    'scripts/fix_blast.py', 'scripts/mc_ai_governance_compare.py', 'scripts/mc_alert_value.py',
+    'scripts/mc_alerts.py', 'scripts/mc_allocator_learning.py', 'scripts/mc_append_only_monitor.py',
+    'scripts/mc_ask_dialogue.py', 'scripts/mc_ask_plants.py', 'scripts/mc_bar_latency_edge.py',
+    'scripts/mc_barclose.py', 'scripts/mc_boundary_owner.py', 'scripts/mc_breadth_rulings.py',
+    'scripts/mc_breadth_target_ratchet.py', 'scripts/mc_bucket_concentration.py', 'scripts/mc_cache_pair_write.py',
+    'scripts/mc_capital_basis.py', 'scripts/mc_capital_formulation_breaktest.py', 'scripts/mc_cell_prediction.py',
+    'scripts/mc_cited_values.py', 'scripts/mc_cl118_rejudge_ids.py', 'scripts/mc_cl123_regime_loops.py',
+    'scripts/mc_cl134_salted_seeds.py', 'scripts/mc_cl136_shuffle_plant.py', 'scripts/mc_cl140_holdout_discipline.py',
+    'scripts/mc_cl163_promotion_judge_check.py', 'scripts/mc_cl167_live_stores.py', 'scripts/mc_cl172_frozen_stop.py',
+    'scripts/mc_cl172_retire_option.py', 'scripts/mc_cl196_ledger_raises.py', 'scripts/mc_cl199_forward_stopout.py',
+    'scripts/mc_cl230_kill_switch_missing_file.py', 'scripts/mc_cl251_switch_observers.py', 'scripts/mc_cl30_martingale_shape.py',
+    'scripts/mc_cl39_data_gate_breaktest.py', 'scripts/mc_cl40_attribution_breaktest.py', 'scripts/mc_cl41_required_depth.py',
+    'scripts/mc_cl41_tiered_park.py', 'scripts/mc_cl65_sesoi_v2.py', 'scripts/mc_cl88_pool_witness.py',
+    'scripts/mc_closure_chain.py', 'scripts/mc_cluster_intake.py', 'scripts/mc_cluster_status.py',
+    'scripts/mc_commit_route.py', 'scripts/mc_component_grade.py', 'scripts/mc_component_vetting.py',
+    'scripts/mc_connectivity.py', 'scripts/mc_cost_by_instrument_and_size.py', 'scripts/mc_cost_corrections.py',
+    'scripts/mc_cost_wiring_proposal.py', 'scripts/mc_data_requirement_key.py', 'scripts/mc_data_thresholds.py',
+    'scripts/mc_decay_pooled.py', 'scripts/mc_decay_predictors.py', 'scripts/mc_diagnosability.py',
+    'scripts/mc_discrimination.py', 'scripts/mc_door_record.py', 'scripts/mc_drill_compliance.py',
+    'scripts/mc_edge_hunt.py', 'scripts/mc_edge_hunting.py', 'scripts/mc_edge_screen.py',
+    'scripts/mc_edge_screen_shapes.py', 'scripts/mc_edge_screen_shapes3.py', 'scripts/mc_effective_n_floor.py',
+    'scripts/mc_exception_handling.py', 'scripts/mc_f02_gates.py', 'scripts/mc_f04_rulings.py',
+    'scripts/mc_f06_trial_slots.py', 'scripts/mc_f10_rulings.py', 'scripts/mc_f11_regime_modules.py',
+    'scripts/mc_f18_statistical_policy.py', 'scripts/mc_f21_governance_tooling.py', 'scripts/mc_f22_harness_hygiene.py',
+    'scripts/mc_f23_testing_engine.py', 'scripts/mc_f25_cited_rulings.py', 'scripts/mc_f28_live_path.py',
+    'scripts/mc_f30_lens_reach.py', 'scripts/mc_f33_cross_asset_panel.py', 'scripts/mc_f40_cross_asset_scales.py',
+    'scripts/mc_f41_struck_heading_parse.py', 'scripts/mc_f44_merged_correction.py', 'scripts/mc_f45_citation_paths.py',
+    'scripts/mc_f46_register_shape.py', 'scripts/mc_f48_cited_evidence.py', 'scripts/mc_f49_windowed_rho.py',
+    'scripts/mc_f51_register_order_eol.py', 'scripts/mc_f52_executor_writes.py', 'scripts/mc_f53_milestone_score.py',
+    'scripts/mc_f54_opportunity_stage.py', 'scripts/mc_f55_order_admission.py', 'scripts/mc_f56_done_credit.py',
+    'scripts/mc_f58_live_stores.py', 'scripts/mc_f58_ratified_followups.py', 'scripts/mc_f59_regime_proposals.py',
+    'scripts/mc_f60_regime_window.py', 'scripts/mc_f63_execution_delay.py', 'scripts/mc_f77_breadth_schedule.py',
+    'scripts/mc_family_collinearity.py', 'scripts/mc_fault_fix_loop.py', 'scripts/mc_fault_to_fix_loop.py',
+    'scripts/mc_fit_arms.py', 'scripts/mc_fix_loop_detector.py', 'scripts/mc_forgets_correctly.py',
+    'scripts/mc_forward_exposure.py', 'scripts/mc_gap_escalation.py', 'scripts/mc_gate_power_ceiling.py',
+    'scripts/mc_governance_balance.py', 'scripts/mc_governance_interval.py', 'scripts/mc_hunt_by_shape.py',
+    'scripts/mc_joint_signal_replay.py', 'scripts/mc_joint_signal_replay_v2.py', 'scripts/mc_judge_fill_cost_configs.py',
+    'scripts/mc_judgement_audit.py', 'scripts/mc_live_edge_monitor.py', 'scripts/mc_optimal_loss_tolerance.py',
+    'scripts/mc_order_races.py', 'scripts/mc_per_strategy_limits.py', 'scripts/mc_pilot_trade_unit.py',
+    'scripts/mc_pit_replay.py', 'scripts/mc_portfolio_risk_thresholds.py', 'scripts/mc_position_sync.py',
+    'scripts/mc_prior_ratchet.py', 'scripts/mc_prior_update.py', 'scripts/mc_question_proof.py',
+    'scripts/mc_reading_breaks.py', 'scripts/mc_reading_breaks2.py', 'scripts/mc_regime_lag_statistic.py',
+    'scripts/mc_register_row_shape.py', 'scripts/mc_roll_identification.py', 'scripts/mc_rulings_queue.py',
+    'scripts/mc_screen_core.py', 'scripts/mc_sharpe_serial.py', 'scripts/mc_sign_aware_flip.py',
+    'scripts/mc_size_by_evidence.py', 'scripts/mc_spawn_provenance.py', 'scripts/mc_splice_seam_repair.py',
+    'scripts/mc_strategy_risk_fit.py', 'scripts/mc_throttle_reliability.py', 'scripts/mc_uu_cue.py',
+    'scripts/mc_uu_finder.py', 'scripts/mc_uu_none_path.py', 'scripts/mc_uu_none_path_real.py',
+    'scripts/mc_wave_claims.py', 'scripts/measure_barclose.py', 'scripts/measure_boundary_sites.py',
+    'scripts/measure_cache_write.py', 'scripts/measure_creation_funnel_by_gate.py', 'scripts/measure_door_record.py',
+    'scripts/measure_execution_delay.py', 'scripts/measure_f01_permutation_null.py', 'scripts/measure_f01_validators.py',
+    'scripts/measure_f48_cited_evidence_history.py', 'scripts/measure_loop_main_stages.py', 'scripts/measure_pilot_trade_unit.py',
+    'scripts/measure_pit_replay.py', 'scripts/measure_register_row_shape.py', 'scripts/measure_screen_core.py',
+    'scripts/measure_spawn_provenance.py', 'scripts/plant_buckets.py', 'scripts/plant_strategies.py',
+    'scripts/prove_door_record_live.py', 'scripts/purge_baseline_nonobservations.py', 'scripts/rebase_alive_baselines_to_spacing.py',
+    'scripts/rebuild_breadth_pit.py', 'scripts/run_module_selftest.py', 'scripts/run_presample_rejudge.py',
+    'scripts/supersede_duplicate_orders.py', 'tools/data_acts.py', 'tools/data_gaps.py',
+    'tools/fold_pending/F08_apply_fold.py', 'tools/fold_pending/F08_cl254_cl269_fold.py', 'tools/fold_pending/F08_ratified_limits_L64.py',
+    'tools/fold_pending/F46_apply_fold.py', 'tools/fold_pending/F53_apply_fold.py', 'tools/fold_pending/L02_apply_fold.py',
+    'tools/fold_pending/L03_apply_fold.py', 'tools/fold_pending/L04_apply_fold.py', 'tools/fold_pending/L05_apply_fold.py',
+    'tools/fold_pending/L06_apply_fold.py', 'tools/fold_pending/L07_apply_fold.py', 'tools/fold_pending/L08_apply_fold.py',
+    'tools/fold_pending/L19_apply_fold.py', 'tools/fold_pending/L29_apply_fold.py', 'tools/fold_pending/L31_apply_fold.py',
+    'tools/fold_pending/L34_apply_fold.py', 'tools/r24_run_gates.py', 'tools/register_order.py',
+    'tools/sectiongraph.py',
+))
+#: The redirect-only gates, MEASURED the same way (2); same rule.
+LEGACY_REDIRECT_RECORDS = frozenset((
+    'scripts/mc_uu_regime_target.py', 'scripts/mc_uu_shuffle.py',
+))
+
+
+def _module_doc(source: str) -> str:
+    import ast
+    try:
+        return ast.get_docstring(ast.parse(source)) or ""
+    except SyntaxError:
+        return ""
 
 
 #: The gates that still write in place, MEASURED 2026-10-12 by `in_place_writers`
@@ -791,6 +1232,46 @@ NON_RECORD_SITES = {
             "a world's ledger written into the mkdtemp tmp of run_l1, never the repo ledger or the artifacts folder",
         '(snap / "MILESTONE_LEDGER.md").write_text(text, encoding="utf-8")':
             'a snapshot of the ledger under the mkdtemp tmp (tmp/l3), never the repo ledger or the artifacts folder',
+    },
+    'mc_cl255_census_reach.py': {
+        'Plants: a writer in tools/ or adaptive_apex/; Path.open("w"); shutil.copy and':
+            "the module docstring's prose naming the write forms the gate plants, never executed",
+        'f\'import json\\nOUT = "{rec}"\\nwith open(OUT, "w") as {fh}:\\n    json.dump({{}}, {fh})\\n\')':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        'w["P_mc_names"] = (mcname, f\'import json\\nopen("{rec}", "w").write("x")\\n\')':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        'f\'from pathlib import Path\\nwith Path("{rec}").open("w") as {fh}:\\n    {fh}.write("x")\\n\')':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        "f'    json.dump({{}}, {fh})\\n')":
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        'f\'({var.upper()} / "r.json").write_text("x", encoding="utf-8")\\n\')':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        'r.choice([f\'open({ns}.{opt}, "w").write("x")\\n\',':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        'f\'from pathlib import Path\\nPath({ns}.{opt}).write_text("x")\\n\']))':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        'f\'{var}.write_text("x", encoding="utf-8")\\n\')':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        'f\'import json, sys\\njson.dump({{}}, open(sys.argv[{1 + r.randrange(2)}], "w"))\\n\')':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        'f\'class C: pass\\ncfg = C()\\ncfg.p = {ns}.{opt}\\nopen(cfg.p, "w").write("x")\\n\')':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        'f\'import argparse\\ndef run(o):\\n    open(o.{opt}, "w").write("x")\\n\'':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        'f\'import json\\njson.dump({{"seed": {ns}.seed}}, open("data/{_name(r)}.json", "w"))\\n\')':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        'f\'{ns} = ap.parse_args()\\njson.dump({{}}, open("data/{_name(r)}.json", "w"))\\n\')':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        "f'    import json\\n    json.dump({{}}, {fh})\\n'":
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        'f\'VAULT.write_bytes(b"x")\\n\')':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        'w["T_declared"] = (dpath, f\'open("{rec}", "w").write("x")\\n\')':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        'w["T_tests"] = (f"tests/test_{_name(r)}.py", f\'open("{rec}", "w").write("x")\\n\')':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
+        'w["T_comment"] = (f"{top}/{_name(r)}.py", f\'# was: open("{rec}", "w") - struck\\nx = 1\\n\')':
+            "a string literal: a planted source the gate's world() generates and the census reads, never executed",
     },
 }
 

@@ -1234,6 +1234,10 @@ CL_DISPOSITION: dict = {
     # NON_RECORD_SITES; the gate's HEAD plant pinned to the pre-fold commit.
     "262": "CR-ARTIFACT-RECORDS",
     "263": "CR-ARTIFACT-RECORDS",
+    # CL-255 (2026-10-15, F66's last row): the census reaches every directory,
+    # the replacing forms the line patterns miss, argv record paths and
+    # redirect-only gates (`gate_report.record_writers` / `redirect_records`).
+    "255": "CR-ARTIFACT-RECORDS",
     # F58 TRACKED-LIVE-STORES (2026-10-12, session a1, addendum 687): the
     # ruled act — 151 live stores under data/ left git at their paths, D/E
     # history on evidence/live-stores; the residual guard refuses a loop
@@ -1348,9 +1352,15 @@ CL_DISPOSITION: dict = {
     # F68 second fold (2026-10-14, session prod-7a, addendum 709). CL-225 -
     # (c)'s record carries a two-sided fidelity reading at the all-in and
     # the uncertain level, never deciding (`testing/containment.
-    # fidelity_block`, R-CL225-1 provisional). CL-258, logged by this fold,
+    # fidelity_block`, R-CL225-1 RATIFIED 722). CL-258, logged by this fold,
     # stays OPEN in F68.
     "225": "CR-FORWARD-COST-BASIS",
+    # F68 third fold (2026-10-15, session prod-7a, addendum 740). CL-258 -
+    # the fidelity reading has its readers: `containment.fidelity_digest`,
+    # the nightly COST FIDELITY line and `rules.cost_fidelity`, which pages
+    # only a decisive VENUE reading (R-CL258-1, in force, awaiting
+    # presentation). CL-276, logged by this fold, stays OPEN in F68.
+    "258": "CR-FORWARD-COST-BASIS",
     # F69 GHOST-MATCH-UNANCHORED (2026-10-13, session -86): the daemon
     # manager's ghost walker names a process a loop only when the file the
     # interpreter executes IS that loop's script under ROOT, in its standing

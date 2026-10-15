@@ -678,7 +678,12 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: 266 active, 53 without a disposition under HEAD's CL_DISPOSITION, 51 with "265" and "270".
 #: ~~UNFOLDED_CL_BASELINE = 51   # LOWERED 2026-10-15 by addendum 731 (-2: CL-265, CL-270 built as ruled), measured on HEAD+mine~~
 #: ~~UNFOLDED_CL_BASELINE = 50~~   # LOWERED 2026-10-15 by CL-266's fix (-1, addendum 730, onto L62), measured on HEAD+mine
-UNFOLDED_CL_BASELINE = 52   # RAISED 2026-10-15 by the F70 follow-up (+4 logged, CL-271..274; -2 folded, CL-261 and CL-271, onto L58), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 52   # RAISED 2026-10-15 by the F70 follow-up (+4 logged, CL-271..274; -2 folded, CL-261 and CL-271, onto L58), measured on HEAD+mine~~
+#: LOWERED 2026-10-15 by F66's last row (session prod-8a): CL-255 folded onto L49
+#: CR-ARTIFACT-RECORDS (-1). MEASURED with `build_index()` and this file's `_cl`
+#: filter, twice, identical, on a copy of the vault at HEAD c70e3f5: 271 active,
+#: 52 without a disposition under HEAD's CL_DISPOSITION, 51 with "255" (max id 275).
+UNFOLDED_CL_BASELINE = 51   # LOWERED 2026-10-15 by F66 (-1: CL-255 folded onto L49), measured on HEAD+mine
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1358,6 +1363,7 @@ FOLDED_CL_IDS = frozenset({
     "209",    # L54 CR-FORWARD-COST-BASIS — the budget floor from the registry at each size, not a flat-fee table (F68)
     "210",    # L54 CR-FORWARD-COST-BASIS — T-R14's threshold named break-even, never SESOI (F68)
     "225",    # L54 CR-FORWARD-COST-BASIS — (c) reads its lower side and the uncertain level beside the flat, never deciding (F68 second fold, addendum 709)
+    "258",    # L54 CR-FORWARD-COST-BASIS — the fidelity reading has readers; only a decisive venue reading pages (F68 third fold, addendum 740)
     "211",    # L55 CR-GHOST-IDENTITY — a process is a loop only when the file the interpreter executes is that loop's script under ROOT, re-checked at the kill (F69)
     "49",     # L56 CR-LOOP-RECORD — the judged row carries its performance profile, recorded and selecting nothing (F09)
     "69",     # L56 CR-LOOP-RECORD — every progress row and log line says WHEN and WHICH; the judge is journaled write-ahead (F09)
@@ -1406,6 +1412,7 @@ FOLDED_CL_IDS = frozenset({
     "253",    # L52 CR-LIVE-STORES - the dated universe snapshots class E under one family ignore pattern (ruled 734, addendum 736)
     "262",    # L49 CR-ARTIFACT-RECORDS - the fold's own new gate declared, the backlog test GREEN (F66 ratification, 2026-10-15)
     "263",    # L49 CR-ARTIFACT-RECORDS - the gate's HEAD plant pinned to the pre-fold commit (F66 ratification, 2026-10-15)
+    "255",    # L49 CR-ARTIFACT-RECORDS - the census reaches every directory, argv paths and redirect gates (F66 last row, 2026-10-15)
     "254",    # L57 CR-SHAPE-MAP - the theme cap 2 -> 8, RULED by Hussain (addendum 723), built (addendum 725)
     "269",    # L64 CR-CROSS-RULE-AND-PUBLISHED - earlier looks by effective breadth (built addendum 720; logged and FIXED, addendum 725)
     "267",    # L63 CR-KILL-SWITCH-READING — a UTF-8 BOM is decoded before parsing (F73, addendum 727)
