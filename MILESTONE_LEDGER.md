@@ -83986,3 +83986,31 @@ RULINGS: none taken and none self-resolved. Applied: addendum 715 (R-F77-1, -3, 
 FILES: `tools/breadth.py` (two comments); `adaptive_apex/health/breadth_schedule.py` (the docstring; `judge`'s INTERIM clause); `tests/test_f77_breadth_schedule.py` (one new function, 16 → 17); `research/R-F77-breadth-record-schedule.md` (the Readings header struck, a dated note); `artifacts/breaktest_rf77_2_2026-10-15/` (new: prereg, deviation, script, results, verdict, `repcut/`, MANIFEST.sha256); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-266's class and cluster entry, written by the fault door); vault `05-build/open-items.md` (L65's leftover cell, CL-266's row); `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note under addendum 726, 2026-10-15, same day — CL-266's options measured, and a recommendation for Hussain (asked by session prod-35; presented through it, addendum 718).* Evidence: `artifacts/breaktest_rf77_2_2026-10-15/cl266/` (`RESULT.md`, two pre-registrations written before their runs, one deviation, `MANIFEST.sha256`). Planted worlds only (F13's own `clustered` world), 3 seeds, 40 reps, 100 draws; **real reference streams were not used**. **Round 1** scored six readings of never-fall against F13's own acts plus this fault's: S0 (the status quo cut 0.50), S1 (the raw rank), S2 and S3 (the cut moved to 0.70 and to 0.30), S4 (a soft mean over cuts 0.30-0.70) and S5 (FALL only when S0 and S1 both fall). Only S5 passed. S0 read FALL on 72-85% of bridging additions, and its step was 0.75. S1 read FALL on every prune to cluster heads. Moving the cut only moved the step (0.49-0.52), or at 0.30 blinded the rank entirely. S4 missed by 0.012. **An attack on S5 written after that run** swapped the lost source for two or three rho-0.7 copies: S5 read FALL on 0%, S0 on 100%. **Round 2** was pre-registered and scored S6 (one partition, clustered on the union of both memberships). It FAILED: additions read FALL on 12-25%, and the paired delta still jumped 0.70. So by the rule fixed beforehand, **no statistic change is recommended and S0 stays.** **Recommended instead, post-hoc and Hussain's to rule: an addition-only membership act is never a never-fall FALL**, with its raw delta still recorded. On every other act it is S0 unchanged. Its own attack (bridge, then drop the merged source) reads exactly as S0 does on that second act, at 0-25% FALL against 100% with no bridge: that is R-F13-2's own property and is named, not fixed. The other remaining limit is a MIXED act (add a bridge and drop something), which still reads by S0. Nothing in the code changed.
+
+## Addendum 728 — CL-265 and CL-270 RULED by Hussain: a lost or unreadable ask rung is rebuilt by replaying the ratchet from its two ledgers and reads COMMANDS while either ledger is below its high-water mark until the owner restores or accepts; a plant-caused stand-down lifts by itself after a clean 28-day plant window; prod-07 builds both (2026-10-15)
+
+**Ruled (Hussain, in session with his assistant session prod-35, verbatim):** *"yes"*, said in answer to *"Do you accept both?"*, prod-35's presentation of CL-265 and CL-270 with prod-07's joint recommendation.
+
+**CL-265 — the ask rung fails OPEN when missing or unreadable.** Ruled: candidate F.
+- A lost or unreadable `data/alerts/ask_rung.json` is rebuilt by replaying the ratchet's own `compute_rung` over the recorded sweeps.
+- The rung reads COMMANDS while either the asks ledger or the plants ledger holds fewer rows than the most it was ever seen to hold, until the owner restores or accepts. This is the never-lowered floor design of `adaptive_apex/governance/store_floor.py`.
+- prod-07's first recommendation (an unreadable file reads COMMANDS, a missing one re-derives from the ledgers, initial ASK only when both are empty) was REFUTED by its break test: it was wrongly open in 1,071 of 2,121 deletion runs.
+
+**CL-270 — the tier can never re-open once stood down.** At COMMANDS every ask is refused, so the ratings re-earning needs cannot arise. The live tier has stood at COMMANDS since 2026-10-12. Ruled: P2. A stand-down caused by plants lifts by itself after a clean 28-day plant window, with no owner act. F's floor is lifted by the owner's accept.
+
+**Break test** (prod-07; `artifacts/breaktest_cl265_cl270_2026-10-15/`, read `report.md` first; `prereg.md` hashed before any run; fresh seeds; the real `compute_rung`).
+- F: 0 wrongly-open hours in every deletion and torn-file case, and 1.3 h in 5 of 2,400 git-rewind runs, against 549 h for today's fail-open reading.
+- P2 alone was admissible in 12 of 12 cells: relapse 0, a re-open median of 28 to 35 days after a false stand-down, and 0 owner acts.
+- An owner re-arm passed 6 of 12. It relapses when the owner wrongly re-arms a bad tier, and a bare re-arm is undone at the next sweep, so one false stand-down becomes a chain of about 19 reviews.
+- Rated probation passed 0 of 12.
+
+**Prices, stated with the ruling.**
+- A history lost while the tier is open stays closed until the owner acts, about 2 acts a year at the model's loss rate.
+- A torn last ledger line trips the floor for about 17 h.
+- A stand-down caused by RATINGS (not plants) still does not lift under P2. None can happen today, because the record holds 0 ratings. A route for it, an owner re-arm that restarts the window, is not break-tested and would return to him.
+- Every world parameter is a scenario value: the live record is 5 sweeps, 1 GREEN and 0 ratings.
+
+**The act.** prod-07 builds both, with plants and twins and a suite run, and marks CL-265 and CL-270 FIXED.
+
+RULINGS: two ruled by Hussain 2026-10-15, verbatim above (CL-265 candidate F; CL-270 P2); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
