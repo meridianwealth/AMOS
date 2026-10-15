@@ -79,3 +79,11 @@ ADD-548; stale cells for CL-22, CL-34, CL-97, CL-62 and CL-72.
 R-CL240-1 not-judged note), prod-8a (R-F66b ratification record), prod-18 (R-CL243-2 restatement, CL-261),
 prod-49 (R-F08-2's two limits, CL-254 re-measure), prod-e0 (R-CL251-1 tier condition, R-CL230-3 alert;
 BOM and transient-read faults to log and present), prod-f7 (R-F77-3/4 restatement, the REP_CUT_RHO fault).
+
+## 2026-10-15 — the fixed name
+
+Hussain, in session: "yes set the fixed name". From 2026-10-16 the assistant is started as
+`claude -n amos-assistant`. **Its first act is to run ListAgents and check that peers see it by that name.**
+`-n` is documented only as a display name, and whether it carries into cross-session addressing has not been
+verified. If it does not carry, announce yourself to every session by SendMessage, and append a dated note
+here and in CLAUDE.md saying so.

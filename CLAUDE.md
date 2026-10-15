@@ -1102,3 +1102,14 @@ Hussain, ledger addendum 718):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **I self-resolved a provisional ruling — who do I tell, and do I keep building on it?** | ledger addendum 718, verbatim. Hussain has ONE assistant session (on 2026-10-15, adaptive-apex-oneclick-prod-35); send it every provisional with its recommendation and break-test, by SendMessage, never only as a ledger line. A provisional that has been researched AND break-tested stands as built and your row is DONE — it reads IN FORCE, AWAITING PRESENTATION, never RATIFIED, until he accepts it. A rebuild is raised only when he rules AGAINST the recommendation. An un-break-tested provisional is break-tested first; the blank-bracket HALT and the HALT classes are unchanged |
+
+*Dated correction, 2026-10-15, same day (Hussain, in session: "yes set the
+fixed name"):* the pointer above names the assistant as "on 2026-10-15,
+adaptive-apex-oneclick-prod-35". That was true for one day only, because
+session names are generated at each start. **From 2026-10-16 the assistant
+session is started as `claude -n amos-assistant`, and engineering sessions
+address it as amos-assistant.** If ListAgents shows no session by that name,
+message the session that announced itself as the assistant. If none has,
+record the provisional in your addendum as usual and say so in it. A new
+assistant starts from ledger addendum 718 and
+`research/R-ASSISTANT-PRESENTATION-LIST.md`.
