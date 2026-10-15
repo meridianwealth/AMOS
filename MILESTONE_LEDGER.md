@@ -84168,3 +84168,31 @@ FILES: `adaptive_apex/alerts/ask.py`; `scripts/loop_alerts.py` (`run_plant_sweep
 
 RULINGS: R-CL243-2 RATIFIED (addendum 715) and R-CL243-1 RATIFIED (addendum 722), restated, nothing new asked of them. Self-resolved here and IN FORCE, AWAITING PRESENTATION (addendum 718's route; sent to prod-35 with recommendation, verdict and evidence): R-CL261-1 (a witness moving with the series by the split's size holds a young record and never decides it) and R-F70-5 (a stale repeat or a closed round trip of an applied split's size is deleted; `MISPLACED_SESSIONS` 2, `MISPLACED_TOL` 0.5). CL-273 needs Hussain.
 FILES: `adaptive_apex/series/split_adjust.py`; `scripts/mc_f70_data_acts.py` (S7 by date, S8, S9, three plants); `tests/test_cl243_split_window.py`; `research/R-CL243-split-witness-window.md` (§5 struck and restated, §6, §7); `research/R-F70-data-gap-acts.md` (§5); `artifacts/f70_followup_2026-10-15/` (preregistration.md; gate, gate_design2, gate_design3; census, census_design2, census_design3); `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "261", "271", the CL-243 comment), `adaptive_apex/health/benchmark.py` (`FAULT_CLASS` CL-271..274), `tools/fold_clusters.py` (F70's rows), `tests/test_one_register.py` (`FOLDED_CL_IDS`, `UNFOLDED_CL_BASELINE`) - all four HEAD-plus-mine blobs; vault `05-build/open-items.md` (CL-271..274, CL-243 and CL-261 Status cells, L58's note); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 733 — the HAND-OFF, ruled by Hussain: every build ends with ONE report to his assistant session naming every ruling, provisional and open row, and a build is not done until that report is sent and the cluster board shows it done; written into `FIX_DRILL.md` and `CLAUDE.md` (2026-10-15)
+
+**Ruled (Hussain, in session with his assistant session prod-35, verbatim):** *"i think the porblem here is not with you reporting. its the session not communicating to you about a open ruling or row. can we attack the root and make it a part of each build order that gets handed to each session to pass a message if there is a provisional ruling or a decision of any sort that needs hussains attention for it to get handed to amos-assistant."*
+
+**What prompted it, stated accurately.** F70 (prod-18) landed with three open rows, one of them his ruling (CL-273), and two new provisionals. F70 did report them by message. The relay to him was late: the assistant session reported the shared-file refresh first. So the instruction answers two failures:
+- the drill had no required report shape, so a session could omit an open row or a ruling;
+- the assistant had no rule to relay first.
+
+Both are now written.
+
+**The rule** (`FIX_DRILL.md`, dated addition 2026-10-15, HAND-OFF):
+1. The last step of every build is ONE report to amos-assistant by SendMessage, in the same turn as the commit.
+2. The report has five sections, each written `none` when empty: LANDED; FOR HUSSAIN — RULINGS (every decision of any sort, with options, recommendation, break-test verdict and evidence); FOR HUSSAIN — PROVISIONALS; STILL OPEN IN THIS CLUSTER; and SUITE.
+3. DONE means all of these hold:
+   - every assigned row is folded;
+   - `tools/fold_clusters.py --status` shows the cluster DONE, or names only the rows the report lists;
+   - the cluster's own tests pass at HEAD;
+   - the report has been sent.
+   A fault the build discovers goes to its own cluster unless the LEFTOVERS rule allows a fix in the build.
+4. The assistant relays every FOR HUSSAIN item the same turn it arrives, before other work.
+
+`CLAUDE.md` carries a dated pointer to it. The assistant's own copy is `research/R-ASSISTANT-PRESENTATION-LIST.md`.
+
+**What is NOT built, stated.** Nothing enforces the report. It is a drill step, read by sessions from `FIX_DRILL.md` and `CLAUDE.md` and repeated in every assignment message. A commit-time check that refuses a fold commit whose session has sent no report is possible, but it was not asked for and is not built.
+
+RULINGS: one ruled by Hussain 2026-10-15, verbatim above (the hand-off report and the done definition); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum); `FIX_DRILL.md` (one dated addition, appended); `CLAUDE.md` (one dated addition, appended).

@@ -98,3 +98,48 @@ written; register rows I60 and I61 carry them. Until then a session applies
 1–3 by hand, and the addendum's LEFTOVERS block is the record. **The known
 gap:** a `LIMIT` tag is checked for a reason, never for its truth; the line
 stays in the report Hussain reads.
+
+*Dated addition, 2026-10-15 (Hussain in session: "can we attack the root and
+make it a part of each build order that gets handed to each session to pass a
+message if there is a provisional ruling or a decision of any sort that needs
+hussains attention for it to get handed to amos-assistant"; ledger addenda 718
+and 733).* **HAND-OFF — the last step of every build, before the session
+reports done.** It applies to every cluster, row or follow-up handed to a
+session, by anyone.
+
+1. **Send ONE report to Hussain's assistant session** (`amos-assistant` from
+   2026-10-16; on 2026-10-15 `adaptive-apex-oneclick-prod-35`) by
+   SendMessage. It goes in the same turn as the commit, never later, and never
+   only as a ledger line. A session that cannot reach the assistant says so in
+   its addendum's RULINGS line.
+2. **The report has exactly these sections.** Each says `none` when it is
+   empty, so that an empty section is a statement and not an omission:
+   - **LANDED** — the repo commit, the vault commit, the addendum, and the
+     claim released.
+   - **FOR HUSSAIN — RULINGS:** every decision of any sort that needs him.
+     That covers a fault row with "Needs a ruling" YES, a raised question, a
+     blank bracket, and anything in a HALT class. Each item carries its id, a
+     plain-terms line, the options, the recommendation, the break-test
+     verdict and the evidence path. A recommendation that has not been
+     break-tested is marked so, and the assistant will send it back to be
+     tested before presenting it.
+   - **FOR HUSSAIN — PROVISIONALS:** every self-resolved provisional, in the
+     same form. Under addendum 718 it stands as built: IN FORCE, AWAITING
+     PRESENTATION.
+   - **STILL OPEN IN THIS CLUSTER:** every row of the assigned cluster that
+     is not folded, with its tag (`RULING CL-n`, `CL-n`, `LIMIT`), and every
+     new fault row logged.
+   - **SUITE** — before and after, collected / passed / failed / skipped,
+     with any new failure named.
+3. **DONE means all of these hold:**
+   - every row the session was assigned is folded;
+   - `tools/fold_clusters.py --status` shows the cluster DONE, or names only
+     the rows the report lists as ruling-blocked or newly logged;
+   - the cluster's own tests pass at HEAD;
+   - the report has been sent.
+
+   A fault the build DISCOVERS is logged to its own cluster. Do not hold the
+   assigned cluster open to fix it, unless the LEFTOVERS rule above allows it.
+4. **The assistant relays every FOR HUSSAIN item to him the same turn it
+   arrives**, before any other work. It records each answer in the ledger
+   verbatim, then relays the ruling back to the building session.

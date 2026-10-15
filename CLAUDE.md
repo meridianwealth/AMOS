@@ -1130,3 +1130,10 @@ through, so a PowerShell re-arm works. Since CL-268 the LIVE loop reads
 `KillSwitch.check_settled`: a CORRUPTED or MISSING reading is re-read once
 after about 0.3 s before it halts, while a written `false` halts at once. Both
 were ruled by Hussain ("accept").
+
+*Dated addition, 2026-10-15, same day (Hussain in session; ledger addendum
+733):* **every build hands off to the assistant.** The last step of every
+build is `FIX_DRILL.md`'s 2026-10-15 HAND-OFF: one report to amos-assistant
+with LANDED, FOR HUSSAIN — RULINGS, FOR HUSSAIN — PROVISIONALS, STILL OPEN IN
+THIS CLUSTER and SUITE, each `none` when empty. A build is not done until that
+report is sent and the cluster board shows it done.
