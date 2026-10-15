@@ -83467,3 +83467,47 @@ Updating both, and the comments in `config/system.yaml` and `adaptive_apex/runti
 
 RULINGS: one ruled by Hussain 2026-10-15, verbatim above (L26 (a), ADD-672.L26.a; R-ECON-2 amended); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 717 — the RELEASE MODEL ruled by Hussain as CL-244's fix: the loops run a frozen, non-git release of a tested commit, released weekly plus urgent fixes; a release restarts a strategy's evaluation window only where a replay shows its decisions change; a GBP 10 Kraken probe round trip runs weekly on the release; adoption is CONDITIONAL on the per-loop path inventory confirming the copy works (2026-10-15)
+
+**Ruled (Hussain, in session, verbatim):** *"accepted"*, said in answer to session prod-35's presentation of item 3, "running the newest code live while it's being improved". Its recommendation read: *"accept rulings 1 to 4, with the release model adopted on condition that the inventory confirms it"*. The four rulings as put, verbatim:
+
+> 1. **Adopt the release model,** built as CL-244's fix: a non-git export of a tested commit, with a link to the same `data/` folder and a version stamp file. Releasing requires no new test failures since the last release, each changed module's simulation gate passing, and a replay of recent days showing which decisions change. Every record row carries the release id.
+> 2. **Cadence:** weekly, plus urgent fixes in between.
+> 3. **Evaluation windows:** a release restarts a strategy's evaluation window only if the replay shows the new code changes that strategy's decisions. Otherwise the window carries on, and the release id is recorded on its rows.
+> 4. **Small test trades:** a GBP 10 Kraken round trip once a week on the release code, exercising orders, fees, matching our books to the venue's, and the kill switch; about GBP 0.16 a time at 80 bps a side. "A probe trade is not Stage-2 capital deployment"; strategy capital stays at zero.
+
+**What it rests on (research by prod-35, 2026-10-14, measured on the estate and read against ARCH-06, not prototyped).**
+- Today every loop in `scripts/daemon_manager.py`'s `LOOPS` runs from the working tree with `cwd=ROOT`. `_source_fingerprint` includes uncommitted edits, so a save restarts a loop within 5 minutes. No record keeps the code that ran (CL-244).
+- That fails ARCH-06 §39 (*"The active implementation must be reproducible from a clean release manifest"*).
+- A shadow copy of the newest code was put second: it doubles vendor calls and adds a writer to the shared stores.
+- Real money for strategies is barred: program stage 0, no gates passed, §44 R-001 capital zero, and G6 *"CAPITAL SCALE DOES NOT SHORTEN THE WINDOW"*.
+
+The design constraints measured:
+- 694 repo-relative `data/` path literals and no data-root setting, so the release links the same `data/`.
+- 458 tracked files under `data/`, so the release is an export, never a checkout through the link (CL-167's hazard).
+- 8 `git rev-parse HEAD` code-hash sites, so the export needs a version stamp.
+- 21 modules reach `artifacts/`; loops also reach `MILESTONE_LEDGER.md` and `config/`.
+- The health checker, the watcher and the run-room bridge must grade the release, not the tree.
+- The release gate cannot be "suite green" while 17 to 21 tests fail, hence ruling 1's gate.
+
+**The condition, and what re-opens it.** Adoption is conditional on build step 1, a file-path inventory of every loop (`adaptive_apex/research/loop_sandbox.py`'s `live_paths_left` measures this), confirming each loop can run from a copy. If any cannot, the model returns to Hussain before any scheduled task is switched over.
+
+**Before the first probe trade:** the record conflicts. The ledger states the newest Kraken order in any store is from 2026-07-31, while `data/tester/probe_gbp10_result.json` is dated 2026-09-03. Which is true is settled first. `adaptive_apex/run_live_loop.py`'s `validate_only=True` hard safety is not touched by this ruling. How a probe is sent is part of the probe build and its own review.
+
+**Build order (engineering's, under this ruling):**
+1. the per-loop path inventory;
+2. the release export, the data link and the version stamp;
+3. the scheduled tasks pointed at the release;
+4. a release script with ruling 1's gate and a rollback;
+5. the release id on every record row;
+6. the weekly probe.
+
+Said with it, and not ruled: this does not speed up the money question (19 paper trades since 2026-09-01; largest pooled sample 3 of 30). Cost schedules for the 5 strategies refused for none is the faster route.
+
+**LEFTOVERS:**
+- build steps 1 to 6 above — `LIMIT — owed builds under this ruling, CL-244's fold; none started in this act`
+- the 2026-07-31 against 2026-09-03 Kraken order conflict — `LIMIT — settled before the first probe, by the probe build`
+
+RULINGS: four ruled by Hussain 2026-10-15, verbatim above (release model, conditional on the inventory; weekly cadence; window restart only on changed decisions; weekly GBP 10 probe); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
