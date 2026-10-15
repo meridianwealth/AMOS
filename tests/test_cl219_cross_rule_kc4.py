@@ -146,11 +146,14 @@ def test_apply_only_lowers_final():
     assert X.apply(rec, True) == (True, "")          # RECORD reverts in one word
 
 
-def test_the_policy_is_gate_and_provisional():
+def test_the_policy_is_gate_and_ratified():
+    """R-F08-2 RATIFIED by Hussain 2026-10-15 (addendum 715), as a stated cost
+    choice with two limits; renamed from the provisional pin by this build."""
     assert X.CROSS_RULE_POLICY == X.POLICY_GATE
     src = (REPO / "adaptive_apex" / "research" / "cross_rule_door.py").read_text(
         encoding="utf-8")
-    assert "R-F08-2" in src and "PROVISIONAL" in src
+    assert "R-F08-2" in src and "RATIFIED" in src and "addendum 715" in src
+    assert "PROVISIONAL" not in src
 
 
 def test_determinism_one_seed_one_verdict():

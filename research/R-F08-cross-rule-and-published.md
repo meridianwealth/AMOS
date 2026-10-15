@@ -147,8 +147,10 @@ pin; `uu_finder` (CL-249) — `tests/test_cl249_published_check.py` and `scripts
 
 ## 7. Policy and what stays open
 
-- **R-F08-2 GATE**, self-resolved, PROVISIONAL: the door lowers `final` only; `"RECORD"` reverts it in one word.
-  Basis: CL-11 (4) requires earlier looks to count toward the bar, and a recorded-only door meets no bar.
+- ~~**R-F08-2 GATE**, self-resolved, PROVISIONAL: the door lowers `final` only; `"RECORD"` reverts it in one word.
+  Basis: CL-11 (4) requires earlier looks to count toward the bar, and a recorded-only door meets no bar.~~
+  *(Struck 2026-10-15: **R-F08-2 is RATIFIED** by Hussain, ledger addendum 715, as a STATED COST CHOICE with two
+  limits, after a pre-registered break test refuted the basis above. See §8.)*
 - **Harvey & Liu's question** — whether KC4's level should weigh a miss — is a §51 question about R-KILL-4, not
   this build's. Recorded, not raised as a ruling: no evidence here says the ruled 0.05 is wrong.
 - **The theme cap.** CL-219's row measured that, with a counting gate, the cap trades away power it would not
@@ -159,3 +161,97 @@ pin; `uu_finder` (CL-249) — `tests/test_cl249_published_check.py` and `scripts
 them; and the simulation on three seeds shows only the candidate-clears-the-maximum design holding the ruled rate.
 They disagree only on the price: the literature (Harvey & Liu) weighs missed discoveries, and the simulation
 measures this door's at roughly half the edge rule's pass rate — recorded in §4 and §7, not argued away.
+
+## 8. R-F08-2 ratified, and its two limits built (2026-10-15, session prod-49)
+
+**The ruling.** Ledger addendum 715 (Hussain, 2026-10-15): the door stays a GATE *"as a stated cost choice"*. A
+pre-registered break test (`artifacts/breaktest_provisionals_2026-10-14/f08/report.md`) refuted §7's basis: at
+the central world GATE gives up 2.40 true edges per false pass removed (CI 2.09 to 2.77), about 1 at the estate's
+near-null base rate. Two limits are part of the ruling, and it re-opens if the own-grid KC4 pass rate on judged
+rows rises above 0.22.
+
+**The gaps (R3), named before the build.** (i) The weighted-Bonferroni term counted the library's earlier looks
+on a (family, instrument) as independent; they are configurations of one rule on one instrument. In the break
+test's A3 world, 30 such looks cost GATE 75% of true edges. (ii) A refusal carried no record of whether the
+instrument's buy-and-hold explained the candidate. Both real refusals on AMD had that shape, so the forward
+record could not test the refusals.
+
+**Graded sources.**
+
+| Source | Grade | Says | Use here |
+|---|---|---|---|
+| Slepian (1962), *Bell System Tech. J.* 41 | A | for Gaussians with equal variances, raising every pairwise correlation makes the maximum stochastically smaller | the bound: an equicorrelated block at the grid's LEAST correlated pair over-states the looks' crossing probability |
+| Šidák (1967), *JASA* 62 | A | product bound for the maximum of correlated normals | the independent case of the same block count (rho 0 reduces to it) |
+| Nyholt (2004), *AJHG* 74; Li & Ji (2005), *Heredity* 95 | A | the effective number of tests from the correlation eigenvalues | the idea of weighting looks by breadth |
+| Salyakina et al. (2005), *Hum. Hered.* 60; Moskvina & Schmidt (2008), *Genet. Epidemiol.* 32 | A, **against** | eigenvalue effective-number estimates can be anti-conservative: they do not control the family-wise rate in some correlation structures | why the count here is read at the TAIL the level uses, not from the eigenvalues |
+| R-F24-1 (estate) | D | the participation ratio is the estate's breadth statistic | rejected for this use: measured, it under-counts at the tail (the plant below) |
+| Jensen (1968), *JF* 23 (Jensen's alpha) | A | a return series' excess over its market exposure, by OLS on the benchmark | the drift split: beta times the buy-and-hold mean, the rest is the rule's own |
+
+**What was built.**
+- `cross_rule_door.effective_looks`: each family's earlier looks form one Bonferroni block. The block's share is
+  P(any of its k looks crosses z(1 - a)) under an equicorrelated Gaussian at `rho_floor`, solved at the fixed
+  point a = alpha / total, so the shares sum to exactly alpha.
+- `rho_floor` is the least-correlated pair of that family's VISIBLE grid on the instrument, at its one-sided
+  Fisher lower 95% bound, clamped to [0, 0.999].
+- `drift_explanation` and the `refusal_class` on every refusal: DRIFT-REFUSED, REFUSED or UNMEASURED. Recorded
+  only, it decides nothing.
+- `own_grid_pass_rate` reads the re-open condition.
+- The loop wiring (`scripts/loop_background.py`): `cross_rule_pool` splits the earlier looks per family and
+  produces each such family's scoped grid (`family_scope.scoped_grid`), after the volume series is registered.
+  The judge adds the candidate's own grid and passes the instrument's own development-bar returns.
+
+**Break test and simulation** (`scripts/mc_f08_ratified_limits.py`, pre-registered in
+`artifacts/f08_ratified_limits_2026-10-15/preregistration.md`, with one dated change made after a smoke run and
+before any decision run; seed 20261015 decides, seed 11 repeats).
+
+- **I1 (the bound): GREEN on both seeds.** Twelve worlds: equicorrelated rho 0.2 to 0.95, two-cluster and
+  heterogeneous, at k = 6 and 30. In every world the crossing rate stayed at or under the allotted share plus 2 se.
+  - Plant `pr_count` (the participation ratio): RED in four worlds, e.g. rho 0.85, k = 6 crosses at 0.0145
+    against a share of 0.006.
+  - Plant `max_pair` (the most correlated pair, no bound): RED in the cluster and heterogeneous worlds.
+  - The LIMIT world (the grid tighter than the looks) breaches, as stated: 0.0195 against 0.0108 at k = 6.
+    **The assumption carried is that the library's earlier configurations are at least as correlated as the hunt
+    grid's least correlated pair.**
+- **I2 (power): GREEN on 20261015, RED on 11.**
+
+  | Seed | No earlier look | 30 raw | 30 by breadth | Bound | Share of the extra loss recovered |
+  |---|---|---|---|---|---|
+  | 20261015 | 0.553 | 0.741 | 0.617 | 0.647 | 66% |
+  | 11 | 0.570 | 0.783 | 0.683 | 0.676 | 47% |
+
+  Power loss is measured against RECORD. The deciding seed holds; the repeat misses by 0.007 on about 100 true
+  passes per arm. Reading the two together, the limit recovers about half of what raw counting cost, not
+  reliably more. The mean effective count is 7.3 of 30, which is the price 7 effectively independent looks really
+  carry.
+- **I3 (drift sorting): GREEN on both seeds.** Among rules that reach the judge, the class explains 0.884 and
+  0.881 of drift-only rules, 0.000 and 0.0005 of timing rules on a flat instrument, and 0.009 and 0.0105 of timing
+  rules on a drifting one. Plant `share_zero`: RED, timing-flat at 0.49.
+- **I4 (determinism):** GREEN on both seeds.
+
+**The re-open reading, measured** (2026-10-15, `data/loop_state/bg_passes.jsonl` plus `bg_failures.jsonl`): 999
+of 5,481 judged rows passed own-grid KC4, a rate of **0.182**. That is below 0.22, so the ruling holds. Three
+live rows carry the door, all FAILED, and all three had already failed own-grid KC4, so the door changed no
+outcome.
+
+**CL-254, re-measured against the shipped door** (C1; B2's world, with the bar replaced by the 95% quantile of
+the null maximum over the admitted pool).
+
+| Seed | Cap | W1 theme only: false pass / power | W2 theme + 6 rules: false pass / power |
+|---|---|---|---|
+| 20261015 | 2 | 0.049 / 0.16 | 0.015 / 0.11 |
+| 20261015 | 3 | 0.052 / 0.21 | 0.018 / 0.17 |
+| 20261015 | 4 | 0.056 / 0.27 | 0.023 / 0.23 |
+| 20261015 | 8 | 0.054 / 0.48 | 0.025 / 0.39 |
+| 11 | 2 | 0.053 / 0.15 | 0.013 / 0.10 |
+| 11 | 3 | 0.050 / 0.23 | 0.017 / 0.17 |
+| 11 | 4 | 0.039 / 0.28 | 0.020 / 0.23 |
+| 11 | 8 | 0.053 / 0.47 | 0.030 / 0.40 |
+
+D-B2 in W2, the deciding world: **widen to 3** on both seeds; 4 and 8 are refused by its first clause (a
+false-pass rise beyond 2 se of the cap-2 rate). Every cap keeps the family false pass at 0.030 or under, below
+0.05. D-B2's first clause is stricter than alpha: it refuses any measurable rise, not a breach. Under the shipped
+door, 8 variants would quadruple power (0.10 to 0.40) at a false pass of at most 0.030.
+
+**Agreement:** the legs agree that looks of one rule must not count as independent. They disagree on the
+statistic: the estate's own breadth figure (PR) and the eigenvalue literature on one side, the tail-exact count on
+the other. The against-sources and the `pr_count` plant decide it for the tail.

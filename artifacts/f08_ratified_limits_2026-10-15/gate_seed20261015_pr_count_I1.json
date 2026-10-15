@@ -1,0 +1,113 @@
+{
+ "seed": 20261015,
+ "plant": "pr_count",
+ "only": [
+  "I1"
+ ],
+ "results": {
+  "I1": {
+   "ok": false,
+   "detail": {
+    "equi0.2_k6": {
+     "crossing_rate": 0.015,
+     "allotted_share": 0.01825,
+     "se": 0.00272,
+     "holds": true,
+     "reported_only": false
+    },
+    "equi0.45_k6": {
+     "crossing_rate": 0.0155,
+     "allotted_share": 0.0133,
+     "se": 0.00276,
+     "holds": true,
+     "reported_only": false
+    },
+    "equi0.85_k6": {
+     "crossing_rate": 0.0145,
+     "allotted_share": 0.00605,
+     "se": 0.00267,
+     "holds": false,
+     "reported_only": false
+    },
+    "equi0.95_k6": {
+     "crossing_rate": 0.0125,
+     "allotted_share": 0.00499,
+     "se": 0.00248,
+     "holds": false,
+     "reported_only": false
+    },
+    "cluster_k6": {
+     "crossing_rate": 0.015,
+     "allotted_share": 0.01495,
+     "se": 0.00272,
+     "holds": true,
+     "reported_only": false
+    },
+    "hetero_k6": {
+     "crossing_rate": 0.0195,
+     "allotted_share": 0.01221,
+     "se": 0.00309,
+     "holds": false,
+     "reported_only": false
+    },
+    "LIMIT_grid_tighter_k6": {
+     "crossing_rate": 0.022,
+     "allotted_share": 0.00549,
+     "se": 0.00328,
+     "holds": false,
+     "reported_only": true
+    },
+    "equi0.2_k30": {
+     "crossing_rate": 0.0385,
+     "allotted_share": 0.03527,
+     "se": 0.0043,
+     "holds": true,
+     "reported_only": false
+    },
+    "equi0.45_k30": {
+     "crossing_rate": 0.0545,
+     "allotted_share": 0.01929,
+     "se": 0.00508,
+     "holds": false,
+     "reported_only": false
+    },
+    "equi0.85_k30": {
+     "crossing_rate": 0.024,
+     "allotted_share": 0.00638,
+     "se": 0.00342,
+     "holds": false,
+     "reported_only": false
+    },
+    "equi0.95_k30": {
+     "crossing_rate": 0.0115,
+     "allotted_share": 0.00507,
+     "se": 0.00238,
+     "holds": false,
+     "reported_only": false
+    },
+    "cluster_k30": {
+     "crossing_rate": 0.018,
+     "allotted_share": 0.02578,
+     "se": 0.00297,
+     "holds": true,
+     "reported_only": false
+    },
+    "hetero_k30": {
+     "crossing_rate": 0.048,
+     "allotted_share": 0.01578,
+     "se": 0.00478,
+     "holds": false,
+     "reported_only": false
+    },
+    "LIMIT_grid_tighter_k30": {
+     "crossing_rate": 0.0965,
+     "allotted_share": 0.00567,
+     "se": 0.0066,
+     "holds": false,
+     "reported_only": true
+    }
+   }
+  }
+ },
+ "C1_CL254": null
+}

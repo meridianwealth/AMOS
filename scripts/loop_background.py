@@ -1558,13 +1558,30 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                 else:
                     _xuns.append((_k, "dates do not align with the candidate's "
                                       "development window"))
+            # R-F08-2 limit (i): each family's visible grid, on the same
+            # development dates; the candidate's own family's is the judge's
+            # own pool plus the candidate.
+            _xgrids = {family: {**pool_rets, sid: dev}}
+            for _f, _g in (getattr(cross_rule, "prior_grids", None) or {}).items():
+                _xgrids[_f] = {_gk: [r for _, r in _gd[:dev_n]]
+                               for _gk, _gd in _g.items()
+                               if [d for d, _ in _gd[:dev_n]] == _dev_dates}
+            # R-F08-2 limit (ii): the instrument's own return on the same
+            # development bars, so a refusal can be classed DRIFT-REFUSED
+            _bh = dict((d, r) for d, _h, r in _tim)
+            _bh_dev = ([_bh[d] for d in _dev_dates]
+                       if all(d in _bh for d in _dev_dates) else None)
             _xr = _xrd.evaluate(
                 candidate=sid, candidate_dev=dev, own_grid_dev=pool_rets,
-                rules=_xrd.RulePool(_xser, tuple(_xuns), cross_rule.prior_looks,
-                                    cross_rule.admitted),
+                rules=_xrd.RulePool(
+                    _xser, tuple(_xuns), cross_rule.prior_looks,
+                    cross_rule.admitted,
+                    prior_by_family=tuple(getattr(cross_rule, "prior_by_family", ())),
+                    prior_grids=_xgrids),
                 alpha=rs.KC4_SIGNIFICANCE_LEVEL,
                 block_length=rs.KC4_BLOCK_LENGTH,
-                resamples=rs.KC4_RESAMPLES, seed=rs.KC4_SEED)
+                resamples=rs.KC4_RESAMPLES, seed=rs.KC4_SEED,
+                buy_and_hold_dev=_bh_dev)
         except Exception as exc:                        # noqa: BLE001
             _xr = _xrd.CrossRuleVerdict(
                 _xrd.CANNOT_EVALUATE, None, None, None,
@@ -1627,8 +1644,9 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                                         note=_fade_why))
     state = verdict.state.value if verdict else "CANNOT_EVALUATE"
     final = state == "PASSED" and kc4
-    # CL-219 (F08), R-F08-2 GATE: KC4's cross-rule bar lowers `final` only. It
-    # reads the door's own verdict and nothing from the shadow block.
+    # CL-219 (F08), R-F08-2 GATE (ratified, addendum 715): KC4's cross-rule
+    # bar lowers `final` only. It reads the door's own verdict and nothing from
+    # the shadow block; the DRIFT-REFUSED class it records decides nothing.
     final, _xr_note = _xrd.apply(_xr, final)
     # CL-140 (a), addendum 642: the verdict of record is a floor the judge
     # may lower and never raise. Deliberately a SEPARATE statement from the
@@ -2273,6 +2291,11 @@ def cross_rule_pool(*, run_on: str, sym: str, interval: str, data_date: str,
     st = _f04_state(run_on)
     out, unseen, admitted, seen = {}, [], [], set()
     prior = f04_prior_looks(family, sym)
+    # R-F08-2 limit (i), addendum 715: earlier looks are counted by effective
+    # breadth, read from each family's VISIBLE grid on this instrument. The
+    # candidate's own family's grid is the judge's own pool, added there.
+    by_fam = [(family, prior)] if prior else []
+    grids: dict = {}
     for _eff, fam in EFFECTS:
         if fam == family:
             continue                    # its own grid is the judge's pool already
@@ -2298,7 +2321,8 @@ def cross_rule_pool(*, run_on: str, sym: str, interval: str, data_date: str,
             continue
         seen.add(key)
         admitted.append(key)
-        prior += f04_prior_looks(fam, sym)    # CL-11 (4): every earlier look
+        k_fam = f04_prior_looks(fam, sym)
+        prior += k_fam                        # CL-11 (4): every earlier look
         try:
             if fam == "volume_spike" and not st.get("error"):
                 rs.register_aux(f"vol.{sym}", st["ctx"].volume(sym))
@@ -2308,8 +2332,26 @@ def cross_rule_pool(*, run_on: str, sym: str, interval: str, data_date: str,
             out[key] = [(d, r) for d, r in dated if d in labels]
         except Exception as exc:                        # noqa: BLE001
             unseen.append((key, f"{type(exc).__name__}: {str(exc)[:120]}"))
+        if k_fam:
+            # after the aux registration above, so a volume rule's grid reads
+            # THIS instrument's volume
+            by_fam.append((fam, k_fam))
+            try:
+                g_out = {}
+                for gp in fs.scoped_grid(rs, fam, params):
+                    g_net = rs.single_returns({sym: series}, fam, gp, cost)
+                    g_out[",".join(f"{a}={b}" for a, b in sorted(gp.items()))] = [
+                        (series[i][0], g_net[i - rs.WARMUP])
+                        for i in range(rs.WARMUP, len(series))
+                        if series[i][0] in labels]
+                grids[fam] = g_out
+            except Exception as exc:                    # noqa: BLE001
+                # counted raw by the door, which names it
+                log(f"CL-219 prior-look grid for {fam} on {sym} not produced "
+                    f"({type(exc).__name__}); its {k_fam} looks count raw")
     return _xrd.RulePool(series=out, unseen=tuple(unseen), prior_looks=prior,
-                         admitted=tuple(admitted))
+                         admitted=tuple(admitted),
+                         prior_by_family=tuple(by_fam), prior_grids=grids)
 
 
 def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,

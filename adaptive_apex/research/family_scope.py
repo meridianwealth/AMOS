@@ -364,6 +364,15 @@ def scoped_candidate(rs, family: str, params: Optional[Mapping]) -> dict:
     return {**cand, **dict(params)} if params else cand
 
 
+def scoped_grid(rs, family: str, params: Optional[Mapping]) -> List[dict]:
+    """The grid `apply_grid` WOULD set for `family` on a cell, read without
+    setting it — R-F08-2 limit (i) reads the earlier looks' effective breadth
+    from it. From the pristine copy where one exists, like `scoped_candidate`."""
+    grid = (_PRISTINE[family][0] if family in _PRISTINE
+            else rs.GRIDS[family][0])
+    return [{**g, **dict(params)} if params else dict(g) for g in grid]
+
+
 def register_sweep_series(rs, ctx: "ScopeContext") -> Dict[str, int]:
     """Once per sweep: the live VIX, the cached leader, and the low-volatility
     panels for every grid window, into the rules' auxiliary store. Returns

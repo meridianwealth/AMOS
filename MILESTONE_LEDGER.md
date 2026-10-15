@@ -83617,3 +83617,79 @@ RULINGS: none asked in this act; none self-resolved. Built under R-CL237-2 and R
 FILES: `adaptive_apex/governance/store_floor.py`; `adaptive_apex/governance/live_stores.py`; `scripts/daemon_manager.py` (`_store_guard`); `tools/evidence_snapshot.py`; `scripts/run_health_checker.py` (`run_arch_light`); `scripts/mc_f58_ratified_followups.py` (new); `artifacts/f58_ratified_followups_2026-10-15/gate.json` (new); `tests/test_cl237_cl240_live_store_drift.py`; `research/R-CL237-CL240-live-store-drift-and-floor-lock.md`; `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "264"); `tests/test_one_register.py` (`FOLDED_CL_IDS`, `UNFOLDED_CL_BASELINE` 51 to 52); `adaptive_apex/health/benchmark.py` (`FAULT_CLASS` CL-264, CL-265); `tools/fold_clusters.py` (F58's rows); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (L52 note, CL-264 FOLDED, CL-265; vault commit ea9f08a)
 
 *Dated note 2026-10-15 (session prod-07) — the suite after this build landed (61eaf34), and one correction to this entry.* After (10:40Z to 10:54Z, the same command as before): **8,974 collected in the parallel run, 8,952 passed, 14 failed, 8 skipped**, plus `tests/test_l_metamorphic.py` serially, 3 of 3. Collected grew by 38 against the before-run's 8,936: this build's 6 tests and other sessions' commits between the runs (8521ccf, a6cb492). Against the before-run's failure set: one gone (`tests/test_artifact_records.py`'s backlog test, F66's, fixed by 8521ccf) and **one new, this entry's own**: `tests/test_addendum_citations_are_quote_verified.py` `test_every_code_path_the_newest_addendum_names_resolves` read 719 while it was the newest and refused the break-test script cited by a path relative to its artifact folder. Corrected in place above by strike, with the full path; the test passes on the tree after the run. The other 13 are the before-run's, none in a file this build changed. The working copy of `tests/test_one_register.py` is still the F73 crash residue (its `UNFOLDED_CL_BASELINE` reads 36) and does not carry this build's `FOLDED_CL_IDS` lines; HEAD does — `LIMIT — prod-e0's file, built from HEAD`.
+
+## Addendum 720 — R-F08-2's two ratified limits BUILT (addendum 715, owed item (d)): **earlier looks now count by their effective breadth at the level the door reads, bounded by Slepian's inequality at the visible grid's least correlated pair, and a refusal the instrument's buy-and-hold explains is recorded DRIFT-REFUSED**; the re-open reading measured at 0.182 (below 0.22); CL-254 re-measured against the shipped door (2026-10-15)
+
+**Asked for.** Session prod-35 (Hussain's assistant session, addendum 718) relayed addendum 715's owed item (d): build R-F08-2's two limits, change the code, `research/R-F08-cross-rule-and-published.md` and row L64 from "provisional" to RATIFIED, and re-measure CL-254's theme cap against the shipped door. Built by session prod-49 under claim `F08-RATIFIED-LIMITS`.
+
+**The gaps (R3), named before the build.**
+- (i) `cross_rule_door.evaluate` split the level by a weighted Bonferroni term that counted the library's earlier looks on a (family, instrument) as INDEPENDENT. They are configurations of one rule on one instrument. In the break test's A3 world, 30 such looks cost GATE 75% of true edges (`artifacts/breaktest_provisionals_2026-10-14/f08/report.md`).
+- (ii) A refusal recorded nothing about whether buy-and-hold explained the candidate. Both real refusals on AMD.US had that shape, so the forward record could not test the refusals.
+
+**What the mechanism does that the check does not require.** The count is read at the TAIL. Each family's earlier looks form one Bonferroni block whose share is the exact probability that ANY of them crosses the per-look threshold, under an equicorrelated Gaussian at `rho_floor`, solved at the fixed point where the shares sum to exactly alpha. A participation-ratio weighting would pass a unit test of "fewer looks when correlated" and break the family-wise rate (the `pr_count` plant). The drift class records beta, both means, the share and Jensen's alpha t-statistic on every refusal, so the forward record can test it rather than read a label.
+
+**Built.**
+- `adaptive_apex/research/cross_rule_door.py`:
+  - `rho_floor`: the least-correlated pair of the family's visible grid, one-sided Fisher lower 95% bound, clamped to [0, 0.999]; None means counted raw, and the record names it.
+  - `p_any_crosses` and `effective_looks`.
+  - `drift_explanation` (DRIFT_SHARE_MIN 0.5, chosen a priori).
+  - `refusal_class` on every refusal: DRIFT-REFUSED, REFUSED or UNMEASURED, recorded only.
+  - `own_grid_pass_rate` against `REOPEN_OWN_GRID_PASS_RATE = 0.22`, which is addendum 715's figure.
+  - `RulePool.prior_by_family` and `prior_grids`.
+  - The policy comment and docstring now read RATIFIED, addendum 715.
+- `adaptive_apex/research/family_scope.py` `scoped_grid`.
+- `scripts/loop_background.py`:
+  - `cross_rule_pool` splits the earlier looks per family and produces each such family's scoped grid, AFTER the volume series is registered, so a volume rule's grid reads this instrument's volume.
+  - The judge adds the candidate's own grid and passes the instrument's own development-bar returns.
+- `research/R-F08-cross-rule-and-published.md`: §7's provisional line is struck, and §8 is new, with graded sources including two against.
+- `tests/test_cl219_cross_rule_kc4.py`: `test_the_policy_is_gate_and_provisional` became `test_the_policy_is_gate_and_ratified`, edited by function identity.
+- `tests/test_f08_ratified_limits.py` (17).
+
+**Break test and simulation** (`scripts/mc_f08_ratified_limits.py`, pre-registered in `artifacts/f08_ratified_limits_2026-10-15/preregistration.md`, sha1s in `prereg_sha1.txt`). One dated change was made after a smoke run on seed 5 and before any decision run: I3's population is restricted to rules that reach the judge, which is the class's own domain. Seed 20261015 decides; seed 11 repeats.
+- **I1 GREEN on both seeds.** In twelve worlds (equicorrelated rho 0.2 to 0.95, two-cluster, heterogeneous; k 6 and 30), the block crosses at or under its allotted share plus 2 se.
+  - Plants `pr_count` and `max_pair` both RED.
+  - The reported-only LIMIT world (grid tighter than the looks) breaches: 0.0195 against 0.0108 at k 6. That is the stated assumption.
+- **I2 GREEN on 20261015, RED on 11.**
+  - Power loss against RECORD, seed 20261015: no earlier look 0.553, 30 raw 0.741, 30 by breadth 0.617, against a bound of 0.647. That recovers 66% of the extra loss.
+  - Seed 11: 0.570, 0.783 and 0.683, against a bound of 0.676. That recovers 47%.
+  - The mean effective count is 7.3 of 30.
+  - **Read together, the limit recovers about half of what raw counting cost, not reliably more.**
+- **I3 GREEN on both seeds.**
+  - DRIFT-REFUSED is assigned to 0.884 and 0.881 of drift-only rules, 0.000 and 0.0005 of timing rules on a flat instrument, and 0.009 and 0.0105 on a drifting one.
+  - Plant `share_zero` RED (0.49).
+- **I4 GREEN on both seeds.**
+- Records: `gate_seed20261015.json`, `gate_seed11.json`, and the three plant records, all in the same folder.
+
+**The re-open reading, measured** (`evidence@a100b44e3f84`, `data/loop_state/bg_passes.jsonl` plus `bg_failures.jsonl`, read 2026-10-15): own-grid KC4 passed on 999 of 5,481 judged rows, **0.182**. That is below 0.22, so R-F08-2 does not re-open. Three live rows carry the door, all FAILED; each had already failed own-grid KC4, so the door changed no outcome.
+
+**CL-254, re-measured against the shipped door (C1).** This is B2's world from `scripts/mc_f04_provisional.py`, with the bar replaced by the 95% quantile of the null maximum over the admitted pool.
+
+| Cap | W2 (theme plus 6 rules): false pass | W2: power |
+|---|---|---|
+| 2 | 0.015 / 0.013 | 0.11 / 0.10 |
+| 3 | 0.018 / 0.017 | 0.17 / 0.17 |
+| 4 | 0.023 / 0.020 | 0.23 / 0.23 |
+| 8 | 0.025 / 0.030 | 0.39 / 0.40 |
+
+Figures are seed 20261015 / seed 11.
+
+- D-B2 reads **widen to 3** on both seeds; 4 and 8 are refused by its first clause, a false-pass rise beyond 2 se.
+- Every cap keeps the family false pass at 0.030 or below, under 0.05.
+- In W1 (the theme alone) D-B2 reads widen to 8.
+
+The cap is Hussain's (addendum 694). This act edits no `config/theme_variants.yaml`, and CL-254 stays OPEN.
+
+**Suite.** Before: 8,944 collected, 8,922 passed, 14 failed, 8 skipped (1 deselected under the parallel recipe). That run overlapped this build's first edits. Each failure was read: two that could have been this build's (`tests/test_r24_proposal_legs.py` and `tests/test_cl134_salted_hash_seeds.py`) name other files. After: the dated note below.
+
+**LEFTOVERS:**
+- the library's earlier configurations are ASSUMED at least as correlated as the hunt grid's least correlated pair; the LIMIT world prices a breach — `LIMIT — stated in the module and §8; the configurations' own series would retire it, and the library's specifications name them`
+- I2's recovery is about half on two seeds, one GREEN and one RED by 0.007 — `LIMIT — measured, reported as measured; no threshold was moved`
+- whether to widen the theme cap to 3, per D-B2 in the shipped door's world — `RULING CL-254`
+- addendum 715's fault candidate "the GATE door treating correlated earlier looks as independent" is FIXED by this build but NOT logged through `tools/log_fault.py`, because the door's shared files (`adaptive_apex/governance/id_registry.py`, `adaptive_apex/health/benchmark.py`, `tests/test_one_register.py`) are claimed by session prod-f66 — `LIMIT — to be logged FIXED through the door once that claim is released`
+- the re-open reading is a function and a measured figure; nothing reads it nightly — `LIMIT — a health question is a separate build; the figure is in this entry`
+- DRIFT-REFUSED is a record; whether a drift-explained refusal should ever be admitted is a question, not a ruling — `LIMIT — the forward record of DRIFT-REFUSED rows is the evidence that would raise it`
+
+RULINGS: none asked; none self-resolved. Built under R-F08-2 as RATIFIED by Hussain 2026-10-15 (addendum 715, verbatim there); DRIFT_SHARE_MIN 0.5 and the Fisher bound at 95% are a-priori parameters of the built limits, stated with their basis in the module.
+FILES: `adaptive_apex/research/cross_rule_door.py`; `adaptive_apex/research/family_scope.py`; `scripts/loop_background.py`; `scripts/mc_f08_ratified_limits.py`; `tests/test_cl219_cross_rule_kc4.py`; `tests/test_f08_ratified_limits.py`; `research/R-F08-cross-rule-and-published.md`; `tools/fold_pending/F08_ratified_limits_L64.py`; `artifacts/f08_ratified_limits_2026-10-15/` (new: preregistration.md, prereg_sha1.txt, five gate records); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (row L64, one cell).
+
+*Dated note 2026-10-15 (prod-49), the suite after addendum 720:* 8,976 collected, 8,938 passed, 30 failed, 8 skipped (1 deselected, parallel recipe; before: 8,944 / 8,922 / 14 / 8). This build added 17 tests (`tests/test_f08_ratified_limits.py`) and renamed one by function identity. All 34 F08 tests pass. Sixteen failures are new against the before-run: `tests/test_f70_data_acts.py` (one), `tests/test_emit_seq.py` (one), the CL-251 ratified-tier test file, which a peer session (addendum 721) had not yet committed (twelve), `tests/test_cl251_switch_observers.py` (one) and `tests/test_f46_register_shape.py` (one). Run standalone afterwards, all five files PASS (92 passed). A peer had uncommitted edits in `adaptive_apex/alerts/rules.py` during the run, and the other session-shared stores were being written concurrently. Two of the before-run failures (`tests/test_decline_staleness.py`, `tests/test_health_benchmark.py`) pass in this run. The remaining failures are the before-run's own, each naming files outside this build.
