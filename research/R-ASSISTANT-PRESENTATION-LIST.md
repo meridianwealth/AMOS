@@ -1,0 +1,81 @@
+# Hussain's assistant session: presentation list and handover
+
+Ruled by Hussain, CL-105, ledger addendum 718 (2026-10-15). Hussain talks to the engineering sessions through
+ONE assistant session, and the engineering sessions bring every provisional ruling to it. This file is that
+session's working list, so that a new assistant session can pick up where the last one stopped.
+
+**This file is a VIEW. The ledger is the record.** A ruling is settled only by its dated ledger entry, never
+by a line here. Append dated sections; strike, never delete.
+
+## How a new assistant session starts
+
+1. Read ledger addendum 718 and this file, newest section first.
+2. Run `tools/rulings_tickets.py` and `tools/register.py --owner Hussain` to catch anything not listed here.
+3. Use `ListAgents`, then tell the engineering sessions which session is the assistant now, by SendMessage.
+4. Present items one at a time, in the format of the 2026-10-09 presentation rule: plain terms, harm,
+   numbered proposal, break test, known gap, recommendation, and one question. Record each answer in the
+   ledger verbatim, through `tools/fold_pending/append_addendum.py` and `tools/safe_commit.py`.
+
+## 2026-10-15 — state at the end of prod-35's sitting
+
+**Ruled today:** addenda 715 (13 provisionals), 716 (haircut L26 (a)), 717 (release model, conditional),
+and 718 (CL-105, this route). R-F66b-1..4 were ratified in session ("im ratifying the provisional rulings"),
+and prod-8a is recording them.
+
+**Waiting on Hussain: put first.**
+- The release model's amendment. The path inventory (2026-10-15) found that addendum 717's condition does
+  NOT hold as-is. The daemon manager's CL-167 store guard fails open outside a git tree, and the nightly needs
+  two roots. The proposal: junctions for `data/`, `artifacts/breadth_pit_cache/` and
+  `artifacts/counterfactual/`; the release as a sibling under `C:\dev\AdaptiveApex\`; a "live root" setting
+  read by the `.env`, ledger, store-guard and nightly-git readers; the scorecard workbook and the two
+  machine-written universe config files moved under `data/`; the version stamp. Recommendation: accept, and
+  cut over only once the nightly reads correctly from the release.
+- R-CL225-1 (F68, prod-7a): a two-sided cost-fidelity reading on T2's condition (c), recorded and never
+  deciding. Break test GREEN; recommendation: accept as worded. Evidence:
+  `research/R-CL225-containment-fidelity.md`.
+- R-CL243-1 (F70, prod-18): the summary has been asked for and has not yet arrived.
+- G10 against Z01 sequencing (raised by F68, addendum 709): at 30 paper fills, (c) refuses 4 of 6 priced
+  strategies on the paper twin's class rate. No recommendation is on record.
+
+**Backlog standing as built, awaiting presentation (addendum 718):** R-F18-1/2, R-F23-1, R-F28-1, R-F46-1/2,
+R-F50-1..3, R-F53-1..3, R-F56-1, R-F02-1..6, R-F57-2..4, R-F68-1, addendum 616's three, CL-76 (a)–(e).
+
+**Ready decisions found by the 2026-10-15 triage** (90 queue items, 20 prose-owed and 6 closed rows, down
+to about 24 genuine decisions; the agent's full table was relayed in session). In order of what each frees:
+1. CL-59 + L02: PIT replay admission. Rulings 1 and 2; recommendation as implemented (ledger near 69945).
+2. L11 / R-F21-1: independent reader. Recommendation: confirm.
+3. L41 / R-F57-1: score ISUS on ISUS.LSE in GBP (HALT class 7). Recommendation: adopt.
+4. L23 / R-F28-1: short live fill HOLD. Recommendation: confirm.
+5. L19 / R-F23-1: 99% promotion gate. Recommendation: confirm.
+6. L24: regime loops under the daemon manager. Recommendation: confirm.
+7. X11 + X12: scenarios at single-instrument scope. No recommendation yet.
+8. X09, X10: architecture readings (interpretive).
+9. ADD-551 (a)(b)(c): alerting ratchet, 7-day re-page, digest names the fix route.
+10. ADD-564.f: weekly live plants on Opus.
+11. R-F68-1: T2 margin, 0.5 or 0.25.
+12. ADD-678: R-CL-16 time leg (drop, re-scale or shadow).
+13. R-F02-4 with ADD-686: §18 label scope.
+14. ADD-709: G10 ahead of Z01.
+15. ADD-616 / R-EST-9: AlignedForecaster.
+16. CL-253: universe snapshots W or E. Recommendation: E.
+17. CL-74 / CL-75: buy-and-hold nomination; the 0.5 concentration bar.
+18. CL-246 / CL-247: R2 screen conjunct; accounting themes.
+19. ADD-673 Q1: ruling-free rows first.
+
+Items marked "recommendation as implemented" or "confirm" stand as built under addendum 718.
+
+**Not his:** X01 (ETH screening) and CL-221 (futures) go to the Sharia authority. X01's premise is false:
+ETH is Group A, conditional, the same as BTC.
+
+**Needs evidence before presenting:** the exit design (CL-174), the manual quarantine exit (CL71-HAND), the
+Kraken 60 bps tier route, the CUSUM run length, CL-189's statistic, CL-254's theme cap (prod-49 is
+re-measuring), and the X08 / X14 splits.
+
+**Record hygiene owed by a session (not his decisions):** an `ADD-665 RULED` note citing the CL-65 ruling;
+dispositions for its seven CL-39 prose items; `ADD-627` and `ADD-702 RULED`; NOT OWED for ADD-610.a/b and
+ADD-548; stale cells for CL-22, CL-34, CL-97, CL-62 and CL-72.
+
+**Builds in flight, each owed a "landed" message to the assistant:** prod-07 (R-CL237-2 class move,
+R-CL240-1 not-judged note), prod-8a (R-F66b ratification record), prod-18 (R-CL243-2 restatement, CL-261),
+prod-49 (R-F08-2's two limits, CL-254 re-measure), prod-e0 (R-CL251-1 tier condition, R-CL230-3 alert;
+BOM and transient-read faults to log and present), prod-f7 (R-F77-3/4 restatement, the REP_CUT_RHO fault).
