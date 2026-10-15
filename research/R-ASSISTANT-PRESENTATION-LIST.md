@@ -87,3 +87,12 @@ Hussain, in session: "yes set the fixed name". From 2026-10-16 the assistant is 
 `-n` is documented only as a display name, and whether it carries into cross-session addressing has not been
 verified. If it does not carry, announce yourself to every session by SendMessage, and append a dated note
 here and in CLAUDE.md saying so.
+
+## 2026-10-15 — every provisional ratified (addendum 722)
+
+Hussain: "okay and for now im accepting all the provisional rulings there are." Addendum 722 ratifies all 63
+that `governance_interval.assess` enumerated, and the reader now shows 0 waiting. **The backlog above and
+R-CL225-1 / R-CL243-1 are settled; strike them from the list.** Still his, because they were RAISED rather
+than self-resolved: the release-model amendment, CL-265 (ask rung fails open), CL-254 (theme cap, being
+re-measured), G10 against Z01, the 2026-10-15 triage's ready decisions that are not provisionals, and the
+two kill-switch faults prod-e0 is logging (BOM re-arm, transient-read latch).
