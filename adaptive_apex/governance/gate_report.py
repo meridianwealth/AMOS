@@ -100,9 +100,14 @@ def _norm(b: bytes) -> bytes:
 #: 2.1.5.15.11), and on this machine a plain reader inside the folder made 7
 #: of 300 renames fail that way (D, research note §1). The first seven delays
 #: are `adaptive_apex/runtime/durable_replace.py`'s own (Git's schedule, B);
-#: the four further doublings, to about 5 s in all, are chosen a priori: the
-#: rename ends a run of minutes to hours, and an on-access scan of a large
-#: rows file holds its handle far longer than a 2 ms reader.
+#: the four further doublings, to about 5 s in all, are a SAFETY MARGIN
+#: (R-F66b-5, RATIFIED by Hussain 2026-10-15, addendum 715): the break test
+#: found no real hold above 0.031 s on this machine, and every budget from
+#: 0.5 s to 30 s published 100% of its trials (D,
+#: `artifacts/breaktest_provisionals_2026-10-14/thresholds/`). The margin is
+#: cheap because the rename ends a run of minutes to hours; the earlier reason
+#: given here, that an on-access scan holds a large rows file far longer than
+#: a 2 ms reader, was REFUTED by that test and is not the ground.
 FOLDER_RENAME_DELAYS_S = (0.0, 0.001, 0.010, 0.020, 0.040, 0.080, 0.160,
                           0.320, 0.640, 1.280, 2.560)
 
@@ -725,6 +730,40 @@ NON_RECORD_SITES = {
     'mc_uu_improvements.py': {
         'json.dump(out, fh, indent=1, sort_keys=True, default=str)':
             'the stream of an exclusive create (open mode x) after an exists-refusal: it cannot replace a record',
+    },
+    'mc_f66b_scratch_and_sites.py': {
+        '(d / "bg_regime_dials.json").write_text(json.dumps({"pid": STATE.pid}), encoding="utf-8")':
+            "a planted loop file in a world's scratch run (the writer arm's driver), under the mkdtemp base (main), inside one World's root, never the artifacts folder",
+        'path.write_text(source, encoding="utf-8")':
+            "the driver module copied into a world (load_driver), under the mkdtemp base (main), inside one World's root, never the artifacts folder",
+        '(d / n).write_text(t, encoding="utf-8")':
+            "arm A1's plain per-file record set, written into a world's repo, under the mkdtemp base (main), inside one World's root, never the artifacts folder",
+        'Path(marker).write_text("x"); time.sleep(300)':
+            "the kill child's marker file (a string literal: CHILD's source), written into a world's root",
+        'child.write_text(CHILD, encoding="utf-8")':
+            "the kill child's script (real_kill), under the mkdtemp base (main), inside one World's root, never the artifacts folder",
+        '\'open("artifacts/c1/extra.json", "w").write(t)\\n\',':
+            "a string literal: a planted gate's SOURCE in CENSUS_GATES / CENSUS_DECL, read by the census arm and never executed",
+        '\'Path(tmp, "w.json").write_text(t, encoding="utf-8")  # now points elsewhere\\n\',':
+            "a string literal: a planted gate's SOURCE in CENSUS_GATES / CENSUS_DECL, read by the census arm and never executed",
+        '\'# was: open("artifacts/t1.json", "w") - struck, history\\n\'':
+            "a string literal: a planted gate's SOURCE in CENSUS_GATES / CENSUS_DECL, read by the census arm and never executed",
+        '\'Path(tmp, "w.json").write_text(t, encoding="utf-8")\\n\',':
+            "a string literal: a planted gate's SOURCE in CENSUS_GATES / CENSUS_DECL, read by the census arm and never executed",
+        '"mc_c2.py": {\'Path(tmp, "w.json").write_text(t, encoding="utf-8")\': "a temp world"},':
+            "a string literal: a planted gate's SOURCE in CENSUS_GATES / CENSUS_DECL, read by the census arm and never executed",
+        '"mc_c3.py": {\'open("artifacts/c3/old.json", "w").write(t)\': "a site since removed"},':
+            "a string literal: a planted gate's SOURCE in CENSUS_GATES / CENSUS_DECL, read by the census arm and never executed",
+        '"mc_t3.py": {\'Path(tmp, "w.json").write_text(t, encoding="utf-8")\': "a temp world"},':
+            "a string literal: a planted gate's SOURCE in CENSUS_GATES / CENSUS_DECL, read by the census arm and never executed",
+        '(r / "scripts" / n).write_text(s, encoding="utf-8")':
+            "a planted gate written into the census arm's own mkdtemp repo (arm_census), never this repo's scripts",
+    },
+    'mc_cl242_sitting_reach.py': {
+        'path.write_text(text, encoding="utf-8")':
+            "a world's ledger written into the mkdtemp tmp of run_l1, never the repo ledger or the artifacts folder",
+        '(snap / "MILESTONE_LEDGER.md").write_text(text, encoding="utf-8")':
+            'a snapshot of the ledger under the mkdtemp tmp (tmp/l3), never the repo ledger or the artifacts folder',
     },
 }
 

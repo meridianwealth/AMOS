@@ -125,6 +125,12 @@ CLASSES: Dict[str, Tuple[str, str]] = {
     "K18": ("STAGES-IN-ONE-FUNCTION",
             "a function longer than any ordinary function here, its stages "
             "sharing one frame of locals"),
+    # a census-and-baseline defect in the fold's own act; no instance in a
+    # copy of the estate to plant
+    "CL-262": "K00:design",
+    # a gate-plant defect: the plant read a moving HEAD; no instance in a copy
+    # of the estate to plant
+    "CL-263": "K00:design",
 }
 
 #: The class that is NOT plantable, and why a row sits in it.

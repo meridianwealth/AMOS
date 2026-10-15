@@ -57,7 +57,7 @@ step 7 unanswered.
 ruling: no". R-F66-1..4 are RATIFIED (addendum 688), and nothing here reopens them — R-F66-2's "no
 sanctioned-rewrite route" stands: completing a record set adds only files it LACKS, and only where every file it
 holds already agrees. Engineering decisions, self-resolved under the delegation of 2026-10-01 (addendum 477),
-PROVISIONAL until Hussain's word:
+~~PROVISIONAL until Hussain's word~~ — *RATIFIED by Hussain, 2026-10-15 (dated note below):*
 
 1. **R-F66b-1** — a writer's working files live OUTSIDE the repository, one scratch directory per run name, emptied
    on entry under an OS lock and kept until that name runs again. The record commits to them by digest.
@@ -70,8 +70,19 @@ PROVISIONAL until Hussain's word:
 4. **R-F66b-4** — a publish's temporary is created EXCLUSIVELY with a counter, and a writer never deletes a path it
    did not create in the same call. Debris a real kill leaves stays, harmless, and is never reused.
 5. **R-F66b-5** — `FOLDER_RENAME_DELAYS_S`: `durable_replace`'s seven delays (Git's, B) and four more doublings to
-   about 5.1 s in all, **chosen a priori**: the rename ends a run of minutes to hours, and an on-access scan of a
-   large rows file holds its handle far longer than the 2 ms reader measured above.
+   about 5.1 s in all, ~~**chosen a priori**: the rename ends a run of minutes to hours, and an on-access scan of a
+   large rows file holds its handle far longer than the 2 ms reader measured above.~~ *(struck 2026-10-15: the
+   break test refuted the stated ground — see the note below.)* Kept as a **SAFETY MARGIN**: no real hold on this
+   machine exceeded 0.031 s, and every budget from 0.5 s to 30 s published 100% of its trials; the margin is cheap
+   because the rename ends a run of minutes to hours.
+
+*Dated note, 2026-10-15 — ratification.* Hussain, in session with prod-35, relayed verbatim: *"okay ask f66 to
+finish it as well as im ratifying the provisional rulings"*. R-F66b-1..4 are RATIFIED as worded above. R-F66b-5 was
+ratified the same day in addendum 715 WITH A RESTATED REASON: the break test (pre-registered in
+`artifacts/breaktest_provisionals_2026-10-14/thresholds/prereg-rename.md`, results in the `rename_*.json` files
+beside it) refuted the stated ground — no holder condition, including a plain reader on 20 MB files, held a folder
+past 0.031 s — and found every budget from 0.5 s to 30 s published 100%, so the value is kept as a margin and the
+code comment on `FOLDER_RENAME_DELAYS_S` says so. The ledger record is the dated note under addendum 707.
 
 ---
 
@@ -212,8 +223,14 @@ sandbox gates and the weekly runner close the same mechanism where the rows did 
   carry it — `LIMIT — by design (R-F66b-4): debris is never a loss and is never reused; deleting it is the hazard`
 - The committed scratch pools, proofs and redirected loop files under the 2026-10-08 and earlier folders stay —
   `LIMIT — a ruled id: append-only, and CL-232's ruling kept the 2026-10-08 folder as committed`
-- R-F66b-1..5 are self-resolved readings — `LIMIT — self-resolved under addendum 477, provisional until Hussain
-  confirms`
+- R-F66b-1..5 are self-resolved readings — ~~LIMIT — self-resolved under addendum 477, provisional until Hussain
+  confirms~~ *RESOLVED 2026-10-15: RATIFIED by Hussain (R-F66b-5 with its restated reason, addendum 715; R-F66b-1..4,
+  the dated note under addendum 707)*
+- *(added 2026-10-15)* This fold's own gate was untracked while it was built, so the tracked-only census first read
+  it at the commit that landed it, as 13 undeclared sites; the fold's suite comparison by test name hid the new
+  reason under the backlog test's old one — `FIXED CL-262` (the sites read and declared in `NON_RECORD_SITES`)
+- *(added 2026-10-15)* The gate's HEAD plant read `git show HEAD:`, so once the fold landed the plant was the fix
+  and `W_head_red` went RED — `FIXED CL-263` (pinned to `PRE_FOLD` 6868339)
 - The re-judge arms no write fence of its own — `CL-233`
 - Two write sites with IDENTICAL text share one declaration, so a new site copying a declared line verbatim is not
   counted — `LIMIT — by design: the text key; any edit to either line makes it a new, undeclared site`

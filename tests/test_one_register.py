@@ -1347,6 +1347,8 @@ FOLDED_CL_IDS = frozenset({
     "248",    # L65 CR-BREADTH-RECORD-SCHEDULED — R5's yearly record taken by the nightly on the first night due, anchored, write-once, point in time (F77, addendum 712)
     "232",    # L49 CR-ARTIFACT-RECORDS - working files in a scratch run, a record set published whole (F66 second fold)
     "235",    # L49 CR-ARTIFACT-RECORDS - the in-place census counts write sites (F66 second fold)
+    "262",    # L49 CR-ARTIFACT-RECORDS - the fold's own new gate declared, the backlog test GREEN (F66 ratification, 2026-10-15)
+    "263",    # L49 CR-ARTIFACT-RECORDS - the gate's HEAD plant pinned to the pre-fold commit (F66 ratification, 2026-10-15)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

@@ -1229,6 +1229,11 @@ CL_DISPOSITION: dict = {
     # CL-255, logged by this fold, stays OPEN in F66.
     "232": "CR-ARTIFACT-RECORDS",
     "235": "CR-ARTIFACT-RECORDS",
+    # CL-262, CL-263 (2026-10-15, logged and FIXED under addendum 707's
+    # ratification note): the fold's own new gate declared in
+    # NON_RECORD_SITES; the gate's HEAD plant pinned to the pre-fold commit.
+    "262": "CR-ARTIFACT-RECORDS",
+    "263": "CR-ARTIFACT-RECORDS",
     # F58 TRACKED-LIVE-STORES (2026-10-12, session a1, addendum 687): the
     # ruled act — 151 live stores under data/ left git at their paths, D/E
     # history on evidence/live-stores; the residual guard refuses a loop

@@ -3,7 +3,7 @@ folder, and a record published a file at a time) and CL-235 (the in-place
 census exempting a whole gate). Research note `research/R-F66b-scratch-and-sites.md`.
 
 WRITER ARM (in-process). The REAL re-judge driver - HEAD's, read with
-`git show HEAD:scripts/counterfactual_cost_rejudge.py`, and the shipped one -
+`git show PRE_FOLD:scripts/counterfactual_cost_rejudge.py`, and the shipped one -
 runs in throwaway git repositories with only what would judge a real cell
 replaced: the worker pool (serial, round-robin over fake pids), the worker
 initialiser (writes a real `pool_witness` proof and a redirected loop file,
@@ -12,7 +12,9 @@ returns a row whose text depends on the world's VERSION, so a re-run after
 the world moved differs). Where the working files go, what is deleted and how
 the record is published are the code under test, unmodified.
 
-  HEAD   the committed driver
+  HEAD   the driver as committed BEFORE this fold (`PRE_FOLD`; CL-262's
+         twin, 2026-10-15: read from a moving HEAD, this plant became the
+         fix itself once the fold landed and W_head_red went RED)
   BUILD  the shipped driver and the shipped `gate_report`
   A1     BUILD with the record written a file at a time, in place - what
          moving the scratch alone buys
@@ -247,9 +249,14 @@ def stub_one(cell):
     return "judged_fail", {"cell": list(cell), "v": v, "verdict": f"fail@v{v}"}
 
 
+#: The commit this fold was built on: its re-judge is the defect the HEAD
+#: plant must carry. Pinned, never `HEAD`, which became the fix at 56a62ae.
+PRE_FOLD = "6868339"
+
+
 def head_source() -> str:
-    r = subprocess.run(["git", "show", "HEAD:scripts/counterfactual_cost_rejudge.py"], cwd=REPO,
-                       capture_output=True)
+    r = subprocess.run(["git", "show", f"{PRE_FOLD}:scripts/counterfactual_cost_rejudge.py"], cwd=REPO,
+                       capture_output=True, check=True)
     return r.stdout.decode("utf-8")
 
 
