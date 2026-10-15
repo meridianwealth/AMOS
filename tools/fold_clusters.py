@@ -1060,6 +1060,14 @@ CLUSTERS = (
         tier=2,
         note="Wire the yearly record to the heavy tier with a due receipt; never read the clock inside the record.",
     ),
+    Cluster(
+        key="F78-ASK-TIER-RATCHET",
+        mechanism="the ask tier's standing ratchet (ruling e) cannot leave COMMANDS: its only re-earn path needs ratings the stood-down gate prevents",
+        rows=("270",),
+        files=("adaptive_apex/alerts/ask.py", "adaptive_apex/alerts/telegram.py", "scripts/loop_alerts.py"),
+        tier=2,
+        note="Needs Hussain's ruling on the re-earn path before any build; break-test the chosen path with the real compute_rung (artifacts/breaktest_cl265_2026-10-15/sim.py is a start). DECLINED PROPOSALS at intake — F22-HARNESS-HYGIENE: F22 is harnesses contaminating what they measure; this is a ruled recovery path that cannot fire; F58-TRACKED-LIVE-STORES: F58 is live stores out of git and what their loss does; this ratchet is absorbing with every file intact.",
+    ),
 )
 
 

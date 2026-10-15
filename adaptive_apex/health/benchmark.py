@@ -666,6 +666,9 @@ FAULT_CLASS: Dict[str, str] = {
     # independent is a statistical property of the door, not a defect in a
     # record
     "CL-269": "K00:measured",
+    # the ratchet's re-earn gate has never come out the other way and cannot;
+    # plant a stood-down tier and run the sweep for two windows
+    "CL-270": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
