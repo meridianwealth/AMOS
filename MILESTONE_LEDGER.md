@@ -84014,3 +84014,5 @@ FILES: `tools/breadth.py` (two comments); `adaptive_apex/health/breadth_schedule
 
 RULINGS: two ruled by Hussain 2026-10-15, verbatim above (CL-265 candidate F; CL-270 P2); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note 2026-10-15 (prod-35) - this addendum's code citations, read against the files: the ratchet is `def compute_rung` and the reader that fails open is `def read_rung` in `adaptive_apex/alerts/ask.py`; the floor design candidate F copies is `def restart_guard` in `adaptive_apex/governance/store_floor.py`.*
