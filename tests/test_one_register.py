@@ -1403,6 +1403,7 @@ FOLDED_CL_IDS = frozenset({
     "264",    # L52 CR-LIVE-STORES - a deleted D/E store reads `lost`, never GREEN; FIXED in the same build (addendum 719)
     "265",    # L52 CR-LIVE-STORES - a lost ask rung is rebuilt by replay under the ledgers' high-water mark (ruled 728, addendum 731)
     "270",    # L52 CR-LIVE-STORES - a plant-caused stand-down lifts after a clean 28-day window (ruled 728, addendum 731)
+    "253",    # L52 CR-LIVE-STORES - the dated universe snapshots class E under one family ignore pattern (ruled 734, addendum 736)
     "262",    # L49 CR-ARTIFACT-RECORDS - the fold's own new gate declared, the backlog test GREEN (F66 ratification, 2026-10-15)
     "263",    # L49 CR-ARTIFACT-RECORDS - the gate's HEAD plant pinned to the pre-fold commit (F66 ratification, 2026-10-15)
     "254",    # L57 CR-SHAPE-MAP - the theme cap 2 -> 8, RULED by Hussain (addendum 723), built (addendum 725)

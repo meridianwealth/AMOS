@@ -1256,6 +1256,9 @@ CL_DISPOSITION: dict = {
     # stand-down lifting after a clean 28-day window. One act with L52's, so folded here.
     "265": "CR-LIVE-STORES",
     "270": "CR-LIVE-STORES",
+    # CL-253, BUILT as Hussain ruled it in addendum 734 (session prod-07, addendum 736): the dated
+    # universe snapshots class E under one family ignore pattern. F58's last open row.
+    "253": "CR-LIVE-STORES",
     # F10 LOOP-COST-INPUT (2026-10-12, session eb33a9, addendum 685): the
     # creation loop never asked the registry about an instrument the fabric
     # did not target and keyed its fallback on the universe bucket's name;

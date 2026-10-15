@@ -84250,3 +84250,63 @@ Evidence: `artifacts/f70_followup_2026-10-15/` and `research/R-CL243-split-witne
 
 RULINGS: two ratified by Hussain 2026-10-15, verbatim above (R-F70-5, R-CL261-1); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 736 — CL-253 BUILT as Hussain ruled it in addendum 734: the nightly dated universe snapshots are class E under ONE family ignore pattern, the 44 tracked ones leave git, and the evidence snapshot holds all 45; F58's last open row FIXED, onto `L52 CR-LIVE-STORES` (2026-10-15)
+
+**Asked for.** Hussain ruled *"E is accepted"* (addendum 734, verbatim there). prod-35 relayed the act:
+- class E for the family, with one ignore pattern;
+- untrack through `safe_commit --untrack`;
+- re-point the W fixture;
+- confirm the evidence snapshot covers the family;
+- mark CL-253 FIXED, with E3's re-measure as a dated LIMIT.
+
+Session prod-07. The claim was taken with `--no-ruling-check`: the queue still read CL-253 as an open ruling, and addendum 734 had ruled it.
+
+**The gap (R3).** `scripts/run_prospecting.py` writes `data/prospecting/universe_u-<date>.json` once a day, under a new name each run. It was classed W, which CL-167 keeps in git, and nothing committed it. So each night's file sat untracked and unignored, deletable by `git clean -fd` and `git stash -u`, for a median 4.4 days (294 file-days over 45 files; `artifacts/breaktest_cl253_2026-10-15/report.md`).
+
+**Built** (`adaptive_apex/governance/live_stores.py`):
+- **`FAMILIES` and `family_of`.** A store written under a new name each run is matched by a regex over its path, `^data/prospecting/universe_u-[^/]*\.json$`, and classed E in the after-census layer. The census itself is untouched, as with R-CL237-1.
+- **`gitignore_block`** writes each family as ONE pattern line, `/data/prospecting/universe_u-*.json`, so tonight's file is ignored tonight. It never lists a path the family covers beside it.
+- **`ignored_block_paths`** reads a pattern line back as the generator's own, never as a listed path.
+
+**The act:**
+- `tools/evidence_snapshot.py gitignore --write` added exactly that one line (the block's other 202 entries are unchanged).
+- The 44 committed snapshots leave git through `safe_commit --untrack` in this commit. They stay on disk.
+- The evidence snapshot taken for this addendum holds all 45 family files: evidence@97fb86d57426.
+
+**What it does that its check does not require.** `FAMILIES` is the mechanism for ANY store a writer names anew each run. It is admitted only on measured zero collateral: CL-237's break test rejected per-CLASS globs because one ignored 3 plant logs.
+
+**Tests.**
+- `tests/test_cl253_universe_family.py` (new, 6):
+  - the family is E and snapshotted, while the census still says W;
+  - the rule takes no neighbour (the twin);
+  - a file born tonight is ignored tonight and survives `git clean -fd` (the plant: under W it was deleted);
+  - the block carries one line for the family and never its files;
+  - a tracked snapshot is on the untrack worklist;
+  - the evidence snapshot takes the family.
+- `tests/test_cl237_cl240_live_store_drift.py`: the `repo` fixture and `test_drift_names_each_kind_and_reads_green_when_the_tree_agrees` are re-pointed by function identity, from the universe family to a dated W file under `data/health/`. The assertions are unchanged.
+- `tests/test_f58_live_stores.py`'s `test_no_live_store_is_tracked_once_the_act_has_landed` read the 44 tracked snapshots RED as soon as the class moved. The untrack in this commit is what turns it GREEN.
+
+**Also in this build: CL-275, this session's part.** prod-35 asked for it with the build, and it landed as its own commit, 52b1c4d. The in-place write sites of this session's two gates are declared in `gate_report.NON_RECORD_SITES`:
+- `scripts/mc_cl265_cl270_rung.py`, 3 sites;
+- `scripts/mc_f58_ratified_followups.py`, 2 sites.
+
+Each one writes inside a `tempfile.mkdtemp` tree, so routing them through `write_record` would have been wrong. After 52b1c4d, `tests/test_artifact_records.py`'s backlog test names only prod-e0's two gates. prod-e0 was told, and queued its own declarations behind that commit.
+
+**Re-scored (R3, the stage):** no scenario under vault `02-scenarios/` bears on the class of a prospecting snapshot. The set is empty.
+
+**Banked.**
+- `CL_DISPOSITION` "253" → `CR-LIVE-STORES`, and `FOLDED_CL_IDS` "253".
+- `UNFOLDED_CL_BASELINE` is UNCHANGED at 52, measured on a copy of vault cd9a71e's registers: 271 active, 53 without a disposition under HEAD's map, 52 with "253". This fold's −1 meets CL-275's +1, logged by prod-8a and not yet banked.
+- Vault cd9a71e: CL-253 FOLDED, with L52's dated note.
+
+**Suite.** Before (13:34Z to 13:45Z): **9,022 collected in the parallel run, 9,001 passed, 13 failed, 8 skipped**, plus `tests/test_l_metamorphic.py` serially, 3 of 3. The run overlapped this session's `gate_report.py` declaration edit at its end. After: the dated note below.
+
+**LEFTOVERS:**
+- E3 of the break test failed as pre-registered on the evidence branch's age — `LIMIT — re-measured about 2026-11-12, after four weeks of snapshot history; if E's gap is still longer than W's exposure, the class returns to Hussain (addendum 734)`
+- a family file deleted by a FORBIDDEN `stash --all` / `clean -x` before the next snapshot is lost — `LIMIT — the ruled price; the weekly snapshot bounds it at about 7 days`
+- `tests/test_artifact_records.py`'s backlog test still names `mc_cl230_kill_switch_missing_file.py` and `mc_cl267_cl268_bom_and_reread.py` — `LIMIT — prod-e0's (F73, CL-275), declared by them after 52b1c4d`
+- the 13 suite failures before this build — `LIMIT — not attributed here; none is in a file this build changes`
+
+RULINGS: none asked; none self-resolved. Built under CL-253 as RULED by Hussain 2026-10-15 (addendum 734, verbatim there).
+FILES: `adaptive_apex/governance/live_stores.py`; `.gitignore` (the generated block, +1 line); `tests/test_cl253_universe_family.py` (new); `tests/test_cl237_cl240_live_store_drift.py`; `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "253"); `tests/test_one_register.py` (`FOLDED_CL_IDS` "253"); the 44 tracked `data/prospecting/universe_u-*.json` (untracked, kept on disk); `MILESTONE_LEDGER.md` (this addendum); `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES`, commit 52b1c4d); vault `05-build/open-items.md` (CL-253 FOLDED, L52 note; vault cd9a71e)

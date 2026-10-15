@@ -87,6 +87,7 @@ data/governance/fold_claims/
 # Ruled 2026-10-12 (ledger addendum 665): these live stores leave git and
 # stay at their paths; D and E keep their history as snapshots on the
 # evidence/live-stores branch. A leading slash anchors each to the root.
+/data/prospecting/universe_u-*.json
 /data/alerts/alerts_run.log
 /data/alerts/ask_pending.json.last
 /data/alerts/ask_plants.jsonl

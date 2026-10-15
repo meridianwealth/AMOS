@@ -40,9 +40,10 @@ def repo(tmp_path):
         git(d, *a)
     (d / "data" / "trials").mkdir(parents=True)
     (d / "data" / "alerts").mkdir(parents=True)
-    (d / "data" / "prospecting").mkdir(parents=True)
+    (d / "data" / "health").mkdir(parents=True)
     (d / "data/trials/kc4_pool.jsonl").write_text('{"i":0}\n')
-    (d / "data/prospecting/universe_u-2026-10-01.json").write_text("{}")
+    # a W example (dated, write-once); the universe family it used to be is class E since CL-253
+    (d / "data/health/sim_envelope_2026-10-01.json").write_text("{}")
     git(d, "add", "-A")
     git(d, "commit", "-qm", "base")
     return d
@@ -86,13 +87,13 @@ def test_drift_names_each_kind_and_reads_green_when_the_tree_agrees(repo):
 
     (repo / "data/alerts/ask_rung.json").write_text("{}")             # born after: K
     (repo / "data/alerts/mystery.bin").write_text("?")                # no rule
-    (repo / "data/prospecting/universe_u-2026-10-02.json").write_text("{}")  # W, new
-    (repo / "data/prospecting/universe_u-2026-10-01.json").write_text('{"x":1}')  # W written
+    (repo / "data/health/sim_envelope_2026-10-02.json").write_text("{}")  # W, new
+    (repo / "data/health/sim_envelope_2026-10-01.json").write_text('{"x":1}')  # W written
     d = LS.drift(str(repo))
     assert d["exposed"] == ["data/alerts/ask_rung.json"]
     assert d["unclassified"] == ["data/alerts/mystery.bin"]
-    assert d["stays_uncommitted"] == ["data/prospecting/universe_u-2026-10-02.json"]
-    assert d["tracked_written"] == ["data/prospecting/universe_u-2026-10-01.json"]
+    assert d["stays_uncommitted"] == ["data/health/sim_envelope_2026-10-02.json"]
+    assert d["tracked_written"] == ["data/health/sim_envelope_2026-10-01.json"]
     assert d["tracked_leaving"] == []
 
 

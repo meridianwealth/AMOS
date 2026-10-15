@@ -173,10 +173,43 @@ AFTER_CENSUS_PREFIX: Tuple[Tuple[str, str, str], ...] = (
 )
 
 
+#: FAMILIES: a store a writer creates under a NEW NAME every run, so no list of paths can hold it.
+#: Each is (regex over the repo-relative path, class, the gitignore pattern, basis). The pattern is
+#: written into the generated block as ONE line (`gitignore_block`), so a file born tonight is ignored
+#: tonight, not when a session next regenerates the block. Admitted only on measured zero collateral:
+#: CL-237's break test rejected per-CLASS globs because one ignored 3 plant logs.
+#:
+#: CL-253, RULED by Hussain 2026-10-15 ("E is accepted", ledger addendum 734): the nightly dated
+#: universe snapshots. `scripts/run_prospecting.py` writes one a day and nothing committed them, so each
+#: sat exposed to `git clean -fd` / `git stash -u` for a median 4.4 days (294 file-days over 45 files);
+#: as E they leave git and their history is the evidence snapshots'. The pattern matched the 45 family
+#: files and NOTHING else over 6,515 paths ever born (git's own matcher,
+#: `artifacts/breaktest_cl253_2026-10-15/report.md`). Every reader globs the disk (point-in-time replay,
+#: the stage probers, the alive monitor), so none changes. E3 of the break test (E's gap until a snapshot
+#: holds a file, against W's exposure) FAILED as pre-registered on the evidence branch's age and is
+#: re-measured about 2026-11-12; if it still fails, the class returns to him.
+FAMILIES: Tuple[Tuple[str, str, str, str], ...] = (
+    (r"^data/prospecting/universe_u-[^/]*\.json$", E, "data/prospecting/universe_u-*.json",
+     "written once a day by `scripts/run_prospecting.py` (`save_universe`, a new dated name each run), "
+     "read from disk by `scripts/measure_pit_replay.py`, `health/stage_probers.py` and "
+     "`health/monitors.py` - CL-253, ruled E 2026-10-15 (addendum 734)"),
+)
+
+
+def family_of(p: str) -> Optional[Tuple[str, str, str, str]]:
+    for fam in FAMILIES:
+        if re.match(fam[0], p):
+            return fam
+    return None
+
+
 def after_census_class(p: str) -> Optional[str]:
     """The class read after the census, or None where the census decides."""
     if p in AFTER_CENSUS:
         return AFTER_CENSUS[p][0]
+    fam = family_of(p)
+    if fam is not None:
+        return fam[1]
     for prefix, cls, _basis in AFTER_CENSUS_PREFIX:
         if p.startswith(prefix):
             return cls
@@ -489,7 +522,9 @@ def gitignore_block(paths) -> str:
              "# Ruled 2026-10-12 (ledger addendum 665): these live stores leave git and",
              "# stay at their paths; D and E keep their history as snapshots on the",
              "# evidence/live-stores branch. A leading slash anchors each to the root."]
-    lines += ["/" + p for p in sorted(set(paths))]
+    # CL-253: each family is ONE pattern line; a path a family covers is never listed besides it
+    lines += ["/" + fam[2] for fam in FAMILIES]
+    lines += ["/" + p for p in sorted(set(paths)) if family_of(p) is None and "*" not in p]
     lines.append(GITIGNORE_END)
     return "\n".join(lines) + "\n"
 
@@ -513,4 +548,5 @@ def ignored_block_paths(text: str) -> List[str]:
     if GITIGNORE_BEGIN not in text:
         return []
     body = text.split(GITIGNORE_BEGIN, 1)[1].split(GITIGNORE_END, 1)[0]
-    return [ln[1:] for ln in body.splitlines() if ln.startswith("/")]
+    # a family's pattern line is the generator's own (`FAMILIES`), never a listed path
+    return [ln[1:] for ln in body.splitlines() if ln.startswith("/") and "*" not in ln]
