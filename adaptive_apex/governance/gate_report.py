@@ -663,6 +663,18 @@ NON_RECORD_SITES = {
             'the stream of an exclusive create (open mode x) under its dated folder: it cannot replace a record',
         'path.write_bytes(body)':
             'a kill-switch file inside a tempfile.TemporaryDirectory (compare_readers, the fixed-state check)',
+        'stripped.write_bytes(body[3:])':
+            'the BOM-stripped copy inside the same TemporaryDirectory (_ruled_bom_rearm, CL-267, addendum 727); removed in its finally',
+    },
+    'mc_cl267_cl268_bom_and_reread.py': {
+        'p.write_bytes(body)':
+            'a kill-switch file inside a tempfile.TemporaryDirectory (B1 seeded states; B2 scripted reads)',
+        'p.write_bytes(BOM + body)':
+            'the BOM-prefixed variant inside the same TemporaryDirectory (B1)',
+        'p.write_text(\'{"enabled": true}\', encoding="utf-8")':
+            'the armed switch each B3 trial starts from, inside a TemporaryDirectory',
+        'p.write_text(json.dumps({"enabled": True}), encoding="utf-8")':
+            'the person\'s rewrite B3 races against the poll, inside a TemporaryDirectory',
     },
     'mc_cl132_sitting_route.py': {
         '(d / "open-items.md").write_text(HEADER + "".join(lines), encoding="utf-8")':
