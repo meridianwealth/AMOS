@@ -84203,3 +84203,30 @@ Both are now written.
 
 RULINGS: one ruled by Hussain 2026-10-15, verbatim above (the hand-off report and the done definition); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum); `FIX_DRILL.md` (one dated addition, appended); `CLAUDE.md` (one dated addition, appended).
+
+## Addendum 734 — CL-253 RULED by Hussain: the nightly dated universe snapshots (`data/prospecting/universe_u-*.json`) are class E, out of git under ONE family ignore pattern, their history kept by the evidence snapshots; the break test's failed condition E3 is re-measured after four weeks of snapshot history; prod-07 builds it (2026-10-15)
+
+**Ruled (Hussain, in session with his assistant session prod-35, verbatim):** *"E is accepted"*. He said it in answer to *"Do you want E or W for CL-253?"*, after prod-35's full presentation of CL-253. That presentation covered what the files are and who reads them, the deletion exposure, both options, the break test, and the recommendation of E with the failed condition stated.
+
+**The fault (CL-253, opened in addendum 706).** `scripts/run_prospecting.py` writes a dated universe snapshot nightly. It is classed write-once (W), and the CL-167 ruling keeps W files in git, but no loop commits them. So each night's file sits untracked, and `git clean -fd` (not forbidden) can delete it, until a session commits it by hand. Its readers are the point-in-time replay (`scripts/measure_pit_replay.py`), the health stage probes and the health monitors; every one globs the disk.
+
+**The break test** (prod-07, `artifacts/breaktest_cl253_2026-10-15/`, read `report.md` first; `prereg.md` hashed before the run; measured on the repo's own history, 45 files):
+- **Exposure to the unforbidden deletions:** W has a median of 4.4 days, a maximum of 21, and 294 file-days. E with the family pattern has 0.
+- **The pattern's collateral:** 0 of 6,515 paths ever born.
+- **Readers that need the files tracked:** none.
+- **Storage:** the same blobs.
+- **Acts a year:** about 51 session commits under W, against 0.
+- **E3 FAILED as pre-registered.** E's gap until a copy is held outside the tree was a median of 19.9 days against W's 4.4. That figure is charged mostly for days before the evidence branch existed (its first snapshot is 2026-10-12). On the 3 files born since, E is shorter: 0.47 days against 0.82. Going forward, E's gap is bounded by the weekly snapshot (at most about 7 days), and W's is unbounded.
+
+**What re-opens it.** E3 is re-measured once four weeks of snapshot history exist, about 2026-11-12. If E's gap is still longer than W's exposure, the class returns to him.
+
+**The act.** prod-07:
+- moves the family to class E in `adaptive_apex/governance/live_stores.py`;
+- adds the one ignore pattern `data/prospecting/universe_u-*.json`;
+- untracks the tracked files through `tools/safe_commit.py` with `--untrack`;
+- re-points the one test fixture that used the family as its W example;
+- confirms the evidence snapshot covers the family;
+- marks CL-253 FIXED, with a suite run and the hand-off report.
+
+RULINGS: one ruled by Hussain 2026-10-15, verbatim above (CL-253: class E with the family pattern, E3 re-measured after four weeks); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
