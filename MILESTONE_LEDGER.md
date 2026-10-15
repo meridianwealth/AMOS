@@ -84735,3 +84735,19 @@ FILES: `adaptive_apex/testing/exchange_rate_wire.py`, `scripts/t2_live_run.py`, 
 
 RULINGS: one ratified by Hussain 2026-10-15, verbatim above (R-CL258-1, option (a)); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 746 — addendum 738's game plan corrected: it now prints FIRST in every human-readable output of `tools/fold_clusters.py`, including `--status`, and step 2 names amos-assistant as the route for every provisional ruling and every other decision for Hussain (2026-10-15)
+
+**Raised (Hussain, in session with his assistant session prod-35, verbatim):** *"ive had a look at the freshly generated build order. we dont mention that provisional rulings have to be routed through via amo-sassistant. whats going on?"*
+
+**What was wrong with addendum 738, found by his reading and confirmed by running every mode.** Addendum 738 printed `GAME_PLAN` in `--protocol`, `--cluster` and `--waves` only. `--status`, the view he read, printed nothing of it, and neither did `--blockers`, `--hot`, `--conflicts` or the default view. Where it did print, step 2 said a provisional "is reported" and named amos-assistant only in step 3's hand-off, so the route for a provisional was not stated where the provisional was. Addendum 738's claim that "every build order the tool generates carries it" was therefore false for five of the eight outputs.
+
+**Corrected.**
+- `main` prints `GAME_PLAN` first, after parsing, for every output except `--json` and `--check` (machine output) and `--protocol` (which carries it inside `PROTOCOL`).
+- The two per-branch prints are removed, so it prints exactly once.
+- Step 2 now reads: NEVER DECIDE FOR HUSSAIN, AND ROUTE EVERY RULING THROUGH AMOS-ASSISTANT. Every provisional ruling goes to amos-assistant by SendMessage, never only into the ledger and never to Hussain directly. A break-tested provisional stands as built (IN FORCE, AWAITING PRESENTATION) until amos-assistant relays his answer, and every other decision for him is routed the same way.
+
+**Verified.** All eight outputs (`--status`, `--waves`, `--protocol`, `--cluster`, `--blockers`, `--hot`, `--conflicts`, default) print the plan exactly once and name amos-assistant three times. `--check` prints none. The tool's tests: 98 passed before and 98 after. The claim was `prod-35/ASSISTANT-HANDOFF` on `main` and `GAME_PLAN`.
+
+RULINGS: none asked; none self-resolved. This entry corrects addendum 738's build of Hussain's instruction.
+FILES: `tools/fold_clusters.py` (`GAME_PLAN`, `main`); `MILESTONE_LEDGER.md` (this addendum).

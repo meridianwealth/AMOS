@@ -1496,12 +1496,15 @@ THE GAME PLAN — every cluster handed to a session (FIX_DRILL.md; addendum 733)
      handed is yours: research -> break test -> build -> fold, by the drill.
      A fault you DISCOVER is logged to its OWN cluster (tools/log_fault.py),
      never left holding this one open.
-  2. NEVER DECIDE FOR HUSSAIN. A self-resolved provisional is break-tested,
-     stands as built (IN FORCE, AWAITING PRESENTATION) and is reported. A
-     decision of any other sort that needs him (a "Needs a ruling" YES, a
-     raised question, a blank bracket, a HALT class) is reported, with its
-     options, a recommendation and its break test. An untested
-     recommendation is marked untested.
+  2. NEVER DECIDE FOR HUSSAIN, AND ROUTE EVERY RULING THROUGH AMOS-ASSISTANT.
+     Every PROVISIONAL RULING goes to Hussain's assistant session,
+     amos-assistant, by SendMessage. It never goes only into the ledger, and
+     never to Hussain directly. A self-resolved provisional is break-tested
+     first, then stands as built (IN FORCE, AWAITING PRESENTATION) until
+     amos-assistant relays his answer. A decision of any other sort that needs
+     him (a "Needs a ruling" YES, a raised question, a blank bracket, a HALT
+     class) is routed the same way, with its options, a recommendation and its
+     break test. An untested recommendation is marked untested.
   3. HAND OFF in the same turn as the commit: ONE SendMessage to Hussain's
      assistant session (amos-assistant; if ListAgents shows none, the session
      that announced itself as the assistant), in five sections, each "none"
@@ -1659,6 +1662,14 @@ def main(argv=None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     cov = coverage()
     live_now = open_rows()
+
+    # Every human-readable build order this tool prints carries the game
+    # plan FIRST (addenda 733, 738 and the dated note under 738): `--status`,
+    # `--waves`, `--cluster`, `--blockers`, `--hot`, `--conflicts` and the
+    # default view. `--protocol` prints it inside PROTOCOL; `--json` and
+    # `--check` are machine output and carry none.
+    if not (args.json or args.check or args.protocol):
+        print(GAME_PLAN)
 
     if args.json:
         print(json.dumps({
@@ -1841,7 +1852,6 @@ def main(argv=None) -> int:
             if c.note:
                 print(f"  note: {c.note}")
             print()
-        print(GAME_PLAN)
         return 0
 
     if args.check:
@@ -1989,8 +1999,6 @@ and the commit-time check in `tools/safe_commit.py` refuses an edit outside
 it. Run about 3-4 sessions: makespan did not move with more (S=2/4/8 ->
 160/152/152h); more sessions only added idle. The biggest lever is how fast
 rulings land: `--blockers` names them.""")
-        print()
-        print(GAME_PLAN)
         return 0
 
     if args.waves:
