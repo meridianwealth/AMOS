@@ -12,9 +12,11 @@
     restore C PATH --to OUT
               write snapshot C's copy of PATH beside the live store; never
               onto it — putting it back is a person's act
-    status    every guarded loop's floor readings and the newest snapshot
+    status    every guarded loop's floor readings and the newest snapshot,
+              and the newest guards that could not judge (R-CL240-1)
     accept PATH --reason R
-              a person's act: take the store as it now is as its floor
+              a person's act: take the store as it now is as its floor;
+              for a store that is GONE, also retire it from drift's `lost`
     worklist  tracked files the ruling takes out of git (the untrack act's
               list before it lands; a regression after it)
     gitignore print the generated .gitignore block — the stores already in
@@ -124,13 +126,25 @@ def main(argv=None, repo: str = None) -> int:
         for loop in LS.GUARDED:
             v = SF.restart_guard(repo, loop)
             bad += not v.ok
-            print(f"  {loop:9s} {'OK' if v.ok else 'REFUSE'}  {v.reason() or v.note}")
+            word = "REFUSE" if not v.ok else ("NOT JUDGED" if not v.judged else "OK")
+            print(f"  {loop:9s} {word}  {v.reason() or v.note}")
             for rd in v.readings:
                 print(f"      {rd.path}: {rd.state} {rd.detail}")
+        # R-CL240-1: what a guard that could not judge led the manager to do
+        nj = SF.not_judged_rows(repo)
+        if nj:
+            print(f"not judged: {len(nj)} row(s) on record; newest:")
+            for r in nj[-5:]:
+                print(f"  {r.get('on', '?')} {r.get('loop', '?')} {r.get('action', '?')}: "
+                      f"{r.get('outcome', '?')} - {r.get('note', r.get('unreadable', ''))}")
         return 1 if bad else 0
     if a_.cmd == "accept":
         row = SF.Floors(repo).accept(a_.path, a_.reason, a_.on or _today())
         print(f"floor for {a_.path} set: {row['new']} (was {row['old']}); logged")
+        if row["new"] is None:
+            # gone on purpose: the drift receipt stops reading it as `lost`
+            LS.retire(repo, a_.path, a_.reason, a_.on or _today())
+            print(f"{a_.path} retired from the drift receipt's `lost` list")
         return 0
     if a_.cmd == "worklist":
         for p in LS.tracked_leaving(repo):

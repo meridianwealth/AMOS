@@ -911,7 +911,7 @@ CLUSTERS = (
     Cluster(
         key="F58-TRACKED-LIVE-STORES",
         mechanism="live daemon stores tracked by git are rewound by whole-tree git operations in a shared tree",
-        rows=("167", "237", "240", "253"),
+        rows=("167", "237", "240", "253", "264", "265"),
         files=("scripts/daemon_manager.py", ".gitignore"),
         tier=2,
         note="Untracking a store that is EVIDENCE is a ruling (runs.jsonl is the record per CLAUDE.md's C1 pointer); CL-131 / addendum 633 is the precedent for live stores out of git. Measure which stores are dedup memories first. DECLINED PROPOSALS at intake — F28-LIVE-PATH-RESIDUE: F28 is the live order path's residue (locks, partial fills); this is git rewinding tracked store files, not the order path; F32-REGIME-LOOPS-NOT-RUNNING: F32 is two loops that were not registered or running; here every loop runs and its store is rewound underneath it; F50-PASS-CANNOT-BE-REVOKED: F50 is a pass verdict that cannot be revoked; this is a version-control operation rewinding live append-only files.",

@@ -222,6 +222,14 @@ def run_arch_light(run_on: str, receipts: list) -> None:
             d_detail = ("class table and tree agree" if not hit else "; ".join(
                 f"{k} {len(v)}: {', '.join(v[:3])}{' ...' if len(v) > 3 else ''}"
                 for k, v in hit.items()))
+            # 2026-10-15 (addendum 715's fault candidate 3): AFTER the read,
+            # record what is on disk tonight, so a D/E store deleted before a
+            # later night reads `lost` there instead of vanishing from the
+            # receipt. Out of the tree; a failure is said in the detail.
+            try:
+                _LS.note_seen(".", run_on)
+            except Exception as exc:
+                d_detail += f" (seen record not written: {type(exc).__name__}: {exc})"
     except Exception as exc:                                  # said, never silent
         d_out, d_detail = "ERROR", f"could not run: {type(exc).__name__}: {exc}"
     receipts.append(CheckReceipt(

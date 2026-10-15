@@ -83552,3 +83552,66 @@ Said in answer to item 4 of the 2026-10-15 sitting, CL-105: "how provisional rul
 
 RULINGS: one ruled by Hussain 2026-10-15, verbatim above (CL-105: the route through his assistant session; break-tested provisionals stand as built; rebuild only on a rule-against); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum); `CLAUDE.md` (one dated addition, appended).
+
+## Addendum 719 — F58 follow-up: the two builds addendum 715's ratification made owed in `L52 CR-LIVE-STORES` are DONE — `bg_trusted_prefix.json` is class S, and a floor-lock timeout is now printed and RECORDED as NOT JUDGED by the daemon manager, never a refusal and never a stop; CL-264 (a deleted evidence store turned the drift receipt GREEN) logged and FIXED in the same build; CL-265 (the ask tier's control file fails OPEN when missing) logged, OPEN, a ruling (2026-10-15)
+
+**Asked for.** Session prod-35, relaying Hussain, asked session prod-07 (F58's second fold, addendum 706) to build items (b) and (c) of addendum 715: R-CL237-2 and R-CL240-1 as ratified with the wording their break tests forced, to log or fix the two fault candidates the F58 break test found beside them, and to flip the "provisional" wording in the files touched. The claim was taken with `--no-ruling-check` because the cluster holds CL-253, an open ruling that none of this work touches.
+
+**The gaps (R3), named before the build.**
+- **R-CL240-1.** The break test's part C wedged a live holder on the floor lock. Every guard waited 30 s, and `daemon_manager` then started all three loops with nothing printed and nothing recorded, over a store planted to have gone backwards (`artifacts/breaktest_provisionals_2026-10-14/f58/partC_a.json`: `"printed": ""` for each loop). The fail-open was ruled; its silence was refuted.
+- **R-CL237-2.** `bg_trusted_prefix.json` was labelled M (memory), but its writer replaces it whole each sweep from that sweep's readings and never reads it back.
+- **CL-264.** `live_stores.drift` built every key from the disk. So `git clean -fd`, deleting an exposed evidence store, took it off the `exposed` list and the receipt read GREEN (`f58/drift_loss.py`).
+
+**Built.**
+- **`adaptive_apex/governance/store_floor.py`.** `GuardVerdict.judged` is False whenever the guard could not read a record it judges by: the lock timed out (named as such, with `LOCK_TIMEOUT`), the floor file was unreadable, or the snapshot's row floor was unread. `record_not_judged` appends one row to `guard_not_judged.jsonl` beside the refusals, under its own row lock, so a wedged floor holder never blocks the record of having been wedged; `not_judged_rows` reads it back.
+- **`scripts/daemon_manager.py` `_store_guard`.** It prints `NOT JUDGED (<action>)` with the reason and what it is doing (starting the loop unchecked, or leaving it running), records the row, and returns None either way. So `start` proceeds and `ensure` stops nothing, as ruled.
+- **`tools/evidence_snapshot.py`.** `status` shows NOT JUDGED per loop and the five newest rows. `accept` on a store that is gone also retires it from `lost`.
+- **`adaptive_apex/governance/live_stores.py`.** `bg_trusted_prefix.json` is S, its basis re-read in code.
+- **`live_stores.drift` gains two keys.** `lost` is a D/E store seen on an earlier night, or held by the newest evidence snapshot, that is absent now. `behind_snapshot` is a D/E store shorter than the snapshot's copy. They are read from an out-of-tree `seen_stores.json` (`note_seen`, `retire`, `read_seen`, `lost_stores`).
+- **`scripts/run_health_checker.py`.** `ARCH.live_store_drift` calls `note_seen` after reading `drift`, on the live tree only. It stays AMBER, never RED, per R-CL237-3.
+
+The comments citing R-CL237-1/2/3 and R-CL240-1 in the files touched now read RATIFIED. Research note §5's heading strikes "provisional", and its §7 is this build's dated addition.
+
+**What each mechanism does that its check does not require.** The not-judged record covers EVERY reason a guard cannot judge (an unreadable floor file or snapshot as well as the timeout), and `status` shows it to a person without the manager running. The seen record makes any D/E store deleted by ANY route read `lost`, including a hand delete, `stash --all` and `clean -x`, not only the `clean -fd` the break test used. Its retirement is the existing accept act, so a deliberate removal is never an alarm.
+
+**Measured on the live tree before the nightly writes anything.** `drift` reads `lost` [] and `behind_snapshot` []: none of the newest snapshot's 71 stores (49 E, 22 D) is missing or shorter. Four register-snapshot indexes the snapshot holds as E are class M since R-CL237-2 and are not judged. `stays_uncommitted` holds tonight's universe file, CL-253's.
+
+**Gate.** `scripts/mc_f58_ratified_followups.py` is GREEN 6 of 6 (`artifacts/f58_ratified_followups_2026-10-15/gate.json`).
+- **Setup.** Seed 715 plus a fresh seed, 20 trials an arm, all real processes: a holder process takes the floor lock and is KILLED after each wedge; the guards run in a worker importing each arm's own `daemon_manager`; every trial gets a fresh repository.
+- **HEAD (4a321a9, code-identical to cd89ca9).** It printed nothing on 40 of 40 wedges and read GREEN after 40 of 40 deletions.
+- **The candidate:**
+  - it printed and recorded every wedged call;
+  - it never refused, and never stopped a running loop;
+  - with the lock free, it still refused every planted rewind and wrote no false note;
+  - it judged again after every kill;
+  - it read `lost` after every deletion, while the twin store left on disk read nothing lost.
+- **Timeout.** Scaled to 0.3 s: what is under test is what the manager does on a timeout, not the 30 s value the break test measured.
+
+**Tests.** `tests/test_cl237_cl240_live_store_drift.py`, 9 → 15 (the before and after counts of this file):
+- one assertion moved, M to S, as ruled;
+- six new tests, with a plant and a twin for each mechanism.
+
+Seven of the 15 fail on HEAD's code: the plants by their defect, the twins because HEAD lacks the functions they call.
+
+**Research** (`research/R-CL237-CL240-live-store-drift-and-floor-lock.md` §7; R24-conforming; graded A and E): a manifest-only loss check was weighed and REJECTED. The break test's store was born after the newest snapshot, which no manifest holds, and the seen record covers exactly that gap.
+
+**Re-scored (R3, the stage):** no scenario under vault `02-scenarios/` bears on the floor guard, live-store drift or store loss (as addendum 706 searched); the set is empty.
+
+**Banked.** CL-264 is folded onto `CR-LIVE-STORES` in `CL_DISPOSITION`. `tests/test_one_register.py`:
+- **`UNFOLDED_CL_BASELINE`** goes 51 → 52 (+2 logged, −1 disposed). Measured with `build_index()` on a copy of the vault's HEAD registers at vault f5296c9 (after this fold's ea9f08a and F66's CL-262 and CL-263): 261 active, 53 without a disposition under HEAD's map, 52 with "264".
+- **`FOLDED_CL_IDS`** gains five ids. HEAD's set was four short of the folded set: 237 and 240, this session's own miss in addendum 706; 202 (F64, addendum 696) and 242 (F25, addendum 713), banked here so that the set equals the folded set. Plus 264.
+
+On disk, the register test also reads rows other sessions have logged and not committed (CL-266 among them); those are theirs to bank.
+
+**Suite.** Before (2026-10-15, about 11:11 to 11:22, overlapping this build's first edits from about 11:16): **8,936 collected in the parallel run, 8,914 passed, 14 failed, 8 skipped**, plus `tests/test_l_metamorphic.py` serially, 3 of 3. No failure is in a file this build changes. After: the dated note below.
+
+**LEFTOVERS:**
+- a wedged holder still costs each guard 30 s (about 90 s an `ensure`) and writes one not-judged row per loop per five-minute `ensure` for as long as the wedge lasts — `LIMIT — R-CL240-1 as ruled; a record, not an alarm`
+- `lost` sees only stores a nightly saw or a snapshot holds; a store born and deleted between two nightlies and never snapshotted is still invisible — `LIMIT — research §7`
+- a deleted dedup or evidence store turned the drift receipt GREEN — `FIXED CL-264`
+- the ask tier's control file fails OPEN when missing or unreadable, so a deleted `ask_rung.json` re-opens a stood-down tier at once (live today: it reads COMMANDS) — `RULING CL-265`
+- `FOLDED_CL_IDS` was four short of the folded set at HEAD, two of them this session's own miss in addendum 706 — `FIXED here (banked)`
+- the 14 suite failures before this build — `LIMIT — not attributed here; none is in a file this build changed`
+
+RULINGS: none asked in this act; none self-resolved. Built under R-CL237-2 and R-CL240-1 as RATIFIED by Hussain 2026-10-15 (addendum 715, verbatim there). RAISED for Hussain through prod-35 (addendum 718's route): CL-265 — what a missing or unreadable ask rung reads. Recommended: unreadable reads COMMANDS; a missing file re-derives the rung from its two ledgers and reads the ruled initial ASK only when both are empty.
+FILES: `adaptive_apex/governance/store_floor.py`; `adaptive_apex/governance/live_stores.py`; `scripts/daemon_manager.py` (`_store_guard`); `tools/evidence_snapshot.py`; `scripts/run_health_checker.py` (`run_arch_light`); `scripts/mc_f58_ratified_followups.py` (new); `artifacts/f58_ratified_followups_2026-10-15/gate.json` (new); `tests/test_cl237_cl240_live_store_drift.py`; `research/R-CL237-CL240-live-store-drift-and-floor-lock.md`; `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION` "264"); `tests/test_one_register.py` (`FOLDED_CL_IDS`, `UNFOLDED_CL_BASELINE` 51 to 52); `adaptive_apex/health/benchmark.py` (`FAULT_CLASS` CL-264, CL-265); `tools/fold_clusters.py` (F58's rows); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (L52 note, CL-264 FOLDED, CL-265; vault commit ea9f08a)

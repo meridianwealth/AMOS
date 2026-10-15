@@ -1247,6 +1247,10 @@ CL_DISPOSITION: dict = {
     # under its lock, re-read inside the hold.
     "237": "CR-LIVE-STORES",
     "240": "CR-LIVE-STORES",
+    # F58 follow-up (2026-10-15, session prod-07, addendum 719): CL-264 - a
+    # deleted dedup or evidence store turned the drift receipt GREEN; logged
+    # through the door and FIXED in the same build. CL-265 stays OPEN in F58.
+    "264": "CR-LIVE-STORES",
     # F10 LOOP-COST-INPUT (2026-10-12, session eb33a9, addendum 685): the
     # creation loop never asked the registry about an instrument the fabric
     # did not target and keyed its fallback on the universe bucket's name;

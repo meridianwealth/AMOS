@@ -273,16 +273,39 @@ def _store_guard(name: str, action: str):
     the newest evidence snapshot. A refused loop is simply not running, so
     the P0 "DAEMON NOT RUNNING" alert already raised for any `LOOPS` member
     tells a person. FAIL-OPEN: a guard that cannot read its records lets the
-    loop run and the line says so."""
+    loop run and the line says so.
+
+    NOT JUDGED (R-CL240-1, ratified 2026-10-15, addendum 715): the break test
+    wedged the floor lock and this function returned None after 30 s with
+    nothing printed, so `start` launched every loop unchecked and silently.
+    Now a verdict that could not judge is PRINTED and RECORDED
+    (`store_floor.record_not_judged`) and still returns None: never a
+    refusal, and never a stop of a running loop."""
+    import datetime as _dt
     try:
         from adaptive_apex.governance import store_floor as _SF
         v = _SF.restart_guard(ROOT, name)
     except Exception as exc:                       # pragma: no cover - fail-open
-        print(f"{name}: live-store guard not judged ({type(exc).__name__}: {exc}) — fail-open")
+        print(f"{name}: live-store guard NOT JUDGED ({action}) — {type(exc).__name__}: "
+              f"{exc}; fail-open")
+        try:
+            from adaptive_apex.governance import store_floor as _SF2
+            _SF2.record_not_judged(ROOT, _SF2.GuardVerdict(
+                name, True, note=f"guard raised: {type(exc).__name__}: {exc}", judged=False),
+                _dt.date.today().isoformat(), action)
+        except Exception:
+            pass
         return None
     if v.ok:
+        if not v.judged:
+            outcome = "starting it unchecked" if action == "start" else "left running"
+            print(f"{name}: live-store guard NOT JUDGED ({action}) — {v.note}; {outcome}, "
+                  f"never stopped on this (R-CL240-1)")
+            try:
+                _SF.record_not_judged(ROOT, v, _dt.date.today().isoformat(), action)
+            except Exception as exc:               # pragma: no cover
+                print(f"  (the not-judged row was not recorded: {type(exc).__name__}: {exc})")
         return None
-    import datetime as _dt
     try:
         _SF.record_refusal(ROOT, v, _dt.date.today().isoformat(), action)
     except Exception:                              # pragma: no cover

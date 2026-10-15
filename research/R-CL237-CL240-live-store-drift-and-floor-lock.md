@@ -135,7 +135,7 @@ The vault's "never a false alarm" (addendum 687's honest limit 2) is refuted
 by the accept column: HEAD put back an accepted-away floor in up to 9 of 10
 trials, which re-refuses a loop a person released.
 
-## 5. Rulings this build needed, resolved here (self-resolved, PROVISIONAL)
+## 5. Rulings this build needed, resolved here (~~self-resolved, PROVISIONAL~~ — all four RATIFIED by Hussain 2026-10-15, ledger addendum 715, two with the wording the break test forced; see §7)
 
 - **R-CL237-1 — `ask_plants.jsonl` is class E**, not the census's W. Basis:
   the ruling's own words keep "write-once files" in git, and its writer
@@ -186,3 +186,81 @@ narrower picture of CL-237 (four paths; the real set is twelve exposed or
 unclaimed, including an evidence ledger) and decides between the ignore
 designs, which no source could. The vault's "never a false alarm" for CL-240
 is refuted by the gate's accept arm.
+
+## 7. Dated addition, 2026-10-15 — the two builds addendum 715 made owed, and one fault beside them (session prod-07, addendum 719)
+
+**The rulings as ratified** (Hussain, *"for item 1 the recommendation is
+accepted"*, addendum 715). R-CL237-1 and R-CL237-3 RATIFIED as worded (R-CL237-1
+with the limit that the store is really a mixed class D, same disposition).
+R-CL237-2 RATIFIED with the forced wording: three classes stand, and
+`bg_trusted_prefix.json` is **S, not M**. R-CL240-1 RATIFIED with the forced
+wording: the 30 s timeout is kept; **on a timeout the daemon manager prints and
+records a not-judged note instead of starting the loop silently, and never stops
+a running loop on it.** §5's text above is the reading as first proposed; it is
+kept, not rewritten.
+
+**R-CL237-2, the class move (built).** Read again in code: `scripts/loop_background.py`
+writes `bg_trusted_prefix.json` whole at sweep end from THAT sweep's readings and
+never reads it back; its one reader is the gate `scripts/mc_cl41_required_depth.py`.
+That is S (derived, re-derived every sweep), not M (state read back to resume).
+S and M share a disposition (both leave git, neither is snapshotted), so the
+ignore block, the snapshot set and the guard are unchanged; only the label, its
+basis and the class test move.
+
+**R-CL240-1, the not-judged note (built).** The break test's part C wedged a
+live holder on the floor lock: every guard waited 30 s and the manager started
+all three loops with nothing printed, over a store planted to have gone
+backwards. Now `restart_guard` marks a verdict it could not judge
+(`judged=False`, the reason in `note`: the lock timed out, the floor file or the
+snapshot was unreadable); `daemon_manager._store_guard` prints it and appends a
+row to `guard_not_judged.jsonl` beside the refusals (its own row lock, so a
+wedged floor holder never blocks the record of having been wedged), and returns
+None either way, so `start` proceeds and `ensure` stops nothing.
+`tools/evidence_snapshot.py status` prints the newest rows.
+
+**CL-264, found by the same break test, FIXED in this build** (the leftovers
+rule, addendum 700: inside this build's own diff, the drift receipt being this
+fold's own mechanism; no HALT class; no check changed; its own plant and twin).
+`git clean -fd` deleted an EXPOSED evidence store and `ARCH.live_store_drift`
+read GREEN, because every key was built from the disk. Two keys now read what
+is gone: `lost` (a D/E store seen on an earlier night, or held by the newest
+evidence snapshot, and absent now) and `behind_snapshot` (a D/E store shorter
+than the snapshot's copy). What was seen is recorded out of the tree
+(`seen_stores.json` under `live_stores.home`) by `note_seen`, which the nightly
+calls AFTER reading `drift`; a store gone on purpose is retired by the person's
+existing act, `tools/evidence_snapshot.py accept` on the absent path. Measured
+on the live tree before it ran: none of the snapshot's 71 stores is missing or
+shorter; four register-snapshot indexes the snapshot holds as E are class M
+since R-CL237-2 and are not judged.
+
+**Gate** (`scripts/mc_f58_ratified_followups.py`, record
+`artifacts/f58_ratified_followups_2026-10-15/gate.json`): GREEN 6 of 6 on seed
+715 and a fresh seed, 20 trials an arm, real processes (a holder process killed
+after each wedge; the guards in a worker importing each arm's own
+`daemon_manager`; a fresh repository per trial). HEAD (4a321a9, code identical to
+cd89ca9) printed nothing on 40 of 40 wedges and read GREEN after 40 of 40
+deletions; the candidate printed and recorded every wedged call, never refused,
+still refused every planted rewind with the lock free, judged again after every
+kill, and read `lost` after every deletion with its twin reading nothing lost.
+The timeout is scaled to 0.3 s in the gate: under test is what the manager does
+on a timeout, not the 30 s value, which the break test measured.
+
+**Graded sources for the additions.** A — git-clean documentation ("only files
+unknown to Git are removed"), already §2's, for why a deleted store cannot be
+listed from the disk. E — the gate above and the break test it reproduces. No
+external source argues for a receipt that reads GREEN after a loss; the opposing
+design weighed was a manifest-only check (the snapshot alone), REJECTED because
+the break test's store was born after the newest snapshot and no manifest holds
+it — the seen record covers exactly that gap.
+
+**Limits.**
+- A wedged holder still costs each guard 30 s, so an `ensure` over three loops
+  waits about 90 s, and a lasting wedge writes one not-judged row per loop per
+  five-minute `ensure` — a record by design, not an alarm. Nothing pages on it;
+  the P0 `DAEMON NOT RUNNING` path is untouched because no loop is stopped.
+- `lost` is judged against nights the nightly ran on the live tree: a store born
+  and deleted between two nightlies, and never snapshotted, is still invisible.
+- CL-265 (the ask tier's control file fails OPEN when missing) was found by the
+  same break test and is OUTSIDE this diff (`adaptive_apex/alerts/ask.py`); logged
+  through the door, OPEN, and it needs Hussain: failing closed is absorbing today.
+

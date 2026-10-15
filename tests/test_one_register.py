@@ -639,7 +639,17 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: and this file's `_cl` filter, twice, identical: **257 active, 206 disposed, 51 without**
 #: (max id 261); HEAD's dispositions alone read 54 on the same vault
 #: (52 plus the two new rows).
-UNFOLDED_CL_BASELINE = 51   # LOWERED 2026-10-14 by the F28 fold (-3 disposed, +2 logged), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 51~~   # LOWERED 2026-10-14 by the F28 fold (-3 disposed, +2 logged), measured on HEAD+mine
+#: RAISED 2026-10-15 by the F58 follow-up (session prod-07, addendum 719): CL-264
+#: and CL-265 logged through the door (+2), CL-264 FIXED and disposed in the same
+#: build (-1): net +1. MEASURED with `build_index()` and this file's `_cl` filter
+#: on a copy of the vault's HEAD registers at vault f5296c9 (after this fold's
+#: ea9f08a and F66's CL-262/263): 261 active CL issuances, 53 without a
+#: disposition under HEAD's CL_DISPOSITION and 52 with the "264" disposition;
+#: rows on disk and not committed are their sessions' to bank. The same measurement
+#: found FOLDED_CL_IDS four short of the folded set (202, 237, 240, 242: two of
+#: them this fold's own earlier miss, addendum 706), banked above.
+UNFOLDED_CL_BASELINE = 52   # RAISED 2026-10-15 by the F58 follow-up (+2 logged, -1 disposed), measured on HEAD+mine
 #: F77 / CL-248 (session prod-f77, addendum 712, L65 CR-BREADTH-RECORD-SCHEDULED)
 #: MEASURED, not reasoned: the vault at 3a92c34 plus this fold's L65, CL-248's
 #: Status cell and CL-259 (logged through the door by this fold, OPEN in F13),
@@ -1347,6 +1357,11 @@ FOLDED_CL_IDS = frozenset({
     "248",    # L65 CR-BREADTH-RECORD-SCHEDULED — R5's yearly record taken by the nightly on the first night due, anchored, write-once, point in time (F77, addendum 712)
     "232",    # L49 CR-ARTIFACT-RECORDS - working files in a scratch run, a record set published whole (F66 second fold)
     "235",    # L49 CR-ARTIFACT-RECORDS - the in-place census counts write sites (F66 second fold)
+    "237",    # L52 CR-LIVE-STORES - the class table is read against the tree nightly; the ignore block takes stores born after the act (F58 second fold, addendum 706; banked here, addendum 719)
+    "240",    # L52 CR-LIVE-STORES - the floor file is read and written only under its lock (F58 second fold, addendum 706; banked here, addendum 719)
+    "202",    # L60 CR-RETURN-UNITS - disposed by F64 (addendum 696) and never banked here; banked by addendum 719 so the set equals the folded set
+    "242",    # L26 CR-GOV-CITED-RULINGS - disposed by F25 (addendum 713) and never banked here; banked by addendum 719
+    "264",    # L52 CR-LIVE-STORES - a deleted D/E store reads `lost`, never GREEN; FIXED in the same build (addendum 719)
     "262",    # L49 CR-ARTIFACT-RECORDS - the fold's own new gate declared, the backlog test GREEN (F66 ratification, 2026-10-15)
     "263",    # L49 CR-ARTIFACT-RECORDS - the gate's HEAD plant pinned to the pre-fold commit (F66 ratification, 2026-10-15)
 })

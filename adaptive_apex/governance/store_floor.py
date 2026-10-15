@@ -59,6 +59,16 @@ FAIL-OPEN where git or the floor file cannot be read: the guard says so in
 its verdict and does not refuse. A guard that stops the estate because it
 cannot read its own record is the false-alarm failure; the nightly monitor
 still runs.
+
+NOT JUDGED IS SAID AND RECORDED (R-CL240-1, RATIFIED by Hussain 2026-10-15
+with the wording its break test forced, ledger addendum 715). The break test
+held a live process on the floor lock: every guard waited the full 30 s and
+`daemon_manager` then started all three loops with NOTHING printed and
+nothing recorded, over a store planted to have gone backwards. The ruling
+keeps the 30 s and the fail-open, and makes it visible: a verdict that could
+not judge carries `judged=False` and its reason, the manager prints it and
+appends it to `NOT_JUDGED` beside the refusals, and it NEVER stops a running
+loop on it. A not-judged verdict is never a refusal.
 """
 
 from __future__ import annotations
@@ -77,8 +87,13 @@ TAIL = 65536
 FLOORS = "floors.json"
 ACCEPTS = "floor_accepts.jsonl"
 REFUSALS = "guard_refusals.jsonl"
+#: R-CL240-1: one row per guard that could not judge, and what the manager
+#: then did (started the loop unchecked, or left it running).
+NOT_JUDGED = "guard_not_judged.jsonl"
 OK_STATES = frozenset({"GROWN", "SAME", "FIRST"})
-#: CL-240. R1 — chosen a priori: `locked_append.pair_lock`'s own default, so
+#: CL-240. R-CL240-1, RATIFIED 2026-10-15 (addendum 715): the value holds —
+#: the break test found no legitimate hold above 0.031 s. R1 — chosen a
+#: priori: `locked_append.pair_lock`'s own default, so
 #: a floor writer waits exactly as long as every other serialised estate
 #: read-or-write. A hold is one or a few 64 KiB tail hashes plus a small JSON
 #: replace (measured in `scripts/mc_cl240_floor_lock.py`), so only a wedged
@@ -142,7 +157,8 @@ class Floors:
 
     A lock not obtained within `LOCK_TIMEOUT` raises `AppendLockTimeout`
     before anything is read or written; `restart_guard` reads every
-    exception as "not judged" and FAILS OPEN, said aloud, as it always has."""
+    exception as "not judged" (`judged=False`) and FAILS OPEN, and the
+    manager prints and records it (R-CL240-1, ratified)."""
 
     def __init__(self, repo: str, root: Optional[str] = None) -> None:
         self.repo = repo
@@ -262,6 +278,10 @@ class GuardVerdict:
     readings: List[Reading] = field(default_factory=list)
     snapshot_short: List[Tuple[str, int, int]] = field(default_factory=list)
     note: str = ""
+    #: False when the guard could not read a record it judges by (the floor
+    #: lock timed out, the floor file or the snapshot was unreadable). `ok`
+    #: is then True — fail-open — and `note` says why (R-CL240-1).
+    judged: bool = True
 
     def reason(self) -> str:
         bad = [f"{r.path} {r.state} ({r.detail})" for r in self.readings
@@ -289,7 +309,11 @@ def restart_guard(repo: str, loop: str, *, root: Optional[str] = None,
     try:
         readings = Floors(repo, root).observe(rels)
     except Exception as exc:                       # fail-open, said aloud
-        return GuardVerdict(loop, True, note=f"floor unreadable, not judged: {exc}")
+        from adaptive_apex.governance.locked_append import AppendLockTimeout
+        why = (f"floor lock not obtained in {LOCK_TIMEOUT:g} s (a live holder is wedged "
+               f"or slow), not judged" if isinstance(exc, AppendLockTimeout)
+               else f"floor unreadable, not judged: {type(exc).__name__}: {exc}")
+        return GuardVerdict(loop, True, note=why, judged=False)
     short = []
     if check_snapshot:
         try:
@@ -304,8 +328,10 @@ def restart_guard(repo: str, loop: str, *, root: Optional[str] = None,
                     if n < int(e["rows"]):
                         short.append((rel, n, int(e["rows"])))
         except Exception as exc:
+            # the floors were judged; the snapshot's row floor was not
             return GuardVerdict(loop, all(r.state in OK_STATES for r in readings), readings,
-                                note=f"snapshot not read: {exc}")
+                                note=f"snapshot not read, its row floor not judged: {exc}",
+                                judged=False)
     ok = all(r.state in OK_STATES for r in readings) and not short
     return GuardVerdict(loop, ok, readings, short)
 
@@ -320,3 +346,34 @@ def record_refusal(repo: str, verdict: GuardVerdict, on: str, action: str,
                      "tools/evidence_snapshot.py accept <path> --reason ..."}
     with open(os.path.join(root, REFUSALS), "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, sort_keys=True) + "\n")
+
+
+def record_not_judged(repo: str, verdict: GuardVerdict, on: str, action: str,
+                      root: Optional[str] = None) -> dict:
+    """R-CL240-1: append what a guard that could NOT judge led the manager to
+    do. `action` is the manager's act ("start" -> the loop was started
+    unchecked; "stop-running" -> the running loop was left running)."""
+    root = root or LS.home(repo)
+    os.makedirs(root, exist_ok=True)
+    row = {"on": on, "loop": verdict.loop, "action": action, "note": verdict.note,
+           "outcome": ("started unchecked" if action == "start" else "left running unchecked")}
+    # its own row lock (`.lock`), not the floor file's pair lock, so a wedged
+    # floor holder never blocks the record of having been wedged
+    from adaptive_apex.governance.locked_append import append_line
+    append_line(os.path.join(root, NOT_JUDGED), json.dumps(row, sort_keys=True))
+    return row
+
+
+def not_judged_rows(repo: str, root: Optional[str] = None) -> List[dict]:
+    p = os.path.join(root or LS.home(repo), NOT_JUDGED)
+    if not os.path.exists(p):
+        return []
+    out = []
+    with open(p, encoding="utf-8") as fh:
+        for ln in fh:
+            if ln.strip():
+                try:
+                    out.append(json.loads(ln))
+                except ValueError:
+                    out.append({"unreadable": ln.strip()[:200]})
+    return out

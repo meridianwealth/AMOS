@@ -135,9 +135,17 @@ def census_class(p: str) -> str:
 #: first; `census_class` never does, so the agreement test is untouched.
 #:
 #: ask_plants is the one RECLASSIFIED path, and the reading is R-CL237-1
-#: (self-resolved, provisional — research note §5): the census named it
+#: (~~self-resolved, provisional~~ RATIFIED by Hussain 2026-10-15, ledger
+#: addendum 715, with the limit its break test found: the store is really a
+#: mixed class D, same disposition — research note §5): the census named it
 #: write-once, and the ruling's own words keep "write-once files" in git;
 #: its writer APPENDS, so the ruling's words put it with the live records.
+#:
+#: The other classes here are R-CL237-2, RATIFIED the same day with the
+#: wording the break test forced: three stood as read, and
+#: `bg_trusted_prefix.json` is S, not M — its writer replaces it whole each
+#: sweep from that sweep's own readings, so losing it loses nothing the next
+#: sweep does not write again, and its one reader is a gate script.
 AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
     "data/alerts/ask_plants.jsonl": (E, (
         "census W, contradicted by its writer: `alerts/ask.py` record_plant APPENDS one row "
@@ -150,9 +158,11 @@ AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
     "data/live/execution_delay.json": (S, (
         "written whole by `scripts/measure_execution_delay.py` ('the latest reading; the "
         "journal is the record'), re-derived from the order-event journal each run")),
-    "data/loop_state/bg_trusted_prefix.json": (M, (
-        "written whole at sweep end by `scripts/loop_background.py`, in the block that writes "
-        "bg_data_gate.json (census M); read back by `scripts/mc_cl41_required_depth.py`")),
+    "data/loop_state/bg_trusted_prefix.json": (S, (
+        "written whole at sweep end by `scripts/loop_background.py` from THAT sweep's "
+        "trusted-prefix readings (`tsx.fold` of _TRUSTED_READINGS), never read back by the "
+        "loop; its one reader is the gate `scripts/mc_cl41_required_depth.py` - derived, "
+        "re-derived every sweep (R-CL237-2 as ratified 2026-10-15: S, not M)")),
 }
 #: Prefixes read the same way (a directory one writer owns).
 AFTER_CENSUS_PREFIX: Tuple[Tuple[str, str, str], ...] = (
@@ -279,7 +289,20 @@ def drift(repo: str) -> Dict[str, List[str]]:
                          write-once or a fixture — read its writer
       stays_uncommitted  a class that stays in git, untracked and not
                          ignored: ruled to be in git, and nobody committed it
-    Fixture directories are not walked (`on_disk`), as everywhere here."""
+      lost               a dedup or evidence store (D/E) that was SEEN on disk
+                         or is held by the newest evidence snapshot, and is
+                         gone now — unless a person retired it (`retire`)
+      behind_snapshot    a D/E store on disk SHORTER than the newest evidence
+                         snapshot's copy of it: a rewind
+    Fixture directories are not walked (`on_disk`), as everywhere here.
+
+    The last two were added 2026-10-15 (fault candidate 3 of the addendum 715
+    break test, `f58/drift_loss.py` in its artifact folder): `git clean -fd`
+    deleted an EXPOSED evidence store and the receipt turned GREEN, because
+    `exposed` lists what is on disk and the store no longer was. Nothing that
+    is gone can be listed from the disk; it is listed from what was seen
+    (`note_seen`, written by the nightly, out of the tree) and from the
+    snapshot manifest."""
     allc = frozenset({F, W, R, L, K, M, D, E, S, U})
     disk = on_disk(repo, allc)
     tracked_set = set(tracked(repo))
@@ -292,7 +315,99 @@ def drift(repo: str) -> Dict[str, List[str]]:
         "tracked_leaving": tracked_leaving(repo),
         "tracked_written": sorted(p for p in changed if p and classify(p) in STAYS),
         "stays_uncommitted": sorted(p for p in open_ if classify(p) in STAYS),
+        **lost_stores(repo),
     }
+
+
+# ------------------------------------------- stores that went missing (2026-10-15)
+SEEN = "seen_stores.json"
+
+
+def _seen_path(repo: str, root: Optional[str] = None) -> str:
+    return os.path.join(root or home(repo), SEEN)
+
+
+def read_seen(repo: str, root: Optional[str] = None) -> dict:
+    """{"seen": {path: {"first_on": day}}, "retired": {path: {"on", "reason"}}}."""
+    import json
+    p = _seen_path(repo, root)
+    if not os.path.exists(p):
+        return {"seen": {}, "retired": {}}
+    with open(p, encoding="utf-8") as fh:
+        d = json.load(fh)
+    d.setdefault("seen", {})
+    d.setdefault("retired", {})
+    return d
+
+
+def _write_seen(repo: str, d: dict, root: Optional[str] = None) -> None:
+    import json
+    from adaptive_apex.runtime.durable_replace import replace
+    p = _seen_path(repo, root)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    tmp = f"{p}.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(d, fh, sort_keys=True, indent=1)
+    replace(tmp, p)
+
+
+def note_seen(repo: str, on: str, root: Optional[str] = None) -> int:
+    """Record every D/E store now on disk as SEEN, out of the tree, under the
+    pair lock (the floors' discipline, CL-240). A store seen again after being
+    retired is un-retired. Returns how many paths were new. The nightly calls
+    it AFTER reading `drift`, so tonight's loss is judged against what an
+    earlier night saw."""
+    from adaptive_apex.governance.locked_append import pair_lock
+    p = _seen_path(repo, root)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with pair_lock(p):
+        d = read_seen(repo, root)
+        new = 0
+        for rel in on_disk(repo, SNAPSHOT):
+            if rel not in d["seen"]:
+                d["seen"][rel] = {"first_on": on}
+                new += 1
+            d["retired"].pop(rel, None)
+        _write_seen(repo, d, root)
+    return new
+
+
+def retire(repo: str, rel: str, reason: str, on: str, root: Optional[str] = None) -> dict:
+    """A person's act: a D/E store that is gone ON PURPOSE stops reading as lost."""
+    from adaptive_apex.governance.locked_append import pair_lock
+    if not reason.strip():
+        raise ValueError("a retirement needs its reason")
+    p = _seen_path(repo, root)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with pair_lock(p):
+        d = read_seen(repo, root)
+        d["retired"][rel] = {"on": on, "reason": reason}
+        _write_seen(repo, d, root)
+    return d["retired"][rel]
+
+
+def lost_stores(repo: str, root: Optional[str] = None) -> Dict[str, List[str]]:
+    """`lost` and `behind_snapshot` (see `drift`). READS only. No seen record
+    and no evidence branch read as nothing lost: there is nothing to have lost
+    it against, and the first night writes the seen record."""
+    try:
+        seen = read_seen(repo, root)
+    except (OSError, ValueError, RuntimeError):
+        seen = {"seen": {}, "retired": {}}
+    man: Dict[str, dict] = {}
+    try:
+        from adaptive_apex.governance import evidence_snapshot as ES
+        tip = ES.newest(repo)
+        man = ES.manifest(repo, tip) if tip else {}
+    except Exception:
+        man = {}
+    held = {p: e for p, e in man.items() if classify(p) in SNAPSHOT}
+    cands = (set(seen["seen"]) | set(held)) - set(seen["retired"])
+    lost = sorted(p for p in cands if not os.path.exists(os.path.join(repo, p)))
+    behind = sorted(p for p, e in held.items()
+                    if p not in seen["retired"] and os.path.exists(os.path.join(repo, p))
+                    and os.path.getsize(os.path.join(repo, p)) < int(e.get("bytes", 0)))
+    return {"lost": lost, "behind_snapshot": behind}
 
 
 def on_disk(repo: str, classes=SNAPSHOT) -> List[str]:

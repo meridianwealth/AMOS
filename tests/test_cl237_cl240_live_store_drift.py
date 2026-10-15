@@ -56,7 +56,8 @@ def test_the_after_census_layer_classifies_and_leaves_the_census_untouched():
     assert LS.classify("data/alerts/ask_plants.jsonl") == LS.E
     assert LS.classify("data/alerts/ask_rung.json") == LS.K
     assert LS.classify("data/live/execution_delay.json") == LS.S
-    assert LS.classify("data/loop_state/bg_trusted_prefix.json") == LS.M
+    # R-CL237-2 as RATIFIED 2026-10-15 (addendum 715): S, not M as first read
+    assert LS.classify("data/loop_state/bg_trusted_prefix.json") == LS.S
     assert LS.classify("data/governance/register_snapshots/open-items/ab12.md.gz") == LS.M
     # every entry names a basis, and only ruled classes are used
     ruled = {LS.F, LS.W, LS.R, LS.L, LS.K, LS.M, LS.D, LS.E, LS.S}
@@ -188,3 +189,146 @@ def test_the_floor_file_is_never_read_outside_its_lock():
     held = body.split("def _held", 1)[1].split("    def ", 1)[0]
     assert "pair_lock" in held and "self._read()" in held
     assert body.count("self._read()") == 1
+
+
+# ------------------------------------- R-CL240-1 as ratified (addendum 715)
+def _wedge(path):
+    """Hold the pair lock on `path` from another thread until released."""
+    held, release = threading.Event(), threading.Event()
+
+    def hold():
+        with LA.pair_lock(path):
+            held.set()
+            release.wait(20)
+
+    th = threading.Thread(target=hold)
+    th.start()
+    assert held.wait(10)
+    return release, th
+
+
+def _dm(monkeypatch, repo, tmp_path):
+    sys.path.insert(0, str(REPO / "scripts"))
+    import daemon_manager as dm
+    monkeypatch.setattr(dm, "ROOT", str(repo))
+    monkeypatch.setattr(dm, "PID_DIR", str(tmp_path / "pids"))
+    return dm
+
+
+def test_a_wedged_floor_lock_is_printed_and_recorded_never_silent(repo, tmp_path, monkeypatch):
+    # PLANT: the break test's wedge. Before the ruling the manager returned
+    # None after the timeout with NOTHING printed and nothing recorded.
+    dm = _dm(monkeypatch, repo, tmp_path)
+    SF.Floors(str(repo)).observe(["data/trials/kc4_pool.jsonl"])
+    release, th = _wedge(str(Path(LS.home(str(repo))) / SF.FLOORS))
+    try:
+        monkeypatch.setattr(SF, "LOCK_TIMEOUT", 0.05)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            assert dm._store_guard("creation", "start") is None           # fail-open kept
+            assert dm._store_guard("creation", "stop-running") is None    # never a stop
+        out = buf.getvalue()
+        assert out.count("NOT JUDGED") == 2 and "floor lock not obtained" in out
+        rows = SF.not_judged_rows(str(repo))
+        assert [(r["loop"], r["action"], r["outcome"]) for r in rows] == [
+            ("creation", "start", "started unchecked"),
+            ("creation", "stop-running", "left running unchecked")]
+        assert all("not judged" in r["note"] for r in rows)
+    finally:
+        release.set()
+        th.join(10)
+
+
+def test_an_unwedged_guard_records_no_not_judged_row_and_still_refuses(repo, tmp_path, monkeypatch):
+    # TWIN: the same loop with the lock free judges, says nothing extra, and a
+    # store that went backwards is still REFUSED, not "not judged"
+    dm = _dm(monkeypatch, repo, tmp_path)
+    rel = "data/trials/kc4_pool.jsonl"
+    _grow(repo, rel, 10)
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        assert dm._store_guard("creation", "start") is None
+    assert "NOT JUDGED" not in buf.getvalue() and SF.not_judged_rows(str(repo)) == []
+    (repo / rel).write_text('{"i":0}\n')                        # went backwards
+    with redirect_stdout(io.StringIO()):
+        refused = dm._store_guard("creation", "start")
+    assert refused and "REFUSED" in refused and SF.not_judged_rows(str(repo)) == []
+
+
+def test_start_under_a_wedge_launches_and_says_so(repo, tmp_path, monkeypatch):
+    dm = _dm(monkeypatch, repo, tmp_path)
+    SF.Floors(str(repo)).observe(["data/trials/kc4_pool.jsonl"])
+    import types
+    spawned = []
+    proxy = types.SimpleNamespace(**{k: getattr(subprocess, k) for k in dir(subprocess)
+                                     if not k.startswith("__")})
+
+    class _P:
+        pid = 999999
+
+    proxy.Popen = lambda *a, **k: (spawned.append(a), _P())[1]
+    monkeypatch.setattr(dm, "subprocess", proxy)
+    monkeypatch.setattr(dm, "_proc_create_time", lambda pid: None)
+    release, th = _wedge(str(Path(LS.home(str(repo))) / SF.FLOORS))
+    try:
+        monkeypatch.setattr(SF, "LOCK_TIMEOUT", 0.05)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            out = dm.start("creation")
+        assert "STARTED" in out and spawned                    # the ruled fail-open
+        assert "NOT JUDGED (start)" in buf.getvalue()          # ... said aloud
+        assert SF.not_judged_rows(str(repo))[-1]["outcome"] == "started unchecked"
+    finally:
+        release.set()
+        th.join(10)
+
+
+# ---------------------- addendum 715 fault candidate 3: a deleted store
+def test_a_deleted_exposed_evidence_store_reads_lost_not_green(repo, tmp_path):
+    # PLANT: `f58/drift_loss.py` — an exposed E store deleted by `clean -fd`
+    # used to vanish from `exposed` and the receipt read GREEN
+    root = str(tmp_path / "home")
+    rel = "data/loop_state/bg_parked.jsonl"
+    (repo / "data/loop_state").mkdir(parents=True, exist_ok=True)
+    (repo / rel).write_text('{"a":1}\n{"a":2}\n')
+    assert LS.classify(rel) in LS.SNAPSHOT
+    assert LS.lost_stores(str(repo), root)["lost"] == []                # nothing seen yet
+    assert LS.note_seen(str(repo), "2026-10-15", root) >= 1
+    git(repo, "clean", "-fdq")
+    assert not (repo / rel).exists()
+    assert LS.lost_stores(str(repo), root)["lost"] == [rel]
+    assert LS.drift(str(repo))["exposed"] == []                        # the old blind spot
+
+
+def test_a_store_still_on_disk_or_retired_is_not_lost(repo, tmp_path):
+    # TWIN, and the person's way out
+    root = str(tmp_path / "home")
+    rel = "data/loop_state/bg_parked.jsonl"
+    (repo / "data/loop_state").mkdir(parents=True, exist_ok=True)
+    (repo / rel).write_text('{"a":1}\n')
+    LS.note_seen(str(repo), "2026-10-15", root)
+    assert LS.lost_stores(str(repo), root)["lost"] == []
+    (repo / rel).unlink()
+    LS.retire(str(repo), rel, "retired on purpose", "2026-10-15", root)
+    assert LS.lost_stores(str(repo), root)["lost"] == []
+    with pytest.raises(ValueError):
+        LS.retire(str(repo), rel, "  ", "2026-10-15", root)
+    (repo / rel).write_text('{"a":1}\n')                          # born again
+    LS.note_seen(str(repo), "2026-10-16", root)
+    assert rel not in LS.read_seen(str(repo), root)["retired"]
+
+
+def test_a_store_behind_its_snapshot_reads_behind(repo, tmp_path, monkeypatch):
+    from adaptive_apex.governance import evidence_snapshot as ES
+    rel = "data/loop_state/bg_parked.jsonl"
+    (repo / "data/loop_state").mkdir(parents=True, exist_ok=True)
+    (repo / rel).write_text('{"a":1}\n')
+    monkeypatch.setattr(ES, "newest", lambda r: "c0ffee")
+    monkeypatch.setattr(ES, "manifest", lambda r, c: {
+        rel: {"bytes": 100, "rows": 9},
+        "data/alerts/asks.jsonl": {"bytes": 5, "rows": 1},
+        "data/governance/register_snapshots/x/index.jsonl": {"bytes": 5, "rows": 1}})
+    got = LS.lost_stores(str(repo), str(tmp_path / "home"))
+    assert got["behind_snapshot"] == [rel]
+    assert got["lost"] == ["data/alerts/asks.jsonl"]       # a class M path is not judged
+

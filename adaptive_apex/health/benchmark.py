@@ -651,6 +651,12 @@ FAULT_CLASS: Dict[str, str] = {
     # measured: the cap's price in power is a statistical property of a rule,
     # not a defect in a record
     "CL-254": "K00:measured",
+    # addendum 715's fault candidate 3: plant a seen evidence store, delete
+    # it, the receipt must not read GREEN
+    "CL-264": "K15",
+    # the rung file and the ratchet's ledgers disagree once the file is lost;
+    # plant a deleted rung under a GREEN plant
+    "CL-265": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
