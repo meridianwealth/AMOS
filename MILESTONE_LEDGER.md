@@ -84515,3 +84515,15 @@ The six, each RATIFIED as built (evidence: `research/R-CL255-census-reach.md` §
 
 RULINGS: six ratified by Hussain 2026-10-15, verbatim above (R-CL255-1..6); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 743 — R-CL272-1 and the CL-274 check repair CONFIRMED by Hussain: CL-272 stays a stated limit re-opened by any real-cache instance, and F70's S6 line accepts a fail-closed refusal within S1's own margin (2026-10-15)
+
+**Ruled (Hussain, in session with his assistant session prod-35, verbatim):** *"confirmed"*. He said it in answer to *"Do you confirm both?"*, after prod-35 presented the two items from F70's hand-off (prod-18, addendum 741).
+
+- **R-CL272-1.** CL-272 is a stated LIMIT, re-opened by any real-cache instance. The fault: a split whose own bar carries an opposite market move, with a move of the split's size beside it inside the ruled +-3 window, can be placed 1 to 3 bars off. The candidate fix P1 (refuse when the chosen bar's own move is nearer zero than the split) was REFUTED twice under hashed rules (`artifacts/f70_close_2026-10-15/prereg_cl272.md`). It refused exact placements about as often as it fixed wrong ones: on twenty fresh seeds it refused 17 exact placements against none misplaced. Placing at the ex-date open would breach R-F70-1's ratified 8-sd placement standard. Real cache: 0 instances.
+- **The CL-274 repair, a CHECK change, confirmed as its own act.** F70's S6 now accepts a fail-closed refusal (the series unchanged) between 1x and 2x `WITNESS_PLACE_K` nominal, which is S1's own margin. ALREADY_ADJUSTED is still RED at every z. It was adopted under its own pre-registered rule (`artifacts/f70_close_2026-10-15/prereg_cl274.md`, hashed): GREEN on the two seeds it failed and on ten fresh ones, with every plant's verdict unchanged. R3 forbids changing a check in the same act as a build. This change was made to the check alone and is now ruled on as its own act.
+
+**What this changes.** No code: both were built under addendum 741. F70 is DONE.
+
+RULINGS: two confirmed by Hussain 2026-10-15, verbatim above (R-CL272-1; the CL-274 check repair); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
