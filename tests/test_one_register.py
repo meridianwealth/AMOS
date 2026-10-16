@@ -749,7 +749,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: same way, reads 48 against the struck literal 49 above, which was measured
 #: against the vault WORKING copy (a peer's uncommitted row); 47 is the
 #: committed state's own figure.
-UNFOLDED_CL_BASELINE = 47   # LOWERED 2026-10-16 by CL-289's repair (F22 third fold, cf3a9a7), measured
+#: ~~UNFOLDED_CL_BASELINE = 47~~   # LOWERED 2026-10-16 by CL-289's repair (F22 third fold, cf3a9a7), measured
+UNFOLDED_CL_BASELINE = 48   # RAISED 2026-10-16 (+1: CL-295 logged OPEN through the door, cluster F87; addendum 769), MEASURED with build_index() and this file's own filter on repo HEAD 02690b6 and vault HEAD plus exactly the CL-295 row: 47 before, 48 after; the peers' uncommitted door rows on the vault working copy are not counted
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.

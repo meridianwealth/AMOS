@@ -85616,3 +85616,66 @@ FILES: `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: one ruled by Hussain 2026-10-16, verbatim above (CL-72, option (a)); none asked; none self-resolved. CL-62's clock question stands as ruled on 2026-08-14.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 769 — addendum 763 RESEARCHED and BREAK-TESTED: adopt-under-cooldown works only with three numbers fixed before the first adoption, and the numbers are forced by the parameter's own noise: a window of 3,767 daily bars (about ten years) for D7's regime threshold, alpha spent over every decision, a cooldown equal to the window. For a market-data parameter, adoption adds no evidence: the arm is computed, not adopted. A §51 amendment text (D7 §3.2) is raised for Hussain through amos-assistant. CL-295 logged (2026-10-16)
+
+**Asked:** amos-assistant, relaying Hussain under addendum 763 (*"put my formulation into research and breaktesting"*). The assignment: a research note with the pre-registration first, a break-test gate, the two premises held or refuted, a §51 text, and NO code change to F59 or CL-48's paths. Session `prod-b37c06fc`; files claimed through `tools/fold_claim.py` as `ADD763-ADOPT-UNDER-COOLDOWN`. Session prod-f7, which holds CL-48 link 1, agreed the boundary: this addendum owns the general rule, and the tier split's own cooldown defers to it.
+
+**The record:** research note `research/R-ADOPT-UNDER-COOLDOWN.md`. Its §0, the pre-registration, was written before gate version 2 ran. The gate is `scripts/mc_adopt_under_cooldown.py`, record `artifacts/mc_adopt_under_cooldown.json`.
+
+### 1. The premises
+
+- **(a) "one tree today": HELD in substance, REFUTED in one word, and MOVED the same day.** Addendum 763 calls the release model *"still awaiting his acceptance"*. Addendum 717 records it *"accepted"*, conditional on the per-loop inventory, with none of its six build steps started. That is R4 clause (a), recorded and not resolved here. No release directory exists, and `scripts/daemon_manager.py` still starts every loop at `cwd=ROOT`. Since addendum 762 (CL-244), a loop is replaced only onto COMMITTED code, so an uncommitted "adoption" never reaches a loop. A committed one reaches every loop at the next five-minute `ensure`. Neither is a test environment. **What "test environment" means now:** the COMPUTED arm (F59's `if_applied` head already re-runs the causal labeller with the proposed value) and the FENCED re-judge (`scripts/counterfactual_cost_rejudge.py` inside `write_fence`, addendum 762). The note's §2 sets out both.
+- **(b) "an overfitting ratchet unless the three numbers are fixed first": HELD, and sharper.** "Is the new value better" is exactly a coverage test on the MIDPOINT of the two arms, so pairing removes none of the volatility noise, and the midpoint moves by half the move: four times the window (an identity, note §3.1). For a parameter whose effect is computable from market data, both arms are computable at every bar whether or not anything was adopted. **Adoption buys no evidence and carries all the exposure** (note §3.2). That is D7 §4's own grading, followed through.
+
+### 2. Measured and simulated
+
+**Own stores:** the hit chain's variance inflation, median 24.3 over the ten traded-loop instruments (R-F59 §3.2, 18.3–29.8). It gives the window at F59's a-priori material move (0.30 to 0.20), first spent alpha 0.0304 and power 0.80: **3,767 bars** for the replication criterion, **15,065** for the midpoint criterion.
+
+**Gate version 1: RED, from defects of its own design** (run 2026-10-16, `--quick`, no artifact written). Its window was derived for the wrong effect: power 0.225 and 0.325 against a predicted 0.80. Its "unchanged" world gave no policy an occasion, so every RED twin read GREEN. Both are recorded in the note's §5.1.
+
+**Gate version 2: GREEN on every verdict**, 200 worlds a cell, seeds 7, 11, 13 (a confirmation seed version 1 never used) and 739905. Live labeller FILTERED-2. Every world proves the label cache causal and the fast occasion reader equal to `coverage_test`. Two runs were byte-identical; sha1 prefix `a9d1915afc32`.
+
+| policy | stale-evidence ratchet | material power (decision 1) | stale adoptions a world |
+|---|---|---|---|
+| replication, W = C = 3,767 | 0.035–0.055 | **0.975–0.990** | 1.96–2.10 |
+| midpoint, W = C = 15,065 | 0.000 | 0.855–0.885 | 1.00 |
+| no cooldown | 0.035–0.055 | 0.975–0.990 | **3.36–3.60** |
+| 63 bars with spending | 0.945–0.965 | 0.095–0.155 | 48.9–52.6 |
+| 63 bars at the full alpha each time | 0.990–1.000 | — | — |
+| naive: 63 bars, closer wins, no cooldown | **1.000** | 0.375–0.445 | 7.6–8.4 |
+
+Ratchet band 0.0808; power floor 0.7434. **Spending carries the ratchet and the cooldown carries the churn**, as predicted before the run. Removing the cooldown leaves the ratchet unchanged, raises adoptions 1.7× and raises the wrong-value exposure from about 0.27 to 0.43 of the span. **On calendars:** the replication window is 10.3 years of crypto or 15 of equities. The four proposals F59 raised on 2026-10-09 would each be decided around 2036. At our instruments' inflation, power is 0.80 at the median and 0.72 at the worst (XRP-USD). The gate's worlds sit at the easy end.
+
+**Graded sources** (note §4), read this session, verbatim, provenance marked. FOR: Armitage, McPherson & Rowe 1969 (at one remove); Lan & DeMets 1983; Foster & Stine 2008; Johari, Pekelis & Walsh; Blum & Hardt 2015; Hespanha & Morse 1999; Hespanha, Liberzon & Morse 2003. AGAINST: Dwork et al. 2015; Bailey, Borwein, López de Prado & Zhu 2017; DeMiguel, Garlappi & Uppal 2009. Morse 1996 was not reached.
+
+### 3. The general clause and the amendment text
+
+**Credited to prod-f7's tier-split work:** an adoption environment is evidence only where interference stops a value's effect from being computed. Without interference, compute and do not adopt. With interference (the tier split under crowding, realised execution, universe proposals), adopt by a pre-registered design such as a switchback. The text, **D7 §3.2 (proposed)**, ground §51.1(e), a restatement made before any adoption result exists, is in the note's §8. In short:
+- a NON-DECIDING arm is not application;
+- computable means computed;
+- a window, a criterion and a cooldown are registered first;
+- spending runs over every decision on the parameter across instruments;
+- keep or revert is mechanical, with both arms on the record;
+- promotion to the released copy stays A4 behind G6, or a separate dated act;
+- an adoption environment carries a harm rule;
+- no gate threshold, floor or evidence parameter is reached (H45 untouched).
+
+**What it changes, if ratified:**
+- F59 gains a mechanical arm decision at 3,767 bars.
+- `proposal_decide.py` becomes the route to promotion only.
+- CL-48 link 3 reads PENDING THIS AMENDMENT. If ratified, it closes for the market-data class. For the universe class it closes only when an adoption environment exists.
+
+**No code changed in F59, `proposal_decide.py` or CL-48's paths.**
+
+**LEFTOVERS:**
+- F59's whole-history occasion fires on stale evidence after the bounded labeller has absorbed a shift (200 of 200 stale worlds on every seed) — `CL-295`
+- the keep test's first-order correction under long-memory volatility; the gate's worlds are Markov — `CL-203`
+- F59's sweep is under no schedule, so no arm could start today — `CL-195`
+- `vol_quantile` is one global default at about ten call sites, so a per-instrument proposal has no slot to be adopted into — `LIMIT — by design of the current labeller; a per-instrument value is a code change, F59's own how_to_decide line`
+- an always-valid sequential version that could stop early on a large move — `LIMIT — a refinement for the ruling to ask for, not designed here`
+- the adoption environment for the universe class and the tier split — `LIMIT — owed only if D7 §3.2 is ratified, and then by the CL-48 fold`
+- addendum 763's "awaiting acceptance" against 717's "accepted", conditional — `LIMIT — an R4 clause (a) finding, recorded in the note's §2 for the assistant's record`
+
+RULINGS: one RAISED for Hussain through amos-assistant: the §51 amendment D7 §3.2 (note §8), researched and break-tested; recommendation ADOPT with the replication criterion. Five self-resolved and PROVISIONAL inside it, break-tested, nothing built on them, IN FORCE AWAITING PRESENTATION: R-ADOPT-1 (replication over midpoint), R-ADOPT-2 (spending α·6/(π²k²)), R-ADOPT-3 (cooldown equal to the window), R-ADOPT-4 (power 0.80), R-ADOPT-5 (the family is the parameter across all instruments). None ruled.
+FILES: `research/R-ADOPT-UNDER-COOLDOWN.md`; `scripts/mc_adopt_under_cooldown.py`; `artifacts/mc_adopt_under_cooldown.json`; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the fault door's CL-295 lines only); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (the CL-295 row only).

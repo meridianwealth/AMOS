@@ -1132,6 +1132,14 @@ CLUSTERS = (
         tier=2,
         note="Research and break-test first (assignment from Hussain via amos-assistant, 2026-10-16). A row's DONE may retire an order only where the order's own detector agrees; DONE with the condition still firing is a FALSE-DONE finding, never a close. DECLINED PROPOSALS at intake — F21-GOVERNANCE-TOOLING: its mechanism is the register tooling's own reading of rows; this fault is the health estate's work orders having no key to those rows, a join the health side lacks; F27-FAULT-INTAKE: its mechanism is the fault log's intake door; this fault is downstream of intake, in how a health order retires, and the door is used unchanged; F41-STRUCK-HEADING-PARSE: its mechanism is parsing struck headings in done_index; this fault does not concern parsing, only that no health module reads the verified-DONE set at all.",
     ),
+    Cluster(
+        key="F87-OCCASION-STALE-EVIDENCE",
+        mechanism="`adaptive_apex/research/regime_proposals.py`'s occasion and restoring value are computed over the whole labelled history, while the labeller they judge has a bounded memory; evidence older than the labeller's depth describes a labeller state that no longer exists",
+        rows=("295",),
+        files=("adaptive_apex/research/regime_proposals.py", "scripts/mc_f59_regime_proposals.py"),
+        tier=3,
+        note="Measure before choosing a remedy: an occasion over the labeller's own depth (1,008 bars) has an effective sample near 40 at the measured inflation, which F59's §7 says cannot carry the test. So shortening the occasion window trades staleness for power, and the trade must be measured on the stale and material worlds of `scripts/mc_adopt_under_cooldown.py`, not argued. Contingent in practice on addendum 763: while nothing is applied the forward heads already expose stale raises DECLINED PROPOSALS at intake — F32-REGIME-LOOPS-NOT-RUNNING: F32 is a loop with no lifecycle; this fault holds on any single sweep that does run; F60-REGIME-WINDOW-UNBOUNDED: F60's mechanism is the LABELLER's threshold window, and it is folded and correct; this is the OCCASION's evidence window over the labeller's output, a different window in a different function; F65-OCCASION-SIZE-LONG-MEMORY: F65 is the coverage test's SIZE under long-memory volatility, which holds on any window; this is WHICH bars the test reads, and it bites on Markov worlds where F65's size is correct.",
+    ),
 )
 
 

@@ -746,6 +746,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the order id repeats across different conditions; the latest-row read
     # UNDER-counts the open set
     "CL-294": "K08",
+    # F59's coverage occasion reads the whole labelled history, so it fires on
+    # a volatility shift the bounded labeller has already absorbed
+    "CL-295": "K04",
     # the same failure recorded night after night after a close, escalated by
     # nothing
     "CL-296": "K12",
