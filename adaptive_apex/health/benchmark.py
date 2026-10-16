@@ -702,6 +702,15 @@ FAULT_CLASS: Dict[str, str] = {
     # a hole past IBKR's 7-day lookback can be closed only by a venue read the
     # estate has no module for
     "CL-280": "K00:venue",
+    # the registry's liquid US spread is one tick at one day's price: stale as
+    # price moves, a lower bound published as the point
+    "CL-281": "K05",
+    # non-US equity cost has no registered venue schedule: a missing
+    # measurement, no record instance to plant
+    "CL-282": "K00:measured",
+    # a fee-ladder test keyed on a fixed future date against the live ledger:
+    # fails when the calendar reaches it
+    "CL-283": "K11",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

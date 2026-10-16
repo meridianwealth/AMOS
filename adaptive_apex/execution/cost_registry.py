@@ -1516,8 +1516,16 @@ def isus_ibkr_tiered_interim() -> CostSchedule:
         effective_from=ISUS_TIERED_EFFECTIVE,
         #: CLOSED 2026-10-05 at v3's measured switch (`G37`), the same
         #: convention v1 used at the tiered switch. RETAINED, not deleted:
-        #: it was true of its own period and a date inside that period must
-        #: still resolve it.
+        #: ~~it was true of its own period and a date inside that period must
+        #: still resolve it.~~
+        #: *Struck 2026-10-15 (CL-229).* v2 to v3 is a CORRECTION, ruled by
+        #: Hussain (dated note of 2026-10-12 under ledger addendum 665,
+        #: verbatim "yes"; `VERSION_STEPS` below: "v2 MODELLED it wrong"). v2
+        #: was NOT true of its period: the same tiered plan applied throughout
+        #: and v2 added the GBP 1.00 minimum where the venue floors it. It is
+        #: retained because a lookup KNOWN BY a date before the restatement
+        #: (2026-10-09) must still read what the registry answered then; a
+        #: lookup known on or after it resolves v3's terms over this range.
         effective_to=ISUS_MEASURED_EFFECTIVE,
         recorded_at=ISUS_TIERED_RECORDED,
         commission_bps=5.0,
@@ -1618,7 +1626,15 @@ def isus_ibkr_measured() -> CostSchedule:
     5.285 and the minimum moves from `commission_flat_usd` (an addition) to
     `commission_min_usd` (a floor), which is what selects
     `notional_bps_min_v1` over `notional_bps_v1`. v2 closes on the effective
-    date and is RETAINED — it was true of its own period.
+    date and is RETAINED — ~~it was true of its own period~~.
+
+    *Struck 2026-10-15 (CL-229).* v2 was never the fee of its period: this
+    step is a CORRECTION by Hussain's ruling (dated note of 2026-10-12 under
+    ledger addendum 665, "yes"), classified in `VERSION_STEPS` and restated
+    over v2's range by `_register_corrections`. v2 is retained so that a
+    lookup known by a date before the restatement still reads what the
+    registry answered then; it is never the cost of that period for a lookup
+    that knows the correction.
     """
     return CostSchedule(
         schedule_id="ISUS_IBKR_MEASURED",

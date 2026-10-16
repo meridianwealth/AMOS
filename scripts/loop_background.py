@@ -3211,14 +3211,22 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
                       + "; " + _reg.absence_note)
     else:
         _kind = _ccm.cost_kind(sym, trade_via=spec.get("trade_via"))
+        # CL-224: the trade route and the cell's own last close reach the
+        # interim, and `derive_us=True` asks for the per-instrument derivation
+        # of an unregistered US equity (published commission + one tick, or an
+        # identified Roll-15m's 99% upper bound) in place of the constant.
         cost = _ccm.kind_interim(
             _kind, symbol=sym, as_of=run_on, crypto_rt=CLASS_COST["crypto"],
             equity_rt=DEFAULT_COST,
-            peers=_ccm.peer_round_trips(_blocks, _kind, as_of=run_on)).round_trip
+            peers=_ccm.peer_round_trips(_blocks, _kind, as_of=run_on),
+            trade_via=spec.get("trade_via"), share_price_usd=_px,
+            derive_us=True).round_trip
         _kind_basis = _ccm.kind_interim(
             _kind, symbol=sym, as_of=run_on, crypto_rt=CLASS_COST["crypto"],
             equity_rt=DEFAULT_COST,
-            peers=_ccm.peer_round_trips(_blocks, _kind, as_of=run_on)).basis
+            peers=_ccm.peer_round_trips(_blocks, _kind, as_of=run_on),
+            trade_via=spec.get("trade_via"), share_price_usd=_px,
+            derive_us=True).basis
         cost_source = "class_interim"
         if _loader_error:
             # A DISTINCT source, because "no block for this symbol"

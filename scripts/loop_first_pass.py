@@ -112,11 +112,11 @@ INSTRUMENTS = (
         "instrument": "ISUS", "venue": "ibkr", "bar_size": "1d",
         "proxy": "SPY", "fields": ["close"],
         "load": lambda: rs.series_for(rs.load_prices(), ["SPY"])["SPY"],
-        "cost": lambda dates: price_window(
+        "cost": lambda dates, known_by=None: price_window(
             instrument_id="SPY", venue_id="ibkr",
             account_class="retail_spot", dates=dates, size_usd=10_000.0,
             interim_per_side_bps=rs.INTERIM_PER_SIDE_BPS,
-            interim_basis=rs.INTERIM_BASIS),
+            interim_basis=rs.INTERIM_BASIS, known_by=known_by),
         "provenance": (
             "vendor daily closes for SPY 2006-2026, single "
             "continuously-listed instrument, survivorship-free (no index "
@@ -140,8 +140,8 @@ INSTRUMENTS = (
         "instrument": "BTC-USD", "venue": "kraken", "bar_size": "1d",
         "proxy": "BTCUSDT", "fields": ["open", "high", "low", "close"],
         "load": _load_btc,
-        "cost": lambda dates: price_window(
-            instrument_id="BTC-USD", venue_id="kraken",
+        "cost": lambda dates, known_by=None: price_window(
+            instrument_id="BTC-USD", venue_id="kraken", known_by=known_by,
             account_class="retail_spot", dates=dates, size_usd=10_000.0,
             interim_per_side_bps=80.0,
             interim_basis=(
@@ -296,7 +296,7 @@ def _screen_and_maybe_spawn(cfg, effect, run_on, pool_ids, record):
           f"tier {strategy.tier}); trial registered")
 
     # ---- station 6: the pilot, net of resolved cost ----------------------
-    cost_basis = cfg["cost"]([d for d, _ in series])
+    cost_basis = cfg["cost"]([d for d, _ in series], known_by=run_on)  # CL-222
     cost = cost_basis.round_trip_bps / 10_000
     net = rs.single_returns({name: series}, FAMILY, CANDIDATE, cost)
     dated_net = [(series[i][0], net[i - rs.WARMUP])

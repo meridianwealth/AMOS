@@ -93,7 +93,8 @@ def main() -> int:
                            account_class="retail_spot", dates=dates,
                            size_usd=10_000.0,
                            interim_per_side_bps=R.INTERIM_PER_SIDE_BPS,
-                           interim_basis=R.INTERIM_BASIS)
+                           interim_basis=R.INTERIM_BASIS,
+                           known_by=on)                   # CL-222
     cost = R._COST.round_trip_bps / 10_000
     dhash = data_hash()
     print(f"  data_snapshot_hash {dhash}")

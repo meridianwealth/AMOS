@@ -85051,3 +85051,126 @@ FILES: `MILESTONE_LEDGER.md` (this addendum); `research/R-ASSISTANT-PRESENTATION
 
 RULINGS: one ratified by Hussain 2026-10-16, verbatim above (R-F72-1); none asked; none self-resolved. R-F72-2, R-F72-3 and Q-F72-A follow in turn.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 753 — F10 `LOOP-COST-INPUT` CLOSED: CL-222, CL-223, CL-224 and CL-229 folded as `L67 CR-COST-KNOWLEDGE-AND-BOUNDS` (session prod-49) — **an edge backtest now prices what a trade COST (the run's own `known_by`, so a correction prices its own past), an unregistered US equity is DERIVED by the registry's own rule and floored at its published commission plus one tick, and the book walk a Kraken sweep really pays is MEASURED for the first time.** The Roll point was REJECTED by its own pre-registered Monte Carlo and its 99% upper bound adopted; the touch charge stands on the measured kappa's lower bound, 0.35; CL-281 and CL-282 logged to their own clusters (2026-10-16)
+
+**Asked:** Hussain, verbatim in session: *"Take cluster F10-LOOP-COST-INPUT."* — with the method: graded research first, primary sources and one source arguing the other way, reconcile code / vault / research, break-test and simulate a better proposal before adopting it, solve any rulings needed with research, one cluster only.
+
+**The record:** research note `research/R-F10-COST-KNOWLEDGE-AND-BOUNDS.md` (station 1, R4, graded sources with three AGAINST, the measurements, the simulation, the checklist, the rulings, the limits, the Agreement line); gate `scripts/mc_f10_cost_knowledge_and_bounds.py`, records `artifacts/f10_cost_knowledge_and_bounds_2026-10-16/result.json` (first all-plants run, taken while the second kappa run was collecting) and `result_final.json` (the final store); tests `tests/test_f10_cost_knowledge_and_bounds.py` (28).
+
+### 1. STATION 1 (HEAD 5bd426d)
+
+- **CL-222 held exactly.** CHFZAR.FOREX BUY at USD 10,000 on 2026-09-20 read 12.385 bps known that day and 2.8545 known 2026-10-15, and `price_window` returned 12.385. ISUS on 2026-09-25 read 16.3 against 15.285, and `price_window` returned 16.3.
+- **CL-223 held, and its own remedy did not survive its measurement unchanged.** "Both book sides walked over many reads" still charges the VISIBLE walk, and the kappa that refuted that charge (R-CL216-3) is a different quantity, which no number of book reads measures.
+- **CL-224 held and is wider than written.** Seven judged cells were charged 11.02 by this branch (FUJIY.US ×2, SKFRY.US, CTAS.US, XAUUSD.FOREX, XAGUSD.FOREX ×2; `data/loop_state/bg_failures.jsonl`); the four metals routed to US ETFs pay it too.
+- **CL-229 held**: both texts found.
+- **Absence confirmed, search on record:** CL-222's shape does NOT reach creation. `scripts/loop_background.py` prices the cell at `run_on` (the real day) before `cell_run_on` is computed, so a correction already applies; T2's dial resolves at today's date.
+
+### 2. RULINGS — station 4
+
+No open tickets; every row's "Needs ruling" cell is **no**. Addendum 677 named CL-222's act as *"each caller's own cost act"*; Hussain's *"yes"* (dated note of 2026-10-12 under addendum 665) settled CL-229's classification, so only the text was owed. Three self-resolved, PROVISIONAL, break-tested, sent to amos-assistant (IN FORCE, AWAITING PRESENTATION):
+- **R-CL222-1** an edge backtest prices with `known_by` = the run's own recorded date; a point-in-time reading stays available, declared, with its refuted bars counted.
+- **R-CL224-1** an unregistered US equity is derived by the registry's own rule (floor = published commission + one tick; LIQUID by known ADV >= 1M; THIN at an identified Roll-15m's 99% upper bound; else the larger of floor and constant), opt-in for `kind_interim` and passed by the loop.
+- **R-CL223-1** the touch charge stands, on the pooled clean kappa's lower bound (0.35), below the 0.5 at which P2 failed; majors' kappa is never transferred to minors.
+
+### 3. RESEARCH — graded (the note's §3 carries every quote)
+
+- **A:** Croushore & Stark 2001 (*J. Econometrics* 105) and Croushore 2011 (*JEL* 49(1)): inputs read real-time, OUTCOMES at the best vintage — *"The best overall measure of the 'truth' may be the latest available data"*. A cost charged to a trade is an outcome.
+- **A, against:** Orphanides 2001 (*AER* 91(4)) constrains SIGNAL inputs; where a rule READS the cost, point-in-time is that rule's honest reading (pre-registered experiment 3).
+- **A:** Roll 1984; Hasbrouck 2009 (positive autocovariance clusters at small spreads); Ardia, Guidotti & Kroencke 2024; Chen & Velikov 2023 (*"Spreads are a lower bound trading cost"*); SEC Rule 612 (primary: no quote narrower than one tick, so the floor is a true floor).
+- **A, against:** Jahan-Parvar & Zikes 2023 (*RFS*): low-frequency spreads read too high where the spread is small against volatility (the conservative direction for a charge), and the DJIA 30's effective spread is 4.3 bps, so one tick understates names above about USD 100 (logged as CL-281).
+- **A:** Frey & Sandås 2017 (hidden size: *"approximately 80% of the executed shares originate from initially hidden volume"*). **A, against:** Donier & Bouchaud 2015 (crypto's book was mostly posted, kappa near 1) and van Kervel 2015 (fading, kappa above 1). **B:** Kraken's own docs (the L3 feed excludes iceberg size; the tape carries the taker's side and order type).
+- **Reconciled:** the code read point-in-time because addendum 677 deliberately left the caller act undone; the vault ruled the classification and never struck the text; the literature splits signal from outcome. The equity interim was a constant because no equity peer was ever measured, while each instrument's own 15-minute cache was there all along.
+
+### 4. WHAT WAS BUILT
+
+| file | what |
+|---|---|
+| `adaptive_apex/research/backtest_costs.py` | `price_window(known_by=)`; `CostBasis` gains `known_by`, `restated_bars`, `corrected_bars`; `summary()` states the knowledge and the refuted bars |
+| ten runners in `scripts/` (`run_specifications.py`, `library_backtest.py`, `backtest_s023_breadth.py`, `backtest_s054_crisis.py`, `backtest_s210_index_add.py`, `backtest_all_runnable.py`, `record_kc4_decomposition.py`, `loop_first_pass.py`, `loop_open_universe.py`, `loop_extended_pilots.py`) | each passes its own recorded date as `known_by` |
+| `adaptive_apex/research/cell_cost.py` | NEW `derive_us_equity`, `EquityDerivation`, `us_route`, `us_tick_usd`, `ROLL_UPPER_Z`; `kind_interim(derive_us=, trade_via=, share_price_usd=)` |
+| `scripts/loop_background.py` | the interim call passes the trade route, the cell's last close and `derive_us=True`, in the assignment shape `tests/test_creation_reads_cost_block.py` pins |
+| `adaptive_apex/execution/kappa_estimate.py` | NEW: taker runs from the public tape, kappa per run against the last snapshot, hidden-size evidence, a seeded bootstrap summary that reports no bound below 20 informative runs |
+| `scripts/measure_kraken_kappa.py` | NEW collector, PUBLIC endpoints only; samples and summaries APPENDED under `data/health/` |
+| `adaptive_apex/execution/cost_registry.py` | CL-229: two texts struck in place with a dated note; no figure, no schedule, no behaviour changed |
+| `scripts/mc_f10_cost_knowledge_and_bounds.py`, `tests/test_f10_cost_knowledge_and_bounds.py`, the research note | NEW |
+| `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py` | four dispositions; `FOLDED_CL_IDS` +4; `UNFOLDED_CL_BASELINE` 46 → 44, measured |
+| `tools/fold_pending/F10_last_rows_apply_fold.py` | the register apply script (row L67, four Status cells; refusing, every other line proven identical) |
+| `CLAUDE.md` | one dated pointer |
+
+### 5. MEASURED AND SIMULATED
+
+- **Gate GREEN: 9 of 9 invariants, 4 of 4 plants RED, each firing exactly its own invariant.** Two process runs gave the identical digest `afddab489352`; the fresh seed 20261016 is GREEN with the same decision.
+- **I1/I2 (CL-222):** 64 restated bars priced at the corrected figure under `known_by` 2026-10-15, 0 mismatches against the registry; the point-in-time reading is byte-identical on every bar and counts its 64 refuted bars.
+- **I5 (CL-224):** at the registry's own window the derivation assigns all four registered names to the registry's own case and reproduces AMD 0.16, CHRW 0.65 and ATEYY 56.00 exactly. AIQUY's registered 14.91 is a raw Roll the identification test now refuses.
+- **I7, the equity Monte Carlo, criterion fixed first (sha1 31e7d412bfe7).** **Design 1 (charge the Roll point) was REJECTED by its own rule**: unbiased, so permissive about half the time, and 32–42 points more permissive than the constant in the low-volatility 5 bps worlds, against a 2-point tolerance. **Design 2 (the one-sided 99% upper bound, z = 2.326, chosen a priori from that tolerance) was ADOPTED**: thin-world permissive share 0.163 against the constant's 1.0, worst excess 0.0. In the 505 cells whose se the estimator flags as not covering, the bound fell below the truth 0 times. Two designs were tried; the criterion did not move.
+- **A liquidity proxy (zero-return share, Lesmond, Ogden & Trzcinka 1999) was tried and REFUTED at 15 minutes**: thin and liquid names overlap at every threshold.
+- **Live effect (2026-10-14 data):** FUJIY.US 11.02 → 73.41 bps and SKFRY.US 11.02 → 194.83 (thin OTC ADRs, under-charged about 7x and 18x); CTAS and the metal ETFs stay at 11.02 (FLOOR_OR_CONSTANT); a registered name is still priced by the registry.
+- **CL-223, kappa** (`data/health/kraken_kappa_samples.jsonl`, two runs, BTC / ETH / SOL / ALGO / PAXG, public data only): 6,581 taker runs, 948 informative, **346 with direct hidden-size evidence**; **pooled clean subset n = 110, median 0.74, lower 95% bound 0.35, upper 0.92**, 80% limit-censored (biased DOWN).
+- **My first two readings of kappa were wrong, and the record keeps both.** Run 1's pooled median of 0.0 was a stale-snapshot artefact. Run 2's clean 0.97 (lower bound 0.74), which I first read as "staleness biases kappa DOWN", is sampling noise on a BIMODAL ratio: the age buckets are non-monotone (0.23 / 0.85 / 0.40) and the per-pair medians run from 0.0 to 1.0.
+- **The CL-216 gate shadow-run with run 2's floor of 0.74 decides P2; at 0.5 it decides P1.** One run's median would therefore have flipped every crypto cell's charge. The rule reads the pooled clean bound and never one run. The module's docstring states it.
+- **I6 (CL-224) and two of the gate's own invariants on the first run.** I4 matched the phrase inside my correction note; I6 compared an exact one-tick floor with the registry's two-decimal rounding (tolerance = the registry's stated precision, 0.01 bps). The same first run also read a REAL drift — one tick at today's price above the registry's frozen figure (AMD 0.175 against 0.16) — and that is logged as CL-281.
+
+### 6. WHAT IT DOES THAT ITS CHECK DOES NOT REQUIRE (R3)
+
+- A point-in-time run can no longer charge a refuted figure silently: the basis counts the bars.
+- The equity derivation prices the instrument the account HOLDS (a metal's ETF), never the research series.
+- The kappa store keeps the snapshot age, order type, venue clock offset and hidden-size evidence per run, so a reader can tighten any cut without re-collecting.
+- `kind_interim`'s default contract is unchanged because a passing test pins it (R3): the derivation is an explicit opt-in.
+
+### 7. LEFTOVERS
+
+- the registry's liquid US one-tick point is frozen at one day's price and is a lower bound published as the point — `CL-281` (F81)
+- non-US equities (122 universe members) have no registered venue schedule and keep the constant — `CL-282` (F82)
+- kappa is measured on majors at USD 1–2k, never minors at USD 5,000 — `LIMIT - measured: minors trade too rarely on the public tape; the WebSocket L2 experiment is pre-registered (research note §9)`
+- the kappa collector runs on demand, not under the daemon manager — `LIMIT - by design: registering a standing loop is its own act, after these first runs are read`
+- 347 of 425 cached US names carry no volume, so a liquid name with an identified Roll is charged as thin — `LIMIT - the conservative direction, stated`
+- AIQUY now derives below its registered figure (11.02 against about 16.5) — `LIMIT - its registered schedule governs wherever it is registered; stated`
+- the first gate record was taken mid-collection — `LIMIT - append-only; result_final.json beside it carries the final store`
+- the register apply script carries run 1's kappa sentence, re-written in the vault afterwards — `LIMIT - kept as the record of what it first wrote, with a correction note at its head`
+
+### 8. SUITE
+
+Before: 9,101 collected — 9,083 passed, 10 failed, 8 skipped (24 min, HEAD 5bd426d). The ten failures and the after-run are in the dated note under this addendum.
+
+RULINGS: none asked; three self-resolved, PROVISIONAL, break-tested and sent to amos-assistant — R-CL222-1 (edge backtests price with the run's own known_by), R-CL224-1 (an unregistered US equity is derived by the registry's rule at an identified Roll's 99% upper bound, floored at commission + one tick), R-CL223-1 (the touch charge stands on the pooled clean kappa's lower bound, 0.35; majors' kappa is never transferred to minors).
+FILES: `adaptive_apex/research/backtest_costs.py`, `adaptive_apex/research/cell_cost.py`, `adaptive_apex/execution/kappa_estimate.py` (new), `adaptive_apex/execution/cost_registry.py`, `adaptive_apex/governance/id_registry.py`, `adaptive_apex/health/benchmark.py` (the door's two classes), `scripts/loop_background.py`, `scripts/measure_kraken_kappa.py` (new), `scripts/mc_f10_cost_knowledge_and_bounds.py` (new), `scripts/run_specifications.py`, `scripts/library_backtest.py`, `scripts/backtest_s023_breadth.py`, `scripts/backtest_s054_crisis.py`, `scripts/backtest_s210_index_add.py`, `scripts/backtest_all_runnable.py`, `scripts/record_kc4_decomposition.py`, `scripts/loop_first_pass.py`, `scripts/loop_open_universe.py`, `scripts/loop_extended_pilots.py`, `tests/test_f10_cost_knowledge_and_bounds.py` (new), `tests/test_one_register.py`, `tools/fold_clusters.py` (the door's two clusters), `tools/fold_pending/F10_last_rows_apply_fold.py` (new), `research/R-F10-COST-KNOWLEDGE-AND-BOUNDS.md` (new), `artifacts/f10_cost_knowledge_and_bounds_2026-10-16/` (new), `CLAUDE.md`, `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (L67, four Status cells, CL-281, CL-282).
+
+*Dated note, 2026-10-16 (same session, prod-49) — the evidence and the after-suite.*
+
+**Evidence.** The live stores this addendum cites — `data/health/kraken_kappa_samples.jsonl`, `data/health/kraken_kappa_summaries.jsonl` and `data/loop_state/bg_failures.jsonl` — are held as of this addendum by snapshot **evidence@d41250b3db26** (the CL-167 route; `tools/evidence_snapshot.py take --addendum 753`).
+
+**The after-suite found two red tests; neither is this fold's regression, and the record of both is below.**
+- `tests/test_capability_inventory.py::test_the_summary_run_names_the_placeholders_and_the_rulings` — **MINE, fixed before commit.** My own patch to `scripts/measure_kraken_kappa.py` wrote a real line break inside a string literal (a shell heredoc swallowed the escape), so the file did not parse and the inventory's unparseable branch raised KeyError. Fixed with the Edit tool; the file parses, a smoke run appends one summary line, the inventory's tests pass 13 of 13. My own tests never imported the collector, which is why only the inventory caught it.
+- `tests/test_fee_ladder.py::test_past_the_window_it_falls_back_and_NAMES_the_fallback` — **not mine, logged as CL-283** (cluster F83, class K11). It hard-codes `known_by` 2026-11-15 against the live fee ledger, whose newest Kraken measurement became 2026-10-16 today — exactly inside the 30-day window — so the resolver correctly reads `measured`. Nothing in this fold touches `fee_ladder.py` or its ledger writer. `UNFOLDED_CL_BASELINE` raised 44 → 45 for exactly that row, measured twice (279 active, 45 without a disposition).
+
+**Suite.** Before: 9,101 collected — 9,083 passed, 10 failed, 8 skipped. After (first run): 9,198 collected — 9,178 passed, 12 failed, 8 skipped; the 10 baseline failures unchanged, plus the two above. The final run, with both settled, is in the hand-off and the commit message.
+
+RULINGS: none asked in this note.
+FILES: `scripts/measure_kraken_kappa.py` (the escape fix), `tests/test_one_register.py` (the +1), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the door's CL-283 class and cluster F83); vault `05-build/open-items.md` (the CL-283 row).
+
+## Addendum 754 — R-F72-2 RATIFIED by Hussain: venue-book coverage is the fill capture's newest OK run record; a failed or credential-less run advances nothing; the fill rows' captured_on is a floor (2026-10-16)
+
+**Ruled (Hussain, in session with his assistant session amos-assistant, verbatim):** *"yes"*. He said it in answer to *"Keep the new way — yes?"*, after amos-assistant presented F72's second provisional from addendum 749 (prod-2f) twice: once in the ruled format, then — at his request, *"im a kid"* — in plain terms (the robot that phones the exchange hourly writes one line per call, "answered" or "no answer"; a day is checked only if an "answered" line exists; "no answer" never counts).
+
+**R-F72-2, ratified as built.** Every `fill_capture` cycle writes one RUN RECORD per venue (OK / UNREACHABLE / NO_CREDENTIALS, error type only) to `data/forward/fill_capture_runs.jsonl` (evidence@3dec3c6517c6:data/forward/fill_capture_runs.jsonl); `adaptive_apex/connectors/fill_capture.py` `coverage_for` makes the newest OK run the venue's watermark, so a quiet cycle covers its hour and a failed one covers nothing; the fill rows' `captured_on` stays a floor; `adaptive_apex/testing/venue_book.py` reads it and every reading carries `covered_at`.
+
+**Break test, as presented** (`scripts/mc_f72_fill_capture.py` J1, J2; `artifacts/f72_fill_capture_2026-10-15/mc_f72_fill_capture.json`, digest e6a2e8dbd7ef2207): the fills-only reader (the rule before) is UNMEASURED on 5,847 of 5,847 quiet days where the run-record reader is MEASURED on every one; a reader counting a failed run as cover reads MEASURED with fills missing on 1,814 of 1,814 opportunities, drawdown off by up to 6.8 pp; both plants RED. Sources as graded in `research/R-F72-fill-capture-schedule.md`: Akidau/Begoli et al. 2021 (the source publishes its own watermark; a data-derived one stalls when quiet) and Akidau 2015 against (never claim completeness), which is why only OK advances. Known gap: one cycle of staleness within the day, stated on `covered_at`. Alternative refuted: coverage from the fills (J1).
+
+**What this changes.** No code: built under addendum 749. Row L66's provisional reads RATIFIED where next touched.
+
+RULINGS: one ratified by Hussain 2026-10-16, verbatim above (R-F72-2); none asked; none self-resolved. R-F72-3 and Q-F72-A follow.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 755 — R-F72-3 RATIFIED by Hussain: a bounded-lookback venue whose OK runs are further apart than its reach, or whose first OK run comes later than the grant plus its reach, has a HOLE the venue book refuses BY NAME for every later as-of (2026-10-16)
+
+**Ruled (Hussain, in session with his assistant session amos-assistant, verbatim):** *"recommendation accepted"*. He said it in answer to *"Recommendation: keep — refuse by name until the hole is filled. Accept?"*, after amos-assistant presented F72's third provisional from addendum 749 (prod-2f) in plain terms (IBKR's trades endpoint reaches back 7 days; a gap longer than that is a hole no later call can fill; the book names the hole and refuses to read MEASURED for IBKR on any later day), with the refuted alternative (ignore the hole) and the rejected shortcut (a zero-fill first call after the gap treated as cover). He asked, one line, why IBKR gives only 7 days — answered: the gateway's trades endpoint is built for live monitoring, not history; IBKR caps it at 7 days by design and keeps older activity in statement / Flex reports.
+
+**R-F72-3, ratified as built.** In `adaptive_apex/connectors/fill_capture.py` / `adaptive_apex/testing/venue_book.py`: a venue with a bounded lookback whose OK run records are further apart than its reach, or whose FIRST OK run lands later than the framework's grant (IBKR: 2026-10-09) plus its reach, carries a HOLE; the book refuses the venue's reading by name for every later as-of, permanently, until a recorded act closes the hole. Q-F72-A — what act closes it — is the companion, raised and not self-resolved; it is presented next.
+
+**Break test, as presented** (`scripts/mc_f72_fill_capture.py` J4; `artifacts/f72_fill_capture_2026-10-15/mc_f72_fill_capture.json`, digest e6a2e8dbd7ef2207): a reader ignoring the lookback reads MEASURED after a hole on 8,070 of 8,070 later as-ofs, drawdown wrong by a mean 1.6–1.9 pp and a max 16.3 pp; the shipped reader names the hole on every one; plant RED. Known gap, by design: fail-closed until Q-F72-A's act exists — today the IBKR gateway has not been logged in since the grant, so the hole opens at the FIRST login after 2026-10-16 (login minus 7 days back to the grant).
+
+**What this changes.** No code: built under addendum 749. Row L66's provisional reads RATIFIED where next touched.
+
+RULINGS: one ratified by Hussain 2026-10-16, verbatim above (R-F72-3); none asked; none self-resolved. Q-F72-A follows.
+FILES: `MILESTONE_LEDGER.md` (this addendum).

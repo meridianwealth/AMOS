@@ -524,7 +524,8 @@ def main() -> int:
         instrument_id="SPY", venue_id="ibkr", account_class="retail_spot",
         dates=dates, size_usd=10_000.0,
         interim_per_side_bps=INTERIM_PER_SIDE_BPS,
-        interim_basis=INTERIM_BASIS)
+        interim_basis=INTERIM_BASIS,
+        known_by=args.recorded_on)                        # CL-222
 
     reg = load_register()
     lib = {s.strategy_id: s for s in sl.strategies()}

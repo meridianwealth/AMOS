@@ -1569,6 +1569,19 @@ CL_DISPOSITION: dict = {
     # an addition-only act is now never a FALL (`breadth_admission.never_fall`),
     # the ratified statistic unchanged. Folded onto F13's row, which owns it.
     "266": "CR-BREADTH-AND-THEME",
+    # F10 LOOP-COST-INPUT's last four rows (session prod-49, 2026-10-16,
+    # addendum 753), folded as L67 CR-COST-KNOWLEDGE-AND-BOUNDS. CL-222 - an
+    # edge backtest prices with the run's own `known_by`, and a point-in-time
+    # run COUNTS its refuted bars. CL-223 - kappa is measured from Kraken's
+    # public tape against book snapshots; the touch charge stands ON it
+    # (R-CL216-3). CL-224 - an unregistered US equity is derived from its own
+    # data by the registry's rule, floored at commission + one tick. CL-229 -
+    # the ISUS v2 texts struck in place. CL-281 and CL-282, logged by this
+    # fold, stay OPEN in their own clusters (F81, F82).
+    "222": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    "223": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    "224": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    "229": "CR-COST-KNOWLEDGE-AND-BOUNDS",
 }
 
 

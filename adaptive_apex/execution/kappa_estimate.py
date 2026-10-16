@@ -1,0 +1,293 @@
+r"""kappa — what a marketable order REALLY paid, over what the visible book said.
+
+F10 `LOOP-COST-INPUT`, fault CL-223 (2026-10-15). Read
+`research/R-F10-COST-KNOWLEDGE-AND-BOUNDS.md` §4 before trusting any figure
+this module produces: its biases are listed there and repeated on every
+record it writes.
+
+THE GAP, NAMED (R3)
+===================
+Creation charges a Kraken cell the TOUCH round trip, a declared LOWER BOUND
+(`R-CL216-2`), because the one recorded book read showed a USD 5,000 order
+walking past the touch on 92 of 105 pairs, and charging that visible walk was
+REFUTED by its own break-test (`R-CL216-3`): if the true cost is kappa times
+the visible walk, kappa 0.5 or below kills real economic cells. **No store
+measured kappa, so the bound could not move either way.** The literature does
+not fix the sign of kappa - 1 for Kraken minors: icebergs and hidden size say
+below one (Frey & Sandas 2017; Kraken's own level3 docs exclude *"Hidden
+quantity of iceberg orders"*), quote fading and layering say above one (van
+Kervel 2015; Fabre & Challet 2025). Only a measurement decides.
+
+WHAT IS MEASURED
+================
+Kraken's public tape reports, per fill, the price, the volume, a sub-second
+venue time, the TAKER's side and the TAKER's order type (`maker_fill_replay`
+settled whose side the flag is, from the WebSocket v2 docs). One taker order
+that walks the book shows as a RUN of fills: consecutive trade ids, one side,
+one timestamp. For each such run the realised walk is the fill VWAP against
+the FIRST fill's price; the visible walk is `depth_to_fill_bps` of the same
+notional against the last book snapshot taken BEFORE the run. kappa is their
+ratio, and it is INFORMATIVE only where the snapshot said the order would
+walk past the touch at all (predicted > 0).
+
+A fill whose quantity exceeds what the snapshot displayed at that price is
+direct evidence of hidden size, counted separately (`hidden_evidence`).
+
+WHAT THE RECORD CARRIES, SO A READER CANNOT MISREAD IT
+=====================================================
+Every row names: the taker order type (a marketable LIMIT truncates its own
+walk at its limit price, which biases kappa DOWN — censoring, recorded and
+never dropped), the snapshot's age at the run (staleness mixes in fade, which
+biases kappa UP, and replenishment, which biases it DOWN; the net direction is
+NOT resolved — on 2026-10-15/16 the clean medians by age were non-monotone,
+0.23 / 0.85 / 0.40 under 0.5 s / 0.5-1 s / 1-2 s, and two runs' medians of
+0.32 and 0.97 sit inside the sampling spread of a BIMODAL ratio that piles up
+at 0 and at 1), the venue clock offset the staleness was
+computed under, and whether the run's grouping was by exact timestamp (two
+takers in one microsecond merge; Kraken itself warns against grouping by
+message). The summary reports kappa's seeded bootstrap LOWER 95% bound, which
+is the figure `R-CL216-3` re-opens on (`mc_cl216_cost_notional_basis
+--kappa-floor`), and never a point estimate alone.
+
+STATED LIMIT, measured 2026-10-15 before this was built: on minor pairs a
+USD 5,000 market order essentially never occurs (ACA-USD: 21 market trades in
+247 hours, median USD 19), so kappa there cannot be observed at the creation
+notional and a figure measured on majors carries to minors ONLY as a declared
+assumption. The reader says which pairs it holds samples for.
+
+DETERMINISM: pure functions of the supplied tape and snapshots; the bootstrap
+is seeded; the collector (scripts/measure_kraken_kappa.py) is the only thing
+that reads a clock, and it writes what it read.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import random
+import statistics
+from dataclasses import dataclass, field
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+
+from adaptive_apex.execution.per_instrument_cost import depth_to_fill_bps
+
+#: Where the collector appends one row per taker run. Append-only.
+KAPPA_STORE = os.path.join("data", "health", "kraken_kappa_samples.jsonl")
+
+#: A snapshot older than this at the run is not "the book just before it".
+#: A PRIORI: twice the collector's default poll spacing; the staleness is
+#: recorded on every row so a reader can tighten it.
+MAX_SNAPSHOT_AGE_S = 15.0
+
+#: The fewest informative runs from which a lower bound is reported at all.
+#: A PRIORI: below this a bootstrap quantile is a resample of a handful.
+MIN_INFORMATIVE = 20
+
+
+class KappaMisuse(ValueError):
+    """A caller error — never raised for an absent measurement."""
+
+
+@dataclass(frozen=True)
+class Fill:
+    price: float
+    volume: float
+    ts: float            # venue time, seconds
+    side: str            # "b" or "s" — the TAKER's side
+    ord_type: str        # "m" or "l" — the TAKER's order type
+    trade_id: int
+
+
+def parse_tape(rows: Iterable[Sequence]) -> List[Fill]:
+    """Kraken REST `Trades` rows → fills. The row shape is the venue's own:
+    [price, volume, time, side, ord_type, misc, trade_id]."""
+    out = []
+    for r in rows:
+        if len(r) < 7:
+            raise KappaMisuse(f"a Trades row needs 7 fields, got {len(r)}: {r!r}")
+        out.append(Fill(float(r[0]), float(r[1]), float(r[2]), str(r[3]),
+                        str(r[4]), int(r[6])))
+    return out
+
+
+@dataclass
+class Run:
+    """One taker order's fills, grouped by consecutive id + side + timestamp."""
+    fills: List[Fill] = field(default_factory=list)
+
+    @property
+    def side(self) -> str:
+        return self.fills[0].side
+
+    @property
+    def ord_type(self) -> str:
+        return self.fills[0].ord_type
+
+    @property
+    def ts(self) -> float:
+        return self.fills[0].ts
+
+    @property
+    def notional_usd(self) -> float:
+        return sum(f.price * f.volume for f in self.fills)
+
+    @property
+    def first_price(self) -> float:
+        return self.fills[0].price
+
+    @property
+    def vwap(self) -> float:
+        q = sum(f.volume for f in self.fills)
+        return self.notional_usd / q if q > 0 else float("nan")
+
+    @property
+    def realised_beyond_first_bps(self) -> float:
+        """The walk the taker actually paid past its first fill, in bps,
+        positive when it walked AGAINST itself on either side."""
+        r = (self.vwap / self.first_price - 1.0) * 1e4
+        return r if self.side == "b" else -r
+
+
+def group_runs(fills: Sequence[Fill]) -> List[Run]:
+    """Consecutive ids, same side, same ord_type, identical timestamp.
+
+    Exact-timestamp grouping is the venue's own resolution; its two known
+    failure modes (two takers in one instant merge, one taker split across
+    instants) are recorded in the summary as a stated limit, not corrected.
+    """
+    runs: List[Run] = []
+    for f in sorted(fills, key=lambda x: x.trade_id):
+        if (runs and runs[-1].fills[-1].trade_id + 1 == f.trade_id
+                and runs[-1].side == f.side and runs[-1].ord_type == f.ord_type
+                and runs[-1].ts == f.ts):
+            runs[-1].fills.append(f)
+        else:
+            runs.append(Run([f]))
+    return runs
+
+
+def snapshot_before(snapshots: Sequence[dict], ts: float) -> Optional[dict]:
+    """The newest snapshot whose venue-time stamp is at or before `ts`.
+    `snapshots` carry `ts_venue` (the collector's wall time plus the measured
+    venue offset)."""
+    best = None
+    for s in snapshots:
+        if s["ts_venue"] <= ts and (best is None or s["ts_venue"] > best["ts_venue"]):
+            best = s
+    return best
+
+
+def kappa_for_run(run: Run, snap: dict, *, max_age_s: float = MAX_SNAPSHOT_AGE_S) -> dict:
+    """One record: realised walk, visible walk, their ratio where defined."""
+    levels = snap["asks"] if run.side == "b" else snap["bids"]
+    age = run.ts - snap["ts_venue"]
+    rec = {"ts": run.ts, "side": run.side, "ord_type": run.ord_type,
+           "fills": len(run.fills), "notional_usd": round(run.notional_usd, 4),
+           "first_price": run.first_price, "vwap": run.vwap,
+           "realised_beyond_first_bps": round(run.realised_beyond_first_bps, 6),
+           "snapshot_age_s": round(age, 3), "snapshot_ts_venue": snap["ts_venue"]}
+    if age < 0 or age > max_age_s:
+        rec.update({"kappa": None, "informative": False,
+                    "reason": f"snapshot age {age:.1f}s outside [0, {max_age_s}]"})
+        return rec
+    pred = depth_to_fill_bps(levels=levels, notional_usd=run.notional_usd,
+                             side="BUY" if run.side == "b" else "SELL")
+    touch = float(levels[0][0])
+    rec["snapshot_touch"] = touch
+    rec["first_fill_vs_touch_bps"] = round(
+        ((run.first_price / touch - 1.0) * 1e4) * (1 if run.side == "b" else -1), 6)
+    # hidden-size evidence: more volume filled at the first price than the
+    # snapshot displayed there
+    shown = sum(float(s) for p, s in levels if abs(float(p) - run.first_price) < 1e-12)
+    filled_at_first = sum(f.volume for f in run.fills if abs(f.price - run.first_price) < 1e-12)
+    rec["hidden_evidence"] = bool(shown > 0 and filled_at_first > shown * (1 + 1e-9))
+    if not pred.get("filled"):
+        rec.update({"kappa": None, "informative": False,
+                    "predicted_beyond_touch_bps": None,
+                    "reason": "the snapshot could not absorb this size"})
+        return rec
+    p = float(pred["impact_beyond_touch_bps"])
+    rec["predicted_beyond_touch_bps"] = round(p, 6)
+    if p <= 1e-9:
+        rec.update({"kappa": None, "informative": False,
+                    "reason": "fits at the touch in the snapshot: no walk to compare"})
+        return rec
+    rec.update({"kappa": run.realised_beyond_first_bps / p, "informative": True,
+                "reason": ""})
+    return rec
+
+
+def summarise(rows: Sequence[dict], *, seed: int, pair_key: str = "pair",
+              n_boot: int = 2000) -> dict:
+    """Per pair and pooled: informative n, median kappa, seeded bootstrap
+    LOWER 95% bound of the median, censoring and staleness shares. A pair with
+    fewer than `MIN_INFORMATIVE` informative runs reports no bound."""
+    rng = random.Random(seed)
+    by: Dict[str, List[dict]] = {}
+    for r in rows:
+        by.setdefault(str(r.get(pair_key)), []).append(r)
+    by["__pooled__"] = list(rows)
+    out = {}
+    for k, rs in by.items():
+        inf = [r for r in rs if r.get("informative") and r.get("kappa") is not None
+               and math.isfinite(float(r["kappa"]))]
+        ks = [float(r["kappa"]) for r in inf]
+        e = {"runs": len(rs), "informative": len(ks),
+             "market_order_share": (sum(1 for r in rs if r.get("ord_type") == "m")
+                                    / len(rs)) if rs else None,
+             "limit_censored_share": (sum(1 for r in inf if r.get("ord_type") == "l")
+                                      / len(inf)) if inf else None,
+             "hidden_evidence_runs": sum(1 for r in rs if r.get("hidden_evidence")),
+             "median_snapshot_age_s": (statistics.median(
+                 [float(r["snapshot_age_s"]) for r in inf]) if inf else None),
+             "kappa_median": statistics.median(ks) if ks else None,
+             "kappa_lower95": None, "kappa_upper95": None,
+             "informative_notional_median_usd": (statistics.median(
+                 [float(r["notional_usd"]) for r in inf]) if inf else None),
+             "informative_notional_max_usd": (max(float(r["notional_usd"]) for r in inf)
+                                              if inf else None)}
+        if len(ks) >= MIN_INFORMATIVE:
+            meds = sorted(statistics.median(rng.choices(ks, k=len(ks)))
+                          for _ in range(n_boot))
+            e["kappa_lower95"] = meds[int(0.05 * (n_boot - 1))]
+            e["kappa_upper95"] = meds[int(0.95 * (n_boot - 1))]
+        else:
+            e["bound_reason"] = (f"{len(ks)} informative runs < {MIN_INFORMATIVE}: "
+                                 "no bound is reported")
+        out[k] = e
+    out["basis"] = (
+        "kappa = realised walk beyond the FIRST fill / visible walk beyond the "
+        "touch predicted from the last book snapshot before the run, per taker "
+        "run (consecutive ids, one side, one timestamp). Informative only where "
+        "the snapshot predicted a walk. Lower bound = seeded bootstrap 5% "
+        "quantile of the median. KNOWN BIASES: marketable LIMIT runs truncate "
+        "at their limit (kappa DOWN); takers choose deep books (DOWN); "
+        "snapshot staleness mixes fade (UP) with replenishment (DOWN), net "
+        "direction unresolved - read the clean subset, never the pooled figure, "
+        "and never one run's median: the ratio is bimodal at 0 and 1; exact-timestamp "
+        "grouping can merge two takers or split one. A figure here is about "
+        "the pairs listed and the sizes observed, never about a pair with no "
+        "runs or a size no run reached.")
+    return out
+
+
+def read_store(path: str = KAPPA_STORE) -> List[dict]:
+    if not os.path.exists(path):
+        return []
+    out = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if line:
+                try:
+                    out.append(json.loads(line))
+                except ValueError:
+                    continue
+    return out
+
+
+def kappa_floor(rows: Sequence[dict], *, seed: int = 20261015) -> Optional[float]:
+    """The pooled lower 95% bound, or None where the store cannot give one.
+    This is the figure `R-CL216-3` named as what re-opens the charge."""
+    s = summarise(rows, seed=seed)
+    return s["__pooled__"]["kappa_lower95"]

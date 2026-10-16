@@ -140,14 +140,15 @@ class InputAbsent(Exception):
 _COST_BASIS = None
 
 
-def _price_cost(dates) -> None:
+def _price_cost(dates, known_by=None) -> None:
     """Resolve this run's cost through the registry. **Called once.**"""
     global _COST_BASIS
     _COST_BASIS = price_window(
         instrument_id="ISUS", venue_id="ibkr", account_class="retail_spot",
         dates=dates, size_usd=10_000.0,
         interim_per_side_bps=INTERIM_PER_SIDE_BPS,
-        interim_basis=INTERIM_BASIS)
+        interim_basis=INTERIM_BASIS,
+        known_by=known_by)                                # CL-222
 
 
 def _round_trip() -> float:
@@ -276,7 +277,7 @@ def run(recorded_on: str) -> int:
     dates = sorted(d for d in part if d in isus)
     if not dates:
         raise InputAbsent("no overlap between ISUS and the participation series")
-    _price_cost(dates)
+    _price_cost(dates, known_by=recorded_on)
     vix = load_vix(dates[0])
     oas, oas_reason = try_load_hy_oas(dates[0])
 

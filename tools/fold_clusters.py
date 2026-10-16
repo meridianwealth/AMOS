@@ -1084,6 +1084,30 @@ CLUSTERS = (
         tier=3,
         note="Logged by the F72 fold (CL-227) from its own rule R-F72-3. The route is a longer-window venue read (Portfolio Analyst transactions or a Flex statement) recorded as a backfill act with its provenance, or an attested empty window; every one needs the IBKR gateway login Hussain deferred to the end of the order on 2026-09-23. DECLINED PROPOSALS at intake - F72-FILL-CAPTURE-UNSCHEDULED: its mechanism is a producer that never ran, now running; this is a window the producer cannot reach even when it runs. F79-VENUE-FILL-FIELDS: a venue field never read from a fill the estate holds; this is fills the estate can never hold. DECLINED PROPOSALS at intake — F28-LIVE-PATH-RESIDUE: the live order path's lifecycle; this is forward-evidence capture, not order handling; F72-FILL-CAPTURE-UNSCHEDULED: its mechanism is a producer with no scheduled runner, now scheduled; this fault is a window the running producer cannot reach; F79-VENUE-FILL-FIELDS: a venue field never read on a fill the estate holds; this is fills the estate cannot hold at all.",
     ),
+    Cluster(
+        key="F81-US-EQUITY-SPREAD-POINT",
+        mechanism="the registry's liquid US-equity spread point is one tick at the derivation day's price: it ignores price moves and is a lower bound, not an estimate, of the effective spread",
+        rows=("281",),
+        files=("adaptive_apex/execution/cost_registry.py", "adaptive_apex/execution/spread_estimate.py"),
+        tier=2,
+        note="READ-MOSTLY on the registry: a change to a registered schedule is a dated cost act with its own evidence. The pre-registered measurement is the IBKR quote sampler (scripts/ibkr_quote_spread.py) on a stratified subset, which needs the operator's gateway login. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is creation's cost INPUT (what the loop charges); this is a registered schedule's own figure, which every consumer reads, and changing it is a registry cost act outside creation.",
+    ),
+    Cluster(
+        key="F82-NON-US-EQUITY-COST",
+        mechanism="no published commission schedule is registered for any non-US equity venue, so creation cannot floor or derive a non-US equity's cost",
+        rows=("282",),
+        files=("adaptive_apex/research/cell_cost.py", "adaptive_apex/execution/cost_registry.py"),
+        tier=3,
+        note="Each exchange's IBKR tier is a primary-sourced, dated read (the fx and US builders are the precedent); whether the account may trade a venue at all is asset_access's question first. Start with the exchanges the universe holds most of: HK, TO, TSE. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10's US derivation is done; this needs NEW venue schedules (a registry cost act per exchange), not a change to creation's cost route; F81-US-EQUITY-SPREAD-POINT: F81 corrects an EXISTING US schedule's spread point; this needs schedules that do not exist for non-US venues, starting with their commissions.",
+    ),
+    Cluster(
+        key="F83-FEE-LADDER-TEST-DATE",
+        mechanism="a fee-ladder test hard-codes a future known_by against an append-only live ledger, so the calendar alone turns it red",
+        rows=("283",),
+        files=("tests/test_fee_ladder.py",),
+        tier=3,
+        note="Repairing a CHECK: its own act, never inside a build (R3). Derive the past-the-window date from `_newest_measured()` plus the window, as the file's helper already does for its staleness tests.",
+    ),
 )
 
 

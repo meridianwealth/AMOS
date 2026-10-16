@@ -80,15 +80,15 @@ def load_extended(inst):
     return [(r["date"], float(r["adjusted_close"])) for r in rows]
 
 
-def ext_cost(inst, dates):
+def ext_cost(inst, dates, known_by=None):
     if inst == "ISUS":
         cfg = next(c for c in fp.INSTRUMENTS if c["instrument"] == "ISUS")
-        return cfg["cost"](dates)
+        return cfg["cost"](dates, known_by=known_by)
     return price_window(
         instrument_id="SPY", venue_id="ibkr", account_class="retail_spot",
         dates=dates, size_usd=10_000.0,
         interim_per_side_bps=rs.INTERIM_PER_SIDE_BPS,
-        interim_basis=rs.INTERIM_BASIS)
+        interim_basis=rs.INTERIM_BASIS, known_by=known_by)      # CL-222
 
 
 def main() -> None:
@@ -104,7 +104,7 @@ def main() -> None:
     for inst in {c[3] for c in CASES}:
         series = load_extended(inst)
         labels = filtered_labels([{"ts": d, "close": p} for d, p in series])
-        cost = ext_cost(inst, [d for d, _ in series]).round_trip_bps / 1e4
+        cost = ext_cost(inst, [d for d, _ in series], run_on).round_trip_bps / 1e4
         prep[inst] = (series, labels, cost)
         # dated length on the OLD panel determined the revealed window start
         n_ext = len([1 for d, _ in series if d in labels])

@@ -123,7 +123,7 @@ class InputAbsent(Exception):
 _COST_BASIS = None
 
 
-def _price_cost(dates, instrument_id="SPY") -> None:
+def _price_cost(dates, instrument_id="SPY", known_by=None) -> None:
     """Resolve this run's cost through the registry. **Called once.**
 
     The registry holds NO US-equity schedule, so this resolves nothing and
@@ -135,7 +135,8 @@ def _price_cost(dates, instrument_id="SPY") -> None:
         instrument_id=instrument_id, venue_id="ibkr",
         account_class="retail_spot", dates=dates, size_usd=10_000.0,
         interim_per_side_bps=INTERIM_PER_SIDE_BPS,
-        interim_basis=INTERIM_BASIS)
+        interim_basis=INTERIM_BASIS,
+        known_by=known_by)                                # CL-222
 
 
 def _round_trip() -> float:
@@ -252,7 +253,7 @@ def run(recorded_on: str) -> int:
     dates = sorted({d for s in prices.values() for d in s})
     dates = [d for d in dates if WINDOW_START <= d <= "2026-08-21"]
     mkt = market_series(prices, m, dates)
-    _price_cost(dates)
+    _price_cost(dates, known_by=recorded_on)
     evts = events(m, prices, dates)
     if len(evts) < 30:
         raise InputAbsent(f"only {len(evts)} usable addition events")

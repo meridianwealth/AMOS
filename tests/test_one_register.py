@@ -710,7 +710,20 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: identically: on the working tree, and on HEAD-plus-mine in a throwaway
 #: worktree against the live vault working copy (with the door's CL-280 row):
 #: 276 active CL issuances, 230 with a disposition, 46 without.
-UNFOLDED_CL_BASELINE = 46   # LOWERED 2026-10-16 by the F72 fold (CL-227), measured
+#: ~~UNFOLDED_CL_BASELINE = 46~~   # LOWERED 2026-10-16 by the F72 fold (CL-227), measured
+#: LOWERED 2026-10-16 by F10's last fold (CL-222, CL-223, CL-224, CL-229 folded
+#: as L67 CR-COST-KNOWLEDGE-AND-BOUNDS; session prod-49, addendum 753) by
+#: exactly its own net: four rows leave (-4) and the door's CL-281 and CL-282
+#: (logged by this fold to their own clusters F81 and F82, OPEN) arrive (+2).
+#: MEASURED with build_index() and this file's own `_cl` filter TWICE,
+#: identically, on the working tree with the vault's live rows: 278 active CL
+#: issuances, 234 with a disposition, 44 without.
+#: ~~UNFOLDED_CL_BASELINE = 44~~   # LOWERED 2026-10-16 by F10's last fold (CL-222/223/224/229), measured
+#: RAISED 2026-10-16 by the same fold by exactly one row: CL-283 (a fee-ladder
+#: test keyed on a fixed future date, found red in this fold's after-suite and
+#: logged through the door to its own cluster F83, OPEN). MEASURED TWICE,
+#: identically: 279 active CL issuances, 45 without a disposition.
+UNFOLDED_CL_BASELINE = 45   # RAISED 2026-10-16 (+1: CL-283 logged OPEN by F10's last fold), measured
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1418,6 +1431,10 @@ FOLDED_CL_IDS = frozenset({
     "274",    # L58 CR-DATA-ACTS — F70's S6 accepts a fail-closed refusal between 1x and 2x its line (F70 close, FIXED)
     "216",    # L61 CR-COST-NOTIONAL-BASIS — a measured block says where its figure is true, reads the row's map, declares a touch figure a lower bound; the carry starts from the figure's size (F10)
     "217",    # L61 CR-COST-NOTIONAL-BASIS — the measurement grid contains the coverage grid and both decision notionals, checked (F10)
+    "222",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — an edge backtest prices with the run's own known_by; a point-in-time run counts its refuted bars (F10, addendum 753)
+    "223",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — kappa measured from Kraken's public tape; the touch charge stands on it, clean lower bound 0.35 on majors (F10, addendum 753)
+    "224",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — an unregistered US equity derived by the registry's rule, floored at commission + one tick (F10, addendum 753)
+    "229",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — the ISUS v2 texts that contradicted the ruled CORRECTION, struck in place (F10, addendum 753)
     "18",     # L62 CR-BREADTH-AND-THEME — the ruled effective rank recorded yearly with its sd; never-fall read on cluster representatives (F13)
     "32",     # L62 CR-BREADTH-AND-THEME — the theme coverage map: which return sources the estate captures, and why not the rest (F13)
     "33",     # L62 CR-BREADTH-AND-THEME — reachability derived from per-theme routes and the permission owners, never asserted (F13)

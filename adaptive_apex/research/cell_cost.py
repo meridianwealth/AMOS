@@ -400,9 +400,245 @@ def peer_round_trips(blocks, kind: str, *, as_of=None,
     return sorted(out)
 
 
+# ─────────────────────────────────────────────── the equity derivation (CL-224)
+
+#: Where the loop's caches live, and the writer's own filename convention
+#: (`symbol.replace("/", "-").replace(".", "_")`, read in
+#: `series/cache_provenance.py`). Overridable for a planted world.
+CACHE_DIR = os.path.join("data", "cache")
+
+#: The registry's OWN liquid/thin split for US names (the US-equity block in
+#: `execution/cost_registry.py`: "THIN / OTC names (ADR on OTC, median ADV
+#: under 1M shares) Roll-15m is the point"). Read here, never re-decided.
+LIQUID_ADV_SHARES = 1_000_000.0
+
+#: The window a derived spread is read over: the twelve months ending on the
+#: cell's day — the registry's own derivation window length (2025-09-22 to
+#: 2026-09-22), applied causally. A PRIORI on the length, which is the
+#: registry's; nothing after `as_of` is read.
+DERIVE_WINDOW_DAYS = 365
+
+#: Fewer 15-minute closes than this and no spread is derived. A PRIORI: about
+#: two weeks of a regular session (26 bars a day); below it Roll's test has
+#: no power and the floor stands.
+MIN_15M_CLOSES = 260
+
+#: Where Roll is identified the charge is its ONE-SIDED 99% UPPER bound,
+#: point + z x se, never the point. DESIGN 2 of 2, counted: design 1 charged
+#: the point and the gate's pre-registered rule REJECTED it - an unbiased
+#: estimator charges below the truth about half the time, and in the
+#: low-volatility 5 bps worlds it was more permissive than the constant by
+#: 32-42 points against a 2-point tolerance. CHOSEN A PRIORI from that
+#: tolerance: a miss rate under 2% needs a one-sided level above 98%, and 99%
+#: is the conventional one. The gate measures whether `spread_se_bps` actually
+#: covers (the estimator flags `se_covers` False where it measured it not to).
+ROLL_UPPER_Z = 2.326
+
+#: US equities quote in USD 0.01 at or above USD 1 and USD 0.0001 below it —
+#: SEC Regulation NMS Rule 612 (the sub-penny rule; PRIMARY, 17 CFR 242.612).
+#: So ONE TICK is the narrowest spread that can be quoted: a TRUE lower bound
+#: on the spread, which is what makes the floor below a floor.
+def us_tick_usd(price: float) -> float:
+    return 0.01 if price >= 1.0 else 0.0001
+
+
+def _cache_file(symbol: str, suffix: str, cache_dir: Optional[str] = None) -> str:
+    safe = str(symbol).replace("/", "-").replace(".", "_")
+    return os.path.join(cache_dir or CACHE_DIR, f"{safe}_{suffix}.csv")
+
+
+def _read_window(path: str, day: date, column: str) -> List[float]:
+    """`column` from the cache rows dated inside the window ending at `day`."""
+    if not os.path.exists(path):
+        return []
+    import csv
+    from datetime import timedelta
+    lo = (day - timedelta(days=DERIVE_WINDOW_DAYS)).isoformat()
+    hi = day.isoformat()
+    out = []
+    with open(path, encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            d = str(r.get("date") or "")[:10]
+            # [as_of - 365 days, as_of): the registry's own window form
+            # (2025-09-22 to 2026-09-22, end exclusive) - nothing dated on or
+            # after the cell's day is read.
+            if lo <= d < hi:
+                try:
+                    out.append(float(r[column]))
+                except (KeyError, TypeError, ValueError):
+                    continue
+    return out
+
+
+def us_route(symbol: str, trade_via: Optional[str] = None) -> Optional[str]:
+    """The US-listed instrument the account would HOLD, or None.
+
+    The symbol itself where it is `.US`; else the first leg of an equity
+    trade route (`XAUUSD.FOREX` -> `GLD.US`), which is the instrument whose
+    price, tick and fees apply. A route naming a venue (`@`) changes nothing.
+    """
+    if str(symbol).upper().endswith(".US"):
+        return str(symbol)
+    route = str(trade_via or "").strip()
+    if route and "@" not in route:
+        first = route.split("/")[0].strip()
+        if first.upper().endswith(".US"):
+            return first
+    return None
+
+
+@dataclass(frozen=True)
+class EquityDerivation:
+    """One unregistered US equity's interim, with every input it stood on."""
+    round_trip: float               # fraction, all-in at the notional
+    floor: float                    # fraction: commission + fees + one tick
+    case: str                       # LIQUID_TICK | THIN_ROLL | FLOOR_OR_CONSTANT
+    basis: str
+    held: str                       # the instrument whose price and fees apply
+    share_price: float
+    spread_bps: Optional[float]
+    adv_shares: Optional[float]
+
+
+@lru_cache(maxsize=8192)
+def _us_tiered_round_trip_bps(held: str, day: date, notional_usd: float,
+                              share_price: float, spread_bps: float) -> float:
+    """Both legs through the registry's OWN US-equity builder on a scratch
+    registry — the same arithmetic the four registered names resolve by, so
+    no fee is re-typed here (R-002)."""
+    import dataclasses
+    from adaptive_apex.execution.cost_registry import (
+        CostRegistry, us_equity_ibkr_tiered,
+    )
+    s = us_equity_ibkr_tiered(held, float(spread_bps), 0.0)
+    s = dataclasses.replace(s, effective_from=day, recorded_at=day)
+    reg = CostRegistry()
+    reg.register(s)
+    tot = 0.0
+    for side in ("BUY", "SELL_TO_CLOSE"):
+        tot += reg.resolve(instrument_id=held, venue_id="ibkr",
+                           account_class="retail_spot", side=side,
+                           size_usd=float(notional_usd), as_of_timestamp=day,
+                           known_by=day, share_price_usd=float(share_price)
+                           ).total_bps
+    return tot
+
+
+def derive_us_equity(symbol: str, *, as_of, equity_rt: float,
+                     trade_via: Optional[str] = None,
+                     share_price_usd: Optional[float] = None,
+                     notional_usd: float = CREATION_NOTIONAL_USD,
+                     cache_dir: Optional[str] = None) -> Optional[EquityDerivation]:
+    """The interim for an UNREGISTERED US equity, derived from its own data by
+    the registry's own rule — or None where it is not a US route or no price
+    can be read (the caller then keeps the declared constant).
+
+    THE RULE (CL-224; research note `R-F10-COST-KNOWLEDGE-AND-BOUNDS.md` §5):
+      * FLOOR, always: IBKR's published tiered commission and venue, SEC and
+        FINRA fees at the held instrument's share price, both legs, plus ONE
+        TICK of spread — Rule 612 forbids a narrower quote, so no order can
+        cost less. This is the bound the constant never had.
+      * LIQUID_TICK where the held instrument's median daily volume over the
+        window is known and >= 1M shares: commission + one tick, the
+        registry's own rule for liquid listed names (AMD, CHRW).
+      * THIN_ROLL where Roll (1984) on its own 15-minute closes is
+        IDENTIFIED (`spread_estimate.roll_identification`): commission + that
+        spread, the registry's rule for thin names (ATEYY, AIQUY). For a
+        LIQUID name whose volume is unknown this OVER-reads (Jahan-Parvar &
+        Zikes 2023: low-frequency measures are biased UP where the spread is
+        small against volatility) — the conservative direction, stated.
+      * FLOOR_OR_CONSTANT otherwise: the larger of the floor and the old
+        declared constant. Above the floor it is still UNMEASURED (R4 (c)),
+        but it is no longer unbounded below, and a low-priced name whose
+        per-share commission alone exceeds the constant is charged its
+        commission.
+    Calibrated on the four registered US names at the registry's own window:
+    the rule assigns all four to the registry's own case and reproduces
+    AMD 0.16, CHRW 0.65 and ATEYY 56.00 bps exactly; AIQUY's registered 14.91
+    is a raw Roll the identification test now refuses, so it lands on
+    FLOOR_OR_CONSTANT — stated, an under-charge against the registry's figure.
+    """
+    held = us_route(symbol, trade_via)
+    if held is None:
+        return None
+    day = _day(as_of)
+    closes = _read_window(_cache_file(held, "15m", cache_dir), day, "value")
+    px = float(share_price_usd) if (share_price_usd and held == symbol) else None
+    if px is None:
+        px = closes[-1] if closes else None
+    if px is None or px <= 0:
+        return None
+    tick_bps = us_tick_usd(px) / px * 1e4
+    floor_bps = _us_tiered_round_trip_bps(held, day, float(notional_usd), px,
+                                          tick_bps)
+    vols = _read_window(_cache_file(held, "ohlcv", cache_dir), day, "volume")
+    vols = [v for v in vols if v > 0]
+    adv = None
+    if vols:
+        vs = sorted(vols)
+        adv = vs[len(vs) // 2]
+    roll = roll_hi = None
+    se_covers = None
+    if len(closes) >= MIN_15M_CLOSES:
+        from adaptive_apex.execution.spread_estimate import roll_identification
+        ident = roll_identification(closes)
+        if ident.identified:
+            roll = float(ident.spread_bps)
+            roll_hi = roll + ROLL_UPPER_Z * float(ident.spread_se_bps or 0.0)
+            se_covers = ident.se_covers
+    head = (f"DERIVED interim for unregistered {symbol}"
+            + (f" (held as {held})" if held != symbol else "")
+            + f" at share price {px:.4g}, USD {float(notional_usd):,.0f}: ")
+    fl_note = (f"floor {floor_bps:.2f} bps = IBKR's published tiered "
+               f"commission and venue/SEC/FINRA fees (the registry's own US "
+               f"builder) + one tick {tick_bps:.2f} bps (Rule 612: no narrower "
+               "quote exists)")
+    if adv is not None and adv >= LIQUID_ADV_SHARES:
+        return EquityDerivation(
+            floor_bps / 1e4, floor_bps / 1e4, "LIQUID_TICK",
+            head + f"LIQUID (median ADV {adv:,.0f} shares >= 1M, the "
+            f"registry's own split): commission + one tick = {floor_bps:.2f} "
+            "bps — the registry's rule for liquid listed names; " + fl_note,
+            held, px, tick_bps, adv)
+    if roll is not None:
+        rt = max(_us_tiered_round_trip_bps(held, day, float(notional_usd), px,
+                                           roll_hi), floor_bps)
+        return EquityDerivation(
+            rt / 1e4, floor_bps / 1e4, "THIN_ROLL",
+            head + f"Roll-15m IDENTIFIED on its own {len(closes)} closes, "
+            f"spread {roll:.2f} bps, charged at its one-sided 99% upper bound "
+            f"{roll_hi:.2f} bps (design 2; the point was REJECTED by the gate's "
+            f"pre-registered rule): commission + spread = {rt:.2f} bps - the "
+            "registry's thin-name estimator; where the name is in fact liquid "
+            "this over-reads (Jahan-Parvar & Zikes 2023), the conservative "
+            "direction"
+            + ("; the estimator measured its se NOT to cover its dispersion "
+               "here, so the 99% is nominal" if se_covers is False else "")
+            + "; " + fl_note
+            + (f"; ADV {adv:,.0f} shares" if adv is not None else
+               "; ADV UNKNOWN (no volume in its cache)"),
+            held, px, roll, adv)
+    old = float(equity_rt) * 1e4
+    rt = max(floor_bps, old)
+    why = ("Roll-15m NOT identified" if len(closes) >= MIN_15M_CLOSES else
+           f"only {len(closes)} 15-minute closes in the window (< "
+           f"{MIN_15M_CLOSES})")
+    return EquityDerivation(
+        rt / 1e4, floor_bps / 1e4, "FLOOR_OR_CONSTANT",
+        head + f"{why} and ADV "
+        + (f"{adv:,.0f} shares (< 1M)" if adv is not None else "UNKNOWN")
+        + f": the larger of the floor and the declared constant "
+        f"({old:.2f} bps, ISUS v2's rate on both legs) = {rt:.2f} bps. Above "
+        "the floor this is UNMEASURED (R4 (c)); the floor is a true bound; "
+        + fl_note, held, px, None, adv)
+
+
 def kind_interim(kind: str, *, symbol: str, as_of, crypto_rt: float,
                  equity_rt: float, peers: Sequence[float] = (),
-                 notional_usd: float = CREATION_NOTIONAL_USD) -> KindInterim:
+                 notional_usd: float = CREATION_NOTIONAL_USD,
+                 trade_via: Optional[str] = None,
+                 share_price_usd: Optional[float] = None,
+                 derive_us: bool = False) -> KindInterim:
     """The DECLARED interim for an instrument with no registry schedule and no
     venue measurement — keyed on what it is, each figure's basis attached.
 
@@ -426,6 +662,22 @@ def kind_interim(kind: str, *, symbol: str, as_of, crypto_rt: float,
     """
     if kind not in KINDS:
         raise CellCostMisuse(f"unknown kind {kind!r}; one of {KINDS}")
+    if kind in ("equity", "unknown") and derive_us:
+        # CL-224: an unregistered US equity is DERIVED from its own data by the
+        # registry's own rule, floored at its published commission plus one
+        # tick. Only a non-US equity, or one with no readable price, still
+        # falls to the declared constant below.
+        #
+        # OPT-IN (`derive_us=True`, which the creation loop passes): the
+        # function's default contract - the declared constant, stated under
+        # R4 (c) - is pinned by `tests/test_cell_cost.py` and is not edited to
+        # fit this build (R3). A caller that wants the derivation says so.
+        d = derive_us_equity(symbol, as_of=as_of, equity_rt=equity_rt,
+                             trade_via=trade_via,
+                             share_price_usd=share_price_usd,
+                             notional_usd=notional_usd)
+        if d is not None:
+            return KindInterim(d.round_trip, d.basis)
     if kind == "crypto":
         floor, floor_basis = float(crypto_rt), (
             "Kraken's published taker fee on both legs (the registry's own "
@@ -442,7 +694,10 @@ def kind_interim(kind: str, *, symbol: str, as_of, crypto_rt: float,
         floor, floor_basis = None, (
             f"ISUS v2's rate on both legs, applied to a {kind} instrument it was "
             "never measured on: UNMEASURED here, and under R4 (c) a declared gap "
-            "places no bound on the error in either direction")
+            "places no bound on the error in either direction. Reached only by "
+            "a NON-US equity (no published schedule is registered for its "
+            "venue) or one whose price cannot be read; a US route is derived "
+            "(CL-224)")
     xs = sorted(float(x) for x in peers or ())
     if len(xs) >= PEER_MIN:
         n = len(xs)

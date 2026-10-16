@@ -161,6 +161,8 @@ data/governance/fold_claims/
 /data/health/ibkr_cost_previews.jsonl
 /data/health/ibkr_quote_spreads.jsonl
 /data/health/impact_measurements.jsonl
+/data/health/kraken_kappa_samples.jsonl
+/data/health/kraken_kappa_summaries.jsonl
 /data/health/layer_map.json
 /data/health/lineage.jsonl
 /data/health/loop_stage_snapshots.jsonl
@@ -250,6 +252,7 @@ data/governance/fold_claims/
 /data/trials/holdout_reservations.jsonl
 /data/trials/kc4_pool.jsonl
 # <<< CL-167 live stores (F58)
+
 # F09 / CL-69 (ledger addendum of 2026-10-13): the creation loop's run journal
 # (`adaptive_apex/research/loop_record.py`), an E store born untracked, so it
 # is outside the generated CL-167 block; snapshotted like every E store.

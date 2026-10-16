@@ -2102,7 +2102,8 @@ def main() -> int:
                          account_class="retail_spot", dates=dates,
                          size_usd=10_000.0,
                          interim_per_side_bps=INTERIM_PER_SIDE_BPS,
-                         interim_basis=INTERIM_BASIS)
+                         interim_basis=INTERIM_BASIS,
+                         known_by=args.recorded_on)   # CL-222: the trade's cost, not the day's belief
     cost = _COST.round_trip_bps / 10_000
 
     print(f"\n  {'test':<26}{'family':<18}{'KC1':>8}{'pass':>6}{'SPA p':>8}"

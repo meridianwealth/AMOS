@@ -77,11 +77,11 @@ def _mk_cfg(ticker):
         "instrument": ticker, "venue": "ibkr", "bar_size": "1d",
         "proxy": None, "fields": ["close"],
         "load": lambda t=ticker: rs.series_for(rs.load_prices(), [t])[t],
-        "cost": lambda dates: price_window(
+        "cost": lambda dates, known_by=None: price_window(
             instrument_id="SPY", venue_id="ibkr",
             account_class="retail_spot", dates=dates, size_usd=10_000.0,
             interim_per_side_bps=rs.INTERIM_PER_SIDE_BPS,
-            interim_basis=rs.INTERIM_BASIS),
+            interim_basis=rs.INTERIM_BASIS, known_by=known_by),
         "provenance": (
             f"vendor daily closes for {ticker} 2006-2026, single "
             "continuously-listed instrument, survivorship-free (no index "
@@ -133,7 +133,8 @@ def _measured_respawns(record, run_on, pool_ids):
             series = cfg["load"]()
             labels = filtered_labels(
                 [{"ts": d, "close": px} for d, px in series])
-            cost = cfg["cost"]([d for d, _ in series]).round_trip_bps / 1e4
+            cost = cfg["cost"]([d for d, _ in series],
+                               known_by=run_on).round_trip_bps / 1e4   # CL-222
             params = rs.GRIDS[fam][1]
             net = rs.single_returns({inst: series}, fam, params, cost)
             dated = [(series[i][0], net[i - rs.WARMUP])
@@ -276,7 +277,8 @@ def main() -> None:
                                     f"screen {rec['screen']['trial_id']}"),
                   mechanism_stated=True, e_fields=ku.MA_E_FIELDS)
         pool_ids.add(sid)
-        cost = cfg["cost"]([d for d, _ in series]).round_trip_bps / 1e4
+        cost = cfg["cost"]([d for d, _ in series],
+                           known_by=args.run_on).round_trip_bps / 1e4    # CL-222
         net = rs.single_returns({inst: series}, "ma_cross", {"N": 200},
                                 cost)
         dated = [(series[i][0], net[i - rs.WARMUP])
