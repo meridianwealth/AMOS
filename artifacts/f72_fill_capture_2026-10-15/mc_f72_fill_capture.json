@@ -1,0 +1,292 @@
+{
+ "J6_cadence": {
+  "20261016": {
+   "crossings": 40,
+   "hourly_reads_measured": {
+    "daily": 0.0,
+    "hourly": 0.958
+   },
+   "mean_latency_h": {
+    "daily": 10.1,
+    "hourly": 0.52
+   },
+   "seen_same_day": {
+    "daily": 0.975,
+    "hourly": 0.925
+   }
+  },
+  "7272": {
+   "crossings": 33,
+   "hourly_reads_measured": {
+    "daily": 0.0,
+    "hourly": 0.958
+   },
+   "mean_latency_h": {
+    "daily": 11.07,
+    "hourly": 0.48
+   },
+   "seen_same_day": {
+    "daily": 0.97,
+    "hourly": 0.939
+   }
+  },
+  "7273": {
+   "crossings": 43,
+   "hourly_reads_measured": {
+    "daily": 0.0,
+    "hourly": 0.958
+   },
+   "mean_latency_h": {
+    "daily": 10.72,
+    "hourly": 0.48
+   },
+   "seen_same_day": {
+    "daily": 1.0,
+    "hourly": 1.0
+   }
+  }
+ },
+ "digest": "e6a2e8dbd7ef2207",
+ "gate": "F72 fill capture as a standing loop; coverage is the run record",
+ "per_seed": {
+  "20261016": {
+   "J1_plant_unmeasured": 1872,
+   "J1_quiet_days": 1872,
+   "J1_twin_measured": 1872,
+   "J2_opps": 603,
+   "J2_plant_red": 603,
+   "J2_twin_measured_on_opps": 0,
+   "J2_understatement_pp": {
+    "max": 6.779,
+    "mean": -0.04,
+    "n": 603,
+    "share_over_1pp": 0.239
+   },
+   "J3_plant_held": 50,
+   "J3_plant_red": true,
+   "J3_planted": 250,
+   "J3_twin_held": 250,
+   "J3_twin_ok": true,
+   "J4_opps": 2658,
+   "J4_plant_dd_error_pp": {
+    "max": 9.369,
+    "mean": 1.685,
+    "n": 2658
+   },
+   "J4_plant_red": 2658,
+   "J4_twin_named_hole": 2658,
+   "J4_worlds": 39,
+   "J5_first_held": 40,
+   "J5_ok": true,
+   "J5_runs_recorded": 2,
+   "J5_second_held": 0,
+   "J5_store_unchanged": true,
+   "J6_crossings": 40,
+   "J6_mean_latency_h": {
+    "daily": 10.1,
+    "hourly": 0.52
+   },
+   "J6_seen_same_day": {
+    "daily": 0.975,
+    "hourly": 0.925
+   },
+   "J6b_hourly_reads_measured": {
+    "daily": 0.0,
+    "hourly": 0.958
+   },
+   "seed": 20261016,
+   "worlds": 40
+  },
+  "7272": {
+   "J1_plant_unmeasured": 1680,
+   "J1_quiet_days": 1680,
+   "J1_twin_measured": 1680,
+   "J2_opps": 665,
+   "J2_plant_red": 665,
+   "J2_twin_measured_on_opps": 0,
+   "J2_understatement_pp": {
+    "max": 5.609,
+    "mean": 0.183,
+    "n": 665,
+    "share_over_1pp": 0.26
+   },
+   "J3_plant_held": 50,
+   "J3_plant_red": true,
+   "J3_planted": 250,
+   "J3_twin_held": 250,
+   "J3_twin_ok": true,
+   "J4_opps": 2618,
+   "J4_plant_dd_error_pp": {
+    "max": 8.603,
+    "mean": 1.557,
+    "n": 2618
+   },
+   "J4_plant_red": 2618,
+   "J4_twin_named_hole": 2618,
+   "J4_worlds": 37,
+   "J5_first_held": 40,
+   "J5_ok": true,
+   "J5_runs_recorded": 2,
+   "J5_second_held": 0,
+   "J5_store_unchanged": true,
+   "J6_crossings": 33,
+   "J6_mean_latency_h": {
+    "daily": 11.07,
+    "hourly": 0.48
+   },
+   "J6_seen_same_day": {
+    "daily": 0.97,
+    "hourly": 0.939
+   },
+   "J6b_hourly_reads_measured": {
+    "daily": 0.0,
+    "hourly": 0.958
+   },
+   "seed": 7272,
+   "worlds": 40
+  },
+  "7273": {
+   "J1_plant_unmeasured": 2295,
+   "J1_quiet_days": 2295,
+   "J1_twin_measured": 2295,
+   "J2_opps": 546,
+   "J2_plant_red": 546,
+   "J2_twin_measured_on_opps": 0,
+   "J2_understatement_pp": {
+    "max": 6.43,
+    "mean": 0.281,
+    "n": 546,
+    "share_over_1pp": 0.289
+   },
+   "J3_plant_held": 50,
+   "J3_plant_red": true,
+   "J3_planted": 250,
+   "J3_twin_held": 250,
+   "J3_twin_ok": true,
+   "J4_opps": 2794,
+   "J4_plant_dd_error_pp": {
+    "max": 16.346,
+    "mean": 1.875,
+    "n": 2794
+   },
+   "J4_plant_red": 2794,
+   "J4_twin_named_hole": 2794,
+   "J4_worlds": 39,
+   "J5_first_held": 40,
+   "J5_ok": true,
+   "J5_runs_recorded": 2,
+   "J5_second_held": 0,
+   "J5_store_unchanged": true,
+   "J6_crossings": 43,
+   "J6_mean_latency_h": {
+    "daily": 10.72,
+    "hourly": 0.48
+   },
+   "J6_seen_same_day": {
+    "daily": 1.0,
+    "hourly": 1.0
+   },
+   "J6b_hourly_reads_measured": {
+    "daily": 0.0,
+    "hourly": 0.958
+   },
+   "seed": 7273,
+   "worlds": 40
+  }
+ },
+ "plants": {
+  "J1": {
+   "RED": true,
+   "opportunities": 5847,
+   "red": 5847
+  },
+  "J2": {
+   "RED": true,
+   "opportunities": 1814,
+   "red": 1814
+  },
+  "J3": {
+   "RED": true,
+   "opportunities": 3,
+   "red": 3
+  },
+  "J4": {
+   "RED": true,
+   "opportunities": 8070,
+   "red": 8070
+  }
+ },
+ "prereg": "research/R-F72-fill-capture-schedule.md section 0",
+ "seeds": [
+  7272,
+  7273,
+  20261016
+ ],
+ "twins": [
+  {
+   "leg": "J1 twin MEASURED on every quiet day (seed 7272)",
+   "ok": true
+  },
+  {
+   "leg": "J2 twin never MEASURED with fills missing (seed 7272)",
+   "ok": true
+  },
+  {
+   "leg": "J3 paged fetch holds every fill (seed 7272)",
+   "ok": true
+  },
+  {
+   "leg": "J4 twin names the HOLE on every later as-of (seed 7272)",
+   "ok": true
+  },
+  {
+   "leg": "J5 idempotent capture (seed 7272)",
+   "ok": true
+  },
+  {
+   "leg": "J1 twin MEASURED on every quiet day (seed 7273)",
+   "ok": true
+  },
+  {
+   "leg": "J2 twin never MEASURED with fills missing (seed 7273)",
+   "ok": true
+  },
+  {
+   "leg": "J3 paged fetch holds every fill (seed 7273)",
+   "ok": true
+  },
+  {
+   "leg": "J4 twin names the HOLE on every later as-of (seed 7273)",
+   "ok": true
+  },
+  {
+   "leg": "J5 idempotent capture (seed 7273)",
+   "ok": true
+  },
+  {
+   "leg": "J1 twin MEASURED on every quiet day (seed 20261016)",
+   "ok": true
+  },
+  {
+   "leg": "J2 twin never MEASURED with fills missing (seed 20261016)",
+   "ok": true
+  },
+  {
+   "leg": "J3 paged fetch holds every fill (seed 20261016)",
+   "ok": true
+  },
+  {
+   "leg": "J4 twin names the HOLE on every later as-of (seed 20261016)",
+   "ok": true
+  },
+  {
+   "leg": "J5 idempotent capture (seed 20261016)",
+   "ok": true
+  },
+  {
+   "leg": "J5 the gate is deterministic (first seed re-run)",
+   "ok": true
+  }
+ ],
+ "verdict": "GREEN"
+}

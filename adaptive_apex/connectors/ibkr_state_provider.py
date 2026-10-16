@@ -102,7 +102,16 @@ class IBKRStateProvider(BrokerStateProvider):
     def _fills_recent(self) -> List[Dict[str, Any]]:
         # GET /iserver/account/trades - up to 7 prior days; omit `days` for
         # current-day executions only, per IBKR's docs.
-        r = self.s.get(self._url("/v1/api/iserver/account/trades"), timeout=self.cfg.timeout_s)
+        return self.fills_recent(days=None)
+
+    def fills_recent(self, *, days: Optional[int] = None) -> List[Dict[str, Any]]:
+        """The account's executions: today's when `days` is None, else the
+        last `days` (the venue's maximum is 7). A read; it places nothing.
+        F72 / CL-227: the fill capture asks for the maximum so a missed cycle
+        inside a week loses nothing."""
+        params = {"days": int(days)} if days else None
+        r = self.s.get(self._url("/v1/api/iserver/account/trades"),
+                       params=params, timeout=self.cfg.timeout_s)
         if r.status_code >= 400:
             return []
         return _safe_json(r) or []

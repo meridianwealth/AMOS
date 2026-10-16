@@ -144,9 +144,21 @@ def test_the_venue_book_reads_a_known_path_and_refuses_three_ways():
     assert ok.state == "MEASURED"
 
 
-def test_the_live_venue_book_is_unmeasured_while_the_capture_is_stale():
+def test_the_live_venue_book_reads_consistently_with_its_own_capture_coverage():
+    """Edited by function identity 2026-10-15 (F72 / CL-227). This test used
+    to assert the live book UNMEASURED *while the capture is stale* — a test
+    of the defect state itself, which the standing `fill_capture` loop ends.
+    What it pins now is the reader's consistency with the live stores: a
+    reading is MEASURED only when the venue's own run record covers ON, and
+    UNMEASURED readings carry no drawdown."""
+    from adaptive_apex.connectors.fill_capture import coverage_for
+    from adaptive_apex.testing import venue_book as vb
     r = read_book("kraken", ON)
-    assert r.state == "UNMEASURED" and r.drawdown is None
+    cov = coverage_for("kraken", vb._rows(vb.RUNS), vb.venue_fills("kraken"))
+    if r.state == "MEASURED":
+        assert cov.covers(ON) and r.coverage_source == cov.source
+    else:
+        assert r.drawdown is None and r.why
 
 
 def test_the_sesoi_reproduces_every_ratified_row_exactly():

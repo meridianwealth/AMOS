@@ -125,6 +125,18 @@ LOOPS = {
                "data/loop_state/regime_run.log"),
     "cross_asset": (["scripts/cross_asset_loop.py"],
                     "data/loop_state/cross_asset_run.log"),
+    # F72 / CL-227 (2026-10-15): the venue fill capture. It ran in no loop,
+    # so the HELD store stopped at 2026-08-28 while the venue held four later
+    # fills, and the book ladder (CL-65 decision 1, L = 30%) read UNMEASURED
+    # on both venues and sized nothing. Read-only by construction (Kraken
+    # TradesHistory, IBKR /iserver/account/trades); credentials from .env,
+    # never printed; a venue that cannot be reached is a run record saying
+    # so, never a retry storm. 3600 s is the CONSUMER's cadence: the tester
+    # loop reads the book hourly, and `scripts/mc_f72_fill_capture.py` J6
+    # measured a daily capture against it (R-F72-1, provisional).
+    "fill_capture": (["scripts/capture_venue_telemetry.py", "--captured-on",
+                      LAUNCH_DATE, "--continuous", "--interval-seconds", "3600"],
+                     "data/forward/fill_capture_run.log"),
 }
 
 
@@ -392,7 +404,7 @@ def _cim_python() -> list:
             ["powershell", "-NoProfile", "-Command",
              "Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" "
              "| Where-Object { $_.CommandLine -match "
-             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py' } "
+             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py|capture_venue_telemetry\\.py' } "
              "| ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }"],
             capture_output=True, text=True, timeout=15)
     except Exception:

@@ -1137,3 +1137,17 @@ build is `FIX_DRILL.md`'s 2026-10-15 HAND-OFF: one report to amos-assistant
 with LANDED, FOR HUSSAIN — RULINGS, FOR HUSSAIN — PROVISIONALS, STILL OPEN IN
 THIS CLUSTER and SUITE, each `none` when empty. A build is not done until that
 report is sent and the cluster board shows it done.
+
+*Dated addition, 2026-10-16 (append, not a table edit; F72 / CL-227, ledger
+addendum of this date):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **Is the venue book MEASURED right now, and what COVERS it?** | the standing loop `fill_capture` in `scripts/daemon_manager.py` (`scripts/capture_venue_telemetry.py`, hourly, read-only) writes one RUN RECORD per venue per cycle under the forward data directory, and that record — never the fills — is the venue's watermark: `adaptive_apex/connectors/fill_capture.py` `coverage_for`, read by `adaptive_apex/testing/venue_book.py`. A cycle that found no fill still covers its hour; a cycle that could not reach the venue covers nothing; a bounded-lookback venue (IBKR, 7 days) whose OK runs are further apart than its reach has a HOLE the book refuses by name (R-F72-3, provisional) and nothing yet closes (fault CL-280). Every reading carries `covered_at`. The gate is `scripts/mc_f72_fill_capture.py`; read `research/R-F72-fill-capture-schedule.md` §6 before trusting its J6 — the pre-registered cadence statistic was refuted by running it |
+
+*Dated addition, 2026-10-16 (append, not a table edit; F13 / CL-259, ledger
+addendum 748):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **Which cached file does an ADJUSTED-series reader stand on, and did it pass over a newer one?** | `adaptive_apex/series/adjusted_source.py` — the NEWEST source whose own record says it is adjusted (the `_ohlcv` column; a `_daily` sidecar's `field`; an asset class with no corporate actions), never a raw file while an adjusted one exists, a raw-only stem returned RAW and named; every read names the file chosen, the files superseded, each file's last bar and its `fetched_on` vintage. The breadth record carries it as `series_source`. **The `_ohlcv` files are a one-off fetch nothing refreshes** (116 of 131 end 2026-09-01) and the order that preferred them rested on a premise false when written: `market_data.get_daily` has written `adjusted_close` for `.US` since 2026-08-28. The money-path readers (`adaptive_apex/research/held_book.py`, `scripts/measure_strategy_metrics.py`) still run the old order — fault CL-279. The gate is `scripts/mc_cl259_adjusted_source.py`; read `research/R-CL259-adjusted-source-freshness.md` before trusting a check there: two of its own were false and found by running it |

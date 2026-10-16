@@ -823,7 +823,7 @@ CLUSTERS = (
     Cluster(
         key="F47-HELD-BOOK-SERIES-KEY",
         mechanism="the held book's loader resolves a cache path from the registry instrument and never reads `t0_parity.SERIES_SPEC`, the declaration its own sibling module carries for the instruments whose research series differs - so a declared, present series is reported as an absent one and g4 loses its market leg",
-        rows=("147", "186"),
+        rows=("147", "186", "279"),
         files=("adaptive_apex/research/held_book.py",),
         tier=2,
         note="Reported 2026-10-08 by a peer session consuming `held_book` read-only for another cluster, re-verified and sharpened by the F43 session. Not folded into F43 (CL-142): F43 is R-TB-4's trusted-prefix exclusion at the SWEEP's loader and this is a join key at the HELD BOOK's loader; the two share only the file. Both halves are measurable before any build - the book is 3 of 15 members today",
@@ -1075,6 +1075,14 @@ CLUSTERS = (
         files=("adaptive_apex/execution/live_ibkr_adapter.py",),
         tier=3,
         note="logged by F68's CL-276 fold (2026-10-15), which defined a venue fill's cost and found IBKR's adapter reads no commission DECLINED PROPOSALS at intake — F28-LIVE-PATH-RESIDUE: F28 is the live lifecycle's short-fill latch and the two-runner account lock; this is a field the adapter never reads from the venue; F63-EXECUTION-LATENCY-UNMEASURED: F63 measures signal-to-fill delay; this is the fill's explicit cost, not its timing; F68-FORWARD-COST-BASIS: F68 pairs figures in different units or names two quantities with one word; this is a venue field never read, and the cost definition F68 needed is built (CL-276).",
+    ),
+    Cluster(
+        key="F80-CAPTURE-HOLE-BACKFILL",
+        mechanism="a coverage hole on a bounded-lookback venue (IBKR, 7 days) has no backfill act, so the venue book reads UNMEASURED for every later day",
+        rows=("280",),
+        files=("adaptive_apex/connectors/fill_capture.py", "adaptive_apex/connectors/ibkr_state_provider.py"),
+        tier=3,
+        note="Logged by the F72 fold (CL-227) from its own rule R-F72-3. The route is a longer-window venue read (Portfolio Analyst transactions or a Flex statement) recorded as a backfill act with its provenance, or an attested empty window; every one needs the IBKR gateway login Hussain deferred to the end of the order on 2026-09-23. DECLINED PROPOSALS at intake - F72-FILL-CAPTURE-UNSCHEDULED: its mechanism is a producer that never ran, now running; this is a window the producer cannot reach even when it runs. F79-VENUE-FILL-FIELDS: a venue field never read from a fill the estate holds; this is fills the estate can never hold. DECLINED PROPOSALS at intake — F28-LIVE-PATH-RESIDUE: the live order path's lifecycle; this is forward-evidence capture, not order handling; F72-FILL-CAPTURE-UNSCHEDULED: its mechanism is a producer with no scheduled runner, now scheduled; this fault is a window the running producer cannot reach; F79-VENUE-FILL-FIELDS: a venue field never read on a fill the estate holds; this is fills the estate cannot hold at all.",
     ),
 )
 

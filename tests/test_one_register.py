@@ -701,7 +701,16 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: exactly its own one row. MEASURED with build_index() and this file's own
 #: filter on the working tree (vault 51ad8f9 plus peers' uncommitted rows):
 #: 273 active CL issuances, 48 without a disposition before "231", 47 with it.
-UNFOLDED_CL_BASELINE = 47   # LOWERED 2026-10-16 by the F35 fold (CL-231), measured
+#: ~~UNFOLDED_CL_BASELINE = 47~~   # LOWERED 2026-10-16 by the F35 fold (CL-231), measured
+#: LOWERED 2026-10-16 by the F72 fold (CL-227 folded as L66, session prod-2f,
+#: addendum 749) by exactly its own net row: CL-227 leaves (-1) and the
+#: door's CL-280 (logged by this fold, OPEN) arrives (+1) — but peers' CL-259
+#: and CL-278 dispositions had landed in HEAD since the 47 was written, so
+#: the net is 46. MEASURED with build_index() and this file's own filter TWICE,
+#: identically: on the working tree, and on HEAD-plus-mine in a throwaway
+#: worktree against the live vault working copy (with the door's CL-280 row):
+#: 276 active CL issuances, 230 with a disposition, 46 without.
+UNFOLDED_CL_BASELINE = 46   # LOWERED 2026-10-16 by the F72 fold (CL-227), measured
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1344,8 +1353,8 @@ FOLDED_CL_IDS = frozenset({
     "194",    # L24 CR-REGIME-LIFECYCLE — regime input staleness ungraded (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
     "195",    # L42 CR-REGIME-PROPOSALS — the proposal sweep unscheduled (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
     "197",    # L45 CR-EXECUTION-DELAY — how fast we trade, computed from the journal (F63, addendum 674)
-    "228",    # L45 CR-EXECUTION-DELAY — the IBKR leg's FILL row carries the venue's own execution time (F63 second fold, addendum 748)
-    "278",    # L45 CR-EXECUTION-DELAY — T2's fill wait sees an IBKR fill from the same status read; fixed inside the CL-228 fold (F63, addendum 748)
+    "228",    # L45 CR-EXECUTION-DELAY — the IBKR leg's FILL row carries the venue's own execution time (F63 second fold, addendum 750)
+    "278",    # L45 CR-EXECUTION-DELAY — T2's fill wait sees an IBKR fill from the same status read; fixed inside the CL-228 fold (F63, addendum 750)
     "171",    # L46 CR-REGIME-WINDOW — the live labeller's threshold sample bounded at R-EST-5's selected depth; the labeller's version travels with its records (F60, addendum 679)
     "55",     # L47 CR-TRIAL-SLOTS — a trial's regime label is the FILTERED composition of its window, naming its labeller (F06, addendum 680)
     "78",     # L47 CR-TRIAL-SLOTS — a trial's cluster is the measured, batch-scoped ONC id, written at resolution (F06, addendum 680)
@@ -1386,6 +1395,7 @@ FOLDED_CL_IDS = frozenset({
     "225",    # L54 CR-FORWARD-COST-BASIS — (c) reads its lower side and the uncertain level beside the flat, never deciding (F68 second fold, addendum 709)
     "258",    # L54 CR-FORWARD-COST-BASIS — the fidelity reading has readers; only a decisive venue reading pages (F68 third fold, addendum 740)
     "276",    # L54 CR-FORWARD-COST-BASIS — a venue fill's realised cost defined, written and read by T2 at the pilot size (F68 fourth fold, addendum 744)
+    "227",    # L66 CR-FILL-CAPTURE-LOOP — the fill capture is a standing loop and its run record is the book's coverage (F72, addendum 749)
     "211",    # L55 CR-GHOST-IDENTITY — a process is a loop only when the file the interpreter executes is that loop's script under ROOT, re-checked at the kill (F69)
     "49",     # L56 CR-LOOP-RECORD — the judged row carries its performance profile, recorded and selecting nothing (F09)
     "69",     # L56 CR-LOOP-RECORD — every progress row and log line says WHEN and WHICH; the judge is journaled write-ahead (F09)

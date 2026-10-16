@@ -1325,12 +1325,12 @@ CL_DISPOSITION: dict = {
     # F63 second fold (CL-228): the IBKR leg's FILL row carries the venue's
     # own execution time (the last execution's trade_time_r; untimed with its
     # reason, never the submission); _journal_fill's open_time fallback struck.
-    # Attaches to L45 (addendum 748).
+    # Attaches to L45 (addendum 750).
     "228": "CR-EXECUTION-DELAY",
     # CL-278, fixed INSIDE the CL-228 fold (FIX_DRILL LEFTOVERS rule, all five
     # held): T2's fill wait could not read IBKR's cum_fill; the estate's
     # quantities are added to the same status read. Logged through the door
-    # into F79, disposed in the same commit. Attaches to L45 (addendum 748).
+    # into F79, disposed in the same commit. Attaches to L45 (addendum 750).
     "278": "CR-EXECUTION-DELAY",
     # F06 `CR-TRIAL-SLOTS` (2026-10-09, session eb33a9, addendum 680). The
     # trial registry's regime label is the FILTERED composition of the window
@@ -1385,6 +1385,15 @@ CL_DISPOSITION: dict = {
     # live order path; T2 reads it as the venue fidelity reading. CL-277
     # (IBKR reports no commission) is logged to its own cluster, F79.
     "276": "CR-FORWARD-COST-BASIS",
+    # F72 FILL-CAPTURE-UNSCHEDULED (2026-10-16, session prod-2f, addendum
+    # 749). CL-227 - the venue fill capture is the standing loop
+    # `fill_capture` under the daemon manager (hourly, read-only), and the
+    # book's coverage is the capture's own RUN RECORD
+    # (`connectors/fill_capture.coverage_for`), never the fills: a quiet
+    # cycle covers its hour, a failed one covers nothing, a bounded venue's
+    # lookback hole is refused by name (R-F72-1..3, provisional). CL-280 (no
+    # act closes a hole) is logged to its own cluster, F80.
+    "227": "CR-FILL-CAPTURE-LOOP",
     # F69 GHOST-MATCH-UNANCHORED (2026-10-13, session -86): the daemon
     # manager's ghost walker names a process a loop only when the file the
     # interpreter executes IS that loop's script under ROOT, in its standing

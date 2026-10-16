@@ -97,18 +97,19 @@ class VenueFill:
 
 # ------------------------------------------------------------------ fetchers
 
-def fetch_kraken_fills(*, api_key: str, api_secret: str,
-                       nonce: Optional[int] = None) -> tuple:
-    """Kraken TradesHistory — a QUERY; cannot place or cancel anything.
+#: Kraken's documented page: "Number of trades returned per page (1–100).
+#: Values above 100 get clamped to 100." (api-reference, get-trades-history).
+KRAKEN_PAGE = 100
+#: A ceiling on pages per call so a venue that keeps answering with a cursor
+#: cannot hold the capture forever: 200 pages is 20,000 fills, two orders of
+#: magnitude above this account (11 fills, measured 2026-10-15).
+KRAKEN_MAX_PAGES = 200
 
-    `nonce` is injectable for tests; live callers omit it and the wall clock
-    is read HERE, at the I/O boundary, which the determinism rule permits —
-    a nonce is transport, not a decision input.
-    """
+
+def _kraken_post(path: str, payload: dict, *, api_key: str, api_secret: str) -> dict:
+    """One signed POST to Kraken's private API, the parsed body returned."""
     import requests
 
-    path = "/0/private/TradesHistory"
-    payload = {"nonce": str(nonce if nonce is not None else int(time.time() * 1000))}
     body = urllib.parse.urlencode(payload)
     message = path.encode() + hashlib.sha256(
         (payload["nonce"] + body).encode()).digest()
@@ -118,18 +119,72 @@ def fetch_kraken_fills(*, api_key: str, api_secret: str,
         "https://api.kraken.com" + path, data=payload,
         headers={"API-Key": api_key, "API-Sign": signature.decode()},
         timeout=20)
-    data = response.json()
-    if data.get("error"):
+    return response.json()
+
+
+def fetch_kraken_fills(*, api_key: str, api_secret: str,
+                       nonce: Optional[int] = None,
+                       start: Optional[float] = None,
+                       post=None) -> tuple:
+    """Kraken TradesHistory — a QUERY; cannot place or cancel anything.
+
+    PAGED (F72, CL-227): the venue's documented cursor pagination
+    (`with_cursor`, then `cursor` = the previous page's `cursor.next`) is
+    followed until the venue returns no cursor, so a window holding more than
+    one page loses nothing. Before this the newest 50 were read and the rest
+    silently dropped. `start` is the venue's own parameter — "Starting unix
+    timestamp or trade tx ID of results (exclusive)" — and the caller passes
+    the newest held instant less an overlap, de-duplicating by fill id.
+
+    `nonce` and `post` are injectable for tests; live callers omit them and
+    the wall clock is read HERE, at the I/O boundary, which the determinism
+    rule permits — a nonce is transport, not a decision input.
+    """
+    path = "/0/private/TradesHistory"
+    send = post or (lambda p: _kraken_post(path, p, api_key=api_key, api_secret=api_secret))
+    trades: dict = {}
+    cursor = None
+    for page in range(KRAKEN_MAX_PAGES):
+        n = (nonce + page) if nonce is not None else int(time.time() * 1000) + page
+        payload = {"nonce": str(n), "with_cursor": "true", "limit": str(KRAKEN_PAGE)}
+        if start is not None:
+            payload["start"] = str(start)
+        if cursor:
+            payload["cursor"] = str(cursor)
+        data = send(payload)
+        if data.get("error"):
+            raise VenueTelemetryMisuse(
+                f"Kraken TradesHistory error: {data['error']}. Credentials are "
+                "read from KRAKEN_API_KEY / KRAKEN_API_SECRET; values are never "
+                "printed.")
+        result = data.get("result", {}) or {}
+        trades.update(result.get("trades", {}) or {})
+        cursor = (result.get("cursor") or {}).get("next") if isinstance(
+            result.get("cursor"), dict) else result.get("cursor")
+        if not cursor:
+            break
+    else:
         raise VenueTelemetryMisuse(
-            f"Kraken TradesHistory error: {data['error']}. Credentials are "
-            "read from KRAKEN_API_KEY / KRAKEN_API_SECRET; values are never "
-            "printed.")
-    return normalise_kraken(data.get("result", {}).get("trades", {}))
+            f"Kraken TradesHistory still returned a cursor after {KRAKEN_MAX_PAGES} "
+            "pages: the capture refuses to read an unbounded history.")
+    return normalise_kraken(trades)
 
 
-def fetch_ibkr_fills(state_provider) -> tuple:
-    """IBKR current-day executions via the existing state provider's
-    read-only `/iserver/account/trades` call. Needs the local gateway up."""
+#: IBKR's documented maximum: "Specify the number of days to receive
+#: executions for, up to a maximum of 7 days. If unspecified, only the
+#: current day is returned." (Web API reference, as transcribed by ibind.)
+IBKR_LOOKBACK_DAYS = 7
+
+
+def fetch_ibkr_fills(state_provider, *, days: Optional[int] = IBKR_LOOKBACK_DAYS) -> tuple:
+    """IBKR executions via the existing state provider's read-only
+    `/iserver/account/trades` call, asked for the venue's maximum lookback
+    (`days`) so a cycle missed for less than a week loses nothing. Needs the
+    local gateway up. A provider without `fills_recent` (an older scaffold) is
+    read through `get_broker_state`, current day only."""
+    reader = getattr(state_provider, "fills_recent", None)
+    if reader is not None:
+        return normalise_ibkr(reader(days=days) or [])
     snapshot = state_provider.get_broker_state()
     return normalise_ibkr(snapshot.get("fills") or [])
 

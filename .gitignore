@@ -106,10 +106,13 @@ data/governance/fold_claims/
 /data/daemon/cross_asset.pid.json
 /data/daemon/executor.pid.json
 /data/daemon/fabric.pid.json
+/data/daemon/fill_capture.pid.json
 /data/daemon/ghost_kills.jsonl
 /data/daemon/regime.pid.json
 /data/daemon/tester.pid.json
 /data/daemon/venue_fees.pid.json
+/data/forward/fill_capture_run.log
+/data/forward/fill_capture_runs.jsonl
 /data/forward/fills_unattributed.jsonl
 /data/forward/lesson_resolutions.jsonl
 /data/forward/lessons.jsonl

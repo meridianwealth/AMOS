@@ -692,6 +692,12 @@ FAULT_CLASS: Dict[str, str] = {
     # IBKR live fills carry no commission, so the venue cost slot is never
     # filled for IBKR
     "CL-277": "K16",
+    # F47: the money-path readers stand on the frozen _ohlcv file; the breadth
+    # reader's fix (CL-259) names the gap
+    "CL-279": "K04",
+    # a hole past IBKR's 7-day lookback can be closed only by a venue read the
+    # estate has no module for
+    "CL-280": "K00:venue",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -194,6 +194,23 @@ def closure(entries: Iterable[pathlib.Path], repo: pathlib.Path,
     files: Set[pathlib.Path] = set()
     modules: Set[str] = set()
     queue = [pathlib.Path(e) for e in entries if pathlib.Path(e).is_file()]
+    # F72 / CL-227 (2026-10-16): an ENTRY that sits inside a package loads
+    # that package's `__init__.py` whenever it is imported as a module
+    # (`scripts.capture_venue_telemetry`), which is how the independent
+    # oracle in tests/test_import_closure.py loads it. Every other loop
+    # reached `scripts/__init__.py` through some `scripts.x` import of its
+    # own; the first loop that imported nothing from the package was the
+    # first the walker under-approximated. An over-approximation, by the
+    # walker's own rule: watching a package init a path-run never loads
+    # costs one restart on a file that is empty today and never hides one.
+    for e in list(queue):
+        init = e.resolve().parent / "__init__.py"
+        try:
+            under_repo = init.is_relative_to(repo.resolve())
+        except (AttributeError, ValueError):
+            under_repo = False
+        if under_repo and init.is_file():
+            queue.append(init)
     while queue:
         cur = queue.pop()
         rc = cur.resolve()

@@ -31,11 +31,24 @@ fill price of its own symbol, then once at `as_of` at the caller's marks. The
 peak is the max over that curve, fed through `CapitalState` so both baselines
 (grant, inception) travel on the reading.
 
-THE THREE REFUSALS — each a different fact, none ever read as zero
--------------------------------------------------------------------
-* the capture does not COVER `as_of` (its newest `captured_on` is earlier):
-  fills may exist that no store holds, so no drawdown can be stated;
+THE REFUSALS — each a different fact, none ever read as zero
+-------------------------------------------------------------
+* the capture does not COVER `as_of`: fills may exist that no store holds,
+  so no drawdown can be stated. COVERAGE IS THE CAPTURE'S OWN RUN RECORD
+  (F72 / CL-227, 2026-10-15; `connectors/fill_capture.py` `coverage_for`):
+  the newest OK run of `scripts/capture_venue_telemetry.py` for the venue,
+  which the standing loop `fill_capture` writes every cycle. Before this the
+  cover was read off the FILL rows' `captured_on`, so a cycle that ran and
+  found no new fill could never cover its day — the reader would have stayed
+  UNMEASURED on every quiet day however often the capture ran. The fill
+  rows' `captured_on` remains a floor for a store written before run records
+  existed. A failed run advances nothing;
+* the venue's capture has a HOLE since the grant (two OK runs further apart
+  than the venue's lookback — IBKR reaches back 7 days at most): fills
+  executed inside it may exist that no store holds and no later run can
+  recover them (R-F72-3, provisional);
 * a position is open at `as_of` and no mark is supplied for it;
+* fills are quoted in a currency with no GBP rate supplied;
 * the framework itself is blank for the venue (`CapitalFrameworkBlank`).
 
 Clause (c) of R4, applied: a stale capture explains why there is NO reading;
@@ -52,6 +65,7 @@ from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
 from typing import Mapping, Optional, Sequence
 
+from adaptive_apex.connectors.fill_capture import coverage_for
 from adaptive_apex.runtime.capital_state import CapitalState
 from adaptive_apex.testing.capital_framework import (
     CapitalFrameworkBlank, limits_for)
@@ -59,6 +73,8 @@ from adaptive_apex.testing.capital_framework import (
 REPO = pathlib.Path(__file__).resolve().parents[2]
 HELD = REPO / "data" / "forward" / "fills_unattributed.jsonl"
 REAL = REPO / "data" / "forward" / "telemetry.jsonl"
+#: The capture's run records — the venue's watermark (F72 / CL-227).
+RUNS = REPO / "data" / "forward" / "fill_capture_runs.jsonl"
 
 MEASURED, UNMEASURED = "MEASURED", "UNMEASURED"
 
@@ -74,7 +90,9 @@ class BookReading:
     equity_gbp: Optional[float]
     peak_gbp: Optional[float]
     n_fills: int
-    capture_covers_to: Optional[str]
+    capture_covers_to: Optional[str]           # the DAY the capture covers to
+    covered_at: Optional[str] = None           # the INSTANT, from the run record
+    coverage_source: Optional[str] = None      # "run" | "fills" | "none"
 
     def as_record(self) -> dict:
         return asdict(self)
@@ -142,11 +160,20 @@ def attributed_fill_rows(venue: str, *, real: Optional[Sequence[dict]] = None) -
 def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
               marks: Optional[Mapping[str, float]] = None,
               fx_to_gbp: Optional[Mapping[str, float]] = None,
-              framework_path=None) -> BookReading:
-    """The venue's book drawdown on `as_of`, or the reason there is none."""
+              framework_path=None,
+              runs: Optional[Sequence[dict]] = None) -> BookReading:
+    """The venue's book drawdown on `as_of`, or the reason there is none.
+
+    `fills` and `runs` are the stores, injectable; with neither supplied the
+    live stores are read. With `fills` supplied and `runs` not, coverage falls
+    back to the fills' own `captured_on` (the floor), as before F72."""
+    cov = None
+
     def none(why: str, n: int = 0, cover: Optional[str] = None) -> BookReading:
         return BookReading(venue, as_of, UNMEASURED, why, None, None, None,
-                           None, n, cover)
+                           None, n, cover,
+                           covered_at=cov.covered_at if cov else None,
+                           coverage_source=cov.source if cov else None)
     try:
         lim = limits_for(venue, as_of, path=framework_path)
     except CapitalFrameworkBlank as exc:
@@ -158,13 +185,28 @@ def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
                         "economics only in a source sentence: the book cannot "
                         "be priced without parsing prose")
     allf = venue_fills(venue) if fills is None else list(fills)
-    cover = max((str(r.get("captured_on", "")) for r in allf), default=None) or None
-    if cover is None or cover < as_of:
-        return none(f"the {venue} fill capture covers to {cover or 'nothing'}, "
-                    f"before {as_of}: fills may exist that no store holds "
-                    "(scripts/capture_venue_telemetry.py runs in no standing "
-                    "loop)", len(allf), cover)
+    if runs is None:
+        runs = _rows(RUNS) if fills is None else []
+    cov = coverage_for(venue, runs, allf)
+    cover = cov.covered_on
+    if not cov.covers(as_of):
+        if cov.source == "none":
+            why = (f"the {venue} fill capture has no run on record and holds no "
+                   f"{venue} fill: fills may exist that no store holds "
+                   "(scripts/capture_venue_telemetry.py, the fill_capture loop)")
+        else:
+            basis = f"run record {cov.covered_at}" if cov.covered_at else "fill rows only"
+            why = (f"the {venue} fill capture covers to {cover} ({basis}), "
+                   f"before {as_of}: fills may exist that no store holds "
+                   "(scripts/capture_venue_telemetry.py, the fill_capture loop)")
+        return none(why, len(allf), cover)
     grant = lim.effective_from
+    hole = cov.hole_since(grant)
+    if hole is not None and hole[0][:10] <= as_of:
+        return none(f"the {venue} fill capture has a HOLE from {hole[0]} to {hole[1]}: "
+                    "two runs further apart than the venue's lookback, so fills "
+                    "executed inside it may exist that no store holds and no "
+                    "later run can recover (R-F72-3)", len(allf), cover)
     post = [r for r in allf if (_day(r.get("executed_at")) or "") >= grant
             and (_day(r.get("executed_at")) or "") <= as_of]
     post.sort(key=lambda r: (float(r.get("executed_at") or 0),
@@ -202,6 +244,8 @@ def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
     return BookReading(
         venue, as_of, MEASURED,
         (f"bankroll {lim.capital_gbp:,.0f} + P&L of {len(post)} fills since "
-         f"the grant {grant}; {dd.baselines}"),
+         f"the grant {grant}; {dd.baselines}; capture covers to "
+         f"{cov.covered_at or cover} ({cov.source})"),
         round(dd.since_grant, 6), round(dd.since_inception, 6),
-        round(dd.current, 2), round(dd.grant_peak, 2), len(post), cover)
+        round(dd.current, 2), round(dd.grant_peak, 2), len(post), cover,
+        covered_at=cov.covered_at, coverage_source=cov.source)
