@@ -180,6 +180,106 @@ def _write_companion(symbol: str, interval: str, rows, *,
         pass
 
 
+#: F29 (CL-120): the vintage ledger beside the cache — one row per publish of
+#: each cache file, carrying the published digest, its year blocks, and WHERE
+#: it differs from the previous vintage. The cache file is overwritten in
+#: place by design (addendum 132); this is the record of what each overwrite
+#: replaced, without keeping the bars.
+VINTAGES = CACHE / "vintages"
+
+
+def cache_path(symbol: str, interval: str) -> pathlib.Path:
+    """The cache file `get_bars(spec, interval=...)` reads or writes for
+    `symbol` — the one spelling of the stem, so a reader can name the file a
+    series came from (F29) without re-deriving it."""
+    safe = symbol.replace("/", "-").replace(".", "_")
+    if interval in ("1d", "daily"):
+        suffix = "daily"
+    elif interval in _RESAMPLE_FROM_1H:
+        suffix = "1h"             # 4h / 8h are resampled from the 1h file
+    else:
+        suffix = interval
+    return CACHE / f"{safe}_{suffix}.csv"
+
+
+def read_sidecar(path) -> Optional[dict]:
+    """The sidecar beside a cache file, or None where it is absent or not a
+    JSON object. Never raises: a reader asking for a series' identity must
+    get 'none recorded', not a crash, when the record is not there."""
+    try:
+        raw = json.loads(pathlib.Path(path).with_suffix(".provenance.json")
+                         .read_text(encoding="utf-8"))
+        return raw if isinstance(raw, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
+def vintage_path(path) -> pathlib.Path:
+    """Where a cache file's vintage ledger lives (`VINTAGES/<stem>.jsonl`)."""
+    return VINTAGES / (pathlib.Path(path).stem + ".jsonl")
+
+
+def read_vintages(path) -> list:
+    """Every vintage row of a cache file, oldest first; `[]` where none."""
+    p = vintage_path(path)
+    if not p.exists():
+        return []
+    out = []
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            try:
+                out.append(json.loads(line))
+            except ValueError:
+                continue
+    return out
+
+
+def vintage_record(path, digest: str) -> Optional[dict]:
+    """The ledger row of the vintage of `path` whose digest is `digest` —
+    its year blocks and span, what a reader needs to LOCATE a restatement
+    against a judged row that names only the digest. None where no row
+    carries it (the vintage predates the ledger, or the ledger was lost)."""
+    for row in read_vintages(path):
+        if row.get("digest") == digest and row.get("blocks"):
+            return dict(row)
+    return None
+
+
+def vintage_blocks(path, digest: str) -> Optional[dict]:
+    """`vintage_record`'s year blocks alone."""
+    rec = vintage_record(path, digest)
+    return dict(rec["blocks"]) if rec else None
+
+
+def _record_vintage(path, text: str, sidecar: dict) -> None:
+    """Append this publish's vintage row. Never raises and never stops a
+    publish: a fetch must not fail because its record could not be written.
+    The row carries the whole digest, EVERY year block (so a later reader can
+    locate against it by digest alone), and the change against the previous
+    row of the same file, classified by `series.fingerprint.locate`."""
+    try:
+        from adaptive_apex.governance.locked_append import append_line
+        from adaptive_apex.series import fingerprint as _fp
+        new = _fp.fingerprint_text(text)
+        prev = None
+        rows = read_vintages(path)
+        if rows:
+            try:
+                prev = _fp.Fingerprint.from_record(rows[-1])
+            except _fp.FingerprintMisuse:
+                prev = None
+        change = _fp.locate_text(prev, text).as_record() if prev else None
+        row = {"file": pathlib.Path(path).name, "fetched_on": sidecar.get("fetched_on"),
+               "observed_at": sidecar.get("observed_at"),
+               "vendor": sidecar.get("vendor"), "field": sidecar.get("field"),
+               **new.as_record(),
+               "previous_digest": prev.digest if prev else None,
+               "change": change}
+        append_line(vintage_path(path), json.dumps(row, ensure_ascii=False))
+    except Exception:                                  # noqa: BLE001
+        pass
+
+
 def _publish(path, text: str, sidecar: dict, *, indent: int = 2) -> None:
     """Write a cache CSV and its sidecar as ONE unit, under the pair lock.
 
@@ -188,12 +288,27 @@ def _publish(path, text: str, sidecar: dict, *, indent: int = 2) -> None:
     about a different series. `write_text` is kept deliberately — under the
     lock there is nothing for an atomic rename to add, and a rename would
     break any reader that does not hold the lock.
+
+    F29 (CL-120): the sidecar carries the IDENTITY of the text it describes —
+    `content_digest` (sha256, 16 hex, over the CSV body with line endings
+    normalised) and `content_blocks` (one 8-hex digest per calendar year) —
+    computed from the exact text written, so a reader of the sidecar can say
+    which bytes a verdict stood on after this file has been overwritten. The
+    vintage ledger row is appended AFTER the pair, outside the pair lock,
+    under its own append lock; its absence never fails a publish.
     """
+    from adaptive_apex.series import fingerprint as _fp
     CACHE.mkdir(parents=True, exist_ok=True)
+    fp = _fp.fingerprint_text(text)
+    sidecar = dict(sidecar)
+    sidecar[_fp.SIDECAR_ALGO] = _fp.ALGO
+    sidecar[_fp.SIDECAR_DIGEST] = fp.digest
+    sidecar[_fp.SIDECAR_BLOCKS] = fp.blocks
     with pair_lock(path):
         path.write_text(text, encoding="utf-8")
         path.with_suffix(".provenance.json").write_text(
             json.dumps(sidecar, indent=indent), encoding="utf-8")
+    _record_vintage(path, text, sidecar)
 
 
 def eod_rows(symbol: str, start: str, end: str) -> list:

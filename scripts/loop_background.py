@@ -106,6 +106,7 @@ _GATE_RECORDS = {}           # C10: data-gate verdicts by (instrument@iv)
 #: carries, like the four above; the slice itself happens at the loader and
 #: this is only its record, folded at sweep end into one line.
 _TRUSTED_READINGS = {}       # F43: R-TB-4 readings by (instrument@iv)
+_SOURCE_READINGS = {}        # F29 (CL-120): the cache file's published identity per (symbol, interval) — read from its sidecar by `prepare_instrument`, carried onto the judged row's `data.source` by `judge_survivor`
 #: Build order line 8 (item 5, 2026-09-18): the sweep's prediction seam —
 #: fitted ONCE per sweep pass from the record as it stood at sweep start,
 #: registers an expectation for every cell BEFORE it runs, resolves it in
@@ -1185,6 +1186,13 @@ def _prior_cell_rows():
                     if disc.get("decision") is not None:
                         slim["holdout_discipline"] = {
                             "decision": disc["decision"]}
+                    # F29 (CL-120): the consumed digest, so a later read can
+                    # count the prior reads that stood on another vintage.
+                    # Absent on rows written before F29; they count as
+                    # unrecorded, never as the same vintage.
+                    _dg = ((r.get("data") or {}).get("consumed") or {}).get("digest")
+                    if _dg:
+                        slim["data"] = {"consumed": {"digest": _dg}}
                     rows.setdefault(key, []).append(slim)
         except OSError:
             return _PRIOR_ROWS
@@ -1238,8 +1246,15 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    candidate, run_on, pool_ids, screening_note,
                    interval="1d", bars_per_year=252,
                    capture_per_trip_bps=None, cost_basis=None,
-                   prior_judgements=None, discipline=None, cross_rule=None):
+                   prior_judgements=None, discipline=None, cross_rule=None,
+                   prior_rows=None):
     """One-candidate held-out batch: sweeps, eight doors, SPA, g2.
+
+    `prior_rows` (F29, CL-120) are this cell's earlier judged rows in store
+    order — the same list the holdout discipline reads — so the row's `data`
+    block can say how many prior reads stood on ANOTHER vintage of the
+    series. `None` reads as "not supplied" and counts nothing; it reaches no
+    verdict either way.
 
     `cross_rule` is CL-219's `cross_rule_door.RulePool` — every other rule
     the plan admits on this instrument, as dated returns. With it, KC4's bar
@@ -1272,6 +1287,19 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     row says so rather than implying a first read.
     """
     batch_id = f"BG-{sid}"
+    # F29 (CL-120): the IDENTITY of the bytes this batch is scored on, taken
+    # from `series` exactly as handed in (after the trusted-prefix cut and
+    # the on-read split adjustment) BEFORE any holdout statistic exists, so
+    # the batch trial's registration can name it. The cache file's own
+    # published digest was read at fetch time (`prepare_instrument`).
+    from adaptive_apex.series import fingerprint as _fpm
+    _data_block = _fpm.judged_data_block(
+        series, source=_SOURCE_READINGS.get((inst_key, interval)),
+        prior_rows=prior_rows)
+    _data_note = (f"; data {_data_block['consumed']['digest']} "
+                  f"({_data_block['consumed']['bars']} bars "
+                  f"{_data_block['consumed']['first']}..{_data_block['consumed']['last']}"
+                  f", source {_data_block['source'].get('digest') or 'unrecorded'})")
     # F06 (CL-55, CL-78, CL-200; addendum of 2026-10-09). The regime label
     # JOINS here, as the FILTERED composition of the window each trial's
     # statistic reads: the development window for a sweep variant, the
@@ -1296,7 +1324,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
             trial_type=TrialType.HELD_OUT_BATCH,
             basis=(f"background sweep: {sid} ({family} on {inst_key}) "
                    "faces the full judge; registered before any holdout "
-                   "statistic was computed"),
+                   "statistic was computed" + _data_note),
             held_out_batch_id=batch_id, regime_label=held_label))
         pool_ids.add(batch_id)
 
@@ -1776,6 +1804,11 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         "selection_overfit": _sel_rec,
         # F09 / CL-49: what the window DID — recorded; `gates` is False.
         "performance": _performance,
+        # F29 / CL-120: WHICH BYTES this verdict stood on — the consumed
+        # series' digest, the cache file's published digest and vintage, and
+        # how many of this cell's prior reads stood on another vintage.
+        # Recorded, never gating; the holdout discipline reads nothing here.
+        "data": _data_block,
     }
     resolve(POOL, batch_id, date=run_on,
             result_summary=(f"{state}; SPA p={spa.p_consistent:.4f} "
@@ -2812,6 +2845,9 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             # appended, so it is the count BEFORE this judgement.
             prior_judgements=_prior_cell_reads().get(
                 (sym, family, hunt_iv), 0),
+            # F29 (CL-120): the same prior rows the discipline read, so the
+            # row can count the reads that stood on another vintage.
+            prior_rows=_prior_cell_rows().get((sym, family, hunt_iv), []),
             # CL-140: the gate's own decision, read above. It reaches
             # `final` in one direction (642's floor) and `effective_trials`
             # for an allowed retry (643 (3)); nothing else.
@@ -2968,6 +3004,25 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
         mark(iv_key, f"no data: {type(exc).__name__}: {str(exc)[:90]}",
              refusal=_refusal_row(exc, sym, hunt_iv))
         return None
+    # F29 (CL-120): WHICH BYTES this series came from — the cache file's
+    # published identity (`content_digest`, its vintage date) read from the
+    # sidecar beside the file `get_bars` just read or wrote, BEFORE the
+    # trusted-prefix cut and the truncation below change what the judge
+    # consumes. The judged row carries it as `data.source`; the consumed
+    # series' own digest is computed in `judge_survivor`. A sidecar without
+    # the digest (written before F29) is recorded as such, never as empty.
+    try:
+        from adaptive_apex.data_vendors.market_data import (
+            cache_path as _cache_path, read_sidecar as _read_sidecar)
+        from adaptive_apex.series import fingerprint as _fpm
+        _src_path = _cache_path(spec.get("symbol") or sym, hunt_iv)
+        _SOURCE_READINGS[(sym, hunt_iv)] = _fpm.source_from_sidecar(
+            _read_sidecar(_src_path), file=_src_path.name)
+    except Exception as exc:                            # noqa: BLE001
+        _SOURCE_READINGS[(sym, hunt_iv)] = {
+            "file": None, "digest": None,
+            "why": f"source identity not read: {type(exc).__name__}: "
+                   f"{str(exc)[:120]}"}
     # `F43 CR-TRUSTED-PREFIX` (fault `CL-142`, addendum of 2026-10-08).
     # R-TB-4: *"Bars beyond it are declared incomplete and must not be
     # consumed: excluded from replay windows and from fitting, with the

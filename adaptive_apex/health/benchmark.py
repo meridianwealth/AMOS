@@ -711,6 +711,10 @@ FAULT_CLASS: Dict[str, str] = {
     # a fee-ladder test keyed on a fixed future date against the live ledger:
     # fails when the calendar reaches it
     "CL-283": "K11",
+    # the presample block and the loop series are two owners of one
+    # instrument's history that no longer agree at the seam; both files carry
+    # the instance
+    "CL-285": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
