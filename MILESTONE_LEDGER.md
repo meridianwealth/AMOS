@@ -85213,3 +85213,16 @@ FILES: `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: one ratified by Hussain 2026-10-16, verbatim above (R-CL223-1, option (a)); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 759 — CL-143 RULED by Hussain: `stoch_rsi` and `vcp` are TIME-SERIES mechanisms, to be entered in `FAMILY_MECHANISM` as mech-v3; the ruled table then covers 16 of 16 spawned families (2026-10-16)
+
+**Ruled (Hussain, in session with his assistant session amos-assistant, verbatim):** *"accept"*. He said it in answer to *"Recommendation: rule both time_series as mech-v3. Accept?"*, after amos-assistant presented fault CL-143 (cluster F05-SPAWN-ROUTE-AND-EDGE-MAP, K16; "Needs a ruling" YES) in plain terms: the three mechanism classes, R-CL-27's basket permission that reads the label, and the two families the 2026-09-01 widening (commit 8529976) added after the table was ruled.
+
+**The ruling.** In `adaptive_apex/research/family_mechanism.py`, `FAMILY_MECHANISM` gains `"stoch_rsi": "time_series"` and `"vcp": "time_series"`, and `MECHANISM_VERSION` becomes `mech-v3` dated 2026-10-16, a new version and never an edit of v1/v2's entries. Basis, read from each family's own rule text in `scripts/loop_background.py`: stoch_rsi — "StochRSI(14) K < 0.2 (oversold)", one instrument's own oscillator on its own history, the same mechanism as `short_term_reversal` and `divergence`; vcp — "3 successively tighter 20-bar ranges then breakout", one instrument's own contraction and break, the same mechanism as `breakout` and `bollinger_squeeze`. `adaptive_apex/research/shape_family_map.py` files stoch_rsi under `oscillator_extreme` and vcp under `breakout`, both single-instrument shapes. Neither compares instruments; neither reacts to a dated event. A pooled version of either, if ever authored, is a NEW family with its own entry, not a relabel.
+
+**Break test, as presented.** Definitional, not statistical: does either rule read more than one instrument? Both rule definitions and the shape map say no. The label's only consequence under R-CL-27 is that baskets stay REFUSED for these two — the current behaviour — so the ruling moves no number and no verdict; it removes the exception path `mechanism_of` takes on an unlisted family, and the judge's two `mechanism=None` verdicts become ruled readings.
+
+**What this changes.** The code change above is the F05 session's build (it is a versioned governance entry, now ruled). The OTHER half of CL-143 — an unlisted family REFUSING rather than raising, as the module's docstring promises — is engineering's CHECK repair and is not taken in the same act (R3). The CL-143 row's ruling cell is marked by the session that builds F05.
+
+RULINGS: one ruled by Hussain 2026-10-16, verbatim above (CL-143: stoch_rsi and vcp are time_series, mech-v3); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).

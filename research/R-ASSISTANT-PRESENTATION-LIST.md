@@ -140,3 +140,5 @@ R-F72-1 (addendum 752, c2330b1), R-F72-2 (754), R-F72-3 (755) — 754 and 755 tr
    liquid = +one tick; thin = +99% upper bound of Roll spread. FUJIY 11.02 -> 73.41, SKFRY -> 194.83 bps.
 8. R-CL223-1 (prod-49) — crypto cells keep the TOUCH round trip, now on a measured kappa (median 0.74, lower
    95% 0.35 on majors, 110 runs); walk charge only if the bound >= 0.5. Minors unobserved.
+
+Ratified 2026-10-16: R-CL222-1 (756), R-CL224-1 (757), R-CL223-1 (758). Remaining: Q-F72-A (presented, awaiting), R-CL228-1, ADD-640.s2 (presented, awaiting).
