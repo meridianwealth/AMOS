@@ -131,6 +131,21 @@ What the GREEN shows: the design's clauses are each necessary, and the gate
 can see each one broken. What it does not show is any retirement on live data,
 because no key exists yet (§6).
 
+## §4a Sources, the third leg (graded)
+
+| Grade | Source | What it establishes here | Read from source? |
+|---|---|---|---|
+| A | Reiter, R. (1978), "On Closed World Databases", in Gallaire & Minker (eds.), *Logic and Data Bases*, Plenum, 55–76 | Reading a missing record as a negative fact is sound only for a COMPLETE record. That is why DONE_UNCONFIRMED and an UNMEASURED last day never retire an order, and why a fault row's silence about an order is not a key (R-F86-1) | **CITED AND NOT QUOTED.** Quoted at one remove from `adaptive_apex/health/fix_loop.py`'s own ROSTERS comment, which rests the same rule on it |
+| A | Codd, E.F. (1970), "A Relational Model of Data for Large Shared Data Banks", *Communications of the ACM* 13(6):377–387 | A primary key identifies one tuple, and a reader keyed on it is only as sound as that uniqueness. This is the property CL-294's minting breaks and the latest-row reader assumes | **CITED AND NOT QUOTED** |
+| B | Western Electric Co. (1956), *Statistical Quality Control Handbook* | Run rules evaluate the points AFTER a process change against the chart as it then stands. That is the shape of CL-296's re-raise rule: persistence counted only after the close, never borrowing pre-close points | **CITED AND NOT QUOTED.** Graded B because the analogy to an order's close is ours, not the handbook's |
+
+**Agreement:** the three legs agree on the mechanism and disagree on nothing.
+- The own-store measurements (§2) show each failure live: 0 keys; 17 never-closable orders; 74 ids carrying more than one condition; 2 post-close returns with no order.
+- The simulation (`scripts/mc_f86_order_retirement.py`, 17 plant readings and twins, 8 mutants) shows each clause of the design is necessary and seen.
+- The sources state the general rules the design applies: no inference from an incomplete record, unique keys, and persistence counted after the reset.
+
+They cannot agree on whether the design retires real orders correctly, because no key exists yet; §6 carries that gap.
+
 ## §5 Rulings and provisionals
 
 - **R-F86-A — RULING, raised, not self-resolved (R4 clause a).** The

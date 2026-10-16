@@ -369,10 +369,11 @@ def main(argv=None) -> int:
           f"{real['cl293_would_close']}; predictions {pred}")
     print(f"VERDICT {verdict}")
     if a.out:
-        os.makedirs(a.out, exist_ok=True)
-        with open(os.path.join(a.out, f"run_{a.run_on}.json"), "w", encoding="utf-8") as fh:
-            json.dump({"prereg_sha1": sha, "plants": p, "mutants": mutants, "real": real,
-                       "predictions": pred, "verdict": verdict}, fh, indent=1, default=str)
+        from adaptive_apex.governance.gate_report import write_record
+        write_record(json.dumps({"prereg_sha1": sha, "plants": p, "mutants": mutants,
+                                 "real": real, "predictions": pred, "verdict": verdict},
+                                indent=1, default=str),
+                     os.path.join(a.out, f"run_{a.run_on}.json"))
     return 0 if verdict == "GREEN" else 1
 
 
