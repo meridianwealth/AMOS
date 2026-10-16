@@ -85200,3 +85200,16 @@ FILES: `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: one ratified by Hussain 2026-10-16, verbatim above (R-CL224-1, option (a)); none asked; none self-resolved. R-CL223-1 follows.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 758 — R-CL223-1 RATIFIED by Hussain: creation keeps charging crypto cells the TOUCH round trip, now ON a measurement — Kraken public-tape kappa median 0.74, lower 95% bound 0.35 over 110 clean runs on majors, under R-CL216-3's 0.5 line — until a minors' kappa is measured (2026-10-16)
+
+**Ruled (Hussain, in session with his assistant session amos-assistant, verbatim):** *"a"*. He said it in answer to *"Recommendation: (a). Accept?"*, after amos-assistant presented F10's third provisional from addendum 753 (prod-49) in plain terms (the touch versus the walk down the visible book; hidden liquidity fills better than the book shows; R-CL216-3 charges the walk only if real orders are shown to pay at least half of it), with its options — (a) the touch stays until a minors' kappa is measured [built], (b) adopt the walk charge now on the 0.74 median — and why (b) was refused.
+
+**R-CL223-1, ratified as built.** A kappa collector over Kraken public data (its samples in the health data directory's kraken_kappa_samples ledger, evidence@d41250b3db26) measures the share of the visible order-book walk a sweep actually pays: median 0.74, lower 95% bound 0.35 over 110 clean runs on majors, plus 302 runs with direct hidden-size evidence. R-CL216-3 is unchanged: the walk is charged only where that lower bound is at least 0.5, so the touch round trip stays as creation's crypto charge, and the under-charge is now bounded for majors rather than unbounded. Why not (b): a single run's median (0.97, lower bound 0.74) would have flipped every crypto cell's charge; the ratio is bimodal; the majors' kappa is not the minors'.
+
+**Break test, as presented** (`research/R-F10-COST-KNOWLEDGE-AND-BOUNDS.md` §4; `artifacts/f10_cost_knowledge_and_bounds_2026-10-16`): the CL-216 gate shadow-run with a 0.74 floor decides "charge the walk" and at 0.5 decides "touch" — the rule is live to the measurement. **Known gap, carried:** minors at USD 5,000 are unobserved; the WebSocket experiment is pre-registered (§9).
+
+**What this changes.** No code: built under addendum 753. Row L67's provisional reads RATIFIED where next touched. With this, all three F10 provisionals (R-CL222-1, 756; R-CL224-1, 757; R-CL223-1, this) are ratified.
+
+RULINGS: one ratified by Hussain 2026-10-16, verbatim above (R-CL223-1, option (a)); none asked; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
