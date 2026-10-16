@@ -1517,6 +1517,10 @@ CL_DISPOSITION: dict = {
     "244": "CR-HARNESS-HYGIENE",
     "288": "CR-HARNESS-HYGIENE",
     "290": "CR-HARNESS-HYGIENE",
+    # CL-289 (F22 third fold, its own act, cf3a9a7): the write fence's bytecode
+    # exemption covers CPython's <name>.pyc.<id> temp write and the
+    # __pycache__ mkdir in both modes; CL-290's coordination-only copy removed.
+    "289": "CR-HARNESS-HYGIENE",
     # F10 `LOOP-COST-INPUT`, its last two rows (session cost-rows-eb33a9,
     # 2026-10-13): CL-216 - a venue-MEASURED cost block declared the size it
     # answered for as if its figure were measured there, never read the

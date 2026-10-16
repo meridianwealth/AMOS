@@ -741,7 +741,15 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: "236", "244", "288", "290"): 286 active CL issuances, 44 without a
 #: disposition. CL-289 is OPEN by design (its own repair).
 #: ~~UNFOLDED_CL_BASELINE = 44~~   # LOWERED 2026-10-16 by the F22 third fold (CL-233, -234, -236, -244, CL-288 and CL-290 folded; CL-288..290 logged by it, CL-289 OPEN), measured
-UNFOLDED_CL_BASELINE = 49   # MEASURED 2026-10-16 by the F29 follow-up (prod-2f; CL-292 logged and FIXED in one act, +1 -1) on HEAD-plus-mine in a throwaway worktree against the live vault
+#: ~~UNFOLDED_CL_BASELINE = 49~~   # MEASURED 2026-10-16 by the F29 follow-up (prod-2f; CL-292 logged and FIXED in one act, +1 -1) on HEAD-plus-mine in a throwaway worktree against the live vault
+#: CL-289's repair (prod-49, F22 third fold, addendum 762): MEASURED with
+#: build_index() and this file's own `_cl` filter, twice, identically, on the
+#: COMMITTED state - HEAD cf3a9a7 and vault 827cd0d - plus exactly CL-289's two lines
+#: (its Status cell and "289"): 291 active, 47 without. HEAD alone, measured the
+#: same way, reads 48 against the struck literal 49 above, which was measured
+#: against the vault WORKING copy (a peer's uncommitted row); 47 is the
+#: committed state's own figure.
+UNFOLDED_CL_BASELINE = 47   # LOWERED 2026-10-16 by CL-289's repair (F22 third fold, cf3a9a7), measured
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1445,6 +1453,7 @@ FOLDED_CL_IDS = frozenset({
     "244",    # L48 CR-HARNESS-HYGIENE — a running loop is replaced only onto committed code that passes a preflight (F22, addendum 762)
     "288",    # L48 CR-HARNESS-HYGIENE — HC.daemon_code names a hold the deploy gate began today (F22, addendum 762, a check repair)
     "290",    # L48 CR-HARNESS-HYGIENE — the fence's coordination mode allows CPython's bytecode temp write; fixed in the build that found it (F22, addendum 762)
+    "289",    # L48 CR-HARNESS-HYGIENE — the fence's bytecode exemption covers CPython's .pyc.<id> temp write and __pycache__ mkdir, both modes (F22, addendum 762, a check repair)
     "212",    # L58 CR-DATA-ACTS — the pre-sample block store and CL-41 (i)'s counted re-judgement; route 2 takeable where vendor history exists (F70, addendum 695)
     "213",    # L58 CR-DATA-ACTS — vendor split records applied on read where the data confirm them; the refetch act run (F70, addendum 695)
     "243",    # L58 CR-DATA-ACTS — a fresh .US intraday split read at its matched bar from the first session, or held, never served raw (F70 second fold, addendum 711)
