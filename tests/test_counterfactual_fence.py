@@ -129,15 +129,32 @@ def _import_fresh(tmp_path, name, coordination):
     return rep
 
 
-def test_a_first_compile_under_the_strict_fence_is_recorded_as_refused(tmp_path):
-    """The plant: CPython writes `<name>.pyc.<id>` and may mkdir
-    `__pycache__`; the strict fence's `.pyc` exemption sees neither (CL-289)."""
+def test_a_first_compile_under_the_strict_fence_is_counted_not_refused(tmp_path):
+    """CL-289: CPython writes `<name>.pyc.<id>` and may mkdir `__pycache__`;
+    the strict fence now exempts exactly those shapes, as its docstring always
+    said it did. (Until the repair this test asserted the gap: refused.)"""
     rep = _import_fresh(tmp_path, "cl289_strict_mod", coordination=False)
-    assert not rep["hermetic"]
-    assert any("__pycache__" in p for _e, p in rep["refused"])
+    assert rep["hermetic"] and rep["bytecode"] >= 1 and rep["refused"] == []
+
+
+def test_the_bytecode_exemption_is_no_wider_than_cpythons_shapes(tmp_path):
+    """The plant: a `.pyc.<n>` name outside `__pycache__`, a `.pyc.tmp`
+    inside it, and a mkdir of any other folder are still refused."""
+    live = tmp_path / "live"
+    (live / "__pycache__").mkdir(parents=True)
+    write_fence.arm([str(tmp_path / "scratch")])
+    try:
+        for target in (live / "x.pyc.123", live / "__pycache__" / "x.pyc.tmp"):
+            with pytest.raises(PermissionError):
+                open(target, "wb").close()
+        with pytest.raises(PermissionError):
+            os.mkdir(live / "not_a_cache")
+    finally:
+        rep = write_fence.disarm()
+    assert len(rep["refused"]) == 3 and rep["bytecode"] == 0
 
 
 def test_a_first_compile_in_coordination_mode_is_counted_not_refused(tmp_path):
     """The twin: the counterfactual worker's mode, after any code change."""
     rep = _import_fresh(tmp_path, "cl289_coord_mod", coordination=True)
-    assert rep["hermetic"] and rep["coordinated"] >= 1
+    assert rep["hermetic"] and rep["bytecode"] >= 1     # one rule, both modes (CL-289)
