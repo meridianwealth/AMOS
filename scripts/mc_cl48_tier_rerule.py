@@ -30,8 +30,8 @@ READ-ONLY. `--real` reads `data/loop_state/bg_progress.jsonl` through
 `creation_feedback.tier_counts` and writes nothing to `data/`.
 
 DETERMINISM. Seeded generators keyed on (seed, world, pace, option); no clock.
-Records are written under `artifacts/mc_cl48_tier_rerule/` and an existing
-record is never overwritten.
+Records are written under `artifacts/mc_cl48_tier_rerule/` through
+`gate_report.write_record`, so an existing record is never overwritten.
 """
 from __future__ import annotations
 
@@ -50,6 +50,7 @@ from scipy.stats import chi2
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
+from adaptive_apex.governance import gate_report  # noqa: E402
 from adaptive_apex.research import creation_feedback as cf  # noqa: E402
 from adaptive_apex.research.tier_budget import (  # noqa: E402
     OPENING_SPLIT, TIERS, TierBudgetMisuse, re_rule)
@@ -507,10 +508,9 @@ def main():
         for k_, v in inv.items():
             print(f"  {k_}: {'GREEN' if v['green'] else 'RED'}  "
                   + json.dumps({x: y for x, y in v.items() if x != 'green'}))
-    if path.exists():
-        sys.exit(f"refusing to overwrite {path.relative_to(REPO)}")
-    path.write_text(json.dumps(body, indent=1, default=float), encoding="utf-8")
-    print(f"written: {path.relative_to(REPO)}")
+    # A record is never overwritten: a differing rerun goes to scratch (CL-205).
+    held = gate_report.write_record(json.dumps(body, indent=1, default=float), path)
+    print(f"written: {held}")
 
 
 if __name__ == "__main__":
