@@ -1071,6 +1071,16 @@ NON_RECORD_SITES = {
         'tmp.write_bytes(nl.join(lines).encode("utf-8"))':
             "the vault register's temp copy (REG.with_suffix), under ~/Documents/AMOS-vault, landed by durable_replace; no record under artifacts/ is written",
     },
+    # prod-49's F22 third-fold register apply script (2026-10-16, addendum 762):
+    # its one site writes a temp copy of the register it was handed (the vault
+    # working copy, or a HEAD copy in the scratchpad for a blob) and os.replace
+    # lands it on that same path; declared after the census named it
+    'tools/fold_pending/F22_third_fold_vault.py': {
+        'with open(tmp, "wb") as fh:':
+            "a temp copy of the open-items register passed on the command line, written beside it and os.replace'd onto it; no record under artifacts/ is written",
+        'os.replace(tmp, path)':
+            "lands that temp copy on the register path it was handed (the vault working copy, or a scratchpad HEAD copy); never a path under artifacts/",
+    },
     # prod-8a's CL-259 gate (F13, 2026-10-16): every site is write_world's, inside
     # run_worlds' tempfile.TemporaryDirectory; declared after the census named it
     'mc_cl259_adjusted_source.py': {

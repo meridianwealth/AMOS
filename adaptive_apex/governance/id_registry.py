@@ -1495,6 +1495,24 @@ CL_DISPOSITION: dict = {
     # edit (the run_start source digest); it normalises exactly that digest.
     "215": "CR-HARNESS-HYGIENE",
     "218": "CR-HARNESS-HYGIENE",
+    # F22 `HARNESS-HYGIENE`, third fold (session prod-49, 2026-10-16,
+    # addendum 762): CL-233 - the counterfactual re-judge judges every cell
+    # inside the write fence (coordination mode for the cache's pair lock),
+    # a refused cell's verdict withheld; CL-234 - the store freeze replaces
+    # every looked-up name and a tripwire proves no data/ read got past it;
+    # CL-236 - lineage rows name their writer and the 3,190 planted rows are
+    # VOID; CL-244 - a running loop is replaced only onto committed code that
+    # passes a preflight; CL-288 (logged by this fold) - HC.daemon_code names
+    # a hold the deploy gate began today, a check repair in its own commit;
+    # CL-290 (logged by this fold, FIXED in it) - the fence's coordination
+    # mode allows CPython's bytecode temp write. CL-289, the strict default's
+    # half, stays OPEN.
+    "233": "CR-HARNESS-HYGIENE",
+    "234": "CR-HARNESS-HYGIENE",
+    "236": "CR-HARNESS-HYGIENE",
+    "244": "CR-HARNESS-HYGIENE",
+    "288": "CR-HARNESS-HYGIENE",
+    "290": "CR-HARNESS-HYGIENE",
     # F10 `LOOP-COST-INPUT`, its last two rows (session cost-rows-eb33a9,
     # 2026-10-13): CL-216 - a venue-MEASURED cost block declared the size it
     # answered for as if its figure were measured there, never read the

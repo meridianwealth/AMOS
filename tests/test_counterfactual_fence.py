@@ -105,3 +105,39 @@ def test_a_withheld_verdict_is_counted_in_neither_judged_nor_passed():
     assert "write_fence.arm(_fence_roots(" in cell and "coordination=True" in cell
     init = src.split("def _init_worker")[1].split("\ndef ")[0]
     assert init.index("write_fence.arm(") < init.index("import loop_background as lb")
+
+
+def _import_fresh(tmp_path, name, coordination):
+    """Import a module never compiled before, under the fence, and return
+    the fence's record. The module and its __pycache__ sit outside the
+    allowed root, as the loop's modules do in a counterfactual worker."""
+    import importlib
+    pkg = tmp_path / f"src_{name}"
+    pkg.mkdir()
+    (pkg / f"{name}.py").write_text("X = 1\n", encoding="utf-8")
+    sys.path.insert(0, str(pkg))
+    saved = sys.dont_write_bytecode
+    sys.dont_write_bytecode = False
+    write_fence.arm([str(tmp_path / "scratch")], coordination=coordination)
+    try:
+        importlib.import_module(name)
+    finally:
+        rep = write_fence.disarm()
+        sys.dont_write_bytecode = saved
+        sys.path.remove(str(pkg))
+        sys.modules.pop(name, None)
+    return rep
+
+
+def test_a_first_compile_under_the_strict_fence_is_recorded_as_refused(tmp_path):
+    """The plant: CPython writes `<name>.pyc.<id>` and may mkdir
+    `__pycache__`; the strict fence's `.pyc` exemption sees neither (CL-289)."""
+    rep = _import_fresh(tmp_path, "cl289_strict_mod", coordination=False)
+    assert not rep["hermetic"]
+    assert any("__pycache__" in p for _e, p in rep["refused"])
+
+
+def test_a_first_compile_in_coordination_mode_is_counted_not_refused(tmp_path):
+    """The twin: the counterfactual worker's mode, after any code change."""
+    rep = _import_fresh(tmp_path, "cl289_coord_mod", coordination=True)
+    assert rep["hermetic"] and rep["coordinated"] >= 1

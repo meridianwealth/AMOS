@@ -115,16 +115,32 @@ def _target(event: str, args) -> object:
     return None
 
 
+_PYC_TMP = __import__("re").compile(r"\.pyc\.\d+$")
+
+
 def _coordination_write(event: str, args, p: str) -> bool:
-    """CL-233: a pair-lock sidecar opened for locking, or a mkdir of a
-    folder that already exists. Both change no estate content."""
+    """CL-233: a pair-lock sidecar opened for locking, a mkdir of a folder
+    that already exists, and the interpreter's own bytecode cache write.
+    None changes estate content.
+
+    The bytecode shapes are CPython's `importlib._bootstrap_external`:
+    `_write_atomic` opens `<name>.pyc.<id(path)>` with O_EXCL|O_CREAT and
+    os.replace's it onto the `.pyc`, and `set_data` calls `_os.mkdir` for a
+    missing `__pycache__`. The module docstring's `.pyc` exemption sees only
+    the final name, so after ANY code change the first fenced import was
+    refused and the worker read as non-hermetic (found 2026-10-16 running the
+    no-op gate in a fresh worktree); allowed here, counted under
+    `coordinated`. The strict default is unchanged (fault CL-289)."""
+    parent = os.path.basename(os.path.dirname(p))
     if event == "open":
         mode = (tuple(args) + (None, None))[1]
         # the audit event carries FileIO's normalised mode: `open(p, "a+b")`
         # arrives as "a+" (measured, CPython 3.14)
-        return p.endswith(".rwlock") and str(mode or "") in ("a+", "a+b", "ab+")
+        if p.endswith(".rwlock") and str(mode or "") in ("a+", "a+b", "ab+"):
+            return True
+        return parent == "__pycache__" and bool(_PYC_TMP.search(p))
     if event == "os.mkdir":
-        return os.path.isdir(p)
+        return os.path.isdir(p) or os.path.basename(p) == "__pycache__"
     return False
 
 

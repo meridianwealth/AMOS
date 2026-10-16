@@ -724,6 +724,15 @@ FAULT_CLASS: Dict[str, str] = {
     # the sampler's counted statistic keys on grade, the reader on session:
     # two owners of one measurement disagree (F81 fold, 2026-10-16)
     "CL-287": "K05",
+    # HC.daemon_code reads disk while the deploy gate restarts onto committed
+    # code only (CL-244)
+    "CL-288": "K05",
+    # the write fence's strict mode refuses CPython's bytecode temp write and
+    # __pycache__ mkdir (CL-289)
+    "CL-289": "K05",
+    # the fence's coordination mode refused CPython's bytecode temp write
+    # (CL-290, fixed in the F22 third fold)
+    "CL-290": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

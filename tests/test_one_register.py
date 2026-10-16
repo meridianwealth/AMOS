@@ -733,7 +733,14 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: disposition not yet landed), so this fold's own reading is 47 and HEAD
 #: reads 47 once both folds have landed.
 #: ~~UNFOLDED_CL_BASELINE = 47~~   # RAISED 2026-10-16 (+2 net: CL-281 folded; CL-284, CL-286, CL-287 logged) by the F81 fold, measured
-UNFOLDED_CL_BASELINE = 48   # MEASURED 2026-10-16 by the F29 fold (prod-2f) on HEAD-plus-mine in a throwaway worktree against the live vault: -1 ("120" folded), +1 (CL-285 logged OPEN through the door), with the peers' door rows on the vault working copy not yet disposed
+#: ~~UNFOLDED_CL_BASELINE = 48~~   # MEASURED 2026-10-16 by the F29 fold (prod-2f) on HEAD-plus-mine in a throwaway worktree against the live vault: -1 ("120" folded), +1 (CL-285 logged OPEN through the door), with the peers' door rows on the vault working copy not yet disposed
+#: F22 third fold (prod-49, addendum 762): MEASURED with build_index() and this
+#: file's own `_cl` filter, twice, identically, on HEAD 8020622 (vault e1baf01)
+#: plus exactly this fold's lines (row L48, six Status cells and the door's
+#: CL-288, CL-289 and CL-290 rows; HEAD's dispositions plus "233", "234",
+#: "236", "244", "288", "290"): 286 active CL issuances, 44 without a
+#: disposition. CL-289 is OPEN by design (its own repair).
+UNFOLDED_CL_BASELINE = 44   # LOWERED 2026-10-16 by the F22 third fold (CL-233, -234, -236, -244, CL-288 and CL-290 folded; CL-288..290 logged by it, CL-289 OPEN), measured
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1431,6 +1438,12 @@ FOLDED_CL_IDS = frozenset({
     "207",    # L59 CR-COST-BLOCK-UNIT — a PRICED block's round trip was the BUY leg; both legs resolved and published, the 2 x BUY fix refuted at up to 17.9477% (F10)
     "215",    # L48 CR-HARNESS-HYGIENE — station 1 keyed by (date, root); each no-op drive in its own world, fenced, I5 HERMETIC; eight planted park rows VOID (F22)
     "218",    # L48 CR-HARNESS-HYGIENE — the no-op gate normalises exactly each version's own source digest, so a comment-only edit reads GREEN (F22)
+    "233",    # L48 CR-HARNESS-HYGIENE — the counterfactual re-judge judges every cell inside the write fence; a refused cell's verdict is withheld (F22, addendum 762)
+    "234",    # L48 CR-HARNESS-HYGIENE — the store freeze replaces every looked-up name; a tripwire proves no data/ read got past it (F22, addendum 762)
+    "236",    # L48 CR-HARNESS-HYGIENE — lineage rows name their writer; the 3,190 planted rows are VOID, hash-checked (F22, addendum 762)
+    "244",    # L48 CR-HARNESS-HYGIENE — a running loop is replaced only onto committed code that passes a preflight (F22, addendum 762)
+    "288",    # L48 CR-HARNESS-HYGIENE — HC.daemon_code names a hold the deploy gate began today (F22, addendum 762, a check repair)
+    "290",    # L48 CR-HARNESS-HYGIENE — the fence's coordination mode allows CPython's bytecode temp write; fixed in the build that found it (F22, addendum 762)
     "212",    # L58 CR-DATA-ACTS — the pre-sample block store and CL-41 (i)'s counted re-judgement; route 2 takeable where vendor history exists (F70, addendum 695)
     "213",    # L58 CR-DATA-ACTS — vendor split records applied on read where the data confirm them; the refetch act run (F70, addendum 695)
     "243",    # L58 CR-DATA-ACTS — a fresh .US intraday split read at its matched bar from the first session, or held, never served raw (F70 second fold, addendum 711)

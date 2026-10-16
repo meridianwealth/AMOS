@@ -2,8 +2,8 @@
 
     py -3.14 tools/fold_pending/F22_third_fold_vault.py <open-items.md> [--write]
 
-Edits exactly six lines of the given copy of `05-build/open-items.md` — row
-L48 and the Status cells of CL-233, CL-234, CL-236, CL-244 and CL-288 — and
+Edits exactly seven lines of the given copy of `05-build/open-items.md` — row
+L48 and the Status cells of CL-233, CL-234, CL-236, CL-244, CL-288 and CL-290 — and
 REFUSES, writing nothing, unless each target line is found exactly once in its
 expected form and every other line is byte-identical before and after. Runs on
 the working copy or on a HEAD copy (for a HEAD-plus-mine blob) alike.
@@ -19,6 +19,7 @@ FOLDED = {
     "CL-236": "every lineage row names its writer; the 3,190 planted rows are VOID by an append-only, hash-checked record the reader honours",
     "CL-244": "a running loop is replaced only onto committed code that passes the preflight; a start is never refused and a dirty one keeps its patch",
     "CL-288": "the receipt names a hold the deploy gate began today and keeps a hold that survived a nightly AMBER (a check repair, its own act)",
+    "CL-290": "FIXED in the same build: coordination mode also allows CPython's bytecode temp write and a __pycache__ mkdir, counted; the strict default is CL-289, OPEN",
 }
 
 L48_EDITS = [
@@ -76,7 +77,7 @@ def main() -> int:
     text = raw.decode("utf-8").replace("\r\n", "\n")
     new = apply(text)
     data = (new.replace("\n", "\r\n") if crlf else new).encode("utf-8")
-    print(f"six lines edited; every other line identical ({len(text.splitlines())} lines)")
+    print(f"{1 + len(FOLDED)} lines edited; every other line identical ({len(text.splitlines())} lines)")
     if write:
         tmp = path + ".f22tmp"
         with open(tmp, "wb") as fh:
