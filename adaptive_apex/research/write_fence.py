@@ -45,6 +45,18 @@ interpreter caching bytecode for a changed module, not estate state; CPython
 ignores a failed cache write, but refusing it would put a false lead on the
 record of every run after any code change. It is allowed and counted.
 
+**OPT-IN COORDINATION (CL-233, F22 third fold, 2026-10-16).** A harness that
+reads the LIVE market cache through `locked_append.pair_lock` makes two
+writes the default refuses: it opens the cache file's `.rwlock` sidecar in
+`a+b` mode (an advisory lock: content-free, and inside a folder the estate
+rules disposable) and calls `os.mkdir` on the cache folder, which already
+exists (`os.makedirs(exist_ok=True)`, a no-op). Measured on the weekly
+counterfactual worker: refusing them read 12 of 12 sampled cells as
+`no_data`, so the fence, armed strictly, destroyed the measurement it was
+guarding. `arm(roots, coordination=True)` allows exactly those two shapes
+and COUNTS them; nothing else is relaxed, and the strict default every other
+harness arms (the no-op gate's I5 reads `hermetic` from it) is unchanged.
+
 `pool_witness` (CL-88) guards ONE file — the live trial pool — by identity in
 the re-judge workers; this is its allowlist complement and reuses its
 write-mode test. Both hooks can be installed in one process; each is
@@ -66,6 +78,7 @@ _STATE: Dict[str, object] = {
     "installed": False, "armed": False, "roots": (),
     "refused": [], "allowed": 0, "bytecode": 0,
     "read_only_children": 0, "unmediated": [],
+    "coordination": False, "coordinated": 0,
 }
 
 _DEVICES = {os.path.normcase(os.devnull), os.path.normcase("\\\\.\\nul")}
@@ -102,6 +115,19 @@ def _target(event: str, args) -> object:
     return None
 
 
+def _coordination_write(event: str, args, p: str) -> bool:
+    """CL-233: a pair-lock sidecar opened for locking, or a mkdir of a
+    folder that already exists. Both change no estate content."""
+    if event == "open":
+        mode = (tuple(args) + (None, None))[1]
+        # the audit event carries FileIO's normalised mode: `open(p, "a+b")`
+        # arrives as "a+" (measured, CPython 3.14)
+        return p.endswith(".rwlock") and str(mode or "") in ("a+", "a+b", "ab+")
+    if event == "os.mkdir":
+        return os.path.isdir(p)
+    return False
+
+
 def _hook(event: str, args) -> None:
     if not _STATE["armed"]:
         return
@@ -132,15 +158,21 @@ def _hook(event: str, args) -> None:
     if p.endswith(".pyc") and os.path.basename(os.path.dirname(p)) == "__pycache__":
         _STATE["bytecode"] += 1
         return
+    if _STATE["coordination"] and _coordination_write(event, args, p):
+        with _LOCK:
+            _STATE["coordinated"] += 1
+        return
     with _LOCK:
         _STATE["refused"].append((event, p))
     raise PermissionError(f"write fence (CL-85): {event} outside the allowed "
                           f"roots refused: {p}")
 
 
-def arm(roots: Iterable) -> None:
+def arm(roots: Iterable, coordination: bool = False) -> None:
     """Refuse every write outside `roots` until `disarm()`. Resets the
-    record. The hook is installed once per process and stays."""
+    record. The hook is installed once per process and stays.
+    `coordination=True` (CL-233) also allows, and counts, a pair-lock
+    sidecar and a mkdir of an existing folder; the default refuses both."""
     roots = tuple(_norm(r) for r in roots)
     if not roots:
         raise ValueError("a write fence needs at least one allowed root")
@@ -149,13 +181,16 @@ def arm(roots: Iterable) -> None:
             sys.addaudithook(_hook)
             _STATE["installed"] = True
         _STATE.update(roots=roots, refused=[], allowed=0, bytecode=0,
-                      read_only_children=0, unmediated=[], armed=True)
+                      read_only_children=0, unmediated=[], armed=True,
+                      coordination=bool(coordination), coordinated=0)
 
 
 def disarm() -> Dict[str, object]:
     """Stop refusing and return the record: `refused` [(event, path)],
     `unmediated` [argv of each child not on the read-only list], counts of
-    `allowed` writes, `bytecode` cache writes and `read_only_children`, and
+    `allowed` writes, `bytecode` cache writes, `coordinated` lock and
+    no-op mkdir events (CL-233; 0 unless armed with coordination),
+    `read_only_children`, and
     `hermetic` — True only when nothing was refused AND no unmediated child
     ran."""
     with _LOCK:
@@ -165,6 +200,7 @@ def disarm() -> Dict[str, object]:
         return {"refused": refused, "unmediated": unmediated,
                 "allowed": _STATE["allowed"], "bytecode": _STATE["bytecode"],
                 "read_only_children": _STATE["read_only_children"],
+                "coordinated": _STATE["coordinated"],
                 "hermetic": not refused and not unmediated}
 
 

@@ -326,6 +326,26 @@ def _store_guard(name: str, action: str):
             f"see `py -3.14 tools/evidence_snapshot.py status`")
 
 
+def _deploy_decision(name: str, rec: dict):
+    """CL-244: the deploy gate's verdict on replacing a running loop, or None
+    when the gate itself could not run (fail-open: restart as before)."""
+    try:
+        from adaptive_apex.governance import deploy_gate as _DG
+        return _DG.restart_decision(ROOT, name, _watched(name), rec.get("git_commit"))
+    except Exception as exc:                       # pragma: no cover - fail-open
+        print(f"{name}: deploy gate NOT JUDGED — {type(exc).__name__}: {exc}")
+        return None
+
+
+def _record_decision(d, fp_running, fp_disk, extra=None) -> None:
+    try:
+        from adaptive_apex.governance import deploy_gate as _DG
+        _DG.record(ROOT, d, head=_head_commit(), fp_running=fp_running,
+                   fp_disk=fp_disk, extra=extra)
+    except Exception as exc:                       # pragma: no cover
+        print(f"  (deploy decision not recorded: {type(exc).__name__}: {exc})")
+
+
 def start(name: str, quiet: bool = False) -> str:
     if name not in LOOPS:
         return f"{name}: unknown loop"
@@ -357,6 +377,19 @@ def start(name: str, quiet: bool = False) -> str:
               "started_at": int(time.time()), "create_time": ct,
               "git_commit": _head_commit(),
               "source_fp": _source_fingerprint(name)}
+    # CL-244: a start is never refused, but one onto uncommitted code is
+    # recorded with the patch that ran, so a crash on it can be read later.
+    try:
+        from adaptive_apex.governance import deploy_gate as _DG
+        sd = _DG.start_decision(ROOT, name, _watched(name))
+        if sd.uncommitted:
+            record["uncommitted"] = sd.uncommitted
+            record["launch_patch"] = _DG.save_launch_patch(
+                ROOT, name, record["source_fp"], sd.uncommitted)
+        _record_decision(sd, None, record["source_fp"],
+                         {"pid": proc.pid, "launch_patch": record.get("launch_patch")})
+    except Exception as exc:                       # pragma: no cover - fail-open
+        print(f"{name}: start not judged by the deploy gate — {type(exc).__name__}: {exc}")
     with open(_pid_path(name), "w", encoding="utf-8") as f:
         json.dump(record, f)
     return f"{name}: STARTED pid {proc.pid} on {record['git_commit'][:8]}"
@@ -555,7 +588,18 @@ def status() -> int:
             src_changed = rec.get("source_fp") != _source_fingerprint(name)
             stale = rec.get("git_commit") != head or src_changed
             any_stale = any_stale or stale
-            tag = ("  <-- SOURCE CHANGED: `ensure` auto-restarts it"
+            pending = None
+            if src_changed:
+                # CL-244: say what `ensure` will do, not what it used to do.
+                try:
+                    from adaptive_apex.governance import deploy_gate as _DG
+                    pending = _DG.uncommitted(ROOT, _watched(name))
+                except Exception:
+                    pending = None
+            tag = (f"  <-- SOURCE CHANGED, RESTART DEFERRED: {len(pending)} watched "
+                   f"file(s) uncommitted, e.g. {pending[0]}"
+                   if src_changed and pending else
+                   "  <-- SOURCE CHANGED: `ensure` auto-restarts it"
                    if src_changed else
                    "  <-- STALE COMMIT: restart to pick up HEAD"
                    if stale else "")
@@ -596,7 +640,20 @@ def ensure() -> int:
                 print(refused)
                 print("  " + stop(n))
                 continue
-            if rec.get("source_fp") != _source_fingerprint(n):
+            fp_disk = _source_fingerprint(n)
+            if rec.get("source_fp") != fp_disk:
+                # CL-244 (F22 third fold, 2026-10-16): replace a running loop
+                # only onto COMMITTED code that passes the preflight; while
+                # any watched file is uncommitted the running process keeps
+                # the code it loaded. `adaptive_apex/governance/deploy_gate.py`.
+                d = _deploy_decision(n, rec)
+                if d is not None and d.action in ("DEFER_UNCOMMITTED", "REFUSE_PREFLIGHT"):
+                    _record_decision(d, rec.get("source_fp"), fp_disk)
+                    shown = d.uncommitted[:3] or [f["file"] for f in d.new_findings[:3]]
+                    print(f"{n}: source changed since launch — {d.action}: {d.note} {shown}")
+                    continue
+                if d is not None:
+                    _record_decision(d, rec.get("source_fp"), fp_disk)
                 print(f"{n}: source changed since launch — auto-restart")
                 print("  " + restart(n))
             else:

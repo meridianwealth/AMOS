@@ -138,24 +138,114 @@ class LineageEvent:
     task: str          #: e.g. "fabric.sentinel".
     action: str        #: "read" | "write".
     fact_type: str     #: e.g. "targeting_table".
+    #: CL-236 (F22 third fold, 2026-10-16): WHO wrote the row — the writing
+    #: script's file name and process id, stamped by the recorder. Provenance
+    #: only: no graph reads it. Rows before 2026-10-16 carry none ("").
+    run: str = ""
 
     def __post_init__(self) -> None:
         if self.action not in ("read", "write"):
             raise ValueError(f"action {self.action!r} is not read|write")
 
 
+def _run_stamp() -> str:
+    """The writing script and process: `loop_background.py:4242` for the
+    creation loop, `mc_loop_stage_noop.py:...` for the no-op gate driving
+    the same code. No clock (DETERMINISM above); no graph reads it."""
+    import sys
+    argv0 = os.path.basename(str((sys.argv or [""])[0])) or "<interactive>"
+    return f"{argv0}:{os.getpid()}"
+
+
+def _line_ranges(lines: Iterable[int]) -> List[List[int]]:
+    out: List[List[int]] = []
+    for n in sorted(set(int(x) for x in lines)):
+        if out and n == out[-1][1] + 1:
+            out[-1][1] = n
+        else:
+            out.append([n, n])
+    return out
+
+
 class LineageRecorder:
     """Append-only lineage ledger. Loops (or their probes) call
-    record_read/record_write; the graph is DERIVED, never declared."""
+    record_read/record_write; the graph is DERIVED, never declared.
+
+    CL-236 (F22 third fold, 2026-10-16). Every row now names its writer
+    (`run`), and a row that was never an observation (a planted harness
+    wrote it into the live ledger) is retracted by a VOID record APPENDED to
+    the same ledger: W3C PROV-DM's invalidation, by a new attributed
+    activity; Helland 2015, "Corrections can be made but only by making new
+    entries in the ledger". A void names 1-based file line ranges and the
+    sha256 of exactly those lines' bytes; `events()` drops them only while
+    the hash still matches, so a void never drops rows it did not inspect.
+    `void_problems` lists any void that did not verify; `voided` counts the
+    rows a read dropped."""
+
+    VOID_KEY = "void"
 
     def __init__(self, root: str = HEALTH_DATA_DIR) -> None:
         self.root = root
         self.path = os.path.join(root, LINEAGE_BASENAME)
+        self.void_problems: List[str] = []
+        self.voided = 0
 
     def record(self, event: LineageEvent) -> None:
         os.makedirs(self.root, exist_ok=True)
+        row = asdict(event)
+        row["run"] = row.get("run") or _run_stamp()
         with open(self.path, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(asdict(event), sort_keys=True) + "\n")
+            fh.write(json.dumps(row, sort_keys=True) + "\n")
+
+    def _raw_lines(self) -> List[bytes]:
+        if not os.path.exists(self.path):
+            return []
+        with open(self.path, "rb") as fh:
+            return fh.read().splitlines()
+
+    @staticmethod
+    def _digest(raw: List[bytes], ranges) -> Optional[str]:
+        import hashlib
+        h = hashlib.sha256()
+        for r in ranges:
+            a, b = int(r[0]), int(r[1])
+            if a < 1 or b > len(raw) or a > b:
+                return None
+            for i in range(a, b + 1):
+                h.update(raw[i - 1] + b"\n")
+        return h.hexdigest()
+
+    def void(self, lines: Iterable[int], *, rule: str, reason: str,
+             voided_on: str) -> bool:
+        """Retract rows by 1-based line number: one VOID row, appended; the
+        rows it retracts stay where they are. A rule and a reason are
+        required, because a retraction nobody can read the grounds of is a
+        silent delete. Writes nothing and returns False when a void of the
+        same ranges is already on the ledger."""
+        if not str(reason or "").strip() or not str(rule or "").strip():
+            raise ValueError("a VOID row must carry its rule and its reason")
+        ranges = _line_ranges(lines)
+        if not ranges:
+            raise ValueError("a VOID row must name at least one line")
+        raw = self._raw_lines()
+        digest = self._digest(raw, ranges)
+        if digest is None:
+            raise ValueError(f"line ranges {ranges[:3]} lie outside the ledger")
+        for line in raw:
+            try:
+                prev = json.loads(line).get(self.VOID_KEY)
+            except (ValueError, AttributeError):
+                continue
+            if isinstance(prev, dict) and prev.get("lines") == ranges:
+                return False
+        row = {self.VOID_KEY: {"lines": ranges, "sha256": digest,
+                               "rows": sum(b - a + 1 for a, b in ranges),
+                               "rule": rule, "reason": reason,
+                               "voided_on": voided_on, "run": _run_stamp()}}
+        os.makedirs(self.root, exist_ok=True)
+        with open(self.path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, sort_keys=True) + "\n")
+        return True
 
     def record_read(self, tick: int, task: str, fact_type: str) -> None:
         self.record(LineageEvent(tick, task, "read", fact_type))
@@ -164,14 +254,28 @@ class LineageRecorder:
         self.record(LineageEvent(tick, task, "write", fact_type))
 
     def events(self) -> List[LineageEvent]:
-        if not os.path.exists(self.path):
-            return []
-        out = []
-        with open(self.path, encoding="utf-8") as fh:
-            for line in fh:
-                line = line.strip()
-                if line:
-                    out.append(LineageEvent(**json.loads(line)))
+        raw = self._raw_lines()
+        rows: List[Tuple[int, dict]] = []
+        dropped: Set[int] = set()
+        self.void_problems, self.voided = [], 0
+        for n, line in enumerate(raw, 1):
+            if not line.strip():
+                continue
+            row = json.loads(line.decode("utf-8"))
+            v = row.get(self.VOID_KEY) if isinstance(row, dict) else None
+            if v is None:
+                rows.append((n, row))
+                continue
+            ranges = list(v.get("lines") or [])
+            if not ranges or self._digest(raw, ranges) != v.get("sha256"):
+                self.void_problems.append(
+                    f"void at line {n} ({v.get('rule')!r}) does not verify: "
+                    "its lines changed or lie outside the ledger; NOT applied")
+                continue
+            for r in ranges:
+                dropped.update(range(int(r[0]), int(r[1]) + 1))
+        out = [LineageEvent(**r) for n, r in rows if n not in dropped]
+        self.voided = sum(1 for n, _ in rows if n in dropped)
         return out
 
 

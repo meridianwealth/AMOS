@@ -129,47 +129,93 @@ def spawn_id(tag: str, cell) -> str:
 _W = {}
 
 
+def _fence_roots(scratch_dir: str):
+    import tempfile
+    return [scratch_dir, tempfile.gettempdir()]
+
+
 def _init_worker(scratch_dir: str, cost_rt_bps: float, tag: str, run_on: str):
-    import loop_background as lb
-    import run_specifications as rs
-    from adaptive_apex.data_vendors.market_data import get_bars
-    from adaptive_apex.runtime.regime_estimator import filtered_labels
-    # I06 HC-PLANT-LEAK (2026-10-03): every path the loop binds under the
-    # estate's data folder is moved into the scratch, not only the pool. Until
-    # this the weekly run left the loop's progress, dial and live regime-lag
-    # paths bound to the estate while it judged.
-    from adaptive_apex.research.loop_sandbox import redirect_loop_paths
-    from adaptive_apex.research import pool_witness as pw
-    live_pool = str(lb.POOL)                      # the counted pool, before the move
-    data_root = str(pathlib.Path(lb.REPO) / "data")
-    redirect_loop_paths(lb, scratch_dir)
-    lb.POOL = os.path.join(scratch_dir, f"scratch_pool_{os.getpid()}.jsonl")
-    # CL-88 (2026-10-07, research/R-CL88-pool-witness.md): every write-capable
-    # Python-level open of the live pool is refused in this worker, by file
-    # identity, and the worker proves its isolation after every cell. An
-    # unproven worker judges nothing - fail closed, never a verdict from a
-    # sandbox that could not show it was one.
-    pw.install_open_audit(live_pool)
-    proof = pw.isolation_proof(lb, data_root, live_pool)
-    pw.write_proof(scratch_dir, proof)
-    _W.update(lb=lb, rs=rs, get_bars=get_bars, labels=filtered_labels,
-              universe=_universe(), cost=cost_rt_bps / 1e4, cost_bps=cost_rt_bps,
-              tag=tag, run_on=run_on, pool_ids=set(), eff_map=dict(lb.EFFECTS),
-              pw=pw, live_pool=live_pool, data_root=data_root, scratch_dir=scratch_dir,
-              proven=bool(proof["proven"]))
+    # CL-233 (F22 third fold, 2026-10-16): the worker's start-up runs inside
+    # the write fence too - importing the loop and rebinding its paths must
+    # write nothing live either. A start-up the fence refused anything leaves
+    # the worker unproven, and an unproven worker judges nothing.
+    from adaptive_apex.research import write_fence
+    write_fence.arm(_fence_roots(scratch_dir), coordination=True)
+    try:
+        import loop_background as lb
+        import run_specifications as rs
+        from adaptive_apex.data_vendors.market_data import get_bars
+        from adaptive_apex.runtime.regime_estimator import filtered_labels
+        # I06 HC-PLANT-LEAK (2026-10-03): every path the loop binds under the
+        # estate's data folder is moved into the scratch, not only the pool. Until
+        # this the weekly run left the loop's progress, dial and live regime-lag
+        # paths bound to the estate while it judged.
+        from adaptive_apex.research.loop_sandbox import redirect_loop_paths
+        from adaptive_apex.research import pool_witness as pw
+        live_pool = str(lb.POOL)                      # the counted pool, before the move
+        data_root = str(pathlib.Path(lb.REPO) / "data")
+        redirect_loop_paths(lb, scratch_dir)
+        lb.POOL = os.path.join(scratch_dir, f"scratch_pool_{os.getpid()}.jsonl")
+        # CL-88 (2026-10-07, research/R-CL88-pool-witness.md): every write-capable
+        # Python-level open of the live pool is refused in this worker, by file
+        # identity, and the worker proves its isolation after every cell. An
+        # unproven worker judges nothing - fail closed, never a verdict from a
+        # sandbox that could not show it was one.
+        pw.install_open_audit(live_pool)
+        proof = pw.isolation_proof(lb, data_root, live_pool)
+        pw.write_proof(scratch_dir, proof)
+        _W.update(lb=lb, rs=rs, get_bars=get_bars, labels=filtered_labels,
+                  universe=_universe(), cost=cost_rt_bps / 1e4, cost_bps=cost_rt_bps,
+                  tag=tag, run_on=run_on, pool_ids=set(), eff_map=dict(lb.EFFECTS),
+                  pw=pw, live_pool=live_pool, data_root=data_root, scratch_dir=scratch_dir,
+                  proven=bool(proof["proven"]))
+    finally:
+        init_fence = write_fence.disarm()
+    _W["init_fence"] = init_fence
+    if not init_fence["hermetic"]:
+        _W["proven"] = False
+
+
+#: CL-233: the tally key for a cell whose run the write fence refused
+#: anything (or that launched a child it cannot see). Its verdict is WITHHELD:
+#: it is counted in neither `judged` nor `final_pass`, which are the only two
+#: keys the cost-sensitivity readers take.
+NOT_HERMETIC = "not_hermetic"
 
 
 def _one_cell(cell):
     """Returns (category, row_or_None). Categories mirror the loop's own
     outcomes so the tally reads like bg_progress. CL-88: the worker's
     isolation proof is re-written after every cell (its LAST state is what
-    the run reads), and a worker that could not prove it judges nothing."""
+    the run reads), and a worker that could not prove it judges nothing.
+
+    CL-233 (F22 third fold, 2026-10-16): every cell is judged inside
+    `research/write_fence.py`, armed on the scratch and the temp folder in
+    its COORDINATION mode (the live market cache is read through its pair
+    lock, a content-free sidecar). The sandbox and the pool witness name the
+    stores they know; the fence refuses a write to ANY other, from any
+    module - the shape CL-215 found in the no-op gate. A cell whose run was
+    refused anything has its verdict withheld (`NOT_HERMETIC`), never
+    counted: a verdict a live write might have shaped is not a measurement."""
     if not _W.get("proven"):
-        return "errors", {"cell": list(cell), "error": "ISOLATION NOT PROVEN: this worker "
-                          "could not show the live pool is out of its reach; not judged"}
+        why = ("the worker's start-up wrote outside its scratch"
+               if not (_W.get("init_fence") or {}).get("hermetic", True) else
+               "this worker could not show the live pool is out of its reach")
+        return "errors", {"cell": list(cell), "error": f"ISOLATION NOT PROVEN: {why}; not judged"}
+    from adaptive_apex.research import write_fence
+    write_fence.arm(_fence_roots(_W["scratch_dir"]), coordination=True)
+    fence = None
     try:
-        return _one_cell_judged(cell)
+        cat, row = _one_cell_judged(cell)
+        fence = write_fence.disarm()
+        if not fence["hermetic"]:
+            return NOT_HERMETIC, {"cell": list(cell), "verdict_withheld": cat,
+                                  "fence_refused": fence["refused"][:20],
+                                  "fence_unmediated": fence["unmediated"][:20]}
+        return cat, row
     finally:
+        if fence is None:
+            write_fence.disarm()
         pw = _W["pw"]
         proof = pw.isolation_proof(_W["lb"], _W["data_root"], _W["live_pool"])
         pw.write_proof(_W["scratch_dir"], proof)
@@ -354,7 +400,7 @@ def _rejudge_in(out_dir, cost_rt_bps, tag, limit, run_on, workers, sample_seed) 
             cells = cells[:limit]
     tally = {"cells": len(cells), "no_data": 0, "short": 0, "infeasible": 0,
              "toll": 0, "screen_absent": 0, "pilot_refused": 0, "pilot_killed": 0,
-             "judged_fail": 0, "final_pass": 0, "errors": 0}
+             "judged_fail": 0, "final_pass": 0, "errors": 0, NOT_HERMETIC: 0}
     passes = []
     t0 = time.time()
     with open(out_dir / "rows.jsonl", "w", encoding="utf-8") as out, \
