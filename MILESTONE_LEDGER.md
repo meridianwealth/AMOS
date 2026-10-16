@@ -85187,3 +85187,16 @@ FILES: `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: one ratified by Hussain 2026-10-16, verbatim above (R-CL222-1, option (a)); none asked; none self-resolved. R-CL224-1 and R-CL223-1 follow.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 757 — R-CL224-1 RATIFIED by Hussain: an unregistered US equity is charged at creation from its own data by the registry's rule — floor = IBKR's published commission and fees plus one tick; liquid names the floor; thin names commission plus the 99% UPPER bound of their measured Roll spread; else max(floor, the old constant) (2026-10-16)
+
+**Ruled (Hussain, in session with his assistant session amos-assistant, verbatim):** *"a"*. He said it in answer to *"Recommendation: (a), the 99% upper bound. Accept?"*, after amos-assistant presented F10's second provisional from addendum 753 (prod-49) in plain terms (one flat 11.02 bps for ~420 US names was the same delivery fee for a letter and a piano), with its options — (a) the 99% upper bound [built], (b) the Roll point, (c) keep the constant — the Monte Carlo that rejected (b), the calibration, the live effect and the known gaps.
+
+**R-CL224-1, ratified as built.** Creation prices an unregistered US equity from its own data with the registry's own rule: floor = IBKR published commission and fees (tiered plan, per share) plus one tick (SEC Rule 612); a liquid name (known volume 1M+ shares) pays the floor; a thin name pays commission plus the 99% upper bound of its measured Roll spread; anything else pays the larger of the floor and the former 11.02 bps constant. Calibration: reproduces the registry's AMD, CHRW and ATEYY spreads exactly. Live effect: FUJIY 11.02 → 73.41 bps; SKFRY 11.02 → 194.83 bps.
+
+**Break test, as presented** (`scripts/mc_f10_cost_knowledge_and_bounds.py` I5–I7; `artifacts/f10_cost_knowledge_and_bounds_2026-10-16`; `research/R-F10-COST-KNOWLEDGE-AND-BOUNDS.md` §4–5, criterion fixed first, sha1 31e7d412bfe7): the Roll POINT (b) under-charges about half the time and in two worlds was 32–42 points more permissive than the constant — rejected by the pre-registered rule; the 99% bound (a) is permissive on 16% of thin cells against the constant's 100%, with 0 excess in any world. **Known gaps, carried:** 347 of 425 US names have no volume data, so a liquid name with a measured Roll is charged as thin (the conservative direction); non-US equities keep the constant (fault CL-282, cluster F82); the liquid one-tick spread is frozen at one day's price and is a lower bound published as the point (fault CL-281, cluster F81).
+
+**What this changes.** No code: built under addendum 753. Row L67's provisional reads RATIFIED where next touched.
+
+RULINGS: one ratified by Hussain 2026-10-16, verbatim above (R-CL224-1, option (a)); none asked; none self-resolved. R-CL223-1 follows.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
