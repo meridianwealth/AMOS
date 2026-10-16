@@ -1462,6 +1462,13 @@ CL_DISPOSITION: dict = {
     "272": "CR-DATA-ACTS",
     "273": "CR-DATA-ACTS",
     "274": "CR-DATA-ACTS",
+    # F29 RESTATED-CACHES (2026-10-16, session prod-2f, addendum 761): a judged
+    # trial carried no fingerprint of the bytes it was scored on while the
+    # cache overwrote them on every refresh - every cache sidecar now carries
+    # a content digest and year blocks, a vintage ledger locates each
+    # restatement by year, and every judged row names the series it consumed
+    # (`series/fingerprint.py`, `data_vendors/market_data._publish`).
+    "120": "CR-RESTATED-CACHES",
     # F64 RCL16-RETURN-UNITS (2026-10-13, session f64, addendum 696): the
     # creation limit was always fed log returns (the row's figures were a
     # double conversion); the forward re-fit handed SIMPLE returns to the

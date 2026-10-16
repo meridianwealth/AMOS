@@ -732,7 +732,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: uncommitted CL-285 row (F29, logged the same hour, its fold's own
 #: disposition not yet landed), so this fold's own reading is 47 and HEAD
 #: reads 47 once both folds have landed.
-UNFOLDED_CL_BASELINE = 47   # RAISED 2026-10-16 (+2 net: CL-281 folded; CL-284, CL-286, CL-287 logged) by the F81 fold, measured
+#: ~~UNFOLDED_CL_BASELINE = 47~~   # RAISED 2026-10-16 (+2 net: CL-281 folded; CL-284, CL-286, CL-287 logged) by the F81 fold, measured
+UNFOLDED_CL_BASELINE = 48   # MEASURED 2026-10-16 by the F29 fold (prod-2f) on HEAD-plus-mine in a throwaway worktree against the live vault: -1 ("120" folded), +1 (CL-285 logged OPEN through the door), with the peers' door rows on the vault working copy not yet disposed
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1438,6 +1439,7 @@ FOLDED_CL_IDS = frozenset({
     "272",    # L58 CR-DATA-ACTS — a split beside a move of its own size can be placed off: a stated LIMIT, P1 refuted (F70 close, R-CL272-1)
     "273",    # L58 CR-DATA-ACTS — the seam reading's thin-session breakdown: RULED A, a stated LIMIT (addendum 737)
     "274",    # L58 CR-DATA-ACTS — F70's S6 accepts a fail-closed refusal between 1x and 2x its line (F70 close, FIXED)
+    "120",    # L68 CR-RESTATED-CACHES - every cache sidecar and judged row names the bytes it stood on; the vintage ledger locates a restatement by year (F29, addendum 761)
     "216",    # L61 CR-COST-NOTIONAL-BASIS — a measured block says where its figure is true, reads the row's map, declares a touch figure a lower bound; the carry starts from the figure's size (F10)
     "217",    # L61 CR-COST-NOTIONAL-BASIS — the measurement grid contains the coverage grid and both decision notionals, checked (F10)
     "222",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — an edge backtest prices with the run's own known_by; a point-in-time run counts its refuted bars (F10, addendum 753)
