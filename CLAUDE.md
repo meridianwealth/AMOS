@@ -1180,3 +1180,32 @@ per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **Why has a standing loop NOT restarted onto new code, and what code is it running?** | `adaptive_apex/governance/deploy_gate.py`, asked by `scripts/daemon_manager.py` `ensure`: a RUNNING loop is replaced only when every file it runs is COMMITTED, and only if the preflight finds no new syntax error or unbound module global against the commit it launched on; while anything is uncommitted it keeps the code it loaded, and `status` says RESTART DEFERRED. A loop that is NOT running is always started; onto uncommitted code its patch is kept under the daemon data folder. Every changed decision is one row in the deploy decisions record beside the pid files; `HC.daemon_code` reads that record and names a hold begun today rather than ambering on it. **Never restart a loop by hand to "pick up" your uncommitted edit** — commit it, and the next scheduled `ensure` does the rest. The gate is `scripts/mc_f22_third_fold.py`; read `research/R-F22-third-fold.md` §8 before trusting it: four designs, including the strict fence and the general void rule, were refuted by measurement |
+
+*Dated addition, 2026-10-16 (append, not a table edit; F70's close / CL-285,
+ledger addendum 770):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **Is a pre-sample block still the series it precedes, now that the loop has refetched that series?** | `adaptive_apex/series/presample.py` — every block's sidecar records what it was CUT AGAINST (the loop series' file, content digest, first bar, field, boundary-bar value) and `seam_for` re-reads it against the series NOW: INTACT, REBASED (a constant factor, recorded and never refused — measured, it moves no rule), RESPANNED_EARLIER (refused by name, re-cut at the EARLIER boundary), RESPANNED_LATER (the boundary stands, fixed by date), FIELD_CHANGED (refused, re-cut on the series' own field). The field comes from the series' sidecar, never the symbol's suffix — seven of the row's eight "discontinuities" were that. `holdout_discipline.presample_decision` takes the seam; the presample act of `tools/data_acts.py` re-cuts on the seam and never on the digest (a healthy refresh moves the digest daily). The gate is `scripts/mc_cl285_presample_seam.py`; read `research/R-CL285-presample-seam.md` §8.2 before trusting any rule-level measurement that builds many series lists — `run_specifications._ema`'s id-keyed cache (fault CL-297) serves another list's EMA |
+
+
+*Dated addition, 2026-10-16 (append, not a table edit — the Cost section's
+schedule table is now eight rows short, counting the four US equities, XRP and
+these three; ledger addendum {N}, option (D) of addendum 767):*
+`build_default_registry()` additionally carries **SPY.US / ibkr, EURUSD.FOREX /
+ibkr and XAUUSD.FOREX / ibkr, each version 1, effective 2026-10-16 → open**,
+registered so the five fitting arms (CL-45 / CL-51) could be re-run at
+registered costs on all five of CL-18's instruments. All three are interim,
+UNMEASURED and PROVISIONAL pending Hussain's confirm, on the footing of addenda
+266 / 267. **Two of the three spread points are one-sided 99% UPPER BOUNDS, not
+measurements** (SPY 7.11 bps, gold 6.48 bps: Roll on 15-minute closes is
+UNIDENTIFIED on both, and every daily-bar estimator was refuted at gold's
+volatility on planted worlds), and each row says so; EURUSD's 1.40 bps is a
+Roll-15m point. The fee legs are IBKR's published tiers (per-share for SPY;
+0.20 bps / USD 2.00 minimum for EURUSD and 1.5 bps / USD 2.00 minimum plus
+0.10% storage for London gold, the metals page as read), the minimum carried as
+a FLOOR. Spot gold declares `asset_class` commodity, and the fx class figure now
+selects crosses by declared class rather than the vendor suffix, so a gold
+figure cannot move four fx paper strategies' charges. Read the registry, never
+this file's figures; pins: `tests/test_cost_registry_f12_registered.py`;
+`research/R-F12-registered-costs.md` §4 before trusting either bound.

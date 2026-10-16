@@ -69,12 +69,18 @@ def _blocks(targets_syms):
     return {s: ps.read_block(s) for s in targets_syms}
 
 
+def _seams(blocks):
+    """CL-285: each block against the loop series as it is NOW."""
+    return {s: ps.seam_for(b) for s, b in blocks.items() if b is not None}
+
+
 def list_targets(as_of: str) -> list:
     from adaptive_apex.research import data_gaps as gaps
     from adaptive_apex.research import required_depth as rd
     fails = list(rd.read_jsonl(str(REPO / pr.FAILURES)))
     syms = {f["instrument"] for f in gaps._sufficiency_failures(fails)}
-    return pr.targets(str(REPO), blocks=_blocks(syms))
+    blocks = _blocks(syms)
+    return pr.targets(str(REPO), blocks=blocks, seams=_seams(blocks))
 
 
 class _Args:
@@ -186,7 +192,14 @@ def run(as_of: str, *, limit: int = 0, targets=None, pool=None, passes=None,
         row["cost"] = ccm.cost_record(cost=cell.cost, source=cell.cost_source,
                                       basis=cell.cost_basis)
         row["presample"] = {**blk.as_dict(), "rejudge_of": t["strategy_id"],
-                            "rule": "CL-41 (i), addendum 665; F70"}
+                            "rule": "CL-41 (i), addendum 665; F70",
+                            # CL-285: the seam this look stood on, as read
+                            # against the loop series at judge time.
+                            "seam": (t["seam"].as_dict() if t.get("seam") is not None
+                                     else None),
+                            "effective_boundary": (
+                                t["seam"].effective_boundary if t.get("seam") is not None
+                                else blk.boundary)}
         line = json.dumps(row, ensure_ascii=False)
         append_line(str(live_passes if final else live_failures), line)
         if final:
@@ -206,9 +219,11 @@ def run(as_of: str, *, limit: int = 0, targets=None, pool=None, passes=None,
 
 def _brief(t) -> dict:
     b = t["block"]
+    s = t.get("seam")
     return {"strategy_id": t["strategy_id"], "instrument": t["instrument"],
             "family": t["family"], "near_miss": t["near_miss"],
-            "block": b.as_dict() if b is not None else None}
+            "block": b.as_dict() if b is not None else None,
+            "seam": s.as_dict() if s is not None else None}
 
 
 def main(argv=None) -> int:
@@ -227,8 +242,10 @@ def main(argv=None) -> int:
         res = run(a.as_of, limit=a.limit)
     for r in res:
         b = r.get("block") or {}
+        s = r.get("seam") or {}
         print(f"{r['result']:9} {r['strategy_id']:14} {r['family']:18} {r['instrument']:12} "
-              f"block {b.get('first')}..{b.get('last')} ({b.get('years')}y, {b.get('state')})"
+              f"block {b.get('first')}..{b.get('last')} ({b.get('years')}y, {b.get('state')}"
+              f"{', seam ' + s['verdict'] if s else ''})"
               + (f" — {r.get('why')}" if r.get("why") else "")
               + (f" doors {r.get('doors')}" if r.get("doors") else ""))
     if a.out:

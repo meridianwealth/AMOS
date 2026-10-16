@@ -752,6 +752,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the same failure recorded night after night after a close, escalated by
     # nothing
     "CL-296": "K12",
+    # a stale EMA served from an id-keyed cache; plant: two same-length lists
+    # in turn, the second read through the first's cache entry
+    "CL-297": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

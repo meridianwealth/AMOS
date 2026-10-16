@@ -975,7 +975,7 @@ CLUSTERS = (
     Cluster(
         key="F67-LIBRARY-RULE-FIDELITY",
         mechanism="a library rule whose coded behaviour is not the strategy its name and hypothesis state, or whose grid crosses a parameter the rule never reads",
-        rows=("206",),
+        rows=("206", "297"),
         files=("scripts/run_specifications.py", "scripts/loop_background.py"),
         tier=3,
         note="opened by the CL-30 shape review 2026-10-12; no ruling needed (the rule's fidelity is engineering's, the family's admission stays ruled) DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: that cluster is the judge's validation set; this is the rule being judged, not the judge; F10-LOOP-COST-INPUT: that cluster is the cost input the loop charges; this fault involves no cost; F15-PREMIUM-AND-BUCKET-ROUTE: that cluster routes premium and bucket families; this is one rule's implementation and grid.",

@@ -79,17 +79,32 @@ def already_presampled(rows: Iterable[Mapping]) -> bool:
 
 
 def targets(root: str = ".", *, blocks: Mapping[str, object],
-            tier1_only: bool = True) -> List[dict]:
+            tier1_only: bool = True,
+            seams: Optional[Mapping[str, object]] = None) -> List[dict]:
     """The judged SHORT cells a block can serve, tier 1 first (the fold's
-    ranking): each with its prior rows, block and why it is or is not run."""
+    ranking): each with its prior rows, block, seam and why it is or is not
+    run. `seams` (CL-285) maps instrument -> `series.presample.Seam`, the
+    block read against the loop series NOW; a block whose seam may not be
+    judged is skipped by the seam's name."""
     from adaptive_apex.research import data_gaps as gaps
     passes, fails = _rows(root)
-    allrows = passes + fails
+    return targets_from_rows(gaps._sufficiency_failures(fails), passes + fails,
+                             blocks=blocks, seams=seams, tier1_only=tier1_only)
+
+
+def targets_from_rows(sufficiency_failures: Iterable[Mapping], allrows: Sequence[Mapping],
+                      *, blocks: Mapping[str, object],
+                      seams: Optional[Mapping[str, object]] = None,
+                      tier1_only: bool = True) -> List[dict]:
+    """`targets` over rows already read: `sufficiency_failures` is
+    `data_gaps._sufficiency_failures`' list, `allrows` every judged row."""
+    seams = seams or {}
     out = []
-    for f in gaps._sufficiency_failures(fails):
+    for f in sufficiency_failures:
         if f["interval"] != "1d" or (tier1_only and not f["near_miss"]):
             continue
         blk = blocks.get(f["instrument"])
+        seam = seams.get(f["instrument"])
         prior_rows = cell_rows(allrows, instrument=f["instrument"],
                                family=f["family"], interval="1d")
         state = getattr(blk, "state", None)
@@ -98,12 +113,14 @@ def targets(root: str = ".", *, blocks: Mapping[str, object],
             why = "no pre-sample block fetched"
         elif state != "ELIGIBLE":
             why = f"block {state} ({getattr(blk, 'years', 0):.2f} years)"
+        elif seam is not None and not seam.may_judge:
+            why = f"seam {seam.verdict}: {seam.reason}"
         elif already_presampled(prior_rows):
             why = "already re-judged on this block (one look per cell per block)"
         out.append({"strategy_id": f["strategy_id"], "instrument": f["instrument"],
                     "family": f["family"], "near_miss": f["near_miss"],
                     "calendar_multiple": f["calendar_multiple"],
-                    "block": blk, "prior_rows": prior_rows, "skip": why})
+                    "block": blk, "seam": seam, "prior_rows": prior_rows, "skip": why})
     return sorted(out, key=lambda t: (not t["near_miss"],
                                       t["calendar_multiple"] or 1e9))
 
@@ -112,7 +129,8 @@ def decision_for(t: Mapping) -> hd.HoldoutDecision:
     blk = t["block"]
     prior = hd.read_prior(t["prior_rows"])
     return hd.presample_decision(prior, block_first=blk.first,
-                                 block_last=blk.last, boundary=blk.boundary)
+                                 block_last=blk.last, boundary=blk.boundary,
+                                 seam=t.get("seam"))
 
 
 def fixed_rule_trips(series: Sequence[Tuple[str, float]], fn, candidate,

@@ -551,7 +551,8 @@ def retry_trials(decision: HoldoutDecision) -> int:
 
 
 def presample_decision(prior: Sequence[PriorRead], *, block_first: str,
-                       block_last: str, boundary: str) -> HoldoutDecision:
+                       block_last: str, boundary: str,
+                       seam=None) -> HoldoutDecision:
     """CL-41 (i)'s frozen pre-sample retry, decided from the cell's own record.
 
     Refused (UNDECIDABLE) unless every bar of the block lies strictly before
@@ -559,12 +560,30 @@ def presample_decision(prior: Sequence[PriorRead], *, block_first: str,
     data that did not select the cell. A PASS of record is never re-judged
     (643 (1) holds for this route too: its later life is forward
     monitoring). Earlier counted retries of this cell are carried, as 643
-    (3) carries them, so the deflation sees every look."""
+    (3) carries them, so the deflation sees every look.
+
+    `seam` (CL-285, 2026-10-16) is `series.presample.seam_for`'s reading of
+    the block against the loop series AS IT IS NOW. With it, the boundary
+    checked is the seam's EFFECTIVE boundary (the earlier of the block's own
+    and the series' first bar now, R-CL285-1), and a seam that may not be
+    judged — the series respanned under the block, or on another field —
+    refuses by the seam's name. Without it the check is the block's OWN
+    boundary, which cannot see the series move; the reason says so, so a
+    row written that way is readable as such."""
+    seam_note = ""
+    if seam is not None:
+        if not seam.may_judge:
+            return HoldoutDecision(
+                UNDECIDABLE, f"CL-285 seam {seam.verdict}: {seam.reason}")
+        boundary = seam.effective_boundary or boundary
+        seam_note = f"; seam {seam.verdict} (effective boundary {boundary})"
+    else:
+        seam_note = "; no seam read — the block's own boundary (CL-285)"
     if not (block_first and block_last and boundary) or not block_last < boundary:
         return HoldoutDecision(
             UNDECIDABLE, "a pre-sample block must end strictly before the date "
             f"the cell's series began (block {block_first}..{block_last}, "
-            f"boundary {boundary})")
+            f"boundary {boundary}){seam_note}")
     rec = prior[0] if prior else None
     if rec is not None and rec.passed is True:
         return HoldoutDecision(
@@ -576,7 +595,7 @@ def presample_decision(prior: Sequence[PriorRead], *, block_first: str,
         PRESAMPLE_RETRY,
         f"CL-41 (i) frozen pre-sample block {block_first}..{block_last}, "
         f"strictly before the series' first bar {boundary}: disjoint from "
-        "every earlier read; judged once and counted",
+        f"every earlier read; judged once and counted{seam_note}",
         verdict_of_record=None if rec is None else rec.passed,
         verdict_of_record_on=None if rec is None else rec.run_on,
         reads_before=len(prior),

@@ -750,7 +750,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: against the vault WORKING copy (a peer's uncommitted row); 47 is the
 #: committed state's own figure.
 #: ~~UNFOLDED_CL_BASELINE = 47~~   # LOWERED 2026-10-16 by CL-289's repair (F22 third fold, cf3a9a7), measured
-UNFOLDED_CL_BASELINE = 48   # RAISED 2026-10-16 (+1: CL-295 logged OPEN through the door, cluster F87; addendum 769), MEASURED with build_index() and this file's own filter on repo HEAD 02690b6 and vault HEAD plus exactly the CL-295 row: 47 before, 48 after; the peers' uncommitted door rows on the vault working copy are not counted
+#: ~~UNFOLDED_CL_BASELINE = 48~~   # RAISED 2026-10-16 (+1: CL-295 logged OPEN through the door, cluster F87; addendum 769), MEASURED with build_index() and this file's own filter on repo HEAD 02690b6 and vault HEAD plus exactly the CL-295 row: 47 before, 48 after; the peers' uncommitted door rows on the vault working copy are not counted
+UNFOLDED_CL_BASELINE = 52   # MEASURED 2026-10-16 by the F70 close (prod-8a; CL-285 folded -1, CL-297 logged OPEN +1 by the same fold; HEAD's 48 already carries prod-e0's CL-295; +1 each for CL-298, CL-299, CL-300 and CL-301, peers' door rows on the vault working copy not yet disposed) on HEAD-plus-mine (ec7346f + these lines) in a throwaway worktree against the live vault working copy
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1465,6 +1466,7 @@ FOLDED_CL_IDS = frozenset({
     "274",    # L58 CR-DATA-ACTS — F70's S6 accepts a fail-closed refusal between 1x and 2x its line (F70 close, FIXED)
     "120",    # L68 CR-RESTATED-CACHES - every cache sidecar and judged row names the bytes it stood on; the vintage ledger locates a restatement by year (F29, addendum 761)
     "292",    # L68 CR-RESTATED-CACHES - the source identity is asked of the data layer, never re-derived beside the live cache (F29 follow-up, FIXED, 8020622)
+    "285",    # L58 CR-DATA-ACTS - the pre-sample block records the series it was cut against and the seam is re-read against the series now (CL-285, F70 close)
     "216",    # L61 CR-COST-NOTIONAL-BASIS — a measured block says where its figure is true, reads the row's map, declares a touch figure a lower bound; the carry starts from the figure's size (F10)
     "217",    # L61 CR-COST-NOTIONAL-BASIS — the measurement grid contains the coverage grid and both decision notionals, checked (F10)
     "222",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — an edge backtest prices with the run's own known_by; a point-in-time run counts its refuted bars (F10, addendum 753)

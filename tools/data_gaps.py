@@ -53,9 +53,16 @@ def with_data_acts(st: dict) -> dict:
     for kind, e in st.get("kinds", {}).items():
         for f in e.get("unblocks_ranked", []):
             blk = ps.read_block(f["instrument"]) if f.get("interval") == "1d" else None
-            f["presample_block"] = (blk.state if blk is not None else
-                                    ("NOT_FETCHED" if f.get("interval") == "1d"
-                                     else "INTRADAY_NOT_BUILT"))
+            # CL-285: the block's state is qualified by its SEAM against the
+            # loop series now — an ELIGIBLE block whose series respanned
+            # under it, or on another field, is not one a look may run on.
+            seam = ps.seam_for(blk) if blk is not None else None
+            f["presample_block"] = (
+                (f"{blk.state}/{seam.verdict}"
+                 + ("" if seam.may_judge else " (refused)")) if blk is not None else
+                ("NOT_FETCHED" if f.get("interval") == "1d"
+                 else "INTRADAY_NOT_BUILT"))
+            f["presample_seam"] = seam.as_dict() if seam is not None else None
             res = pre.get((f["instrument"], f["family"]))
             f["presample_rejudge"] = res[0] if res else None
             f["presample_rejudge_id"] = res[1] if res else None
