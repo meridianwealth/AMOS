@@ -1062,6 +1062,22 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-8a's CL-259 gate (F13, 2026-10-16): every site is write_world's, inside
+    # run_worlds' tempfile.TemporaryDirectory; declared after the census named it
+    'mc_cl259_adjusted_source.py': {
+        'json.dump({"symbol": w["symbol"], "vendor": "EODHD", "fields": "ohlcv+adj",':
+            "a synthetic world's cache file planted in a tempfile.TemporaryDirectory (write_world, run_worlds), removed with it; the gate's own report goes through write_report / write_record",
+        'json.dump({"symbol": w["symbol"], "vendor": "EODHD", "field": field,':
+            "a synthetic world's cache file planted in a tempfile.TemporaryDirectory (write_world, run_worlds), removed with it; the gate's own report goes through write_report / write_record",
+        'with open(os.path.join(cache, f"{stem}_ohlcv.csv"), "w", encoding="utf-8", newline="") as fh:':
+            "a synthetic world's cache file planted in a tempfile.TemporaryDirectory (write_world, run_worlds), removed with it; the gate's own report goes through write_report / write_record",
+        'with open(os.path.join(cache, f"{stem}_ohlcv.provenance.json"), "w", encoding="utf-8") as fh:':
+            "a synthetic world's cache file planted in a tempfile.TemporaryDirectory (write_world, run_worlds), removed with it; the gate's own report goes through write_report / write_record",
+        'with open(os.path.join(cache, f"{stem}_daily.csv"), "w", encoding="utf-8", newline="") as fh:':
+            "a synthetic world's cache file planted in a tempfile.TemporaryDirectory (write_world, run_worlds), removed with it; the gate's own report goes through write_report / write_record",
+        'with open(os.path.join(cache, f"{stem}_daily.provenance.json"), "w", encoding="utf-8") as fh:':
+            "a synthetic world's cache file planted in a tempfile.TemporaryDirectory (write_world, run_worlds), removed with it; the gate's own report goes through write_report / write_record",
+    },
     'mc_f77_breadth_schedule.py': {
         'json.dump({"as_of": d, "never_fall": "HOLDS"}, fh)':
             'a breadth record planted in the mkdtemp estate (_estate, or a runner handed that estate)',
