@@ -650,7 +650,7 @@ CLUSTERS = (
                   "judged trial carries no fingerprint of the bytes it was "
                   "scored on, while `market_data.get_daily` re-fetches "
                   "back-adjusted closes that restate on every dividend",
-        rows=("120",),
+        rows=("120", "292"),
         files=("adaptive_apex/data_vendors/market_data.py",),
         tier=2,
         note="MEASURED at logging: 25 of 62 US series fetched on two days "

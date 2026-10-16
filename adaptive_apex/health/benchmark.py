@@ -733,6 +733,10 @@ FAULT_CLASS: Dict[str, str] = {
     # the fence's coordination mode refused CPython's bytecode temp write
     # (CL-290, fixed in the F22 third fold)
     "CL-290": "K05",
+    # the data layer and the loop were two owners of 'which file was read'
+    # that could disagree (a faked get_bars against a re-derived live path);
+    # FIXED by making the data layer the one owner
+    "CL-292": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -740,7 +740,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: CL-288, CL-289 and CL-290 rows; HEAD's dispositions plus "233", "234",
 #: "236", "244", "288", "290"): 286 active CL issuances, 44 without a
 #: disposition. CL-289 is OPEN by design (its own repair).
-UNFOLDED_CL_BASELINE = 44   # LOWERED 2026-10-16 by the F22 third fold (CL-233, -234, -236, -244, CL-288 and CL-290 folded; CL-288..290 logged by it, CL-289 OPEN), measured
+#: ~~UNFOLDED_CL_BASELINE = 44~~   # LOWERED 2026-10-16 by the F22 third fold (CL-233, -234, -236, -244, CL-288 and CL-290 folded; CL-288..290 logged by it, CL-289 OPEN), measured
+UNFOLDED_CL_BASELINE = 49   # MEASURED 2026-10-16 by the F29 follow-up (prod-2f; CL-292 logged and FIXED in one act, +1 -1) on HEAD-plus-mine in a throwaway worktree against the live vault
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1453,6 +1454,7 @@ FOLDED_CL_IDS = frozenset({
     "273",    # L58 CR-DATA-ACTS — the seam reading's thin-session breakdown: RULED A, a stated LIMIT (addendum 737)
     "274",    # L58 CR-DATA-ACTS — F70's S6 accepts a fail-closed refusal between 1x and 2x its line (F70 close, FIXED)
     "120",    # L68 CR-RESTATED-CACHES - every cache sidecar and judged row names the bytes it stood on; the vintage ledger locates a restatement by year (F29, addendum 761)
+    "292",    # L68 CR-RESTATED-CACHES - the source identity is asked of the data layer, never re-derived beside the live cache (F29 follow-up, FIXED, 8020622)
     "216",    # L61 CR-COST-NOTIONAL-BASIS — a measured block says where its figure is true, reads the row's map, declares a touch figure a lower bound; the carry starts from the figure's size (F10)
     "217",    # L61 CR-COST-NOTIONAL-BASIS — the measurement grid contains the coverage grid and both decision notionals, checked (F10)
     "222",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — an edge backtest prices with the run's own known_by; a point-in-time run counts its refuted bars (F10, addendum 753)
