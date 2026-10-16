@@ -751,7 +751,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: committed state's own figure.
 #: ~~UNFOLDED_CL_BASELINE = 47~~   # LOWERED 2026-10-16 by CL-289's repair (F22 third fold, cf3a9a7), measured
 #: ~~UNFOLDED_CL_BASELINE = 48~~   # RAISED 2026-10-16 (+1: CL-295 logged OPEN through the door, cluster F87; addendum 769), MEASURED with build_index() and this file's own filter on repo HEAD 02690b6 and vault HEAD plus exactly the CL-295 row: 47 before, 48 after; the peers' uncommitted door rows on the vault working copy are not counted
-UNFOLDED_CL_BASELINE = 52   # MEASURED 2026-10-16 by the F70 close (prod-8a; CL-285 folded -1, CL-297 logged OPEN +1 by the same fold; HEAD's 48 already carries prod-e0's CL-295; +1 each for CL-298, CL-299, CL-300 and CL-301, peers' door rows on the vault working copy not yet disposed) on HEAD-plus-mine (ec7346f + these lines) in a throwaway worktree against the live vault working copy
+#: ~~UNFOLDED_CL_BASELINE = 52~~   # MEASURED 2026-10-16 by the F70 close (prod-8a; CL-285 folded -1, CL-297 logged OPEN +1 by the same fold; HEAD's 48 already carries prod-e0's CL-295; +1 each for CL-298, CL-299, CL-300 and CL-301, peers' door rows on the vault working copy not yet disposed) on HEAD-plus-mine (ec7346f + these lines) in a throwaway worktree against the live vault working copy
+UNFOLDED_CL_BASELINE = 53   # RAISED 2026-10-16 (+1: CL-302 logged OPEN through the door by the F70 close, prod-8a; cluster F21) MEASURED on HEAD-plus-mine (0e89ce2 + these lines) in a throwaway worktree against the live vault working copy
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.

@@ -755,6 +755,10 @@ FAULT_CLASS: Dict[str, str] = {
     # a stale EMA served from an id-keyed cache; plant: two same-length lists
     # in turn, the second read through the first's cache entry
     "CL-297": "K04",
+    # a from-worktree shared file committed with a peer's placeholder text
+    # appended between dry run and commit; plant: append a block carrying {N}
+    # to CLAUDE.md after the dry run
+    "CL-302": "K10",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
