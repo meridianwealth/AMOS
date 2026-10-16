@@ -1062,6 +1062,15 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-2f's F29 register apply script (2026-10-16): its one site writes a
+    # temp copy of the VAULT register beside the register, under the vault
+    # path, and durable_replace lands it there; the script's text names the
+    # artifacts folder only because the L68 row it writes cites the gate's
+    # record by path, so the census reads it as artifacts-bound
+    'tools/fold_pending/F29_apply_fold.py': {
+        'tmp.write_bytes(nl.join(lines).encode("utf-8"))':
+            "the vault register's temp copy (REG.with_suffix), under ~/Documents/AMOS-vault, landed by durable_replace; no record under artifacts/ is written",
+    },
     # prod-8a's CL-259 gate (F13, 2026-10-16): every site is write_world's, inside
     # run_worlds' tempfile.TemporaryDirectory; declared after the census named it
     'mc_cl259_adjusted_source.py': {
