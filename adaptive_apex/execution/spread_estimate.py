@@ -605,6 +605,54 @@ def roll_spread_bps_identified(closes: Sequence[float], *,
     return ident.spread_bps, ident.n_products
 
 
+#: `F12` (2026-10-16, addendum 767's registration act): the one-sided level
+#: the registry's thin rule charges at — `cell_cost.ROLL_UPPER_Z`, 99%, chosen
+#: a priori there (addendum 757) and READ here so the two cannot drift.
+ROLL_UPPER_BOUND_Z = 2.326
+
+
+@dataclass(frozen=True)
+class RollUpperBound:
+    """A one-sided upper confidence bound on Roll's spread, on EVERY verdict.
+
+    `cell_cost.derive_us_equity` charges an IDENTIFIED estimate at
+    point + z x se (the delta method, addendum 757). That bound does not exist
+    where the estimate is UNIDENTIFIED, because there is no point — and that is
+    exactly the state SPY.US and XAUUSD.FOREX are in (F12): the bounce sits
+    below the estimator's resolution at 15 minutes, so gamma1 is within noise
+    of zero. The bound that exists on every verdict is taken on the GAMMA
+    scale: the largest spread whose gamma1 the data do not reject at the
+    one-sided level, S_hi = 2 sqrt(max(0, z x se - gamma1)). On an identified
+    estimate it agrees with the delta-method bound to within the delta method's
+    own linearisation (EURUSD, F12: 1.830 against 1.897 bps).
+
+    **What it is NOT: a point.** A registry row that carries it says so in its
+    basis, and the registry's `unmeasured_uncertainty` names `spread_cost`.
+    """
+    bound_bps: float
+    z: float
+    identification: RollIdentification
+
+    @property
+    def verdict(self) -> str:
+        return self.identification.verdict
+
+
+def roll_upper_bound_bps(closes: Sequence[float], *,
+                         z: float = ROLL_UPPER_BOUND_Z) -> RollUpperBound:
+    """The one-sided upper bound above, from the same test `roll_identification`
+    runs; raises `SpreadEstimateMisuse` on a non-positive `z` or on inputs the
+    identification itself refuses. A zero `se` (the collapsed test) yields the
+    raw estimate's own bound, 2 sqrt(max(0, -gamma1)), and the identification
+    carried beside it says the test collapsed."""
+    if z <= 0:
+        raise SpreadEstimateMisuse("z must be positive: a one-sided bound at or "
+                                   "below the point is not an upper bound")
+    ident = roll_identification(closes)
+    hi = 2.0 * math.sqrt(max(0.0, z * ident.se - ident.gamma1))
+    return RollUpperBound(bound_bps=1e4 * hi, z=z, identification=ident)
+
+
 # --------------------------------------------------------------------------
 # `F81` / `CL-281` (2026-10-16): the quote-record reader
 # --------------------------------------------------------------------------

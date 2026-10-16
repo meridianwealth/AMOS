@@ -236,7 +236,10 @@ def test_every_other_schedule_is_still_unresolved():
     # research/R-F81-us-equity-spread-point.md): the liquid one-tick POINT was
     # a floor frozen at one day's price; v2 is a quote-measured point with a
     # LIVE tick floor, a CORRECTION. v1 CLOSES 2026-10-16 and is retained.
-    assert len(reg.schedules) == 18
+    # Twenty-one as of 2026-10-16: SPY.US, EURUSD.FOREX, XAUUSD.FOREX v1
+    # (F12, addendum 767) - interim, UNMEASURED; no subscription supplies a
+    # band for any of them, so all three join the unresolved set below.
+    assert len(reg.schedules) == 21
     assert sorted(resolved) == ["BTC-USD@2", "XRP-USD@1"], resolved
     # 13 -> 14 on 2026-10-05: ISUS v3 (G37, addendum 573) is registered
     # and its spread is still the UNVERIFIED 20bps placeholder, so it joins
@@ -246,7 +249,11 @@ def test_every_other_schedule_is_still_unresolved():
     # is measured from quotes and their band is one day's p90 - min, but
     # slippage and impact on the US rows are still 0.0 and unmeasured, so both
     # join the unresolved set exactly as v1 did.
-    assert len(unresolved) == 16
+    # 16 -> 19 on 2026-10-16: SPY.US, EURUSD.FOREX and XAUUSD.FOREX v1 (F12).
+    # SPY and XAUUSD carry a BOUND for a point and name spread_cost unmeasured;
+    # EURUSD's spread is Roll-15m identified with a measured band, and its
+    # slippage and impact are still 0.0 and unmeasured - no fx depth feed.
+    assert len(unresolved) == 19
     assert "MXNZAR.FOREX@2" in unresolved, (
         "G16 measured its spread, not its band")
     assert "CHFZAR.FOREX@2" in unresolved, (

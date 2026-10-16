@@ -47,8 +47,17 @@ from adaptive_apex.execution.cost_registry import build_default_registry  # noqa
 from adaptive_apex.prospecting import cost_coverage as cc                # noqa: E402
 
 AS_OF = dt.date(2026, 9, 26)
+#: The rows a world may draw as REGISTERED are the schedules that COVER `AS_OF`,
+#: not every schedule the registry has ever held. *Dated 2026-10-16 (F12,
+#: addendum 772):* SPY.US, EURUSD.FOREX and XAUUSD.FOREX were registered that
+#: day effective that day; drawn undated, SPY's per-share row was labelled
+#: NEEDS_SHARE_PRICE while the registry correctly answered `CostScheduleAbsent`
+#: for 2026-09-26, and I3 went RED on a true answer. The label was wrong, not
+#: the mechanism; the invariants I1–I5 are unchanged.
 REGISTERED = [(s.instrument_id, s.venue, s.needs_share_price)
-              for s in build_default_registry().schedules]
+              for s in build_default_registry().schedules
+              if s.effective_from <= AS_OF
+              and (s.effective_to is None or AS_OF < s.effective_to)]
 
 
 def world(rng: random.Random) -> dict:

@@ -113,6 +113,14 @@ CLUSTERS = (
              "turning them on does not silently re-judge the existing book.",
     ),
     Cluster(
+        key="F90-METAL-CLASS-BY-SUFFIX",
+        mechanism="`testing/asset_access.py` `class_from_suffix` — the vendor spelling `.FOREX` is read as the asset class, so the universe's spot metals are priced and screened as currencies wherever no schedule overrides the parse",
+        rows=("301",),
+        files=("adaptive_apex/testing/asset_access.py", "config/instrument_universe.yaml"),
+        tier=3,
+        note="found by F12 registering XAUUSD.FOREX with asset_class commodity; the other three metals are the open part",
+    ),
+    Cluster(
         key="F02-GATES-THAT-CANNOT-FAIL",
         mechanism="`research/robustness_gate.py` + `drawdown_limit.py` — "
                   "doors whose own record shows they have never come out the "
@@ -1095,7 +1103,7 @@ CLUSTERS = (
     Cluster(
         key="F82-NON-US-EQUITY-COST",
         mechanism="no published commission schedule is registered for any non-US equity venue, so creation cannot floor or derive a non-US equity's cost",
-        rows=("282",),
+        rows=("282", "300"),
         files=("adaptive_apex/research/cell_cost.py", "adaptive_apex/execution/cost_registry.py"),
         tier=3,
         note="Each exchange's IBKR tier is a primary-sourced, dated read (the fx and US builders are the precedent); whether the account may trade a venue at all is asset_access's question first. Start with the exchanges the universe holds most of: HK, TO, TSE. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10's US derivation is done; this needs NEW venue schedules (a registry cost act per exchange), not a change to creation's cost route; F81-US-EQUITY-SPREAD-POINT: F81 corrects an EXISTING US schedule's spread point; this needs schedules that do not exist for non-US venues, starting with their commissions.",

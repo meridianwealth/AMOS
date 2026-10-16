@@ -1191,7 +1191,7 @@ ledger addendum 770):* one pointer, per this file's rules.
 
 *Dated addition, 2026-10-16 (append, not a table edit — the Cost section's
 schedule table is now eight rows short, counting the four US equities, XRP and
-these three; ledger addendum {N}, option (D) of addendum 767):*
+these three; ledger addendum ~~{N}~~ 772 *(the placeholder travelled unfilled in a peer's commit b1aa9a2 before this build's addendum existed; struck 2026-10-16, same day)*, option (D) of addendum 767):*
 `build_default_registry()` additionally carries **SPY.US / ibkr, EURUSD.FOREX /
 ibkr and XAUUSD.FOREX / ibkr, each version 1, effective 2026-10-16 → open**,
 registered so the five fitting arms (CL-45 / CL-51) could be re-run at

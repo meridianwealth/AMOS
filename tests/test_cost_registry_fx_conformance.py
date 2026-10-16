@@ -94,7 +94,7 @@ def test_paper_class_cost_is_the_widest_registered_cross():
     reg = build_default_registry()
     open_sides = [(s.spread_bps + s.commission_bps, s.instrument_id)
                   for s in reg.schedules
-                  if "FOREX" in s.instrument_id and s.effective_to is None]
+                  if s.asset_class == "fx" and s.effective_to is None]
     assert open_sides, "no open fx cross: the class figure has no source"
     assert SIDE_COST_BY_CLASS["fx"] == pytest.approx(max(open_sides)[0] / 1e4)
     assert widest_open_fx_side_cost_bps() == pytest.approx(max(open_sides)[0])
@@ -366,7 +366,7 @@ def test_the_class_wide_paper_figure_HAS_now_followed():
     reg = build_default_registry()
     widest = max((s.spread_bps + s.commission_bps)
                  for s in reg.schedules
-                 if "FOREX" in s.instrument_id and s.effective_to is None)
+                 if s.asset_class == "fx" and s.effective_to is None)
     assert SIDE_COST_BY_CLASS["fx"] == pytest.approx(widest / 1e4)
     # the three crosses whose re-registration was the stated precondition
     v2s = {s.instrument_id for s in reg.schedules

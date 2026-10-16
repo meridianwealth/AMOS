@@ -80,8 +80,13 @@ def test_the_floor_is_the_rule_612_increment_and_is_a_schedule_field_not_a_globa
     assert cr.US_TICK_USD == 0.01
     reg = cr.build_default_registry()
     floored = [s for s in reg.schedules if s.spread_floor_tick_usd]
-    assert sorted(s.instrument_id for s in floored) == ["AMD.US", "CHRW.US"]
-    assert all(s.spread_floor_tick_usd == cr.US_TICK_USD and s.version == "2" for s in floored)
+    # F12 (2026-10-16): SPY.US v1 carries the same live floor from its first
+    # version — the registry's path as addendum 765 has it (no quote record:
+    # the thin rule's bound, the tick floor beneath). Still a schedule field.
+    assert sorted(s.instrument_id for s in floored) == ["AMD.US", "CHRW.US", "SPY.US"]
+    assert all(s.spread_floor_tick_usd == cr.US_TICK_USD for s in floored)
+    assert {(s.instrument_id, s.version) for s in floored} == {
+        ("AMD.US", "2"), ("CHRW.US", "2"), ("SPY.US", "1")}
 
 
 # ------------------------------------------------------------- the correction
@@ -108,7 +113,9 @@ def test_both_steps_are_classified_corrections_and_restated_on_the_day_the_regis
         assert v.kind == cr.CORRECTION and v.restated_on == CORR_DAY
         assert "floor" in v.provenance.lower() or "tick" in v.provenance.lower()
     reg = cr.build_default_registry()
-    assert len(reg.schedules) == 18 and len(reg.corrections) == 6
+    # 18 -> 21 on 2026-10-16 (F12: SPY.US, EURUSD.FOREX, XAUUSD.FOREX v1, three
+    # first versions); the corrections set is unchanged at six.
+    assert len(reg.schedules) == 21 and len(reg.corrections) == 6
     restated = [s for s in reg.corrections if s.instrument_id in ("AMD.US", "CHRW.US")]
     assert len(restated) == 2
     for s in restated:

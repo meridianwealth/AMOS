@@ -1,0 +1,5222 @@
+{
+ "fee-floor-sensitivity": {
+  "cost": {
+   "AMD": 0.00107055,
+   "BTC": 0.016,
+   "EURUSD": 0.0004,
+   "SPY": 0.00025655000000000003,
+   "XAUUSD": 0.0004
+  },
+  "four_of_five_orderings": {
+   "without AMD": [
+    "pooled",
+    "shrunk",
+    "ensemble",
+    "fitted",
+    "static"
+   ],
+   "without BTC": [
+    "ensemble",
+    "fitted",
+    "pooled",
+    "static",
+    "shrunk"
+   ],
+   "without EURUSD": [
+    "ensemble",
+    "pooled",
+    "shrunk",
+    "fitted",
+    "static"
+   ],
+   "without SPY": [
+    "shrunk",
+    "pooled",
+    "fitted",
+    "ensemble",
+    "static"
+   ],
+   "without XAUUSD": [
+    "shrunk",
+    "pooled",
+    "fitted",
+    "ensemble",
+    "static"
+   ]
+  },
+  "instruments": [
+   "AMD",
+   "BTC",
+   "EURUSD",
+   "SPY",
+   "XAUUSD"
+  ],
+  "skipped": [],
+  "table": {
+   "boundary_conflicts": [],
+   "boundary_dates": {
+    "aux_extreme|AMD": "2017-09-25",
+    "aux_extreme|BTC": "2022-10-23",
+    "aux_extreme|EURUSD": "2018-02-23",
+    "aux_extreme|SPY": "2018-08-07",
+    "aux_extreme|XAUUSD": "2018-11-09",
+    "aux_trend|AMD": "2017-09-25",
+    "aux_trend|BTC": "2022-10-23",
+    "aux_trend|EURUSD": "2018-02-23",
+    "aux_trend|SPY": "2018-08-07",
+    "aux_trend|XAUUSD": "2018-11-09",
+    "bollinger_squeeze|AMD": "2017-09-25",
+    "bollinger_squeeze|BTC": "2022-10-23",
+    "bollinger_squeeze|EURUSD": "2018-02-23",
+    "bollinger_squeeze|SPY": "2018-08-07",
+    "bollinger_squeeze|XAUUSD": "2018-11-09",
+    "breakout|AMD": "2017-09-25",
+    "breakout|BTC": "2022-10-23",
+    "breakout|EURUSD": "2018-02-23",
+    "breakout|SPY": "2018-08-07",
+    "breakout|XAUUSD": "2018-11-09",
+    "dead_cat|AMD": "2017-09-25",
+    "dead_cat|BTC": "2022-10-23",
+    "dead_cat|EURUSD": "2018-02-23",
+    "dead_cat|SPY": "2018-08-07",
+    "dead_cat|XAUUSD": "2018-11-09",
+    "divergence|AMD": "2017-09-25",
+    "divergence|BTC": "2022-10-23",
+    "divergence|EURUSD": "2018-02-23",
+    "divergence|SPY": "2018-08-07",
+    "divergence|XAUUSD": "2018-11-09",
+    "hull_ma|AMD": "2017-09-25",
+    "hull_ma|BTC": "2022-10-23",
+    "hull_ma|EURUSD": "2018-02-23",
+    "hull_ma|SPY": "2018-08-07",
+    "hull_ma|XAUUSD": "2018-11-09",
+    "lead_lag|AMD": "2017-09-25",
+    "lead_lag|BTC": "2022-10-23",
+    "lead_lag|EURUSD": "2018-02-23",
+    "lead_lag|SPY": "2018-08-07",
+    "lead_lag|XAUUSD": "2018-11-09",
+    "log_corridor|AMD": "2017-09-25",
+    "log_corridor|BTC": "2022-10-23",
+    "log_corridor|EURUSD": "2018-02-23",
+    "log_corridor|SPY": "2018-08-07",
+    "log_corridor|XAUUSD": "2018-11-09",
+    "low_vol_rank|AMD": "2017-09-25",
+    "low_vol_rank|BTC": "2022-10-23",
+    "low_vol_rank|EURUSD": "2018-02-23",
+    "low_vol_rank|SPY": "2018-08-07",
+    "low_vol_rank|XAUUSD": "2018-11-09",
+    "ma_crossover|AMD": "2017-09-25",
+    "ma_crossover|BTC": "2022-10-23",
+    "ma_crossover|EURUSD": "2018-02-23",
+    "ma_crossover|SPY": "2018-08-07",
+    "ma_crossover|XAUUSD": "2018-11-09",
+    "ma_cross|AMD": "2017-09-25",
+    "ma_cross|BTC": "2022-10-23",
+    "ma_cross|EURUSD": "2018-02-23",
+    "ma_cross|SPY": "2018-08-07",
+    "ma_cross|XAUUSD": "2018-11-09",
+    "macd|AMD": "2017-09-25",
+    "macd|BTC": "2022-10-23",
+    "macd|EURUSD": "2018-02-23",
+    "macd|SPY": "2018-08-07",
+    "macd|XAUUSD": "2018-11-09",
+    "martingale_dca|AMD": "2017-09-25",
+    "martingale_dca|BTC": "2022-10-23",
+    "martingale_dca|EURUSD": "2018-02-23",
+    "martingale_dca|SPY": "2018-08-07",
+    "martingale_dca|XAUUSD": "2018-11-09",
+    "rsi_reversion|AMD": "2017-09-25",
+    "rsi_reversion|BTC": "2022-10-23",
+    "rsi_reversion|EURUSD": "2018-02-23",
+    "rsi_reversion|SPY": "2018-08-07",
+    "rsi_reversion|XAUUSD": "2018-11-09",
+    "seasonality|AMD": "2017-09-25",
+    "seasonality|BTC": "2022-10-23",
+    "seasonality|EURUSD": "2018-02-23",
+    "seasonality|SPY": "2018-08-07",
+    "seasonality|XAUUSD": "2018-11-09",
+    "stoch_rsi|AMD": "2017-09-25",
+    "stoch_rsi|BTC": "2022-10-23",
+    "stoch_rsi|EURUSD": "2018-02-23",
+    "stoch_rsi|SPY": "2018-08-07",
+    "stoch_rsi|XAUUSD": "2018-11-09",
+    "stretch_reversion|AMD": "2017-09-25",
+    "stretch_reversion|BTC": "2022-10-23",
+    "stretch_reversion|EURUSD": "2018-02-23",
+    "stretch_reversion|SPY": "2018-08-07",
+    "stretch_reversion|XAUUSD": "2018-11-09",
+    "ts_momentum|AMD": "2017-09-25",
+    "ts_momentum|BTC": "2022-10-23",
+    "ts_momentum|EURUSD": "2018-02-23",
+    "ts_momentum|SPY": "2018-08-07",
+    "ts_momentum|XAUUSD": "2018-11-09",
+    "vcp|AMD": "2017-09-25",
+    "vcp|BTC": "2022-10-23",
+    "vcp|EURUSD": "2018-02-23",
+    "vcp|SPY": "2018-08-07",
+    "vcp|XAUUSD": "2018-11-09",
+    "volume_spike|AMD": "2017-09-25",
+    "volume_spike|BTC": "2022-10-23",
+    "volume_spike|EURUSD": "2018-02-23",
+    "volume_spike|SPY": "2018-08-07",
+    "volume_spike|XAUUSD": "2018-11-09",
+    "vrp_timing|AMD": "2017-09-25",
+    "vrp_timing|BTC": "2022-10-23",
+    "vrp_timing|EURUSD": "2018-02-23",
+    "vrp_timing|SPY": "2018-08-07",
+    "vrp_timing|XAUUSD": "2018-11-09"
+   },
+   "cost": {
+    "AMD": 0.00107055,
+    "BTC": 0.016,
+    "EURUSD": 0.0004,
+    "SPY": 0.00025655000000000003,
+    "XAUUSD": 0.0004
+   },
+   "fraction": 0.25,
+   "pooled_choice": {
+    "aux_extreme": "look756-pct0.98-seriestrin",
+    "aux_trend": "N252-serieshash-rate",
+    "bollinger_squeeze": "N50-k2.0-pct0.2",
+    "breakout": "M10-N40",
+    "dead_cat": "N40-bounce0.5-drop0.1",
+    "divergence": "N40-vol_window21",
+    "hull_ma": "N49",
+    "lead_lag": "N5-leaderBTC-USD-threshold0.05",
+    "log_corridor": "N252-k1.5",
+    "low_vol_rank": "N252-q0.2-ticker",
+    "ma_cross": "N200",
+    "ma_crossover": "fast10-modesma-slow30",
+    "macd": "fast12-signal5-slow26",
+    "martingale_dca": "look63-step0.1-take0.1",
+    "rsi_reversion": "lower30-n7-upper70",
+    "seasonality": "d5",
+    "stoch_rsi": "lower0.1-n14-upper0.9",
+    "stretch_reversion": "N20-k2.5",
+    "ts_momentum": "N126",
+    "vcp": "N20-contractions2",
+    "volume_spike": "hold10-look63-mult3.0-tickerSPY",
+    "vrp_timing": "hold63-look504"
+   },
+   "refused": [],
+   "scores": [
+    {
+     "arm": "static",
+     "chosen_key": "look756-pct0.95-seriestrin",
+     "dev": -0.21504,
+     "family": "aux_extreme",
+     "holdout": 0.19369,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "look756-pct0.98-seriestrin",
+     "dev": 0.09828,
+     "family": "aux_extreme",
+     "holdout": -0.02552,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "look756-pct0.98-seriestrin",
+     "dev": 0.09828,
+     "family": "aux_extreme",
+     "holdout": -0.02552,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "look756-pct0.98-seriestrin",
+     "dev": 0.09828,
+     "family": "aux_extreme",
+     "holdout": -0.02552,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": -0.19156,
+     "family": "aux_extreme",
+     "holdout": -0.03337,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N126-serieshash-rate",
+     "dev": 0.02839,
+     "family": "aux_trend",
+     "holdout": 0.24794,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N63-serieshash-rate",
+     "dev": 0.05216,
+     "family": "aux_trend",
+     "holdout": 0.39923,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N252-serieshash-rate",
+     "dev": 0.03644,
+     "family": "aux_trend",
+     "holdout": 0.60214,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N252-serieshash-rate",
+     "dev": 0.03644,
+     "family": "aux_trend",
+     "holdout": 0.60214,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<3 members>",
+     "dev": 0.03958,
+     "family": "aux_trend",
+     "holdout": 0.44024,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-k2.0-pct0.2",
+     "dev": 0.19378,
+     "family": "bollinger_squeeze",
+     "holdout": 0.64475,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N20-k2.0-pct0.1",
+     "dev": 0.22849,
+     "family": "bollinger_squeeze",
+     "holdout": 0.57205,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N50-k2.0-pct0.2",
+     "dev": 0.16991,
+     "family": "bollinger_squeeze",
+     "holdout": 0.49109,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N50-k2.0-pct0.2",
+     "dev": 0.16991,
+     "family": "bollinger_squeeze",
+     "holdout": 0.49109,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<8 members>",
+     "dev": 0.11508,
+     "family": "bollinger_squeeze",
+     "holdout": 0.52477,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "M10-N20",
+     "dev": 0.44739,
+     "family": "breakout",
+     "holdout": 0.87933,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "M10-N40",
+     "dev": 0.61919,
+     "family": "breakout",
+     "holdout": 0.79533,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "M10-N40",
+     "dev": 0.61919,
+     "family": "breakout",
+     "holdout": 0.79533,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "M10-N40",
+     "dev": 0.61919,
+     "family": "breakout",
+     "holdout": 0.79533,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<11 members>",
+     "dev": 0.47876,
+     "family": "breakout",
+     "holdout": 0.84201,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-bounce0.5-drop0.15",
+     "dev": 0.28575,
+     "family": "dead_cat",
+     "holdout": 0.02979,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N20-bounce0.5-drop0.1",
+     "dev": 0.5562,
+     "family": "dead_cat",
+     "holdout": 0.68135,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N40-bounce0.5-drop0.1",
+     "dev": 0.33526,
+     "family": "dead_cat",
+     "holdout": 0.76799,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N20-bounce0.5-drop0.1",
+     "dev": 0.5562,
+     "family": "dead_cat",
+     "holdout": 0.68135,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.4279,
+     "family": "dead_cat",
+     "holdout": 0.60664,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-vol_window21",
+     "dev": -0.12674,
+     "family": "divergence",
+     "holdout": 0.25213,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N20-vol_window10",
+     "dev": -0.04932,
+     "family": "divergence",
+     "holdout": 0.13777,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N40-vol_window21",
+     "dev": -0.22489,
+     "family": "divergence",
+     "holdout": 0.48821,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N20-vol_window10",
+     "dev": -0.04932,
+     "family": "divergence",
+     "holdout": 0.13777,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": -0.18472,
+     "family": "divergence",
+     "holdout": 0.35885,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20",
+     "dev": 0.14383,
+     "family": "hull_ma",
+     "holdout": 0.45597,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N49",
+     "dev": 0.30928,
+     "family": "hull_ma",
+     "holdout": 0.82221,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N49",
+     "dev": 0.30928,
+     "family": "hull_ma",
+     "holdout": 0.82221,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N49",
+     "dev": 0.30928,
+     "family": "hull_ma",
+     "holdout": 0.82221,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.24612,
+     "family": "hull_ma",
+     "holdout": 0.5108,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N10-leaderBTC-USD-threshold0.05",
+     "dev": 0.15878,
+     "family": "lead_lag",
+     "holdout": 0.85096,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N5-leaderBTC-USD-threshold0.05",
+     "dev": 0.19371,
+     "family": "lead_lag",
+     "holdout": 0.64585,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N5-leaderBTC-USD-threshold0.05",
+     "dev": 0.19371,
+     "family": "lead_lag",
+     "holdout": 0.64585,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N5-leaderBTC-USD-threshold0.05",
+     "dev": 0.19371,
+     "family": "lead_lag",
+     "holdout": 0.64585,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": 0.09148,
+     "family": "lead_lag",
+     "holdout": 0.96012,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N504-k2.0",
+     "dev": -0.01791,
+     "family": "log_corridor",
+     "holdout": 0.43411,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N252-k1.5",
+     "dev": -0.01542,
+     "family": "log_corridor",
+     "holdout": 0.62129,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N252-k1.5",
+     "dev": -0.01542,
+     "family": "log_corridor",
+     "holdout": 0.62129,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N252-k1.5",
+     "dev": -0.01542,
+     "family": "log_corridor",
+     "holdout": 0.62129,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": -0.1355,
+     "family": "log_corridor",
+     "holdout": 0.77347,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<2 members>",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N200",
+     "dev": 0.32812,
+     "family": "ma_cross",
+     "holdout": 0.57792,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N50",
+     "dev": 0.55616,
+     "family": "ma_cross",
+     "holdout": 0.62539,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N200",
+     "dev": 0.32812,
+     "family": "ma_cross",
+     "holdout": 0.57792,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N50",
+     "dev": 0.55616,
+     "family": "ma_cross",
+     "holdout": 0.62539,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<5 members>",
+     "dev": 0.40146,
+     "family": "ma_cross",
+     "holdout": 0.64391,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "fast50-modesma-slow200",
+     "dev": 0.10232,
+     "family": "ma_crossover",
+     "holdout": 0.70551,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "fast10-modeema-slow30",
+     "dev": 0.50392,
+     "family": "ma_crossover",
+     "holdout": 0.69299,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "fast10-modesma-slow30",
+     "dev": 0.45117,
+     "family": "ma_crossover",
+     "holdout": 0.8621,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "fast10-modeema-slow30",
+     "dev": 0.50392,
+     "family": "ma_crossover",
+     "holdout": 0.69299,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<8 members>",
+     "dev": 0.365,
+     "family": "ma_crossover",
+     "holdout": 0.78049,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "fast12-signal9-slow26",
+     "dev": 0.00325,
+     "family": "macd",
+     "holdout": 0.88544,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "fast5-signal9-slow35",
+     "dev": 0.15588,
+     "family": "macd",
+     "holdout": 0.61783,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "fast12-signal5-slow26",
+     "dev": 0.10481,
+     "family": "macd",
+     "holdout": 0.57481,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "fast5-signal9-slow35",
+     "dev": 0.15588,
+     "family": "macd",
+     "holdout": 0.61783,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.08926,
+     "family": "macd",
+     "holdout": 0.63289,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "look63-step0.05-take0.1",
+     "dev": -0.24393,
+     "family": "martingale_dca",
+     "holdout": 0.63382,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "look63-step0.1-take0.05",
+     "dev": -0.23921,
+     "family": "martingale_dca",
+     "holdout": 0.70624,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "look63-step0.1-take0.1",
+     "dev": -0.24393,
+     "family": "martingale_dca",
+     "holdout": 0.63382,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "look63-step0.1-take0.1",
+     "dev": -0.24393,
+     "family": "martingale_dca",
+     "holdout": 0.63382,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": -0.26639,
+     "family": "martingale_dca",
+     "holdout": 0.75439,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "lower30-n14-upper70",
+     "dev": -0.18549,
+     "family": "rsi_reversion",
+     "holdout": 0.40566,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "lower20-n21-upper80",
+     "dev": 0.12322,
+     "family": "rsi_reversion",
+     "holdout": -0.01248,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "lower30-n7-upper70",
+     "dev": -0.07425,
+     "family": "rsi_reversion",
+     "holdout": 0.11486,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "lower20-n21-upper80",
+     "dev": 0.12322,
+     "family": "rsi_reversion",
+     "holdout": -0.01248,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<9 members>",
+     "dev": -0.16164,
+     "family": "rsi_reversion",
+     "holdout": 0.32569,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "d3",
+     "dev": 0.04533,
+     "family": "seasonality",
+     "holdout": 0.08669,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "d3",
+     "dev": 0.04533,
+     "family": "seasonality",
+     "holdout": 0.08669,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "d5",
+     "dev": -0.00857,
+     "family": "seasonality",
+     "holdout": 0.37006,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "d5",
+     "dev": -0.00857,
+     "family": "seasonality",
+     "holdout": 0.37006,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<3 members>",
+     "dev": 0.01414,
+     "family": "seasonality",
+     "holdout": 0.26626,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "lower0.2-n14-upper0.8",
+     "dev": 0.18491,
+     "family": "stoch_rsi",
+     "holdout": 0.28625,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "lower0.1-n14-upper0.9",
+     "dev": 0.24577,
+     "family": "stoch_rsi",
+     "holdout": 0.44727,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "lower0.1-n14-upper0.9",
+     "dev": 0.24577,
+     "family": "stoch_rsi",
+     "holdout": 0.44727,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "lower0.1-n14-upper0.9",
+     "dev": 0.24577,
+     "family": "stoch_rsi",
+     "holdout": 0.44727,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.10252,
+     "family": "stoch_rsi",
+     "holdout": 0.41439,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-k2.0",
+     "dev": -0.2085,
+     "family": "stretch_reversion",
+     "holdout": 0.42945,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N100-k2.5",
+     "dev": 0.2027,
+     "family": "stretch_reversion",
+     "holdout": 0.56583,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N20-k2.5",
+     "dev": -0.0862,
+     "family": "stretch_reversion",
+     "holdout": 0.33598,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N100-k2.5",
+     "dev": 0.2027,
+     "family": "stretch_reversion",
+     "holdout": 0.56583,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<9 members>",
+     "dev": -0.23384,
+     "family": "stretch_reversion",
+     "holdout": 0.47037,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N252",
+     "dev": 0.0339,
+     "family": "ts_momentum",
+     "holdout": 0.63056,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N63",
+     "dev": 0.31754,
+     "family": "ts_momentum",
+     "holdout": 0.5503,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N126",
+     "dev": 0.17681,
+     "family": "ts_momentum",
+     "holdout": 0.6414,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N63",
+     "dev": 0.31754,
+     "family": "ts_momentum",
+     "holdout": 0.5503,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.1643,
+     "family": "ts_momentum",
+     "holdout": 0.66289,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-contractions3",
+     "dev": -0.05706,
+     "family": "vcp",
+     "holdout": -0.04383,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N20-contractions2",
+     "dev": 0.1018,
+     "family": "vcp",
+     "holdout": 0.36488,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N20-contractions2",
+     "dev": 0.1018,
+     "family": "vcp",
+     "holdout": 0.36488,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N20-contractions2",
+     "dev": 0.1018,
+     "family": "vcp",
+     "holdout": 0.36488,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.09032,
+     "family": "vcp",
+     "holdout": 0.28067,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": -0.05909,
+     "family": "volume_spike",
+     "holdout": -0.28342,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "hold5-look63-mult3.0-tickerSPY",
+     "dev": 0.02996,
+     "family": "volume_spike",
+     "holdout": -0.097,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": -0.05909,
+     "family": "volume_spike",
+     "holdout": -0.28342,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": -0.05909,
+     "family": "volume_spike",
+     "holdout": -0.28342,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": -0.22138,
+     "family": "volume_spike",
+     "holdout": 0.03498,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "hold63-look252",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "hold63-look504",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "hold63-look504",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "hold63-look504",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "AMD",
+     "n_holdout": 2246
+    },
+    {
+     "arm": "static",
+     "chosen_key": "look756-pct0.95-seriestrin",
+     "dev": -0.12519,
+     "family": "aux_extreme",
+     "holdout": -0.54582,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "look252-pct0.95-seriestrin",
+     "dev": 0.09735,
+     "family": "aux_extreme",
+     "holdout": -0.50607,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "look756-pct0.98-seriestrin",
+     "dev": -0.10719,
+     "family": "aux_extreme",
+     "holdout": -0.50607,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "look252-pct0.95-seriestrin",
+     "dev": 0.09735,
+     "family": "aux_extreme",
+     "holdout": -0.50607,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": -0.12142,
+     "family": "aux_extreme",
+     "holdout": -0.50136,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N126-serieshash-rate",
+     "dev": 0.5353,
+     "family": "aux_trend",
+     "holdout": -0.65411,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N252-serieshash-rate",
+     "dev": 0.64484,
+     "family": "aux_trend",
+     "holdout": 0.17003,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N252-serieshash-rate",
+     "dev": 0.64484,
+     "family": "aux_trend",
+     "holdout": 0.17003,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N252-serieshash-rate",
+     "dev": 0.64484,
+     "family": "aux_trend",
+     "holdout": 0.17003,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<3 members>",
+     "dev": 0.54279,
+     "family": "aux_trend",
+     "holdout": -0.57582,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-k2.0-pct0.2",
+     "dev": 0.84821,
+     "family": "bollinger_squeeze",
+     "holdout": -0.3729,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N20-k2.0-pct0.1",
+     "dev": 0.94385,
+     "family": "bollinger_squeeze",
+     "holdout": -0.28135,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N50-k2.0-pct0.2",
+     "dev": 0.93846,
+     "family": "bollinger_squeeze",
+     "holdout": 0.30478,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N50-k2.0-pct0.2",
+     "dev": 0.93846,
+     "family": "bollinger_squeeze",
+     "holdout": 0.30478,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<8 members>",
+     "dev": 0.96772,
+     "family": "bollinger_squeeze",
+     "holdout": 0.18865,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "M10-N20",
+     "dev": 1.3506,
+     "family": "breakout",
+     "holdout": 0.6386,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "M10-N40",
+     "dev": 1.47617,
+     "family": "breakout",
+     "holdout": 0.56947,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "M10-N40",
+     "dev": 1.47617,
+     "family": "breakout",
+     "holdout": 0.56947,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "M10-N40",
+     "dev": 1.47617,
+     "family": "breakout",
+     "holdout": 0.56947,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<11 members>",
+     "dev": 1.34108,
+     "family": "breakout",
+     "holdout": 0.47313,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-bounce0.5-drop0.15",
+     "dev": 0.87261,
+     "family": "dead_cat",
+     "holdout": 0.2623,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N20-bounce0.5-drop0.1",
+     "dev": 1.05318,
+     "family": "dead_cat",
+     "holdout": 0.02899,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N40-bounce0.5-drop0.1",
+     "dev": 1.05085,
+     "family": "dead_cat",
+     "holdout": 0.48077,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N40-bounce0.5-drop0.1",
+     "dev": 1.05085,
+     "family": "dead_cat",
+     "holdout": 0.48077,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 1.07948,
+     "family": "dead_cat",
+     "holdout": 0.42366,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-vol_window21",
+     "dev": -0.42199,
+     "family": "divergence",
+     "holdout": 0.18056,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N20-vol_window10",
+     "dev": -0.19358,
+     "family": "divergence",
+     "holdout": 0.07341,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N40-vol_window21",
+     "dev": -0.34572,
+     "family": "divergence",
+     "holdout": 0.01375,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N20-vol_window10",
+     "dev": -0.19358,
+     "family": "divergence",
+     "holdout": 0.07341,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": -0.37557,
+     "family": "divergence",
+     "holdout": 0.09824,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20",
+     "dev": 1.07181,
+     "family": "hull_ma",
+     "holdout": -0.32161,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N49",
+     "dev": 1.23164,
+     "family": "hull_ma",
+     "holdout": 0.37276,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N49",
+     "dev": 1.23164,
+     "family": "hull_ma",
+     "holdout": 0.37276,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N49",
+     "dev": 1.23164,
+     "family": "hull_ma",
+     "holdout": 0.37276,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 1.11106,
+     "family": "hull_ma",
+     "holdout": -0.30258,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N10-leaderBTC-USD-threshold0.05",
+     "dev": 0.9777,
+     "family": "lead_lag",
+     "holdout": -0.23981,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N21-leaderBTC-USD-threshold0.05",
+     "dev": 1.19879,
+     "family": "lead_lag",
+     "holdout": 0.07703,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N5-leaderBTC-USD-threshold0.05",
+     "dev": 1.07676,
+     "family": "lead_lag",
+     "holdout": -0.49494,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N21-leaderBTC-USD-threshold0.05",
+     "dev": 1.19879,
+     "family": "lead_lag",
+     "holdout": 0.07703,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": 1.19662,
+     "family": "lead_lag",
+     "holdout": 0.05564,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N504-k2.0",
+     "dev": 0.33383,
+     "family": "log_corridor",
+     "holdout": 0.25867,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N504-k2.0",
+     "dev": 0.33383,
+     "family": "log_corridor",
+     "holdout": 0.25867,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N252-k1.5",
+     "dev": 0.33208,
+     "family": "log_corridor",
+     "holdout": 0.18467,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N252-k1.5",
+     "dev": 0.33208,
+     "family": "log_corridor",
+     "holdout": 0.18467,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": 0.23834,
+     "family": "log_corridor",
+     "holdout": 0.28538,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<2 members>",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N200",
+     "dev": 0.99633,
+     "family": "ma_cross",
+     "holdout": 0.51875,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N100",
+     "dev": 1.12488,
+     "family": "ma_cross",
+     "holdout": 0.4246,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N200",
+     "dev": 0.99633,
+     "family": "ma_cross",
+     "holdout": 0.51875,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N100",
+     "dev": 1.12488,
+     "family": "ma_cross",
+     "holdout": 0.4246,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<5 members>",
+     "dev": 1.08517,
+     "family": "ma_cross",
+     "holdout": 0.52013,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "fast50-modesma-slow200",
+     "dev": 0.93776,
+     "family": "ma_crossover",
+     "holdout": 0.28636,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "fast10-modeema-slow30",
+     "dev": 1.27621,
+     "family": "ma_crossover",
+     "holdout": 0.42499,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "fast10-modesma-slow30",
+     "dev": 1.20552,
+     "family": "ma_crossover",
+     "holdout": 0.09733,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "fast10-modeema-slow30",
+     "dev": 1.27621,
+     "family": "ma_crossover",
+     "holdout": 0.42499,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<8 members>",
+     "dev": 1.22042,
+     "family": "ma_crossover",
+     "holdout": 0.35522,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "fast12-signal9-slow26",
+     "dev": 1.00852,
+     "family": "macd",
+     "holdout": -0.02051,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "fast12-signal9-slow26",
+     "dev": 1.00852,
+     "family": "macd",
+     "holdout": -0.02051,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "fast12-signal5-slow26",
+     "dev": 0.99687,
+     "family": "macd",
+     "holdout": -0.13885,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "fast12-signal5-slow26",
+     "dev": 0.99687,
+     "family": "macd",
+     "holdout": -0.13885,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.96393,
+     "family": "macd",
+     "holdout": -0.07521,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "look63-step0.05-take0.1",
+     "dev": -2.17014,
+     "family": "martingale_dca",
+     "holdout": -3.44581,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "look63-step0.1-take0.1",
+     "dev": -2.17014,
+     "family": "martingale_dca",
+     "holdout": -3.44581,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "look63-step0.1-take0.1",
+     "dev": -2.17014,
+     "family": "martingale_dca",
+     "holdout": -3.44581,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "look63-step0.1-take0.1",
+     "dev": -2.17014,
+     "family": "martingale_dca",
+     "holdout": -3.44581,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": -2.61858,
+     "family": "martingale_dca",
+     "holdout": -4.78339,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "lower30-n14-upper70",
+     "dev": -0.39358,
+     "family": "rsi_reversion",
+     "holdout": 0.18257,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "lower20-n14-upper80",
+     "dev": -0.21322,
+     "family": "rsi_reversion",
+     "holdout": 0.43576,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "lower30-n7-upper70",
+     "dev": -0.42513,
+     "family": "rsi_reversion",
+     "holdout": -0.18395,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "lower20-n14-upper80",
+     "dev": -0.21322,
+     "family": "rsi_reversion",
+     "holdout": 0.43576,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<9 members>",
+     "dev": -0.40245,
+     "family": "rsi_reversion",
+     "holdout": 0.17051,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "d3",
+     "dev": -0.12667,
+     "family": "seasonality",
+     "holdout": -0.78967,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "d5",
+     "dev": 0.06439,
+     "family": "seasonality",
+     "holdout": -0.62286,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "d5",
+     "dev": 0.06439,
+     "family": "seasonality",
+     "holdout": -0.62286,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "d5",
+     "dev": 0.06439,
+     "family": "seasonality",
+     "holdout": -0.62286,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<3 members>",
+     "dev": -0.17602,
+     "family": "seasonality",
+     "holdout": -0.96598,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "lower0.2-n14-upper0.8",
+     "dev": -0.00368,
+     "family": "stoch_rsi",
+     "holdout": -0.27454,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "lower0.1-n14-upper0.9",
+     "dev": 0.03045,
+     "family": "stoch_rsi",
+     "holdout": -0.05178,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "lower0.1-n14-upper0.9",
+     "dev": 0.03045,
+     "family": "stoch_rsi",
+     "holdout": -0.05178,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "lower0.1-n14-upper0.9",
+     "dev": 0.03045,
+     "family": "stoch_rsi",
+     "holdout": -0.05178,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": -0.05404,
+     "family": "stoch_rsi",
+     "holdout": -0.09787,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-k2.0",
+     "dev": -0.51043,
+     "family": "stretch_reversion",
+     "holdout": 0.05023,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N100-k2.0",
+     "dev": 0.00936,
+     "family": "stretch_reversion",
+     "holdout": 0.22255,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N20-k2.5",
+     "dev": -0.27238,
+     "family": "stretch_reversion",
+     "holdout": 0.24358,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N20-k2.5",
+     "dev": -0.27238,
+     "family": "stretch_reversion",
+     "holdout": 0.24358,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<9 members>",
+     "dev": -0.31731,
+     "family": "stretch_reversion",
+     "holdout": 0.15667,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N252",
+     "dev": 0.99196,
+     "family": "ts_momentum",
+     "holdout": 0.63124,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N63",
+     "dev": 1.067,
+     "family": "ts_momentum",
+     "holdout": 0.14494,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N126",
+     "dev": 0.85352,
+     "family": "ts_momentum",
+     "holdout": 0.52443,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N63",
+     "dev": 1.067,
+     "family": "ts_momentum",
+     "holdout": 0.14494,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.98988,
+     "family": "ts_momentum",
+     "holdout": 0.48707,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-contractions3",
+     "dev": 0.10548,
+     "family": "vcp",
+     "holdout": -1.06569,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N20-contractions2",
+     "dev": 0.39917,
+     "family": "vcp",
+     "holdout": -0.9688,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N20-contractions2",
+     "dev": 0.39917,
+     "family": "vcp",
+     "holdout": -0.9688,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N20-contractions2",
+     "dev": 0.39917,
+     "family": "vcp",
+     "holdout": -0.9688,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.31589,
+     "family": "vcp",
+     "holdout": -1.28103,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": 0.22915,
+     "family": "volume_spike",
+     "holdout": 0.08615,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": 0.22915,
+     "family": "volume_spike",
+     "holdout": 0.08615,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": 0.22915,
+     "family": "volume_spike",
+     "holdout": 0.08615,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": 0.22915,
+     "family": "volume_spike",
+     "holdout": 0.08615,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": -0.00609,
+     "family": "volume_spike",
+     "holdout": -0.0256,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "hold63-look252",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "hold63-look504",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "hold63-look504",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "hold63-look504",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "BTC",
+     "n_holdout": 1411
+    },
+    {
+     "arm": "static",
+     "chosen_key": "look756-pct0.95-seriestrin",
+     "dev": 0.56407,
+     "family": "aux_extreme",
+     "holdout": 0.75678,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "look756-pct0.98-seriestrin",
+     "dev": 0.58534,
+     "family": "aux_extreme",
+     "holdout": 0.60735,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "look756-pct0.98-seriestrin",
+     "dev": 0.58534,
+     "family": "aux_extreme",
+     "holdout": 0.60735,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "look756-pct0.98-seriestrin",
+     "dev": 0.58534,
+     "family": "aux_extreme",
+     "holdout": 0.60735,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": 0.60158,
+     "family": "aux_extreme",
+     "holdout": 0.67263,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N126-serieshash-rate",
+     "dev": -0.14294,
+     "family": "aux_trend",
+     "holdout": -0.15228,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N252-serieshash-rate",
+     "dev": -0.10721,
+     "family": "aux_trend",
+     "holdout": -0.06865,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N252-serieshash-rate",
+     "dev": -0.10721,
+     "family": "aux_trend",
+     "holdout": -0.06865,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N252-serieshash-rate",
+     "dev": -0.10721,
+     "family": "aux_trend",
+     "holdout": -0.06865,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<3 members>",
+     "dev": -0.13094,
+     "family": "aux_trend",
+     "holdout": -0.14236,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-k2.0-pct0.2",
+     "dev": -0.12061,
+     "family": "bollinger_squeeze",
+     "holdout": -0.51799,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N50-k2.0-pct0.1",
+     "dev": 0.32449,
+     "family": "bollinger_squeeze",
+     "holdout": -0.72424,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N50-k2.0-pct0.2",
+     "dev": 0.24043,
+     "family": "bollinger_squeeze",
+     "holdout": -0.80193,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N50-k2.0-pct0.1",
+     "dev": 0.32449,
+     "family": "bollinger_squeeze",
+     "holdout": -0.72424,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<8 members>",
+     "dev": 0.19758,
+     "family": "bollinger_squeeze",
+     "holdout": -0.62078,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "M10-N20",
+     "dev": 0.01657,
+     "family": "breakout",
+     "holdout": -0.31385,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "M20-N100",
+     "dev": 0.26041,
+     "family": "breakout",
+     "holdout": -0.15278,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "M10-N40",
+     "dev": 0.0812,
+     "family": "breakout",
+     "holdout": -0.07379,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "M20-N100",
+     "dev": 0.26041,
+     "family": "breakout",
+     "holdout": -0.15278,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<11 members>",
+     "dev": 0.15457,
+     "family": "breakout",
+     "holdout": -0.19638,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-bounce0.5-drop0.15",
+     "dev": 0.0,
+     "family": "dead_cat",
+     "holdout": 0.0,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N40-bounce0.5-drop0.15",
+     "dev": 0.0,
+     "family": "dead_cat",
+     "holdout": 0.0,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N40-bounce0.5-drop0.1",
+     "dev": 0.0,
+     "family": "dead_cat",
+     "holdout": 0.0,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N40-bounce0.5-drop0.1",
+     "dev": 0.0,
+     "family": "dead_cat",
+     "holdout": 0.0,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.0,
+     "family": "dead_cat",
+     "holdout": 0.0,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-vol_window21",
+     "dev": -0.11734,
+     "family": "divergence",
+     "holdout": -0.24226,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N40-vol_window21",
+     "dev": 0.1454,
+     "family": "divergence",
+     "holdout": -0.09145,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N40-vol_window21",
+     "dev": 0.1454,
+     "family": "divergence",
+     "holdout": -0.09145,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N40-vol_window21",
+     "dev": 0.1454,
+     "family": "divergence",
+     "holdout": -0.09145,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": -0.00822,
+     "family": "divergence",
+     "holdout": -0.10795,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20",
+     "dev": -0.11284,
+     "family": "hull_ma",
+     "holdout": -0.53429,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N49",
+     "dev": -0.03379,
+     "family": "hull_ma",
+     "holdout": -0.12874,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N49",
+     "dev": -0.03379,
+     "family": "hull_ma",
+     "holdout": -0.12874,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N49",
+     "dev": -0.03379,
+     "family": "hull_ma",
+     "holdout": -0.12874,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": -0.13072,
+     "family": "hull_ma",
+     "holdout": -0.34798,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N10-leaderBTC-USD-threshold0.05",
+     "dev": -0.10268,
+     "family": "lead_lag",
+     "holdout": -0.19221,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N21-leaderBTC-USD-threshold0.1",
+     "dev": 0.05269,
+     "family": "lead_lag",
+     "holdout": -0.36096,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N5-leaderBTC-USD-threshold0.05",
+     "dev": 0.00428,
+     "family": "lead_lag",
+     "holdout": -0.40369,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N21-leaderBTC-USD-threshold0.1",
+     "dev": 0.05269,
+     "family": "lead_lag",
+     "holdout": -0.36096,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": -0.04603,
+     "family": "lead_lag",
+     "holdout": -0.34808,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N504-k2.0",
+     "dev": -0.09589,
+     "family": "log_corridor",
+     "holdout": -0.10656,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N756-k1.5",
+     "dev": -0.01258,
+     "family": "log_corridor",
+     "holdout": 0.0467,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N252-k1.5",
+     "dev": -0.08999,
+     "family": "log_corridor",
+     "holdout": -0.29202,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N252-k1.5",
+     "dev": -0.08999,
+     "family": "log_corridor",
+     "holdout": -0.29202,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": -0.10455,
+     "family": "log_corridor",
+     "holdout": -0.11487,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<2 members>",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N200",
+     "dev": 0.03877,
+     "family": "ma_cross",
+     "holdout": -0.03449,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N200",
+     "dev": 0.03877,
+     "family": "ma_cross",
+     "holdout": -0.03449,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N200",
+     "dev": 0.03877,
+     "family": "ma_cross",
+     "holdout": -0.03449,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N200",
+     "dev": 0.03877,
+     "family": "ma_cross",
+     "holdout": -0.03449,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<5 members>",
+     "dev": -0.02132,
+     "family": "ma_cross",
+     "holdout": -0.06976,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "fast50-modesma-slow200",
+     "dev": 0.03751,
+     "family": "ma_crossover",
+     "holdout": -0.29931,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "fast20-modesma-slow50",
+     "dev": 0.15635,
+     "family": "ma_crossover",
+     "holdout": -0.12549,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "fast10-modesma-slow30",
+     "dev": 0.05605,
+     "family": "ma_crossover",
+     "holdout": 0.10398,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "fast20-modesma-slow50",
+     "dev": 0.15635,
+     "family": "ma_crossover",
+     "holdout": -0.12549,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<8 members>",
+     "dev": 0.05674,
+     "family": "ma_crossover",
+     "holdout": -0.14666,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "fast12-signal9-slow26",
+     "dev": -0.15203,
+     "family": "macd",
+     "holdout": -0.49336,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "fast12-signal5-slow26",
+     "dev": -0.09372,
+     "family": "macd",
+     "holdout": -0.46281,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "fast12-signal5-slow26",
+     "dev": -0.09372,
+     "family": "macd",
+     "holdout": -0.46281,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "fast12-signal5-slow26",
+     "dev": -0.09372,
+     "family": "macd",
+     "holdout": -0.46281,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": -0.12844,
+     "family": "macd",
+     "holdout": -0.50428,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "look63-step0.05-take0.1",
+     "dev": 0.01996,
+     "family": "martingale_dca",
+     "holdout": -0.15771,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "look63-step0.1-take0.1",
+     "dev": 0.01996,
+     "family": "martingale_dca",
+     "holdout": -0.15771,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "look63-step0.1-take0.1",
+     "dev": 0.01996,
+     "family": "martingale_dca",
+     "holdout": -0.15771,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "look63-step0.1-take0.1",
+     "dev": 0.01996,
+     "family": "martingale_dca",
+     "holdout": -0.15771,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": -0.03532,
+     "family": "martingale_dca",
+     "holdout": -0.25935,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "lower30-n14-upper70",
+     "dev": -0.13003,
+     "family": "rsi_reversion",
+     "holdout": -0.09555,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "lower20-n21-upper80",
+     "dev": 0.08373,
+     "family": "rsi_reversion",
+     "holdout": -0.17964,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "lower30-n7-upper70",
+     "dev": -0.01903,
+     "family": "rsi_reversion",
+     "holdout": 0.18523,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "lower20-n21-upper80",
+     "dev": 0.08373,
+     "family": "rsi_reversion",
+     "holdout": -0.17964,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<9 members>",
+     "dev": -0.04831,
+     "family": "rsi_reversion",
+     "holdout": -0.06532,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "d3",
+     "dev": -0.11416,
+     "family": "seasonality",
+     "holdout": -0.19444,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "d5",
+     "dev": 0.02617,
+     "family": "seasonality",
+     "holdout": -0.25444,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "d5",
+     "dev": 0.02617,
+     "family": "seasonality",
+     "holdout": -0.25444,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "d5",
+     "dev": 0.02617,
+     "family": "seasonality",
+     "holdout": -0.25444,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<3 members>",
+     "dev": -0.03766,
+     "family": "seasonality",
+     "holdout": -0.30747,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "lower0.2-n14-upper0.8",
+     "dev": 0.05645,
+     "family": "stoch_rsi",
+     "holdout": -0.06136,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "lower0.1-n14-upper0.9",
+     "dev": 0.05967,
+     "family": "stoch_rsi",
+     "holdout": -0.15688,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "lower0.1-n14-upper0.9",
+     "dev": 0.05967,
+     "family": "stoch_rsi",
+     "holdout": -0.15688,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "lower0.1-n14-upper0.9",
+     "dev": 0.05967,
+     "family": "stoch_rsi",
+     "holdout": -0.15688,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.03101,
+     "family": "stoch_rsi",
+     "holdout": -0.13493,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-k2.0",
+     "dev": 0.06672,
+     "family": "stretch_reversion",
+     "holdout": -0.03968,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N20-k2.0",
+     "dev": 0.06672,
+     "family": "stretch_reversion",
+     "holdout": -0.03968,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N20-k2.5",
+     "dev": -0.06573,
+     "family": "stretch_reversion",
+     "holdout": 0.26508,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N20-k2.5",
+     "dev": -0.06573,
+     "family": "stretch_reversion",
+     "holdout": 0.26508,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<9 members>",
+     "dev": -0.13514,
+     "family": "stretch_reversion",
+     "holdout": 0.13723,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N252",
+     "dev": -0.13336,
+     "family": "ts_momentum",
+     "holdout": -0.11622,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N126",
+     "dev": 0.07049,
+     "family": "ts_momentum",
+     "holdout": -0.12944,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N126",
+     "dev": 0.07049,
+     "family": "ts_momentum",
+     "holdout": -0.12944,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N126",
+     "dev": 0.07049,
+     "family": "ts_momentum",
+     "holdout": -0.12944,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": -0.03041,
+     "family": "ts_momentum",
+     "holdout": -0.12496,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-contractions3",
+     "dev": -0.21487,
+     "family": "vcp",
+     "holdout": 0.25588,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N10-contractions2",
+     "dev": -0.04769,
+     "family": "vcp",
+     "holdout": -0.53745,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N20-contractions2",
+     "dev": -0.08202,
+     "family": "vcp",
+     "holdout": 0.16366,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N20-contractions2",
+     "dev": -0.08202,
+     "family": "vcp",
+     "holdout": 0.16366,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": -0.17991,
+     "family": "vcp",
+     "holdout": -0.06013,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": -0.09722,
+     "family": "volume_spike",
+     "holdout": 0.67343,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": -0.09722,
+     "family": "volume_spike",
+     "holdout": 0.67343,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": -0.09722,
+     "family": "volume_spike",
+     "holdout": 0.67343,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": -0.09722,
+     "family": "volume_spike",
+     "holdout": 0.67343,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": -0.32166,
+     "family": "volume_spike",
+     "holdout": 0.25233,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "hold63-look252",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "hold63-look504",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "hold63-look504",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "hold63-look504",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "EURUSD",
+     "n_holdout": 2362
+    },
+    {
+     "arm": "static",
+     "chosen_key": "look756-pct0.95-seriestrin",
+     "dev": -0.07991,
+     "family": "aux_extreme",
+     "holdout": -0.2637,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "look756-pct0.98-seriestrin",
+     "dev": 0.07604,
+     "family": "aux_extreme",
+     "holdout": -0.14725,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "look756-pct0.98-seriestrin",
+     "dev": 0.07604,
+     "family": "aux_extreme",
+     "holdout": -0.14725,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "look756-pct0.98-seriestrin",
+     "dev": 0.07604,
+     "family": "aux_extreme",
+     "holdout": -0.14725,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": -0.06592,
+     "family": "aux_extreme",
+     "holdout": -0.31707,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N126-serieshash-rate",
+     "dev": 0.49168,
+     "family": "aux_trend",
+     "holdout": 0.42511,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N63-serieshash-rate",
+     "dev": 0.51415,
+     "family": "aux_trend",
+     "holdout": 0.21674,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N252-serieshash-rate",
+     "dev": 0.48026,
+     "family": "aux_trend",
+     "holdout": 0.6838,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N63-serieshash-rate",
+     "dev": 0.51415,
+     "family": "aux_trend",
+     "holdout": 0.21674,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<3 members>",
+     "dev": 0.5076,
+     "family": "aux_trend",
+     "holdout": 0.46832,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-k2.0-pct0.2",
+     "dev": -0.06686,
+     "family": "bollinger_squeeze",
+     "holdout": 0.28339,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N50-k2.5-pct0.1",
+     "dev": 0.2988,
+     "family": "bollinger_squeeze",
+     "holdout": 0.2263,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N50-k2.0-pct0.2",
+     "dev": 0.14506,
+     "family": "bollinger_squeeze",
+     "holdout": -0.07434,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N50-k2.5-pct0.1",
+     "dev": 0.2988,
+     "family": "bollinger_squeeze",
+     "holdout": 0.2263,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<8 members>",
+     "dev": 0.16256,
+     "family": "bollinger_squeeze",
+     "holdout": 0.23462,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "M10-N20",
+     "dev": 0.35767,
+     "family": "breakout",
+     "holdout": 0.87968,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "M20-N100",
+     "dev": 0.36462,
+     "family": "breakout",
+     "holdout": 0.64767,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "M10-N40",
+     "dev": 0.25852,
+     "family": "breakout",
+     "holdout": 0.56331,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "M20-N100",
+     "dev": 0.36462,
+     "family": "breakout",
+     "holdout": 0.64767,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<11 members>",
+     "dev": 0.37273,
+     "family": "breakout",
+     "holdout": 0.76627,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-bounce0.5-drop0.15",
+     "dev": 0.0,
+     "family": "dead_cat",
+     "holdout": 0.0,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N40-bounce0.5-drop0.1",
+     "dev": 0.42167,
+     "family": "dead_cat",
+     "holdout": 0.20134,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N40-bounce0.5-drop0.1",
+     "dev": 0.42167,
+     "family": "dead_cat",
+     "holdout": 0.20134,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N40-bounce0.5-drop0.1",
+     "dev": 0.42167,
+     "family": "dead_cat",
+     "holdout": 0.20134,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.21251,
+     "family": "dead_cat",
+     "holdout": 0.43854,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-vol_window21",
+     "dev": 0.21076,
+     "family": "divergence",
+     "holdout": 0.32359,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N40-vol_window21",
+     "dev": 0.48897,
+     "family": "divergence",
+     "holdout": 0.32218,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N40-vol_window21",
+     "dev": 0.48897,
+     "family": "divergence",
+     "holdout": 0.32218,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N40-vol_window21",
+     "dev": 0.48897,
+     "family": "divergence",
+     "holdout": 0.32218,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.41681,
+     "family": "divergence",
+     "holdout": 0.46075,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20",
+     "dev": -0.07271,
+     "family": "hull_ma",
+     "holdout": 0.71274,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N49",
+     "dev": 0.24275,
+     "family": "hull_ma",
+     "holdout": 0.96873,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N49",
+     "dev": 0.24275,
+     "family": "hull_ma",
+     "holdout": 0.96873,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N49",
+     "dev": 0.24275,
+     "family": "hull_ma",
+     "holdout": 0.96873,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": -0.00186,
+     "family": "hull_ma",
+     "holdout": 0.7321,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N10-leaderBTC-USD-threshold0.05",
+     "dev": 0.69583,
+     "family": "lead_lag",
+     "holdout": 0.62711,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N5-leaderBTC-USD-threshold0.05",
+     "dev": 0.74654,
+     "family": "lead_lag",
+     "holdout": 0.57692,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N5-leaderBTC-USD-threshold0.05",
+     "dev": 0.74654,
+     "family": "lead_lag",
+     "holdout": 0.57692,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N5-leaderBTC-USD-threshold0.05",
+     "dev": 0.74654,
+     "family": "lead_lag",
+     "holdout": 0.57692,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": 0.79654,
+     "family": "lead_lag",
+     "holdout": 1.16742,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N504-k2.0",
+     "dev": 0.35748,
+     "family": "log_corridor",
+     "holdout": 0.67827,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N252-k2.0",
+     "dev": 0.41958,
+     "family": "log_corridor",
+     "holdout": 0.75735,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N252-k1.5",
+     "dev": 0.39379,
+     "family": "log_corridor",
+     "holdout": 0.663,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N252-k1.5",
+     "dev": 0.39379,
+     "family": "log_corridor",
+     "holdout": 0.663,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": 0.34819,
+     "family": "log_corridor",
+     "holdout": 0.70861,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<2 members>",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N200",
+     "dev": 0.659,
+     "family": "ma_cross",
+     "holdout": 0.81409,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N200",
+     "dev": 0.659,
+     "family": "ma_cross",
+     "holdout": 0.81409,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N200",
+     "dev": 0.659,
+     "family": "ma_cross",
+     "holdout": 0.81409,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N200",
+     "dev": 0.659,
+     "family": "ma_cross",
+     "holdout": 0.81409,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<5 members>",
+     "dev": 0.57332,
+     "family": "ma_cross",
+     "holdout": 0.8677,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "fast50-modesma-slow200",
+     "dev": 0.72988,
+     "family": "ma_crossover",
+     "holdout": 0.53981,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "fast50-modesma-slow200",
+     "dev": 0.72988,
+     "family": "ma_crossover",
+     "holdout": 0.53981,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "fast10-modesma-slow30",
+     "dev": 0.41646,
+     "family": "ma_crossover",
+     "holdout": 0.65935,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "fast50-modesma-slow200",
+     "dev": 0.72988,
+     "family": "ma_crossover",
+     "holdout": 0.53981,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<8 members>",
+     "dev": 0.56668,
+     "family": "ma_crossover",
+     "holdout": 0.76643,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "fast12-signal9-slow26",
+     "dev": 0.08666,
+     "family": "macd",
+     "holdout": 0.63036,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "fast12-signal5-slow26",
+     "dev": 0.2074,
+     "family": "macd",
+     "holdout": 0.62729,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "fast12-signal5-slow26",
+     "dev": 0.2074,
+     "family": "macd",
+     "holdout": 0.62729,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "fast12-signal5-slow26",
+     "dev": 0.2074,
+     "family": "macd",
+     "holdout": 0.62729,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.07205,
+     "family": "macd",
+     "holdout": 0.72538,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "look63-step0.05-take0.1",
+     "dev": 0.40681,
+     "family": "martingale_dca",
+     "holdout": 0.43093,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "look63-step0.1-take0.1",
+     "dev": 0.40681,
+     "family": "martingale_dca",
+     "holdout": 0.43093,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "look63-step0.1-take0.1",
+     "dev": 0.40681,
+     "family": "martingale_dca",
+     "holdout": 0.43093,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "look63-step0.1-take0.1",
+     "dev": 0.40681,
+     "family": "martingale_dca",
+     "holdout": 0.43093,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.3566,
+     "family": "martingale_dca",
+     "holdout": 0.56044,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "lower30-n14-upper70",
+     "dev": 0.39509,
+     "family": "rsi_reversion",
+     "holdout": 0.35464,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "lower35-n7-upper65",
+     "dev": 0.59516,
+     "family": "rsi_reversion",
+     "holdout": 0.22528,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "lower30-n7-upper70",
+     "dev": 0.52665,
+     "family": "rsi_reversion",
+     "holdout": 0.32471,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "lower35-n7-upper65",
+     "dev": 0.59516,
+     "family": "rsi_reversion",
+     "holdout": 0.22528,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<9 members>",
+     "dev": 0.37674,
+     "family": "rsi_reversion",
+     "holdout": 0.30701,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "d3",
+     "dev": 0.20982,
+     "family": "seasonality",
+     "holdout": 0.30173,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "d3",
+     "dev": 0.20982,
+     "family": "seasonality",
+     "holdout": 0.30173,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "d5",
+     "dev": 0.05576,
+     "family": "seasonality",
+     "holdout": 0.56709,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "d5",
+     "dev": 0.05576,
+     "family": "seasonality",
+     "holdout": 0.56709,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<3 members>",
+     "dev": 0.11967,
+     "family": "seasonality",
+     "holdout": 0.49635,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "lower0.2-n14-upper0.8",
+     "dev": 0.55654,
+     "family": "stoch_rsi",
+     "holdout": 0.32751,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "lower0.2-n14-upper0.8",
+     "dev": 0.55654,
+     "family": "stoch_rsi",
+     "holdout": 0.32751,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "lower0.1-n14-upper0.9",
+     "dev": 0.47864,
+     "family": "stoch_rsi",
+     "holdout": 0.22765,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "lower0.2-n14-upper0.8",
+     "dev": 0.55654,
+     "family": "stoch_rsi",
+     "holdout": 0.32751,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.48551,
+     "family": "stoch_rsi",
+     "holdout": 0.38682,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-k2.0",
+     "dev": 0.44,
+     "family": "stretch_reversion",
+     "holdout": 0.30781,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N20-k2.0",
+     "dev": 0.44,
+     "family": "stretch_reversion",
+     "holdout": 0.30781,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N20-k2.5",
+     "dev": 0.43258,
+     "family": "stretch_reversion",
+     "holdout": 0.31131,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N20-k2.5",
+     "dev": 0.43258,
+     "family": "stretch_reversion",
+     "holdout": 0.31131,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<9 members>",
+     "dev": 0.28693,
+     "family": "stretch_reversion",
+     "holdout": 0.26081,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N252",
+     "dev": 0.72187,
+     "family": "ts_momentum",
+     "holdout": 0.56857,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N252",
+     "dev": 0.72187,
+     "family": "ts_momentum",
+     "holdout": 0.56857,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N126",
+     "dev": 0.71524,
+     "family": "ts_momentum",
+     "holdout": 0.56651,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N126",
+     "dev": 0.71524,
+     "family": "ts_momentum",
+     "holdout": 0.56651,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.71285,
+     "family": "ts_momentum",
+     "holdout": 0.72655,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-contractions3",
+     "dev": 0.08667,
+     "family": "vcp",
+     "holdout": 0.75343,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N20-contractions3",
+     "dev": 0.08667,
+     "family": "vcp",
+     "holdout": 0.75343,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N20-contractions2",
+     "dev": 0.02758,
+     "family": "vcp",
+     "holdout": 0.78527,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N20-contractions2",
+     "dev": 0.02758,
+     "family": "vcp",
+     "holdout": 0.78527,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": -0.02645,
+     "family": "vcp",
+     "holdout": 0.82041,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": -0.01203,
+     "family": "volume_spike",
+     "holdout": -0.36794,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "hold5-look63-mult2.0-tickerSPY",
+     "dev": 0.19171,
+     "family": "volume_spike",
+     "holdout": -0.18304,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": -0.01203,
+     "family": "volume_spike",
+     "holdout": -0.36794,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": -0.01203,
+     "family": "volume_spike",
+     "holdout": -0.36794,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": 0.05663,
+     "family": "volume_spike",
+     "holdout": -0.25753,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "hold63-look252",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "hold63-look504",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "hold63-look504",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "hold63-look504",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "SPY",
+     "n_holdout": 2059
+    },
+    {
+     "arm": "static",
+     "chosen_key": "look756-pct0.95-seriestrin",
+     "dev": -0.09693,
+     "family": "aux_extreme",
+     "holdout": -0.07598,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "look756-pct0.9-seriestrin",
+     "dev": 0.00318,
+     "family": "aux_extreme",
+     "holdout": -0.18298,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "look756-pct0.98-seriestrin",
+     "dev": -0.12722,
+     "family": "aux_extreme",
+     "holdout": 0.00328,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "look756-pct0.98-seriestrin",
+     "dev": -0.12722,
+     "family": "aux_extreme",
+     "holdout": 0.00328,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": -0.12115,
+     "family": "aux_extreme",
+     "holdout": -0.17071,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N126-serieshash-rate",
+     "dev": 0.00725,
+     "family": "aux_trend",
+     "holdout": 0.91397,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N63-serieshash-rate",
+     "dev": 0.07687,
+     "family": "aux_trend",
+     "holdout": 0.57865,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N252-serieshash-rate",
+     "dev": 0.04581,
+     "family": "aux_trend",
+     "holdout": 0.83495,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N63-serieshash-rate",
+     "dev": 0.07687,
+     "family": "aux_trend",
+     "holdout": 0.57865,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<3 members>",
+     "dev": 0.04411,
+     "family": "aux_trend",
+     "holdout": 0.83023,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-k2.0-pct0.2",
+     "dev": 0.1563,
+     "family": "bollinger_squeeze",
+     "holdout": 0.32335,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N50-k2.5-pct0.1",
+     "dev": 0.41242,
+     "family": "bollinger_squeeze",
+     "holdout": 0.74815,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N50-k2.0-pct0.2",
+     "dev": 0.32826,
+     "family": "bollinger_squeeze",
+     "holdout": 0.7778,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N50-k2.0-pct0.1",
+     "dev": 0.40498,
+     "family": "bollinger_squeeze",
+     "holdout": 0.813,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<8 members>",
+     "dev": 0.35178,
+     "family": "bollinger_squeeze",
+     "holdout": 0.74279,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "M10-N20",
+     "dev": 0.16661,
+     "family": "breakout",
+     "holdout": 0.41122,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "M10-N100",
+     "dev": 0.27088,
+     "family": "breakout",
+     "holdout": 0.40709,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "M10-N40",
+     "dev": 0.15294,
+     "family": "breakout",
+     "holdout": 0.5326,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "M10-N100",
+     "dev": 0.27088,
+     "family": "breakout",
+     "holdout": 0.40709,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<11 members>",
+     "dev": 0.14826,
+     "family": "breakout",
+     "holdout": 0.64124,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-bounce0.5-drop0.15",
+     "dev": -0.30602,
+     "family": "dead_cat",
+     "holdout": 0.0,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N40-bounce0.5-drop0.1",
+     "dev": 0.01789,
+     "family": "dead_cat",
+     "holdout": -0.17113,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N40-bounce0.5-drop0.1",
+     "dev": 0.01789,
+     "family": "dead_cat",
+     "holdout": -0.17113,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N40-bounce0.5-drop0.1",
+     "dev": 0.01789,
+     "family": "dead_cat",
+     "holdout": -0.17113,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": -0.18503,
+     "family": "dead_cat",
+     "holdout": -0.06864,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-vol_window21",
+     "dev": 0.19222,
+     "family": "divergence",
+     "holdout": 0.28652,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N40-vol_window21",
+     "dev": 0.24297,
+     "family": "divergence",
+     "holdout": 0.08577,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N40-vol_window21",
+     "dev": 0.24297,
+     "family": "divergence",
+     "holdout": 0.08577,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N40-vol_window21",
+     "dev": 0.24297,
+     "family": "divergence",
+     "holdout": 0.08577,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.24447,
+     "family": "divergence",
+     "holdout": 0.19837,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20",
+     "dev": 0.30096,
+     "family": "hull_ma",
+     "holdout": 0.54437,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N9",
+     "dev": 0.40874,
+     "family": "hull_ma",
+     "holdout": 0.51609,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N49",
+     "dev": 0.24428,
+     "family": "hull_ma",
+     "holdout": 0.40793,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N9",
+     "dev": 0.40874,
+     "family": "hull_ma",
+     "holdout": 0.51609,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.37021,
+     "family": "hull_ma",
+     "holdout": 0.55037,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N10-leaderBTC-USD-threshold0.05",
+     "dev": -0.13121,
+     "family": "lead_lag",
+     "holdout": -0.01482,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N5-leaderBTC-USD-threshold0.05",
+     "dev": 0.00534,
+     "family": "lead_lag",
+     "holdout": 0.22281,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N5-leaderBTC-USD-threshold0.05",
+     "dev": 0.00534,
+     "family": "lead_lag",
+     "holdout": 0.22281,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N5-leaderBTC-USD-threshold0.05",
+     "dev": 0.00534,
+     "family": "lead_lag",
+     "holdout": 0.22281,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": -0.09229,
+     "family": "lead_lag",
+     "holdout": 0.16501,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N504-k2.0",
+     "dev": 0.11091,
+     "family": "log_corridor",
+     "holdout": 0.53949,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N252-k1.5",
+     "dev": 0.38288,
+     "family": "log_corridor",
+     "holdout": 0.52783,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N252-k1.5",
+     "dev": 0.38288,
+     "family": "log_corridor",
+     "holdout": 0.52783,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N252-k1.5",
+     "dev": 0.38288,
+     "family": "log_corridor",
+     "holdout": 0.52783,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": 0.2728,
+     "family": "log_corridor",
+     "holdout": 0.44909,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N252-q0.2-ticker",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<2 members>",
+     "dev": 0.0,
+     "family": "low_vol_rank",
+     "holdout": 0.0,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N200",
+     "dev": 0.21721,
+     "family": "ma_cross",
+     "holdout": 0.64699,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N250",
+     "dev": 0.25567,
+     "family": "ma_cross",
+     "holdout": 0.7589,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N200",
+     "dev": 0.21721,
+     "family": "ma_cross",
+     "holdout": 0.64699,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N250",
+     "dev": 0.25567,
+     "family": "ma_cross",
+     "holdout": 0.7589,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<5 members>",
+     "dev": 0.14633,
+     "family": "ma_cross",
+     "holdout": 0.71494,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "fast50-modesma-slow200",
+     "dev": 0.29909,
+     "family": "ma_crossover",
+     "holdout": 0.83184,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "fast50-modeema-slow200",
+     "dev": 0.35419,
+     "family": "ma_crossover",
+     "holdout": 0.64623,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "fast10-modesma-slow30",
+     "dev": 0.22142,
+     "family": "ma_crossover",
+     "holdout": 0.5188,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "fast50-modeema-slow200",
+     "dev": 0.35419,
+     "family": "ma_crossover",
+     "holdout": 0.64623,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<8 members>",
+     "dev": 0.23,
+     "family": "ma_crossover",
+     "holdout": 0.7474,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "fast12-signal9-slow26",
+     "dev": 0.3029,
+     "family": "macd",
+     "holdout": 0.47551,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "fast5-signal5-slow35",
+     "dev": 0.41455,
+     "family": "macd",
+     "holdout": 0.54749,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "fast12-signal5-slow26",
+     "dev": 0.38046,
+     "family": "macd",
+     "holdout": 0.5301,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "fast5-signal5-slow35",
+     "dev": 0.41455,
+     "family": "macd",
+     "holdout": 0.54749,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.38824,
+     "family": "macd",
+     "holdout": 0.57483,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "look63-step0.05-take0.1",
+     "dev": 0.24603,
+     "family": "martingale_dca",
+     "holdout": 0.72297,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "look63-step0.1-take0.1",
+     "dev": 0.24603,
+     "family": "martingale_dca",
+     "holdout": 0.72297,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "look63-step0.1-take0.1",
+     "dev": 0.24603,
+     "family": "martingale_dca",
+     "holdout": 0.72297,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "look63-step0.1-take0.1",
+     "dev": 0.24603,
+     "family": "martingale_dca",
+     "holdout": 0.72297,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.13476,
+     "family": "martingale_dca",
+     "holdout": 0.62966,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "lower30-n14-upper70",
+     "dev": 0.17678,
+     "family": "rsi_reversion",
+     "holdout": 0.34152,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "lower30-n21-upper70",
+     "dev": 0.37268,
+     "family": "rsi_reversion",
+     "holdout": 0.5912,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "lower30-n7-upper70",
+     "dev": 0.15357,
+     "family": "rsi_reversion",
+     "holdout": 0.62055,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "lower30-n21-upper70",
+     "dev": 0.37268,
+     "family": "rsi_reversion",
+     "holdout": 0.5912,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<9 members>",
+     "dev": 0.22789,
+     "family": "rsi_reversion",
+     "holdout": 0.59227,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "d3",
+     "dev": 0.04255,
+     "family": "seasonality",
+     "holdout": 0.24105,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "d5",
+     "dev": 0.04625,
+     "family": "seasonality",
+     "holdout": 0.34712,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "d5",
+     "dev": 0.04625,
+     "family": "seasonality",
+     "holdout": 0.34712,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "d5",
+     "dev": 0.04625,
+     "family": "seasonality",
+     "holdout": 0.34712,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<3 members>",
+     "dev": 0.00535,
+     "family": "seasonality",
+     "holdout": 0.38701,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "lower0.2-n14-upper0.8",
+     "dev": -0.08901,
+     "family": "stoch_rsi",
+     "holdout": 0.68002,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "lower0.1-n14-upper0.9",
+     "dev": -0.03008,
+     "family": "stoch_rsi",
+     "holdout": 0.67718,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "lower0.1-n14-upper0.9",
+     "dev": -0.03008,
+     "family": "stoch_rsi",
+     "holdout": 0.67718,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "lower0.1-n14-upper0.9",
+     "dev": -0.03008,
+     "family": "stoch_rsi",
+     "holdout": 0.67718,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": -0.0974,
+     "family": "stoch_rsi",
+     "holdout": 0.77032,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-k2.0",
+     "dev": 0.2189,
+     "family": "stretch_reversion",
+     "holdout": 0.50722,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N50-k1.5",
+     "dev": 0.36808,
+     "family": "stretch_reversion",
+     "holdout": 0.53808,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N20-k2.5",
+     "dev": 0.08419,
+     "family": "stretch_reversion",
+     "holdout": 0.48908,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N50-k1.5",
+     "dev": 0.36808,
+     "family": "stretch_reversion",
+     "holdout": 0.53808,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<9 members>",
+     "dev": 0.22389,
+     "family": "stretch_reversion",
+     "holdout": 0.49989,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N252",
+     "dev": 0.2823,
+     "family": "ts_momentum",
+     "holdout": 0.6279,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N126",
+     "dev": 0.29343,
+     "family": "ts_momentum",
+     "holdout": 0.75926,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N126",
+     "dev": 0.29343,
+     "family": "ts_momentum",
+     "holdout": 0.75926,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N126",
+     "dev": 0.29343,
+     "family": "ts_momentum",
+     "holdout": 0.75926,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.25505,
+     "family": "ts_momentum",
+     "holdout": 0.68777,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "N20-contractions3",
+     "dev": 0.15008,
+     "family": "vcp",
+     "holdout": -0.3384,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "N20-contractions3",
+     "dev": 0.15008,
+     "family": "vcp",
+     "holdout": -0.3384,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "N20-contractions2",
+     "dev": 0.09934,
+     "family": "vcp",
+     "holdout": 0.08333,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "N20-contractions2",
+     "dev": 0.09934,
+     "family": "vcp",
+     "holdout": 0.08333,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.08969,
+     "family": "vcp",
+     "holdout": 0.26853,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": 0.19962,
+     "family": "volume_spike",
+     "holdout": 0.23851,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "hold5-look63-mult3.0-tickerSPY",
+     "dev": 0.25319,
+     "family": "volume_spike",
+     "holdout": 0.22834,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": 0.19962,
+     "family": "volume_spike",
+     "holdout": 0.23851,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "hold10-look63-mult3.0-tickerSPY",
+     "dev": 0.19962,
+     "family": "volume_spike",
+     "holdout": 0.23851,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<6 members>",
+     "dev": 0.00209,
+     "family": "volume_spike",
+     "holdout": 0.58132,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "static",
+     "chosen_key": "hold63-look252",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "fitted",
+     "chosen_key": "hold63-look504",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "pooled",
+     "chosen_key": "hold63-look504",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "shrunk",
+     "chosen_key": "hold63-look504",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    },
+    {
+     "arm": "ensemble",
+     "chosen_key": "<4 members>",
+     "dev": 0.0,
+     "family": "vrp_timing",
+     "holdout": 0.0,
+     "instrument": "XAUUSD",
+     "n_holdout": 2438
+    }
+   ],
+   "shrink_weights": {
+    "aux_extreme": 0.432075,
+    "aux_trend": 0.704044,
+    "bollinger_squeeze": 0.624919,
+    "breakout": 0.880749,
+    "dead_cat": 0.835172,
+    "divergence": 0.552525,
+    "hull_ma": 0.862522,
+    "lead_lag": 0.88328,
+    "log_corridor": 0.339585,
+    "low_vol_rank": 0.0,
+    "ma_cross": 0.81852,
+    "ma_crossover": 0.831421,
+    "macd": 0.819725,
+    "martingale_dca": 0.97152,
+    "rsi_reversion": 0.668193,
+    "seasonality": 0.0,
+    "stoch_rsi": 0.450201,
+    "stretch_reversion": 0.0994,
+    "ts_momentum": 0.802222,
+    "vcp": 0.0,
+    "volume_spike": 0.0,
+    "vrp_timing": 0.0
+   },
+   "summaries": [
+    {
+     "arm": "static",
+     "mean": 0.1639,
+     "median": 0.2445,
+     "n_cells": 110,
+     "pass_rate": 0.2818,
+     "positive_rate": 0.5818
+    },
+    {
+     "arm": "fitted",
+     "mean": 0.191,
+     "median": 0.2227,
+     "n_cells": 110,
+     "pass_rate": 0.3273,
+     "positive_rate": 0.6182
+    },
+    {
+     "arm": "shrunk",
+     "mean": 0.2126,
+     "median": 0.241,
+     "n_cells": 110,
+     "pass_rate": 0.3364,
+     "positive_rate": 0.6545
+    },
+    {
+     "arm": "pooled",
+     "mean": 0.2137,
+     "median": 0.2543,
+     "n_cells": 110,
+     "pass_rate": 0.3455,
+     "positive_rate": 0.6545
+    },
+    {
+     "arm": "ensemble",
+     "mean": 0.2043,
+     "median": 0.2746,
+     "n_cells": 110,
+     "pass_rate": 0.3182,
+     "positive_rate": 0.6273
+    }
+   ]
+  }
+ }
+}

@@ -153,14 +153,19 @@ def test_twelve_of_fourteen_are_still_unresolved_and_which_two_are_not():
     # It is the first row on the third fee form `notional_bps_min_v1`.
     # v2 CLOSES 2026-10-05 where v3 opens and is retained, so a September
     # decision still resolves the 2.34 it was charged.
-    assert len(reg.schedules) == 18
+    # Twenty-one as of 2026-10-16: SPY.US, EURUSD.FOREX, XAUUSD.FOREX v1
+    # (F12, addendum 767) - interim, UNMEASURED, every band unresolved.
+    assert len(reg.schedules) == 21
     assert sorted(resolved) == ["BTC-USD@2", "XRP-USD@1"], sorted(resolved)
     # 13 -> 14 on 2026-10-05: ISUS v3 (G37, addendum 573). Same reason as
     # v1 and v2 - the 20bps spread placeholder is unverified, so the row is
     # unresolved for a band even though its commission is MEASURED.
     # 14 -> 16 on 2026-10-16: AMD.US v2 and CHRW.US v2 (F81, CL-281), slippage
     # and impact still unmeasured on the US rows.
-    assert len(unresolved) == 16, sorted(unresolved)
+    # 16 -> 19 on 2026-10-16: SPY.US, EURUSD.FOREX, XAUUSD.FOREX v1 (F12) -
+    # two bounds for points, one Roll-15m point with slippage and impact
+    # unmeasured; none has a measured band.
+    assert len(unresolved) == 19, sorted(unresolved)
     for closed in ("BTC-USD@1", "MXNZAR.FOREX@1", "CHFZAR.FOREX@1"):
         assert closed in unresolved, (
             f"{closed} is a CLOSED period and keeps its unmeasured mark")

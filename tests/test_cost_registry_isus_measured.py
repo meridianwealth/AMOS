@@ -171,7 +171,14 @@ def test_every_other_schedule_keeps_the_form_it_had():
         forms.setdefault(resolve_form(s), []).append(
             f"{s.instrument_id}@{s.venue}v{s.version}")
     on_new = forms.get(NOTIONAL_MIN_FORM, [])
-    assert on_new == ["ISUS@ibkrv3"], f"new form carries {on_new}"
+    # F12 (2026-10-16, addendum 767): EURUSD.FOREX v1 and XAUUSD.FOREX v1 are
+    # registered ON this form, because IBKR's USD 2.00 is a per-order MINIMUM
+    # for forex and metals exactly as GBP 1.00 is for ISUS — each row declares
+    # it through `commission_min_usd`, which is the invariant this test holds.
+    # The three crosses still carry the minimum as an ADD (notional_bps_v1);
+    # that is a fault row of its own, logged the same day, and not changed here.
+    assert on_new == ["ISUS@ibkrv3", "EURUSD.FOREX@ibkrv1",
+                      "XAUUSD.FOREX@ibkrv1"], f"new form carries {on_new}"
     assert len(forms.get(NOTIONAL_FORM, [])) >= 8
     assert len(forms.get(PER_SHARE_FORM, [])) >= 4
 

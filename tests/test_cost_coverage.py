@@ -46,8 +46,18 @@ def test_the_targeted_and_registered_universes_are_DISJOINT():
     targeted = {(r["instrument"], r["venue"]) for r in rows}
     registered = {(s.instrument_id, s.venue)
                   for s in build_default_registry().schedules}
-    assert len(registered) == 10
-    assert targeted & registered == set(), sorted(targeted & registered)
+    # *Dated 2026-10-16 (F12, addendum 772): THE FINDING HAS MOVED, and this is
+    # where it shows.* Hussain's option (D) (addendum 767) registered three
+    # instruments the fabric also targets — SPY.US, EURUSD.FOREX and
+    # XAUUSD.FOREX at ibkr — so the two universes now MEET on exactly those
+    # three pairs, by ruling and not by drift. Ten -> thirteen registered. The
+    # next test's instruction applies ("update the numbers with the reason; do
+    # not delete the test"): the intersection is pinned by name, so a fourth
+    # meeting point cannot appear unnoticed.
+    assert len(registered) == 13
+    meet = {("SPY.US", "ibkr"), ("EURUSD.FOREX", "ibkr"), ("XAUUSD.FOREX", "ibkr")}
+    assert targeted & registered == (meet & targeted), sorted(targeted & registered)
+    assert (registered - meet) & targeted == set()
 
 
 def test_zero_of_the_targeted_rows_is_priceable_and_the_line_says_so():

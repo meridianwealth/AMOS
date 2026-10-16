@@ -522,9 +522,21 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
     # fallback) with a LIVE one-tick floor. A CORRECTION: v1 CLOSES 2026-10-16
     # where v2 opens and is retained, so a September decision known then
     # still resolves the 0.16 / 0.65 it was charged.
-    assert len(schedules) == 18
+    # Twenty-one as of 2026-10-16: SPY.US, EURUSD.FOREX and XAUUSD.FOREX v1
+    # (`F12`, addendum 767 option (D), research/R-F12-registered-costs.md) —
+    # three FIRST versions, so no `VERSION_STEPS` row; each interim,
+    # UNMEASURED and PROVISIONAL pending Hussain's confirm, registered so the
+    # five fitting arms can be re-run at registered costs on all five of
+    # CL-18's instruments. Two of the three spread points are one-sided 99%
+    # UPPER BOUNDS (Roll unidentified) and say so on the row.
+    assert len(schedules) == 21
     versioned = {(s.schedule_id, s.version) for s in schedules}
     assert versioned == {
+        ("USEQ_SPY_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
+        ("FX_EURUSD_IBKR_INTERIM_UNMEASURED", "1"),
+        # METAL_, not FX_: spot gold declares asset_class "commodity" so it
+        # cannot become the fx class's widest open cross.
+        ("METAL_XAUUSD_IBKR_INTERIM_UNMEASURED", "1"),
         ("FX_MXNZAR_IBKR_INTERIM_UNMEASURED", "2"),
         ("KRAKEN_BTC_USD_SPOT_TAKER", "1"),
         ("KRAKEN_BTC_USD_SPOT_TAKER", "2"),

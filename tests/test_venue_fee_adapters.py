@@ -81,8 +81,16 @@ def test_the_two_forms_are_disjoint_across_every_registered_schedule(registered)
         assert base.resolve_form(s) in (base.NOTIONAL_FORM,
                                         base.PER_SHARE_FORM)
 
-    assert [b[0] for b in both] == ["ISUS_IBKR_MEASURED@3"], (
-        f"a row other than ISUS v3 now carries both field groups: {both}")
+    # *Dated 2026-10-16 (F12, addendum 772).* Two more rows DECLARE the third
+    # form: EURUSD.FOREX v1 and XAUUSD.FOREX v1 carry IBKR's USD 2.00 per-order
+    # minimum as `commission_min_usd` — a floor, G37's measured arithmetic —
+    # rather than the flat ADD the three crosses still carry (fault CL-300).
+    # Named here so a fourth cannot appear unnoticed; the invariant below
+    # (every both-carrying row resolves to the DECLARED form) is unchanged.
+    assert sorted(b[0] for b in both) == [
+        "FX_EURUSD_IBKR_INTERIM_UNMEASURED@1", "ISUS_IBKR_MEASURED@3",
+        "METAL_XAUUSD_IBKR_INTERIM_UNMEASURED@1"], (
+        f"a row other than the three declared ones carries both field groups: {both}")
     for _name, form, _n, _p in both:
         assert form == base.NOTIONAL_MIN_FORM, (
             "a both-carrying row resolved to an inferred form, so the "
@@ -143,7 +151,12 @@ def test_the_counts_per_form_are_measured_not_assumed(registered):
     # quotes with a LIVE one-tick floor. **The form is unchanged for the
     # fourth time**: a per-share commission with a minimum and a maximum is
     # still that, whatever the spread leg beside it reads.
-    assert len(by[base.PER_SHARE_FORM]) == 6, sorted(
+    # SEVEN per-share as of 2026-10-16 (F12, addendum 772): SPY.US v1 on the
+    # same per-share leg as the four 2026-09-22 names, with a bound for its
+    # spread point. The form is unchanged for the fifth time. The eleven
+    # notional rows are unchanged: EURUSD and XAUUSD went to the MINIMUM form,
+    # which the test above names.
+    assert len(by[base.PER_SHARE_FORM]) == 7, sorted(
         s.schedule_id for s in by[base.PER_SHARE_FORM])
 
 

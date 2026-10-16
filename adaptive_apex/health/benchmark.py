@@ -760,6 +760,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-298": "K09",
     # seasonality: the rule's window and its cited E15a convention disagree
     "CL-299": "K05",
+    # fx crosses' per-order minimum modelled as an add (rate PLUS minimum),
+    # the ISUS v2 mis-model repeated
+    "CL-300": "K05",
+    # a universe bucket whose vendor suffix the class parser reads as another
+    # asset class
+    "CL-301": "K05",
     # a from-worktree shared file committed with a peer's placeholder text
     # appended between dry run and commit; plant: append a block carrying {N}
     # to CLAUDE.md after the dry run

@@ -89,13 +89,23 @@ def widest_open_fx_side_cost_bps(registry=None) -> float:
     Open means `effective_to is None`: a closed schedule describes a period the
     estate has left, and including it would hold the class cost at a superseded
     cross's width forever.
+
+    `F12` (2026-10-16, addendum 767's registration act): an fx cross is one
+    whose schedule DECLARES `asset_class == "fx"`, no longer one whose id
+    contains the vendor suffix `FOREX`. The suffix was a spelling proxy that
+    held while every `.FOREX` row was a currency pair; `XAUUSD.FOREX` is spot
+    gold, registered that day with `asset_class="commodity"`, and on the old
+    proxy its side cost (1.50 + 6.48 bps) would have become the fx class
+    figure charged to every fx paper strategy — a gold figure moving four
+    currency strategies' charges by +29%. The invariant is unchanged: the
+    class figure IS the widest open fx cross.
     """
     if registry is None:
         from adaptive_apex.execution.cost_registry import build_default_registry
         registry = build_default_registry()
     sides = [(s.spread_bps + s.commission_bps, s.instrument_id)
              for s in registry.schedules
-             if "FOREX" in s.instrument_id and s.effective_to is None]
+             if s.asset_class == "fx" and s.effective_to is None]
     if not sides:
         raise FxClassCostAbsent(
             "no OPEN fx cross is registered, so the fx class side cost cannot "
@@ -143,6 +153,12 @@ def registered_classes(*, registry=None) -> dict:
     return _REGISTERED_CLASSES
 
 
+#: ISO 4217's precious-metal codes (Table A.1: XAU, XAG, XPT, XPD) — the base
+#: of a vendor `.FOREX` symbol that is a METAL quoted in a currency, not a
+#: currency pair. `F12` / CL-301, 2026-10-16.
+SPOT_METAL_ISO_CODES = frozenset({"XAU", "XAG", "XPT", "XPD"})
+
+
 def class_from_suffix(instrument: str) -> Optional[str]:
     """The vendor-suffix parse, unchanged, for an instrument nobody has priced.
 
@@ -154,6 +170,17 @@ def class_from_suffix(instrument: str) -> Optional[str]:
     if inst.endswith(".CC"):
         return "crypto"
     if inst.endswith(".FOREX"):
+        # `F12` / CL-301 (2026-10-16): the vendor spells spot metals as
+        # `.FOREX` pairs (XAUUSD.FOREX ...), and config/instrument_universe.yaml
+        # declares those four rows `commodity`. A metal is not a currency: the
+        # base code is one of ISO 4217's precious-metal "X" codes (XAU gold,
+        # XAG silver, XPT platinum, XPD palladium — PRIMARY, ISO 4217 Table
+        # A.1), which no currency pair carries. Measured before the change: the
+        # parse read all four `fx`, so a metal with no schedule was priced at
+        # the fx class's side cost and the commodity block in
+        # `data_vendors/witnesses.py` never reached it.
+        if inst[:3] in SPOT_METAL_ISO_CODES:
+            return "commodity"
         return "fx"
     if inst.endswith(".COMM"):
         return "commodity"

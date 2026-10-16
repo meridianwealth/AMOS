@@ -130,7 +130,7 @@ def test_the_fx_class_cost_IS_the_widest_OPEN_cross():
     reg = build_default_registry()
     open_sides = [(s.spread_bps + s.commission_bps, s.instrument_id)
                   for s in reg.schedules
-                  if "FOREX" in s.instrument_id and s.effective_to is None]
+                  if s.asset_class == "fx" and s.effective_to is None]
     assert SIDE_COST_BY_CLASS["fx"] == pytest.approx(max(open_sides)[0] / 1e4)
     assert SIDE_COST_BY_CLASS["fx"] != pytest.approx((0.20 + 29.25) / 1e4)
 
@@ -141,7 +141,7 @@ def test_CLOSED_schedules_are_EXCLUDED_or_the_figure_never_falls():
     precisely how the literal got stuck at MXNZAR's v1 for twenty days."""
     reg = build_default_registry()
     closed = [s.spread_bps + s.commission_bps for s in reg.schedules
-              if "FOREX" in s.instrument_id and s.effective_to is not None]
+              if s.asset_class == "fx" and s.effective_to is not None]
     assert closed, "no closed fx schedule: this test has nothing to prove"
     assert widest_open_fx_side_cost_bps() < max(closed), (
         "the widest OPEN cross is not tighter than the widest closed one, so "
@@ -153,7 +153,7 @@ def test_it_stays_CONSERVATIVE_the_widest_and_not_a_mean():
     per-cross truth refuses. Deliberately the max."""
     reg = build_default_registry()
     sides = [s.spread_bps + s.commission_bps for s in reg.schedules
-             if "FOREX" in s.instrument_id and s.effective_to is None]
+             if s.asset_class == "fx" and s.effective_to is None]
     assert widest_open_fx_side_cost_bps() == max(sides)
     assert widest_open_fx_side_cost_bps() > sum(sides) / len(sides)
 

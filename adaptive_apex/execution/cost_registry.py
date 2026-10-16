@@ -1952,12 +1952,38 @@ def fx_cross_ibkr_interim(instrument_id: str,
                           #: byte-identical.
                           commission_bps: float = 0.20,
                           commission_flat_usd: float = 2.00,
-                          extra_gaps: tuple = ()) -> CostSchedule:
+                          extra_gaps: tuple = (),
+                          #: `F12` (2026-10-16, addendum 767): the keywords
+                          #: below exist so a NON-cross priced on IBKR's
+                          #: notional form (EURUSD on the MINIMUM form, spot
+                          #: gold with storage) is built by the same function
+                          #: with no fee leg re-typed (R-002). Every default
+                          #: reproduces the three crosses byte-for-byte.
+                          commission_min_usd: float = 0.0,
+                          custody_annual_bps: float = 0.0,
+                          asset_class: str = "fx",
+                          schedule_id: Optional[str] = None,
+                          base_gaps: Optional[tuple] = None) -> CostSchedule:
     """One fx cross's interim IBKR schedule — see the block comment above
     for componentization and provenance. Registered per cross so each
-    carries its own measured-from-data spread rather than a class blur."""
+    carries its own measured-from-data spread rather than a class blur.
+
+    `commission_min_usd > 0` carries the per-order minimum as a FLOOR
+    (`notional_bps_min_v1`, the form `G37` measured on ISUS: `resolve_form`
+    reads the row's own fields), in which case the flat ADD must be zero —
+    passing both is refused, because that would charge the minimum twice.
+    `base_gaps=None` keeps the crosses' own `_FX_STATED_GAPS`; a non-cross
+    passes its own tuple, since the crosses' first gap names a Corwin-Schultz
+    daily estimate it does not carry."""
+    if commission_min_usd > 0 and commission_flat_usd > 0:
+        raise CostRegistryMisuse(
+            f"{instrument_id}: a per-order MINIMUM (commission_min_usd) and a "
+            "flat ADD (commission_flat_usd) on one row would charge the same "
+            "USD twice; IBKR's published figure is one or the other")
+    gaps = _FX_STATED_GAPS if base_gaps is None else tuple(base_gaps)
     return CostSchedule(
-        schedule_id=f"FX_{instrument_id.split('.')[0]}_IBKR_INTERIM_UNMEASURED",
+        schedule_id=(schedule_id if schedule_id is not None else
+                     f"FX_{instrument_id.split('.')[0]}_IBKR_INTERIM_UNMEASURED"),
         version=version,
         venue="ibkr",
         account_class="retail_spot",
@@ -1977,14 +2003,15 @@ def fx_cross_ibkr_interim(instrument_id: str,
         impact_coefficient=0.0,
         transaction_tax_bps=0.0,
         fx_conversion_bps=0.0,
-        custody_annual_bps=0.0,
+        custody_annual_bps=custody_annual_bps,
         typical_hold_days=0.0,
-        stated_gaps=_FX_STATED_GAPS + extra_gaps,
+        stated_gaps=gaps + tuple(extra_gaps),
         #: v1's gaps: the spread is Corwin-Schultz at DAILY inputs and that
         #: estimator is REFUTED at this frequency (addendum 405). A v2 that
         #: replaces it with Roll-15m passes a narrower set.
         unmeasured_uncertainty=unmeasured,
-        asset_class="fx",
+        asset_class=asset_class,
+        commission_min_usd=commission_min_usd,
     )
 
 
@@ -2075,7 +2102,12 @@ def us_equity_ibkr_tiered(instrument_id: str, spread_bps: float,
                           effective_to: Optional[date] = None,
                           recorded_at: Optional[date] = None,
                           spread_floor_tick_usd: float = 0.0,
-                          extra_gaps: tuple = ()) -> CostSchedule:
+                          extra_gaps: tuple = (),
+                          #: `F12` (2026-10-16): a row whose spread POINT is a
+                          #: BOUND rather than a measurement names `spread_cost`
+                          #: unmeasured; the default is the 2026-09-22 rows' set.
+                          unmeasured: tuple = ("slippage", "market_impact"),
+                          base_gaps: Optional[tuple] = None) -> CostSchedule:
     """One US-listed equity's interim IBKR tiered schedule — see the
     block comment above for componentization and provenance. Registered
     per instrument (the registry applies no class default) so each
@@ -2086,7 +2118,9 @@ def us_equity_ibkr_tiered(instrument_id: str, spread_bps: float,
     live one-tick floor) is built by the same function, with the fee leg
     re-typed nowhere (R-002). Every default reproduces the 2026-09-22 rows
     byte-for-byte; `cell_cost._us_tiered_round_trip_bps` calls the
-    positional form and is unchanged."""
+    positional form and is unchanged. `base_gaps=None` keeps
+    `_US_EQUITY_STATED_GAPS`; SPY.US (`F12`) passes its own, since the
+    2026-09-22 gaps describe a one-tick point it does not carry."""
     return CostSchedule(
         schedule_id=f"USEQ_{instrument_id.split('.')[0]}_IBKR_TIERED_INTERIM_UNMEASURED",
         version=version,
@@ -2108,10 +2142,12 @@ def us_equity_ibkr_tiered(instrument_id: str, spread_bps: float,
         fx_conversion_bps=0.0,
         custody_annual_bps=0.0,
         typical_hold_days=0.0,
-        stated_gaps=_US_EQUITY_STATED_GAPS + tuple(extra_gaps),
-        #: spread_cost is NOT listed: Roll-15m is recorded as its band,
-        #: measured. Slippage and impact are zero and never measured.
-        unmeasured_uncertainty=("slippage", "market_impact"),
+        stated_gaps=((_US_EQUITY_STATED_GAPS if base_gaps is None
+                      else tuple(base_gaps)) + tuple(extra_gaps)),
+        #: spread_cost is NOT listed on the 2026-09-22 rows: Roll-15m is
+        #: recorded as their band, measured. Slippage and impact are zero and
+        #: never measured. (`F12`: a caller whose point is a bound adds it.)
+        unmeasured_uncertainty=tuple(unmeasured),
         asset_class="equity",
         commission_per_share_usd=IBKR_US_TIERED_PER_SHARE_USD,
         commission_min_usd=IBKR_US_TIERED_MIN_USD,
@@ -2219,6 +2255,268 @@ def us_equity_ibkr_tiered_v2(instrument_id: str, spread_bps: float,
         recorded_at=US_EQUITY_QUOTE_RECORDED,
         spread_floor_tick_usd=US_TICK_USD,
         extra_gaps=_US_EQUITY_QUOTE_GAPS + (f"BASIS: {basis}.",))
+
+
+# ------------------------------------------------ `F12` / addendum 767, option (D)
+# Three schedules registered 2026-10-16 so the five fitting arms (CL-45 / CL-51,
+# `scripts/mc_fit_arms.py`) can be re-run at REGISTERED costs on all five of
+# CL-18's instruments before Hussain chooses the creation loop's pre-registered
+# object. Until this act three of the five resolved `CostScheduleAbsent` and
+# the arm ranking rested on two instruments 93x apart (addendum 640).
+#
+# ALL THREE ARE INTERIM, UNMEASURED and PROVISIONAL pending Hussain's confirm —
+# the footing the fx crosses were registered on (addenda 266 / 267). Each
+# figure's basis is stated here in the same breath (R1). None is a venue quote
+# or a fill: the quote sampler needs the gateway login, deferred to the end of
+# the cost order by Hussain on 2026-09-23. What closes each: one quote sample
+# per name through `scripts/ibkr_quote_spread.py` (the delayed feed suffices
+# for SPY — `spread_estimate.quote_rth_summary` reads it, F81).
+#
+# TWO OF THE THREE SPREADS ARE UPPER BOUNDS, NOT POINTS, and that is said on the
+# row. Roll (1984) on 15-minute closes is UNIDENTIFIED on SPY.US over every
+# one-year window since 2021 (|z| <= 0.97: the bounce is below the estimator's
+# resolution on the most liquid ETF there is) and on the only intraday gold
+# series the vendor serves. An unidentified estimate has no point to charge;
+# what it has is the largest spread its gamma1 does not reject at the ruled
+# one-sided 99% (`spread_estimate.roll_upper_bound_bps`, the gamma-scale form
+# of the bound `cell_cost` charges on identified names — addendum 757). The
+# daily-bar estimators were tried for gold and REFUTED on planted worlds at
+# gold's own volatility (research/R-F12-registered-costs.md §4: EDGE reads
+# ~12 bps whether the planted spread is 0, 1, 5 or 15), so no daily figure is
+# a measurement of anything. A bound charged as the point is the CONSERVATIVE
+# direction — it admits fewer cells and ranks a cost-sensitive arm lower —
+# which the fit-arms reading must carry (and does: the sensitivity at the fee
+# floor is in the same artifact).
+F12_REGISTERED = date(2026, 10, 16)
+F12_ROLL_WINDOW = ("2025-10-16", "2026-10-16")       # the registry's own one-year window
+
+# SPY.US / ibkr — the per-share TIERED method of addendum 325, the fee leg
+# untouched (`us_equity_ibkr_tiered`). Spread by the registry's path as
+# addendum 765 has it: no quote record exists for SPY, so the THIN rule — the
+# one-sided 99% upper bound of its own Roll-15m — with the live one-tick floor
+# (R-F81-1) beneath it.
+#   point 7.11 bps — DERIVED FROM DATA: `roll_upper_bound_bps` over the 6,564
+#     15-minute closes of 2025-10-16..2026-10-15 (`tests/fixtures/
+#     SPY_US_15m_roll_window.csv`, EODHD intraday, resampled from 5m);
+#     UNIDENTIFIED (gamma1 -1.8e-8, se 4.7e-8, z -0.39); raw Roll 2.69.
+#   band 5.09 bps — DERIVED FROM DATA: the sd of the same bound over five
+#     year-stepped windows (7.11 / 18.71 / 6.35 / 8.86 / 7.79; the 2024-25
+#     window carries the April 2025 volatility), the WIDER of G16's two
+#     dispersion tests; the raw estimates' sd is 1.96.
+#   floor: one tick, USD 0.01 (Rule 612), live at the lookup price — 0.13 bps
+#     at the 2026-10-15 close of 771.79.
+#   WHAT THIS OVERSTATES: SPY's quoted spread is one tick for most of the
+#     regular session in every public venue statistic (grade C, uncited on
+#     the row); 7.11 bps is ~55x that. Stated; the bound is what the data
+#     allow and a floor published as the point is the defect F81 corrected.
+SPY_US_ROLL_UPPER_BPS = 7.11
+SPY_US_ROLL_UPPER_BAND_BPS = 5.09
+SPY_US_ROLL_RAW_BPS = 2.69
+_SPY_US_STATED_GAPS = (
+    "Interim, unmeasured schedule — no live IBKR fill and no quote record "
+    "exists for SPY.US. Commission, minimum, maximum and venue fees are IBKR's "
+    "published tiered figures as the 2026-09-22 rows carry them (as read via "
+    "secondary quotation; verify before any order); SEC Section 31 and FINRA "
+    "TAF are primary-sourced and dated.",
+    "THE SPREAD POINT IS A ONE-SIDED 99% UPPER BOUND, NOT A MEASUREMENT. Roll "
+    "(1984) on the estate's own 15-minute closes is UNIDENTIFIED on SPY over "
+    "every one-year window since 2021: the bid-ask bounce is below the "
+    "estimator's resolution. 7.11 bps is the largest spread the 2025-10-16.."
+    "2026-10-15 window does not reject (raw estimate 2.69); the true quoted "
+    "spread is, by every public venue statistic, about one tick (0.13 bps at "
+    "771.79), so this figure overstates by roughly fifty times, in the "
+    "conservative direction. The live one-tick floor beneath it is the only "
+    "part that is a true bound from below. What closes it: ONE regular-hours "
+    "quote sample through scripts/ibkr_quote_spread.py (the delayed feed is "
+    "enough — F81's reader), behind the gateway login deferred 2026-09-23.",
+    "RESEARCH-ONLY: config/instrument_universe.yaml screens SPY.US "
+    "FAIL-as-fund (a conventional unscreened S&P 500 fund; equivalent "
+    "SPUS.US) and compliance/eligibility_registry.py records it as rejected. "
+    "This schedule prices SPY as the RESEARCH OBJECT the fitting arms were "
+    "measured on (CL-18, CL-45); it makes nothing tradeable, and the screens "
+    "still decide. A schedule for the screened equivalent is a separate "
+    "registration.",
+    "Pass-through fees on commission, slippage, market impact and custody are "
+    "not modelled (0.0, not measured at zero); the USD 0.35 minimum dominates "
+    "below ~USD 100 of notional.",
+)
+
+# EURUSD.FOREX / ibkr — the fx-cross method of addendum 266 as G16 re-measured
+# it: Roll on 15-minute closes, point and year-stepped band; IBKR's published
+# forex tier for the fee leg — BUT carried on the MINIMUM form (`G37`), because
+# IBKR's USD 2.00 is a per-order minimum, not an add. The three crosses still
+# carry it as an add (`notional_bps_v1`); that is logged through the fault
+# door on 2026-10-16 as its own row and NOT corrected here (a cost act on four
+# live paper strategies is not this registration's to take).
+#   commission 0.20 bps, min USD 2.00 — PRIMARY: IBKR's published tiered forex
+#     commission (<= USD 1bn monthly tier), the same read as 2026-09-11.
+#   point 1.40 bps — DERIVED FROM DATA: Roll-15m over the 23,739 closes of
+#     2025-10-16..2026-10-16 (`tests/fixtures/EURUSD_FOREX_15m_roll_window.csv`),
+#     IDENTIFIED (z -3.26, se 0.21, the se measured to cover). Charged at the
+#     POINT, as every fx cross is (G16/G17/G18) — the fx method as assigned —
+#     and not at the 99% bound (1.83), which addendum 757 ratified for US
+#     equities only. Stated so the asymmetry against SPY is on the row.
+#   band 0.57 bps — DERIVED FROM DATA: the sd of the raw Roll over five
+#     year-stepped windows (1.40 / 1.27 / 1.03 / 1.92 / 2.45), the wider of
+#     G16's two tests (the delta-method se is 0.21).
+#   DIRECTION, carried from X21: on CHFZAR, the one cross with both feeds,
+#     EODHD Roll-15m read 2.39x wider than IBKR IDEALPRO's realtime quotes.
+#     EUR.USD at IDEALPRO quotes a fraction of a basis point in liquid hours,
+#     so 1.40 most likely OVERSTATES — the conservative direction. No
+#     correction applied; 2.39x is one cross and not a factor.
+EURUSD_ROLL15M_BPS = 1.40
+EURUSD_ROLL15M_BAND_BPS = 0.57
+EURUSD_IBKR_COMMISSION_BPS = 0.20
+EURUSD_IBKR_COMMISSION_MIN_USD = 2.00
+_EURUSD_STATED_GAPS = (
+    "Interim, unmeasured schedule — no live IBKR forex fill exists for EUR.USD "
+    "on this account. Commission is IBKR's published tiered forex figure "
+    "(primary source, read 2026-09-11 and again 2026-10-16), carried as the "
+    "per-order MINIMUM it is (max(USD 2.00, 0.20 bps x notional)) rather than "
+    "the add the three crosses still carry; the minimum dominates below ~USD "
+    "100k of notional, so the resolved bps understate nothing at small size "
+    "and the small-ticket distortion is the flat fee's, disclosed.",
+    "SPREAD DERIVED FROM EODHD, NOT FROM IBKR: Roll (1984) on the estate's own "
+    "15-minute closes over the year to 2026-10-16, IDENTIFIED, charged at the "
+    "point (the fx method of G16/G17/G18), band the sd across year-stepped "
+    "windows. On the one cross with both feeds EODHD read 2.39x wider than "
+    "IDEALPRO's realtime quotes (X21), so this most likely overstates; no "
+    "correction is applied. What closes it: one realtime quote window at "
+    "IDEALPRO, behind the gateway login.",
+    "slippage and market_impact are not modelled (0.0, not measured at zero); "
+    "there is no fx depth feed.",
+)
+
+# XAUUSD.FOREX / ibkr — spot (London) gold. The assignment names the fx-cross
+# method; the fee leg is NOT forex's, because the primary source for metals is
+# IBKR's metals page, and the spread cannot be Roll-15m over a year, because
+# the vendor serves no such series. Both deviations are stated, not glossed.
+#   commission 1.50 bps, min USD 2.00 — IBKR's published London Gold tier 1
+#     (trade value <= USD 500,000: 1.5 bps; 1.0 bps to USD 1m; 0.7 above; the
+#     USD 2.00 minimum on tier 1 only), AS READ 2026-10-16 via search
+#     excerpts of IBKR's own regional metals pricing pages — the pages return
+#     HTTP 403 to this environment, the same gap the US rows recorded on
+#     2026-09-22. VERIFY against the account's own pricing page. Tier 1 is
+#     registered because every notional this estate trades sits inside it.
+#   custody 10 bps a year — IBKR's published London Gold storage, 0.10% p.a.,
+#     same read. `typical_hold_days` is 0.0 so it is CARRIED and not CHARGED:
+#     the hold is the strategy's, not the schedule's, and no caller passes one.
+#   point 6.48 bps — DERIVED FROM DATA, AND A BOUND: `roll_upper_bound_bps`
+#     over the ONLY intraday gold series EODHD serves — 427 15-minute closes,
+#     2023-01-29..2023-02-03 (`tests/fixtures/XAUUSD_FOREX_15m_roll_window.csv`;
+#     a refetch over the vendor's whole 2020-10 .. 2026-10 span returned these
+#     same 427 bars and the 1h endpoint served nothing). UNIDENTIFIED (z +1.54:
+#     positive autocorrelation, no bounce visible). One stale week; stated.
+#   band 0.0 and `spread_cost` UNMEASURED — one window can produce no
+#     between-window dispersion, and the registry's convention for a width
+#     that is not a measurement is the declared unmeasured set (G08), never a
+#     zero that reads as precision.
+#   WHY NOT A DAILY ESTIMATOR: EDGE / Corwin-Schultz / Abdi-Ranaldo on gold's
+#     daily OHLCV read 6.6..16.7 / 22.9..45.9 / 0..61.8 bps across five years;
+#     on planted worlds at gold's measured 1.6% daily volatility EDGE reads a
+#     median ~12 bps whether the planted spread is 0, 1, 5 or 15 bps
+#     (research note §4). Indistinguishable states: hold, never decide.
+XAUUSD_ROLL_UPPER_BPS = 6.48
+XAUUSD_IBKR_COMMISSION_BPS = 1.50
+XAUUSD_IBKR_COMMISSION_MIN_USD = 2.00
+XAUUSD_IBKR_STORAGE_ANNUAL_BPS = 10.0
+_XAUUSD_STATED_GAPS = (
+    "Interim, unmeasured schedule — no live IBKR metals fill exists on this "
+    "account. Commission (1.5 bps, USD 2.00 minimum, London Gold tier 1 <= "
+    "USD 500k) and storage (0.10% a year) are IBKR's published metals figures "
+    "AS READ 2026-10-16 via search excerpts of its own regional pricing pages, "
+    "which return HTTP 403 to this environment: verify before any order. "
+    "Storage is carried on the row and charged by nothing, because no caller "
+    "passes a hold.",
+    "THE SPREAD POINT IS A ONE-SIDED 99% UPPER BOUND ON ONE STALE WEEK, NOT A "
+    "MEASUREMENT. The vendor serves exactly 427 15-minute closes of gold "
+    "(2023-01-29..2023-02-03) and no hourly bars; Roll is UNIDENTIFIED on "
+    "them (z +1.54) and 6.48 bps is the largest spread that week does not "
+    "reject. Every daily-bar estimator was refuted on planted worlds at "
+    "gold's own volatility (EDGE ~12 bps whether the truth is 0 or 15). "
+    "What closes it: one realtime quote window for XAUUSD at IBKR, behind "
+    "the gateway login deferred 2026-09-23.",
+    "THE INSTRUMENT PRICED IS THE RESEARCH OBJECT, NOT THE TRADE ROUTE. "
+    "config/instrument_universe.yaml screens XAUUSD.FOREX PASS-physical-route "
+    "with trade_via GLD.US / SGLN.L / PHYS.US: the account would hold an "
+    "exchange-traded physical-gold product, each a separate per-share or LSE "
+    "registration, not spot gold; and IBKR's London Gold is unallocated "
+    "metal, whose standing under the physical-route screen is the screen's "
+    "to say, not this registry's. This row prices the series the fitting "
+    "arms were measured on.",
+    "asset_class is declared COMMODITY (the universe's own word), not fx: the "
+    "vendor suffix is a spelling. Declared so that spot gold cannot become "
+    "the fx class's widest open cross (testing/asset_access.py), and so that "
+    "paper's class fallback, which has no commodity entry, BLOCKS rather than "
+    "charges a currency's fee. The suffix parse (testing/asset_access.py "
+    "class_from_suffix) read all four of the universe's metals fx until this "
+    "act; it now reads ISO 4217's metal codes XAU/XAG/XPT/XPD as commodity, "
+    "so the two classifiers agree on this row (fault CL-301, logged the same "
+    "day; its universe-read design and the commodity class cost stay open).",
+    "slippage and market_impact are not modelled (0.0, not measured at zero).",
+)
+
+
+def spy_us_ibkr_tiered_interim() -> CostSchedule:
+    """SPY.US v1 (`F12`): the US builder's fee leg, a bound for a point, a
+    live tick floor, and `spread_cost` named unmeasured."""
+    return us_equity_ibkr_tiered(
+        "SPY.US", SPY_US_ROLL_UPPER_BPS, SPY_US_ROLL_UPPER_BAND_BPS,
+        version="1", effective_from=F12_REGISTERED, recorded_at=F12_REGISTERED,
+        spread_floor_tick_usd=US_TICK_USD,
+        unmeasured=("spread_cost", "slippage", "market_impact"),
+        base_gaps=_SPY_US_STATED_GAPS,
+        extra_gaps=(f"BASIS: Roll-15m one-sided 99% upper bound, window "
+                    f"{F12_ROLL_WINDOW[0]}..{F12_ROLL_WINDOW[1]}, 6,564 closes, "
+                    f"UNIDENTIFIED, raw {SPY_US_ROLL_RAW_BPS} bps; band the sd of "
+                    "the bound over five year-stepped windows.",))
+
+
+def eurusd_ibkr_interim() -> CostSchedule:
+    """EURUSD.FOREX v1 (`F12`): the fx builder on the MINIMUM fee form."""
+    return fx_cross_ibkr_interim(
+        "EURUSD.FOREX", EURUSD_ROLL15M_BPS, version="1",
+        effective_from=F12_REGISTERED, recorded_at=F12_REGISTERED,
+        spread_band_bps=EURUSD_ROLL15M_BAND_BPS,
+        commission_bps=EURUSD_IBKR_COMMISSION_BPS, commission_flat_usd=0.0,
+        commission_min_usd=EURUSD_IBKR_COMMISSION_MIN_USD,
+        # the spread is Roll-15m IDENTIFIED with a measured band, so it leaves
+        # the unmeasured set as MXNZAR v2's did; slippage and impact stay
+        unmeasured=("slippage", "market_impact"),
+        base_gaps=_EURUSD_STATED_GAPS,
+        extra_gaps=(f"BASIS: Roll-15m point, window {F12_ROLL_WINDOW[0]}.."
+                    f"{F12_ROLL_WINDOW[1]}, 23,739 closes, IDENTIFIED z -3.26; "
+                    "band the sd of the raw estimate over five year-stepped "
+                    "windows.",))
+
+
+def xauusd_ibkr_interim() -> CostSchedule:
+    """XAUUSD.FOREX v1 (`F12`): spot gold on the fx builder's notional form —
+    metals tier for the fee, storage carried, a one-week bound for a point,
+    class COMMODITY."""
+    return fx_cross_ibkr_interim(
+        "XAUUSD.FOREX", XAUUSD_ROLL_UPPER_BPS, version="1",
+        effective_from=F12_REGISTERED, recorded_at=F12_REGISTERED,
+        spread_band_bps=0.0,
+        commission_bps=XAUUSD_IBKR_COMMISSION_BPS, commission_flat_usd=0.0,
+        commission_min_usd=XAUUSD_IBKR_COMMISSION_MIN_USD,
+        custody_annual_bps=XAUUSD_IBKR_STORAGE_ANNUAL_BPS,
+        asset_class="commodity",
+        schedule_id="METAL_XAUUSD_IBKR_INTERIM_UNMEASURED",
+        unmeasured=("spread_cost", "slippage", "market_impact"),
+        base_gaps=_XAUUSD_STATED_GAPS,
+        extra_gaps=("BASIS: Roll-15m one-sided 99% upper bound over the only "
+                    "427 15-minute closes the vendor serves (2023-01-29.."
+                    "2023-02-03), UNIDENTIFIED z +1.54; no band exists.",))
+
+
+#: The F12 rows in registration order, for the conformance guard and the
+#: fit-arms lookup. (instrument_id, builder).
+F12_SCHEDULES = (
+    ("SPY.US", spy_us_ibkr_tiered_interim),
+    ("EURUSD.FOREX", eurusd_ibkr_interim),
+    ("XAUUSD.FOREX", xauusd_ibkr_interim),
+)
 
 
 #: MEASUREMENT TOLERANCES (2026-09-22, addendum 327) — how close a
@@ -2574,6 +2872,12 @@ def build_default_registry() -> CostRegistry:
             reg.register(us_equity_ibkr_tiered_v2(*v2[inst]))
         else:
             reg.register(us_equity_ibkr_tiered(inst, spread, band))
+    # `F12` (2026-10-16, addendum 767 option (D)): SPY.US, EURUSD.FOREX and
+    # XAUUSD.FOREX, each a first version — no `VERSION_STEPS` row, because a
+    # first version is not a step; `tests/test_cost_registry_corrections.py`
+    # proves the classification set is exactly the steps the registry holds.
+    for _inst, build in F12_SCHEDULES:
+        reg.register(build())
     # `R-COST-CORRECTIONS` (2026-10-09): each CORRECTION step restated over its
     # old range, recorded when the correction was. Point-in-time lookups
     # (`known_by == as_of`) are unchanged by construction.

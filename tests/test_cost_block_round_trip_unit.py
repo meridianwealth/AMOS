@@ -67,12 +67,25 @@ SHARE_PRICES = {"AMD.US": 160.0, "CHRW.US": 100.0,
 
 
 def _registered_rows(registry):
-    """Every (instrument, venue) the registry holds a schedule for, as
-    targeting-table rows. The WHOLE registry, never a sample — ten pairs
-    today, and a schedule added tomorrow is covered without an edit here."""
+    """Every (instrument, venue) the registry holds a schedule for AS OF this
+    file's day, as targeting-table rows. The WHOLE registry, never a sample —
+    ten pairs today, and a schedule added tomorrow is covered without an edit
+    here.
+
+    *Dated 2026-10-16 (F12, addendum 772).* "Added tomorrow" has to be read
+    bitemporally: SPY.US, EURUSD.FOREX and XAUUSD.FOREX were registered that
+    day EFFECTIVE that day, and at this file's frozen `AS_OF` (2026-10-12) the
+    registry correctly answers `CostScheduleAbsent` for them — so a row set
+    that ignored effective dates read three ABSENT blocks and nine of these
+    tests went RED for no defect. The rows are now the pairs with a schedule
+    COVERING `AS_OF`, which is what "the registry holds a schedule for" means
+    on a dated registry. No assertion below changed."""
     return [{"instrument": i, "venue": v, "asset_class": "registered"}
             for i, v in sorted({(s.instrument_id, s.venue)
-                                for s in registry.schedules})]
+                                for s in registry.schedules
+                                if s.effective_from <= AS_OF
+                                and (s.effective_to is None
+                                     or AS_OF < s.effective_to)})]
 
 
 def _blocks_at(size, registry):
