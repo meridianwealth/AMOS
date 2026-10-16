@@ -182,13 +182,22 @@ All derived from data on this tree, read-only, recorded in
 - **The pre-registered flip measurement** (`real.flips`; §0's prediction: fewer than 10% of (pair,
   family) cells flip the direction screen): over the 32 back-adjusted pairs and the 28 families in
   `rs.GRIDS`, **704 cells scored on both vintages** (192 (pair, family) cells skipped because the
-  family needs an auxiliary series the pair does not supply); **20 flipped the direction screen —
+  family needs an auxiliary series the pair does not supply); ~~**20 flipped the direction screen —
   2.84%**; 24 flipped the sign of the dev Sharpe; |ΔSharpe| median 1.4e-5, p90 0.025, max 0.82.
   **The prediction HELD.** The flips are not spread evenly: `macd` 7 of 20, then `dead_cat` 2, and
   one each in eleven families. A re-scale of all history before an ex-date changes the log-return
   series at one bar, so a rule that keys on price LEVELS across that bar (macd's EMAs straddling the
-  event) can flip; a rule keyed on returns does not. Whether a flipped cell is re-judged is the row's
-  own question and is raised, not taken.
+  event) can flip; a rule keyed on returns does not.~~ *(Struck 2026-10-16, same session — a
+  measurement ARTEFACT, found by prod-8a: `scripts/run_specifications.py` `_ema` caches by
+  `(id(series), n)` with no invalidation, so a freed list whose id is recycled is served the OLD
+  series' EMA. Every one of macd's 7 flips was that. The gate now clears the cache before each
+  scoring; the record is `artifacts/mc_f29_restated_caches_2026-10-16_run2.json`.)* **Corrected:
+  13 flipped the direction screen — 1.85%**; 13 flipped the sign of the dev Sharpe; |ΔSharpe| median
+  1.3e-5, p90 0.010, max 0.82; `macd` 0, `dead_cat` 2, one each in eleven families. **The
+  prediction HELD, on both records.** The explanation the struck sentence gave for macd was a story
+  fitted to an artefact, and is withdrawn with it; what remains is that a re-scale of all history
+  before an ex-date moves the log-return series at one bar, and most rules do not notice. Whether a
+  flipped cell is re-judged is the row's own question and is raised, not taken.
 - **The ledger row's size**: a 1990–2026 daily series publishes a vintage row of about 1,170 bytes
   (37 year blocks); a live refresh adds one row per publish per series, so the ledger grows by the
   number of refreshes, never by the number of bars.

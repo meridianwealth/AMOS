@@ -329,6 +329,17 @@ def real_flips(cache_dir: str) -> dict:
                 fn = rs.SINGLE[family]
                 stats = []
                 for series in (a, b):
+                    # The rule engine's `_ema` caches by `(id(series), n)` with
+                    # no invalidation (found by prod-8a, 2026-10-16, logged by
+                    # them): a freed list whose id is recycled is served the
+                    # OLD series' EMA. Cleared before every scoring here so the
+                    # two vintages are each scored on their own bars — the
+                    # first record of this gate (2026-10-16) was taken without
+                    # this and its macd flips are suspect; run2 is the record.
+                    try:
+                        rs._ema.__defaults__[0].clear()
+                    except Exception:                   # noqa: BLE001
+                        pass
                     net = rs.single_returns({"X": series}, family, cand, SCREEN_COST)
                     dated = [(series[k][0], net[k - rs.WARMUP]) for k in range(rs.WARMUP, len(series))]
                     dev_n = boundary_for_dated(dated).index
