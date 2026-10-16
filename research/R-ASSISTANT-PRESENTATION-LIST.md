@@ -132,3 +132,11 @@ Received later the same day: prod-07 F63 (addendum 750, 695d686) — DONE, no ru
    share-weighted plant did not go RED, T_tail is post hoc; no real IBKR fill yet (E-grade check re-opens on a miss).
 
 2. CL-279 — RULED 2026-10-16, "switch to option a" (addendum 751). F47 unblocked.
+Received 2026-10-16 (later): prod-49 F10 (addendum 753, b1624f6) — DONE, no rulings raised. Ratified today:
+R-F72-1 (addendum 752, c2330b1), R-F72-2 (754), R-F72-3 (755) — 754 and 755 travelled in prod-49's b1624f6.
+6. R-CL222-1 (prod-49) — a backtest charges past trades the cost known TODAY (corrected figures apply to their
+   own past dates); point-in-time still askable and named. Break-tested (gate I1/I2).
+7. R-CL224-1 (prod-49) — unregistered US equity priced from its own data: floor = IBKR commission + one tick;
+   liquid = +one tick; thin = +99% upper bound of Roll spread. FUJIY 11.02 -> 73.41, SKFRY -> 194.83 bps.
+8. R-CL223-1 (prod-49) — crypto cells keep the TOUCH round trip, now on a measured kappa (median 0.74, lower
+   95% 0.35 on majors, 110 runs); walk charge only if the bound >= 0.5. Minors unobserved.

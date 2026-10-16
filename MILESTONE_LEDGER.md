@@ -85174,3 +85174,16 @@ FILES: `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: one ratified by Hussain 2026-10-16, verbatim above (R-F72-3); none asked; none self-resolved. Q-F72-A follows.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 756 — R-CL222-1 RATIFIED by Hussain: an edge backtest prices each past trade at the cost KNOWN on the run's own recorded date, so a registered measurement CORRECTION applies to its own past dates; the point-in-time reading stays available, declared on the basis, with its refuted bars counted (2026-10-16)
+
+**Ruled (Hussain, in session with his assistant session amos-assistant, verbatim):** *"a"*. He said it in answer to *"Recommendation: keep (a). Accept?"*, after amos-assistant presented F10's first provisional from addendum 753 (prod-49) in plain terms (a fee found to have been wrong all along is charged at its corrected figure over its own past; "what did we believe then" is still askable and is named, with the bars that carried a refuted figure counted), with its options — (a) the run's own recorded date [built], (b) default to the registry's newest knowledge, (c) keep point-in-time — the sources both ways, the break test and the known gap.
+
+**R-CL222-1, ratified as built.** `price_window` takes `known_by`; its 11 callers pass their recorded date; a lookup whose `known_by` falls on or after a restatement resolves the corrected figure for the old range (addendum 677's `CostSchedule.corrects` / `VERSION_STEPS` in `adaptive_apex/execution/cost_registry.py`); a point-in-time request is declared on the basis and counts its refuted bars. A fee CHANGE (Kraken 40 to 80 bps) is unaffected and applies from its own effective date.
+
+**Break test, as presented** (`scripts/mc_f10_cost_knowledge_and_bounds.py` I1/I2; `artifacts/f10_cost_knowledge_and_bounds_2026-10-16`): 64 restated bars priced corrected, 0 mismatches; point-in-time unchanged on every bar; the known-by-ignored plant goes RED. Sources graded in `research/R-F10-COST-KNOWLEDGE-AND-BOUNDS.md` §3: Croushore & Stark 2001, Croushore 2011 (A — inputs as known then, outcomes at the best vintage; a cost is an outcome); Orphanides 2001 (against — constrains only rules that READ the cost). **Known gap, carried:** a strategy whose own rule reads the cost should read point-in-time for the rule and corrected for its P&L — pre-registered experiment 3 (§9), not built.
+
+**What this changes.** No code: built under addendum 753. Row L67 CR-COST-KNOWLEDGE-AND-BOUNDS's provisional reads RATIFIED where next touched.
+
+RULINGS: one ratified by Hussain 2026-10-16, verbatim above (R-CL222-1, option (a)); none asked; none self-resolved. R-CL224-1 and R-CL223-1 follow.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
