@@ -755,6 +755,11 @@ FAULT_CLASS: Dict[str, str] = {
     # a stale EMA served from an id-keyed cache; plant: two same-length lists
     # in turn, the second read through the first's cache entry
     "CL-297": "K04",
+    # the §E form is required (E15, R1 per field) and recorded nowhere; the
+    # spawn blank check reads a constant table and has never fired
+    "CL-298": "K09",
+    # seasonality: the rule's window and its cited E15a convention disagree
+    "CL-299": "K05",
     # a from-worktree shared file committed with a peer's placeholder text
     # appended between dry run and commit; plant: append a block carrying {N}
     # to CLAUDE.md after the dry run

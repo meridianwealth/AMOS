@@ -1140,6 +1140,22 @@ CLUSTERS = (
         tier=3,
         note="Measure before choosing a remedy: an occasion over the labeller's own depth (1,008 bars) has an effective sample near 40 at the measured inflation, which F59's §7 says cannot carry the test. So shortening the occasion window trades staleness for power, and the trade must be measured on the stale and material worlds of `scripts/mc_adopt_under_cooldown.py`, not argued. Contingent in practice on addendum 763: while nothing is applied the forward heads already expose stale raises DECLINED PROPOSALS at intake — F32-REGIME-LOOPS-NOT-RUNNING: F32 is a loop with no lifecycle; this fault holds on any single sweep that does run; F60-REGIME-WINDOW-UNBOUNDED: F60's mechanism is the LABELLER's threshold window, and it is folded and correct; this is the OCCASION's evidence window over the labeller's output, a different window in a different function; F65-OCCASION-SIZE-LONG-MEMORY: F65 is the coverage test's SIZE under long-memory volatility, which holds on any window; this is WHICH bars the test reads, and it bites on Markov worlds where F65's size is correct.",
     ),
+    Cluster(
+        key="F88-CREATION-E-FORM",
+        mechanism="`research/spawn.py` — the §E form the creation loop owes before judging is built from a constant table, dropped after spawn, missing E15 and the R1 bases, and internally contradictory on four families",
+        rows=("298",),
+        files=("adaptive_apex/research/spawn.py", "scripts/loop_background.py", "adaptive_apex/testing/intake.py", "adaptive_apex/research/creation_completeness.py"),
+        tier=2,
+        note="Addendum 767 Part 2's direction (Hussain, raised 2026-10-16). Research and gate by prod-7a: research/R-CREATION-COMPLETENESS.md, scripts/mc_creation_completeness.py. Gate or record is a ruling. DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's validation set; this precedes the judge; F05-SPAWN-ROUTE-AND-EDGE-MAP: F05 is which creation ROUTES reach spawn and the edge-map constant; this is the content of the §E form spawn writes and drops; F06-TRIAL-REGISTRY-BLANK-SLOTS: F06 is two declared Trial slots no writer fills; the §E form has no slot at all, and its gap is completeness and truth, not a blank slot.",
+    ),
+    Cluster(
+        key="F89-SEASONALITY-WINDOW",
+        mechanism="`run_specifications.r_seasonality` — the turn-of-month rule holds days 2-4, not the convention's last day plus first three",
+        rows=("299",),
+        files=("scripts/run_specifications.py",),
+        tier=3,
+        note="Found by prod-7a's 767 Part 2 research (the form cites E15a; the rule differs). A respawn under the corrected rule is a new trial (R-CL-22). DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's validation set; this is one rule's window; F10-LOOP-COST-INPUT: F10 is the cost a cell is charged; F15-PREMIUM-AND-BUCKET-ROUTE: F15 is the premium and bucket routes.",
+    ),
 )
 
 
