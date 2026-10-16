@@ -149,3 +149,5 @@ Received 2026-10-16: prod-2f F29 (addendum 761, 9465cf1) — DONE, no provisiona
 Research running: CL-48 link 1 -> prod-f7; adopt-under-cooldown (add. 763) -> prod-e0.
 
 Received 2026-10-16: prod-07 F81 (addendum 760, 023cf51; 763 travelled) — DONE. Raised: CL-286 (US realtime entitlement; rec (a) free Cboe One/IEX feed), CL-284 (creation one-tick vs registry v2 disagree 25-50x; rec (a), re-opens R-CL224-1 LIQUID_TICK). Provisionals: R-F81-1 (live tick floor), R-F81-2 (AMD/CHRW v2 correction, p90 of delayed quotes).
+
+Ruled 2026-10-16: R-CL48-1 ("yes", addendum 764) as the design; B refused; prerequisites allocator + UU lane.
