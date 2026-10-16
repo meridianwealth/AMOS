@@ -169,20 +169,20 @@ KU.
 
 ## 7. Research (graded; both ways)
 
-| Source | Grade | Bears on | Direction |
+| Grade | Source | Bears on | Direction |
 |---|---|---|---|
-| Russo, Van Roy, Kazerouni, Osband & Wen 2018, *A Tutorial on Thompson Sampling*, Found. Trends ML (arXiv 1707.02038) | A | allocate from the posterior from the first observation; no significance gate | **against C** (for B-like acting) |
-| Scott 2010, "A modern Bayesian look at the multi-armed bandit", Appl. Stoch. Models Bus. Ind. 26(6) | A | significance-gated A/B testing forgoes reward that adaptive allocation earns | **against C**, agrees with §6's survivors table |
-| Lattimore & Szepesvári 2020, *Bandit Algorithms* (Cambridge UP) | A | explore-then-commit has higher regret than adaptive allocation | against C |
-| Blum & Hardt 2015, "The Ladder: a reliable leaderboard for machine learning competitions", ICML | A | update the standing only when an improvement exceeds a threshold; a leaderboard that moves on every difference overfits its holdout | **for C** (the ratchet) |
-| Dwork, Feldman, Hardt, Pitassi, Reingold & Roth 2015, "The reusable holdout", Science 349(6248) | A | adaptive reuse of the same evidence inflates false discoveries | for C |
-| Johari, Koomen, Pekelis & Walsh 2022, "Always valid inference: continuous monitoring of A/B tests", Operations Research 70(3) | A | repeated looks at a fixed-alpha test inflate false positives | for C's per-look alpha |
-| Pocock 1977, Biometrika 64(2); O'Brien & Fleming 1979, Biometrics 35(3) | A | group-sequential alpha spending over planned looks | C's Bonferroni over 8 looks is the conservative member of this family |
-| Hudgens & Halloran 2008, "Toward causal inference with interference", JASA 103(482) | A | a unit's outcome may depend on others' treatment: computed counterfactuals are biased | for E2 over E1 (J2) |
-| Bojinov, Simchi-Levi & Zhao 2023, "Design and analysis of switchback experiments", Management Science 69(7) | A | alternate treatment over time blocks when units interfere | E2's design |
-| Grove, Zald, Lebow, Snitz & Nelson 2000, "Clinical versus mechanical prediction: a meta-analysis", Psychological Assessment 12(1) | A | mechanical rules equal or beat expert judgment in most studies | **against present-first (A)**, agrees with Hussain's re-scope |
-| Amershi, Cakmak, Knox & Kulesza 2014, "Power to the people: the role of humans in interactive machine learning", AI Magazine 35(4) | B (a review; the authors build interactive-ML tools) | humans in the loop catch failure modes a metric hides | for keeping A as the control arm and the revert |
-| Kohavi, Tang & Xu 2020, *Trustworthy Online Controlled Experiments* (Cambridge UP) | B (the authors ran experimentation platforms they sold or built) | a long-term holdout to assess a shipped change; sample-ratio checks | shaped E2's half-and-half assignment |
+| A | Russo, Van Roy, Kazerouni, Osband & Wen 2018, *A Tutorial on Thompson Sampling*, Found. Trends ML (arXiv 1707.02038) | allocate from the posterior from the first observation; no significance gate | **against C** (for B-like acting) |
+| A | Scott 2010, "A modern Bayesian look at the multi-armed bandit", Appl. Stoch. Models Bus. Ind. 26(6) | significance-gated A/B testing forgoes reward that adaptive allocation earns | **against C**, agrees with §6's survivors table |
+| A | Lattimore & Szepesvári 2020, *Bandit Algorithms* (Cambridge UP) | explore-then-commit has higher regret than adaptive allocation | against C |
+| A | Blum & Hardt 2015, "The Ladder: a reliable leaderboard for machine learning competitions", ICML | update the standing only when an improvement exceeds a threshold; a leaderboard that moves on every difference overfits its holdout | **for C** (the ratchet) |
+| A | Dwork, Feldman, Hardt, Pitassi, Reingold & Roth 2015, "The reusable holdout", Science 349(6248) | adaptive reuse of the same evidence inflates false discoveries | for C |
+| A | Johari, Koomen, Pekelis & Walsh 2022, "Always valid inference: continuous monitoring of A/B tests", Operations Research 70(3) | repeated looks at a fixed-alpha test inflate false positives | for C's per-look alpha |
+| A | Pocock 1977, Biometrika 64(2); O'Brien & Fleming 1979, Biometrics 35(3) | group-sequential alpha spending over planned looks | C's Bonferroni over 8 looks is the conservative member of this family |
+| A | Hudgens & Halloran 2008, "Toward causal inference with interference", JASA 103(482) | a unit's outcome may depend on others' treatment: computed counterfactuals are biased | for E2 over E1 (J2) |
+| A | Bojinov, Simchi-Levi & Zhao 2023, "Design and analysis of switchback experiments", Management Science 69(7) | alternate treatment over time blocks when units interfere | E2's design |
+| A | Grove, Zald, Lebow, Snitz & Nelson 2000, "Clinical versus mechanical prediction: a meta-analysis", Psychological Assessment 12(1) | mechanical rules equal or beat expert judgment in most studies | **against present-first (A)**, agrees with Hussain's re-scope |
+| B (a review; the authors build interactive-ML tools) | Amershi, Cakmak, Knox & Kulesza 2014, "Power to the people: the role of humans in interactive machine learning", AI Magazine 35(4) | humans in the loop catch failure modes a metric hides | for keeping A as the control arm and the revert |
+| B (the authors ran experimentation platforms they sold or built) | Kohavi, Tang & Xu 2020, *Trustworthy Online Controlled Experiments* (Cambridge UP) | a long-term holdout to assess a shipped change; sample-ratio checks | shaped E2's half-and-half assignment |
 
 The sources are paraphrased, not quoted. No page-level claim is made, so no
 quotation can be checked against a page here.
