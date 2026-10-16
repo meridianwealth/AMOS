@@ -515,7 +515,14 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
     # It is the first row on the third fee form `notional_bps_min_v1`.
     # v2 CLOSES 2026-10-05 where v3 opens and is retained, so a September
     # decision still resolves the 2.34 it was charged.
-    assert len(schedules) == 16
+    # Eighteen as of 2026-10-16: AMD.US v2 and CHRW.US v2 (`F81` / CL-281,
+    # research/R-F81-us-equity-spread-point.md) - the liquid one-tick POINT
+    # was a floor frozen at one day's price; v2 carries the quote-measured
+    # point (delayed RTH quotes of 2026-09-30, p90 by the pre-registered MC's
+    # fallback) with a LIVE one-tick floor. A CORRECTION: v1 CLOSES 2026-10-16
+    # where v2 opens and is retained, so a September decision known then
+    # still resolves the 0.16 / 0.65 it was charged.
+    assert len(schedules) == 18
     versioned = {(s.schedule_id, s.version) for s in schedules}
     assert versioned == {
         ("FX_MXNZAR_IBKR_INTERIM_UNMEASURED", "2"),
@@ -530,6 +537,10 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
         ("ISUS_IBKR_MEASURED", "3"),
         ("USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
         ("USEQ_CHRW_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
+        # F81 (2026-10-16): the same id, version 2 - still INTERIM and
+        # UNMEASURED by realtime quotes, which is what the id says.
+        ("USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED", "2"),
+        ("USEQ_CHRW_IBKR_TIERED_INTERIM_UNMEASURED", "2"),
         ("USEQ_AIQUY_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
         ("USEQ_ATEYY_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
         ("FX_CHFSGD_IBKR_INTERIM_UNMEASURED", "1"),

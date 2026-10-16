@@ -603,3 +603,143 @@ def roll_spread_bps_identified(closes: Sequence[float], *,
     if not ident.identified:
         raise RollNotIdentified(ident)
     return ident.spread_bps, ident.n_products
+
+
+# --------------------------------------------------------------------------
+# `F81` / `CL-281` (2026-10-16): the quote-record reader
+# --------------------------------------------------------------------------
+
+#: IBKR's delayed US equity feed lags the consolidated quote by this many
+#: minutes (the venue's own paper-trading and API documentation: "US Stock |
+#: 15 minutes"; the knowledge base says 10-20 for delayed data in general).
+#: A delayed sample stamped at T is the NBBO of about T - 15 min, so the
+#: SESSION a sample belongs to is read at the shifted time, never the stamp.
+IBKR_US_DELAY_MINUTES = 15
+US_REGULAR_SESSION = ((9, 30), (16, 0))          # America/New_York, inclusive-exclusive
+US_MARKET_TZ = "America/New_York"
+
+
+class QuoteRecordMisuse(Exception):
+    pass
+
+
+@dataclass(frozen=True)
+class QuoteSpreadSummary:
+    """One symbol's quoted spread, read from the sampler's own record over
+    the regular session only.
+
+    **It is not the sampler's `counted` statistic.** `scripts/ibkr_quote_spread.py`
+    counts only samples the venue grades REALTIME, because a closed-market
+    indicative quote once read 274 bps. That rule keys on GRADE; the defect it
+    guards against is SESSION. A DELAYED two-sided quote inside regular hours is
+    the NBBO of fifteen minutes earlier — a real quote, late — and this reader
+    counts it, having first excluded every sample whose delay-shifted time falls
+    outside the session (the 2026-09-30 13:31 UTC run, where CHRW's locked
+    146.67 / 152.72 read 404 bps, is excluded by that rule and not by eye). The
+    grade it read is carried on the summary so no consumer can mistake a
+    delayed reading for a realtime one.
+
+    Percentiles are nearest-rank on the sorted sample (`p75` of n=5 is the 4th
+    value), the same convention as the sampler's own `p90`.
+    """
+    symbol: str
+    run_on: str
+    grade: str                       # "delayed" | "realtime"
+    delay_minutes: int
+    n: int
+    windows: tuple                   # ("HH:MM", ...) session-time starts, ET
+    min_bps: Optional[float]
+    median_bps: Optional[float]
+    p75_bps: Optional[float]
+    p90_bps: Optional[float]
+    max_bps: Optional[float]
+    excluded_outside_session: int
+    excluded_one_sided: int
+    basis: str
+
+    def statistic(self, name: str) -> Optional[float]:
+        try:
+            return {"median": self.median_bps, "p75": self.p75_bps,
+                    "p90": self.p90_bps, "max": self.max_bps,
+                    "min": self.min_bps}[name]
+        except KeyError:
+            raise QuoteRecordMisuse(f"no statistic named {name!r}")
+
+    @property
+    def band_bps(self) -> Optional[float]:
+        """`venue_fee_measure`'s own prescribed act for a DRIFT: the sample's
+        p90 - min. One day's dispersion, never a between-day sd."""
+        if self.p90_bps is None or self.min_bps is None:
+            return None
+        return round(self.p90_bps - self.min_bps, 2)
+
+
+def _nearest_rank(xs: Sequence[float], p: float) -> float:
+    k = max(0, min(len(xs) - 1, int(math.ceil(p * len(xs))) - 1))
+    return xs[k]
+
+
+def quote_rth_summary(records: Iterable[dict], *, symbol: str, run_on: str,
+                      grade: str = "D",
+                      delay_minutes: int = IBKR_US_DELAY_MINUTES,
+                      tz_name: str = US_MARKET_TZ,
+                      session: tuple = US_REGULAR_SESSION) -> QuoteSpreadSummary:
+    """Fold the sampler's rows for `symbol` on `run_on` into one session-only
+    summary of the samples graded `grade` ('D' delayed, 'R' realtime).
+
+    A realtime sample is shifted by nothing; a delayed one by `delay_minutes`.
+    The sampler stamps in UTC (`time.gmtime`), so the shifted instant is placed
+    in `tz_name` and kept only if it falls inside `session`. Determinism: a pure
+    function of the rows; no clock is read.
+    """
+    from datetime import datetime, timedelta, timezone
+    from zoneinfo import ZoneInfo
+    if grade not in ("D", "R"):
+        raise QuoteRecordMisuse(f"grade must be 'D' or 'R', got {grade!r}")
+    tz = ZoneInfo(tz_name)
+    shift = timedelta(minutes=delay_minutes if grade == "D" else 0)
+    kept: List[Tuple[str, float]] = []
+    out_session = one_sided = 0
+    for r in records:
+        if r.get("symbol") != symbol or r.get("run_on") != run_on:
+            continue
+        for s in r.get("series") or ():
+            if str(s.get("md_grade") or "") != grade:
+                continue
+            if not s.get("two_sided") or s.get("spread_bps") is None:
+                one_sided += 1
+                continue
+            t = datetime.strptime(s["stamp"], "%Y-%m-%d %H:%M:%S").replace(
+                tzinfo=timezone.utc) - shift
+            et = t.astimezone(tz)
+            hm = (et.hour, et.minute)
+            if not (session[0] <= hm < session[1]):
+                out_session += 1
+                continue
+            kept.append((et.strftime("%H:%M"), float(s["spread_bps"])))
+    xs = sorted(v for _, v in kept)
+    windows = tuple(sorted({hm[:4] + "0" for hm, _ in kept}))
+    grade_name = {"D": "delayed", "R": "realtime"}[grade]
+    return QuoteSpreadSummary(
+        symbol=symbol, run_on=run_on, grade=grade_name,
+        delay_minutes=(delay_minutes if grade == "D" else 0), n=len(xs),
+        windows=windows,
+        min_bps=(round(xs[0], 2) if xs else None),
+        median_bps=(round(_nearest_rank(xs, 0.5), 2) if xs else None),
+        p75_bps=(round(_nearest_rank(xs, 0.75), 2) if xs else None),
+        p90_bps=(round(_nearest_rank(xs, 0.9), 2) if xs else None),
+        max_bps=(round(xs[-1], 2) if xs else None),
+        excluded_outside_session=out_session, excluded_one_sided=one_sided,
+        basis=(f"IBKR snapshot quotes graded {grade_name} (field 6509), stamps "
+               f"shifted back {delay_minutes if grade == 'D' else 0} min, kept "
+               f"only inside {session[0][0]:02d}:{session[0][1]:02d}-"
+               f"{session[1][0]:02d}:{session[1][1]:02d} {tz_name}; two-sided "
+               f"only; nearest-rank percentiles; {out_session} outside the "
+               f"session and {one_sided} one-sided samples excluded"))
+
+
+def quote_rth_summary_from_jsonl(path: str, **kw) -> QuoteSpreadSummary:
+    import json
+    with open(path, encoding="utf-8") as fh:
+        rows = [json.loads(l) for l in fh if l.strip()]
+    return quote_rth_summary(rows, **kw)

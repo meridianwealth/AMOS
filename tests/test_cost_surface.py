@@ -126,6 +126,15 @@ def test_twelve_of_fourteen_are_still_unresolved_and_which_two_are_not():
     the component-versus-band distinction holding rather than a failure to
     improve.
 
+    **UPDATED AGAIN 2026-10-16 (F81 / CL-281):** eighteen schedules, sixteen
+    unresolved, and still only the same TWO resolve. AMD.US v2 and CHRW.US v2
+    carry a spread POINT read from the account's own (delayed, regular-hours)
+    IBKR quotes with a live one-tick floor, and a band that is one day's
+    p90 - min - and both are **still unresolved**, for the US rows' own
+    reason since 2026-09-22: slippage and impact are 0.0 and never measured.
+    A measured spread point under a measured-width rule is the distinction
+    holding for the fourth time.
+
     When the count changes again, update it with the reason in the same way.
     """
     reg = build_default_registry()
@@ -144,12 +153,14 @@ def test_twelve_of_fourteen_are_still_unresolved_and_which_two_are_not():
     # It is the first row on the third fee form `notional_bps_min_v1`.
     # v2 CLOSES 2026-10-05 where v3 opens and is retained, so a September
     # decision still resolves the 2.34 it was charged.
-    assert len(reg.schedules) == 16
+    assert len(reg.schedules) == 18
     assert sorted(resolved) == ["BTC-USD@2", "XRP-USD@1"], sorted(resolved)
     # 13 -> 14 on 2026-10-05: ISUS v3 (G37, addendum 573). Same reason as
     # v1 and v2 - the 20bps spread placeholder is unverified, so the row is
     # unresolved for a band even though its commission is MEASURED.
-    assert len(unresolved) == 14, sorted(unresolved)
+    # 14 -> 16 on 2026-10-16: AMD.US v2 and CHRW.US v2 (F81, CL-281), slippage
+    # and impact still unmeasured on the US rows.
+    assert len(unresolved) == 16, sorted(unresolved)
     for closed in ("BTC-USD@1", "MXNZAR.FOREX@1", "CHFZAR.FOREX@1"):
         assert closed in unresolved, (
             f"{closed} is a CLOSED period and keeps its unmeasured mark")

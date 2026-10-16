@@ -711,10 +711,19 @@ FAULT_CLASS: Dict[str, str] = {
     # a fee-ladder test keyed on a fixed future date against the live ledger:
     # fails when the calendar reaches it
     "CL-283": "K11",
+    # creation copies a registry rule the registry corrected: two owners
+    # disagree on the liquid US spread (F81 fold, 2026-10-16)
+    "CL-284": "K05",
     # the presample block and the loop series are two owners of one
     # instrument's history that no longer agree at the seam; both files carry
     # the instance
     "CL-285": "K05",
+    # an account entitlement no planter can plant; the closer waits on
+    # Hussain's market-data act (F81 fold, 2026-10-16)
+    "CL-286": "K00:venue",
+    # the sampler's counted statistic keys on grade, the reader on session:
+    # two owners of one measurement disagree (F81 fold, 2026-10-16)
+    "CL-287": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

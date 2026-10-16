@@ -723,7 +723,16 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: test keyed on a fixed future date, found red in this fold's after-suite and
 #: logged through the door to its own cluster F83, OPEN). MEASURED TWICE,
 #: identically: 279 active CL issuances, 45 without a disposition.
-UNFOLDED_CL_BASELINE = 45   # RAISED 2026-10-16 (+1: CL-283 logged OPEN by F10's last fold), measured
+#: ~~UNFOLDED_CL_BASELINE = 45~~   # RAISED 2026-10-16 (+1: CL-283 logged OPEN by F10's last fold), measured
+#: RAISED 2026-10-16 by the F81 fold (CL-281 folded as L69 CR-US-EQUITY-SPREAD-
+#: POINT; session prod-07) by exactly its own net: one row leaves (-1) and the
+#: door's CL-284 (F10, a ruling), CL-286 (F85, Hussain's) and CL-287 (F84)
+#: arrive (+3). MEASURED with build_index() and this file's own `_cl` filter
+#: on the working tree: 48 without a disposition — of which ONE is prod-2f's
+#: uncommitted CL-285 row (F29, logged the same hour, its fold's own
+#: disposition not yet landed), so this fold's own reading is 47 and HEAD
+#: reads 47 once both folds have landed.
+UNFOLDED_CL_BASELINE = 47   # RAISED 2026-10-16 (+2 net: CL-281 folded; CL-284, CL-286, CL-287 logged) by the F81 fold, measured
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1435,6 +1444,7 @@ FOLDED_CL_IDS = frozenset({
     "223",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — kappa measured from Kraken's public tape; the touch charge stands on it, clean lower bound 0.35 on majors (F10, addendum 753)
     "224",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — an unregistered US equity derived by the registry's rule, floored at commission + one tick (F10, addendum 753)
     "229",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — the ISUS v2 texts that contradicted the ruled CORRECTION, struck in place (F10, addendum 753)
+    "281",    # L69 CR-US-EQUITY-SPREAD-POINT — the liquid US spread point: a live one-tick floor under a quote-measured point; AMD / CHRW v1 -> v2 a CORRECTION (F81, session prod-07)
     "18",     # L62 CR-BREADTH-AND-THEME — the ruled effective rank recorded yearly with its sd; never-fall read on cluster representatives (F13)
     "32",     # L62 CR-BREADTH-AND-THEME — the theme coverage map: which return sources the estate captures, and why not the rest (F13)
     "33",     # L62 CR-BREADTH-AND-THEME — reachability derived from per-theme routes and the permission owners, never asserted (F13)

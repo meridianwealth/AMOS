@@ -232,13 +232,21 @@ def test_every_other_schedule_is_still_unresolved():
     # It is the first row on the third fee form `notional_bps_min_v1`.
     # v2 CLOSES 2026-10-05 where v3 opens and is retained, so a September
     # decision still resolves the 2.34 it was charged.
-    assert len(reg.schedules) == 16
+    # Eighteen as of 2026-10-16: AMD.US v2 and CHRW.US v2 (`F81` / CL-281,
+    # research/R-F81-us-equity-spread-point.md): the liquid one-tick POINT was
+    # a floor frozen at one day's price; v2 is a quote-measured point with a
+    # LIVE tick floor, a CORRECTION. v1 CLOSES 2026-10-16 and is retained.
+    assert len(reg.schedules) == 18
     assert sorted(resolved) == ["BTC-USD@2", "XRP-USD@1"], resolved
     # 13 -> 14 on 2026-10-05: ISUS v3 (G37, addendum 573) is registered
     # and its spread is still the UNVERIFIED 20bps placeholder, so it joins
     # the unresolved set exactly as v1 and v2 did. Its COMMISSION is now
     # measured; a band is about the spread, which no subscription can supply.
-    assert len(unresolved) == 14
+    # 14 -> 16 on 2026-10-16: AMD.US v2 and CHRW.US v2 (F81). Their spread POINT
+    # is measured from quotes and their band is one day's p90 - min, but
+    # slippage and impact on the US rows are still 0.0 and unmeasured, so both
+    # join the unresolved set exactly as v1 did.
+    assert len(unresolved) == 16
     assert "MXNZAR.FOREX@2" in unresolved, (
         "G16 measured its spread, not its band")
     assert "CHFZAR.FOREX@2" in unresolved, (

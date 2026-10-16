@@ -256,7 +256,7 @@ CLUSTERS = (
                   "wrong in BOTH directions, the toll gate's bar is "
                   "break-even rather than edge, and `r_volume_spike` charges "
                   "cost on every bar of its hold rather than per trip",
-        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229"),
+        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284"),
         files=("config/hunt_config.yaml",
                "adaptive_apex/execution/cost_registry.py",
                "scripts/run_specifications.py"),
@@ -1107,6 +1107,22 @@ CLUSTERS = (
         files=("tests/test_fee_ladder.py",),
         tier=3,
         note="Repairing a CHECK: its own act, never inside a build (R3). Derive the past-the-window date from `_newest_measured()` plus the window, as the file's helper already does for its staleness tests.",
+    ),
+    Cluster(
+        key="F85-US-REALTIME-ENTITLEMENT",
+        mechanism="the IBKR account carries no US realtime market-data entitlement, so no US quote can ever be COUNTED by the sampler and every quote-measured US figure stands on delayed data",
+        rows=("286",),
+        files=("scripts/ibkr_quote_spread.py", "adaptive_apex/execution/spread_estimate.py"),
+        tier=3,
+        note="Hussain's account act, not engineering's: enable the free Cboe One / IEX non-consolidated feed (recommended first, F81 note section 7) or the paid consolidated NBBO. Once entitled, the closer is the realtime sampler on a stratified US subset (F10 and F81 pre-registered experiment), which then re-registers AMD and CHRW as a measured v3. DECLINED PROPOSALS at intake - F10-LOOP-COST-INPUT: creation's cost INPUT; this is a venue entitlement no code path can supply. F81-US-EQUITY-SPREAD-POINT: F81 corrected the registered point on the delayed record; this is what stops the record becoming realtime. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is creation's cost input (what the loop charges); this is a venue market-data entitlement on the account that no code path can supply, and its owner is Hussain.",
+    ),
+    Cluster(
+        key="F84-QUOTE-SAMPLER-SESSION",
+        mechanism="the quote sampler counts a sample by the venue's GRADE (realtime only) while the defect it guards against is the SESSION, so regular-hours delayed quotes are dropped and a realtime pre-open indicative would be counted",
+        rows=("287",),
+        files=("scripts/ibkr_quote_spread.py", "adaptive_apex/execution/spread_estimate.py"),
+        tier=3,
+        note="The session-aware reader already exists (spread_estimate.quote_rth_summary, F81): the fix makes the sampler's own counted statistic use the same session rule and record the grade beside it, never merging delayed into the realtime median. DECLINED PROPOSALS at intake - F10-LOOP-COST-INPUT: creation's cost input; this is a measurement tool's counting rule. F81-US-EQUITY-SPREAD-POINT: F81 is the registered point; this is the instrument that measures it, which F81 read around rather than changed (R3). DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is creation's cost input (what the loop charges); this is a measurement tool's counting rule, which no creation path reads; F85-US-REALTIME-ENTITLEMENT: F85 is an account entitlement (no US quote can be realtime on this account); this is the sampler's counting rule, which drops regular-hours delayed quotes and would count a realtime pre-open one whatever the entitlement.",
     ),
 )
 

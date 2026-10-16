@@ -138,7 +138,12 @@ def test_the_counts_per_form_are_measured_not_assumed(registered):
     # That is the factoring holding where it would be easiest to break.
     assert len(by[base.NOTIONAL_FORM]) == 11, sorted(
         s.schedule_id for s in by[base.NOTIONAL_FORM])
-    assert len(by[base.PER_SHARE_FORM]) == 4, sorted(
+    # SIX per-share as of 2026-10-16: AMD.US and CHRW.US gained a dated v2
+    # (`F81` / CL-281) - the spread point measured from the account's own
+    # quotes with a LIVE one-tick floor. **The form is unchanged for the
+    # fourth time**: a per-share commission with a minimum and a maximum is
+    # still that, whatever the spread leg beside it reads.
+    assert len(by[base.PER_SHARE_FORM]) == 6, sorted(
         s.schedule_id for s in by[base.PER_SHARE_FORM])
 
 
@@ -290,7 +295,14 @@ def test_spread_slippage_and_impact_are_untouched_by_the_lift(registered):
     for s in registered:
         px = 10.0 if s.needs_share_price else None
         parts = s.price("BUY", 100_000.0, share_price_usd=px)
-        assert parts["spread_cost"].bps == s.spread_bps / 2.0, s.schedule_id
+        # `F81` (2026-10-16): the leg is still the schedule's OWN fields - the
+        # registered point floored at the schedule's own tick at this price
+        # (`spread_point_bps`), never a caller's, a constant's or a config
+        # scalar's. At USD 10 the one-tick floor (10 bps) binds on the two v2
+        # rows, which is the mechanism and not a leak.
+        assert parts["spread_cost"].bps == s.spread_point_bps(px) / 2.0, s.schedule_id
+        if not s.spread_floor_tick_usd:
+            assert parts["spread_cost"].bps == s.spread_bps / 2.0, s.schedule_id
         assert parts["slippage"].bps == s.slippage_bps, s.schedule_id
 
 

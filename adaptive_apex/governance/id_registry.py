@@ -1582,6 +1582,10 @@ CL_DISPOSITION: dict = {
     "223": "CR-COST-KNOWLEDGE-AND-BOUNDS",
     "224": "CR-COST-KNOWLEDGE-AND-BOUNDS",
     "229": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    # F81 US-EQUITY-SPREAD-POINT (2026-10-16, session prod-07, row L69): the
+    # liquid US spread point is a live one-tick FLOOR under a quote-measured
+    # POINT; AMD / CHRW v1 -> v2 is a CORRECTION.
+    "281": "CR-US-EQUITY-SPREAD-POINT",
 }
 
 

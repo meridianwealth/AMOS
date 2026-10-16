@@ -338,10 +338,53 @@ class CostSchedule:
     #: correction, so every such row is byte-identical in behaviour.
     corrects: tuple = ()
 
+    #: A LIVE ONE-TICK FLOOR UNDER THE SPREAD POINT — `F81` / `CL-281`
+    #: (2026-10-16; research note `research/R-F81-us-equity-spread-point.md`,
+    #: gate `scripts/mc_f81_us_equity_spread_point.py`).
+    #:
+    #: **THE DEFECT THIS CLOSES:** the first US-equity schedules wrote "one tick"
+    #: as a FIXED bps figure at the derivation day's close (AMD 0.01 / 615.52 =
+    #: 0.16). A tick is a dollar quantity and a spread in bps is tick / price, so
+    #: every move in the share price moved the true floor while the registered
+    #: figure stayed put — the undated-scalar shape the Cost section pins. And a
+    #: floor is not a point: Rule 612 forbids a NARROWER quote, it says nothing
+    #: about how wide the quote IS, and the account's own delayed quotes read AMD
+    #: at ~7 bps against the 0.16 registered (R4 clause (c): a declared gap
+    #: never bounds a value).
+    #:
+    #: The field is the venue's minimum pricing increment in USD for this
+    #: instrument (17 CFR 242.612(b)(2): USD 0.01 at or above USD 1.00 today;
+    #: USD 0.005 for a tick-constrained NMS stock from the first business day of
+    #: November 2026, SEC release 2025-130, which is a DATED registration per
+    #: instrument here and never a global constant). At lookup the spread POINT
+    #: is `max(spread_bps, tick / share_price * 1e4)`; the BAND is untouched. It
+    #: REQUIRES the share price (no silent zero, the per-share leg's own rule).
+    #: Left at 0.0 it changes nothing: every schedule that does not set it is
+    #: byte-identical in behaviour, which `tests/test_f81_us_equity_spread_point.py`
+    #: pins over the whole default registry.
+    spread_floor_tick_usd: float = 0.0
+
     @property
     def needs_share_price(self) -> bool:
         return (self.commission_per_share_usd > 0 or self.venue_per_share_usd > 0
-                or self.sell_regulatory_per_share_usd > 0)
+                or self.sell_regulatory_per_share_usd > 0
+                or self.spread_floor_tick_usd > 0)
+
+    def spread_point_bps(self, share_price_usd: Optional[float] = None) -> float:
+        """The FULL spread point this schedule charges at `share_price_usd` —
+        the registered figure, floored at one tick of this instrument at that
+        price where a tick floor is registered (`F81`). `price()` charges half
+        of it per side (`G22`); every other reader of the point calls this, so
+        no consumer re-derives the floor. Without a floor it IS `spread_bps`,
+        price or no price."""
+        if self.spread_floor_tick_usd <= 0:
+            return self.spread_bps
+        if share_price_usd is None or share_price_usd <= 0:
+            raise CostRegistryMisuse(
+                f"{self.schedule_id}@{self.version} floors its spread at one tick "
+                f"(USD {self.spread_floor_tick_usd}): a positive share price is "
+                "required (no silent zero)")
+        return max(self.spread_bps, self.spread_floor_tick_usd / share_price_usd * 1e4)
 
     def per_share_rate_bps(self, side: str, share_price_usd: Optional[float]) -> float:
         """The SIZE-INVARIANT part of the per-share leg at a given price —
@@ -466,7 +509,9 @@ class CostSchedule:
             # (S/2)%, so `spread_bps` is the FULL spread and one side
             # pays half of it. The band halves with it because it is the
             # uncertainty ON that same halved quantity.
-            "spread_cost": Amount(self.spread_bps / 2.0,
+            # `F81` (2026-10-16): the POINT is floored at one live tick where a
+            # tick floor is registered (`spread_point_bps`); the band is not.
+            "spread_cost": Amount(self.spread_point_bps(share_price_usd) / 2.0,
                                   self.spread_spread_bps / 2.0),
             "slippage": Amount(self.slippage_bps, self.slippage_spread_bps),
             "market_impact": Amount(
@@ -2024,21 +2069,34 @@ _US_EQUITY_STATED_GAPS = (
 
 
 def us_equity_ibkr_tiered(instrument_id: str, spread_bps: float,
-                          spread_spread_bps: float) -> CostSchedule:
+                          spread_spread_bps: float, *,
+                          version: str = "1",
+                          effective_from: Optional[date] = None,
+                          effective_to: Optional[date] = None,
+                          recorded_at: Optional[date] = None,
+                          spread_floor_tick_usd: float = 0.0,
+                          extra_gaps: tuple = ()) -> CostSchedule:
     """One US-listed equity's interim IBKR tiered schedule — see the
     block comment above for componentization and provenance. Registered
     per instrument (the registry applies no class default) so each
-    carries its own derived spread and the share price the lookup needs."""
+    carries its own derived spread and the share price the lookup needs.
+
+    `F81` (2026-10-16): the keyword arguments exist so a LATER version of
+    the same instrument's schedule (a quote-measured spread point with a
+    live one-tick floor) is built by the same function, with the fee leg
+    re-typed nowhere (R-002). Every default reproduces the 2026-09-22 rows
+    byte-for-byte; `cell_cost._us_tiered_round_trip_bps` calls the
+    positional form and is unchanged."""
     return CostSchedule(
         schedule_id=f"USEQ_{instrument_id.split('.')[0]}_IBKR_TIERED_INTERIM_UNMEASURED",
-        version="1",
+        version=version,
         venue="ibkr",
         account_class="retail_spot",
         instrument_id=instrument_id,
         liquidity_role="taker",
-        effective_from=US_EQUITY_TIERED_RECORDED,
-        effective_to=None,
-        recorded_at=US_EQUITY_TIERED_RECORDED,
+        effective_from=effective_from or US_EQUITY_TIERED_RECORDED,
+        effective_to=effective_to,
+        recorded_at=recorded_at or US_EQUITY_TIERED_RECORDED,
         commission_bps=0.0,
         commission_flat_usd=0.0,
         spread_bps=spread_bps,
@@ -2050,7 +2108,7 @@ def us_equity_ibkr_tiered(instrument_id: str, spread_bps: float,
         fx_conversion_bps=0.0,
         custody_annual_bps=0.0,
         typical_hold_days=0.0,
-        stated_gaps=_US_EQUITY_STATED_GAPS,
+        stated_gaps=_US_EQUITY_STATED_GAPS + tuple(extra_gaps),
         #: spread_cost is NOT listed: Roll-15m is recorded as its band,
         #: measured. Slippage and impact are zero and never measured.
         unmeasured_uncertainty=("slippage", "market_impact"),
@@ -2062,7 +2120,105 @@ def us_equity_ibkr_tiered(instrument_id: str, spread_bps: float,
         sell_regulatory_bps=SEC_SECTION_31_BPS,
         sell_regulatory_per_share_usd=FINRA_TAF_PER_SHARE_USD,
         sell_regulatory_cap_usd=FINRA_TAF_CAP_USD,
+        spread_floor_tick_usd=spread_floor_tick_usd,
     )
+
+
+# ------------------------------------------- `F81` / `CL-281`: the quote point
+# The liquid-name POINT above ("one tick ... a priori, UNRULED") is SUPERSEDED
+# for AMD.US and CHRW.US by version 2 on 2026-10-16, a measurement CORRECTION
+# (R-COST-CORRECTIONS: the spread was never one tick; nothing changed in the
+# world on this date). The v1 rows and the tuple above are kept verbatim as the
+# record of what was registered, and v1 stays resolvable point-in-time.
+#
+# PROVENANCE (R1), the measurement: the account's OWN quote sampler
+# (`scripts/ibkr_quote_spread.py`) on 2026-09-30, the gateway logged in, every
+# US sample graded DELAYED by the venue's field 6509 — this account carries no
+# US realtime entitlement, which is a fault of its own (logged this date) and
+# not a reason to keep a figure the same record contradicts. The reader is
+# `spread_estimate.quote_rth_summary`: delayed stamps shifted back by the
+# venue's 15-minute delay, only two-sided samples inside regular hours
+# (09:30–16:00 America/New_York) counted, so the 13:31 UTC pre-open run — where
+# CHRW's locked 146.67/152.72 read 404 bps — is EXCLUDED by rule, not by eye.
+# The statistic charged is the one the pre-registered Monte Carlo in
+# `scripts/mc_f81_us_equity_spread_point.py` selected under a criterion fixed
+# before it ran (research note §6); the band is the sample's p90 - min, which is
+# the act `venue_fee_measure`'s own DRIFT verdict prescribes.
+#
+# WHAT THIS IS NOT: a realtime measurement (grade stays INTERIM, UNMEASURED by
+# realtime quotes), a multi-day figure (one day, 10:26–11:14 ET, three short
+# windows for AMD and ONE window of five samples for CHRW), or a claim about
+# depth (top of book at 100–900 shares, which suits this estate's notional).
+# What closes it: the realtime sampler on a stratified US subset, which needs
+# the account's market-data entitlement — the fault row says so.
+US_EQUITY_QUOTE_MEASURED_ON = date(2026, 9, 30)
+US_EQUITY_QUOTE_RECORDED = date(2026, 10, 16)     # the registry carried it
+US_EQUITY_QUOTE_EFFECTIVE = date(2026, 10, 16)    # v1 closes where v2 opens
+#: 17 CFR 242.612(b)(2)(i): USD 0.01 for an NMS stock at or above USD 1.00
+#: whose time-weighted average quoted spread exceeds USD 0.015 — both names'
+#: quoted spreads measure 0.17 to 0.60 USD, far above that line, so the
+#: half-penny tier (compliance deferred to November 2026, SEC 2025-130) does
+#: not reach them. A per-schedule figure, re-registered by a dated act if it
+#: ever does.
+US_TICK_USD = 0.01
+#: The statistic the pre-registered Monte Carlo selected (gate I6; research
+#: note §6) — by its pre-registered FALLBACK: no candidate met all three
+#: clauses, because clause (a) needs an upper statistic and clause (c)
+#: forbids one once E/Q 0.624 and a narrowing close compress the truth;
+#: p90 has the smallest worst-world permissive share (0.33 main, 0.64
+#: stress), tied with max and preferred on error. For CHRW (n=5) p90 IS
+#: the sample maximum. The registered figures below are that statistic of the committed
+#: 2026-09-30 record, `tests/fixtures/ibkr_quote_spreads_us_2026-09-30.jsonl`,
+#: and `tests/test_f81_us_equity_spread_point.py` recomputes them from it.
+US_EQUITY_QUOTE_STATISTIC = "p90"
+#: (instrument_id, spread_bps, spread_spread_bps, basis) — version 2.
+US_EQUITY_QUOTE_SPREADS_V2 = (
+    ("AMD.US", 9.14, 5.49,
+     "delayed RTH quotes 2026-09-30, n=17 in 3 windows 10:26-11:14 ET: "
+     "min 3.65, median 7.31, p75 8.95, p90 9.14, max 9.61 bps; band p90-min"),
+    ("CHRW.US", 16.11, 4.68,
+     "delayed RTH quotes 2026-09-30, n=5 in 1 window 10:26 ET: min 11.43, "
+     "median 16.11, p75 16.11, p90 16.11, max 16.11 bps; band p90-min"),
+)
+
+_US_EQUITY_QUOTE_GAPS = (
+    "SPREAD POINT MEASURED 2026-09-30 from the account's own IBKR quote "
+    "snapshots, every sample graded DELAYED (field 6509 'D'): this account has "
+    "no US realtime entitlement, so the sampler's own counted statistic is "
+    "empty and the figure here is read by spread_estimate.quote_rth_summary "
+    "(delayed stamps shifted by 15 minutes, regular hours only, two-sided "
+    "only). A delayed NBBO is the NBBO of fifteen minutes earlier, not a "
+    "closed-market indicative width; the pre-open run is excluded by rule.",
+    "ONE DAY, MID-MORNING. McInish & Wood (1992) measure NYSE spreads higher at "
+    "the open and close than in the interior, so an interior window reads "
+    "nearer the day's low; between-day variation is unmeasured (one day). The "
+    "pre-registered Monte Carlo (gate I6) chose the sample statistic under "
+    "exactly those two gaps, and the band is one day's p90 - min, not a "
+    "between-day sd.",
+    "THE POINT IS THE QUOTED SPREAD; the account's EFFECTIVE spread at IBKR Pro "
+    "measured 0.624 of the quoted (Barber, Huang, Jorion, Odean & Schwarz, "
+    "SEC comment S7-29-22, Table 1). Charging the full quoted spread per round "
+    "trip (ruling R2, G22) is therefore the conservative side for a marketable "
+    "order at or below displayed size; it is not a measurement of what a "
+    "sweep past the touch pays.",
+    "INTERIM, UNMEASURED by realtime quotes: what closes it is the realtime "
+    "sampler on a stratified US subset, which needs the account's US "
+    "market-data entitlement (fault row logged 2026-10-16).",
+)
+
+
+def us_equity_ibkr_tiered_v2(instrument_id: str, spread_bps: float,
+                             spread_spread_bps: float, basis: str) -> CostSchedule:
+    """Version 2 of a liquid US name's schedule: the quote-measured POINT with
+    a LIVE one-tick floor; the fee leg is the v1 builder's, untouched."""
+    return us_equity_ibkr_tiered(
+        instrument_id, spread_bps, spread_spread_bps,
+        version="2",
+        effective_from=US_EQUITY_QUOTE_EFFECTIVE,
+        effective_to=None,
+        recorded_at=US_EQUITY_QUOTE_RECORDED,
+        spread_floor_tick_usd=US_TICK_USD,
+        extra_gaps=_US_EQUITY_QUOTE_GAPS + (f"BASIS: {basis}.",))
 
 
 #: MEASUREMENT TOLERANCES (2026-09-22, addendum 327) — how close a
@@ -2150,6 +2306,20 @@ VERSION_STEPS = (
                 "commission are what the pair cost all along. G18 CP-FX-CHFSGD, "
                 "ledger addendum 490; G26's signed disposition (research-only).",
                 restated_on=CORRECTIONS_RESTATED_2026_10_09),
+    VersionStep("AMD.US", "ibkr", "1", "2", CORRECTION,
+                "v1's 0.16 was one tick at the 2026-09-22 close written as a fixed "
+                "bps figure — a FLOOR (Rule 612) published as the point, and frozen "
+                "at one day's price. The account's own delayed regular-hours quotes "
+                "of 2026-09-30 read the spread at 3.65-9.61 bps (n=17); nothing "
+                "changed in the world on 2026-10-16. F81 CL-281, research note "
+                "research/R-F81-us-equity-spread-point.md.",
+                restated_on=US_EQUITY_QUOTE_RECORDED),
+    VersionStep("CHRW.US", "ibkr", "1", "2", CORRECTION,
+                "v1's 0.65 was one tick at the 2026-09-22 close written as a fixed "
+                "bps figure — the same floor-as-point; the account's own delayed "
+                "regular-hours quotes of 2026-09-30 read 11.43-16.11 bps (n=5, one "
+                "window). F81 CL-281.",
+                restated_on=US_EQUITY_QUOTE_RECORDED),
 )
 
 
@@ -2392,8 +2562,18 @@ def build_default_registry() -> CostRegistry:
                     "about depth; depth is CP-IMPACT-MEASURED (Y05).")))
         else:
             reg.register(fx_cross_ibkr_interim(inst, spread))
+    v2 = {row[0]: row for row in US_EQUITY_QUOTE_SPREADS_V2}
     for inst, spread, band, _basis in US_EQUITY_TIERED_SPREADS:   # 2026-09-22
-        reg.register(us_equity_ibkr_tiered(inst, spread, band))
+        if inst in v2:
+            # `F81` (2026-10-16): v1 CLOSES where the quote-measured v2 opens
+            # — the CHFZAR pattern. v1 is retained and resolves point-in-time;
+            # `_register_corrections` restates v2 over v1's range for a lookup
+            # that KNOWS the correction.
+            reg.register(us_equity_ibkr_tiered(
+                inst, spread, band, effective_to=US_EQUITY_QUOTE_EFFECTIVE))
+            reg.register(us_equity_ibkr_tiered_v2(*v2[inst]))
+        else:
+            reg.register(us_equity_ibkr_tiered(inst, spread, band))
     # `R-COST-CORRECTIONS` (2026-10-09): each CORRECTION step restated over its
     # old range, recorded when the correction was. Point-in-time lookups
     # (`known_by == as_of`) are unchanged by construction.
