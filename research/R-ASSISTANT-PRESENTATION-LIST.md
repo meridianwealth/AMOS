@@ -96,3 +96,39 @@ R-CL225-1 / R-CL243-1 are settled; strike them from the list.** Still his, becau
 than self-resolved: the release-model amendment, CL-265 (ask rung fails open), CL-254 (theme cap, being
 re-measured), G10 against Z01, the 2026-10-15 triage's ready decisions that are not provisionals, and the
 two kill-switch faults prod-e0 is logging (BOM re-arm, transient-read latch).
+
+## 2026-10-15 — the fixed name carries
+
+The session started as `claude -n amos-assistant` ran `ListAgents` as its first act (2026-10-15). The listing
+reads "This session is amos-assistant [538654] — the name other sessions use to message it", so `-n` DOES
+carry into cross-session addressing; no per-session announcement of a generated name is needed. Nine peer
+sessions were introduced to the route by SendMessage the same day (prod-18, -07, -2f, -8a, -f7, -49, -c5,
+-7a, -e0). Replies at the time of writing: prod-7a, -e0, -18, -f7 hold nothing outstanding (cleared sessions);
+prod-2f holds F72-FILL-CAPTURE-UNSCHEDULED (CL-227), no provisional yet. `tools/rulings_tickets.py` read
+"no open tickets"; `tools/register.py --owner Hussain` reads 8 rows (L11, X08–X12, X14, X17).
+
+## 2026-10-16 — hand-offs received, presentation queue
+
+Hand-offs received (all clusters DONE, no rebuild raised): prod-c5 F35 (addendum 747, 324ac35 / cb4ca0f);
+prod-8a F13 (addendum 748, 212346b / f2f5a2e / 7786c83); prod-2f F72 (addendum 749, 489d87d).
+
+Queue, in the order presented — one at a time:
+1. ADD-640.s2 — may the provenance check REFUSE at the loader. PRESENTED 2026-10-16; recommendation: no,
+   RECORD only; any future refusal enters via CL-39 sub-ruling 1 (`config/data_gate_checks.yaml`). Census
+   2026-10-16: 1,198 OK / 142 MALFORMED (CL-183) / 0 symbol mismatches / 0 untrusted-bar overruns. AWAITING ANSWER.
+2. CL-279 (prod-8a, F47 K04) — money-path readers (held_book, measure_strategy_metrics) replay a frozen
+   `_ohlcv` vintage. Recommendation (a) adopt `adjusted_source.resolve`. Break-test UNTESTED on the money-path
+   outputs (that before/after IS the act the ruling authorises).
+3. Q-F72-A (prod-2f, CL-280, F80) — what act closes the IBKR 7-day coverage hole. Recommendation (b) an
+   attested window from his activity statement now, (a) a longer-window import as the standing route after.
+   UNTESTED (nothing built for any option).
+4. R-F72-1..3 (prod-2f) — provisionals IN FORCE, AWAITING PRESENTATION: hourly cadence under the daemon
+   manager (J6b post-hoc, pre-registered J6 refuted — stated); coverage = newest OK run record; bounded-lookback
+   HOLE refused by name. All break-tested (artifacts/f72_fill_capture_2026-10-15/).
+Received later the same day: prod-07 F63 (addendum 750, 695d686) — DONE, no rulings raised.
+5. R-CL228-1 (prod-07) — provisional IN FORCE, AWAITING PRESENTATION: a multi-slice fill's "fill" is the
+   order's COMPLETION (venue stamp on the last execution); Rule 605 share-weighted and first-execution stamps
+   RECORDED beside it. Break-tested (artifacts/cl228_ibkr_fill_time_2026-10-15/); known gap: the S_sliced
+   share-weighted plant did not go RED, T_tail is post hoc; no real IBKR fill yet (E-grade check re-opens on a miss).
+
+2. CL-279 — RULED 2026-10-16, "switch to option a" (addendum 751). F47 unblocked.
