@@ -85038,3 +85038,16 @@ FILES: `adaptive_apex/execution/live_ibkr_adapter.py`, `adaptive_apex/runtime/li
 
 RULINGS: one ruled by Hussain 2026-10-16, verbatim above (CL-279, option (a)); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum); `research/R-ASSISTANT-PRESENTATION-LIST.md` (queue note).
+
+## Addendum 752 — R-F72-1 RATIFIED by Hussain: the venue fill capture is a standing loop under the daemon manager at the CONSUMER's cadence, hourly (2026-10-16)
+
+**Ruled (Hussain, in session with his assistant session amos-assistant, verbatim):** *"recommendation accepted"*. He said it in answer to *"Recommendation: keep hourly. Accept?"*, after amos-assistant presented F72's first provisional from addendum 749 (prod-2f) in plain terms with its break test, its stated flaw, the alternative ("daily", the fault row's word, read as intent) and the precedent (CL-123/CL-131, "adopt it").
+
+**R-F72-1, ratified as built.** `scripts/capture_venue_telemetry.py` runs as the `fill_capture` loop in `scripts/daemon_manager.py`'s `LOOPS`, every 3600 s, read-only, in the ghost pattern; the tester reads the venue book hourly, and the capture runs at that cadence so a read finds a current answer.
+
+**Break test, as presented** (`scripts/mc_f72_fill_capture.py` J6_cadence; `artifacts/f72_fill_capture_2026-10-15/mc_f72_fill_capture.json`, digest e6a2e8dbd7ef2207; seeds 7272, 7273, 20261016): the share of the tester's hourly reads that find the book MEASURED is 0.958 under an hourly capture and 0.000 under a daily one; mean latency 0.48–0.52 h against 10.1–11.07 h. **Stated flaw, carried:** the PRE-REGISTERED J6 statistic ("seen the same day") read daily ≥ hourly (0.970–0.975 against 0.925–0.939) and was replaced by J6b ("the tester's hourly read finds the book MEASURED"), which is POST HOC and labelled so in the gate and `research/R-F72-fill-capture-schedule.md` §6; the reason given — the consumer's clock is hourly, so "same day" is the wrong clock — was put to Hussain with the figures. Known gap: a reading is up to one cycle stale within the day (the loops are not phase-locked); `covered_at` says so on every reading.
+
+**What this changes.** No code: built under addendum 749. The row L66 CR-FILL-CAPTURE-LOOP's provisional reads RATIFIED where it is next touched.
+
+RULINGS: one ratified by Hussain 2026-10-16, verbatim above (R-F72-1); none asked; none self-resolved. R-F72-2, R-F72-3 and Q-F72-A follow in turn.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
