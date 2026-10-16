@@ -137,6 +137,7 @@ def _read_cached(path, parse):
     with pair_lock(path):
         with path.open(encoding="utf-8") as fh:
             rows = list(csv.DictReader(fh))
+    _TOUCHED[str(path)] = "read"          # F29: the file this process served from
     return parse(rows)
 
 
@@ -186,6 +187,35 @@ def _write_companion(symbol: str, interval: str, rows, *,
 #: place by design (addendum 132); this is the record of what each overwrite
 #: replaced, without keeping the bars.
 VINTAGES = CACHE / "vintages"
+
+#: F29, after prod-49's finding on the no-op drive (logged through the fault
+#: door the same day, FIXED here): the cache files
+#: this PROCESS has read or published, by path. A reader asking which bytes a
+#: series came from asks `source_identity`, which answers ONLY for a file the
+#: data layer actually served from — never by re-deriving a path beside the
+#: live cache and opening it, which turned a drive whose `get_bars` was
+#: faked into a reader of the live estate (I5 HERMETIC, `mc_loop_stage_noop`).
+_TOUCHED: dict = {}
+
+
+def source_identity(symbol: str, interval: str) -> dict:
+    """The SOURCE block for a series `get_bars(spec, interval=...)` served —
+    the sidecar identity of the file this process read or published for it
+    (`series.fingerprint.source_from_sidecar`), or a block saying the data
+    layer served no file for it (a faked `get_bars`, a series handed in from
+    elsewhere), in which case NOTHING is opened. 4h/8h are served from the
+    1h file, which `cache_path` already names."""
+    from adaptive_apex.series import fingerprint as _fp
+    p = cache_path(symbol, interval)
+    op = _TOUCHED.get(str(p))
+    if op is None:
+        return {"file": None, "digest": None,
+                "why": (f"the data layer read or published no cache file for "
+                        f"{symbol}@{interval} in this process; the series came "
+                        "from elsewhere, so no file identity is claimed")}
+    out = _fp.source_from_sidecar(read_sidecar(p), file=p.name)
+    out["op"] = op
+    return out
 
 
 def cache_path(symbol: str, interval: str) -> pathlib.Path:
@@ -308,6 +338,7 @@ def _publish(path, text: str, sidecar: dict, *, indent: int = 2) -> None:
         path.write_text(text, encoding="utf-8")
         path.with_suffix(".provenance.json").write_text(
             json.dumps(sidecar, indent=indent), encoding="utf-8")
+    _TOUCHED[str(path)] = "publish"       # F29: the file this process served from
     _record_vintage(path, text, sidecar)
 
 

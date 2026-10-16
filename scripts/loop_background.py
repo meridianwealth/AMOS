@@ -3011,13 +3011,15 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
     # consumes. The judged row carries it as `data.source`; the consumed
     # series' own digest is computed in `judge_survivor`. A sidecar without
     # the digest (written before F29) is recorded as such, never as empty.
+    # The identity is ASKED of the data layer (`source_identity`: the file this
+    # process actually served from), never re-derived as a path beside the
+    # live cache — a drive whose `get_bars` is faked must read nothing live
+    # (prod-49's I5 finding on `mc_loop_stage_noop`, logged and fixed).
     try:
         from adaptive_apex.data_vendors.market_data import (
-            cache_path as _cache_path, read_sidecar as _read_sidecar)
-        from adaptive_apex.series import fingerprint as _fpm
-        _src_path = _cache_path(spec.get("symbol") or sym, hunt_iv)
-        _SOURCE_READINGS[(sym, hunt_iv)] = _fpm.source_from_sidecar(
-            _read_sidecar(_src_path), file=_src_path.name)
+            source_identity as _source_identity)
+        _SOURCE_READINGS[(sym, hunt_iv)] = _source_identity(
+            spec.get("symbol") or sym, hunt_iv)
     except Exception as exc:                            # noqa: BLE001
         _SOURCE_READINGS[(sym, hunt_iv)] = {
             "file": None, "digest": None,

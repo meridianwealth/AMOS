@@ -128,9 +128,52 @@ def test_prepare_instrument_reads_the_source_identity_before_the_prefix_cut():
     i = LOOP_SRC.index("def prepare_instrument(")
     j = LOOP_SRC.find("\ndef ", i + 10)
     seg = LOOP_SRC[i:j if j > 0 else len(LOOP_SRC)]
-    a = seg.index("_SOURCE_READINGS[(sym, hunt_iv)] = _fpm.source_from_sidecar(")
+    a = seg.index("_SOURCE_READINGS[(sym, hunt_iv)] = _source_identity(")
     b = seg.index("_tr = tsx.trusted_reading(series")
     assert a < b
+
+
+# --------------------------------------------------------------------------
+# the source identity is ASKED of the data layer, never re-derived beside the
+# live cache (prod-49's I5 finding on mc_loop_stage_noop, the same day)
+# --------------------------------------------------------------------------
+
+def test_plant_the_loop_asks_the_data_layer_and_opens_no_live_sidecar_itself():
+    """RED on 9465cf1: prepare_instrument re-derived `cache_path` beside the
+    live cache and opened the sidecar there even when `get_bars` was faked."""
+    i = LOOP_SRC.index("def prepare_instrument(")
+    j = LOOP_SRC.find("\ndef ", i + 10)
+    seg = LOOP_SRC[i:j if j > 0 else len(LOOP_SRC)]
+    assert "source_identity(" in seg
+    assert "cache_path" not in seg and "read_sidecar" not in seg
+
+
+def test_source_identity_opens_nothing_for_a_file_this_process_never_served(cache, monkeypatch):
+    md._TOUCHED.clear()
+    monkeypatch.setattr(md, "read_sidecar",
+                        lambda p: (_ for _ in ()).throw(AssertionError(f"opened {p}")))
+    s = md.source_identity("FLAT0-USD.CC", "1d")
+    assert s["digest"] is None and s["file"] is None and "served" in s["why"] or "no cache file" in s["why"]
+
+
+def test_twin_source_identity_names_the_file_the_data_layer_served_from(cache):
+    md._TOUCHED.clear()
+    text = _csv(_series())
+    p = cache / "W_US_daily.csv"
+    md._publish(p, text, {"symbol": "W.US", "fetched_on": "2026-10-16", "bars": 9,
+                          "first": "2019-01-15", "last": "2021-03-15"})
+    s = md.source_identity("W.US", "1d")
+    assert s["digest"] == fp.fingerprint_text(text).digest and s["op"] == "publish"
+    assert s["file"] == "W_US_daily.csv" and s["fetched_on"] == "2026-10-16"
+    md._TOUCHED.clear()
+    md._read_cached(p, lambda rows: rows)
+    assert md.source_identity("W.US", "1d")["op"] == "read"
+    # 4h is served from the 1h file: the identity follows the file, not the ask
+    md._TOUCHED.clear()
+    q = cache / "B-USD_CC_1h.csv"
+    md._publish(q, text, {"symbol": "B-USD.CC", "fetched_on": "2026-10-16"})
+    assert md.source_identity("B-USD.CC", "4h")["file"] == "B-USD_CC_1h.csv"
+    assert md.source_identity("B-USD.CC", "15m")["digest"] is None
 
 
 # --------------------------------------------------------------------------

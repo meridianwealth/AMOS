@@ -265,3 +265,28 @@ its adoption rule.
 - `RULING` (raised, the row's own words): whether a RESTATED judged trial is re-judged, on the new
   vintage, at the loop's own doors — the flip measurement above is the first evidence (2.84% of
   cells flip the screen; `macd` carries a third of them).
+
+## Dated addition, 2026-10-16, same session — CL-292, found by a peer running a gate, FIXED
+
+**The finding (prod-49, running `scripts/mc_loop_stage_noop.py` on 9465cf1):** I5 HERMETIC went
+RED — the drive, whose `get_bars` is a fake serving the gate's world, read 16 live paths
+`data/cache/<flat|short|stale|trend><n>-usd_cc_daily.provenance.json`. Reproduced here: the first
+build of `prepare_instrument`'s source block RE-DERIVED the cache path beside the live cache
+(`market_data.cache_path`, which resolves against `md.CACHE`) and opened the sidecar there, whatever
+`get_bars` had actually served. Two owners of "which file was read" — the data layer and a path the
+loop derived — and they disagree exactly when the drive is hermetic (K05). On 3bfe6dc, before F29,
+I5 HOLDS; the defect is this fold's own.
+
+**The fix, inside this fold's own diff, no check changed:** `market_data._read_cached` and
+`_publish` record the paths this process served from (`_TOUCHED`); `source_identity(symbol,
+interval)` answers ONLY for a served file, opening nothing otherwise and saying so; `prepare_instrument`
+asks that and derives no path. Plant (`test_plant_the_loop_asks_the_data_layer_and_opens_no_live_sidecar_itself`,
+RED on 9465cf1: the old `cache_path` / `read_sidecar` calls) and twin
+(`test_twin_source_identity_names_the_file_the_data_layer_served_from`: a published or read file is
+named with its op; 4h follows the 1h file it is served from; an un-served interval reads no digest).
+Re-run of the no-op gate on the fixed working tree: the "after" leg (the working tree) reads nothing
+live; the "before" leg (`git show HEAD:`, still the unfixed 9465cf1 code) still reads the five paths it
+reached before the run ended — the gate reads GREEN on I5 once this fix is at HEAD on both legs.
+Logged through the door as **CL-292** (cluster F29, K05, FIXED in the same commit). What the fix does
+that the finding does not require: the judged row's `data.source` can no longer name a file the series
+did not come from, in the live loop either — a resample served from the 1h file names the 1h file.
