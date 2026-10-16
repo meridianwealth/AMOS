@@ -695,7 +695,13 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: the vault at HEAD dfd5972 plus this fold's rows reads 273 active CL
 #: issuances, 49 without a disposition under HEAD ea7914d's CL_DISPOSITION and
 #: 48 with "276" - the -1 and the +1 cancel.
-UNFOLDED_CL_BASELINE = 48   # RAISED 2026-10-15 by F68's third fold (+1: CL-276 logged OPEN, addendum 740), measured on HEAD+mine
+#: ~~UNFOLDED_CL_BASELINE = 48~~   # RAISED 2026-10-15 by F68's third fold (+1: CL-276 logged OPEN, addendum 740), measured on HEAD+mine
+#: LOWERED 2026-10-16 by F35's third fold (CL-231's engineering half, the
+#: sitting's colon-series reader; session prod-c5, addendum 747) by
+#: exactly its own one row. MEASURED with build_index() and this file's own
+#: filter on the working tree (vault 51ad8f9 plus peers' uncommitted rows):
+#: 273 active CL issuances, 48 without a disposition before "231", 47 with it.
+UNFOLDED_CL_BASELINE = 47   # LOWERED 2026-10-16 by the F35 fold (CL-231), measured
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1338,6 +1344,8 @@ FOLDED_CL_IDS = frozenset({
     "194",    # L24 CR-REGIME-LIFECYCLE — regime input staleness ungraded (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
     "195",    # L42 CR-REGIME-PROPOSALS — the proposal sweep unscheduled (logged before addendum 665's ruling, folded onto the reopened row; addendum 672)
     "197",    # L45 CR-EXECUTION-DELAY — how fast we trade, computed from the journal (F63, addendum 674)
+    "228",    # L45 CR-EXECUTION-DELAY — the IBKR leg's FILL row carries the venue's own execution time (F63 second fold, addendum 748)
+    "278",    # L45 CR-EXECUTION-DELAY — T2's fill wait sees an IBKR fill from the same status read; fixed inside the CL-228 fold (F63, addendum 748)
     "171",    # L46 CR-REGIME-WINDOW — the live labeller's threshold sample bounded at R-EST-5's selected depth; the labeller's version travels with its records (F60, addendum 679)
     "55",     # L47 CR-TRIAL-SLOTS — a trial's regime label is the FILTERED composition of its window, naming its labeller (F06, addendum 680)
     "78",     # L47 CR-TRIAL-SLOTS — a trial's cluster is the measured, batch-scoped ONC id, written at resolution (F06, addendum 680)
@@ -1361,6 +1369,7 @@ FOLDED_CL_IDS = frozenset({
     "65",     # L50 CR-CAPITAL-FRAMEWORK — addendum 665's CL-65 decisions wired: L from one dated config, the SESOI a label, forward costs all-in at the deployed size (F02)
     "172",    # L50 CR-CAPITAL-FRAMEWORK — the per-strategy rungs retired; the BOOK ladder steps against L from each venue's high point (F02)
     "196",    # DONE — the rulings sitting reads a ledger RULINGS paragraph clause by clause (F35, addendum 676)
+    "231",    # DONE — a RULINGS cue before a colon governs every "; "-separated item of its series (F35, addendum 747)
     "06",     # L51 CR-COST-INPUT — a pass T2 cannot price records its registration need at creation (F10)
     "09",     # L51 CR-COST-INPUT — volume_spike's position is an exposure; cost per trip, not per bar (F10)
     "14",     # L51 CR-COST-INPUT — RULED: the toll stays 1.0; its defect was the cost input (F10, 665)
@@ -1434,6 +1443,10 @@ FOLDED_CL_IDS = frozenset({
     "267",    # L63 CR-KILL-SWITCH-READING — a UTF-8 BOM is decoded before parsing (F73, addendum 727)
     "268",    # L63 CR-KILL-SWITCH-READING — the live loop re-reads a bad switch once before halting (F73, addendum 727)
     "266",    # L62 CR-BREADTH-AND-THEME — an addition-only act is never a never-fall FALL; the statistic unchanged (CL-266, ruled in addendum 729, built in 730)
+    "259",    # L62 CR-BREADTH-AND-THEME — the breadth reader stands on the newest ADJUSTED cached file and names it (`series/adjusted_source.py`, F13, session prod-8a, 2026-10-16).
+              # MEASURED, not reasoned, on the working tree (vault 51ad8f9 plus peers' uncommitted rows CL-231 FIXED, CL-278, CL-279): this file's filter
+              # read 48 undeclared against prod-c5's 47 — the -1 is "259" (this fold), the +1s are CL-278 (a peer's logged fault, its session's to raise)
+              # and CL-279 (logged through the door by this fold, OPEN in F47). Net for this fold: 0; the literal is a peer's line and is not touched here.
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

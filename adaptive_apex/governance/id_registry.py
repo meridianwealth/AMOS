@@ -929,6 +929,14 @@ CL_DISPOSITION: dict = {
     # Same done sitting, so no register row is owed (addendum 676,
     # research/R-CL196-ledger-raises.md).
     "196": FOLDED_DONE,
+    # F35 a third time — a RULINGS cue before a colon governs every "; "-separated
+    # item of its series (CL-231, the engineering half; the ruling half was
+    # given 2026-10-14, "yes recreate"): 678's second question is its own
+    # item (ADD-N.s2), a bracketed "; " stays inside its item, a clause named
+    # as engineering's is NOT_HIS, a dash opens nothing. Same done sitting, so
+    # no register row is owed (addendum 747,
+    # research/R-CL231-series-scope.md).
+    "231": FOLDED_DONE,
     # F36 — the ledger stager names text that travels INSIDE an existing
     # addendum (a peer's dated note or struck correction), per block, beside
     # the new headings it already named (CL-133). Attaches to L10, the row
@@ -1314,6 +1322,16 @@ CL_DISPOSITION: dict = {
     "195": "CR-REGIME-PROPOSALS",
     # F63 (addendum 674): the bar-close-to-fill delay computed from the journal
     "197": "CR-EXECUTION-DELAY",
+    # F63 second fold (CL-228): the IBKR leg's FILL row carries the venue's
+    # own execution time (the last execution's trade_time_r; untimed with its
+    # reason, never the submission); _journal_fill's open_time fallback struck.
+    # Attaches to L45 (addendum 748).
+    "228": "CR-EXECUTION-DELAY",
+    # CL-278, fixed INSIDE the CL-228 fold (FIX_DRILL LEFTOVERS rule, all five
+    # held): T2's fill wait could not read IBKR's cum_fill; the estate's
+    # quantities are added to the same status read. Logged through the door
+    # into F79, disposed in the same commit. Attaches to L45 (addendum 748).
+    "278": "CR-EXECUTION-DELAY",
     # F06 `CR-TRIAL-SLOTS` (2026-10-09, session eb33a9, addendum 680). The
     # trial registry's regime label is the FILTERED composition of the window
     # a trial reads, naming its labeller; its cluster is the measured,
@@ -1533,6 +1551,10 @@ CL_DISPOSITION: dict = {
     # record, write-once and point in time (`health/breadth_schedule.py`).
     # CL-259, logged by this fold, stays OPEN in F13.
     "248": "CR-BREADTH-RECORD-SCHEDULED",
+    # CL-259 (F13, 2026-10-16): the breadth reader stands on the newest
+    # ADJUSTED cached file (`series/adjusted_source.py`), folded onto F13's
+    # own row L62, which owns `tools/breadth.py` and the record.
+    "259": "CR-BREADTH-AND-THEME",
     # CL-266 (session prod-f77, addendum 730, ruled "adopt" in addendum 729): R5's
     # never-fall read a bridging ADDITION as a fall through the hard cluster cut;
     # an addition-only act is now never a FALL (`breadth_admission.never_fall`),

@@ -321,6 +321,21 @@ def _proposal_from(cell: str) -> str:
 # PROVISIONALS ARE FROZEN. Whether a self-resolved ruling enters the sitting is CL-105's ruling, Hussain's.
 # A provisional sentence is routed exactly as the pre-CL-196 reader routed its addendum (`_legacy_routes`,
 # kept verbatim for that purpose alone), so this act moves no provisional in either direction.
+#
+# A COLON-INTRODUCED SERIES (CL-231, 2026-10-15). The clause split at "; " cut a raise's second question
+# off from its cue: addendum 678's *"Raised for Hussain: whether ... TIME leg ...; whether a replayed
+# creation-time limit may stand in for the 8 strategies with none recorded."* read OWED / SILENT, and the
+# replayed-limit question reached no sitting (it was ruled a week later only because its row was read by
+# hand). The rule: a cue that stands BEFORE a sentence's first ": " governs every "; "-separated item of
+# the series that follows, to the end of the sentence — Huddleston & Pullum's colon (what precedes it
+# introduces what follows) with the semicolon as the series' internal separator; ConText's termination
+# terms (", : ; — (") still end a NEGATION cue's scope, which is why a negated head never opens a series.
+# Each item is one decision, labelled s2, s3, ...; the first keeps the paragraph's `ADD-N` id, so no id ever
+# handed out changes meaning. A "; " inside brackets is inside an item, not between two; an enumeration
+# marker (`(b)`, `L03.b`) is the record's own element and takes the enumeration path as before. A DASH
+# does not open a series: measured on the live ledger it introduces an aside as often as a list (481, 533),
+# so "three prepared for Hussain — CL-02 ...; CL-03 ...; CL-65 ..." (572) stays one item, named as a
+# known miss. research/R-CL231-series-scope.md carries the sources and the measurement.
 _PARAGRAPH = re.compile(r"^RULINGS[.:]\s*(.*?)(?:\n\s*\n|\Z)", re.M | re.I | re.S)
 #: a sentence ends at . ! ? and a space WHATEVER follows — the ledger starts sentences in lower case ("... own
 #: words. none resolved and two decisions surfaced"), and a split that waited for a capital merged that raise
@@ -354,6 +369,10 @@ _LEDGER_PROVISIONAL_CUE = re.compile(r"self[- ](?:resolved|ruled)|\bprovisional(
                                      r"|\b(?:for|until|awaiting|awaits|pending) (?:his|Hussain's) confirm", re.I)
 _MARKER = re.compile(r"^\W{0,4}(?:(?:and|or)\s+)?(?:\(([a-z]|[ivx]{1,4}|\d{1,2})\)|([A-Z]{1,3}\d{2,3}\.[a-z]))(?=\W)")
 _CL_REF = re.compile(r"\bCL-(\d{1,3})\b")
+#: a clause that names ENGINEERING as the owner of what it describes — "(engineering's, per that note)",
+#: "is engineering's" — is not put to him, however it is cued (678: "the units it made owed are aligned
+#: here ... (engineering's, per that note)" read OWED on the word "owed" and was joined to the TIME-leg raise)
+_ENGINEERING_OWNS = re.compile(r"(?:\(\s*|\b(?:is|are|stays?|remains?)\s+)engineering's\b", re.I)
 _LEDGER_OWED, _LEDGER_PROVISIONAL, _LEDGER_NEGATED, _LEDGER_NOT_HIS, _LEDGER_SILENT = (
     "OWED", "PROVISIONAL", "NEGATED", "NOT_HIS", "SILENT")
 
@@ -392,6 +411,8 @@ def rulings_paragraphs(body: str) -> List[str]:
 def ruling_sentence(sentence: str) -> str:
     """OWED / PROVISIONAL / NEGATED / NOT_HIS / SILENT for one sentence of a RULINGS paragraph."""
     flat = re.sub(r"[*`_]+", "", sentence)
+    if _ENGINEERING_OWNS.search(flat):            # named as engineering's: never his, cued or not (CL-231)
+        return _LEDGER_NOT_HIS
     rest = _POST_NEGATED.sub(" ", _NEGATED_RAISE.sub(" ", flat))
     if not _AFFIRM.search(rest):
         return _LEDGER_NEGATED if (_NEGATED_RAISE.search(flat) or _POST_NEGATED.search(flat)) else _LEDGER_SILENT
@@ -402,7 +423,48 @@ def ruling_sentence(sentence: str) -> str:
     return _LEDGER_OWED
 
 
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+_SEMI = re.compile(r";\s+")
+
+
+def _clauses(paragraph: str) -> List[Tuple[str, bool]]:
+    """The RULINGS reader's clauses, in order: (text, it continues its sentence after a "; "). A "; " INSIDE
+    brackets does not split — it is inside an item (555's "(0.5 down on 10 rated; 0.9 up over two windows
+    on 20; any GREEN plant down)" is one element, not three pieces of which two were dropped). That is the
+    one way these differ from `_sentences`, which keeps the old split for the prose audit, whose item ids
+    are hashes of its sentences and must not move (measured 2026-10-15: the two differ on 35 of the 345
+    live paragraphs from addendum 402, and no labelled decision moves on any of the three label sets)."""
+    out: List[Tuple[str, bool]] = []
+    for sent in _SENTENCE_END.split(paragraph or ""):
+        pieces: List[str] = []
+        depth, start, i = 0, 0, 0
+        while i < len(sent):
+            ch = sent[i]
+            if ch in "([":
+                depth += 1
+            elif ch in ")]":
+                depth = max(0, depth - 1)
+            elif ch == ";" and depth == 0:
+                m = _SEMI.match(sent, i)
+                if m:
+                    pieces.append(sent[start:i])
+                    start = i = m.end()
+                    continue
+            i += 1
+        pieces.append(sent[start:])
+        for j, piece in enumerate(pieces):
+            piece = piece.strip()
+            if piece:
+                if out and _ABBREV.search(out[-1][0]):
+                    out[-1] = (f"{out[-1][0]} {piece}", out[-1][1])
+                else:
+                    out.append((piece, j > 0))
+    return out
+
+
 def _sentences(paragraph: str) -> List[str]:
+    """The pre-CL-231 split, unchanged: at ". " and at EVERY "; ". Read by the prose audit (CL-242), whose
+    `p<hash>` ids are hashes of these pieces, and by its gate."""
     out: List[str] = []
     for piece in _SENTENCE.split(paragraph or ""):
         piece = piece.strip()
@@ -413,6 +475,24 @@ def _sentences(paragraph: str) -> List[str]:
         else:
             out.append(piece)
     return out
+
+
+def _opens_series(sentence: str) -> bool:
+    """An OWED cue BEFORE the sentence's first ": ", and an item after it: "Raised for Hussain: whether A".
+    The cue is read as `ruling_sentence` reads it — every negated raise removed first — so a negated head
+    ("none raised: ...") never opens a series."""
+    flat = re.sub(r"[*`_]+", "", sentence)
+    c = flat.find(": ")
+    if c < 0 or not flat[c + 2:].strip():
+        return False
+    return bool(_AFFIRM.search(_POST_NEGATED.sub(" ", _NEGATED_RAISE.sub(" ", flat[:c]))))
+
+
+def _series_item(piece: str, continues: bool) -> bool:
+    """Is this clause the next item of the open series? It must continue its sentence after a "; ". A
+    clause carrying an enumeration marker never reaches here: `ledger_raises` reads the record's own
+    element first (a marker check here was measured dead by the gate's own plant and removed)."""
+    return continues
 
 
 def _marker(text: str) -> str:
@@ -427,11 +507,19 @@ def ledger_raises(paragraph: str) -> List[Raise]:
     and a following sentence that begins with a marker is the next element of the same raise. Every OWED
     sentence that is not an element joins ONE unlabelled Raise (a raise and its elaboration are one
     decision); every PROVISIONAL sentence likewise joins one. A NEGATED, NOT_HIS or unmarked SILENT
-    sentence ends an enumeration."""
+    sentence ends an enumeration.
+
+    An OWED sentence whose cue stands before its first ": " opens a SERIES (CL-231): every later clause of
+    the SAME sentence split off at a "; " outside brackets, and carrying no marker, is one more decision,
+    labelled s2, s3, ... under the head's words. The head itself stays the unlabelled raise, so `ADD-N`
+    keeps meaning what it always meant. The series ends with its sentence."""
     loose: Dict[str, List[str]] = {_LEDGER_OWED: [], _LEDGER_PROVISIONAL: []}
     elements: List[Raise] = []
     open_kind = ""
-    for s in _sentences(paragraph):
+    series_head, series_n = "", 0
+    for s, continues in _clauses(paragraph):
+        if not continues:
+            series_head, series_n = "", 0
         kind = ruling_sentence(s)
         if kind in (_LEDGER_OWED, _LEDGER_PROVISIONAL):
             head, _, tail = s.partition(": ")
@@ -439,13 +527,19 @@ def ledger_raises(paragraph: str) -> List[Raise]:
             if label:
                 elements.append(Raise(kind, f"{clean(head, 120)}: {tail}", label))
                 open_kind = kind
+                series_head, series_n = "", 0
             else:
                 loose[kind].append(s)
                 open_kind = ""
+                series_head, series_n = (head, 1) if kind == _LEDGER_OWED and _opens_series(s) else ("", 0)
         elif kind == _LEDGER_SILENT and open_kind and _marker(s):
             elements.append(Raise(open_kind, s, _marker(s)))
+        elif kind == _LEDGER_SILENT and series_head and _series_item(s, continues):
+            series_n += 1
+            elements.append(Raise(_LEDGER_OWED, f"{clean(series_head, 120)}: {s}", f"s{series_n}"))
         else:
             open_kind = ""
+            series_head, series_n = "", 0
     out = [Raise(k, " ".join(v)) for k, v in loose.items() if v]
     return out + elements
 
