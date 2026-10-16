@@ -692,6 +692,10 @@ FAULT_CLASS: Dict[str, str] = {
     # IBKR live fills carry no commission, so the venue cost slot is never
     # filled for IBKR
     "CL-277": "K16",
+    # a venue field never read: IBKR's cum_fill / average_price not mapped to
+    # the estate's filled_quantity / avg_fill_price on the status read T2
+    # waits on (fixed inside the CL-228 fold)
+    "CL-278": "K05",
     # F47: the money-path readers stand on the frozen _ohlcv file; the breadth
     # reader's fix (CL-259) names the gap
     "CL-279": "K04",

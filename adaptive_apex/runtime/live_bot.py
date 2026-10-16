@@ -1130,12 +1130,21 @@ class LiveBot:
         self._fills_journaled.add(key)
         order = self.order_book.get(str(order_id))
         venue = getattr(order, "venue", None) if order is not None else None
-        when = self._epoch(status.get("close_time") or status.get("fill_ts")
-                           or status.get("open_time"))
+        # CL-228 (F63, 2026-10-15): the fill's origin is the venue's FILL time
+        # — `close_time` (Kraken's `closetm`; IBKR's last execution, set by
+        # `live_ibkr_adapter.normalize_ibkr_order`) or `fill_ts` — or NOTHING.
+        # ~~or status.get("open_time")~~: the submission time is earlier than
+        # any fill, so stamping an untimed fill there could only ever flatter
+        # FAST; `execution_delay` already reads a None origin as a fill that
+        # is FILLED and UNTIMED, which is the honest reading.
+        when = self._epoch(status.get("close_time") or status.get("fill_ts"))
+        basis = status.get("fill_time_basis") or ("close_time" if when is not None else "absent")
         if float(filled_quantity or 0.0) > 0:
             self._journal(oel.FILL, ts_origin=when, venue_order_id=str(order_id),
                           venue=venue, path=path, quantity=filled_quantity,
                           price=avg_fill_price, fill_clock="venue",
+                          fill_time_basis=basis,
+                          fill_time_why=status.get("fill_time_why"),
                           status=str(status.get("status")))
         else:
             self._journal(oel.ORDER_STATUS, ts_origin=when,

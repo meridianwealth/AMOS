@@ -54,9 +54,12 @@ def _run(cfg):
     # per-API-key call counter, charged by the adapter at every private call
     # and read by the in-flight poll below. Only Kraken's counter is
     # researched (`execution/venue_call_counter.py`, tightest documented
-    # tier); any other broker gets no counter and therefore no poll — the
-    # reconcile stays its only follow-up, a stated limit and never a guessed
-    # budget (R1).
+    # tier); any other broker gets no counter ~~and therefore no poll~~ — a
+    # stated limit and never a guessed budget (R1).
+    # CL-228 (F63, 2026-10-15): IBKR now answers `poll_order` (two GETs a
+    # poll, the order and its executions), so with no counter the poller's
+    # own `NO_COUNTER_POLLS_PER_TICK` (one order a tick, chosen a priori)
+    # is its bound; the reconcile is no longer its only follow-up.
     if cfg["broker"]["name"] == "kraken" and hasattr(adapter, "call_counter"):
         adapter.call_counter = venue_call_counter.kraken_counter(clock=time.time)
     counter = getattr(adapter, "call_counter", None)

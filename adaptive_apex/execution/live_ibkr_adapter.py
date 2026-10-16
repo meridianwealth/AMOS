@@ -29,6 +29,183 @@ class IBKRBar:
     volume: float
 
 
+# ---------------------------------------------------------------------------
+# CL-228 (F63, 2026-10-15): the venue's order in the ESTATE's shape, with the
+# venue's own execution time.
+#
+# THE GAP, NAMED (R3). `get_order_status` returned IBKR's raw status row, which
+# by IBKR's own specification (IB REST API 2.41.0, `GET /iserver/account/order/
+# status/{orderId}`) carries `cum_fill`, `average_price` and `order_time` — the
+# SUBMISSION time, "in format YYMMDDhhmmss" — and NO execution time. The
+# adapter had no `sync_order` / `poll_order`, so on IBKR the in-flight poll
+# read nothing, nothing synced an order into the lifecycle, and no FILL row was
+# ever written; had one been, `live_bot._journal_fill` would have stamped it at
+# the submission (its `open_time` fallback) or not at all. Either way the IBKR
+# leg of the bar-close-to-fill delay could never read FAST.
+#
+# WHERE THE EXECUTION TIME LIVES, per the same specification:
+#   * `GET /iserver/account/trades` — one row per EXECUTION: `trade_time`
+#     ("UTC date and time of the execution in format YYYYMMDD-hh:mm:ss"),
+#     `trade_time_r` ("Unix timestamp of the execution time in milliseconds"),
+#     `size`, `price`, `commission`, `order_id`, `order_ref` (the cOID). "Up
+#     to a maximum of 7 days prior"; the current day when `days` is omitted.
+#   * `GET /iserver/account/orders` — per order, `lastExecutionTime_r` ("Unix
+#     timestamp of the last execution against the order"; the spec's example
+#     pairs 240425160326 with 1714061006000, so the `_r` fields are ms and the
+#     YYMMDDhhmmss ones are UTC).
+#
+# WHICH STAMP IS "THE FILL" — chosen a priori, then break-tested
+# (`scripts/mc_cl228_ibkr_fill_time.py`): the LAST execution's time, the
+# order's COMPLETION. The ratified rule asks whether a sub-hour cell's position
+# can be ON in time, and a position is on only when its last slice lands; the
+# first execution and Rule 605's share-weighted average (17 CFR 242.605, "the
+# share-weighted average period from the time of order receipt to the time of
+# order execution") are both EARLIER and so can only flatter FAST. Both are
+# recorded beside it (`fill_time_first`, `fill_time_share_weighted`), never
+# read as the fill. `close_time` is set only once the order is TERMINAL —
+# while it still works, the completion is not yet known.
+#
+# WHAT IS NEVER DONE: `order_time` is never read as the fill. Its zone is not
+# stated by the spec, so it is kept RAW (`order_time_raw`) and `open_time` is
+# None — a venue time with an undocumented zone is a record, not an epoch.
+# `fee` is None here: the per-execution `commission` is carried raw on
+# `executions` for CL-277 (cluster F79), which owns the venue's cost.
+# ---------------------------------------------------------------------------
+
+#: IBKR's order-status words (IB REST API 2.41.0 "Order Status Value"), lower-
+#: cased, to the estate's. An unmapped word reads UNKNOWN, never a guess.
+IBKR_STATUS_WORDS = {
+    "filled": "FILLED",
+    "cancelled": "CANCELLED", "canceled": "CANCELLED", "apicancelled": "CANCELLED",
+    "inactive": "INACTIVE", "rejected": "REJECTED",
+    "submitted": "OPEN", "presubmitted": "OPEN",
+    "pendingsubmit": "PENDING", "pendingcancel": "PENDING_CANCEL",
+}
+#: Statuses after which the completion time can be read (the order will not
+#: trade again). Mirrors `TERMINAL_ORDER_STATUSES` on the adapter, in the
+#: estate's words.
+_TERMINAL_WORDS = frozenset({"FILLED", "CANCELLED", "INACTIVE", "REJECTED"})
+#: The `_r` fields are epoch MILLISECONDS; a value this large cannot be seconds
+#: (1e11 s is the year 5138). Shared with `live_bot._epoch`'s rule.
+_MS_FLOOR = 1e11
+
+
+def _num(v):
+    """A venue number — often a string, sometimes with thousands commas."""
+    if v is None or v == "":
+        return None
+    try:
+        return float(str(v).replace(",", "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def _epoch_s(v):
+    """A venue `_r` stamp as epoch SECONDS (ms divided by 1000), or None."""
+    x = _num(v)
+    if x is None:
+        return None
+    return x / 1000.0 if x > _MS_FLOOR else x
+
+
+def _side(v) -> str | None:
+    s = str(v or "").strip().lower()
+    return {"b": "buy", "buy": "buy", "bot": "buy", "s": "sell", "sell": "sell",
+            "sld": "sell"}.get(s, s or None)
+
+
+def normalize_ibkr_order(order_id: str, row: dict, executions) -> dict:
+    """One IBKR order in the estate's status shape (`live_kraken_adapter.
+    _normalize_order`'s keys), from EITHER documented row shape — the
+    single-order status (`cum_fill`, `total_size`, `average_price`) or the
+    orders-list row (`filledQuantity`, `totalSize`, `avgPrice`) — plus the
+    order's own rows of `/iserver/account/trades`.
+
+    `executions` is the trades answer as returned (a list), or anything else
+    (a failed read, a dict error body), which is NO executions. Rows of other
+    orders are not this order's. Every raw key of `row` is kept.
+    """
+    raw_word = str(row.get("order_status") or row.get("status") or "").strip()
+    word = IBKR_STATUS_WORDS.get(raw_word.lower(), "UNKNOWN" if raw_word else "UNKNOWN")
+    filled = _num(row.get("cum_fill") if "cum_fill" in row else row.get("filledQuantity")) or 0.0
+    total = _num(row.get("total_size") if "total_size" in row else row.get("totalSize"))
+    remaining = _num(row.get("size") if "size" in row and "cum_fill" in row
+                     else row.get("remainingQuantity"))
+    if remaining is None and total is not None:
+        remaining = max(total - filled, 0.0)
+    avg = _num(row.get("average_price") if "average_price" in row else row.get("avgPrice")) or 0.0
+
+    execs = []
+    if isinstance(executions, list):
+        for e in executions:
+            if not isinstance(e, dict):
+                continue
+            if str(e.get("order_id") or e.get("orderId") or "") != str(order_id):
+                continue
+            execs.append({
+                "execution_id": e.get("execution_id"),
+                "timestamp": _epoch_s(e.get("trade_time_r")),       # seconds, or None
+                "trade_time": e.get("trade_time"),                   # the UTC string, raw
+                "size": _num(e.get("size")),
+                "price": _num(e.get("price")),
+                "commission_raw": e.get("commission"),               # CL-277 reads this
+                "order_ref": e.get("order_ref"),
+                "exchange": e.get("exchange"),
+                "side": _side(e.get("side")),
+            })
+    timed = [e for e in execs if e["timestamp"] is not None]
+    first = min((e["timestamp"] for e in timed), default=None)
+    last = max((e["timestamp"] for e in timed), default=None)
+    weighted = None
+    sized = [e for e in timed if e["size"]]
+    if sized and sum(e["size"] for e in sized) > 0:
+        weighted = sum(e["size"] * e["timestamp"] for e in sized) / sum(e["size"] for e in sized)
+    last_r = _epoch_s(row.get("lastExecutionTime_r"))
+
+    close_time, basis, why = None, "absent", None
+    if word not in _TERMINAL_WORDS:
+        why = "order not terminal: the completion is not yet known"
+    elif last is not None:
+        close_time, basis = last, "last_execution"
+    elif last_r is not None:
+        close_time, basis = last_r, "last_execution_time_r"
+    elif execs:
+        why = "executions carry no trade_time_r"
+    else:
+        why = "no executions on record for this order"
+
+    out = dict(row)
+    out.update({
+        "order_id": str(order_id),
+        "broker": "ibkr",
+        "status": word,
+        "raw_status": raw_word.lower(),
+        "requested_quantity": total if total is not None else filled,
+        "filled_quantity": filled,
+        "remaining_quantity": remaining if remaining is not None else 0.0,
+        "avg_fill_price": avg,
+        "notional_cost": (filled * avg) if filled and avg else 0.0,
+        "fee": None,
+        "fee_why": "IBKR's status carries no commission; each execution's `commission` "
+                   "is carried raw on `executions` — CL-277 (F79) owns the cost",
+        "open_time": None,
+        "order_time_raw": row.get("order_time"),
+        "close_time": close_time,
+        "fill_time_basis": basis,
+        "fill_time_why": why,
+        "fill_time_first": first,
+        "fill_time_share_weighted": weighted,
+        "last_execution_time": last if last is not None else last_r,
+        "executions": execs,
+        "symbol": row.get("symbol") or row.get("ticker"),
+        "side": _side(row.get("side")),
+        "order_type": row.get("order_type") or row.get("orderType") or row.get("origOrderType"),
+        "client_order_id": row.get("order_ref") or row.get("cOID"),
+        "raw": row,
+    })
+    return out
+
+
 class LiveIBKRAdapter(LiveAdapterBase):
     """
     Normalized live wrapper around the existing IBKR market + state pieces.
@@ -346,8 +523,13 @@ class LiveIBKRAdapter(LiveAdapterBase):
         row, outcome = self._lookup_order(order_id)
         if outcome == "found":
             status = str(row.get("order_status") or row.get("status") or "").strip()
-            out = dict(row)
-            out["order_id"] = str(order_id)
+            # CL-228 (2026-10-15): the estate's quantity fields ADDED, from
+            # the same one read — so T2's `_await_fill` can see an IBKR fill
+            # (`filled_quantity`, `avg_fill_price`) — while Y01's own shape
+            # stays: `status` is the venue's word, `lifecycle` the branch.
+            # No trades read here (`sync_order` makes it), so `close_time`
+            # is None and says so.
+            out = normalize_ibkr_order(str(order_id), row, None)
             out["status"] = status or "UNKNOWN"
             out["lifecycle"] = (
                 "terminal" if status.lower() in self.TERMINAL_ORDER_STATUSES
@@ -359,6 +541,65 @@ class LiveIBKRAdapter(LiveAdapterBase):
                     "reason": "the venue answered and holds no such order"}
         return {"order_id": str(order_id), "status": "LOOKUP_FAILED",
                 "lifecycle": "lookup_failed", "reason": outcome}
+
+    # ------------------------------------------------- CL-228 (F63, 2026-10-15)
+
+    def fill_executions(self, order_id: str) -> tuple:
+        """`(rows, outcome)`: this order's rows of `GET /iserver/account/
+        trades` (the current day's executions — the ones a fill in flight can
+        have), or `[]` with `lookup_failed: <reason>`. A failed read is never
+        an empty list of executions: the caller records the fill UNTIMED with
+        the reason, not as having no executions."""
+        sess = self.state.s
+        try:
+            r = sess.get(self.state._url("/v1/api/iserver/account/trades"),
+                         timeout=self.state.cfg.timeout_s)
+        except Exception as exc:                  # noqa: BLE001 — reported, not swallowed
+            return [], f"lookup_failed: {type(exc).__name__}: {str(exc)[:120]}"
+        if r.status_code != 200:
+            return [], f"lookup_failed: HTTP {r.status_code}"
+        try:
+            j = r.json()
+        except Exception as exc:                  # noqa: BLE001
+            return [], f"lookup_failed: unparseable body: {type(exc).__name__}"
+        if not isinstance(j, list):
+            return [], "lookup_failed: trades body is not a list"
+        return [e for e in j if isinstance(e, dict)
+                and str(e.get("order_id") or e.get("orderId") or "") == str(order_id)], "found"
+
+    def sync_order(self, order_id: str) -> dict:
+        """The estate's sync shape (`live_kraken_adapter.sync_order`): the
+        order's status normalised by `normalize_ibkr_order`, with its
+        executions, in ONE status read plus ONE trades read. A status that
+        could not be had is returned WITHOUT quantity fields, which
+        `inflight_poll.is_answer` reads as not an answer — the next tick asks
+        again. The fill's time is the venue's own, in seconds, or absent."""
+        row, outcome = self._lookup_order(order_id)
+        if outcome != "found":
+            st = ({"order_id": str(order_id), "status": "NOT_FOUND", "lifecycle": "never_existed",
+                   "reason": "the venue answered and holds no such order"}
+                  if outcome == "absent" else
+                  {"order_id": str(order_id), "status": "LOOKUP_FAILED",
+                   "lifecycle": "lookup_failed", "reason": outcome})
+            return {"order_id": str(order_id), "broker": "ibkr", "status": st, "fills": []}
+        execs, exec_outcome = self.fill_executions(order_id)
+        st = normalize_ibkr_order(str(order_id), row, execs if exec_outcome == "found" else None)
+        if exec_outcome != "found":
+            st["fill_time_why"] = f"executions not read: {exec_outcome}"
+        st["lifecycle"] = ("terminal" if st["status"] in _TERMINAL_WORDS
+                           else "live" if st["raw_status"] else "unknown")
+        fills = [{"order_id": str(order_id), "broker": "ibkr", "symbol": st.get("symbol"),
+                  "side": e["side"] or st.get("side"), "quantity": e["size"], "price": e["price"],
+                  "timestamp": e["timestamp"], "execution_id": e["execution_id"],
+                  "commission_raw": e["commission_raw"], "raw": e}
+                 for e in st["executions"]]
+        return {"order_id": str(order_id), "broker": "ibkr", "status": st, "fills": fills}
+
+    def poll_order(self, order_id: str) -> dict:
+        """The in-flight poll's read (`runtime/inflight_poll.py`). Two GETs a
+        poll; IBKR models no call counter here, so the poller's own
+        NO_COUNTER_POLLS_PER_TICK (one order a tick) is the bound."""
+        return self.sync_order(order_id)
 
     def cancel_order(self, order_id: str) -> dict:
         return self.state.cancel_order(str(order_id))
