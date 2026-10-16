@@ -1124,6 +1124,14 @@ CLUSTERS = (
         tier=3,
         note="The session-aware reader already exists (spread_estimate.quote_rth_summary, F81): the fix makes the sampler's own counted statistic use the same session rule and record the grade beside it, never merging delayed into the realtime median. DECLINED PROPOSALS at intake - F10-LOOP-COST-INPUT: creation's cost input; this is a measurement tool's counting rule. F81-US-EQUITY-SPREAD-POINT: F81 is the registered point; this is the instrument that measures it, which F81 read around rather than changed (R3). DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is creation's cost input (what the loop charges); this is a measurement tool's counting rule, which no creation path reads; F85-US-REALTIME-ENTITLEMENT: F85 is an account entitlement (no US quote can be realtime on this account); this is the sampler's counting rule, which drops regular-hours delayed quotes and would count a realtime pre-open one whatever the entitlement.",
     ),
+    Cluster(
+        key="F86-WORK-ORDER-RETIREMENT",
+        mechanism="`adaptive_apex/health/fix_loop.py` - a health work order retires only through a fix-loop row's three-quiet-day close: nothing keys an order to the register row or fault id that fixes it, and an order that goes quiet before the loop ever opened a row for it is never closed",
+        rows=("291", "293", "294", "296"),
+        files=("adaptive_apex/health/fix_loop.py", "adaptive_apex/health/work_orders.py", "adaptive_apex/governance/done_index.py", "adaptive_apex/governance/id_registry.py"),
+        tier=2,
+        note="Research and break-test first (assignment from Hussain via amos-assistant, 2026-10-16). A row's DONE may retire an order only where the order's own detector agrees; DONE with the condition still firing is a FALSE-DONE finding, never a close. DECLINED PROPOSALS at intake — F21-GOVERNANCE-TOOLING: its mechanism is the register tooling's own reading of rows; this fault is the health estate's work orders having no key to those rows, a join the health side lacks; F27-FAULT-INTAKE: its mechanism is the fault log's intake door; this fault is downstream of intake, in how a health order retires, and the door is used unchanged; F41-STRUCK-HEADING-PARSE: its mechanism is parsing struck headings in done_index; this fault does not concern parsing, only that no health module reads the verified-DONE set at all.",
+    ),
 )
 
 

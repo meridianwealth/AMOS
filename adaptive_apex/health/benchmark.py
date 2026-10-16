@@ -737,6 +737,18 @@ FAULT_CLASS: Dict[str, str] = {
     # that could disagree (a faked get_bars against a re-derived live path);
     # FIXED by making the data layer the one owner
     "CL-292": "K05",
+    # fault log says FIXED or register says DONE; the work order says OPEN; no
+    # key joins them
+    "CL-291": "K05",
+    # OPEN orders that entered before the fix loop and are neither closable by
+    # it nor accounted for
+    "CL-293": "K15",
+    # the order id repeats across different conditions; the latest-row read
+    # UNDER-counts the open set
+    "CL-294": "K08",
+    # the same failure recorded night after night after a close, escalated by
+    # nothing
+    "CL-296": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

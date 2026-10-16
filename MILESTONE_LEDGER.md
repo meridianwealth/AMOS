@@ -85531,3 +85531,75 @@ FILES: `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: one ruled by Hussain 2026-10-16, verbatim above (CL-284, option (a′); R-CL224-1 amended in its liquid case); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 766 — F86 WORK-ORDER-RETIREMENT logged and researched: a work order cannot be retired by a register row's DONE (CL-291), 17 quiet orders can never close (CL-293), order ids are reused across conditions (CL-294), a fault that returns after a close is never raised again (CL-296); the keyed-retirement design break-tested GREEN, nothing built (2026-10-16)
+
+**The assignment**, from Hussain via amos-assistant (the dated note under addendum 763). Hussain, verbatim: *"it should be in the register row saying its done. so it should be able to compare done against the code pack"*. Session adaptive-apex-oneclick-prod-18 was to log the fault through the door, then research and break-test the mechanism, building nothing outside its own diff.
+
+**Routed before declared (R4).** The re-run's "NO_LOCATOR 148 to 151" does not measure this gap. NO_LOCATOR is H28's CODE locator, and `adaptive_apex/health/order_freshness.py`'s own docstring says: *"An order with no locator ... has nothing to be stale and is never blocked by this rule"*.
+
+Retirement already exists in two places, and neither is keyed to a register row or a fault:
+- `adaptive_apex/health/fix_loop.py` closes a row after three GREEN run days on its own detector.
+- `adaptive_apex/health/closure_chain.py` closes on a session's filed act. It has 16 acts ever, and 801 of 804 chain orders sit at DIAGNOSED.
+
+**Measured, 2026-10-16, HEAD 3b0c74f** (`artifacts/order_retirement/2026-10-16/`, both reports copied byte for byte):
+- Of 160 live orders, 0 carry a CL id or register row.
+- 96 FIRE on their own detector tonight, 92 of them on each of the last three run days. A DONE mark could not truthfully retire these.
+- 17 are quiet and have no fix-loop row (CL-293).
+- 41 cannot be graded at all.
+- A textual cross-reference finds 40 orders named by fault rows. 33 of the 40 are the string CAP.G8 appearing in CL-108's text, which is a name match and not a reference.
+- Part of "157 to 160" is the 15:45 re-run itself. It filed 4 orders and set WO-2026-09-17-0001 back to OPEN. That id had been superseded on 2026-10-03 "by WO-2026-09-26-0015, the same condition", and the two are different conditions, which is an instance of CL-294.
+
+**Logged through the door** (`tools/log_fault.py`, ids issued inside its lock and read from disk), in the new cluster F86-WORK-ORDER-RETIREMENT, all OPEN with no disposition:
+- **CL-291** (K05): no key from an order to its fault or row.
+- **CL-293** (K15): the fix loop opens a row only on a FIRING night and closes rows, not orders, so 17 orders that went quiet before the loop began on 2026-10-06 never close.
+- **CL-294** (K08): `group_by_origin` mints `WO-{finding run_on}-{counter}` with the counter restarting on each call. 74 of 804 ids carry more than one condition. 27 live conditions are hidden by the latest-row read, and no order carries them.
+- **CL-296** (K12): orders are cut only from findings whose stable id is not yet on record, and the fix loop re-opens only OPEN orders. So a condition returning after any close is never raised again. 2 of the 16 CLOSED conditions fired again on 2026-10-15.
+
+CL-292 and CL-295 are other sessions' faults.
+
+**The design and its break-test** (`research/R-F86-work-order-retirement.md`; gate `scripts/mc_f86_order_retirement.py`; evidence `artifacts/mc_f86_order_retirement/`; pre-registration SHA-1 9b33a7f9, written before the first run and signed "prod-54cf", this session's scratchpad prefix, before its name was checked):
+- A declared map `CONDITION_FAULTS` (condition_key to CL ids), joined by exact equality, never inferred.
+- A CL reads DONE only when its `CL_DISPOSITION` row is BUILT-AND-VERIFIED in `done_index` AND the CL's own Status is not OPEN.
+- The order's own detector, read through the real `fix_loop.detector_days`, decides between:
+  - FALSE_DONE: fires after `done_on`; the order stays OPEN and an AMBER receipt is raised;
+  - RETIRE_WITH_PROOF;
+  - DONE_UNCONFIRMED;
+  - QUIET_UNMARKED;
+  - UNKEYED.
+- I54's close is offered to rowless orders (CL-293).
+- A closed condition is re-raised by receipt_findings' own persistence, counted only after the close (CL-296).
+- A content-derived order id cannot collide (CL-294).
+
+All 17 plant readings and twins read as pre-registered, and all 8 mutants (each breaking one clause) are caught. On the real record all 160 orders read UNKEYED, as predicted, and the CL-293 change would close 17 (predicted 15 to 19). **GREEN.** That proves each clause is necessary and visible to the gate. It does not prove any retirement on live data, because no key exists yet.
+
+**Known gaps, carried:**
+- Coverage is forward-only. The 160 standing orders carry no key, and only a person can declare one from the candidates.
+- The 41 ungradeable orders need detectors, not a DONE.
+- `done_index`'s same-day limit carries over.
+- CL-294 is upstream of all of it, which is why the design joins on `condition_key` and never on order id.
+
+**LEFTOVERS:**
+- CL-294: FAULT, logged.
+- CL-296: FAULT, logged.
+- The wrong 2026-10-03 supersede: an instance of CL-294, named in its row.
+- The unfolded-CL ratchet: prod-2f's 69de33b measured its literal of 49 against the live vault with these four ids counted, so this addendum moves no literal.
+
+RULINGS: one RAISED, not self-resolved: R-F86-A. The assignment's plant says a fixed-but-unmarked row must STAY OPEN, while I54 (DONE, 2026-10-05) closes a quiet row without proof. That is two owners in contradiction (R4 clause a); the design keeps I54 and names the case. Four PROVISIONAL, researched and break-tested, IN FORCE AWAITING PRESENTATION only once built (nothing is built here), sent to amos-assistant:
+- R-F86-1: the key is declared by exact condition_key, never inferred.
+- R-F86-2: I54's close is offered to rowless OPEN orders.
+- R-F86-3: DONE means the row is verified AND the CL's own Status is not OPEN.
+- R-F86-4: a run day equal to `done_on` counts as before the fix.
+
+FILES: `MILESTONE_LEDGER.md` (this addendum); `research/R-F86-work-order-retirement.md`; `scripts/mc_f86_order_retirement.py`; `artifacts/mc_f86_order_retirement/`; `artifacts/order_retirement/2026-10-16/`; `tools/fold_clusters.py` (the F86 cluster, the door's lines); `adaptive_apex/health/benchmark.py` (FAULT_CLASS, the door's lines); vault `05-build/open-items.md` (rows CL-291, CL-293, CL-294, CL-296, the door's).
+
+## Addendum 767 — CL-45 / CL-51 RULED by Hussain as option (D): register cost schedules for SPY.US, EURUSD.FOREX and XAUUSD.FOREX, re-run the five fitting arms at registered costs, THEN choose the pre-registered object; and a direction RAISED — the creation loop judges a strategy's INFORMATION COMPLETENESS (the §E intake form) before it judges or passes it (2026-10-16)
+
+**Ruled (Hussain, in session with his assistant session amos-assistant, verbatim):** *"yes"*. He said it in answer to a message that closed with two questions — *"Is that what you're saying?"* (the completeness direction) and *"(D), yes or no?"* (CL-45/51) — and amos-assistant reads the one word as answering BOTH, saying so in the reply so that he can correct it. Earlier in the same exchange, verbatim: *"creation loop should judge performance of each strategy, it should judge information completeness for execution(i say information completeness because i think we have a set of rules that the strategy needs to write down like filling some sort of appication form to ensure we get all the information we need)"*. Asked which loop: the creation loop, `scripts/loop_background.py`.
+
+**Part 1 — CL-45 / CL-51, ruled (D).** The question (one question on two rows, cluster F12-ENSEMBLE-STATION): which object the creation loop pre-registers and judges — the cited default setting (today; LAST of five on the reserved holdout), the equal-weight ENSEMBLE of the grid (the spec's own station, R-CL-06, zero callers), or the POOLED fit. The F24 fold (addendum 640; `adaptive_apex/research/fit_arms.py`, `scripts/mc_fit_arms.py`, `research/R-F24-evidence-in-the-tree.md` §2 and the registered-costs table) found the ranking is a function of the cost level — the ensemble FIRST on AMD.US (1.73 bps round trip) and LAST on BTC-USD (160 bps) — and that three of the five measured instruments resolve `CostScheduleAbsent`, so the comparison at real costs rests on two instruments 93x apart. Options put to him: (A) ensemble; (B) pooled; (C) rule now on gross evidence and record it as gross; (D) register the three schedules, re-run at registered costs, then rule. **(D) is ruled.** Engineering's act, cluster F12: register SPY.US / ibkr (the per-share tiered method of addendum 325 and R-CL224-1's thin/registry paths), EURUSD.FOREX / ibkr and XAUUSD.FOREX / ibkr (the fx-cross method of addendum 266 / R-COST-CORRECTIONS), each interim, UNMEASURED, with its provenance stated (R1) and presented through amos-assistant for his confirm as the fx crosses were; then `scripts/mc_fit_arms.py` re-run at registered costs on all five; then (A) against (B) is brought back to him with the answer at real costs, together with CL-51's merge line (~0.95 within-family correlation, Carver's line, a priori — a ruling). Until then the loop judges the cited default, as today, and this is recorded as a known-wrong interim rather than a choice.
+
+**Part 2 — RAISED, not ruled: completeness judged in the creation loop.** Today the "application form" is `Strategy-Intake-Feasibility-Checklist.md` §E (Mechanism specification — required, R1-provenanced; §E15a fills gaps from family conventions) and it is checked by the TESTER loop at intake (`adaptive_apex/testing/intake.py`: an incomplete form halts or parks with its reason on the scorecard), NOT by the creation loop, which judges performance (gates 1–5), passes, and leaves completeness to the next stage. His direction, as restated to him and confirmed: the creation loop checks the §E form BEFORE it judges or passes a strategy, so nothing reaches the tester incomplete and no performance verdict is spent on a strategy that cannot be executed. Routed as a research + break-test assignment to an engineering session (what §E fields a judged row can carry at creation time; which are fillable from the family conventions and which are the author's; what today's pass set would read; whether the check gates or records — CL-39 sub-ruling 1's shape); the result returns through amos-assistant as a provisional.
+
+RULINGS: one ruled by Hussain 2026-10-16, verbatim above (CL-45 / CL-51: option (D)); one RAISED by Hussain, verbatim above (completeness judged in the creation loop), not ruled; none self-resolved.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
