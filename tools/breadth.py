@@ -53,6 +53,17 @@ yearly, anchored to the first record), and four things it lacked:
     STALE_DAYS before it (`stale_series`), and a SCHEDULED take refuses to
     write when any does — the nightly then reads ERROR, then RED, naming them.
     Which file the reader prefers is R-A1's and F24's, not this tool's.
+
+CL-259 (2026-10-15) — WHICH FILE, and it is now the resolver's. The reader
+preferred each series' one-off `_ohlcv` file whenever it existed, a file no
+loop refreshes, so the first record read AMD six weeks stale with nothing
+saying which file it stood on. The reader (`scripts/mc_family_collinearity.
+_cached_series`) now goes through `adaptive_apex/series/adjusted_source.py`:
+the NEWEST source whose own record says it is adjusted, never a raw one while
+an adjusted one exists, and the record carries `series_source` per label —
+the file chosen, the files superseded, each file's last bar and the vintage
+it was fetched on — so a record is reproducible from the file it names rather
+than from whichever file wins on the day it is re-read.
 """
 from __future__ import annotations
 
@@ -110,15 +121,21 @@ def _scope_bound():
     return frozenset(fs.F04_FAMILIES)
 
 
-def _reference_streams(families, before=None, through=None):
+def _reference_streams(families, before=None, through=None, source=None):
     """Each reference series' streams. `before`: keep only bars dated strictly
     before this ISO date (a record's point in time); `through`, when a dict,
-    receives each series' last kept bar date."""
+    receives each series' last kept bar date; `source`, when a dict, receives
+    each series' source record — which cached file it stood on, which it
+    superseded, and each file's last bar and vintage (CL-259), so the record
+    can be reproduced from the file it NAMES."""
     import scripts.run_specifications as rs
-    from scripts.mc_family_collinearity import _cached_series, CL18_STEMS
+    import scripts.mc_family_collinearity as mfc
     out = {}
-    for label, stem in sorted(CL18_STEMS.items()):
-        series = _cached_series(stem, os.path.join(REPO, "data", "cache"))
+    for label, stem in sorted(mfc.CL18_STEMS.items()):
+        cache = os.path.join(REPO, "data", "cache")
+        series = mfc._cached_series(stem, cache)
+        if source is not None:
+            source[label] = mfc._cached_source(stem, cache).as_record()
         if before is not None:
             series = [r for r in series if str(r[0])[:10] < before]
         if through is not None:
@@ -202,9 +219,10 @@ def measure_record(as_of: str, previous=None, draws: int = ba.BOOT_DRAWS) -> dic
     hunted = _hunted_book()
     prev_members = list((previous or {}).get("membership") or [])
     base = prev_members or list(PRE_CAP)
-    rows, acts, through = {}, [], {}
+    rows, acts, through, source = {}, [], {}, {}
     for label, (st, um) in _reference_streams(sorted(set(hunted) | set(base)),
-                                              before=as_of, through=through).items():
+                                              before=as_of, through=through,
+                                              source=source).items():
         prep = ba.prepare(st)
         now = [f for f in hunted if f in prep.streams]
         boot = ba.paired(prep.streams, now, now, ba.effective_rank, seed=SEED, draws=draws)
@@ -251,6 +269,7 @@ def measure_record(as_of: str, previous=None, draws: int = ba.BOOT_DRAWS) -> dic
             "point_in_time": "bars dated strictly before as_of (F77: the record's "
                              "own day is a provisional vintage)",
             "data_through": through,
+            "series_source": source,
             "membership": hunted,
             "previous": (previous or {}).get("as_of"),
             "baseline": (None if previous else

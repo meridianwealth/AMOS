@@ -258,32 +258,26 @@ def run_invariants(seed: int) -> dict:
 
 
 # ---- the real measurement, reported ---------------------------------------
+def _cached_source(stem: str, cache_dir: str):
+    """The NEWEST ADJUSTED cached source for `stem`, with what it passed over
+    (`series/adjusted_source.resolve`). CL-259 (2026-10-15): this function
+    used to prefer `<stem>_ohlcv.csv` whenever it existed — the order
+    `research/held_book.load_adjusted_series` applies under R-A1 — and that
+    file is a one-off fetch nothing refreshes, so AMD read through 2026-09-01
+    and BTC through 2026-09-02 while their daily files were current. The
+    resolver reads adjustedness from each file's own record and takes the
+    newest adjusted one; a raw file is never chosen while an adjusted one
+    exists. `held_book` and `measure_strategy_metrics` keep the old order on
+    the money path, logged as their own fault."""
+    from adaptive_apex.series import adjusted_source
+    return adjusted_source.resolve(stem, cache_dir)
+
+
 def _cached_series(stem: str, cache_dir: str):
-    """(date, close) from the adjusted file where it exists, else the raw
-    daily — the same preference `research/held_book.load_adjusted_series`
-    applies under R-A1, read here rather than re-decided."""
-    cache = pathlib.Path(cache_dir)
-    out = []
-    ohlcv = cache / f"{stem}_ohlcv.csv"
-    if ohlcv.exists():
-        with ohlcv.open(encoding="utf-8") as fh:
-            for row in csv.DictReader(fh):
-                value = row.get("adjusted_close") or row.get("close")
-                try:
-                    out.append((row["date"], float(value)))
-                except (KeyError, TypeError, ValueError):
-                    continue
-        if out:
-            return sorted(out)
-    daily = cache / f"{stem}_daily.csv"
-    if daily.exists():
-        with daily.open(encoding="utf-8") as fh:
-            for row in csv.DictReader(fh):
-                try:
-                    out.append((row["date"], float(row["value"])))
-                except (KeyError, TypeError, ValueError):
-                    continue
-    return sorted(out)
+    """(date, close) rows from the newest adjusted source — `_cached_source`'s
+    rows, kept as the one-line reader the gates and `tools/breadth.py` call
+    (and tests monkeypatch)."""
+    return _cached_source(stem, cache_dir).rows
 
 
 def real_measurement(seed: int, cache_dir: str = "data/cache") -> dict:
