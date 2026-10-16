@@ -142,3 +142,10 @@ R-F72-1 (addendum 752, c2330b1), R-F72-2 (754), R-F72-3 (755) — 754 and 755 tr
    95% 0.35 on majors, 110 runs); walk charge only if the bound >= 0.5. Minors unobserved.
 
 Ratified 2026-10-16: R-CL222-1 (756), R-CL224-1 (757), R-CL223-1 (758). Remaining: Q-F72-A (presented, awaiting), R-CL228-1, ADD-640.s2 (presented, awaiting).
+
+Ruled 2026-10-16: CL-143 ("accept", addendum 759) — stoch_rsi and vcp time_series, mech-v3; F05 unblocked.
+
+Received 2026-10-16: prod-2f F29 (addendum 761, 9465cf1) — DONE, no provisionals. Raised: Q-F29-A (re-judge a trial whose data vintage was RESTATED? rec (a) record only, (c) researched before any re-run; 2.84% direction flips measured on 704 cells).
+Research running: CL-48 link 1 -> prod-f7; adopt-under-cooldown (add. 763) -> prod-e0.
+
+Received 2026-10-16: prod-07 F81 (addendum 760, 023cf51; 763 travelled) — DONE. Raised: CL-286 (US realtime entitlement; rec (a) free Cboe One/IEX feed), CL-284 (creation one-tick vs registry v2 disagree 25-50x; rec (a), re-opens R-CL224-1 LIQUID_TICK). Provisionals: R-F81-1 (live tick floor), R-F81-2 (AMD/CHRW v2 correction, p90 of delayed quotes).
