@@ -770,6 +770,12 @@ FAULT_CLASS: Dict[str, str] = {
     # appended between dry run and commit; plant: append a block carrying {N}
     # to CLAUDE.md after the dry run
     "CL-302": "K10",
+    # two readers of one declaration table disagree on its key; plant: declare
+    # a gate under its repo-relative key
+    "CL-303": "K05",
+    # the vault's commit record is written and never read by the route
+    # question; plant: a vault commit without the trailer
+    "CL-304": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

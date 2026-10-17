@@ -1522,6 +1522,20 @@ CL_DISPOSITION: dict = {
     # exemption covers CPython's <name>.pyc.<id> temp write and the
     # __pycache__ mkdir in both modes; CL-290's coordination-only copy removed.
     "289": "CR-HARNESS-HYGIENE",
+    # F21 GOVERNANCE-TOOLING, second fold (2026-10-17, session prod-49, addendum 776):
+    # the commit route binds what lands to what was reviewed (CL-302), knows
+    # what the working tree lacks (CL-238), runs the census before landing
+    # (CL-275), commits the vault (CL-241), and the ledger's one block written
+    # twice is held to being one (CL-155); CL-304, the route question reading
+    # the vault, its own act (7bf5f76). CL-303 (logged to F66) is the old
+    # census reading declarations through _declared, its own act (ccfc3fd).
+    "155": "CR-COMMIT-ROUTE",
+    "238": "CR-COMMIT-ROUTE",
+    "241": "CR-COMMIT-ROUTE",
+    "275": "CR-COMMIT-ROUTE",
+    "302": "CR-COMMIT-ROUTE",
+    "304": "CR-COMMIT-ROUTE",
+    "303": "CR-ARTIFACT-RECORDS",
     # F10 `LOOP-COST-INPUT`, its last two rows (session cost-rows-eb33a9,
     # 2026-10-13): CL-216 - a venue-MEASURED cost block declared the size it
     # answered for as if its figure were measured there, never read the

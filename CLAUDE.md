@@ -1209,3 +1209,10 @@ selects crosses by declared class rather than the vendor suffix, so a gold
 figure cannot move four fx paper strategies' charges. Read the registry, never
 this file's figures; pins: `tests/test_cost_registry_f12_registered.py`;
 `research/R-F12-registered-costs.md` §4 before trusting either bound.
+
+*Dated addition, 2026-10-17 (append, not a table edit; F21 second fold, ledger
+addendum 776):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **What does the commit route prove about the bytes it lands, and how is the vault committed?** | `adaptive_apex/governance/commit_guard.py`, called by `tools/safe_commit.py`: a `--dry-run` PINS the bytes it showed and the commit refuses bytes that moved since; a shared-write-set file committed from the working tree needs that pin, a HEAD-plus-mine `--blob` does not; a dropped HEAD line that git's own record shows is a REVERT is refused unless named with `--allow-revert`; after a blob commit the working tree is merged forward, or the lines it lacks are recorded and a later commit dropping them is refused; the in-place and record-writer censuses run on the commit's own tree before landing and refuse only findings HEAD lacks; `--repo` commits the vault, whose history `HC.governance.commit_route` now reads too. Read `research/R-F21-commit-route.md` §7 before trusting a clean merge here: a whole-file check accepted a wrong one |

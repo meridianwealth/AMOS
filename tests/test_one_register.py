@@ -752,7 +752,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 47~~   # LOWERED 2026-10-16 by CL-289's repair (F22 third fold, cf3a9a7), measured
 #: ~~UNFOLDED_CL_BASELINE = 48~~   # RAISED 2026-10-16 (+1: CL-295 logged OPEN through the door, cluster F87; addendum 769), MEASURED with build_index() and this file's own filter on repo HEAD 02690b6 and vault HEAD plus exactly the CL-295 row: 47 before, 48 after; the peers' uncommitted door rows on the vault working copy are not counted
 #: ~~UNFOLDED_CL_BASELINE = 52~~   # MEASURED 2026-10-16 by the F70 close (prod-8a; CL-285 folded -1, CL-297 logged OPEN +1 by the same fold; HEAD's 48 already carries prod-e0's CL-295; +1 each for CL-298, CL-299, CL-300 and CL-301, peers' door rows on the vault working copy not yet disposed) on HEAD-plus-mine (ec7346f + these lines) in a throwaway worktree against the live vault working copy
-UNFOLDED_CL_BASELINE = 53   # RAISED 2026-10-16 (+1: CL-302 logged OPEN through the door by the F70 close, prod-8a; cluster F21) MEASURED on HEAD-plus-mine (0e89ce2 + these lines) in a throwaway worktree against the live vault working copy
+#: ~~UNFOLDED_CL_BASELINE = 53~~   # RAISED 2026-10-16 (+1: CL-302 logged OPEN through the door by the F70 close, prod-8a; cluster F21) MEASURED on HEAD-plus-mine (0e89ce2 + these lines) in a throwaway worktree against the live vault working copy
+UNFOLDED_CL_BASELINE = 49   # LOWERED 2026-10-17 by the F21 second fold (prod-49, addendum 776; -5: CL-155, -238, -241, -275, -302 folded onto L70; CL-303 and CL-304 logged by the same fold and fixed with dispositions, net 0; +1: CL-306, logged by prod-07 and on vault HEAD a17a698 with no disposition at repo HEAD) MEASURED with build_index() and this file's own filter on repo HEAD 7bf5f76 plus exactly this fold's dispositions, against vault HEAD a17a698 plus exactly this fold's rows in a throwaway worktree: 49 without a disposition
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1457,6 +1458,13 @@ FOLDED_CL_IDS = frozenset({
     "288",    # L48 CR-HARNESS-HYGIENE — HC.daemon_code names a hold the deploy gate began today (F22, addendum 762, a check repair)
     "290",    # L48 CR-HARNESS-HYGIENE — the fence's coordination mode allows CPython's bytecode temp write; fixed in the build that found it (F22, addendum 762)
     "289",    # L48 CR-HARNESS-HYGIENE — the fence's bytecode exemption covers CPython's .pyc.<id> temp write and __pycache__ mkdir, both modes (F22, addendum 762, a check repair)
+    "155",    # L70 CR-COMMIT-ROUTE (addendum 535 held as one block written twice, a check repair; F21 second fold, addendum 776)
+    "238",    # L70 CR-COMMIT-ROUTE (a blob commit merges into the working tree or records what it lacks; reverts refused; F21 second fold, addendum 776)
+    "241",    # L70 CR-COMMIT-ROUTE (safe_commit --repo commits the vault; F21 second fold, addendum 776)
+    "275",    # L70 CR-COMMIT-ROUTE (the census before landing, on the commit's own tree; F21 second fold, addendum 776)
+    "302",    # L70 CR-COMMIT-ROUTE (the dry-run pin; F21 second fold, addendum 776)
+    "304",    # L70 CR-COMMIT-ROUTE (the route question reads the vault, a check repair; F21 second fold, addendum 776)
+    "303",    # L49 CR-ARTIFACT-RECORDS (the old census reads declarations through _declared; fixed by the F21 second fold, addendum 776, a check repair)
     "212",    # L58 CR-DATA-ACTS — the pre-sample block store and CL-41 (i)'s counted re-judgement; route 2 takeable where vendor history exists (F70, addendum 695)
     "213",    # L58 CR-DATA-ACTS — vendor split records applied on read where the data confirm them; the refetch act run (F70, addendum 695)
     "243",    # L58 CR-DATA-ACTS — a fresh .US intraday split read at its matched bar from the first session, or held, never served raw (F70 second fold, addendum 711)
