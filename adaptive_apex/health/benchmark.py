@@ -782,6 +782,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the route's record and HEAD disagree on what is current; plant: a blob
     # striking a recorded line
     "CL-309": "K05",
+    # a ruled build with no row and no cluster: ruled, not built, and nothing
+    # records that it is owed
+    "CL-313": "K09",
     # a gate invariant whose own filter empties its sample reads OK vacuously;
     # two owners of one 'clean' kappa subset disagree (4 vs 110)
     "CL-306": "K05",
