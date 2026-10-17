@@ -453,23 +453,34 @@ _WRITES = __import__("re").compile(
     r"""open\([^)\n]*,\s*["'](?:w|wb|w\+)["']|\.write_text\(|\.write_bytes\(|json\.dump\(""")
 
 
-def in_place_writers(repo: Union[str, os.PathLike] = REPO) -> List[str]:
+def in_place_writers(repo: Union[str, os.PathLike] = REPO, sources=None) -> List[str]:
     """TRACKED `scripts/mc_*.py` gates that name the artifacts folder, write a
     file, and do not go through this module — the backlog `LEGACY_IN_PLACE`
     holds. Tracked only: a gate another session has not committed yet is not
     this repository's gate, and a test whose verdict moved with a peer's
     working files would be the CL-156 hermeticity defect (measured 2026-10-12:
-    two peers' untracked gates turned it red mid-work)."""
+    two peers' untracked gates turned it red mid-work).
+
+    `sources` (F21 / CL-275, 2026-10-17): a {repo-relative path: text}
+    mapping read INSTEAD of the tree — a commit's blobs, before it lands
+    (`commit_guard.census_regressions`) — as `record_writers` already takes."""
     import subprocess
-    r = subprocess.run(["git", "ls-files", "scripts/mc_*.py"], cwd=str(repo),
-                       capture_output=True, text=True)
-    paths = ([pathlib.Path(repo, n) for n in r.stdout.split()] if r.returncode == 0
-             else list(pathlib.Path(repo, "scripts").glob("mc_*.py")))
+    if sources is not None:
+        texts = {rel.rsplit("/", 1)[-1]: s for rel, s in sources.items()
+                 if rel.startswith("scripts/mc_") and rel.endswith(".py")
+                 and "/" not in rel[len("scripts/"):]}
+        paths = None
+    else:
+        r = subprocess.run(["git", "ls-files", "scripts/mc_*.py"], cwd=str(repo),
+                           capture_output=True, text=True)
+        paths = ([pathlib.Path(repo, n) for n in r.stdout.split()] if r.returncode == 0
+                 else list(pathlib.Path(repo, "scripts").glob("mc_*.py")))
+        texts = {p.name: p for p in paths if p.exists()}
     out = []
-    for p in sorted(paths, key=lambda q: q.name):
-        if not p.exists():
-            continue
-        s = p.read_text(encoding="utf-8", errors="replace")
+    for name in sorted(texts):
+        s = (texts[name] if paths is None
+             else texts[name].read_text(encoding="utf-8", errors="replace"))
+        p = pathlib.PurePosixPath("scripts", name)
         if "artifacts" not in s:
             continue
         # CL-235 (F66 second fold, 2026-10-14): the unit is the WRITE SITE,
@@ -1062,6 +1073,48 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-c5's F12 register apply script (2026-10-16, addendum 772): its one
+    # site writes a temp copy of the VAULT register beside the register (two
+    # dated status notes in CL-45 / CL-51) and durable_replace lands it there;
+    # no record under artifacts/ is written. Declared after the census named it.
+    # (Entry verbatim from prod-c5, carried in prod-49's F21 commit at their word.)
+    'tools/fold_pending/F12_apply_registration.py': {
+        'tmp.write_bytes(nl.join(lines).encode("utf-8"))':
+            "the vault register's temp copy (REG.with_suffix), under ~/Documents/AMOS-vault, landed by durable_replace; no record under artifacts/ is written",
+    },
+    # prod-49's F21 second fold (2026-10-17, CL-238/CL-275/CL-302): every site
+    # below was READ - the gate's throwaway repositories and commit_guard's merge
+    # temps, sync temp and git-directory records; none writes a record
+    'mc_f21_commit_route.py': {
+        'Path(f).write_text(blob, encoding="utf-8", newline="\\n")':
+            "a file inside the gate's own throwaway git repository (tempfile.mkdtemp, removed per world); the gate's record goes through gate_report.write_record",
+        'Path(f).write_text(blob_text, encoding="utf-8", newline="\\n")':
+            "a file inside the gate's own throwaway git repository (tempfile.mkdtemp, removed per world); the gate's record goes through gate_report.write_record",
+        'Path(f).write_text(peer, encoding="utf-8", newline="\\n")':
+            "a file inside the gate's own throwaway git repository (tempfile.mkdtemp, removed per world); the gate's record goes through gate_report.write_record",
+        "g.write_text('from adaptive_apex.governance import gate_report\\n'":
+            "a file inside the gate's own throwaway git repository (tempfile.mkdtemp, removed per world); the gate's record goes through gate_report.write_record",
+        'g.write_text(\'open("artifacts/x.json", "w").write("1")\\n\', encoding="utf-8")':
+            "a file inside the gate's own throwaway git repository (tempfile.mkdtemp, removed per world); the gate's record goes through gate_report.write_record",
+        'gr.write_text((ROOT / CG.GATE_REPORT).read_text(encoding="utf-8"), encoding="utf-8",':
+            "a file inside the gate's own throwaway git repository (tempfile.mkdtemp, removed per world); the gate's record goes through gate_report.write_record",
+        'p.write_text(text, encoding="utf-8", newline="\\n")':
+            "a file inside the gate's own throwaway git repository (tempfile.mkdtemp, removed per world); the gate's record goes through gate_report.write_record",
+    },
+    'adaptive_apex/governance/commit_guard.py': {
+        'json.dump(rec, fh, indent=1)':
+            "a merge input in its own tempfile.mkdtemp, the sync's temp file beside the working-tree file it replaces (durable_replace), or a pin / unsynced record under the repository's git directory; never a record under artifacts/",
+        'json.dump({"session": session, "head": expected, "paths": entries}, fh,':
+            "a merge input in its own tempfile.mkdtemp, the sync's temp file beside the working-tree file it replaces (durable_replace), or a pin / unsynced record under the repository's git directory; never a record under artifacts/",
+        'with open(f, "w", encoding="utf-8") as fh:':
+            "a merge input in its own tempfile.mkdtemp, the sync's temp file beside the working-tree file it replaces (durable_replace), or a pin / unsynced record under the repository's git directory; never a record under artifacts/",
+        'with open(names[k], "w", encoding="utf-8", newline="\\n") as fh:':
+            "a merge input in its own tempfile.mkdtemp, the sync's temp file beside the working-tree file it replaces (durable_replace), or a pin / unsynced record under the repository's git directory; never a record under artifacts/",
+        'with open(p, "w", encoding="utf-8") as fh:':
+            "a merge input in its own tempfile.mkdtemp, the sync's temp file beside the working-tree file it replaces (durable_replace), or a pin / unsynced record under the repository's git directory; never a record under artifacts/",
+        'with os.fdopen(fd, "wb") as fh:':
+            "a merge input in its own tempfile.mkdtemp, the sync's temp file beside the working-tree file it replaces (durable_replace), or a pin / unsynced record under the repository's git directory; never a record under artifacts/",
+    },
     # prod-2f's F29 register apply script (2026-10-16): its one site writes a
     # temp copy of the VAULT register beside the register, under the vault
     # path, and durable_replace lands it there; the script's text names the

@@ -18,6 +18,25 @@ HEAD your active claim recorded, when you hold one — so a commit made since
 you claimed cannot be reverted by your working-tree copy.
 
 Exit 0 committed (or --dry-run clean), 1 refused, nothing written.
+
+F21 (2026-10-17; `adaptive_apex/governance/commit_guard.py`, research note
+`research/R-F21-commit-route.md`):
+  * `--dry-run` PINS the bytes of every path and prints the lines each
+    shared-write-set file adds; the real run refuses any path whose bytes
+    moved since, and a shared-write-set file committed from the working tree
+    with no pin (CL-302). A HEAD-plus-mine `--blob` needs no pin.
+  * a dropped HEAD line that git's record shows is a REVERT is refused;
+    `--allow-revert SHA` names a deliberate one, and the message records it
+    (CL-238).
+  * after a `--blob` commit the working-tree file is merged forward when the
+    three-way merge is clean and verified; otherwise it is left and said so
+    (CL-238).
+  * a commit touching code is refused when it adds a census finding HEAD did
+    not have — the in-place and record-writer censuses, read with the
+    commit's own `gate_report` (CL-275).
+  * `--repo PATH` commits another repository through the same route — the
+    vault (CL-241). Claims still come from this estate's claims ledger; the
+    live-store classes (this tree's `data/`) do not apply there.
 """
 from __future__ import annotations
 
@@ -31,6 +50,7 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 from adaptive_apex.governance import fold_claims as FCL  # noqa: E402
+from adaptive_apex.governance import commit_guard as CG  # noqa: E402
 from adaptive_apex.governance import safe_commit as SC  # noqa: E402
 
 
@@ -112,9 +132,14 @@ def main(argv=None, repo: str = None) -> int:
                     "(the file stays on disk); only a class the CL-167 ruling "
                     "takes out of git")
     ap.add_argument("--untrack-file", help="a file listing --untrack paths, one per line")
+    ap.add_argument("--allow-revert", action="append", default=[],
+                    help="SHA: a commit whose lines this commit deliberately drops")
+    ap.add_argument("--repo", help="commit another repository (the vault) "
+                    "through this route")
     ap.add_argument("paths", nargs="*")
     a = ap.parse_args(argv)
-    repo = str(repo or REPO)
+    estate = a.repo is None
+    repo = str(Path(a.repo).expanduser().resolve()) if a.repo else str(repo or REPO)
     if not (a.message or a.message_file) and not a.dry_run:
         print("REFUSED: a message is required (-m or -F)")
         return 1
@@ -128,7 +153,7 @@ def main(argv=None, repo: str = None) -> int:
             return 1
         k, v = b.split("=", 1)
         blobs[k] = v
-    ledger = a.claims or os.path.join(repo, FCL.LEDGER_REL)
+    ledger = a.claims or os.path.join(str(REPO) if a.repo else repo, FCL.LEDGER_REL)
     base = a.base
     if base is None and a.session:
         st = FCL.fold(FCL.load(ledger))
@@ -143,7 +168,8 @@ def main(argv=None, repo: str = None) -> int:
             untrack += [ln.strip() for ln in Path(a.untrack_file).read_text(
                 encoding="utf-8").splitlines() if ln.strip()]
         p = SC.plan(repo, a.paths, blobs=blobs, base=base, session=a.session,
-                    claims_ledger=ledger, untrack=untrack)
+                    claims_ledger=ledger, untrack=untrack,
+                    allow_revert=a.allow_revert, estate=estate)
     except SC.Refused as exc:
         print(f"REFUSED: {exc}")
         return 1
@@ -156,7 +182,22 @@ def main(argv=None, repo: str = None) -> int:
             if pp.new:
                 fn += f"  [new: {', '.join(pp.new)}]"
         print(f"  {pp.path}  +{pp.added} -{pp.removed}  from {pp.source}{fn}")
+        if a.dry_run and pp.path in CG.PIN_REQUIRED and pp.text is not None:
+            for ln in CG.shared_lines_report(pp.head_text, pp.text):
+                print(ln)
     p.reasons.extend(ledger_reasons(repo, p, a))
+    planned = {pp.path: (pp.source.split(":")[0], pp.blob) for pp in p.paths
+               if pp.source != "untrack"}
+    if not a.dry_run:
+        p.reasons.extend(CG.pin_reasons(repo, a.session, planned))
+    texts = {pp.path: pp.text for pp in p.paths if pp.source != "untrack"}
+    if CG.census_relevant(texts):
+        p.reasons.extend(CG.census_regressions(repo, p.expected, texts))
+    if a.dry_run:
+        # pinned whatever else this dry run reports: the pin is what was
+        # REVIEWED, so a revert can be read here and named at the commit
+        pin = CG.write_pin(repo, a.session, p.expected, {k: v[1] for k, v in planned.items()})
+        print(f"PINNED the bytes above ({pin}); commit them unchanged, or dry-run again")
     for r in p.reasons:
         print(f"  REFUSED: {r}")
     if p.reasons:
@@ -164,6 +205,9 @@ def main(argv=None, repo: str = None) -> int:
         return 1
     if a.dry_run:
         return 0
+    if a.allow_revert:
+        message = (message.rstrip("\n") + "\n\nAcknowledged revert(s), named with "
+                   "--allow-revert: " + ", ".join(a.allow_revert) + "\n")
     try:
         new = SC.land(repo, p, message)
     except SC.Refused as exc:
@@ -172,6 +216,23 @@ def main(argv=None, repo: str = None) -> int:
         return 1
     err = SC.sync_index(repo, [pp.path for pp in p.paths])
     print(f"COMMITTED {new} on {p.branch}")
+    CG.clear_pin(repo, a.session)
+    for pp in p.paths:
+        if pp.source.startswith("blob:") and pp.text is not None:
+            r = CG.sync_worktree(repo, pp.path, pp.head_text, pp.text)
+            print(f"  working tree {pp.path}: {r.state}{' - ' + r.detail if r.detail else ''}")
+            if r.state not in ("CURRENT", "MERGED", "MERGED_UNION"):
+                wt = ""
+                full = os.path.join(repo, pp.path)
+                if os.path.isfile(full):
+                    wt = Path(full).read_text(encoding="utf-8", errors="replace")
+                have = set(wt.replace("\r\n", "\n").split("\n"))
+                lacking = [ln for ln in CG._added((pp.head_text or "").split("\n"),
+                                                  pp.text.split("\n")) if ln not in have]
+                CG.record_unsynced(repo, pp.path, new, lacking)
+                if lacking:
+                    print(f"    recorded: {len(lacking)} committed line(s) the working "
+                          "tree lacks; a working-tree commit dropping one is refused")
     if err:
         print(f"  the shared index was NOT re-synced ({err}); run: git reset -q "
               f"-- {' '.join(pp.path for pp in p.paths)}")

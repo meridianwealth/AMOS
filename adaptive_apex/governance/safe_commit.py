@@ -58,7 +58,18 @@ rejected for this (`research/R-SITTING-K4-AND-COMMIT-ROUTE.md`).
 **WHAT IT DOES NOT DO.** It cannot tell a peer's uncommitted LINE inside a
 working-tree file from yours — pass an explicit blob (`blobs`) for a shared
 file, and read the diff it prints. It never stages anything else, never
-stashes, never touches the working tree.
+~~stashes, never touches the working tree.~~ stashes.
+
+*(Struck 2026-10-17, F21 / CL-238: "never touches the working tree" was the
+defect, not a guarantee — a blob commit left the shared file without the
+lines it committed, and the next working-tree commit reverted them. Three
+further proofs now run, each in `commit_guard`: a line HEAD carries that the
+new content drops is refused when git's record shows a REVERT (`plan`, via
+`commit_guard.revert_evidence`; `allow_revert` names one deliberately), and
+after a blob commit the working-tree file is three-way merged forward when the
+merge is clean and verified (`commit_guard.sync_worktree`, called by
+`tools/safe_commit.py`). The dry-run pin (CL-302) and the pre-landing census
+(CL-275) are `tools/safe_commit.py`'s.)*
 """
 from __future__ import annotations
 
@@ -172,6 +183,8 @@ class PathPlan:
     removed: int = 0
     touched: Optional[List[str]] = None
     new: List[str] = field(default_factory=list)
+    head_text: Optional[str] = None     # F21: the path at `expected`
+    text: Optional[str] = None          # F21: what this plan commits (None = delete)
 
 
 @dataclass
@@ -185,7 +198,9 @@ class Plan:
 def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
          base: Optional[str] = None, session: Optional[str] = None,
          claims_ledger: Optional[str] = None,
-         untrack: Optional[List[str]] = None) -> Plan:
+         untrack: Optional[List[str]] = None,
+         allow_revert: Optional[List[str]] = None,
+         estate: bool = True) -> Plan:
     """Everything decided BEFORE anything is written. `reasons` empty = ok.
 
     F58 / CL-167 (2026-10-12). `untrack`: tracked paths to take OUT of the
@@ -195,7 +210,13 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
     worktree or blob path in such a class is REFUSED, so no commit carries a
     live store back in after the act; a path no class rule claims under
     `data/` is refused until one does (`live_stores.classify` never
-    defaults one)."""
+    defaults one).
+
+    F21 (2026-10-17): `allow_revert` — commit shas (prefixes) whose lines this
+    commit deliberately drops; any other REVERT git's record shows is refused
+    (`commit_guard.revert_evidence`). `estate` False (another repository, the
+    vault) skips the live-store classes, which describe this tree's `data/`."""
+    from adaptive_apex.governance import commit_guard as CG
     from adaptive_apex.governance import live_stores as LS
     blobs = {FCL.norm_path(k): v for k, v in (blobs or {}).items()}
     untrack = [FCL.norm_path(u) for u in (untrack or [])]
@@ -217,7 +238,7 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
         else:
             out.append(PathPlan(u, "untrack", None, mode_at(repo, expected, u)))
     for p in sorted(set(paths) | set(blobs)):
-        cls = LS.classify(p)
+        cls = LS.classify(p) if estate else "F-FIXTURE"
         if cls in LS.LEAVES and (p in blobs or os.path.isfile(os.path.join(repo, p))):
             reasons.append(f"{p}: a live store ({cls}) the CL-167 ruling takes out of git "
                            "— never commit it; D/E history is kept by "
@@ -281,6 +302,17 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
             if lost:
                 reasons.append(f"{p}: would REVERT {len(lost)} line(s) a commit "
                                f"since your base added, e.g. {lost[0][:70]!r}")
+        if new_txt is not None and head_txt is not None:
+            mt = os.path.getmtime(full) if source == "worktree" else None
+            hits, truncated = CG.revert_evidence(repo, expected, p, head_txt, new_txt,
+                                                 mtime=mt, allow=allow_revert or ())
+            hits += [u for u in CG.unsynced_hits(repo, p, new_txt, allow=allow_revert or ())
+                     if u.commit not in {h.commit for h in hits}]
+            reasons += [h.describe() + " — if deliberate, name it with "
+                        f"--allow-revert {h.commit[:9]}" for h in hits]
+            if truncated:
+                print(f"  {p}: more than {CG.MAX_HUNKS} changed hunks; only the "
+                      "first were read for reverts")
         a = r_ = 0
         for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(
                 None, (head_txt or "").splitlines(), (new_txt or "").splitlines(),
@@ -297,7 +329,7 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
         reasons += FCL.check_commit(st, session, p, touched, new)
         out.append(PathPlan(p, source, sha, mode_at(repo, expected, p) or "100644",
                             a, r_, sorted(touched) if touched is not None else None,
-                            sorted(new)))
+                            sorted(new), head_txt, new_txt))
     if not out and not reasons:
         reasons.append("nothing to commit: every path equals HEAD")
     return Plan(branch, expected, out, reasons)
