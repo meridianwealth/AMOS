@@ -791,6 +791,8 @@ FAULT_CLASS: Dict[str, str] = {
     # the ruled assignment record and DONE verifier (addendum 773) have no
     # implementation
     "CL-305": "K17",
+    # the ruled-row slot the ledger would need is a record no writer fills
+    "CL-314": "K16",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

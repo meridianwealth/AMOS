@@ -86300,7 +86300,6 @@ RULINGS: none asked in this addendum; one RAISED and RULED within the day — CL
 FILES: `adaptive_apex/research/creation_route.py` (new), `adaptive_apex/research/spawn.py`, `adaptive_apex/research/trial_registry.py`, `adaptive_apex/research/family_mechanism.py`, `scripts/loop_background.py`, `adaptive_apex/health/stage_plants.py`, `adaptive_apex/governance/gate_report.py`, `scripts/loop_first_pass.py`, `scripts/loop_kk_queue.py`, `scripts/loop_ku_continue.py`, `scripts/loop_ku_pass.py`, `scripts/loop_open_universe.py`, `scripts/loop_extended_pilots.py`, `scripts/counterfactual_cost_rejudge.py`, `scripts/run_presample_rejudge.py`, `scripts/mc_cost_wiring_proposal.py`, `scripts/mc_judge_fill_cost_configs.py`, `scripts/mc_spawn_provenance.py`, `scripts/mc_pilot_trade_unit.py`, `scripts/mc_f04_shape_map.py`, `scripts/mc_f05_spawn_route.py` (new), `tests/test_f05_spawn_route.py` (new), `tests/test_f04_shape_map.py`, `tests/test_f06_trial_slots.py`, `tests/test_f11_regime_modules.py`, `tests/test_pilot_test.py`, `tests/test_pilot_trade_unit.py`, `tests/test_regime_weight_test.py`, `tests/test_shape_map_and_spawn.py`, `tests/test_spawn_provenance.py`, `tests/test_stage_contracts_i45_47.py`, `tests/test_trial_registry.py`, `artifacts/f05_spawn_route_2026-10-17/result.json` (new), `artifacts/f05_spawn_route_2026-10-17/result_mech_v3.json` (new), `research/R-F05-spawn-route-and-edge-map.md` (new), `tools/fold_pending/F05_apply_fold.py` (new), `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `CLAUDE.md`, `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`, `06-reference/glossary.md`.
 
 *Dated note 2026-10-17, same session (prod-2f) — the ratchet figure, and how this addendum reached HEAD.* The SUITE paragraph above gives this fold's MEASURED `UNFOLDED_CL_BASELINE` as 43 with the live vault working copy reading 46 by CL-305, CL-307 and CL-311. ~~43~~ — that was the measurement against vault 98ec63d. Between it and the landing of this fold's bookkeeping, peers committed CL-307 and CL-313 to the vault and prod-07 folded CL-311, and prod-f7's F35 struck the 47 literal for a measured 48; so the literal this fold commits is **45**, MEASURED at landing time with `build_index()` and the test's own filter on HEAD-plus-mine (repo c282fa9 plus exactly these six dispositions, vault 9bb51c4 as committed, in a temp copy): the struck 48 less this fold's six, plus CL-312 logged here and the peers' rows committed in between. The live vault working copy reads 46 the same way, the +1 being prod-18's uncommitted CL-305, its own to raise. **How this addendum reached HEAD:** it was mirrored onto the working ledger while the bookkeeping waited on peers' claims, and prod-07's whole-ledger commit c282fa9 carried it (the stager carries travelling addenda by design, addendum 612); the dispositions, the folded-set entries, the ratchet and the CLAUDE.md pointer it describes land in the bookkeeping commit that carries this note, the door's CL-310 and CL-312 class lines and F05's "310" row entry in the commit after it, once F91 releases those two units.
-
 ## Addendum 783 — RULED by Hussain: CL-244 is REOPENED for the FULL fix — the release model of addendum 717 (a frozen, non-git release of a tested commit that the standing loops run, with the path inventory's amendment built and break-tested), owned by one session until it is finished (2026-10-17)
 
 **Ruled (Hussain, in session with his assistant session amos-assistant, verbatim):** *"reopen 244 and get the full fix"*. He said it after amos-assistant answered *"which fault log carries it?"* — none — and *"why"*: the release model was ruled on 2026-10-15 (addendum 717, "accepted", conditional on a path inventory) and recorded only as an addendum with its six build steps tagged "LIMIT — owed builds under this ruling, CL-244's fold; none started"; its one anchor in the fault log, CL-244, was folded on 2026-10-16 inside F22-HARNESS-HYGIENE (addendum 762) with the NARROWER fix — R-CL244-1, the deploy gate that replaces a running loop only onto committed code — and F22 closed, so the ruled build had no row, no owner and nothing that would surface it. The same shape as this morning's CL-284 stall and today's CL-307.
@@ -86335,3 +86334,50 @@ FILES: `MILESTONE_LEDGER.md` (this addendum).
 
 RULINGS: none asked; none self-resolved (an engineering cadence, stated a priori; R-CL223-1 unchanged in rule, its figure now dated and moving).
 FILES: `scripts/measure_kraken_kappa.py`, `scripts/daemon_manager.py`, `adaptive_apex/execution/kappa_estimate.py`, `scripts/mc_f10_cost_knowledge_and_bounds.py`, `tests/test_f10_cost_knowledge_and_bounds.py`, `artifacts/f10_cost_knowledge_and_bounds_2026-10-17_cl311/result.json`, `research/R-F10-COST-KNOWLEDGE-AND-BOUNDS.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `tools/fold_pending/F10_cl311_apply_fold.py`, `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`.
+
+## Addendum 785 — F91 `SESSION-ACCOUNTABILITY` built (session adaptive-apex-oneclick-prod-18): addendum 773's ruling has a mechanism. Every cluster has a recorded owner, every new fault row inherits it (or the door refuses the row), DONE is verified mechanically and closable by the owning session, and the nightly names stalls, orphans, released claims and reopenings by session; in SHADOW (2026-10-17)
+
+**The ruling built.** Addendum 773, Hussain, verbatim: *"I need to hold each session, accountable for its action and its tests and its responsibility, I dont want sessions to finish the job half done"*. It was handed to this session by amos-assistant at his direction; after a pause Hussain confirmed it in this session ("resume").
+
+**Landed in 47a3007** (pre-registration `artifacts/mc_f91_session_accountability/preregistration.md`, SHA-1 a8d32750, hashed before any code existed; built and proved in a throwaway worktree, landed as blobs of it):
+- **The assignments ledger.** `adaptive_apex/governance/assignments.py`, with events handed, row_added, closed and reopened, and `tools/assignments.py` (hand, report, status, scoreboard, release). Backfilled from amos-assistant's hand-outs, all on 2026-10-17:
+  - F05 → prod-2f
+  - F07 → prod-8a
+  - F10 → prod-07
+  - F21 → prod-49
+  - F22 → prod-c5
+  - F35 → prod-f7, with CL-313 recorded as `row_added` after the fact
+  - F47 → prod-e0
+  - F91 → prod-18
+- **The door** (`tools/log_fault.py`). A new row inherits the cluster's OPEN assignment, or names `assign_to`, or is refused (`OWNER_UNNAMED`). The rule lives in `assignments.owner_check`, so no script imports the door (HC-39d). It proved itself live by logging CL-314 owned by prod-18.
+- **The verifier** (`adaptive_apex/governance/handoff_check.py`, `tools/handoff_check.py`). It checks R (rows folded), B (board DONE), T (the cluster's tests at HEAD), A (its own addendum, chosen by heading, with every cited commit at HEAD), L (every LEFTOVERS line tagged per addendum 700, leading or trailing in backticks, in every block) and H (the five-section report recorded). `--close` writes `closed` only on PASS.
+- **The nightly** (`HC.governance.assignments`, step 6za, registered SHADOW in `detector_changes`, named in the v10 master). It names STALL, ORPHAN, RELEASED_OPEN and REOPENED, each by session, and reopens a closed assignment that no longer verifies, but never in an estate copy.
+- **The readers:** a P1 rule (silent in shadow), a digest line by session, `/scoreboard` and the sitting's `session_scoreboard_text`.
+- **FIX_DRILL.md**'s dated ASSIGNMENT rule.
+
+**Break-test.** `scripts/mc_f91_session_accountability.py`: 18 plant and twin readings as pre-registered, and 6 of 6 mutants (one per check) caught. The real-record predictions held on the live ledger (two or more OPEN, none verifies), so the gate is GREEN.
+
+Running against real inputs found three defects in my own verifier, each fixed and pinned:
+- a LEFTOVERS pattern that crossed the line break;
+- a tools-module loader that did not register the module, so the live backfill crashed;
+- a closing-addendum choice that read F21 from F35's addendum 782.
+
+The first live reading is a true condition, in shadow: RELEASED_OPEN on F35 (prod-f7 released its claim with CL-307 open, pending the `ruled` question below).
+
+**Proof.** Every test file touching the changed surfaces and every estate-walking test was run on the worktree and on plain HEAD. They fail identically: seven failures, all present at plain HEAD, caused by other sessions' unclassed rows CL-310..313 on the live vault, the unfolded baseline, the worktree's missing live-store census, the K17 reference list and the R-24 note count. My lines add no failure. The door's tests now plant their own ledger (4 tests added, 3 adjusted to pass the planted ledger); the F91 tests number 17.
+
+**LEFTOVERS:**
+- RULING CL-314 — the `ruled` event and its nightly condition (prod-f7's proposal; addendum 782's LEFTOVERS). Not built: it widens the resumed brief, so the question is before Hussain
+- CL-305 — this build's own row: its fold (disposition, register row, folded set, the baseline) follows in its own commit once the bookkeeping units are free (held by prod-2f)
+- LIMIT — the CLAUDE.md pointer is drafted and waits on Hussain's word in this session; it is never written on a peer's message
+- LIMIT — `research/R-F91-session-accountability.md` §6, by design or a measured price: forward-only coverage, a cited token that resolves to no commit is not read, a LIMIT tag is checked for a reason and not its truth, and the nightly's test cost grows with the closed set
+
+RULINGS: one RAISED for Hussain (CL-314, above; Needs a ruling YES); six PROVISIONAL, self-resolved and break-tested, IN FORCE AWAITING PRESENTATION (addendum 718):
+- R-F91-1: N = 3 run days, derived from git, p90 of 156 within-cluster gaps;
+- R-F91-2: what counts as progress;
+- R-F91-3: test selection, where an empty selection or a file off HEAD fails;
+- R-F91-4: a row waiting on a ruling is not a stall;
+- R-F91-5: the ledger is git-ignored coordination state with no snapshot yet;
+- R-F91-6: the P1 is silent in shadow while the reopen is the ruled act.
+
+FILES: `adaptive_apex/governance/assignments.py`, `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/health/assignment_health.py`, `tools/assignments.py`, `tools/handoff_check.py`, `tools/log_fault.py`, `adaptive_apex/governance/fault_intake.py`, `adaptive_apex/alerts/rules.py`, `adaptive_apex/alerts/rulings.py`, `adaptive_apex/alerts/telegram.py`, `adaptive_apex/health/detector_changes.py`, `scripts/run_health_checker.py`, `scripts/mc_f91_session_accountability.py`, `tests/test_f91_session_accountability.py`, `tests/test_fault_intake.py`, `FIX_DRILL.md`, `amos_health_checker_v10.yaml`, `research/R-F91-session-accountability.md`, `artifacts/mc_f91_session_accountability/run_gate.json`, `MILESTONE_LEDGER.md` (this addendum); the door's lines for CL-305 and CL-314 in `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py`; vault `05-build/open-items.md` (rows CL-305, CL-314).
