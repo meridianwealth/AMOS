@@ -489,7 +489,11 @@ def in_place_writers(repo: Union[str, os.PathLike] = REPO, sources=None) -> List
         # the backlog while it has a site not READ and declared in
         # `NON_RECORD_SITES`; its calls into this module are not sites
         # (`_WRITES` does not match them).
-        declared = NON_RECORD_SITES.get(p.name, {})
+        # CL-303 (2026-10-17): read through `_declared`, the widened census's
+        # own reader, so a gate declared under its repo-relative key quiets
+        # BOTH censuses. Before, this read the bare name only and the two
+        # tests disagreed on one declaration.
+        declared = _declared(f"scripts/{p.name}")
         if any(text not in declared for _, text in write_sites(s)):
             out.append(p.name)
     return out
