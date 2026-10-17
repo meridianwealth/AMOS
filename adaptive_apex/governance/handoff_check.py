@@ -68,6 +68,7 @@ CHECKS = ("R", "B", "T", "A", "L", "H")
 _HEADING = re.compile(r"^## Addendum (\d+)\b(.*)$", re.M)
 _DATE = re.compile(r"\((\d{4}-\d{2}-\d{2})\)\s*$")
 _HEX = re.compile(r"(?<![0-9a-fA-F])([0-9a-f]{7,40})(?![0-9a-fA-F])")
+_EVIDENCE = re.compile(r"evidence@([0-9a-f]{7,40})(?![0-9a-fA-F])")
 _LEFTOVERS = re.compile(r"^\**LEFTOVERS\**(?:[ \t]*\([^)\n]*\))?[ \t]*:?\**[ \t]*(.*)$", re.M)
 _TAG = re.compile(r"^(?:\*\*)?(FIXED CL-\d+|RULING CL-\d+|CL-\d+|LIMIT\s*[—–-]\s*\S|"
                   r"ROW\s+\S+|none\b)", re.I)
@@ -275,7 +276,12 @@ def check_addendum(block: Optional[Tuple[int, str, str]], *, is_commit_f, is_anc
     if block is None:
         return False, "no addendum at HEAD names the cluster on or after the hand-out"
     n, _d, text = block
-    toks = sorted(set(_HEX.findall(text)))
+    # CL-167 requires an addendum citing a dedup or evidence store to carry
+    # `evidence@<commit>` - a commit on the evidence/live-stores branch, never
+    # an ancestor of HEAD by design. Read by its own form, it is not a cited
+    # code commit (found by prod-e0 on addendum 777, 2026-10-17).
+    evidence = set(_EVIDENCE.findall(text))
+    toks = sorted(set(_HEX.findall(text)) - evidence)
     commits = [t for t in toks if is_commit_f(t)]
     if not commits:
         return False, f"addendum {n} cites no commit of this repository"

@@ -191,3 +191,15 @@ def test_leftovers_read_qualified_markers_trailing_tags_and_every_block():
     two = ("LEFTOVERS:\n- CL-1: x\n\nRULINGS: none\n*Dated note*\n"
            "LEFTOVERS:\n- an untagged second-block line\n")
     assert not HC.check_leftovers(two, known)[0]
+
+
+def test_an_evidence_token_is_not_a_cited_code_commit():
+    """CL-167 requires `evidence@<commit>` (the evidence branch, never an
+    ancestor of HEAD). Found by prod-e0 on addendum 777: A refused every
+    addendum that obeyed CL-167. Its twin: a plain off-HEAD commit still fails."""
+    block = (777, "", "## Addendum 777 — F47 (2026-10-17)\nin 6fd7154; evidence@7f6b45f3984b.\n")
+    anc = lambda t: t == "6fd7154"
+    ok, why = HC.check_addendum(block, is_commit_f=lambda t: True, is_ancestor_f=anc)
+    assert ok, why
+    twin = (777, "", "## Addendum 777 — F47 (2026-10-17)\nin 6fd7154 and 7f6b45f3984b.\n")
+    assert not HC.check_addendum(twin, is_commit_f=lambda t: True, is_ancestor_f=anc)[0]
