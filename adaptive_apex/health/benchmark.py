@@ -776,6 +776,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the vault's commit record is written and never read by the route
     # question; plant: a vault commit without the trailer
     "CL-304": "K07",
+    # a gate invariant whose own filter empties its sample reads OK vacuously;
+    # two owners of one 'clean' kappa subset disagree (4 vs 110)
+    "CL-306": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
