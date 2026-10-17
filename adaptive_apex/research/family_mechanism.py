@@ -23,10 +23,17 @@ from __future__ import annotations
 
 from typing import Tuple
 
-MECHANISM_VERSION = "mech-v2"  # v2 2026-09-04: cs_momentum added,
+MECHANISM_VERSION = "mech-v3"  # v3 2026-10-17 (ruled 2026-10-16, ledger
+# addendum 759, Hussain "accept"; fault CL-143): stoch_rsi and vcp added
+# as time_series — the two families the 2026-09-01 widening (8529976)
+# spawned after the table was ruled. v1's seventeen and v2's cs_momentum
+# entries unchanged, byte for byte.
+#
+# ~~MECHANISM_VERSION = "mech-v2"~~  v2 2026-09-04: cs_momentum added,
 # ratified by Hussain ("ratified", on the stated one-line convention);
 # the cross_sectional shelf is no longer empty. v1's seventeen
 # time_series entries unchanged.
+PREVIOUS_MECHANISM_VERSIONS = ("mech-v1", "mech-v2")
 
 #: Ruled once per family (gap-check D). Unlisted family -> no mechanism
 #: ruled -> multi refused, never guessed.
@@ -50,6 +57,17 @@ FAMILY_MECHANISM = {
     #: far shorter than Jegadeesh-Titman's 12-month (grade A) and sits
     #: near reversal territory — run as ratified, judged by the gate.
     "cs_momentum": "cross_sectional",
+    #: mech-v3, RULED by Hussain 2026-10-16 ("accept", ledger addendum 759;
+    #: fault CL-143). Basis, read from each rule's own text in
+    #: `scripts/loop_background.py`: stoch_rsi — "StochRSI(14) K < 0.2
+    #: (oversold)", one instrument's own oscillator on its own history, the
+    #: same mechanism as short_term_reversal and divergence; vcp — "3
+    #: successively tighter 20-bar ranges then breakout", one instrument's own
+    #: contraction and break. Neither rule reads another instrument, so
+    #: baskets stay REFUSED for both under R-CL-27 (the behaviour before this
+    #: entry, now ruled rather than an exception).
+    "stoch_rsi": "time_series",
+    "vcp": "time_series",
 }
 
 

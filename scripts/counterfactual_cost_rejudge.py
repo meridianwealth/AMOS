@@ -291,7 +291,8 @@ def _one_cell_judged(cell):
             origin="mechanism-cited",
             origin_reference=(f"COUNTERFACTUAL re-judge at {_W['cost_bps']} bps rt "
                               f"(scratch pool, never counted); {cite}"),
-            mechanism_stated=True, e_fields={**lb.E_COMMON, **lb.E_FIELDS[family]})
+            mechanism_stated=True, route="harness",   # F05: a scratch re-judge
+            e_fields={**lb.E_COMMON, **lb.E_FIELDS[family]})
         pool_ids = _W["pool_ids"]
         pool_ids.add(sid)
         in_sample = dated[:dev_n]

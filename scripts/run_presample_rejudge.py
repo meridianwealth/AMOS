@@ -180,6 +180,9 @@ def run(as_of: str, *, limit: int = 0, targets=None, pool=None, passes=None,
                               f"{t['strategy_id']} on {blk.first}..{blk.last} "
                               f"(boundary {blk.boundary}); {cite}"),
             mechanism_stated=True, e_fields={**lb.E_COMMON, **lb.E_FIELDS[family]},
+            # F05: a counted re-judgement of a SWEEP-born cell on its pre-sample
+            # block; the birth route is the original's (creation_route).
+            route="sweep",
             family=family)
         pool_ids.add(strategy.strategy_id)
         final, row = lb.judge_survivor(

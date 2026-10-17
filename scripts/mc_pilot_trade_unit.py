@@ -312,7 +312,7 @@ def run(args) -> dict:
                          spawned_on="2026-10-05", shape="breakout",
                          convention_cutoff="2026-08-25", instrument="SPY", bar_size="1d",
                          origin="mechanism-cited", origin_reference="Dennis & Eckhardt (1983)",
-                         mechanism_stated=True,
+                         mechanism_stated=True, route="harness",   # F05 (creation_route)
                          e_fields={"E9_entry": "x", "E10_exit": "y", "E11_holding": "n",
                                    "E12_lookback": "20", "E13_sizing": "full",
                                    "E14_benchmark": "bh"})

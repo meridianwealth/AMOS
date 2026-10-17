@@ -161,7 +161,8 @@ def main() -> None:
                               "Wealth Management (grade B, practitioner-"
                               f"published, widely replicated); screen "
                               f"{rec['screen']['trial_id']}"),
-            mechanism_stated=True, e_fields=MA_E_FIELDS)
+            mechanism_stated=True, route="sweep",     # F05 (creation_route)
+            e_fields=MA_E_FIELDS)
         pool_ids.add(sid)
         print(f"[{inst}] spawned {sid}")
 

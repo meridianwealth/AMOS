@@ -89,6 +89,7 @@ from adaptive_apex.research import creation_gate as _cg      # noqa: E402
 # judged row carries its performance profile — recorded, never selecting.
 from adaptive_apex.research import loop_record as _lr         # noqa: E402
 from adaptive_apex.research import performance_profile as _pp  # noqa: E402
+from adaptive_apex.research import creation_route as _rt      # noqa: E402
 from adaptive_apex.research.data_gate import (        # noqa: E402
     MIN_HISTORY_BARS as _MIN_HISTORY_BARS)
 
@@ -1809,6 +1810,18 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # how many of this cell's prior reads stood on another vintage.
         # Recorded, never gating; the holdout discipline reads nothing here.
         "data": _data_block,
+        # F05 / CL-143, CL-47: the candidate's RULED structural mechanism as
+        # the judge read it from `family_mechanism` (F24, CL-99) — on the row,
+        # where before it reached no store (0 of 5,486 judged rows carried the
+        # key, measured 2026-10-17). `None` with its note is a state: no
+        # mechanism ruled for this family. Recorded, never gating.
+        "mechanism": ({"mechanism": verdict.mechanism,
+                       "version": verdict.mechanism_version,
+                       "note": verdict.mechanism_note}
+                      if verdict is not None else
+                      {"mechanism": None, "version": None,
+                       "note": "no verdict was formed (CANNOT_EVALUATE before "
+                               "the judge), so no mechanism was read"}),
     }
     resolve(POOL, batch_id, date=run_on,
             result_summary=(f"{state}; SPA p={spa.p_consistent:.4f} "
@@ -2702,6 +2715,14 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         # citation instead.
         basis = (srec.hypothesis
                  or known_knowns.by_name(eff_name).citation)
+        # F05 / CL-56: F20's regime weight VALUES, fitted in sample on the
+        # development window BEFORE the spawn (v21 line 54: the edge_map
+        # station precedes spawn and writes "recorded, not acted on"), so the
+        # birth record carries the map and not only the word "flat". The same
+        # estimate the judge records on the judged row; nothing acts on it.
+        _f20_values = cf.regime_weights(
+            cf.regime_returns_from(labels, dated[:dev_n]),
+            window_kind="in_sample")
         strategy = spawn(
             POOL, strategy_id=sid, spawned_on=use_run_on, shape=shape,
             convention_cutoff="2026-08-25", instrument=sym,
@@ -2713,7 +2734,11 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             regime_label=_dev_label,
             # F04 / CL-30 (`shape-family-map-2`): the RULE's family, so the
             # KC4 trial row files `macd` as `macd`, never as `ma_cross`.
-            family=family)
+            family=family,
+            # F05 / CL-42, CL-43: this loop is the fixed sweep, and says so
+            # as a FIELD of the frozen record and the KC4 row.
+            route=_rt.SWEEP,
+            regime_weight_values=_f20_values)
         pool_ids.add(sid)
 
         in_sample = dated[:dev_n]
@@ -2860,6 +2885,10 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         from adaptive_apex.research import cell_cost as _ccm
         row["cost"] = _ccm.cost_record(cost=cost, source=cost_source,
                                        basis=cost_basis)
+        # F05 / CL-43: HOW this strategy was born, as a key the judged row
+        # shares with its frozen record and its KC4 row, so a fold by route
+        # (`creation_route.fold_judged`) reads a field and never prose.
+        row["route"] = strategy.route
         mark(cell, f"judged: {row['judgement']}"
                    + (" FINAL PASS" if final else ""),
              tier=tier, family=family, judged=row)

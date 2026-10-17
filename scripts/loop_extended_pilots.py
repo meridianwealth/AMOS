@@ -132,7 +132,8 @@ def main() -> None:
             origin_reference=f"see the {pred_id} row in the pool",
             tier=tier, w_form="flat",
             e_fields={**kq.E_COMMON, **kq.E_FIELDS[family]},
-            has_silent_e_field=False, respawn_of=None)
+            has_silent_e_field=False, respawn_of=None,
+            route="sweep")      # F05: born by the sweep (creation_route)
         sid = kq._next_id(pool_ids)
         strategy = respawn(
             POOL, predecessor=pred, new_strategy_id=sid, spawned_on=run_on,

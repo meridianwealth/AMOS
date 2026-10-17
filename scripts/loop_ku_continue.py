@@ -167,7 +167,8 @@ def main() -> None:
         origin_reference="see the S-CL-014 row in the pool",
         tier="known_unknown", w_form="flat",
         e_fields=ku.MA_E_FIELDS, has_silent_e_field=False,
-        respawn_of="S-CL-013")
+        respawn_of="S-CL-013",
+        route="sweep")      # F05: born by the hand-list sweep (creation_route)
     sid = kq._next_id(pool_ids)
     s15 = respawn(
         POOL, predecessor=pred, new_strategy_id=sid, spawned_on=run_on,
@@ -240,7 +241,8 @@ def main() -> None:
             bar_size="1d", origin="mechanism-cited",
             origin_reference=("Faber (2007), KU tier (grade B); screen "
                               + rec["screen"]["trial_id"]),
-            mechanism_stated=True, e_fields=ku.MA_E_FIELDS)
+            mechanism_stated=True, route="sweep",     # F05 (creation_route)
+            e_fields=ku.MA_E_FIELDS)
         pool_ids.add(sid)
         print(f"[BTC-USD] spawned {sid}")
         sv = _pilot_chain("BTC-USD", cfg_btc, sb, ku.CANDIDATE, run_on,

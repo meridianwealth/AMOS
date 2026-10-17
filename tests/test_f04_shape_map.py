@@ -29,7 +29,8 @@ def _spawn(pool, sid, shape, family=None):
     return spawn(pool, strategy_id=sid, spawned_on="2026-10-13", shape=shape,
                  convention_cutoff="2026-08-25", instrument="X", bar_size="1d",
                  origin="lab-found", origin_reference="t",
-                 mechanism_stated=True, e_fields=E, family=family)
+                 mechanism_stated=True, e_fields=E, family=family,
+                 route="harness")
 
 
 # ---------------------------------------------------------------- the map

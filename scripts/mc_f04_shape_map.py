@@ -136,6 +136,7 @@ def i1_map(plant):
                       shape=shape, convention_cutoff="2026-08-25",
                       instrument="X", bar_size="1d", origin="lab-found",
                       origin_reference="gate", mechanism_stated=True,
+                      route="harness",      # F05 (creation_route)
                       e_fields=e, family=None if plant == "shape_only" else fam)
             filed[fam] = s.binding.family
         except sfm.SpecSilent:

@@ -98,14 +98,26 @@ def test_an_origin_outside_the_ruled_vocabulary_is_refused():
         spawn("unused.jsonl", strategy_id="X", spawned_on="2026-10-06",
               shape="trend", convention_cutoff="2026-08-25",
               instrument="BTC-USD.CC", bar_size="1d", origin="made-up",
-              origin_reference="x" * 30, mechanism_stated=True, e_fields={})
+              origin_reference="x" * 30, mechanism_stated=True, e_fields={},
+              route="harness")
 
 
 def test_the_closed_record_set_is_untouched():
     """A provenance key of its own would be a governance act — CL-43 stays
-    open, deliberately."""
+    open, deliberately.
+
+    *Dated note 2026-10-17 (F05, CL-43 folded).* The record set version 1 is
+    still untouched: no `origin` or `tier` key, `event` first, `basis` present.
+    What changed is that the registry gained a SECOND version
+    (`RECORD_FIELDS_V2`) carrying exactly one more key, `route` — CL-43's
+    record half, which the fault row itself marked engineering's ("no for the
+    record"). The tier and origin stay prose in `basis`, by this test's own
+    reasoning: a tier key would be a governance act (R-CL-05)."""
+    from adaptive_apex.research.trial_registry import RECORD_FIELDS_V2
     assert "origin" not in RECORD_FIELDS and "tier" not in RECORD_FIELDS
     assert RECORD_FIELDS[0] == "event" and "basis" in RECORD_FIELDS
+    assert RECORD_FIELDS_V2 == RECORD_FIELDS + ("route",)
+    assert "origin" not in RECORD_FIELDS_V2 and "tier" not in RECORD_FIELDS_V2
 
 
 # ------------------------------------------------------- the loop's call site
@@ -156,7 +168,8 @@ def _spawn_family(pool, eff_name, family, n):
                  shape="trend", convention_cutoff="2026-08-25",
                  instrument="BTC-USD.CC", bar_size="1d", origin=origin,
                  origin_reference=f"background sweep; screen SCREEN-T-01; {hyp}",
-                 mechanism_stated=True, e_fields=_e_fields(family))
+                 mechanism_stated=True, e_fields=_e_fields(family),
+                 route="harness")
 
 
 #: family for each effect name, so a test can reach its E-fields

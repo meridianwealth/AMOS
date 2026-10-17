@@ -154,7 +154,8 @@ def _measured_respawns(record, run_on, pool_ids):
                 else "known_unknown",
                 w_form="flat",
                 e_fields={**kq.E_COMMON, **kq.E_FIELDS[fam]},
-                has_silent_e_field=False, respawn_of=None)
+                has_silent_e_field=False, respawn_of=None,
+                route="sweep")      # F05: born by the sweep (creation_route)
             sid2 = kq._next_id(pool_ids)
             s2 = respawn(
                 POOL, predecessor=pred, new_strategy_id=sid2,
@@ -275,7 +276,8 @@ def main() -> None:
                   instrument=inst, bar_size="1d", origin="mechanism-cited",
                   origin_reference=("Faber (2007), KU tier (grade B); "
                                     f"screen {rec['screen']['trial_id']}"),
-                  mechanism_stated=True, e_fields=ku.MA_E_FIELDS)
+                  mechanism_stated=True, route="sweep",   # F05 (creation_route)
+                  e_fields=ku.MA_E_FIELDS)
         pool_ids.add(sid)
         cost = cfg["cost"]([d for d, _ in series],
                            known_by=args.run_on).round_trip_bps / 1e4    # CL-222

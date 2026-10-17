@@ -250,7 +250,7 @@ def _screen_single(cfg, effect, family, params, run_on, pool_ids, rec):
                           else fp.CONVENTION_CUTOFF),
         instrument=name, bar_size=cfg["bar_size"], origin="mechanism-cited",
         origin_reference=f"{effect.citation}; screen {trial.trial_id}",
-        mechanism_stated=True,
+        mechanism_stated=True, route="sweep",     # F05 (creation_route)
         e_fields={**E_COMMON, **E_FIELDS[family]})
     pool_ids.add(sid)
     print(f"   [{name}] spawned {sid} ({effect.shape} -> {family})")
@@ -395,7 +395,8 @@ def _screen_carry(effects_rec, effect, run_on, pool_ids):
         convention_cutoff="2026-08-26", instrument="ISUS/BTC-USD",
         bar_size="1d", origin="mechanism-cited",
         origin_reference=f"{effect.citation}; screen {trial.trial_id}",
-        mechanism_stated=True, e_fields={**E_COMMON, **E_FIELDS["ratio"]})
+        mechanism_stated=True, route="sweep",     # F05 (creation_route)
+        e_fields={**E_COMMON, **E_FIELDS["ratio"]})
     pool_ids.add(sid)
     in_sample = dated[:dev_n]
     pilot = run_pilot(

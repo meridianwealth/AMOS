@@ -55,6 +55,47 @@ extremes-only, or {0,1} — recorded as a string. The default is flat; a
 non-default form arriving at spawn is fine (it is pre-registered before
 data), but no weight is APPLIED here. Application is the nested test's job.
 
+*Dated note 2026-10-17 (F05, fault CL-56).* "Recorded" above was the FORM
+only: every spawn read `w_form="flat"` and the edge map's VALUES — the
+spec's `edge_map` station writes *"F20.regime_weight_values (recorded, not
+acted on)"* BEFORE spawn — reached no birth record; the loop computed them
+at the judge and wrote them on the judged row alone. `regime_weight_values`
+now rides on the frozen record: the in-sample edge-map estimate as the
+caller fitted it (`creation_feedback.regime_weights`, PSR per FILTERED regime
+cell, held-out refused by `edge_map` itself). `None` means NO estimate was
+supplied at spawn — a stated absence, distinct from an estimate whose cells
+all read CANNOT-ESTIMATE. Still not acted on: the form stays what the caller
+passes, and `regime_weight_test` applies weights, never this module.
+
+THE ROUTE — HOW THE STRATEGY WAS BORN (F05: CL-42, CL-43)
+============================================================
+`route` is REQUIRED, with no default, and is read against
+`creation_route.ROUTES` (`route-v1`): a closed, versioned vocabulary where
+every entry carries the ruling that opened or shut it. The door admits an
+OPEN route, refuses a SHUT or UNRULED one by name quoting its basis, and
+refuses a blank. Why no default: L07 found 38,540 of 38,540 frozen records
+reading one tier because a call site passed one literal for everyone; a
+default route would be that defect built into the signature. The route is
+frozen on the strategy and written as a FIELD of the KC4 trial row
+(`trial_registry.RECORD_FIELDS_V2`), so a fold by route reads a key and
+never prose. A respawn carries its predecessor's route and refuses to change
+it — a re-spawn is the same rule under a new id, not a new birth.
+
+F17's WORD, STATED (F05, fault CL-47)
+======================================
+`origin` takes the spec's two literals (`amos_creation_loop_v21.yaml` line
+164: *"stamps: origin (mechanism-cited | lab-found)"*), and the word
+"mechanism" in `mechanism-cited` is the SPEC's, meaning *the strategy cites a
+published EFFECT from the known-knowns inventory* (`known_knowns.py`, the KK
+contract in `edge_screen.py`). It is NOT `family_mechanism`'s structural
+class (time_series / cross_sectional / event) and NOT `edge_screen`'s
+`hypothesis` (the causal story a known-unknown states). `ORIGINS` below
+carries the three senses in one place; renaming the literal is a §51 change
+to the spec and is not taken here. The chain, in the estate's own words:
+EFFECT (published, cited) → MECHANISM (causal: the hypothesis) → SHAPE
+(the rule's form) → FAMILY (the rule; carries a structural MECHANISM) →
+STRATEGY (the frozen spawn, born by a ROUTE).
+
 DETERMINISM
 ===========
 No clock — `spawned_on` is threaded in, on the standing rule. No randomness.
@@ -66,12 +107,28 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Mapping, Optional
 
+from adaptive_apex.research import creation_route
 from adaptive_apex.research.shape_family_map import (FamilyBinding, bind,
                                                      bind_rule)
 from adaptive_apex.research.trial_registry import Trial, TrialType, register
 
 #: R-CL-09's admissible w-forms, closed.
 W_FORMS = ("flat", "volatility-scaled", "extremes-only", "binary")
+
+#: F17's two literals (the spec's, v21 line 164) and what each MEANS — the
+#: three senses of "mechanism" in this estate, stated once (CL-47).
+ORIGINS = {
+    "mechanism-cited": (
+        "the strategy cites a PUBLISHED EFFECT from the known-knowns inventory "
+        "(`known_knowns.py`; the KK contract in `edge_screen.py`). The spec's "
+        "word 'mechanism' here means that citation — not `family_mechanism`'s "
+        "structural class (time_series / cross_sectional / event) and not "
+        "`edge_screen.hypothesis` (the causal story). Derives tier known_known."),
+    "lab-found": (
+        "found by the estate's own search. With a stated hypothesis (the causal "
+        "mechanism, `edge_screen.hypothesis`, 20+ chars written before the test) "
+        "it derives known_unknown; without one, unknown_unknown."),
+}
 
 #: The E-fields spawn owns per checklist_fields_by_station. E14 benchmark and
 #: E15 sweep ride with the convention; E16 duplicate-of is the scorecard's.
@@ -108,6 +165,14 @@ class SpawnedStrategy:
     has_silent_e_field: bool
     #: The predecessor this spawn cites, where it is a re-spawn (R-CL-20).
     respawn_of: Optional[str] = None
+    #: F05 (CL-42, CL-43): HOW the strategy was born — a name in
+    #: `creation_route.ROUTES`. `spawn()` never leaves it None; None marks a
+    #: record constructed directly, before the vocabulary existed.
+    route: Optional[str] = None
+    #: F05 (CL-56): F20's regime weight VALUES as the caller fitted them in
+    #: sample (`creation_feedback.regime_weights`), recorded and not acted on.
+    #: None = no estimate was supplied at spawn, a stated absence.
+    regime_weight_values: Optional[Mapping] = None
 
 
 def _derive_tier(origin: str, mechanism_stated: bool) -> str:
@@ -119,10 +184,11 @@ def _derive_tier(origin: str, mechanism_stated: bool) -> str:
 def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
           convention_cutoff: str, instrument: str, bar_size: str,
           origin: str, origin_reference: str, mechanism_stated: bool,
-          e_fields: Mapping, w_form: str = "flat",
+          e_fields: Mapping, route: str, w_form: str = "flat",
           respawn_of: Optional[str] = None,
           regime_label: Optional[str] = None,
-          family: Optional[str] = None) -> SpawnedStrategy:
+          family: Optional[str] = None,
+          regime_weight_values: Optional[Mapping] = None) -> SpawnedStrategy:
     """Bind, stamp, freeze, and register the one trial. R-CL-24 enforced.
 
     `family` (F04 / CL-30, `shape-family-map-2`): the RULE being spawned. When
@@ -130,8 +196,21 @@ def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
     checked against its declared shape; omitted, the shape's canonical family
     is filed exactly as before. Before this, ten of the sixteen hunted
     families were registered under another rule's family.
+
+    `route` (F05 / CL-42, CL-43): HOW this strategy is being born, a name in
+    `creation_route.ROUTES`. Required and keyword-only; the door admits an
+    OPEN route and refuses a SHUT, UNRULED, unlisted or blank one by name.
+
+    `regime_weight_values` (F05 / CL-56): F20's values, the in-sample edge-map
+    estimate the caller fitted BEFORE this call, frozen on the record and
+    acted on by nothing here. Omitted, the record says no estimate was
+    supplied — never a guessed flat map.
     """
-    if origin not in ("mechanism-cited", "lab-found"):
+    try:
+        creation_route.admit(route, family=family)
+    except creation_route.RouteRefused as exc:
+        raise SpawnRefused(str(exc)) from None
+    if origin not in ORIGINS:
         raise SpawnRefused(
             f"origin {origin!r} is neither mechanism-cited nor lab-found "
             "(R-CL-04); a strategy with no origin is a strategy nobody can "
@@ -172,7 +251,9 @@ def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
         instrument=instrument, bar_size=bar_size, origin=origin,
         origin_reference=origin_reference, tier=tier, w_form=w_form,
         e_fields=dict(e_fields), has_silent_e_field=silent,
-        respawn_of=respawn_of)
+        respawn_of=respawn_of, route=route,
+        regime_weight_values=(None if regime_weight_values is None
+                              else dict(regime_weight_values)))
 
     # The one trial — PROSPECTIVE by construction: the registry refuses a
     # registration carrying a result, so the ordering is enforced here rather
@@ -186,6 +267,8 @@ def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
         strategy_id=strategy_id, family=binding.family,
         instrument_bar_size=f"{instrument} {bar_size}",
         regime_label=regime_label,
+        # F05 (CL-43): the route as a FIELD of the row, never prose.
+        route=route,
         basis=(f"spawned from shape {binding.shape!r} via "
                f"{binding.map_version} (cutoff {binding.convention_cutoff}); "
                f"origin {origin}: {origin_reference}; tier {tier}"
@@ -200,11 +283,24 @@ def respawn(pool_path, *, predecessor: SpawnedStrategy, new_strategy_id: str,
     R-CL-22: any change to window, bar size or parameter is a NEW spawn under
     a NEW id and a new counted trial. The predecessor is cited (R-CL-20), the
     new id must differ, and anything not overridden carries forward.
+
+    F05 (CL-43): the ROUTE carries forward and cannot be overridden — a
+    respawn is the same rule under a new id, not a new birth. A predecessor
+    constructed before `route-v1` (its `route` is None) must be given one in
+    `changes`, truthfully, by the caller who knows how it was born.
+    `regime_weight_values` carries forward unless the respawn fits its own
+    (a respawn is a new look, F06).
     """
     if new_strategy_id == predecessor.strategy_id:
         raise SpawnRefused(
             "a respawn under the SAME id is an amendment wearing a spawn's "
             "clothes; the whole point of the new id is that it costs a trial")
+    if (predecessor.route is not None and "route" in changes
+            and changes["route"] != predecessor.route):
+        raise SpawnRefused(
+            f"a respawn cannot change its route ({predecessor.route!r} -> "
+            f"{changes['route']!r}): it is the same rule under a new id, and "
+            "how it was born is a fact about the predecessor (CL-43)")
     merged = dict(
         shape=predecessor.binding.shape,
         convention_cutoff=predecessor.binding.convention_cutoff,
@@ -212,7 +308,10 @@ def respawn(pool_path, *, predecessor: SpawnedStrategy, new_strategy_id: str,
         origin=predecessor.origin,
         origin_reference=predecessor.origin_reference,
         mechanism_stated=predecessor.tier != "unknown_unknown",
-        e_fields=dict(predecessor.e_fields), w_form=predecessor.w_form)
+        e_fields=dict(predecessor.e_fields), w_form=predecessor.w_form,
+        regime_weight_values=predecessor.regime_weight_values)
+    if predecessor.route is not None:
+        merged["route"] = predecessor.route
     # F04: a respawn is the same RULE under a new id. A predecessor bound
     # under version 2 carries its rule's family forward; one bound under
     # version 1 keeps version 1's shape-only filing (F19 pins it).

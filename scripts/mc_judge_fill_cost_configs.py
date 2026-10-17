@@ -355,7 +355,8 @@ def _pipeline(sym, eff, family, iv, series, labels, cost, band, dm, tag, run_on,
                       convention_cutoff="2026-08-25", instrument=sym, bar_size=iv,
                       origin="mechanism-cited",
                       origin_reference=f"JUDGE-CONFIG break-test (scratch pool); {cite}",
-                      mechanism_stated=True, e_fields={**lb.E_COMMON, **lb.E_FIELDS[family]})
+                      mechanism_stated=True, route="harness",   # F05 (creation_route)
+                      e_fields={**lb.E_COMMON, **lb.E_FIELDS[family]})
         pool_ids.add(sid)
         return st
 

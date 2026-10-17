@@ -271,6 +271,7 @@ def _screen_and_maybe_spawn(cfg, effect, run_on, pool_ids, record):
         origin_reference=(f"{effect.citation}; screen "
                           f"{screen_trial.trial_id}"),
         mechanism_stated=True,
+        route="sweep",      # F05: the fixed hand-list sweep (creation_route)
         e_fields={
             "E9_entry": "trailing 252-bar return > 0 "
                         "(E15a ts_momentum convention)",

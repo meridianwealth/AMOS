@@ -107,12 +107,20 @@ def test_resolution_appends_and_never_mutates_the_registration(log):
 
 
 def test_every_row_carries_every_field(log):
+    """Every row written on this code carries every field of the record's
+    CURRENT version — `RECORD_FIELDS_V2`, version 1 plus `route` (F05 /
+    CL-43, 2026-10-17). Version 1's set is a strict subset, so a reader of a
+    version 1 row still finds every question it asked; `route` absent means
+    "written before version 2", read by key presence and never as None."""
     register(log, _trial())
     import json
+    from adaptive_apex.research.trial_registry import RECORD_FIELDS_V2
     row = json.loads(log.read_text(encoding="utf-8").splitlines()[0])
-    assert set(row) == set(RECORD_FIELDS), (
+    assert set(row) == set(RECORD_FIELDS_V2), (
         "a field absent from a row is a question never asked, and must be "
         "distinguishable from an answer of None")
+    assert set(RECORD_FIELDS) < set(RECORD_FIELDS_V2)
+    assert RECORD_FIELDS_V2[-1] == "route" and len(RECORD_FIELDS_V2) == len(RECORD_FIELDS) + 1
 
 
 def test_a_row_missing_a_field_is_refused_on_read(log):

@@ -26,7 +26,7 @@ def strategy(tmp_path):
                  convention_cutoff="2026-08-25", instrument="SPY",
                  bar_size="1d", origin="mechanism-cited",
                  origin_reference="Dennis & Eckhardt (1983)",
-                 mechanism_stated=True, e_fields=E_FIELDS)
+                 mechanism_stated=True, e_fields=E_FIELDS, route="harness")
 
 
 def _ts(i):

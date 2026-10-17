@@ -25,7 +25,8 @@ def _spawn(pool, **overrides):
               convention_cutoff="2026-08-25", instrument="SPY",
               bar_size="1d", origin="mechanism-cited",
               origin_reference="Dennis & Eckhardt (1983), Turtle System 1",
-              mechanism_stated=True, e_fields=dict(E_FIELDS))
+              mechanism_stated=True, e_fields=dict(E_FIELDS),
+              route="harness")
     kw.update(overrides)
     return spawn(pool, **kw)
 

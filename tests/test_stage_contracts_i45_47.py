@@ -90,7 +90,7 @@ def _pilot(tmp_path, n_bars, holdout_at, reservation):
     strategy = spawn(pool, strategy_id="P46", spawned_on="2026-10-04", shape="breakout",
                      convention_cutoff="2026-10-01", instrument="SPY", bar_size="1d",
                      origin="mechanism-cited", origin_reference="Dennis & Eckhardt (1983)",
-                     mechanism_stated=True, e_fields=E_FIELDS)
+                     mechanism_stated=True, e_fields=E_FIELDS, route="harness")
     returns = [0.01 if i % 5 == 0 else 0.0 for i in range(n_bars)]
     labels = {f"{i:06d}": (("bull" if (i // 25) % 2 else "bear"), "FILTERED") for i in range(n_bars)}
     return run_pilot(pool, strategy=strategy, in_sample_returns=returns, holdout_start_index=holdout_at,

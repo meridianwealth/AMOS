@@ -183,6 +183,17 @@ RECORD_FIELDS = (
     "held_out_batch_id", "result_summary", "basis", "retrospective",
 )
 
+#: F05 (CL-43), 2026-10-17: the record's SECOND version — version 1's closed
+#: set plus `route`, how a spawned strategy was born (`creation_route`,
+#: `route-v1`). Every row written on this code carries every field of this
+#: tuple. A row carrying only version 1's fields is a row written BEFORE this
+#: version: `read` accepts it (its thirteen fields are all present, so no
+#: question is silently unasked) and its `route` reads None; a reader that
+#: must tell "predates the field" from "not a spawn" reads the raw row's KEYS
+#: (`creation_route.fold_pool` does), never this None. A row missing one of
+#: version 1's fields is still refused.
+RECORD_FIELDS_V2 = RECORD_FIELDS + ("route",)
+
 #: Shortest `basis` this module will accept.
 #:
 #: R1 — BASIS: **chosen a priori.** The ICMJE's own failure mode is not only a
@@ -400,6 +411,10 @@ class Trial:
     #: True where the trial was registered AFTER its result was known. Counted
     #: in the pool; never evidence that a question preceded its answer.
     retrospective: bool = False
+    #: F05 (CL-43): for a spawn's EPISODE trial, the route the strategy was
+    #: born by (`creation_route.ROUTES`); None for a trial that is not a spawn
+    #: (a screen, a held-out batch) and for a row read from version 1.
+    route: Optional[str] = None
 
     @property
     def is_resolved(self) -> bool:
@@ -420,6 +435,7 @@ class Trial:
             "result_summary": self.result_summary,
             "basis": self.basis,
             "retrospective": self.retrospective,
+            "route": self.route,
         }
 
 
@@ -572,7 +588,9 @@ def read(path) -> tuple:
             regime_label=row["regime_label"], cluster_id=row["cluster_id"],
             held_out_batch_id=row["held_out_batch_id"],
             result_summary=row["result_summary"],
-            retrospective=bool(row["retrospective"]))
+            retrospective=bool(row["retrospective"]),
+            # version 1 rows carry no `route` key (see RECORD_FIELDS_V2)
+            route=row.get("route"))
     return tuple(folded.values())
 
 
@@ -618,5 +636,5 @@ def _append(path, row: dict) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps({k: row[k] for k in RECORD_FIELDS},
+        fh.write(json.dumps({k: row[k] for k in RECORD_FIELDS_V2},
                             ensure_ascii=False) + "\n")

@@ -154,7 +154,8 @@ def spawn_one(pool: str, eff_name: str, family: str, n: int) -> dict:
         shape=t["shape"], convention_cutoff="2026-08-25",
         instrument="BTC-USD.CC", bar_size="1d", origin=origin,
         origin_reference=f"background sweep; screen SCREEN-MC-01; {ref}",
-        mechanism_stated=True, e_fields=e_fields)
+        mechanism_stated=True, e_fields=e_fields,
+        route="harness")    # F05: a gate's planted spawn (creation_route)
     return {"eff_name": eff_name, "family": family, "truth": t,
             "frozen_tier": strategy.tier, "frozen_origin": strategy.origin,
             "frozen_reference": strategy.origin_reference}

@@ -164,6 +164,7 @@ def _pilot(root: str, *, n_bars: int, holdout_at: int, labels_filtered: bool = T
                      shape="breakout", convention_cutoff="2026-10-01", instrument="SPY",
                      bar_size="1d", origin="mechanism-cited",
                      origin_reference="Dennis & Eckhardt (1983)", mechanism_stated=True,
+                     route="harness",       # F05: a health plant (creation_route)
                      e_fields=_E_FIELDS)
     returns = [0.01 if i % 5 == 0 else 0.0 for i in range(n_bars)]
     mark = "FILTERED" if labels_filtered else "HINDSIGHT"

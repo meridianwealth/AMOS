@@ -204,7 +204,8 @@ def test_the_screen_and_the_spawn_carry_the_joined_label(pool):
               shape="breakout", convention_cutoff="2026-08-25",
               instrument="SPY", bar_size="1d", origin="mechanism-cited",
               origin_reference="Dennis & Eckhardt (1983)",
-              mechanism_stated=True, e_fields=E_FIELDS, regime_label=label)
+              mechanism_stated=True, e_fields=E_FIELDS, regime_label=label,
+              route="harness")
     respawn(pool, predecessor=s, new_strategy_id="P2",
             spawned_on="2026-10-09", regime_label=label)
     got = {x.trial_id: x.regime_label for x in tr.read(pool)}
@@ -218,7 +219,7 @@ def test_the_pilot_labels_its_own_window_exactly(tmp_path):
               convention_cutoff="2026-08-25", instrument="SPY",
               bar_size="1d", origin="mechanism-cited",
               origin_reference="Dennis & Eckhardt (1983)",
-              mechanism_stated=True, e_fields=E_FIELDS)
+              mechanism_stated=True, e_fields=E_FIELDS, route="harness")
     states = ["A"] * 200 + ["B"] * 200
     labels = _labels(states)
     v = run_pilot(pool, strategy=s,

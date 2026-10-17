@@ -258,7 +258,8 @@ def _judge(task):
                         convention_cutoff="2026-08-25", instrument=sym, bar_size="1d",
                         origin="mechanism-cited",
                         origin_reference=f"COST-WIRING BREAK-TEST {task['label']} (scratch); {cite}",
-                        mechanism_stated=True, e_fields={**lb.E_COMMON, **lb.E_FIELDS[family]})
+                        mechanism_stated=True, route="harness",   # F05 (creation_route)
+                        e_fields={**lb.E_COMMON, **lb.E_FIELDS[family]})
     pool_ids.add(sid)
     in_sample = dated[:dev_n]
     plabels = {d: labels[d] for d, _ in in_sample}

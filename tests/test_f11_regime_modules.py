@@ -215,7 +215,8 @@ def _strategy(tmp_path, w_form="flat"):
                  convention_cutoff="2026-08-25", instrument="SPY",
                  bar_size="1d", origin="mechanism-cited",
                  origin_reference="Dennis & Eckhardt (1983)",
-                 mechanism_stated=True, e_fields=E_FIELDS, w_form=w_form)
+                 mechanism_stated=True, e_fields=E_FIELDS, w_form=w_form,
+                 route="harness")
 
 
 def _lag():

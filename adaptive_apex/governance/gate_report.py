@@ -1077,6 +1077,15 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-2f's F05 gate (2026-10-17): its one site seeds the gate's OWN
+    # temporary pool (tempfile.TemporaryDirectory, removed per run) with
+    # planted version-1 trial rows — rows that must LACK the `route` key, which
+    # `trial_registry._append` cannot write; the gate's record goes through
+    # gate_report.write_record. Read before declaring.
+    'scripts/mc_f05_spawn_route.py': {
+        'with open(pool, "w", encoding="utf-8") as fh:':
+            "the gate's own temporary pool under tempfile.TemporaryDirectory, seeded with planted version-1 rows (no route key) and removed per run; no record under artifacts/ is written here",
+    },
     # prod-c5's F12 register apply script (2026-10-16, addendum 772): its one
     # site writes a temp copy of the VAULT register beside the register (two
     # dated status notes in CL-45 / CL-51) and durable_replace lands it there;
