@@ -214,6 +214,25 @@ def test_a_modified_line_in_the_conflict_is_left_and_recorded(repo):
     assert code == 0, out
 
 
+def test_cl309_a_blob_striking_a_recorded_line_lands_and_the_record_follows_head(repo):
+    """CL-309: the UNSYNCED record guards the WORKING TREE. A HEAD-plus-mine
+    blob built on the current HEAD saw the line and may strike it; once HEAD no
+    longer carries the line, the record forgets it."""
+    write(repo, "CLAUDE.md", read(repo, "CLAUDE.md").replace("rule one", "rule one, peer"))
+    mine = os.path.join(repo, ".git", "mine")
+    Path(mine).write_text(CG.show(repo, "HEAD", "CLAUDE.md").replace("rule one", "rule one, mine"),
+                          encoding="utf-8", newline="\n")
+    assert "recorded: 1" in tool(repo, "-m", "x", "--base", "HEAD", "--blob", f"CLAUDE.md={mine}")[1]
+    struck = CG.show(repo, "HEAD", "CLAUDE.md").replace("rule one, mine", "~~rule one, mine~~ rule two")
+    Path(mine).write_text(struck, encoding="utf-8", newline="\n")
+    code, out = tool(repo, "-m", "strike", "--base", "HEAD", "--blob", f"CLAUDE.md={mine}")
+    assert code == 0 and "--allow-revert" not in out, out          # on HEAD 7bf5f76: refused
+    # the first recorded line is gone from HEAD, so a working-tree commit lacking it
+    # is no revert of it (the strike's own conflicted sync records ITS line, rightly)
+    hits = CG.unsynced_hits(repo, "CLAUDE.md", "x\n", head_txt=CG.show(repo, "HEAD", "CLAUDE.md"))
+    assert [h.line for h in hits] == ["~~rule one, mine~~ rule two"]
+
+
 def test_a_working_copy_that_changes_during_the_merge_is_left(repo, monkeypatch):
     write(repo, "m.py", "# peer\ndef f():\n    return 1\n")
     real = CG._git

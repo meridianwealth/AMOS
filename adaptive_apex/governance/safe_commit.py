@@ -306,8 +306,10 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
             mt = os.path.getmtime(full) if source == "worktree" else None
             hits, truncated = CG.revert_evidence(repo, expected, p, head_txt, new_txt,
                                                  mtime=mt, allow=allow_revert or ())
-            hits += [u for u in CG.unsynced_hits(repo, p, new_txt, allow=allow_revert or ())
-                     if u.commit not in {h.commit for h in hits}]
+            if source == "worktree":          # CL-309: the record is about the tree
+                hits += [u for u in CG.unsynced_hits(repo, p, new_txt, allow=allow_revert or (),
+                                                     head_txt=head_txt)
+                         if u.commit not in {h.commit for h in hits}]
             reasons += [h.describe() + " — if deliberate, name it with "
                         f"--allow-revert {h.commit[:9]}" for h in hits]
             if truncated:

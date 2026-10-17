@@ -390,9 +390,14 @@ def record_unsynced(repo: str, path: str, commit: str, lines: Iterable[str]) -> 
 
 
 def unsynced_hits(repo: str, path: str, new_txt: Optional[str],
-                  allow: Iterable[str] = ()) -> List[RevertHit]:
+                  allow: Iterable[str] = (), head_txt: Optional[str] = None
+                  ) -> List[RevertHit]:
     """Recorded committed lines `new_txt` lacks (a revert the route recorded),
-    and prune the record of every line the working tree now holds."""
+    and prune the record of every line the working tree now holds — and, given
+    `head_txt` (CL-309), of every line HEAD no longer carries: a later commit
+    removed it, so dropping it again is no revert of the recorded one. The
+    caller reads this for WORKING-TREE commits only: a HEAD-plus-mine blob is
+    built on the current HEAD, saw the line, and drops it on purpose."""
     f = _stale_file(repo, path)
     if new_txt is None or not os.path.isfile(f):
         return []
@@ -407,10 +412,14 @@ def unsynced_hits(repo: str, path: str, new_txt: Optional[str],
         with open(full, encoding="utf-8", errors="replace") as fh:
             wt = set(fh.read().replace("\r\n", "\n").split("\n"))
     have = set(new_txt.split("\n"))
+    at_head = set(head_txt.split("\n")) if head_txt is not None else None
     allow = tuple(a.lower() for a in allow if a)
     hits, keep = [], []
     for e in rec.get("entries", []):
-        missing = [ln for ln in e["lines"] if ln not in wt]
+        missing = [ln for ln in e["lines"] if ln not in wt
+                   and (at_head is None or ln in at_head)]
+        if at_head is not None:
+            e = {"commit": e["commit"], "lines": [ln for ln in e["lines"] if ln in at_head]}
         if missing:
             keep.append({"commit": e["commit"], "lines": missing})
         dropped = [ln for ln in e["lines"] if ln not in have]

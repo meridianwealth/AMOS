@@ -776,6 +776,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the vault's commit record is written and never read by the route
     # question; plant: a vault commit without the trailer
     "CL-304": "K07",
+    # the route's record and HEAD disagree on what is current; plant: a blob
+    # striking a recorded line
+    "CL-309": "K05",
     # a gate invariant whose own filter empties its sample reads OK vacuously;
     # two owners of one 'clean' kappa subset disagree (4 vs 110)
     "CL-306": "K05",

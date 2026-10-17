@@ -125,15 +125,18 @@ class Retired:
 #: re-measured FAILING on 2026-10-08 by this module's own `verify()` before
 #: being written here, and each `cause` is that run's own assertion message.
 KNOWN_FAILURES = (
-    KnownFailure(
-        "tests/test_addendum_citations_are_quote_verified.py::"
-        "test_the_addendum_number_space_gains_no_new_duplicates",
-        "2026-10-06", "handover L10 section 1 (test from addendum 453)",
-        "addendum number 535 issued twice in the ledger", "CL-155",
-        "[535] issued twice"),
 )
 
 RETIRED = (
+    Retired(
+        "tests/test_addendum_citations_are_quote_verified.py::"
+        "test_the_addendum_number_space_gains_no_new_duplicates",
+        "2026-10-17",
+        "repaired 2026-10-17 in commit 1dca09d (F21 second fold, addendum 776): "
+        "535 is one block appended twice, not a number issued twice, and is held "
+        "by REAPPENDED_ADDENDUM_NUMBERS and its identity test (exactly two copies, "
+        "the first a prefix of the second); measured passing in the full suite "
+        "at f45fa1b (fault CL-155)"),
     Retired(
         "tests/test_opportunity_disposition.py::"
         "test_the_live_replay_shows_fifteen_at_detection_not_twenty_two",
