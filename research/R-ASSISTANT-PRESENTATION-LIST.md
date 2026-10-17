@@ -184,3 +184,7 @@ Ruled 2026-10-17: CL-310 ("accepted", addendum 779) mech-v4 — prod-2f builds i
 Assignment 2026-10-17: F07-HUNT-ALLOCATOR-LEARNER (CL-24/48/53/82; R-CL48-1 build order) -> prod-8a, handed at Hussains word ("cl 48").
 
 Confirmed 2026-10-17: CL-48 links 2 and 4 ("confirm", addendum 780). Link 3 pends D7 §3.2 (769).
+
+Received 2026-10-17: prod-e0 F47 (addendum 777; 6fd7154 before/after, bd1f25b switch) — DONE 3/3, L33 DONE. No provisionals. Raised: CL-308 (F03, MXNZAR 1000x vendor unit step; g4 weights S-BG-7900 on it; rec (a) exclude seamed member from the held book, untested). T2: 9 of 15 rows moved; g4 LOO <= 0.0044.
+
+Received 2026-10-17: prod-49 F21 (addendum 776; 12fb66c..126cf27) — DONE 12/12 + CL-309 FIXED; L11 closed. No rulings. Provisionals R-F21-2..6 (commit route: dry-run pin, worktree merge-back, mtime revert signal, delta census, 535 grandfather).
