@@ -23,7 +23,14 @@ from __future__ import annotations
 
 from typing import Tuple
 
-MECHANISM_VERSION = "mech-v3"  # v3 2026-10-17 (ruled 2026-10-16, ledger
+MECHANISM_VERSION = "mech-v4"  # v4 2026-10-17 (ruled the same day, ledger
+# addendum 779, Hussain "accepted"; fault CL-310): the table is keyed by the
+# RULE's family, the key the judge reads (`G5Annotation(edge_class=family)`),
+# so the five rule-named families whose EFFECT was ruled under its nickname
+# gain their own entries, the four F04 aux families are ruled, and
+# `low_vol_rank` is ruled cross_sectional. v1-v3 entries unchanged.
+#
+# ~~MECHANISM_VERSION = "mech-v3"~~  v3 2026-10-17 (ruled 2026-10-16, ledger
 # addendum 759, Hussain "accept"; fault CL-143): stoch_rsi and vcp added
 # as time_series — the two families the 2026-09-01 widening (8529976)
 # spawned after the table was ruled. v1's seventeen and v2's cs_momentum
@@ -33,7 +40,7 @@ MECHANISM_VERSION = "mech-v3"  # v3 2026-10-17 (ruled 2026-10-16, ledger
 # ratified by Hussain ("ratified", on the stated one-line convention);
 # the cross_sectional shelf is no longer empty. v1's seventeen
 # time_series entries unchanged.
-PREVIOUS_MECHANISM_VERSIONS = ("mech-v1", "mech-v2")
+PREVIOUS_MECHANISM_VERSIONS = ("mech-v1", "mech-v2", "mech-v3")
 
 #: Ruled once per family (gap-check D). Unlisted family -> no mechanism
 #: ruled -> multi refused, never guessed.
@@ -68,6 +75,32 @@ FAMILY_MECHANISM = {
     #: entry, now ruled rather than an exception).
     "stoch_rsi": "time_series",
     "vcp": "time_series",
+    #: mech-v4, RULED by Hussain 2026-10-17 ("accepted", ledger addendum 779;
+    #: fault CL-310). The judge keys this table by the RULE's family, so:
+    #: (i) the rule names of effects already ruled time_series under their
+    #: nickname (trend -> ts_momentum, value -> stretch_reversion,
+    #: short_term_reversal -> rsi_reversion, volatility_risk_premium ->
+    #: vrp_timing) — each one instrument's own history or own exogenous
+    #: conditioning;
+    "ts_momentum": "time_series",
+    "stretch_reversion": "time_series",
+    "rsi_reversion": "time_series",
+    "vrp_timing": "time_series",
+    #: (ii) the four F04 aux families (addendum 694): aux_trend (Bitcoin hash
+    #: rate on Bitcoin), lead_lag (a Bitcoin leader as a FEED for one crypto
+    #: follower), aux_extreme (TRIN on one US equity), volume_spike (own
+    #: volume) — each conditions ONE instrument on a feed and ranks nothing
+    #: within a set;
+    "aux_trend": "time_series",
+    "lead_lag": "time_series",
+    "aux_extreme": "time_series",
+    "volume_spike": "time_series",
+    #: (iii) low_vol_rank — "in the lowest quintile of 252-bar volatility" is
+    #: selection by RANK within a set, R-CL-27's own definition of
+    #: cross_sectional. A multi-instrument spawn of it is permitted only when
+    #: pooled conventions are ALSO ruled for its bucket version (R-CL-27's
+    #: second condition); none are, so nothing changes today.
+    "low_vol_rank": "cross_sectional",
 }
 
 

@@ -178,11 +178,21 @@ the check repair** (the raise the docstring disowns) and GREEN after it — the 
 addendum. Plants, each on its own invariant: `--plant-default-route` → I3b (and I2, I3); `--plant-shut-admitted` →
 I3 (and I1, I2); `--plant-prose-route` → I1, I2; `--plant-table-edited` → I6; `--plant-raise` → I7.
 
-**Real leg (recorded run):** the live pool — 19,922 spawn registrations, `by_route` {} and UNRECORDED 19,922 (the
-§0 prediction held: no row written before this fold is ever assigned a route); judged rows 5,486 with `mechanism`
-on 0 and `route` on 0 (the loop writes both from its next restart onto committed code — the deploy gate decides
-when); EFFECTS 22 pairs: by effect name 15 ruled at mech-v2, 17 at mech-v3; by the judge's key 13, nine unresolved
-(CL-310).
+**Real leg (recorded run `artifacts/f05_spawn_route_2026-10-17/result_mech_v3.json`, before the ruling):** the
+live pool — 19,922 spawn registrations, `by_route` {} and UNRECORDED 19,922 (the §0 prediction held: no row
+written before this fold is ever assigned a route); judged rows 5,486 with `mechanism` on 0 and `route` on 0 (the
+loop writes both from its next restart onto committed code — the deploy gate decides when); EFFECTS 22 pairs: by
+effect name 15 ruled at mech-v2, 17 at mech-v3; by the judge's key 13, nine unresolved (CL-310).
+
+**CL-310 RULED the same day (Hussain, "accepted", addendum 779) — mech-v4 built in this fold.** The nine entries
+enter `FAMILY_MECHANISM` under `mech-v4` dated 2026-10-17 as ruled: (i) `ts_momentum`, `stretch_reversion`,
+`rsi_reversion`, `vrp_timing` time_series; (ii) `aux_trend`, `lead_lag`, `aux_extreme`, `volume_spike` time_series;
+(iii) `low_vol_rank` cross_sectional — its multi stays refused by R-CL-27's second condition (no pooled conventions
+ruled; pinned). v1–v3 entries unchanged (pinned by literal). I6 now also requires every family under the judge's key
+to resolve; the recorded run after the ruling (`result.json`) reads 22 of 22 by effect name and 22 of 22 by the
+judge's key. Plant F (nine resolve under the judge's key) RED on d032adc; twin F (v1–v3 unchanged) GREEN. The
+label's only consequence under R-CL-27 is the multi permission, refused for all nine today, so no verdict and no
+number moved — the break test as presented, now measured.
 
 **Tests** (`tests/test_f05_spawn_route.py`, 26): on HEAD ce143ca in a throwaway worktree 20 FAIL (the plants and
 the vocabulary pins) and 6 PASS (every twin); on the working tree 26 PASS once the glossary section exists.
@@ -200,8 +210,11 @@ the vocabulary pins) and 6 PASS (every twin); on the working tree 26 PASS once t
 
 ## 10. Limits and leftovers (every line tagged, addendum 700)
 
-- nine spawned families read `mechanism None` at the judge although seven have a ruled effect under another name —
-  `RULING CL-310` (logged, F05, recommendation sent to amos-assistant 2026-10-17);
+- ~~nine spawned families read `mechanism None` at the judge although seven have a ruled effect under another name —
+  `RULING CL-310` (logged, F05, recommendation sent to amos-assistant 2026-10-17)~~ *(struck the same day: RULED,
+  addendum 779, and BUILT as mech-v4 in this fold — see §8)*;
+- the judge's `mechanism` reading on the nine families' EXISTING judged rows stays None (the rows predate both the
+  key and the ruling) — `LIMIT - by the append-only rule; the next judgement of each cell records the ruled class`;
 - the hold/premium and bucket-verdict routes are OPEN at the door and no nominator walks through them —
   `LIMIT - by design: the nominators are F15's rows CL-74 / CL-75, each carrying its own YES ruling answered by 533
   R4; the fold shows 0 by those routes until they are built`;

@@ -1086,6 +1086,16 @@ NON_RECORD_SITES = {
         'with open(pool, "w", encoding="utf-8") as fh:':
             "the gate's own temporary pool under tempfile.TemporaryDirectory, seeded with planted version-1 rows (no route key) and removed per run; no record under artifacts/ is written here",
     },
+    # prod-2f's F05 register apply script (2026-10-17): its two sites write a
+    # temp copy of the VAULT register (or of a HEAD-plus-mine copy named by
+    # --target) beside its target and os.replace it there; no record under
+    # artifacts/ is written. Read before declaring.
+    'tools/fold_pending/F05_apply_fold.py': {
+        'tmp.write_bytes(out)':
+            "the vault register's temp copy (target.with_suffix) beside its target under ~/Documents/AMOS-vault or a scratch copy; no record under artifacts/ is written",
+        'os.replace(tmp, target)':
+            "the same temp copy landed onto its target (the vault register or a scratch copy); no record under artifacts/ is written",
+    },
     # prod-c5's F12 register apply script (2026-10-16, addendum 772): its one
     # site writes a temp copy of the VAULT register beside the register (two
     # dated status notes in CL-45 / CL-51) and durable_replace lands it there;

@@ -39,7 +39,10 @@ INVARIANTS (every world, every seed; a fail is the world's number)
       no entry under any name. That is a ruling (a versioned governance
       entry), logged through the fault door and reported by name in the REAL
       LEG; it is not folded into I6, so the gate neither hides it nor fails
-      on a question Hussain has not answered
+      on a question Hussain has not answered.
+      *Same day, after addendum 779 (CL-310 RULED, mech-v4 "accepted"):* the
+      stronger question IS ruled now, so I6 also requires every family under
+      the JUDGE's key to resolve and v3's two entries to read as pinned
   I7  `multi_spawn_permitted` on an unlisted family RETURNS a refusal and
       never raises (the module's docstring, CL-143's check half);
       `mechanism_of` still raises (the judge's contract)
@@ -110,6 +113,8 @@ V1_V2 = {
     "value": "time_series", "low_volatility": "time_series", "martingale_dca": "time_series",
     "divergence": "time_series", "buy_and_hold": "time_series", "cs_momentum": "cross_sectional",
 }
+#: mech-v3's two (addendum 759), pinned once v4 landed above them.
+V3 = {"stoch_rsi": "time_series", "vcp": "time_series"}
 LOOP = os.path.join(REPO, "scripts", "loop_background.py")
 #: CL-143's sixteen, by EFFECT name, as the row measured them on 2026-10-08.
 CL143_SIXTEEN = ("trend", "value", "seasonality", "short_term_reversal", "breakout",
@@ -290,9 +295,11 @@ def run_world(rng: random.Random, i: int, pool: str) -> dict:
     if fold["by_route"] != planted or fold[cr.UNRECORDED] != m:
         fails.setdefault("I2", []).append({"fold": fold["by_route"], "planted": planted,
                                            "unrecorded": fold[cr.UNRECORDED], "m": m})
-    # I6 — the table: CL-143's sixteen ruled, v1/v2 unchanged
+    # I6 — the table: CL-143's sixteen ruled, v1/v2/v3 unchanged, and (since
+    # addendum 779 ruled mech-v4) every family under the JUDGE's key resolves
     missing = [e for e in CL143_SIXTEEN if e not in fm.FAMILY_MECHANISM]
-    edited = [f for f, mech in V1_V2.items() if fm.FAMILY_MECHANISM.get(f) != mech]
+    missing += [f for _, f in effects_pairs() if f not in fm.FAMILY_MECHANISM]
+    edited = [f for f, mech in {**V1_V2, **V3}.items() if fm.FAMILY_MECHANISM.get(f) != mech]
     if missing or edited:
         fails.setdefault("I6", []).append({"missing": missing, "edited": edited})
     # I7 — the check half

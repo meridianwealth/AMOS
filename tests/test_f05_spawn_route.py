@@ -273,10 +273,12 @@ def test_nothing_here_acts_on_the_weights():
 
 def test_plant_d_stoch_rsi_and_vcp_have_a_ruled_mechanism_under_mech_v3():
     """RED on HEAD: `mechanism_of` raised MechanismMisuse on both."""
-    assert fm.mechanism_of("stoch_rsi") == ("time_series", "mech-v3")
-    assert fm.mechanism_of("vcp") == ("time_series", "mech-v3")
-    assert fm.MECHANISM_VERSION == "mech-v3"
-    assert fm.PREVIOUS_MECHANISM_VERSIONS == ("mech-v1", "mech-v2")
+    assert fm.mechanism_of("stoch_rsi") == ("time_series", fm.MECHANISM_VERSION)
+    assert fm.mechanism_of("vcp") == ("time_series", fm.MECHANISM_VERSION)
+    # mech-v3 entered them (addendum 759); mech-v4 (addendum 779) came the next
+    # day and is a later version, never an edit of v3's two.
+    assert "mech-v3" in fm.PREVIOUS_MECHANISM_VERSIONS
+    assert fm.PREVIOUS_MECHANISM_VERSIONS[:2] == ("mech-v1", "mech-v2")
 
 
 def test_twin_d_v1_and_v2_entries_are_unchanged():
@@ -365,3 +367,35 @@ def test_twin_e_mechanism_of_still_raises_so_the_judge_can_record_the_gap():
     # and the ruled cases are unchanged: single-first for time series
     ok, why = fm.multi_spawn_permitted("ma_cross", pooled_conventions_ruled=True)
     assert not ok and "single-first" in why
+
+
+# --------------------------------------------------------------------------
+# PLANT F and its twin — mech-v4 (CL-310, RULED addendum 779)
+# --------------------------------------------------------------------------
+
+MECH_V4 = {"ts_momentum": "time_series", "stretch_reversion": "time_series",
+           "rsi_reversion": "time_series", "vrp_timing": "time_series",
+           "aux_trend": "time_series", "lead_lag": "time_series",
+           "aux_extreme": "time_series", "volume_spike": "time_series",
+           "low_vol_rank": "cross_sectional"}
+
+
+def test_plant_f_every_family_the_loop_spawns_resolves_under_the_judges_key():
+    """RED on HEAD d032adc: nine of twenty-two families read no mechanism under
+    the key the judge uses. mech-v4 (Hussain, "accepted", addendum 779)."""
+    assert fm.MECHANISM_VERSION == "mech-v4"
+    for fam, mech in MECH_V4.items():
+        assert fm.mechanism_of(fam) == (mech, "mech-v4"), fam
+    unresolved = [f for _, f in _effects_pairs() if f not in fm.FAMILY_MECHANISM]
+    assert unresolved == [], unresolved
+    # (iii): a ranking rule is cross_sectional, and R-CL-27's second condition
+    # still refuses its multi until pooled conventions are ruled
+    ok, why = fm.multi_spawn_permitted("low_vol_rank", pooled_conventions_ruled=False)
+    assert not ok and "second condition" in why
+    assert fm.multi_spawn_permitted("low_vol_rank", pooled_conventions_ruled=True)[0]
+
+
+def test_twin_f_v1_to_v3_entries_are_unchanged_by_v4():
+    for fam, mech in {**V1_V2, "stoch_rsi": "time_series", "vcp": "time_series"}.items():
+        assert fm.FAMILY_MECHANISM[fam] == mech, fam
+    assert fm.PREVIOUS_MECHANISM_VERSIONS == ("mech-v1", "mech-v2", "mech-v3")
