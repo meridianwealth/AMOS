@@ -802,6 +802,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-305": "K17",
     # the ruled-row slot the ledger would need is a record no writer fills
     "CL-314": "K16",
+    # current while frozen; plant: an unregistered collector whose store stops
+    # growing
+    "CL-311": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
