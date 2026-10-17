@@ -224,6 +224,21 @@ DUPLICATED_ADDENDUM_NUMBERS = frozenset(
      # 2026-09-18 pointer); ratcheted, not renumbered.
      316})
 
+#: F21 / CL-155 (2026-10-17): addendum numbers in the ledger TWICE because one
+#: block was APPENDED twice, not issued twice — a different defect from the
+#: collisions above, so held to a different, checkable claim rather than
+#: grandfathered blind. 535 (G32 CP-IMPACT-PROFILE): 9c740b1 (2026-10-03
+#: 04:42, a note on 536) carried the G32 session's on-disk block as a
+#: travelling addendum, and 17 minutes later c7088f7, that session's own
+#: commit, staged HEAD plus its slice again — CL-103's mechanism, since
+#: refused by `ledger_stage.prove_stageable` (a new duplicate heading).
+#: MEASURED 2026-10-17: the copies are 105 and 106 lines and differ only by
+#: one trailing blank line. Held by
+#: `test_a_reappended_addendum_stays_one_block_written_twice`: exactly two
+#: copies, the first a line-for-line prefix of the second (a dated note may
+#: still be appended under the SECOND copy, never inside the first).
+REAPPENDED_ADDENDUM_NUMBERS = frozenset({535})
+
 
 def test_the_addendum_parser_still_parses(ledger):
     """If this file stops parsing, the gate reads clean and guards nothing."""
@@ -244,12 +259,53 @@ def test_the_addendum_number_space_gains_no_new_duplicates(ledger):
     seen, duplicated = set(), set()
     for n in numbers:
         (duplicated if n in seen else seen).add(n)
-    new = duplicated - DUPLICATED_ADDENDUM_NUMBERS
+    new = duplicated - DUPLICATED_ADDENDUM_NUMBERS - REAPPENDED_ADDENDUM_NUMBERS
     assert not new, (
         f"addendum number(s) {sorted(new)} issued twice. Renumber the new "
         "one before committing — the ledger is append-only, so after the "
         "commit the collision is permanent."
     )
+
+
+def _reappend_violations(text: str, numbers=None) -> list:
+    """Why a number in `REAPPENDED_ADDENDUM_NUMBERS` is no longer one block
+    written twice: a copy missing or added, or the first copy no longer a
+    line-for-line prefix of the second (trailing blank lines aside)."""
+    out = []
+    by = {}
+    for a in split_addenda(text):
+        by.setdefault(a.number, []).append(a.text.splitlines())
+    for n in sorted(REAPPENDED_ADDENDUM_NUMBERS if numbers is None else numbers):
+        copies = by.get(n, [])
+        if len(copies) != 2:
+            out.append(f"{n}: {len(copies)} copies, not 2")
+            continue
+        first = list(copies[0])
+        while first and not first[-1].strip():
+            first.pop()
+        if copies[1][:len(first)] != first:
+            out.append(f"{n}: the first copy is no longer a prefix of the second")
+    return out
+
+
+def test_a_reappended_addendum_stays_one_block_written_twice(ledger):
+    assert _reappend_violations(ledger) == []
+    # the plants, each on the real ledger text: a third copy, an edited first
+    # copy and a deleted copy each fail; a note appended under the second passes
+    lines = ledger.splitlines()
+    first, second = [a for a in split_addenda(ledger) if a.number == 535]
+    f0, s0 = first.start_line - 1, second.start_line - 1     # 0-based heading lines
+    s1 = s0 + len(second.text.splitlines())                  # end of the second copy
+
+    def joined(ls):
+        return "\n".join(ls) + "\n"
+    assert _reappend_violations(joined(lines + first.text.splitlines())) == ["535: 3 copies, not 2"]
+    edited = list(lines)
+    edited[f0 + 1] = edited[f0 + 1] + " (edited)"
+    assert _reappend_violations(joined(edited)) == [
+        "535: the first copy is no longer a prefix of the second"]
+    assert _reappend_violations(joined(lines[:s0] + lines[s1:])) == ["535: 1 copies, not 2"]
+    assert _reappend_violations(joined(lines[:s1] + ["*Dated note.*"] + lines[s1:])) == []
 
 
 def test_the_audit_reports_and_asserts_nothing(ledger):
