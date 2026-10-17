@@ -45,8 +45,10 @@ def test_unarmed_the_probe_validates_only_and_never_passes_live(tmp_path):
     assert "release" in _rows(tmp_path / "runs.jsonl")[0]
 
 
-def test_an_arm_of_the_wrong_size_or_the_wrong_code_is_refused_and_nothing_is_sent(tmp_path):
+def test_an_arm_of_the_wrong_size_or_the_wrong_code_is_refused_and_nothing_is_sent(tmp_path, monkeypatch):
     wp = _load()
+    from adaptive_apex.governance import live_root as LR
+    monkeypatch.setattr(LR, "release_id_here", lambda: None)      # the WORKING TREE, wherever this test runs
     for arm in ({"armed": True, "by": "H", "on": "2026-10-17", "max_gbp": 100},
                 {"armed": True, "by": "H", "on": "2026-10-17", "max_gbp": 5},
                 {"armed": True, "by": "H", "on": "2026-10-17", "max_gbp": 10, "release_prefix": "r2026"},  # the tree is not a release

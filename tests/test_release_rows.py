@@ -38,9 +38,13 @@ def test_the_tree_stamps_none_and_a_writer_that_names_a_release_keeps_it(monkeyp
 
 
 def test_release_id_here_reads_this_packages_own_root_once(tmp_path, monkeypatch):
+    """None in the working tree, the stamp's id inside a release — this test
+    runs in both (the release gate runs the suite INSIDE the release), so it
+    asserts the reading equals the package's own root's identity, and that
+    it is cached after one read."""
     LR._HERE.clear()
-    first = LR.release_id_here()                 # the real tree: None, and cached
-    assert first is None and LR._HERE == {"id": None}
+    first = LR.release_id_here()
+    assert first == LR.release_id(LR.root_of(LR.__file__)) and LR._HERE == {"id": first}
     LR._HERE.clear()
 
 
