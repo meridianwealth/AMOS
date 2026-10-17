@@ -90,8 +90,22 @@ def multi_spawn_permitted(family: str, *,
                           pooled_conventions_ruled: bool) -> Tuple[bool, str]:
     """R-CL-27, verbatim: multi permitted ONLY IF the family mechanism is
     cross_sectional AND pooled conventions are ruled for the bucket
-    version. Everything else spawns single-first."""
-    mech, version = mechanism_of(family)
+    version. Everything else spawns single-first.
+
+    *Check repair 2026-10-17 (F05, the engineering half of CL-143, its own
+    act per R3).* An UNLISTED family is REFUSED here, as the module docstring
+    has promised since v1 — *"Unlisted family -> no mechanism ruled -> multi
+    refused, never guessed"* — instead of propagating `MechanismMisuse`. The
+    refusal names the gap so the caller records it; `mechanism_of` itself
+    still raises, because the judge's `_mechanism_for` reads that raise as
+    the "NO MECHANISM RULED" note and a silent None there would hide a
+    governance gap (F24, CL-99)."""
+    try:
+        mech, version = mechanism_of(family)
+    except MechanismMisuse as exc:
+        return False, (f"{family}: no mechanism ruled ({MECHANISM_VERSION}) "
+                       f"— multi REFUSED, never guessed; ruling one is a "
+                       f"versioned governance entry ({exc})")
     if mech != "cross_sectional":
         return False, (f"{family} is {mech} ({version}): single-first "
                        "(R-CL-27) — a multi of a time-series rule is a "

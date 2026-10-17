@@ -345,3 +345,23 @@ def test_the_vault_glossary_carries_the_creation_terms():
     for term in ("**Effect**", "**Mechanism (causal)**", "**Mechanism (structural)**",
                  "**Shape**", "**Family**", "**Convention**", "**Strategy**", "**Route**"):
         assert term in text, term
+
+
+# --------------------------------------------------------------------------
+# PLANT E and its twin — the CHECK repair (CL-143's engineering half; its own
+# act, committed separately per R3)
+# --------------------------------------------------------------------------
+
+def test_plant_e_an_unlisted_family_is_refused_not_raised_by_the_permission():
+    """RED on HEAD e23404c: `multi_spawn_permitted` propagated MechanismMisuse
+    where the module's docstring promised a refusal."""
+    ok, why = fm.multi_spawn_permitted("mystery_family", pooled_conventions_ruled=True)
+    assert ok is False and "no mechanism ruled" in why and "never guessed" in why
+
+
+def test_twin_e_mechanism_of_still_raises_so_the_judge_can_record_the_gap():
+    with pytest.raises(fm.MechanismMisuse, match="no mechanism ruled"):
+        fm.mechanism_of("mystery_family")
+    # and the ruled cases are unchanged: single-first for time series
+    ok, why = fm.multi_spawn_permitted("ma_cross", pooled_conventions_ruled=True)
+    assert not ok and "single-first" in why
