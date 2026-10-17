@@ -86323,7 +86323,6 @@ FILES: `adaptive_apex/research/creation_route.py` (new), `adaptive_apex/research
 - F17's literal mechanism-cited keeps the spec's word for a citation — `LIMIT — a §51 act; documented in ORIGINS and glossary §21`
 - a budget by route is not built — `LIMIT — CL-43's conditional ruling, owed only if budget is allocated by route`
 - the wired-reach checker reads a station's NAME in a closure module's prose as the loop reaching it — `CL-312`
-
 ## Addendum 783 — RULED by Hussain: CL-244 is REOPENED for the FULL fix — the release model of addendum 717 (a frozen, non-git release of a tested commit that the standing loops run, with the path inventory's amendment built and break-tested), owned by one session until it is finished (2026-10-17)
 
 **Ruled (Hussain, in session with his assistant session amos-assistant, verbatim):** *"reopen 244 and get the full fix"*. He said it after amos-assistant answered *"which fault log carries it?"* — none — and *"why"*: the release model was ruled on 2026-10-15 (addendum 717, "accepted", conditional on a path inventory) and recorded only as an addendum with its six build steps tagged "LIMIT — owed builds under this ruling, CL-244's fold; none started"; its one anchor in the fault log, CL-244, was folded on 2026-10-16 inside F22-HARNESS-HYGIENE (addendum 762) with the NARROWER fix — R-CL244-1, the deploy gate that replaces a running loop only onto committed code — and F22 closed, so the ruled build had no row, no owner and nothing that would surface it. The same shape as this morning's CL-284 stall and today's CL-307.
@@ -86416,3 +86415,16 @@ RULINGS: one RAISED for Hussain (CL-314, above; Needs a ruling YES); six PROVISI
 - R-F91-6: the P1 is silent in shadow while the reopen is the ruled act.
 
 FILES: `adaptive_apex/governance/assignments.py`, `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/health/assignment_health.py`, `tools/assignments.py`, `tools/handoff_check.py`, `tools/log_fault.py`, `adaptive_apex/governance/fault_intake.py`, `adaptive_apex/alerts/rules.py`, `adaptive_apex/alerts/rulings.py`, `adaptive_apex/alerts/telegram.py`, `adaptive_apex/health/detector_changes.py`, `scripts/run_health_checker.py`, `scripts/mc_f91_session_accountability.py`, `tests/test_f91_session_accountability.py`, `tests/test_fault_intake.py`, `FIX_DRILL.md`, `amos_health_checker_v10.yaml`, `research/R-F91-session-accountability.md`, `artifacts/mc_f91_session_accountability/run_gate.json`, `MILESTONE_LEDGER.md` (this addendum); the door's lines for CL-305 and CL-314 in `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py`; vault `05-build/open-items.md` (rows CL-305, CL-314).
+
+*Dated note 2026-10-17, same session (prod-18), under addendum 785: the fold, and a defect found in use.*
+
+- **CL-305 is FOLDED** onto L72 `CR-SESSION-ACCOUNTABILITY`. Code 436a695: `CL_DISPOSITION` "305", `FOLDED_CL_IDS` "305", and the unfolded baseline 47 → 46, MEASURED with the test's own filter. The vault apply is `tools/fold_pending/F91_apply_fold.py`, which writes row L72 and CL-305's two cells and proves every other line byte-identical.
+- **A defect found in use.** prod-e0 found that the verifier's A check read a CL-167 `evidence@<commit>` token as a cited code commit, so it refused every addendum that obeys CL-167. FIXED in d021d01, with a plant and twin in `tests/test_f91_session_accountability.py`. Logged through the door as **CL-315** (K05), which inherited F91 and this session, and FIXED onto L72 in the same act (LEFTOVERS rule 1e): `tools/fold_pending/F91_apply_fixed_315.py`, plus "315" in `CL_DISPOSITION` and `FOLDED_CL_IDS`. The baseline stays 46, re-measured.
+- **The first close through the verifier:** F47, by prod-e0, all six checks passing at HEAD 10b9968.
+
+LEFTOVERS:
+- RULING CL-314 — unchanged, before Hussain
+- LIMIT — two T-check refinements were raised in use and are this build's next work, not done in this note. A test file carrying another session's uncommitted lines reads "not at HEAD" (prod-07's F10 close). A declared test name that does not exist turns the run into "no tests ran" (amos-assistant, F21's receipt)
+
+RULINGS: none asked in this note; R-F91-1..6 unchanged, IN FORCE AWAITING PRESENTATION.
+FILES: `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `tools/fold_pending/F91_apply_fold.py`, `tools/fold_pending/F91_apply_fixed_315.py`, `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the door's CL-315 lines), `MILESTONE_LEDGER.md` (this note); vault `05-build/open-items.md` (row L72; the CL-305 and CL-315 cells; the CL-315 row).

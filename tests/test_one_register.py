@@ -1482,6 +1482,7 @@ FOLDED_CL_IDS = frozenset({
     "273",    # L58 CR-DATA-ACTS — the seam reading's thin-session breakdown: RULED A, a stated LIMIT (addendum 737)
     "274",    # L58 CR-DATA-ACTS — F70's S6 accepts a fail-closed refusal between 1x and 2x its line (F70 close, FIXED)
     "120",    # L68 CR-RESTATED-CACHES - every cache sidecar and judged row names the bytes it stood on; the vintage ledger locates a restatement by year (F29, addendum 761)
+    "315",    # L72 CR-SESSION-ACCOUNTABILITY - the verifier's A check no longer reads an evidence@ token as a cited code commit (F91, FIXED d021d01)
     "305",    # L72 CR-SESSION-ACCOUNTABILITY - who owns a cluster, the door's owner rule, the hand-off verifier, HC.governance.assignments (F91, addendum 785)
     "292",    # L68 CR-RESTATED-CACHES - the source identity is asked of the data layer, never re-derived beside the live cache (F29 follow-up, FIXED, 8020622)
     "285",    # L58 CR-DATA-ACTS - the pre-sample block records the series it was cut against and the seam is re-read against the series now (CL-285, F70 close)

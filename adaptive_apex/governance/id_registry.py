@@ -1476,6 +1476,9 @@ CL_DISPOSITION: dict = {
     # L72 - F91 SESSION-ACCOUNTABILITY: the assignments ledger, the door's owner
     # rule, the hand-off verifier and HC.governance.assignments (addendum 785)
     "305": "CR-SESSION-ACCOUNTABILITY",
+    # the hand-off verifier read an evidence@ token as a cited code commit;
+    # FIXED in d021d01 and folded onto L72 in the act that logged it
+    "315": "CR-SESSION-ACCOUNTABILITY",
     "285": "CR-DATA-ACTS",
     # F64 RCL16-RETURN-UNITS (2026-10-13, session f64, addendum 696): the
     # creation limit was always fed log returns (the row's figures were a

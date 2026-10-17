@@ -805,6 +805,9 @@ FAULT_CLASS: Dict[str, str] = {
     # current while frozen; plant: an unregistered collector whose store stops
     # growing
     "CL-311": "K01",
+    # two owners of what an addendum's hex token means: the verifier and
+    # CL-167's evidence form
+    "CL-315": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
