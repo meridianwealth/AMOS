@@ -86148,3 +86148,59 @@ The CL-48 row's Needs-a-ruling cell carries link 1's dated note already (the sit
 
 RULINGS: two confirmed by Hussain 2026-10-17, verbatim above (CL-48 links 2 and 4); none asked; none self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 782 — CL-307 (F35): a ruling recorded ONCE from the ledger — `tools/record_ruling.py` writes the register cell from the addendum and proves it reads; the board names every OPEN assignment and lists every row the ledger rules whose cell does not (report-only); built, gated, not yet run live (2026-10-17)
+
+**Asked:** amos-assistant, for Hussain, under ledger addendum 773's dated note of 2026-10-17. Hussain, verbatim, as that note records: *"when i start checking for if something is blocked by a ruling, it doesn't get removed from the blocker list neither did the session with the build picks up on it."*
+
+**The fault, logged through the door:** CL-307, cluster F35-SITTING-RULING-ROUTE, class K05 (TWO-OWNERS-DISAGREE), OPEN, needs_ruling "no". The ledger's ruling and the register's Needs-a-ruling cell are two owners of one fact, with no writer from one to the other. On vault acc3cb6, CL-279 and CL-284 read UNREADABLE (lead replaced) and CL-143 and CL-72 read OWED (never written). Four ruled rows read as blockers for about 18 hours.
+
+**The record:** `research/R-CL307-RULING-RECORD.md`:
+- §0 pre-registration (`artifacts/mc_cl307_ruling_record/preregistration.md`, sha1 07fd6b1574ed, and addendum 1, sha1 31adc461d8a8, each hashed before the run it governs);
+- route, gap, classification, simulation, the S6 measurement on the real queue, graded sources with an Agreement line, and the limits.
+
+**Act 1 — the writer** (`adaptive_apex/governance/ruling_record.py`, `tools/record_ruling.py`). One command per ruling, run by the assistant in the turn Hussain rules. It works in five steps:
+- (a) the addendum's RULINGS line must rule the row. Segments are split on `;` outside parentheses, ids match exactly, and the body must carry a verbatim quote.
+- (b) the cell is written in the sitting's convention: the `**YES** — ...` lead is recovered from the cell's own `- was:` tail or from vault history, and then comes ` *Dated note <ruling date> (Hussain, via <by>):* RULED (ledger addendum N): "<quote>"`. The number goes before the quote so it lands inside the 200 characters `ruling_cell` returns.
+- (c) `ruling_cell` and `queue` are re-read on the candidate bytes in a throwaway vault, and the write is refused if the row would still be queued.
+- (d) the working copy and a HEAD-plus-mine vault commit go through a private index, with register_shape SOUND before and after, only the named cells changed, and the ref moved by compare-and-swap.
+- (e) the hand-on goes to the F91 assignments ledger: hand, add_row, or refuse when the cluster is held by another session.
+
+`tools/fold_clusters.py --status` now prints "ASSIGNED — who is building what" for every OPEN assignment, because its waves list prints only waves 1–2.
+
+**Act 2 — the sitting reads the ledger, REPORT-ONLY** (`adaptive_apex/alerts/rulings.py` `ledger_contradictions`, printed by `--status` as "LEDGER SAYS RULED, CELL DOES NOT"). It was pre-registered to RETIRE queue items, and its refutation clause fired. On the real queue the reader would have retired three rows. amos-assistant adjudicated them: CL-105 is ruled whole by addendum 718, but CL-45 and CL-51 are ruled only as the STEP option (D) of addendum 767, and the object choice and the merge line are still Hussain's. No wording guard can tell those apart. `queue` is unchanged, and a blocker clears only through the writer. On its first live print the section listed CL-45, CL-51, CL-105 and CL-310 (ruled today by addendum 779, still blocking F05).
+
+**GREEN — the gate `scripts/mc_cl307_ruling_record.py`:**
+- **Clean runs:** W1–W5 and L3 GREEN on seeds 20261017 and 7 and on fresh seed 1017 (v2 records). Every world runs on a clone of vault HEAD with a COPY of the ledger.
+- **Plants, each RED on its invariant:** `no_rulings_check` (W1), `whole_file` (W2), `keep_lead` (W3), `no_requeue_check` (W3).
+- **Act 2's plants:** `substring_id` RED on S4, `ignore_partial` RED on S5. The tests are `tests/test_record_ruling.py` (20) and `tests/test_rulings_ledger_record.py` (8).
+
+**Disclosed:**
+- **The v1 record:** the first run read W5 RED (`gate_seed20261017.json`, kept). F10 had closed between the pre-registration and the run, and the board never lists a DONE cluster. That run also showed the board hides owners past wave 2. The fix was the ASSIGNED section, and W5 now picks a live cluster.
+- **Plants RED on more than their own invariant:**
+  - `whole_file` is RED on W4 as well as W2;
+  - `keep_lead` and `no_requeue_check` are RED on W4 and W5 as well as W3, because two of the real five carry replaced leads.
+  - Not re-cut.
+- **The first `whole_file` plant was vacuous:** 0 of 301 rows changed. It was corrected before any gate run (addendum 1).
+
+**NOT RUN LIVE.** The writer has not touched the real register. A direct vault write was refused by this session's permission check on 2026-10-17, and amos-assistant's own commit of the five re-marked cells was refused in its session. The first live run waits on Hussain's permission in the session that runs it.
+
+**SUITE, collected alongside passed** (`-n 16 --dist worksteal`, `tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq` deselected):
+- **Before this build:** 9,354 collected, 9,330 passed, 8 skipped, 16 failed.
+- **After:** 9,425 collected, 9,401 passed, 8 skipped, 16 failed.
+- **Collected:** +71, of which 28 are this build's; the rest are peers' landed work.
+- **New failures:** none are this build's.
+  - Three of the four new names pass when re-run alone (`test_f46_register_shape` rerender, two `test_register_row_shape`) — contention with the concurrent runs.
+  - `test_health_wired_reach::test_the_two_stations_nothing_calls_no_longer_grade_wired` reads MEASURED for `creation.station.regime_weight_test` since F05's e23404c carried F20's regime weight onto the birth record. That is prod-2f's.
+- **Ratchet:** `tests/test_one_register.py` UNFOLDED_CL_BASELINE 47 → 48, MEASURED on repo HEAD 126cf27 against vault HEAD 98ec63d plus exactly the CL-307 row.
+
+**Carried for prod-49:** `"309"` in F21-GOVERNANCE-TOOLING's rows in `tools/fold_clusters.py`, its door line, at its request.
+
+LEFTOVERS:
+- OPEN, prod-18 / Hussain: the F91 ledger has no `ruled` event. Until it does, `--unassigned` records nothing, and the nightly condition "a ruled row with no OPEN assignment for more than 1 run day → work order, P1, digest line" has nothing to fold. That condition was handed to prod-18 for HC.governance.assignments. prod-18 has put the event to Hussain.
+- OPEN, Hussain: the first live run of the writer (five cells: CL-279, CL-284, CL-143, CL-72, CL-48) needs his permission in the session that runs it.
+- OPEN, this cluster: CL-307 stays OPEN until the live run and the nightly condition exist. It is not folded here.
+- STATED GAP: a ruling recorded as a dated note UNDER an older addendum carries no RULINGS line, so the reader does not see it.
+
+RULINGS: none asked by this build; act 2's REPORT-ONLY outcome is its pre-registered refutation clause, adjudicated on a fact from amos-assistant (CL-45 / CL-51 not ruled whole), not a ruling; none self-resolved.
+FILES: `adaptive_apex/governance/ruling_record.py` (new), `tools/record_ruling.py` (new), `adaptive_apex/alerts/rulings.py`, `tools/fold_clusters.py`, `adaptive_apex/health/benchmark.py`, `tests/test_record_ruling.py` (new), `tests/test_rulings_ledger_record.py` (new), `tests/test_one_register.py`, `scripts/mc_cl307_ruling_record.py` (new), `research/R-CL307-RULING-RECORD.md` (new), `artifacts/mc_cl307_ruling_record/` (new), `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (the CL-307 row).

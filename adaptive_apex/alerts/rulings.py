@@ -208,6 +208,30 @@ def conditional_watch(vault: Optional[str] = None) -> List[dict]:
     return [r for r in routing(vault) if r["open"] and r["class"] == CONDITIONAL]
 
 
+def ledger_contradictions(repo: str, vault: Optional[str] = None) -> List[dict]:
+    """OPEN fault rows whose Needs-a-ruling cell does not read RULED although a ledger
+    addendum's RULINGS line names the row as ruled by Hussain, whole, with a verbatim quote
+    (CL-307). REPORT-ONLY, and nothing here changes `queue`:
+    - the cell may be stale, and record hygiene is owed: `tools/record_ruling.py` is the one
+      writer;
+    - or the ledger line rules a STEP of the row, not the whole of it. Addendum 767 ruled
+      CL-45 / CL-51 as option (D) while the choice after it is still his (amos-assistant,
+      2026-10-17), and no wording guard can tell the two apart.
+    Both owners are named, and a reader resolves it (R4 clause (a))."""
+    from adaptive_apex.governance.ruling_record import ruled_rows
+    path = os.path.join(repo, "MILESTONE_LEDGER.md")
+    if not os.path.exists(path):
+        return []
+    ruled = ruled_rows(open(path, encoding="utf-8", errors="replace").read())
+    out = []
+    for r in routing(vault):
+        if r["open"] and r["class"] != RULED and r["id"] in ruled:
+            lr = ruled[r["id"]]
+            out.append({"id": r["id"], "cell": r["class"], "addendum": lr.addendum,
+                        "segment": clean(lr.segment, 160), "quote": clean(lr.quote, 80)})
+    return out
+
+
 def _ledger_addenda(repo: Optional[str]) -> Optional[set]:
     """The addendum numbers the ledger holds, or None when there is no ledger to check against."""
     path = os.path.join(repo, "MILESTONE_LEDGER.md") if repo else ""

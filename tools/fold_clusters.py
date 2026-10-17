@@ -460,7 +460,7 @@ CLUSTERS = (
                   "provisional self-resolutions age with nothing reporting "
                   "it, and there is no independent validator of the agent's "
                   "own work",
-        rows=("12", "93", "94", "101", "103", "111", "155", "238", "241", "275", "302", "304"),
+        rows=("12", "93", "94", "101", "103", "111", "155", "238", "241", "275", "302", "304", "309"),
         files=("adaptive_apex/governance/done_index.py",
                "adaptive_apex/governance/ruling_register.py",
                "tools/fold_pending/stage_slice.py"),
@@ -735,7 +735,7 @@ CLUSTERS = (
     Cluster(
         key="F35-SITTING-RULING-ROUTE",
         mechanism="`adaptive_apex/alerts/rulings.py` routes a fault row to the rulings sitting on `\"YES\" in needs.upper()`, a substring, so conditional rulings are mis-routed in both directions",
-        rows=("132", "196", "231"),
+        rows=("132", "196", "231", "307"),
         files=("adaptive_apex/alerts/rulings.py",),
         tier=2,
         note="Logged by the F27 fold, which found it while measuring what the intake door must enforce. The door refuses the ambiguous shapes on new rows; the two existing rows (CL-43, CL-128) and the reader are this cluster's. It is Hussain's queue: read the sitting's own tests before changing what it routes.",
@@ -1344,6 +1344,17 @@ def folded_in(c: "Cluster", live: set = None) -> tuple:
     return tuple(r for r in c.rows if r not in live)
 
 
+def owner_label(key: str) -> str:
+    """'  owner: <session>' while the F91 assignments ledger holds the cluster OPEN
+    (CL-307: a ruled row must show who now builds it); '' otherwise. Read-only."""
+    try:
+        from adaptive_apex.governance import assignments as A
+        s = A.open_owner(key)
+    except Exception:                                   # pragma: no cover - no ledger yet
+        return ""
+    return f"  owner: {s}" if s else ""
+
+
 def rows_label(c: "Cluster", live: set = None) -> str:
     """'N rows', or 'N of M rows open' when some are already folded."""
     live = open_rows() if live is None else live
@@ -1812,7 +1823,7 @@ def main(argv=None) -> int:
                 hits = [f"CL-{r}" for r in c.rows if f"CL-{r}" in qids]
                 if hits:
                     any_hit = True
-                    print(f"  WAVE {n}  {c.key:32s} tier {c.tier}")
+                    print(f"  WAVE {n}  {c.key:32s} tier {c.tier}{owner_label(c.key)}")
                     print(f"           blocked by: {', '.join(hits)}")
         if not any_hit:
             print("  NONE — no queued ruling blocks these waves. Deploy them,")
@@ -1857,7 +1868,7 @@ def main(argv=None) -> int:
                 flag = "  [ALONE]" if c.alone else ""
                 blocked = "  BLOCKED ON A RULING" if "BLOCKED ON A RULING"                     in c.note else ""
                 print(f"  wave {n}  {c.key:32s} tier {c.tier} "
-                      f"{rows_label(c, live_now)}{flag}{blocked}")
+                      f"{rows_label(c, live_now)}{flag}{blocked}{owner_label(c.key)}")
         print()
         print("WAITING ON THE OWNER — open rows of live clusters that the "
               "rulings sitting holds:")
@@ -1884,6 +1895,35 @@ def main(argv=None) -> int:
             if not owed:
                 print("  none — no open row of a live cluster is in the queue")
         print("  (also check: py -3.14 tools/rulings_tickets.py)")
+        print()
+        # CL-307 act 2, REPORT-ONLY: the ledger names these rows as ruled and
+        # their cell does not say so. Either the cell is stale (record it with
+        # `tools/record_ruling.py`) or the addendum ruled a STEP of the row
+        # (767's option (D)). The queue above is unchanged either way.
+        print("LEDGER SAYS RULED, CELL DOES NOT — resolve each (record it, or "
+              "read the addendum: it may rule only a step):")
+        try:
+            con = RL.ledger_contradictions(str(REPO), vault) if qids is not None else None
+        except Exception as exc:                       # pragma: no cover
+            con = None
+            print(f"  unreadable ({exc}) — not answered here")
+        if con is not None:
+            for x in con:
+                print(f"  {x['id']:8s} cell {x['cell']:10s} addendum {x['addendum']}: "
+                      f"{x['segment'][:90]}")
+            if not con:
+                print("  none")
+        print()
+        # CL-307: a ruled row is handed to a session (`tools/record_ruling.py`);
+        # the waves above print two waves only, so the owner is listed here
+        # for EVERY live cluster the F91 assignments ledger holds OPEN.
+        print("ASSIGNED — who is building what (F91 assignments ledger):")
+        owned = [(c, owner_label(c.key)) for c in live]
+        owned = [(c, o) for c, o in owned if o]
+        for c, o in owned:
+            print(f"  {c.key:32s} {rows_label(c, live_now)}{o}")
+        if not owned:
+            print("  none — no live cluster has an OPEN assignment")
         print()
         print("LAST 6 COMMITS — what the waves actually achieved:")
         log = subprocess.run(["git", "log", "--oneline", "-6"],
