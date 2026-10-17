@@ -66,7 +66,8 @@ def main(argv=None):
     L.judge_survivor = _refuse("judge_survivor")
 
     universe = yaml.safe_load(open("config/instrument_universe.yaml", encoding="utf-8"))
-    for extra in ("config/instrument_universe_synced.yaml", "config/instrument_universe_discovered.yaml"):
+    for extra in ("data/prospecting/instrument_universe_synced.yaml",     # R-CL244-5: under data/
+                  "data/prospecting/instrument_universe_discovered.yaml"):
         if os.path.exists(extra):
             from adaptive_apex.prospecting.creation_universe_sync import merge_universes
             more = yaml.safe_load(open(extra, encoding="utf-8"))

@@ -191,12 +191,13 @@ def _merged_universe():
     """Exactly the loop's own precedence: hand file, then the crypto sync,
     then catalogue discovery, each merging UNDER the last."""
     from adaptive_apex.prospecting.creation_universe_sync import merge_universes
+    from adaptive_apex.prospecting.universe_files import machine_path   # R-CL244-5: under data/
     cfg = REPO / "config"
     uni = yaml.safe_load((cfg / "instrument_universe.yaml").read_text(
         encoding="utf-8"))
     for name in ("instrument_universe_synced.yaml",
                  "instrument_universe_discovered.yaml"):
-        p = cfg / name
+        p = machine_path(name, REPO)
         if p.exists():
             extra = yaml.safe_load(p.read_text(encoding="utf-8"))
             if extra:

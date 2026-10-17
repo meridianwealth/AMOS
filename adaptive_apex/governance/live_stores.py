@@ -175,6 +175,23 @@ AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
         "written whole by `governance/release.py` adopt and rollback; read by "
         "`scripts/daemon_manager.py` `_current_release` before any start or ensure — the "
         "control that says which release manages the loops (CL-244, addendum 717/783)")),
+    # R-CL244-5 (2026-10-17): the two MACHINE-WRITTEN universe files leave
+    # `config/` (the commit's frozen copy under the release model) for the
+    # prospecting stores they are derived from. Each is rewritten WHOLE from
+    # that run's own readings and re-derived at the next tick or night, so a
+    # lost copy loses nothing the next run does not write again: S, like
+    # `bg_trusted_prefix.json`. `adaptive_apex/prospecting/universe_files.py`
+    # is the one owner of the path.
+    "data/prospecting/instrument_universe_synced.yaml": (S, (
+        "written whole by `prospecting/creation_universe_sync.py` write_synced from "
+        "`data/prospecting/screen_buckets.json` at every fabric tick (through "
+        "`scripts/run_prospecting.py`); read merged under the hand file by the creation "
+        "loop, the tester's holds, the counterfactual and the monitors "
+        "(`prospecting/universe_files.py` load_universe) — re-derived each tick")),
+    "data/prospecting/instrument_universe_discovered.yaml": (S, (
+        "written whole by `prospecting/catalogue_discovery.py` write_discovered from the "
+        "vendor catalogues each night (through `scripts/run_prospecting.py`); read merged "
+        "under the hand file and the synced file by the same readers — re-derived nightly")),
 }
 #: Prefixes read the same way (a directory one writer owns).
 AFTER_CENSUS_PREFIX: Tuple[Tuple[str, str, str], ...] = (

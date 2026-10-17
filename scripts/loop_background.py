@@ -1904,7 +1904,10 @@ def main() -> None:
     # universe — derived from the screened graph — with the operator's
     # hand-ruled file. Hand entries win on any symbol collision; a
     # missing synced file just means the fabric has not written one yet.
-    synced_path = REPO / "config" / "instrument_universe_synced.yaml"
+    # R-CL244-5 (2026-10-17): the machine-written files live under data/,
+    # never config/ (a release's config/ is the commit's frozen copy).
+    from adaptive_apex.prospecting import universe_files as _UF
+    synced_path = _UF.machine_path(_UF.SYNCED, REPO)
     if synced_path.exists():
         from adaptive_apex.prospecting.creation_universe_sync import (
             merge_universes)
@@ -1914,7 +1917,7 @@ def main() -> None:
     # Catalogue-discovered instruments (addendum 231) merge UNDER both:
     # hand file wins, then the crypto sync, then discovery — the same
     # precedence the fabric applies.
-    discovered_path = REPO / "config" / "instrument_universe_discovered.yaml"
+    discovered_path = _UF.machine_path(_UF.DISCOVERED, REPO)
     if discovered_path.exists():
         from adaptive_apex.prospecting.creation_universe_sync import (
             merge_universes as _mu)

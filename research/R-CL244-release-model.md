@@ -249,9 +249,17 @@ PRESENTATION) once its break test is on record (§8); none is RATIFIED by this n
   row carries (`run_specifications.code_hash`, the pid record). No environment variable and no second setting:
   a file beside the code it describes. Undo: delete the stamp's `live_root` and the readers fall back to their
   own root, which is the pre-release behaviour.
-- **R-CL244-5 — the two machine-written universe files leave `config/` for `data/`** (§3.3): owed, the next act of
-  this build, presented now so the cutover's precondition is on the list. The scorecard workbook is NOT moved
-  (§3.3). Undo: the readers' path constants.
+- **R-CL244-5 — the two machine-written universe files leave `config/` for `data/prospecting/`** (§3.3). BUILT
+  2026-10-17, phase 1 (addendum 787): `adaptive_apex/prospecting/universe_files.py` is the one owner of the path
+  and of the three-way merge (hand file first, the synced file under it, discovery under both — the rule every
+  reader had copied by hand); twenty readers and the two writers go through it (the creation loop's `main`, the
+  tester's holds, the monitors' Q1.C2, the counterfactual, the dossiers, six gates and replays, `run_prospecting`'s
+  two writes); `migrate` seeded the new files from the legacy copies byte for byte and the CL-167 ignore block was
+  regenerated (class S, `live_stores.AFTER_CENSUS`). **The legacy `config/` copies are kept on disk and in git for
+  now, deliberately:** the running loops loaded the OLD code, which reads `config/`; deleting the copies before they
+  restart onto the committed code would silently shrink the creation loop's universe to the hand file. Phase 2 —
+  the two copies leave git and disk — is taken once `scripts/daemon_manager.py status` shows every loop on a commit
+  at or after the one that carried this change. The scorecard workbook is NOT moved (§3.3). Undo: `MACHINE_DIR`.
 - **R-CL244-6 — the manager's release-mode rule and the stand-down** (`daemon_manager.release_action`,
   `_stand_down`): a running loop is replaced only when it runs OTHER code than the current release; the same
   release with changed bytes is refused and recorded; a root that is not the current release refuses start /

@@ -109,10 +109,13 @@ data/governance/assignments/
 /data/daemon/cost_sensitivity.pid.json
 /data/daemon/creation.pid.json
 /data/daemon/cross_asset.pid.json
+/data/daemon/deploy_decisions.jsonl
 /data/daemon/executor.pid.json
 /data/daemon/fabric.pid.json
 /data/daemon/fill_capture.pid.json
 /data/daemon/ghost_kills.jsonl
+/data/daemon/kappa_collector.pid.json
+/data/daemon/launch_code/kappa_collector-2a06e001337716d4.patch
 /data/daemon/regime.pid.json
 /data/daemon/tester.pid.json
 /data/daemon/venue_fees.pid.json
@@ -166,6 +169,7 @@ data/governance/assignments/
 /data/health/ibkr_cost_previews.jsonl
 /data/health/ibkr_quote_spreads.jsonl
 /data/health/impact_measurements.jsonl
+/data/health/kraken_kappa_run.log
 /data/health/kraken_kappa_samples.jsonl
 /data/health/kraken_kappa_summaries.jsonl
 /data/health/layer_map.json
@@ -227,6 +231,8 @@ data/governance/assignments/
 /data/prospecting/fabric_run.log
 /data/prospecting/frontier.json
 /data/prospecting/gate_feedback.json
+/data/prospecting/instrument_universe_discovered.yaml
+/data/prospecting/instrument_universe_synced.yaml
 /data/prospecting/loop_progress.jsonl
 /data/prospecting/presence_records.json
 /data/prospecting/router_credits.jsonl

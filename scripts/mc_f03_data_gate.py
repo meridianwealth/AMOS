@@ -335,10 +335,8 @@ def i4_routes(plant):
 def i5_screening(passes):
     import yaml
     from adaptive_apex.prospecting.creation_universe_sync import merge_universes
-    ld = lambda n: yaml.safe_load(open(os.path.join(REPO, "config", n), encoding="utf-8"))
-    uni = merge_universes(merge_universes(ld("instrument_universe.yaml"),
-                                          ld("instrument_universe_synced.yaml")),
-                          ld("instrument_universe_discovered.yaml"))
+    from adaptive_apex.prospecting.universe_files import load_universe   # R-CL244-5
+    uni = load_universe(REPO)
     reg = ss.read_register(os.path.join(REPO, ss.REGISTER))
     counts, fails = {}, []
     for cls, members in (uni.get("classes") or uni).items():

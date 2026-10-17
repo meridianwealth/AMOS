@@ -57,7 +57,8 @@ TOLL = re.compile(r"toll gate: (-?[\d.]+)bps/trip < ([\d.]+)x cost (\d+)bps")
 def _universe():
     u = yaml.safe_load((REPO / "config" / "instrument_universe.yaml").read_text(encoding="utf-8"))
     for extra in ("instrument_universe_synced.yaml", "instrument_universe_discovered.yaml"):
-        p = REPO / "config" / extra
+        from adaptive_apex.prospecting.universe_files import machine_path as _mp   # R-CL244-5: under data/
+        p = _mp(extra, REPO)
         if p.exists():
             d = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
             for cls, specs in d.items():

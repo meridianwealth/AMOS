@@ -121,7 +121,8 @@ def test_q1c2_green_when_the_bridge_holds(tmp_path):
     (tmp_path / "data" / "prospecting" / "screen_buckets.json").write_text(
         json.dumps({"verdicts": [V_APPROVED]}), encoding="utf-8")
     (tmp_path / "config").mkdir()
-    (tmp_path / "config" / "instrument_universe_synced.yaml").write_text(
+    # R-CL244-5 (2026-10-17): the synced file lives under data/prospecting/
+    (tmp_path / "data" / "prospecting" / "instrument_universe_synced.yaml").write_text(
         yaml.safe_dump({"crypto": [{"symbol": "GRT-USD.CC"}]}),
         encoding="utf-8")
     res = build_registry()["Q1.C2"](_ctx(tmp_path))

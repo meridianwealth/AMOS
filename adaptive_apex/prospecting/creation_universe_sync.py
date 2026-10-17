@@ -8,7 +8,9 @@ writes — so a newly admitted, fetched, screened instrument became
 prospectable but never became a hunt cell (found live: GRT/IMX/KSM/ONE,
 admitted 2026-09-04, absent from the hunt for four days).
 
-THE MECHANISM: the fabric derives config/instrument_universe_synced.yaml
+THE MECHANISM: the fabric derives ~~config/~~ data/prospecting/instrument_universe_synced.yaml
+(R-CL244-5, 2026-10-17: a machine-written file is a live store and lives under data/;
+the path owner is `prospecting/universe_files.py`)
 from the SCREENED graph each tick — machine-written, regenerated freely,
 byte-stable — and the creation loop merges it with the operator's
 hand-ruled file at sweep start. THE HAND FILE IS NEVER TOUCHED: it is a

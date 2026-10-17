@@ -186,7 +186,8 @@ def main() -> int:
     _discovered, _disc_report = discover(
         _hand, root=str(REPO),
         equity_table_symbols={row[0] for row in _ETABLE})
-    _disc_path = REPO / "config" / DISCOVERED_BASENAME
+    from adaptive_apex.prospecting import universe_files as _UF
+    _disc_path = _UF.machine_path(_UF.DISCOVERED, REPO)   # R-CL244-5: under data/, never config/
     write_discovered(_discovered, str(_disc_path), on=on)
     _merged = _merge(_hand, _discovered)
     if _disc_report.get("gaps"):
@@ -484,7 +485,7 @@ def main() -> int:
         sync_and_report)
     changed, counts = sync_and_report(
         str(OUT / "screen_buckets.json"),
-        str(REPO / "config" / "instrument_universe_synced.yaml"), on=on)
+        str(_UF.machine_path(_UF.SYNCED, REPO)), on=on)      # R-CL244-5: under data/
     if changed:
         print(f"universe bridge: synced file updated {counts}")
 

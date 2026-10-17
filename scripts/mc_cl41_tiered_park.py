@@ -145,10 +145,8 @@ def screening_states():
     try:
         import yaml
         from adaptive_apex.prospecting.creation_universe_sync import merge_universes
-        ld = lambda n: yaml.safe_load(open(REPO / "config" / n, encoding="utf-8"))
-        uni = merge_universes(merge_universes(ld("instrument_universe.yaml"),
-                                              ld("instrument_universe_synced.yaml")),
-                              ld("instrument_universe_discovered.yaml"))
+        from adaptive_apex.prospecting.universe_files import load_universe   # R-CL244-5
+        uni = load_universe(REPO)
     except Exception as exc:          # stated, never silent
         return {"_error": f"{type(exc).__name__}: {exc}"[:160]}
 

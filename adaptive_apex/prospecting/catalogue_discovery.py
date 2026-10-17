@@ -28,7 +28,9 @@ HOW EACH CLASS DISCOVERS (and where its screen basis comes from):
   structural basis (issuer docs, grade B). Extending the watchlist is a
   research act recorded in this file's history.
 
-OUTPUT: config/instrument_universe_discovered.yaml — MACHINE-written,
+OUTPUT: ~~config/~~ data/prospecting/instrument_universe_discovered.yaml (R-CL244-5, 2026-10-17:
+a machine-written file is a live store and lives under data/; the path owner is
+`prospecting/universe_files.py`) — MACHINE-written,
 marked, merged UNDER the hand file everywhere (hand wins any symbol
 collision, the addendum-210 precedent). Every entry names its basis and
 "delegated admission 229 / catalogue discovery 231".

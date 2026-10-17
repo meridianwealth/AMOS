@@ -134,7 +134,8 @@ def main() -> None:
     # and merge UNDER the hand file; the forex dossier must name them too,
     # each carrying the discovery note, so the authority sees the whole
     # class it is asked to sign.
-    disc_path = REPO / "config" / "instrument_universe_discovered.yaml"
+    from adaptive_apex.prospecting import universe_files as _UF
+    disc_path = _UF.machine_path(_UF.DISCOVERED, REPO)      # R-CL244-5: under data/
     discovered_notes = {}
     if disc_path.exists():
         disc = yaml.safe_load(disc_path.read_text(encoding="utf-8")) or {}

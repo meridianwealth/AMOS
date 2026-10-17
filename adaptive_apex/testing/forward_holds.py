@@ -61,12 +61,10 @@ _UNIVERSE: Dict[str, dict] = {}
 def _universe(root: str) -> Dict[str, dict]:
     if _UNIVERSE.get(root) is not None:
         return _UNIVERSE[root]
-    import yaml
-    from adaptive_apex.prospecting.creation_universe_sync import merge_universes
-    ld = lambda n: yaml.safe_load(open(os.path.join(root, "config", n), encoding="utf-8"))
-    uni = merge_universes(merge_universes(ld("instrument_universe.yaml"),
-                                          ld("instrument_universe_synced.yaml")),
-                          ld("instrument_universe_discovered.yaml"))
+    # R-CL244-5 (2026-10-17): the one merge, from the one path owner — the
+    # machine-written files live under data/, the hand file under config/.
+    from adaptive_apex.prospecting.universe_files import load_universe
+    uni = load_universe(root)
     by_sym: Dict[str, dict] = {}
     for cls, members in (uni.get("classes") or uni).items():
         if isinstance(members, list):

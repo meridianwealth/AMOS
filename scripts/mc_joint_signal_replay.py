@@ -118,7 +118,8 @@ def universe():
     u = yaml.safe_load((REPO / "config" / "instrument_universe.yaml").read_text(encoding="utf-8"))
     _READ.add(REPO / "config" / "instrument_universe.yaml")
     for extra in ("instrument_universe_synced.yaml", "instrument_universe_discovered.yaml"):
-        p = REPO / "config" / extra
+        from adaptive_apex.prospecting.universe_files import machine_path as _mp   # R-CL244-5: under data/
+        p = _mp(extra, REPO)
         if p.exists():
             _READ.add(p)
             d = yaml.safe_load(p.read_text(encoding="utf-8")) or {}

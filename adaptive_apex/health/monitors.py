@@ -1183,7 +1183,7 @@ def c1_bridge(ctx):
         return _c(SKIPPED, "UNMEASURED — waiting on: screen_buckets", "")
     hunt_syms = set()
     for rel in ("config/instrument_universe.yaml",
-                "config/instrument_universe_synced.yaml"):
+                "data/prospecting/instrument_universe_synced.yaml"):   # R-CL244-5: under data/ since 2026-10-17
         p = ctx.path(rel)
         if os.path.exists(p):
             try:

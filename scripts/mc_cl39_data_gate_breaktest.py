@@ -851,8 +851,9 @@ def part_e():
     import yaml
     from adaptive_apex.prospecting.creation_universe_sync import merge_universes
     hand = yaml.safe_load(open(os.path.join(ROOT, "config", "instrument_universe.yaml"), encoding="utf-8"))
-    syn = yaml.safe_load(open(os.path.join(ROOT, "config", "instrument_universe_synced.yaml"), encoding="utf-8"))
-    dis = yaml.safe_load(open(os.path.join(ROOT, "config", "instrument_universe_discovered.yaml"), encoding="utf-8"))
+    from adaptive_apex.prospecting import universe_files as _UF      # R-CL244-5: under data/
+    syn = yaml.safe_load(open(_UF.machine_path(_UF.SYNCED, ROOT), encoding="utf-8"))
+    dis = yaml.safe_load(open(_UF.machine_path(_UF.DISCOVERED, ROOT), encoding="utf-8"))
     uni = merge_universes(merge_universes(hand, syn), dis)
     by_cls = {}
     sym_class = {}

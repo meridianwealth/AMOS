@@ -94,8 +94,8 @@ def _universe():
     import yaml
     from adaptive_apex.prospecting.creation_universe_sync import merge_universes
     u = yaml.safe_load((REPO / "config/instrument_universe.yaml").read_text(encoding="utf-8"))
-    for p in ("config/instrument_universe_synced.yaml",
-              "config/instrument_universe_discovered.yaml"):
+    for p in ("data/prospecting/instrument_universe_synced.yaml",       # R-CL244-5: under data/
+              "data/prospecting/instrument_universe_discovered.yaml"):
         f = REPO / p
         if f.exists():
             s = yaml.safe_load(f.read_text(encoding="utf-8"))

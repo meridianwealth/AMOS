@@ -96,7 +96,7 @@ def test_malformed_is_distinct_from_absent():
 def test_the_synced_universe_carries_no_profile_today():
     """**The measurement the row rests on**, asserted against the file.
     If this starts failing, the profile has landed and the row is done."""
-    path = "config/instrument_universe_synced.yaml"
+    path = "data/prospecting/instrument_universe_synced.yaml"     # R-CL244-5: under data/ since 2026-10-17
     if not os.path.exists(path):
         pytest.skip("no synced universe in this environment")
     data = yaml.safe_load(open(path, encoding="utf-8"))
@@ -109,7 +109,7 @@ def test_the_synced_universe_carries_no_profile_today():
 def test_most_but_not_all_synced_rows_have_a_sidecar():
     """84% is the number that makes the refusal matter: a mechanism that
     could profile everything would never need to refuse."""
-    path = "config/instrument_universe_synced.yaml"
+    path = "data/prospecting/instrument_universe_synced.yaml"     # R-CL244-5: under data/ since 2026-10-17
     if not os.path.exists(path) or not os.path.isdir("data/cache"):
         pytest.skip("no synced universe or cache in this environment")
     data = yaml.safe_load(open(path, encoding="utf-8"))
