@@ -802,6 +802,7 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-305": "K17",
     # the ruled-row slot the ledger would need is a record no writer fills
     "CL-314": "K16",
+    # a measurement loop runs under no lifecycle and its figure is read as
     # current while frozen; plant: an unregistered collector whose store stops
     # growing
     "CL-311": "K01",
