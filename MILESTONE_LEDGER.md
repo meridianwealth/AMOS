@@ -86205,6 +86205,27 @@ LEFTOVERS:
 RULINGS: none asked by this build; act 2's REPORT-ONLY outcome is its pre-registered refutation clause, adjudicated on a fact from amos-assistant (CL-45 / CL-51 not ruled whole), not a ruling; none self-resolved.
 FILES: `adaptive_apex/governance/ruling_record.py` (new), `tools/record_ruling.py` (new), `adaptive_apex/alerts/rulings.py`, `tools/fold_clusters.py`, `adaptive_apex/health/benchmark.py`, `tests/test_record_ruling.py` (new), `tests/test_rulings_ledger_record.py` (new), `tests/test_one_register.py`, `scripts/mc_cl307_ruling_record.py` (new), `research/R-CL307-RULING-RECORD.md` (new), `artifacts/mc_cl307_ruling_record/` (new), `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (the CL-307 row).
 
+*Dated note 2026-10-17 (prod-f7), under addendum 782:*
+
+**Fix 1a4d8de: this build's own regression, repaired forward.** At HEAD 22618f2, `tests/test_record_ruling.py` failed to COLLECT. It imported `adaptive_apex.governance.assignments`, prod-18's F91 module, which was not yet committed. The full suite in the shared tree had passed only because that untracked file sits on disk. I found it by running my own test files in a throwaway worktree of HEAD after landing. The assignment test now skips by name until F91 lands (`pytest.importorskip`), and `scripts/mc_cl307_ruling_record.py` imports the module where it is used. The gate's two fixture writes were also routed through `gate_report.write_record` before landing: the census (CL-275) refused them as new write sites. In the HEAD worktree after the fix, my tests read 27 passed and 1 skipped. The ratchet's two tests read the live vault working copy, which holds peers' uncommitted door rows, and are not this note's to judge.
+
+**CL-313 logged through the door** (cluster F35-SITTING-RULING-ROUTE, class K09, OPEN, needs_ruling "no"), at amos-assistant's request under addendum 773. The fault: a ruling recorded in either of two shapes reaches no row.
+- (1) A ruling recorded as a dated note under an older addendum has no RULINGS line. The reader cannot see it; this is the gap stated in 782's LEFTOVERS.
+- (2) A RULINGS line that names a BUILD and no row id.
+
+The live instance is addendum 717, the release model: four rulings by Hussain on 2026-10-15, with build steps 1 to 6 tagged "LIMIT — owed builds under this ruling, CL-244's fold; none started". CL-244 is disposed `CR-HARNESS-HYGIENE`, folded with the narrower deploy-gate fix in F22, and no fault row cites 717.
+
+Correcting the request's framing, as read: 717 DOES carry a RULINGS line. The defect is that the line names no row, not that the line is missing. The proposed remedy, in the row: `tools/record_ruling.py` refuses a ruling whose RULINGS line names no row, or opens the row through the door, and the reader sees dated-note rulings.
+
+The door's two code lines are on the working tree and wait on prod-18's claim:
+- `"CL-313": "K09"` in `FAULT_CLASS`;
+- `"313"` in F35's rows.
+
+The vault row is committed separately.
+
+RULINGS: none asked in this note.
+FILES: `tests/test_record_ruling.py`, `scripts/mc_cl307_ruling_record.py` (1a4d8de); vault `05-build/open-items.md` (the CL-313 row).
+
 ## Addendum 781 — F05 `SPAWN-ROUTE-AND-EDGE-MAP` CLOSED: CL-42, CL-43, CL-47, CL-56, CL-143 and CL-310 folded as `L71 CR-SPAWN-ROUTE-AND-EDGE-MAP` (session prod-2f, handed by Hussain through amos-assistant under addendum 773) — **how a strategy was born is now a closed, versioned ROUTE the spawn door reads and every record carries as a field; F20's regime weight values ride on the birth record; the ruled mechanism table covers 22 of 22 spawned families under the key the judge reads; the permission refuses an unlisted family instead of raising; and the three senses of "mechanism" are stated once.** The gate's first run found nine families nobody had ruled under the judge's key — logged as CL-310 through the door, ruled by Hussain within the day (addendum 779) and built as mech-v4 in the same fold (2026-10-17)
 
 **The assignment** (Hussain via amos-assistant, 2026-10-17, verbatim in its first line: *"BUILD ASSIGNMENT from Hussain via amos-assistant — take cluster F05-SPAWN-ROUTE-AND-EDGE-MAP (5 rows: CL-42, CL-43, CL-47, CL-56, CL-143) and finish it, under addendum 773"*), with the rulings already given: CL-143 (addendum 759), CL-42 (addendum 533 R4), CL-43 conditional and not asked, CL-47 and CL-56 engineering's. Built by `FIX_DRILL.md`. Research note `research/R-F05-spawn-route-and-edge-map.md` (§0 pre-registration, the R4 route, differential, classification, pre-mortem, graded research with one source arguing the other way, reconciliation and the Agreement line, break-test checklist, measurements, leftovers).
