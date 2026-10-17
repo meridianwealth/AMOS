@@ -169,3 +169,18 @@ Received 2026-10-16: prod-8a F70 (addendum 770, b1aa9a2/4fefcef) — CLUSTER CLO
 Received 2026-10-16: prod-7a completeness (addendum 771, 110bc40) — research DONE. Raised: gate-or-record (rec R-CC-1 record now, gate later only on kinds a record cannot repair). Provisional R-CC-1 in force. New faults CL-298 (F88, wire recorder + bases), CL-299 (F89 seasonality window, eng).
 
 Received 2026-10-16: prod-c5 F12 (D) act (addendum 772, 81d65f1) — three schedules registered (SPY 8.68 / EURUSD 5.40 / XAUUSD 10.48 bps rt), arms re-run on 5 instruments. Raised: CL-45/51 (A) vs (B) — rec (B) pooled, cost-conditional; CL-51 merge line 0.95 (3.5% pairs, 9% members, no cell collapses). Provisionals R-F12-1..3 (the three schedules; alt (iv) leave gold to the login). New faults CL-300 (fx USD 2 min as add), CL-301 (metal class by suffix).
+
+Ruled 2026-10-17: session accountability (addendum 773, 2ee24d6) — a handed build is finished by its session; assignments ledger + handoff_check verifier (session-closable) + HC.governance.assignments + scoreboard; assigned to prod-18. Open assignments today: F10/CL-284 -> prod-07 (13:20). Pending Hussain: hand out F47 (CL-279), F05 (CL-143), F14/CL-182 (CL-72).
+Assignment 2026-10-17: F91-SESSION-ACCOUNTABILITY (CL-305, K17) -> adaptive-apex-oneclick-prod-18, handed by amos-assistant (addendum 773). Not F21: F21 grades one row BUILT claim; this owns a CLUSTER hand-off; F21 held by prod-49.
+
+Ratified 2026-10-17: R-F21-1 ("recommendation taken", addendum 775); L11 first clause met; F21 (prod-49) finishes the recording clause.
+Assignment 2026-10-17: F05-SPAWN-ROUTE-AND-EDGE-MAP (CL-42/43/47/56/143) -> prod-2f, handed by amos-assistant at Hussains word ("okay. cl 143").
+Assignment 2026-10-17: F47-HELD-BOOK-SERIES-KEY (CL-279) -> prod-e0, handed at Hussains word ("cl 279").
+Assignment 2026-10-17: F35-SITTING-RULING-ROUTE (CL-307 logged by prod-f7: a ledger ruling does not clear the blocker list) -> prod-f7, handed by amos-assistant at Hussains word ("address this now with no escaping").
+
+Received 2026-10-17: prod-07 F10/CL-284 (addendum 774, ce143ca/f3b3137; vault a17a698) — BUILT. No rulings, no provisionals. Measured cost of the ruling: 44 of 50 liquid names now charge the 11.02 constant (~2x-3x over vs ~4.3 bps lit.), conservative; closes with CL-286. CL-306 (gate I9 vacuous clean subset) logged into F10 by this build — prod-07 told to finish it under 773.
+
+Ruled 2026-10-17: CL-310 ("accepted", addendum 779) mech-v4 — prod-2f builds it in F05.
+Assignment 2026-10-17: F07-HUNT-ALLOCATOR-LEARNER (CL-24/48/53/82; R-CL48-1 build order) -> prod-8a, handed at Hussains word ("cl 48").
+
+Confirmed 2026-10-17: CL-48 links 2 and 4 ("confirm", addendum 780). Link 3 pends D7 §3.2 (769).
