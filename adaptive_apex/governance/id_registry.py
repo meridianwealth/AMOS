@@ -1649,6 +1649,18 @@ CL_DISPOSITION: dict = {
     # F10, the check repair of its own gate (2026-10-17, prod-07, onto L67):
     # the clean kappa subset has one owner and I9 cannot pass on no bound.
     "306": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    # F05 SPAWN-ROUTE-AND-EDGE-MAP (2026-10-17, session prod-2f, addendum 781):
+    # how a strategy was born is a closed, versioned ROUTE the spawn door
+    # reads (`research/creation_route.py`) and every record carries as a
+    # field; F20's regime weight values ride on the birth record; mech-v3
+    # and mech-v4 cover every spawned family under the judge's key; the three
+    # senses of "mechanism" are stated once (`spawn.ORIGINS`, glossary §21).
+    "42": "CR-SPAWN-ROUTE-AND-EDGE-MAP",
+    "43": "CR-SPAWN-ROUTE-AND-EDGE-MAP",
+    "47": "CR-SPAWN-ROUTE-AND-EDGE-MAP",
+    "56": "CR-SPAWN-ROUTE-AND-EDGE-MAP",
+    "143": "CR-SPAWN-ROUTE-AND-EDGE-MAP",
+    "310": "CR-SPAWN-ROUTE-AND-EDGE-MAP",
     # F10, the collector's lifecycle (2026-10-17, prod-07, onto L67): the kappa
     # collector is the standing loop `kappa_collector`; the bound is dated.
     "311": "CR-COST-KNOWLEDGE-AND-BOUNDS",
