@@ -782,6 +782,12 @@ FAULT_CLASS: Dict[str, str] = {
     # the route's record and HEAD disagree on what is current; plant: a blob
     # striking a recorded line
     "CL-309": "K05",
+    # two owners of the mechanism key: the ruled table by effect name, the
+    # judge by the rule's family (F05 follow-up, 2026-10-17)
+    "CL-310": "K16",
+    # two owners of 'reached': the import closure and a word in prose; a
+    # docstring flips a wiring grade (found by F05's suite, 2026-10-17)
+    "CL-312": "K05",
     # a ruled build with no row and no cluster: ruled, not built, and nothing
     # records that it is owed
     "CL-313": "K09",

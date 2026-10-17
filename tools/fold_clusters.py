@@ -182,7 +182,7 @@ CLUSTERS = (
                   "`edge_map` arrives as the constant `\"flat\"`, and "
                   "\"mechanism\" means two different things across the estate "
                   "with the glossary defining neither",
-        rows=("42", "43", "47", "56", "143"),
+        rows=("42", "43", "47", "56", "143", "310"),
         files=("adaptive_apex/research/spawn.py",
                "adaptive_apex/research/family_mechanism.py",
                "adaptive_apex/governance/hypothesis_registry.py"),
@@ -435,7 +435,7 @@ CLUSTERS = (
                   "nothing, the cost-sensitivity pool check cannot tell its "
                   "own writes from the loop's, and the checker reads "
                   "architecture-to-code gaps and never the reverse",
-        rows=("20", "84", "88", "90", "91", "92", "163", "170"),
+        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312"),
         files=("adaptive_apex/health/monitors.py",
                "adaptive_apex/health/plant_weekly.py",
                "adaptive_apex/health/spec_requirements.py",
