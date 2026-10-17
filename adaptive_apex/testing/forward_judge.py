@@ -619,7 +619,11 @@ def run_cycle(repo, *, on: str,
     lessons, closed = _lessons_by_strategy(
         _jsonl(repo / "data" / "forward" / "lessons.jsonl"),
         _jsonl(repo / "data" / "forward" / "lesson_resolutions.jsonl"))
-    t1_rows = _jsonl(repo / "data" / "tester" / "t1_state.jsonl")
+    # CL-244, addendum 717 ruling 3: a strategy whose decisions a release
+    # changed has its window restarted — its path starts at the restart;
+    # every other path carries on (`adaptive_apex/testing/window_restart.py`).
+    from adaptive_apex.testing.window_restart import windowed as _windowed
+    t1_rows = _windowed(repo, _jsonl(repo / "data" / "tester" / "t1_state.jsonl"))
     existing = _jsonl(events_path)
     seen = {e["event_id"] for e in existing}
     states = fold_stages(existing)

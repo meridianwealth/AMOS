@@ -121,6 +121,56 @@ def gate(live: Path, release_root: Path, *, python: str, run_tests: bool) -> dic
             "new_failures": new, "suite": suite}
 
 
+# ------------------------------------------------------------ the replay (ruling 3)
+def run_replay(root: Path, *, python: str, on: dt.date, out: Path) -> dict:
+    """`scripts/replay_decisions.py` run INSIDE `root` (the current or the
+    candidate release), so each side replays with its own code on the same
+    cached bars. Returns the file's content, or {"error": ...}."""
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8")
+    r = subprocess.run([python, str(root / "scripts" / "replay_decisions.py"), "--as-of", on.isoformat(),
+                        "--out", str(out)], cwd=str(root), capture_output=True, text=True, env=env,
+                       encoding="utf-8", errors="replace")
+    if r.returncode != 0 or not out.exists():
+        return {"error": f"exit {r.returncode}: {(r.stdout + r.stderr)[-400:]}"}
+    with open(out, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def replay_against_current(live: Path, candidate: Path, *, python: str, on: dt.date, run: bool = True) -> dict:
+    """Ruling 3's reading for a candidate: which strategies' decisions the
+    candidate changes against the CURRENT release, over the last REPLAY_BARS
+    bars. No current release (the first) or an older release without the
+    replay script: NONE, and every window carries on with the release id on
+    its rows."""
+    from adaptive_apex.testing import window_restart as WR
+    state = LR.release_state(live)
+    cur_id = state.get("current")
+    if not run:
+        return {"status": "UNRUN", "note": "--no-replay"}
+    if not cur_id:
+        return {"status": "NONE", "note": "first release: no current release to replay against",
+                "changed": {}, "unchanged": [], "unmeasured": []}
+    cur = LR.releases_dir(live) / cur_id
+    if not (cur / "scripts" / "replay_decisions.py").exists():
+        return {"status": "NONE", "note": f"current release {cur_id} predates the replay script",
+                "changed": {}, "unchanged": [], "unmeasured": []}
+    import tempfile
+    tmp = Path(tempfile.mkdtemp(prefix="amos-replay-"))
+    a = run_replay(cur, python=python, on=on, out=tmp / "current.json")
+    b = run_replay(candidate, python=python, on=on, out=tmp / "candidate.json")
+    if "error" in a or "error" in b:
+        return {"status": "FAILED", "current": a.get("error"), "candidate": b.get("error"),
+                "changed": {}, "unchanged": [], "unmeasured": []}
+    diff = WR.diff_replays(a.get("legs", {}), b.get("legs", {}))
+    changed = WR.strategies_to_restart(diff)
+    return {"status": "RUN", "against": cur_id, "as_of": on.isoformat(), "bars": a.get("bars"),
+            "changed": changed,
+            "unchanged": sorted({k.split("|", 1)[0] for k, v in diff.items() if v["status"] == "UNCHANGED"}
+                                - set(changed)),
+            "unmeasured": sorted({k.split("|", 1)[0] for k, v in diff.items() if v["status"] == "UNMEASURED"}),
+            "legs": diff}
+
+
 # ------------------------------------------------------------ commands
 def cmd_build(a) -> int:
     live = _live()
@@ -133,7 +183,12 @@ def cmd_build(a) -> int:
     st = R.export(live, full, dest, on=on)
     print(f"  exported {st['files']} files; {st['tree_check']}; junctions {list(st['junctions'])}")
     g = gate(live, dest, python=a.python, run_tests=not a.no_suite)
+    g["replay"] = replay_against_current(live, dest, python=a.python, on=on,
+                                         run=not getattr(a, "no_replay", False))
     R.update_stamp(dest, gate=g)
+    rp = g["replay"]
+    print(f"  replay: {rp['status']} — changed {sorted(rp.get('changed', {}))} / "
+          f"unchanged {len(rp.get('unchanged', []))} / unmeasured {len(rp.get('unmeasured', []))}")
     if g["status"] == "UNRUN":
         print(f"  gate: UNRUN ({g['note']})")
     else:
@@ -279,6 +334,19 @@ def cmd_adopt(a) -> int:
     state = R.adopt(live, rel, on=on, by=a.by, why=(a.why or "") + (" [INTERIM: gate %s]" % g if g != "PASS" else ""))
     print(f"CURRENT: {state['current']} (previous {state['previous']}); "
           f"state {live / LR.STATE_REL}; link {LR.releases_dir(live) / LR.CURRENT_LINK}")
+    # ruling 3: a strategy whose decisions this release changes has its
+    # window restarted from today; every other window carries on
+    from adaptive_apex.testing import window_restart as WR
+    rp = (st.get("gate") or {}).get("replay") or {}
+    changed = rp.get("changed") or {}
+    for sid, reading in sorted(changed.items()):
+        row = WR.restart(live, sid, on=on.isoformat(), release=st["release_id"],
+                         reason=f"replay against {rp.get('against')}: {reading.get('bars_differing')} of "
+                                f"{reading.get('bars_compared')} bars differ (leg {reading.get('leg')})",
+                         replay=reading)
+        print(f"  window RESTARTED: {sid} from {row['from_date']} ({row['reason']})")
+    print(f"  windows carrying on: {len(rp.get('unchanged', []))}; unmeasured: {rp.get('unmeasured', [])}; "
+          f"replay status {rp.get('status', 'NONE')}")
     print("the manager inside the release replaces the loops at its next `ensure`; every other root stands down")
     return 0
 
@@ -307,6 +375,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build"); b.add_argument("--commit", default="HEAD"); b.add_argument("--on")
     b.add_argument("--no-suite", action="store_true"); b.add_argument("--inventory", action="store_true")
+    b.add_argument("--no-replay", action="store_true")
     b.add_argument("--budget", type=float, default=180.0); b.add_argument("--python", default=sys.executable)
     b.set_defaults(fn=cmd_build)
     v = sub.add_parser("verify"); v.add_argument("release"); v.set_defaults(fn=cmd_verify)

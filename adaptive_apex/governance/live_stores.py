@@ -188,6 +188,22 @@ AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
         "`scripts/run_prospecting.py`); read merged under the hand file by the creation "
         "loop, the tester's holds, the counterfactual and the monitors "
         "(`prospecting/universe_files.py` load_universe) — re-derived each tick")),
+    # CL-244, addendum 717 rulings 3 and 4 (2026-10-17). The window-restart
+    # ledger is the record a strategy's forward window STANDS ON (every path
+    # reader drops rows before its newest restart): evidence, append-only,
+    # snapshotted. The probe runs ledger is the weekly probe's own record (a
+    # validate-only run each week; a live run only when armed): evidence. The
+    # arm file is a CONTROL a person writes, like the kill switch: K.
+    "data/tester/window_restarts.jsonl": (E, (
+        "appended by `testing/window_restart.py` restart (from `governance/release.py` adopt "
+        "when the replay shows a strategy's decisions changed); read by every forward-path "
+        "reader through `window_restart.apply` — the record the evaluation window stands on")),
+    "data/tester/probe_runs.jsonl": (E, (
+        "appended by `scripts/weekly_probe.py` once a week per cycle (validate-only, or live when "
+        "armed); the probe's own record, read by nothing that decides")),
+    "data/governance/probe_authorisation.json": (K, (
+        "written by a person's act on Hussain's word only; read by `scripts/weekly_probe.py` before "
+        "any live send — absent or unarmed, the probe is validate-only")),
     "data/prospecting/instrument_universe_discovered.yaml": (S, (
         "written whole by `prospecting/catalogue_discovery.py` write_discovered from the "
         "vendor catalogues each night (through `scripts/run_prospecting.py`); read merged "

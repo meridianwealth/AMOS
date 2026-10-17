@@ -116,6 +116,8 @@ data/governance/assignments/
 /data/daemon/ghost_kills.jsonl
 /data/daemon/kappa_collector.pid.json
 /data/daemon/launch_code/kappa_collector-2a06e001337716d4.patch
+/data/daemon/launch_code/probe_weekly-7e314d8325a07aa1.patch
+/data/daemon/probe_weekly.pid.json
 /data/daemon/regime.pid.json
 /data/daemon/tester.pid.json
 /data/daemon/venue_fees.pid.json
@@ -251,6 +253,8 @@ data/governance/assignments/
 /data/tester/loop_run_c8.log
 /data/tester/probe.log
 /data/tester/probe2.log
+/data/tester/probe_runs.jsonl
+/data/tester/probe_weekly_run.log
 /data/tester/proxy_fidelity.jsonl
 /data/tester/registry.jsonl
 /data/tester/settled_parks.jsonl
@@ -260,6 +264,7 @@ data/governance/assignments/
 /data/tester/t1_state.jsonl
 /data/tester/t2_status.json
 /data/tester/telemetry.jsonl
+/data/tester/window_restarts.jsonl
 /data/trials/holdout_reservations.jsonl
 /data/trials/kc4_pool.jsonl
 # <<< CL-167 live stores (F58)

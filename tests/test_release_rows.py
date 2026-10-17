@@ -98,6 +98,7 @@ def test_every_loop_script_names_the_stamp():
         "cross_asset": ["scripts/cross_asset_loop.py"],
         "fill_capture": ["adaptive_apex/connectors/fill_capture.py"],
         "kappa_collector": ["scripts/measure_kraken_kappa.py"],
+        "probe_weekly": ["scripts/weekly_probe.py"],
     }
     missing = [n for n in loops if n not in via]
     assert not missing, f"loops with no declared record writer here: {missing}"

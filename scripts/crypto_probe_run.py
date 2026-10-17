@@ -42,7 +42,10 @@ OUT = REPO / "data" / "tester"
 
 def _env() -> dict:
     env = {}
-    for line in (REPO / ".env").read_text(encoding="utf-8").splitlines():
+    # CL-244 (addendum 717/783): the LIVE tree's `.env` — a frozen release
+    # beside the repo carries none; `secret_env` resolves it through the stamp
+    from adaptive_apex import secret_env as _SE
+    for line in _SE.env_file_path(REPO).read_text(encoding="utf-8").splitlines():
         if "=" in line and not line.strip().startswith("#"):
             k, v = line.split("=", 1)
             env[k.strip()] = v.strip()

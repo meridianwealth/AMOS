@@ -169,6 +169,15 @@ LOOPS = {
                          "--minutes", "30", "--pairs", "BTC-USD=XXBTZUSD",
                          "ETH-USD=XETHZUSD", "SOL-USD=SOLUSD"],
                         "data/health/kraken_kappa_run.log"),
+    # CL-244 / addendum 717 ruling 4 (2026-10-17): the weekly GBP 10 probe.
+    # Every cycle runs the ratified probe sequence's preflight and a
+    # validate-only order and records a row with the release id; a LIVE round
+    # trip goes out ONLY when `data/governance/probe_authorisation.json` is
+    # armed by a person on Hussain's word (a venue order is a HALT class; no
+    # session writes that file on its own). 604800 s is the ruled cadence.
+    "probe_weekly": (["scripts/weekly_probe.py", "--on", LAUNCH_DATE,
+                      "--continuous", "--interval-seconds", "604800"],
+                     "data/tester/probe_weekly_run.log"),
 }
 
 
@@ -561,7 +570,7 @@ def _cim_python() -> list:
             ["powershell", "-NoProfile", "-Command",
              "Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" "
              "| Where-Object { $_.CommandLine -match "
-             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py|capture_venue_telemetry\\.py|measure_kraken_kappa\\.py' } "
+             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py|capture_venue_telemetry\\.py|measure_kraken_kappa\\.py|weekly_probe\\.py' } "
              "| ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }"],
             capture_output=True, text=True, timeout=15)
     except Exception:

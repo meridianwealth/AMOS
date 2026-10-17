@@ -166,9 +166,11 @@ def main() -> None:
         # AGGREGATE is the equal-weight mean of leg equities (a priori),
         # scored beside them so a dead leg cannot hide in the average.
         r = leg_results[-1][1]
-        eq_rows = [json.loads(l) for l in
-                   STATE.read_text(encoding="utf-8").splitlines()
-                   if l.strip()]
+        # CL-244, addendum 717 ruling 3: the window starts at its newest restart
+        from adaptive_apex.testing.window_restart import windowed as _windowed
+        eq_rows = _windowed(REPO, [json.loads(l) for l in
+                                   STATE.read_text(encoding="utf-8").splitlines()
+                                   if l.strip()])
         leg_keys = {k for k, _ in leg_results}
         # `L12 CR-FORWARD-EXPOSURE` (2026-10-07, fault CL-08). This fed EVERY
         # state row — a snapshot per loop cycle, ~46 a data day — to

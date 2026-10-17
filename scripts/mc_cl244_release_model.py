@@ -29,6 +29,11 @@ read RED and a healthy twin that must stay GREEN:
                and a tree with no release do not.
                Plants `fingerprint-restart` (restart on any byte change — the
                tree's rule applied to a release) and `no-stand-down`.
+  W  WINDOW    ruling 3: over seeded strategies whose two replays agree,
+               differ on one bar, or could not be replayed on one side, the
+               reading restarts EXACTLY the changed strategies' windows, from
+               the restart date, and leaves every other path whole.
+               Plants `restart-all` and `restart-none`.
 
 PROVENANCE (R1): every world is drawn from `random.Random(seed)`; the fixed
 seeds are 7 and 11 and the fresh seed is the run day's digits. No clock is
@@ -61,7 +66,10 @@ from adaptive_apex.governance import live_root as LR        # noqa: E402
 from adaptive_apex.governance import path_inventory as PI   # noqa: E402
 from adaptive_apex.governance import release as R           # noqa: E402
 
-ARTIFACT = os.path.join("artifacts", "mc_cl244_release_model_2026-10-17", "result.json")
+#: The record of the first form (E, T, N, M) is `mc_cl244_release_model_2026-10-17`;
+#: W (ruling 3) was added the same day and its run is its own dated record (CL-205:
+#: a record is never overwritten).
+ARTIFACT = os.path.join("artifacts", "mc_cl244_release_model_2026-10-17_w", "result.json")
 RUN_DAY = "2026-10-17"
 ON = dt.date(2026, 10, 17)
 
@@ -71,18 +79,21 @@ R24 = {
             "--plant no-manifest: verify reads only the stamp; T reads RED",
             "--plant resolve-containment: the inventory classifies on realpath, so junction writes escape the release; N reads RED",
             "--plant fingerprint-restart: a release restarts a loop on any byte change (the tree's rule); M reads RED",
-            "--plant no-stand-down: a root that is not the current release still acts; M reads RED"],
+            "--plant no-stand-down: a root that is not the current release still acts; M reads RED",
+            "--plant restart-all: every strategy's window restarts at a release whatever the replay says; W reads RED",
+            "--plant restart-none: no window ever restarts, a changed decision included; W reads RED"],
     "green": ["E: the real exporter on every seeded repository",
               "T: the restored bytes verify and adopt again",
               "N: loops writing only through the junction hold the condition",
-              "M: the real rule and the real stand-down on every drawn world"],
+              "M: the real rule and the real stand-down on every drawn world",
+              "W: the replay's reading restarts exactly the changed strategies' windows, from the restart date, and leaves every other path whole"],
     "same_path": "each plant swaps one component on the path its invariant reads; the twin runs the same path healthy",
     "seeds": {"fixed": [7, 11], "fresh": "the run day's digits (20261017)"},
 }
 PLANTS = ("copy-working-tree", "archive-crlf", "no-manifest", "resolve-containment",
-          "fingerprint-restart", "no-stand-down")
+          "fingerprint-restart", "no-stand-down", "restart-all", "restart-none")
 NL = chr(10)
-WORLDS_PER_SEED = {"E": 4, "T": 4, "N": 3, "M": 60}
+WORLDS_PER_SEED = {"E": 4, "T": 4, "N": 3, "M": 60, "W": 40}
 
 
 def _put(path: pathlib.Path, data) -> None:
@@ -391,18 +402,75 @@ def run_manager(seed: int, plant, base: pathlib.Path) -> dict:
     return {"holds": not fails, "fails": fails[:6], "worlds": worlds + 5}
 
 
+# ------------------------------------------------------------ W (ruling 3)
+def run_window(seed: int, plant, base: pathlib.Path) -> dict:
+    """Seeded strategies with seeded replays on both sides: the changed ones
+    restart, the unchanged carry on, the unmeasured are never restarted; and
+    `apply` starts a restarted window at its date and leaves every other path
+    whole. Plants swap the restart rule for "all" or "none"."""
+    from adaptive_apex.testing import window_restart as WR
+    rng = random.Random(seed)
+    rule = WR.strategies_to_restart
+    if plant == "restart-all":
+        def rule(diff):                                            # noqa: E306
+            return {k.split("|", 1)[0]: dict(v, leg=k) for k, v in diff.items()}
+    elif plant == "restart-none":
+        def rule(diff):                                            # noqa: E306
+            return {}
+    fails, worlds = [], 0
+    for w in range(WORLDS_PER_SEED["W"]):
+        n = rng.randrange(2, 8)
+        dates = [f"2026-10-{d:02d}" for d in range(1, 31)]
+        cur, cand, truth = {}, {}, {}
+        for i in range(n):
+            sid = f"S-{seed}-{w}-{i}"
+            kind = rng.choice(["changed", "unchanged", "unchanged", "unmeasured"])
+            sig = [rng.randrange(2) for _ in dates]
+            cur[sid + "|X"] = {"dates": dates, "signals": sig}
+            if kind == "changed":
+                flipped = list(sig)
+                j = rng.randrange(len(dates))
+                flipped[j] = 1 - flipped[j]
+                cand[sid + "|X"] = {"dates": dates, "signals": flipped}
+            elif kind == "unchanged":
+                cand[sid + "|X"] = {"dates": dates, "signals": list(sig)}
+            else:
+                cand[sid + "|X"] = {"error": "BLOCKED"}
+            truth[sid] = kind
+        diff = WR.diff_replays(cur, cand)
+        got = set(rule(diff))
+        want = {s for s, k in truth.items() if k == "changed"}
+        worlds += 1
+        if got != want:
+            fails.append(("restart set", sorted(got), "expected", sorted(want)))
+            continue
+        # the window: rows before the restart date drop for restarted strategies only
+        rows = [{"strategy_id": s, "last_date": d, "equity": 1.0} for s in truth for d in dates[::5]]
+        starts = {s: "2026-10-16" for s in got}
+        out = WR.apply(rows, starts)
+        for s, k in truth.items():
+            mine = [r["last_date"] for r in out if r["strategy_id"] == s]
+            if s in got and (not mine or min(mine) < "2026-10-16"):
+                fails.append(("restarted window kept old rows", s, mine[:3]))
+            if s not in got and len(mine) != len(dates[::5]):
+                fails.append(("untouched window lost rows", s, len(mine)))
+    return {"holds": not fails, "fails": fails[:6], "worlds": worlds}
+
+
 # ------------------------------------------------------------ run
 def run(plant=None) -> dict:
     seeds = [7, 11, int(RUN_DAY.replace("-", ""))]
     base = pathlib.Path(tempfile.mkdtemp(prefix="mc_cl244_"))
     out = {"E": {"holds": True, "fails": [], "worlds": 0}, "T": {"holds": True, "fails": [], "worlds": 0},
-           "N": {"holds": True, "fails": [], "worlds": 0}, "M": {"holds": True, "fails": [], "worlds": 0}}
+           "N": {"holds": True, "fails": [], "worlds": 0}, "M": {"holds": True, "fails": [], "worlds": 0},
+           "W": {"holds": True, "fails": [], "worlds": 0}}
     try:
         for s in seeds:
             et = run_export_and_tamper(s, plant, base)
             n = run_inventory(s, plant, base)
             m = run_manager(s, plant, base)
-            for k, v in (("E", et["E"]), ("T", et["T"]), ("N", n), ("M", m)):
+            wv = run_window(s, plant, base)
+            for k, v in (("E", et["E"]), ("T", et["T"]), ("N", n), ("M", m), ("W", wv)):
                 out[k]["holds"] = out[k]["holds"] and v["holds"]
                 out[k]["fails"] += v["fails"]
                 out[k]["worlds"] += v["worlds"]
@@ -411,7 +479,7 @@ def run(plant=None) -> dict:
     for k in out:
         out[k]["fails"] = out[k]["fails"][:6]
     out["plant"] = plant
-    out["verdict"] = "GREEN" if all(out[k]["holds"] for k in ("E", "T", "N", "M")) else "RED"
+    out["verdict"] = "GREEN" if all(out[k]["holds"] for k in ("E", "T", "N", "M", "W")) else "RED"
     return out
 
 
@@ -434,7 +502,7 @@ def main(argv=None) -> int:
         for p in PLANTS:
             r = run(p)
             report["plants"][p] = {"verdict": r["verdict"],
-                                   "red_on": sorted(k for k in ("E", "T", "N", "M") if not r[k]["holds"])}
+                                   "red_on": sorted(k for k in ("E", "T", "N", "M", "W") if not r[k]["holds"])}
         report["plants_run"] = len(report["plants"])
         report["plants_red"] = sum(v["verdict"] == "RED" for v in report["plants"].values())
     digest = hashlib.sha1(json.dumps(base, sort_keys=True, default=str).encode()).hexdigest()[:12]

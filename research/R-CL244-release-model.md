@@ -211,13 +211,64 @@ builds; its conclusion is not taken because this estate has no such gate today (
 addendum 717), nine sessions commit intermediates to one branch, and §39 asks for a manifest. The honest
 reading: once the release gate is routinely green, the cadence can shorten; the mechanism does not care.
 
-## 6. The replay and the evaluation window — ruling 3
+## 6. The replay and the evaluation window — ruling 3 (built 2026-10-17, addendum 789)
 
-*(§6)*
+**What a decision is.** The paper engine steps `t0_parity._rule_signals(family, params, series)` — date → position
+signal, the same registered family rules the spec was judged with — and the fills, costs and equity follow the
+signal. A replay of decisions is therefore a replay of signals: `scripts/replay_decisions.py` loads every paper
+strategy in `data/tester/registry.jsonl` (15 legs today), takes each leg's series through the paper runner's own
+access door (`series_spec` + `get_daily` for daily legs, `resolve_access` otherwise), and writes the last
+`REPLAY_BARS` signals per leg with the code identity that produced them. On this tree: 15 of 15 legs replayed in
+under a second, 30 bars each (2026-09-04 → 2026-10-16), all cached.
 
-## 7. The weekly probe — ruling 4
+**REPLAY_BARS = 30, derived, not chosen:** `evidence_sizing.MIN_FORWARD_OBS` is the ruled floor of forward
+observations a window is judged on, so a decision change inside the last thirty bars is one the next judgement
+would feel; an older one sits in a judged past. Pinned by `tests/test_window_restart.py`.
 
-*(§7)*
+**The reading** (`window_restart.diff_replays`): per leg, CHANGED when any signal differs on a bar both sides
+replayed, UNCHANGED when none does, UNMEASURED when either side could not replay the leg (a blocked series, a
+missing script) — and an UNMEASURED leg is NEVER restarted on a guess, nor counted as unchanged; it is listed.
+`strategies_to_restart` lifts a leg's CHANGED to its strategy. `tools/release.py build` runs the replay INSIDE the
+current release and INSIDE the candidate on the same day's cached bars and stores the reading on the candidate's
+stamp (`gate.replay`); a first release, or a current release older than the replay script, reads NONE and every
+window carries on. `tools/release.py adopt` then appends one row per CHANGED strategy to
+`data/tester/window_restarts.jsonl` (class E) — the strategy, the date, the release, the replay's figures — and
+refuses a restart whose replay shows no differing bar (`WindowRestartMisuse`): a window is never restarted on a
+word.
+
+**The window.** Every forward-path reader — the forward judge (`forward_judge.run_cycle`), the T2 gate
+(`scripts/t2_live_run.py`), the proxy-fidelity reader and the paper runner's running score — now loads the T1
+state rows through `window_restart.windowed`: a restarted strategy's path starts at its newest restart date (by
+the row's own `last_date`, legs following their strategy by the `S|leg` prefix convention, a longer id never
+mistaken for a prefix), every other path is untouched, and no row is ever deleted — the old path stays in the
+state file as history. Rows written under a release carry its id (addendum 788), which is what ruling 3's
+"recorded on its rows" means for a window that carries on.
+
+**Break test** (gate invariant W, 120 seeded worlds): the reading restarts exactly the changed strategies, the
+unchanged carry on, the unmeasured are never restarted, and `apply` starts a restarted window at its date while
+every other path keeps every row; plants `restart-all` and `restart-none` RED.
+
+**Limits.** The replay compares signals, not fills: a cost or fill-model change is a registry act with its own
+record (addendum 677) and does not restart a window by this route. Both sides replay TODAY's cached bars — a
+vendor restatement between two builds is F29's reader's business, not this one's. A leg whose series the vendor
+cannot serve today reads UNMEASURED on both sides and is named in the stamp.
+
+## 7. The weekly probe — ruling 4 (built 2026-10-17, addendum 789; the live send waits on an ARM)
+
+`scripts/weekly_probe.py` is a standing loop (`probe_weekly`, every 604,800 s — the ruled cadence). Every cycle
+runs the ratified probe sequence's PREFLIGHT and a VALIDATE-ONLY order (`scripts/crypto_probe_run.py` without
+`--live`: kill switch enabled, authority sign-off covers spot crypto, balance, a validate-only AddOrder) and
+records one row in `data/tester/probe_runs.jsonl` with the release id the code ran under. A LIVE GBP 10 round
+trip is sent ONLY when `data/governance/probe_authorisation.json` (class K, a control) reads `armed: true` with a
+person, a date and `max_gbp` exactly 10 — more is refused as above ruling 4's size, less as below the probe's —
+and, where the arm names a `release_prefix`, only from a release that matches (never from the working tree). The
+script never writes the arm file; no session writes it except on Hussain's word through amos-assistant: **a venue
+order is a HALT class, and arming the probe is his act** (§9, R-CL244-9 as a RULING, not a provisional). Unarmed
+the row reads UNARMED; armed wrongly, REFUSED and nothing sent; a failed validate-only run never reaches the live
+send. `tests/test_weekly_probe.py` proves each, with a fake runner that records every argv.
+
+The record conflict 717 asked to settle first is settled in §1 (2026-09-03 is true; the venue's own fills agree;
+a second pair of fills exists beside it, unattributed — the probe build's first live cycle will read them).
 
 ## 8. Simulation and the break test — `scripts/mc_cl244_release_model.py`
 
@@ -293,6 +344,22 @@ PRESENTATION) once its break test is on record (§8); none is RATIFIED by this n
   previous release's stamp; a NEW failure reads FAIL; the first release's baseline is itself; `--no-suite` reads
   UNRUN and such a release adopts only with `--interim`, said out loud. The "each changed module's simulation
   gate" clause of ruling 1 is NOT built in this act (§10) and is owed.
+
+- **R-CL244-8 — the replay's reading** (§6): thirty bars (`MIN_FORWARD_OBS`, derived); CHANGED on any differing
+  signal in a bar both sides replayed; UNMEASURED never restarts and never reads as unchanged; the restart date is
+  the adoption day. Break-tested (gate W). Undo: `window_restart.REPLAY_BARS`, `diff_replays`.
+
+**RULINGS for Hussain (not provisionals — HALT classes):**
+- **R-CL244-9 — ARM the weekly probe.** The loop runs validate-only until `data/governance/probe_authorisation.json`
+  carries `{"armed": true, "by": "Hussain", "on": "<date>", "max_gbp": 10, "release_prefix": "r"}`, written by a
+  session on his word. Ruling 4 authorised the weekly GBP 10 round trip; what it left to "the probe build and its
+  own review" is the sending — this is that review's ask. Recommendation: arm it only once the loops run from an
+  adopted release (`release_prefix: "r"` enforces that), so the first live probe exercises the release model's
+  path and nothing else.
+- **R-CL244-10 — GO for the cutover** (addendum 783: after the before/after): `tools/release.py adopt <id> --by
+  <session>` then the scheduled task "AMOS Loop Manager" re-pointed at `C:\dev\AdaptiveApex\releases\current\
+  scripts\daemon_manager.py ensure`; the release's first `ensure` replaces the ten loops; the tree's manager
+  stands down. The before is §2; the after is the release's `status` and its first deploy decisions.
 
 Everything above is engineering under a ruling already given; nothing here places an order, moves money, changes
 a scenario or a threshold, or touches the scheduled task.

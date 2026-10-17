@@ -350,6 +350,9 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
         state_rows = [json.loads(l) for l in
                       state_path.read_text(encoding="utf-8").splitlines()
                       if l.strip()]
+    # CL-244, addendum 717 ruling 3: the window starts at its newest restart
+    from adaptive_apex.testing.window_restart import windowed as _windowed
+    state_rows = _windowed(REPO, state_rows)
     path = bar_path(state_rows, sid)
     eq = [e for _, e in path]
     rets = [b / a - 1 for a, b in zip(eq, eq[1:]) if a > 0]

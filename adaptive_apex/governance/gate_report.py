@@ -1109,6 +1109,14 @@ NON_RECORD_SITES = {
         'os.replace(tmp, root / STAMP)':
             "the same temp copy landed onto the release's stamp under <releases>/<id>; not under artifacts/",
     },
+    # The decision replay (CL-244, ruling 3) writes ONE file: the replay a
+    # caller named with --out — `tools/release.py build` names a temp folder
+    # and keeps the reading on the release's stamp; no record under
+    # artifacts/ is written. Read before declaring.
+    'scripts/replay_decisions.py': {
+        'p.write_text(json.dumps(r, indent=1, sort_keys=True), encoding="utf-8")':
+            "the replay file at the caller's --out (a temp folder under tools/release.py build, a tmp path in tests); the reading travels on the release stamp, never under artifacts/",
+    },
     # The path inventory's one write is each loop's stdout/stderr LOG in the
     # caller's out_dir: data/health/release_inventory/ (class L) under
     # tools/release.py, or a test's tmp path; the inventory's summary record

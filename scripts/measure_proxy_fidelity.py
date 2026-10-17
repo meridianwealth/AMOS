@@ -128,7 +128,9 @@ def measure_registry(fetched_on: str, *, fetch: bool = True,
                        fetched_on=fetched_on)
         if tele is None:
             tele = _jsonl(telemetry)
-        live_rows = [r for r in _jsonl(state)
+        # CL-244, addendum 717 ruling 3: the window starts at its newest restart
+        from adaptive_apex.testing.window_restart import windowed as _windowed
+        live_rows = [r for r in _windowed(REPO, _jsonl(state))
                      if str(r.get("strategy_id", "")).startswith(sid)]
         live_rec = (running_score_record(live_rows, sid) if live_rows
                     else None)
