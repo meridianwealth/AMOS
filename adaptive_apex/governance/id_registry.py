@@ -1521,7 +1521,11 @@ CL_DISPOSITION: dict = {
     "233": "CR-HARNESS-HYGIENE",
     "234": "CR-HARNESS-HYGIENE",
     "236": "CR-HARNESS-HYGIENE",
-    "244": "CR-HARNESS-HYGIENE",
+    # CL-244 REOPENED by Hussain 2026-10-17 for the FULL fix (addendum 783) and
+    # folded the same day onto its own row: the release model (addenda 786-789,
+    # row L73). The narrower deploy-gate fix stays on L48 as the interim it is.
+    # A disposition is re-pointed, never removed (the folded set may only grow).
+    "244": "CR-RELEASE-MODEL",
     "288": "CR-HARNESS-HYGIENE",
     "290": "CR-HARNESS-HYGIENE",
     # CL-289 (F22 third fold, its own act, cf3a9a7): the write fence's bytecode

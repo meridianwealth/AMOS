@@ -1109,6 +1109,14 @@ NON_RECORD_SITES = {
         'os.replace(tmp, root / STAMP)':
             "the same temp copy landed onto the release's stamp under <releases>/<id>; not under artifacts/",
     },
+    # prod-c5's F22 / CL-244 fold apply script (2026-10-17, addendum 790): its
+    # one site writes a temp copy of the VAULT register (or of a HEAD copy
+    # named on the command line) beside its target and durable_replaces it
+    # there; no record under artifacts/ is written. Read before declaring.
+    'tools/fold_pending/F22_cl244_apply_fold.py': {
+        'tmp.write_bytes(nl.join(lines).encode("utf-8"))':
+            "the vault register's temp copy (reg.with_suffix) beside its target under ~/Documents/AMOS-vault or a scratch HEAD copy; no record under artifacts/ is written",
+    },
     # The decision replay (CL-244, ruling 3) writes ONE file: the replay a
     # caller named with --out — `tools/release.py build` names a temp folder
     # and keeps the reading on the release's stamp; no record under
