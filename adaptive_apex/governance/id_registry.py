@@ -1634,6 +1634,11 @@ CL_DISPOSITION: dict = {
     # liquid US spread point is a live one-tick FLOOR under a quote-measured
     # POINT; AMD / CHRW v1 -> v2 is a CORRECTION.
     "281": "CR-US-EQUITY-SPREAD-POINT",
+    # F10 LOOP-COST-INPUT, its last row (2026-10-17, session prod-07, onto
+    # L67): creation's LIQUID_TICK case removed by ruling (addendum 765,
+    # option a-prime) - a quote record where one exists, else the thin rule
+    # regardless of volume.
+    "284": "CR-COST-KNOWLEDGE-AND-BOUNDS",
 }
 
 

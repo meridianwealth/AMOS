@@ -144,13 +144,31 @@ AS_OF = dt.date(2026, 9, 1)
 CONST = 2 * 5.51 / 1e4
 
 
-def test_a_liquid_name_by_volume_is_charged_commission_plus_one_tick(tmp_path):
-    _write_15m(tmp_path / "LIQ_US_15m.csv", _bounce(1, 0.0, 0.002, 3000, 200.0))
+def test_the_liquid_tick_case_is_retired_a_liquid_name_without_a_quote_takes_the_thin_rule(tmp_path):
+    """RETIRES `test_a_liquid_name_by_volume_is_charged_commission_plus_one_tick`
+    (2026-10-17, CL-284, ruled in ledger addendum 765, option a-prime). That
+    test pinned the LIQUID_TICK case: a name with known ADV >= 1M charged
+    commission plus ONE TICK, the registry's own rule for AMD and CHRW. The
+    registry refuted that rule on 2026-10-16 from the account's own delayed
+    regular-hours quotes (AMD 3.65-9.61 bps against a 0.18 bps tick) and a
+    floor published as the point is the permissive direction for every liquid
+    cell the hunt judges. The case is removed, deliberately: a liquid name
+    with a quote record is charged the registry's quote statistic (the next
+    test); one WITHOUT a quote takes the thin rule REGARDLESS of its volume
+    (this test); and nothing reads LIQUID_TICK any more."""
     _write_ohlcv(tmp_path / "LIQ_US_ohlcv.csv", 5_000_000)
+    # an identified bounce on a liquid name: THIN_ROLL, volume notwithstanding
+    _write_15m(tmp_path / "LIQ_US_15m.csv", _bounce(2, 60.0, 0.001, 3000, 30.0))
     d = cl.derive_us_equity("LIQ.US", as_of=AS_OF, equity_rt=CONST,
-                            cache_dir=str(tmp_path))
-    assert d.case == "LIQUID_TICK" and d.round_trip == d.floor
-    assert d.spread_bps == pytest.approx(0.01 / d.share_price * 1e4)
+                            cache_dir=str(tmp_path), quote_ledger=os.devnull)
+    assert d.case == "THIN_ROLL" and d.adv_shares >= cl.LIQUID_ADV_SHARES
+    assert d.round_trip > d.floor and "regardless of volume" in d.basis
+    # no identified bounce on a liquid name: the fallback, never the tick
+    _write_15m(tmp_path / "LIQ_US_15m.csv", _bounce(1, 0.0, 0.002, 3000, 200.0))
+    d = cl.derive_us_equity("LIQ.US", as_of=AS_OF, equity_rt=CONST,
+                            cache_dir=str(tmp_path), quote_ledger=os.devnull)
+    assert d.case == "FLOOR_OR_CONSTANT" and d.round_trip == pytest.approx(max(d.floor, CONST))
+    assert "LIQUID_TICK" not in d.case
 
 
 def test_a_thin_name_is_charged_the_UPPER_bound_of_an_identified_roll(tmp_path):
@@ -222,6 +240,135 @@ def test_kind_interim_derives_a_us_equity_instead_of_the_constant(tmp_path, monk
 def test_the_creation_loop_opts_in_to_the_derivation():
     src = (REPO / "scripts" / "loop_background.py").read_text(encoding="utf-8")
     assert src.count("derive_us=True") >= 2
+
+
+# ── CL-284 (ruled, addendum 765): the quote case ─────────────────────────────
+
+import json as _json
+
+FIXTURE = REPO / "tests" / "fixtures" / "ibkr_quote_spreads_us_2026-09-30.jsonl"
+
+
+def _quote_ledger(path, symbol, run_on, *, source="AMD.US", spread_bps=None,
+                  keep_series=None):
+    """The committed 2026-09-30 record's rows for `source`, re-labelled as a
+    planted name on a planted day; `spread_bps` overwrites every two-sided
+    sample's width (the stamps, grades and sidedness are the record's own)."""
+    rows = [_json.loads(l) for l in FIXTURE.read_text(encoding="utf-8").splitlines() if l.strip()]
+    with open(path, "w", encoding="utf-8") as fh:
+        for r in rows:
+            if r.get("symbol") != source:
+                continue
+            r2 = dict(r, symbol=symbol, run_on=run_on)
+            series = [dict(x) for x in r2.get("series", [])]
+            if spread_bps is not None:
+                for x in series:
+                    if x.get("two_sided") and x.get("spread_bps") is not None:
+                        x["spread_bps"] = spread_bps
+            if keep_series is not None:
+                series = series[:keep_series]
+            r2["series"] = series
+            fh.write(_json.dumps(r2) + "\n")
+    return str(path)
+
+
+def test_a_name_with_a_quote_record_is_charged_the_registry_statistic_with_the_tick_floor(tmp_path):
+    """Rule (i) of addendum 765: commission + the registry's quote statistic
+    (p90, R-F81-2's method) with the live tick floor beneath it. The planted
+    record is AMD's own 2026-09-30 rows, so the statistic must come back as
+    the registry's v2 figure, 9.14 bps on n = 17, and the round trip must be
+    the registry's own builder at that point."""
+    from adaptive_apex.execution.cost_registry import US_EQUITY_QUOTE_STATISTIC
+    _write_15m(tmp_path / "QTD_US_15m.csv", _bounce(1, 0.0, 0.002, 3000, 200.0))
+    _write_ohlcv(tmp_path / "QTD_US_ohlcv.csv", 5_000_000)
+    led = _quote_ledger(tmp_path / "quotes.jsonl", "QTD.US", "2026-08-28")
+    d = cl.derive_us_equity("QTD.US", as_of=AS_OF, equity_rt=CONST,
+                            cache_dir=str(tmp_path), quote_ledger=led)
+    assert d.case == f"QUOTE_{US_EQUITY_QUOTE_STATISTIC.upper()}" == "QUOTE_P90"
+    assert d.spread_bps == pytest.approx(9.14) and d.quote_n == 17
+    want = cl._us_tiered_round_trip_bps("QTD.US", AS_OF, cl.CREATION_NOTIONAL_USD,
+                                        d.share_price, 9.14, cl.us_tick_usd(d.share_price))
+    assert d.round_trip * 1e4 == pytest.approx(want) and d.round_trip >= d.floor
+    assert "R-F81-2" in d.basis and "R-F81-1" in d.basis and "pooled over" in d.basis
+
+
+def test_the_live_tick_floor_binds_under_a_quote_narrower_than_one_tick(tmp_path):
+    """R-F81-1 beneath the quote: at USD 10 a share one tick is 10 bps, so a
+    record whose quotes read 0.5 bps is charged the tick — by the registry's
+    own `spread_floor_tick_usd`, not by a second max() here."""
+    _write_15m(tmp_path / "CHP_US_15m.csv", _bounce(1, 0.0, 0.002, 3000, 10.0))
+    led = _quote_ledger(tmp_path / "quotes.jsonl", "CHP.US", "2026-08-28", spread_bps=0.5)
+    d = cl.derive_us_equity("CHP.US", as_of=AS_OF, equity_rt=CONST,
+                            cache_dir=str(tmp_path), quote_ledger=led)
+    assert d.case == "QUOTE_P90" and d.spread_bps == pytest.approx(0.5)
+    tick_bps = cl.us_tick_usd(d.share_price) / d.share_price * 1e4
+    at_tick = cl._us_tiered_round_trip_bps("CHP.US", AS_OF, cl.CREATION_NOTIONAL_USD,
+                                           d.share_price, tick_bps)
+    assert d.round_trip * 1e4 == pytest.approx(at_tick) and tick_bps > 0.5
+
+
+def test_a_quote_run_dated_on_or_after_the_cells_day_is_not_read(tmp_path):
+    """Causal, the derivation's own window form `[as_of - 365 d, as_of)`."""
+    _write_15m(tmp_path / "FUT_US_15m.csv", _bounce(1, 0.0, 0.002, 3000, 200.0))
+    led = _quote_ledger(tmp_path / "quotes.jsonl", "FUT.US", AS_OF.isoformat())
+    d = cl.derive_us_equity("FUT.US", as_of=AS_OF, equity_rt=CONST,
+                            cache_dir=str(tmp_path), quote_ledger=led)
+    assert d.case == "FLOOR_OR_CONSTANT" and d.quote_n is None
+    assert cl.quote_record("FUT.US", AS_OF, led) is None
+    led2 = _quote_ledger(tmp_path / "quotes2.jsonl", "FUT.US",
+                         (AS_OF - dt.timedelta(days=1)).isoformat())
+    assert cl.quote_record("FUT.US", AS_OF, led2).n == 17
+
+
+def test_fewer_than_the_minimum_counted_samples_reads_no_record(tmp_path):
+    """MIN_QUOTE_SAMPLES is the smallest sample the registry registered on
+    (CHRW v2, n = 5); below it the record is ABSENT and the thin rule applies
+    - never a statistic of four points."""
+    _write_15m(tmp_path / "FEW_US_15m.csv", _bounce(2, 60.0, 0.001, 3000, 30.0))
+    led = _quote_ledger(tmp_path / "quotes.jsonl", "FEW.US", "2026-08-28",
+                        source="CHRW.US", keep_series=4)
+    assert cl.MIN_QUOTE_SAMPLES == 5
+    assert cl.quote_record("FEW.US", AS_OF, led) is None
+    d = cl.derive_us_equity("FEW.US", as_of=AS_OF, equity_rt=CONST,
+                            cache_dir=str(tmp_path), quote_ledger=led)
+    assert d.case == "THIN_ROLL"
+    full = _quote_ledger(tmp_path / "quotes5.jsonl", "FEW.US", "2026-08-28", source="CHRW.US")
+    assert cl.quote_record("FEW.US", AS_OF, full).n == 5
+
+
+def test_delayed_and_realtime_grades_pool_by_the_conservative_order_statistic(tmp_path):
+    """No realtime US sample lands on this account today (CL-286); the
+    branch is exercised here so the day it does, the pooled p90 can only
+    rise, never fall, against either grade alone."""
+    led = _quote_ledger(tmp_path / "quotes.jsonl", "MIX.US", "2026-08-28")
+    rows = [_json.loads(l) for l in open(led, encoding="utf-8") if l.strip()]
+    wide = []
+    for r in rows:
+        # a REALTIME stamp is not shifted, so the 13:31 UTC pre-open run would
+        # read 09:31 ET and count; the planted realtime copy keeps only the
+        # samples of the three regular-hours windows (14:26-15:14 UTC)
+        r2 = dict(r, series=[dict(x, md_grade="R", spread_bps=(x["spread_bps"] * 3 if x.get("spread_bps") else None))
+                             for x in r["series"] if str(x.get("stamp", ""))[11:13] >= "14"])
+        wide.append(r2)
+    with open(led, "a", encoding="utf-8") as fh:
+        for r in wide:
+            fh.write(_json.dumps(r) + "\n")
+    q = cl.quote_record("MIX.US", AS_OF, led)
+    assert q.grade == "mixed" and q.n == 34
+    # the reader rounds each statistic to 2 dp AFTER folding (9.1366 x 3 = 27.41)
+    assert q.p90_bps == pytest.approx(9.14 * 3, abs=0.02) and q.min_bps == pytest.approx(3.65)
+    assert "conservative order statistic" in q.basis
+
+
+def test_the_f10_gate_runs_the_two_cl284_plants_and_records_the_before_after():
+    src = (REPO / "scripts" / "mc_f10_cost_knowledge_and_bounds.py").read_text(encoding="utf-8")
+    for needle in ('"quote-ignored"', '"future-quote"', "I10_liquid_tick_retired",
+                   "liquid_before_after", "REGISTERED_US_V2"):
+        assert needle in src, needle
+    live = [l for l in src.splitlines() if '"LIQUID_TICK"' in l and not l.lstrip().startswith("#")]
+    # the case LITERAL survives only in the invariant that asserts its ABSENCE
+    assert live and all('d.case == "LIQUID_TICK"' in l for l in live), live
+    assert 'REGISTERED_US = (("AMD.US", "FLOOR_OR_CONSTANT", None)' in src
 
 # ── CL-223 ───────────────────────────────────────────────────────────────────
 

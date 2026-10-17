@@ -740,16 +740,30 @@ def quote_rth_summary(records: Iterable[dict], *, symbol: str, run_on: str,
     in `tz_name` and kept only if it falls inside `session`. Determinism: a pure
     function of the rows; no clock is read.
     """
-    from datetime import datetime, timedelta, timezone
-    from zoneinfo import ZoneInfo
     if grade not in ("D", "R"):
         raise QuoteRecordMisuse(f"grade must be 'D' or 'R', got {grade!r}")
+    kept, out_session, one_sided = _rth_samples(
+        records, symbol=symbol, keep_run=lambda r: r == run_on, grade=grade,
+        delay_minutes=delay_minutes, tz_name=tz_name, session=session)
+    return _fold_summary(kept, out_session, one_sided, symbol=symbol,
+                         run_on=run_on, grade=grade, delay_minutes=delay_minutes,
+                         tz_name=tz_name, session=session)
+
+
+def _rth_samples(records: Iterable[dict], *, symbol: str, keep_run, grade: str,
+                 delay_minutes: int, tz_name: str, session: tuple
+                 ) -> Tuple[List[Tuple[str, float]], int, int]:
+    """The regular-session two-sided samples of `grade` for `symbol`, from the
+    rows whose `run_on` `keep_run` accepts — the one fold `quote_rth_summary`
+    and `quote_rth_window_summary` share, so neither can drift from the other."""
+    from datetime import datetime, timedelta, timezone
+    from zoneinfo import ZoneInfo
     tz = ZoneInfo(tz_name)
     shift = timedelta(minutes=delay_minutes if grade == "D" else 0)
     kept: List[Tuple[str, float]] = []
     out_session = one_sided = 0
     for r in records:
-        if r.get("symbol") != symbol or r.get("run_on") != run_on:
+        if r.get("symbol") != symbol or not keep_run(r.get("run_on")):
             continue
         for s in r.get("series") or ():
             if str(s.get("md_grade") or "") != grade:
@@ -765,6 +779,12 @@ def quote_rth_summary(records: Iterable[dict], *, symbol: str, run_on: str,
                 out_session += 1
                 continue
             kept.append((et.strftime("%H:%M"), float(s["spread_bps"])))
+    return kept, out_session, one_sided
+
+
+def _fold_summary(kept, out_session: int, one_sided: int, *, symbol: str,
+                  run_on: str, grade: str, delay_minutes: int, tz_name: str,
+                  session: tuple, runs_note: str = "") -> QuoteSpreadSummary:
     xs = sorted(v for _, v in kept)
     windows = tuple(sorted({hm[:4] + "0" for hm, _ in kept}))
     grade_name = {"D": "delayed", "R": "realtime"}[grade]
@@ -783,7 +803,48 @@ def quote_rth_summary(records: Iterable[dict], *, symbol: str, run_on: str,
                f"only inside {session[0][0]:02d}:{session[0][1]:02d}-"
                f"{session[1][0]:02d}:{session[1][1]:02d} {tz_name}; two-sided "
                f"only; nearest-rank percentiles; {out_session} outside the "
-               f"session and {one_sided} one-sided samples excluded"))
+               f"session and {one_sided} one-sided samples excluded"
+               + runs_note))
+
+
+def quote_rth_window_summary(records: Iterable[dict], *, symbol: str,
+                             start: str, end: str, grade: str = "D",
+                             delay_minutes: int = IBKR_US_DELAY_MINUTES,
+                             tz_name: str = US_MARKET_TZ,
+                             session: tuple = US_REGULAR_SESSION
+                             ) -> QuoteSpreadSummary:
+    """`quote_rth_summary` POOLED over every run day in `[start, end)` — the
+    same session rule, grade and percentile convention, one sample population.
+
+    Built for creation's cost input (CL-284, ruled in ledger addendum 765): an
+    unregistered name is charged the registry's quote statistic where its
+    quote record exists, and the record may hold several run days by the time
+    a cell reads it. Pooling the days is the only choice that keeps the
+    one-day case (the registry's own v2 read of 2026-09-30) an exact special
+    case and lets a wider between-day dispersion raise the p90 rather than
+    hide behind the newest day. The half-open window is the derivation's own
+    form (`cell_cost.DERIVE_WINDOW_DAYS`: `[as_of - 365 d, as_of)`), so a run
+    dated on or after the cell's day is never read. `run_on` on the result
+    names the span and the number of runs pooled; a window with no run leaves
+    n = 0 and every statistic None — the caller reads that as NO RECORD,
+    never as zero.
+    """
+    if grade not in ("D", "R"):
+        raise QuoteRecordMisuse(f"grade must be 'D' or 'R', got {grade!r}")
+    if not (start < end):
+        raise QuoteRecordMisuse(f"window must satisfy start < end, got {start!r} >= {end!r}")
+    rows = list(records)
+    days = sorted({str(r.get("run_on")) for r in rows
+                   if r.get("symbol") == symbol and start <= str(r.get("run_on")) < end})
+    kept, out_session, one_sided = _rth_samples(
+        rows, symbol=symbol, keep_run=lambda r: start <= str(r) < end, grade=grade,
+        delay_minutes=delay_minutes, tz_name=tz_name, session=session)
+    span = (f"{days[0]}..{days[-1]} ({len(days)} run day"
+            f"{'s' if len(days) != 1 else ''})" if days else f"none in [{start}, {end})")
+    return _fold_summary(kept, out_session, one_sided, symbol=symbol, run_on=span,
+                         grade=grade, delay_minutes=delay_minutes, tz_name=tz_name,
+                         session=session,
+                         runs_note=f"; pooled over run days {span}")
 
 
 def quote_rth_summary_from_jsonl(path: str, **kw) -> QuoteSpreadSummary:

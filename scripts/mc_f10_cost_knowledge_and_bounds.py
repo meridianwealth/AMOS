@@ -16,10 +16,16 @@ I3 CALLERS_PASS_KNOWLEDGE every `price_window(` call in `scripts/` passes a
                           RED).
 I4 NO_UNSTRUCK_CONTRADICTION  `cost_registry.py` states "true of its own
                           period" only inside a struck span (CL-229).
-I5 EQUITY_CALIBRATED      on the four registered US names, at the registry's
-                          own window, the derivation assigns the registry's own
-                          case and reproduces AMD / CHRW / ATEYY within 0.01
-                          bps (CL-224).
+I5 EQUITY_CALIBRATED      on the four registered US names the derivation
+                          assigns the registry's own case: at the registry's
+                          v1 window (2026-09-22, no quote known yet) it
+                          reproduces ATEYY within 0.01 bps and lands AMD and
+                          CHRW on the fallback; at v2's effective date
+                          (2026-10-16) it reads the quote record and
+                          reproduces AMD 9.14 and CHRW 16.11 bps and the
+                          registry's ALL-IN round trip within 1e-6 bps
+                          (CL-224, amended by CL-284 — addendum 765).
+                          ~~AMD 0.16 / CHRW 0.65 one tick~~ struck 2026-10-17.
 I6 FLOOR_IS_A_BOUND       on every US name the estate caches, the charge is at
                           or above the floor, and on the registered names the
                           floor is at or below the registry's own all-in.
@@ -31,6 +37,15 @@ I9 KAPPA_DECISION         the live kappa store's clean-subset lower 95% bound
                           is computed, and the charge rule R-CL216-3 stands on
                           it: P2 (charge the walk) needs a floor >= 0.5, the
                           break world it failed; below that the touch stays.
+I10 LIQUID_TICK_RETIRED   (CL-284, added 2026-10-17) on every cached US name
+                          NO derivation reads LIQUID_TICK; every name the old
+                          liquid branch would have taken (known ADV >= 1M) is
+                          charged at or above its floor by QUOTE_<STAT>,
+                          THIN_ROLL or FLOOR_OR_CONSTANT, and the before
+                          (the floor the old case charged) / after charge is
+                          recorded per name; the quote record is CAUSAL (a run
+                          dated on or after the cell's day is never read) and
+                          below MIN_QUOTE_SAMPLES counted samples reads ABSENT.
 
 THE EQUITY MONTE CARLO, AND ITS RULE, FIXED BEFORE IT WAS RUN
 ============================================================
@@ -76,8 +91,10 @@ R24 = {
     "red": ["--plant-known-by-ignored: price_window drops known_by -> I1",
             "--plant-floor-dropped: the derivation charges the constant below the floor -> I6",
             "--plant-case-collapsed: every US name charged the constant -> I5",
-            "--plant-kappa-vs-mid: the estimator measures against the mid, not the touch -> I8"],
-    "green": ["the as-built code over the same caches, store and worlds: 9 of 9 invariants hold"],
+            "--plant-kappa-vs-mid: the estimator measures against the mid, not the touch -> I8",
+            "--plant-quote-ignored: the derivation never reads the quote record -> I5 (v2 half), I10",
+            "--plant-future-quote: a quote run dated on the cell's day is counted -> I10"],
+    "green": ["the as-built code over the same caches, store and worlds: 10 of 10 invariants hold"],
     "same_path": "each plant wraps the SAME functions the healthy run calls, on the same inputs",
     "seeds": {"fixed": [20261016, 7, 11], "fresh": "--seed <the run day>"},
 }
@@ -93,17 +110,44 @@ SIGMAS = (0.001, 0.003, 0.008)
 NS = (600, 2500, 6500)
 REPS = 40
 CONSTANT_RT = 2 * 5.51 / 1e4
-ARTIFACT = os.path.join("artifacts", "f10_cost_knowledge_and_bounds_2026-10-16",
+#: ~~f10_cost_knowledge_and_bounds_2026-10-16~~ — that record stands as the
+#: fold's own (addendum 753) and is never overwritten; the CL-284 re-run
+#: (addendum 765's build) is its own dated record.
+ARTIFACT = os.path.join("artifacts", "f10_cost_knowledge_and_bounds_2026-10-17",
                         "result.json")
-PLANTS = ("known-by-ignored", "floor-dropped", "case-collapsed", "kappa-vs-mid")
-REGISTERED_US = (("AMD.US", "LIQUID_TICK", 0.16), ("CHRW.US", "LIQUID_TICK", 0.65),
+PLANTS = ("known-by-ignored", "floor-dropped", "case-collapsed", "kappa-vs-mid",
+          "quote-ignored", "future-quote")
+#: The quote record every derivation in this gate reads: the COMMITTED
+#: 2026-09-30 slice of the account's own ledger, so the record is a pure
+#: function of tracked bytes (the live E-class ledger holds the same rows).
+QUOTE_FIXTURE = os.path.join(REPO, "tests", "fixtures",
+                             "ibkr_quote_spreads_us_2026-09-30.jsonl")
+cl.QUOTE_LEDGER = QUOTE_FIXTURE
+#: (symbol, case, spread) at the registry's v1 window, 2026-09-22 — no quote
+#: is known yet, so the two liquid names land on the fallback (Roll is
+#: unidentified on both: a sub-bps bounce is below its resolution).
+#: ~~("AMD.US", "LIQUID_TICK", 0.16), ("CHRW.US", "LIQUID_TICK", 0.65)~~ struck
+#: 2026-10-17 by CL-284 (addendum 765): the one-tick case is removed.
+REGISTERED_US = (("AMD.US", "FLOOR_OR_CONSTANT", None), ("CHRW.US", "FLOOR_OR_CONSTANT", None),
                  ("ATEYY.US", "THIN_ROLL", 56.00), ("AIQUY.US", "FLOOR_OR_CONSTANT", None))
+#: (symbol, case, spread) at v2's effective date: the quote record is read
+#: and the registry's own figures come back, exactly.
+REGISTERED_US_V2 = (("AMD.US", "QUOTE_P90", 9.14), ("CHRW.US", "QUOTE_P90", 16.11))
 
 
 @contextlib.contextmanager
 def planted(name):
-    saved = (bc.price_window, cl.derive_us_equity, ke.kappa_for_run)
+    saved = (bc.price_window, cl.derive_us_equity, ke.kappa_for_run, cl.quote_record)
     try:
+        if name == "quote-ignored":
+            cl.quote_record = lambda *a, **k: None
+        elif name == "future-quote":
+            orig_q = saved[3]
+            def q(held, day, quote_ledger=None, **kw):
+                # the record read with its window closed one day LATER: a run
+                # dated on the cell's day is counted
+                return orig_q(held, day + timedelta(days=1), quote_ledger, **kw)
+            cl.quote_record = q
         if name == "known-by-ignored":
             orig = saved[0]
             def pw(**kw):
@@ -143,7 +187,7 @@ def planted(name):
             ke.kappa_for_run = k
         yield
     finally:
-        bc.price_window, cl.derive_us_equity, ke.kappa_for_run = saved
+        bc.price_window, cl.derive_us_equity, ke.kappa_for_run, cl.quote_record = saved
 
 
 # ───────────────────────────────────────────────────────────── CL-222 / CL-229
@@ -248,8 +292,76 @@ def inv_calibration():
         hit = d is not None and d.case == case and (
             spread is None or abs(d.spread_bps - spread) <= 0.01)
         ok &= hit
-        out.append(f"{sym} {got}{'' if hit else ' MISS want ' + case + str(spread)}")
+        out.append(f"{sym}@v1 {got}{'' if hit else ' MISS want ' + case + str(spread)}")
+    v2_day = cr.US_EQUITY_QUOTE_EFFECTIVE
+    for sym, case, spread in REGISTERED_US_V2:
+        d = cl.derive_us_equity(sym, as_of=v2_day, equity_rt=CONSTANT_RT)
+        got = (d.case, round(d.spread_bps, 2) if d and d.spread_bps is not None else None)
+        hit = d is not None and d.case == case and abs(d.spread_bps - spread) <= 0.01
+        if hit:
+            allin = sum(reg.resolve(instrument_id=sym, venue_id="ibkr",
+                                    account_class="retail_spot", side=s,
+                                    size_usd=cl.CREATION_NOTIONAL_USD,
+                                    as_of_timestamp=v2_day, share_price_usd=d.share_price
+                                    ).total_bps for s in ("BUY", "SELL_TO_CLOSE"))
+            hit = abs(d.round_trip * 1e4 - allin) <= 1e-6
+            got = got + (round(d.round_trip * 1e4, 4), round(allin, 4))
+        ok &= hit
+        out.append(f"{sym}@v2 {got}{'' if hit else ' MISS want ' + case + str(spread)}")
     return ok, "; ".join(out)
+
+
+def inv_liquid_retired(cache):
+    """I10 (CL-284). The before/after table is cached so the record carries
+    it once; the causal and minimum-sample halves use planted ledgers."""
+    import tempfile
+    table, bad_case, below = [], [], []
+    for p in sorted(glob.glob(os.path.join(REPO, "data", "cache", "*_US_15m.csv"))):
+        sym = os.path.basename(p)[:-len("_15m.csv")].replace("_", ".")
+        d = cl.derive_us_equity(sym, as_of=AS_OF, equity_rt=CONSTANT_RT)
+        if d is None:
+            continue
+        if d.case == "LIQUID_TICK" or d.case not in (
+                f"QUOTE_{cr.US_EQUITY_QUOTE_STATISTIC.upper()}", "THIN_ROLL",
+                "FLOOR_OR_CONSTANT"):
+            bad_case.append((sym, d.case))
+        if d.adv_shares is not None and d.adv_shares >= cl.LIQUID_ADV_SHARES:
+            if d.round_trip < d.floor - 1e-12:
+                below.append(sym)
+            table.append({"symbol": sym, "adv_shares": d.adv_shares,
+                          "before_liquid_tick_bps": round(d.floor * 1e4, 3),
+                          "after_bps": round(d.round_trip * 1e4, 3), "after_case": d.case,
+                          "quote_n": d.quote_n})
+    cache.setdefault("liquid_before_after", table)
+    # causal: a ledger whose only run is dated ON the cell's day is not read;
+    # one dated the day before, with MIN_QUOTE_SAMPLES samples, is
+    rows = [json.loads(l) for l in open(QUOTE_FIXTURE, encoding="utf-8") if l.strip()]
+    amd = [r for r in rows if r.get("symbol") == "AMD.US"]
+    def ledger(run_on, keep_series=None):
+        f = tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False, encoding="utf-8")
+        for r in amd:
+            r2 = dict(r, run_on=run_on, symbol="PLANT.US")
+            if keep_series is not None:
+                r2["series"] = r2.get("series", [])[:keep_series]
+            f.write(json.dumps(r2) + "\n")
+        f.close()
+        return f.name
+    same_day = cl.quote_record("PLANT.US", AS_OF, ledger(AS_OF.isoformat()))
+    day_before = cl.quote_record("PLANT.US", AS_OF, ledger((AS_OF - timedelta(days=1)).isoformat()))
+    few = cl.quote_record("PLANT.US", AS_OF,
+                          ledger((AS_OF - timedelta(days=1)).isoformat(), keep_series=1))
+    causal = same_day is None and day_before is not None and day_before.n == 17
+    min_n = few is None
+    ok = not bad_case and not below and len(table) > 0 and causal and min_n
+    moved = sum(1 for t in table if abs(t["after_bps"] - t["before_liquid_tick_bps"]) > 1e-9)
+    cases = {}
+    for t in table:
+        cases[t["after_case"]] = cases.get(t["after_case"], 0) + 1
+    return ok, (f"{len(table)} cached US names with ADV >= 1M (the old liquid branch): "
+                f"{moved} charged differently now, cases {cases}; LIQUID_TICK or unknown case on "
+                f"{bad_case[:5]}; below floor on {below[:5]}; causal {causal} "
+                f"(same-day run read: {same_day is not None}; day-before n = "
+                f"{day_before.n if day_before else None}); min-sample refusal {min_n}")
 
 
 def inv_floor():
@@ -435,7 +547,9 @@ def run(plant, seeds, cache):
                "I4_no_unstruck_contradiction": inv_strike(),
                "I5_equity_calibrated": inv_calibration(),
                "I6_floor_is_a_bound": inv_floor(),
-               "I8_kappa_recovered": inv_kappa_recovered(seeds[0])}
+               "I8_kappa_recovered": inv_kappa_recovered(seeds[0]),
+               "I10_liquid_tick_retired": inv_liquid_retired(
+                   cache if plant is None else {})}
     mc = cache.setdefault("mc", equity_mc(seeds))
     res["I7_equity_rule_mc"] = (mc["decision"] == "ADOPT",
                                 f"thin permissive {mc['thin_permissive_rule']} vs constant "
@@ -476,7 +590,9 @@ def main():
               "seeds": list(seeds),
               "invariants": {k: {"holds": ok, "what": w} for k, (ok, w) in sorted(res.items())},
               "equity_mc": {k: v for k, v in mc.items() if k != "worlds"},
-              "equity_worlds": mc["worlds"], "kappa_live": live, "plants": plants}
+              "equity_worlds": mc["worlds"], "kappa_live": live, "plants": plants,
+              "liquid_before_after": cache.get("liquid_before_after", []),
+              "quote_record": os.path.relpath(QUOTE_FIXTURE, REPO).replace(os.sep, "/")}
     text = json.dumps(record, indent=1, sort_keys=True, default=str)
     digest = hashlib.sha1(text.encode()).hexdigest()[:12]
     for k, (ok, w) in sorted(res.items()):

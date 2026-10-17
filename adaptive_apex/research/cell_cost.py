@@ -410,7 +410,27 @@ CACHE_DIR = os.path.join("data", "cache")
 #: The registry's OWN liquid/thin split for US names (the US-equity block in
 #: `execution/cost_registry.py`: "THIN / OTC names (ADR on OTC, median ADV
 #: under 1M shares) Roll-15m is the point"). Read here, never re-decided.
+#: Since CL-284 (ruled, ledger addendum 765) it selects NO case: a liquid
+#: name without a quote record takes the thin rule regardless of volume.
+#: Kept because the derivation still REPORTS the split on its basis.
 LIQUID_ADV_SHARES = 1_000_000.0
+
+#: The account's own quote record — `scripts/ibkr_quote_spread.py`'s ledger
+#: (an E-class live store, read only here). Where it holds regular-session
+#: two-sided samples for the held name inside the derivation window, the
+#: name is charged the registry's quote statistic (CL-284, addendum 765:
+#: "commission plus the registry's statistic for it, with the live tick
+#: floor beneath it"). Overridable for a planted world; the committed
+#: fixture `tests/fixtures/ibkr_quote_spreads_us_2026-09-30.jsonl` is the
+#: 2026-09-30 slice of this file.
+QUOTE_LEDGER = os.path.join("data", "health", "ibkr_quote_spreads.jsonl")
+
+#: Fewer pooled regular-session samples than this and the quote record is
+#: read as ABSENT (the thin rule applies). CHOSEN A PRIORI as the smallest
+#: sample the registry itself has registered on (CHRW.US v2: n=5, one window
+#: of 2026-09-30, `cost_registry.US_EQUITY_QUOTE_SPREADS_V2`); a smaller
+#: record cannot be told from a single stale snapshot.
+MIN_QUOTE_SAMPLES = 5
 
 #: The window a derived spread is read over: the twelve months ending on the
 #: cell's day — the registry's own derivation window length (2025-09-22 to
@@ -492,25 +512,31 @@ class EquityDerivation:
     """One unregistered US equity's interim, with every input it stood on."""
     round_trip: float               # fraction, all-in at the notional
     floor: float                    # fraction: commission + fees + one tick
-    case: str                       # LIQUID_TICK | THIN_ROLL | FLOOR_OR_CONSTANT
+    case: str                       # QUOTE_<STAT> | THIN_ROLL | FLOOR_OR_CONSTANT
     basis: str
     held: str                       # the instrument whose price and fees apply
     share_price: float
     spread_bps: Optional[float]
     adv_shares: Optional[float]
+    quote_n: Optional[int] = None   # pooled RTH samples the QUOTE case stood on
 
 
 @lru_cache(maxsize=8192)
 def _us_tiered_round_trip_bps(held: str, day: date, notional_usd: float,
-                              share_price: float, spread_bps: float) -> float:
+                              share_price: float, spread_bps: float,
+                              floor_tick_usd: float = 0.0) -> float:
     """Both legs through the registry's OWN US-equity builder on a scratch
     registry — the same arithmetic the four registered names resolve by, so
-    no fee is re-typed here (R-002)."""
+    no fee is re-typed here (R-002). `floor_tick_usd` > 0 hands the schedule
+    the registry's own LIVE tick floor (`CostSchedule.spread_floor_tick_usd`,
+    R-F81-1): the point charged is max(spread_bps, one tick at the lookup
+    price), priced by the registry and never re-derived here."""
     import dataclasses
     from adaptive_apex.execution.cost_registry import (
         CostRegistry, us_equity_ibkr_tiered,
     )
-    s = us_equity_ibkr_tiered(held, float(spread_bps), 0.0)
+    s = us_equity_ibkr_tiered(held, float(spread_bps), 0.0,
+                              spread_floor_tick_usd=float(floor_tick_usd))
     s = dataclasses.replace(s, effective_from=day, recorded_at=day)
     reg = CostRegistry()
     reg.register(s)
@@ -524,39 +550,119 @@ def _us_tiered_round_trip_bps(held: str, day: date, notional_usd: float,
     return tot
 
 
+def quote_record(held: str, day: date, quote_ledger: Optional[str] = None,
+                 *, min_samples: int = MIN_QUOTE_SAMPLES):
+    """The held name's pooled regular-session quote summary over the
+    derivation window `[day - DERIVE_WINDOW_DAYS, day)`, or None where the
+    ledger is absent, holds no run for the name in the window, or holds
+    fewer than `min_samples` counted samples. Delayed samples are read (the
+    account has no US realtime entitlement, CL-286) by the same reader the
+    registry's v2 rows stand on; realtime samples, if any ever land, are
+    pooled with them. Nothing dated on or after `day` is read."""
+    from datetime import timedelta
+    from adaptive_apex.execution.spread_estimate import quote_rth_window_summary
+    path = quote_ledger or QUOTE_LEDGER
+    if not os.path.exists(path):
+        return None
+    rows = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(r, dict) and r.get("symbol") == held:
+                rows.append(r)
+    if not rows:
+        return None
+    lo = (day - timedelta(days=DERIVE_WINDOW_DAYS)).isoformat()
+    hi = day.isoformat()
+    counted = [q for q in (quote_rth_window_summary(rows, symbol=held, start=lo,
+                                                    end=hi, grade=g)
+                           for g in ("D", "R")) if q.n > 0]
+    if not counted:
+        return None
+    q = counted[0] if len(counted) == 1 else _merge_quote_summaries(counted)
+    if q.n < min_samples:
+        return None
+    return q
+
+
+def _merge_quote_summaries(qs):
+    """Pool the delayed and realtime summaries of ONE name over ONE window.
+    The summaries carry order statistics, not samples, so the merge takes
+    the CONSERVATIVE statistic of each (the larger p90 / max / median, the
+    smaller min) and sums the counts — stated on the basis. No realtime
+    sample lands on this account today (CL-286), so this branch is
+    exercised by its test, never yet by data."""
+    import dataclasses
+    base = max(qs, key=lambda q: q.n)
+    return dataclasses.replace(
+        base, grade="mixed", n=sum(q.n for q in qs),
+        windows=tuple(sorted(set().union(*(set(q.windows) for q in qs)))),
+        min_bps=min(q.min_bps for q in qs), max_bps=max(q.max_bps for q in qs),
+        median_bps=max(q.median_bps for q in qs), p75_bps=max(q.p75_bps for q in qs),
+        p90_bps=max(q.p90_bps for q in qs),
+        excluded_outside_session=sum(q.excluded_outside_session for q in qs),
+        excluded_one_sided=sum(q.excluded_one_sided for q in qs),
+        basis=base.basis + "; delayed and realtime grades pooled by the "
+        "conservative order statistic of each (the larger p90, the smaller min)")
+
+
 def derive_us_equity(symbol: str, *, as_of, equity_rt: float,
                      trade_via: Optional[str] = None,
                      share_price_usd: Optional[float] = None,
                      notional_usd: float = CREATION_NOTIONAL_USD,
-                     cache_dir: Optional[str] = None) -> Optional[EquityDerivation]:
+                     cache_dir: Optional[str] = None,
+                     quote_ledger: Optional[str] = None) -> Optional[EquityDerivation]:
     """The interim for an UNREGISTERED US equity, derived from its own data by
     the registry's own rule — or None where it is not a US route or no price
     can be read (the caller then keeps the declared constant).
 
-    THE RULE (CL-224; research note `R-F10-COST-KNOWLEDGE-AND-BOUNDS.md` §5):
+    THE RULE (CL-224, R-CL224-1 ratified in addendum 757; AMENDED in its
+    liquid case by CL-284, ruled in addendum 765 — the LIQUID_TICK case is
+    REMOVED; research note `R-F10-COST-KNOWLEDGE-AND-BOUNDS.md` section 5 and section 11):
       * FLOOR, always: IBKR's published tiered commission and venue, SEC and
         FINRA fees at the held instrument's share price, both legs, plus ONE
         TICK of spread — Rule 612 forbids a narrower quote, so no order can
         cost less. This is the bound the constant never had.
-      * LIQUID_TICK where the held instrument's median daily volume over the
-        window is known and >= 1M shares: commission + one tick, the
-        registry's own rule for liquid listed names (AMD, CHRW).
+      * QUOTE_<STAT> where the account's own quote record holds at least
+        `MIN_QUOTE_SAMPLES` regular-session two-sided samples for the held
+        name inside the window (`quote_record`): commission + the registry's
+        quote statistic (`cost_registry.US_EQUITY_QUOTE_STATISTIC`, p90 —
+        R-F81-2's method, the one AMD.US and CHRW.US v2 stand on) with the
+        registry's LIVE one-tick floor beneath it (R-F81-1, applied by the
+        registry's own schedule, never re-derived here). Volume plays no
+        part: the quote is the measurement.
       * THIN_ROLL where Roll (1984) on its own 15-minute closes is
         IDENTIFIED (`spread_estimate.roll_identification`): commission + that
-        spread, the registry's rule for thin names (ATEYY, AIQUY). For a
-        LIQUID name whose volume is unknown this OVER-reads (Jahan-Parvar &
-        Zikes 2023: low-frequency measures are biased UP where the spread is
-        small against volatility) — the conservative direction, stated.
+        spread at its one-sided 99% upper bound, the registry's rule for thin
+        names (ATEYY, AIQUY) — REGARDLESS of known volume (addendum 765). For
+        a LIQUID name this OVER-reads (Jahan-Parvar & Zikes 2023: low-frequency
+        measures are biased UP where the spread is small against volatility)
+        — the conservative direction, stated on the basis.
       * FLOOR_OR_CONSTANT otherwise: the larger of the floor and the old
         declared constant. Above the floor it is still UNMEASURED (R4 (c)),
         but it is no longer unbounded below, and a low-priced name whose
         per-share commission alone exceeds the constant is charged its
         commission.
-    Calibrated on the four registered US names at the registry's own window:
-    the rule assigns all four to the registry's own case and reproduces
-    AMD 0.16, CHRW 0.65 and ATEYY 56.00 bps exactly; AIQUY's registered 14.91
-    is a raw Roll the identification test now refuses, so it lands on
-    FLOOR_OR_CONSTANT — stated, an under-charge against the registry's figure.
+    ~~LIQUID_TICK where the held instrument's median daily volume over the
+    window is known and >= 1M shares: commission + one tick, the registry's
+    own rule for liquid listed names (AMD, CHRW).~~ *(Struck 2026-10-17,
+    CL-284: the registry refuted its own one-tick rule on 2026-10-16 — the
+    account's delayed RTH quotes read AMD 3.65-9.61 bps and CHRW 11.43-16.11
+    against ticks of 0.18 and 0.70 — and a floor published as the point is
+    the permissive direction for every liquid cell the hunt judges.)*
+    Calibrated on the four registered US names: at the registry's own v1
+    window (2026-09-22, no quote known yet) the rule reproduces ATEYY 56.00
+    bps and lands AMD and CHRW on the thin or fallback case; at v2's
+    effective date (2026-10-16) it reproduces AMD 9.14 and CHRW 16.11 bps
+    EXACTLY from the quote record. AIQUY's registered 14.91 is a raw Roll the
+    identification test now refuses, so it lands on FLOOR_OR_CONSTANT —
+    stated, an under-charge against the registry's figure.
     """
     held = us_route(symbol, trade_via)
     if held is None:
@@ -593,13 +699,29 @@ def derive_us_equity(symbol: str, *, as_of, equity_rt: float,
                f"commission and venue/SEC/FINRA fees (the registry's own US "
                f"builder) + one tick {tick_bps:.2f} bps (Rule 612: no narrower "
                "quote exists)")
-    if adv is not None and adv >= LIQUID_ADV_SHARES:
+    adv_note = (f"; ADV {adv:,.0f} shares"
+                + (" (>= 1M, the registry's liquid split - volume selects no "
+                   "case since CL-284, addendum 765)" if adv >= LIQUID_ADV_SHARES
+                   else " (< 1M)")
+                if adv is not None else "; ADV UNKNOWN (no volume in its cache)")
+    q = quote_record(held, day, quote_ledger)
+    if q is not None:
+        from adaptive_apex.execution.cost_registry import US_EQUITY_QUOTE_STATISTIC
+        stat = US_EQUITY_QUOTE_STATISTIC
+        point = float(q.statistic(stat))
+        rt = max(_us_tiered_round_trip_bps(held, day, float(notional_usd), px,
+                                           point, us_tick_usd(px)), floor_bps)
         return EquityDerivation(
-            floor_bps / 1e4, floor_bps / 1e4, "LIQUID_TICK",
-            head + f"LIQUID (median ADV {adv:,.0f} shares >= 1M, the "
-            f"registry's own split): commission + one tick = {floor_bps:.2f} "
-            "bps — the registry's rule for liquid listed names; " + fl_note,
-            held, px, tick_bps, adv)
+            rt / 1e4, floor_bps / 1e4, f"QUOTE_{stat.upper()}",
+            head + f"QUOTE RECORD: the account's own IBKR {q.grade} regular-"
+            f"hours quotes, {q.n} samples pooled over {q.run_on}, min "
+            f"{q.min_bps:.2f} / median {q.median_bps:.2f} / p90 {q.p90_bps:.2f} "
+            f"/ max {q.max_bps:.2f} bps; charged at the registry's statistic "
+            f"{stat} = {point:.2f} bps (R-F81-2's method, the one AMD.US and "
+            f"CHRW.US v2 stand on) with the registry's live one-tick floor "
+            f"{tick_bps:.2f} bps beneath it (R-F81-1): commission + spread = "
+            f"{rt:.2f} bps; CL-284 (addendum 765); " + fl_note + adv_note
+            + "; " + q.basis, held, px, point, adv, q.n)
     if roll is not None:
         rt = max(_us_tiered_round_trip_bps(held, day, float(notional_usd), px,
                                            roll_hi), floor_bps)
@@ -614,9 +736,8 @@ def derive_us_equity(symbol: str, *, as_of, equity_rt: float,
             "direction"
             + ("; the estimator measured its se NOT to cover its dispersion "
                "here, so the 99% is nominal" if se_covers is False else "")
-            + "; " + fl_note
-            + (f"; ADV {adv:,.0f} shares" if adv is not None else
-               "; ADV UNKNOWN (no volume in its cache)"),
+            + "; no quote record for the name in the window (CL-284: the thin "
+            "rule applies regardless of volume); " + fl_note + adv_note,
             held, px, roll, adv)
     old = float(equity_rt) * 1e4
     rt = max(floor_bps, old)
@@ -625,12 +746,11 @@ def derive_us_equity(symbol: str, *, as_of, equity_rt: float,
            f"{MIN_15M_CLOSES})")
     return EquityDerivation(
         rt / 1e4, floor_bps / 1e4, "FLOOR_OR_CONSTANT",
-        head + f"{why} and ADV "
-        + (f"{adv:,.0f} shares (< 1M)" if adv is not None else "UNKNOWN")
+        head + f"{why}, no quote record for the name in the window"
         + f": the larger of the floor and the declared constant "
         f"({old:.2f} bps, ISUS v2's rate on both legs) = {rt:.2f} bps. Above "
         "the floor this is UNMEASURED (R4 (c)); the floor is a true bound; "
-        + fl_note, held, px, None, adv)
+        + fl_note + adv_note, held, px, None, adv)
 
 
 def kind_interim(kind: str, *, symbol: str, as_of, crypto_rt: float,

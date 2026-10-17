@@ -150,3 +150,107 @@ A third first-run reading was a REAL finding about the registry, logged as CL-28
 4. AIQUY now charges less than its registered figure would (11.02 against about 16.5), because its registered Roll is no longer identified. Wherever it is registered, the registry is what creation reads.
 
 **Agreement:** the three legs agree on the mechanism of every row. On CL-222 the literature, the code and the ledger's own design all say the outcome is read at the best vintage. On CL-224 the derivation reproduces the registry where the registry is measured, and the simulation picks the upper bound over the point. On CL-223 they disagree on one magnitude, and that is the finding: the literature does not fix the sign of kappa − 1, and our measurement puts kappa's lower bound at 0.35 on majors with a bimodal spread, which keeps the touch charge as the bound it is.
+
+
+## 11. CL-284 — the LIQUID_TICK case removed (built 2026-10-17, session prod-07, under ledger addendum 774)
+
+*Ruled by Hussain 2026-10-16, addendum 765, option (a′): the one-tick case goes; a quote record where one exists, the thin rule where none does. F10's last open row. This section is the build's own record; §5 and §7 above stand as the history they are.*
+
+### 11.1 Station 1 — re-verified on HEAD 81d65f1
+
+| The row's claim | Re-measured on HEAD | Holds? |
+|---|---|---|
+| `derive_us_equity` returns LIQUID_TICK with `round_trip == floor` for a name with known ADV ≥ 1M | the pin `test_a_liquid_name_by_volume_is_charged_commission_plus_one_tick` PASSED in the before-suite on 81d65f1 (9,338 collected, 9,315 passed); gate I5 on HEAD pinned AMD.US and CHRW.US to LIQUID_TICK at 0.16 / 0.65 bps | yes, exactly |
+| the registry charges AMD 9.14 and CHRW 16.11 bps of quoted spread for the same names | `build_default_registry()` resolves AMD.US at 2026-10-16 to 10.8633 bps all-in round trip at USD 5,000 and CHRW.US to 18.1747; creation's floor for the same names on the same day: 1.901 and 2.760 | yes — a 5.7x and 6.6x disagreement on the all-in, 25–50x on the spread leg |
+
+### 11.2 R4 — routed before building
+
+1. **Own data.** The account's quote ledger (`data/health/ibkr_quote_spreads.jsonl`, E-class; its 2026-09-30 slice is the committed fixture) holds regular-hours two-sided DELAYED samples for AMD.US (n = 17, p90 9.14 bps) and CHRW.US (n = 5, 16.11). AIQUY.US's fifteen samples are all outside the session after the delay shift; ATEYY.US's fifteen are one-sided. No other US name has a row. So "a quote record exists" is true today for exactly the two names the registry already governs.
+2. **The failing thing's own docstring** said *"the registry's own rule for liquid listed names (AMD, CHRW)"* — the owner it copied had refuted that rule the same day (R-F81 §7).
+3. **Provenance and scope.** R-CL224-1 (addendum 757) ratified the one-tick case on the registry's then-current rule; addendum 765 amends it in that case only. The thin and fallback cases, and the Monte Carlo that chose the 99% bound (§5), are untouched.
+4. **Consumers.** `kind_interim(derive_us=True)`, called by the creation loop (`scripts/loop_background.py`) for an unregistered US route. No judged row in `data/loop_state/bg_failures.jsonl` carries any `DERIVED interim` basis: the newest judged row is dated 2026-10-14, before the opt-in landed (2026-10-16). T2 and the backtests price through the registry and never reach this function.
+5. **The store.** Step 4's search is the store read; nothing else records the case.
+6. **The ledger.** Addendum 765 rules it; addendum 757 is the ruling it amends; addendum 760 raised it.
+7. **Literature.** Not re-graded here: R-F81 §6 carries the graded table (JPZ 2023 A, Barber et al. A, Yao & Ye A, McInish & Wood A, Harris B) and this build adds no number of its own that a source would ground — the statistic is the registry's, by ruling.
+
+### 11.3 The gap (R3), named before building
+
+**Missing:** any path from the account's own quote record to a creation cell's charge. **Today in its absence:** an unregistered name with known volume ≥ 1M shares is charged commission plus one tick, a Rule 612 floor published as the point, 25–50x below what the same account's quotes read on the two names where they exist.
+
+**What the mechanism does that the check does not require.** The ruling could be satisfied by reading the registry's two v2 tuples; that would reach no unregistered name, which is the only kind this function prices. Instead `cell_cost.quote_record` reads the sampler's ledger for ANY held name, pools every run day inside the derivation's own causal window `[as_of − 365 d, as_of)` through `spread_estimate.quote_rth_window_summary` (the one-day read of 2026-09-30 is its exact special case), pools a realtime grade with the delayed one by the conservative order statistic should the entitlement ever arrive (CL-286), refuses a record under `MIN_QUOTE_SAMPLES` as ABSENT rather than charging a statistic of four points, and hands the tick floor to the registry's own schedule (`spread_floor_tick_usd`, R-F81-1) rather than taking a second `max()` here.
+
+### 11.4 Design choices, each with its basis (R1)
+
+| choice | basis |
+|---|---|
+| pool run days inside the window, one population, p90 of the pool | A PRIORI: the newest-day-only alternative hides the between-day dispersion R-F81 §10 names as unmeasured; a pooled p90 can only rise when days differ. The one-day registry read is reproduced exactly (11.5) |
+| `MIN_QUOTE_SAMPLES = 5` | A PRIORI from the registry's own smallest registered sample (CHRW.US v2, n = 5). Stated limit: it is the smallest sample the estate has ever charged on, not a power calculation |
+| the statistic | `cost_registry.US_EQUITY_QUOTE_STATISTIC` (p90), read, never re-decided: chosen by F81's pre-registered Monte Carlo fallback and fixed by ruling 765 |
+| the tick floor | the registry's `CostSchedule.spread_floor_tick_usd`, priced at lookup by `spread_point_bps` — R-F81-1's mechanism, one owner |
+| volume selects no case | ruling 765 (ii): THIN_ROLL regardless of volume. `LIQUID_ADV_SHARES` is kept because the basis still REPORTS the split |
+| mixed-grade merge takes the larger p90 / median and the smaller min, counts summed | A PRIORI, conservative: the summaries carry order statistics, not samples; exact re-pooling would need the raw samples re-read, which is the next design if a realtime sample ever lands. Exercised by its test only (CL-286) |
+
+**Alternatives considered and not taken.** (i) Read `US_EQUITY_QUOTE_SPREADS_V2` — reaches only registered names. (ii) Newest run day only — see the table. (iii) Keep the volume gate under a quote-or-thin split — the ruling removes the case; a gate that selects nothing is a false signal of selection.
+
+### 11.5 Measured
+
+**Calibration** (the four registered names; the quote record is the committed fixture; `tests/test_f10_cost_knowledge_and_bounds.py`, gate I5):
+
+| name | as-of | case | spread bps | derived all-in | registry all-in |
+|---|---|---|---|---|---|
+| AMD.US | 2026-09-22 (v1 window; no quote known) | FLOOR_OR_CONSTANT | — | 11.02 | 1.88 (v1 one tick, since corrected) |
+| AMD.US | 2026-10-16 (v2 effective) | QUOTE_P90 | 9.14 (n 17) | **10.8633** | **10.8633** |
+| CHRW.US | 2026-09-22 | FLOOR_OR_CONSTANT | — | 11.02 | 2.73 (v1) |
+| CHRW.US | 2026-10-16 | QUOTE_P90 | 16.11 (n 5) | **18.1747** | **18.1747** |
+| ATEYY.US | 2026-09-22 | THIN_ROLL | 56.00 | 88.73 | (Roll point registered; unchanged by this build) |
+| AIQUY.US | 2026-09-22 | FLOOR_OR_CONSTANT | — | 11.02 | (§10 limit 4, unchanged) |
+
+The v2 rows reproduce the registry's ALL-IN to six decimals, which is the registry's own builder with the registry's own floor — nothing is re-typed. The v1-date readings are the point-in-time truth: on 2026-09-22 no quote existed and Roll does not identify a sub-bps bounce, so both liquid names land on the constant. ~~AMD 0.16 / CHRW 0.65 one tick~~ is struck in the gate's own table.
+
+**Before / after on the population the old case governed** (every cached US name with known ADV ≥ 1M, as of 2026-10-14, gate I10 and the record `artifacts/f10_cost_knowledge_and_bounds_2026-10-17/result.json`, key `liquid_before_after`):
+
+| | names | before (the floor the one-tick case charged) | after |
+|---|---|---|---|
+| QUOTE_P90 | 2 (AMD, CHRW — both registered, so creation never derives them) | 1.88 / 2.81 bps | 10.86 / 18.19 |
+| THIN_ROLL | 4 (SHEL, TTE, XOM, WIT) | 3.22 / 3.47 / 2.56 / 130.93 | 18.90 / 20.93 / 24.42 / 130.93 |
+| FLOOR_OR_CONSTANT | 44 (AAPL, MSFT, NVDA, …) | 1.70 – 20.89 (median ≈ 2.3) | 11.02 (the constant), except INFY 20.89 and NTDOY 18.45 where the floor is above it |
+
+47 of 50 charge differently; 0 charge below their floor; no name reads LIQUID_TICK. **The honest reading of the 44:** Roll on 15-minute closes cannot see a sub-bps bounce, so a mega-cap without a quote record is charged the 11.02 constant — against JPZ's 4.3 bps effective spread for the DJIA names, an over-charge of roughly two to three times, in the conservative direction the ruling accepts for the 347 names without volume data and now extends to these. It closes with CL-286: one sampled day per name moves each to QUOTE_P90.
+
+**Live effect: none, measured.** No judged row carries a derived basis; the loop has not judged a US cell since the opt-in landed, and under the deploy gate it restarts onto this code only once committed.
+
+### 11.6 Break test
+
+- **Gate** `scripts/mc_f10_cost_knowledge_and_bounds.py`: GREEN on the fixed seeds 20261016 / 7 / 11 — 10 of 10 invariants, 6 of 6 plants RED, record sha1 2da4d27f08d1; fresh seed 20261017 GREEN, 10 of 10 (criterion sha1 31e7d412bfe7 unchanged, fixed before any world). Two plants added: `quote-ignored` (the derivation never reads the record → I5's v2 half and I10 RED) and `future-quote` (a run dated on the cell's day is counted → I10's causal half RED). The four earlier plants still fire their own invariants.
+- **Tests** (`tests/test_f10_cost_knowledge_and_bounds.py`, 28 → 34 collected): the retired pin is replaced by its own retirement test (a liquid name without a quote takes THIN_ROLL, or the fallback, never the tick); the quote case reproduces the registry's v2 figure from the planted record; the tick floor binds under a 0.5 bps quote at USD 10; a run dated on the cell's day is not read; four samples read no record and five do; mixed grades pool conservatively; the gate's source names both plants and the before/after key.
+- **Two of this build's own first-run expectations were wrong, on record:** the realtime-grade plant counted the 13:31 UTC pre-open run, because a realtime stamp is not shifted (09:31 ET is inside the session) — the reader was right and the plant now keeps only the regular-hours windows; and the pooled p90 compared 9.14 × 3 against a statistic the reader rounds AFTER folding (9.1366 × 3 = 27.41). Neither check was moved; both expectations were corrected to what the reader does.
+
+### 11.7 Pre-adoption checklist
+
+| check | finding |
+|---|---|
+| reused holdout | none: no strategy is judged |
+| hindsight labels | the window is half-open at the cell's day, tested with a run dated on it |
+| small N per cell | the minimum is the registry's own n = 5, a stated limit; the only live records are n = 17 and n = 5 |
+| uncounted trials | none: no statistic was selected here (fixed by ruling); one design each for pooling and the minimum, both stated a priori |
+| cost differences | more conservative than before on 47 of 50 names; the registry stays senior wherever a name is registered |
+| a settled ruling it re-opens | R-CL224-1's liquid case — by the ruling that amends it (765), not by this build |
+| an existing module it duplicates | none: the reader is `spread_estimate.quote_rth_summary`'s own fold, shared; the fee leg and the floor are the registry's builder; Roll is unchanged |
+
+### 11.8 Rulings and leftovers
+
+RULINGS: none asked; none self-resolved. The ruling was given (765) and is executed as written.
+
+**LEFTOVERS:**
+- a liquid name with no quote record is charged the 11.02 constant, two to three times the literature's effective spread for mega-caps — `LIMIT - measured in 11.5; the conservative direction the ruling accepts; closes with CL-286 (Hussain's), one sampled day per name`;
+- the mixed-grade merge is conservative, not exact — `LIMIT - stated in 11.4; exact re-pooling is the next design when a realtime sample exists`;
+- the sampler's own `counted` statistic keys on grade, not session — `CL-287` (logged 2026-10-16, F84);
+- the creation loop has not judged a US cell on the derivation yet — `LIMIT - the deploy gate restarts it onto committed code; no fault`.
+
+### 11.9 Pre-registered (E)
+
+When CL-286 lands and the sampler counts a stratified US subset: for each of the 44 names above, the pooled p90 against the 11.02 constant, and the share of names where the quote reads BELOW the constant (predicted: nearly all; JPZ's 4.3 bps). A prediction that fails is a finding about the delayed feed, not a reason to move the statistic.
+
+**Agreement (§11):** the three legs agree. The code now reads the record the registry read; the ledger's ruling is executed in its own words; the literature predicts the over-charge the measurement shows on the 44 names, and that over-charge is in the direction every leg calls safe.
+
+*Dated note, 2026-10-17, same session, under §11.8:* one more leftover, found by reading the gate's own output while re-running it and logged through the door after R4 (its 2026-10-16 record already carried the reading, so it is not a store regression): the gate's I9 clean kappa subset is n = 4 with no bound, against this note's §4 / §7 n = 110 with a lower bound of 0.35 — two owners of one "clean" definition, and an invariant that passes vacuously on an empty bound — `CL-306` (F10, K05, OPEN; the next F10 window's work, not this build's: it is a check change outside CL-284's diff). The ratchet literal is unchanged in value (53: −1 CL-284, +1 CL-306), measured on HEAD-plus-mine.

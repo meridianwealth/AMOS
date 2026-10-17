@@ -1210,6 +1210,27 @@ figure cannot move four fx paper strategies' charges. Read the registry, never
 this file's figures; pins: `tests/test_cost_registry_f12_registered.py`;
 `research/R-F12-registered-costs.md` §4 before trusting either bound.
 
+*Dated note, 2026-10-17 (append; F10's last row, CL-284, ruled in ledger
+addendum 765 and built under addendum 774, session prod-07):* two pointers
+above are corrected in place by this note, neither struck. The 2026-10-16 F81
+pointer's clause *"Creation's LIQUID_TICK branch still charges the floor —
+fault CL-284, a ruling"* is no longer true: the case is REMOVED. And the
+2026-10-16 F10 pointer's *"LIQUID by known volume"* no longer describes
+`adaptive_apex/research/cell_cost.py` `derive_us_equity`: an unregistered US
+name whose quote record exists (`quote_record`, the account's own sampler
+ledger pooled over the causal window, at least the registry's smallest
+registered sample) is charged commission plus the registry's quote statistic
+with the live one-tick floor beneath it, by the registry's own schedule;
+one without a record takes the thin rule REGARDLESS of its volume; the
+fallback is unchanged. At the v2 date the derivation reproduces the registry's
+own all-in for AMD.US and CHRW.US exactly. **Read the measured cost of the
+ruling before trusting a liquid name's charge:** without a quote record a
+mega-cap is charged the declared constant, which the literature puts at two
+to three times its effective spread, in the conservative direction; one
+sampled day per name (fault CL-286, Hussain's) moves it to the quote. The
+gate is `scripts/mc_f10_cost_knowledge_and_bounds.py` with its two new plants;
+`research/R-F10-COST-KNOWLEDGE-AND-BOUNDS.md` §11 carries the before/after.
+
 *Dated addition, 2026-10-17 (append, not a table edit; F21 second fold, ledger
 addendum 776):* one pointer, per this file's rules.
 
