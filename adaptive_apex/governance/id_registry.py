@@ -1536,6 +1536,10 @@ CL_DISPOSITION: dict = {
     "302": "CR-COMMIT-ROUTE",
     "304": "CR-COMMIT-ROUTE",
     "303": "CR-ARTIFACT-RECORDS",
+    # CL-309 (logged and FIXED by the F21 second fold under the leftovers rule,
+    # inside its own diff, 808c3a4): the UNSYNCED record reads working-tree
+    # commits only and forgets a line HEAD no longer carries.
+    "309": "CR-COMMIT-ROUTE",
     # F10 `LOOP-COST-INPUT`, its last two rows (session cost-rows-eb33a9,
     # 2026-10-13): CL-216 - a venue-MEASURED cost block declared the size it
     # answered for as if its figure were measured there, never read the
