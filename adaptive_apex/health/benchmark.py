@@ -782,6 +782,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a gate invariant whose own filter empties its sample reads OK vacuously;
     # two owners of one 'clean' kappa subset disagree (4 vs 110)
     "CL-306": "K05",
+    # station 1's seam verdict is recorded and the money-path replays (g4's
+    # held book) never read it
+    "CL-308": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -44,6 +44,13 @@ tripwire and NOT a data-defect detector, and the detection it gives up is
 already covered upstream where it belongs and where the 30M% case was
 actually fixed: `_series` prefers `adjusted_close` so a split is not a fake
 return, and `_dispersion` plus the k·MAD guard catch per-bar glitches.
+*(Dated note 2026-10-17, CL-279, ruled by Hussain, "switch to option a",
+ledger addendum 751: `_series` still never reads a raw file while an adjusted
+one exists, but it no longer prefers the one-off `_ohlcv` file: it reads the
+newest ADJUSTED source by its own record, `series/adjusted_source.py`
+`resolve`, the same rule as `held_book.load_adjusted_series`, and the store
+names each series' file under `series_sources`. The before/after was recorded
+first: `artifacts/cl279_money_path_source_2026-10-17/before_after.json`.)*
 
 Usage:  python scripts/measure_strategy_metrics.py --measured-on 2026-09-14
 """
@@ -62,8 +69,9 @@ sys.path.insert(0, str(REPO))
 import scripts.run_specifications as rs                        # noqa: E402
 from adaptive_apex.testing.asset_access import (               # noqa: E402
     SIDE_COST_BY_CLASS, asset_class_of)
+from adaptive_apex.series import adjusted_source              # noqa: E402
 from adaptive_apex.testing.t0_parity import (                  # noqa: E402
-    SERIES_SPEC, _rule_signals)
+    _rule_signals, research_symbol)
 
 REG = REPO / "data" / "tester" / "registry.jsonl"
 OUT = REPO / "data" / "tester" / "strategy_metrics.json"
@@ -71,30 +79,33 @@ CACHE = REPO / "data" / "cache"
 PASSES = REPO / "data" / "loop_state" / "bg_passes.jsonl"
 
 
-def _series(instrument: str):
-    spec = SERIES_SPEC.get(instrument)
-    symbol = (spec or {}).get("symbol", instrument)
+def _source(instrument: str) -> "adjusted_source.AdjustedSource":
+    """The newest ADJUSTED cached source for a registry instrument's research
+    series (CL-279, ruled 2026-10-16, ledger addendum 751: *"switch to option
+    a"*) — `series/adjusted_source.py` `resolve`, the rule
+    `held_book.load_adjusted_series` reads by, so T2's store and g4's held
+    book stand on ONE series per instrument.
+
+    ~~R-A1 (2026-09-16): PREFER adjusted_close (split-corrected) from the
+    ohlcv file — the daily `value` column is RAW and turns a split into a
+    fake return.~~ *(Struck 2026-10-17: the premise was false for every `.US`
+    daily file, which carries `adjusted_close` since 2026-08-28; R-A1's
+    PURPOSE — never a raw file while an adjusted one exists — is the rule's
+    own eligibility test.)*"""
+    symbol = research_symbol(instrument)[0]
     safe = symbol.replace("/", "-").replace(".", "_")
-    import csv
-    # R-A1 (2026-09-16): PREFER adjusted_close (split-corrected) from the
-    # ohlcv file — the daily `value` column is RAW and turns a split into a
-    # fake return. Fall back to daily `value` only where no adjusted series
-    # exists (forex `value`-only files).
-    ohlcv = CACHE / f"{safe}_ohlcv.csv"
-    if ohlcv.exists():
-        rows = []
-        for r in csv.DictReader(open(ohlcv, encoding="utf-8")):
-            v = r.get("adjusted_close") or r.get("close")
-            if v not in (None, "", "None"):
-                rows.append((r["date"], float(v)))
-        if rows:
-            return rows
-    path = CACHE / f"{safe}_daily.csv"
-    rows = []
-    for r in csv.DictReader(open(path, encoding="utf-8")):
-        if r.get("value"):
-            rows.append((r["date"], float(r["value"])))
-    return rows
+    return adjusted_source.resolve(safe, CACHE)
+
+
+def _series(instrument: str):
+    """(date, close) rows from `_source`. Raises `FileNotFoundError` (an
+    `OSError`, which `main` reports as "no cache — skipped") when no
+    candidate file exists, as the old reader's `open` did."""
+    src = _source(instrument)
+    if src.state == adjusted_source.ABSENT and not src.ineligible:
+        raise FileNotFoundError(f"no cached series for {instrument!r} under "
+                                f"{adjusted_source.CANDIDATE_SUFFIXES}")
+    return src.rows
 
 
 #: R-A1: robust per-bar plausibility bound. k=8 MADs from the median log
@@ -366,13 +377,15 @@ def main() -> None:
                 r = json.loads(line)
                 g2[r.get("strategy_id")] = r.get("g2_creation_score")
     out = {}
+    sources = {}
     for line in REG.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         s = json.loads(line)
         sid, family, inst = s["strategy_id"], s["family"], s["instrument"]
-        cls = asset_class_of(inst) or ("equity" if inst in SERIES_SPEC
-                                       else "equity")
+        # F47 / CL-186: both branches of the old membership test read
+        # "equity", so the declaration was never consulted here
+        cls = asset_class_of(inst) or "equity"
         cost = SIDE_COST_BY_CLASS.get(cls, SIDE_COST_BY_CLASS["equity"])
         params = {} if family == "buy_and_hold" else rs.GRIDS[family][1]
         try:
@@ -380,6 +393,7 @@ def main() -> None:
         except OSError:
             print(f"{sid:<14} no cache — skipped")
             continue
+        sources[sid] = _source(inst).as_record()
         bars_year = 365 if cls == "crypto" else 252
         m = measure(family, params, series, cost, bars_year)
         fit = g2.get(sid)
@@ -398,7 +412,10 @@ def main() -> None:
                  "signals) over the full cached daily series; long-only; "
                  "declared class side costs charged per leg; definitions "
                  "in scripts/measure_strategy_metrics.py (R1)",
-        "metrics": out}, indent=1), encoding="utf-8")
+        "metrics": out,
+        # CL-279: the file each strategy's series was read from, beside the
+        # metrics rather than inside them, so no metric reader sees a new key
+        "series_sources": sources}, indent=1), encoding="utf-8")
     print(f"written: {OUT}")
 
 

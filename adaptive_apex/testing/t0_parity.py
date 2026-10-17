@@ -119,6 +119,20 @@ def trade_route(instrument: str) -> Optional[dict]:
     return out
 
 
+def series_spec(instrument: str) -> Optional[dict]:
+    """A COPY of the whole declaration for `instrument` (symbol, field,
+    currency, ...), or None where the instrument is its own research series.
+
+    `F47`, fault CL-186 (folded onto L33; finished 2026-10-17 under ledger
+    addendum 777). The two daily runners hand the declaration to `get_daily`
+    whole, for its per-instrument field override — the one use
+    `research_symbol` and `trade_route` do not cover — and read it by hand.
+    This is their accessor: the same dict they read, copied so a caller can
+    add `source` without writing into the declaration."""
+    spec = SERIES_SPEC.get(instrument)
+    return dict(spec) if spec else None
+
+
 class ParityDefect(Exception):
     """The live computation and the frozen record disagree."""
 

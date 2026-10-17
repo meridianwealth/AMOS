@@ -31,7 +31,7 @@ from adaptive_apex.data_vendors.market_data import get_daily  # noqa: E402
 from adaptive_apex.testing.asset_access import (              # noqa: E402
     Blocked, leg_key, legs_of, resolve_access)
 from adaptive_apex.testing.t0_parity import (                 # noqa: E402
-    SERIES_SPEC, ParityDefect, run_parity)
+    ParityDefect, run_parity, series_spec)
 
 REG = REPO / "data" / "tester" / "registry.jsonl"
 PARITY = REPO / "data" / "tester" / "t0_parity.jsonl"
@@ -63,10 +63,12 @@ def main() -> None:
         for inst in legs_of(s):
             # SERIES_SPEC carries per-instrument field overrides for the
             # daily path — kept for 1d so the running book's series is
-            # byte-identical to every prior run.
-            if interval == "1d" and inst in SERIES_SPEC:
+            # byte-identical to every prior run. Read through its accessor
+            # (F47 / CL-186), which returns the same dict.
+            spec = series_spec(inst)
+            if interval == "1d" and spec:
                 access = ("known", None, get_daily(
-                    dict(SERIES_SPEC[inst], source="eodhd"),
+                    dict(spec, source="eodhd"),
                     fetched_on=args.fetched_on))
             else:
                 access = resolve_access(inst, interval,

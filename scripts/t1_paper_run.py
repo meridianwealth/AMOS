@@ -25,7 +25,7 @@ from adaptive_apex.testing.asset_access import (              # noqa: E402
     resolve_access)
 from adaptive_apex.testing.grey_writer import (               # noqa: E402
     GreyBoundary, write_grey)
-from adaptive_apex.testing.t0_parity import SERIES_SPEC       # noqa: E402
+from adaptive_apex.testing.t0_parity import series_spec       # noqa: E402
 from adaptive_apex.testing.t1_paper import (                  # noqa: E402
     running_score_field, running_score_record, step_paper)
 from adaptive_apex.testing.telemetry_store import (            # noqa: E402
@@ -102,7 +102,8 @@ def main() -> None:
         #: be told apart from a leg that was blocked or never got a bar.
         leg_status = []
         for inst in legs:
-            if interval == "1d" and inst in SERIES_SPEC:
+            spec = series_spec(inst)                           # F47 / CL-186
+            if interval == "1d" and spec:
                 # `G13 CP-ASSET-CLASS` (2026-09-26, addendum 438). This read
                 #     cls = "crypto" if inst.endswith(".CC") else "equity"
                 # a TWO-way ternary that called everything non-crypto equity, so
@@ -120,7 +121,7 @@ def main() -> None:
                         f"(class={cls!r}) — a guessed class is a guessed fee")
                 else:
                     access = (cls, side_cost, get_daily(
-                        dict(SERIES_SPEC[inst], source="eodhd"),
+                        dict(spec, source="eodhd"),
                         fetched_on=args.fetched_on))
             else:
                 access = resolve_access(inst, interval,

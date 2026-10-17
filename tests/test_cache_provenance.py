@@ -104,21 +104,50 @@ def test_two_identical_sidecars_are_one_record_written_twice(tmp_path):
 
 
 # ---- which file the loader would have used ------------------------------
-def test_the_lookup_order_is_the_loaders_own_order():
-    """`load_adjusted_series` prefers the adjusted `_ohlcv` file under R-A1.
-    This module must read THAT file's record, so the orders cannot drift."""
-    source = inspect.getsource(held_book.load_adjusted_series)
-    assert cp.PREFERRED_SUFFIXES == ("_ohlcv.csv", "_daily.csv")
-    assert source.index("_ohlcv.csv") < source.index("_daily.csv")
-    # and the stem transform is the loader's
+def test_the_lookup_is_the_loaders_own_rule_retired_order_kept_as_a_candidate_set():
+    """RETIREMENT of `test_the_lookup_order_is_the_loaders_own_order` (CL-279,
+    ruled by Hussain 2026-10-16, ledger addendum 751: *"retire
+    `cache_provenance.PREFERRED_SUFFIXES` to a candidate set"*).
+
+    The retired pin asserted the loader's source text listed `_ohlcv` before
+    `_daily` — the file ORDER the ruling retires. Its PURPOSE is kept and is
+    asserted here as behaviour instead of text: this module reads the record
+    of the file the loader actually reads, because both now ask the same rule
+    (`adjusted_source.resolve`), and the stem transform is still the loader's.
+    """
+    from adaptive_apex.series import adjusted_source as asrc
+    assert cp.CANDIDATE_SUFFIXES == ("_ohlcv.csv", "_daily.csv")
+    assert cp.PREFERRED_SUFFIXES == cp.CANDIDATE_SUFFIXES      # retired name, still defined
+    assert asrc.CANDIDATE_SUFFIXES == cp.CANDIDATE_SUFFIXES
+    source = inspect.getsource(held_book.load_adjusted_source)
+    assert "adjusted_source.resolve(" in source
     assert 'replace("/", "-").replace(".", "_")' in source
+    assert "_ohlcv.csv" not in inspect.getsource(held_book.load_adjusted_series)
+    assert "resolve(" in inspect.getsource(cp.data_file_for)
 
 
-def test_the_preferred_file_wins_and_the_stem_transform_is_applied(tmp_path):
+def test_the_file_named_is_the_file_the_loader_reads(tmp_path):
+    """RETIREMENT of `test_the_preferred_file_wins_and_the_stem_transform_is_applied`
+    (CL-279, addendum 751). The retired pin wrote an `_ohlcv` file with no
+    `adjusted_close` column beside a daily file and asserted the `_ohlcv`
+    name won — but the OLD loader read the daily file there (an `_ohlcv` file
+    with no parseable rows fell through), so the pin held a provenance verdict
+    on a file nobody loaded. Here the name and the rows are asserted TOGETHER,
+    on that fixture and on a well-formed newer daily."""
     _write_series(tmp_path, stem="AMD_US", suffix="_daily.csv")
     assert cp.data_file_for("AMD.US", tmp_path).name == "AMD_US_daily.csv"
-    _write_series(tmp_path, stem="AMD_US", suffix="_ohlcv.csv")
-    assert cp.data_file_for("AMD.US", tmp_path).name == "AMD_US_ohlcv.csv"
+    _write_series(tmp_path, stem="AMD_US", suffix="_ohlcv.csv")       # value column only
+    named = cp.data_file_for("AMD.US", tmp_path).name
+    assert named == "AMD_US_daily.csv"
+    assert held_book.load_adjusted_source("AMD.US", tmp_path).chosen.path.endswith(named)
+    # a well-formed, adjusted, OLDER _ohlcv beside an adjusted, newer daily
+    (tmp_path / "AMD_US_ohlcv.csv").write_text(
+        "date,open,high,low,close,adjusted_close,volume\n"
+        "2024-01-01,1,1,1,100,50,1\n2024-01-02,1,1,1,101,50.5,1\n", encoding="utf-8")
+    body = dict(_SIDECAR, field="adjusted_close")
+    _write_series(tmp_path, stem="AMD_US", suffix="_daily.csv", rows=4, sidecar=body)
+    assert cp.data_file_for("AMD.US", tmp_path).name == "AMD_US_daily.csv"
+    assert held_book.load_adjusted_series("AMD.US", tmp_path)[-1][0] == "2024-01-04"
     assert cp.data_file_for("NOPE.US", tmp_path) is None
 
 

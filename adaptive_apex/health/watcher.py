@@ -186,9 +186,9 @@ def data_freshness(root: str, day: str) -> List[Dict[str, object]]:
     except Exception:
         asset_class_of = lambda inst: None            # noqa: E731
     try:
-        from adaptive_apex.testing.t0_parity import SERIES_SPEC
+        from adaptive_apex.testing.t0_parity import research_symbol
     except Exception:
-        SERIES_SPEC = {}
+        research_symbol = lambda inst: (inst, False)  # noqa: E731
     out: List[Dict[str, object]] = []
     seen = set()
     for row in reg:
@@ -197,9 +197,9 @@ def data_freshness(root: str, day: str) -> List[Dict[str, object]]:
             if not inst or inst in seen:
                 continue
             seen.add(inst)
-            spec = SERIES_SPEC.get(inst)
-            symbol = (spec or {}).get("symbol", inst)
-            cls = asset_class_of(inst) or ("equity" if spec else None)
+            # F47 / CL-186: the declaration through its accessor
+            symbol, declared = research_symbol(inst)
+            cls = asset_class_of(inst) or ("equity" if declared else None)
             limit = FRESHNESS_MAX_AGE_DAYS.get(
                 cls, FRESHNESS_DEFAULT_MAX_AGE)
             last = _cache_last_bar(root, symbol)

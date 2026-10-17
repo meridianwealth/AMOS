@@ -186,7 +186,7 @@ def live_book(proxy: bool):
     for an instrument held_book cannot find — a sensitivity, never the calibration of record."""
     from adaptive_apex.research import held_book as hb
     from adaptive_apex.testing.asset_access import SIDE_COST_BY_CLASS, asset_class_of
-    from adaptive_apex.testing.t0_parity import SERIES_SPEC
+    from adaptive_apex.testing.t0_parity import research_symbol
 
     t2 = json.loads((REPO / "data/tester/t2_status.json").read_text(encoding="utf-8"))["status"]
     live = {sid for sid, v in t2.items() if v.get("state") == "HOLDING_AT_T1"}
@@ -194,8 +194,9 @@ def live_book(proxy: bool):
     cache = REPO / "data" / "cache"
 
     def series_of(inst):
-        if proxy and inst in SERIES_SPEC:
-            return hb.load_adjusted_series(SERIES_SPEC[inst]["symbol"], cache)
+        symbol, declared = research_symbol(inst)          # F47 / CL-186
+        if proxy and declared:
+            return hb.load_adjusted_series(symbol, cache)
         return hb.load_adjusted_series(inst, cache)
 
     members, excluded = hb.held_book_members(

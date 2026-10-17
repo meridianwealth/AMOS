@@ -1524,6 +1524,7 @@ FOLDED_CL_IDS = frozenset({
               # MEASURED, not reasoned, on the working tree (vault 51ad8f9 plus peers' uncommitted rows CL-231 FIXED, CL-278, CL-279): this file's filter
               # read 48 undeclared against prod-c5's 47 — the -1 is "259" (this fold), the +1s are CL-278 (a peer's logged fault, its session's to raise)
               # and CL-279 (logged through the door by this fold, OPEN in F47). Net for this fold: 0; the literal is a peer's line and is not touched here.
+    "279",    # L33 CR-HELD-BOOK-SERIES — both money-path readers stand on the newest ADJUSTED source by its own record (CL-279, ruled in addendum 751; built by prod-e0, 2026-10-17, addendum 777)
     "284",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — creation's LIQUID_TICK case removed (CL-284, ruled in addendum 765; built by prod-07, 2026-10-17): a quote record where one exists, else the thin rule regardless of volume
     "306",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — the gate's clean kappa subset has one owner (kappa_estimate.clean_subset) and I9 cannot pass on no bound (CL-306, prod-07, 2026-10-17)
 })

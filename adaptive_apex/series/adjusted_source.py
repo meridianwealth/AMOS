@@ -75,6 +75,12 @@ T2's published metrics replay AMD through 2026-09-01 and BTC through
 2026-09-02 today, measured), and moving them moves numbers in a decision
 path — a HALT class of the drill's step 6, logged as its own fault through
 the door rather than ridden along here.
+*(Dated note 2026-10-17: that fault, CL-279, was RULED by Hussain — "switch
+to option a", ledger addendum 751 — and BUILT under addendum 777: both
+money-path readers now call `resolve`, and `cache_provenance.data_file_for`
+asks it too, with the before/after on the record first
+(`artifacts/cl279_money_path_source_2026-10-17/before_after.json`). The
+paragraph above is kept as what this module did not do when it was built.)*
 
 DETERMINISM: no clock, no randomness; dates are read from the files.
 """
@@ -87,13 +93,13 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from . import provenance as pv
-from .cache_provenance import PREFERRED_SUFFIXES
+from .cache_provenance import CANDIDATE_SUFFIXES as _CANDIDATES
 
 #: The two files the estate's adjusted-series readers know, in the OLD order
-#: (read from `cache_provenance`, which pins it to `held_book`'s, so there is
-#: one spelling). Here it is the CANDIDATE SET and the tie-break, not a
-#: preference.
-CANDIDATE_SUFFIXES = PREFERRED_SUFFIXES
+#: (read from `cache_provenance`, so there is one spelling). Here it is the
+#: CANDIDATE SET and the tie-break, not a preference — since CL-279 (addendum
+#: 751) it is that in `cache_provenance` too.
+CANDIDATE_SUFFIXES = _CANDIDATES
 
 ADJUSTED_NEWEST = "ADJUSTED_NEWEST"   # an adjusted file was chosen, the newest
 RAW_ONLY = "RAW_ONLY"                 # no adjusted file: the raw one, named

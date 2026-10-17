@@ -44,6 +44,11 @@ in four parts, each its own verdict and none of them a gate:
   addendum 173)"*), which omits every R-TB-1 required field. Those are the
   `_ohlcv` files, and `load_adjusted_series` PREFERS `_ohlcv` under R-A1, so
   the malformed shape sits on exactly the files the loop reaches for first.
+  *(Dated note 2026-10-17, CL-279, ledger addendum 751: the loader no longer
+  prefers `_ohlcv`; it reads the newest ADJUSTED candidate, which is the
+  `_daily` file on 1,327 of 1,340 stems, so the malformed `_ohlcv` sidecars
+  are now read only where that file is still the one loaded. The 143 was
+  measured under the old order and is not re-measured here.)*
 * **the symbol agrees.** A sidecar's `symbol` against the stem the loader was
   asked for — the identity check a stale or mis-copied cache file fails.
 * **the TRUSTED PREFIX.** R-TB-4 rules that bars beyond `trusted_bars`
@@ -98,12 +103,22 @@ from . import provenance as pv
 #: four questions below were answerable — not that every answer was good.
 RECORD_STATES = ("OK", "ABSENT", "MALFORMED", "AMBIGUOUS", "UNREADABLE")
 
-#: The loader's own preference, R-A1: adjusted close where it exists.
-#: Duplicated here as a LOOKUP ORDER, not as a second loader — this module
-#: must know WHICH file the loader used in order to read that file's record,
-#: and `held_book.load_adjusted_series` returns rows without saying.
-#: `tests/test_cache_provenance.py` pins the two orders identical.
-PREFERRED_SUFFIXES = ("_ohlcv.csv", "_daily.csv")
+#: The two files an adjusted-series reader can stand on — a CANDIDATE SET
+#: and, in this order, the tie-break; never a preference.
+#:
+#: ~~The loader's own preference, R-A1: adjusted close where it exists.
+#: Duplicated here as a LOOKUP ORDER ... `tests/test_cache_provenance.py`
+#: pins the two orders identical.~~ RETIRED 2026-10-17 by Hussain's ruling on
+#: CL-279 (ledger addendum 751, *"switch to option a"*: *"retire
+#: `cache_provenance.PREFERRED_SUFFIXES` to a candidate set"*). The loader now
+#: reads the newest ADJUSTED candidate by its own record
+#: (`adjusted_source.resolve`, CL-259's rule), so the file it reads is no
+#: longer a function of this order, and `data_file_for` asks the rule itself.
+CANDIDATE_SUFFIXES = ("_ohlcv.csv", "_daily.csv")
+
+#: The retired name, kept DEFINED and equal so anything importing it still
+#: resolves (`adjusted_source`, its tests); it no longer orders a read.
+PREFERRED_SUFFIXES = CANDIDATE_SUFFIXES
 
 
 @dataclass(frozen=True)
@@ -163,14 +178,26 @@ class SeriesVerdict:
 
 
 def data_file_for(instrument: str, cache_dir) -> Optional[pathlib.Path]:
-    """The file `held_book.load_adjusted_series` would have opened, or None.
+    """The file `held_book.load_adjusted_series` reads, or None.
 
     The stem transform is that loader's, read from it rather than re-decided:
     `instrument.replace("/", "-").replace(".", "_")`.
+
+    CL-279 (ruled 2026-10-17, ledger addendum 751): the loader reads
+    `adjusted_source.resolve`'s chosen file, so this asks the SAME rule rather
+    than keeping a second copy of a file order — the verdict below reads the
+    record of the file whose rows were loaded. Where the rule chose nothing
+    because every candidate is unreadable, the first existing candidate is
+    named, so its record is still read and reported (a MALFORMED sidecar is a
+    finding, not an absence).
     """
+    from .adjusted_source import resolve        # lazy: adjusted_source imports this module
     safe = str(instrument).replace("/", "-").replace(".", "_")
     cache = pathlib.Path(cache_dir)
-    for suffix in PREFERRED_SUFFIXES:
+    chosen = resolve(safe, cache).chosen
+    if chosen is not None:
+        return pathlib.Path(chosen.path)
+    for suffix in CANDIDATE_SUFFIXES:
         candidate = cache / f"{safe}{suffix}"
         if candidate.exists():
             return candidate
@@ -345,7 +372,7 @@ def cached_instruments(cache_dir: str = "data/cache") -> List[str]:
     """Every cache stem the loader could answer for, once each."""
     cache = pathlib.Path(cache_dir)
     stems = set()
-    for suffix in PREFERRED_SUFFIXES:
+    for suffix in CANDIDATE_SUFFIXES:
         for path in cache.glob(f"*{suffix}"):
             stems.add(path.name[: -len(suffix)])
     return sorted(stems)

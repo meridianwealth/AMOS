@@ -40,9 +40,13 @@ R1 — BASES. Replay accumulation is the SAME arithmetic as `scripts/
 measure_strategy_metrics.measure` (net equity, side cost on entry and
 exit) — a second copy, DELIBERATE and PINNED: `tests/test_held_book.py`
 asserts this module's net reproduces `measure()`'s `net` for a real
-strategy, so the two cannot drift silently. Series preference (adjusted
+strategy, so the two cannot drift silently. ~~Series preference (adjusted
 `ohlcv` over raw `daily`) follows R-A1 as `measure_strategy_metrics.
-_series` does.
+_series` does.~~ *(Struck 2026-10-17, CL-279, ruled by Hussain — "switch to
+option a", ledger addendum 751: R-A1's premise, that the daily value is RAW,
+was false for every `.US` file. Both readers now stand on the newest ADJUSTED
+cached source by its own record, `series/adjusted_source.py` `resolve`; see
+WHICH FILE below.)*
 
 WHICH SERIES — `F47 HELD-BOOK-SERIES-KEY` (fault CL-147, 2026-10-08).
 A member is replayed on the series `t0_parity.SERIES_SPEC` DECLARES for its
@@ -61,46 +65,51 @@ cached ISUS.LSE at weekly correlation 0.82 with 9.3% annualised tracking
 error since 2016 — is the declaration's question, logged as its own fault and
 never answered by a lookup.
 
+WHICH FILE — `F47`, fault CL-279 (RULED 2026-10-16, ledger addendum 751:
+*"switch to option a"*; built 2026-10-17 under addendum 777). The loader
+used to read `<stem>_ohlcv.csv` whenever it had rows: a one-off fetch nothing
+refreshes, so nine of fifteen members and registry rows stood on series
+ending 2026-09-01..09-21 while T0 and T1 traded files current to 2026-10-16.
+It now reads `adjusted_source.resolve`: the newest candidate whose OWN record
+says it is adjusted, never a raw file while an adjusted one exists, a tie to
+`_ohlcv` so a tie reads byte-identically, a raw-only stem returned RAW and
+named. `load_adjusted_source` returns the rule's record with the rows, and
+the report carries it per member (`report["series"][sid]["source"]`), so a
+held-book reading names the file it stood on. The before/after was recorded
+BEFORE this change, as the ruling requires:
+`artifacts/cl279_money_path_source_2026-10-17/before_after.json`. The gate
+is `scripts/mc_cl279_money_path_source.py`.
+
 DETERMINISM: pure over the rows and series given; no clock; no randomness.
 """
 
 from __future__ import annotations
 
-import csv
 import json
 import pathlib
 from typing import Callable, Dict, List, Mapping, NamedTuple, Optional, Sequence, Tuple
 
+from adaptive_apex.series import adjusted_source
 from adaptive_apex.testing.asset_access import SIDE_COST_BY_CLASS, asset_class_of
 from adaptive_apex.testing.t0_parity import _rule_signals, research_symbol
 
 
-def load_adjusted_series(instrument: str, cache_dir) -> List[Tuple[str, float]]:
-    """(date, close) rows: adjusted_close from `<sym>_ohlcv.csv` where it
-    exists (R-A1: split-corrected), else the raw `<sym>_daily.csv` value."""
+def load_adjusted_source(instrument: str, cache_dir) -> "adjusted_source.AdjustedSource":
+    """The newest ADJUSTED cached source for a cache-stem symbol, with the
+    rule's record of what it stood on and passed over (CL-279, addendum 751).
+    The stem transform is the cache writer's:
+    `instrument.replace("/", "-").replace(".", "_")`."""
     safe = instrument.replace("/", "-").replace(".", "_")
-    cache = pathlib.Path(cache_dir)
-    ohlcv = cache / f"{safe}_ohlcv.csv"
-    out: List[Tuple[str, float]] = []
-    if ohlcv.exists():
-        with ohlcv.open(encoding="utf-8") as fh:
-            for r in csv.DictReader(fh):
-                v = r.get("adjusted_close") or r.get("close")
-                try:
-                    out.append((r["date"], float(v)))
-                except (KeyError, TypeError, ValueError):
-                    continue
-        if out:
-            return sorted(out)
-    daily = cache / f"{safe}_daily.csv"
-    if daily.exists():
-        with daily.open(encoding="utf-8") as fh:
-            for r in csv.DictReader(fh):
-                try:
-                    out.append((r["date"], float(r["value"])))
-                except (KeyError, TypeError, ValueError):
-                    continue
-    return sorted(out)
+    return adjusted_source.resolve(safe, pathlib.Path(cache_dir))
+
+
+def load_adjusted_series(instrument: str, cache_dir) -> List[Tuple[str, float]]:
+    """(date, close) rows from the newest ADJUSTED cached source by its own
+    record (`adjusted_source.resolve`, ruled for this reader under CL-279):
+    never a raw file while an adjusted one exists; a tie reads the `_ohlcv`
+    file, byte-identical to the old order; a raw-only stem returns its raw
+    `_daily` rows (the old fallback); no candidate file returns []."""
+    return load_adjusted_source(instrument, cache_dir).rows
 
 
 class ResearchSeries(NamedTuple):
@@ -109,6 +118,9 @@ class ResearchSeries(NamedTuple):
     symbol: str
     declared: bool          # True where t0_parity.SERIES_SPEC substituted it
     rows: List[Tuple[str, float]]
+    #: `adjusted_source.AdjustedSource.as_record()` — the file the rows came
+    #: from, the files it superseded, each one's last bar (CL-279)
+    source: Optional[dict] = None
 
 
 def load_research_series(instrument: str, cache_dir) -> ResearchSeries:
@@ -122,8 +134,8 @@ def load_research_series(instrument: str, cache_dir) -> ResearchSeries:
     `scripts/mc_live_edge_monitor.py`'s proxy flag relies on it NOT
     substituting (callers measured 2026-10-08)."""
     symbol, declared = research_symbol(instrument)
-    return ResearchSeries(instrument, symbol, declared,
-                          load_adjusted_series(symbol, cache_dir))
+    src = load_adjusted_source(symbol, cache_dir)
+    return ResearchSeries(instrument, symbol, declared, src.rows, src.as_record())
 
 
 def replay_daily_returns(family: str, params: Mapping,
@@ -278,12 +290,14 @@ def load_held_book(repo) -> Tuple[list, dict]:
         rs_ = loaded[inst_of[sid]]
         series[sid] = {"instrument": rs_.instrument,
                        "series_symbol": rs_.symbol,
-                       "declared": rs_.declared, "bars": len(rs_.rows)}
+                       "declared": rs_.declared, "bars": len(rs_.rows),
+                       "source": rs_.source}
     report = {"members": [(sid, len(r), w) for sid, r, w in book],
               "excluded": excluded, "admitted": len(registry),
               "series": series,
               "basis": "full-history replay via t0_parity._rule_signals "
-                       "over cached adjusted closes of each instrument's "
+                       "over the newest ADJUSTED cached source "
+                       "(adjusted_source.resolve, CL-279) of each instrument's "
                        "DECLARED research series (t0_parity.research_symbol, "
                        "CL-147); weight = latest declared running score "
                        "(13A); absences, ambiguous zeros and negatives "

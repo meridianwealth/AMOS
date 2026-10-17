@@ -86032,6 +86032,41 @@ J2's first form ("the rows equal the raw file's") fired on 4 correct HEAD reads,
 RULINGS: none asked. CL-279 is RULED (addendum 751) and this addendum carries out its stated condition. CL-308 is logged with needs_ruling YES, raised for Hussain through amos-assistant. None self-resolved.
 FILES: `research/R-CL279-money-path-source.md`; `scripts/measure_cl279_before_after.py`; `scripts/mc_cl279_money_path_source.py`; `artifacts/cl279_money_path_source_2026-10-17/before_after.json`; `artifacts/cl279_money_path_source_2026-10-17/gate_on_head_seed11.json`; `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note 2026-10-17, same session (prod-e0), the switch:* **CL-279 is BUILT and FOLDED onto `L33 CR-HELD-BOOK-SERIES`, and L33's reopened (b) is finished, so cluster F47-HELD-BOOK-SERIES-KEY is DONE.** The before/after above was committed first, in 6fd7154. The switch landed in the commit that carries this note.
+
+**Built.**
+- `held_book.load_adjusted_series` and `measure_strategy_metrics._series` read `adjusted_source.resolve`, the rule addendum 751 ruled.
+- `cache_provenance.data_file_for` asks the same rule, so the provenance verdict reads the record of the file actually loaded.
+- `CANDIDATE_SUFFIXES` is the candidate set; `PREFERRED_SUFFIXES` is its retired name, defined and equal.
+- The held book's report names each member's file, and the metrics store carries a top-level `series_sources` block outside `metrics`.
+- **CL-186's (b), the reopened scope's unfinished half:** no module outside `t0_parity.py` reads `SERIES_SPEC` by hand. The two daily runners use the new `t0_parity.series_spec` (a copy of the declaration); `watcher.py` and `mc_live_edge_monitor.py` use `research_symbol`; `measure_strategy_metrics`' membership test is gone, since both its branches read "equity". The ratchet's `HAND_READERS` is now empty.
+
+**Measured.**
+- The gate `scripts/mc_cl279_money_path_source.py` is GREEN: J1–J8 fail 0 times on seeds 11, 7 and 20261017 (400 worlds each), and J8 PASSES on the live cache. Record `gate_after_switch.json`, sha1 663cf58f; a second run was byte-identical.
+- All four plants go RED on their own invariant:
+  - raw-preferred J2: 52;
+  - tie-daily J3: 38;
+  - legacy J1: 207;
+  - provenance-old-order J5: 207.
+- The raw-preferred and tie-daily plants also fail J7 on the absent worlds. That is the planted readers returning `[]`, recorded as a property of the plants.
+- `tests/test_cl279_money_path_source.py` (11): 4 go RED on a worktree of the pre-switch commit with the live cache. One test passed vacuously on a tree with no cache and now asserts a non-empty book.
+- `tests/test_cache_provenance.py`: the two pins of the retired order are replaced by their retirement tests; the file still collects 20.
+- The published store was re-measured on the switched reader (`--measured-on 2026-10-17`, evidence@7f6b45f3984b:data/tester/strategy_metrics.json). Every row equals the committed "after" column to two decimals, with **0 mismatches against the prediction**.
+- `UNFOLDED_CL_BASELINE` is unchanged. MEASURED on repo HEAD 5a18e79 plus the "279" disposition and vault HEAD 8d2ca9f plus this fold's rows: 48 against HEAD's own 48 and the pin's 48. The delta is +CL-308 −CL-279.
+
+**Register (vault).** Three edits against vault HEAD, nothing else:
+- CL-279's Status reads FOLDED, its row is L33, and its ruling cell gains a dated note, appended to HEAD's form of the cell;
+- L33 reads DONE;
+- CL-308's row is added.
+
+LEFTOVERS: CL-308 — MXNZAR.FOREX's daily file carries a 1000x vendor unit step on 2025-05-02 and its reverse on 2026-10-12, and g4's held book weights S-BG-7900 on it with no data guard (F03, needs a ruling)
+- LIMIT — MXNZAR's reliability flag stays False in the published store, as before; the flag is the publishing gate's, and the seam is CL-308's
+- LIMIT — vendor adjustment stays retroactive (the point-in-time objection): not this ruling, and recorded as CL-259's limit
+- LIMIT — the CL-279 ruling cell has two forms, vault HEAD's "RULED 2026-10-16 ... was: **YES**" and an uncommitted working-copy rewrite led by **YES**; this is R4 clause (a), two owners of one cell and neither mine, so the note was appended to HEAD's form and the working copy left as it was
+
+RULINGS: none asked (CL-279 ruled in 751); CL-308 raised for Hussain through amos-assistant; none self-resolved.
+FILES: `adaptive_apex/research/held_book.py`; `scripts/measure_strategy_metrics.py`; `adaptive_apex/series/cache_provenance.py`; `adaptive_apex/series/adjusted_source.py`; `adaptive_apex/testing/t0_parity.py`; `adaptive_apex/health/watcher.py`; `scripts/mc_live_edge_monitor.py`; `scripts/t0_parity_run.py`; `scripts/t1_paper_run.py`; `tests/test_cl279_money_path_source.py`; `tests/test_cache_provenance.py`; `tests/test_f47_held_book_series.py`; `research/R-CL279-money-path-source.md`; `artifacts/cl279_money_path_source_2026-10-17/gate_after_switch.json` and the four `gate_plant_*_seed11.json`; `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (this fold's lines only); `CLAUDE.md` (one dated note); `MILESTONE_LEDGER.md` (this note); vault `05-build/open-items.md` (three rows).
+
 ## Addendum 778 — F10 `LOOP-COST-INPUT` DONE on all four conditions: CL-306 folded onto `L67 CR-COST-KNOWLEDGE-AND-BOUNDS` as a CHECK repair, its own act (session prod-07) — **the gate's I9 read a clean kappa subset of FOUR runs because its restated filter `r.get(k) or 9` turned an exact-touch distance of 0.0 into 9 bps and dropped 106 of 110; the two owners of "clean" were one rule all along.** `kappa_estimate.clean_subset` is now the one owner; the gate reads it; I9 FAILS as UNMEASURED on a subset too small to bound instead of passing vacuously; R-CL223-1's n 110 / median 0.74 / lower bound 0.35 are reproduced on the live store to the digit and the decision holds at every tolerance tried (2026-10-17)
 
 **Taken** on amos-assistant's instruction under addendum 773 (a row logged into a handed cluster belongs to that session), as a separate act from the CL-284 build (addendum 774): nothing of that build is touched. Research note `research/R-F10-COST-KNOWLEDGE-AND-BOUNDS.md` §12 is the record (station 1, R4, gap, measurements, break test, checklist).

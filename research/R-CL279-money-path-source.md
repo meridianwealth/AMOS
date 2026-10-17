@@ -244,3 +244,57 @@ requires. The invariant's words are unchanged.
     because the vendor rescaled it;
   - that is Rossi's warning, for which this build has no second source;
   - it is logged as CL-308, and the ruling stands as given.
+
+
+## §6 The build, and what it measured after the switch (2026-10-17)
+
+**Built.**
+- **`adaptive_apex/research/held_book.py`.**
+  - `load_adjusted_source` returns `resolve`'s record, and `load_adjusted_series` is its rows.
+  - `ResearchSeries` carries `source`, and the held book's report names each member's file.
+- **`scripts/measure_strategy_metrics.py`.**
+  - `_source` / `_series` read through `research_symbol` and `resolve`.
+  - The absence contract is kept: `FileNotFoundError` is raised when no candidate exists.
+  - The store gains a top-level `series_sources` block, outside `metrics`, so no metric reader sees a new key.
+- **`adaptive_apex/series/cache_provenance.py`.**
+  - `CANDIDATE_SUFFIXES` is the candidate set; `PREFERRED_SUFFIXES` is the retired name, defined and equal.
+  - `data_file_for` asks `resolve`, and names the first existing candidate where every candidate is unreadable, so a MALFORMED record is still read.
+- **`adaptive_apex/series/adjusted_source.py`.** It imports the candidate set and carries a dated note. No rule changed.
+- **CL-186, L33's reopened (b).**
+  - `t0_parity.series_spec` (a copy of the declaration) is the accessor for the two daily runners' field override.
+  - `research_symbol` is the accessor in `watcher.py` and `mc_live_edge_monitor.py`.
+  - `measure_strategy_metrics`' membership test is gone; both of its branches read "equity".
+  - The hand-reader ratchet's set is now empty.
+
+**Gate after the switch: GREEN.**
+- J1–J8 fail 0 times on each of seeds 11, 7 and 20261017 (400 worlds each); J8 PASSES on the live cache.
+- Record `artifacts/cl279_money_path_source_2026-10-17/gate_after_switch.json`, sha1 663cf58f. A second process run was byte-identical.
+- **All four plants go RED on their own invariant** (seed 11):
+
+| plant | own invariant | fails |
+|---|---|---|
+| raw-preferred | J2 | 52 |
+| tie-daily | J3 | 38 |
+| legacy | J1 | 207 |
+| provenance-old-order | J5 | 207 |
+
+  Records: `gate_plant_*_seed11.json`.
+- **A finding about the gate, recorded:** the raw-preferred and tie-daily plants also fail J7 on the 10 absent worlds, because their readers return `[]` where `_series` raises. That is the plant, not the shipped reader.
+
+**Tests.**
+- `tests/test_cl279_money_path_source.py` has 11 tests.
+  - On a worktree of the pre-switch commit with the live cache, 4 go RED: the shipped invariants, the live cache, the report's per-member source, and the store writer.
+  - The 7 contract and plant pins pass on both trees, as designed.
+- **One of this file's own tests passed VACUOUSLY on a tree with no cache.** The report test looped over an empty book. It now asserts the book is non-empty. That was found by running it, not by reading it.
+- `tests/test_cache_provenance.py`: the two pins of the retired order are replaced by their retirement tests, by function identity; the file still collects 20.
+
+**The published store, re-measured after the switch.**
+- Run: `scripts/measure_strategy_metrics.py --measured-on 2026-10-17`; snapshot evidence@7f6b45f3984b.
+- Every row's net, cagr, maxdd, trades and win equals the record's "after" column to two decimals: **0 mismatches against the prediction committed in 6fd7154**.
+- `series_sources` names 15 files, all `_daily`.
+
+**LEFTOVERS:**
+- CL-308 — MXNZAR.FOREX's daily file carries a 1000x vendor unit step on 2025-05-02 and its reverse on 2026-10-12, and g4's held book weights S-BG-7900 on it with no data guard (logged through the door into F03, needs a ruling)
+- LIMIT — MXNZAR's reliability flag stays False in the published store, as before: the flag is the publishing gate's and is unchanged; the seam is CL-308's
+- LIMIT — vendor adjustment stays retroactive (the point-in-time objection, §3): not this ruling, and recorded as CL-259's limit
+- LIMIT — the CL-279 ruling cell has two forms (vault HEAD's "RULED 2026-10-16 ... was: **YES**", and an uncommitted working-copy rewrite led by `**YES**`): R4 clause (a), two owners of one cell and neither mine; the dated note was appended to HEAD's form and the working copy left as it was

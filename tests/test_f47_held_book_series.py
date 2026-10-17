@@ -140,13 +140,14 @@ def test_the_forward_regime_labels_use_the_same_resolver():
 #: inst)` or branches on membership; held_book did neither, which is CL-147.
 #: A NEW consumer goes through `t0_parity.research_symbol` — the set may
 #: shrink as consumers migrate, never grow.
-HAND_READERS = {
-    "adaptive_apex/health/watcher.py",
-    "scripts/measure_strategy_metrics.py",
-    "scripts/mc_live_edge_monitor.py",
-    "scripts/t0_parity_run.py",
-    "scripts/t1_paper_run.py",
-}
+#:
+#: ~~{"adaptive_apex/health/watcher.py", "scripts/measure_strategy_metrics.py",
+#: "scripts/mc_live_edge_monitor.py", "scripts/t0_parity_run.py",
+#: "scripts/t1_paper_run.py"}~~ — SHRUNK TO EMPTY 2026-10-17 (CL-186, row L33's
+#: unfinished (b), finished under ledger addendum 777): the five migrated to
+#: `research_symbol` and, for the two daily runners' field override,
+#: `t0_parity.series_spec`, each reading the same value as before.
+HAND_READERS: set = set()
 
 
 def test_the_set_of_hand_readers_of_the_declaration_does_not_grow():
