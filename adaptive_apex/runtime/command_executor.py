@@ -201,7 +201,8 @@ def append_row(path: str, row: dict) -> dict:
     """Append one EVENT row. `seq` is the store's own row count — the
     fold orders by it, never by a clock."""
     rows, _ = read_rows(path)
-    row = dict(row)
+    from adaptive_apex.governance.live_root import stamp_row
+    row = stamp_row(row)  # CL-244, addendum 717 ruling 1: every record row carries the release id
     row["seq"] = len(rows)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "a", encoding="utf-8", newline="\n") as fh:

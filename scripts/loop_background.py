@@ -1886,8 +1886,11 @@ def main() -> None:
         except Exception:                               # noqa: BLE001
             _ct = None
         import hashlib as _hl
+        from adaptive_apex.governance.live_root import release_id_here as _rih
         _arm = _rec.arm(argv=sys.argv[1:], create_time=_ct,
-                        code=_hl.sha256(pathlib.Path(__file__).read_bytes())
+                        # CL-244 (addendum 717 ruling 1): the release id, or the
+                        # file digest alone in the working tree, as before
+                        code=(_rih() + ':' if _rih() else '') + _hl.sha256(pathlib.Path(__file__).read_bytes())
                         .hexdigest()[:16])
         log(f"run record (F09): run {_rec.run_id}; prior run "
             f"{_arm['prior_run_id']}; {_arm['abandoned']} abandoned judge(s) "

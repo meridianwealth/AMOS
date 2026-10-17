@@ -58,6 +58,8 @@ def append(root: str, row: dict) -> dict:
         raise OutboxMisuse(f"outbox row missing {missing}: {sorted(row)}")
     if row["kind"] not in KINDS:
         raise OutboxMisuse(f"outbox row kind {row['kind']!r} is not one of {KINDS}")
+    from adaptive_apex.governance.live_root import stamp_row
+    row = stamp_row(row)  # CL-244, addendum 717 ruling 1: every record row carries the release id
     p = path(root)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "a", encoding="utf-8") as fh:

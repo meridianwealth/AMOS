@@ -221,7 +221,31 @@ reading: once the release gate is routinely green, the cadence can shorten; the 
 
 ## 8. Simulation and the break test — `scripts/mc_cl244_release_model.py`
 
-*(§8)*
+**GREEN on the fixed seeds 7 and 11 and the fresh seed 20261017; twice identical (sha1 2e3a9e00df3b); six of six
+plants RED, each on its own invariant** — record `artifacts/mc_cl244_release_model_2026-10-17/result.json`.
+
+| invariant | worlds | what it holds | plant | red on |
+|---|---|---|---|---|
+| E export | 12 seeded repositories (random trees, LF and CRLF text, binary, a dirty working copy, excluded trees) | every exported file's bytes equal `git cat-file` of the commit's blob; nothing of the dirty copy inside; `.env` and `legend/` absent; every junction reaches the live folder | `copy-working-tree`, `archive-crlf` | E, T |
+| T tamper | 12 | a file edited, added or removed after export is refused by `verify` and by `adopt`; the restored bytes verify | `no-manifest` | T |
+| N inventory | 9 planted loops, 2–6 random acts each, under the REAL hook | the writes into the frozen copy are listed exactly, junction writes read JUNCTION, the git call and the `.env` read are seen, the condition is false iff a write was planted | `resolve-containment` | N |
+| M manager | 180 drawn worlds + the real module | `release_action`: other code → replace, same release with changed bytes → refuse, else keep; `_stand_down` refuses start / restart / ensure from a root that is not the current release, never from the current one or a tree with no release | `fingerprint-restart`, `no-stand-down` | M |
+
+**Two defects of the build, found by RUNNING the gate** (neither by reading): the archive pipe's unread tar padding
+hung `wait()` for thirty minutes on one seed and read a broken pipe on another — drained; a scratch repository
+without a `scripts/` folder raised in the builder.
+
+**The first REAL release, built from 3ced892** (`tools/release.py build --commit 3ced892`, 2026-10-17): 2,319 files,
+the folder is the commit, junctions `data` and `artifacts`, VERIFIED; its own manager's `status` reads every running
+loop as `OTHER CODE (working tree)` and the tree's as not-yet-standing-down (no release adopted). **Ruling 1's gate
+inside it: the suite ran in 452 s — 9,416 passed, 38 failed, 14 skipped — and reads PASS against the first
+release's own baseline.** Of the 38, 9 are the tree's standing set; **29 fail ONLY in a release, all readers of git
+history or of tree-only files**: `test_done_index` (8), `test_scenario_changes` (5), `test_change_ordering` (4),
+`test_cl255_census_reach` (3), `test_f36_stage_report_notes` (2), and one each in the citation, artifact-record,
+CLAUDE.md, register-order, executor-access and live-store tests. They are the suite asking git from a root that has
+none — a property of the TEST environment, not of the loops, and the reason the gate compares a release with the
+previous RELEASE's failing set (R-CL244-7), never with the tree's. Named here so the first adoption does not read
+them as new; a later act may teach those readers `live_root`, which is a test-side change outside this build.
 
 ## 9. Rulings — self-resolved, PROVISIONAL, routed to amos-assistant
 
@@ -287,7 +311,17 @@ a scenario or a threshold, or touches the scheduled task.
   Owed in the release script's next act, with the gate selection by import closure and a time budget stated.
 - **Rulings 3 and 4 are not built in this act**: the replay and window rule (§6) and the weekly probe (§7) are
   the next commits of this build, each with its own plant.
-- **The release id is on the pid record and on judged rows through `code_hash`; not yet on every record row**
-  (ruling 1's last clause): the writers are enumerated in the next act.
+- **The release id on record rows — BUILT 2026-10-17 (addendum 788).** `live_root.release_id_here()` reads the
+  running code's own root once per process (None in the tree, the stamp's id in a release) and `stamp_row` sets
+  `release` on a row unless the writer named one. Stamped: the pid record and the judged rows' `code_hash`
+  (addendum 786); the tester's progress rows, every paper-engine row (`t1_paper._append`: the T1 state snapshots
+  — ruling 3's *"its rows"*) and every telemetry row (trades, periods, exposure — `telemetry_store._append`); the
+  fabric's cycle row; the counterfactual's summary; the venue-fee ledger; the executor's event rows; the alerts
+  outbox; the regime loop's call rows; the cross-asset loop's four record shapes (sweep, bar, stall, refusal); the
+  fill capture's run records; the kappa collector's run rows and summaries; the creation loop's `run_start` `code`
+  field carries `<release id>:<digest>` in a release and the digest alone in the tree. `tests/test_release_rows.py`
+  walks the manager's `LOOPS` table: a loop added without a stamped writer fails there by name. **What is NOT
+  stamped:** rows written by one-off scripts a session runs from the tree (they are the tree's; their `code_hash`
+  says so), and the judged rows' many sub-writers that take their identity from `code_hash` already.
 - A release's frozen `config/` is read by the loops; a config edit reaches them at the next release — by design,
   and the two machine-written files are the exception R-CL244-5 removes.

@@ -204,8 +204,10 @@ def kraken_public_spread(*, instruments: Sequence[str], run_on: str, samples: in
 def append_rows(rows: Sequence[dict], root: str = HEALTH_DATA_DIR) -> str:
     os.makedirs(root, exist_ok=True)
     path = os.path.join(root, LEDGER_BASENAME)
+    from adaptive_apex.governance.live_root import stamp_row
     with open(path, "a", encoding="utf-8") as fh:
         for r in rows:
+            r = stamp_row(dict(r))  # CL-244, addendum 717 ruling 1: every record row carries the release id
             fh.write(json.dumps(r, sort_keys=True, ensure_ascii=False, default=str) + "\n")
     return path
 

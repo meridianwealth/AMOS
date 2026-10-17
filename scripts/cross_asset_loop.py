@@ -193,6 +193,12 @@ LEGACY_VERSION = C.CROSS_1
 #: That is deliberate and not an oversight: the F11 measurement's basis is a
 #: recorded window, and freezing it keeps that measurement reproducible.
 LOG = REPO / "data" / "loop_state" / "cross_asset_regime_calls.jsonl"
+
+
+def _stamp(row: dict) -> dict:
+    """CL-244 (addendum 717, ruling 1): every record row carries the release id."""
+    from adaptive_apex.governance.live_root import stamp_row
+    return stamp_row(row)
 POLL_SECONDS = 900          # 15 minutes; the panel changes once a day
 WINDOW = 300
 
@@ -606,7 +612,7 @@ def main(argv=None) -> int:
                 else None))
             if rec["as_of_bar"] in already:
                 continue
-            fh.write(json.dumps(rec) + "\n")
+            fh.write(json.dumps(_stamp(rec)) + "\n")
             written += 1
     skipped = len(sweep) - written
     if skipped:
@@ -631,7 +637,7 @@ def main(argv=None) -> int:
         stall["panel_definition"] = DEFINITION
         stall["estimator_version"] = ESTIMATOR_VERSION
         with LOG.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(stall) + "\n")
+            fh.write(json.dumps(_stamp(stall)) + "\n")
         print(f"  PANEL STALLED — panel ends {stall['panel_newest_bar']}, "
               f"newest emittable call {stall['newest_call_bar']}, nothing "
               f"new to emit; recorded as phase={PANEL_STALLED}")
@@ -653,10 +659,10 @@ def main(argv=None) -> int:
             # One row per DISTINCT refusal, so a producer that cannot advance
             # is on the record without a row every fifteen minutes.
             with LOG.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps({
+                fh.write(json.dumps(_stamp({
                     "recorded_at": datetime.now(timezone.utc).isoformat(),
                     "phase": PANEL_REFUSED, "panel_definition": DEFINITION,
-                    "reason": reason}) + "\n")
+                    "reason": reason})) + "\n")
         last_refusal = reason
         try:
             panel = load_panel()
@@ -687,7 +693,7 @@ def main(argv=None) -> int:
             models, ts=w[-1]["ts"], state=top, margin=margin, age=age,
             row=w[-1], prior=w[-1 - RX.HORIZON_BARS]))
         with LOG.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(rec) + "\n")
+            fh.write(json.dumps(_stamp(rec)) + "\n")
         print(f"  new bar {w[-1]['ts']}  ->  {top}")
 
 

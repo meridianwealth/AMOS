@@ -141,7 +141,8 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
     store) share nothing, so they run simultaneously; each still commits
     to its own file deterministically."""
     from concurrent.futures import ThreadPoolExecutor
-    row = {"cycle_on": on, "full_tick": False}
+    from adaptive_apex.governance.live_root import release_id_here
+    row = {"cycle_on": on, "full_tick": False, "release": release_id_here()}  # CL-244, addendum 717 ruling 1: every record row carries the release id
     # F14: the mark the fabric delta is measured from, taken BEFORE any work.
     fabric_before = _fabric_lines() if recorded_at else 0
 

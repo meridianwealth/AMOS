@@ -124,6 +124,7 @@ def collect(*, pairs: dict, minutes: float, call_gap_s: float, count: int,
                         continue
                     rec = ke.kappa_for_run(run, snap)
                     rec.update({"pair": sym, "venue_pair": pair, "run_on": run_on,
+                                "release": _release_id_here(),  # CL-244, addendum 717 ruling 1: every record row carries the release id
                                 "venue_offset_s": round(offset, 3),
                                 "collector_started": round(started, 3),
                                 "first_trade_id": run.fills[0].trade_id})
@@ -134,6 +135,7 @@ def collect(*, pairs: dict, minutes: float, call_gap_s: float, count: int,
             if r.get("collector_started") == round(started, 3)]
     summary = ke.summarise(rows, seed=20261015)
     summary["run_on"] = run_on
+    summary["release"] = _release_id_here()
     summary["pairs"] = pairs
     summary["minutes"] = minutes
     summary["venue_offset_s"] = round(offset, 3)
@@ -158,6 +160,13 @@ def today_utc() -> str:
     """The run day, read from the clock at the I/O boundary only."""
     import datetime as _dt
     return _dt.datetime.now(_dt.timezone.utc).date().isoformat()
+
+
+
+def _release_id_here():
+    """CL-244 (addendum 717, ruling 1): the release id of the code this run is."""
+    from adaptive_apex.governance.live_root import release_id_here
+    return release_id_here()
 
 
 def main(argv=None) -> int:

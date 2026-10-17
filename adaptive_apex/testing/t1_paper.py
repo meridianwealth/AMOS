@@ -93,6 +93,8 @@ def _read_state(path, strategy_id) -> Optional[dict]:
 
 
 def _append(path, row) -> None:
+    from adaptive_apex.governance.live_root import stamp_row
+    row = stamp_row(row)  # CL-244, addendum 717 ruling 1: every record row carries the release id (ruling 3: on the window's own rows)
     p = pathlib.Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("a", encoding="utf-8") as fh:

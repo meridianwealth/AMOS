@@ -102,6 +102,11 @@ TICKER = ("https://api.kraken.com/0/public/Ticker?pair="
 #: ruling — not deleted, not rewritten. Its content was copied here
 #: byte-identical (171,602 rows) so the record moved rather than restarted.
 LOG = REPO / "data" / "loop_state" / "regime_loop_calls.jsonl"
+
+
+def _release_id_here():
+    from adaptive_apex.governance.live_root import release_id_here
+    return release_id_here()
 POLL_SECONDS = 60
 
 
@@ -296,6 +301,7 @@ def main() -> int:
                 "seed_gap_days": seed_gap.get(sym),
                 "write_reason": ("first-poll" if polls == 1 else
                                  "bar-roll" if rolled else "label-change"),
+                "release": _release_id_here(),  # CL-244, addendum 717 ruling 1: every record row carries the release id
             }
             with LOG.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(rec) + "\n")

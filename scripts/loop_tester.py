@@ -133,6 +133,8 @@ def forward_learning(on: str) -> dict:
 
 
 def _progress(row: dict) -> None:
+    from adaptive_apex.governance.live_root import stamp_row
+    row = stamp_row(row)  # CL-244, addendum 717 ruling 1: every record row carries the release id
     PROGRESS.parent.mkdir(parents=True, exist_ok=True)
     with PROGRESS.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")

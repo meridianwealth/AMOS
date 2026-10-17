@@ -177,6 +177,8 @@ def run_once(*, run_on: str, budget_s: float, workers: int, dry_run: bool,
                            reference_pass_rate=ref_rate, reference_basis=ref_basis,
                            pool_witness=witness)
     summary["registry_basis"] = reg["basis"]
+    from adaptive_apex.governance.live_root import release_id_here
+    summary["release"] = release_id_here()  # CL-244, addendum 717 ruling 1: every record row carries the release id
     # CL-232 (F66 second fold, 2026-10-14): the dated summary is a RECORD in
     # the same append-only folder. It was written in place on every run, so
     # a second run of one day (a restart, a retry) rewrote a committed one.

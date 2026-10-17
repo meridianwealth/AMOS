@@ -85,7 +85,8 @@ class CaptureRun:
     error: Optional[str] = None          # the exception TYPE only
 
     def as_record(self) -> dict:
-        return asdict(self)
+        from adaptive_apex.governance.live_root import stamp_row
+        return stamp_row(asdict(self))  # CL-244, addendum 717 ruling 1: every record row carries the release id
 
 
 @dataclass(frozen=True)

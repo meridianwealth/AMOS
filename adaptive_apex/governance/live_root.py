@@ -125,6 +125,33 @@ def code_hash(root=None) -> str:
     return ident["release_id"] or ident["commit"] or "unknown"
 
 
+_HERE: dict = {}
+
+
+def release_id_here() -> Optional[str]:
+    """The release id of the code THIS PROCESS runs — the root that holds this
+    very module — or None in the working tree. Addendum 717, ruling 1 (*"Every
+    record row carries the release id"*) and ruling 3 (*"the release id is
+    recorded on its rows"*): every record writer stamps `"release"` with this
+    value, so a row written by a release names it and a row written by the
+    tree says so with None. Computed once per process: the code a process
+    runs cannot change under it, and a stamp is read once, not per row."""
+    if "id" not in _HERE:
+        try:
+            _HERE["id"] = release_id(root_of(__file__))
+        except Exception:
+            _HERE["id"] = None
+    return _HERE["id"]
+
+
+def stamp_row(row: dict) -> dict:
+    """`row` with `"release"` set to this process's release id unless the
+    writer already set one (a replay stamping the release it replays)."""
+    row = dict(row)
+    row.setdefault("release", release_id_here())
+    return row
+
+
 def env_file(root=None) -> Path:
     """The `.env` the live tree holds. A release never carries one."""
     return live_root(root) / ".env"
