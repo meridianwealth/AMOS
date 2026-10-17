@@ -265,8 +265,10 @@ def main(argv=None):
            "gates_constant_false": gates_pinned,
            "live_replay": live_replay(),
            "role": "RECORDED: the live replay selects nothing and gates nothing"}
-    pathlib.Path(args.out).write_text(json.dumps(out, indent=1, sort_keys=True),
-                                      encoding="utf-8")
+    # The record never overwrites one that says something else (CL-232):
+    # a differing run goes to scratch, with how to keep it.
+    from adaptive_apex.governance.gate_report import write_record
+    write_record(json.dumps(out, indent=1, sort_keys=True), args.out)
     print(f"{out['verdict']}: I1-I7 failures on {len(real_fails)} of {len(seeds)} seeds; "
           f"presence-only RED on every seed: {presence_caught} ({presence_kinds})")
     lr = out["live_replay"]
