@@ -86335,6 +86335,17 @@ FILES: `MILESTONE_LEDGER.md` (this addendum).
 RULINGS: none asked; none self-resolved (an engineering cadence, stated a priori; R-CL223-1 unchanged in rule, its figure now dated and moving).
 FILES: `scripts/measure_kraken_kappa.py`, `scripts/daemon_manager.py`, `adaptive_apex/execution/kappa_estimate.py`, `scripts/mc_f10_cost_knowledge_and_bounds.py`, `tests/test_f10_cost_knowledge_and_bounds.py`, `artifacts/f10_cost_knowledge_and_bounds_2026-10-17_cl311/result.json`, `research/R-F10-COST-KNOWLEDGE-AND-BOUNDS.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `tools/fold_pending/F10_cl311_apply_fold.py`, `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`.
 
+*Dated note, 2026-10-17 (same session, prod-07) — the after-suite and the ratchet reading.*
+
+**Suite, after** (started on HEAD 7882a5a with this act's edits in the tree): 9,428 collected — 9,409 passed, 11 failed, 8 skipped (13 min 42 s), against addendum 778's after-suite of 9,381 / 9,353 / 20 / 8. NO new failure; nine CLEARED, among them every register reader that the bare pipes of addendum 778's cell had broken (`tests/test_register_row_shape.py`, `tests/test_register_order_is_derived.py`, `tests/test_register_schema_conformance.py`, `tests/test_f46_register_shape.py`) and the two peers' mid-run writes. The 11 that remain are the estate's standing failures before this build plus the ratchet pair in `tests/test_one_register.py`, which is the next paragraph.
+
+**The ratchet, measured, not set.** `UNFOLDED_CL_BASELINE` was prod-f7's and then prod-18's unit and is not touched by this act; HEAD carries 48. On HEAD-plus-mine (repo c282fa9, whose dispositions include prod-49's "309"; vault 809dfc8 in a temp copy) the filter reads **50**: CL-311 is +1 logged and −1 folded in one act, and the +2 against the literal are F05's door rows at vault HEAD (CL-308, CL-312, with CL-307 and CL-310 already counted in HEAD's 48), which prod-2f's six-disposition commit lowers when it lands. The live vault working copy reads higher still with peers' uncommitted rows.
+
+**Two bookkeeping lines of this act are not yet at HEAD:** the door's `"CL-311": "K01"` in `adaptive_apex/health/benchmark.py` `FAULT_CLASS` and `"311"` in F10's rows tuple in `tools/fold_clusters.py`, held by prod-18's F91 claim at the time of writing (queued; they land in their own commit as CL-306's did at f3b3137).
+
+RULINGS: none asked in this note.
+FILES: none added.
+
 ## Addendum 785 — F91 `SESSION-ACCOUNTABILITY` built (session adaptive-apex-oneclick-prod-18): addendum 773's ruling has a mechanism. Every cluster has a recorded owner, every new fault row inherits it (or the door refuses the row), DONE is verified mechanically and closable by the owning session, and the nightly names stalls, orphans, released claims and reopenings by session; in SHADOW (2026-10-17)
 
 **The ruling built.** Addendum 773, Hussain, verbatim: *"I need to hold each session, accountable for its action and its tests and its responsibility, I dont want sessions to finish the job half done"*. It was handed to this session by amos-assistant at his direction; after a pause Hussain confirmed it in this session ("resume").
