@@ -39,6 +39,7 @@ not read (it expires and is not in the commit). No wall clock is read:
 """
 from __future__ import annotations
 
+import os
 import subprocess
 from dataclasses import dataclass
 from typing import List, Optional, Sequence, Tuple
@@ -139,11 +140,39 @@ def _receipt(run_on: str, outcome: str, note: str, detail: str) -> CheckReceipt:
                         seed=None, inputs_note=note, detail=detail)
 
 
-def commit_route_receipt(run_on: str, repo: str = ".", shadow: bool = False
-                         ) -> Tuple[CheckReceipt, List[Commit]]:
+def default_vault() -> Optional[str]:
+    """The vault the register and fault log live in, when it is a git repository
+    on this machine (`AMOS_VAULT`, else the default path); None otherwise."""
+    v = os.environ.get("AMOS_VAULT") or os.path.expanduser("~/Documents/AMOS-vault")
+    return v if os.path.exists(os.path.join(v, ".git")) else None
+
+
+_DEFAULT = object()
+_RANK = {"AMBER": 3, "ERROR": 2, "GREEN": 1, "SKIPPED": 0}
+
+
+def commit_route_receipt(run_on: str, repo: str = ".", shadow: bool = False,
+                         vault=_DEFAULT) -> Tuple[CheckReceipt, List[Commit]]:
+    """CL-304 (F21, 2026-10-17): the VAULT is read too — the second repository
+    `tools/safe_commit.py --repo` commits, whose register and fault log every
+    fold reads. Each repository is classified on its own history (its own
+    adoption point, derived from its own first trailer-carrying commit), and the
+    receipt takes the worse reading, naming both. `vault=None` reads this
+    repository alone, as before; with no vault on the machine nothing changes."""
     try:
         commits = read_commits(repo)
     except (OSError, RuntimeError) as e:
         return _receipt(run_on, "ERROR", "git log", f"the branch history could not be read: {e}"), []
     adoption, graded = classify(commits)
-    return receipt_from(run_on, adoption, graded, shadow), graded
+    own = receipt_from(run_on, adoption, graded, shadow)
+    v = default_vault() if vault is _DEFAULT else vault
+    if not v:
+        return own, graded
+    try:
+        vadoption, vgraded = classify(read_commits(v))
+        other = receipt_from(run_on, vadoption, vgraded, shadow)
+    except (OSError, RuntimeError) as e:
+        other = _receipt(run_on, "ERROR", "git log (vault)", f"the vault history could not be read: {e}")
+    outcome = max((own.outcome, other.outcome), key=lambda o: _RANK.get(o, 2))
+    return _receipt(run_on, outcome, f"{own.inputs_note}; and the vault at {v}",
+                    f"estate: {own.detail} || vault: {other.detail}"), graded
