@@ -35,7 +35,6 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from adaptive_apex.alerts import rulings as RL  # noqa: E402
-from adaptive_apex.governance import assignments as A  # noqa: E402
 from adaptive_apex.governance import gate_report  # noqa: E402
 from adaptive_apex.governance import ruling_record as RR  # noqa: E402
 
@@ -145,6 +144,7 @@ def board(vault: Path, assign_root: Path) -> str:
     fc = importlib.util.module_from_spec(spec)
     sys.modules["_fc_gate"] = fc
     spec.loader.exec_module(fc)
+    from adaptive_apex.governance import assignments as A    # F91's (prod-18): imported when used
     old_env, old_repo = os.environ.get("AMOS_VAULT"), A.REPO
     os.environ["AMOS_VAULT"] = str(vault)
     A.REPO = assign_root
@@ -248,6 +248,7 @@ def world(seed: int, plant: str, tmp: Path) -> dict:
     done = fcl.done_keys()
     n5, row5 = next((n, r) for n, r, s in REAL_FIVE if not s and RR.cluster_of(r) not in done)
     cl = RR.cluster_of(row5)
+    from adaptive_apex.governance import assignments as A    # F91's (prod-18): imported when used
     sess = "prod-gate-owner"
     a1 = RR.assign(row5, addendum=n5, by="mc", on="2026-10-17", session=sess, root=aroot / A.STORE_REL)
     out = board(v4, aroot)
