@@ -155,3 +155,17 @@ Ruled 2026-10-16: R-CL48-1 ("yes", addendum 764) as the design; B refused; prere
 Ruled 2026-10-16: CL-284 ("wyes" = yes, addendum 765) — LIQUID_TICK removed, (a prime); F10 has a build row.
 
 Ruled 2026-10-16: CL-45/51 (D) (addendum 767); RAISED: completeness judged in the creation loop (same addendum).
+
+Ruled 2026-10-16: CL-72 ("yes", addendum 768) — register FOREX/HK/AU/TO calendars (a); F14 has a build row (CL-182).
+
+Received 2026-10-16: prod-e0 adopt-under-cooldown (addendum 769, 088a362) — DONE. Raised: D7 §3.2 amendment (§51), rec ADOPT with replication criterion; price: window 3,767 daily bars (~10y crypto) per decision. Provisionals R-ADOPT-1..5. CORRECTION: addendum 717 (release model) reads ACCEPTED conditional on the inventory, none of six build steps started — not "awaiting acceptance" as this list said above.
+
+Received 2026-10-16: prod-18 F86 (addendum 766, a74b5c7/ec7346f) — research DONE, 4 rows OPEN (CL-291/293/294/296). Raised: R-F86-A (keep I54 quiet-close, name QUIET_UNMARKED). Provisionals R-F86-1..4, not in force. Design: RETIRE_WITH_PROOF (DONE + detector quiet 3 run days) / FALSE_DONE (detector fires after DONE -> stays OPEN, AMBER).
+
+Received 2026-10-16: prod-49 F22 third fold (addendum 762; 324b210..0e89ce2) — CLUSTER CLOSED 16/16. No rulings. Provisionals R-CL233-1, R-CL236-1, R-CL244-1, R-CL244-2, R-CL288-1, R-CL289-1 (all break-tested, in force).
+
+Received 2026-10-16: prod-8a F70 (addendum 770, b1aa9a2/4fefcef) — CLUSTER CLOSED 0/9 open. No rulings. Provisionals R-CL285-1, R-CL285-2. New faults CL-297 (EMA id-cache, F67), CL-302 (safe_commit worktree seam, F21).
+
+Received 2026-10-16: prod-7a completeness (addendum 771, 110bc40) — research DONE. Raised: gate-or-record (rec R-CC-1 record now, gate later only on kinds a record cannot repair). Provisional R-CC-1 in force. New faults CL-298 (F88, wire recorder + bases), CL-299 (F89 seasonality window, eng).
+
+Received 2026-10-16: prod-c5 F12 (D) act (addendum 772, 81d65f1) — three schedules registered (SPY 8.68 / EURUSD 5.40 / XAUUSD 10.48 bps rt), arms re-run on 5 instruments. Raised: CL-45/51 (A) vs (B) — rec (B) pooled, cost-conditional; CL-51 merge line 0.95 (3.5% pairs, 9% members, no cell collapses). Provisionals R-F12-1..3 (the three schedules; alt (iv) leave gold to the login). New faults CL-300 (fx USD 2 min as add), CL-301 (metal class by suffix).
