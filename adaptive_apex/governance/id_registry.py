@@ -1639,6 +1639,9 @@ CL_DISPOSITION: dict = {
     # option a-prime) - a quote record where one exists, else the thin rule
     # regardless of volume.
     "284": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    # F10, the check repair of its own gate (2026-10-17, prod-07, onto L67):
+    # the clean kappa subset has one owner and I9 cannot pass on no bound.
+    "306": "CR-COST-KNOWLEDGE-AND-BOUNDS",
 }
 
 

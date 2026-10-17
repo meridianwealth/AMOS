@@ -83,6 +83,56 @@ MAX_SNAPSHOT_AGE_S = 15.0
 #: A PRIORI: below this a bootstrap quantile is a resample of a handful.
 MIN_INFORMATIVE = 20
 
+#: THE CLEAN SUBSET — the one definition (CL-306, 2026-10-17). A run is CLEAN
+#: when its first fill sat within `CLEAN_TOUCH_TOL_BPS` of the snapshot's
+#: touch (the book had not moved) AND the snapshot was under `CLEAN_MAX_AGE_S`
+#: old at the run. Both figures are the research note's own rule
+#: (`research/R-F10-COST-KNOWLEDGE-AND-BOUNDS.md` §4: "first fill at the
+#: snapshot touch, snapshot under 2 s"), which `R-CL223-1` (ratified, ledger
+#: addendum 758) stands on: n = 110, median 0.74, lower 95% bound 0.35 over
+#: both runs. The F10 gate used to restate this filter with `r.get(k) or 9`,
+#: which turns an EXACT-touch distance of 0.0 into 9 bps and dropped 106 of
+#: the 110 - the gate then read n = 4 with no bound and passed vacuously.
+#: Read this function; never restate the rule.
+#: STATED LIMIT, measured 2026-10-17 on the live store: the tolerance is not
+#: innocuous - at 0.5 bps (n = 172) the median falls to 0.18 and at 0.25
+#: (n = 32) to 0.0, because the ratio is bimodal and the off-touch rows pile
+#: at 0 (hidden size, fade). The DECISION R-CL223-1 keys on (lower bound
+#: below 0.5, so the touch charge stands) is the same at every tolerance
+#: tried; the FIGURE is the 0.05 bps rule's.
+CLEAN_TOUCH_TOL_BPS = 0.05
+CLEAN_MAX_AGE_S = 2.0
+
+
+def _num(r: dict, key: str):
+    """A recorded number, or None — never `or <default>`: 0.0 is a value."""
+    v = r.get(key)
+    if v is None:
+        return None
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def clean_subset(rows: Sequence[dict], *, touch_tol_bps: float = CLEAN_TOUCH_TOL_BPS,
+                 max_age_s: float = CLEAN_MAX_AGE_S) -> List[dict]:
+    """The informative runs whose first fill sat within `touch_tol_bps` of the
+    snapshot touch and whose snapshot was under `max_age_s` old. A row with
+    either field absent is NOT clean (it cannot be shown to be); a row whose
+    distance is exactly 0.0 IS (it is the cleanest there is)."""
+    out = []
+    for r in rows:
+        if not r.get("informative") or r.get("kappa") is None:
+            continue
+        d = _num(r, "first_fill_vs_touch_bps")
+        a = _num(r, "snapshot_age_s")
+        if d is None or a is None:
+            continue
+        if abs(d) < touch_tol_bps and a < max_age_s:
+            out.append(r)
+    return out
+
 
 class KappaMisuse(ValueError):
     """A caller error — never raised for an absent measurement."""

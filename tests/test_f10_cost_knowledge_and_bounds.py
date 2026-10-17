@@ -370,6 +370,62 @@ def test_the_f10_gate_runs_the_two_cl284_plants_and_records_the_before_after():
     assert live and all('d.case == "LIQUID_TICK"' in l for l in live), live
     assert 'REGISTERED_US = (("AMD.US", "FLOOR_OR_CONSTANT", None)' in src
 
+
+# ── CL-306: one owner for the clean kappa subset; no vacuous pass ────────────
+
+def _krow(touch, age, kappa=0.5, informative=True):
+    return {"informative": informative, "kappa": kappa,
+            "first_fill_vs_touch_bps": touch, "snapshot_age_s": age, "pair": "X"}
+
+
+def test_the_clean_subset_keeps_an_exact_touch_row_and_drops_an_absent_field():
+    """CL-306's defect in one line: `r.get(k) or 9` read 0.0 as 9 bps. The
+    owner keeps 0.0 (the cleanest run there is), drops None (unknowable),
+    and refuses a row a hair outside either bound."""
+    rows = [_krow(0.0, 0.1), _krow(-0.0, 1.999), _krow(0.049, 0.5), _krow(0.05, 0.5),
+            _krow(0.0, 2.0), _krow(None, 0.5), _krow(0.0, None), _krow(0.0, 0.5, informative=False),
+            _krow(0.0, 0.5, kappa=None), _krow(-0.03, 0.0)]
+    kept = ke.clean_subset(rows)
+    assert len(kept) == 4 and all(abs(r["first_fill_vs_touch_bps"]) < 0.05 for r in kept)
+    assert ke.CLEAN_TOUCH_TOL_BPS == 0.05 and ke.CLEAN_MAX_AGE_S == 2.0
+    # the bug, replanted on the same rows, loses the exact-touch rows
+    buggy = [r for r in rows if r.get("informative")
+             and abs(float(r.get("first_fill_vs_touch_bps") or 9)) < 0.05
+             and float(r.get("snapshot_age_s") or 99) < 2.0]
+    assert len(buggy) < len(kept)
+
+
+def _gate():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "mc_f10_gate", REPO / "scripts" / "mc_f10_cost_knowledge_and_bounds.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_i9_fails_rather_than_passes_when_the_clean_subset_cannot_bound():
+    g = _gate()
+    unbounded = {"store_rows": 100, "hidden_evidence_runs": 3, "pooled": {"informative": 90},
+                 "clean": {"informative": 4, "kappa_median": 0.2, "kappa_lower95": None}}
+    ok, why = g.inv_kappa_decision(unbounded)
+    assert ok is False and "UNMEASURED" in why and "vacuous" not in why
+    bounded = dict(unbounded, clean={"informative": 110, "kappa_median": 0.74, "kappa_lower95": 0.35})
+    ok, why = g.inv_kappa_decision(bounded)
+    assert ok is True and "STANDS" in why
+    p2 = dict(unbounded, clean={"informative": 110, "kappa_median": 0.9, "kappa_lower95": 0.6})
+    assert g.inv_kappa_decision(p2)[0] is False
+
+
+def test_the_gate_reads_the_estimators_clean_subset_and_plants_the_bug():
+    src = (REPO / "scripts" / "mc_f10_cost_knowledge_and_bounds.py").read_text(encoding="utf-8")
+    assert "ke.clean_subset(rows)" in src and '"clean-emptied"' in src
+    live = [l for l in src.splitlines()
+            if 'r.get("first_fill_vs_touch_bps") or 9' in l and not l.lstrip().startswith("#")]
+    # the falsy restatement, in its CODE form, survives only inside the plant
+    assert len(live) == 1
+    assert src.index('if name == "clean-emptied"') < src.index('float(r.get("first_fill_vs_touch_bps") or 9)')
+
 # ── CL-223 ───────────────────────────────────────────────────────────────────
 
 def _book(depth=1.0):

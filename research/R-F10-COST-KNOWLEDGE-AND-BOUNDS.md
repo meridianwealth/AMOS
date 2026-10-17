@@ -254,3 +254,62 @@ When CL-286 lands and the sampler counts a stratified US subset: for each of the
 **Agreement (§11):** the three legs agree. The code now reads the record the registry read; the ledger's ruling is executed in its own words; the literature predicts the over-charge the measurement shows on the 44 names, and that over-charge is in the direction every leg calls safe.
 
 *Dated note, 2026-10-17, same session, under §11.8:* one more leftover, found by reading the gate's own output while re-running it and logged through the door after R4 (its 2026-10-16 record already carried the reading, so it is not a store regression): the gate's I9 clean kappa subset is n = 4 with no bound, against this note's §4 / §7 n = 110 with a lower bound of 0.35 — two owners of one "clean" definition, and an invariant that passes vacuously on an empty bound — `CL-306` (F10, K05, OPEN; the next F10 window's work, not this build's: it is a check change outside CL-284's diff). The ratchet literal is unchanged in value (53: −1 CL-284, +1 CL-306), measured on HEAD-plus-mine.
+
+
+## 12. CL-306 — the clean kappa subset has one owner, and I9 cannot pass on no bound (built 2026-10-17, session prod-07, under ledger addendum 778)
+
+*A CHECK repair, its own act (R3): nothing in CL-284's build is touched. Taken on amos-assistant's instruction under addendum 773 (a row logged into a handed cluster belongs to that session).*
+
+### 12.1 Station 1 — re-verified on HEAD f3b3137
+
+The gate's `kappa_live` filtered the live store with `abs(float(r.get("first_fill_vs_touch_bps") or 9)) < 0.05 and float(r.get("snapshot_age_s") or 99) < 2.0` and read n = 4, `kappa_lower95` None; `inv_kappa_decision` then returned OK because `lo is not None and lo >= 0.5` is False on None. The 2026-10-16 and 2026-10-17 records both carry `clean.runs = 4`. Holds, exactly.
+
+### 12.2 R4 — routed, and the contradiction resolved at step 1
+
+1. **Own data.** The live store has 6,581 rows, 948 informative. Of the informative rows, 155 have `first_fill_vs_touch_bps` EXACTLY 0.0 — the first fill at the snapshot touch, the cleanest run there is. In Python `0.0 or 9` is 9: the gate's filter read every one of them as 9 bps off the touch and dropped them. With the field read as a number (None only when absent), the SAME rule — |distance| < 0.05 bps, snapshot age < 2 s — gives:
+
+| subset | n | median | lower 95% | upper 95% |
+|---|---|---|---|---|
+| both runs, 0.05 bps, < 2 s (the rule) | **110** | **0.7396** | **0.3455** | 0.9170 |
+| run 1 (2026-10-15) alone | **63** | **0.3189** | 0.0000 | 0.8461 |
+| run 2 (2026-10-16) alone | 47 | 1.0000 | 0.7383 | 1.0075 |
+| the gate's buggy read | 4 | 0.2030 | none | none |
+
+Those are the note's §4 figures (n 110 / 0.74 / 0.35; run 1 n 63 / 0.32) to the digit. **The two owners never disagreed on the definition; the gate's restatement of it was wrong.** R4 clause (a) is answered at step 1 and the finding is the restatement.
+2. **The docstring.** `kappa_estimate.summarise`'s basis says *"read the clean subset, never the pooled figure"* and defined no clean subset — the definition lived only in the note's prose and the gate's code, which is how a restatement could drift.
+3–6. The provenance of 0.05 bps / 2 s is the note's §4 (the fold's own a-priori rule); the consumer is R-CL223-1 (ratified, addendum 758) through gate I9; the records carry the buggy reading; the ledger records the right figure.
+7. No literature leg: a falsiness bug is not a research question.
+
+### 12.3 The gap (R3) and what the mechanism does beyond the check
+
+**Missing:** one owner for "clean". **Built:** `kappa_estimate.CLEAN_TOUCH_TOL_BPS = 0.05`, `CLEAN_MAX_AGE_S = 2.0`, `_num()` (a recorded number or None, never `or default`) and `clean_subset(rows)`; the gate reads it and restates nothing. Beyond the check: any future reader (the collector's summary, a health question, the CL-216 gate's `--kappa-floor` input) reads the same subset; a row with either field ABSENT is refused as unknowable rather than defaulted either way; the tolerance is a named parameter so a sensitivity read is one call.
+
+**I9 no longer passes on nothing.** With no bound (n under `MIN_INFORMATIVE`) it FAILS and says UNMEASURED: the touch charge then stands by R-CL216-3's default, not on a measurement — which is a true statement the old OK concealed. With a bound it holds only when n ≥ 20 and the bound is below 0.5.
+
+### 12.4 Measured — the tolerance is not innocuous, the decision is
+
+| tolerance (bps), age < 2 s | n | median | lower 95% | P2 (≥ 0.5)? |
+|---|---|---|---|---|
+| 0.00 (exact touch) | 106 | 0.768 | 0.346 | no |
+| 0.05 (the rule) | 110 | 0.740 | 0.346 | no |
+| 0.25 | 138 | 0.414 | 0.206 | no |
+| 0.50 | 172 | 0.182 | 0.000 | no |
+| 1.00 | 232 | 0.073 | 0.000 | no |
+
+Every row is read through the new owner (`clean_subset(rows, touch_tol_bps=...)`). Off-touch rows pile at 0 — hidden size and fade — so a wider tolerance pulls the median down, and the bimodality the estimator's docstring names is visible in the IQR of the rule's subset (0.0 to 1.01; 79% marketable-limit, censored DOWN). **The decision R-CL223-1 keys on is the same at every tolerance:** the lower bound never reaches 0.5. The bound is seed-stable (0.346 on seeds 20261016 / 7 / 11; 0.352 on 20261017). No ruling re-opens; the ruling's figures are reproduced, not changed.
+
+### 12.5 Break test
+
+- **Gate:** GREEN on the fixed seeds 20261016 / 7 / 11 — 10 of 10 invariants, 7 of 7 plants RED (record sha1 ef520d57691d); fresh seed 20261017 GREEN, 10 of 10 (criterion sha1 31e7d412bfe7 unchanged). New plant `clean-emptied` replants the bug verbatim (the `or 9` filter in place of `clean_subset`) and goes RED on I9; the six earlier plants fire their own invariants.
+- **Tests** (`tests/test_f10_cost_knowledge_and_bounds.py`, 32 → 35): the owner keeps an exact-touch 0.0 and a −0.0, drops None on either field, refuses 0.05 and 2.0 themselves, and the buggy filter loses rows on the same planted set; `inv_kappa_decision` FAILS with UNMEASURED on no bound, holds on n 110 / 0.35, and fails on a bound of 0.6 (P2); the gate's source reads `ke.clean_subset` and the `or 9` form survives in code only inside the plant.
+- **Two of this act's own first runs were wrong, on record.** (i) The source-scan test matched the docstring's prose and the R24 line and was tightened to the bug's code form. (ii) The first gate re-run (record `artifacts/f10_cost_knowledge_and_bounds_2026-10-17_cl306/result.json`, RED, kept) read `clean-emptied` as MISSED: `run()` took the live kappa reading OUTSIDE the `with planted()` block, after the plant was restored, and from a cache shared across plant runs — so no plant on the live read could ever have fired, which means the `kappa-vs-mid` plant was only ever seen by I8's planted books, never by I9. The live read now happens inside the planted block and is re-read under every plant; the corrected run is record `_cl306b`. No check moved.
+
+### 12.6 Checklist and leftovers
+
+No holdout reused; no label is hindsight; small N: the rule's n = 110 clears `MIN_INFORMATIVE` with room, run 1 alone (63) too; no trials uncounted (one definition, the note's own, five tolerances read and all shown); no cost changes; no settled ruling re-opens (R-CL223-1 reproduced); nothing duplicated (one owner replaces a restatement). The gate's 2026-10-17 record of the CL-284 build keeps its buggy I9 reading as history; the re-run is its own dated record.
+
+**LEFTOVERS:** the 2026-10-16 and 2026-10-17 records' `kappa_live.clean` blocks carry the buggy n = 4 — `LIMIT - records are append-only; the re-run's record is the corrected reading and the addendum says which is which`; the collector's own summaries ledger still reports no clean block — `LIMIT - one owner exists now; wiring the summary is the collector's next run, outside this check repair`.
+
+RULINGS: none asked; none self-resolved.
+
+**Agreement (§12):** the note, the ruling and the gate now read one subset, and the figure each cites is the one the live store returns.

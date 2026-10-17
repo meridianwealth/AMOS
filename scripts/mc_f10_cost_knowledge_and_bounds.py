@@ -34,9 +34,15 @@ I8 KAPPA_RECOVERED        on planted books with a known hidden fraction, the
                           kappa estimator recovers the planted kappa (median
                           within 0.1) and reads 1.0 with no hidden size.
 I9 KAPPA_DECISION         the live kappa store's clean-subset lower 95% bound
-                          is computed, and the charge rule R-CL216-3 stands on
-                          it: P2 (charge the walk) needs a floor >= 0.5, the
-                          break world it failed; below that the touch stays.
+                          IS computed (the subset is `kappa_estimate.clean_subset`,
+                          the one owner since CL-306, and reaches MIN_INFORMATIVE)
+                          and the charge rule R-CL216-3 stands on it: P2 (charge
+                          the walk) needs a floor >= 0.5, the break world it
+                          failed; below that the touch stays. A subset too small
+                          to bound reads UNMEASURED and FAILS this invariant —
+                          never a vacuous pass (CL-306: the gate's own restated
+                          filter `r.get(k) or 9` dropped every exact-touch row
+                          and read n = 4, no bound, OK; corrected 2026-10-17).
 I10 LIQUID_TICK_RETIRED   (CL-284, added 2026-10-17) on every cached US name
                           NO derivation reads LIQUID_TICK; every name the old
                           liquid branch would have taken (known ADV >= 1M) is
@@ -93,7 +99,8 @@ R24 = {
             "--plant-case-collapsed: every US name charged the constant -> I5",
             "--plant-kappa-vs-mid: the estimator measures against the mid, not the touch -> I8",
             "--plant-quote-ignored: the derivation never reads the quote record -> I5 (v2 half), I10",
-            "--plant-future-quote: a quote run dated on the cell's day is counted -> I10"],
+            "--plant-future-quote: a quote run dated on the cell's day is counted -> I10",
+            "--plant-clean-emptied: the clean filter restated with `or 9` (CL-306's own bug) -> I9"],
     "green": ["the as-built code over the same caches, store and worlds: 10 of 10 invariants hold"],
     "same_path": "each plant wraps the SAME functions the healthy run calls, on the same inputs",
     "seeds": {"fixed": [20261016, 7, 11], "fresh": "--seed <the run day>"},
@@ -113,10 +120,15 @@ CONSTANT_RT = 2 * 5.51 / 1e4
 #: ~~f10_cost_knowledge_and_bounds_2026-10-16~~ — that record stands as the
 #: fold's own (addendum 753) and is never overwritten; the CL-284 re-run
 #: (addendum 765's build) is its own dated record.
-ARTIFACT = os.path.join("artifacts", "f10_cost_knowledge_and_bounds_2026-10-17",
+#: ~~f10_cost_knowledge_and_bounds_2026-10-17~~ — the CL-284 build's record
+#: (addendum 774), kept; the CL-306 repair's re-run is its own record.
+#: ~~f10_cost_knowledge_and_bounds_2026-10-17_cl306~~ — the first CL-306 re-run,
+#: RED: plant `clean-emptied` MISSED because `run()` reused the cached live
+#: reading under a plant; kept as that finding. The corrected run is _cl306b.
+ARTIFACT = os.path.join("artifacts", "f10_cost_knowledge_and_bounds_2026-10-17_cl306b",
                         "result.json")
 PLANTS = ("known-by-ignored", "floor-dropped", "case-collapsed", "kappa-vs-mid",
-          "quote-ignored", "future-quote")
+          "quote-ignored", "future-quote", "clean-emptied")
 #: The quote record every derivation in this gate reads: the COMMITTED
 #: 2026-09-30 slice of the account's own ledger, so the record is a pure
 #: function of tracked bytes (the live E-class ledger holds the same rows).
@@ -137,9 +149,16 @@ REGISTERED_US_V2 = (("AMD.US", "QUOTE_P90", 9.14), ("CHRW.US", "QUOTE_P90", 16.1
 
 @contextlib.contextmanager
 def planted(name):
-    saved = (bc.price_window, cl.derive_us_equity, ke.kappa_for_run, cl.quote_record)
+    saved = (bc.price_window, cl.derive_us_equity, ke.kappa_for_run, cl.quote_record,
+             ke.clean_subset)
     try:
-        if name == "quote-ignored":
+        if name == "clean-emptied":
+            # CL-306's own defect, replanted: `or 9` reads an exact-touch 0.0 as 9 bps
+            ke.clean_subset = lambda rows, **kw: [
+                r for r in rows if r.get("informative")
+                and abs(float(r.get("first_fill_vs_touch_bps") or 9)) < 0.05
+                and float(r.get("snapshot_age_s") or 99) < 2.0]
+        elif name == "quote-ignored":
             cl.quote_record = lambda *a, **k: None
         elif name == "future-quote":
             orig_q = saved[3]
@@ -187,7 +206,8 @@ def planted(name):
             ke.kappa_for_run = k
         yield
     finally:
-        bc.price_window, cl.derive_us_equity, ke.kappa_for_run, cl.quote_record = saved
+        (bc.price_window, cl.derive_us_equity, ke.kappa_for_run, cl.quote_record,
+         ke.clean_subset) = saved
 
 
 # ───────────────────────────────────────────────────────────── CL-222 / CL-229
@@ -516,9 +536,10 @@ def inv_kappa_recovered(seed):
 
 def kappa_live(seed):
     rows = ke.read_store(os.path.join(REPO, ke.KAPPA_STORE))
-    clean = [r for r in rows if r.get("informative")
-             and abs(float(r.get("first_fill_vs_touch_bps") or 9)) < 0.05
-             and float(r.get("snapshot_age_s") or 99) < 2.0]
+    # ~~abs(float(r.get("first_fill_vs_touch_bps") or 9)) < 0.05~~ struck
+    # 2026-10-17 (CL-306): `or 9` turned an exact-touch 0.0 into 9 bps. The
+    # subset is the estimator's own, never restated here.
+    clean = ke.clean_subset(rows)
     s_all = ke.summarise(rows, seed=seed) if rows else None
     s_clean = ke.summarise(clean, seed=seed) if clean else None
     return {"store_rows": len(rows), "clean_rows": len(clean),
@@ -530,12 +551,22 @@ def kappa_live(seed):
 def inv_kappa_decision(live):
     c = live.get("clean") or {}
     lo = c.get("kappa_lower95")
-    p2 = lo is not None and lo >= 0.5
-    return (live["store_rows"] > 0 and not p2,
-            f"clean-subset kappa: n {c.get('informative')}, median "
-            f"{c.get('kappa_median')}, lower95 {lo} -> P2 needs >= 0.5 (its break "
-            f"world); the touch charge STANDS (R-CL216-3). Pooled n "
-            f"{(live.get('pooled') or {}).get('informative')}; hidden-size runs "
+    n = c.get("informative") or 0
+    if lo is None:
+        # CL-306: a subset too small to bound is UNMEASURED, and an invariant
+        # that reads "the rule stands on the bound" cannot hold on no bound.
+        return (False,
+                f"UNMEASURED: clean subset n {n} < {ke.MIN_INFORMATIVE}, no bound - "
+                f"the touch charge stands only by R-CL216-3's DEFAULT, not on a "
+                f"measurement (clean rule: |first fill - touch| < "
+                f"{ke.CLEAN_TOUCH_TOL_BPS} bps, snapshot < {ke.CLEAN_MAX_AGE_S} s)")
+    p2 = lo >= 0.5
+    return (live["store_rows"] > 0 and n >= ke.MIN_INFORMATIVE and not p2,
+            f"clean-subset kappa (|first fill - touch| < {ke.CLEAN_TOUCH_TOL_BPS} bps, "
+            f"snapshot < {ke.CLEAN_MAX_AGE_S} s): n {n}, median "
+            f"{round(float(c.get('kappa_median')), 4)}, lower95 {round(float(lo), 4)} -> "
+            f"P2 needs >= 0.5 (its break world); the touch charge STANDS (R-CL216-3). "
+            f"Pooled n {(live.get('pooled') or {}).get('informative')}; hidden-size runs "
             f"{live['hidden_evidence_runs']}")
 
 
@@ -550,12 +581,17 @@ def run(plant, seeds, cache):
                "I8_kappa_recovered": inv_kappa_recovered(seeds[0]),
                "I10_liquid_tick_retired": inv_liquid_retired(
                    cache if plant is None else {})}
+        # Under a plant the live reading is RE-READ, INSIDE the plant: the
+        # first CL-306 re-run read it outside this block (plant restored) and
+        # from a cache shared across plants, and read `clean-emptied` as
+        # MISSED - the harness, not the invariant (record _cl306, kept).
+        live = (kappa_live(seeds[0]) if plant
+                else cache.setdefault("kappa", kappa_live(seeds[0])))
     mc = cache.setdefault("mc", equity_mc(seeds))
     res["I7_equity_rule_mc"] = (mc["decision"] == "ADOPT",
                                 f"thin permissive {mc['thin_permissive_rule']} vs constant "
                                 f"{mc['thin_permissive_constant']}; worst excess "
                                 f"{mc['worst_excess_permissive']}; -> {mc['decision']}")
-    live = cache.setdefault("kappa", kappa_live(seeds[0]))
     res["I9_kappa_decision"] = inv_kappa_decision(live)
     return res, mc, live
 
