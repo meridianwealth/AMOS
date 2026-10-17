@@ -1649,6 +1649,9 @@ CL_DISPOSITION: dict = {
     # F10, the check repair of its own gate (2026-10-17, prod-07, onto L67):
     # the clean kappa subset has one owner and I9 cannot pass on no bound.
     "306": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    # F10, the collector's lifecycle (2026-10-17, prod-07, onto L67): the kappa
+    # collector is the standing loop `kappa_collector`; the bound is dated.
+    "311": "CR-COST-KNOWLEDGE-AND-BOUNDS",
 }
 
 

@@ -6,6 +6,22 @@ place a clock is read, and it writes what it read.
 
     python scripts/measure_kraken_kappa.py --on 2026-10-15 --minutes 30 \
         --pairs BTC-USD=XXBTZUSD ETH-USD=XETHZUSD SOL-USD=SOLUSD
+    python scripts/measure_kraken_kappa.py --on 2026-10-17 --continuous \
+        --interval-seconds 86400 --minutes 30 --pairs ...        # the standing loop
+
+CL-311 (2026-10-17, F10's close): this is the standing loop `kappa_collector`
+under `scripts/daemon_manager.py` - one 30-minute collection on the majors a
+day. Until then it ran on demand (two run days, 2026-10-15 and 2026-10-16)
+and the clean-subset bound R-CL223-1 stands on was a dated figure nothing
+refreshed. Under `--continuous` the run day is read from the clock ONCE per
+cycle at the I/O boundary (the manager's own pattern, `capture_venue_telemetry`),
+never inside the estimator; a cycle that fails is logged and the loop sleeps
+to the next, never a retry storm. The cadence is A PRIORI: one 30-minute run
+a day keeps the public counter at about one call a second for half an hour,
+yields about 45-60 clean runs per collection (the two first runs: 63 and 47),
+so every day clears `MIN_INFORMATIVE` on its own; the wall-clock hour drifts
+with the manager's launch time and is RECORDED per row (`collector_started`),
+so an hour-of-day read is one query away. Registration IS the alarm (CL-123).
 
 Touches Kraken's PUBLIC `Time`, `Depth` and `Trades` only: no key, no order,
 no account. One row per taker run is APPENDED to the kappa store with the
@@ -130,25 +146,61 @@ def collect(*, pairs: dict, minutes: float, call_gap_s: float, count: int,
     return summary
 
 
+def _print_summary(s: dict) -> None:
+    for k, v in s.items():
+        if isinstance(v, dict) and "runs" in v:
+            print(f"  {k:12} runs {v['runs']:5} informative {v['informative']:4} "
+                  f"median {v['kappa_median']} lower95 {v['kappa_lower95']} "
+                  f"limit-censored {v['limit_censored_share']}")
+
+
+def today_utc() -> str:
+    """The run day, read from the clock at the I/O boundary only."""
+    import datetime as _dt
+    return _dt.datetime.now(_dt.timezone.utc).date().isoformat()
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("--on", required=True, help="run day, YYYY-MM-DD (no clock in the record)")
+    p.add_argument("--on", default=None,
+                   help="run day, YYYY-MM-DD (no clock in the record); required "
+                        "for a one-off, the launch day under --continuous")
     p.add_argument("--minutes", type=float, default=30.0)
     p.add_argument("--call-gap-s", type=float, default=0.6)
     p.add_argument("--count", type=int, default=100, help="book levels per side")
     p.add_argument("--pairs", nargs="+", required=True,
                    help="SYMBOL=VENUEPAIR, e.g. BTC-USD=XXBTZUSD")
     p.add_argument("--out", default=ke.KAPPA_STORE)
+    p.add_argument("--continuous", action="store_true",
+                   help="the standing loop: one collection per interval, the run "
+                        "day read from the clock once per cycle (CL-311)")
+    p.add_argument("--interval-seconds", type=int, default=86400)
+    p.add_argument("--max-cycles", type=int, default=None,
+                   help="stop after this many cycles (tests); default forever")
     a = p.parse_args(argv)
     pairs = dict(x.split("=", 1) for x in a.pairs)
-    s = collect(pairs=pairs, minutes=a.minutes, call_gap_s=a.call_gap_s,
-                count=a.count, run_on=a.on, out=a.out)
-    for k, v in s.items():
-        if isinstance(v, dict) and "runs" in v:
-            print(f"  {k:12} runs {v['runs']:5} informative {v['informative']:4} "
-                  f"median {v['kappa_median']} lower95 {v['kappa_lower95']} "
-                  f"limit-censored {v['limit_censored_share']}")
-    return 0
+    if not a.continuous:
+        if not a.on:
+            p.error("--on is required for a one-off collection")
+        s = collect(pairs=pairs, minutes=a.minutes, call_gap_s=a.call_gap_s,
+                    count=a.count, run_on=a.on, out=a.out)
+        _print_summary(s)
+        return 0
+    cycles = 0
+    while True:
+        run_on = today_utc()                      # the I/O boundary, once per cycle
+        started = time.time()
+        try:
+            s = collect(pairs=pairs, minutes=a.minutes, call_gap_s=a.call_gap_s,
+                        count=a.count, run_on=run_on, out=a.out)
+            _print_summary(s)
+        except Exception as exc:                  # noqa: BLE001 - logged, next cycle
+            print(f"kappa_collector: cycle on {run_on} failed: {exc!r}; sleeping to the next")
+        sys.stdout.flush()
+        cycles += 1
+        if a.max_cycles is not None and cycles >= a.max_cycles:
+            return 0
+        time.sleep(max(0.0, a.interval_seconds - (time.time() - started)))
 
 
 if __name__ == "__main__":

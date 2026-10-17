@@ -104,6 +104,14 @@ CLEAN_TOUCH_TOL_BPS = 0.05
 CLEAN_MAX_AGE_S = 2.0
 
 
+def newest_run_on(rows: Sequence[dict]) -> Optional[str]:
+    """The newest `run_on` the store carries, or None - the date a pooled
+    figure is AS OF (CL-311: the collector is a standing loop since
+    2026-10-17; before that the bound was a two-day figure read as current)."""
+    days = sorted(str(r.get("run_on")) for r in rows if r.get("run_on"))
+    return days[-1] if days else None
+
+
 def _num(r: dict, key: str):
     """A recorded number, or None — never `or <default>`: 0.0 is a value."""
     v = r.get(key)

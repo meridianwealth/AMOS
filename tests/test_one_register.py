@@ -1530,6 +1530,7 @@ FOLDED_CL_IDS = frozenset({
     "279",    # L33 CR-HELD-BOOK-SERIES — both money-path readers stand on the newest ADJUSTED source by its own record (CL-279, ruled in addendum 751; built by prod-e0, 2026-10-17, addendum 777)
     "284",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — creation's LIQUID_TICK case removed (CL-284, ruled in addendum 765; built by prod-07, 2026-10-17): a quote record where one exists, else the thin rule regardless of volume
     "306",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — the gate's clean kappa subset has one owner (kappa_estimate.clean_subset) and I9 cannot pass on no bound (CL-306, prod-07, 2026-10-17)
+    "311",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — the kappa collector is the standing loop `kappa_collector` under the daemon manager, its store a run a day, I9 dated (CL-311, prod-07, 2026-10-17)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

@@ -313,3 +313,51 @@ No holdout reused; no label is hindsight; small N: the rule's n = 110 clears `MI
 RULINGS: none asked; none self-resolved.
 
 **Agreement (§12):** the note, the ruling and the gate now read one subset, and the figure each cites is the one the live store returns.
+
+
+## 13. CL-311 — the kappa collector is a standing loop, and the bound is dated (built 2026-10-17, session prod-07, under ledger addendum 784)
+
+*Raised by amos-assistant's static reach (nothing standing reached `kappa_estimate.py`; the collector was in no loop table). Logged through the door into F10 (K01) and taken under addendum 773.*
+
+### 13.1 Routed (R4), and where the route stopped
+
+Step 3 (provenance and scope) answers the first half at once: the record never claimed a running collector. §7 above: *"The collector runs on demand. It is not yet a standing loop: wiring it under `daemon_manager` changes a registered loop table, and its first runs should be read first."* L67's leftovers tag says the same. So "built and running" was never the claim; on-demand and dated was. What the route does NOT explain away: (i) the LIMIT's own closing condition — first runs read first — was met by CL-306 (§12 read both runs, reconciled the clean rule and reproduced the bound) and nothing acted on it; (ii) a measurement nothing refreshes decays silently, the undated-scalar shape the cost section pins, and I9 re-read the same two run days as current with no notion of their age — R4 clause (c): a recorded date bounds no error. Clause (b) too: no monitor was silent about it, because no monitor existed; a loop absent from `LOOPS` is watched by nothing (CL-123, addendum 626).
+
+### 13.2 The gap (R3) and the build
+
+**Missing:** a lifecycle for the measurement R-CL223-1's decision stands on, and a date on the figure. **Built:**
+- `scripts/measure_kraken_kappa.py --continuous --interval-seconds N` — the manager's own pattern (`capture_venue_telemetry`): the run day is read from the clock once per cycle at the I/O boundary, never inside the estimator; a failed cycle is logged and the loop sleeps to the next (no retry storm); `--max-cycles` for tests; a one-off still requires `--on` and reads no clock.
+- `scripts/daemon_manager.py` `LOOPS["kappa_collector"]`: one 30-minute collection on BTC-USD, ETH-USD and SOL-USD a day, log under `data/health/`; the script added to the ghost pattern so a stale copy is cleared by the next ensure. Registration IS the alarm: `loop_alerts` `daemon_liveness` iterates `LOOPS`, `daemons_down` raises P0 on a dead member, `HC.daemon_code` asks whether it is on current code.
+- `kappa_estimate.newest_run_on(rows)`: the date any pooled figure is AS OF; the F10 gate's I9 now says it (*"AS OF run day 2026-10-16"* on the first run of this act, *"2026-10-17"* on the fresh-seed run minutes later — see 13.4).
+
+**Cadence, a priori (R1):** one 30-minute run a day. The public counter allows about one call a second, so a 30-minute run is the collector's own stated load; the two first runs yielded 63 and 47 clean runs in 35 and 25 minutes, so a day's collection clears `MIN_INFORMATIVE` (20) on its own and the pooled bound gains about 50 clean runs a day; 86,400 s is the consumer's cadence, because `run_on` is the finest unit the store carries and both readers (the gate's I9, R-CL216-3's `--kappa-floor`) read the pooled bound, not a day. The wall-clock hour drifts with the manager's launch time and is recorded per row (`collector_started`), so an hour-of-day read is one query away — a stated limit, not a design.
+
+**Beyond the check:** any reader of the store can now date its figure; the summaries ledger gains one line per day; the deploy gate holds the loop's restart while its closure is uncommitted and starts it onto committed code by itself.
+
+### 13.3 Alternatives considered
+
+| alternative | why not |
+|---|---|
+| leave it on demand and date the figure on R-CL223-1's record | honest, but the figure then decays by design; the LIMIT's own condition for a loop was met |
+| hourly, like `fill_capture` | twenty-four 30-minute runs a day is the public counter at ~1 call/s all day for one figure read daily; no consumer reads hourly |
+| weekly, like `cost_sensitivity` | a week between runs leaves I9 on a seven-day-old bound and makes the first failed cycle a fortnight's hole; a day keeps each run's clean n above the bound's minimum |
+| register under `scripts/loop_alerts.py` only (watch, not run) | the alarm without the act: CL-123's shape |
+
+### 13.4 Measured — and an estate act recorded as it happened
+
+- Tests: `tests/test_f10_cost_knowledge_and_bounds.py` 35 → 38 (the loop is registered with the standing flag, the daily interval, the three pairs, a `data/` log, and its script in the ghost pattern; under `--continuous` the run day is read once per cycle at the boundary and a failed cycle is logged; a one-off without `--on` is refused; `newest_run_on` dates a pooled figure and I9 says it). `tests/test_daemon_manager.py`'s ghost-pattern test covers the new member; the nine files that read `LOOPS` re-run: 171 passed.
+- Gate: GREEN on the fixed seeds 20261016 / 7 / 11 — 10 of 10 invariants, 7 of 7 plants RED (record sha1 1e01ae2e9cc0, I9 AS OF 2026-10-16); fresh seed 20261017 GREEN, 10 of 10 (I9 n 111 AS OF 2026-10-17, the first managed cycle already in the store).
+- **The scheduled ensure started the loop before this act was committed.** `daemon_manager status` during the build read `kappa_collector RUNNING pid 9212 on 3fd554b5 — STALE COMMIT`, and the store gained 310 rows dated 2026-10-17 (`collector_started` 1792248951) before the fresh-seed gate run, whose I9 read n 111 AS OF 2026-10-17 against the recorded run's n 110 AS OF 2026-10-16. That is the deploy gate's own rule (*"a loop that is NOT running is always started; onto uncommitted code its patch is kept under the daemon data folder"*), not a hand restart: nothing was started from a tool shell. It is recorded here because the record (`_cl311`) and the fresh run differ by exactly that cycle, and because it is the first evidence the loop runs under the manager at all.
+
+### 13.5 Checklist and leftovers
+
+No holdout; no hindsight (the loop reads the clock only at its boundary); small N: each day's run clears the bound's minimum alone (a priori from the two first runs — a stated expectation, confirmed by the first managed cycle's 310 rows); no uncounted trials (one cadence chosen a priori, three alternatives stated); no cost change; no ruling re-opened — R-CL223-1's RULE (read the pooled clean bound) stands, its FIGURE now moves with the store and is dated; nothing duplicated (the loop pattern is the manager's own).
+
+**LEFTOVERS:**
+- the collection hour drifts with the manager's launch time — `LIMIT - recorded per row; an hour-of-day read is one query away`;
+- the collector's summaries ledger still reports no clean block of its own — `LIMIT - carried from §12; one owner exists (clean_subset), the summary's wiring is the collector's next change`;
+- the door's `CL-311` line in `adaptive_apex/health/benchmark.py` `FAULT_CLASS` and the "311" in `tools/fold_clusters.py` are held by prod-f7's F35 claim at the time of writing — `LIMIT - they follow in their own commit the moment the units are free, as CL-306's did`.
+
+RULINGS: none asked; none self-resolved (the cadence is an engineering default, stated; R-CL223-1 is unchanged).
+
+**Agreement (§13):** the record said on-demand, the code now says standing, and the ledger says why the change was due: the LIMIT's own condition had been met.

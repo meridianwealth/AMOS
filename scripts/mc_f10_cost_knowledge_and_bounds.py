@@ -125,7 +125,9 @@ CONSTANT_RT = 2 * 5.51 / 1e4
 #: ~~f10_cost_knowledge_and_bounds_2026-10-17_cl306~~ — the first CL-306 re-run,
 #: RED: plant `clean-emptied` MISSED because `run()` reused the cached live
 #: reading under a plant; kept as that finding. The corrected run is _cl306b.
-ARTIFACT = os.path.join("artifacts", "f10_cost_knowledge_and_bounds_2026-10-17_cl306b",
+#: ~~_cl306b~~ — the CL-306 repair's record, kept; the CL-311 run (I9 now
+#: states the date its bound is as of) is its own record.
+ARTIFACT = os.path.join("artifacts", "f10_cost_knowledge_and_bounds_2026-10-17_cl311",
                         "result.json")
 PLANTS = ("known-by-ignored", "floor-dropped", "case-collapsed", "kappa-vs-mid",
           "quote-ignored", "future-quote", "clean-emptied")
@@ -545,6 +547,7 @@ def kappa_live(seed):
     return {"store_rows": len(rows), "clean_rows": len(clean),
             "pooled": s_all and s_all["__pooled__"],
             "clean": s_clean and s_clean["__pooled__"],
+            "newest_run_on": ke.newest_run_on(rows),        # CL-311: the figure's date
             "hidden_evidence_runs": sum(1 for r in rows if r.get("hidden_evidence"))}
 
 
@@ -566,7 +569,9 @@ def inv_kappa_decision(live):
             f"snapshot < {ke.CLEAN_MAX_AGE_S} s): n {n}, median "
             f"{round(float(c.get('kappa_median')), 4)}, lower95 {round(float(lo), 4)} -> "
             f"P2 needs >= 0.5 (its break world); the touch charge STANDS (R-CL216-3). "
-            f"Pooled n {(live.get('pooled') or {}).get('informative')}; hidden-size runs "
+            f"AS OF run day {live.get('newest_run_on')} (the standing loop "
+            f"`kappa_collector` appends a run a day since CL-311). Pooled n "
+            f"{(live.get('pooled') or {}).get('informative')}; hidden-size runs "
             f"{live['hidden_evidence_runs']}")
 
 

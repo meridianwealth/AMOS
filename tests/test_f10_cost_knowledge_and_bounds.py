@@ -426,6 +426,63 @@ def test_the_gate_reads_the_estimators_clean_subset_and_plants_the_bug():
     assert len(live) == 1
     assert src.index('if name == "clean-emptied"') < src.index('float(r.get("first_fill_vs_touch_bps") or 9)')
 
+
+# ── CL-311: the kappa collector is a standing loop ───────────────────────────
+
+def test_the_kappa_collector_is_a_registered_standing_loop_in_the_ghost_pattern():
+    """Registration IS the alarm (CL-123): `LOOPS` is the one table the
+    daemon liveness alert iterates. The loop must carry the standing flag,
+    write its store under data/, and its script must be in the ghost
+    pattern so a stale copy is cleared by the next ensure."""
+    import re
+    import scripts.daemon_manager as dm
+    from adaptive_apex.runtime.process_identity import STANDING_FLAG
+    argv, log = dm.LOOPS["kappa_collector"]
+    assert argv[0] == "scripts/measure_kraken_kappa.py" and STANDING_FLAG in argv
+    assert "--interval-seconds" in argv and int(argv[argv.index("--interval-seconds") + 1]) == 86400
+    assert "--pairs" in argv and "BTC-USD=XXBTZUSD" in argv
+    assert log.startswith("data/")
+    src = open(dm.__file__, encoding="utf-8").read()
+    m = re.search(r"-match \"\s*\n?\s*\"'([^']+)' \}", src)
+    assert m and "measure_kraken_kappa\\\\.py" in m.group(1)
+
+
+def test_the_collector_reads_the_run_day_once_per_cycle_at_the_boundary(monkeypatch, capsys):
+    """Under --continuous the run day comes from the clock at the I/O
+    boundary, once per cycle, and a failed cycle is logged, not raised."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "measure_kraken_kappa", REPO / "scripts" / "measure_kraken_kappa.py")
+    mk = importlib.util.module_from_spec(spec); spec.loader.exec_module(mk)
+    seen = []
+    def fake_collect(**kw):
+        seen.append(kw["run_on"])
+        if len(seen) == 2:
+            raise RuntimeError("venue down")
+        return {"__pooled__": {"runs": 1, "informative": 0, "kappa_median": None,
+                               "kappa_lower95": None, "limit_censored_share": None}}
+    monkeypatch.setattr(mk, "collect", fake_collect)
+    monkeypatch.setattr(mk, "today_utc", lambda: "2026-10-17")
+    monkeypatch.setattr(mk.time, "sleep", lambda s: None)
+    rc = mk.main(["--continuous", "--interval-seconds", "1", "--max-cycles", "3",
+                  "--pairs", "BTC-USD=XXBTZUSD", "--out", os.devnull])
+    assert rc == 0 and seen == ["2026-10-17"] * 3
+    assert "cycle on 2026-10-17 failed" in capsys.readouterr().out
+    # a one-off still needs its date: no clock is read for it
+    with pytest.raises(SystemExit):
+        mk.main(["--pairs", "BTC-USD=XXBTZUSD"])
+
+
+def test_newest_run_on_dates_the_pooled_figure():
+    rows = [{"run_on": "2026-10-15"}, {"run_on": "2026-10-16"}, {"run_on": None}]
+    assert ke.newest_run_on(rows) == "2026-10-16" and ke.newest_run_on([]) is None
+    g = _gate()
+    live = {"store_rows": 1, "hidden_evidence_runs": 0, "pooled": {"informative": 1},
+            "newest_run_on": "2026-10-16",
+            "clean": {"informative": 110, "kappa_median": 0.74, "kappa_lower95": 0.35}}
+    ok, why = g.inv_kappa_decision(live)
+    assert ok and "AS OF run day 2026-10-16" in why
+
 # ── CL-223 ───────────────────────────────────────────────────────────────────
 
 def _book(depth=1.0):

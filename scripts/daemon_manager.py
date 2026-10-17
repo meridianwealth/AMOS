@@ -137,6 +137,20 @@ LOOPS = {
     "fill_capture": (["scripts/capture_venue_telemetry.py", "--captured-on",
                       LAUNCH_DATE, "--continuous", "--interval-seconds", "3600"],
                      "data/forward/fill_capture_run.log"),
+    # F10 / CL-311 (2026-10-17): the kappa collector. R-CL223-1's touch-charge
+    # decision stands on the pooled clean kappa bound of the store this writes
+    # (`data/health/kraken_kappa_samples.jsonl`); it ran on demand (two run days)
+    # and nothing refreshed the figure. PUBLIC endpoints only, no key. One
+    # 30-minute collection on the three majors a day (a priori: the public
+    # counter at ~1 call/s for half an hour; 45-60 clean runs a day, so each
+    # day clears MIN_INFORMATIVE alone); 86400 s is the consumer's cadence -
+    # the F10 gate and R-CL216-3's `--kappa-floor` read the pooled bound, and
+    # a day is the finest unit the store's `run_on` carries.
+    "kappa_collector": (["scripts/measure_kraken_kappa.py", "--on", LAUNCH_DATE,
+                         "--continuous", "--interval-seconds", "86400",
+                         "--minutes", "30", "--pairs", "BTC-USD=XXBTZUSD",
+                         "ETH-USD=XETHZUSD", "SOL-USD=SOLUSD"],
+                        "data/health/kraken_kappa_run.log"),
 }
 
 
@@ -437,7 +451,7 @@ def _cim_python() -> list:
             ["powershell", "-NoProfile", "-Command",
              "Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" "
              "| Where-Object { $_.CommandLine -match "
-             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py|capture_venue_telemetry\\.py' } "
+             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py|capture_venue_telemetry\\.py|measure_kraken_kappa\\.py' } "
              "| ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }"],
             capture_output=True, text=True, timeout=15)
     except Exception:
