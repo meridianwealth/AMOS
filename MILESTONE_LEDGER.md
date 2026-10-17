@@ -86313,6 +86313,17 @@ FILES: `adaptive_apex/research/creation_route.py` (new), `adaptive_apex/research
 
 **The ratchet, re-measured at the landing of the door's lines (this note's commit):** between the bookkeeping commit 7dd4d9b (literal 45, measured against vault 9bb51c4) and this one, prod-18's F91 committed the door rows CL-305 and CL-314 to the vault (d1c5326) with no disposition, so the same measurement — `build_index()` and the test's own filter on repo 10b9968 against vault d1c5326, in a temp copy — reads **47**: ~~45~~ → 47, RAISED +2 (CL-305, CL-314; prod-18's to fold). CL-313 (prod-f7, F35) was already counted in the 45. The live vault working copy reads 47 the same way, nothing uncommitted.
 
+*Dated note 2026-10-17, same session (prod-2f) — the LEFTOVERS marker at the start of its own line, which is how `adaptive_apex/governance/handoff_check.py` reads a block; the lines are those of the note above, unchanged.*
+**LEFTOVERS:**
+- hold-premium and bucket-verdict are OPEN at the door and no nominator walks through them — `LIMIT — by design: F15's rows CL-74 / CL-75 build the nominators; the fold reads 0 by those routes until then`
+- the tester's registry and F25 carry no route — `LIMIT — the pass row carries it; the intake is loop_tester's file, another cluster's`
+- the 19,922 live spawn registrations read UNRECORDED for ever — `LIMIT — the registry's own principle`
+- the route fold and the judged rows' mechanism block are empty until the deploy gate restarts the creation loop onto committed code — `LIMIT — by design (F22)`
+- the nine families' EXISTING judged rows keep no mechanism reading — `LIMIT — append-only; the next judgement of each cell records the ruled class`
+- F17's literal mechanism-cited keeps the spec's word for a citation — `LIMIT — a §51 act; documented in ORIGINS and glossary §21`
+- a budget by route is not built — `LIMIT — CL-43's conditional ruling, owed only if budget is allocated by route`
+- the wired-reach checker reads a station's NAME in a closure module's prose as the loop reaching it — `CL-312`
+
 ## Addendum 783 — RULED by Hussain: CL-244 is REOPENED for the FULL fix — the release model of addendum 717 (a frozen, non-git release of a tested commit that the standing loops run, with the path inventory's amendment built and break-tested), owned by one session until it is finished (2026-10-17)
 
 **Ruled (Hussain, in session with his assistant session amos-assistant, verbatim):** *"reopen 244 and get the full fix"*. He said it after amos-assistant answered *"which fault log carries it?"* — none — and *"why"*: the release model was ruled on 2026-10-15 (addendum 717, "accepted", conditional on a path inventory) and recorded only as an addendum with its six build steps tagged "LIMIT — owed builds under this ruling, CL-244's fold; none started"; its one anchor in the fault log, CL-244, was folded on 2026-10-16 inside F22-HARNESS-HYGIENE (addendum 762) with the NARROWER fix — R-CL244-1, the deploy gate that replaces a running loop only onto committed code — and F22 closed, so the ruled build had no row, no owner and nothing that would surface it. The same shape as this morning's CL-284 stall and today's CL-307.
