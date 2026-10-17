@@ -18,7 +18,7 @@ REG = VAULT / "05-build" / "open-items.md"
 
 STATUS_306 = (
     "~~OPEN~~ FOLDED 2026-10-17 as `CR-COST-KNOWLEDGE-AND-BOUNDS` (row L67, addendum {N}) - a CHECK repair, "
-    "its own act (R3): the two owners of 'clean' were ONE rule (|first fill - touch| < 0.05 bps, snapshot < 2 s) "
+    "its own act (R3): the two owners of 'clean' were ONE rule (\\|first fill - touch\\| < 0.05 bps, snapshot < 2 s) "
     "and the gate's restatement `r.get(k) or 9` read an exact-touch 0.0 as 9 bps, dropping 106 of 110 runs. "
     "`kappa_estimate.clean_subset` is now the one owner (`CLEAN_TOUCH_TOL_BPS`, `CLEAN_MAX_AGE_S`), the gate "
     "reads it, and I9 FAILS as UNMEASURED on a subset too small to bound instead of passing vacuously; plant "
