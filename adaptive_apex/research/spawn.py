@@ -65,7 +65,9 @@ caller fitted it (`creation_feedback.regime_weights`, PSR per FILTERED regime
 cell, held-out refused by `edge_map` itself). `None` means NO estimate was
 supplied at spawn — a stated absence, distinct from an estimate whose cells
 all read CANNOT-ESTIMATE. Still not acted on: the form stays what the caller
-passes, and `regime_weight_test` applies weights, never this module.
+passes, and the nested regime test station applies weights, never this module
+(its module is not named here: the reach checker reads a name in prose as a
+call, fault logged 2026-10-17).
 
 THE ROUTE — HOW THE STRATEGY WAS BORN (F05: CL-42, CL-43)
 ============================================================

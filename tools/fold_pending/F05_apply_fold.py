@@ -22,10 +22,9 @@ ROW = "CR-SPAWN-ROUTE-AND-EDGE-MAP"
 
 def l71(n: str) -> str:
     return (
-        f"| L71 | DONE | {ROW} | Nine of ten designed creation routes could not reach `spawn()`, a strategy carried "
-        "no route id, `edge_map` reached spawn as the constant flat, two spawned families had no ruled mechanism and "
-        "the permission raised on them, and \"mechanism\" meant three things with the glossary defining none "
-        f"(CL-42, CL-43, CL-47, CL-56, CL-143; CL-310 logged and ruled the same day) | engineering | BUILT 2026-10-17 (addendum {n}). "
+        f"| L71 | DONE | {ROW} | Spawn read no route ruling and froze no route id or F20 values; two families "
+        "unruled (CL-42/43/47/56/143/310) "
+        f"| engineering | BUILT 2026-10-17 (addendum {n}). "
         "`adaptive_apex/research/creation_route.py`: `route-v1`, a closed, versioned vocabulary where every route is "
         "OPEN, SHUT or UNRULED with the ruling that says so (addendum 533 R4 verbatim: sweep, uu-lead, hold-premium, "
         "bucket-verdict open; regime-conditioned and re-entry shut; pooled-fit, ensemble and risk-reward-variant "
@@ -59,7 +58,7 @@ def l71(n: str) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--target", default=str(REG))
-    ap.add_argument("--addendum", default="780")
+    ap.add_argument("--addendum", default="781")
     a = ap.parse_args()
     target = Path(a.target)
     n = a.addendum

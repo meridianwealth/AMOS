@@ -166,8 +166,8 @@ ROUTES: Dict[str, Route] = {
         "(A) against (B) on that table is Hussain's and is not taken here"),
     ENSEMBLE: Route(
         ENSEMBLE, UNRULED,
-        "CL-51 / R-CL-06: the ensemble as a strategy — `spec_ensemble.py` "
-        "exists, the station is not wired, and the merge line is a ruling"),
+        "CL-51 / R-CL-06: the ensemble as a strategy — the ensemble module "
+        "exists, its station is not wired, and the merge line is a ruling"),
     RISK_REWARD_VARIANT: Route(
         RISK_REWARD_VARIANT, UNRULED,
         "CL-42's list: `triple_barrier_exit` has no callers and no ruling opens "
