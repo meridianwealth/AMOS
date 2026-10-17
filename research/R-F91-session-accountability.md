@@ -1,0 +1,131 @@
+# R-F91 — A handed build is FINISHED by its session: ownership, a mechanical DONE, a nightly that watches
+
+Cluster **F91-SESSION-ACCOUNTABILITY**, fault CL-305. Session
+adaptive-apex-oneclick-prod-18, 2026-10-17. Brief: ledger addendum 773
+(2ee24d6), Hussain's ruling, verbatim there:
+- *"I need to hold each session, accountable for its action and its tests and
+  its responsibility, I dont want sessions to finish the job half done"*
+- *"i dont mind if it gets closed by the session as well. / what i dont want is
+  for it to not leave any build unfinished for the next session to pick it
+  up"*
+
+Handed by amos-assistant and confirmed by Hussain in this session ("resume").
+
+## §0 Pre-registration
+
+`artifacts/mc_f91_session_accountability/preregistration.md`, SHA-1
+`a8d32750b653eb185dbc1e44275324a4e86d44b2`, hashed before any of the code
+existed.
+
+## §1 The gap (R3), and what the build does that no check requires
+
+| | |
+|---|---|
+| **Missing** | a record of who owns a cluster, a mechanical DONE, and a watch on rows that land with no owner |
+| **What happened in its absence** | F10 was reported DONE (addendum 753); CL-284 then landed in it at about 16:00 on 2026-10-16 with no owner, was ruled at about 18:00, and sat overnight. Eight hand-offs that day were accepted on the session's word |
+| **Beyond the checks** | every row is attributed at the moment it is logged; a closed assignment is re-verified every night; sessions are scored over time |
+
+Inventory before building (`tools/capability_inventory.py --check` for
+assignment, handoff, hand_off and accountab):
+- `fix_loop` closes ROWS;
+- `fold_claims` records who EDITS a file;
+- `done_index` grades one row's BUILT claim.
+
+Nothing owns a cluster. F21 (governance tooling) was declined: its validator
+grades a single row against git, and it was held by prod-49 at the time. Under
+the very rule built here, a row logged into F21 would have belonged to that
+assignment.
+
+## §2 Measured on our own stores
+
+- **The stall threshold N.** Derived from data: `git log` since 2026-10-01
+  holds 156 gaps between consecutive commits naming the same cluster (74
+  clusters). Median 0.6 h, p90 68.2 h, p95 93.4 h, p99 186.2 h, max 210.4 h.
+  N = 3 run days sits at about the p90 and equals
+  `receipt_findings.AMBER_PERSISTENCE_DAYS`. The gaps include ones between
+  separate assignments of one cluster, so within one assignment a 3-day
+  silence is rarer still. The expected false-stall rate per gap is therefore
+  at most about 10%, before claims and ledger events, which are also
+  progress.
+- **The existing DONE definition** (FIX_DRILL.md 2026-10-15) has four
+  conditions. The verifier adds two the drill already requires elsewhere: the
+  addendum and its commits, and the LEFTOVERS tags (addendum 700). Running the
+  LEFTOVERS check on this session's own addendum 766 FAILS it, because two
+  lines ("The wrong 2026-10-03 supersede ..." and "The unfolded-CL ratchet
+  ...") carry no tag. Measured by running `check_leftovers` on HEAD's ledger.
+  The check finds real untagged lines, including mine.
+
+## §3 The simulation leg
+
+`scripts/mc_f91_session_accountability.py`: nine plants, each with a twin,
+over planted ledgers, registers, hand-off records, a commit oracle and a test
+run. All 18 readings come out as pre-registered. One mutant per verifier check
+(R, B, T, A, L, H), each forcing its check to pass, is caught by its plant
+(P1 catches R and B, P3 T, P8 A, P7 L, P9 H).
+
+The first run found a defect in the verifier itself, before any plant was
+scored: the LEFTOVERS marker pattern's `\s*` crossed the line break and
+swallowed the first bullet into the marker line, so a correctly tagged block
+read untagged. It now matches only spaces and tabs.
+
+## §4 Sources, graded
+
+| Grade | Source | What it establishes here | Read from source? |
+|---|---|---|---|
+| A | Reiter, R. (1978), "On Closed World Databases", in Gallaire & Minker (eds.), *Logic and Data Bases*, Plenum, 55–76 | An absent record reads as a negative fact only for a complete record. So a report with a missing section is NOT a report (`none` must be written), and a test selection that is empty verifies nothing rather than passing | **CITED AND NOT QUOTED**; quoted at one remove from `adaptive_apex/health/fix_loop.py`'s ROSTERS comment |
+| B | Schwaber, K. & Sutherland, J. (2020), *The Scrum Guide* | A Definition of Done is a formal description that work is checked against before it counts as done; ownership of meeting it sits with those who did the work. This is the shape of a session-run verifier that closes its own assignment | **CITED AND NOT QUOTED**. Graded B: a practitioner guide, not research |
+
+The estate's own precedent is addendum 665, ruling 2: the builder marks done,
+the checker verifies afterwards and reopens. The nightly here is that shape
+lifted from rows to clusters.
+
+**Agreement:** the legs agree on the design and disagree on nothing.
+- The measurement says a 3-day silence is unusual for a working cluster, and
+  that LEFTOVERS lines do go untagged in practice.
+- The simulation says each of the six checks is necessary and visible, and
+  that the nightly reopens exactly what stops verifying.
+- The sources say an omission is not a pass, and that DONE is a formal state
+  checked against, not a word.
+
+What no leg can show yet is a real hand-out stalling or closing, because the
+ledger began on the build's day (§6).
+
+## §5 Rulings and provisionals
+
+Every number and choice below was self-resolved and break-tested, and stands
+under addendum 718 as IN FORCE, AWAITING PRESENTATION:
+- **R-F91-1** N = 3 run days, derived (§2).
+- **R-F91-2** PROGRESS is any of: an assignments event, a commit naming the
+  key or a CL id of the cluster, or a claims row by the owner on the cluster.
+  Chosen a priori: the three records a working session leaves.
+- **R-F91-3** TEST SELECTION covers:
+  - tests naming a cluster file, as a path or dotted module, or importing a
+    tools/scripts stem;
+  - the closing addendum's FILES-line tests;
+  - the report's declared tests.
+
+  An empty selection fails, and so does a cluster file off HEAD. Chosen a
+  priori.
+- **R-F91-4** A cluster whose every open row waits in the rulings queue reads
+  WAITING_ON_RULING, never STALL (Hussain: "if they have any decisions we need
+  to take, then we take them").
+- **R-F91-5** The ledger is coordination state like the claims ledger: it is
+  git-ignored, with no snapshot branch yet. Its loss is a stated gap.
+- **R-F91-6** The P1 alert reads the nightly's record and is silent while the
+  question is in shadow. The reopen is the ruled act and runs in shadow too.
+
+## §6 Known gaps
+
+- Forward-only: the ledger starts with the backfill (F10 to prod-07, F91 to
+  prod-18). Other hand-outs arrive as the assistant makes them.
+- A wrong repo commit cited in an addendum that resolves to no commit at all
+  is not seen (A reads only tokens that resolve).
+- A LIMIT tag is checked for a reason, never for its truth (FIX_DRILL's own
+  gap).
+- The nightly runs each closed cluster's selected tests, so its cost grows
+  with the closed set.
+
+## LEFTOVERS
+
+- LIMIT — the four gaps in §6 are by design or measured prices, carried here.
+- CL-305 — this build's own row, folded by this act.

@@ -34,6 +34,14 @@ and writes three places in one act — the vault row, `FAULT_CLASS` in
 restoring the originals if a later write fails. It does NOT commit, fold, or
 write a disposition: a logged fault is OPEN, and folding it is a session's act.
 
+OWNERSHIP (F91 / CL-305, addendum 773). Every row has an owning session. If
+the cluster has an OPEN assignment
+(`adaptive_apex/governance/assignments.py`), the row INHERITS that session and
+the door appends `row_added`. If it has none, the draft names one,
+`"assign_to": {"session": "...", "handed_by": "..."}`, and the door appends
+`handed`. With neither, the door REFUSES (OWNER_UNNAMED). The event is written
+LAST in the door's act, and a failure restores the three files.
+
 The library, its rules and their provenance: `adaptive_apex/governance/fault_intake.py`.
 """
 
@@ -73,9 +81,20 @@ def _print_proposals(where: str) -> None:
         print(f"  {key:34s} {score} shared: {', '.join(hit)}")
 
 
+def owner_problems(d, *, assign_root=None) -> list:
+    """F91 / CL-305: the row's owner - inherited from an OPEN assignment, or
+    named by `assign_to`; never neither, and never a second owner. The rule is
+    `assignments.owner_check`; the door only wraps it as Problems."""
+    from adaptive_apex.governance import assignments as AS
+    key = d.cluster or (d.new_cluster or {}).get("key")
+    return [FI.Problem(code, msg) for code, msg in
+            AS.owner_check(key, d.assign_to, assign_root)]
+
+
 def run(draft_path: Path, write: bool, *, vault: Path = None,
         benchmark: Path = BENCHMARK, clusters: Path = CLUSTERS,
-        lock: Path = LOCK, quiet: bool = False) -> int:
+        lock: Path = LOCK, quiet: bool = False, on: str = None,
+        assign_root=None) -> int:
     vault = vault or vault_log()
     say = (lambda *a: None) if quiet else print
     try:
@@ -86,6 +105,7 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
     keys = FI._cluster_rows(clusters.read_text(encoding="utf-8"))
     probs = FI.validate(d, cluster_keys=list(keys),
                         proposals=FI.propose_clusters(d.where))
+    probs += owner_problems(d, assign_root=assign_root)
     for p in probs:
         say(f"  {p}")
     fatal = [p for p in probs if p.fatal]
@@ -120,20 +140,38 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
                 raise FI.IntakeRefused(f"{p.name} changed while the door held its "
                                        f"lock — a writer that skips the door; "
                                        f"nothing written")
+        from adaptive_apex.governance import assignments as AS
+        key = d.cluster or d.new_cluster["key"]
+        on = on or _today()
         written = []
         try:
             for p, body in ((benchmark, new_bench), (clusters, new_clusters),
                             (vault, new_vault)):
                 p.write_bytes(body.encode("utf-8"))
                 written.append(p)
+            # F91: the owner, LAST — a refusal here restores all three files
+            if d.assign_to:
+                AS.hand(key, d.assign_to["session"], by=d.assign_to["handed_by"], on=on,
+                        rows=[cl_id], root=assign_root,
+                        why=f"named at the door with {cl_id}")
+                owner = d.assign_to["session"]
+            else:
+                owner = AS.add_row(key, cl_id, by="tools/log_fault.py", on=on,
+                                   root=assign_root)["session"]
         except BaseException:
             for p in written:
                 p.write_bytes(originals[p])
             raise
     say(f"LOGGED {cl_id} at {vault.name}:{at + 1}; FAULT_CLASS {d.fault_class}; "
-        f"cluster {d.cluster or d.new_cluster['key']}. OPEN, no disposition. "
+        f"cluster {key}, owned by {owner}. OPEN, no disposition. "
         f"Stage the three files by explicit path after `git diff` on each.")
     return 0
+
+
+def _today() -> str:
+    """The date, read once at the door's edge (nothing downstream reads a clock)."""
+    import datetime as _dt
+    return _dt.date.today().isoformat()
 
 
 def main(argv=None) -> int:

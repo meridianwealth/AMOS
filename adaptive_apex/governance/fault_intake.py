@@ -165,6 +165,11 @@ class FaultDraft:
     #: one reason per proposed key ({key: reason}). Declining used to be
     #: silent, and 30 of 57 clusters were singletons by 2026-10-08.
     not_joined: Optional[dict] = None
+    #: F91 / CL-305 (addendum 773): who OWNS the row when its cluster has no
+    #: OPEN assignment — {"session": ..., "handed_by": ...}. With an OPEN
+    #: assignment the row INHERITS that session and this must be absent
+    #: (`tools/log_fault.py` reads the assignments ledger; no orphan rows).
+    assign_to: Optional[dict] = None
 
     @classmethod
     def from_dict(cls, d: dict) -> "FaultDraft":

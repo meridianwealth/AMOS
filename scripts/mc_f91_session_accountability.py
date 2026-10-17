@@ -1,0 +1,249 @@
+r"""F91 / CL-305 — break-test of session accountability (addendum 773).
+
+    py -3.14 scripts/mc_f91_session_accountability.py            # plants + real record
+    py -3.14 scripts/mc_f91_session_accountability.py --out DIR  # also the record
+
+Pre-registered in `artifacts/mc_f91_session_accountability/preregistration.md`,
+whose SHA-1 was written before this script first ran.
+
+Every plant PLANTS each state it reads: a temporary assignments ledger, a
+planted cluster table, register map, ledger text, hand-off ledger, commit
+oracle and test run. None of it is read from the live estate. The real-record
+leg at the end is read-only.
+
+THE PLANTS (each with a twin that must read the other way)
+  P1  half-finished reported DONE        FAIL naming R and B, stays OPEN | twin PASS, closed
+  P2  orphan row in a CLOSED cluster      ORPHAN                         | owner named: none
+  P3  closed, a selected test then fails  the nightly REOPENS            | test passes: CLOSED
+  P4  door, no OPEN assignment, no owner  OWNER_UNNAMED                  | OPEN assignment: inherits
+  P5  OPEN, last progress N+1 days ago    STALL                          | N-1 days ago: none
+  P6  claim released with rows open       RELEASED_OPEN                  | released after the close: none
+  P7  a LEFTOVERS line untagged           FAIL naming L                  | all tagged: L holds
+  P8  a cited commit not at HEAD          FAIL naming A                  | an ancestor: A holds
+  P9  no hand-off record                  FAIL naming H                  | recorded: H holds
+MUTANTS: one per check (R B T A L H), each forcing that check to pass. Every
+mutant must be caught by some plant.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import hashlib
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+from types import SimpleNamespace
+
+REPO = Path(__file__).resolve().parents[1]
+if str(REPO) not in sys.path:                                  # pragma: no cover
+    sys.path.insert(0, str(REPO))
+
+from adaptive_apex.governance import assignments as AS         # noqa: E402
+from adaptive_apex.governance import handoff_check as HC       # noqa: E402
+from adaptive_apex.health import assignment_health as AH       # noqa: E402
+
+PREREG = REPO / "artifacts" / "mc_f91_session_accountability" / "preregistration.md"
+KEY = "F99-PLANTED"
+FILES = ("adaptive_apex/governance/planted.py",)
+GOOD, OTHER = "a1b2c3d", "e4f5a6b"           # an ancestor commit, and one off HEAD
+
+
+def ledger_text(*, leftovers=("- CL-901: FAULT, logged",), cite=GOOD) -> str:
+    return (f"## Addendum 9001 — {KEY} built (2026-11-02)\n\nLANDED in {cite}.\n\n"
+            "**LEFTOVERS:**\n" + "\n".join(leftovers) + "\n\n"
+            "RULINGS: none.\nFILES: `tests/test_planted.py`.\n")
+
+
+def world(root: Path, *, rows=("901",), open_rows=(), report=True, cite=GOOD,
+          leftovers=("- CL-901: FAULT, logged",), tests_pass=True) -> dict:
+    AS.hand(KEY, "s1", by="planted", on="2026-11-01", rows=[f"CL-{r}" for r in rows], root=root)
+    if report:
+        AS.record_handoff(KEY, "s1", on="2026-11-02", by="planted",
+                          sections={s: "none" for s in AS.SECTIONS}, root=root)
+    c = SimpleNamespace(key=KEY, rows=tuple(rows), files=FILES)
+    live = set(open_rows)
+    return dict(state=AS.load(root), clusters={KEY: c}, open_rows=live,
+                done={KEY} if not live else set(), ledger=ledger_text(leftovers=leftovers, cite=cite),
+                handoff_rows=AS.handoffs(root), known_cl=lambda i: i in ("CL-901", "CL-902"),
+                is_commit_f=lambda t: t in (GOOD, OTHER), is_ancestor_f=lambda t: t == GOOD,
+                at_head_f=lambda fs: (True, []), tests_f=lambda ts: (tests_pass, "planted"),
+                select_f=lambda files, extra=(): ["tests/test_planted.py"], head="planted")
+
+
+def run_verify(w: dict) -> dict:
+    return HC.verify(KEY, **w)
+
+
+def plants() -> dict:
+    out = {}
+
+    def rec(name, expect, got, detail=None):
+        out[name] = {"expect": expect, "got": got, "ok": expect == got,
+                     **({"detail": detail} if detail is not None else {})}
+
+    with tempfile.TemporaryDirectory() as td:
+        t = Path(td)
+        # P1 half-finished reported DONE / twin
+        w = world(t / "p1", rows=("901", "902"), open_rows=("902",))
+        v = run_verify(w)
+        failed = sorted(m.split(":")[0] for m in v["missing"])
+        refused = False
+        try:
+            AS.close(KEY, by="s1", on="2026-11-03", verdict=v, root=t / "p1")
+        except AS.AssignmentRefused:
+            refused = True
+        rec("P1_half_finished_reported_done", (False, ["B", "R"], True, "OPEN"),
+            (v["passed"], failed, refused, AS.current(KEY, t / "p1").state))
+        w = world(t / "p1t", rows=("901", "902"))
+        v = run_verify(w)
+        AS.close(KEY, by="s1", on="2026-11-03", verdict=v, root=t / "p1t")
+        rec("P1_twin_all_done_closes", (True, "CLOSED"), (v["passed"], AS.current(KEY, t / "p1t").state))
+
+        # P2 orphan / twin
+        r = t / "p2"
+        w = world(r)
+        AS.close(KEY, by="s1", on="2026-11-03", verdict=run_verify(w), root=r)
+        res = AH.assess("2026-11-05", state=AS.load(r), clusters=w["clusters"],
+                        open_rows={"902"} | set(), verify_f=lambda c: {"passed": True},
+                        progress_f=lambda *a: [], claims=[])
+        w["clusters"][KEY].rows = ("901", "902")
+        res = AH.assess("2026-11-05", state=AS.load(r), clusters=w["clusters"], open_rows={"902"},
+                        verify_f=lambda c: {"passed": True}, progress_f=lambda *a: [], claims=[])
+        rec("P2_orphan_in_closed_cluster", ["ORPHAN"], [f["kind"] for f in res["findings"]])
+        AS.hand(KEY, "s2", by="the door", on="2026-11-05", rows=["CL-902"], root=r)
+        res = AH.assess("2026-11-05", state=AS.load(r), clusters=w["clusters"], open_rows={"902"},
+                        verify_f=lambda c: {"passed": True}, progress_f=lambda *a: [], claims=[])
+        rec("P2_twin_owner_named_no_orphan", [], [f["kind"] for f in res["findings"]])
+
+        # P3 closed then a test fails -> reopened / twin
+        for name, ok, expect in (("P3_closed_then_test_fails_reopens", False, ("OPEN", ["REOPENED"])),
+                                 ("P3_twin_test_passes_stays_closed", True, ("CLOSED", []))):
+            r = t / name
+            w = world(r)
+            AS.close(KEY, by="s1", on="2026-11-03", verdict=run_verify(w), root=r)
+            w2 = dict(w, state=AS.load(r), tests_f=lambda ts, ok=ok: (ok, "planted"))
+            res = AH.assess("2026-11-04", state=AS.load(r), clusters=w["clusters"], open_rows=set(),
+                            verify_f=lambda c, w2=w2: HC.verify(c, **w2), progress_f=lambda *a: [],
+                            claims=[], reopen_f=lambda c, v, r=r: AS.reopen(c, by="nightly",
+                                                                             on="2026-11-04",
+                                                                             verdict=v, root=r))
+            rec(name, expect, (AS.current(KEY, r).state, [f["kind"] for f in res["findings"]]))
+
+        # P4 the door / twin
+        # the door's rule, read where it lives (assignments.owner_check): a
+        # script may not import the door (HC-39d); the door's own write path
+        # is proved in tests/test_fault_intake.py on tmp copies
+        r = t / "p4"
+        rec("P4_door_no_owner_refused", ["OWNER_UNNAMED"],
+            [c for c, _m in AS.owner_check(KEY, None, r)])
+        AS.hand(KEY, "s1", by="planted", on="2026-11-01", rows=[], root=r)
+        rec("P4_twin_open_assignment_inherits", [],
+            [c for c, _m in AS.owner_check(KEY, None, r)])
+
+        # P5 stall / twin
+        for name, handed, expect in (("P5_stall", "2026-11-01", ["STALL"]),
+                                     ("P5_twin_recent_progress", "2026-11-03", [])):
+            r = t / name
+            AS.hand(KEY, "s1", by="planted", on=handed, rows=["CL-901"], root=r)
+            res = AH.assess("2026-11-05", state=AS.load(r),
+                            clusters={KEY: SimpleNamespace(key=KEY, rows=("901",), files=FILES)},
+                            open_rows={"901"}, verify_f=lambda c: {"passed": True},
+                            progress_f=lambda *a: [], claims=[])
+            rec(name, expect, [f["kind"] for f in res["findings"]])
+
+        # P6 claim released with rows open / twin
+        r = t / "p6"
+        AS.hand(KEY, "s1", by="planted", on="2026-11-04", rows=["CL-901"], root=r)
+        claims = [{"cluster": KEY, "session": "s1", "on": "2026-11-04", "units": []},
+                  {"verb": "release", "cluster": KEY, "session": "s1", "on": "2026-11-05"}]
+        c6 = {KEY: SimpleNamespace(key=KEY, rows=("901",), files=FILES)}
+        res = AH.assess("2026-11-05", state=AS.load(r), clusters=c6, open_rows={"901"},
+                        verify_f=lambda c: {"passed": True}, progress_f=lambda *a: [], claims=claims)
+        rec("P6_released_with_rows_open", ["RELEASED_OPEN"], [f["kind"] for f in res["findings"]])
+        r = t / "p6t"
+        w = world(r)
+        AS.close(KEY, by="s1", on="2026-11-03", verdict=run_verify(w), root=r)
+        res = AH.assess("2026-11-05", state=AS.load(r), clusters=w["clusters"], open_rows=set(),
+                        verify_f=lambda c: {"passed": True}, progress_f=lambda *a: [], claims=claims)
+        rec("P6_twin_released_after_close", [], [f["kind"] for f in res["findings"]])
+
+        # P7 / P8 / P9: one check each, with twins
+        for name, kw, check, expect_ok in (
+                ("P7_untagged_leftovers", {"leftovers": ("- the wrong supersede, named",)}, "L", False),
+                ("P7_twin_tagged", {"leftovers": ("- CL-901: FAULT", "- LIMIT — by design")}, "L", True),
+                ("P8_cited_commit_off_head", {"cite": OTHER}, "A", False),
+                ("P8_twin_cited_commit_at_head", {"cite": GOOD}, "A", True),
+                ("P9_no_handoff_record", {"report": False}, "H", False),
+                ("P9_twin_handoff_recorded", {"report": True}, "H", True)):
+            w = world(t / name, **kw)
+            v = run_verify(w)
+            rec(name, expect_ok, v["checks"][check][0], v["checks"][check][1])
+    return out
+
+
+def run_mutants() -> dict:
+    """Each mutant forces one check to PASS; some plant must then misread."""
+    real = HC.verify
+    caught = {}
+    try:
+        for chk in HC.CHECKS:
+            def mutated(cluster, _chk=chk, **kw):
+                v = real(cluster, **kw)
+                if v.get("checks"):
+                    v["checks"][_chk] = (True, "MUTANT")
+                    v["missing"] = [f"{k}: {why}" for k, (ok, why) in v["checks"].items() if not ok]
+                    v["passed"] = not v["missing"]
+                return v
+            HC.verify = mutated
+            caught[chk] = sorted(k for k, r in plants().items() if not r["ok"])
+    finally:
+        HC.verify = real
+    return caught
+
+
+def real_record(root=None) -> dict:
+    """Read-only: the live ledger's assignments and their cheap checks."""
+    st = AS.load(root)
+    out = {}
+    for c, hist in sorted(st.items()):
+        v = HC.verify(c, state=st, run_tests=False)
+        out[c] = {"session": hist[-1].session, "state": hist[-1].state,
+                  "passes_without_tests": v["passed"],
+                  "missing": [m.split(":")[0] for m in v["missing"]]}
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out")
+    ap.add_argument("--assignments-root",
+                    help="the ledger to read for the real-record leg (default: this tree's)")
+    a = ap.parse_args(argv)
+    sha = hashlib.sha1(PREREG.read_bytes()).hexdigest()
+    p = plants()
+    m = run_mutants()
+    real = real_record(a.assignments_root)
+    blind = sorted(k for k, v in m.items() if not v)
+    pred = {"two_open": sum(1 for r in real.values() if r["state"] == "OPEN") >= 2,
+            "none_verifies": not any(r["passes_without_tests"] for r in real.values())}
+    verdict = ("GREEN" if all(v["ok"] for v in p.values()) and not blind
+               and all(pred.values()) else "RED")
+    print(f"prereg sha1 {sha}")
+    for k, v in p.items():
+        print(f"  {'ok ' if v['ok'] else 'BAD'} {k:40s} expect {v['expect']!r} got {v['got']!r}")
+    for k, v in m.items():
+        print(f"  mutant {k}: {'caught by ' + ', '.join(v) if v else 'NOT CAUGHT'}")
+    print(f"  real record: {real}; predictions {pred}")
+    print(f"VERDICT {verdict}")
+    if a.out:
+        from adaptive_apex.governance.gate_report import write_record
+        write_record(json.dumps({"prereg_sha1": sha, "plants": p, "mutants": m, "real": real,
+                                 "predictions": pred, "verdict": verdict}, indent=1, default=str),
+                     os.path.join(a.out, "run_gate.json"))
+    return 0 if verdict == "GREEN" else 1
+
+
+if __name__ == "__main__":                                     # pragma: no cover
+    sys.exit(main())

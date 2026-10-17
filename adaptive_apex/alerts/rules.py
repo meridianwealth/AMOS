@@ -462,6 +462,26 @@ def register_shape(root: str, *, vault=None) -> Tuple[List[Candidate], List[str]
 _KS_BAD_POLLS: Dict[str, int] = {}
 
 
+def assignment_conditions(root: str) -> Tuple[List[Candidate], List[str]]:
+    """F91 / CL-305 (addendum 773): a handed build not being finished - one P1
+    per condition the nightly's HC.governance.assignments read, by session.
+    Silent while the question is in SHADOW (the record says so): the detector
+    gate decides what may alarm, and a page from a shadowed question would
+    bypass it."""
+    rec = _read_json(os.path.join(root, "data", "health", "assignments_health.json"))
+    if rec is None or rec.get("shadow"):
+        return [], []
+    out = []
+    for f in rec.get("findings") or []:
+        kind, cluster, session = str(f.get("kind")), str(f.get("cluster")), str(f.get("session"))
+        out.append(Candidate(P1, f"assignment:{kind}:{cluster}", cluster,
+                             f"ASSIGNMENT {kind}",
+                             (f"{cluster}: {session}", str(f.get("detail") or "")[:300],
+                              f"verify: tools/handoff_check.py {cluster}"),
+                             "data/health/assignments_health.json", 50))
+    return out, []
+
+
 def evaluate(root: str = ".", *, now: float, day: str,
              daemon_alive: Optional[Dict[str, bool]] = None) -> Tuple[List[Candidate], List[str]]:
     """Every P0/P1 candidate on the record right now, plus the diagnostics —
@@ -481,7 +501,8 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  cost_drift(root, day=day), cost_registration_needs(root, day=day),
                  cost_fidelity(root),
                  stale_traded_series(root), ruling_raised(root),
-                 executor_faults(root, now=now), register_shape(root)):
+                 executor_faults(root, now=now), register_shape(root),
+                 assignment_conditions(root)):
         cands.extend(c); diags.extend(d)
     seen = set(); out = []
     for c in cands:                      # one candidate per key, first wins
@@ -529,6 +550,16 @@ def digest(root: str = ".", *, day: str, daemon_alive: Optional[Dict[str, bool]]
     if daemon_alive is not None:
         down = sorted(n for n, a in daemon_alive.items() if not a)
         lines.append("daemons: " + (f"{len(daemon_alive)} managed, all running" if not down else f"{len(down)} DOWN — {', '.join(down)}"))
+    # F91 / CL-305: handed builds by session (the nightly's record)
+    asg = _read_json(os.path.join(root, "data", "health", "assignments_health.json"))
+    if asg is not None:
+        by: Dict[str, List[str]] = {}
+        for f in asg.get("findings") or []:
+            by.setdefault(str(f.get("session")), []).append(f"{f.get('kind')} {f.get('cluster')}")
+        tag = " (shadow)" if asg.get("shadow") else ""
+        lines.append(f"assignments{tag} ({asg.get('run_on')}): "
+                     + ("; ".join(f"{s}: {', '.join(v)}" for s, v in sorted(by.items()))
+                        if by else f"{len(asg.get('checked') or [])} assigned, no condition"))
     if candidates is not None:
         p0 = sum(1 for c in candidates if c.tier == P0); p1 = sum(1 for c in candidates if c.tier == P1)
         lines.append(f"open conditions: {p0} P0, {p1} P1")

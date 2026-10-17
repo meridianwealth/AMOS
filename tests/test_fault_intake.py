@@ -53,8 +53,14 @@ def estate(tmp_path):
     v.write_bytes(VAULT_LOG.read_bytes())
     b.write_bytes(BENCH.read_bytes())
     c.write_bytes(CLUSTERS.read_bytes())
+    # F91 / CL-305: every row has an owner, so the planted estate carries its
+    # own assignments ledger with F27 OPEN — never the live one.
+    from adaptive_apex.governance import assignments as AS
+    asg = tmp_path / "assignments"
+    AS.hand("F27-FAULT-INTAKE", "planted-owner", by="planted", on="2026-10-17",
+            rows=[], root=asg)
     return {"vault": v, "benchmark": b, "clusters": c,
-            "lock": tmp_path / "door.md.lock", "dir": tmp_path}
+            "lock": tmp_path / "door.md.lock", "dir": tmp_path, "assign": asg}
 
 
 def _run(estate, draft: dict, write=True):
@@ -62,7 +68,8 @@ def _run(estate, draft: dict, write=True):
     p = estate["dir"] / f"draft{len(list(estate['dir'].glob('draft*')))}.json"
     p.write_text(json.dumps(draft), encoding="utf-8")
     return log_fault.run(p, write, vault=estate["vault"], benchmark=estate["benchmark"],
-                         clusters=estate["clusters"], lock=estate["lock"], quiet=True)
+                         clusters=estate["clusters"], lock=estate["lock"], quiet=True,
+                         on="2026-10-17", assign_root=estate["assign"])
 
 
 # ------------------------------------------------------------ encoding
@@ -231,6 +238,48 @@ def test_a_refused_draft_writes_nothing_anywhere(estate):
     assert {k: estate[k].read_bytes() for k in snap} == snap
 
 
+def test_a_row_into_an_owned_cluster_inherits_its_session(estate):
+    """F91 / CL-305: an OPEN assignment's session owns every row logged into
+    the cluster after it was handed — the door records row_added."""
+    from adaptive_apex.governance import assignments as AS
+    assert _run(estate, healthy()) == 0
+    a = AS.current("F27-FAULT-INTAKE", estate["assign"])
+    assert a.session == "planted-owner" and len(a.added) == 1
+
+
+def test_a_row_into_an_unowned_cluster_with_no_owner_named_is_refused_and_writes_nothing(estate):
+    """The plant: no OPEN assignment, no assign_to -> OWNER_UNNAMED, nothing
+    written anywhere. Its twin names the owner and is handed."""
+    from adaptive_apex.governance import assignments as AS
+    snap = {k: estate[k].read_bytes() for k in ("vault", "benchmark", "clusters")}
+    other = "F21-GOVERNANCE-TOOLING"
+    assert _run(estate, healthy(cluster=other)) == 1
+    assert {k: estate[k].read_bytes() for k in snap} == snap
+    assert AS.current(other, estate["assign"]) is None
+    twin = healthy(cluster=other, assign_to={"session": "s2", "handed_by": "planted"})
+    assert _run(estate, twin) == 0
+    a = AS.current(other, estate["assign"])
+    assert a.session == "s2" and a.state == "OPEN" and len(a.rows) == 1
+
+
+def test_a_second_owner_for_an_owned_cluster_is_refused(estate):
+    assert _run(estate, healthy(assign_to={"session": "s2", "handed_by": "x"})) == 1
+
+
+def test_a_failed_owner_write_restores_the_three_files(estate, monkeypatch):
+    from adaptive_apex.governance import assignments as AS
+    snap = {k: estate[k].read_bytes() for k in ("vault", "benchmark", "clusters")}
+
+    def boom(*a, **k):
+        raise OSError("planted: the assignments ledger is unwritable")
+
+    monkeypatch.setattr(AS, "add_row", boom)
+    with pytest.raises(OSError):
+        _run(estate, healthy())
+    monkeypatch.undo()
+    assert {k: estate[k].read_bytes() for k in snap} == snap
+
+
 def test_a_failed_vault_write_restores_the_code_files(estate, monkeypatch):
     snap = {k: estate[k].read_bytes() for k in ("vault", "benchmark", "clusters")}
     real = Path.write_bytes
@@ -260,7 +309,8 @@ def test_concurrent_doors_issue_distinct_contiguous_ids_and_lose_no_line(estate)
                 "import log_fault; "
                 f"sys.exit(log_fault.run(Path({str(p)!r}), True, vault=Path({str(estate['vault'])!r}), "
                 f"benchmark=Path({str(estate['benchmark'])!r}), clusters=Path({str(estate['clusters'])!r}), "
-                f"lock=Path({str(estate['lock'])!r}), quiet=True))")
+                f"lock=Path({str(estate['lock'])!r}), quiet=True, on='2026-10-17', "
+                f"assign_root=Path({str(estate['assign'])!r})))")
         procs.append(subprocess.Popen([sys.executable, "-c", code], cwd=str(REPO)))
     assert [pr.wait(timeout=120) for pr in procs] == [0] * 6
     after = estate["vault"].read_text(encoding="utf-8")

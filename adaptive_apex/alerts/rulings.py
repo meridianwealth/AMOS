@@ -897,6 +897,24 @@ def _input_items(repo: str) -> List[Item]:
                  proposed="", frees=0, tier=4) for c in cands]
 
 
+def session_scoreboard_text(repo: str = ".") -> str:
+    """F91 / CL-305 (addendum 773): the per-session record the sitting reads -
+    handed / finished / in progress / half-finished / reopened - folded from
+    the assignments ledger, with the half-finished column from the nightly's
+    record. Read-only."""
+    import json as _json
+    from adaptive_apex.governance import assignments as _AS
+    half: List[str] = []
+    try:
+        with open(os.path.join(repo, "data", "health", "assignments_health.json"),
+                  encoding="utf-8") as fh:
+            half = list(_json.load(fh).get("half_finished") or [])
+    except (OSError, ValueError):
+        pass
+    lines = _AS.render_scoreboard(_AS.scoreboard(_AS.load(), half))
+    return "session scoreboard:\n" + "\n".join(lines)
+
+
 def queue(repo: str = ".", vault: Optional[str] = None, *, exclude_ticketed: bool = True) -> List[Item]:
     vault = vault or DEFAULT_VAULT            # resolved at call time, so a test or a daemon can point it elsewhere
     reg, unblocks = _register_items(vault)

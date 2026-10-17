@@ -143,3 +143,43 @@ session, by anyone.
 4. **The assistant relays every FOR HUSSAIN item to him the same turn it
    arrives**, before any other work. It records each answer in the ledger
    verbatim, then relays the ruling back to the building session.
+
+*Dated addition, 2026-10-17 (ruled by Hussain, ledger addendum 773, verbatim
+there: "I need to hold each session, accountable for its action and its tests
+and its responsibility, I dont want sessions to finish the job half done";
+built as F91 / CL-305, `research/R-F91-session-accountability.md`).*
+**ASSIGNMENT — a session given a task finishes it.**
+
+1. **A hand-out is a record.** Whoever hands a cluster to a session runs
+   `tools/assignments.py hand <cluster> --session <s> --by <who>`. That writes
+   a dated row: the cluster, the session, its open rows at that moment, and
+   who handed it.
+2. **A row logged into a handed cluster belongs to that session** until the
+   assignment is closed. The door (`tools/log_fault.py`) writes it inherited;
+   with no OPEN assignment, the draft must name `assign_to`, or the door
+   refuses the row. There are no orphan rows.
+3. **DONE is verified, not declared.** Before reporting done, the session runs
+   `tools/handoff_check.py <cluster> --close --session <s>`. It checks six
+   things:
+   - every row is folded;
+   - the board reads DONE;
+   - the cluster's tests pass at HEAD;
+   - the addendum and its cited commits are at HEAD;
+   - every LEFTOVERS line is tagged;
+   - the five-section report has been received. The assistant records it with
+     `tools/assignments.py report`.
+
+   A failing check leaves the assignment OPEN and names what is missing. The
+   session finishes it. It is never left for the next session.
+4. **A decision the build needs** goes to Hussain through the assistant. The
+   ruling comes back to the SAME session in the SAME turn as it is given, and
+   is never parked for a later assignment. While it waits, the cluster reads
+   WAITING_ON_RULING, not stalled.
+5. **The nightly re-verifies** every CLOSED assignment and reopens one that no
+   longer holds. It also names, by session:
+   - an OPEN assignment with no progress for 3 run days;
+   - a row in a closed cluster with no owner;
+   - a claim released with rows still open.
+
+   This is `HC.governance.assignments`, born in shadow. The per-session
+   scoreboard is `tools/assignments.py scoreboard` and the bot's `/scoreboard`.

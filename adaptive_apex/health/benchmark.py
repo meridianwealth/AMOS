@@ -788,6 +788,9 @@ FAULT_CLASS: Dict[str, str] = {
     # station 1's seam verdict is recorded and the money-path replays (g4's
     # held book) never read it
     "CL-308": "K07",
+    # the ruled assignment record and DONE verifier (addendum 773) have no
+    # implementation
+    "CL-305": "K17",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

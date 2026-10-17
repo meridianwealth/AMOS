@@ -1,0 +1,85 @@
+r"""Is a handed cluster DONE? Verify it, and close it if it is (F91 / CL-305).
+
+    py -3.14 tools/handoff_check.py F91-SESSION-ACCOUNTABILITY            # verify, write nothing
+    py -3.14 tools/handoff_check.py F91-SESSION-ACCOUNTABILITY --close --session ID
+    py -3.14 tools/handoff_check.py --closed                              # re-verify every CLOSED one, write nothing
+    py -3.14 tools/handoff_check.py F91-... --no-tests                    # the five cheap checks only
+
+Addendum 773: a build handed to a session is FINISHED by that session, and
+the session may close its own assignment. This runs the six checks of
+`adaptive_apex/governance/handoff_check.py`: rows (R), board (B), tests at
+HEAD (T), addendum (A), LEFTOVERS (L) and the hand-off report (H).
+
+`--close` writes `closed` only on PASS, and only for the session that owns the
+assignment. A FAIL leaves the assignment OPEN and prints what is missing. The
+nightly re-verifies CLOSED assignments and reopens any that no longer hold
+(`adaptive_apex/health/assignment_health.py`).
+
+The date is read once, here at the edge; nothing downstream reads a clock.
+Exit 0 PASS (and closed when asked), 1 FAIL, 2 misuse.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import json
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+if str(REPO) not in sys.path:                                  # pragma: no cover
+    sys.path.insert(0, str(REPO))
+
+from adaptive_apex.governance import assignments as AS        # noqa: E402
+from adaptive_apex.governance import handoff_check as HC      # noqa: E402
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cluster", nargs="?")
+    ap.add_argument("--close", action="store_true")
+    ap.add_argument("--session")
+    ap.add_argument("--closed", action="store_true",
+                    help="re-verify every CLOSED assignment (read-only)")
+    ap.add_argument("--no-tests", action="store_true")
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args(argv)
+    sys.stdout.reconfigure(encoding="utf-8")
+    on = _dt.date.today().isoformat()
+    state = AS.load()
+    if a.closed:
+        bad = 0
+        for c, hist in sorted(state.items()):
+            if hist[-1].state != "CLOSED":
+                continue
+            v = HC.verify(c, state=state, run_tests=not a.no_tests)
+            bad += not v["passed"]
+            print("\n".join(HC.render(v)))
+        return 1 if bad else 0
+    if not a.cluster:
+        ap.error("name a cluster, or --closed")
+    v = HC.verify(a.cluster, state=state, run_tests=not a.no_tests)
+    print(json.dumps(v, indent=1, default=str) if a.json else "\n".join(HC.render(v)))
+    if a.close:
+        cur = AS.current(a.cluster, state=state)
+        if not a.session:
+            print("REFUSED: --close needs --session (the owning session closes its own assignment)")
+            return 2
+        if cur is None or cur.session != a.session:
+            print(f"REFUSED: {a.cluster} is owned by {cur.session if cur else 'nobody'}, "
+                  f"not {a.session}")
+            return 2
+        if a.no_tests:
+            print("REFUSED: --close runs the tests; drop --no-tests")
+            return 2
+        if not v["passed"]:
+            print(f"NOT CLOSED: {a.cluster} stays OPEN to {cur.session} — finish what is listed above")
+            return 1
+        AS.close(a.cluster, by=a.session, on=on, verdict=v)
+        print(f"CLOSED {a.cluster} ({cur.session}, {on}); the nightly re-verifies it")
+    return 0 if v["passed"] else 1
+
+
+if __name__ == "__main__":                                     # pragma: no cover
+    sys.exit(main())

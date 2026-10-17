@@ -603,6 +603,17 @@ def main() -> int:
         run_on, ".", live=_LS77.is_live_tree("."),
         shadow="HC.breadth.record" in in_shadow)[0])
 
+    # 6za. F91 / CL-305 (2026-10-17, addendum 773): is every handed build being
+    # FINISHED by its session? STALL (no progress for N run days), ORPHAN (an
+    # open row in a closed cluster), RELEASED_OPEN (the claim let go with rows
+    # open) and REOPENED (a closed assignment the verifier no longer passes,
+    # reopened on the ledger - the ruled act, done in shadow too; never in an
+    # estate copy). Born in shadow (H68); only the colour is capped.
+    from adaptive_apex.health.assignment_health import assignments_receipts
+    receipts.extend(assignments_receipts(
+        run_on, ".", live=_LS77.is_live_tree("."),
+        shadow="HC.governance.assignments" in in_shadow))
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

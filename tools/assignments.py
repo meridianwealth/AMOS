@@ -1,0 +1,107 @@
+r"""Hand a cluster to a session, record its report, read the scoreboard (F91).
+
+    py -3.14 tools/assignments.py hand F10-LOOP-COST-INPUT --session adaptive-apex-oneclick-prod-07 --by amos-assistant [--on 2026-10-17] [--why TEXT]
+    py -3.14 tools/assignments.py report F10-LOOP-COST-INPUT --session S --by amos-assistant --file report.json
+    py -3.14 tools/assignments.py status [CLUSTER]
+    py -3.14 tools/assignments.py scoreboard
+    py -3.14 tools/assignments.py release F10-... --by amos-assistant --why "re-handed to S2"   # a deliberate re-hand
+
+Addendum 773: handing a cluster to a session writes a dated row recording the
+cluster, the session, its open rows at that moment, and who handed it. A fault
+logged later into that cluster INHERITS the session (`tools/log_fault.py`).
+The ledger is `adaptive_apex/governance/assignments.py`'s; this tool only
+writes through it.
+
+`report` is the ASSISTANT's act: it records that the five-section hand-off
+report (FIX_DRILL.md, 2026-10-15) was RECEIVED. The file is a JSON object with
+the keys landed, rulings, provisionals, still_open and suite, each a string
+(`none` when empty), plus an optional `tests` list naming test files the
+session says reach the cluster.
+
+The date is read once, here at the edge, unless `--on` gives it.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import json
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+if str(REPO) not in sys.path:                                  # pragma: no cover
+    sys.path.insert(0, str(REPO))
+
+from adaptive_apex.governance import assignments as AS        # noqa: E402
+
+
+def _open_rows(cluster: str):
+    from adaptive_apex.governance.handoff_check import cluster_table, live_open_rows
+    c = cluster_table().get(cluster)
+    if c is None:
+        raise AS.AssignmentRefused(f"no cluster {cluster!r} on the board (tools/fold_clusters.py)")
+    live = live_open_rows()
+    return [f"CL-{r}" for r in c.rows if r in live]
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    h = sub.add_parser("hand")
+    h.add_argument("cluster"); h.add_argument("--session", required=True)
+    h.add_argument("--by", required=True); h.add_argument("--on"); h.add_argument("--why", default="")
+    r = sub.add_parser("report")
+    r.add_argument("cluster"); r.add_argument("--session", required=True)
+    r.add_argument("--by", required=True); r.add_argument("--file", required=True, type=Path)
+    r.add_argument("--on")
+    s = sub.add_parser("status"); s.add_argument("cluster", nargs="?")
+    sub.add_parser("scoreboard")
+    rl = sub.add_parser("release")
+    rl.add_argument("cluster"); rl.add_argument("--by", required=True)
+    rl.add_argument("--why", required=True); rl.add_argument("--on")
+    a = ap.parse_args(argv)
+    sys.stdout.reconfigure(encoding="utf-8")
+    on = getattr(a, "on", None) or _dt.date.today().isoformat()
+    try:
+        if a.cmd == "hand":
+            row = AS.hand(a.cluster, a.session, by=a.by, on=on, rows=_open_rows(a.cluster), why=a.why)
+            print(f"HANDED {a.cluster} -> {a.session} ({on}, by {a.by}); rows {row['rows'] or 'none open'}")
+        elif a.cmd == "report":
+            body = json.loads(a.file.read_text(encoding="utf-8"))
+            AS.record_handoff(a.cluster, a.session, on=on, by=a.by,
+                              sections={k: body.get(k, "") for k in AS.SECTIONS},
+                              tests=body.get("tests") or [])
+            print(f"REPORT RECORDED {a.cluster} from {a.session} ({on})")
+        elif a.cmd == "release":
+            AS.close(a.cluster, by=a.by, on=on, verdict={"passed": False,
+                     "missing": ["released unverified, deliberately"]}, why=a.why)
+            print(f"RELEASED {a.cluster} unverified ({a.why}); it may now be handed again")
+        elif a.cmd == "status":
+            st = AS.load()
+            for c, hist in sorted(st.items()):
+                if a.cluster and c != a.cluster:
+                    continue
+                x = hist[-1]
+                print(f"{x.key:40s} {x.state:6s} {x.session}  handed {x.handed_on} by "
+                      f"{x.handed_by}; rows {x.rows}{'; added ' + str(x.added) if x.added else ''}"
+                      f"{'; closed ' + x.closed_on if x.closed_on else ''}"
+                      f"{'; reopened x' + str(x.reopened) if x.reopened else ''}")
+        elif a.cmd == "scoreboard":
+            half = []
+            try:
+                rec = json.loads((REPO / "data" / "health" / "assignments_health.json")
+                                 .read_text(encoding="utf-8"))
+                half = rec.get("half_finished") or []
+            except (OSError, ValueError):
+                print("(no nightly reading yet: half-finished is read from data/health/assignments_health.json)")
+            for line in AS.render_scoreboard(AS.scoreboard(AS.load(), half)):
+                print(line)
+    except AS.AssignmentRefused as exc:
+        print(f"REFUSED: {exc}")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":                                     # pragma: no cover
+    sys.exit(main())

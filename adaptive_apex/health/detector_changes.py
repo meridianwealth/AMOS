@@ -921,6 +921,31 @@ CHANGES: Tuple[Registered, ...] = (
                                     "first is 2027-10-13 - shadow until a real "
                                     "due night is judged"),
         can_shadow=True),
+    Registered(
+        _c("F91", "handed builds finished by their sessions",
+           "CL-305 / addendum 773: F10 was reported DONE (addendum 753) and "
+           "CL-284 then landed in it with no owner and sat overnight; eight "
+           "hand-offs on 2026-10-16 were accepted on each session's word",
+           "HC.governance.assignments: per assigned cluster STALL (no progress "
+           "for N = 3 run days), ORPHAN (open rows in a CLOSED cluster), "
+           "RELEASED_OPEN (claim released with rows open) and REOPENED (the "
+           "verifier no longer passes a CLOSED one); AMBER on any"),
+        ("HC.governance.assignments",), (), 25,
+        (True, "scripts/mc_f91_session_accountability.py: a half-finished "
+               "cluster reported DONE, an orphan row in a DONE cluster and a "
+               "closed assignment whose test later fails each read RED, with "
+               "their twins GREEN"),
+        (True, "tests/test_f91_session_accountability.py: an assignment with "
+               "fresh progress, one waiting on a ruling, and a closed one that "
+               "still verifies all read no condition"),
+        (True, "one receipt per condition per night, by session; the ledger "
+               "held two assignments at the build"),
+        adjacent_by_hand=(True, "scripts/mc_f91_session_accountability.py: one "
+                                "mutant per verifier check, each caught"),
+        prospective_by_hand=(False, "no hand-out made after the build has yet "
+                                    "stalled or closed - shadow until the first "
+                                    "real condition is read on its night"),
+        can_shadow=True),
 )
 
 

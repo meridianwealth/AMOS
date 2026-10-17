@@ -1,0 +1,240 @@
+r"""HC.governance.assignments — is every handed build being FINISHED by its
+session? (F91 / CL-305, addendum 773)
+
+Hussain, verbatim (addendum 773): *"what i dont want is for it to not leave
+any build unfinished for the next session to pick it up"*. The assignments
+ledger (`adaptive_apex/governance/assignments.py`) records who owns a cluster,
+and the verifier (`adaptive_apex/governance/handoff_check.py`) decides DONE.
+This module is the nightly that watches both.
+
+FOUR CONDITIONS, each named with the session it belongs to
+=============================================================
+  STALL          an OPEN assignment with no PROGRESS for N run days or more.
+                 PROGRESS is any of:
+                 - an assignments event;
+                 - a commit after the hand-out whose message names the cluster
+                   key or one of its CL ids;
+                 - a claims-ledger row by the owning session on the cluster.
+                 An assignment whose every open row waits in the rulings queue
+                 reads WAITING_ON_RULING, never STALL (R-F91-4). The wait is
+                 the assistant's to carry, not the session's.
+  ORPHAN         a cluster with open rows whose newest assignment is CLOSED
+                 and none OPEN: a row landed after the build was finished, and
+                 nobody holds it.
+  RELEASED_OPEN  the owning session released its claim on the cluster (and
+                 did not re-claim) while the assignment is OPEN and rows are
+                 open: the editing stopped and the work did not finish.
+  REOPENED       a CLOSED assignment the verifier no longer passes. The nightly
+                 writes `reopened` (the checker-reopens shape of addendum 665,
+                 ruling 2). That act is the RULED behaviour, so it happens even
+                 while this question is in shadow; only the alarm is shadowed.
+
+N = 3 run days (R-F91-1, PROVISIONAL), derived from data: git log since
+2026-10-01 has 156 gaps between consecutive commits naming the same cluster,
+p90 68.2 h and p95 93.4 h. It equals `receipt_findings.AMBER_PERSISTENCE_DAYS`.
+
+WHAT IT WRITES
+===============
+One receipt per condition, `HC.governance.assignments.<KIND>.<cluster>`, under
+the ARCHITECTURE checker. The work-order inlet drops CAPABILITY receipts
+(`order_freshness.mechanical_receipt_keeps`), so a CAPABILITY receipt here
+would file no order. It also writes one summary receipt,
+`HC.governance.assignments`, and `data/health/assignments_health.json`. The
+alert rule, the digest line and the scoreboard's half-finished column read
+that file. In SHADOW every AMBER reads SKIPPED with "would read AMBER", and
+the record says `shadow: true`, so nothing pages.
+
+DETERMINISM: `run_on` is threaded in, and git and the ledgers are read as
+records.
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import json
+import os
+import re
+import subprocess
+from pathlib import Path
+from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
+
+from adaptive_apex.governance import assignments as AS
+
+from .ledger import CheckReceipt
+
+QUESTION = "HC.governance.assignments"
+COMPONENT = (50, "Harness itself")
+CHECKER = "ARCHITECTURE"
+STALL_DAYS = 3            # R-F91-1, derived (see the docstring)
+RECORD = os.path.join("data", "health", "assignments_health.json")
+KINDS = ("STALL", "ORPHAN", "RELEASED_OPEN", "REOPENED")
+REPO = Path(__file__).resolve().parents[2]
+
+
+def _days(a: str, b: str) -> int:
+    return (_dt.date.fromisoformat(b) - _dt.date.fromisoformat(a)).days
+
+
+def git_progress_days(cluster: str, rows: Iterable[str], since: str, until: str,
+                      repo: Path = REPO) -> List[str]:
+    """Dates of commits from `since` to `until` whose message names the key
+    or one of the rows (a row is matched as CL-<n> exactly)."""
+    pats = [re.escape(cluster)] + [rf"\bCL-{re.escape(str(r).replace('CL-', ''))}\b" for r in rows]
+    rx = re.compile("|".join(pats))
+    r = subprocess.run(["git", "log", f"--since={since} 00:00", f"--until={until} 23:59:59",
+                        "--format=%ad%x1f%B%x1e", "--date=short"], cwd=str(repo),
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    out = []
+    for rec in r.stdout.split("\x1e"):
+        if "\x1f" not in rec:
+            continue
+        d, body = rec.strip().split("\x1f", 1)
+        if rx.search(body):
+            out.append(d.strip())
+    return out
+
+
+def claims_rows(repo: Path = REPO) -> List[dict]:
+    from adaptive_apex.governance.fold_claims import LEDGER_REL, load
+    p = repo / LEDGER_REL
+    return load(str(p)) if p.exists() else []
+
+
+def assess(run_on: str, *, state: Dict[str, List[AS.Assignment]],
+           clusters: Dict[str, object], open_rows: set,
+           verify_f: Callable[[str], dict],
+           progress_f: Callable[[str, Sequence[str], str, str], List[str]],
+           claims: Sequence[dict], ruling_rows: set = frozenset(),
+           reopen_f: Optional[Callable[[str, dict], None]] = None) -> dict:
+    """Pure over its inputs (except `reopen_f`, the ruled act). Returns
+    {findings, half_finished, waiting_on_ruling, checked}."""
+    findings: List[dict] = []
+    waiting: List[str] = []
+    for cluster, hist in sorted(state.items()):
+        a = hist[-1]
+        c = clusters.get(cluster)
+        rows_all = [str(r).replace("CL-", "") for r in (list(getattr(c, "rows", ()) or ()) + a.all_rows)]
+        open_now = sorted({r for r in rows_all if r in open_rows})
+        if a.state == "CLOSED":
+            if open_now:
+                findings.append({"kind": "ORPHAN", "cluster": cluster, "session": a.session,
+                                 "detail": f"{cluster} was closed by {a.session} on {a.closed_on} "
+                                           f"and now holds open row(s) "
+                                           f"{['CL-' + r for r in open_now]} with no owner"})
+            v = verify_f(cluster)
+            if not v.get("passed"):
+                if reopen_f is not None:
+                    reopen_f(cluster, v)
+                findings.append({"kind": "REOPENED", "cluster": cluster, "session": a.session,
+                                 "detail": f"{cluster}, closed by {a.session} on {a.closed_on}, "
+                                           f"no longer verifies: " + "; ".join(v.get("missing") or [])[:300]})
+            continue
+        # OPEN
+        if open_now and all(r in ruling_rows for r in open_now):
+            waiting.append(cluster)
+        else:
+            days = [a.handed_on] + [str(e.get("on")) for e in a.events if e.get("on")]
+            days += progress_f(cluster, open_now or rows_all, a.handed_on, run_on)
+            days += [str(r.get("on")) for r in claims
+                     if r.get("cluster") == cluster and r.get("session") == a.session
+                     and str(r.get("on", "")) >= a.handed_on]
+            last = max(d for d in days if d and d <= run_on)
+            gap = _days(last, run_on)
+            if gap >= STALL_DAYS:
+                findings.append({"kind": "STALL", "cluster": cluster, "session": a.session,
+                                 "detail": f"{cluster} OPEN to {a.session} since {a.handed_on}: "
+                                           f"no progress for {gap} day(s) (last {last}; N = {STALL_DAYS})"})
+        rel = [r for r in claims if r.get("cluster") == cluster and r.get("session") == a.session
+               and str(r.get("on", "")) >= a.handed_on]
+        if rel and rel[-1].get("verb") == "release" and open_now:
+            findings.append({"kind": "RELEASED_OPEN", "cluster": cluster, "session": a.session,
+                             "detail": f"{a.session} released its claim on {cluster} on "
+                                       f"{rel[-1].get('on')} with row(s) "
+                                       f"{['CL-' + r for r in open_now]} still open"})
+    half = sorted({f["cluster"] for f in findings if f["kind"] in ("STALL", "RELEASED_OPEN")})
+    return {"findings": findings, "half_finished": half, "waiting_on_ruling": waiting,
+            "checked": sorted(state)}
+
+
+def receipts_from(run_on: str, result: dict, shadow: bool) -> List[CheckReceipt]:
+    note = ("assignments ledger, the verifier (handoff_check), git log, the claims ledger, "
+            "the rulings queue")
+    out = []
+    for f in result["findings"]:
+        detail = f"[{f['session']}] {f['detail']}"
+        outcome = "AMBER"
+        if shadow:
+            outcome, detail = "SKIPPED", ("SHADOW — not adopted by the detector gate, so not "
+                                          "raised; it would read AMBER: " + detail)
+        out.append(_receipt(run_on, f"{QUESTION}.{f['kind']}.{f['cluster']}", outcome, note, detail))
+    n = len(result["findings"])
+    if not result["checked"]:
+        out.append(_receipt(run_on, QUESTION, "SKIPPED", note,
+                            "no assignment is recorded yet: nothing to grade"))
+    else:
+        by = {}
+        for f in result["findings"]:
+            by[f["kind"]] = by.get(f["kind"], 0) + 1
+        summary = (f"{len(result['checked'])} cluster(s) assigned; " +
+                   (", ".join(f"{k} {v}" for k, v in sorted(by.items())) or "no condition") +
+                   (f"; waiting on a ruling: {result['waiting_on_ruling']}"
+                    if result["waiting_on_ruling"] else ""))
+        outcome = "AMBER" if n else "GREEN"
+        if shadow and n:
+            outcome, summary = "SKIPPED", "SHADOW — it would read AMBER: " + summary
+        out.append(_receipt(run_on, QUESTION, outcome, note, summary))
+    return out
+
+
+def _receipt(run_on, qid, outcome, note, detail) -> CheckReceipt:
+    return CheckReceipt(run_on=run_on, checker=CHECKER, component_no=COMPONENT[0],
+                        component_label=COMPONENT[1], question_id=qid, outcome=outcome,
+                        seed=None, inputs_note=note, detail=detail)
+
+
+def write_record(result: dict, run_on: str, shadow: bool, scoreboard: dict,
+                 repo: Path = REPO) -> Path:
+    p = repo / RECORD
+    p.parent.mkdir(parents=True, exist_ok=True)
+    body = json.dumps({"run_on": run_on, "shadow": shadow, **result,
+                       "scoreboard": scoreboard}, indent=1, sort_keys=True)
+    tmp = p.with_suffix(".json.tmp")
+    tmp.write_text(body, encoding="utf-8")
+    os.replace(tmp, p)
+    return p
+
+
+def assignments_receipts(run_on: str, repo: str = ".", shadow: bool = True,
+                         run_tests: bool = True, live: bool = True) -> List[CheckReceipt]:
+    """The nightly's entry point; never raises (an ERROR receipt instead).
+    `live` False (an estate copy): conditions are read, nothing is reopened
+    and no record is written."""
+    root = Path(repo).resolve()
+    try:
+        from adaptive_apex.governance import handoff_check as HC
+        state = AS.load()
+        if not state:
+            return receipts_from(run_on, {"findings": [], "checked": [],
+                                          "waiting_on_ruling": [], "half_finished": []}, shadow)
+        clusters = HC.cluster_table()
+        live = HC.live_open_rows()
+        try:
+            ruling = {str(q).replace("CL-", "") for q in HC._tools_module("fold_clusters").ruling_queue_ids()}
+        except Exception:
+            ruling = set()
+
+        def reopen(cluster, v):
+            AS.reopen(cluster, by=f"nightly {QUESTION}", on=run_on, verdict=v)
+
+        result = assess(run_on, state=state, clusters=clusters, open_rows=live,
+                        verify_f=lambda c: HC.verify(c, state=state, clusters=clusters,
+                                                     open_rows=live, run_tests=run_tests),
+                        progress_f=lambda c, rows, s, u: git_progress_days(c, rows, s, u, root),
+                        claims=claims_rows(root), ruling_rows=ruling,
+                        reopen_f=reopen if live else None)
+        board = AS.scoreboard(AS.load(), result["half_finished"])
+        if live:
+            write_record(result, run_on, shadow, board, root)
+        return receipts_from(run_on, result, shadow)
+    except Exception as exc:                                   # pragma: no cover
+        return [_receipt(run_on, QUESTION, "ERROR", "assignment_health",
+                         f"the assignments question could not run: {exc!r}")]

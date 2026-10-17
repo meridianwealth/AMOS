@@ -187,11 +187,14 @@ def handle(update: dict, *, root: str, now: float, day: str, chat_id: str,
     args = parts[1:]
     if cmd == "/help":
         return Reply("commands (read-only): " + ", ".join(READ_ONLY_COMMANDS) + ", /drafts, /rung, /rulings, /skip, /next, /done, "
-                     "/tickets, /amend RT-n, /reopen <item>. "
+                     "/tickets, /amend RT-n, /reopen <item>, /scoreboard. "
                      "Anything else you type is an ASK: one read-only Claude Code run over the estate; "
                      "say 'think hard' for Fable, 'quick' for Sonnet.")
     if cmd == "/drafts":
         return Reply(drafts_text(root))
+    if cmd == "/scoreboard":
+        from .rulings import session_scoreboard_text
+        return Reply(session_scoreboard_text(root))
     if cmd in ("/rulings", "/next", "/done", "/tickets", "/skip"):
         return _sitting_command(root, cmd, now=now, day=day)
     if cmd == "/amend":

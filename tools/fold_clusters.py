@@ -1164,6 +1164,14 @@ CLUSTERS = (
         tier=3,
         note="Found by prod-7a's 767 Part 2 research (the form cites E15a; the rule differs). A respawn under the corrected rule is a new trial (R-CL-22). DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's validation set; this is one rule's window; F10-LOOP-COST-INPUT: F10 is the cost a cell is charged; F15-PREMIUM-AND-BUCKET-ROUTE: F15 is the premium and bucket routes.",
     ),
+    Cluster(
+        key="F91-SESSION-ACCOUNTABILITY",
+        mechanism="`adaptive_apex/governance/assignments.py` (to be built) - cluster OWNERSHIP and its hand-off: nothing records which session owns a cluster, verifies the hand-off's DONE conditions mechanically, or notices a row logged into a finished cluster with no owner",
+        rows=("305",),
+        files=("adaptive_apex/governance/assignments.py", "adaptive_apex/governance/handoff_check.py", "tools/handoff_check.py", "tools/log_fault.py", "adaptive_apex/health/assignment_health.py"),
+        tier=1,
+        note="Addendum 773, Hussain's ruling: a build handed to a session is FINISHED by that session, and a ruled row goes back to it in the same turn. Built by prod-18, handed by amos-assistant on 2026-10-17. The verifier is session-closable; the nightly re-verifies and reopens (addendum 665 ruling 2's shape). DECLINED PROPOSALS at intake — F27-FAULT-INTAKE: F27's mechanism is the door's own refusals and id issuance for a row's CONTENT; this is cluster OWNERSHIP and the hand-off's DONE, which the door will consult (inherit or refuse) but does not own, and whose verifier and nightly question sit outside the door.",
+    ),
 )
 
 

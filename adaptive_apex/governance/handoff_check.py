@@ -1,0 +1,383 @@
+r"""Is a handed cluster actually DONE? The mechanical verifier (F91 / CL-305).
+
+Addendum 773, Hussain verbatim: *"i dont mind if it gets closed by the
+session as well. / what i dont want is for it to not leave any build
+unfinished for the next session to pick it up"*.
+
+DONE was defined on 2026-10-15 (FIX_DRILL.md, addendum 733) and, until this
+module, was accepted on the session's word. Eight hand-offs on 2026-10-16
+were accepted that way.
+
+THE SIX CHECKS (all must hold; a FAIL names each one that did not)
+====================================================================
+  R  ROWS      every row of the cluster is folded (`CL_DISPOSITION`). This
+               includes the rows added after the hand-out, which inherited
+               the session.
+  B  BOARD     `tools/fold_clusters.py`'s `done_keys()` holds the key: DONE as
+               the board derives it.
+  T  TESTS     the selected tests RUN and pass, on a tree where every cluster
+               file equals HEAD. A cluster file that differs from HEAD is NOT
+               a reading at HEAD and fails T. The selection:
+               - a `tests/test_*.py` file that names a cluster file, as a path
+                 or as a dotted module, or imports a tools/scripts file by its
+                 stem;
+               - the tests the closing addendum's FILES line names;
+               - the tests the hand-off record declares.
+               An EMPTY selection fails: a cluster no test reaches has
+               nothing verified (R-F91-3, PROVISIONAL, chosen a priori).
+  A  ADDENDUM  an addendum at HEAD that names the cluster key and is dated
+               on or after the hand-out. Every commit it cites that resolves
+               in this repository is an ancestor of HEAD, and at least one
+               does. A token that resolves to no commit is not read: a vault
+               commit or a file hash cannot be told from a mistyped commit,
+               so a wrong repo commit that resolves to nothing is MISSED (a
+               stated limit).
+  L  LEFTOVERS that addendum carries a LEFTOVERS block. Every line starts
+               with one of addendum 700's tags (`FIXED CL-n`, `RULING CL-n`,
+               `CL-n`, `LIMIT — reason`, `ROW <Seq>`, or `none`), and every
+               CL id it names is issued. A LIMIT is checked for a reason, never
+               for its truth (FIX_DRILL's own known gap).
+  H  HAND-OFF  a record in the assistant's hand-off ledger for this cluster
+               and this session, dated on or after the hand-out, with all
+               five sections.
+
+WHO RUNS IT
+============
+- The owning session, with `--close`: PASS writes `closed`; FAIL leaves the
+  assignment OPEN and prints what is missing.
+- The nightly, on every CLOSED assignment: FAIL writes `reopened`. This is the
+  builder-closes / checker-reopens shape ruled for rows (addendum 665,
+  ruling 2).
+
+Every input is injectable, so the gate's plants PLANT each state and none is
+read from the live estate. DETERMINISM: no clock. The date is threaded in.
+"""
+from __future__ import annotations
+
+import importlib.util
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
+
+from adaptive_apex.governance import assignments as AS
+
+REPO = Path(__file__).resolve().parents[2]
+CHECKS = ("R", "B", "T", "A", "L", "H")
+_HEADING = re.compile(r"^## Addendum (\d+)\b(.*)$", re.M)
+_DATE = re.compile(r"\((\d{4}-\d{2}-\d{2})\)\s*$")
+_HEX = re.compile(r"(?<![0-9a-fA-F])([0-9a-f]{7,40})(?![0-9a-fA-F])")
+_LEFTOVERS = re.compile(r"^\**LEFTOVERS\**(?:[ \t]*\([^)\n]*\))?[ \t]*:?\**[ \t]*(.*)$", re.M)
+_TAG = re.compile(r"^(?:\*\*)?(FIXED CL-\d+|RULING CL-\d+|CL-\d+|LIMIT\s*[—–-]\s*\S|"
+                  r"ROW\s+\S+|none\b)", re.I)
+#: addendum 700 fixes WHICH tag a line carries, not where: 776 writes it last,
+#: in backticks ("... — `FIXED CL-309`"). A trailing tag must be backticked, so
+#: a bare mention of an id in the text is never read as a tag.
+_TRAILING_TAG = re.compile(r"`(FIXED CL-\d+|RULING CL-\d+|CL-\d+|LIMIT\s*[—–-][^`]+|"
+                           r"ROW\s+[^`\s]+)`\s*[.;]?\s*$", re.I)
+_CLID = re.compile(r"\bCL-(\d+)\b")
+_TESTREF = re.compile(r"`?(tests/test_[A-Za-z0-9_]+\.py)`?")
+
+
+# ------------------------------------------------------------- the inputs
+def _tools_module(name: str):
+    path = REPO / "tools" / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(f"_hc_{name}", path)
+    if spec.name in sys.modules:
+        return sys.modules[spec.name]
+    mod = importlib.util.module_from_spec(spec)
+    if str(REPO) not in sys.path:
+        sys.path.insert(0, str(REPO))
+    # registered BEFORE exec: a dataclass in the module looks its own
+    # module up in sys.modules (found by the live backfill, 2026-10-17)
+    sys.modules[spec.name] = mod
+    try:
+        spec.loader.exec_module(mod)
+    except BaseException:
+        sys.modules.pop(spec.name, None)
+        raise
+    return mod
+
+
+def cluster_table() -> Dict[str, object]:
+    fc = _tools_module("fold_clusters")
+    return {c.key: c for c in fc.CLUSTERS}
+
+
+def live_open_rows() -> set:
+    return _tools_module("fold_clusters").open_rows()
+
+
+def git(*args, repo: Path = REPO) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=str(repo), capture_output=True,
+                          text=True, encoding="utf-8", errors="replace")
+
+
+def head_commit(repo: Path = REPO) -> Optional[str]:
+    r = git("rev-parse", "--short", "HEAD", repo=repo)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def ledger_at_head(repo: Path = REPO) -> str:
+    r = git("show", "HEAD:MILESTONE_LEDGER.md", repo=repo)
+    return r.stdout if r.returncode == 0 else ""
+
+
+def is_commit(tok: str, repo: Path = REPO) -> bool:
+    return git("cat-file", "-e", f"{tok}^{{commit}}", repo=repo).returncode == 0
+
+
+def is_ancestor(tok: str, repo: Path = REPO) -> bool:
+    return git("merge-base", "--is-ancestor", tok, "HEAD", repo=repo).returncode == 0
+
+
+def files_at_head(paths: Sequence[str], repo: Path = REPO) -> Tuple[bool, List[str]]:
+    """(all equal HEAD, the ones that differ). A file absent from both is equal."""
+    differ = []
+    for p in paths:
+        if git("diff", "--quiet", "HEAD", "--", p, repo=repo).returncode != 0:
+            differ.append(p)
+        elif (repo / p).exists() and git("ls-files", "--error-unmatch", p,
+                                          repo=repo).returncode != 0:
+            differ.append(p)                     # untracked: not at HEAD
+    return not differ, differ
+
+
+def run_pytest(tests: Sequence[str], repo: Path = REPO) -> Tuple[bool, str]:
+    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+                        *tests], cwd=str(repo), capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    tail = (r.stdout.strip().splitlines() or [""])[-1]
+    return r.returncode == 0, tail
+
+
+# ------------------------------------------------------------- selection
+def select_tests(files: Iterable[str], extra: Iterable[str] = (),
+                 tests_dir: Optional[Path] = None) -> List[str]:
+    tdir = tests_dir or (REPO / "tests")
+    pats = []
+    for f in files:
+        f = f.replace("\\", "/")
+        pats.append(re.escape(f))
+        if f.endswith(".py"):
+            dotted = f[:-3].replace("/", ".")
+            pats.append(re.escape(dotted) + r"\b")
+            if f.startswith(("tools/", "scripts/")):
+                stem = Path(f).stem
+                pats.append(rf"(?:^|\n)\s*(?:import\s+{re.escape(stem)}\b|from\s+{re.escape(stem)}\s+import)")
+                pats.append(rf"[\"']{re.escape(stem)}\.py[\"']")
+    rx = re.compile("|".join(pats)) if pats else None
+    picked = set()
+    if rx is not None and tdir.is_dir():
+        for p in sorted(tdir.glob("test_*.py")):
+            try:
+                if rx.search(p.read_text(encoding="utf-8", errors="replace")):
+                    picked.add(f"tests/{p.name}")
+            except OSError:
+                continue
+    picked |= {t for t in extra if t}
+    return sorted(picked)
+
+
+# -------------------------------------------------------------- addenda
+def addendum_blocks(ledger: str) -> List[Tuple[int, str, str]]:
+    """(number, heading date or '', block text) in ledger order."""
+    hs = list(_HEADING.finditer(ledger))
+    out = []
+    for i, m in enumerate(hs):
+        end = hs[i + 1].start() if i + 1 < len(hs) else len(ledger)
+        d = _DATE.search(m.group(2).strip())
+        out.append((int(m.group(1)), d.group(1) if d else "", ledger[m.start():end]))
+    return out
+
+
+def closing_addendum(ledger: str, cluster: str, since: str) -> Optional[Tuple[int, str, str]]:
+    """The cluster's own newest addendum dated on/after `since` (an undated
+    heading is read as in range - named, not guessed).
+
+    The HEADING decides first: the estate names a cluster there as
+    "F21 `GOVERNANCE-TOOLING`" or by its full key. Only when no heading names it
+    is the newest BODY mention of the full key taken. Without that order another
+    cluster's addendum that merely mentions this one stood in for it (found on
+    the live ledger, 2026-10-17: F21 was read from F35's addendum 782)."""
+    num = re.match(r"(F\d+)-", cluster)
+    key_rx = re.compile(rf"(?<![A-Za-z0-9-]){re.escape(cluster)}(?![A-Za-z0-9-])")
+    head_rx = (re.compile(rf"(?<![A-Za-z0-9-]){num.group(1)}(?![0-9A-Za-z])")
+               if num else key_rx)
+    by_head = by_body = None
+    for n, d, text in addendum_blocks(ledger):
+        if d and d < since:
+            continue
+        first = text.split(chr(10), 1)[0]
+        if head_rx.search(first) or key_rx.search(first):
+            by_head = (n, d, text)
+        elif key_rx.search(text):
+            by_body = (n, d, text)
+    return by_head or by_body
+
+
+def leftovers_lines(block: str) -> Optional[List[str]]:
+    """Every LEFTOVERS item in the block - an addendum and its dated notes may
+    each carry a block (776 does), and every one is read. An item is the rest
+    of a marker line, or a bullet after it until a blank line followed by a
+    non-bullet, or RULINGS:/FILES:. None when the block has no marker."""
+    marks = list(_LEFTOVERS.finditer(block))
+    if not marks:
+        return None
+    items: List[str] = []
+    for m in marks:
+        own: List[str] = []
+        head = m.group(1).strip().strip("*").strip()
+        if head:
+            own.extend(x.strip() for x in re.split(r";\s+(?=\S)", head) if x.strip())
+        for line in block[m.end():].splitlines()[1:]:
+            s = line.strip()
+            if not s:
+                if own:
+                    break
+                continue
+            if s.startswith(("RULINGS:", "FILES:", "*Dated", "## ")) or _LEFTOVERS.match(s):
+                break
+            if s.startswith(("- ", "* ")):
+                own.append(s[2:].strip())
+            elif own:
+                own[-1] += " " + s                  # a wrapped bullet
+            else:
+                break
+        items.extend(own)
+    return items
+
+
+def _tagged(item: str) -> bool:
+    return bool(_TAG.match(item) or _TRAILING_TAG.search(item))
+
+
+def check_leftovers(block: str, known_cl: Callable[[str], bool]) -> Tuple[bool, str]:
+    items = leftovers_lines(block)
+    if items is None:
+        return False, "the addendum carries no LEFTOVERS block (addendum 700)"
+    if not items:
+        return False, "the LEFTOVERS block is empty: write 'none' when there is nothing"
+    bad = [i for i in items if not _tagged(i)]
+    dead = sorted({f"CL-{n}" for i in items for n in _CLID.findall(i)
+                   if not known_cl(f"CL-{n}")})
+    why = []
+    if bad:
+        why.append(f"{len(bad)} untagged LEFTOVERS line(s): " + " | ".join(b[:60] for b in bad[:3]))
+    if dead:
+        why.append(f"LEFTOVERS names unissued id(s) {dead}")
+    return (not why), ("; ".join(why) or f"{len(items)} line(s), each tagged")
+
+
+def check_addendum(block: Optional[Tuple[int, str, str]], *, is_commit_f, is_ancestor_f
+                   ) -> Tuple[bool, str]:
+    if block is None:
+        return False, "no addendum at HEAD names the cluster on or after the hand-out"
+    n, _d, text = block
+    toks = sorted(set(_HEX.findall(text)))
+    commits = [t for t in toks if is_commit_f(t)]
+    if not commits:
+        return False, f"addendum {n} cites no commit of this repository"
+    stray = [t for t in commits if not is_ancestor_f(t)]
+    if stray:
+        return False, f"addendum {n} cites {stray} not in HEAD's history"
+    return True, f"addendum {n}, {len(commits)} cited commit(s) at HEAD"
+
+
+def check_handoff(records: Iterable[dict], cluster: str, session: str, since: str
+                  ) -> Tuple[bool, str, List[str]]:
+    ok = [r for r in records if r.get("cluster") == cluster and r.get("session") == session
+          and str(r.get("on", "")) >= since
+          and all(str((r.get("sections") or {}).get(s, "")).strip() for s in AS.SECTIONS)]
+    if not ok:
+        return False, (f"no five-section hand-off record from {session} for {cluster} "
+                       f"on or after {since}"), []
+    return True, f"report received {ok[-1]['on']}", list(ok[-1].get("tests") or [])
+
+
+def _files_line_tests(block: Optional[Tuple[int, str, str]]) -> List[str]:
+    if block is None:
+        return []
+    m = re.search(r"^FILES:(.*)$", block[2], re.M)
+    return sorted(set(_TESTREF.findall(m.group(1)))) if m else []
+
+
+# ------------------------------------------------------------------ verify
+def verify(cluster: str, *, root=None, repo: Path = REPO,
+           state=None, clusters: Optional[Dict[str, object]] = None,
+           open_rows: Optional[set] = None, done: Optional[set] = None,
+           ledger: Optional[str] = None, handoff_rows: Optional[List[dict]] = None,
+           known_cl: Optional[Callable[[str], bool]] = None,
+           is_commit_f=None, is_ancestor_f=None,
+           at_head_f=None, tests_f=None, select_f=None, head: Optional[str] = None,
+           run_tests: bool = True) -> dict:
+    """The six checks for `cluster`'s CURRENT assignment. Returns
+    {passed, missing, checks: {X: (ok, detail)}, session, head, tests}."""
+    state = state if state is not None else AS.load(root)
+    a = AS.current(cluster, state=state)
+    out = {"cluster": cluster, "passed": False, "missing": [], "checks": {},
+           "session": a.session if a else None, "head": head, "tests": []}
+    if a is None:
+        out["missing"] = ["no assignment recorded for this cluster"]
+        return out
+    clusters = clusters if clusters is not None else cluster_table()
+    c = clusters.get(cluster)
+    if c is None:
+        out["missing"] = [f"no cluster {cluster!r} on the board"]
+        return out
+    live = open_rows if open_rows is not None else live_open_rows()
+    if done is None:
+        done = {k for k, cc in clusters.items() if cc.rows and all(r not in live for r in cc.rows)}
+    if known_cl is None:
+        from adaptive_apex.governance.id_registry import build_index
+        issued = {f"CL-{i.local}" for i in build_index().issuances if i.prefix == "CL"}
+        known_cl = issued.__contains__
+    ledger = ledger if ledger is not None else ledger_at_head(repo)
+    out["head"] = head if head is not None else head_commit(repo)
+    checks: Dict[str, Tuple[bool, str]] = {}
+
+    rows = [str(r).replace("CL-", "") for r in list(c.rows) + a.all_rows]
+    unfolded = sorted({r for r in rows if r in live}, key=lambda s: int(s) if s.isdigit() else 0)
+    checks["R"] = ((not unfolded), "every row folded" if not unfolded
+                   else f"open row(s) {['CL-' + r for r in unfolded]}")
+    checks["B"] = ((cluster in done), "board DONE" if cluster in done
+                   else "the board does not read the cluster DONE")
+    block = closing_addendum(ledger, cluster, a.handed_on)
+    checks["A"] = check_addendum(block, is_commit_f=is_commit_f or (lambda t: is_commit(t, repo)),
+                                 is_ancestor_f=is_ancestor_f or (lambda t: is_ancestor(t, repo)))
+    checks["L"] = (check_leftovers(block[2], known_cl) if block is not None
+                   else (False, "no addendum to read a LEFTOVERS block from"))
+    h_ok, h_why, declared = check_handoff(
+        handoff_rows if handoff_rows is not None else AS.handoffs(root),
+        cluster, a.session, a.handed_on)
+    checks["H"] = (h_ok, h_why)
+
+    files = list(getattr(c, "files", ()) or ())
+    sel = (select_f or select_tests)(files, extra=_files_line_tests(block) + declared)
+    out["tests"] = sel
+    if not sel:
+        checks["T"] = (False, "no test reaches the cluster's files (an empty selection verifies nothing)")
+    elif not run_tests:
+        checks["T"] = (False, f"{len(sel)} test file(s) selected, NOT RUN")
+    else:
+        same, differ = (at_head_f or (lambda fs: files_at_head(fs, repo)))(files + sel)
+        if not same:
+            checks["T"] = (False, f"not a reading at HEAD: {differ[:4]} differ from HEAD")
+        else:
+            ok, tail = (tests_f or (lambda ts: run_pytest(ts, repo)))(sel)
+            checks["T"] = (ok, f"{len(sel)} file(s): {tail}")
+    out["checks"] = {k: checks[k] for k in CHECKS}
+    out["missing"] = [f"{k}: {checks[k][1]}" for k in CHECKS if not checks[k][0]]
+    out["passed"] = not out["missing"]
+    return out
+
+
+def render(v: dict) -> List[str]:
+    lines = [f"HANDOFF CHECK {v['cluster']} (session {v.get('session')}, HEAD {v.get('head')}): "
+             + ("PASS" if v["passed"] else "FAIL")]
+    for k, (ok, why) in (v.get("checks") or {}).items():
+        lines.append(f"  {'ok ' if ok else 'BAD'} {k}  {why}")
+    for m in ([] if v.get("checks") else v.get("missing") or []):
+        lines.append(f"  BAD {m}")
+    return lines

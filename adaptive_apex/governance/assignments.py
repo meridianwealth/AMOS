@@ -1,0 +1,315 @@
+r"""Who OWNS a cluster — the assignments ledger (F91 / CL-305, addendum 773).
+
+THE GAP, NAMED BEFORE THE BUILD (R3)
+=====================================
+Hussain, ruled 2026-10-17 (addendum 773), verbatim: *"I need to hold each
+session, accountable for its action and its tests and its responsibility, I
+dont want sessions to finish the job half done"*. Before this module:
+- a cluster was handed to a session by SendMessage alone;
+- its DONE was accepted on the session's word;
+- a fault logged later into its mechanism became an open row that nobody held.
+
+F10 / CL-284 sat overnight like that. `fold_claims` records who is EDITING a
+file and is released at the fold, so it cannot say who still OWES a cluster
+its rows.
+
+WHAT THIS IS
+=============
+One append-only ledger, `data/governance/assignments/assignments.jsonl`,
+written through the locked append (CL-100). Its events:
+
+    handed     cluster, session, by, rows (the cluster's open rows then), on
+    row_added  cluster, session (the OPEN assignment's, inherited), row, by, on
+    closed     cluster, session, by, verdict (the verifier's), on
+    reopened   cluster, session, by, verdict, on
+
+The state is a FOLD of the ledger, never stored. A cluster's newest `handed`
+starts an assignment; `closed` and `reopened` move it. A `handed` on a cluster
+with an OPEN assignment to another session is REFUSED. Re-handing is a
+deliberate act, recorded as `closed` with by=<who> and a reason first.
+
+The assistant's hand-off record is `handoffs.jsonl` beside it. That is one row
+per received report, with the five FIX_DRILL sections (2026-10-15) as
+non-empty strings; `none` is a statement, not an omission.
+
+Coordination state like the claims ledger. It is never committed (.gitignore),
+so a stash or reset can never rewind who owes what. Its loss is a STATED GAP:
+there is no snapshot branch yet (R-F91-5, PROVISIONAL).
+
+THE SCOREBOARD
+===============
+`scoreboard` folds the ledger per session:
+- handed: assignments ever handed to the session;
+- finished: CLOSED and not since reopened;
+- half_finished: OPEN and STALLED, or OPEN with its claim released (the nightly
+  marks these; this fold reads them from the health record when given);
+- reopened: assignments ever reopened by the nightly.
+
+The sitting (`adaptive_apex/alerts/rulings.py`) and the assistant read the
+same fold.
+
+DETERMINISM: every date is threaded in; nothing reads a clock.
+"""
+from __future__ import annotations
+
+import json
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Dict, Iterable, List, Optional
+
+from adaptive_apex.governance.locked_append import append_line, pair_lock
+
+REPO = Path(__file__).resolve().parents[2]
+STORE_REL = os.path.join("data", "governance", "assignments")
+LEDGER_NAME = "assignments.jsonl"
+HANDOFFS_NAME = "handoffs.jsonl"
+EVENTS = ("handed", "row_added", "closed", "reopened")
+#: FIX_DRILL.md, 2026-10-15 HAND-OFF: the report's five sections, in order.
+SECTIONS = ("landed", "rulings", "provisionals", "still_open", "suite")
+
+
+class AssignmentRefused(Exception):
+    """Nothing was written; the message says why."""
+
+
+def store_dir(root: Optional[os.PathLike] = None) -> Path:
+    return Path(root) if root is not None else REPO / STORE_REL
+
+
+def ledger_path(root=None) -> Path:
+    return store_dir(root) / LEDGER_NAME
+
+
+def handoffs_path(root=None) -> Path:
+    return store_dir(root) / HANDOFFS_NAME
+
+
+def _rows(path: Path) -> List[dict]:
+    if not path.exists():
+        return []
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line:
+            out.append(json.loads(line))
+    return out
+
+
+@dataclass
+class Assignment:
+    cluster: str
+    session: str
+    handed_on: str
+    handed_by: str
+    rows: List[str]
+    number: int                         #: the n-th hand-out of this cluster
+    state: str = "OPEN"                 #: OPEN | CLOSED
+    added: List[str] = field(default_factory=list)
+    closed_on: Optional[str] = None
+    reopened: int = 0
+    events: List[dict] = field(default_factory=list)
+
+    @property
+    def key(self) -> str:
+        return f"{self.cluster}#{self.number}"
+
+    @property
+    def all_rows(self) -> List[str]:
+        return list(dict.fromkeys(list(self.rows) + list(self.added)))
+
+
+def fold(events: Iterable[dict]) -> Dict[str, List[Assignment]]:
+    """cluster -> its assignments in ledger order (the last is current)."""
+    by: Dict[str, List[Assignment]] = {}
+    for e in events:
+        c = e["cluster"]
+        hist = by.setdefault(c, [])
+        cur = hist[-1] if hist else None
+        ev = e["event"]
+        if ev == "handed":
+            hist.append(Assignment(cluster=c, session=e["session"], handed_on=e["on"],
+                                   handed_by=e.get("by", ""), rows=list(e.get("rows") or []),
+                                   number=len(hist) + 1, events=[e]))
+        elif cur is None:
+            continue                     # an event before any hand-out: ignored, named by `orphans`
+        elif ev == "row_added":
+            if e.get("row") and e["row"] not in cur.added:
+                cur.added.append(e["row"])
+            cur.events.append(e)
+        elif ev == "closed":
+            cur.state, cur.closed_on = "CLOSED", e["on"]
+            cur.events.append(e)
+        elif ev == "reopened":
+            cur.state, cur.closed_on = "OPEN", None
+            cur.reopened += 1
+            cur.events.append(e)
+    return by
+
+
+def load(root=None) -> Dict[str, List[Assignment]]:
+    return fold(_rows(ledger_path(root)))
+
+
+def current(cluster: str, root=None, state=None) -> Optional[Assignment]:
+    hist = (state if state is not None else load(root)).get(cluster) or []
+    return hist[-1] if hist else None
+
+
+def open_owner(cluster: str, root=None, state=None) -> Optional[str]:
+    a = current(cluster, root, state)
+    return a.session if a is not None and a.state == "OPEN" else None
+
+
+def owner_check(cluster: Optional[str], assign_to: Optional[dict], root=None
+                ) -> List[tuple]:
+    """The door's owner rule, as (code, message) pairs; empty = conforms.
+    Lives here, not in the door, so a gate can test it without importing the
+    door (HC-39d: nothing under scripts/ imports `log_fault`)."""
+    owner = open_owner(cluster, root) if cluster else None
+    at = assign_to or {}
+    if owner and at:
+        return [("OWNER_CONFLICT", f"{cluster} is OPEN to {owner}: the row INHERITS that "
+                                   f"session — drop `assign_to` (or close the assignment first)")]
+    if not owner and not at:
+        return [("OWNER_UNNAMED", f"{cluster} has no OPEN assignment: name the owner with "
+                                  f"`\"assign_to\": {{\"session\": ..., \"handed_by\": ...}}` — "
+                                  f"no orphan rows (addendum 773)")]
+    if at and not (str(at.get("session", "")).strip() and str(at.get("handed_by", "")).strip()):
+        return [("OWNER_FIELDS", "`assign_to` needs both `session` and `handed_by`")]
+    return []
+
+
+def _append(root, row: dict) -> dict:
+    p = ledger_path(root)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    append_line(str(p), json.dumps(row, sort_keys=True))
+    return row
+
+
+def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
+         root=None, why: str = "") -> dict:
+    """Write a `handed` row. Refused while another session holds it OPEN."""
+    if not cluster or not session or not by or not on:
+        raise AssignmentRefused("a hand-out names the cluster, the session, who handed it and the date")
+    p = ledger_path(root)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with pair_lock(str(p)):
+        cur = current(cluster, root)
+        if cur is not None and cur.state == "OPEN":
+            if cur.session == session:
+                raise AssignmentRefused(f"{cluster} is already OPEN to {session} "
+                                        f"(since {cur.handed_on})")
+            raise AssignmentRefused(f"{cluster} is OPEN to {cur.session} (since "
+                                    f"{cur.handed_on}); close it first, with a reason")
+        row = {"event": "handed", "cluster": cluster, "session": session, "by": by,
+               "rows": sorted(set(rows), key=_rowkey), "on": on}
+        if why:
+            row["why"] = why
+        return _append(root, row)
+
+
+def add_row(cluster: str, row_id: str, *, by: str, on: str, root=None) -> dict:
+    """A row logged into a cluster with an OPEN assignment INHERITS its session."""
+    p = ledger_path(root)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with pair_lock(str(p)):
+        owner = open_owner(cluster, root)
+        if owner is None:
+            raise AssignmentRefused(f"{cluster} has no OPEN assignment: name an owner")
+        return _append(root, {"event": "row_added", "cluster": cluster, "session": owner,
+                              "row": row_id, "by": by, "on": on})
+
+
+def close(cluster: str, *, by: str, on: str, verdict: dict, root=None,
+          why: str = "") -> dict:
+    """`closed`, written only on a PASSING verdict — or, with `why`, as the
+    deliberate act of re-handing (the verdict then says it was not verified)."""
+    if not verdict.get("passed") and not why:
+        raise AssignmentRefused("close refused: the verifier did not pass — "
+                                + "; ".join(verdict.get("missing") or ["no verdict"]))
+    p = ledger_path(root)
+    with pair_lock(str(p)):
+        cur = current(cluster, root)
+        if cur is None or cur.state != "OPEN":
+            raise AssignmentRefused(f"{cluster} has no OPEN assignment to close")
+        row = {"event": "closed", "cluster": cluster, "session": cur.session, "by": by,
+               "on": on, "verdict": _brief(verdict)}
+        if why:
+            row["why"] = why
+        return _append(root, row)
+
+
+def reopen(cluster: str, *, by: str, on: str, verdict: dict, root=None) -> dict:
+    p = ledger_path(root)
+    with pair_lock(str(p)):
+        cur = current(cluster, root)
+        if cur is None or cur.state != "CLOSED":
+            raise AssignmentRefused(f"{cluster} is not CLOSED")
+        return _append(root, {"event": "reopened", "cluster": cluster,
+                              "session": cur.session, "by": by, "on": on,
+                              "verdict": _brief(verdict)})
+
+
+def _brief(verdict: dict) -> dict:
+    return {"passed": bool(verdict.get("passed")),
+            "missing": list(verdict.get("missing") or []),
+            "head": verdict.get("head")}
+
+
+def _rowkey(r: str):
+    s = str(r).replace("CL-", "")
+    return (0, int(s)) if s.isdigit() else (1, s)
+
+
+# --------------------------------------------------------------- hand-offs
+def record_handoff(cluster: str, session: str, *, on: str, sections: Dict[str, str],
+                   by: str, tests: Iterable[str] = (), root=None) -> dict:
+    """The assistant's record that it RECEIVED the five-section report."""
+    missing = [s for s in SECTIONS if not str(sections.get(s, "")).strip()]
+    if missing:
+        raise AssignmentRefused(f"the report lacks section(s) {missing}: each says "
+                                f"'none' when empty (FIX_DRILL.md 2026-10-15)")
+    p = handoffs_path(root)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    row = {"cluster": cluster, "session": session, "on": on, "by": by,
+           "sections": {s: str(sections[s]) for s in SECTIONS},
+           "tests": sorted(set(tests))}
+    append_line(str(p), json.dumps(row, sort_keys=True))
+    return row
+
+
+def handoffs(root=None) -> List[dict]:
+    return _rows(handoffs_path(root))
+
+
+# -------------------------------------------------------------- scoreboard
+def scoreboard(state: Dict[str, List[Assignment]],
+               half_finished: Iterable[str] = ()) -> Dict[str, Dict[str, int]]:
+    """Per session: handed / finished / half_finished / reopened.
+
+    `half_finished` is the cluster keys the nightly read as STALL or
+    RELEASED_OPEN; an OPEN assignment not among them is in progress."""
+    half = set(half_finished)
+    out: Dict[str, Dict[str, int]] = {}
+    for cluster, hist in state.items():
+        for a in hist:
+            s = out.setdefault(a.session, {"handed": 0, "finished": 0, "in_progress": 0,
+                                           "half_finished": 0, "reopened": 0})
+            s["handed"] += 1
+            s["reopened"] += a.reopened
+            if a.state == "CLOSED":
+                s["finished"] += 1
+            elif a is hist[-1] and cluster in half:
+                s["half_finished"] += 1
+            elif a is hist[-1]:
+                s["in_progress"] += 1
+    return dict(sorted(out.items()))
+
+
+def render_scoreboard(board: Dict[str, Dict[str, int]]) -> List[str]:
+    if not board:
+        return ["no assignments recorded"]
+    return [f"{s}: handed {v['handed']}, finished {v['finished']}, in progress "
+            f"{v['in_progress']}, half-finished {v['half_finished']}, reopened "
+            f"{v['reopened']}" for s, v in board.items()]
