@@ -85948,3 +85948,62 @@ FILES: none added — `adaptive_apex/research/cell_cost.py` (the one-word docstr
 *Dated note, 2026-10-17 (same session, prod-07) — the literal re-measured on the HEAD this build lands on.* prod-49's F21 second fold landed first (repo f45fa1b, addendum 776; vault 62c65a4) and set `UNFOLDED_CL_BASELINE` to 49, MEASURED by them with this fold's CL-306 already counted (vault a17a698) and this fold's "284" disposition not yet at HEAD. So the first note's "53, unchanged in value" is superseded: on HEAD-plus-mine — repo f45fa1b plus exactly the "284" disposition, vault HEAD 62c65a4 in a temp copy — the filter reads **48**, and the literal is 48 with HEAD's 49 struck in place. The live vault working copy reads 49 the same way (a peer's uncommitted door row, CL-305). The door's CL-306 lines in `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` were not carried by prod-49's commit and travel here as HEAD-plus-mine blobs rebuilt on f45fa1b (three lines and one line against HEAD, respectively, nothing else). The vault needs no further act: a17a698 is an ancestor of 62c65a4.
 RULINGS: none asked in this note.
 FILES: none added.
+
+## Addendum 777 — F47 `HELD-BOOK-SERIES-KEY`, CL-279's BEFORE/AFTER RECORDED, ahead of the switch, as addendum 751 rules (session prod-e0, claim label `prod-b37c06fc`) — **on the fifteen registry rows, nine move to a current series. On the eight sound series that move, T2's CAGR changes by −0.04 to +0.39 points, no reliability flag moves, g4's held book keeps its membership and weights, and each member's g4 statistic moves by at most 0.0044. T-R14 changes no state, and C4's "labels lag the paper twin" note stops firing on all nine.** One series is the exception: MXNZAR's current daily file carries a vendor 1000x unit step, so its net is a vendor artefact before and after. It is logged as CL-308, for Hussain (2026-10-17)
+
+**Asked:** amos-assistant, relaying Hussain's assignment under addendum 773: *"take cluster F47-HELD-BOOK-SERIES-KEY and finish it: its one open row is CL-279"*. The ruling is GIVEN and is not re-asked: addendum 751, *"switch to option a"*. Its condition: the before/after on g4's held book and on `data/tester/strategy_metrics.json` is recorded *"BEFORE any consumer reads the switched number"*.
+
+**This addendum is that record, committed before the switch.** No reader has changed yet. The switch, the fold and the dated note follow in the next commit, under this addendum.
+
+**The record:**
+- research note `research/R-CL279-money-path-source.md` (§0 is the pre-registration, written before the gate's first run);
+- before/after `scripts/measure_cl279_before_after.py`, record `artifacts/cl279_money_path_source_2026-10-17/before_after.json`, sha1 965d6182e3c7;
+- gate `scripts/mc_cl279_money_path_source.py`, HEAD run `artifacts/cl279_money_path_source_2026-10-17/gate_on_head_seed11.json`;
+- stores cited at evidence@8a02460c6991: `data/tester/strategy_metrics.json`, `registry.jsonl`, `t0_frozen.jsonl`, `telemetry.jsonl` and `t1_state.jsonl`, taken at this addendum.
+
+### 1. Station 1 (HEAD f45fa1b)
+
+**CL-279 held exactly, and is wider than written.**
+- Nine of the fifteen registry rows replay a series ending 2026-09-01 (AMD), 2026-09-11 (the three fx crosses) or 2026-09-21 (AIQUY, ATEYY, CHRW), while their daily files run to 2026-10-16.
+- The readers' consumers are wider than the row names. Besides g4's held book and T2's store, they are:
+  - T-R14's forward edge check (`forward_edge_check.edge_check_from_stores`, tester loop);
+  - the creation loop's forward-regime weights (C4);
+  - three on-demand scripts.
+- All of them are in the record.
+- The gate on HEAD reads **RED**:
+  - J1, J4 and J5 each fail on 207 of 400 worlds;
+  - J8 has 18 fails on the live cache;
+  - J2, J3, J6 and J7 hold, as the old order should.
+
+### 2. The before/after (note §4 carries the full tables)
+
+**T2's metrics.**
+- Nine rows move to the current series; six have no `_ohlcv` file and do not move.
+- The published store (measured 2026-10-03) differs from the "before" on those six by the store's OWN drift. The record separates that drift from the switch.
+- On the eight sound series that move, CAGR changes by −0.04 to +0.39 points:
+  - AMD S-BG-0238 net 145,132.8% → 165,334.8%;
+  - AMD S-BG-0239 net 48,080.7% → 55,328.6%.
+- **No `net_reliable` flag moves**, so the publishing gate em-dashes the same rows.
+
+**g4's held book.**
+- Membership, weights and the nine exclusions are identical.
+- Overlap returns agree to 0 on four members, to 1.1e-5 on S-BG-0239's two bars, and by 0.00635 on S-BG-7685's one bar (the frozen file's still-forming last bar).
+- Leave-one-out g4 moves by between −0.00104 and +0.00435.
+
+**T-R14.** No state moves; all nine stay UNDECIDED.
+
+**C4.** `creation_feedback.py:197`'s *"no paper date joins a label ... a data-route gap, filed"* stops firing on all nine. Every cell stays below the 30-observation floor.
+
+**The nine stems the resolver keeps on `_ohlcv`, named:**
+- BUD_US, DEO_US, HSBC_US and LVMUY_US have no daily;
+- ISUS_LSE's daily is raw on an equity;
+- APT, POL, STX and TON (USD_CC) are ties, byte-identical to the old order.
+
+**MXNZAR.FOREX.** Its daily file reads 0.0009 through 2025-05-01, 0.9459 from 2025-05-02, and 0.00090556 from 2026-10-12. S-BG-7900's net is 61,913% before and −40.94% after, and both readings are vendor artefacts. The publishing gate already marks both MXNZAR rows unreliable, and T2's dial refuses the series. The held book has no such guard, and S-BG-7900 is a weighted member. **CL-308** is logged through the door into F03 DATA-GATE, with needs_ruling **YES**.
+
+### 3. The gate's own defect, found by running it
+
+J2's first form ("the rows equal the raw file's") fired on 4 correct HEAD reads, on tie worlds with no split, where raw and adjusted values coincide. It was rewritten before any GREEN run to compare against the rows of the file the rule requires. The invariant's words are unchanged.
+
+RULINGS: none asked. CL-279 is RULED (addendum 751) and this addendum carries out its stated condition. CL-308 is logged with needs_ruling YES, raised for Hussain through amos-assistant. None self-resolved.
+FILES: `research/R-CL279-money-path-source.md`; `scripts/measure_cl279_before_after.py`; `scripts/mc_cl279_money_path_source.py`; `artifacts/cl279_money_path_source_2026-10-17/before_after.json`; `artifacts/cl279_money_path_source_2026-10-17/gate_on_head_seed11.json`; `MILESTONE_LEDGER.md` (this addendum).
