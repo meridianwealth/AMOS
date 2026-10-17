@@ -40,6 +40,14 @@ ROOT = str(Path(__file__).resolve().parents[1])
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+
+def _live_root_default() -> str:
+    try:
+        from adaptive_apex.governance import live_root as _LR
+        return str(_LR.live_root(ROOT))
+    except Exception:
+        return ROOT
+
 from adaptive_apex.alerts import ask, ask_plants, content, outbox as ob, queue, rules, telegram as tg  # noqa: E402
 
 HEARTBEAT_REL = os.path.join("data", "alerts", "heartbeat.json")
@@ -318,7 +326,11 @@ def main(argv=None) -> int:
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--continuous", action="store_true")
     ap.add_argument("--interval-seconds", type=int, default=60)
-    ap.add_argument("--root", default=ROOT)
+    # CL-244 (addendum 717/783): the alerts loop reads RECORDS — the live
+    # stores, `.env`, the ledger's newest RULINGS line — so its root is the
+    # LIVE tree, named by the release's stamp when this script runs from a
+    # frozen release beside the repo; in the working tree the two coincide.
+    ap.add_argument("--root", default=_live_root_default())
     ap.add_argument("--no-poll", action="store_true", help="do not long-poll Telegram for commands")
     ap.add_argument("--poll-timeout", type=int, default=20)
     args = ap.parse_args(argv)

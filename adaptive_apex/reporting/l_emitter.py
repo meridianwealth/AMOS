@@ -35,9 +35,26 @@ from typing import Optional
 from adaptive_apex.reporting import receipts
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-CHARTER_ROOT = os.environ.get(
-    "APEX_CHARTER_ROOT",
-    os.path.join(os.path.dirname(REPO), "apex_wiring_charter_v41", "charter"))
+
+
+def _charter_root_default() -> str:
+    """The charter is a SIBLING of the LIVE tree (`C:\\dev\\AdaptiveApex\\
+    apex_wiring_charter_v41`). CL-244's release model (addenda 717/783): this
+    module may run from a frozen release under `<parent>\\releases\\<id>`,
+    whose own parent holds no charter — the first path inventory (2026-10-17)
+    read the tester and the executor looking for it beside the RELEASE. The
+    sibling is taken beside the live tree the release's stamp names; in the
+    working tree the two are the same directory."""
+    base = REPO
+    try:
+        from adaptive_apex.governance import live_root as _LR
+        base = str(_LR.live_root(REPO))
+    except Exception:
+        pass
+    return os.path.join(os.path.dirname(base), "apex_wiring_charter_v41", "charter")
+
+
+CHARTER_ROOT = os.environ.get("APEX_CHARTER_ROOT", _charter_root_default())
 
 #: The emitted keys. Anything else is ABSENT from the emit by design — the
 #: UI keeps its fixture for those and marks them [SIM]. Deliberately NOT

@@ -43,7 +43,8 @@ def secret_values(root: str = ".", *, environ: Optional[Dict[str, str]] = None) 
     vals: List[str] = []
     try:
         from adaptive_apex import secret_env
-        env_path = os.path.join(root, ".env")
+        from adaptive_apex.governance import live_root as _LR
+        env_path = str(_LR.env_file(root))        # CL-244: the LIVE tree's, never a release's
         if os.path.exists(env_path):
             for k, v in secret_env.from_env_file(env_path).items():
                 if v and len(v) >= MIN_SECRET_LEN:

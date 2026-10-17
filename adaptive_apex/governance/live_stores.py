@@ -164,12 +164,27 @@ AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
         "trusted-prefix readings (`tsx.fold` of _TRUSTED_READINGS), never read back by the "
         "loop; its one reader is the gate `scripts/mc_cl41_required_depth.py` - derived, "
         "re-derived every sweep (R-CL237-2 as ratified 2026-10-15: S, not M)")),
+    # CL-244's release model (addenda 717/783, 2026-10-17): which release the
+    # standing loops run. Written whole by `governance/release.py` adopt /
+    # rollback, read by `scripts/daemon_manager.py` at every start and
+    # `ensure` (a root that is not the current release stands down). A
+    # control, like the kill switch: a lost copy returns the loops to the
+    # working tree's management, so it is K and its history is the `history`
+    # list the file itself carries plus the ledger's adopt lines.
+    "data/governance/releases.json": (K, (
+        "written whole by `governance/release.py` adopt and rollback; read by "
+        "`scripts/daemon_manager.py` `_current_release` before any start or ensure — the "
+        "control that says which release manages the loops (CL-244, addendum 717/783)")),
 }
 #: Prefixes read the same way (a directory one writer owns).
 AFTER_CENSUS_PREFIX: Tuple[Tuple[str, str, str], ...] = (
     ("data/governance/register_snapshots/", M,
      "written by `governance/register_shape.py` (DEFAULT_STORE): the last-known-good copies "
      "`tools/register_shape.py --repair` restores from - a memory the repair reads"),
+    ("data/health/release_inventory/", L,
+     "the path inventory's raw event lines and loop logs, one folder per release run "
+     "(`tools/release.py inventory`, CL-244); the summary is the write-once record under "
+     "`artifacts/release_inventory/` - these are the log it was folded from"),
 )
 
 
@@ -482,6 +497,7 @@ def is_live_tree(repo: str) -> bool:
     baseline directory under the real git dir per copy. A copy, a worktree
     or a planted estate is never the live tree: its toplevel is not the
     directory that holds the common git dir."""
+    repo = _live_tree_of(repo)
     common = _git(repo, "rev-parse", "--git-common-dir")
     top = _git(repo, "rev-parse", "--show-toplevel")
     if common is None or top is None:
@@ -494,6 +510,23 @@ def is_live_tree(repo: str) -> bool:
     return os.path.basename(common) == ".git" and os.path.dirname(common) == top
 
 
+def _live_tree_of(repo: str) -> str:
+    """CL-244's release model (addendum 717/783): a RELEASE is a frozen export
+    beside the repo whose `data/` is a junction onto the live tree's and which
+    has no `.git`. Asked about a release, every reader here answers for the
+    live tree its stamp names — the 2026-10-15 inventory found this guard
+    otherwise raising "not a git working tree" from a release root, which the
+    manager records as NOT JUDGED and fails OPEN. Anything that is not a
+    release is its own live tree, exactly as before."""
+    try:
+        from adaptive_apex.governance import live_root as _LR
+        if _LR.is_release(repo):
+            return str(_LR.live_root(repo))
+    except Exception:
+        pass
+    return repo
+
+
 def home(repo: str) -> str:
     """Where F58's OUT-OF-TREE records live: under git's common directory,
     which no working-tree operation touches — `stash --all` and `clean -x`
@@ -501,6 +534,7 @@ def home(repo: str) -> str:
     documentation; the CL-167 break test reproduced both). One subdirectory
     per working tree, so a worktree's copies never share a floor with the
     live tree's."""
+    repo = _live_tree_of(repo)            # a release answers for its live tree
     common = _git(repo, "rev-parse", "--git-common-dir")
     top = _git(repo, "rev-parse", "--show-toplevel")
     if common is None or top is None:

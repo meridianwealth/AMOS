@@ -298,7 +298,9 @@ def run_env(root: str) -> Tuple[Dict[str, str], str]:
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     try:
         from adaptive_apex import secret_env
-        key = secret_env.get(API_KEY_NAME, path=os.path.join(root, ".env")) if os.path.exists(os.path.join(root, ".env")) else None
+        from adaptive_apex.governance import live_root as _LR
+        _env = str(_LR.env_file(root))            # CL-244: the LIVE tree's, never a release's
+        key = secret_env.get(API_KEY_NAME, path=_env) if os.path.exists(_env) else None
     except Exception:
         key = None
     if key:

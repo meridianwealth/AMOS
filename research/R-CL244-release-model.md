@@ -1,0 +1,285 @@
+# R-CL244 — the release model: the standing loops run a frozen, non-git release of a tested commit
+
+Session adaptive-apex-oneclick-prod-c5, 2026-10-17. Ruled: ledger addendum 717 (rulings 1–4, Hussain, 2026-10-15,
+"accepted", conditional on the path inventory) and addendum 783 (Hussain, 2026-10-17, *"reopen 244 and get the full
+fix"*). Assigned by amos-assistant under addendum 773 (assignment `F22-HARNESS-HYGIENE#1`). Register row: fault
+CL-244, REOPENED 2026-10-17 (vault a1b204e). Built by `FIX_DRILL.md`. Everything in this note is dated; the §0
+pre-registration was written before any measurement in §2 onward was taken.
+
+## 0. Pre-registration — written before the build
+
+**The claim.** The ten standing loops in `scripts/daemon_manager.py` `LOOPS` can run from an EXPORT of one commit
+placed beside the repository, sharing the live `data/` through a directory junction, with the release's stamp as
+the code identity every record row carries; a weekly release (plus urgent fixes) replaces the loops' code only
+through that export; and a release restarts a strategy's evaluation window only where a replay of recent days shows
+its decisions change.
+
+**What would refute the design, fixed before measuring:**
+- R1. A loop that, run from the export, WRITES under the export's own files (anything not reached through a
+  junction). Threshold: one such write in the dynamic inventory of §3 is a refutation of the junction set as drawn
+  (the set is widened or the writer is re-pointed, never the finding dropped).
+- R2. A loop that, run from the export, raises on a path it would not raise on in the tree (the junction
+  changes `Path.resolve()`: a resolved data path escapes the release root). Threshold: one traceback naming a
+  `relative_to` / `is_relative_to` / `commonpath` failure in a one-cycle run.
+- R3. The store guard or any CL-167 reader failing OPEN from the export after the live-root setting is built (the
+  2026-10-15 finding). Threshold: one NOT JUDGED row written by a release-root manager whose live root has a
+  readable `.git`.
+- R4. The export not reproducing its commit: any exported file whose git blob id differs from the commit's tree
+  entry. Threshold: zero tolerance; the export is refused.
+- R5. The replay calling a strategy's decisions CHANGED between two identical code trees (a false restart), or
+  UNCHANGED when a planted decision rule differs (a missed restart). Threshold: zero of each on the planted pairs.
+
+**Numbers fixed a priori (R1 provenance stated at each):** release id `r<yyyymmdd>-<sha7>`; inventory budget per
+loop 180 s (chosen a priori: three times the manager's own 5-minute `ensure` cadence divided by the ten loops'
+sequential run; the report states what ran inside it); junction set {`data`, `artifacts/breadth_pit_cache`,
+`artifacts/counterfactual`} (the 2026-10-15 amendment's set, derived from the loops' known writers under
+`artifacts/`; the inventory may widen it); cadence weekly plus urgent fixes (ruled); the replay window and the
+"changed decision" rule are §6's, derived from the paper strategies' own look-backs before any replay is run.
+
+**What is NOT pre-registered:** which readers need the live-root setting (that is what the inventory measures).
+
+## 1. Route — R4, each claim with its file and its quote
+
+| step | claim | file / quote | answered? |
+|---|---|---|---|
+| 1 | the loops run from the working tree | `scripts/daemon_manager.py` `start`: `subprocess.Popen([PY] + [os.path.join(ROOT, argv[0])] + argv[1:], cwd=ROOT ...)` with `ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))` | yes — the tree, by construction |
+| 2 | the gate's own docstring | `adaptive_apex/governance/deploy_gate.py`: *"It cannot make an uncommitted START safe ... FAIL-OPEN: where git cannot answer, the manager behaves as it did before this module"* | the interim's declared limits, not the full fix |
+| 3 | provenance and scope of the interim | R-CL244-1 (addendum 762): replace a running loop only onto COMMITTED code; scope: the tree's git status | the interim never promised a frozen code identity |
+| 4 | who consumes the value | every record row's `code_hash` (`scripts/run_specifications.py` `code_hash`: `git rev-parse HEAD`, else `"unknown"`); the pid file's `git_commit`; `HC.daemon_code` | a release has no git: both would read `unknown` without the stamp |
+| 5 | the store that records what happened | `data/daemon/deploy_decisions.jsonl` (2026-10-17: 107 DEFER_UNCOMMITTED, 9 RESTART, 9 START, 1 START_UNCOMMITTED); `scripts/daemon_manager.py status` 2026-10-17: eleven loops RUNNING, every one on a commit behind HEAD 8eb0050 (bd1f25b0 ×7, 3fd554b5 ×2, 2a072100 ×3 with RESTART DEFERRED on 10 uncommitted watched files) | the fault as ruled: stale by hours, one save from live |
+| 6 | the ledger | addendum 717 (the ruling and the six build steps, none started); addendum 762 (the interim); addendum 783 (the reopen) | the build is owed |
+| 7 | external research | §5 | — |
+
+Clause (c): the interim's docstring declares what it does not do; that declares the ABSENCE of a release, and
+bounds nothing about how stale the loops run. The value — all ten behind HEAD — was measured at step 5.
+
+**The Kraken order conflict addendum 717 asks to settle before the first probe** (step 5, the stores): addendum
+359 (2026-09-22) wrote *"the newest Kraken order in any estate store is 2026-07-31 ... A search of the receipts
+chain, the runs ledger and the health stores finds nothing Kraken-dated in 2026-09."* That search did not read
+`data/tester/`: `data/tester/probe_gbp10_result.json` (mtime 2026-09-03 17:10) records the GBP 10 round trip of
+2026-09-03 with venue order ids `ODSGS7-NNLXL-GVC6W7` (buy, 59789.4) and `OFKB3I-P4OQX-7N2X4S` (sell, 59842.6),
+`probe_sell_leg.json` carries the sell leg, and the venue's OWN record agrees: the fill capture's held store
+(`data/forward/fills_unattributed.jsonl`, captured 2026-10-15) holds four Kraken fills after 2026-09-02 at 59789.5 /
+59842.7 / 59963.1 / 59972.4. **Settled: 2026-09-03 is true, and a second pair of fills exists beside it;** 359's
+sentence was a search that missed a store, not a contradiction between two records. Carried to the probe build (§7).
+
+## 2. Station 1 — measured on this tree, 2026-10-17, HEAD 8eb0050
+
+**The row holds, and the interim has the shape its research predicted.** `scripts/daemon_manager.py status` at
+16:0x UTC: eleven loops RUNNING (the kappa collector joined `LOOPS` the same day), every one on a commit behind
+HEAD — seven on bd1f25b0, two on 3fd554b5, three on 2a072100 with `RESTART DEFERRED: 10 watched file(s)
+uncommitted`. `data/daemon/deploy_decisions.jsonl` for 2026-10-17 (to 16:00): DEFER_UNCOMMITTED 107, RESTART 9,
+START 9, START_UNCOMMITTED 1; for 2026-10-16: 99 / 13 / 13 / 0. The creation loop's `run_start` rows
+(`data/loop_state/bg_events.jsonl`): 17 on 10-13 (before the gate), 10, 12, 10, and 3 on 10-17 — the restart
+churn is gone, as F22's simulation said it would be (481.8 → 25.4 restarts a week), at the price it also named
+(25.4 hours a week behind HEAD on average; today every loop). No pid record and no judged row names the code
+that ran beyond the tree's HEAD at launch; `scripts/run_specifications.py` `code_hash` reads HEAD at judge time,
+which is not the file the loop loaded when the tree has moved under it.
+
+**The two-sided reading.** The interim is not wrong: it is what R-CL244-1 was built to do. What it cannot do is
+give the loops a code root nobody edits — that is the gap, and ruling 1's release is its mechanism.
+
+## 3. The path inventory — addendum 717's condition, RUN rather than reasoned
+
+### 3.1 What a junction does to a path, measured first (2026-10-17, this machine)
+
+A directory junction (`mklink /J`, no privilege) was made from `release\data` to `repo\data` and read from
+Python 3.14: `exists()` True through it; `os.path.abspath` KEEPS the release prefix; `Path.resolve()` and
+`os.path.realpath` RESOLVE to the repo's path, so `rel.resolve().is_relative_to(release)` is **False** — the
+R2 hazard of §0; `os.replace` and append through the junction land in the repo's file; `os.path.samefile`
+True; `rmdir` of the junction leaves the target intact. Hence: containment is tested on the UNRESOLVED path
+everywhere in this build, the manager's `ROOT` is `realpath` so a loop launched through `releases\current`
+runs from the real folder, and the inventory's classifier does the same.
+
+**The export must carry the commit's BYTES, not a checkout's.** This tree checks out with
+`core.autocrlf=true` and `git archive` applies the same conversion: the first export of a scratch commit wrote
+CRLF where the blob holds LF and the tree check refused two of two text files. `release.export` archives with
+`-c core.autocrlf=false -c core.eol=lf`; every exported file's git blob id is then compared with `git ls-tree`
+of the commit (`tree_check`), and a folder that disagrees is removed, never stamped.
+
+### 3.2 The as-is inventory: the ten (now eleven) loops run from a release of HEAD, hermetic (2026-10-17)
+
+`tools/release.py inventory --hermetic HEAD --budget 180`: an estate COPY (the health benchmark's own copier:
+code, config, the stores without intraday bars, never `.env`) under a temp folder, commit 2b96bbe exported
+beside it with junctions into the COPY (`link_to`), each loop run ONE PASS under the PEP 578 audit hook with
+the vendor key carried in the child's environment only. Record:
+`artifacts/release_inventory/r20261017-2b96bbe-hermetic/inventory.json` (the raw event lines and each loop's
+log beside it for this first run; later runs put the raw files under the live health folder).
+
+| loop | ended | inside (read) | writes INTO release | junction | live direct | git | outside |
+|---|---|---|---|---|---|---|---|
+| tester | exit 0, 51 s | 157 | 0 | 111 | 0 | 0 | 36 |
+| creation | budget, 180 s | 243 | 0 | 1,029 | 0 | 0 | 2 |
+| fabric | exit 0, 0.6 s | 22 | 0 | 8 | 0 | 0 | 0 |
+| cost_sensitivity | budget | 147 | 0 | 10 | 0 | 0 | 6 |
+| venue_fees | exit 2 → exit 0 (3.2 below) | 21 | 0 | 8 | 0 | 0 | 0 |
+| executor | exit 0 | 24 | 0 | 7 | 0 | 0 | 1 |
+| alerts | exit 0, 83 s | 95 | 0 | 5,038 | 0 | **2** | 18 |
+| regime | exit 1 (copy's gap, below) | 58 | 0 | 0 | 0 | 0 | 0 |
+| cross_asset | budget | 39 | 0 | 9 | 0 | 0 | 0 |
+| fill_capture | exit 0, 4 s | 18 | 0 | 5 | 0 | 0 | 0 |
+| kappa_collector | budget | 12 | 0 | 85 | 0 | 0 | 0 |
+
+**Condition: HOLDS as to writes — no loop wrote into the frozen copy.** What the run FOUND, each a reader the
+live-root setting must carry or a limit of the harness, routed one by one:
+
+1. **alerts: two `git rev-parse` calls from the release root** (`--git-common-dir`, `--show-toplevel`) — the
+   CL-167 store home (`live_stores.home`) asked from a release, exactly the 2026-10-15 finding. FIXED in this
+   act: `live_stores.home` and `is_live_tree` resolve a release to its live tree through the stamp
+   (`_live_tree_of`); the twin — a folder that is neither — still raises.
+2. **tester and executor read `<releases>\apex_wiring_charter_v41\charter`** — `adaptive_apex/reporting/
+   l_emitter.py` derived the charter as a sibling of `REPO`, which beside a release is the releases folder. Not
+   in the 2026-10-15 list. FIXED in this act: the sibling of the LIVE tree the stamp names.
+3. **venue_fees exit 2, "nothing asked"**: a harness limit, not the loop's — its one-shot form asks nothing
+   without flags that `--continuous` implies. The inventory's one-pass map now adds them; re-run: exit 0,
+   8 junction writes, nothing inside.
+4. **regime exit 1, "no seed history; nothing to label"**: the copy carries no intraday bars (the copier's rule)
+   and the loop seeds from them; a limit of the hermetic copy, named. Under a real release `data/` is the live
+   store itself.
+5. **outside paths, all read and classified**: the tester's and the counterfactual's own temp scratch
+   (`proxy_fidelity_*`, `amos_gate_runs`), the user site-packages, and the alerts loop's reads of the vault's
+   register (`~/Documents/AMOS-vault`, an absolute path that is the same from any root). None is a finding.
+6. **the budget's blind spot**: creation, cost_sensitivity, cross_asset and the kappa collector were terminated
+   at 180 s; their weekly or late branches are not in this table. The release will run under the inventory for
+   a day before cutover (§4 pre-mortem 1).
+
+### 3.3 The machine-written config files — a staleness finding, not a write finding
+
+`config/instrument_universe_synced.yaml` is derived by the FABRIC loop — `scripts/loop_fabric.py` runs
+`scripts/run_prospecting.py` in a SUBPROCESS (its line 152), which calls `adaptive_apex/prospecting/
+creation_universe_sync.py` `write_synced`; a child the audit hook cannot see inside (PEP 578) — and
+`config/instrument_universe_discovered.yaml` by `catalogue_discovery.py` on the same path; both
+are READ by the creation loop (`scripts/loop_background.py` lines 1907 / 1917), the tester's forward holds,
+the counterfactual and the health monitors. From a release the fabric would write them INTO the frozen copy
+(the fabric run above exited in 0.6 s with nothing to derive, so the table does not show it), and every reader
+in the release would read the release's frozen copy while the live one moves. The 2026-10-15 amendment's "two
+machine-written universe config files moved under `data/`" is therefore RIGHT and is the next step of this
+build (§9, R-CL244-5), not folded into this act. **The scorecard workbook is NOT moved**: its only writer is
+`scripts/regenerate_scorecard.py` (a session's tool, last committed 2026-10-08), not a loop; a release reads
+the committed workbook and a regenerate reaches the loops at the next release — which is the model's intent.
+
+## 4. Differential, the gap, classification, pre-mortem
+
+**Differential.** (a) The loops run stale because the deploy gate defers — fix the gate's deferral (narrower; it
+is the designed state, R-CL244-1); (b) the loops have no frozen code identity because they run from a tree that
+nine sessions edit — the release model (ruled); (c) the loops have no record of the code that ran — a stamp alone.
+(a) leaves a save one restart from live; (c) records the problem without removing it. (b) is ruled and contains (c).
+
+**The gap (R3).** Missing: a code root the loops run from that no session edits, a stamp naming it, a reader of
+"where is the live tree" for the CL-167 guard, the `.env` and the ledger, a release act with ruling 1's gate, and
+the window rule. Today: the loops run `ROOT = <this file's tree>`; every record row's code hash is the tree's HEAD
+at the moment the judge ran, which is not the code the loop loaded.
+
+**Classification.** Engineering, except: the cutover (the scheduled task leaving the working tree) is an operator
+act taken only after Hussain has the before/after through amos-assistant (addendum 783); the first live probe
+(ruling 4) is a venue order — HALT class — built with its send behind an explicit standing authorisation this
+session never writes; the amendment's five specifics are PROVISIONALS presented through amos-assistant (addendum
+718).
+
+**Pre-mortem** ("assume this failed within a month: why?"): (1) a path the inventory never saw because its branch
+runs weekly — the budget's blind spot, so the first release runs under the inventory for a full day before cutover;
+(2) `Path.resolve()` through the junction escapes the release root and some `relative_to` raises — R2, measured in
+§3 by running the real loops; (3) two managers: a session runs `ensure` from the tree after cutover and restarts the
+loops onto the tree — the tree's manager must STAND DOWN once a current release exists; (4) the release's frozen
+copy of `MILESTONE_LEDGER.md` is read where the live one is meant — the alerts loop's RULINGS line; (5) a release
+adopted without its gate — the adopt act refuses a stamp whose gate reads UNRUN unless named `--interim`.
+
+## 5. Research — graded
+
+Humble & Farley 2010, Beyer et al. (Google SRE) ch. 8, Dumitraș & Narasimhan 2009, Crameri et al. 2007, Gray
+1985 and Armstrong 2003 are graded in `research/R-F22-third-fold.md` §6 and CARRIED here, not re-graded.
+
+| Grade | Source | What it says (quoted or paraphrased from the source) | Shapes |
+|---|---|---|---|
+| B | Humble & Farley, *Continuous Delivery*, 2010 (consultants) — carried | *"Only build your binaries once"*; a release is an immutable artefact promoted through environments, re-creatable from version control | the export is built once from one commit and never edited; `verify` holds it to that |
+| B | Beyer et al., *Site Reliability Engineering* ch. 8, 2016 (Google) — carried | hermetic builds; branching at a revision *"avoids inadvertently picking up unrelated changes"*; *"the build and release process should be hermetic"* | the frozen export; the tree's peers' WIP cannot enter it |
+| A | ARCH-06 §39 (this estate's own architecture, ratified) | *"The active implementation must be reproducible from a clean release manifest"* | the stamp plus the manifest IS that manifest; `tree_check` is its proof |
+| A | Dumitraș & Narasimhan, Middleware 2009 — carried | upgrade failures come from *"errors in the upgrade procedure"*; Imago upgrades end to end, atomically, with the old system kept until the new is ready | adopt is a state change plus one junction re-point; rollback is the same act in reverse; the old release folder stays |
+| A | Crameri et al., SOSP 2007 — carried | 8.6% mean upgrade failure rate across 50 administrators; staged, tested deployment | ruling 1's gate: the suite inside the release, compared with the last release's |
+| A | Rossi et al., "Continuous Deployment of Mobile Software at Facebook", FSE 2016 *(against)* | many small pushes a day; smaller batches localise failures and shorten the fix path | **the argument against a weekly batch**: a week of commits is one batch. Taken as the reason ruling 2 carries "plus urgent fixes": an urgent fix is a release of one commit, built and gated the same way |
+| B | Forsgren, Humble & Kim, *Accelerate*, 2018 (sells consulting; survey evidence) *(against)* | deployment frequency and lead time correlate with organisational performance | the price of freezing is lead time: measured below as hours-behind-HEAD under the interim (every loop today) against days-behind under weekly releases; the release model trades lead time for a known code identity, which this estate's §39 requires and the interim cannot give |
+| A | Gray, Tandem TR 85.7, 1985 — carried | *"Maintenance caused one third of the remaining outages"*; most software faults are Heisenbugs | a release restart is a planned maintenance act once a week, not 288 chances a day |
+| A | Armstrong, KTH thesis 2003 — carried, *against freezing in part* | Erlang keeps two versions of a module and hot-loads by an explicit act, reverting to the previous stable state | the shape of adopt / rollback with the previous release kept |
+| A | Microsoft Docs, *Hard links and junctions* (reparse points) | a junction *"is a link to a directory"*, resolved by the file system, available to any user; a symbolic link needs a privilege or developer mode | the data link is a junction, not a symlink; measured in §3.1 |
+| A | CPython docs, `os.path.realpath` / `pathlib.Path.resolve` | realpath *"eliminat[es] any symbolic links encountered in the path"*; since 3.8 on Windows it resolves junctions | why containment is tested on the unresolved path (R2) |
+| A | git-archive(1) documentation | archive honours `export-ignore` / `export-subst` attributes and the worktree conversion of `core.autocrlf` | the `-c core.autocrlf=false` export, found by running |
+| A | Dower, PEP 578, 2018 — carried | *"hooks added from Python are only for the current interpreter"* | the inventory sees a child only as a SUBPROCESS event; stated as a limit |
+
+**Against, weighed and recorded:** continuous deployment (Rossi; Accelerate) argues for pushing every commit.
+Its premise — a test gate that rejects a bad commit before it ships and a fast rollback — is what ruling 1
+builds; its conclusion is not taken because this estate has no such gate today (17–21 suite failures standing,
+addendum 717), nine sessions commit intermediates to one branch, and §39 asks for a manifest. The honest
+reading: once the release gate is routinely green, the cadence can shorten; the mechanism does not care.
+
+## 6. The replay and the evaluation window — ruling 3
+
+*(§6)*
+
+## 7. The weekly probe — ruling 4
+
+*(§7)*
+
+## 8. Simulation and the break test — `scripts/mc_cl244_release_model.py`
+
+*(§8)*
+
+## 9. Rulings — self-resolved, PROVISIONAL, routed to amos-assistant
+
+Addendum 783: *"the amendment as the builder's DESIGN to research, break-test and present through
+amos-assistant as provisionals before cutover."* Each stands as built under addendum 718 (IN FORCE, AWAITING
+PRESENTATION) once its break test is on record (§8); none is RATIFIED by this note. Each is one word to undo.
+
+- **R-CL244-2 — the data link is a directory JUNCTION for `data/` and for `artifacts/` WHOLE** (the 2026-10-15
+  amendment named only the two caches under `artifacts/`). Basis: §3.1 (a junction needs no privilege and keeps
+  the release prefix on the unresolved path); `artifacts/` is append-only by standing rule, so a committed record
+  read live is the bytes the commit holds, and a record a release loop or an in-release gate writes lands in the
+  ONE record folder rather than in a frozen copy the next release discards — a gate run inside the export would
+  otherwise change the export's manifest and fail `verify`. Harm if wrong: a release reads an artifact a session
+  rewrote in place (the in-place backlog `tests/test_artifact_records.py` already names those). Undo: the two-cache
+  set in `release.JUNCTIONS`.
+- **R-CL244-3 — a release lives at `<parent of the live tree>\releases\<release id>` with a `current` junction
+  beside it**, id `r<yyyymmdd>-<sha7>`; the manager launches from the REAL folder (`realpath`), so re-pointing
+  `current` never changes a running process. Basis: outside the working tree so no git act reaches it; beside it
+  so a reader finds it with no setting; the state file in the live tree's `data/governance/` is the record and
+  the junction is a convenience. Undo: `live_root.RELEASES_DIRNAME`.
+- **R-CL244-4 — the "live root" is the release's stamp, read by one module** (`adaptive_apex/governance/
+  live_root.py`), and the readers that must reach the live tree ask it: the CL-167 store home and live-tree test,
+  `.env` (`secret_env`, `market_data`, the alerts loop's root), the ledger (the alerts loop reads its root's
+  ledger, so its root is the live tree), the charter sibling (`l_emitter`), and the code identity every record
+  row carries (`run_specifications.code_hash`, the pid record). No environment variable and no second setting:
+  a file beside the code it describes. Undo: delete the stamp's `live_root` and the readers fall back to their
+  own root, which is the pre-release behaviour.
+- **R-CL244-5 — the two machine-written universe files leave `config/` for `data/`** (§3.3): owed, the next act of
+  this build, presented now so the cutover's precondition is on the list. The scorecard workbook is NOT moved
+  (§3.3). Undo: the readers' path constants.
+- **R-CL244-6 — the manager's release-mode rule and the stand-down** (`daemon_manager.release_action`,
+  `_stand_down`): a running loop is replaced only when it runs OTHER code than the current release; the same
+  release with changed bytes is refused and recorded; a root that is not the current release refuses start /
+  restart / ensure and never clears a ghost; `status` and `stop` work from any root. Basis: pre-mortem 3 and 5 of
+  §4; the alternative (the tree's fingerprint rule applied to a release) is the gate's plant `fingerprint-restart`.
+- **R-CL244-7 — ruling 1's gate as built**: the suite run INSIDE the release, its failing nodes compared with the
+  previous release's stamp; a NEW failure reads FAIL; the first release's baseline is itself; `--no-suite` reads
+  UNRUN and such a release adopts only with `--interim`, said out loud. The "each changed module's simulation
+  gate" clause of ruling 1 is NOT built in this act (§10) and is owed.
+
+Everything above is engineering under a ruling already given; nothing here places an order, moves money, changes
+a scenario or a threshold, or touches the scheduled task.
+
+## 10. Limits, stated
+
+- **The cutover has not happened.** Every loop still runs from the working tree under the interim. The first
+  release is built and verified, the inventory measured, the manager and the readers are ready; the scheduled
+  task "AMOS Loop Manager" still runs the tree's `scripts\daemon_manager.py ensure` and is changed only after
+  Hussain has the before/after through amos-assistant (addendum 783).
+- **The inventory is time-bounded** (180 s a loop, a priori): four loops were terminated at the budget and their
+  late branches are unmeasured; a child process's own file access is not seen (PEP 578); the hermetic copy holds
+  no intraday bars, so the regime loop's one pass did not run. The first release runs a day under the inventory
+  before cutover.
+- **Ruling 1's "each changed module's simulation gate passing" is not built**: the gate records the suite only.
+  Owed in the release script's next act, with the gate selection by import closure and a time budget stated.
+- **Rulings 3 and 4 are not built in this act**: the replay and window rule (§6) and the weekly probe (§7) are
+  the next commits of this build, each with its own plant.
+- **The release id is on the pid record and on judged rows through `code_hash`; not yet on every record row**
+  (ruling 1's last clause): the writers are enumerated in the next act.
+- A release's frozen `config/` is read by the loops; a config edit reaches them at the next release — by design,
+  and the two machine-written files are the exception R-CL244-5 removes.

@@ -18,6 +18,19 @@ Every failure mode observed on 2026-09-16 is attacked directly:
 Commands: status | start <loop|all> | stop <loop|all> | restart <loop|all>
           | ensure   (start any that are not running, on current code)
 
+CL-244's RELEASE MODEL (ledger addenda 717 and 783, 2026-10-17). This file
+runs from one of two roots. In the WORKING TREE it behaves as before, under
+the deploy gate (R-CL244-1). In a RELEASE — a frozen, non-git export of one
+commit beside the repo, `adaptive_apex/governance/release.py`, whose `data/`
+is a junction onto the live tree's — it launches every loop from the release
+folder with the release id on the pid record, replaces a running loop only
+when that loop runs OTHER code than this release (the tree before cutover,
+the previous release after an adopt or rollback), and refuses to restart onto
+a release whose files changed on disk. Once the live tree names a CURRENT
+release (`tools/release.py adopt`), every other root STANDS DOWN: start,
+restart and ensure are refused there, so a session's `ensure` from the tree
+can never put the loops back onto it. `status` and `stop` work from any root.
+
 Loop semantics are unchanged — same scripts, same args.
 Determinism: no wall-clock reads in any decision path; timestamps are only
 recorded, never compared for logic except PID create-time identity.
@@ -31,7 +44,12 @@ import subprocess
 import sys
 import time
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+#: CL-244's release model (addendum 717/783): `realpath`, so a manager started
+#: through the `releases/current` junction launches every loop from the REAL
+#: release folder — re-pointing `current` at the next release can never
+#: change a running process's paths or let a lazy import load the new code
+#: into the old process. In the working tree realpath is the identity.
+ROOT = os.path.realpath(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PID_DIR = os.path.join(ROOT, "data", "daemon")
 #: The closure walker lives in the REAL repo (this file's own tree), which
 #: is deliberately not `ROOT`: tests redirect ROOT to a temp dir and must
@@ -213,13 +231,56 @@ def _source_fingerprint(name: str) -> str:
     return h.hexdigest()[:16]
 
 
-def _head_commit() -> str:
+def _identity() -> dict:
+    """CL-244 (addendum 717): what code this manager IS — a release's stamp
+    (`RELEASE.json`: release id and the commit it was exported from, no git
+    run) or the working tree's HEAD. `adaptive_apex/governance/live_root.py`."""
     try:
-        out = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"],
-                             capture_output=True, text=True, timeout=10)
-        return out.stdout.strip() or "unknown"
+        from adaptive_apex.governance import live_root as _LR
+        return _LR.code_identity(ROOT)
+    except Exception:
+        return {"kind": "tree", "release_id": None, "commit": None, "root": ROOT}
+
+
+def _release_id():
+    return _identity().get("release_id")
+
+
+def _head_commit() -> str:
+    """The commit the code at ROOT came from: HEAD in a tree, the stamp's
+    commit in a release; "unknown" where neither can be read."""
+    try:
+        return _identity().get("commit") or "unknown"
     except Exception:
         return "unknown"
+
+
+def _current_release():
+    """The release the LIVE tree names CURRENT (real path), or None before the
+    first adoption — the loops then run from the tree, as they always did."""
+    try:
+        from adaptive_apex.governance import live_root as _LR
+        cur = _LR.current_release(_LR.live_root(ROOT))
+        return os.path.realpath(str(cur)) if cur else None
+    except Exception:
+        return None
+
+
+def _stand_down(action: str):
+    """CL-244 (addendum 717, ruling 1): once the live tree names a CURRENT
+    release, only the manager INSIDE that release may start, restart or
+    ensure the loops. Every other root — the working tree above all — STANDS
+    DOWN, so a session's `ensure` from the tree can never put the loops back
+    onto the tree (pre-mortem item 3 of research note R-CL244 §4). None when
+    this root may act, else the refusal line. `status` and `stop` are never
+    refused: reading is harmless and a person must always be able to stop."""
+    cur = _current_release()
+    if cur is None or os.path.normcase(cur) == os.path.normcase(ROOT):
+        return None
+    return (f"{action}: STAND DOWN — this root is not the current release.\n"
+            f"  this root:       {ROOT}\n  current release: {cur}\n"
+            f"  run that release's scripts/daemon_manager.py, or change the release "
+            f"with tools/release.py (adopt / rollback)")
 
 
 def _pid_path(name: str) -> str:
@@ -351,6 +412,36 @@ def _deploy_decision(name: str, rec: dict):
         return None
 
 
+RESTART_RELEASE, REFUSE_TAMPERED, KEEP = "RESTART_RELEASE", "REFUSE_TAMPERED", "KEEP"
+
+
+def release_action(mine: str, running_release, fp_running, fp_disk) -> str:
+    """CL-244 release mode (addendum 717, ruling 1) — the ONE rule, pure so
+    the gate can plant against it: a running loop is REPLACED when it runs
+    OTHER code than this release (the working tree before cutover, the
+    previous release after an adopt or a rollback); the same release id with
+    a different fingerprint is the frozen folder edited on disk — REFUSED,
+    never run, the running process kept; otherwise KEEP."""
+    if running_release != mine:
+        return RESTART_RELEASE
+    if fp_running != fp_disk:
+        return REFUSE_TAMPERED
+    return KEEP
+
+
+def _record_release_decision(name: str, action: str, rec: dict, fp_disk: str, note: str) -> None:
+    """One row in the deploy decisions record for a release-mode decision,
+    through the gate's own recorder (one row per changed decision)."""
+    try:
+        from adaptive_apex.governance import deploy_gate as _DG
+        d = _DG.Decision(action, name, note=note)
+        _record_decision(d, rec.get("source_fp"), fp_disk,
+                         {"release": _release_id(), "root": ROOT,
+                          "was_release": rec.get("release"), "was_root": rec.get("root")})
+    except Exception as exc:                       # pragma: no cover
+        print(f"  (release decision not recorded: {type(exc).__name__}: {exc})")
+
+
 def _record_decision(d, fp_running, fp_disk, extra=None) -> None:
     try:
         from adaptive_apex.governance import deploy_gate as _DG
@@ -366,6 +457,9 @@ def start(name: str, quiet: bool = False) -> str:
     rec = _read_pid(name)
     if rec and _alive(rec):
         return f"{name}: already running (pid {rec['pid']}) — skipped"
+    down = _stand_down("start")
+    if down:
+        return f"{name}: {down}"
     refused = _store_guard(name, "start")
     if refused:
         return refused
@@ -375,13 +469,20 @@ def start(name: str, quiet: bool = False) -> str:
     os.makedirs(PID_DIR, exist_ok=True)
     logpath = os.path.join(ROOT, log)
     os.makedirs(os.path.dirname(logpath), exist_ok=True)
+    release = _release_id()
+    env = dict(os.environ)
+    if release:
+        # a release is FROZEN: the interpreter must not write `__pycache__`
+        # into it (the manifest `tools/release.py verify` re-hashes has no
+        # room for files the commit does not hold)
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
     # the child owns the log handle; we close our copy immediately.
     fh = open(logpath, "a", encoding="utf-8")
     try:
         proc = subprocess.Popen(
             [PY] + [os.path.join(ROOT, argv[0])] + argv[1:],
             cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
-            stdin=subprocess.DEVNULL,
+            stdin=subprocess.DEVNULL, env=env,
             creationflags=(subprocess.CREATE_NO_WINDOW
                            if os.name == "nt" else 0))
     finally:
@@ -390,18 +491,27 @@ def start(name: str, quiet: bool = False) -> str:
     record = {"pid": proc.pid, "script": argv[0], "log": log,
               "started_at": int(time.time()), "create_time": ct,
               "git_commit": _head_commit(),
-              "source_fp": _source_fingerprint(name)}
-    # CL-244: a start is never refused, but one onto uncommitted code is
-    # recorded with the patch that ran, so a crash on it can be read later.
+              "source_fp": _source_fingerprint(name),
+              # CL-244 (addendum 717): the release this process runs, and the
+              # root it was launched from — None / the tree before cutover
+              "release": release, "root": ROOT}
     try:
         from adaptive_apex.governance import deploy_gate as _DG
-        sd = _DG.start_decision(ROOT, name, _watched(name))
+        if release:
+            # a release carries no git and needs no patch: the code that ran
+            # IS the stamp's commit, proven at export (`release.tree_check`)
+            sd = _DG.Decision(_DG.START, name, note=f"release {release}")
+        else:
+            # a start is never refused, but one onto uncommitted code is
+            # recorded with the patch that ran, so a crash on it can be read later.
+            sd = _DG.start_decision(ROOT, name, _watched(name))
         if sd.uncommitted:
             record["uncommitted"] = sd.uncommitted
             record["launch_patch"] = _DG.save_launch_patch(
                 ROOT, name, record["source_fp"], sd.uncommitted)
         _record_decision(sd, None, record["source_fp"],
-                         {"pid": proc.pid, "launch_patch": record.get("launch_patch")})
+                         {"pid": proc.pid, "launch_patch": record.get("launch_patch"),
+                          "release": release, "root": ROOT})
     except Exception as exc:                       # pragma: no cover - fail-open
         print(f"{name}: start not judged by the deploy gate — {type(exc).__name__}: {exc}")
     with open(_pid_path(name), "w", encoding="utf-8") as f:
@@ -594,29 +704,49 @@ def clear_unmanaged() -> list:
 
 def status() -> int:
     head = _head_commit()
-    print(f"HEAD: {head[:8]}")
+    mine = _release_id()
+    cur = _current_release()
+    if mine:
+        print(f"RELEASE: {mine} (commit {head[:8]}) at {ROOT}")
+    else:
+        print(f"HEAD: {head[:8]}  (working tree {ROOT})")
+    if cur:
+        print(f"CURRENT RELEASE: {cur}" + ("" if os.path.normcase(cur) == os.path.normcase(ROOT)
+                                           else "  <-- this root STANDS DOWN: start/restart/ensure refused here"))
     any_stale = False
     for name in LOOPS:
         rec = _read_pid(name)
         if rec and _alive(rec):
             src_changed = rec.get("source_fp") != _source_fingerprint(name)
-            stale = rec.get("git_commit") != head or src_changed
+            if mine:
+                # CL-244 release mode: stale means "not this release"; a changed
+                # fingerprint inside one release means the frozen folder was edited
+                other = rec.get("release") != mine
+                stale = other or src_changed
+                tag = (f"  <-- OTHER CODE ({rec.get('release') or 'working tree'}): `ensure` replaces it"
+                       if other else
+                       "  <-- RELEASE FILES CHANGED ON DISK: refused, run tools/release.py verify"
+                       if src_changed else "")
+            else:
+                stale = rec.get("git_commit") != head or src_changed
+                pending = None
+                if src_changed:
+                    # CL-244: say what `ensure` will do, not what it used to do.
+                    try:
+                        from adaptive_apex.governance import deploy_gate as _DG
+                        pending = _DG.uncommitted(ROOT, _watched(name))
+                    except Exception:
+                        pending = None
+                tag = (f"  <-- SOURCE CHANGED, RESTART DEFERRED: {len(pending)} watched "
+                       f"file(s) uncommitted, e.g. {pending[0]}"
+                       if src_changed and pending else
+                       "  <-- SOURCE CHANGED: `ensure` auto-restarts it"
+                       if src_changed else
+                       "  <-- STALE COMMIT: restart to pick up HEAD"
+                       if stale else "")
+                if rec.get("release"):
+                    tag = f"  (release {rec['release']})" + tag
             any_stale = any_stale or stale
-            pending = None
-            if src_changed:
-                # CL-244: say what `ensure` will do, not what it used to do.
-                try:
-                    from adaptive_apex.governance import deploy_gate as _DG
-                    pending = _DG.uncommitted(ROOT, _watched(name))
-                except Exception:
-                    pending = None
-            tag = (f"  <-- SOURCE CHANGED, RESTART DEFERRED: {len(pending)} watched "
-                   f"file(s) uncommitted, e.g. {pending[0]}"
-                   if src_changed and pending else
-                   "  <-- SOURCE CHANGED: `ensure` auto-restarts it"
-                   if src_changed else
-                   "  <-- STALE COMMIT: restart to pick up HEAD"
-                   if stale else "")
             print(f"  {name:9s} RUNNING  pid {rec['pid']:<7} "
                   f"on {str(rec.get('git_commit'))[:8]}{tag}")
         elif rec:
@@ -640,9 +770,17 @@ def ensure() -> int:
     picked up within one cycle of the 5-min scheduled `ensure`, with no
     long-running watcher daemon to itself go stale. Clears ghosts first so
     a stray holding a log handle can never block a fresh start."""
+    down = _stand_down("ensure")
+    if down:
+        # CL-244: nothing is cleared, started or stopped from a root that is
+        # not the current release — not even a ghost, whose identity is read
+        # against THIS root's loop files and would be the release's processes.
+        print(down)
+        return 0
     cleared = clear_unmanaged()
     if cleared:
         print(f"cleared unmanaged ghosts: {cleared}")
+    mine = _release_id()
     for n in LOOPS:
         rec = _read_pid(n)
         if rec and _alive(rec):
@@ -655,6 +793,22 @@ def ensure() -> int:
                 print("  " + stop(n))
                 continue
             fp_disk = _source_fingerprint(n)
+            if mine:
+                act = release_action(mine, rec.get("release"), rec.get("source_fp"), fp_disk)
+                if act == RESTART_RELEASE:
+                    _record_release_decision(n, act, rec, fp_disk,
+                                             f"running {rec.get('release') or 'the working tree'}; "
+                                             f"replacing with release {mine}")
+                    print(f"{n}: running {rec.get('release') or 'the working tree'} — replacing with {mine}")
+                    print("  " + restart(n))
+                elif act == REFUSE_TAMPERED:
+                    _record_release_decision(n, act, rec, fp_disk,
+                                             f"release {mine}'s files changed on disk; the running "
+                                             f"process is kept — run tools/release.py verify")
+                    print(f"{n}: release {mine}'s files CHANGED ON DISK — refused; the running process is kept")
+                else:
+                    print(f"{n}: running release {mine}, unchanged — skipped")
+                continue
             if rec.get("source_fp") != fp_disk:
                 # CL-244 (F22 third fold, 2026-10-16): replace a running loop
                 # only onto COMMITTED code that passes the preflight; while
@@ -688,6 +842,10 @@ def main(argv) -> int:
     if cmd in ("start", "stop", "restart"):
         # restart/start clear ghosts first (a stray holds the log handle).
         if cmd in ("start", "restart"):
+            down = _stand_down(cmd)
+            if down:
+                print(down)
+                return 1
             cleared = clear_unmanaged()
             if cleared:
                 print(f"cleared unmanaged ghosts: {cleared}")

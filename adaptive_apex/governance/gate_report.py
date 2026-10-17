@@ -1077,6 +1077,46 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-c5's CL-244 release model (2026-10-17, addendum 786). Read before
+    # declaring. The gate's scratch writes all go through ONE helper: tiny
+    # repositories and planted releases under tempfile, removed per run; its
+    # record goes through gate_report.write_record. The second site is a
+    # planted loop's SOURCE LINE appended to a list (the write the inventory
+    # must catch), written into that scratch release by the same helper.
+    'scripts/mc_cl244_release_model.py': {
+        'with open(path, "wb") as fh:':
+            "the gate's one scratch writer (_put): tiny git repositories, planted releases and planted loop scripts under tempfile.mkdtemp, removed per run; no record under artifacts/ is written here",
+        "lines.append(f\"open(REPO/'scripts'/'w{i}.txt','w').write('bad')\")":
+            "a planted loop's SOURCE LINE (the write into a frozen copy the inventory must catch), appended to a list and written to the scratch release through _put; not a write of this process",
+        'shutil.copyfile(src, dest / rel)           # the WORKING copy, dirty edits included':
+            "the PLANT copy-working-tree: a scratch repository's working-copy files copied into a scratch release under tempfile, so the export check can refuse them; no record under artifacts/ is written",
+    },
+    # The release module writes the RELEASE's own identity files — its
+    # manifest and stamp under <parent of the live tree>/releases/<id>, beside
+    # the repository and never under artifacts/, which a release reaches only
+    # through a junction it never writes through here. Read before declaring.
+    'adaptive_apex/governance/release.py': {
+        'with open(dest / MANIFEST, "w", encoding="utf-8") as fh:':
+            "the release's own manifest (RELEASE.manifest.json) under <releases>/<id>, written once at export; not under artifacts/",
+        'json.dump(man, fh, sort_keys=True)':
+            "the same manifest's content; not under artifacts/",
+        'with open(dest / STAMP, "w", encoding="utf-8") as fh:':
+            "the release's version stamp (RELEASE.json) under <releases>/<id>, written last at export; not under artifacts/",
+        'json.dump(st, fh, indent=1, sort_keys=True)':
+            "the stamp's content at export, and again in update_stamp (the gate's readings added to the same stamp); not under artifacts/",
+        'with open(tmp, "w", encoding="utf-8") as fh:':
+            "update_stamp's temp copy of the stamp beside it under <releases>/<id>, os.replace'd onto the stamp; not under artifacts/",
+        'os.replace(tmp, root / STAMP)':
+            "the same temp copy landed onto the release's stamp under <releases>/<id>; not under artifacts/",
+    },
+    # The path inventory's one write is each loop's stdout/stderr LOG in the
+    # caller's out_dir: data/health/release_inventory/ (class L) under
+    # tools/release.py, or a test's tmp path; the inventory's summary record
+    # goes through gate_report.write_record in tools/release.py.
+    'adaptive_apex/governance/path_inventory.py': {
+        'with open(log, "w", encoding="utf-8") as lf:':
+            "the loop's log in the caller's out_dir (data/health/release_inventory/ in life, a tmp path in tests); the summary record is written by tools/release.py through write_record",
+    },
     # prod-2f's F05 gate (2026-10-17): its one site seeds the gate's OWN
     # temporary pool (tempfile.TemporaryDirectory, removed per run) with
     # planted version-1 trial rows — rows that must LACK the `route` key, which

@@ -156,16 +156,18 @@ def test_this_repo_resolves_both_kraken_credentials():
 
 # ─────────────────────────────── a known defect, pinned rather than fixed
 
-def test_the_older_reader_still_has_its_prefix_defect(tmp_path, monkeypatch):
-    """**A LIMITATION PINNED BY A NAMED TEST, not an endorsement of it.**
-
-    `data_vendors/market_data.py::_api_key` matches `startswith`, so a backup
-    key listed first wins. It is NOT migrated to `secret_env` by this row: it
-    sits on the path feeding every cached series and every backtest, so
-    re-pointing it has a blast radius far beyond `G11`, whose gap is the FEE
-    arm. **If that reader is ever fixed this test should start failing and be
-    retired deliberately** — the same discipline as
-    `test_the_undated_config_scalar_cannot_match_a_superseded_schedule`.
+def test_the_older_reader_now_reads_through_secret_env(tmp_path, monkeypatch):
+    """RETIRED BY FUNCTION IDENTITY, 2026-10-17 (CL-244's release model,
+    ledger addendum 717/783, session prod-c5): this node was
+    `test_the_older_reader_still_has_its_prefix_defect`, which pinned
+    `data_vendors/market_data.py::_api_key`'s `startswith` match (a backup key
+    listed first won) and said of itself *"If that reader is ever fixed this
+    test should start failing and be retired deliberately"*. It started
+    failing when the reader was re-pointed through `secret_env` so that a
+    frozen release beside the repo — which carries no `.env` — reads the LIVE
+    tree's file; the prefix defect went with it. The twin below pins the
+    repaired behaviour on the same planted file, so the defect cannot return
+    unnoticed.
     """
     from adaptive_apex.data_vendors import market_data as md
 
@@ -175,10 +177,20 @@ def test_the_older_reader_still_has_its_prefix_defect(tmp_path, monkeypatch):
         encoding="utf-8")
     monkeypatch.setattr(md, "REPO", tmp_path)
 
-    assert md._api_key() == "the_wrong_one", (
-        "the prefix defect is gone — good. Retire this test and record it.")
-    # and the new reader gets it right on the same file
+    assert md._api_key() == "the_right_one"
     assert se.get("EODHD_API_KEY", path=tmp_path / ".env") == "the_right_one"
+    # and the reader asks for ITS root's live tree: a release stamp under
+    # that root sends it to the live tree's `.env`, not the release's
+    live = tmp_path / "live"
+    live.mkdir()
+    (live / ".env").write_text("EODHD_API_KEY=from_the_live_tree\n", encoding="utf-8")
+    rel = tmp_path / "rel"
+    rel.mkdir()
+    (rel / "RELEASE.json").write_text(
+        '{"release_id": "r20261017-abcdef0", "commit": "abcdef0", "live_root": %s}'
+        % __import__("json").dumps(str(live)), encoding="utf-8")
+    monkeypatch.setattr(md, "REPO", rel)
+    assert md._api_key() == "from_the_live_tree"
 
 
 # ─────────────────────────────── the gate's plants

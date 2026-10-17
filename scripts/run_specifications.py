@@ -2025,6 +2025,16 @@ def signature(spec) -> tuple:
 
 
 def code_hash():
+    """The code identity a judged row carries. CL-244 (addendum 717, ruling 1:
+    *"Every record row carries the release id"*): in a frozen release this is
+    the release id from its stamp and no git is run; in the working tree it
+    is HEAD as before; "unknown" where neither can be read, the same word as
+    before so no reader changes."""
+    try:
+        from adaptive_apex.governance import live_root as _LR
+        return _LR.code_hash(REPO)
+    except Exception:
+        pass
     try:
         return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO,
                                        text=True,

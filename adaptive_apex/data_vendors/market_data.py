@@ -110,9 +110,16 @@ def _api_key() -> str:
     key = os.environ.get("EODHD_API_KEY")
     if key:
         return key
-    for line in (REPO / ".env").read_text(encoding="utf-8").splitlines():
-        if line.strip().startswith("EODHD_API_KEY"):
-            return line.split("=", 1)[1].strip()
+    # CL-244 (addendum 717/783): the file is the LIVE tree's `.env`, which a
+    # frozen release beside the repo does not carry; `secret_env` resolves it
+    # through the release's stamp and reads `REPO / ".env"` in the tree as before.
+    try:
+        from adaptive_apex import secret_env as _SE
+        key = _SE.get("EODHD_API_KEY", path=_SE.env_file_path(REPO))
+    except Exception:
+        key = None
+    if key:
+        return key
     raise MarketDataMisuse("EODHD_API_KEY not found")
 
 

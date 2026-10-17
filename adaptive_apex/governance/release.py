@@ -1,0 +1,441 @@
+"""A RELEASE: a frozen, non-git export of one tested commit, beside the repo,
+sharing the live `data/` through a junction, carrying a version stamp.
+CL-244's full fix (ledger addendum 717, rulings 1 and 2; addendum 783).
+
+THE GAP, NAMED BEFORE THE BUILD (R3). The ten standing loops run from the
+shared working tree where nine sessions commit. Since the deploy gate
+(R-CL244-1) a running loop is replaced only onto committed code, so the loops
+sit for hours on stale commits (2026-10-17: all ten behind HEAD, 107 deferrals
+recorded in one day) while a save by any session is still one restart away
+from live behaviour, and no record names the code that ran. ARCH-06 §39:
+*"The active implementation must be reproducible from a clean release
+manifest."* There is no release, no manifest, no stamp.
+
+WHAT THIS DOES.
+1. `export(live, commit, dest)` writes the commit's tracked files into `dest`
+   with `git archive` — never a checkout, never through the junction (CL-167:
+   458 tracked files under `data/` would be written INTO the live stores) —
+   drops the excluded trees (`data/`, the dead `legend/`), makes the junctions
+   (`data` and the artifacts caches the loops write), and proves the export IS
+   the commit: every exported file's git blob id equals the commit's tree
+   entry (`tree_check`). An export that disagrees with its commit is REFUSED
+   and removed — a file copied from the working tree can never become a
+   release (plant 1 of the gate).
+2. The stamp `RELEASE.json`: release id, commit, tree, exported on, the live
+   root, the junctions, the manifest digest, and the gate's readings. It is
+   written LAST, so a folder without one is not a release.
+3. `verify(root)` re-reads the folder against its stamp (tampering, a missing
+   junction) and, when the live root's git is reachable, against the commit.
+4. `adopt(live, release)` makes a release CURRENT in the live tree's release
+   state and re-points the `releases/current` junction; `rollback(live)` swaps
+   current and previous. Both are state changes only: the manager's next
+   `ensure` restarts the loops onto whatever is current.
+
+WHAT IT DOES NOT DO. It starts and stops nothing (`scripts/daemon_manager.py`
+does, from inside the release). It runs no test (the gate in `tools/release.py`
+does, and records the result on the stamp). It never touches the scheduled
+task: the cutover is an operator act. Determinism: `on` is threaded in.
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import tarfile
+import io
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+
+from adaptive_apex.governance import live_root as LR
+
+#: Trees the export never carries. `data/` is the live stores and is reached
+#: through the junction; `legend/` is archived and verified dead (CLAUDE.md).
+EXCLUDE_TREES = ("data", "legend")
+#: Folders of the live tree a release reaches through a junction: the live
+#: stores, and `artifacts/` WHOLE. The 2026-10-15 amendment proposed only the
+#: two caches the loops write (`artifacts/counterfactual`, the weekly
+#: counterfactual's records; `artifacts/breadth_pit_cache`, the breadth PIT
+#: cache). Widened to the whole folder, a priori, for two reasons stated in
+#: the research note §3: (1) `artifacts/` is append-only by standing rule, so a
+#: committed record read live is the same bytes the commit holds, and a record
+#: written there by a release loop or by a gate run inside the release lands in
+#: the ONE record rather than in a frozen copy the next release discards;
+#: (2) every `scripts/mc_*.py` gate writes its record under `artifacts/`, and a
+#: gate run inside a frozen export would otherwise change the export's own
+#: manifest and fail `verify`. PROVISIONAL (R-CL244-2) until Hussain's word.
+JUNCTIONS = ("data", "artifacts")
+STAMP = LR.STAMP
+MANIFEST = "RELEASE.manifest.json"
+
+
+class ReleaseRefused(RuntimeError):
+    """The folder is not, or is no longer, the commit it claims."""
+
+
+def _git(repo, *args: str, binary: bool = False):
+    out = subprocess.run(["git", "-C", str(repo), *args], capture_output=True,
+                         timeout=600, text=not binary)
+    if out.returncode != 0:
+        err = out.stderr if isinstance(out.stderr, str) else out.stderr.decode(errors="replace")
+        raise RuntimeError(f"git {' '.join(args[:2])} failed: {err[:300]}")
+    return out.stdout
+
+
+def release_id_for(commit: str, on: _dt.date) -> str:
+    """`r<yyyymmdd>-<sha7>` — chosen a priori: the date a reader sorts by,
+    the commit a reader verifies by; neither alone is unique."""
+    return f"r{on.strftime('%Y%m%d')}-{commit[:7]}"
+
+
+def blob_id(data: bytes) -> str:
+    """git's blob object id for `data` (sha1 over the header and bytes)."""
+    h = hashlib.sha1()
+    h.update(f"blob {len(data)}\0".encode())
+    h.update(data)
+    return h.hexdigest()
+
+
+def _is_junction(p: Path) -> bool:
+    try:
+        return p.is_junction() or p.is_symlink()
+    except AttributeError:                              # pragma: no cover
+        return p.is_symlink()
+
+
+def make_junction(link: Path, target: Path) -> None:
+    """A directory junction on Windows (no privilege needed, unlike a
+    symlink), a symlink elsewhere. The target must exist."""
+    if not target.is_dir():
+        raise ReleaseRefused(f"junction target is not a directory: {target}")
+    link.parent.mkdir(parents=True, exist_ok=True)
+    if os.name == "nt":
+        out = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(target)],
+                             capture_output=True, text=True)
+        if out.returncode != 0:
+            raise ReleaseRefused(f"mklink /J failed: {out.stderr.strip() or out.stdout.strip()}")
+    else:                                               # pragma: no cover - POSIX
+        os.symlink(target, link, target_is_directory=True)
+
+
+def remove_junction(link: Path) -> None:
+    """Remove the LINK only — never the target's contents."""
+    if not _is_junction(link):
+        raise ReleaseRefused(f"{link} is not a junction; refusing to remove a real folder")
+    if os.name == "nt":
+        subprocess.run(["cmd", "/c", "rmdir", str(link)], capture_output=True, text=True, check=True)
+    else:                                               # pragma: no cover
+        os.unlink(link)
+
+
+def _walk_files(root: Path, skip: Iterable[Path]) -> List[Path]:
+    """Every regular file under `root`, never descending into a junction and
+    never into `skip`."""
+    skip = {os.path.normcase(str(s)) for s in skip}
+    out: List[Path] = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        d = Path(dirpath)
+        keep = []
+        for name in dirnames:
+            sub = d / name
+            # `__pycache__` is the interpreter's, not the commit's: the manager
+            # launches release loops with PYTHONDONTWRITEBYTECODE=1, and a
+            # cache a hand-run leaves behind must not change the identity
+            if name == "__pycache__" or os.path.normcase(str(sub)) in skip or _is_junction(sub):
+                continue
+            keep.append(name)
+        dirnames[:] = keep
+        for name in filenames:
+            out.append(d / name)
+    return sorted(out)
+
+
+def manifest_of(root: Path) -> Dict[str, str]:
+    """{posix relpath: git blob id} over the release's own files (the stamp
+    and the manifest themselves excluded; junctions never entered)."""
+    root = Path(root)
+    man: Dict[str, str] = {}
+    for f in _walk_files(root, skip=()):
+        rel = f.relative_to(root).as_posix()
+        if rel in (STAMP, MANIFEST):
+            continue
+        with open(f, "rb") as fh:
+            man[rel] = blob_id(fh.read())
+    return man
+
+
+def manifest_digest(man: Dict[str, str]) -> str:
+    h = hashlib.sha256()
+    for k in sorted(man):
+        h.update(f"{k}\0{man[k]}\n".encode())
+    return h.hexdigest()
+
+
+def commit_tree(live, commit: str, *, exclude: Sequence[str] = EXCLUDE_TREES,
+                junctions: Sequence[str] = JUNCTIONS) -> Dict[str, str]:
+    """{posix path: blob id} of the commit's tracked files the export should
+    carry (excluded trees and junctioned folders removed)."""
+    raw = _git(live, "ls-tree", "-r", "-z", commit)
+    drop = tuple(e.rstrip("/") + "/" for e in tuple(exclude) + tuple(junctions))
+    out: Dict[str, str] = {}
+    for entry in raw.split("\0"):
+        if not entry:
+            continue
+        meta, _, path = entry.partition("\t")
+        mode, kind, sha = meta.split()
+        if kind != "blob" or path.startswith(drop):
+            continue
+        out[path] = sha
+    return out
+
+
+@dataclass
+class TreeCheck:
+    ok: bool
+    missing: List[str] = field(default_factory=list)     # in the commit, not in the folder
+    extra: List[str] = field(default_factory=list)       # in the folder, not in the commit
+    differing: List[str] = field(default_factory=list)   # both, different bytes
+
+    def summary(self) -> str:
+        if self.ok:
+            return "the folder is the commit"
+        return (f"{len(self.differing)} differing, {len(self.extra)} extra, "
+                f"{len(self.missing)} missing — e.g. "
+                f"{(self.differing or self.extra or self.missing)[:3]}")
+
+
+def tree_check(folder_manifest: Dict[str, str], commit_manifest: Dict[str, str]) -> TreeCheck:
+    f, c = folder_manifest, commit_manifest
+    return TreeCheck(
+        ok=(f == c),
+        missing=sorted(set(c) - set(f)),
+        extra=sorted(set(f) - set(c)),
+        differing=sorted(k for k in set(f) & set(c) if f[k] != c[k]))
+
+
+def export(live, commit: str, dest, *, on: _dt.date,
+           junctions: Sequence[str] = JUNCTIONS,
+           exclude: Sequence[str] = EXCLUDE_TREES,
+           extra_stamp: Optional[dict] = None,
+           link_to=None) -> dict:
+    """Write `commit` as a release at `dest`. Returns the stamp. Refuses, and
+    removes `dest`, when the folder does not reproduce the commit.
+
+    `link_to` (default `live`): the tree whose `data/` and `artifacts/` the
+    junctions reach and which the stamp names as the live root. It differs
+    from `live` only for a HERMETIC run — the path inventory exports the real
+    commit from the real repository but links it to an estate COPY, so ten
+    real loops can run one pass without a second writer on the live stores
+    (the shadow-copy hazard addendum 717 names)."""
+    live = Path(os.path.abspath(str(live)))
+    link_to = Path(os.path.abspath(str(link_to))) if link_to is not None else live
+    dest = Path(os.path.abspath(str(dest)))
+    if dest.exists():
+        raise ReleaseRefused(f"{dest} exists; a release is written once")
+    if os.path.commonpath([str(live), str(dest)]) == str(live):
+        raise ReleaseRefused("a release must sit outside the live tree")
+    full = _git(live, "rev-parse", "--verify", f"{commit}^{{commit}}").strip()
+    tree = _git(live, "rev-parse", f"{full}^{{tree}}").strip()
+    rid = release_id_for(full, on)
+    dest.mkdir(parents=True)
+    try:
+        # streamed: the archive of this tree is ~770 MB and is never held whole
+        drop = tuple(e.rstrip("/") + "/" for e in exclude)
+        # `-c core.autocrlf=false`: this tree checks out with autocrlf=true, and
+        # `git archive` applies the same conversion, so a plain archive wrote
+        # CRLF where the blob holds LF and the tree check refused every text
+        # file (found by running the first export, 2026-10-17). The release
+        # carries the commit's BYTES, which is the only thing a blob id proves.
+        proc = subprocess.Popen(["git", "-C", str(live), "-c", "core.autocrlf=false",
+                                 "-c", "core.eol=lf", "archive", "--format=tar", full],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            with tarfile.open(fileobj=proc.stdout, mode="r|") as tf:
+                for m in tf:
+                    if m.name.startswith(drop) or m.name.rstrip("/") in exclude:
+                        continue
+                    tf.extract(m, dest, filter="data")
+            # tarfile stops at the end-of-archive block; git still writes the
+            # tar's zero padding after it. Unread, that padding fills the pipe
+            # and `wait()` never returns (found by running the gate: one seed
+            # hung for 30 minutes, another read a broken pipe). Drain it.
+            if proc.stdout:
+                proc.stdout.read()
+        finally:
+            err = proc.stderr.read() if proc.stderr else b""
+            proc.wait()
+        if proc.returncode != 0:
+            raise RuntimeError(f"git archive failed: {err.decode(errors='replace')[:300]}")
+        # the junctioned folders: drop the commit's copy, link the live one
+        for rel in junctions:
+            link = dest / Path(rel)
+            if link.exists() or _is_junction(link):
+                shutil.rmtree(link)
+            make_junction(link, link_to / Path(rel))
+        man = manifest_of(dest)
+        tc = tree_check(man, commit_tree(live, full, exclude=exclude, junctions=junctions))
+        if not tc.ok:
+            raise ReleaseRefused(f"export of {full[:7]} does not reproduce the commit: {tc.summary()}")
+        st = {
+            "release_id": rid, "commit": full, "tree": tree,
+            "exported_on": on.isoformat(),
+            "live_root": str(link_to),
+            "git_root": str(live),
+            "junctions": {rel: str(link_to / Path(rel)) for rel in junctions},
+            "excluded": list(exclude),
+            "files": len(man), "manifest_digest": manifest_digest(man),
+            "tree_check": "the folder is the commit",
+            "gate": {"status": "UNRUN"},
+        }
+        if extra_stamp:
+            st.update(extra_stamp)
+        with open(dest / MANIFEST, "w", encoding="utf-8") as fh:
+            json.dump(man, fh, sort_keys=True)
+        with open(dest / STAMP, "w", encoding="utf-8") as fh:
+            json.dump(st, fh, indent=1, sort_keys=True)
+        return st
+    except BaseException:
+        # a half-written folder is not a release: remove it, links first so
+        # nothing under the live tree is ever walked by rmtree
+        for rel in junctions:
+            link = dest / Path(rel)
+            if _is_junction(link):
+                try:
+                    remove_junction(link)
+                except Exception:
+                    pass
+        shutil.rmtree(dest, ignore_errors=True)
+        raise
+
+
+@dataclass
+class Verdict:
+    ok: bool
+    reasons: List[str] = field(default_factory=list)
+    stamp: Optional[dict] = None
+
+
+def verify(root, *, against_commit: bool = True) -> Verdict:
+    """Is `root` still the release its stamp describes? Checks the stamp, the
+    manifest digest (every file re-hashed), every junction (present, a
+    junction, pointing where the stamp says) and, when the live root's git
+    can answer, the commit's tree."""
+    root = Path(os.path.abspath(str(root)))
+    st = LR.stamp(root)
+    if st is None:
+        return Verdict(False, [f"{root}: no {STAMP}"])
+    reasons: List[str] = []
+    man = manifest_of(root)
+    if manifest_digest(man) != st.get("manifest_digest"):
+        reasons.append("manifest digest differs: a file was added, removed or edited after export")
+    for rel, target in (st.get("junctions") or {}).items():
+        link = root / Path(rel)
+        if not _is_junction(link):
+            reasons.append(f"{rel}: not a junction")
+            continue
+        try:
+            same = os.path.samefile(str(link), target)
+        except OSError:
+            same = False
+        if not same:
+            reasons.append(f"{rel}: junction does not reach {target}")
+    if against_commit:
+        live = Path(st.get("git_root") or st["live_root"])
+        try:
+            tc = tree_check(man, commit_tree(live, st["commit"],
+                                             exclude=st.get("excluded", EXCLUDE_TREES),
+                                             junctions=list((st.get("junctions") or {}).keys())))
+            if not tc.ok:
+                reasons.append(f"against commit {st['commit'][:7]}: {tc.summary()}")
+        except Exception as exc:
+            reasons.append(f"commit check NOT RUN: {type(exc).__name__}: {str(exc)[:120]}")
+    return Verdict(not reasons, reasons, st)
+
+
+def update_stamp(root, **fields) -> dict:
+    """Add gate readings to the stamp. The stamp is outside the manifest, so
+    this never changes the release's identity."""
+    root = Path(root)
+    st = LR.stamp(root)
+    if st is None:
+        raise ReleaseRefused(f"{root}: no {STAMP}")
+    st.update(fields)
+    tmp = root / (STAMP + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(st, fh, indent=1, sort_keys=True)
+    os.replace(tmp, root / STAMP)
+    return st
+
+
+# ------------------------------------------------------------ adoption
+def adopt(live, release_root, *, on: _dt.date, by: str, why: str = "") -> dict:
+    """Make `release_root` the CURRENT release of `live`: state first, then
+    the `current` junction. The manager's next `ensure` does the rest."""
+    live = Path(os.path.abspath(str(live)))
+    rel = Path(os.path.abspath(str(release_root)))
+    v = verify(rel)
+    if not v.ok:
+        raise ReleaseRefused(f"{rel}: not adopted — " + "; ".join(v.reasons))
+    st = v.stamp or {}
+    if Path(st.get("live_root", "")).resolve() != live.resolve():
+        raise ReleaseRefused(f"{rel}: its stamp names live root {st.get('live_root')}, not {live}")
+    if rel.name != st.get("release_id"):
+        # the state names releases by id and finds them as <releases>/<id>:
+        # a folder under another name would be adopted and never found again
+        raise ReleaseRefused(f"{rel}: folder name {rel.name!r} is not its release id {st.get('release_id')!r}")
+    state = LR.release_state(live)
+    state.setdefault("history", [])
+    state["releases_dir"] = str(rel.parent)
+    state["previous"] = state.get("current")
+    state["current"] = st["release_id"]
+    state["history"].append({"on": on.isoformat(), "act": "adopt", "release_id": st["release_id"],
+                             "commit": st["commit"], "by": by, "why": why,
+                             "previous": state["previous"]})
+    LR.write_release_state(live, state)
+    _point_current(rel.parent, rel)
+    return state
+
+
+def rollback(live, *, on: _dt.date, by: str, why: str) -> dict:
+    """Swap current and previous. A rollback with no previous is refused."""
+    live = Path(os.path.abspath(str(live)))
+    state = LR.release_state(live)
+    prev = state.get("previous")
+    if not prev:
+        raise ReleaseRefused("no previous release to roll back to")
+    rd = LR.releases_dir(live)
+    v = verify(rd / prev)
+    if not v.ok:
+        raise ReleaseRefused(f"previous release {prev} fails verification: " + "; ".join(v.reasons))
+    state["history"].append({"on": on.isoformat(), "act": "rollback", "release_id": prev,
+                             "from": state.get("current"), "by": by, "why": why})
+    state["current"], state["previous"] = prev, state.get("current")
+    LR.write_release_state(live, state)
+    _point_current(rd, rd / prev)
+    return state
+
+
+def _point_current(releases_dir: Path, target: Path) -> None:
+    link = releases_dir / LR.CURRENT_LINK
+    if _is_junction(link):
+        remove_junction(link)
+    elif link.exists():
+        raise ReleaseRefused(f"{link} exists and is not a junction")
+    make_junction(link, target)
+
+
+def list_releases(live) -> List[Tuple[str, dict]]:
+    rd = LR.releases_dir(live)
+    if not rd.is_dir():
+        return []
+    out = []
+    for d in sorted(rd.iterdir()):
+        if d.name == LR.CURRENT_LINK or not d.is_dir():
+            continue
+        s = LR.stamp(d)
+        if s:
+            out.append((d.name, s))
+    return out

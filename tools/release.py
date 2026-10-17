@@ -1,0 +1,331 @@
+r"""RELEASE — build, verify, inventory, adopt and roll back the frozen release
+the standing loops run. CL-244's full fix (ledger addenda 717 and 783).
+
+    py -3.14 tools/release.py build   [--commit HEAD] [--on 2026-10-17] [--no-suite] [--inventory]
+    py -3.14 tools/release.py verify  <release id | path>
+    py -3.14 tools/release.py inventory <release id | path> [--budget 180] [--loops a,b] [--out DIR]
+    py -3.14 tools/release.py adopt   <release id> --by SESSION [--why TEXT] [--interim]
+    py -3.14 tools/release.py rollback --by SESSION --why TEXT
+    py -3.14 tools/release.py list | status
+
+THE ACTS, and what each proves.
+  build      `git archive` of ONE commit into `<releases>/<release id>` (a
+             sibling of the repo under its parent), the live stores and
+             `artifacts/` reached through junctions, every exported file's
+             blob id checked against the commit's tree, the stamp written
+             last. Then ruling 1's GATE, recorded on the stamp: the suite run
+             INSIDE the release — pass/fail/skip counts and every failing
+             node — compared with the previous release's; a NEW failure reads
+             the gate FAIL. (`--no-suite` records UNRUN; such a release can be
+             adopted only with `--interim`, said out loud.)
+  verify     the folder still is its stamp: manifest re-hashed, junctions
+             present and pointing at the live tree, the commit's tree agreed.
+  inventory  addendum 717's condition, RUN: each loop started from the
+             release under the audit hook for a bounded time; writes into the
+             frozen copy, git subprocesses, direct live-tree reads and
+             everything outside both are listed per loop
+             (`adaptive_apex/governance/path_inventory.py`). The record lands
+             under `artifacts/release_inventory/<release id>/`.
+  adopt      the live tree's release state names this release CURRENT and the
+             `releases/current` junction is re-pointed. The manager inside
+             the release does the restarts at its next `ensure`; every other
+             root stands down from then on (`scripts/daemon_manager.py`).
+  rollback   current and previous swap. Same mechanism, one word.
+
+WHAT THIS DOES NOT DO. It never touches the scheduled task ("AMOS Loop
+Manager"): pointing it at `releases/current/scripts/daemon_manager.py` is the
+CUTOVER, an operator act taken only after Hussain has the before/after
+(addendum 783). It never places an order (ruling 4's probe is its own build).
+The date is read once, here at the edge, unless `--on` gives it.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+
+from adaptive_apex.governance import live_root as LR      # noqa: E402
+from adaptive_apex.governance import release as R          # noqa: E402
+
+#: The suite exactly as the estate runs it (CLAUDE.md, memory: xdist, one
+#: metamorphic test deselected because it is run serially).
+SUITE_ARGV = ["-m", "pytest", "tests/", "-q", "-p", "no:cacheprovider", "-n", "16",
+              "--dist", "worksteal", "-rfE",
+              "--deselect", "tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq"]
+INVENTORY_RECORD_DIR = os.path.join("artifacts", "release_inventory")
+#: What a loop's ONE-PASS form needs that its standing form implies: the venue
+#: fee loop under `--continuous` measures everything, and without it exits 2
+#: with "nothing asked" (found by running the first inventory, 2026-10-17).
+ONE_PASS_EXTRA = {"venue_fees": ("--kraken-fees", "--kraken-spreads", "--drift")}
+RAW_DIR = os.path.join("data", "health", "release_inventory")
+
+
+def _live() -> Path:
+    return LR.live_root(REPO)
+
+
+def _resolve(ref: str) -> Path:
+    p = Path(ref)
+    if p.is_dir() and (p / LR.STAMP).is_file():
+        return p.resolve()
+    cand = LR.releases_dir(_live()) / ref
+    if (cand / LR.STAMP).is_file():
+        return cand
+    raise SystemExit(f"no release at {ref!r} (looked in {LR.releases_dir(_live())})")
+
+
+# ------------------------------------------------------------ the gate
+_SUMMARY = re.compile(r"(?:(\d+) passed)?(?:, )?(?:(\d+) failed)?(?:, )?(?:(\d+) skipped)?")
+
+
+def run_suite(root: Path, *, python: str) -> dict:
+    """The suite inside `root`. Returns counts, the failing nodes, seconds."""
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8")
+    t0 = time.monotonic()
+    out = subprocess.run([python, *SUITE_ARGV], cwd=str(root), capture_output=True,
+                         text=True, env=env, encoding="utf-8", errors="replace")
+    seconds = time.monotonic() - t0
+    text = out.stdout + "\n" + out.stderr
+    failed = sorted({m.group(1) for m in re.finditer(r"^(?:FAILED|ERROR) (\S+)", text, flags=re.M)})
+    counts = {"passed": 0, "failed": 0, "skipped": 0, "errors": 0}
+    for key in counts:
+        m = re.search(rf"(\d+) {key}", text)
+        if m:
+            counts[key] = int(m.group(1))
+    m = re.search(r"collected (\d+) items", text)
+    return {"collected": int(m.group(1)) if m else None, **counts,
+            "failed_names": failed, "seconds": round(seconds), "exit": out.returncode,
+            "tail": text[-1500:]}
+
+
+def gate(live: Path, release_root: Path, *, python: str, run_tests: bool) -> dict:
+    """Ruling 1's gate: no new test failure since the last release."""
+    prev_id = LR.release_state(live).get("current")
+    prev = LR.stamp(LR.releases_dir(live) / prev_id) if prev_id else None
+    prev_failed = set(((prev or {}).get("gate") or {}).get("suite", {}).get("failed_names") or [])
+    if not run_tests:
+        return {"status": "UNRUN", "baseline": prev_id, "note": "--no-suite: not eligible for a plain adopt"}
+    suite = run_suite(release_root, python=python)
+    new = sorted(set(suite["failed_names"]) - prev_failed) if prev else []
+    status = "FAIL" if (new or suite["exit"] not in (0, 1)) else "PASS"
+    return {"status": status, "baseline": prev_id or "self (first release)",
+            "new_failures": new, "suite": suite}
+
+
+# ------------------------------------------------------------ commands
+def cmd_build(a) -> int:
+    live = _live()
+    on = dt.date.fromisoformat(a.on) if a.on else dt.date.today()
+    full = subprocess.run(["git", "-C", str(live), "rev-parse", "--verify", f"{a.commit}^{{commit}}"],
+                          capture_output=True, text=True, check=True).stdout.strip()
+    rid = R.release_id_for(full, on)
+    dest = LR.releases_dir(live) / rid
+    print(f"RELEASE {rid} from commit {full[:12]} -> {dest}")
+    st = R.export(live, full, dest, on=on)
+    print(f"  exported {st['files']} files; {st['tree_check']}; junctions {list(st['junctions'])}")
+    g = gate(live, dest, python=a.python, run_tests=not a.no_suite)
+    R.update_stamp(dest, gate=g)
+    if g["status"] == "UNRUN":
+        print(f"  gate: UNRUN ({g['note']})")
+    else:
+        s = g["suite"]
+        print(f"  gate: {g['status']} — suite in the release: {s['collected']} collected, "
+              f"{s['passed']} passed, {s['failed']} failed, {s['skipped']} skipped "
+              f"({s['seconds']} s); baseline {g['baseline']}; NEW failures: {g['new_failures'] or 'none'}")
+    if a.inventory:
+        return cmd_inventory(argparse.Namespace(release=str(dest), hermetic=None, budget=a.budget, loops=None,
+                                                out=None, python=a.python, no_vendor_key=False))
+    return 0 if g["status"] in ("PASS", "UNRUN") else 1
+
+
+def cmd_verify(a) -> int:
+    v = R.verify(_resolve(a.release))
+    print(("VERIFIED " if v.ok else "REFUSED ") + (v.stamp or {}).get("release_id", a.release))
+    for r in v.reasons:
+        print("  -", r)
+    return 0 if v.ok else 1
+
+
+def _hermetic_release(commit: str, on: dt.date) -> Path:
+    """An estate COPY (the health benchmark's own copier: code, config, the
+    stores without the 2.5 GB of intraday bars, never `.env`) and the real
+    commit exported beside it, linked to the copy — so ten real loops can run
+    one pass each with no second writer on the live stores."""
+    import tempfile
+    from adaptive_apex.health import benchmark as HB
+    live = _live()
+    full = subprocess.run(["git", "-C", str(live), "rev-parse", "--verify", f"{commit}^{{commit}}"],
+                          capture_output=True, text=True, check=True).stdout.strip()
+    base = Path(tempfile.mkdtemp(prefix="amos-release-inventory-"))
+    copy = base / "estate_copy"
+    print(f"  estate copy -> {copy} ...", end="", flush=True)
+    t0 = time.monotonic()
+    HB.make_estate_copy(str(live), str(copy))
+    print(f" {time.monotonic() - t0:.0f} s")
+    for rel in R.JUNCTIONS:                       # every junction target must exist in the copy
+        (copy / Path(rel)).mkdir(parents=True, exist_ok=True)
+    dest = base / "releases" / R.release_id_for(full, on)
+    print(f"  export {full[:12]} -> {dest} ...", end="", flush=True)
+    t0 = time.monotonic()
+    st = R.export(live, full, dest, on=on, link_to=copy)
+    print(f" {time.monotonic() - t0:.0f} s, {st['files']} files, {st['tree_check']}")
+    return dest
+
+
+def cmd_inventory(a) -> int:
+    from adaptive_apex.governance import path_inventory as PI
+    hermetic = bool(getattr(a, "hermetic", None))
+    if hermetic:
+        rel = _hermetic_release(a.hermetic, dt.date.today())
+    else:
+        rel = _resolve(a.release)
+    st = LR.stamp(rel) or {}
+    live = Path(st["live_root"])
+    env = {}
+    if not a.no_vendor_key:
+        # the copy carries no `.env` (never copied); the vendor key travels in
+        # the child's ENVIRONMENT only, so the fetch paths run as they do live
+        from adaptive_apex import secret_env as SE
+        k = SE.get("EODHD_API_KEY")
+        if k:
+            env["EODHD_API_KEY"] = k
+    # the loop table is the RELEASE's own `scripts/daemon_manager.py`, read
+    # from its source so this tool never imports a release's module
+    loops = _loops_of(rel)
+    names = [n.strip() for n in a.loops.split(",")] if a.loops else list(loops)
+    record_root = _live() if hermetic else live
+    today = dt.date.today().isoformat()
+    stamp_name = st.get("release_id", rel.name) + ("-hermetic" if hermetic else "")
+    # the raw event lines and loop logs are a LOG under the live health folder
+    # (class L, out of git); the summary is a write-once RECORD under
+    # artifacts/, through gate_report so an existing record is never overwritten
+    run_tag = dt.datetime.now().strftime("%H%M%S")        # recorded only, never compared
+    out_dir = Path(a.out) if a.out else record_root / RAW_DIR / stamp_name / f"{today}T{run_tag}"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    record_path = record_root / INVENTORY_RECORD_DIR / stamp_name / f"{today}T{run_tag}.json"
+    results = []
+    for n in names:
+        argv, _log = loops[n]
+        argv = [today if x == "LAUNCH_DATE" else x for x in argv]
+        # ONE pass, never the standing loop: drop --continuous and its interval;
+        # a loop whose one-shot form asks nothing by default gets its asks
+        one = list(ONE_PASS_EXTRA.get(n, ()))
+        skip = False
+        for x in argv[1:]:
+            if skip:
+                skip = False
+                continue
+            if x == "--continuous":
+                continue
+            if x == "--interval-seconds":
+                skip = True
+                continue
+            one.append(x)
+        print(f"  {n:16s} {argv[0]} {' '.join(one)} (budget {a.budget}s) ...", end="", flush=True)
+        r = PI.run_loop_inventory(n, argv[0], one, release_root=str(rel), live_root=str(live),
+                                  junctions=list((st.get("junctions") or {}).keys()),
+                                  out_dir=str(out_dir), budget_seconds=a.budget, python=a.python,
+                                  env=env)
+        c = r.to_json()["counts"]
+        print(f" {r.ended}; inside {c['INSIDE_RELEASE']}, writes-into-release {c['INSIDE_WRITE']}, "
+              f"junction {c['JUNCTION']}, live-direct {c['LIVE_DIRECT']}, git {c['GIT']}, outside {c['OUTSIDE']}")
+        results.append(r)
+    verdict = PI.condition_holds(results)
+    record = {"release_id": st.get("release_id"), "commit": st.get("commit"), "on": today,
+              "budget_seconds": a.budget, "hermetic": hermetic, "release_root": str(rel),
+              "live_root": str(live), "env_carried": sorted(env),
+              "condition": verdict, "loops": [r.to_json() for r in results]}
+    from adaptive_apex.governance import gate_report
+    written = gate_report.write_record(json.dumps(record, indent=1, sort_keys=True), record_path)
+    print(f"CONDITION {'HOLDS' if verdict['holds'] else 'DOES NOT HOLD'}: "
+          f"writes into the release {verdict['inside_writes'] or 'none'}; "
+          f"git subprocesses {list(verdict['git_subprocesses']) or 'none'}; "
+          f"live-direct reads in {list(verdict['live_direct']) or 'none'}; never ran {verdict['never_ran'] or 'none'}")
+    print(f"record: {written}   (raw events and logs: {out_dir})")
+    return 0 if verdict["holds"] else 1
+
+
+def _loops_of(rel: Path) -> dict:
+    """`LOOPS` from the release's manager, read by executing only that
+    assignment (the table is literals), never importing the module."""
+    import ast
+    src = (rel / "scripts" / "daemon_manager.py").read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    ns = {"LAUNCH_DATE": "LAUNCH_DATE"}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "LOOPS" for t in node.targets):
+            ns["LOOPS"] = eval(compile(ast.Expression(node.value), "<LOOPS>", "eval"), {}, ns)
+    return ns["LOOPS"]
+
+
+def cmd_adopt(a) -> int:
+    live = _live()
+    rel = _resolve(a.release)
+    st = LR.stamp(rel) or {}
+    g = (st.get("gate") or {}).get("status")
+    if g != "PASS" and not a.interim:
+        raise SystemExit(f"{st.get('release_id')}: gate reads {g}; adopt it only with --interim, "
+                         f"which names the act as one taken without ruling 1's gate")
+    on = dt.date.fromisoformat(a.on) if a.on else dt.date.today()
+    state = R.adopt(live, rel, on=on, by=a.by, why=(a.why or "") + (" [INTERIM: gate %s]" % g if g != "PASS" else ""))
+    print(f"CURRENT: {state['current']} (previous {state['previous']}); "
+          f"state {live / LR.STATE_REL}; link {LR.releases_dir(live) / LR.CURRENT_LINK}")
+    print("the manager inside the release replaces the loops at its next `ensure`; every other root stands down")
+    return 0
+
+
+def cmd_rollback(a) -> int:
+    live = _live()
+    on = dt.date.fromisoformat(a.on) if a.on else dt.date.today()
+    state = R.rollback(live, on=on, by=a.by, why=a.why)
+    print(f"CURRENT: {state['current']} (previous {state['previous']})")
+    return 0
+
+
+def cmd_list(a) -> int:
+    live = _live()
+    state = LR.release_state(live)
+    print(f"live tree: {live}\nreleases:  {LR.releases_dir(live)}\ncurrent:   {state.get('current')}  previous: {state.get('previous')}")
+    for name, s in R.list_releases(live):
+        g = (s.get("gate") or {}).get("status", "?")
+        print(f"  {name:22s} commit {s['commit'][:8]} exported {s['exported_on']} files {s['files']:5d} gate {g}"
+              + ("  <-- CURRENT" if name == state.get("current") else ""))
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build"); b.add_argument("--commit", default="HEAD"); b.add_argument("--on")
+    b.add_argument("--no-suite", action="store_true"); b.add_argument("--inventory", action="store_true")
+    b.add_argument("--budget", type=float, default=180.0); b.add_argument("--python", default=sys.executable)
+    b.set_defaults(fn=cmd_build)
+    v = sub.add_parser("verify"); v.add_argument("release"); v.set_defaults(fn=cmd_verify)
+    i = sub.add_parser("inventory"); i.add_argument("release", nargs="?")
+    i.add_argument("--hermetic", metavar="COMMIT", help="build an estate copy and export COMMIT beside it, then run")
+    i.add_argument("--budget", type=float, default=180.0)
+    i.add_argument("--loops"); i.add_argument("--out"); i.add_argument("--python", default=sys.executable)
+    i.add_argument("--no-vendor-key", action="store_true")
+    i.set_defaults(fn=cmd_inventory)
+    ad = sub.add_parser("adopt"); ad.add_argument("release"); ad.add_argument("--by", required=True)
+    ad.add_argument("--why"); ad.add_argument("--on"); ad.add_argument("--interim", action="store_true")
+    ad.set_defaults(fn=cmd_adopt)
+    rb = sub.add_parser("rollback"); rb.add_argument("--by", required=True); rb.add_argument("--why", required=True)
+    rb.add_argument("--on"); rb.set_defaults(fn=cmd_rollback)
+    for name in ("list", "status"):
+        sub.add_parser(name).set_defaults(fn=cmd_list)
+    a = ap.parse_args(argv)
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

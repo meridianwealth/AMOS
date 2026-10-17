@@ -73,6 +73,21 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 ENV_FILE = ".env"
 
 
+def env_file_path(root=None) -> Path:
+    """Where `.env` lives: the LIVE tree's root. CL-244's release model
+    (addendum 717/783): this module may run from a frozen release beside the
+    repo, which carries no `.env` — a secret is never exported — so the file
+    is the live tree's, named by the release's stamp. In the working tree
+    this is `REPO_ROOT / ENV_FILE`, exactly as before. `root` lets a caller
+    that owns its own root (`market_data.REPO`) ask for that root's live tree."""
+    base = Path(root) if root is not None else REPO_ROOT
+    try:
+        from adaptive_apex.governance import live_root as _LR
+        return _LR.live_root(base) / ENV_FILE
+    except Exception:
+        return base / ENV_FILE
+
+
 class SecretAbsent(Exception):
     """A required credential is in neither the environment nor `.env`.
 
@@ -111,7 +126,7 @@ def _parse(text: str) -> Dict[str, str]:
 
 def from_env_file(path: Optional[Path] = None) -> Dict[str, str]:
     """Everything `.env` declares, or an empty mapping if there is no file."""
-    p = Path(path) if path is not None else REPO_ROOT / ENV_FILE
+    p = Path(path) if path is not None else env_file_path()
     if not p.is_file():
         return {}
     return _parse(p.read_text(encoding="utf-8", errors="replace"))
