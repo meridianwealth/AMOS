@@ -47,6 +47,15 @@ ALLOWED: Dict[Tuple[str, str], str] = {
         "`repeated_lines`, and which pairs collide depends on the salt -- about "
         "n^2/2^65 for n lines, ~3e-10 at 100,000. Kept as negligible, measured "
         "2026-10-08; keying on the bytes themselves would remove it",
+    ("adaptive_apex/alerts/rulings.py", "hash(text)"):
+        "both sites (`_ledger_lines`, `_disposition_lines`): an in-process cache "
+        "key over the ledger text, compared only with keys made in the same "
+        "process and never stored; each cache holds one ledger at a time and is "
+        "cleared on a miss. NOT strictly salt-free: a later ledger text whose "
+        "64-bit hash collides with the cached one would be served the cached "
+        "split, about 2^-64 per change of text, which salt decides. Kept as "
+        "negligible, 2026-10-17; a digest of the six-megabyte text per call "
+        "would cost what the cache exists to save (CPython caches a str's hash)",
     ("scripts/mc_cl118_rejudge_ids.py", "hash(tuple(cell))"):
         "a PLANT: CL-118's gate rebuilds the old salted spawn id on purpose to "
         "prove its I1 invariant goes RED across interpreters",
