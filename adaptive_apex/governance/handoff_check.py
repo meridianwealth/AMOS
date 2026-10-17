@@ -55,6 +55,7 @@ read from the live estate. DETERMINISM: no clock. The date is threaded in.
 from __future__ import annotations
 
 import importlib.util
+import os
 import re
 import subprocess
 import sys
@@ -145,12 +146,65 @@ def files_at_head(paths: Sequence[str], repo: Path = REPO) -> Tuple[bool, List[s
     return not differ, differ
 
 
-def run_pytest(tests: Sequence[str], repo: Path = REPO) -> Tuple[bool, str]:
-    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+#: A selected test file that carries ANOTHER session's uncommitted lines is
+#: run at its HEAD version, written beside the tests under this prefix. Pytest's
+#: default collection (test_*.py) never matches it, so no other session's run
+#: can pick it up; it is removed after the run (addendum 1, prod-07's F10 close).
+HEAD_COPY_PREFIX = "_handoff_head__"
+
+
+def run_pytest(tests: Sequence[str], repo: Path = REPO,
+               rename: Optional[Dict[str, str]] = None) -> Tuple[bool, str, List[str]]:
+    """(passed, the summary line, the FAILED/ERROR node ids). `rename` maps a
+    HEAD-copy path back to the file it stands for, so a node id names the real
+    test."""
+    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider",
                         *tests], cwd=str(repo), capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
-    tail = (r.stdout.strip().splitlines() or [""])[-1]
-    return r.returncode == 0, tail
+    lines = r.stdout.strip().splitlines()
+    tail = (lines or [""])[-1]
+    failed = []
+    for line in lines:
+        m = re.match(r"^(FAILED|ERROR) (\S+)", line)
+        if m:
+            nid = m.group(2)
+            for tmp, real in (rename or {}).items():
+                nid = nid.replace(tmp, real)
+            failed.append(nid)
+    return r.returncode == 0, tail, failed
+
+
+def open_fault_rows(vault: Optional[Path] = None) -> Dict[str, str]:
+    """CL id -> the row's text, for every fault-log row with NO disposition."""
+    from adaptive_apex.governance.id_registry import (CL_DISPOSITION, FAULT_LOG_HEADER,
+                                                      _cells)
+    from adaptive_apex.governance import fault_intake as FI
+    v = vault or Path(os.environ.get("AMOS_VAULT") or os.path.expanduser("~/Documents/AMOS-vault"))
+    text = (v / FI.VAULT_LOG_REL).read_text(encoding="utf-8")
+    out: Dict[str, str] = {}
+    for line in text.splitlines():
+        if not line.startswith("| **CL-"):
+            continue
+        c = [x.strip() for x in _cells(line)]
+        cid = c[0].strip("*")
+        if len(c) == len(FAULT_LOG_HEADER) and cid.replace("CL-", "") not in CL_DISPOSITION:
+            out[cid] = line
+    return out
+
+
+def owned_elsewhere(failed: Iterable[str], own_rows: Iterable[str],
+                    open_rows_text: Dict[str, str]) -> Dict[str, str]:
+    """R-F91-7 (PROVISIONAL): node id -> the OTHER cluster's OPEN row naming it
+    VERBATIM. A file name alone owns nothing; this cluster's own rows never
+    excuse its own reds."""
+    own = {f"CL-{str(r).replace('CL-', '')}" for r in own_rows}
+    out = {}
+    for nid in failed:
+        for cid, text in open_rows_text.items():
+            if cid not in own and nid in text:
+                out[nid] = cid
+                break
+    return out
 
 
 # ------------------------------------------------------------- selection
@@ -309,6 +363,54 @@ def _files_line_tests(block: Optional[Tuple[int, str, str]]) -> List[str]:
     return sorted(set(_TESTREF.findall(m.group(1)))) if m else []
 
 
+def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_rows_f
+                 ) -> Tuple[bool, str]:
+    exists = exists_f or (lambda t: (repo / t).exists())
+    missing = [t for t in sel if not exists(t)]
+    if missing:
+        return False, (f"declared test file(s) that do not exist: {missing[:4]} - a wrong "
+                       f"name is named, never read as 'no tests ran'")
+    same, differ = (at_head_f or (lambda fs: files_at_head(fs, repo)))(list(files))
+    if not same:
+        return False, f"not a reading at HEAD: cluster file(s) {differ[:4]} differ from HEAD"
+    _same, test_differ = (at_head_f or (lambda fs: files_at_head(fs, repo)))(list(sel))
+    run, rename, made = list(sel), {}, []
+    try:
+        if test_differ and tests_f is None:
+            for tf in test_differ:
+                blob = git("show", f"HEAD:{tf}", repo=repo)
+                if blob.returncode != 0:
+                    return False, f"{tf} is not at HEAD at all (untracked or new)"
+                tmp = Path(tf).parent / (HEAD_COPY_PREFIX + Path(tf).name)
+                (repo / tmp).write_text(blob.stdout, encoding="utf-8")
+                made.append(repo / tmp)
+                rename[tmp.as_posix()] = tf
+                run[run.index(tf)] = tmp.as_posix()
+        res = (tests_f or (lambda ts: run_pytest(ts, repo, rename)))(run)
+    finally:
+        for m in made:
+            try:
+                m.unlink()
+            except OSError:
+                pass
+    ok, tail = res[0], res[1]
+    failed = list(res[2]) if len(res) > 2 else []
+    note = (f"; read at HEAD's version: {test_differ[:3]}" if test_differ else "")
+    if ok:
+        return True, f"{len(sel)} file(s): {tail}{note}"
+    if not failed:
+        return False, f"{len(sel)} file(s): {tail}{note}"
+    owners = owned_elsewhere(failed, list(getattr(c, "rows", ())) + a.all_rows,
+                             (open_rows_f or open_fault_rows)())
+    unowned = [f for f in failed if f not in owners]
+    if unowned:
+        return False, (f"{len(unowned)} failing test(s) of this cluster's selection: "
+                       f"{unowned[:3]}{note}")
+    return True, (f"{len(sel)} file(s) pass but for {len(owners)} red(s) another OPEN fault "
+                  f"owns (R-F91-7, provisional): "
+                  + "; ".join(f"{n} -> {o}" for n, o in list(owners.items())[:4]) + note)
+
+
 # ------------------------------------------------------------------ verify
 def verify(cluster: str, *, root=None, repo: Path = REPO,
            state=None, clusters: Optional[Dict[str, object]] = None,
@@ -317,7 +419,7 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
            known_cl: Optional[Callable[[str], bool]] = None,
            is_commit_f=None, is_ancestor_f=None,
            at_head_f=None, tests_f=None, select_f=None, head: Optional[str] = None,
-           run_tests: bool = True) -> dict:
+           run_tests: bool = True, exists_f=None, open_rows_f=None) -> dict:
     """The six checks for `cluster`'s CURRENT assignment. Returns
     {passed, missing, checks: {X: (ok, detail)}, session, head, tests}."""
     state = state if state is not None else AS.load(root)
@@ -367,12 +469,9 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     elif not run_tests:
         checks["T"] = (False, f"{len(sel)} test file(s) selected, NOT RUN")
     else:
-        same, differ = (at_head_f or (lambda fs: files_at_head(fs, repo)))(files + sel)
-        if not same:
-            checks["T"] = (False, f"not a reading at HEAD: {differ[:4]} differ from HEAD")
-        else:
-            ok, tail = (tests_f or (lambda ts: run_pytest(ts, repo)))(sel)
-            checks["T"] = (ok, f"{len(sel)} file(s): {tail}")
+        checks["T"] = _check_tests(files, sel, c, a, repo=repo, at_head_f=at_head_f,
+                                   tests_f=tests_f, exists_f=exists_f,
+                                   open_rows_f=open_rows_f)
     out["checks"] = {k: checks[k] for k in CHECKS}
     out["missing"] = [f"{k}: {checks[k][1]}" for k in CHECKS if not checks[k][0]]
     out["passed"] = not out["missing"]

@@ -86429,6 +86429,27 @@ LEFTOVERS:
 RULINGS: none asked in this note; R-F91-1..6 unchanged, IN FORCE AWAITING PRESENTATION.
 FILES: `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `tools/fold_pending/F91_apply_fold.py`, `tools/fold_pending/F91_apply_fixed_315.py`, `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the door's CL-315 lines), `MILESTONE_LEDGER.md` (this note); vault `05-build/open-items.md` (row L72; the CL-305 and CL-315 cells; the CL-315 row).
 
+*Dated note 2026-10-17, same session (prod-18), under addendum 785: the verifier's test check, fixed in use; one new provisional.*
+
+Pre-registration addendum 1 (`artifacts/mc_f91_session_accountability/preregistration_addendum1.md`, SHA-1 4a7a9e61) was written before the code it covers.
+
+**Two defects fixed:**
+- A declared test file that does not exist now FAILS T and is NAMED. It used to turn the run into "no tests ran" (found by amos-assistant on F21's receipt).
+- A selected TEST file that carries another session's uncommitted lines is run at its HEAD version, from a temporary copy that default collection never matches and that is removed afterwards. A CLUSTER file off HEAD still fails (found by prod-07 on F10's close). Before this, the closer could not fix the failure.
+
+**One new provisional, R-F91-7.** A failing test is excused only when its exact node id is named in another cluster's OPEN fault row, and each exclusion is named in the verdict.
+
+Five plants with their twins pass: 23 tests. Q2 runs on a real git repository with a real pytest run.
+
+Live reading: F21's T now isolates exactly one red (R-COV-18), the one amos-assistant raised, and does not excuse it, because CL-239's row does not name its node id.
+
+LEFTOVERS:
+- RULING CL-314 — unchanged
+- LIMIT — R-F91-7 is a provisional for Hussain: IN FORCE, AWAITING PRESENTATION
+
+RULINGS: none asked in this note; R-F91-7 self-resolved, break-tested, PROVISIONAL.
+FILES: `adaptive_apex/governance/handoff_check.py`, `tests/test_f91_session_accountability.py`, `scripts/mc_f91_session_accountability.py`, `research/R-F91-session-accountability.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum1.md`, `artifacts/mc_f91_session_accountability/prereg_addendum1_sha1.txt`, `MILESTONE_LEDGER.md` (this note).
+
 ## Addendum 786 — F22 `HARNESS-HYGIENE` reopened on CL-244 (addendum 783): the RELEASE MODEL's first landing act (session prod-c5) — **steps 1 and 2 of addendum 717 built and measured: the per-loop path inventory RUN on a hermetic release of HEAD (eleven loops, no write into the frozen copy, two readers found and fixed), the release export (`git archive` of one commit, byte-exact against the commit's tree, `data/` and `artifacts/` by junction, a version stamp), the live-root setting the CL-167 guard, `.env`, the ledger, the charter sibling and the code hash now read, and the manager's release mode and stand-down; the gate GREEN with six plants RED. Cutover NOT done: the loops still run from the tree under the interim, by design, until Hussain has the before/after** (2026-10-17)
 
 **The assignment** (Hussain via amos-assistant, 2026-10-17, first line verbatim: *"BUILD ASSIGNMENT from Hussain via amos-assistant — CL-244 REOPENED for the FULL fix: the RELEASE MODEL. Ledger addendum 783 (committed, 7882a5a) is the brief; addendum 717 is the ruling it builds"*). Assignment record `F22-HARNESS-HYGIENE#1` (addendum 773). First act: CL-244's Status cell REOPENED in the vault register (vault a1b204e, `tools/fold_pending/F22_cl244_reopen.py`, every other line byte-identical, `register_shape` SOUND); R-CL244-1's deploy gate stands as the interim. Built by `FIX_DRILL.md`; research note `research/R-CL244-release-model.md` is the record (§0 pre-registration written first, the route, station 1, the inventory, differential and gap, classification, pre-mortem, graded sources with two against, the provisionals, the limits).

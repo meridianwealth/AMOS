@@ -114,6 +114,26 @@ under addendum 718 as IN FORCE, AWAITING PRESENTATION:
 - **R-F91-6** The P1 alert reads the nightly's record and is silent while the
   question is in shadow. The reopen is the ruled act and runs in shadow too.
 
+- **R-F91-7** (pre-registration addendum 1, SHA-1 4a7a9e61, written before its
+  code): a failing test is EXCLUDED from T only when its exact pytest node id
+  appears verbatim in an OPEN fault row of another cluster. Every exclusion is
+  named. A red that no row names, one named by a folded row, one named by this
+  cluster's own row, or a file name alone still fails.
+  - Plants Q3, Q3b and Q3c, with twins.
+  - First live reading: F21's T isolates exactly one red,
+    `test_ruling_register_conformance.py::test_a_pending_ruling_that_is_already_recorded_is_a_failure`
+    (R-COV-18). It is NOT excused, because CL-239's row describes the defect
+    without the node id. Under R-F91-7, F21 closes once that row names it.
+  - PROVISIONAL, for Hussain.
+- **Two defects found in use and fixed (addendum 1):**
+  - A declared test file that does not exist now FAILS T and is NAMED, never
+    read as 'no tests ran'. Found by amos-assistant on F21's receipt; plant Q1.
+  - A selected TEST file carrying another session's uncommitted lines is run
+    at its HEAD version, from a temporary copy that default collection never
+    matches and that is removed afterwards. A CLUSTER file off HEAD still
+    fails. Found by prod-07 on F10's close; plant Q2, on a real git repository
+    and a real pytest run.
+
 ## §6 Known gaps
 
 - Forward-only: the ledger starts with the backfill (F10 to prod-07, F91 to

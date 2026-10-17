@@ -29,7 +29,8 @@ def _verify(root, *, live=(), report=True, tests_ok=True, leftovers="- CL-901: F
                      ledger=led, handoff_rows=AS.handoffs(root), known_cl=lambda i: i == "CL-901",
                      is_commit_f=lambda t: t == "a1b2c3d", is_ancestor_f=lambda t: True,
                      at_head_f=lambda fs: (True, []), tests_f=lambda ts: (tests_ok, "x"),
-                     select_f=lambda f, extra=(): ["tests/test_x.py"], head="h")
+                     select_f=lambda f, extra=(): ["tests/test_x.py"], head="h",
+                     exists_f=lambda t: True)
 
 
 def test_a_cluster_is_owned_by_one_session_at_a_time(tmp_path):
@@ -78,7 +79,8 @@ def test_a_cluster_file_off_head_fails_the_tests_check(tmp_path):
                   handoff_rows=AS.handoffs(tmp_path), known_cl=lambda i: True,
                   is_commit_f=lambda t: False, is_ancestor_f=lambda t: True,
                   at_head_f=lambda fs: (False, ["adaptive_apex/x.py"]),
-                  tests_f=lambda ts: (True, "x"), select_f=lambda f, extra=(): ["tests/t.py"])
+                  tests_f=lambda ts: (True, "x"), select_f=lambda f, extra=(): ["tests/t.py"],
+                  exists_f=lambda t: True)
     assert "not a reading at HEAD" in v["checks"]["T"][1]
 
 
@@ -203,3 +205,77 @@ def test_an_evidence_token_is_not_a_cited_code_commit():
     assert ok, why
     twin = (777, "", "## Addendum 777 — F47 (2026-10-17)\nin 6fd7154 and 7f6b45f3984b.\n")
     assert not HC.check_addendum(twin, is_commit_f=lambda t: True, is_ancestor_f=anc)[0]
+
+
+# ---- pre-registration addendum 1 (sha1 4a7a9e61): plants Q1-Q3c -----------
+
+def _t_verify(root, **kw):
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=root)
+    base = dict(state=AS.load(root), clusters=_cluster(), open_rows=set(), ledger="",
+                handoff_rows=[], known_cl=lambda i: True, is_commit_f=lambda t: False,
+                is_ancestor_f=lambda t: True, at_head_f=lambda fs: (True, []),
+                select_f=lambda f, extra=(): ["tests/test_x.py"], exists_f=lambda t: True,
+                open_rows_f=lambda: {})
+    base.update(kw)
+    return HC.verify(KEY, **base)["checks"]["T"]
+
+
+def test_q1_a_declared_test_that_does_not_exist_is_named(tmp_path):
+    ok, why = _t_verify(tmp_path, exists_f=lambda t: False, tests_f=lambda ts: (True, "x"))
+    assert not ok and "tests/test_x.py" in why and "no tests ran" not in why.split(" - ")[0]
+    assert _t_verify(tmp_path / "twin", tests_f=lambda ts: (True, "x"))[0]
+
+
+def test_q3_a_red_another_open_fault_owns_is_excluded_and_named(tmp_path):
+    nid = "tests/test_x.py::test_red"
+    red = lambda ts: (False, "1 failed", [nid])
+    ok, why = _t_verify(tmp_path, tests_f=red,
+                        open_rows_f=lambda: {"CL-239": f"| **CL-239** | ... `{nid}` ... |"})
+    assert ok and "CL-239" in why and nid in why
+    # twin: the owning row is FOLDED (absent from the open rows) -> still red
+    assert not _t_verify(tmp_path / "t", tests_f=red, open_rows_f=lambda: {})[0]
+
+
+def test_q3b_this_clusters_own_row_never_excuses_its_red(tmp_path):
+    nid = "tests/test_x.py::test_red"
+    ok, _ = _t_verify(tmp_path, tests_f=lambda ts: (False, "1 failed", [nid]),
+                      open_rows_f=lambda: {"CL-901": f"| **CL-901** | {nid} |"})
+    assert not ok
+
+
+def test_q3c_a_file_name_alone_owns_nothing(tmp_path):
+    ok, _ = _t_verify(tmp_path, tests_f=lambda ts: (False, "1 failed", ["tests/test_x.py::test_red"]),
+                      open_rows_f=lambda: {"CL-239": "| **CL-239** | tests/test_x.py is red |"})
+    assert not ok
+
+
+def test_q2_a_test_file_off_head_is_read_at_heads_version(tmp_path):
+    """Real git, a real pytest run: the working copy of the selected test fails
+    (another session's uncommitted line), HEAD's version passes -> T reads HEAD.
+    Twin: a CLUSTER file off HEAD still fails T."""
+    import subprocess as sp
+    repo = tmp_path / "repo"
+    (repo / "tests").mkdir(parents=True)
+    (repo / "pkg.py").write_text("X = 1\n", encoding="utf-8")
+    (repo / "tests" / "test_q.py").write_text("def test_ok():\n    assert True\n", encoding="utf-8")
+    for cmd in (["init", "-q"], ["add", "-A"],
+                ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x"]):
+        sp.run(["git", *cmd], cwd=repo, check=True)
+    (repo / "tests" / "test_q.py").write_text("def test_ok():\n    assert False\n", encoding="utf-8")
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path / "led")
+    clusters = {KEY: SimpleNamespace(key=KEY, rows=("901",), files=("pkg.py",))}
+    v = HC.verify(KEY, state=AS.load(tmp_path / "led"), clusters=clusters, open_rows=set(),
+                  ledger="", handoff_rows=[], known_cl=lambda i: True,
+                  is_commit_f=lambda t: False, is_ancestor_f=lambda t: True,
+                  select_f=lambda f, extra=(): ["tests/test_q.py"], repo=repo,
+                  open_rows_f=lambda: {})
+    ok, why = v["checks"]["T"]
+    assert ok and "read at HEAD's version" in why, why
+    assert not list((repo / "tests").glob(HC.HEAD_COPY_PREFIX + "*"))      # cleaned up
+    (repo / "pkg.py").write_text("X = 2\n", encoding="utf-8")                # twin
+    v = HC.verify(KEY, state=AS.load(tmp_path / "led"), clusters=clusters, open_rows=set(),
+                  ledger="", handoff_rows=[], known_cl=lambda i: True,
+                  is_commit_f=lambda t: False, is_ancestor_f=lambda t: True,
+                  select_f=lambda f, extra=(): ["tests/test_q.py"], repo=repo,
+                  open_rows_f=lambda: {})
+    assert not v["checks"]["T"][0] and "cluster file" in v["checks"]["T"][1]

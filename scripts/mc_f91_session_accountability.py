@@ -69,7 +69,8 @@ def world(root: Path, *, rows=("901",), open_rows=(), report=True, cite=GOOD,
                 handoff_rows=AS.handoffs(root), known_cl=lambda i: i in ("CL-901", "CL-902"),
                 is_commit_f=lambda t: t in (GOOD, OTHER), is_ancestor_f=lambda t: t == GOOD,
                 at_head_f=lambda fs: (True, []), tests_f=lambda ts: (tests_pass, "planted"),
-                select_f=lambda files, extra=(): ["tests/test_planted.py"], head="planted")
+                select_f=lambda files, extra=(): ["tests/test_planted.py"], head="planted",
+                exists_f=lambda t: True, open_rows_f=lambda: {})
 
 
 def run_verify(w: dict) -> dict:
