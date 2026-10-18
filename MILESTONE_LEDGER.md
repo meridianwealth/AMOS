@@ -86576,3 +86576,5 @@ LEFTOVERS: none.
 
 RULINGS: R-CL244-10 RULED by Hussain, option (a), "go now"; R-CL244-9 OPEN, awaiting his answer after the one-line explanation; none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+*Dated note, 2026-10-18 (amos-assistant):* **R-CL244-9 RULED by Hussain.** After the one-line answer above his words, verbatim: "okay that is approved as well". Read as option (b), the recommendation: arm the weekly probe once the loops run from the adopted release. Relayed to prod-c5 in the same turn: after the adopt lands, write the arm file (armed true, by Hussain, on 2026-10-18, max_gbp 10, release_prefix r) so the live GBP 10 round trip is sent only from a release and never from the working tree; the first live cycle reads the second unattributed fill pair noted in research note section 7. Both of addendum 790 RULINGS lines are now RULED; nothing in F22 waits on him.

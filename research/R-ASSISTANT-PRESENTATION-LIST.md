@@ -205,3 +205,5 @@ Received 2026-10-17: prod-c5 CL-244 first act (addendum 786, 3ced892; vault a1b2
 Received 2026-10-17: prod-c5 F22/CL-244 HAND-OFF (addenda 786-790; release r20261017-556c49d VERIFIED). Raised: R-CL244-10 GO cutover (rec a), R-CL244-9 arm probe (rec b after cutover). Provisionals R-CL244-2..8. Receipt recorded.
 
 *2026-10-18 (amos-assistant):* R-CL244-10 RULED by Hussain, "go now" (addendum 791); GO relayed to prod-c5 for the adopt and the task re-point. R-CL244-9 OPEN: he asked what the GBP 10 probe is for; answered in one line, awaiting his word; the arm file is written by no one until then.
+
+*2026-10-18 (amos-assistant):* R-CL244-9 RULED by Hussain, "okay that is approved as well" (note under addendum 791): arm after the adopt, release_prefix r; relayed to prod-c5.
