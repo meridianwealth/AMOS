@@ -188,3 +188,20 @@ Confirmed 2026-10-17: CL-48 links 2 and 4 ("confirm", addendum 780). Link 3 pend
 Received 2026-10-17: prod-e0 F47 (addendum 777; 6fd7154 before/after, bd1f25b switch) — DONE 3/3, L33 DONE. No provisionals. Raised: CL-308 (F03, MXNZAR 1000x vendor unit step; g4 weights S-BG-7900 on it; rec (a) exclude seamed member from the held book, untested). T2: 9 of 15 rows moved; g4 LOO <= 0.0044.
 
 Received 2026-10-17: prod-49 F21 (addendum 776; 12fb66c..126cf27) — DONE 12/12 + CL-309 FIXED; L11 closed. No rulings. Provisionals R-F21-2..6 (commit route: dry-run pin, worktree merge-back, mtime revert signal, delta census, 535 grandfather).
+
+Ruled 2026-10-17: CL-244 REOPENED for the full fix (release model, 717) — "reopen 244 and get the full fix" (addendum 783, 7882a5a). Assignment: F22/CL-244 -> prod-c5. F21 DONE 13/13 (prod-49). F35/CL-307: record_ruling built (22618f2), first live run awaits Hussain permission.
+Logged 2026-10-17: CL-313 (F35, K09) — a RULINGS line naming a build with no row id (717 was this shape; now carried by CL-244 reopen) and dated-note rulings invisible to the reader.
+
+Received 2026-10-17: prod-07 F10 CL-306 (addendum 778) + CL-311 (addendum 784, c282fa9): kappa_collector now a daemon loop (daily 30-min public collection), figure dated AS OF run day. F10: 16 rows, all folded — DONE. No rulings, no provisionals.
+
+Received 2026-10-17: prod-18 F91 (addendum 785; 47a3007, 78d090e, d021d01; vault d1c5326) — BUILT; CL-305 fold waits on bookkeeping units; CL-314 raised (ruled event + nightly orphan condition; rec (a) add now, untested); provisionals R-F91-1..6 (N=3 run days from git p90 68.2h; progress definition; test selection; WAITING_ON_RULING; ledger git-ignored; P1 silent in shadow). CLAUDE.md pointer waits in prod-18 window.
+
+Received 2026-10-17: prod-2f F05 (addendum 781) — DONE 6/6; CL-310 ruled+built same day; CL-312 logged (F20, wired-reach reads prose as a call). Receipt recorded.
+
+Received 2026-10-17: prod-18 F91 fold landed (436a695, edf85ae; CL-305 FOLDED, CL-315 FIXED); receipt recorded. F91 waits on CL-314 (Hussain).
+
+Received 2026-10-17: prod-c5 CL-244 first act (addendum 786, 3ced892; vault a1b204e REOPENED). Provisionals R-CL244-2..7 (junctions for data/ and artifacts/ whole; releases/<r-date-sha> + current junction; live root = RELEASE.json via live_root.py; two universe files move under data/; manager release rule + stand-down; suite-inside-release gate). MEASURED: all 11 loops ran a pass from a hermetic release of HEAD, none wrote into it; two readers fixed. Cutover NOT done — waits on Hussain after before/after. Suite 9,468/9,451/9/8.
+
+Received 2026-10-17: prod-c5 F22/CL-244 HAND-OFF (addenda 786-790; release r20261017-556c49d VERIFIED). Raised: R-CL244-10 GO cutover (rec a), R-CL244-9 arm probe (rec b after cutover). Provisionals R-CL244-2..8. Receipt recorded.
+
+*2026-10-18 (amos-assistant):* R-CL244-10 RULED by Hussain, "go now" (addendum 791); GO relayed to prod-c5 for the adopt and the task re-point. R-CL244-9 OPEN: he asked what the GBP 10 probe is for; answered in one line, awaiting his word; the arm file is written by no one until then.
