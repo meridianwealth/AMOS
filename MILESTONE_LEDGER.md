@@ -86468,6 +86468,33 @@ LEFTOVERS:
 RULINGS: none asked in this note; R-F91-7 self-resolved, break-tested, PROVISIONAL.
 FILES: `adaptive_apex/governance/handoff_check.py`, `tests/test_f91_session_accountability.py`, `scripts/mc_f91_session_accountability.py`, `research/R-F91-session-accountability.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum1.md`, `artifacts/mc_f91_session_accountability/prereg_addendum1_sha1.txt`, `MILESTONE_LEDGER.md` (this note).
 
+*Dated note 2026-10-19, same session (prod-18), under addendum 785: CL-325 fixed, and three follow-ups found by closes.*
+
+**CL-325 (logged by prod-2f): T read the module under test from the live tree.** Fixed in dd743f3, pre-registration addendum 4 (SHA-1 5cb1864e). Each red is re-run at HEAD. A red that turns green there is named "red only in the live tree" and is not counted against the cluster. Plants Q4 and its twin run on a real git repository.
+
+**Follow-ups, landed in 650adf9.** Each was pre-registered before its code, under `artifacts/mc_f91_session_accountability/`.
+- **Addendum 5 (d7adf13f), asked by amos-assistant after F86's close.** A cluster file that differs from HEAD only in units ANOTHER session holds is read at HEAD and NAMED "held by ...". These still FAIL: a unit the closer holds or waits on; a unit nobody holds; the import block; a file that is not Python or does not parse. Plants: Q5, its twin, Q5b-Q5d.
+- **Addendum 6 (7e332144).** The HEAD worktree is built the way a release is (CL-244). Everything except `data/` and `artifacts/` is checked out from HEAD; those two are junctioned onto the live tree. Junctions are removed first, and the worktree is never force-removed while one remains.
+  - Plant Q6 has a safety leg.
+  - Live F86 reading: test_f55's live-store red is cleared. No worktree or temp folder is left, and `data/` keeps its entry count.
+  - F86's remaining reds are the register ratchet pair and the schema test's one-line check. All three read the live vault.
+- **Addenda 7 (3262e1d4) and 8 (c52885be), asked by amos-assistant after prod-07's close-only run of F21.**
+  - **What was wrong:** the verifier read A, L and H against the CURRENT holder and its hand date. On F21 that picked addendum 610 and demanded a report from prod-07.
+  - **The new option:** `tools/assignments.py hand --close-only` marks a hand whose only job is to close a finished build. The row carries the builder: the newest earlier holder whose five-section report is on record.
+  - **What addendum 8 corrected:** addendum 7 took "the previous hand" as the builder, and the live twin refuted that.
+  - **How a close-only hand is verified:** H is read from the builder's report. A and L are read from the highest addendum that report names whose HEADING names the cluster. A later addendum headed by the cluster restores the strict rule. A normal hand is unchanged.
+  - **Plants:** Q7, its twin, Q7b-Q7g.
+  - **Live twin, on a replayed copy of the live assignments ledger:** F21 read close-only gives A addendum 776, L PASS, and H the builder's report of 2026-10-17. Read strictly it gives A 610, L FAIL, H FAIL. Neither live ledger's md5 changed.
+
+**Tests.** `tests/test_f91_session_accountability.py` went from 34 to 48 collected; all 48 pass in a clean worktree of 650adf9. Census and assignment tests in the build worktree: 222 passed, 2 failed. The 2 are the register ratchet pair, red at HEAD alone.
+
+LEFTOVERS:
+- LIMIT — under the strict rule an undated addendum heading is still read as in range. That is how 610 was picked. Dating it from its neighbours would drop new undated addenda. Stated in addendum 7.
+- LIMIT — the register ratchet tests compare the code's dispositions with the LIVE vault, so they read red at HEAD whenever a peer holds uncommitted dispositions, and no repo worktree can pin the vault. This is raised to amos-assistant to log through the door, with the owner theirs to name; it is not fixed here.
+
+RULINGS: none asked in this note. The close-only hand adds a kind of hand: it is sent to amos-assistant as solved, IN FORCE AWAITING PRESENTATION.
+FILES: `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/assignments.py`, `tools/assignments.py`, `tests/test_f91_session_accountability.py`, `artifacts/mc_f91_session_accountability/preregistration_addendum4.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum5.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum6.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum7.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum8.md`
+
 ## Addendum 786 — F22 `HARNESS-HYGIENE` reopened on CL-244 (addendum 783): the RELEASE MODEL's first landing act (session prod-c5) — **steps 1 and 2 of addendum 717 built and measured: the per-loop path inventory RUN on a hermetic release of HEAD (eleven loops, no write into the frozen copy, two readers found and fixed), the release export (`git archive` of one commit, byte-exact against the commit's tree, `data/` and `artifacts/` by junction, a version stamp), the live-root setting the CL-167 guard, `.env`, the ledger, the charter sibling and the code hash now read, and the manager's release mode and stand-down; the gate GREEN with six plants RED. Cutover NOT done: the loops still run from the tree under the interim, by design, until Hussain has the before/after** (2026-10-17)
 
 **The assignment** (Hussain via amos-assistant, 2026-10-17, first line verbatim: *"BUILD ASSIGNMENT from Hussain via amos-assistant — CL-244 REOPENED for the FULL fix: the RELEASE MODEL. Ledger addendum 783 (committed, 7882a5a) is the brief; addendum 717 is the ruling it builds"*). Assignment record `F22-HARNESS-HYGIENE#1` (addendum 773). First act: CL-244's Status cell REOPENED in the vault register (vault a1b204e, `tools/fold_pending/F22_cl244_reopen.py`, every other line byte-identical, `register_shape` SOUND); R-CL244-1's deploy gate stands as the interim. Built by `FIX_DRILL.md`; research note `research/R-CL244-release-model.md` is the record (§0 pre-registration written first, the route, station 1, the inventory, differential and gap, classification, pre-mortem, graded sources with two against, the provisionals, the limits).
