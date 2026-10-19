@@ -186,7 +186,7 @@ def measure(seed, paths, *, continuous=False, same_bar=False, no_stop=False):
     names, Xt, w, book, worst = book_rows(seed)
     out = {}
     for kind in ("NORMAL", "STRESSED", "CRISIS", "SHOCK"):
-        rng = np.random.default_rng(seed + hash(kind) % 1000 if False else seed * 13 + len(kind))
+        rng = np.random.default_rng(seed * 13 + len(kind))
         sd_day = float(book.std(ddof=1)) * (2.0 if kind == "STRESSED" else 1.0)
         rec = {T: {"crossed": 0, "seen": 0, "recovered": 0, "later_worse": 0,
                    "lags": [], "overshoot": []} for T in LINES}

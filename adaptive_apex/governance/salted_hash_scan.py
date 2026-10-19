@@ -56,6 +56,12 @@ ALLOWED: Dict[Tuple[str, str], str] = {
         "split, about 2^-64 per change of text, which salt decides. Kept as "
         "negligible, 2026-10-17; a digest of the six-megabyte text per call "
         "would cost what the cache exists to save (CPython caches a str's hash)",
+    ("scripts/mc_cl242_sitting_reach.py", "hash(text)"):
+        "both sites in `run_l3`: an in-process cache key over the ledger text "
+        "the gate read once, compared only with a key made in the same process "
+        "and never written to the gate's record; a miss clears the cache. The "
+        "same residue as rulings.py's entry above, about 2^-64 per change of "
+        "text, which salt decides. Kept as negligible, 2026-10-19 (CL-239)",
     ("scripts/mc_cl118_rejudge_ids.py", "hash(tuple(cell))"):
         "a PLANT: CL-118's gate rebuilds the old salted spawn id on purpose to "
         "prove its I1 invariant goes RED across interpreters",
