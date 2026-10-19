@@ -988,6 +988,10 @@ CL_DISPOSITION: dict = {
     # F74 — R-F74-2, RULED by Hussain (addendum 808): P3.1 names CL-191 and
     # CL-305 is reclassed K17 -> K09; the K17 pin follows the CL-97 precedent.
     "318": FOLDED_DONE,
+    # F74 — R-F74-4, RULED by Hussain (addendum 815): the cost-block loader
+    # reconciles what it publishes against what it was given; a clash drop is
+    # declared, a partial load is reported (1e09f73).
+    "317": FOLDED_DONE,
     # F74 — R-F74-3, RULED by Hussain (addendum 809): the availability reader
     # reads both writers' spellings, a plan refusal reads ENTITLEMENT, G01
     # re-affirmed on the 30-transient floor with a first-429 tripwire.
