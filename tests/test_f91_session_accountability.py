@@ -414,3 +414,180 @@ def test_q4_a_red_only_a_peers_uncommitted_module_causes_is_not_this_clusters(tm
 def test_q4_twin_a_red_at_head_stays_red(tmp_path):
     _repo, (ok, why) = _q4_repo(tmp_path, red_at_head=True)
     assert not ok and "tests/test_q.py::test_ok" in why, why
+
+
+
+# ---- pre-registration addendum 5 (sha1 d7adf13f): plants Q5-Q5d ------------
+def _q5_claims(*, holder="s2", closer_holds=False, closer_waits=False, unit="module::X"):
+    from adaptive_apex.governance import fold_claims as FC
+    rows = []
+    if holder:
+        rows.append({"verb": "claim", "session": holder, "cluster": "F98", "units": [f"pkg.py::{unit}"]})
+    if closer_holds:
+        rows.append({"verb": "claim", "session": "s1", "cluster": KEY, "units": [f"pkg.py::{unit}"]})
+    if closer_waits:
+        rows.append({"verb": "wait", "session": "s1", "cluster": KEY, "units": [f"pkg.py::{unit}"],
+                     "holders": [[holder, "F98"]]})
+    return FC.fold(rows)
+
+
+def _q5(tmp_path, claims, *, head_ok=True, head_red=()):
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path / "led")
+    runs = []
+    v = HC.verify(KEY, state=AS.load(tmp_path / "led"),
+                  clusters={KEY: SimpleNamespace(key=KEY, rows=("901",), files=("pkg.py",))},
+                  open_rows=set(), ledger="", handoff_rows=[], known_cl=lambda i: True,
+                  is_commit_f=lambda t: False, is_ancestor_f=lambda t: True,
+                  at_head_f=lambda fs: (False, ["pkg.py"]) if "pkg.py" in fs else (True, []),
+                  select_f=lambda f, extra=(): ["tests/test_q.py"], exists_f=lambda t: True,
+                  open_rows_f=lambda: {}, claims_f=lambda: claims,
+                  head_text_f=lambda f: "X = 1\n\ndef f():\n    return 1\n",
+                  work_text_f=lambda f: "X = 2\n\ndef f():\n    return 1\n",
+                  tests_f=lambda ts: (True, "live green", []),
+                  head_run_f=lambda ts: runs.append(ts) or (head_ok, "head", list(head_red)))
+    return v["checks"]["T"], runs
+
+
+def test_q5_a_cluster_file_only_a_peer_holds_lines_in_is_read_at_head_and_named(tmp_path):
+    (ok, why), runs = _q5(tmp_path, _q5_claims())
+    assert ok and "s2/F98" in why and "worktree of HEAD" in why and runs, why
+
+
+def test_q5_twin_the_closers_own_claimed_unit_fails(tmp_path):
+    (ok, why), runs = _q5(tmp_path, _q5_claims(closer_holds=True))
+    assert not ok and "OWN" in why and not runs, why
+
+
+def test_q5b_a_unit_nobody_holds_is_unattributed(tmp_path):
+    (ok, why), _ = _q5(tmp_path, _q5_claims(holder=None))
+    assert not ok and "UNATTRIBUTED" in why, why
+
+
+def test_q5c_the_closer_waiting_on_a_peer_held_unit_is_its_own(tmp_path):
+    (ok, why), _ = _q5(tmp_path, _q5_claims(closer_waits=True))
+    assert not ok and "OWN" in why, why
+
+
+def test_q5d_a_red_a_peers_line_hides_in_the_live_tree_is_read_at_head(tmp_path):
+    (ok, why), runs = _q5(tmp_path, _q5_claims(), head_ok=False,
+                          head_red=["tests/test_q.py::test_ok"])
+    assert not ok and "tests/test_q.py::test_ok" in why and runs, why
+
+
+
+# ---- pre-registration addendum 6 (sha1 7e332144): plant Q6 and its safety leg --
+def test_q6_the_head_worktree_reaches_the_live_store_and_leaves_it_intact(tmp_path):
+    import subprocess as sp
+    repo = tmp_path / "repo"
+    (repo / "tests").mkdir(parents=True)
+    (repo / "data").mkdir()
+    (repo / ".gitignore").write_text("data/store.txt\n", encoding="utf-8")
+    (repo / "data" / "fixture.txt").write_text("tracked\n", encoding="utf-8")
+    (repo / "tests" / "test_s.py").write_text(
+        "from pathlib import Path\n\ndef test_store():\n"
+        "    assert (Path(__file__).parents[1] / 'data' / 'store.txt').read_text() == 'live'\n",
+        encoding="utf-8")
+    for cmd in (["init", "-q"], ["add", "-A"],
+                ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x"]):
+        sp.run(["git", *cmd], cwd=repo, check=True)
+    (repo / "data" / "store.txt").write_text("live", encoding="utf-8")   # ignored, live only
+    ok, _tail, failed = HC.run_at_head(["tests/test_s.py"], repo)
+    assert ok and not failed
+    assert (repo / "data" / "store.txt").read_text(encoding="utf-8") == "live"        # intact
+    assert (repo / "data" / "fixture.txt").read_text(encoding="utf-8") == "tracked\n"
+    wts = sp.run(["git", "worktree", "list"], cwd=repo, capture_output=True, text=True).stdout
+    assert len(wts.strip().splitlines()) == 1, wts
+
+
+
+# ---- pre-registration addendum 7 (sha1 3262e1d4): plants Q7-Q7f -------------
+def _q7_ledger(*, extra=""):
+    return (f"## Addendum 899 — something else\n\nmentions {KEY} in passing, 0a1b2c3.\n\n"
+            f"## Addendum 901 — {KEY}, the build (2026-11-01)\n\nin a1b2c3d.\n\n"
+            f"**LEFTOVERS:**\n- CL-901: FAULT\n\n"
+            f"## Addendum 902 — F98 another cluster (2026-11-03)\n\nmentions {KEY}, b2c3d4e.\n\n"
+            f"## Addendum 903 — F97 a cluster whose record s1 also names (2026-11-01)\n\nc3d4e5f.\n\n"
+            + extra)
+
+
+def _q7_report(led, session="s1", on="2026-11-01", names="addendum 901"):
+    AS.record_handoff(KEY, session, on=on, by="a", root=led,
+                      sections={s: (names if s == "landed" else "none") for s in AS.SECTIONS})
+
+
+def _q7(tmp_path, *, close_only=True, names="addendum 901", extra="", plain_rehand=False):
+    led = tmp_path / "led"
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=led)
+    _q7_report(led, names=names)
+    AS.close(KEY, by="a", on="2026-11-03", verdict={"passed": False}, root=led, why="re-hand")
+    if plain_rehand:                      # Q7g: an ordinary hand, released unreported
+        AS.hand(KEY, "s2", by="a", on="2026-11-03", rows=[], root=led)
+        AS.close(KEY, by="a", on="2026-11-03", verdict={"passed": False}, root=led, why="mark")
+    AS.hand(KEY, "s2", by="a", on="2026-11-03", rows=[], root=led, close_only=close_only)
+    recs = AS.handoffs(led)
+    v = HC.verify(KEY, state=AS.load(led), open_rows=set(),
+                  clusters={KEY: SimpleNamespace(key=KEY, rows=("901",), files=("pkg.py",))},
+                  ledger=_q7_ledger(extra=extra), handoff_rows=recs, known_cl=lambda i: True,
+                  is_commit_f=lambda t: t in ("a1b2c3d", "e5f6a7b"), is_ancestor_f=lambda t: True,
+                  select_f=lambda f, extra=(): ["tests/test_q.py"], exists_f=lambda t: True,
+                  at_head_f=lambda fs: (True, []), tests_f=lambda ts: (True, "ok", []),
+                  open_rows_f=lambda: {})
+    return v
+
+
+def test_q7_a_close_only_hand_reads_the_builders_report_and_addendum(tmp_path):
+    v = _q7(tmp_path)
+    c = v["checks"]
+    assert c["A"][0] and "addendum 901" in c["A"][1], c["A"]
+    assert c["L"][0], c["L"]
+    assert c["H"][0] and "builder" in c["H"][1], c["H"]
+    assert v["passed"], v["missing"]
+
+
+def test_q7_twin_a_normal_re_hand_keeps_the_strict_rule(tmp_path):
+    v = _q7(tmp_path, close_only=False)
+    assert not v["checks"]["H"][0] and "from s2" in v["checks"]["H"][1], v["checks"]["H"]
+
+
+def test_q7b_close_only_without_the_builders_report_is_refused(tmp_path):
+    led = tmp_path / "led"
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=[], root=led)
+    AS.close(KEY, by="a", on="2026-11-03", verdict={"passed": False}, root=led, why="x")
+    with pytest.raises(AS.AssignmentRefused, match="no earlier holder reported"):
+        AS.hand(KEY, "s2", by="a", on="2026-11-03", rows=[], root=led, close_only=True)
+
+
+def test_q7g_the_builder_is_the_holder_who_reported_not_the_previous_hand(tmp_path):
+    v = _q7(tmp_path, plain_rehand=True)
+    assert v["close_only"].startswith("built by s1"), v["close_only"]
+    assert v["passed"], v["missing"]
+
+
+def test_q7c_a_report_naming_no_addendum_headed_by_the_cluster_fails_a(tmp_path):
+    v = _q7(tmp_path, names="addendum 903 and addendum 902")
+    assert not v["checks"]["A"][0] and "names no addendum" in v["checks"]["A"][1], v["checks"]["A"]
+
+
+def test_q7d_a_later_build_addendum_restores_the_strict_rule(tmp_path):
+    v = _q7(tmp_path, extra=f"## Addendum 905 — {KEY}, built again (2026-11-04)\n\ne5f6a7b.\n\n"
+                            f"LEFTOVERS: none\n")
+    assert not v["checks"]["H"][0] and "from s2" in v["checks"]["H"][1], v["checks"]["H"]
+    assert v["checks"]["A"][0] and "addendum 905" in v["checks"]["A"][1], v["checks"]["A"]
+    assert "NOT applied" in v["close_only"]
+
+
+def test_q7e_a_close_only_hand_with_no_build_before_it_is_refused(tmp_path):
+    with pytest.raises(AS.AssignmentRefused):
+        AS.hand(KEY, "s2", by="a", on="2026-11-03", rows=[], root=tmp_path / "led", close_only=True)
+
+
+def test_q7f_the_builder_carries_through_a_second_close_only_hand(tmp_path):
+    led = tmp_path / "led"
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=[], root=led)
+    _q7_report(led)
+    AS.close(KEY, by="a", on="2026-11-02", verdict={"passed": False}, root=led, why="x")
+    AS.hand(KEY, "s2", by="a", on="2026-11-02", rows=[], root=led, close_only=True)
+    AS.close(KEY, by="a", on="2026-11-03", verdict={"passed": False}, root=led, why="x")
+    AS.hand(KEY, "s3", by="a", on="2026-11-03", rows=[], root=led, close_only=True)
+    a = AS.current(KEY, root=led)
+    assert (a.close_only, a.built_by, a.built_on) == (True, "s1", "2026-11-01")

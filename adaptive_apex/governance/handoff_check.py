@@ -180,28 +180,126 @@ def run_pytest(tests: Sequence[str], repo: Path = REPO,
 FAULT_LOG_REL = os.path.join("05-build", "open-items.md")
 
 
+def attribute_diff(path: str, head_text: str, work_text: str, claims, closer: str
+                   ) -> Tuple[str, str]:
+    """Addendum 5: whose are a CLUSTER file's lines that differ from HEAD?
+    ("PEER", holders) only when EVERY touched top-level unit is held, granted,
+    by another session and the closer neither holds NOR WAITS ON any of them;
+    ("OWN", why) when the closer does; ("UNATTRIBUTED", why) for a unit nobody
+    holds, the import block, or a file that does not parse. An unproven line is
+    never read as a peer's."""
+    from adaptive_apex.governance import fold_claims as FC
+    p = FC.norm_path(path)
+    if not p.endswith(".py"):
+        return "UNATTRIBUTED", f"{p} is not Python: its lines cannot be mapped to units"
+    try:
+        touched, _new = FC.touched_symbols(head_text, work_text)
+    except SyntaxError:
+        return "UNATTRIBUTED", f"{p} does not parse: its lines cannot be mapped to units"
+    if not touched:
+        return "PEER", "no unit touched (whitespace only)"
+    mine = set()
+    for (s, _c), h in claims.active.items():
+        if s == closer:
+            mine |= {FC.split_unit(u) for u in h.units}
+    for (s, _c), w in claims.waiting.items():
+        if s == closer:
+            mine |= {FC.split_unit(u) for u in w.get("want") or []}
+    holders = set()
+    for t in sorted(touched):
+        if (p, t) in mine or (p, None) in mine:
+            return "OWN", f"{p}::{t} is the closer's own (held or waited on)"
+        if t == FC.IMPORTS:
+            return "UNATTRIBUTED", f"{p}: the import block changed (a shared region, never claimed)"
+        by = sorted({f"{h.session}/{h.cluster}" for h, n in claims.holdings_on(p)
+                     if h.session != closer and n in (t, None)})
+        if not by:
+            return "UNATTRIBUTED", f"{p}::{t} changed and no session holds it"
+        holders.update(by)
+    return "PEER", ", ".join(sorted(holders))
+
+
+def claims_state(repo: Path = REPO):
+    from adaptive_apex.governance import fold_claims as FC
+    return FC.fold(FC.load(str(repo / FC.LEDGER_REL)))
+
+
+class HeadWorktree:
+    """Addendum 6: a throwaway worktree of HEAD that reaches the LIVE stores
+    the way a release does (CL-244): every path but `release.JUNCTIONS` is
+    checked out from HEAD, and those folders are junctions onto the live tree.
+    Cleanup removes each junction FIRST (the link only) and the worktree only
+    once no junction remains; a junction that will not go leaves the worktree
+    in place, named in `left`, and is never force-removed over."""
+
+    def __init__(self, repo: Path = REPO):
+        self.repo, self.path, self.left = Path(repo), None, None
+
+    def __enter__(self) -> Optional[Path]:
+        import tempfile
+        from adaptive_apex.governance import release as RL
+        self._td = Path(tempfile.mkdtemp(prefix="handoff_head_"))
+        wt = self._td / "wt"
+        if git("worktree", "add", "--detach", "--no-checkout", str(wt), "HEAD",
+               repo=self.repo).returncode != 0:
+            return None
+        self.path = wt
+        git("read-tree", "HEAD", repo=wt)
+        keep = [p for p in git("ls-files", repo=wt).stdout.splitlines()
+                if p.split("/", 1)[0] not in RL.JUNCTIONS]
+        # NUL-separated bytes: a text-mode pipe on Windows turns "\n" into "\r\n",
+        # and every path but the last would arrive with a stray "\r"
+        r = subprocess.run(["git", "checkout-index", "-f", "-z", "--stdin"], cwd=str(wt),
+                           input="\0".join(keep).encode("utf-8"), capture_output=True)
+        if r.returncode != 0:
+            raise RuntimeError("checkout-index failed: "
+                               + r.stderr.decode("utf-8", errors="replace")[:300])
+        for j in RL.JUNCTIONS:
+            if (self.repo / j).is_dir():
+                RL.make_junction(wt / j, self.repo / j)
+        return wt
+
+    def __exit__(self, *exc) -> None:
+        import shutil
+        from adaptive_apex.governance import release as RL
+        wt = self.path
+        if wt is not None:
+            for j in RL.JUNCTIONS:
+                link = wt / j
+                try:
+                    if RL._is_junction(link):
+                        RL.remove_junction(link)
+                except Exception:                              # noqa: BLE001
+                    pass
+            if any(RL._is_junction(wt / j) for j in RL.JUNCTIONS):
+                self.left = wt                                 # never force over a junction
+                return
+            git("worktree", "remove", "--force", str(wt), repo=self.repo)
+        git("worktree", "prune", repo=self.repo)
+        shutil.rmtree(self._td, ignore_errors=True)
+
+
+def run_at_head(tests: Sequence[str], repo: Path = REPO) -> Tuple[bool, str, List[str]]:
+    """The whole selection in a worktree of HEAD that reaches the live stores."""
+    with HeadWorktree(repo) as wt:
+        if wt is None:
+            return False, "a worktree of HEAD could not be made", []
+        return run_pytest(list(tests), wt)
+
+
 def rerun_at_head(node_ids: Sequence[str], repo: Path = REPO) -> List[str]:
-    """CL-325: the node ids that still FAIL when run in a throwaway worktree of
-    HEAD, where no other session's uncommitted line exists. The worktree is
-    removed afterwards. It carries no ignored live store, so a test that needs
-    one fails here too and stays red: the conservative direction."""
-    import shutil
-    import tempfile
+    """CL-325: the node ids that still FAIL in a worktree of HEAD, where no other
+    session's uncommitted CODE exists and the live stores are reached as a
+    release reaches them (addendum 6)."""
     if not node_ids:
         return []
-    td = Path(tempfile.mkdtemp(prefix="handoff_head_"))
-    wt = td / "wt"
-    try:
-        r = git("worktree", "add", "--detach", str(wt), "HEAD", repo=repo)
-        if r.returncode != 0:
+    with HeadWorktree(repo) as wt:
+        if wt is None:
             return list(node_ids)                   # cannot read HEAD: nothing is cleared
         _ok, _tail, failed = run_pytest(list(node_ids), wt)
         if not _ok and not failed:
             return list(node_ids)                   # a run that names nothing clears nothing
         return [n for n in node_ids if any(n == f or f == n.split("::")[0] for f in failed)]
-    finally:
-        git("worktree", "remove", "--force", str(wt), repo=repo)
-        shutil.rmtree(td, ignore_errors=True)
 
 
 def open_fault_rows(vault: Optional[Path] = None) -> Dict[str, str]:
@@ -354,6 +452,27 @@ def check_leftovers(block: str, known_cl: Callable[[str], bool]) -> Tuple[bool, 
     return (not why), ("; ".join(why) or f"{len(items)} line(s), each tagged")
 
 
+def _heads_cluster(text: str, cluster: str) -> bool:
+    num = re.match(r"(F\d+)-", cluster)
+    key_rx = re.compile(rf"(?<![A-Za-z0-9-]){re.escape(cluster)}(?![A-Za-z0-9-])")
+    head_rx = (re.compile(rf"(?<![A-Za-z0-9-]){num.group(1)}(?![0-9A-Za-z])")
+               if num else key_rx)
+    first = text.split(chr(10), 1)[0]
+    return bool(head_rx.search(first) or key_rx.search(first))
+
+
+def builder_addendum(ledger: str, cluster: str, record: Optional[dict]
+                     ) -> Optional[Tuple[int, str, str]]:
+    """Addendum 7: the highest addendum the builder's report names whose
+    HEADING names the cluster - never a body mention, never a date window."""
+    if not record:
+        return None
+    named = {int(n) for n in re.findall(r"[Aa]ddendum (\d+)",
+                                        " ".join(str(v) for v in (record.get("sections") or {}).values()))}
+    hits = [b for b in addendum_blocks(ledger) if b[0] in named and _heads_cluster(b[2], cluster)]
+    return max(hits, key=lambda b: b[0]) if hits else None
+
+
 def check_addendum(block: Optional[Tuple[int, str, str]], *, is_commit_f, is_ancestor_f
                    ) -> Tuple[bool, str]:
     if block is None:
@@ -393,15 +512,51 @@ def _files_line_tests(block: Optional[Tuple[int, str, str]]) -> List[str]:
 
 
 def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_rows_f,
-                 head_rerun_f=None) -> Tuple[bool, str]:
+                 head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
+                 head_run_f=None) -> Tuple[bool, str]:
     exists = exists_f or (lambda t: (repo / t).exists())
     missing = [t for t in sel if not exists(t)]
     if missing:
         return False, (f"declared test file(s) that do not exist: {missing[:4]} - a wrong "
                        f"name is named, never read as 'no tests ran'")
     same, differ = (at_head_f or (lambda fs: files_at_head(fs, repo)))(list(files))
+    peer_files = {}
     if not same:
-        return False, f"not a reading at HEAD: cluster file(s) {differ[:4]} differ from HEAD"
+        # addendum 5: a cluster file another session's HELD lines alone make
+        # differ is read at HEAD and named; the closer's own, or unproven, fail
+        claims = (claims_f or (lambda: claims_state(repo)))()
+        head_text = head_text_f or (lambda f: git("show", f"HEAD:{f}", repo=repo).stdout)
+        work_text = work_text_f or (lambda f: (repo / f).read_text(encoding="utf-8"))
+        bad = []
+        for f in differ:
+            try:
+                kind, why = attribute_diff(f, head_text(f), work_text(f), claims, a.session)
+            except (OSError, UnicodeDecodeError) as exc:
+                kind, why = "UNATTRIBUTED", f"{f} could not be read ({type(exc).__name__})"
+            if kind == "PEER":
+                peer_files[f] = why
+            else:
+                bad.append(f"{f} ({kind}: {why})")
+        if bad:
+            return False, f"not a reading at HEAD: cluster file(s) differ from HEAD - {'; '.join(bad[:3])}"
+    if peer_files:
+        # the live tree carries a peer's lines in this cluster's own files: they
+        # could hide a red as well as cause one, so the reading IS at HEAD
+        ok, tail, failed = (head_run_f or (lambda ts: run_at_head(ts, repo)))(list(sel))
+        named = "; ".join(f"{f} (held by {w})" for f, w in peer_files.items())
+        note = f"; read in a worktree of HEAD - cluster file(s) differ only by peers' held lines: {named}"
+        if ok:
+            return True, f"{len(sel)} file(s): {tail}{note}"
+        if not failed:
+            return False, f"{len(sel)} file(s): {tail}{note}"
+        owners = owned_elsewhere(failed, list(getattr(c, "rows", ())) + a.all_rows,
+                                 (open_rows_f or open_fault_rows)())
+        unowned = [f for f in failed if f not in owners]
+        if unowned:
+            return False, f"{len(unowned)} failing test(s) at HEAD: {unowned[:3]}{note}"
+        return True, (f"{len(sel)} file(s) pass at HEAD but for {len(owners)} red(s) another "
+                      f"OPEN fault owns (R-F91-7, provisional): "
+                      + "; ".join(f"{n} -> {o}" for n, o in list(owners.items())[:4]) + note)
     _same, test_differ = (at_head_f or (lambda fs: files_at_head(fs, repo)))(list(sel))
     run, rename, made = list(sel), {}, []
     try:
@@ -460,7 +615,8 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
            is_commit_f=None, is_ancestor_f=None,
            at_head_f=None, tests_f=None, select_f=None, head: Optional[str] = None,
            run_tests: bool = True, exists_f=None, open_rows_f=None,
-           head_rerun_f=None) -> dict:
+           head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
+           head_run_f=None) -> dict:
     """The six checks for `cluster`'s CURRENT assignment. Returns
     {passed, missing, checks: {X: (ok, detail)}, session, head, tests}."""
     state = state if state is not None else AS.load(root)
@@ -492,14 +648,35 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
                    else f"open row(s) {['CL-' + r for r in unfolded]}")
     checks["B"] = ((cluster in done), "board DONE" if cluster in done
                    else "the board does not read the cluster DONE")
+    records = handoff_rows if handoff_rows is not None else AS.handoffs(root)
     block = closing_addendum(ledger, cluster, a.handed_on)
-    checks["A"] = check_addendum(block, is_commit_f=is_commit_f or (lambda t: is_commit(t, repo)),
-                                 is_ancestor_f=is_ancestor_f or (lambda t: is_ancestor(t, repo)))
+    h_ok, h_why, declared = check_handoff(records, cluster, a.session, a.handed_on)
+    if getattr(a, "close_only", False) and a.built_by:
+        # addendum 7: a close-only hand reads the BUILD - the builder's report
+        # and the addendum it names - unless the cluster was built again later
+        b_ok, b_why, b_decl = check_handoff(records, cluster, a.built_by, a.built_on or "")
+        mine = [r for r in records if r.get("cluster") == cluster and r.get("session") == a.built_by
+                and str(r.get("on", "")) >= (a.built_on or "")
+                and all(str((r.get("sections") or {}).get(s, "")).strip() for s in AS.SECTIONS)]
+        built = builder_addendum(ledger, cluster, mine[-1] if mine else None)
+        later = [b for b in addendum_blocks(ledger)
+                 if built is not None and b[0] > built[0] and _heads_cluster(b[2], cluster)]
+        if later:
+            out["close_only"] = (f"NOT applied: addendum {later[-1][0]} is headed by the cluster "
+                                 f"after the builder's {built[0]} - the strict rule reads it")
+        else:
+            out["close_only"] = f"built by {a.built_by} (handed {a.built_on})"
+            block = built
+            h_ok, h_why, declared = b_ok, f"close-only hand, the builder's {b_why}" if b_ok else \
+                f"close-only hand: {b_why}", b_decl
+            if built is None and b_ok:
+                checks["A"] = (False, "close-only hand: the builder's report names no addendum "
+                                      "headed by this cluster")
+    if "A" not in checks:
+        checks["A"] = check_addendum(block, is_commit_f=is_commit_f or (lambda t: is_commit(t, repo)),
+                                     is_ancestor_f=is_ancestor_f or (lambda t: is_ancestor(t, repo)))
     checks["L"] = (check_leftovers(block[2], known_cl) if block is not None
                    else (False, "no addendum to read a LEFTOVERS block from"))
-    h_ok, h_why, declared = check_handoff(
-        handoff_rows if handoff_rows is not None else AS.handoffs(root),
-        cluster, a.session, a.handed_on)
     checks["H"] = (h_ok, h_why)
 
     files = list(getattr(c, "files", ()) or ())
@@ -512,7 +689,9 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     else:
         checks["T"] = _check_tests(files, sel, c, a, repo=repo, at_head_f=at_head_f,
                                    tests_f=tests_f, exists_f=exists_f,
-                                   open_rows_f=open_rows_f, head_rerun_f=head_rerun_f)
+                                   open_rows_f=open_rows_f, head_rerun_f=head_rerun_f,
+                                   claims_f=claims_f, head_text_f=head_text_f,
+                                   work_text_f=work_text_f, head_run_f=head_run_f)
     out["checks"] = {k: checks[k] for k in CHECKS}
     out["missing"] = [f"{k}: {checks[k][1]}" for k in CHECKS if not checks[k][0]]
     out["passed"] = not out["missing"]

@@ -58,6 +58,8 @@ def main(argv=None) -> int:
     h = sub.add_parser("hand")
     h.add_argument("cluster"); h.add_argument("--session", required=True)
     h.add_argument("--by", required=True); h.add_argument("--on"); h.add_argument("--why", default="")
+    h.add_argument("--close-only", action="store_true",
+                   help="the build is finished by the previous holder; this hand only closes it")
     r = sub.add_parser("report")
     r.add_argument("cluster"); r.add_argument("--session", required=True)
     r.add_argument("--by", required=True); r.add_argument("--file", required=True, type=Path)
@@ -76,8 +78,11 @@ def main(argv=None) -> int:
     on = getattr(a, "on", None) or _dt.date.today().isoformat()
     try:
         if a.cmd == "hand":
-            row = AS.hand(a.cluster, a.session, by=a.by, on=on, rows=_open_rows(a.cluster), why=a.why)
-            print(f"HANDED {a.cluster} -> {a.session} ({on}, by {a.by}); rows {row['rows'] or 'none open'}")
+            row = AS.hand(a.cluster, a.session, by=a.by, on=on, rows=_open_rows(a.cluster), why=a.why,
+                          close_only=a.close_only)
+            print(f"HANDED {a.cluster} -> {a.session} ({on}, by {a.by}); rows {row['rows'] or 'none open'}"
+                  + (f"; CLOSE-ONLY, built by {row['built_by']} (handed {row['built_on']})"
+                     if row.get("close_only") else ""))
         elif a.cmd == "report":
             body = json.loads(a.file.read_text(encoding="utf-8"))
             AS.record_handoff(a.cluster, a.session, on=on, by=a.by,

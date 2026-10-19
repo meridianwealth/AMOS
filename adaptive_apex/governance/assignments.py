@@ -115,6 +115,9 @@ class Assignment:
     closed_on: Optional[str] = None
     reopened: int = 0
     events: List[dict] = field(default_factory=list)
+    close_only: bool = False            #: addendum 7: handed only to close a finished build
+    built_by: Optional[str] = None      #: the session that built it (close-only hands)
+    built_on: Optional[str] = None      #: that session's hand date
 
     @property
     def key(self) -> str:
@@ -138,7 +141,9 @@ def fold(events: Iterable[dict]) -> Dict[str, List[Assignment]]:
         if ev == "handed":
             hist.append(Assignment(cluster=c, session=e["session"], handed_on=e["on"],
                                    handed_by=e.get("by", ""), rows=list(e.get("rows") or []),
-                                   number=len(hist) + 1, events=[e]))
+                                   number=len(hist) + 1, events=[e],
+                                   close_only=bool(e.get("close_only")),
+                                   built_by=e.get("built_by"), built_on=e.get("built_on")))
         elif cur is None:
             continue                     # an event before any hand-out: ignored, named by `orphans`
         elif ev == "row_added":
@@ -196,8 +201,14 @@ def _append(root, row: dict) -> dict:
 
 
 def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
-         root=None, why: str = "") -> dict:
-    """Write a `handed` row. Refused while another session holds it OPEN."""
+         root=None, why: str = "", close_only: bool = False) -> dict:
+    """Write a `handed` row. Refused while another session holds it OPEN.
+
+    `close_only` (addendum 7) marks a hand whose only job is to close a build
+    another session finished: the row carries the builder (`built_by`,
+    `built_on`) from the previous assignment, carried forward through an
+    earlier close-only hand, and the verifier reads that builder's report and
+    addendum. Refused when there is no previous assignment to have built it."""
     if not cluster or not session or not by or not on:
         raise AssignmentRefused("a hand-out names the cluster, the session, who handed it and the date")
     p = ledger_path(root)
@@ -212,9 +223,30 @@ def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
                                     f"{cur.handed_on}); close it first, with a reason")
         row = {"event": "handed", "cluster": cluster, "session": session, "by": by,
                "rows": sorted(set(rows), key=_rowkey), "on": on}
+        if close_only:
+            b = builder_of(cluster, root)
+            if b is None:
+                raise AssignmentRefused(f"{cluster}: no earlier holder reported a build (a "
+                                        f"five-section hand-off on record) - nothing to close")
+            row.update(close_only=True, built_by=b[0], built_on=b[1])
         if why:
             row["why"] = why
         return _append(root, row)
+
+
+def builder_of(cluster: str, root=None) -> Optional[tuple]:
+    """Addendum 8: (session, hand date) of the NEWEST earlier assignment whose
+    own session reported the build - a five-section record for the cluster
+    on/after that hand - or the `built_by` a close-only hand already carries.
+    A hand that reported nothing (a plain re-hand later released) is skipped."""
+    recs = [r for r in handoffs(root) if r.get("cluster") == cluster
+            and all(str((r.get("sections") or {}).get(s, "")).strip() for s in SECTIONS)]
+    for a in reversed(load(root).get(cluster) or []):
+        if a.close_only and a.built_by:
+            return a.built_by, a.built_on
+        if any(r.get("session") == a.session and str(r.get("on", "")) >= a.handed_on for r in recs):
+            return a.session, a.handed_on
+    return None
 
 
 def add_row(cluster: str, row_id: str, *, by: str, on: str, root=None) -> dict:
