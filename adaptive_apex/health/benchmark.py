@@ -859,6 +859,12 @@ FAULT_CLASS: Dict[str, str] = {
     # a test's skip reads the cache folder's existence while other tests
     # create the folder, so order decides its verdict
     "CL-333": "K05",
+    # a workbook left half-written by an in-place truncate-then-write save;
+    # its readers fail every cycle
+    "CL-334": "K10",
+    # a standing loop's store rewritten in place, tearable by the manager's
+    # tree-kill on restart
+    "CL-336": "K10",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

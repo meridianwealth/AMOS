@@ -701,12 +701,16 @@ def main() -> int:
             st.setdefault("deployment", deployed_by_sid[sid])
         if sid in sesoi_by_sid:
             st.setdefault("sesoi", sesoi_by_sid[sid])
-    OUT.write_text(json.dumps({"as_of": args.as_of, "status": status,
+    # ~~write_text(json.dumps(...))~~ in place — R-F97-3, RULED by Hussain (ledger addendum
+    # 816): temp-then-replace, so a restart's tree-kill leaves the old store or the new
+    # one, never a torn one. The sorted round-trip keeps the bytes identical.
+    from adaptive_apex.runtime.durable_replace import write_json as _write_json
+    _write_json(str(OUT), json.loads(json.dumps({"as_of": args.as_of, "status": status,
                                "framework": {"venues": deployment["venues"],
                                              "book": book},
                                "exchange_rates": exchange_rates,
                                "live_rows_without_shortfall": _live_without},
-                              indent=2, sort_keys=True), encoding="utf-8")
+                              sort_keys=True)), indent=2)
     for sid, st in status.items():
         print(f"{sid:<14} {st['state']}: {st.get('why', st.get('dry_order'))}")
     return 0

@@ -1,6 +1,8 @@
 """The daily T1 pass: step every admitted strategy's pessimistic paper
 life, write telemetry, update the forward-only running score through
-the ledger's ruled gate, and grey-write the scorecard.
+the ledger's ruled gate. ~~and grey-write the scorecard~~ — retired
+2026-10-19 (F97 / CL-334, ledger addendum 810): the records are the
+whole output.
 
 Run after `t0_parity_run.py` each data day. Idempotent.
 
@@ -23,8 +25,6 @@ from adaptive_apex.data_vendors.market_data import get_daily  # noqa: E402
 from adaptive_apex.testing.asset_access import (              # noqa: E402
     SIDE_COST_BY_CLASS, Blocked, asset_class_of, leg_key, legs_of,
     resolve_access)
-from adaptive_apex.testing.grey_writer import (               # noqa: E402
-    GreyBoundary, write_grey)
 from adaptive_apex.testing.t0_parity import series_spec       # noqa: E402
 from adaptive_apex.testing.t1_paper import (                  # noqa: E402
     running_score_field, running_score_record, step_paper)
@@ -43,7 +43,8 @@ from adaptive_apex.prospecting.phase_calendar import previous_tick_on  # noqa: E
 REG = REPO / "data" / "tester" / "registry.jsonl"
 STATE = REPO / "data" / "tester" / "t1_state.jsonl"
 TELEMETRY = REPO / "data" / "tester" / "telemetry.jsonl"
-BOOK = REPO / "Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx"
+#: ~~BOOK = REPO / "Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx"~~ — the workbook is retired
+#: from the tester (F97 / CL-334, ledger addendum 810); T1 writes only its JSON records.
 PASSES = REPO / "data" / "loop_state" / "bg_passes.jsonl"
 T2_STATUS = REPO / "data" / "tester" / "t2_status.json"
 LOOP_PROGRESS = REPO / "data" / "tester" / "loop_progress.jsonl"
@@ -229,29 +230,31 @@ def main() -> None:
         # The RunningScoreLedger is per-process by design (in-memory); the
         # durable forward record is this period row, whose `learning`
         # block now carries the gate's result and the rate (item 14 S2).
-        grey = {"status": "passed:T1",
-                "status_reason": (f"T1 paper live from admission "
-                                  f"{s['verified_on']}; "
-                                  f"{r['trades_this_step']} trade(s) "
-                                  f"this step; equity {r['equity']:.4f}; "
-                                  f"exposure {exposure['status']}"),
-                "running_score": (round(score, 4) if score is not None
-                                  else None)}
-        try:
-            write_grey(BOOK, sid, grey)
-            note = "grey written"
-        except GreyBoundary as e:
-            note = f"grey deferred: {str(e)[:60]}"
+        # ~~grey = {...}; write_grey(BOOK, sid, grey)~~ — RETIRED 2026-10-19
+        # (F97 / CL-334, RULED by Hussain in ledger addendum 810: the workbook
+        # is retired from the tester; nothing writes it and nothing reads it).
+        # Everything the grey write carried is already on the records: the
+        # running score with its basis on the period row written just above,
+        # the status in registry.jsonl, and the status reason's parts
+        # (verified_on, equity, trades_this_step, exposure) in registry.jsonl,
+        # t1_state.jsonl and the period row. The write was also the fault: on
+        # 2026-10-14 a restart tree-killed T1 mid-save, the torn book raised
+        # BadZipFile (not a GreyBoundary) at the FIRST strategy holding a row,
+        # and every strategy after it stopped being stepped.
+        running = round(score, 4) if score is not None else None
         print(f"{sid:<14} {r['last_date']}  held={r['held']}  "
               f"equity={r['equity']:.4f}  trades+={r['trades_this_step']}"
-              f"  score={grey.get('running_score')}"
-              f"  exposure={exposure['status']}  [{note}]"
+              f"  score={running}"
+              f"  exposure={exposure['status']}"
               + (f"  legs={len(leg_results)}" if len(legs) > 1 else ""))
 
-    (REPO / "data" / "tester" / "blocked_snapshot_t1.json").write_text(
-        json.dumps({"as_of": args.fetched_on, "station": "T1",
-                    "blocked": blocked}, indent=2, sort_keys=True),
-        encoding="utf-8")
+    # ~~write_text(json.dumps(...))~~ in place — R-F97-3, RULED by Hussain (ledger addendum
+    # 816): temp-then-replace, so a restart's tree-kill leaves the old store or the new
+    # one, never a torn one. The sorted round-trip keeps the bytes identical.
+    from adaptive_apex.runtime.durable_replace import write_json as _write_json
+    _write_json(str(REPO / "data" / "tester" / "blocked_snapshot_t1.json"),
+                json.loads(json.dumps({"as_of": args.fetched_on, "station": "T1",
+                                       "blocked": blocked}, sort_keys=True)), indent=2)
 
 
 if __name__ == "__main__":

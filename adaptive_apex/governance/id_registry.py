@@ -992,6 +992,12 @@ CL_DISPOSITION: dict = {
     # reconciles what it publishes against what it was given; a clash drop is
     # declared, a partial load is reported (1e09f73).
     "317": FOLDED_DONE,
+    # F97 (CL-334, session prod-f7, addendum 817) — the scorecard workbook is
+    # retired from the tester (RULED, addendum 810): T1 writes only its JSON
+    # records, component 32 reads the forward lanes, a failing tester station
+    # pages (R-F97-1), and the tester's in-place JSON rewrites are kill-safe
+    # (R-F97-3, addendum 816). No register row: the retirement IS the fix.
+    "334": FOLDED_DONE,
     # F74 — R-F74-3, RULED by Hussain (addendum 809): the availability reader
     # reads both writers' spellings, a plan refusal reads ENTITLEMENT, G01
     # re-affirmed on the 30-transient floor with a first-429 tripwire.

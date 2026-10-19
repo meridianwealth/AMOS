@@ -89,9 +89,13 @@ def main() -> None:
                       f"{r['verdict']}  streak={r['parity_streak']}")
             except ParityDefect as exc:
                 print(f"{key:<14} DEFECT: {str(exc)[:120]}")
-    BLOCKED.write_text(json.dumps(
-        {"as_of": args.fetched_on, "station": "T0", "blocked": blocked},
-        indent=2, sort_keys=True), encoding="utf-8")
+    # ~~write_text(json.dumps(...))~~ in place — R-F97-3, RULED by Hussain (ledger addendum
+    # 816): temp-then-replace, so a restart's tree-kill leaves the old store or the new
+    # one, never a torn one. The sorted round-trip keeps the bytes identical.
+    from adaptive_apex.runtime.durable_replace import write_json as _write_json
+    _write_json(str(BLOCKED), json.loads(json.dumps(
+        {"as_of": args.fetched_on, "station": "T0", "blocked": blocked}, sort_keys=True)),
+        indent=2)
 
 
 if __name__ == "__main__":

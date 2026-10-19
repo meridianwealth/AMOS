@@ -1472,26 +1472,38 @@ def c31(ctx):  # simplicity gate: the spawn record shows the decomposition
               "store=cs_momentum_first_spawn.json")
 
 
-def c32(ctx):  # scorecard: workbook opens and carries a recognisable header
-    p = ctx.path("Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx")
-    if not os.path.exists(p):
-        return _c(SKIPPED, "UNMEASURED — waiting on: the scorecard "
-                  "workbook", "")
-    try:
-        import openpyxl
-        wb = openpyxl.load_workbook(p, read_only=True)
-        ws = wb[wb.sheetnames[0]]
-        header = [str(c.value).lower() for c in next(ws.iter_rows(max_row=1))
-                  if c.value is not None]
-        wb.close()
-    except Exception as e:            # a scorecard that cannot open is RED
-        return _c(RED, f"scorecard unreadable: {e}", "")
-    hit = any(any(w in h for w in ("status", "strategy", "score"))
-              for h in header)
-    return _c(GREEN if hit else AMBER,
-              f"header {header[:6]}" + ("" if hit else
-              " — no status/strategy/score column recognised"),
-              f"sheets={len(header)} cols")
+def c32(ctx):  # scorecard & forward lanes: the records carry what the book held
+    """~~opens the scorecard workbook and checks its header~~ — REPOINTED
+    2026-10-19 (F97 / CL-334, ledger addendum 810: the workbook is retired
+    from the tester; its readers move to the JSON records). What it guarded —
+    that the forward lane's grey columns (F25 running score, F26 status
+    reason) were written — now lives on each admitted strategy's newest T1
+    period row in the telemetry store: its `running_score` (with its basis)
+    and its `exposure` status. The old check read RED every night from
+    2026-10-15 on the torn book and was downgraded by authority; it guarded a
+    file, not the lane."""
+    from adaptive_apex.health.forward_lane import lanes
+    rows = lanes(ctx.root)
+    if not rows:
+        return _c(SKIPPED, "UNMEASURED — waiting on: the tester registry", "")
+    newest = {}
+    for r in _telemetry_periods(ctx) or []:
+        if r.get("stage") == "T1":
+            sid = str(r.get("strategy_id"))
+            if str(r.get("period_end") or "") >= str((newest.get(sid) or {}).get("period_end") or ""):
+                newest[sid] = r
+    missing = []
+    for x in rows:
+        r = newest.get(x["strategy_id"])
+        if r is None:
+            missing.append(f"{x['strategy_id']}: no T1 period row")
+        elif "running_score" not in r or not isinstance(r.get("exposure"), dict):
+            missing.append(f"{x['strategy_id']}: period row lacks running_score or exposure")
+    return _c(GREEN if not missing else AMBER,
+              ("; ".join(missing[:6]) + (f" (+{len(missing) - 6} more)" if len(missing) > 6 else ""))
+              or f"all {len(rows)} admitted strategies' newest T1 period rows carry "
+                 "running_score and exposure (the lane the retired book held)",
+              f"store=data/tester/telemetry.jsonl; strategies={len(rows)}")
 
 
 def _loop_progress(ctx):
@@ -1974,7 +1986,8 @@ _RQ = "data/compliance/review_queue.jsonl"
 _LP = "data/tester/loop_progress.jsonl"
 _SO = "data/compliance/authority_signoff.json"
 _LS = "data/forward/lessons.jsonl"
-_SC = "Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx"
+#: ~~_SC = "Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx"~~ — retired with the
+#: workbook (F97 / CL-334, addendum 810); nothing reads it.
 _SP = "data/trials/cs_momentum_first_spawn.json"
 
 WIRINGS: Dict[int, Wiring] = {
@@ -2049,7 +2062,11 @@ WIRINGS: Dict[int, Wiring] = {
                "judge_calibration", _m_judge_rows, "judge_calibration"),
     31: Wiring(_SP, None, (), "simplicity gate record", None,
                "multi spawn records"),
-    32: Wiring(_SC, None, (), "scorecard", None, "scorecard workbook"),
+    # ~~32: Wiring(_SC, None, (), "scorecard", None, "scorecard workbook")~~ —
+    # the workbook is retired from the tester (F97 / CL-334, addendum 810);
+    # component 32 reads the forward lanes on the records (c32, _scorecard_g,
+    # _forward_lane_a).
+    32: Wiring(None, None, (), "forward lanes", None, "forward lane records"),
     33: Wiring("data/tester/registry.jsonl", _tester_registry,
                ("strategy_id", "spec_hash", "scorecard_status",
                 "verified_on"), "tester registry", _m_registry_rows,
@@ -2165,13 +2182,62 @@ def stage_lens_monitor(qid: str, store: str, precondition) -> Monitor:
 
 
 def _scorecard_g(ctx: MonitorContext) -> MonitorResult:
-    d_path = ctx.path("Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx")
-    if not os.path.exists(d_path):
-        return _waiting("Q32.G1", "scorecard workbook")
-    return MonitorResult("Q32.G1", GREEN,
-                         "workbook present and readable (c32 verifies the "
-                         "header); row-level provenance audit runs at the "
-                         "heavy tier", "store=scorecard.xlsx")
+    """~~workbook present and readable~~ — REPOINTED 2026-10-19 (F97 /
+    CL-334, addendum 810). The old reading checked only that the FILE EXISTED
+    and said "present and readable": a false GREEN on every night the book was
+    torn (2026-10-15..19). Component 32's grounded question is *"Every field
+    has provenance and version?"*; on the records that is each T1 period row
+    carrying the basis of its running score."""
+    # Each strategy's NEWEST row: the basis field arrived 2026-10-07 (L12), so
+    # 9,367 older rows lack it by date, not by defect — measured 2026-10-19.
+    newest = {}
+    for r in (_telemetry_periods(ctx) or []):
+        if r.get("stage") == "T1":
+            sid = str(r.get("strategy_id"))
+            if str(r.get("period_end") or "") >= str((newest.get(sid) or {}).get("period_end") or ""):
+                newest[sid] = r
+    rows = list(newest.values())
+    if not rows:
+        return _waiting("Q32.G1", "T1 period rows")
+    need = ("strategy_id", "period_end", "running_score", "running_score_basis")
+    bad = [r for r in rows if any(k not in r for k in need)]
+    return MonitorResult(
+        "Q32.G1", GREEN if not bad else AMBER,
+        (f"every strategy's newest T1 period row ({len(rows)}) carries {list(need)}"
+         if not bad else
+         f"{len(bad)} of {len(rows)} strategies' newest T1 period rows lack one of "
+         f"{list(need)}, e.g. {bad[0].get('strategy_id')} {bad[0].get('period_end')}"),
+        "store=data/tester/telemetry.jsonl")
+
+
+def _forward_lane_a(ctx: MonitorContext) -> MonitorResult:
+    """Q32.A1 — *"Rows updated within one tick of telemetry?"*, on the records
+    (F97 / CL-334, 2026-10-19; it replaces the workbook's age check). Each
+    admitted strategy's last paper bar against its own series' newest bars:
+    BEHIND (more than one bar behind) is AMBER and named. On 2026-10-19 it
+    read 12 of 13 BEHIND — the stall the torn workbook caused, which no
+    question asked about."""
+    from adaptive_apex.health.forward_lane import lanes
+    rows = lanes(ctx.root)
+    if not rows:
+        return _waiting("Q32.A1", "the tester registry")
+    behind = [x for x in rows if x["verdict"] == "BEHIND"]
+    unmeasured = [x for x in rows if x["verdict"] == "UNMEASURED"]
+    note = (f"; UNMEASURED (no cached series): "
+            + ", ".join(str(x["strategy_id"]) for x in unmeasured)) if unmeasured else ""
+    if behind:
+        shown = "; ".join(f"{x['strategy_id']} paper {x['paper_last']} vs series "
+                          f"{x['series_newest']}" for x in behind[:6])
+        return MonitorResult(
+            "Q32.A1", AMBER,
+            f"{len(behind)} of {len(rows)} admitted strategies' forward lanes are more "
+            f"than one bar behind their own series: {shown}"
+            + (f" (+{len(behind) - 6} more)" if len(behind) > 6 else "") + note,
+            "stores=data/tester/registry.jsonl,data/tester/telemetry.jsonl,data/cache")
+    return MonitorResult(
+        "Q32.A1", GREEN,
+        f"all {len(rows) - len(unmeasured)} measured lanes within one bar of their series" + note,
+        "stores=data/tester/registry.jsonl,data/tester/telemetry.jsonl,data/cache")
 
 
 def _harness_g(ctx: MonitorContext) -> MonitorResult:
@@ -2242,6 +2308,8 @@ def build_registry() -> Dict[str, Monitor]:
         # ---- A ----
         if no == 48:
             reg[f"Q{no}.A1"] = _lineage_alive
+        elif no == 32:                       # F97 / CL-334: the lanes, not the book
+            reg[f"Q{no}.A1"] = _forward_lane_a
         elif w.artifact:
             reg[f"Q{no}.A1"] = alive_monitor(no, w.artifact, w.waiting_name)
         elif no in STAGE_T2:

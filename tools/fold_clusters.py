@@ -1212,6 +1212,22 @@ CLUSTERS = (
         tier=3,
         note="Found by F82 (prod-e0, 2026-10-19) comparing suites in two clean worktrees. Two halves: key the skip on the series files the test reads, and find the tests that publish vintages without redirecting the cache folder.",
     ),
+    Cluster(
+        key="F97-SCORECARD-TRUNCATED",
+        mechanism="the scorecard workbook is saved in place (truncate then write), so an interrupted save leaves a torn book that every reader of the working tree fails on, silently",
+        rows=("334",),
+        files=("adaptive_apex/testing/grey_writer.py", "scripts/regenerate_scorecard.py", "scripts/t1_paper_run.py"),
+        tier=1,
+        note="Find the writer first (the 2026-10-14 19:15:04 save); do not restore or check out the book until then (CL-167). Then: every workbook save goes temp-then-durable_replace; T1's repeated rc 1 must alarm. Logged by prod-7a for amos-assistant to assign. DECLINED PROPOSALS at intake — F16-PAPER-AND-FORWARD-EVIDENCE: F16 is what paper and forward evidence MEANS; here T1 is stalled only because the book it opens is torn by an in-place save; F20-HEALTH-ESTATE: F20 is the health checker's reach; the mechanism here is a workbook writer truncating its own file, which the checker would only observe; F23-TESTING-ENGINE-LOG: F23 is the live order engine's journal and venue errors; this is a torn spreadsheet the paper stage reads, no order path is involved.",
+    ),
+    Cluster(
+        key="F98-IN-PLACE-STORE-WRITES",
+        mechanism="standing loops rewrite stores in place (truncate then write) while the daemon manager restarts them with a forced tree kill, so a restart, crash or power loss mid-write leaves a torn store",
+        rows=("336",),
+        files=("adaptive_apex/runtime/durable_replace.py", "scripts/daemon_manager.py"),
+        tier=2,
+        note="The candidate build Hussain agreed with R-F97-3 (addendum 816): a census of in-place store writes under every loop in LOOPS (the tester's three are fixed in F97), each moved to durable_replace.write_json or an append; pinned by a test like tests/test_f97_book_retired.py's in-place check. Logged by prod-f7 for amos-assistant to carry to the build orders. DECLINED PROPOSALS at intake — F08-HUNT-BY-SHAPE: F08 is the creation loop's search by rule shape; this is how any loop's store is written to disk and torn by a forced restart kill; F10-LOOP-COST-INPUT: F10 is the cost a creation cell is charged; this is a store write that a tree kill can tear, whatever the store holds; F22-HARNESS-HYGIENE: F22 is harnesses and daemons contaminating what they measure; here a writer truncates its own store and a forced kill mid-write leaves it torn, nothing is contaminated.",
+    ),
 )
 
 

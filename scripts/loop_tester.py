@@ -60,7 +60,9 @@ from adaptive_apex.testing.intake import (  # noqa: E402
 PASSES = REPO / "data" / "loop_state" / "bg_passes.jsonl"
 SETTLED_PARKS = REPO / "data" / "tester" / "settled_parks.jsonl"
 POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
-BOOK = REPO / "Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx"
+#: ~~BOOK = REPO / "Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx"~~ — defined and
+#: never used; struck 2026-10-19 with the workbook's retirement from the tester
+#: (F97 / CL-334, ledger addendum 810).
 REGISTRY = REPO / "data" / "tester" / "registry.jsonl"
 LESSONS = REPO / "data" / "forward" / "lessons.jsonl"
 PROGRESS = REPO / "data" / "tester" / "loop_progress.jsonl"

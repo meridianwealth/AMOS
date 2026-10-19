@@ -27,6 +27,8 @@ Tiers (addendum 536, rulings resolved 2026-10-03):
              a T2 cost-fidelity reading proving the registry wrong on VENUE
              fills (CL-258, added 2026-10-15, R-CL258-1 provisional — paper
              readings never page: the twin's own model charges them).
+             A TESTER STATION FAILING: T0, T1 or T2 exiting non-zero on each of
+             the newest 3 tester cycles (R-F97-1, RULED 2026-10-19, addendum 810).
   P2 DIGEST  `digest()` — one message a day, from the nightly report's own words.
   P3 RECORD  everything else: never a candidate.
 
@@ -199,6 +201,64 @@ def money_path_orders(root: str) -> Tuple[List[Candidate], List[str]]:
                                   f"findings: {', '.join((r.get('finding_ids') or [])[:3])}",
                                   "the run room's work-order shelf carries the closure chain"),
                                  "data/health/work_orders.jsonl", int(r.get("origin_component_no") or 50)))
+    return out, []
+
+
+#: R-F97-1 (RULED by Hussain, "yes for both", dated note under ledger addendum
+#: 810): a tester station that exits non-zero on each of the newest N cycles
+#: pages at P1, read from the station's OWN record — independent of the nightly
+#: and of the authority gate. N = 3 is HC.repeat_failure's run-of-3, borrowed.
+#: Measured on 2026-10-19 over 1,263 cycles: the T1 station failed 139 cycles
+#: running from 2026-10-14 while the nightly read AMBER and its work order sat
+#: unpaged (money_path false); this rule, replayed, fires at the run's third
+#: cycle and never before it.
+STATION_FAILING_N = 3
+_STATIONS = (("t0_rc", "t0_parity_run.py", 34), ("t1_rc", "t1_paper_run.py", 35),
+             ("t2_rc", "t2_live_run.py", 39))
+
+
+def tester_station_failing(root: str, *, n: int = STATION_FAILING_N
+                           ) -> Tuple[List[Candidate], List[str]]:
+    """One P1 per tester station whose rc is non-zero on each of the newest `n`
+    rows of `data/tester/loop_progress.jsonl`. An rc of None is a FREEZE skip
+    (I27, the station not run by the freeze board) and never a failure. The key
+    names the station and the row the run began on, so one run is one alert
+    for the queue's repeat and ack, and a new run is a new alert."""
+    p = os.path.join(root, "data", "tester", "loop_progress.jsonl")
+    if not os.path.exists(p):
+        return [], [f"tester progress absent: {p}"]
+    with open(p, encoding="utf-8", errors="replace") as fh:
+        lines = fh.read().splitlines()
+    # The WHOLE log (about 1,300 rows on 2026-10-19): a read window would cut a
+    # long run short and slide its key every poll, re-paging the same failure.
+    rows = []
+    for l in lines:
+        if l.strip():
+            try:
+                rows.append(json.loads(l))
+            except ValueError:
+                continue            # a torn last line is not a station verdict
+    out: List[Candidate] = []
+    for key, script, comp in _STATIONS:
+        run = 0
+        for r in reversed(rows):
+            if r.get(key) in (0, None):
+                break
+            run += 1
+        if run < n:
+            continue
+        onset = rows[len(rows) - run]
+        onset_no = len(rows) - run + 1
+        tail = str((rows[-1].get("station_tails") or {}).get(script, {}).get("tail") or "").strip()
+        last_line = tail.splitlines()[-1][:200] if tail else "no tail recorded"
+        out.append(Candidate(
+            P1, f"tester_station:{key}:{onset.get('cycle_on')}:{onset_no}", script,
+            "TESTER STATION FAILING",
+            (f"{script} exited non-zero on each of the newest {run} tester cycles "
+             f"(since cycle {onset_no}, data day {onset.get('cycle_on')})",
+             f"newest error: {last_line}",
+             "the station's own record: data/tester/loop_progress.jsonl"),
+            "data/tester/loop_progress.jsonl", comp))
     return out, []
 
 
@@ -497,7 +557,8 @@ def evaluate(root: str = ".", *, now: float, day: str,
     bad = any(c.key.startswith("kill_switch_unreadable:") for c in ks_cands)
     _KS_BAD_POLLS[key] = (_KS_BAD_POLLS.get(key, 0) + 1) if bad else 0
     for c, d in ((ks_cands, ks_diags), stuck_entry(root, now=now), daemons_down(daemon_alive),
-                 money_path_orders(root), input_tasks(root), t2_verdicts(root),
+                 money_path_orders(root), tester_station_failing(root),
+                 input_tasks(root), t2_verdicts(root),
                  cost_drift(root, day=day), cost_registration_needs(root, day=day),
                  cost_fidelity(root),
                  stale_traded_series(root), ruling_raised(root),

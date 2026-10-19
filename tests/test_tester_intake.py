@@ -21,35 +21,23 @@ The traps these tests pin:
 * **The spec hash comes from the pool's spawn registration** — the one
   frozen record — and a strategy with no spawn row cannot be tested.
 * **Admission is idempotent** — first admission stands, no duplicates.
-* **The workbook and the ledger are RECONCILED, never merged** —
-  `reconcile_authorities` reports disagreement and decides nothing.
+* ~~The workbook and the ledger are RECONCILED, never merged~~ — retired
+  2026-10-19 (F97 / CL-334, ledger addendum 810): the workbook left the
+  tester, so there is one authority and nothing to reconcile.
 """
 
 import json
 
-import openpyxl
 import pytest
 
-from adaptive_apex.reporting.scorecard_writer import SHEET_SCORECARD
 from adaptive_apex.research.trial_registry import (
     Trial, TrialType, register)
 from adaptive_apex.testing.intake import (
     IntakeHalted, IntakeParked, admit, ledger_status,
-    reconcile_authorities, spec_hash_from_pool, verify)
+    spec_hash_from_pool, verify)
 
 
-def _book(tmp_path, rows):
-    """A minimal scorecard workbook. No longer the authority — kept only
-    so the reconciliation test has a second record to compare against."""
-    wb = openpyxl.Workbook()
-    ws = wb.active
-    ws.title = SHEET_SCORECARD
-    ws.append(["Strategy ID", "F26 · Status"])
-    for sid, status in rows:
-        ws.append([sid, status])
-    p = tmp_path / "book.xlsx"
-    wb.save(p)
-    return p
+# ~~def _book(...)~~ — retired with TestReconciliation (F97 / CL-334, addendum 810).
 
 
 def _ledger(tmp_path, rows, name="bg_passes.jsonl"):
@@ -196,28 +184,5 @@ class TestAdmission:
         assert len(reg.read_text().splitlines()) == 1
 
 
-class TestReconciliation:
-    """The comparison `regenerate_scorecard.py` never made."""
-
-    def test_agreement_reports_nothing(self, tmp_path):
-        led = _ledger(tmp_path, [("S-T-001", "breakout", "AMD.US", True)])
-        book = _book(tmp_path, [("S-T-001", "passed")])
-        assert reconcile_authorities(led, book) == []
-
-    def test_a_stage_suffix_on_the_book_is_agreement_not_drift(self,
-                                                               tmp_path):
-        """The tester extends `passed` to `passed:T1`; that is the grey
-        writer doing its job, not the two records disagreeing."""
-        led = _ledger(tmp_path, [("S-T-001", "breakout", "AMD.US", True)])
-        book = _book(tmp_path, [("S-T-001", "passed:T1")])
-        assert reconcile_authorities(led, book) == []
-
-    def test_a_real_disagreement_is_named_and_decides_nothing(self,
-                                                              tmp_path):
-        led = _ledger(tmp_path, [("S-T-001", "breakout", "AMD.US", True)])
-        book = _book(tmp_path, [("S-T-001", "failed")])
-        rows = reconcile_authorities(led, book)
-        assert len(rows) == 1
-        assert rows[0]["strategy_id"] == "S-T-001"
-        assert rows[0]["ledger"] == "passed"
-        assert rows[0]["book"] == "failed"
+# ~~class TestReconciliation~~ (3 tests) — RETIRED 2026-10-19 with `reconcile_authorities`
+# (F97 / CL-334, ledger addendum 810): there is no second authority to compare.

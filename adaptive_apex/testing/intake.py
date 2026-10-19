@@ -45,10 +45,11 @@ move with the authority rather than being dropped:
     park;
   * a SETTLED PARK already recorded in ``settled_parks.jsonl`` stands,
     so a park the tester has acted on cannot be undone by a re-read.
-`scorecard_status` is KEPT, no longer on the admission path, and
-`reconcile_authorities` exists to compare the two — the comparison the
-regenerator never performed (it rewrites the book from the ledgers and
-never checks whether they had diverged).
+~~`scorecard_status` is KEPT, no longer on the admission path, and
+`reconcile_authorities` exists to compare the two~~ — both RETIRED
+2026-10-19 (F97 / CL-334, ledger addendum 810): the workbook is retired from
+the tester, so the ledger is the one authority and there is nothing to
+compare it with.
 
 **A mismatch is a DEFECT, not a discrepancy to smooth over:** intake of
 THAT strategy halts, the defect is reported with both sides quoted, and
@@ -139,27 +140,10 @@ def spec_hash_from_pool(pool_path, strategy_id: str) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
 
 
-def scorecard_status(book_path, strategy_id: str) -> Optional[str]:
-    """The authority's word: the F26 status cell for this id, or None."""
-    import openpyxl
-    from adaptive_apex.reporting.scorecard_writer import SHEET_SCORECARD
-    wb = openpyxl.load_workbook(book_path, read_only=True)
-    sheet = wb[SHEET_SCORECARD]
-    rows = sheet.iter_rows(values_only=True)
-    headers = [str(c or "") for c in next(rows)]
-    try:
-        c_id = next(i for i, h in enumerate(headers)
-                    if h.startswith("Strategy ID"))
-        c_st = next(i for i, h in enumerate(headers)
-                    if h.startswith("F26 · Status"))
-    except StopIteration:
-        raise IntakeHalted("the scorecard's Strategy ID / F26 Status "
-                           "columns were not found — the authority is "
-                           "unreadable, so nothing is admitted")
-    for row in rows:
-        if row[c_id] == strategy_id:
-            return str(row[c_st]) if row[c_st] else None
-    return None
+#: ~~def scorecard_status(...)~~ — RETIRED 2026-10-19 (F97 / CL-334, ledger addendum 810): the
+#: scorecard workbook is retired from the tester and nothing reads it. Admission
+#: authority had already moved to the passes ledger on 2026-09-18 (this module's
+#: docstring); `ledger_status` is the one status. Its code is in git history.
 
 
 def _pass_rows(passes_path) -> list:
@@ -244,31 +228,10 @@ def ledger_status_and_row(passes_path, strategy_id: str):
     return None, None
 
 
-def reconcile_authorities(passes_path, book_path) -> list:
-    """Compare the ledger-derived status against the workbook's cell.
-
-    Returns one row per DISAGREEMENT, empty when they agree. This is the
-    check `regenerate_scorecard.py` never made: it deletes every
-    scorecard row and rewrites it from the ledgers, so the book cannot
-    stay drifted, and a drift that HAD happened is never named. Reading
-    only; it decides nothing and admits nothing.
-    """
-    out = []
-    for row in _pass_rows(passes_path):
-        sid = str(row.get("strategy_id"))
-        derived = ledger_status(passes_path, sid)
-        try:
-            book = scorecard_status(book_path, sid)
-        except IntakeHalted as exc:
-            out.append({"strategy_id": sid, "ledger": derived,
-                        "book": None, "why": str(exc)})
-            continue
-        if str(book or "").split(":")[0] != str(derived or ""):
-            out.append({"strategy_id": sid, "ledger": derived,
-                        "book": book,
-                        "why": "the ledger and the workbook disagree on "
-                               "this strategy's status"})
-    return out
+#: ~~def reconcile_authorities(...)~~ — RETIRED 2026-10-19 (F97 / CL-334, ledger addendum 810): the
+#: scorecard workbook is retired from the tester and nothing reads it. Admission
+#: authority had already moved to the passes ledger on 2026-09-18 (this module's
+#: docstring); `ledger_status` is the one status. Its code is in git history.
 
 
 def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
