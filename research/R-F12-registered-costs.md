@@ -170,6 +170,18 @@ a BOUND rather than noise is the week of 15-minute closes, and it is registered
 as exactly that. **Indistinguishable states: hold, never decide** — the hold here
 is the gateway login's quote sample, the same closer as every other row.
 
+### 4a. Sources, graded (dated addition 2026-10-19, session prod-c5, routed by prod-f7 under F74 / CL-322: the sources were cited in §3–§4 and never set out in a graded row)
+
+| Grade | Source | What it says, and what it is used for here |
+|---|---|---|
+| A | Roll, *J. Finance* 39(4) 1984, "A simple implicit measure of the effective bid-ask spread" | the spread from the serial covariance of price changes; identified only where that covariance is negative — the Roll-15m points and the UNIDENTIFIED verdicts of §3.1 and §3.3 |
+| A | Corwin & Schultz, *J. Finance* 67(2) 2012; Abdi & Ranaldo, *Review of Financial Studies* 30(12) 2017; Ardia, Guidotti & Kroencke, *J. Financial Economics* 161 2024 (EDGE) | the daily-bar spread estimators; **refuted here on planted worlds at gold's volatility** (§4: EDGE cannot tell 0 from 15 bps) — used as the measurement that justified NOT using them |
+| A | SEC Rule 612 (Regulation NMS, the sub-penny rule); SEC Section 31 fee rate and FINRA TAF as published | the one-tick FLOOR on a US quoted spread; the SELL-only fee legs — primary regulation, read as written |
+| B | Interactive Brokers' published commission schedules (US tiered per-share; forex tiered by monthly notional; London gold by trade value), as read 2026-09-11 / 2026-09-22 / 2026-10-16 (the venue sells the service; a schedule is its own word, not a measurement of what this account paid) | the fee legs of all three rows and the MINIMUM-as-floor form; the metals tier for gold rather than forex's |
+| D | this note §4 and §5 (own simulation and own measurement) | the planted-world refutation of the daily estimators; the five arms at registered cost |
+
+**Agreement (this addition):** unchanged from §11 — the registry forms, the research (Roll's identification, EDGE's measured noise floor, the published tiers) and the code agree on the fee legs and on EURUSD's point; they disagree on the SPY and gold spreads, where the research says UNIDENTIFIED and the registry carries a one-sided bound and says so.
+
 ## 5. The five arms at registered costs — the table Hussain rules on
 
 `scripts/mc_fit_arms.py --real --twice --run-on 2026-10-16`, artifact

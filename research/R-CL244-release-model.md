@@ -211,6 +211,20 @@ builds; its conclusion is not taken because this estate has no such gate today (
 addendum 717), nine sessions commit intermediates to one branch, and §39 asks for a manifest. The honest
 reading: once the release gate is routinely green, the cadence can shorten; the mechanism does not care.
 
+**Agreement:** *(dated addition 2026-10-19, session prod-c5, routed by prod-f7 under F74 / CL-322: the three legs
+were present and the line naming where they meet was not.)* The literature leg (Humble & Farley, SRE ch. 8, §39,
+Dumitraș, Crameri, Gray, Armstrong) and the measurement leg (§3's hermetic inventory: eleven loops, one pass each
+under the audit hook, no write into the frozen copy once two readers were re-pointed; §8's gate, eight plants RED
+twice at one sha) AGREE on the mechanism — one immutable export of one commit, a state change plus one junction
+re-point to adopt, the previous release kept. They DISAGREE with the two sources argued against (Rossi; Accelerate)
+on CADENCE, not on mechanism: those favour pushing every commit, and their premise, a gate that rejects a bad
+commit before it ships, is what ruling 1 builds and the estate did not have (17–21 standing suite failures on the
+day). The disagreement is resolved by the measurement, not by preference: the frozen weekly release is taken
+because the estate measured hours-behind-HEAD under the interim against a code identity nobody could name, and
+the cadence is left free to shorten once the gate is routinely green. Where code and ruling disagreed — the
+CL-167 guard failing open outside git, the charter path read as a sibling of the code — the measurement found
+both (§3.2) and the code was changed to the ruling.
+
 ## 6. The replay and the evaluation window — ruling 3 (built 2026-10-17, addendum 789)
 
 **What a decision is.** The paper engine steps `t0_parity._rule_signals(family, params, series)` — date → position
