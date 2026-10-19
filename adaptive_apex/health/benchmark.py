@@ -889,6 +889,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the run's exit code and stderr know why it ended; the verdict keeps only
     # its last stdout line
     "CL-340": "K05",
+    # a test's literal floor and the weekly-ruled table size disagree, so the
+    # precondition fires on a working loader (CL-317's siblings)
+    "CL-341": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
