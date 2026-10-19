@@ -1086,6 +1086,12 @@ def surface() -> tuple:
 #: the aux feeds are on-chain, breadth, ETF-and-leaders and own-volume series
 #: (no book depth, so C3-4's data-source condition is untouched) and the
 #: fetch memory parks or backs off a vendor call. No decline changes.
+#: Later the same day F14's second fold (CL-327, prod-49, addendum 806) added
+#: `data_vendors/fx_minute_budget.py`, read against the same 28: HARVEST NIL.
+#: It plans which 1-minute windows to ask the vendor for when building the
+#: estate's own FX candle, a store no harness module or `runtime/pipeline.py`
+#: reads. The one FX decline, J2-3, turns on `fx_rate` at an ORDER and is
+#: order-gated (#54). No decline turns on an FX day boundary.
 VERIFIED_ON = "2026-10-19"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -1152,6 +1158,7 @@ VERIFIED_SURFACE = (
     "data_vendors/fetch_memory.py",  # arrived 2026-10-19 (F14), harvest NIL: vendor retry memory; no decline turns on it
     "data_vendors/fred_adapter.py",          # arrived 2026-08-24, harvest NIL
     "data_vendors/freshness.py",               # arrived 2026-09-26, harvest NIL
+    "data_vendors/fx_minute_budget.py",  # arrived 2026-10-19 (F14 #2), harvest NIL: 1-minute fetch windows for the own FX candle; no decline turns on it
     "data_vendors/http_client.py",
     "data_vendors/index_membership.py",      # arrived 2026-08-24, harvest NIL
     "data_vendors/kraken_depth_adapter.py",
