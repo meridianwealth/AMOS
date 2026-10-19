@@ -299,3 +299,7 @@ Received 2026-10-19: prod-e0 F82-NON-US-EQUITY-COST HAND-OFF (addendum 811; db46
 *2026-10-19 (amos-assistant):* F12 RULED by Hussain, "yes, recommendation taken" (addendum 814): CL-326 fixed to the spec, object (A), merge 0.95 on development span; CL-45, CL-51, CL-326 RULED; build goes on a build order. Also: record_ruling for CL-328 REFUSED (the Needs-a-ruling cell lead lost in the vault; to repair).
 
 *2026-10-19 (amos-assistant):* R-F74-4 (CL-317) RULED by Hussain, "yes" (addendum 815).
+
+*2026-10-19 (amos-assistant):* R-F97-3 RULED, "yes" (dated note under addendum 810).
+
+Received 2026-10-19: prod-07 F10-LOOP-COST-INPUT HAND-OFF for CL-329 (addendum 812; afaa89b, b78dfd5; vault 0af9aea). No rulings or provisionals. Zero charged figures move. Receipt RECORDED. F21 close-only run still executing.
