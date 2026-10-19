@@ -86954,3 +86954,38 @@ LEFTOVERS: none.
 
 RULINGS: R-F74-1 RATIFIED by Hussain, "yes"; none self-resolved here. Still in force awaiting his presentation: R-ADOPT-1..5, R-F86-A and R-F86-1..8, F21/F05/F47 provisionals; on his queue: CL-308; held for research: R-F91-7 (prod-18), CL-45/51 (prod-c5).
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 803 — F12 `ENSEMBLE-STATION` RESEARCH (CL-45 / CL-51), the SOLVED proposal Hussain asked for on his hold of the 772 table (session prod-c5, handed by Hussain through amos-assistant 2026-10-19): **the cost rule's level, derived by a rule fixed and committed BEFORE the data was read, is 24 bps; on the holdout at registered costs the cost-conditional policy and pooled cannot be told apart (−0.003 Sharpe, t −0.2), pooled leads the ensemble by +0.038 (t 1.9), and the pre-registered recommendation rule returns POOLED** — with two findings beside it: the station as shipped is OVERCHARGED (+0.027 Sharpe; 0.11 of BTC's 0.176 gap is the charging convention — fault CL-326), and CL-297 did not touch the 772 table (0 of 550 scores differ). Research only; nothing built; the proposal goes to Hussain in the ruling form
+
+**Hussain's words (through amos-assistant, verbatim):** "hold and research. there is a reason why I've asked each session to solve the rulings first with research and breaktesting for a proposal first. they should solve a ruling and then only they should bring me a provisional ruling."
+
+**Pre-registered, then measured — `research/R-F12-ensemble-rule.md`.** §0 (committed a375446 before any cell was read) fixed the objects, the nested FIT / VALIDATE split inside the development span, the uniform cost sweep {0, 2.5, 5, 10, 20, 40, 80, 160} bps, the rule for the level (the first zero-crossing of the paired pooled-minus-ensemble difference on VALIDATE, pooled chosen on FIT), the verdict table at 1 paired standard error, the recommendation rule, the five invariants, the three plants and the two sub-questions' reading rules. The gate is `scripts/mc_f12_ensemble_rule.py`; the record of the real run is `artifacts/mc_f12_ensemble_rule_2026-10-19_real.json`; the planted gate's records are `artifacts/mc_f12_ensemble_rule_2026-10-19.json` and the three `.planted-*.json` beside it.
+
+**Measured (110 cells, the holdout read once, the five looks reserved 2026-10-19):**
+
+| cost (bps, uniform) | d = pooled − ensemble on VALIDATE | t | holdout B − A (reported) |
+|---|---|---|---|
+| 0 | −0.036 | −2.3 | −0.039 (t −2.7) |
+| 5 | −0.039 | −2.5 | −0.029 (t −2.0) |
+| 10 | −0.028 | −1.8 | −0.023 (t −1.4) |
+| 20 | −0.009 | −0.5 | +0.035 (t +2.1) |
+| 40 | +0.033 | +1.3 | +0.093 (t +3.8) |
+| 160 | +0.373 | +5.6 | +0.525 (t +7.6) |
+
+**L = 24.4 bps** (median crossing 40.0; with the ensemble charged on its averaged position, 32.8). Holdout at registered costs, mean Sharpe: A ensemble +0.177; A\* (the ensemble trading its averaged position) +0.205; **B pooled +0.215**; C(24.4) +0.212 (A on 88 cells, B on BTC's 22); C(12.2) = C(48.8) = +0.212 (zero cells flip — no registered cost lies between 11 and 160 bps, so the line's neighbours are untested by any real instrument); C2 the speed-limited ensemble (Gate 1's door 5 at the member level, one third of the ruled pass bar) +0.211. C − B = −0.003 (se 0.012) INDISTINGUISHABLE; B − A = +0.038 (se 0.020, t 1.9); A\* − A = +0.027 (se 0.021); B − A\* = +0.010 (t 0.5). Per instrument, A against B: AMD +0.009, SPY +0.015, XAUUSD +0.016, EURUSD −0.053 (no arm has an edge there), BTC −0.176 (of which 0.113 is the charging convention).
+
+**The gate** (`scripts/mc_f12_ensemble_rule.py`, seed 20261019, `--twice` identical): planted worlds with a MEASURED truth (c\* = 65.7 bps in population); the rule picked the ensemble on 59/60 worlds priced at c\*/8 and pooled on 60/60 priced at 8c\* (K2); 1,600 edge-free cells read gross put C(L) at z −0.36 against 0 and its paired excess over (A+B)/2 at z +1.2 (K3); the neighbours L/2 and 2L agree on 58/60 and 60/60 (K4); A\* ≥ A on 960 of 960 (K5). Three plants RED on the invariant each was built to trip: the ensemble overcharged (L = 0, pooled on 0/60 ensemble-worlds, K2/E), the ensemble cost-free (L = ∞, pooled on 0/60 pooled-worlds, K2/P), the line read on the holdout (paired excess z +6.9, K3). Two defects in the gate's own first form were found by its plants and fixed before the rerun — the planted truth went through the rebindable ensemble name, and a once-per-world leak sat under 3 se of C's own mean until K3 gained the paired statistic — recorded in the script's docstring and the note's §7; the rule and the real measurement did not change.
+
+**Sub-question (a), the merge window:** merged pairs at 0.95 — FIT 61, DEV 53, HOLDOUT 75 of 1,570; the development set's overlap with the holdout's is 0.24 Jaccard, FIT's 0.25; the Fisher standard error of ρ at the line is 0.001–0.002 on every window, so the quarter-overlap is non-stationarity, not noise. **Read the merge on the development span** (the holdout unread, no new number); a fixed earlier window buys nothing. **Sub-question (b), the merged member's trial count:** the expected maximum of N normals at ρ 0.95 is 0.12 / 0.19 / 0.26 sd for N 2 / 3 / 5 (two independent trials read 0.56), and the ruled clustering (`trial_clustering.cluster_trials`, ONC on the lower tail) already places merged pairs in one cluster 47 of 53 times. **A merged member counts as the clusters its members occupy under the ruled method** — one in 89% of the real cases; no new counting rule.
+
+RULINGS: **for Hussain, through amos-assistant, in the ruling form (verbatim in the hand-off of this date): R-F12-4, the ensemble station's object — (A) the ensemble, (B) pooled, (C) cost-conditional at 24 bps. The pre-registered rule recommends (B). Break-test: C and B indistinguishable; B and A\* indistinguishable; B's lead over A is BTC's and half of that is the charging convention (CL-326, ruled with it: the station wired on the averaged POSITION or on averaged net RETURNS). Nothing is built until he rules.** R-F12-1..3 (the three registrations) unchanged, still AWAITING PRESENTATION.
+
+LEFTOVERS:
+- the station's cost convention (averaged net streams pay the mean member turnover; the carried-forward averaged position pays less; +0.027 Sharpe, +0.113 on BTC) — logged CL-326 through the door, cluster F12-ENSEMBLE-STATION, class K05. `RULING CL-51`
+- no instrument in the five trades between 11 and 160 bps; the line is interpolated from a uniform sweep and its neighbours are untested by any real cost. `LIMIT — the five registered costs cluster at 5–11 and 160 bps`
+- one holdout split, 22 cells per instrument, two registered costs upper bounds (R-F12-1, R-F12-3). `LIMIT — the 772 table's limits, unchanged`
+- whether a merge is re-read when a strategy is re-judged is not asked here. `LIMIT — out of scope`
+- the planted gate's first form had two blind spots found by running its own plants (the truth moved with the rebindable ensemble; a once-per-world leak sat under 3 se of the mean) — both fixed before the rerun and recorded in the script's docstring and the note's §7. `LIMIT — a gate is as good as its plants`
+
+FILES: `research/R-F12-ensemble-rule.md` (new), `scripts/mc_f12_ensemble_rule.py` (new), `artifacts/mc_f12_ensemble_rule_2026-10-19_real.json`, `artifacts/mc_f12_ensemble_rule_2026-10-19.json` and three `.planted-*.json` (new records), `adaptive_apex/health/benchmark.py` (`FAULT_CLASS` CL-326), `tools/fold_clusters.py` (CL-326 joins F12-ENSEMBLE-STATION), vault `05-build/open-items.md` (row CL-326). No loop, no judge, no register Status cell changed.
+
