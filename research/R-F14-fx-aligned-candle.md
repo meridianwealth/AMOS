@@ -257,3 +257,56 @@ The vendor's daily carries weekend rows for 156 of 157 pairs: 6,650 Saturdays an
   MATCH, which is most pairs. The drift that matters (a vendor clock moving) is visible today only through the
   diagnostic sweep, re-run by `compare`.
 * The stale-close and no-minutes holes are the vendor's 1-minute record. No second feed fills them, by design.
+
+## 7. Evidence for the series choice (dated 2026-10-19, after R-F14-1 was ratified in addendum 818)
+
+*Descriptive, NOT pre-registered; nothing here decides anything. It is evidence for Hussain's open question
+(which series a loop, gate or panel reads), brought by amos-assistant. Measured read-only on this tree.*
+
+**Who reads the vendor FX daily today** (found by reading the code; the two load-bearing rows re-checked by
+hand). The paper path `scripts/t1_paper_run.py` takes FX through `resolve_access` → `get_daily` (close) and
+`step_paper` signals, fills and scores on it; T0 parity `scripts/t0_parity_run.py` the same; sizing
+`adaptive_apex/testing/capital_framework.py` `_series` (vol, worst day, correlation, seam refusal); the creation
+gate and seam repair (`adaptive_apex/research/creation_gate.py`, `adaptive_apex/series/seam_repair.py`
+`cache_usd_leg`); the creation loop's trials at a 1d hunt interval. The cross-asset panel reads NO FX (S&P names
+only). The traded crosses carry four 1d strategies in `data/tester/registry.jsonl`: S-BG-7669 (CHFSGD) and
+S-BG-7685 (CHFZAR), stretch_reversion, live in T1; S-BG-7900 and S-BG-7903 (MXNZAR), voided (addendum 665).
+All four were judged on the vendor daily.
+
+**What switching changes** (vendor daily close against the own 17:00 NY candle, complete own days, consecutive
+weekdays; log returns):
+
+| pair, period | corr, same date label | corr, vendor row one later | median abs return gap, same label / shifted | 20-day momentum sign disagreement, same label / shifted |
+|---|---|---|---|---|
+| CHFSGD 2010–2026 | 0.020 | 0.880 | 34.3 / 7.8 bp | 22.7% / 6.7% |
+| CHFSGD 2026 | -0.101 | 0.920 | 27.3 / 5.8 bp | 8.4% / 2.4% |
+| CHFZAR 2010–2026 | 0.000 | 0.940 | 75.1 / 12.0 bp | 23.8% / 4.8% |
+| CHFZAR 2026 | -0.192 | 0.914 | 55.9 / 9.4 bp | 12.3% / 2.8% |
+| MXNZAR 2026 | (vendor unusable, below) | | 48.8 / 7.1 bp | 18.7% / 2.9% |
+
+Read: **a vendor cross row dated D is about one trading day BEHIND the own candle dated D** (spot check: CHFSGD
+vendor 2026-10-12 = 1.5426, own 2026-10-12 opens 1.54231, i.e. the evening of 10-11). On the same label the two
+daily return series are uncorrelated. Anything that joins a vendor cross by DATE to a series on another clock
+(the majors, equities, the own candle) pairs different days. Shifted, the residual gap (6–12 bp a day, 2–7% of
+20-day signs) is the 2–3 hours between 00:00 UTC and 17:00 NY plus feed differences (§5).
+
+**MXNZAR's vendor daily is not a usable history** (CL-308, already logged): 0.0009 to four decimals before
+2025-05-02 (one significant figure), then about 0.9, with a one-day 0.00089646 print on 2026-10-15 in the
+2026-10-19 fetch, a different date from the 2026-10-12 step CL-308 recorded (the vendor restates; F29). The own
+candle reads 0.87053 on 2016-03-01 and is free of both. On this pair the own candle is the only clean series.
+
+**What switching costs.** The own store holds 83–85% COMPLETE days per pair; before 2021 every Friday is a hole
+(the vendor's 1-minute feed stops 4–5 hours before 17:00 NY, §5), so a 1d strategy on it loses about one day in
+six of history unless holes are handled by a rule that is itself a ruling. And a strategy judged on the vendor
+daily and moved to the own candle is a strategy on a NEW series: its judgement does not carry over.
+
+**The cost of (a) on the crosses, stated more exactly than in addendum 818.** Addendum 818 put (a)'s cost as
+"a daily FX candle becoming usable 2 to 3 hours later". That holds for the majors (vendor close 17:00 NY, trusted
+from 00:00 UTC). For the crosses the vendor row dated D already ended at 00:00 UTC on D, so (a) trusts it from
+00:00 UTC on D+1: **a full day after it finished**. (a) still never trusts an unfinished bar; it is more
+conservative on the crosses than the stated cost said. Not measured here: what a day's delay does to the two
+live cross strategies' paper fills; that needs a replay of `step_paper` on both timings.
+
+**NOT measured** (open for whoever builds on the choice): the replay of S-BG-7669 and S-BG-7685 on the own
+candle; the effect of the one-day offset on `capital_framework`'s correlation leg against instruments on other
+clocks.
