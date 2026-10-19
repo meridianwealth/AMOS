@@ -86572,6 +86572,37 @@ LEFTOVERS:
 RULINGS: none asked in this note; R-CL335-1 is PROPOSED (solved, break-tested, not built), awaiting Hussain through amos-assistant.
 FILES: `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/assignments.py`, `tests/test_f91_session_accountability.py`, `artifacts/mc_f91_session_accountability/preregistration_addendum9.md`, `artifacts/mc_f91_session_accountability/prereg_addendum9_sha1.txt` (7cf7e00); `adaptive_apex/governance/handoff_check.py`, `tests/test_f91_session_accountability.py`, `artifacts/mc_f91_session_accountability/preregistration_addendum10.md`, `artifacts/mc_f91_session_accountability/prereg_addendum10_sha1.txt` (0531819); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `tools/fold_clusters.py`, `adaptive_apex/health/benchmark.py` (42a65a5); vault `05-build/open-items.md` (ded538b); `research/R-CL335-ratchet-vault-pin.md`, `research/cl335_ratchet_pin/replay.py`, `research/cl335_ratchet_pin/proto.py`, MILESTONE_LEDGER.md (this note).
 
+*Dated note 2026-10-19, same session (prod-18), under addendum 785: CL-339 fixed and folded, found by F91's own close reading.*
+
+**What the close reading showed.** At e18ce04, `tools/handoff_check.py F91-SESSION-ACCOUNTABILITY --no-tests` read A from addendum 805 and L from its LEFTOVERS block. Addendum 805 is prod-f7's F74 addendum; its heading says *"so the F91 verifier (R-F91-7) can read it"*. The verifier counted a heading as the cluster's own whenever the cluster's F-number appeared anywhere in it. Logged through the door as CL-339.
+
+**The fix, 5555970.** `_heads_cluster` is now the ONE rule that `closing_addendum` and the close-only `builder_addendum` share. A heading heads a cluster when:
+- it carries the cluster's full key, or
+- the cluster's F-number is the FIRST standalone F-number in the heading's subject: the text after the em dash. The F67 inside R-F67-1 does not count.
+
+Measured on the live ledger before the code:
+- the old rule took ten mentions as heads: 626, 694, 695, 698, 749, 761, 770, 781, 805 and 813;
+- a backtick-only rule would miss about twenty true heads;
+- the first-F rule reads all ten mentions correctly and keeps every true head sampled.
+
+Pre-registration addendum 11 (SHA-1 b5b6abef): Q10 and Q10c are RED on HEAD's code; the twins Q10 and Q10b are green.
+
+**Live reading over every assigned cluster:** two move.
+- F88 goes from 813 to 807. Addendum 807 is F88's own; 813 is F92's and only mentions F88.
+- F91 goes from 805 to 792. **The pre-registered expectation, 785, is REFUTED, and it is the expectation that was wrong.** 792's heading has F91 as its subject, and it is the newest F91-headed addendum since the hand. This session's records under 785 are dated notes inside 785, which the strict rule does not read as newer.
+- F21 is unchanged: 610 under the strict rule, 776 for a close-only hand.
+
+**The fold, 84c91fa (repo) and 0b794bd (vault).** CL-339 is dispositioned onto L72. `UNFOLDED_CL_BASELINE` is unchanged at 35, measured against the live vault and against vault HEAD ded538b plus this fold's row. `tests/test_f91_session_accountability.py` goes from 54 to 58 collected, 58 passed. Census, door and write-fence tests: 171 passed.
+
+**F91's close.** It does not close yet, by design. R reads CL-335 OPEN, and B therefore reads not DONE. CL-335 waits on Hussain's ruling on R-CL335-1 (a check change, R3). When it is ruled and built, its build's own F91-headed addendum is what A and L will read.
+
+LEFTOVERS:
+- CL-335 — OPEN, F91, prod-18's: awaiting Hussain's ruling on R-CL335-1.
+- LIMIT — under the strict rule a cluster's dated notes inside an earlier addendum are not read by A or L once a later addendum is headed by the same cluster; F91 reads 792 (amos-assistant's ruling addendum) and not this session's notes under 785.
+
+RULINGS: none asked in this note; R-CL335-1 stays PROPOSED with amos-assistant.
+FILES: `adaptive_apex/governance/handoff_check.py`, `tests/test_f91_session_accountability.py`, `artifacts/mc_f91_session_accountability/preregistration_addendum11.md`, `artifacts/mc_f91_session_accountability/prereg_addendum11_sha1.txt` (5555970); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `tools/fold_clusters.py`, `adaptive_apex/health/benchmark.py` (84c91fa); vault `05-build/open-items.md` (0b794bd); MILESTONE_LEDGER.md (this note).
+
 ## Addendum 786 — F22 `HARNESS-HYGIENE` reopened on CL-244 (addendum 783): the RELEASE MODEL's first landing act (session prod-c5) — **steps 1 and 2 of addendum 717 built and measured: the per-loop path inventory RUN on a hermetic release of HEAD (eleven loops, no write into the frozen copy, two readers found and fixed), the release export (`git archive` of one commit, byte-exact against the commit's tree, `data/` and `artifacts/` by junction, a version stamp), the live-root setting the CL-167 guard, `.env`, the ledger, the charter sibling and the code hash now read, and the manager's release mode and stand-down; the gate GREEN with six plants RED. Cutover NOT done: the loops still run from the tree under the interim, by design, until Hussain has the before/after** (2026-10-17)
 
 **The assignment** (Hussain via amos-assistant, 2026-10-17, first line verbatim: *"BUILD ASSIGNMENT from Hussain via amos-assistant — CL-244 REOPENED for the FULL fix: the RELEASE MODEL. Ledger addendum 783 (committed, 7882a5a) is the brief; addendum 717 is the ruling it builds"*). Assignment record `F22-HARNESS-HYGIENE#1` (addendum 773). First act: CL-244's Status cell REOPENED in the vault register (vault a1b204e, `tools/fold_pending/F22_cl244_reopen.py`, every other line byte-identical, `register_shape` SOUND); R-CL244-1's deploy gate stands as the interim. Built by `FIX_DRILL.md`; research note `research/R-CL244-release-model.md` is the record (§0 pre-registration written first, the route, station 1, the inventory, differential and gap, classification, pre-mortem, graded sources with two against, the provisionals, the limits).
