@@ -86495,7 +86495,7 @@ LEFTOVERS:
 RULINGS: none asked in this note. The close-only hand adds a kind of hand: it is sent to amos-assistant as solved, IN FORCE AWAITING PRESENTATION.
 FILES: `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/assignments.py`, `tools/assignments.py`, `tests/test_f91_session_accountability.py`, `artifacts/mc_f91_session_accountability/preregistration_addendum4.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum5.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum6.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum7.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum8.md`
 
-*Dated note 2026-10-19, same session (prod-18), under addendum 785: R-F91-7 BUILT, and the F91 fold.* R-F91-7 was RATIFIED by Hussain, *"yes"* (the note above, amos-assistant), with the forged-identity gap accepted as detected, not refused. Stamping starts 2026-10-20.
+*Dated note 2026-10-19, same session (prod-18), under addendum 785: R-F91-7 BUILT, and the F91 fold.* R-F91-7 was RATIFIED by Hussain, *"yes"* ~~(the note above, amos-assistant),~~ *(struck 2026-10-19, same session: the ratifying note is amos-assistant's dated note under addendum 785, which sits LATER in the ledger, after addendum 812)* with the forged-identity gap accepted as detected, not refused. Stamping starts 2026-10-20.
 
 **Landed as its own act, e33040a.**
 - `adaptive_apex/governance/handoff_check.py` `judge_excuse` E0–E6. A failing test is excused only by an OPEN fault row that:
@@ -86531,6 +86531,46 @@ LEFTOVERS:
 
 RULINGS: none asked; R-F91-7 RATIFIED by Hussain, *"yes"* (note above), built here; the close-only hand remains IN FORCE, AWAITING PRESENTATION.
 FILES: `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/assignments.py`, `adaptive_apex/health/assignment_health.py`, `tools/log_fault.py`, `scripts/mc_f91_session_accountability.py`, `tests/test_f91_session_accountability.py`, `artifacts/mc_f91_session_accountability/preregistration_addendum3.md`, `artifacts/mc_f91_session_accountability/prereg_addendum3_sha1.txt`, `artifacts/mc_f91_session_accountability/run_gate_r7.json` (e33040a); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `tools/fold_clusters.py`, `adaptive_apex/health/benchmark.py` (3193bf4); vault `05-build/open-items.md` (2d4e2a9); MILESTONE_LEDGER.md (this note).
+
+*Dated note 2026-10-19, same session (prod-18), under addendum 785: CL-337 and CL-338 fixed and folded; CL-335 researched for Hussain.* Asked by amos-assistant after the F91 hand-off.
+
+**CL-337 (logged through the door by this session, on prod-8a's report), FIXED in 7cf7e00.** The T verdict now says, for every red, where it was read red:
+- `HEAD_AND_LIVE`: the CL-325 rerun at HEAD is red too;
+- `LIVE_ONLY`: green at HEAD;
+- `HEAD_WORKTREE`: read only in a worktree of HEAD;
+- `LIVE_NOT_RERUN`: an injected runner, no rerun.
+
+The detail names every red in words, and no list of reds is cut at three. `verify()` returns `reds`, and the recorded close carries it. Pass and fail are unchanged.
+
+Pre-registration addendum 9 (SHA-1 cda5aec3):
+- Plants Q8, Q8b, Q8c and their twin are RED on HEAD's code.
+- Mutant M1 (cut at three) turns Q8 RED; mutant M2 (the live-only reading dropped) turns Q8b RED.
+- Q8d (the recorded verdict carries the readings) was added after the pre-registration, and is stated as such.
+
+**CL-338 (logged through the door by this session, observed live), FIXED in 0531819.** T's HEAD copy of a differing test file was written into the shared live `tests/` folder under one fixed name per file. At 18:00 prod-8a's F86 close and prod-7a's F67 close were both running on the copy of `tests/test_one_register.py`, and the first to finish deletes the other's.
+- **Fix:** the copy is named with the close's process id and a counter, and created exclusively. Only a close's own copies are removed.
+- **Evidence:** pre-registration addendum 10 (SHA-1 92e067d7); plant Q9 is RED on HEAD's code, and twin Q2 is green on both.
+- **LIMIT:** a killed close still leaves its own copy, under its own name.
+- The copy now in the live tree belongs to a close that was still running and was not touched.
+
+**The fold, 42a65a5 (repo) and ded538b (vault).** CL-337 and CL-338 are dispositioned onto L72; `UNFOLDED_CL_BASELINE` is unchanged at 35, measured (+2 logged, −2 disposed). `tests/test_f91_session_accountability.py`: 48 → 54 collected, 54 passed. Census, door and write-fence tests: 171 passed. Register tests on the fold's blobs: 261 passed.
+
+**CL-335, solved for Hussain, not built.** `research/R-CL335-ratchet-vault-pin.md` with `research/cl335_ratchet_pin/`. The two ratchet tests read the vault WORKING COPY, and the planted one asserts exact equality with the literal. Every fault logged anywhere therefore turns both RED for every session until a fold raises or folds it.
+- **Measured:** pinning the vault HEAD at the time (option A) reads the planted test RED on 20 of 29 repo commits since 2026-10-16. Between 7cf7e00 and this fold, repo HEAD read 37 against the literal 35 on the live vault, solely because of this session's own two door rows.
+- **Recommended: option E, R-CL335-1.** Pin the vault commit beside the literal (`UNFOLDED_CL_VAULT`), and read the registers at that commit through git, with a non-gating line naming the rows logged since the pin.
+- **Break-tested:** a peer's uncommitted row no longer flips it (P1); a fold undone is still caught (P2); a literal left stale-high is still caught (P4); an unknown pin is refused (P3).
+- **Known gap:** a row committed after the pin is unseen until the next re-pin (P5). The door's own `FAULT_CLASS` and cluster entries already cover that row.
+- It is a check change (R3), sent to amos-assistant for his ruling.
+
+**Correction to the previous note, struck in place.** The previous note sent the reader to "the note above" for R-F91-7's ratification. amos-assistant's dated note under addendum 785 actually sits LATER in the ledger, after addendum 812. The words are struck there, with a dated parenthetical. The ruling and its quote were right.
+
+LEFTOVERS:
+- CL-335 — OPEN, F91, prod-18's: awaiting Hussain's ruling on R-CL335-1 (a check change, R3).
+- LIMIT — a killed close leaves its own HEAD copy behind, under its own name (CL-338's fix, stated in addendum 10).
+- LIMIT — 23 more test files read the live vault through `build_index()` or the vault path; they carry CL-335's class and are named in the research note for a later act, not changed here.
+
+RULINGS: none asked in this note; R-CL335-1 is PROPOSED (solved, break-tested, not built), awaiting Hussain through amos-assistant.
+FILES: `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/assignments.py`, `tests/test_f91_session_accountability.py`, `artifacts/mc_f91_session_accountability/preregistration_addendum9.md`, `artifacts/mc_f91_session_accountability/prereg_addendum9_sha1.txt` (7cf7e00); `adaptive_apex/governance/handoff_check.py`, `tests/test_f91_session_accountability.py`, `artifacts/mc_f91_session_accountability/preregistration_addendum10.md`, `artifacts/mc_f91_session_accountability/prereg_addendum10_sha1.txt` (0531819); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `tools/fold_clusters.py`, `adaptive_apex/health/benchmark.py` (42a65a5); vault `05-build/open-items.md` (ded538b); `research/R-CL335-ratchet-vault-pin.md`, `research/cl335_ratchet_pin/replay.py`, `research/cl335_ratchet_pin/proto.py`, MILESTONE_LEDGER.md (this note).
 
 ## Addendum 786 — F22 `HARNESS-HYGIENE` reopened on CL-244 (addendum 783): the RELEASE MODEL's first landing act (session prod-c5) — **steps 1 and 2 of addendum 717 built and measured: the per-loop path inventory RUN on a hermetic release of HEAD (eleven loops, no write into the frozen copy, two readers found and fixed), the release export (`git archive` of one commit, byte-exact against the commit's tree, `data/` and `artifacts/` by junction, a version stamp), the live-root setting the CL-167 guard, `.env`, the ledger, the charter sibling and the code hash now read, and the manager's release mode and stand-down; the gate GREEN with six plants RED. Cutover NOT done: the loops still run from the tree under the interim, by design, until Hussain has the before/after** (2026-10-17)
 
