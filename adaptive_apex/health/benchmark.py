@@ -886,6 +886,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a heading names one cluster as its subject and mentions others; the
     # verifier reads every mention as the subject
     "CL-339": "K05",
+    # the run's exit code and stderr know why it ended; the verdict keeps only
+    # its last stdout line
+    "CL-340": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

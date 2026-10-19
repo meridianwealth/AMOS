@@ -1519,6 +1519,7 @@ FOLDED_CL_IDS = frozenset({
     "337",    # L72 CR-SESSION-ACCOUNTABILITY - the T verdict names every red with its reading (F91, FIXED 7cf7e00)
     "338",    # L72 CR-SESSION-ACCOUNTABILITY - each close's HEAD copy of a test file has its own name, created exclusively (F91, FIXED 0531819)
     "339",    # L72 CR-SESSION-ACCOUNTABILITY - a heading heads the cluster that is its subject, never one it mentions (F91, FIXED 5555970)
+    "340",    # L72 CR-SESSION-ACCOUNTABILITY - a pytest run that died mid-run is a named verdict, the test it died in named (F91, FIXED 1b0aa1d)
     "292",    # L68 CR-RESTATED-CACHES - the source identity is asked of the data layer, never re-derived beside the live cache (F29 follow-up, FIXED, 8020622)
     "285",    # L58 CR-DATA-ACTS - the pre-sample block records the series it was cut against and the seam is re-read against the series now (CL-285, F70 close)
     "216",    # L61 CR-COST-NOTIONAL-BASIS — a measured block says where its figure is true, reads the row's map, declares a touch figure a lower bound; the carry starts from the figure's size (F10)

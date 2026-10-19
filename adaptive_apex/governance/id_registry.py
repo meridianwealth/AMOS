@@ -1563,6 +1563,9 @@ CL_DISPOSITION: dict = {
     # the verifier reads a heading's SUBJECT cluster, never a mention of
     # another; FIXED in 5555970
     "339": "CR-SESSION-ACCOUNTABILITY",
+    # a pytest run that died mid-run is a named verdict (exit code, the test
+    # it died in, stderr); FIXED in 1b0aa1d
+    "340": "CR-SESSION-ACCOUNTABILITY",
     "285": "CR-DATA-ACTS",
     # F64 RCL16-RETURN-UNITS (2026-10-13, session f64, addendum 696): the
     # creation limit was always fed log returns (the row's figures were a
