@@ -303,3 +303,11 @@ Received 2026-10-19: prod-e0 F82-NON-US-EQUITY-COST HAND-OFF (addendum 811; db46
 *2026-10-19 (amos-assistant):* R-F97-3 RULED, "yes" (dated note under addendum 810).
 
 Received 2026-10-19: prod-07 F10-LOOP-COST-INPUT HAND-OFF for CL-329 (addendum 812; afaa89b, b78dfd5; vault 0af9aea). No rulings or provisionals. Zero charged figures move. Receipt RECORDED. F21 close-only run still executing.
+
+Received 2026-10-19: prod-7a F92-CANDIDATE-BASIS-UNSTATED HAND-OFF (addendum 813; 4a9b9c1, ef25a24, 13824ea; vault 7081515). No rulings or provisionals. 5,497 of 5,497 judged forms COMPLETE. Receipt RECORDED.
+
+Received 2026-10-19: prod-f7 F97-SCORECARD-TRUNCATED HAND-OFF (addendum 817; 8318564; vault d598368). Workbook retired from the tester; alert TESTER STATION FAILING N=3 live; crash-proof writes; 13 of 13 lanes current after the first clean cycle. No rulings or provisionals. Receipt RECORDED. CL-336 (F98 census) open, to the build orders.
+
+Received 2026-10-19: prod-18 F91-SESSION-ACCOUNTABILITY HAND-OFF (e33040a R-F91-7 built; 3193bf4 fold; vault 2d4e2a9; addendum 785 notes). CL-335 stays open in F91. Close-only hand in force awaiting presentation. Receipt RECORDED.
+
+*2026-10-19 (amos-assistant):* R-F14-1 RATIFIED by Hussain, "yes" (addendum 818). FX series choice (own candle or vendor daily) remains his.
