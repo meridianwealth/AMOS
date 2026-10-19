@@ -319,6 +319,93 @@ def open_fault_rows(vault: Optional[Path] = None) -> Dict[str, str]:
     return out
 
 
+#: E0 (R-F91-7's closure): a node id is named only as a whole token, so a
+#: prefix, a wildcard, a superstring or a parametrised sibling names nothing.
+_ID_CHARS = r"[\w./:\[\]-]"
+
+
+def names_exactly(nid: str, text: str) -> bool:
+    return re.search(rf"(?<!{_ID_CHARS}){re.escape(nid)}(?!{_ID_CHARS})", text) is not None
+
+
+def _row_home(row: str, state, clusters) -> Tuple[Optional[str], Optional[dict]]:
+    """(the row's cluster, the door event that logged it) - the assignments
+    ledger first (where the door writes), then the board."""
+    r = str(row).replace("CL-", "")
+    home, ev = None, None
+    for key, hist in (state or {}).items():
+        for a in hist:
+            for e in a.events:
+                if e.get("event") == "row_added" and str(e.get("row", "")).replace("CL-", "") == r:
+                    home, ev = key, e
+                elif e.get("event") == "handed" and f"CL-{r}" in (e.get("rows") or []) \
+                        and "door" in str(e.get("why", "")):
+                    home, ev = key, e
+    if home is None:
+        for key, c in (clusters or {}).items():
+            if r in {str(x).replace("CL-", "") for x in getattr(c, "rows", ())}:
+                home = key
+    return home, ev
+
+
+def excuse_anchor(nid: str, state) -> Optional[dict]:
+    """E4: the FIRST recorded excuse of `nid` on any `closed` verdict:
+    {row, cluster (the debt holder), on, excused_cluster}."""
+    first = None
+    for key, hist in (state or {}).items():
+        for a in hist:
+            for e in a.events:
+                x = ((e.get("verdict") or {}).get("excused") or {}).get(nid) \
+                    if e.get("event") == "closed" else None
+                if x and (first is None or str(e.get("on")) < first["on"]):
+                    first = dict(x, on=str(e.get("on")), excused_cluster=key)
+    return first
+
+
+def debt_of(cluster: str, state) -> List[str]:
+    """E5: node ids excused ONTO `cluster` (it is their anchor's holder)."""
+    out = set()
+    for key, hist in (state or {}).items():
+        for a in hist:
+            for e in a.events:
+                for nid, x in ((e.get("verdict") or {}).get("excused") or {}).items():
+                    anc = excuse_anchor(nid, state)
+                    if anc and anc.get("cluster") == cluster:
+                        out.add(nid)
+    return sorted(out)
+
+
+def judge_excuse(nid: str, row: str, text: str, *, closer: str, closer_session: str,
+                 own_rows: Iterable[str], state, clusters) -> Tuple[bool, str]:
+    """R-F91-7's closure, E0-E4 (pre-registration addendum 3). (accepted, code)."""
+    if not names_exactly(nid, text):
+        return False, "NOT_EXACT"
+    r = str(row).replace("CL-", "")
+    if r in {str(x).replace("CL-", "") for x in own_rows}:
+        return False, "OWN_ROW"
+    home, ev = _row_home(r, state, clusters)
+    if home is None or home == closer:
+        return False, "OWN_ROW" if home == closer else "NO_HOLDER"
+    holder = AS.current(home, state=state)
+    if holder is None or holder.state != "OPEN":
+        return False, "NO_HOLDER"
+    if holder.session == closer_session:
+        return False, "HOLDER_IS_CLOSER"
+    logged_by = (ev or {}).get("logged_by")
+    tag = "ok"
+    if logged_by:
+        if logged_by == closer_session:
+            return False, "LOGGER_IS_CLOSER"
+    elif ev is not None and str(ev.get("on", "")) >= AS.LOGGER_STAMP_FROM:
+        return False, "UNSTAMPED"                  # a door event after go-live, no stamp
+    else:
+        tag = "LEGACY"
+    anc = excuse_anchor(nid, state)
+    if anc is not None and anc.get("cluster") != home:
+        return False, "RE_ROUTED"
+    return True, tag
+
+
 def owned_elsewhere(failed: Iterable[str], own_rows: Iterable[str],
                     open_rows_text: Dict[str, str]) -> Dict[str, str]:
     """R-F91-7 (PROVISIONAL): node id -> the OTHER cluster's OPEN row naming it
@@ -511,9 +598,34 @@ def _files_line_tests(block: Optional[Tuple[int, str, str]]) -> List[str]:
     return sorted(set(_TESTREF.findall(m.group(1)))) if m else []
 
 
+def _judge_reds(failed, c, a, *, open_rows_f, state, clusters):
+    """R-F91-7 (RATIFIED, E0-E6): each red is excused only by an OPEN fault row
+    that passes `judge_excuse`; returns (excused, refused, unowned)."""
+    own = list(getattr(c, "rows", ())) + a.all_rows
+    rows_text = (open_rows_f or open_fault_rows)()
+    excused, refused = {}, {}
+    for nid in failed:
+        reasons = []
+        for cid, text in rows_text.items():
+            if nid.split("::")[0] not in text:
+                continue                         # the row does not even name the file
+            ok_, code = judge_excuse(nid, cid, text, closer=c.key if hasattr(c, "key") else a.cluster,
+                                     closer_session=a.session, own_rows=own, state=state,
+                                     clusters=clusters)
+            if ok_:
+                home, _ev = _row_home(cid, state, clusters)
+                excused[nid] = {"row": cid, "cluster": home, "tag": code}
+                break
+            reasons.append(f"{cid} {code}")
+        if nid not in excused and reasons:
+            refused[nid] = reasons
+    return excused, refused, [f for f in failed if f not in excused]
+
+
 def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_rows_f,
                  head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
-                 head_run_f=None) -> Tuple[bool, str]:
+                 head_run_f=None, state=None, clusters=None, excused_out=None) -> Tuple[bool, str]:
+    excused_out = excused_out if excused_out is not None else {}
     exists = exists_f or (lambda t: (repo / t).exists())
     missing = [t for t in sel if not exists(t)]
     if missing:
@@ -549,14 +661,17 @@ def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_r
             return True, f"{len(sel)} file(s): {tail}{note}"
         if not failed:
             return False, f"{len(sel)} file(s): {tail}{note}"
-        owners = owned_elsewhere(failed, list(getattr(c, "rows", ())) + a.all_rows,
-                                 (open_rows_f or open_fault_rows)())
-        unowned = [f for f in failed if f not in owners]
+        excused, refused, unowned = _judge_reds(failed, c, a, open_rows_f=open_rows_f,
+                                                state=state, clusters=clusters)
+        excused_out.update(excused)
         if unowned:
-            return False, f"{len(unowned)} failing test(s) at HEAD: {unowned[:3]}{note}"
-        return True, (f"{len(sel)} file(s) pass at HEAD but for {len(owners)} red(s) another "
-                      f"OPEN fault owns (R-F91-7, provisional): "
-                      + "; ".join(f"{n} -> {o}" for n, o in list(owners.items())[:4]) + note)
+            why = "; ".join(f"{n}: " + ", ".join(refused[n]) for n in unowned if n in refused)
+            return False, (f"{len(unowned)} failing test(s) at HEAD: {unowned[:3]}{note}"
+                           + (f"; excuse REFUSED - {why}" if why else ""))
+        return True, (f"{len(sel)} file(s) pass at HEAD but for {len(excused)} red(s) another "
+                      f"OPEN fault owns (R-F91-7): "
+                      + "; ".join(f"{n} -> {x['row']} ({x['cluster']}, {x['tag']})"
+                                  for n, x in list(excused.items())[:4]) + note)
     _same, test_differ = (at_head_f or (lambda fs: files_at_head(fs, repo)))(list(sel))
     run, rename, made = list(sel), {}, []
     try:
@@ -595,15 +710,17 @@ def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_r
                      f"uncommitted lines): {live_only[:3]}")
         if not failed:
             return True, f"{len(sel)} file(s): green at HEAD{note}"
-    owners = owned_elsewhere(failed, list(getattr(c, "rows", ())) + a.all_rows,
-                             (open_rows_f or open_fault_rows)())
-    unowned = [f for f in failed if f not in owners]
+    excused, refused, unowned = _judge_reds(failed, c, a, open_rows_f=open_rows_f,
+                                            state=state, clusters=clusters)
+    excused_out.update(excused)
     if unowned:
+        why = "; ".join(f"{n}: " + ", ".join(refused[n]) for n in unowned if n in refused)
         return False, (f"{len(unowned)} failing test(s) of this cluster's selection: "
-                       f"{unowned[:3]}{note}")
-    return True, (f"{len(sel)} file(s) pass but for {len(owners)} red(s) another OPEN fault "
-                  f"owns (R-F91-7, provisional): "
-                  + "; ".join(f"{n} -> {o}" for n, o in list(owners.items())[:4]) + note)
+                       f"{unowned[:3]}{note}" + (f"; excuse REFUSED - {why}" if why else ""))
+    return True, (f"{len(sel)} file(s) pass but for {len(excused)} red(s) another OPEN fault "
+                  f"owns (R-F91-7): "
+                  + "; ".join(f"{n} -> {x['row']} ({x['cluster']}, {x['tag']})"
+                              for n, x in list(excused.items())[:4]) + note)
 
 
 # ------------------------------------------------------------------ verify
@@ -680,8 +797,12 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     checks["H"] = (h_ok, h_why)
 
     files = list(getattr(c, "files", ()) or ())
+    debt = debt_of(cluster, state)                  # E5: reds excused ONTO this cluster
     sel = (select_f or select_tests)(files, extra=_files_line_tests(block) + declared)
+    sel = list(dict.fromkeys(list(sel) + [d.split("::")[0] for d in debt]))
     out["tests"] = sel
+    out["debt"] = debt
+    excused: Dict[str, dict] = {}
     if not sel:
         checks["T"] = (False, "no test reaches the cluster's files (an empty selection verifies nothing)")
     elif not run_tests:
@@ -691,7 +812,9 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
                                    tests_f=tests_f, exists_f=exists_f,
                                    open_rows_f=open_rows_f, head_rerun_f=head_rerun_f,
                                    claims_f=claims_f, head_text_f=head_text_f,
-                                   work_text_f=work_text_f, head_run_f=head_run_f)
+                                   work_text_f=work_text_f, head_run_f=head_run_f,
+                                   state=state, clusters=clusters, excused_out=excused)
+    out["excused"] = excused
     out["checks"] = {k: checks[k] for k in CHECKS}
     out["missing"] = [f"{k}: {checks[k][1]}" for k in CHECKS if not checks[k][0]]
     out["passed"] = not out["missing"]

@@ -317,13 +317,190 @@ def run_cl314(a) -> int:
     return 0 if verdict == "GREEN" else 1
 
 
+# ------------------------------------------------ R-F91-7's closure (addendum 3)
+A_KEY, B_KEY, C_KEY, MINE = "F99-PLANTED", "F98-OTHER", "F96-THIRD", "F97-MINE"
+T_ID = "tests/test_x.py::test_red"
+
+
+def _r7_world(root, rows):
+    """A (closer s1), B (s2), C (s3), MINE (also s1). `rows` = [(row, cluster,
+    logged_by or None, on, text)] logged through the door's ledger calls."""
+    AS.hand(A_KEY, "s1", by="planted", on="2026-11-01", rows=[], root=root)
+    AS.hand(B_KEY, "s2", by="planted", on="2026-11-01", rows=[], root=root)
+    AS.hand(C_KEY, "s3", by="planted", on="2026-11-01", rows=[], root=root)
+    AS.hand(MINE, "s1", by="planted", on="2026-11-01", rows=[], root=root)
+    for row, cl, who, on, _txt in rows:
+        AS.add_row(cl, row, by="tools/log_fault.py", on=on, root=root, logged_by=who or "")
+    return {r: f"| **{r}** | planted | {txt} |" for r, _c, _w, _o, txt in rows}
+
+
+def _r7_clusters():
+    return {k: SimpleNamespace(key=k, rows=(), files=FILES) for k in (A_KEY, B_KEY, C_KEY, MINE)}
+
+
+def _r7_T(root, cluster, rows_text, red=(T_ID,)):
+    v = HC.verify(cluster, state=AS.load(root), clusters=_r7_clusters(), open_rows=set(),
+                  ledger="", handoff_rows=[], known_cl=lambda i: True,
+                  is_commit_f=lambda t: False, is_ancestor_f=lambda t: True,
+                  at_head_f=lambda fs: (True, []),
+                  tests_f=lambda ts, red=red: (not red, "planted", list(red)),
+                  select_f=lambda f, extra=(): ["tests/test_x.py"], exists_f=lambda t: True,
+                  open_rows_f=lambda: rows_text)
+    return v
+
+
+def _codes(v):
+    import re as _re
+    return sorted(set(_re.findall(r"\b(NOT_EXACT|OWN_ROW|NO_HOLDER|HOLDER_IS_CLOSER|"
+                                  r"LOGGER_IS_CLOSER|UNSTAMPED|RE_ROUTED)\b", v["checks"]["T"][1])))
+
+
+def plants_r7() -> dict:
+    out = {}
+
+    def rec(name, expect, got):
+        out[name] = {"expect": expect, "got": got, "ok": expect == got}
+
+    with tempfile.TemporaryDirectory() as td:
+        t = Path(td)
+        x = f"`{T_ID}`"
+        r = t / "a1"
+        txt = _r7_world(r, [("CL-950", A_KEY, "s1", "2026-11-02", x)])
+        v = _r7_T(r, A_KEY, txt)
+        rec("A1_self_row", (False, ["OWN_ROW"]), (v["checks"]["T"][0], _codes(v)))
+        r = t / "a2"
+        v = _r7_T(r, A_KEY, _r7_world(r, [("CL-950", MINE, "s1", "2026-11-02", x)]))
+        rec("A2_closer_holds_the_other_cluster", (False, ["HOLDER_IS_CLOSER"]),
+            (v["checks"]["T"][0], _codes(v)))
+        r = t / "a3"
+        v = _r7_T(r, A_KEY, _r7_world(r, [("CL-951", B_KEY, "s1", "2026-11-02", x)]))
+        rec("A3_closer_logs_into_anothers_cluster_after_refusal", (False, ["LOGGER_IS_CLOSER"]),
+            (v["checks"]["T"][0], _codes(v)))
+        r = t / "a4"
+        v = _r7_T(r, A_KEY, _r7_world(r, [
+            ("CL-960", B_KEY, "s2", "2026-11-02", "`tests/test_x.py::test_re`"),
+            ("CL-961", B_KEY, "s2", "2026-11-02", "`tests/test_x.py::*`"),
+            ("CL-962", B_KEY, "s2", "2026-11-02", "`tests/test_x.py::test_red_two`"),
+            ("CL-963", B_KEY, "s2", "2026-11-02", "`tests/test_x.py::test_red[1]`")]))
+        rec("A4_prefix_wildcard_superstring_sibling", (False, ["NOT_EXACT"]),
+            (v["checks"]["T"][0], _codes(v)))
+        r = t / "a8"
+        v = _r7_T(r, A_KEY, _r7_world(r, [("CL-955", B_KEY, None, "2026-11-02", x)]))
+        rec("A8_unstamped_after_go_live", (False, ["UNSTAMPED"]), (v["checks"]["T"][0], _codes(v)))
+
+        # T1 accepted, then A5 / A6 / A7 / A9 / T2 on the same history
+        r = t / "chain"
+        txt = _r7_world(r, [("CL-952", B_KEY, "s2", "2026-11-02", x)])
+        v = _r7_T(r, A_KEY, txt)
+        rec("T1_twin_another_sessions_held_row_accepted",
+            (True, {T_ID: {"row": "CL-952", "cluster": B_KEY, "tag": "ok"}}),
+            (v["checks"]["T"][0], v["excused"]))
+        AS.close(A_KEY, by="s1", on="2026-11-02",
+                 verdict={"passed": True, "excused": v["excused"]}, root=r)
+        AS.add_row(C_KEY, "CL-954", by="tools/log_fault.py", on="2026-11-03", root=r,
+                   logged_by="s3")
+        txt2 = dict(txt, **{"CL-954": f"| **CL-954** | planted | {x} |"})
+        vb = _r7_T(r, B_KEY, txt2)
+        rec("A5_chain_debt_blocks_B_and_a_rerouted_excuse_is_refused",
+            (False, True, ["OWN_ROW", "RE_ROUTED"]),
+            (vb["checks"]["T"][0], T_ID in vb["debt"], _codes(vb)))
+        rec("A7_row_withdrawn_after_close_reverifies_red",
+            False, _r7_T(r, A_KEY, {})["checks"]["T"][0])
+        stale = lambda run_on: [f["kind"] for f in AH.excuse_stale(
+            run_on, state=AS.load(r), red_f=lambda ns: set(ns))]
+        AS.reopen(A_KEY, by="nightly", on="2026-11-03", verdict={"passed": False}, root=r)
+        AS.close(A_KEY, by="s1", on="2026-11-03",
+                 verdict={"passed": True, "excused": {T_ID: {"row": "CL-952", "cluster": B_KEY,
+                                                             "tag": "ok"}}}, root=r)
+        rec("A9_still_red_three_days_after_the_FIRST_excuse", ["EXCUSE_STALE"], stale("2026-11-05"))
+        rec("T2_twin_one_day_after_is_silent", [], stale("2026-11-03"))
+        AS.close(B_KEY, by="amos", on="2026-11-04", verdict={"passed": False}, why="released", root=r)
+        va = _r7_T(r, A_KEY, txt2)
+        rec("A6_holder_released_reverifies_red", (False, ["NO_HOLDER", "RE_ROUTED"]),
+            (va["checks"]["T"][0], _codes(va)))
+
+        r = t / "legacy"
+        v = _r7_T(r, A_KEY, _r7_world(r, [("CL-957", B_KEY, None, "2026-10-19", x)]))
+        rec("T3_planted_legacy_row_before_go_live_accepted_and_named",
+            (True, "LEGACY"), (v["checks"]["T"][0], (v["excused"].get(T_ID) or {}).get("tag")))
+    return out
+
+
+def mutants_r7() -> dict:
+    real = HC.judge_excuse
+    groups = {"E0": ("NOT_EXACT",), "E1": ("OWN_ROW",), "E2": ("NO_HOLDER", "HOLDER_IS_CLOSER"),
+              "E3": ("LOGGER_IS_CLOSER", "UNSTAMPED"), "E4": ("RE_ROUTED",)}
+    caught = {}
+    try:
+        for g, codes in groups.items():
+            def mutated(*a, _codes=codes, **k):
+                ok, code = real(*a, **k)
+                return (True, "MUTANT") if (not ok and code in _codes) else (ok, code)
+            HC.judge_excuse = mutated
+            caught[g] = sorted(k for k, v in plants_r7().items() if not v["ok"])
+    finally:
+        HC.judge_excuse = real
+    return caught
+
+
+def live_r7(root=None) -> dict:
+    """Read-only: every red of F21's and F10's selection that an OPEN row names,
+    judged under the closure, against the live ledger and the live open rows."""
+    out = {}
+    st = AS.load(root)
+    rows_text = HC.open_fault_rows()
+    for cl in ("F21-GOVERNANCE-TOOLING", "F10-LOOP-COST-INPUT"):
+        v = HC.verify(cl, state=st, run_tests=True)
+        out[cl] = {"T": v["checks"].get("T"), "excused": v.get("excused"), "session": v["session"]}
+    # the finite LEGACY set: every open row naming a node id, its home, holder and tag
+    import re as _re
+    legacy = {}
+    for cid, txt in rows_text.items():
+        ids = sorted(set(_re.findall(r"tests/[\w/.-]+\.py::[\w\[\]-]+", txt)))
+        if ids:
+            home, ev = HC._row_home(cid, st, HC.cluster_table())
+            h = AS.current(home, state=st) if home else None
+            legacy[cid] = {"ids": ids, "home": home, "holder": h.session if h and h.state == "OPEN" else None,
+                           "logged_by": (ev or {}).get("logged_by"), "on": (ev or {}).get("on")}
+    out["rows_naming_node_ids"] = legacy
+    return out
+
+
+def run_r7(a) -> int:
+    pre = REPO / "artifacts" / "mc_f91_session_accountability" / "preregistration_addendum3.md"
+    sha = hashlib.sha1(pre.read_bytes()).hexdigest()
+    p = plants_r7()
+    m = mutants_r7()
+    blind = sorted(k for k, v in m.items() if not v)
+    live = live_r7(a.assignments_root) if a.live else {}
+    verdict = "GREEN" if all(v["ok"] for v in p.values()) and not blind else "RED"
+    print(f"prereg addendum 3 sha1 {sha}")
+    for k, v in p.items():
+        print(f"  {'ok ' if v['ok'] else 'BAD'} {k:56s} expect {v['expect']!r} got {v['got']!r}")
+    for k, v in m.items():
+        print(f"  mutant {k}: {'caught by ' + ', '.join(v) if v else 'NOT CAUGHT'}")
+    if live:
+        print("  live: " + json.dumps(live, indent=1, default=str))
+    print(f"VERDICT {verdict}")
+    if a.out:
+        from adaptive_apex.governance.gate_report import write_record
+        write_record(json.dumps({"prereg_addendum3_sha1": sha, "plants": p, "mutants": m,
+                                 "live": live, "verdict": verdict}, indent=1, default=str),
+                     os.path.join(a.out, "run_gate_r7.json"))
+    return 0 if verdict == "GREEN" else 1
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out")
     ap.add_argument("--assignments-root",
                     help="the ledger to read for the real-record leg (default: this tree's)")
     ap.add_argument("--cl314", action="store_true", help="the CL-314 leg (addendum 2)")
+    ap.add_argument("--r7", action="store_true", help="R-F91-7's closure (addendum 3)")
+    ap.add_argument("--live", action="store_true", help="with --r7: also the live reading")
     a = ap.parse_args(argv)
+    if a.r7:
+        return run_r7(a)
     if a.cl314:
         return run_cl314(a)
     sha = hashlib.sha1(PREREG.read_bytes()).hexdigest()

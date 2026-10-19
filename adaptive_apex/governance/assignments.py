@@ -71,6 +71,9 @@ STORE_REL = os.path.join("data", "governance", "assignments")
 LEDGER_NAME = "assignments.jsonl"
 HANDOFFS_NAME = "handoffs.jsonl"
 EVENTS = ("handed", "row_added", "closed", "reopened", "ruled")
+#: R-F91-7's closure (addendum 3): a door event on or after this date must
+#: carry `logged_by`; an older unstamped row is LEGACY and named as such.
+LOGGER_STAMP_FROM = "2026-10-20"
 #: FIX_DRILL.md, 2026-10-15 HAND-OFF: the report's five sections, in order.
 SECTIONS = ("landed", "rulings", "provisionals", "still_open", "suite")
 
@@ -200,8 +203,18 @@ def _append(root, row: dict) -> dict:
     return row
 
 
+def _stamp(row: dict, logged_by: str = "", logger_session_id: str = "") -> dict:
+    """The door's LOGGER stamp (R-F91-7): who ran the door, beside the owner."""
+    if logged_by:
+        row["logged_by"] = logged_by
+    if logger_session_id:
+        row["logger_session_id"] = logger_session_id
+    return row
+
+
 def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
-         root=None, why: str = "", close_only: bool = False) -> dict:
+         root=None, why: str = "", close_only: bool = False,
+         logged_by: str = "", logger_session_id: str = "") -> dict:
     """Write a `handed` row. Refused while another session holds it OPEN.
 
     `close_only` (addendum 7) marks a hand whose only job is to close a build
@@ -231,7 +244,7 @@ def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
             row.update(close_only=True, built_by=b[0], built_on=b[1])
         if why:
             row["why"] = why
-        return _append(root, row)
+        return _append(root, _stamp(row, logged_by, logger_session_id))
 
 
 def builder_of(cluster: str, root=None) -> Optional[tuple]:
@@ -249,7 +262,8 @@ def builder_of(cluster: str, root=None) -> Optional[tuple]:
     return None
 
 
-def add_row(cluster: str, row_id: str, *, by: str, on: str, root=None) -> dict:
+def add_row(cluster: str, row_id: str, *, by: str, on: str, root=None,
+            logged_by: str = "", logger_session_id: str = "") -> dict:
     """A row logged into a cluster with an OPEN assignment INHERITS its session."""
     p = ledger_path(root)
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -257,8 +271,9 @@ def add_row(cluster: str, row_id: str, *, by: str, on: str, root=None) -> dict:
         owner = open_owner(cluster, root)
         if owner is None:
             raise AssignmentRefused(f"{cluster} has no OPEN assignment: name an owner")
-        return _append(root, {"event": "row_added", "cluster": cluster, "session": owner,
-                              "row": row_id, "by": by, "on": on})
+        return _append(root, _stamp({"event": "row_added", "cluster": cluster,
+                                     "session": owner, "row": row_id, "by": by, "on": on},
+                                    logged_by, logger_session_id))
 
 
 def close(cluster: str, *, by: str, on: str, verdict: dict, root=None,
@@ -329,9 +344,12 @@ def _norm(r) -> str:
 
 
 def _brief(verdict: dict) -> dict:
-    return {"passed": bool(verdict.get("passed")),
-            "missing": list(verdict.get("missing") or []),
-            "head": verdict.get("head")}
+    out = {"passed": bool(verdict.get("passed")),
+           "missing": list(verdict.get("missing") or []),
+           "head": verdict.get("head")}
+    if verdict.get("excused"):
+        out["excused"] = dict(verdict["excused"])      # node id -> {row, cluster} (R-F91-7)
+    return out
 
 
 def _rowkey(r: str):

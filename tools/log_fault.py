@@ -94,7 +94,11 @@ def owner_problems(d, *, assign_root=None) -> list:
 def run(draft_path: Path, write: bool, *, vault: Path = None,
         benchmark: Path = BENCHMARK, clusters: Path = CLUSTERS,
         lock: Path = LOCK, quiet: bool = False, on: str = None,
-        assign_root=None) -> int:
+        assign_root=None, session: str = None) -> int:
+    # R-F91-7's closure: the LOGGER is stamped beside the owner - the declared
+    # session (--session, else AMOS_SESSION) and the harness's own session id
+    logged_by = (session or os.environ.get("AMOS_SESSION") or "").strip()
+    logger_id = os.environ.get("CLAUDE_CODE_SESSION_ID", "").strip()
     vault = vault or vault_log()
     say = (lambda *a: None) if quiet else print
     try:
@@ -153,11 +157,13 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
             if d.assign_to:
                 AS.hand(key, d.assign_to["session"], by=d.assign_to["handed_by"], on=on,
                         rows=[cl_id], root=assign_root,
-                        why=f"named at the door with {cl_id}")
+                        why=f"named at the door with {cl_id}",
+                        logged_by=logged_by, logger_session_id=logger_id)
                 owner = d.assign_to["session"]
             else:
                 owner = AS.add_row(key, cl_id, by="tools/log_fault.py", on=on,
-                                   root=assign_root)["session"]
+                                   root=assign_root, logged_by=logged_by,
+                                   logger_session_id=logger_id)["session"]
         except BaseException:
             for p in written:
                 p.write_bytes(originals[p])
@@ -179,6 +185,8 @@ def main(argv=None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--draft", type=Path)
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--session", help="the session running the door (default AMOS_SESSION); "
+                                      "stamped as logged_by (R-F91-7)")
     ap.add_argument("--propose", metavar="WHERE")
     ap.add_argument("--audit", action="store_true",
                     help="which door rules each EXISTING row fails (read-only)")
@@ -198,7 +206,7 @@ def main(argv=None) -> int:
     if not args.draft:
         ap.error("--draft, --propose or --audit")
     try:
-        return run(args.draft, args.write)
+        return run(args.draft, args.write, session=args.session)
     except FI.IntakeRefused as exc:
         print(f"REFUSED: {exc}")
         return 1

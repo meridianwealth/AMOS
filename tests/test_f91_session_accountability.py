@@ -229,11 +229,17 @@ def test_q1_a_declared_test_that_does_not_exist_is_named(tmp_path):
 def test_q3_a_red_another_open_fault_owns_is_excluded_and_named(tmp_path):
     nid = "tests/test_x.py::test_red"
     red = lambda ts: (False, "1 failed", [nid])
-    ok, why = _t_verify(tmp_path, tests_f=red,
+    # R-F91-7 E2/E3 (ratified 2026-10-19): the excusing row's cluster has an
+    # OPEN holder who is not the closer - the planted world carries one
+    other = "F98-OTHER"
+    clusters = dict(_cluster(), **{other: SimpleNamespace(key=other, rows=("239",), files=())})
+    for root in (tmp_path, tmp_path / "t"):
+        AS.hand(other, "s2", by="a", on="2026-10-30", rows=["CL-239"], root=root)
+    ok, why = _t_verify(tmp_path, tests_f=red, clusters=clusters,
                         open_rows_f=lambda: {"CL-239": f"| **CL-239** | ... `{nid}` ... |"})
     assert ok and "CL-239" in why and nid in why
     # twin: the owning row is FOLDED (absent from the open rows) -> still red
-    assert not _t_verify(tmp_path / "t", tests_f=red, open_rows_f=lambda: {})[0]
+    assert not _t_verify(tmp_path / "t", tests_f=red, clusters=clusters, open_rows_f=lambda: {})[0]
 
 
 def test_q3b_this_clusters_own_row_never_excuses_its_red(tmp_path):

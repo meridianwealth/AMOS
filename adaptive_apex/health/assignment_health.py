@@ -82,7 +82,7 @@ STALL_DAYS = 3            # R-F91-1, derived (see the docstring)
 #: accepted as stated. A ruling and a hand-out on the same date read silent.
 RULED_UNHELD_DAYS = 1
 RECORD = os.path.join("data", "health", "assignments_health.json")
-KINDS = ("STALL", "ORPHAN", "RELEASED_OPEN", "REOPENED", "RULED_UNHELD")
+KINDS = ("STALL", "ORPHAN", "RELEASED_OPEN", "REOPENED", "RULED_UNHELD", "EXCUSE_STALE")
 UNASSIGNED = "UNASSIGNED"
 REPO = Path(__file__).resolve().parents[2]
 
@@ -122,7 +122,8 @@ def assess(run_on: str, *, state: Dict[str, List[AS.Assignment]],
            progress_f: Callable[[str, Sequence[str], str, str], List[str]],
            claims: Sequence[dict], ruling_rows: set = frozenset(),
            reopen_f: Optional[Callable[[str, dict], None]] = None,
-           ruled: Optional[Dict[str, dict]] = None) -> dict:
+           ruled: Optional[Dict[str, dict]] = None,
+           red_f: Optional[Callable[[List[str]], set]] = None) -> dict:
     """Pure over its inputs (except `reopen_f`, the ruled act). Returns
     {findings, half_finished, waiting_on_ruling, checked}."""
     findings: List[dict] = []
@@ -169,6 +170,8 @@ def assess(run_on: str, *, state: Dict[str, List[AS.Assignment]],
                                        f"{rel[-1].get('on')} with row(s) "
                                        f"{['CL-' + r for r in open_now]} still open"})
     findings += ruled_unheld(run_on, state=state, ruled=ruled or {}, open_rows=open_rows)
+    if red_f is not None:
+        findings += excuse_stale(run_on, state=state, red_f=red_f)
     half = sorted({f["cluster"] for f in findings if f["kind"] in ("STALL", "RELEASED_OPEN")})
     return {"findings": findings, "half_finished": half, "waiting_on_ruling": waiting,
             "checked": sorted(state)}
@@ -198,6 +201,34 @@ def ruled_unheld(run_on: str, *, state: Dict[str, List[AS.Assignment]],
                                   f"{on} (recorded by {e.get('by')}) and no session holds it "
                                   f"after {_days(on, run_on)} day(s): hand it "
                                   f"(tools/assignments.py hand {cluster or '<cluster>'})"})
+    return out
+
+
+def excuse_stale(run_on: str, *, state: Dict[str, List[AS.Assignment]],
+                 red_f: Callable[[List[str]], set]) -> List[dict]:
+    """R-F91-7's closure, E6: an excused node id still red STALL_DAYS or more
+    after its FIRST excuse (a re-logged row never restarts the count), named
+    with the session that holds the debt."""
+    from adaptive_apex.governance.handoff_check import excuse_anchor
+    nids = sorted({n for hist in state.values() for a in hist for e in a.events
+                   if e.get("event") == "closed"
+                   for n in ((e.get("verdict") or {}).get("excused") or {})})
+    due = []
+    for n in nids:
+        anc = excuse_anchor(n, state)
+        if anc and _days(anc["on"], run_on) >= STALL_DAYS:
+            due.append((n, anc))
+    red = red_f([n for n, _ in due]) if due else set()
+    out = []
+    for n, anc in due:
+        if n not in red:
+            continue
+        holder = AS.current(anc.get("cluster") or "", state=state)
+        out.append({"kind": "EXCUSE_STALE", "cluster": anc.get("cluster") or "?",
+                    "session": holder.session if holder else UNASSIGNED,
+                    "detail": f"{n} was excused from {anc['excused_cluster']}'s close on "
+                              f"{anc['on']} by {anc.get('row')} and is still red after "
+                              f"{_days(anc['on'], run_on)} day(s) (N = {STALL_DAYS})"})
     return out
 
 
@@ -279,7 +310,9 @@ def assignments_receipts(run_on: str, repo: str = ".", shadow: bool = True,
                                                      open_rows=open_now, run_tests=run_tests),
                         progress_f=lambda c, rows, s, u: git_progress_days(c, rows, s, u, root),
                         claims=claims_rows(root), ruling_rows=ruling,
-                        reopen_f=reopen if live else None, ruled=ruled)
+                        reopen_f=reopen if live else None, ruled=ruled,
+                        red_f=(lambda ns: set(HC.run_pytest(ns, root)[2]) if ns else set())
+                        if run_tests else None)
         board = AS.scoreboard(AS.load(), result["half_finished"])
         if live:
             write_record(result, run_on, shadow, board, root)
