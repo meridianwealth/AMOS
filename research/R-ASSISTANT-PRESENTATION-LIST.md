@@ -217,3 +217,5 @@ Assignment 2026-10-19: F35-SITTING-RULING-ROUTE (CL-307, CL-313) re-handed prod-
 Correction 2026-10-19 (amos-assistant): F20-HEALTH-ESTATE / CL-312 re-recorded prod-e0 -> adaptive-apex-oneclick-prod-2f. Hussain had handed it directly to prod-2f in that session this morning; my hand to prod-e0 was an inference from his one word "cl312" here. My error. prod-e0 stood down before any commit.
 
 Assignments 2026-10-19 (amos-assistant; wave 1 fully held, three sessions free): F74-STANDING-REDS-UNOWNED (CL-239) -> prod-f7; F67-LIBRARY-RULE-FIDELITY (CL-206, CL-297) -> prod-7a; F82-NON-US-EQUITY-COST (CL-282, CL-300) -> prod-e0. Noted: prod-8a redirected by Hussain in-session to F86-WORK-ORDER-RETIREMENT; its F07 row stays OPEN with no progress.
+
+*2026-10-19 (amos-assistant):* CL-314 RULED by Hussain, "okay fix accepted. apply and have the engineer break test it once done." (addendum 792); relayed to prod-18 to build and break-test. Next in the queue: R-F67-1 (prod-7a, martingale_dca park).
