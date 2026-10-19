@@ -11,6 +11,8 @@ import json
 import os
 from pathlib import Path
 
+import pytest
+
 from adaptive_apex.health.monitors import MonitorContext, _UNI
 from adaptive_apex.health.stale_inputs import (
     QUESTION_ID, dated_literals, newer_siblings, stale_input_receipt)
@@ -58,6 +60,47 @@ def test_a_run_time_date_and_a_path_inside_prose_are_not_literals(tmp_path):
     literals, n_files = dated_literals(repo)
     assert literals == [] and n_files == 1
     assert stale_input_receipt("2026-10-02", repo)[0].outcome == "GREEN"
+
+
+_FAMILY = ["data/fab/cut_v-2026-09-04.json", "data/fab/cut_v-2026-10-01.json"]
+
+
+@pytest.mark.parametrize("code", [
+    'from pathlib import Path\ndef plant(root):\n'
+    '    (root / "data/fab/cut_v-2026-09-04.json").write_text("{}")\n',
+    'from pathlib import Path\ndef plant(root):\n'
+    '    Path(root, "data/fab/cut_v-2026-09-04.json").write_bytes(b"")\n',
+    'def plant():\n    with open("data/fab/cut_v-2026-09-04.json", "w") as fh:\n'
+    '        fh.write("{}")\n',
+    'def plant():\n    open("data/fab/cut_v-2026-09-04.json", mode="a").close()\n',
+], ids=["write_text", "Path-write_bytes", "open-w", "open-mode-a"])
+def test_a_write_target_is_set_aside_and_named_not_read_as_stale(tmp_path, code):
+    """THE TWIN (F74 / CL-321): a gate PLANTING a dated fixture reads nothing
+    live, so it is no stale input — but it is named, never dropped quietly."""
+    repo = _repo(tmp_path, code, _FAMILY)
+    receipt, stale = stale_input_receipt("2026-10-02", repo)
+    assert receipt.outcome == "GREEN" and stale == []
+    assert "1 write target(s) set aside" in receipt.detail
+    assert "adaptive_apex/reader.py:" in receipt.detail
+
+
+@pytest.mark.parametrize("code", [
+    'from pathlib import Path\ndef read(root):\n'
+    '    return (root / "data/fab/cut_v-2026-09-04.json").read_text()\n',
+    'import json\ndef read():\n    return json.load(open("data/fab/cut_v-2026-09-04.json"))\n',
+    'def read():\n    return open("data/fab/cut_v-2026-09-04.json", "r").read()\n',
+    'SRC = "data/fab/cut_v-2026-09-04.json"\ndef plant(root):\n    (root / SRC).write_text("{}")\n',
+    'from pathlib import Path\ndef both(root):\n'
+    '    (root / "data/fab/cut_v-2026-09-04.json").write_text("{}")\n'
+    '    return Path("data/fab/cut_v-2026-09-04.json").read_text()\n',
+], ids=["read_text", "json-open", "open-r", "via-a-name", "write-then-read"])
+def test_a_read_of_the_same_literal_is_still_stale(tmp_path, code):
+    """THE PLANT: every use that is not one of the named write shapes stays a
+    read — a literal bound to a name, a read in the same file as a write, a
+    plain `open` — so the narrowing cannot hide the defect the check is for."""
+    repo = _repo(tmp_path, code, _FAMILY)
+    receipt, stale = stale_input_receipt("2026-10-02", repo)
+    assert receipt.outcome == "AMBER" and len(stale) == 1, receipt.detail
 
 
 def test_a_family_member_is_matched_on_its_whole_name(tmp_path):
