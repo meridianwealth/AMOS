@@ -225,3 +225,21 @@ Assignments 2026-10-19 (amos-assistant; wave 1 fully held, three sessions free):
 *2026-10-19 (amos-assistant):* CL-45/51 presented (A ensemble vs B pooled, 0.95 merge line); on his question "is this method researched" I corrected my framing: the measurement (addendum 772, R-F12-registered-costs.md) is researched and break-tested but chooses nothing; B lead is t 1.9 and BTC-driven; the cost-conditional third design is unresearched. Hussain: "hold and resarch. there is a reason why I have asked each session to solve the rulings first with research and breaktesting for a proposal first. they should solve a ruling and then only they should bring me a provisional rulings". F12-ENSEMBLE-STATION handed to prod-c5 for the research and break-test; proposal to come in the usual form.
 
 Received 2026-10-19: prod-8a F86-WORK-ORDER-RETIREMENT HAND-OFF (addendum 793, 2824a13/350feff; vault 893f545; L74). No rulings. Provisionals R-F86-A and R-F86-1..8, all break-tested, in force awaiting presentation. Receipt RECORDED. F07 stays OPEN on prod-8a with no progress (his redirect).
+
+*2026-10-19 (amos-assistant):* D7 s3.2 RATIFIED by Hussain, "ratified" (addendum 796); amendment build plus CL-295 handed to prod-2f as F87. Remaining on his queue: R-F67-1, R-CC-1, CL-308; held for research: R-F91-7 (prod-18), CL-45/51 (prod-c5).
+
+*2026-10-19 (amos-assistant):* R-F67-1 RULED by Hussain, park martingale_dca ("yes for both", addendum 797); FX aligned-daily-candle brief APPROVED for F14 (modular, research and break-test while building). R-F14-1 stays on interim (a). Unpresented: R-F14-2, R-CC-1, CL-308.
+
+*2026-10-19 (amos-assistant):* R-F14-2 RATIFIED by Hussain, "yes" (addendum 798). Unpresented: R-CC-1, CL-308; plus prod-8a F86 R-F86-A and R-F86-1..8, prod-18 R-F91-2..6 style provisionals, F21/F47/F05 provisionals, awaiting presentation.
+
+*2026-10-19 (amos-assistant):* R-CC-1 RATIFIED by Hussain, "yes" (addendum 799); CL-298 ruled record-now-gate-later; F88-CREATION-E-FORM handed to prod-7a. Unpresented: CL-308.
+
+Received 2026-10-19: prod-2f F20-HEALTH-ESTATE HAND-OFF (addendum 794, f272f27; vault 9e06740). No rulings, no provisionals. Receipt RECORDED. F87 / D7 s3.2 build awaits Hussain word for prod-2f (one-cluster brief).
+
+Received 2026-10-19: prod-49 F14-VENDOR-FETCH-AND-TIME HAND-OFF for the five rows (addendum 800, 2c2c6f8; vault caf35d7; L75). No rulings; R-F14-1 provisional (interim, to be superseded by the FX candle build). The FX aligned-daily-candle build (addendum 797) is separate, in progress. Receipt RECORDED.
+
+*2026-10-19 (amos-assistant):* FX aligned-daily-candle build (CL-327, F14 #2, addendum 797) released to prod-49 on Hussain word that its context is fresh; handover research/HANDOVER-F14-fx-aligned-candle.md. prod-2f stays idle pending his word on F87 / D7 s3.2.
+
+*2026-10-19 (amos-assistant):* Hussain, asked whether prod-2f takes D7 s3.2 now: "ys". prod-2f started on F87 / D7 s3.2 (addendum 796).
+
+Received 2026-10-19: prod-07 F35-SITTING-RULING-ROUTE HAND-OFF (addendum 795, d86eb2c/606b5fa; vault 5cb6d00 and five live writer cells). No rulings, no provisionals. The record_ruling writer ran live for CL-72, CL-279, CL-105, CL-48, CL-45, CL-51: the earlier pending vault-cell write is DONE by the tool. Receipt RECORDED. Flag: CL-279 Status still OPEN though F47 built it.
