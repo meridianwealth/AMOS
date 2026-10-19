@@ -963,6 +963,21 @@ CL_DISPOSITION: dict = {
     # session fills the owner (CL-313). Same done sitting, so no register row
     # is owed (research/R-CL313-ruling-anchor.md).
     "313": FOLDED_DONE,
+    # F74 (CL-239, session prod-f7, addendum 805) — every standing red now
+    # has an OWNER by exact pytest node id (CL-317, CL-318, CL-320, CL-321,
+    # CL-322, OPEN in F74, each naming its node so the F91 verifier reads it)
+    # or is FIXED (the hash scan at f290a95, the decline pin at bb612fb, the
+    # R-COV-18 record in addendum 805). No register row: an instance of the
+    # verifier's rule, which F91 built.
+    "239": FOLDED_DONE,
+    # F74 — the scenario declines re-read against the eight modules arrived
+    # since 2026-10-08, harvest NIL, VERIFIED_ON 2026-10-19 (bb612fb).
+    "316": FOLDED_DONE,
+    # F74 — R-COV-18's owed ledger record written (addendum 805) and the
+    # register promoted to IN_FORCE on it; its trigger read reconciled with
+    # the act's own note (R-F74-1; addendum 802 records its presentation)
+    # and made checkable by a test.
+    "319": FOLDED_DONE,
     # F36 — the ledger stager names text that travels INSIDE an existing
     # addendum (a peer's dated note or struck correction), per block, beside
     # the new headings it already named (CL-133). Attaches to L10, the row

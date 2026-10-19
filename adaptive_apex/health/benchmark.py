@@ -809,10 +809,33 @@ FAULT_CLASS: Dict[str, str] = {
     # two owners of what an addendum's hex token means: the verifier and
     # CL-167's evidence form
     "CL-315": "K05",
+    # the scenario declines' verified module surface is two weeks behind the
+    # tree and still read as current
+    "CL-316": "K04",
+    # a test's literal floor and the weekly-ruled table size disagree, so the
+    # precondition fires on a working loader
+    "CL-317": "K05",
+    # two faults classed K17 that the protocol reference's own item mapping
+    # does not name
+    "CL-318": "K05",
+    # a ruling whose register status, ledger record and trigger condition say
+    # three different things
+    "CL-319": "K05",
+    # a corpus premise a row was built on no longer holds on the live ledger
+    # and is still read
+    "CL-320": "K04",
+    # a stale-input scan reads a planted fixture's write target as a live read
+    "CL-321": "K05",
+    # new research notes lacking R-24 legs are absorbed into one standing red
+    # and reach no author
+    "CL-322": "K12",
     # the hand-off verifier's T pins the test file at HEAD and reads the
     # module under test live; one peer's uncommitted disposition reopens every
     # concurrent cluster
     "CL-325": "K05",
+    # two owners disagree on the ensemble's cost: the spec's averaged position
+    # and the station's averaged net streams
+    "CL-326": "K05",
     # FX daily candles end at a different hour per pair (vendor cutoff); fix
     # is a built aligned candle (addendum 797)
     "CL-327": "K11",

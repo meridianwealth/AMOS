@@ -428,6 +428,27 @@ def test_c3_4_carries_no_known_defect_and_the_reason_is_checkable():
     assert "exit_side_available" in source
 
 
+def test_c3_4_is_blocked_on_the_thin_segment_never_on_the_book_again():
+    """**R-COV-18's trigger, made checkable (2026-10-19, F74 / CL-319).**
+
+    R-COV-18 discharged the ORDER-BOOK condition for both C3 members; C3-4
+    then declined on a second blocker, its thin-segment scope. The register's
+    trigger reads that the ruling is undone if C3-4 names the order-book
+    unblocker again — and before this test nothing failed when it did:
+    planting `_C3_BLOCKED["C3-4"]` back onto `order_book_unblocker()` left
+    every other test in this file green.
+    """
+    from adaptive_apex.runtime.universe_applicability import thin_segment_unblocker
+    from adaptive_apex.scenarios.apex_harness_m11 import _C3_BLOCKED
+
+    entry = _C3_BLOCKED["C3-4"]
+    assert entry.route is Route.BLOCKED
+    assert entry.unblocked_by == thin_segment_unblocker()
+    assert entry.unblocked_by != order_book_unblocker(), (
+        "C3-4 names the order-book unblocker again: R-COV-18 discharged that "
+        "condition, so this is the ruling's trigger, not a test to update")
+
+
 # ═══════════════════════════ nothing scored, nothing moved
 
 

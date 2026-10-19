@@ -2321,13 +2321,25 @@ RULINGS: tuple = (
         ruling_id="R-COV-18",
         ratified_on="2026-08-21",
         ratified_by="Hussain",
-        status=RulingStatus.PENDING_RECORD,
-        pending_reason=(
-            "The MILESTONE_LEDGER.md addendum for this act is not yet "
-            "written. The ruling is ratified and binding — C3-2 and C3-4 "
-            "score today — but the ledger entry recording the act, its "
-            "measured effect on the gate, and the two disclosed facts is "
-            "still owed. It moves to IN_FORCE when that addendum lands."),
+        # ~~PENDING_RECORD~~ -> **IN_FORCE, promoted 2026-10-19 (F74 / CL-319,
+        # session prod-f7).** The debt the struck `pending_reason` named — *"the
+        # ledger entry recording the act, its measured effect on the gate, and
+        # the two disclosed facts"* — is ledger addendum 805, which records
+        # all three. Until then every ledger mention of this id was a SUITE
+        # NOTE naming the red the two-way conformance check raised (the first
+        # at addendum 625), never the act, so promoting on those would have
+        # asserted a record that did not exist. The struck reason said "C3-2
+        # and C3-4 score today"; measured on 2026-10-19, C3-2 classifies RUN
+        # and passes, and C3-4 classifies NOT_REGISTRABLE — it was scored the
+        # same day, failed class 3 on a segment no reachable position is in,
+        # and was re-blocked on `thin_segment_unblocker()`, the second blocker
+        # the first one hid (its own note in `apex_harness_m11._C3_BLOCKED`).
+        # The struck `pending_reason`, whole: ~~"The MILESTONE_LEDGER.md
+        # addendum for this act is not yet written. The ruling is ratified and
+        # binding — C3-2 and C3-4 score today — but the ledger entry recording
+        # the act, its measured effect on the gate, and the two disclosed facts
+        # is still owed. It moves to IN_FORCE when that addendum lands."~~
+        status=RulingStatus.IN_FORCE,
         # LEDGER_FORMULATION, not OPERATOR_VERBATIM, and the distinction is
         # real: the operator ratified the disposition change in a sentence
         # ("do it with my ratification"), and the text below is this session's
@@ -2335,9 +2347,25 @@ RULINGS: tuple = (
         # them beforehand. Recording it as verbatim would claim they authored
         # wording they never saw.
         text_provenance="LEDGER_FORMULATION",
+        # ~~"`classify('C3-2')` or `classify('C3-4')` returns anything other
+        # than RUN. Checked mechanically by the scenario-results tests."~~
+        # **Struck 2026-10-19 (F74 / CL-319; R-F74-1, self-resolved,
+        # provisional):** it read TRIPPED since 2026-08-21 while the same act's
+        # note in `apex_harness_m11._C3_BLOCKED` says "R-COV-18 is unaffected"
+        # by C3-4's second blocker, and no test evaluated it. What the ruling
+        # discharged is the ORDER-BOOK condition, for both members; the
+        # condition below reads that; the C3-4 clause was checked by nothing
+        # until the test it names was added the same day.
         trigger_condition=(
-            "`classify('C3-2')` or `classify('C3-4')` returns anything other "
-            "than RUN. Checked mechanically by the scenario-results tests."),
+            "`classify('C3-2')` returns anything other than RUN, or C3-4's "
+            "decline names the order-book unblocker again (its route is "
+            "blocked on `thin_segment_unblocker()`, never on "
+            "`order_book_unblocker()`). Checked by "
+            "tests/test_c3_reclassification.py "
+            "test_c3_members_carry_the_disposition_their_rulings_gave_them "
+            "(C3-2) and "
+            "test_c3_4_is_blocked_on_the_thin_segment_never_on_the_book_again "
+            "(C3-4), each shown to fail on its own plant."),
         text=("C3-2 and C3-4 MOVE FROM BLOCKED-AND-RAISED-TO-ARCHITECTURE TO "
               "SCORED. Their unblocker — an order-book feed — is met: "
               "`data_vendors/kraken_depth_adapter.py` acquires Kraken's public "

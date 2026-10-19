@@ -296,7 +296,7 @@ CLUSTERS = (
                   "than the family's average; and experiment E1 was never "
                   "run, where the pooled fit wins and today's cited defaults "
                   "come LAST",
-        rows=("45", "51"),
+        rows=("45", "51", "326"),
         files=("adaptive_apex/research/spec_ensemble.py",
                "amos_creation_loop_v21.yaml"),
         tier=2,
@@ -1039,7 +1039,7 @@ CLUSTERS = (
     Cluster(
         key="F74-STANDING-REDS-UNOWNED",
         mechanism="tripwire tests that fire on a real change are recorded in each suite note as baseline reds and routed to no owner, so the trip is never acted on",
-        rows=("239",),
+        rows=("239", "316", "317", "318", "319", "320", "321", "322"),
         files=("tools/known_failures.py",),
         tier=3,
         note="Logged 2026-10-13 from the suite notes of addenda 681-698; one row per pin may be split out when folded.",

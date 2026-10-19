@@ -772,7 +772,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 50~~
 #: ~~UNFOLDED_CL_BASELINE = 46~~   # LOWERED 2026-10-19 by the F14 fold (prod-49; CL-10, CL-16, CL-66, CL-72, CL-214 folded onto L75 CR-VENDOR-FETCH-AND-TIME; and +1 for CL-325, logged through the door by prod-2f at 7480b71 and OPEN, so HEAD's 50 read 51 before this fold) MEASURED with build_index() and this file's own filter against the live vault on the blob committed
 #: ~~UNFOLDED_CL_BASELINE = 45~~   # LOWERED 2026-10-19 by the F67 fold (prod-7a, addendum 801; -2: CL-206 and CL-297 folded onto L76 CR-LIBRARY-RULE-FIDELITY; +1 for CL-326, a peer's door row on the vault working copy, uncommitted and not this fold's) MEASURED with build_index() and this file's own filter against the live vault on the blob committed (base 2c2c6f8)
-UNFOLDED_CL_BASELINE = 44   # LOWERED 2026-10-19 by the F35 fourth fold (prod-07; -2: CL-307 and CL-313 DONE with dispositions, no register row) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (8cde48a plus exactly these two dispositions) in a throwaway worktree against the live vault working copy
+#: ~~UNFOLDED_CL_BASELINE = 44~~   # LOWERED 2026-10-19 by the F35 fourth fold (prod-07; -2: CL-307 and CL-313 DONE with dispositions, no register row) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (8cde48a plus exactly these two dispositions) in a throwaway worktree against the live vault working copy
+UNFOLDED_CL_BASELINE = 41   # 2026-10-19 by F74 (prod-f7, addendum 805; +7 for CL-316..CL-322 logged OPEN through the door and already counted at 44, -3 for CL-239, CL-316 and CL-319 FOLDED_DONE) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (947729c plus exactly these three dispositions) against the LIVE vault working copy, the vault this test reads: 41 (44 with HEAD's dispositions; HEAD's 44 already counted the seven door rows, on disk since they were logged). Against vault HEAD cdc88ad plus exactly the seven rows, in a temp copy: 39; the difference is peers' uncommitted door rows
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1565,6 +1566,9 @@ FOLDED_CL_IDS = frozenset({
     "297",    # L76 CR-LIBRARY-RULE-FIDELITY — the EMA cache serves an entry only to the series it was computed from (F67, prod-7a, addendum 801)
     "307",    # F35 DONE (no register row; built on CL-89's done sitting) — the ruling writer closed: HEAD-lag commit, the commit route, notes read; its first live run (F35, prod-07, 2026-10-19)
     "313",    # F35 DONE (no register row) — a ruling that names no owner is anchored or listed RULED, OWNED BY NO ROW; the writer composes the door's draft (F35, prod-07, 2026-10-19)
+    "239",    # F74 DONE (no register row) — every standing red owned by node id or fixed (F74, prod-f7, 2026-10-19)
+    "316",    # F74 DONE (no register row) — the scenario declines re-read, harvest NIL (F74, prod-f7, 2026-10-19)
+    "319",    # F74 DONE (no register row) — R-COV-18 recorded and promoted IN_FORCE (F74, prod-f7, 2026-10-19)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
