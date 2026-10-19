@@ -482,7 +482,7 @@ def run_full_assurance(run_on: str, root: str = ".",
         # receipts and folds its lines into the report.
         v9_lines.update(work_order_inlet(
             section_state.get("findings", []), run_on, health_root=health_root, root=root,
-            night=list(night) + graded_this_run, effective=effective))
+            night=list(night) + list(graded_this_run), effective=effective))
         return []
 
     guarded("capability reconciliation", _capability)
