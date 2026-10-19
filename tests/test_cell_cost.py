@@ -86,11 +86,43 @@ def test_the_fallback_kind_is_what_the_instrument_IS(sym, via, want):
 # ───────────────────────────────────────── the interim
 
 def test_the_fx_floor_is_IBKRs_published_commission_from_the_registrys_own_builder():
-    """0.20 bps and a USD 2.00 minimum a side, at USD 5,000: 2 x (0.20 + 4.00)."""
+    """0.20 bps with a USD 2.00 MINIMUM a side, at USD 5,000: 2 x max(0.20, 4.00) = 8.0.
+    Re-pointed 2026-10-19 (CL-329): this pin read 8.4, the ADD form 2 x (0.20 + 4.00),
+    and so encoded the defect the registry corrected in CL-300."""
     ki = cc.kind_interim("fx", symbol="AUDCAD.FOREX", as_of=ON,
                          crypto_rt=0.016, equity_rt=0.001102)
-    assert ki.round_trip * 1e4 == pytest.approx(8.4, abs=1e-6)
+    assert ki.round_trip * 1e4 == pytest.approx(8.0, abs=1e-6)
     assert "FLOOR" in ki.basis and "LOWER BOUND" in ki.basis
+
+
+def test_the_fx_floor_equals_the_registrys_own_minimum_form_at_every_notional():
+    """TWIN (CL-329): the floor IS the registry's minimum-form resolution of its own
+    builder, at every notional, both legs — no figure re-typed in cell_cost."""
+    from datetime import date
+    from adaptive_apex.execution.cost_registry import CostRegistry, fx_cross_ibkr_interim, minimum_form
+    day = date(2026, 10, 19)
+    for n in (1_000.0, 5_000.0, 20_000.0, 100_000.0, 1_000_000.0):
+        reg = CostRegistry()
+        reg.register(minimum_form(fx_cross_ibkr_interim("AUDCAD.FOREX", 0.0, effective_from=day, recorded_at=day)))
+        want = sum(reg.resolve(instrument_id="AUDCAD.FOREX", venue_id="ibkr", account_class="retail_spot", side=s,
+                               size_usd=n, as_of_timestamp=day, known_by=day).total_bps
+                   for s in ("BUY", "SELL_TO_CLOSE"))
+        assert cc._fx_commission_floor_bps("AUDCAD.FOREX", day, n) == pytest.approx(want, abs=1e-9)
+
+
+def test_PLANT_the_add_form_floor_over_states_by_the_rate_twice():
+    """PLANT (CL-329): the builder's default ADD form, the defect — RED against the floor by
+    exactly 2 x 0.20 bps wherever the minimum binds."""
+    from datetime import date
+    from adaptive_apex.execution.cost_registry import CostRegistry, fx_cross_ibkr_interim
+    day = date(2026, 10, 19)
+    reg = CostRegistry()
+    reg.register(fx_cross_ibkr_interim("AUDCAD.FOREX", 0.0, effective_from=day, recorded_at=day))
+    add = sum(reg.resolve(instrument_id="AUDCAD.FOREX", venue_id="ibkr", account_class="retail_spot", side=s,
+                          size_usd=5_000.0, as_of_timestamp=day, known_by=day).total_bps
+              for s in ("BUY", "SELL_TO_CLOSE"))
+    assert add == pytest.approx(8.4, abs=1e-6)
+    assert add - cc._fx_commission_floor_bps("AUDCAD.FOREX", day, 5_000.0) == pytest.approx(0.4, abs=1e-6)
 
 
 def test_with_enough_peers_the_interim_is_their_MEDIAN_never_below_the_floor():
@@ -122,7 +154,13 @@ def test_an_fx_block_is_carried_to_the_creation_notional_keeping_its_spread():
            "notional_usd": 1000.0, "asset_class": "forex",
            "source": "venue_measurement"}
     rt, note = cc.block_round_trip(blk, "fx", as_of=ON)
+    # NOT re-pointed by CL-329 (2026-10-19), and measured before saying so: the carry subtracts
+    # the floor at the measured size and adds it at the new one, and the form's 0.40 cancels
+    # between two sizes below the crossover. This block was MEASURED under the ADD form (its
+    # 43.623 embeds commission 40.40), so the minimum-form floor reads its spread part as
+    # 3.623 and the carried total is the same 11.623: 8.0 + 3.623 == 8.4 + 3.223
     assert rt * 1e4 == pytest.approx(8.4 + 3.2230, abs=1e-3)
+    assert rt * 1e4 == pytest.approx(8.0 + 3.6230, abs=1e-3)
     assert "rebased" in note
     crypto = dict(blk, instrument="HMSTR-USD", asset_class="crypto")
     assert cc.block_round_trip(crypto, "crypto", as_of=ON)[0] == blk["round_trip"]
@@ -203,7 +241,8 @@ def test_the_loop_prices_a_REGISTERED_instrument_from_the_registry_whatever_its_
 def test_the_loop_charges_an_unregistered_fx_pair_its_KIND_not_its_bucket():
     got = _prepare(_loop_unregistered(), "AUDCAD.FOREX", "equities_singles")
     assert got.cost_source == "class_interim"
-    assert got.cost * 1e4 == pytest.approx(8.4, abs=1e-6)
+    # re-pointed 2026-10-19 (CL-329): the minimum form's 8.0 (was 8.4, the ADD form)
+    assert got.cost * 1e4 == pytest.approx(8.0, abs=1e-6)
     assert "'fx'" in got.cost_basis and "equities_singles" in got.cost_basis
     assert "NOT a measurement of this instrument" in got.cost_basis
     assert "T2 CANNOT PRICE" in got.cost_basis

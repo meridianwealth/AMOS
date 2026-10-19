@@ -1718,6 +1718,11 @@ CL_DISPOSITION: dict = {
     # derived per exchange, and the fx crosses' minimum is a floor; L79 closed.
     "282": "CR-NON-US-EQUITY-COST",
     "300": "CR-NON-US-EQUITY-COST",
+    # F10 / CL-329 (2026-10-19, prod-07): creation's fx commission floor on the
+    # registry's MINIMUM form (cost_registry.minimum_form, CL-300's move) —
+    # 8.0 bps a round trip at USD 5,000, not the ADD form's 8.4; no live
+    # judged charge moved (research/R-CL329-fx-floor-minimum-form.md).
+    "329": "CR-COST-KNOWLEDGE-AND-BOUNDS",
     # F05 SPAWN-ROUTE-AND-EDGE-MAP (2026-10-17, session prod-2f, addendum 781):
     # how a strategy was born is a closed, versioned ROUTE the spawn door
     # reads (`research/creation_route.py`) and every record carries as a

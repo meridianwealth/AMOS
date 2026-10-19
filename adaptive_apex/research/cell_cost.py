@@ -258,13 +258,19 @@ class KindInterim:
 @lru_cache(maxsize=4096)
 def _fx_commission_floor_bps(symbol: str, day: date, notional_usd: float) -> float:
     """IBKR's published fx commission, both legs, at the notional — computed by
-    the registry's OWN fx builder on a scratch registry, spread set to zero."""
+    the registry's OWN fx builder on a scratch registry, spread set to zero,
+    on the registry's MINIMUM form (max(USD 2.00, 0.20 bps) a side; CL-300's
+    move, `minimum_form`, so no figure is re-typed here). Until CL-329
+    (2026-10-19) this built the builder's default ADD form and over-stated the
+    round trip by exactly 0.40 bps wherever the minimum binds (8.4 against the
+    published 8.0 at USD 5,000). A correction restates the past: the minimum
+    form is read at every date, as the registry reads its own restated rows."""
     from adaptive_apex.execution.cost_registry import (
-        CostRegistry, fx_cross_ibkr_interim,
+        CostRegistry, fx_cross_ibkr_interim, minimum_form,
     )
     reg = CostRegistry()
-    reg.register(fx_cross_ibkr_interim(symbol, 0.0, effective_from=day,
-                                       recorded_at=day))
+    reg.register(minimum_form(fx_cross_ibkr_interim(symbol, 0.0, effective_from=day,
+                                                    recorded_at=day)))
     tot = 0.0
     for side in ("BUY", "SELL_TO_CLOSE"):
         tot += reg.resolve(instrument_id=symbol, venue_id="ibkr",

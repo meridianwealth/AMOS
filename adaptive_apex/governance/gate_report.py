@@ -1126,6 +1126,15 @@ NON_RECORD_SITES = {
             "after the two-rows-only proof and a SOUND shape read; it writes no record under "
             "artifacts/",
     },
+    # prod-07's F10 / CL-329 register apply script (2026-10-19). Read before
+    # declaring: one writer, the vault register.
+    'tools/fold_pending/F10_cl329_apply_fold.py': {
+        'with open(tmp, "wb") as fh:':
+            "the CL-329 vault apply script's one writer: a temp file beside the vault register "
+            "05-build/open-items.md under ~/Documents/AMOS-vault, landed by durable_replace only "
+            "after the one-row-only proof and a SOUND shape read; it writes no record under "
+            "artifacts/",
+    },
     'adaptive_apex/data_vendors/aux_feeds.py': {
         'with open(tmp, "w", encoding="utf-8", newline="") as fh:':
             "the aux producers' one writer (_durable_write): a temp file beside its target "
