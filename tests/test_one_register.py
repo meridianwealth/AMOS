@@ -1516,6 +1516,8 @@ FOLDED_CL_IDS = frozenset({
     "323",    # L72 CR-SESSION-ACCOUNTABILITY - the nightly's estate-copy guard no longer rebinds `live` (F91, FIXED 2ac5e37)
     "324",    # L72 CR-SESSION-ACCOUNTABILITY - the verifier reads the fault log's path without importing the door, HC-39d (F91, FIXED 2ac5e37)
     "325",    # L72 CR-SESSION-ACCOUNTABILITY - the verifier's T reruns the selection in a worktree of HEAD (F91, FIXED dd743f3)
+    "337",    # L72 CR-SESSION-ACCOUNTABILITY - the T verdict names every red with its reading (F91, FIXED 7cf7e00)
+    "338",    # L72 CR-SESSION-ACCOUNTABILITY - each close's HEAD copy of a test file has its own name, created exclusively (F91, FIXED 0531819)
     "292",    # L68 CR-RESTATED-CACHES - the source identity is asked of the data layer, never re-derived beside the live cache (F29 follow-up, FIXED, 8020622)
     "285",    # L58 CR-DATA-ACTS - the pre-sample block records the series it was cut against and the seam is re-read against the series now (CL-285, F70 close)
     "216",    # L61 CR-COST-NOTIONAL-BASIS — a measured block says where its figure is true, reads the row's map, declares a touch figure a lower bound; the carry starts from the figure's size (F10)

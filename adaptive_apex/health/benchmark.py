@@ -876,6 +876,13 @@ FAULT_CLASS: Dict[str, str] = {
     # a standing loop's store rewritten in place, tearable by the manager's
     # tree-kill on restart
     "CL-336": "K10",
+    # the verifier knows each red's reading (at HEAD, live only) and the
+    # verdict does not carry it, so the closer and the verifier hold two
+    # readings of one red
+    "CL-337": "K05",
+    # two concurrent closes are two writers of one temp path in the shared
+    # tree, each owning its lifetime
+    "CL-338": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

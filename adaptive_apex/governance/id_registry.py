@@ -1554,6 +1554,12 @@ CL_DISPOSITION: dict = {
     # the verifier's T check reruns the close's selection in a worktree of
     # HEAD (addendum 6 of the F91 gate); FIXED in dd743f3
     "325": "CR-SESSION-ACCOUNTABILITY",
+    # the verifier's T verdict names every red with where it was read red
+    # (CL-325's rerun, the HEAD worktree); FIXED in 7cf7e00
+    "337": "CR-SESSION-ACCOUNTABILITY",
+    # two concurrent closes no longer share one HEAD-copy path; FIXED in
+    # 0531819
+    "338": "CR-SESSION-ACCOUNTABILITY",
     "285": "CR-DATA-ACTS",
     # F64 RCL16-RETURN-UNITS (2026-10-13, session f64, addendum 696): the
     # creation limit was always fed log returns (the row's figures were a
