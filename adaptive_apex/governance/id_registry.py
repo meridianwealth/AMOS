@@ -1714,6 +1714,10 @@ CL_DISPOSITION: dict = {
     # F10, the check repair of its own gate (2026-10-17, prod-07, onto L67):
     # the clean kappa subset has one owner and I9 cannot pass on no bound.
     "306": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    # F82 (2026-10-19, prod-e0, ledger addendum 811): a non-US equity is
+    # derived per exchange, and the fx crosses' minimum is a floor; L79 closed.
+    "282": "CR-NON-US-EQUITY-COST",
+    "300": "CR-NON-US-EQUITY-COST",
     # F05 SPAWN-ROUTE-AND-EDGE-MAP (2026-10-17, session prod-2f, addendum 781):
     # how a strategy was born is a closed, versioned ROUTE the spawn door
     # reads (`research/creation_route.py`) and every record carries as a

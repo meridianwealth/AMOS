@@ -844,6 +844,21 @@ FAULT_CLASS: Dict[str, str] = {
     # F88 leftover: a §E slot (the candidate's R1 basis) that no owner ever
     # filled for three families
     "CL-328": "K16",
+    # creation's fx floor keeps the add form the registry corrected (CL-300)
+    "CL-329": "K05",
+    # every schedule's fx_conversion_bps is the constant 0.0, though the account
+    # trades outside its base currency (K02; first logged K17, reclassed the same
+    # day before landing: K17 is the protocol-reference class, R-F74-2)
+    "CL-330": "K02",
+    # the spread estimator reads vendor print bounce in the bars as a quoted
+    # spread
+    "CL-331": "K04",
+    # paper's notional-free fx class figure and the registry's per-order
+    # minimum disagree on the fx commission below USD 100k
+    "CL-332": "K05",
+    # a test's skip reads the cache folder's existence while other tests
+    # create the folder, so order decides its verdict
+    "CL-333": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

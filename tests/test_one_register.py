@@ -777,7 +777,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 45~~   # MEASURED 2026-10-19 by the F14 second fold (prod-49, addendum 806; -1: CL-327 folded onto L77 CR-FX-ALIGNED-CANDLE; +5: CL-328 (prod-7a, F92) and CL-329..CL-332, peers' door rows on disk in the vault and not yet committed, RAISED and NAMED, never claimed) with build_index() and this file's own filter against the live vault, on HEAD 5d1cb86 plus exactly this disposition
 #: ~~UNFOLDED_CL_BASELINE = 44~~   # LOWERED 2026-10-19 by the F88 fold (prod-7a, addendum 807; -1: CL-298 folded onto L78 CR-CREATION-E-FORM; CL-328, logged OPEN by the same fold, was already counted in 45) MEASURED with build_index() and this file's own filter against the live vault on the blob committed (base 6eb6343)
 #: ~~UNFOLDED_CL_BASELINE = 43~~   # 2026-10-19 by F74 (prod-f7; CL-318 RULED in addendum 808 and CL-321 fixed at 1847102, both FOLDED_DONE) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (e812066 plus exactly these two dispositions) against the LIVE vault working copy: 43 (45 with HEAD's dispositions)
-UNFOLDED_CL_BASELINE = 42   # 2026-10-19 by F74 (prod-f7; CL-320 FOLDED_DONE) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (79ee88e plus exactly this disposition) against the LIVE vault working copy: 42 (43 with HEAD's dispositions)
+#: ~~UNFOLDED_CL_BASELINE = 42~~   # superseded 2026-10-19 by the F82 fold below
+UNFOLDED_CL_BASELINE = 41   # LOWERED 2026-10-19 by the F82 fold (prod-e0, addendum 811; CL-282 and CL-300 folded onto L79 CR-NON-US-EQUITY-COST) MEASURED with build_index() and this file's own filter in a throwaway worktree of HEAD-plus-mine against the LIVE vault working copy, the vault this test reads: 41 (43 with HEAD's dispositions); the count includes CL-329..CL-333, logged OPEN through the door by the same build, and peers' uncommitted door rows, which are not this fold's
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1554,6 +1555,8 @@ FOLDED_CL_IDS = frozenset({
               # read 48 undeclared against prod-c5's 47 — the -1 is "259" (this fold), the +1s are CL-278 (a peer's logged fault, its session's to raise)
               # and CL-279 (logged through the door by this fold, OPEN in F47). Net for this fold: 0; the literal is a peer's line and is not touched here.
     "279",    # L33 CR-HELD-BOOK-SERIES — both money-path readers stand on the newest ADJUSTED source by its own record (CL-279, ruled in addendum 751; built by prod-e0, 2026-10-17, addendum 777)
+    "282",    # L79 CR-NON-US-EQUITY-COST - an unregistered non-US equity is derived per exchange on CL-224's footing (built by prod-e0, 2026-10-19, addendum 811)
+    "300",    # L79 CR-NON-US-EQUITY-COST - the fx crosses' USD 2.00 is a floor, v3 restated over v2 as a CORRECTION (built by prod-e0, 2026-10-19, addendum 811)
     "284",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — creation's LIQUID_TICK case removed (CL-284, ruled in addendum 765; built by prod-07, 2026-10-17): a quote record where one exists, else the thin rule regardless of volume
     "306",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS — the gate's clean kappa subset has one owner (kappa_estimate.clean_subset) and I9 cannot pass on no bound (CL-306, prod-07, 2026-10-17)
     "42",    # L71 CR-SPAWN-ROUTE-AND-EDGE-MAP - the spawn door reads the ruled route vocabulary: three OPEN, two SHUT, three UNRULED (F05, addendum 781)

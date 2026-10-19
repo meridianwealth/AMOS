@@ -87217,3 +87217,170 @@ RULINGS: CL-334 RULED by Hussain, *"yes."*; none self-resolved. Open on his queu
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
 
 *Dated note, 2026-10-19 (amos-assistant):* evidence for addendum 810: the tester state it cites as still appended is `data/tester/t1_state.jsonl`, snapshotted as evidence@0183c5b60589:data/tester/t1_state.jsonl (taken 2026-10-19 after the file was written 14:17, latest bar 2026-10-16).
+
+## Addendum 811 — F82 `NON-US-EQUITY-COST` DONE: CL-282 and CL-300 folded onto the new register row `L79 CR-NON-US-EQUITY-COST` (session prod-e0, handed by amos-assistant 2026-10-19)
+
+**The gap (R3), named before the build.**
+- **CL-282.** Creation charged every unregistered NON-US equity the declared
+  11.02 bps constant, with no floor and no bound. 122 universe names stood on
+  one LSE ETF's rate.
+- **CL-300.** The three fx crosses' USD 2.00 per-order minimum was modelled
+  as a flat ADD on top of the 0.20 bps rate. IBKR publishes max(USD 2.00,
+  0.20 bps x notional), the form EURUSD.FOREX v1 and ISUS v3 already used.
+
+**Built** (repo db4617f; research note `research/R-F82-non-us-equity-cost.md`).
+
+*CL-300.*
+- `cost_registry` registers CHFSGD, CHFZAR and MXNZAR v3 from 2026-10-19 on
+  the MINIMUM form. Each is v2 with one field moved: `minimum_form`, the one
+  owner of that move. CHFSGD keeps its doubled synthetic figures, max(USD
+  4.00, 0.40 bps).
+- `VERSION_STEPS` classifies each 2 to 3 step a CORRECTION, restated over
+  v2's range exactly as ISUS v2 was. The route is delegated under
+  R-COST-CORRECTIONS (addendum 665).
+- v2 CLOSES on the effective date and is retained.
+
+*CL-282.*
+- `cost_registry.NON_US_EQUITY_TIERED` is data only: 12 exchanges, each with
+  commission, every-trade levies and conditional taxes, and each sourced.
+  Every IBKR host returned 403, so the figures are grade-secondary and carry
+  VERIFY; LSE reads ISUS v3's MEASURED constants.
+- `cell_cost.derive_non_us_equity` stands on CL-224's footing:
+  - a TRUE floor: commission plus every-trade levies, with everything
+    omitted non-negative;
+  - the conditional taxes in the charge, each condition named (HK stamp
+    duty, UK SDRT, French FTT, Korea STT);
+  - Roll-15m's one-sided 99% upper bound where identified, never below the
+    constant;
+  - otherwise the larger of the fees and the constant.
+- It is opt-in through `kind_interim(..., derive_non_us=True)`, which the
+  creation loop passes at both calls. The default contract and CL-224's own
+  pin do not move.
+
+**Measured, derived from data.**
+
+*CL-300.*
+- Lookups: 45 of 100 move; every point-in-time lookup before 2026-10-19 is
+  unchanged.
+- Creation's registry charge at USD 5,000, round trip: CHFZAR 9.709 to
+  9.309, CHFSGD 17.352 to 16.552, MXNZAR 14.40 to 14.00 bps.
+- The fx class figure does NOT move. 6.20 bps a side never carried the add,
+  so the row's premise on it is refuted, and paper's own omission of the
+  minimum is CL-332.
+- Record: `artifacts/f82_non_us_equity_cost_2026-10-19/cl300_before_after.json`.
+
+*CL-282.*
+- Over the 122 non-US universe names, none is registry-priced and 67 move.
+- **48 sat BELOW their true floor under the constant: all 10 AU, 26 HK,
+  11 KO and 1 SG. None does now.**
+
+**Simulation.** The gate is `scripts/mc_f82_non_us_equity_cost.py`. Its rule
+is CL-224's, fixed before any world ran.
+- **Design 1 (the US form) was REJECTED.** Clause (a) held: thin worlds
+  were permissive on 1,171 cells derived against 4,536 for the constant.
+  Clause (b) failed on 4 of 945 worlds, all Canada at s = 5 bps: the
+  per-share fee is about 3 bps a round trip.
+- Design 2 floors THIN_ROLL at the constant and is GREEN on seeds 20261019,
+  7, 11 and the fresh 4242:
+  - 8 of 8 invariants hold;
+  - 5 of 5 plants go RED, each on its own invariant;
+  - record sha1 ee4aaf7a13ce.
+- The gate's own checks were wrong three times and were corrected by
+  running them. J3 read its expectation from the table the plant had
+  emptied. No check saw the point-not-bound plant, so J8 was added. J8 first
+  read raw floats, not the CSV bytes the derivation reads.
+
+**Checks re-pointed, criteria unchanged.** Eleven registry-shape pins were
+re-pointed by function identity, each with a dated note. Each file's
+collected count is unchanged.
+- The first six files collect 123 before and after.
+- `tests/test_cost_band_registration.py`, `tests/test_f81_us_equity_spread_point.py`
+  and `tests/test_venue_fee_adapters.py` collect 56 before and after.
+
+One real catch along the way: the conformance scan T1b refused a re-typed
+USD 2.00 in `cell_cost`. The registry's `minimum_form` now owns it.
+
+**Fold.**
+- `CL_DISPOSITION` gains "282" and "300" for `CR-NON-US-EQUITY-COST`, and
+  `FOLDED_CL_IDS` gains both.
+- `UNFOLDED_CL_BASELINE` goes from 42 to 41. MEASURED with build_index() and
+  the file's own filter in a throwaway worktree of HEAD f9c7e08 plus exactly
+  this fold's lines, against the live vault working copy: 41 (43 with HEAD's
+  dispositions). The count includes CL-329..CL-333, logged OPEN by this
+  build, and peers' uncommitted door rows.
+- Vault: row L79; CL-282's and CL-300's Status cells FOLDED; the door rows
+  CL-329..CL-333.
+
+**Five faults logged through the door** (CL-329..CL-333):
+- CL-329: creation's fx floor keeps the add form. F10; moved to prod-07
+  by amos-assistant at Hussain's yes, so F10 closes in parallel.
+- CL-330: no cost source charges currency conversion. F93; **YES**,
+  Hussain's. Class K02 CONSTANT-FIELD: `fx_conversion_bps` reads 0.0 on
+  every schedule. It was logged K17 and reclassed before landing, because
+  K17 is the protocol-reference class (R-F74-2) and
+  `tests/test_protocol_lens.py` pins its members.
+- CL-331: Roll reads print bounce as a spread on GMAB.CO. F94, now prod-49.
+- CL-332: paper's fx class figure omits the minimum below USD 100k. F95, now
+  prod-07.
+- CL-333: an order-dependent test skip, because suite tests write the
+  repo's cache folder. F96, now prod-2f.
+
+RULINGS: none asked. Two self-resolved provisionals are researched and
+break-tested and IN FORCE, AWAITING PRESENTATION (addendum 718); both were
+sent to amos-assistant in the hand-off.
+- **R-CL282-1:** grade-secondary IBKR commission figures, flagged VERIFY,
+  until each is read from IBKR's page or the what-if preview. The cluster
+  note asked for a primary read; the 403 prevented one.
+- **R-CL282-2:** one currency conversion a leg is computed and NOT charged
+  (`CHARGE_FX_CONVERSION = False`), because the registry charges it on no
+  row. CL-330 carries the estate-wide question, and Hussain's ruling on it
+  settles this provisional.
+
+FILES:
+- Code:
+  - `adaptive_apex/execution/cost_registry.py`
+  - `adaptive_apex/research/cell_cost.py`
+  - `scripts/loop_background.py` (`prepare_instrument`, two keywords)
+  - `adaptive_apex/governance/gate_report.py` (one `NON_RECORD_SITES` entry)
+  - `scripts/mc_f82_non_us_equity_cost.py`
+- Tests:
+  - `tests/test_cl282_non_us_equity_cost.py`
+  - `tests/test_cl300_fx_minimum_floor.py`
+  - the eleven re-pointed test files named in the commit
+- Records:
+  - `research/R-F82-non-us-equity-cost.md`
+  - `artifacts/f82_non_us_equity_cost_2026-10-19/cl300_before_after.json`
+  - `artifacts/f82_non_us_equity_cost_2026-10-19/gate_result.json`
+- This fold's lines only:
+  - `adaptive_apex/governance/id_registry.py`
+  - `tests/test_one_register.py`
+  - `adaptive_apex/health/benchmark.py`
+  - `tools/fold_clusters.py`
+- `CLAUDE.md` (one dated note)
+- `MILESTONE_LEDGER.md` (this addendum)
+- vault `05-build/open-items.md`
+
+LEFTOVERS:
+- CL-329 — creation's fx floor `_fx_commission_floor_bps` keeps the add form (8.4 against 8.0 bps a round trip at USD 5,000), pinned at 8.4 by three tests in `tests/test_cell_cost.py` (F10, prod-07)
+- CL-330 — no cost source charges currency conversion (F93, needs a ruling, Hussain's)
+- CL-331 — Roll-15m reads vendor print bounce as spread on GMAB.CO, charging about 101 bps (F94, prod-49)
+- CL-332 — paper charges fx a notional-free class figure that omits the USD 2.00 minimum below USD 100k (F95, prod-07)
+- CL-333 — an order-dependent test skip, because suite tests write the repo cache folder (F96, prod-2f)
+- LIMIT — v1's range keeps its 1c restatement (v2's add terms) for a late-known lookup; a chained 1c-to-3 correction cannot be declared without changing the classification test, so it is left, in the conservative direction
+- LIMIT — conditional taxes are charged on every name, so an exempt security (an ETF, a non-UK issuer on LSE, a French small cap) is over-charged; the two Irish UCITS ETFs on LSE are in the first group
+- LIMIT — no non-US tick floor (no tick table is held) and no non-US quote record (the account samples none)
+
+SUITE:
+- Two clean worktrees with no live data:
+  - HEAD 2c2c6f8: 9,589 collected, 9,386 passed.
+  - This build: 9,621 collected, 9,418 passed, +32 being exactly the two new
+    test files.
+- The only extra red is CL-333. It is order-dependent and goes red on HEAD
+  when run alone with the same folder present.
+- At db4617f in a clean worktree, the affected files pass 287 of 289. The
+  two reds are HEAD's own data-dependent pair in
+  `tests/test_cost_band_registration.py`.
+- With this fold's blobs on f9c7e08: 205 of 207 register, benchmark and door
+  tests pass. The two reds name only peers' rows: F67's and F88's committed
+  Item cells (126 and 149 characters), and the uncommitted door rows
+  CL-323, CL-324 and CL-334, which have no class yet.

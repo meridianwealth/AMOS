@@ -264,7 +264,7 @@ CLUSTERS = (
                   "wrong in BOTH directions, the toll gate's bar is "
                   "break-even rather than edge, and `r_volume_spike` charges "
                   "cost on every bar of its hold rather than per trip",
-        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311"),
+        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329"),
         files=("config/hunt_config.yaml",
                "adaptive_apex/execution/cost_registry.py",
                "scripts/run_specifications.py"),
@@ -1179,6 +1179,38 @@ CLUSTERS = (
         files=("scripts/loop_background.py", "scripts/run_specifications.py"),
         tier=3,
         note="Research each candidate's primary source (StochRSI's published levels, S147's own numbers, the divergence windows); where none exists the basis is stated as chosen a priori WITH the date it was recorded, never back-dated. Logged by the F88 fold (prod-7a). DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's own validation set; this is a candidate's missing provenance, which the judge never reads; F10-LOOP-COST-INPUT: F10 is the cost the loop charges a cell; this fault involves no cost, only an unwritten basis; F15-PREMIUM-AND-BUCKET-ROUTE: F15 routes premium and bucket families; this is three families' candidate basis, not a route; F88-CREATION-E-FORM: F88 is the form not being KEPT, carried or assessed; this is a basis that no owner ever wrote, which a recording build must name and cannot supply.",
+    ),
+    Cluster(
+        key="F93-FX-CONVERSION-UNCHARGED",
+        mechanism="no cost source charges the currency conversion a trade outside the account's base currency pays",
+        rows=("330",),
+        files=("adaptive_apex/execution/cost_registry.py", "adaptive_apex/research/cell_cost.py"),
+        tier=2,
+        note="Found by F82 / CL-282 (prod-e0, 2026-10-19); R-CL282-2 holds creation consistent with the registry until this is ruled. The ruling is the account's currency practice; the build is one registry leg plus the creation switch. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is creation's cost route; this is a leg missing from the registry itself; F81-US-EQUITY-SPREAD-POINT: F81 is the US spread point; F82-NON-US-EQUITY-COST: F82 derives non-US commissions and taxes; the conversion gap is estate-wide, US names included.",
+    ),
+    Cluster(
+        key="F94-ROLL-READS-PRINT-BOUNCE",
+        mechanism="Roll's identification test cannot tell a quoted spread's bounce from bad or auction prints in the vendor's bars",
+        rows=("331",),
+        files=("adaptive_apex/execution/spread_estimate.py",),
+        tier=3,
+        note="Found by F82 / CL-282 (prod-e0, 2026-10-19) on GMAB.CO. Research the high-frequency cleaning literature (Brownlees and Gallo 2006) and plant bounce worlds before changing the estimator. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is creation's cost route, not the estimator's input; F81-US-EQUITY-SPREAD-POINT: F81 is the registered US spread point, a quote statistic, not Roll's identification; F82-NON-US-EQUITY-COST: F82 is the non-US fee table; the estimator defect is venue-independent.",
+    ),
+    Cluster(
+        key="F95-PAPER-FX-NOTIONAL-FREE",
+        mechanism="paper charges fx a notional-free class fraction, so a per-order minimum that binds at the traded size never reaches the charge",
+        rows=("332",),
+        files=("scripts/t1_paper_run.py", "adaptive_apex/testing/asset_access.py"),
+        tier=2,
+        note="Found by F82 / CL-300 (prod-e0, 2026-10-19). The registry already resolves at the notional (cost_dial.resolve_cost_dial); the fix is to price paper's fx legs at the traded notional through it, then measure the four fx strategies' forward scores before/after. DECLINED PROPOSALS at intake — F16-PAPER-AND-FORWARD-EVIDENCE: F16 is the forward series' oversampling and evidence reading, not what a paper leg is charged; F47-HELD-BOOK-SERIES-KEY: F47 is which cached file a money-path reader loads, not cost; F57-ISUS-RESEARCH-PROXY: F57 is the research proxy series for ISUS, not the fx charge.",
+    ),
+    Cluster(
+        key="F96-SUITE-WRITES-REPO-CACHE",
+        mechanism="suite tests write into the repo's own cache folder, and a test that keys its skip on that folder's existence turns red by order",
+        rows=("333",),
+        files=("tests/test_f43_trusted_prefix.py", "adaptive_apex/series/fingerprint.py"),
+        tier=3,
+        note="Found by F82 (prod-e0, 2026-10-19) comparing suites in two clean worktrees. Two halves: key the skip on the series files the test reads, and find the tests that publish vintages without redirecting the cache folder.",
     ),
 )
 
