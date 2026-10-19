@@ -367,6 +367,63 @@ def eod_rows(symbol: str, start: str, end: str) -> list:
     return out if isinstance(out, list) else []
 
 
+#: The longest window ONE 1-minute request may span. Measured 2026-10-19
+#: (research/HANDOVER-F14-fx-aligned-candle.md §3): 120 days answered in
+#: ~3.7 s with 126,450 bars; 150 days answered HTTP 422. A caller asking
+#: for more is refused here rather than truncated by the vendor.
+MINUTE_WINDOW_MAX_DAYS = 120
+
+
+def eodhd_minutes(symbol: str, start_epoch: int, end_epoch: int) -> list:
+    """The vendor's raw 1-minute rows for `symbol` over [start, end) in
+    epoch seconds — the FX aligned-candle build's fetch (F14, CL-327,
+    addendum 797), kept in THIS module because it is the single history
+    channel (CP-VENDOR-1). ONE request, no loop, no cache and no writes: the
+    builder (`series/fx_candle.py`) aggregates as it fetches and publishes
+    daily candles only, and the call budget (`data_vendors/
+    fx_minute_budget.py`) decides which windows to ask for.
+
+    Each row is the vendor's own: `timestamp` (the minute's START, epoch
+    seconds, UTC), `gmtoffset`, `datetime`, `open`, `high`, `low`, `close`.
+    A refusal raises `IntradayUnavailable` carrying `code` and `headers`, the
+    attributes `refusal.refusal_from_exception` reads (F14 / CL-66), so the
+    fetch memory can classify it; a 404 is the vendor holding no such
+    ticker."""
+    import urllib.error
+    import urllib.request
+    start_epoch, end_epoch = int(start_epoch), int(end_epoch)
+    if end_epoch <= start_epoch:
+        raise MarketDataMisuse(f"{symbol}: empty minute window "
+                               f"[{start_epoch}, {end_epoch})")
+    if end_epoch - start_epoch > MINUTE_WINDOW_MAX_DAYS * 86400:
+        raise MarketDataMisuse(
+            f"{symbol}: a 1m request spans at most {MINUTE_WINDOW_MAX_DAYS} "
+            f"days; asked for {(end_epoch - start_epoch) / 86400:.1f}")
+    # The vendor's `to` is inclusive of a bar starting exactly on it; the
+    # window is half-open, so ask to one second before `end`.
+    url = ("https://eodhd.com/api/intraday/"
+           f"{symbol}?interval=1m&from={start_epoch}&to={end_epoch - 1}"
+           f"&fmt=json&api_token={_api_key()}")
+    req = urllib.request.Request(url, headers={"User-Agent": "apex-data-layer"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            out = json.loads(r.read())
+    except urllib.error.HTTPError as exc:
+        meaning = ("the vendor holds no bars for this symbol"
+                   if exc.code in (404, 410) else
+                   "the plan's entitlement, not the data"
+                   if exc.code in (401, 402, 403) else
+                   "the window is longer than the vendor serves"
+                   if exc.code == 422 else "the vendor's answer")
+        err = IntradayUnavailable(
+            f"{symbol}: EODHD intraday 1m refused with HTTP {exc.code} — "
+            f"{meaning}")
+        err.code = exc.code
+        err.headers = dict(exc.headers or {}) if exc.headers else {}
+        raise err from exc
+    return [r for r in out if isinstance(r, dict)] if isinstance(out, list) else []
+
+
 def default_field(symbol: str) -> str:
     """The daily price field read when a universe entry names none — ONE
     declaration, read by `get_daily` and by the pre-sample block

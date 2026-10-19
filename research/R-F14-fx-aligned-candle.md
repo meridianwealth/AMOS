@@ -78,6 +78,12 @@ when the median over the newest 20 shared days exceeds 1.0 bp **and** exceeds 3 
 median of the 250 shared days before them, floored at 0.1 bp). It is CLOCK_MOVED when the nearest clock over those
 20 days is no longer the matched one on at least 80% of the untied days.
 
+*Dated amendment, 2026-10-19, before any real drift reading:* CLOCK_MOVED is read FIRST, and only when ANOTHER
+candidate clock reproduces the vendor over the newest 20 days by the MATCH rule (median within 1.0 bp, nearest on 80%
+of untied days). The rule as first written above read a 4 bp feed shift as a clock move on both of the gate's fixed
+seeds (its I5), because a shifted feed makes a neighbouring clock nearer on some days without reproducing the vendor.
+The DRIFT condition is unchanged.
+
 **Plants** (the gate; each must turn its invariant RED, with a healthy twin on the same path):
 
 * P1, a fixed-offset cutoff (no DST);
