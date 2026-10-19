@@ -128,7 +128,11 @@ def test_mxnzar_v1_is_CLOSED_where_v2_opens_and_neither_is_overwritten():
     v1, v2 = _mxnzar("1"), _mxnzar("2")
     assert v1.spread_bps == 29.25 and v2.spread_bps == MXNZAR_ROLL15M
     assert v1.effective_to == MXNZAR_V2_EFFECTIVE == v2.effective_from
-    assert v2.effective_to is None
+    # F82 / CL-300 (2026-10-19, ledger addendum of this date): v2 is itself CLOSED now, where v3 opens on the
+    # minimum form - the same pattern one step on, nothing overwritten.
+    from adaptive_apex.execution.cost_registry import FX_MINIMUM_FORM_EFFECTIVE
+    assert v2.effective_to == FX_MINIMUM_FORM_EFFECTIVE == _mxnzar("3").effective_from
+    assert _mxnzar("3").effective_to is None
     assert v2.recorded_at == date(2026, 9, 26), "registered after it was measured"
     build_default_registry().assert_no_overlaps()
 
@@ -208,7 +212,9 @@ def test_CHFSGD_is_now_a_DATED_SPLIT_and_no_longer_untouched():
     """
     rows = {s.version: s for s in build_default_registry().schedules
             if s.instrument_id == "CHFSGD.FOREX"}
-    assert set(rows) == {"1", "2"}, rows
+    # F82 / CL-300 (2026-10-19, ledger addendum of this date): a third version, v3, the same synthetic on the
+    # minimum form; v1 and v2 are both retained and closed.
+    assert set(rows) == {"1", "2", "3"}, rows
     # v1 is RETAINED and CLOSED where v2 opens - a September decision still
     # resolves to the 11.51 it was actually charged, which is the whole point
     # of the bitemporal split (the BTC-USD v1/v2 pattern).
@@ -216,7 +222,11 @@ def test_CHFSGD_is_now_a_DATED_SPLIT_and_no_longer_untouched():
     assert rows["1"].effective_to == date(2026, 10, 1)
     # v2 is the SYNTHETIC: USD.CHF 0.2396 + USD.SGD 0.3126, measured realtime.
     assert rows["2"].spread_bps == 0.5522
-    assert rows["2"].effective_to is None
+    from adaptive_apex.execution.cost_registry import FX_MINIMUM_FORM_EFFECTIVE
+    assert rows["2"].effective_to == FX_MINIMUM_FORM_EFFECTIVE
+    assert rows["3"].effective_to is None and rows["3"].spread_bps == 0.5522
+    assert (rows["3"].commission_bps, rows["3"].commission_min_usd,
+            rows["3"].commission_flat_usd) == (0.40, 4.00, 0.0)
     # COMMISSION IS DOUBLED: a synthetic SIDE is two orders, so a round trip is
     # four. A single-order commission would understate by 2x whatever spread
     # were registered, which is the defect this guarded against unknowingly.
@@ -244,7 +254,10 @@ def test_chfzar_v1_is_CLOSED_where_v2_opens_and_neither_is_overwritten():
     assert v1.spread_bps == 20.37, "the artefact is RETAINED, not corrected"
     assert v1.effective_to == CHFZAR_V2_EFFECTIVE
     assert v2.effective_from == CHFZAR_V2_EFFECTIVE
-    assert v2.effective_to is None
+    # F82 / CL-300 (2026-10-19, ledger addendum of this date): v2 CLOSES where v3 opens on the minimum form.
+    from adaptive_apex.execution.cost_registry import FX_MINIMUM_FORM_EFFECTIVE
+    assert v2.effective_to == FX_MINIMUM_FORM_EFFECTIVE == _chfzar("3").effective_from
+    assert _chfzar("3").effective_to is None
     assert v2.spread_bps == pytest.approx(CHFZAR_QUOTE)
 
 

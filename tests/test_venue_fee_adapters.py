@@ -87,10 +87,14 @@ def test_the_two_forms_are_disjoint_across_every_registered_schedule(registered)
     # rather than the flat ADD the three crosses still carry (fault CL-300).
     # Named here so a fourth cannot appear unnoticed; the invariant below
     # (every both-carrying row resolves to the DECLARED form) is unchanged.
+    # *Dated 2026-10-19 (F82 / CL-300 (2026-10-19, ledger addendum of this date)).* Three more rows DECLARE the
+    # third form: the crosses' v3, the fix of fault CL-300 named above - each v2's
+    # USD figure moved to `commission_min_usd`. The invariant is unchanged.
     assert sorted(b[0] for b in both) == [
-        "FX_EURUSD_IBKR_INTERIM_UNMEASURED@1", "ISUS_IBKR_MEASURED@3",
-        "METAL_XAUUSD_IBKR_INTERIM_UNMEASURED@1"], (
-        f"a row other than the three declared ones carries both field groups: {both}")
+        "FX_CHFSGD_IBKR_INTERIM_UNMEASURED@3", "FX_CHFZAR_IBKR_INTERIM_UNMEASURED@3",
+        "FX_EURUSD_IBKR_INTERIM_UNMEASURED@1", "FX_MXNZAR_IBKR_INTERIM_UNMEASURED@3",
+        "ISUS_IBKR_MEASURED@3", "METAL_XAUUSD_IBKR_INTERIM_UNMEASURED@1"], (
+        f"a row other than the six declared ones carries both field groups: {both}")
     for _name, form, _n, _p in both:
         assert form == base.NOTIONAL_MIN_FORM, (
             "a both-carrying row resolved to an inferred form, so the "

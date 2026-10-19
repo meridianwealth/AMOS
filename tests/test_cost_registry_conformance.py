@@ -529,7 +529,12 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
     # five fitting arms can be re-run at registered costs on all five of
     # CL-18's instruments. Two of the three spread points are one-sided 99%
     # UPPER BOUNDS (Roll unidentified) and say so on the row.
-    assert len(schedules) == 21
+    # Twenty-four as of 2026-10-19: CHFSGD, CHFZAR and MXNZAR v3 (F82 / CL-300 (2026-10-19, ledger addendum of this date)) -
+    # the same published fx tier on IBKR's MINIMUM form, where v2 charged the
+    # rate PLUS the USD 2.00 minimum. A CORRECTION: each v2 CLOSES 2026-10-19
+    # where v3 opens and is retained, so a decision known before then still
+    # resolves the figure it was charged.
+    assert len(schedules) == 24
     versioned = {(s.schedule_id, s.version) for s in schedules}
     assert versioned == {
         ("USEQ_SPY_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
@@ -563,6 +568,10 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
         ("FX_CHFZAR_IBKR_INTERIM_UNMEASURED", "1"),
         ("FX_CHFZAR_IBKR_INTERIM_UNMEASURED", "2"),
         ("FX_MXNZAR_IBKR_INTERIM_UNMEASURED", "1"),
+        # F82 / CL-300 (2026-10-19, ledger addendum of this date): the same ids, version 3, on the minimum form.
+        ("FX_CHFSGD_IBKR_INTERIM_UNMEASURED", "3"),
+        ("FX_CHFZAR_IBKR_INTERIM_UNMEASURED", "3"),
+        ("FX_MXNZAR_IBKR_INTERIM_UNMEASURED", "3"),
     }
 
 

@@ -115,7 +115,10 @@ def test_both_steps_are_classified_corrections_and_restated_on_the_day_the_regis
     reg = cr.build_default_registry()
     # 18 -> 21 on 2026-10-16 (F12: SPY.US, EURUSD.FOREX, XAUUSD.FOREX v1, three
     # first versions); the corrections set is unchanged at six.
-    assert len(reg.schedules) == 21 and len(reg.corrections) == 6
+    # 21 -> 24 and 6 -> 9 on 2026-10-19 (F82 / CL-300 (2026-10-19, ledger addendum of this date)): the three fx crosses' v3,
+    # each a CORRECTION restated over v2's range; the two US restatements below
+    # are unchanged.
+    assert len(reg.schedules) == 24 and len(reg.corrections) == 9
     restated = [s for s in reg.corrections if s.instrument_id in ("AMD.US", "CHRW.US")]
     assert len(restated) == 2
     for s in restated:

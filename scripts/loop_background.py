@@ -3557,18 +3557,21 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
         # interim, and `derive_us=True` asks for the per-instrument derivation
         # of an unregistered US equity (published commission + one tick, or an
         # identified Roll-15m's 99% upper bound) in place of the constant.
+        # F82 / CL-282: `derive_non_us=True` does the same for an unregistered
+        # NON-US equity (the exchange's published tiered commission, its
+        # levies and conditional taxes, and an identified Roll-15m's bound).
         cost = _ccm.kind_interim(
             _kind, symbol=sym, as_of=run_on, crypto_rt=CLASS_COST["crypto"],
             equity_rt=DEFAULT_COST,
             peers=_ccm.peer_round_trips(_blocks, _kind, as_of=run_on),
             trade_via=spec.get("trade_via"), share_price_usd=_px,
-            derive_us=True).round_trip
+            derive_us=True, derive_non_us=True).round_trip
         _kind_basis = _ccm.kind_interim(
             _kind, symbol=sym, as_of=run_on, crypto_rt=CLASS_COST["crypto"],
             equity_rt=DEFAULT_COST,
             peers=_ccm.peer_round_trips(_blocks, _kind, as_of=run_on),
             trade_via=spec.get("trade_via"), share_price_usd=_px,
-            derive_us=True).basis
+            derive_us=True, derive_non_us=True).basis
         cost_source = "class_interim"
         if _loader_error:
             # A DISTINCT source, because "no block for this symbol"

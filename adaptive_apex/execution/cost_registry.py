@@ -2457,6 +2457,115 @@ _XAUUSD_STATED_GAPS = (
 )
 
 
+# ─────────────────────────────────── non-US listed equities (F82 / CL-282)
+#
+# IBKR's PUBLISHED TIERED commission per exchange, and the statutory levies and
+# taxes each market charges, for the creation loop's DERIVED interim of an
+# UNREGISTERED non-US equity (`research/cell_cost.derive_non_us_equity`). DATA
+# ONLY: no schedule is registered from it, so it moves no lookup and no pin. It
+# lives HERE so that the day a non-US name is registered, its schedule reads
+# these figures instead of re-typing them (R-002).
+#
+# R1, PROVENANCE, per row in `source`, with the grade:
+#   * every IBKR page returned HTTP 403 to this session (2026-10-19), so each
+#     commission figure is a SECONDARY quotation of IBKR's own regional pricing
+#     page, grade-secondary, and carries `verify=True` - it is to be read
+#     against IBKR's page (or the broker's what-if preview,
+#     `scripts/ibkr_cost_preview.py`) before any schedule is registered on it;
+#   * LSE is the exception: its commission IS the registry's own MEASURED ISUS
+#     v3 figure (IBKR's what-if at eight sizes, `G37`, ratified 2026-10-05),
+#     read from the constants, not re-typed;
+#   * taxes are statutory and cited to the authority's own instrument in
+#     `research/R-F82-non-us-equity-cost.md` section 2.
+#
+# THE SPLIT THE DERIVATION RELIES ON: `levies_bps_side` are charged on EVERY
+# trade on the exchange (they enter the FLOOR, a true lower bound); each
+# `conditional` tax depends on what the security IS (an ETF, a REIT unit, a
+# foreign issuer, a small cap is exempt), which no store records per instrument,
+# so it enters the CHARGE - the conservative inclusion - with its condition
+# stated, and never the floor.
+#
+# Omitted, all NON-NEGATIVE, so the floor stays a lower bound: exchange and
+# clearing fees IBKR passes through on its tiered plan, settlement fees, and the
+# tick (no per-exchange tick table is held). Each is a stated gap.
+
+
+@dataclass(frozen=True)
+class NonUsEquityFees:
+    exchange: str            #: the vendor suffix (`0005.HK` -> "HK")
+    currency: str            #: the listing currency
+    rate_bps: float          #: tiered commission, a side, of trade value
+    min_local: float         #: per-order minimum, listing currency (0 = none)
+    per_share_local: float   #: per-share commission (Canada), else 0.0
+    max_frac: float          #: maximum, fraction of trade value (0 = none)
+    levies_bps_side: float   #: charged on EVERY trade, each side
+    conditional: tuple       #: (name, bps, side "BUY" | "SELL" | "BOTH", condition)
+    source: str
+    verify: bool = True
+
+
+_IBKR_TIERED_SECONDARY = (
+    "IBKR tiered commission as quoted from IBKR's regional pricing page by a "
+    "secondary source (the IBKR host returned 403, 2026-10-19); grade-"
+    "secondary, VERIFY before registering")
+
+NON_US_EQUITY_TIERED = {
+    "HK": NonUsEquityFees(
+        "HK", "HKD", 5.0, 18.0, 0.0, 0.0,
+        #: HKEX trading fee 0.00565% + SFC levy 0.0027% + AFRC levy 0.00015%,
+        #: each side, on every trade (ETFs included).
+        0.565 + 0.27 + 0.015,
+        (("HK stamp duty", 10.0, "BOTH",
+          "a share; exchange-traded funds are exempt"),),
+        _IBKR_TIERED_SECONDARY + "; levies and stamp duty: HKEX, SFC and IRD "
+        "schedules (research note section 2)"),
+    "TO": NonUsEquityFees(
+        "TO", "CAD", 0.0, 1.00, 0.008, 0.005, 0.0, (),
+        _IBKR_TIERED_SECONDARY + "; CAD 0.008 a share, minimum CAD 1.00, "
+        "maximum 0.5% of trade value"),
+    "TSE": NonUsEquityFees(
+        "TSE", "JPY", 5.0, 80.0, 0.0, 0.0, 0.0, (), _IBKR_TIERED_SECONDARY),
+    "KO": NonUsEquityFees(
+        "KO", "KRW", 6.0, 4000.0, 0.0, 0.0, 0.0,
+        (("Korea securities transaction tax (STT 0.05% + rural special tax "
+          "0.15%, 2026)", 20.0, "SELL",
+          "a listed share; exchange-traded funds are exempt"),),
+        _IBKR_TIERED_SECONDARY + "; STT: the 2026 KOSPI rate as reported "
+        "(KOSDAQ reads the same 0.20%)"),
+    "AU": NonUsEquityFees(
+        "AU", "AUD", 8.0, 5.00, 0.0, 0.0, 0.0, (), _IBKR_TIERED_SECONDARY),
+    "SG": NonUsEquityFees(
+        "SG", "SGD", 8.0, 2.50, 0.0, 0.0, 0.0, (),
+        _IBKR_TIERED_SECONDARY + "; read from third-party pages only"),
+    "LSE": NonUsEquityFees(
+        "LSE", "GBP", ISUS_MEASURED_BPS, ISUS_MEASURED_MIN, 0.0, 0.0, 0.0,
+        (("UK stamp duty reserve tax", 50.0, "BUY",
+          "a UK-incorporated share; ETFs and non-UK issuers are exempt"),),
+        "the registry's own MEASURED ISUS v3 commission (IBKR what-if at eight "
+        "sizes, G37, ratified 2026-10-05) - the same LSE tier; SDRT: HMRC",
+        verify=False),
+    "AS": NonUsEquityFees(
+        "AS", "EUR", 5.0, 1.25, 0.0, 0.0, 0.0, (), _IBKR_TIERED_SECONDARY),
+    "PA": NonUsEquityFees(
+        "PA", "EUR", 5.0, 1.25, 0.0, 0.0, 0.0,
+        (("French financial transaction tax", 40.0, "BUY",
+          "a French issuer above EUR 1bn market capitalisation"),),
+        _IBKR_TIERED_SECONDARY + "; FTT: 0.4% from 2025-04-01 (Loi de "
+        "finances 2025)"),
+    "XETRA": NonUsEquityFees(
+        "XETRA", "EUR", 5.0, 1.25, 0.0, 0.0, 0.0, (), _IBKR_TIERED_SECONDARY),
+    "CO": NonUsEquityFees(
+        "CO", "DKK", 5.0, 10.0, 0.0, 0.0, 0.0, (), _IBKR_TIERED_SECONDARY),
+    #: SIX: the rate as for Europe; the CHF minimum was NOT found - CHF 1.50 is
+    #: CHOSEN A PRIORI and binds only below about CHF 3,000 a side at 5 bps,
+    #: under the creation notional. Swiss transfer stamp duty is a declared gap
+    #: (whether it falls on this account's route was not established).
+    "SW": NonUsEquityFees(
+        "SW", "CHF", 5.0, 1.50, 0.0, 0.0, 0.0, (),
+        _IBKR_TIERED_SECONDARY + "; the CHF minimum is a priori (not found)"),
+}
+
+
 def spy_us_ibkr_tiered_interim() -> CostSchedule:
     """SPY.US v1 (`F12`): the US builder's fee leg, a bound for a point, a
     live tick floor, and `spread_cost` named unmeasured."""
@@ -2563,6 +2672,27 @@ class VersionStep:
 #: The day `R-COST-CORRECTIONS` restated the five correction steps below.
 CORRECTIONS_RESTATED_2026_10_09 = date(2026, 10, 9)
 
+#: `F82` / `CL-300` (2026-10-19, delegated under R-COST-CORRECTIONS, addendum
+#: 665). The day the three fx crosses' version 3 opens on IBKR's MINIMUM form
+#: and the day the registry carried the restatement of version 2 — one date,
+#: because the correction was measured and registered in the same act. Nothing
+#: changed in the world on it: it is a KNOWLEDGE boundary, which is why the step
+#: is a CORRECTION and version 2's own range is restated.
+FX_MINIMUM_FORM_EFFECTIVE = date(2026, 10, 19)
+FX_MINIMUM_FORM_RECORDED = date(2026, 10, 19)
+
+#: The provenance every fx minimum-form step carries, written once (R-002).
+_FX_MINIMUM_FORM_PROVENANCE = (
+    "Same published tier throughout; v2 MODELLED it wrong. IBKR's fx tier is "
+    "max(USD 2.00, 0.20 bps x notional) an order - the cross's own block "
+    "comment and its third stated gap both say MINIMUM - while v2 charged the "
+    "rate PLUS USD 2.00 (`notional_bps_v1`), at USD 10,000 2.20 bps a side "
+    "against 2.00 and at USD 100,000 0.40 against 0.20. EURUSD.FOREX v1, "
+    "registered 2026-10-16 on the same published tier, already resolves the "
+    "minimum form. The identical shape G37 CP-FEE-FLOOR corrected on ISUS v2 "
+    "(addenda 573/574). F82 CL-300, research note "
+    "research/R-F82-non-us-equity-cost.md.")
+
 #: EVERY version step the default registry holds. A new version without a row
 #: here fails `tests/test_cost_registry_corrections.py`, deliberately: the
 #: classification is a statement someone makes, not a default.
@@ -2618,6 +2748,17 @@ VERSION_STEPS = (
                 "regular-hours quotes of 2026-09-30 read 11.43-16.11 bps (n=5, one "
                 "window). F81 CL-281.",
                 restated_on=US_EQUITY_QUOTE_RECORDED),
+    VersionStep("MXNZAR.FOREX", "ibkr", "2", "3", CORRECTION,
+                _FX_MINIMUM_FORM_PROVENANCE,
+                restated_on=FX_MINIMUM_FORM_RECORDED),
+    VersionStep("CHFSGD.FOREX", "ibkr", "2", "3", CORRECTION,
+                _FX_MINIMUM_FORM_PROVENANCE + " CHFSGD is SYNTHETIC (two orders "
+                "a side, G18), so its side is max(USD 4.00, 0.40 bps x notional), "
+                "each leg floored at its own USD 2.00.",
+                restated_on=FX_MINIMUM_FORM_RECORDED),
+    VersionStep("CHFZAR.FOREX", "ibkr", "2", "3", CORRECTION,
+                _FX_MINIMUM_FORM_PROVENANCE,
+                restated_on=FX_MINIMUM_FORM_RECORDED),
 )
 
 
@@ -2672,6 +2813,50 @@ def _register_corrections(reg: CostRegistry) -> None:
                               step=step))
 
 
+def minimum_form(s: CostSchedule) -> CostSchedule:
+    """`s` with its per-order USD figure moved from the flat ADD
+    (`commission_flat_usd`) to the FLOOR (`commission_min_usd`), every other
+    field unchanged - the one move CL-300 makes. Owned here so a caller off the
+    registry (creation's conversion leg) never re-types a fee field (R-002)."""
+    import dataclasses
+    if s.commission_min_usd or not s.commission_flat_usd:
+        raise CostRegistryMisuse(
+            f"{s.instrument_id}@{s.version}: the minimum form takes a schedule "
+            "that carries its USD figure as a flat ADD")
+    return dataclasses.replace(s, commission_min_usd=s.commission_flat_usd,
+                               commission_flat_usd=0.0)
+
+
+def _register_fx_v2_and_minimum_form(reg: CostRegistry, v2: CostSchedule) -> None:
+    """Register an fx cross's version 2 CLOSED at `FX_MINIMUM_FORM_EFFECTIVE`
+    and its version 3 opening there on IBKR's MINIMUM form (`F82` / `CL-300`).
+
+    Version 3 is version 2 with ONE thing moved: the per-order USD figure leaves
+    the flat ADD (`commission_flat_usd`) for the FLOOR (`commission_min_usd`),
+    so `resolve_form` reads `notional_bps_min_v1`, the form ISUS v3 and
+    EURUSD.FOREX v1 resolve by. Every other field is version 2's, so the two
+    cannot drift apart (R-002); a synthetic cross keeps its doubled figures,
+    which floor each of its two orders at USD 2.00. `_register_corrections`
+    then restates version 3 over version 2's range for a lookup that KNOWS it.
+    """
+    import dataclasses
+    if v2.version != "2" or v2.commission_min_usd or not v2.commission_flat_usd:
+        raise CostRegistryMisuse(
+            f"{v2.instrument_id}@{v2.version}: the minimum-form step takes a "
+            "version 2 that carries its USD figure as a flat ADD")
+    reg.register(dataclasses.replace(v2, effective_to=FX_MINIMUM_FORM_EFFECTIVE))
+    reg.register(dataclasses.replace(
+        minimum_form(v2), version="3", effective_from=FX_MINIMUM_FORM_EFFECTIVE,
+        effective_to=None, recorded_at=FX_MINIMUM_FORM_RECORDED,
+        stated_gaps=tuple(v2.stated_gaps) + (
+            f"COMMISSION ON THE MINIMUM FORM from {FX_MINIMUM_FORM_EFFECTIVE} "
+            f"(F82 CL-300): max(USD {v2.commission_flat_usd:.2f}, "
+            f"{v2.commission_bps:.2f} bps x notional) a side, where version 2 "
+            "charged the rate PLUS the USD figure. The earlier gap saying the "
+            "minimum dominates below ~USD 100k still holds of the minimum; what "
+            "changed is that it is no longer charged ON TOP of the rate.",)))
+
+
 def build_default_registry() -> CostRegistry:
     """The production registry.
 
@@ -2698,7 +2883,7 @@ def build_default_registry() -> CostRegistry:
         if inst == "MXNZAR.FOREX":
             reg.register(fx_cross_ibkr_interim(
                 inst, spread, effective_to=FX_ROLL15M_EFFECTIVE))
-            reg.register(fx_cross_ibkr_interim(
+            _register_fx_v2_and_minimum_form(reg, fx_cross_ibkr_interim(
                 inst, FX_MXNZAR_ROLL15M_BPS, version="2",
                 effective_from=FX_ROLL15M_EFFECTIVE,
                 recorded_at=FX_ROLL15M_RECORDED,
@@ -2757,7 +2942,7 @@ def build_default_registry() -> CostRegistry:
             # because legging is the only route. RESEARCH-ONLY per `G26`.
             reg.register(fx_cross_ibkr_interim(
                 inst, spread, effective_to=FX_CHFSGD_SYNTH_EFFECTIVE))
-            reg.register(fx_cross_ibkr_interim(
+            _register_fx_v2_and_minimum_form(reg, fx_cross_ibkr_interim(
                 inst, FX_CHFSGD_SYNTH_BPS, version="2",
                 effective_from=FX_CHFSGD_SYNTH_EFFECTIVE,
                 recorded_at=FX_CHFSGD_SYNTH_RECORDED,
@@ -2798,7 +2983,7 @@ def build_default_registry() -> CostRegistry:
             # gateway found CHF.SGD does not exist at this venue at all.
             reg.register(fx_cross_ibkr_interim(
                 inst, spread, effective_to=FX_CHFZAR_QUOTE_EFFECTIVE))
-            reg.register(fx_cross_ibkr_interim(
+            _register_fx_v2_and_minimum_form(reg, fx_cross_ibkr_interim(
                 inst, FX_CHFZAR_QUOTE_BPS, version="2",
                 effective_from=FX_CHFZAR_QUOTE_EFFECTIVE,
                 recorded_at=FX_CHFZAR_QUOTE_RECORDED,

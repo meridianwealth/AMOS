@@ -753,12 +753,213 @@ def derive_us_equity(symbol: str, *, as_of, equity_rt: float,
         + fl_note + adv_note, held, px, None, adv)
 
 
+# ─────────────────────────────────────── the non-US derivation (F82 / CL-282)
+
+#: The listing currency's units per USD, read for ONE purpose: comparing a
+#: per-order MINIMUM (set in the listing currency) with the rate at the
+#: creation notional. DERIVED FROM DATA where the estate caches the USD cross
+#: (its own daily series, the last close before the cell's day); `True` marks
+#: a cross quoted as USD per unit, which is inverted.
+_FX_PER_USD_SERIES = {"JPY": ("USDJPY.FOREX", False),
+                      "CAD": ("USDCAD.FOREX", False),
+                      "CHF": ("USDCHF.FOREX", False),
+                      "SGD": ("USDSGD.FOREX", False),
+                      "AUD": ("AUDUSD.FOREX", True),
+                      "EUR": ("EURUSD.FOREX", True),
+                      "GBP": ("GBPUSD.FOREX", True)}
+
+#: Where no cross is cached. HKD: 7.75, the STRONG side of the HKMA's
+#: convertibility band (7.75-7.85; PRIMARY, HKMA) - the side that makes the
+#: HKD notional smallest, so the minimum binds soonest (the conservative
+#: reading). KRW: 1,300, CHOSEN A PRIORI as a reading below the won's 2024-26
+#: range, for the same reason. DKK is DERIVED: EUR per USD x 7.46038, ERM II's
+#: central rate (PRIMARY, ECB).
+_FX_PER_USD_A_PRIORI = {"HKD": 7.75, "KRW": 1300.0}
+_DKK_PER_EUR = 7.46038
+
+#: Whether the derivation CHARGES one currency conversion a leg. FALSE, and
+#: PROVISIONAL (R-CL282-2): the registry charges no conversion on ANY row -
+#: `fx_conversion_bps` is 0.0 on ISUS (GBP) and on every USD name alike, on
+#: an account whose fills are in GBP - so charging it to a non-US name alone
+#: would make creation and the registry disagree about one cost (R-002's
+#: shape). The figure is still computed and printed on every basis; the
+#: estate-wide gap is its own fault row. One word reverts it.
+CHARGE_FX_CONVERSION = False
+
+
+def _local_per_usd(ccy: str, day: date, cache_dir: Optional[str] = None):
+    """(units of `ccy` per USD, basis) or (None, reason)."""
+    if ccy in _FX_PER_USD_A_PRIORI:
+        return _FX_PER_USD_A_PRIORI[ccy], f"{ccy} per USD {_FX_PER_USD_A_PRIORI[ccy]:g} (a priori)"
+    if ccy == "DKK":
+        eur, b = _local_per_usd("EUR", day, cache_dir)
+        if eur is None:
+            return None, b
+        return eur * _DKK_PER_EUR, f"DKK per USD {eur * _DKK_PER_EUR:.4g} (EUR x ERM II central)"
+    if ccy not in _FX_PER_USD_SERIES:
+        return None, f"no USD rate for {ccy}"
+    sym, invert = _FX_PER_USD_SERIES[ccy]
+    xs = _read_window(_cache_file(sym, "daily", cache_dir), day, "value")
+    xs = [x for x in xs if x > 0]
+    if not xs:
+        return None, f"no {sym} close before {day}"
+    v = 1.0 / xs[-1] if invert else xs[-1]
+    return v, f"{ccy} per USD {v:.6g} ({sym} last close before {day})"
+
+
+@lru_cache(maxsize=256)
+def _fx_conversion_round_trip_bps(day: date, notional_usd: float) -> float:
+    """One currency conversion a leg at IBKR's published fx tier on its MINIMUM
+    form (max(USD 2.00, 0.20 bps); CL-300), through the registry's own fx
+    builder on a scratch registry, spread zero - no figure re-typed here."""
+    from adaptive_apex.execution.cost_registry import (
+        CostRegistry, fx_cross_ibkr_interim, minimum_form,
+    )
+    # the builder's own per-order figure, moved from the ADD to the FLOOR by the
+    # registry's own CL-300 move - read, never re-typed (R-002)
+    reg = CostRegistry()
+    reg.register(minimum_form(fx_cross_ibkr_interim(
+        "CONVERSION.FOREX", 0.0, effective_from=day, recorded_at=day)))
+    return sum(reg.resolve(instrument_id="CONVERSION.FOREX", venue_id="ibkr",
+                           account_class="retail_spot", side=side,
+                           size_usd=float(notional_usd), as_of_timestamp=day,
+                           known_by=day).total_bps
+               for side in ("BUY", "SELL_TO_CLOSE"))
+
+
+def non_us_exchange(symbol: str) -> Optional[str]:
+    """The vendor suffix naming a non-US exchange the fee table carries, or None."""
+    from adaptive_apex.execution.cost_registry import NON_US_EQUITY_TIERED
+    sfx = str(symbol).rsplit(".", 1)[-1].upper() if "." in str(symbol) else ""
+    return sfx if sfx in NON_US_EQUITY_TIERED else None
+
+
+def derive_non_us_equity(symbol: str, *, as_of, equity_rt: float,
+                         share_price_local: Optional[float] = None,
+                         notional_usd: float = CREATION_NOTIONAL_USD,
+                         cache_dir: Optional[str] = None) -> Optional[EquityDerivation]:
+    """The interim for an UNREGISTERED non-US equity, on CL-224's footing - or
+    None where the exchange is not in the fee table, or a per-share commission
+    (Canada) has no price to read (the caller keeps the declared constant).
+
+    THE RULE (F82 / CL-282; research note `R-F82-non-us-equity-cost.md`):
+      * FLOOR, always: the exchange's published tiered commission (the larger
+        of the rate and, where per-share, the capped per-share figure; the
+        minimum is LEFT OUT, since it only ever raises the commission) plus
+        the levies charged on EVERY trade there, both legs. Everything left
+        out is non-negative, so this is a TRUE lower bound.
+      * FEES CHARGED: the floor's commission with the per-order MINIMUM
+        applied at the creation notional, plus each CONDITIONAL tax (HK stamp
+        duty, UK SDRT, French FTT, Korea's STT - each depends on what the
+        security is, which no store records): the CONSERVATIVE inclusion,
+        every condition named on the basis. One currency conversion a leg
+        is computed and printed, and charged only under
+        `CHARGE_FX_CONVERSION` (False: R-CL282-2).
+      * THIN_ROLL where Roll (1984) on its own 15-minute closes is IDENTIFIED:
+        fees + that spread at its one-sided 99% upper bound (CL-224's US thin
+        rule; Roll is unit-free, so the listing currency enters nothing),
+        never below the declared constant - DESIGN 2, because design 1 (the
+        US form, with no such floor) was rejected by the gate's
+        pre-registered rule on Canada's tiny per-share fee.
+      * FEES_OR_CONSTANT otherwise: the larger of the fees and the old
+        declared constant. The spread is UNMEASURED there (R4 (c)).
+    No quote record is read: the account's sampler covers no non-US name.
+    No tick floor: no per-exchange tick table is held (a stated gap; the
+    floor is still a bound, as a tick is non-negative).
+    """
+    from adaptive_apex.execution.cost_registry import NON_US_EQUITY_TIERED
+    ex = non_us_exchange(symbol)
+    if ex is None:
+        return None
+    f = NON_US_EQUITY_TIERED[ex]
+    day = _day(as_of)
+    closes = _read_window(_cache_file(symbol, "15m", cache_dir), day, "value")
+    px = float(share_price_local) if share_price_local else (closes[-1] if closes else None)
+    if f.per_share_local and (px is None or px <= 0):
+        return None
+    per_usd, fx_basis = _local_per_usd(f.currency, day, cache_dir)
+    rate = float(f.rate_bps)
+    if f.per_share_local:
+        ps = float(f.per_share_local) / float(px) * 1e4
+        rate = max(rate, min(ps, f.max_frac * 1e4) if f.max_frac else ps)
+    comm = rate
+    min_note = "no minimum"
+    if f.min_local:
+        if per_usd is None:
+            min_note = f"minimum {f.currency} {f.min_local:g} NOT compared ({fx_basis})"
+        else:
+            mb = f.min_local / (float(notional_usd) * per_usd) * 1e4
+            comm = max(rate, mb)
+            min_note = (f"minimum {f.currency} {f.min_local:g} = {mb:.2f} bps at the "
+                        f"notional ({fx_basis}), " + ("BINDS" if mb > rate else "does not bind"))
+    levies = 2.0 * float(f.levies_bps_side)
+    floor_bps = 2.0 * rate + levies
+    cond = 0.0
+    cond_notes = []
+    for name, bps, side, condition in f.conditional:
+        legs = 2.0 if side == "BOTH" else 1.0
+        cond += legs * float(bps)
+        cond_notes.append(f"{name} {bps:g} bps ({'both legs' if legs == 2.0 else side}; "
+                          f"applies to {condition})")
+    conv = _fx_conversion_round_trip_bps(day, float(notional_usd))
+    fees = 2.0 * comm + levies + cond + (conv if CHARGE_FX_CONVERSION else 0.0)
+    head = (f"DERIVED interim for unregistered non-US {symbol} ({ex}, {f.currency}) "
+            f"at USD {float(notional_usd):,.0f}: ")
+    fee_note = (f"floor {floor_bps:.2f} bps = the tiered commission {rate:.3g} bps a side"
+                + (f" (CAD {f.per_share_local:g} a share at {px:.4g})" if f.per_share_local else "")
+                + f" + every-trade levies {f.levies_bps_side:g} bps a side, both legs (a "
+                "TRUE lower bound: exchange and clearing fees and the tick are left out, "
+                f"all non-negative); fees charged {fees:.2f} bps = commission {comm:.3g} "
+                f"a side ({min_note}) + levies {levies:.2f} + conditional taxes {cond:.2f}"
+                + (" [" + "; ".join(cond_notes) + "]" if cond_notes else "")
+                + (f" + one currency conversion a leg {conv:.2f}" if CHARGE_FX_CONVERSION else
+                   f"; one currency conversion a leg ({conv:.2f} bps at IBKR's fx tier on "
+                   "its minimum form) is NOT charged - the registry charges conversion on "
+                   "no row (R-CL282-2, provisional)")
+                + " - the conditional taxes are INCLUDED, the conservative direction; "
+                "source: " + f.source
+                + ("; VERIFY: grade-secondary" if f.verify else ""))
+    if len(closes) >= MIN_15M_CLOSES:
+        from adaptive_apex.execution.spread_estimate import roll_identification
+        ident = roll_identification(closes)
+        if ident.identified:
+            roll = float(ident.spread_bps)
+            hi = roll + ROLL_UPPER_Z * float(ident.spread_se_bps or 0.0)
+            # DESIGN 2 of 2, counted: never below the declared constant it
+            # replaces. Design 1 (fees + bound alone, CL-224's US form) was
+            # REJECTED by the gate's pre-registered clause (b): on Canada's
+            # per-share fee (~3 bps a round trip) an identified 5 bps spread
+            # left the charge below a world's unmodelled exchange fee where the
+            # constant was not, on 4 of 945 worlds (worst excess 62.5 points).
+            rt = max(fees + hi, float(equity_rt) * 1e4)
+            return EquityDerivation(
+                rt / 1e4, floor_bps / 1e4, "THIN_ROLL",
+                head + f"Roll-15m IDENTIFIED on its own {len(closes)} closes, spread "
+                f"{roll:.2f} bps, charged at its one-sided 99% upper bound {hi:.2f} bps "
+                f"(CL-224's thin rule): fees + spread = {fees + hi:.2f} bps, floored at "
+                f"the declared constant {float(equity_rt) * 1e4:.2f} (design 2; the "
+                f"gate rejected design 1 on Canada) = {rt:.2f} bps"
+                + ("; the estimator measured its se NOT to cover its dispersion here, "
+                   "so the 99% is nominal" if ident.se_covers is False else "")
+                + "; " + fee_note, symbol, float(px or 0.0), roll, None)
+    old = float(equity_rt) * 1e4
+    rt = max(fees, old)
+    why = ("Roll-15m NOT identified" if len(closes) >= MIN_15M_CLOSES else
+           f"only {len(closes)} 15-minute closes in the window (< {MIN_15M_CLOSES})")
+    return EquityDerivation(
+        rt / 1e4, floor_bps / 1e4, "FEES_OR_CONSTANT",
+        head + f"{why}: the larger of the fees and the declared constant ({old:.2f} "
+        f"bps, ISUS v2's rate on both legs) = {rt:.2f} bps; the spread is UNMEASURED "
+        "here (R4 (c)); " + fee_note, symbol, float(px or 0.0), None, None)
+
+
 def kind_interim(kind: str, *, symbol: str, as_of, crypto_rt: float,
                  equity_rt: float, peers: Sequence[float] = (),
                  notional_usd: float = CREATION_NOTIONAL_USD,
                  trade_via: Optional[str] = None,
                  share_price_usd: Optional[float] = None,
-                 derive_us: bool = False) -> KindInterim:
+                 derive_us: bool = False,
+                 derive_non_us: bool = False) -> KindInterim:
     """The DECLARED interim for an instrument with no registry schedule and no
     venue measurement — keyed on what it is, each figure's basis attached.
 
@@ -796,6 +997,18 @@ def kind_interim(kind: str, *, symbol: str, as_of, crypto_rt: float,
                              trade_via=trade_via,
                              share_price_usd=share_price_usd,
                              notional_usd=notional_usd)
+        if d is not None:
+            return KindInterim(d.round_trip, d.basis)
+    if kind in ("equity", "unknown") and derive_non_us:
+        # F82 / CL-282: an unregistered NON-US equity on an exchange the
+        # fee table carries is derived on CL-224's footing. OPT-IN, as
+        # `derive_us` is, so the default contract and CL-224's own pin
+        # (a non-US name under `derive_us` alone keeps the constant) do
+        # not move; the creation loop passes both.
+        d = derive_non_us_equity(
+            symbol, as_of=as_of, equity_rt=equity_rt,
+            share_price_local=share_price_usd if us_route(symbol, trade_via) is None else None,
+            notional_usd=notional_usd)
         if d is not None:
             return KindInterim(d.round_trip, d.basis)
     if kind == "crypto":

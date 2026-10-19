@@ -245,8 +245,14 @@ def test_the_existing_fee_forms_did_not_move():
         forms.setdefault(resolve_form(s), []).append((s.instrument_id, s.version))
     assert len(forms[NOTIONAL_FORM]) == 11          # unchanged: the 11 rows HEAD held on it
     assert len(forms[PER_SHARE_FORM]) == 7          # 6 + SPY v1
-    assert sorted(forms[NOTIONAL_MIN_FORM]) == [("EURUSD.FOREX", "1"),
-                                                ("ISUS", "3"), ("XAUUSD.FOREX", "1")]
+    # F82 / CL-300 (2026-10-19, ledger addendum of this date): three NEW rows join the minimum form, the three crosses'
+    # v3; every row this test was written over keeps its form (the 11 above).
+    assert sorted(forms[NOTIONAL_MIN_FORM]) == [("CHFSGD.FOREX", "3"),
+                                                ("CHFZAR.FOREX", "3"),
+                                                ("EURUSD.FOREX", "1"),
+                                                ("ISUS", "3"),
+                                                ("MXNZAR.FOREX", "3"),
+                                                ("XAUUSD.FOREX", "1")]
 
 
 # --------------------------------------------------------------- the class

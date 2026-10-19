@@ -177,8 +177,13 @@ def test_every_other_schedule_keeps_the_form_it_had():
     # it through `commission_min_usd`, which is the invariant this test holds.
     # The three crosses still carry the minimum as an ADD (notional_bps_v1);
     # that is a fault row of its own, logged the same day, and not changed here.
-    assert on_new == ["ISUS@ibkrv3", "EURUSD.FOREX@ibkrv1",
-                      "XAUUSD.FOREX@ibkrv1"], f"new form carries {on_new}"
+    # F82 / CL-300 (2026-10-19, ledger addendum of this date): that fault row was this one. Each cross's v3
+    # DECLARES the minimum through `commission_min_usd` - the invariant held
+    # here - and every v1/v2 keeps the add form it was charged on.
+    assert on_new == ["ISUS@ibkrv3", "CHFSGD.FOREX@ibkrv3",
+                      "CHFZAR.FOREX@ibkrv3", "MXNZAR.FOREX@ibkrv3",
+                      "EURUSD.FOREX@ibkrv1", "XAUUSD.FOREX@ibkrv1"], (
+        f"new form carries {on_new}")
     assert len(forms.get(NOTIONAL_FORM, [])) >= 8
     assert len(forms.get(PER_SHARE_FORM, [])) >= 4
 

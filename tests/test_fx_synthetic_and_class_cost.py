@@ -99,7 +99,11 @@ def test_every_OTHER_cross_keeps_the_single_order_commission():
         for s in build_default_registry().schedules:
             if s.instrument_id == inst:
                 assert s.commission_bps == 0.20, (inst, s.version)
-                assert s.commission_flat_usd == 2.00, (inst, s.version)
+                # F82 / CL-300 (2026-10-19, ledger addendum of this date): from v3 the single order's USD 2.00 is
+                # carried as the MINIMUM, not the add - still ONE order's.
+                usd = (s.commission_flat_usd, s.commission_min_usd)
+                assert usd == ((2.00, 0.0) if s.version != "3" else (0.0, 2.00)), (
+                    inst, s.version)
 
 
 def test_the_stated_gaps_carry_the_SYNTHETIC_structure_and_its_WEAKER_grade():

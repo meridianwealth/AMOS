@@ -155,7 +155,8 @@ def test_twelve_of_fourteen_are_still_unresolved_and_which_two_are_not():
     # decision still resolves the 2.34 it was charged.
     # Twenty-one as of 2026-10-16: SPY.US, EURUSD.FOREX, XAUUSD.FOREX v1
     # (F12, addendum 767) - interim, UNMEASURED, every band unresolved.
-    assert len(reg.schedules) == 21
+    # Twenty-four as of 2026-10-19: CHFSGD, CHFZAR, MXNZAR v3 (F82 / CL-300 (2026-10-19, ledger addendum of this date)).
+    assert len(reg.schedules) == 24
     assert sorted(resolved) == ["BTC-USD@2", "XRP-USD@1"], sorted(resolved)
     # 13 -> 14 on 2026-10-05: ISUS v3 (G37, addendum 573). Same reason as
     # v1 and v2 - the 20bps spread placeholder is unverified, so the row is
@@ -165,7 +166,9 @@ def test_twelve_of_fourteen_are_still_unresolved_and_which_two_are_not():
     # 16 -> 19 on 2026-10-16: SPY.US, EURUSD.FOREX, XAUUSD.FOREX v1 (F12) -
     # two bounds for points, one Roll-15m point with slippage and impact
     # unmeasured; none has a measured band.
-    assert len(unresolved) == 19, sorted(unresolved)
+    # 19 -> 22 on 2026-10-19: the three crosses' v3 (F82 / CL-300 (2026-10-19, ledger addendum of this date)),
+    # which carry v2's unmeasured slippage and impact unchanged.
+    assert len(unresolved) == 22, sorted(unresolved)
     for closed in ("BTC-USD@1", "MXNZAR.FOREX@1", "CHFZAR.FOREX@1"):
         assert closed in unresolved, (
             f"{closed} is a CLOSED period and keeps its unmeasured mark")

@@ -1077,6 +1077,15 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-e0's F82 NON-US-EQUITY-COST gate (2026-10-19). Read before declaring:
+    # one writer, a planted 15-minute series (and the copied exchange rates)
+    # inside a tempfile.TemporaryDirectory scratch root, removed per run.
+    'scripts/mc_f82_non_us_equity_cost.py': {
+        'with open(path, "w", encoding="utf-8", newline="\\n") as fh:':
+            "_write_series' one writer: a planted series or exchange-rate CSV inside a "
+            "tempfile.TemporaryDirectory scratch root, removed per run; the gate's record "
+            "goes through gate_report.write_record only",
+    },
     # prod-49's F14 VENDOR-FETCH-AND-TIME (2026-10-19). Read before declaring.
     # Neither file writes a record under artifacts/: both name the folder only
     # to leave its originals FROZEN.
