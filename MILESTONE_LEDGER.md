@@ -86495,6 +86495,43 @@ LEFTOVERS:
 RULINGS: none asked in this note. The close-only hand adds a kind of hand: it is sent to amos-assistant as solved, IN FORCE AWAITING PRESENTATION.
 FILES: `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/assignments.py`, `tools/assignments.py`, `tests/test_f91_session_accountability.py`, `artifacts/mc_f91_session_accountability/preregistration_addendum4.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum5.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum6.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum7.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum8.md`
 
+*Dated note 2026-10-19, same session (prod-18), under addendum 785: R-F91-7 BUILT, and the F91 fold.* R-F91-7 was RATIFIED by Hussain, *"yes"* (the note above, amos-assistant), with the forged-identity gap accepted as detected, not refused. Stamping starts 2026-10-20.
+
+**Landed as its own act, e33040a.**
+- `adaptive_apex/governance/handoff_check.py` `judge_excuse` E0–E6. A failing test is excused only by an OPEN fault row that:
+  - names its exact node id (E0, NOT_EXACT);
+  - is not the closer's own row (E1, OWN_ROW);
+  - is held by another session (E2, HOLDER_IS_CLOSER / NO_HOLDER);
+  - was not logged by the closer after the refusal (E3, LOGGER_IS_CLOSER);
+  - carries `logged_by` and `logger_session_id` from go-live (UNSTAMPED). Earlier rows read LEGACY and are named.
+- An excuse onto a cluster is that cluster's DEBT (E5, `debt_of`; a re-routed excuse reads RE_ROUTED). It goes EXCUSE_STALE three days after the first excuse (E6, read by `adaptive_apex/health/assignment_health.py`).
+- One helper, `_judge_reds`, serves both the addendum-5 peer branch and the CL-325 rerun branch. `verify()` returns the excused map.
+- `tools/log_fault.py` stamps both identity fields from AMOS_SESSION. `adaptive_apex/governance/assignments.py` carries them on `hand` and `add_row`; `builder_of` (addendum 8) is kept.
+- Test Q3's planted world now carries a holder: F98-OTHER is handed to s2 with CL-239, as recorded.
+
+**Plants re-run at the build base, b1b2f63.** `scripts/mc_f91_session_accountability.py` with `--r7 --live`, pre-registration addendum 3 (SHA-1 09be54e1):
+- 12 plants match their expectation: A1–A9 and twins T1–T3.
+- Mutants E0–E4 are each caught by named plants.
+- The live reading of F21 and F10 is recorded.
+- VERDICT GREEN (the R-F91-7 gate record under `artifacts/mc_f91_session_accountability/`).
+- The live assignments store was only read; its md5 moved by peers' rows alone.
+
+`tests/test_f91_session_accountability.py`: 48 collected, 48 passed. Census and door tests: 158 passed.
+
+**The fold, 3193bf4 (repo) and 2d4e2a9 (vault).**
+- CL-314 (RULED, addendum 792), CL-323 and CL-324 (FIXED 2ac5e37) and CL-325 (FIXED dd743f3) are dispositioned onto L72 CR-SESSION-ACCOUNTABILITY.
+- CL-335 lands OPEN in F91 with its class K05. No fix is built.
+- `UNFOLDED_CL_BASELINE` 39 → 35, MEASURED with `build_index()` and the test's own filter in a throwaway worktree of e33040a plus exactly these lines. It reads 35 against the live vault working copy and 35 against vault HEAD ac1599d plus this fold's rows.
+- In that worktree, `test_one_register`, `test_f91_session_accountability`, `test_fault_intake`, `test_register_schema_conformance`, `test_fold_clusters_open_work` and `test_health_benchmark`: 255 passed.
+
+LEFTOVERS:
+- CL-335 — OPEN, F91, prod-18's: the register ratchet tests read the live vault working copy, which no repo worktree can pin.
+- LIMIT — the verifier's T line names each excused or refused red but does not print whether it is red at HEAD as well as in the live tree; the per-red reading exists in the rerun and is not surfaced (prod-8a, 2026-10-19). Raised to amos-assistant for a door row.
+- LIMIT — the live working copy of `tests/test_one_register.py` carries older text from peers' earlier blob merges (an F35 wording and a superseded literal of 40); it is not this session's and was left as found.
+
+RULINGS: none asked; R-F91-7 RATIFIED by Hussain, *"yes"* (note above), built here; the close-only hand remains IN FORCE, AWAITING PRESENTATION.
+FILES: `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/assignments.py`, `adaptive_apex/health/assignment_health.py`, `tools/log_fault.py`, `scripts/mc_f91_session_accountability.py`, `tests/test_f91_session_accountability.py`, `artifacts/mc_f91_session_accountability/preregistration_addendum3.md`, `artifacts/mc_f91_session_accountability/prereg_addendum3_sha1.txt`, `artifacts/mc_f91_session_accountability/run_gate_r7.json` (e33040a); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `tools/fold_clusters.py`, `adaptive_apex/health/benchmark.py` (3193bf4); vault `05-build/open-items.md` (2d4e2a9); MILESTONE_LEDGER.md (this note).
+
 ## Addendum 786 — F22 `HARNESS-HYGIENE` reopened on CL-244 (addendum 783): the RELEASE MODEL's first landing act (session prod-c5) — **steps 1 and 2 of addendum 717 built and measured: the per-loop path inventory RUN on a hermetic release of HEAD (eleven loops, no write into the frozen copy, two readers found and fixed), the release export (`git archive` of one commit, byte-exact against the commit's tree, `data/` and `artifacts/` by junction, a version stamp), the live-root setting the CL-167 guard, `.env`, the ledger, the charter sibling and the code hash now read, and the manager's release mode and stand-down; the gate GREEN with six plants RED. Cutover NOT done: the loops still run from the tree under the interim, by design, until Hussain has the before/after** (2026-10-17)
 
 **The assignment** (Hussain via amos-assistant, 2026-10-17, first line verbatim: *"BUILD ASSIGNMENT from Hussain via amos-assistant — CL-244 REOPENED for the FULL fix: the RELEASE MODEL. Ledger addendum 783 (committed, 7882a5a) is the brief; addendum 717 is the ruling it builds"*). Assignment record `F22-HARNESS-HYGIENE#1` (addendum 773). First act: CL-244's Status cell REOPENED in the vault register (vault a1b204e, `tools/fold_pending/F22_cl244_reopen.py`, every other line byte-identical, `register_shape` SOUND); R-CL244-1's deploy gate stands as the interim. Built by `FIX_DRILL.md`; research note `research/R-CL244-release-model.md` is the record (§0 pre-registration written first, the route, station 1, the inventory, differential and gap, classification, pre-mortem, graded sources with two against, the provisionals, the limits).
