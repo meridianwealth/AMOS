@@ -486,16 +486,12 @@ def closing_addendum(ledger: str, cluster: str, since: str) -> Optional[Tuple[in
     is the newest BODY mention of the full key taken. Without that order another
     cluster's addendum that merely mentions this one stood in for it (found on
     the live ledger, 2026-10-17: F21 was read from F35's addendum 782)."""
-    num = re.match(r"(F\d+)-", cluster)
     key_rx = re.compile(rf"(?<![A-Za-z0-9-]){re.escape(cluster)}(?![A-Za-z0-9-])")
-    head_rx = (re.compile(rf"(?<![A-Za-z0-9-]){num.group(1)}(?![0-9A-Za-z])")
-               if num else key_rx)
     by_head = by_body = None
     for n, d, text in addendum_blocks(ledger):
         if d and d < since:
             continue
-        first = text.split(chr(10), 1)[0]
-        if head_rx.search(first) or key_rx.search(first):
+        if _heads_cluster(text, cluster):
             by_head = (n, d, text)
         elif key_rx.search(text):
             by_body = (n, d, text)
@@ -555,13 +551,23 @@ def check_leftovers(block: str, known_cl: Callable[[str], bool]) -> Tuple[bool, 
     return (not why), ("; ".join(why) or f"{len(items)} line(s), each tagged")
 
 
+#: a standalone F-number: never the F67 inside R-F67-1
+_F_NUMBER = re.compile(r"(?<![A-Za-z0-9-])(F\d+)(?![0-9A-Za-z])")
+
+
 def _heads_cluster(text: str, cluster: str) -> bool:
-    num = re.match(r"(F\d+)-", cluster)
-    key_rx = re.compile(rf"(?<![A-Za-z0-9-]){re.escape(cluster)}(?![A-Za-z0-9-])")
-    head_rx = (re.compile(rf"(?<![A-Za-z0-9-]){num.group(1)}(?![0-9A-Za-z])")
-               if num else key_rx)
+    """CL-339 (addendum 11): a heading HEADS `cluster` when it carries the full
+    key, or when the cluster's F-number is the FIRST standalone F-number in the
+    heading's subject (after the first em dash). A heading names one cluster
+    as its subject and may mention others - "so the F91 verifier can read it"
+    in F74's 805 is a mention, and the bare-number rule read it as F91's own."""
     first = text.split(chr(10), 1)[0]
-    return bool(head_rx.search(first) or key_rx.search(first))
+    if re.search(rf"(?<![A-Za-z0-9-]){re.escape(cluster)}(?![A-Za-z0-9-])", first):
+        return True
+    num = re.match(r"(F\d+)-", cluster)
+    subject = first.split("\u2014", 1)[1] if "\u2014" in first else first
+    m = _F_NUMBER.search(subject)
+    return bool(num and m and m.group(1) == num.group(1))
 
 
 def builder_addendum(ledger: str, cluster: str, record: Optional[dict]

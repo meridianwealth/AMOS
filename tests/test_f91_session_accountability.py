@@ -688,3 +688,34 @@ def test_q9_another_closes_head_copy_is_never_overwritten_or_removed(tmp_path):
         assert o.read_text(encoding="utf-8") == "# another close's copy\n", o
     left = sorted(p.name for p in (repo / "tests").glob(HC.HEAD_COPY_PREFIX + "*"))
     assert left == sorted(o.name for o in others), left
+
+
+
+# ---- pre-registration addendum 11 (sha1 b5b6abef): CL-339, plants Q10-Q10c ---
+_Q10_OWN = "## Addendum 785 — F99 `PLANTED` built (2026-11-01)\n\nin a1b2c3d.\n\n"
+_Q10_MENTION = ("## Addendum 805 — F74 `STANDING-REDS` (CL-239): each row names its node id "
+                "so the F99 verifier can read it (2026-11-02)\n\nb2c3d4e.\n\n")
+
+
+def test_q10_a_later_heading_that_mentions_the_cluster_second_is_not_its_own():
+    got = HC.closing_addendum(_Q10_OWN + _Q10_MENTION, KEY, "2026-11-01")
+    assert got is not None and got[0] == 785, got
+
+
+def test_q10_twin_a_later_heading_whose_subject_is_the_cluster_is_its_own():
+    later = "## Addendum 806 — F99's follow-up: one more fix (2026-11-02)\n\nc3d4e5f.\n\n"
+    got = HC.closing_addendum(_Q10_OWN + _Q10_MENTION + later, KEY, "2026-11-01")
+    assert got is not None and got[0] == 806, got
+
+
+def test_q10b_an_f_number_inside_a_ruling_id_is_not_a_subject():
+    head = ("## Addendum 797 — R-F67-1 RULED by Hussain: parked; the brief is APPROVED "
+            "for F14 (2026-10-19)\n")
+    assert HC._heads_cluster(head, "F14-VENDOR-FETCH-AND-TIME")
+    assert not HC._heads_cluster(head, "F67-LIBRARY-RULE-FIDELITY")
+
+
+def test_q10c_the_close_only_builder_addendum_skips_a_mention():
+    rec = {"sections": {"landed": "addendum 785 and addendum 805"}}
+    got = HC.builder_addendum(_Q10_OWN + _Q10_MENTION, KEY, rec)
+    assert got is not None and got[0] == 785, got
