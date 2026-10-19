@@ -273,3 +273,9 @@ Received 2026-10-19: prod-f7 F74-STANDING-REDS-UNOWNED HAND-OFF (addendum 805; C
 Received 2026-10-19: prod-49 F14 #2 FX-ALIGNED-CANDLE HAND-OFF (addendum 806, b9638dc, fold 6eb6343; vault 8436e5f; L77). R-F14-1 solved, in force awaiting presentation; series choice (own candle vs vendor daily) is his, unasked. Receipt RECORDED.
 
 *2026-10-19 (amos-assistant):* R-F74-3 (CL-320) RULED by Hussain, "r f74-3 adopt recommendation" (addendum 809). Queue: R-F74-4, R-F74-5, F12, R-F14-1, recurrence marker, CL-308, R-ADOPT-1..5, R-F86-8.
+
+Received 2026-10-19: prod-7a F88-CREATION-E-FORM HAND-OFF (addendum 807; 5d1cb86, 7f95ee6, 79ee88e; vault 583daf9; L78). No rulings; gating later is his. CL-328 (F92) is prod-7a next. Receipt RECORDED.
+
+Assignment 2026-10-19: F97-SCORECARD-TRUNCATED (CL-334, prod-7a found) -> prod-f7. URGENT: tester still runs from the working tree (release null) and opens the torn workbook; T1 paper has exited 1 with BadZipFile every cycle since 2026-10-14 (138 cycles), no alarm; five days of forward paper evidence not taken. The task re-point onto releases current (Hussain elevated command) would also stop the tester reading the torn copy, but the fix and the alarm are still owed.
+
+*2026-10-19 (amos-assistant):* CL-334 RULED by Hussain, "yes." (addendum 810): the Excel scorecard workbook is RETIRED from the tester; five-days-lost statement withdrawn. F97 re-briefed to prod-f7.
