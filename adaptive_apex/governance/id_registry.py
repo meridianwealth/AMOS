@@ -1769,6 +1769,11 @@ CL_DISPOSITION: dict = {
     # judged row and by digest on the spawn trial's basis, assessed in shadow,
     # gating nothing (RULED, addendum 799); folded onto L78
     "298": "CR-CREATION-E-FORM",
+    # F92 CANDIDATE-BASIS-UNSTATED (2026-10-19, prod-7a, addendum 813): CL-328
+    # RULED by Hussain ("yes", option C) - stoch_rsi's basis cited from the
+    # Section E library; divergence and lead_lag carry the ruled reasons,
+    # labelled retrospective, numbers pinned to the library; no register row
+    "328": FOLDED_DONE,
 }
 
 

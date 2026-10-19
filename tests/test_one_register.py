@@ -780,7 +780,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 42~~   # superseded 2026-10-19 by the F82 fold below
 #: ~~UNFOLDED_CL_BASELINE = 41~~   # LOWERED 2026-10-19 by the F82 fold (prod-e0, addendum 811; CL-282 and CL-300 folded onto L79 CR-NON-US-EQUITY-COST) MEASURED with build_index() and this file's own filter in a throwaway worktree of HEAD-plus-mine against the LIVE vault working copy, the vault this test reads: 41 (43 with HEAD's dispositions); the count includes CL-329..CL-333, logged OPEN through the door by the same build, and peers' uncommitted door rows, which are not this fold's
 #: ~~UNFOLDED_CL_BASELINE = 40~~   # LOWERED 2026-10-19 by the F10 / CL-329 fold (prod-07; -1: CL-329 folded onto L67 CR-COST-KNOWLEDGE-AND-BOUNDS) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (b1b2f63 plus exactly the "329" disposition) in a throwaway worktree against the live vault working copy
-UNFOLDED_CL_BASELINE = 41   # RAISED 2026-10-19 (+1: CL-335, F91's door row, prod-18's, logged on the vault working copy after the 40 was measured; no disposition yet) MEASURED with build_index() and this file's own filter on plain HEAD afaa89b in a throwaway worktree against the live vault working copy: 41 undeclared (session prod-07, the CL-329 fold's follow-up)
+#: ~~UNFOLDED_CL_BASELINE = 41~~   # RAISED 2026-10-19 (+1: CL-335, F91's door row, prod-18's, logged on the vault working copy after the 40 was measured; no disposition yet) MEASURED with build_index() and this file's own filter on plain HEAD afaa89b in a throwaway worktree against the live vault working copy: 41 undeclared (session prod-07, the CL-329 fold's follow-up)
+UNFOLDED_CL_BASELINE = 40   # LOWERED 2026-10-19 by the F92 fold (prod-7a, addendum 813; -1: CL-328 FOLDED_DONE, RULED by Hussain) MEASURED with build_index() and this file's own filter against the live vault on the blob committed (base 4a9b9c1)
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1585,6 +1586,7 @@ FOLDED_CL_IDS = frozenset({
     "321",    # F74 DONE (no register row) — the stale-input scan sets aside a write target (F74, prod-f7, 2026-10-19)
     "298",    # L78 CR-CREATION-E-FORM — the creation loop records the Section E form on every judged row and the spawn basis, assessed in shadow, gating nothing (F88, prod-7a, addendum 807)
     "329",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - creation's fx floor on the registry's minimum form, 8.0 not 8.4 (CL-329, prod-07, 2026-10-19)
+    "328",    # F92 DONE (no register row) - every hunted family's candidate carries an R1 basis; the two late reasons labelled, numbers pinned to the Section E library (F92, prod-7a, addendum 813)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

@@ -87452,3 +87452,47 @@ FILES: `adaptive_apex/research/cell_cost.py`, `tests/test_cell_cost.py`, `script
 *Dated note 2026-10-19, under addendum 785 (amos-assistant) — R-F91-7 RATIFIED.* Hussain, verbatim: *"yes"*, in answer to *"Adopt, yes or no?"* on prod-18's solved proposal for R-F91-7, which he had HELD earlier the same day (*"the known gap... how do we close it. research and break test proposal"*; *"i dont want any gaps left in this particular resolve"*). **The proposal as presented:** a closer's red test is excused only when all of E0-E6 hold: E0 the row names the failing node id exactly at token boundaries (no prefix, wildcard or file-only name); E1 the row is not one of the closer's own rows under any cluster; E2 the row's cluster has an OPEN holder; E3 that holder is not the closer; E4 the row's LOGGER is not the closer, the door stamping `logged_by` from AMOS_SESSION or CLAUDE_CODE_SESSION_ID from 2026-10-20; E5 a row logged before the stamp date is accepted as LEGACY and named in the verdict; E6 a row withdrawn or moved to the closer after the close reopens the question; every excused red is carried as DEBT in the verdict's `excused` list and the nightly raises EXCUSE_STALE when an excused red outlives the excusing row, counted from the first excuse. A timing rule was considered and not recommended. **Break-test:** seven adversarial plants all REFUSED (the closer's own row, the same session under another cluster, a row logged after a refused close, a prefix or wildcard name, an A-to-B chain, the holder's cluster closed after the excuse, the row withdrawn after the close), each rule's mutant caught; live twin on the live ledger accepts prod-f7's CL-316..322 rows and refuses CL-239 and CL-325 as NOT_EXACT; one of prod-18's own plants (Q3) failed under E2 because its planted row had no holder, a plant-world correction recorded and not hidden. **Known gap, accepted by Hussain with the ruling:** `logged_by` is a declared name; a forged identity is DETECTED after the fact by the nightly but not REFUSED at write, because the estate has no signed identity. **R-F91-7 RATIFIED, addendum 785.** prod-18 lands it, stamping from 2026-10-20.
 
 *Dated note 2026-10-19, same session (adaptive-apex-oneclick-prod-07), under addendum 812, after landing:* the fold landed as repo afaa89b (over b1b2f63) and vault 0af9aea. The ratchet landed at 40, measured at 3bd9f13; by the landing HEAD a door row (CL-335, F91's, prod-18's, no disposition yet) had reached the vault working copy, so plain HEAD afaa89b reads 41 undeclared against the literal 40. The follow-up commit RAISES the literal to 41 with that measurement, naming CL-335 — the only row that moved it; nothing else changes.*
+
+## Addendum 813 — F92 `CANDIDATE-BASIS-UNSTATED` DONE: CL-328 folded (FOLDED_DONE, no register row; session prod-7a, logged by its own F88 fold and kept with it by amos-assistant; CL-328 RULED by Hussain 2026-10-19, option C) — **every hunted family's recorded §E form now reads COMPLETE: stoch_rsi's basis was in the Section E library all along; divergence and lead_lag carry the ruled reasons, each labelled as written after use, with their numbers pinned to the library that fixed them before any data, and the library's false "SPEC" label on both is recorded as an owner contradiction on every row** (2026-10-19)
+
+**Route (R4).**
+- **Step 1, our own cached data.** The owner F88 missed is `data/specifications/section_e_library_2026-08-25.json`: ratified 2026-08-25, *"WRITTEN BEFORE ANY DATA WAS EXAMINED"*, committed 6c391fb 2026-08-25 13:36.
+  - For S226 (`stoch_rsi`) it carries a real basis: n=14 is the spec's own ("StochRSI(14)"), and the 0.2/0.8 band is reasoned before any data.
+  - For S266 (`divergence`) and S147 (`lead_lag`) it marks the candidate precedence SPEC, but neither spec text names a value. Clause (a): the label is false, and that is the finding.
+- **Step 5, the record.** The numbers predate every look (the first calibration looks were 2026-08-27/28), and GRIDS matches the library exactly. No result chose them; only their written reason was missing.
+
+**The ruling, solved before presenting (R-F92-1, sent the turn it was found).**
+- **Options:** (A) NO_BASIS forever; (B) park both families; (C) write the reasons now, labelled late, numbers unchanged; (D) new numbers as new trials.
+- **Recommended:** C.
+- **Break-tested:** no number moves (pinned), no decision changes (GATES False), history is untouched (old digests stand), and the label is required. Known gap: none.
+
+**Built.**
+- **`scripts/loop_background.py` `FORM_BASIS`:**
+  - `stoch_rsi` cites the library (S226) and Chande & Kroll (1994)'s StochRSI trigger lines (secondary sources; the book not read, stated).
+  - `divergence` reads *"one trading month for the low and for the volatility window: the horizon of stretch_reversion's Bollinger 20 (E15a)"*.
+  - `lead_lag` reads *"two trading weeks for the leader's move, and 5% as a move larger than one daily standard deviation of BTC"*.
+  - Both late reasons are labelled *"recorded retrospectively 2026-10-19 ... the numbers were fixed in the Section E library 2026-08-25, before any data"*, and each carries the library's false SPEC label as a `contradiction`.
+- **`adaptive_apex/research/creation_form.py` `record(owner_contradictions=...)`:** a disagreement between owners rides on the record beside the form and never changes its verdict or digest.
+
+**Measured** (`evidence@3308f7f94b92`: `data/loop_state/bg_failures.jsonl`, `data/loop_state/bg_passes.jsonl`):
+- before F92, 4,750 of 5,497 judged rows' forms read COMPLETE and 747 NO_BASIS, including 4 of the 23 passes;
+- after, 5,497 of 5,497 read COMPLETE;
+- the 420 divergence and lead_lag rows carry the owner contradiction;
+- the 4 passes (three stoch_rsi, one divergence) are not invalidated, since their candidates were fixed before any data.
+
+**Break test.**
+- `scripts/mc_f88_creation_form.py` GREEN on 20 seeds, recorded as `artifacts/mc_f88_creation_form_f92.json`.
+- `tests/test_f92_candidate_basis.py`: 5 tests. Four are RED on HEAD; the twin that pins every candidate equal to the library's is green on both sides.
+- `tests/test_f88_creation_form.py`: `AUTHOR_OWES` is now empty.
+- The code cites CL-328, the register's id, never R-F92-1, which has no register entry; the cited-rulings test passes.
+- `research/R-F92-candidate-basis.md` (route, graded sources both ways, break-test).
+
+**The ratchet, measured.** `UNFOLDED_CL_BASELINE` 41 → 40 (−1: CL-328), measured with `build_index()` and the test's own filter against the live vault, on the blob committed, in a throwaway worktree of 4a9b9c1. The planted-fault equality held at 40.
+
+**LEFTOVERS:**
+- none
+
+SUITE: the dated note under this addendum, with the addendum appended.
+
+RULINGS: CL-328 RULED by Hussain, *"yes"* (R-F92-1, option C; recorded under addendum 807 by amos-assistant), built here; none self-resolved; none raised.
+FILES: `scripts/loop_background.py`, `adaptive_apex/research/creation_form.py`, `tests/test_f92_candidate_basis.py`, `tests/test_f88_creation_form.py`, `scripts/mc_f88_creation_form.py`, `artifacts/mc_f88_creation_form_f92.json`, `research/R-F92-candidate-basis.md` (4a9b9c1); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this commit); vault `05-build/open-items.md` (CL-328's Status cell).
