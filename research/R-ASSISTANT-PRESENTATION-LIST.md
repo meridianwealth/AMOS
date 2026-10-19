@@ -269,3 +269,7 @@ Received 2026-10-19: prod-7a F67-LIBRARY-RULE-FIDELITY HAND-OFF (addendum 801; a
 Received 2026-10-19: prod-f7 F74-STANDING-REDS-UNOWNED HAND-OFF (addendum 805; CL-239 and CL-316 and CL-319 fixed; CL-317, 318, 320, 321, 322 logged OPEN in F74 each naming its exact node id). Receipt RECORDED. F74 stays OPEN on the five check repairs; each is its own R3 act and ruling, to be researched and solved first.
 
 *2026-10-19 (amos-assistant):* R-F74-2 (CL-318) RULED by Hussain, "yes" (addendum 808). F12 left open after "next". Queue: R-F74-3, R-F74-4, R-F74-5, F12, R-F14-1, recurrence marker, CL-308, R-ADOPT-1..5, R-F86-8.
+
+Received 2026-10-19: prod-49 F14 #2 FX-ALIGNED-CANDLE HAND-OFF (addendum 806, b9638dc, fold 6eb6343; vault 8436e5f; L77). R-F14-1 solved, in force awaiting presentation; series choice (own candle vs vendor daily) is his, unasked. Receipt RECORDED.
+
+*2026-10-19 (amos-assistant):* R-F74-3 (CL-320) RULED by Hussain, "r f74-3 adopt recommendation" (addendum 809). Queue: R-F74-4, R-F74-5, F12, R-F14-1, recurrence marker, CL-308, R-ADOPT-1..5, R-F86-8.
