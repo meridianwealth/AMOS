@@ -219,3 +219,5 @@ Correction 2026-10-19 (amos-assistant): F20-HEALTH-ESTATE / CL-312 re-recorded p
 Assignments 2026-10-19 (amos-assistant; wave 1 fully held, three sessions free): F74-STANDING-REDS-UNOWNED (CL-239) -> prod-f7; F67-LIBRARY-RULE-FIDELITY (CL-206, CL-297) -> prod-7a; F82-NON-US-EQUITY-COST (CL-282, CL-300) -> prod-e0. Noted: prod-8a redirected by Hussain in-session to F86-WORK-ORDER-RETIREMENT; its F07 row stays OPEN with no progress.
 
 *2026-10-19 (amos-assistant):* CL-314 RULED by Hussain, "okay fix accepted. apply and have the engineer break test it once done." (addendum 792); relayed to prod-18 to build and break-test. Next in the queue: R-F67-1 (prod-7a, martingale_dca park).
+
+*2026-10-19 (amos-assistant):* R-F91-7 presented and HELD by Hussain: "im talking about the known gap. how do we close it. research and break test proposal... i dont want any gaps left in this particular resolve." Research brief sent to prod-18 (session-ownership check, debt moves to the owning cluster, nightly excuse condition, door refusal, seven adversarial plants plus the CL-316..322 twin). Not built until he rules. R-F67-1 (prod-7a) also open, passed over with "next".
