@@ -279,3 +279,13 @@ Received 2026-10-19: prod-7a F88-CREATION-E-FORM HAND-OFF (addendum 807; 5d1cb86
 Assignment 2026-10-19: F97-SCORECARD-TRUNCATED (CL-334, prod-7a found) -> prod-f7. URGENT: tester still runs from the working tree (release null) and opens the torn workbook; T1 paper has exited 1 with BadZipFile every cycle since 2026-10-14 (138 cycles), no alarm; five days of forward paper evidence not taken. The task re-point onto releases current (Hussain elevated command) would also stop the tester reading the torn copy, but the fix and the alarm are still owed.
 
 *2026-10-19 (amos-assistant):* CL-334 RULED by Hussain, "yes." (addendum 810): the Excel scorecard workbook is RETIRED from the tester; five-days-lost statement withdrawn. F97 re-briefed to prod-f7.
+
+Correction 2026-10-19 (amos-assistant): prod-7a re-read t1_state.jsonl per strategy: rows ARE appended today but the state does not advance for 14 of 15 strategies (last_date 2026-10-12 to 10-14 against series bars to 10-16): the appended rows repeat a stale state. So my withdrawal of the "paper evidence not taken" statement (addendum 810) was itself too hasty: the evidence for 14 of 15 strategies has NOT advanced since 10-12..14. The retirement ruling stands; F97 must also prove every strategy last_date advances to the series newest bar after the workbook write is removed.
+
+*2026-10-19 (amos-assistant):* asked whether to lift "one cluster only" for sessions with room: Hussain "no". prod-07 (F95), prod-49 (F94), prod-2f (F87, F96) and prod-8a (F07) hold until he confirms at their terminals or names a session to me.
+
+*2026-10-19 (amos-assistant):* F10 asked why it keeps reopening (CL-329, a new cost-input fault filed into F10 today by prod-e0 from F82/CL-300). Hussain: "yes" to a second builder; F10/CL-329 handed to prod-07 (room), prod-e0 keeps F82.
+
+*2026-10-19 (amos-assistant):* Hussain named prod-07 for F10 / CL-329: "yes". F95 stays held for prod-07.
+
+*2026-10-19 (amos-assistant):* R-F97-1 RULED, "yes for both" (dated note under addendum 810); tree-hygiene fix confirmed as build order number one for the post-round regeneration.
