@@ -988,6 +988,10 @@ CL_DISPOSITION: dict = {
     # F74 — R-F74-2, RULED by Hussain (addendum 808): P3.1 names CL-191 and
     # CL-305 is reclassed K17 -> K09; the K17 pin follows the CL-97 precedent.
     "318": FOLDED_DONE,
+    # F74 — R-F74-3, RULED by Hussain (addendum 809): the availability reader
+    # reads both writers' spellings, a plan refusal reads ENTITLEMENT, G01
+    # re-affirmed on the 30-transient floor with a first-429 tripwire.
+    "320": FOLDED_DONE,
     # F36 — the ledger stager names text that travels INSIDE an existing
     # addendum (a peer's dated note or struck correction), per block, beside
     # the new headings it already named (CL-133). Attaches to L10, the row

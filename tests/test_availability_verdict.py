@@ -25,9 +25,9 @@ import os
 import pytest
 
 from adaptive_apex.prospecting.availability_verdict import (
-    NO_VERDICT, PERMANENT, PERMANENT_STATUSES, TRANSIENT,
+    ENTITLEMENT, NO_VERDICT, PERMANENT, PERMANENT_STATUSES, TRANSIENT,
     TRANSIENT_STATUSES, gate_line, read_corpus, status_of, verdict_basis,
-    verdict_for,
+    verdict_for, verdict_of,
 )
 
 #: `G29 HC-TRANSIENT-REREAD`, 2026-10-01. The number of transient outcomes at
@@ -109,9 +109,30 @@ def test_the_live_corpus_is_mostly_silent_and_the_basis_says_so():
     counts = read_corpus(outcomes)
     total = sum(counts.values())
     assert total > 20000, total
-    assert counts[NO_VERDICT] * 2 > total, (
-        "the corpus is no longer mostly silent — re-read the row before "
-        "building the probe on it")
+    # ~~assert counts[NO_VERDICT] * 2 > total ("the corpus is no longer
+    # mostly silent — re-read the row before building the probe on it")~~
+    # **RE-READ 2026-10-19, F74 / CL-320 (R-F74-3).** It fired, which is the
+    # check working, and the re-read it demanded was carried out:
+    #
+    #       refusal outcomes  107,623   (44,277 at G29)
+    #       PERMANENT          60,274   HTTP 400
+    #       ENTITLEMENT         7,753   HTTP 404 refused by the PLAN, which this
+    #                                   reader could not see until today
+    #       TRANSIENT               6   4 urllib 500s + one 502 and one 500 in
+    #                                   the entitlement writer's spelling
+    #       NO_VERDICT         39,590   = 36.8%, from 65% at G29
+    #       429s observed           0   <- the hazard G01 actually named
+    #
+    # **G01's refusal of G24 CP-PROBE STANDS on its decision ground** — six
+    # transients cannot calibrate a retry policy and no 429 has ever been
+    # observed — while its stated BASIS ("mostly silent") is now false: most
+    # rows carry a status. Asserting silence again would assert a fact that
+    # has changed; the assertion moves to the two things the refusal turns
+    # on, the transient floor below and the 429 count here.
+    assert sum(1 for o in outcomes if status_of(o) == 429) == 0, (
+        "a 429 now exists in the refusal corpus — the rate limit G01's own "
+        "reasoning named ('never targeted again' from a 429 would delete good "
+        "instruments). Re-read G01 and G24 before any probe is built")
     # ~~No transient status may appear at all.~~ **RE-EXPRESSED 2026-10-01,
     # `G29 HC-TRANSIENT-REREAD` (addendum 467).** One appeared — a single
     # `HTTP Error 500` — and this line fired, which is the check working. The
@@ -139,7 +160,10 @@ def test_the_live_corpus_is_mostly_silent_and_the_basis_says_so():
         "`G01`'s refusal of `G24 CP-PROBE` rested on there being none to learn "
         "from; that ground is gone and the refusal must be re-read again — "
         "check whether any are 429s, which is the case its own reasoning named")
-    assert "UNUSABLE AS A BASIS" in verdict_basis(counts)
+    # ~~assert "UNUSABLE AS A BASIS" in verdict_basis(counts)~~ — false since
+    # the corpus stopped being mostly silent (re-read above, 2026-10-19); the
+    # basis line must instead STATE the transient count it rests on.
+    assert f"{counts[TRANSIENT]} transient" in verdict_basis(counts)
 
 
 def test_zero_transient_is_reported_as_unobserved_not_as_absence():
@@ -176,3 +200,34 @@ def test_the_gate_line_states_the_counts_and_the_basis():
                                  + ["no data: HTTP Error 400: x"]))
     assert "NO_VERDICT 3" in line and "PERMANENT 1" in line
     assert "UNUSABLE AS A BASIS" in line
+
+
+# --------------------------------------------------------------------------
+# F74 / CL-320 (R-F74-3): both writers' spellings, and the plan's refusal
+# --------------------------------------------------------------------------
+
+_ENT = ("vendor-blocked: ISDW.L: EODHD intraday 1h refused with HTTP {} — the "
+        "plan's entitlement, not the data")
+
+
+def test_the_entitlement_writers_status_is_read_not_silent():
+    assert status_of(_ENT.format(404)) == 404
+    assert status_of("no data: HTTPError: HTTP Error 404: Not Found") == 404
+
+
+def test_a_plan_refusal_never_blacklists_an_instrument():
+    v = verdict_of(_ENT.format(404))
+    assert v.kind == ENTITLEMENT and not v.may_blacklist
+
+
+def test_a_5xx_in_the_entitlement_spelling_is_still_transient():
+    """THE PLANT the old reader missed: two of these were invisible to G01."""
+    for code in (500, 502):
+        assert verdict_of(_ENT.format(code)).kind == TRANSIENT
+
+
+def test_urllib_spelling_and_a_bare_class_name_are_unchanged():
+    assert verdict_of("no data: HTTPError: HTTP Error 400: Bad Request").kind == PERMANENT
+    assert verdict_of("no data: HTTPError").kind == NO_VERDICT
+    assert verdict_of("vendor-blocked: X.FOREX: EODHD served no 1h bars since "
+                      "2020-10-01").kind == NO_VERDICT

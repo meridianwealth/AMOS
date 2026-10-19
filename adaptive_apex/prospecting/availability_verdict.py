@@ -54,7 +54,15 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 PERMANENT = "PERMANENT"
 TRANSIENT = "TRANSIENT"
 NO_VERDICT = "NO_VERDICT"
-VERDICTS = (PERMANENT, TRANSIENT, NO_VERDICT)
+#: A refusal by the vendor PLAN, not by the instrument — the writer's own words,
+#: "the plan's entitlement, not the data" (`data_vendors/market_data.py`).
+#: Added 2026-10-19 (F74 / CL-320, R-F74-3): 7,753 such rows carried HTTP 404 in
+#: a spelling this reader could not see, and were counted as silent. A plan
+#: limit says nothing about whether the instrument exists, so it NEVER
+#: blacklists, and the instrument is not condemned for what the account cannot
+#: buy.
+ENTITLEMENT = "ENTITLEMENT"
+VERDICTS = (PERMANENT, TRANSIENT, ENTITLEMENT, NO_VERDICT)
 
 #: Statuses that mean the thing asked for does not exist there. A verdict
 #: may be drawn from these.
@@ -64,7 +72,13 @@ PERMANENT_STATUSES = (400, 404, 410)
 #: verdict may NEVER be drawn from these** — that is the pin.
 TRANSIENT_STATUSES = (408, 429, 500, 502, 503, 504)
 
-_STATUS_IN_TEXT = re.compile(r"HTTP Error (\d{3})\b")
+#: ~~re.compile(r"HTTP Error (\d{3})\b")~~ — urllib's spelling only. **Both
+#: writers' spellings, 2026-10-19 (F74 / CL-320):** the intraday entitlement
+#: writer in `data_vendors/market_data.py` spells "refused with HTTP 404", and
+#: hid 7,753 statuses, among them one 502 and one 500 — TRANSIENT, the very
+#: count G01's decision turns on.
+_STATUS_IN_TEXT = re.compile(r"(?:HTTP Error|refused with HTTP) (\d{3})\b")
+_ENTITLEMENT_TEXT = "the plan's entitlement"
 
 
 @dataclass(frozen=True)
@@ -121,11 +135,26 @@ def verdict_for(status: Optional[int]) -> Verdict:
         "default")
 
 
+def verdict_of(outcome: str) -> Verdict:
+    """The verdict for one refusal ROW: `verdict_for` on its status, except a
+    4xx the writer itself calls the plan's entitlement, which is ENTITLEMENT.
+    A 5xx in that spelling stays TRANSIENT — the vendor stumbled, whatever
+    the plan."""
+    status = status_of(outcome)
+    if (status is not None and 400 <= status < 500
+            and _ENTITLEMENT_TEXT in str(outcome or "")):
+        return Verdict(
+            ENTITLEMENT, status,
+            f"HTTP {status} refused by the account's PLAN, not the instrument "
+            "— a plan limit cannot condemn what the vendor lists")
+    return verdict_for(status)
+
+
 def read_corpus(outcomes: Iterable[str]) -> Dict[str, int]:
     """Classify a whole refusal corpus. Counts, never a rate."""
     counts = {k: 0 for k in VERDICTS}
     for outcome in outcomes:
-        counts[verdict_for(status_of(outcome)).kind] += 1
+        counts[verdict_of(outcome).kind] += 1
     return counts
 
 
@@ -155,6 +184,6 @@ def verdict_basis(counts: Dict[str, int]) -> str:
 
 def gate_line(counts: Dict[str, int]) -> str:
     total = sum(counts.values())
-    body = ", ".join(f"{k} {counts[k]}" for k in VERDICTS if counts[k])
+    body = ", ".join(f"{k} {counts[k]}" for k in VERDICTS if counts.get(k))
     return (f"AVAILABILITY GATE (M14-32b): {body} of {total} refusal(s). "
             + verdict_basis(counts))
