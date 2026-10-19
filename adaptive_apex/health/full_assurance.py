@@ -476,121 +476,13 @@ def run_full_assurance(run_on: str, root: str = ".",
         return []
 
     def _work_order_machine():
-        # 2026-09-10 (addendum 247) — THE GAP, NAMED: every live finding
-        # was produced and dropped; findings.jsonl, work_orders.jsonl
-        # and the shadow ledger existed only in planted worlds, so the
-        # find -> order -> close -> graduate chain the estate ratified
-        # (H38b, A3 mapping, addendum 246) had no live inlet. This
-        # section is the inlet: persist NEW findings (deduped by
-        # finding_id — same-day re-runs append nothing twice), cut work
-        # orders via the H30 grouper, persist the queue. Shadow scoring
-        # stays CLOSE-gated by design: counterfactual correctness exists
-        # only when a fix lands, so day-one shadow rows would be
-        # fabricated evidence (H47).
-        from .finding import FindingStore
-        from .graphs import LineageRecorder, MeasuredDependencyGraph
-        from .work_orders import WorkOrderQueue, group_by_origin
-        found = section_state.get("findings", [])
-        # HC-39a: count the recurrence the stable id now makes countable.
-        # WITHOUT THIS the fix trades one bug for its mirror image — with
-        # the date gone, a recurring defect is filed once and then silently
-        # skipped by the `known` test below, with no record it came back.
-        from .finding_persistence import dated_ids, with_persistence
-        from .ledger import HarnessLedger
-        try:
-            found = with_persistence(
-                found, HarnessLedger(root=health_root).receipts())
-        except Exception as exc:                               # pragma: no cover
-            v9_lines["persistence_uncounted"] = str(exc)
-        still_dated = dated_ids(found)
-        if still_dated:
-            # Reported, never silently accepted: a dated id is a sixth
-            # construction site and it re-files nightly until it is fixed.
-            v9_lines["findings_with_dated_ids"] = still_dated[:10]
-        store = FindingStore(root=health_root)
-        known = {f.finding_id for f in store.findings()}
-        fresh = [f for f in found if f.finding_id not in known]
-        for f in fresh:
-            store.append(f)
-        v9_lines["findings_persisted_new"] = len(fresh)
-        v9_lines["findings_seen_total"] = len(found)
-        if not fresh:
-            # I24: no new order tonight, but the standing open set is still
-            # judged for freshness and the cap below — this returned here.
-            v9_lines["work_orders_new"] = "none new this run"
-        graph = MeasuredDependencyGraph(
-            LineageRecorder(root=health_root).events())
-        # component_tasks {} is the honest start: the canonical
-        # component->task mapping is unmeasured for these lens findings,
-        # so each finding stands as its own order at blast radius 0 —
-        # severity underestimates rather than fabricates (H16 posture).
-        #
-        # I24 HC-WORK-ORDERS (2026-10-03). head_commit was the literal
-        # "full-assurance": the 90 orders with a REAL locator compared a
-        # sha to it and were blocked for ever; the 1,256 without one read
-        # fresh. HEAD is the repo's now; a locator is fresh when the files
-        # it names are unchanged since its commit. The queue is built over
-        # the OPEN set (standing + tonight's), so the WIP cap holds against
-        # the hundred standing open, not tonight's handful; only new or
-        # changed rows are persisted.
-        from .closure_chain import latest_findings, latest_orders
-        from .order_freshness import freshness_of, head_commit, locator_files
-        from .work_orders import WorkOrder as _WO
-        head = head_commit(root)
-        orders = group_by_origin(fresh, graph, component_tasks={},
-                                 head_commit=head or "full-assurance")
-        new_ids = {o.order_id for o in orders}
-        standing_rows = {oid: row for oid, row in latest_orders(health_root).items()
-                         if row.get("status") in ("OPEN", "BLOCKED_STALE_LOCATOR")
-                         and oid not in new_ids}
-        _fields = {f for f in _WO.__dataclass_fields__}
-        standing = [_WO(**{k: v for k, v in row.items() if k in _fields})
-                    for row in standing_rows.values()]
-        before = {o.order_id: o.status for o in standing}
-        fmap = latest_findings(health_root)
-        fresh_states: Dict[str, str] = {}
-
-        def _freshness(o):
-            state, _why = freshness_of(o.locator_commit,
-                                       locator_files(o.finding_ids, fmap), head, root)
-            fresh_states[state] = fresh_states.get(state, 0) + 1
-            return state
-
-        # F55 / CL-158: the queue admits one LIVE order per condition; a
-        # standing order absorbs one filed tonight. The supersessions are
-        # status changes, so `changed` below persists them on the record.
-        queue = WorkOrderQueue(orders + standing, head_commit=head or "full-assurance",
-                               freshness=_freshness, filed_tonight=new_ids)
-        changed = [o for o in queue.orders
-                   if o.order_id in new_ids or before.get(o.order_id) != o.status]
-        queue.persist(root=health_root, only=changed)
-        v9_lines["order_freshness"] = {"head": head, "states": fresh_states,
-                                       "reopened": sorted(o.order_id for o in standing
-                                                          if before[o.order_id] == "BLOCKED_STALE_LOCATOR"
-                                                          and o.status == "OPEN"),
-                                       "newly_blocked": sorted(o.order_id for o in standing
-                                                               if before[o.order_id] == "OPEN"
-                                                               and o.status == "BLOCKED_STALE_LOCATOR")}
-        # HC-39b: the climb, as a count per rung. VISIBILITY only — the
-        # rungs order the queue and name a state; nothing here grants or
-        # withholds authority, and the checker stays orchestrate-only
-        # (H38a/H38b).
-        from .work_orders import PERSISTENCE_STATES
-        rungs = {s: 0 for s in PERSISTENCE_STATES}
-        for o in orders:
-            rungs[o.persistence_state] += 1
-        v9_lines["work_orders"] = {
-            "cut": len(orders),
-            "open_set": len(orders) + len(standing),
-            "open_in_wip": len(queue.open_slots()),
-            "waiting_visible": len(queue.waiting()),
-            "blocked_stale": len(queue.blocked()),
-            "rows_persisted": len(changed),
-            # F55 / CL-158: duplicates of a live condition superseded at
-            # admission tonight — 0 is the steady state; a positive count is
-            # a regrowth caught, named rather than silently absorbed.
-            "superseded_tonight": len(queue.superseded)}
-        v9_lines["persistence_rungs"] = rungs
+        # F86 / CL-296 (2026-10-19): the inlet is the module-level
+        # `work_order_inlet` so it can be tested on a planted estate without
+        # the whole nightly; this wrapper hands it tonight's findings and
+        # receipts and folds its lines into the report.
+        v9_lines.update(work_order_inlet(
+            section_state.get("findings", []), run_on, health_root=health_root, root=root,
+            night=list(night) + graded_this_run, effective=effective))
         return []
 
     guarded("capability reconciliation", _capability)
@@ -1211,3 +1103,163 @@ def run_full_assurance(run_on: str, root: str = ".",
               encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
     return report
+
+
+def work_order_inlet(found, run_on: str, *, health_root: str, root: str = ".",
+                     night: Sequence[CheckReceipt] = (),
+                     effective: Optional[Dict[str, dict]] = None) -> Dict[str, object]:
+    """THE WORK-ORDER INLET — tonight's findings into the finding store and
+    the work-order stream; returns the report lines it owns.
+
+    Extracted from `run_full_assurance`'s `_work_order_machine` on
+    2026-10-19 (F86 / CL-296) so a planted estate can drive it directly; the
+    body is the inlet as it stood, plus the re-raise of a CLOSED condition
+    that returns (`order_retirement.reraise_candidates`) and the filing
+    night on every cut order's id (CL-294). ``night`` is tonight's in-memory
+    receipts (the nightly's, not yet on the ledger); ``effective`` the
+    authority gate's pass, when the caller has one.
+    """
+    from .ledger import HarnessLedger
+    from .closure_chain import latest_orders
+    # 2026-09-10 (addendum 247) — THE GAP, NAMED: every live finding
+    # was produced and dropped; findings.jsonl, work_orders.jsonl
+    # and the shadow ledger existed only in planted worlds, so the
+    # find -> order -> close -> graduate chain the estate ratified
+    # (H38b, A3 mapping, addendum 246) had no live inlet. This
+    # section is the inlet: persist NEW findings (deduped by
+    # finding_id — same-day re-runs append nothing twice), cut work
+    # orders via the H30 grouper, persist the queue. Shadow scoring
+    # stays CLOSE-gated by design: counterfactual correctness exists
+    # only when a fix lands, so day-one shadow rows would be
+    # fabricated evidence (H47).
+    from .finding import FindingStore
+    from .graphs import LineageRecorder, MeasuredDependencyGraph
+    from .work_orders import WorkOrderQueue, group_by_origin
+    v9_lines: Dict[str, object] = {}
+    found = list(found)
+    # HC-39a: count the recurrence the stable id now makes countable.
+    # WITHOUT THIS the fix trades one bug for its mirror image — with
+    # the date gone, a recurring defect is filed once and then silently
+    # skipped by the `known` test below, with no record it came back.
+    from .finding_persistence import dated_ids, with_persistence
+    from .ledger import HarnessLedger
+    try:
+        found = with_persistence(
+            found, HarnessLedger(root=health_root).receipts())
+    except Exception as exc:                               # pragma: no cover
+        v9_lines["persistence_uncounted"] = str(exc)
+    still_dated = dated_ids(found)
+    if still_dated:
+        # Reported, never silently accepted: a dated id is a sixth
+        # construction site and it re-files nightly until it is fixed.
+        v9_lines["findings_with_dated_ids"] = still_dated[:10]
+    store = FindingStore(root=health_root)
+    known = {f.finding_id for f in store.findings()}
+    fresh = [f for f in found if f.finding_id not in known]
+    for f in fresh:
+        store.append(f)
+    v9_lines["findings_persisted_new"] = len(fresh)
+    v9_lines["findings_seen_total"] = len(found)
+    if not fresh:
+        # I24: no new order tonight, but the standing open set is still
+        # judged for freshness and the cap below — this returned here.
+        v9_lines["work_orders_new"] = "none new this run"
+    graph = MeasuredDependencyGraph(
+        LineageRecorder(root=health_root).events())
+    # component_tasks {} is the honest start: the canonical
+    # component->task mapping is unmeasured for these lens findings,
+    # so each finding stands as its own order at blast radius 0 —
+    # severity underestimates rather than fabricates (H16 posture).
+    #
+    # I24 HC-WORK-ORDERS (2026-10-03). head_commit was the literal
+    # "full-assurance": the 90 orders with a REAL locator compared a
+    # sha to it and were blocked for ever; the 1,256 without one read
+    # fresh. HEAD is the repo's now; a locator is fresh when the files
+    # it names are unchanged since its commit. The queue is built over
+    # the OPEN set (standing + tonight's), so the WIP cap holds against
+    # the hundred standing open, not tonight's handful; only new or
+    # changed rows are persisted.
+    from .closure_chain import latest_findings, latest_orders
+    from .order_freshness import freshness_of, head_commit, locator_files
+    from .work_orders import WorkOrder as _WO
+    head = head_commit(root)
+    # F86 / CL-296 (2026-10-19): a KNOWN finding whose condition has no live
+    # order and whose newest order is CLOSED is re-raised by the mechanical
+    # inlet's own persistence over POST-CLOSE receipts (a CAPABILITY finding
+    # on reappearance) — `order_retirement.reraise_candidates`. Before this,
+    # orders were cut from `fresh` only, so every close was permanent.
+    from .closure_chain import load_chain
+    from .order_retirement import reraise_candidates
+    try:
+        _receipts = HarnessLedger(root=health_root).receipts()
+    except Exception:                                      # pragma: no cover
+        _receipts = []
+    _history = [r for r in _receipts if r.run_on != run_on]
+    _tonight = list(night) + [r for r in _receipts if r.run_on == run_on]
+    reraised = reraise_candidates(found, known, latest_orders(health_root), _history, _tonight,
+                                  run_on, effective=effective, chain=load_chain(health_root))
+    reraised_prev = {f.finding_id: (prev, why) for f, prev, why in reraised}
+    v9_lines["work_orders_reraised"] = [{"finding_id": fid, "from": prev, "why": why}
+                                   for fid, (prev, why) in sorted(reraised_prev.items())]
+    to_cut = fresh + [f for f, _p, _w in reraised]
+    orders = group_by_origin(to_cut, graph, component_tasks={},
+                             head_commit=head or "full-assurance", filed_on=run_on)
+    for o in orders:
+        prev = [reraised_prev[f][0] for f in o.finding_ids if f in reraised_prev]
+        if prev:
+            o.reraised_from = prev[0]
+    new_ids = {o.order_id for o in orders}
+    standing_rows = {oid: row for oid, row in latest_orders(health_root).items()
+                     if row.get("status") in ("OPEN", "BLOCKED_STALE_LOCATOR")
+                     and oid not in new_ids}
+    _fields = {f for f in _WO.__dataclass_fields__}
+    standing = [_WO(**{k: v for k, v in row.items() if k in _fields})
+                for row in standing_rows.values()]
+    before = {o.order_id: o.status for o in standing}
+    fmap = latest_findings(health_root)
+    fresh_states: Dict[str, str] = {}
+
+    def _freshness(o):
+        state, _why = freshness_of(o.locator_commit,
+                                   locator_files(o.finding_ids, fmap), head, root)
+        fresh_states[state] = fresh_states.get(state, 0) + 1
+        return state
+
+    # F55 / CL-158: the queue admits one LIVE order per condition; a
+    # standing order absorbs one filed tonight. The supersessions are
+    # status changes, so `changed` below persists them on the record.
+    queue = WorkOrderQueue(orders + standing, head_commit=head or "full-assurance",
+                           freshness=_freshness, filed_tonight=new_ids)
+    changed = [o for o in queue.orders
+               if o.order_id in new_ids or before.get(o.order_id) != o.status]
+    queue.persist(root=health_root, only=changed)
+    v9_lines["order_freshness"] = {"head": head, "states": fresh_states,
+                                   "reopened": sorted(o.order_id for o in standing
+                                                      if before[o.order_id] == "BLOCKED_STALE_LOCATOR"
+                                                      and o.status == "OPEN"),
+                                   "newly_blocked": sorted(o.order_id for o in standing
+                                                           if before[o.order_id] == "OPEN"
+                                                           and o.status == "BLOCKED_STALE_LOCATOR")}
+    # HC-39b: the climb, as a count per rung. VISIBILITY only — the
+    # rungs order the queue and name a state; nothing here grants or
+    # withholds authority, and the checker stays orchestrate-only
+    # (H38a/H38b).
+    from .work_orders import PERSISTENCE_STATES
+    rungs = {s: 0 for s in PERSISTENCE_STATES}
+    for o in orders:
+        rungs[o.persistence_state] += 1
+    v9_lines["work_orders"] = {
+        "cut": len(orders),
+        "open_set": len(orders) + len(standing),
+        "open_in_wip": len(queue.open_slots()),
+        "waiting_visible": len(queue.waiting()),
+        "blocked_stale": len(queue.blocked()),
+        "rows_persisted": len(changed),
+        # F55 / CL-158: duplicates of a live condition superseded at
+        # admission tonight — 0 is the steady state; a positive count is
+        # a regrowth caught, named rather than silently absorbed.
+        "superseded_tonight": len(queue.superseded),
+        # F86 / CL-296: conditions re-raised after a close, by the inlet's own rule
+        "reraised": len(reraised)}
+    v9_lines["persistence_rungs"] = rungs
+    return v9_lines

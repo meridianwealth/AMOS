@@ -170,6 +170,13 @@ class WorkOrder:
     #: None is UNCOUNTED and is never read as 1. Last, because the fields
     #: above it carry no defaults and a dataclass will not have it otherwise.
     persistence: Optional[int] = None
+    #: F86 / CL-296 (2026-10-19): the night the order CLOSED, written by every
+    #: close from this build; a row written before it is read through
+    #: `closed_by` by `order_retirement.closed_on_of`. None on a live row.
+    closed_on: Optional[str] = None
+    #: F86 / CL-296: the CLOSED order this one re-raises, when its condition
+    #: returned after that close; None for a first filing.
+    reraised_from: Optional[str] = None
 
     @property
     def persistence_state(self) -> str:
@@ -190,7 +197,8 @@ def severity_of(finding: Finding, blast_radius: int) -> float:
 def group_by_origin(findings: List[Finding],
                     graph: MeasuredDependencyGraph,
                     component_tasks: Dict[int, str],
-                    head_commit: str) -> List[WorkOrder]:
+                    head_commit: str,
+                    filed_on: Optional[str] = None) -> List[WorkOrder]:
     """H30: findings whose components share a lineage are ONE work order,
     keyed by the origin. ``component_tasks`` maps component_no -> task name
     in the lineage graph (the glossary's canonical spelling).
@@ -198,7 +206,18 @@ def group_by_origin(findings: List[Finding],
     Findings on components with no lineage relationship stay separate
     orders — grouping unrelated findings would hide causes, the opposite
     defect.
+
+    F86 / CL-294 (2026-10-19): the id is `WO-{filing night}-{sha1 of the
+    condition}[:8]` (`order_retirement.order_id_for`). Before, it was
+    `WO-{seed finding's run_on}-{counter}` with the counter restarting at 1
+    on every call, so a later run re-minted an existing id onto a different
+    condition — 74 of 804 ids carried more than one condition on
+    2026-10-16, and the latest-row reader hid 27 live ones. ``filed_on`` is
+    the night the order is cut; the nightly passes its `run_on`. Without it
+    the seed finding's `run_on` is used, which is tonight for a fresh finding
+    — and NOT for a re-raised one, which is why the inlet always passes it.
     """
+    from .order_retirement import order_id_for
     remaining = list(findings)
     orders: List[WorkOrder] = []
     counter = 0
@@ -234,7 +253,7 @@ def group_by_origin(findings: List[Finding],
         sev = max(severity_of(f, blast) for f in related)
         locator_commits = {f.locator.at_commit for f in related if f.locator}
         orders.append(WorkOrder(
-            order_id=f"WO-{seedf.run_on}-{counter:04d}",
+            order_id=order_id_for(filed_on or seedf.run_on, [f.finding_id for f in related]),
             origin_component_no=origin_no,
             finding_ids=[f.finding_id for f in related],
             lenses=sorted({f.lens for f in related}),

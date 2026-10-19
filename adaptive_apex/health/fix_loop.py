@@ -62,6 +62,19 @@ UNTAKEN_DAYS = 7 and WIP_CAP = 8: 7 a priori (the weekly heavy cadence — a
 row the agent has not taken in a week of nightlies has not been delivered);
 8 is the WIP cap the work-order queue already rules (`work_orders.py`).
 
+**F86 WORK-ORDER-RETIREMENT (2026-10-19, CL-291 / CL-293 / CL-294 / CL-296;
+the design and its measurements are `order_retirement.py`'s docstring).**
+The close pass now (a) resolves a row's order by CONDITION, never by the
+`meta.order_id` it was opened from, because that id was re-minted onto other
+conditions and the pass closed one of them on 2026-10-18; (b) reads the
+REGISTER first through a `RegisterView` — a keyed CL that is DONE retires the
+order WITH PROOF (the `closed` event and the order carry it, and the fold
+reads CLOSED), a DONE whose condition fired after its date is a FALSE DONE
+that suppresses the close and raises `HC.fixloop.retirement` AMBER, a quiet
+condition whose CL is not DONE closes under I54 and is NAMED; (c) offers
+I54's own rule to every OPEN order with no LIVE row, the 17 that went quiet
+before the loop began. A CLOSED order now carries `closed_on`.
+
 DETERMINISM: dates threaded; no clock.
 """
 from __future__ import annotations
@@ -160,6 +173,7 @@ def fold(checker_events: List[dict], agent_events: List[dict]) -> Dict[str, dict
 
     def _row(rid):
         return rows.setdefault(rid, {"row": rid, "instance": 0, "opened_on": {}, "closed": {},
+                                     "closed_proof": {},
                                      "taken": {}, "diagnosed": {}, "contracted": {}, "proved": {},
                                      "recorded": {}, "meta": {}, "violations": []})
     for e in checker_events:
@@ -175,6 +189,11 @@ def fold(checker_events: List[dict], agent_events: List[dict]) -> Dict[str, dict
                                                "severity", "question_ids", "symptom", "since")}
         else:
             r["closed"][inst] = e.get("on")
+            # F86 / CL-291 (2026-10-19): a close the REGISTER proved — the
+            # keyed CL's row BUILT-AND-VERIFIED and the detector quiet after
+            # its date — carries its proof; the fold reads it as CLOSED.
+            if e.get("proof"):
+                r["closed_proof"][inst] = e.get("proof")
     for e in agent_events:
         r = _row(canon_row(e.get("row")))
         v, inst = e.get("verb"), int(e.get("inst") or 0)
@@ -187,7 +206,8 @@ def fold(checker_events: List[dict], agent_events: List[dict]) -> Dict[str, dict
         if cur == 0:
             r["state"] = "UNKNOWN"            # an agent event for a row the checker never opened
         elif cur in r["closed"]:
-            r["state"] = "CLOSED" if cur in r["proved"] else "CLOSED_WITHOUT_PROOF"
+            r["state"] = ("CLOSED" if (cur in r["proved"] or cur in r["closed_proof"])
+                          else "CLOSED_WITHOUT_PROOF")
         elif cur in r["proved"]:
             r["state"] = "PROVED_AWAITING_CHECKER"
         elif cur in r["taken"]:
@@ -358,8 +378,22 @@ def _newest_chain(health_root: str) -> Dict[str, dict]:
     return out
 
 
-def checker_step(run_on: str, health_root: str, write: bool = True) -> Tuple[List[CheckReceipt], dict]:
+def checker_step(run_on: str, health_root: str, write: bool = True,
+                 register=None) -> Tuple[List[CheckReceipt], dict]:
+    """One night of the checker's side. ``register`` (F86, 2026-10-19) is the
+    `order_retirement.RegisterView` the close pass reads — the declared
+    condition→CL keys and each keyed CL's DONE verdict; None reads the live
+    vault and git (nothing is read while no key is declared), and the tests
+    PLANT one so no test reads the estate."""
     from .closure_chain import latest_findings, latest_orders
+    from .order_retirement import (CLASSES, FALSE_DONE, QUESTION, QUIET_UNMARKED, RETIRE_WITH_PROOF,
+                                   RegisterView, classify, load_register_view, proof_text)
+    from .work_orders import LIVE_STATUSES
+    if register is None:
+        try:
+            register = load_register_view()
+        except Exception as exc:                     # noqa: BLE001 — named, never a silent empty view
+            register = RegisterView({}, {}, f"register unread: {type(exc).__name__}: {exc}")
     cp, ap = loop_paths(health_root)
     rows = fold(_rows(cp), _rows(ap))
     orders = latest_orders(health_root)
@@ -413,21 +447,91 @@ def checker_step(run_on: str, health_root: str, write: bool = True) -> Tuple[Lis
                        "severity": float(o.get("severity") or 0.0), "question_ids": qids,
                        "symptom": f.get("symptom"),
                        "since": (m_date.group(1) if (m_date and r is None) else run_on)})
-    # close: open rows whose detector has been quiet QUIET_DAYS run days
+    # close: open rows whose detector has been quiet QUIET_DAYS run days.
+    #
+    # F86 (2026-10-19; `order_retirement.py` carries the design): the row's
+    # order is resolved BY CONDITION (`row_id`), never by the `meta.order_id`
+    # it was opened from — that id was re-minted onto other conditions
+    # (CL-294) and on 2026-10-18 this pass closed another condition's order.
+    # Before the quiet rule, the REGISTER's word on the row's condition:
+    # FALSE_DONE (a keyed CL DONE, the detector fired after its date) is a
+    # contradiction between two owners and SUPPRESSES the close; RETIRE_WITH_
+    # PROOF closes with the proof on the event and the order; QUIET_UNMARKED
+    # closes under I54 and is NAMED. The same rule is then offered to every
+    # OPEN order with no LIVE row (CL-293): I54's close for the units it
+    # never reached, nothing about the rule changed.
+    quiet_note = f"fix loop {run_on}: detector GREEN on the last {QUIET_DAYS} run days"
+    tally: Dict[str, int] = {c: 0 for c in CLASSES}
+    false_dones: List[Tuple[str, dict]] = []
+    orphans_closed: List[str] = []
+    closed_conditions = set()
+
+    def live_orders_of(row: str) -> List[dict]:
+        return [o for o in orders.values()
+                if o.get("status") in LIVE_STATUSES and row_id(o) == row]
+
+    def close_order(o: dict, how: str) -> None:
+        closed_orders.append(dict(o, status="CLOSED", closed_on=run_on, closed_by=how))
+
+    def unmarked_note(cls: str, info: dict) -> str:
+        return (f" — register: QUIET_UNMARKED, {'; '.join(info.get('not_done') or ())}"
+                if cls == QUIET_UNMARKED else "")
+
     for r in rows.values():
         if r["state"] not in ("OPEN", "TAKEN", "PROVED_AWAITING_CHECKER"):
             continue
         qids = (r.get("meta") or {}).get("question_ids") or []
-        if qids and is_quiet(det(qids, row_condition(r["row"]))):
+        if not qids:
+            continue
+        cond = row_condition(r["row"])
+        days = det(qids, cond)
+        cls, info = classify(cond, days, register)
+        tally[cls] += 1
+        if cls == FALSE_DONE:
+            false_dones.append((r["row"], info))
+            continue
+        proved = r["instance"] in r["proved"]
+        if cls == RETIRE_WITH_PROOF:
+            proof = proof_text(info)
             events.append({"row": r["row"], "who": "checker", "verb": "closed", "inst": r["instance"],
-                           "on": run_on, "proved": r["instance"] in r["proved"]})
-            oid = (r.get("meta") or {}).get("order_id")
-            if oid and oid in orders:
-                closed_orders.append(dict(orders[oid], status="CLOSED",
-                                          closed_by=f"fix loop {run_on}: detector GREEN on the last "
-                                                    f"{QUIET_DAYS} run days"
-                                                    + ("" if r["instance"] in r["proved"]
-                                                       else " (no proof on record)")))
+                           "on": run_on, "proved": proved, "proof": proof})
+            for o in live_orders_of(r["row"]):
+                close_order(o, f"{quiet_note}; {proof}")
+            closed_conditions.add(r["row"])
+            continue
+        if is_quiet(days):
+            events.append({"row": r["row"], "who": "checker", "verb": "closed", "inst": r["instance"],
+                           "on": run_on, "proved": proved})
+            for o in live_orders_of(r["row"]):
+                close_order(o, quiet_note + ("" if proved else " (no proof on record)")
+                            + unmarked_note(cls, info))
+            closed_conditions.add(r["row"])
+    # the orphan (CL-293): an OPEN order whose condition has no LIVE row
+    live_rows = {rid for rid, r in rows.items()
+                 if r["state"] in ("OPEN", "TAKEN", "PROVED_AWAITING_CHECKER")}
+    for o in sorted(orders.values(), key=lambda o: o["order_id"]):
+        if o.get("status") != "OPEN":
+            continue
+        rid = row_id(o)
+        if rid is None or rid in live_rows or rid in closed_conditions or rid in opened_tonight:
+            continue
+        cond = row_condition(rid)
+        qids = list((by_condition.get(cond) or {}).get("question_ids") or [])
+        if not qids:
+            continue
+        days = det(qids, cond)
+        cls, info = classify(cond, days, register)
+        tally[cls] += 1
+        if cls == FALSE_DONE:
+            false_dones.append((rid, info))
+            continue
+        orphan = " (no proof on record; no fix-loop row — the condition went quiet before a row was opened)"
+        if cls == RETIRE_WITH_PROOF:
+            close_order(o, f"{quiet_note}; {proof_text(info)}; no fix-loop row")
+            orphans_closed.append(o["order_id"])
+        elif is_quiet(days):
+            close_order(o, quiet_note + orphan + unmarked_note(cls, info))
+            orphans_closed.append(o["order_id"])
     if write:
         for e in events:
             append_line(cp, json.dumps(e, sort_keys=True))
@@ -437,6 +541,20 @@ def checker_step(run_on: str, health_root: str, write: bool = True) -> Tuple[Lis
     rows = fold(_rows(cp) if write else _rows(cp) + events, _rows(ap))
     q = queue(rows, run_on)
     receipts = inspect(rows, q, run_on, det)
+    # F86 / CL-291: the register's word on every live condition, one receipt
+    # a night — AMBER only on a FALSE DONE (a keyed CL marked DONE whose
+    # condition fired after its date); the class tally rides in the detail
+    receipts.append(_r(
+        run_on, QUESTION, "AMBER" if false_dones else "GREEN",
+        f"{LOOP_DIR}/{CHECKER_LOG}; harness ledger; register view: {register.source}",
+        (f"{len(false_dones)} FALSE DONE — the register says DONE and the detector fired after it: "
+         + "; ".join(f"{row} ({', '.join(info['cls'])} DONE {info['done_on']}, fired "
+                     f"{', '.join(info['fired'][:3])})" for row, info in false_dones[:5])
+         + f"; classes {dict(sorted(tally.items()))}")
+        if false_dones else
+        f"no false done; classes {dict(sorted(tally.items()))}; "
+        f"{len(orphans_closed)} rowless order(s) closed under I54's rule; keys declared "
+        f"{len(register.keys)}"))
     # R-JUDGE (addendum 587): the judgement audit — contracts scored at
     # closure, the blind reads' verdicts, the drift detector, the drill audit
     from .fix_judgement import judgement_receipts
@@ -444,6 +562,11 @@ def checker_step(run_on: str, health_root: str, write: bool = True) -> Tuple[Lis
     rec = {"run_on": run_on, "events": len(events),
            "opened": sum(1 for e in events if e["verb"] in ("opened", "reopened")),
            "closed": sum(1 for e in events if e["verb"] == "closed"),
+           # F86: the retirement classes, the orphans closed, the false dones
+           "retirement": dict(sorted(tally.items())),
+           "orphans_closed": sorted(orphans_closed),
+           "false_dones": [{"row": row, **{k: v for k, v in info.items()}} for row, info in false_dones],
+           "register_source": register.source,
            "queue": q,
            "by_state": {s: sum(1 for r in rows.values() if r["state"] == s)
                         for s in ("OPEN", "TAKEN", "PROVED_AWAITING_CHECKER", "CLOSED",

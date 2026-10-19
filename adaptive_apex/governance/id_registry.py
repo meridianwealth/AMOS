@@ -1674,6 +1674,44 @@ CL_DISPOSITION: dict = {
     # F10, the collector's lifecycle (2026-10-17, prod-07, onto L67): the kappa
     # collector is the standing loop `kappa_collector`; the bound is dated.
     "311": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    # F86 WORK-ORDER-RETIREMENT (2026-10-19, session prod-8a, row L74; researched
+    # by prod-18 in addendum 766): CL-291 - a declared condition->CL key
+    # (CONDITION_FAULTS below) read by the fix loop's close pass, a keyed DONE
+    # retiring its order with the proof written and a DONE whose condition
+    # fired after its date named FALSE DONE; CL-293 - I54's close offered to
+    # every OPEN order with no live row; CL-294 - the order id is the filing
+    # night plus the condition hash, and a row closes its order by CONDITION;
+    # CL-296 - a CLOSED condition that returns is re-raised by the mechanical
+    # inlet's own persistence over post-close receipts.
+    "291": "CR-WORK-ORDER-RETIREMENT",
+    "293": "CR-WORK-ORDER-RETIREMENT",
+    "294": "CR-WORK-ORDER-RETIREMENT",
+    "296": "CR-WORK-ORDER-RETIREMENT",
+}
+
+
+#: F86 WORK-ORDER-RETIREMENT (CL-291; session prod-8a, 2026-10-19) — THE KEY
+#: FROM A HEALTH CONDITION TO THE FAULT(S) THAT DESCRIBE IT, DECLARED HERE.
+#:
+#: `fix_loop.condition_key` (the stable finding id, `F-MECH-CORRECT-Q34.C1`,
+#: `F-CAP-adaptive_apex_health_x.py`) -> the CL ids whose fix would retire the
+#: condition's work order. The health checker's close pass
+#: (`adaptive_apex/health/order_retirement.py`) joins on EXACT equality and
+#: never infers a key from text: on 2026-10-16, 33 of 40 textual matches
+#: between live orders and fault rows were the class string CAP.G8 inside
+#: CL-108's prose (addendum 766). A candidate is printed by
+#: `tools/order_keys.py` for the session that logs or folds the fault to
+#: DECLARE here, in the same act as the `CL_DISPOSITION` entry.
+#:
+#: With a key, a CL that is DONE — its row BUILT-AND-VERIFIED in `done_index`
+#: AND its own Status not declaring OPEN (R-F86-3) — retires the order once
+#: the detector is quiet on run days after the DONE date, with the proof
+#: written on the order; a DONE whose condition fires after its date is a
+#: FALSE DONE, named nightly on `HC.fixloop.retirement`. Without a key the
+#: order follows I54's three-quiet-day close unchanged. Coverage is
+#: forward-only (REG-36b's floor): nothing retrofits keys to the orders
+#: standing on 2026-10-19. Each key names the addendum that declared it.
+CONDITION_FAULTS: dict = {
 }
 
 

@@ -946,6 +946,35 @@ CHANGES: Tuple[Registered, ...] = (
                                     "stalled or closed - shadow until the first "
                                     "real condition is read on its night"),
         can_shadow=True),
+    Registered(
+        _c("F86", "work-order retirement: the register's word on a live condition — a "
+           "keyed CL DONE retires its order with the proof written, a DONE whose "
+           "condition fired after its date is a FALSE DONE that keeps the order open, "
+           "and I54's close is offered to every rowless OPEN order",
+           "161 live orders, 0 keyed; 17 quiet orders with no row could never close; "
+           "on 2026-10-18 a row closed ANOTHER condition's order through a re-minted "
+           "id; 4 of 19 CLOSED conditions fired again with no order (addendum 766; "
+           "research/R-F86-build-order-retirement.md)",
+           "HC.fixloop.retirement (AMBER on a FALSE DONE: a keyed CL marked DONE "
+           "whose detector fired after done_on; the class tally and the orphans "
+           "closed in the detail)"),
+        ("HC.fixloop.retirement",), (), 25,
+        (True, "the live reading of 2026-10-19 (scripts/mc_f86_build_retirement.py): "
+               "168 condition units all UNKEYED while no key is declared, 17 orphans "
+               "closable, 0 false dones — the question reads GREEN on the record it "
+               "was built on and can only alarm once a key is declared"),
+        (True, "tests/test_f86_order_retirement.py: a keyed DONE that fired after its "
+               "date AMBER and its fired-before-the-date twin GREEN; an unmeasured last "
+               "day never retires; an unkeyed order follows I54 unchanged"),
+        (True, "one receipt a night; AMBER names at most five rows; the rest of the "
+               "classes ride in the detail, never as alarms"),
+        adjacent_by_hand=(True, "the twenty pre-registered plants through the REAL "
+                                "checker_step and inlet on planted estates, each with its "
+                                "twin, 20 of 20 as pre-registered; three mutants caught"),
+        prospective_by_hand=(True, "the split fold (row BUILT, CL OPEN) and the "
+                                   "DONE-with-no-date case, planted after the design was "
+                                   "fixed: neither retires (planted)"),
+        can_shadow=True),
 )
 
 

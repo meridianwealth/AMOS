@@ -1261,3 +1261,17 @@ the working tree once a release is current — it refuses, by design; build a
 release from a COMMIT (`tools/release.py` with `build`), `verify` it, `adopt` it, and
 the release's own `ensure` does the rest. The cutover of the scheduled task
 "AMOS Loop Manager" onto `releases\current` is Hussain's GO (R-CL244-10).
+
+*Dated addition, 2026-10-19 (append, not a table edit; F86 / CL-291, CL-293,
+CL-294, CL-296, ledger addendum 793):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **Can a register row's DONE retire a health work order, and what happens when the condition still fires?** | `adaptive_apex/health/order_retirement.py` — the key is DECLARED in `adaptive_apex/governance/id_registry.py` (`CONDITION_FAULTS`, exact condition key, never inferred from text: a name match is a candidate `tools/order_keys.py` prints for a person); a keyed CL is DONE only when its row reads BUILT-AND-VERIFIED AND its own Status does not declare OPEN; the order's detector decides — quiet after the DONE date retires WITH PROOF written on the order and the row, a fire after the DONE date is a FALSE DONE that keeps the order open and reads AMBER on the nightly's retirement question; a quiet condition whose CL is not DONE closes under I54 and is NAMED. The same close is offered to every OPEN order with no live row; an order id is the filing night plus the condition hash and a row closes its order by CONDITION; a CLOSED condition that returns is re-raised by the inlet's own persistence over post-close receipts (`adaptive_apex/health/full_assurance.py` `work_order_inlet`). The gate is `scripts/mc_f86_build_retirement.py`; read `research/R-F86-build-order-retirement.md` before declaring a key: the declared set is sparse by design and nothing derived from it alone is a rate for the estate |
+
+*Dated addition, 2026-10-19 (append, not a table edit; F20 / CL-312, ledger
+addendum 794):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **What does a WIRED or MEASURED spec requirement actually stand on — a call, a key, or a sentence?** | `adaptive_apex/health/spec_requirements.py` — every row's `reach_basis` (`reference`: an identifier, an import, the module itself or an exact key string in a module a standing loop reaches; `citation`: a docstring, a comment or a sentence, which reaches ONLY a name nothing under the code roots declares, or a ruling id) and `prose_in_closure` (a DECLARED name's prose sites in the closure, LISTED and never a reach); `meta["citation_reached"]` names the prose-named nodes whose MEASURED rests on a citation (twelve on 2026-10-19), `meta["declared_prose_only_in_closure"]` the CL-312 class. **A sentence saying a module does NOT do a thing can no longer flip a grade, so never re-word true prose to keep a check green.** The receipt is `H35a.requirements`; no `HC.wired_reach` exists. The gate is `scripts/mc_cl312_citation_site.py`; read `research/R-CL312-citation-site.md` §9 before trusting a plant here — one of the gate's own plants was unfireable as first written and one oracle clause was wrong, both found by running it |
