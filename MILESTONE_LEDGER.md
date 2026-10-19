@@ -86751,3 +86751,61 @@ SUITE: before any change of mine reached the run, 9,496 collected - 9,454 passed
 
 RULINGS: two self-resolved provisionals sent to amos-assistant in the turn they were reached: R-F14-2 (the session-aware floor) RATIFIED by Hussain, "yes" (addendum 798); R-F14-1 (the FX daily-bar close) stands as the interim (a), IN FORCE AWAITING PRESENTATION, to be superseded by the FX aligned-candle build Hussain approved for F14 in addendum 797. CL-72's ruling (addendum 768) is BUILT as ruled; none asked; none ratified by this act.
 FILES: `adaptive_apex/data_vendors/fetch_memory.py`, `adaptive_apex/data_vendors/http_client.py`, `adaptive_apex/data_vendors/exceptions.py`, `adaptive_apex/data_vendors/market_data.py`, `adaptive_apex/data_vendors/aux_feeds.py`, `adaptive_apex/data_vendors/bar_completeness.py`, `adaptive_apex/runtime/session_calendar.py`, `adaptive_apex/runtime/data_integrity.py`, `adaptive_apex/contracts/origin_time.py`, `adaptive_apex/execution/live_kraken_adapter.py`, `adaptive_apex/connectors/kraken_adapter.py`, `adaptive_apex/connectors/binance_adapter.py`, `adaptive_apex/connectors/ibkr_adapter.py`, `adaptive_apex/research/family_scope.py`, `adaptive_apex/governance/id_registry.py`, `adaptive_apex/governance/gate_report.py`, `scripts/loop_background.py`, `scripts/run_specifications.py`, `scripts/build_breadth_series.py`, `scripts/mc_f14_fetch_and_time.py`, `tests/test_fetch_memory.py`, `tests/test_f14_origin_time_and_calendars.py`, `tests/test_aux_feeds.py`, `tests/test_bar_completeness.py`, `tests/test_one_register.py`, `tools/fold_pending/F14_apply_fold.py`, `research/R-F14-vendor-fetch-and-time.md`, `CLAUDE.md` (one pointer), `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`.
+
+## Addendum 801 — F67 `LIBRARY-RULE-FIDELITY` DONE: CL-206 and CL-297 folded onto the new register row `L76 CR-LIBRARY-RULE-FIDELITY` (session prod-7a, handed by amos-assistant 2026-10-19; R-F67-1 RULED by Hussain, addendum 797) — **a rule's EMA is now served only from the series it was computed from, never from a recycled id; martingale_dca's grid counts only what its rule reads; and martingale_dca is PARKED as untestable under full-or-flat sizing, reading UNTESTABLE UNDER E13 on every cell, still admitted, its 63 past rows recorded as verdicts on a different rule. The real ladder, measured off the judge on 1,158 series, trails holding at every config** (2026-10-19)
+
+**Handed** by amos-assistant: rows CL-206 and CL-297, both eng with no ruling needed at intake. CL-206's rule half proved to need one, R-F67-1. It was sent the turn it was found, with its options, recommendation and break-test. The known gap the first form carried (the ladder's own drawdown never measured) was closed by measurement before Hussain ruled. Claimed through `tools/fold_claim.py`. The claim was narrowed to function level so prod-49 (F14) could share both runner files, and released once so F14 could land first; L75 is theirs and L76 mine, agreed.
+
+**Route (R4) — two corrections to the rows, by measurement.**
+- **CL-297:** the row names `r_macd` and `r_hull_ma` as the readers of `_ema`. `r_hull_ma` builds its own WMAs and never calls it. The reader the row does not name is `r_ma_crossover` in its `mode="ema"` grid members, four of eight. Clause (a): the row and the code disagree, and the code is right about itself.
+- **CL-206:** the row says the duplicates overstated *"the family's trial count in the multiple-testing deflation"*. Every one of the 63 judged rows reads `effective_trials` 2, because the trial clustering merged each twin. What the duplicates inflated is the KC4 pool's NOMINAL registrations: 118 `STEP0.1` sweep trial ids.
+
+**THE GAPS (R3) and what each build does that no check requires.**
+1. **CL-297.** `scripts/run_specifications.py` `_ema` keyed its cache on `id(s)`, and CPython hands a freed list's id to the next list it allocates.
+   - **The fix:** an entry now HOLDS the series it was computed from, so the id cannot be recycled while it lives. It is served only to that object, with its length and both endpoints unchanged; anything else recomputes.
+   - **Beyond the check:** the cache is bounded at `EMA_CACHE_SERIES` (32) series. Before, a standing loop grew it with every series it ever saw.
+   - **Why not drop the cache:** uncached, macd is quadratic in the series length (measured: 0.22 s for 550 bars, about 6.5 s per config at 3,000), against 0.013 s cached.
+   - **Compatibility:** the six gates that clear `rs._ema.__defaults__[0]` by hand keep working, since it is still a dict.
+2. **CL-206, the count.** `GRIDS["martingale_dca"]` now crosses `take` only. `step` is carried fixed at the candidate's value, still unread, so the candidate, its signature and every pool id built from it are the ones already on the stores.
+   - **Beyond the check:** a detector over EVERY family in `GRIDS`, not only this one, names a crossed key the rule never reads.
+   - **How it confirms:** the key is pushed to x0.1 and x10 before it is named. Its first form, which compared paths only, false-alarmed on bollinger N=50 k=2.5, whose rare joint entry coincides at pct 0.10 and 0.20 on synthetic samples.
+   - **Result:** martingale_dca is the only family that crosses an unread key.
+3. **CL-206, the rule (R-F67-1, RULED).**
+   - `config/theme_variants.yaml`: martingale_dca leaves short-term reversal's first pass (7 variants become 6) and gains a dated `parked` entry with its ruling, its reason and its evidence.
+   - `adaptive_apex/research/theme_variants.py` `ThemePlan.allowed` reads the park FIRST and withholds the family on every cell with *"UNTESTABLE UNDER E13 ... the family stays admitted"*.
+   - `from_mapping` refuses a park without its date, ruling, reason or evidence, a park under the wrong theme, and a family both parked and listed to run.
+   - `config/family_admissions.yaml` is untouched.
+   - `scripts/record_f67_parked_verdicts.py` wrote `artifacts/f67_martingale_dca_verdicts.json` once, through `write_record`. It holds the 63 rows by id (0 passes), the rule they judged, the strategy the family is named for, and the 118 duplicate sweep trials, each with its twin. **No store changed.**
+
+**Measured on the stores** (`evidence@6d3c29eed819`: `data/loop_state/bg_failures.jsonl`, `data/loop_state/bg_passes.jsonl`, `data/trials/kc4_pool.jsonl`; and `data/tester/` read-only).
+- **CL-297's exposure:** 1,108 judged rows (227 macd, 881 ma_crossover; 2 passes).
+  - **Unrecoverable:** which rows were actually served a stale EMA cannot be recovered. 1,104 carry no run id, and most predate F29's consumed digest.
+  - **The one forward EMA strategy** (S-BG-10924, macd on ATEYY.US) matches a clean-cache replay: its single trade was decided 2026-09-23, the replay flips long on 2026-09-22, and it has held since.
+  - **A loop-like replay** (40 real series, freed cell by cell) served 0 wrong positions of 859,536. Under tight reuse the old cache was wrong on 2,967 of 3,000 allocations. How often the loop hit it depends on the allocator, which no record carries.
+- **The ladder** (`scripts/mc_f67_martingale_ladder.py`, `artifacts/mc_f67_martingale_ladder.json`), measured off the judge with fractional exposure on 1,158 series at 5.51 bps a side:
+  - it trails holding by 0.048 to 0.057 Sharpe at every config, about 7 standard errors, and still trails at zero cost;
+  - worst drawdown 99 to 100%; the whole ladder fills on 51 to 87% of instruments;
+  - the survivorship null FLATTERS it (+0.05 to +0.14), so the real shortfall is if anything understated.
+  - The plants refused three biased statistics before any real reading: a log walk is not a fair game in price units; a median reads ruin-skew as an edge; an exposure-matched excess manufactures one.
+
+**Break tests.**
+- `scripts/mc_f67_rule_fidelity.py` GREEN on 20 seeds from 20261019 (I1-I6). The `(id, n)`-keyed replica is RED on every seed: the plant can fire.
+- `scripts/mc_f67_martingale_ladder.py` instrument GREEN at 1,000 worlds (40 and 300 were too few for a heavy-tailed fair game; both are recorded in the note).
+- Tests: `tests/test_f67_rule_fidelity.py` (10; six RED on HEAD before the fix) and `tests/test_f67_park.py` (9; seven RED before the park). `tests/test_f04_shape_map.py` is edited by function identity, moving short-term reversal's first-pass count from 7 to 6 with a dated note; the cap and the criterion are unchanged.
+- The 66 tracked test files importing either runner: 21 failed on HEAD and the same 21 with the CL-297 change.
+- Research: `research/R-F67-library-rule-fidelity.md` (§0 pre-registration; route; differential; graded sources both ways; §12 the ladder; §13 the park).
+
+**The ratchet, measured.** `UNFOLDED_CL_BASELINE` is 45. It was 46 at 2c2c6f8. Minus 2 for CL-206 and CL-297; plus 1 for CL-326, a peer's door row on the vault working copy that is uncommitted and not this fold's. Measured with `build_index()` and the test's own filter against the live vault, on the blob committed.
+
+**LEFTOVERS:**
+- an interior bar rewritten in place in an already-cached series list is not detected by `_ema` (only length and endpoints are checked) — `LIMIT — no caller in the tree mutates a cached list; stated in _ema's docstring`
+- the parked family also leaves the KC4 cross-rule pool of other families on the same instrument — `LIMIT — the pool is the planned set by cross_rule_pool's own docstring; a consequence of R-F67-1, no check changed`
+- which of the 1,108 exposed judged rows were actually served a stale EMA — `LIMIT — unrecoverable: 1,104 rows carry no run id; re-judging is F29's restatement question, Hussain's`
+- the martingale ladder is measured off the judge only, never judged — `LIMIT — building it is option 2 of R-F67-1, money-path work, not chosen`
+- `tests/test_r24_proposal_legs.py` reads 12 nonconforming notes against a baseline of 2 on HEAD before this fold (this fold's note conforms) — `LIMIT — a pre-existing failure, its own act (CL-322 on the vault working copy names it)`
+- the loops run this code only after a release is built and adopted — `LIMIT — CL-244 release model`
+
+SUITE: in the dated note under this addendum, measured with this addendum appended.
+
+RULINGS: R-F67-1 RULED by Hussain (addendum 797, verbatim "yes for both"), built here; none self-resolved; none raised.
+FILES: `scripts/run_specifications.py` (a5943ed), `scripts/mc_f67_rule_fidelity.py`, `scripts/mc_f67_martingale_ladder.py`, `tests/test_f67_rule_fidelity.py`, `artifacts/mc_f67_rule_fidelity.json`, `artifacts/mc_f67_martingale_ladder.json` (a5943ed); `config/theme_variants.yaml`, `adaptive_apex/research/theme_variants.py`, `scripts/record_f67_parked_verdicts.py`, `artifacts/f67_martingale_dca_verdicts.json`, `tests/test_f67_park.py`, `tests/test_f04_shape_map.py`, `research/R-F67-library-rule-fidelity.md`, `tools/fold_pending/F67_apply_fold.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this commit); vault `05-build/open-items.md` (L76, CL-206 and CL-297 Status cells).

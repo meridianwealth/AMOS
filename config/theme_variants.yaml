@@ -46,7 +46,7 @@ cap_admission:
 
 first_pass:
   momentum: [ts_momentum, breakout, ma_cross, ma_crossover, macd, hull_ma, bollinger_squeeze, vcp]
-  short_term_reversal: [stretch_reversion, rsi_reversion, stoch_rsi, log_corridor, divergence, dead_cat, martingale_dca]
+  short_term_reversal: [stretch_reversion, rsi_reversion, stoch_rsi, log_corridor, divergence, dead_cat]
   seasonality: [seasonality]
   low_risk: [low_vol_rank]
   liquidity: [volume_spike]
@@ -73,3 +73,24 @@ admissions:
     ruled: "2026-10-12"
     ruling: "CL-11, ledger addendum 665 dated note (rulings sitting)"
     tests: "a crypto follower entered after Bitcoin, its plausible leader, has moved (S147)"
+
+# PARKED, 2026-10-19 -- R-F67-1, RULED by Hussain (ledger addendum 797, verbatim
+# "yes for both"): martingale_dca LEFT short_term_reversal's first pass above
+# (it was seventh) and is withheld on every cell with the reason below. The
+# family stays ADMITTED (config/family_admissions.yaml is untouched); its 63
+# past judged rows are recorded as verdicts on a different rule in the
+# evidence file, nothing deleted. Read by `theme_variants.ThemePlan.allowed`
+# BEFORE the first-pass list. Un-parking is a ruling, as parking was.
+parked:
+  - family: martingale_dca
+    theme: short_term_reversal
+    ruled: "2026-10-19"
+    ruling: "R-F67-1, ledger addendum 797"
+    reason: >-
+      UNTESTABLE UNDER E13: the martingale's safety-order ladder is the
+      strategy and needs fractional sizing, while the judge, paper and live
+      size full-or-flat; the coded rule was buy-and-hold with churn (return
+      correlation 0.999 with holding on 15m), and the real ladder measured
+      off the judge trails holding at every config
+      (scripts/mc_f67_martingale_ladder.py)
+    evidence: "artifacts/f67_martingale_dca_verdicts.json; artifacts/mc_f67_martingale_ladder.json"

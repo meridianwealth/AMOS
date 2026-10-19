@@ -125,7 +125,10 @@ def test_the_shipped_plan_runs_at_most_the_ruled_cap_per_theme_beyond_dated_admi
     for theme, pair in plan.first_pass.items():
         assert len(pair) <= 8
     assert len(plan.first_pass["momentum"]) == 8
-    assert len(plan.first_pass["short_term_reversal"]) == 7
+    # 7 -> 6, 2026-10-19: martingale_dca PARKED by R-F67-1 (ledger addendum
+    # 797, Hussain "yes for both"), withheld with its own reason; the cap and
+    # the criterion are unchanged (tests/test_f67_park.py pins the park).
+    assert len(plan.first_pass["short_term_reversal"]) == 6
     assert plan.first_pass["momentum"][:2] == ("ts_momentum", "breakout")
     assert plan.allowed("macd").allowed
     assert plan.allowed("xs_momentum").allowed is False

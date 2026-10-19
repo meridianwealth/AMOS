@@ -1091,6 +1091,15 @@ NON_RECORD_SITES = {
             "copy of it) named by --out; it mentions the artifacts folder only inside a "
             "register cell's prose and writes no record there",
     },
+    # prod-7a's F67 LIBRARY-RULE-FIDELITY register apply script (2026-10-19,
+    # addendum 801). Read before declaring: one writer, the vault register.
+    'tools/fold_pending/F67_apply_fold.py': {
+        'io.open(REG, "w", encoding="utf-8", newline="").write(data)':
+            "the F67 vault apply script's one writer: the vault register "
+            "05-build/open-items.md under ~/Documents/AMOS-vault, written only after the "
+            "byte-identical proof; it names the artifacts folder only inside a register "
+            "cell's prose and writes no record there",
+    },
     'adaptive_apex/data_vendors/aux_feeds.py': {
         'with open(tmp, "w", encoding="utf-8", newline="") as fh:':
             "the aux producers' one writer (_durable_write): a temp file beside its target "

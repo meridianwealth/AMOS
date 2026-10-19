@@ -371,3 +371,51 @@ of instruments.
 - The real-series mean RETURN on capital is dominated by a few series with
   data jumps (its standard error is larger than the mean). That is why the
   decision statistic is the Sharpe difference, which a jump cannot dominate.
+
+## §13 R-F67-1 RULED, and the park as built (2026-10-19)
+
+Hussain ruled R-F67-1 on 2026-10-19 (ledger addendum 797, verbatim "yes for
+both"): park `martingale_dca` as untestable under full-or-flat sizing. The
+family stays admitted, its 63 past rows are recorded as verdicts on a different
+rule, and nothing is deleted. §11's first bullet, "it does not make
+martingale_dca a martingale", stands. What this section adds is that the
+estate now SAYS so on every cell.
+
+**Built.**
+- `config/theme_variants.yaml`: martingale_dca leaves short-term reversal's
+  first pass (7 variants become 6). A dated `parked` entry carries the
+  ruling, the reason (UNTESTABLE UNDER E13) and the evidence it is checked
+  against.
+- `adaptive_apex/research/theme_variants.py`:
+  - `Parked`, and `ThemePlan.parked`;
+  - `allowed` reads the park FIRST and withholds the family on every cell
+    with that reason and the words "the family stays admitted";
+  - `from_mapping` refuses a parked entry without its date, ruling, reason or
+    evidence, a park under the wrong theme, and a family both parked and
+    listed to run.
+- `config/family_admissions.yaml` is untouched.
+- `scripts/record_f67_parked_verdicts.py` wrote
+  `artifacts/f67_martingale_dca_verdicts.json` once, through `write_record`.
+  It holds the 63 judged rows by id (0 passes), the rule they judged, the
+  strategy the family is named for, and CL-206's 118 duplicate sweep trial ids,
+  each with its twin. It changed no store.
+
+**What the park moves, stated.**
+- **Spawning:** the creation loop's spawn path for this family is
+  `scripts/loop_background.py` `f04_gate`, which asks `plan.allowed`. No other
+  loop spawns it: `scripts/loop_kk_queue.py` spawns only its own convention
+  families.
+- **The KC4 cross-rule pool:** a parked family also leaves the cross-rule pool
+  of OTHER families' KC4 bar. By `cross_rule_pool`'s own docstring that pool
+  is "THE PLANNED SET", the rules the plan admits here, and a parked rule is
+  not planned. No check changed, but one fewer near-buy-and-hold rule is in
+  every instrument's pool. That is the consequence of the ruling, recorded as
+  a LIMIT.
+- **Pins:** `tests/test_f04_shape_map.py`'s count of short-term reversal's
+  first pass moves from 7 to 6 with a dated note. The cap and the criterion
+  are unchanged.
+
+**Plants.** `tests/test_f67_park.py`, 9 tests. On HEAD before the park, 7 were
+RED: the shipped plan ran the family, the refusals did not exist, and the
+record was absent. The twins stay green there and after: the theme's siblings
+still run, and the family is still admitted.

@@ -1700,6 +1700,14 @@ CL_DISPOSITION: dict = {
     # reference in a standing loop's closure; a name nothing declares keeps the
     # citation channel and says so (reach_basis); folded onto I12 HC-WIRED-REACH
     "312": "HC-WIRED-REACH",
+    # F67 LIBRARY-RULE-FIDELITY (2026-10-19, prod-7a, addendum 801): CL-297 -
+    # `_ema`'s cache holds the series it computed from and serves only that
+    # object (CPython recycles a freed list's id); CL-206 - martingale_dca's
+    # grid crosses `take` only, and the family is PARKED as untestable under
+    # full-or-flat sizing by R-F67-1 (RULED, addendum 797), its 63 rows
+    # recorded as verdicts on a different rule; folded onto L76
+    "206": "CR-LIBRARY-RULE-FIDELITY",
+    "297": "CR-LIBRARY-RULE-FIDELITY",
 }
 
 

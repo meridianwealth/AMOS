@@ -42,6 +42,17 @@ short-term reversal (7) now runs on the first pass, each counted by the
 cross-rule KC4 door. The cap's measurement holds only while that door GATES;
 `RULED_CAP`'s comment carries it.
 
+A FAMILY CAN BE PARKED (F67, ruling R-F67-1, ledger addendum 797, Hussain
+2026-10-19, verbatim "yes for both"): a `parked` entry names a family whose
+coded rule cannot test the strategy it names, with the dated ruling and the
+reason. `allowed` reads it FIRST and withholds the family on every cell with
+that reason (`martingale_dca`: UNTESTABLE UNDER E13 -- the martingale's ladder
+needs fractional sizing and the judge, paper and live size full-or-flat). The
+family STAYS ADMITTED (`config/family_admissions.yaml` is untouched); parking
+is not retirement and its past rows stay where they are. `load` refuses a
+family both parked and listed to run, and a parked entry without its date,
+ruling, reason or evidence.
+
 DETERMINISM: a file read and pure lookups. No clock, no randomness.
 """
 
@@ -83,12 +94,25 @@ class Admission:
 
 
 @dataclass(frozen=True)
+class Parked:
+    """A family withheld everywhere by a dated ruling, with its reason (F67).
+    `evidence` names the record a reader checks the reason against."""
+    family: str
+    theme: str
+    ruled: str
+    ruling: str
+    reason: str
+    evidence: str
+
+
+@dataclass(frozen=True)
 class Verdict:
     allowed: bool
     family: str
     theme: Optional[str]
     reason: str
     admission: Optional[Admission] = None
+    parked: Optional[Parked] = None
 
 
 @dataclass(frozen=True)
@@ -97,9 +121,16 @@ class ThemePlan:
     first_pass: Mapping[str, Tuple[str, ...]]
     admissions: Tuple[Admission, ...] = field(default=())
     vocabulary: str = sfm.THEME_VOCABULARY_VERSION
+    parked: Tuple[Parked, ...] = field(default=())
 
     def allowed(self, family: str) -> Verdict:
         theme = sfm.theme_of(family)        # KeyError on an unmapped family
+        pk = next((x for x in self.parked if x.family == family), None)
+        if pk is not None:
+            return Verdict(False, family, pk.theme,
+                           f"PARKED by {pk.ruling} ({pk.ruled}): {pk.reason}; "
+                           f"the family stays admitted (evidence: {pk.evidence})",
+                           parked=pk)
         if theme is sfm.UNTHEMED:
             return Verdict(True, family, None,
                            f"{family} carries no theme in {self.vocabulary}; "
@@ -177,7 +208,29 @@ def from_mapping(doc: Mapping) -> ThemePlan:
         if a.family in first.get(a.theme, ()):
             raise ThemeCapMisuse(f"{a.family} is already a first-pass variant")
         adms.append(a)
-    return ThemePlan(cap=cap, first_pass=first, admissions=tuple(adms))
+    parked = []
+    keys = ("family", "theme", "ruled", "ruling", "reason", "evidence")
+    for raw in doc.get("parked") or ():
+        pk = Parked(**{k: str(raw.get(k) or "").strip() for k in keys})
+        missing = [k for k in keys if not getattr(pk, k)]
+        if missing:
+            raise ThemeCapMisuse(
+                f"parked entry {raw!r} lacks {missing}: a family is parked "
+                "only by a DATED ruling with its reason and its evidence")
+        if len(pk.ruled) != 10 or pk.ruled[4] != "-" or pk.ruled[7] != "-":
+            raise ThemeCapMisuse(f"parked date {pk.ruled!r} is not a date")
+        if sfm.FAMILY_THEME.get(pk.family, "?") != pk.theme:
+            raise ThemeCapMisuse(
+                f"parked {pk.family} under {pk.theme}: its theme is "
+                f"{sfm.FAMILY_THEME.get(pk.family, 'unmapped')!r}")
+        if (pk.family in first.get(pk.theme, ())
+                or any(a.family == pk.family for a in adms)):
+            raise ThemeCapMisuse(
+                f"{pk.family} is parked and also listed to run: one "
+                "declaration must say which")
+        parked.append(pk)
+    return ThemePlan(cap=cap, first_pass=first, admissions=tuple(adms),
+                     parked=tuple(parked))
 
 
 def load(root: str = ".") -> ThemePlan:
