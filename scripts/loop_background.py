@@ -513,13 +513,7 @@ def cost_blocks_for(as_of):
         # rather than assumed, and a collision drops BOTH rather than picking a
         # venue arbitrarily. A cost silently taken from the wrong venue is worse
         # than no cost, because no cost is declared.
-        clashes = set()
-        for (inst, _venue), b in published.items():
-            if inst in blocks:
-                clashes.add(inst)
-            blocks[inst] = b
-        for inst in clashes:
-            blocks.pop(inst, None)
+        blocks.update(_key_and_reconcile(rows, published))
     except Exception as exc:
         # A missing or unreadable store must not stop creation. Every cell then
         # falls back to the per-class interim.
@@ -544,6 +538,46 @@ def cost_blocks_for(as_of):
     return blocks
 
 
+def _key_and_reconcile(rows, published) -> dict:
+    """`instrument -> block` from `publish_cost_blocks`'s `(instrument, venue)`
+    map, RECONCILED row by row against the rows it was given (F74 / CL-317,
+    2026-10-19).
+
+    Keyed by instrument; a collision drops BOTH rather than picking a venue
+    arbitrarily (a cost silently taken from the wrong venue is worse than no
+    cost, because no cost is declared). **The drop is now DECLARED** under
+    `__clash_dropped__`: it was a local set nobody could read, so a reader
+    counting blocks could not tell a deliberate drop from a loss.
+
+    **A targeted instrument that published no block and was not a declared
+    clash is a PARTIAL LOAD**, recorded under `__missing__` and reported by
+    `cost_blocks_error` as a partial failure, on the `__fx_error__` precedent:
+    a partial failure that reads as success is the shape the loader's own
+    `except` records having cost a whole build. Before this, nothing caught it:
+    the span test's literal floor (`> 50`) caught only a near-total loss, and
+    only while the targeting table was large."""
+    out: dict = {}
+    clashes = set()
+    for (inst, _venue), b in published.items():
+        if inst in out:
+            clashes.add(inst)
+        out[inst] = b
+    for inst in clashes:
+        out.pop(inst, None)
+    expected = {str(r.get("instrument")) for r in rows if r.get("instrument")}
+    missing = sorted(expected - set(out) - clashes)
+    if clashes:
+        out["__clash_dropped__"] = {
+            "instruments": sorted(clashes),
+            "reason": "listed at more than one venue; both dropped by design, never a venue guessed"}
+    if missing:
+        out["__missing__"] = {
+            "instruments": missing,
+            "reason": (f"{len(missing)} targeted instrument(s) published no block and are not a "
+                       f"declared clash: {', '.join(missing[:8])}")}
+    return out
+
+
 def cost_blocks_error(as_of):
     """The reason the block map is empty, or None if it loaded cleanly.
 
@@ -563,6 +597,10 @@ def cost_blocks_error(as_of):
         # comment above records having cost a whole build.
         return ("fx targeting rows absent (the crypto blocks loaded): "
                 + (fx or {}).get("reason", ""))
+    miss = blocks.get("__missing__")
+    if miss:
+        # F74 / CL-317: a PARTIAL load is reported like the fx one — never None.
+        return "partial cost-block load: " + (miss or {}).get("reason", "")
     return None
 
 CLASS_COST = {"crypto": 2 * 80.0 / 1e4, "forex": 2 * 2.0 / 1e4}

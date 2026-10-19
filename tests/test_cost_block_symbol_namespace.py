@@ -220,8 +220,31 @@ def test_the_two_routes_together_span_the_whole_published_block_set():
     """
     import scripts.loop_background as lb
     blocks = lb.cost_blocks_for("2026-10-03 04:00")
+    # ~~assert len(real) > 50, "the loader is failing; this measures nothing"~~
+    # R-F74-4 (F74 / CL-317, 2026-10-19). The literal floor guarded the
+    # swallowed NameError that published 0 of 120 blocks; it fired on a WORKING
+    # loader once the weekly-ruled table held 20 rows (48 blocks), and it could
+    # never see a PARTIAL load. What it stood for is now asserted directly: the
+    # loader's own failure sentinels, and the row-by-row reconciliation of what
+    # it published against what it was given.
+    assert lb.cost_blocks_error("2026-10-03 04:00") is None, lb.cost_blocks_error("2026-10-03 04:00")
+    for sentinel in ("__error__", "__fx_error__", "__missing__"):
+        assert sentinel not in blocks, (sentinel, blocks.get(sentinel))
     real = {k: v for k, v in blocks.items() if not k.startswith("__")}
-    assert len(real) > 50, "the loader is failing; this measures nothing"
+    assert real, "the loader published no block; this measures nothing"
+    # INDEPENDENT of the loader's own reconciliation, so a broken mechanism
+    # cannot pass by omitting its sentinel: every instrument the loader was
+    # GIVEN (the targeting table plus the fx universe) is published or a
+    # DECLARED clash drop.
+    import json as _json
+    _raw = _json.loads((REPO / "data" / "prospecting" / "targeting_table.json").read_text(encoding="utf-8"))
+    _rows = list(_raw if isinstance(_raw, list) else _raw.get("rows", _raw.get("table", [])))
+    _rows += lb._fx_targeting_rows()
+    _given = {str(r.get("instrument")) for r in _rows if r.get("instrument")}
+    _declared = set((blocks.get("__clash_dropped__") or {}).get("instruments") or ())
+    _lost = sorted(_given - set(real) - _declared)
+    assert not _lost, (f"{len(_lost)} targeted instrument(s) the loader was given published no "
+                       f"block and are not a declared clash: {_lost[:8]}")
 
     routes = {"vendor_symbol": 0, "trade_via": 0, "none": 0}
     reached = set()
@@ -233,10 +256,21 @@ def test_the_two_routes_together_span_the_whole_published_block_set():
             reached.add(r.block["instrument"])
 
     found = routes["vendor_symbol"] + routes["trade_via"]
-    assert routes["trade_via"] > routes["vendor_symbol"], (
-        f"the trade route should carry the majority — {routes} — or the "
-        "namespace mismatch this row exists for has gone away"
-    )
+    # ~~assert routes["trade_via"] > routes["vendor_symbol"]~~ — a PROPORTION of
+    # a set whose make-up moved (28 fx and 8 ibkr rows keyed by their own
+    # vendor symbol against 12 kraken crypto); R-F74-4. What the row exists for
+    # is the MISMATCH itself: an entry that trades through another symbol must
+    # resolve by that route, never by its own vendor symbol.
+    assert routes["trade_via"] > 0, f"no entry resolved through its trade route — {routes}"
+    mismatch_gone = []
+    for e in _merged_universe():
+        if e.get("trade_via"):
+            r = resolve_block_for_symbol(blocks, symbol=e["symbol"], trade_via=e.get("trade_via"))
+            if r.found and r.route == "vendor_symbol":
+                mismatch_gone.append(e["symbol"])
+    assert not mismatch_gone, (
+        f"{mismatch_gone[:5]} carry a trade route and resolved by their own vendor "
+        "symbol: the namespace mismatch this row exists for has gone away for them")
     assert found == len(real), (
         f"{found} entries resolved a block but {len(real)} are published; "
         f"the route no longer spans the published set exactly, so it has "
