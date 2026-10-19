@@ -656,3 +656,35 @@ def test_q8d_the_recorded_verdict_carries_each_reds_reading():
                    "reds": {"tests/test_q.py::test_0": "HEAD_AND_LIVE"}})
     assert b["reds"] == {"tests/test_q.py::test_0": "HEAD_AND_LIVE"}
     assert "reds" not in AS._brief({"passed": True, "missing": [], "head": "h", "reds": {}})
+
+
+
+# ---- pre-registration addendum 10 (sha1 92e067d7): CL-338, plant Q9 ----------
+def test_q9_another_closes_head_copy_is_never_overwritten_or_removed(tmp_path):
+    import os
+    import subprocess as sp
+    repo = tmp_path / "repo"
+    (repo / "tests").mkdir(parents=True)
+    (repo / "pkg.py").write_text("X = 1\n", encoding="utf-8")
+    (repo / "tests" / "test_q.py").write_text("def test_ok():\n    assert True\n", encoding="utf-8")
+    for cmd in (["init", "-q"], ["add", "-A"],
+                ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x"]):
+        sp.run(["git", *cmd], cwd=repo, check=True)
+    (repo / "tests" / "test_q.py").write_text("def test_ok():\n    assert False\n", encoding="utf-8")
+    others = [repo / "tests" / (HC.HEAD_COPY_PREFIX + "test_q.py"),                 # the old fixed name
+              repo / "tests" / f"{HC.HEAD_COPY_PREFIX}{os.getpid()}_0__test_q.py"]  # this pid's first
+    for o in others:
+        o.write_text("# another close's copy\n", encoding="utf-8")
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path / "led")
+    v = HC.verify(KEY, state=AS.load(tmp_path / "led"),
+                  clusters={KEY: SimpleNamespace(key=KEY, rows=("901",), files=("pkg.py",))},
+                  open_rows=set(), ledger="", handoff_rows=[], known_cl=lambda i: True,
+                  is_commit_f=lambda t: False, is_ancestor_f=lambda t: True,
+                  select_f=lambda f, extra=(): ["tests/test_q.py"], repo=repo,
+                  open_rows_f=lambda: {})
+    ok, why = v["checks"]["T"]
+    assert ok and "read at HEAD's version" in why, why
+    for o in others:
+        assert o.read_text(encoding="utf-8") == "# another close's copy\n", o
+    left = sorted(p.name for p in (repo / "tests").glob(HC.HEAD_COPY_PREFIX + "*"))
+    assert left == sorted(o.name for o in others), left

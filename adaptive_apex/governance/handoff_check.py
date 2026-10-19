@@ -153,6 +153,22 @@ def files_at_head(paths: Sequence[str], repo: Path = REPO) -> Tuple[bool, List[s
 HEAD_COPY_PREFIX = "_handoff_head__"
 
 
+def _own_head_copy(repo: Path, tf: str, text: str) -> Path:
+    """CL-338: write HEAD's version of test file `tf` beside it under a name no
+    other close uses - this process's id and a counter, created EXCLUSIVELY so
+    an existing copy (another close's, live or left by a kill) is never
+    overwritten. Returns the repo-relative path."""
+    for n in range(1000):
+        tmp = Path(tf).parent / f"{HEAD_COPY_PREFIX}{os.getpid()}_{n}__{Path(tf).name}"
+        try:
+            with open(repo / tmp, "x", encoding="utf-8", newline="") as fh:
+                fh.write(text)
+            return tmp
+        except FileExistsError:
+            continue
+    raise RuntimeError(f"no free HEAD-copy name for {tf}")
+
+
 def run_pytest(tests: Sequence[str], repo: Path = REPO,
                rename: Optional[Dict[str, str]] = None) -> Tuple[bool, str, List[str]]:
     """(passed, the summary line, the FAILED/ERROR node ids). `rename` maps a
@@ -699,8 +715,7 @@ def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_r
                 blob = git("show", f"HEAD:{tf}", repo=repo)
                 if blob.returncode != 0:
                     return False, f"{tf} is not at HEAD at all (untracked or new)"
-                tmp = Path(tf).parent / (HEAD_COPY_PREFIX + Path(tf).name)
-                (repo / tmp).write_text(blob.stdout, encoding="utf-8")
+                tmp = _own_head_copy(repo, tf, blob.stdout)
                 made.append(repo / tmp)
                 rename[tmp.as_posix()] = tf
                 run[run.index(tf)] = tmp.as_posix()
