@@ -1077,6 +1077,24 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-2f's CL-312 citation-site gate (2026-10-19, F20-HEALTH-ESTATE).
+    # Read before declaring. Every scratch write goes through ONE helper
+    # (_put): planted repositories under tempfile.mkdtemp, removed per run;
+    # its record goes through gate_report.write_record only.
+    'scripts/mc_cl312_citation_site.py': {
+        'path.write_text(text, encoding="utf-8")':
+            "the gate's one scratch writer (_put): a planted repository's spec, modules, loop, test and "
+            "ledger under tempfile.mkdtemp, removed per run; no record under artifacts/ is written here",
+    },
+    # prod-2f's F20 / CL-312 register apply script (2026-10-19, addendum 794):
+    # the F05 apply script's two sites, same form — a temp copy of the VAULT
+    # register beside its target (or a scratch blob) and os.replace landing it.
+    'tools/fold_pending/F20_cl312_apply_fold.py': {
+        'tmp.write_bytes(out)':
+            "the vault register's temp copy (target.with_suffix) beside its target under ~/Documents/AMOS-vault or a scratch copy; no record under artifacts/ is written",
+        'os.replace(tmp, target)':
+            "the same temp copy landed onto its target (the vault register or a scratch copy); no record under artifacts/ is written",
+    },
     # prod-c5's CL-244 release model (2026-10-17, addendum 786). Read before
     # declaring. The gate's scratch writes all go through ONE helper: tiny
     # repositories and planted releases under tempfile, removed per run; its

@@ -1687,6 +1687,11 @@ CL_DISPOSITION: dict = {
     "293": "CR-WORK-ORDER-RETIREMENT",
     "294": "CR-WORK-ORDER-RETIREMENT",
     "296": "CR-WORK-ORDER-RETIREMENT",
+    # F20 / CL-312 (2026-10-19, prod-2f, addendum 794): the wired-reach checker
+    # reads a citation's SITE from the AST — a declared name is reached only by a
+    # reference in a standing loop's closure; a name nothing declares keeps the
+    # citation channel and says so (reach_basis); folded onto I12 HC-WIRED-REACH
+    "312": "HC-WIRED-REACH",
 }
 
 

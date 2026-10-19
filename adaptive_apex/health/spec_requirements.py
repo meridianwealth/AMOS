@@ -60,13 +60,61 @@ against a WIP cap of eight would bury the six that matter, and whether
 
 DETERMINISM: no clock; `run_on` is threaded. Read-only on every store
 but its own JSON.
+
+CL-312 (F20-HEALTH-ESTATE, 2026-10-19; research/R-CL312-citation-site.md).
+THE GAP, NAMED: the unit of reach was a TOKEN IN TEXT. `_needles` matched a
+station's bare name anywhere in a file and `scan_citations` kept the first
+match, so a docstring saying "the nested regime test module applies the
+weights, not this module" in a closure module graded that station REACHED and
+MEASURED — twice on 2026-10-17, from one fold's prose. The I12 fix of
+2026-10-02 narrowed WHICH files count (the closure) and never WHAT counts in a
+file; the estate's own closure walker (`governance/import_closure.py`) had
+already said why: "grep finds the word in a docstring and calls it an
+import". What the estate did in the gap's absence: a session re-worded two
+true sentences to keep a check green.
+
+THE MECHANISM — a SITE has a kind, read from the AST, never from the text:
+  reference  an identifier the AST holds (a Name, an Attribute, a def or
+             class name, an argument, a keyword, an import alias or dotted
+             part), the file's own module stem, or a non-docstring string
+             constant EXACTLY equal to the token (a key);
+  citation   a docstring, a comment, or a string constant that merely
+             CONTAINS the token among other words.
+A name is DECLARED when it is a module stem or a def/class name anywhere under
+the code roots (never under tests): the only things an import or a call can
+reach. For a node or station, a DECLARED name is reached only by a reference
+in the closure, and the prose sites it has there are listed on the row as
+`prose_in_closure` — the documented absence is on the record, never a reach.
+A name NOTHING declares (`not_ready_remedy`, `family_conventions`: twelve of
+the live nodes) keeps the citation channel this docstring invites — the
+implementing module cites it — and its row says `reach_basis: citation`. A
+ruling id has no callable form; every reached ruling reads `reach_basis:
+citation`, stated, and is the declared LIMIT. A test pins a declared name by
+a reference and an undeclared one by a citation, the same rule.
+
+THE KNOWN LIMIT, pinned in the permissive direction: an exact-key string in
+a reached module is a reference (`"spec_ensemble"` in a vocabulary tuple
+would count if that module were in a closure; measured on
+`health/benchmark.py:821`, which is in none). A string that contains the
+token with other words is a citation, however the token sits in it.
+
+Measured on 2026-10-19 (research note §10): the rule moves ZERO live grades
+on that day's tree — the two sentences that produced the fault had already
+been re-worded — and the two stations nothing calls stay TESTED; the gate
+`scripts/mc_cl312_citation_site.py` is the evidence that the next sentence
+cannot move a grade. `PROSE_REACHES_DECLARED` and `STRING_REFERENCE_RULE`
+below are the gate's plant seams and nothing else reads them.
 """
 
 from __future__ import annotations
 
+import ast
+import bisect
+import io
 import json
 import re
 import subprocess
+import tokenize
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
@@ -87,6 +135,14 @@ LOOP_LEDGER = {"creation": "data/loop_state/bg_progress.jsonl",
 CODE_ROOTS = ("adaptive_apex", "scripts", "tools")
 #: `_` is a word character, so a bare \b misses `T-R8_exchange_rates`.
 ID_RE = re.compile(r"(?<![A-Za-z0-9_-])(R-CL-\d+|T-R\d+|P-R\d+|M-R\d+)(?![0-9])")
+#: CL-312 plant seams, read by the gate only. True: a citation in the closure
+#: reaches a DECLARED name — the rule before 2026-10-19. "contains": a string
+#: that merely contains the token is a reference — the permissive mistake.
+PROSE_REACHES_DECLARED = False
+STRING_REFERENCE_RULE = "exact"
+#: `string` is a non-docstring string constant WITH whitespace: graded as a
+#: citation, kept apart so the contains-string plant can reach it.
+SITE_KINDS = ("reference", "key", "string", "citation")
 CONTAINER_KEYS = {"meta", "self_resolved_rulings", "additional_rulings_from_monte_carlo",
                   "rulings_in_chat_running_list", "evidence_this_loop_delivers_to_pending_rulings",
                   "checklist_fields_by_station", "nodes", "edges", "stages",
@@ -248,16 +304,10 @@ def _py_files(repo: Path, roots: Sequence[str], exclude: Sequence[Path]
     return out, fired
 
 
-def _needles(req: Requirement) -> List[re.Pattern]:
-    """What counts as a citation. A ruling: its id. A node/station: its
-    key, the mechanism id its canonical line names (`fabric.bucket_
-    vindication` -> `bucket_vindication`), any ruling id on that line,
-    and for a `T0_shadow`-style stage key the stage token `T0`. A node
-    whose name is prose and whose module cites none of these reads
-    ABSENT — and the finding it files asks for exactly that citation."""
+def _needle_words(req: Requirement) -> Tuple[List[str], List[str]]:
+    """The tokens a requirement is cited by: (words, ruling ids)."""
     if req.kind == "ruling":
-        rid = req.req_id.rsplit(".", 1)[1]
-        return [re.compile(r"(?<![A-Za-z0-9_-])" + re.escape(rid) + r"(?![0-9])")]
+        return [], [req.req_id.rsplit(".", 1)[1]]
     name = req.req_id.rsplit(".", 1)[1]
     words = {name}
     for tok in re.findall(r"\b[a-z_]+\.([a-z_]{4,})\b", req.label):
@@ -266,31 +316,192 @@ def _needles(req: Requirement) -> List[re.Pattern]:
     m = re.match(r"^(T\d)_", name)
     if m:
         words.add(m.group(1))
+    return sorted(words), ids
+
+
+def _needles(req: Requirement) -> List[re.Pattern]:
+    """What counts as a citation. A ruling: its id. A node/station: its
+    key, the mechanism id its canonical line names (`fabric.bucket_
+    vindication` -> `bucket_vindication`), any ruling id on that line,
+    and for a `T0_shadow`-style stage key the stage token `T0`. A node
+    whose name is prose and whose module cites none of these reads
+    ABSENT — and the finding it files asks for exactly that citation.
+    WHERE the token sits is `file_sites`' question (CL-312), not this."""
+    words, ids = _needle_words(req)
     pats = [re.compile(r"(?<![A-Za-z0-9])" + re.escape(w) + r"(?![A-Za-z0-9])")
-            for w in sorted(words)]
+            for w in words]
     pats += [re.compile(r"(?<![A-Za-z0-9_-])" + re.escape(i) + r"(?![0-9])")
              for i in ids]
     return pats
 
 
+def _exact_needles(req: Requirement) -> List[re.Pattern]:
+    """A key string is a reference only when it IS the token (CL-312)."""
+    words, ids = _needle_words(req)
+    return [re.compile(r"(?m)^" + re.escape(t) + r"$") for t in words + ids]
+
+
+# ------------------------------------------------- CL-312: sites, not text
+
+def file_sites(path: Path) -> List[Tuple[str, int, str]]:
+    """Every place a token can sit in a `.py` file, each with its KIND:
+    ``reference`` (an identifier the AST holds, or the file's own stem),
+    ``key`` (a non-docstring string constant with no whitespace — a
+    reference only when it equals the token exactly), ``string`` (a
+    non-docstring string with whitespace: a sentence, graded as a citation)
+    or ``citation`` (a docstring, a comment). A file that does not parse is
+    one citation: nothing in it can be proven a reference."""
+    try:
+        src = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return []
+    out: List[Tuple[str, int, str]] = [("reference", 1, path.stem)]
+    try:
+        tree = ast.parse(src)
+    except (SyntaxError, ValueError):
+        return [("citation", 1, src)]
+    docstrings = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            body = getattr(node, "body", None) or []
+            first = body[0] if body else None
+            if (isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant)
+                    and isinstance(first.value.value, str)):
+                docstrings.add(id(first.value))
+    for node in ast.walk(tree):
+        ln = getattr(node, "lineno", 1) or 1
+        if isinstance(node, ast.Name):
+            out.append(("reference", ln, node.id))
+        elif isinstance(node, ast.Attribute):
+            out.append(("reference", ln, node.attr))
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            out.append(("reference", ln, node.name))
+        elif isinstance(node, ast.arg):
+            out.append(("reference", ln, node.arg))
+        elif isinstance(node, ast.keyword) and node.arg:
+            out.append(("reference", ln, node.arg))
+        elif isinstance(node, ast.alias):
+            out.extend(("reference", ln, part) for part in node.name.split("."))
+            if node.asname:
+                out.append(("reference", ln, node.asname))
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            out.extend(("reference", ln, part) for part in node.module.split("."))
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            if id(node) in docstrings:
+                out.append(("citation", ln, node.value))
+            else:
+                value = node.value.strip()
+                out.append(("key" if value and not re.search(r"\s", value) else "string",
+                            ln, value if value else node.value))
+    try:
+        for tok in tokenize.generate_tokens(io.StringIO(src).readline):
+            if tok.type == tokenize.COMMENT:
+                out.append(("citation", tok.start[0], tok.string))
+    except (tokenize.TokenError, SyntaxError, IndentationError):
+        pass
+    return out
+
+
+def declared_names(files: Sequence[Path]) -> set:
+    """Names an import or a call can reach: module stems and def/class
+    names under the files given (the code roots, never tests)."""
+    names = set()
+    for f in files:
+        names.add(f.stem)
+        try:
+            tree = ast.parse(f.read_text(encoding="utf-8", errors="replace"))
+        except (OSError, SyntaxError, ValueError):
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                names.add(node.name)
+    return names
+
+
+class _Blob:
+    """Chunks joined by newlines, with a map back to source lines."""
+    __slots__ = ("text", "starts", "lines")
+
+    def __init__(self, chunks: Sequence[Tuple[int, str]]):
+        parts, starts, lines, pos = [], [], [], 0
+        for l, t in chunks:
+            parts.append(t)
+            starts.append(pos)
+            lines.append(l)
+            pos += len(t) + 1
+        self.text = "\n".join(parts)
+        self.starts = starts
+        self.lines = lines
+
+    def find(self, pat: re.Pattern) -> Optional[int]:
+        m = pat.search(self.text)
+        if not m:
+            return None
+        return self.lines[max(bisect.bisect_right(self.starts, m.start()) - 1, 0)]
+
+
+class _Compiled:
+    """One file's sites, as four searchable blobs with line maps."""
+    __slots__ = ("ref", "key", "string", "cit")
+
+    def __init__(self, sites: Sequence[Tuple[str, int, str]]):
+        self.ref = _Blob([(l, t) for k, l, t in sites if k == "reference"])
+        self.key = _Blob([(l, t) for k, l, t in sites if k == "key"])
+        self.string = _Blob([(l, t) for k, l, t in sites if k == "string"])
+        self.cit = _Blob([(l, t) for k, l, t in sites if k == "citation"])
+
+    def site_of(self, pats: Sequence[re.Pattern], exact: Sequence[re.Pattern]
+                ) -> Optional[Tuple[str, int]]:
+        """The STRONGEST site for one requirement, or None: a reference
+        anywhere in the file outranks a citation anywhere in it."""
+        for pat in pats:
+            ln = self.ref.find(pat)
+            if ln is not None:
+                return "reference", ln
+        for pat in exact:                       # a key that IS the token
+            ln = self.key.find(pat)
+            if ln is not None:
+                return "reference", ln
+        if STRING_REFERENCE_RULE == "contains":  # the plant: any string containing it
+            for pat in pats:
+                for blob in (self.key, self.string):
+                    ln = blob.find(pat)
+                    if ln is not None:
+                        return "reference", ln
+        for pat in pats:
+            for blob in (self.key, self.string, self.cit):
+                ln = blob.find(pat)
+                if ln is not None:
+                    return "citation", ln
+        return None
+
+
+def scan_sites(files: Sequence[Path], reqs: Sequence[Requirement], repo: Path
+               ) -> Dict[str, Dict[str, List[str]]]:
+    """Per requirement, ``{"reference": [file:line], "citation": [file:line]}``
+    — one entry per file, its strongest site (CL-312)."""
+    needles = {r.req_id: (_needles(r), _exact_needles(r)) for r in reqs}
+    hits: Dict[str, Dict[str, List[str]]] = {r.req_id: {"reference": [], "citation": []}
+                                             for r in reqs}
+    for f in files:
+        sites = file_sites(f)
+        if not sites:
+            continue
+        comp = _Compiled(sites)
+        rel = f.relative_to(repo).as_posix()
+        for rid, (pats, exact) in needles.items():
+            got = comp.site_of(pats, exact)
+            if got:
+                hits[rid][got[0]].append(f"{rel}:{got[1]}")
+    return hits
+
+
 def scan_citations(files: Sequence[Path], reqs: Sequence[Requirement], repo: Path
                    ) -> Dict[str, List[str]]:
-    needles = {r.req_id: _needles(r) for r in reqs}
-    hits: Dict[str, List[str]] = {r.req_id: [] for r in reqs}
-    for f in files:
-        try:
-            text = f.read_text(encoding="utf-8", errors="replace")
-        except OSError:
-            continue
-        rel = f.relative_to(repo).as_posix()
-        for rid, pats in needles.items():
-            for pat in pats:
-                m = pat.search(text)
-                if m:
-                    line = text.count("\n", 0, m.start()) + 1
-                    hits[rid].append(f"{rel}:{line}")
-                    break
-    return hits
+    """The flat citation list (every site kind), kept for its callers; the
+    kind is `scan_sites`' answer."""
+    sites = scan_sites(files, reqs, repo)
+    return {rid: s["reference"] + s["citation"] for rid, s in sites.items()}
 
 
 def _module_of(rel: str) -> Optional[str]:
@@ -314,10 +525,19 @@ def _store_rows(repo: Path, rel: str) -> int:
     return sum(1 for l in p.read_text(encoding="utf-8", errors="replace").splitlines() if l.strip())
 
 
+def _in_closure(ref: str, closure: set, closure_files: Optional[set]) -> bool:
+    path = ref.split(":")[0]
+    return (_module_of(path) in closure) or (
+        path.startswith("scripts/") and (closure_files is None or path in closure_files))
+
+
 def grade_all(reqs: Sequence[Requirement], *, code_hits: Mapping[str, List[str]],
               test_hits: Mapping[str, List[str]], closure: set,
               ledger_rows: Mapping[str, int],
-              closure_files: Optional[set] = None) -> List[dict]:
+              closure_files: Optional[set] = None,
+              code_sites: Optional[Mapping[str, Mapping[str, List[str]]]] = None,
+              test_sites: Optional[Mapping[str, Mapping[str, List[str]]]] = None,
+              declared: Optional[set] = None) -> List[dict]:
     """I12 HC-WIRED-REACH (2026-10-02). WIRED means REACHED: cited in a
     module, or a script, that a standing loop's import closure holds. Two
     things changed. A citation in ANY script used to count as reached, so a
@@ -326,15 +546,47 @@ def grade_all(reqs: Sequence[Requirement], *, code_hits: Mapping[str, List[str]]
     by a test but reached by nothing used to grade WIRED; it is TESTED, a
     grade of its own below WIRED — built and checked, and run by nothing.
     ``closure_files`` left None keeps the old script rule, for a caller that
-    has no file set to give."""
+    has no file set to give.
+
+    CL-312 (2026-10-19): with ``code_sites``, ``test_sites`` and ``declared``
+    given, reach is by SITE KIND — a DECLARED node or station is reached only
+    by a ``reference`` in the closure and its prose sites there are listed as
+    ``prose_in_closure``; an undeclared one, or a ruling, by any site, and the
+    row's ``reach_basis`` says which. Left None (a caller with flat hits
+    only) the rule is the text rule of before, and ``reach_basis`` reads
+    ``unclassified`` so no reader mistakes it for the site rule."""
     rows = []
+    sited = code_sites is not None
+    declared = declared or set()
     for r in reqs:
-        code = code_hits.get(r.req_id, [])
-        tests = test_hits.get(r.req_id, [])
-        reached = [c for c in code if (_module_of(c.split(":")[0]) in closure)
-                   or (c.split(":")[0].startswith("scripts/")
-                       and (closure_files is None
-                            or c.split(":")[0] in closure_files))]
+        name = r.req_id.rsplit(".", 1)[1]
+        code = list(code_hits.get(r.req_id, []))
+        tests = list(test_hits.get(r.req_id, []))
+        is_decl = bool(sited and r.kind != "ruling" and name in declared)
+        prose_in_closure: List[str] = []
+        if sited:
+            cs = code_sites.get(r.req_id, {}) if code_sites else {}
+            ts = test_sites.get(r.req_id, {}) if test_sites else {}
+            refs, cits = list(cs.get("reference", [])), list(cs.get("citation", []))
+            trefs, tcits = list(ts.get("reference", [])), list(ts.get("citation", []))
+            code, tests = refs + cits, trefs + tcits
+            by_ref = [c for c in refs if _in_closure(c, closure, closure_files)]
+            cit_in = [c for c in cits if _in_closure(c, closure, closure_files)]
+            if r.kind == "ruling":
+                reached = by_ref + cit_in
+                basis = "citation" if reached else "none"
+            else:
+                by_cit = cit_in if (not is_decl or PROSE_REACHES_DECLARED) else []
+                reached = by_ref or by_cit
+                basis = "reference" if by_ref else ("citation" if by_cit else "none")
+                if is_decl:
+                    tests = trefs                  # a declared name is pinned by a reference
+                    if not by_ref:
+                        prose_in_closure = cit_in
+        else:
+            reached = [c for c in code if _in_closure(c, closure, closure_files)]
+            basis = "unclassified"
+            refs, cits = [], []
         if r.status != "IN_FORCE":
             grade = "WITHDRAWN"
         elif not code:
@@ -353,6 +605,11 @@ def grade_all(reqs: Sequence[Requirement], *, code_hits: Mapping[str, List[str]]
             "spec_anchor": r.spec_anchor, "status": r.status,
             "grade_hint": r.grade_hint, "grade": grade,
             "code_refs": code[:12], "test_refs": tests[:12],
+            "reference_refs": refs[:12], "citation_refs": cits[:12],
+            "reach_basis": basis if grade in ("WIRED", "MEASURED") or basis == "unclassified"
+            else "none",
+            "declared": is_decl if sited else None,
+            "prose_in_closure": prose_in_closure[:12],
             "reached_by_standing_loop": bool(reached),
             "pinned_by_test": bool(tests),
             "loop_ledger_rows": ledger_rows.get(r.loop, 0),
@@ -385,8 +642,11 @@ def requirements_report(run_on: str, repo_root, *, out_relpath: str = OUT_RELPAT
     if fired != expect or fired_t != expect_t:
         raise RuntimeError(f"spec requirements: mirror guard fired {fired}/{fired_t}x "
                            f"(expected {expect}/{expect_t}) — refusing to report")
-    code_hits = scan_citations(code_files, reqs, repo)
-    test_hits = scan_citations(test_files, reqs, repo)
+    code_sites = scan_sites(code_files, reqs, repo)
+    test_sites = scan_sites(test_files, reqs, repo)
+    code_hits = {rid: s["reference"] + s["citation"] for rid, s in code_sites.items()}
+    test_hits = {rid: s["reference"] + s["citation"] for rid, s in test_sites.items()}
+    declared = declared_names(code_files)
     try:
         from adaptive_apex.governance.import_closure import closure as _closure
         entries = [repo / "scripts" / n for n in (
@@ -408,7 +668,8 @@ def requirements_report(run_on: str, repo_root, *, out_relpath: str = OUT_RELPAT
     ledger_rows = {loop: _store_rows(repo, rel) for loop, rel in LOOP_LEDGER.items()}
     rows = grade_all(reqs, code_hits=code_hits, test_hits=test_hits,
                      closure=closure, ledger_rows=ledger_rows,
-                     closure_files=closure_files)
+                     closure_files=closure_files, code_sites=code_sites,
+                     test_sites=test_sites, declared=declared)
 
     # ---- the register's own scope gap
     try:
@@ -430,6 +691,16 @@ def requirements_report(run_on: str, repo_root, *, out_relpath: str = OUT_RELPAT
                 if row["grade"] in ("PRESENT", "WIRED", "MEASURED") and not row["pinned_by_test"]]
     unreached = [row["req_id"] for row in rows
                  if row["grade"] in ("PRESENT", "TESTED")]
+    # CL-312: what each reached grade stands on, and the documented absences
+    reach_basis_counts: Dict[str, Dict[str, int]] = {}
+    for row in rows:
+        if row["grade"] in ("WIRED", "MEASURED"):
+            d = reach_basis_counts.setdefault(row["kind"], {})
+            d[row["reach_basis"]] = d.get(row["reach_basis"], 0) + 1
+    citation_reached = [row["req_id"] for row in rows
+                        if row["kind"] != "ruling" and row["grade"] in ("WIRED", "MEASURED")
+                        and row["reach_basis"] == "citation"]
+    declared_prose_only = [row["req_id"] for row in rows if row["prose_in_closure"]]
     head = _git_head(repo)
 
     findings = []
@@ -483,11 +754,23 @@ def requirements_report(run_on: str, repo_root, *, out_relpath: str = OUT_RELPAT
                           "mirror_guard_fired": [fired, fired_t]},
                  "closure_modules": len(closure), "ledger_rows": ledger_rows,
                  "head": head, "run_on": run_on,
+                 "reach_basis_counts": reach_basis_counts,
+                 "citation_reached": citation_reached,
+                 "declared_prose_only_in_closure": declared_prose_only,
+                 "declared_names": len(declared),
+                 "site_rule": ("CL-312: a site is a REFERENCE (an identifier the AST holds, the "
+                               "module's own stem, or a string constant exactly equal to the "
+                               "token) or a CITATION (a docstring, a comment, or a string that "
+                               "contains the token among other words); a name declared by a "
+                               "module stem or a def/class under the code roots is reached only "
+                               "by a reference in the closure, and its prose sites there are "
+                               "listed as prose_in_closure; a name nothing declares, or a ruling "
+                               "id, is reached by a citation and the row says reach_basis citation"),
                  "grade_basis": {
                      "ABSENT": "no citation in adaptive_apex/scripts/tools",
                      "PRESENT": "cited (docstrings and comments count)",
-                     "TESTED": "pinned by a test; cited in nothing a standing loop reaches",
-                     "WIRED": "cited in a module or script a standing loop reaches",
+                     "TESTED": "pinned by a test; reached by nothing a standing loop runs (a declared name is pinned only by a test that references it)",
+                     "WIRED": "reached in a module or script a standing loop holds: by a REFERENCE for a declared name, by a CITATION only for a name nothing declares or a ruling id — reach_basis on the row",
                      "MEASURED": "WIRED by reach AND the reaching loop's ledger has rows (weaker than the audit's per-store grade)",
                      "WITHDRAWN": "status read from the spec; never a gap"},
                  "provisional": ("first pass: ABSENT and the register gap are filed; "
