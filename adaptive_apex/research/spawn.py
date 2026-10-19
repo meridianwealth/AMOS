@@ -175,6 +175,16 @@ class SpawnedStrategy:
     #: sample (`creation_feedback.regime_weights`), recorded and not acted on.
     #: None = no estimate was supplied at spawn, a stated absence.
     regime_weight_values: Optional[Mapping] = None
+    #: F88 (CL-298): the digest of the §E form record the spawn was given
+    #: (`research/creation_form.digest`); None = no form was supplied.
+    form_digest: Optional[str] = None
+
+
+def _form_note(form: Mapping) -> str:
+    """F88 (CL-298): the basis suffix naming the §E form, its digest and
+    shadow verdict (`research/creation_form.basis_note`)."""
+    from adaptive_apex.research import creation_form
+    return creation_form.basis_note(form)
 
 
 def _derive_tier(origin: str, mechanism_stated: bool) -> str:
@@ -190,8 +200,16 @@ def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
           respawn_of: Optional[str] = None,
           regime_label: Optional[str] = None,
           family: Optional[str] = None,
-          regime_weight_values: Optional[Mapping] = None) -> SpawnedStrategy:
+          regime_weight_values: Optional[Mapping] = None,
+          form: Optional[Mapping] = None) -> SpawnedStrategy:
     """Bind, stamp, freeze, and register the one trial. R-CL-24 enforced.
+
+    `form` (F88 / CL-298, RULED, addendum 799): the §E form record
+    the caller built and assessed in SHADOW (`research/creation_form.record`).
+    Its digest and verdict ride on the trial's BASIS, so the registered
+    identity (and the tester's spec hash over it) covers the form; it is
+    frozen on the strategy as `form_digest`. It refuses nothing: an
+    INCOMPLETE form spawns exactly as before. Omitted, the basis is unchanged.
 
     `family` (F04 / CL-30, `shape-family-map-2`): the RULE being spawned. When
     given, the binding — and so the KC4 trial row — files that rule's family,
@@ -255,7 +273,8 @@ def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
         e_fields=dict(e_fields), has_silent_e_field=silent,
         respawn_of=respawn_of, route=route,
         regime_weight_values=(None if regime_weight_values is None
-                              else dict(regime_weight_values)))
+                              else dict(regime_weight_values)),
+        form_digest=(form or {}).get("digest") if form is not None else None)
 
     # The one trial — PROSPECTIVE by construction: the registry refuses a
     # registration carrying a result, so the ordering is enforced here rather
@@ -274,7 +293,8 @@ def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
         basis=(f"spawned from shape {binding.shape!r} via "
                f"{binding.map_version} (cutoff {binding.convention_cutoff}); "
                f"origin {origin}: {origin_reference}; tier {tier}"
-               + (f"; respawn of {respawn_of}" if respawn_of else ""))))
+               + (f"; respawn of {respawn_of}" if respawn_of else "")
+               + (_form_note(form) if form is not None else ""))))
     return strategy
 
 

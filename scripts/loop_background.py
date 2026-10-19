@@ -733,6 +733,12 @@ E_FIELDS = {
                           "E12_lookback": "N=20 k=2.0 candidate"},
     "seasonality": {"E9_entry": "first 3 trading days of month (E15a)",
                     "E10_exit": "after day 3",
+                    # F88 / CL-298: the form's E11 is the rule's (r_seasonality:
+                    # long while the bar's in-month count is <= d), never the
+                    # common "while entry holds" beside an E10 read as a time
+                    # exit -- one of the form's four contradictions.
+                    "E11_holding": "while the bar's in-month trading-day "
+                                   "count is <= d; out the bar it passes d",
                     "E12_lookback": "d=3 candidate"},
     "rsi_reversion": {"E9_entry": "Wilder RSI(14) < 30 (E15a)",
                       "E10_exit": "Wilder RSI(14) > 70",
@@ -787,6 +793,11 @@ E_FIELDS = {
                                    "immediate)",
                        "E10_exit": "take-profit +10% above the 63-bar "
                                    "trough (entry-price proxy, stated)",
+                       # F88 / CL-298: the rule's own hold, and why it is
+                       # never spawned (R-F67-1, addendum 797).
+                       "E11_holding": "held until the take-profit test "
+                                      "passes; PARKED under R-F67-1 "
+                                      "(untestable under E13), never spawned",
                        "E12_lookback": "step=0.05 take=0.10 look=63 "
                                        "candidate"},
     # F04 (2026-10-13) — transcribed from each rule's own implementation in
@@ -807,12 +818,19 @@ E_FIELDS = {
                                  "an up close",
                      "E10_exit": "fixed 10-bar hold (convention: a spike has "
                                  "no natural end)",
+                     # F88 / CL-298: `_Held` counts the hold down; the entry
+                     # is not re-read while it runs.
+                     "E11_holding": "a fixed `hold` bars from entry, the "
+                                    "entry not re-read while it runs",
                      "E12_lookback": "mult=3 look=63 hold=10 candidate"},
     "vrp_timing": {"E9_entry": "VIX(t-1)^2/12 - RV21(t) above its trailing "
                                "252-bar median (BTZ 2009 units; threshold "
                                "grade E)",
                    "E10_exit": "fixed 63-bar hold (BTZ's quarterly horizon), "
                                "then re-read",
+                   # F88 / CL-298: `_Held` counts the hold down, then re-reads.
+                   "E11_holding": "a fixed `hold` bars from entry, then the "
+                                  "entry is re-read",
                    "E12_lookback": "look=252 hold=63 candidate"},
     "low_vol_rank": {"E9_entry": "in the lowest quintile of 252-bar "
                                  "volatility among Sharia-PASS equities "
@@ -824,6 +842,144 @@ E_FIELDS = {
 E_COMMON = {"E11_holding": "while entry holds, re-evaluated each bar",
             "E13_sizing": "full notional long/flat (w_form flat)",
             "E14_benchmark": "holding the instrument, never cash"}
+
+#: F88 / CL-298 (RULED by Hussain, ledger addendum 799): the R1
+#: basis of each family's pre-registered CANDIDATE (its E12 and E15), per
+#: family, TRANSCRIBED from the comment above its `run_specifications.GRIDS`
+#: entry or from its Section E15a convention, and citing which. A family
+#: whose candidate basis is stated in neither place carries NONE: the form
+#: then reads NO_BASIS on E12 and E15 for its author to fill, never an
+#: invented reason. `"E11"` is the basis of a family's OWN E11, where its rule
+#: holds otherwise than "while entry holds". Read by `form_record`; gates
+#: nothing.
+_E15A = ("E15a {} convention (Strategy-Intake-Feasibility-Checklist.md, "
+         "ratified 2026-08-25): ")
+FORM_BASIS = {
+    "ts_momentum": {"candidate": (
+        "primary source cited", _E15A.format("ts_momentum")
+        + "Moskowitz, Ooi & Pedersen (2012), JFE: a 12-month lookback")},
+    "stretch_reversion": {"candidate": (
+        "primary source cited", _E15A.format("stretch_reversion")
+        + "Bollinger Bands, the standard 20-period SMA +/- 2 sd (no page "
+          "citation held, stated there)")},
+    "seasonality": {
+        "candidate": (
+            "primary source cited", _E15A.format("seasonality")
+            + "Ariel (1987) JFE; Lakonishok & Smidt (1988) RFS: the "
+              "last-day-plus-first-three window (original papers not read "
+              "directly, stated there)"),
+        "E11": ("chosen a priori",
+                "the rule's own hold (run_specifications.r_seasonality): long "
+                "while the in-month trading-day count is <= d")},
+    "rsi_reversion": {"candidate": (
+        "primary source cited", _E15A.format("rsi_reversion")
+        + "Wilder (1978), New Concepts in Technical Trading Systems: RSI(14) "
+          "with the 30/70 lines")},
+    "breakout": {"candidate": (
+        "primary source cited", _E15A.format("breakout")
+        + "Donchian channels as the Turtle rules operationalise them (Dennis "
+          "& Eckhardt 1983), System 1 = 20-day entry / 10-day exit")},
+    "ma_cross": {"candidate": (
+        "primary source cited", _E15A.format("ma_cross")
+        + "Faber (2007), a 10-month SMA on monthly data; the 200-day daily "
+          "analogue is chosen a priori, stated there")},
+    "ma_crossover": {"candidate": (
+        "primary source cited",
+        "the spec's own pair (run_specifications.GRIDS comment: THE CANDIDATE "
+        "IS THE SPEC'S OWN PAIR): S172's 50/200 golden cross")},
+    "bollinger_squeeze": {"candidate": (
+        "primary source cited",
+        "run_specifications.GRIDS comment: Bollinger uses 20 periods at 2 sd; "
+        "the squeeze percentile is chosen a priori at the lowest quintile, "
+        "since Bollinger states no threshold for 'narrow'")},
+    "macd": {"candidate": (
+        "primary source cited",
+        "run_specifications.GRIDS comment: Appel's original MACD is 12/26/9")},
+    "hull_ma": {"candidate": (
+        "chosen a priori",
+        "run_specifications.GRIDS comment: Hull (2005) publishes no canonical "
+        "period; 20 is the common default")},
+    "log_corridor": {"candidate": (
+        "chosen a priori",
+        "run_specifications.GRIDS comment: the power-law literature is "
+        "informal and publishes no standard; 504 bars is two years, 2 sd the "
+        "conventional band")},
+    "vcp": {"candidate": (
+        "primary source cited",
+        "run_specifications.GRIDS comment: Minervini describes 2-4 "
+        "contractions; 3 is his typical illustration")},
+    "dead_cat": {"candidate": (
+        "chosen a priori",
+        "run_specifications.GRIDS comment: a sharp decline is chosen at 15% "
+        "over 20 bars; 'sharp' is not quantified anywhere in the spec")},
+    "martingale_dca": {
+        "candidate": (
+            "chosen a priori",
+            "run_specifications.GRIDS comment: the take-profit is chosen a "
+            "priori; the ladder is not expressible under E13 (PARKED, "
+            "R-F67-1)"),
+        "E11": ("chosen a priori",
+                "the rule's own hold (run_specifications.r_martingale_dca): "
+                "until the take-profit test passes")},
+    "aux_trend": {"candidate": (
+        "chosen a priori",
+        "run_specifications.GRIDS comment: hash rate is slow-moving and a "
+        "sub-quarterly window would read mining noise rather than security")},
+    "aux_extreme": {"candidate": (
+        "chosen a priori",
+        "run_specifications.GRIDS comment: TRIN above its own 95th percentile "
+        "is the conventional 'panic' reading, the 90th the looser variant")},
+    "volume_spike": {
+        "candidate": (
+            "primary source cited",
+            "run_specifications.GRIDS comment: the 3x multiple is the SPEC'S "
+            "OWN; `hold` is convention, a volume spike being a point event "
+            "with no natural exit"),
+        "E11": ("chosen a priori",
+                "run_specifications.GRIDS comment: a volume spike has no "
+                "natural exit, so a fixed horizon is supplied (the `_Held` "
+                "countdown)")},
+    "vrp_timing": {
+        "candidate": (
+            "chosen a priori",
+            "run_specifications.GRIDS comment (F04, CL-23): `look` one and two "
+            "years, `hold` one month and BTZ's quarter; candidate a year and a "
+            "quarter"),
+        "E11": ("chosen a priori",
+                "r_vrp_timing's docstring: the hold is the horizon, a fixed "
+                "`hold` bars then re-read (BTZ's quarterly horizon)")},
+    "low_vol_rank": {"candidate": (
+        "primary source cited",
+        "run_specifications.GRIDS comment (F04, CL-23): window and quintile "
+        "per Baker, Bradley & Wurgler's form")},
+    # stoch_rsi, divergence and lead_lag: no candidate basis is stated in
+    # GRIDS or E15a. Left absent ON PURPOSE; the form names NO_BASIS.
+}
+
+
+def form_record(family: str) -> dict:
+    """F88 / CL-298: this family's §E form as the loop runs it, and its
+    shadow assessment (`research/creation_form.py`). Recorded on every judged
+    row and, by digest, on the spawn trial's basis; read by no decision.
+    Never raises: an unbuildable form is a record that says so."""
+    from adaptive_apex.research import creation_form as _cf
+    from adaptive_apex.research import known_knowns as _kk
+    effect = next((e for e, f in EFFECTS if f == family), family)
+
+    def _cit(name):
+        try:
+            return _kk.by_name(name).citation
+        except Exception:                               # noqa: BLE001
+            return None
+    fb = FORM_BASIS.get(family, {})
+    grid, cand = rs.GRIDS.get(family, ([], {}))
+    return _cf.record(family=family, effect=effect, e_common=E_COMMON,
+                      e_fields=E_FIELDS.get(family, {}),
+                      candidate_basis=fb.get("candidate"),
+                      e11_basis=fb.get("E11"),
+                      grid=grid if isinstance(grid, list) else [],
+                      candidate=cand if isinstance(cand, dict) else {},
+                      ku_hyps=KU_HYPS, kk_citation=_cit)
 
 
 #: F09 / CL-69: the run's record — one `run_id` per process and one `seq`
@@ -1831,6 +1987,10 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # how many of this cell's prior reads stood on another vintage.
         # Recorded, never gating; the holdout discipline reads nothing here.
         "data": _data_block,
+        # F88 / CL-298 (RULED, addendum 799): the §E form this verdict was
+        # judged under, every field with its value, source and R1 basis, and
+        # its shadow assessment. RECORDED; nothing below reads it.
+        "form": form_record(family),
         # F05 / CL-143, CL-47: the candidate's RULED structural mechanism as
         # the judge read it from `family_mechanism` (F24, CL-99) — on the row,
         # where before it reached no store (0 of 5,486 judged rows carried the
@@ -2772,6 +2932,13 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         _f20_values = cf.regime_weights(
             cf.regime_returns_from(labels, dated[:dev_n]),
             window_kind="in_sample")
+        _form_rec = form_record(family)
+        if _form_rec.get("verdict") != "COMPLETE":
+            log(f"  §E form {_form_rec.get('verdict')} for {family} (shadow, "
+                f"gates nothing): " + ", ".join(
+                    f"{x['field']} {x['kind']}"
+                    for x in _form_rec.get("findings") or ())
+                + (f" {_form_rec['error']}" if _form_rec.get("error") else ""))
         strategy = spawn(
             POOL, strategy_id=sid, spawned_on=use_run_on, shape=shape,
             convention_cutoff="2026-08-25", instrument=sym,
@@ -2787,7 +2954,10 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             # F05 / CL-42, CL-43: this loop is the fixed sweep, and says so
             # as a FIELD of the frozen record and the KC4 row.
             route=_rt.SWEEP,
-            regime_weight_values=_f20_values)
+            regime_weight_values=_f20_values,
+            # F88 / CL-298: the form, assessed in SHADOW before the pilot and
+            # the judge; its digest rides on the trial's hashed basis.
+            form=_form_rec)
         pool_ids.add(sid)
 
         in_sample = dated[:dev_n]
