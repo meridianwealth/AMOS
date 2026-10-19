@@ -207,3 +207,5 @@ Received 2026-10-17: prod-c5 F22/CL-244 HAND-OFF (addenda 786-790; release r2026
 *2026-10-18 (amos-assistant):* R-CL244-10 RULED by Hussain, "go now" (addendum 791); GO relayed to prod-c5 for the adopt and the task re-point. R-CL244-9 OPEN: he asked what the GBP 10 probe is for; answered in one line, awaiting his word; the arm file is written by no one until then.
 
 *2026-10-18 (amos-assistant):* R-CL244-9 RULED by Hussain, "okay that is approved as well" (note under addendum 791): arm after the adopt, release_prefix r; relayed to prod-c5.
+
+Assignment 2026-10-19: F20-HEALTH-ESTATE (CL-312, its one open row; eng, no ruling) -> adaptive-apex-oneclick-prod-e0, handed by amos-assistant on Hussain word "cl312". Cutover: adopt landed under Hussain hand 10:20 (current r20261017-556c49d); task re-point denied unelevated, elevated form given.
