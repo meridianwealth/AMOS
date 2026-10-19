@@ -86783,13 +86783,13 @@ FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LI
 
 **What was presented.** R-CC-1, prod-7a (F67 session, addendum 771), self-resolved, break-tested, IN FORCE AWAITING PRESENTATION until now, together with the question addendum 771 left unruled (CL-298: gate or record). Hussain's direction in addendum 767 Part 2 was that the creation loop judge a strategy's performance and also its information completeness, the §E "application form". Findings of 771: spawn's R-CL-24 already refuses a blank §E form but reads a constant table and has held 0 of 23 passes and 0 of 5,462 judged rows; no form is kept (0 of 39,662 spawn rows carry it), E15 and every R1 basis are on none, and E11/E10 contradict on 422 judged rows (seasonality, martingale_dca, volume_spike, vrp_timing); a full gate today would hold 23 of 23 passes, every one for NO_BASIS, a recording gap since the bases sit in comments beside `run_specifications.GRIDS`. Built in 771: `adaptive_apex/research/creation_completeness.py` (`build_form`, `assess`, `classify`, `park_row`; `GATES = False`, pinned), gate `scripts/mc_creation_completeness.py` GREEN on 20 seeds by 200 forms with the as-built presence check RED on every seed (artifact `artifacts/mc_creation_completeness.json`). Options (a) record now, gate later; (b) gate now; (c) neither. Recommendation (a): it gives the completeness judgement without freezing the loop on a recording gap.
 
-**His ruling, verbatim:** "yes"
+~~**His ruling, verbatim:** "yes"~~ **His ruling, verbatim:** *"yes"*
 
 **Reading.** R-CC-1 is RATIFIED, option (a), and CL-298's gate-or-record question is RULED: RECORD. Gating opens later only on the kinds a record cannot repair (CONTRADICTION, CANDIDATE_NOT_IN_SWEEP, SPEC_SILENT on E9/E10/E15, a convention cited but not run), after a shadow sweep with no false alarm on a clean form and every live hold adjudicated (CL-39 sub-ruling 1); that opening is a later ruling and is not given here. The build, which was ruling-blocked, is startable now: wire `creation_completeness` into the creation loop and the spawn trial's hashed basis, WRITE the R1 bases and E15 onto the form (the recording gap), resolve the four E11/E10 contradictions, record on every judged row, assess in shadow before the judge, change no decision path. Cluster F88-CREATION-E-FORM (CL-298) handed to prod-7a, the author of 771, in the same turn as this ruling, recorded on the assignments ledger.
 
 LEFTOVERS: none.
 
-RULINGS: R-CC-1 RATIFIED by Hussain, "yes"; CL-298 RULED record-now-gate-later; none self-resolved. Still on his queue: CL-308; held for research: R-F91-7 (prod-18), CL-45/51 (prod-c5); open: whether prod-2f continues onto F87 and prod-8a onto F07.
+RULINGS: ~~R-CC-1 RATIFIED by Hussain, "yes"; CL-298 RULED record-now-gate-later; none self-resolved. Still on his queue: CL-308; held for research: R-F91-7 (prod-18), CL-45/51 (prod-c5); open: whether prod-2f continues onto F87 and prod-8a onto F07.~~ R-CC-1 RATIFIED by Hussain, "yes"; CL-298 RULED by Hussain, "yes" (record now and gate later, restated 2026-10-19 so the record tool reads the fault row as ruled); none self-resolved. Still on his queue: CL-308; held for research: R-F91-7 (prod-18), CL-45/51 (prod-c5).
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
 
 ## Addendum 800 — F14 `VENDOR-FETCH-AND-TIME` DONE: CL-10, CL-16, CL-66, CL-72 and CL-214 folded onto the new register row `L75 CR-VENDOR-FETCH-AND-TIME` (session prod-49) — **the creation fetch path has a memory (a refusal parked, a throttled or spent vendor paused, a fault backed off, a breaker fed by faults only), and the 404 it kept re-asking had been read as a "malformed response"; the intraday floor counts the series' own trading days, not 24 hours of them; the four venues Hussain ruled in addendum 768 are registered; every live market event carries its origin time beside our clock and a frozen feed now ages; and the aux feeds four families read have a producer** (2026-10-19)
@@ -86998,3 +86998,83 @@ LEFTOVERS:
 
 FILES: `research/R-F12-ensemble-rule.md` (new), `scripts/mc_f12_ensemble_rule.py` (new), `artifacts/mc_f12_ensemble_rule_2026-10-19_real.json`, `artifacts/mc_f12_ensemble_rule_2026-10-19.json` and three `.planted-*.json` (new records), `adaptive_apex/health/benchmark.py` (`FAULT_CLASS` CL-326), `tools/fold_clusters.py` (CL-326 joins F12-ENSEMBLE-STATION), vault `05-build/open-items.md` (row CL-326). No loop, no judge, no register Status cell changed.
 
+## Addendum 804 — R-F86-A RATIFIED by Hussain: a work order whose condition has been quiet for three measured nights, with its fault not marked DONE on the register, closes under I54's rule and is NAMED QUIET_UNMARKED (session amos-assistant presenting prod-8a's provisional; 2026-10-19)
+
+**What was presented.** R-F86-A, prod-8a (F86, CL-291; addendum 793), raised by prod-18 and carried as a provisional, self-resolved, break-tested, IN FORCE AWAITING PRESENTATION until now. When a condition that a fault describes goes quiet for three measured nights but nobody has marked the fault DONE, should its work order stay open (the assignment's third plant) or close under I54's ruled rule and be NAMED as quiet-but-unmarked? Options (a) close under I54 and name it `QUIET_UNMARKED` on the order and the nightly receipt, BUILT; (b) keep it open until the register is marked. Recommendation (a): I54's close is on three MEASURED greens, never on silence (the Stale-bot objection in the literature is to closing on inactivity), and the register-side staleness is still named every night. Break-test: gate `scripts/mc_f86_build_retirement.py` plant P3 (order CLOSED, `closed_by` names the CL and why it is not DONE); if he rules (b) it is one line in `checker_step` treating QUIET_UNMARKED as FALSE_DONE does, and P3 flips to OPEN. Evidence `research/R-F86-build-order-retirement.md` and `artifacts/mc_f86_order_retirement/run_build_2026-10-19.json`.
+
+**His ruling, verbatim:** "accept"
+
+**Reading.** R-F86-A is RATIFIED, option (a), as built. No rebuild. R-F86-1 to R-F86-8 remain IN FORCE AWAITING PRESENTATION and are presented next, one at a time.
+
+LEFTOVERS: none.
+
+RULINGS: R-F86-A RATIFIED by Hussain, "accept"; none self-resolved here. Still in force awaiting presentation: R-F86-1..8, R-ADOPT-1..5, F21/F05/F47 provisionals; on his queue: CL-308 and the CL-45/51 proposal now in addendum 803 (prod-c5).
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 805 — F74 `STANDING-REDS-UNOWNED` (CL-239): every standing red now has an OWNER by exact pytest node id, or is fixed (session prod-f7, handed by amos-assistant 2026-10-19) — **two reds fixed (the hash-seed scan, the decline staleness pin), one stale ruling record repaired (R-COV-18 promoted on the ledger record it had owed since 2026-08-21, which this addendum is), and five reds logged OPEN through the door, each row naming its node id so the F91 verifier (R-F91-7) can read it; the five are check repairs and stay OPEN in this cluster** (2026-10-19)
+
+**The gap (R3).** CL-239: nine tripwire tests were red on the standing tree, and every build since addendum 681 explained each one away as someone else's red. The F91 verifier excuses a red at a cluster's close only when an OPEN fault row in ANOTHER cluster names its node id VERBATIM; a file name owns nothing. So until a row named each red, all nine held every close that met them (F21's and F10's among them). What this does beyond the check: each red now has an owner, or is fixed, and the reason is written on the row.
+
+**The nine, measured run alone at 0611ac8 and re-run at 606b5fa:**
+
+- `tests/test_salted_hash_scan.py` — FIXED, f290a95. The `hash(kind)` in `scripts/mc_throttle_reliability.py:189` sat in a dead branch. A conditional expression binds loosest, so `seed + hash(kind) % 1000 if False else seed * 13 + len(kind)` always took the else-arm, and removing the dead arm changes no seed. The two `hash(text)` sites in `scripts/mc_cl242_sitting_reach.py` are declared in `ALLOWED` with their reason: an in-process cache key, never written. The rulings.py pair was declared earlier, at d2ac341.
+- `tests/test_register_order.py::test_register_order_is_derived` — green at HEAD; nothing owed.
+- `tests/test_decline_staleness.py::test_the_declines_have_been_verified_against_the_current_surface` — logged CL-316, FIXED at bb612fb. All 28 live declines (18 NOT_INJECTABLE, 10 NOT_REGISTRABLE; 95 RUN) were re-read against the EIGHT modules that arrived since 2026-10-08: the row's six, plus F14's `data_vendors/aux_feeds.py` and `data_vendors/fetch_memory.py`, which landed the same day. HARVEST NIL. 15 are order-gated, and Apex still opens no position (#54); A1-2 and A1-3 stop before SIZE; C6-4 waits on a cross-class universe; C1, C3 and C4 turn on regime, or on a `LiquidityRegime` that is still absent. Each module's reason sits beside it in `VERIFIED_SURFACE`.
+- `tests/test_ruling_register_conformance.py::test_a_pending_ruling_that_is_already_recorded_is_a_failure` — logged CL-319, FIXED here; see the R-COV-18 record below.
+- `tests/test_cost_block_symbol_namespace.py::test_the_two_routes_together_span_the_whole_published_block_set` — logged CL-317, OPEN.
+- `tests/test_protocol_lens.py::test_k17_is_a_class_twinned_and_the_nine_reference_rows_moved_to_it` — logged CL-318, OPEN.
+- `tests/test_availability_verdict.py::test_the_live_corpus_is_mostly_silent_and_the_basis_says_so` — logged CL-320, OPEN.
+- `tests/test_health_stale_inputs.py::test_the_live_code_names_no_dated_input_the_estate_has_moved_on_from` — logged CL-321, OPEN.
+- `tests/test_r24_proposal_legs.py::test_the_nonconforming_note_count_only_falls_and_no_note_regresses` — logged CL-322, OPEN.
+
+**Why the five rows sit in F74 and not in each mechanism's own cluster.** A row inside F21 could never excuse F21's own red; the verifier reads OTHER clusters only. In F74 each row excuses its red for every other cluster's close. The cost, accepted and stated: F74 stays open until each red is fixed.
+
+**Why the five are not fixed here.** Each fix changes a check: a literal floor, a reference mapping or a class, a tripwire premise, a scan rule or its fixture, a ratchet literal. R3 forbids a check change in the same act as a build, and the LEFTOVERS rule (addendum 700) fixes in-session only where no check changes. Each row's evidence cell names the act it owes.
+
+**R-COV-18 — the ledger record owed since 2026-08-21, written here.** Status PENDING_RECORD becomes IN_FORCE in `adaptive_apex/governance/ruling_register.py`; the struck reason is kept.
+
+- *The act.* Hussain ratified it on 2026-08-21 (*"do it with my ratification"*). C3-2 and C3-4 moved from blocked-and-raised-to-architecture to scored, because their unblocker, an order-book feed, was met: the Kraken depth adapter acquires the book, `book_monitor.py` judges it, and `depth_available_gbp` reaches the evaluations. The register text is LEDGER_FORMULATION, unchanged.
+- *The two facts put to him before ratification,* recorded unchanged. (1) The book is a SCRIPTED fixture, not a live fetch. (2) `C3_2_KNOWN_DEFECT` is NOT discharged: C3-2's depth-cap limb keeps a builder-supplied `depth_limit_gbp`. That defect lives in `adaptive_apex/scenarios/register_ceremony.py`, not in the harness module.
+- *The measured effect on the gate,* on 2026-10-19. `classify('C3-2')` reads RUN and `run_scenario('C3-2')` passes. `classify('C3-4')` reads NOT_REGISTRABLE. C3-4 was scored the same day and failed class 3, because it ran against a segment where depth exceeds any reachable position. It was then re-blocked on `thin_segment_unblocker()`, a second blocker that the first one had hidden. Depth reaches exactly C3-2's records, per `test_the_book_feed_reaches_exactly_the_scenario_ruled_onto_it`.
+- *Why it was not promoted earlier.* Every ledger mention of the id before this addendum, the first under addendum 625, is a SUITE NOTE naming the red. None records the act. Promoting on those mentions would have made the register claim a record that did not exist. The conformance check cannot tell an entry from a citation; that is its documented limit, and it is unchanged here.
+
+**R-F74-1 — self-resolved and break-tested in this build; sent to amos-assistant for presentation, and its presentation is recorded in addendum 802 (amos-assistant's entry, not this session's).** R-COV-18's trigger read *"`classify('C3-2')` or `classify('C3-4')` returns anything other than RUN"*. Read that way it has been TRIPPED since 2026-08-21, while the same act's note says *"R-COV-18 is unaffected"*, and no test evaluated it. Two owners contradicted each other, which is itself the finding.
+
+- *Options.* (a) The trigger reads what the ruling discharged: it trips if C3-2 stops classifying RUN, or if C3-4 names the order-book unblocker again. (b) Keep the old wording, which sends R-COV-18 back for a re-ruling on C3-4. (c) Drop the trigger. Recommended and built: (a). The old wording is struck in place.
+- *Break-test.* A plant putting C3-4 back on `order_book_unblocker()` left every existing test GREEN, so the new clause was checked by nothing. `tests/test_c3_reclassification.py::test_c3_4_is_blocked_on_the_thin_segment_never_on_the_book_again` was added and goes RED on that plant. A plant putting C3-2 into the declined set turns four existing tests RED. The clean tree is green.
+
+**Tests collected and passed** for the files this fold edited (run alone):
+- `tests/test_decline_staleness.py`: 8 collected before and after; 7 passed before, 8 after.
+- `tests/test_c3_reclassification.py`: 20 collected before (19 passed, 1 skipped), 21 after (20 passed, 1 skipped). The +1 is mine; no test was removed or edited by range.
+- `tests/test_ruling_register_conformance.py`: green, with the R-COV-18 failure gone.
+
+The five OPEN reds re-run at 606b5fa: still red, each on the reason its row quotes.
+
+**Ratchet.** `UNFOLDED_CL_BASELINE` moves from 44 to 41: -3 for CL-239, CL-316 and CL-319 dispositioned FOLDED_DONE. The seven door rows add nothing here: HEAD's 44 was measured against the live vault, where they already stood. MEASURED with build_index() and this file's own filter on HEAD-plus-mine (91920c9 plus exactly these three dispositions) against the LIVE vault working copy, the vault this test reads: 41 (44 with HEAD's dispositions; HEAD's 44 already counted the seven door rows, on disk since they were logged). Against vault HEAD 7078d93 plus exactly the seven rows, in a temp copy: 38; the difference is peers' uncommitted door rows.
+
+LEFTOVERS:
+- CL-317 — the cost-block span test's `len(real) > 50` floor sits above the weekly-ruled targeting table (k 20, 48 blocks); the floor's premise, a failing loader, is false; OPEN in F74, a check repair
+- CL-318 — CL-191 and CL-305 are classed K17 in `FAULT_CLASS`, but the protocol reference maps neither; which owner is right is the finding; OPEN in F74
+- CL-320 — the no-data corpus is 44.0% silent (47,157 of 107,151), not mostly silent; the test asks for the row to be re-read before the probe is built on it; OPEN in F74
+- CL-321 — the stale-input scan reads `scripts/mc_f54_opportunity_stage.py:142`'s planted fixture write as a live read; either the scan or the fixture changes; OPEN in F74
+- CL-322 — 12 research notes lack an R-24 leg, against a literal of 2; no note regressed; each note is its author's to complete, and raising the literal is a check change; OPEN in F74
+- LIMIT — `_mentions` in the conformance check cannot tell a ruling's own entry from a citation in passing; R-COV-18's red was that limit's safe direction; unchanged, as R3 requires
+
+RULINGS: R-F74-1 self-resolved and break-tested here; its presentation and outcome are addendum 802's to record, not this one's. R-COV-18 promoted to IN_FORCE on this record; it was ratified 2026-08-21 and needed no new ruling. No other ruling is owed by this act.
+FILES: MILESTONE_LEDGER.md (this addendum); `adaptive_apex/governance/ruling_register.py` (R-COV-18); `tests/test_c3_reclassification.py` (one test added); `adaptive_apex/governance/id_registry.py` (239, 316, 319); `tests/test_one_register.py` (`FOLDED_CL_IDS` +3, the ratchet); `adaptive_apex/health/benchmark.py` (seven `FAULT_CLASS` lines); `tools/fold_clusters.py` (F74's rows); vault `05-build/open-items.md` (rows CL-316..CL-322; Status cells of CL-239, CL-316, CL-319). Earlier in the same build: f290a95, bb612fb, d2ac341.
+
+*Dated note, 2026-10-19 (amos-assistant):* **R-F86-1 RATIFIED by Hussain**, his word "ys" (yes) to prod-8a's provisional as presented: a work order is tied to its fault by an exact condition key DECLARED per fault in `CONDITION_FAULTS`, never inferred from fault-row text (33 of 40 textual matches were a class string in CL-108 prose); the declared list starts empty by design and is filled fault by fault; break-test plants P5 and the name-match mutant, gate `scripts/mc_f86_build_retirement.py`. No rebuild. Relayed to prod-8a. R-F86-2 to R-F86-8 follow one at a time.
+
+*Dated note, 2026-10-19 (amos-assistant):* **R-F86-2 RATIFIED by Hussain**, his word "yes": I54's close is offered to every OPEN work order with no LIVE row, the rule unchanged (17 orders close the first night); plants P6, P6b, P6c, P6d. No rebuild.
+
+*Dated note, 2026-10-19 (amos-assistant):* **R-F86-3 RATIFIED by Hussain**, his word "yes": a CL is DONE only when its row is verified by done_index AND its own Status does not declare OPEN (CL-29 split-fold shape); plant P4. No rebuild.
+
+*Dated note, 2026-10-19 (amos-assistant):* **R-F86-4 RATIFIED by Hussain**, his word "yes": a run day equal to the DONE date counts as BEFORE the fix (the nightly runs 02:35 and commits land later), so a fault needs three clean nights after its date; plants P1b and the same-day mutant. No rebuild.
+
+*Dated note, 2026-10-19 (amos-assistant):* **R-F86-5 RATIFIED by Hussain**, his word "ys" (yes): a work order id is the FILING night plus the condition hash, so a re-raise cut from an old finding row cannot reproduce a CLOSED order's id; plants P8, P8b, P8c, 10,000 random conditions distinct. No rebuild.
+
+*Dated note, 2026-10-19 (amos-assistant):* **R-F86-6 RATIFIED by Hussain**, his word "yes": a row's close resolves the work order by CONDITION, never by the meta.order_id it was opened from (10 live rows were crossed by re-minted ids and one wrong close happened on 2026-10-18); plant P9. No rebuild.
+
+*Dated note, 2026-10-19 (amos-assistant):* **R-F86-7 RATIFIED by Hussain**, his word "yes": a FALSE DONE suppresses the quiet close until the register is repaired (re-dated or the CL reopened), so the contradiction is carried and not swallowed; plants P1, P1c. No rebuild.
+
+*Dated note 2026-10-19, under addendum 799 (amos-assistant) — CL-298 RULED.* Hussain, verbatim: *"yes"*, in answer to *"Adopt R-CC-1?"* (record the full §E form on every judged row and in the spawn trial's hashed basis, assessed in shadow before the judge; gate nothing now; gating opens later only on the kinds a record cannot repair, after a shadow sweep with no false alarm on a clean form and every live hold adjudicated), after R-CC-1 was presented from `research/R-CREATION-COMPLETENESS.md` and addendum 771, break-tested (20 seeds of 200 forms GREEN, the as-built presence check RED on every seed). **The ruling, as presented:** CL-298's gate-or-record question is RULED: RECORD NOW, GATE LATER; the wiring and the bases are built by prod-7a under F88-CREATION-E-FORM. CL-298 RULED, addendum 799. *(The RULINGS line of 799 named R-CC-1 and did not name the fault row it discharges, so the row's ruling cell could not be recorded; this note names it.)*

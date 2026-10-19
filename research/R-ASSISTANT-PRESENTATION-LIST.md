@@ -247,3 +247,21 @@ Received 2026-10-19: prod-07 F35-SITTING-RULING-ROUTE HAND-OFF (addendum 795, d8
 *2026-10-19 (amos-assistant):* addenda 796-799 COMMITTED (b4cd86d). F35 CLOSED (prod-07). Received prod-f7 provisional R-F74-1 (R-COV-18 trigger reads what the ruling actually discharged; option (a), plants and a new test); in force awaiting presentation. Queue: CL-308, R-ADOPT-1..5, R-F74-1, R-F86-A and R-F86-1..8, F21/F47/F05 provisionals.
 
 *2026-10-19 (amos-assistant):* R-F74-1 RATIFIED by Hussain, "yes" (addendum 802). Provisionals presented so far this pass: R-F74-1. Next: R-F86 set, R-ADOPT-1..5, F21/F05/F47 provisionals.
+
+*2026-10-19 (amos-assistant):* R-F86-A RATIFIED by Hussain, "accept" (addendum 804). prod-c5 posted the SOLVED F12 proposal as addendum 803 (pre-registered cost level 24 bps; recommendation rule returns POOLED; station overcharged, fault CL-326). Next: R-F86-1..8, then the F12 proposal.
+
+*2026-10-19 (amos-assistant):* R-F86-1 RATIFIED, "ys" (note under addendum 804).
+
+*2026-10-19 (amos-assistant):* R-F86-2 RATIFIED, "yes".
+
+*2026-10-19 (amos-assistant):* R-F86-3 RATIFIED, "yes".
+
+*2026-10-19 (amos-assistant):* R-F86-4 RATIFIED, "yes". F12 solved proposal (addendum 803) queued after R-F86-5..8.
+
+*2026-10-19 (amos-assistant):* R-F86-5 RATIFIED, "ys".
+
+*2026-10-19 (amos-assistant):* R-F86-6 RATIFIED, "yes".
+
+*2026-10-19 (amos-assistant):* R-F86-7 RATIFIED, "yes".
+
+Received 2026-10-19: prod-7a F67-LIBRARY-RULE-FIDELITY HAND-OFF (addendum 801; a5943ed, 7fc530f, aaa8318; vault 256dfe7; L76). No rulings or provisionals; R-F67-1 built. Receipt RECORDED. prod-7a now on F88.
