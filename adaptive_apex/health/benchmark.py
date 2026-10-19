@@ -809,6 +809,10 @@ FAULT_CLASS: Dict[str, str] = {
     # two owners of what an addendum's hex token means: the verifier and
     # CL-167's evidence form
     "CL-315": "K05",
+    # the hand-off verifier's T pins the test file at HEAD and reads the
+    # module under test live; one peer's uncommitted disposition reopens every
+    # concurrent cluster
+    "CL-325": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
