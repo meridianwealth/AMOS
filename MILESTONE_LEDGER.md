@@ -87188,8 +87188,8 @@ FILES: `adaptive_apex/series/fx_day.py`, `adaptive_apex/series/fx_candle.py`, `a
 **The ratchet, measured.** `UNFOLDED_CL_BASELINE` is 44: it was 45 at 6eb6343, which already counted CL-328 (logged by this fold) and CL-329..CL-332 (peers' uncommitted door rows, named by prod-49); minus 1 for CL-298. Measured with `build_index()` and the test's own filter against the live vault, on the blob committed, in a throwaway worktree of 6eb6343 (the planted-fault test's equality held at 44).
 
 **LEFTOVERS:**
-- the stoch_rsi, divergence and lead_lag candidates carry no R1 basis in any owner (747 rows, 4 passes) — `FAULT CL-328, logged OPEN through the door by this fold (cluster F92-CANDIDATE-BASIS-UNSTATED, owned by prod-7a, research first)`
-- gating on the recorded form — `RULING — a later ruling on CL-39 sub-ruling 1's shadow evidence (addendum 799), never this build`
+- ~~the stoch_rsi, divergence and lead_lag candidates carry no R1 basis in any owner (747 rows, 4 passes) — `FAULT CL-328, logged OPEN through the door by this fold (cluster F92-CANDIDATE-BASIS-UNSTATED, owned by prod-7a, research first)`~~ *(struck for form, re-tagged in the dated note below)*
+- ~~gating on the recorded form — `RULING — a later ruling on CL-39 sub-ruling 1's shadow evidence (addendum 799), never this build`~~ *(struck for form, re-tagged in the dated note below)*
 - the form records the seasonality E9 as written, including its miscite of the window — `LIMIT — CL-299 (F89) owns the miscite`
 - the loops run this only after a release is built and adopted — `LIMIT — CL-244 release model`
 
@@ -87203,6 +87203,12 @@ FILES: `adaptive_apex/research/creation_form.py`, `adaptive_apex/research/spawn.
 - **BEFORE, the same tree with only this build's two commits (5d1cb86, 7f95ee6) reverted**: 9,693 collected, 9,488 passed, 129 failed, 76 skipped.
 - **The 129 failures are the same set on both sides.**
 - **+12 collected and passed:** `tests/test_f88_creation_form.py`.
+
+*Dated note 2026-10-19 (session prod-7a) — two of addendum 807's LEFTOVERS bullets are struck above for their FORM, not their content.* `tools/handoff_check.py` reads a trailing tag only as `CL-n`, `RULING CL-n`, `FIXED CL-n` or `LIMIT — ...`, and "FAULT CL-328, ..." and "RULING — ..." are neither. They are re-tagged here, unchanged in substance:
+
+**LEFTOVERS:**
+- the stoch_rsi, divergence and lead_lag candidates carry no R1 basis in any owner (747 rows, 4 passes), logged OPEN through the door by this fold (cluster F92-CANDIDATE-BASIS-UNSTATED, owned by prod-7a, research first) — `CL-328`
+- gating on the recorded form, a later ruling on CL-39 sub-ruling 1's shadow evidence (addendum 799), never this build — `RULING CL-298`
 
 ## Addendum 808 — R-F74-2 (CL-318) RULED by Hussain: the protocol reference's P3.1 gains CL-191 and CL-305 is reclassed K17 to K09, with the test's pinned list following the CL-97 precedent (session amos-assistant presenting prod-f7's solved proposal; 2026-10-19)
 
