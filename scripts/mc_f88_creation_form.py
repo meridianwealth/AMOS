@@ -48,7 +48,7 @@ import scripts.loop_background as lb  # noqa: E402
 from adaptive_apex.research import creation_completeness as cc  # noqa: E402
 from adaptive_apex.research import creation_form as cf  # noqa: E402
 
-AUTHOR_OWES = {"stoch_rsi", "divergence", "lead_lag"}
+AUTHOR_OWES = set()   # F92 / CL-328: all three now based (RULED)
 FIXED_HOLD = ("seasonality", "martingale_dca", "volume_spike", "vrp_timing")
 
 

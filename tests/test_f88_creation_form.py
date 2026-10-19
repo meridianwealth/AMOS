@@ -24,7 +24,7 @@ LOOP_SRC = pathlib.Path(lb.__file__).read_text(encoding="utf-8")
 #: The families whose candidate basis is stated NOWHERE (neither above their
 #: GRIDS entry nor in E15a): their forms read NO_BASIS on E12 and E15 for the
 #: author to fill. Pinned so a family added without its basis is visible.
-AUTHOR_OWES = {"stoch_rsi", "divergence", "lead_lag"}
+AUTHOR_OWES = set()   # F92 / CL-328: all three now based (RULED)
 
 
 def _fams():
@@ -39,7 +39,7 @@ def test_plant_every_hunted_family_has_a_form_with_every_field_based():
         named = {(x["field"], x["kind"]) for x in rec["findings"]}
         if fam in AUTHOR_OWES:
             assert named == {("E12_lookback", "NO_BASIS"),
-                             ("E15_candidate", "NO_BASIS")}, (fam, named)
+                             ("E15_candidate", "NO_BASIS")}, (fam, named)   # none since F92
         else:
             assert rec["verdict"] == "COMPLETE", (fam, named)
         for name in cc.FORM_FIELDS:
@@ -158,8 +158,10 @@ def test_twin_no_form_leaves_the_basis_as_before_and_an_incomplete_form_still_sp
     s = _spawn(tmp_path, "S-T-3")
     row = [t for t in read(tmp_path / "pool.jsonl") if t.trial_id == "S-T-3"][0]
     assert "§E form" not in row.basis and s.form_digest is None
-    bad = lb.form_record("stoch_rsi")
-    assert bad["verdict"] == "INCOMPLETE"
+    bad = cf.record(family="x", effect="x", e_common=lb.E_COMMON, e_fields={},
+                    candidate_basis=None, e11_basis=None, grid=[], candidate={},
+                    ku_hyps={}, kk_citation=lambda n: None)
+    assert bad["verdict"] == "INCOMPLETE"   # F92: no shipped family is incomplete now
     s2 = _spawn(tmp_path, "S-T-4", form=bad)     # refuses nothing
     assert s2.form_digest == bad["digest"]
 

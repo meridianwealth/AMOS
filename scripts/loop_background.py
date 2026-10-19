@@ -952,8 +952,47 @@ FORM_BASIS = {
         "primary source cited",
         "run_specifications.GRIDS comment (F04, CL-23): window and quintile "
         "per Baker, Bradley & Wurgler's form")},
-    # stoch_rsi, divergence and lead_lag: no candidate basis is stated in
-    # GRIDS or E15a. Left absent ON PURPOSE; the form names NO_BASIS.
+    # F92 / CL-328 (2026-10-19): stoch_rsi's basis was in the Section E
+    # library all along (data/specifications/section_e_library_2026-08-25.json,
+    # ratified 2026-08-25, "WRITTEN BEFORE ANY DATA WAS EXAMINED"), S226's
+    # E15 record; F88 missed that owner.
+    "stoch_rsi": {"candidate": (
+        "primary source cited",
+        "Section E library (ratified 2026-08-25, written before any data), "
+        "S226's E15: n=14 is the spec's own ('StochRSI(14)'); the 0.2/0.8 "
+        "band is Chande & Kroll (1994)'s trigger lines for StochRSI, which "
+        "spans 0-1 by construction, so RSI's 30/70 band does not carry over "
+        "(the levels are consistently reported in secondary sources; the "
+        "book was not read directly)")},
+    # divergence and lead_lag: NO reason for the numbers exists in any owner.
+    # CL-328 (RULED by Hussain 2026-10-19, "yes", option C): the reason is
+    # written now, LABELLED as written after use; the numbers are unchanged
+    # because the Section E library fixed them before any data
+    # (tests/test_f92_candidate_basis.py pins them to it). The library's
+    # "SPEC" label on both is false and is recorded as an owner
+    # contradiction on every row, never rewritten (the library is ratified).
+    "divergence": {
+        "candidate": (
+            "chosen a priori",
+            "one trading month for the low and for the volatility window: "
+            "the horizon of stretch_reversion's Bollinger 20 (E15a), so the "
+            "two reversion families read the same span; " + 'recorded retrospectively 2026-10-19 (CL-328 RULED by Hussain "yes"); the numbers were fixed in the Section E library 2026-08-25, before any data'),
+        "contradiction": (
+            "the Section E library (S266's E15) marks this candidate "
+            "precedence SPEC, but S266's text names no values ('lookback for "
+            "lows; volume-decline threshold'): the label is false (R4 clause "
+            "(a)); recorded, never rewritten")},
+    "lead_lag": {
+        "candidate": (
+            "chosen a priori",
+            "two trading weeks for the leader's move, and 5% as a move larger "
+            "than one daily standard deviation of BTC, so a single day's noise "
+            "cannot trigger it; " + 'recorded retrospectively 2026-10-19 (CL-328 RULED by Hussain "yes"); the numbers were fixed in the Section E library 2026-08-25, before any data'),
+        "contradiction": (
+            "the Section E library (S147's E15) marks this candidate "
+            "precedence SPEC, but S147's text names no values ('lead-lag "
+            "windows; trigger asset'): the label is false (R4 clause (a)); "
+            "recorded, never rewritten")},
 }
 
 
@@ -979,7 +1018,10 @@ def form_record(family: str) -> dict:
                       e11_basis=fb.get("E11"),
                       grid=grid if isinstance(grid, list) else [],
                       candidate=cand if isinstance(cand, dict) else {},
-                      ku_hyps=KU_HYPS, kk_citation=_cit)
+                      ku_hyps=KU_HYPS, kk_citation=_cit,
+                      owner_contradictions=(
+                          [fb["contradiction"]] if fb.get("contradiction")
+                          else []))
 
 
 #: F09 / CL-69: the run's record — one `run_id` per process and one `seq`

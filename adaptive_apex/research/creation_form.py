@@ -184,11 +184,18 @@ def as_record(form: Mapping, assessment) -> dict:
     }
 
 
-def record(**kw) -> dict:
+def record(owner_contradictions: Sequence[str] = (), **kw) -> dict:
     """`as_record(*build(**kw))`, never raising: a form that cannot be built
-    is recorded as such, with the error, and the sweep goes on."""
+    is recorded as such, with the error, and the sweep goes on.
+
+    `owner_contradictions` (F92 / CL-328): where two owners of a field
+    disagree (R4 clause (a)), each disagreement as text. It rides on the
+    record beside the form and never changes the verdict: the form can be
+    complete while an owner of it is wrong, and the record says both."""
     try:
-        return as_record(*build(**kw))
+        out = as_record(*build(**kw))
+        out["owner_contradictions"] = list(owner_contradictions or ())
+        return out
     except Exception as exc:                            # noqa: BLE001
         return {"version": FORM_VERSION, "digest": None, "verdict": "UNBUILT",
                 "error": f"{type(exc).__name__}: {exc}", "gates": False}
