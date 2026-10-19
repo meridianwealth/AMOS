@@ -83,6 +83,22 @@ def test_S5_none_ruled_partial_and_unquoted_list_nothing(tmp_path):
     assert _ids(repo, vault) == []
 
 
+def test_S6_a_cell_that_cites_the_addendum_and_says_part_is_open_is_not_a_contradiction(tmp_path):
+    """The writer's `--still-open` form (CL-45 / CL-51 on 767's option (D), 2026-10-19): the cell
+    reads OWED by its own words and cites the addendum; the two owners agree."""
+    cell = ('**YES** — the merge line *Dated note 2026-10-16 (Hussain, via a):* RULED (ledger addendum 9001): '
+            '"yes"; option (D) is the step; the merge line is still open and his.')
+    repo, vault = _world(tmp_path, _row("CL-906", cell),
+                         _add(9001, "one ruled by Hussain 2026-10-16, verbatim above (CL-906: option (D))"))
+    assert RL.ruling_cell(cell)[0] == RL.OWED
+    assert _ids(repo, vault) == []
+    # the twin: the same cell citing ANOTHER addendum is still a contradiction
+    other = cell.replace("addendum 9001", "addendum 8999")
+    repo, vault = _world(tmp_path / "b", _row("CL-906", other),
+                         _add(9001, "one ruled by Hussain 2026-10-16, verbatim above (CL-906: option (D))"))
+    assert _ids(repo, vault) == ["CL-906"]
+
+
 def test_a_closed_row_is_not_listed(tmp_path):
     repo, vault = _world(tmp_path, _row("CL-904", "**YES** — x", status="FIXED"),
                          _add(9001, "one ruled by Hussain (CL-904)"))

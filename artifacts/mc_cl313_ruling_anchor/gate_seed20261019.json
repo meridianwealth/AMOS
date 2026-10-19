@@ -1,0 +1,120 @@
+{
+ "detail": {
+  "A1": true,
+  "A1_detail": {
+   "expect": {
+    "ADD-99101": "RULING_ID_ROW",
+    "ADD-99102": "REGISTER",
+    "ADD-99103": "ITEM",
+    "ADD-99104": "UNANCHORED",
+    "ADD-99105": "ROW",
+    "ADD-99106": "UNRESOLVED",
+    "ADD-99107": "RULING_ID_CLUSTER"
+   },
+   "got": {
+    "ADD-99101": "RULING_ID_ROW",
+    "ADD-99102": "REGISTER",
+    "ADD-99103": "ITEM",
+    "ADD-99104": "UNANCHORED",
+    "ADD-99105": "ROW",
+    "ADD-99106": "UNRESOLVED",
+    "ADD-99107": "RULING_ID_CLUSTER"
+   },
+   "unanchored": [
+    "ADD-99104",
+    "ADD-99106"
+   ]
+  },
+  "A2": true,
+  "A2_detail": {
+   "after_other": [
+    "ADD-99104",
+    "ADD-99106"
+   ],
+   "after_own": [
+    "ADD-99106"
+   ]
+  },
+  "D1": true,
+  "D1_detail": {
+   "conforms_filled": true,
+   "fatal": [
+    "WHERE_NO_PATH",
+    "CLUSTER_UNKNOWN"
+   ],
+   "refused_as_composed": true
+  },
+  "L1": true,
+  "L1_detail": {
+   "board_has_section": true,
+   "board_lists": [
+    "ADD-99104",
+    "ADD-99106"
+   ],
+   "tickets_lists": [
+    "ADD-99104",
+    "ADD-99106"
+   ]
+  },
+  "N1": true,
+  "N1_detail": [
+   "CL-106"
+  ],
+  "N2": true,
+  "N3": true,
+  "N3_detail": {
+   "false_positive": [],
+   "labelled_whole": 14,
+   "missed": [],
+   "precision": 1.0,
+   "read": 14,
+   "recall": 1.0,
+   "unlabelled_read": [],
+   "wrong_rows": []
+  },
+  "W6": true,
+  "W6_detail": {
+   "changed": [
+    "CL-48"
+   ],
+   "head_has_note": true,
+   "trailer": true,
+   "wc_unchanged": true
+  },
+  "W7": true,
+  "W7_detail": {
+   "changed": [
+    "CL-50"
+   ],
+   "dated": "2026-10-14",
+   "left_queue": true
+  },
+  "plant": "",
+  "rows": [
+   "CL-48",
+   "CL-50",
+   "CL-106",
+   "CL-221",
+   "CL-298",
+   "CL-308"
+  ],
+  "seed": 20261019
+ },
+ "gate": "mc_cl313_ruling_anchor",
+ "labels_sha1": "307e02b1dc9c6d6e19318f2470d5fb382b1c1df3",
+ "plant": null,
+ "prereg_sha1": "f739de44c480ba25bc9164a081ba85864e5914c9",
+ "seed": 20261019,
+ "vault_head": "c0cd499a2ebe4a636cee562ac5c31a2a309cefd1",
+ "verdicts": {
+  "A1": "GREEN",
+  "A2": "GREEN",
+  "D1": "GREEN",
+  "L1": "GREEN",
+  "N1": "GREEN",
+  "N2": "GREEN",
+  "N3": "GREEN",
+  "W6": "GREEN",
+  "W7": "GREEN"
+ }
+}

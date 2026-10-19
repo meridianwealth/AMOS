@@ -52,6 +52,35 @@ One call per ruling (`record`), driven by `tools/record_ruling.py`:
     one) — see `assign`.
 
 DETERMINISM: the date is threaded in; nothing reads a clock.
+
+CL-313 (2026-10-19, session prod-07; `research/R-CL313-ruling-anchor.md`)
+==========================================================================
+Two shapes of a recorded ruling reached no row:
+
+(1) A ruling recorded as a DATED NOTE under an older addendum carries no
+    RULINGS line. `ruled_segments` read RULINGS lines only, so `ruled_rows`
+    (the board's "LEDGER SAYS RULED, CELL DOES NOT") never saw it and the
+    writer refused it at step (a). Measured on the live ledger, addenda 500
+    on: 42 of the 53 notes that record a ruling by Hussain carry no RULINGS
+    line. `note_rulings` reads a note in ONE STRUCTURED SHAPE, fixed before
+    its precision was measured (the pre-registration): the italic head span
+    says RULED / RATIFIED / CONFIRMED, its SUBJECT names the row, the note
+    attributes the word to Hussain and quotes him, and the head is not
+    partial. Anything else is not a ruling to this reader — a prose reading
+    is an audit line, never a retirement (CL-242's own finding).
+(2) A RULINGS line that names a BUILD and no row. `anchors` classes every
+    ruled record by what it names — a row, a ruling id OF a row or of a
+    cluster, a register row, a sitting item, an unresolvable id, or nothing
+    — and `unanchored` lists the last two until a dated note in the item
+    form (`ADD-N ANCHORED TO CL-n` / `ROW L73` / `BUILT (addendum M)`) disposes
+    of each. The list shrinks only by a written act; `draft_row` composes the
+    door draft for a new row and the door refuses it until a session names
+    the owner module and the cluster (HC-39d: the door is the only writer).
+
+And a third, found by running the writer against the live register: four
+ruled cells carried the RULED note in the working copy and not at vault HEAD,
+and `Plan.changed` read the working copy only, so the commit was skipped and
+HEAD kept saying OWED. `changed` now reads both.
 """
 from __future__ import annotations
 
@@ -149,11 +178,128 @@ class LedgerRuling:
     row: str
     segment: str
     quote: str
+    date: str = ""              #: the ruling's own date (a note's, never the block's)
+    source: str = "RULINGS"     #: RULINGS | NOTE
+
+
+# ------------------------------------------------- (a') a dated note that records a ruling (CL-313)
+_NOTE_START = re.compile(r"^\*Dated (?:note|correction|addition)\b", re.M)
+#: the italic head span: `*Dated note ...*`, bold (`**x**`) allowed inside, a hard line-wrap allowed
+#: (the ledger wraps at ~110 columns: five of 665's heads wrap — measured), closed by a single `*`
+_NOTE_HEAD = re.compile(r"^\*((?:Dated (?:note|correction|addition))\b(?:[^*\n]|\n(?!\n)|\*\*[^*\n]*\*\*)*?)\*(?!\*)")
+_NOTE_RULED = re.compile(r"\b(?:RULED|RATIFIED|CONFIRMED)\b")
+_NOTE_ATTRIB = re.compile(r"\bby Hussain\b|\(Hussain\b|Hussain,\s*(?:verbatim|in session)|(?i:his answer,? verbatim)"
+                          r"|Hussain's (?:word|answer|ruling)|Hussain(?:'s)? verbatim")
+_NOTE_STILL_HIS = re.compile(r"remains? Hussain's|remains? his\b|still his\b|still OWED|his to rule", re.I)
+#: `provisional` marks a PART only as the ruling's own qualifier — `(RULED, provisional)`; a note that
+#: LIFTS a provisional flag (665's CL-30) rules the row whole (measured on the labelled set)
+_NOTE_PARTIAL = re.compile(r"sub-rulings?\s+\d|decisions?\s+\d|\((?:i{1,3}|iv|v)\)|question\s+\d|\bpart\b"
+                           r"|still\s+OWED|RULED,\s*provisional|provisional\s*\)|with an? \S+ condition|\bnarrowed\b", re.I)
+_NOTE_DATE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
+_PLAIN_QUOTE = re.compile(r'"([^"\n]{2,})"')
+_NOTE_SUBJECT_SPLIT = re.compile(r":\s|\s[—–]\s|\s-\s")
+
+
+def _note_subject(head: str) -> str:
+    """The text after the head's first `: ` or ` — `: what the note is ABOUT. A `(CL-196)`
+    context before the dash names the fold the note belongs to, never the row it rules."""
+    m = _NOTE_SUBJECT_SPLIT.search(head)
+    return head[m.end():] if m else ""
+
+
+def note_rulings(block: str, addendum: int) -> List[LedgerRuling]:
+    """The dated notes of one addendum block that record a ruling of a row WHOLE, in the one
+    structured shape the pre-registration fixed (module docstring). A note that fails a
+    clause is NOT a ruling here; `note_ruling_misses` says which clause, for the audit."""
+    out: List[LedgerRuling] = []
+    for seg, head, k in _notes(block):
+        rec = _note_record(seg, head, addendum, k)
+        if rec is not None:
+            out.append(rec)
+    return out
+
+
+def _notes(block: str) -> List[Tuple[str, str, int]]:
+    """(note text, head span, ordinal) for every dated note in a block."""
+    starts = [m.start() for m in _NOTE_START.finditer(block)]
+    out = []
+    for k, s in enumerate(starts, start=1):
+        e = starts[k] if k < len(starts) else len(block)
+        seg = block[s:e]
+        h = _NOTE_HEAD.match(seg)
+        out.append((seg, h.group(1) if h else "", k))
+    return out
+
+
+def note_clause_failed(seg: str, head: str) -> str:
+    """'' when the note is a structured ruling; else the FIRST clause it fails, by name."""
+    if not head:
+        return "no italic head span"
+    if not _NOTE_RULED.search(head):
+        return "head does not say RULED / RATIFIED / CONFIRMED"
+    if _NOTE_STILL_HIS.search(head):
+        return "head says the ruling remains his"
+    if not _NOTE_ATTRIB.search(seg):
+        return "not attributed to Hussain"
+    if not (_QUOTE.search(seg) or _PLAIN_QUOTE.search(seg)):
+        return "no verbatim quote"
+    return ""
+
+
+_BODY_PARTIAL = re.compile(r"\b(?:question|sub-ruling|decision)\s+\d+\s+of\b", re.I)
+_ITEM_SUBJECT = re.compile(r"^\W*(ADD-\d+(?:\.[\w]+)*|RT-\d+)\b")
+
+
+def _ruled_clauses(subject: str) -> str:
+    """The clauses of a head's subject that carry the ruled word. `R-F66b-1..5 RATIFIED; CL-262
+    found, logged and FIXED` names CL-262 in a clause that rules nothing (707, measured)."""
+    return " ; ".join(c for c in re.split(r";", subject) if _NOTE_RULED.search(c))
+
+
+def _note_record(seg: str, head: str, addendum: int, k: int) -> Optional[LedgerRuling]:
+    if note_clause_failed(seg, head):
+        return None
+    subject = _note_subject(head)
+    # `ADD-572 RULED: CL-02 at line ...` rules the sitting ITEM and cites rows as evidence; a row
+    # is ruled by a note only when the row IS the subject (676 and 678, measured)
+    item = _ITEM_SUBJECT.match(subject)
+    ids = [] if item else [f"CL-{m.group(1)}" for m in _CL_ID.finditer(_ruled_clauses(subject))]
+    ids = list(dict.fromkeys(ids))
+    q = _QUOTE.search(seg)
+    quote = re.sub(r"\s+", " ", (q.group(1) if q else _PLAIN_QUOTE.search(seg).group(1))).strip()
+    d = _NOTE_DATE.search(head)
+    rec = LedgerRuling(int(addendum), ids[0] if ids else "", head.strip(), quote,
+                       date=d.group(1) if d else "", source=f"NOTE{k}")
+    body = seg[len(head) + 2:][:300] if head and seg.startswith("*" + head) else seg[:300]
+    rec.partial = bool(_NOTE_PARTIAL.search(head) or _BODY_PARTIAL.search(body))   # type: ignore[attr-defined]
+    rec.ids = ids                                           # type: ignore[attr-defined]
+    rec.item = item.group(1) if item else ""                # type: ignore[attr-defined]
+    return rec
+
+
+def note_ruling_misses(block: str, addendum: int) -> List[dict]:
+    """Every dated note that mentions RULED / RATIFIED / CONFIRMED and Hussain somewhere but is
+    NOT a structured ruling: the clause it fails. An audit line for a session (CL-242's
+    rule: prose is routed by a person, never retired by a reader)."""
+    out = []
+    for seg, head, k in _notes(block):
+        if not (_NOTE_RULED.search(seg) and "Hussain" in seg):
+            continue
+        why = note_clause_failed(seg, head)
+        if why:
+            out.append({"addendum": int(addendum), "note": k, "clause": why, "head": clean_head(head or seg, 120)})
+    return out
+
+
+def clean_head(text: str, n: int) -> str:
+    t = re.sub(r"\s+", " ", re.sub(r"[*`]+", "", text)).strip()
+    return t if len(t) <= n else t[: n - 1] + "…"
 
 
 def ledger_rules(ledger_text: str, row: str, *, addendum: Optional[int] = None,
                  allow_partial: bool = False) -> List[LedgerRuling]:
-    """Every addendum whose RULINGS line rules `row` WHOLE, with a verbatim quote."""
+    """Every addendum whose RULINGS line — or whose structured dated note (CL-313) — rules
+    `row` WHOLE, with a verbatim quote."""
     out = []
     for m in _ADDENDUM.finditer(ledger_text):
         n = int(m.group(1))
@@ -161,34 +307,208 @@ def ledger_rules(ledger_text: str, row: str, *, addendum: Optional[int] = None,
             continue
         block = m.group(0)
         q = verbatim_quote(block)
-        if not q:
-            continue
-        for seg in ruled_segments(block):
-            if names_row(seg, row, ruling_ids=allow_partial) and (allow_partial or not is_partial(seg)):
-                out.append(LedgerRuling(n, row.upper(), seg, q))
-                break
+        hit = None
+        if q:
+            for seg in ruled_segments(block):
+                if names_row(seg, row, ruling_ids=allow_partial) and (allow_partial or not is_partial(seg)):
+                    hit = LedgerRuling(n, row.upper(), seg, q, date=_segment_date(seg))
+                    break
+        if hit is None:
+            for rec in note_rulings(block, n):
+                if row.upper() in rec.ids and (allow_partial or not rec.partial):      # type: ignore[attr-defined]
+                    hit = LedgerRuling(n, row.upper(), rec.segment, rec.quote, date=rec.date, source=rec.source)
+                    break
+        if hit is not None:
+            out.append(hit)
     return out
 
 
+def _segment_date(seg: str) -> str:
+    m = re.search(r"\b(?:ruled|ratified)\s+by\s+Hussain\s+(?:in session\s+)?(\d{4}-\d{2}-\d{2})", seg, re.I)
+    return m.group(1) if m else ""
+
+
 def ruled_rows(ledger_text: str) -> Dict[str, LedgerRuling]:
-    """Row id -> the NEWEST addendum ruling it whole. One pass, for the sitting."""
+    """Row id -> the NEWEST addendum ruling it whole, by a RULINGS line or a structured dated
+    note (CL-313). One pass, for the sitting."""
     out: Dict[str, LedgerRuling] = {}
     for m in _ADDENDUM.finditer(ledger_text):
         n, block = int(m.group(1)), m.group(0)
         segs = ruled_segments(block)
-        if not segs:
-            continue
-        q = verbatim_quote(block)
-        if not q:
-            continue
-        for seg in segs:
-            if is_partial(seg):
+        q = verbatim_quote(block) if segs else None
+        if q:
+            for seg in segs:
+                if is_partial(seg):
+                    continue
+                for cid in _CL_ID.finditer(seg):
+                    rid = f"CL-{cid.group(1)}"
+                    if rid not in out or out[rid].addendum < n:
+                        out[rid] = LedgerRuling(n, rid, seg, q, date=_segment_date(seg))
+        for rec in note_rulings(block, n):
+            if rec.partial:                                                      # type: ignore[attr-defined]
                 continue
-            for cid in _CL_ID.finditer(seg):
-                rid = f"CL-{cid.group(1)}"
+            for rid in rec.ids:                                                  # type: ignore[attr-defined]
                 if rid not in out or out[rid].addendum < n:
-                    out[rid] = LedgerRuling(n, rid, seg, q)
+                    out[rid] = LedgerRuling(n, rid, rec.segment, rec.quote, date=rec.date, source=rec.source)
     return out
+
+
+# ------------------------------------------------------------ (f) where does a ruling LAND (CL-313)
+ANCHOR_ROW, ANCHOR_RULING_ROW, ANCHOR_RULING_CLUSTER, ANCHOR_REGISTER, ANCHOR_ITEM, ANCHOR_UNRESOLVED, ANCHOR_UNANCHORED = (
+    "ROW", "RULING_ID_ROW", "RULING_ID_CLUSTER", "REGISTER", "ITEM", "UNRESOLVED", "UNANCHORED")
+ANCHORS_FROM = 500            #: addenda before this are history, as the sitting reads them (rulings.LEDGER_FROM)
+_R_CL = re.compile(r"\bR-CL-?(\d+)-\d+\b")
+_R_F = re.compile(r"\bR-F(\d+)[a-z]?-\d+\b")
+_R_OTHER = re.compile(r"\bR-[A-Z]{2,}\d*[a-z]?-\d+\b|\bR-\d+\b")
+_REGISTER_ID = re.compile(r"\b([A-Z]\d{2}[a-z]?)\b|(#\d+)\b")
+_ITEM_ID = re.compile(r"\b(ADD-\d+(?:\.[\w]+)*|RT-\d+)\b")
+#: the disposition a session writes, on a dated-note line, in the item form the sitting reads; one
+#: line may anchor several ids (665's six topic notes in one note — the first form, which asked for
+#: the word "note" within 200 characters of EACH id, read only the first of them, 2026-10-19)
+_ANCHOR_LINE = re.compile(r"\bDated (?:note|correction|addition)\b", re.I)
+_ANCHOR_DISPOSED = re.compile(
+    r"\bADD-(\d+)(\.(?:r|note)\d+)?\s+(?:ANCHORED TO|CARRIED BY|BUILT AS|BUILT|ROW)\b"
+    r"[^\n]{0,40}?((?:CL-\d+|[A-Z]\d{2}[a-z]?|#\d+|addendum \d+|[\w./-]+\.(?:md|py|yaml))(?:[^\n]{0,20}?(?:CL-\d+|[A-Z]\d{2}[a-z]?))*)")
+
+
+@dataclass
+class Anchor:
+    id: str                 #: ADD-N, ADD-N.rK (the K-th RULINGS paragraph) or ADD-N.noteK
+    addendum: int
+    source: str             #: RULINGS | NOTEk
+    text: str
+    klass: str
+    targets: List[str] = field(default_factory=list)
+    disposed: str = ""      #: the owner a dated note named, or ""
+
+
+def _cluster_numbers() -> Dict[int, str]:
+    try:
+        fc = _fold_clusters_module()
+    except Exception:
+        return {}
+    out: Dict[int, str] = {}
+    for c in fc.CLUSTERS:
+        m = re.match(r"F(\d+)", c.key)
+        if m:
+            out.setdefault(int(m.group(1)), c.key)
+    return out
+
+
+def classify_anchor(text: str, cluster_numbers: Optional[Dict[int, str]] = None) -> Tuple[str, List[str]]:
+    """(class, targets) for one ruled record's OWNER text — the RULINGS segment, or a note's head."""
+    cn = cluster_numbers if cluster_numbers is not None else _cluster_numbers()
+    rows = [f"CL-{m.group(1)}" for m in _CL_ID.finditer(text)]
+    if rows:
+        return ANCHOR_ROW, sorted(set(rows), key=lambda r: int(r[3:]))
+    rr = [f"CL-{m.group(1)}" for m in _R_CL.finditer(text)]
+    if rr:
+        return ANCHOR_RULING_ROW, sorted(set(rr), key=lambda r: int(r[3:]))
+    fm = [int(x) for x in _R_F.findall(text)]
+    if fm and all(x in cn for x in fm):
+        return ANCHOR_RULING_CLUSTER, sorted({cn[x] for x in fm})
+    items = [m.group(1) for m in _ITEM_ID.finditer(text)]
+    if items:
+        return ANCHOR_ITEM, sorted(set(items))
+    reg = [a or b for a, b in _REGISTER_ID.findall(text)]
+    if reg:
+        return ANCHOR_REGISTER, sorted(set(reg))
+    if fm or _R_OTHER.search(text):
+        return ANCHOR_UNRESOLVED, sorted(set(_R_OTHER.findall(text)) | {f"R-F{x}" for x in fm})
+    return ANCHOR_UNANCHORED, []
+
+
+def anchor_dispositions(ledger_text: str) -> Dict[str, str]:
+    """`ADD-N[.part]` -> the owner a dated note named for it (`ANCHORED TO CL-n`, `ROW L73`,
+    `BUILT (addendum M)`). Per line, so a note under another addendum never disposes of this one
+    unless it NAMES this id."""
+    out: Dict[str, str] = {}
+    for line in ledger_text.split("\n"):
+        if "ADD-" not in line or not _ANCHOR_LINE.search(line):
+            continue
+        for m in _ANCHOR_DISPOSED.finditer(line):
+            out[f"ADD-{m.group(1)}{m.group(2) or ''}"] = m.group(3).strip()
+    return out
+
+
+def anchors(ledger_text: str, *, cluster_numbers: Optional[Dict[int, str]] = None,
+            since: int = ANCHORS_FROM) -> List[Anchor]:
+    """Every ruled record from `since` on, classed by what it names. REPORT-ONLY: nothing here
+    retires a queue item; a blocker clears only through the writer (the act-2 refutation,
+    honoured from the start)."""
+    cn = cluster_numbers if cluster_numbers is not None else _cluster_numbers()
+    disp = anchor_dispositions(ledger_text)
+    out: List[Anchor] = []
+    for m in _ADDENDUM.finditer(ledger_text):
+        n, block = int(m.group(1)), m.group(0)
+        if n < since:
+            continue
+        k = 0
+        for line in block.split("\n"):
+            if not line.startswith("RULINGS"):
+                continue
+            k += 1
+            body = line.split(":", 1)[1] if ":" in line else ""
+            for seg in split_top(body):
+                if _RULED_BY.search(seg) and not _NONE_LEAD.match(seg):
+                    aid = f"ADD-{n}" if k == 1 else f"ADD-{n}.r{k}"
+                    klass, targets = classify_anchor(seg, cn)
+                    out.append(Anchor(aid, n, "RULINGS" if k == 1 else f"RULINGS{k}", seg.strip(), klass, targets,
+                                      disp.get(aid, "")))
+        for rec in note_rulings(block, n):
+            aid = f"ADD-{n}.{rec.source.lower()}"
+            klass, targets = classify_anchor(_note_subject(rec.segment) or rec.segment, cn)
+            out.append(Anchor(aid, n, rec.source, rec.segment, klass, targets, disp.get(aid, "")))
+    return out
+
+
+def unanchored(ledger_text: str, *, cluster_numbers: Optional[Dict[int, str]] = None,
+               since: int = ANCHORS_FROM) -> List[Anchor]:
+    """The rulings on the record that NAME NO OWNER and that no dated note has anchored: a ruled
+    build nobody holds (CL-313). A session routes each — an anchor note, or a row through the door."""
+    return [a for a in anchors(ledger_text, cluster_numbers=cluster_numbers, since=since)
+            if a.klass in (ANCHOR_UNRESOLVED, ANCHOR_UNANCHORED) and not a.disposed]
+
+
+def draft_row(ledger_text: str, addendum: int, *, on: str, by: str, anchor_id: Optional[str] = None,
+              cluster: Optional[str] = None, assign_to: Optional[dict] = None) -> dict:
+    """A door draft (`tools/log_fault.py --draft`) for an unanchored ruling. The door REFUSES it
+    as composed: `where` and `owner_module` are `<<FILL ...>>` placeholders (no resolving path,
+    so WHERE_NO_PATH and OWNER_MODULE fail) and `cluster` must be chosen. A session fills them;
+    the door stays the only writer of a row."""
+    hits = [a for a in unanchored(ledger_text) if a.addendum == int(addendum)
+            and (anchor_id is None or a.id == anchor_id)]
+    if not hits:
+        raise RulingRefused(f"addendum {addendum} has no unanchored ruling"
+                            + (f" with id {anchor_id}" if anchor_id else ""))
+    a = hits[0]
+    block = addendum_block(ledger_text, addendum) or ""
+    quote = verbatim_quote(block) or ""
+    d = {
+        "fault": (f"**[GOVERNANCE]** A ruling RECORDED and OWNED BY NO ROW: ledger addendum {int(addendum)} "
+                  f"rules *{clean_head(a.text, 160)}* and names no fault row, register row or cluster, "
+                  f"so nothing carries its build"),
+        "where": "`<<FILL: the module whose code the ruled build changes>>`",
+        "today": (f"the ruling is on the record (addendum {int(addendum)}) and no row, cluster or session "
+                  f"holds it; the board shows nothing blocked and nothing waiting"),
+        "evidence": (f"read {on} by tools/record_ruling.py --open-row: addendum {int(addendum)}'s ruling "
+                     f"\"{clean_head(a.text, 200)}\" reads {a.klass} to ruling_record.anchors (targets "
+                     f"{a.targets or 'none'}); Hussain, verbatim: \"{clean_head(quote, 160)}\""),
+        "why": ("a ruled build nobody holds is the failure addendum 773 rules against, and it is worse "
+                "than a blocked one: nothing shows it waiting (CL-313)"),
+        "owner": "eng",
+        "needs_ruling": "no",
+        "fault_class": "K09",
+        "class_comment": f"a ruled build with no row (addendum {int(addendum)}), opened from the ruling",
+        "owner_module": "<<FILL: the first backticked path in where>>",
+    }
+    if cluster:
+        d["cluster"] = cluster
+    else:
+        d["cluster"] = "<<FILL: an existing cluster key, or replace with new_cluster>>"
+    if assign_to:
+        d["assign_to"] = dict(assign_to)
+    return d
 
 
 # ----------------------------------------------------------------- (b) the cell
@@ -205,7 +525,10 @@ def find_row(text: str, row: str) -> Tuple[int, str]:
 
 
 def _lead_ok(cell: str) -> bool:
-    return bool(re.match(r"\*\*YES\*\*\s+[—-]\s+\S", cell.strip()))
+    """The cell leads with YES — bold or not, with a clause or bare (CL-45's cell is the one word;
+    the sitting strips the stars before it reads the lead, so the writer accepts what the sitting
+    accepts; found 2026-10-19 by the first live run, which refused CL-45 and CL-51)."""
+    return bool(re.match(r"(?:\*\*)?YES(?:\*\*)?(?=\s|$)", cell.strip()))
 
 
 def _cited(cell: str, n: int) -> bool:
@@ -322,10 +645,19 @@ class Plan:
     shared_index_note: str = ""
     wc_before: str = ""
     skip: frozenset = frozenset()
+    head_cells: Dict[str, str] = field(default_factory=dict)          #: row -> the cell at vault HEAD before
+    on: str = ""                                                      #: the date the note carries
 
     @property
     def changed(self) -> List[str]:
-        return [r for r, (a, b) in self.cells.items() if a != b]
+        """Rows whose cell moves in the WORKING COPY or at HEAD. Found 2026-10-19 (CL-313's
+        build): four live cells carried the note in the working copy only, read UNCHANGED,
+        and the commit was skipped; `wc_only_changed` is the plant."""
+        out = []
+        for r, (a, b) in self.cells.items():
+            if a != b or ("wc_only_changed" not in self.skip and self.head_cells.get(r, b) != b):
+                out.append(r)
+        return out
 
 
 def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, by: str,
@@ -345,13 +677,20 @@ def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, 
     if block is None:
         raise RulingRefused(f"addendum {addendum} is not in the ledger on disk")
     quote = verbatim_quote(block)
-    if not quote:
-        raise RulingRefused(f"addendum {addendum} quotes no ruling verbatim (*\"...\"*)")
+    dated = on
     if "rulings_check" not in _skip:
         for r in rows:
-            if not ledger_rules(ledger_text, r, addendum=addendum, allow_partial=bool(still_open)):
+            hits = ledger_rules(ledger_text, r, addendum=addendum, allow_partial=bool(still_open))
+            if not hits:
+                notes = note_ruling_misses(block, addendum)
                 raise RulingRefused(f"addendum {addendum}'s RULINGS line does not rule {r} "
-                                    f"(segments: {ruled_segments(block) or 'none'})")
+                                    f"(segments: {ruled_segments(block) or 'none'}"
+                                    + (f"; notes not read: {[x['clause'] for x in notes]}" if notes else "") + ")")
+            # the record that rules THIS row supplies the quote and the date: a note's own (CL-313)
+            quote = hits[0].quote or quote
+            dated = hits[0].date or dated
+    if not quote:
+        raise RulingRefused(f"addendum {addendum} quotes no ruling verbatim (*\"...\"*)")
     head, htext = head_text(vault)
     if wc_text is None:
         with open(os.path.join(vault, OPEN_ITEMS_REL), "rb") as fh:
@@ -360,20 +699,22 @@ def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, 
         rep = RS.diagnose(t)
         if rep.verdict != RS.SOUND:
             raise RulingRefused(f"the register at {label} is {rep.verdict}: {rep.cause}")
-    # the note is dated by the RULING (its RULINGS segment), never by the day it is recorded
-    dated = on
-    for seg in ruled_segments(block):
-        m = re.search(r"\b(?:ruled|ratified)\s+by\s+Hussain\s+(?:in session\s+)?(\d{4}-\d{2}-\d{2})", seg, re.I)
-        if m:
-            dated = m.group(1)
-            break
+    # the note is dated by the RULING (its RULINGS segment, or the note's own head), never by the
+    # day it is recorded
+    if "rulings_check" in _skip:
+        for seg in ruled_segments(block):
+            if _segment_date(seg):
+                dated = _segment_date(seg)
+                break
     on = dated
-    p = Plan(addendum=int(addendum), rows=rows, quote=quote, head=head, still_open=still_open)
+    p = Plan(addendum=int(addendum), rows=rows, quote=quote, head=head, still_open=still_open,
+             skip=frozenset(_skip), on=on)
     wl, hl = wc_text.split("\n"), htext.split("\n")
     for r in rows:
         wi, wline = find_row(wc_text, r)
         hi, hline = find_row(htext, r)
         before = row_cells(wline)[NEEDS_COL]
+        p.head_cells[r] = row_cells(hline)[NEEDS_COL]
         if "keep_lead" in _skip:
             after = before if _cited(before, addendum) else before + (
                 f' *Dated note {on} (Hussain, via {by}):* RULED (ledger addendum {int(addendum)}): '
@@ -458,37 +799,43 @@ def write_working_copy(vault: str, p: Plan) -> None:
     replace(tmp, path)
 
 
-def commit(vault: str, p: Plan, *, message: str, author_env: Optional[dict] = None) -> str:
-    """The working copy first, then the HEAD-plus-mine blob through a private index read
-    from HEAD; the ref moves by compare-and-swap, so a moved HEAD refuses."""
+def commit(vault: str, p: Plan, *, message: str, author_env: Optional[dict] = None,
+           session: Optional[str] = None) -> str:
+    """The working copy first, then the HEAD-plus-mine blob THROUGH THE COMMIT ROUTE
+    (`adaptive_apex/governance/safe_commit.py`, `--repo` form, CL-241 / F21): its revert
+    refusal and `Commit-Route: safe_commit` trailer apply to the vault commit too, so the
+    nightly's `HC.governance.commit_route` does not name it (it did, before 2026-10-19: the
+    writer's first form landed a private-index commit with no trailer). The ref moves by
+    compare-and-swap inside the route, so a moved HEAD refuses."""
+    from adaptive_apex.governance import safe_commit as SC
     write_working_copy(vault, p)
     head_now = _git(vault, "rev-parse", "HEAD").decode().strip()
     if head_now != p.head:
         raise RulingRefused(f"vault HEAD moved ({p.head[:8]} -> {head_now[:8]}): re-plan")
-    branch = _git(vault, "symbolic-ref", "-q", "HEAD").decode().strip()
-    mode = _git(vault, "ls-tree", p.head, OPEN_ITEMS_GIT).decode().split()[0]
     old_blob = _git(vault, "rev-parse", f"{p.head}:{OPEN_ITEMS_GIT}").decode().strip()
-    fd, idx = tempfile.mkstemp(prefix="ruling_record_idx_")
-    os.close(fd); os.unlink(idx)
-    env = dict(os.environ, **(author_env or {}))
-    env["GIT_INDEX_FILE"] = idx
+    fd, blob_path = tempfile.mkstemp(prefix="ruling_record_blob_", suffix=".md")
+    os.close(fd)
     try:
-        _git(vault, "read-tree", p.head, env=env)
-        blob = _git(vault, "hash-object", "-w", "--stdin", env=env,
-                    input_bytes=p.head_after.encode("utf-8")).decode().strip()
-        _git(vault, "update-index", "--cacheinfo", f"{mode},{blob},{OPEN_ITEMS_GIT}", env=env)
-        tree = _git(vault, "write-tree", env=env).decode().strip()
-        new = _git(vault, "commit-tree", tree, "-p", p.head, env=env,
-                   input_bytes=message.encode("utf-8")).decode().strip()
-        _git(vault, "update-ref", branch, new, p.head)
+        with open(blob_path, "wb") as fh:
+            fh.write(p.head_after.encode("utf-8"))
+        try:
+            sp = SC.plan(vault, [], blobs={OPEN_ITEMS_GIT: blob_path}, base=p.head,
+                         session=session or "record_ruling", estate=False)
+            if sp.reasons:
+                raise RulingRefused("the commit route refused: " + "; ".join(sp.reasons))
+            new = SC.land(vault, sp, message)
+        except SC.Refused as e:
+            raise RulingRefused(f"the commit route refused: {e}")
     finally:
-        if os.path.exists(idx):
-            os.unlink(idx)
+        if os.path.exists(blob_path):
+            os.unlink(blob_path)
     # the shared index: a stale entry would revert these rows on the next plain commit
     staged = _git(vault, "ls-files", "-s", "--", OPEN_ITEMS_GIT).decode().split()
     p.shared_index_note = ""
     if staged and staged[1] == old_blob:
-        _git(vault, "update-index", "--cacheinfo", f"{mode},{blob},{OPEN_ITEMS_GIT}")
+        err = SC.sync_index(vault, [OPEN_ITEMS_GIT])
+        if err:
+            p.shared_index_note = f"the shared index could not be re-pointed: {err}"
     elif staged:
         p.shared_index_note = ("the shared index holds a STAGED version of the register that is "
                                "neither HEAD nor this commit; a plain commit from it would revert "
@@ -505,17 +852,22 @@ class Assignment:
     note: str = ""
 
 
-def cluster_of(row: str) -> str:
-    """The fold_clusters cluster whose rows hold this id."""
+def _fold_clusters_module():
     import importlib.util
-    here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     import sys
+    here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     fc = sys.modules.get("_fold_clusters_rr")
     if fc is None:
         spec = importlib.util.spec_from_file_location("_fold_clusters_rr", os.path.join(here, "tools", "fold_clusters.py"))
         fc = importlib.util.module_from_spec(spec)
         sys.modules["_fold_clusters_rr"] = fc           # its dataclasses resolve through sys.modules
         spec.loader.exec_module(fc)
+    return fc
+
+
+def cluster_of(row: str) -> str:
+    """The fold_clusters cluster whose rows hold this id."""
+    fc = _fold_clusters_module()
     num = row.upper().replace("CL-", "")
     hits = [c.key for c in fc.CLUSTERS if num in c.rows]
     if len(hits) != 1:
@@ -526,8 +878,19 @@ def cluster_of(row: str) -> str:
 def assign(row: str, *, addendum: int, by: str, on: str, session: Optional[str],
            root=None, cluster: Optional[str] = None) -> Assignment:
     from adaptive_apex.governance import assignments as A
-    cluster = cluster or cluster_of(row)
-    ruled = getattr(A, "ruled", None)
+    if cluster is None:
+        try:
+            cluster = cluster_of(row)
+        except RulingRefused as e:
+            if session:
+                raise
+            # a row in no cluster (CL-105 on 2026-10-19) can be recorded; it is handed to nobody,
+            # and that is said rather than raised after the cell is already written
+            return Assignment("UNASSIGNED", "", note=f"no cluster holds the row ({e}); the nightly flags it")
+    # the `ruled` event (CL-314, addendum 792, built as `record_ruled`): the record that a row was
+    # ruled, which the nightly reads against the assignments — written whether or not a session is
+    # named. The first form looked for a function named `ruled` and never found one (2026-10-19).
+    ruled = getattr(A, "record_ruled", None) or getattr(A, "ruled", None)
     if callable(ruled):
         ruled(cluster, row, addendum=int(addendum), by=by, on=on, root=root)
     if not session:

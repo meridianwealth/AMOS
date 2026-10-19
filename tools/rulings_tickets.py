@@ -121,6 +121,24 @@ def _print_audit() -> None:
           f"only: note the answer in the ruling cell, or raise it on a RULINGS line:")
     for x in closed:
         print(f"  {x['id']} [{x['status'][:50]}]: {x['sentence'][:160]}")
+    _print_ruled_builds()
+
+
+def _print_ruled_builds() -> None:
+    """CL-313: rulings GIVEN that name no owner. Not a decision owed, so never in the sitting; a
+    resuming session anchors each by a dated note in the item form, or opens its row through the
+    door with `tools/record_ruling.py --addendum N --open-row DRAFT.json`."""
+    try:
+        rows = RL.ruled_build_audit(ROOT)
+    except Exception as exc:                       # an unreadable record is said, never silent
+        print(f"\nRULED, OWNED BY NO ROW: the ledger could not be read ({exc})")
+        return
+    print(f"\nRULED, OWNED BY NO ROW ({len(rows)}) — a ruling given that no row, cluster, register row or "
+          f"item carries: anchor it (*Dated note <date> (<who>) — ADD-N ANCHORED TO CL-n / ROW Lnn / "
+          f"BUILT (addendum M)*) or open its row through the door:")
+    for x in rows:
+        tgt = f" [{', '.join(x['targets'])}]" if x["targets"] else ""
+        print(f"  {x['id']} {x['kind']}{tgt}: {x['sentence'][:160]}")
 
 
 if __name__ == "__main__":

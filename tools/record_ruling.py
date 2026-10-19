@@ -22,11 +22,24 @@ After the write it re-reads the real sitting. A row still queued exits 3 and is
 not assigned. The board (`tools/fold_clusters.py --status`) then shows the row
 gone, with the owning session beside its cluster.
 
+CL-313 (2026-10-19). A ruling may also be recorded by a DATED NOTE under an older
+addendum (the 2026-10-09..14 sittings under 665): `--addendum 665 --rows CL-167`
+reads the note in its structured shape and dates the cell by the NOTE. And a
+ruling that names no row at all is listed by
+
+    py -3.14 tools/record_ruling.py --anchors                   # RULED, OWNED BY NO ROW
+    py -3.14 tools/record_ruling.py --addendum 717 --open-row draft.json [--cluster KEY]
+
+which composes the door's draft for a new fault row; the door REFUSES it until a
+session fills `where` / `owner_module` and the cluster (`tools/log_fault.py
+--draft draft.json`). The door stays the only writer of a row.
+
 The library, its steps and their provenance: `adaptive_apex/governance/ruling_record.py`.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 
@@ -36,29 +49,69 @@ sys.path.insert(0, REPO)
 from adaptive_apex.governance import ruling_record as RR  # noqa: E402
 
 
+def _ledger(repo: str) -> str:
+    with open(os.path.join(repo, "MILESTONE_LEDGER.md"), encoding="utf-8") as fh:
+        return fh.read()
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--addendum", type=int, required=True)
-    ap.add_argument("--rows", required=True, help="comma-separated fault ids, e.g. CL-279,CL-284")
-    g = ap.add_mutually_exclusive_group(required=True)
+    ap.add_argument("--addendum", type=int)
+    ap.add_argument("--rows", help="comma-separated fault ids, e.g. CL-279,CL-284")
+    g = ap.add_mutually_exclusive_group()
     g.add_argument("--assign", metavar="SESSION")
     g.add_argument("--unassigned", action="store_true")
-    ap.add_argument("--by", required=True, help="who records it (the assistant session)")
-    ap.add_argument("--on", required=True, help="the ruling's date, YYYY-MM-DD (never read from a clock)")
+    ap.add_argument("--by", help="who records it (the assistant session)")
+    ap.add_argument("--on", help="the ruling's date, YYYY-MM-DD (never read from a clock)")
     ap.add_argument("--still-open", default="")
     ap.add_argument("--vault", default=os.environ.get("AMOS_VAULT") or os.path.expanduser("~/Documents/AMOS-vault"))
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--anchors", action="store_true", help="list every ruling that names no owner (CL-313)")
+    ap.add_argument("--open-row", metavar="DRAFT.json", help="compose the door's draft for an unanchored ruling")
+    ap.add_argument("--anchor-id", help="with --open-row: which of the addendum's rulings (ADD-N, ADD-N.r2, ADD-N.note3)")
+    ap.add_argument("--cluster", help="with --open-row: the cluster key to join (else the draft asks for one)")
     a = ap.parse_args(argv)
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+    if a.anchors:
+        rows = RR.unanchored(_ledger(a.repo))
+        print(f"RULED, OWNED BY NO ROW ({len(rows)}):")
+        for x in rows:
+            tgt = f" [{', '.join(x.targets)}]" if x.targets else ""
+            print(f"  {x.id:16s} {x.klass}{tgt}: {RR.clean_head(x.text, 150)}")
+        return 0
+    if a.open_row:
+        if not (a.addendum and a.by and a.on):
+            ap.error("--open-row needs --addendum, --by and --on")
+        try:
+            d = RR.draft_row(_ledger(a.repo), a.addendum, on=a.on, by=a.by, anchor_id=a.anchor_id, cluster=a.cluster,
+                             assign_to={"session": a.assign, "handed_by": a.by} if a.assign else None)
+        except RR.RulingRefused as e:
+            print(f"REFUSED: {e}")
+            return 2
+        # through the census's own writer (CL-275): a draft is a fixture for the door, never a record
+        from adaptive_apex.governance import gate_report
+        gate_report.write_record(json.dumps(d, indent=1, ensure_ascii=False), a.open_row)
+        fills = [k for k, v in d.items() if isinstance(v, str) and "<<FILL" in v]
+        print(f"draft written to {a.open_row}; fill {fills} then run tools/log_fault.py --draft {a.open_row}"
+              " (the door refuses it as it stands)")
+        return 0
+    if not (a.addendum and a.rows and a.by and a.on) or not (a.assign or a.unassigned):
+        ap.error("--addendum, --rows, --by, --on and one of --assign / --unassigned")
     rows = [r.strip() for r in a.rows.split(",") if r.strip()]
     try:
         p = RR.plan(a.repo, a.vault, a.addendum, rows, on=a.on, by=a.by, still_open=a.still_open)
     except RR.RulingRefused as e:
         print(f"REFUSED: {e}")
         return 2
-    print(f"addendum {p.addendum}: \"{p.quote[:120]}\"")
+    print(f"addendum {p.addendum}: \"{p.quote[:120]}\" (dated {p.on})")
     for r, (before, after) in p.cells.items():
-        print(f"  {r}: {'UNCHANGED (already carries it)' if before == after else 'WILL WRITE'}")
+        head_lags = before == after and p.head_cells.get(r, after) != after
+        print(f"  {r}: " + ("UNCHANGED (already carries it)" if before == after and not head_lags
+                          else "HEAD LAGS the working copy: the commit lands it" if head_lags else "WILL WRITE"))
         if before != after:
             print(f"    after: {after[-260:]}")
     if not a.write:
@@ -67,9 +120,9 @@ def main(argv=None) -> int:
     msg = (f"Register: {', '.join(p.rows)} recorded as RULED from ledger addendum {p.addendum} "
            f"(tools/record_ruling.py, by {a.by}) - the Needs-a-ruling cell written from the "
            f"addendum in the sitting's convention, lead preserved. HEAD-plus-mine blob through "
-           f"a private index; only those cells changed.\n")
+           f"the commit route; only those cells changed.\n")
     try:
-        sha = RR.commit(a.vault, p, message=msg) if p.changed else p.head
+        sha = RR.commit(a.vault, p, message=msg, session=a.by) if p.changed else p.head
     except RR.RulingRefused as e:
         print(f"REFUSED at the write: {e}")
         return 2

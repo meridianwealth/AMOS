@@ -155,6 +155,12 @@ _PROVISIONAL_WORD = re.compile(r"self-resolved|\bprovisional\b|until his confirm
 _STILL_OPEN = re.compile(r"(?:\b(?:rulings?|still|remains?)|\([a-z]\)\s*[–-]\s*\([a-z]\))\s+(?:\S+\s+){0,2}?open\b|\bowed\b", re.I)
 
 
+#: a quotation inside a disposition is HIS words, not the cell's claim about them (CL-313, 2026-10-19:
+#: addendum 718's verbatim "okay so provisional rulings ... im happy to write it off" made a RULED cell
+#: read PROVISIONAL, and the writer refused to record the ruling that settles provisionals' route)
+_QUOTED = re.compile(r'"[^"\n]{0,600}"|“[^”\n]{0,600}”')
+
+
 def ruling_cell(cell: str) -> Tuple[str, str]:
     """(class, the clause that decided it) for one `Needs a ruling` cell — see the block above."""
     live = re.sub(r"[*`_]+", "", _STRUCK.sub(" ", cell or "")).strip()
@@ -163,10 +169,11 @@ def ruling_cell(cell: str) -> Tuple[str, str]:
     lead = re.sub(r"^\W+", "", head).strip()
     if re.match(r"yes\b", lead, re.I):
         for seg in reversed(dispositions):                  # the NEWEST disposition that speaks governs
-            if _PROVISIONAL_WORD.search(seg):
+            own = _QUOTED.sub('"…"', seg)                   # classed on the cell's OWN words, never his
+            if _PROVISIONAL_WORD.search(own):
                 return PROVISIONAL, clean(seg, 200)
-            if _RULED_WORD.search(seg):
-                return (OWED if _STILL_OPEN.search(seg) else RULED), clean(seg, 200)
+            if _RULED_WORD.search(own):
+                return (OWED if _STILL_OPEN.search(own) else RULED), clean(seg, 200)
         return OWED, clean(lead, 200)
     if re.match(r"no\b", lead, re.I):
         for clause in re.split(r"[;.]", head):
@@ -227,9 +234,31 @@ def ledger_contradictions(repo: str, vault: Optional[str] = None) -> List[dict]:
     for r in routing(vault):
         if r["open"] and r["class"] != RULED and r["id"] in ruled:
             lr = ruled[r["id"]]
+            # the two owners AGREE when the cell's own newest disposition cites this addendum and
+            # says part is still open (the writer's `--still-open` form, 767's option (D) on
+            # CL-45 / CL-51): a step ruled and acknowledged is not a contradiction (2026-10-19)
+            if re.search(rf"\baddendum\s+{int(lr.addendum)}\b", r["clause"]):
+                continue
             out.append({"id": r["id"], "cell": r["class"], "addendum": lr.addendum,
                         "segment": clean(lr.segment, 160), "quote": clean(lr.quote, 80)})
     return out
+
+
+def ruled_build_audit(repo: str) -> List[dict]:
+    """CL-313: every ruling on the record (addenda 500 on) that NAMES NO OWNER — no fault row, no
+    ruling id of a row or cluster, no register row, no sitting item — and that no dated note has
+    anchored (`ADD-N ANCHORED TO CL-n` / `ROW L73` / `BUILT (addendum M)`). A ruled build nobody
+    holds: it blocks nothing on the board and waits with no session, which is worse than a
+    blocked row (addendum 773). REPORT-ONLY, for a SESSION to route: an anchor note, or a row
+    through the door (`tools/record_ruling.py --open-row`). Never an item in `queue` — a ruling
+    GIVEN is not a decision owed."""
+    from adaptive_apex.governance.ruling_record import unanchored
+    path = os.path.join(repo, "MILESTONE_LEDGER.md")
+    if not os.path.exists(path):
+        return []
+    text = open(path, encoding="utf-8", errors="replace").read()
+    return [{"id": a.id, "addendum": a.addendum, "kind": a.klass, "targets": list(a.targets),
+             "sentence": clean(a.text, 200)} for a in unanchored(text)]
 
 
 def _ledger_addenda(repo: Optional[str]) -> Optional[set]:

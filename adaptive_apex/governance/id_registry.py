@@ -945,6 +945,24 @@ CL_DISPOSITION: dict = {
     # no register row is owed (addendum 747,
     # research/R-CL231-series-scope.md).
     "231": FOLDED_DONE,
+    # F35 a fourth time (2026-10-19, prod-07): the ledger's ruling and the
+    # register's cell have ONE writer between them (CL-307, prod-f7's build of
+    # addendum 782, closed here): the writer now commits a cell HEAD lacks even
+    # when the working copy carries it, lands the vault commit through the
+    # commit route, and reads a ruling recorded as a dated NOTE in one
+    # structured shape; its first live run recorded the lagging cells. Same
+    # done sitting, so no register row is owed
+    # (research/R-CL313-ruling-anchor.md).
+    "307": FOLDED_DONE,
+    # F35, the same act — a ruling that names NO owner (a dated note under an
+    # older addendum, or a RULINGS line naming a build and no row) is ANCHORED
+    # by `ruling_record.anchors` to its row, ruling id, cluster, register row
+    # or item, and the rest listed as RULED, OWNED BY NO ROW on the board and
+    # the tickets tool until a dated note in the item form anchors each; the
+    # door's draft for a new row is composed by the writer and refused until a
+    # session fills the owner (CL-313). Same done sitting, so no register row
+    # is owed (research/R-CL313-ruling-anchor.md).
+    "313": FOLDED_DONE,
     # F36 — the ledger stager names text that travels INSIDE an existing
     # addendum (a peer's dated note or struck correction), per block, beside
     # the new headings it already named (CL-133). Attaches to L10, the row

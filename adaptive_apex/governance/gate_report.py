@@ -1100,6 +1100,15 @@ NON_RECORD_SITES = {
             "byte-identical proof; it names the artifacts folder only inside a register "
             "cell's prose and writes no record there",
     },
+    # prod-07's F35 fourth fold register apply script (2026-10-19, addendum
+    # 795). Read before declaring: one writer, the vault register.
+    'tools/fold_pending/F35_apply_fold_307_313.py': {
+        'with open(tmp, "wb") as fh:':
+            "the F35 vault apply script's one writer: a temp file beside the vault register "
+            "05-build/open-items.md under ~/Documents/AMOS-vault, landed by durable_replace only "
+            "after the two-rows-only proof and a SOUND shape read; it writes no record under "
+            "artifacts/",
+    },
     'adaptive_apex/data_vendors/aux_feeds.py': {
         'with open(tmp, "w", encoding="utf-8", newline="") as fh:':
             "the aux producers' one writer (_durable_write): a temp file beside its target "

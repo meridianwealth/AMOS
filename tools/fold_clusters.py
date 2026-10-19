@@ -1167,7 +1167,7 @@ CLUSTERS = (
     Cluster(
         key="F91-SESSION-ACCOUNTABILITY",
         mechanism="`adaptive_apex/governance/assignments.py` (to be built) - cluster OWNERSHIP and its hand-off: nothing records which session owns a cluster, verifies the hand-off's DONE conditions mechanically, or notices a row logged into a finished cluster with no owner",
-        rows=("305", "314", "315"),
+        rows=("305", "314", "315", "325"),
         files=("adaptive_apex/governance/assignments.py", "adaptive_apex/governance/handoff_check.py", "tools/handoff_check.py", "tools/log_fault.py", "adaptive_apex/health/assignment_health.py"),
         tier=1,
         note="Addendum 773, Hussain's ruling: a build handed to a session is FINISHED by that session, and a ruled row goes back to it in the same turn. Built by prod-18, handed by amos-assistant on 2026-10-17. The verifier is session-closable; the nightly re-verifies and reopens (addendum 665 ruling 2's shape). DECLINED PROPOSALS at intake — F27-FAULT-INTAKE: F27's mechanism is the door's own refusals and id issuance for a row's CONTENT; this is cluster OWNERSHIP and the hand-off's DONE, which the door will consult (inherit or refuse) but does not own, and whose verifier and nightly question sit outside the door.",
@@ -1920,6 +1920,25 @@ def main(argv=None) -> int:
                 print(f"  {x['id']:8s} cell {x['cell']:10s} addendum {x['addendum']}: "
                       f"{x['segment'][:90]}")
             if not con:
+                print("  none")
+        print()
+        # CL-313, REPORT-ONLY: a ruling GIVEN that names no fault row, ruling id,
+        # register row or sitting item, and that no dated note has anchored. It
+        # blocks nothing above and waits with no session — worse than a blocked
+        # row (addendum 773). Anchor it by a dated note in the item form, or open
+        # its row: `tools/record_ruling.py --addendum N --open-row DRAFT.json`.
+        print("RULED, OWNED BY NO ROW — anchor each (a dated note: ADD-N ANCHORED TO "
+              "CL-n / ROW Lnn / BUILT (addendum M)) or open its row through the door:")
+        try:
+            ruled_builds = RL.ruled_build_audit(str(REPO)) if qids is not None else None
+        except Exception as exc:                       # pragma: no cover
+            ruled_builds = None
+            print(f"  unreadable ({exc}) — not answered here")
+        if ruled_builds is not None:
+            for x in ruled_builds:
+                tgt = f" [{', '.join(x['targets'])}]" if x["targets"] else ""
+                print(f"  {x['id']:16s} {x['kind']}{tgt}: {x['sentence'][:80]}")
+            if not ruled_builds:
                 print("  none")
         print()
         # CL-307: a ruled row is handed to a session (`tools/record_ruling.py`);
