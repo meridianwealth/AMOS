@@ -719,3 +719,37 @@ def test_q10c_the_close_only_builder_addendum_skips_a_mention():
     rec = {"sections": {"landed": "addendum 785 and addendum 805"}}
     got = HC.builder_addendum(_Q10_OWN + _Q10_MENTION, KEY, rec)
     assert got is not None and got[0] == 785, got
+
+
+
+# ---- pre-registration addendum 12 (sha1 380ab619): CL-340, plant Q11 --------
+def _q11(tmp_path, body_b):
+    import subprocess as sp
+    repo = tmp_path / "repo"
+    (repo / "tests").mkdir(parents=True)
+    (repo / "pkg.py").write_text("X = 1\n", encoding="utf-8")
+    (repo / "tests" / "test_q.py").write_text(
+        "def test_a():\n    assert True\n\n\ndef test_b():\n" + body_b
+        + "\n\ndef test_c():\n    assert True\n", encoding="utf-8")
+    for cmd in (["init", "-q"], ["add", "-A"],
+                ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x"]):
+        sp.run(["git", *cmd], cwd=repo, check=True)
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path / "led")
+    v = HC.verify(KEY, state=AS.load(tmp_path / "led"),
+                  clusters={KEY: SimpleNamespace(key=KEY, rows=("901",), files=("pkg.py",))},
+                  open_rows=set(), ledger="", handoff_rows=[], known_cl=lambda i: True,
+                  is_commit_f=lambda t: False, is_ancestor_f=lambda t: True,
+                  select_f=lambda f, extra=(): ["tests/test_q.py"], repo=repo,
+                  open_rows_f=lambda: {})
+    return v["checks"]["T"]
+
+
+def test_q11_a_run_that_dies_mid_test_says_so_and_names_the_test(tmp_path):
+    ok, why = _q11(tmp_path, "    import os\n    os._exit(3)\n")
+    assert not ok and "RUN DIED" in why and "exited 3" in why, why
+    assert "tests/test_q.py::test_b" in why, why
+
+
+def test_q11_twin_an_ordinary_failure_is_named_and_is_not_a_death(tmp_path):
+    ok, why = _q11(tmp_path, "    assert False\n")
+    assert not ok and "tests/test_q.py::test_b" in why and "RUN DIED" not in why, why

@@ -174,20 +174,49 @@ def run_pytest(tests: Sequence[str], repo: Path = REPO,
     """(passed, the summary line, the FAILED/ERROR node ids). `rename` maps a
     HEAD-copy path back to the file it stands for, so a node id names the real
     test."""
-    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider",
+    # CL-340: -v prints each test's id BEFORE it runs, so a run that dies names
+    # the test it died in; -rfE's summary lines are unchanged
+    r = subprocess.run([sys.executable, "-m", "pytest", "-v", "-rfE", "-p", "no:cacheprovider",
                         *tests], cwd=str(repo), capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
+
+    def real(nid: str) -> str:
+        for tmp, to in (rename or {}).items():
+            nid = nid.replace(tmp, to)
+        return nid
+
     lines = r.stdout.strip().splitlines()
-    tail = (lines or [""])[-1]
+    tail = (lines or [""])[-1].strip().strip("=").strip()
     failed = []
     for line in lines:
         m = re.match(r"^(FAILED|ERROR) (\S+)", line)
         if m:
-            nid = m.group(2)
-            for tmp, real in (rename or {}).items():
-                nid = nid.replace(tmp, real)
-            failed.append(nid)
+            failed.append(real(m.group(2)))
+    if r.returncode != 0 and not failed and not _SUMMARY.search(tail):
+        tail = _run_died(r.returncode, lines, r.stderr, real)
     return r.returncode == 0, tail, failed
+
+
+#: a pytest summary line: what a run that ENDED prints last
+_SUMMARY = re.compile(r"\b\d+ (?:passed|failed|errors?|skipped|deselected|xfailed|xpassed|"
+                      r"warnings?)\b|no tests ran|Interrupted")
+_TEST_LINE = re.compile(r"^(\S+::\S+)(?:\s+(PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS)\b)?")
+
+
+def _run_died(code: int, lines: List[str], stderr: str, real) -> str:
+    """CL-340 (addendum 12): a run that exited non-zero with no summary and no
+    named failure DIED; say how, from what the process left: the exit code,
+    the last test it started (or finished), and stderr's last lines."""
+    where = "no test had started"
+    for line in reversed(lines):
+        m = _TEST_LINE.match(line.strip())
+        if m:
+            where = (f"last test finished {real(m.group(1))} ({m.group(2)})" if m.group(2)
+                     else f"last test started {real(m.group(1))} (no outcome printed)")
+            break
+    err = [x for x in (stderr or "").strip().splitlines() if x.strip()]
+    said = ("stderr: " + " | ".join(x.strip() for x in err[-3:])) if err else "stderr empty"
+    return f"RUN DIED: pytest exited {code} with no summary; {where}; {said}"
 
 
 #: The fault log in the vault: the door's own `VAULT_LOG_REL`, spelled here
