@@ -87326,8 +87326,8 @@ FILES: `adaptive_apex/series/fx_day.py`, `adaptive_apex/series/fx_candle.py`, `a
 **The ratchet, measured.** `UNFOLDED_CL_BASELINE` is 44: it was 45 at 6eb6343, which already counted CL-328 (logged by this fold) and CL-329..CL-332 (peers' uncommitted door rows, named by prod-49); minus 1 for CL-298. Measured with `build_index()` and the test's own filter against the live vault, on the blob committed, in a throwaway worktree of 6eb6343 (the planted-fault test's equality held at 44).
 
 **LEFTOVERS:**
-- ~~the stoch_rsi, divergence and lead_lag candidates carry no R1 basis in any owner (747 rows, 4 passes) — `FAULT CL-328, logged OPEN through the door by this fold (cluster F92-CANDIDATE-BASIS-UNSTATED, owned by prod-7a, research first)`~~ *(struck for form, re-tagged in the dated note below)*
-- ~~gating on the recorded form — `RULING — a later ruling on CL-39 sub-ruling 1's shadow evidence (addendum 799), never this build`~~ *(struck for form, re-tagged in the dated note below)*
+- ~~the stoch_rsi, divergence and lead_lag candidates carry no R1 basis in any owner (747 rows, 4 passes) — `FAULT CL-328, logged OPEN through the door by this fold (cluster F92-CANDIDATE-BASIS-UNSTATED, owned by prod-7a, research first)`~~ *(struck for form, re-tagged in the dated note below)* — `CL-328`
+- ~~gating on the recorded form — `RULING — a later ruling on CL-39 sub-ruling 1's shadow evidence (addendum 799), never this build`~~ *(struck for form, re-tagged in the dated note below)* — `RULING CL-298`
 - the form records the seasonality E9 as written, including its miscite of the window — `LIMIT — CL-299 (F89) owns the miscite`
 - the loops run this only after a release is built and adopted — `LIMIT — CL-244 release model`
 
