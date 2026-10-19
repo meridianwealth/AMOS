@@ -28,6 +28,18 @@ FOUR CONDITIONS, each named with the session it belongs to
                  writes `reopened` (the checker-reopens shape of addendum 665,
                  ruling 2). That act is the RULED behaviour, so it happens even
                  while this question is in shadow; only the alarm is shadowed.
+  RULED_UNHELD   (CL-314, ruled by Hussain, addendum 792) a row the assistant
+                 recorded as RULED (`ruled` on the assignments ledger) that is:
+                 - still unsettled: a CL id among the live open rows, or any
+                   non-CL id, which no record settles;
+                 - held by no assignment that covers it, where covers means on
+                   its cluster or with the row among its rows, and held means
+                   OPEN now or CLOSED on or after the ruling day;
+                 - ruled at least RULED_UNHELD_DAYS before `run_on`.
+                 Addendum 773 §5: a ruled row is handed back in the same turn
+                 as the ruling, and never parked. The session field reads
+                 UNASSIGNED. A row held and closed with the row still open is
+                 ORPHAN's to name, not this condition's.
 
 N = 3 run days (R-F91-1, PROVISIONAL), derived from data: git log since
 2026-10-01 has 156 gaps between consecutive commits naming the same cluster,
@@ -65,8 +77,13 @@ QUESTION = "HC.governance.assignments"
 COMPONENT = (50, "Harness itself")
 CHECKER = "ARCHITECTURE"
 STALL_DAYS = 3            # R-F91-1, derived (see the docstring)
+#: CL-314 (addendum 792). Chosen a priori: R-F91-1's unit, and the smallest
+#: unit the nightly resolves. This is prod-18's proposal, which Hussain
+#: accepted as stated. A ruling and a hand-out on the same date read silent.
+RULED_UNHELD_DAYS = 1
 RECORD = os.path.join("data", "health", "assignments_health.json")
-KINDS = ("STALL", "ORPHAN", "RELEASED_OPEN", "REOPENED")
+KINDS = ("STALL", "ORPHAN", "RELEASED_OPEN", "REOPENED", "RULED_UNHELD")
+UNASSIGNED = "UNASSIGNED"
 REPO = Path(__file__).resolve().parents[2]
 
 
@@ -104,7 +121,8 @@ def assess(run_on: str, *, state: Dict[str, List[AS.Assignment]],
            verify_f: Callable[[str], dict],
            progress_f: Callable[[str, Sequence[str], str, str], List[str]],
            claims: Sequence[dict], ruling_rows: set = frozenset(),
-           reopen_f: Optional[Callable[[str, dict], None]] = None) -> dict:
+           reopen_f: Optional[Callable[[str, dict], None]] = None,
+           ruled: Optional[Dict[str, dict]] = None) -> dict:
     """Pure over its inputs (except `reopen_f`, the ruled act). Returns
     {findings, half_finished, waiting_on_ruling, checked}."""
     findings: List[dict] = []
@@ -150,9 +168,37 @@ def assess(run_on: str, *, state: Dict[str, List[AS.Assignment]],
                              "detail": f"{a.session} released its claim on {cluster} on "
                                        f"{rel[-1].get('on')} with row(s) "
                                        f"{['CL-' + r for r in open_now]} still open"})
+    findings += ruled_unheld(run_on, state=state, ruled=ruled or {}, open_rows=open_rows)
     half = sorted({f["cluster"] for f in findings if f["kind"] in ("STALL", "RELEASED_OPEN")})
     return {"findings": findings, "half_finished": half, "waiting_on_ruling": waiting,
             "checked": sorted(state)}
+
+
+def ruled_unheld(run_on: str, *, state: Dict[str, List[AS.Assignment]],
+                 ruled: Dict[str, dict], open_rows: set) -> List[dict]:
+    """CL-314: each ruled, unsettled row that no covering assignment held, at
+    least RULED_UNHELD_DAYS after its ruling (see the docstring)."""
+    out = []
+    for row, e in sorted(ruled.items()):
+        on, cluster = str(e.get("on", "")), str(e.get("cluster", ""))
+        if not on or on > run_on or _days(on, run_on) < RULED_UNHELD_DAYS:
+            continue
+        is_cl = str(e.get("row", "")).strip().startswith("CL-") or row.isdigit()
+        if is_cl and row not in open_rows:
+            continue                                       # settled
+        held = False
+        for c, hist in state.items():
+            for a in hist:
+                covers = c == cluster or row in {AS._norm(r) for r in a.all_rows}
+                if covers and (a.state == "OPEN" or (a.closed_on or "") >= on):
+                    held = True
+        if not held:
+            out.append({"kind": "RULED_UNHELD", "cluster": cluster or row, "session": UNASSIGNED,
+                        "detail": f"{e.get('row')} was RULED in addendum {e.get('addendum')} on "
+                                  f"{on} (recorded by {e.get('by')}) and no session holds it "
+                                  f"after {_days(on, run_on)} day(s): hand it "
+                                  f"(tools/assignments.py hand {cluster or '<cluster>'})"})
+    return out
 
 
 def receipts_from(run_on: str, result: dict, shadow: bool) -> List[CheckReceipt]:
@@ -212,11 +258,14 @@ def assignments_receipts(run_on: str, repo: str = ".", shadow: bool = True,
     try:
         from adaptive_apex.governance import handoff_check as HC
         state = AS.load()
-        if not state:
+        ruled = AS.load_ruled()
+        if not state and not ruled:
             return receipts_from(run_on, {"findings": [], "checked": [],
                                           "waiting_on_ruling": [], "half_finished": []}, shadow)
         clusters = HC.cluster_table()
-        live = HC.live_open_rows()
+        # its own name: this once rebound the `live` PARAMETER, so an estate
+        # copy reopened assignments and wrote the record (fixed with CL-314)
+        open_now = HC.live_open_rows()
         try:
             ruling = {str(q).replace("CL-", "") for q in HC._tools_module("fold_clusters").ruling_queue_ids()}
         except Exception:
@@ -225,12 +274,12 @@ def assignments_receipts(run_on: str, repo: str = ".", shadow: bool = True,
         def reopen(cluster, v):
             AS.reopen(cluster, by=f"nightly {QUESTION}", on=run_on, verdict=v)
 
-        result = assess(run_on, state=state, clusters=clusters, open_rows=live,
+        result = assess(run_on, state=state, clusters=clusters, open_rows=open_now,
                         verify_f=lambda c: HC.verify(c, state=state, clusters=clusters,
-                                                     open_rows=live, run_tests=run_tests),
+                                                     open_rows=open_now, run_tests=run_tests),
                         progress_f=lambda c, rows, s, u: git_progress_days(c, rows, s, u, root),
                         claims=claims_rows(root), ruling_rows=ruling,
-                        reopen_f=reopen if live else None)
+                        reopen_f=reopen if live else None, ruled=ruled)
         board = AS.scoreboard(AS.load(), result["half_finished"])
         if live:
             write_record(result, run_on, shadow, board, root)

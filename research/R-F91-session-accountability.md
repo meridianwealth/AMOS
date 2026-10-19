@@ -134,6 +134,35 @@ under addendum 718 as IN FORCE, AWAITING PRESENTATION:
     fails. Found by prod-07 on F10's close; plant Q2, on a real git repository
     and a real pytest run.
 
+- **CL-314, RULED by Hussain (addendum 792):** "okay fix accepted. apply and
+  have the engineer break test it once done." Built 2026-10-19 under
+  pre-registration addendum 2 (SHA-1 5ee559d8, written before its code).
+  - The `ruled` event is written by `assignments.record_ruled`, through
+    `tools/assignments.py ruled`, which is the assistant's act.
+  - The fold field is `fold_ruled` / `load_ruled`.
+  - The nightly condition is RULED_UNHELD in `assignment_health.ruled_unheld`,
+    after `RULED_UNHELD_DAYS = 1`. That bound is prod-18's proposal, accepted
+    as stated.
+  - Plants U1 to U7 and L1 pass, with twins. Mutant U is caught by U1 and U5.
+  - The break-test ran on a COPY of the live assignments ledger. Its readings:
+    - with a planted ruling of CL-314 on F91, F91 OPEN: silent;
+    - the same copy with F91 closed before the ruling: RULED_UNHELD on F91.
+
+    The live ledger's hash was unchanged before and after.
+  - HELD is coverage while open, or a close on or after the ruling day. A row
+    held and closed while still open is ORPHAN's, so it is never named twice.
+- **A defect found while building CL-314, fixed in its diff:**
+  `assignments_receipts` rebound its own `live` parameter to the open-row set.
+  So an estate copy (`live=False`) with any open row still reopened assignments
+  and wrote the record. Plant L1 with its twin. Logged FIXED through the door.
+- **A regression of this build's own, found by the CL-314 test run:**
+  b282d31's `open_fault_rows` imported the fault door to read the log's path.
+  That turned `tests/test_fault_intake.py::test_nothing_unattended_can_call_the_door`
+  (HC-39d) red from that commit on, which was confirmed red at 97c67b5 with
+  the same reason. The verifier now spells the path itself as
+  `FAULT_LOG_REL`, and a test pins it equal to the door's `VAULT_LOG_REL`.
+  Logged FIXED through the door.
+
 ## §6 Known gaps
 
 - Forward-only: the ledger starts with the backfill (F10 to prod-07, F91 to
@@ -144,6 +173,16 @@ under addendum 718 as IN FORCE, AWAITING PRESENTATION:
   gap).
 - The nightly runs each closed cluster's selected tests, so its cost grows
   with the closed set.
+- CL-314's gaps:
+  - Only rulings recorded with `tools/assignments.py ruled` are seen. A ruling
+    nobody records stays invisible, which is the routing rule's job (addendum
+    718).
+  - `tools/record_ruling.py` (F35's) does not emit the event yet.
+  - The P1 pages only once the detector gate adopts HC.governance.assignments.
+    Until then the condition reads SKIPPED ("would read AMBER") and shows on
+    the digest line marked shadow.
+  - A non-CL ruled id (an R-id) has no record that settles it, so it stays
+    unsettled until an assignment holds it.
 
 ## LEFTOVERS
 

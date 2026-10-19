@@ -23,6 +23,15 @@ THE PLANTS (each with a twin that must read the other way)
   P9  no hand-off record                  FAIL naming H                  | recorded: H holds
 MUTANTS: one per check (R B T A L H), each forcing that check to pass. Every
 mutant must be caught by some plant.
+
+    py -3.14 scripts/mc_f91_session_accountability.py --cl314 [--out DIR]
+
+CL-314 LEG (pre-registration addendum 2, sha1 5ee559d8; ruled by Hussain in
+addendum 792): plants U1-U5 with their twins, the mutant U (RULED_UNHELD
+removed), and the break-test on a COPY of the live assignments ledger with one
+planted `ruled` event. The copy reads silent while F91 is OPEN and
+RULED_UNHELD once F91's assignment is closed before the ruling. The live
+ledger is read and never written.
 """
 from __future__ import annotations
 
@@ -216,12 +225,106 @@ def real_record(root=None) -> dict:
     return out
 
 
+def plants_cl314() -> dict:
+    out = {}
+
+    def rec(name, expect, got):
+        out[name] = {"expect": expect, "got": got, "ok": expect == got}
+
+    def kinds(root, run_on, open_rows=("901",)):
+        return [f["kind"] for f in AH.assess(
+            run_on, state=AS.load(root),
+            clusters={KEY: SimpleNamespace(key=KEY, rows=("901",), files=FILES)},
+            open_rows=set(open_rows), verify_f=lambda c: {"passed": True},
+            progress_f=lambda *a: ["2026-11-01"], claims=[], ruled=AS.load_ruled(root))["findings"]]
+
+    with tempfile.TemporaryDirectory() as td:
+        t = Path(td)
+        r = t / "u1"
+        AS.record_ruled(KEY, "CL-901", addendum=9001, by="planted", on="2026-11-01", root=r)
+        rec("U1_ruled_left_unheld_a_run_day", ["RULED_UNHELD"], kinds(r, "2026-11-02"))
+        rec("U2_the_ruling_day_itself", [], kinds(r, "2026-11-01"))
+        rec("U3_settled_row", [], kinds(r, "2026-11-02", open_rows=()))
+        r = t / "u1t"
+        AS.record_ruled(KEY, "CL-901", addendum=9001, by="planted", on="2026-11-01", root=r)
+        AS.hand(KEY, "s1", by="planted", on="2026-11-01", rows=["CL-901"], root=r)
+        rec("U1_twin_handed_the_same_day", [], kinds(r, "2026-11-02"))
+        r = t / "u4"
+        AS.hand("F98-OTHER", "s2", by="planted", on="2026-11-01", rows=[], root=r)
+        AS.add_row("F98-OTHER", "CL-901", by="planted", on="2026-11-01", root=r)
+        AS.record_ruled(KEY, "CL-901", addendum=9001, by="planted", on="2026-11-01", root=r)
+        rec("U4_held_by_another_open_cluster", [], kinds(r, "2026-11-03"))
+        for name, closed_on, expect in (
+                ("U5_closed_before_the_ruling", "2026-10-30", ["ORPHAN", "RULED_UNHELD"]),
+                ("U5_twin_closed_on_the_ruling_day", "2026-11-01", ["ORPHAN"])):
+            r = t / name
+            AS.hand(KEY, "s1", by="planted", on="2026-10-29", rows=[], root=r)
+            AS.close(KEY, by="s1", on=closed_on, verdict={"passed": True}, root=r)
+            AS.record_ruled(KEY, "CL-901", addendum=9001, by="planted", on="2026-11-01", root=r)
+            rec(name, expect, kinds(r, "2026-11-02"))
+    return out
+
+
+def live_break_test(root=None) -> dict:
+    """The live ledger, COPIED; one planted `ruled` CL-314 on F91 dated
+    2026-10-19, read at 2026-10-20. Silent while F91 is OPEN. With F91 closed
+    on 2026-10-18 (before the ruling), RULED_UNHELD."""
+    from adaptive_apex.governance.handoff_check import live_open_rows
+    f91 = "F91-SESSION-ACCOUNTABILITY"
+    live = live_open_rows()
+    out = {}
+    with tempfile.TemporaryDirectory() as td:
+        for name, close_first in (("live_copy_f91_open", False), ("live_copy_f91_closed_before", True)):
+            r = Path(td) / name
+            r.mkdir()
+            for row in AS._rows(AS.ledger_path(root)):     # the copy, by the ledger's own writer
+                AS._append(r, row)
+            if close_first and AS.open_owner(f91, r):
+                AS.close(f91, by="planted", on="2026-10-18",
+                         verdict={"passed": False, "missing": ["planted"]}, why="break-test", root=r)
+            AS.record_ruled(f91, "CL-314", addendum=792, by="planted", on="2026-10-19", root=r)
+            found = AH.ruled_unheld("2026-10-20", state=AS.load(r), ruled=AS.load_ruled(r),
+                                    open_rows=live | {"314"})
+            out[name] = [(f["kind"], f["cluster"]) for f in found]
+    return {"readings": out, "ok": out == {"live_copy_f91_open": [],
+                                           "live_copy_f91_closed_before": [("RULED_UNHELD", f91)]}}
+
+
+def run_cl314(a) -> int:
+    pre = REPO / "artifacts" / "mc_f91_session_accountability" / "preregistration_addendum2.md"
+    sha = hashlib.sha1(pre.read_bytes()).hexdigest()
+    p = plants_cl314()
+    real = AH.ruled_unheld
+    try:
+        AH.ruled_unheld = lambda *a, **k: []
+        caught = sorted(k for k, v in plants_cl314().items() if not v["ok"])
+    finally:
+        AH.ruled_unheld = real
+    lb = live_break_test(a.assignments_root)
+    verdict = "GREEN" if all(v["ok"] for v in p.values()) and caught and lb["ok"] else "RED"
+    print(f"prereg addendum 2 sha1 {sha}")
+    for k, v in p.items():
+        print(f"  {'ok ' if v['ok'] else 'BAD'} {k:40s} expect {v['expect']!r} got {v['got']!r}")
+    print(f"  mutant U (RULED_UNHELD removed): {'caught by ' + ', '.join(caught) if caught else 'NOT CAUGHT'}")
+    print(f"  live-ledger break-test (a copy): {lb['readings']} -> {'ok' if lb['ok'] else 'BAD'}")
+    print(f"VERDICT {verdict}")
+    if a.out:
+        from adaptive_apex.governance.gate_report import write_record
+        write_record(json.dumps({"prereg_addendum2_sha1": sha, "plants": p, "mutant_U": caught,
+                                 "live_break_test": lb, "verdict": verdict}, indent=1, default=str),
+                     os.path.join(a.out, "run_gate_cl314.json"))
+    return 0 if verdict == "GREEN" else 1
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out")
     ap.add_argument("--assignments-root",
                     help="the ledger to read for the real-record leg (default: this tree's)")
+    ap.add_argument("--cl314", action="store_true", help="the CL-314 leg (addendum 2)")
     a = ap.parse_args(argv)
+    if a.cl314:
+        return run_cl314(a)
     sha = hashlib.sha1(PREREG.read_bytes()).hexdigest()
     p = plants()
     m = run_mutants()

@@ -174,13 +174,18 @@ def run_pytest(tests: Sequence[str], repo: Path = REPO,
     return r.returncode == 0, tail, failed
 
 
+#: The fault log in the vault: the door's own `VAULT_LOG_REL`, spelled here
+#: because nothing under adaptive_apex/ may import the door (HC-39d). The two
+#: are held equal by tests/test_f91_session_accountability.py.
+FAULT_LOG_REL = os.path.join("05-build", "open-items.md")
+
+
 def open_fault_rows(vault: Optional[Path] = None) -> Dict[str, str]:
     """CL id -> the row's text, for every fault-log row with NO disposition."""
     from adaptive_apex.governance.id_registry import (CL_DISPOSITION, FAULT_LOG_HEADER,
                                                       _cells)
-    from adaptive_apex.governance import fault_intake as FI
     v = vault or Path(os.environ.get("AMOS_VAULT") or os.path.expanduser("~/Documents/AMOS-vault"))
-    text = (v / FI.VAULT_LOG_REL).read_text(encoding="utf-8")
+    text = (v / FAULT_LOG_REL).read_text(encoding="utf-8")
     out: Dict[str, str] = {}
     for line in text.splitlines():
         if not line.startswith("| **CL-"):

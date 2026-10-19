@@ -5,6 +5,7 @@ r"""Hand a cluster to a session, record its report, read the scoreboard (F91).
     py -3.14 tools/assignments.py status [CLUSTER]
     py -3.14 tools/assignments.py scoreboard
     py -3.14 tools/assignments.py release F10-... --by amos-assistant --why "re-handed to S2"   # a deliberate re-hand
+    py -3.14 tools/assignments.py ruled F91-SESSION-ACCOUNTABILITY --row CL-314 --addendum 792 --by amos-assistant [--on 2026-10-19]
 
 Addendum 773: handing a cluster to a session writes a dated row recording the
 cluster, the session, its open rows at that moment, and who handed it. A fault
@@ -17,6 +18,12 @@ report (FIX_DRILL.md, 2026-10-15) was RECEIVED. The file is a JSON object with
 the keys landed, rulings, provisionals, still_open and suite, each a string
 (`none` when empty), plus an optional `tests` list naming test files the
 session says reach the cluster.
+
+`ruled` is also the ASSISTANT's act (CL-314, addendum 792). It is recorded
+when Hussain rules a row, in the same turn as the ruling. The nightly then
+names a ruled row that no assignment holds after one run day
+(HC.governance.assignments, RULED_UNHELD). Recording the ruling does not hand
+the row: `hand` (or the door's inheritance) does.
 
 The date is read once, here at the edge, unless `--on` gives it.
 """
@@ -60,6 +67,10 @@ def main(argv=None) -> int:
     rl = sub.add_parser("release")
     rl.add_argument("cluster"); rl.add_argument("--by", required=True)
     rl.add_argument("--why", required=True); rl.add_argument("--on")
+    ru = sub.add_parser("ruled")
+    ru.add_argument("cluster"); ru.add_argument("--row", required=True)
+    ru.add_argument("--addendum", required=True); ru.add_argument("--by", required=True)
+    ru.add_argument("--on")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     on = getattr(a, "on", None) or _dt.date.today().isoformat()
@@ -77,6 +88,13 @@ def main(argv=None) -> int:
             AS.close(a.cluster, by=a.by, on=on, verdict={"passed": False,
                      "missing": ["released unverified, deliberately"]}, why=a.why)
             print(f"RELEASED {a.cluster} unverified ({a.why}); it may now be handed again")
+        elif a.cmd == "ruled":
+            AS.record_ruled(a.cluster, a.row, addendum=a.addendum, by=a.by, on=on)
+            owner = AS.open_owner(a.cluster)
+            print(f"RULED {a.row} (addendum {a.addendum}, {on}) on {a.cluster}; "
+                  + (f"held by {owner}" if owner else
+                     "NO OPEN ASSIGNMENT HOLDS IT - hand it now, or the nightly names it "
+                     "RULED_UNHELD after one run day"))
         elif a.cmd == "status":
             st = AS.load()
             for c, hist in sorted(st.items()):

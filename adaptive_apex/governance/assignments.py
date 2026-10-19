@@ -22,6 +22,12 @@ written through the locked append (CL-100). Its events:
     row_added  cluster, session (the OPEN assignment's, inherited), row, by, on
     closed     cluster, session, by, verdict (the verifier's), on
     reopened   cluster, session, by, verdict, on
+    ruled      cluster, row, addendum, by, on   (CL-314, addendum 792)
+
+`ruled` is the ASSISTANT's record that Hussain ruled a row. It moves no
+assignment and is not the owning session's progress. `fold_ruled` reads the
+newest one per row, and the nightly names a ruled row that no assignment
+holds (`assignment_health`, RULED_UNHELD).
 
 The state is a FOLD of the ledger, never stored. A cluster's newest `handed`
 starts an assignment; `closed` and `reopened` move it. A `handed` on a cluster
@@ -64,7 +70,7 @@ REPO = Path(__file__).resolve().parents[2]
 STORE_REL = os.path.join("data", "governance", "assignments")
 LEDGER_NAME = "assignments.jsonl"
 HANDOFFS_NAME = "handoffs.jsonl"
-EVENTS = ("handed", "row_added", "closed", "reopened")
+EVENTS = ("handed", "row_added", "closed", "reopened", "ruled")
 #: FIX_DRILL.md, 2026-10-15 HAND-OFF: the report's five sections, in order.
 SECTIONS = ("landed", "rulings", "provisionals", "still_open", "suite")
 
@@ -123,10 +129,12 @@ def fold(events: Iterable[dict]) -> Dict[str, List[Assignment]]:
     """cluster -> its assignments in ledger order (the last is current)."""
     by: Dict[str, List[Assignment]] = {}
     for e in events:
+        ev = e["event"]
+        if ev == "ruled":
+            continue                     # the assistant's record; `fold_ruled` reads it
         c = e["cluster"]
         hist = by.setdefault(c, [])
         cur = hist[-1] if hist else None
-        ev = e["event"]
         if ev == "handed":
             hist.append(Assignment(cluster=c, session=e["session"], handed_on=e["on"],
                                    handed_by=e.get("by", ""), rows=list(e.get("rows") or []),
@@ -249,6 +257,43 @@ def reopen(cluster: str, *, by: str, on: str, verdict: dict, root=None) -> dict:
         return _append(root, {"event": "reopened", "cluster": cluster,
                               "session": cur.session, "by": by, "on": on,
                               "verdict": _brief(verdict)})
+
+
+def record_ruled(cluster: str, row: str, *, addendum, by: str, on: str, root=None) -> dict:
+    """`ruled` (CL-314, addendum 792): the assistant records that a row was
+    RULED. Every field is required, and the same (row, addendum) twice is
+    refused."""
+    ad = str(addendum).strip()
+    if not (str(cluster).strip() and str(row).strip() and ad.isdigit() and by and on):
+        raise AssignmentRefused("a ruling names the cluster, the row, the addendum number, "
+                                "who records it and the date")
+    p = ledger_path(root)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with pair_lock(str(p)):
+        for e in _rows(p):
+            if (e.get("event") == "ruled" and _norm(e.get("row")) == _norm(row)
+                    and str(e.get("addendum")) == ad):
+                raise AssignmentRefused(f"{row}'s ruling in addendum {ad} is already recorded "
+                                        f"(on {e.get('on')})")
+        return _append(root, {"event": "ruled", "cluster": cluster, "row": row,
+                              "addendum": ad, "by": by, "on": on})
+
+
+def fold_ruled(events: Iterable[dict]) -> Dict[str, dict]:
+    """The fold field: row (normalised: '314' for CL-314) -> its NEWEST `ruled` event."""
+    out: Dict[str, dict] = {}
+    for e in events:
+        if e.get("event") == "ruled":
+            out[_norm(e.get("row"))] = e
+    return out
+
+
+def load_ruled(root=None) -> Dict[str, dict]:
+    return fold_ruled(_rows(ledger_path(root)))
+
+
+def _norm(r) -> str:
+    return str(r or "").strip().replace("CL-", "")
 
 
 def _brief(verdict: dict) -> dict:

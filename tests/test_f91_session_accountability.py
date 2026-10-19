@@ -279,3 +279,101 @@ def test_q2_a_test_file_off_head_is_read_at_heads_version(tmp_path):
                   select_f=lambda f, extra=(): ["tests/test_q.py"], repo=repo,
                   open_rows_f=lambda: {})
     assert not v["checks"]["T"][0] and "cluster file" in v["checks"]["T"][1]
+
+
+
+# ---- pre-registration addendum 2 (sha1 5ee559d8): CL-314, plants U1-U7, L1 ---
+def _ruled_assess(root, run_on, open_rows=("901",)):
+    return [f["kind"] for f in AH.assess(
+        run_on, state=AS.load(root), clusters=_cluster(), open_rows=set(open_rows),
+        verify_f=lambda c: {"passed": True}, progress_f=lambda *a: ["2026-11-01"],
+        claims=[], ruled=AS.load_ruled(root))["findings"]]
+
+
+def test_u1_a_ruled_row_no_session_holds_after_a_run_day_is_named(tmp_path):
+    AS.record_ruled(KEY, "CL-901", addendum=9001, by="assistant", on="2026-11-01", root=tmp_path)
+    assert _ruled_assess(tmp_path, "2026-11-02") == ["RULED_UNHELD"]
+    res = AH.assess("2026-11-02", state=AS.load(tmp_path), clusters=_cluster(), open_rows={"901"},
+                    verify_f=lambda c: {"passed": True}, progress_f=lambda *a: [], claims=[],
+                    ruled=AS.load_ruled(tmp_path))
+    f = res["findings"][0]
+    assert f["session"] == AH.UNASSIGNED and "addendum 9001" in f["detail"]
+
+
+def test_u1_twin_a_ruled_row_handed_the_same_day_is_silent(tmp_path):
+    AS.record_ruled(KEY, "CL-901", addendum=9001, by="assistant", on="2026-11-01", root=tmp_path)
+    AS.hand(KEY, "s1", by="assistant", on="2026-11-01", rows=["CL-901"], root=tmp_path)
+    assert _ruled_assess(tmp_path, "2026-11-02") == []
+
+
+def test_u2_u3_the_ruling_day_itself_and_a_settled_row_are_silent(tmp_path):
+    AS.record_ruled(KEY, "CL-901", addendum=9001, by="assistant", on="2026-11-01", root=tmp_path)
+    assert _ruled_assess(tmp_path, "2026-11-01") == []
+    assert _ruled_assess(tmp_path, "2026-11-02", open_rows=()) == []
+
+
+def test_u4_a_row_held_by_another_clusters_open_assignment_is_silent(tmp_path):
+    AS.hand("F98-OTHER", "s2", by="assistant", on="2026-11-01", rows=[], root=tmp_path)
+    AS.add_row("F98-OTHER", "CL-901", by="the door", on="2026-11-01", root=tmp_path)
+    AS.record_ruled(KEY, "CL-901", addendum=9001, by="assistant", on="2026-11-01", root=tmp_path)
+    assert _ruled_assess(tmp_path, "2026-11-03") == []
+
+
+def test_u5_closed_before_the_ruling_is_unheld_closed_after_is_not(tmp_path):
+    for name, closed_on, expect in (("before", "2026-10-30", ["ORPHAN", "RULED_UNHELD"]),
+                                    ("after", "2026-11-01", ["ORPHAN"])):
+        r = tmp_path / name
+        AS.hand(KEY, "s1", by="assistant", on="2026-10-29", rows=[], root=r)
+        AS.close(KEY, by="s1", on=closed_on, verdict={"passed": True}, root=r)
+        AS.record_ruled(KEY, "CL-901", addendum=9001, by="assistant", on="2026-11-01", root=r)
+        assert _ruled_assess(r, "2026-11-02") == expect, name
+
+
+def test_u6_a_ruled_event_is_not_the_sessions_progress(tmp_path):
+    AS.hand(KEY, "s1", by="assistant", on="2026-11-01", rows=["CL-901"], root=tmp_path)
+    AS.record_ruled(KEY, "CL-902", addendum=9001, by="assistant", on="2026-11-08", root=tmp_path)
+    res = AH.assess("2026-11-09", state=AS.load(tmp_path), clusters=_cluster(), open_rows={"901"},
+                    verify_f=lambda c: {"passed": True}, progress_f=lambda *a: [], claims=[],
+                    ruled=AS.load_ruled(tmp_path))
+    assert [f["kind"] for f in res["findings"]] == ["STALL"]
+    assert AS.current(KEY, tmp_path).events[-1]["event"] == "handed"
+
+
+def test_u7_the_writer_refuses_a_partial_or_repeated_ruling(tmp_path):
+    with pytest.raises(AS.AssignmentRefused):
+        AS.record_ruled(KEY, "CL-901", addendum="", by="assistant", on="2026-11-01", root=tmp_path)
+    with pytest.raises(AS.AssignmentRefused):
+        AS.record_ruled(KEY, "", addendum=9001, by="assistant", on="2026-11-01", root=tmp_path)
+    AS.record_ruled(KEY, "CL-901", addendum=9001, by="assistant", on="2026-11-01", root=tmp_path)
+    with pytest.raises(AS.AssignmentRefused):
+        AS.record_ruled(KEY, "901", addendum="9001", by="assistant", on="2026-11-02", root=tmp_path)
+    assert AS.load_ruled(tmp_path)["901"]["addendum"] == "9001"
+
+
+def test_l1_an_estate_copy_neither_reopens_nor_writes_the_record(tmp_path, monkeypatch):
+    """The `live` parameter was rebound to the open-row set: an estate copy with
+    any open row reopened assignments and wrote the record (fixed with CL-314)."""
+    root = tmp_path / "led"
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=[], root=root)
+    AS.close(KEY, by="s1", on="2026-11-02", verdict={"passed": True}, root=root)
+    monkeypatch.setattr(AS, "REPO", tmp_path)
+    monkeypatch.setattr(AS, "STORE_REL", "led")
+    monkeypatch.setattr(HC, "cluster_table", lambda *a, **k: _cluster())
+    monkeypatch.setattr(HC, "live_open_rows", lambda *a, **k: {"777"})
+    monkeypatch.setattr(HC, "verify", lambda c, **k: {"passed": False, "missing": ["T: planted"]})
+    monkeypatch.setattr(AH, "claims_rows", lambda *a, **k: [])
+    monkeypatch.setattr(AH, "git_progress_days", lambda *a, **k: [])
+    AH.assignments_receipts("2026-11-03", str(tmp_path), live=False, run_tests=False)
+    assert AS.current(KEY, root).state == "CLOSED"
+    assert not (tmp_path / AH.RECORD).exists()
+    AH.assignments_receipts("2026-11-03", str(tmp_path), live=True, run_tests=False)
+    assert AS.current(KEY, root).state == "OPEN" and (tmp_path / AH.RECORD).exists()
+
+
+
+def test_the_verifier_reads_the_doors_log_path_without_importing_the_door():
+    """HC-39d: nothing under adaptive_apex/ imports the door, so the verifier
+    spells the path itself; this pins it to the door's own (b282d31 imported
+    the door and turned test_nothing_unattended_can_call_the_door red)."""
+    from adaptive_apex.governance import fault_intake as FI
+    assert HC.FAULT_LOG_REL == FI.VAULT_LOG_REL
