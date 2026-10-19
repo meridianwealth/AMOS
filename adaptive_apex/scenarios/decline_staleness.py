@@ -1060,7 +1060,33 @@ def surface() -> tuple:
 #: two effective instruments; the cross-asset set declares no such key, and
 #: C3-3's state is LIQUIDITY_STRESS, which `cross_asset_regime.NOT_EMITTABLE`
 #: refuses for want of cross-market depth. No decline changes.
-VERIFIED_ON = "2026-10-08"
+#:
+#: **2026-10-19 — SIX modules arrived since 2026-10-08 and nobody re-read
+#: (F74 / CL-316, session prod-f7), and two more the same day (F14's
+#: `data_vendors/aux_feeds.py` and `data_vendors/fetch_memory.py`). HARVEST
+#: NIL for all eight, re-read:** every one of the
+#: 28 live declines (18 NOT_INJECTABLE, 10 NOT_REGISTRABLE; 95 RUN) was read
+#: against the six, struck text excluded. 15 of the 18 NOT_INJECTABLE are
+#: ORDER-GATED — their oracles compare only where `order_size_gbp > 0` or on a
+#: close, and Apex still opens no position (#54); A1-2 and A1-3 stop at the
+#: eligibility gate before SIZE, and C6-4 waits on a registered cross-class
+#: universe, which none of the six supplies. Of the order-gated:`runtime/execution_delay.py` reads the order JOURNAL and
+#: writes no per-evaluation `latency_ms` (D4-1, D4-3); `runtime/inflight_poll.py`
+#: and `execution/venue_call_counter.py` act after a live SUBMIT (B3-1, D5-4,
+#: J3-2); `execution/kappa_estimate.py` measures a public tape's walk, not a
+#: modelled fill (D1-4, G4-1). None reaches the harness pipeline — no scenario
+#: module or `runtime/pipeline.py` imports any of the six. C3's absent symbol
+#: `LiquidityRegime` is still absent (the module defines `LiquidityState` and
+#: `LiquidityMonitor`); kappa is a cost ratio, not a liquidity STATE, so C3-1,
+#: C3-3 and C3-4 stand. C1 and C4 turn on regime, untouched.
+#: `data_vendors/split_records.py` bears on no decline — none turns on a
+#: corporate action, and A6's price-action scenarios already RUN.
+#: `runtime/process_identity.py` names which file a python process runs; A5-3's
+#: duplicate is a market RECORD producing a second order. The F14 pair:
+#: the aux feeds are on-chain, breadth, ETF-and-leaders and own-volume series
+#: (no book depth, so C3-4's data-source condition is untouched) and the
+#: fetch memory parks or backs off a vendor call. No decline changes.
+VERIFIED_ON = "2026-10-19"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1116,12 +1142,14 @@ VERIFIED_SURFACE = (
     #:     backfilled evaluation"* is the nearest thing in the register to a
     #:     claim about data arriving after the moment it describes, and it is
     #:     SCORED, not declined.
+    "data_vendors/aux_feeds.py",  # arrived 2026-10-19 (F14), harvest NIL: on-chain, breadth, ETF and own-volume feeds; no depth
     "data_vendors/bar_completeness.py",    # arrived 2026-10-05, harvest NIL
     "data_vendors/base.py",
     "data_vendors/default_registry.py",
     "data_vendors/delisted_join.py",   # arrived 2026-09-26, harvest NIL
     "data_vendors/eodhd_adapter.py",
     "data_vendors/exceptions.py",
+    "data_vendors/fetch_memory.py",  # arrived 2026-10-19 (F14), harvest NIL: vendor retry memory; no decline turns on it
     "data_vendors/fred_adapter.py",          # arrived 2026-08-24, harvest NIL
     "data_vendors/freshness.py",               # arrived 2026-09-26, harvest NIL
     "data_vendors/http_client.py",
@@ -1138,6 +1166,7 @@ VERIFIED_SURFACE = (
     "data_vendors/registry.py",
     "data_vendors/response_taxonomy.py",       # arrived 2026-09-26, harvest NIL
     "data_vendors/routing.py",                 # arrived 2026-09-26, harvest NIL
+    "data_vendors/split_records.py",  # arrived 2026-10-13 (F70), harvest NIL: no decline turns on a corporate action
     "data_vendors/storage.py",
     "data_vendors/vendor_slo.py",              # arrived 2026-09-26, harvest NIL
     "data_vendors/verification_gate.py",
@@ -1152,6 +1181,7 @@ VERIFIED_SURFACE = (
     "execution/fees.py",
     "execution/impact_estimate.py",
     "execution/intraday_spread_profile.py",
+    "execution/kappa_estimate.py",  # arrived 2026-10-16 (F10), harvest NIL: D1-4/G4-1 need an ORDER; no LiquidityRegime
     "execution/live_adapter_base.py",
     "execution/live_binance_adapter.py",
     "execution/live_factory.py",
@@ -1206,6 +1236,7 @@ VERIFIED_SURFACE = (
     "execution/quote_coverage.py",   # arrived 2026-09-26, harvest NIL
     "execution/quote_windows.py",    # arrived 2026-09-30, harvest NIL
     "execution/spread_estimate.py",
+    "execution/venue_call_counter.py",  # arrived 2026-10-14 (F28), harvest NIL: D5-4 needs an ORDER
     "execution/venue_errors.py",         # arrived 2026-10-07 (F23), harvest NIL
     "execution/venue_fee_adapter_base.py",   # arrived 2026-09-26, harvest NIL
     "execution/venue_fee_factory.py",        # arrived 2026-09-26, harvest NIL
@@ -1239,12 +1270,14 @@ VERIFIED_SURFACE = (
     "runtime/durable_replace.py",      # arrived 2026-10-08 (F52), harvest NIL
     "runtime/economics.py",
     "runtime/evidence_ledger.py",
+    "runtime/execution_delay.py",  # arrived 2026-10-09 (F63), harvest NIL: D4-1/D4-3 need an ORDER
     "runtime/execution_probe.py",
     "runtime/execution_quality.py",
     "runtime/execution_token.py",
     "runtime/executor_record.py",      # arrived 2026-10-08 (F52), harvest NIL: A5-3 needs a trading ORDER, not a command nonce
     "runtime/exposure_ladder.py",
     "runtime/fee_change.py",
+    "runtime/inflight_poll.py",  # arrived 2026-10-14 (F28), harvest NIL: B3-1/J3-2 need an ORDER
     "runtime/kernel.py",
     "runtime/kill_conditions.py",
     "runtime/kill_switch.py",
@@ -1276,6 +1309,7 @@ VERIFIED_SURFACE = (
     "runtime/power_gate.py",
     "runtime/prediction_ledger.py",
     "runtime/price_reconciliation.py",
+    "runtime/process_identity.py",  # arrived 2026-10-13 (F69), harvest NIL: A5-3 is a duplicate RECORD, not a process
     "runtime/rebalance.py",
     "runtime/reconcile.py",
     "runtime/reconcile_ledger.py",     # arrived 2026-09-30, harvest NIL (a record, not a capability)
