@@ -180,6 +180,30 @@ def run_pytest(tests: Sequence[str], repo: Path = REPO,
 FAULT_LOG_REL = os.path.join("05-build", "open-items.md")
 
 
+def rerun_at_head(node_ids: Sequence[str], repo: Path = REPO) -> List[str]:
+    """CL-325: the node ids that still FAIL when run in a throwaway worktree of
+    HEAD, where no other session's uncommitted line exists. The worktree is
+    removed afterwards. It carries no ignored live store, so a test that needs
+    one fails here too and stays red: the conservative direction."""
+    import shutil
+    import tempfile
+    if not node_ids:
+        return []
+    td = Path(tempfile.mkdtemp(prefix="handoff_head_"))
+    wt = td / "wt"
+    try:
+        r = git("worktree", "add", "--detach", str(wt), "HEAD", repo=repo)
+        if r.returncode != 0:
+            return list(node_ids)                   # cannot read HEAD: nothing is cleared
+        _ok, _tail, failed = run_pytest(list(node_ids), wt)
+        if not _ok and not failed:
+            return list(node_ids)                   # a run that names nothing clears nothing
+        return [n for n in node_ids if any(n == f or f == n.split("::")[0] for f in failed)]
+    finally:
+        git("worktree", "remove", "--force", str(wt), repo=repo)
+        shutil.rmtree(td, ignore_errors=True)
+
+
 def open_fault_rows(vault: Optional[Path] = None) -> Dict[str, str]:
     """CL id -> the row's text, for every fault-log row with NO disposition."""
     from adaptive_apex.governance.id_registry import (CL_DISPOSITION, FAULT_LOG_HEADER,
@@ -368,8 +392,8 @@ def _files_line_tests(block: Optional[Tuple[int, str, str]]) -> List[str]:
     return sorted(set(_TESTREF.findall(m.group(1)))) if m else []
 
 
-def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_rows_f
-                 ) -> Tuple[bool, str]:
+def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_rows_f,
+                 head_rerun_f=None) -> Tuple[bool, str]:
     exists = exists_f or (lambda t: (repo / t).exists())
     missing = [t for t in sel if not exists(t)]
     if missing:
@@ -405,6 +429,17 @@ def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_r
         return True, f"{len(sel)} file(s): {tail}{note}"
     if not failed:
         return False, f"{len(sel)} file(s): {tail}{note}"
+    # CL-325: a red the live tree's OTHER uncommitted lines cause is not this
+    # cluster's - re-run exactly the reds at HEAD and keep only those still red
+    if head_rerun_f is not None or tests_f is None:
+        at_head = (head_rerun_f or (lambda ns: rerun_at_head(ns, repo)))(failed)
+        live_only = [f for f in failed if f not in at_head]
+        failed = [f for f in failed if f in at_head]
+        if live_only:
+            note += (f"; red only in the live tree (green at HEAD, another session's "
+                     f"uncommitted lines): {live_only[:3]}")
+        if not failed:
+            return True, f"{len(sel)} file(s): green at HEAD{note}"
     owners = owned_elsewhere(failed, list(getattr(c, "rows", ())) + a.all_rows,
                              (open_rows_f or open_fault_rows)())
     unowned = [f for f in failed if f not in owners]
@@ -424,7 +459,8 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
            known_cl: Optional[Callable[[str], bool]] = None,
            is_commit_f=None, is_ancestor_f=None,
            at_head_f=None, tests_f=None, select_f=None, head: Optional[str] = None,
-           run_tests: bool = True, exists_f=None, open_rows_f=None) -> dict:
+           run_tests: bool = True, exists_f=None, open_rows_f=None,
+           head_rerun_f=None) -> dict:
     """The six checks for `cluster`'s CURRENT assignment. Returns
     {passed, missing, checks: {X: (ok, detail)}, session, head, tests}."""
     state = state if state is not None else AS.load(root)
@@ -476,7 +512,7 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     else:
         checks["T"] = _check_tests(files, sel, c, a, repo=repo, at_head_f=at_head_f,
                                    tests_f=tests_f, exists_f=exists_f,
-                                   open_rows_f=open_rows_f)
+                                   open_rows_f=open_rows_f, head_rerun_f=head_rerun_f)
     out["checks"] = {k: checks[k] for k in CHECKS}
     out["missing"] = [f"{k}: {checks[k][1]}" for k in CHECKS if not checks[k][0]]
     out["passed"] = not out["missing"]

@@ -377,3 +377,40 @@ def test_the_verifier_reads_the_doors_log_path_without_importing_the_door():
     the door and turned test_nothing_unattended_can_call_the_door red)."""
     from adaptive_apex.governance import fault_intake as FI
     assert HC.FAULT_LOG_REL == FI.VAULT_LOG_REL
+
+
+
+# ---- pre-registration addendum 4 (sha1 5cb1864e): CL-325, plants Q4, Q4b ----
+def _q4_repo(tmp_path, *, red_at_head: bool):
+    import subprocess as sp
+    repo = tmp_path / "repo"
+    (repo / "tests").mkdir(parents=True)
+    (repo / "pkg.py").write_text("X = 1\n", encoding="utf-8")
+    (repo / "peer.py").write_text(f"Y = {2 if red_at_head else 1}\n", encoding="utf-8")
+    (repo / "tests" / "test_q.py").write_text(
+        "import peer\n\ndef test_ok():\n    assert peer.Y == 1\n", encoding="utf-8")
+    for cmd in (["init", "-q"], ["add", "-A"],
+                ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x"]):
+        sp.run(["git", *cmd], cwd=repo, check=True)
+    (repo / "peer.py").write_text("Y = 3\n", encoding="utf-8")   # a peer's uncommitted line
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path / "led")
+    v = HC.verify(KEY, state=AS.load(tmp_path / "led"),
+                  clusters={KEY: SimpleNamespace(key=KEY, rows=("901",), files=("pkg.py",))},
+                  open_rows=set(), ledger="", handoff_rows=[], known_cl=lambda i: True,
+                  is_commit_f=lambda t: False, is_ancestor_f=lambda t: True,
+                  select_f=lambda f, extra=(): ["tests/test_q.py"], repo=repo,
+                  open_rows_f=lambda: {})
+    return repo, v["checks"]["T"]
+
+
+def test_q4_a_red_only_a_peers_uncommitted_module_causes_is_not_this_clusters(tmp_path):
+    import subprocess as sp
+    repo, (ok, why) = _q4_repo(tmp_path, red_at_head=False)
+    assert ok and "red only in the live tree" in why and "tests/test_q.py::test_ok" in why, why
+    wts = sp.run(["git", "worktree", "list"], cwd=repo, capture_output=True, text=True).stdout
+    assert len(wts.strip().splitlines()) == 1, wts                      # Q4b: removed
+
+
+def test_q4_twin_a_red_at_head_stays_red(tmp_path):
+    _repo, (ok, why) = _q4_repo(tmp_path, red_at_head=True)
+    assert not ok and "tests/test_q.py::test_ok" in why, why

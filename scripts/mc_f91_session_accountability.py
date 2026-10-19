@@ -282,7 +282,8 @@ def live_break_test(root=None) -> dict:
             if close_first and AS.open_owner(f91, r):
                 AS.close(f91, by="planted", on="2026-10-18",
                          verdict={"passed": False, "missing": ["planted"]}, why="break-test", root=r)
-            AS.record_ruled(f91, "CL-314", addendum=792, by="planted", on="2026-10-19", root=r)
+            if "314" not in AS.load_ruled(r):          # the assistant's real record, once it exists
+                AS.record_ruled(f91, "CL-314", addendum=792, by="planted", on="2026-10-19", root=r)
             found = AH.ruled_unheld("2026-10-20", state=AS.load(r), ruled=AS.load_ruled(r),
                                     open_rows=live | {"314"})
             out[name] = [(f["kind"], f["cluster"]) for f in found]
