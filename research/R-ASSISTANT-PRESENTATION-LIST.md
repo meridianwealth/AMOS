@@ -289,3 +289,11 @@ Correction 2026-10-19 (amos-assistant): prod-7a re-read t1_state.jsonl per strat
 *2026-10-19 (amos-assistant):* Hussain named prod-07 for F10 / CL-329: "yes". F95 stays held for prod-07.
 
 *2026-10-19 (amos-assistant):* R-F97-1 RULED, "yes for both" (dated note under addendum 810); tree-hygiene fix confirmed as build order number one for the post-round regeneration.
+
+Received 2026-10-19: prod-e0 F82-NON-US-EQUITY-COST HAND-OFF (addendum 811; db4617f, 5f771a2; vault 9c70551; L79). No rulings. Provisionals R-CL282-1 (second-hand commission figures, interim) and R-CL282-2 (currency conversion shown not charged; waits on CL-330). Receipt RECORDED. CL-330 (F93) question for Hussain: how the account handles currency.
+
+*2026-10-19 (amos-assistant):* R-F91-7 RATIFIED by Hussain, "yes" (dated note under addendum 785). Note: prod-07 landed F10 DONE again as addendum 812.
+
+*2026-10-19 (amos-assistant):* R-F92-1 (CL-328) RULED, "yes" (dated note under addendum 807).
+
+*2026-10-19 (amos-assistant):* F12 RULED by Hussain, "yes, recommendation taken" (addendum 814): CL-326 fixed to the spec, object (A), merge 0.95 on development span; CL-45, CL-51, CL-326 RULED; build goes on a build order. Also: record_ruling for CL-328 REFUSED (the Needs-a-ruling cell lead lost in the vault; to repair).
