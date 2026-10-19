@@ -245,3 +245,5 @@ Received 2026-10-19: prod-49 F14-VENDOR-FETCH-AND-TIME HAND-OFF for the five row
 Received 2026-10-19: prod-07 F35-SITTING-RULING-ROUTE HAND-OFF (addendum 795, d86eb2c/606b5fa; vault 5cb6d00 and five live writer cells). No rulings, no provisionals. The record_ruling writer ran live for CL-72, CL-279, CL-105, CL-48, CL-45, CL-51: the earlier pending vault-cell write is DONE by the tool. Receipt RECORDED. Flag: CL-279 Status still OPEN though F47 built it.
 
 *2026-10-19 (amos-assistant):* addenda 796-799 COMMITTED (b4cd86d). F35 CLOSED (prod-07). Received prod-f7 provisional R-F74-1 (R-COV-18 trigger reads what the ruling actually discharged; option (a), plants and a new test); in force awaiting presentation. Queue: CL-308, R-ADOPT-1..5, R-F74-1, R-F86-A and R-F86-1..8, F21/F47/F05 provisionals.
+
+*2026-10-19 (amos-assistant):* R-F74-1 RATIFIED by Hussain, "yes" (addendum 802). Provisionals presented so far this pass: R-F74-1. Next: R-F86 set, R-ADOPT-1..5, F21/F05/F47 provisionals.
