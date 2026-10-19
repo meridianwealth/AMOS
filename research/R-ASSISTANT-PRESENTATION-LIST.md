@@ -211,3 +211,5 @@ Received 2026-10-17: prod-c5 F22/CL-244 HAND-OFF (addenda 786-790; release r2026
 Assignment 2026-10-19: F20-HEALTH-ESTATE (CL-312, its one open row; eng, no ruling) -> adaptive-apex-oneclick-prod-e0, handed by amos-assistant on Hussain word "cl312". Cutover: adopt landed under Hussain hand 10:20 (current r20261017-556c49d); task re-point denied unelevated, elevated form given.
 
 Assignment 2026-10-19: F14-VENDOR-FETCH-AND-TIME (CL-10, CL-16, CL-66, CL-72, CL-214) -> adaptive-apex-oneclick-prod-49, taken on Hussain word in that session, hand recorded by amos-assistant.
+
+Assignment 2026-10-19: F35-SITTING-RULING-ROUTE (CL-307, CL-313) re-handed prod-f7 -> adaptive-apex-oneclick-prod-07 on Hussain word in that session; prod-f7 assignment released unverified (CL-307 was open at its release, addendum 782). CL-314 still unruled, on the queue.
