@@ -121,7 +121,15 @@ INTERVAL_SECONDS = {"15m": 900, "1h": 3600, "4h": 14400, "8h": 28800,
 #: suffixes a registered venue serves are, because `asset_class_of` calls
 #: every non-`.CC`, non-`.FOREX` symbol an equity and three registered
 #: venues cannot cover `.HK`, `.AU` or `.KO`.
-EQUITY_SUFFIX_VENUE = {".US": "ibkr", ".LSE": "lse", ".L": "lse"}
+EQUITY_SUFFIX_VENUE = {".US": "ibkr", ".LSE": "lse", ".L": "lse",
+                       # F14 / CL-72, ruled 2026-10-16 (addendum 768): each
+                       # registered with its exchange's own published hours.
+                       ".HK": "hkex", ".AU": "asx", ".TO": "tsx"}
+
+#: Spot FX's daily bar closes on the venue the calendar calls "fx" (F14 /
+#: CL-72): a vendor convention registered at its latest measured candidate,
+#: provisional R-F14-1. `.KO` and every other suffix stay UNDETERMINED.
+FX_VENUE = "fx"
 
 
 class BarCompletenessMisuse(ValueError):
@@ -173,16 +181,18 @@ class Completeness:
 def venue_for(symbol: str) -> Optional[str]:
     """The venue whose calendar closes this symbol's bar, or None.
 
-    None is a real answer and the common one: `.FOREX`, `.HK`, `.AU` and
-    `.KO` have no registered calendar, and defaulting them to a venue that
-    does would be the inference this module exists to refuse.
+    None is a real answer: `.KO`, `.SW` and every suffix without a
+    registered calendar read None, and defaulting them to a venue that does
+    would be the inference this module exists to refuse. (`.FOREX`, `.HK`,
+    `.AU` and `.TO` read None until 2026-10-19, when F14 registered them on
+    Hussain's ruling of 2026-10-16, ledger addendum 768.)
     """
     text = str(symbol).strip().upper()
     klass = asset_class_of(text)
     if klass == CRYPTO:
         return "kraken"
     if klass == FX:
-        return None
+        return FX_VENUE
     if klass == EQUITY:
         for suffix, venue in EQUITY_SUFFIX_VENUE.items():
             if text.endswith(suffix):
@@ -241,9 +251,10 @@ def session_close_utc(venue: str, day: _dt.date, calendar=None
         return None
     if vc.always_open:
         return None
-    return _dt.datetime.combine(
-        day, vc.close_time, tzinfo=ZoneInfo(vc.timezone)).astimezone(
-            _dt.timezone.utc)
+    # F14 / CL-72: the calendar owns WHEN a daily bar closes - the closing
+    # print where it outlasts continuous trading, or a declared vendor bar
+    # close (spot FX). Before, this read `close_time` alone.
+    return vc.bar_close_utc(day)
 
 
 def completeness(bars: Sequence,

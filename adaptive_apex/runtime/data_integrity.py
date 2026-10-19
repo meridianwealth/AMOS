@@ -39,6 +39,18 @@ from collections import defaultdict, deque
 from dataclasses import dataclass, field
 
 from adaptive_apex.contracts.resolution import field_suffix
+from adaptive_apex.contracts import origin_time as _origin
+
+#: F14 / CL-72. A polled feed is STALE when its data is older than this many
+#: of our own median poll spacings. R1 - BASIS: `scripts/mc_connectivity.py`'s
+#: quote-state ladder (LIVE <= 2 polls, DEGRADED <= 6, STALE beyond; the FIX
+#: session heartbeat is the same shape), and checked against the venue: on
+#: 330 Kraken polls of 2026-10-19 the Ticker never stayed identical for more
+#: than 2 polls in a row.
+ORIGIN_STALE_POLLS = 6
+#: Floor on that allowance, so a fast poller is not refused on two quiet
+#: seconds. Chosen a priori: six 5-second polls, the live bot's cadence.
+ORIGIN_STALE_FLOOR_S = 30.0
 from adaptive_apex.execution.cost_registry import as_of_date
 
 #: Field suffixes that name a RESOLUTION rather than being part of the field's
@@ -136,6 +148,9 @@ class DataIntegrityGate:
         self.corporate_actions = corporate_actions
 
         self._last_ts: dict = {}
+        # F14 / CL-72: OUR poll cadence, kept apart from the data's own time.
+        self._obs_last: dict = {}
+        self._obs_spacings: dict = defaultdict(lambda: deque(maxlen=WINDOW))
         self._spacings: dict = defaultdict(lambda: deque(maxlen=WINDOW))
         self._prices: dict = defaultdict(lambda: deque(maxlen=WINDOW))
         self._last_seq: dict = {}
@@ -258,7 +273,13 @@ class DataIntegrityGate:
                 checks_run=tuple(run),
             )
 
-        verdict = self._check_staleness(symbol, ts, run, deferred)
+        # F14 / CL-72: a POLLED event carries `observed_at` beside its origin
+        # `ts`, and its freshness is the ORIGIN's age. A replayed bar carries
+        # no observation; its `ts` is its own and must advance, as before.
+        if _origin.origin_age(market_event) is not None:
+            verdict = self._check_origin_age(symbol, ts, market_event, run)
+        else:
+            verdict = self._check_staleness(symbol, ts, run, deferred)
         if verdict is not None:
             # The stream position advances even on a refusal — see `_advance`.
             # Only the spacing and price histories decline to learn from a bad
@@ -285,6 +306,49 @@ class DataIntegrityGate:
         return DataIntegrityVerdict(ok=True, checks_run=tuple(run),
                                     checks_deferred=tuple(deferred),
                                     detail=dict(notes))
+
+    def _check_origin_age(self, symbol, ts, market_event, run):
+        """A POLLED feed whose data has stopped moving (F14 / CL-72).
+
+        **Why the advance rule cannot be used here.** A venue that did not
+        change between two polls returns the same content, so its ORIGIN
+        repeats — measured on Kraken 2026-10-19, the Ticker was identical on
+        consecutive polls 20 times in 330 and for at most 2 polls in a row.
+        Refusing every repeat would refuse a live market; that is why the old
+        `ts = time.time()` stamp was chosen, and it made a frozen feed
+        invisible instead (`scripts/mc_connectivity.py`: 0.39 stale entries a
+        world on our clock, 0.00 on the price's own age).
+
+        **The rule.** STALE when the origin is older than
+        `ORIGIN_STALE_POLLS` of OUR median poll spacings, floored at
+        `ORIGIN_STALE_FLOOR_S`. Our cadence is read from `observed_at` only to
+        size the allowance; the verdict reads the data's own age.
+        """
+        obs = float(market_event[_origin.OBSERVED])
+        last_obs = self._obs_last.get(symbol)
+        if last_obs is not None and obs > last_obs:
+            self._obs_spacings[symbol].append(obs - last_obs)
+        self._obs_last[symbol] = obs if last_obs is None else max(obs, last_obs)
+        run.append("staleness:origin_age")
+        spacings = self._obs_spacings[symbol]
+        poll = statistics.median(spacings) if spacings else None
+        limit = (max(ORIGIN_STALE_FLOOR_S, ORIGIN_STALE_POLLS * poll)
+                 if poll else ORIGIN_STALE_FLOOR_S)
+        age = obs - ts
+        if age > limit:
+            return DataIntegrityVerdict(
+                ok=False,
+                reason=(f"the data has not moved for {age:.0f}s, beyond "
+                        f"{limit:.0f}s ({ORIGIN_STALE_POLLS} polls of "
+                        f"{poll or 0:.1f}s, floor {ORIGIN_STALE_FLOOR_S:.0f}s); "
+                        "the feed is frozen or the venue has stopped"),
+                event_kind="STALENESS_DETECTED",
+                checks_run=tuple(run),
+                detail={"origin_age_s": age, "limit_s": limit,
+                        "basis": market_event.get(_origin.BASIS),
+                        "shape": "ORIGIN_STALE"},
+            )
+        return None
 
     def _check_staleness(self, symbol, ts, run, deferred):
         """A feed that stopped updating, in the two shapes it actually takes.

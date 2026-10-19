@@ -65,6 +65,57 @@ class InvalidSymbolError(DataVendorError):
     """
 
 
+class VendorNotFoundError(InvalidSymbolError):
+    """The vendor answered 404 (or 410): it holds nothing under this name.
+
+    F14 / CL-66 (2026-10-19). Until this class existed `http_client` handed a
+    404 to `response.json()`, and EODHD's 404 body is the plain text
+    ``Ticker Not Found.`` — so the refusal was raised as
+    `MalformedVendorResponseError`, the status was lost, and the taxonomy
+    could only file it as a FAULT. Measured on the creation loop's own record:
+    13,223 rows across 206 symbols, each re-ask a CHARGED call (the vendor's
+    own limits page: *"Failed lookups are charged"*).
+
+    RFC 9110 §15.5.5: *"A 404 status code does not indicate whether this lack
+    of representation is temporary or permanent"* — so this is a REFUSAL to be
+    parked and re-asked late, never a permanent verdict.
+
+    Carries `code` and `headers` because `refusal.refusal_from_exception`
+    reads exactly those two attributes, the shape `urllib.error.HTTPError`
+    has; a typed error without them would be classified=False again.
+    """
+
+    def __init__(self, message: str, *, code: int = 404, headers=None):
+        super().__init__(message)
+        self.code = code
+        self.headers = dict(headers or {})
+
+
+class VendorQuotaExhaustedError(DataVendorError):
+    """The vendor answered 402: the plan's allowance is spent (QUOTA).
+
+    EODHD's limits page: once the daily limit is spent *"requests are refused
+    with HTTP 402"*, reset at midnight GMT. A resource reading, never a fault
+    and never a reason to blame the symbol."""
+
+    def __init__(self, message: str, *, code: int = 402, headers=None):
+        super().__init__(message)
+        self.code = code
+        self.headers = dict(headers or {})
+
+
+class VendorRequestRefusedError(DataVendorError):
+    """Any other 4xx the client does not name: the request was refused as
+    asked. Not retried (AWS Builders' Library: *"client errors should not be
+    retried with the same request"*), and its status travels with it so the
+    taxonomy, not this class, decides what it means."""
+
+    def __init__(self, message: str, *, code: int, headers=None):
+        super().__init__(message)
+        self.code = code
+        self.headers = dict(headers or {})
+
+
 class VendorCapabilityAbsent(DataVendorError):
     """No such vendor is registered, or the registered vendor does not
     declare the requested capability. Deliberately fatal — see rule 1 of

@@ -1,4 +1,5 @@
 import time
+from adaptive_apex.contracts import origin_time as _origin
 from datetime import datetime, timezone
 
 import requests
@@ -37,9 +38,8 @@ class BinanceAdapter(BaseConnector):
         ask = float(data["askPrice"])
         mid = (bid + ask) / 2.0
 
-        return {
+        event = {
             "event_id": f"binance-{symbol}-{int(time.time() * 1000)}",
-            "ts": time.time(),
             "symbol": symbol,
             "source": "binance",
             "quote": {
@@ -50,6 +50,13 @@ class BinanceAdapter(BaseConnector):
             },
             "venue_symbol": venue_symbol,
         }
+        # F14 / CL-72: `ts` is the ORIGIN time, never our poll; our clock
+        # rides as `observed_at` (`contracts/origin_time.py`).
+        if getattr(self, "_origin_seen", None) is None:
+            self._origin_seen = _origin.UnchangedSince()
+        return _origin.stamp(event, observed_at=time.time(),
+                             content=data,
+                             tracker=self._origin_seen, key=symbol)
 
     def fetch_klines(
         self,

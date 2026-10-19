@@ -1,0 +1,214 @@
+{
+ "gate": "mc_f14_fetch_and_time",
+ "plant": null,
+ "seeds": [
+  20261019,
+  14,
+  20261020
+ ],
+ "verdict": "GREEN",
+ "holds": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true,
+  "I7": true
+ },
+ "runs": {
+  "20261019": {
+   "I1": {
+    "rows": 63665,
+    "failed_asks": 22659,
+    "repeated_failed_asks": 21087,
+    "saved": 21087,
+    "saved_share_of_failed_asks": 0.9306,
+    "succeeded_asks": 41006,
+    "deferred_successes": 0,
+    "deferred_share": 0.0,
+    "holds": true
+   },
+   "I7": {
+    "shapes": {
+     "served-no->REFUSAL": 71,
+     "binance-1121->REFUSAL": 1148,
+     "eodhd-nonjson-404->REFUSAL": 203
+    },
+    "holds": true
+   },
+   "I2": {
+    "worlds": 40,
+    "estate_absent_waste": 81681,
+    "estate_outage_waste": 53000,
+    "estate_requests": 720000,
+    "estate_throttled": 120000,
+    "estate_useful": 465319,
+    "policy_absent_waste": 1726,
+    "policy_outage_waste": 588,
+    "policy_requests": 548453,
+    "policy_throttled": 1874,
+    "policy_useful": 544265,
+    "worst_sweep_loss_x1000": 0,
+    "useful_lost_share": -0.1697,
+    "holds": true
+   },
+   "I3": {
+    "series": 1894,
+    "newly_admitted_session": 988,
+    "violations": 0,
+    "violation_sample": [],
+    "holds": true
+   },
+   "I4": {
+    "series": 212,
+    "gained": 171,
+    "violations": 0,
+    "violation_sample": [],
+    "holds": true
+   },
+   "I5": {
+    "worlds": 200,
+    "healthy_false_stale_rate": 0.0,
+    "frozen_detected_in_time": 200,
+    "holds": true
+   },
+   "I6": {
+    "frozen_unchanged": true,
+    "paths_live": true,
+    "hunt_names_live": true,
+    "resolves_live": true,
+    "holds": true
+   }
+  },
+  "14": {
+   "I1": {
+    "rows": 63665,
+    "failed_asks": 22659,
+    "repeated_failed_asks": 21087,
+    "saved": 21087,
+    "saved_share_of_failed_asks": 0.9306,
+    "succeeded_asks": 41006,
+    "deferred_successes": 0,
+    "deferred_share": 0.0,
+    "holds": true
+   },
+   "I7": {
+    "shapes": {
+     "served-no->REFUSAL": 71,
+     "binance-1121->REFUSAL": 1148,
+     "eodhd-nonjson-404->REFUSAL": 203
+    },
+    "holds": true
+   },
+   "I2": {
+    "worlds": 40,
+    "estate_absent_waste": 85551,
+    "estate_outage_waste": 52750,
+    "estate_requests": 720000,
+    "estate_throttled": 120000,
+    "estate_useful": 461699,
+    "policy_absent_waste": 1809,
+    "policy_outage_waste": 607,
+    "policy_requests": 546583,
+    "policy_throttled": 1500,
+    "policy_useful": 542667,
+    "worst_sweep_loss_x1000": 0,
+    "useful_lost_share": -0.1754,
+    "holds": true
+   },
+   "I3": {
+    "series": 1894,
+    "newly_admitted_session": 988,
+    "violations": 0,
+    "violation_sample": [],
+    "holds": true
+   },
+   "I4": {
+    "series": 212,
+    "gained": 171,
+    "violations": 0,
+    "violation_sample": [],
+    "holds": true
+   },
+   "I5": {
+    "worlds": 200,
+    "healthy_false_stale_rate": 0.0,
+    "frozen_detected_in_time": 200,
+    "holds": true
+   },
+   "I6": {
+    "frozen_unchanged": true,
+    "paths_live": true,
+    "hunt_names_live": true,
+    "resolves_live": true,
+    "holds": true
+   }
+  },
+  "20261020": {
+   "I1": {
+    "rows": 63665,
+    "failed_asks": 22659,
+    "repeated_failed_asks": 21087,
+    "saved": 21087,
+    "saved_share_of_failed_asks": 0.9306,
+    "succeeded_asks": 41006,
+    "deferred_successes": 0,
+    "deferred_share": 0.0,
+    "holds": true
+   },
+   "I7": {
+    "shapes": {
+     "served-no->REFUSAL": 71,
+     "binance-1121->REFUSAL": 1148,
+     "eodhd-nonjson-404->REFUSAL": 203
+    },
+    "holds": true
+   },
+   "I2": {
+    "worlds": 40,
+    "estate_absent_waste": 77931,
+    "estate_outage_waste": 56250,
+    "estate_requests": 720000,
+    "estate_throttled": 120000,
+    "estate_useful": 465819,
+    "policy_absent_waste": 1692,
+    "policy_outage_waste": 665,
+    "policy_requests": 545552,
+    "policy_throttled": 1824,
+    "policy_useful": 541371,
+    "worst_sweep_loss_x1000": 0,
+    "useful_lost_share": -0.1622,
+    "holds": true
+   },
+   "I3": {
+    "series": 1894,
+    "newly_admitted_session": 988,
+    "violations": 0,
+    "violation_sample": [],
+    "holds": true
+   },
+   "I4": {
+    "series": 212,
+    "gained": 171,
+    "violations": 0,
+    "violation_sample": [],
+    "holds": true
+   },
+   "I5": {
+    "worlds": 200,
+    "healthy_false_stale_rate": 0.0,
+    "frozen_detected_in_time": 200,
+    "holds": true
+   },
+   "I6": {
+    "frozen_unchanged": true,
+    "paths_live": true,
+    "hunt_names_live": true,
+    "resolves_live": true,
+    "holds": true
+   }
+  }
+ },
+ "note": "3 seed(s); plant none; 7 of 7 invariants hold"
+}

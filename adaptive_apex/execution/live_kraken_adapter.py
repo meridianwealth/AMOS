@@ -37,6 +37,7 @@ share one balance — stated, not split).
 from __future__ import annotations
 
 import time
+from adaptive_apex.contracts import origin_time as _origin
 import hmac
 import hashlib
 import base64
@@ -488,7 +489,7 @@ class LiveKrakenAdapter(LiveAdapterBase):
         mid = (bid + ask) / 2.0
         spread_bps = ((ask - bid) / mid) * 10_000.0 if mid > 0 else 999_999.0
 
-        return {
+        event = {
             "symbol": symbol,
             "venue": "kraken",
             # Apex's live/paper orders against Kraken are market orders.
@@ -498,9 +499,16 @@ class LiveKrakenAdapter(LiveAdapterBase):
             "ask": ask,
             "mid": mid,
             "spread_bps": spread_bps,
-            "ts": time.time(),
             "raw": ticker,
         }
+        # F14 / CL-72: `ts` is the ORIGIN time, never our poll. Kraken's
+        # REST Ticker carries no timestamp, so the origin is the first poll
+        # at which this exact ticker content was seen (UNCHANGED_SINCE): a
+        # frozen feed now AGES, where `time.time()` made it read fresh.
+        if getattr(self, "_origin_seen", None) is None:
+            self._origin_seen = _origin.UnchangedSince()
+        return _origin.stamp(event, observed_at=time.time(), content=ticker,
+                             tracker=self._origin_seen, key=symbol)
 
     def get_ohlc_bars(
         self,

@@ -68,14 +68,19 @@ MIN_PEERS = 10
 VRP_INDEX = ("SPUS.US", "HLAL.US", "ISUS.LSE")
 LEADER = "BTC-USD.CC"
 
-#: The feed each family reads, and who produces it. "none" is a finding:
-#: the CSV was written once and nothing in the tree refreshes it.
+#: The feed each family reads, and who produces it. ~~"none" is a finding:
+#: the CSV was written once and nothing in the tree refreshes it.~~
+#: *(Struck 2026-10-19, F14 / CL-10, CL-214: both feeds now have a producer,
+#: `data_vendors/aux_feeds.py`, run at the creation loop's sweep start; it
+#: writes under data/aux and leaves the artifacts originals frozen.)*
 FEEDS = {
-    "aux_trend": ("hash-rate", "artifacts/onchain_series_raw.csv",
-                  "no producer in the tree (data_vendors/onchain_adapter.py "
-                  "fetches, nothing writes the CSV)"),
-    "aux_extreme": ("trin", "artifacts/breadth_series_raw.csv",
-                    "scripts/build_breadth_series.py, unscheduled"),
+    "aux_trend": ("hash-rate", "data/aux/onchain_series.csv",
+                  "data_vendors/aux_feeds.py (produce_onchain), at the "
+                  "creation loop's sweep start"),
+    "aux_extreme": ("trin", "data/aux/breadth_series.csv",
+                    "data_vendors/aux_feeds.py (produce_breadth over "
+                    "scripts/build_breadth_series.py), at the creation "
+                    "loop's sweep start"),
     "vrp_timing": ("vix", "data/loop_state/cross_asset_panel.json",
                    "the cross-asset loop (scripts/cross_asset_loop.py), "
                    "under the daemon manager"),
@@ -259,7 +264,8 @@ class ScopeContext:
             if _days(last, data_date) > STALE_DAYS:
                 return Scope(False, "volume stale", stale_feed=(
                     f"vol.{sym}", last, f"data/cache/{_stem(sym)}_ohlcv.csv",
-                    "the market-data cache (eodhd OHLCV / Binance companion)"))
+                    "data_vendors/aux_feeds.py (produce_own_volume) over the "
+                    "market-data cache (eodhd OHLCV)"))
             return Scope(True, "own daily volume", {"ticker": sym})
         if family == "vrp_timing":
             if sym.upper() not in VRP_INDEX:

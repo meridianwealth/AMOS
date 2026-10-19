@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import os
 import time
+from adaptive_apex.contracts import origin_time as _origin
 from typing import Optional
 
 import requests
@@ -111,9 +112,8 @@ class KrakenAdapter(BaseConnector):
         last = float(pair_data["c"][0])
         mid = (bid + ask) / 2.0
 
-        return {
+        event = {
             "event_id": f"kraken-{symbol}-{int(time.time() * 1000)}",
-            "ts": time.time(),
             "symbol": symbol,
             "source": "kraken",
             # Apex's live/paper orders against Kraken are market orders.
@@ -127,3 +127,10 @@ class KrakenAdapter(BaseConnector):
             "venue_symbol": venue_symbol,
             "venue_pair_key": pair_key,
         }
+        # F14 / CL-72: `ts` is the ORIGIN time, never our poll; our clock
+        # rides as `observed_at` (`contracts/origin_time.py`).
+        if getattr(self, "_origin_seen", None) is None:
+            self._origin_seen = _origin.UnchangedSince()
+        return _origin.stamp(event, observed_at=time.time(),
+                             content=pair_data,
+                             tracker=self._origin_seen, key=symbol)

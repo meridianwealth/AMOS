@@ -55,14 +55,20 @@ OUT = REPO / "artifacts" / "breadth_series_raw.csv"
 MIN_NAMES = 100
 
 
-def main() -> int:
-    if not VOLUME.exists():
-        print(f"{VOLUME} absent — run scripts/fetch_constituent_volume.py")
+def main(volume=None, out=None) -> int:
+    """`volume` and `out` default to the frozen artifacts paths, so a bare run
+    is exactly what it was. F14 / CL-10: `data_vendors/aux_feeds.py` passes
+    the LIVE paths under data/aux, so the daily producer never rewrites the
+    append-only artifacts originals."""
+    VOLUME_ = pathlib.Path(volume) if volume else VOLUME
+    OUT_ = pathlib.Path(out) if out else OUT
+    if not VOLUME_.exists():
+        print(f"{VOLUME_} absent — run scripts/fetch_constituent_volume.py")
         return 1
 
     # symbol -> {date: (volume, close)}
     series: dict = {}
-    with VOLUME.open(encoding="utf-8") as fh:
+    with VOLUME_.open(encoding="utf-8") as fh:
         r = csv.reader(fh)
         next(r)
         for sym, d, vol, px in r:
@@ -117,15 +123,15 @@ def main() -> int:
                      round(math.log(trin), 6), round(pct_adv, 6),
                      round(ad_ratio, 6)))
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    with OUT.open("w", newline="", encoding="utf-8") as fh:
+    OUT_.parent.mkdir(parents=True, exist_ok=True)
+    with OUT_.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["", "trin", "advancing", "declining", "names",
                     "log_trin", "pct_advancing", "ad_ratio"])
         w.writerows(rows)
 
     tv = sorted(r[1] for r in rows)
-    print(f"  {len(rows)} days -> {OUT.relative_to(REPO)}")
+    print(f"  {len(rows)} days -> {OUT_}")
     print(f"  {thin} days omitted as thin (< {MIN_NAMES} names reporting)")
     print(f"  span {rows[0][0]} -> {rows[-1][0]}")
     print(f"  TRIN  median {tv[len(tv)//2]:.3f}  "

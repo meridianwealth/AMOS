@@ -25,9 +25,28 @@ from .exceptions import (
     MalformedVendorResponseError,
     VendorAuthenticationError,
     VendorConnectionDroppedError,
+    VendorNotFoundError,
+    VendorQuotaExhaustedError,
     VendorRateLimitError,
+    VendorRequestRefusedError,
     VendorTimeoutError,
 )
+
+
+def _carry(exc, status: int, headers) -> Exception:
+    """Attach the HTTP status and headers to a typed vendor error.
+
+    F14 / CL-66: `refusal.refusal_from_exception` classifies by `exc.code`
+    and reads Retry-After from `exc.headers` - the attributes
+    `urllib.error.HTTPError` carries. An error raised here without them
+    reached the taxonomy as `classified=False` and was filed as a FAULT,
+    whatever the vendor had actually said."""
+    exc.code = status
+    try:
+        exc.headers = dict(headers or {})
+    except Exception:                                  # pragma: no cover
+        exc.headers = {}
+    return exc
 
 
 @dataclass(frozen=True)
@@ -71,6 +90,11 @@ class VendorHttpClient:
         neither is transient, so retrying either just delays an inevitable
         failure. Timeouts, dropped connections, 429s and 5xx are retried,
         bounded by `RetryPolicy.max_attempts`.
+
+        A 404/410, a 402 and any other 4xx also raise immediately, each as its
+        own type carrying `code` and `headers` (F14 / CL-66). This is the ONE
+        in-request retry layer; whether the request is asked again on a later
+        sweep is `fetch_memory`'s decision, never this loop's.
         """
         params = dict(params or {})
         last_exc: Exception | None = None
@@ -101,16 +125,35 @@ class VendorHttpClient:
                     retry_after_seconds = (
                         float(retry_after) if retry_after is not None else None
                     )
-                    last_exc = VendorRateLimitError(
+                    last_exc = _carry(VendorRateLimitError(
                         self._redact(f"rate limited (429) calling {url}"),
                         retry_after_seconds=retry_after_seconds,
-                    )
+                    ), 429, response.headers)
                 elif response.status_code >= 500:
-                    last_exc = VendorConnectionDroppedError(
+                    last_exc = _carry(VendorConnectionDroppedError(
                         self._redact(
                             f"server error ({response.status_code}) calling {url}"
                         )
-                    )
+                    ), response.status_code, response.headers)
+                elif response.status_code in (404, 410):
+                    # F14 / CL-66: EODHD answers an unknown ticker with 404 and
+                    # the plain-text body "Ticker Not Found." (measured
+                    # 2026-10-19). Before this branch the body went to
+                    # `.json()` and the refusal was raised as a malformed
+                    # response. Not retried: the same request cannot succeed.
+                    raise _carry(VendorNotFoundError(self._redact(
+                        f"not found ({response.status_code}) calling {url}"),
+                        code=response.status_code), response.status_code,
+                        response.headers)
+                elif response.status_code == 402:
+                    raise _carry(VendorQuotaExhaustedError(self._redact(
+                        f"quota exhausted (402) calling {url}")),
+                        402, response.headers)
+                elif 400 <= response.status_code < 500:
+                    raise _carry(VendorRequestRefusedError(self._redact(
+                        f"request refused ({response.status_code}) calling "
+                        f"{url}"), code=response.status_code),
+                        response.status_code, response.headers)
                 else:
                     try:
                         return response.json()

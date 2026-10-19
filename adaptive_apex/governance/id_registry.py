@@ -710,6 +710,14 @@ CPB_DISPOSITION: dict = {
 #: FOLDED_DONE here means built and verified with no register row owed —
 #: CL-89's alerts layer, closed from the outbox's first delivered digest.
 CL_DISPOSITION: dict = {
+    # F14 VENDOR-FETCH-AND-TIME (prod-49, 2026-10-19): the fetch memory (CL-66),
+    # the session-aware floor (CL-16), origin time and the ruled calendars
+    # (CL-72), the aux producers (CL-10, CL-214) - row L75.
+    "10": "CR-VENDOR-FETCH-AND-TIME",
+    "16": "CR-VENDOR-FETCH-AND-TIME",
+    "66": "CR-VENDOR-FETCH-AND-TIME",
+    "72": "CR-VENDOR-FETCH-AND-TIME",
+    "214": "CR-VENDOR-FETCH-AND-TIME",
     # L28 — F01: the four built-and-never-called overfitting validators, wired
     # onto every judged row in SHADOW (addendum 639). Two of the five rows'
     # absence claims were FALSE (CL-28 has one caller, itself unwired; CL-29's

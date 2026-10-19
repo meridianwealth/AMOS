@@ -769,7 +769,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: disk in the vault and not yet committed, each its own session's. So from the literal before: -1 is
 #: CL-312's and the rest is those rows, RAISED and NAMED, never claimed.
 #: ~~UNFOLDED_CL_BASELINE = 49   # 2026-10-19 by the F86 fold (prod-8a, addendum 793; -4: CL-291, CL-293, CL-294, CL-296 folded onto L74 CR-WORK-ORDER-RETIREMENT) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (HEAD HEAD plus exactly these four dispositions) against the live vault, which carries peers' door rows not yet disposed (the measurement line in addendum 793 names them)~~
-UNFOLDED_CL_BASELINE = 50   # 2026-10-19 by the F20 / CL-312 fold (prod-2f, addendum 794; -1: CL-312 folded onto I12 HC-WIRED-REACH; +9 peers' uncommitted door rows CL-316..CL-324 named above) MEASURED against the live vault, which this fixture reads; 41 against vault HEAD-plus-mine
+#: ~~UNFOLDED_CL_BASELINE = 50~~
+UNFOLDED_CL_BASELINE = 46   # LOWERED 2026-10-19 by the F14 fold (prod-49; CL-10, CL-16, CL-66, CL-72, CL-214 folded onto L75 CR-VENDOR-FETCH-AND-TIME; and +1 for CL-325, logged through the door by prod-2f at 7480b71 and OPEN, so HEAD's 50 read 51 before this fold) MEASURED with build_index() and this file's own filter against the live vault on the blob committed
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1217,6 +1218,8 @@ UNFOLDED_CL_BASELINE = 50   # 2026-10-19 by the F20 / CL-312 fold (prod-2f, adde
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    # F14 (prod-49, 2026-10-19, row L75 CR-VENDOR-FETCH-AND-TIME)
+    "10", "16", "66", "72", "214",
     "19",     # L13 CR-SWEEP-STAGES (addendum 618)
     "22",     # L09 CR-SCREEN-CORE (addendum 609)
     "36",     # L05 CR-DOOR-SELF-STATING (addendum 589)

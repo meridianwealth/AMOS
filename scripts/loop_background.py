@@ -615,6 +615,27 @@ def hunt_floor_bars(interval: str) -> int:
         return HUNT_FLOOR_DAILY_BARS
     return int(round(HUNT_FLOOR_DAILY_BARS * per_day))
 
+def session_floor_bars(series, interval: str) -> int:
+    """The hunt floor in bars for an intraday series, measured on the series.
+
+    F14 / CL-16. `hunt_floor_bars` carries 504 days at 24 trading hours a
+    day. A session venue trades a fraction of that, so its floor in bars is
+    504 times the series' own MEDIAN bars per trading date (derived from the
+    data, never assumed per venue), capped at the 24-hour figure so a
+    continuous venue reads exactly what it always read."""
+    from collections import Counter
+    per_date = Counter(str(d)[:10] for d, _ in series)
+    full = hunt_floor_bars(interval)
+    if not per_date:
+        return full
+    counts = sorted(per_date.values())
+    median = counts[len(counts) // 2]
+    per_day = HUNT_BARS_PER_DAY.get(str(interval))
+    if per_day is None:
+        return full
+    return min(full, int(round(HUNT_FLOOR_DAILY_BARS * min(per_day, median))))
+
+
 BARS_PER_YEAR = {"15m": 4 * 24 * 365, "1h": 24 * 365,
                  "4h": 6 * 365, "8h": 3 * 365, "1d": 252}
 #: The hunt configuration — WHAT to search (intervals per class, the
@@ -1936,6 +1957,20 @@ def main() -> None:
     n_next = 1 + sum(1 for t in pool_ids
                      if t.startswith("S-BG-") and "-PILOT" not in t)
 
+    # F14 / CL-10, CL-214: the aux feeds the F04 families read had no
+    # producer; each is refreshed here when its newest date is a day old,
+    # into data/aux (the artifacts originals stay frozen). Orchestration
+    # clock; a failed producer is a recorded row, never a stopped sweep.
+    try:
+        from adaptive_apex.data_vendors import aux_feeds as _AF
+        from adaptive_apex.data_vendors import fetch_memory as _fm
+        for _r in _AF.refresh_due(str(REPO), _fm.orchestration_now()):
+            if _r.get("due"):
+                log(f"aux feed {_r['feed']}: {_r['why']} -> "
+                    + ("ok" if _r.get("ok") else _r.get("error", "?")))
+    except Exception as exc:                            # noqa: BLE001
+        log(f"aux feed refresh unavailable: {type(exc).__name__}: {exc}")
+
     hunt = yaml.safe_load(HUNT_CONFIG.read_text(encoding="utf-8")) \
         if HUNT_CONFIG.exists() else {}
     hunt_ivs = hunt.get("intervals", {})
@@ -2031,6 +2066,14 @@ def main() -> None:
                 _quota_spent=_quota_spent, _run_by_arm=_run_by_arm,
                 _cap_by_arm=_cap_by_arm, _deferred_by_arm=_deferred_by_arm)
             done.add(f"{cell_ctx.sym}|*")
+
+    # F14 / CL-66: what the fetch memory parked, paused and deferred this
+    # sweep — every deferral is counted here, so nothing is thinned silently.
+    try:
+        from adaptive_apex.data_vendors import fetch_memory as _fm
+        log(_fm.shared(str(REPO)).line())
+    except Exception as exc:                            # noqa: BLE001
+        log(f"fetch memory line unavailable: {type(exc).__name__}: {exc}")
 
     # Sweep-end learning records (item 14 S2). Guarded: a record never
     # breaks the sweep, and a failure is written as such.
@@ -3006,6 +3049,25 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
          if spec.get("trade_via") else "") + \
         ("; RESEARCH-ONLY: " + str(spec.get("nearest_halal", ""))
          if cls == "research_only" else "")
+    # F14 / CL-66: the fetch path's MEMORY. Until 2026-10-19 every failure
+    # below was asked again on the next sweep whatever the vendor had said —
+    # 3,015 (cell, error) pairs ten times or more, the worst 209 times, and
+    # each EODHD 404 a charged call. `fetch_memory` decides WHEN the vendor
+    # is asked again (park a refusal, pause a throttled or spent vendor,
+    # back off a fault, a breaker per vendor, a retry budget); it never
+    # decides whether data already HELD is used — a deferred key with a
+    # cache is served from it, unrefreshed. Clock use is ORCHESTRATION.
+    from adaptive_apex.data_vendors import fetch_memory as _fm
+    _mem = _fm.shared(str(REPO))
+    _fm_now = _fm.orchestration_now()
+    try:
+        _fm_vendor = vendor_for_symbol(sym, hunt_iv)
+    except Exception:                                   # noqa: BLE001
+        _fm_vendor = "unrouted"
+    _fm_dec = _mem.decide(iv_key, vendor=_fm_vendor, now=_fm_now)
+    if not _fm_dec.ask:
+        if not _fm.cache_answers(spec, hunt_iv):
+            return None            # remembered in the memory's store; no row
     try:
         # In continuous mode the cache refreshes when its last
         # bar is older than the wall-clock day — clock use is
@@ -3013,7 +3075,7 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
         # decision input: every trial below is dated by the
         # DATA's own last bar, deterministically.
         refresh = False
-        if args.continuous:
+        if args.continuous and _fm_dec.ask:
             import datetime as _dt
             cached = get_bars(spec, interval=hunt_iv,
                               fetched_on=run_on)
@@ -3021,9 +3083,14 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
             refresh = cached and cached[-1][0][:10] < today
         series = get_bars(spec, interval=hunt_iv,
                           fetched_on=run_on, refresh=refresh)
+        if _fm_dec.ask:
+            _mem.record_success(iv_key, vendor=_fm_vendor, now=_fm_now)
     except IntradayUnavailable as exc:
-        mark(iv_key, f"vendor-blocked: {str(exc)[:90]}",
-             refusal=_refusal_row(exc, sym, hunt_iv))
+        _rr = _refusal_row(exc, sym, hunt_iv)
+        mark(iv_key, f"vendor-blocked: {str(exc)[:90]}", refusal=_rr)
+        _mem.record_failure(iv_key, vendor=_fm_vendor, now=_fm_now,
+                            refusal=_rr, exc_type=type(exc).__name__,
+                            detail=str(exc)[:160])
         return None
     except Exception as exc:
         # The MESSAGE, not just the class name. Until 2026-09-24 this
@@ -3036,8 +3103,12 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
         # TRANSIENT one (429: we asked too fast). That distinction
         # must exist before anything records an availability verdict,
         # or a rate limit becomes a permanent blacklist.
+        _rr = _refusal_row(exc, sym, hunt_iv)
         mark(iv_key, f"no data: {type(exc).__name__}: {str(exc)[:90]}",
-             refusal=_refusal_row(exc, sym, hunt_iv))
+             refusal=_rr)
+        _mem.record_failure(iv_key, vendor=_fm_vendor, now=_fm_now,
+                            refusal=_rr, exc_type=type(exc).__name__,
+                            detail=str(exc)[:160])
         return None
     # F29 (CL-120): WHICH BYTES this series came from — the cache file's
     # published identity (`content_digest`, its vintage date) read from the
@@ -3089,6 +3160,15 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
     # 5.25 days of 15-minute history, which is why 98.1% of intraday
     # cells died on DATA after passing this gate.
     floor = hunt_floor_bars(hunt_iv)
+    # F14 / CL-16: X18 / R7's ruled duration is 504 TRADING days. The table
+    # above expresses it at 24 trading hours a day, which is true of a
+    # continuous venue and of nothing else: a US equity's 15m series holds
+    # ~26-31 bars a trading day, so SPY's six years (39,399 bars) failed a
+    # "two-year" floor of 48,384. On a session venue the floor in bars is
+    # 504 of THIS series' own trading days — its median bars per date,
+    # never above the table's 24-hour figure, so no continuous series moves.
+    if hunt_iv not in ("1d", "daily") and series:
+        floor = session_floor_bars(series, hunt_iv)
     if len(series) < floor:
         mark(iv_key, f"gate: {len(series)} bars < {floor} "
                      f"({hunt_iv} floor, same duration as 504 daily)")

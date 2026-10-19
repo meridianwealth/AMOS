@@ -605,9 +605,24 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
             with urllib.request.urlopen(req, timeout=60) as r:
                 batch = json.loads(r.read())
         except urllib.error.HTTPError as exc:
-            raise IntradayUnavailable(
+            # F14 / CL-66: the STATUS travels with the refusal (`code`,
+            # `headers`, the attributes `refusal.refusal_from_exception`
+            # reads), and the sentence says what the status means. Until
+            # 2026-10-19 every status read "the plan's entitlement, not the
+            # data", and a 404 - the vendor holding no bars for this symbol,
+            # 57 asks for each of 300.HK and the .TSE names in one week - was
+            # filed as a FAULT that could only be asked again.
+            meaning = ("the vendor holds no bars for this symbol"
+                       if exc.code in (404, 410) else
+                       "the plan's entitlement, not the data"
+                       if exc.code in (401, 402, 403) else
+                       "the vendor's answer")
+            err = IntradayUnavailable(
                 f"{symbol}: EODHD intraday {native} refused with HTTP "
-                f"{exc.code} — the plan's entitlement, not the data") from exc
+                f"{exc.code} — {meaning}")
+            err.code = exc.code
+            err.headers = dict(exc.headers or {}) if exc.headers else {}
+            raise err from exc
         if isinstance(batch, list):
             for b in batch:
                 close = b.get("close")

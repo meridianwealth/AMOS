@@ -3,6 +3,7 @@ import requests
 from dataclasses import dataclass
 from typing import Any, Dict, Optional, List
 import time
+from adaptive_apex.contracts import origin_time as _origin
 
 
 """
@@ -143,9 +144,8 @@ class IBKRAdapter:
             ts_utc=str(ts),
         )
 
-        return {
+        event = {
             "event_id": f"ibkr-{symbol}-{int(time.time() * 1000)}",
-            "ts": time.time(),
             "symbol": symbol,
             "source": "ibkr",
             "quote": {
@@ -158,6 +158,16 @@ class IBKRAdapter:
             "raw_snapshot": row,
             "conid": conid,
         }
+        # F14 / CL-72: `ts` is the ORIGIN time, never our poll; our clock
+        # rides as `observed_at` (`contracts/origin_time.py`).
+        if getattr(self, "_origin_seen", None) is None:
+            self._origin_seen = _origin.UnchangedSince()
+        # IBKR's snapshot carries `_updated`, the venue's own update
+        # time in epoch ms: a VENUE_TIME origin where present.
+        return _origin.stamp(
+            event, observed_at=time.time(),
+            venue_time=_origin.venue_time_ms(row.get("_updated")),
+            content=row, tracker=self._origin_seen, key=symbol)
 
     def heartbeat(self) -> Dict[str, Any]:
         r = self.s.get(self._url("/v1/api/iserver/heartbeat"), timeout=self.cfg.timeout_s)

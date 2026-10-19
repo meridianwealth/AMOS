@@ -197,6 +197,22 @@ AUX_FILES = (REPO / "artifacts" / "onchain_series_raw.csv",
              # Leader prices for lead-lag, written as px.<TICKER>.
              REPO / "artifacts" / "leader_prices_raw.csv")
 _AUX: dict = {}
+#: F14 / CL-10: the (path, mtime) set the cached `_AUX` was read from. A
+#: long-running loop held its first reading for the life of the process, so a
+#: refreshed feed was never seen; now a changed file is re-read.
+_AUX_STAMP: tuple = ()
+
+
+def _aux_paths() -> tuple:
+    """The aux files to read: each feed's LIVE copy under data/aux where the
+    producer (`data_vendors/aux_feeds.py`) has written one, else the frozen
+    artifacts original listed in `AUX_FILES`."""
+    try:
+        from adaptive_apex.data_vendors import aux_feeds as _AF
+        return tuple(pathlib.Path(_AF.resolve(str(REPO), n)) for n in
+                     ("onchain", "breadth", "etf_volume", "leader_prices"))
+    except Exception:                                   # noqa: BLE001
+        return AUX_FILES
 
 
 def load_aux() -> dict:
@@ -209,10 +225,19 @@ def load_aux() -> dict:
     conditioning on one carries that as a stated gap, on the same footing as
     a regime label whose provenance is unstated.
     """
-    global _AUX
-    if _AUX:
+    global _AUX, _AUX_STAMP
+    paths = _aux_paths()
+    stamp = tuple((str(p), p.stat().st_mtime if p.exists() else None)
+                  for p in paths)
+    # A dict that was never read from files (`_AUX_STAMP` empty: set by a
+    # caller, as the volume_spike exposure test's fixture does) is returned
+    # as it is - the pre-F14 contract. Only a reading OF FILES is renewed,
+    # and only when one of those files changed.
+    if _AUX and (not _AUX_STAMP or stamp == _AUX_STAMP):
         return _AUX
-    for path in AUX_FILES:
+    _AUX = {}
+    _AUX_STAMP = stamp
+    for path in paths:
         if not path.exists():
             continue
         with path.open(encoding="utf-8") as fh:

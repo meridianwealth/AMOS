@@ -1077,6 +1077,26 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-49's F14 VENDOR-FETCH-AND-TIME (2026-10-19). Read before declaring.
+    # Neither file writes a record under artifacts/: both name the folder only
+    # to leave its originals FROZEN.
+    'scripts/mc_f14_fetch_and_time.py': {
+        'frozen.write_text(",hash-rate\\n2026-08-24,1.0\\n", encoding="utf-8")':
+            "I6's planted frozen original inside a tempfile.TemporaryDirectory scratch root, "
+            "removed per run; the gate's record goes through gate_report.write_record only",
+    },
+    'tools/fold_pending/F14_apply_fold.py': {
+        'with open(a.out, "w", encoding="utf-8", newline="") as fh:':
+            "the F14 vault apply script's one writer: the vault register (or a scratch "
+            "copy of it) named by --out; it mentions the artifacts folder only inside a "
+            "register cell's prose and writes no record there",
+    },
+    'adaptive_apex/data_vendors/aux_feeds.py': {
+        'with open(tmp, "w", encoding="utf-8", newline="") as fh:':
+            "the aux producers' one writer (_durable_write): a temp file beside its target "
+            "under data/aux, landed by durable_replace; the artifacts originals are read, "
+            "never written",
+    },
     # prod-2f's CL-312 citation-site gate (2026-10-19, F20-HEALTH-ESTATE).
     # Read before declaring. Every scratch write goes through ONE helper
     # (_put): planted repositories under tempfile.mkdtemp, removed per run;
