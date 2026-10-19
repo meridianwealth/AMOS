@@ -597,3 +597,62 @@ def test_q7f_the_builder_carries_through_a_second_close_only_hand(tmp_path):
     AS.hand(KEY, "s3", by="a", on="2026-11-03", rows=[], root=led, close_only=True)
     a = AS.current(KEY, root=led)
     assert (a.close_only, a.built_by, a.built_on) == (True, "s1", "2026-11-01")
+
+
+
+# ---- pre-registration addendum 9 (sha1 cda5aec3): CL-337, plants Q8-Q8c ------
+def _q8(tmp_path, live_red, head_red, *, peer=False):
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path / "led")
+    kw = dict(at_head_f=lambda fs: (True, []), tests_f=lambda ts: (not live_red, "live", list(live_red)),
+              head_rerun_f=lambda ns: [n for n in ns if n in head_red])
+    if peer:
+        kw = dict(at_head_f=lambda fs: (False, ["pkg.py"]) if "pkg.py" in fs else (True, []),
+                  claims_f=_q5_claims, head_text_f=lambda f: "X = 1\n\ndef f():\n    return 1\n",
+                  work_text_f=lambda f: "X = 2\n\ndef f():\n    return 1\n",
+                  tests_f=lambda ts: (True, "live green", []),
+                  head_run_f=lambda ts: (not head_red, "head", list(head_red)))
+    return HC.verify(KEY, state=AS.load(tmp_path / "led"),
+                     clusters={KEY: SimpleNamespace(key=KEY, rows=("901",), files=("pkg.py",))},
+                     open_rows=set(), ledger="", handoff_rows=[], known_cl=lambda i: True,
+                     is_commit_f=lambda t: False, is_ancestor_f=lambda t: True,
+                     select_f=lambda f, extra=(): ["tests/test_q.py"], exists_f=lambda t: True,
+                     open_rows_f=lambda: {}, **kw)
+
+
+def test_q8_every_red_is_named_with_its_reading_and_none_is_cut(tmp_path):
+    reds = [f"tests/test_q.py::test_{i}" for i in range(5)]
+    v = _q8(tmp_path, reds, set(reds))
+    ok, why = v["checks"]["T"]
+    assert not ok and v["reds"] == {n: "HEAD_AND_LIVE" for n in reds}, v["reds"]
+    for n in reds:
+        assert f"{n} [red at HEAD and in the live tree]" in why, why
+
+
+def test_q8b_a_mixed_reading_names_each_red_by_where_it_was_red(tmp_path):
+    reds = [f"tests/test_q.py::test_{i}" for i in range(3)]
+    v = _q8(tmp_path, reds, {reds[2]})
+    ok, why = v["checks"]["T"]
+    assert not ok and v["reds"] == {reds[0]: "LIVE_ONLY", reds[1]: "LIVE_ONLY",
+                                     reds[2]: "HEAD_AND_LIVE"}, v["reds"]
+    assert f"{reds[2]} [red at HEAD and in the live tree]" in why
+    assert reds[0] in why and reds[1] in why and "red only in the live tree" in why, why
+
+
+def test_q8c_a_red_read_in_the_head_worktree_says_so(tmp_path):
+    v = _q8(tmp_path, [], {"tests/test_q.py::test_ok"}, peer=True)
+    ok, why = v["checks"]["T"]
+    assert not ok and v["reds"] == {"tests/test_q.py::test_ok": "HEAD_WORKTREE"}, v["reds"]
+    assert "tests/test_q.py::test_ok [read only in a worktree of HEAD]" in why, why
+
+
+def test_q8_twin_no_red_records_no_reading(tmp_path):
+    v = _q8(tmp_path, [], set())
+    ok, why = v["checks"]["T"]
+    assert ok and v["reds"] == {} and "[" not in why, why
+
+
+def test_q8d_the_recorded_verdict_carries_each_reds_reading():
+    b = AS._brief({"passed": False, "missing": ["T: x"], "head": "h",
+                   "reds": {"tests/test_q.py::test_0": "HEAD_AND_LIVE"}})
+    assert b["reds"] == {"tests/test_q.py::test_0": "HEAD_AND_LIVE"}
+    assert "reds" not in AS._brief({"passed": True, "missing": [], "head": "h", "reds": {}})

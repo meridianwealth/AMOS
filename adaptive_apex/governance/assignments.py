@@ -349,6 +349,8 @@ def _brief(verdict: dict) -> dict:
            "head": verdict.get("head")}
     if verdict.get("excused"):
         out["excused"] = dict(verdict["excused"])      # node id -> {row, cluster} (R-F91-7)
+    if verdict.get("reds"):
+        out["reds"] = dict(verdict["reds"])            # node id -> where it was red (CL-337)
     return out
 
 

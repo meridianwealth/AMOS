@@ -622,10 +622,26 @@ def _judge_reds(failed, c, a, *, open_rows_f, state, clusters):
     return excused, refused, [f for f in failed if f not in excused]
 
 
+#: CL-337 (addendum 9): where each red T met was read red, in words; the
+#: verdict carries the code per node id in `reds`, and no list of reds is cut
+READING_WORDS = {
+    "HEAD_AND_LIVE": "red at HEAD and in the live tree",
+    "LIVE_ONLY": "red only in the live tree, green at HEAD",
+    "HEAD_WORKTREE": "read only in a worktree of HEAD",
+    "LIVE_NOT_RERUN": "red in the live tree, not re-run at HEAD",
+}
+
+
+def _named_reds(ids, reds) -> str:
+    return "; ".join(f"{n} [{READING_WORDS[reds[n]]}]" for n in ids)
+
+
 def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_rows_f,
                  head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
-                 head_run_f=None, state=None, clusters=None, excused_out=None) -> Tuple[bool, str]:
+                 head_run_f=None, state=None, clusters=None, excused_out=None,
+                 reds_out=None) -> Tuple[bool, str]:
     excused_out = excused_out if excused_out is not None else {}
+    reds_out = reds_out if reds_out is not None else {}
     exists = exists_f or (lambda t: (repo / t).exists())
     missing = [t for t in sel if not exists(t)]
     if missing:
@@ -661,17 +677,20 @@ def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_r
             return True, f"{len(sel)} file(s): {tail}{note}"
         if not failed:
             return False, f"{len(sel)} file(s): {tail}{note}"
+        reds_out.update({n: "HEAD_WORKTREE" for n in failed})
         excused, refused, unowned = _judge_reds(failed, c, a, open_rows_f=open_rows_f,
                                                 state=state, clusters=clusters)
         excused_out.update(excused)
         if unowned:
             why = "; ".join(f"{n}: " + ", ".join(refused[n]) for n in unowned if n in refused)
-            return False, (f"{len(unowned)} failing test(s) at HEAD: {unowned[:3]}{note}"
+            return False, (f"{len(unowned)} failing test(s) at HEAD: "
+                           f"{_named_reds(unowned, reds_out)}{note}"
                            + (f"; excuse REFUSED - {why}" if why else ""))
         return True, (f"{len(sel)} file(s) pass at HEAD but for {len(excused)} red(s) another "
                       f"OPEN fault owns (R-F91-7): "
-                      + "; ".join(f"{n} -> {x['row']} ({x['cluster']}, {x['tag']})"
-                                  for n, x in list(excused.items())[:4]) + note)
+                      + "; ".join(f"{n} [{READING_WORDS[reds_out[n]]}] -> {x['row']} "
+                                  f"({x['cluster']}, {x['tag']})"
+                                  for n, x in excused.items()) + note)
     _same, test_differ = (at_head_f or (lambda fs: files_at_head(fs, repo)))(list(sel))
     run, rename, made = list(sel), {}, []
     try:
@@ -705,22 +724,28 @@ def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_r
         at_head = (head_rerun_f or (lambda ns: rerun_at_head(ns, repo)))(failed)
         live_only = [f for f in failed if f not in at_head]
         failed = [f for f in failed if f in at_head]
+        reds_out.update({n: "LIVE_ONLY" for n in live_only})
+        reds_out.update({n: "HEAD_AND_LIVE" for n in failed})
         if live_only:
             note += (f"; red only in the live tree (green at HEAD, another session's "
-                     f"uncommitted lines): {live_only[:3]}")
+                     f"uncommitted lines): {live_only}")
         if not failed:
             return True, f"{len(sel)} file(s): green at HEAD{note}"
+    else:
+        reds_out.update({n: "LIVE_NOT_RERUN" for n in failed})
     excused, refused, unowned = _judge_reds(failed, c, a, open_rows_f=open_rows_f,
                                             state=state, clusters=clusters)
     excused_out.update(excused)
     if unowned:
         why = "; ".join(f"{n}: " + ", ".join(refused[n]) for n in unowned if n in refused)
         return False, (f"{len(unowned)} failing test(s) of this cluster's selection: "
-                       f"{unowned[:3]}{note}" + (f"; excuse REFUSED - {why}" if why else ""))
+                       f"{_named_reds(unowned, reds_out)}{note}"
+                       + (f"; excuse REFUSED - {why}" if why else ""))
     return True, (f"{len(sel)} file(s) pass but for {len(excused)} red(s) another OPEN fault "
                   f"owns (R-F91-7): "
-                  + "; ".join(f"{n} -> {x['row']} ({x['cluster']}, {x['tag']})"
-                              for n, x in list(excused.items())[:4]) + note)
+                  + "; ".join(f"{n} [{READING_WORDS[reds_out[n]]}] -> {x['row']} "
+                              f"({x['cluster']}, {x['tag']})"
+                              for n, x in excused.items()) + note)
 
 
 # ------------------------------------------------------------------ verify
@@ -803,6 +828,7 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     out["tests"] = sel
     out["debt"] = debt
     excused: Dict[str, dict] = {}
+    reds: Dict[str, str] = {}
     if not sel:
         checks["T"] = (False, "no test reaches the cluster's files (an empty selection verifies nothing)")
     elif not run_tests:
@@ -813,8 +839,10 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
                                    open_rows_f=open_rows_f, head_rerun_f=head_rerun_f,
                                    claims_f=claims_f, head_text_f=head_text_f,
                                    work_text_f=work_text_f, head_run_f=head_run_f,
-                                   state=state, clusters=clusters, excused_out=excused)
+                                   state=state, clusters=clusters, excused_out=excused,
+                                   reds_out=reds)
     out["excused"] = excused
+    out["reds"] = reds                              # CL-337: {node id: reading}
     out["checks"] = {k: checks[k] for k in CHECKS}
     out["missing"] = [f"{k}: {checks[k][1]}" for k in CHECKS if not checks[k][0]]
     out["passed"] = not out["missing"]
