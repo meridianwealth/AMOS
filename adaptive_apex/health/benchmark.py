@@ -813,6 +813,9 @@ FAULT_CLASS: Dict[str, str] = {
     # module under test live; one peer's uncommitted disposition reopens every
     # concurrent cluster
     "CL-325": "K05",
+    # FX daily candles end at a different hour per pair (vendor cutoff); fix
+    # is a built aligned candle (addendum 797)
+    "CL-327": "K11",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
