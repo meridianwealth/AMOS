@@ -213,3 +213,5 @@ Assignment 2026-10-19: F20-HEALTH-ESTATE (CL-312, its one open row; eng, no ruli
 Assignment 2026-10-19: F14-VENDOR-FETCH-AND-TIME (CL-10, CL-16, CL-66, CL-72, CL-214) -> adaptive-apex-oneclick-prod-49, taken on Hussain word in that session, hand recorded by amos-assistant.
 
 Assignment 2026-10-19: F35-SITTING-RULING-ROUTE (CL-307, CL-313) re-handed prod-f7 -> adaptive-apex-oneclick-prod-07 on Hussain word in that session; prod-f7 assignment released unverified (CL-307 was open at its release, addendum 782). CL-314 still unruled, on the queue.
+
+Correction 2026-10-19 (amos-assistant): F20-HEALTH-ESTATE / CL-312 re-recorded prod-e0 -> adaptive-apex-oneclick-prod-2f. Hussain had handed it directly to prod-2f in that session this morning; my hand to prod-e0 was an inference from his one word "cl312" here. My error. prod-e0 stood down before any commit.
