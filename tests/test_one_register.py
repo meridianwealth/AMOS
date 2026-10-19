@@ -775,7 +775,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 44~~   # LOWERED 2026-10-19 by the F35 fourth fold (prod-07; -2: CL-307 and CL-313 DONE with dispositions, no register row) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (8cde48a plus exactly these two dispositions) in a throwaway worktree against the live vault working copy
 #: ~~UNFOLDED_CL_BASELINE = 41   # 2026-10-19 by F74 (prod-f7, addendum 805; +7 for CL-316..CL-322 logged OPEN through the door and already counted at 44, -3 for CL-239, CL-316 and CL-319 FOLDED_DONE) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (947729c plus exactly these three dispositions) against the LIVE vault working copy, the vault this test reads: 41 (44 with HEAD's dispositions; HEAD's 44 already counted the seven door rows, on disk since they were logged). Against vault HEAD cdc88ad plus exactly the seven rows, in a temp copy: 39; the difference is peers' uncommitted door rows~~
 #: ~~UNFOLDED_CL_BASELINE = 45~~   # MEASURED 2026-10-19 by the F14 second fold (prod-49, addendum 806; -1: CL-327 folded onto L77 CR-FX-ALIGNED-CANDLE; +5: CL-328 (prod-7a, F92) and CL-329..CL-332, peers' door rows on disk in the vault and not yet committed, RAISED and NAMED, never claimed) with build_index() and this file's own filter against the live vault, on HEAD 5d1cb86 plus exactly this disposition
-UNFOLDED_CL_BASELINE = 44   # LOWERED 2026-10-19 by the F88 fold (prod-7a, addendum 807; -1: CL-298 folded onto L78 CR-CREATION-E-FORM; CL-328, logged OPEN by the same fold, was already counted in 45) MEASURED with build_index() and this file's own filter against the live vault on the blob committed (base 6eb6343)
+#: ~~UNFOLDED_CL_BASELINE = 44~~   # LOWERED 2026-10-19 by the F88 fold (prod-7a, addendum 807; -1: CL-298 folded onto L78 CR-CREATION-E-FORM; CL-328, logged OPEN by the same fold, was already counted in 45) MEASURED with build_index() and this file's own filter against the live vault on the blob committed (base 6eb6343)
+UNFOLDED_CL_BASELINE = 43   # 2026-10-19 by F74 (prod-f7; CL-318 RULED in addendum 808 and CL-321 fixed at 1847102, both FOLDED_DONE) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (e812066 plus exactly these two dispositions) against the LIVE vault working copy: 43 (45 with HEAD's dispositions)
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1573,6 +1574,8 @@ FOLDED_CL_IDS = frozenset({
     "239",    # F74 DONE (no register row) — every standing red owned by node id or fixed (F74, prod-f7, 2026-10-19)
     "316",    # F74 DONE (no register row) — the scenario declines re-read, harvest NIL (F74, prod-f7, 2026-10-19)
     "319",    # F74 DONE (no register row) — R-COV-18 recorded and promoted IN_FORCE (F74, prod-f7, 2026-10-19)
+    "318",    # F74 DONE (no register row) — R-F74-2 RULED (addendum 808): P3.1 names CL-191, CL-305 is K09 (F74, prod-f7, 2026-10-19)
+    "321",    # F74 DONE (no register row) — the stale-input scan sets aside a write target (F74, prod-f7, 2026-10-19)
     "298",    # L78 CR-CREATION-E-FORM — the creation loop records the Section E form on every judged row and the spawn basis, assessed in shadow, gating nothing (F88, prod-7a, addendum 807)
 })
 

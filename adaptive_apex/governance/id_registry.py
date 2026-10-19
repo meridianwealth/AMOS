@@ -982,6 +982,12 @@ CL_DISPOSITION: dict = {
     # the act's own note (R-F74-1; addendum 802 records its presentation)
     # and made checkable by a test.
     "319": FOLDED_DONE,
+    # F74 — the stale-input scan sets aside, and names, a literal that is only a
+    # WRITE target at its site (1847102); its one AMBER was a gate's fixture.
+    "321": FOLDED_DONE,
+    # F74 — R-F74-2, RULED by Hussain (addendum 808): P3.1 names CL-191 and
+    # CL-305 is reclassed K17 -> K09; the K17 pin follows the CL-97 precedent.
+    "318": FOLDED_DONE,
     # F36 — the ledger stager names text that travels INSIDE an existing
     # addendum (a peer's dated note or struck correction), per block, beside
     # the new headings it already named (CL-133). Attaches to L10, the row

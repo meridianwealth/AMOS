@@ -799,7 +799,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-308": "K07",
     # the ruled assignment record and DONE verifier (addendum 773) have no
     # implementation
-    "CL-305": "K17",
+    # ~~K17~~ reclassed K09 2026-10-19 (R-F74-2, RULED in addendum 808): a ruled
+    # internal build with no implementation, not an external protocol item
+    "CL-305": "K09",
     # the ruled-row slot the ledger would need is a record no writer fills
     "CL-314": "K16",
     # a measurement loop runs under no lifecycle and its figure is read as

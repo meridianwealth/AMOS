@@ -189,7 +189,7 @@ items:
         holdout leaked into development; GREEN means the leak does NOT lift
         the judged level. On 2026-09-30 it lifted 28 of 48 pairs — AMBER —
         so this item reads FAILING on the live record (CL-58, CL-59).
-    faults: [CL-29, CL-59]
+    faults: [CL-29, CL-59, CL-191]
 
   - id: P3.2
     category: "3 Sample Choice and Data"

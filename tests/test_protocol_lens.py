@@ -186,8 +186,14 @@ def test_k17_is_a_class_twinned_and_the_nine_reference_rows_moved_to_it():
     moved = sorted(k for k, v in bm.FAULT_CLASS.items() if v == "K17")
     # CL-97 (no outlier policy) joined 2026-10-05 when it was logged: it IS
     # reference items P3.4/P3.5, and the reference's mapping now says so
-    assert moved == ["CL-14", "CL-29", "CL-34", "CL-41", "CL-44", "CL-57", "CL-58", "CL-59",
-                     "CL-89", "CL-97"]
+    # CL-191 joined 2026-10-19 (F74 / CL-318, R-F74-2, RULED in addendum 808):
+    # it is CL-29's own residue on P3.1 — the timing-permutation leak reading
+    # never run on real pairs — and the reference's P3.1 mapping now names it.
+    # CL-305 LEFT the same day, reclassed K09: a ruled internal build, not an
+    # item of the external reference.
+    # ~~["CL-14", "CL-29", "CL-34", "CL-41", "CL-44", "CL-57", "CL-58", "CL-59", "CL-89", "CL-97"]~~
+    assert moved == ["CL-14", "CL-191", "CL-29", "CL-34", "CL-41", "CL-44", "CL-57", "CL-58",
+                     "CL-59", "CL-89", "CL-97"]
     ref = yaml.safe_load((REPO / "config" / "protocol_reference.yaml").read_text(encoding="utf-8"))
     claimed = {f for it in ref["items"] for f in (it.get("faults") or ())}
     # a row moved to K17 is one the reference's own mapping names
