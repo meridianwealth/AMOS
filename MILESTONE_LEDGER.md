@@ -86629,13 +86629,24 @@ FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LI
 **Register.** L74 `CR-WORK-ORDER-RETIREMENT` inserted; CL-291, CL-293, CL-294, CL-296 Status cells struck to FOLDED (`tools/fold_pending/F86_apply_fold.py`, every other line proved byte-identical); `CL_DISPOSITION` carries the four; `FOLDED_CL_IDS` +4; `UNFOLDED_CL_BASELINE` lowered — MEASURED with `build_index()` and the test's own filter against the live vault: 40 on the working copy (prod-07's two uncommitted F35 dispositions present), 42 on HEAD-plus-mine; the committed literal is the committed blob's measurement, named in the commit message. `tools/register_order.py --write` last.
 
 **LEFTOVERS:**
-- coverage is forward-only: the 161 standing orders carry no key and only a session folding a fault declares one; `tools/order_keys.py` prints the candidates — LIMIT — REG-36b's floor, and inferring was measured false
-- 41 live orders have no detector to retire on (no own receipt, UNMEASURED, or no question ids) — LIMIT — they need detectors, not a DONE
-- a FOLDED_DONE fault (no register row) cannot retire an order by key — LIMIT — no row to verify against git (R4 clause c)
-- `done_index`'s same-day limit carries over — LIMIT — its own docstring
-- the 10 crossed rows and the 19 older CLOSED rows are read through `closed_by`, never rewritten — LIMIT — append-only
-- R-F86-A, whether a quiet condition whose CL is not DONE stays open or closes under I54 and is named — RULING CL-291
-- this session's F07-HUNT-ALLOCATOR-LEARNER assignment (CL-24, CL-48, CL-53, CL-82) stays OPEN with no progress, by Hussain's redirect to F86 — LIMIT — a hand-out he can re-make
+~~- coverage is forward-only: the 161 standing orders carry no key and only a session folding a fault declares one; `tools/order_keys.py` prints the candidates — LIMIT — REG-36b's floor, and inferring was measured false~~
+~~- 41 live orders have no detector to retire on (no own receipt, UNMEASURED, or no question ids) — LIMIT — they need detectors, not a DONE~~
+~~- a FOLDED_DONE fault (no register row) cannot retire an order by key — LIMIT — no row to verify against git (R4 clause c)~~
+~~- `done_index`'s same-day limit carries over — LIMIT — its own docstring~~
+~~- the 10 crossed rows and the 19 older CLOSED rows are read through `closed_by`, never rewritten — LIMIT — append-only~~
+~~- R-F86-A, whether a quiet condition whose CL is not DONE stays open or closes under I54 and is named — RULING CL-291~~
+~~- this session's F07-HUNT-ALLOCATOR-LEARNER assignment (CL-24, CL-48, CL-53, CL-82) stays OPEN with no progress, by Hussain's redirect to F86 — LIMIT — a hand-out he can re-make~~
 
 RULINGS: one RAISED by prod-18 and carried as a self-resolved PROVISIONAL under addendum 718, sent to amos-assistant with its break-test: R-F86-A — recommendation: a quiet, unmarked keyed condition closes under I54 and is NAMED QUIET_UNMARKED (built; the alternative is one line that treats it as FALSE_DONE does, and P3 would then expect OPEN). Eight self-resolved PROVISIONALS, break-tested, IN FORCE AWAITING PRESENTATION, sent the same turn: R-F86-1 (the key is declared, never inferred), R-F86-2 (I54's close offered to rowless OPEN orders), R-F86-3 (DONE = row verified AND the CL's own Status not OPEN), R-F86-4 (a run day equal to `done_on` is before the fix), R-F86-5 (the id's date is the filing night), R-F86-6 (a row closes its order by condition), R-F86-7 (FALSE_DONE suppresses the quiet close until the register is repaired), R-F86-8 (the re-raise is the inlet's own persistence over post-close receipts; a CAPABILITY finding on reappearance). None ruled by Hussain in this act.
 FILES: `MILESTONE_LEDGER.md` (this addendum); `adaptive_apex/health/order_retirement.py` (new); `adaptive_apex/health/fix_loop.py`; `adaptive_apex/health/work_orders.py`; `adaptive_apex/health/full_assurance.py`; `adaptive_apex/health/detector_changes.py`; `adaptive_apex/governance/id_registry.py`; `amos_health_checker_v10.yaml`; `tools/order_keys.py` (new); `tools/fold_pending/F86_apply_fold.py` (new); `scripts/mc_f86_build_retirement.py` (new); `tests/test_f86_order_retirement.py` (new, 20); `tests/test_one_register.py`; `research/R-F86-build-order-retirement.md` (new); `artifacts/mc_f86_order_retirement/preregistration_build.md`, `prereg_build_sha1.txt`, `run_build_2026-10-19.json`; `CLAUDE.md` (one pointer); vault `05-build/open-items.md` (L74; CL-291, CL-293, CL-294, CL-296 Status cells).
+
+*Dated note 2026-10-19 (adaptive-apex-oneclick-prod-8a), under addendum 793:* the seven LEFTOVERS bullets above are struck in place, not for their content but for their FORM — each carried its tag mid-line, and `tools/handoff_check.py` reads a tag only at the start of a bullet or trailing in backticks (addendum 700's form), so all seven read untagged. The same seven, re-tagged; nothing else in the block changes.
+
+**LEFTOVERS:**
+- LIMIT — coverage is forward-only (REG-36b's floor; inferring a key was measured false): the 161 standing orders carry no key and only a session folding a fault declares one; `tools/order_keys.py` prints the candidates
+- LIMIT — 41 live orders have no detector to retire on (no own receipt, UNMEASURED, or no question ids); they need detectors, not a DONE
+- LIMIT — a FOLDED_DONE fault (no register row) cannot retire an order by key: there is no row to verify against git (R4 clause c)
+- LIMIT — `done_index`'s same-day limit carries over, as its own docstring states
+- LIMIT — the 10 crossed rows and the 19 older CLOSED rows are read through `closed_by` and never rewritten (append-only)
+- RULING CL-291 — R-F86-A: whether a quiet condition whose CL is not DONE stays open or closes under I54 and is named QUIET_UNMARKED; built as the latter, provisional, sent to amos-assistant
+- LIMIT — this session's F07-HUNT-ALLOCATOR-LEARNER assignment (CL-24, CL-48, CL-53, CL-82) stays OPEN with no progress, by Hussain's redirect to F86; a hand-out he can re-make
