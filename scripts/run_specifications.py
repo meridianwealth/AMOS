@@ -1125,10 +1125,32 @@ def _ema(s, i, n, cache={}):
     within a few dozen bars, on a 200-period one it is still visible hundreds
     of bars later. Seeded on the SMA, which is the convention Wilder and every
     charting package use.
+
+    **F67 / CL-297 (ledger addendum of 2026-10-19): THE CACHE HOLDS THE SERIES
+    IT COMPUTED FROM.** It was keyed on `(id(s), n)` alone, and CPython hands a
+    freed list's id to the next list it allocates, so a later series could be
+    served an EARLIER series' EMA: macd, and ma_crossover's EMA members, then
+    decided on another instrument's prices. An entry now keeps a reference to
+    its series, so the id cannot be recycled while the entry lives, and is
+    served only to that same object with its length and both endpoints
+    unchanged; anything else recomputes. A per-call digest of the whole series
+    would cost O(len) on every one of the ~20 calls macd makes per bar, so
+    identity plus the held reference is the content guarantee. **What it
+    cannot see:** an interior bar rewritten in place in a list already cached
+    — no caller in the tree does that; every reader builds a new list. The
+    cache keeps at most `EMA_CACHE_SERIES` series, oldest out first, so a
+    standing loop no longer grows it with every series it ever sees.
     """
-    key = (id(s), n)
-    got = cache.get(key)
-    if got is None or len(got) <= i:
+    ent = cache.get(id(s))
+    if (ent is None or ent[0] is not s or ent[1] != len(s)
+            or (s and (ent[2] != s[0] or ent[3] != s[-1]))):
+        ent = (s, len(s), s[0] if s else None, s[-1] if s else None, {})
+        cache.pop(id(s), None)
+        while len(cache) >= EMA_CACHE_SERIES:
+            cache.pop(next(iter(cache)))
+        cache[id(s)] = ent
+    got = ent[4].get(n)
+    if got is None:
         vals = [None] * len(s)
         if len(s) >= n:
             sma = sum(v for _, v in s[:n]) / n
@@ -1136,9 +1158,16 @@ def _ema(s, i, n, cache={}):
             a = 2.0 / (n + 1.0)
             for j in range(n, len(s)):
                 vals[j] = a * s[j][1] + (1 - a) * vals[j - 1]
-        cache[key] = vals
+        ent[4][n] = vals
         got = vals
     return got[i] if i < len(got) else None
+
+
+#: F67 / CL-297: how many distinct series `_ema` keeps. CHOSEN A PRIORI: one
+#: judge call scores one instrument (a cross-sectional rule a few), so a
+#: handful suffices for every hit the cache exists for; 32 leaves room for
+#: callers that interleave instruments, and costs at most 32 series of memory.
+EMA_CACHE_SERIES = 32
 
 
 def r_ma_crossover(s, i, p, pos):
@@ -1363,8 +1392,17 @@ GRIDS = {
     # Take-profit CHOSEN A PRIORI. The martingale LADDER is not expressible
     # here (E13 sizing is full-or-flat) and is the strategy's whole risk
     # character — see the rule's own docstring.
-    "martingale_dca": ([{"step": st, "take": tk, "look": 63}
-                        for st in (0.05, 0.10) for tk in (0.05, 0.10)],
+    #
+    # F67 / CL-206 (ledger addendum of 2026-10-19): the grid crossed `step`,
+    # which the rule never reads, so its four configs were two strategies
+    # counted as four trials (the step=0.10 pair duplicates the step=0.05
+    # pair bar for bar). It now crosses `take` only. `step` is CARRIED FIXED
+    # at the candidate's value, still unread, so the candidate's params, its
+    # strategy signature and every pool id built from them are the ones
+    # already on the stores. Whether the rule becomes the martingale it is
+    # named for is ruling R-F67-1, Hussain's.
+    "martingale_dca": ([{"step": 0.05, "take": tk, "look": 63}
+                        for tk in (0.05, 0.10)],
                        {"step": 0.05, "take": 0.10, "look": 63}),
     "divergence": ([{"N": n, "vol_window": v} for n in (20, 40)
                     for v in (10, 21)], {"N": 20, "vol_window": 21}),

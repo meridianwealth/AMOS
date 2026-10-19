@@ -1,0 +1,190 @@
+{
+ "I1_recycled_entry_served_on_seeds": [],
+ "I2_replica_not_red_on_seeds": [],
+ "I3_fixed_wrong_on_seeds": [],
+ "I3_natural_reuse": {
+  "20261019": {
+   "fixed_wrong": 0,
+   "id_repeats": 2967,
+   "replica_wrong": 2967
+  },
+  "20261020": {
+   "fixed_wrong": 0,
+   "id_repeats": 2967,
+   "replica_wrong": 2967
+  },
+  "20261021": {
+   "fixed_wrong": 0,
+   "id_repeats": 2967,
+   "replica_wrong": 2967
+  }
+ },
+ "I4_positions_moved": {},
+ "I5_duplicate_configs": {},
+ "I6_fail": [],
+ "I6_old_martingale_unread_by_seed": {
+  "20261019": [
+   "step"
+  ],
+  "20261020": [
+   "step"
+  ]
+ },
+ "R24": {
+  "bars": 900,
+  "basis": "chosen a priori: the periods every EMA reader in GRIDS uses plus 200 (a long seed tail); six 900-bar series per family because three produced one coincidental bollinger pair (measured while writing the test)",
+  "ema_periods": [
+   5,
+   9,
+   12,
+   26,
+   35,
+   50,
+   200
+  ],
+  "grid_series": 6,
+  "seeds": {
+   "count": 20,
+   "first": 20261019
+  }
+ },
+ "gate": "mc_f67_rule_fidelity",
+ "not_evaluable_on_a_price_series": [
+  "aux_trend",
+  "low_vol_rank",
+  "vrp_timing"
+ ],
+ "recorded_duplicate_pairs": {
+  "20261019": {
+   "aux_extreme": [
+    [
+     {
+      "look": 252,
+      "pct": 0.9,
+      "series": "trin"
+     },
+     {
+      "look": 252,
+      "pct": 0.95,
+      "series": "trin"
+     }
+    ],
+    [
+     {
+      "look": 252,
+      "pct": 0.9,
+      "series": "trin"
+     },
+     {
+      "look": 756,
+      "pct": 0.98,
+      "series": "trin"
+     }
+    ],
+    [
+     {
+      "look": 252,
+      "pct": 0.95,
+      "series": "trin"
+     },
+     {
+      "look": 756,
+      "pct": 0.98,
+      "series": "trin"
+     }
+    ]
+   ],
+   "bollinger_squeeze": [
+    [
+     {
+      "N": 50,
+      "k": 2.5,
+      "pct": 0.1
+     },
+     {
+      "N": 50,
+      "k": 2.5,
+      "pct": 0.2
+     }
+    ]
+   ]
+  },
+  "20261020": {
+   "aux_extreme": [
+    [
+     {
+      "look": 252,
+      "pct": 0.9,
+      "series": "trin"
+     },
+     {
+      "look": 252,
+      "pct": 0.95,
+      "series": "trin"
+     }
+    ],
+    [
+     {
+      "look": 252,
+      "pct": 0.9,
+      "series": "trin"
+     },
+     {
+      "look": 756,
+      "pct": 0.98,
+      "series": "trin"
+     }
+    ],
+    [
+     {
+      "look": 252,
+      "pct": 0.95,
+      "series": "trin"
+     },
+     {
+      "look": 756,
+      "pct": 0.98,
+      "series": "trin"
+     }
+    ]
+   ],
+   "bollinger_squeeze": [
+    [
+     {
+      "N": 50,
+      "k": 2.5,
+      "pct": 0.1
+     },
+     {
+      "N": 50,
+      "k": 2.5,
+      "pct": 0.2
+     }
+    ]
+   ]
+  }
+ },
+ "seeds": [
+  20261019,
+  20261020,
+  20261021,
+  20261022,
+  20261023,
+  20261024,
+  20261025,
+  20261026,
+  20261027,
+  20261028,
+  20261029,
+  20261030,
+  20261031,
+  20261032,
+  20261033,
+  20261034,
+  20261035,
+  20261036,
+  20261037,
+  20261038
+ ],
+ "verdict": "GREEN"
+}
