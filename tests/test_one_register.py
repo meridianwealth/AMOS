@@ -783,7 +783,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 41~~   # RAISED 2026-10-19 (+1: CL-335, F91's door row, prod-18's, logged on the vault working copy after the 40 was measured; no disposition yet) MEASURED with build_index() and this file's own filter on plain HEAD afaa89b in a throwaway worktree against the live vault working copy: 41 undeclared (session prod-07, the CL-329 fold's follow-up)
 #: ~~UNFOLDED_CL_BASELINE = 40~~   # LOWERED 2026-10-19 by the F92 fold (prod-7a, addendum 813; -1: CL-328 FOLDED_DONE, RULED by Hussain) MEASURED with build_index() and this file's own filter against the live vault on the blob committed (base 4a9b9c1)
 #: ~~UNFOLDED_CL_BASELINE = 39~~   # 2026-10-19 by F74 (prod-f7; CL-317 FOLDED_DONE) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (1e09f73 plus exactly this disposition) against the LIVE vault working copy: 39 (40 with HEAD's dispositions)
-UNFOLDED_CL_BASELINE = 39   # 2026-10-19 by F97 (prod-f7, addendum 817; CL-334 FOLDED_DONE, CL-336 logged OPEN through the door into F98) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (13824ea plus exactly this disposition) against the LIVE vault working copy: 39 (40 with HEAD's dispositions)
+#: ~~UNFOLDED_CL_BASELINE = 39~~   # 2026-10-19 by F97 (prod-f7, addendum 817; CL-334 FOLDED_DONE, CL-336 logged OPEN through the door into F98) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (13824ea plus exactly this disposition) against the LIVE vault working copy: 39 (40 with HEAD's dispositions)
+UNFOLDED_CL_BASELINE = 35   # LOWERED 2026-10-19 by the F91 fold (prod-18; -4: CL-314, CL-323, CL-324 and CL-325 folded onto L72 CR-SESSION-ACCOUNTABILITY; CL-335, logged OPEN by the same build into F91, stays counted) MEASURED with build_index() and this file's own filter in a throwaway worktree of HEAD-plus-mine (e33040a plus exactly these four dispositions) against the LIVE vault working copy and against vault HEAD ac1599d plus this fold's rows: 35 both
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1511,6 +1512,10 @@ FOLDED_CL_IDS = frozenset({
     "120",    # L68 CR-RESTATED-CACHES - every cache sidecar and judged row names the bytes it stood on; the vintage ledger locates a restatement by year (F29, addendum 761)
     "315",    # L72 CR-SESSION-ACCOUNTABILITY - the verifier's A check no longer reads an evidence@ token as a cited code commit (F91, FIXED d021d01)
     "305",    # L72 CR-SESSION-ACCOUNTABILITY - who owns a cluster, the door's owner rule, the hand-off verifier, HC.governance.assignments (F91, addendum 785)
+    "314",    # L72 CR-SESSION-ACCOUNTABILITY - the `ruled` event and RULED_UNHELD (F91, RULED addendum 792, built 2ac5e37)
+    "323",    # L72 CR-SESSION-ACCOUNTABILITY - the nightly's estate-copy guard no longer rebinds `live` (F91, FIXED 2ac5e37)
+    "324",    # L72 CR-SESSION-ACCOUNTABILITY - the verifier reads the fault log's path without importing the door, HC-39d (F91, FIXED 2ac5e37)
+    "325",    # L72 CR-SESSION-ACCOUNTABILITY - the verifier's T reruns the selection in a worktree of HEAD (F91, FIXED dd743f3)
     "292",    # L68 CR-RESTATED-CACHES - the source identity is asked of the data layer, never re-derived beside the live cache (F29 follow-up, FIXED, 8020622)
     "285",    # L58 CR-DATA-ACTS - the pre-sample block records the series it was cut against and the seam is re-read against the series now (CL-285, F70 close)
     "216",    # L61 CR-COST-NOTIONAL-BASIS — a measured block says where its figure is true, reads the row's map, declares a touch figure a lower bound; the carry starts from the figure's size (F10)

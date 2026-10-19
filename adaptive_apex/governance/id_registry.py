@@ -1544,6 +1544,16 @@ CL_DISPOSITION: dict = {
     # the hand-off verifier read an evidence@ token as a cited code commit;
     # FIXED in d021d01 and folded onto L72 in the act that logged it
     "315": "CR-SESSION-ACCOUNTABILITY",
+    # the `ruled` event and its nightly RULED_UNHELD condition; RULED by
+    # Hussain (addendum 792), built in 2ac5e37
+    "314": "CR-SESSION-ACCOUNTABILITY",
+    # the nightly's estate-copy guard rebound its own `live` parameter, and
+    # the verifier imported the fault door (HC-39d); both FIXED in 2ac5e37
+    "323": "CR-SESSION-ACCOUNTABILITY",
+    "324": "CR-SESSION-ACCOUNTABILITY",
+    # the verifier's T check reruns the close's selection in a worktree of
+    # HEAD (addendum 6 of the F91 gate); FIXED in dd743f3
+    "325": "CR-SESSION-ACCOUNTABILITY",
     "285": "CR-DATA-ACTS",
     # F64 RCL16-RETURN-UNITS (2026-10-13, session f64, addendum 696): the
     # creation limit was always fed log returns (the row's figures were a

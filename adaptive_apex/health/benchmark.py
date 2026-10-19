@@ -831,6 +831,13 @@ FAULT_CLASS: Dict[str, str] = {
     # new research notes lacking R-24 legs are absorbed into one standing red
     # and reach no author
     "CL-322": "K12",
+    # a guard (live=False) that could not refuse: its own parameter was
+    # overwritten before it was read
+    "CL-323": "K01",
+    # the fault log's path has one owner (the door), which HC-39d forbids
+    # library code to import; the verifier now carries a second spelling, held
+    # equal to the door's by a test
+    "CL-324": "K05",
     # the hand-off verifier's T pins the test file at HEAD and reads the
     # module under test live; one peer's uncommitted disposition reopens every
     # concurrent cluster
@@ -862,6 +869,10 @@ FAULT_CLASS: Dict[str, str] = {
     # a workbook left half-written by an in-place truncate-then-write save;
     # its readers fail every cycle
     "CL-334": "K10",
+    # the vault at HEAD and the vault working copy disagree about the unfolded
+    # set, and the test reads the working copy while the verifier pins only
+    # the repo
+    "CL-335": "K05",
     # a standing loop's store rewritten in place, tearable by the manager's
     # tree-kill on restart
     "CL-336": "K10",
