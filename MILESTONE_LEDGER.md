@@ -86603,6 +86603,32 @@ LEFTOVERS:
 RULINGS: none asked in this note; R-CL335-1 stays PROPOSED with amos-assistant.
 FILES: `adaptive_apex/governance/handoff_check.py`, `tests/test_f91_session_accountability.py`, `artifacts/mc_f91_session_accountability/preregistration_addendum11.md`, `artifacts/mc_f91_session_accountability/prereg_addendum11_sha1.txt` (5555970); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `tools/fold_clusters.py`, `adaptive_apex/health/benchmark.py` (84c91fa); vault `05-build/open-items.md` (0b794bd); MILESTONE_LEDGER.md (this note).
 
+*Dated note 2026-10-19, same session (prod-18), under addendum 785: CL-340 fixed and folded.* Asked by amos-assistant from prod-7a's F67 close at 98354d4. There R, B, A, L and H read ok and T read BAD with no test named: its tail was only progress dots.
+
+**The defect.** `run_pytest` ran with `-q`, kept only stdout's last line, and dropped the exit code and stderr. A run that died before its summary therefore said nothing about why. Logged through the door as CL-340.
+
+Measured before the code on a probe, a test that calls `os._exit(3)`:
+- Under `-q`, stdout was `.`, the exit code was 3, and there was no summary.
+- Under `-v`, the dying test's id was the last line: pytest prints the id before the test runs.
+- stderr was empty, because pytest had captured the test's own write.
+
+**The fix, 1b0aa1d.** `run_pytest` now runs with `-v`, so every test's id is printed before it runs. `-rfE`'s FAILED/ERROR lines and their parsing are unchanged. A run that exits non-zero, names no failure and prints no summary gets a named verdict:
+*"RUN DIED: pytest exited N with no summary; last test started <id> (no outcome printed); stderr: <last lines> | stderr empty"*.
+Pass and fail are unchanged.
+
+Pre-registration addendum 12 (SHA-1 380ab619): plant Q11, a real run that dies in its second test, is RED on HEAD's code. Its twin, the same test asserting False, names the FAILED id with no RUN DIED, and is green on both.
+
+The fold is 0b9e654 (repo) and 9164c6e (vault). `UNFOLDED_CL_BASELINE` is unchanged at 35, measured. `tests/test_f91_session_accountability.py` goes from 58 to 60 collected, 60 passed. Census, door and write-fence tests: 171 passed. Register tests on the fold's blobs: 267 passed.
+
+**What it does not do.** It names where a run died, not what killed it. prod-7a is reproducing F67's selection to find the cause, and will log that through the door as its own finding.
+
+LEFTOVERS:
+- CL-335 — OPEN, F91, prod-18's: awaiting Hussain's ruling on R-CL335-1.
+- LIMIT — a test killed by an external signal leaves stderr empty when pytest held its output; the verdict then names the test and the exit code only.
+
+RULINGS: none asked; none self-resolved.
+FILES: `adaptive_apex/governance/handoff_check.py`, `tests/test_f91_session_accountability.py`, `artifacts/mc_f91_session_accountability/preregistration_addendum12.md`, `artifacts/mc_f91_session_accountability/prereg_addendum12_sha1.txt` (1b0aa1d); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `tools/fold_clusters.py`, `adaptive_apex/health/benchmark.py` (0b9e654); vault `05-build/open-items.md` (9164c6e); MILESTONE_LEDGER.md (this note).
+
 ## Addendum 786 — F22 `HARNESS-HYGIENE` reopened on CL-244 (addendum 783): the RELEASE MODEL's first landing act (session prod-c5) — **steps 1 and 2 of addendum 717 built and measured: the per-loop path inventory RUN on a hermetic release of HEAD (eleven loops, no write into the frozen copy, two readers found and fixed), the release export (`git archive` of one commit, byte-exact against the commit's tree, `data/` and `artifacts/` by junction, a version stamp), the live-root setting the CL-167 guard, `.env`, the ledger, the charter sibling and the code hash now read, and the manager's release mode and stand-down; the gate GREEN with six plants RED. Cutover NOT done: the loops still run from the tree under the interim, by design, until Hussain has the before/after** (2026-10-17)
 
 **The assignment** (Hussain via amos-assistant, 2026-10-17, first line verbatim: *"BUILD ASSIGNMENT from Hussain via amos-assistant — CL-244 REOPENED for the FULL fix: the RELEASE MODEL. Ledger addendum 783 (committed, 7882a5a) is the brief; addendum 717 is the ruling it builds"*). Assignment record `F22-HARNESS-HYGIENE#1` (addendum 773). First act: CL-244's Status cell REOPENED in the vault register (vault a1b204e, `tools/fold_pending/F22_cl244_reopen.py`, every other line byte-identical, `register_shape` SOUND); R-CL244-1's deploy gate stands as the interim. Built by `FIX_DRILL.md`; research note `research/R-CL244-release-model.md` is the record (§0 pre-registration written first, the route, station 1, the inventory, differential and gap, classification, pre-mortem, graded sources with two against, the provisionals, the limits).
