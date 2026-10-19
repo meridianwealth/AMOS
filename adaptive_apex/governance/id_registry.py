@@ -1745,6 +1745,11 @@ CL_DISPOSITION: dict = {
     # recorded as verdicts on a different rule; folded onto L76
     "206": "CR-LIBRARY-RULE-FIDELITY",
     "297": "CR-LIBRARY-RULE-FIDELITY",
+    # F88 CREATION-E-FORM (2026-10-19, prod-7a, addendum 807): the creation
+    # loop records the full Section E form (value, source, R1 basis) on every
+    # judged row and by digest on the spawn trial's basis, assessed in shadow,
+    # gating nothing (RULED, addendum 799); folded onto L78
+    "298": "CR-CREATION-E-FORM",
 }
 
 

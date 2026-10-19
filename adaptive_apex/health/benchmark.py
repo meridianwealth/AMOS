@@ -839,6 +839,9 @@ FAULT_CLASS: Dict[str, str] = {
     # FX daily candles end at a different hour per pair (vendor cutoff); fix
     # is a built aligned candle (addendum 797)
     "CL-327": "K11",
+    # F88 leftover: a §E slot (the candidate's R1 basis) that no owner ever
+    # filled for three families
+    "CL-328": "K16",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

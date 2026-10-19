@@ -1172,6 +1172,14 @@ CLUSTERS = (
         tier=1,
         note="Addendum 773, Hussain's ruling: a build handed to a session is FINISHED by that session, and a ruled row goes back to it in the same turn. Built by prod-18, handed by amos-assistant on 2026-10-17. The verifier is session-closable; the nightly re-verifies and reopens (addendum 665 ruling 2's shape). DECLINED PROPOSALS at intake — F27-FAULT-INTAKE: F27's mechanism is the door's own refusals and id issuance for a row's CONTENT; this is cluster OWNERSHIP and the hand-off's DONE, which the door will consult (inherit or refuse) but does not own, and whose verifier and nightly question sit outside the door.",
     ),
+    Cluster(
+        key="F92-CANDIDATE-BASIS-UNSTATED",
+        mechanism="a hunted family's pre-registered candidate parameters have no R1 basis in any owner (no GRIDS comment, no E15a convention), so the recorded §E form can only name the gap",
+        rows=("328",),
+        files=("scripts/loop_background.py", "scripts/run_specifications.py"),
+        tier=3,
+        note="Research each candidate's primary source (StochRSI's published levels, S147's own numbers, the divergence windows); where none exists the basis is stated as chosen a priori WITH the date it was recorded, never back-dated. Logged by the F88 fold (prod-7a). DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's own validation set; this is a candidate's missing provenance, which the judge never reads; F10-LOOP-COST-INPUT: F10 is the cost the loop charges a cell; this fault involves no cost, only an unwritten basis; F15-PREMIUM-AND-BUCKET-ROUTE: F15 routes premium and bucket families; this is three families' candidate basis, not a route; F88-CREATION-E-FORM: F88 is the form not being KEPT, carried or assessed; this is a basis that no owner ever wrote, which a recording build must name and cannot supply.",
+    ),
 )
 
 

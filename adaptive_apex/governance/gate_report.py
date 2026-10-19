@@ -1100,6 +1100,14 @@ NON_RECORD_SITES = {
             "byte-identical proof; it names the artifacts folder only inside a register "
             "cell's prose and writes no record there",
     },
+    # prod-7a's F88 CREATION-E-FORM register apply script (2026-10-19,
+    # addendum 807). Read before declaring: one writer, the vault register.
+    'tools/fold_pending/F88_apply_fold.py': {
+        'io.open(REG, "w", encoding="utf-8", newline="").write(data)':
+            "the F88 vault apply script's one writer: the vault register "
+            "05-build/open-items.md under ~/Documents/AMOS-vault, written only after the "
+            "byte-identical proof; no record under artifacts/ is written",
+    },
     # prod-07's F35 fourth fold register apply script (2026-10-19, addendum
     # 795). Read before declaring: one writer, the vault register.
     'tools/fold_pending/F35_apply_fold_307_313.py': {

@@ -87119,3 +87119,48 @@ SUITE: before any change of mine, in a throwaway worktree at aaa8318 (worktrees 
 
 RULINGS: R-F14-1 presented to Hussain through amos-assistant this turn, SOLVED, with option (a) recommended as built; until he answers it stands IN FORCE, AWAITING PRESENTATION (addendum 718). Which series the loops read is named as his, not asked here. None self-resolved by this fold; none ratified by this act.
 FILES: `adaptive_apex/series/fx_day.py`, `adaptive_apex/series/fx_candle.py`, `adaptive_apex/series/fx_vendor_compare.py`, `adaptive_apex/series/fx_drift.py`, `adaptive_apex/data_vendors/fx_minute_budget.py`, `adaptive_apex/data_vendors/market_data.py`, `scripts/build_fx_candles.py`, `scripts/mc_f14_fx_candle.py`, `tests/test_fx_day.py`, `tests/test_fx_candle.py`, `tests/test_fx_vendor_compare.py`, `tests/test_fx_drift.py`, `tests/test_fx_minute_budget.py`, `research/R-F14-fx-aligned-candle.md`, `tools/fold_pending/F14b_apply_fold.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `artifacts/f14_fx_candle/compare_2026-10-19.json`, `artifacts/f14_fx_candle/mc_f14_fx_candle_2026-10-19.json`, `MILESTONE_LEDGER.md`; vault `05-build/open-items.md` (row L77, CL-327's Status cell).
+
+## Addendum 807 — F88 `CREATION-E-FORM` DONE: CL-298 folded onto the new register row `L78 CR-CREATION-E-FORM` (session prod-7a, handed by amos-assistant 2026-10-19; CL-298 RULED by Hussain, addendum 799: record now, gate later) — **the creation loop now records every strategy's §E form, each field with its value, source and R1 basis, on every judged row and by digest in the spawn trial's hashed basis, assessed in shadow before the judge, gating nothing. Before it, no judged row carried a form; after, 4,750 of 5,497 read COMPLETE, 747 name the three families whose candidate basis no owner ever wrote (CL-328, logged), and the four E11/E10 contradictions are gone** (2026-10-19)
+
+**Handed** by amos-assistant after Hussain RATIFIED R-CC-1 (addendum 799, verbatim "yes"). CL-298's ruling was recorded on the register by amos-assistant (vault cdc88ad) before the claim could be taken. Claimed through `tools/fold_claim.py` at function level, so prod-49 (F14) could share the loop file.
+
+**Route (R4).** `adaptive_apex/testing/intake.py` `spec_hash_from_pool`'s docstring says the hash *"covers ... basis text carrying shape, convention cutoff, origin and E-fields"*, but the basis carried no E-fields. Clause (a): the docstring and the record disagreed. For every new spawn the form's digest is now in the basis the hash reads, so the docstring is true from here on. Stored pool rows are append-only and unchanged, so every existing pass's hash reads as before.
+
+**THE GAP (R3) and what the build does that no check requires.**
+- **What was missing:** the form was built from one constant table, used once by spawn's R-CL-24 blank check (which has never fired), and dropped. E15 was not on it, no field carried its R1 basis, and E11 contradicted E10 on four families.
+- **`adaptive_apex/research/creation_form.py`** builds each family's form from the owners the loop already reads, never from a second table:
+  - E9/E10: the effect's `known_knowns` citation, or its `KU_HYPS` hypothesis with its grade; an E15a field cites its convention (RULE 2).
+  - E11/E13/E14: `COMMON_BASIS`.
+  - E15: candidate and sweep from `run_specifications.GRIDS`; the candidate's basis from `scripts/loop_background.py` `FORM_BASIS`, transcribed from each family's GRIDS comment or E15a, citing which.
+- **A basis stated nowhere is left absent and named NO_BASIS, never invented.** Writing a reason now for a number chosen earlier would break R1 in the act of recording it.
+- **The four contradictions** are resolved by restating E11 as each rule's own hold, each read in the code first. The E9 and E10 text is untouched.
+  - seasonality: long while the in-month count is <= d;
+  - martingale_dca: until the take-profit test, and PARKED under R-F67-1;
+  - volume_spike: `_Held`, the entry not re-read;
+  - vrp_timing: `_Held`, then re-read.
+- **Spawn:** `adaptive_apex/research/spawn.py` `spawn(form=...)` puts the digest and verdict on the trial basis and freezes `SpawnedStrategy.form_digest`. An INCOMPLETE form refuses nothing.
+- **Judged row:** `judge_survivor` writes the record as the row's `form` block. The shadow log line names an incomplete form's findings before the pilot.
+- **Gating:** `creation_completeness.GATES` stays False, and a record claiming otherwise does not build. The builder never raises.
+
+**Measured on the stores** (`evidence@1e03c3f29af7`: `data/loop_state/bg_failures.jsonl`, `data/loop_state/bg_passes.jsonl`; 5,497 judged rows, 23 passes), each family's form BEFORE F88 (a5943ed's tables) and AFTER:
+- **Before:** 0 rows carried a form, and every field read NO_BASIS. 425 rows sat in a family with a CONTRADICTION (martingale_dca, seasonality, volume_spike; vrp_timing has no judged row yet).
+- **After:** 4,750 COMPLETE and 747 NO_BASIS on E12 and E15 only, all in stoch_rsi, divergence and lead_lag, including 4 of the 23 passes. 0 contradictions.
+
+**Break test.**
+- `scripts/mc_f88_creation_form.py` GREEN on 20 seeds from 20261019 (P1-P6 with twins).
+- `tests/test_f88_creation_form.py`: 12 tests, which fail at collection on HEAD.
+- The tracked test files touching the loop, spawn, intake or the form modules: 26 failed on HEAD and the same 26 after. Two cited-ruling failures that this run found were fixed before landing, by citing CL-298 (the register's id) instead of R-CC-1 (which has no register entry).
+- Research: `research/R-F88-creation-form.md` (§0 pre-registration, route, differential, graded sources both ways, §5 before/after).
+
+**The ratchet, measured.** `UNFOLDED_CL_BASELINE` is 44: it was 45 at 6eb6343, which already counted CL-328 (logged by this fold) and CL-329..CL-332 (peers' uncommitted door rows, named by prod-49); minus 1 for CL-298. Measured with `build_index()` and the test's own filter against the live vault, on the blob committed, in a throwaway worktree of 6eb6343 (the planted-fault test's equality held at 44).
+
+**LEFTOVERS:**
+- the stoch_rsi, divergence and lead_lag candidates carry no R1 basis in any owner (747 rows, 4 passes) — `FAULT CL-328, logged OPEN through the door by this fold (cluster F92-CANDIDATE-BASIS-UNSTATED, owned by prod-7a, research first)`
+- gating on the recorded form — `RULING — a later ruling on CL-39 sub-ruling 1's shadow evidence (addendum 799), never this build`
+- the form records the seasonality E9 as written, including its miscite of the window — `LIMIT — CL-299 (F89) owns the miscite`
+- the loops run this only after a release is built and adopted — `LIMIT — CL-244 release model`
+
+SUITE: in the dated note under this addendum, measured with this addendum appended.
+
+RULINGS: CL-298 RULED by Hussain (addendum 799, "yes"), built here; none self-resolved; none raised.
+FILES: `adaptive_apex/research/creation_form.py`, `adaptive_apex/research/spawn.py`, `scripts/loop_background.py`, `scripts/mc_f88_creation_form.py`, `tests/test_f88_creation_form.py`, `artifacts/mc_f88_creation_form.json`, `research/R-F88-creation-form.md` (5d1cb86); `tools/fold_pending/F88_apply_fold.py`, `adaptive_apex/governance/id_registry.py`, `adaptive_apex/governance/gate_report.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `MILESTONE_LEDGER.md` (this commit); vault `05-build/open-items.md` (L78, CL-298's Status cell, CL-328's row).
