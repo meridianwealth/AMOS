@@ -883,6 +883,9 @@ FAULT_CLASS: Dict[str, str] = {
     # two concurrent closes are two writers of one temp path in the shared
     # tree, each owning its lifetime
     "CL-338": "K05",
+    # a heading names one cluster as its subject and mentions others; the
+    # verifier reads every mention as the subject
+    "CL-339": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

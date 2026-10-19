@@ -1560,6 +1560,9 @@ CL_DISPOSITION: dict = {
     # two concurrent closes no longer share one HEAD-copy path; FIXED in
     # 0531819
     "338": "CR-SESSION-ACCOUNTABILITY",
+    # the verifier reads a heading's SUBJECT cluster, never a mention of
+    # another; FIXED in 5555970
+    "339": "CR-SESSION-ACCOUNTABILITY",
     "285": "CR-DATA-ACTS",
     # F64 RCL16-RETURN-UNITS (2026-10-13, session f64, addendum 696): the
     # creation limit was always fed log returns (the row's figures were a
