@@ -718,6 +718,10 @@ CL_DISPOSITION: dict = {
     "66": "CR-VENDOR-FETCH-AND-TIME",
     "72": "CR-VENDOR-FETCH-AND-TIME",
     "214": "CR-VENDOR-FETCH-AND-TIME",
+    # F14 #2 FX ALIGNED CANDLE (prod-49, 2026-10-19): the estate's own FX daily
+    # candle at the ruled 17:00 New York cutoff, and the vendor's clock read
+    # from its own minutes (CL-327) - row L77.
+    "327": "CR-FX-ALIGNED-CANDLE",
     # L28 — F01: the four built-and-never-called overfitting validators, wired
     # onto every judged row in SHADOW (addendum 639). Two of the five rows'
     # absence claims were FALSE (CL-28 has one caller, itself unwired; CL-29's

@@ -131,3 +131,129 @@ and 3.0 bp, noise 0, 0.3 and 1.0 bp, 6 seeds each: 270 simulated worlds through 
 ## 5. The real reading
 
 *(Appended after the run, below this line, without editing §1.)*
+
+Run 2026-10-19 (`scripts/build_fx_candles.py compare`, every cached FX pair, 157), record
+`artifacts/f14_fx_candle/compare_2026-10-19.json`. Code at commit b9638dc; pre-registration at 71d2777.
+
+### 5.1 The pre-registered verdicts
+
+| window | MATCH | AMBIGUOUS | NONE | INSUFFICIENT |
+|---|---|---|---|---|
+| W1 (2026-01-20..05-15, across DST) | 2 (GBPUSD, XAGUSD, both at 00:00 UTC end of D) | 12 | 136 | 7 |
+| W2 (2016, across DST) | 0 | 0 | 132 | 25 |
+| W3 (newest 119 days) | 3 (NOKAUD, XAGUSD, XAUUSD, all 00:00 UTC) | 25 | 125 | 4 |
+
+**The vendor's FX daily is not its own 1-minute feed, for 136 of 157 pairs.** No pre-registered clock comes within
+1.0 bp; at the best diagnostic offset (§5.2) the level still differs by a median of 2.5 bp (deciles 0.9 to 13.5 bp).
+Sensitivity (decides nothing): at 0.5 bp, 147 NONE and 2 MATCH; at 2.0 bp, 94 NONE, 54 AMBIGUOUS and 2 MATCH. **The
+verdicts are not stable over time:** of the two W1 MATCHes, neither holds its clock in W2 and one in W3. The 7
+INSUFFICIENT pairs are degenerate or empty (EUREUR, GBPGBP, USDUSD, SGDCAD, NOKAUD, NOKNZD, NOKSGD).
+
+### 5.2 Diagnostic, not pre-registered: WHEN the vendor's close is
+
+This is the return-correlation sweep of `fx_vendor_compare.diagnose`, split at the DST change. W1 best correlation,
+deciles 0.958 to 0.999. Its peak is sharp where the timing is real: CHFZAR scores 0.9988 at 0.0 h and 0.9965 a quarter
+hour away.
+
+* **2026: three families of pair.**
+  * Majors and USD legs: 22:00 UTC before the DST change and 21:00 UTC after it, which is **17:00 New York**. These
+    are the largest clusters: 62 pairs before DST, 73 after, and 69 in W3.
+  * Crosses, including all three the estate trades (CHFSGD, CHFZAR, MXNZAR): **00:00 UTC on D itself**, the end of
+    the PREVIOUS UTC day. That is 29 pairs before, 42 after and 45 in W3. CHFSGD reads 0.9989, CHFZAR 0.9988 and
+    MXNZAR 0.9972, each at exactly 0.0 h.
+  * A handful at 00:00 UTC at the END of D: GBPUSD, XAUUSD, XAGUSD, and 7 pairs in W3.
+* **2016 is another clock again.** The two clusters are at 17:00 UTC on D (50 and 50, which does not move with US
+  DST), and at **19:00 / 20:00 UTC on D-1** (37 and 34). The second cluster is a row dated D that closed on the
+  evening of D-1.
+* **So the misalignment is up to a whole date label, not "up to eight hours".** A cross dated D closes about 21 hours
+  before a major dated D, and the clock a pair is on changed between 2016 and 2026 and, for EURUSD, within 2026
+  (20:00 UTC in W1, 23.5 h at a lower peak of 0.9906 in W3).
+* **CONTRADICTION, recorded and not resolved (R4 clause a).** `research/R-F14-vendor-fetch-and-time.md` §3 reads "the
+  nearest 1h close per pair is 16:00 New York for **98**". The 1-minute timing puts the 2026 majors at 17:00 New
+  York. That figure was measured on the cached 1h feed, which is a different, smoothed feed: EURUSD's 1h value at
+  2026-07-01 20:00 is 1.138044, matching neither that hour's first 1-minute open (1.13789) nor its last close
+  (1.13773). Its stamp convention against the minutes could therefore not be established. Which reading of the
+  hourly measurement is right is not settled here. The minute reading is the one this build stands on.
+
+### 5.3 R-F14-1, answered
+
+* **Pre-registered rule:** CONFIRMED for 2 pairs (the W1 MATCHes), NOT_COUNTED for 155. The rule could not be decisive
+  by itself, because the vendor's daily reproduces its own minutes on almost no pair.
+* **Diagnostic:** 147 pairs have every best offset at or before +24 h (00:00 UTC on D+1), within option (a). 4 are
+  UNMEASURED (the degenerate pairs). 6 read later: JPYCHF, JPYGBP, JPYUSD, MXNZAR, NOKCAD and SEKCHF, up to +30.5 h.
+  **None of the six is credible.** Five peak weakly (correlation 0.62 to 0.89, in W2 or at the weak JPY crosses). NOKCAD
+  peaks at +24.25 h at 0.9816, against 0.9808 at +23.25 h, and its level is 70 bp off. That peak is flat and cannot be
+  told from the hour before.
+* **Answer:** no credibly timed vendor FX close falls after 00:00 UTC on D+1.
+  * Option (a) never trusts an unfinished vendor bar.
+  * (b), 17:00 NY, would trust GBPUSD, XAUUSD and XAGUSD (and W3's other 00:00-UTC pairs) up to seven hours early.
+  * (c), per-pair cutoffs, fails on history. Within 2026 the timing is fairly steady (17:00 NY for 73 pairs after the
+    DST change in W1, and 69 in W3), but the 2016 clocks are different ones, including a row dated a day late, and
+    EURUSD moved within 2026. A per-pair table would have to be dated per period, and nothing in the vendor's row says
+    when the period changed.
+  * Option (a) stands for the vendor's own bars. **It answers WHEN only.** WHAT a vendor bar holds is a different
+    window per pair and per year. The estate's own candle (`series/fx_candle.py`) is complete at 17:00 New York on D
+    by construction (`fx_day.is_complete`) and does not need R-F14-1 at all.
+
+### 5.4 The candle itself
+
+W1 over all pairs: 13,188 candles, of which 2,889 are holes:
+
+| hole reason | candles |
+|---|---|
+| coverage | 2,080 |
+| no minutes | 589 |
+| stale close | 383 |
+| gap | 313 |
+| late open | 228 |
+
+50 pairs have no hole, 97 have more than 10% holes and 19 have more than half (thin NOK, SGD and degenerate pairs).
+
+The full store was built for the three traded crosses and their USD legs, from 2010. CHFSGD, for example: 4,380
+trading days, 3,638 complete. Two feed properties show up only in the store:
+
+* before 2021 the 1-minute feed stops 4 to 5 hours before Friday's 17:00 NY close, so about 52 Fridays a year are
+  holes ("stale close", 574 of 596);
+* CHFSGD has 90 days in 2024 with no minutes at all.
+
+The hole rules were not moved after seeing this.
+
+**The store as built** (`scripts/build_fx_candles.py build`, 2026-10-19, 416 requests of a 450 cap, 52 windows a
+pair, no refusal). Every pair runs from 2010 to 2026-10-16:
+
+| pair | complete | holes | stale-close holes | no-minute days |
+|---|---|---|---|---|
+| CHFSGD | 3,638 | 742 | 596 | 92 |
+| CHFZAR | 3,564 | 816 | 591 | 167 |
+| MXNZAR | 3,526 | 854 | 561 | 158 |
+| USDCHF | 3,681 | 699 | 596 | 45 |
+| USDSGD | 3,641 | 739 | 562 | 122 |
+| USDZAR | 3,581 | 799 | 575 | 141 |
+| USDMXN | 3,565 | 730 | 570 | 69 |
+| EURUSD | 3,724 | 656 | 588 | 16 |
+
+USDMXN starts 2010-01-07. **The early Friday stop is on every pair, EURUSD included:** before 2021 the own candle has no
+Friday close anywhere, so a weekly reading of it before 2021 has no Friday-close week. The canonical candle differs from the vendor's daily by a median per
+pair of 1.5 / 4.3 / 29.8 bp (quartiles). The traded crosses read 21.5 (CHFSGD), 44.3 (CHFZAR) and 34.0 bp (MXNZAR),
+which is the size of a day's move: the vendor's cross candle dated D is mostly the PREVIOUS day.
+
+The vendor's daily carries weekend rows for 156 of 157 pairs: 6,650 Saturdays and 27,211 Sundays.
+
+**Agreement:** the three legs agree on the mechanism and disagree on one value.
+
+* The graded sources (the ruling, FXCM) fix 17:00 New York as the session.
+* The simulation (§2, 270 worlds) shows the statistic never names a wrong clock and holds rather than forces.
+* The measurement on our own data agrees that the vendor's majors now close at 17:00 New York by timing. It disagrees
+  with the earlier hourly-feed figure (16:00 NY for 98), a contradiction recorded in §5.2 and not resolved, and it
+  shows the crosses on another day entirely.
+
+## 6. What this does NOT do (LIMITS)
+
+* Nothing reads the store. Which series a loop, a gate or the cross-asset panel reads is a ruling (Hussain's terms,
+  addendum 797), and `tests/test_fx_candle.py` fails on any new importer of the builder.
+* The store is built for the traded crosses and legs. The other pairs build when `build` is run again; it is
+  incremental and capped at 300 calls a run.
+* The drift alert has run only on planted worlds. On real pairs it reads UNMEASURED wherever the comparison found no
+  MATCH, which is most pairs. The drift that matters (a vendor clock moving) is visible today only through the
+  diagnostic sweep, re-run by `compare`.
+* The stale-close and no-minutes holes are the vendor's 1-minute record. No second feed fills them, by design.
