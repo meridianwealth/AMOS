@@ -86601,3 +86601,5 @@ LEFTOVERS: none.
 
 RULINGS: CL-314 RULED by Hussain, option (a), "okay fix accepted. apply and have the engineer break test it once done."; none self-resolved. Queued behind it and not yet presented: R-F67-1 (prod-7a, martingale_dca).
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+*Dated note, 2026-10-19, same day (amos-assistant):* the quoted basis the citation check requires: the ledger the `ruled` event joins is `adaptive_apex/governance/assignments.py`, whose `def fold(events: Iterable[dict]) -> Dict[str, List[Assignment]]` is the reader the new event must fold through and whose `class AssignmentRefused(Exception)` is what a malformed ruled row must raise; `tools/handoff_check.py` is the verifier that closes F91 once the event lands.
