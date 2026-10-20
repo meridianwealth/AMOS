@@ -1756,6 +1756,10 @@ CL_DISPOSITION: dict = {
     # derived per exchange, and the fx crosses' minimum is a floor; L79 closed.
     "282": "CR-NON-US-EQUITY-COST",
     "300": "CR-NON-US-EQUITY-COST",
+    # F83 / CL-283 (2026-10-20, prod-e0): the fee-ladder test derives its
+    # past-the-window date from the newest measured row plus the window plus
+    # one day, so the calendar alone can no longer turn it red (9e88469).
+    "283": "CP-TIER-LADDER",
     # F10 / CL-329 (2026-10-19, prod-07): creation's fx commission floor on the
     # registry's MINIMUM form (cost_registry.minimum_form, CL-300's move) —
     # 8.0 bps a round trip at USD 5,000, not the ADD form's 8.4; no live

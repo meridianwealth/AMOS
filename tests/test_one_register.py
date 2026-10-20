@@ -799,8 +799,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "851d0cee571b7dbd74d4d8927b8f68dd59a7b0cc"~~   # the first pin, struck 2026-10-20 by the F91 fold below
 #: ~~UNFOLDED_CL_BASELINE = 36   # 2026-10-20 by the F91 fold (prod-49, CL-335 and CL-343; -1: CL-335 folded onto L72; +1: CL-342 logged OPEN through the door into F100, Needs a ruling YES; CL-343 logged and folded in the same act, net 0) MEASURED with tools/ratchet_pin.py at vault 42d37a3 (the commit carrying this fold's rows) on repo 2f9ca52 plus exactly the "335" and "343" dispositions: left CL-335, arrived CL-342~~   # struck 2026-10-20 by the F95 fold below
 #: ~~UNFOLDED_CL_VAULT = "42d37a353a767214765d322cebfbbfe1cf6b2668"~~   # its pin, struck 2026-10-20 by the F95 fold below
-UNFOLDED_CL_BASELINE = 37   # 2026-10-20 by the F95 fold (prod-07, addendum 824; -1: CL-332 folded onto G10 CP-PAPER-SIG; +1: CL-346 logged OPEN through the door into F101, Needs a ruling YES; +1: CL-344, prod-49's door row at vault 87a0d6d, not yet folded by its owner; CL-345 logged and folded in the same act, net 0) MEASURED with tools/ratchet_pin.py at vault 1970c9b (the commit carrying this fold's rows) on repo 26b2775 plus exactly the "332" and "345" dispositions: left CL-332, arrived CL-344 and CL-346
-UNFOLDED_CL_VAULT = "1970c9b08818c7a5d08479d4e08c02470483af3a"
+#: ~~UNFOLDED_CL_BASELINE = 37~~   # 2026-10-20 by the F95 fold (prod-07, addendum 824; -1: CL-332 folded onto G10 CP-PAPER-SIG; +1: CL-346 logged OPEN through the door into F101, Needs a ruling YES; +1: CL-344, prod-49's door row at vault 87a0d6d, not yet folded by its owner; CL-345 logged and folded in the same act, net 0) MEASURED with tools/ratchet_pin.py at vault 1970c9b (the commit carrying this fold's rows) on repo 26b2775 plus exactly the "332" and "345" dispositions: left CL-332, arrived CL-344 and CL-346   # struck 2026-10-20 by the F83 fold below
+#: ~~UNFOLDED_CL_VAULT = "1970c9b08818c7a5d08479d4e08c02470483af3a"~~   # struck 2026-10-20 by the F83 fold below
+UNFOLDED_CL_BASELINE = 37   # 2026-10-20 by the F83 fold (prod-e0; -1: CL-283 folded onto G25 CP-TIER-LADDER; +1: CL-347, prod-49's door row at vault 06b1674, not yet folded at HEAD; net 0) MEASURED with tools/ratchet_pin.py at vault 1bdb7fb (the commit carrying this fold's row) in a throwaway worktree of repo HEAD 9e88469 plus exactly the "283" disposition: left CL-283, arrived CL-347
+UNFOLDED_CL_VAULT = "1bdb7fb7f3471196b8cb12b41fcdb5f2f8be124b"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1620,6 +1622,7 @@ FOLDED_CL_IDS = frozenset({
     "328",    # F92 DONE (no register row) - every hunted family's candidate carries an R1 basis; the two late reasons labelled, numbers pinned to the Section E library (F92, prod-7a, addendum 813)
     "332",    # G10 CP-PAPER-SIG - the remedy dropped: T2 restates the fx minimum at the deployed size, paper carrying it too counts it twice (F95, prod-07, 2026-10-20)
     "345",    # G10 CP-PAPER-SIG - the class figure's full spread a side, logged and folded in one act (F95, prod-07, 2026-10-20)
+    "283",    # G25 CP-TIER-LADDER - the fee-ladder test derives its past-the-window date from the newest measured row, never a fixed date (F83, FIXED 9e88469)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
