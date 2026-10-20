@@ -88062,3 +88062,39 @@ RULINGS: R-F90-1 RULED by Hussain, *"yes"* (CL-301); none self-resolved. Open on
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
 
 *Dated note, 2026-10-20 (amos-assistant), evidence for addendum 831:* the paper registry read for "0 paper strategies hold any metal" is `data/tester/registry.jsonl`, snapshotted as evidence@66500c5fe332:data/tester/registry.jsonl (taken 2026-10-20).
+
+## Addendum 833 — F83 `FEE-LADDER-TEST-DATE` DONE: CL-283 FIXED and folded onto `G25 CP-TIER-LADDER`; the fee-ladder test derives its past-the-window date from the newest measured row, never a fixed date (session adaptive-apex-oneclick-prod-e0, handed by amos-assistant; 2026-10-20)
+
+**What was wrong.** `tests/test_fee_ladder.py::test_past_the_window_it_falls_back_and_NAMES_the_fallback` resolved the Kraken BTC-USD rung at a fixed `known_by` of 2026-11-15 and asserted the declared fall-back. That date is past the venue's 30-day window only while the newest measurement on the live ledger is older than 2026-10-16. The fee daemon appends daily, so on 2026-10-16 the resolver correctly read `measured` and the test went red with no code change. That red then blocked F82's hand-off close. `adaptive_apex/execution/fee_ladder.py` `resolve_rung` is correct and was not touched.
+
+**The repair, a check repair only (commit 9e88469).**
+- The test's date is now `_past_the_window()`: the newest measured row, plus the ladder's own `max_staleness_days`, plus one day. This follows the file's own `_newest_measured` / `_one_day_stale` pattern.
+- `_newest_measured` gains an optional ledger root; None reads the live ledger exactly as before.
+- No assertion, threshold or resolver behaviour changed.
+
+**Plants and twins**, in the same file, on a planted ledger holding the live newest BTC-USD fee row re-dated:
+- Pin: the derived date is the FIRST unconstrained day (declared), and the day before it is measured at staleness 30.
+- Twin: a ledger a year ahead still reads the fall-back.
+- Plant: the original fixed 2026-11-15 against a 2026-10-20 measurement resolves MEASURED. This reproduces CL-283's red on the resolver as it stands.
+- Off-by-one plant (the window without the +1) turns three tests RED. Restored, all pass.
+
+**Fold (a2de8e6, vault 1bdb7fb).**
+- `CL_DISPOSITION` gains "283" for `CP-TIER-LADDER`, and `FOLDED_CL_IDS` gains "283".
+- `UNFOLDED_CL_BASELINE` stays 37. Its pin moves from 1970c9b to 1bdb7fb, MEASURED with `tools/ratchet_pin.py` in a throwaway worktree of repo 9e88469 plus exactly the "283" disposition: CL-283 left, CL-347 (prod-49's door row, not yet folded at HEAD) arrived. The old literal and pin are struck, not deleted.
+- Vault: CL-283's row reads FIXED 2026-10-20 in 9e88469 and is folded onto G25. Its dated note naming the exact node id is vault a0e7be0.
+
+LEFTOVERS:
+- the sibling `test_a_declared_fallback_is_a_POINT_and_never_widens_toward_the_ceiling` still uses a fixed 2026-11-15, labelled "past the window", but its pair NOSUCH-USD has no measured rows, so it reads "no measured rung" on any calendar and cannot flake; the label is loose, not wrong in effect — `LIMIT — calendar-proof as it stands, outside this repair's diff`
+- the live working copy of `tests/test_one_register.py` carries prod-49's uncommitted 344/347 fold lines and conflicts with this fold's committed lines; prod-49 and prod-8a were told to build from HEAD a2de8e6 — `LIMIT — a peer's in-flight fold, theirs to land`
+
+RULINGS: none asked; none self-resolved. The change is a check repair, routed on amos-assistant's hand as its own act (R3), and is not taken inside any build.
+
+FILES:
+- `tests/test_fee_ladder.py` (9e88469)
+- `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py`, this fold's lines only (a2de8e6)
+- vault `05-build/open-items.md`, the CL-283 row only (a0e7be0, 1bdb7fb)
+- `MILESTONE_LEDGER.md` (this addendum)
+
+SUITE:
+- `tests/test_fee_ladder.py`: 37 collected before, 40 after (+3 named above); 40 passed in the live tree.
+- Register, benchmark and door tests in a throwaway worktree: 207 passed and 1 failed, identical with and without this fold. The one red, `test_every_logged_fault_has_a_class_and_no_class_is_invented`, names other sessions' uncommitted door rows CL-348..CL-352 on the live vault working copy.
