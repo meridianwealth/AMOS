@@ -1112,7 +1112,7 @@ CLUSTERS = (
         key="F83-FEE-LADDER-TEST-DATE",
         mechanism="a fee-ladder test hard-codes a future known_by against an append-only live ledger, so the calendar alone turns it red",
         rows=("283",),
-        files=("tests/test_fee_ladder.py",),
+        files=("tests/test_fee_ladder.py", "adaptive_apex/execution/fee_ladder.py"),
         tier=3,
         note="Repairing a CHECK: its own act, never inside a build (R3). Derive the past-the-window date from `_newest_measured()` plus the window, as the file's helper already does for its staleness tests.",
     ),
