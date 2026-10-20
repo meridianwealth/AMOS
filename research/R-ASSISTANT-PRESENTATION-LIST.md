@@ -353,3 +353,7 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 *2026-10-20 (amos-assistant):* prod-7a IBKR spread sample: EURUSD measured 0.089 bps median (29 of 30 realtime) against the registered 1.40 (Roll-15m, conservative); SPY not measurable (no US realtime entitlement, CL-286, his decision); XAUUSD blocked by new defect CL-352 (cost preview maps commodity to STK); F90-METAL-CLASS-BY-SUFFIX handed to prod-7a. Gateway window is still open on his machine (his to close).
 
 *2026-10-20 (amos-assistant):* R-F90-1 (CL-301) RULED by Hussain, "yes" (addendum 831).
+
+- 2026-10-20 (amos-assistant): CL-342 (F100, prod-49) SOLVED and queued for Hussain: recommendation (a), pin only the 8 tests that flip on a peer's unsaved vault edit (benchmark class check, six fault_intake door tests, cl132 tickets test) and leave the F46 re-render catchers live; replay of 511 tests on 11 vault states; (b) pin all 22 blinds F46; (c) leave. Gaps: S1 plant needs HEAD worktree; door tests use the live register as fixture; content checks still move with commits by design. Evidence research/cl342_vault_readers/replay.py.
+
+- 2026-10-20 (amos-assistant): CL-346 (F101) RULED by Hussain, "yees", option (a), addendum 837; prod-07 builds with the cost-parity direction (K05, shadow) and a non-fx planter.
