@@ -913,6 +913,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the evidence sizer reads paper returns without the deployed-size fixed
     # fee T2 restates (F95 leftover, 2026-10-20)
     "CL-346": "K05",
+    # a sitting test plants the vault but reads the live ledger, and tests an
+    # id by bare substring (found by F95, 2026-10-20)
+    "CL-354": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

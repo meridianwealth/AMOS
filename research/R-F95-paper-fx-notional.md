@@ -95,7 +95,11 @@ proof the move changed nothing.
 
 **Scenarios the research covers that the ruled design might miss — checked.** The one found: the
 evidence sizer reads the paper path's returns, which carry no fixed fee under either design, while T2's
-cost tests do. Measured immaterial today (about -0.53 and -0.66 bps a step on the two live rows, both
+cost tests do. Measured immaterial today (~~about -0.53 and -0.66 bps a step~~ *corrected 2026-10-20,
+same session: those spread the flat over all 30 steps, but the sizer averages over its INFORMATIVE
+steps; re-run through `evidence_sizing` itself on the real paper returns, which reproduced the stored
+-2.83 bps and shrink 0.1224 exactly, netting moves S-BG-7669's mean -2.83 to -3.44 bps and S-BG-7685's
+74.63 to 70.70, shrink 0.6311 to 0.6083; neither status moves* — on the two live rows, both
 UNSIZED_BELOW_FLOOR), widening to the whole minimum under condition 2. Logged as CL-346 in its own
 cluster, needing a ruling. The rest of the checklist: no holdout is touched (no strategy is judged
 here); no hindsight label (charges are read as of each fill's day); N per cell is four fills, stated as
