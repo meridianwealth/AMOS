@@ -16,8 +16,12 @@ THE ACTS, and what each proves.
              last. Then ruling 1's GATE, recorded on the stamp: the suite run
              INSIDE the release — pass/fail/skip counts and every failing
              node — compared with the previous release's; a NEW failure reads
-             the gate FAIL. (`--no-suite` records UNRUN; such a release can be
-             adopted only with `--interim`, said out loud.)
+             the gate FAIL. Then each CHANGED module's simulation gate, run
+             inside the release (`release_gates.py`): a RED, TIMEOUT or ERROR
+             reads the gate FAIL; gates that cannot signal and changed modules
+             no gate imports are named. (`--no-suite` or `--no-mc-gates`
+             records UNRUN; such a release can be adopted only with
+             `--interim`, said out loud.)
   verify     the folder still is its stamp: manifest re-hashed, junctions
              present and pointing at the live tree, the commit's tree agreed.
   inventory  addendum 717's condition, RUN: each loop started from the
@@ -107,8 +111,12 @@ def run_suite(root: Path, *, python: str) -> dict:
             "tail": text[-1500:]}
 
 
-def gate(live: Path, release_root: Path, *, python: str, run_tests: bool) -> dict:
-    """Ruling 1's gate: no new test failure since the last release."""
+def gate(live: Path, release_root: Path, *, python: str, run_tests: bool,
+         on: dt.date = None, run_mc: bool = True) -> dict:
+    """Ruling 1's gate: no new test failure since the last release AND each
+    changed module's simulation gate passing (`adaptive_apex/governance/
+    release_gates.py`, the clause owed by R-CL244-7 and built 2026-10-20)."""
+    from adaptive_apex.governance import release_gates as RG
     prev_id = LR.release_state(live).get("current")
     prev = LR.stamp(LR.releases_dir(live) / prev_id) if prev_id else None
     prev_failed = set(((prev or {}).get("gate") or {}).get("suite", {}).get("failed_names") or [])
@@ -116,9 +124,25 @@ def gate(live: Path, release_root: Path, *, python: str, run_tests: bool) -> dic
         return {"status": "UNRUN", "baseline": prev_id, "note": "--no-suite: not eligible for a plain adopt"}
     suite = run_suite(release_root, python=python)
     new = sorted(set(suite["failed_names"]) - prev_failed) if prev else []
-    status = "FAIL" if (new or suite["exit"] not in (0, 1)) else "PASS"
+    if run_mc:
+        # Run the gates in a HERMETIC export of the same commit over a copy of
+        # the estate, never in the candidate: inside the candidate `artifacts/`
+        # is a junction onto the live tree, and 143 gates still rewrite their
+        # record in place (gate_report.LEGACY_RECORD_WRITERS), so a build would
+        # rewrite append-only records. Same code, same stores, no live writer.
+        head = (LR.stamp(release_root) or {}).get("commit")
+        on_d = on or dt.date.today()
+        base_commit = (prev or {}).get("commit")
+        where = _hermetic_release(head, on_d, with_artifacts=True) if base_commit else release_root
+        mc = RG.gate_release(live, where, base_commit=base_commit, head_commit=head,
+                             python=python, on=on_d.isoformat())
+        mc["ran_in"] = str(where)
+    else:
+        mc = {"status": "UNRUN", "note": "--no-mc-gates: not eligible for a plain adopt"}
+    status = "FAIL" if (new or suite["exit"] not in (0, 1) or mc["status"] == "FAIL") else (
+        "UNRUN" if mc["status"] == "UNRUN" else "PASS")
     return {"status": status, "baseline": prev_id or "self (first release)",
-            "new_failures": new, "suite": suite}
+            "new_failures": new, "suite": suite, "mc_gates": mc}
 
 
 # ------------------------------------------------------------ the replay (ruling 3)
@@ -182,20 +206,25 @@ def cmd_build(a) -> int:
     print(f"RELEASE {rid} from commit {full[:12]} -> {dest}")
     st = R.export(live, full, dest, on=on)
     print(f"  exported {st['files']} files; {st['tree_check']}; junctions {list(st['junctions'])}")
-    g = gate(live, dest, python=a.python, run_tests=not a.no_suite)
+    g = gate(live, dest, python=a.python, run_tests=not a.no_suite, on=on,
+             run_mc=not getattr(a, "no_mc_gates", False))
     g["replay"] = replay_against_current(live, dest, python=a.python, on=on,
                                          run=not getattr(a, "no_replay", False))
     R.update_stamp(dest, gate=g)
     rp = g["replay"]
     print(f"  replay: {rp['status']} — changed {sorted(rp.get('changed', {}))} / "
           f"unchanged {len(rp.get('unchanged', []))} / unmeasured {len(rp.get('unmeasured', []))}")
-    if g["status"] == "UNRUN":
+    if g["status"] == "UNRUN" and "suite" not in g:
         print(f"  gate: UNRUN ({g['note']})")
     else:
         s = g["suite"]
         print(f"  gate: {g['status']} — suite in the release: {s['collected']} collected, "
               f"{s['passed']} passed, {s['failed']} failed, {s['skipped']} skipped "
               f"({s['seconds']} s); baseline {g['baseline']}; NEW failures: {g['new_failures'] or 'none'}")
+        m = g.get("mc_gates") or {}
+        print(f"  mc gates: {m.get('status')} — {m.get('selected', 0)} selected for {m.get('changed_modules', 0)} "
+              f"changed module(s); FAILING {m.get('failing') or 'none'}; no signal {len(m.get('no_signal', []))}; "
+              f"needs args {len(m.get('needs_args', []))}; ungated modules {len(m.get('ungated', []))}")
     if a.inventory:
         return cmd_inventory(argparse.Namespace(release=str(dest), hermetic=None, budget=a.budget, loops=None,
                                                 out=None, python=a.python, no_vendor_key=False))
@@ -210,11 +239,41 @@ def cmd_verify(a) -> int:
     return 0 if v.ok else 1
 
 
-def _hermetic_release(commit: str, on: dt.date) -> Path:
+#: The gate estate copies `artifacts/` whole except files above this size
+#: (measured 2026-10-20: 5,144 files, 4.1 GB, of which three files over 20 MB
+#: hold 4.07 GB — the paper decisions log, the raw constituent volume, the
+#: regime loop's old calls — and every other file is 0.24 GB). Chosen a priori
+#: above every gate-read record seen; a gate that needs a skipped file reads
+#: it absent in the copy and its run says so.
+ARTIFACT_COPY_CAP = 64 * 1024 * 1024
+
+
+def _copy_artifacts(live: Path, copy: Path, cap: int = ARTIFACT_COPY_CAP) -> list:
+    """`artifacts/` into the copy, files above `cap` skipped and returned."""
+    import shutil
+    skipped = []
+    src_root = live / "artifacts"
+    for d, dirs, files in os.walk(src_root):
+        rel = Path(d).relative_to(src_root)
+        dirs[:] = [x for x in dirs if x not in ("__pycache__",)]
+        for f in files:
+            sp = Path(d) / f
+            if sp.stat().st_size > cap:
+                skipped.append((rel / f).as_posix())
+                continue
+            dp = copy / "artifacts" / rel / f
+            dp.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(sp, dp)
+    return skipped
+
+
+def _hermetic_release(commit: str, on: dt.date, *, with_artifacts: bool = False) -> Path:
     """An estate COPY (the health benchmark's own copier: code, config, the
     stores without the 2.5 GB of intraday bars, never `.env`) and the real
     commit exported beside it, linked to the copy — so ten real loops can run
-    one pass each with no second writer on the live stores."""
+    one pass each with no second writer on the live stores. `with_artifacts`
+    (the release gate's simulation gates, 2026-10-20) copies `artifacts/` too,
+    so a gate that rewrites its record in place rewrites the COPY's."""
     import tempfile
     from adaptive_apex.health import benchmark as HB
     live = _live()
@@ -226,6 +285,9 @@ def _hermetic_release(commit: str, on: dt.date) -> Path:
     t0 = time.monotonic()
     HB.make_estate_copy(str(live), str(copy))
     print(f" {time.monotonic() - t0:.0f} s")
+    if with_artifacts:
+        skipped = _copy_artifacts(live, copy)
+        print(f"  artifacts copied; skipped over the cap: {skipped or 'none'}")
     for rel in R.JUNCTIONS:                       # every junction target must exist in the copy
         (copy / Path(rel)).mkdir(parents=True, exist_ok=True)
     dest = base / "releases" / R.release_id_for(full, on)
@@ -376,6 +438,7 @@ def main(argv=None) -> int:
     b = sub.add_parser("build"); b.add_argument("--commit", default="HEAD"); b.add_argument("--on")
     b.add_argument("--no-suite", action="store_true"); b.add_argument("--inventory", action="store_true")
     b.add_argument("--no-replay", action="store_true")
+    b.add_argument("--no-mc-gates", action="store_true")
     b.add_argument("--budget", type=float, default=180.0); b.add_argument("--python", default=sys.executable)
     b.set_defaults(fn=cmd_build)
     v = sub.add_parser("verify"); v.add_argument("release"); v.set_defaults(fn=cmd_verify)

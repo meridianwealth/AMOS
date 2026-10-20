@@ -1224,6 +1224,14 @@ NON_RECORD_SITES = {
         'with open(log, "w", encoding="utf-8") as lf:':
             "the loop's log in the caller's out_dir (data/health/release_inventory/ in life, a tmp path in tests); the summary record is written by tools/release.py through write_record",
     },
+    # prod-c5's R-CL244-7 build (2026-10-20): `_copy_artifacts` copies the live
+    # tree's artifacts/ INTO the hermetic gate estate under a tempfile.mkdtemp
+    # base, so the simulation gates rewrite the COPY's records, never the live
+    # ones; it reads artifacts/ and writes none. Read before declaring.
+    'tools/release.py': {
+        'shutil.copy2(sp, dp)':
+            "a copy of a live artifacts/ file INTO the hermetic gate estate under a tempfile.mkdtemp base (amos-release-inventory-*); no record under the live artifacts/ is written",
+    },
     # prod-2f's F05 gate (2026-10-17): its one site seeds the gate's OWN
     # temporary pool (tempfile.TemporaryDirectory, removed per run) with
     # planted version-1 trial rows — rows that must LACK the `route` key, which

@@ -24,6 +24,15 @@ names, the row says REFUSED and nothing is sent; armed, the live run's own
 record (`data/tester/live_orders.jsonl`, the probe's result file) is the
 venue's truth and this row points at it.
 
+ONCE A WEEK is read from this record, not from the sleep (2026-10-20, found
+on the cutover's after-read): the loop runs a cycle at every START, so an
+armed loop restarted by an adopt, a crash or a relaunch would otherwise send
+a live round trip each time. `cadence_decision` sends live only when no
+LIVE_SENT or LIVE_ATTEMPT row is dated within `CADENCE_DAYS`, and fails closed
+on a missing or unreadable record, a malformed row, an unparseable date or a
+row dated after today. A LIVE_ATTEMPT row is written BEFORE the send, so a
+process that dies mid-send is still counted at the next start.
+
 The record conflict addendum 717 asked to settle first is settled in research
 note R-CL244 §1: the newest Kraken order is the 2026-09-03 round trip
 (order ids ODSGS7-NNLXL-GVC6W7 / OFKB3I-P4OQX-7N2X4S), confirmed by the
@@ -89,8 +98,74 @@ def probe_argv(on: str, live: bool) -> list:
     return argv
 
 
+#: Ruling 4's cadence, "once a week" (ledger addendum 717), in days. Primary
+#: source: the ruling's own words; the loop's 604800 s sleep is the same week.
+CADENCE_DAYS = 7
+#: Written BEFORE a live send, so a process that dies mid-send still leaves a
+#: record the next start counts (a restart must never re-send on a lost row).
+LIVE_ATTEMPT = "LIVE_ATTEMPT"
+LIVE_KINDS = (LIVE_SENT, LIVE_ATTEMPT)
+
+
+def _is_live_row(r: dict) -> bool:
+    return r.get("outcome") in LIVE_KINDS or "live_exit" in r
+
+
+def cadence_decision(runs_path, on: str) -> tuple:
+    """(may_send_live, why): ruling 4's ONCE A WEEK, read from the probe's own
+    record. The loop runs a cycle at every START, so without this every restart
+    of an armed loop (an adopt, a crash, a relaunch) would send a live round
+    trip. FAIL CLOSED: a missing or unreadable record, a malformed row, a date
+    that does not parse, or any row dated AFTER today (a clock that went back)
+    sends nothing. A present, readable record with no live row in it is the
+    first send's history and may send."""
+    try:
+        today = dt.date.fromisoformat(str(on))
+    except ValueError:
+        return False, f"cadence: today's date {on!r} does not parse; nothing sent"
+    p = pathlib.Path(runs_path)
+    if not p.is_file():
+        return False, "cadence: no run record to read the last live send from; nothing sent (fail closed)"
+    try:
+        text = p.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        return False, f"cadence: run record unreadable ({type(exc).__name__}); nothing sent"
+    last = None
+    for n, line in enumerate(text.splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            r = json.loads(line)
+        except ValueError:
+            return False, f"cadence: run record line {n} is not JSON; nothing sent"
+        if not isinstance(r, dict):
+            return False, f"cadence: run record line {n} is not an object; nothing sent"
+        try:
+            d = dt.date.fromisoformat(str(r.get("on")))
+        except ValueError:
+            return False, f"cadence: run record line {n} has no parseable date; nothing sent"
+        if d > today:
+            return False, f"cadence: run record line {n} is dated {d} after today {today}; nothing sent"
+        if _is_live_row(r) and (last is None or d > last):
+            last = d
+    if last is None:
+        return True, "cadence: no live send on record"
+    gap = (today - last).days
+    if gap < CADENCE_DAYS:
+        return False, f"cadence: last live send {last}, {gap} day(s) ago, under {CADENCE_DAYS}; validate-only"
+    return True, f"cadence: last live send {last}, {gap} day(s) ago"
+
+
+def _append(runs_path, row: dict) -> None:
+    p = pathlib.Path(runs_path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
+
+
 def run_once(on: str, *, runner=None, arm_path=ARM, runs_path=RUNS) -> dict:
-    """One cycle: the validate-only run always; the live run only when armed.
+    """One cycle: the validate-only run always; the live run only when armed
+    AND no live send is on record within ruling 4's week (`cadence_decision`).
     `runner` (tests) replaces subprocess.run."""
     from adaptive_apex.governance.live_root import release_id_here
     rel = release_id_here()
@@ -107,19 +182,28 @@ def run_once(on: str, *, runner=None, arm_path=ARM, runs_path=RUNS) -> dict:
         elif not may_live:
             row["outcome"] = UNARMED if not arm.get("armed") else REFUSED
         else:
+            due, row["cadence"] = cadence_decision(runs_path, on)
+            if not due:
+                row["outcome"] = VALIDATED
+                raise _NotDue()
+            _append(runs_path, {"on": on, "release": rel, "armed": True, "arm": why,
+                                "outcome": LIVE_ATTEMPT, "cadence": row["cadence"]})
             live = run(probe_argv(on, live=True))
             row["live_exit"] = getattr(live, "returncode", None)
             row["live_tail"] = (getattr(live, "stdout", "") or "")[-400:]
             row["outcome"] = LIVE_SENT if getattr(live, "returncode", 1) == 0 else FAILED
             row["record"] = "data/tester/probe_gbp10_result.json; data/tester/live_orders.jsonl"
+    except _NotDue:
+        pass
     except Exception as exc:                               # noqa: BLE001 - the row says so
         row["outcome"] = FAILED
         row["error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
-    p = pathlib.Path(runs_path)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
+    _append(runs_path, row)
     return row
+
+
+class _NotDue(Exception):
+    """Armed, validated, and not due under the cadence: no live send."""
 
 
 def main(argv=None) -> int:
