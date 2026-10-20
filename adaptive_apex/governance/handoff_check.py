@@ -477,6 +477,14 @@ def select_tests(files: Iterable[str], extra: Iterable[str] = (),
         if f.endswith(".py"):
             dotted = f[:-3].replace("/", ".")
             pats.append(re.escape(dotted) + r"\b")
+            # CL-344: the estate's usual spelling, `from <package> import
+            # <module>` (alone, in a list, or in a parenthesised block), which
+            # the dotted pattern never matched - F91's own tests were outside
+            # F91's selection. A sibling name sharing a prefix is not the module.
+            if "." in dotted:
+                pkg, stem = dotted.rsplit(".", 1)
+                pats.append(rf"from\s+{re.escape(pkg)}\s+import\s+(?:\([^)]*?|[^\n]*?)"
+                            rf"(?<![\w.]){re.escape(stem)}(?!\w)")
             if f.startswith(("tools/", "scripts/")):
                 stem = Path(f).stem
                 pats.append(rf"(?:^|\n)\s*(?:import\s+{re.escape(stem)}\b|from\s+{re.escape(stem)}\s+import)")

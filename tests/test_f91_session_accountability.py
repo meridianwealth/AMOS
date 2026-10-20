@@ -1028,3 +1028,46 @@ def test_q14c_a_deleted_ledger_is_red_not_skipped(tmp_path):
     mon, p, _ = _q14_monitor(tmp_path)
     os.remove(p)
     assert mon.check_and_update(p) == "RED"
+
+
+# ---------------------------------------------------- Q15: test selection (CL-344)
+# The T check selected a cluster's tests by path or full dotted module only,
+# and missed `from <package> import <module>` - the estate's usual spelling -
+# so F91's own test file was outside F91's selection. Each plant writes its own
+# tests folder under tmp_path.
+
+def _q15_select(tmp_path, body, files=("adaptive_apex/governance/assignments.py",)):
+    d = tmp_path / "tests"
+    d.mkdir()
+    (d / "test_planted.py").write_text(body, encoding="utf-8")
+    return HC.select_tests(files, tests_dir=d)
+
+
+def test_q15_a_from_package_import_module_test_is_selected(tmp_path):
+    """PLANT (CL-344)."""
+    assert _q15_select(tmp_path, "from adaptive_apex.governance import assignments as AS\n"
+                       ) == ["tests/test_planted.py"]
+
+
+def test_q15_also_inside_a_parenthesised_list(tmp_path):
+    assert _q15_select(tmp_path, "from adaptive_apex.governance import (\n"
+                       "    fold_claims,\n    assignments,\n)\n") == ["tests/test_planted.py"]
+
+
+def test_q15_twin_a_sibling_module_of_the_same_package_is_not_selected(tmp_path):
+    """The package alone is not the module: `assignments_extra` and
+    `fold_claims` share the package and are not the cluster's file."""
+    assert _q15_select(tmp_path, "from adaptive_apex.governance import fold_claims, "
+                       "assignments_extra\n") == []
+
+
+def test_q15b_f91s_own_imports_select_it_from_its_cluster_files_alone(tmp_path):
+    """F91's own test file's import block, planted alone - its path strings
+    left out, so the file cannot select itself by naming a path."""
+    import pathlib
+    src = pathlib.Path(__file__).read_text(encoding="utf-8")
+    block = "".join(l for l in src.splitlines(keepends=True)[:15]
+                    if l.startswith(("from adaptive_apex", "import adaptive_apex")))
+    assert "from adaptive_apex.governance import assignments" in block
+    files = HC.cluster_table()["F91-SESSION-ACCOUNTABILITY"].files
+    assert _q15_select(tmp_path, block, files) == ["tests/test_planted.py"]

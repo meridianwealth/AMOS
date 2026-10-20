@@ -899,6 +899,9 @@ FAULT_CLASS: Dict[str, str] = {
     # successor key, so a mis-issued key cannot be retired without lying about
     # it
     "CL-343": "K05",
+    # a selection rule matches one spelling of an import and the estate writes
+    # another, so the cluster's own tests fall outside it
+    "CL-344": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
