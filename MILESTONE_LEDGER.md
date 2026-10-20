@@ -88193,6 +88193,12 @@ SUITE: the dated note under this addendum, with the addendum appended.
 RULINGS: R-F90-1 RULED by Hussain, *"yes"* (CL-301, addendum 831), built here; none self-resolved; none raised.
 FILES: `scripts/ibkr_cost_preview.py`, `tests/test_ibkr_cost_measurement.py`, `tests/test_ibkr_conid_resolution.py`, `tests/test_f90_metal_contract.py`, `research/R-F90-metal-contract.md` (0265d3b); `adaptive_apex/testing/asset_access.py`, `tests/test_f90_metal_paper_cost.py` (8ea08f3); `research/R-F90-metal-contract.md` §5, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `MILESTONE_LEDGER.md` (this commit); vault `05-build/open-items.md` (434cde7: CL-352's row, CL-301 and CL-352 Status cells).
 
+*Dated note 2026-10-20 (session prod-7a) — addendum 834's SUITE, measured with the addendum appended.* Both sides ran in throwaway worktrees with no live `data/` stores.
+- **AFTER, a8569bd**: 9,916 collected, 9,711 passed, 129 failed, 76 skipped.
+- **BEFORE, the same tree with only F90's three commits (0265d3b, 8ea08f3, a8569bd) reverted**: 9,904 collected, 9,699 passed, 129 failed, 76 skipped.
+- **The 129 failures are the same set on both sides.**
+- **+12 collected and passed:** `tests/test_f90_metal_contract.py` (7) and `tests/test_f90_metal_paper_cost.py` (5).
+
 ## Addendum 835 — CL-244: the cutover's after-read (all twelve loops on the release); ruling 1's owed simulation-gate clause BUILT (R-CL244-7 sent back); CL-353 logged and FIXED, so the weekly probe sends live at most once a week by its own record; release r20261020-2cda514 built and NOT adopted (session adaptive-apex-oneclick-prod-c5, on amos-assistant's relay of Hussain's cutover, 2026-10-20)
 
 **The cutover's after-read.** Hussain re-pointed the scheduled task "AMOS Loop Manager" onto `releases\current` at 12:25 (amos-assistant's note). The 12:30 tick wrote RESTART_RELEASE then START for all twelve loops (11:30 to 11:32 UTC in `data/daemon/deploy_decisions.jsonl`). The 12:35 tick wrote nothing, correctly. `scripts/daemon_manager.py status`, read inside the release at 12:37, shows all twelve RUNNING on 556c49d7. The release state names r20261017-556c49d. The window restarts file is empty: the replay read NONE at the adopt. The tester's newest progress row carries release r20261017-556c49d. The loops now run code that predates addenda 805 onward.
