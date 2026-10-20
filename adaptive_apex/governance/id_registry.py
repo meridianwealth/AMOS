@@ -1856,6 +1856,10 @@ CL_DISPOSITION: dict = {
     # BUILT as ruled (addendum 837, "yees") - the evidence sizer nets the deployed
     # size's per-fill fixed fee before sizing, the flat T2 restates; no register row
     "346": FOLDED_DONE,
+    # F35 SITTING-RULING-ROUTE (2026-10-20, prod-07, addendum 842): CL-354 FIXED -
+    # the sitting test's conditional-watch assertion bounded to the watch block and
+    # read at word boundaries; a plant proves it still catches a watched CL-34
+    "354": FOLDED_DONE,
 }
 
 

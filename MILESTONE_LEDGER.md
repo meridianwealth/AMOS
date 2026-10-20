@@ -88420,3 +88420,21 @@ LEFTOVERS: AutoFX's terms beyond 0.03%, its fx-cross coverage and the cash-accou
 
 RULINGS: CL-330 ruling 3 RULED by Hussain, *"yes turn on"* (F93, option a); none self-resolved. With 838 and 839 all three CL-330 rulings are given. Open on his queue: naming prod-e0 for the F93 build, CL-342 (prod-49's combined fix), R-F74-5 and R-F74-4b (proposals received), CL-351 (a fresh session), R-F86-8, R-F98-1 and R-F98-2, R-F12-1 to 3, CL-286, R-CL244-2 to 8, the FX single-series decision, the recurrence marker, CL-308.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 842 — F35 / CL-354 FIXED: the sitting test's conditional-watch assertion is bounded to the watch block and reads the id at word boundaries, so a later record naming CL-345 can no longer turn it red, and a plant proves it still catches a watched CL-34 (session adaptive-apex-oneclick-prod-07, named by Hussain; 2026-10-20)
+
+**Named.** Hussain's *"yes"* to *"Do you approve (a), naming prod-07 for F101 and then CL-354?"* (relayed by amos-assistant, 2026-10-20). A check repair, its own act, after F101 landed (addendum 840) and never inside it (R3).
+
+**The defect, with its file and quote (R4's form).** `tests/test_cl132_sitting_ruling_route.py` `test_the_tickets_tool_prints_the_conditional_watch` plants a vault but runs `tools/rulings_tickets.py` over the repo's LIVE ledger, and asserted `"CL-34" not in out.split("WATCHED")[1]`. Measured: `split("WATCHED")[1]` is the text up to the SECOND "WATCHED" — the watch block AND the prose audit of the live ledger — and the id was a bare substring. Addendum 824's owed-in-prose CL-345 bullet turned it red on 2026-10-20 (cleared from that side by a CARRIED BY note, the check then unchanged).
+
+**The repair.** The same claim, scoped: `assert re.search(r"\bCL-34\b", _watch_block(out)) is None`, where `_watch_block` is the conditional-watch listing alone (the lines after its heading, up to the first blank line). The old line is struck in place, not deleted. What the repair does that the failure does not require (R3): it bounds the scope, so no record outside the watch block (any future addendum, any fault row's prose) can move it, and fixes the boundary, so no CL-34x id can.
+
+**Break test** (scratch harness, then pinned): healthy world — old and repaired both pass; the real CL-354 instance (a CL-345 bullet inside OWED IN PROSE) — old FAILS (false alarm), repaired passes; plant (CL-34's cell planted in CL-43's conditional form, so CL-34 IS watched) — old and repaired both FAIL, i.e. both catch it. The plant and the twin are pinned as `test_the_conditional_watch_check_still_catches_a_watched_cl34`.
+
+**Tests**: `tests/test_cl132_sitting_ruling_route.py` before 29 collected / 29 passed; after 30 collected / 30 passed — the one added test is the plant and twin above; no test removed.
+
+LEFTOVERS:
+- LIMIT — the test still runs the tool over the live ledger for its other output; only this assertion's dependence on it is removed, and no other assertion in the file reads the prose sections
+
+RULINGS: none asked; none self-resolved.
+FILES: `tests/test_cl132_sitting_ruling_route.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md`; vault `05-build/open-items.md`.

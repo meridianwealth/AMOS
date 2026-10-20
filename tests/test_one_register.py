@@ -811,8 +811,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "6a0975d7118264977736deed8ebbdc6e315187b0"~~   # struck 2026-10-20 by the F91 fold below
 #: ~~UNFOLDED_CL_BASELINE = 36   # 2026-10-20 by the F91 third fold (prod-49; -4: CL-344, CL-347, CL-350 and CL-355 folded onto L72, all counted at the old pin; CL-356 logged and folded in the window, net 0) MEASURED with tools/ratchet_pin.py at vault 5aa3f41 (the commit carrying this fold's rows) in a throwaway worktree of repo HEAD plus exactly these five dispositions~~   # struck 2026-10-20 by the F101 fold below
 #: ~~UNFOLDED_CL_VAULT = "5aa3f4124930a93eb0ee0d43418b5bf6100ab65c"~~   # its pin, struck 2026-10-20 by the F101 fold below
-UNFOLDED_CL_BASELINE = 35   # 2026-10-20 by the F101 fold (prod-07, addendum 840; -1: CL-346 FOLDED_DONE, the evidence sizer nets the deployed fixed fee as ruled in addendum 837) MEASURED with tools/ratchet_pin.py at vault 186fce2 (the commit carrying this fold's row) on repo 8b5af84 plus exactly the "346" disposition: left CL-346, arrived none
-UNFOLDED_CL_VAULT = "186fce275f36616d76b51d1988088f9d65fd8535"
+#: ~~UNFOLDED_CL_BASELINE = 35   # 2026-10-20 by the F101 fold (prod-07, addendum 840; -1: CL-346 FOLDED_DONE, the evidence sizer nets the deployed fixed fee as ruled in addendum 837) MEASURED with tools/ratchet_pin.py at vault 186fce2 (the commit carrying this fold's row) on repo 8b5af84 plus exactly the "346" disposition: left CL-346, arrived none~~   # struck 2026-10-20 by the F35 / CL-354 fold below
+#: ~~UNFOLDED_CL_VAULT = "186fce275f36616d76b51d1988088f9d65fd8535"~~   # its pin, struck 2026-10-20 by the F35 / CL-354 fold below
+UNFOLDED_CL_BASELINE = 34   # 2026-10-20 by the F35 / CL-354 fold (prod-07, addendum 842; -1: CL-354 FOLDED_DONE, the sitting test reads the watch block alone) MEASURED with tools/ratchet_pin.py at vault 4bd62ff (the commit carrying this fold's row) on repo 707dded plus exactly the "354" disposition: left CL-354, arrived none
+UNFOLDED_CL_VAULT = "4bd62ff2d0fb2d8669d7fc98a5c815d356ff1046"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1642,6 +1644,7 @@ FOLDED_CL_IDS = frozenset({
     "301",    # F90 DONE (no register row) - paper charges a spot metal its own registered schedule; one without stays blocked (R-F90-1, RULED addendum 831; F90, prod-7a, addendum 834)
     "352",    # F90 DONE (no register row) - a spot metal resolves to its CMDTY contract, never searched as a stock; every search row proves its contract (F90, prod-7a, addendum 834)
     "346",    # F101 DONE (no register row) - the evidence sizer nets the deployed per-fill fixed fee before sizing (F101, prod-07, addendum 840)
+    "354",    # F35 DONE (no register row) - the sitting test reads the watch block alone, ids at word boundaries (CL-354, prod-07, addendum 842)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

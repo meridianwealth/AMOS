@@ -6,6 +6,7 @@ reasoning; scripts/mc_cl132_sitting_route.py is the gate.
 """
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -149,7 +150,37 @@ def test_the_tickets_tool_prints_the_conditional_watch(tmp_path):
     out = subprocess.run([sys.executable, "-c", code], cwd=str(REPO), capture_output=True, text=True, env=env,
                          encoding="utf-8").stdout
     assert "conditional rulings WATCHED, not asked (2)" in out and "CL-43" in out and "CL-128" in out
-    assert "CL-34" not in out.split("WATCHED")[1]
+    # ~~assert "CL-34" not in out.split("WATCHED")[1]~~ - repaired 2026-10-20 (CL-354, prod-07): that
+    # read the text up to the SECOND "WATCHED", which spans the prose audit of the LIVE ledger, and
+    # tested the id as a bare substring, so addendum 824's mention of CL-345 turned it red. The claim it
+    # makes is unchanged: the planted CL-34 row is not in the conditional watch.
+    assert re.search(r"\bCL-34\b", _watch_block(out)) is None
+
+
+def _watch_block(out: str) -> str:
+    """The conditional-watch listing alone: the lines after its heading, up to the first blank line."""
+    lines = out.split("\n")
+    i = next(k for k, line in enumerate(lines) if line.startswith("conditional rulings WATCHED"))
+    block = []
+    for line in lines[i + 1:]:
+        if not line.strip():
+            break
+        block.append(line)
+    return "\n".join(block)
+
+
+def test_the_conditional_watch_check_still_catches_a_watched_cl34(tmp_path):
+    """CL-354's plant: the repaired check must still fire when CL-34 IS watched (its cell planted in
+    CL-43's conditional form), and must not fire on a CL-345 named outside the watch block."""
+    vault = _vault(tmp_path, [_row("CL-43", CL43), _row("CL-128", CL128), _row("CL-34", CL43)])
+    env = {**__import__("os").environ, "PYTHONIOENCODING": "utf-8"}
+    code = ("import sys; sys.argv=['x']; sys.path.insert(0, r'%s'); import tools.rulings_tickets as T; "
+            "import adaptive_apex.alerts.rulings as RL; RL.DEFAULT_VAULT=r'%s'; T.main([])" % (REPO, vault))
+    out = subprocess.run([sys.executable, "-c", code], cwd=str(REPO), capture_output=True, text=True, env=env,
+                         encoding="utf-8").stdout
+    assert re.search(r"\bCL-34\b", _watch_block(out))
+    noise = "conditional rulings WATCHED, not asked (1):\n  CL-43: x\n\nOWED IN PROSE (1)\n  ADD-1.p1: CL-345 named\n"
+    assert re.search(r"\bCL-34\b", _watch_block(noise)) is None
 
 
 def test_the_gate_lists_a_row_logged_after_its_labelling_and_never_scores_it(tmp_path):
