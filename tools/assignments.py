@@ -6,6 +6,7 @@ r"""Hand a cluster to a session, record its report, read the scoreboard (F91).
     py -3.14 tools/assignments.py scoreboard
     py -3.14 tools/assignments.py release F10-... --by amos-assistant --why "re-handed to S2"   # a deliberate re-hand
     py -3.14 tools/assignments.py ruled F91-SESSION-ACCOUNTABILITY --row CL-314 --addendum 792 --by amos-assistant [--on 2026-10-19]
+    py -3.14 tools/assignments.py withdraw F99-OLD-KEY --to F100-NEW-KEY --by S --why "key collides with test plants"   # CL-343
 
 Addendum 773: handing a cluster to a session writes a dated row recording the
 cluster, the session, its open rows at that moment, and who handed it. A fault
@@ -73,6 +74,10 @@ def main(argv=None) -> int:
     ru.add_argument("cluster"); ru.add_argument("--row", required=True)
     ru.add_argument("--addendum", required=True); ru.add_argument("--by", required=True)
     ru.add_argument("--on")
+    w = sub.add_parser("withdraw", help="retire a mis-issued KEY, moving its assignment (CL-343)")
+    w.add_argument("cluster"); w.add_argument("--to", required=True)
+    w.add_argument("--by", required=True); w.add_argument("--why", required=True)
+    w.add_argument("--on")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     on = getattr(a, "on", None) or _dt.date.today().isoformat()
@@ -93,6 +98,11 @@ def main(argv=None) -> int:
             AS.close(a.cluster, by=a.by, on=on, verdict={"passed": False,
                      "missing": ["released unverified, deliberately"]}, why=a.why)
             print(f"RELEASED {a.cluster} unverified ({a.why}); it may now be handed again")
+        elif a.cmd == "withdraw":
+            row = AS.withdraw(a.cluster, moved_to=a.to, by=a.by, on=on, why=a.why)
+            print(f"WITHDRAWN {a.cluster} -> {a.to} ({on}); rows {row['rows'] or 'none'}. "
+                  f"Hand {a.to} now: the nightly names any open row of {a.cluster} that "
+                  f"{a.to} does not hold (WITHDRAWN_UNHELD)")
         elif a.cmd == "ruled":
             AS.record_ruled(a.cluster, a.row, addendum=a.addendum, by=a.by, on=on)
             owner = AS.open_owner(a.cluster)
@@ -106,10 +116,11 @@ def main(argv=None) -> int:
                 if a.cluster and c != a.cluster:
                     continue
                 x = hist[-1]
-                print(f"{x.key:40s} {x.state:6s} {x.session}  handed {x.handed_on} by "
+                print(f"{x.key:40s} {x.state:9s} {x.session}  handed {x.handed_on} by "
                       f"{x.handed_by}; rows {x.rows}{'; added ' + str(x.added) if x.added else ''}"
                       f"{'; closed ' + x.closed_on if x.closed_on else ''}"
-                      f"{'; reopened x' + str(x.reopened) if x.reopened else ''}")
+                      f"{'; reopened x' + str(x.reopened) if x.reopened else ''}"
+                      f"{'; moved to ' + x.moved_to if x.moved_to else ''}")
         elif a.cmd == "scoreboard":
             half = []
             try:

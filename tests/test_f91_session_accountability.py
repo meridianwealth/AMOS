@@ -753,3 +753,230 @@ def test_q11_a_run_that_dies_mid_test_says_so_and_names_the_test(tmp_path):
 def test_q11_twin_an_ordinary_failure_is_named_and_is_not_a_death(tmp_path):
     ok, why = _q11(tmp_path, "    assert False\n")
     assert not ok and "tests/test_q.py::test_b" in why and "RUN DIED" not in why, why
+
+
+# ---------------------------------------------------- Q12: the ratchet pin (CL-335)
+# R-CL335-1, RULED by Hussain 2026-10-20 (addendum 819, "adopt e."). Every
+# plant builds its OWN git vault under tmp_path holding only the fault-log
+# table - none reads the live estate. Each pairs the status quo's reading (the
+# vault WORKING COPY, `build_index`) with the pinned one (`build_index_at`).
+
+def _q12_site():
+    from adaptive_apex.governance.id_registry import ISSUANCE_SITES
+    return [s for s in ISSUANCE_SITES if s.header and s.header[0] == "ID"
+            and "Needs a ruling" in s.header]
+
+
+def _q12_row(n):
+    return (f"| **CL-{n}** | planted fault {n} | x.py | it happens | measured | it matters "
+            f"| s1 | no | — | OPEN |")
+
+
+def _q12_text(ids):
+    from adaptive_apex.governance.id_registry import ISSUANCE_SITES  # noqa: F401
+    head = "| " + " | ".join(_q12_site()[0].header) + " |"
+    rule = "|" + "---|" * len(_q12_site()[0].header)
+    return "# open items\n\n" + "\n".join([head, rule] + [_q12_row(n) for n in ids]) + "\n"
+
+
+def _q12_git(v, *a):
+    import subprocess as sp
+    r = sp.run(["git", "-C", str(v), "-c", "user.name=t", "-c", "user.email=t@t",
+                "-c", "core.autocrlf=false", *a], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    return r.stdout.strip()
+
+
+def _q12_vault(tmp_path, ids=(901, 902, 903, 904)):
+    v = tmp_path / "vault"
+    (v / "05-build").mkdir(parents=True)
+    (v / "05-build" / "open-items.md").write_text(_q12_text(ids), encoding="utf-8")
+    _q12_git(v, "init", "-q")
+    _q12_git(v, "add", "-A")
+    _q12_git(v, "commit", "-q", "-m", "pin")
+    return v, _q12_git(v, "rev-parse", "HEAD")
+
+
+def _q12_counts(v, pin, disposition):
+    from adaptive_apex.governance.id_registry import (build_index, build_index_at,
+                                                      unfolded_cl_ids)
+    live = len(unfolded_cl_ids(build_index(v, _q12_site()), disposition))
+    pinned = len(unfolded_cl_ids(build_index_at(v, pin, _q12_site()), disposition))
+    return live, pinned
+
+
+DISP12 = {"901": "CR-X", "902": "CR-X"}     # two folded, two open: the literal is 2
+
+
+def test_q12_a_peers_uncommitted_door_row_moves_the_working_copy_only(tmp_path):
+    """PLANT (CL-335's defect): a peer's door row on the vault working copy,
+    uncommitted. The status quo's reading moves to 3 against a literal of 2
+    (both ratchet tests RED for every session); the pinned reading stays 2."""
+    v, pin = _q12_vault(tmp_path)
+    p = v / "05-build" / "open-items.md"
+    p.write_text(_q12_text((901, 902, 903, 904, 990)), encoding="utf-8")
+    live, pinned = _q12_counts(v, pin, DISP12)
+    assert (live, pinned) == (3, 2)
+
+
+def test_q12_twin_with_no_peer_row_both_readings_agree(tmp_path):
+    v, pin = _q12_vault(tmp_path)
+    assert _q12_counts(v, pin, DISP12) == (2, 2)
+
+
+def test_q12b_a_fold_undone_is_still_caught_at_the_pin(tmp_path):
+    v, pin = _q12_vault(tmp_path)
+    undone = {"901": "CR-X"}                         # 902's disposition removed
+    assert _q12_counts(v, pin, undone)[1] == 3       # > literal 2: RED
+
+
+def test_q12c_a_literal_left_high_after_a_fold_fails_the_equality(tmp_path):
+    """The planted test's equality, at the pin: a fold that adds a disposition
+    and leaves the literal at 2 reads 1 + 1 != 2 + 1."""
+    from adaptive_apex.governance.id_registry import build_index_at, unfolded_cl_ids
+    v, pin = _q12_vault(tmp_path)
+    folded = dict(DISP12, **{"903": "CR-X"})
+    planted = dict(folded); planted.pop("901")
+    n = len(unfolded_cl_ids(build_index_at(v, pin, _q12_site()), planted))
+    assert n != 2 + 1 and n == 1 + 1
+
+
+def test_q12d_a_pin_the_vault_does_not_hold_is_refused_by_name(tmp_path):
+    from adaptive_apex.governance.id_registry import RegisterShapeChanged, build_index_at
+    v, _ = _q12_vault(tmp_path)
+    with pytest.raises(RegisterShapeChanged, match="0" * 40):
+        build_index_at(v, "0" * 40, _q12_site())
+
+
+def test_q12e_the_rows_logged_since_the_pin_are_named(tmp_path):
+    from adaptive_apex.governance.id_registry import (build_index, build_index_at,
+                                                      cl_ids_since_pin)
+    v, pin = _q12_vault(tmp_path)
+    (v / "05-build" / "open-items.md").write_text(
+        _q12_text((901, 902, 903, 904, 990, 991)), encoding="utf-8")
+    assert cl_ids_since_pin(build_index_at(v, pin, _q12_site()),
+                            build_index(v, _q12_site())) == ["990", "991"]
+
+
+def test_q12e_twin_nothing_logged_since_the_pin_names_nothing(tmp_path):
+    from adaptive_apex.governance.id_registry import (build_index, build_index_at,
+                                                      cl_ids_since_pin)
+    v, pin = _q12_vault(tmp_path)
+    assert cl_ids_since_pin(build_index_at(v, pin, _q12_site()),
+                            build_index(v, _q12_site())) == []
+
+
+def test_q12f_a_pin_moved_backwards_is_refused(tmp_path):
+    """The stale-fold attack (research/cl335_ratchet_pin/mc_concurrency.py):
+    a fold re-measuring on the vault it saw when it started would pin an
+    OLDER commit and hide the rows between. measure_pin refuses it."""
+    from adaptive_apex.governance.id_registry import PinRefused, measure_pin
+    v, old = _q12_vault(tmp_path)
+    (v / "05-build" / "open-items.md").write_text(
+        _q12_text((901, 902, 903, 904, 990)), encoding="utf-8")
+    _q12_git(v, "commit", "-qam", "row")
+    new = _q12_git(v, "rev-parse", "HEAD")
+    with pytest.raises(PinRefused, match="does not descend"):
+        measure_pin(v, old, new, DISP12, _q12_site())
+
+
+def test_q12f_twin_a_pin_moved_forward_names_what_arrived_and_left(tmp_path):
+    from adaptive_apex.governance.id_registry import measure_pin
+    v, old = _q12_vault(tmp_path)
+    (v / "05-build" / "open-items.md").write_text(
+        _q12_text((901, 902, 903, 904, 990)), encoding="utf-8")
+    _q12_git(v, "commit", "-qam", "row")
+    m = measure_pin(v, "HEAD", old, dict(DISP12, **{"903": "CR-X"}), _q12_site(),
+                    old_disposition=DISP12)
+    assert m["count"] == 2 and m["arrived"] == ["990"] and m["left"] == ["903"]
+    assert len(m["pin"]) == 40
+
+
+def test_q12g_the_pinned_reader_reads_what_the_working_reader_reads_at_rest(tmp_path):
+    """Reader equivalence: on a clean vault the two readers return the same
+    issuances, so the pin changes WHERE the bytes come from, never the parse."""
+    from adaptive_apex.governance.id_registry import build_index, build_index_at
+    v, pin = _q12_vault(tmp_path)
+    a = [(i.qualified, i.state, i.cells) for i in build_index(v, _q12_site()).issuances]
+    b = [(i.qualified, i.state, i.cells) for i in build_index_at(v, pin, _q12_site()).issuances]
+    assert a == b and len(a) == 4
+
+
+# ---------------------------------------------------- Q13: a withdrawn key (CL-343)
+# The ledger could not retire a cluster KEY: `closed` was the only way out of
+# OPEN, and the nightly re-verified that close every run, reopened it, and
+# named its rows orphans. `withdrawn` moves an assignment to a SUCCESSOR key,
+# and accountability does not leave with it: the successor must hold every
+# open row, a withdrawn key is never handed again, and nothing is withdrawn
+# without a reason and a successor (R-F91-8, provisional).
+
+OLD13, NEW13 = "F98-OLD-KEY", "F97-NEW-KEY"
+
+
+def _q13_world(tmp_path, successor_rows=("CL-901",)):
+    AS.hand(OLD13, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path)
+    AS.withdraw(OLD13, moved_to=NEW13, by="s1", on="2026-11-02",
+                why="key mis-issued", root=tmp_path)
+    if successor_rows is not None:
+        AS.hand(NEW13, "s1", by="a", on="2026-11-02", rows=list(successor_rows), root=tmp_path)
+    return AS.load(tmp_path)
+
+
+def _q13_assess(state, clusters=None):
+    clusters = clusters if clusters is not None else {
+        NEW13: SimpleNamespace(key=NEW13, rows=("901",), files=("adaptive_apex/x.py",))}
+    return AH.assess("2026-11-03", state=state, clusters=clusters, open_rows={"901"},
+                     verify_f=lambda c: {"passed": False, "missing": ["no such cluster"]},
+                     progress_f=lambda *a: ["2026-11-03"], claims=[])
+
+
+def test_q13_a_withdrawn_key_whose_successor_holds_its_rows_reads_nothing(tmp_path):
+    """PLANT (CL-343): before `withdrawn` existed the only correction was a
+    close, which the nightly re-verified against a cluster that no longer
+    exists and REOPENED every night."""
+    state = _q13_world(tmp_path)
+    assert AS.current(OLD13, state=state).state == "WITHDRAWN"
+    kinds = [(f["kind"], f["cluster"]) for f in _q13_assess(state)["findings"]]
+    assert kinds == [], kinds
+
+
+def test_q13_twin_a_withdrawn_key_whose_rows_nobody_holds_is_named(tmp_path):
+    """Accountability does not leave with the key: no successor assignment
+    holding the open row reads WITHDRAWN_UNHELD, naming the row."""
+    state = _q13_world(tmp_path, successor_rows=None)
+    f = _q13_assess(state, clusters={})["findings"]
+    assert [x["kind"] for x in f] == ["WITHDRAWN_UNHELD"] and "CL-901" in f[0]["detail"], f
+
+
+def test_q13b_a_withdrawn_key_is_never_handed_again(tmp_path):
+    _q13_world(tmp_path)
+    with pytest.raises(AS.AssignmentRefused, match="withdrawn"):
+        AS.hand(OLD13, "s2", by="a", on="2026-11-04", rows=[], root=tmp_path)
+
+
+def test_q13c_withdrawing_needs_a_reason_a_successor_and_an_open_assignment(tmp_path):
+    with pytest.raises(AS.AssignmentRefused):
+        AS.withdraw(OLD13, moved_to=NEW13, by="s1", on="2026-11-02", why="x",
+                    root=tmp_path)                                   # nothing OPEN
+    AS.hand(OLD13, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path)
+    for kw in (dict(moved_to=NEW13, why=""), dict(moved_to="", why="x"),
+               dict(moved_to=OLD13, why="x")):
+        with pytest.raises(AS.AssignmentRefused):
+            AS.withdraw(OLD13, by="s1", on="2026-11-02", root=tmp_path, **kw)
+    assert AS.current(OLD13, root=tmp_path).state == "OPEN"
+
+
+def test_q13d_a_withdrawn_key_is_not_scored_twice(tmp_path):
+    """The successor's hand counts the work; the withdrawn key is not a second
+    hand-out, not finished and not in progress."""
+    b = AS.scoreboard(_q13_world(tmp_path))
+    assert b["s1"] == {"handed": 1, "finished": 0, "in_progress": 1, "half_finished": 0,
+                       "reopened": 0}
+
+
+def test_q13_twin_an_ordinary_close_is_still_re_verified(tmp_path):
+    """Unchanged: a CLOSED assignment that no longer verifies is REOPENED."""
+    AS.hand(NEW13, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path)
+    AS.close(NEW13, by="s1", on="2026-11-02", verdict={"passed": True}, root=tmp_path)
+    kinds = [f["kind"] for f in _q13_assess(AS.load(tmp_path))["findings"]]
+    assert "REOPENED" in kinds

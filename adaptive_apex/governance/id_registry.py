@@ -2263,3 +2263,126 @@ def vault_present(vault: Optional[Path] = None) -> bool:
     """
     root = (vault or DEFAULT_VAULT).joinpath(*BUILD_DIR)
     return all((root / s.register).is_file() for s in ISSUANCE_SITES)
+
+
+def build_index_at(vault: Optional[Path], commit: str,
+                   sites: Iterable = ISSUANCE_SITES) -> Index:
+    """Parse every declared site AS COMMITTED at one vault commit (CL-335).
+
+    R-CL335-1, ruled by Hussain 2026-10-20 (ledger addendum 819, "adopt e."):
+    the register ratchet reads the vault at the commit its literal was
+    measured at, recorded beside the literal, so its verdict is a function of
+    the repo commit alone. `build_index()` reads the WORKING COPY, which every
+    session's door writes uncommitted, so a fault logged anywhere turned the
+    ratchet RED for every session (research/R-CL335-ratchet-vault-pin.md).
+    git's own answer to one repository depending on another that moves
+    independently is the same: the depending repository records the other's
+    commit (gitsubmodules(7), the gitlink).
+
+    The same parsers `build_index` uses; only the bytes' source differs. A
+    commit the vault does not hold, or a register absent at it, RAISES
+    `RegisterShapeChanged` naming the commit - never a silent empty read.
+    Determinism: the input is git objects, which do not move.
+    """
+    import subprocess
+    root = vault or DEFAULT_VAULT
+    out: list = []
+    for site in sites:
+        rel = "/".join(BUILD_DIR + (site.register,))
+        r = subprocess.run(["git", "-C", str(root), "show", f"{commit}:{rel}"],
+                           capture_output=True)
+        if r.returncode != 0:
+            raise RegisterShapeChanged(
+                f"{rel} is not readable at vault commit {commit!r} in {root}: "
+                f"{r.stderr.decode('utf-8', errors='replace').strip()[:160]}. "
+                f"A pin the vault does not hold is refused, never read as "
+                f"empty (CL-335).")
+        text = r.stdout.decode("utf-8", errors="replace")
+        if site.kind == "table":
+            out.extend(_parse_table_site(text, site))
+        else:
+            out.extend(_parse_heading_site(text, site))
+    return Index(tuple(out))
+
+
+def unfolded_cl_ids(index: Index, disposition: Optional[dict] = None) -> list:
+    """The active fault ids with no disposition - the ratchet's quantity.
+
+    One definition, read by the ratchet tests in `tests/test_one_register.py`,
+    by `tools/ratchet_pin.py` when a fold measures the literal, and by the
+    plants, so the number a fold writes and the number the test reads cannot
+    be two filters. Sorted numerically.
+    """
+    disp = CL_DISPOSITION if disposition is None else disposition
+    return sorted((i.local for i in index.issuances
+                   if i.prefix == "CL" and i.is_active and i.local not in disp),
+                  key=int)
+
+
+def cl_ids_since_pin(pinned: Index, live: Index) -> list:
+    """The fault ids active on `live` that the pinned index does not carry.
+
+    CL-335's stated gap, named: under the pin a fault logged after it does not
+    move the ratchet until the next fold re-pins. This is the NON-GATING line
+    that names them; nothing fails on it. Such a row is still held the day it
+    is logged by its FAULT_CLASS entry and its cluster (the door writes both).
+    """
+    at_pin = {i.local for i in pinned.issuances if i.prefix == "CL"}
+    return sorted({i.local for i in live.issuances
+                   if i.prefix == "CL" and i.is_active and i.local not in at_pin},
+                  key=int)
+
+
+class PinRefused(ValueError):
+    """A ratchet pin move that would let the ratchet read an OLDER vault."""
+
+
+def measure_pin(vault: Optional[Path], new: str, old: Optional[str],
+                disposition: Optional[dict] = None,
+                sites: Iterable = ISSUANCE_SITES,
+                old_disposition=None) -> dict:
+    """What a fold writes when it moves the ratchet literal (CL-335).
+
+    Resolves `new` to its full commit id, REFUSES a move to a commit that is
+    not a descendant of the current pin `old` (a stale fold re-measuring on
+    the vault it saw when it started would hide the rows between; measured in
+    research/cl335_ratchet_pin/mc_concurrency.py, where the same rule as a
+    TEST read 6-13% false REDs and was dropped for this refusal), and returns
+    the count at `new` with the ids, and what moved against `old`: the ids
+    that left (folded) and the ids that arrived (logged), each named so the
+    literal's comment can say which are the fold's own and which a peer's.
+
+    `old_disposition` is what the CURRENT literal was measured against (repo
+    HEAD's keys; `tools/ratchet_pin.py` reads them from git). Reading the old
+    pin with the fold's NEW dispositions hides the fold's own folds from
+    `left` - this function's first draft did exactly that, caught by its twin.
+    """
+    import subprocess
+    root = str(vault or DEFAULT_VAULT)
+
+    def _rev(rev: str) -> str:
+        r = subprocess.run(["git", "-C", root, "rev-parse", "--verify",
+                            f"{rev}^{{commit}}"], capture_output=True, text=True)
+        if r.returncode != 0:
+            raise PinRefused(f"vault commit {rev!r} is not in {root}")
+        return r.stdout.strip()
+
+    full = _rev(new)
+    before = None
+    if old:
+        old_full = _rev(old)
+        anc = subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor",
+                              old_full, full], capture_output=True)
+        if anc.returncode != 0:
+            raise PinRefused(
+                f"vault commit {full[:7]} does not descend from the current pin "
+                f"{old_full[:7]}: re-measure at the vault HEAD, never an older one")
+        before = set(unfolded_cl_ids(
+            build_index_at(vault, old_full, sites),
+            disposition if old_disposition is None else old_disposition))
+    ids = unfolded_cl_ids(build_index_at(vault, full, sites), disposition)
+    out = {"pin": full, "count": len(ids), "ids": ids}
+    if before is not None:
+        out["left"] = sorted(before - set(ids), key=int)
+        out["arrived"] = sorted(set(ids) - before, key=int)
+    return out

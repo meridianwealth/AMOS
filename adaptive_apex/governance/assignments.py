@@ -23,6 +23,17 @@ written through the locked append (CL-100). Its events:
     closed     cluster, session, by, verdict (the verifier's), on
     reopened   cluster, session, by, verdict, on
     ruled      cluster, row, addendum, by, on   (CL-314, addendum 792)
+    withdrawn  cluster, session, moved_to, rows, by, why, on   (CL-343)
+
+`withdrawn` RETIRES A KEY, never work (CL-343, R-F91-8 provisional). A key
+the door issued wrongly, or a cluster renamed, moves its OPEN assignment to a
+SUCCESSOR key. Before it, `closed` was the only way out of OPEN, and the
+nightly re-verified that close against a cluster that no longer exists,
+reopened it every night and named its moved rows orphans. Accountability does
+not leave with the key: the event needs a reason and a successor, a withdrawn
+key is never handed again, the nightly names any open row of it that the
+successor's current assignment does not hold (WITHDRAWN_UNHELD), and the
+scoreboard counts the work once, under the successor.
 
 `ruled` is the ASSISTANT's record that Hussain ruled a row. It moves no
 assignment and is not the owning session's progress. `fold_ruled` reads the
@@ -70,7 +81,7 @@ REPO = Path(__file__).resolve().parents[2]
 STORE_REL = os.path.join("data", "governance", "assignments")
 LEDGER_NAME = "assignments.jsonl"
 HANDOFFS_NAME = "handoffs.jsonl"
-EVENTS = ("handed", "row_added", "closed", "reopened", "ruled")
+EVENTS = ("handed", "row_added", "closed", "reopened", "ruled", "withdrawn")
 #: R-F91-7's closure (addendum 3): a door event on or after this date must
 #: carry `logged_by`; an older unstamped row is LEGACY and named as such.
 LOGGER_STAMP_FROM = "2026-10-20"
@@ -113,7 +124,7 @@ class Assignment:
     handed_by: str
     rows: List[str]
     number: int                         #: the n-th hand-out of this cluster
-    state: str = "OPEN"                 #: OPEN | CLOSED
+    state: str = "OPEN"                 #: OPEN | CLOSED | WITHDRAWN (CL-343)
     added: List[str] = field(default_factory=list)
     closed_on: Optional[str] = None
     reopened: int = 0
@@ -121,6 +132,7 @@ class Assignment:
     close_only: bool = False            #: addendum 7: handed only to close a finished build
     built_by: Optional[str] = None      #: the session that built it (close-only hands)
     built_on: Optional[str] = None      #: that session's hand date
+    moved_to: Optional[str] = None      #: CL-343: the successor key of a withdrawn one
 
     @property
     def key(self) -> str:
@@ -159,6 +171,9 @@ def fold(events: Iterable[dict]) -> Dict[str, List[Assignment]]:
         elif ev == "reopened":
             cur.state, cur.closed_on = "OPEN", None
             cur.reopened += 1
+            cur.events.append(e)
+        elif ev == "withdrawn":
+            cur.state, cur.moved_to = "WITHDRAWN", e.get("moved_to")
             cur.events.append(e)
     return by
 
@@ -228,6 +243,10 @@ def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
     p.parent.mkdir(parents=True, exist_ok=True)
     with pair_lock(str(p)):
         cur = current(cluster, root)
+        if cur is not None and cur.state == "WITHDRAWN":
+            raise AssignmentRefused(f"{cluster} was withdrawn on "
+                                    f"{cur.events[-1].get('on')} and moved to "
+                                    f"{cur.moved_to}: hand the successor (CL-343)")
         if cur is not None and cur.state == "OPEN":
             if cur.session == session:
                 raise AssignmentRefused(f"{cluster} is already OPEN to {session} "
@@ -293,6 +312,30 @@ def close(cluster: str, *, by: str, on: str, verdict: dict, root=None,
         if why:
             row["why"] = why
         return _append(root, row)
+
+
+def withdraw(cluster: str, *, moved_to: str, by: str, on: str, why: str,
+             root=None) -> dict:
+    """`withdrawn` (CL-343): retire a KEY, moving its OPEN assignment to the
+    successor `moved_to`. Refused without a reason, without a successor, onto
+    itself, or with nothing OPEN. The event carries the rows it moves; the
+    successor is handed as usual, and the nightly names any open row of the
+    old key that the successor does not hold."""
+    if not str(why).strip() or not str(moved_to).strip() or not by or not on:
+        raise AssignmentRefused("a withdrawal names the successor key, who withdrew it, "
+                                "the date and a reason")
+    if moved_to == cluster:
+        raise AssignmentRefused(f"{cluster} cannot be withdrawn onto itself")
+    p = ledger_path(root)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with pair_lock(str(p)):
+        cur = current(cluster, root)
+        if cur is None or cur.state != "OPEN":
+            raise AssignmentRefused(f"{cluster} has no OPEN assignment to withdraw")
+        return _append(root, {"event": "withdrawn", "cluster": cluster,
+                              "session": cur.session, "moved_to": moved_to,
+                              "rows": sorted(set(cur.all_rows), key=_rowkey),
+                              "by": by, "on": on, "why": why})
 
 
 def reopen(cluster: str, *, by: str, on: str, verdict: dict, root=None) -> dict:
@@ -391,6 +434,8 @@ def scoreboard(state: Dict[str, List[Assignment]],
     out: Dict[str, Dict[str, int]] = {}
     for cluster, hist in state.items():
         for a in hist:
+            if a.state == "WITHDRAWN":
+                continue                 # CL-343: the work is counted once, under the successor
             s = out.setdefault(a.session, {"handed": 0, "finished": 0, "in_progress": 0,
                                            "half_finished": 0, "reopened": 0})
             s["handed"] += 1

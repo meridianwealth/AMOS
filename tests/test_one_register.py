@@ -786,6 +786,17 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 39~~   # 2026-10-19 by F97 (prod-f7, addendum 817; CL-334 FOLDED_DONE, CL-336 logged OPEN through the door into F98) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (13824ea plus exactly this disposition) against the LIVE vault working copy: 39 (40 with HEAD's dispositions)
 #: ~~UNFOLDED_CL_BASELINE = 35~~   # LOWERED 2026-10-19 by the F91 fold (prod-18; -4: CL-314, CL-323, CL-324 and CL-325 folded onto L72 CR-SESSION-ACCOUNTABILITY; CL-335, logged OPEN by the same build into F91, stays counted) MEASURED with build_index() and this file's own filter in a throwaway worktree of HEAD-plus-mine (e33040a plus exactly these four dispositions) against the LIVE vault working copy and against vault HEAD ac1599d plus this fold's rows: 35 both
 UNFOLDED_CL_BASELINE = 36   # 2026-10-19 by F74 (prod-f7, dated note under addendum 805; CL-341 logged OPEN through the door, R-F74-4b on Hussain's queue) MEASURED with build_index() and this file's own filter on badb911 (no disposition changed) against the LIVE vault working copy: 36
+#: THE PIN (CL-335, R-CL335-1 RULED by Hussain 2026-10-20, addendum 819, "adopt e."):
+#: the vault COMMIT the literal above was measured at. Both ratchet tests read the
+#: registers AT THIS COMMIT through git (`id_registry.build_index_at`), never the
+#: working copy, so a peer's uncommitted door row cannot turn them RED and the
+#: verdict is a function of the repo commit alone. A fold that moves the literal
+#: moves the pin IN THE SAME ACT, measured with `tools/ratchet_pin.py measure`
+#: (it refuses a pin older than this one). A full 40-hex sha only: a branch name
+#: or HEAD would move again, which is the defect. Predecessors are struck, never
+#: deleted. 851d0ce reads 36 with HEAD 6f9d548's dispositions, identical to
+#: build_index() over an archive of the same commit (704 issuances).
+UNFOLDED_CL_VAULT = "851d0cee571b7dbd74d4d8927b8f68dd59a7b0cc"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1716,9 +1727,36 @@ def test_a_planted_undone_fold_is_caught(index):
     assert len(folded) == len(FOLDED_CL_IDS) - 1
 
 
-def test_the_unfolded_fault_set_may_only_shrink(index):
-    undeclared = sorted(i.local for i in _cl(index)
-                        if i.is_active and i.local not in CL_DISPOSITION)
+@pytest.fixture(scope="module")
+def pinned_index():
+    """The registers AT `UNFOLDED_CL_VAULT` (CL-335). Raises, naming the commit,
+    when the vault does not hold it - a pin is refused, never read as empty."""
+    from adaptive_apex.governance.id_registry import build_index_at
+    return build_index_at(DEFAULT_VAULT, UNFOLDED_CL_VAULT)
+
+
+def test_the_ratchet_pin_is_a_full_commit_id():
+    """A pin that can move is no pin: "HEAD" or a branch name is option A,
+    which the replay read RED on most commits (research/R-CL335 §4)."""
+    import re as _re
+    assert _re.fullmatch(r"[0-9a-f]{40}", UNFOLDED_CL_VAULT), UNFOLDED_CL_VAULT
+
+
+def test_the_unfolded_fault_set_may_only_shrink(pinned_index, index):
+    """Read AT THE PIN (CL-335). The rows logged since the pin are NAMED by a
+    non-gating warning and fail nothing: each is held the day it is logged by
+    its FAULT_CLASS entry and its cluster, and the next fold re-pins."""
+    import warnings
+    from adaptive_apex.governance.id_registry import (cl_ids_since_pin,
+                                                      unfolded_cl_ids)
+    undeclared = unfolded_cl_ids(pinned_index, CL_DISPOSITION)
+    since = cl_ids_since_pin(pinned_index, index)
+    if since:
+        warnings.warn(
+            f"CL-335 (non-gating): {len(since)} fault row(s) on the vault working "
+            f"copy are not at the ratchet pin {UNFOLDED_CL_VAULT[:7]}: "
+            + ", ".join(f"CL-{n}" for n in since)
+            + " - each is its own cluster's to fold; the next fold re-pins.")
     assert len(undeclared) <= UNFOLDED_CL_BASELINE, (
         f"{len(undeclared)} fault ids have no disposition against a baseline of "
         f"{UNFOLDED_CL_BASELINE}: a fault was logged or a fold was undone — "
@@ -1736,11 +1774,18 @@ def test_every_register_id_a_fault_disposition_names_is_a_live_register_row(inde
     assert not dangling, dangling
 
 
-def test_a_planted_unfolded_fault_is_caught(index):
-    """The probe must fire before its zero is worth anything."""
+def test_a_planted_unfolded_fault_is_caught(pinned_index, index):
+    """The probe must fire before its zero is worth anything.
+
+    Read AT THE PIN (CL-335): the equality with the literal now holds the
+    literal tight against a fixed commit - a fold that adds a disposition and
+    leaves the literal high reads RED here - and no peer's uncommitted row
+    can move it. The disposition-name half below still reads the live index:
+    it asks whether a NAME is a live row, which the pin does not change."""
+    from adaptive_apex.governance.id_registry import unfolded_cl_ids
     planted = dict(CL_DISPOSITION)
     planted.pop("37")
-    undeclared = [i.local for i in _cl(index) if i.is_active and i.local not in planted]
+    undeclared = unfolded_cl_ids(pinned_index, planted)
     assert "37" in undeclared and len(undeclared) == UNFOLDED_CL_BASELINE + 1
     planted = dict(CL_DISPOSITION)
     planted["37"] = "CR-PILOT-TRADE-UNIT-RENAMED"

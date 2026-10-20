@@ -892,6 +892,13 @@ FAULT_CLASS: Dict[str, str] = {
     # a test's literal floor and the weekly-ruled table size disagree, so the
     # precondition fires on a working loader (CL-317's siblings)
     "CL-341": "K05",
+    # a test reads another repository's working copy, so its verdict is not a
+    # function of the commit under test
+    "CL-342": "K05",
+    # the ownership ledger has no event for moving an assignment to a
+    # successor key, so a mis-issued key cannot be retired without lying about
+    # it
+    "CL-343": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

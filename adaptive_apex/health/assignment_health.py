@@ -133,6 +133,23 @@ def assess(run_on: str, *, state: Dict[str, List[AS.Assignment]],
         c = clusters.get(cluster)
         rows_all = [str(r).replace("CL-", "") for r in (list(getattr(c, "rows", ()) or ()) + a.all_rows)]
         open_now = sorted({r for r in rows_all if r in open_rows})
+        if a.state == "WITHDRAWN":
+            # CL-343: a retired KEY is never re-verified (its cluster is gone);
+            # its open rows must be held by the successor's current assignment
+            succ = (state.get(a.moved_to or "") or [None])[-1]
+            sc = clusters.get(a.moved_to or "")
+            held = set()
+            if succ is not None and succ.state != "WITHDRAWN":
+                held = {str(r).replace("CL-", "") for r in
+                        list(getattr(sc, "rows", ()) or ()) + succ.all_rows}
+            unheld = [r for r in open_now if r not in held]
+            if unheld:
+                findings.append({"kind": "WITHDRAWN_UNHELD", "cluster": cluster,
+                                 "session": a.session,
+                                 "detail": f"{cluster} was withdrawn by {a.session} and moved "
+                                           f"to {a.moved_to}, which holds no assignment for "
+                                           f"open row(s) {['CL-' + r for r in unheld]}"})
+            continue
         if a.state == "CLOSED":
             if open_now:
                 findings.append({"kind": "ORPHAN", "cluster": cluster, "session": a.session,

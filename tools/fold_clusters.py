@@ -1167,7 +1167,7 @@ CLUSTERS = (
     Cluster(
         key="F91-SESSION-ACCOUNTABILITY",
         mechanism="`adaptive_apex/governance/assignments.py` (to be built) - cluster OWNERSHIP and its hand-off: nothing records which session owns a cluster, verifies the hand-off's DONE conditions mechanically, or notices a row logged into a finished cluster with no owner",
-        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340"),
+        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340", "343"),
         files=("adaptive_apex/governance/assignments.py", "adaptive_apex/governance/handoff_check.py", "tools/handoff_check.py", "tools/log_fault.py", "adaptive_apex/health/assignment_health.py"),
         tier=1,
         note="Addendum 773, Hussain's ruling: a build handed to a session is FINISHED by that session, and a ruled row goes back to it in the same turn. Built by prod-18, handed by amos-assistant on 2026-10-17. The verifier is session-closable; the nightly re-verifies and reopens (addendum 665 ruling 2's shape). DECLINED PROPOSALS at intake — F27-FAULT-INTAKE: F27's mechanism is the door's own refusals and id issuance for a row's CONTENT; this is cluster OWNERSHIP and the hand-off's DONE, which the door will consult (inherit or refuse) but does not own, and whose verifier and nightly question sit outside the door.",
@@ -1227,6 +1227,14 @@ CLUSTERS = (
         files=("adaptive_apex/runtime/durable_replace.py", "scripts/daemon_manager.py"),
         tier=2,
         note="The candidate build Hussain agreed with R-F97-3 (addendum 816): a census of in-place store writes under every loop in LOOPS (the tester's three are fixed in F97), each moved to durable_replace.write_json or an append; pinned by a test like tests/test_f97_book_retired.py's in-place check. Logged by prod-f7 for amos-assistant to carry to the build orders. DECLINED PROPOSALS at intake — F08-HUNT-BY-SHAPE: F08 is the creation loop's search by rule shape; this is how any loop's store is written to disk and torn by a forced restart kill; F10-LOOP-COST-INPUT: F10 is the cost a creation cell is charged; this is a store write that a tree kill can tear, whatever the store holds; F22-HARNESS-HYGIENE: F22 is harnesses and daemons contaminating what they measure; here a writer truncates its own store and a forced kill mid-write leaves it torn, nothing is contaminated.",
+    ),
+    Cluster(
+        key="F100-VAULT-READERS-UNPINNED",
+        mechanism="tests that read the vault WORKING COPY where their verdict should be a function of the repo commit - the CL-335 class beyond the two ratchet tests R-CL335-1 pinned; the pinned reader `id_registry.build_index_at` exists",
+        rows=("342",),
+        files=("tests/test_register_schema_conformance.py", "tests/test_register_size_conformance.py", "tests/test_register_row_shape.py", "tests/test_register_order_is_derived.py", "tests/test_id_registry.py"),
+        tier=2,
+        note="Logged by prod-49 under F91's CL-335 build, as addendum 819's LEFTOVERS line requires. Each reader is a check change (R3), so the row waits on a ruling. DECLINED PROPOSALS at intake — F27-FAULT-INTAKE: F27 owns the door's refusals and id issuance for a row's content; this is what a TEST reads; F46-REGISTER-SHAPE-UNWATCHED: F46 owns whether a register's shape is sound; this is whose bytes a test reads; F74-STANDING-REDS-UNOWNED: F74 owns which standing reds are owned and excused; this is why a test's verdict moves with another repository's working copy at all; F86-WORK-ORDER-RETIREMENT: F86 owns retiring health work orders by condition; unrelated beyond sharing id_registry; F91-SESSION-ACCOUNTABILITY: F91 owns cluster ownership and the hand-off verifier; CL-335 sat there because the verifier's T inherited the flip, and its ruling was scoped to two tests.",
     ),
 )
 
