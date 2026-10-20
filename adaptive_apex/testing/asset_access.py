@@ -235,6 +235,35 @@ def asset_class_of(instrument: str, *, registry=None) -> Optional[str]:
     return class_from_suffix(instrument)
 
 
+#: F90 / CL-301, RULED by Hussain (ledger addendum 831,
+#: verbatim "yes"): a spot metal pays its OWN registered schedule in paper; a
+#: metal without one stays blocked. The rate terms are size-invariant, so the
+#: dial is asked at a nominal USD 1,000 and only its rates are read.
+_RATE_NOTIONAL_USD = 1000.0
+
+
+def commodity_side_cost(instrument: str, *, on: str):
+    """`(side cost as a fraction, None)` from the instrument's OWN registered
+    schedule, or `(None, reason)` when the registry holds none for it.
+
+    Read through T2's own oracle (`testing/cost_dial.resolve_cost_dial`), so
+    paper and T2 price a metal from ONE resolution. The side charged is the
+    LARGER of the schedule's buy and sell rates, the conservative choice. No
+    class figure stands in for a metal that has no schedule: that would
+    charge silver a number measured on gold."""
+    from adaptive_apex.testing.cost_dial import resolve_cost_dial, CostDial
+    dial = resolve_cost_dial(instrument=instrument, on=on,
+                             notional_usd=_RATE_NOTIONAL_USD)
+    if not isinstance(dial, CostDial):
+        return None, (f"cost schedule absent for commodity {instrument!r} "
+                      f"({dial.reason}); the registry's no-default rule reaches "
+                      f"paper: a spot metal pays its own schedule and one "
+                      f"without a schedule stays blocked (CL-301, RULED in "
+                      f"addendum 831) - unblock: register a dated schedule for "
+                      f"this instrument")
+    return max(dial.buy_rate_bps, dial.sell_rate_bps) / 1e4, None
+
+
 def resolve_access(instrument: str, interval: str, *, fetched_on: str):
     """(asset_class, cost_side, series) or Blocked. The single door both
     runners use, so a blocker is classified once, identically, in T0 and
@@ -248,6 +277,12 @@ def resolve_access(instrument: str, interval: str, *, fetched_on: str):
         return Blocked(f"class unresolved for {instrument!r} — a guessed "
                        "class is a guessed fee")
     cost = SIDE_COST_BY_CLASS.get(cls)
+    if cost is None and cls == "commodity":
+        # F90 / CL-301 (RULED): a commodity is priced by ITS OWN schedule,
+        # never by a class figure; the class table above is untouched.
+        cost, why = commodity_side_cost(instrument, on=fetched_on)
+        if cost is None:
+            return Blocked(why)
     if cost is None:
         return Blocked(f"cost schedule absent for class {cls!r} — no "
                        "registered side cost; the registry's no-default "
