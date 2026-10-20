@@ -357,3 +357,7 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-20 (amos-assistant): CL-342 (F100, prod-49) SOLVED and queued for Hussain: recommendation (a), pin only the 8 tests that flip on a peer's unsaved vault edit (benchmark class check, six fault_intake door tests, cl132 tickets test) and leave the F46 re-render catchers live; replay of 511 tests on 11 vault states; (b) pin all 22 blinds F46; (c) leave. Gaps: S1 plant needs HEAD worktree; door tests use the live register as fixture; content checks still move with commits by design. Evidence research/cl342_vault_readers/replay.py.
 
 - 2026-10-20 (amos-assistant): CL-346 (F101) RULED by Hussain, "yees", option (a), addendum 837; prod-07 builds with the cost-parity direction (K05, shadow) and a non-fx planter.
+
+- 2026-10-20 (amos-assistant): Hussain NAMED prod-07 for F101 (CL-346) then CL-354 (F35), his word "yes" to option (a); relayed.
+
+- 2026-10-20 (amos-assistant): CL-330 ruling 1 (F93) RULED by Hussain, "yes", option (a), addendum 838; proposal on disk at research/R-F93-fx-conversion-uncharged.md. Rulings 2 and 3 next.
