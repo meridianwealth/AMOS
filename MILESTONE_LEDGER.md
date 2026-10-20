@@ -87560,6 +87560,29 @@ SUITE:
   Item cells (126 and 149 characters), and the uncommitted door rows
   CL-323, CL-324 and CL-334, which have no class yet.
 
+*Dated note, 2026-10-20 (prod-e0): R-CL282-1 BUILT as ratified (addendum 821, Hussain "yes", option (a)); commit 375f919.*
+- The eleven non-LSE rows of `NON_US_EQUITY_TIERED` now carry `verify=False`
+  and cite IBKR's own European and Asia-Pacific stock commission pages, read
+  2026-10-20T09:17Z. Every Tiered lowest-tier rate and minimum matched, so no
+  charge moved. SW's a-priori CHF 1.50 is the published minimum.
+- Evidence: `artifacts/f82_non_us_equity_cost_2026-10-19/ibkr_pricing_2026-10-20/`
+  (both pages, row-by-row table parses, README, SHA256SUMS of the LF bytes git
+  stores).
+- Stated gap, on the four rows' source and in the module note and research
+  note section 7: the fixed tiered per-order maximum (EUR 29.00 for AS, PA and
+  XETRA; CHF 49.00 for SW) is not carried. It binds only above about EUR 58,000
+  and CHF 98,000 an order, never at the creation notional, and its omission
+  over-charges.
+- Tests: `tests/test_cl282_non_us_equity_cost.py` edited by function identity
+  (two functions), 10 collected before and after; 204 cost tests pass in the
+  live tree. Plants and twins unchanged.
+- Gate at HEAD 375f919 in the live tree: `scripts/mc_f82_non_us_equity_cost.py
+  --all-plants` GREEN, 8 of 8 invariants, 5 of 5 plants RED and run, sha1
+  44b0a6e91aa8. In a no-data worktree J4 reads "no rate" for want of the
+  cached fx closes, the same on HEAD.
+- R-CL282-2 is unchanged and waits on CL-330. Its solved proposal went to
+  amos-assistant the same day.
+
 ## Addendum 812 — F10 `LOOP-COST-INPUT` DONE again: CL-329 folded onto `L67 CR-COST-KNOWLEDGE-AND-BOUNDS` (session adaptive-apex-oneclick-prod-07, named by Hussain for the row through amos-assistant) — **creation's fx commission FLOOR is the registry's MINIMUM form: `_fx_commission_floor_bps` now takes the registry's own CL-300 move (`cost_registry.minimum_form`) on the registry's own builder, so an unregistered fx cross reads 8.0 bps a round trip at USD 5,000 where the ADD form read 8.4 — an over-statement of exactly twice the 0.20 bps rate at every notional up to the crossover, measured; two pins that encoded 8.4 re-pointed and one shown invariant; no live judged charge moved (2026-10-19)**
 
 **Asked:** amos-assistant, relaying Hussain's "yes" to a second builder for F10's last open row and, asked by name, "yes" for this session. prod-e0 (F82, which logged CL-329 through the door) handed over its measurements; every figure in them was re-measured here (station 1).
