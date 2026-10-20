@@ -236,7 +236,12 @@ class KillSwitchMonitor:
 
         path = self.kill_switch.path
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({
+        # F98 / CL-336: published whole, so a kill mid-write cannot leave a
+        # torn switch. A rename a reader blocks past the retry budget falls
+        # back to the in-place write (R-F98-2): a switch that is not set is
+        # worse than one written in place.
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(path, json.dumps({
             "enabled": False,
             "fired_by": "KillSwitchMonitor",
             "condition": condition.name,
@@ -245,4 +250,4 @@ class KillSwitchMonitor:
             "tick": firing.tick,
             "scope": firing.scope,
             "scope_id": firing.scope_id,
-        }, indent=2), encoding="utf-8")
+        }, indent=2), encoding="utf-8", if_refused="in_place")

@@ -109,8 +109,8 @@ def fetch_asset_pairs(on: str, *, cache_path: str = CACHE_PATH,
             payload = json.loads(r.read())
     payload["_fetched_on"] = on
     os.makedirs(os.path.dirname(cache_path), exist_ok=True)
-    with open(cache_path, "w", encoding="utf-8") as fh:
-        json.dump(payload, fh)
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(cache_path, json.dumps(payload), encoding="utf-8")
     return payload
 
 
@@ -141,5 +141,6 @@ def run_feed(on: str, *, queue_path: str = QUEUE_PATH,
                              "the CANDIDATES table, the board rules and "
                              "the pipeline runs end to end unaided.")},
                     ensure_ascii=False) + "\n")
+                fh.flush()  # F98 / CL-336: one write call per record
     return {"listed_usd_spot": len(bases), "already_known": len(bases & known),
             "previously_queued": len(bases & queued), "newly_queued": len(new)}

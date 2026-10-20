@@ -39,8 +39,12 @@ retry is short, every retry is COUNTED and returned to the caller, and an
 exhausted budget raises `ReplaceRefused` with the path — a genuine denial
 still surfaces, it is only no longer confused with a 2 ms race.
 
-**WHAT IT DOES NOT DO.** It does not fsync (crash ordering of rename vs data
-is file-system-specific, A, Pillai et al. OSDI 2014 — a different fault).
+**WHAT IT DOES NOT DO.** ~~It does not fsync (crash ordering of rename vs data
+is file-system-specific, A, Pillai et al. OSDI 2014 — a different fault).~~
+*(Struck 2026-10-20, F98 / CL-336: that different fault is now this module's.
+The whole-file writers flush the temp's data before the rename and the
+directory after it — see `FSYNC_BEFORE_RENAME`. `replace` itself still only
+renames: a caller that fills its own temp owns that temp's flush.)*
 It does not make a reader that opens with Python's plain `open()` stop
 blocking the POSIX rename (WinError 32): only a reader-side opener with
 FILE_SHARE_DELETE does that (B, CPython #90161, eryksun), and the readers
@@ -224,21 +228,220 @@ def open_shared(path: str, encoding: str = "utf-8"):
     return open(fd, encoding=encoding)
 
 
-def write_json(path: str, obj, *, indent=None, ensure_ascii=True,
-               **kw) -> int:
-    """Write `obj` to `path` whole: a temp file PRIVATE to this process
-    (two writers sharing one `.tmp` was the 2026-09-19 'Permission denied'
-    line — reproduced, gate arm E5), then `replace`. Returns retries."""
-    import json
+# ---------------------------------------------------- whole-file writes
+# F98 / CL-336 (2026-10-20). Every whole-file store write a standing loop
+# makes goes through ONE of the three writers below, so a restart's tree kill
+# (`scripts/daemon_manager.py` `_kill`, `taskkill /PID /T /F`), a crash or a
+# power loss leaves the OLD store or the NEW one, never a torn or empty one.
+#
+# MEASURED on this machine (`scripts/mc_f98_store_writes.py`, real processes,
+# the manager's own kill): an in-place `open(p, "w")` + `json.dump` killed
+# after its open reads EMPTY and killed before its close reads TORN; a
+# `Path.write_text` of a string built in full beforehand, killed after its
+# open, reads EMPTY — `open` truncates before the first byte is written, so
+# "the string is pre-built" does not make an in-place write kill-safe; the
+# temp-then-rename writer read OLD before its rename and NEW after it at
+# every kill point and in every timed trial.
+#
+# DURABILITY, NOT ONLY ATOMICITY (R-F98-1, self-resolved, PROVISIONAL). A
+# rename is atomic, but on a journaling file system the data written before
+# it is not ordered before it (A, Pillai et al., OSDI 2014, "All File
+# Systems Are Not Created Equal"); NTFS journals metadata only and documents
+# no data-before-rename ordering (A, Microsoft). So the temp's data is
+# flushed (`os.fsync`, which is `FlushFileBuffers` on Windows) BEFORE the
+# rename, as python-atomicwrites and rust-atomicwrites do (B), and the
+# directory is flushed after it, best-effort (`_flush_dir`). Whether the
+# directory flush is NEEDED on NTFS is unknown without a power-cut rig
+# (experiment E2 of the research note); it costs about 0.1 ms, so it is done.
+# Measured cost of the data flush here: about 1 ms a small file.
+#: Whether whole-file writes flush data before the rename. One switch, so the
+#: provisional R-F98-1 reverts in one word if it is ruled against.
+FSYNC_BEFORE_RENAME = True
+
+
+def _flush_dir(directory: str) -> bool:
+    """Flush a directory's metadata (the rename) to disk. Windows: open the
+    directory with GENERIC_WRITE and FILE_FLAG_BACKUP_SEMANTICS and call
+    FlushFileBuffers (works without elevation, measured); POSIX: fsync the
+    directory's descriptor. BEST-EFFORT: a refusal returns False and the
+    write stands — the rename has already happened, and a durable-name
+    failure must not turn a completed write into a raised one."""
+    try:
+        if os.name == "nt":                  # pragma: no cover - platform branch
+            h = _k32.CreateFileW(os.path.abspath(directory or "."),
+                                 0x40000000, _SHARE_ALL, None, _OPEN_EXISTING,
+                                 0x02000000, None)
+            if h == _INVALID or h is None:
+                return False
+            try:
+                _k32.FlushFileBuffers.argtypes = [_w.HANDLE]
+                return bool(_k32.FlushFileBuffers(h))
+            finally:
+                _k32.CloseHandle(h)
+        fd = os.open(directory or ".", os.O_RDONLY)
+        try:
+            os.fsync(fd)
+            return True
+        finally:
+            os.close(fd)
+    except OSError:
+        return False
+
+
+#: `_write_whole`'s return when `if_refused="in_place"` had to write in place.
+FELL_BACK_IN_PLACE = -1
+
+
+def _write_whole(path: str, fill, *, binary: bool, encoding: str = "utf-8",
+                 newline=None, fsync: Optional[bool] = None,
+                 if_refused: str = "raise", **kw) -> int:
+    """The one whole-file route: a temp PRIVATE to this process (two writers
+    sharing one `.tmp` was the 2026-09-19 'Permission denied' line —
+    reproduced, F52 gate arm E5) in the destination's own directory, filled
+    by `fill(fh)`, flushed, renamed by `replace`, the directory flushed.
+    Any failure removes the temp and raises; the destination is untouched
+    until the rename. Returns the rename's retries.
+
+    `if_refused="in_place"` (R-F98-2, self-resolved, PROVISIONAL): for a
+    writer whose FAILURE to write is worse than a torn write — a kill switch
+    being set — a rename still refused after the whole retry budget (a
+    reader holding the file open past ~311 ms) writes the destination in
+    place instead, exactly as before F98, and returns `FELL_BACK_IN_PLACE`.
+    Every other writer raises `ReplaceRefused` and leaves the old store."""
+    if if_refused not in ("raise", "in_place"):
+        raise ValueError(f"if_refused={if_refused!r}")
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     tmp = f"{path}.{os.getpid()}.tmp"
+    do_sync = FSYNC_BEFORE_RENAME if fsync is None else fsync
+
+    def _open(p):
+        return open(p, "wb") if binary else open(p, "w", encoding=encoding, newline=newline)
+
     try:
-        with open(tmp, "w", encoding="utf-8") as fh:
-            json.dump(obj, fh, indent=indent, ensure_ascii=ensure_ascii)
-        return replace(tmp, path, **kw)
+        with _open(tmp) as fh:
+            fill(fh)
+            if do_sync:
+                fh.flush()
+                os.fsync(fh.fileno())
+        try:
+            retries = replace(tmp, path, **kw)
+        except ReplaceRefused:
+            if if_refused != "in_place":
+                raise
+            with _open(path) as fh:
+                fill(fh)
+                if do_sync:
+                    fh.flush()
+                    os.fsync(fh.fileno())
+            os.remove(tmp)
+            return FELL_BACK_IN_PLACE
     except BaseException:
         try:
             os.remove(tmp)
         except OSError:
             pass
         raise
+    if do_sync:
+        _flush_dir(os.path.dirname(os.path.abspath(path)))
+    return retries
+
+
+def write_text(path, text: str, *, encoding: str = "utf-8", newline=None,
+               fsync: Optional[bool] = None, **kw) -> int:
+    """`Path(path).write_text(text, encoding=...)`, kill-safe. The temp is
+    opened in TEXT mode with the same `newline` handling, so the bytes on
+    disk are those `write_text` would have written (on Windows a newline is
+    written as CRLF either way) — pinned by test."""
+    return _write_whole(os.fspath(path), lambda fh: fh.write(text),
+                        binary=False, encoding=encoding, newline=newline,
+                        fsync=fsync, **kw)
+
+
+def write_texts(items, *, encoding: str = "utf-8", newline=None,
+                fsync: Optional[bool] = None, if_refused: str = "raise",
+                **kw) -> int:
+    """Publish SEVERAL text files as nearly one act: every temp is written
+    and flushed FIRST, then the renames run back to back in the order given.
+    `items` is a sequence of (path, text). Returns the total retries, or
+    `FELL_BACK_IN_PLACE` if any file had to be written in place.
+
+    No file system offers an atomic rename of two files, so a kill BETWEEN
+    the renames leaves the earlier files new and the later ones old — each
+    file whole, the set mixed. Building every temp first shrinks that window
+    from the time to write a file to the time between two renames (measured
+    by the F98 gate's pause arm); a caller that must detect a mixed set
+    carries a digest of the first file in the last (the cache sidecar's
+    `content_digest` does). On any failure before the first rename every
+    temp is removed and nothing is published."""
+    if if_refused not in ("raise", "in_place"):
+        raise ValueError(f"if_refused={if_refused!r}")
+    do_sync = FSYNC_BEFORE_RENAME if fsync is None else fsync
+    staged = []
+    try:
+        for path, text in items:
+            path = os.fspath(path)
+            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+            tmp = f"{path}.{os.getpid()}.tmp"
+            staged.append((path, tmp, text))
+            with open(tmp, "w", encoding=encoding, newline=newline) as fh:
+                fh.write(text)
+                if do_sync:
+                    fh.flush()
+                    os.fsync(fh.fileno())
+    except BaseException:
+        for _, tmp, _ in staged:
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+        raise
+    total, fell_back = 0, False
+    for i, (path, tmp, text) in enumerate(staged):
+        try:
+            total += replace(tmp, path, **kw)
+        except ReplaceRefused:
+            if if_refused != "in_place":
+                for _, t, _ in staged[i:]:
+                    try:
+                        os.remove(t)
+                    except OSError:
+                        pass
+                raise
+            with open(path, "w", encoding=encoding, newline=newline) as fh:
+                fh.write(text)
+                if do_sync:
+                    fh.flush()
+                    os.fsync(fh.fileno())
+            os.remove(tmp)
+            fell_back = True
+        except BaseException:
+            for _, t, _ in staged[i:]:
+                try:
+                    os.remove(t)
+                except OSError:
+                    pass
+            raise
+    if do_sync:
+        for d in sorted({os.path.dirname(os.path.abspath(p)) for p, _, _ in staged}):
+            _flush_dir(d)
+    return FELL_BACK_IN_PLACE if fell_back else total
+
+
+def write_bytes(path, data: bytes, *, fsync: Optional[bool] = None,
+                **kw) -> int:
+    """`Path(path).write_bytes(data)`, kill-safe."""
+    return _write_whole(os.fspath(path), lambda fh: fh.write(data),
+                        binary=True, fsync=fsync, **kw)
+
+
+def write_json(path: str, obj, *, indent=None, ensure_ascii=True,
+               fsync: Optional[bool] = None, **kw) -> int:
+    """Write `obj` to `path` whole, kill-safe (see `_write_whole`). Returns
+    retries. The bytes are those of `json.dump(obj, open(path, "w"))` with
+    the same arguments — the tester's stations' identity is pinned by
+    `tests/test_f97_book_retired.py`."""
+    import json
+    return _write_whole(os.fspath(path),
+                        lambda fh: json.dump(obj, fh, indent=indent,
+                                             ensure_ascii=ensure_ascii),
+                        binary=False, fsync=fsync, **kw)

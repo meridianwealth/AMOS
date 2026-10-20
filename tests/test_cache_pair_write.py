@@ -142,20 +142,32 @@ def test_market_data_has_exactly_one_write_pair_and_it_is_in_publish():
 
     Four functions wrote a CSV and a sidecar each — eight in-place writes. They
     are now one pair inside `_publish`, which holds the lock across both.
+
+    F98 / CL-336 (2026-10-20): the pair is published by ONE kill-safe call,
+    `durable_replace.write_texts`, staging both files before either is
+    renamed. The invariant is unchanged — every cache write is the pair in
+    `_publish` — and this pin now reads it in that shape: exactly one write
+    site in the module, in `_publish`, publishing the CSV and its sidecar.
+    A new `write_text` / `write_bytes` anywhere, or a second durable write,
+    still fails it.
     """
     tree = ast.parse(MD_SRC)
     sites = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Call) and getattr(node.func, "attr", "") \
-                in ("write_text", "write_bytes"):
+                in ("write_text", "write_bytes", "write_texts"):
             fn = ""
             for f in ast.walk(tree):
                 if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef)) \
                         and f.lineno <= node.lineno \
                         and (f.end_lineno or f.lineno) >= node.lineno:
                     fn = f.name
-            sites.append((fn, node.lineno))
-    assert [s[0] for s in sites] == ["_publish", "_publish"], sites
+            sites.append((fn, node.lineno, node))
+    assert [s[0] for s in sites] == ["_publish"], [s[:2] for s in sites]
+    call = sites[0][2]
+    assert call.func.attr == "write_texts"
+    pair = ast.unparse(call.args[0])
+    assert "path, text" in pair and "provenance.json" in pair, pair
 
 
 def test_every_cache_read_in_the_door_goes_through_the_locked_reader():

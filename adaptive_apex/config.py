@@ -57,8 +57,8 @@ def config_hash(config_dir):
 def write_lock(cfg:dict, config_dir:str):
     digest=config_hash(config_dir)
     lock_path=os.path.join(cfg["paths"]["artifacts"],"config.lock.json")
-    with open(lock_path,"w") as f:
-        json.dump({"config_hash":digest}, f, indent=2)
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(lock_path, json.dumps({"config_hash":digest}, indent=2))
     return digest
 
 def get_economics_config(cfg: dict) -> dict:

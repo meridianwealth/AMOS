@@ -323,8 +323,8 @@ class MonitorContext:
         if self.read_only:
             return
         os.makedirs(self.health_root, exist_ok=True)
-        with open(self._chart_path, "w", encoding="utf-8") as fh:
-            json.dump(self._charts, fh)
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(self._chart_path, json.dumps(self._charts), encoding="utf-8")
 
     @staticmethod
     def _phrase(station: str, v, suffix: str = "") -> Tuple[str, str]:

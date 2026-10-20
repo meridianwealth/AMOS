@@ -602,8 +602,8 @@ def grade(repo: str, run_on: str, *, snapshot_path: Optional[str] = None,
                               for q in ("stage3_filling", "stage4_self", "stage5_cross"))
         for loop in LOOPS) + " (filling/self/cross)"
     try:
-        with open(report_path, "w", encoding="utf-8") as fh:
-            json.dump(report, fh, indent=1, sort_keys=True)
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(report_path, json.dumps(report, indent=1, sort_keys=True), encoding="utf-8")
     except OSError:
         pass
     return receipts, report

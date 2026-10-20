@@ -459,12 +459,15 @@ class AppendOnlyMonitor:
         self.snaps[ledger_path] = {"length": size, "sha256": hashlib.sha256(data).hexdigest(),
                                    "format": SNAPSHOT_FORMAT}
         os.makedirs(self.base, exist_ok=True)
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
         if text_ledger:
             os.makedirs(os.path.dirname(self._prev_path(ledger_path)), exist_ok=True)
-            with gzip.open(self._prev_path(ledger_path), "wb") as fh:
-                fh.write(data)
-        with open(self.path, "w", encoding="utf-8") as fh:
-            json.dump(self.snaps, fh, sort_keys=True)
+            # F98 / CL-336: the gzip member is built in memory and published
+            # whole; its readers (`gzip.open(..., "rb")`) read the same bytes
+            # of `data` as before. The member header carries no file name now
+            # (gzip.compress writes none), which no reader looks at.
+            _dr.write_bytes(self._prev_path(ledger_path), gzip.compress(data))
+        _dr.write_text(self.path, json.dumps(self.snaps, sort_keys=True), encoding="utf-8")
         return verdict
 
     def _record(self, ledger_path: str, verdict: str, corrected: int, lost: List[str],

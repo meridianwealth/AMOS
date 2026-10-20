@@ -1223,7 +1223,7 @@ CLUSTERS = (
     Cluster(
         key="F98-IN-PLACE-STORE-WRITES",
         mechanism="standing loops rewrite stores in place (truncate then write) while the daemon manager restarts them with a forced tree kill, so a restart, crash or power loss mid-write leaves a torn store",
-        rows=("336",),
+        rows=("336", "351"),
         files=("adaptive_apex/runtime/durable_replace.py", "scripts/daemon_manager.py"),
         tier=2,
         note="The candidate build Hussain agreed with R-F97-3 (addendum 816): a census of in-place store writes under every loop in LOOPS (the tester's three are fixed in F97), each moved to durable_replace.write_json or an append; pinned by a test like tests/test_f97_book_retired.py's in-place check. Logged by prod-f7 for amos-assistant to carry to the build orders. DECLINED PROPOSALS at intake — F08-HUNT-BY-SHAPE: F08 is the creation loop's search by rule shape; this is how any loop's store is written to disk and torn by a forced restart kill; F10-LOOP-COST-INPUT: F10 is the cost a creation cell is charged; this is a store write that a tree kill can tear, whatever the store holds; F22-HARNESS-HYGIENE: F22 is harnesses and daemons contaminating what they measure; here a writer truncates its own store and a forced kill mid-write leaves it torn, nothing is contaminated.",

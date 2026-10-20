@@ -111,8 +111,8 @@ def selftest(module_rel: str, run_on: str, *, root: str, out_dir: str,
                                    + (" — TIMED OUT" if timed_out else ""))})
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, f"{slug(module_rel)}_{run_on}.json")
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(summary, fh, indent=1, sort_keys=True)
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(path, json.dumps(summary, indent=1, sort_keys=True), encoding="utf-8")
     summary["path"] = path
     return summary
 

@@ -145,7 +145,8 @@ def save(reg: CalibrationRegister, *, touched: set | None = None) -> None:
         else:
             merged.append(disk)          # I did not — whatever is on disk wins
 
-    REGISTER.write_text(json.dumps({
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(REGISTER, json.dumps({
         "registered_on": reg.registered_on,
         "ruling": reg.ruling,
         "entries": merged,
@@ -156,7 +157,8 @@ def _save_wholesale(reg: CalibrationRegister) -> None:
     """The old unconditional write. Kept only so the merge above can be
     compared against it in a test."""
     REGISTER.parent.mkdir(parents=True, exist_ok=True)
-    REGISTER.write_text(json.dumps({
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(REGISTER, json.dumps({
         "registered_on": reg.registered_on,
         "ruling": reg.ruling,
         "entries": [{

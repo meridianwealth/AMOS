@@ -75,7 +75,11 @@ def migrate(root, *, names=MACHINE_NAMES) -> Dict[str, str]:
             out[name] = "present"
         elif old.exists():
             new.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(old, new)
+            # F98 / CL-336: published whole. A `shutil.copyfile` killed
+            # mid-copy left a torn file that `new.exists()` then reads as
+            # "present" on every later run, so it was never re-seeded.
+            from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+            _dr.write_bytes(new, old.read_bytes())
             out[name] = "seeded"
         else:
             out[name] = "absent"

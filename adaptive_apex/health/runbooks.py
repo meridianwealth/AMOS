@@ -148,8 +148,8 @@ class VindicationLedger:
         if resolved:
             c[0] += 1
         os.makedirs(self.root, exist_ok=True)
-        with open(self.path, "w", encoding="utf-8") as fh:
-            json.dump(self.counts, fh, sort_keys=True)
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(self.path, json.dumps(self.counts, sort_keys=True), encoding="utf-8")
 
     def rate(self, entry_id: int) -> Optional[float]:
         c = self.counts.get(str(entry_id))

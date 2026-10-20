@@ -175,8 +175,8 @@ class AliveBaselines:
         for path, obj in ((self._last_write_path, self._last_write),
                           (self._last_on_path, self._last_on),
                           (self.path, self.samples)):
-            with open(path, "w", encoding="utf-8") as fh:
-                json.dump(obj, fh, sort_keys=True)
+            from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+            _dr.write_text(path, json.dumps(obj, sort_keys=True), encoding="utf-8")
 
     def quiet_looks(self, stage: str) -> int:
         """Looks at this stage since a write was last seen."""
@@ -199,14 +199,14 @@ class AliveBaselines:
                 return
             self._last_on[stage] = on
             if not self.read_only:
-                with open(self._last_on_path, "w", encoding="utf-8") as fh:
-                    json.dump(self._last_on, fh, sort_keys=True)
+                from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+                _dr.write_text(self._last_on_path, json.dumps(self._last_on, sort_keys=True), encoding="utf-8")
         self.samples.setdefault(stage, []).append(age)
         if self.read_only:
             return
         os.makedirs(self.root, exist_ok=True)
-        with open(self.path, "w", encoding="utf-8") as fh:
-            json.dump(self.samples, fh, sort_keys=True)
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(self.path, json.dumps(self.samples, sort_keys=True), encoding="utf-8")
 
     def deadline(self, stage: str) -> Optional[float]:
         """Upper natural-process limit (XmR), or None while below the

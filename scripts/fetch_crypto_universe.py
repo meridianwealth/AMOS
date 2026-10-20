@@ -100,11 +100,11 @@ def main() -> None:
             note = (f"overlap vs Binance file: {len(shared)} shared "
                     f"dates, worst {worst:.4%} on the last 500")
         out = OUTDIR / f"{asset}_usd_eod.csv"
-        out.write_text("date,close\n"
-                       + "\n".join(f"{d},{c}" for d, c in series),
-                       encoding="utf-8")
-        (OUTDIR / f"{asset}_usd_eod.provenance.json").write_text(
-            json.dumps({
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(out, "date,close\n"
+                       + "\n".join(f"{d},{c}" for d, c in series), encoding="utf-8")
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(OUTDIR / f"{asset}_usd_eod.provenance.json", json.dumps({
                 "asset": asset, "vendor": f"EODHD {symbol}",
                 "field": "close (spot composite)",
                 "fetched_on": args.fetched_on,

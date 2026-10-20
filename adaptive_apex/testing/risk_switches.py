@@ -83,9 +83,13 @@ def trip_operational(fault: str, *, detail: str,
             "exact failure T-R5's Monte Carlo measured.")
     p = pathlib.Path(kill_switch_path or KILL_SWITCH)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps({"enabled": False, "tripped_by": fault,
-                             "detail": detail[:300]}, indent=1),
-                 encoding="utf-8")
+    # F98 / CL-336: published whole; a rename a reader blocks past the retry
+    # budget falls back to the in-place write (R-F98-2) — an unset switch is
+    # worse than one written in place.
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(p, json.dumps({"enabled": False, "tripped_by": fault,
+                                  "detail": detail[:300]}, indent=1),
+                   encoding="utf-8", if_refused="in_place")
     return SwitchState(1, "halt_all", 0.0, fault,
                        f"operational fault: {detail[:160]}")
 

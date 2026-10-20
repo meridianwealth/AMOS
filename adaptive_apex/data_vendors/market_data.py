@@ -322,9 +322,27 @@ def _publish(path, text: str, sidecar: dict, *, indent: int = 2) -> None:
 
     The pair is the unit because L04 put the bar-completeness declaration in
     the sidecar: a CSV published without its sidecar is a completeness answer
-    about a different series. `write_text` is kept deliberately — under the
+    about a different series. ~~`write_text` is kept deliberately — under the
     lock there is nothing for an atomic rename to add, and a rename would
-    break any reader that does not hold the lock.
+    break any reader that does not hold the lock.~~
+
+    *(Struck 2026-10-20, F98 / CL-336.)* The lock serialises a writer
+    against its readers; it does nothing against a KILL. A restart
+    tree-kills the writer mid-`write_text`, Windows releases the dead
+    process's lock, and the next reader takes it and reads a torn or empty
+    CSV. Measured (`scripts/mc_f98_store_writes.py`, pause arm): an in-place
+    write killed after its open reads EMPTY. And the rename no longer breaks
+    a reader outside the lock: the remedy L06 measured failing 1,302 of
+    1,315 writes was `os.replace` (MoveFileEx); the writer below is F52's
+    POSIX-semantics rename with a bounded retry, which replaces a file a
+    reader holds whenever that reader shares delete and retries the rest.
+    So the pair is now staged as two flushed temps and renamed back to back
+    under the same lock (`durable_replace.write_texts`): neither file can
+    tear; a kill BETWEEN the two renames leaves a new CSV beside the old
+    sidecar, whose `content_digest` then disagrees with the CSV (a stated
+    limit, the window being the time between two renames). A rename a
+    reader blocks past the retry budget falls back to the old in-place
+    write (R-F98-2), so a publish is never refused where it used to land.
 
     F29 (CL-120): the sidecar carries the IDENTITY of the text it describes —
     `content_digest` (sha256, 16 hex, over the CSV body with line endings
@@ -341,10 +359,12 @@ def _publish(path, text: str, sidecar: dict, *, indent: int = 2) -> None:
     sidecar[_fp.SIDECAR_ALGO] = _fp.ALGO
     sidecar[_fp.SIDECAR_DIGEST] = fp.digest
     sidecar[_fp.SIDECAR_BLOCKS] = fp.blocks
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
     with pair_lock(path):
-        path.write_text(text, encoding="utf-8")
-        path.with_suffix(".provenance.json").write_text(
-            json.dumps(sidecar, indent=indent), encoding="utf-8")
+        _dr.write_texts(((path, text),
+                         (path.with_suffix(".provenance.json"),
+                          json.dumps(sidecar, indent=indent))),
+                        encoding="utf-8", if_refused="in_place")
     _TOUCHED[str(path)] = "publish"       # F29: the file this process served from
     _record_vintage(path, text, sidecar)
 

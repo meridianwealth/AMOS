@@ -919,6 +919,9 @@ FAULT_CLASS: Dict[str, str] = {
     # handoff_check --close vs the assignments ledger: a CLOSED assignment
     # re-closed crashes instead of reporting (F91)
     "CL-355": "K05",
+    # a reader that does not share delete defeats the writer's rename, and the
+    # pair's digest is written but never checked
+    "CL-351": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

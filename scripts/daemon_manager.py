@@ -523,8 +523,8 @@ def start(name: str, quiet: bool = False) -> str:
                           "release": release, "root": ROOT})
     except Exception as exc:                       # pragma: no cover - fail-open
         print(f"{name}: start not judged by the deploy gate — {type(exc).__name__}: {exc}")
-    with open(_pid_path(name), "w", encoding="utf-8") as f:
-        json.dump(record, f)
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(_pid_path(name), json.dumps(record), encoding="utf-8")
     return f"{name}: STARTED pid {proc.pid} on {record['git_commit'][:8]}"
 
 

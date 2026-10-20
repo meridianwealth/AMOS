@@ -1280,7 +1280,8 @@ def class_dial(cls, series, run_on, pool_ids):
             if LIVE_LAG.exists() else {}
         live[cls] = cf.live_lag_vs_dial(cls=cls, dial=dial,
                                         period_rows=_period_rows())
-        LIVE_LAG.write_text(json.dumps(live, indent=1), encoding="utf-8")
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(LIVE_LAG, json.dumps(live, indent=1), encoding="utf-8")
     except Exception:
         pass                       # the comparison never blocks the dial
     return dial
@@ -1318,7 +1319,8 @@ def _class_dial_measure(cls, series, run_on, pool_ids):
                     result_summary=(f"{cls} dial = {m.median_lag} bars "
                                     f"median ({m.unresolved} unresolved "
                                     f"of {m.transitions})"))
-    DIALS.write_text(json.dumps(dials, indent=1), encoding="utf-8")
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(DIALS, json.dumps(dials, indent=1), encoding="utf-8")
     return dials[cls]
 
 
@@ -2377,21 +2379,21 @@ def main() -> None:
             _tf = tsx.fold(_TRUSTED_READINGS.values())
             log(tsx.line(_tf, run_on))
             STATE.mkdir(parents=True, exist_ok=True)
-            (STATE / "bg_trusted_prefix.json").write_text(
-                json.dumps({"run_on": run_on, "fold": _tf,
+            from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+            _dr.write_text(STATE / "bg_trusted_prefix.json", json.dumps({"run_on": run_on, "fold": _tf,
                             "readings": _TRUSTED_READINGS},
                            indent=1, sort_keys=True), encoding="utf-8")
     except Exception as exc:
         log(f"trusted-prefix sweep-end record failed: {type(exc).__name__}: {exc}")
     try:
         STATE.mkdir(parents=True, exist_ok=True)
-        (STATE / "bg_data_gate.json").write_text(
-            json.dumps({"run_on": run_on, "records": _GATE_RECORDS},
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(STATE / "bg_data_gate.json", json.dumps({"run_on": run_on, "records": _GATE_RECORDS},
                        indent=1, sort_keys=True), encoding="utf-8")
         _tier = cf.tier_rerule(cf._jsonl(PROGRESS))
         _tier["run_on"] = run_on
-        (STATE / "bg_tier_rerule.json").write_text(
-            json.dumps(_tier, indent=1), encoding="utf-8")
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(STATE / "bg_tier_rerule.json", json.dumps(_tier, indent=1), encoding="utf-8")
         log(f"tier budget (R-CL-14): opening {opening_split_str(_tier)}; "
             + (f"re-ruling REFUSED: {_tier['refused'][:90]}"
                if _tier.get("refused") else
@@ -3531,8 +3533,8 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
     _GATE_RECORDS[iv_key]["trusted_prefix"] = _tr.note()
     try:      # written per instrument: the fabric's hand_off rows
         STATE.mkdir(parents=True, exist_ok=True)   # read it mid-sweep
-        (STATE / "bg_data_gate.json").write_text(
-            json.dumps({"run_on": run_on, "records": _GATE_RECORDS},
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(STATE / "bg_data_gate.json", json.dumps({"run_on": run_on, "records": _GATE_RECORDS},
                        indent=1, sort_keys=True), encoding="utf-8")
     except Exception:
         pass

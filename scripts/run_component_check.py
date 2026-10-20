@@ -74,8 +74,8 @@ def check_component(no: int, run_on: str, *, now: float, root: str = ".",
     out_dir = os.path.join(health_root, OUT_DIRNAME)
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, f"c{no}_{run_on}.json")
-    with open(out, "w", encoding="utf-8") as fh:
-        json.dump(summary, fh, indent=1, sort_keys=True)
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(out, json.dumps(summary, indent=1, sort_keys=True), encoding="utf-8")
     summary["path"] = out
     return summary
 

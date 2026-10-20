@@ -180,6 +180,7 @@ def append_resolutions(root: str, recorded_on: str) -> dict:
         with open(path, "a", encoding="utf-8") as fh:
             for r in new:
                 fh.write(json.dumps(dict(r, recorded_on=recorded_on), ensure_ascii=False) + "\n")
+                fh.flush()  # F98 / CL-336: one write call per record
     return {"appended": len(new), "already": len(out["resolved"]) - len(new),
             "open": out["open"], "unruled": out["unruled"]}
 

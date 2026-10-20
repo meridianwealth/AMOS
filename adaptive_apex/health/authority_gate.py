@@ -127,10 +127,10 @@ def write_state(run_on: str, rows: Dict[str, dict],
                 health_root: str = HEALTH_DATA_DIR) -> str:
     path = os.path.join(health_root, STATE_BASENAME)
     os.makedirs(health_root, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump({"run_on": run_on, "basis": "H12 authority ladder, H31 storm, "
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(path, json.dumps({"run_on": run_on, "basis": "H12 authority ladder, H31 storm, "
                    "freeze_policy.amber; raw words stay on the ledger",
-                   "outcomes": rows}, fh, indent=1, sort_keys=True)
+                   "outcomes": rows}, indent=1, sort_keys=True), encoding="utf-8")
     return path
 
 

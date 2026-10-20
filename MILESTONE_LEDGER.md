@@ -88098,3 +88098,54 @@ FILES:
 SUITE:
 - `tests/test_fee_ladder.py`: 37 collected before, 40 after (+3 named above); 40 passed in the live tree.
 - Register, benchmark and door tests in a throwaway worktree: 207 passed and 1 failed, identical with and without this fold. The one red, `test_every_logged_fault_has_a_class_and_no_class_is_invented`, names other sessions' uncommitted door rows CL-348..CL-352 on the live vault working copy.
+
+## Addendum 832 — F98 `IN-PLACE-STORE-WRITES` DONE: CL-336 folded (session adaptive-apex-oneclick-prod-8a, handed by Hussain in session, "Take cluster F98-IN-PLACE-STORE-WRITES", recorded to this session by amos-assistant) — **a census of every write site under all twelve standing loops found 71 places a restart's kill could tear a store; every one is now written whole through the durable writer, which also flushes data to disk before the rename; the census is pinned so a new in-place store write fails the suite** (2026-10-20)
+
+**The gap (R3).** The manager restarts a loop by killing its whole process tree. A store rewritten in place is truncated first and filled after, so a kill in between leaves it empty or torn. R-F97-3 (addendum 816) fixed the tester's three JSON rewrites. Nothing asked the same question of the other loops, because no census of write sites existed.
+
+**What was built.**
+- `adaptive_apex/governance/store_write_census.py`, the census. Each loop's REACH is its script's import closure plus the scripts it launches, read from the code. A launch is a script path used inside a function that starts a process, or an argv-shaped constant in a file that starts one. The walker's own rule counts any string naming a script and puts all 837 modules under three loops. The census's rule finds exactly the launches the 2026-10-17 release inventory saw (the tester's three stations), plus the fabric's tick and the executor's command map. Every write site is classified: IN_PLACE, APPEND, MULTI_APPEND (one record in several writes) or TEMP. A site that is not a store a reader reads is declared by (file, function, line text) with a checked reason. A stale declaration fails.
+- `adaptive_apex/runtime/durable_replace.py` gains `write_text`, `write_bytes` and `write_texts` (a set staged first, then renamed back to back). `write_json` now shares the same route. The temp's data is flushed before the rename and the directory after it (R-F98-1).
+- 71 sites moved, byte-identical. They include the series cache pair, the creation loop's six state files, the freeze board, the machine universe sync and migration, nine prospecting stores, both kill-switch writers, the health estate's state and report files, the manager's pid file, the deploy gate's patch, the executor commands' witness files, the conviction register, the weekly cost summary and the crypto universe fetch. Thirteen append blocks that wrote one record in several calls now flush per record.
+- `adaptive_apex/runtime/kill_trial.py`, the deterministic kill trial: real processes, the manager's own `taskkill /PID /T /F`, stopped at named points inside the real writer. prod-f7's R-F97-3 trial survives only as prose, with no script or output kept (prod-f7, 2026-10-20). This re-runs it as code.
+
+**Measured** (`scripts/mc_f98_store_writes.py`, GREEN, fixed seeds 20261020 and 7 and fresh seed 4242; record under the F98 folder in `artifacts/`):
+- In-place, killed after its open: EMPTY. This holds even for a string built in full beforehand, which refutes the prose claim that such a write "completed every time".
+- In-place, killed before its close: TORN.
+- Durable: OLD at every point before the rename, NEW after.
+- Timed kills: in-place 37 of 90 torn, durable 0 of 90.
+- One 256 MB write call, killed 90 times: never partial (E1).
+- Census at the pre-fold commit: 71 findings. Now: 0.
+- Cost of the flush: about 2 ms a write.
+- Two of the gate's own checks were false and were found by running it: a mid-write point the durable writer does not have, and a store read before the killed writer had released its handle.
+
+**The pin.** `tests/test_f98_store_writes.py`. It holds four things:
+- zero findings and zero stale declarations on the live tree
+- plants and twins for every write shape, including `Path.open("w")`, which F97's tester-only check reads wrongly
+- plants and twins for the launch rule
+- the writer's byte identity, its flush order, its refusal and fallback, and one real kill of each writer
+
+`tests/test_cache_pair_write.py`'s one-write-pair pin now reads the pair as one routed call. The invariant is unchanged (one write site, in `_publish`, publishing both files). A new in-place write still fails it.
+
+**A settled choice reversed, with its premise.** L06 (addendum 591, "RULINGS: none raised") kept the cache's in-place write because `os.replace` failed 1,302 of 1,315 writes under readers. F52's POSIX rename with retry removed that premise. The disposable-cache ruling (addendum 132) is untouched.
+
+LEFTOVERS:
+- CL-351 — the cache pair is only partly kill-safe: a reader outside the lock with a plain open blocks the rename (42 of 42 publishes fell back under three full-duty readers), and a kill between its two renames leaves a mixed pair no reader detects; logged OPEN through the door into F98 — LOGGED CL-351
+- LIMIT — power-loss durability is adopted on the A sources (Pillai OSDI 2014; Microsoft NTFS) and cannot be measured without a power-cut rig (research note experiment E2)
+- LIMIT — the census is static and over-approximates: the alerts and executor loops import the manager's loop table and so reach every loop's script
+- LIMIT — a kill after a temp is written and before its rename leaves an orphan `<store>.<pid>.tmp`; nothing reads it
+
+RULINGS: none ruled by Hussain in this act. Two self-resolved PROVISIONALS, break-tested, IN FORCE AWAITING PRESENTATION, sent to amos-assistant: R-F98-1 (flush the temp's data before the rename and the directory after; one switch, `FSYNC_BEFORE_RENAME`); R-F98-2 (a kill switch and the cache pair fall back to the old in-place write when a reader blocks the rename past the retry budget; every other writer raises and leaves the old store).
+FILES: MILESTONE_LEDGER.md (this addendum); `adaptive_apex/governance/store_write_census.py` (new); `adaptive_apex/runtime/kill_trial.py` (new); `adaptive_apex/runtime/durable_replace.py`; `scripts/mc_f98_store_writes.py` (new); `tests/test_f98_store_writes.py` (new); `tests/test_cache_pair_write.py`; `research/R-F98-in-place-store-writes.md` (new); the 46 writer modules named in the commit; `adaptive_apex/health/benchmark.py` (CL-351's class); `tools/fold_clusters.py` (CL-351 into F98); `adaptive_apex/governance/id_registry.py` ("336"); `tests/test_one_register.py`; the F98 gate record under `artifacts/`; vault `05-build/open-items.md` (CL-336's Status, CL-351's row).
+
+*Dated note 2026-10-20 (adaptive-apex-oneclick-prod-8a), under addendum 832 — the landing checks.*
+- **Suite.** Before, at 2e89c1a: 9,806 collected, 9,786 passed, 11 failed, 8 skipped. After, on the working tree with this fold: 9,913 collected, 9,892 passed, 13 failed, 8 skipped. Both counts include the one l_metamorphic test, which is run serially and passed.
+- **The failure set, by reason.**
+  - One baseline failure no longer fails: the fee ladder, fixed by prod-e0's F83 (a2de8e6).
+  - Three are new. Decline staleness was mine: the new kill-trial module arrived on the scenario surface. The 28 live declines were re-read against it, the harvest is nil, and the reasons are recorded in `adaptive_apex/scenarios/decline_staleness.py`'s dated note. That test now passes.
+  - `tests/test_commit_guard.py`'s new-undeclared-writer test and `tests/test_f58_live_stores.py`'s snapshot test fail only inside the 16-worker run. They pass alone, twice, on the same tree.
+- **The record census.** `adaptive_apex/governance/gate_report.py` `_write_calls` read `durable_replace.write_text(dest, ...)` as a write to the module alias. So the census counted the weekly cost loop and the creation loop as new record writers. It now takes the destination from the call's first argument: eight lines. prod-c5 holds that file for F75 and agreed in writing to these lines being committed as a HEAD-plus-mine blob; its own change is one NON_RECORD_SITES entry, not in this tree.
+- **A defect a peer found.** prod-49 found one: my edit to the architecture checker put the writer's import inside one branch only, so the append-only monitor raised UnboundLocalError. It was fixed before the suite above, and prod-49's Q14 tests pass.
+- **The cache pin.** `tests/test_cache_pair_write.py` one-write-pair pin now reads the pair as one routed `write_texts` call in `_publish`. That is the same invariant read in its new shape, edited by function identity. The file's test count is unchanged.
+- **The gate record.** It was written by the gate before its kill trial moved, unchanged, into `adaptive_apex/runtime/kill_trial.py`. The move was a pure cut of the same text, so the record stands for the committed gate.
+- **Register.** CL-336's Status is struck to FIXED, and CL-351's row was added, at vault 71f12b7. The ratchet is MEASURED with `tools/ratchet_pin.py` at that vault commit, in a throwaway worktree of repo a2de8e6 plus exactly the "336" disposition: 39 unfolded. CL-336 left. CL-350, CL-351 and CL-354 arrived; CL-350 and CL-354 are peers' door rows, not folded at HEAD.

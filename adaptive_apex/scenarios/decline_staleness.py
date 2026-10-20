@@ -1092,7 +1092,18 @@ def surface() -> tuple:
 #: estate's own FX candle, a store no harness module or `runtime/pipeline.py`
 #: reads. The one FX decline, J2-3, turns on `fx_rate` at an ORDER and is
 #: order-gated (#54). No decline turns on an FX day boundary.
-VERIFIED_ON = "2026-10-19"
+#:
+#: **2026-10-20 — `runtime/kill_trial.py` arrived (F98 / CL-336, session
+#: prod-8a, addendum 832). HARVEST NIL, re-read:** all 28 live declines (18
+#: NOT_INJECTABLE, 10 NOT_REGISTRABLE; 95 RUN) were read against it, struck
+#: text excluded, and searched for a restart, a crash, a kill, a torn or
+#: corrupt store, a file or a disk: none turns on any of them. The two
+#: restart scenarios, G1-3 and G1-4, already RUN on the real M7 machinery.
+#: The module is a TEST HARNESS — it kills a writer child at a named point
+#: and classifies what the store holds — and no scenario module or
+#: `runtime/pipeline.py` imports it. No decline changes.
+#: ~~VERIFIED_ON = "2026-10-19"~~ (struck 2026-10-20 by the note above)
+VERIFIED_ON = "2026-10-20"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1288,6 +1299,7 @@ VERIFIED_SURFACE = (
     "runtime/kernel.py",
     "runtime/kill_conditions.py",
     "runtime/kill_switch.py",
+    "runtime/kill_trial.py",  # arrived 2026-10-20 (F98), harvest NIL: a test harness no scenario reads
     "runtime/latency_monitor.py",
     "runtime/lesson_ledger.py",
     "runtime/liquidity_profile.py",

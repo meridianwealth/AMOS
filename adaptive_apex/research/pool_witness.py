@@ -381,8 +381,8 @@ def write_proof(directory, proof: Mapping) -> None:
     last state of the process is what the run reads."""
     d = Path(directory)
     d.mkdir(parents=True, exist_ok=True)
-    (d / f"isolation_{proof.get('pid')}.json").write_text(json.dumps(dict(proof)),
-                                                         encoding="utf-8")
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(d / f"isolation_{proof.get('pid')}.json", json.dumps(dict(proof)), encoding="utf-8")
 
 
 def read_proofs(directory) -> List[dict]:

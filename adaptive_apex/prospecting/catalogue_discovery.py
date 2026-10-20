@@ -261,6 +261,6 @@ def write_discovered(discovered: Dict[str, List[dict]], path: str,
     new_full = body + f"# discovered_on: {on}\n"
     if old is not None and old.strip() == body.strip():
         return False
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(new_full)
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(path, new_full, encoding="utf-8")
     return True

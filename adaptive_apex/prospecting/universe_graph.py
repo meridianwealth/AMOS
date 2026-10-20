@@ -128,7 +128,8 @@ def save(snapshot: UniverseSnapshot, path) -> int:
     }
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(p, json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
     return len(snapshot.all_nodes)
 
 

@@ -108,6 +108,6 @@ class SignalBoard:
                         "prediction until the floor holds)")))
             self.baselines[s] = chart.baseline
         os.makedirs(self.root, exist_ok=True)
-        with open(self.path, "w", encoding="utf-8") as fh:
-            json.dump(self.baselines, fh, sort_keys=True)
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(self.path, json.dumps(self.baselines, sort_keys=True), encoding="utf-8")
         return receipts

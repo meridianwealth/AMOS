@@ -246,6 +246,7 @@ def capture_once(*, captured_on: str, captured_at: str,
                     fh.write(json.dumps(to_telemetry_row(
                         f, telemetry_id=f"REAL-{f.venue}-{f.fill_id}"),
                         ensure_ascii=False) + "\n")
+                    fh.flush()  # F98 / CL-336: one write call per record
                     n_tel += 1
         n_new = hold(holding_path, fills, captured_on=captured_on)
         run = CaptureRun(venue, captured_on, captured_at, OK, n_read=len(fills),

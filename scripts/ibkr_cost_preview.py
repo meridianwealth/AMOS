@@ -414,6 +414,7 @@ def run(*, on: str, specs: List[Tuple[str, float]], session, base: str,
     with open(out_path, "a", encoding="utf-8") as fh:
         for row in rows:
             fh.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
+            fh.flush()  # F98 / CL-336: one write call per record
     return rows
 
 

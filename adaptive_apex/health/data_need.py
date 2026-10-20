@@ -513,7 +513,7 @@ def grade(repo: str, run_on: str, *,
 
     if report_path:
         Path(report_path).parent.mkdir(parents=True, exist_ok=True)
-        Path(report_path).write_text(
-            json.dumps(meta, indent=2, sort_keys=True), encoding="utf-8")
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(Path(report_path), json.dumps(meta, indent=2, sort_keys=True), encoding="utf-8")
 
     return receipts, meta

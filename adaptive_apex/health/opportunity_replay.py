@@ -342,6 +342,7 @@ class OpportunityReplay:
             for t in traces:
                 fh.write(json.dumps(
                     {"run_on": run_on, **asdict(t)}, sort_keys=True) + "\n")
+                fh.flush()  # F98 / CL-336: one write call per record
         for o, t in zip(opps, traces):
             if t.unmeasured_from is not None:
                 measured = [s for s in t.states if s.passed is not None]

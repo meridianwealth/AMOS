@@ -121,8 +121,8 @@ class ScreeningBuckets:
                    "verdict_count": len(rows), "verdicts": rows}
         p = Path(path)
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps(payload, indent=2, sort_keys=True),
-                     encoding="utf-8")
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(p, json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
         return len(rows)
 
     @classmethod
@@ -324,8 +324,8 @@ def futures_screener_v1(pass_valid_until: str, *,
                 from pathlib import Path as _Path
                 d = _Path(dossier_dir)
                 d.mkdir(parents=True, exist_ok=True)
-                (d / f"futures_{instrument.replace('/', '-')}.json"
-                 ).write_text(_json.dumps({
+                from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+                _dr.write_text(d / f"futures_{instrument.replace('/', '-')}.json", _json.dumps({
                      "contract": instrument, "venue": venue,
                      "terms": dict(terms), "conditions": conditions,
                      "screened_on": on,

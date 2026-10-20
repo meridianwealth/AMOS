@@ -979,9 +979,8 @@ def run_full_assurance(run_on: str, root: str = ".",
             for c in ACCEPTANCE_MATRIX}
 
     os.makedirs(health_root, exist_ok=True)
-    with open(os.path.join(health_root, REPORT_BASENAME), "w",
-              encoding="utf-8") as fh:
-        json.dump(report, fh, sort_keys=True, indent=1)
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(os.path.join(health_root, REPORT_BASENAME), json.dumps(report, sort_keys=True, indent=1), encoding="utf-8")
     lines = [f"AMOS FULL ASSURANCE — {run_on}", ""]
     for c, w in body["checker_words"].items():
         lines.append(f"  {c:<14} {w}")
@@ -1099,9 +1098,8 @@ def run_full_assurance(run_on: str, root: str = ".",
             "current milestone's path boils on the next check (HC-39e).")
     for lim in limitations:
         lines.append(f"LIMITATION: {lim}")
-    with open(os.path.join(health_root, REPORT_PAGE_BASENAME), "w",
-              encoding="utf-8") as fh:
-        fh.write("\n".join(lines) + "\n")
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(os.path.join(health_root, REPORT_PAGE_BASENAME), "\n".join(lines) + "\n", encoding="utf-8")
     return report
 
 

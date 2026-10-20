@@ -244,8 +244,8 @@ def write_layer_map(layer_map: Dict[str, object],
                     root: str = HEALTH_DATA_DIR) -> str:
     path = os.path.join(root, LAYER_MAP_BASENAME)
     os.makedirs(root, exist_ok=True)
-    with io.open(path, "w", encoding="utf-8") as f:
-        json.dump(layer_map, f, indent=1, sort_keys=True)
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(path, json.dumps(layer_map, indent=1, sort_keys=True), encoding="utf-8")
     return path
 
 

@@ -265,6 +265,7 @@ def sync(repo, *, intake_path=None) -> dict:
         with intake.open("a", encoding="utf-8") as fh:
             for r in rows:
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+                fh.flush()  # F98 / CL-336: one write call per record
     report["intake_path"] = str(intake)
     return report
 

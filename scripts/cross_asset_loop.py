@@ -613,6 +613,7 @@ def main(argv=None) -> int:
             if rec["as_of_bar"] in already:
                 continue
             fh.write(json.dumps(_stamp(rec)) + "\n")
+            fh.flush()  # F98 / CL-336: one write call per record
             written += 1
     skipped = len(sweep) - written
     if skipped:

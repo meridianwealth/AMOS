@@ -202,6 +202,7 @@ def step(repo, *, on: str, record_path=None) -> dict:
         with record.open("a", encoding="utf-8") as fh:
             for r in rows:
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+                fh.flush()  # F98 / CL-336: one write call per record
     report["resolved_this_cycle"] = len(rows)
     report["outstanding"] = {p.prediction_id: {
         "periods": int(counts.get(p.prediction_id, 0)),

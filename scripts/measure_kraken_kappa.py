@@ -129,6 +129,7 @@ def collect(*, pairs: dict, minutes: float, call_gap_s: float, count: int,
                                 "collector_started": round(started, 3),
                                 "first_trade_id": run.fills[0].trade_id})
                     fh.write(json.dumps(rec, sort_keys=True) + "\n")
+                    fh.flush()  # F98 / CL-336: one write call per record
                     written[sym] += 1
     log(f"runs written: {written}")
     rows = [r for r in ke.read_store(out)

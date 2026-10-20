@@ -188,7 +188,8 @@ def run_once(*, run_on: str, budget_s: float, workers: int, dry_run: bool,
     gate_report.write_record(json.dumps(summary, indent=1),
                              REPO / "artifacts" / "counterfactual" / run_on / "summary.json")
     LATEST.parent.mkdir(parents=True, exist_ok=True)
-    LATEST.write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(LATEST, json.dumps(summary, indent=1), encoding="utf-8")
     return summary
 
 

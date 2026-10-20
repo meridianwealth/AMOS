@@ -777,7 +777,8 @@ def requirements_report(run_on: str, repo_root, *, out_relpath: str = OUT_RELPAT
                                  "unpinned/unreached are reported, not filed")})
     out = Path(out_path) if out_path is not None else repo / out_relpath
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"meta": meta, "requirements": rows}, indent=1,
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(out, json.dumps({"meta": meta, "requirements": rows}, indent=1,
                               sort_keys=True), encoding="utf-8")
     receipts = [capability_receipt(
         run_on=run_on, question_id="H35a.requirements",

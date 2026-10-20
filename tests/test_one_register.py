@@ -801,8 +801,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "42d37a353a767214765d322cebfbbfe1cf6b2668"~~   # its pin, struck 2026-10-20 by the F95 fold below
 #: ~~UNFOLDED_CL_BASELINE = 37~~   # 2026-10-20 by the F95 fold (prod-07, addendum 824; -1: CL-332 folded onto G10 CP-PAPER-SIG; +1: CL-346 logged OPEN through the door into F101, Needs a ruling YES; +1: CL-344, prod-49's door row at vault 87a0d6d, not yet folded by its owner; CL-345 logged and folded in the same act, net 0) MEASURED with tools/ratchet_pin.py at vault 1970c9b (the commit carrying this fold's rows) on repo 26b2775 plus exactly the "332" and "345" dispositions: left CL-332, arrived CL-344 and CL-346   # struck 2026-10-20 by the F83 fold below
 #: ~~UNFOLDED_CL_VAULT = "1970c9b08818c7a5d08479d4e08c02470483af3a"~~   # struck 2026-10-20 by the F83 fold below
-UNFOLDED_CL_BASELINE = 37   # 2026-10-20 by the F83 fold (prod-e0; -1: CL-283 folded onto G25 CP-TIER-LADDER; +1: CL-347, prod-49's door row at vault 06b1674, not yet folded at HEAD; net 0) MEASURED with tools/ratchet_pin.py at vault 1bdb7fb (the commit carrying this fold's row) in a throwaway worktree of repo HEAD 9e88469 plus exactly the "283" disposition: left CL-283, arrived CL-347
-UNFOLDED_CL_VAULT = "1bdb7fb7f3471196b8cb12b41fcdb5f2f8be124b"
+#: ~~UNFOLDED_CL_BASELINE = 37~~   # 2026-10-20 by the F83 fold (prod-e0; -1: CL-283 folded onto G25 CP-TIER-LADDER; +1: CL-347, prod-49's door row at vault 06b1674, not yet folded at HEA - struck 2026-10-20 by the F98 fold below
+#: ~~UNFOLDED_CL_VAULT = "1bdb7fb7f3471196b8cb12b41fcdb5f2f8be124b"~~   # its pin, struck 2026-10-20 by the F98 fold below
+UNFOLDED_CL_BASELINE = 39   # 2026-10-20 by the F98 fold (prod-8a, addendum 832; -1: CL-336 folded FOLDED_DONE; +1: CL-351 logged OPEN through the door into F98; +2: CL-350 and CL-354, peers' door rows not yet folded at HEAD) MEASURED with tools/ratchet_pin.py at vault 71f12b7 in a throwaway worktree of repo HEAD a2de8e6 plus exactly the "336" disposition: left CL-336, arrived CL-350, CL-351, CL-354
+UNFOLDED_CL_VAULT = "71f12b72b5059e2a63d488878082c29e4fb8248a"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1623,6 +1625,7 @@ FOLDED_CL_IDS = frozenset({
     "332",    # G10 CP-PAPER-SIG - the remedy dropped: T2 restates the fx minimum at the deployed size, paper carrying it too counts it twice (F95, prod-07, 2026-10-20)
     "345",    # G10 CP-PAPER-SIG - the class figure's full spread a side, logged and folded in one act (F95, prod-07, 2026-10-20)
     "283",    # G25 CP-TIER-LADDER - the fee-ladder test derives its past-the-window date from the newest measured row, never a fixed date (F83, FIXED 9e88469)
+    "336",    # FOLDED_DONE - every in-place store write under the standing loops is written whole through durable_replace, pinned by the census (F98, addendum 832)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

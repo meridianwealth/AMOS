@@ -235,12 +235,12 @@ def run(repo, *, on: str, previous_on: Optional[str], ledger_path,
     lessons = _jsonl(repo / "data" / "forward" / "lessons.jsonl")
     registry = _jsonl(repo / "data" / "tester" / "registry.jsonl")
     decayed = decayed_instruments(lessons, registry)
-    (out_dir / "decay_flags.json").write_text(json.dumps(
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(out_dir / "decay_flags.json", json.dumps(
         {"on": on, "flags": decayed,
          "basis": "R-CL-26: open lessons on the router's decay route, "
                   "joined to the instrument through the tester registry; "
-                  "cleared when the lesson resolves"}, indent=1, sort_keys=True),
-        encoding="utf-8")
+                  "cleared when the lesson resolves"}, indent=1, sort_keys=True), encoding="utf-8")
     rep["decay_flags"] = len(decayed)
     cut_path = out_dir / "bucket_cut_v1.json"
     try:
@@ -248,8 +248,8 @@ def run(repo, *, on: str, previous_on: Optional[str], ledger_path,
         cut = ba.load(cut_path)
         odds = refold_odds(records, cut, decayed)
         odds["refolded_on"] = on
-        (out_dir / "bucket_odds_v1.json").write_text(
-            json.dumps(odds, indent=1, sort_keys=True), encoding="utf-8")
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(out_dir / "bucket_odds_v1.json", json.dumps(odds, indent=1, sort_keys=True), encoding="utf-8")
         rep["odds"] = {"cells": odds["cell_count"],
                        "decay_zeroed": odds["decay_zeroed"]}
     except Exception as exc:
@@ -295,9 +295,9 @@ def run(repo, *, on: str, previous_on: Optional[str], ledger_path,
                     if slice_path.exists() else None)
     weights, w_rep = step_weights(weights, classes=stamp_classes(table_rows),
                                   slice_report=slice_report)
-    wpath.write_text(json.dumps({"stepped_on": on, "weights": weights,
-                                 "report": w_rep}, indent=1, sort_keys=True),
-                     encoding="utf-8")
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(wpath, json.dumps({"stepped_on": on, "weights": weights,
+                                 "report": w_rep}, indent=1, sort_keys=True), encoding="utf-8")
     rep["stamp_weights"] = w_rep
 
     # ---- boundary: the cut recomputed with the decayed set (P-R33)

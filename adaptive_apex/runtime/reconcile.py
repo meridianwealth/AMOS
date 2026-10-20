@@ -189,8 +189,8 @@ def reconcile(
     )
 
     os.makedirs(cfg.artifacts_dir, exist_ok=True)
-    with open(os.path.join(cfg.artifacts_dir,"reconciliation.json"),"w") as f:
-        json.dump({
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(os.path.join(cfg.artifacts_dir,"reconciliation.json"), json.dumps({
             "ts": out.ts,
             "ok_to_trade": out.ok_to_trade,
             "stale": out.stale,
@@ -199,6 +199,6 @@ def reconcile(
             "expected_hash": out.expected_hash,
             "drift_items": [asdict(x) for x in out.drift_items],
             "actions_taken": out.actions_taken
-        }, f, indent=2)
+        }, indent=2))
 
     return out

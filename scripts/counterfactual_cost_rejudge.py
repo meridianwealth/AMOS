@@ -436,7 +436,8 @@ def _rejudge_in(out_dir, cost_rt_bps, tag, limit, run_on, workers, sample_seed) 
     rows_text = (out_dir / "rows.jsonl").read_text(encoding="utf-8")
     summary["scratch"] = scratch_commitment(out_dir, f"counterfactual/{tag}", rows_text)
     text = json.dumps(summary, indent=1)
-    (out_dir / "summary.json").write_text(text, encoding="utf-8")
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(out_dir / "summary.json", text, encoding="utf-8")
     # The rows and the summary are ONE record: published together, or left
     # whole to an earlier run's record with this run in scratch. Never one
     # run's rows beside another's summary, never rows without the summary

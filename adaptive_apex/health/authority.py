@@ -164,9 +164,8 @@ class AuthorityLadder:
 
     def persist(self) -> None:
         os.makedirs(self.root, exist_ok=True)
-        with open(self.path, "w", encoding="utf-8") as fh:
-            json.dump({k: vars(v) for k, v in self.suites.items()}, fh,
-                      sort_keys=True, indent=1)
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(self.path, json.dumps({k: vars(v) for k, v in self.suites.items()}, sort_keys=True, indent=1), encoding="utf-8")
 
     # ---- H31 storm mode --------------------------------------------------
 

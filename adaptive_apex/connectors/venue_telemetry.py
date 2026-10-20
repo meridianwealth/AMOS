@@ -342,5 +342,6 @@ def hold_unattributed(path, fills: Sequence[VenueFill], *,
                            "arrives with the deployment spec; a guessed "
                            "attribution would be manufactured evidence"),
             }, ensure_ascii=False) + "\n")
+            fh.flush()  # F98 / CL-336: one write call per record
             written += 1
     return written

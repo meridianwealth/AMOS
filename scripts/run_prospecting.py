@@ -102,7 +102,8 @@ def measure_table_k(pool_path, state_path, on: str) -> int:
                      "clamp [20,120] (tablesim rev 2)")
     except OSError:
         pass
-    state_path.write_text(_json.dumps(
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(state_path, _json.dumps(
         {"week": week, "k": k, "ruled_on": on, "basis": basis},
         indent=1), encoding="utf-8")
     return k
@@ -449,14 +450,14 @@ def main() -> int:
         _entries = FabricLedger.read_all(OUT / "fabric_ledger.jsonl")
         _rates, _rates_basis = gate_feedback(_entries)
         _lat, _lat_basis = pipeline_latency(_entries)
-        (OUT / "gate_feedback.json").write_text(json.dumps({
+        from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _dr.write_text(OUT / "gate_feedback.json", json.dumps({
             "on": on, "ready_rate_by_patch": dict(_rates),
             "basis": _rates_basis,
             "use": ("P6 / data_gate_feedback: recorded; the index term is "
                     "a ruled-formula change, not taken here"),
             "pipeline_latency": {k: dict(v) for k, v in _lat.items()},
-            "latency_basis": _lat_basis}, indent=1, sort_keys=True),
-            encoding="utf-8")
+            "latency_basis": _lat_basis}, indent=1, sort_keys=True), encoding="utf-8")
         learning["gate_feedback"] = {"patches": len(_rates)}
     except Exception as exc:
         learning["gate_feedback_error"] = f"{type(exc).__name__}: {exc}"[:200]

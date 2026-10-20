@@ -376,8 +376,8 @@ def write_matrix(inventory: Sequence[Capability],
     two axes of H35/H46), derived per row at write time."""
     os.makedirs(root, exist_ok=True)
     path = os.path.join(root, MATRIX_BASENAME)
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump({"statuses": LIFECYCLE_STATUSES,
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(path, json.dumps({"statuses": LIFECYCLE_STATUSES,
                    "unheld_statuses_note": UNHELD_STATUSES_NOTE,
                    "existence_axis_note": (
                        "truth_level per H46 (v9): derived from inventory "
@@ -385,8 +385,7 @@ def write_matrix(inventory: Sequence[Capability],
                        "need run/outcome evidence the inventory does not "
                        "hold"),
                    "rows": [{**asdict(c), "truth_level": truth_level_of(c)}
-                            for c in inventory]},
-                  fh, sort_keys=True, indent=1)
+                            for c in inventory]}, sort_keys=True, indent=1), encoding="utf-8")
     return path
 
 

@@ -774,6 +774,12 @@ def _write_calls(source: str):
         return isinstance(mode, str) and ("w" in mode or "+" in mode)
 
     rank = {"elsewhere": 0, "maybe": 1, "argv": 2}
+    # F98 / CL-336 (2026-10-20): `durable_replace.write_text(dest, ...)` names
+    # its DESTINATION first; the receiver is the module, not a path. Read as a
+    # `Path.write_text` it resolved to "maybe" (an imported name) and counted
+    # every migrated store write as a new record writer.
+    durable = {a.asname or a.name for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)
+               for a in n.names if a.name == "durable_replace"}
     out = {}
     for c in ast.walk(tree):
         if not isinstance(c, ast.Call):
@@ -783,7 +789,10 @@ def _write_calls(source: str):
             if replacing(mode_of(c, 1)):
                 path = c.args[0]
         elif isinstance(f, ast.Attribute):
-            if f.attr in ("write_text", "write_bytes"):
+            if f.attr in ("write_text", "write_bytes", "write_json") and \
+                    isinstance(f.value, ast.Name) and f.value.id in durable:
+                path = c.args[0] if c.args else None
+            elif f.attr in ("write_text", "write_bytes"):
                 path = f.value
             elif f.attr == "open" and replacing(mode_of(c, 0)):
                 path = f.value

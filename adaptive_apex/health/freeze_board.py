@@ -98,8 +98,8 @@ def build_board(run_on: str, effective: Dict[str, dict]) -> dict:
 def write_board(board: dict, health_root: str = HEALTH_DATA_DIR) -> str:
     os.makedirs(health_root, exist_ok=True)
     path = os.path.join(health_root, BOARD_BASENAME)
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(board, fh, indent=1, sort_keys=True)
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(path, json.dumps(board, indent=1, sort_keys=True), encoding="utf-8")
     with open(os.path.join(health_root, HISTORY_BASENAME), "a", encoding="utf-8") as fh:
         fh.write(json.dumps(board, sort_keys=True) + "\n")
     return path

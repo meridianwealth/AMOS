@@ -3326,6 +3326,7 @@ def render_l(root: str = REPO, now: Optional[float] = None) -> bool:
                     for v in violations:
                         fh.write(json.dumps(
                             {"on": obj.get("asOf"), "identity": v}) + "\n")
+                        fh.flush()  # F98 / CL-336: one write call per record
             except OSError:
                 pass
             return False                # the emit is BLOCKED, not repaired

@@ -674,6 +674,7 @@ def run_cycle(repo, *, on: str,
         with events_path.open("a", encoding="utf-8") as fh:
             for e in new_events:
                 fh.write(json.dumps(e, ensure_ascii=False) + "\n")
+                fh.flush()  # F98 / CL-336: one write call per record
     out["events_written"] = [e["event_id"] for e in new_events]
     # CL-162: decay is learned from CONFIRMED decay. A T-R14 retirement files
     # the router's decay lesson (`prospecting.boundary_learning` counts it);

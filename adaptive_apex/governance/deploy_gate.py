@@ -227,8 +227,8 @@ def save_launch_patch(root: str, loop: str, fingerprint: str,
                 body += f"\n### UNTRACKED {f} (unreadable)\n".encode()
     except Exception as exc:
         body = f"### patch not taken: {type(exc).__name__}: {exc}\n".encode()
-    with open(out, "wb") as fh:
-        fh.write(body)
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_bytes(out, body)
     return rel.replace("\\", "/")
 
 

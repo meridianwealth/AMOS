@@ -998,6 +998,11 @@ CL_DISPOSITION: dict = {
     # pages (R-F97-1), and the tester's in-place JSON rewrites are kill-safe
     # (R-F97-3, addendum 816). No register row: the retirement IS the fix.
     "334": FOLDED_DONE,
+    # F98 / CL-336 (addendum 832): every in-place store write under the twelve
+    # standing loops is written whole through durable_replace, and the census
+    # (governance/store_write_census.py) pins it. No register row: the census
+    # and the moved writers ARE the fix.
+    "336": FOLDED_DONE,
     # F74 — R-F74-3, RULED by Hussain (addendum 809): the availability reader
     # reads both writers' spellings, a plan refusal reads ENTITLEMENT, G01
     # re-affirmed on the 30-transient floor with a first-429 tripwire.

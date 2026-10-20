@@ -209,6 +209,7 @@ def append_rows(rows: Sequence[dict], root: str = HEALTH_DATA_DIR) -> str:
         for r in rows:
             r = stamp_row(dict(r))  # CL-244, addendum 717 ruling 1: every record row carries the release id
             fh.write(json.dumps(r, sort_keys=True, ensure_ascii=False, default=str) + "\n")
+            fh.flush()  # F98 / CL-336: one write call per record
     return path
 
 
