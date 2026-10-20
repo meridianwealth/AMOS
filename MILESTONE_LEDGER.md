@@ -88236,6 +88236,30 @@ LEFTOVERS:
 RULINGS: none asked; one self-resolved, PROVISIONAL, IN FORCE AWAITING PRESENTATION: R-CL244-11 (the harness `adaptive_apex/governance/gate_report.py` is excluded as a trigger, from its measured fan-out of 82 gates; a NO_SIGNAL gate is named and neither passes nor fails; date flags take the build's date; plant-seen words in an unplanted run are not read as RED). R-CL244-7 now stands as built in full, re-presented through amos-assistant. Adopting any release needs Hussain's word; `--interim` is his by name only.
 FILES: `adaptive_apex/governance/release_gates.py` (new); `tools/release.py`; `scripts/weekly_probe.py`; `adaptive_apex/governance/gate_report.py` (one NON_RECORD_SITES entry); `tests/test_release_gates.py` (new); `tests/test_weekly_probe.py`; `research/R-CL244-release-gates-and-probe-cadence.md` (new); vault `05-build/open-items.md` (CL-353, vault 6a0975d). Code commit 0f2d6e1.
 
+*Dated note 2026-10-20 (adaptive-apex-oneclick-prod-c5), under addendum 835 — the clause's first real run, and its finding (R3).* Release r20261020-0f2d6e1 was built from 0f2d6e1 with the full gate. The replay read RUN, changed NONE, 15 unchanged, 0 unmeasured. The suite gate read FAIL on 9 new failures, all environmental: CL-341's floor, the F91 git reader without `.git`, peers' uncommitted vault rows CL-348 and CL-349, and a live pending-data gap. The simulation-gate clause read FAIL:
+
+| Reading | Gates |
+|---|---|
+| selected (for 91 changed modules) | 186 |
+| GREEN | 122 |
+| RED | 40 |
+| TIMEOUT at 900 s | 8 |
+| NO_SIGNAL | 15 |
+| NEEDS_ARGS | 1 |
+
+24 changed modules are reached by no gate. The run took 17,909 gate-seconds. Of the 48 failures:
+- about ten need git history, which an export has no `.git` for, by design;
+- three need the EODHD key, which the estate copy excludes;
+- two were this build's own defect: the flag check matched "--run-on" in a CHILD's argv. Fixed in 190cd30, as `_declared_flags` in `adaptive_apex/governance/release_gates.py`, with a plant that fails on the old check;
+- eighteen read RED in their own words.
+
+**The finding.** Read literally, ruling 1's clause cannot pass on a real release here, so it would turn every adopt into an `--interim` adopt. The gap the build closed is real: the gate ran and named each gate. But the reading is unfinished. Without the same gates run on the BASE release, a regression cannot be told from a standing red. Proposed to Hussain through amos-assistant as R-CL244-12, PROVISIONAL and NOT built: run each selected gate on the base release too, and FAIL only on GREEN at base and RED at the candidate. It mirrors the suite gate's new-failure rule, and it doubles the gate time. It is not built because it changes how ruling 1's words are read.
+
+The release is NOT adopted. The adopt is his: (a) `--interim` now, which carries CL-353's guard so the arm file can follow, recommended; or (b) wait for R-CL244-12.
+
+RULINGS: R-CL244-12 PROVISIONAL, NOT built, presented through amos-assistant; the adopt of r20261020-0f2d6e1 asked of Hussain (HALT class, `--interim` by name).
+FILES: `adaptive_apex/governance/release_gates.py`; `tests/test_release_gates.py` (190cd30).
+
 ## Addendum 836 — F91 `SESSION-ACCOUNTABILITY` third hand: CL-344 FIXED (the verifier selects the tests a cluster imports as `from <package> import <module>`), CL-347 FIXED (an undated addendum heading is dated, never read as current), CL-350 BUILT (R-F91-2 as redesigned, R5: the nightly asks whose commit it is), CL-355 and CL-356 FIXED (a re-verify of a closed assignment reports instead of crashing; a released claim waiting on a ruling is not half-finished), all folded onto L72; every F91 provisional now RULED (session adaptive-apex-oneclick-prod-49; 2026-10-20)
 
 **The third hand.** After F91's second close (addendum 820, verifier PASS on all six checks), this session's break tests of the inherited provisionals found two defects in F91's own verifier. It logged both through the door into F91, on amos-assistant's hand (F91 #3, assign_to prod-49). Hussain then ratified R-F91-2 as redesigned (R5, addendum 829), and its build became the third row of the hand. Every F91 provisional is now RULED:
