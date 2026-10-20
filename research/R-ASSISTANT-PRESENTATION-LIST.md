@@ -343,3 +343,5 @@ Received 2026-10-20: prod-49 F91-SESSION-ACCOUNTABILITY HAND-OFF (CL-335 built t
 *2026-10-20 (amos-assistant):* R-F91-3 RATIFIED by Hussain, "f91 3 accepted as built" (addendum 827). R-F91-2 redesigned (R5) queued; R-F91-6 next.
 
 *2026-10-20 (amos-assistant):* R-F91-6 RATIFIED by Hussain, "yes" (addendum 828). Ledger commit of 825 to 828 and the 821 tag fix wait on prod-07 landing addendum 824 evidence.
+
+*2026-10-20 (amos-assistant):* R-F91-2 RATIFIED by Hussain as redesigned R5, "yes" (addendum 829). IBKR persistence PASS (13 of 13 over 60 min); AutoFX off on the account; sent to prod-e0 for the CL-330 proposal.
