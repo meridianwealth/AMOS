@@ -147,8 +147,8 @@ def checks(seed: int) -> dict:
         rets = [rng4.gauss(0.0004, 0.01) * (rng4.random() < 0.7) for _ in range(n)]
         new = ES.evidence_sizing(rets).as_record()
         was = old.evidence_sizing(rets).as_record()
-        new_core = {k: v for k, v in new.items() if not k.startswith("fixed_fee_")}
-        same += (new_core == was and new["fixed_fee_total"] == 0.0 and new["fixed_fee_steps"] == 0)
+        new_core = {k: v for k, v in new.items() if not k.startswith("netted_")}
+        same += (new_core == was and new["netted_total"] == 0.0 and new["netted_steps"] == 0)
     res["S4"] = same == N_WORLDS
     res["S4_detail"] = {"worlds": N_WORLDS, "identical": same}
     # S5: the builder on planted bars and fills

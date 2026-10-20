@@ -45,7 +45,7 @@ def test_plant_an_edge_positive_before_the_fee_and_negative_after_is_sized_zero(
     assert gross.status == ES.SIZED and gross.sized_fraction > 0
     net = ES.evidence_sizing(rets, fixed_fees=_fee(rets, fills, 2 * sum(rets) / len(fills)))
     assert net.mean < 0 and net.status == ES.NON_POSITIVE and net.sized_fraction == 0.0
-    assert net.fixed_fee_steps == len(fills) and net.fixed_fee_total > 0
+    assert net.netted_steps == len(fills) and net.netted_total > 0
     assert "NET of the deployed size's fixed fee" in net.basis
 
 
@@ -75,9 +75,9 @@ def test_no_series_is_the_pre_build_sizer_field_for_field():
     for n in (0, 1, 2, 29, 30, 31, 120):
         rets = [rng.gauss(0.0005, 0.01) * (rng.random() < 0.6) for _ in range(n)]
         new = ES.evidence_sizing(rets).as_record()
-        assert {k: v for k, v in new.items() if not k.startswith("fixed_fee_")} == \
+        assert {k: v for k, v in new.items() if not k.startswith("netted_")} == \
             old.evidence_sizing(rets).as_record()
-        assert new["fixed_fee_total"] == 0.0 and new["fixed_fee_basis"] == "no fixed-fee series supplied"
+        assert new["netted_total"] == 0.0 and new["netted_basis"] == "no fixed-fee series supplied"
 
 
 @pytest.mark.parametrize("fees", [[0.0], [0.0, -1e-4], [0.0, float("nan")]])

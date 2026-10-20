@@ -142,12 +142,12 @@ class EvidenceSizing:
     #: F101 / CL-346 (RULED by Hussain, addendum 837, "yees"): the deployed
     #: size's per-fill FIXED fee netted from the returns before any statistic,
     #: so the sizer reads the cost T2's restatement charges each paper fill.
-    #: `fixed_fee_total` is the sum netted (a fraction of equity), and
-    #: `fixed_fee_steps` the steps it landed on. With no series both are 0
+    #: `netted_total` is the sum netted (a fraction of equity), and
+    #: `netted_steps` the steps it landed on. With no series both are 0
     #: and the basis says none was supplied, never that the fee is nil.
-    fixed_fee_total: float = 0.0
-    fixed_fee_steps: int = 0
-    fixed_fee_basis: str = "no fixed-fee series supplied"
+    netted_total: float = 0.0
+    netted_steps: int = 0
+    netted_basis: str = "no fixed-fee series supplied"
 
     def as_record(self) -> dict:
         return asdict(self)
@@ -269,8 +269,8 @@ def evidence_sizing(returns: Sequence[float], *,
         note = (f"NET of the deployed size's fixed fee: {total * 1e4:.4f} bps "
                 f"netted over {steps} fill step(s) before sizing (F101 / "
                 "CL-346, RULED addendum 837)")
-        out = replace(out, fixed_fee_total=total, fixed_fee_steps=steps,
-                      fixed_fee_basis=note, basis=note + "; " + out.basis)
+        out = replace(out, netted_total=total, netted_steps=steps,
+                      netted_basis=note, basis=note + "; " + out.basis)
     if exposure_now is None:
         return out
     from adaptive_apex.testing.forward_exposure import (
