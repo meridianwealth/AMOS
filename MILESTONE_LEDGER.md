@@ -88149,3 +88149,46 @@ FILES: MILESTONE_LEDGER.md (this addendum); `adaptive_apex/governance/store_writ
 - **The cache pin.** `tests/test_cache_pair_write.py` one-write-pair pin now reads the pair as one routed `write_texts` call in `_publish`. That is the same invariant read in its new shape, edited by function identity. The file's test count is unchanged.
 - **The gate record.** It was written by the gate before its kill trial moved, unchanged, into `adaptive_apex/runtime/kill_trial.py`. The move was a pure cut of the same text, so the record stands for the committed gate.
 - **Register.** CL-336's Status is struck to FIXED, and CL-351's row was added, at vault 71f12b7. The ratchet is MEASURED with `tools/ratchet_pin.py` at that vault commit, in a throwaway worktree of repo a2de8e6 plus exactly the "336" disposition: 39 unfolded. CL-336 left. CL-350, CL-351 and CL-354 arrived; CL-350 and CL-354 are peers' door rows, not folded at HEAD.
+
+## Addendum 834 — F90 `METAL-CLASS-BY-SUFFIX` DONE: CL-301 and CL-352 folded (FOLDED_DONE, no register row; session prod-7a, recorded to it by amos-assistant 2026-10-20; CL-301 RULED by Hussain, addendum 831) — **a spot metal now pays its own registered cost schedule in paper and one without a schedule stays blocked with a message that is true; and at IBKR a spot metal is never searched as a stock: it resolves only to its CMDTY contract from a registered conid checked against the contract's own definition, and every search-resolved row must prove it is the contract asked for** (2026-10-20)
+
+**Found** during Hussain's read-only IBKR test (the gateway logged in at his terminal, every call a read). The quote sampler resolved `XAUUSD.FOREX` by *"secdef search STK (OTC)"* to conid 58430358, an unrelated OTC stock, and took 30 snapshots with no quote. Logged through the door as CL-352 into F90, beside CL-301's open part.
+
+**Route (R4).**
+- **CL-352.** `scripts/ibkr_cost_preview.py` mapped `"commodity": "STK"` on the premise *"our .COMM names are ETCs"*, false since CL-301 classed the four spot metals `commodity` (the ETCs are classed `equity`). `resolve_conid` also took `rows[0]` for everything but an FX cross.
+- **CL-301.** `adaptive_apex/testing/asset_access.py` priced paper by class only, with no `commodity` entry, so gold blocked though it holds a registered schedule, while the block message promised an unblock (*"measure and register the schedule"*) that could not work.
+- Both are clause (a): two owners disagree.
+
+**Research, solved before presenting.**
+- IBKR's own OpenAPI spec (IB REST API 2.41.0) gives `secdef/search` a secType filter of `STK`, `IND` and `BOND` only. Its rows carry `symbol` and `sections[].secType`, and `/iserver/contract/{conid}/info` returns `instrument_type` and `symbol`. No documented route searches a CMDTY contract.
+- R-F90-1 (paper cost) was sent with its options, recommendation and break-test, and RULED by Hussain, *"yes"* (addendum 831).
+
+**Built.**
+1. **CL-352** (0265d3b):
+   - `SEC_TYPE_BY_CLASS["commodity"] = "CMDTY"`, with the old premise struck in place.
+   - `SEARCHABLE_SEC_TYPES = ("STK", "CASH")`. A secType outside it is never searched and resolves only from `ibkr.symbol_to_conid`, checked by `_verify_registered_conid` against the contract's own `instrument_type` and `symbol`.
+   - Every search-resolved row must carry its own symbol and secType, or is refused by name with the near matches listed.
+   - Two test fixtures gained the documented `symbol` and `sections`; their assertions are unchanged.
+2. **CL-301** (8ea08f3): `commodity_side_cost` reads the metal's own schedule through T2's cost dial and charges the larger of its buy and sell rates per side.
+   - `resolve_access` asks it only for class `commodity`.
+   - The equity, crypto and fx class costs are untouched, and no class figure stands in for a metal.
+   - An unscheduled metal still blocks, its message keeping the registry's words (*"cost schedule absent"*, *"no-default"*) and naming the true unblock.
+
+**Measured** (`evidence@646e527193ca`; `data/health/ibkr_quote_spreads.jsonl` for the wrong-contract read; `data/tester/registry.jsonl`, 0 paper strategies on a metal). Gold steps in paper; silver, platinum and palladium stay blocked; no live paper position moves.
+
+**Break test.**
+- `tests/test_f90_metal_contract.py` (7; six RED on HEAD; the ETC twin green on both sides) and `tests/test_f90_metal_paper_cost.py` (5; three RED on HEAD; two twins green on both).
+- The 7 test files touching the resolver: 132 passed.
+- The 8 reading `asset_access`: identical failures with and without the change.
+- Research: `research/R-F90-metal-contract.md` (§0 pre-registration; route; graded sources both ways; §5 CL-301).
+
+**The ratchet, measured and pinned** (CL-335's route). The vault rows were committed first (434cde7). `tools/ratchet_pin.py measure --commit 434cde7`, run from a worktree carrying these dispositions, reads 39: CL-301 left, CL-355 (a peer's door row) arrived, and CL-352 was logged and folded in the same act, net 0. `UNFOLDED_CL_BASELINE` stays 39 and `UNFOLDED_CL_VAULT` moves to 434cde7, the old lines struck.
+
+**LEFTOVERS:**
+- the four spot metals' IBKR conids are not registered: that needs an authenticated read, and until then a metal preview or quote sample refuses by name, never pricing a wrong contract — `LIMIT — a live read waits for Hussain's word (no live call was made after his test ended)`
+- silver, platinum and palladium cannot step in paper until each has a registered cost schedule, as gold has — `LIMIT — CL-301's ruling (addendum 831): a metal without a schedule stays blocked`
+
+SUITE: the dated note under this addendum, with the addendum appended.
+
+RULINGS: R-F90-1 RULED by Hussain, *"yes"* (CL-301, addendum 831), built here; none self-resolved; none raised.
+FILES: `scripts/ibkr_cost_preview.py`, `tests/test_ibkr_cost_measurement.py`, `tests/test_ibkr_conid_resolution.py`, `tests/test_f90_metal_contract.py`, `research/R-F90-metal-contract.md` (0265d3b); `adaptive_apex/testing/asset_access.py`, `tests/test_f90_metal_paper_cost.py` (8ea08f3); `research/R-F90-metal-contract.md` §5, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `MILESTONE_LEDGER.md` (this commit); vault `05-build/open-items.md` (434cde7: CL-352's row, CL-301 and CL-352 Status cells).

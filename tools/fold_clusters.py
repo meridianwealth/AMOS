@@ -115,7 +115,7 @@ CLUSTERS = (
     Cluster(
         key="F90-METAL-CLASS-BY-SUFFIX",
         mechanism="`testing/asset_access.py` `class_from_suffix` — the vendor spelling `.FOREX` is read as the asset class, so the universe's spot metals are priced and screened as currencies wherever no schedule overrides the parse",
-        rows=("301",),
+        rows=("301", "352"),
         files=("adaptive_apex/testing/asset_access.py", "config/instrument_universe.yaml"),
         tier=3,
         note="found by F12 registering XAUUSD.FOREX with asset_class commodity; the other three metals are the open part",

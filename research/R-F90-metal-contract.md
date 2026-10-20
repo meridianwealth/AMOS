@@ -81,3 +81,41 @@ the conid and verifies it.
   read, which waits for Hussain's word; until then a metal preview or sample
   refuses by name.
 - It does not fix the what-if sizing of pence-quoted names (G38).
+
+## §5 CL-301 — what paper charges a spot metal (RULED, addendum 831)
+
+Ruling R-F90-1 was sent solved on 2026-10-20 and RULED by Hussain the same
+day, verbatim *"yes"*, to option A: a spot metal pays its own registered
+schedule in paper, and a metal without one stays blocked.
+
+**The defect, measured.** `adaptive_apex/testing/asset_access.py` priced
+paper by CLASS only (`SIDE_COST_BY_CLASS`: equity, crypto, fx), with no
+`commodity` entry. Every metal blocked, gold included, though the registry
+holds XAUUSD.FOREX ibkr v1 (commission 1.5 bps, spread 6.48 bps, a one-sided
+upper bound). The block message promised "unblock: measure and register the
+schedule", a route no metal could take, because the lookup never read the
+schedule. Clause (a). 0 paper strategies hold a metal
+(`data/tester/registry.jsonl`, 2026-10-20), so no live position moves.
+
+**Built.**
+- `commodity_side_cost` reads the instrument's own schedule through T2's own
+  oracle (`testing/cost_dial.resolve_cost_dial`), so paper and T2 price a
+  metal from ONE resolution.
+- It charges the LARGER of the schedule's buy and sell rates per side, the
+  conservative choice.
+- `resolve_access` asks it only for class `commodity`. The equity, crypto
+  and fx class costs are untouched, and no class figure stands in for a metal
+  (option B, rejected).
+- An unscheduled metal still blocks. The message keeps the registry's words
+  ("cost schedule absent", "no-default"), which
+  `tests/test_tester_asset_access.py` pins unchanged, and now names the true
+  unblock.
+
+**Plants.** `tests/test_f90_metal_paper_cost.py`: 5 tests. Three are RED on
+HEAD (gold blocked; the message false; no side-cost reader). The two twins
+(class costs unchanged; equity still priced by class) are green on both
+sides. The 8 test files that read `asset_access` show identical failures with
+and without the change.
+
+**Known gap: none.** Silver, platinum and palladium price only once each is
+registered, exactly as gold was; until then they refuse rather than guess.

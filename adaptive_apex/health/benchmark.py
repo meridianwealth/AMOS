@@ -922,6 +922,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a reader that does not share delete defeats the writer's rename, and the
     # pair's digest is written but never checked
     "CL-351": "K05",
+    # two owners disagree: the class authority now says commodity for spot
+    # metals, the secType map assumes every commodity is an ETC stock
+    "CL-352": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -1831,6 +1831,12 @@ CL_DISPOSITION: dict = {
     # the same row; both over-charge and both are G10's to replace
     "332": "CP-PAPER-SIG",
     "345": "CP-PAPER-SIG",
+    # F90 METAL-CLASS-BY-SUFFIX (2026-10-20, prod-7a, addendum 834): CL-301 - paper
+    # charges a spot metal its own registered schedule (R-F90-1, RULED addendum
+    # 831); CL-352 - a spot metal resolves to its CMDTY contract and is never
+    # searched as a stock; both FOLDED_DONE, no register row
+    "301": FOLDED_DONE,
+    "352": FOLDED_DONE,
 }
 
 
