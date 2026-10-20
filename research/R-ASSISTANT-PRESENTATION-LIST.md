@@ -313,3 +313,7 @@ Received 2026-10-19: prod-18 F91-SESSION-ACCOUNTABILITY HAND-OFF (e33040a R-F91-
 *2026-10-19 (amos-assistant):* R-F14-1 RATIFIED by Hussain, "yes" (addendum 818). FX series choice (own candle or vendor daily) remains his.
 
 *2026-10-19 (amos-assistant):* end-of-day handover written: research/HANDOVER-amos-assistant-2026-10-19.md (named HANDOVER- so the R-24 count is not touched).
+
+*2026-10-20 (amos-assistant):* F91 re-recorded prod-18 -> prod-49 on Hussain direct hand in prod-49 session. R-CL335-1 presented to him in plain terms and awaiting his answer; prod-49 to re-run the break-test independently meanwhile.
+
+*2026-10-20 (amos-assistant):* R-CL335-1 (CL-335) RATIFIED by Hussain, "adopt e." and "recommendation ratified" (addendum 819); build is prod-49 under F91.
