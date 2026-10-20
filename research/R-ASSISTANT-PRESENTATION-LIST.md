@@ -335,3 +335,11 @@ Received 2026-10-20: prod-49 F91-SESSION-ACCOUNTABILITY HAND-OFF (CL-335 built t
 *2026-10-20 (amos-assistant):* R-F91-8 (CL-343) RATIFIED by Hussain, "yes" (addendum 822). Next: R-F91-5, R-F86-8, R-F74-5, R-F74-4b.
 
 *2026-10-20 (amos-assistant):* R-F91-5 RATIFIED by Hussain, "yes" (addendum 823). F91 CLOSED by prod-49 (2e89c1a). Solved and queued: R-F91-1, R-F91-2, R-F91-4, R-F86-8, R-F74-5, R-F74-4b, CL-330/R-CL282-2 (awaiting the AutoFX read).
+
+*2026-10-20 (amos-assistant):* R-F91-1 RATIFIED by Hussain, "yes" (addendum 825). Ledger commit of 825 and the 821 tag fix waits on prod-07 landing addendum 824 evidence. Queue: R-F91-2, 3, 4, 6, R-F86-8, R-F74-5, R-F74-4b, CL-330/R-CL282-2, CL-342.
+
+*2026-10-20 (amos-assistant):* R-F91-4 RATIFIED by Hussain, "yes" (addendum 826). R-F91-2 held for a better design (two-tier or subject-first rule).
+
+*2026-10-20 (amos-assistant):* R-F91-3 RATIFIED by Hussain, "f91 3 accepted as built" (addendum 827). R-F91-2 redesigned (R5) queued; R-F91-6 next.
+
+*2026-10-20 (amos-assistant):* R-F91-6 RATIFIED by Hussain, "yes" (addendum 828). Ledger commit of 825 to 828 and the 821 tag fix wait on prod-07 landing addendum 824 evidence.
