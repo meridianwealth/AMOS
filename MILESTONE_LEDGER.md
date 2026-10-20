@@ -87883,3 +87883,16 @@ LEFTOVERS: a chain of withdrawals is not followed — LIMIT.
 
 RULINGS: R-F91-8 RATIFIED by Hussain, *"yes"* (CL-343); none self-resolved. Open on his queue: R-F91-5, R-F86-8, R-F74-5 and R-F74-4b, CL-342 (being researched), R-CL282-2 and CL-330 (cash account now read, solved proposal due from prod-e0), the FX single-series decision, the elevated task re-point, the recurrence marker, CL-308, R-F12-1..3, the close-only hand, R-F91-1/2/3/4/6.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 823 — R-F91-5 (F91) RATIFIED by Hussain: the accountability ledgers are accepted as already backed up and watched by the live-stores protection of 2026-10-12 (F58 / CL-167), with the residual window of hours accepted (session amos-assistant presenting prod-49's solved provisional; 2026-10-20)
+
+**What was presented.** R-F91-5, prod-18's provisional ("the ledger is git-ignored coordination state like claims, no snapshot yet; gap: its loss"), passed with F91 to prod-49 and SOLVED by it on reading the code: it is not unprotected, the note was out of date. The three accountability ledgers (`assignments.jsonl`, `handoffs.jsonl`, `claims.jsonl`) are E-class stores (`live_stores.classify`). Recovery: the evidence branch snapshots them at every addendum and weekly; `assignments.jsonl` has nine captures from 2026-10-17, the newest holding 85 rows against 103 live. Detection: the nightly's append-only monitor watches every such file from a baseline outside the tree; truncation, an in-place edit and deletion each read RED. Pinned so it cannot silently regress: Q14 to Q14c in `tests/test_f91_session_accountability.py` (2e89c1a), green on HEAD too, as regression pins: the three ledgers are snapshot class, a truncated ledger reads RED while its appended twin reads GREEN, a deleted ledger reads RED and not SKIPPED; the stale docstring sentence is struck and corrected. Options (a) accept as solved; (b) also snapshot on every hand and close, narrowing the residual window to zero for accountability events (untested, would be break-tested before building). Recommendation (a): snapshots already run at every addendum so the window is hours and any loss is caught the same night. Known gap, stated: rows written since the newest snapshot are DETECTED if lost but not recoverable. No new rule is made.
+
+**His ruling, verbatim:** *"yes"* (to *"Accept R-F91-5 as solved, yes or no?"*).
+
+**Reading.** R-F91-5 RATIFIED, option (a): accepted as solved, the residual window accepted, nothing built. Option (b) is not taken.
+
+LEFTOVERS: rows written since the newest evidence snapshot are detected if lost but not recoverable — LIMIT.
+
+RULINGS: R-F91-5 RATIFIED by Hussain, *"yes"*; none self-resolved. Open on his queue: R-F91-1, R-F91-2 and R-F91-4 (solved, from prod-49), R-F86-8, R-F74-5 and R-F74-4b, CL-330 and R-CL282-2 (solved proposal, awaiting the AutoFX read), CL-342, the FX single-series decision, the elevated task re-point, the recurrence marker, CL-308, R-F12-1..3, the close-only hand, R-F91-3 and R-F91-6.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).

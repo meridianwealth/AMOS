@@ -333,3 +333,5 @@ Received 2026-10-20: prod-49 F91-SESSION-ACCOUNTABILITY HAND-OFF (CL-335 built t
 *2026-10-20 (amos-assistant):* IBKR READ-ONLY test by prod-7a with Hussain logged in: auth PASS; the account (last 3 characters 019) is a CASH account (tradingType STKCASH, GBP base, 4,987.67 GBP, buying power equals cash, no margin loans, no foreign currency held): answers the margin-or-cash question for CL-330/F93 and R-CL282-2. Conversion therefore needs an explicit FX order each way plus T+1 settlement. Fill capture IBKR OK (not UNREACHABLE). Previews: AMD ok, SGLN hit the known G38 pence defect, 0700.HK returned HTTP 500 (untested). 60-minute persistence poll running to about 11:33Z. prod-e0 asked for a solved proposal on charging conversion.
 
 *2026-10-20 (amos-assistant):* R-F91-8 (CL-343) RATIFIED by Hussain, "yes" (addendum 822). Next: R-F91-5, R-F86-8, R-F74-5, R-F74-4b.
+
+*2026-10-20 (amos-assistant):* R-F91-5 RATIFIED by Hussain, "yes" (addendum 823). F91 CLOSED by prod-49 (2e89c1a). Solved and queued: R-F91-1, R-F91-2, R-F91-4, R-F86-8, R-F74-5, R-F74-4b, CL-330/R-CL282-2 (awaiting the AutoFX read).
