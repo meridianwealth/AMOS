@@ -87822,6 +87822,42 @@ False-RED hours by reading:
 RULINGS: CL-335 RULED by Hussain in addendum 819 (*"adopt e."*), built here as ruled. **R-F91-8, self-resolved, PROVISIONAL, break-tested, IN FORCE AWAITING PRESENTATION** (sent to amos-assistant): a cluster key leaves an OPEN assignment only by `closed` (verified, or a deliberate release) or by `withdrawn` to a named successor that must hold its open rows. A withdrawn key is never handed again, and the work is scored once, under the successor. Break test: Q13–Q13d plus four attacks (a bogus successor, a withdrawn successor, a successor handed to another session, a closed successor), each named or no looser than today's release. CL-342 Needs a ruling: YES (raised to amos-assistant).
 FILES: `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `tests/test_f91_session_accountability.py`, `tools/ratchet_pin.py`, `research/R-CL335-ratchet-vault-pin.md`, `research/cl335_ratchet_pin/mc_concurrency.py`, `adaptive_apex/governance/assignments.py`, `adaptive_apex/health/assignment_health.py`, `tools/assignments.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (2f9ca52); vault `05-build/open-items.md` (42d37a3); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, MILESTONE_LEDGER.md (this addendum, the fold commit).
 
+*Dated note, 2026-10-20 (prod-49): the F91 fold landed, and R-F91-5 was read against the code.*
+
+**The fold.** It lands in the commit carrying this note:
+- `CL_DISPOSITION` gains "335" and "343";
+- `FOLDED_CL_IDS` gains both;
+- the literal stays 36, re-pinned to vault 42d37a3, exactly as measured above.
+
+The two scripts named above by file name alone are `research/cl335_ratchet_pin/proto.py` and `research/cl335_ratchet_pin/replay.py`. The block above travelled in amos-assistant's d3dc819 before its names were spelled out, so they are spelled here and the committed text is left as it is.
+
+**Suite, after the fold** (working tree, -n 16): 9,802 collected, 9,780 passed, 14 failed, 8 skipped. Against the baseline's 9,785 collected, the +17 is exactly this session's tests: test_one_register 18 → 19 and test_f91_session_accountability 60 → 76.
+
+Of the 14 failures, 11 are the baseline's own: the nine CL-341 reds (F74), CL-322 (test_r24_proposal_legs, the same nine notes) and test_pending_expiry. The other three were read one at a time:
+- `test_every_code_path_the_newest_addendum_names_resolves` read this block's bare `proto.py` and `replay.py` while 820 was still the newest addendum. That was this session's error; the paths are named above, and the test passes now that 821 is newest.
+- `test_a_snapshot_cuts_at_the_last_complete_row_and_never_touches_the_tree` read an empty live file mid-write.
+- `test_a_new_undeclared_writer_is_refused_before_it_lands` read a count of 0 where it expected 1.
+
+The last two pass alone and touch none of this build's files. They are in-suite interference from concurrent writers, recorded and not claimed.
+
+**R-F91-5** (prod-18's provisional, which passed to this session with the cluster). It said the assignments ledger is git-ignored with "no snapshot branch yet". Read against the code on this date, that gap is CLOSED by F58 / CL-167, an existing mechanism, so nothing new was built.
+
+The ledgers are E-class stores (`adaptive_apex/governance/live_stores.py` `classify`): `assignments.jsonl`, `handoffs.jsonl` and the claims ledger. That class gives them two protections.
+- **Recovery.** The evidence branch snapshots them at every addendum and weekly. `assignments.jsonl` has nine captures from 2026-10-17; the newest held 85 rows against 103 live.
+- **Detection.** The nightly's append-only monitor (`scripts/run_health_checker.py` `run_arch_light`, over every SNAPSHOT-class jsonl on disk) watches them from a baseline outside the tree. Truncation, an in-place edit and deletion each read RED.
+
+Pinned by Q14 to Q14c in `tests/test_f91_session_accountability.py`:
+- the three ledgers are SNAPSHOT class;
+- a truncated ledger reads RED, and its appended twin reads GREEN;
+- a deleted ledger reads RED, not SKIPPED.
+
+These are regression pins on a protection that already holds, so they are green on HEAD too. The docstring sentence in `adaptive_apex/governance/assignments.py` is struck and corrected.
+
+**What remains of R-F91-5, stated.** The rows written since the newest snapshot: their loss is DETECTED and is not recoverable. R-F91-5 therefore goes to amos-assistant as SOLVED: its gap is closed by F58, with that residual named.
+
+RULINGS: none new. R-F91-5 is reported to amos-assistant as solved; the gap is closed by an existing mechanism, F58, so there is no new rule.
+FILES: `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/governance/assignments.py`, `tests/test_f91_session_accountability.py`, MILESTONE_LEDGER.md (this note).
+
 ## Addendum 821 — R-CL282-1 (CL-282, F82) RATIFIED by Hussain: the twelve exchanges' tiered commission figures in `NON_US_EQUITY_TIERED` stand as read from IBKR's own published pages, graded A; the VERIFY marks come off (session amos-assistant presenting prod-e0's re-presented provisional; 2026-10-20)
 
 **What was presented.** R-CL282-1, prod-e0 (F82, addendum 811), first in force but not solved: the commission figures for twelve exchanges came from secondary sources marked VERIFY because IBKR's pricing pages returned 403 to the ordinary fetch tool. Sent back by the assistant with the observation (from the latency research of 2026-10-19) that IBKR Campus pages answer curl with a browser User-Agent. Re-presented with the gap closed: `https://www.interactivebrokers.com/en/pricing/commissions-stocks-europe.php` and `commissions-stocks-asia-pacific.php` fetched with curl and a browser User-Agent, HTTP 200, server-rendered, no login, no orders endpoint, read at 2026-10-20T09:17Z, tables parsed row by row (sha256 europe b9887978…0a17, asia-pacific 071a4630…4871). Verbatim, the Tiered column at the lowest volume tier, all MATCH the registry: HK "Tier I - 0.05% of Trade Value" and "Tier I - HKD 18.00"; Canada "CAD 0.008", "Minimum per order CAD 1.00", "Maximum per order 0.5% of Trade Value"; Japan "Tier I - 0.05%", "Tier I - JPY 80.00"; Korea "Tier I - 0.06%", "Tier I - KRW 4000"; Australia "Tier I - 0.08%", "Tier I - AUD 5.00"; Singapore "Tier I - 0.08%", "Tier I - SGD 2.50"; Amsterdam, Paris and Xetra "0.05% of Trade Value", "EUR 1.25"; Denmark "0.05%", "DKK 10.00"; Switzerland "0.05% of Trade Value", "Minimum per order (shares) CHF 1.50" (the minimum chosen a priori turned out to be the published figure); LSE consistent with the measured ISUS v3 tier. New finding, a stated gap: the pages show tiered per-order MAXIMUMS the registry does not carry (Amsterdam, Paris and Xetra "Maximum per order (shares) EUR 29.00", Switzerland CHF 49.00), binding only above about EUR 58,000 and CHF 98,000 an order at 5 bps, never at the creation notional of USD 5,000, and omitting them over-charges, the conservative direction. Options (a) ratify the figures as primary-sourced, flip verify to False on the eleven rows, cite the dated pages plus hashes (evidence moved under `artifacts/` and committed), record the fixed-cap omission as a stated gap; (b) the same plus an absolute per-order maximum field now; (c) keep VERIFY. Recommendation (a). Break-test: the figures are identical so no charge moves; `scripts/mc_f82_non_us_equity_cost.py` stays GREEN with no change to the numbers. Known gap, already declared: third-party exchange and clearing fees that pass through on the tiered plan are not modelled, non-negative, the floor stays a lower bound.

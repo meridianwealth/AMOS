@@ -980,3 +980,51 @@ def test_q13_twin_an_ordinary_close_is_still_re_verified(tmp_path):
     AS.close(NEW13, by="s1", on="2026-11-02", verdict={"passed": True}, root=tmp_path)
     kinds = [f["kind"] for f in _q13_assess(AS.load(tmp_path))["findings"]]
     assert "REOPENED" in kinds
+
+
+# ---------------------------------------------------- Q14: the ledger's loss (R-F91-5)
+# R-F91-5 said the assignments ledger is git-ignored with "no snapshot branch
+# yet". Read on 2026-10-20, that gap is closed by F58 (CL-167): the ledger is
+# an E-class store, so the evidence branch snapshots it (nine captures from
+# 2026-10-17) and the nightly's append-only monitor watches it from a baseline
+# outside the tree. These pin the two properties the closure rests on, so a
+# reclassification cannot reopen the gap silently.
+
+def test_q14_the_accountability_ledgers_are_snapshot_class():
+    from adaptive_apex.governance import live_stores as LS
+    for rel in ("data/governance/assignments/assignments.jsonl",
+                "data/governance/assignments/handoffs.jsonl",
+                "data/governance/fold_claims/claims.jsonl"):
+        assert LS.classify(rel) in LS.SNAPSHOT and rel.endswith(".jsonl"), rel
+
+
+def _q14_monitor(tmp_path):
+    from adaptive_apex.health.checkers.architecture import AppendOnlyMonitor
+    root = tmp_path / "led"
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=root)
+    AS.add_row(KEY, "CL-902", by="door", on="2026-11-02", root=root)
+    p = str(AS.ledger_path(root))
+    mon = AppendOnlyMonitor(root=str(tmp_path / "h"), baseline_root=str(tmp_path / "h"))
+    assert mon.check_and_update(p) == "SKIPPED"          # first sight: baseline taken
+    return mon, p, root
+
+
+def test_q14b_a_truncated_ledger_is_red(tmp_path):
+    """PLANT: the ledger loses its last row - the loss R-F91-5 named."""
+    mon, p, _ = _q14_monitor(tmp_path)
+    lines = open(p, encoding="utf-8").read().splitlines(keepends=True)
+    open(p, "w", encoding="utf-8").write("".join(lines[:-1]))
+    assert mon.check_and_update(p) == "RED"
+
+
+def test_q14b_twin_an_appended_ledger_is_green(tmp_path):
+    mon, p, root = _q14_monitor(tmp_path)
+    AS.close(KEY, by="s1", on="2026-11-03", verdict={"passed": True}, root=root)
+    assert mon.check_and_update(p) == "GREEN"
+
+
+def test_q14c_a_deleted_ledger_is_red_not_skipped(tmp_path):
+    import os
+    mon, p, _ = _q14_monitor(tmp_path)
+    os.remove(p)
+    assert mon.check_and_update(p) == "RED"

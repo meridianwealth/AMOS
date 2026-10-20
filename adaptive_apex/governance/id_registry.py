@@ -1566,6 +1566,12 @@ CL_DISPOSITION: dict = {
     # a pytest run that died mid-run is a named verdict (exit code, the test
     # it died in, stderr); FIXED in 1b0aa1d
     "340": "CR-SESSION-ACCOUNTABILITY",
+    # the register ratchet reads the vault at the commit pinned beside its
+    # literal (R-CL335-1, RULED addendum 819); FIXED in 2f9ca52
+    "335": "CR-SESSION-ACCOUNTABILITY",
+    # the ownership ledger retires a mis-issued key by `withdrawn`, moving its
+    # assignment to a successor that must hold its rows; FIXED in 2f9ca52
+    "343": "CR-SESSION-ACCOUNTABILITY",
     "285": "CR-DATA-ACTS",
     # F64 RCL16-RETURN-UNITS (2026-10-13, session f64, addendum 696): the
     # creation limit was always fed log returns (the row's figures were a

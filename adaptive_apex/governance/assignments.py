@@ -50,8 +50,15 @@ per received report, with the five FIX_DRILL sections (2026-10-15) as
 non-empty strings; `none` is a statement, not an omission.
 
 Coordination state like the claims ledger. It is never committed (.gitignore),
-so a stash or reset can never rewind who owes what. Its loss is a STATED GAP:
-there is no snapshot branch yet (R-F91-5, PROVISIONAL).
+so a stash or reset can never rewind who owes what. ~~Its loss is a STATED GAP:
+there is no snapshot branch yet (R-F91-5, PROVISIONAL).~~ *(Corrected
+2026-10-20, prod-49, read against the code: F58 / CL-167 closed that gap. The
+ledger is an E-class store (`live_stores.classify`), so the evidence branch
+snapshots it at every addendum and weekly (nine captures from 2026-10-17), and
+the nightly's append-only monitor watches it from a baseline outside the tree:
+truncation, an in-place edit and deletion each read RED. What remains is the
+rows written since the newest snapshot: their loss is DETECTED, not
+recoverable. Pinned by Q14 in `tests/test_f91_session_accountability.py`.)*
 
 THE SCOREBOARD
 ===============

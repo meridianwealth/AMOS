@@ -785,7 +785,7 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 39~~   # 2026-10-19 by F74 (prod-f7; CL-317 FOLDED_DONE) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (1e09f73 plus exactly this disposition) against the LIVE vault working copy: 39 (40 with HEAD's dispositions)
 #: ~~UNFOLDED_CL_BASELINE = 39~~   # 2026-10-19 by F97 (prod-f7, addendum 817; CL-334 FOLDED_DONE, CL-336 logged OPEN through the door into F98) MEASURED with build_index() and this file's own filter on HEAD-plus-mine (13824ea plus exactly this disposition) against the LIVE vault working copy: 39 (40 with HEAD's dispositions)
 #: ~~UNFOLDED_CL_BASELINE = 35~~   # LOWERED 2026-10-19 by the F91 fold (prod-18; -4: CL-314, CL-323, CL-324 and CL-325 folded onto L72 CR-SESSION-ACCOUNTABILITY; CL-335, logged OPEN by the same build into F91, stays counted) MEASURED with build_index() and this file's own filter in a throwaway worktree of HEAD-plus-mine (e33040a plus exactly these four dispositions) against the LIVE vault working copy and against vault HEAD ac1599d plus this fold's rows: 35 both
-UNFOLDED_CL_BASELINE = 36   # 2026-10-19 by F74 (prod-f7, dated note under addendum 805; CL-341 logged OPEN through the door, R-F74-4b on Hussain's queue) MEASURED with build_index() and this file's own filter on badb911 (no disposition changed) against the LIVE vault working copy: 36
+#: ~~UNFOLDED_CL_BASELINE = 36~~   # 2026-10-19 by F74 (prod-f7, dated note under addendum 805; CL-341 logged OPEN through the door, R-F74-4b on Hussain's queue) MEASURED with build_index() and this file's own filter on badb911 (no disposition changed) against the LIVE vault working copy: 36
 #: THE PIN (CL-335, R-CL335-1 RULED by Hussain 2026-10-20, addendum 819, "adopt e."):
 #: the vault COMMIT the literal above was measured at. Both ratchet tests read the
 #: registers AT THIS COMMIT through git (`id_registry.build_index_at`), never the
@@ -796,7 +796,9 @@ UNFOLDED_CL_BASELINE = 36   # 2026-10-19 by F74 (prod-f7, dated note under adden
 #: or HEAD would move again, which is the defect. Predecessors are struck, never
 #: deleted. 851d0ce reads 36 with HEAD 6f9d548's dispositions, identical to
 #: build_index() over an archive of the same commit (704 issuances).
-UNFOLDED_CL_VAULT = "851d0cee571b7dbd74d4d8927b8f68dd59a7b0cc"
+#: ~~UNFOLDED_CL_VAULT = "851d0cee571b7dbd74d4d8927b8f68dd59a7b0cc"~~   # the first pin, struck 2026-10-20 by the F91 fold below
+UNFOLDED_CL_BASELINE = 36   # 2026-10-20 by the F91 fold (prod-49, CL-335 and CL-343; -1: CL-335 folded onto L72; +1: CL-342 logged OPEN through the door into F100, Needs a ruling YES; CL-343 logged and folded in the same act, net 0) MEASURED with tools/ratchet_pin.py at vault 42d37a3 (the commit carrying this fold's rows) on repo 2f9ca52 plus exactly the "335" and "343" dispositions: left CL-335, arrived CL-342
+UNFOLDED_CL_VAULT = "42d37a353a767214765d322cebfbbfe1cf6b2668"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1532,6 +1534,8 @@ FOLDED_CL_IDS = frozenset({
     "338",    # L72 CR-SESSION-ACCOUNTABILITY - each close's HEAD copy of a test file has its own name, created exclusively (F91, FIXED 0531819)
     "339",    # L72 CR-SESSION-ACCOUNTABILITY - a heading heads the cluster that is its subject, never one it mentions (F91, FIXED 5555970)
     "340",    # L72 CR-SESSION-ACCOUNTABILITY - a pytest run that died mid-run is a named verdict, the test it died in named (F91, FIXED 1b0aa1d)
+    "335",    # L72 CR-SESSION-ACCOUNTABILITY - the register ratchet reads the vault at the commit pinned beside its literal (F91, R-CL335-1 RULED addendum 819, FIXED 2f9ca52)
+    "343",    # L72 CR-SESSION-ACCOUNTABILITY - a mis-issued cluster key is withdrawn to a successor that must hold its rows (F91, FIXED 2f9ca52)
     "292",    # L68 CR-RESTATED-CACHES - the source identity is asked of the data layer, never re-derived beside the live cache (F29 follow-up, FIXED, 8020622)
     "285",    # L58 CR-DATA-ACTS - the pre-sample block records the series it was cut against and the seam is re-read against the series now (CL-285, F70 close)
     "216",    # L61 CR-COST-NOTIONAL-BASIS — a measured block says where its figure is true, reads the row's map, declares a touch figure a lower bound; the carry starts from the figure's size (F10)
