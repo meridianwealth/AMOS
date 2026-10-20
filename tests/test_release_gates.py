@@ -237,3 +237,15 @@ def test_twin_a_quick_gate_returns_its_own_exit_code_and_output(tmp_path):
     gate.write_text("import sys\nprint('VERDICT RED')\nsys.exit(1)\n", encoding="utf-8")
     r = G._default_runner([sys.executable, str(gate)], str(tmp_path), 60)
     assert r["rc"] == 1 and G.read_run(r) == G.RED and "VERDICT RED" in r["tail"]
+
+
+def test_plant_a_date_flag_named_only_in_a_childs_argv_is_not_passed_to_the_gate(tmp_path):
+    """Measured 2026-10-20 on the first real release: two gates name
+    "--run-on" while building a CHILD's argv; passing it to the gate itself
+    read RED on an argparse error, which is not the gate's verdict."""
+    child_only = GATE_OK.replace('ap.parse_args()',
+                                 'ap.parse_args(); tail = ["--run-on", "2026-10-13"]')
+    root = _tree(tmp_path, {"mc_child.py": child_only})
+    run = _runner({})
+    _gate(root, ["adaptive_apex/alpha/beta.py"], run)
+    assert run.calls == [["py", "scripts/mc_child.py"]]

@@ -178,15 +178,22 @@ def _main_returns_only_zero(tree: ast.AST) -> bool:
     return False
 
 
-def _required_flags(tree: ast.AST) -> List[str]:
-    out = []
+def _declared_flags(tree: ast.AST) -> Dict[str, bool]:
+    """{flag: required} for every `add_argument` the gate itself declares."""
+    out: Dict[str, bool] = {}
     for node in ast.walk(tree):
         if (isinstance(node, ast.Call) and getattr(node.func, "attr", "") == "add_argument"
-                and node.args and isinstance(node.args[0], ast.Constant)
-                and any(k.arg == "required" and isinstance(k.value, ast.Constant) and k.value.value is True
-                        for k in node.keywords)):
-            out.append(str(node.args[0].value))
+                and node.args and isinstance(node.args[0], ast.Constant)):
+            req = any(k.arg == "required" and isinstance(k.value, ast.Constant) and k.value.value is True
+                      for k in node.keywords)
+            for a in node.args:
+                if isinstance(a, ast.Constant) and isinstance(a.value, str) and a.value.startswith("-"):
+                    out[a.value] = out.get(a.value, False) or req
     return out
+
+
+def _required_flags(tree: ast.AST) -> List[str]:
+    return [f for f, req in _declared_flags(tree).items() if req]
 
 
 def signal_of(src: str) -> dict:
@@ -202,7 +209,11 @@ def signal_of(src: str) -> dict:
     unmet = [f for f in _required_flags(tree) if f not in DATE_FLAGS]
     if unmet:
         return {"kind": NEEDS_ARGS, "why": f"requires {', '.join(unmet)}"}
-    dates = [f for f in DATE_FLAGS if f'"{f}"' in src or f"'{f}'" in src]
+    # Only flags the gate DECLARES (measured 2026-10-20: two gates name
+    # "--run-on" in a CHILD's argv, and passing it to them read RED on an
+    # argparse error, which is not their verdict).
+    declared = _declared_flags(tree)
+    dates = [f for f in DATE_FLAGS if f in declared]
     return {"kind": "RUN", "date_flags": dates}
 
 
