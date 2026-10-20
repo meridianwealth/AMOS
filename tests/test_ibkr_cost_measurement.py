@@ -64,7 +64,12 @@ class _Session:
         if url.endswith("/iserver/auth/status"):
             return _Resp({"authenticated": self.authenticated})
         if url.endswith("/iserver/secdef/search"):
-            return _Resp([{"conid": 4391, "description": "AMD NASDAQ"}])
+            # F90 / CL-352 (2026-10-20): the row carries `symbol` and `sections`,
+            # both properties of IBKR's documented secdefSearchResponse (OpenAPI
+            # 2.41.0); the old row lacked them, a shape nobody read, and the
+            # resolver now proves the row IS the contract asked for.
+            return _Resp([{"conid": 4391, "description": "AMD NASDAQ",
+                           "symbol": "AMD", "sections": [{"secType": "STK"}]}])
         if url.endswith("/orders/whatif"):
             qty = json["orders"][0]["quantity"]
             comm = max(0.35, 0.0035 * qty)

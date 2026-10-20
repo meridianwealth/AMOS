@@ -225,7 +225,11 @@ def test_available_cash_pairs_enumerates_from_secdef_info(m):
 
 
 def test_an_equity_search_queries_the_bare_ticker_unchanged(m):
-    s = _Session([{"conid": 4391, "description": "ADVANCED MICRO DEVICES"}])
+    # F90 / CL-352 (2026-10-20): the row carries `symbol` and `sections`, both
+    # properties of IBKR's documented secdefSearchResponse; the resolver now
+    # proves the row IS the contract asked for. The assertion is unchanged.
+    s = _Session([{"conid": 4391, "description": "ADVANCED MICRO DEVICES",
+                   "symbol": "AMD", "sections": [{"secType": "STK"}]}])
     conid, _ = m.resolve_conid(s, "https://x", "AMD.US", 10, {})
     assert conid == "4391"
     assert s.calls[0][1] == {"symbol": "AMD", "secType": "STK"}

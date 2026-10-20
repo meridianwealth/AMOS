@@ -84,8 +84,24 @@ SEC_TYPE_BY_CLASS = {
     "equity": "STK",
     "fx": "CASH",          # verified 2026-09-27: CHF/ZAR is conid 208558349,
                            # IDEALPRO, secType CASH — an authenticated read
-    "commodity": "STK",    # our .COMM names are ETCs, which IBKR lists as stocks
+    # ~~"commodity": "STK",    # our .COMM names are ETCs, which IBKR lists as stocks~~
+    # F90 / CL-352 (2026-10-20): the premise is false since CL-301 classed the
+    # universe's spot metals (XAUUSD / XAGUSD / XPTUSD / XPDUSD.FOREX)
+    # `commodity`; the ETC names (SGLN, PHAU ...) are classed `equity` and keep
+    # STK by that route. Searched as STK, spot gold resolved to an unrelated OTC
+    # stock (conid 58430358) on the authenticated gateway. IBKR lists spot
+    # London metals as secType CMDTY.
+    "commodity": "CMDTY",
 }
+
+#: F90 / CL-352: the secTypes the gateway's `secdef/search` can answer. IBKR's
+#: own OpenAPI spec (IB REST API 2.41.0, `POST /iserver/secdef/search`) enumerates
+#: `STK`, `IND` and `BOND`; `CASH` is undocumented but MEASURED to work on the
+#: authenticated gateway (CHF.ZAR, 2026-09-29). A secType outside this set has
+#: NO search route: it resolves only from `ibkr.symbol_to_conid`, written from an
+#: authenticated read, and that conid is checked against the contract's own
+#: definition before it is used.
+SEARCHABLE_SEC_TYPES = ("STK", "CASH")
 
 
 def sec_type_for(symbol: str) -> Tuple[str, str]:
@@ -149,10 +165,19 @@ def available_cash_pairs(session, base_url: str, currency: str,
 def resolve_conid(session, base: str, symbol: str, timeout: int,
                   configured: Dict[str, str]) -> Tuple[str, str]:
     bare = symbol.split(".")[0]
-    if bare in configured:
-        return str(configured[bare]), "config symbol_to_conid"
-
     sec_type, basis = sec_type_for(symbol)
+    if bare in configured:
+        if sec_type not in SEARCHABLE_SEC_TYPES:
+            _verify_registered_conid(session, base, symbol, bare, sec_type,
+                                     str(configured[bare]), timeout)
+        return str(configured[bare]), "config symbol_to_conid"
+    if sec_type not in SEARCHABLE_SEC_TYPES:
+        raise PreviewRefused(
+            f"{symbol}: secType {sec_type} ({basis}) has no documented secdef "
+            f"search (IBKR OpenAPI 2.41.0 lists STK, IND, BOND; CASH measured), "
+            f"so it is never searched: register its conid in "
+            f"ibkr.symbol_to_conid from an authenticated read. Searched as a "
+            f"stock, spot gold resolved to an unrelated OTC stock (CL-352)")
     # **A CASH PAIR IS SEARCHED IN ITS DOTTED FORM.** Measured against the live
     # gateway on 2026-09-29: `{"symbol": "CHF.ZAR", "secType": "CASH"}` returns the
     # cross, conid 208558349.
@@ -224,12 +249,53 @@ def resolve_conid(session, base: str, symbol: str, timeout: int,
                 f"but none whose symbol IS {query!r}. The cross is NOT substituted "
                 f"by a near match — that would price a different pair.")
 
+    # F90 / CL-352: THE ROW MUST BE THE CONTRACT ASKED FOR. The search returns
+    # near matches (an OTC stock named like a metal, a share class, a different
+    # listing); taking the first row priced whatever came back. A row is used
+    # only when its own `symbol` is the one asked for and its own `sections`
+    # carry the secType asked for (both properties of the documented
+    # secdefSearchResponse); otherwise the near matches are named and refused.
+    if not (sec_type == "CASH" and len(bare) == 6):
+        want = bare.upper()
+        named = [x for x in rows if str(x.get("symbol", "")).upper() == want
+                 and any(str(sec.get("secType", "")).upper() == sec_type
+                         for sec in (x.get("sections") or []))]
+        if not named:
+            seen = [(x.get("symbol"), x.get("conid"),
+                     [sec.get("secType") for sec in (x.get("sections") or [])])
+                    for x in rows[:5]]
+            raise PreviewRefused(
+                f"{symbol}: the secdef search for {query!r} returned no row whose "
+                f"own symbol is {want!r} with a {sec_type} section; rows seen "
+                f"{seen}. A near match is a different contract and is never "
+                f"priced (CL-352)")
+        rows = named
+
     first = rows[0]
     conid = first.get("conid") or first.get("conId")
     if not conid:
         raise PreviewRefused(f"{symbol}: search row carries no conid: {first}")
     label = (first.get("description") or first.get("companyName") or "?")
     return str(conid), f"secdef search {sec_type} ({label})"
+
+
+def _verify_registered_conid(session, base: str, symbol: str, bare: str,
+                             sec_type: str, conid: str, timeout: int) -> None:
+    """F90 / CL-352: a REGISTERED conid for a secType with no search route is
+    checked against the contract's own definition (`GET /iserver/contract/
+    {conid}/info`: `instrument_type`, `symbol`) before anything is priced, so a
+    mistyped or stale conid is refused by name rather than priced."""
+    r = session.get(f"{base}/v1/api/iserver/contract/{conid}/info", timeout=timeout)
+    r.raise_for_status()
+    info = r.json() if isinstance(r.json(), dict) else {}
+    got_type = str(info.get("instrument_type") or "").upper()
+    got_sym = str(info.get("symbol") or "").upper()
+    if got_type != sec_type or got_sym != bare.upper():
+        raise PreviewRefused(
+            f"{symbol}: registered conid {conid} is instrument_type {got_type!r}, "
+            f"symbol {got_sym!r}, not {sec_type} {bare.upper()!r}: a registered "
+            f"conid that is not the contract asked for is refused, never priced "
+            f"(CL-352)")
 
 
 def last_price(session, base: str, conid: str, timeout: int) -> Optional[float]:
