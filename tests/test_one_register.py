@@ -797,8 +797,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: deleted. 851d0ce reads 36 with HEAD 6f9d548's dispositions, identical to
 #: build_index() over an archive of the same commit (704 issuances).
 #: ~~UNFOLDED_CL_VAULT = "851d0cee571b7dbd74d4d8927b8f68dd59a7b0cc"~~   # the first pin, struck 2026-10-20 by the F91 fold below
-UNFOLDED_CL_BASELINE = 36   # 2026-10-20 by the F91 fold (prod-49, CL-335 and CL-343; -1: CL-335 folded onto L72; +1: CL-342 logged OPEN through the door into F100, Needs a ruling YES; CL-343 logged and folded in the same act, net 0) MEASURED with tools/ratchet_pin.py at vault 42d37a3 (the commit carrying this fold's rows) on repo 2f9ca52 plus exactly the "335" and "343" dispositions: left CL-335, arrived CL-342
-UNFOLDED_CL_VAULT = "42d37a353a767214765d322cebfbbfe1cf6b2668"
+#: ~~UNFOLDED_CL_BASELINE = 36   # 2026-10-20 by the F91 fold (prod-49, CL-335 and CL-343; -1: CL-335 folded onto L72; +1: CL-342 logged OPEN through the door into F100, Needs a ruling YES; CL-343 logged and folded in the same act, net 0) MEASURED with tools/ratchet_pin.py at vault 42d37a3 (the commit carrying this fold's rows) on repo 2f9ca52 plus exactly the "335" and "343" dispositions: left CL-335, arrived CL-342~~   # struck 2026-10-20 by the F95 fold below
+#: ~~UNFOLDED_CL_VAULT = "42d37a353a767214765d322cebfbbfe1cf6b2668"~~   # its pin, struck 2026-10-20 by the F95 fold below
+UNFOLDED_CL_BASELINE = 37   # 2026-10-20 by the F95 fold (prod-07, addendum 824; -1: CL-332 folded onto G10 CP-PAPER-SIG; +1: CL-346 logged OPEN through the door into F101, Needs a ruling YES; +1: CL-344, prod-49's door row at vault 87a0d6d, not yet folded by its owner; CL-345 logged and folded in the same act, net 0) MEASURED with tools/ratchet_pin.py at vault 1970c9b (the commit carrying this fold's rows) on repo 26b2775 plus exactly the "332" and "345" dispositions: left CL-332, arrived CL-344 and CL-346
+UNFOLDED_CL_VAULT = "1970c9b08818c7a5d08479d4e08c02470483af3a"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1616,6 +1618,8 @@ FOLDED_CL_IDS = frozenset({
     "298",    # L78 CR-CREATION-E-FORM — the creation loop records the Section E form on every judged row and the spawn basis, assessed in shadow, gating nothing (F88, prod-7a, addendum 807)
     "329",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - creation's fx floor on the registry's minimum form, 8.0 not 8.4 (CL-329, prod-07, 2026-10-19)
     "328",    # F92 DONE (no register row) - every hunted family's candidate carries an R1 basis; the two late reasons labelled, numbers pinned to the Section E library (F92, prod-7a, addendum 813)
+    "332",    # G10 CP-PAPER-SIG - the remedy dropped: T2 restates the fx minimum at the deployed size, paper carrying it too counts it twice (F95, prod-07, 2026-10-20)
+    "345",    # G10 CP-PAPER-SIG - the class figure's full spread a side, logged and folded in one act (F95, prod-07, 2026-10-20)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

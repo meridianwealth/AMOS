@@ -1199,7 +1199,7 @@ CLUSTERS = (
     Cluster(
         key="F95-PAPER-FX-NOTIONAL-FREE",
         mechanism="paper charges fx a notional-free class fraction, so a per-order minimum that binds at the traded size never reaches the charge",
-        rows=("332",),
+        rows=("332", "345"),
         files=("scripts/t1_paper_run.py", "adaptive_apex/testing/asset_access.py"),
         tier=2,
         note="Found by F82 / CL-300 (prod-e0, 2026-10-19). The registry already resolves at the notional (cost_dial.resolve_cost_dial); the fix is to price paper's fx legs at the traded notional through it, then measure the four fx strategies' forward scores before/after. DECLINED PROPOSALS at intake — F16-PAPER-AND-FORWARD-EVIDENCE: F16 is the forward series' oversampling and evidence reading, not what a paper leg is charged; F47-HELD-BOOK-SERIES-KEY: F47 is which cached file a money-path reader loads, not cost; F57-ISUS-RESEARCH-PROXY: F57 is the research proxy series for ISUS, not the fx charge.",
@@ -1235,6 +1235,14 @@ CLUSTERS = (
         files=("tests/test_register_schema_conformance.py", "tests/test_register_size_conformance.py", "tests/test_register_row_shape.py", "tests/test_register_order_is_derived.py", "tests/test_id_registry.py"),
         tier=2,
         note="Logged by prod-49 under F91's CL-335 build, as addendum 819's LEFTOVERS line requires. Each reader is a check change (R3), so the row waits on a ruling. DECLINED PROPOSALS at intake — F27-FAULT-INTAKE: F27 owns the door's refusals and id issuance for a row's content; this is what a TEST reads; F46-REGISTER-SHAPE-UNWATCHED: F46 owns whether a register's shape is sound; this is whose bytes a test reads; F74-STANDING-REDS-UNOWNED: F74 owns which standing reds are owned and excused; this is why a test's verdict moves with another repository's working copy at all; F86-WORK-ORDER-RETIREMENT: F86 owns retiring health work orders by condition; unrelated beyond sharing id_registry; F91-SESSION-ACCOUNTABILITY: F91 owns cluster ownership and the hand-off verifier; CL-335 sat there because the verifier's T inherited the flip, and its ruling was scoped to two tests.",
+    ),
+    Cluster(
+        key="F101-SIZER-OMITS-DEPLOYED-FLAT",
+        mechanism="the evidence sizer reads the paper path's returns, which carry the paper charge only, while T2 restates every fill with the deployed size's fixed fee; the two readers of one fill disagree on its cost",
+        rows=("346",),
+        files=("adaptive_apex/testing/evidence_sizing.py", "scripts/t2_live_run.py"),
+        tier=3,
+        note="Found by F95 / CL-332 (prod-07, 2026-10-20). Needs a ruling first (the needs_ruling cell). Sequence beside G10 CP-PAPER-SIG: under G10's condition 2 the twin charges the registry RATE, which widens the omission to the whole minimum, so G10's build should not land without this ruled. DECLINED PROPOSALS at intake — F16-PAPER-AND-FORWARD-EVIDENCE: F16 is the forward series' oversampling and quiet-versus-stuck reading, both folded; this is which cost the sizer's returns carry; F20-HEALTH-ESTATE: F20 is the health checker's own reach and grading; this is a testing-engine cost basis; F50-PASS-CANNOT-BE-REVOKED: F50 is whether a T2 pass can be revoked; this is the cost basis of the sizing input.",
     ),
 )
 

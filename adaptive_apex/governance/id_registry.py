@@ -1812,6 +1812,16 @@ CL_DISPOSITION: dict = {
     # Section E library; divergence and lead_lag carry the ruled reasons,
     # labelled retrospective, numbers pinned to the library; no register row
     "328": FOLDED_DONE,
+    # F95 PAPER-FX-NOTIONAL-FREE (2026-10-20, prod-07, the F95 ledger addendum
+    # of that date): CL-332's remedy DROPPED by the pre-registered rule - T2
+    # already restates every paper fill with the deployed size's minimum, and
+    # ruling 737's condition 2 keeps it there, so paper carrying it too counts
+    # it twice (gate mc_f95_paper_fx_notional W1-W3); the paper twin's cost
+    # basis is G10's, sequenced by 737. CL-345 (the class figure sums a FULL
+    # spread a side, ruling R2 charges half) logged and folded in one act onto
+    # the same row; both over-charge and both are G10's to replace
+    "332": "CP-PAPER-SIG",
+    "345": "CP-PAPER-SIG",
 }
 
 

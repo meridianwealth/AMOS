@@ -99,6 +99,23 @@ def widest_open_fx_side_cost_bps(registry=None) -> float:
     figure charged to every fx paper strategy — a gold figure moving four
     currency strategies' charges by +29%. The invariant is unchanged: the
     class figure IS the widest open fx cross.
+
+    `F95` (2026-10-20, CL-332 and CL-345). TWO THINGS THIS FIGURE IS NOT,
+    read before raising either as a defect:
+
+    * **It carries no per-order minimum, by design.** IBKR's USD 2.00 a side
+      is a fixed fee, and ruling 737's condition 2 puts it in T2, which
+      restates every paper fill with the deployed size's flat
+      (`framework_deployment.restate`); a paper figure that also carried it
+      would charge it twice (CL-332, measured: refused at condition (c)
+      wherever the minimum binds). The figure is notional-free because paper
+      has no notional; the judged charge has one.
+    * **It is not the registry's per-side rate.** It sums the FULL spread,
+      where ruling R2 and the registry charge half a side (CL-345), and it
+      takes the WIDEST open cross for every fx strategy. Both over-charge,
+      the conservative direction, and both are G10 `CP-PAPER-SIG`'s to
+      replace with each instrument's registry rate as of the fill's day —
+      sequenced by ruling 737, not changed here.
     """
     if registry is None:
         from adaptive_apex.execution.cost_registry import build_default_registry

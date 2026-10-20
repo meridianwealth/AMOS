@@ -905,6 +905,12 @@ FAULT_CLASS: Dict[str, str] = {
     # a date reader accepts one spelling and the estate writes several, and an
     # undated record is read as current
     "CL-347": "K05",
+    # paper's fx class figure sums the full spread where the registry charges
+    # half per side (F95, addendum of 2026-10-20)
+    "CL-345": "K05",
+    # the evidence sizer reads paper returns without the deployed-size fixed
+    # fee T2 restates (F95 leftover, 2026-10-20)
+    "CL-346": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
