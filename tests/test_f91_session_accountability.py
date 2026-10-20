@@ -1071,3 +1071,37 @@ def test_q15b_f91s_own_imports_select_it_from_its_cluster_files_alone(tmp_path):
     assert "from adaptive_apex.governance import assignments" in block
     files = HC.cluster_table()["F91-SESSION-ACCOUNTABILITY"].files
     assert _q15_select(tmp_path, block, files) == ["tests/test_planted.py"]
+
+
+# ---------------------------------------------------- Q16: an undated heading (CL-347)
+# The verifier read an addendum heading it could not date as IN RANGE, and
+# read a date only as a bare trailing "(YYYY-MM-DD)". `landed_f` is the git
+# reader (`git_landed`: the date of the commit that first added the heading);
+# each plant passes its own, so nothing here reads the live ledger.
+
+_Q16_OLD = "## Addendum 610 — F99 `PLANTED`, first fold\n\nin a1b2c3d.\n\n"
+
+
+def test_q16_an_old_undated_heading_is_not_a_closing_addendum():
+    """PLANT (CL-347): committed 2026-10-06, handed 2026-11-01."""
+    got = HC.closing_addendum(_Q16_OLD, KEY, "2026-11-01",
+                              landed_f=lambda n: "2026-10-06" if n == 610 else "")
+    assert got is None, got
+
+
+def test_q16_twin_an_uncommitted_undated_heading_stays_in_range():
+    """prod-18's objection, answered: a heading no commit has added yet is new."""
+    got = HC.closing_addendum(_Q16_OLD, KEY, "2026-11-01", landed_f=lambda n: "")
+    assert got is not None and got[0] == 610, got
+
+
+def test_q16b_a_date_inside_the_headings_parenthesis_is_read():
+    """The estate's own form, '(session ...; 2026-10-20)', which 819-822 use."""
+    head = "## Addendum 820 — F99 `PLANTED` built (session s1, on his hand; 2026-10-30)\n\nx.\n\n"
+    assert HC.closing_addendum(head, KEY, "2026-11-01", landed_f=lambda n: "") is None
+    got = HC.closing_addendum(head, KEY, "2026-10-30", landed_f=lambda n: "")
+    assert got is not None and got[0] == 820, got
+
+
+def test_q16c_the_git_reader_dates_a_real_heading_and_not_a_missing_one():
+    assert HC.git_landed(610) == "2026-10-06" and HC.git_landed(10 ** 7) == ""

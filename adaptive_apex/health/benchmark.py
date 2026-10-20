@@ -902,6 +902,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a selection rule matches one spelling of an import and the estate writes
     # another, so the cluster's own tests fall outside it
     "CL-344": "K05",
+    # a date reader accepts one spelling and the estate writes several, and an
+    # undated record is read as current
+    "CL-347": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

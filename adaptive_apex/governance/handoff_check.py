@@ -514,7 +514,36 @@ def addendum_blocks(ledger: str) -> List[Tuple[int, str, str]]:
     return out
 
 
-def closing_addendum(ledger: str, cluster: str, since: str) -> Optional[Tuple[int, str, str]]:
+_ISO = re.compile(r"(20\d\d-\d\d-\d\d)")
+
+
+def git_landed(n: int, repo: Path = REPO) -> str:
+    """CL-347: the author date of the commit that first ADDED addendum N's
+    heading line to the ledger, or '' when no commit has (it is new)."""
+    r = subprocess.run(["git", "log", "--reverse", "--format=%ad", "--date=short",
+                        "-S", f"## Addendum {n} ", "--", "MILESTONE_LEDGER.md"],
+                       cwd=str(repo), capture_output=True, text=True)
+    days = [l.strip() for l in r.stdout.splitlines() if l.strip()]
+    return days[0] if days else ""
+
+
+def heading_date(n: int, date: str, text: str, landed_f=None) -> str:
+    """CL-347: a block's date for the hand-out window. The heading's own date
+    if the shipped pattern read one; else the LATEST ISO date anywhere in the
+    heading line ('(Hussain, 2026-09-09)', '(...; 2026-10-20)'); else, given
+    `landed_f`, the date its heading was first committed; else '' - in range,
+    because a heading no commit has added is new by construction (prod-18's
+    objection to dating from neighbours, which would drop it)."""
+    if date:
+        return date
+    found = _ISO.findall(text.split("\n", 1)[0])
+    if found:
+        return max(found)
+    return landed_f(n) if landed_f is not None else ""
+
+
+def closing_addendum(ledger: str, cluster: str, since: str, landed_f=None
+                     ) -> Optional[Tuple[int, str, str]]:
     """The cluster's own newest addendum dated on/after `since` (an undated
     heading is read as in range - named, not guessed).
 
@@ -526,11 +555,16 @@ def closing_addendum(ledger: str, cluster: str, since: str) -> Optional[Tuple[in
     key_rx = re.compile(rf"(?<![A-Za-z0-9-]){re.escape(cluster)}(?![A-Za-z0-9-])")
     by_head = by_body = None
     for n, d, text in addendum_blocks(ledger):
+        heads = _heads_cluster(text, cluster)
+        if not heads and not key_rx.search(text):
+            continue
+        # CL-347: dated lazily, only a candidate, so git is asked rarely
+        d = heading_date(n, d, text, landed_f)
         if d and d < since:
             continue
-        if _heads_cluster(text, cluster):
+        if heads:
             by_head = (n, d, text)
-        elif key_rx.search(text):
+        else:
             by_body = (n, d, text)
     return by_head or by_body
 
@@ -849,7 +883,8 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     checks["B"] = ((cluster in done), "board DONE" if cluster in done
                    else "the board does not read the cluster DONE")
     records = handoff_rows if handoff_rows is not None else AS.handoffs(root)
-    block = closing_addendum(ledger, cluster, a.handed_on)
+    block = closing_addendum(ledger, cluster, a.handed_on,
+                             landed_f=lambda n: git_landed(n, repo))
     h_ok, h_why, declared = check_handoff(records, cluster, a.session, a.handed_on)
     if getattr(a, "close_only", False) and a.built_by:
         # addendum 7: a close-only hand reads the BUILD - the builder's report
