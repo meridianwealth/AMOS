@@ -916,6 +916,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a sitting test plants the vault but reads the live ledger, and tests an
     # id by bare substring (found by F95, 2026-10-20)
     "CL-354": "K05",
+    # handoff_check --close vs the assignments ledger: a CLOSED assignment
+    # re-closed crashes instead of reporting (F91)
+    "CL-355": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
