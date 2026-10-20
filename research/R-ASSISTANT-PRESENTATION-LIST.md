@@ -317,3 +317,7 @@ Received 2026-10-19: prod-18 F91-SESSION-ACCOUNTABILITY HAND-OFF (e33040a R-F91-
 *2026-10-20 (amos-assistant):* F91 re-recorded prod-18 -> prod-49 on Hussain direct hand in prod-49 session. R-CL335-1 presented to him in plain terms and awaiting his answer; prod-49 to re-run the break-test independently meanwhile.
 
 *2026-10-20 (amos-assistant):* R-CL335-1 (CL-335) RATIFIED by Hussain, "adopt e." and "recommendation ratified" (addendum 819); build is prod-49 under F91.
+
+*2026-10-20 (amos-assistant), correction to this queue:* R-ADOPT-1..5 are NOT pending. prod-e0 shows addendum 796 ratified the section 51 text of research/R-ADOPT-UNDER-COOLDOWN.md section 8 "as written", and all five choices sit inside it (keep criterion and cooldown and power: clause 2; alpha spending and the family across instruments: clause 3). Removed from the queue per R2; the four gaps carried with the ratified text (alpha-investing unmeasured, no cooldown other than 0 and W tried, power 0.72 at the worst instrument, cross-instrument family not simulated) go to prod-2f F87 build as build notes. Open from prod-e0: R-CL282-1 (sent back to try a primary read of IBKR pages by curl) and R-CL282-2 (settled by the CL-330 answer: margin or cash).
+
+*2026-10-20 (amos-assistant):* R-CL282-1 RATIFIED by Hussain, "yes" (addendum 821); prod-e0 builds the VERIFY flip. R-ADOPT-1..5 correction recorded above.

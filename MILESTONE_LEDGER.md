@@ -87746,3 +87746,91 @@ RULINGS: CL-335 RULED by Hussain, *"adopt e."*; none self-resolved. Open on his 
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
 
 *Dated note, 2026-10-20 (amos-assistant), the quoted basis the citation check requires:* the two tests this ruling re-pins are `def test_the_unfolded_fault_set_may_only_shrink` and `def test_a_planted_unfolded_fault_is_caught` in `tests/test_one_register.py`. The register row CL-335 carries no queued ruling cell (its Needs-a-ruling cell never held a **YES** lead), so `tools/record_ruling.py` refuses it as it did CL-328 and there is nothing to record in the vault; the ruling lives here and in the F91 fold.
+
+## Addendum 820 — F91 `SESSION-ACCOUNTABILITY`: CL-335 BUILT to R-CL335-1 as ruled (the register ratchet reads the vault at a pinned commit) and CL-343 FIXED (a mis-issued cluster key is withdrawn, never closed), both folded onto L72; CL-342 logged OPEN into its own cluster (session adaptive-apex-oneclick-prod-49, on Hussain's direct hand; 2026-10-20)
+
+**What was handed.** F91-SESSION-ACCOUNTABILITY moved from prod-18 to prod-49 on Hussain's direct hand. amos-assistant recorded the re-hand (option (a)). Its one open row was CL-335, RULED in addendum 819 (*"adopt e."*, *"recommendation ratified"*). The ratified items were four:
+1. the pin beside the literal;
+2. both ratchet tests reading the vault at that commit through git with the same parser;
+3. a fold that moves the literal moves the pin in the same act;
+4. a non-gating line naming the rows logged since the pin.
+
+**Independent break test, before building** (`research/R-CL335-ratchet-vault-pin.md` §7, appended; §1–§6 are prod-18's and stand).
+- prod-18's `proto.py` was reproduced: P0–P5 exactly.
+- `replay.py` now reads the planted test RED on **31 of 44** repo commits since 2026-10-16. The status quo has got worse since §4.
+- A new seeded concurrency Monte Carlo, `research/cl335_ratchet_pin/mc_concurrency.py`: 200 worlds × 720 h, seeds 335 and 9071. The logging rate is DERIVED from CL-305..CL-341 (0.5 an hour). The door's commit latency is unmeasured, so it was swept at 1, 6 and 24 h.
+
+False-RED hours by reading:
+
+| reading | false-RED hours |
+|---|---|
+| status quo (live) | 38.5% |
+| A (the vault HEAD of the moment) | 42%, 80%, 98% |
+| D (only the planted test made relative) | identical to live |
+| **E** | **0.00%**, deterministic per commit |
+
+**Finding, not in prod-18's note.** E's COUNT alone catches an undone fold on about 1% of the hours it persists, because the next fold re-measures the literal and absorbs it. The live reading has the same weakness. The durable tooth is the grow-only `FOLDED_CL_IDS` test, with which detection is 100% at 0% false RED. The undone-fold protection therefore rests on that set, not on the count.
+
+**A guard dropped, then moved.** A monotone-pin guard written as a TEST read 6–13% false-RED hours. It was dropped under the drill's step 14. It lives instead in the measuring tool as a refusal.
+
+**Literature, graded.** Luo et al., FSE 2014, and Parry et al., TOSEM 2021 (both A, flaky tests from external state) name the class and its repair. Kula et al., EMSE 2018 (A, arguing the other way: pins go stale) is answered by re-pinning inside every fold and naming the gap every run.
+
+**Built (2f9ca52).**
+- `adaptive_apex/governance/id_registry.py`:
+  - `build_index_at`: the same parsers, git objects as input; an unknown pin raises naming the commit;
+  - `unfolded_cl_ids`: one definition of the quantity;
+  - `cl_ids_since_pin`;
+  - `measure_pin` and `PinRefused`: a pin that does not descend from the current one is refused; the ids LEFT and ARRIVED are named, measured against repo HEAD's dispositions read from git.
+- `tools/ratchet_pin.py`, with `measure` and `since`.
+- `tests/test_one_register.py`:
+  - `UNFOLDED_CL_VAULT` beside the literal;
+  - both ratchet tests read at the pin;
+  - the shrink test WARNS, never fails, naming the rows since the pin;
+  - a new test requires a full 40-hex pin.
+- Plants and twins Q12–Q12g, each over its own tmp git vault. A peer's uncommitted row moves the working copy (3 against 2) and not the pin. Q12f's twin caught `measure_pin`'s first draft, which read the old pin with the NEW dispositions.
+
+**CL-343, logged through the door by this session (inherited into F91) and FIXED in 2f9ca52.** The door issued F99 for CL-342, and F99 collides with `tests/test_fault_intake.py`'s planted F99. Renaming it showed that the ownership ledger could retire no key: `closed` was the only exit from OPEN, and the nightly re-verified that close every night, reopened it, and named its rows orphans.
+- `adaptive_apex/governance/assignments.py` gains the `withdrawn` event and `withdraw()`. It needs a reason and a successor; it is refused onto itself or with nothing OPEN; it carries the rows it moves. A withdrawn key is never handed again, and the scoreboard counts the work once, under the successor.
+- `adaptive_apex/health/assignment_health.py` never re-verifies a withdrawn key. It names `WITHDRAWN_UNHELD` for any open row the successor does not hold.
+- `tools/assignments.py` gains `withdraw`.
+- Plants Q13–Q13d were written FIRST and read RED on HEAD's code (5 of 6; the ordinary-close twin was green on both).
+- F99 is withdrawn to **F100-VAULT-READERS-UNPINNED** on the live ledger, and F100 is handed to prod-49.
+
+**The fold (this commit).**
+- `CL_DISPOSITION` gains "335" and "343" → `CR-SESSION-ACCOUNTABILITY`.
+- `FOLDED_CL_IDS` gains both.
+- `UNFOLDED_CL_BASELINE` stays **36** and the pin moves 851d0ce → **42d37a3**: the vault commit carrying this fold's rows (vault 42d37a3: CL-335's two cells; CL-342 and CL-343 added).
+- MEASURED with `tools/ratchet_pin.py measure --commit 42d37a3` on 2f9ca52 plus exactly these dispositions: left CL-335, arrived CL-342; CL-343 was logged and folded in the window, so it nets zero.
+- The old literal and pin are struck, not deleted.
+
+**Tests.**
+- Before: suite 9,785 collected, 9,766 passed, 11 failed, 8 skipped. Of the 11:
+  - nine are CL-341's named cost-block floor reds (F74, prod-f7);
+  - one is `test_r24_proposal_legs` (CL-322, prod-f7), the same nine notes before and after, none of them this session's;
+  - one is `test_pending_expiry` (not this cluster's; read in the after-run).
+- `tests/test_one_register.py`: 18 → 19 collected, 19 passed.
+- `tests/test_f91_session_accountability.py`: 60 → 76 collected, 76 passed.
+- At 2f9ca52 in a throwaway worktree, 437 passed and 1 failed across the cluster's tests, the door, the register-schema, id-registry, record-ruling, ruling-anchor, census, write-fence and R-24 checks. The 1 is CL-322, unchanged.
+
+**LEFTOVERS:**
+- CL-342 — the 22 other test files that read the live vault (the R-CL335 note counted 23 by another pattern): logged through the door, cluster F100-VAULT-READERS-UNPINNED, owned by prod-49; each is a check change — RULING CL-342
+- the `tools/fold_clusters.py --status` line R-CL335 §3 offered as optional is not built — `LIMIT — by design, the ruling's item 4 is met by the shrink test's warning and tools/ratchet_pin.py since`
+- F99 is left unissued, because `tests/test_fault_intake.py` plants it; the door issues max + 1, now F101 — `LIMIT — by design, so a planted key can never meet a real one`
+- the Q12 plants were written after `build_index_at`; on HEAD's code they fail at import — `LIMIT — a measured price, stated in R-CL335 section 7.4; Q13 was written first`
+- the F91 provisionals R-F91-1..6 and the close-only hand pass to this session with the cluster; R-F91-8 is new — `LIMIT — by design, addendum 718: break-tested provisionals stand as built, IN FORCE AWAITING PRESENTATION through amos-assistant`
+
+RULINGS: CL-335 RULED by Hussain in addendum 819 (*"adopt e."*), built here as ruled. **R-F91-8, self-resolved, PROVISIONAL, break-tested, IN FORCE AWAITING PRESENTATION** (sent to amos-assistant): a cluster key leaves an OPEN assignment only by `closed` (verified, or a deliberate release) or by `withdrawn` to a named successor that must hold its open rows. A withdrawn key is never handed again, and the work is scored once, under the successor. Break test: Q13–Q13d plus four attacks (a bogus successor, a withdrawn successor, a successor handed to another session, a closed successor), each named or no looser than today's release. CL-342 Needs a ruling: YES (raised to amos-assistant).
+FILES: `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `tests/test_f91_session_accountability.py`, `tools/ratchet_pin.py`, `research/R-CL335-ratchet-vault-pin.md`, `research/cl335_ratchet_pin/mc_concurrency.py`, `adaptive_apex/governance/assignments.py`, `adaptive_apex/health/assignment_health.py`, `tools/assignments.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (2f9ca52); vault `05-build/open-items.md` (42d37a3); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, MILESTONE_LEDGER.md (this addendum, the fold commit).
+
+## Addendum 821 — R-CL282-1 (CL-282, F82) RATIFIED by Hussain: the twelve exchanges' tiered commission figures in `NON_US_EQUITY_TIERED` stand as read from IBKR's own published pages, graded A; the VERIFY marks come off (session amos-assistant presenting prod-e0's re-presented provisional; 2026-10-20)
+
+**What was presented.** R-CL282-1, prod-e0 (F82, addendum 811), first in force but not solved: the commission figures for twelve exchanges came from secondary sources marked VERIFY because IBKR's pricing pages returned 403 to the ordinary fetch tool. Sent back by the assistant with the observation (from the latency research of 2026-10-19) that IBKR Campus pages answer curl with a browser User-Agent. Re-presented with the gap closed: `https://www.interactivebrokers.com/en/pricing/commissions-stocks-europe.php` and `commissions-stocks-asia-pacific.php` fetched with curl and a browser User-Agent, HTTP 200, server-rendered, no login, no orders endpoint, read at 2026-10-20T09:17Z, tables parsed row by row (sha256 europe b9887978…0a17, asia-pacific 071a4630…4871). Verbatim, the Tiered column at the lowest volume tier, all MATCH the registry: HK "Tier I - 0.05% of Trade Value" and "Tier I - HKD 18.00"; Canada "CAD 0.008", "Minimum per order CAD 1.00", "Maximum per order 0.5% of Trade Value"; Japan "Tier I - 0.05%", "Tier I - JPY 80.00"; Korea "Tier I - 0.06%", "Tier I - KRW 4000"; Australia "Tier I - 0.08%", "Tier I - AUD 5.00"; Singapore "Tier I - 0.08%", "Tier I - SGD 2.50"; Amsterdam, Paris and Xetra "0.05% of Trade Value", "EUR 1.25"; Denmark "0.05%", "DKK 10.00"; Switzerland "0.05% of Trade Value", "Minimum per order (shares) CHF 1.50" (the minimum chosen a priori turned out to be the published figure); LSE consistent with the measured ISUS v3 tier. New finding, a stated gap: the pages show tiered per-order MAXIMUMS the registry does not carry (Amsterdam, Paris and Xetra "Maximum per order (shares) EUR 29.00", Switzerland CHF 49.00), binding only above about EUR 58,000 and CHF 98,000 an order at 5 bps, never at the creation notional of USD 5,000, and omitting them over-charges, the conservative direction. Options (a) ratify the figures as primary-sourced, flip verify to False on the eleven rows, cite the dated pages plus hashes (evidence moved under `artifacts/` and committed), record the fixed-cap omission as a stated gap; (b) the same plus an absolute per-order maximum field now; (c) keep VERIFY. Recommendation (a). Break-test: the figures are identical so no charge moves; `scripts/mc_f82_non_us_equity_cost.py` stays GREEN with no change to the numbers. Known gap, already declared: third-party exchange and clearing fees that pass through on the tiered plan are not modelled, non-negative, the floor stays a lower bound.
+
+**His ruling, verbatim:** *"yes"*
+
+**Reading.** CL-282's R-CL282-1 RATIFIED, option (a), as presented. prod-e0 builds it as its own act: the VERIFY flags off on the eleven rows, the two dated pages and their hashes committed as evidence under the F82 folder in `artifacts/`, the fixed-cap omission recorded as a stated gap, plants and twins unchanged, the gate re-run at HEAD. R-CL282-2 (currency conversion shown not charged) remains held for the margin-or-cash answer on the IBKR account.
+
+LEFTOVERS: the fixed per-order maximum on Amsterdam, Paris, Xetra and Switzerland, not carried by the registry — LIMIT; third-party exchange and clearing fees — LIMIT; R-CL282-2 — RULING CL-330.
+
+RULINGS: R-CL282-1 RATIFIED by Hussain, *"yes"* (CL-282); none self-resolved. Open on his queue: R-F91-8, CL-342 (being researched), R-F74-5 and R-F74-4b, the FX single-series decision, margin-or-cash for the IBKR account (F93, and R-CL282-2), the elevated task re-point, the recurrence marker, CL-308, R-F12-1..3, R-F86-8, the close-only hand, and the build orders.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
