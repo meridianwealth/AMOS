@@ -349,3 +349,7 @@ Received 2026-10-20: prod-49 F91-SESSION-ACCOUNTABILITY HAND-OFF (CL-335 built t
 Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a calendar date, red since 2026-10-16) -> prod-e0; it blocks F82 close as a NO_HOLDER excuse.
 
 *2026-10-20 (amos-assistant):* the close-only hand with CL-347 RATIFIED by Hussain, "cl347 adopt as built" (addendum 830). F91 provisionals now all ruled.
+
+*2026-10-20 (amos-assistant):* prod-7a IBKR spread sample: EURUSD measured 0.089 bps median (29 of 30 realtime) against the registered 1.40 (Roll-15m, conservative); SPY not measurable (no US realtime entitlement, CL-286, his decision); XAUUSD blocked by new defect CL-352 (cost preview maps commodity to STK); F90-METAL-CLASS-BY-SUFFIX handed to prod-7a. Gateway window is still open on his machine (his to close).
+
+*2026-10-20 (amos-assistant):* R-F90-1 (CL-301) RULED by Hussain, "yes" (addendum 831).
