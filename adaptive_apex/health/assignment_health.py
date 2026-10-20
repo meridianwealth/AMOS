@@ -294,7 +294,9 @@ def assess(run_on: str, *, state: Dict[str, List[AS.Assignment]],
                                                f"no progress for {gap} day(s) (last {last}; N = {STALL_DAYS})"})
         rel = [r for r in claims if r.get("cluster") == cluster and r.get("session") == a.session
                and str(r.get("on", "")) >= a.handed_on]
-        if rel and rel[-1].get("verb") == "release" and open_now:
+        # R-F91-4 (RATIFIED, addendum 826): a cluster whose every open row waits
+        # on a ruling is WAITING_ON_RULING - its released claim is not half-done
+        if rel and rel[-1].get("verb") == "release" and open_now and cluster not in waiting:
             findings.append({"kind": "RELEASED_OPEN", "cluster": cluster, "session": a.session,
                              "detail": f"{a.session} released its claim on {cluster} on "
                                        f"{rel[-1].get('on')} with row(s) "

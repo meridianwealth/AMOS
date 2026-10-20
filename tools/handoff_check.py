@@ -73,6 +73,13 @@ def main(argv=None) -> int:
         if a.no_tests:
             print("REFUSED: --close runs the tests; drop --no-tests")
             return 2
+        if cur.state != "OPEN":
+            # CL-355 (logged by prod-e0): a re-verify of a closed assignment is
+            # a normal act; it reports the verdict and writes nothing
+            print(f"ALREADY {cur.state}: {a.cluster} ({cur.session}, closed {cur.closed_on}); "
+                  + ("this re-verify PASSES; nothing written" if v["passed"] else
+                     "this re-verify no longer verifies - the nightly reopens it; nothing written"))
+            return 0 if v["passed"] else 1
         if not v["passed"]:
             print(f"NOT CLOSED: {a.cluster} stays OPEN to {cur.session} — finish what is listed above")
             return 1

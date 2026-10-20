@@ -1218,3 +1218,54 @@ def test_q17c_twin_a_legacy_vault_fold_that_leads_with_the_cluster_is_progress()
     v = _q17_commit("v2", "Register: F99 fold (session prod-aa) - CL-901 FIXED", "", None)
     v["vault"] = True
     assert _q17([v])[0] == []
+
+
+def _q18(tmp_path, ruling_rows):
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path)
+    claims = [{"cluster": KEY, "session": "s1", "verb": "release", "on": "2026-11-02"}]
+    return AH.assess("2026-11-03", state=AS.load(tmp_path), clusters=_cluster(), open_rows={"901"},
+                     verify_f=lambda c: {"passed": True}, progress_f=lambda *a: ["2026-11-02"],
+                     claims=claims, ruling_rows=ruling_rows)
+
+
+def test_q18_a_claim_released_while_every_row_waits_on_a_ruling_is_not_half_finished(tmp_path):
+    """PLANT (found building R5, logged FIXED through the door): R-F91-4,
+    RATIFIED in addendum 826 - a cluster whose every open row waits on a ruling
+    is WAITING_ON_RULING - and RELEASED_OPEN still read it half-finished."""
+    res = _q18(tmp_path, {"901"})
+    assert res["findings"] == [] and res["waiting_on_ruling"] == [KEY], res
+    assert res["half_finished"] == []
+
+
+def test_q18_twin_a_claim_released_with_a_startable_row_is_released_open(tmp_path):
+    res = _q18(tmp_path, set())
+    assert [f["kind"] for f in res["findings"]] == ["RELEASED_OPEN"], res
+
+
+def _q19(tmp_path, monkeypatch, capsys, passed=True):
+    import importlib.util
+    root = tmp_path / "led"
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=[], root=root)
+    AS.close(KEY, by="s1", on="2026-11-02", verdict={"passed": True}, root=root)
+    monkeypatch.setattr(AS, "REPO", tmp_path)
+    monkeypatch.setattr(AS, "STORE_REL", "led")
+    monkeypatch.setattr(HC, "verify", lambda c, **k: {"passed": passed, "missing": [] if passed else ["T"],
+                                                         "checks": {}, "cluster": c})
+    monkeypatch.setattr(HC, "render", lambda v: ["(verdict)"])
+    spec = importlib.util.spec_from_file_location("hc_tool", HC.REPO / "tools" / "handoff_check.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    rc = tool.main([KEY, "--close", "--session", "s1"])
+    return rc, capsys.readouterr().out, root
+
+
+def test_q19_close_on_an_already_closed_assignment_reports_and_writes_nothing(tmp_path, monkeypatch, capsys):
+    """PLANT (CL-355, logged by prod-e0): the refusal was an uncaught traceback."""
+    rc, out, root = _q19(tmp_path, monkeypatch, capsys)
+    assert rc == 0 and "ALREADY CLOSED" in out, out
+    assert [e["event"] for e in AS.current(KEY, root).events].count("closed") == 1
+
+
+def test_q19_twin_a_failing_re_verify_of_a_closed_assignment_says_so(tmp_path, monkeypatch, capsys):
+    rc, out, _ = _q19(tmp_path, monkeypatch, capsys, passed=False)
+    assert rc == 1 and "ALREADY CLOSED" in out and "no longer verifies" in out, out
