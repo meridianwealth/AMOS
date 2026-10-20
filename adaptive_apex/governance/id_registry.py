@@ -1577,6 +1577,21 @@ CL_DISPOSITION: dict = {
     # the ownership ledger retires a mis-issued key by `withdrawn`, moving its
     # assignment to a successor that must hold its rows; FIXED in 2f9ca52
     "343": "CR-SESSION-ACCOUNTABILITY",
+    # the verifier's T selects a cluster's tests imported as `from <package>
+    # import <module>`; FIXED in 0fcfb3c
+    "344": "CR-SESSION-ACCOUNTABILITY",
+    # an undated addendum heading is dated by the latest ISO date in it, else
+    # by the commit that first added it, else read as new; FIXED in 02e236b
+    "347": "CR-SESSION-ACCOUNTABILITY",
+    # R5 (R-F91-2 RULED, addendum 829): the nightly asks whose commit it is;
+    # safe_commit stamps Commit-Session; FIXED in fb163d5
+    "350": "CR-SESSION-ACCOUNTABILITY",
+    # `--close` on an already-closed assignment reports and writes nothing;
+    # FIXED in 1b431e3 (logged by prod-e0)
+    "355": "CR-SESSION-ACCOUNTABILITY",
+    # a released claim on a cluster waiting on a ruling is not RELEASED_OPEN
+    # (R-F91-4); FIXED in 1b431e3
+    "356": "CR-SESSION-ACCOUNTABILITY",
     "285": "CR-DATA-ACTS",
     # F64 RCL16-RETURN-UNITS (2026-10-13, session f64, addendum 696): the
     # creation limit was always fed log returns (the row's figures were a

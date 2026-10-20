@@ -88229,3 +88229,67 @@ LEFTOVERS:
 
 RULINGS: none asked; one self-resolved, PROVISIONAL, IN FORCE AWAITING PRESENTATION: R-CL244-11 (the harness `adaptive_apex/governance/gate_report.py` is excluded as a trigger, from its measured fan-out of 82 gates; a NO_SIGNAL gate is named and neither passes nor fails; date flags take the build's date; plant-seen words in an unplanted run are not read as RED). R-CL244-7 now stands as built in full, re-presented through amos-assistant. Adopting any release needs Hussain's word; `--interim` is his by name only.
 FILES: `adaptive_apex/governance/release_gates.py` (new); `tools/release.py`; `scripts/weekly_probe.py`; `adaptive_apex/governance/gate_report.py` (one NON_RECORD_SITES entry); `tests/test_release_gates.py` (new); `tests/test_weekly_probe.py`; `research/R-CL244-release-gates-and-probe-cadence.md` (new); vault `05-build/open-items.md` (CL-353, vault 6a0975d). Code commit 0f2d6e1.
+
+## Addendum 836 — F91 `SESSION-ACCOUNTABILITY` third hand: CL-344 FIXED (the verifier selects the tests a cluster imports as `from <package> import <module>`), CL-347 FIXED (an undated addendum heading is dated, never read as current), CL-350 BUILT (R-F91-2 as redesigned, R5: the nightly asks whose commit it is), CL-355 and CL-356 FIXED (a re-verify of a closed assignment reports instead of crashing; a released claim waiting on a ruling is not half-finished), all folded onto L72; every F91 provisional now RULED (session adaptive-apex-oneclick-prod-49; 2026-10-20)
+
+**The third hand.** After F91's second close (addendum 820, verifier PASS on all six checks), this session's break tests of the inherited provisionals found two defects in F91's own verifier. It logged both through the door into F91, on amos-assistant's hand (F91 #3, assign_to prod-49). Hussain then ratified R-F91-2 as redesigned (R5, addendum 829), and its build became the third row of the hand. Every F91 provisional is now RULED:
+- R-F91-1: addendum 825.
+- R-F91-2: as R5, addendum 829.
+- R-F91-3: addendum 827.
+- R-F91-4: addendum 826.
+- R-F91-5: addendum 823.
+- R-F91-6: addendum 828.
+- R-F91-7: under addendum 785.
+- R-F91-8: addendum 822.
+- The close-only hand with CL-347's heading-date rule: addendum 830.
+
+**CL-344 (0fcfb3c, vault 87a0d6d).** `handoff_check.select_tests` matched a cluster file only as a path or a full dotted module. It missed the estate's normal spelling `from <package> import <module>`, so F91's OWN test file was outside F91's selection. It now matches that form, word-bounded, so a sibling module is not taken.
+
+Measured across all 98 clusters:
+- 1,157 → 1,369 selected files; 20,500 → 24,208 nodes (+18%);
+- 10 clusters whose selection was empty now have tests;
+- F05's, F47's and F86's own test files were outside their own closes.
+
+On the closed clusters' re-verification: 66 newly selected files, 972 passed, 1 failed, and that one red (test_fee_ladder) is named by CL-283, so R-F91-7 excuses it and nothing reopens. Option (2), indirect importers, was measured at 2.4x the cost and not built. Plants Q15 to Q15b were written first and RED on HEAD's code. Q15b's first form passed for the wrong reason (the file named itself) and was rewritten.
+
+**CL-347 (02e236b, vault 06b1674).** `closing_addendum` read any heading it could not date as in range. `heading_date` now dates a candidate in this order:
+- by the shipped pattern;
+- else by the latest ISO date in its heading (42 headings carry a form the old pattern missed);
+- else by the commit that first added the heading (`git_landed`);
+- else in range, because an uncommitted heading is new.
+
+Live, one pick moves: F21 610 → none. F21 still verifies on its close-only builder's 776. Plants Q16 to Q16c were written first and RED on HEAD's code. Hussain adopted it as built in addendum 830.
+
+**CL-350 (fb163d5, vault c116bca), R5 as ruled in addendum 829.**
+- `safe_commit` stamps `Commit-Session: <session>` from its required `--session`. fb163d5 is the first commit to carry it.
+- `assignment_health.commit_kind`:
+  - the owner's, or a legacy repo, commit naming the cluster by full key, own CL id, or a LEADING subject F-number is PROGRESS;
+  - a passing short-form mention is WEAK;
+  - another session's commit counts for nothing.
+- The repo and the vault are both read.
+- A stall whose window holds a WEAK commit reads SECOND_LOOK, with those commits named. It is never more conditions than the stall rule, and never counted half-finished.
+
+**A defect of this build's own, found by running it on the live estate before landing.** Reading the vault let a LEGACY vault commit hide F07's real stall: vault 93c1d0c, prod-07 recording CL-48's ruling, carries no trailer and names F07's row. A legacy vault commit now counts only when its subject leads with the cluster. Read-only on the live estate, F07 now reads SECOND_LOOK naming the two commits, so it is visible and not hidden. Plant Q17c was RED before the fix. Plants Q17 to Q17c come from research/f91_progress_rule/r5_proto.py, run through the shipped code; they were written first and RED on HEAD's code (11 of 11).
+
+**CL-355 (1b431e3, vault 5aa3f41), logged by prod-e0 and inherited.** `tools/handoff_check.py --close` on an already-CLOSED assignment printed its verdict and then died with an uncaught `AssignmentRefused` (F82 at 3824d53). It now reports ALREADY CLOSED with the re-verify's reading and writes nothing. Plant Q19 reproduced the traceback; twin Q19 showed a second wrong reading ("stays OPEN" for a closed assignment), also fixed.
+
+**CL-356 (1b431e3, vault 5aa3f41), found while building R5 and logged FIXED under the LEFTOVERS rule** (in a file this hand already changes). `assess` placed a cluster whose every open row waits on a ruling in WAITING_ON_RULING (R-F91-4, addendum 826), then raised RELEASED_OPEN (half-finished) for the same cluster when its claim was released. F100 (CL-342, held for Hussain) would have read half-finished. RELEASED_OPEN now skips a waiting cluster. Plant Q18 was RED before the fix; its twin, a startable row, is RELEASED_OPEN on both.
+
+**A shared-tree defect found on the way, fixed in the working copy only.** The working copy's FAULT_CLASS held CL-351 and CL-352 twice, a merge-forward artefact of prod-8a's and prod-7a's blob commits. That made the door refuse every new row ("the FAULT_CLASS patch did not read back"). The trailing duplicate, byte-identical and present once at HEAD, was removed, and prod-c5 was told.
+
+**The fold (this commit).**
+- `CL_DISPOSITION` gains "344", "347", "350", "355" and "356"; `FOLDED_CL_IDS` gains all five; FAULT_CLASS gains CL-356; F91's rows add 356.
+- The literal goes 40 → **36** and the pin 6a0975d → **5aa3f41**, MEASURED with `tools/ratchet_pin.py measure` in a throwaway worktree of repo HEAD 1b431e3 plus exactly these five dispositions: left CL-344, CL-347, CL-350 and CL-355; arrived none; CL-356 logged and folded in the window.
+
+**Tests.** tests/test_f91_session_accountability.py runs 84 → 105 collected, 105 passed. The suite reading before and after is in the dated note below.
+
+**LEFTOVERS:**
+- CL-342, the 22 other live-vault test readers, in its own cluster F100 — `RULING CL-342`
+- the session trailer is typed, so it is detected and not proved — `LIMIT — ruled in addendum 829; HC.governance.commit_route names commits without the route`
+- legacy commits, those before fb163d5 or outside the route, read as the old rule (in the vault, strictly) until the trailer is everywhere — `LIMIT — ruled in addendum 829; closes as the route stamps every new commit`
+- F07 reads SECOND_LOOK, not STALL, while the legacy ruling record 93c1d0c sits in its window — `LIMIT — by design under R5: doubt reads as a second look and is shown with the commit`
+- a heading whose text carries a later date than its writing would read as that later date — `LIMIT — none of 759 headings does so, measured`
+- R-F91-1's re-measurement on the ownership ledger itself — `LIMIT — a dated follow-up, not before 2026-11-16 (addendum 825)`
+
+RULINGS: none new. All built here as ruled: R-F91-2 as R5 (addendum 829), the close-only hand with CL-347 (addendum 830), and R-F91-3 (addendum 827), which CL-344 serves. CL-342 Needs a ruling: YES, held by amos-assistant until its replay is solved.
+FILES: `adaptive_apex/governance/handoff_check.py`, `tests/test_f91_session_accountability.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (0fcfb3c, 02e236b, fb163d5); `research/f91_heading_date/proto.py` (02e236b); `research/f91_progress_rule/measure.py`, `research/f91_progress_rule/owner_rule.py`, `research/f91_progress_rule/r5_proto.py` (c6453fe); `adaptive_apex/governance/safe_commit.py`, `tools/safe_commit.py`, `adaptive_apex/health/assignment_health.py` (fb163d5); `adaptive_apex/health/assignment_health.py`, `tools/handoff_check.py`, `tests/test_f91_session_accountability.py` (1b431e3); vault `05-build/open-items.md` (87a0d6d, 06b1674, c116bca, 5aa3f41); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, MILESTONE_LEDGER.md (the fold commit).

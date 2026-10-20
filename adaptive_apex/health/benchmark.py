@@ -919,6 +919,9 @@ FAULT_CLASS: Dict[str, str] = {
     # handoff_check --close vs the assignments ledger: a CLOSED assignment
     # re-closed crashes instead of reporting (F91)
     "CL-355": "K05",
+    # two branches of one nightly read the same state and only one honours the
+    # ruling
+    "CL-356": "K05",
     # a reader that does not share delete defeats the writer's rename, and the
     # pair's digest is written but never checked
     "CL-351": "K05",

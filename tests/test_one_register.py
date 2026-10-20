@@ -805,10 +805,12 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "1bdb7fb7f3471196b8cb12b41fcdb5f2f8be124b"~~   # its pin, struck 2026-10-20 by the F98 fold below
 #: ~~UNFOLDED_CL_BASELINE = 39~~   # 2026-10-20 by the F98 fold (prod-8a, addendum 832; -1: CL-336 folded FOLDED_DONE; +1: CL-351 logged OPEN through the door into F98; +2: CL-350 and CL-354, peers' door rows not yet folded at HEAD) MEASURED with tools/ratchet_pin.py at vault 71f12b7 in a throwaway worktree of repo HEAD a2de8e6 plus exactly the "336" disposition: left CL-336, arrived CL-350, CL-351, CL-354
 #: ~~UNFOLDED_CL_BASELINE = 39~~   # 2026-10-20 by the F90 fold (prod-7a, addendum 834; -1: CL-301 FOLDED_DONE; CL-352 logged and folded in the same act, net 0; +1: CL-355, a peer's door row, at the pin) MEASURED with tools/ratchet_pin.py at vault 434cde7 - struck 2026-10-20 by the F75 door row below
-UNFOLDED_CL_BASELINE = 40   # 2026-10-20 by prod-c5's CL-353 (addendum 835; +1: CL-353 logged through the door into F75 and FIXED in 0f2d6e1, its disposition onto a register row owed) MEASURED with tools/ratchet_pin.py at vault 6a0975d in a throwaway worktree of repo HEAD a8569bd: 39 at 434cde7, 40 at 6a0975d, arrived CL-353, left none
+#: ~~UNFOLDED_CL_BASELINE = 40~~   # 2026-10-20 by prod-c5's CL-353 (addendum 835; +1: CL-353 logged through the door into F75 and FIXED in 0f2d6e1, its disposition onto a register row owed) MEASURED with tools/ratchet_pin.py at vault 6a0975d in a throwaway worktree of repo HEAD a8569bd: 39 at 434cde7, 40 at 6a0975d, arrived CL-353, left none
 #: ~~UNFOLDED_CL_VAULT = "71f12b72b5059e2a63d488878082c29e4fb8248a"~~
 #: ~~UNFOLDED_CL_VAULT = "434cde748f3d57079a8f6c8e5bfaf6aabd827b8e"~~   # struck 2026-10-20 by the F75 door row above
-UNFOLDED_CL_VAULT = "6a0975d7118264977736deed8ebbdc6e315187b0"
+#: ~~UNFOLDED_CL_VAULT = "6a0975d7118264977736deed8ebbdc6e315187b0"~~   # struck 2026-10-20 by the F91 fold below
+UNFOLDED_CL_BASELINE = 36   # 2026-10-20 by the F91 third fold (prod-49; -4: CL-344, CL-347, CL-350 and CL-355 folded onto L72, all counted at the old pin; CL-356 logged and folded in the window, net 0) MEASURED with tools/ratchet_pin.py at vault 5aa3f41 (the commit carrying this fold's rows) in a throwaway worktree of repo HEAD plus exactly these five dispositions
+UNFOLDED_CL_VAULT = "5aa3f4124930a93eb0ee0d43418b5bf6100ab65c"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1546,6 +1548,11 @@ FOLDED_CL_IDS = frozenset({
     "340",    # L72 CR-SESSION-ACCOUNTABILITY - a pytest run that died mid-run is a named verdict, the test it died in named (F91, FIXED 1b0aa1d)
     "335",    # L72 CR-SESSION-ACCOUNTABILITY - the register ratchet reads the vault at the commit pinned beside its literal (F91, R-CL335-1 RULED addendum 819, FIXED 2f9ca52)
     "343",    # L72 CR-SESSION-ACCOUNTABILITY - a mis-issued cluster key is withdrawn to a successor that must hold its rows (F91, FIXED 2f9ca52)
+    "344",    # L72 CR-SESSION-ACCOUNTABILITY - the verifier's T selects tests imported as from-package-import-module (F91, FIXED 0fcfb3c)
+    "347",    # L72 CR-SESSION-ACCOUNTABILITY - an undated addendum heading is dated, never read as current (F91, FIXED 02e236b)
+    "350",    # L72 CR-SESSION-ACCOUNTABILITY - progress is the owner's commit, R5 (F91, R-F91-2 RULED addendum 829, FIXED fb163d5)
+    "355",    # L72 CR-SESSION-ACCOUNTABILITY - --close on an already-closed assignment reports and writes nothing (F91, FIXED 1b431e3)
+    "356",    # L72 CR-SESSION-ACCOUNTABILITY - a released claim waiting on a ruling is not RELEASED_OPEN (F91, FIXED 1b431e3)
     "292",    # L68 CR-RESTATED-CACHES - the source identity is asked of the data layer, never re-derived beside the live cache (F29 follow-up, FIXED, 8020622)
     "285",    # L58 CR-DATA-ACTS - the pre-sample block records the series it was cut against and the seam is re-read against the series now (CL-285, F70 close)
     "216",    # L61 CR-COST-NOTIONAL-BASIS — a measured block says where its figure is true, reads the row's map, declares a touch figure a lower bound; the carry starts from the figure's size (F10)
