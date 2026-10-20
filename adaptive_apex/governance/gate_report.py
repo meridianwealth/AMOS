@@ -1086,6 +1086,27 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-49's F100 / CL-342 combined-fix research (2026-10-20). Read before
+    # declaring: every site writes into a throwaway worktree or a private vault
+    # clone under a temp root; none writes a record.
+    'research/cl342_vault_readers/combined_proto.py': {
+        'p.write_text(s.replace(a, b), encoding="utf-8", newline="")':
+            'a patch written into a THROWAWAY git worktree of repo HEAD the caller names (the combined fix, prototyped); never the shared tree, never under artifacts/',
+        'rep("tests/test_fault_intake.py", \'\'\'    v.write_bytes(VAULT_LOG.read_bytes())\'\'\', \'\'\'    import subprocess as _sp':
+            'a patch written into a THROWAWAY git worktree of repo HEAD the caller names (the combined fix, prototyped); never the shared tree, never under artifacts/',
+        'v.write_bytes(_sp.run(["git", "-C", str(VAULT_LOG.parents[1]), "show",':
+            'a patch written into a THROWAWAY git worktree of repo HEAD the caller names (the combined fix, prototyped); never the shared tree, never under artifacts/',
+    },
+    'research/cl342_vault_readers/combined_proto_fix5.py': {
+        'p.write_text(s, encoding="utf-8", newline="")':
+            'a patch written into the same THROWAWAY worktree (fix 5); never the shared tree',
+    },
+    'research/cl342_vault_readers/combined_replay.py': {
+        'p.write_text(t2, encoding="utf-8")':
+            "_plant's states written into a private vault clone under a tempfile.mkdtemp root the script removes; nothing lands under artifacts/",
+        'p.write_text("\\n".join(lines), encoding="utf-8")':
+            "_plant's states written into a private vault clone under a tempfile.mkdtemp root the script removes; nothing lands under artifacts/",
+    },
     # prod-49's F100 / CL-342 break test (2026-10-20). Read before declaring:
     # both sites write a PLANTED register into a private clone of the vault
     # under a tempfile.mkdtemp scratch root the script removes; nothing lands
